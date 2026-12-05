@@ -714,11 +714,16 @@ mod testes {
         }
     }
 
+    /// Caminho de teste escrito no estilo do Windows, com o separador da plataforma onde roda.
+    fn cp(s: &str) -> String {
+        s.replace('\\', std::path::MAIN_SEPARATOR_STR)
+    }
+
     fn colecao() -> Colecao {
         let linhas = vec![
             linha(
                 1,
-                r"D:\m\Radiohead\OK Computer\02.flac",
+                &cp(r"D:\m\Radiohead\OK Computer\02.flac"),
                 "Paranoid Android",
                 &["Radiohead"],
                 &[],
@@ -728,7 +733,7 @@ mod testes {
             ),
             linha(
                 2,
-                r"D:\m\Radiohead\OK Computer\01.flac",
+                &cp(r"D:\m\Radiohead\OK Computer\01.flac"),
                 "Airbag",
                 &["Radiohead"],
                 &[],
@@ -738,7 +743,7 @@ mod testes {
             ),
             linha(
                 3,
-                r"D:\m\Elis\Elis & Tom\01.flac",
+                &cp(r"D:\m\Elis\Elis & Tom\01.flac"),
                 "Águas de Março",
                 &["Elis Regina", "Tom Jobim"],
                 &["Elis Regina"],
@@ -748,7 +753,7 @@ mod testes {
             ),
             linha(
                 4,
-                r"D:\m\Vários\Hits\01.flac",
+                &cp(r"D:\m\Vários\Hits\01.flac"),
                 "Um",
                 &["A feat. B"],
                 &[],
@@ -758,7 +763,7 @@ mod testes {
             ),
             linha(
                 5,
-                r"D:\m\Vários\Hits\02.flac",
+                &cp(r"D:\m\Vários\Hits\02.flac"),
                 "Dois",
                 &["C"],
                 &[],
@@ -768,7 +773,7 @@ mod testes {
             ),
             linha(
                 6,
-                r"D:\m\Vários\Hits\03.flac",
+                &cp(r"D:\m\Vários\Hits\03.flac"),
                 "Três",
                 &["D"],
                 &[],
@@ -778,10 +783,10 @@ mod testes {
             ),
             LinhaColecao {
                 generos: String::new(),
-                ..linha(7, r"D:\m\solto.flac", "", &[], &[], "", 0, (0, 0))
+                ..linha(7, &cp(r"D:\m\solto.flac"), "", &[], &[], "", 0, (0, 0))
             },
         ];
-        let mut c = Colecao::montar(linhas, SEPARADORES_PADRAO, &[], &[r"D:\m".into()]);
+        let mut c = Colecao::montar(linhas, SEPARADORES_PADRAO, &[], &[cp(r"D:\m")]);
         c.faixas[0].bits = 24;
         c.faixas[0].taxa = 96_000;
         c
@@ -879,7 +884,7 @@ mod testes {
     fn generos_e_pastas() {
         let c = colecao();
         assert_eq!(c.generos.len(), 2, "Rock e o desconhecido");
-        let raiz = r"D:\m";
+        let raiz = &cp(r"D:\m");
         let filhas = c.pastas.filhas(raiz);
         let nomes: Vec<&str> = filhas.iter().map(|(d, _)| nome_da_pasta(d)).collect();
         assert_eq!(nomes, ["Elis", "Radiohead", "Vários"]);
@@ -893,7 +898,7 @@ mod testes {
             "solto",
             "as da própria pasta primeiro"
         );
-        let ok = format!(r"{raiz}\Radiohead\OK Computer");
+        let ok = cp(&format!(r"{raiz}\Radiohead\OK Computer"));
         let t: Vec<&str> = c
             .pastas
             .faixas(&ok)
