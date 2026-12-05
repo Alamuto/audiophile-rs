@@ -1,0 +1,147 @@
+//! Capas: embutida primeiro, depois um arquivo na pasta (mesma ordem e mesmos nomes do Dopamine).
+//! Cada capa é guardada uma vez, pelo BLAKE3 do conteúdo, com uma miniatura de 512 px.
+
+use std::io::Cursor;
+use std::path::{Path, PathBuf};
+
+use core_store::Capa;
+use image::ImageReader;
+
+/// `Constants.externalCoverArtPatterns` do Dopamine, em ordem de preferência.
+const NOMES: &[&str] = &[
+    "front.png",
+    "front.jpg",
+    "front.jpeg",
+    "cover.png",
+    "cover.jpg",
+    "cover.jpeg",
+    "folder.png",
+    "folder.jpg",
+    "folder.jpeg",
+    "albumart.png",
+    "albumart.jpg",
+    "albumart.jpeg",
+    "%filename%.png",
+    "%filename%.jpg",
+    "%filename%.jpeg",
+];
+
+pub const MINIATURA_PX: u32 = 512;
+
+/// Escolhe a capa externa entre os arquivos da pasta. Como no Dopamine, vence o primeiro arquivo da
+/// pasta cujo nome (sem diferenciar maiúsculas) esteja na lista; `nome_sem_ext` é o da faixa.
+pub fn externa<'a>(arquivos_da_pasta: &'a [String], nome_sem_ext: &str) -> Option<&'a str> {
+    let possiveis: Vec<String> = NOMES
+        .iter()
+        .map(|n| n.replace("%filename%", nome_sem_ext).to_lowercase())
+        .collect();
+    arquivos_da_pasta
+        .iter()
+        .find(|a| possiveis.contains(&a.to_lowercase()))
+        .map(String::as_str)
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum ErroCapa {
+    #[error("imagem ilegível: {0}")]
+    Imagem(#[from] image::ImageError),
+    #[error("disco: {0}")]
+    Disco(#[from] std::io::Error),
+}
+
+fn extensao(formato: image::ImageFormat) -> &'static str {
+    formato.extensions_str().first().copied().unwrap_or("img")
+}
+
+/// Caminho da miniatura de uma capa guardada.
+pub fn miniatura(dir: &Path, hash: &str) -> PathBuf {
+    dir.join(format!("{hash}-{MINIATURA_PX}.jpg"))
+}
+
+fn gravar_atomico(destino: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let tmp = destino.with_extension(format!("tmp{}", std::process::id()));
+    std::fs::write(&tmp, bytes)?;
+    std::fs::rename(&tmp, destino).or_else(|e| {
+        // outra thread gravou a mesma capa primeiro: tudo certo
+        let _ = std::fs::remove_file(&tmp);
+        if destino.exists() { Ok(()) } else { Err(e) }
+    })
+}
+
+/// Guarda a capa (se ainda não estiver no cache) e devolve os dados dela para o banco.
+pub fn guardar(dir: &Path, bytes: &[u8]) -> Result<Capa, ErroCapa> {
+    let hash = blake3::hash(bytes).to_hex().to_string();
+    let leitor = ImageReader::new(Cursor::new(bytes)).with_guessed_format()?;
+    let formato = leitor.format().ok_or(image::ImageError::Unsupported(
+        image::error::UnsupportedError::from_format_and_kind(
+            image::error::ImageFormatHint::Unknown,
+            image::error::UnsupportedErrorKind::Format(image::error::ImageFormatHint::Unknown),
+        ),
+    ))?;
+    let (largura, altura) = leitor.into_dimensions()?;
+    let original = dir.join(format!("{hash}.{}", extensao(formato)));
+    let mini = miniatura(dir, &hash);
+    if !mini.exists() {
+        std::fs::create_dir_all(dir)?;
+        if !original.exists() {
+            gravar_atomico(&original, bytes)?;
+        }
+        let img = image::load_from_memory_with_format(bytes, formato)?;
+        let reduzida = if largura > MINIATURA_PX || altura > MINIATURA_PX {
+            img.resize(MINIATURA_PX, MINIATURA_PX, image::imageops::FilterType::Lanczos3)
+        } else {
+            img
+        };
+        let mut jpg = Vec::new();
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpg, 88).encode_image(&reduzida.to_rgb8())?;
+        gravar_atomico(&mini, &jpg)?;
+    }
+    Ok(Capa {
+        hash,
+        mime: formato.to_mime_type().to_owned(),
+        largura,
+        altura,
+        bytes: bytes.len() as u64,
+    })
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn capa_externa_na_ordem_da_pasta_e_sem_caixa() {
+        let pasta: Vec<String> = ["01 Faixa.flac", "Folder.JPG", "cover.jpg", "scan.png"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        // o primeiro arquivo da pasta que bate, como o Dopamine
+        assert_eq!(externa(&pasta, "01 Faixa"), Some("Folder.JPG"));
+        let pasta2: Vec<String> = ["01 Faixa.flac", "01 Faixa.jpg"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        assert_eq!(externa(&pasta2, "01 Faixa"), Some("01 Faixa.jpg"));
+        assert_eq!(externa(&pasta2, "02 Outra"), None);
+    }
+
+    #[test]
+    fn guarda_uma_vez_com_miniatura() {
+        let dir = std::env::temp_dir().join(format!("audiophile-capas-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let img = image::RgbImage::from_fn(900, 600, |x, y| image::Rgb([(x % 256) as u8, (y % 256) as u8, 90]));
+        let mut png = Vec::new();
+        image::DynamicImage::ImageRgb8(img)
+            .write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        let c = guardar(&dir, &png).unwrap();
+        assert_eq!((c.largura, c.altura, c.mime.as_str()), (900, 600, "image/png"));
+        let mini = image::open(miniatura(&dir, &c.hash)).unwrap();
+        assert_eq!((mini.width(), mini.height()), (512, 341));
+        // a mesma capa de novo não cria arquivo novo
+        assert_eq!(guardar(&dir, &png).unwrap(), c);
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);
+        assert!(guardar(&dir, b"lixo").is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

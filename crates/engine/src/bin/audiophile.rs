@@ -1,0 +1,364 @@
+//! `audiophile`: o motor sem janela.
+//!
+//!   audiophile indexar [PASTA...]    põe as pastas na coleção (se dadas) e revê tudo
+//!   audiophile buscar TERMO...       busca na coleção
+//!   audiophile estado                números da coleção e arquivos com erro
+//!   audiophile pastas                pastas da coleção
+//!   audiophile tirar PASTA           tira uma pasta da coleção (os arquivos ficam)
+//!   audiophile observar              revê e fica olhando as pastas (Ctrl+C para sair)
+//!   audiophile diagnostico [ZIP]     gera o pacote de diagnóstico
+//!
+//! Opção geral: `--dados PASTA` guarda configuração e dados nessa pasta.
+
+use std::io::Write;
+use std::path::PathBuf;
+use std::process::ExitCode;
+use std::time::Instant;
+
+use core_model::Event;
+use engine::{Locais, Motor, logs};
+
+const AJUDA: &str = "\
+audiophile — o motor do Audiophile, sem janela
+
+uso:
+  audiophile indexar [PASTA...]   põe as pastas na coleção (se dadas) e revê tudo
+  audiophile buscar TERMO...      busca na coleção
+  audiophile estado               números da coleção e arquivos com erro
+  audiophile pastas               pastas da coleção
+  audiophile tirar PASTA          tira uma pasta da coleção (os arquivos ficam)
+  audiophile observar             revê e fica olhando as pastas (Ctrl+C para sair)
+  audiophile diagnostico [ZIP]    gera o pacote de diagnóstico
+
+opções:
+  --dados PASTA                   configuração e dados nessa pasta
+";
+
+/// 12345 → "12.345"
+fn mil(n: u64) -> String {
+    let s = n.to_string();
+    let mut r = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            r.push('.');
+        }
+        r.push(c);
+    }
+    r
+}
+
+fn bytes(n: u64) -> String {
+    let gb = n as f64 / 1e9;
+    if gb >= 1.0 {
+        format!("{gb:.1} GB").replace('.', ",")
+    } else {
+        format!("{:.0} MB", n as f64 / 1e6)
+    }
+}
+
+fn duracao(ms: u64) -> String {
+    let h = ms / 3_600_000;
+    let m = ms / 60_000 % 60;
+    if h >= 24 {
+        format!("{} d {} h", h / 24, h % 24)
+    } else {
+        format!("{h} h {m:02} min")
+    }
+}
+
+fn segundos(ms: u128) -> String {
+    format!("{:.1} s", ms as f64 / 1000.0).replace('.', ",")
+}
+
+/// Mostra o progresso da varredura numa linha que se reescreve.
+fn ouvir_progresso(m: &Motor) -> std::thread::JoinHandle<()> {
+    let mut rx = m.assinar();
+    std::thread::spawn(move || {
+        let mut ultimo = Instant::now();
+        while let Ok(e) = rx.blocking_recv() {
+            match e {
+                Event::LibraryScanProgress { done, total, .. } => {
+                    if ultimo.elapsed().as_millis() < 100 && done < total {
+                        continue;
+                    }
+                    ultimo = Instant::now();
+                    let linha = if total == 0 {
+                        "  listando arquivos…".to_owned()
+                    } else {
+                        let pct = done * 100 / total.max(1);
+                        let cheio = (pct / 4) as usize;
+                        format!(
+                            "  lendo  [{}{}] {pct:>3}%  {} de {}",
+                            "█".repeat(cheio),
+                            "·".repeat(25 - cheio),
+                            mil(done),
+                            mil(total)
+                        )
+                    };
+                    eprint!("\r{linha:<70}");
+                    let _ = std::io::stderr().flush();
+                }
+                Event::LibraryScanFinished { .. } => eprint!("\r{:<70}\r", ""),
+                Event::Problem { message } => eprintln!("\r  ! {message}"),
+                _ => {}
+            }
+        }
+    })
+}
+
+fn indexar(m: &Motor, novas: &[String]) -> engine::Res<()> {
+    if !novas.is_empty() {
+        let novas: Vec<PathBuf> = novas
+            .iter()
+            .map(|p| std::fs::canonicalize(p).unwrap_or_else(|_| p.into()))
+            .map(limpar)
+            .collect();
+        m.mudar_config(|c| {
+            for p in novas {
+                if !c.biblioteca.pastas.contains(&p) {
+                    c.biblioteca.pastas.push(p);
+                }
+            }
+        })?;
+    }
+    if m.config().biblioteca.pastas.is_empty() {
+        println!("nenhuma pasta na coleção. use: audiophile indexar D:\\Música");
+        return Ok(());
+    }
+    let ouvinte = ouvir_progresso(m);
+    let t0 = Instant::now();
+    let rels = m.indexar()?;
+    let total_ms = t0.elapsed().as_millis();
+    for (pasta, r) in &rels {
+        println!("{}", pasta.display());
+        println!(
+            "  {} arquivos de áudio · {} novos · {} mudaram · {} sem mudança · {} saíram",
+            mil(r.encontrados as u64),
+            mil(r.novos as u64),
+            mil(r.alterados as u64),
+            mil(r.inalterados as u64),
+            mil(r.removidos as u64)
+        );
+        let lidos = (r.novos + r.alterados) as u64;
+        if lidos > 0 {
+            println!(
+                "  capas: {} embutidas · {} da pasta · {} sem capa   erros de leitura: {}",
+                mil(r.capas_embutidas as u64),
+                mil(r.capas_da_pasta as u64),
+                mil(r.sem_capa as u64),
+                mil(r.erros_leitura as u64)
+            );
+        }
+        if r.ignorados > 0 || r.inacessiveis > 0 {
+            println!(
+                "  tirados da coleção: {}   inacessíveis: {}",
+                mil(r.ignorados as u64),
+                mil(r.inacessiveis as u64)
+            );
+        }
+        let por_s = if r.duracao.as_secs_f64() > 0.0 {
+            lidos as f64 / r.duracao.as_secs_f64()
+        } else {
+            0.0
+        };
+        println!(
+            "  em {} ({:.0} arquivos lidos por segundo)",
+            segundos(r.duracao.as_millis()),
+            por_s
+        );
+    }
+    drop(m.assinar());
+    estado(m)?;
+    println!("tempo total: {}", segundos(total_ms));
+    drop(ouvinte);
+    Ok(())
+}
+
+fn estado(m: &Motor) -> engine::Res<()> {
+    let c = m.contagens()?;
+    println!(
+        "coleção: {} faixas · {} álbuns · {} artistas · {} · {}",
+        mil(c.faixas),
+        mil(c.albuns),
+        mil(c.artistas),
+        bytes(c.bytes),
+        duracao(c.duracao_ms)
+    );
+    println!(
+        "          {} capas · {} faixas sem capa · {} com erro",
+        mil(c.capas),
+        mil(c.sem_capa),
+        mil(c.com_erro)
+    );
+    Ok(())
+}
+
+fn buscar(m: &Motor, termos: &[String]) -> engine::Res<()> {
+    let q = termos.join(" ");
+    let t0 = Instant::now();
+    let r = m.buscar(&q, 25)?;
+    let us = t0.elapsed().as_micros();
+    for a in &r {
+        let artistas = core_library::delimitado::de_delimitado(&a.artistas).join(", ");
+        let titulo = if a.titulo.is_empty() {
+            "(sem título)"
+        } else {
+            &a.titulo
+        };
+        let ano = if a.ano > 0 {
+            format!(" ({})", a.ano)
+        } else {
+            String::new()
+        };
+        println!("  {titulo} — {artistas} · {}{ano}", a.album);
+    }
+    let tempo = if us >= 1000 {
+        format!("{:.1} ms", us as f64 / 1000.0).replace('.', ",")
+    } else {
+        format!("{us} µs")
+    };
+    println!(
+        "{} resultado{} para \"{q}\" em {tempo}",
+        r.len(),
+        if r.len() == 1 { "" } else { "s" }
+    );
+    Ok(())
+}
+
+/// Tira o prefixo `\\?\` que o `canonicalize` põe no Windows.
+fn limpar(p: PathBuf) -> PathBuf {
+    let s = p.to_string_lossy();
+    match s.strip_prefix(r"\\?\") {
+        Some(r) if !r.starts_with("UNC") => PathBuf::from(r),
+        _ => p,
+    }
+}
+
+fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
+    let mut args = args.into_iter().peekable();
+    let mut locais = Locais::padrao();
+    let mut resto = Vec::new();
+    while let Some(a) = args.next() {
+        if a == "--dados" {
+            let Some(d) = args.next() else {
+                eprintln!("--dados precisa de uma pasta");
+                return Ok(ExitCode::from(2));
+            };
+            locais = Locais::em(&PathBuf::from(d));
+        } else {
+            resto.push(a);
+        }
+    }
+    let Some(cmd) = resto.first().cloned() else {
+        print!("{AJUDA}");
+        return Ok(ExitCode::SUCCESS);
+    };
+    let params = &resto[1..];
+    let m = Motor::abrir(locais)?;
+    let c = m.config();
+    let _guarda = logs::ligar(&m.locais().logs(), c.filtro_de_log(), c.logs.dias, false)?;
+    tracing::info!(comando = %cmd, "audiophile {}", env!("CARGO_PKG_VERSION"));
+    match cmd.as_str() {
+        "indexar" => indexar(&m, params)?,
+        "buscar" if !params.is_empty() => buscar(&m, params)?,
+        "estado" => {
+            estado(&m)?;
+            let erros = m.com_banco(|b| b.erros(10))?;
+            if !erros.is_empty() {
+                println!("arquivos que não consegui ler:");
+                for (c, e) in erros {
+                    println!("  {c}\n    {e}");
+                }
+            }
+        }
+        "pastas" => {
+            for p in m.config().biblioteca.pastas {
+                println!("  {}{}", p.display(), if p.is_dir() { "" } else { "  (inacessível)" });
+            }
+        }
+        "tirar" if params.len() == 1 => {
+            let alvo = limpar(std::fs::canonicalize(&params[0]).unwrap_or_else(|_| params[0].clone().into()));
+            let antes = m.config().biblioteca.pastas.len();
+            m.mudar_config(|c| {
+                c.biblioteca
+                    .pastas
+                    .retain(|p| *p != alvo && p.to_string_lossy() != params[0])
+            })?;
+            if m.config().biblioteca.pastas.len() == antes {
+                eprintln!("essa pasta não está na coleção");
+                return Ok(ExitCode::from(1));
+            }
+            m.indexar()?;
+            println!("tirada. os arquivos continuam no disco.");
+        }
+        "observar" => {
+            indexar(&m, &[])?;
+            let _obs = m.observar()?;
+            let mut rx = m.assinar();
+            println!("olhando as pastas. Ctrl+C para sair.");
+            while let Ok(e) = rx.blocking_recv() {
+                match e {
+                    Event::LibraryScanFinished {
+                        folder,
+                        added,
+                        changed,
+                        removed,
+                        errors,
+                        millis,
+                    } => {
+                        if added + changed + removed + errors > 0 {
+                            println!("  {folder}: +{added} ~{changed} −{removed} ({errors} erros) em {millis} ms");
+                        }
+                    }
+                    Event::Problem { message } => println!("  ! {message}"),
+                    _ => {}
+                }
+            }
+        }
+        "diagnostico" | "diagnóstico" => {
+            let saida = params
+                .first()
+                .map(PathBuf::from)
+                .unwrap_or_else(|| m.locais().dados.join("diagnostico.zip"));
+            match engine::diagnostico::gerar(&m, &saida) {
+                Ok(p) => println!("pacote gerado: {}", p.display()),
+                Err(e) => {
+                    eprintln!("não consegui gerar o pacote: {e}");
+                    return Ok(ExitCode::from(1));
+                }
+            }
+        }
+        _ => {
+            eprint!("{AJUDA}");
+            return Ok(ExitCode::from(2));
+        }
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+fn main() -> ExitCode {
+    match rodar(std::env::args().skip(1).collect()) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("erro: {e}");
+            ExitCode::from(1)
+        }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn numeros_em_portugues() {
+        assert_eq!(mil(0), "0");
+        assert_eq!(mil(999), "999");
+        assert_eq!(mil(4826), "4.826");
+        assert_eq!(mil(1234567), "1.234.567");
+        assert_eq!(bytes(120_400_000_000), "120,4 GB");
+        assert_eq!(duracao(90 * 60_000), "1 h 30 min");
+        assert_eq!(segundos(1234), "1,2 s");
+        assert_eq!(limpar(PathBuf::from(r"\\?\D:\m")), PathBuf::from(r"D:\m"));
+    }
+}

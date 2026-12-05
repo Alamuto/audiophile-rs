@@ -1,0 +1,3969 @@
+{
+ "comment": "Gerado do genre-normalizer.ts original (antes de ler o JSON). Hub e Dopamine têm de dar o mesmo resultado.",
+ "cases": [
+  {
+   "input": [
+    "Alternative"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "ALTERNATIVE"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Alternative"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternativo"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "vaihtoehtoinen"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Alternative & Indie"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternatif et indé"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternativa e indie"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Alternative Dance"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternative pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternative rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Alt Rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "alternative/indie rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "indie"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Indie Rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "indie pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "britpop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Brit Pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "post-britpop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "post-punk"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Post-Punk Revival"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "shoegaze"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "dream pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Grunge"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "post-grunge"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "post-rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Post Rock"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "slowcore"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "noise pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Neo-Psychedelia"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "space rock revival"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "garage rock revival"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Emo"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "emo pop"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "lo-fi"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Lo-Fi Music"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "new wave"
+   ],
+   "normalize": [
+    "Alternative"
+   ],
+   "main": [
+    "Alternative"
+   ]
+  },
+  {
+   "input": [
+    "Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "ROCK"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "acoustic rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "album rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Arena Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "art rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "classic rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Experimental Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "glam rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "hard rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Instrumental Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "prog rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "progressive rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Psychedelic"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "psychedelic rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "roots rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Slow Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "soft rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "space rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Stoner Rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "METAL"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "metalli"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "heavy metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Traditional Heavy Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "alternative metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "industrial metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Metalcore"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "nu metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "power metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Progressive Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "speed metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "symphonic black metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Black Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "death metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "technical death metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Thrash Metal"
+   ],
+   "normalize": [
+    "Metal"
+   ],
+   "main": [
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "Punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "PUNK"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "Punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "punk rock"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "pop punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "Hardcore Punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "skate punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "post-hardcore"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "Alternative Punk"
+   ],
+   "normalize": [
+    "Punk"
+   ],
+   "main": [
+    "Punk"
+   ]
+  },
+  {
+   "input": [
+    "Pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "POP"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "art pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "europop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Power Pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "vocal pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "top 40"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Schlager"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "adult contemporary"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "acoustic"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Psychedelic Pop"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Electronic"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "ELECTRONIC"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Electronic"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "eletrônica"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "eletronica"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Synthwave"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "chiptune"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "drum and bass"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Future Bass"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "electronica"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "electro"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Elektro"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "electroclash"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "ambient"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Dark Ambient"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "downtempo"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "trip hop"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Idm"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "leftfield"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "musique concrète"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Experimental"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "breaks"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "uk garage"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Dubstep"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "catstep"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "skweee"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Kawaii Future Bass"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "post-industrial"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "indietronica"
+   ],
+   "normalize": [
+    "Electronic"
+   ],
+   "main": [
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "Dance"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "DANCE"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "Dance"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "club"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "disco"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "Euro-Disco"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "eurodance"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "house"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "Trance"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "psytrance"
+   ],
+   "normalize": [
+    "Dance"
+   ],
+   "main": [
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "Hip-Hop"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "HIP-HOP"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "Hip-Hop"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "hip hop"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "rap"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "Rap/Hip Hop"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "western hip-hop/rap"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "trap"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "Pop Rap"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "conscious hip hop"
+   ],
+   "normalize": [
+    "Hip-Hop"
+   ],
+   "main": [
+    "Hip-Hop"
+   ]
+  },
+  {
+   "input": [
+    "R&B"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "R&B"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "R&B"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "contemporary r&b"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "rhythm and blues"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "Neo Soul"
+   ],
+   "normalize": [
+    "R&B"
+   ],
+   "main": [
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "Soul"
+   ],
+   "normalize": [
+    "Soul"
+   ],
+   "main": [
+    "Soul"
+   ]
+  },
+  {
+   "input": [
+    "SOUL"
+   ],
+   "normalize": [
+    "Soul"
+   ],
+   "main": [
+    "Soul"
+   ]
+  },
+  {
+   "input": [
+    "Soul"
+   ],
+   "normalize": [
+    "Soul"
+   ],
+   "main": [
+    "Soul"
+   ]
+  },
+  {
+   "input": [
+    "smooth soul"
+   ],
+   "normalize": [
+    "Soul"
+   ],
+   "main": [
+    "Soul"
+   ]
+  },
+  {
+   "input": [
+    "Funk"
+   ],
+   "normalize": [
+    "Funk"
+   ],
+   "main": [
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "FUNK"
+   ],
+   "normalize": [
+    "Funk"
+   ],
+   "main": [
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "Funk"
+   ],
+   "normalize": [
+    "Funk"
+   ],
+   "main": [
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "Jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "JAZZ"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "acid jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "contemporary jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Cool Jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "hard bop"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "jazz fusion"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Modal Jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "nu jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "post-bop"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Smooth Jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "soul jazz"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "big band"
+   ],
+   "normalize": [
+    "Jazz"
+   ],
+   "main": [
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Blues"
+   ],
+   "normalize": [
+    "Blues"
+   ],
+   "main": [
+    "Blues"
+   ]
+  },
+  {
+   "input": [
+    "BLUES"
+   ],
+   "normalize": [
+    "Blues"
+   ],
+   "main": [
+    "Blues"
+   ]
+  },
+  {
+   "input": [
+    "Blues"
+   ],
+   "normalize": [
+    "Blues"
+   ],
+   "main": [
+    "Blues"
+   ]
+  },
+  {
+   "input": [
+    "british blues"
+   ],
+   "normalize": [
+    "Blues"
+   ],
+   "main": [
+    "Blues"
+   ]
+  },
+  {
+   "input": [
+    "Classical"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "CLASSICAL"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "Classical"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "clássica"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "klassinen"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "Klassik"
+   ],
+   "normalize": [
+    "Classical"
+   ],
+   "main": [
+    "Classical"
+   ]
+  },
+  {
+   "input": [
+    "Country"
+   ],
+   "normalize": [
+    "Country"
+   ],
+   "main": [
+    "Country"
+   ]
+  },
+  {
+   "input": [
+    "COUNTRY"
+   ],
+   "normalize": [
+    "Country"
+   ],
+   "main": [
+    "Country"
+   ]
+  },
+  {
+   "input": [
+    "Country"
+   ],
+   "normalize": [
+    "Country"
+   ],
+   "main": [
+    "Country"
+   ]
+  },
+  {
+   "input": [
+    "western"
+   ],
+   "normalize": [
+    "Country"
+   ],
+   "main": [
+    "Country"
+   ]
+  },
+  {
+   "input": [
+    "Folk"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "FOLK"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "Folk"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "indie folk"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "psychedelic folk"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "Singer & Songwriter"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "singer-songwriter"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "world music"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "Musiques Du Monde"
+   ],
+   "normalize": [
+    "Folk"
+   ],
+   "main": [
+    "Folk"
+   ]
+  },
+  {
+   "input": [
+    "Latin"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "LATIN"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "Latin"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "latin music"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "latinalainen musiikki"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "MúSica Latina"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "reggaeton"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "latin pop"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "Salsa"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "bolero"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "tango"
+   ],
+   "normalize": [
+    "Latin"
+   ],
+   "main": [
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "Reggae"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "REGGAE"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "Reggae"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "dancehall"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "dub"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "Ska"
+   ],
+   "normalize": [
+    "Reggae"
+   ],
+   "main": [
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "Soundtrack"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "SOUNDTRACK"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Soundtrack"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "films/games"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "filmes/games"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Elokuvat/Pelit"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "game soundtrack"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "video game music"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Vgm"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "score"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "anime"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Trilhas Sonoras"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "trilha sonora"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "film soundtrack"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Film Score"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "musical"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "show tunes"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Religious"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "RELIGIOUS"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "Religious"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "christian"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "chant"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "MúSica Religiosa"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "espiritualidade e religião"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "gospel"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "Contemporary Christian"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "gregorian chant"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "sacred"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "Choral"
+   ],
+   "normalize": [
+    "Religious"
+   ],
+   "main": [
+    "Religious"
+   ]
+  },
+  {
+   "input": [
+    "Asian Music"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "ASIAN MUSIC"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "Asian Music"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "música asiática"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "aasialainen musiikki"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "J-Pop"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "jpop"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "mandopop"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "K-Pop"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "kpop"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "j-rock"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "Anison"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "vocaloid"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "MPB"
+   ],
+   "normalize": [
+    "MPB"
+   ],
+   "main": [
+    "MPB"
+   ]
+  },
+  {
+   "input": [
+    "MPB"
+   ],
+   "normalize": [
+    "MPB"
+   ],
+   "main": [
+    "MPB"
+   ]
+  },
+  {
+   "input": [
+    "Mpb"
+   ],
+   "normalize": [
+    "MPB"
+   ],
+   "main": [
+    "MPB"
+   ]
+  },
+  {
+   "input": [
+    "Bossa Nova"
+   ],
+   "normalize": [
+    "Bossa Nova"
+   ],
+   "main": [
+    "Bossa Nova"
+   ]
+  },
+  {
+   "input": [
+    "BOSSA NOVA"
+   ],
+   "normalize": [
+    "Bossa Nova"
+   ],
+   "main": [
+    "Bossa Nova"
+   ]
+  },
+  {
+   "input": [
+    "Bossa Nova"
+   ],
+   "normalize": [
+    "Bossa Nova"
+   ],
+   "main": [
+    "Bossa Nova"
+   ]
+  },
+  {
+   "input": [
+    "Samba & Pagode"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "SAMBA & PAGODE"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "Samba & Pagode"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "samba/pagode"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "samba"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "Pagode"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "samba-canção"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    "Brazilian"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "BRAZILIAN"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "Brazilian"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "brazilian music"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "brasilialainen musiikki"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "MúSica Brasileira"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "forró"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "sertanejo"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "Axé"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "axé/forró"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "brazilian rock"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "Funk Carioca"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "baile funk"
+   ],
+   "normalize": [
+    "Brazilian"
+   ],
+   "main": [
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "Children's Music"
+   ],
+   "normalize": [
+    "Children's Music"
+   ],
+   "main": [
+    "Children's Music"
+   ]
+  },
+  {
+   "input": [
+    "CHILDREN'S MUSIC"
+   ],
+   "normalize": [
+    "Children's Music"
+   ],
+   "main": [
+    "Children's Music"
+   ]
+  },
+  {
+   "input": [
+    "Children'S Music"
+   ],
+   "normalize": [
+    "Children's Music"
+   ],
+   "main": [
+    "Children's Music"
+   ]
+  },
+  {
+   "input": [
+    "infantil"
+   ],
+   "normalize": [
+    "Children's Music"
+   ],
+   "main": [
+    "Children's Music"
+   ]
+  },
+  {
+   "input": [
+    "lasten musiikki"
+   ],
+   "normalize": [
+    "Children's Music"
+   ],
+   "main": [
+    "Children's Music"
+   ]
+  },
+  {
+   "input": [
+    "soul & funk"
+   ],
+   "normalize": [
+    "Soul",
+    "Funk"
+   ],
+   "main": [
+    "Soul",
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "soul and funk"
+   ],
+   "normalize": [
+    "Soul",
+    "Funk"
+   ],
+   "main": [
+    "Soul",
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "blues rock"
+   ],
+   "normalize": [
+    "Rock",
+    "Blues"
+   ],
+   "main": [
+    "Rock",
+    "Blues"
+   ]
+  },
+  {
+   "input": [
+    "country rock"
+   ],
+   "normalize": [
+    "Rock",
+    "Country"
+   ],
+   "main": [
+    "Rock",
+    "Country"
+   ]
+  },
+  {
+   "input": [
+    "folk rock"
+   ],
+   "normalize": [
+    "Folk",
+    "Rock"
+   ],
+   "main": [
+    "Folk",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "folk/rock"
+   ],
+   "normalize": [
+    "Folk",
+    "Rock"
+   ],
+   "main": [
+    "Folk",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "funk rock"
+   ],
+   "normalize": [
+    "Funk",
+    "Rock"
+   ],
+   "main": [
+    "Funk",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "jazz rock"
+   ],
+   "normalize": [
+    "Jazz",
+    "Rock"
+   ],
+   "main": [
+    "Jazz",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "pop rock"
+   ],
+   "normalize": [
+    "Pop",
+    "Rock"
+   ],
+   "main": [
+    "Pop",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "pop/rock"
+   ],
+   "normalize": [
+    "Pop",
+    "Rock"
+   ],
+   "main": [
+    "Pop",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "rap rock"
+   ],
+   "normalize": [
+    "Hip-Hop",
+    "Rock"
+   ],
+   "main": [
+    "Hip-Hop",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "hard rock/metal"
+   ],
+   "normalize": [
+    "Rock",
+    "Metal"
+   ],
+   "main": [
+    "Rock",
+    "Metal"
+   ]
+  },
+  {
+   "input": [
+    "dance-pop"
+   ],
+   "normalize": [
+    "Pop",
+    "Dance"
+   ],
+   "main": [
+    "Pop",
+    "Dance"
+   ]
+  },
+  {
+   "input": [
+    "electropop"
+   ],
+   "normalize": [
+    "Pop",
+    "Electronic"
+   ],
+   "main": [
+    "Pop",
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "synth-pop"
+   ],
+   "normalize": [
+    "Pop",
+    "Electronic"
+   ],
+   "main": [
+    "Pop",
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "synthpop"
+   ],
+   "normalize": [
+    "Pop",
+    "Electronic"
+   ],
+   "main": [
+    "Pop",
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "pop reggae"
+   ],
+   "normalize": [
+    "Pop",
+    "Reggae"
+   ],
+   "main": [
+    "Pop",
+    "Reggae"
+   ]
+  },
+  {
+   "input": [
+    "jazz-funk"
+   ],
+   "normalize": [
+    "Jazz",
+    "Funk"
+   ],
+   "main": [
+    "Jazz",
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "latin jazz"
+   ],
+   "normalize": [
+    "Jazz",
+    "Latin"
+   ],
+   "main": [
+    "Jazz",
+    "Latin"
+   ]
+  },
+  {
+   "input": [
+    "r&b/soul"
+   ],
+   "normalize": [
+    "R&B",
+    "Soul"
+   ],
+   "main": [
+    "R&B",
+    "Soul"
+   ]
+  },
+  {
+   "input": [
+    "samba soul"
+   ],
+   "normalize": [
+    "Soul",
+    "Brazilian"
+   ],
+   "main": [
+    "Soul",
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "rap/funk brasileiro"
+   ],
+   "normalize": [
+    "Hip-Hop",
+    "Brazilian"
+   ],
+   "main": [
+    "Hip-Hop",
+    "Brazilian"
+   ]
+  },
+  {
+   "input": [
+    "funky/vocal/disco/club house"
+   ],
+   "normalize": [
+    "Dance",
+    "Funk"
+   ],
+   "main": [
+    "Dance",
+    "Funk"
+   ]
+  },
+  {
+   "input": [
+    "alternative rock rock electronic"
+   ],
+   "normalize": [
+    "Alternative",
+    "Rock",
+    "Electronic"
+   ],
+   "main": [
+    "Alternative",
+    "Rock",
+    "Electronic"
+   ]
+  },
+  {
+   "input": [
+    "alternative rock/house/brit pop/electro/ballad/contemporary r&b"
+   ],
+   "normalize": [
+    "Alternative",
+    "Electronic",
+    "R&B"
+   ],
+   "main": [
+    "Alternative",
+    "Electronic",
+    "R&B"
+   ]
+  },
+  {
+   "input": [
+    "vocal"
+   ],
+   "normalize": [
+    "vocal"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "vocal"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "instrumental"
+   ],
+   "normalize": [
+    "instrumental"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "instrumental"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "melodic"
+   ],
+   "normalize": [
+    "melodic"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "melodic"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "political"
+   ],
+   "normalize": [
+    "political"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "political"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "noisy"
+   ],
+   "normalize": [
+    "noisy"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "noisy"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "wild"
+   ],
+   "normalize": [
+    "wild"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "wild"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "uplifting"
+   ],
+   "normalize": [
+    "uplifting"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "uplifting"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "ethereal"
+   ],
+   "normalize": [
+    "ethereal"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "ethereal"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "worldwide"
+   ],
+   "normalize": [
+    "worldwide"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "worldwide"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "holiday"
+   ],
+   "normalize": [
+    "holiday"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "holiday"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "spoken word"
+   ],
+   "normalize": [
+    "spoken word"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "spoken word"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "united kingdom"
+   ],
+   "normalize": [
+    "united kingdom"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "united kingdom"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "laut.de"
+   ],
+   "normalize": [
+    "laut.de"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "laut.de"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "unknown"
+   ],
+   "normalize": [
+    "unknown"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "unknown"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "styles"
+   ],
+   "normalize": [
+    "styles"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Pop",
+    "styles"
+   ],
+   "normalize": [
+    "Pop"
+   ],
+   "main": [
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Indie Rock",
+    "Rock",
+    "Alternative Rock"
+   ],
+   "normalize": [
+    "Alternative",
+    "Rock"
+   ],
+   "main": [
+    "Alternative",
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Jazz, Soul, Pop"
+   ],
+   "normalize": [
+    "Jazz",
+    "Soul",
+    "Pop"
+   ],
+   "main": [
+    "Jazz",
+    "Soul",
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "Jazz",
+    "Rock",
+    "Pop",
+    "Metal"
+   ],
+   "normalize": [
+    "Jazz",
+    "Rock",
+    "Pop"
+   ],
+   "main": [
+    "Jazz",
+    "Rock",
+    "Pop"
+   ]
+  },
+  {
+   "input": [
+    "TEST HiFi"
+   ],
+   "normalize": [
+    "TEST HiFi"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "samba & pagode"
+   ],
+   "normalize": [
+    "Samba & Pagode"
+   ],
+   "main": [
+    "Samba & Pagode"
+   ]
+  },
+  {
+   "input": [
+    ""
+   ],
+   "normalize": [],
+   "main": []
+  },
+  {
+   "input": [],
+   "normalize": [],
+   "main": []
+  },
+  {
+   "input": [
+    "  Rock  ;  Pop | Jazz "
+   ],
+   "normalize": [
+    "Rock",
+    "Pop",
+    "Jazz"
+   ],
+   "main": [
+    "Rock",
+    "Pop",
+    "Jazz"
+   ]
+  },
+  {
+   "input": [
+    "Rock;Rock;rock"
+   ],
+   "normalize": [
+    "Rock"
+   ],
+   "main": [
+    "Rock"
+   ]
+  },
+  {
+   "input": [
+    "Vocal",
+    "Instrumental"
+   ],
+   "normalize": [
+    "Vocal"
+   ],
+   "main": []
+  },
+  {
+   "input": [
+    "Música asiática"
+   ],
+   "normalize": [
+    "Asian Music"
+   ],
+   "main": [
+    "Asian Music"
+   ]
+  },
+  {
+   "input": [
+    "Filmes/Games"
+   ],
+   "normalize": [
+    "Soundtrack"
+   ],
+   "main": [
+    "Soundtrack"
+   ]
+  },
+  {
+   "input": [
+    "Sertanejo",
+    "MPB",
+    "Bossa Nova"
+   ],
+   "normalize": [
+    "Brazilian",
+    "MPB",
+    "Bossa Nova"
+   ],
+   "main": [
+    "Brazilian",
+    "MPB",
+    "Bossa Nova"
+   ]
+  },
+  {
+   "input": [
+    "Desconhecido Total",
+    "Outro Desconhecido",
+    "Mais Um",
+    "E Outro"
+   ],
+   "normalize": [
+    "Desconhecido Total",
+    "Outro Desconhecido",
+    "Mais Um"
+   ],
+   "main": []
+  },
+  {
+   "input": null,
+   "normalize": [],
+   "main": []
+  }
+ ]
+}

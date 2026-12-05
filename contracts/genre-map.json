@@ -1,0 +1,414 @@
+{
+    "version": 1,
+    "comment": "Fonte única do mapa de gêneros (plano §8.6). Usado pelo Dopamine (genre-normalizer.ts) e pelo hub do Audiophile (hub/genres.py). Edite aqui e copie para dopamine-master/src/app/common/metadata/genre-map.json; os testes dos dois lados conferem os casos de contracts/examples/genres/cases.json.",
+    "maximumGenresPerTrack": 3,
+    "mainGenres": {
+        "Alternative": [
+            "alternative",
+            "alternativo",
+            "vaihtoehtoinen",
+            "alternative & indie",
+            "alternatif et indé",
+            "alternativa e indie",
+            "alternative dance",
+            "alternative pop",
+            "alternative rock",
+            "alt rock",
+            "alternative/indie rock",
+            "indie",
+            "indie rock",
+            "indie pop",
+            "britpop",
+            "brit pop",
+            "post-britpop",
+            "post-punk",
+            "post-punk revival",
+            "shoegaze",
+            "dream pop",
+            "grunge",
+            "post-grunge",
+            "post-rock",
+            "post rock",
+            "slowcore",
+            "noise pop",
+            "neo-psychedelia",
+            "space rock revival",
+            "garage rock revival",
+            "emo",
+            "emo pop",
+            "lo-fi",
+            "lo-fi music",
+            "new wave"
+        ],
+        "Rock": [
+            "rock",
+            "acoustic rock",
+            "album rock",
+            "arena rock",
+            "art rock",
+            "classic rock",
+            "experimental rock",
+            "glam rock",
+            "hard rock",
+            "instrumental rock",
+            "prog rock",
+            "progressive rock",
+            "psychedelic",
+            "psychedelic rock",
+            "roots rock",
+            "slow rock",
+            "soft rock",
+            "space rock",
+            "stoner rock"
+        ],
+        "Metal": [
+            "metal",
+            "metalli",
+            "heavy metal",
+            "traditional heavy metal",
+            "alternative metal",
+            "industrial metal",
+            "metalcore",
+            "nu metal",
+            "power metal",
+            "progressive metal",
+            "speed metal",
+            "symphonic black metal",
+            "black metal",
+            "death metal",
+            "technical death metal",
+            "thrash metal"
+        ],
+        "Punk": [
+            "punk",
+            "punk rock",
+            "pop punk",
+            "hardcore punk",
+            "skate punk",
+            "post-hardcore",
+            "alternative punk"
+        ],
+        "Pop": [
+            "pop",
+            "art pop",
+            "europop",
+            "power pop",
+            "vocal pop",
+            "top 40",
+            "schlager",
+            "adult contemporary",
+            "acoustic",
+            "psychedelic pop"
+        ],
+        "Electronic": [
+            "electronic",
+            "eletrônica",
+            "eletronica",
+            "synthwave",
+            "chiptune",
+            "drum and bass",
+            "future bass",
+            "electronica",
+            "electro",
+            "elektro",
+            "electroclash",
+            "ambient",
+            "dark ambient",
+            "downtempo",
+            "trip hop",
+            "idm",
+            "leftfield",
+            "musique concrète",
+            "experimental",
+            "breaks",
+            "uk garage",
+            "dubstep",
+            "catstep",
+            "skweee",
+            "kawaii future bass",
+            "post-industrial",
+            "indietronica"
+        ],
+        "Dance": [
+            "dance",
+            "club",
+            "disco",
+            "euro-disco",
+            "eurodance",
+            "house",
+            "trance",
+            "psytrance"
+        ],
+        "Hip-Hop": [
+            "hip-hop",
+            "hip hop",
+            "rap",
+            "rap/hip hop",
+            "western hip-hop/rap",
+            "trap",
+            "pop rap",
+            "conscious hip hop"
+        ],
+        "R&B": [
+            "r&b",
+            "contemporary r&b",
+            "rhythm and blues",
+            "neo soul"
+        ],
+        "Soul": [
+            "soul",
+            "smooth soul"
+        ],
+        "Funk": [
+            "funk"
+        ],
+        "Jazz": [
+            "jazz",
+            "acid jazz",
+            "contemporary jazz",
+            "cool jazz",
+            "hard bop",
+            "jazz fusion",
+            "modal jazz",
+            "nu jazz",
+            "post-bop",
+            "smooth jazz",
+            "soul jazz",
+            "big band"
+        ],
+        "Blues": [
+            "blues",
+            "british blues"
+        ],
+        "Classical": [
+            "classical",
+            "clássica",
+            "klassinen",
+            "klassik"
+        ],
+        "Country": [
+            "country",
+            "western"
+        ],
+        "Folk": [
+            "folk",
+            "indie folk",
+            "psychedelic folk",
+            "singer & songwriter",
+            "singer-songwriter",
+            "world music",
+            "musiques du monde"
+        ],
+        "Latin": [
+            "latin",
+            "latin music",
+            "latinalainen musiikki",
+            "música latina",
+            "reggaeton",
+            "latin pop",
+            "salsa",
+            "bolero",
+            "tango"
+        ],
+        "Reggae": [
+            "reggae",
+            "dancehall",
+            "dub",
+            "ska"
+        ],
+        "Soundtrack": [
+            "soundtrack",
+            "films/games",
+            "filmes/games",
+            "elokuvat/pelit",
+            "game soundtrack",
+            "video game music",
+            "vgm",
+            "score",
+            "anime",
+            "trilhas sonoras",
+            "trilha sonora",
+            "film soundtrack",
+            "film score",
+            "musical",
+            "show tunes"
+        ],
+        "Religious": [
+            "religious",
+            "christian",
+            "chant",
+            "música religiosa",
+            "espiritualidade e religião",
+            "gospel",
+            "contemporary christian",
+            "gregorian chant",
+            "sacred",
+            "choral"
+        ],
+        "Asian Music": [
+            "asian music",
+            "música asiática",
+            "aasialainen musiikki",
+            "j-pop",
+            "jpop",
+            "mandopop",
+            "k-pop",
+            "kpop",
+            "j-rock",
+            "anison",
+            "vocaloid"
+        ],
+        "MPB": [
+            "mpb"
+        ],
+        "Bossa Nova": [
+            "bossa nova"
+        ],
+        "Samba & Pagode": [
+            "samba & pagode",
+            "samba/pagode",
+            "samba",
+            "pagode",
+            "samba-canção"
+        ],
+        "Brazilian": [
+            "brazilian",
+            "brazilian music",
+            "brasilialainen musiikki",
+            "música brasileira",
+            "forró",
+            "sertanejo",
+            "axé",
+            "axé/forró",
+            "brazilian rock",
+            "funk carioca",
+            "baile funk"
+        ],
+        "Children's Music": [
+            "children's music",
+            "infantil",
+            "lasten musiikki"
+        ]
+    },
+    "combinedGenres": {
+        "soul & funk": [
+            "Soul",
+            "Funk"
+        ],
+        "soul and funk": [
+            "Soul",
+            "Funk"
+        ],
+        "blues rock": [
+            "Rock",
+            "Blues"
+        ],
+        "country rock": [
+            "Rock",
+            "Country"
+        ],
+        "folk rock": [
+            "Folk",
+            "Rock"
+        ],
+        "folk/rock": [
+            "Folk",
+            "Rock"
+        ],
+        "funk rock": [
+            "Funk",
+            "Rock"
+        ],
+        "jazz rock": [
+            "Jazz",
+            "Rock"
+        ],
+        "pop rock": [
+            "Pop",
+            "Rock"
+        ],
+        "pop/rock": [
+            "Pop",
+            "Rock"
+        ],
+        "rap rock": [
+            "Hip-Hop",
+            "Rock"
+        ],
+        "hard rock/metal": [
+            "Rock",
+            "Metal"
+        ],
+        "dance-pop": [
+            "Pop",
+            "Dance"
+        ],
+        "electropop": [
+            "Pop",
+            "Electronic"
+        ],
+        "synth-pop": [
+            "Pop",
+            "Electronic"
+        ],
+        "synthpop": [
+            "Pop",
+            "Electronic"
+        ],
+        "pop reggae": [
+            "Pop",
+            "Reggae"
+        ],
+        "jazz-funk": [
+            "Jazz",
+            "Funk"
+        ],
+        "latin jazz": [
+            "Jazz",
+            "Latin"
+        ],
+        "r&b/soul": [
+            "R&B",
+            "Soul"
+        ],
+        "samba soul": [
+            "Soul",
+            "Brazilian"
+        ],
+        "rap/funk brasileiro": [
+            "Hip-Hop",
+            "Brazilian"
+        ],
+        "funky/vocal/disco/club house": [
+            "Dance",
+            "Funk"
+        ],
+        "alternative rock rock electronic": [
+            "Alternative",
+            "Rock",
+            "Electronic"
+        ],
+        "alternative rock/house/brit pop/electro/ballad/contemporary r&b": [
+            "Alternative",
+            "Electronic",
+            "R&B"
+        ]
+    },
+    "fillerGenres": [
+        "vocal",
+        "instrumental",
+        "melodic",
+        "political",
+        "noisy",
+        "wild",
+        "uplifting",
+        "ethereal",
+        "worldwide",
+        "holiday",
+        "spoken word",
+        "united kingdom",
+        "laut.de",
+        "unknown",
+        "styles"
+    ]
+}

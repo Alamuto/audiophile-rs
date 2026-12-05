@@ -1,12 +1,17 @@
 //! Varredura, tags, capas, gêneros e organização da biblioteca.
-//!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
 
-// dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
+pub mod agrupar;
+pub mod capas;
+pub mod delimitado;
+pub mod generos;
+mod nomes_com_barra;
+pub mod observar;
+pub mod tags;
+pub mod varredura;
+
+// dependência ligada desde a R0; os eventos da biblioteca entram nela no passo do motor
 use core_model as _;
-use core_store as _;
 
-/// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "core-library";
 
 #[cfg(test)]

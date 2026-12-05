@@ -9,6 +9,10 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
+[[bin]]
+name = "audiophile"
+path = "src/bin/audiophile.rs"
+
 [dependencies]
 core-model = { path = "../core-model" }
 core-store = { path = "../core-store" }
@@ -18,3 +22,13 @@ core-pipeline = { path = "../core-pipeline" }
 core-meta = { path = "../core-meta" }
 slsk-client = { path = "../slsk-client" }
 sync = { path = "../sync" }
+tokio = { version = "1", default-features = false, features = ["sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.2"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+dirs = "7"

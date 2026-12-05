@@ -154,8 +154,32 @@ impl Command {
 /// Notícia do motor para quem estiver ouvindo (interface, celular).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Event {
-    RequestChanged { id: u64, state: RequestState },
-    PlaybackPosition { seconds: f64 },
+    RequestChanged {
+        id: u64,
+        state: RequestState,
+    },
+    PlaybackPosition {
+        seconds: f64,
+    },
+    /// Varredura de uma pasta da coleção andando. `total` é 0 enquanto lista os arquivos.
+    LibraryScanProgress {
+        folder: String,
+        done: u64,
+        total: u64,
+    },
+    /// Varredura terminada; a coleção mudou se `added + changed + removed > 0`.
+    LibraryScanFinished {
+        folder: String,
+        added: u64,
+        changed: u64,
+        removed: u64,
+        errors: u64,
+        millis: u64,
+    },
+    /// Algo deu errado fora de uma ação do usuário (pasta sumiu, observador caiu).
+    Problem {
+        message: String,
+    },
 }
 
 #[cfg(test)]

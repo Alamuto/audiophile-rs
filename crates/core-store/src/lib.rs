@@ -1,17 +1,600 @@
-//! SQLite (WAL, migrações) e busca (tantivy).
+//! SQLite (WAL, migrações) e busca de texto (FTS5 trigram) da biblioteca.
 //!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
+//! Um arquivo só para biblioteca, pedidos, Soulseek e sincronização (plano, A14). Nesta fase entra a
+//! biblioteca; as outras áreas chegam como migrações novas.
 
-// dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
-use core_model as _;
+use std::collections::{HashMap, HashSet};
+use std::path::Path;
+use std::time::Duration;
+
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
+
+pub mod texto;
+
+pub use texto::dobrar;
 
 /// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "core-store";
 
+/// Migrações em ordem. A posição + 1 é a versão gravada em `PRAGMA user_version`.
+const MIGRACOES: &[&str] = &[include_str!("../migracoes/0001_biblioteca.sql")];
+
+#[derive(Debug, thiserror::Error)]
+pub enum Erro {
+    #[error("banco: {0}")]
+    Sqlite(#[from] rusqlite::Error),
+    #[error("o banco é da versão {banco}, mais nova que este programa ({programa})")]
+    VersaoFutura { banco: u32, programa: u32 },
+}
+
+pub type Res<T> = Result<T, Erro>;
+
+/// Uma faixa como o núcleo a grava. Campos de várias vozes já vêm delimitados (`;a;;b;`).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Faixa {
+    pub caminho: String,
+    pub nome_arquivo: String,
+    pub tamanho: u64,
+    pub modificado_ns: i64,
+    pub criado_ns: i64,
+    pub titulo: String,
+    pub artistas: String,
+    pub artistas_album: String,
+    pub album: String,
+    pub generos: String,
+    pub compositores: String,
+    pub regente: String,
+    pub faixa_numero: u32,
+    pub faixa_total: u32,
+    pub disco_numero: u32,
+    pub disco_total: u32,
+    pub ano: u32,
+    pub bpm: u32,
+    pub tem_letra: bool,
+    pub nota: u32,
+    pub formato: String,
+    pub duracao_ms: u64,
+    pub kbps: u32,
+    pub taxa: u32,
+    pub bits: u32,
+    pub canais: u32,
+    pub rg_faixa_ganho: Option<f64>,
+    pub rg_faixa_pico: Option<f64>,
+    pub rg_album_ganho: Option<f64>,
+    pub rg_album_pico: Option<f64>,
+    pub chave_album: String,
+    pub chave_album2: String,
+    pub chave_album3: String,
+    pub chave_artistas: String,
+    pub capa: Option<Capa>,
+    pub capa_origem: String,
+    pub leitura_ok: bool,
+    pub leitura_erro: String,
+}
+
+/// Capa já guardada em disco pelo chamador; o banco registra só os dados dela.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Capa {
+    pub hash: String,
+    pub mime: String,
+    pub largura: u32,
+    pub altura: u32,
+    pub bytes: u64,
+}
+
+/// Tamanho e data de modificação: o que decide se um arquivo precisa ser relido.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Assinatura {
+    pub tamanho: u64,
+    pub modificado_ns: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Pasta {
+    pub id: i64,
+    pub caminho: String,
+    pub na_colecao: bool,
+}
+
+/// Resultado de busca: o bastante para uma linha de lista.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Achado {
+    pub id: i64,
+    pub caminho: String,
+    pub titulo: String,
+    pub artistas: String,
+    pub album: String,
+    pub ano: u32,
+    pub formato: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Contagens {
+    pub pastas: u64,
+    pub faixas: u64,
+    pub albuns: u64,
+    pub artistas: u64,
+    pub capas: u64,
+    pub sem_capa: u64,
+    pub com_erro: u64,
+    pub bytes: u64,
+    pub duracao_ms: u64,
+}
+
+pub struct Banco {
+    conn: Connection,
+}
+
+fn agora_s() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+impl Banco {
+    /// Abre (ou cria) o banco e aplica as migrações pendentes.
+    pub fn abrir(caminho: &Path) -> Res<Self> {
+        let conn = Connection::open(caminho)?;
+        conn.pragma_update(None, "journal_mode", "WAL")?;
+        conn.pragma_update(None, "synchronous", "NORMAL")?;
+        Self::preparar(conn)
+    }
+
+    /// Banco temporário, para testes.
+    pub fn em_memoria() -> Res<Self> {
+        Self::preparar(Connection::open_in_memory()?)
+    }
+
+    fn preparar(mut conn: Connection) -> Res<Self> {
+        conn.pragma_update(None, "foreign_keys", "ON")?;
+        conn.busy_timeout(Duration::from_secs(5))?;
+        migrar(&mut conn)?;
+        Ok(Self { conn })
+    }
+
+    pub fn versao(&self) -> Res<u32> {
+        Ok(self.conn.pragma_query_value(None, "user_version", |r| r.get(0))?)
+    }
+
+    pub fn adicionar_pasta(&self, caminho: &str) -> Res<i64> {
+        self.conn.execute(
+            "INSERT INTO pastas (caminho, adicionada_em) VALUES (?1, ?2) ON CONFLICT(caminho) DO NOTHING",
+            params![caminho, agora_s()],
+        )?;
+        Ok(self
+            .conn
+            .query_row("SELECT id FROM pastas WHERE caminho = ?1", [caminho], |r| r.get(0))?)
+    }
+
+    pub fn pastas(&self) -> Res<Vec<Pasta>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT id, caminho, na_colecao FROM pastas ORDER BY caminho")?;
+        let v = st
+            .query_map([], |r| {
+                Ok(Pasta {
+                    id: r.get(0)?,
+                    caminho: r.get(1)?,
+                    na_colecao: r.get(2)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Remove a pasta e, em cascata, as faixas dela.
+    pub fn remover_pasta(&mut self, id: i64) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        tx.execute(
+            "DELETE FROM faixas_busca WHERE rowid IN (SELECT id FROM faixas WHERE pasta_id = ?1)",
+            [id],
+        )?;
+        tx.execute("DELETE FROM pastas WHERE id = ?1", [id])?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Assinatura de cada faixa já indexada da pasta, para a varredura incremental.
+    pub fn assinaturas(&self, pasta_id: i64) -> Res<HashMap<String, Assinatura>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, tamanho, modificado_ns FROM faixas WHERE pasta_id = ?1")?;
+        let v = st
+            .query_map([pasta_id], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    Assinatura {
+                        tamanho: r.get::<_, i64>(1)? as u64,
+                        modificado_ns: r.get(2)?,
+                    },
+                ))
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Grava (ou regrava) faixas numa transação só, junto com a busca e as capas.
+    pub fn gravar_faixas(&mut self, pasta_id: i64, faixas: &[Faixa]) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        for f in faixas {
+            gravar(&tx, pasta_id, f)?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Tira faixas do banco (arquivo apagado ou movido para fora das pastas).
+    pub fn apagar_faixas(&mut self, caminhos: &[String]) -> Res<usize> {
+        let tx = self.conn.transaction()?;
+        let mut n = 0;
+        {
+            let mut id_de = tx.prepare_cached("SELECT id FROM faixas WHERE caminho = ?1")?;
+            let mut busca = tx.prepare_cached("DELETE FROM faixas_busca WHERE rowid = ?1")?;
+            let mut faixa = tx.prepare_cached("DELETE FROM faixas WHERE id = ?1")?;
+            for c in caminhos {
+                if let Some(id) = id_de.query_row([c], |r| r.get::<_, i64>(0)).optional()? {
+                    busca.execute([id])?;
+                    n += faixa.execute([id])?;
+                }
+            }
+        }
+        tx.execute(
+            "DELETE FROM capas WHERE hash NOT IN (SELECT capa FROM faixas WHERE capa IS NOT NULL)",
+            [],
+        )?;
+        tx.commit()?;
+        Ok(n)
+    }
+
+    /// Busca por pedaços de palavra, sem acento e sem diferenciar maiúsculas. Todas as palavras têm
+    /// de aparecer em algum campo (título, artistas, álbum, gêneros, nome do arquivo).
+    pub fn buscar(&self, consulta: &str, limite: usize) -> Res<Vec<Achado>> {
+        let palavras: Vec<String> = dobrar(consulta).split_whitespace().map(str::to_owned).collect();
+        if palavras.is_empty() {
+            return Ok(Vec::new());
+        }
+        // o trigram precisa de 3 letras; palavras menores filtram por LIKE sobre o mesmo texto
+        let (longas, curtas): (Vec<_>, Vec<_>) = palavras.into_iter().partition(|p| p.chars().count() >= 3);
+        let mut sql =
+            String::from("SELECT f.id, f.caminho, f.titulo, f.artistas, f.album, f.ano, f.formato FROM faixas f");
+        let mut args: Vec<String> = Vec::new();
+        if !longas.is_empty() {
+            sql.push_str(" JOIN faixas_busca b ON b.rowid = f.id WHERE faixas_busca MATCH ?");
+            args.push(
+                longas
+                    .iter()
+                    .map(|p| format!("\"{}\"", p.replace('"', "\"\"")))
+                    .collect::<Vec<_>>()
+                    .join(" AND "),
+            );
+        } else {
+            sql.push_str(" WHERE 1");
+        }
+        for c in curtas {
+            sql.push_str(" AND f.busca LIKE ? ESCAPE '\\'");
+            let c = c.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_");
+            args.push(format!("%{c}%"));
+        }
+        sql.push_str(" ORDER BY f.artistas_album, f.album, f.disco_numero, f.faixa_numero, f.nome_arquivo LIMIT ?");
+        let mut st = self.conn.prepare(&sql)?;
+        let mut valores: Vec<&dyn rusqlite::ToSql> = args.iter().map(|a| a as &dyn rusqlite::ToSql).collect();
+        let lim = limite as i64;
+        valores.push(&lim);
+        let v = st
+            .query_map(valores.as_slice(), |r| {
+                Ok(Achado {
+                    id: r.get(0)?,
+                    caminho: r.get(1)?,
+                    titulo: r.get(2)?,
+                    artistas: r.get(3)?,
+                    album: r.get(4)?,
+                    ano: r.get(5)?,
+                    formato: r.get(6)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    pub fn contagens(&self) -> Res<Contagens> {
+        let um = |sql: &str| -> Res<u64> { Ok(self.conn.query_row(sql, [], |r| r.get::<_, i64>(0))? as u64) };
+        Ok(Contagens {
+            pastas: um("SELECT COUNT(*) FROM pastas")?,
+            faixas: um("SELECT COUNT(*) FROM faixas")?,
+            albuns: um("SELECT COUNT(DISTINCT chave_album) FROM faixas WHERE chave_album <> ''")?,
+            artistas: um("SELECT COUNT(DISTINCT chave_artistas) FROM faixas WHERE chave_artistas <> ''")?,
+            capas: um("SELECT COUNT(*) FROM capas")?,
+            sem_capa: um("SELECT COUNT(*) FROM faixas WHERE capa IS NULL")?,
+            com_erro: um("SELECT COUNT(*) FROM faixas WHERE leitura_ok = 0")?,
+            bytes: um("SELECT COALESCE(SUM(tamanho), 0) FROM faixas")?,
+            duracao_ms: um("SELECT COALESCE(SUM(duracao_ms), 0) FROM faixas")?,
+        })
+    }
+
+    /// Caminhos que o usuário tirou da coleção; a varredura não os traz de volta.
+    pub fn removidas(&self) -> Res<HashSet<String>> {
+        let mut st = self.conn.prepare("SELECT caminho FROM faixas_removidas")?;
+        let v = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Tira faixas da coleção sem apagar os arquivos (Dopamine: "remover da coleção").
+    pub fn remover_da_colecao(&mut self, caminhos: &[String], agora_ns: i64) -> Res<usize> {
+        {
+            let tx = self.conn.transaction()?;
+            {
+                let mut st = tx
+                    .prepare_cached("INSERT OR REPLACE INTO faixas_removidas (caminho, removida_em) VALUES (?1, ?2)")?;
+                for c in caminhos {
+                    st.execute(params![c, agora_ns])?;
+                }
+            }
+            tx.commit()?;
+        }
+        self.apagar_faixas(caminhos)
+    }
+
+    /// Faixas com erro de leitura, para o diagnóstico.
+    pub fn erros(&self, limite: usize) -> Res<Vec<(String, String)>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, leitura_erro FROM faixas WHERE leitura_ok = 0 ORDER BY caminho LIMIT ?1")?;
+        let v = st
+            .query_map([limite as i64], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+}
+
+fn migrar(conn: &mut Connection) -> Res<()> {
+    let atual: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
+    let programa = MIGRACOES.len() as u32;
+    if atual > programa {
+        return Err(Erro::VersaoFutura { banco: atual, programa });
+    }
+    for (i, sql) in MIGRACOES.iter().enumerate().skip(atual as usize) {
+        let tx = conn.transaction()?;
+        tx.execute_batch(sql)?;
+        tx.pragma_update(None, "user_version", (i + 1) as u32)?;
+        tx.commit()?;
+    }
+    Ok(())
+}
+
+fn texto_de_busca(f: &Faixa) -> String {
+    let campos = [
+        &f.titulo,
+        &f.artistas,
+        &f.artistas_album,
+        &f.album,
+        &f.generos,
+        &f.compositores,
+        &f.nome_arquivo,
+    ];
+    dobrar(&campos.iter().map(|c| c.replace(';', " ")).collect::<Vec<_>>().join(" "))
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn gravar(tx: &Transaction, pasta_id: i64, f: &Faixa) -> Res<()> {
+    if let Some(c) = &f.capa {
+        tx.prepare_cached(
+            "INSERT INTO capas (hash, mime, largura, altura, bytes) VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(hash) DO NOTHING",
+        )?
+        .execute(params![c.hash, c.mime, c.largura, c.altura, c.bytes as i64])?;
+    }
+    let busca = texto_de_busca(f);
+    let id: i64 = tx
+        .prepare_cached(
+            "INSERT INTO faixas (
+                caminho, pasta_id, nome_arquivo, tamanho, modificado_ns, criado_ns, adicionada_em,
+                titulo, artistas, artistas_album, album, generos, compositores, regente,
+                faixa_numero, faixa_total, disco_numero, disco_total, ano, bpm, tem_letra, nota,
+                formato, duracao_ms, kbps, taxa, bits, canais,
+                rg_faixa_ganho, rg_faixa_pico, rg_album_ganho, rg_album_pico,
+                chave_album, chave_album2, chave_album3, chave_artistas, capa, capa_origem,
+                leitura_ok, leitura_erro, busca)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,
+                     ?23,?24,?25,?26,?27,?28,?29,?30,?31,?32,?33,?34,?35,?36,?37,?38,?39,?40,?41)
+             ON CONFLICT(caminho) DO UPDATE SET
+                pasta_id=excluded.pasta_id, nome_arquivo=excluded.nome_arquivo, tamanho=excluded.tamanho,
+                modificado_ns=excluded.modificado_ns, criado_ns=excluded.criado_ns,
+                titulo=excluded.titulo, artistas=excluded.artistas, artistas_album=excluded.artistas_album,
+                album=excluded.album, generos=excluded.generos, compositores=excluded.compositores,
+                regente=excluded.regente, faixa_numero=excluded.faixa_numero, faixa_total=excluded.faixa_total,
+                disco_numero=excluded.disco_numero, disco_total=excluded.disco_total, ano=excluded.ano,
+                bpm=excluded.bpm, tem_letra=excluded.tem_letra, nota=excluded.nota, formato=excluded.formato,
+                duracao_ms=excluded.duracao_ms, kbps=excluded.kbps, taxa=excluded.taxa, bits=excluded.bits,
+                canais=excluded.canais, rg_faixa_ganho=excluded.rg_faixa_ganho,
+                rg_faixa_pico=excluded.rg_faixa_pico, rg_album_ganho=excluded.rg_album_ganho,
+                rg_album_pico=excluded.rg_album_pico, chave_album=excluded.chave_album,
+                chave_album2=excluded.chave_album2, chave_album3=excluded.chave_album3,
+                chave_artistas=excluded.chave_artistas, capa=excluded.capa, capa_origem=excluded.capa_origem,
+                leitura_ok=excluded.leitura_ok, leitura_erro=excluded.leitura_erro, busca=excluded.busca
+             RETURNING id",
+        )?
+        .query_row(
+            params![
+                f.caminho,
+                pasta_id,
+                f.nome_arquivo,
+                f.tamanho as i64,
+                f.modificado_ns,
+                f.criado_ns,
+                agora_s(),
+                f.titulo,
+                f.artistas,
+                f.artistas_album,
+                f.album,
+                f.generos,
+                f.compositores,
+                f.regente,
+                f.faixa_numero,
+                f.faixa_total,
+                f.disco_numero,
+                f.disco_total,
+                f.ano,
+                f.bpm,
+                f.tem_letra,
+                f.nota,
+                f.formato,
+                f.duracao_ms as i64,
+                f.kbps,
+                f.taxa,
+                f.bits,
+                f.canais,
+                f.rg_faixa_ganho,
+                f.rg_faixa_pico,
+                f.rg_album_ganho,
+                f.rg_album_pico,
+                f.chave_album,
+                f.chave_album2,
+                f.chave_album3,
+                f.chave_artistas,
+                f.capa.as_ref().map(|c| c.hash.as_str()),
+                f.capa_origem,
+                f.leitura_ok,
+                f.leitura_erro,
+                busca,
+            ],
+            |r| r.get(0),
+        )?;
+    tx.prepare_cached("DELETE FROM faixas_busca WHERE rowid = ?1")?
+        .execute([id])?;
+    tx.prepare_cached("INSERT INTO faixas_busca (rowid, texto) VALUES (?1, ?2)")?
+        .execute(params![id, busca])?;
+    Ok(())
+}
+
 #[cfg(test)]
-mod tests {
+mod testes {
+    use super::*;
+
+    fn faixa(caminho: &str, titulo: &str, artista: &str, album: &str) -> Faixa {
+        Faixa {
+            caminho: caminho.into(),
+            nome_arquivo: caminho.rsplit(['/', '\\']).next().unwrap().into(),
+            tamanho: 100,
+            modificado_ns: 1,
+            titulo: titulo.into(),
+            artistas: format!(";{artista};"),
+            artistas_album: format!(";{artista};"),
+            album: album.into(),
+            chave_album: format!(";{album};;{};", artista.to_lowercase()),
+            chave_artistas: format!(";{};", artista.to_lowercase()),
+            formato: "flac".into(),
+            leitura_ok: true,
+            ..Default::default()
+        }
+    }
+
+    fn banco_com_tres() -> (Banco, i64) {
+        let mut b = Banco::em_memoria().unwrap();
+        let p = b.adicionar_pasta("D:\\m").unwrap();
+        b.gravar_faixas(
+            p,
+            &[
+                faixa("D:\\m\\a\\01.flac", "Airbag", "Radiohead", "OK Computer"),
+                faixa("D:\\m\\a\\02.flac", "Paranoid Android", "Radiohead", "OK Computer"),
+                faixa("D:\\m\\b\\01.flac", "Águas de Março", "Elis Regina", "Elis & Tom"),
+            ],
+        )
+        .unwrap();
+        (b, p)
+    }
+
     #[test]
-    fn module_name() {
-        assert_eq!(super::MODULE, "core-store");
+    fn migracoes_rodam_uma_vez_e_versao_fica_gravada() {
+        let dir = std::env::temp_dir().join(format!("audiophile-store-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let arq = dir.join("t.db");
+        let _ = std::fs::remove_file(&arq);
+        assert_eq!(Banco::abrir(&arq).unwrap().versao().unwrap(), MIGRACOES.len() as u32);
+        // reabrir não reaplica nada
+        assert_eq!(Banco::abrir(&arq).unwrap().versao().unwrap(), MIGRACOES.len() as u32);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn banco_de_versao_futura_e_recusado() {
+        let mut c = Connection::open_in_memory().unwrap();
+        c.pragma_update(None, "user_version", 99).unwrap();
+        assert!(matches!(migrar(&mut c), Err(Erro::VersaoFutura { banco: 99, .. })));
+    }
+
+    #[test]
+    fn busca_por_pedaco_sem_acento_e_por_varias_palavras() {
+        let (b, _) = banco_com_tres();
+        let t = |q: &str| -> Vec<String> { b.buscar(q, 10).unwrap().into_iter().map(|a| a.titulo).collect() };
+        assert_eq!(t("radiohead"), ["Airbag", "Paranoid Android"]);
+        assert_eq!(t("HEAD para"), ["Paranoid Android"]);
+        assert_eq!(t("aguas marco"), ["Águas de Março"]);
+        assert_eq!(t("elis & tom"), ["Águas de Março"]); // "&" e "tom" curtos filtram por LIKE
+        assert_eq!(t("ok"), ["Airbag", "Paranoid Android"]);
+        assert!(t("radiohead elis").is_empty());
+        assert!(t("   ").is_empty());
+        assert!(t("\"%_").is_empty()); // aspas e curingas não quebram nem casam tudo
+    }
+
+    #[test]
+    fn regravar_atualiza_e_apagar_tira_da_busca() {
+        let (mut b, p) = banco_com_tres();
+        let mut f = faixa("D:\\m\\a\\01.flac", "Airbag (remaster)", "Radiohead", "OK Computer");
+        f.tamanho = 200;
+        b.gravar_faixas(p, &[f]).unwrap();
+        assert_eq!(b.contagens().unwrap().faixas, 3);
+        assert_eq!(b.buscar("remaster", 5).unwrap().len(), 1);
+        assert_eq!(b.assinaturas(p).unwrap()["D:\\m\\a\\01.flac"].tamanho, 200);
+        assert_eq!(
+            b.apagar_faixas(&["D:\\m\\a\\01.flac".into(), "nao-existe".into()])
+                .unwrap(),
+            1
+        );
+        assert!(b.buscar("airbag", 5).unwrap().is_empty());
+        let c = b.contagens().unwrap();
+        assert_eq!((c.faixas, c.albuns, c.artistas), (2, 2, 2));
+    }
+
+    #[test]
+    fn capa_compartilhada_e_limpa_quando_ninguem_usa() {
+        let (mut b, p) = banco_com_tres();
+        let capa = Capa {
+            hash: "abc".into(),
+            mime: "image/jpeg".into(),
+            largura: 600,
+            altura: 600,
+            bytes: 1000,
+        };
+        let mut f1 = faixa("D:\\m\\c\\1.flac", "x", "Y", "Z");
+        f1.capa = Some(capa.clone());
+        let mut f2 = faixa("D:\\m\\c\\2.flac", "w", "Y", "Z");
+        f2.capa = Some(capa);
+        b.gravar_faixas(p, &[f1, f2]).unwrap();
+        assert_eq!(b.contagens().unwrap().capas, 1);
+        b.apagar_faixas(&["D:\\m\\c\\1.flac".into()]).unwrap();
+        assert_eq!(b.contagens().unwrap().capas, 1);
+        b.apagar_faixas(&["D:\\m\\c\\2.flac".into()]).unwrap();
+        assert_eq!(b.contagens().unwrap().capas, 0);
+    }
+
+    #[test]
+    fn remover_pasta_leva_as_faixas_e_a_busca() {
+        let (mut b, p) = banco_com_tres();
+        b.remover_pasta(p).unwrap();
+        assert_eq!(b.contagens().unwrap().faixas, 0);
+        assert!(b.buscar("radiohead", 5).unwrap().is_empty());
+        assert!(b.pastas().unwrap().is_empty());
+    }
+
+    #[test]
+    fn removida_da_colecao_fica_lembrada() {
+        let (mut b, _) = banco_com_tres();
+        let c = vec![r"D:\m\a\01.flac".to_string()];
+        assert_eq!(b.remover_da_colecao(&c, 1).unwrap(), 1);
+        assert!(b.removidas().unwrap().contains(&c[0]));
+        assert_eq!(b.contagens().unwrap().faixas, 2);
     }
 }

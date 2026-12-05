@@ -1,0 +1,113 @@
+//! Pacote de diagnóstico: um `.zip` com o que ajuda a entender um problema, para o usuário mandar.
+//! Leva logs, configuração e estatísticas do banco. Não leva o banco nem chaves: a configuração
+//! passa por `sem_segredos` antes de entrar.
+
+use std::io::Write;
+use std::path::{Path, PathBuf};
+
+use zip::write::SimpleFileOptions;
+
+use crate::Motor;
+
+/// Chaves cujo valor nunca sai da máquina, em qualquer nível do TOML.
+const SEGREDOS: &[&str] = &["senha", "password", "token", "chave", "key", "segredo", "secret"];
+
+/// Troca por "***" o valor de qualquer campo com nome de segredo.
+pub fn sem_segredos(v: &mut toml::Value) {
+    match v {
+        toml::Value::Table(t) => {
+            for (k, valor) in t.iter_mut() {
+                let k = k.to_lowercase();
+                if SEGREDOS.iter().any(|s| k.contains(s)) {
+                    *valor = toml::Value::String("***".into());
+                } else {
+                    sem_segredos(valor);
+                }
+            }
+        }
+        toml::Value::Array(a) => a.iter_mut().for_each(sem_segredos),
+        _ => {}
+    }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum ErroDiagnostico {
+    #[error("disco: {0}")]
+    Disco(#[from] std::io::Error),
+    #[error("zip: {0}")]
+    Zip(#[from] zip::result::ZipError),
+    #[error(transparent)]
+    Motor(#[from] crate::Erro),
+}
+
+/// Monta o pacote em `saida` e devolve o caminho.
+pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
+    if let Some(pai) = saida.parent() {
+        std::fs::create_dir_all(pai)?;
+    }
+    let mut z = zip::ZipWriter::new(std::fs::File::create(saida)?);
+    let op = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+
+    let mut cfg = toml::Value::try_from(motor.config()).expect("config sempre serializa");
+    sem_segredos(&mut cfg);
+    z.start_file("config.toml", op)?;
+    z.write_all(toml::to_string_pretty(&cfg).unwrap_or_default().as_bytes())?;
+
+    let (contagens, versao, erros) = motor.com_banco(|b| Ok((b.contagens()?, b.versao()?, b.erros(200)?)))?;
+    let resumo = serde_json::json!({
+        "programa": env!("CARGO_PKG_VERSION"),
+        "sistema": std::env::consts::OS,
+        "arquitetura": std::env::consts::ARCH,
+        "versao_do_banco": versao,
+        "pastas": contagens.pastas,
+        "faixas": contagens.faixas,
+        "albuns": contagens.albuns,
+        "artistas": contagens.artistas,
+        "capas": contagens.capas,
+        "faixas_sem_capa": contagens.sem_capa,
+        "faixas_com_erro": contagens.com_erro,
+        "bytes": contagens.bytes,
+        "duracao_ms": contagens.duracao_ms,
+        "erros_de_leitura": erros.iter().map(|(c, e)| serde_json::json!({"arquivo": c, "erro": e})).collect::<Vec<_>>(),
+    });
+    z.start_file("resumo.json", op)?;
+    z.write_all(serde_json::to_string_pretty(&resumo).unwrap_or_default().as_bytes())?;
+
+    let dir_logs = motor.locais().logs();
+    if let Ok(entradas) = std::fs::read_dir(&dir_logs) {
+        let mut logs: Vec<PathBuf> = entradas
+            .filter_map(Result::ok)
+            .map(|e| e.path())
+            .filter(|p| {
+                p.file_name()
+                    .is_some_and(|n| n.to_string_lossy().starts_with(crate::logs::PREFIXO))
+            })
+            .collect();
+        logs.sort();
+        for p in logs {
+            if let (Some(nome), Ok(bytes)) = (p.file_name(), std::fs::read(&p)) {
+                z.start_file(format!("logs/{}", nome.to_string_lossy()), op)?;
+                z.write_all(&bytes)?;
+            }
+        }
+    }
+    z.finish()?;
+    Ok(saida.to_path_buf())
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn segredos_nao_saem() {
+        let mut v: toml::Value = toml::from_str(
+            "nome = 'x'\n[conta]\nsenha = 'abc'\napi_key = 'k'\n[[aparelhos]]\ntoken = 't'\nnome = 'cel'\n",
+        )
+        .unwrap();
+        sem_segredos(&mut v);
+        let s = toml::to_string(&v).unwrap();
+        assert!(!s.contains("abc") && !s.contains("'k'") && !s.contains("\"k\"") && !s.contains("\"t\""));
+        assert!(s.contains("cel"));
+    }
+}
