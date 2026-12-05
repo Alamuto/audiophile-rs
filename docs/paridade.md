@@ -1,0 +1,715 @@
+# Matriz de paridade
+
+Gerada por `tools/paridade.py` a partir do código dos apps atuais. Uma linha por configuração ou
+funcionalidade. Estados:
+
+- **pendente**: ainda por fazer;
+- **feita**: pronta, com o teste que prova na nota;
+- **absorvida**: o mecanismo some e o efeito fica (seção 5.6 do plano);
+- **descartada**: obsoleta em 2026, podada de propósito, com a justificativa na nota. Critério: só sai o
+  que ninguém espera de um app de música e Soulseek moderno (herança do IRC, opções da janela GTK,
+  contornos de defeitos antigos). Na dúvida, fica. Autorizado pelo usuário em 04/12/2026; reverter é
+  trocar o estado no CSV.
+
+Nenhuma fase termina com linha pendente da própria fase.
+
+**Total: 616 linhas.** Edite o estado e a nota em `paridade.csv`; rodar o script de novo preserva
+o que foi marcado.
+
+## Por fase
+
+| Fase | Linhas |
+|---|---|
+| R2 — Player | 180 |
+| R3 — Soulseek | 190 |
+| R3s — Soulseek social | 41 |
+| R4 — Esteira | 107 |
+| R5 — Rede e sync | 24 |
+| R6 — Celular | 69 |
+| R7 — Acabamento | 3 |
+| pós-R9 — Depois do aceite | 2 |
+
+## Por origem
+
+| Origem | Linhas | Pendentes | Absorvidas | Descartadas |
+|---|---|---|---|---|
+| dopamine | 186 | 154 | 32 | 0 |
+| nicotine | 233 | 147 | 70 | 16 |
+| auxio | 69 | 64 | 4 | 1 |
+| audiophile | 56 | 46 | 10 | 0 |
+| hub | 63 | 46 | 17 | 0 |
+| syncthing | 6 | 6 | 0 | 0 |
+| tailscale | 3 | 3 | 0 | 0 |
+
+## Descartadas
+
+| ID | Item | Por quê |
+|---|---|---|
+| `NIC-words-censored` | `words.censored` | censura das próprias mensagens; uso raríssimo, filtro de palavras-chave cobre |
+| `NIC-words-autoreplaced` | `words.autoreplaced` | substituição automática de palavras no chat; o corretor do sistema cobre |
+| `NIC-words-censorwords` | `words.censorwords` | liga a censura acima (descartada) |
+| `NIC-words-replacewords` | `words.replacewords` | lista da substituição automática de palavras (descartada) |
+| `NIC-ui-tabmain` | `ui.tabmain` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabrooms` | `ui.tabrooms` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabprivate` | `ui.tabprivate` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabinfo` | `ui.tabinfo` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabbrowse` | `ui.tabbrowse` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabsearch` | `ui.tabsearch` | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-speechenabled` | `ui.speechenabled` | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechprivate` | `ui.speechprivate` | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechrooms` | `ui.speechrooms` | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechcommand` | `ui.speechcommand` | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-urls-protocols` | `urls.protocols` | manipuladores de protocolo por app; o sistema abre os links |
+| `NIC-ctcp-enable` | `ctcp.enable` | CTCP é herança do IRC (respostas de versão/ping por chat); clientes atuais ignoram |
+| `AUX-force-reload-workaround` | `force_reload_workaround` | contorno de um defeito antigo do Android; a biblioteca nova não precisa |
+
+## dopamine
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `DOP-language` | configuração | `language` | R2 | pendente |  |
+| `DOP-checkforupdates` | configuração | `checkForUpdates` | R2 | pendente |  |
+| `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R2 | pendente |  |
+| `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | pendente |  |
+| `DOP-fontsize` | configuração | `fontSize` | R2 | pendente |  |
+| `DOP-theme` | configuração | `theme` | R2 | pendente |  |
+| `DOP-showwelcome` | configuração | `showWelcome` | R2 | absorvida | primeira execução guiada (R7) |
+| `DOP-followsystemtheme` | configuração | `followSystemTheme` | R2 | pendente |  |
+| `DOP-uselightbackgroundtheme` | configuração | `useLightBackgroundTheme` | R2 | pendente |  |
+| `DOP-followsystemcolor` | configuração | `followSystemColor` | R2 | pendente |  |
+| `DOP-followalbumcovercolor` | configuração | `followAlbumCoverColor` | R2 | pendente |  |
+| `DOP-skipremovedfilesduringrefresh` | configuração | `skipRemovedFilesDuringRefresh` | R2 | pendente |  |
+| `DOP-downloadmissingalbumcovers` | configuração | `downloadMissingAlbumCovers` | R2 | pendente |  |
+| `DOP-showartistimages` | configuração | `showArtistImages` | R2 | pendente |  |
+| `DOP-showartistimagesasbackground` | configuração | `showArtistImagesAsBackground` | R2 | pendente |  |
+| `DOP-showallfoldersincollection` | configuração | `showAllFoldersInCollection` | R2 | pendente |  |
+| `DOP-refreshcollectionautomatically` | configuração | `refreshCollectionAutomatically` | R2 | pendente |  |
+| `DOP-albumsrightpanewidthpercent` | configuração | `albumsRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-foldersleftpanewidthpercent` | configuração | `foldersLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-artistsleftpanewidthpercent` | configuração | `artistsLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-artistsrightpanewidthpercent` | configuração | `artistsRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-genresleftpanewidthpercent` | configuração | `genresLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-genresrightpanewidthpercent` | configuração | `genresRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-playlistsleftpanewidthpercent` | configuração | `playlistsLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-playlistsrightpanewidthpercent` | configuração | `playlistsRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-volume` | configuração | `volume` | R2 | pendente |  |
+| `DOP-selectedcollectionpage` | configuração | `selectedCollectionPage` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-folderstabopenedfolder` | configuração | `foldersTabOpenedFolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-folderstabopenedsubfolder` | configuração | `foldersTabOpenedSubfolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-folderstabselectedtrackorder` | configuração | `foldersTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-albumstabselectedalbum` | configuração | `albumsTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-albumstabselectedalbumorder` | configuração | `albumsTabSelectedAlbumOrder` | R2 | pendente |  |
+| `DOP-albumstabselectedtrackorder` | configuração | `albumsTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-artiststabselectedartisttype` | configuração | `artistsTabSelectedArtistType` | R2 | pendente |  |
+| `DOP-artiststabselectedartist` | configuração | `artistsTabSelectedArtist` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-artiststabselectedartistorder` | configuração | `artistsTabSelectedArtistOrder` | R2 | pendente |  |
+| `DOP-artiststabselectedalbum` | configuração | `artistsTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-artiststabselectedalbumorder` | configuração | `artistsTabSelectedAlbumOrder` | R2 | pendente |  |
+| `DOP-artiststabselectedtrackorder` | configuração | `artistsTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-genrestabselectedgenre` | configuração | `genresTabSelectedGenre` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-genrestabselectedalbum` | configuração | `genresTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-genrestabselectedgenreorder` | configuração | `genresTabSelectedGenreOrder` | R2 | pendente |  |
+| `DOP-genrestabselectedalbumorder` | configuração | `genresTabSelectedAlbumOrder` | R2 | pendente |  |
+| `DOP-genrestabselectedtrackorder` | configuração | `genresTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-enablediscordrichpresence` | configuração | `enableDiscordRichPresence` | R2 | pendente |  |
+| `DOP-enablelastfmscrobbling` | configuração | `enableLastFmScrobbling` | R2 | pendente |  |
+| `DOP-enablelistenbrainzscrobbling` | configuração | `enableListenbrainzScrobbling` | R2 | pendente |  |
+| `DOP-playliststabselectedplaylistfolder` | configuração | `playlistsTabSelectedPlaylistFolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-playliststabselectedplaylist` | configuração | `playlistsTabSelectedPlaylist` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-playliststabselectedplaylistorder` | configuração | `playlistsTabSelectedPlaylistOrder` | R2 | pendente |  |
+| `DOP-playliststabselectedtrackorder` | configuração | `playlistsTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-showiconinnotificationarea` | configuração | `showIconInNotificationArea` | R2 | pendente |  |
+| `DOP-minimizetonotificationarea` | configuração | `minimizeToNotificationArea` | R2 | pendente |  |
+| `DOP-closetonotificationarea` | configuração | `closeToNotificationArea` | R2 | pendente |  |
+| `DOP-invertnotificationareaiconcolor` | configuração | `invertNotificationAreaIconColor` | R2 | pendente |  |
+| `DOP-showartistspage` | configuração | `showArtistsPage` | R2 | pendente |  |
+| `DOP-showgenrespage` | configuração | `showGenresPage` | R2 | pendente |  |
+| `DOP-showalbumspage` | configuração | `showAlbumsPage` | R2 | pendente |  |
+| `DOP-showtrackspage` | configuração | `showTracksPage` | R2 | pendente |  |
+| `DOP-showplaylistspage` | configuração | `showPlaylistsPage` | R2 | pendente |  |
+| `DOP-showfolderspage` | configuração | `showFoldersPage` | R2 | pendente |  |
+| `DOP-showrating` | configuração | `showRating` | R2 | pendente |  |
+| `DOP-saveratingtoaudiofiles` | configuração | `saveRatingToAudioFiles` | R2 | pendente |  |
+| `DOP-trackspagevisiblecolumns` | configuração | `tracksPageVisibleColumns` | R2 | pendente |  |
+| `DOP-trackspagecolumnsorder` | configuração | `tracksPageColumnsOrder` | R2 | pendente |  |
+| `DOP-lastfmusername` | configuração | `lastFmUsername` | R2 | pendente |  |
+| `DOP-lastfmpassword` | configuração | `lastFmPassword` | R2 | absorvida | login do Last.fm pelo navegador; o app nunca guarda a senha |
+| `DOP-lastfmsessionkey` | configuração | `lastFmSessionKey` | R2 | pendente |  |
+| `DOP-listenbrainzusername` | configuração | `listenbrainzUsername` | R2 | pendente |  |
+| `DOP-listenbrainztoken` | configuração | `listenbrainzToken` | R2 | pendente |  |
+| `DOP-showlove` | configuração | `showLove` | R2 | pendente |  |
+| `DOP-showalbumonnowplayingpage` | configuração | `showAlbumOnNowPlayingPage` | R2 | pendente |  |
+| `DOP-showyearonnowplayingpage` | configuração | `showYearOnNowPlayingPage` | R2 | pendente |  |
+| `DOP-downloadartistinformationfromlastfm` | configuração | `downloadArtistInformationFromLastFm` | R2 | pendente |  |
+| `DOP-downloadlyricsonline` | configuração | `downloadLyricsOnline` | R2 | pendente |  |
+| `DOP-showwaveprogress` | configuração | `showWaveProgress` | R2 | pendente |  |
+| `DOP-usethicksliders` | configuração | `useThickSliders` | R2 | pendente |  |
+| `DOP-showaudiovisualizer` | configuração | `showAudioVisualizer` | R2 | pendente |  |
+| `DOP-audiovisualizerstyle` | configuração | `audioVisualizerStyle` | R2 | pendente |  |
+| `DOP-audiovisualizerframerate` | configuração | `audioVisualizerFrameRate` | R2 | pendente |  |
+| `DOP-keepplaybackcontrolsvisibleonnowplayingpage` | configuração | `keepPlaybackControlsVisibleOnNowPlayingPage` | R2 | pendente |  |
+| `DOP-showstopbutton` | configuração | `showStopButton` | R2 | pendente |  |
+| `DOP-albumsdefinedbytitleandartist` | configuração | `albumsDefinedByTitleAndArtist` | R2 | pendente |  |
+| `DOP-albumsdefinedbytitle` | configuração | `albumsDefinedByTitle` | R2 | pendente |  |
+| `DOP-albumsdefinedbyfolders` | configuração | `albumsDefinedByFolders` | R2 | pendente |  |
+| `DOP-playbackcontrolsloop` | configuração | `playbackControlsLoop` | R2 | pendente |  |
+| `DOP-playbackcontrolsshuffle` | configuração | `playbackControlsShuffle` | R2 | pendente |  |
+| `DOP-rememberplaybackstateafterrestart` | configuração | `rememberPlaybackStateAfterRestart` | R2 | pendente |  |
+| `DOP-artistsplitseparators` | configuração | `artistSplitSeparators` | R2 | pendente |  |
+| `DOP-artistsplitexceptions` | configuração | `artistSplitExceptions` | R2 | pendente |  |
+| `DOP-sortprefixes` | configuração | `sortPrefixes` | R2 | pendente |  |
+| `DOP-playertype` | configuração | `playerType` | R2 | absorvida | um só player, com modos completa, capa e mini |
+| `DOP-fullplayerpositionsizemaximized` | configuração | `fullPlayerPositionSizeMaximized` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-coverplayerposition` | configuração | `coverPlayerPosition` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `DOP-usegaplessplayback` | configuração | `useGaplessPlayback` | R2 | pendente |  |
+| `DOP-usecrossfade` | configuração | `useCrossfade` | R2 | pendente |  |
+| `DOP-crossfadeduration` | configuração | `crossfadeDuration` | R2 | pendente |  |
+| `DOP-preferredaudiooutputdeviceid` | configuração | `preferredAudioOutputDeviceId` | R2 | pendente |  |
+| `DOP-audioequalizerenabled` | configuração | `audioEqualizerEnabled` | R2 | pendente |  |
+| `DOP-audioequalizerpreset` | configuração | `audioEqualizerPreset` | R2 | pendente |  |
+| `DOP-audioequalizergains` | configuração | `audioEqualizerGains` | R2 | pendente |  |
+| `DOP-usereplaygainnormalization` | configuração | `useReplayGainNormalization` | R2 | pendente |  |
+| `DOP-replaygainmode` | configuração | `replayGainMode` | R2 | pendente |  |
+| `DOP-replaygainpreamp` | configuração | `replayGainPreAmp` | R2 | pendente |  |
+| `DOP-replaygainpreventclipping` | configuração | `replayGainPreventClipping` | R2 | pendente |  |
+| `DOP-logreplaygainattrackstart` | configuração | `logReplayGainAtTrackStart` | R2 | absorvida | registro estruturado com pacote de diagnóstico |
+| `DOP-jumptoplayingsong` | configuração | `jumpToPlayingSong` | R2 | pendente |  |
+| `DOP-rememberscrollposition` | configuração | `rememberScrollPosition` | R2 | pendente |  |
+| `DOP-usefuzzysearch` | configuração | `useFuzzySearch` | R2 | pendente |  |
+| `DOP-hideduplicatetracks` | configuração | `hideDuplicateTracks` | R2 | pendente |  |
+| `DOP-normalizegenresautomatically` | configuração | `normalizeGenresAutomatically` | R4 | pendente |  |
+| `DOP-curatecollectionautomatically` | configuração | `curateCollectionAutomatically` | R4 | pendente |  |
+| `DOP-enableaudiofilointegration` | configuração | `enableAudiofiloIntegration` | R2 | absorvida | a integração é o próprio app |
+| `DOP-audiofilosounds` | configuração | `audiofiloSounds` | R4 | pendente |  |
+| `DOP-showsquareimages` | configuração | `showSquareImages` | R2 | pendente |  |
+| `DOP-usecompactyearview` | configuração | `useCompactYearView` | R2 | pendente |  |
+| `DOP-albumcoversize` | configuração | `albumCoverSize` | R2 | pendente |  |
+| `DOP-playlistcoversize` | configuração | `playlistCoverSize` | R2 | pendente |  |
+| `DOP-usecompacttracklistview` | configuração | `useCompactTrackListView` | R2 | pendente |  |
+| `DOP-usecompacttotalduration` | configuração | `useCompactTotalDuration` | R2 | pendente |  |
+| `DOP-showalbumartondockicon` | configuração | `showAlbumArtOnDockIcon` | R2 | pendente |  |
+| `DOP-miniplayeralwaysontop` | configuração | `miniPlayerAlwaysOnTop` | R2 | pendente |  |
+| `DOP-miniplayerlockposition` | configuração | `miniPlayerLockPosition` | R2 | pendente |  |
+| `DOP-miniplayeralwaysshowsong` | configuração | `miniPlayerAlwaysShowSong` | R2 | pendente |  |
+| `DOP-showrichlyrics` | configuração | `showRichLyrics` | R2 | pendente |  |
+| `DOP-richlyricslinecount` | configuração | `richLyricsLineCount` | R2 | pendente |  |
+| `DOP-richlyricsfontsize` | configuração | `richLyricsFontSize` | R2 | pendente |  |
+| `DOP-showrefreshnotificationatstartup` | configuração | `showRefreshNotificationAtStartup` | R2 | pendente |  |
+| `DOP-album` | serviço | `album` | R2 | pendente |  |
+| `DOP-album-accent-color` | serviço | `album-accent-color` | R2 | pendente |  |
+| `DOP-album-artwork-cache` | serviço | `album-artwork-cache` | R2 | pendente |  |
+| `DOP-appearance` | serviço | `appearance` | R2 | pendente |  |
+| `DOP-application` | serviço | `application` | R2 | pendente |  |
+| `DOP-artist` | serviço | `artist` | R2 | pendente |  |
+| `DOP-artist-artwork-cache` | serviço | `artist-artwork-cache` | R2 | pendente |  |
+| `DOP-artist-information` | serviço | `artist-information` | R2 | pendente |  |
+| `DOP-audio-output-device` | serviço | `audio-output-device` | R2 | pendente |  |
+| `DOP-audio-visualizer` | serviço | `audio-visualizer` | R2 | pendente |  |
+| `DOP-audiofilo` | serviço | `audiofilo` | R4 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-collection` | serviço | `collection` | R2 | pendente |  |
+| `DOP-collection-navigation` | serviço | `collection-navigation` | R2 | pendente |  |
+| `DOP-curation` | serviço | `curation` | R4 | pendente |  |
+| `DOP-dialog` | serviço | `dialog` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-discord` | serviço | `discord` | R2 | pendente |  |
+| `DOP-dock` | serviço | `dock` | R2 | pendente |  |
+| `DOP-equalizer` | serviço | `equalizer` | R2 | pendente |  |
+| `DOP-event-listener` | serviço | `event-listener` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-file` | serviço | `file` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-folder` | serviço | `folder` | R2 | pendente |  |
+| `DOP-genre` | serviço | `genre` | R2 | pendente |  |
+| `DOP-indexing` | serviço | `indexing` | R2 | pendente |  |
+| `DOP-lifetime` | serviço | `lifetime` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-lyrics` | serviço | `lyrics` | R2 | pendente |  |
+| `DOP-media-session` | serviço | `media-session` | R2 | pendente |  |
+| `DOP-metadata` | serviço | `metadata` | R2 | pendente |  |
+| `DOP-navigation` | serviço | `navigation` | R2 | pendente |  |
+| `DOP-notification` | serviço | `notification` | R2 | pendente |  |
+| `DOP-now-playing-navigation` | serviço | `now-playing-navigation` | R2 | pendente |  |
+| `DOP-playback` | serviço | `playback` | R2 | pendente |  |
+| `DOP-playback-indication` | serviço | `playback-indication` | R2 | pendente |  |
+| `DOP-playback-information` | serviço | `playback-information` | R2 | pendente |  |
+| `DOP-player-switcher` | serviço | `player-switcher` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-playlist` | serviço | `playlist` | R2 | pendente |  |
+| `DOP-playlist-folder` | serviço | `playlist-folder` | R2 | pendente |  |
+| `DOP-playlist-session` | serviço | `playlist-session` | R2 | pendente |  |
+| `DOP-rating-backup` | serviço | `rating-backup` | R2 | pendente |  |
+| `DOP-scrobbling` | serviço | `scrobbling` | R2 | pendente |  |
+| `DOP-scroll-position` | serviço | `scroll-position` | R2 | pendente |  |
+| `DOP-search` | serviço | `search` | R2 | pendente |  |
+| `DOP-semantic-zoom` | serviço | `semantic-zoom` | R2 | pendente |  |
+| `DOP-track` | serviço | `track` | R2 | pendente |  |
+| `DOP-track-columns` | serviço | `track-columns` | R2 | pendente |  |
+| `DOP-translator` | serviço | `translator` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `DOP-tray` | serviço | `tray` | R2 | pendente |  |
+| `DOP-update` | serviço | `update` | R2 | pendente |  |
+| `DOP-welcome` | serviço | `welcome` | R2 | pendente |  |
+| `DOP-collection-2` | tela | `collection` | R2 | pendente |  |
+| `DOP-coverplayer` | tela | `coverplayer` | R2 | pendente |  |
+| `DOP-highlights` | tela | `highlights` | R2 | pendente |  |
+| `DOP-information` | tela | `information` | R2 | pendente |  |
+| `DOP-loading` | tela | `loading` | R2 | pendente |  |
+| `DOP-managecollection` | tela | `managecollection` | R2 | pendente |  |
+| `DOP-nowplaying` | tela | `nowplaying` | R2 | pendente |  |
+| `DOP-settings` | tela | `settings` | R2 | pendente |  |
+| `DOP-soulseek` | tela | `soulseek` | R4 | pendente |  |
+| `DOP-welcome-2` | tela | `welcome` | R2 | pendente |  |
+
+## nicotine
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `NIC-server-server` | opção [server] | `server.server` | R3 | pendente |  |
+| `NIC-server-login` | opção [server] | `server.login` | R3 | pendente |  |
+| `NIC-server-passw` | opção [server] | `server.passw` | R3 | pendente |  |
+| `NIC-server-interface` | opção [server] | `server.interface` | R3 | pendente |  |
+| `NIC-server-autosearch` | opção [server] | `server.autosearch` | R3 | pendente |  |
+| `NIC-server-autoreply` | opção [server] | `server.autoreply` | R3 | pendente |  |
+| `NIC-server-portrange` | opção [server] | `server.portrange` | R3 | pendente |  |
+| `NIC-server-upnp` | opção [server] | `server.upnp` | R3 | pendente |  |
+| `NIC-server-auto-connect-startup` | opção [server] | `server.auto_connect_startup` | R3 | pendente |  |
+| `NIC-server-userlist` | opção [server] | `server.userlist` | R3 | pendente |  |
+| `NIC-server-banlist` | opção [server] | `server.banlist` | R3 | pendente |  |
+| `NIC-server-ignorelist` | opção [server] | `server.ignorelist` | R3 | pendente |  |
+| `NIC-server-ipignorelist` | opção [server] | `server.ipignorelist` | R3 | pendente |  |
+| `NIC-server-ipblocklist` | opção [server] | `server.ipblocklist` | R3 | pendente |  |
+| `NIC-server-autojoin` | opção [server] | `server.autojoin` | R3 | pendente |  |
+| `NIC-server-autoaway` | opção [server] | `server.autoaway` | R3 | pendente |  |
+| `NIC-server-away` | opção [server] | `server.away` | R3 | pendente |  |
+| `NIC-server-private-chatrooms` | opção [server] | `server.private_chatrooms` | R3 | pendente |  |
+| `NIC-transfers-incompletedir` | opção [transfers] | `transfers.incompletedir` | R3 | pendente |  |
+| `NIC-transfers-downloaddir` | opção [transfers] | `transfers.downloaddir` | R3 | pendente |  |
+| `NIC-transfers-uploaddir` | opção [transfers] | `transfers.uploaddir` | R3 | pendente |  |
+| `NIC-transfers-usernamesubfolders` | opção [transfers] | `transfers.usernamesubfolders` | R3 | pendente |  |
+| `NIC-transfers-shared` | opção [transfers] | `transfers.shared` | R3 | pendente |  |
+| `NIC-transfers-buddyshared` | opção [transfers] | `transfers.buddyshared` | R3 | pendente |  |
+| `NIC-transfers-trustedshared` | opção [transfers] | `transfers.trustedshared` | R3 | pendente |  |
+| `NIC-transfers-share-filters` | opção [transfers] | `transfers.share_filters` | R3 | pendente |  |
+| `NIC-transfers-uploadbandwidth` | opção [transfers] | `transfers.uploadbandwidth` | R3 | pendente |  |
+| `NIC-transfers-use-upload-speed-limit` | opção [transfers] | `transfers.use_upload_speed_limit` | R3 | pendente |  |
+| `NIC-transfers-uploadlimit` | opção [transfers] | `transfers.uploadlimit` | R3 | pendente |  |
+| `NIC-transfers-uploadlimitalt` | opção [transfers] | `transfers.uploadlimitalt` | R3 | pendente |  |
+| `NIC-transfers-use-download-speed-limit` | opção [transfers] | `transfers.use_download_speed_limit` | R3 | pendente |  |
+| `NIC-transfers-downloadlimit` | opção [transfers] | `transfers.downloadlimit` | R3 | pendente |  |
+| `NIC-transfers-downloadlimitalt` | opção [transfers] | `transfers.downloadlimitalt` | R3 | pendente |  |
+| `NIC-transfers-preferfriends` | opção [transfers] | `transfers.preferfriends` | R3 | pendente |  |
+| `NIC-transfers-useupslots` | opção [transfers] | `transfers.useupslots` | R3 | pendente |  |
+| `NIC-transfers-uploadslots` | opção [transfers] | `transfers.uploadslots` | R3 | pendente |  |
+| `NIC-transfers-afterfinish` | opção [transfers] | `transfers.afterfinish` | R3 | absorvida | a esteira processa o download; ganchos próprios via plugins (pós-R9) |
+| `NIC-transfers-afterfolder` | opção [transfers] | `transfers.afterfolder` | R3 | absorvida | a esteira processa o álbum; ganchos próprios via plugins (pós-R9) |
+| `NIC-transfers-fifoqueue` | opção [transfers] | `transfers.fifoqueue` | R3 | pendente |  |
+| `NIC-transfers-usecustomban` | opção [transfers] | `transfers.usecustomban` | R3 | pendente |  |
+| `NIC-transfers-limitby` | opção [transfers] | `transfers.limitby` | R3 | pendente |  |
+| `NIC-transfers-customban` | opção [transfers] | `transfers.customban` | R3 | pendente |  |
+| `NIC-transfers-usecustomgeoblock` | opção [transfers] | `transfers.usecustomgeoblock` | R3 | pendente |  |
+| `NIC-transfers-customgeoblock` | opção [transfers] | `transfers.customgeoblock` | R3 | pendente |  |
+| `NIC-transfers-queuelimit` | opção [transfers] | `transfers.queuelimit` | R3 | pendente |  |
+| `NIC-transfers-filelimit` | opção [transfers] | `transfers.filelimit` | R3 | pendente |  |
+| `NIC-transfers-reveal-buddy-shares` | opção [transfers] | `transfers.reveal_buddy_shares` | R3 | pendente |  |
+| `NIC-transfers-reveal-trusted-shares` | opção [transfers] | `transfers.reveal_trusted_shares` | R3 | pendente |  |
+| `NIC-transfers-friendsnolimits` | opção [transfers] | `transfers.friendsnolimits` | R3 | pendente |  |
+| `NIC-transfers-groupdownloads` | opção [transfers] | `transfers.groupdownloads` | R3 | pendente |  |
+| `NIC-transfers-groupuploads` | opção [transfers] | `transfers.groupuploads` | R3 | pendente |  |
+| `NIC-transfers-geoblock` | opção [transfers] | `transfers.geoblock` | R3 | pendente |  |
+| `NIC-transfers-geoblockcc` | opção [transfers] | `transfers.geoblockcc` | R3 | pendente |  |
+| `NIC-transfers-remotedownloads` | opção [transfers] | `transfers.remotedownloads` | R3 | pendente |  |
+| `NIC-transfers-uploadallowed` | opção [transfers] | `transfers.uploadallowed` | R3 | pendente |  |
+| `NIC-transfers-autoclear-downloads` | opção [transfers] | `transfers.autoclear_downloads` | R3 | pendente |  |
+| `NIC-transfers-autoclear-uploads` | opção [transfers] | `transfers.autoclear_uploads` | R3 | pendente |  |
+| `NIC-transfers-rescanonstartup` | opção [transfers] | `transfers.rescanonstartup` | R3 | pendente |  |
+| `NIC-transfers-rescan-shares-daily` | opção [transfers] | `transfers.rescan_shares_daily` | R3 | pendente |  |
+| `NIC-transfers-rescan-shares-hour` | opção [transfers] | `transfers.rescan_shares_hour` | R3 | pendente |  |
+| `NIC-transfers-enablefilters` | opção [transfers] | `transfers.enablefilters` | R3 | pendente |  |
+| `NIC-transfers-downloadfilters` | opção [transfers] | `transfers.downloadfilters` | R3 | pendente |  |
+| `NIC-transfers-download-doubleclick` | opção [transfers] | `transfers.download_doubleclick` | R3 | pendente |  |
+| `NIC-transfers-upload-doubleclick` | opção [transfers] | `transfers.upload_doubleclick` | R3 | pendente |  |
+| `NIC-transfers-expand-downloads` | opção [transfers] | `transfers.expand_downloads` | R3 | pendente |  |
+| `NIC-transfers-expand-uploads` | opção [transfers] | `transfers.expand_uploads` | R3 | pendente |  |
+| `NIC-userbrowse-expand-folders` | opção [userbrowse] | `userbrowse.expand_folders` | R3 | pendente |  |
+| `NIC-userinfo-descr` | opção [userinfo] | `userinfo.descr` | R3 | pendente |  |
+| `NIC-userinfo-pic` | opção [userinfo] | `userinfo.pic` | R3 | pendente |  |
+| `NIC-userinfo-picture-visible` | opção [userinfo] | `userinfo.picture_visible` | R3 | pendente |  |
+| `NIC-words-censored` | opção [words] | `words.censored` | R3s | descartada | censura das próprias mensagens; uso raríssimo, filtro de palavras-chave cobre |
+| `NIC-words-autoreplaced` | opção [words] | `words.autoreplaced` | R3s | descartada | substituição automática de palavras no chat; o corretor do sistema cobre |
+| `NIC-words-keywords` | opção [words] | `words.keywords` | R3s | pendente |  |
+| `NIC-words-censorwords` | opção [words] | `words.censorwords` | R3s | descartada | liga a censura acima (descartada) |
+| `NIC-words-replacewords` | opção [words] | `words.replacewords` | R3s | descartada | lista da substituição automática de palavras (descartada) |
+| `NIC-words-watch-keywords` | opção [words] | `words.watch_keywords` | R3s | pendente |  |
+| `NIC-words-tab` | opção [words] | `words.tab` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-dropdown` | opção [words] | `words.dropdown` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-characters` | opção [words] | `words.characters` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-roomnames` | opção [words] | `words.roomnames` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-buddies` | opção [words] | `words.buddies` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-roomusers` | opção [words] | `words.roomusers` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-words-commands` | opção [words] | `words.commands` | R3s | absorvida | autocompletar no chat com comportamento fixo (usuários, salas, comandos) |
+| `NIC-logging-debug` | opção [logging] | `logging.debug` | R3s | absorvida | registro estruturado com pacote de diagnóstico (um só lugar, níveis) |
+| `NIC-logging-debugmodes` | opção [logging] | `logging.debugmodes` | R3s | absorvida | registro estruturado com pacote de diagnóstico (um só lugar, níveis) |
+| `NIC-logging-debuglogsdir` | opção [logging] | `logging.debuglogsdir` | R3s | absorvida | registro estruturado com pacote de diagnóstico (um só lugar, níveis) |
+| `NIC-logging-logcollapsed` | opção [logging] | `logging.logcollapsed` | R3s | absorvida | registro estruturado com pacote de diagnóstico (um só lugar, níveis) |
+| `NIC-logging-transferslogsdir` | opção [logging] | `logging.transferslogsdir` | R3s | pendente |  |
+| `NIC-logging-rooms-timestamp` | opção [logging] | `logging.rooms_timestamp` | R3s | absorvida | data e hora no formato do idioma; histórico carregado ao rolar |
+| `NIC-logging-private-timestamp` | opção [logging] | `logging.private_timestamp` | R3s | absorvida | data e hora no formato do idioma; histórico carregado ao rolar |
+| `NIC-logging-log-timestamp` | opção [logging] | `logging.log_timestamp` | R3s | absorvida | data e hora no formato do idioma; histórico carregado ao rolar |
+| `NIC-logging-privatechat` | opção [logging] | `logging.privatechat` | R3s | pendente |  |
+| `NIC-logging-chatrooms` | opção [logging] | `logging.chatrooms` | R3s | pendente |  |
+| `NIC-logging-transfers` | opção [logging] | `logging.transfers` | R3s | pendente |  |
+| `NIC-logging-debug-file-output` | opção [logging] | `logging.debug_file_output` | R3s | absorvida | registro estruturado com pacote de diagnóstico (um só lugar, níveis) |
+| `NIC-logging-roomlogsdir` | opção [logging] | `logging.roomlogsdir` | R3s | pendente |  |
+| `NIC-logging-privatelogsdir` | opção [logging] | `logging.privatelogsdir` | R3s | pendente |  |
+| `NIC-logging-readroomlines` | opção [logging] | `logging.readroomlines` | R3s | absorvida | data e hora no formato do idioma; histórico carregado ao rolar |
+| `NIC-logging-readprivatelines` | opção [logging] | `logging.readprivatelines` | R3s | absorvida | data e hora no formato do idioma; histórico carregado ao rolar |
+| `NIC-logging-private-chats` | opção [logging] | `logging.private_chats` | R3s | pendente |  |
+| `NIC-logging-rooms` | opção [logging] | `logging.rooms` | R3s | pendente |  |
+| `NIC-chatrooms-user-list-visible` | opção [chatrooms] | `chatrooms.user_list_visible` | R3s | pendente |  |
+| `NIC-privatechat-store` | opção [privatechat] | `privatechat.store` | R3s | pendente |  |
+| `NIC-privatechat-users` | opção [privatechat] | `privatechat.users` | R3s | pendente |  |
+| `NIC-columns-file-search` | opção [columns] | `columns.file_search` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-columns-download` | opção [columns] | `columns.download` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-columns-upload` | opção [columns] | `columns.upload` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-columns-user-browse` | opção [columns] | `columns.user_browse` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-columns-buddy-list` | opção [columns] | `columns.buddy_list` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-columns-chat-room` | opção [columns] | `columns.chat_room` | R3 | absorvida | um só sistema de colunas (mostrar, ordenar, largura) para todas as listas |
+| `NIC-searches-expand-results` | opção [searches] | `searches.expand_results` | R3 | pendente |  |
+| `NIC-searches-group-searches` | opção [searches] | `searches.group_searches` | R3 | pendente |  |
+| `NIC-searches-maxresults` | opção [searches] | `searches.maxresults` | R3 | pendente |  |
+| `NIC-searches-enable-history` | opção [searches] | `searches.enable_history` | R3 | pendente |  |
+| `NIC-searches-history` | opção [searches] | `searches.history` | R3 | pendente |  |
+| `NIC-searches-enablefilters` | opção [searches] | `searches.enablefilters` | R3 | pendente |  |
+| `NIC-searches-filters-visible` | opção [searches] | `searches.filters_visible` | R3 | pendente |  |
+| `NIC-searches-defilter` | opção [searches] | `searches.defilter` | R3 | pendente |  |
+| `NIC-searches-filtercc` | opção [searches] | `searches.filtercc` | R3 | pendente |  |
+| `NIC-searches-filterin` | opção [searches] | `searches.filterin` | R3 | pendente |  |
+| `NIC-searches-filterout` | opção [searches] | `searches.filterout` | R3 | pendente |  |
+| `NIC-searches-filtersize` | opção [searches] | `searches.filtersize` | R3 | pendente |  |
+| `NIC-searches-filterbr` | opção [searches] | `searches.filterbr` | R3 | pendente |  |
+| `NIC-searches-filtertype` | opção [searches] | `searches.filtertype` | R3 | pendente |  |
+| `NIC-searches-filterlength` | opção [searches] | `searches.filterlength` | R3 | pendente |  |
+| `NIC-searches-search-results` | opção [searches] | `searches.search_results` | R3 | pendente |  |
+| `NIC-searches-max-displayed-results` | opção [searches] | `searches.max_displayed_results` | R3 | pendente |  |
+| `NIC-searches-min-search-chars` | opção [searches] | `searches.min_search_chars` | R3 | pendente |  |
+| `NIC-searches-private-search-results` | opção [searches] | `searches.private_search_results` | R3 | pendente |  |
+| `NIC-ui-language` | opção [ui] | `ui.language` | R3 | pendente |  |
+| `NIC-ui-dark-mode` | opção [ui] | `ui.dark_mode` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-header-bar` | opção [ui] | `ui.header_bar` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-icontheme` | opção [ui] | `ui.icontheme` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chatme` | opção [ui] | `ui.chatme` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chatremote` | opção [ui] | `ui.chatremote` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chatlocal` | opção [ui] | `ui.chatlocal` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chatcommand` | opção [ui] | `ui.chatcommand` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chathilite` | opção [ui] | `ui.chathilite` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-urlcolor` | opção [ui] | `ui.urlcolor` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-useronline` | opção [ui] | `ui.useronline` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-useraway` | opção [ui] | `ui.useraway` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-useroffline` | opção [ui] | `ui.useroffline` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-usernamehotspots` | opção [ui] | `ui.usernamehotspots` | R3 | absorvida | nomes de usuário sempre clicáveis, com menu de contexto |
+| `NIC-ui-usernamestyle` | opção [ui] | `ui.usernamestyle` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-textbg` | opção [ui] | `ui.textbg` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-search` | opção [ui] | `ui.search` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-inputcolor` | opção [ui] | `ui.inputcolor` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-spellcheck` | opção [ui] | `ui.spellcheck` | R3 | pendente |  |
+| `NIC-ui-exitdialog` | opção [ui] | `ui.exitdialog` | R3 | absorvida | fechar vai para a bandeja ou sai conforme a preferência da bandeja (R7) |
+| `NIC-ui-tab-default` | opção [ui] | `ui.tab_default` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-tab-hilite` | opção [ui] | `ui.tab_hilite` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-tab-changed` | opção [ui] | `ui.tab_changed` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-tab-select-previous` | opção [ui] | `ui.tab_select_previous` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-tabmain` | opção [ui] | `ui.tabmain` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabrooms` | opção [ui] | `ui.tabrooms` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabprivate` | opção [ui] | `ui.tabprivate` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabinfo` | opção [ui] | `ui.tabinfo` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabbrowse` | opção [ui] | `ui.tabbrowse` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-tabsearch` | opção [ui] | `ui.tabsearch` | R3 | descartada | posição das abas (cima/baixo/lados) da janela GTK; a navegação nova é outra |
+| `NIC-ui-globalfont` | opção [ui] | `ui.globalfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-textviewfont` | opção [ui] | `ui.textviewfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-chatfont` | opção [ui] | `ui.chatfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-tabclosers` | opção [ui] | `ui.tabclosers` | R3 | absorvida | abas e conversas sempre com botão de fechar e clique do meio |
+| `NIC-ui-searchfont` | opção [ui] | `ui.searchfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-listfont` | opção [ui] | `ui.listfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-browserfont` | opção [ui] | `ui.browserfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-transfersfont` | opção [ui] | `ui.transfersfont` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-ui-last-tab-id` | opção [ui] | `ui.last_tab_id` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-modes-visible` | opção [ui] | `ui.modes_visible` | R3 | pendente |  |
+| `NIC-ui-modes-order` | opção [ui] | `ui.modes_order` | R3 | pendente |  |
+| `NIC-ui-buddylistinchatrooms` | opção [ui] | `ui.buddylistinchatrooms` | R3 | pendente |  |
+| `NIC-ui-trayicon` | opção [ui] | `ui.trayicon` | R3 | pendente |  |
+| `NIC-ui-startup-hidden` | opção [ui] | `ui.startup_hidden` | R3 | pendente |  |
+| `NIC-ui-filemanager` | opção [ui] | `ui.filemanager` | R3 | absorvida | abre no gerenciador de arquivos do sistema |
+| `NIC-ui-speechenabled` | opção [ui] | `ui.speechenabled` | R3 | descartada | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechprivate` | opção [ui] | `ui.speechprivate` | R3 | descartada | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechrooms` | opção [ui] | `ui.speechrooms` | R3 | descartada | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-speechcommand` | opção [ui] | `ui.speechcommand` | R3 | descartada | ler mensagens em voz alta por comando externo; leitores de tela fazem isso |
+| `NIC-ui-width` | opção [ui] | `ui.width` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-height` | opção [ui] | `ui.height` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-xposition` | opção [ui] | `ui.xposition` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-yposition` | opção [ui] | `ui.yposition` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-maximized` | opção [ui] | `ui.maximized` | R3 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
+| `NIC-ui-reverse-file-paths` | opção [ui] | `ui.reverse_file_paths` | R3 | pendente |  |
+| `NIC-ui-file-size-unit` | opção [ui] | `ui.file_size_unit` | R3 | pendente |  |
+| `NIC-urls-protocols` | opção [urls] | `urls.protocols` | R3 | descartada | manipuladores de protocolo por app; o sistema abre os links |
+| `NIC-interests-likes` | opção [interests] | `interests.likes` | R3s | pendente |  |
+| `NIC-interests-dislikes` | opção [interests] | `interests.dislikes` | R3s | pendente |  |
+| `NIC-players-npothercommand` | opção [players] | `players.npothercommand` | R3 | absorvida | /np anuncia o que o player interno está tocando |
+| `NIC-players-npplayer` | opção [players] | `players.npplayer` | R3 | absorvida | /np anuncia o que o player interno está tocando |
+| `NIC-players-npformatlist` | opção [players] | `players.npformatlist` | R3 | absorvida | /np anuncia o que o player interno está tocando |
+| `NIC-players-npformat` | opção [players] | `players.npformat` | R3 | pendente |  |
+| `NIC-notifications-notification-window-title` | opção [notifications] | `notifications.notification_window_title` | R3 | absorvida | contador de não lidos no título e no ícone |
+| `NIC-notifications-notification-tab-colors` | opção [notifications] | `notifications.notification_tab_colors` | R3 | absorvida | design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento |
+| `NIC-notifications-notification-popup-sound` | opção [notifications] | `notifications.notification_popup_sound` | R3 | absorvida | sons de interface do design system v2 |
+| `NIC-notifications-notification-popup-file` | opção [notifications] | `notifications.notification_popup_file` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-folder` | opção [notifications] | `notifications.notification_popup_folder` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-queued-upload` | opção [notifications] | `notifications.notification_popup_queued_upload` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-private-message` | opção [notifications] | `notifications.notification_popup_private_message` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-private-mention` | opção [notifications] | `notifications.notification_popup_private_mention` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-chatroom` | opção [notifications] | `notifications.notification_popup_chatroom` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-chatroom-mention` | opção [notifications] | `notifications.notification_popup_chatroom_mention` | R3 | pendente |  |
+| `NIC-notifications-notification-popup-wish` | opção [notifications] | `notifications.notification_popup_wish` | R3 | pendente |  |
+| `NIC-plugins-enable` | opção [plugins] | `plugins.enable` | pós-R9 | absorvida | sistema de plugins em WebAssembly depois do aceite (R-D7) |
+| `NIC-plugins-enabled` | opção [plugins] | `plugins.enabled` | pós-R9 | absorvida | sistema de plugins em WebAssembly depois do aceite (R-D7) |
+| `NIC-ctcp-enable` | opção [ctcp] | `ctcp.enable` | R3s | descartada | CTCP é herança do IRC (respostas de versão/ping por chat); clientes atuais ignoram |
+| `NIC-statistics-since-timestamp` | opção [statistics] | `statistics.since_timestamp` | R3 | pendente |  |
+| `NIC-statistics-started-downloads` | opção [statistics] | `statistics.started_downloads` | R3 | pendente |  |
+| `NIC-statistics-completed-downloads` | opção [statistics] | `statistics.completed_downloads` | R3 | pendente |  |
+| `NIC-statistics-downloaded-size` | opção [statistics] | `statistics.downloaded_size` | R3 | pendente |  |
+| `NIC-statistics-started-uploads` | opção [statistics] | `statistics.started_uploads` | R3 | pendente |  |
+| `NIC-statistics-completed-uploads` | opção [statistics] | `statistics.completed_uploads` | R3 | pendente |  |
+| `NIC-statistics-uploaded-size` | opção [statistics] | `statistics.uploaded_size` | R3 | pendente |  |
+| `NIC-buddies` | módulo | `buddies` | R3s | pendente |  |
+| `NIC-chatrooms` | módulo | `chatrooms` | R3s | pendente |  |
+| `NIC-downloads` | módulo | `downloads` | R3 | pendente |  |
+| `NIC-interests` | módulo | `interests` | R3s | pendente |  |
+| `NIC-networkfilter` | módulo | `networkfilter` | R3 | pendente |  |
+| `NIC-notifications` | módulo | `notifications` | R3 | pendente |  |
+| `NIC-nowplaying` | módulo | `nowplaying` | R3 | pendente |  |
+| `NIC-pluginsystem` | módulo | `pluginsystem` | R3 | pendente |  |
+| `NIC-portchecker` | módulo | `portchecker` | R3 | pendente |  |
+| `NIC-portmapper` | módulo | `portmapper` | R3 | pendente |  |
+| `NIC-privatechat` | módulo | `privatechat` | R3s | pendente |  |
+| `NIC-search` | módulo | `search` | R3 | pendente |  |
+| `NIC-shares` | módulo | `shares` | R3 | pendente |  |
+| `NIC-slskmessages` | módulo | `slskmessages` | R3 | pendente |  |
+| `NIC-slskproto` | módulo | `slskproto` | R3 | pendente |  |
+| `NIC-transfers` | módulo | `transfers` | R3 | pendente |  |
+| `NIC-uploads` | módulo | `uploads` | R3 | pendente |  |
+| `NIC-userbrowse` | módulo | `userbrowse` | R3 | pendente |  |
+| `NIC-userinfo` | módulo | `userinfo` | R3 | pendente |  |
+| `NIC-users` | módulo | `users` | R3 | pendente |  |
+
+## auxio
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `AUX-ui` | configuração | `ui` | R6 | pendente |  |
+| `AUX-personalize` | configuração | `personalize` | R6 | pendente |  |
+| `AUX-music` | configuração | `music` | R6 | pendente |  |
+| `AUX-audio` | configuração | `audio` | R6 | pendente |  |
+| `AUX-theme` | configuração | `theme` | R6 | pendente |  |
+| `AUX-black-theme` | configuração | `black_theme` | R6 | pendente |  |
+| `AUX-accent` | configuração | `accent` | R6 | pendente |  |
+| `AUX-reindex` | configuração | `reindex` | R6 | pendente |  |
+| `AUX-rescan` | configuração | `rescan` | R6 | pendente |  |
+| `AUX-observing` | configuração | `observing` | R6 | pendente |  |
+| `AUX-music-dirs` | configuração | `music_dirs` | R6 | pendente |  |
+| `AUX-excluded-dirs` | configuração | `excluded_dirs` | R6 | pendente |  |
+| `AUX-fs-cache` | configuração | `fs_cache` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `AUX-cover-mode` | configuração | `cover_mode` | R6 | pendente |  |
+| `AUX-square-covers` | configuração | `square_covers` | R6 | pendente |  |
+| `AUX-exclude-non-music` | configuração | `exclude_non_music` | R6 | pendente |  |
+| `AUX-with-hidden` | configuração | `with_hidden` | R6 | pendente |  |
+| `AUX-saf-multithread` | configuração | `saf_multithread` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `AUX-music-locations` | configuração | `music_locations` | R6 | pendente |  |
+| `AUX-excluded-locations` | configuração | `excluded_locations` | R6 | pendente |  |
+| `AUX-filter-mode` | configuração | `filter_mode` | R6 | pendente |  |
+| `AUX-filtered-locations` | configuração | `filtered_locations` | R6 | pendente |  |
+| `AUX-separators` | configuração | `separators` | R6 | pendente |  |
+| `AUX-auto-sort-names` | configuração | `auto_sort_names` | R6 | pendente |  |
+| `AUX-locations-mode` | configuração | `locations_mode` | R6 | pendente |  |
+| `AUX-headset-autoplay` | configuração | `headset_autoplay` | R6 | pendente |  |
+| `AUX-replay-gain` | configuração | `replay_gain` | R6 | pendente |  |
+| `AUX-pre-amp` | configuração | `pre_amp` | R6 | pendente |  |
+| `AUX-pre-amp-with` | configuração | `pre_amp_with` | R6 | pendente |  |
+| `AUX-pre-amp-without` | configuração | `pre_amp_without` | R6 | pendente |  |
+| `AUX-play-in-list-with` | configuração | `play_in_list_with` | R6 | pendente |  |
+| `AUX-play-in-parent-with` | configuração | `play_in_parent_with` | R6 | pendente |  |
+| `AUX-keep-shuffle` | configuração | `keep_shuffle` | R6 | pendente |  |
+| `AUX-rewind-prev` | configuração | `rewind_prev` | R6 | pendente |  |
+| `AUX-repeat-pause` | configuração | `repeat_pause` | R6 | pendente |  |
+| `AUX-remember-pause` | configuração | `remember_pause` | R6 | pendente |  |
+| `AUX-home-tabs` | configuração | `home_tabs` | R6 | pendente |  |
+| `AUX-hide-collaborators` | configuração | `hide_collaborators` | R6 | pendente |  |
+| `AUX-round-mode` | configuração | `round_mode` | R6 | pendente |  |
+| `AUX-bar-action` | configuração | `bar_action` | R6 | pendente |  |
+| `AUX-search-filters` | configuração | `search_filters` | R6 | pendente |  |
+| `AUX-task-exit` | configuração | `task_exit` | R6 | pendente |  |
+| `AUX-songs-sort` | configuração | `songs_sort` | R6 | pendente |  |
+| `AUX-albums-sort` | configuração | `albums_sort` | R6 | pendente |  |
+| `AUX-artists-sort` | configuração | `artists_sort` | R6 | pendente |  |
+| `AUX-genres-sort` | configuração | `genres_sort` | R6 | pendente |  |
+| `AUX-playlists-sort` | configuração | `playlists_sort` | R6 | pendente |  |
+| `AUX-album-songs-sort` | configuração | `album_songs_sort` | R6 | pendente |  |
+| `AUX-artist-songs-sort` | configuração | `artist_songs_sort` | R6 | pendente |  |
+| `AUX-genre-songs-sort` | configuração | `genre_songs_sort` | R6 | pendente |  |
+| `AUX-library-revision` | configuração | `library_revision` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `AUX-force-reload-workaround` | configuração | `force_reload_workaround` | R6 | descartada | contorno de um defeito antigo do Android; a biblioteca nova não precisa |
+| `AUX-audiofilo` | pacote | `audiofilo` | R6 | pendente |  |
+| `AUX-detail` | pacote | `detail` | R6 | pendente |  |
+| `AUX-diagnostics` | pacote | `diagnostics` | R6 | pendente |  |
+| `AUX-home` | pacote | `home` | R6 | pendente |  |
+| `AUX-image` | pacote | `image` | R6 | pendente |  |
+| `AUX-list` | pacote | `list` | R6 | pendente |  |
+| `AUX-lyrics` | pacote | `lyrics` | R6 | pendente |  |
+| `AUX-music-2` | pacote | `music` | R6 | pendente |  |
+| `AUX-playback` | pacote | `playback` | R6 | pendente |  |
+| `AUX-search` | pacote | `search` | R6 | pendente |  |
+| `AUX-settings` | pacote | `settings` | R6 | pendente |  |
+| `AUX-tasker` | pacote | `tasker` | R6 | pendente |  |
+| `AUX-ui-2` | pacote | `ui` | R6 | pendente |  |
+| `AUX-util` | pacote | `util` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
+| `AUX-widgets` | pacote | `widgets` | R6 | pendente |  |
+| `AUX-widgets-2` | funcionalidade | `widgets` | R6 | pendente |  |
+| `AUX-android-auto` | funcionalidade | `android-auto` | R6 | pendente |  |
+
+## audiophile
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `AUD-acoustid-api-key` | opção de linha de comando | `--acoustid-api-key` | R4 | pendente |  |
+| `AUD-always-reencode` | opção de linha de comando | `--always-reencode` | R4 | pendente |  |
+| `AUD-bitrate` | opção de linha de comando | `--bitrate` | R4 | pendente |  |
+| `AUD-check-updates` | opção de linha de comando | `--check-updates` | R4 | pendente |  |
+| `AUD-contact-info` | opção de linha de comando | `--contact-info` | R4 | pendente |  |
+| `AUD-dry-run` | opção de linha de comando | `--dry-run` | R4 | pendente |  |
+| `AUD-export-log` | opção de linha de comando | `--export-log` | R4 | absorvida | pacote de diagnóstico na interface |
+| `AUD-ext` | opção de linha de comando | `--ext` | R4 | pendente |  |
+| `AUD-fetch-missing-metadata` | opção de linha de comando | `--fetch-missing-metadata` | R4 | pendente |  |
+| `AUD-ffmpeg-threads` | opção de linha de comando | `--ffmpeg-threads` | R4 | pendente |  |
+| `AUD-folder-cover` | opção de linha de comando | `--folder-cover` | R4 | pendente |  |
+| `AUD-hub` | opção de linha de comando | `--hub` | R4 | absorvida | o hub é o próprio app |
+| `AUD-hub-notify` | opção de linha de comando | `--hub-notify` | R4 | absorvida | o download termina dentro do próprio app |
+| `AUD-hub-retry` | opção de linha de comando | `--hub-retry` | R4 | absorvida | o hub é o próprio app |
+| `AUD-hub-setup` | opção de linha de comando | `--hub-setup` | R4 | absorvida | primeira execução guiada (R7) |
+| `AUD-hub-status` | opção de linha de comando | `--hub-status` | R5 | pendente |  |
+| `AUD-install-ffmpeg` | opção de linha de comando | `--install-ffmpeg` | R4 | absorvida | ffmpeg opcional baixado sob demanda (R-D9) — continua, com outro mecanismo |
+| `AUD-install-nicotine-plugin` | opção de linha de comando | `--install-nicotine-plugin` | R4 | absorvida | o Soulseek é interno |
+| `AUD-install-shortcut` | opção de linha de comando | `--install-shortcut` | R4 | absorvida | o instalador cria os atalhos |
+| `AUD-list-formats` | opção de linha de comando | `--list-formats` | R4 | absorvida | a interface mostra os formatos |
+| `AUD-list-profiles` | opção de linha de comando | `--list-profiles` | R4 | absorvida | a interface mostra os perfis |
+| `AUD-max-cover-size` | opção de linha de comando | `--max-cover-size` | R4 | pendente |  |
+| `AUD-no-cover-art` | opção de linha de comando | `--no-cover-art` | R4 | pendente |  |
+| `AUD-no-lookup-cache` | opção de linha de comando | `--no-lookup-cache` | R4 | pendente |  |
+| `AUD-no-recursive` | opção de linha de comando | `--no-recursive` | R4 | pendente |  |
+| `AUD-no-tags` | opção de linha de comando | `--no-tags` | R4 | pendente |  |
+| `AUD-normalize` | opção de linha de comando | `--normalize` | R4 | pendente |  |
+| `AUD-overwrite` | opção de linha de comando | `--overwrite` | R4 | pendente |  |
+| `AUD-playlists` | opção de linha de comando | `--playlists` | R4 | pendente |  |
+| `AUD-profile` | opção de linha de comando | `--profile` | R4 | pendente |  |
+| `AUD-prune` | opção de linha de comando | `--prune` | R4 | pendente |  |
+| `AUD-quality` | opção de linha de comando | `--quality` | R4 | pendente |  |
+| `AUD-rename-pattern` | opção de linha de comando | `--rename-pattern` | R4 | pendente |  |
+| `AUD-replaygain` | opção de linha de comando | `--replaygain` | R4 | pendente |  |
+| `AUD-review-uncertain` | opção de linha de comando | `--review-uncertain` | R4 | pendente |  |
+| `AUD-save-profile` | opção de linha de comando | `--save-profile` | R4 | pendente |  |
+| `AUD-target-lufs` | opção de linha de comando | `--target-lufs` | R4 | pendente |  |
+| `AUD-to` | opção de linha de comando | `--to` | R4 | pendente |  |
+| `AUD-update` | opção de linha de comando | `--update` | R4 | pendente |  |
+| `AUD-verbose` | opção de linha de comando | `--verbose` | R4 | pendente |  |
+| `AUD-version` | opção de linha de comando | `--version` | R4 | pendente |  |
+| `AUD-watch` | opção de linha de comando | `--watch` | R4 | pendente |  |
+| `AUD-watch-interval` | opção de linha de comando | `--watch-interval` | R4 | pendente |  |
+| `AUD-workers` | opção de linha de comando | `--workers` | R4 | pendente |  |
+| `AUD-gui` | módulo | `gui` | R4 | pendente |  |
+| `AUD-gui-profiles` | módulo | `gui_profiles` | R4 | pendente |  |
+| `AUD-gui-review` | módulo | `gui_review` | R4 | pendente |  |
+| `AUD-gui-wizard` | módulo | `gui_wizard` | R4 | pendente |  |
+| `AUD-tray` | módulo | `tray` | R7 | pendente |  |
+| `AUD-autostart` | módulo | `autostart` | R7 | pendente |  |
+| `AUD-watcher` | módulo | `watcher` | R4 | pendente |  |
+| `AUD-updates` | módulo | `updates` | R7 | pendente |  |
+| `AUD-profiles` | módulo | `profiles` | R4 | pendente |  |
+| `AUD-replaygain-2` | módulo | `replaygain` | R4 | pendente |  |
+| `AUD-playlists-2` | módulo | `playlists` | R4 | pendente |  |
+| `AUD-enricher` | módulo | `enricher` | R4 | pendente |  |
+
+## hub
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `HUB-enabled` | configuração do hub | `enabled` | R4 | pendente |  |
+| `HUB-flacs-dir` | configuração do hub | `flacs_dir` | R4 | pendente |  |
+| `HUB-prontos-dir` | configuração do hub | `prontos_dir` | R4 | pendente |  |
+| `HUB-staging-dir` | configuração do hub | `staging_dir` | R4 | absorvida | o download termina dentro do próprio app |
+| `HUB-nicotine-data-dir` | configuração do hub | `nicotine_data_dir` | R4 | absorvida | o Soulseek é interno |
+| `HUB-syncthing-config` | configuração do hub | `syncthing_config` | R5 | absorvida | sincronização própria (R-D3) |
+| `HUB-syncthing-folder-id` | configuração do hub | `syncthing_folder_id` | R5 | absorvida | sincronização própria (R-D3) |
+| `HUB-phone-devices` | configuração do hub | `phone_devices` | R5 | pendente |  |
+| `HUB-bitrate` | configuração do hub | `bitrate` | R4 | pendente |  |
+| `HUB-max-cover` | configuração do hub | `max_cover` | R4 | pendente |  |
+| `HUB-verify-integrity` | configuração do hub | `verify_integrity` | R4 | pendente |  |
+| `HUB-fake-flac-check` | configuração do hub | `fake_flac_check` | R4 | pendente |  |
+| `HUB-fake-flac-quarantine` | configuração do hub | `fake_flac_quarantine` | R4 | pendente |  |
+| `HUB-import-normalize` | configuração do hub | `import_normalize` | R4 | pendente |  |
+| `HUB-genre-normalize` | configuração do hub | `genre_normalize` | R4 | pendente |  |
+| `HUB-lyrics-lrc` | configuração do hub | `lyrics_lrc` | R4 | pendente |  |
+| `HUB-lyrics-online` | configuração do hub | `lyrics_online` | R4 | pendente |  |
+| `HUB-playlists-sync` | configuração do hub | `playlists_sync` | R4 | pendente |  |
+| `HUB-dopamine-playlists-dir` | configuração do hub | `dopamine_playlists_dir` | R4 | absorvida | uma só biblioteca dentro do app |
+| `HUB-do-celular-dir` | configuração do hub | `do_celular_dir` | R4 | absorvida | uma só biblioteca dentro do app |
+| `HUB-propagate-removal` | configuração do hub | `propagate_removal` | R4 | pendente |  |
+| `HUB-library-json` | configuração do hub | `library_json` | R4 | absorvida | uma só biblioteca dentro do app |
+| `HUB-pc-stats` | configuração do hub | `pc_stats` | R4 | pendente |  |
+| `HUB-dopamine-db` | configuração do hub | `dopamine_db` | R4 | absorvida | uma só biblioteca dentro do app |
+| `HUB-wishlist-hours` | configuração do hub | `wishlist_hours` | R4 | pendente |  |
+| `HUB-loose-quiet-seconds` | configuração do hub | `loose_quiet_seconds` | R4 | pendente |  |
+| `HUB-sync-poll-seconds` | configuração do hub | `sync_poll_seconds` | R4 | pendente |  |
+| `HUB-api-enabled` | configuração do hub | `api_enabled` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
+| `HUB-api-port` | configuração do hub | `api_port` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
+| `HUB-api-hosts` | configuração do hub | `api_hosts` | R5 | pendente |  |
+| `HUB-keep-awake` | configuração do hub | `keep_awake` | R4 | pendente |  |
+| `HUB-phone-mailbox` | configuração do hub | `phone_mailbox` | R5 | absorvida | o canal iroh funciona em qualquer rede |
+| `HUB-phone-access` | configuração do hub | `phone_access` | R5 | absorvida | permissões por aparelho no pareamento (R5) |
+| `HUB-api` | módulo do hub | `api` | R5 | pendente |  |
+| `HUB-bridge-client` | módulo do hub | `bridge_client` | R4 | absorvida | o Soulseek é interno |
+| `HUB-curation` | módulo do hub | `curation` | R4 | pendente |  |
+| `HUB-diagnostics` | módulo do hub | `diagnostics` | R4 | pendente |  |
+| `HUB-discography` | módulo do hub | `discography` | R4 | pendente |  |
+| `HUB-downloads` | módulo do hub | `downloads` | R4 | pendente |  |
+| `HUB-events` | módulo do hub | `events` | R4 | pendente |  |
+| `HUB-genres` | módulo do hub | `genres` | R4 | pendente |  |
+| `HUB-importer` | módulo do hub | `importer` | R4 | pendente |  |
+| `HUB-inbox` | módulo do hub | `inbox` | R4 | pendente |  |
+| `HUB-keepawake` | módulo do hub | `keepawake` | R4 | pendente |  |
+| `HUB-library` | módulo do hub | `library` | R4 | pendente |  |
+| `HUB-lyrics` | módulo do hub | `lyrics` | R4 | pendente |  |
+| `HUB-mailbox` | módulo do hub | `mailbox` | R5 | pendente |  |
+| `HUB-organize` | módulo do hub | `organize` | R4 | pendente |  |
+| `HUB-pairing` | módulo do hub | `pairing` | R5 | pendente |  |
+| `HUB-pc-stats-2` | módulo do hub | `pc_stats` | R4 | pendente |  |
+| `HUB-phone-stats` | módulo do hub | `phone_stats` | R5 | pendente |  |
+| `HUB-playlist-bridge` | módulo do hub | `playlist_bridge` | R5 | pendente |  |
+| `HUB-plugin-install` | módulo do hub | `plugin_install` | R4 | absorvida | o Soulseek é interno |
+| `HUB-quality` | módulo do hub | `quality` | R4 | pendente |  |
+| `HUB-ranking` | módulo do hub | `ranking` | R4 | pendente |  |
+| `HUB-searches` | módulo do hub | `searches` | R4 | pendente |  |
+| `HUB-service` | módulo do hub | `service` | R4 | absorvida | o app roda em segundo plano na bandeja (R7) |
+| `HUB-setup` | módulo do hub | `setup` | R4 | absorvida | primeira execução guiada (R7) |
+| `HUB-spectral` | módulo do hub | `spectral` | R4 | pendente |  |
+| `HUB-states` | módulo do hub | `states` | R4 | pendente |  |
+| `HUB-store` | módulo do hub | `store` | R4 | pendente |  |
+| `HUB-syncthing` | módulo do hub | `syncthing` | R5 | pendente |  |
+| `HUB-wizard` | módulo do hub | `wizard` | R4 | absorvida | primeira execução guiada (R7) |
+
+## syncthing
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `SYN-enviar-opus-ao-celular` | funcionalidade | `enviar Opus ao celular` | R5 | pendente |  |
+| `SYN-confirmar-no-celular-por-arquivo` | funcionalidade | `confirmar 'no celular' por arquivo` | R5 | pendente |  |
+| `SYN-retomar-transfer-ncia` | funcionalidade | `retomar transferência` | R5 | pendente |  |
+| `SYN-nunca-mandar-arquivo-pela-metade` | funcionalidade | `nunca mandar arquivo pela metade` | R5 | pendente |  |
+| `SYN-vers-es-de-arquivos-substitu-dos` | funcionalidade | `versões de arquivos substituídos` | R5 | pendente |  |
+| `SYN-pastas-ignoradas` | funcionalidade | `pastas ignoradas` | R5 | pendente |  |
+
+## tailscale
+
+| ID | Tipo | Item | Fase | Estado | Nota |
+|---|---|---|---|---|---|
+| `TSC-acesso-de-qualquer-rede` | funcionalidade | `acesso de qualquer rede` | R5 | pendente |  |
+| `TSC-conex-o-direta-com-furo-de-nat` | funcionalidade | `conexão direta com furo de NAT` | R5 | pendente |  |
+| `TSC-relay-quando-n-o-d-direto` | funcionalidade | `relay quando não dá direto` | R5 | pendente |  |

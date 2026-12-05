@@ -1,0 +1,17 @@
+[package]
+name = "ui-desktop"
+description = "Audiophile para computador: interface GPUI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "audiophile"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+engine = { path = "../engine" }

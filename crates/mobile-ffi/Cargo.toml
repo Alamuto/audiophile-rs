@@ -1,0 +1,14 @@
+[package]
+name = "mobile-ffi"
+description = "O que o app Android enxerga do núcleo (UniFFI)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+core-model = { path = "../core-model" }
+sync = { path = "../sync" }

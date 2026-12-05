@@ -1,0 +1,13 @@
+[package]
+name = "core-model"
+description = "Tipos comuns: IDs, comandos e eventos trocados entre o motor, a interface e o celular."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+

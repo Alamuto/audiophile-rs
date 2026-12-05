@@ -1,0 +1,13 @@
+[package]
+name = "core-audio"
+description = "Decodificação, DSP, saída (WASAPI/cpal), fila, gapless e crossfade."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+core-model = { path = "../core-model" }

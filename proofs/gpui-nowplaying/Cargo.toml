@@ -1,0 +1,15 @@
+[package]
+name = "gpui-nowplaying"
+description = "Prova 1 da R0: tela 'tocando agora' em GPUI com molas, capa voando e medição de quadros."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.15" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.15" }

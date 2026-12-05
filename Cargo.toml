@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core-model",
+    "crates/core-store",
+    "crates/core-library",
+    "crates/core-audio",
+    "crates/core-pipeline",
+    "crates/core-meta",
+    "crates/slsk-proto",
+    "crates/slsk-net",
+    "crates/slsk-client",
+    "crates/sync",
+    "crates/engine",
+    "crates/mobile-ffi",
+    "crates/ui-desktop",
+    "proofs/audio-bitperfect",
+    "proofs/gpui-nowplaying",
+    "proofs/slsk-login",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.98"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

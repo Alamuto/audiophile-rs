@@ -1,0 +1,201 @@
+//! Tipos comuns: IDs, comandos e eventos.
+//!
+//! A interface do computador e o celular falam com o motor **só** por [`Command`] e [`Event`]
+//! (plano, seção 6.1). Assim, tudo que o computador faz o celular pode pedir, com permissão.
+
+use std::fmt;
+
+/// Identificador estável de um aparelho pareado (chave pública do iroh, em texto).
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct DeviceId(pub String);
+
+/// O que cada aparelho pode fazer (plano, seção 6.3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Permission {
+    /// Buscar no Soulseek e pedir álbuns (executado pelo computador).
+    Request,
+    /// Controlar a reprodução do computador.
+    RemoteControl,
+    /// Receber músicas e ouvir por streaming.
+    Receive,
+    /// Mudar a conta do Soulseek, pastas e configurações. Só o próprio computador.
+    Admin,
+}
+
+/// Estado de um pedido. Os mesmos estados do hub atual (contrato `hub-v1`), para portar as regras e testes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum RequestState {
+    Novo,
+    Buscando,
+    Escolhendo,
+    NaFila,
+    Baixando,
+    Verificando,
+    Quarentena,
+    Importando,
+    Convertendo,
+    Sincronizando,
+    NoCelular,
+    SemCelular,
+    Concluido,
+    NaWishlist,
+    SemResultado,
+    Erro,
+    Cancelado,
+}
+
+/// Tom visual do estado (design system: ok, atenção, erro, em andamento, cancelado).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tone {
+    Ok,
+    Warn,
+    Error,
+    Busy,
+    Off,
+}
+
+impl RequestState {
+    /// O mesmo mapeamento do Dopamine e do Auxio Plus (DESIGN.md).
+    pub fn tone(self) -> Tone {
+        use RequestState::*;
+        match self {
+            Concluido | NoCelular | SemCelular => Tone::Ok,
+            Escolhendo | Quarentena | NaWishlist | SemResultado => Tone::Warn,
+            Erro => Tone::Error,
+            Cancelado => Tone::Off,
+            _ => Tone::Busy,
+        }
+    }
+
+    /// Nome no contrato atual (`hub-v1`).
+    pub fn wire_name(self) -> &'static str {
+        use RequestState::*;
+        match self {
+            Novo => "novo",
+            Buscando => "buscando",
+            Escolhendo => "escolhendo",
+            NaFila => "na_fila",
+            Baixando => "baixando",
+            Verificando => "verificando",
+            Quarentena => "quarentena",
+            Importando => "importando",
+            Convertendo => "convertendo",
+            Sincronizando => "sincronizando",
+            NoCelular => "no_celular",
+            SemCelular => "sem_celular",
+            Concluido => "concluido",
+            NaWishlist => "na_wishlist",
+            SemResultado => "sem_resultado",
+            Erro => "erro",
+            Cancelado => "cancelado",
+        }
+    }
+
+    pub const ALL: [RequestState; 17] = {
+        use RequestState::*;
+        [
+            Novo,
+            Buscando,
+            Escolhendo,
+            NaFila,
+            Baixando,
+            Verificando,
+            Quarentena,
+            Importando,
+            Convertendo,
+            Sincronizando,
+            NoCelular,
+            SemCelular,
+            Concluido,
+            NaWishlist,
+            SemResultado,
+            Erro,
+            Cancelado,
+        ]
+    };
+}
+
+impl fmt::Display for RequestState {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.wire_name())
+    }
+}
+
+/// Pedido ao motor. Cresce fase a fase; cada variante exige uma [`Permission`].
+#[derive(Clone, Debug, PartialEq)]
+pub enum Command {
+    Play,
+    Pause,
+    Next,
+    Previous,
+    SetVolume(f32),
+    Search { query: String, kind: SearchKind },
+    CancelRequest { id: u64 },
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SearchKind {
+    Album,
+    Track,
+    Artist,
+}
+
+impl Command {
+    pub fn required_permission(&self) -> Permission {
+        match self {
+            Command::Play | Command::Pause | Command::Next | Command::Previous | Command::SetVolume(_) => {
+                Permission::RemoteControl
+            }
+            Command::Search { .. } | Command::CancelRequest { .. } => Permission::Request,
+        }
+    }
+}
+
+/// Notícia do motor para quem estiver ouvindo (interface, celular).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Event {
+    RequestChanged { id: u64, state: RequestState },
+    PlaybackPosition { seconds: f64 },
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tons_iguais_ao_design_system_atual() {
+        // DESIGN.md (Fase 6): ok, atenção, erro, cancelado; o resto é "em andamento"
+        let ok: Vec<_> = RequestState::ALL
+            .iter()
+            .filter(|s| s.tone() == Tone::Ok)
+            .map(|s| s.wire_name())
+            .collect();
+        assert_eq!(ok, ["no_celular", "sem_celular", "concluido"]);
+        let warn: Vec<_> = RequestState::ALL
+            .iter()
+            .filter(|s| s.tone() == Tone::Warn)
+            .map(|s| s.wire_name())
+            .collect();
+        assert_eq!(warn, ["escolhendo", "quarentena", "na_wishlist", "sem_resultado"]);
+        assert_eq!(RequestState::Erro.tone(), Tone::Error);
+        assert_eq!(RequestState::Cancelado.tone(), Tone::Off);
+        assert_eq!(RequestState::Baixando.tone(), Tone::Busy);
+    }
+
+    #[test]
+    fn nomes_unicos_no_contrato() {
+        let mut names: Vec<_> = RequestState::ALL.iter().map(|s| s.wire_name()).collect();
+        names.sort();
+        names.dedup();
+        assert_eq!(names.len(), 17);
+    }
+
+    #[test]
+    fn celular_nao_mexe_na_conta() {
+        assert_eq!(Command::Pause.required_permission(), Permission::RemoteControl);
+        assert_eq!(
+            Command::CancelRequest { id: 1 }.required_permission(),
+            Permission::Request
+        );
+    }
+}

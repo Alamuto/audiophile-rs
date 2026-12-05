@@ -1,0 +1,163 @@
+# Tokens do design system v2: fonte única para o desktop (Rust/GPUI) e o celular (Kotlin/Compose).
+# Na R1 um gerador (`tools/tokens`) transforma este arquivo em `crates/ui-theme/src/tokens.rs` e em
+# `android/.../theme/Tokens.kt`. Ninguém escreve cor, duração ou mola à mão fora daqui.
+# Documentação: docs/design-system.md
+
+version = 2
+
+# ── Tons de estado (herdados do v1, mesmos valores do Dopamine e do Auxio Plus) ──────────────────
+[tone]
+ok    = "#2E9E5B"
+warn  = "#D08A1C"
+error = "#D9534F"
+busy  = "accent"       # segue o acento atual
+off   = "neutral-60"   # cinza com 60% de opacidade
+
+# ── Temas: papéis de cor (OKLCH na geração; hex aqui para leitura) ───────────────────────────────
+[theme.dark]
+bg            = "#0E0F12"
+surface       = "#16181D"
+surface-raised = "#1D2027"
+surface-overlay = "#252932"
+outline       = "#2E333D"
+text          = "#ECEDEF"
+text-muted    = "#A3A8B3"
+text-faint    = "#6C7280"
+scrim         = "#000000B3"
+
+[theme.light]
+bg            = "#F6F6F8"
+surface       = "#FFFFFF"
+surface-raised = "#FFFFFF"
+surface-overlay = "#FFFFFF"
+outline       = "#E2E4E9"
+text          = "#15171C"
+text-muted    = "#555B66"
+text-faint    = "#8A909B"
+scrim         = "#0000004D"
+
+[theme.black]   # preto puro para OLED
+bg            = "#000000"
+surface       = "#0A0A0B"
+surface-raised = "#121214"
+surface-overlay = "#1A1A1D"
+outline       = "#232327"
+text          = "#F2F2F3"
+text-muted    = "#9EA2AA"
+text-faint    = "#62666E"
+scrim         = "#000000CC"
+
+# ── Acento ─────────────────────────────────────────────────────────────────────────────────────
+[accent]
+default             = "#7C6CF2"
+from-cover          = true     # nasce da capa que está tocando
+min-contrast-text   = 4.5      # WCAG AA para texto sobre a superfície
+min-contrast-ui     = 3.0      # WCAG 1.4.11 para ícones, bordas, anéis de foco
+min-chroma          = 0.06     # OKLCH; capas cinzentas caem no acento padrão
+transition-spring   = "gentle"
+
+# ── Tipografia (Inter variável, OFL, embutida; números tabulares em durações e contagens) ────────
+[type]
+family      = "Inter"
+features    = ["cv11", "ss01"]        # a de um andar, dígitos abertos
+numeric     = ["tnum"]                # aplicado a tempos, contagens, tamanhos, velocidades
+# nome = [tamanho_px_desktop, altura_linha_px, peso, tracking_em, tamanho_sp_celular]
+display  = [34, 40, 650, -0.020, 34]
+title1   = [26, 32, 650, -0.015, 28]
+title2   = [20, 26, 600, -0.010, 22]
+headline = [16, 22, 600, -0.005, 18]
+body     = [14, 20, 450,  0.000, 16]
+callout  = [13, 18, 450,  0.000, 15]
+caption  = [12, 16, 500,  0.005, 13]
+micro    = [11, 14, 600,  0.020, 12]   # etiquetas de estado, em caixa alta só em inglês
+
+# ── Espaço e forma ─────────────────────────────────────────────────────────────────────────────
+[space]   # grade de 4 px
+x1 = 4
+x2 = 8
+x3 = 12
+x4 = 16
+x5 = 20
+x6 = 24
+x8 = 32
+x10 = 40
+x12 = 48
+x16 = 64
+
+[radius]
+small = 6
+medium = 10
+card  = 12
+large = 16
+sheet = 24
+pill  = 9999
+
+[stroke]
+hairline   = 1
+state-band = 3       # faixa de estado à esquerda do cartão, afastada dos cantos
+focus-ring = 2
+focus-gap  = 2
+
+# ── Profundidade: sombras em camadas (y, blur, alpha) e materiais ───────────────────────────────
+[elevation]
+e0 = []
+e1 = [[0, 1, 0.10], [0, 1, 0.06]]
+e2 = [[0, 2, 0.10], [0, 6, 0.08]]
+e3 = [[0, 4, 0.12], [0, 16, 0.10]]
+e4 = [[0, 8, 0.14], [0, 32, 0.14]]   # diálogos, paleta de comandos
+
+[material]
+glass-blur   = 30     # px; desfoque de fundo onde o GPUI permitir (confirmar na prova 1)
+glass-tint   = 0.72   # opacidade da superfície sobre o desfoque
+glass-fallback = "surface-overlay"   # sem desfoque: superfície opaca, nunca transparente ilegível
+cover-backdrop-blur = 80             # capa gigante desfocada atrás do "tocando agora"
+cover-backdrop-dim  = 0.55
+
+# ── Movimento: molas (resposta em s, amortecimento) ─────────────────────────────────────────────
+# rigidez = (2π / resposta)²  ·  amortecimento = 4π · fração / resposta   (massa 1)
+# Toda mola é interrompível: ao mudar o alvo, a velocidade atual é preservada.
+[spring]
+snappy = [0.25, 0.90]   # hover, toque, alternar, foco
+smooth = [0.40, 1.00]   # entrar, mudar de estado, expandir (sem ultrapassar)
+bouncy = [0.50, 0.72]   # "chegou": etiqueta que salta, contador que pula
+flight = [0.55, 0.86]   # capa voando entre telas, elementos compartilhados
+gentle = [0.80, 1.00]   # troca do acento, fundo de capa, crossfade de tema
+drag   = [0.18, 0.95]   # seguir o dedo/mouse ao arrastar e reordenar
+
+# Curvas só onde mola não faz sentido (opacidade pura, progresso indeterminado, brilho correndo)
+[curve]
+emphasized = [0.2, 0.0, 0.0, 1.0]
+decelerate = [0.05, 0.7, 0.1, 1.0]
+accelerate = [0.3, 0.0, 0.8, 0.15]
+linear     = [0.0, 0.0, 1.0, 1.0]
+
+[duration]   # ms
+fade-short = 120
+fade       = 200
+shimmer    = 1400   # um ciclo do brilho do esqueleto
+pulse      = 1600   # ponto "busy"
+stagger    = 30     # cascata entre itens, no máximo 8 itens (240 ms); o resto entra junto
+enter-offset = 10   # px que um cartão sobe ao entrar
+
+# ── Som de interface (sintetizado pelo motor de áudio do próprio app, sem arquivos) ─────────────
+[sound]
+level-db        = -26     # relativo ao volume da música
+duck-db         = -9      # a música abaixa por baixo do som
+duck-attack-ms  = 60
+duck-release-ms = 400
+min-gap-ms      = 400     # o mesmo som não repete antes disso; eventos juntos viram um
+exclusive-mode  = "mute"  # em WASAPI exclusivo/bit-perfect, sons de interface ficam mudos
+
+# ── Tato (celular) ──────────────────────────────────────────────────────────────────────────────
+[haptic]
+confirm  = "CONFIRM"
+reject   = "REJECT"
+context  = "CONTEXT_CLICK"
+tick     = "SEGMENT_FREQUENT_TICK"   # detentes de slider, rolagem do seletor
+drag     = "GESTURE_START"
+drop     = "GESTURE_END"
+
+# ── Alvos e foco ────────────────────────────────────────────────────────────────────────────────
+[target]
+desktop-min = 24     # px, WCAG 2.5.8
+mobile-min  = 48     # dp

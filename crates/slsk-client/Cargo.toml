@@ -1,0 +1,14 @@
+[package]
+name = "slsk-client"
+description = "Buscas, filas, compartilhamento, chat e amigos: a API do Soulseek para o motor."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+slsk-net = { path = "../slsk-net" }
+core-model = { path = "../core-model" }

@@ -1,0 +1,15 @@
+[package]
+name = "slsk-login"
+description = "Prova 3 da R0 (parte 1): login real no Soulseek com o protocolo próprio, identificação honesta."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+slsk-proto = { path = "../../crates/slsk-proto" }
+rpassword = "7"

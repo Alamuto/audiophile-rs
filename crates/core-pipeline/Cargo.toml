@@ -1,0 +1,14 @@
+[package]
+name = "core-pipeline"
+description = "Verificação, FLAC falso, importação, conversão, ReplayGain e curadoria."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+core-model = { path = "../core-model" }
+core-library = { path = "../core-library" }

@@ -1,0 +1,13 @@
+[package]
+name = "slsk-net"
+description = "Conexões Soulseek, rede distribuída, transferências e mapeamento de porta."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+slsk-proto = { path = "../slsk-proto" }
