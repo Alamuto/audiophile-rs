@@ -7,6 +7,11 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
+    ("icons/package.svg", include_bytes!("../assets/icons/package.svg")),
+    ("icons/type.svg", include_bytes!("../assets/icons/type.svg")),
+    ("icons/droplet.svg", include_bytes!("../assets/icons/droplet.svg")),
+    ("icons/monitor.svg", include_bytes!("../assets/icons/monitor.svg")),
+    ("icons/file-plus.svg", include_bytes!("../assets/icons/file-plus.svg")),
     ("icons/wrench.svg", include_bytes!("../assets/icons/wrench.svg")),
     ("icons/search-x.svg", include_bytes!("../assets/icons/search-x.svg")),
     ("icons/paintbrush.svg", include_bytes!("../assets/icons/paintbrush.svg")),
@@ -226,6 +231,8 @@ pub struct Recursos;
 
 impl AssetSource for Recursos {
     fn load(&self, caminho: &str) -> Result<Option<Cow<'static, [u8]>>> {
+        // `icons/x.svg#3`: a geração do pacote só serve para o cache do GPUI
+        let caminho = caminho.split_once('#').map_or(caminho, |(c, _)| c);
         // o pacote de tema vem primeiro
         if let Some(nome) = caminho.strip_prefix("icons/")
             && let Some(arq) = crate::pacote::arquivo(&format!("icones/{nome}"))
@@ -260,5 +267,8 @@ pub fn icone(nome: &str) -> SharedString {
             .any(|(c, _)| c.strip_prefix("icons/").and_then(|c| c.strip_suffix(".svg")) == Some(nome)),
         "ícone {nome} não embutido"
     );
-    SharedString::from(format!("icons/{nome}.svg"))
+    match crate::pacote::geracao() {
+        0 => SharedString::from(format!("icons/{nome}.svg")),
+        g => SharedString::from(format!("icons/{nome}.svg#{g}")),
+    }
 }

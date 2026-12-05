@@ -71,6 +71,11 @@ pub struct Interface {
     pub telas_ocultas: Vec<String>,
     /// Botão "parar" na barra de reprodução.
     pub botao_parar: bool,
+    /// O acento quando a capa não dá cor (ou a cor da capa está desligada): vazio = o do tema,
+    /// `sistema` = a cor de destaque do Windows, ou `#RRGGBB`.
+    pub acento: String,
+    /// Escala do texto da interface (0,9 a 1,2).
+    pub tamanho_texto: f32,
 }
 
 /// O que o "Tocando agora" mostra (Dopamine: `showAlbumOnNowPlayingPage`, `showRichLyrics`…).
@@ -128,6 +133,8 @@ impl Default for Interface {
             pacote: String::new(),
             telas_ocultas: Vec::new(),
             botao_parar: false,
+            acento: String::new(),
+            tamanho_texto: 1.0,
         }
     }
 }

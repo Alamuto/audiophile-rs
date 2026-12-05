@@ -1557,6 +1557,10 @@ impl Render for Casca {
         }
         self.ultimo_quadro = Some(agora);
         self.passo_demo(window, cx);
+        if self.pacote_pendente {
+            self.pacote_pendente = false;
+            self.recarregar_visual(window, cx);
+        }
         if self.colecao.is_some()
             && let Some(a) = self.abrir_inicial.take()
         {

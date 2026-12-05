@@ -11,13 +11,17 @@
 //! Um pacote quebrado nunca impede o app de abrir: o que não carrega volta ao padrão, com um aviso.
 
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{OnceLock, RwLock};
+use std::time::SystemTime;
 
-static DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
+static DIR: RwLock<Option<PathBuf>> = RwLock::new(None);
 static AVISOS: OnceLock<std::sync::Mutex<Vec<String>>> = OnceLock::new();
+/// Sobe a cada troca de pacote: entra no caminho dos ícones para o GPUI não reaproveitar o SVG velho.
+static GERACAO: AtomicU32 = AtomicU32::new(0);
 
-/// Escolhe o pacote desta execução (uma vez, antes de ler os tokens). `None` ou pasta que não existe:
-/// o tema padrão.
+/// Escolhe o pacote (ao abrir ou ao trocar em Configurações). `None` ou pasta que não existe: o tema
+/// padrão. Depois de trocar, `tokens::recarregar` relê as cores e a tipografia.
 pub fn definir(dir: Option<PathBuf>) {
     let dir = dir.filter(|d| {
         let ok = d.is_dir();
@@ -29,12 +33,191 @@ pub fn definir(dir: Option<PathBuf>) {
         }
         ok
     });
-    let _ = DIR.set(dir);
+    if let Ok(mut g) = DIR.write() {
+        *g = dir;
+    }
+    GERACAO.fetch_add(1, Ordering::Relaxed);
 }
 
-pub fn dir() -> Option<&'static Path> {
-    DIR.get().and_then(|d| d.as_deref())
+pub fn dir() -> Option<PathBuf> {
+    DIR.read().ok().and_then(|d| d.clone())
 }
+
+pub fn geracao() -> u32 {
+    GERACAO.load(Ordering::Relaxed)
+}
+
+/// Marca os ícones como mudados (o pacote foi editado com o app aberto).
+pub fn tocar_icones() {
+    GERACAO.fetch_add(1, Ordering::Relaxed);
+}
+
+/// Um pacote instalado, para a lista de Configurações.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Info {
+    /// O nome da pasta (é o que a configuração guarda).
+    pub pasta: String,
+    /// `[meta] nome` do tokens.toml, ou a pasta.
+    pub nome: String,
+    pub descricao: String,
+    /// Fundo, superfície, texto e acento dos temas escuro e claro, para a amostra.
+    pub amostra: Option<[[crate::cor::Cor; 4]; 2]>,
+    pub icones: usize,
+    pub fontes: usize,
+    /// O pacote não carrega (o motivo).
+    pub erro: Option<String>,
+}
+
+/// Os pacotes em `temas/`, em ordem de nome.
+pub fn listar(temas: &Path) -> Vec<Info> {
+    let Ok(ler) = std::fs::read_dir(temas) else {
+        return Vec::new();
+    };
+    let mut v: Vec<Info> = ler
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .map(|e| info(&e.path()))
+        .collect();
+    v.sort_by_key(|i| i.nome.to_lowercase());
+    v
+}
+
+fn contar(d: &Path, exts: &[&str]) -> usize {
+    std::fs::read_dir(d).map_or(0, |l| {
+        l.flatten()
+            .filter(|e| {
+                e.path()
+                    .extension()
+                    .and_then(|x| x.to_str())
+                    .is_some_and(|x| exts.contains(&x.to_ascii_lowercase().as_str()))
+            })
+            .count()
+    })
+}
+
+pub fn info(d: &Path) -> Info {
+    let pasta = d
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let mut i = Info {
+        nome: pasta.clone(),
+        pasta,
+        descricao: String::new(),
+        amostra: None,
+        icones: contar(&d.join("icones"), &["svg"]),
+        fontes: contar(&d.join("fontes"), &["ttf", "otf"]),
+        erro: None,
+    };
+    let Ok(texto) = std::fs::read_to_string(d.join("tokens.toml")) else {
+        if i.icones == 0 && i.fontes == 0 {
+            i.erro = Some("Pasta vazia: falta o tokens.toml".into());
+        }
+        return i;
+    };
+    if let Ok(t) = toml::from_str::<toml::Table>(&texto)
+        && let Some(m) = t.get("meta").and_then(|m| m.as_table())
+    {
+        if let Some(n) = m.get("nome").and_then(|v| v.as_str()) {
+            i.nome = n.to_owned();
+        }
+        if let Some(n) = m.get("descricao").and_then(|v| v.as_str()) {
+            i.descricao = n.to_owned();
+        }
+    }
+    match crate::tokens::com_pacote(&texto) {
+        Ok(t) => i.amostra = Some(amostra_de(&t)),
+        Err(e) => i.erro = Some(erro_legivel(&e)),
+    }
+    i
+}
+
+pub fn amostra_de(t: &crate::tokens::Tokens) -> [[crate::cor::Cor; 4]; 2] {
+    [
+        [t.escuro.bg, t.escuro.surface_raised, t.escuro.text, t.acento_padrao],
+        [t.claro.bg, t.claro.surface_raised, t.claro.text, t.acento_padrao],
+    ]
+}
+
+/// O erro dos tokens em palavras de gente (a mensagem do TOML é longa e técnica).
+fn erro_legivel(e: &crate::tokens::ErroTokens) -> String {
+    use crate::tokens::ErroTokens as E;
+    match e {
+        E::Toml(t) => {
+            let linha = t.span().map(|s| s.start);
+            match linha {
+                Some(_) => format!("Erro de escrita no tokens.toml: {}", t.message()),
+                None => "Erro de escrita no tokens.toml".into(),
+            }
+        }
+        E::Contraste(nome) => format!("Texto sem contraste no tema {nome}"),
+        E::Campo(c) => format!("Valor errado em {c}"),
+    }
+}
+
+/// A "impressão digital" do pacote: o arquivo mais novo e quantos são. Mudou, o app relê.
+pub fn assinatura() -> Option<(SystemTime, usize)> {
+    let d = dir()?;
+    let mut mais_novo = SystemTime::UNIX_EPOCH;
+    let mut n = 0;
+    for sub in [d.clone(), d.join("icones"), d.join("fontes")] {
+        let Ok(l) = std::fs::read_dir(&sub) else { continue };
+        for e in l.flatten() {
+            if let Ok(m) = e.metadata()
+                && m.is_file()
+            {
+                n += 1;
+                mais_novo = mais_novo.max(m.modified().unwrap_or(SystemTime::UNIX_EPOCH));
+            }
+        }
+    }
+    Some((mais_novo, n))
+}
+
+/// Um pacote de exemplo comentado, para começar. Devolve a pasta criada.
+pub fn criar_exemplo(temas: &Path) -> std::io::Result<PathBuf> {
+    let mut n = 1;
+    let d = loop {
+        let nome = if n == 1 {
+            "meu-tema".to_owned()
+        } else {
+            format!("meu-tema-{n}")
+        };
+        let d = temas.join(nome);
+        if !d.exists() {
+            break d;
+        }
+        n += 1;
+    };
+    std::fs::create_dir_all(d.join("icones"))?;
+    std::fs::create_dir_all(d.join("fontes"))?;
+    std::fs::write(d.join("tokens.toml"), EXEMPLO)?;
+    Ok(d)
+}
+
+const EXEMPLO: &str = r##"# Pacote de tema do Audiophile. Só as chaves que mudam: o resto vem do tema padrão.
+# Salve e o app aplica na hora (com o pacote escolhido em Configurações → Aparência).
+#
+#   icones/<nome>.svg   troca o ícone de mesmo nome (os nomes são os do Lucide)
+#   fontes/*.ttf|otf    fontes do pacote; diga a família em [type] family
+#
+# O texto precisa de contraste 4,5:1 sobre os fundos, senão o pacote é recusado.
+
+[meta]
+nome      = "Meu tema"
+descricao = "Um ponto de partida: fundo azulado e acento âmbar"
+
+[accent]
+default = "#F2A33C"
+
+[theme.dark]
+bg             = "#0F1420"
+surface        = "#151B2A"
+surface-raised = "#1C2335"
+
+# [type]
+# family = "Nome da fonte que está em fontes/"
+"##;
 
 /// Um arquivo do pacote, se existe.
 pub fn arquivo(relativo: &str) -> Option<PathBuf> {
@@ -93,6 +276,43 @@ pub fn fontes() -> Vec<Vec<u8>> {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    fn pasta_temp(nome: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("audiophile-pacote-{nome}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn o_exemplo_carrega_e_tem_nome() {
+        let temas = pasta_temp("exemplo");
+        let d = criar_exemplo(&temas).unwrap();
+        let d2 = criar_exemplo(&temas).unwrap();
+        assert_ne!(d, d2, "o segundo exemplo não sobrescreve o primeiro");
+        let i = info(&d);
+        assert_eq!(i.erro, None);
+        assert_eq!(i.nome, "Meu tema");
+        assert!(i.amostra.is_some());
+        let l = listar(&temas);
+        assert_eq!(l.len(), 2);
+        let _ = std::fs::remove_dir_all(&temas);
+    }
+
+    #[test]
+    fn pacote_sem_contraste_e_recusado_com_mensagem_legivel() {
+        let temas = pasta_temp("contraste");
+        let d = temas.join("ruim");
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("tokens.toml"), "[theme.dark]
+text = \"#222222\"
+").unwrap();
+        let i = info(&d);
+        let e = i.erro.expect("deveria falhar");
+        assert!(e.contains("contraste"), "{e}");
+        assert!(!e.contains('`'), "sem jargão: {e}");
+        let _ = std::fs::remove_dir_all(&temas);
+    }
 
     #[test]
     fn mesclar_troca_so_o_que_o_pacote_traz() {

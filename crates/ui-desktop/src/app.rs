@@ -344,6 +344,14 @@ pub struct Casca {
     pub papeis_de: Papeis,
     pub papeis_para: Papeis,
     pub cor_da_capa: bool,
+    /// A cor de destaque do Windows (relida quando a janela volta ao foco ou o tema do sistema muda).
+    pub cor_windows: Option<Cor>,
+    /// Impressão digital do pacote de tema; mudou, o app relê (edição ao vivo).
+    pub pacote_assinatura: Option<(std::time::SystemTime, usize)>,
+    pub pacote_pendente: bool,
+    /// Pacotes instalados (relidos a cada 2 s com a tela de configurações aberta).
+    pub pacotes_vistos: (Option<std::time::Instant>, Vec<crate::pacote::Info>),
+    _aparencia: Vec<Subscription>,
     pub sons_ligados: bool,
     pub movimento: String,
     pub reduzido: bool,
@@ -653,6 +661,32 @@ impl Casca {
             itens_paleta: Vec::new(),
             sel: 0,
             _assinatura: assinatura,
+            cor_windows: crate::sistema::cor_do_windows(),
+            pacote_assinatura: crate::pacote::assinatura(),
+            pacote_pendente: false,
+            pacotes_vistos: (None, Vec::new()),
+            _aparencia: vec![
+                cx.observe_window_appearance(window, |me: &mut Self, window, cx| {
+                    me.cor_windows = crate::sistema::cor_do_windows();
+                    if me.modo_tema == ModoTema::Sistema {
+                        let m = me.modo_tema;
+                        me.mudar_tema(m, window);
+                    }
+                    me.recalcular_acento(cx);
+                    cx.notify();
+                }),
+                cx.observe_window_activation(window, |me: &mut Self, window, cx| {
+                    if !window.is_window_active() {
+                        return;
+                    }
+                    let c = crate::sistema::cor_do_windows();
+                    if c != me.cor_windows {
+                        me.cor_windows = c;
+                        me.recalcular_acento(cx);
+                        cx.notify();
+                    }
+                }),
+            ],
             busca_bounds: Rc::default(),
             volume_bounds: Rc::default(),
             caixa_capa_barra: Rc::default(),
@@ -1021,6 +1055,16 @@ impl Casca {
             movendo |= !m.repousou();
         }
         movendo
+    }
+
+    /// O acento quando a capa não dá cor: o escolhido, o do Windows ou o do tema.
+    pub fn acento_base(&self) -> Cor {
+        let cfg = self.motor.config();
+        match cfg.interface.acento.as_str() {
+            "" => t().acento_padrao,
+            "sistema" => self.cor_windows.unwrap_or(t().acento_padrao),
+            h => cor::hex(h).unwrap_or(t().acento_padrao),
+        }
     }
 
     pub fn acento(&self) -> Cor {
@@ -1743,7 +1787,8 @@ impl Casca {
     pub fn recalcular_acento(&mut self, cx: &mut Context<Self>) {
         let hash = self.atual.as_ref().and_then(|a| a.capa.clone());
         let Some(hash) = hash else {
-            self.mudar_acento(t().acento_padrao);
+            let base = self.acento_base();
+            self.mudar_acento(base);
             self.trocar_fundo(None);
             return;
         };
@@ -1773,7 +1818,7 @@ impl Casca {
     fn aplicar_derivados(&mut self, d: &crate::capa::Derivados) {
         let base = match (self.cor_da_capa, d.acento) {
             (true, Some(a)) => a,
-            _ => t().acento_padrao,
+            _ => self.acento_base(),
         };
         self.mudar_acento(base);
         self.trocar_fundo(d.fundo.clone());
@@ -1815,6 +1860,16 @@ impl Casca {
                 let vivo = this.update(cx, |me, cx| {
                     if me.sessao_mudou && me.salvo_em.elapsed() > Duration::from_secs(5) {
                         me.salvar();
+                    }
+                    // pacote de tema editado com o app aberto: relê no próximo quadro
+                    if crate::pacote::dir().is_some() {
+                        let a = crate::pacote::assinatura();
+                        if a != me.pacote_assinatura {
+                            me.pacote_assinatura = a;
+                            crate::pacote::tocar_icones();
+                            me.pacote_pendente = true;
+                            cx.notify();
+                        }
                     }
                     if let Some(a) = me.aviso.as_mut()
                         && a.desde.elapsed() > Duration::from_secs(6)

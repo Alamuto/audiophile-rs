@@ -2,7 +2,7 @@
 //! binário na compilação; um teste garante que ele continua legível e completo.
 
 use std::collections::HashMap;
-use std::sync::OnceLock;
+use std::sync::atomic::{AtomicPtr, AtomicU32, Ordering};
 
 use crate::cor::{Cor, hex};
 
@@ -106,6 +106,8 @@ pub struct Tokens {
 pub enum ErroTokens {
     #[error("tokens.toml não é TOML válido: {0}")]
     Toml(#[from] toml::de::Error),
+    #[error("o texto do tema {0} não tem contraste 4,5:1 com o fundo")]
+    Contraste(&'static str),
     #[error("tokens.toml: falta ou está errado `{0}`")]
     Campo(String),
 }
@@ -249,6 +251,11 @@ impl Tokens {
     }
 }
 
+/// Os tokens de fábrica (sem pacote nem escala), para a amostra do tema padrão.
+pub fn padrao() -> Tokens {
+    Tokens::ler(FONTE).expect("design/tokens.toml válido (há teste)")
+}
+
 /// Os tokens padrão com o `tokens.toml` de um pacote por cima.
 pub fn com_pacote(sobre: &str) -> Result<Tokens, ErroTokens> {
     let mut base: toml::Table = toml::from_str(FONTE)?;
@@ -258,36 +265,101 @@ pub fn com_pacote(sobre: &str) -> Result<Tokens, ErroTokens> {
     for (nome, p) in [("escuro", t.escuro), ("claro", t.claro), ("preto", t.preto)] {
         for fundo in [p.bg, p.surface, p.surface_raised, p.surface_overlay] {
             if crate::cor::contraste(p.text, fundo) < 4.5 {
-                return Err(ErroTokens::Campo(format!(
-                    "theme.{nome}: o texto não tem contraste 4,5:1"
-                )));
+                return Err(ErroTokens::Contraste(nome));
             }
         }
     }
     Ok(t)
 }
 
-/// Os tokens do app (lidos uma vez): os padrão, ou os do pacote de tema escolhido.
-pub fn t() -> &'static Tokens {
-    static T: OnceLock<Tokens> = OnceLock::new();
-    T.get_or_init(|| {
-        let padrao = || Tokens::ler(FONTE).expect("design/tokens.toml válido (há teste)");
-        let Some(arq) = crate::pacote::arquivo("tokens.toml") else {
-            return padrao();
-        };
-        match std::fs::read_to_string(&arq)
+/// Escala do texto escolhida em Configurações → Aparência (bits de um `f32`; 0 = 1,0).
+static ESCALA: AtomicU32 = AtomicU32::new(0);
+/// Os tokens em uso. Trocar de pacote ou de tamanho de texto troca o ponteiro; os antigos ficam
+/// vazados de propósito (alguém pode estar segurando a referência `'static`), e são poucos KB por
+/// troca, feita pela mão do usuário.
+static ATUAL: AtomicPtr<Tokens> = AtomicPtr::new(std::ptr::null_mut());
+
+impl Tipo {
+    fn escalar(&mut self, k: f32) {
+        for g in [
+            &mut self.display,
+            &mut self.title1,
+            &mut self.title2,
+            &mut self.headline,
+            &mut self.body,
+            &mut self.callout,
+            &mut self.caption,
+            &mut self.micro,
+        ] {
+            g.tamanho = (g.tamanho * k * 2.0).round() / 2.0;
+            g.linha = (g.linha * k).round();
+        }
+    }
+}
+
+pub fn escala() -> f32 {
+    match ESCALA.load(Ordering::Relaxed) {
+        0 => 1.0,
+        b => f32::from_bits(b),
+    }
+}
+
+/// Os tokens padrão ou os do pacote escolhido, já na escala do texto. O aviso, se o pacote falhou.
+fn carregar() -> (Tokens, Option<String>) {
+    let padrao = || Tokens::ler(FONTE).expect("design/tokens.toml válido (há teste)");
+    let (mut tk, aviso) = match crate::pacote::arquivo("tokens.toml") {
+        None => (padrao(), None),
+        Some(arq) => match std::fs::read_to_string(&arq)
             .map_err(|e| e.to_string())
             .and_then(|s| com_pacote(&s).map_err(|e| e.to_string()))
         {
-            Ok(t) => t,
-            Err(e) => {
-                crate::pacote::avisar(format!(
+            Ok(t) => (t, None),
+            Err(e) => (
+                padrao(),
+                Some(format!(
                     "O tokens.toml do pacote de tema não carregou ({e}); usando o padrão."
-                ));
-                padrao()
-            }
+                )),
+            ),
+        },
+    };
+    let k = escala();
+    if (k - 1.0).abs() > 0.001 {
+        tk.tipo.escalar(k);
+    }
+    (tk, aviso)
+}
+
+/// Os tokens do app: os padrão, ou os do pacote de tema escolhido.
+pub fn t() -> &'static Tokens {
+    let p = ATUAL.load(Ordering::Acquire);
+    if !p.is_null() {
+        // SAFETY: o ponteiro veio de `Box::into_raw` e nunca é liberado
+        return unsafe { &*p };
+    }
+    let (tk, aviso) = carregar();
+    if let Some(a) = aviso {
+        crate::pacote::avisar(a);
+    }
+    let novo = Box::into_raw(Box::new(tk));
+    match ATUAL.compare_exchange(std::ptr::null_mut(), novo, Ordering::AcqRel, Ordering::Acquire) {
+        // SAFETY: acabou de ser criado por `Box::into_raw` e agora é o ponteiro publicado
+        Ok(_) => unsafe { &*novo },
+        Err(outro) => {
+            // SAFETY: `novo` não foi publicado; ninguém mais o vê
+            drop(unsafe { Box::from_raw(novo) });
+            // SAFETY: publicado por outra chamada, nunca liberado
+            unsafe { &*outro }
         }
-    })
+    }
+}
+
+/// Relê os tokens (pacote trocado, arquivo do pacote editado ou escala nova). Devolve o aviso se o
+/// pacote não carregou (o app segue com o padrão).
+pub fn recarregar(nova_escala: f32) -> Option<String> {
+    ESCALA.store(nova_escala.clamp(0.8, 1.4).to_bits(), Ordering::Relaxed);
+    let (tk, aviso) = carregar();
+    ATUAL.store(Box::into_raw(Box::new(tk)), Ordering::Release);
+    aviso
 }
 
 #[cfg(test)]

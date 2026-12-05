@@ -2,7 +2,7 @@
 
 use super::playlists::Estilo;
 use super::*;
-use crate::config_ui::{ATALHOS, AcaoConfig, Ajuste, BANDAS, Chave, Lista, Secao, atalho};
+use crate::config_ui::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, BANDAS, Chave, Lista, Secao, TAMANHOS, atalho};
 use crate::listas::AcaoLista;
 
 fn c(a: AcaoConfig) -> Acao {
@@ -830,7 +830,8 @@ impl Casca {
                 (
                     match m {
                         ModoTema::Claro => "sun",
-                        ModoTema::Sistema => "contrast",
+                        ModoTema::Sistema => "monitor",
+                        ModoTema::Preto => "contrast",
                         _ => "moon",
                     },
                     m.nome(),
@@ -858,7 +859,7 @@ impl Casca {
             "cfg_cor_capa",
             "paintbrush",
             "Cor da capa",
-            "O destaque do app nasce da capa que está tocando",
+            "O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo",
             Some(sw),
             Some(Acao::AlternarCorDaCapa),
             v,
@@ -896,10 +897,36 @@ impl Casca {
             const IDS: [&str; 5] = ["som0", "som1", "som2", "som3", "som4"];
             ouvir = ouvir.child(self.botao(IDS[i], Some("volume-2"), s.nome(), false, v, cx, Acao::TestarSom(s)));
         }
+        let destaque = self.linha_destaque(v, cx);
+        let tam_atual = self.motor.config().interface.tamanho_texto;
+        let i_tam = TAMANHOS
+            .iter()
+            .position(|(_, k)| (k - tam_atual).abs() < 0.01)
+            .unwrap_or(1);
+        let op_tam: Vec<(&'static str, &'static str)> = TAMANHOS.iter().map(|(n, _)| ("type", *n)).collect();
+        let ac_tam = TAMANHOS.iter().map(|(_, k)| c(AcaoConfig::TamanhoTexto(*k))).collect();
+        let seg_tam = self
+            .segmentos("tam_texto", &op_tam, i_tam, 92.0, ac_tam, v, cx)
+            .into_any_element();
+        let tamanho = self.linha_cfg(
+            "cfg_tam_texto",
+            "a-large-small",
+            "Tamanho do texto",
+            "Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora",
+            Some(seg_tam),
+            None,
+            v,
+            cx,
+        );
+        let pacotes = self.linhas_pacotes(v, cx);
         vec![
             Bloco {
                 titulo: "Tema",
-                linhas: vec![tema, cor, mov],
+                linhas: vec![tema, cor, destaque, tamanho, mov],
+            },
+            Bloco {
+                titulo: "Pacote de tema",
+                linhas: pacotes,
             },
             Bloco {
                 titulo: "Sons",
@@ -913,6 +940,344 @@ impl Casca {
                 ],
             },
         ]
+    }
+
+    /// Destaque: o do tema, o do Windows ou uma das cores fixas. Bolinhas com anel no escolhido.
+    fn linha_destaque(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+        let atual = self.motor.config().interface.acento;
+        let padrao = crate::tokens::padrao().acento_padrao;
+        let mut opcoes: Vec<(String, String, Cor, Option<&'static str>)> = vec![
+            (String::new(), "Do tema".into(), t().acento_padrao, None),
+            (
+                "sistema".into(),
+                "Do Windows".into(),
+                self.cor_windows.unwrap_or(padrao),
+                Some("monitor"),
+            ),
+        ];
+        for (n, h) in AMOSTRAS {
+            if let Some(cr) = crate::cor::hex(h) {
+                opcoes.push((h.to_owned(), n.to_owned(), cr, None));
+            }
+        }
+        let nome_atual = opcoes
+            .iter()
+            .find(|o| o.0.eq_ignore_ascii_case(&atual))
+            .map_or_else(|| "Do tema".to_owned(), |o| o.1.clone());
+        let mut fila = div().flex().items_center().gap(px(10.0));
+        for (i, (chave, nome, cr, icone)) in opcoes.into_iter().enumerate() {
+            let sel = chave.eq_ignore_ascii_case(&atual);
+            let ks = format!("sel_ac{i}");
+            self.alvo(&ks, "bouncy", if sel { 1.0 } else { 0.0 });
+            let s_ = self.v(&ks, 0.0).clamp(0.0, 1.2);
+            let kh = format!("h_ac{i}");
+            let h = self.v(&kh, 0.0);
+            let lado = 26.0 + 3.0 * h;
+            let mut bola = div()
+                .size(px(lado))
+                .rounded_full()
+                .bg(hsla(cr))
+                .flex()
+                .items_center()
+                .justify_center()
+                .shadow(sombra(1, self.escuro()));
+            if let Some(ic) = icone {
+                bola = bola.child(ico(ic, 13.0, V::h(crate::cor::sobre(cr))));
+            } else if sel {
+                bola = bola.child(ico("check", 14.0, V::h(crate::cor::sobre(cr))));
+            }
+            let chave_acao = chave.clone();
+            fila = fila.child(
+                div()
+                    .id(SharedString::from(format!("ac{i}")))
+                    .size(px(38.0))
+                    .rounded_full()
+                    .border_2()
+                    .border_color(hsla(com_alfa(cr, 0.9 * s_.min(1.0))))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .cursor_pointer()
+                    .child(bola)
+                    .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(nome.clone()).build(w, cx))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_ac{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&c(AcaoConfig::Acento(chave_acao.clone())), w, cx);
+                    })),
+            );
+        }
+        let capa_manda = self.cor_da_capa && self.atual.is_some();
+        let sub = if capa_manda {
+            format!("Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada")
+        } else {
+            format!("Agora: {nome_atual}")
+        };
+        let mut l = self.linha_cfg("cfg_destaque", "droplet", "Destaque", &sub, None, None, v, cx);
+        l.el = div()
+            .flex()
+            .flex_col()
+            .child(l.el)
+            .child(div().pl(px(50.0)).pr(px(10.0)).pb(px(12.0)).child(fila))
+            .into_any_element();
+        l.sub = format!("{} cor acento windows violeta azul verde rosa", l.sub);
+        l
+    }
+
+    /// Pacotes de tema: seletor, galeria com amostra de cada um (clicar aplica na hora), criar e abrir.
+    fn linhas_pacotes(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let velho = self
+            .pacotes_vistos
+            .0
+            .is_none_or(|t0| t0.elapsed() > std::time::Duration::from_secs(2));
+        if velho {
+            self.pacotes_vistos = (
+                Some(std::time::Instant::now()),
+                crate::pacote::listar(&self.motor.locais().temas()),
+            );
+        }
+        let lista = self.pacotes_vistos.1.clone();
+        // o pacote em uso (pode ter vindo de `--pacote`, sem passar pela configuração)
+        let atual = crate::pacote::dir()
+            .and_then(|d| d.file_name().map(|n| n.to_string_lossy().into_owned()))
+            .unwrap_or_default();
+        let fab = crate::tokens::padrao();
+        let mut cartoes: Vec<crate::pacote::Info> = vec![crate::pacote::Info {
+            pasta: String::new(),
+            nome: "Padrão".into(),
+            descricao: "O tema do Audiophile".into(),
+            amostra: Some(crate::pacote::amostra_de(&fab)),
+            icones: 0,
+            fontes: 0,
+            erro: None,
+        }];
+        cartoes.extend(lista.iter().cloned());
+        let nome_atual = cartoes
+            .iter()
+            .find(|p| p.pasta == atual)
+            .map_or_else(|| atual.clone(), |p| p.nome.clone());
+        let sel = self.seletor(
+            "cfg_pacote_sel",
+            if atual.is_empty() {
+                "Padrão do Audiophile".into()
+            } else {
+                nome_atual
+            },
+            c(AcaoConfig::MenuPacote),
+            v,
+            cx,
+        );
+        let escolha = self.linha_cfg(
+            "cfg_pacote",
+            "package",
+            "Pacote",
+            "Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir",
+            Some(sel.into_any_element()),
+            None,
+            v,
+            cx,
+        );
+        let mut galeria = div().flex().flex_wrap().gap(px(14.0));
+        for (i, p) in cartoes.into_iter().enumerate() {
+            galeria = galeria.child(self.cartao_pacote(i, p, &atual, v, cx));
+        }
+        let galeria = Linha {
+            titulo: "Pacotes instalados".into(),
+            sub: "galeria amostra pré-visualização".into(),
+            el: div()
+                .px(px(10.0))
+                .pt(px(4.0))
+                .pb(px(14.0))
+                .child(galeria)
+                .into_any_element(),
+        };
+        let novo = self.botao(
+            "cfg_pacote_novo",
+            Some("file-plus"),
+            "Criar um pacote",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::NovoPacote),
+        );
+        let abrir = self.botao(
+            "cfg_pacote_abrir",
+            Some("folder-open"),
+            "Abrir a pasta de temas",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::AbrirTemas),
+        );
+        let botoes = div().flex().gap(px(8.0)).child(novo).child(abrir);
+        let fazer = self.linha_cfg(
+            "cfg_pacote_fazer",
+            "file-pen",
+            "Fazer o seu",
+            "Cria um tokens.toml comentado e abre; salve e o app aplica na hora",
+            Some(botoes.into_any_element()),
+            None,
+            v,
+            cx,
+        );
+        let mut v_ = vec![escolha, galeria, fazer];
+        if let Some(e) = lista.iter().find(|p| p.pasta == atual).and_then(|p| p.erro.clone()) {
+            let l = self.linha_cfg(
+                "cfg_pacote_erro",
+                "circle-alert",
+                "Este pacote tem um problema",
+                &format!("{e}. O app está usando o tema padrão até você corrigir"),
+                None,
+                None,
+                v,
+                cx,
+            );
+            v_.insert(1, l);
+        }
+        v_
+    }
+
+    fn cartao_pacote(
+        &mut self,
+        i: usize,
+        p: crate::pacote::Info,
+        atual: &str,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let sel = p.pasta == atual;
+        let ks = format!("sel_pk{i}");
+        self.alvo(&ks, "snappy", if sel { 1.0 } else { 0.0 });
+        let s_ = self.v(&ks, 0.0).clamp(0.0, 1.0);
+        let h = self.v(&format!("h_pk{i}"), 0.0);
+        let [bg, sup, tx, ac] = p.amostra.map(|a| a[usize::from(!self.escuro())]).unwrap_or([
+            v.p.surface,
+            v.p.surface_raised,
+            v.p.text_muted,
+            v.p.text_faint,
+        ]);
+        let linha_txt = |w: f32, a: f32| div().h(px(5.0)).w(px(w)).rounded_full().bg(hsla(com_alfa(tx, a)));
+        let amostra = div()
+            .relative()
+            .h(px(92.0))
+            .rounded(px(10.0))
+            .bg(hsla(bg))
+            .overflow_hidden()
+            .p(px(10.0))
+            .flex()
+            .gap(px(8.0))
+            // lateral
+            .child(
+                div()
+                    .w(px(30.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.0))
+                    .pt(px(2.0))
+                    .child(div().h(px(5.0)).w(px(22.0)).rounded_full().bg(hsla(ac)))
+                    .child(linha_txt(18.0, 0.35))
+                    .child(linha_txt(24.0, 0.35))
+                    .child(linha_txt(16.0, 0.35)),
+            )
+            // cartão
+            .child(
+                div()
+                    .flex_1()
+                    .rounded(px(7.0))
+                    .bg(hsla(sup))
+                    .p(px(8.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.0))
+                    .child(
+                        div()
+                            .text_size(px(15.0))
+                            .line_height(px(16.0))
+                            .font_weight(peso(650.0))
+                            .text_color(hsla(tx))
+                            .child("Aa"),
+                    )
+                    .child(linha_txt(52.0, 0.5))
+                    .child(div().mt_auto().h(px(14.0)).w(px(40.0)).rounded_full().bg(hsla(ac))),
+            )
+            .when(p.erro.is_some(), |d| {
+                d.child(div().absolute().top(px(6.0)).right(px(6.0)).child(ico(
+                    "circle-alert",
+                    14.0,
+                    hsla(t().tom_erro),
+                )))
+            });
+        let sub = if let Some(e) = &p.erro {
+            e.clone()
+        } else if !p.descricao.is_empty() {
+            p.descricao.clone()
+        } else {
+            let mut partes = Vec::new();
+            if p.icones > 0 {
+                partes.push(format!("{} ícones", p.icones));
+            }
+            if p.fontes > 0 {
+                partes.push(format!("{} fontes", p.fontes));
+            }
+            if partes.is_empty() {
+                "Só cores".into()
+            } else {
+                partes.join(" · ")
+            }
+        };
+        let erro = p.erro.is_some();
+        let pasta = p.pasta.clone();
+        div()
+            .id(SharedString::from(format!("pk{i}")))
+            .w(px(166.0))
+            .p(px(6.0))
+            .rounded(px(14.0))
+            .border_2()
+            .border_color(hsla(com_alfa(v.acento, s_)))
+            .bg(hsla(com_alfa(v.p.text, 0.04 * h)))
+            .cursor_pointer()
+            .flex()
+            .flex_col()
+            .gap(px(8.0))
+            .child(
+                div()
+                    .mt(px(-2.0 * h))
+                    .shadow(sombra(if h > 0.5 { 2 } else { 1 }, self.escuro()))
+                    .rounded(px(10.0))
+                    .child(amostra),
+            )
+            .child(
+                div()
+                    .px(px(4.0))
+                    .pb(px(2.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(1.0))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .font_weight(peso(600.0))
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .child(div().truncate().child(p.nome.clone()))
+                            .when(sel, |d| d.child(ico("check", 13.0, v.ac()))),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(if erro { hsla(t().tom_erro) } else { v.fraco() })
+                            .line_clamp(2)
+                            .child(sub),
+                    ),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_pk{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(&c(AcaoConfig::Pacote(pasta.clone())), w, cx);
+            }))
     }
 
     fn blocos_colecao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {

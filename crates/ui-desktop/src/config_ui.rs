@@ -303,7 +303,30 @@ pub enum AcaoConfig {
     AtalhosPadrao,
     NivelLog(&'static str),
     AbrirDados,
+    /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
+    Acento(String),
+    TamanhoTexto(f32),
+    /// Pasta do pacote em `temas/`; vazio: o tema padrão.
+    Pacote(String),
+    MenuPacote,
+    NovoPacote,
+    AbrirTemas,
 }
+
+/// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
+pub const AMOSTRAS: [(&str, &str); 8] = [
+    ("Violeta", "#7C6CF2"),
+    ("Azul", "#3E8BF5"),
+    ("Ciano", "#14B3C7"),
+    ("Verde", "#2FB36A"),
+    ("Âmbar", "#E8A33A"),
+    ("Laranja", "#F07032"),
+    ("Rosa", "#E8508C"),
+    ("Vermelho", "#E5484D"),
+];
+
+/// Tamanhos do texto da interface.
+pub const TAMANHOS: [(&str, f32); 4] = [("Menor", 0.9), ("Normal", 1.0), ("Maior", 1.1), ("Grande", 1.2)];
 
 /// Atalhos globais editáveis: (nome, ler, gravar).
 pub const ATALHOS: [&str; 7] = [
@@ -588,8 +611,110 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.logs.nivel = n);
             }
             AcaoConfig::AbrirDados => abrir_no_sistema(&self.motor.locais().dados),
+            AcaoConfig::Acento(a) => {
+                let a = a.clone();
+                let _ = self.motor.mudar_config(|c| c.interface.acento = a);
+                self.cor_windows = crate::sistema::cor_do_windows();
+                self.tocar_som(Som::Chegou);
+                self.recalcular_acento(cx);
+            }
+            AcaoConfig::TamanhoTexto(k) => {
+                let k = *k;
+                let _ = self.motor.mudar_config(|c| c.interface.tamanho_texto = k);
+                self.recarregar_visual(window, cx);
+            }
+            AcaoConfig::Pacote(nome) => self.trocar_pacote(nome.clone(), window, cx),
+            AcaoConfig::MenuPacote => {
+                let atual = crate::pacote::dir()
+                    .and_then(|d| d.file_name().map(|n| n.to_string_lossy().into_owned()))
+                    .unwrap_or_default();
+                let mut itens = vec![
+                    crate::listas::ItemSuspenso::novo(
+                        "palette",
+                        "Padrão do Audiophile",
+                        crate::app::Acao::Config(AcaoConfig::Pacote(String::new())),
+                    )
+                    .marcado(atual.is_empty()),
+                ];
+                for p in crate::pacote::listar(&self.motor.locais().temas()) {
+                    let rotulo = if p.erro.is_some() {
+                        format!("{} (com erro)", p.nome)
+                    } else {
+                        p.nome.clone()
+                    };
+                    let marcado = p.pasta == atual;
+                    itens.push(
+                        crate::listas::ItemSuspenso::novo(
+                            "package",
+                            rotulo,
+                            crate::app::Acao::Config(AcaoConfig::Pacote(p.pasta)),
+                        )
+                        .marcado(marcado),
+                    );
+                }
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x, y, 280.0);
+            }
+            AcaoConfig::NovoPacote => match crate::pacote::criar_exemplo(&self.motor.locais().temas()) {
+                Ok(d) => {
+                    let nome = d
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default();
+                    self.trocar_pacote(nome, window, cx);
+                    abrir_no_sistema(&d.join("tokens.toml"));
+                    self.avisar(
+                        "Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.",
+                        false,
+                    );
+                }
+                Err(e) => self.avisar(format!("Não deu para criar o pacote: {e}"), true),
+            },
+            AcaoConfig::AbrirTemas => {
+                let d = self.motor.locais().temas();
+                let _ = std::fs::create_dir_all(&d);
+                abrir_no_sistema(&d);
+            }
         }
         cx.notify();
+    }
+
+    /// Troca o pacote de tema sem reabrir o app.
+    pub fn trocar_pacote(&mut self, nome: String, window: &mut Window, cx: &mut Context<Self>) {
+        let n = nome.clone();
+        if let Err(e) = self.motor.mudar_config(|c| c.interface.pacote = n) {
+            self.avisar(format!("Não deu para gravar: {e}"), true);
+            return;
+        }
+        let dir = (!nome.trim().is_empty()).then(|| self.motor.locais().temas().join(nome.trim()));
+        crate::pacote::definir(dir);
+        self.pacotes_vistos.0 = None;
+        self.tocar_som(Som::Chegou);
+        self.recarregar_visual(window, cx);
+    }
+
+    /// Relê tokens (pacote, escala do texto) e fontes, e refaz tema e acento em mola.
+    pub fn recarregar_visual(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let escala = self.motor.config().interface.tamanho_texto;
+        let mut aviso = crate::tokens::recarregar(escala);
+        let fontes = crate::pacote::fontes();
+        if !fontes.is_empty()
+            && cx
+                .text_system()
+                .add_fonts(fontes.into_iter().map(std::borrow::Cow::Owned).collect())
+                .is_err()
+        {
+            aviso.get_or_insert_with(|| "Uma fonte do pacote de tema não carregou; usando a Inter.".into());
+        }
+        aviso = aviso.or_else(|| crate::pacote::avisos().into_iter().next());
+        self.pacote_assinatura = crate::pacote::assinatura();
+        let m = self.modo_tema;
+        self.mudar_tema(m, window);
+        self.recalcular_acento(cx);
+        if let Some(a) = aviso {
+            self.avisar(a, true);
+        }
+        window.refresh();
     }
 
     /// O que muda fora do arquivo quando uma opção muda.

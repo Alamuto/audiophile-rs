@@ -877,6 +877,41 @@ pub fn minimizar_para_bandeja(_: bool) {}
 #[cfg(not(windows))]
 pub fn vigiar_janela(_: isize) {}
 
+/// A cor de destaque do Windows (Personalização → Cores), lida do registro do usuário.
+#[cfg(windows)]
+pub fn cor_do_windows() -> Option<crate::cor::Cor> {
+    use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW};
+    use windows::core::w;
+    let mut v: u32 = 0;
+    let mut tam = std::mem::size_of::<u32>() as u32;
+    // SAFETY: buffer de 4 bytes para um DWORD, tamanho informado
+    let r = unsafe {
+        RegGetValueW(
+            HKEY_CURRENT_USER,
+            w!(r"Software\Microsoft\Windows\DWM"),
+            w!("AccentColor"),
+            RRF_RT_REG_DWORD,
+            None,
+            Some((&raw mut v).cast()),
+            Some(&raw mut tam),
+        )
+    };
+    if r.is_err() {
+        return None;
+    }
+    // 0xAABBGGRR
+    Some([
+        (v & 0xff) as f32 / 255.0,
+        ((v >> 8) & 0xff) as f32 / 255.0,
+        ((v >> 16) & 0xff) as f32 / 255.0,
+        1.0,
+    ])
+}
+#[cfg(not(windows))]
+pub fn cor_do_windows() -> Option<crate::cor::Cor> {
+    None
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
