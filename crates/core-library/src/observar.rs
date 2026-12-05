@@ -116,7 +116,10 @@ mod testes {
         }
         let pastas = rx.recv_timeout(Duration::from_secs(5)).expect("nenhum aviso");
         assert!(pastas.iter().all(|p| p.starts_with(&raiz)), "{pastas:?}");
-        assert!(pastas.iter().any(|p| p.ends_with("disco")), "{pastas:?}");
+        // o aviso cobre a pasta mudada: ela mesma ou uma acima (o FSEvents do macOS às vezes
+        // junta as mudanças e avisa a pasta de cima)
+        let disco = raiz.join("disco");
+        assert!(pastas.iter().any(|p| disco.starts_with(p)), "{pastas:?}");
         let _ = std::fs::remove_dir_all(&raiz);
     }
 }
