@@ -200,6 +200,12 @@ pub enum Dialogo {
         achadas: usize,
         faltando: Vec<String>,
     },
+    // R2.6: serviços e integração
+    Servicos,
+    Lastfm,
+    LastfmEspera,
+    ListenBrainz,
+    Discord,
 }
 
 /// Uma linha da playlist aberta.
@@ -548,6 +554,16 @@ impl Casca {
         if self.listas.dialogo.is_none() {
             return;
         }
+        // Esc num passo de serviço volta ao painel, não fecha tudo
+        if matches!(
+            self.listas.dialogo,
+            Some(Dialogo::Lastfm | Dialogo::LastfmEspera | Dialogo::ListenBrainz | Dialogo::Discord)
+        ) {
+            self.lastfm_espera = None;
+            self.listas.erro_dialogo = None;
+            self.listas.dialogo = Some(Dialogo::Servicos);
+            return;
+        }
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
         if self.reduzido {
@@ -682,6 +698,7 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Faltando { .. }) => self.fechar_dialogo(window, cx),
+            Some(_) => self.confirmar_servico(window, cx),
             None => {}
         }
     }
@@ -735,7 +752,7 @@ impl Casca {
         }
     }
 
-    fn fechar_menu_ctx(&mut self) {
+    pub(crate) fn fechar_menu_ctx(&mut self) {
         self.menu = None;
         self.listas.pagina_menu = false;
         self.alvo("menu_ctx", "snappy", 0.0);
@@ -993,6 +1010,7 @@ impl Casca {
                 let amada = *amada;
                 match self.motor.amar(caminhos, amada) {
                     Ok(()) => {
+                        self.contar_amei_aos_servicos(caminhos, amada);
                         self.mudar_na_colecao(caminhos, |f| f.amada = amada);
                         self.depois_de_mudar_faixas();
                         self.tocar_som(if amada { Som::Chegou } else { Som::Enviado });

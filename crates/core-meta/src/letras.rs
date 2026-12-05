@@ -34,6 +34,8 @@ pub enum Letra {
 pub enum Origem {
     ArquivoLrc,
     Tags,
+    /// Baixada do LRCLIB e guardada no banco (nunca nos arquivos).
+    Lrclib,
 }
 
 impl Origem {
@@ -41,6 +43,7 @@ impl Origem {
         match self {
             Origem::ArquivoLrc => "arquivo .lrc",
             Origem::Tags => "tags do arquivo",
+            Origem::Lrclib => "LRCLIB",
         }
     }
 }

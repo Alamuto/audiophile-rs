@@ -1,0 +1,347 @@
+//! "Serviços e integração": contas (Last.fm, ListenBrainz, Discord), downloads em segundo plano e
+//! opções do Windows, num diálogo só (a tela de configurações chega na R2.7 e vai reaproveitá-lo).
+//!
+//! O login do Last.fm é pelo navegador: o programa pede um token, abre a página do Last.fm, e fica
+//! perguntando a cada 2,5 s se a pessoa já autorizou (até 5 minutos). A senha nunca passa por aqui.
+
+use std::time::{Duration, Instant};
+
+use engine::config::Config;
+use gpui_kit::component::input::InputState;
+use gpui_kit::{AppContext, Context, Window};
+
+use crate::app::Casca;
+use crate::listas::Dialogo;
+use crate::sons::Som;
+
+/// Opção liga/desliga do painel.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Opcao {
+    Letras,
+    MusicBrainz,
+    Capas,
+    Artistas,
+    Midia,
+    Icone,
+    Minimizar,
+    Fechar,
+    Inverter,
+    Atalhos,
+    Discord,
+}
+
+impl Opcao {
+    pub fn ler(self, c: &Config) -> bool {
+        match self {
+            Opcao::Letras => c.servicos.baixar_letras,
+            Opcao::MusicBrainz => c.servicos.metadados_musicbrainz,
+            Opcao::Capas => c.servicos.baixar_capas,
+            Opcao::Artistas => c.servicos.imagens_de_artistas,
+            Opcao::Midia => c.sistema.midia_do_sistema,
+            Opcao::Icone => c.sistema.icone_na_bandeja,
+            Opcao::Minimizar => c.sistema.minimizar_para_bandeja,
+            Opcao::Fechar => c.sistema.fechar_para_bandeja,
+            Opcao::Inverter => c.sistema.inverter_icone,
+            Opcao::Atalhos => c.sistema.atalhos_globais,
+            Opcao::Discord => c.discord.ligado,
+        }
+    }
+
+    fn mudar(self, c: &mut Config, v: bool) {
+        match self {
+            Opcao::Letras => c.servicos.baixar_letras = v,
+            Opcao::MusicBrainz => c.servicos.metadados_musicbrainz = v,
+            Opcao::Capas => c.servicos.baixar_capas = v,
+            Opcao::Artistas => c.servicos.imagens_de_artistas = v,
+            Opcao::Midia => c.sistema.midia_do_sistema = v,
+            Opcao::Icone => c.sistema.icone_na_bandeja = v,
+            Opcao::Minimizar => c.sistema.minimizar_para_bandeja = v,
+            Opcao::Fechar => c.sistema.fechar_para_bandeja = v,
+            Opcao::Inverter => c.sistema.inverter_icone = v,
+            Opcao::Atalhos => c.sistema.atalhos_globais = v,
+            Opcao::Discord => c.discord.ligado = v,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoServico {
+    Painel,
+    /// `lastfm`, `listenbrainz` ou `discord`
+    Conectar(&'static str),
+    Desconectar(&'static str),
+    Alternar(Opcao),
+    AbrirUrl(String),
+    /// "Abrir de novo" a página de autorização do Last.fm.
+    ReabrirLastfm,
+    VoltarAoPainel,
+}
+
+impl Casca {
+    pub fn executar_servico(&mut self, a: &AcaoServico, window: &mut Window, cx: &mut Context<Self>) {
+        match a {
+            AcaoServico::Painel => self.abrir_dialogo_servico(Dialogo::Servicos, window, cx),
+            AcaoServico::VoltarAoPainel => {
+                self.lastfm_espera = None;
+                self.listas.erro_dialogo = None;
+                self.listas.dialogo = Some(Dialogo::Servicos);
+            }
+            AcaoServico::Conectar(s) => {
+                let d = match *s {
+                    "lastfm" => Dialogo::Lastfm,
+                    "listenbrainz" => Dialogo::ListenBrainz,
+                    _ => {
+                        // Discord com ID já salvo: só liga
+                        let id = self.motor.config().discord.id_aplicativo;
+                        if !id.trim().is_empty() {
+                            self.alternar_opcao(Opcao::Discord, Some(true));
+                            return;
+                        }
+                        Dialogo::Discord
+                    }
+                };
+                self.abrir_dialogo_servico(d, window, cx);
+            }
+            AcaoServico::Desconectar(s) => {
+                if *s == "discord" {
+                    self.alternar_opcao(Opcao::Discord, Some(false));
+                    return;
+                }
+                match self.motor.desconectar(s) {
+                    Ok(()) => {
+                        self.avisar(
+                            if *s == "lastfm" {
+                                "Saiu do Last.fm. As escutas não vão mais para lá."
+                            } else {
+                                "Saiu do ListenBrainz. As escutas não vão mais para lá."
+                            },
+                            false,
+                        );
+                        self.tocar_som(Som::Enviado);
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
+            }
+            AcaoServico::Alternar(o) => self.alternar_opcao(*o, None),
+            AcaoServico::AbrirUrl(u) => cx.open_url(u),
+            AcaoServico::ReabrirLastfm => {
+                if let Some((url, _, _)) = &self.lastfm_espera {
+                    cx.open_url(url);
+                }
+            }
+        }
+    }
+
+    fn alternar_opcao(&mut self, o: Opcao, valor: Option<bool>) {
+        let novo = valor.unwrap_or(!o.ler(&self.motor.config()));
+        if let Err(e) = self.motor.mudar_config(|c| o.mudar(c, novo)) {
+            self.avisar(format!("Não deu para gravar: {e}"), true);
+            return;
+        }
+        self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
+        self.avisar_atalhos = o == Opcao::Atalhos && novo;
+        self.reconfigurar_integracao();
+    }
+
+    /// Abre (ou troca para) um diálogo de serviço, criando os campos que ele usa.
+    pub fn abrir_dialogo_servico(&mut self, d: Dialogo, window: &mut Window, cx: &mut Context<Self>) {
+        let novo = |ph: &str, window: &mut Window, cx: &mut Context<Self>| {
+            let ph = ph.to_owned();
+            cx.new(|cx| InputState::new(window, cx).placeholder(ph))
+        };
+        self.campos_servico = match &d {
+            Dialogo::Lastfm => vec![
+                novo("Chave da API (32 letras e números)", window, cx),
+                novo("Segredo compartilhado", window, cx),
+            ],
+            Dialogo::ListenBrainz => vec![novo("Token do usuário", window, cx)],
+            Dialogo::Discord => {
+                let e = novo("ID do aplicativo (só números)", window, cx);
+                let atual = self.motor.config().discord.id_aplicativo;
+                if !atual.is_empty() {
+                    e.update(cx, |s, cx| s.set_value(atual, window, cx));
+                }
+                vec![e]
+            }
+            _ => Vec::new(),
+        };
+        if let Some(c) = self.campos_servico.first().cloned() {
+            c.update(cx, |s, cx| s.focus(window, cx));
+        }
+        self.fechar_menu_ctx();
+        self.listas.suspenso = None;
+        let ja_aberto = self.listas.dialogo.is_some() && !self.listas.dialogo_fechando;
+        self.listas.erro_dialogo = None;
+        self.listas.dialogo = Some(d);
+        self.listas.dialogo_fechando = false;
+        if !ja_aberto {
+            self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
+                .saltar_para(0.0);
+            self.alvo("dialogo", "smooth", 1.0);
+        }
+    }
+
+    /// Enter / botão principal num diálogo de serviço.
+    pub fn confirmar_servico(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let campo = |me: &Self, i: usize, cx: &Context<Self>| {
+            me.campos_servico
+                .get(i)
+                .map(|e| e.read(cx).value().trim().to_owned())
+                .unwrap_or_default()
+        };
+        match self.listas.dialogo.as_ref() {
+            Some(Dialogo::Servicos) => self.fechar_dialogo(window, cx),
+            Some(Dialogo::Lastfm) => {
+                let (chave, segredo) = (campo(self, 0, cx), campo(self, 1, cx));
+                if chave.len() != 32 || segredo.len() != 32 {
+                    self.listas.erro_dialogo = Some(
+                        "A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.".into(),
+                    );
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                self.listas.erro_dialogo = Some("Falando com o Last.fm…".into());
+                let motor = self.motor.clone();
+                cx.spawn_in(window, async move |this, cx| {
+                    let r = cx
+                        .background_executor()
+                        .spawn(async move { motor.lastfm_comecar(&chave, &segredo) })
+                        .await;
+                    let _ = this.update_in(cx, |me, _w, cx| {
+                        match r {
+                            Ok((url, token)) => {
+                                me.listas.erro_dialogo = None;
+                                me.lastfm_espera = Some((url.clone(), token, Instant::now()));
+                                me.listas.dialogo = Some(Dialogo::LastfmEspera);
+                                cx.open_url(&url);
+                                me.esperar_lastfm(cx);
+                            }
+                            Err(e) => {
+                                me.listas.erro_dialogo = Some(e.to_string());
+                                me.tocar_som(Som::Atencao);
+                            }
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            Some(Dialogo::LastfmEspera) => {}
+            Some(Dialogo::ListenBrainz) => {
+                let token = campo(self, 0, cx);
+                if token.len() < 20 {
+                    self.listas.erro_dialogo = Some("Cole o token inteiro (fica em listenbrainz.org/settings).".into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                self.listas.erro_dialogo = Some("Conferindo o token…".into());
+                let motor = self.motor.clone();
+                cx.spawn_in(window, async move |this, cx| {
+                    let r = cx
+                        .background_executor()
+                        .spawn(async move { motor.listenbrainz_entrar(&token) })
+                        .await;
+                    let _ = this.update_in(cx, |me, _w, cx| {
+                        match r {
+                            Ok(u) => {
+                                me.listas.erro_dialogo = None;
+                                me.listas.dialogo = Some(Dialogo::Servicos);
+                                me.avisar(format!("Conectado ao ListenBrainz como {u}"), false);
+                                me.tocar_som(Som::Chegou);
+                            }
+                            Err(e) => {
+                                me.listas.erro_dialogo = Some(e.to_string());
+                                me.tocar_som(Som::Atencao);
+                            }
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            Some(Dialogo::Discord) => {
+                let id = campo(self, 0, cx);
+                if !(17..=20).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_digit()) {
+                    self.listas.erro_dialogo = Some(
+                        "O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).".into(),
+                    );
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                match self.motor.mudar_config(|c| {
+                    c.discord.id_aplicativo = id.clone();
+                    c.discord.ligado = true;
+                }) {
+                    Ok(()) => {
+                        self.reconfigurar_integracao();
+                        self.listas.erro_dialogo = None;
+                        self.listas.dialogo = Some(Dialogo::Servicos);
+                        self.avisar("Discord ligado: aparece no perfil quando algo tocar", false);
+                        self.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => self.listas.erro_dialogo = Some(e.to_string()),
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Pergunta ao Last.fm, a cada 2,5 s, se a pessoa já autorizou no navegador.
+    fn esperar_lastfm(&mut self, cx: &mut Context<Self>) {
+        cx.spawn(async move |this, cx| {
+            loop {
+                cx.background_executor().timer(Duration::from_millis(2500)).await;
+                let Ok(Some((token, desde, motor))) = this.update(cx, |me, _| {
+                    me.lastfm_espera
+                        .as_ref()
+                        .map(|(_, t, d)| (t.clone(), *d, me.motor.clone()))
+                }) else {
+                    break;
+                };
+                if desde.elapsed() > Duration::from_secs(300) {
+                    let _ = this.update(cx, |me, cx| {
+                        me.lastfm_espera = None;
+                        me.listas.dialogo = Some(Dialogo::Lastfm);
+                        me.listas.erro_dialogo =
+                            Some("O tempo para autorizar acabou. Clique em Continuar para tentar de novo.".into());
+                        cx.notify();
+                    });
+                    break;
+                }
+                let r = cx
+                    .background_executor()
+                    .spawn(async move { motor.lastfm_concluir(&token) })
+                    .await;
+                let fim = this.update(cx, |me, cx| {
+                    if me.lastfm_espera.is_none() {
+                        return true;
+                    }
+                    match r {
+                        Ok(Some(u)) => {
+                            me.lastfm_espera = None;
+                            if matches!(me.listas.dialogo, Some(Dialogo::LastfmEspera)) {
+                                me.listas.dialogo = Some(Dialogo::Servicos);
+                            }
+                            me.avisar(format!("Conectado ao Last.fm como {u}"), false);
+                            me.tocar_som(Som::Chegou);
+                            cx.notify();
+                            true
+                        }
+                        Ok(None) => false,
+                        Err(e) => {
+                            me.lastfm_espera = None;
+                            me.listas.dialogo = Some(Dialogo::Lastfm);
+                            me.listas.erro_dialogo = Some(e.to_string());
+                            cx.notify();
+                            true
+                        }
+                    }
+                });
+                if fim.unwrap_or(true) {
+                    break;
+                }
+            }
+        })
+        .detach();
+    }
+}

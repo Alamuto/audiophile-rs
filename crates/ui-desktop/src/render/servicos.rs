@@ -1,0 +1,867 @@
+//! Telas do diálogo "Serviços e integração" e dos passos de cada conta.
+
+use std::cell::RefCell;
+use std::time::Instant;
+
+use super::playlists::Estilo;
+use super::*;
+use crate::listas::AcaoLista;
+use crate::servicos_ui::{AcaoServico, Opcao};
+
+fn s(a: AcaoServico) -> Acao {
+    Acao::Servico(a)
+}
+
+type Resumo = (u64, usize, usize);
+
+/// Números dos downloads, relidos no máximo a cada 2 s (a tela pede a cada quadro).
+fn resumo_fundo(motor: &engine::Motor) -> Resumo {
+    thread_local! {
+        static CACHE: RefCell<Option<(Instant, Resumo)>> = const { RefCell::new(None) };
+    }
+    CACHE.with(|c| {
+        let mut c = c.borrow_mut();
+        if let Some((t, v)) = *c
+            && t.elapsed().as_secs_f32() < 2.0
+        {
+            return v;
+        }
+        let letras = motor.com_banco(|b| b.contar_letras()).map(|x| x.1).unwrap_or(0);
+        let artistas = motor.com_banco(|b| b.artistas_info()).unwrap_or_default();
+        let v = (
+            letras,
+            artistas.iter().filter(|a| !a.imagem.is_empty()).count(),
+            artistas.iter().filter(|a| !a.bio.is_empty()).count(),
+        );
+        *c = Some((Instant::now(), v));
+        v
+    })
+}
+
+/// Tom do estado de um serviço.
+#[derive(Clone, Copy, PartialEq)]
+enum Tom {
+    Ok,
+    Erro,
+    Neutro,
+}
+
+impl Casca {
+    /// Interruptor liga/desliga com o botão deslizando em mola.
+    fn chave_liga(&mut self, id: &str, ligado: bool, habilitado: bool, v: &V) -> Div {
+        let chave = format!("sw_{id}");
+        let alvo = if ligado { 1.0 } else { 0.0 };
+        if !self.molas.contains_key(&chave) {
+            self.mola(&chave, || crate::mola::Mola::de("snappy", alvo));
+        }
+        self.alvo(&chave, "snappy", alvo);
+        let k = self.v(&chave, alvo).clamp(0.0, 1.0);
+        let trilho = cor::misturar(v.p.outline, v.acento, k);
+        let a = if habilitado { 1.0 } else { 0.4 };
+        div()
+            .w(px(38.0))
+            .h(px(22.0))
+            .flex_none()
+            .rounded_full()
+            .bg(hsla(com_alfa(trilho, a)))
+            .relative()
+            .child(
+                div()
+                    .absolute()
+                    .top(px(3.0))
+                    .left(px(3.0 + 16.0 * k))
+                    .size(px(16.0))
+                    .rounded_full()
+                    .bg(hsla(com_alfa(cor::sobre(trilho), a)))
+                    .shadow(vec![
+                        BoxShadow::new(px(0.0), px(1.0), hsla(com_alfa(gpui_kit_preto(), 0.25))).blur_radius(px(3.0)),
+                    ]),
+            )
+    }
+
+    fn titulo_secao(texto: &str, v: &V) -> Div {
+        tipo(div(), t().tipo.micro)
+            .mt(px(18.0))
+            .mb(px(6.0))
+            .px(px(4.0))
+            .text_color(v.tenue())
+            .child(texto.to_owned())
+    }
+
+    /// Linha de uma opção liga/desliga: título, explicação e o interruptor. A linha toda é clicável.
+    #[allow(clippy::too_many_arguments)]
+    fn linha_opcao(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: String,
+        o: Opcao,
+        habilitado: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let ligado = o.ler(&self.motor.config());
+        let chave = format!("h_{id}");
+        let h = self.v(&chave, 0.0);
+        let sw = self.chave_liga(id, ligado, habilitado, v);
+        div()
+            .id(id)
+            .min_h(px(52.0))
+            .px(px(10.0))
+            .py(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.045 * h)))
+            .flex()
+            .items_center()
+            .gap(px(12.0))
+            .when(habilitado, |d| d.cursor_pointer())
+            .opacity(if habilitado { 1.0 } else { 0.55 })
+            .child(
+                div()
+                    .size(px(30.0))
+                    .flex_none()
+                    .rounded(px(8.0))
+                    .bg(v.ac_a(0.10 + 0.06 * h))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(icone, 15.0, v.ac())),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .font_weight(peso(560.0))
+                            .child(titulo.to_owned()),
+                    )
+                    .when(!sub.is_empty(), |d| {
+                        d.child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(sub))
+                    }),
+            )
+            .child(sw)
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .when(habilitado, |d| {
+                d.on_click(cx.listener(move |me, _, w, cx| {
+                    me.executar(&s(AcaoServico::Alternar(o)), w, cx);
+                    cx.notify();
+                }))
+            })
+    }
+
+    /// Linha de uma conta: ícone, nome, estado (com bolinha colorida) e o botão.
+    #[allow(clippy::too_many_arguments)]
+    fn linha_conta(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        nome: &str,
+        estado: String,
+        tom: Tom,
+        botao: (&'static str, &str, Estilo, Acao),
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let cor_tom = match tom {
+            Tom::Ok => t().tom_ok,
+            Tom::Erro => t().tom_erro,
+            Tom::Neutro => v.p.text_muted,
+        };
+        let (bid, brot, best, bacao) = botao;
+        let b = self.botao_dialogo(bid, brot, best, v, cx, bacao);
+        div()
+            .id(id)
+            .min_h(px(60.0))
+            .px(px(10.0))
+            .py(px(8.0))
+            .flex()
+            .items_center()
+            .gap(px(12.0))
+            .child(
+                div()
+                    .size(px(38.0))
+                    .flex_none()
+                    .rounded(px(10.0))
+                    .bg(v.ac_a(0.12))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(icone, 18.0, v.ac())),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(3.0))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(600.0))
+                            .child(nome.to_owned()),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .child(div().size(px(7.0)).flex_none().rounded_full().bg(hsla(cor_tom)))
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .min_w_0()
+                                    .truncate()
+                                    .text_color(if tom == Tom::Erro {
+                                        hsla(t().tom_erro)
+                                    } else {
+                                        v.fraco()
+                                    })
+                                    .child(estado),
+                            ),
+                    ),
+            )
+            .child(b)
+    }
+
+    pub(super) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let c = self.motor.config();
+        let painel = self.motor.painel();
+        let cred = self.motor.credenciais();
+        let (letras, fotos, resumos) = resumo_fundo(&self.motor);
+
+        // Last.fm
+        let lfm_conectado = c.lastfm.ligado && !cred.lastfm.sessao.is_empty();
+        let (lfm_estado, lfm_tom) = if lfm_conectado {
+            let fila = if painel.lastfm.pendentes > 0 {
+                format!(" · {} na fila", painel.lastfm.pendentes)
+            } else {
+                String::new()
+            };
+            if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() && painel.lastfm.mensagem != "conectado" {
+                (painel.lastfm.mensagem.clone(), Tom::Erro)
+            } else {
+                (format!("Conectado como {}{fila}", c.lastfm.usuario), Tom::Ok)
+            }
+        } else if c.lastfm.ligado {
+            ("Falta entrar de novo".into(), Tom::Erro)
+        } else {
+            ("Scrobbling e “amei” no seu perfil".into(), Tom::Neutro)
+        };
+        let lfm_botao = if lfm_conectado {
+            (
+                "srv_lfm",
+                "Sair",
+                Estilo::Secundario,
+                s(AcaoServico::Desconectar("lastfm")),
+            )
+        } else {
+            (
+                "srv_lfm",
+                "Conectar",
+                Estilo::Primario,
+                s(AcaoServico::Conectar("lastfm")),
+            )
+        };
+        let lfm = self.linha_conta("conta_lfm", "radio", "Last.fm", lfm_estado, lfm_tom, lfm_botao, v, cx);
+
+        // ListenBrainz
+        let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
+        let (lb_estado, lb_tom) = if lb_conectado {
+            if !painel.listenbrainz.ok
+                && !painel.listenbrainz.mensagem.is_empty()
+                && painel.listenbrainz.mensagem != "conectado"
+            {
+                (painel.listenbrainz.mensagem.clone(), Tom::Erro)
+            } else {
+                let fila = if painel.listenbrainz.pendentes > 0 {
+                    format!(" · {} na fila", painel.listenbrainz.pendentes)
+                } else {
+                    String::new()
+                };
+                (format!("Conectado como {}{fila}", c.listenbrainz.usuario), Tom::Ok)
+            }
+        } else {
+            ("Escutas num serviço aberto, da MetaBrainz".into(), Tom::Neutro)
+        };
+        let lb_botao = if lb_conectado {
+            (
+                "srv_lb",
+                "Sair",
+                Estilo::Secundario,
+                s(AcaoServico::Desconectar("listenbrainz")),
+            )
+        } else {
+            (
+                "srv_lb",
+                "Conectar",
+                Estilo::Primario,
+                s(AcaoServico::Conectar("listenbrainz")),
+            )
+        };
+        let lb = self.linha_conta(
+            "conta_lb",
+            "headphones",
+            "ListenBrainz",
+            lb_estado,
+            lb_tom,
+            lb_botao,
+            v,
+            cx,
+        );
+
+        // Discord
+        let (dc_estado, dc_tom) = if c.discord.ligado {
+            if painel.discord.ok {
+                ("Mostrando o que está tocando".into(), Tom::Ok)
+            } else if painel.discord.mensagem.is_empty() {
+                ("Ligado; aparece quando algo tocar".into(), Tom::Ok)
+            } else {
+                (painel.discord.mensagem.clone(), Tom::Erro)
+            }
+        } else {
+            ("“Ouvindo” no seu perfil, pelo Discord aberto".into(), Tom::Neutro)
+        };
+        let dc_botao = if c.discord.ligado {
+            (
+                "srv_dc",
+                "Desligar",
+                Estilo::Secundario,
+                s(AcaoServico::Desconectar("discord")),
+            )
+        } else {
+            ("srv_dc", "Ligar", Estilo::Primario, s(AcaoServico::Conectar("discord")))
+        };
+        let dc = self.linha_conta(
+            "conta_dc",
+            "message-circle",
+            "Discord",
+            dc_estado,
+            dc_tom,
+            dc_botao,
+            v,
+            cx,
+        );
+
+        let plural_n = |n: usize, um: &str, varios: &str| {
+            if n == 1 {
+                format!("1 {um}")
+            } else {
+                format!("{n} {varios}")
+            }
+        };
+        let letras_sub = if letras > 0 {
+            format!("LRCLIB · {} baixadas até agora", letras)
+        } else {
+            "LRCLIB · só para as faixas sem letra".into()
+        };
+        let artistas_sub = if fotos + resumos > 0 {
+            format!(
+                "Wikipédia e Commons · {} e {}",
+                plural_n(fotos, "foto", "fotos"),
+                plural_n(resumos, "resumo", "resumos")
+            )
+        } else {
+            "Wikipédia e Wikimedia Commons, pelo MusicBrainz".into()
+        };
+        let o_letras = self.linha_opcao(
+            "op_letras",
+            "text-quote",
+            "Letras que faltam",
+            letras_sub,
+            Opcao::Letras,
+            true,
+            v,
+            cx,
+        );
+        let o_art = self.linha_opcao(
+            "op_art",
+            "image",
+            "Fotos e resumos dos artistas",
+            artistas_sub,
+            Opcao::Artistas,
+            true,
+            v,
+            cx,
+        );
+        let o_mb = self.linha_opcao(
+            "op_mb",
+            "database",
+            "Dados dos álbuns",
+            "MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)".into(),
+            Opcao::MusicBrainz,
+            true,
+            v,
+            cx,
+        );
+        let o_capas = self.linha_opcao(
+            "op_capas",
+            "disc-3",
+            "Capas que faltam",
+            "Cover Art Archive · só álbuns com ID do MusicBrainz".into(),
+            Opcao::Capas,
+            true,
+            v,
+            cx,
+        );
+
+        let icone = c.sistema.icone_na_bandeja;
+        let at = &c.sistema.atalhos;
+        let atalhos_sub = format!(
+            "{} tocar · {} próxima · {} anterior · {} amei · {} mostrar",
+            at.tocar_pausar, at.proxima, at.anterior, at.amei, at.mostrar
+        );
+        let atalhos_sub = if self.atalhos_ocupados.is_empty() || !c.sistema.atalhos_globais {
+            atalhos_sub
+        } else {
+            format!(
+                "{atalhos_sub} · já usados por outro programa: {}",
+                self.atalhos_ocupados.join(", ")
+            )
+        };
+        let o_midia = self.linha_opcao(
+            "op_midia",
+            "audio-lines",
+            "Controles de mídia do Windows",
+            "teclas de mídia, painel de volume e tela de bloqueio".into(),
+            Opcao::Midia,
+            true,
+            v,
+            cx,
+        );
+        let o_icone = self.linha_opcao(
+            "op_icone",
+            "app-window",
+            "Ícone na área de notificação",
+            "clique mostra ou esconde; botão direito, os controles".into(),
+            Opcao::Icone,
+            true,
+            v,
+            cx,
+        );
+        let o_min = self.linha_opcao(
+            "op_min",
+            "minimize-2",
+            "Minimizar para a área de notificação",
+            String::new(),
+            Opcao::Minimizar,
+            icone,
+            v,
+            cx,
+        );
+        let o_fechar = self.linha_opcao(
+            "op_fechar",
+            "x",
+            "Fechar para a área de notificação",
+            "a música continua; “Sair” no ícone encerra".into(),
+            Opcao::Fechar,
+            icone,
+            v,
+            cx,
+        );
+        let o_inv = self.linha_opcao(
+            "op_inv",
+            "contrast",
+            "Ícone escuro",
+            "para barras de tarefas claras".into(),
+            Opcao::Inverter,
+            icone,
+            v,
+            cx,
+        );
+        let o_at = self.linha_opcao(
+            "op_at",
+            "keyboard",
+            "Atalhos globais",
+            atalhos_sub,
+            Opcao::Atalhos,
+            true,
+            v,
+            cx,
+        );
+
+        let lista = div()
+            .id("servicos_lista")
+            .max_h(px((altura - 210.0).max(240.0)))
+            .overflow_y_scroll()
+            .mx(px(-10.0))
+            .flex()
+            .flex_col()
+            .child(Self::titulo_secao("CONTAS", v))
+            .child(lfm)
+            .child(lb)
+            .child(dc)
+            .child(Self::titulo_secao("EM SEGUNDO PLANO · SÓ NO COMPUTADOR", v))
+            .child(o_letras)
+            .child(o_art)
+            .child(o_mb)
+            .child(o_capas)
+            .child(Self::titulo_secao("WINDOWS", v))
+            .child(o_midia)
+            .child(o_icone)
+            .child(o_min)
+            .child(o_fechar)
+            .child(o_inv)
+            .child(o_at)
+            // folga: a última linha sai de baixo do esmaecido quando a rolagem chega ao fim
+            .child(div().h(px(28.0)).flex_none());
+        // esmaecido embaixo: diz que a lista continua
+        let lista = div().relative().child(lista).child(
+            div()
+                .absolute()
+                .bottom_0()
+                .left(px(-10.0))
+                .right(px(-10.0))
+                .h(px(40.0))
+                .bg(gpui_kit::linear_gradient(
+                    180.0,
+                    gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface_overlay, 0.0)), 0.0),
+                    gpui_kit::linear_color_stop(hsla(v.p.surface_overlay), 1.0),
+                )),
+        );
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            "Pronto",
+            Estilo::Primario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Confirmar),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).child("Serviços e integração"))
+            .child(tipo(div(), t().tipo.callout).pt(px(4.0)).text_color(v.fraco()).child(
+                "Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.",
+            ))
+            .child(lista)
+            .child(div().mt(px(18.0)).flex().justify_end().child(ok))
+    }
+
+    /// Passos numerados de um diálogo de conta.
+    #[allow(clippy::type_complexity)]
+    fn passos(
+        &mut self,
+        passos: &[(&str, Option<(&'static str, &str, String)>)],
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut d = div().mt(px(14.0)).flex().flex_col().gap(px(10.0));
+        for (i, (texto, link)) in passos.iter().enumerate() {
+            let mut linha = div()
+                .flex()
+                .items_start()
+                .gap(px(10.0))
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .size(px(20.0))
+                        .flex_none()
+                        .rounded_full()
+                        .bg(v.ac_a(0.14))
+                        .text_color(v.ac())
+                        .font_weight(peso(700.0))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .child(format!("{}", i + 1)),
+                )
+                .child(
+                    div().flex_1().min_w(px(0.0)).flex().flex_col().gap(px(2.0)).child(
+                        tipo(div(), t().tipo.callout)
+                            .text_color(v.texto())
+                            .child((*texto).to_owned()),
+                    ),
+                );
+            if let Some((id, rotulo, url)) = link {
+                let l = self.link_servico(id, rotulo, url.clone(), v, cx);
+                linha = linha.child(l);
+            }
+            d = d.child(linha);
+        }
+        d
+    }
+
+    fn link_servico(
+        &mut self,
+        id: &'static str,
+        rotulo: &str,
+        url: String,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let chave = format!("h_{id}");
+        let h = self.v(&chave, 0.0);
+        tipo(div(), t().tipo.caption)
+            .id(id)
+            .flex_none()
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .px(px(8.0))
+            .h(px(24.0))
+            .rounded_full()
+            .bg(v.ac_a(0.08 + 0.08 * h))
+            .text_color(v.ac())
+            .font_weight(peso(600.0))
+            .cursor_pointer()
+            .child(rotulo.to_owned())
+            .child(ico("arrow-up-right", 11.0, v.ac()))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)))
+    }
+
+    fn rotulo_campo(texto: &str, v: &V) -> Div {
+        tipo(div(), t().tipo.caption)
+            .mt(px(12.0))
+            .mb(px(4.0))
+            .text_color(v.fraco())
+            .child(texto.to_owned())
+    }
+
+    fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+        let voltar = self.botao_dialogo(
+            "dlg_cancelar",
+            "Voltar",
+            Estilo::Secundario,
+            v,
+            cx,
+            s(AcaoServico::VoltarAoPainel),
+        );
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            botao,
+            Estilo::Primario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Confirmar),
+        );
+        div()
+            .mt(px(22.0))
+            .flex()
+            .justify_end()
+            .gap(px(10.0))
+            .child(voltar)
+            .child(ok)
+    }
+
+    fn cabeca_conta(icone: &str, titulo: &str, sub: &str, v: &V) -> Div {
+        div()
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .child(
+                div()
+                    .size(px(44.0))
+                    .flex_none()
+                    .rounded(px(12.0))
+                    .bg(v.ac_a(0.14))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(icone, 20.0, v.ac())),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(tipo(div(), t().tipo.headline).child(titulo.to_owned()))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.fraco())
+                            .child(sub.to_owned()),
+                    ),
+            )
+    }
+
+    fn campo_servico(&mut self, i: usize, v: &V) -> Div {
+        match self.campos_servico.get(i).cloned() {
+            Some(e) => div().flex().child(self.campo(&e, None, v)),
+            None => div(),
+        }
+    }
+
+    fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
+        let e = self.listas.erro_dialogo.clone()?;
+        // mensagens de andamento ("Falando com…") não são erro
+        if e.ends_with('…') {
+            Some(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(10.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .text_color(v.fraco())
+                    .child(Self::girando(14.0, v))
+                    .child(e),
+            )
+        } else {
+            self.linha_erro()
+        }
+    }
+
+    /// Ícone de carregando, girando.
+    fn girando(tamanho: f32, v: &V) -> gpui_kit::Svg {
+        let t0 = crate::render::segundos_desde_inicio();
+        ico("loader-circle", tamanho, v.ac()).with_transformation(gpui_kit::Transformation::rotate(gpui_kit::radians(
+            t0 * std::f32::consts::TAU * 0.9,
+        )))
+    }
+
+    pub(super) fn dialogo_lastfm(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let passos = self.passos(
+            &[
+                (
+                    "Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).",
+                    Some((
+                        "lk_lfm_api",
+                        "Criar chave",
+                        "https://www.last.fm/api/account/create".to_owned(),
+                    )),
+                ),
+                ("Cole aqui a chave e o segredo que aparecem na página.", None),
+                (
+                    "Autorize o Audiophile no navegador. A sua senha fica só no Last.fm.",
+                    None,
+                ),
+            ],
+            v,
+            cx,
+        );
+        let c0 = self.campo_servico(0, v);
+        let c1 = self.campo_servico(1, v);
+        let rodape = self.rodape_servico("Continuar", v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "radio",
+                "Conectar ao Last.fm",
+                "scrobbling e “amei” no seu perfil",
+                v,
+            ))
+            .child(passos)
+            .child(Self::rotulo_campo("Chave da API", v))
+            .child(c0)
+            .child(Self::rotulo_campo("Segredo compartilhado", v))
+            .child(c1)
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(rodape)
+    }
+
+    pub(super) fn dialogo_lastfm_espera(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let reabrir = self.botao_dialogo(
+            "dlg_reabrir",
+            "Abrir a página de novo",
+            Estilo::Secundario,
+            v,
+            cx,
+            s(AcaoServico::ReabrirLastfm),
+        );
+        let voltar = self.botao_dialogo(
+            "dlg_cancelar",
+            "Cancelar",
+            Estilo::Secundario,
+            v,
+            cx,
+            s(AcaoServico::VoltarAoPainel),
+        );
+        let pulso = crate::render::pulso_lento();
+        div()
+            .flex()
+            .flex_col()
+            .items_center()
+            .child(
+                div()
+                    .size(px(72.0))
+                    .rounded_full()
+                    .bg(v.ac_a(0.08 + 0.06 * pulso))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(Self::girando(30.0, v)),
+            )
+            .child(tipo(div(), t().tipo.headline).mt(px(16.0)).child("Esperando você autorizar"))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(6.0))
+                    .text_center()
+                    .text_color(v.fraco())
+                    .child("Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha."),
+            )
+            .child(div().mt(px(22.0)).flex().gap(px(10.0)).child(voltar).child(reabrir))
+    }
+
+    pub(super) fn dialogo_listenbrainz(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let passos = self.passos(
+            &[
+                (
+                    "Entre no ListenBrainz e abra as configurações.",
+                    Some(("lk_lb", "Abrir", "https://listenbrainz.org/settings/".to_owned())),
+                ),
+                ("Copie o “User token” e cole aqui.", None),
+            ],
+            v,
+            cx,
+        );
+        let c0 = self.campo_servico(0, v);
+        let rodape = self.rodape_servico("Conectar", v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "headphones",
+                "Conectar ao ListenBrainz",
+                "escutas num serviço aberto",
+                v,
+            ))
+            .child(passos)
+            .child(Self::rotulo_campo("Token do usuário", v))
+            .child(c0)
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(rodape)
+    }
+
+    pub(super) fn dialogo_discord(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let passos = self.passos(
+            &[
+                (
+                    "Crie um aplicativo no Discord Developer Portal com o nome Audiophile (é o nome que aparece em “Ouvindo”).",
+                    Some(("lk_dc", "Abrir", "https://discord.com/developers/applications".to_owned())),
+                ),
+                ("Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.", None),
+            ],
+            v,
+            cx,
+        );
+        let c0 = self.campo_servico(0, v);
+        let rodape = self.rodape_servico("Ligar", v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "message-circle",
+                "Mostrar no Discord",
+                "“Ouvindo” no seu perfil",
+                v,
+            ))
+            .child(passos)
+            .child(Self::rotulo_campo("ID do aplicativo", v))
+            .child(c0)
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(rodape)
+    }
+}
+
+fn gpui_kit_preto() -> crate::cor::Cor {
+    [0.0, 0.0, 0.0, 1.0]
+}

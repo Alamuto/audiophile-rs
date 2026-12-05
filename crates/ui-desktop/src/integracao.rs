@@ -1,0 +1,447 @@
+//! R2.6 na interface: liga o player ao sistema (controles de mídia, bandeja, atalhos globais) e aos
+//! serviços (scrobbling, Discord, downloads em segundo plano), e recebe o que o motor descobre
+//! (letras, artistas, capas, estado dos serviços).
+
+use std::rc::Rc;
+use std::time::Instant;
+
+use core_audio::player::Estado;
+use core_model::Event;
+use engine::servicos::{FaixaTocando, Sinal};
+use gpui_kit::{Context, Window};
+
+use crate::app::{Acao, Casca};
+use crate::listas::AcaoLista;
+use crate::sistema::{self, ComandoSistema, EstadoMidia, InfoMidia, OpcoesSistema, Sistema};
+
+/// Campo delimitado (`;a;;b;`) em texto para gente ("a, b").
+pub fn juntar(campo: &str) -> String {
+    let v: Vec<&str> = campo.split(';').map(str::trim).filter(|s| !s.is_empty()).collect();
+    if v.is_empty() {
+        campo.trim().to_owned()
+    } else {
+        v.join(", ")
+    }
+}
+
+fn hwnd_de(window: &Window) -> isize {
+    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    match HasWindowHandle::window_handle(window).map(|h| h.as_raw()) {
+        Ok(RawWindowHandle::Win32(h)) => h.hwnd.get(),
+        _ => 0,
+    }
+}
+
+impl Casca {
+    pub fn iniciar_integracao(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.motor.iniciar_servicos();
+        self.motor.iniciar_fundo();
+        self.hwnd = hwnd_de(window);
+        let cfg = self.motor.config();
+        if self.hwnd != 0 {
+            sistema::vigiar_janela(self.hwnd);
+        }
+        sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
+
+        // comandos do sistema (teclas de mídia, ícone, atalhos)
+        let (tx, rx) = async_channel::unbounded();
+        self.sistema = Some(Sistema::iniciar(&OpcoesSistema::de(&cfg.sistema), tx));
+        cx.spawn_in(window, async move |this, cx| {
+            while let Ok(c) = rx.recv().await {
+                let vivo = this.update_in(cx, |me, w, cx| {
+                    me.comando_sistema(c, w, cx);
+                    cx.notify();
+                });
+                if vivo.is_err() {
+                    break;
+                }
+            }
+        })
+        .detach();
+
+        // o que o motor descobre (o barramento é do tokio: uma linha de execução repassa)
+        let mut ev = self.motor.assinar();
+        let (etx, erx) = async_channel::unbounded();
+        let _ = std::thread::Builder::new().name("eventos-ui".into()).spawn(move || {
+            loop {
+                match ev.blocking_recv() {
+                    Ok(e) => {
+                        if etx.send_blocking(e).is_err() {
+                            break;
+                        }
+                    }
+                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => {}
+                    Err(_) => break,
+                }
+            }
+        });
+        cx.spawn(async move |this, cx| {
+            while let Ok(e) = erx.recv().await {
+                if this.update(cx, |me, cx| me.evento_motor(e, cx)).is_err() {
+                    break;
+                }
+            }
+        })
+        .detach();
+
+        // fechar vai para a bandeja, se pedido
+        let motor = self.motor.clone();
+        let hwnd = self.hwnd;
+        window.on_window_should_close(cx, move |_, _| {
+            let c = motor.config().sistema;
+            if c.fechar_para_bandeja && c.icone_na_bandeja && hwnd != 0 {
+                sistema::esconder(hwnd);
+                false
+            } else {
+                true
+            }
+        });
+        self.carregar_artistas_info();
+    }
+
+    /// Configuração mudou: o sistema e os serviços releem.
+    pub fn reconfigurar_integracao(&mut self) {
+        let cfg = self.motor.config();
+        // registra de novo: a lista de ocupados volta a ser apurada
+        self.atalhos_ocupados.clear();
+        sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
+        if let Some(s) = self.sistema.as_mut() {
+            s.reconfigurar(&OpcoesSistema::de(&cfg.sistema));
+        }
+        self.motor.sinal(Sinal::Reconfigurar);
+        self.motor.pedir(engine::fundo::Pedido::Acordar);
+    }
+
+    pub fn carregar_artistas_info(&mut self) {
+        let v = self.motor.com_banco(|b| b.artistas_info()).unwrap_or_default();
+        self.artistas_info = v.into_iter().map(|a| (a.chave.clone(), Rc::new(a))).collect();
+    }
+
+    /// O que se sabe de um artista (foto, resumo), pelo nome.
+    pub fn info_do_artista(&self, nome: &str) -> Option<Rc<core_store::servicos::ArtistaInfo>> {
+        self.artistas_info.get(&engine::fundo::chave_do_artista(nome)).cloned()
+    }
+
+    /// Caminho da foto baixada do artista, se houver.
+    pub fn foto_do_artista(&self, nome: &str) -> Option<std::path::PathBuf> {
+        let a = self.info_do_artista(nome)?;
+        (!a.imagem.is_empty()).then(|| self.motor.locais().artistas().join(&a.imagem))
+    }
+
+    fn comando_sistema(&mut self, c: ComandoSistema, window: &mut Window, cx: &mut Context<Self>) {
+        match c {
+            ComandoSistema::TocarPausar => self.executar(&Acao::TocarPausar, window, cx),
+            ComandoSistema::Tocar => {
+                if self.inst.estado != Estado::Tocando {
+                    self.executar(&Acao::TocarPausar, window, cx);
+                }
+            }
+            ComandoSistema::Pausar => {
+                if self.inst.estado == Estado::Tocando {
+                    self.executar(&Acao::TocarPausar, window, cx);
+                }
+            }
+            ComandoSistema::Parar => self.player.parar(),
+            ComandoSistema::Proxima => self.executar(&Acao::Proxima, window, cx),
+            ComandoSistema::Anterior => self.executar(&Acao::Anterior, window, cx),
+            ComandoSistema::VolumeMais => self.definir_volume(self.inst.volume + 0.05),
+            ComandoSistema::VolumeMenos => self.definir_volume(self.inst.volume - 0.05),
+            ComandoSistema::Amei => {
+                if let Some(a) = self.atual.clone() {
+                    let (_, amada) = self.avaliacao_de(&a.caminho);
+                    self.executar(
+                        &Acao::Lista(AcaoLista::Amar {
+                            caminhos: vec![a.caminho.clone()],
+                            amada: !amada,
+                        }),
+                        window,
+                        cx,
+                    );
+                    self.avisar(
+                        if amada {
+                            format!("“{}” saiu de Amei", a.titulo)
+                        } else {
+                            format!("“{}” em Amei", a.titulo)
+                        },
+                        false,
+                    );
+                }
+            }
+            ComandoSistema::Mostrar => {
+                if self.hwnd != 0 {
+                    sistema::mostrar(self.hwnd);
+                }
+            }
+            ComandoSistema::AlternarJanela => {
+                if self.hwnd != 0 {
+                    if sistema::visivel(self.hwnd) {
+                        sistema::esconder(self.hwnd);
+                    } else {
+                        sistema::mostrar(self.hwnd);
+                    }
+                }
+            }
+            ComandoSistema::Sair => {
+                self.salvar();
+                self.motor.sinal(Sinal::Parou);
+                cx.quit();
+            }
+            ComandoSistema::Buscar(s) => self.executar(&Acao::BuscarPara(s), window, cx),
+            ComandoSistema::AtalhosOcupados(v) => {
+                // ao abrir, só guarda (o painel mostra); avisa quando o usuário acabou de ligá-los
+                if std::mem::take(&mut self.avisar_atalhos) {
+                    self.avisar(
+                        format!("Estes atalhos já são de outro programa: {}", v.join(", ")),
+                        true,
+                    );
+                }
+                self.atalhos_ocupados = v;
+                cx.notify();
+            }
+        }
+    }
+
+    fn evento_motor(&mut self, e: Event, cx: &mut Context<Self>) {
+        match e {
+            Event::LyricsFound { path } => {
+                if self.atual.as_ref().is_some_and(|a| a.caminho == path) {
+                    // a letra da faixa tocando chegou: relê (agora do banco)
+                    self.letra = None;
+                    self.letra_pedida = None;
+                    self.carregar_letra(cx);
+                    cx.notify();
+                }
+            }
+            Event::ArtistInfoFound { key } => {
+                if let Ok(Some(a)) = self.motor.com_banco(|b| b.artista_info(&key)) {
+                    // a foto nova pode ter o mesmo nome de arquivo de uma que não existia
+                    self.existe.clear();
+                    self.artistas_info.insert(key, Rc::new(a));
+                    cx.notify();
+                }
+            }
+            Event::CoversChanged { tracks } if tracks > 0 => {
+                // capas novas: a coleção relê (os álbuns ganham capa)
+                self.carregar_colecao(cx);
+            }
+            Event::ServiceStatus { service, ok, message } => {
+                let nome = match service.as_str() {
+                    "lastfm" => "Last.fm",
+                    "listenbrainz" => "ListenBrainz",
+                    "discord" => "Discord",
+                    _ => "Serviço",
+                };
+                if ok {
+                    if service != "discord" {
+                        self.avisar(format!("{nome}: {message}"), false);
+                    }
+                } else {
+                    self.avisar(format!("{nome}: {message}"), true);
+                }
+                cx.notify();
+            }
+            _ => {}
+        }
+    }
+
+    /// Faixa nova: o sistema e os serviços ficam sabendo.
+    pub fn atualizar_midia_faixa(&mut self) {
+        let Some(a) = self.atual.clone() else {
+            self.faixa_servicos = None;
+            return;
+        };
+        let (aa, mb_g, mb_l) = self
+            .motor
+            .com_banco(|b| b.ids_para_servicos(&a.caminho))
+            .ok()
+            .flatten()
+            .unwrap_or_default();
+        let capa = a
+            .capa
+            .as_ref()
+            .map(|h| core_library::capas::miniatura(&self.dir_capas, h))
+            .filter(|p| p.exists());
+        let duracao_s = a.duracao_ms as f64 / 1000.0;
+        if let Some(s) = self.sistema.as_ref() {
+            s.faixa(&InfoMidia {
+                titulo: a.titulo.clone(),
+                artista: juntar(&a.artistas),
+                album: a.album.clone(),
+                artista_album: juntar(&aa),
+                capa,
+                duracao_s,
+            });
+        }
+        let f = FaixaTocando {
+            caminho: a.caminho.clone(),
+            titulo: a.titulo.clone(),
+            artistas: a.artistas.clone(),
+            artistas_album: aa,
+            album: a.album.clone(),
+            duracao_s,
+            mb_gravacao: mb_g,
+            mb_lancamento: mb_l,
+        };
+        self.faixa_servicos = Some(f.clone());
+        if self.inst.estado == Estado::Tocando {
+            self.motor.sinal(Sinal::Tocando {
+                faixa: f,
+                posicao_s: self.inst.posicao,
+            });
+        }
+        // o estado vai junto (posição zerada, duração nova)
+        self.midia_estado = None;
+        self.atualizar_midia_estado();
+    }
+
+    /// Estado do player mudou (ou a posição pulou): o sistema e os serviços ficam sabendo.
+    pub fn atualizar_midia_estado(&mut self) {
+        let e = self.inst.estado;
+        let pos = self.inst.posicao;
+        // pulo na faixa: a posição esperada e a real diferem
+        let pulou = self.midia_estado == Some(Estado::Tocando)
+            && e == Estado::Tocando
+            && self
+                .midia_pos
+                .is_some_and(|(p, t)| (p + t.elapsed().as_secs_f64() - pos).abs() > 3.0);
+        if self.midia_estado == Some(e) && !pulou {
+            return;
+        }
+        self.midia_estado = Some(e);
+        self.midia_pos = Some((pos, Instant::now()));
+        // tocando, o computador não entra em suspensão no meio do disco
+        sistema::impedir_suspensao(e == Estado::Tocando);
+        if let Some(s) = self.sistema.as_ref() {
+            s.estado(
+                match e {
+                    Estado::Tocando => EstadoMidia::Tocando,
+                    Estado::Pausado => EstadoMidia::Pausado,
+                    Estado::Parado => EstadoMidia::Parado,
+                },
+                pos,
+            );
+            let dica = self
+                .atual
+                .as_ref()
+                .map(|a| {
+                    let ar = juntar(&a.artistas);
+                    if ar.is_empty() {
+                        a.titulo.clone()
+                    } else {
+                        format!("{} — {}", a.titulo, ar)
+                    }
+                })
+                .unwrap_or_default();
+            s.tocando(e == Estado::Tocando, dica);
+        }
+        match e {
+            Estado::Tocando => {
+                if let Some(f) = self.faixa_servicos.clone() {
+                    self.motor.sinal(Sinal::Tocando {
+                        faixa: f,
+                        posicao_s: pos,
+                    });
+                }
+            }
+            Estado::Pausado => self.motor.sinal(Sinal::Pausado { posicao_s: pos }),
+            Estado::Parado => self.motor.sinal(Sinal::Parou),
+        }
+    }
+
+    /// "Amei" mudou: o Last.fm e o ListenBrainz ficam sabendo (até 50 faixas por vez).
+    pub fn contar_amei_aos_servicos(&self, caminhos: &[String], amada: bool) {
+        let Some(c) = self.colecao.as_ref() else { return };
+        for cam in caminhos.iter().take(50) {
+            let Some(&i) = self.listas.por_caminho.get(cam) else {
+                continue;
+            };
+            let f = &c.faixas[i];
+            let (aa, mb_g, mb_l) = self
+                .motor
+                .com_banco(|b| b.ids_para_servicos(cam))
+                .ok()
+                .flatten()
+                .unwrap_or_default();
+            self.motor.sinal(Sinal::Amei {
+                faixa: FaixaTocando {
+                    caminho: cam.clone(),
+                    titulo: f.titulo.clone(),
+                    artistas: f.artistas.join(";"),
+                    artistas_album: aa,
+                    album: f.album.clone(),
+                    duracao_s: f.duracao_ms as f64 / 1000.0,
+                    mb_gravacao: mb_g,
+                    mb_lancamento: mb_l,
+                },
+                amada,
+            });
+        }
+    }
+
+    /// Letra que não está no arquivo nem ao lado: a baixada (do banco), ou um pedido ao LRCLIB.
+    /// Devolve o que achou no banco; se pediu, marca `letra_pedida`.
+    pub fn letra_do_banco_ou_pedir(
+        &mut self,
+        caminho: &str,
+    ) -> Option<(core_meta::letras::Letra, core_meta::letras::Origem)> {
+        use core_meta::letras::{Letra, Origem, interpretar};
+        if let Some(g) = self.motor.letra_online(caminho) {
+            if g.achou {
+                if let Some(l) = g.sincronizada.as_deref().and_then(interpretar) {
+                    return Some((l, Origem::Lrclib));
+                }
+                if let Some(t) = g.simples {
+                    return Some((Letra::Simples(t.lines().map(str::to_owned).collect()), Origem::Lrclib));
+                }
+                if g.instrumental {
+                    self.letra_instrumental = Some(caminho.to_owned());
+                }
+                return None;
+            }
+            // já tentou há pouco e não tinha
+            let trinta_dias = 30 * 24 * 3600;
+            if g.quando > crate::listas::agora_s() - trinta_dias {
+                return None;
+            }
+        }
+        if !self.motor.config().servicos.baixar_letras {
+            return None;
+        }
+        let a = self.atual.as_ref().filter(|a| a.caminho == caminho)?;
+        if a.titulo.is_empty() || a.artistas.trim_matches(';').is_empty() {
+            return None;
+        }
+        self.motor
+            .pedir(engine::fundo::Pedido::Letra(core_store::servicos::FaixaSemLetra {
+                caminho: a.caminho.clone(),
+                titulo: a.titulo.clone(),
+                artistas: a.artistas.clone(),
+                album: a.album.clone(),
+                duracao_ms: a.duracao_ms,
+            }));
+        self.letra_pedida = Some((caminho.to_owned(), std::time::Instant::now()));
+        None
+    }
+
+    /// Abriu um artista: a foto e o resumo dele passam na frente na fila de downloads.
+    pub fn pedir_artista(&mut self, nome: &str) {
+        if self.info_do_artista(nome).is_none()
+            && self.artistas_pedidos.insert(nome.to_owned())
+            && self.motor.config().servicos.imagens_de_artistas
+        {
+            self.motor.pedir(engine::fundo::Pedido::Artista(nome.to_owned()));
+        }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn juntar_delimitado() {
+        assert_eq!(juntar(";A;;B;"), "A, B");
+        assert_eq!(juntar("Solo"), "Solo");
+        assert_eq!(juntar(""), "");
+    }
+}

@@ -11,6 +11,7 @@ use gpui_kit::{ClickEvent, uniform_list};
 use super::colecao::{duracao_longa, plural};
 use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
+use crate::servicos_ui::AcaoServico;
 
 const LARGURA_ARVORE: f32 = 264.0;
 const LINHA_ARVORE: f32 = 34.0;
@@ -45,13 +46,13 @@ impl Render for ArrastoLista {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Estilo {
+pub(super) enum Estilo {
     Primario,
     Secundario,
     Perigo,
 }
 
-fn l(a: AcaoLista) -> Acao {
+pub(super) fn l(a: AcaoLista) -> Acao {
     Acao::Lista(a)
 }
 
@@ -103,7 +104,7 @@ fn nome_medida(m: Medida) -> &'static str {
 
 impl Casca {
     /// Estrelas e "amei" de uma faixa pela coleção.
-    pub(super) fn avaliacao_de(&self, caminho: &str) -> (u32, bool) {
+    pub(crate) fn avaliacao_de(&self, caminho: &str) -> (u32, bool) {
         match (&self.colecao, self.listas.por_caminho.get(caminho)) {
             (Some(c), Some(&i)) => (c.faixas[i].nota, c.faixas[i].amada),
             _ => (0, false),
@@ -302,6 +303,38 @@ impl Casca {
             "apagar" => {
                 if let Some(id) = self.listas.sel {
                     self.executar(&l(AcaoLista::Apagar(id)), window, cx);
+                }
+            }
+            // capturas da R2.6
+            "servicos" => self.executar(&Acao::Servico(AcaoServico::Painel), window, cx),
+            "lastfm" | "listenbrainz" | "discord" => {
+                let q: &'static str = match qual {
+                    "lastfm" => "lastfm",
+                    "listenbrainz" => "listenbrainz",
+                    _ => "discord",
+                };
+                self.executar(&Acao::Servico(AcaoServico::Painel), window, cx);
+                self.executar(&Acao::Servico(AcaoServico::Conectar(q)), window, cx);
+            }
+            "lastfm_espera" => {
+                self.executar(&Acao::Servico(AcaoServico::Painel), window, cx);
+                self.lastfm_espera = Some((
+                    "https://www.last.fm/api/auth".into(),
+                    String::new(),
+                    std::time::Instant::now(),
+                ));
+                self.listas.dialogo = Some(Dialogo::LastfmEspera);
+            }
+            "artista_foto" => {
+                // o primeiro artista que já tem foto baixada
+                let nome = self
+                    .artistas_info
+                    .values()
+                    .filter(|a| !a.imagem.is_empty() && !a.bio.is_empty())
+                    .map(|a| a.nome.clone())
+                    .min();
+                if let Some(n) = nome {
+                    self.executar(&Acao::AbrirArtistaDoNome(n), window, cx);
                 }
             }
             // verificação de ponta a ponta das ações (numa cópia do banco, com `--portatil`)
@@ -1577,7 +1610,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogos
 
-    fn botao_dialogo(
+    pub(super) fn botao_dialogo(
         &mut self,
         id: &'static str,
         rotulo: &str,
@@ -1648,7 +1681,7 @@ impl Casca {
         .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    fn campo(
+    pub(super) fn campo(
         &self,
         ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
         largura: Option<f32>,
@@ -1755,6 +1788,11 @@ impl Casca {
                 (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
             }
             Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
+            Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
+            Dialogo::Lastfm => (520.0, self.dialogo_lastfm(v, cx)),
+            Dialogo::LastfmEspera => (460.0, self.dialogo_lastfm_espera(v, cx)),
+            Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),
+            Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);
@@ -1797,7 +1835,7 @@ impl Casca {
         )
     }
 
-    fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             "Cancelar",
@@ -1831,7 +1869,7 @@ impl Casca {
             .child(div().flex().gap(px(10.0)).child(cancelar).child(ok))
     }
 
-    fn linha_erro(&self) -> Option<Div> {
+    pub(super) fn linha_erro(&self) -> Option<Div> {
         self.listas.erro_dialogo.clone().map(|e| {
             tipo(div(), t().tipo.callout)
                 .mt(px(10.0))

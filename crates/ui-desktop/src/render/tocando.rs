@@ -460,6 +460,36 @@ impl Casca {
     }
 
     fn sem_letra(&self, v: &V) -> Div {
+        let caminho = self.atual.as_ref().map(|a| a.caminho.as_str());
+        let procurando = self
+            .letra_pedida
+            .as_ref()
+            .is_some_and(|(c, t)| Some(c.as_str()) == caminho && t.elapsed().as_secs() < 25);
+        let instrumental = caminho.is_some() && self.letra_instrumental.as_deref() == caminho;
+        let (icone, titulo, texto) = if procurando {
+            (
+                "loader-circle",
+                "Procurando a letra…",
+                "Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.",
+            )
+        } else if instrumental {
+            ("audio-lines", "Instrumental", "Esta faixa não tem letra.")
+        } else {
+            (
+                "text-quote",
+                "Sem letra para esta faixa",
+                if self.motor.config().servicos.baixar_letras {
+                    "O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada."
+                } else {
+                    "Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada."
+                },
+            )
+        };
+        let giro = if procurando {
+            crate::render::segundos_desde_inicio() * std::f32::consts::TAU * 0.9
+        } else {
+            0.0
+        };
         div()
             .size_full()
             .flex()
@@ -476,13 +506,17 @@ impl Casca {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(ico("text-quote", 24.0, v.ac())),
+                    .child(
+                        ico(icone, 24.0, v.ac())
+                            .with_transformation(gpui_kit::Transformation::rotate(gpui_kit::radians(giro))),
+                    ),
             )
-            .child(tipo(div(), t().tipo.headline).child("Sem letra para esta faixa"))
+            .child(tipo(div(), t().tipo.headline).child(titulo))
             .child(
-                tipo(div(), t().tipo.callout).text_color(v.fraco()).text_center().child(
-                    "Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.",
-                ),
+                tipo(div(), t().tipo.callout)
+                    .text_color(v.fraco())
+                    .text_center()
+                    .child(texto),
             )
     }
 

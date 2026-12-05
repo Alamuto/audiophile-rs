@@ -180,6 +180,25 @@ pub enum Event {
     Problem {
         message: String,
     },
+    /// Letra baixada para uma faixa (caminho do arquivo).
+    /// (Também quando procurou e não achou: quem espera para de esperar.)
+    LyricsFound {
+        path: String,
+    },
+    /// Foto ou resumo de um artista chegou (chave = nome dobrado).
+    ArtistInfoFound {
+        key: String,
+    },
+    /// Capas baixadas entraram na coleção.
+    CoversChanged {
+        tracks: u64,
+    },
+    /// Um serviço externo mudou de estado (`lastfm`, `listenbrainz`, `discord`, `fundo`).
+    ServiceStatus {
+        service: String,
+        ok: bool,
+        message: String,
+    },
 }
 
 #[cfg(test)]

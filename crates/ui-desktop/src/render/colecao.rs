@@ -44,6 +44,60 @@ fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
     cor::de_oklab([l, c * ang.cos(), c * ang.sin()], 1.0)
 }
 
+/// Rótulo do topo da página do artista, do tipo e do país no MusicBrainz ("GRUPO · REINO UNIDO").
+fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
+    let t = match tipo_mb {
+        "Person" => "ARTISTA",
+        "Group" => "GRUPO",
+        "Orchestra" => "ORQUESTRA",
+        "Choir" => "CORO",
+        "Character" => "PERSONAGEM",
+        _ => "ARTISTA",
+    };
+    let p = match pais {
+        "BR" => "BRASIL",
+        "PT" => "PORTUGAL",
+        "US" => "ESTADOS UNIDOS",
+        "GB" => "REINO UNIDO",
+        "IE" => "IRLANDA",
+        "CA" => "CANADÁ",
+        "AU" => "AUSTRÁLIA",
+        "NZ" => "NOVA ZELÂNDIA",
+        "FR" => "FRANÇA",
+        "DE" => "ALEMANHA",
+        "IT" => "ITÁLIA",
+        "ES" => "ESPANHA",
+        "NL" => "PAÍSES BAIXOS",
+        "BE" => "BÉLGICA",
+        "SE" => "SUÉCIA",
+        "NO" => "NORUEGA",
+        "DK" => "DINAMARCA",
+        "FI" => "FINLÂNDIA",
+        "IS" => "ISLÂNDIA",
+        "JP" => "JAPÃO",
+        "KR" => "COREIA DO SUL",
+        "CU" => "CUBA",
+        "AR" => "ARGENTINA",
+        "MX" => "MÉXICO",
+        "CL" => "CHILE",
+        "CO" => "COLÔMBIA",
+        "JM" => "JAMAICA",
+        "AT" => "ÁUSTRIA",
+        "CH" => "SUÍÇA",
+        "PL" => "POLÔNIA",
+        "RU" => "RÚSSIA",
+        "ZA" => "ÁFRICA DO SUL",
+        "NG" => "NIGÉRIA",
+        "IN" => "ÍNDIA",
+        _ => "",
+    };
+    if p.is_empty() {
+        t.to_owned()
+    } else {
+        format!("{t} · {p}")
+    }
+}
+
 fn iniciais(nome: &str) -> String {
     let v: Vec<char> = nome
         .split_whitespace()
@@ -1045,6 +1099,174 @@ impl Casca {
             .child(if nome.is_empty() { "?".into() } else { iniciais(nome) })
     }
 
+    /// Avatar com a foto baixada (miniatura quadrada), ou as iniciais enquanto não há.
+    fn avatar_de(&mut self, nome: &str, lado: f32) -> AnyElement {
+        let mini = self
+            .foto_do_artista(nome)
+            .map(|f| core_library::capas::miniatura_foto(&f))
+            .filter(|f| self.existe_cache(f));
+        match mini {
+            Some(f) => {
+                let n = nome.to_owned();
+                img(f)
+                    .size(px(lado))
+                    .flex_none()
+                    .rounded_full()
+                    .object_fit(ObjectFit::Cover)
+                    .with_loading(move || Self::avatar(&n, lado).into_any_element())
+                    .into_any_element()
+            }
+            None => Self::avatar(nome, lado).into_any_element(),
+        }
+    }
+
+    /// A foto inteira (para o topo da página do artista).
+    fn avatar_grande(&mut self, nome: &str, lado: f32) -> AnyElement {
+        // a miniatura quadrada (a foto inteira mantém a proporção dela e vira oval)
+        let foto = self.foto_do_artista(nome);
+        let quadrada = foto
+            .as_ref()
+            .map(|f| core_library::capas::miniatura_foto(f))
+            .filter(|f| self.existe_cache(f));
+        match quadrada {
+            Some(f) => {
+                let n = nome.to_owned();
+                img(f)
+                    .size(px(lado))
+                    .flex_none()
+                    .rounded_full()
+                    .object_fit(ObjectFit::Cover)
+                    .with_loading(move || Self::avatar(&n, lado).into_any_element())
+                    .into_any_element()
+            }
+            None => Self::avatar(nome, lado).into_any_element(),
+        }
+    }
+
+    /// `Path::exists` lembrado (a tela pergunta a cada quadro).
+    fn existe_cache(&mut self, p: &std::path::Path) -> bool {
+        if let Some(&e) = self.existe.get(p) {
+            return e;
+        }
+        let e = p.exists();
+        self.existe.insert(p.to_path_buf(), e);
+        e
+    }
+
+    /// Resumo da Wikipédia, com "Ler mais" e os créditos (texto e foto com a fonte).
+    fn bio_artista(
+        &mut self,
+        i: &core_store::servicos::ArtistaInfo,
+        largura: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let fechado = 4.0 * 26.0;
+        // altura do texto inteiro, estimada pela largura média dos caracteres no corpo
+        let por_linha = ((largura.min(760.0) - 8.0) / 7.9).max(20.0);
+        let linhas: f32 = i
+            .bio
+            .split('\n')
+            .map(|p| (p.chars().count() as f32 / por_linha).ceil().max(1.0))
+            .sum();
+        let inteiro = linhas * 26.0 + 6.0;
+        let cabe = inteiro <= fechado + 4.0;
+        let k = self.v("bio_aberta", 0.0).clamp(0.0, 1.2);
+        let altura = if cabe {
+            inteiro
+        } else {
+            fechado + (inteiro - fechado) * k
+        };
+        let aberta = self.molas.get("bio_aberta").is_some_and(|m| m.alvo > 0.5);
+        let mut texto = div().relative().max_w(px(760.0)).h(px(altura)).overflow_hidden().child(
+            tipo(div(), t().tipo.body)
+                .line_height(px(26.0))
+                .text_color(v.fraco())
+                .child(i.bio.clone()),
+        );
+        if !cabe && k < 0.98 {
+            texto = texto.child(div().absolute().bottom_0().left_0().right_0().h(px(40.0)).bg(
+                gpui_kit::linear_gradient(
+                    180.0,
+                    gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.0)), 0.0),
+                    gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
+                ),
+            ));
+        }
+        let mut creditos = div().flex().flex_wrap().items_center().gap(px(14.0)).mt(px(10.0));
+        if !cabe {
+            creditos = creditos.child(self.link_texto(
+                "bio_mais",
+                if aberta { "Mostrar menos" } else { "Ler mais" },
+                None,
+                v,
+                cx,
+            ));
+        }
+        if !i.bio_url.is_empty() {
+            let fonte = if i.bio_idioma == "en" {
+                "Wikipédia (em inglês)"
+            } else {
+                "Wikipédia"
+            };
+            creditos = creditos.child(self.link_texto("bio_wiki", fonte, Some(i.bio_url.clone()), v, cx));
+        }
+        if !i.imagem_credito.is_empty() {
+            let url = format!(
+                "https://commons.wikimedia.org/wiki/File:{}",
+                core_meta::wikidata::codificar(&i.imagem_credito.replace(' ', "_"))
+            );
+            creditos = creditos.child(self.link_texto("bio_foto", "Foto: Wikimedia Commons", Some(url), v, cx));
+        }
+        if !i.mbid.is_empty() {
+            let url = format!("https://musicbrainz.org/artist/{}", i.mbid);
+            creditos = creditos.child(self.link_texto("bio_mb", "MusicBrainz", Some(url), v, cx));
+        }
+        div().mt(px(28.0)).flex().flex_col().child(texto).child(creditos)
+    }
+
+    /// Texto clicável discreto: abre um endereço (com a seta ↗) ou alterna o resumo.
+    fn link_texto(
+        &mut self,
+        id: &'static str,
+        rotulo: &str,
+        url: Option<String>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let chave = format!("h_{id}");
+        let h = self.v(&chave, 0.0);
+        let externo = url.is_some();
+        tipo(div(), t().tipo.caption)
+            .id(id)
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .cursor_pointer()
+            .text_color(hsla(cor::misturar(
+                if externo { v.p.text_muted } else { v.acento },
+                v.acento,
+                0.7 * h,
+            )))
+            .child(rotulo.to_owned())
+            .when(externo, |d| d.child(ico("arrow-up-right", 11.0, v.tenue())))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, _, cx| {
+                match &url {
+                    Some(u) => cx.open_url(u),
+                    None => {
+                        let aberta = me.molas.get("bio_aberta").is_some_and(|m| m.alvo > 0.5);
+                        me.mola("bio_aberta", || crate::mola::Mola::de("smooth", 0.0));
+                        me.alvo("bio_aberta", "smooth", if aberta { 0.0 } else { 1.0 });
+                    }
+                }
+                cx.notify();
+            }))
+    }
+
     fn tela_artistas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let tipo_a = self.tipo_artista;
         let lista = self.vista_artistas();
@@ -1131,7 +1353,7 @@ impl Casca {
             .items_center()
             .gap(px(14.0))
             .cursor_pointer()
-            .child(Self::avatar(&a.nome, 44.0))
+            .child(self.avatar_de(&a.nome, 44.0))
             .child(
                 div()
                     .flex_1()
@@ -1222,7 +1444,21 @@ impl Casca {
         );
         let albuns = c.albuns_do_artista(a);
         let grade = self.grade_simples(&albuns, largura, v, cx);
-        div().size_full().child(
+        self.pedir_artista(&a.nome);
+        let info = self.info_do_artista(&a.nome);
+        let rotulo = info
+            .as_ref()
+            .map(|i| tipo_de_artista_mb(&i.tipo, &i.pais))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "ARTISTA".to_owned());
+        let fundo = self
+            .foto_do_artista(&a.nome)
+            .map(|f| core_library::capas::fundo_foto(&f))
+            .filter(|f| f.exists());
+        let bio = info
+            .filter(|i| !i.bio.is_empty())
+            .map(|i| self.bio_artista(&i, largura, v, cx));
+        let corpo = div().size_full().relative().child(
             div()
                 .id("det_artista")
                 .size_full()
@@ -1237,16 +1473,18 @@ impl Casca {
                         .gap(px(24.0))
                         .child(
                             div()
+                                .size(px(128.0))
+                                .flex_none()
                                 .rounded_full()
                                 .shadow(sombra(3, self.escuro()))
-                                .child(Self::avatar(&a.nome, 128.0)),
+                                .child(self.avatar_grande(&a.nome, 128.0)),
                         )
                         .child(
                             div()
                                 .flex()
                                 .flex_col()
                                 .gap(px(6.0))
-                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child("ARTISTA"))
+                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
                                 .child(tipo(div(), t().tipo.display).child(nome))
                                 .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
                                     "{} · {}",
@@ -1256,10 +1494,40 @@ impl Casca {
                                 .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
                         ),
                 )
+                .when_some(bio, |d, b| d.child(b))
                 .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child("Álbuns"))
                 .child(grade)
                 .child(div().h(px(24.0))),
-        )
+        );
+        match fundo {
+            Some(f) => div()
+                .size_full()
+                .relative()
+                .child(
+                    div()
+                        .absolute()
+                        .top(px(-36.0))
+                        .left(px(-36.0))
+                        .right(px(-36.0))
+                        .h(px(380.0))
+                        .overflow_hidden()
+                        .child(img(f).w_full().h(px(380.0)).object_fit(ObjectFit::Cover).opacity(0.45))
+                        .child(
+                            div()
+                                .absolute()
+                                .top_0()
+                                .left_0()
+                                .size_full()
+                                .bg(gpui_kit::linear_gradient(
+                                    180.0,
+                                    gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.25)), 0.0),
+                                    gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
+                                )),
+                        ),
+                )
+                .child(corpo),
+            None => corpo,
+        }
     }
 
     // ------------------------------------------------------------------ gêneros

@@ -3,11 +3,14 @@
 
 pub mod audio;
 pub mod config;
+pub mod credenciais;
 pub mod diagnostico;
+pub mod fundo;
 pub mod logs;
+pub mod servicos;
 
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::Duration;
 
 use core_library::observar::{self, Observador};
@@ -20,7 +23,6 @@ use tracing::{info, warn};
 pub use config::Config;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
-use core_meta as _;
 use core_pipeline as _;
 use slsk_client as _;
 use sync as _;
@@ -77,6 +79,14 @@ impl Locais {
     pub fn logs(&self) -> PathBuf {
         self.dados.join("logs")
     }
+    /// Segredos dos serviços (fora da configuração).
+    pub fn credenciais(&self) -> PathBuf {
+        self.dados.join("credenciais.toml")
+    }
+    /// Fotos de artistas baixadas.
+    pub fn artistas(&self) -> PathBuf {
+        self.dados.join("artistas")
+    }
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -102,6 +112,10 @@ struct Interno {
     config: Mutex<Config>,
     banco: Mutex<Banco>,
     eventos: broadcast::Sender<Event>,
+    credenciais: Mutex<credenciais::Credenciais>,
+    painel: Mutex<servicos::PainelServicos>,
+    sinais: OnceLock<Mutex<std::sync::mpsc::Sender<servicos::Sinal>>>,
+    pedidos: OnceLock<Mutex<std::sync::mpsc::Sender<fundo::Pedido>>>,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -114,11 +128,16 @@ impl Motor {
         std::fs::create_dir_all(&locais.dados)?;
         let banco = Banco::abrir(&locais.banco())?;
         let (eventos, _) = broadcast::channel(1024);
+        let cred = credenciais::Credenciais::ler(&locais.credenciais());
         Ok(Self(Arc::new(Interno {
             locais,
             config: Mutex::new(config),
             banco: Mutex::new(banco),
             eventos,
+            credenciais: Mutex::new(cred),
+            painel: Mutex::new(servicos::PainelServicos::default()),
+            sinais: OnceLock::new(),
+            pedidos: OnceLock::new(),
         })))
     }
 
@@ -145,7 +164,7 @@ impl Motor {
         self.0.eventos.subscribe()
     }
 
-    fn avisar(&self, e: Event) {
+    pub(crate) fn avisar(&self, e: Event) {
         // sem ninguém ouvindo não é erro
         let _ = self.0.eventos.send(e);
     }
@@ -323,11 +342,177 @@ impl Motor {
     }
 
     /// Uma reprodução ouvida (metade da faixa ou 4 minutos): conta e vai para o histórico.
+    /// Conta a escuta e a põe na fila dos serviços de scrobbling que estiverem ligados (faixas com
+    /// 30 s ou mais, como pedem o Last.fm e o ListenBrainz).
     pub fn registrar_ouvida(&self, r: &core_store::Reproducao) -> Res<()> {
-        let b = self.banco();
-        b.contar_reproducao(&r.caminho, r.quando)?;
-        b.registrar_reproducao(r)?;
+        use core_store::servicos::{NAO_SE_APLICA, PENDENTE};
+        let c = self.config();
+        let (lfm, lb) = {
+            let cred = self.0.credenciais.lock().unwrap();
+            (
+                c.lastfm.ligado && !cred.lastfm.sessao.is_empty(),
+                c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty(),
+            )
+        };
+        let vale = r.duracao_ms >= 30_000 && !r.titulo.is_empty() && !r.artistas.trim_matches(';').is_empty();
+        let estado = |ligado: bool| if ligado && vale { PENDENTE } else { NAO_SE_APLICA };
+        {
+            let b = self.banco();
+            b.contar_reproducao(&r.caminho, r.quando)?;
+            b.registrar_reproducao_para(r, estado(lfm), estado(lb))?;
+        }
+        if (lfm || lb) && vale {
+            self.sinal(servicos::Sinal::Ouvida);
+        }
         Ok(())
+    }
+
+    // ------------------------------------------------------------------ serviços (R2.6)
+
+    /// Liga a linha de execução do scrobbling e do Discord (uma vez; chamadas seguintes não fazem nada).
+    pub fn iniciar_servicos(&self) {
+        let mut criou = None;
+        self.0.sinais.get_or_init(|| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            criou = Some(rx);
+            Mutex::new(tx)
+        });
+        if let Some(rx) = criou {
+            servicos::iniciar(self.clone(), rx);
+        }
+    }
+
+    /// Liga os downloads em segundo plano (letras, MusicBrainz, capas, artistas).
+    pub fn iniciar_fundo(&self) {
+        let mut criou = None;
+        self.0.pedidos.get_or_init(|| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            criou = Some(rx);
+            Mutex::new(tx)
+        });
+        if let Some(rx) = criou {
+            fundo::iniciar(self.clone(), rx);
+        }
+    }
+
+    /// Conta algo aos serviços (sem efeito se não foram ligados).
+    pub fn sinal(&self, s: servicos::Sinal) {
+        if let Some(tx) = self.0.sinais.get() {
+            let _ = tx.lock().unwrap().send(s);
+        }
+    }
+
+    /// Pede um download com prioridade (a faixa tocando, o artista aberto).
+    pub fn pedir(&self, p: fundo::Pedido) {
+        if let Some(tx) = self.0.pedidos.get() {
+            let _ = tx.lock().unwrap().send(p);
+        }
+    }
+
+    pub fn painel(&self) -> servicos::PainelServicos {
+        self.0.painel.lock().unwrap().clone()
+    }
+
+    pub(crate) fn mudar_painel(&self, f: impl FnOnce(&mut servicos::PainelServicos)) {
+        f(&mut self.0.painel.lock().unwrap());
+    }
+
+    pub fn credenciais(&self) -> credenciais::Credenciais {
+        self.0.credenciais.lock().unwrap().clone()
+    }
+
+    /// Muda e grava as credenciais; os serviços releem.
+    pub fn mudar_credenciais(&self, f: impl FnOnce(&mut credenciais::Credenciais)) -> Res<()> {
+        let mut c = self.0.credenciais.lock().unwrap();
+        let mut nova = c.clone();
+        f(&mut nova);
+        nova.gravar(&self.0.locais.credenciais())?;
+        *c = nova;
+        Ok(())
+    }
+
+    /// Login no Last.fm, passo 1: guarda a chave e o segredo, pede um token e devolve a página onde
+    /// a pessoa autoriza (abrir no navegador) e o token (para o passo 2).
+    pub fn lastfm_comecar(&self, chave_api: &str, segredo: &str) -> Res<(String, String)> {
+        let ch = core_meta::lastfm::Chaves {
+            api: chave_api.trim().into(),
+            segredo: segredo.trim().into(),
+        };
+        if !ch.completas() {
+            return Err(Erro::Arquivo(
+                "a chave e o segredo têm 32 letras e números cada (last.fm/api/accounts)".into(),
+            ));
+        }
+        let token = core_meta::lastfm::pedir_token(&ch).map_err(|e| Erro::Arquivo(e.to_string()))?;
+        self.mudar_credenciais(|c| {
+            c.lastfm.chave_api = ch.api.clone();
+            c.lastfm.segredo = ch.segredo.clone();
+        })?;
+        Ok((core_meta::lastfm::url_autorizar(&ch, &token), token))
+    }
+
+    /// Passo 2: depois que a pessoa autorizou no navegador. `Ok(None)`: ainda não autorizou.
+    pub fn lastfm_concluir(&self, token: &str) -> Res<Option<String>> {
+        let ch = self.credenciais().chaves_lastfm();
+        match core_meta::lastfm::sessao(&ch, token) {
+            Ok((usuario, sessao)) => {
+                self.mudar_credenciais(|c| c.lastfm.sessao = sessao)?;
+                self.mudar_config(|c| {
+                    c.lastfm.ligado = true;
+                    c.lastfm.usuario = usuario.clone();
+                })?;
+                info!("Last.fm conectado");
+                self.sinal(servicos::Sinal::Reconfigurar);
+                Ok(Some(usuario))
+            }
+            // 14: token ainda não autorizado
+            Err(core_meta::lastfm::ErroLastfm::Api(14, _)) => Ok(None),
+            Err(e) => Err(Erro::Arquivo(e.to_string())),
+        }
+    }
+
+    /// ListenBrainz: confere e guarda o token. Devolve o nome do usuário.
+    pub fn listenbrainz_entrar(&self, token: &str) -> Res<String> {
+        let token = token.trim();
+        let usuario = core_meta::listenbrainz::validar(token)
+            .map_err(|e| Erro::Arquivo(e.to_string()))?
+            .ok_or_else(|| Erro::Arquivo("o ListenBrainz não aceitou este token".into()))?;
+        self.mudar_credenciais(|c| c.listenbrainz.token = token.to_owned())?;
+        self.mudar_config(|c| {
+            c.listenbrainz.ligado = true;
+            c.listenbrainz.usuario = usuario.clone();
+        })?;
+        info!("ListenBrainz conectado");
+        self.sinal(servicos::Sinal::Reconfigurar);
+        Ok(usuario)
+    }
+
+    /// Sai do serviço (`lastfm` ou `listenbrainz`): apaga a sessão ou o token e desliga.
+    pub fn desconectar(&self, servico: &str) -> Res<()> {
+        match servico {
+            "lastfm" => {
+                self.mudar_credenciais(|c| c.lastfm.sessao.clear())?;
+                self.mudar_config(|c| {
+                    c.lastfm.ligado = false;
+                    c.lastfm.usuario.clear();
+                })?;
+            }
+            "listenbrainz" => {
+                self.mudar_credenciais(|c| c.listenbrainz.token.clear())?;
+                self.mudar_config(|c| {
+                    c.listenbrainz.ligado = false;
+                    c.listenbrainz.usuario.clear();
+                })?;
+            }
+            _ => {}
+        }
+        self.sinal(servicos::Sinal::Reconfigurar);
+        Ok(())
+    }
+
+    /// Letra baixada guardada para a faixa.
+    pub fn letra_online(&self, caminho: &str) -> Option<core_store::servicos::LetraGuardada> {
+        self.com_banco(|b| b.letra_online(caminho)).ok().flatten()
     }
 
     pub fn registrar_pulo(&self, caminho: &str) -> Res<()> {

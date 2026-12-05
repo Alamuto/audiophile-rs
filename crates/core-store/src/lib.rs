@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
+pub mod servicos;
 pub mod texto;
 
 pub use texto::dobrar;
@@ -21,6 +22,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0001_biblioteca.sql"),
     include_str!("../migracoes/0002_alicerces.sql"),
     include_str!("../migracoes/0003_playlists.sql"),
+    include_str!("../migracoes/0004_servicos.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -264,7 +266,7 @@ pub struct Banco {
     conn: Connection,
 }
 
-fn agora_s() -> i64 {
+pub(crate) fn agora_s() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs() as i64)
@@ -949,7 +951,9 @@ fn gravar(tx: &Transaction, pasta_id: i64, f: &Faixa) -> Res<()> {
                 rg_faixa_pico=excluded.rg_faixa_pico, rg_album_ganho=excluded.rg_album_ganho,
                 rg_album_pico=excluded.rg_album_pico, chave_album=excluded.chave_album,
                 chave_album2=excluded.chave_album2, chave_album3=excluded.chave_album3,
-                chave_artistas=excluded.chave_artistas, capa=excluded.capa, capa_origem=excluded.capa_origem,
+                chave_artistas=excluded.chave_artistas,
+                capa=CASE WHEN excluded.capa IS NULL AND faixas.capa_origem = 'online' THEN faixas.capa ELSE excluded.capa END,
+                capa_origem=CASE WHEN excluded.capa IS NULL AND faixas.capa_origem = 'online' THEN 'online' ELSE excluded.capa_origem END,
                 leitura_ok=excluded.leitura_ok, leitura_erro=excluded.leitura_erro, busca=excluded.busca
              RETURNING id",
         )?

@@ -1,0 +1,914 @@
+//! Integração com o sistema (R2.6): controles de mídia do Windows (SMTC: teclas de mídia, painel de
+//! volume, tela de bloqueio), ícone na área de notificação e atalhos globais.
+//!
+//! Cada parte roda na sua linha de execução, com o próprio laço de mensagens, e conversa com a janela
+//! só por canais: a interface nunca espera o sistema, e o sistema nunca segura a interface.
+//! Fora do Windows, por enquanto, tudo aqui é vazio (MPRIS e o Now Playing do macOS entram quando
+//! esses sistemas forem alvo de uso).
+
+use std::path::PathBuf;
+
+/// O que o sistema pede ao programa.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ComandoSistema {
+    TocarPausar,
+    Tocar,
+    Pausar,
+    Parar,
+    Proxima,
+    Anterior,
+    VolumeMais,
+    VolumeMenos,
+    Amei,
+    /// Mostra a janela (traz para a frente).
+    Mostrar,
+    /// Clique no ícone: mostra se escondida, esconde se à vista.
+    AlternarJanela,
+    Sair,
+    /// Barra de progresso do painel de mídia arrastada (segundos).
+    Buscar(f64),
+    /// Atalhos que outro programa já usa.
+    AtalhosOcupados(Vec<String>),
+}
+
+/// A faixa e o estado, para o sistema mostrar.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct InfoMidia {
+    pub titulo: String,
+    pub artista: String,
+    pub album: String,
+    pub artista_album: String,
+    pub capa: Option<PathBuf>,
+    pub duracao_s: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EstadoMidia {
+    Tocando,
+    Pausado,
+    Parado,
+}
+
+/// Opções que o sistema usa (vêm de `[sistema]` na configuração).
+#[derive(Debug, Clone, PartialEq)]
+pub struct OpcoesSistema {
+    pub midia: bool,
+    pub icone: bool,
+    pub icone_invertido: bool,
+    pub atalhos: Vec<(String, ComandoSistema)>,
+}
+
+impl OpcoesSistema {
+    pub fn de(c: &engine::config::Sistema) -> Self {
+        let a = &c.atalhos;
+        let atalhos = if c.atalhos_globais {
+            vec![
+                (a.tocar_pausar.clone(), ComandoSistema::TocarPausar),
+                (a.proxima.clone(), ComandoSistema::Proxima),
+                (a.anterior.clone(), ComandoSistema::Anterior),
+                (a.volume_mais.clone(), ComandoSistema::VolumeMais),
+                (a.volume_menos.clone(), ComandoSistema::VolumeMenos),
+                (a.amei.clone(), ComandoSistema::Amei),
+                (a.mostrar.clone(), ComandoSistema::Mostrar),
+            ]
+            .into_iter()
+            .filter(|(s, _)| !s.trim().is_empty())
+            .collect()
+        } else {
+            Vec::new()
+        };
+        Self {
+            midia: c.midia_do_sistema,
+            icone: c.icone_na_bandeja,
+            icone_invertido: c.inverter_icone,
+            atalhos,
+        }
+    }
+}
+
+pub const MOD_ALT: u32 = 0x1;
+pub const MOD_CONTROL: u32 = 0x2;
+pub const MOD_SHIFT: u32 = 0x4;
+pub const MOD_WIN: u32 = 0x8;
+
+/// `Ctrl+Alt+Espaço` → (modificadores, tecla virtual do Windows). Aceita nomes em português e em
+/// inglês. Exige ao menos um modificador (um atalho global sem modificador roubaria a tecla de todos
+/// os programas).
+pub fn interpretar_atalho(s: &str) -> Option<(u32, u32)> {
+    let mut mods = 0;
+    let mut tecla = None;
+    for parte in s.split('+').map(str::trim).filter(|p| !p.is_empty()) {
+        let p = parte.to_lowercase();
+        match p.as_str() {
+            "ctrl" | "control" | "controle" => mods |= MOD_CONTROL,
+            "alt" => mods |= MOD_ALT,
+            "shift" => mods |= MOD_SHIFT,
+            "win" | "super" | "windows" => mods |= MOD_WIN,
+            _ => {
+                if tecla.is_some() {
+                    return None;
+                }
+                tecla = Some(tecla_virtual(&p)?);
+            }
+        }
+    }
+    (mods != 0).then_some(())?;
+    Some((mods, tecla?))
+}
+
+fn tecla_virtual(p: &str) -> Option<u32> {
+    let v = match p {
+        "espaço" | "espaco" | "space" => 0x20,
+        "direita" | "right" | "→" => 0x27,
+        "esquerda" | "left" | "←" => 0x25,
+        "cima" | "up" | "↑" => 0x26,
+        "baixo" | "down" | "↓" => 0x28,
+        "enter" => 0x0D,
+        "home" | "início" | "inicio" => 0x24,
+        "end" | "fim" => 0x23,
+        "pageup" | "pgup" => 0x21,
+        "pagedown" | "pgdn" => 0x22,
+        "insert" => 0x2D,
+        "delete" | "del" => 0x2E,
+        "," | "vírgula" => 0xBC,
+        "." | "ponto" => 0xBE,
+        "-" => 0xBD,
+        "=" => 0xBB,
+        _ => {
+            let c: Vec<char> = p.chars().collect();
+            if c.len() == 1 && (c[0].is_ascii_alphabetic() || c[0].is_ascii_digit()) {
+                c[0].to_ascii_uppercase() as u32
+            } else if let Some(n) = p.strip_prefix('f').and_then(|n| n.parse::<u32>().ok())
+                && (1..=24).contains(&n)
+            {
+                0x6F + n
+            } else {
+                return None;
+            }
+        }
+    };
+    Some(v)
+}
+
+/// Desenha o ícone da bandeja (um disco com sulcos), em RGBA, com borda suavizada. `claro`: branco,
+/// para a barra de tarefas escura (o padrão do Windows 11); senão, quase preto.
+pub fn desenhar_icone(lado: u32, claro: bool) -> Vec<u8> {
+    let (r, g, b) = if claro { (255u8, 255u8, 255u8) } else { (24, 24, 28) };
+    let c = lado as f32 / 2.0;
+    let raio = c - 0.5;
+    let mut px = vec![0u8; (lado * lado * 4) as usize];
+    for y in 0..lado {
+        for x in 0..lado {
+            // 4×4 amostras por pixel
+            let mut cobre = 0.0f32;
+            for sy in 0..4 {
+                for sx in 0..4 {
+                    let dx = x as f32 + (sx as f32 + 0.5) / 4.0 - c;
+                    let dy = y as f32 + (sy as f32 + 0.5) / 4.0 - c;
+                    let d = (dx * dx + dy * dy).sqrt() / raio;
+                    // disco com furo no meio
+                    let dentro = (0.13..=1.0).contains(&d)
+                        // rótulo vazado
+                        && !(0.22..=0.36).contains(&d)
+                        // um sulco
+                        && !(0.62..=0.69).contains(&d);
+                    if dentro {
+                        cobre += 1.0 / 16.0;
+                    }
+                }
+            }
+            let i = ((y * lado + x) * 4) as usize;
+            px[i] = r;
+            px[i + 1] = g;
+            px[i + 2] = b;
+            px[i + 3] = (cobre * 255.0).round() as u8;
+        }
+    }
+    px
+}
+
+#[cfg(windows)]
+pub use win::Sistema;
+
+#[cfg(not(windows))]
+pub struct Sistema;
+
+#[cfg(not(windows))]
+impl Sistema {
+    pub fn iniciar(_: &OpcoesSistema, _: async_channel::Sender<ComandoSistema>) -> Self {
+        Sistema
+    }
+    pub fn faixa(&self, _: &InfoMidia) {}
+    pub fn estado(&self, _: EstadoMidia, _: f64) {}
+    pub fn reconfigurar(&mut self, _: &OpcoesSistema) {}
+}
+
+#[cfg(windows)]
+mod win {
+    use std::cell::RefCell;
+    use std::sync::mpsc;
+
+    use windows::Foundation::{TimeSpan, TypedEventHandler};
+    use windows::Media::Playback::MediaPlayer;
+    use windows::Media::{
+        MediaPlaybackStatus, MediaPlaybackType, PlaybackPositionChangeRequestedEventArgs, SystemMediaTransportControls,
+        SystemMediaTransportControlsButton, SystemMediaTransportControlsButtonPressedEventArgs,
+        SystemMediaTransportControlsTimelineProperties,
+    };
+    use windows::Storage::StorageFile;
+    use windows::Storage::Streams::RandomAccessStreamReference;
+    use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
+    use windows::Win32::Graphics::Gdi::{
+        BI_RGB, BITMAPINFO, BITMAPINFOHEADER, CreateBitmap, CreateDIBSection, DIB_RGB_COLORS, DeleteObject, HGDIOBJ,
+    };
+    use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+    use windows::Win32::UI::Input::KeyboardAndMouse::{
+        HOT_KEY_MODIFIERS, MOD_NOREPEAT, RegisterHotKey, UnregisterHotKey,
+    };
+    use windows::Win32::UI::Shell::{
+        NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW,
+    };
+    use windows::Win32::UI::WindowsAndMessaging::{
+        AppendMenuW, CreateIconIndirect, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyMenu,
+        DispatchMessageW, GetCursorPos, GetMessageW, HICON, ICONINFO, MF_GRAYED, MF_SEPARATOR, MF_STRING, MSG,
+        PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SetForegroundWindow, TPM_BOTTOMALIGN,
+        TPM_NONOTIFY, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE, WM_APP,
+        WM_HOTKEY, WM_LBUTTONUP, WM_RBUTTONUP, WNDCLASSW, WS_OVERLAPPED,
+    };
+    use windows::core::{HSTRING, PCWSTR, w};
+
+    use super::{ComandoSistema, EstadoMidia, InfoMidia, OpcoesSistema, desenhar_icone, interpretar_atalho};
+
+    // ------------------------------------------------------------------ mídia (SMTC)
+
+    enum PedidoMidia {
+        Faixa(InfoMidia),
+        Estado(EstadoMidia, f64),
+        Ligar(bool),
+    }
+
+    fn ts(seg: f64) -> TimeSpan {
+        TimeSpan {
+            Duration: (seg.max(0.0) * 10_000_000.0) as i64,
+        }
+    }
+
+    fn rodar_midia(rx: mpsc::Receiver<PedidoMidia>, tx: async_channel::Sender<ComandoSistema>) {
+        let r = (|| -> windows::core::Result<()> {
+            // MediaPlayer só para pegar o SMTC: o áudio é nosso, então os comandos automáticos saem
+            let player = MediaPlayer::new()?;
+            player.CommandManager()?.SetIsEnabled(false)?;
+            let smtc: SystemMediaTransportControls = player.SystemMediaTransportControls()?;
+            smtc.SetIsPlayEnabled(true)?;
+            smtc.SetIsPauseEnabled(true)?;
+            smtc.SetIsNextEnabled(true)?;
+            smtc.SetIsPreviousEnabled(true)?;
+            smtc.SetIsStopEnabled(true)?;
+            smtc.SetIsEnabled(false)?;
+            let t = tx.clone();
+            smtc.ButtonPressed(&TypedEventHandler::<
+                SystemMediaTransportControls,
+                SystemMediaTransportControlsButtonPressedEventArgs,
+            >::new(move |_, args| {
+                if let Ok(a) = args.ok() {
+                    let c = match a.Button()? {
+                        SystemMediaTransportControlsButton::Play => Some(ComandoSistema::Tocar),
+                        SystemMediaTransportControlsButton::Pause => Some(ComandoSistema::Pausar),
+                        SystemMediaTransportControlsButton::Stop => Some(ComandoSistema::Parar),
+                        SystemMediaTransportControlsButton::Next => Some(ComandoSistema::Proxima),
+                        SystemMediaTransportControlsButton::Previous => Some(ComandoSistema::Anterior),
+                        _ => None,
+                    };
+                    if let Some(c) = c {
+                        let _ = t.send_blocking(c);
+                    }
+                }
+                Ok(())
+            }))?;
+            let t = tx.clone();
+            smtc.PlaybackPositionChangeRequested(&TypedEventHandler::<
+                SystemMediaTransportControls,
+                PlaybackPositionChangeRequestedEventArgs,
+            >::new(move |_, args| {
+                if let Ok(a) = args.ok() {
+                    let p = a.RequestedPlaybackPosition()?;
+                    let _ = t.send_blocking(ComandoSistema::Buscar(p.Duration as f64 / 10_000_000.0));
+                }
+                Ok(())
+            }))?;
+            let mut duracao = 0.0;
+            let mut ligado = false;
+            let mut tem_faixa = false;
+            while let Ok(p) = rx.recv() {
+                match p {
+                    PedidoMidia::Ligar(l) => {
+                        ligado = l;
+                        smtc.SetIsEnabled(l && tem_faixa)?;
+                    }
+                    PedidoMidia::Faixa(f) => {
+                        duracao = f.duracao_s;
+                        tem_faixa = true;
+                        let up = smtc.DisplayUpdater()?;
+                        up.SetType(MediaPlaybackType::Music)?;
+                        let m = up.MusicProperties()?;
+                        m.SetTitle(&HSTRING::from(f.titulo.as_str()))?;
+                        m.SetArtist(&HSTRING::from(f.artista.as_str()))?;
+                        m.SetAlbumTitle(&HSTRING::from(f.album.as_str()))?;
+                        m.SetAlbumArtist(&HSTRING::from(f.artista_album.as_str()))?;
+                        let capa = f.capa.as_ref().and_then(|c| {
+                            let arq = StorageFile::GetFileFromPathAsync(&HSTRING::from(c.as_os_str()))
+                                .ok()?
+                                .join()
+                                .ok()?;
+                            RandomAccessStreamReference::CreateFromFile(&arq).ok()
+                        });
+                        match capa {
+                            Some(c) => up.SetThumbnail(&c)?,
+                            None => up.SetThumbnail(None)?,
+                        }
+                        up.Update()?;
+                        smtc.SetIsEnabled(ligado)?;
+                    }
+                    PedidoMidia::Estado(e, pos) => {
+                        smtc.SetPlaybackStatus(match e {
+                            EstadoMidia::Tocando => MediaPlaybackStatus::Playing,
+                            EstadoMidia::Pausado => MediaPlaybackStatus::Paused,
+                            EstadoMidia::Parado => MediaPlaybackStatus::Stopped,
+                        })?;
+                        if duracao > 0.0 {
+                            let tl = SystemMediaTransportControlsTimelineProperties::new()?;
+                            tl.SetStartTime(ts(0.0))?;
+                            tl.SetEndTime(ts(duracao))?;
+                            tl.SetMinSeekTime(ts(0.0))?;
+                            tl.SetMaxSeekTime(ts(duracao))?;
+                            tl.SetPosition(ts(pos.min(duracao)))?;
+                            smtc.UpdateTimelineProperties(&tl)?;
+                        }
+                    }
+                }
+            }
+            smtc.SetIsEnabled(false)?;
+            Ok(())
+        })();
+        if let Err(e) = r {
+            tracing::warn!(erro = %e, "controles de mídia do Windows indisponíveis");
+        }
+    }
+
+    // ------------------------------------------------------------------ bandeja e atalhos
+
+    enum PedidoBandeja {
+        Faixa { dica: String, tocando: bool },
+        Opcoes(OpcoesSistema),
+    }
+
+    const WM_PEDIDO: u32 = WM_APP + 1;
+    const WM_ICONE: u32 = WM_APP + 2;
+    const WM_SAIR: u32 = WM_APP + 3;
+    const ID_ICONE: u32 = 1;
+
+    const CMD_TOCAR: usize = 10;
+    const CMD_PROXIMA: usize = 11;
+    const CMD_ANTERIOR: usize = 12;
+    const CMD_MOSTRAR: usize = 13;
+    const CMD_SAIR: usize = 14;
+
+    struct Bandeja {
+        tx: async_channel::Sender<ComandoSistema>,
+        rx: mpsc::Receiver<PedidoBandeja>,
+        hwnd: HWND,
+        icone: Option<HICON>,
+        mostrando: bool,
+        invertido: bool,
+        dica: String,
+        tocando: bool,
+        atalhos: Vec<(i32, ComandoSistema)>,
+        msg_barra_criada: u32,
+    }
+
+    thread_local! {
+        static BANDEJA: RefCell<Option<Bandeja>> = const { RefCell::new(None) };
+    }
+
+    fn largo(s: &str) -> Vec<u16> {
+        s.encode_utf16().chain(std::iter::once(0)).collect()
+    }
+
+    fn criar_icone(claro: bool) -> Option<HICON> {
+        let lado = 32u32;
+        let rgba = desenhar_icone(lado, claro);
+        // SAFETY: bitmaps e ícone criados e soltos aqui; o buffer do DIB tem lado×lado×4 bytes
+        unsafe {
+            let bi = BITMAPINFO {
+                bmiHeader: BITMAPINFOHEADER {
+                    biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
+                    biWidth: lado as i32,
+                    biHeight: -(lado as i32),
+                    biPlanes: 1,
+                    biBitCount: 32,
+                    biCompression: BI_RGB.0,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let mut bits: *mut std::ffi::c_void = std::ptr::null_mut();
+            let cor = CreateDIBSection(None, &bi, DIB_RGB_COLORS, &mut bits, None, 0).ok()?;
+            let destino = std::slice::from_raw_parts_mut(bits as *mut u8, (lado * lado * 4) as usize);
+            for (d, s) in destino.as_chunks_mut::<4>().0.iter_mut().zip(rgba.as_chunks::<4>().0) {
+                // BGRA
+                d[0] = s[2];
+                d[1] = s[1];
+                d[2] = s[0];
+                d[3] = s[3];
+            }
+            let mascara = CreateBitmap(lado as i32, lado as i32, 1, 1, None);
+            let info = ICONINFO {
+                fIcon: true.into(),
+                xHotspot: 0,
+                yHotspot: 0,
+                hbmMask: mascara,
+                hbmColor: cor,
+            };
+            let ic = CreateIconIndirect(&info).ok();
+            let _ = DeleteObject(HGDIOBJ(cor.0));
+            let _ = DeleteObject(HGDIOBJ(mascara.0));
+            ic
+        }
+    }
+
+    fn dados_icone(b: &Bandeja) -> NOTIFYICONDATAW {
+        let mut d = NOTIFYICONDATAW {
+            cbSize: std::mem::size_of::<NOTIFYICONDATAW>() as u32,
+            hWnd: b.hwnd,
+            uID: ID_ICONE,
+            uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP,
+            uCallbackMessage: WM_ICONE,
+            hIcon: b.icone.unwrap_or_default(),
+            ..Default::default()
+        };
+        let dica: Vec<u16> = if b.dica.is_empty() {
+            "Audiophile".to_owned()
+        } else {
+            b.dica.clone()
+        }
+        .encode_utf16()
+        .take(127)
+        .collect();
+        d.szTip[..dica.len()].copy_from_slice(&dica);
+        d
+    }
+
+    fn mostrar_icone(b: &mut Bandeja, sim: bool) {
+        // SAFETY: Shell_NotifyIconW com uma estrutura inteira e válida
+        unsafe {
+            if sim && !b.mostrando {
+                if b.icone.is_none() {
+                    b.icone = criar_icone(!b.invertido);
+                }
+                b.mostrando = Shell_NotifyIconW(NIM_ADD, &dados_icone(b)).as_bool();
+            } else if sim {
+                let _ = Shell_NotifyIconW(NIM_MODIFY, &dados_icone(b));
+            } else if b.mostrando {
+                let _ = Shell_NotifyIconW(NIM_DELETE, &dados_icone(b));
+                b.mostrando = false;
+            }
+        }
+    }
+
+    fn registrar_atalhos(b: &mut Bandeja, lista: &[(String, ComandoSistema)]) -> Vec<String> {
+        // SAFETY: atalhos da nossa janela, registrados e soltos nesta linha de execução
+        unsafe {
+            for (id, _) in b.atalhos.drain(..) {
+                let _ = UnregisterHotKey(Some(b.hwnd), id);
+            }
+            let mut ocupados = Vec::new();
+            for (i, (texto, cmd)) in lista.iter().enumerate() {
+                let Some((mods, vk)) = interpretar_atalho(texto) else {
+                    ocupados.push(format!("{texto} (não entendi)"));
+                    continue;
+                };
+                let id = 100 + i as i32;
+                if RegisterHotKey(Some(b.hwnd), id, HOT_KEY_MODIFIERS(mods) | MOD_NOREPEAT, vk).is_ok() {
+                    b.atalhos.push((id, cmd.clone()));
+                } else {
+                    ocupados.push(texto.clone());
+                }
+            }
+            ocupados
+        }
+    }
+
+    fn menu(b: &Bandeja) {
+        // SAFETY: menu criado, mostrado e destruído aqui, com a nossa janela como dona
+        unsafe {
+            let Ok(m) = CreatePopupMenu() else { return };
+            if !b.dica.is_empty() {
+                let t = largo(&b.dica);
+                let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, PCWSTR(t.as_ptr()));
+                let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
+            }
+            let tocar = largo(if b.tocando { "Pausar" } else { "Tocar" });
+            let _ = AppendMenuW(m, MF_STRING, CMD_TOCAR, PCWSTR(tocar.as_ptr()));
+            let _ = AppendMenuW(m, MF_STRING, CMD_PROXIMA, w!("Próxima"));
+            let _ = AppendMenuW(m, MF_STRING, CMD_ANTERIOR, w!("Anterior"));
+            let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
+            let _ = AppendMenuW(m, MF_STRING, CMD_MOSTRAR, w!("Mostrar o Audiophile"));
+            let _ = AppendMenuW(m, MF_STRING, CMD_SAIR, w!("Sair"));
+            let mut p = POINT::default();
+            let _ = GetCursorPos(&mut p);
+            // sem isto o menu não fecha ao clicar fora (documentado no TrackPopupMenu)
+            let _ = SetForegroundWindow(b.hwnd);
+            let escolha = TrackPopupMenu(
+                m,
+                TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN,
+                p.x,
+                p.y,
+                Some(0),
+                b.hwnd,
+                None,
+            );
+            let _ = DestroyMenu(m);
+            let cmd = match escolha.0 as usize {
+                CMD_TOCAR => Some(ComandoSistema::TocarPausar),
+                CMD_PROXIMA => Some(ComandoSistema::Proxima),
+                CMD_ANTERIOR => Some(ComandoSistema::Anterior),
+                CMD_MOSTRAR => Some(ComandoSistema::Mostrar),
+                CMD_SAIR => Some(ComandoSistema::Sair),
+                _ => None,
+            };
+            if let Some(c) = cmd {
+                let _ = b.tx.send_blocking(c);
+            }
+        }
+    }
+
+    fn atender_pedidos(b: &mut Bandeja) {
+        while let Ok(p) = b.rx.try_recv() {
+            match p {
+                PedidoBandeja::Faixa { dica, tocando } => {
+                    b.dica = dica;
+                    b.tocando = tocando;
+                    if b.mostrando {
+                        mostrar_icone(b, true);
+                    }
+                }
+                PedidoBandeja::Opcoes(o) => {
+                    if o.icone_invertido != b.invertido {
+                        b.invertido = o.icone_invertido;
+                        if let Some(i) = b.icone.take() {
+                            // SAFETY: ícone nosso, trocado por um novo logo abaixo
+                            unsafe {
+                                let _ = DestroyIcon(i);
+                            }
+                        }
+                        b.icone = criar_icone(!b.invertido);
+                        if b.mostrando {
+                            mostrar_icone(b, true);
+                        }
+                    }
+                    mostrar_icone(b, o.icone);
+                    let ocupados = registrar_atalhos(b, &o.atalhos);
+                    if !ocupados.is_empty() {
+                        let _ = b.tx.send_blocking(ComandoSistema::AtalhosOcupados(ocupados));
+                    }
+                }
+            }
+        }
+    }
+
+    unsafe extern "system" fn proc_janela(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
+        let tratado = BANDEJA.with(|c| {
+            let mut g = c.borrow_mut();
+            let b = g.as_mut()?;
+            match msg {
+                WM_PEDIDO => atender_pedidos(b),
+                WM_ICONE => match lp.0 as u32 {
+                    WM_LBUTTONUP => {
+                        let _ = b.tx.send_blocking(ComandoSistema::AlternarJanela);
+                    }
+                    WM_RBUTTONUP => menu(b),
+                    _ => {}
+                },
+                WM_HOTKEY => {
+                    let id = wp.0 as i32;
+                    if let Some((_, c)) = b.atalhos.iter().find(|(i, _)| *i == id) {
+                        let _ = b.tx.send_blocking(c.clone());
+                    }
+                }
+                WM_SAIR => {
+                    mostrar_icone(b, false);
+                    let lista: Vec<(String, ComandoSistema)> = Vec::new();
+                    registrar_atalhos(b, &lista);
+                    // SAFETY: encerra o laço desta linha de execução
+                    unsafe { PostQuitMessage(0) };
+                }
+                m if m == b.msg_barra_criada && b.msg_barra_criada != 0 => {
+                    // o Explorer reiniciou: o ícone some e precisa voltar
+                    if b.mostrando {
+                        b.mostrando = false;
+                        mostrar_icone(b, true);
+                    }
+                }
+                _ => return None,
+            }
+            Some(())
+        });
+        if tratado.is_some() {
+            return LRESULT(0);
+        }
+        // SAFETY: o resto vai para o tratamento padrão
+        unsafe { DefWindowProcW(hwnd, msg, wp, lp) }
+    }
+
+    fn rodar_bandeja(
+        rx: mpsc::Receiver<PedidoBandeja>,
+        tx: async_channel::Sender<ComandoSistema>,
+        hwnd_tx: mpsc::Sender<isize>,
+    ) {
+        // SAFETY: janela invisível desta linha de execução, com o laço de mensagens logo abaixo
+        unsafe {
+            let inst = GetModuleHandleW(None).unwrap_or_default();
+            let classe = w!("AudiophileSistema");
+            let wc = WNDCLASSW {
+                lpfnWndProc: Some(proc_janela),
+                hInstance: inst.into(),
+                lpszClassName: classe,
+                ..Default::default()
+            };
+            RegisterClassW(&wc);
+            let Ok(hwnd) = CreateWindowExW(
+                WINDOW_EX_STYLE(0),
+                classe,
+                w!("Audiophile"),
+                WS_OVERLAPPED,
+                0,
+                0,
+                0,
+                0,
+                None,
+                None,
+                Some(inst.into()),
+                None,
+            ) else {
+                tracing::warn!("bandeja: janela invisível não abriu");
+                return;
+            };
+            let msg_barra_criada = RegisterWindowMessageW(w!("TaskbarCreated"));
+            BANDEJA.with(|c| {
+                *c.borrow_mut() = Some(Bandeja {
+                    tx,
+                    rx,
+                    hwnd,
+                    icone: None,
+                    mostrando: false,
+                    invertido: false,
+                    dica: String::new(),
+                    tocando: false,
+                    atalhos: Vec::new(),
+                    msg_barra_criada,
+                })
+            });
+            let _ = hwnd_tx.send(hwnd.0 as isize);
+            let mut m = MSG::default();
+            while GetMessageW(&mut m, None, 0, 0).as_bool() {
+                let _ = TranslateMessage(&m);
+                DispatchMessageW(&m);
+            }
+            BANDEJA.with(|c| {
+                if let Some(b) = c.borrow_mut().take()
+                    && let Some(i) = b.icone
+                {
+                    let _ = DestroyIcon(i);
+                }
+            });
+        }
+    }
+
+    /// As linhas de execução do sistema e os canais para elas.
+    pub struct Sistema {
+        midia: mpsc::Sender<PedidoMidia>,
+        bandeja: mpsc::Sender<PedidoBandeja>,
+        hwnd_bandeja: isize,
+        opcoes: OpcoesSistema,
+    }
+
+    impl Sistema {
+        pub fn iniciar(o: &OpcoesSistema, tx: async_channel::Sender<ComandoSistema>) -> Self {
+            let (mtx, mrx) = mpsc::channel();
+            let t = tx.clone();
+            let _ = std::thread::Builder::new().name("midia".into()).spawn(move || {
+                // SAFETY: a linha de execução entra no apartamento multithread do WinRT antes de usá-lo
+                unsafe {
+                    let _ = windows::Win32::System::WinRT::RoInitialize(
+                        windows::Win32::System::WinRT::RO_INIT_MULTITHREADED,
+                    );
+                }
+                rodar_midia(mrx, t)
+            });
+            let (btx, brx) = mpsc::channel();
+            let (htx, hrx) = mpsc::channel();
+            let _ = std::thread::Builder::new()
+                .name("bandeja".into())
+                .spawn(move || rodar_bandeja(brx, tx, htx));
+            let hwnd_bandeja = hrx.recv_timeout(std::time::Duration::from_secs(3)).unwrap_or(0);
+            let s = Self {
+                midia: mtx,
+                bandeja: btx,
+                hwnd_bandeja,
+                opcoes: o.clone(),
+            };
+            let _ = s.midia.send(PedidoMidia::Ligar(o.midia));
+            s.pedir(PedidoBandeja::Opcoes(o.clone()));
+            s
+        }
+
+        fn pedir(&self, p: PedidoBandeja) {
+            if self.bandeja.send(p).is_ok() && self.hwnd_bandeja != 0 {
+                // SAFETY: só acorda a janela invisível da bandeja
+                unsafe {
+                    let _ = PostMessageW(Some(HWND(self.hwnd_bandeja as *mut _)), WM_PEDIDO, WPARAM(0), LPARAM(0));
+                }
+            }
+        }
+
+        /// Faixa nova.
+        pub fn faixa(&self, f: &InfoMidia) {
+            let _ = self.midia.send(PedidoMidia::Faixa(f.clone()));
+            let dica = if f.artista.is_empty() {
+                f.titulo.clone()
+            } else {
+                format!("{} — {}", f.titulo, f.artista)
+            };
+            self.pedir(PedidoBandeja::Faixa { dica, tocando: true });
+        }
+
+        /// Tocando, pausado ou parado, e a posição.
+        pub fn estado(&self, e: EstadoMidia, posicao_s: f64) {
+            let _ = self.midia.send(PedidoMidia::Estado(e, posicao_s));
+        }
+
+        /// Avisa a bandeja do estado (para o menu dizer "Tocar" ou "Pausar").
+        pub fn tocando(&self, sim: bool, dica: String) {
+            self.pedir(PedidoBandeja::Faixa { dica, tocando: sim });
+        }
+
+        pub fn reconfigurar(&mut self, o: &OpcoesSistema) {
+            if *o == self.opcoes {
+                return;
+            }
+            let _ = self.midia.send(PedidoMidia::Ligar(o.midia));
+            self.pedir(PedidoBandeja::Opcoes(o.clone()));
+            self.opcoes = o.clone();
+        }
+    }
+
+    impl Drop for Sistema {
+        fn drop(&mut self) {
+            if self.hwnd_bandeja != 0 {
+                // SAFETY: pede à janela da bandeja que tire o ícone e encerre
+                unsafe {
+                    let _ = PostMessageW(Some(HWND(self.hwnd_bandeja as *mut _)), WM_SAIR, WPARAM(0), LPARAM(0));
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ janela principal
+
+    /// Esconde a janela (vai para a bandeja).
+    pub fn esconder(hwnd: isize) {
+        use windows::Win32::UI::WindowsAndMessaging::{SW_HIDE, ShowWindow};
+        // SAFETY: a janela é a principal do programa, viva enquanto a interface roda
+        unsafe {
+            let _ = ShowWindow(HWND(hwnd as *mut _), SW_HIDE);
+        }
+    }
+
+    /// Mostra e traz para a frente (restaura se minimizada).
+    pub fn mostrar(hwnd: isize) {
+        use windows::Win32::UI::WindowsAndMessaging::{IsIconic, SW_RESTORE, SW_SHOW, ShowWindow};
+        // SAFETY: idem
+        unsafe {
+            let h = HWND(hwnd as *mut _);
+            let _ = ShowWindow(h, if IsIconic(h).as_bool() { SW_RESTORE } else { SW_SHOW });
+            let _ = SetForegroundWindow(h);
+        }
+    }
+
+    pub fn visivel(hwnd: isize) -> bool {
+        use windows::Win32::UI::WindowsAndMessaging::{IsIconic, IsWindowVisible};
+        // SAFETY: só consulta
+        unsafe {
+            let h = HWND(hwnd as *mut _);
+            IsWindowVisible(h).as_bool() && !IsIconic(h).as_bool()
+        }
+    }
+
+    /// Tocando: o computador não dorme (a tela pode apagar). Chamar sempre da mesma thread (a da interface).
+    pub fn impedir_suspensao(sim: bool) {
+        use windows::Win32::System::Power::{ES_CONTINUOUS, ES_SYSTEM_REQUIRED, SetThreadExecutionState};
+        let f = if sim {
+            ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+        } else {
+            ES_CONTINUOUS
+        };
+        // SAFETY: só muda o estado de energia pedido por esta thread
+        unsafe {
+            SetThreadExecutionState(f);
+        }
+    }
+
+    static MINIMIZAR_PARA_BANDEJA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+    pub fn minimizar_para_bandeja(sim: bool) {
+        MINIMIZAR_PARA_BANDEJA.store(sim, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    unsafe extern "system" fn subclasse(
+        hwnd: HWND,
+        msg: u32,
+        wp: WPARAM,
+        lp: LPARAM,
+        _id: usize,
+        _dados: usize,
+    ) -> LRESULT {
+        use windows::Win32::UI::Shell::DefSubclassProc;
+        use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, SW_HIDE, ShowWindow, WM_SIZE};
+        if msg == WM_SIZE
+            && wp.0 as u32 == SIZE_MINIMIZED
+            && MINIMIZAR_PARA_BANDEJA.load(std::sync::atomic::Ordering::Relaxed)
+        {
+            // minimizou: some da barra de tarefas e fica só o ícone
+            // SAFETY: a mesma janela que recebeu a mensagem
+            unsafe {
+                let _ = ShowWindow(hwnd, SW_HIDE);
+            }
+        }
+        // SAFETY: o resto segue o caminho normal da janela
+        unsafe { DefSubclassProc(hwnd, msg, wp, lp) }
+    }
+
+    /// Escuta o "minimizar" da janela principal (para esconder na bandeja quando pedido).
+    pub fn vigiar_janela(hwnd: isize) {
+        use windows::Win32::UI::Shell::SetWindowSubclass;
+        // SAFETY: subclasse na linha de execução dona da janela (a da interface)
+        unsafe {
+            let _ = SetWindowSubclass(HWND(hwnd as *mut _), Some(subclasse), 0xA0D1, 0);
+        }
+    }
+}
+
+#[cfg(windows)]
+pub use win::{esconder, impedir_suspensao, minimizar_para_bandeja, mostrar, vigiar_janela, visivel};
+
+#[cfg(not(windows))]
+pub fn impedir_suspensao(_: bool) {}
+
+#[cfg(not(windows))]
+pub fn esconder(_: isize) {}
+#[cfg(not(windows))]
+pub fn mostrar(_: isize) {}
+#[cfg(not(windows))]
+pub fn visivel(_: isize) -> bool {
+    true
+}
+#[cfg(not(windows))]
+pub fn minimizar_para_bandeja(_: bool) {}
+#[cfg(not(windows))]
+pub fn vigiar_janela(_: isize) {}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn atalhos_em_portugues_e_ingles() {
+        assert_eq!(
+            interpretar_atalho("Ctrl+Alt+Espaço"),
+            Some((MOD_CONTROL | MOD_ALT, 0x20))
+        );
+        assert_eq!(
+            interpretar_atalho("ctrl + shift + right"),
+            Some((MOD_CONTROL | MOD_SHIFT, 0x27))
+        );
+        assert_eq!(interpretar_atalho("Win+F12"), Some((MOD_WIN, 0x7B)));
+        assert_eq!(
+            interpretar_atalho("Ctrl+Alt+L"),
+            Some((MOD_CONTROL | MOD_ALT, b'L' as u32))
+        );
+        assert_eq!(interpretar_atalho("Espaço"), None, "sem modificador não vale");
+        assert_eq!(interpretar_atalho("Ctrl+A+B"), None);
+        assert_eq!(interpretar_atalho("Ctrl+Coisa"), None);
+    }
+
+    #[test]
+    fn icone_tem_furo_e_borda_suave() {
+        let lado = 32;
+        let px = desenhar_icone(lado, true);
+        let alfa = |x: u32, y: u32| px[((y * lado + x) * 4 + 3) as usize];
+        assert_eq!(alfa(16, 16), 0, "furo no meio");
+        assert_eq!(alfa(0, 0), 0, "canto vazio");
+        assert_eq!(alfa(16, 3), 255, "disco cheio perto da borda");
+        assert!((1..255).contains(&alfa(16, 0)) || alfa(16, 0) == 0, "borda suavizada");
+    }
+}

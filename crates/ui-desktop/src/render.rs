@@ -24,6 +24,7 @@ use crate::tokens::{Degrau, Papeis, t};
 mod colecao;
 mod mini;
 mod playlists;
+mod servicos;
 mod tocando;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
@@ -94,6 +95,18 @@ fn tipo(d: Div, g: Degrau) -> Div {
 
 fn tnum() -> FontFeatures {
     FontFeatures(Arc::new(vec![("tnum".into(), 1), ("cv11".into(), 1)]))
+}
+
+/// Segundos desde que a interface abriu (animações contínuas: carregando).
+pub(crate) fn segundos_desde_inicio() -> f32 {
+    use std::sync::OnceLock;
+    static T0: OnceLock<std::time::Instant> = OnceLock::new();
+    T0.get_or_init(std::time::Instant::now).elapsed().as_secs_f32()
+}
+
+/// Respiração lenta, de 0 a 1.
+pub(crate) fn pulso_lento() -> f32 {
+    0.5 + 0.5 * (segundos_desde_inicio() * 2.2).sin()
 }
 
 fn ico(nome: &str, tamanho: f32, cor: Hsla) -> gpui_kit::Svg {
@@ -1780,6 +1793,13 @@ impl Render for Casca {
             self.voo = None;
         }
         movendo |= self.demo.is_some();
+        // carregando num diálogo de serviço: o ícone gira
+        movendo |= matches!(self.listas.dialogo, Some(crate::listas::Dialogo::LastfmEspera))
+            || self.listas.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
+            // procurando a letra: o ícone gira (até a resposta, no máximo 25 s)
+            || self.letra_pedida.as_ref().is_some_and(|(c, t)| {
+                t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)
+            });
         self.animando = movendo;
         if movendo {
             window.request_animation_frame();

@@ -225,6 +225,8 @@ pub enum Acao {
     SeguirLetra,
     // R2.5
     Lista(crate::listas::AcaoLista),
+    // R2.6
+    Servico(crate::servicos_ui::AcaoServico),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -429,6 +431,32 @@ pub struct Casca {
     pub ouvindo: Option<crate::listas::Ouvindo>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
     pub abrir_inicial: Option<String>,
+
+    // R2.6
+    pub sistema: Option<crate::sistema::Sistema>,
+    /// a janela principal no Windows (esconder na bandeja, mostrar de volta)
+    pub hwnd: isize,
+    /// foto e resumo dos artistas, pela chave (nome dobrado)
+    pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
+    /// letra pedida ao LRCLIB para esta faixa (a tela diz "procurando")
+    pub letra_pedida: Option<(String, std::time::Instant)>,
+    /// o LRCLIB disse que esta faixa é instrumental
+    pub letra_instrumental: Option<String>,
+    pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
+    pub midia_estado: Option<Estado>,
+    pub midia_pos: Option<(f64, Instant)>,
+    /// campos dos diálogos de serviço (chave, segredo, token, ID)
+    pub campos_servico: Vec<Entity<InputState>>,
+    /// login do Last.fm em andamento: token e quando começou
+    pub lastfm_espera: Option<(String, String, Instant)>,
+    /// artistas já pedidos com prioridade nesta sessão
+    pub artistas_pedidos: HashSet<String>,
+    /// `Path::exists` lembrado para as fotos (a tela pergunta a cada quadro)
+    pub existe: HashMap<PathBuf, bool>,
+    /// atalhos globais que outro programa já registrou (o painel de serviços mostra)
+    pub atalhos_ocupados: Vec<String>,
+    /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
+    pub avisar_atalhos: bool,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -664,11 +692,26 @@ impl Casca {
             nome_lista,
             ouvindo: None,
             abrir_inicial: None,
+            sistema: None,
+            hwnd: 0,
+            artistas_info: HashMap::new(),
+            letra_pedida: None,
+            letra_instrumental: None,
+            faixa_servicos: None,
+            midia_estado: None,
+            midia_pos: None,
+            campos_servico: Vec::new(),
+            lastfm_espera: None,
+            artistas_pedidos: HashSet::new(),
+            existe: HashMap::new(),
+            atalhos_ocupados: Vec::new(),
+            avisar_atalhos: false,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
         me.carregar_colecao(cx);
+        me.iniciar_integracao(window, cx);
         me
     }
 
@@ -1190,6 +1233,7 @@ impl Casca {
             Acao::AlternarMini => crate::mini::alternar(self, window, cx),
             Acao::SeguirLetra => self.letra_manual_ate = None,
             Acao::Lista(l) => self.executar_lista(l, window, cx),
+            Acao::Servico(a) => self.executar_servico(a, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);
@@ -1362,7 +1406,10 @@ impl Casca {
         }
         self.atual = nova;
         self.recalcular_acento(cx);
+        self.letra_pedida = None;
+        self.letra_instrumental = None;
         self.carregar_letra(cx);
+        self.atualizar_midia_faixa();
     }
 
     /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
@@ -1391,6 +1438,8 @@ impl Casca {
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
+                    // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
+                    let lida = lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho));
                     me.letra = Some((caminho, lida.map(Rc::new)));
                     cx.notify();
                 }
@@ -1798,6 +1847,7 @@ impl Casca {
             if self.inst.estado == Estado::Tocando {
                 self.acompanhar_ouvida(cx);
             }
+            self.atualizar_midia_estado();
         }
         if let Some(e) = erros.pop() {
             self.avisar(e, true);
@@ -2039,6 +2089,91 @@ impl Casca {
                     acao: Acao::Lista(L::Selecionar(pl.id)),
                 });
             }
+        }
+        {
+            use crate::servicos_ui::{AcaoServico as S, Opcao};
+            let c = self.motor.config();
+            let cred_lfm = c.lastfm.ligado && !c.lastfm.usuario.is_empty();
+            let cred_lb = c.listenbrainz.ligado && !c.listenbrainz.usuario.is_empty();
+            let mut p = |icone, titulo: String, detalhe: String, acao| {
+                v.push(ItemPaleta {
+                    secao: "Serviços",
+                    icone,
+                    titulo,
+                    detalhe,
+                    atalho: None,
+                    acao: Acao::Servico(acao),
+                })
+            };
+            p(
+                "plug",
+                "Serviços e integração".into(),
+                "Last.fm, ListenBrainz, Discord, downloads, Windows".into(),
+                S::Painel,
+            );
+            if cred_lfm {
+                p(
+                    "log-out",
+                    "Sair do Last.fm".into(),
+                    c.lastfm.usuario.clone(),
+                    S::Desconectar("lastfm"),
+                );
+            } else {
+                p(
+                    "radio",
+                    "Conectar ao Last.fm".into(),
+                    "scrobbling e “amei”".into(),
+                    S::Conectar("lastfm"),
+                );
+            }
+            if cred_lb {
+                p(
+                    "log-out",
+                    "Sair do ListenBrainz".into(),
+                    c.listenbrainz.usuario.clone(),
+                    S::Desconectar("listenbrainz"),
+                );
+            } else {
+                p(
+                    "headphones",
+                    "Conectar ao ListenBrainz".into(),
+                    "scrobbling aberto".into(),
+                    S::Conectar("listenbrainz"),
+                );
+            }
+            p(
+                "message-circle",
+                if c.discord.ligado {
+                    "Discord: parar de mostrar".into()
+                } else {
+                    "Discord: mostrar o que está tocando".into()
+                },
+                String::new(),
+                if c.discord.ligado {
+                    S::Desconectar("discord")
+                } else {
+                    S::Conectar("discord")
+                },
+            );
+            let liga = |b: bool| if b { "Desligar" } else { "Ligar" };
+            p(
+                "text-quote",
+                format!("{} o download de letras", liga(c.servicos.baixar_letras)),
+                "LRCLIB".into(),
+                S::Alternar(Opcao::Letras),
+            );
+            p(
+                "image",
+                format!("{} fotos e resumos de artistas", liga(c.servicos.imagens_de_artistas)),
+                "Wikipédia e Wikimedia Commons".into(),
+                S::Alternar(Opcao::Artistas),
+            );
+            p(
+                "app-window",
+                format!("{} o ícone na área de notificação", liga(c.sistema.icone_na_bandeja)),
+                String::new(),
+                S::Alternar(Opcao::Icone),
+            );
         }
         for tl in Tela::TODAS {
             v.push(ItemPaleta {

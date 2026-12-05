@@ -16,6 +16,11 @@ pub struct Config {
     pub audio: Audio,
     pub interface: Interface,
     pub avaliacao: Avaliacao,
+    pub servicos: Servicos,
+    pub lastfm: Lastfm,
+    pub listenbrainz: ListenBrainz,
+    pub discord: Discord,
+    pub sistema: Sistema,
     pub logs: Logs,
 }
 
@@ -116,6 +121,119 @@ impl Default for Avaliacao {
     }
 }
 
+/// Downloads em segundo plano (só no computador, R-D14). Nada vai para os arquivos: fica no banco.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Servicos {
+    /// Letras sincronizadas que faltam, do LRCLIB (Dopamine: `downloadLyricsOnline`).
+    pub baixar_letras: bool,
+    /// Dados do lançamento pelo ID do MusicBrainz das tags (data, gravadora, tipo, gêneros).
+    pub metadados_musicbrainz: bool,
+    /// Capas que faltam, do Cover Art Archive (Dopamine: `downloadMissingAlbumCovers`).
+    pub baixar_capas: bool,
+    /// Foto e resumo do artista (MusicBrainz → Wikidata → Commons e Wikipédia).
+    /// Dopamine: `showArtistImages`, `downloadArtistInformationFromLastFm`.
+    pub imagens_de_artistas: bool,
+}
+
+impl Default for Servicos {
+    fn default() -> Self {
+        Self {
+            baixar_letras: true,
+            metadados_musicbrainz: true,
+            baixar_capas: true,
+            imagens_de_artistas: true,
+        }
+    }
+}
+
+/// Scrobbling no Last.fm. A chave e o segredo da API e a sessão ficam em `credenciais.toml`, na pasta
+/// de dados, nunca aqui.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Lastfm {
+    pub ligado: bool,
+    /// Nome de quem entrou (só para mostrar).
+    pub usuario: String,
+}
+
+/// Scrobbling no ListenBrainz. O token fica em `credenciais.toml`.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListenBrainz {
+    pub ligado: bool,
+    pub usuario: String,
+}
+
+/// Discord Rich Presence ("Ouvindo" no perfil).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Discord {
+    pub ligado: bool,
+    /// ID do aplicativo criado em discord.com/developers (o nome dele aparece no perfil).
+    pub id_aplicativo: String,
+}
+
+/// Integração com o sistema.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Sistema {
+    /// Controles de mídia do Windows (teclas de mídia, painel de volume, tela de bloqueio).
+    pub midia_do_sistema: bool,
+    /// Ícone na área de notificação (Dopamine: `showIconInNotificationArea`).
+    pub icone_na_bandeja: bool,
+    /// Minimizar esconde a janela na bandeja (`minimizeToNotificationArea`).
+    pub minimizar_para_bandeja: bool,
+    /// Fechar esconde a janela na bandeja em vez de sair (`closeToNotificationArea`).
+    pub fechar_para_bandeja: bool,
+    /// Ícone claro, para barras de tarefas claras (`invertNotificationAreaIconColor`).
+    pub inverter_icone: bool,
+    /// Atalhos que funcionam com o programa em segundo plano.
+    pub atalhos_globais: bool,
+    pub atalhos: Atalhos,
+}
+
+impl Default for Sistema {
+    fn default() -> Self {
+        Self {
+            midia_do_sistema: true,
+            icone_na_bandeja: true,
+            minimizar_para_bandeja: false,
+            fechar_para_bandeja: false,
+            inverter_icone: false,
+            atalhos_globais: true,
+            atalhos: Atalhos::default(),
+        }
+    }
+}
+
+/// Atalhos globais, no formato `Ctrl+Alt+Espaço`. Vazio desliga aquele.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Atalhos {
+    pub tocar_pausar: String,
+    pub proxima: String,
+    pub anterior: String,
+    pub volume_mais: String,
+    pub volume_menos: String,
+    pub amei: String,
+    pub mostrar: String,
+}
+
+impl Default for Atalhos {
+    fn default() -> Self {
+        Self {
+            tocar_pausar: "Ctrl+Alt+Espaço".into(),
+            proxima: "Ctrl+Alt+Direita".into(),
+            anterior: "Ctrl+Alt+Esquerda".into(),
+            volume_mais: "Ctrl+Alt+Cima".into(),
+            volume_menos: "Ctrl+Alt+Baixo".into(),
+            amei: "Ctrl+Alt+L".into(),
+            mostrar: "Ctrl+Alt+A".into(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Logs {
@@ -133,6 +251,11 @@ impl Default for Config {
             audio: Audio::default(),
             interface: Interface::default(),
             avaliacao: Avaliacao::default(),
+            servicos: Servicos::default(),
+            lastfm: Lastfm::default(),
+            listenbrainz: ListenBrainz::default(),
+            discord: Discord::default(),
+            sistema: Sistema::default(),
             logs: Logs::default(),
         }
     }

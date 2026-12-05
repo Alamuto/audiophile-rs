@@ -26,12 +26,15 @@ mod assets;
 mod capa;
 mod capas_lru;
 mod cor;
+mod integracao;
 mod listas;
 mod mini;
 mod mola;
 mod pacote;
 mod render;
+mod servicos_ui;
 mod sessao;
+mod sistema;
 mod sons;
 mod tokens;
 

@@ -8,6 +8,27 @@ use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
     ("icons/arrow-down.svg", include_bytes!("../assets/icons/arrow-down.svg")),
+    (
+        "icons/arrow-up-right.svg",
+        include_bytes!("../assets/icons/arrow-up-right.svg"),
+    ),
+    (
+        "icons/loader-circle.svg",
+        include_bytes!("../assets/icons/loader-circle.svg"),
+    ),
+    ("icons/radio.svg", include_bytes!("../assets/icons/radio.svg")),
+    ("icons/headphones.svg", include_bytes!("../assets/icons/headphones.svg")),
+    (
+        "icons/message-circle.svg",
+        include_bytes!("../assets/icons/message-circle.svg"),
+    ),
+    ("icons/image.svg", include_bytes!("../assets/icons/image.svg")),
+    ("icons/database.svg", include_bytes!("../assets/icons/database.svg")),
+    ("icons/app-window.svg", include_bytes!("../assets/icons/app-window.svg")),
+    ("icons/link.svg", include_bytes!("../assets/icons/link.svg")),
+    ("icons/log-out.svg", include_bytes!("../assets/icons/log-out.svg")),
+    ("icons/plug.svg", include_bytes!("../assets/icons/plug.svg")),
+    ("icons/globe.svg", include_bytes!("../assets/icons/globe.svg")),
     ("icons/arrow-left.svg", include_bytes!("../assets/icons/arrow-left.svg")),
     ("icons/arrow-up.svg", include_bytes!("../assets/icons/arrow-up.svg")),
     (

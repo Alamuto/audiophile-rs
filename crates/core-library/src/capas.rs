@@ -83,6 +83,49 @@ pub fn garantir_grade(dir: &Path, hash: &str) -> Option<PathBuf> {
     Some(destino)
 }
 
+/// Miniatura quadrada da foto de um artista (para listas).
+pub fn miniatura_foto(foto: &Path) -> PathBuf {
+    sufixo(foto, "-p.jpg")
+}
+
+/// Fundo desfocado da foto de um artista (para o topo da página dele).
+pub fn fundo_foto(foto: &Path) -> PathBuf {
+    sufixo(foto, "-fundo.png")
+}
+
+fn sufixo(foto: &Path, s: &str) -> PathBuf {
+    let base = foto
+        .file_stem()
+        .map(|x| x.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    foto.with_file_name(format!("{base}{s}"))
+}
+
+/// Lado da miniatura das fotos de artista.
+pub const FOTO_PX: u32 = 192;
+
+/// Gera a miniatura (quadrado tirado do terço de cima, onde o rosto costuma estar) e o fundo
+/// desfocado da foto de um artista.
+pub fn derivar_foto(foto: &Path) -> Result<(), ErroCapa> {
+    let img = image::open(foto)?;
+    let (w, h) = (img.width(), img.height());
+    let lado = w.min(h).max(1);
+    let x = (w - lado) / 2;
+    let y = ((h - lado) as f32 * 0.2) as u32;
+    let q = img
+        .crop_imm(x, y, lado, lado)
+        .resize_exact(FOTO_PX, FOTO_PX, image::imageops::FilterType::Lanczos3);
+    let mut jpg = Vec::new();
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpg, 88).encode_image(&q.to_rgb8())?;
+    gravar_atomico(&miniatura_foto(foto), &jpg)?;
+    let base = img.resize_exact(40, 40, image::imageops::FilterType::Triangle);
+    let borrada = image::imageops::blur(&base.to_rgb8(), 4.0);
+    let mut png = Vec::new();
+    image::DynamicImage::ImageRgb8(borrada).write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png)?;
+    gravar_atomico(&fundo_foto(foto), &png)?;
+    Ok(())
+}
+
 fn gravar_atomico(destino: &Path, bytes: &[u8]) -> std::io::Result<()> {
     let tmp = destino.with_extension(format!("tmp{}", std::process::id()));
     std::fs::write(&tmp, bytes)?;

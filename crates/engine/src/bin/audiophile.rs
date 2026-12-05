@@ -33,6 +33,9 @@ uso:
   audiophile importar ARQUIVO     importa uma playlist (.m3u8, .m3u, .xspf, .csv, .json, .txt)
   audiophile exportar ID DESTINO  exporta a playlist ID (o formato vem da extensão do destino)
   audiophile estrelas ARQ N       grava N estrelas (0 apaga) no próprio arquivo e relê
+  audiophile baixar [SEGUNDOS]    roda os downloads em segundo plano (letras, MusicBrainz, capas,
+                                  artistas) por um tempo (padrão 60 s) e conta o que chegou
+  audiophile servicos             estado dos serviços (Last.fm, ListenBrainz, Discord, letras)
   audiophile saidas               saídas de áudio
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
@@ -360,6 +363,90 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             }
             let lido = core_library::tags::ler(arq);
             println!("gravado; relido: {} estrelas", lido.faixa.nota);
+        }
+        "baixar" => {
+            let segs: u64 = params.first().and_then(|x| x.parse().ok()).unwrap_or(60);
+            let rx = m.assinar();
+            m.iniciar_fundo();
+            println!("baixando por {segs} s (a primeira espera é de 8 s)…");
+            let fim = std::time::Instant::now() + std::time::Duration::from_secs(segs);
+            let (mut letras, mut artistas, mut capas) = (0u64, 0u64, 0u64);
+            let mut rx = rx;
+            while std::time::Instant::now() < fim {
+                match rx.try_recv() {
+                    Ok(core_model::Event::LyricsFound { path }) => {
+                        letras += 1;
+                        println!(
+                            "  letra: {}",
+                            std::path::Path::new(&path)
+                                .file_name()
+                                .map(|n| n.to_string_lossy().into_owned())
+                                .unwrap_or(path)
+                        );
+                    }
+                    Ok(core_model::Event::ArtistInfoFound { key }) => {
+                        artistas += 1;
+                        println!("  artista: {key}");
+                    }
+                    Ok(core_model::Event::CoversChanged { tracks }) => {
+                        capas += tracks;
+                        println!("  capa em {tracks} faixas");
+                    }
+                    Ok(_) => {}
+                    Err(_) => std::thread::sleep(std::time::Duration::from_millis(200)),
+                }
+            }
+            println!("{letras} letras, {artistas} artistas, capas em {capas} faixas");
+        }
+        "servicos" => {
+            let c = m.config();
+            let cred = m.credenciais();
+            let (tags, online, total) = m.com_banco(|b| b.contar_letras())?;
+            let n = |s| m.com_banco(|b| b.contar_pendentes(s)).unwrap_or(0);
+            println!(
+                "Last.fm:       {}{}",
+                if c.lastfm.ligado && !cred.lastfm.sessao.is_empty() {
+                    "conectado"
+                } else {
+                    "desligado"
+                },
+                if c.lastfm.usuario.is_empty() {
+                    String::new()
+                } else {
+                    format!(" ({})", c.lastfm.usuario)
+                }
+            );
+            println!("  na fila: {}", n(core_store::servicos::Servico::Lastfm));
+            println!(
+                "ListenBrainz:  {}{}",
+                if c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty() {
+                    "conectado"
+                } else {
+                    "desligado"
+                },
+                if c.listenbrainz.usuario.is_empty() {
+                    String::new()
+                } else {
+                    format!(" ({})", c.listenbrainz.usuario)
+                }
+            );
+            println!("  na fila: {}", n(core_store::servicos::Servico::ListenBrainz));
+            println!(
+                "Discord:       {}",
+                if c.discord.ligado && !c.discord.id_aplicativo.is_empty() {
+                    "ligado"
+                } else {
+                    "desligado"
+                }
+            );
+            println!("Letras:        {tags} nas tags, {online} baixadas, de {total} faixas");
+            let artistas = m.com_banco(|b| b.artistas_info())?;
+            println!(
+                "Artistas:      {} consultados, {} com foto, {} com resumo",
+                artistas.len(),
+                artistas.iter().filter(|a| !a.imagem.is_empty()).count(),
+                artistas.iter().filter(|a| !a.bio.is_empty()).count()
+            );
         }
         "pastas" => {
             for p in m.config().biblioteca.pastas {
