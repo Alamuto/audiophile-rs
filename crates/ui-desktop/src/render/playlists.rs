@@ -311,6 +311,14 @@ impl Casca {
                     self.executar(&l(AcaoLista::Apagar(id)), window, cx);
                 }
             }
+            // R2.7c: faixas com 4 selecionadas e o menu delas
+            "faixas_sel" => {
+                self.executar(&Acao::Ir(Tela::Faixas), window, cx);
+                let v = self.vista_faixas();
+                self.sel_faixas = v.iter().skip(2).take(4).copied().collect();
+                let sel: Vec<usize> = v.iter().skip(2).take(4).copied().collect();
+                self.menu_de_faixas("4 faixas".into(), &sel, None, 700.0, 420.0);
+            }
             // capturas da R2.7: cfg0..cfg6 (seções), cfg_item, cfg_atalho, cfg_busca
             q if q.starts_with("cfg") => {
                 use crate::config_ui::{AcaoConfig, Lista, Secao};

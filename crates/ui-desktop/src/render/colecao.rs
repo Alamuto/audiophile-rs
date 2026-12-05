@@ -13,9 +13,38 @@ use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 use super::*;
 use crate::app::Detalhe;
 
-/// Menor largura de um cartão de álbum; a grade usa quantas colunas couberem.
-const CARTAO_MIN: f32 = 172.0;
 const VAO: f32 = 22.0;
+/// Colunas que a lista de faixas sabe mostrar: (chave na config, coluna, rótulo, largura fixa ou
+/// flexível, alinhada à direita). O título está sempre lá.
+pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
+    ("artista", ColunaFaixa::Artista, "Artista", None, false),
+    ("album", ColunaFaixa::Album, "Álbum", None, false),
+    ("ano", ColunaFaixa::Ano, "Ano", Some(44.0), false),
+    ("qualidade", ColunaFaixa::Qualidade, "Qualidade", Some(104.0), false),
+    ("nota", ColunaFaixa::Nota, "Estrelas", Some(98.0), false),
+    ("tocadas", ColunaFaixa::Tocadas, "Tocadas", Some(62.0), true),
+    ("adicionada", ColunaFaixa::Adicionada, "Adicionada", Some(84.0), false),
+    ("duracao", ColunaFaixa::Duracao, "Duração", Some(64.0), true),
+];
+const LINHA_COMPACTA: f32 = 32.0;
+
+/// Data curta (dd/mm/aaaa) de um instante em segundos desde 1970, no fuso UTC.
+pub fn data_curta(segundos: i64) -> String {
+    if segundos <= 0 {
+        return "–".into();
+    }
+    // Howard Hinnant, "civil_from_days"
+    let z = segundos.div_euclid(86_400) + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!("{d:02}/{m:02}/{y}")
+}
 /// Altura do texto embaixo da capa (título + artista).
 const TEXTO_CARTAO: f32 = 54.0;
 const LINHA_FAIXA: f32 = 44.0;
@@ -357,7 +386,7 @@ impl Casca {
     pub(super) fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
         let a = 0.35 + 0.35 * pulso();
         let base = hsla(com_alfa(v.p.text, 0.06 + 0.04 * a));
-        let cols = (((largura - 74.0) + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+        let cols = (((largura - 74.0) + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
         let w = ((largura - 74.0) - VAO * (cols as f32 - 1.0)) / cols as f32;
         let mut grade = div().flex().flex_wrap().gap(px(VAO));
         for i in 0..cols * 2 {
@@ -532,7 +561,7 @@ impl Casca {
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
-            let cols = ((largura + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+            let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
             self.colunas.insert(Tela::Albuns, cols);
             let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
             let linhas = lista.len().div_ceil(cols);
@@ -697,7 +726,7 @@ impl Casca {
 
     /// Grade de álbuns sem virtualizar (detalhes de artista e gênero, poucos itens).
     fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        let cols = ((largura + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+        let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
         let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
         let mut g = div().flex().flex_wrap().gap(px(VAO));
         for &a in albuns {
@@ -1788,8 +1817,15 @@ impl Casca {
             .colecao
             .as_ref()
             .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
-        let sub = if q.is_empty() {
+        let sub = if q.is_empty() && lista.len() == total {
             format!("{} · {}", plural(total, "faixa", "faixas"), duracao_longa(dur))
+        } else if q.is_empty() {
+            format!(
+                "{} · {} repetidas escondidas · {}",
+                plural(lista.len(), "faixa", "faixas"),
+                formatar_num((total - lista.len()) as u64),
+                duracao_longa(dur)
+            )
         } else {
             format!(
                 "{} de {} · {}",
@@ -1797,6 +1833,15 @@ impl Casca {
                 plural(total, "faixa", "faixas"),
                 duracao_longa(dur)
             )
+        };
+        let n_sel = self.sel_faixas.len();
+        let sub = if n_sel > 1 {
+            format!(
+                "{} selecionadas · botão direito age em todas · Esc limpa",
+                formatar_num(n_sel as u64)
+            )
+        } else {
+            sub
         };
         let ids: Rc<Vec<i64>> = Rc::new(
             self.colecao
@@ -1819,6 +1864,13 @@ impl Casca {
         );
         let controles = vec![self.campo_filtro(v).into_any_element(), tocar.into_any_element()];
         let topo = self.topo("Faixas", sub, controles, p, v);
+        let vista_cfg = self.motor.config().vista;
+        let compacta = vista_cfg.faixas_compactas;
+        let visiveis: Vec<_> = COLUNAS
+            .iter()
+            .copied()
+            .filter(|c| vista_cfg.colunas_faixas.iter().any(|k| k == c.0))
+            .collect();
         let cab = div()
             .h(px(32.0))
             .px(px(12.0))
@@ -1828,13 +1880,19 @@ impl Casca {
             .border_b_1()
             .border_color(hsla(com_alfa(v.p.outline, 0.6)))
             .child(div().w(px(28.0)))
-            .child(div().w(px(36.0)))
-            .child(self.cabecalho_coluna(ColunaFaixa::Titulo, "Título", None, false, v, cx))
-            .child(self.cabecalho_coluna(ColunaFaixa::Artista, "Artista", None, false, v, cx))
-            .child(self.cabecalho_coluna(ColunaFaixa::Album, "Álbum", None, false, v, cx))
-            .child(self.cabecalho_coluna(ColunaFaixa::Qualidade, "Qualidade", Some(104.0), false, v, cx))
-            .child(self.cabecalho_coluna(ColunaFaixa::Nota, "Estrelas", Some(98.0), false, v, cx))
-            .child(self.cabecalho_coluna(ColunaFaixa::Duracao, "Duração", Some(64.0), true, v, cx));
+            .when(!compacta, |d| d.child(div().w(px(36.0))))
+            .child(self.cabecalho_coluna(ColunaFaixa::Titulo, "Título", None, false, v, cx));
+        let mut cab = cab;
+        for &(_, col, rotulo, largura, direita) in &visiveis {
+            cab = cab.child(self.cabecalho_coluna(col, rotulo, largura, direita, v, cx));
+        }
+        let cab = div().id("cab_faixas").child(cab).on_mouse_down(
+            MouseButton::Right,
+            cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                me.menu_colunas(f32::from(e.position.x), f32::from(e.position.y));
+                cx.notify();
+            }),
+        );
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
@@ -1868,7 +1926,7 @@ impl Casca {
             .flex()
             .flex_col()
             .child(topo)
-            .child(Self::entrar(cab, 1, p))
+            .child(Self::entrar(div().child(cab), 1, p))
             .child(
                 div()
                     .flex_1()
@@ -1893,10 +1951,13 @@ impl Casca {
         let f = &c.faixas[fi];
         let al = &c.albuns[f.album_idx];
         let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
+        let selecionada = self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi);
         let tocando = esta && self.inst.estado == Estado::Tocando;
         let chave = format!("ht{fi}");
         let h = self.v(&chave, 0.0);
-        let capa = self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx);
+        let vista_cfg = self.motor.config().vista;
+        let compacta = vista_cfg.faixas_compactas;
+        let capa = (!compacta).then(|| self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx));
         let estrelas = self
             .estrelas_el(
                 SharedString::from(format!("tf_est{fi}")),
@@ -1908,6 +1969,7 @@ impl Casca {
                 cx,
             )
             .w(px(98.0));
+        let mut estrelas = Some(estrelas);
         let num: AnyElement = if tocando {
             ico("audio-lines", 15.0, v.ac()).into_any_element()
         } else if h > 0.5 {
@@ -1930,10 +1992,12 @@ impl Casca {
         div()
             .id(("tf", fi))
             .w_full()
-            .h(px(LINHA_FAIXA))
+            .h(px(if compacta { LINHA_COMPACTA } else { LINHA_FAIXA }))
             .px(px(12.0))
             .rounded(px(t().raio.small + 2.0))
-            .bg(if esta {
+            .bg(if selecionada {
+                v.ac_a(0.20 + 0.05 * h)
+            } else if esta {
                 v.ac_a(0.10 + 0.04 * h)
             } else {
                 hsla(com_alfa(v.p.text, 0.05 * h))
@@ -1965,7 +2029,7 @@ impl Casca {
                         );
                     }))
             })
-            .child(capa)
+            .when_some(capa, |d, c| d.child(c))
             .child(
                 tipo(div(), t().tipo.callout)
                     .flex_1()
@@ -1975,24 +2039,45 @@ impl Casca {
                     .text_color(if esta { v.ac() } else { v.texto() })
                     .child(f.titulo_ou_arquivo().to_owned()),
             )
-            .child(texto(f.artistas_texto(), v.fraco()))
-            .child(texto(al.titulo.clone(), v.fraco()))
-            .child(
-                tipo(div(), t().tipo.caption)
-                    .w(px(104.0))
-                    .font_features(tnum())
-                    .text_color(v.tenue())
-                    .child(f.qualidade()),
-            )
-            .child(estrelas)
-            .child(
-                tipo(div(), t().tipo.callout)
-                    .w(px(64.0))
-                    .flex()
-                    .justify_end()
-                    .font_features(tnum())
-                    .text_color(v.fraco())
-                    .child(tempo(f.duracao_ms as f64 / 1000.0)),
+            .children(
+                COLUNAS
+                    .iter()
+                    .filter(|c| vista_cfg.colunas_faixas.iter().any(|k| k == c.0))
+                    .map(|&(chave, _, _, largura, direita)| -> AnyElement {
+                        let fixo = |s: String| {
+                            let d = tipo(div(), t().tipo.caption)
+                                .w(px(largura.unwrap_or(64.0)))
+                                .flex_none()
+                                .font_features(tnum())
+                                .text_color(v.tenue())
+                                .truncate();
+                            if direita {
+                                d.flex().justify_end().child(s)
+                            } else {
+                                d.child(s)
+                            }
+                        };
+                        match chave {
+                            "artista" => texto(f.artistas_texto(), v.fraco()).into_any_element(),
+                            "album" => texto(al.titulo.clone(), v.fraco()).into_any_element(),
+                            "ano" => fixo(if f.ano > 0 { f.ano.to_string() } else { "–".into() }).into_any_element(),
+                            "qualidade" => fixo(f.qualidade()).into_any_element(),
+                            "nota" => estrelas
+                                .take()
+                                .map_or_else(|| div().into_any_element(), IntoElement::into_any_element),
+                            "tocadas" => fixo(formatar_num(u64::from(f.tocada_vezes))).into_any_element(),
+                            "adicionada" => fixo(data_curta(f.adicionada_em)).into_any_element(),
+                            _ => tipo(div(), t().tipo.callout)
+                                .w(px(64.0))
+                                .flex_none()
+                                .flex()
+                                .justify_end()
+                                .font_features(tnum())
+                                .text_color(v.fraco())
+                                .child(tempo(f.duracao_ms as f64 / 1000.0))
+                                .into_any_element(),
+                        }
+                    }),
             )
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("ht{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
@@ -2001,11 +2086,42 @@ impl Casca {
             .on_mouse_down(
                 MouseButton::Right,
                 cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                    me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
+                    let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
+                    if me.sel_faixas.len() > 1 && me.sel_faixas.contains(&fi) {
+                        // na ordem da lista
+                        let ordem = me.vista_faixas();
+                        let sel: Vec<usize> = ordem.iter().copied().filter(|i| me.sel_faixas.contains(i)).collect();
+                        let titulo = "Seleção".to_string();
+                        me.menu_de_faixas(titulo, &sel, None, x, y);
+                    } else {
+                        me.menu_da_faixa(fi, Vec::new(), x, y);
+                    }
                     cx.notify();
                 }),
             )
             .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+                // Ctrl soma ou tira da seleção, Shift estende desde a última clicada
+                let m = e.modifiers();
+                if m.control || m.platform {
+                    if !me.sel_faixas.remove(&fi) {
+                        me.sel_faixas.insert(fi);
+                    }
+                    me.ancora_sel = Some(pos);
+                    cx.notify();
+                    return;
+                }
+                if m.shift {
+                    let ordem = me.vista_faixas();
+                    let a = me.ancora_sel.unwrap_or(pos).min(ordem.len().saturating_sub(1));
+                    let (de, ate) = (a.min(pos), a.max(pos));
+                    me.sel_faixas = ordem[de..=ate].iter().copied().collect();
+                    cx.notify();
+                    return;
+                }
+                me.sel_faixas.clear();
+                me.sel_faixas.insert(fi);
+                me.ancora_sel = Some(pos);
+                cx.notify();
                 // na linha, dois cliques tocam (um clique no número, que vira ▶ no hover, também)
                 if e.click_count() >= 2 {
                     me.executar(

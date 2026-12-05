@@ -304,9 +304,13 @@ mod testes {
         let temas = pasta_temp("contraste");
         let d = temas.join("ruim");
         std::fs::create_dir_all(&d).unwrap();
-        std::fs::write(d.join("tokens.toml"), "[theme.dark]
+        std::fs::write(
+            d.join("tokens.toml"),
+            "[theme.dark]
 text = \"#222222\"
-").unwrap();
+",
+        )
+        .unwrap();
         let i = info(&d);
         let e = i.erro.expect("deveria falhar");
         assert!(e.contains("contraste"), "{e}");

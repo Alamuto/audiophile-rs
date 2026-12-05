@@ -25,6 +25,8 @@ pub struct Sessao {
     pub painel: String,
     /// playlist aberta na tela de playlists (0: nenhuma)
     pub playlist: i64,
+    /// onde cada lista estava rolada (pixels do topo)
+    pub rolagens: std::collections::HashMap<String, f32>,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -69,6 +71,7 @@ mod testes {
             faixas_desc: true,
             painel: "fila".into(),
             playlist: 7,
+            rolagens: [("albuns".to_string(), 1234.5)].into(),
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

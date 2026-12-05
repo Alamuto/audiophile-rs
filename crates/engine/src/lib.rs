@@ -184,6 +184,8 @@ impl Motor {
         let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();
         let mut col = core_library::colecao::Colecao::montar(linhas, &seps, &exc, &raizes);
         col.aplicar_prefixos(&c.biblioteca.prefixos_ordem);
+        col.busca_aproximada = c.biblioteca.busca_aproximada;
+        col.esconder_duplicadas = c.biblioteca.esconder_duplicadas;
         Ok(col)
     }
 

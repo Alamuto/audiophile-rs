@@ -1526,10 +1526,140 @@ impl Casca {
                 linhas: vec![juntar(sep, sep_f), juntar(nao, nao_f), juntar(pre, pre_f)],
             },
             Bloco {
+                titulo: "Listas",
+                linhas: self.linhas_listas(v, cx),
+            },
+            Bloco {
                 titulo: "Telas da lateral",
                 linhas: linhas_telas,
             },
         ]
+    }
+
+    /// Como as listas aparecem: capas, linhas, colunas, busca, repetidas, rolagem.
+    fn linhas_listas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let cfg = self.motor.config();
+        const CAPAS: [(&str, &str); 3] = [("pequena", "Pequenas"), ("media", "Médias"), ("grande", "Grandes")];
+        let i_capa = CAPAS.iter().position(|(k, _)| *k == cfg.vista.capa).unwrap_or(1);
+        let op: Vec<(&'static str, &'static str)> = CAPAS.iter().map(|(_, n)| ("image", *n)).collect();
+        let ac = CAPAS.iter().map(|(k, _)| c(AcaoConfig::Capa(k))).collect();
+        let seg = self
+            .segmentos("capa_tam", &op, i_capa, 104.0, ac, v, cx)
+            .into_any_element();
+        let capas = self.linha_cfg(
+            "cfg_capas",
+            "layout-grid",
+            "Capas nas grades",
+            "Álbuns, artistas e gêneros: menores cabem mais por linha",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let compactas = self.op_cfg(
+            "cfg_compactas",
+            "rows-3",
+            "Lista de faixas compacta",
+            "Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela",
+            Chave::FaixasCompactas,
+            v,
+            cx,
+        );
+        // colunas: fichas que ligam e desligam
+        let mut fichas = div().flex().flex_wrap().gap(px(8.0));
+        for (i, &(k, _, rotulo, _, _)) in crate::render::COLUNAS.iter().enumerate() {
+            let ligada = Chave::Coluna(k).ler(&cfg);
+            let kh = format!("h_colf{i}");
+            let h = self.v(&kh, 0.0);
+            let kl = format!("lig_colf{i}");
+            self.alvo(&kl, "snappy", if ligada { 1.0 } else { 0.0 });
+            let l = self.v(&kl, 0.0).clamp(0.0, 1.0);
+            fichas = fichas.child(
+                tipo(div(), t().tipo.callout)
+                    .id(SharedString::from(format!("colf{i}")))
+                    .h(px(30.0))
+                    .px(px(12.0))
+                    .rounded_full()
+                    .border_1()
+                    .border_color(hsla(cor::misturar(
+                        com_alfa(v.p.outline, 1.0),
+                        com_alfa(v.acento, 0.7),
+                        l,
+                    )))
+                    .bg(hsla(cor::misturar(
+                        com_alfa(v.p.text, 0.04 + 0.04 * h),
+                        com_alfa(v.acento, 0.16 + 0.06 * h),
+                        l,
+                    )))
+                    .text_color(hsla(cor::misturar(v.p.text_muted, v.p.text, l)))
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .when(ligada, |d| d.child(ico("check", 13.0, v.ac())))
+                    .child(rotulo)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_colf{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&c(AcaoConfig::Alternar(Chave::Coluna(k))), w, cx);
+                    })),
+            );
+        }
+        let mut colunas = self.linha_cfg(
+            "cfg_colunas",
+            "columns-3",
+            "Colunas da lista de faixas",
+            "O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista",
+            None,
+            None,
+            v,
+            cx,
+        );
+        colunas.el = div()
+            .flex()
+            .flex_col()
+            .child(colunas.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(fichas))
+            .into_any_element();
+        let aprox = self.op_cfg(
+            "cfg_aprox",
+            "spell-check",
+            "Busca que perdoa erros",
+            "“Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)",
+            Chave::BuscaAproximada,
+            v,
+            cx,
+        );
+        let dup = self.op_cfg(
+            "cfg_dup",
+            "copy-minus",
+            "Esconder faixas repetidas",
+            "Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade",
+            Chave::EsconderDuplicadas,
+            v,
+            cx,
+        );
+        let pular = self.op_cfg(
+            "cfg_pular",
+            "locate-fixed",
+            "Ir até a faixa tocando",
+            "Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora",
+            Chave::PularParaTocando,
+            v,
+            cx,
+        );
+        let lembrar = self.op_cfg(
+            "cfg_lembrar_rol",
+            "history",
+            "Lembrar onde cada lista estava",
+            "Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou",
+            Chave::LembrarRolagem,
+            v,
+            cx,
+        );
+        vec![capas, compactas, colunas, aprox, dup, pular, lembrar]
     }
 
     fn blocos_reproducao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {

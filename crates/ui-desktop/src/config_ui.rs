@@ -91,6 +91,13 @@ pub enum Chave {
     MostrarEstrelas,
     MostrarAmei,
     GravarNosArquivos,
+    FaixasCompactas,
+    BuscaAproximada,
+    EsconderDuplicadas,
+    PularParaTocando,
+    LembrarRolagem,
+    /// Coluna visível na lista de faixas (chave de `COLUNAS`).
+    Coluna(&'static str),
     /// Tela da coleção visível na lateral (`albuns`, `artistas`…).
     Tela(&'static str),
 }
@@ -111,6 +118,12 @@ impl Chave {
             Chave::MostrarEstrelas => c.avaliacao.mostrar_estrelas,
             Chave::MostrarAmei => c.avaliacao.mostrar_amei,
             Chave::GravarNosArquivos => c.avaliacao.gravar_nos_arquivos,
+            Chave::FaixasCompactas => c.vista.faixas_compactas,
+            Chave::BuscaAproximada => c.biblioteca.busca_aproximada,
+            Chave::EsconderDuplicadas => c.biblioteca.esconder_duplicadas,
+            Chave::PularParaTocando => c.vista.pular_para_tocando,
+            Chave::LembrarRolagem => c.vista.lembrar_rolagem,
+            Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
         }
     }
@@ -134,6 +147,17 @@ impl Chave {
             Chave::MostrarEstrelas => c.avaliacao.mostrar_estrelas = v,
             Chave::MostrarAmei => c.avaliacao.mostrar_amei = v,
             Chave::GravarNosArquivos => c.avaliacao.gravar_nos_arquivos = v,
+            Chave::FaixasCompactas => c.vista.faixas_compactas = v,
+            Chave::BuscaAproximada => c.biblioteca.busca_aproximada = v,
+            Chave::EsconderDuplicadas => c.biblioteca.esconder_duplicadas = v,
+            Chave::PularParaTocando => c.vista.pular_para_tocando = v,
+            Chave::LembrarRolagem => c.vista.lembrar_rolagem = v,
+            Chave::Coluna(k) => {
+                c.vista.colunas_faixas.retain(|x| x != k);
+                if v {
+                    c.vista.colunas_faixas.push(k.to_owned());
+                }
+            }
             Chave::Tela(t) => {
                 c.interface.telas_ocultas.retain(|x| x != t);
                 if !v {
@@ -311,6 +335,8 @@ pub enum AcaoConfig {
     MenuPacote,
     NovoPacote,
     AbrirTemas,
+    /// `pequena`, `media` ou `grande`.
+    Capa(&'static str),
 }
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
@@ -670,6 +696,11 @@ impl Casca {
                 }
                 Err(e) => self.avisar(format!("Não deu para criar o pacote: {e}"), true),
             },
+            AcaoConfig::Capa(t) => {
+                let t = (*t).to_owned();
+                let _ = self.motor.mudar_config(|c| c.vista.capa = t);
+                self.tocar_som(Som::Chegou);
+            }
             AcaoConfig::AbrirTemas => {
                 let d = self.motor.locais().temas();
                 let _ = std::fs::create_dir_all(&d);
@@ -677,6 +708,23 @@ impl Casca {
             }
         }
         cx.notify();
+    }
+
+    /// Menu do cabeçalho da lista de faixas: liga e desliga colunas.
+    pub fn menu_colunas(&mut self, x: f32, y: f32) {
+        let cfg = self.motor.config();
+        let itens = crate::render::COLUNAS
+            .iter()
+            .map(|&(k, _, rotulo, _, _)| {
+                crate::listas::ItemSuspenso::novo(
+                    "columns-3",
+                    rotulo,
+                    crate::app::Acao::Config(AcaoConfig::Alternar(Chave::Coluna(k))),
+                )
+                .marcado(Chave::Coluna(k).ler(&cfg))
+            })
+            .collect();
+        self.abrir_suspenso(itens, x, y, 220.0);
     }
 
     /// Troca o pacote de tema sem reabrir o app.
@@ -724,6 +772,8 @@ impl Casca {
                 aplicar_audio(&self.player, &self.motor.config().audio)
             }
             Chave::ObservarPastas => self.reiniciar_observador(),
+            // o filtro e a lista de faixas são montados pela coleção: remonta
+            Chave::BuscaAproximada | Chave::EsconderDuplicadas => self.carregar_colecao(cx),
             Chave::Tela(t) => {
                 // escondeu a tela aberta: vai para o início
                 if !Chave::Tela(t).ler(&self.motor.config()) && self.tela.chave() == t {

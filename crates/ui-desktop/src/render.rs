@@ -22,6 +22,7 @@ use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
 
 mod colecao;
+pub use colecao::COLUNAS;
 mod config;
 mod mini;
 mod playlists;
@@ -92,6 +93,11 @@ fn tipo(d: Div, g: Degrau) -> Div {
     d.text_size(px(g.tamanho))
         .line_height(px(g.linha))
         .font_weight(peso(g.peso))
+}
+
+/// O campo de filtro tem o foco (Ctrl+A ali seleciona o texto, não as faixas).
+fn digitando_agora(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
+    gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w)
 }
 
 fn tnum() -> FontFeatures {
@@ -1557,6 +1563,10 @@ impl Render for Casca {
         }
         self.ultimo_quadro = Some(agora);
         self.passo_demo(window, cx);
+        if self.pular_pendente && self.colecao.is_some() {
+            self.pular_pendente = false;
+            self.pular_para_tocando();
+        }
         if self.pacote_pendente {
             self.pacote_pendente = false;
             self.recarregar_visual(window, cx);
@@ -1783,6 +1793,20 @@ impl Render for Casca {
                     return;
                 }
                 let ctrl = k.modifiers.control || k.modifiers.platform;
+                if ctrl
+                    && k.key == "a"
+                    && me.tela == Tela::Faixas
+                    && me.detalhe.is_none()
+                    && !digitando_agora(me, w, cx)
+                {
+                    me.sel_faixas = me.vista_faixas().iter().copied().collect();
+                    cx.notify();
+                    return;
+                }
+                if ctrl && k.key == "j" {
+                    me.executar(&Acao::IrParaTocando, w, cx);
+                    return;
+                }
                 let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
                 if k.key == "escape" || (k.modifiers.alt && k.key == "left") {
                     if digitando {

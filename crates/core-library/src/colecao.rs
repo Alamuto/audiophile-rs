@@ -252,6 +252,10 @@ pub struct Colecao {
     artistas_todos: Vec<Artista>,
     pub generos: Vec<Genero>,
     pub pastas: Pastas,
+    /// Busca que tolera erro de digitação (Dopamine: `useFuzzySearch`).
+    pub busca_aproximada: bool,
+    /// A lista de faixas mostra uma só de cada música repetida (Dopamine: `hideDuplicateTracks`).
+    pub esconder_duplicadas: bool,
 }
 
 impl Colecao {
@@ -410,6 +414,8 @@ impl Colecao {
             artistas_faixa,
             artistas_album,
             artistas_todos,
+            busca_aproximada: false,
+            esconder_duplicadas: false,
             generos,
             pastas,
         }
@@ -443,7 +449,11 @@ impl Colecao {
 
     /// Índices dos álbuns na ordem pedida, só os que casam com `filtro` (vazio: todos).
     pub fn albuns_em(&self, ordem: OrdemAlbum, filtro: &str) -> Vec<usize> {
-        let mut v = filtrar(self.albuns.iter().map(|a| a.busca.as_str()), filtro);
+        let mut v = filtrar(
+            self.albuns.iter().map(|a| a.busca.as_str()),
+            filtro,
+            self.busca_aproximada,
+        );
         self.ordenar_albuns(&mut v, ordem);
         v
     }
@@ -481,16 +491,24 @@ impl Colecao {
     /// Artistas de um tipo em ordem alfabética (desconhecido no fim), filtrados.
     pub fn artistas_em(&self, tipo: TipoArtista, filtro: &str) -> Vec<usize> {
         let lista = self.artistas(tipo);
-        filtrar(lista.iter().map(|a| a.busca.as_str()), filtro)
+        filtrar(lista.iter().map(|a| a.busca.as_str()), filtro, self.busca_aproximada)
     }
 
     pub fn generos_em(&self, filtro: &str) -> Vec<usize> {
-        filtrar(self.generos.iter().map(|g| g.busca.as_str()), filtro)
+        filtrar(
+            self.generos.iter().map(|g| g.busca.as_str()),
+            filtro,
+            self.busca_aproximada,
+        )
     }
 
     /// Faixas ordenadas por uma coluna; `desc` inverte. Empates seguem álbum, disco e número.
     pub fn faixas_em(&self, coluna: ColunaFaixa, desc: bool, filtro: &str) -> Vec<usize> {
-        let mut v = filtrar(self.faixas.iter().map(|f| f.busca.as_str()), filtro);
+        let mut v = filtrar(
+            self.faixas.iter().map(|f| f.busca.as_str()),
+            filtro,
+            self.busca_aproximada,
+        );
         let f = &self.faixas;
         let al = &self.albuns;
         let desempate = |x: usize, y: usize| {
@@ -517,7 +535,48 @@ impl Colecao {
             let o = if desc { o.reverse() } else { o };
             o.then_with(|| desempate(x, y))
         });
+        if self.esconder_duplicadas {
+            self.sem_duplicadas(&mut v);
+        }
         v
+    }
+
+    /// Tira as repetidas (mesmo título, mesmos artistas, duração a menos de 2 s), ficando com a de
+    /// melhor qualidade, na posição da primeira que apareceu.
+    pub fn sem_duplicadas(&self, v: &mut Vec<usize>) {
+        let f = &self.faixas;
+        let chave = |i: usize| {
+            (
+                dobrar(f[i].titulo_ou_arquivo()),
+                dobrar(&f[i].artistas_texto()),
+                (f[i].duracao_ms + 1000) / 2000,
+            )
+        };
+        let mut melhor: HashMap<(String, String, u64), usize> = HashMap::new();
+        for &i in v.iter() {
+            let k = chave(i);
+            match melhor.get_mut(&k) {
+                Some(m) => {
+                    if (f[i].bits, f[i].taxa, f[i].kbps) > (f[*m].bits, f[*m].taxa, f[*m].kbps) {
+                        *m = i;
+                    }
+                }
+                None => {
+                    melhor.insert(k, i);
+                }
+            }
+        }
+        let mut vistos = std::collections::HashSet::new();
+        let mut saida = Vec::with_capacity(melhor.len());
+        for &i in v.iter() {
+            let k = chave(i);
+            if vistos.insert(k.clone())
+                && let Some(&m) = melhor.get(&k)
+            {
+                saida.push(m);
+            }
+        }
+        *v = saida;
     }
 
     /// Álbuns de um artista, do mais novo ao mais antigo.
@@ -614,13 +673,66 @@ pub fn sem_prefixo<'a>(nome: &'a str, prefixos: &[String]) -> &'a str {
 }
 
 /// Índices cujo texto dobrado contém todas as palavras do filtro (em qualquer ordem).
-fn filtrar<'a>(textos: impl Iterator<Item = &'a str>, filtro: &str) -> Vec<usize> {
+fn filtrar<'a>(textos: impl Iterator<Item = &'a str>, filtro: &str, aproximada: bool) -> Vec<usize> {
     let palavras: Vec<String> = dobrar(filtro).split_whitespace().map(str::to_owned).collect();
     textos
         .enumerate()
-        .filter(|(_, t)| palavras.iter().all(|p| t.contains(p.as_str())))
+        .filter(|(_, t)| {
+            palavras
+                .iter()
+                .all(|p| t.contains(p.as_str()) || (aproximada && casa_aproximado(p, t)))
+        })
         .map(|(i, _)| i)
         .collect()
+}
+
+/// Uma palavra da busca casa com alguma palavra do texto com até um erro (dois a partir de oito
+/// letras): letra trocada, sobrando, faltando ou duas vizinhas invertidas. Palavras curtas (menos
+/// de 4 letras) só casam exatas, para não encher a lista de ruído.
+pub fn casa_aproximado(p: &str, texto: &str) -> bool {
+    let n = p.chars().count();
+    if n < 4 {
+        return false;
+    }
+    let max = if n >= 8 { 2 } else { 1 };
+    let p: Vec<char> = p.chars().collect();
+    texto.split(|c: char| !c.is_alphanumeric()).any(|w| {
+        let w: Vec<char> = w.chars().collect();
+        // a palavra inteira, ou o começo dela do tamanho do que foi digitado ("beethovn" em
+        // "beethovens")
+        distancia(&p, &w, max) <= max || (w.len() > p.len() && distancia(&p, &w[..p.len()], max) <= max)
+    })
+}
+
+/// Distância de Damerau-Levenshtein (com transposição de vizinhas), parando cedo acima de `max`.
+fn distancia(a: &[char], b: &[char], max: usize) -> usize {
+    let (n, m) = (a.len(), b.len());
+    if n.abs_diff(m) > max {
+        return max + 1;
+    }
+    let mut d = vec![vec![0usize; m + 1]; n + 1];
+    for (i, linha) in d.iter_mut().enumerate() {
+        linha[0] = i;
+    }
+    for (j, c) in d[0].iter_mut().enumerate() {
+        *c = j;
+    }
+    for i in 1..=n {
+        let mut menor = usize::MAX;
+        for j in 1..=m {
+            let custo = usize::from(a[i - 1] != b[j - 1]);
+            let mut v = (d[i - 1][j] + 1).min(d[i][j - 1] + 1).min(d[i - 1][j - 1] + custo);
+            if i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1] {
+                v = v.min(d[i - 2][j - 2] + 1);
+            }
+            d[i][j] = v;
+            menor = menor.min(v);
+        }
+        if menor > max {
+            return max + 1;
+        }
+    }
+    d[n][m]
 }
 
 /// A árvore de pastas que têm música, a partir das pastas vigiadas. Montada só com os caminhos do
@@ -714,6 +826,26 @@ pub fn nome_da_pasta(caminho: &str) -> &str {
         .file_name()
         .and_then(|s| s.to_str())
         .unwrap_or(caminho)
+}
+
+#[cfg(test)]
+mod testes_busca {
+    use super::*;
+
+    #[test]
+    fn aproximada_tolera_um_erro_e_ignora_palavras_curtas() {
+        assert!(casa_aproximado("beethovn", "ludwig van beethoven"));
+        assert!(casa_aproximado("radiohaed", "radiohead the bends"));
+        assert!(casa_aproximado("coltrnae", "john coltrane"), "vizinhas trocadas");
+        assert!(casa_aproximado("beatl", "the beatles"), "começo de palavra");
+        assert!(!casa_aproximado("abc", "abd"), "curta só exata");
+        assert!(!casa_aproximado("madonna", "metallica"));
+        assert_eq!(
+            filtrar(["the beatles", "metallica"].into_iter(), "beatels", true),
+            vec![0]
+        );
+        assert!(filtrar(["the beatles"].into_iter(), "beatels", false).is_empty());
+    }
 }
 
 #[cfg(test)]
@@ -970,5 +1102,54 @@ mod testes {
         assert_eq!(qualidade("FLAC", 24, 96_000, 0), "FLAC 24/96");
         assert_eq!(qualidade("MP3", 0, 44_100, 320), "MP3 320");
         assert_eq!(qualidade("opus", 0, 48_000, 0), "OPUS");
+    }
+}
+
+#[cfg(test)]
+mod testes_duplicadas {
+    use super::*;
+    use crate::agrupar::chave_album;
+    use crate::delimitado::para_delimitado;
+
+    fn l(id: i64, titulo: &str, album: &str, dur: u64, bits: u32) -> LinhaColecao {
+        LinhaColecao {
+            id,
+            caminho: format!("m{id}.flac"),
+            titulo: titulo.into(),
+            artistas: para_delimitado(&["Chet Baker"]),
+            album: album.into(),
+            chave_album: chave_album::<&str>(album, &[]),
+            duracao_ms: dur,
+            formato: "FLAC".into(),
+            taxa: 44_100,
+            bits,
+            adicionada_em: id,
+            ..LinhaColecao::default()
+        }
+    }
+
+    #[test]
+    fn repetida_fica_a_de_melhor_qualidade_no_lugar_da_primeira() {
+        let c = Colecao::montar(
+            vec![
+                l(1, "Tenderly", "Coletânea", 399_000, 16),
+                l(2, "Almost Blue", "Coletânea", 250_000, 16),
+                l(3, "tenderly", "Original", 399_800, 24),
+                l(4, "Tenderly", "Ao vivo", 460_000, 24),
+            ],
+            &[],
+            &[],
+            &[],
+        );
+        let mut v: Vec<usize> = (0..c.faixas.len()).collect();
+        let id = |i: usize| c.faixas[i].id;
+        v.sort_by_key(|&i| id(i));
+        c.sem_duplicadas(&mut v);
+        let ids: Vec<i64> = v.iter().map(|&i| id(i)).collect();
+        assert_eq!(
+            ids,
+            vec![3, 2, 4],
+            "a de 24 bits toma o lugar; a ao vivo dura mais e fica"
+        );
     }
 }

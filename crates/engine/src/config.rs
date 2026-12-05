@@ -22,6 +22,7 @@ pub struct Config {
     pub discord: Discord,
     pub sistema: Sistema,
     pub tocando: Tocando,
+    pub vista: Vista,
     pub logs: Logs,
 }
 
@@ -76,6 +77,38 @@ pub struct Interface {
     pub acento: String,
     /// Escala do texto da interface (0,9 a 1,2).
     pub tamanho_texto: f32,
+}
+
+/// Como as listas da coleção aparecem (Dopamine: `albumCoverSize`, `useCompactTrackListView`,
+/// `tracksPageVisibleColumns`, `jumpToPlayingSong`, `rememberScrollPosition`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Vista {
+    /// Tamanho das capas nas grades: `pequena`, `media` ou `grande`.
+    pub capa: String,
+    /// Linhas baixas e sem miniatura na lista de faixas.
+    pub faixas_compactas: bool,
+    /// Colunas visíveis na lista de faixas, na ordem (`artista`, `album`, `ano`, `qualidade`,
+    /// `nota`, `tocadas`, `adicionada`, `duracao`).
+    pub colunas_faixas: Vec<String>,
+    /// Ao abrir uma lista, ela rola até a faixa que está tocando.
+    pub pular_para_tocando: bool,
+    /// Cada tela volta onde estava (também depois de reabrir o app).
+    pub lembrar_rolagem: bool,
+}
+
+impl Default for Vista {
+    fn default() -> Self {
+        Self {
+            capa: "media".into(),
+            faixas_compactas: false,
+            colunas_faixas: ["artista", "album", "qualidade", "nota", "duracao"]
+                .map(String::from)
+                .to_vec(),
+            pular_para_tocando: true,
+            lembrar_rolagem: true,
+        }
+    }
 }
 
 /// O que o "Tocando agora" mostra (Dopamine: `showAlbumOnNowPlayingPage`, `showRichLyrics`…).
@@ -154,6 +187,10 @@ pub struct Biblioteca {
     pub calma_ms: u64,
     /// Palavras ignoradas no começo do nome ao ordenar ("The Beatles" entra no B).
     pub prefixos_ordem: Vec<String>,
+    /// A busca tolera erro de digitação.
+    pub busca_aproximada: bool,
+    /// Faixas repetidas aparecem uma vez só na lista de faixas.
+    pub esconder_duplicadas: bool,
 }
 
 /// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
@@ -315,6 +352,7 @@ impl Default for Config {
             discord: Discord::default(),
             sistema: Sistema::default(),
             tocando: Tocando::default(),
+            vista: Vista::default(),
             logs: Logs::default(),
         }
     }
@@ -332,6 +370,8 @@ impl Default for Biblioteca {
             observar_pastas: true,
             calma_ms: 2000,
             prefixos_ordem: vec!["The".into()],
+            busca_aproximada: true,
+            esconder_duplicadas: false,
         }
     }
 }

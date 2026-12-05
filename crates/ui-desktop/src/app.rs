@@ -172,6 +172,8 @@ pub enum Acao {
     Proxima,
     Anterior,
     Parar,
+    /// Ctrl+J: a lista de faixas rola até a que está tocando.
+    IrParaTocando,
     AlternarAleatorio,
     CiclarRepetir,
     Tema(ModoTema),
@@ -400,6 +402,13 @@ pub struct Casca {
     pub menu_ordem: bool,
     pub vistas: Vistas,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
+    /// rolagens lidas da sessão, aplicadas quando cada lista aparece pela primeira vez
+    pub rolagens_salvas: HashMap<String, f32>,
+    /// rolar a lista até a faixa tocando no próximo quadro
+    pub pular_pendente: bool,
+    /// Faixas selecionadas na lista de faixas (índices da coleção) e a âncora do Shift (posição na lista).
+    pub sel_faixas: std::collections::BTreeSet<usize>,
+    pub ancora_sel: Option<usize>,
     pub capas_lru: Entity<CapasLru>,
     pub grades: HashMap<String, Option<PathBuf>>,
     grades_pendentes: HashSet<String>,
@@ -713,6 +722,14 @@ impl Casca {
             pasta_atual: None,
             menu_ordem: false,
             vistas: Vistas::default(),
+            rolagens_salvas: if cfg.vista.lembrar_rolagem {
+                sessao.rolagens.clone()
+            } else {
+                HashMap::new()
+            },
+            pular_pendente: false,
+            sel_faixas: std::collections::BTreeSet::new(),
+            ancora_sel: None,
             rolagens: HashMap::new(),
             capas_lru,
             grades: HashMap::new(),
@@ -889,7 +906,47 @@ impl Casca {
     }
 
     pub fn rolagem(&mut self, nome: &'static str) -> gpui_kit::UniformListScrollHandle {
-        self.rolagens.entry(nome).or_default().clone()
+        let salva = self.rolagens_salvas.remove(nome);
+        self.rolagens
+            .entry(nome)
+            .or_insert_with(|| {
+                let h = gpui_kit::UniformListScrollHandle::default();
+                if let Some(y) = salva {
+                    h.0.borrow()
+                        .base_handle
+                        .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-y)));
+                }
+                h
+            })
+            .clone()
+    }
+
+    /// Lado mínimo de um cartão das grades, pelo tamanho de capa escolhido.
+    pub fn cartao_min(&self) -> f32 {
+        match self.motor.config().vista.capa.as_str() {
+            "pequena" => 124.0,
+            "grande" => 232.0,
+            _ => 172.0,
+        }
+    }
+
+    /// Rola a lista visível até a faixa que está tocando. Devolve se achou.
+    pub fn pular_para_tocando(&mut self) -> bool {
+        let Some(id) = self.atual.as_ref().map(|a| a.id) else {
+            return false;
+        };
+        let Some(&fi) = self.por_id.get(&id) else {
+            return false;
+        };
+        if self.tela == Tela::Faixas && self.detalhe.is_none() {
+            let v = self.vista_faixas();
+            if let Some(i) = v.iter().position(|&x| x == fi) {
+                self.rolagem("faixas")
+                    .scroll_to_item(i, gpui_kit::ScrollStrategy::Center);
+                return true;
+            }
+        }
+        false
     }
 
     /// A miniatura de grade de uma capa. Na primeira vez gera em segundo plano e devolve `None` (o
@@ -940,6 +997,10 @@ impl Casca {
     pub fn voltar(&mut self) -> bool {
         if self.menu.is_some() {
             self.fechar_menu();
+            return true;
+        }
+        if self.sel_faixas.len() > 1 {
+            self.sel_faixas.clear();
             return true;
         }
         if self.capa_cheia {
@@ -1124,6 +1185,16 @@ impl Casca {
         }
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
+        self.sel_faixas.clear();
+        self.ancora_sel = None;
+        let vista = self.motor.config().vista;
+        if !vista.lembrar_rolagem {
+            let nome = tela.chave();
+            self.rolagens.retain(|k, _| *k != nome);
+        }
+        if vista.pular_para_tocando && tela == Tela::Faixas {
+            self.pular_pendente = true;
+        }
         if let Some(m) = self.molas.get_mut("tela") {
             m.pos = 0.0;
             m.vel = 0.0;
@@ -1320,6 +1391,18 @@ impl Casca {
             }
             Acao::Anterior => self.player.anterior(),
             Acao::Parar => self.player.parar(),
+            Acao::IrParaTocando => {
+                if self.atual.is_none() {
+                    self.avisar("Nada tocando agora.", false);
+                } else if !self.pular_para_tocando() {
+                    // fora da lista de faixas, ou filtrada sem ela: vai para a lista inteira
+                    self.detalhe = None;
+                    self.filtros.remove(&Tela::Faixas);
+                    self.ir(Tela::Faixas);
+                    self.sincronizar_filtro(window, cx);
+                    self.pular_pendente = true;
+                }
+            }
             Acao::AlternarAleatorio => {
                 let a = !self.inst.aleatorio;
                 self.player.definir_aleatorio(a);
@@ -2024,6 +2107,16 @@ impl Casca {
             faixas_desc: self.faixas_desc,
             painel: self.painel.chave().into(),
             playlist: self.listas.sel.unwrap_or(0),
+            rolagens: if self.motor.config().vista.lembrar_rolagem {
+                self.rolagens
+                    .iter()
+                    .filter(|(k, _)| **k != "detalhe" && **k != "fila")
+                    .map(|(k, h)| ((*k).to_owned(), -f32::from(h.0.borrow().base_handle.offset().y)))
+                    .filter(|(_, y)| *y > 0.0)
+                    .collect()
+            } else {
+                HashMap::new()
+            },
         };
         let _ = s.gravar(&self.motor.locais().dados);
         let vol = (i.volume * 100.0).round() as u8;
