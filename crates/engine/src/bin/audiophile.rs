@@ -29,6 +29,10 @@ uso:
   audiophile tirar PASTA          tira uma pasta da coleção (os arquivos ficam)
   audiophile observar             revê e fica olhando as pastas (Ctrl+C para sair)
   audiophile diagnostico [ZIP]    gera o pacote de diagnóstico
+  audiophile playlists            playlists e listas inteligentes
+  audiophile importar ARQUIVO     importa uma playlist (.m3u8, .m3u, .xspf, .csv, .json, .txt)
+  audiophile exportar ID DESTINO  exporta a playlist ID (o formato vem da extensão do destino)
+  audiophile estrelas ARQ N       grava N estrelas (0 apaga) no próprio arquivo e relê
   audiophile saidas               saídas de áudio
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
@@ -280,6 +284,82 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
                     println!("  {c}\n    {e}");
                 }
             }
+        }
+        "playlists" => {
+            for p in m.com_banco(|b| b.playlists())? {
+                let tipo = if p.regras.is_empty() {
+                    format!("{} faixas", p.faixas)
+                } else {
+                    "inteligente".into()
+                };
+                println!("  {:>4}  {}  ({tipo})", p.id, p.nome);
+            }
+        }
+        "importar" if params.len() == 1 => {
+            let col = m.colecao()?;
+            let (id, r) = m.importar_playlist(std::path::Path::new(&params[0]), &col, None)?;
+            println!(
+                "playlist {id}: {} faixas achadas, {} faltando",
+                r.caminhos.len(),
+                r.faltando.len()
+            );
+            for f in r.faltando.iter().take(20) {
+                println!("  falta: {f}");
+            }
+        }
+        "exportar" if params.len() == 2 => {
+            let Ok(id) = params[0].parse::<i64>() else {
+                eprintln!("ID inválido");
+                return Ok(ExitCode::from(2));
+            };
+            let col = m.colecao()?;
+            let por: std::collections::HashMap<&str, &core_library::colecao::Faixa> =
+                col.faixas.iter().map(|f| (f.caminho.as_str(), f)).collect();
+            let ps = m.com_banco(|b| b.playlists())?;
+            let Some(p) = ps.iter().find(|p| p.id == id) else {
+                eprintln!("não há playlist {id}");
+                return Ok(ExitCode::from(1));
+            };
+            let caminhos = if p.regras.is_empty() {
+                m.com_banco(|b| b.faixas_da_playlist(id))?
+            } else {
+                let r = core_library::inteligente::Regras::de_json(&p.regras).unwrap_or_default();
+                let agora = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_secs() as i64);
+                core_library::inteligente::avaliar(&r, &col.faixas, agora, 1)
+                    .into_iter()
+                    .map(|i| col.faixas[i].caminho.clone())
+                    .collect()
+            };
+            let entradas: Vec<core_library::playlist_io::Entrada> = caminhos
+                .iter()
+                .map(|c| match por.get(c.as_str()) {
+                    Some(f) => core_library::playlist_io::Entrada {
+                        caminho: c.clone(),
+                        titulo: f.titulo_ou_arquivo().to_owned(),
+                        artista: f.artistas.join(", "),
+                        album: f.album.clone(),
+                        duracao_ms: f.duracao_ms,
+                    },
+                    None => core_library::playlist_io::Entrada {
+                        caminho: c.clone(),
+                        ..Default::default()
+                    },
+                })
+                .collect();
+            m.exportar_playlist(&p.nome, &entradas, std::path::Path::new(&params[1]))?;
+            println!("{} faixas em {}", entradas.len(), params[1]);
+        }
+        "estrelas" if params.len() == 2 => {
+            let arq = std::path::Path::new(&params[0]);
+            let n: u32 = params[1].parse().unwrap_or(0);
+            if let Err(e) = core_library::avaliacao::gravar_estrelas(arq, n) {
+                eprintln!("{e}");
+                return Ok(ExitCode::from(1));
+            }
+            let lido = core_library::tags::ler(arq);
+            println!("gravado; relido: {} estrelas", lido.faixa.nota);
         }
         "pastas" => {
             for p in m.config().biblioteca.pastas {

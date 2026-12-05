@@ -1,0 +1,1554 @@
+//! Playlists, pastas de playlists, listas inteligentes, estrelas e "amei" (R2.5): o estado e as ações.
+//! O desenho fica em `render/playlists.rs`.
+//!
+//! As faixas de uma playlist são guardadas pelo caminho (o banco explica por quê); aqui cada caminho
+//! vira um índice da coleção, ou `None` quando o arquivo saiu dela ("não encontrada").
+
+use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::Arc;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
+
+use core_library::colecao::Colecao;
+use core_library::inteligente::{self, Campo, Limite, Medida, Op, Ordem, Regra, Regras, TipoCampo};
+use core_library::playlist_io::{Entrada, Formato, nome_de_arquivo};
+use core_store::{PastaPlaylist, Playlist, Reproducao};
+use gpui_kit::component::input::{InputEvent, InputState};
+use gpui_kit::{AppContext, Context, Entity, PathPromptOptions, Subscription, Window};
+
+use crate::app::{Acao, Casca, Tela};
+use crate::sons::Som;
+
+pub fn agora_s() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoLista {
+    Selecionar(i64),
+    AlternarPasta(i64),
+    NovaPlaylist {
+        pasta: Option<i64>,
+        caminhos: Vec<String>,
+    },
+    NovaInteligente {
+        pasta: Option<i64>,
+        modelo: Option<usize>,
+    },
+    NovaPasta {
+        pai: Option<i64>,
+    },
+    Renomear(i64),
+    RenomearPasta(i64),
+    Apagar(i64),
+    ApagarPasta(i64),
+    Duplicar(i64),
+    MoverPara {
+        id: i64,
+        pasta: Option<i64>,
+    },
+    EditarRegras(i64),
+    /// toca a playlist selecionada a partir da linha `inicio`
+    Tocar {
+        aleatorio: bool,
+        inicio: usize,
+    },
+    Exportar(i64, Formato),
+    Importar,
+    AdicionarA {
+        id: i64,
+        caminhos: Vec<String>,
+    },
+    /// tira linhas (posições) da playlist selecionada
+    RemoverPosicoes(Vec<usize>),
+    Mover {
+        de: usize,
+        para: usize,
+    },
+    TirarFaltando,
+    Estrelas {
+        caminhos: Vec<String>,
+        n: u32,
+    },
+    Amar {
+        caminhos: Vec<String>,
+        amada: bool,
+    },
+    /// o menu de contexto mostra a lista "Adicionar à playlist"
+    PaginaDoMenu(bool),
+    ExportarAvaliacoes,
+    ImportarAvaliacoes,
+    /// botão principal do diálogo aberto (ou Enter)
+    Confirmar,
+    /// fecha o diálogo (ou Esc)
+    Fechar,
+    Regra(EdicaoRegra),
+    /// sorteia de novo a ordem das listas inteligentes aleatórias
+    Sortear,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum EdicaoRegra {
+    Adicionar,
+    Remover(usize),
+    Campo(usize, Campo),
+    Op(usize, Op),
+    /// valor das regras de sim ou não
+    Valor(usize, String),
+    Todas(bool),
+    Ordem(Ordem),
+    Decrescente(bool),
+    Limitar(bool),
+    Medida(Medida),
+    Modelo(usize),
+}
+
+/// Um item do menu suspenso (o "+" da lista, o "…" das linhas, os seletores do editor de regras).
+#[derive(Debug, Clone, PartialEq)]
+pub struct ItemSuspenso {
+    pub icone: &'static str,
+    pub rotulo: String,
+    pub acao: Acao,
+    pub perigo: bool,
+    pub marcado: bool,
+    pub separador_antes: bool,
+    /// título de seção desenhado antes do item (com separador)
+    pub secao: Option<&'static str>,
+}
+
+impl ItemSuspenso {
+    pub fn novo(icone: &'static str, rotulo: impl Into<String>, acao: Acao) -> Self {
+        Self {
+            icone,
+            rotulo: rotulo.into(),
+            acao,
+            perigo: false,
+            marcado: false,
+            separador_antes: false,
+            secao: None,
+        }
+    }
+
+    pub fn com_secao(mut self, titulo: &'static str) -> Self {
+        self.separador_antes = true;
+        self.secao = Some(titulo);
+        self
+    }
+
+    pub fn perigo(mut self) -> Self {
+        self.perigo = true;
+        self
+    }
+
+    pub fn marcado(mut self, m: bool) -> Self {
+        self.marcado = m;
+        self
+    }
+
+    pub fn separado(mut self) -> Self {
+        self.separador_antes = true;
+        self
+    }
+}
+
+pub struct Suspenso {
+    pub itens: Vec<ItemSuspenso>,
+    pub x: f32,
+    pub y: f32,
+    pub largura: f32,
+}
+
+/// Para onde vai o nome digitado no diálogo de nome.
+#[derive(Debug, Clone, PartialEq)]
+pub enum DestinoNome {
+    NovaPlaylist { pasta: Option<i64>, caminhos: Vec<String> },
+    NovaPasta { pai: Option<i64> },
+    Playlist(i64),
+    Pasta(i64),
+}
+
+pub struct EditorRegras {
+    pub id: Option<i64>,
+    pub pasta: Option<i64>,
+    pub regras: Regras,
+    /// um campo de texto por regra (os de sim ou não ficam sem uso)
+    pub valores: Vec<Entity<InputState>>,
+    pub limite: Entity<InputState>,
+    _assinaturas: Vec<Subscription>,
+    /// prévia: (json das regras, faixas, duração) — refeita só quando as regras mudam
+    pub previa: Option<(String, usize, u64)>,
+}
+
+pub enum Dialogo {
+    Nome {
+        titulo: String,
+        botao: String,
+        destino: DestinoNome,
+    },
+    Regras(Box<EditorRegras>),
+    Confirmar {
+        titulo: String,
+        texto: String,
+        botao: String,
+        acao: Box<AcaoLista>,
+    },
+    Faltando {
+        nome: String,
+        achadas: usize,
+        faltando: Vec<String>,
+    },
+}
+
+/// Uma linha da playlist aberta.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ItemLista {
+    pub caminho: String,
+    /// índice em `colecao.faixas`; `None`: o arquivo saiu da coleção
+    pub fi: Option<usize>,
+}
+
+/// A reprodução em curso, para contar como ouvida (metade da faixa ou 4 minutos) ou pulada.
+pub struct Ouvindo {
+    pub caminho: String,
+    pub id: i64,
+    pub contada: bool,
+}
+
+#[derive(Default)]
+pub struct Listas {
+    pub pastas: Vec<PastaPlaylist>,
+    pub playlists: Vec<Playlist>,
+    pub sel: Option<i64>,
+    pub abertas: HashSet<i64>,
+    pub itens: Rc<Vec<ItemLista>>,
+    /// faixas de cada lista inteligente (calculadas)
+    pub contagens: HashMap<i64, usize>,
+    pub semente: u64,
+    pub dialogo: Option<Dialogo>,
+    pub dialogo_fechando: bool,
+    pub erro_dialogo: Option<String>,
+    pub suspenso: Option<Suspenso>,
+    pub suspenso_fechando: bool,
+    /// o menu de contexto está na página "Adicionar à playlist"
+    pub pagina_menu: bool,
+    pub por_caminho: HashMap<String, usize>,
+    /// linha recém-chegada (pisca no acento) e quando
+    pub destaque: Option<(i64, Instant)>,
+    /// estrela sob o mouse: (peça, nota que o clique daria)
+    pub hover_estrela: Option<(gpui_kit::SharedString, u32)>,
+}
+
+impl Listas {
+    pub fn playlist(&self, id: i64) -> Option<&Playlist> {
+        self.playlists.iter().find(|p| p.id == id)
+    }
+
+    pub fn selecionada(&self) -> Option<&Playlist> {
+        self.sel.and_then(|id| self.playlist(id))
+    }
+
+    pub fn pasta(&self, id: i64) -> Option<&PastaPlaylist> {
+        self.pastas.iter().find(|p| p.id == id)
+    }
+
+    pub fn total(&self, p: &Playlist) -> usize {
+        if p.regras.is_empty() {
+            p.faixas
+        } else {
+            self.contagens.get(&p.id).copied().unwrap_or(0)
+        }
+    }
+
+    /// As linhas da árvore na ordem de desenho: (nível, pasta ou playlist). Pastas fechadas escondem o
+    /// que têm dentro.
+    pub fn arvore(&self) -> Vec<(usize, NoArvore)> {
+        let mut v = Vec::new();
+        self.descer(None, 0, &mut v);
+        v
+    }
+
+    fn descer(&self, pai: Option<i64>, nivel: usize, v: &mut Vec<(usize, NoArvore)>) {
+        let mut pastas: Vec<&PastaPlaylist> = self.pastas.iter().filter(|p| p.pai == pai).collect();
+        pastas.sort_by_key(|p| crate::app::dobrar(&p.nome));
+        for p in pastas {
+            v.push((nivel, NoArvore::Pasta(p.id)));
+            if self.abertas.contains(&p.id) {
+                self.descer(Some(p.id), nivel + 1, v);
+            }
+        }
+        let mut pls: Vec<&Playlist> = self.playlists.iter().filter(|p| p.pasta == pai).collect();
+        pls.sort_by_key(|p| crate::app::dobrar(&p.nome));
+        for p in pls {
+            v.push((nivel, NoArvore::Playlist(p.id)));
+        }
+    }
+
+    /// Itens de pasta para "Mover para": raiz e todas as pastas, com o nível.
+    pub fn pastas_em_ordem(&self) -> Vec<(usize, &PastaPlaylist)> {
+        fn ir<'a>(l: &'a Listas, pai: Option<i64>, nivel: usize, v: &mut Vec<(usize, &'a PastaPlaylist)>) {
+            let mut ps: Vec<&PastaPlaylist> = l.pastas.iter().filter(|p| p.pai == pai).collect();
+            ps.sort_by_key(|p| crate::app::dobrar(&p.nome));
+            for p in ps {
+                v.push((nivel, p));
+                ir(l, Some(p.id), nivel + 1, v);
+            }
+        }
+        let mut v = Vec::new();
+        ir(self, None, 0, &mut v);
+        v
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NoArvore {
+    Pasta(i64),
+    Playlist(i64),
+}
+
+fn pasta_de_musica() -> PathBuf {
+    std::env::var_os("USERPROFILE")
+        .map(|h| PathBuf::from(h).join("Music"))
+        .filter(|p| p.is_dir())
+        .unwrap_or_else(|| PathBuf::from("."))
+}
+
+impl Casca {
+    // ------------------------------------------------------------------ carregar
+
+    /// Lê pastas e playlists do banco e refaz as contagens das inteligentes e a lista aberta.
+    pub fn recarregar_listas(&mut self) {
+        match self.motor.com_banco(|b| Ok((b.pastas_playlist()?, b.playlists()?))) {
+            Ok((pastas, pls)) => {
+                self.listas.pastas = pastas;
+                self.listas.playlists = pls;
+            }
+            Err(e) => {
+                self.avisar(format!("Não consegui ler as playlists: {e}"), true);
+                return;
+            }
+        }
+        if self.listas.sel.is_some_and(|id| self.listas.playlist(id).is_none()) {
+            self.listas.sel = None;
+        }
+        if self.listas.sel.is_none() {
+            self.listas.sel = self.listas.arvore().iter().find_map(|(_, n)| match n {
+                NoArvore::Playlist(id) => Some(*id),
+                NoArvore::Pasta(_) => None,
+            });
+        }
+        self.contar_inteligentes();
+        self.recalcular_itens();
+    }
+
+    pub fn indexar_caminhos(&mut self) {
+        self.listas.por_caminho = self
+            .colecao
+            .as_ref()
+            .map(|c| {
+                c.faixas
+                    .iter()
+                    .enumerate()
+                    .map(|(i, f)| (f.caminho.clone(), i))
+                    .collect()
+            })
+            .unwrap_or_default();
+    }
+
+    fn contar_inteligentes(&mut self) {
+        self.listas.contagens.clear();
+        let Some(c) = self.colecao.clone() else { return };
+        let agora = agora_s();
+        for p in &self.listas.playlists {
+            if let Some(r) = Regras::de_json(&p.regras) {
+                let n = inteligente::avaliar(&r, &c.faixas, agora, self.listas.semente).len();
+                self.listas.contagens.insert(p.id, n);
+            }
+        }
+    }
+
+    /// Refaz as linhas da playlist aberta (guardada: do banco; inteligente: pelas regras).
+    pub fn recalcular_itens(&mut self) {
+        let Some(p) = self.listas.selecionada().cloned() else {
+            self.listas.itens = Rc::default();
+            return;
+        };
+        let itens: Vec<ItemLista> = if let Some(r) = Regras::de_json(&p.regras) {
+            match self.colecao.clone() {
+                Some(c) => inteligente::avaliar(&r, &c.faixas, agora_s(), self.listas.semente)
+                    .into_iter()
+                    .map(|i| ItemLista {
+                        caminho: c.faixas[i].caminho.clone(),
+                        fi: Some(i),
+                    })
+                    .collect(),
+                None => Vec::new(),
+            }
+        } else {
+            self.motor
+                .com_banco(|b| b.faixas_da_playlist(p.id))
+                .unwrap_or_default()
+                .into_iter()
+                .map(|caminho| ItemLista {
+                    fi: self.listas.por_caminho.get(&caminho).copied(),
+                    caminho,
+                })
+                .collect()
+        };
+        self.listas.itens = Rc::new(itens);
+        self.rolagens.remove("playlist");
+    }
+
+    /// Depois de mudar estrelas, "amei" ou contagens: as inteligentes podem ganhar ou perder faixas.
+    fn depois_de_mudar_faixas(&mut self) {
+        self.contar_inteligentes();
+        if self.listas.selecionada().is_some_and(|p| !p.regras.is_empty()) {
+            self.recalcular_itens();
+        }
+        self.vistas = crate::app::Vistas::default();
+    }
+
+    /// Muda as faixas da coleção em memória (a cópia só acontece se outro dono segura a coleção).
+    fn mudar_na_colecao(&mut self, caminhos: &[String], f: impl Fn(&mut core_library::colecao::Faixa)) {
+        let idx: Vec<usize> = caminhos
+            .iter()
+            .filter_map(|c| self.listas.por_caminho.get(c).copied())
+            .collect();
+        if idx.is_empty() {
+            return;
+        }
+        if let Some(arc) = self.colecao.as_mut() {
+            let c: &mut Colecao = Arc::make_mut(arc);
+            for i in idx {
+                if let Some(x) = c.faixas.get_mut(i) {
+                    f(x);
+                }
+            }
+        }
+    }
+
+    pub fn caminhos_de_ids(&self, ids: &[i64]) -> Vec<String> {
+        let Some(c) = &self.colecao else { return Vec::new() };
+        ids.iter()
+            .filter_map(|id| self.por_id.get(id).map(|&i| c.faixas[i].caminho.clone()))
+            .collect()
+    }
+
+    // ------------------------------------------------------------------ diálogos
+
+    fn abrir_nome(
+        &mut self,
+        titulo: &str,
+        botao: &str,
+        destino: DestinoNome,
+        valor: &str,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.fechar_menu_ctx();
+        self.listas.suspenso = None;
+        self.listas.dialogo = Some(Dialogo::Nome {
+            titulo: titulo.into(),
+            botao: botao.into(),
+            destino,
+        });
+        self.listas.dialogo_fechando = false;
+        self.listas.erro_dialogo = None;
+        let v = valor.to_owned();
+        self.nome_lista.update(cx, |s, cx| {
+            s.set_value(v, window, cx);
+            s.focus(window, cx);
+        });
+        self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
+            .saltar_para(0.0);
+        self.alvo("dialogo", "smooth", 1.0);
+    }
+
+    fn abrir_confirmacao(&mut self, titulo: String, texto: String, botao: &str, acao: AcaoLista) {
+        self.fechar_menu_ctx();
+        self.listas.suspenso = None;
+        self.listas.dialogo = Some(Dialogo::Confirmar {
+            titulo,
+            texto,
+            botao: botao.into(),
+            acao: Box::new(acao),
+        });
+        self.listas.dialogo_fechando = false;
+        self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
+            .saltar_para(0.0);
+        self.alvo("dialogo", "smooth", 1.0);
+        self.tocar_som(Som::Atencao);
+    }
+
+    fn abrir_regras(
+        &mut self,
+        id: Option<i64>,
+        pasta: Option<i64>,
+        nome: &str,
+        regras: Regras,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.fechar_menu_ctx();
+        self.listas.suspenso = None;
+        let mut subs = Vec::new();
+        let mut valores = Vec::new();
+        for r in &regras.regras {
+            let (e, s) = self.campo_de_valor(&r.valor, window, cx);
+            valores.push(e);
+            subs.push(s);
+        }
+        let quanto = regras.limite.map_or(25, |l| l.quanto).to_string();
+        let (limite, s) = self.campo_de_valor(&quanto, window, cx);
+        subs.push(s);
+        self.listas.dialogo = Some(Dialogo::Regras(Box::new(EditorRegras {
+            id,
+            pasta,
+            regras,
+            valores,
+            limite,
+            _assinaturas: subs,
+            previa: None,
+        })));
+        self.listas.dialogo_fechando = false;
+        self.listas.erro_dialogo = None;
+        let n = nome.to_owned();
+        self.nome_lista.update(cx, |s, cx| {
+            s.set_value(n, window, cx);
+            s.focus(window, cx);
+        });
+        self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
+            .saltar_para(0.0);
+        self.alvo("dialogo", "smooth", 1.0);
+    }
+
+    fn campo_de_valor(
+        &mut self,
+        valor: &str,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> (Entity<InputState>, Subscription) {
+        let v = valor.to_owned();
+        let e = cx.new(|cx| {
+            let mut s = InputState::new(window, cx).placeholder("valor");
+            s.set_value(v, window, cx);
+            s
+        });
+        let sub = cx.subscribe_in(&e, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::Change) {
+                cx.notify();
+            }
+        });
+        (e, sub)
+    }
+
+    pub fn fechar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.listas.dialogo.is_none() {
+            return;
+        }
+        self.listas.dialogo_fechando = true;
+        self.alvo("dialogo", "smooth", 0.0);
+        if self.reduzido {
+            self.listas.dialogo = None;
+        }
+        window.focus(&self.foco, cx);
+    }
+
+    /// As regras como estão no editor (com os valores digitados).
+    pub fn regras_do_editor(ed: &EditorRegras, cx: &gpui_kit::App) -> Regras {
+        let mut r = ed.regras.clone();
+        for (i, regra) in r.regras.iter_mut().enumerate() {
+            if regra.campo.tipo() != TipoCampo::SimNao
+                && let Some(e) = ed.valores.get(i)
+            {
+                regra.valor = e.read(cx).value().trim().to_owned();
+            }
+        }
+        if let Some(l) = r.limite.as_mut() {
+            l.quanto = ed.limite.read(cx).value().trim().parse().unwrap_or(0);
+        }
+        r
+    }
+
+    fn confirmar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let nome = self.nome_lista.read(cx).value().trim().to_owned();
+        match self.listas.dialogo.as_ref() {
+            Some(Dialogo::Nome { destino, .. }) => {
+                if nome.is_empty() {
+                    self.listas.erro_dialogo = Some("Dê um nome.".into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let destino = destino.clone();
+                let r = match destino {
+                    DestinoNome::NovaPlaylist { pasta, caminhos } => self
+                        .motor
+                        .com_banco(|b| {
+                            let id = b.criar_playlist(&nome, pasta, "")?;
+                            if !caminhos.is_empty() {
+                                b.adicionar_a_playlist(id, &caminhos, false)?;
+                            }
+                            Ok((id, caminhos.len()))
+                        })
+                        .map(|(id, n)| {
+                            self.listas.sel = Some(id);
+                            if let Some(p) = pasta {
+                                self.listas.abertas.insert(p);
+                            }
+                            self.marcar_destaque(id);
+                            if n > 0 {
+                                format!("Playlist “{nome}” criada com {}", plural_faixas(n))
+                            } else {
+                                format!("Playlist “{nome}” criada")
+                            }
+                        }),
+                    DestinoNome::NovaPasta { pai } => {
+                        self.motor.com_banco(|b| b.criar_pasta_playlist(&nome, pai)).map(|id| {
+                            self.listas.abertas.insert(id);
+                            if let Some(p) = pai {
+                                self.listas.abertas.insert(p);
+                            }
+                            format!("Pasta “{nome}” criada")
+                        })
+                    }
+                    DestinoNome::Playlist(id) => self
+                        .motor
+                        .com_banco(|b| b.renomear_playlist(id, &nome))
+                        .map(|()| "Nome trocado".to_owned()),
+                    DestinoNome::Pasta(id) => self
+                        .motor
+                        .com_banco(|b| b.renomear_pasta_playlist(id, &nome))
+                        .map(|()| "Nome trocado".to_owned()),
+                };
+                self.fechar_dialogo(window, cx);
+                match r {
+                    Ok(msg) => {
+                        self.recarregar_listas();
+                        self.avisar(msg, false);
+                        self.tocar_som(Som::Chegou);
+                        if self.tela != Tela::Playlists {
+                            // criada a partir do menu de contexto: não troca de tela, só avisa
+                        }
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
+            }
+            Some(Dialogo::Regras(ed)) => {
+                if nome.is_empty() {
+                    self.listas.erro_dialogo = Some("Dê um nome à lista.".into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let regras = Self::regras_do_editor(ed, cx);
+                if let Some(e) = erro_nas_regras(&regras) {
+                    self.listas.erro_dialogo = Some(e);
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let (id, pasta) = (ed.id, ed.pasta);
+                let json = regras.para_json();
+                let r = self.motor.com_banco(|b| match id {
+                    Some(id) => {
+                        b.renomear_playlist(id, &nome)?;
+                        b.definir_regras(id, &json)?;
+                        Ok(id)
+                    }
+                    None => b.criar_playlist(&nome, pasta, &json),
+                });
+                self.fechar_dialogo(window, cx);
+                match r {
+                    Ok(novo) => {
+                        self.listas.sel = Some(novo);
+                        self.marcar_destaque(novo);
+                        self.recarregar_listas();
+                        self.avisar(
+                            if id.is_some() {
+                                format!("Lista “{nome}” atualizada")
+                            } else {
+                                format!("Lista inteligente “{nome}” criada")
+                            },
+                            false,
+                        );
+                        self.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
+            }
+            Some(Dialogo::Confirmar { acao, .. }) => {
+                let acao = (**acao).clone();
+                self.fechar_dialogo(window, cx);
+                self.fazer_confirmado(&acao);
+            }
+            Some(Dialogo::Faltando { .. }) => self.fechar_dialogo(window, cx),
+            None => {}
+        }
+    }
+
+    /// O que uma confirmação libera (apagar).
+    fn fazer_confirmado(&mut self, a: &AcaoLista) {
+        match a {
+            AcaoLista::Apagar(id) => {
+                let nome = self.listas.playlist(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                match self.motor.com_banco(|b| b.apagar_playlist(*id)) {
+                    Ok(()) => {
+                        if self.listas.sel == Some(*id) {
+                            self.listas.sel = None;
+                        }
+                        self.recarregar_listas();
+                        self.avisar(format!("Playlist “{nome}” apagada"), false);
+                    }
+                    Err(e) => self.avisar(format!("Não deu para apagar: {e}"), true),
+                }
+            }
+            AcaoLista::ApagarPasta(id) => {
+                let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                match self.motor.com_banco(|b| b.apagar_pasta_playlist(*id)) {
+                    Ok(()) => {
+                        self.recarregar_listas();
+                        self.avisar(format!("Pasta “{nome}” apagada"), false);
+                    }
+                    Err(e) => self.avisar(format!("Não deu para apagar: {e}"), true),
+                }
+            }
+            AcaoLista::TirarFaltando => {
+                let Some(id) = self.listas.sel else { return };
+                let ficam: Vec<String> = self
+                    .listas
+                    .itens
+                    .iter()
+                    .filter(|i| i.fi.is_some())
+                    .map(|i| i.caminho.clone())
+                    .collect();
+                let saem = self.listas.itens.len() - ficam.len();
+                if self
+                    .motor
+                    .com_banco(|b| b.definir_faixas_da_playlist(id, &ficam))
+                    .is_ok()
+                {
+                    self.recarregar_listas();
+                    self.avisar(format!("{} fora da playlist", plural_faixas(saem)), false);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn fechar_menu_ctx(&mut self) {
+        self.menu = None;
+        self.listas.pagina_menu = false;
+        self.alvo("menu_ctx", "snappy", 0.0);
+    }
+
+    pub fn abrir_suspenso(&mut self, itens: Vec<ItemSuspenso>, x: f32, y: f32, largura: f32) {
+        self.listas.suspenso = Some(Suspenso { itens, x, y, largura });
+        self.listas.suspenso_fechando = false;
+        self.mola("suspenso", || crate::mola::Mola::de("snappy", 0.0))
+            .saltar_para(0.0);
+        self.alvo("suspenso", "snappy", 1.0);
+    }
+
+    pub fn fechar_suspenso(&mut self) {
+        if self.listas.suspenso.is_some() {
+            self.listas.suspenso_fechando = true;
+            self.alvo("suspenso", "snappy", 0.0);
+        }
+    }
+
+    // ------------------------------------------------------------------ ações
+
+    pub fn executar_lista(&mut self, a: &AcaoLista, window: &mut Window, cx: &mut Context<Self>) {
+        // um item do menu suspenso fecha o menu (a não ser que abra outro)
+        self.fechar_suspenso();
+        match a {
+            AcaoLista::Selecionar(id) => {
+                if self.listas.sel != Some(*id) {
+                    self.listas.sel = Some(*id);
+                    self.recalcular_itens();
+                    self.alvo_trocar_lista();
+                }
+                if self.tela != Tela::Playlists {
+                    self.ir(Tela::Playlists);
+                }
+            }
+            AcaoLista::AlternarPasta(id) => {
+                if !self.listas.abertas.remove(id) {
+                    self.listas.abertas.insert(*id);
+                }
+            }
+            AcaoLista::NovaPlaylist { pasta, caminhos } => {
+                let titulo = if caminhos.is_empty() {
+                    "Nova playlist".to_owned()
+                } else {
+                    format!("Nova playlist com {}", plural_faixas(caminhos.len()))
+                };
+                self.abrir_nome(
+                    &titulo,
+                    "Criar",
+                    DestinoNome::NovaPlaylist {
+                        pasta: *pasta,
+                        caminhos: caminhos.clone(),
+                    },
+                    "",
+                    window,
+                    cx,
+                );
+            }
+            AcaoLista::NovaInteligente { pasta, modelo } => {
+                let (nome, regras) = match modelo.and_then(|m| Regras::modelos().into_iter().nth(m)) {
+                    Some((n, r)) => (n.to_owned(), r),
+                    None => (String::new(), Regras::default()),
+                };
+                self.abrir_regras(None, *pasta, &nome, regras, window, cx);
+            }
+            AcaoLista::NovaPasta { pai } => {
+                self.abrir_nome(
+                    "Nova pasta",
+                    "Criar",
+                    DestinoNome::NovaPasta { pai: *pai },
+                    "",
+                    window,
+                    cx,
+                );
+            }
+            AcaoLista::Renomear(id) => {
+                let nome = self.listas.playlist(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                self.abrir_nome(
+                    "Renomear playlist",
+                    "Salvar",
+                    DestinoNome::Playlist(*id),
+                    &nome,
+                    window,
+                    cx,
+                );
+            }
+            AcaoLista::RenomearPasta(id) => {
+                let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                self.abrir_nome("Renomear pasta", "Salvar", DestinoNome::Pasta(*id), &nome, window, cx);
+            }
+            AcaoLista::Apagar(id) => {
+                let Some(p) = self.listas.playlist(*id).cloned() else {
+                    return;
+                };
+                let n = self.listas.total(&p);
+                let texto = if p.regras.is_empty() {
+                    format!(
+                        "A playlist e a ordem das suas {} somem. As faixas continuam na coleção.",
+                        plural_faixas(n)
+                    )
+                } else {
+                    "As regras somem. As faixas continuam na coleção.".to_owned()
+                };
+                self.abrir_confirmacao(format!("Apagar “{}”?", p.nome), texto, "Apagar", a.clone());
+            }
+            AcaoLista::ApagarPasta(id) => {
+                let Some(p) = self.listas.pasta(*id).cloned() else {
+                    return;
+                };
+                let dentro = self.contar_dentro(*id);
+                let texto = if dentro == 0 {
+                    "A pasta está vazia.".to_owned()
+                } else {
+                    format!(
+                        "{} dentro dela também {}. As faixas continuam na coleção.",
+                        if dentro == 1 {
+                            "A playlist".to_owned()
+                        } else {
+                            format!("As {dentro} playlists")
+                        },
+                        if dentro == 1 { "some" } else { "somem" }
+                    )
+                };
+                self.abrir_confirmacao(format!("Apagar a pasta “{}”?", p.nome), texto, "Apagar", a.clone());
+            }
+            AcaoLista::Duplicar(id) => {
+                let Some(p) = self.listas.playlist(*id).cloned() else {
+                    return;
+                };
+                let nome = format!("{} (cópia)", p.nome);
+                let r = self.motor.com_banco(|b| {
+                    let novo = b.criar_playlist(&nome, p.pasta, &p.regras)?;
+                    if p.regras.is_empty() {
+                        let fx = b.faixas_da_playlist(p.id)?;
+                        b.definir_faixas_da_playlist(novo, &fx)?;
+                    }
+                    Ok(novo)
+                });
+                if let Ok(novo) = r {
+                    self.listas.sel = Some(novo);
+                    self.marcar_destaque(novo);
+                    self.recarregar_listas();
+                    self.avisar(format!("“{nome}” criada"), false);
+                }
+            }
+            AcaoLista::MoverPara { id, pasta } => {
+                if self.motor.com_banco(|b| b.mover_playlist(*id, *pasta)).is_ok() {
+                    if let Some(p) = pasta {
+                        self.listas.abertas.insert(*p);
+                    }
+                    self.recarregar_listas();
+                    let onde = pasta
+                        .and_then(|p| self.listas.pasta(p))
+                        .map_or("a raiz".to_owned(), |p| format!("“{}”", p.nome));
+                    self.avisar(format!("Movida para {onde}"), false);
+                }
+            }
+            AcaoLista::EditarRegras(id) => {
+                let Some(p) = self.listas.playlist(*id).cloned() else {
+                    return;
+                };
+                let r = Regras::de_json(&p.regras).unwrap_or_default();
+                self.abrir_regras(Some(p.id), p.pasta, &p.nome, r, window, cx);
+            }
+            AcaoLista::Tocar { aleatorio, inicio } => {
+                let Some(c) = self.colecao.clone() else { return };
+                let mut ids = Vec::new();
+                let mut comeco = 0;
+                for (pos, it) in self.listas.itens.iter().enumerate() {
+                    if let Some(fi) = it.fi {
+                        if pos == *inicio {
+                            comeco = ids.len();
+                        }
+                        ids.push(c.faixas[fi].id);
+                    }
+                }
+                if ids.is_empty() {
+                    self.avisar("Nada para tocar: a playlist está vazia.", true);
+                    return;
+                }
+                self.tocar_ids(&ids, comeco, *aleatorio);
+            }
+            AcaoLista::Exportar(id, formato) => self.exportar(*id, *formato, cx),
+            AcaoLista::Importar => self.importar(cx),
+            AcaoLista::AdicionarA { id, caminhos } => {
+                let nome = self.listas.playlist(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                let r = self.motor.com_banco(|b| b.adicionar_a_playlist(*id, caminhos, true));
+                self.fechar_menu_ctx();
+                match r {
+                    Ok(0) => self.avisar(format!("Já estava em “{nome}”"), false),
+                    Ok(n) => {
+                        let repetidas = caminhos.len().saturating_sub(n);
+                        let extra = if repetidas > 0 {
+                            format!(" ({repetidas} já estavam)")
+                        } else {
+                            String::new()
+                        };
+                        self.avisar(format!("{} em “{nome}”{extra}", plural_faixas(n)), false);
+                        self.tocar_som(Som::Enviado);
+                        self.marcar_destaque(*id);
+                        self.recarregar_listas();
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
+            }
+            AcaoLista::RemoverPosicoes(pos) => {
+                let Some(id) = self.listas.sel else { return };
+                let fora: HashSet<usize> = pos.iter().copied().collect();
+                let ficam: Vec<String> = self
+                    .listas
+                    .itens
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| !fora.contains(i))
+                    .map(|(_, it)| it.caminho.clone())
+                    .collect();
+                self.fechar_menu_ctx();
+                if self
+                    .motor
+                    .com_banco(|b| b.definir_faixas_da_playlist(id, &ficam))
+                    .is_ok()
+                {
+                    self.recarregar_listas();
+                    self.avisar(format!("{} fora da playlist", plural_faixas(fora.len())), false);
+                }
+            }
+            AcaoLista::Mover { de, para } => {
+                let Some(id) = self.listas.sel else { return };
+                let mut v: Vec<String> = self.listas.itens.iter().map(|i| i.caminho.clone()).collect();
+                if *de >= v.len() || de == para {
+                    return;
+                }
+                let x = v.remove(*de);
+                let para = (*para).min(v.len());
+                v.insert(para, x);
+                if self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &v)).is_ok() {
+                    let mut itens = (*self.listas.itens).clone();
+                    let it = itens.remove(*de);
+                    itens.insert(para, it);
+                    self.listas.itens = Rc::new(itens);
+                }
+            }
+            AcaoLista::TirarFaltando => {
+                let n = self.listas.itens.iter().filter(|i| i.fi.is_none()).count();
+                self.abrir_confirmacao(
+                    format!("Tirar {} não encontradas?", plural_faixas(n)),
+                    "Saem da playlist as faixas cujos arquivos não estão mais na coleção.".into(),
+                    "Tirar",
+                    a.clone(),
+                );
+            }
+            AcaoLista::Estrelas { caminhos, n } => self.dar_estrelas(caminhos.clone(), *n, cx),
+            AcaoLista::Amar { caminhos, amada } => {
+                let amada = *amada;
+                match self.motor.amar(caminhos, amada) {
+                    Ok(()) => {
+                        self.mudar_na_colecao(caminhos, |f| f.amada = amada);
+                        self.depois_de_mudar_faixas();
+                        self.tocar_som(if amada { Som::Chegou } else { Som::Enviado });
+                        let chave = "pulso_amei".to_owned();
+                        self.mola(&chave, || crate::mola::Mola::de("bouncy", 1.0))
+                            .saltar_para(0.6);
+                        self.alvo(&chave, "bouncy", 1.0);
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
+            }
+            AcaoLista::PaginaDoMenu(p) => {
+                self.listas.pagina_menu = *p;
+                self.mola("menu_pagina", || crate::mola::Mola::de("snappy", 0.0))
+                    .saltar_para(0.0);
+                self.alvo("menu_pagina", "snappy", 1.0);
+            }
+            AcaoLista::ExportarAvaliacoes => self.exportar_avaliacoes(cx),
+            AcaoLista::ImportarAvaliacoes => self.importar_avaliacoes(cx),
+            AcaoLista::Confirmar => self.confirmar_dialogo(window, cx),
+            AcaoLista::Fechar => self.fechar_dialogo(window, cx),
+            AcaoLista::Regra(e) => self.editar_regra(e, window, cx),
+            AcaoLista::Sortear => {
+                self.listas.semente = self
+                    .listas
+                    .semente
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
+                self.recalcular_itens();
+                self.alvo_trocar_lista();
+            }
+        }
+    }
+
+    /// A linha da playlist recém-criada (ou que ganhou faixas) acende no acento e apaga devagar.
+    pub fn marcar_destaque(&mut self, id: i64) {
+        self.listas.destaque = Some((id, Instant::now()));
+        self.mola("destaque", || crate::mola::Mola::de("gentle", 0.0))
+            .saltar_para(1.0);
+        self.alvo("destaque", "gentle", 0.0);
+    }
+
+    fn alvo_trocar_lista(&mut self) {
+        self.mola("lista_troca", || crate::mola::Mola::de("smooth", 1.0))
+            .saltar_para(0.0);
+        self.alvo("lista_troca", "smooth", 1.0);
+    }
+
+    fn contar_dentro(&self, pasta: i64) -> usize {
+        let mut pastas = vec![pasta];
+        let mut i = 0;
+        while i < pastas.len() {
+            let p = pastas[i];
+            pastas.extend(self.listas.pastas.iter().filter(|x| x.pai == Some(p)).map(|x| x.id));
+            i += 1;
+        }
+        self.listas
+            .playlists
+            .iter()
+            .filter(|p| p.pasta.is_some_and(|x| pastas.contains(&x)))
+            .count()
+    }
+
+    fn editar_regra(&mut self, e: &EdicaoRegra, window: &mut Window, cx: &mut Context<Self>) {
+        // um campo novo precisa de janela para nascer; cria antes de pegar o editor emprestado
+        let novo = matches!(e, EdicaoRegra::Adicionar).then(|| self.campo_de_valor("", window, cx));
+        let Some(Dialogo::Regras(ed)) = self.listas.dialogo.as_mut() else {
+            return;
+        };
+        self.listas.erro_dialogo = None;
+        match e {
+            EdicaoRegra::Adicionar => {
+                if let Some((ent, sub)) = novo {
+                    ed.regras.regras.push(Regra {
+                        campo: Campo::Artista,
+                        op: Op::Contem,
+                        valor: String::new(),
+                    });
+                    ed.valores.push(ent.clone());
+                    ed._assinaturas.push(sub);
+                    ent.update(cx, |s, cx| s.focus(window, cx));
+                }
+            }
+            EdicaoRegra::Remover(i) => {
+                if *i < ed.regras.regras.len() {
+                    ed.regras.regras.remove(*i);
+                    ed.valores.remove(*i);
+                }
+            }
+            EdicaoRegra::Campo(i, c) => {
+                if let Some(r) = ed.regras.regras.get_mut(*i) {
+                    let tipo_antes = r.campo.tipo();
+                    r.campo = *c;
+                    if !c.operadores().contains(&r.op) {
+                        r.op = c.operadores()[0];
+                    }
+                    if c.tipo() == TipoCampo::SimNao {
+                        r.valor = "sim".into();
+                    } else if c.tipo() != tipo_antes
+                        && let Some(ent) = ed.valores.get(*i)
+                    {
+                        ent.update(cx, |s, cx| s.set_value("", window, cx));
+                    }
+                }
+            }
+            EdicaoRegra::Op(i, o) => {
+                if let Some(r) = ed.regras.regras.get_mut(*i) {
+                    r.op = *o;
+                }
+            }
+            EdicaoRegra::Valor(i, v) => {
+                if let Some(r) = ed.regras.regras.get_mut(*i) {
+                    r.valor = v.clone();
+                }
+            }
+            EdicaoRegra::Todas(t) => ed.regras.todas = *t,
+            EdicaoRegra::Ordem(o) => ed.regras.ordem = *o,
+            EdicaoRegra::Decrescente(d) => ed.regras.decrescente = *d,
+            EdicaoRegra::Limitar(l) => {
+                ed.regras.limite = l.then(|| Limite {
+                    quanto: ed.limite.read(cx).value().trim().parse().unwrap_or(25),
+                    medida: ed.regras.limite.map_or(Medida::Faixas, |x| x.medida),
+                });
+            }
+            EdicaoRegra::Medida(m) => {
+                if let Some(l) = ed.regras.limite.as_mut() {
+                    l.medida = *m;
+                } else {
+                    ed.regras.limite = Some(Limite { quanto: 25, medida: *m });
+                }
+            }
+            EdicaoRegra::Modelo(m) => {
+                if let Some((nome, r)) = Regras::modelos().into_iter().nth(*m) {
+                    let id = ed.id;
+                    let pasta = ed.pasta;
+                    self.abrir_regras(id, pasta, nome, r, window, cx);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ estrelas
+
+    /// Estrelas na hora na interface; o banco e (se a configuração deixar) os arquivos, por trás.
+    fn dar_estrelas(&mut self, caminhos: Vec<String>, n: u32, cx: &mut Context<Self>) {
+        let n = n.min(5);
+        self.mudar_na_colecao(&caminhos, |f| f.nota = n);
+        self.depois_de_mudar_faixas();
+        self.tocar_som(Som::Enviado);
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move { motor.avaliar(&caminhos, n) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                match r {
+                    Ok(falhas) if falhas.is_empty() => {}
+                    Ok(falhas) => {
+                        let (arq, motivo) = &falhas[0];
+                        let nome = std::path::Path::new(arq)
+                            .file_name()
+                            .map(|x| x.to_string_lossy().to_string())
+                            .unwrap_or_default();
+                        let mais = if falhas.len() > 1 {
+                            format!(" (e mais {})", falhas.len() - 1)
+                        } else {
+                            String::new()
+                        };
+                        me.avisar(
+                            format!("Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}"),
+                            true,
+                        );
+                    }
+                    Err(e) => me.avisar(format!("Não consegui salvar as estrelas: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    // ------------------------------------------------------------------ arquivos
+
+    fn exportar(&mut self, id: i64, formato: Formato, cx: &mut Context<Self>) {
+        let Some(p) = self.listas.playlist(id).cloned() else {
+            return;
+        };
+        if self.listas.sel != Some(id) {
+            self.listas.sel = Some(id);
+            self.recalcular_itens();
+        }
+        let entradas: Vec<Entrada> = {
+            let c = self.colecao.clone();
+            self.listas
+                .itens
+                .iter()
+                .map(|it| match (it.fi, &c) {
+                    (Some(fi), Some(c)) => {
+                        let f = &c.faixas[fi];
+                        Entrada {
+                            caminho: f.caminho.clone(),
+                            titulo: f.titulo_ou_arquivo().to_owned(),
+                            artista: f.artistas.join("; "),
+                            album: f.album.clone(),
+                            duracao_ms: f.duracao_ms,
+                        }
+                    }
+                    _ => Entrada {
+                        caminho: it.caminho.clone(),
+                        ..Entrada::default()
+                    },
+                })
+                .collect()
+        };
+        let sugestao = nome_de_arquivo(&p.nome, formato).to_string_lossy().to_string();
+        let rx = cx.prompt_for_new_path(&pasta_de_musica(), Some(&sugestao));
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let Ok(Ok(Some(mut destino))) = rx.await else { return };
+            if Formato::do_caminho(&destino).is_none() {
+                destino.set_extension(formato.extensao());
+            }
+            let r = motor.exportar_playlist(&p.nome, &entradas, &destino);
+            let _ = this.update(cx, |me, cx| {
+                match r {
+                    Ok(()) => {
+                        me.avisar(
+                            format!(
+                                "“{}” exportada em {}",
+                                p.nome,
+                                destino
+                                    .file_name()
+                                    .map(|x| x.to_string_lossy().to_string())
+                                    .unwrap_or_default()
+                            ),
+                            false,
+                        );
+                        me.tocar_som(Som::Enviado);
+                    }
+                    Err(e) => me.avisar(format!("Não consegui exportar: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn importar(&mut self, cx: &mut Context<Self>) {
+        let Some(c) = self.colecao.clone() else {
+            self.avisar("Espere a coleção carregar para importar.", true);
+            return;
+        };
+        let rx = cx.prompt_for_paths(PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: true,
+            prompt: Some("Importar".into()),
+        });
+        let motor = self.motor.clone();
+        let pasta = self.pasta_da_selecao();
+        cx.spawn(async move |this, cx| {
+            let Ok(Ok(Some(arquivos))) = rx.await else { return };
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    arquivos
+                        .iter()
+                        .map(|a| (a.clone(), motor.importar_playlist(a, &c, pasta)))
+                        .collect::<Vec<_>>()
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                let mut ultima = None;
+                let mut faltando_tudo = Vec::new();
+                let mut achadas = 0;
+                let mut nomes = Vec::new();
+                for (arq, res) in r {
+                    match res {
+                        Ok((id, imp)) => {
+                            ultima = Some(id);
+                            achadas += imp.caminhos.len();
+                            faltando_tudo.extend(imp.faltando);
+                            nomes.push(
+                                arq.file_stem()
+                                    .map(|x| x.to_string_lossy().to_string())
+                                    .unwrap_or_default(),
+                            );
+                        }
+                        Err(e) => me.avisar(
+                            format!(
+                                "{}: {e}",
+                                arq.file_name()
+                                    .map(|x| x.to_string_lossy().to_string())
+                                    .unwrap_or_default()
+                            ),
+                            true,
+                        ),
+                    }
+                }
+                if let Some(id) = ultima {
+                    me.listas.sel = Some(id);
+                    me.marcar_destaque(id);
+                    me.recarregar_listas();
+                    if me.tela != Tela::Playlists {
+                        me.ir(Tela::Playlists);
+                    }
+                    if faltando_tudo.is_empty() {
+                        me.avisar(
+                            format!("“{}” importada: {}", nomes.join("”, “"), plural_faixas(achadas)),
+                            false,
+                        );
+                        me.tocar_som(Som::Chegou);
+                    } else {
+                        me.listas.dialogo = Some(Dialogo::Faltando {
+                            nome: nomes.join(", "),
+                            achadas,
+                            faltando: faltando_tudo,
+                        });
+                        me.listas.dialogo_fechando = false;
+                        me.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
+                            .saltar_para(0.0);
+                        me.alvo("dialogo", "smooth", 1.0);
+                        me.tocar_som(Som::Atencao);
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Pasta onde nasce o que for criado agora: a da playlist selecionada.
+    pub fn pasta_da_selecao(&self) -> Option<i64> {
+        self.listas.selecionada().and_then(|p| p.pasta)
+    }
+
+    fn exportar_avaliacoes(&mut self, cx: &mut Context<Self>) {
+        let rx = cx.prompt_for_new_path(&pasta_de_musica(), Some("avaliacoes-audiophile.json"));
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let Ok(Ok(Some(destino))) = rx.await else { return };
+            let r = motor.exportar_avaliacoes(&destino);
+            let _ = this.update(cx, |me, cx| {
+                match r {
+                    Ok(n) => me.avisar(format!("Backup de {} salvo", plural_faixas(n)), false),
+                    Err(e) => me.avisar(format!("Não consegui salvar o backup: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn importar_avaliacoes(&mut self, cx: &mut Context<Self>) {
+        let rx = cx.prompt_for_paths(PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: false,
+            prompt: Some("Restaurar".into()),
+        });
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let Ok(Ok(Some(arqs))) = rx.await else { return };
+            let Some(origem) = arqs.into_iter().next() else { return };
+            let r = motor.importar_avaliacoes(&origem);
+            let _ = this.update(cx, |me, cx| {
+                match r {
+                    Ok(n) => {
+                        me.avisar(format!("Avaliações restauradas em {}", plural_faixas(n)), false);
+                        me.carregar_colecao(cx);
+                    }
+                    Err(e) => me.avisar(format!("Não consegui restaurar: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    // ------------------------------------------------------------------ contar o que foi ouvido
+
+    /// Chamado a cada evento do player: conta a faixa como ouvida ao passar da metade (ou de 4 minutos).
+    pub fn acompanhar_ouvida(&mut self, cx: &mut Context<Self>) {
+        let Some(at) = self.atual.clone() else { return };
+        if self.listas_ouvindo().is_none_or(|o| o.caminho != at.caminho) {
+            self.ouvindo = Some(Ouvindo {
+                caminho: at.caminho.clone(),
+                id: at.id,
+                contada: false,
+            });
+        }
+        let dur = self.duracao().unwrap_or(at.duracao_ms as f64 / 1000.0);
+        if dur <= 0.0 {
+            return;
+        }
+        let limiar = (dur / 2.0).min(240.0);
+        let pos = self.inst.posicao;
+        let Some(o) = self.ouvindo.as_mut() else { return };
+        if o.contada || pos < limiar {
+            return;
+        }
+        o.contada = true;
+        let quando = agora_s();
+        let r = Reproducao {
+            faixa_id: (o.id > 0).then_some(o.id),
+            caminho: o.caminho.clone(),
+            titulo: at.titulo.clone(),
+            artistas: at.artistas.clone(),
+            album: at.album.clone(),
+            duracao_ms: (dur * 1000.0) as u64,
+            quando,
+            tocado_ms: (pos * 1000.0) as u64,
+            aparelho: "desktop".into(),
+        };
+        let caminho = r.caminho.clone();
+        let motor = self.motor.clone();
+        cx.background_executor()
+            .spawn(async move {
+                let _ = motor.registrar_ouvida(&r);
+            })
+            .detach();
+        self.mudar_na_colecao(std::slice::from_ref(&caminho), |f| {
+            f.tocada_vezes += 1;
+            f.tocada_em = quando;
+        });
+        self.depois_de_mudar_faixas();
+    }
+
+    fn listas_ouvindo(&self) -> Option<&Ouvindo> {
+        self.ouvindo.as_ref()
+    }
+
+    /// "Próxima" antes de a faixa contar como ouvida: um pulo.
+    pub fn contar_pulo_se_preciso(&mut self) {
+        if let Some(o) = self.ouvindo.as_mut()
+            && !o.contada
+            && self.inst.posicao > 0.5
+        {
+            o.contada = true;
+            let motor = self.motor.clone();
+            let c = o.caminho.clone();
+            std::thread::spawn(move || {
+                let _ = motor.registrar_pulo(&c);
+            });
+        }
+    }
+}
+
+pub fn plural_faixas(n: usize) -> String {
+    if n == 1 {
+        "1 faixa".into()
+    } else {
+        format!("{n} faixas")
+    }
+}
+
+/// O que impede salvar as regras (texto pronto para mostrar), se houver.
+pub fn erro_nas_regras(r: &Regras) -> Option<String> {
+    for (i, x) in r.regras.iter().enumerate() {
+        match x.campo.tipo() {
+            TipoCampo::Numero | TipoCampo::Dias => {
+                if x.valor.trim().replace(',', ".").parse::<f64>().is_err() {
+                    return Some(format!("A regra {} precisa de um número.", i + 1));
+                }
+            }
+            TipoCampo::Texto => {
+                if x.valor.trim().is_empty() {
+                    return Some(format!("A regra {} está sem valor.", i + 1));
+                }
+            }
+            TipoCampo::SimNao => {}
+        }
+    }
+    if r.limite.is_some_and(|l| l.quanto == 0) {
+        return Some("O limite precisa ser maior que zero.".into());
+    }
+    None
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn regras_sem_valor_nao_salvam() {
+        let mut r = Regras::default();
+        assert_eq!(erro_nas_regras(&r), None);
+        r.regras[0].valor = "três".into();
+        assert!(erro_nas_regras(&r).unwrap().contains("número"));
+        r.regras[0] = Regra {
+            campo: Campo::Artista,
+            op: Op::Contem,
+            valor: " ".into(),
+        };
+        assert!(erro_nas_regras(&r).unwrap().contains("sem valor"));
+        r.regras[0].valor = "Björk".into();
+        r.limite = Some(Limite {
+            quanto: 0,
+            medida: Medida::Faixas,
+        });
+        assert!(erro_nas_regras(&r).unwrap().contains("limite"));
+    }
+
+    #[test]
+    fn arvore_esconde_o_que_esta_em_pasta_fechada() {
+        let mut l = Listas {
+            pastas: vec![
+                PastaPlaylist {
+                    id: 1,
+                    nome: "Rock".into(),
+                    pai: None,
+                },
+                PastaPlaylist {
+                    id: 2,
+                    nome: "Anos 80".into(),
+                    pai: Some(1),
+                },
+            ],
+            ..Default::default()
+        };
+        let pl = |id, nome: &str, pasta| Playlist {
+            id,
+            nome: nome.into(),
+            pasta,
+            regras: String::new(),
+            criada: 0,
+            modificada: 0,
+            faixas: 0,
+        };
+        l.playlists = vec![
+            pl(10, "Zebra", None),
+            pl(11, "abacaxi", None),
+            pl(12, "Dentro", Some(2)),
+        ];
+        // fechada: só a pasta e as playlists da raiz (ordem sem caixa)
+        assert_eq!(
+            l.arvore(),
+            vec![
+                (0, NoArvore::Pasta(1)),
+                (0, NoArvore::Playlist(11)),
+                (0, NoArvore::Playlist(10))
+            ]
+        );
+        l.abertas.insert(1);
+        l.abertas.insert(2);
+        assert_eq!(
+            l.arvore(),
+            vec![
+                (0, NoArvore::Pasta(1)),
+                (1, NoArvore::Pasta(2)),
+                (2, NoArvore::Playlist(12)),
+                (0, NoArvore::Playlist(11)),
+                (0, NoArvore::Playlist(10))
+            ]
+        );
+        assert_eq!(l.pastas_em_ordem().len(), 2);
+    }
+}

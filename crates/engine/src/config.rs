@@ -15,6 +15,7 @@ pub struct Config {
     pub biblioteca: Biblioteca,
     pub audio: Audio,
     pub interface: Interface,
+    pub avaliacao: Avaliacao,
     pub logs: Logs,
 }
 
@@ -92,6 +93,29 @@ pub struct Biblioteca {
     pub calma_ms: u64,
 }
 
+/// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Avaliacao {
+    /// Mostra as estrelas nas listas e no tocando agora.
+    pub mostrar_estrelas: bool,
+    /// Mostra o coração ("amei").
+    pub mostrar_amei: bool,
+    /// Grava as estrelas também nos arquivos (RATING nos FLAC/Ogg, POPM nos MP3/WAV). Desligado por
+    /// padrão, como no Dopamine: mexer nos arquivos é escolha do usuário.
+    pub gravar_nos_arquivos: bool,
+}
+
+impl Default for Avaliacao {
+    fn default() -> Self {
+        Self {
+            mostrar_estrelas: true,
+            mostrar_amei: true,
+            gravar_nos_arquivos: false,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Logs {
@@ -108,6 +132,7 @@ impl Default for Config {
             biblioteca: Biblioteca::default(),
             audio: Audio::default(),
             interface: Interface::default(),
+            avaliacao: Avaliacao::default(),
             logs: Logs::default(),
         }
     }

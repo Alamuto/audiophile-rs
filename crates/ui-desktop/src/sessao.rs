@@ -23,6 +23,8 @@ pub struct Sessao {
     pub faixas_desc: bool,
     /// painel do "Tocando agora": `letra` ou `fila`
     pub painel: String,
+    /// playlist aberta na tela de playlists (0: nenhuma)
+    pub playlist: i64,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -66,6 +68,7 @@ mod testes {
             coluna_faixas: "duracao".into(),
             faixas_desc: true,
             painel: "fila".into(),
+            playlist: 7,
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

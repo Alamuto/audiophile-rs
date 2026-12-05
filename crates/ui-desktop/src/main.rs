@@ -26,6 +26,7 @@ mod assets;
 mod capa;
 mod capas_lru;
 mod cor;
+mod listas;
 mod mini;
 mod mola;
 mod pacote;
@@ -50,7 +51,10 @@ fn tem(nome: &str) -> bool {
 }
 
 fn main() {
-    let locais = engine::Locais::padrao();
+    // `--portatil PASTA`: banco, config e sessão numa pasta só (capturas e testes sem tocar nos dados reais)
+    let locais = arg("--portatil")
+        .map(|d| engine::Locais::em(std::path::Path::new(&d)))
+        .unwrap_or_else(engine::Locais::padrao);
     let motor = match engine::Motor::abrir(locais) {
         Ok(m) => m,
         Err(e) => {
@@ -70,6 +74,8 @@ fn main() {
     let filtro = arg("--filtro");
     let menu_ordem = tem("--menu-ordem");
     let menu_ctx = tem("--menu-ctx");
+    // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
+    let abrir = arg("--abrir");
     let arquivo = arg("--arquivo");
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
@@ -119,6 +125,7 @@ fn main() {
                     me.sincronizar_filtro(window, cx);
                     me.album_inicial = album;
                     me.menu_inicial = menu_ctx;
+                    me.abrir_inicial = abrir.clone();
                     if menu_ordem {
                         me.executar(&app::Acao::AlternarMenuOrdem, window, cx);
                     }

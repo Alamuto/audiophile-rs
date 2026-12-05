@@ -36,18 +36,20 @@ pub enum Tela {
     Generos,
     Faixas,
     Pastas,
+    Playlists,
     Tocando,
     Config,
 }
 
 impl Tela {
-    pub const TODAS: [Tela; 8] = [
+    pub const TODAS: [Tela; 9] = [
         Tela::Inicio,
         Tela::Albuns,
         Tela::Artistas,
         Tela::Generos,
         Tela::Faixas,
         Tela::Pastas,
+        Tela::Playlists,
         Tela::Tocando,
         Tela::Config,
     ];
@@ -68,6 +70,7 @@ impl Tela {
             Tela::Generos => "Gêneros",
             Tela::Faixas => "Faixas",
             Tela::Pastas => "Pastas",
+            Tela::Playlists => "Playlists",
             Tela::Tocando => "Tocando agora",
             Tela::Config => "Configurações",
         }
@@ -81,6 +84,7 @@ impl Tela {
             Tela::Generos => "generos",
             Tela::Faixas => "faixas",
             Tela::Pastas => "pastas",
+            Tela::Playlists => "playlists",
             Tela::Tocando => "tocando",
             Tela::Config => "config",
         }
@@ -98,6 +102,7 @@ impl Tela {
             Tela::Generos => "tags",
             Tela::Faixas => "list-music",
             Tela::Pastas => "folder-open",
+            Tela::Playlists => "library",
             Tela::Tocando => "audio-lines",
             Tela::Config => "settings",
         }
@@ -112,7 +117,8 @@ impl Tela {
             Tela::Generos => "Ctrl 4",
             Tela::Faixas => "Ctrl 5",
             Tela::Pastas => "Ctrl 6",
-            Tela::Tocando => "Ctrl 7",
+            Tela::Playlists => "Ctrl 7",
+            Tela::Tocando => "Ctrl 8",
             Tela::Config => "Ctrl ,",
         }
     }
@@ -217,6 +223,8 @@ pub enum Acao {
     AlternarCapaCheia,
     AlternarMini,
     SeguirLetra,
+    // R2.5
+    Lista(crate::listas::AcaoLista),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -248,6 +256,8 @@ pub struct MenuCtx {
     pub faixa: Option<i64>,
     pub artista: Option<String>,
     pub caminho: Option<String>,
+    /// linhas da playlist aberta a que o menu se refere ("Tirar desta playlist")
+    pub posicoes: Vec<usize>,
     pub x: f32,
     pub y: f32,
 }
@@ -411,6 +421,14 @@ pub struct Casca {
     /// colunas das grades no último quadro (para as setas para cima e para baixo)
     pub colunas: HashMap<Tela, usize>,
     pub tique_agendado: bool,
+
+    // R2.5
+    pub listas: crate::listas::Listas,
+    /// o campo de nome dos diálogos de playlist (e do editor de regras)
+    pub nome_lista: Entity<InputState>,
+    pub ouvindo: Option<crate::listas::Ouvindo>,
+    /// capturas: o que abrir quando a coleção chegar (`--abrir`)
+    pub abrir_inicial: Option<String>,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -526,6 +544,7 @@ impl Casca {
             }
         });
         let capas_lru = cx.new(|_| CapasLru::novo(320));
+        let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder("Nome"));
 
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
@@ -637,6 +656,14 @@ impl Casca {
             cursor_visivel: false,
             colunas: HashMap::new(),
             tique_agendado: false,
+            listas: crate::listas::Listas {
+                sel: (sessao.playlist > 0).then_some(sessao.playlist),
+                semente: crate::listas::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,
+                ..Default::default()
+            },
+            nome_lista,
+            ouvindo: None,
+            abrir_inicial: None,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
@@ -666,6 +693,8 @@ impl Casca {
                         me.colecao = Some(Arc::new(c));
                         me.colecao_ms = Some(ms);
                         me.vistas = Vistas::default();
+                        me.indexar_caminhos();
+                        me.recarregar_listas();
                         if let Some(n) = me.album_inicial.take()
                             && let Some(&a) = me.vista_albuns().get(n)
                         {
@@ -1160,12 +1189,16 @@ impl Casca {
             }
             Acao::AlternarMini => crate::mini::alternar(self, window, cx),
             Acao::SeguirLetra => self.letra_manual_ate = None,
+            Acao::Lista(l) => self.executar_lista(l, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);
             }
             Acao::TocarPausar => self.player.alternar(),
-            Acao::Proxima => self.player.proxima(),
+            Acao::Proxima => {
+                self.contar_pulo_se_preciso();
+                self.player.proxima();
+            }
             Acao::Anterior => self.player.anterior(),
             Acao::AlternarAleatorio => {
                 let a = !self.inst.aleatorio;
@@ -1440,9 +1473,32 @@ impl Casca {
             faixa: Some(f.id),
             artista,
             caminho: Some(f.caminho.clone()),
+            posicoes: Vec::new(),
             x,
             y,
         });
+        self.listas.pagina_menu = false;
+        self.alvo("menu_ctx", "snappy", 1.0);
+    }
+
+    /// Menu de contexto de um conjunto de faixas (artista, gênero, pasta).
+    pub fn menu_de_faixas(&mut self, titulo: String, faixas: &[usize], artista: Option<String>, x: f32, y: f32) {
+        let Some(c) = &self.colecao else { return };
+        if faixas.is_empty() {
+            return;
+        }
+        let ids: Vec<i64> = faixas.iter().map(|&i| c.faixas[i].id).collect();
+        self.menu = Some(MenuCtx {
+            titulo,
+            ids,
+            faixa: None,
+            artista,
+            caminho: None,
+            posicoes: Vec::new(),
+            x,
+            y,
+        });
+        self.listas.pagina_menu = false;
         self.alvo("menu_ctx", "snappy", 1.0);
     }
 
@@ -1458,9 +1514,11 @@ impl Casca {
             faixa: primeira.map(|f| f.id),
             artista: Some(a.artista.clone()),
             caminho: primeira.map(|f| f.caminho.clone()),
+            posicoes: Vec::new(),
             x,
             y,
         });
+        self.listas.pagina_menu = false;
         self.alvo("menu_ctx", "snappy", 1.0);
     }
 
@@ -1593,6 +1651,7 @@ impl Casca {
     }
 
     fn fechar_menu(&mut self) {
+        self.listas.pagina_menu = false;
         if self.menu.is_some() {
             self.menu = None;
             self.alvo("menu_ctx", "snappy", 0.0);
@@ -1736,6 +1795,9 @@ impl Casca {
             if self.inst.faixa.is_none() && self.atual.is_none() {
                 self.mostrar_da_fila(cx);
             }
+            if self.inst.estado == Estado::Tocando {
+                self.acompanhar_ouvida(cx);
+            }
         }
         if let Some(e) = erros.pop() {
             self.avisar(e, true);
@@ -1824,6 +1886,7 @@ impl Casca {
             coluna_faixas: self.coluna_faixas.chave().into(),
             faixas_desc: self.faixas_desc,
             painel: self.painel.chave().into(),
+            playlist: self.listas.sel.unwrap_or(0),
         };
         let _ = s.gravar(&self.motor.locais().dados);
         let vol = (i.volume * 100.0).round() as u8;
@@ -1911,6 +1974,72 @@ impl Casca {
             atalho: Some("Ctrl R"),
             acao: Acao::CiclarRepetir,
         });
+        {
+            use crate::listas::AcaoLista as L;
+            let pasta = self.pasta_da_selecao();
+            let mut p = |icone, titulo: &str, detalhe: String, acao| {
+                v.push(ItemPaleta {
+                    secao: "Playlists",
+                    icone,
+                    titulo: titulo.into(),
+                    detalhe,
+                    atalho: None,
+                    acao: Acao::Lista(acao),
+                })
+            };
+            p(
+                "list-plus",
+                "Nova playlist",
+                String::new(),
+                L::NovaPlaylist {
+                    pasta,
+                    caminhos: Vec::new(),
+                },
+            );
+            p(
+                "sparkles",
+                "Nova lista inteligente",
+                "regras que se atualizam sozinhas".into(),
+                L::NovaInteligente { pasta, modelo: None },
+            );
+            p(
+                "folder-plus",
+                "Nova pasta de playlists",
+                String::new(),
+                L::NovaPasta { pai: None },
+            );
+            p(
+                "download",
+                "Importar playlist",
+                "M3U8, XSPF, CSV, JSON, TXT".into(),
+                L::Importar,
+            );
+            p(
+                "upload",
+                "Fazer backup das estrelas e do “amei”",
+                "salva um JSON".into(),
+                L::ExportarAvaliacoes,
+            );
+            p(
+                "download",
+                "Restaurar backup das estrelas e do “amei”",
+                String::new(),
+                L::ImportarAvaliacoes,
+            );
+            let mut pls: Vec<_> = self.listas.playlists.iter().collect();
+            pls.sort_by_key(|x| dobrar(&x.nome));
+            for pl in pls {
+                let n = self.listas.total(pl);
+                v.push(ItemPaleta {
+                    secao: "Playlists",
+                    icone: if pl.regras.is_empty() { "list-music" } else { "sparkles" },
+                    titulo: pl.nome.clone(),
+                    detalhe: crate::listas::plural_faixas(n),
+                    atalho: None,
+                    acao: Acao::Lista(L::Selecionar(pl.id)),
+                });
+            }
+        }
         for tl in Tela::TODAS {
             v.push(ItemPaleta {
                 secao: "Ir para",

@@ -20,6 +20,7 @@ pub const MODULE: &str = "core-store";
 const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0001_biblioteca.sql"),
     include_str!("../migracoes/0002_alicerces.sql"),
+    include_str!("../migracoes/0003_playlists.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -228,6 +229,35 @@ pub struct Contagens {
     pub com_erro: u64,
     pub bytes: u64,
     pub duracao_ms: u64,
+}
+
+/// Uma pasta de playlists (pode estar dentro de outra).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PastaPlaylist {
+    pub id: i64,
+    pub nome: String,
+    pub pai: Option<i64>,
+}
+
+/// Uma playlist; `regras` não vazio marca uma lista inteligente (JSON).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Playlist {
+    pub id: i64,
+    pub nome: String,
+    pub pasta: Option<i64>,
+    pub regras: String,
+    pub criada: i64,
+    pub modificada: i64,
+    /// faixas guardadas (0 nas inteligentes, que são calculadas)
+    pub faixas: usize,
+}
+
+/// A avaliação e o "amei" de uma faixa, para o backup das avaliações.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct AvaliacaoSalva {
+    pub caminho: String,
+    pub nota: u32,
+    pub amada: bool,
 }
 
 pub struct Banco {
@@ -627,6 +657,231 @@ impl Banco {
             .collect::<Result<_, _>>()?;
         Ok(v)
     }
+
+    // ------------------------------------------------------------------ avaliação e uso
+
+    /// Muda as estrelas (0 a 5) das faixas; devolve quantas mudaram.
+    pub fn definir_nota(&mut self, caminhos: &[String], nota: u32) -> Res<usize> {
+        let tx = self.conn.transaction()?;
+        let mut n = 0;
+        {
+            let mut st = tx.prepare_cached("UPDATE faixas SET nota = ?1 WHERE caminho = ?2")?;
+            for c in caminhos {
+                n += st.execute(params![nota.min(5), c])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
+    /// Marca ou desmarca o "amei".
+    pub fn definir_amada(&mut self, caminhos: &[String], amada: bool) -> Res<usize> {
+        let tx = self.conn.transaction()?;
+        let mut n = 0;
+        {
+            let mut st = tx.prepare_cached("UPDATE faixas SET amada = ?1 WHERE caminho = ?2")?;
+            for c in caminhos {
+                n += st.execute(params![amada as i64, c])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
+    /// Conta uma reprodução completa (metade da faixa ou 4 minutos, a regra do scrobbling).
+    pub fn contar_reproducao(&self, caminho: &str, quando_s: i64) -> Res<()> {
+        self.conn.execute(
+            "UPDATE faixas SET tocada_vezes = tocada_vezes + 1, tocada_em = ?2 WHERE caminho = ?1",
+            params![caminho, quando_s],
+        )?;
+        Ok(())
+    }
+
+    /// Conta um pulo (a faixa trocada antes de contar como ouvida).
+    pub fn contar_pulo(&self, caminho: &str) -> Res<()> {
+        self.conn.execute(
+            "UPDATE faixas SET pulada_vezes = pulada_vezes + 1 WHERE caminho = ?1",
+            [caminho],
+        )?;
+        Ok(())
+    }
+
+    /// Todas as faixas com estrelas ou "amei" (backup das avaliações).
+    pub fn avaliacoes(&self) -> Res<Vec<AvaliacaoSalva>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, nota, amada FROM faixas WHERE nota > 0 OR amada <> 0 ORDER BY caminho")?;
+        let v = st
+            .query_map([], |r| {
+                Ok(AvaliacaoSalva {
+                    caminho: r.get(0)?,
+                    nota: r.get(1)?,
+                    amada: r.get::<_, i64>(2)? != 0,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Restaura um backup: só faixas que existem no banco mudam; devolve quantas.
+    pub fn restaurar_avaliacoes(&mut self, v: &[AvaliacaoSalva]) -> Res<usize> {
+        let tx = self.conn.transaction()?;
+        let mut n = 0;
+        {
+            let mut st = tx.prepare_cached("UPDATE faixas SET nota = ?1, amada = ?2 WHERE caminho = ?3")?;
+            for a in v {
+                n += st.execute(params![a.nota.min(5), a.amada as i64, a.caminho])?;
+            }
+        }
+        tx.commit()?;
+        Ok(n)
+    }
+
+    // ------------------------------------------------------------------ playlists
+
+    pub fn pastas_playlist(&self) -> Res<Vec<PastaPlaylist>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT id, nome, pai FROM pastas_playlist ORDER BY nome COLLATE NOCASE")?;
+        let v = st
+            .query_map([], |r| {
+                Ok(PastaPlaylist {
+                    id: r.get(0)?,
+                    nome: r.get(1)?,
+                    pai: r.get(2)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    pub fn criar_pasta_playlist(&self, nome: &str, pai: Option<i64>) -> Res<i64> {
+        self.conn.execute(
+            "INSERT INTO pastas_playlist (nome, pai, criada) VALUES (?1, ?2, ?3)",
+            params![nome, pai, agora_s()],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn renomear_pasta_playlist(&self, id: i64, nome: &str) -> Res<()> {
+        self.conn
+            .execute("UPDATE pastas_playlist SET nome = ?1 WHERE id = ?2", params![nome, id])?;
+        Ok(())
+    }
+
+    /// Apaga a pasta com tudo dentro (subpastas e playlists).
+    pub fn apagar_pasta_playlist(&self, id: i64) -> Res<()> {
+        self.conn.execute("DELETE FROM pastas_playlist WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    pub fn playlists(&self) -> Res<Vec<Playlist>> {
+        let mut st = self.conn.prepare(
+            "SELECT p.id, p.nome, p.pasta, p.regras, p.criada, p.modificada,
+                    (SELECT COUNT(*) FROM playlist_faixas f WHERE f.playlist = p.id)
+               FROM playlists p ORDER BY p.nome COLLATE NOCASE",
+        )?;
+        let v = st
+            .query_map([], |r| {
+                Ok(Playlist {
+                    id: r.get(0)?,
+                    nome: r.get(1)?,
+                    pasta: r.get(2)?,
+                    regras: r.get(3)?,
+                    criada: r.get(4)?,
+                    modificada: r.get(5)?,
+                    faixas: r.get::<_, i64>(6)? as usize,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Cria uma playlist (com `regras` não vazio, uma lista inteligente) e devolve o id.
+    pub fn criar_playlist(&self, nome: &str, pasta: Option<i64>, regras: &str) -> Res<i64> {
+        let agora = agora_s();
+        self.conn.execute(
+            "INSERT INTO playlists (nome, pasta, regras, criada, modificada) VALUES (?1, ?2, ?3, ?4, ?4)",
+            params![nome, pasta, regras, agora],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn renomear_playlist(&self, id: i64, nome: &str) -> Res<()> {
+        self.conn.execute(
+            "UPDATE playlists SET nome = ?1, modificada = ?3 WHERE id = ?2",
+            params![nome, id, agora_s()],
+        )?;
+        Ok(())
+    }
+
+    pub fn mover_playlist(&self, id: i64, pasta: Option<i64>) -> Res<()> {
+        self.conn
+            .execute("UPDATE playlists SET pasta = ?1 WHERE id = ?2", params![pasta, id])?;
+        Ok(())
+    }
+
+    pub fn definir_regras(&self, id: i64, regras: &str) -> Res<()> {
+        self.conn.execute(
+            "UPDATE playlists SET regras = ?1, modificada = ?3 WHERE id = ?2",
+            params![regras, id, agora_s()],
+        )?;
+        Ok(())
+    }
+
+    pub fn apagar_playlist(&self, id: i64) -> Res<()> {
+        self.conn.execute("DELETE FROM playlists WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    /// Os caminhos da playlist, na ordem dela.
+    pub fn faixas_da_playlist(&self, id: i64) -> Res<Vec<String>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho FROM playlist_faixas WHERE playlist = ?1 ORDER BY posicao")?;
+        let v = st.query_map([id], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Troca todas as faixas da playlist (reordenar, remover, importar: tudo passa por aqui).
+    pub fn definir_faixas_da_playlist(&mut self, id: i64, caminhos: &[String]) -> Res<()> {
+        let agora = agora_s();
+        let tx = self.conn.transaction()?;
+        // guarda quando cada caminho entrou, para não perder a data ao reordenar
+        let antigas: HashMap<String, i64> = {
+            let mut st = tx.prepare("SELECT caminho, adicionada FROM playlist_faixas WHERE playlist = ?1")?;
+            st.query_map([id], |r| Ok((r.get(0)?, r.get(1)?)))?
+                .collect::<Result<_, _>>()?
+        };
+        tx.execute("DELETE FROM playlist_faixas WHERE playlist = ?1", [id])?;
+        {
+            let mut st = tx.prepare_cached(
+                "INSERT INTO playlist_faixas (playlist, posicao, caminho, adicionada) VALUES (?1, ?2, ?3, ?4)",
+            )?;
+            for (i, c) in caminhos.iter().enumerate() {
+                st.execute(params![id, i as i64, c, antigas.get(c).copied().unwrap_or(agora)])?;
+            }
+        }
+        tx.execute("UPDATE playlists SET modificada = ?2 WHERE id = ?1", params![id, agora])?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Põe faixas no fim da playlist; devolve quantas entraram (as repetidas também entram, como no
+    /// Dopamine, a menos que `sem_repetir`).
+    pub fn adicionar_a_playlist(&mut self, id: i64, caminhos: &[String], sem_repetir: bool) -> Res<usize> {
+        let mut atuais = self.faixas_da_playlist(id)?;
+        let ja: HashSet<String> = if sem_repetir {
+            atuais.iter().cloned().collect()
+        } else {
+            HashSet::new()
+        };
+        let novos: Vec<String> = caminhos.iter().filter(|c| !ja.contains(*c)).cloned().collect();
+        let n = novos.len();
+        atuais.extend(novos);
+        self.definir_faixas_da_playlist(id, &atuais)?;
+        Ok(n)
+    }
 }
 
 fn migrar(conn: &mut Connection) -> Res<()> {
@@ -688,7 +943,7 @@ fn gravar(tx: &Transaction, pasta_id: i64, f: &Faixa) -> Res<()> {
                 album=excluded.album, generos=excluded.generos, compositores=excluded.compositores,
                 regente=excluded.regente, faixa_numero=excluded.faixa_numero, faixa_total=excluded.faixa_total,
                 disco_numero=excluded.disco_numero, disco_total=excluded.disco_total, ano=excluded.ano,
-                bpm=excluded.bpm, tem_letra=excluded.tem_letra, nota=excluded.nota, formato=excluded.formato,
+                bpm=excluded.bpm, tem_letra=excluded.tem_letra, nota=CASE WHEN excluded.nota > 0 THEN excluded.nota ELSE faixas.nota END, formato=excluded.formato,
                 duracao_ms=excluded.duracao_ms, kbps=excluded.kbps, taxa=excluded.taxa, bits=excluded.bits,
                 canais=excluded.canais, rg_faixa_ganho=excluded.rg_faixa_ganho,
                 rg_faixa_pico=excluded.rg_faixa_pico, rg_album_ganho=excluded.rg_album_ganho,
@@ -798,6 +1053,64 @@ mod testes {
         )
         .unwrap();
         (b, p)
+    }
+
+    #[test]
+    fn playlists_e_pastas() {
+        let (mut b, _) = banco_com_tres();
+        let pasta = b.criar_pasta_playlist("Estudo", None).unwrap();
+        let id = b.criar_playlist("Foco", Some(pasta), "").unwrap();
+        let c = |s: &str| s.to_owned();
+        b.adicionar_a_playlist(id, &[c("D:\\m\\a\\01.flac"), c("D:\\m\\b\\01.flac")], false)
+            .unwrap();
+        // repetida entra por padrão; com sem_repetir não
+        assert_eq!(b.adicionar_a_playlist(id, &[c("D:\\m\\a\\01.flac")], true).unwrap(), 0);
+        assert_eq!(b.adicionar_a_playlist(id, &[c("D:\\m\\a\\01.flac")], false).unwrap(), 1);
+        let mut f = b.faixas_da_playlist(id).unwrap();
+        assert_eq!(f.len(), 3);
+        f.swap(0, 1);
+        b.definir_faixas_da_playlist(id, &f).unwrap();
+        assert_eq!(b.faixas_da_playlist(id).unwrap()[0], "D:\\m\\b\\01.flac");
+        let ps = b.playlists().unwrap();
+        assert_eq!(
+            (ps[0].nome.as_str(), ps[0].pasta, ps[0].faixas),
+            ("Foco", Some(pasta), 3)
+        );
+        // apagar a pasta leva a playlist e as faixas dela
+        b.apagar_pasta_playlist(pasta).unwrap();
+        assert!(b.playlists().unwrap().is_empty());
+        assert!(b.faixas_da_playlist(id).unwrap().is_empty());
+    }
+
+    #[test]
+    fn notas_amei_backup_e_varredura_que_nao_apaga_a_nota() {
+        let (mut b, p) = banco_com_tres();
+        let a = "D:\\m\\a\\01.flac".to_owned();
+        assert_eq!(b.definir_nota(std::slice::from_ref(&a), 4).unwrap(), 1);
+        b.definir_amada(std::slice::from_ref(&a), true).unwrap();
+        // o arquivo mudou e foi relido sem nota nas tags: a nota do banco fica
+        let mut f = faixa(&a, "Airbag", "Radiohead", "OK Computer");
+        f.modificado_ns = 2;
+        b.gravar_faixas(p, &[f]).unwrap();
+        let backup = b.avaliacoes().unwrap();
+        assert_eq!(
+            backup,
+            vec![AvaliacaoSalva {
+                caminho: a.clone(),
+                nota: 4,
+                amada: true
+            }]
+        );
+        b.definir_nota(std::slice::from_ref(&a), 0).unwrap();
+        b.definir_amada(std::slice::from_ref(&a), false).unwrap();
+        assert!(b.avaliacoes().unwrap().is_empty());
+        assert_eq!(b.restaurar_avaliacoes(&backup).unwrap(), 1);
+        assert_eq!(b.avaliacoes().unwrap(), backup);
+        b.contar_reproducao(&a, 1_000).unwrap();
+        b.contar_reproducao(&a, 2_000).unwrap();
+        let l = b.linhas_colecao().unwrap();
+        let x = l.iter().find(|x| x.caminho == a).unwrap();
+        assert_eq!((x.tocada_vezes, x.tocada_em, x.nota, x.amada), (2, 2_000, 4, true));
     }
 
     #[test]
@@ -922,7 +1235,7 @@ mod testes {
     #[test]
     fn alicerces_creditos_historico_e_extras() {
         let (mut b, p) = banco_com_tres();
-        assert_eq!(b.versao().unwrap(), 2);
+        assert_eq!(b.versao().unwrap(), MIGRACOES.len() as u32);
         let mut f = faixa(r"D:\m\c\01.flac", "Teo", "Miles Davis", "Someday");
         f.creditos = vec![
             Credito {

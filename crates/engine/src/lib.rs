@@ -91,6 +91,8 @@ pub enum Erro {
     Observar(#[from] observar::ErroObservar),
     #[error("disco: {0}")]
     Disco(#[from] std::io::Error),
+    #[error("{0}")]
+    Arquivo(String),
 }
 
 pub type Res<T> = Result<T, Erro>;
@@ -277,6 +279,114 @@ impl Motor {
             },
         )?;
         Ok(obs)
+    }
+
+    // ------------------------------------------------------------------ avaliação (R2.5)
+
+    /// Dá estrelas (0 apaga) às faixas. Com `avaliacao.gravar_nos_arquivos`, grava também em cada
+    /// arquivo; devolve os que não deu para gravar (formato sem suporte, arquivo só de leitura), com
+    /// o motivo. A nota do banco muda de qualquer jeito.
+    pub fn avaliar(&self, caminhos: &[String], estrelas: u32) -> Res<Vec<(String, String)>> {
+        self.banco().definir_nota(caminhos, estrelas)?;
+        let mut falhas = Vec::new();
+        if self.config().avaliacao.gravar_nos_arquivos {
+            for c in caminhos {
+                if let Err(e) = core_library::avaliacao::gravar_estrelas(Path::new(c), estrelas) {
+                    warn!(arquivo = %c, erro = %e, "avaliação não gravada no arquivo");
+                    falhas.push((c.clone(), e.to_string()));
+                }
+            }
+        }
+        info!(faixas = caminhos.len(), estrelas, falhas = falhas.len(), "avaliação");
+        Ok(falhas)
+    }
+
+    pub fn amar(&self, caminhos: &[String], amada: bool) -> Res<()> {
+        self.banco().definir_amada(caminhos, amada)?;
+        Ok(())
+    }
+
+    /// Guarda as avaliações e os "amei" num JSON (Dopamine: backup das avaliações).
+    pub fn exportar_avaliacoes(&self, destino: &Path) -> Res<usize> {
+        let v = self.banco().avaliacoes()?;
+        let json = serde_json::to_string_pretty(&v).map_err(|e| Erro::Arquivo(e.to_string()))?;
+        std::fs::write(destino, json)?;
+        Ok(v.len())
+    }
+
+    /// Restaura um backup de avaliações; devolve quantas faixas da coleção mudaram.
+    pub fn importar_avaliacoes(&self, origem: &Path) -> Res<usize> {
+        let texto = std::fs::read_to_string(origem)?;
+        let v: Vec<core_store::AvaliacaoSalva> = serde_json::from_str(&texto)
+            .map_err(|e| Erro::Arquivo(format!("o arquivo não é um backup de avaliações: {e}")))?;
+        Ok(self.banco().restaurar_avaliacoes(&v)?)
+    }
+
+    /// Uma reprodução ouvida (metade da faixa ou 4 minutos): conta e vai para o histórico.
+    pub fn registrar_ouvida(&self, r: &core_store::Reproducao) -> Res<()> {
+        let b = self.banco();
+        b.contar_reproducao(&r.caminho, r.quando)?;
+        b.registrar_reproducao(r)?;
+        Ok(())
+    }
+
+    pub fn registrar_pulo(&self, caminho: &str) -> Res<()> {
+        self.banco().contar_pulo(caminho)?;
+        Ok(())
+    }
+
+    // ------------------------------------------------------------------ playlists (R2.5)
+
+    /// Grava a playlist num arquivo; o formato vem da extensão do destino.
+    pub fn exportar_playlist(
+        &self,
+        nome: &str,
+        faixas: &[core_library::playlist_io::Entrada],
+        destino: &Path,
+    ) -> Res<()> {
+        use core_library::playlist_io::{Formato, exportar};
+        let formato = Formato::do_caminho(destino)
+            .ok_or_else(|| Erro::Arquivo("use .m3u8, .xspf, .csv, .json ou .txt".into()))?;
+        std::fs::write(destino, exportar(nome, faixas, formato, Some(destino)))?;
+        info!(destino = %destino.display(), faixas = faixas.len(), "playlist exportada");
+        Ok(())
+    }
+
+    /// Lê um arquivo de playlist, acha as faixas na coleção e cria a playlist com elas (o nome vem do
+    /// arquivo). Devolve o id criado e o que não foi achado.
+    pub fn importar_playlist(
+        &self,
+        origem: &Path,
+        colecao: &core_library::colecao::Colecao,
+        pasta: Option<i64>,
+    ) -> Res<(i64, core_library::playlist_io::Importada)> {
+        use core_library::playlist_io::{Formato, NaColecao, ler, resolver};
+        let formato =
+            Formato::do_caminho(origem).ok_or_else(|| Erro::Arquivo("formato de playlist desconhecido".into()))?;
+        let bytes = std::fs::read(origem)?;
+        // M3U antigo costuma vir em Latin-1
+        let texto = String::from_utf8(bytes.clone()).unwrap_or_else(|_| bytes.iter().map(|&b| b as char).collect());
+        let (nome, entradas) = ler(&texto, formato, Some(origem));
+        let r = resolver(
+            nome,
+            &entradas,
+            colecao.faixas.iter().map(|f| NaColecao {
+                caminho: &f.caminho,
+                titulo: f.titulo_ou_arquivo(),
+                artistas: &f.artistas,
+            }),
+        );
+        let nome = r
+            .nome
+            .clone()
+            .filter(|n| !n.trim().is_empty())
+            .or_else(|| origem.file_stem().map(|s| s.to_string_lossy().into_owned()))
+            .unwrap_or_else(|| "Playlist importada".into());
+        let mut b = self.banco();
+        let id = b.criar_playlist(&nome, pasta, "")?;
+        b.definir_faixas_da_playlist(id, &r.caminhos)?;
+        info!(origem = %origem.display(), achadas = r.caminhos.len(), faltando = r.faltando.len(), "playlist importada");
+        Ok((id, r))
     }
 
     pub fn buscar(&self, consulta: &str, limite: usize) -> Res<Vec<core_store::Achado>> {

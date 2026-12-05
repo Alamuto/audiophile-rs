@@ -64,6 +64,13 @@ impl Mola {
         (self.pos - self.alvo).abs() < self.tolerancia && self.vel.abs() < self.tolerancia * 10.0
     }
 
+    /// Põe a mola parada num ponto (para uma entrada recomeçar do zero antes de ir ao alvo).
+    pub fn saltar_para(&mut self, v: f32) {
+        self.pos = v;
+        self.alvo = v;
+        self.vel = 0.0;
+    }
+
     /// Movimento reduzido: vai direto ao destino.
     pub fn saltar(&mut self) {
         self.pos = self.alvo;

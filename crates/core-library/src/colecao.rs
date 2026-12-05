@@ -207,6 +207,8 @@ pub enum ColunaFaixa {
     Ano,
     Adicionada,
     Tocadas,
+    /// estrelas (R2.5)
+    Nota,
 }
 
 impl ColunaFaixa {
@@ -220,6 +222,7 @@ impl ColunaFaixa {
             ColunaFaixa::Ano => "ano",
             ColunaFaixa::Adicionada => "adicionada",
             ColunaFaixa::Tocadas => "tocadas",
+            ColunaFaixa::Nota => "nota",
         }
     }
 
@@ -233,6 +236,7 @@ impl ColunaFaixa {
             ColunaFaixa::Ano,
             ColunaFaixa::Adicionada,
             ColunaFaixa::Tocadas,
+            ColunaFaixa::Nota,
         ]
         .into_iter()
         .find(|c| c.chave() == s)
@@ -490,6 +494,7 @@ impl Colecao {
                 ColunaFaixa::Ano => f[x].ano.cmp(&f[y].ano),
                 ColunaFaixa::Adicionada => f[x].adicionada_em.cmp(&f[y].adicionada_em),
                 ColunaFaixa::Tocadas => f[x].tocada_vezes.cmp(&f[y].tocada_vezes),
+                ColunaFaixa::Nota => f[x].nota.cmp(&f[y].nota),
             };
             let o = if desc { o.reverse() } else { o };
             o.then_with(|| desempate(x, y))

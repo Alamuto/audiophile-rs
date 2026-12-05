@@ -151,6 +151,22 @@ impl Casca {
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)));
 
+        let (nota, amada) = self.avaliacao_de(&a.caminho);
+        let avaliar = div()
+            .mt(px(6.0))
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(self.estrelas_el(
+                SharedString::from("toc_estrelas"),
+                Rc::new(vec![a.caminho.clone()]),
+                nota,
+                18.0,
+                0.55,
+                v,
+                cx,
+            ))
+            .child(self.coracao_el("toc_amei", vec![a.caminho.clone()], amada, 18.0, v, cx));
         let esquerda = div()
             .w(px(esq_l))
             .flex_none()
@@ -200,6 +216,7 @@ impl Casca {
                     .child(tipo(div(), t().tipo.title1).line_clamp(2).child(a.titulo.clone()))
                     .child(artista)
                     .child(album)
+                    .child(avaliar)
                     .child(div().mt(px(14.0)).child(self.caminho_do_sinal(&a, v))),
             );
 
@@ -1089,42 +1106,195 @@ impl Casca {
         altura: f32,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
+        use crate::listas::AcaoLista;
         let k = self.v("menu_ctx", 0.0).clamp(0.0, 1.0);
         let m = self.menu.clone()?;
-        const W: f32 = 248.0;
-        let mut itens: Vec<(&'static str, &'static str, Acao)> = vec![
-            (
+        const W: f32 = 264.0;
+        const ITEM: f32 = 34.0;
+        let caminhos = self.caminhos_de_ids(&m.ids);
+        let pagina = self.listas.pagina_menu;
+        let kp = if pagina {
+            self.v("menu_pagina", 1.0).clamp(0.0, 1.0)
+        } else {
+            1.0
+        };
+
+        // (ícone, rótulo, ação, fecha o menu, separador antes, seta à direita)
+        let mut itens: Vec<(&'static str, String, Acao, bool, bool, bool)> = Vec::new();
+        if pagina {
+            itens.push((
+                "plus",
+                "Nova playlist…".into(),
+                Acao::Lista(AcaoLista::NovaPlaylist {
+                    pasta: None,
+                    caminhos: caminhos.clone(),
+                }),
+                false,
+                false,
+                false,
+            ));
+            let mut pls: Vec<(String, String, i64)> = self
+                .listas
+                .playlists
+                .iter()
+                .filter(|p| p.regras.is_empty())
+                .map(|p| {
+                    let pasta = p
+                        .pasta
+                        .and_then(|x| self.listas.pasta(x))
+                        .map(|x| x.nome.clone())
+                        .unwrap_or_default();
+                    (p.nome.clone(), pasta, p.id)
+                })
+                .collect();
+            pls.sort_by_key(|(n, _, _)| crate::app::dobrar(n));
+            for (i, (nome, pasta, id)) in pls.into_iter().enumerate() {
+                let rotulo = if pasta.is_empty() {
+                    nome
+                } else {
+                    format!("{nome}  ·  {pasta}")
+                };
+                itens.push((
+                    "list-music",
+                    rotulo,
+                    Acao::Lista(AcaoLista::AdicionarA {
+                        id,
+                        caminhos: caminhos.clone(),
+                    }),
+                    true,
+                    i == 0,
+                    false,
+                ));
+            }
+        } else {
+            itens.push((
                 "play",
-                "Tocar",
+                "Tocar".into(),
                 Acao::TocarIds {
                     ids: m.ids.clone(),
                     inicio: 0,
                     aleatorio: false,
                 },
-            ),
-            ("list-start", "Tocar a seguir", Acao::TocarEmSeguida(m.ids.clone())),
-            (
+                true,
+                false,
+                false,
+            ));
+            itens.push((
+                "list-start",
+                "Tocar a seguir".into(),
+                Acao::TocarEmSeguida(m.ids.clone()),
+                true,
+                false,
+                false,
+            ));
+            itens.push((
                 "list-end",
-                "Adicionar ao fim da fila",
+                "Adicionar ao fim da fila".into(),
                 Acao::AdicionarAFila(m.ids.clone()),
-            ),
-        ];
-        let separador = itens.len();
-        if let Some(id) = m.faixa {
-            itens.push(("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id)));
+                true,
+                false,
+                false,
+            ));
+            if !caminhos.is_empty() {
+                itens.push((
+                    "list-plus",
+                    "Adicionar à playlist".into(),
+                    Acao::Lista(AcaoLista::PaginaDoMenu(true)),
+                    false,
+                    true,
+                    true,
+                ));
+            }
+            if !m.posicoes.is_empty() {
+                itens.push((
+                    "circle-minus",
+                    "Tirar desta playlist".into(),
+                    Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())),
+                    true,
+                    caminhos.is_empty(),
+                    false,
+                ));
+            }
+            let mut primeiro = true;
+            let mut ir =
+                |icone, rotulo: &str, acao: Acao, itens: &mut Vec<(&'static str, String, Acao, bool, bool, bool)>| {
+                    itens.push((icone, rotulo.to_owned(), acao, true, primeiro, false));
+                    primeiro = false;
+                };
+            if let Some(id) = m.faixa {
+                ir("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id), &mut itens);
+            }
+            if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
+                ir(
+                    "user-round",
+                    "Ir para o artista",
+                    Acao::AbrirArtistaDoNome(a),
+                    &mut itens,
+                );
+            }
+            if let Some(c) = m.caminho.clone() {
+                ir("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c), &mut itens);
+            }
         }
-        if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
-            itens.push(("user-round", "Ir para o artista", Acao::AbrirArtistaDoNome(a)));
-        }
-        if let Some(c) = m.caminho.clone() {
-            itens.push(("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c)));
-        }
-        let alto = 44.0 + itens.len() as f32 * 34.0 + 12.0;
+
+        // avaliação: a nota comum (0 se diferem) e "amei" se todas são amadas
+        let avaliacao = (!pagina && !caminhos.is_empty()).then(|| {
+            let notas: Vec<(u32, bool)> = caminhos.iter().map(|c| self.avaliacao_de(c)).collect();
+            let nota = if notas.iter().all(|x| x.0 == notas[0].0) {
+                notas[0].0
+            } else {
+                0
+            };
+            let amada = notas.iter().all(|x| x.1);
+            (nota, amada)
+        });
+        let seps = itens.iter().filter(|x| x.4).count() as f32;
+        let alto_itens = itens.len() as f32 * ITEM + seps * 9.0;
+        let max_itens = (altura - 160.0).max(200.0);
+        let alto = 44.0 + alto_itens.min(max_itens) + 12.0 + if avaliacao.is_some() { 46.0 } else { 0.0 };
         let x = m.x.min(largura - W - 8.0).max(8.0);
         let y = if m.y + alto > altura - 8.0 {
             (m.y - alto).max(8.0)
         } else {
             m.y
+        };
+        let cabeca: AnyElement = if pagina {
+            let h = self.v("hm_voltar", 0.0);
+            tipo(div(), t().tipo.callout)
+                .id("menu_voltar")
+                .h(px(32.0))
+                .px(px(6.0))
+                .mb(px(4.0))
+                .rounded(px(t().raio.small))
+                .bg(v.ac_a(0.10 * h))
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .cursor_pointer()
+                .font_weight(peso(600.0))
+                .child(ico("chevron-left", 16.0, v.fraco()))
+                .child("Adicionar à playlist")
+                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    me.alvo("hm_voltar", "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(cx.listener(|me, _, w, cx| {
+                    me.executar(&Acao::Lista(AcaoLista::PaginaDoMenu(false)), w, cx);
+                }))
+                .into_any_element()
+        } else {
+            tipo(div(), t().tipo.caption)
+                .px(px(10.0))
+                .pt(px(6.0))
+                .pb(px(8.0))
+                .text_color(v.tenue())
+                .truncate()
+                .child(if m.ids.len() > 1 {
+                    format!("{} · {} faixas", m.titulo, m.ids.len())
+                } else {
+                    m.titulo.clone()
+                })
+                .into_any_element()
         };
         let mut caixa = div()
             .id("menu_ctx")
@@ -1142,25 +1312,58 @@ impl Casca {
             .flex()
             .flex_col()
             .occlude()
-            .child(
-                tipo(div(), t().tipo.caption)
-                    .px(px(10.0))
-                    .pt(px(6.0))
-                    .pb(px(8.0))
-                    .text_color(v.tenue())
-                    .truncate()
-                    .child(m.titulo.clone()),
+            .child(cabeca);
+        if let Some((nota, amada)) = avaliacao {
+            let estrelas = self.estrelas_el(
+                SharedString::from("menu_estrelas"),
+                Rc::new(caminhos.clone()),
+                nota,
+                16.0,
+                1.0,
+                v,
+                cx,
             );
-        for (i, (icone, rotulo, acao)) in itens.into_iter().enumerate() {
-            if i == separador && i > 0 {
-                caixa = caixa.child(div().h(px(1.0)).my(px(4.0)).bg(hsla(com_alfa(v.p.outline, 0.6))));
-            }
-            let chave = format!("hm{i}");
-            let h = self.v(&chave, 0.0);
+            let coracao = self.coracao_el("menu_amei", caminhos.clone(), amada, 16.0, v, cx);
             caixa = caixa.child(
+                div()
+                    .h(px(40.0))
+                    .mx(px(4.0))
+                    .mb(px(6.0))
+                    .px(px(6.0))
+                    .rounded(px(t().raio.small))
+                    .bg(hsla(com_alfa(v.p.text, 0.04)))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .child(estrelas)
+                    .child(coracao),
+            );
+        }
+        let mut lista = div()
+            .id("menu_lista")
+            .max_h(px(max_itens))
+            .overflow_y_scroll()
+            .flex()
+            .flex_col()
+            .opacity(kp)
+            .ml(px(if pagina { 10.0 * (1.0 - kp) } else { 0.0 }));
+        for (i, (icone, rotulo, acao, fecha, sep, seta)) in itens.into_iter().enumerate() {
+            if sep && i > 0 {
+                lista = lista.child(
+                    div()
+                        .h(px(1.0))
+                        .my(px(4.0))
+                        .flex_none()
+                        .bg(hsla(com_alfa(v.p.outline, 0.6))),
+                );
+            }
+            let chave = format!("hm{}{i}", if pagina { "p" } else { "" });
+            let h = self.v(&chave, 0.0);
+            lista = lista.child(
                 tipo(div(), t().tipo.callout)
-                    .id(("menu_item", i))
-                    .h(px(34.0))
+                    .id(("menu_item", i + if pagina { 1000 } else { 0 }))
+                    .h(px(ITEM))
+                    .flex_none()
                     .px(px(10.0))
                     .rounded(px(t().raio.small))
                     .bg(v.ac_a(0.12 * h))
@@ -1169,17 +1372,21 @@ impl Casca {
                     .gap(px(10.0))
                     .cursor_pointer()
                     .child(ico(icone, 15.0, if h > 0.5 { v.ac() } else { v.fraco() }))
-                    .child(rotulo)
+                    .child(div().flex_1().min_w_0().truncate().child(rotulo))
+                    .when(seta, |d| d.child(ico("chevron-right", 14.0, v.tenue())))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(cx.listener(move |me, _, w, cx| {
                         me.executar(&acao, w, cx);
-                        me.executar(&Acao::FecharMenu, w, cx);
+                        if fecha {
+                            me.executar(&Acao::FecharMenu, w, cx);
+                        }
                     })),
             );
         }
+        caixa = caixa.child(lista);
         Some(
             div()
                 .id("menu_fundo")

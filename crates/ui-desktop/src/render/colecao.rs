@@ -57,7 +57,7 @@ fn iniciais(nome: &str) -> String {
     }
 }
 
-fn duracao_longa(ms: u64) -> String {
+pub(super) fn duracao_longa(ms: u64) -> String {
     let min = ms / 60_000;
     if min >= 60 {
         format!("{} h {} min", min / 60, min % 60)
@@ -66,7 +66,7 @@ fn duracao_longa(ms: u64) -> String {
     }
 }
 
-fn plural(n: usize, um: &str, varios: &str) -> String {
+pub(super) fn plural(n: usize, um: &str, varios: &str) -> String {
     format!("{} {}", formatar_num(n as u64), if n == 1 { um } else { varios })
 }
 
@@ -300,7 +300,7 @@ impl Casca {
     }
 
     /// Enquanto a coleção monta: cartões que pulsam no lugar dos de verdade.
-    fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
+    pub(super) fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
         let a = 0.35 + 0.35 * pulso();
         let base = hsla(com_alfa(v.p.text, 0.06 + 0.04 * a));
         let cols = (((largura - 74.0) + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
@@ -1162,6 +1162,22 @@ impl Casca {
                 cx.notify();
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtista(tipo_a, ai), w, cx)))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    if let Some(c) = me.colecao.clone() {
+                        let a = &c.artistas(tipo_a)[ai];
+                        me.menu_de_faixas(
+                            a.nome.clone(),
+                            &a.faixas,
+                            Some(a.nome.clone()),
+                            f32::from(e.position.x),
+                            f32::from(e.position.y),
+                        );
+                        cx.notify();
+                    }
+                }),
+            )
     }
 
     fn detalhe_artista(&mut self, tipo_a: TipoArtista, ai: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
@@ -1357,6 +1373,22 @@ impl Casca {
                 cx.notify();
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirGenero(gi), w, cx)))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    if let Some(c) = me.colecao.clone() {
+                        let g = &c.generos[gi];
+                        me.menu_de_faixas(
+                            g.nome.clone(),
+                            &g.faixas,
+                            None,
+                            f32::from(e.position.x),
+                            f32::from(e.position.y),
+                        );
+                        cx.notify();
+                    }
+                }),
+            )
     }
 
     fn detalhe_genero(&mut self, gi: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
@@ -1533,6 +1565,7 @@ impl Casca {
             .child(self.cabecalho_coluna(ColunaFaixa::Artista, "Artista", None, false, v, cx))
             .child(self.cabecalho_coluna(ColunaFaixa::Album, "Álbum", None, false, v, cx))
             .child(self.cabecalho_coluna(ColunaFaixa::Qualidade, "Qualidade", Some(104.0), false, v, cx))
+            .child(self.cabecalho_coluna(ColunaFaixa::Nota, "Estrelas", Some(98.0), false, v, cx))
             .child(self.cabecalho_coluna(ColunaFaixa::Duracao, "Duração", Some(64.0), true, v, cx));
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
@@ -1596,6 +1629,17 @@ impl Casca {
         let chave = format!("ht{fi}");
         let h = self.v(&chave, 0.0);
         let capa = self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx);
+        let estrelas = self
+            .estrelas_el(
+                SharedString::from(format!("tf_est{fi}")),
+                Rc::new(vec![f.caminho.clone()]),
+                f.nota,
+                13.0,
+                0.35 * h,
+                v,
+                cx,
+            )
+            .w(px(98.0));
         let num: AnyElement = if tocando {
             ico("audio-lines", 15.0, v.ac()).into_any_element()
         } else if h > 0.5 {
@@ -1672,6 +1716,7 @@ impl Casca {
                     .text_color(v.tenue())
                     .child(f.qualidade()),
             )
+            .child(estrelas)
             .child(
                 tipo(div(), t().tipo.callout)
                     .w(px(64.0))
@@ -1920,7 +1965,26 @@ impl Casca {
                 me.alvo(&format!("hpa{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirPasta(Some(dir.clone())), w, cx)))
+            .on_click({
+                let dir = dir.clone();
+                cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirPasta(Some(dir.clone())), w, cx))
+            })
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    if let Some(c) = me.colecao.clone() {
+                        // tudo que está dentro da pasta, em qualquer nível, na ordem dos caminhos
+                        let prefixo = format!("{}{}", dir.trim_end_matches(['\\', '/']), std::path::MAIN_SEPARATOR);
+                        let mut fx: Vec<usize> = (0..c.faixas.len())
+                            .filter(|&i| c.faixas[i].caminho.starts_with(&prefixo))
+                            .collect();
+                        fx.sort_by(|&a, &b| c.faixas[a].caminho.cmp(&c.faixas[b].caminho));
+                        let nome = nome_da_pasta(&dir).to_owned();
+                        me.menu_de_faixas(nome, &fx, None, f32::from(e.position.x), f32::from(e.position.y));
+                        cx.notify();
+                    }
+                }),
+            )
     }
 
     /// Para o roteiro de medida: rola a grade de álbuns até a linha `l`.

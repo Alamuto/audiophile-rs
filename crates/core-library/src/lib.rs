@@ -1,12 +1,15 @@
 //! Varredura, tags, capas, gêneros e organização da biblioteca.
 
 pub mod agrupar;
+pub mod avaliacao;
 pub mod capas;
 pub mod colecao;
 pub mod delimitado;
 pub mod generos;
+pub mod inteligente;
 mod nomes_com_barra;
 pub mod observar;
+pub mod playlist_io;
 pub mod tags;
 pub mod varredura;
 

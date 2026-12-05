@@ -40,6 +40,26 @@ const ICONES: &[(&str, &[u8])] = &[
     ),
     ("icons/music.svg", include_bytes!("../assets/icons/music.svg")),
     ("icons/star.svg", include_bytes!("../assets/icons/star.svg")),
+    ("icons/star-fill.svg", include_bytes!("../assets/icons/star-fill.svg")),
+    ("icons/heart-fill.svg", include_bytes!("../assets/icons/heart-fill.svg")),
+    ("icons/plus.svg", include_bytes!("../assets/icons/plus.svg")),
+    ("icons/trash-2.svg", include_bytes!("../assets/icons/trash-2.svg")),
+    ("icons/pencil.svg", include_bytes!("../assets/icons/pencil.svg")),
+    (
+        "icons/folder-plus.svg",
+        include_bytes!("../assets/icons/folder-plus.svg"),
+    ),
+    ("icons/download.svg", include_bytes!("../assets/icons/download.svg")),
+    ("icons/upload.svg", include_bytes!("../assets/icons/upload.svg")),
+    ("icons/ellipsis.svg", include_bytes!("../assets/icons/ellipsis.svg")),
+    (
+        "icons/circle-minus.svg",
+        include_bytes!("../assets/icons/circle-minus.svg"),
+    ),
+    (
+        "icons/file-question.svg",
+        include_bytes!("../assets/icons/file-question.svg"),
+    ),
     ("icons/user-round.svg", include_bytes!("../assets/icons/user-round.svg")),
     ("icons/users.svg", include_bytes!("../assets/icons/users.svg")),
     (

@@ -1,0 +1,2360 @@
+//! Playlists (R2.5): a árvore de pastas e playlists à esquerda, a playlist aberta à direita; o editor de
+//! listas inteligentes, os diálogos, o menu suspenso e as peças de avaliação (estrelas e "amei") usadas
+//! também na tabela de faixas, no "Tocando agora" e na barra.
+
+use std::rc::Rc;
+
+use core_library::inteligente::{Campo, Medida, Ordem, Regras, TipoCampo};
+use core_library::playlist_io::Formato;
+use gpui_kit::{ClickEvent, uniform_list};
+
+use super::colecao::{duracao_longa, plural};
+use super::*;
+use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
+
+const LARGURA_ARVORE: f32 = 264.0;
+const LINHA_ARVORE: f32 = 34.0;
+const LINHA_PLAYLIST: f32 = 52.0;
+const ITEM_SUSPENSO: f32 = 32.0;
+
+/// O que se arrasta para reordenar a playlist (e a prévia que segue o mouse).
+#[derive(Clone)]
+pub struct ArrastoLista {
+    pub de: usize,
+    pub titulo: String,
+    pub fundo: Hsla,
+    pub texto: Hsla,
+}
+
+impl Render for ArrastoLista {
+    fn render(&mut self, _w: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+        tipo(div(), t().tipo.callout)
+            .px(px(14.0))
+            .h(px(36.0))
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .rounded_full()
+            .bg(self.fundo)
+            .text_color(self.texto)
+            .font_weight(peso(600.0))
+            .shadow(sombra(4, true))
+            .child(ico("grip-vertical", 14.0, self.texto))
+            .child(self.titulo.clone())
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Estilo {
+    Primario,
+    Secundario,
+    Perigo,
+}
+
+fn l(a: AcaoLista) -> Acao {
+    Acao::Lista(a)
+}
+
+/// Resumo das regras numa linha ("Estrelas maior que 3 · Aleatória · até 100 faixas").
+fn resumo_regras(r: &Regras) -> String {
+    let mut partes: Vec<String> = r
+        .regras
+        .iter()
+        .map(|x| match x.campo.tipo() {
+            TipoCampo::SimNao => {
+                if x.valor.trim().eq_ignore_ascii_case("sim") {
+                    x.campo.nome().to_owned()
+                } else {
+                    format!("sem {}", x.campo.nome().to_lowercase())
+                }
+            }
+            _ => format!("{} {} {}", x.campo.nome(), x.op.nome(), x.valor),
+        })
+        .collect();
+    if partes.len() > 1 {
+        let junta = if r.todas { " e " } else { " ou " };
+        partes = vec![partes.join(junta)];
+    }
+    if partes.is_empty() {
+        partes.push("Todas as faixas".into());
+    }
+    partes.push(format!(
+        "ordem: {}{}",
+        r.ordem.nome().to_lowercase(),
+        if r.decrescente && r.ordem != Ordem::Aleatoria {
+            " (decrescente)"
+        } else {
+            ""
+        }
+    ));
+    if let Some(lim) = r.limite {
+        partes.push(format!("até {} {}", lim.quanto, nome_medida(lim.medida)));
+    }
+    partes.join(" · ")
+}
+
+fn nome_medida(m: Medida) -> &'static str {
+    match m {
+        Medida::Faixas => "faixas",
+        Medida::Minutos => "minutos",
+        Medida::Megabytes => "MB",
+    }
+}
+
+impl Casca {
+    /// Estrelas e "amei" de uma faixa pela coleção.
+    pub(super) fn avaliacao_de(&self, caminho: &str) -> (u32, bool) {
+        match (&self.colecao, self.listas.por_caminho.get(caminho)) {
+            (Some(c), Some(&i)) => (c.faixas[i].nota, c.faixas[i].amada),
+            _ => (0, false),
+        }
+    }
+
+    // ------------------------------------------------------------------ peças de avaliação
+
+    /// Cinco estrelas. Passar o mouse mostra a nota que um clique dá; clicar na nota atual apaga.
+    /// `vazias`: opacidade das estrelas apagadas (na tabela só aparecem com o mouse na linha).
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "uma peça do design system; os parâmetros são o desenho"
+    )]
+    pub(super) fn estrelas_el(
+        &mut self,
+        id: SharedString,
+        caminhos: Rc<Vec<String>>,
+        nota: u32,
+        tamanho: f32,
+        vazias: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let sobre = self
+            .listas
+            .hover_estrela
+            .as_ref()
+            .filter(|(i, _)| *i == id)
+            .map(|(_, k)| *k);
+        let mostra = sobre.unwrap_or(nota);
+        let pulso = self.v(&format!("est_{id}"), 1.0);
+        let mut linha = div().id(id.clone()).flex().items_center().gap(px(1.0)).flex_none();
+        for k in 1..=5u32 {
+            let cheia = k <= mostra;
+            let cor = if cheia {
+                if sobre.is_some() { v.ac_a(0.75) } else { v.ac() }
+            } else {
+                v.tenue()
+            };
+            let escala = if cheia && k <= nota { pulso } else { 1.0 };
+            let id2 = id.clone();
+            let id3 = id.clone();
+            let caminhos = caminhos.clone();
+            linha = linha.child(
+                div()
+                    .id((id.clone(), k as usize))
+                    .size(px(tamanho + 4.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .cursor_pointer()
+                    .opacity(if cheia || sobre.is_some() { 1.0 } else { vazias })
+                    .child(ico(if cheia { "star-fill" } else { "star" }, tamanho * escala, cor))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        if *e {
+                            me.listas.hover_estrela = Some((id2.clone(), k));
+                        } else if me
+                            .listas
+                            .hover_estrela
+                            .as_ref()
+                            .is_some_and(|(i, kk)| *i == id2 && *kk == k)
+                        {
+                            me.listas.hover_estrela = None;
+                        }
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        cx.stop_propagation();
+                        let n = if k == nota { 0 } else { k };
+                        let chave = format!("est_{id3}");
+                        me.mola(&chave, || crate::mola::Mola::de("bouncy", 1.0))
+                            .saltar_para(0.55);
+                        me.alvo(&chave, "bouncy", 1.0);
+                        me.executar(
+                            &l(AcaoLista::Estrelas {
+                                caminhos: caminhos.to_vec(),
+                                n,
+                            }),
+                            w,
+                            cx,
+                        );
+                    })),
+            );
+        }
+        linha.tooltip(move |w, cx| {
+            Tooltip::new(match nota {
+                0 => "Sem estrelas: clique para dar".to_owned(),
+                1 => "1 estrela (clique nela de novo para tirar)".to_owned(),
+                n => format!("{n} estrelas (clique na última de novo para tirar)"),
+            })
+            .build(w, cx)
+        })
+    }
+
+    /// O coração do "amei": bate (mola `bouncy`) ao ser marcado.
+    pub(super) fn coracao_el(
+        &mut self,
+        id: &'static str,
+        caminhos: Vec<String>,
+        amada: bool,
+        tamanho: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let pulso = if amada { self.v("pulso_amei", 1.0) } else { 1.0 };
+        let cor = if amada {
+            v.ac()
+        } else {
+            hsla(cor::misturar(v.p.text_faint, v.p.text, h))
+        };
+        div()
+            .id(id)
+            .size(px(tamanho + 16.0))
+            .flex_none()
+            .rounded_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .bg(v.ac_a(0.08 * h))
+            .cursor_pointer()
+            .child(ico(if amada { "heart-fill" } else { "heart" }, tamanho * pulso, cor))
+            .tooltip(move |w, cx| Tooltip::new(if amada { "Tirar do “amei”" } else { "Amei" }).build(w, cx))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                cx.stop_propagation();
+                me.executar(
+                    &l(AcaoLista::Amar {
+                        caminhos: caminhos.clone(),
+                        amada: !amada,
+                    }),
+                    w,
+                    cx,
+                );
+            }))
+    }
+
+    /// Capturas (`--abrir`): abre um menu ou diálogo da R2.5 sem precisar de clique.
+    pub(super) fn abrir_para_captura(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let intel = self
+            .listas
+            .playlists
+            .iter()
+            .find(|p| !p.regras.is_empty())
+            .map(|p| p.id);
+        match qual {
+            "menu_playlist" => {
+                if let Some(&a) = self.vista_albuns().first() {
+                    self.menu_do_album(a, 330.0, 200.0);
+                    self.executar(&l(AcaoLista::PaginaDoMenu(true)), window, cx);
+                }
+            }
+            "menu" => {
+                if let Some(&a) = self.vista_albuns().first() {
+                    self.menu_do_album(a, 330.0, 200.0);
+                }
+            }
+            "menu_artista" => {
+                if let Some(c) = self.colecao.clone()
+                    && let Some(&ai) = self.vista_artistas().first()
+                {
+                    let a = &c.artistas(self.tipo_artista)[ai];
+                    self.menu_de_faixas(a.nome.clone(), &a.faixas.clone(), Some(a.nome.clone()), 420.0, 260.0);
+                }
+            }
+            "mais" => {
+                let itens = self.itens_mais();
+                self.abrir_suspenso(itens, 720.0, 150.0, 300.0);
+            }
+            "nome" => self.executar(
+                &l(AcaoLista::NovaPlaylist {
+                    pasta: None,
+                    caminhos: Vec::new(),
+                }),
+                window,
+                cx,
+            ),
+            "regras" => {
+                if let Some(id) = intel {
+                    self.executar(&l(AcaoLista::Selecionar(id)), window, cx);
+                    self.executar(&l(AcaoLista::EditarRegras(id)), window, cx);
+                }
+            }
+            "nova_regras" => self.executar(
+                &l(AcaoLista::NovaInteligente {
+                    pasta: None,
+                    modelo: Some(4),
+                }),
+                window,
+                cx,
+            ),
+            "apagar" => {
+                if let Some(id) = self.listas.sel {
+                    self.executar(&l(AcaoLista::Apagar(id)), window, cx);
+                }
+            }
+            // verificação de ponta a ponta das ações (numa cópia do banco, com `--portatil`)
+            "teste_acoes" => {
+                let Some(c) = self.colecao.clone() else { return };
+                let primeiras: Vec<String> = c.faixas.iter().take(3).map(|f| f.caminho.clone()).collect();
+                let vazia = self
+                    .listas
+                    .playlists
+                    .iter()
+                    .find(|p| p.nome.starts_with("Vazia"))
+                    .map(|p| p.id);
+                let domingo = self
+                    .listas
+                    .playlists
+                    .iter()
+                    .find(|p| p.nome.starts_with("Domingo"))
+                    .map(|p| p.id);
+                if let (Some(d), Some(z)) = (domingo, vazia) {
+                    self.executar(&l(AcaoLista::Selecionar(d)), window, cx);
+                    self.executar(&l(AcaoLista::Mover { de: 0, para: 2 }), window, cx);
+                    self.executar(&l(AcaoLista::RemoverPosicoes(vec![1])), window, cx);
+                    self.executar(
+                        &l(AcaoLista::AdicionarA {
+                            id: z,
+                            caminhos: primeiras.clone(),
+                        }),
+                        window,
+                        cx,
+                    );
+                    // de novo: nada repete
+                    self.executar(
+                        &l(AcaoLista::AdicionarA {
+                            id: z,
+                            caminhos: primeiras.clone(),
+                        }),
+                        window,
+                        cx,
+                    );
+                    self.executar(
+                        &l(AcaoLista::Estrelas {
+                            caminhos: vec![primeiras[0].clone()],
+                            n: 3,
+                        }),
+                        window,
+                        cx,
+                    );
+                    self.executar(
+                        &l(AcaoLista::Amar {
+                            caminhos: vec![primeiras[0].clone()],
+                            amada: true,
+                        }),
+                        window,
+                        cx,
+                    );
+                    self.executar(&l(AcaoLista::Duplicar(d)), window, cx);
+                    self.executar(&l(AcaoLista::MoverPara { id: z, pasta: Some(1) }), window, cx);
+                }
+            }
+            "faltando" => {
+                self.listas.dialogo = Some(Dialogo::Faltando {
+                    nome: "Rock nacional".into(),
+                    achadas: 38,
+                    faltando: vec![
+                        "Legião Urbana - Tempo Perdido".into(),
+                        "Os Paralamas do Sucesso - Lanterna dos Afogados".into(),
+                        "Titãs - Epitáfio".into(),
+                    ],
+                });
+                self.alvo("dialogo", "smooth", 1.0);
+            }
+            _ => {}
+        }
+    }
+
+    // ------------------------------------------------------------------ tela
+
+    pub(super) fn tela_playlists(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        if self.colecao.is_none() {
+            return self.esqueleto(Tela::Faixas, p, v, largura);
+        }
+        if self.listas.playlists.is_empty() && self.listas.pastas.is_empty() {
+            return self.sem_playlists(p, v, cx);
+        }
+        let arvore = self.arvore_vista(p, v, cx);
+        let detalhe = match self.listas.selecionada().cloned() {
+            Some(pl) => self.detalhe_playlist(pl, p, v, cx).into_any_element(),
+            None => self.nada_selecionado(v).into_any_element(),
+        };
+        div()
+            .size_full()
+            .flex()
+            .gap(px(28.0))
+            .child(Self::entrar(arvore, 0, p).h_full())
+            .child(
+                div()
+                    .w(px(1.0))
+                    .h_full()
+                    .bg(hsla(com_alfa(v.p.outline, 0.5)))
+                    .opacity(suave(0.0, 0.8, p)),
+            )
+            .child(div().flex_1().min_w_0().h_full().child(detalhe))
+    }
+
+    fn sem_playlists(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let criar = self.botao(
+            "pl_vazio_criar",
+            Some("plus"),
+            "Criar playlist",
+            true,
+            v,
+            cx,
+            l(AcaoLista::NovaPlaylist {
+                pasta: None,
+                caminhos: Vec::new(),
+            }),
+        );
+        let intel = self.botao(
+            "pl_vazio_intel",
+            Some("sparkles"),
+            "Lista inteligente",
+            false,
+            v,
+            cx,
+            l(AcaoLista::NovaInteligente {
+                pasta: None,
+                modelo: None,
+            }),
+        );
+        let importar = self.botao(
+            "pl_vazio_importar",
+            Some("download"),
+            "Importar",
+            false,
+            v,
+            cx,
+            l(AcaoLista::Importar),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(24.0))
+            .child(Self::entrar(Self::cabecalho("Playlists", "", v), 0, p))
+            .child(Self::entrar(
+                div()
+                    .mt(px(40.0))
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .gap(px(14.0))
+                    .child(
+                        div()
+                            .size(px(72.0))
+                            .rounded_full()
+                            .bg(v.ac_a(0.12))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico("library", 30.0, v.ac())),
+                    )
+                    .child(tipo(div(), t().tipo.headline).child("Nenhuma playlist ainda"))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .text_color(v.fraco())
+                            .max_w(px(460.0))
+                            .text_center()
+                            .child(
+                                "Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, \
+                                 ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.",
+                            ),
+                    )
+                    .child(
+                        div()
+                            .mt(px(6.0))
+                            .flex()
+                            .gap(px(10.0))
+                            .child(criar)
+                            .child(intel)
+                            .child(importar),
+                    ),
+                1,
+                p,
+            ))
+    }
+
+    fn nada_selecionado(&self, v: &V) -> Div {
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .items_center()
+            .justify_center()
+            .gap(px(8.0))
+            .child(ico("library", 28.0, v.tenue()))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .text_color(v.fraco())
+                    .child("Escolha uma playlist à esquerda."),
+            )
+    }
+
+    /// Itens do "+": criar, importar e os modelos de lista inteligente.
+    fn itens_mais(&self) -> Vec<ItemSuspenso> {
+        let pasta = self.pasta_da_selecao();
+        let mut v = vec![
+            ItemSuspenso::novo(
+                "list-plus",
+                "Nova playlist",
+                l(AcaoLista::NovaPlaylist {
+                    pasta,
+                    caminhos: Vec::new(),
+                }),
+            ),
+            ItemSuspenso::novo(
+                "sparkles",
+                "Nova lista inteligente",
+                l(AcaoLista::NovaInteligente { pasta, modelo: None }),
+            ),
+            ItemSuspenso::novo("folder-plus", "Nova pasta", l(AcaoLista::NovaPasta { pai: None })),
+            ItemSuspenso::novo("download", "Importar playlist…", l(AcaoLista::Importar)).separado(),
+        ];
+        for (i, (nome, _)) in Regras::modelos().into_iter().enumerate() {
+            let mut it = ItemSuspenso::novo(
+                "sparkles",
+                nome,
+                l(AcaoLista::NovaInteligente { pasta, modelo: Some(i) }),
+            );
+            if i == 0 {
+                it = it.com_secao("MODELOS DE LISTA INTELIGENTE");
+            }
+            v.push(it);
+        }
+        v
+    }
+
+    fn itens_da_playlist(&self, id: i64) -> Vec<ItemSuspenso> {
+        let Some(p) = self.listas.playlist(id) else {
+            return Vec::new();
+        };
+        let inteligente = !p.regras.is_empty();
+        let mut v = vec![
+            ItemSuspenso::novo(
+                "play",
+                "Tocar",
+                l(AcaoLista::Tocar {
+                    aleatorio: false,
+                    inicio: 0,
+                }),
+            ),
+            ItemSuspenso::novo("pencil", "Renomear…", l(AcaoLista::Renomear(id))).separado(),
+        ];
+        if inteligente {
+            v.push(ItemSuspenso::novo(
+                "sliders-horizontal",
+                "Editar regras…",
+                l(AcaoLista::EditarRegras(id)),
+            ));
+        }
+        v.push(ItemSuspenso::novo("list-plus", "Duplicar", l(AcaoLista::Duplicar(id))));
+        // mover: a raiz e cada pasta (a atual marcada)
+        let mut primeira = true;
+        let mut mover = |icone, rotulo: String, pasta: Option<i64>, nivel: usize, v: &mut Vec<ItemSuspenso>| {
+            let mut it = ItemSuspenso::novo(
+                icone,
+                format!("{}{rotulo}", "   ".repeat(nivel)),
+                l(AcaoLista::MoverPara { id, pasta }),
+            )
+            .marcado(p.pasta == pasta);
+            if primeira {
+                it = it.separado();
+                primeira = false;
+            }
+            v.push(it);
+        };
+        if !self.listas.pastas.is_empty() {
+            mover("library", "Mover para a raiz".into(), None, 0, &mut v);
+            for (nivel, pasta) in self.listas.pastas_em_ordem() {
+                mover(
+                    "folder",
+                    format!("Mover para “{}”", pasta.nome),
+                    Some(pasta.id),
+                    nivel,
+                    &mut v,
+                );
+            }
+        }
+        for (i, f) in Formato::TODOS.into_iter().enumerate() {
+            let mut it = ItemSuspenso::novo(
+                "upload",
+                format!("Exportar {}", f.nome()),
+                l(AcaoLista::Exportar(id, f)),
+            );
+            if i == 0 {
+                it = it.separado();
+            }
+            v.push(it);
+        }
+        v.push(
+            ItemSuspenso::novo("trash-2", "Apagar…", l(AcaoLista::Apagar(id)))
+                .perigo()
+                .separado(),
+        );
+        v
+    }
+
+    fn itens_da_pasta(&self, id: i64) -> Vec<ItemSuspenso> {
+        vec![
+            ItemSuspenso::novo(
+                "list-plus",
+                "Nova playlist aqui",
+                l(AcaoLista::NovaPlaylist {
+                    pasta: Some(id),
+                    caminhos: Vec::new(),
+                }),
+            ),
+            ItemSuspenso::novo(
+                "sparkles",
+                "Nova lista inteligente aqui",
+                l(AcaoLista::NovaInteligente {
+                    pasta: Some(id),
+                    modelo: None,
+                }),
+            ),
+            ItemSuspenso::novo(
+                "folder-plus",
+                "Nova pasta dentro",
+                l(AcaoLista::NovaPasta { pai: Some(id) }),
+            ),
+            ItemSuspenso::novo("pencil", "Renomear…", l(AcaoLista::RenomearPasta(id))).separado(),
+            ItemSuspenso::novo("trash-2", "Apagar pasta…", l(AcaoLista::ApagarPasta(id))).perigo(),
+        ]
+    }
+
+    fn arvore_vista(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let h_mais = self.v("h_pl_mais", 0.0);
+        let mais = div()
+            .id("pl_mais")
+            .size(px(30.0))
+            .rounded_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .bg(v.ac_a(0.10 + 0.08 * h_mais))
+            .cursor_pointer()
+            .child(ico("plus", 16.0, v.ac()))
+            .tooltip(|w, cx| Tooltip::new("Criar ou importar").build(w, cx))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    let itens = me.itens_mais();
+                    me.abrir_suspenso(
+                        itens,
+                        f32::from(e.position.x) - 8.0,
+                        f32::from(e.position.y) + 14.0,
+                        300.0,
+                    );
+                    cx.notify();
+                }),
+            );
+        let cabeca = div()
+            .flex()
+            .items_center()
+            .justify_between()
+            .pb(px(14.0))
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(tipo(div(), t().tipo.title2).child("Playlists"))
+                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(plural(
+                        self.listas.playlists.len(),
+                        "playlist",
+                        "playlists",
+                    ))),
+            )
+            .child(mais);
+        let mut lista = div()
+            .id("arvore_playlists")
+            .flex_1()
+            .min_h_0()
+            .overflow_y_scroll()
+            .flex()
+            .flex_col()
+            .gap(px(2.0));
+        for (i, (nivel, no)) in self.listas.arvore().into_iter().enumerate() {
+            let linha = self.linha_arvore(nivel, no, v, cx);
+            lista = lista.child(Self::entrar(linha, i + 1, p));
+        }
+        div()
+            .w(px(LARGURA_ARVORE))
+            .flex_none()
+            .h_full()
+            .flex()
+            .flex_col()
+            .child(cabeca)
+            .child(lista)
+    }
+
+    fn linha_arvore(&mut self, nivel: usize, no: NoArvore, v: &V, cx: &mut Context<Self>) -> Div {
+        let (chave, nome_ico, nome, conta, sel, aberta, id) = match no {
+            NoArvore::Pasta(id) => {
+                let Some(pa) = self.listas.pasta(id) else { return div() };
+                let aberta = self.listas.abertas.contains(&id);
+                (
+                    format!("ha_p{id}"),
+                    if aberta { "folder-open" } else { "folder" },
+                    pa.nome.clone(),
+                    None,
+                    false,
+                    Some(aberta),
+                    id,
+                )
+            }
+            NoArvore::Playlist(id) => {
+                let Some(pl) = self.listas.playlist(id) else {
+                    return div();
+                };
+                let n = self.listas.total(pl);
+                (
+                    format!("ha_l{id}"),
+                    if pl.regras.is_empty() { "list-music" } else { "sparkles" },
+                    pl.nome.clone(),
+                    Some(n),
+                    self.listas.sel == Some(id),
+                    None,
+                    id,
+                )
+            }
+        };
+        let h = self.v(&chave, 0.0);
+        let destaque = match self.listas.destaque {
+            Some((d, _)) if d == id && matches!(no, NoArvore::Playlist(_)) => self.v("destaque", 0.0),
+            _ => 0.0,
+        };
+        let cor_t = if sel {
+            v.ac()
+        } else {
+            hsla(cor::misturar(v.p.text_muted, v.p.text, h))
+        };
+        let giro = aberta.map(|a| {
+            let k = format!("giro_{id}");
+            self.alvo(&k, "snappy", if a { 1.0 } else { 0.0 });
+            self.v(&k, if a { 1.0 } else { 0.0 })
+        });
+        let seta: AnyElement = match giro {
+            Some(g) => svg()
+                .path(icone("chevron-right"))
+                .size(px(14.0))
+                .text_color(v.tenue())
+                .with_transformation(gpui_kit::Transformation::rotate(gpui_kit::radians(
+                    g * std::f32::consts::FRAC_PI_2,
+                )))
+                .into_any_element(),
+            None => div().w(px(14.0)).into_any_element(),
+        };
+        let mut d = tipo(div(), t().tipo.callout)
+            .id(SharedString::from(chave.clone()))
+            .h(px(LINHA_ARVORE))
+            .pl(px(6.0 + nivel as f32 * 16.0))
+            .pr(px(10.0))
+            .rounded(px(t().raio.medium))
+            .bg(if sel {
+                v.ac_a(0.14 + 0.03 * h)
+            } else {
+                v.ac_a(0.07 * h + 0.22 * destaque)
+            })
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .cursor_pointer()
+            .text_color(cor_t)
+            .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+            .child(seta)
+            .child(ico(nome_ico, 16.0, if sel { v.ac() } else { v.fraco() }))
+            .child(div().flex_1().min_w_0().truncate().child(nome));
+        if let Some(n) = conta {
+            d = d.child(
+                tipo(div(), t().tipo.caption)
+                    .font_features(tnum())
+                    .text_color(if sel { v.ac_a(0.8) } else { v.tenue() })
+                    .child(formatar_num(n as u64)),
+            );
+        }
+        let ch = chave.clone();
+        d = d
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&ch, "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                let a = match no {
+                    NoArvore::Pasta(id) => AcaoLista::AlternarPasta(id),
+                    NoArvore::Playlist(id) => AcaoLista::Selecionar(id),
+                };
+                me.executar(&l(a), w, cx);
+            }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, w, cx| {
+                    let itens = match no {
+                        NoArvore::Pasta(id) => me.itens_da_pasta(id),
+                        NoArvore::Playlist(id) => {
+                            me.executar(&l(AcaoLista::Selecionar(id)), w, cx);
+                            me.itens_da_playlist(id)
+                        }
+                    };
+                    me.abrir_suspenso(itens, f32::from(e.position.x), f32::from(e.position.y), 264.0);
+                    cx.notify();
+                }),
+            );
+        div().child(d)
+    }
+
+    /// Até quatro capas diferentes da playlist num mosaico 2×2 (uma só: inteira; nenhuma: o ícone).
+    fn mosaico(
+        &mut self,
+        itens: &[ItemLista],
+        inteligente: bool,
+        lado: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let mut capas: Vec<String> = Vec::new();
+        if let Some(c) = self.colecao.clone() {
+            for it in itens {
+                if let Some(h) = it.fi.and_then(|fi| c.faixas[fi].capa.clone())
+                    && !capas.contains(&h)
+                {
+                    capas.push(h);
+                    if capas.len() == 4 {
+                        break;
+                    }
+                }
+            }
+        }
+        let r = t().raio.card;
+        if capas.len() < 4 {
+            if let Some(h) = capas.first().cloned() {
+                return div()
+                    .rounded(px(r))
+                    .shadow(sombra(3, self.escuro()))
+                    .child(self.capa_grade_el(Some(&h), lado, r, v, cx))
+                    .into_any_element();
+            }
+            return div()
+                .size(px(lado))
+                .flex_none()
+                .rounded(px(r))
+                .bg(gpui_kit::linear_gradient(
+                    135.0,
+                    gpui_kit::linear_color_stop(v.ac_a(0.32), 0.0),
+                    gpui_kit::linear_color_stop(v.ac_a(0.08), 1.0),
+                ))
+                .border_1()
+                .border_color(v.ac_a(0.18))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(ico(
+                    if inteligente { "sparkles" } else { "list-music" },
+                    lado * 0.34,
+                    v.ac(),
+                ))
+                .into_any_element();
+        }
+        let meio = lado / 2.0;
+        let mut grade = div()
+            .size(px(lado))
+            .flex_none()
+            .rounded(px(r))
+            .overflow_hidden()
+            .shadow(sombra(3, self.escuro()))
+            .flex()
+            .flex_wrap();
+        for h in capas {
+            grade = grade.child(self.capa_grade_el(Some(&h), meio, 0.0, v, cx));
+        }
+        grade.into_any_element()
+    }
+
+    fn detalhe_playlist(&mut self, pl: core_store::Playlist, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let itens = self.listas.itens.clone();
+        let regras = Regras::de_json(&pl.regras);
+        let inteligente = regras.is_some();
+        let c = self.colecao.clone();
+        let dur: u64 = c.as_ref().map_or(0, |c| {
+            itens
+                .iter()
+                .filter_map(|i| i.fi)
+                .map(|fi| c.faixas[fi].duracao_ms)
+                .sum()
+        });
+        let faltando = itens.iter().filter(|i| i.fi.is_none()).count();
+        let troca = self.v("lista_troca", 1.0).clamp(0.0, 1.0);
+
+        let capa = self.mosaico(&itens, inteligente, 132.0, v, cx);
+        let mut sub = div().flex().items_center().flex_wrap().gap(px(6.0)).child(
+            tipo(div(), t().tipo.body).text_color(v.fraco()).child(format!(
+                "{} · {}",
+                plural(itens.len(), "faixa", "faixas"),
+                duracao_longa(dur)
+            )),
+        );
+        if faltando > 0 && !inteligente {
+            let h = self.v("h_faltando", 0.0);
+            sub = sub.child(
+                tipo(div(), t().tipo.callout)
+                    .id("pl_faltando")
+                    .px(px(8.0))
+                    .h(px(24.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .bg(hsla(com_alfa(t().tom_aviso, 0.12 + 0.08 * h)))
+                    .text_color(hsla(t().tom_aviso))
+                    .cursor_pointer()
+                    .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
+                    .child(format!(
+                        "{} não {} · tirar",
+                        formatar_num(faltando as u64),
+                        if faltando == 1 { "encontrada" } else { "encontradas" }
+                    ))
+                    .tooltip(|w, cx| Tooltip::new("Arquivos que saíram da coleção (movidos ou apagados)").build(w, cx))
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::TirarFaltando), w, cx))),
+            );
+        }
+        let mut info = div()
+            .flex_1()
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .gap(px(6.0))
+            .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(if inteligente {
+                "LISTA INTELIGENTE"
+            } else {
+                "PLAYLIST"
+            }))
+            .child(tipo(div(), t().tipo.title1).line_clamp(2).child(pl.nome.clone()))
+            .child(sub);
+        if let Some(r) = &regras {
+            info = info.child(
+                tipo(div(), t().tipo.caption)
+                    .text_color(v.tenue())
+                    .line_clamp(2)
+                    .child(resumo_regras(r)),
+            );
+        }
+
+        let id = pl.id;
+        let tocar = self.botao(
+            "pl_tocar",
+            Some("play"),
+            "Tocar",
+            true,
+            v,
+            cx,
+            l(AcaoLista::Tocar {
+                aleatorio: false,
+                inicio: 0,
+            }),
+        );
+        let aleatorio = self.botao(
+            "pl_aleatorio",
+            Some("shuffle"),
+            "Aleatório",
+            false,
+            v,
+            cx,
+            l(AcaoLista::Tocar {
+                aleatorio: true,
+                inicio: 0,
+            }),
+        );
+        let mut botoes = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .mt(px(10.0))
+            .child(tocar)
+            .child(aleatorio);
+        if inteligente {
+            botoes = botoes.child(self.botao(
+                "pl_regras",
+                Some("sliders-horizontal"),
+                "Editar regras",
+                false,
+                v,
+                cx,
+                l(AcaoLista::EditarRegras(id)),
+            ));
+            if regras.as_ref().is_some_and(|r| r.ordem == Ordem::Aleatoria) {
+                botoes = botoes.child(self.botao_icone(
+                    "pl_sortear",
+                    "shuffle",
+                    16.0,
+                    false,
+                    "Sortear outra ordem",
+                    v,
+                    cx,
+                    l(AcaoLista::Sortear),
+                ));
+            }
+        }
+        let h_exp = self.v("h_pl_exportar", 0.0);
+        let exportar = tipo(div(), t().tipo.callout)
+            .id("pl_exportar")
+            .h(px(36.0))
+            .px(px(14.0))
+            .rounded(px(t().raio.medium))
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.08 * h_exp)))
+            .border_1()
+            .border_color(v.borda())
+            .font_weight(peso(600.0))
+            .cursor_pointer()
+            .child(ico("upload", 16.0, v.texto()))
+            .child("Exportar")
+            .child(ico("chevron-down", 14.0, v.tenue()))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_pl_exportar", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    let itens = Formato::TODOS
+                        .into_iter()
+                        .map(|f| ItemSuspenso::novo("upload", f.nome(), l(AcaoLista::Exportar(id, f))))
+                        .collect();
+                    me.abrir_suspenso(
+                        itens,
+                        f32::from(e.position.x) - 20.0,
+                        f32::from(e.position.y) + 16.0,
+                        260.0,
+                    );
+                    cx.notify();
+                }),
+            );
+        botoes = botoes.child(exportar);
+        let h_mais = self.v("h_pl_tres", 0.0);
+        botoes = botoes.child(
+            div()
+                .id("pl_tres")
+                .size(px(36.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .bg(v.ac_a(0.08 * h_mais))
+                .cursor_pointer()
+                .child(ico("ellipsis", 18.0, v.fraco()))
+                .tooltip(|w, cx| Tooltip::new("Mais").build(w, cx))
+                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    me.alvo("h_pl_tres", "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                        cx.stop_propagation();
+                        let itens = me.itens_da_playlist(id);
+                        me.abrir_suspenso(
+                            itens,
+                            f32::from(e.position.x) - 20.0,
+                            f32::from(e.position.y) + 16.0,
+                            264.0,
+                        );
+                        cx.notify();
+                    }),
+                ),
+        );
+        let topo = div()
+            .flex()
+            .gap(px(24.0))
+            .items_end()
+            .pb(px(22.0))
+            .child(capa)
+            .child(info.child(botoes));
+
+        let cab = div()
+            .h(px(32.0))
+            .px(px(12.0))
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .border_b_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+            .text_color(v.tenue())
+            .child(div().w(px(if inteligente { 28.0 } else { 56.0 })))
+            .child(div().w(px(36.0)))
+            .child(tipo(div(), t().tipo.micro).flex_1().child("TÍTULO"))
+            .child(tipo(div(), t().tipo.micro).flex_1().child("ÁLBUM"))
+            .child(tipo(div(), t().tipo.micro).w(px(98.0)).child("ESTRELAS"))
+            .child(
+                tipo(div(), t().tipo.micro)
+                    .w(px(56.0))
+                    .flex()
+                    .justify_end()
+                    .child("DURAÇÃO"),
+            )
+            .child(div().w(px(if inteligente { 0.0 } else { 28.0 })));
+
+        let corpo = if itens.is_empty() {
+            self.playlist_vazia(inteligente, id, v, cx).into_any_element()
+        } else {
+            let vv = *v;
+            let itens2 = itens.clone();
+            uniform_list(
+                "tabela_playlist",
+                itens.len(),
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|i| me.linha_playlist(i, &itens2[i], inteligente, &vv, cx))
+                        .collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("playlist"))
+            .size_full()
+            .into_any_element()
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .opacity(suave(0.0, 0.9, troca))
+            .mt(px(8.0 * (1.0 - troca)))
+            .child(Self::entrar(topo, 1, p))
+            .child(Self::entrar(cab, 2, p))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .pt(px(4.0))
+                    .opacity(suave(0.15, 0.9, p))
+                    .image_cache(self.capas_lru.clone())
+                    .child(corpo),
+            )
+    }
+
+    fn playlist_vazia(&mut self, inteligente: bool, id: i64, v: &V, cx: &mut Context<Self>) -> Div {
+        let (icone, titulo, texto, botao) = if inteligente {
+            (
+                "sparkles",
+                "Nenhuma faixa casa com as regras",
+                "Afrouxe uma regra ou troque “todas” por “qualquer uma”.",
+                self.botao(
+                    "pl_vazia_regras",
+                    Some("sliders-horizontal"),
+                    "Editar regras",
+                    true,
+                    v,
+                    cx,
+                    l(AcaoLista::EditarRegras(id)),
+                ),
+            )
+        } else {
+            (
+                "list-plus",
+                "Esta playlist está vazia",
+                "Clique com o botão direito numa faixa ou num álbum e escolha “Adicionar à playlist”.",
+                self.botao(
+                    "pl_vazia_faixas",
+                    Some("list-music"),
+                    "Ir para Faixas",
+                    true,
+                    v,
+                    cx,
+                    Acao::Ir(Tela::Faixas),
+                ),
+            )
+        };
+        div()
+            .pt(px(56.0))
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap(px(12.0))
+            .child(
+                div()
+                    .size(px(64.0))
+                    .rounded_full()
+                    .bg(v.ac_a(0.10))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(icone, 26.0, v.ac())),
+            )
+            .child(tipo(div(), t().tipo.headline).child(titulo))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .text_color(v.fraco())
+                    .max_w(px(440.0))
+                    .text_center()
+                    .child(texto),
+            )
+            .child(div().mt(px(4.0)).child(botao))
+    }
+
+    fn linha_playlist(
+        &mut self,
+        pos: usize,
+        it: &ItemLista,
+        inteligente: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let c = self.colecao.clone();
+        let chave = format!("hpl{pos}");
+        let h = self.v(&chave, 0.0);
+        let faixa = it.fi.and_then(|fi| c.as_ref().map(|c| (fi, &c.faixas[fi])));
+        let esta = faixa.is_some_and(|(_, f)| self.atual.as_ref().is_some_and(|a| a.id == f.id));
+        let tocando = esta && self.inst.estado == Estado::Tocando;
+        let (titulo, artista, album, capa_h, dur, nota) = match faixa {
+            Some((_, f)) => (
+                f.titulo_ou_arquivo().to_owned(),
+                f.artistas_texto(),
+                c.as_ref()
+                    .map(|c| c.albuns[f.album_idx].titulo.clone())
+                    .unwrap_or_default(),
+                f.capa.clone(),
+                f.duracao_ms,
+                f.nota,
+            ),
+            None => (
+                std::path::Path::new(&it.caminho)
+                    .file_stem()
+                    .map(|x| x.to_string_lossy().to_string())
+                    .unwrap_or_else(|| it.caminho.clone()),
+                "Não encontrada na coleção".to_owned(),
+                it.caminho.clone(),
+                None,
+                0,
+                0,
+            ),
+        };
+        let presente = faixa.is_some();
+        let num: AnyElement = if tocando {
+            ico("audio-lines", 15.0, v.ac()).into_any_element()
+        } else if h > 0.5 && presente {
+            ico("play", 14.0, v.texto()).into_any_element()
+        } else if !presente {
+            ico("file-question", 14.0, hsla(t().tom_aviso)).into_any_element()
+        } else {
+            tipo(div(), t().tipo.caption)
+                .font_features(tnum())
+                .text_color(if esta { v.ac() } else { v.tenue() })
+                .child(formatar_num(pos as u64 + 1))
+                .into_any_element()
+        };
+        let capa = self.capa_grade_el(capa_h.as_deref(), 36.0, t().raio.small, v, cx);
+        let estrelas: AnyElement = if presente {
+            let caminhos = Rc::new(vec![it.caminho.clone()]);
+            self.estrelas_el(
+                SharedString::from(format!("pl_est{pos}")),
+                caminhos,
+                nota,
+                13.0,
+                0.35 * h,
+                v,
+                cx,
+            )
+            .w(px(98.0))
+            .into_any_element()
+        } else {
+            div().w(px(98.0)).into_any_element()
+        };
+        let remover: AnyElement = if inteligente {
+            div().into_any_element()
+        } else {
+            div()
+                .id(("pl_x", pos))
+                .size(px(28.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .opacity(h)
+                .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
+                .cursor_pointer()
+                .child(ico("x", 14.0, v.fraco()))
+                .tooltip(|w, cx| Tooltip::new("Tirar da playlist").build(w, cx))
+                .on_click(cx.listener(move |me, _, w, cx| {
+                    cx.stop_propagation();
+                    me.executar(&l(AcaoLista::RemoverPosicoes(vec![pos])), w, cx);
+                }))
+                .into_any_element()
+        };
+        let mut linha = div()
+            .id(("pl_linha", pos))
+            .w_full()
+            .h(px(LINHA_PLAYLIST))
+            .px(px(12.0))
+            .rounded(px(t().raio.small + 2.0))
+            .bg(if esta {
+                v.ac_a(0.10 + 0.04 * h)
+            } else {
+                hsla(com_alfa(v.p.text, 0.05 * h))
+            })
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .cursor_pointer();
+        if !inteligente {
+            linha = linha.child(div().w(px(14.0)).opacity(0.25 + 0.75 * h).child(ico(
+                "grip-vertical",
+                14.0,
+                v.tenue(),
+            )));
+        }
+        linha = linha
+            .child(div().w(px(28.0)).flex().justify_center().child(num))
+            .child(div().opacity(if presente { 1.0 } else { 0.45 }).child(capa))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .opacity(if presente { 1.0 } else { 0.6 })
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .truncate()
+                            .font_weight(peso(if esta { 600.0 } else { 500.0 }))
+                            .text_color(if esta { v.ac() } else { v.texto() })
+                            .child(titulo.clone()),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .truncate()
+                            .text_color(if presente { v.fraco() } else { hsla(t().tom_aviso) })
+                            .child(artista),
+                    ),
+            )
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .text_color(v.fraco())
+                    .opacity(if presente { 1.0 } else { 0.6 })
+                    .child(album),
+            )
+            .child(estrelas)
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .w(px(56.0))
+                    .flex()
+                    .justify_end()
+                    .font_features(tnum())
+                    .text_color(v.fraco())
+                    .child(if dur > 0 {
+                        tempo(dur as f64 / 1000.0)
+                    } else {
+                        String::new()
+                    }),
+            )
+            .child(remover)
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hpl{pos}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+                // dois cliques tocam a partir daqui (como na tabela de faixas)
+                if e.click_count() >= 2 && presente {
+                    me.executar(
+                        &l(AcaoLista::Tocar {
+                            aleatorio: false,
+                            inicio: pos,
+                        }),
+                        w,
+                        cx,
+                    );
+                }
+            }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener({
+                    let fi = it.fi;
+                    move |me, e: &MouseDownEvent, _, cx| {
+                        let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
+                        match fi {
+                            Some(fi) => {
+                                me.menu_da_faixa(fi, Vec::new(), x, y);
+                                if let Some(m) = me.menu.as_mut() {
+                                    m.posicoes = if inteligente { Vec::new() } else { vec![pos] };
+                                }
+                            }
+                            None if !inteligente => {
+                                let itens = vec![
+                                    ItemSuspenso::novo(
+                                        "circle-minus",
+                                        "Tirar desta playlist",
+                                        l(AcaoLista::RemoverPosicoes(vec![pos])),
+                                    ),
+                                    ItemSuspenso::novo(
+                                        "file-question",
+                                        "Tirar todas as não encontradas…",
+                                        l(AcaoLista::TirarFaltando),
+                                    ),
+                                ];
+                                me.abrir_suspenso(itens, x, y, 264.0);
+                            }
+                            None => {}
+                        }
+                        cx.notify();
+                    }
+                }),
+            );
+        if !inteligente {
+            let arrasto = ArrastoLista {
+                de: pos,
+                titulo,
+                fundo: hsla(v.acento),
+                texto: V::h(v.sobre_ui),
+            };
+            let borda = v.ac();
+            linha = linha
+                .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
+                .drag_over::<ArrastoLista>(move |s, _, _, _| s.border_t_2().border_color(borda))
+                .on_drop(cx.listener(move |me, d: &ArrastoLista, w, cx| {
+                    me.executar(&l(AcaoLista::Mover { de: d.de, para: pos }), w, cx);
+                }));
+        }
+        linha
+    }
+
+    // ------------------------------------------------------------------ menu suspenso
+
+    pub(super) fn suspenso_vista(
+        &mut self,
+        v: &V,
+        largura: f32,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        let k = self.v("suspenso", 0.0).clamp(0.0, 1.0);
+        if self.listas.suspenso_fechando && k <= 0.01 {
+            self.listas.suspenso = None;
+            self.listas.suspenso_fechando = false;
+        }
+        let s = self.listas.suspenso.as_ref()?;
+        let itens = s.itens.clone();
+        let w = s.largura;
+        let seps = itens.iter().filter(|i| i.separador_antes).count() as f32;
+        let secoes = itens.iter().filter(|i| i.secao.is_some()).count() as f32;
+        let alto_total = itens.len() as f32 * ITEM_SUSPENSO + seps * 9.0 + secoes * 24.0 + 12.0;
+        let alto = alto_total.min(altura - 24.0);
+        let x = s.x.min(largura - w - 8.0).max(8.0);
+        let y = if s.y + alto > altura - 8.0 {
+            (s.y - alto).max(8.0)
+        } else {
+            s.y
+        };
+        let mut caixa = div()
+            .id("suspenso")
+            .absolute()
+            .left(px(x))
+            .top(px(y - 4.0 * (1.0 - k)))
+            .w(px(w))
+            .max_h(px(alto))
+            .overflow_y_scroll()
+            .p(px(6.0))
+            .rounded(px(t().raio.medium + 2.0))
+            .bg(hsla(v.p.surface_overlay))
+            .border_1()
+            .border_color(v.borda())
+            .shadow(sombra(4, self.escuro()))
+            .opacity(k)
+            .flex()
+            .flex_col()
+            .occlude();
+        for (i, it) in itens.into_iter().enumerate() {
+            if it.separador_antes && i > 0 {
+                caixa = caixa.child(
+                    div()
+                        .h(px(1.0))
+                        .my(px(4.0))
+                        .flex_none()
+                        .bg(hsla(com_alfa(v.p.outline, 0.6))),
+                );
+            }
+            if let Some(titulo) = it.secao {
+                caixa = caixa.child(
+                    tipo(div(), t().tipo.micro)
+                        .h(px(24.0))
+                        .flex_none()
+                        .px(px(10.0))
+                        .flex()
+                        .items_center()
+                        .text_color(v.tenue())
+                        .child(titulo),
+                );
+            }
+            let chave = format!("hs{i}");
+            let h = self.v(&chave, 0.0);
+            let cor = if it.perigo {
+                hsla(t().tom_erro)
+            } else if h > 0.5 {
+                v.ac()
+            } else {
+                v.fraco()
+            };
+            let fundo = if it.perigo {
+                hsla(com_alfa(t().tom_erro, 0.12 * h))
+            } else {
+                v.ac_a(0.12 * h)
+            };
+            let acao = it.acao.clone();
+            caixa = caixa.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("suspenso_item", i))
+                    .h(px(ITEM_SUSPENSO))
+                    .flex_none()
+                    .px(px(10.0))
+                    .rounded(px(t().raio.small))
+                    .bg(fundo)
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .cursor_pointer()
+                    .text_color(if it.perigo { hsla(t().tom_erro) } else { v.texto() })
+                    .child(ico(it.icone, 15.0, cor))
+                    .child(div().flex_1().min_w_0().truncate().child(it.rotulo.clone()))
+                    .when(it.marcado, |d| d.child(ico("check", 14.0, v.ac())))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.fechar_suspenso();
+                        me.executar(&acao, w, cx);
+                    })),
+            );
+        }
+        Some(
+            div()
+                .id("suspenso_fundo")
+                .absolute()
+                .top_0()
+                .left_0()
+                .size_full()
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|me, _, _, cx| {
+                        me.fechar_suspenso();
+                        cx.notify();
+                    }),
+                )
+                .on_mouse_down(
+                    MouseButton::Right,
+                    cx.listener(|me, _, _, cx| {
+                        me.fechar_suspenso();
+                        cx.notify();
+                    }),
+                )
+                .child(caixa)
+                .into_any_element(),
+        )
+    }
+
+    // ------------------------------------------------------------------ diálogos
+
+    fn botao_dialogo(
+        &mut self,
+        id: &'static str,
+        rotulo: &str,
+        estilo: Estilo,
+        v: &V,
+        cx: &mut Context<Self>,
+        acao: Acao,
+    ) -> Stateful<Div> {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let pr = self.v(&format!("p_{id}"), 1.0);
+        let base = match estilo {
+            Estilo::Primario => v.acento,
+            Estilo::Perigo => t().tom_erro,
+            Estilo::Secundario => v.p.surface_raised,
+        };
+        let (fundo, frente) = match estilo {
+            Estilo::Secundario => (
+                hsla(cor::misturar(base, v.acento, 0.08 * h + (1.0 - pr) * 1.5)),
+                v.texto(),
+            ),
+            _ => {
+                let sobre = cor::sobre(base);
+                (
+                    hsla(cor::misturar(base, sobre, 0.10 * h + (1.0 - pr) * 1.2)),
+                    V::h(sobre),
+                )
+            }
+        };
+        let mut d = tipo(div(), t().tipo.callout)
+            .id(id)
+            .h(px(36.0))
+            .min_w(px(96.0))
+            .px(px(16.0))
+            .rounded(px(t().raio.medium))
+            .flex()
+            .items_center()
+            .justify_center()
+            .bg(fundo)
+            .text_color(frente)
+            .font_weight(peso(600.0))
+            .cursor_pointer()
+            .child(rotulo.to_owned());
+        d = match estilo {
+            Estilo::Secundario => d.border_1().border_color(v.borda()),
+            _ => d.shadow(vec![
+                BoxShadow::new(px(0.0), px(4.0 + 3.0 * h), hsla(com_alfa(base, 0.30 + 0.12 * h)))
+                    .blur_radius(px(14.0 + 6.0 * h)),
+            ]),
+        };
+        d.on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+            cx.notify();
+        }))
+        .on_mouse_down(
+            MouseButton::Left,
+            cx.listener(move |me, _, _, cx| {
+                me.alvo(&format!("p_{id}"), "snappy", 0.96);
+                cx.notify();
+            }),
+        )
+        .on_mouse_up(
+            MouseButton::Left,
+            cx.listener(move |me, _, _, cx| {
+                me.alvo(&format!("p_{id}"), "snappy", 1.0);
+                cx.notify();
+            }),
+        )
+        .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+    }
+
+    fn campo(
+        &self,
+        ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
+        largura: Option<f32>,
+        v: &V,
+    ) -> Div {
+        let d = div()
+            .h(px(36.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .items_center()
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Input::new(ent).appearance(false).bordered(false)),
+            );
+        match largura {
+            Some(w) => d.w(px(w)).flex_none(),
+            None => d.flex_1().min_w_0(),
+        }
+    }
+
+    /// Ficha que abre um seletor (campo, operador, ordem, medida).
+    fn ficha(
+        &mut self,
+        id: SharedString,
+        texto: String,
+        largura: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+        itens: impl Fn(&Casca) -> Vec<ItemSuspenso> + 'static,
+    ) -> Stateful<Div> {
+        let chave = format!("h_{id}");
+        let h = self.v(&chave, 0.0);
+        tipo(div(), t().tipo.callout)
+            .id(id)
+            .w(px(largura))
+            .flex_none()
+            .h(px(36.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.07 * h)))
+            .border_1()
+            .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.4 * h)))
+            .flex()
+            .items_center()
+            .gap(px(6.0))
+            .cursor_pointer()
+            .child(div().flex_1().min_w_0().truncate().child(texto))
+            .child(ico("chevron-down", 14.0, v.tenue()))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    let v = itens(me);
+                    me.abrir_suspenso(
+                        v,
+                        f32::from(e.position.x) - 16.0,
+                        f32::from(e.position.y) + 16.0,
+                        largura.max(200.0),
+                    );
+                    cx.notify();
+                }),
+            )
+    }
+
+    pub(super) fn dialogo_vista(
+        &mut self,
+        v: &V,
+        largura: f32,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        let k = self.v("dialogo", 0.0).clamp(0.0, 1.0);
+        if self.listas.dialogo_fechando && k <= 0.01 {
+            self.listas.dialogo = None;
+            self.listas.dialogo_fechando = false;
+        }
+        let corpo: (f32, Div) = match self.listas.dialogo.as_ref()? {
+            Dialogo::Nome { titulo, botao, .. } => {
+                let (titulo, botao) = (titulo.clone(), botao.clone());
+                (440.0, self.dialogo_nome(&titulo, &botao, v, cx))
+            }
+            Dialogo::Confirmar {
+                titulo, texto, botao, ..
+            } => {
+                let (a, b, c) = (titulo.clone(), texto.clone(), botao.clone());
+                (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
+            }
+            Dialogo::Faltando {
+                nome,
+                achadas,
+                faltando,
+            } => {
+                let (n, a, f) = (nome.clone(), *achadas, faltando.clone());
+                (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
+            }
+            Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
+        };
+        let (w, conteudo) = corpo;
+        let w = w.min(largura - 48.0);
+        let escuro = self.escuro();
+        let cartao = div()
+            .id("dialogo")
+            .w(px(w))
+            .max_h(px(altura - 64.0))
+            .mt(px(10.0 * (1.0 - k)))
+            .opacity(k)
+            .p(px(24.0))
+            .rounded(px(t().raio.large))
+            .bg(hsla(v.p.surface_overlay))
+            .border_1()
+            .border_color(v.borda())
+            .shadow(sombra(4, escuro))
+            .occlude()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .child(conteudo);
+        Some(
+            div()
+                .id("dialogo_fundo")
+                .absolute()
+                .top_0()
+                .left_0()
+                .size_full()
+                .bg(gpui_kit::black().opacity((if escuro { 0.62 } else { 0.28 }) * k))
+                .flex()
+                .items_center()
+                .justify_center()
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|me, _, w, cx| {
+                        me.fechar_dialogo(w, cx);
+                        cx.notify();
+                    }),
+                )
+                .child(cartao)
+                .into_any_element(),
+        )
+    }
+
+    fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            "Cancelar",
+            Estilo::Secundario,
+            v,
+            cx,
+            l(AcaoLista::Fechar),
+        );
+        let ok = self.botao_dialogo("dlg_ok", botao, estilo, v, cx, l(AcaoLista::Confirmar));
+        // as dicas de teclado só cabem nos diálogos largos
+        let dicas_el = if dicas {
+            div()
+                .flex()
+                .gap(px(6.0))
+                .items_center()
+                .text_color(v.tenue())
+                .child(Self::kbd("Enter", v))
+                .child(tipo(div(), t().tipo.caption).child("confirma"))
+                .child(div().w(px(6.0)))
+                .child(Self::kbd("Esc", v))
+                .child(tipo(div(), t().tipo.caption).child("cancela"))
+        } else {
+            div()
+        };
+        div()
+            .mt(px(22.0))
+            .flex()
+            .items_center()
+            .justify_between()
+            .child(dicas_el)
+            .child(div().flex().gap(px(10.0)).child(cancelar).child(ok))
+    }
+
+    fn linha_erro(&self) -> Option<Div> {
+        self.listas.erro_dialogo.clone().map(|e| {
+            tipo(div(), t().tipo.callout)
+                .mt(px(10.0))
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .text_color(hsla(t().tom_erro))
+                .child(ico("circle-alert", 14.0, hsla(t().tom_erro)))
+                .child(e)
+        })
+    }
+
+    fn dialogo_nome(&mut self, titulo: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+        let campo = self.campo(&self.nome_lista.clone(), None, v);
+        let rodape = self.rodape(botao, Estilo::Primario, false, v, cx);
+        let mut d = div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).pb(px(14.0)).child(titulo.to_owned()))
+            .child(div().flex().child(campo));
+        if let Some(e) = self.linha_erro() {
+            d = d.child(e);
+        }
+        d.child(rodape)
+    }
+
+    fn dialogo_confirmar(&mut self, titulo: &str, texto: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+        let rodape = self.rodape(botao, Estilo::Perigo, false, v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .flex()
+                    .gap(px(16.0))
+                    .child(
+                        div()
+                            .size(px(44.0))
+                            .flex_none()
+                            .rounded_full()
+                            .bg(hsla(com_alfa(t().tom_erro, 0.14)))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico("trash-2", 20.0, hsla(t().tom_erro))),
+                    )
+                    .child(
+                        div()
+                            .flex_1()
+                            .flex()
+                            .flex_col()
+                            .gap(px(6.0))
+                            .child(tipo(div(), t().tipo.headline).child(titulo.to_owned()))
+                            .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto.to_owned())),
+                    ),
+            )
+            .child(rodape)
+    }
+
+    fn dialogo_faltando(
+        &mut self,
+        nome: &str,
+        achadas: usize,
+        faltando: &[String],
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let ok = self.botao_dialogo("dlg_ok", "Entendi", Estilo::Primario, v, cx, l(AcaoLista::Confirmar));
+        let mut lista = div()
+            .id("faltando_lista")
+            .max_h(px(260.0))
+            .overflow_y_scroll()
+            .mt(px(14.0))
+            .p(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col();
+        for (i, f) in faltando.iter().enumerate() {
+            lista = lista.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("faltando", i))
+                    .h(px(28.0))
+                    .px(px(6.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .text_color(v.fraco())
+                    .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
+                    .child(div().flex_1().min_w_0().truncate().child(f.clone())),
+            );
+        }
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).child(format!("“{nome}” importada")))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .pt(px(6.0))
+                    .text_color(v.fraco())
+                    .child(format!(
+                        "{} {} na coleção. {} não: a playlist foi criada sem elas.",
+                        plural(achadas, "faixa", "faixas"),
+                        if achadas == 1 { "achada" } else { "achadas" },
+                        plural(faltando.len(), "faixa", "faixas"),
+                    )),
+            )
+            .child(lista)
+            .child(div().mt(px(20.0)).flex().justify_end().child(ok))
+    }
+
+    fn dialogo_regras(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(Dialogo::Regras(ed)) = self.listas.dialogo.as_ref() else {
+            return div();
+        };
+        let regras = Self::regras_do_editor(ed, cx);
+        let editando = ed.id.is_some();
+        let valores = ed.valores.clone();
+        let limite_ent = ed.limite.clone();
+        // prévia ao vivo: quantas faixas e quanto tempo, refeita só quando as regras mudam
+        let json = regras.para_json();
+        let previa = match &ed.previa {
+            Some((j, n, d)) if *j == json => Some((*n, *d)),
+            _ => None,
+        };
+        let previa = previa.unwrap_or_else(|| {
+            let (n, d) = self.colecao.as_ref().map_or((0, 0), |c| {
+                let ix = core_library::inteligente::avaliar(
+                    &regras,
+                    &c.faixas,
+                    crate::listas::agora_s(),
+                    self.listas.semente,
+                );
+                (ix.len(), ix.iter().map(|&i| c.faixas[i].duracao_ms).sum())
+            });
+            if let Some(Dialogo::Regras(ed)) = self.listas.dialogo.as_mut() {
+                ed.previa = Some((json.clone(), n, d));
+            }
+            (n, d)
+        });
+
+        let nome = self.campo(&self.nome_lista.clone(), None, v);
+        let todas = regras.todas;
+        let seg = {
+            let mut s = div()
+                .flex()
+                .p(px(3.0))
+                .rounded(px(t().raio.medium))
+                .bg(hsla(v.p.surface_raised))
+                .border_1()
+                .border_color(v.borda());
+            for (i, (val, rot)) in [(true, "todas"), (false, "qualquer uma")].into_iter().enumerate() {
+                let sel = val == todas;
+                s = s.child(
+                    tipo(div(), t().tipo.callout)
+                        .id(("rg_todas", i))
+                        .h(px(28.0))
+                        .px(px(12.0))
+                        .rounded(px(t().raio.small + 1.0))
+                        .flex()
+                        .items_center()
+                        .bg(if sel { v.sup() } else { gpui_kit::transparent_black() })
+                        .when(sel, |d| d.shadow(sombra(2, self.escuro())))
+                        .text_color(if sel { v.texto() } else { v.fraco() })
+                        .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                        .cursor_pointer()
+                        .child(rot)
+                        .on_click(cx.listener(move |me, _, w, cx| {
+                            me.executar(&l(AcaoLista::Regra(EdicaoRegra::Todas(val))), w, cx)
+                        })),
+                );
+            }
+            s
+        };
+        let mut linhas = div().flex().flex_col().gap(px(8.0));
+        for (i, r) in regras.regras.iter().enumerate() {
+            let campo_atual = r.campo;
+            let op_atual = r.op;
+            let ficha_campo = self.ficha(
+                SharedString::from(format!("rg_campo{i}")),
+                r.campo.nome().to_owned(),
+                190.0,
+                v,
+                cx,
+                move |_| {
+                    Campo::TODOS
+                        .into_iter()
+                        .map(|c| {
+                            ItemSuspenso::novo("list-filter", c.nome(), l(AcaoLista::Regra(EdicaoRegra::Campo(i, c))))
+                                .marcado(c == campo_atual)
+                        })
+                        .collect()
+                },
+            );
+            let ficha_op = self.ficha(
+                SharedString::from(format!("rg_op{i}")),
+                r.op.nome().to_owned(),
+                170.0,
+                v,
+                cx,
+                move |_| {
+                    campo_atual
+                        .operadores()
+                        .iter()
+                        .map(|o| {
+                            ItemSuspenso::novo("chevron-right", o.nome(), l(AcaoLista::Regra(EdicaoRegra::Op(i, *o))))
+                                .marcado(*o == op_atual)
+                        })
+                        .collect()
+                },
+            );
+            let valor: AnyElement = if r.campo.tipo() == TipoCampo::SimNao {
+                let sim = r.valor.trim().eq_ignore_ascii_case("sim");
+                let mut s = div().flex_1().flex().gap(px(6.0));
+                for (j, (val, rot)) in [(true, "Sim"), (false, "Não")].into_iter().enumerate() {
+                    let sel = val == sim;
+                    s = s.child(
+                        tipo(div(), t().tipo.callout)
+                            .id(SharedString::from(format!("rg_sn{i}_{j}")))
+                            .h(px(36.0))
+                            .px(px(16.0))
+                            .rounded(px(t().raio.medium))
+                            .flex()
+                            .items_center()
+                            .bg(if sel { v.ac_a(0.16) } else { hsla(v.p.surface_raised) })
+                            .border_1()
+                            .border_color(if sel { v.ac_a(0.5) } else { v.borda() })
+                            .text_color(if sel { v.ac() } else { v.fraco() })
+                            .font_weight(peso(600.0))
+                            .cursor_pointer()
+                            .child(rot)
+                            .on_click(cx.listener(move |me, _, w, cx| {
+                                me.executar(
+                                    &l(AcaoLista::Regra(EdicaoRegra::Valor(
+                                        i,
+                                        if val { "sim" } else { "não" }.into(),
+                                    ))),
+                                    w,
+                                    cx,
+                                )
+                            })),
+                    );
+                }
+                s.into_any_element()
+            } else {
+                match valores.get(i) {
+                    Some(e) => self.campo(e, None, v).into_any_element(),
+                    None => div().flex_1().into_any_element(),
+                }
+            };
+            let sufixo = match r.campo {
+                Campo::TocadaEm | Campo::AdicionadaEm => Some("dias"),
+                Campo::Duracao => Some("s"),
+                Campo::Taxa => Some("kHz"),
+                _ => None,
+            };
+            let h = self.v(&format!("h_rgx{i}"), 0.0);
+            let remover = div()
+                .id(("rg_x", i))
+                .size(px(32.0))
+                .flex_none()
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
+                .cursor_pointer()
+                .child(ico("x", 15.0, if h > 0.5 { hsla(t().tom_erro) } else { v.tenue() }))
+                .tooltip(|w, cx| Tooltip::new("Tirar esta regra").build(w, cx))
+                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(
+                    cx.listener(move |me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Remover(i))), w, cx)),
+                );
+            let mut linha = div()
+                .flex()
+                .items_center()
+                .gap(px(8.0))
+                .child(ficha_campo)
+                .child(ficha_op)
+                .child(valor);
+            // a unidade tem lugar fixo, para os campos de todas as linhas alinharem
+            linha = linha.child(
+                tipo(div(), t().tipo.caption)
+                    .w(px(30.0))
+                    .flex_none()
+                    .text_color(v.tenue())
+                    .child(sufixo.unwrap_or("")),
+            );
+            linhas = linhas.child(linha.child(remover));
+        }
+        let h_add = self.v("h_rg_add", 0.0);
+        let adicionar = tipo(div(), t().tipo.callout)
+            .id("rg_add")
+            .h(px(32.0))
+            .px(px(10.0))
+            .rounded(px(t().raio.medium))
+            .flex()
+            .items_center()
+            .gap(px(6.0))
+            .bg(v.ac_a(0.08 * h_add))
+            .text_color(v.ac())
+            .font_weight(peso(600.0))
+            .cursor_pointer()
+            .child(ico("plus", 15.0, v.ac()))
+            .child("Adicionar regra")
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_rg_add", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Adicionar)), w, cx)));
+
+        // limite e ordem
+        let limitado = regras.limite.is_some();
+        let medida = regras.limite.map_or(Medida::Faixas, |x| x.medida);
+        let caixa = div()
+            .id("rg_limitar")
+            .size(px(20.0))
+            .flex_none()
+            .rounded(px(5.0))
+            .border_1()
+            .border_color(if limitado { v.ac() } else { v.borda() })
+            .bg(if limitado { v.ac() } else { hsla(v.p.surface_raised) })
+            .flex()
+            .items_center()
+            .justify_center()
+            .cursor_pointer()
+            .when(limitado, |d| d.child(ico("check", 13.0, V::h(v.sobre_ui))))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(&l(AcaoLista::Regra(EdicaoRegra::Limitar(!limitado))), w, cx)
+            }));
+        let ficha_medida = self.ficha(
+            SharedString::from("rg_medida"),
+            nome_medida(medida).to_owned(),
+            120.0,
+            v,
+            cx,
+            move |_| {
+                [Medida::Faixas, Medida::Minutos, Medida::Megabytes]
+                    .into_iter()
+                    .map(|m| {
+                        ItemSuspenso::novo(
+                            "chevron-right",
+                            nome_medida(m),
+                            l(AcaoLista::Regra(EdicaoRegra::Medida(m))),
+                        )
+                        .marcado(m == medida)
+                    })
+                    .collect()
+            },
+        );
+        let ordem = regras.ordem;
+        let ficha_ordem = self.ficha(
+            SharedString::from("rg_ordem"),
+            ordem.nome().to_owned(),
+            200.0,
+            v,
+            cx,
+            move |_| {
+                Ordem::TODAS
+                    .into_iter()
+                    .map(|o| {
+                        ItemSuspenso::novo("arrow-up-down", o.nome(), l(AcaoLista::Regra(EdicaoRegra::Ordem(o))))
+                            .marcado(o == ordem)
+                    })
+                    .collect()
+            },
+        );
+        let desc = regras.decrescente;
+        let direcao = self.botao_icone(
+            "rg_direcao",
+            if desc { "arrow-down" } else { "arrow-up" },
+            16.0,
+            false,
+            if desc { "Decrescente" } else { "Crescente" },
+            v,
+            cx,
+            l(AcaoLista::Regra(EdicaoRegra::Decrescente(!desc))),
+        );
+        let rotulo = |s: &'static str| tipo(div(), t().tipo.callout).text_color(v.fraco()).child(s);
+        let limite = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(caixa)
+            .child(rotulo("Limitar a"))
+            .child(
+                div()
+                    .opacity(if limitado { 1.0 } else { 0.45 })
+                    .child(self.campo(&limite_ent, Some(84.0), v)),
+            )
+            .child(div().opacity(if limitado { 1.0 } else { 0.45 }).child(ficha_medida));
+        let mut ordem_l = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(rotulo("Ordenar por"))
+            .child(ficha_ordem);
+        if ordem != Ordem::Aleatoria {
+            ordem_l = ordem_l.child(direcao);
+        }
+
+        // modelos
+        let mut modelos = div().flex().flex_wrap().gap(px(6.0));
+        for (i, (nome, _)) in Regras::modelos().into_iter().enumerate() {
+            let chave = format!("h_rgm{i}");
+            let h = self.v(&chave, 0.0);
+            modelos = modelos.child(
+                tipo(div(), t().tipo.caption)
+                    .id(("rg_modelo", i))
+                    .h(px(26.0))
+                    .px(px(10.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(5.0))
+                    .bg(v.ac_a(0.06 + 0.10 * h))
+                    .text_color(if h > 0.5 { v.ac() } else { v.fraco() })
+                    .cursor_pointer()
+                    .child(ico("sparkles", 12.0, v.ac()))
+                    .child(nome)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&l(AcaoLista::Regra(EdicaoRegra::Modelo(i))), w, cx)
+                    })),
+            );
+        }
+
+        let problema = erro_nas_regras(&regras);
+        let previa_el = tipo(div(), t().tipo.callout)
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .px(px(12.0))
+            .h(px(36.0))
+            .rounded(px(t().raio.medium))
+            .bg(v.ac_a(0.08))
+            .text_color(v.ac())
+            .font_weight(peso(600.0))
+            .child(ico("sparkles", 14.0, v.ac()))
+            .child(if problema.is_some() {
+                "Complete as regras para ver a prévia".to_owned()
+            } else {
+                format!(
+                    "Agora: {} · {}",
+                    plural(previa.0, "faixa", "faixas"),
+                    duracao_longa(previa.1)
+                )
+            });
+
+        let rodape = self.rodape(if editando { "Salvar" } else { "Criar" }, Estilo::Primario, true, v, cx);
+        let mut corpo = div()
+            .id("rg_corpo")
+            .max_h(px((altura - 260.0).max(220.0)))
+            .overflow_y_scroll()
+            .flex()
+            .flex_col()
+            .gap(px(16.0))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .child(rotulo("Faixas que casam com"))
+                    .child(seg)
+                    .child(rotulo("das regras:")),
+            )
+            .child(linhas)
+            .child(div().child(adicionar))
+            .child(div().h(px(1.0)).bg(hsla(com_alfa(v.p.outline, 0.6))))
+            .child(limite)
+            .child(ordem_l);
+        if !editando {
+            corpo = corpo.child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(8.0))
+                    .child(
+                        tipo(div(), t().tipo.micro)
+                            .text_color(v.tenue())
+                            .child("COMEÇAR DE UM MODELO"),
+                    )
+                    .child(modelos),
+            );
+        }
+        let mut d = div()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .pb(px(16.0))
+                    .child(ico("sparkles", 20.0, v.ac()))
+                    .child(tipo(div(), t().tipo.headline).child(if editando {
+                        "Editar lista inteligente"
+                    } else {
+                        "Nova lista inteligente"
+                    })),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .pb(px(16.0))
+                    .child(rotulo("Nome"))
+                    .child(nome),
+            )
+            .child(corpo)
+            .child(div().pt(px(16.0)).child(previa_el));
+        if let Some(e) = self.linha_erro() {
+            d = d.child(e);
+        }
+        d.child(rodape)
+    }
+}

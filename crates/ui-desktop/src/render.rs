@@ -23,6 +23,7 @@ use crate::tokens::{Degrau, Papeis, t};
 
 mod colecao;
 mod mini;
+mod playlists;
 mod tocando;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
@@ -125,8 +126,8 @@ fn suave(a: f32, b: f32, x: f32) -> f32 {
 fn y_nav(ordem: usize) -> f32 {
     let cab = match ordem {
         0 => 0,
-        1..=5 => 1,
-        6 => 2,
+        1..=6 => 1,
+        7 => 2,
         _ => 3,
     };
     ordem as f32 * (ITEM_NAV + 2.0) + cab as f32 * CABECALHO_NAV
@@ -135,8 +136,8 @@ fn y_nav(ordem: usize) -> f32 {
 fn secao_nav(ordem: usize) -> Option<&'static str> {
     match ordem {
         1 => Some("Coleção"),
-        6 => Some("Ouvir"),
-        7 => Some("App"),
+        7 => Some("Ouvir"),
+        8 => Some("App"),
         _ => None,
     }
 }
@@ -448,7 +449,7 @@ impl Casca {
     fn lateral(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let ind = self.v("indicador", self.tela.ordem() as f32);
         let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
-        let y_ind = y_nav(a) + (y_nav(b.min(7)) - y_nav(a)) * (ind - a as f32);
+        let y_ind = y_nav(a) + (y_nav(b.min(8)) - y_nav(a)) * (ind - a as f32);
         let mut lista = div().relative().w_full();
         lista = lista.child(
             div()
@@ -526,7 +527,7 @@ impl Casca {
             .pt(px(8.0))
             .flex()
             .flex_col()
-            .child(lista.h(px(y_nav(7) + ITEM_NAV)))
+            .child(lista.h(px(y_nav(8) + ITEM_NAV)))
     }
 
     // ------------------------------------------------------------------ telas
@@ -866,6 +867,7 @@ impl Casca {
             Tela::Inicio => self.tela_inicio(p, v, cx),
             Tela::Tocando => self.tela_tocando(p, v, largura, altura, cx),
             Tela::Config => self.tela_config(p, v, cx),
+            Tela::Playlists => self.tela_playlists(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 self.tela_colecao(tl, p, v, largura, altura, cx)
             }
@@ -931,6 +933,10 @@ impl Casca {
             );
         }
         let capa_hash = self.atual.as_ref().and_then(|a| a.capa.clone());
+        let amei = self.atual.as_ref().map(|a| a.caminho.clone()).map(|c| {
+            let (_, amada) = self.avaliacao_de(&c);
+            self.coracao_el("barra_amei", vec![c], amada, 16.0, v, cx)
+        });
         let esquerda = div()
             .w(relative(0.3))
             .min_w(px(220.0))
@@ -955,7 +961,8 @@ impl Casca {
                         cx.notify();
                     })),
             )
-            .child(textos);
+            .child(textos)
+            .when_some(amei, |d, c| d.child(c));
 
         // controles
         let pr = self.v("p_play", 1.0);
@@ -1752,6 +1759,11 @@ impl Render for Casca {
         }
         self.ultimo_quadro = Some(agora);
         self.passo_demo(window, cx);
+        if self.colecao.is_some()
+            && let Some(a) = self.abrir_inicial.take()
+        {
+            self.abrir_para_captura(&a, window, cx);
+        }
         let dt = dt.min(0.05);
         let mut movendo = self.avancar(dt);
         if let Some(a) = &mut self.aviso {
@@ -1923,6 +1935,8 @@ impl Render for Casca {
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
+        let dialogo = self.dialogo_vista(&v, largura, altura, cx);
+        let suspenso = self.suspenso_vista(&v, largura, altura, cx);
 
         let mut raiz = div()
             .size_full()
@@ -1939,6 +1953,22 @@ impl Render for Casca {
                     return;
                 }
                 let k = &ev.keystroke;
+                // menu suspenso e diálogos de playlist: Esc fecha, Enter confirma; o resto é do campo
+                if me.listas.suspenso.is_some() && !me.listas.suspenso_fechando && k.key == "escape" {
+                    me.fechar_suspenso();
+                    cx.notify();
+                    return;
+                }
+                if me.listas.dialogo.is_some() && !me.listas.dialogo_fechando {
+                    match k.key.as_str() {
+                        "escape" => me.executar(&Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx),
+                        "enter" if me.listas.suspenso.is_none() => {
+                            me.executar(&Acao::Lista(crate::listas::AcaoLista::Confirmar), w, cx)
+                        }
+                        _ => {}
+                    }
+                    return;
+                }
                 let ctrl = k.modifiers.control || k.modifiers.platform;
                 let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
                 if k.key == "escape" || (k.modifiers.alt && k.key == "left") {
@@ -1995,7 +2025,7 @@ impl Render for Casca {
                     (true, "s") => Acao::AlternarAleatorio,
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
-                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7")) => {
+                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8")) => {
                         let i = n.parse::<usize>().unwrap_or(1) - 1;
                         Acao::Ir(Tela::TODAS[i])
                     }
@@ -2042,6 +2072,12 @@ impl Render for Casca {
         }
         if let Some(m) = menu_ctx {
             raiz = raiz.child(m);
+        }
+        if let Some(d) = dialogo {
+            raiz = raiz.child(d);
+        }
+        if let Some(s) = suspenso {
+            raiz = raiz.child(s);
         }
         if let Some(pal) = paleta {
             raiz = raiz.child(pal);

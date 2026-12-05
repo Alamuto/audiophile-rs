@@ -100,6 +100,7 @@ fn preencher(f: &mut Faixa, tag: &Tag) {
     f.tem_letra = [ItemKey::Lyrics, ItemKey::UnsyncLyrics]
         .into_iter()
         .any(|k| !um(tag, k).is_empty());
+    f.nota = crate::avaliacao::estrelas_das_tags(tag);
     f.rg_faixa_ganho = decibeis(&um(tag, ItemKey::ReplayGainTrackGain));
     f.rg_faixa_pico = decibeis(&um(tag, ItemKey::ReplayGainTrackPeak));
     f.rg_album_ganho = decibeis(&um(tag, ItemKey::ReplayGainAlbumGain));
