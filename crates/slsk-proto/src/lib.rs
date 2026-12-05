@@ -13,6 +13,8 @@ pub enum DecodeError {
     TooLarge(u32),
     /// Texto que não é UTF-8 nem Latin-1 recuperável.
     BadString,
+    /// Corpo comprimido (zlib) danificado ou grande demais.
+    BadCompression,
 }
 
 impl fmt::Display for DecodeError {
@@ -21,6 +23,7 @@ impl fmt::Display for DecodeError {
             DecodeError::Incomplete => f.write_str("mensagem incompleta"),
             DecodeError::TooLarge(n) => write!(f, "mensagem grande demais ({n} bytes)"),
             DecodeError::BadString => f.write_str("texto inválido"),
+            DecodeError::BadCompression => f.write_str("corpo comprimido inválido"),
         }
     }
 }
@@ -59,6 +62,14 @@ impl Writer {
         self.u32(s.len() as u32);
         self.buf.extend_from_slice(s.as_bytes());
         self
+    }
+    /// Fecha uma mensagem de abertura de conexão entre pares: `tamanho | código (1 byte) | corpo`.
+    pub fn finish_init(&self, code: u8) -> Vec<u8> {
+        let mut out = Vec::with_capacity(self.buf.len() + 5);
+        out.extend_from_slice(&((self.buf.len() as u32) + 1).to_le_bytes());
+        out.push(code);
+        out.extend_from_slice(&self.buf);
+        out
     }
     /// Fecha a mensagem com o código: `tamanho | código | corpo`.
     pub fn finish(&self, code: u32) -> Vec<u8> {
@@ -132,6 +143,7 @@ pub fn split_frame(stream: &[u8]) -> Result<(u32, &[u8], usize), DecodeError> {
     Ok((code, &stream[8..total], total))
 }
 
+pub mod pares;
 pub mod servidor;
 
 #[cfg(test)]

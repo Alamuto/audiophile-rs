@@ -1,0 +1,16 @@
+[package]
+name = "iroh-transfer"
+description = "Prova 4 da R0: pareamento por chave pública e 1 GB entre aparelhos por iroh (direto e por relay)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+iroh = "1.6"
+tokio = { version = "1", features = ["full"] }
+blake3 = "1"

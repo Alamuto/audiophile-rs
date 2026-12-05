@@ -17,6 +17,8 @@ members = [
     "proofs/audio-bitperfect",
     "proofs/gpui-nowplaying",
     "proofs/slsk-login",
+    "proofs/slsk-busca",
+    "proofs/iroh-transfer",
 ]
 
 [workspace.package]

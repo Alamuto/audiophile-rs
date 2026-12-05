@@ -58,6 +58,16 @@ pub fn login(usuario: &str, senha: &str) -> Vec<u8> {
         .finish(codigo::LOGIN)
 }
 
+/// Situação do usuário: 1 ausente, 2 online.
+pub fn set_status(status: u32) -> Vec<u8> {
+    Writer::new().u32(status).finish(28)
+}
+
+/// Quantas pastas e arquivos compartilhamos (o servidor e os pares usam para regras de cortesia).
+pub fn shared_folders_files(pastas: u32, arquivos: u32) -> Vec<u8> {
+    Writer::new().u32(pastas).u32(arquivos).finish(35)
+}
+
 pub fn set_wait_port(porta: u32) -> Vec<u8> {
     Writer::new().u32(porta).finish(codigo::SET_WAIT_PORT)
 }

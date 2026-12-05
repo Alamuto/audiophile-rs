@@ -1,0 +1,15 @@
+[package]
+name = "slsk-busca"
+description = "Prova 3 da R0 (partes 2 e 3): busca real no Soulseek e download de um arquivo, com o protocolo próprio."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+slsk-proto = { path = "../../crates/slsk-proto" }
+rpassword = "7"
