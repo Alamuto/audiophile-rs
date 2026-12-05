@@ -50,11 +50,86 @@ pub struct InfoFaixa {
     pub bits: Option<u32>,
 }
 
+/// Uma etapa do caminho do sinal, do arquivo ao driver, na ordem em que acontece.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Etapa {
+    /// O arquivo, como está.
+    Fonte {
+        taxa: u32,
+        bits: Option<u32>,
+        canais: usize,
+    },
+    ReplayGain {
+        db: f32,
+    },
+    /// Mono para estéreo, multicanal para estéreo.
+    Canais {
+        de: usize,
+        para: usize,
+    },
+    Reamostragem {
+        de: u32,
+        para: u32,
+    },
+    Crossfade {
+        segundos: f32,
+    },
+    Equalizador,
+    Volume {
+        porcento: u8,
+    },
+    /// Conversão para inteiro com ruído TPDF (só quando algo mexeu no sinal).
+    Dither {
+        bits: u8,
+    },
+    Saida {
+        formato: FormatoSaida,
+    },
+}
+
+fn khz(taxa: u32) -> String {
+    let t = format!("{:.1}", f64::from(taxa) / 1000.0);
+    t.strip_suffix(".0").unwrap_or(&t).replace('.', ",")
+}
+
+impl Etapa {
+    /// Texto curto em português, para a interface e a linha de comando.
+    pub fn rotulo(&self) -> String {
+        match self {
+            Etapa::Fonte { taxa, bits, canais } => {
+                let b = bits.map(|b| format!("{b} bits ")).unwrap_or_default();
+                format!("arquivo {b}{} kHz, {canais} canais", khz(*taxa))
+            }
+            Etapa::ReplayGain { db } => format!("ReplayGain {db:+.1} dB").replace('.', ","),
+            Etapa::Canais { de, para } => format!("canais {de} → {para}"),
+            Etapa::Reamostragem { de, para } => format!("reamostragem {} → {} kHz", khz(*de), khz(*para)),
+            Etapa::Crossfade { segundos } => format!("crossfade {segundos:.1} s").replace('.', ","),
+            Etapa::Equalizador => "equalizador".into(),
+            Etapa::Volume { porcento } => format!("volume {porcento}%"),
+            Etapa::Dither { bits } => format!("dither TPDF para {bits} bits"),
+            Etapa::Saida { formato } => {
+                let modo = if formato.exclusivo {
+                    "exclusivo"
+                } else {
+                    "compartilhado"
+                };
+                let a = match formato.amostra {
+                    TipoAmostra::F32 => "32 bits flutuante".to_owned(),
+                    TipoAmostra::Int { bits, .. } => format!("{bits} bits"),
+                };
+                format!("saída {modo} {} kHz {a}", khz(formato.taxa))
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct InfoSaida {
     pub formato: FormatoSaida,
     /// O que chega ao driver é exatamente o que está no arquivo.
     pub bitperfect: bool,
+    /// O que aconteceu com o sinal, etapa por etapa (a primeira é sempre a fonte; a última, a saída).
+    pub caminho: Vec<Etapa>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -90,6 +165,9 @@ pub struct Instantaneo {
     pub replaygain: AjusteRg,
     pub crossfade_s: f32,
     pub exclusivo: bool,
+    /// No exclusivo, faixas em outra taxa são reamostradas para a taxa que já está aberta, em vez de
+    /// reabrir a saída (sem intervalo, mas deixa de ser bit-perfect nelas).
+    pub manter_taxa: bool,
     pub dispositivo: Option<String>,
     pub falhas: u64,
 }
@@ -123,6 +201,7 @@ enum TipoMarca {
         intacta: bool,
         formato: FormatoSaida,
         pedido: Pedido,
+        etapas: Vec<Etapa>,
     },
     Fim,
 }
@@ -187,6 +266,7 @@ struct Ctrl {
     rg: AjusteRg,
     crossfade_s: f32,
     exclusivo: bool,
+    manter_taxa: bool,
     dispositivo: Option<String>,
     pendentes: VecDeque<CmdProd>,
     // o que está saindo agora (escrito pela saída)
@@ -239,6 +319,7 @@ impl Player {
                 rg: AjusteRg::default(),
                 crossfade_s: 0.0,
                 exclusivo: false,
+                manter_taxa: false,
                 dispositivo: None,
                 pendentes: VecDeque::new(),
                 faixa: None,
@@ -428,6 +509,16 @@ impl Player {
         });
     }
 
+    /// Ver [`Instantaneo::manter_taxa`]. Vale da próxima faixa aberta em diante.
+    pub fn definir_manter_taxa(&self, ligar: bool) {
+        self.com(|n, c| {
+            if c.manter_taxa != ligar {
+                c.manter_taxa = ligar;
+                n.mandar(c, CmdProd::FilaMudou);
+            }
+        });
+    }
+
     pub fn definir_dispositivo(&self, id: Option<String>) {
         self.com(|n, c| {
             if c.dispositivo != id {
@@ -502,6 +593,7 @@ impl Player {
             replaygain: c.rg,
             crossfade_s: c.crossfade_s,
             exclusivo: c.exclusivo,
+            manter_taxa: c.manter_taxa,
             dispositivo: c.dispositivo.clone(),
             falhas: c.falhas,
         })
@@ -632,12 +724,23 @@ struct Abertura {
     formato: FormatoSaida,
     pedido: Pedido,
     intacta: bool,
+    etapas: Vec<Etapa>,
 }
 
-fn abrir_fonte(n: &Nucleo, item: &Item, pos: usize, inicio: f64) -> Result<Abertura, String> {
-    let (rg, xf, exclusivo, dispositivo) = {
+/// `aberto`: o formato da faixa anterior na produção (para "manter a taxa").
+fn abrir_fonte(
+    n: &Nucleo,
+    item: &Item,
+    pos: usize,
+    inicio: f64,
+    aberto: Option<&(FormatoSaida, Pedido)>,
+) -> Result<Abertura, String> {
+    let (rg, xf, exclusivo, dispositivo, manter) = {
         let c = n.ctrl.lock().unwrap();
-        (c.rg, c.crossfade_s, c.exclusivo, c.dispositivo.clone())
+        let manter = aberto
+            .filter(|(f, p)| c.exclusivo && c.manter_taxa && f.exclusivo && p.dispositivo == c.dispositivo)
+            .map(|(f, _)| *f);
+        (c.rg, c.crossfade_s, c.exclusivo, c.dispositivo.clone(), manter)
     };
     let mut dec = Decodificador::abrir(&item.caminho).map_err(|e| e.to_string())?;
     if dec.taxa == 0 || dec.canais == 0 {
@@ -647,13 +750,21 @@ fn abrir_fonte(n: &Nucleo, item: &Item, pos: usize, inicio: f64) -> Result<Abert
     if inicio > 0.0 {
         inicio_real = dec.buscar(inicio).map_err(|e| e.to_string())? as f64 / f64::from(dec.taxa);
     }
-    let pedido = Pedido {
+    let mut pedido = Pedido {
         dispositivo,
         taxa: dec.taxa,
         canais: dec.canais,
         bits: dec.bits,
         exclusivo,
     };
+    // "manter a taxa": pede o que já está aberto, para a saída não reabrir
+    if let Some(f) = manter
+        && f.canais == dec.canais
+        && let TipoAmostra::Int { bits, .. } = f.amostra
+    {
+        pedido.taxa = f.taxa;
+        pedido.bits = Some(dec.bits.unwrap_or(0).max(u32::from(bits)));
+    }
     let formato = n.abridor.negociar(&pedido).map_err(|e| e.to_string())?;
     let ganho = ganho_rg(&item.rg, &rg);
     let rs = (formato.taxa != dec.taxa).then(|| Reamostrador::novo(dec.taxa, formato.taxa, formato.canais));
@@ -672,6 +783,31 @@ fn abrir_fonte(n: &Nucleo, item: &Item, pos: usize, inicio: f64) -> Result<Abert
         bits: dec.bits,
     };
     let _ = inicio_real;
+    let mut etapas = vec![Etapa::Fonte {
+        taxa: dec.taxa,
+        bits: dec.bits,
+        canais: dec.canais,
+    }];
+    if ganho != 1.0 {
+        etapas.push(Etapa::ReplayGain {
+            db: 20.0 * ganho.log10(),
+        });
+    }
+    if formato.canais != dec.canais {
+        etapas.push(Etapa::Canais {
+            de: dec.canais,
+            para: formato.canais,
+        });
+    }
+    if rs.is_some() {
+        etapas.push(Etapa::Reamostragem {
+            de: dec.taxa,
+            para: formato.taxa,
+        });
+    }
+    if xf > 0.0 {
+        etapas.push(Etapa::Crossfade { segundos: xf });
+    }
     Ok(Abertura {
         fonte: Fonte {
             dec,
@@ -687,6 +823,7 @@ fn abrir_fonte(n: &Nucleo, item: &Item, pos: usize, inicio: f64) -> Result<Abert
         formato,
         pedido,
         intacta,
+        etapas,
     })
 }
 
@@ -698,7 +835,13 @@ impl Producao {
         while let Some(p) = pos {
             let item = n.ctrl.lock().unwrap().fila.item_em(p).cloned();
             let Some(item) = item else { break };
-            match abrir_fonte(n, &item, p, if tentativas == 0 { inicio } else { 0.0 }) {
+            match abrir_fonte(
+                n,
+                &item,
+                p,
+                if tentativas == 0 { inicio } else { 0.0 },
+                self.formato.as_ref(),
+            ) {
                 Ok(a) => {
                     let mut b = n.buf.lock().unwrap();
                     let em = b.escritas();
@@ -711,6 +854,7 @@ impl Producao {
                             intacta: a.intacta,
                             formato: a.formato,
                             pedido: a.pedido.clone(),
+                            etapas: a.etapas.clone(),
                         },
                     });
                     drop(b);
@@ -865,7 +1009,7 @@ fn produtora(n: &Nucleo) {
                 if let Some(s) = seguinte {
                     let item = n.ctrl.lock().unwrap().fila.item_em(s).cloned();
                     if let Some(item) = item
-                        && let Ok(ab) = abrir_fonte(n, &item, s, 0.0)
+                        && let Ok(ab) = abrir_fonte(n, &item, s, 0.0, p.formato.as_ref())
                         && ab.formato == formato
                         && resto > 0
                     {
@@ -879,6 +1023,7 @@ fn produtora(n: &Nucleo) {
                                 intacta: false,
                                 formato: ab.formato,
                                 pedido: ab.pedido,
+                                etapas: ab.etapas,
                             },
                         });
                         drop(b);
@@ -943,18 +1088,27 @@ fn produtora(n: &Nucleo) {
 
 // ------------------------------------------------------------------------------------------ saída
 
+/// A faixa que está saindo, desde a marca dela.
+struct Tocando {
+    em: u64,
+    inicio: f64,
+    info: InfoFaixa,
+    intacta: bool,
+    etapas: Vec<Etapa>,
+}
+
 fn saida(n: &Nucleo) {
     let mut dev: Option<Box<dyn Saida>> = None;
     let mut formato: Option<FormatoSaida> = None;
     let mut eq = Equalizador::novo(48_000, 2);
     let mut rampa = Rampa::new(0.0);
-    let mut faixa: Option<(u64, f64, InfoFaixa, bool)> = None; // (em, inicio, info, intacta)
+    let mut faixa: Option<Tocando> = None;
     let mut reabrir: Option<(FormatoSaida, Pedido)> = None;
     let mut pedido_aberto: Option<Pedido> = None;
     let mut fim_visto = false;
     let mut bloco: Vec<f32> = Vec::new();
     let mut ultimo_aviso = Instant::now();
-    let mut bitperfect_avisado: Option<bool> = None;
+    let mut saida_avisada: Option<InfoSaida> = None;
     let mut pausado_no_driver = false;
 
     while !n.sair.load(Ordering::SeqCst) {
@@ -994,7 +1148,7 @@ fn saida(n: &Nucleo) {
                 faixa = None;
                 pedido_aberto = None;
                 fim_visto = false;
-                bitperfect_avisado = None;
+                saida_avisada = None;
                 n.espectro.lock().unwrap().0.silenciar();
             } else if let Some(d) = &mut dev
                 && !pausado_no_driver
@@ -1022,6 +1176,7 @@ fn saida(n: &Nucleo) {
                         intacta,
                         formato: fm,
                         pedido,
+                        etapas,
                     } => {
                         if dev.is_none()
                             || formato != Some(fm)
@@ -1029,7 +1184,13 @@ fn saida(n: &Nucleo) {
                         {
                             reabrir = Some((fm, pedido));
                         }
-                        faixa = Some((m.em, inicio, info, intacta));
+                        faixa = Some(Tocando {
+                            em: m.em,
+                            inicio,
+                            info,
+                            intacta,
+                            etapas,
+                        });
                     }
                     TipoMarca::Fim => fim_visto = true,
                 }
@@ -1045,7 +1206,7 @@ fn saida(n: &Nucleo) {
                     formato = Some(f);
                     n.espectro.lock().unwrap().1 = f.taxa;
                     dev = Some(d);
-                    bitperfect_avisado = None;
+                    saida_avisada = None;
                     pedido_aberto = Some(ped.clone());
                     n.ctrl.lock().unwrap().formato_tocando = Some((f, ped));
                     // começo de faixa entra no volume certo, sem rampa (a rampa é só da pausa)
@@ -1064,7 +1225,7 @@ fn saida(n: &Nucleo) {
                 }
             }
         }
-        if let Some((_, _, info, _)) = &faixa
+        if let Some(Tocando { info, .. }) = &faixa
             && n.ctrl.lock().unwrap().faixa.as_ref() != Some(info)
         {
             let info = info.clone();
@@ -1153,8 +1314,20 @@ fn saida(n: &Nucleo) {
                 let m = b.marcas.pop_front().expect("existe");
                 match m.tipo {
                     TipoMarca::Faixa {
-                        info, inicio, intacta, ..
-                    } => cruzou_faixa = Some((m.em.max(antes), inicio, info, intacta)),
+                        info,
+                        inicio,
+                        intacta,
+                        etapas,
+                        ..
+                    } => {
+                        cruzou_faixa = Some(Tocando {
+                            em: m.em.max(antes),
+                            inicio,
+                            info,
+                            intacta,
+                            etapas,
+                        })
+                    }
                     TipoMarca::Fim => fim_visto = true,
                 }
             }
@@ -1189,7 +1362,7 @@ fn saida(n: &Nucleo) {
         eq.processar(&mut bloco);
         rampa.processar(&mut bloco, f.canais);
         n.espectro.lock().unwrap().0.alimentar(&bloco, f.canais);
-        let intacta = faixa.as_ref().is_some_and(|x| x.3);
+        let intacta = faixa.as_ref().is_some_and(|x| x.intacta);
         let bitperfect = f.exclusivo && intacta && !eq.ativo() && rampa.parada_em(1.0);
         if let Err(e) = d.escrever(&bloco, !bitperfect) {
             n.avisar(EventoAudio::Erro {
@@ -1201,7 +1374,7 @@ fn saida(n: &Nucleo) {
         }
 
         // avisos
-        if let Some((em, inicio, info, _)) = &faixa {
+        if let Some(Tocando { em, inicio, info, .. }) = &faixa {
             let lidas = n.buf.lock().unwrap().lidas;
             let seg = inicio + lidas.saturating_sub(*em) as f64 / (f.taxa as f64 * f.canais as f64);
             let mudou_faixa = {
@@ -1226,9 +1399,29 @@ fn saida(n: &Nucleo) {
                 });
             }
         }
-        if bitperfect_avisado != Some(bitperfect) {
-            bitperfect_avisado = Some(bitperfect);
-            let info = InfoSaida { formato: f, bitperfect };
+        let mut caminho = faixa.as_ref().map(|x| x.etapas.clone()).unwrap_or_default();
+        if eq.ativo() {
+            caminho.push(Etapa::Equalizador);
+        }
+        if !rampa.parada_em(1.0) {
+            caminho.push(Etapa::Volume {
+                porcento: (vol * 100.0).round() as u8,
+            });
+        }
+        if let (false, TipoAmostra::Int { bits, .. }) = (bitperfect, f.amostra) {
+            caminho.push(Etapa::Dither { bits });
+        }
+        caminho.push(Etapa::Saida { formato: f });
+        if saida_avisada
+            .as_ref()
+            .is_none_or(|s| s.caminho != caminho || s.bitperfect != bitperfect)
+        {
+            let info = InfoSaida {
+                formato: f,
+                bitperfect,
+                caminho,
+            };
+            saida_avisada = Some(info.clone());
             n.ctrl.lock().unwrap().saida = Some(info.clone());
             n.avisar(EventoAudio::Saida(info));
         }
@@ -1407,6 +1600,52 @@ mod testes {
         t.esperar_fim();
         let taxas: Vec<u32> = t.captura.lock().unwrap().aberturas.iter().map(|f| f.taxa).collect();
         assert_eq!(taxas, [44_100, 96_000]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn manter_a_taxa_emenda_sem_reabrir_e_mostra_o_caminho() {
+        let d = dir("player-manter");
+        let (a, b) = (d.join("a.wav"), d.join("b.wav"));
+        wav(&a, 44_100, 2, 16, 4410);
+        wav(&b, 96_000, 2, 16, 9600);
+        let t = montar(|_| {});
+        t.player.definir_exclusivo(true);
+        t.player.definir_manter_taxa(true);
+        t.player.tocar_fila(vec![item(&a), item(&b)], 0);
+        t.esperar_fim();
+        let taxas: Vec<u32> = t.captura.lock().unwrap().aberturas.iter().map(|f| f.taxa).collect();
+        assert_eq!(taxas, [44_100], "a saída abre uma vez só");
+        let saidas: Vec<InfoSaida> = t
+            .eventos
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(|e| match e {
+                EventoAudio::Saida(s) => Some(s.clone()),
+                _ => None,
+            })
+            .collect();
+        let primeira = &saidas[0];
+        assert!(primeira.bitperfect);
+        assert_eq!(
+            primeira.caminho.len(),
+            2,
+            "fonte e saída, nada no meio: {:?}",
+            primeira.caminho
+        );
+        let segunda = saidas.last().unwrap();
+        assert!(!segunda.bitperfect);
+        assert!(segunda.caminho.contains(&Etapa::Reamostragem {
+            de: 96_000,
+            para: 44_100
+        }));
+        assert!(matches!(
+            segunda.caminho.first(),
+            Some(Etapa::Fonte { taxa: 96_000, .. })
+        ));
+        assert!(matches!(segunda.caminho.last(), Some(Etapa::Saida { .. })));
+        assert!(segunda.caminho.iter().any(|e| matches!(e, Etapa::Dither { .. })));
         let _ = std::fs::remove_dir_all(&d);
     }
 

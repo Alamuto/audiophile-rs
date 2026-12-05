@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use core_store::{Assinatura, Banco, Capa, Faixa};
+use core_store::{Assinatura, Banco, Capa, Extra, Faixa};
 use rayon::prelude::*;
 use walkdir::WalkDir;
 
@@ -80,7 +80,22 @@ pub struct Relatorio {
     pub sem_capa: usize,
     /// Pastas ou arquivos que o sistema não deixou ler.
     pub inacessiveis: usize,
+    /// Encartes, scans, .cue, .log e textos achados nas pastas.
+    pub extras: usize,
     pub duracao: Duration,
+}
+
+/// Que tipo de extra é um arquivo da pasta, se for um.
+fn tipo_extra(p: &Path) -> Option<&'static str> {
+    let ext = p.extension()?.to_str()?.to_ascii_lowercase();
+    Some(match ext.as_str() {
+        "pdf" => "encarte",
+        "jpg" | "jpeg" | "png" | "webp" | "tif" | "tiff" | "bmp" | "gif" => "imagem",
+        "cue" => "cue",
+        "log" => "log",
+        "txt" | "nfo" | "md" | "accurip" => "texto",
+        _ => return None,
+    })
 }
 
 struct Achado {
@@ -97,8 +112,9 @@ fn ns(t: std::io::Result<SystemTime>) -> i64 {
 
 /// Lista a árvore: arquivos de áudio com a assinatura, e o nome de todos os arquivos de cada
 /// pasta (para achar a capa externa sem listar a pasta de novo).
-fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, Vec<String>>) {
+fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, Vec<String>>, Vec<Extra>) {
     let mut audio = Vec::new();
+    let mut extras = Vec::new();
     let mut por_pasta: HashMap<PathBuf, Vec<String>> = HashMap::new();
     for e in WalkDir::new(inicio).follow_links(false) {
         let e = match e {
@@ -122,6 +138,15 @@ fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, 
                 .push(e.file_name().to_string_lossy().into_owned());
         }
         if !e_audio(p) {
+            if let (Some(tipo), Ok(m)) = (tipo_extra(p), e.metadata()) {
+                extras.push(Extra {
+                    caminho: p.to_string_lossy().into_owned(),
+                    diretorio: p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default(),
+                    tipo: tipo.to_owned(),
+                    tamanho: m.len(),
+                    modificado_ns: ns(m.modified()),
+                });
+            }
             continue;
         }
         match e.metadata() {
@@ -136,7 +161,7 @@ fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, 
             Err(_) => rel.inacessiveis += 1,
         }
     }
-    (audio, por_pasta)
+    (audio, por_pasta, extras)
 }
 
 #[derive(Default)]
@@ -213,8 +238,10 @@ pub fn varrer(
         feitos: 0,
         total: 0,
     });
-    let (achados, por_pasta) = listar(inicio, &mut rel);
+    let (achados, por_pasta, extras) = listar(inicio, &mut rel);
     rel.encontrados = achados.len();
+    rel.extras = extras.len();
+    banco.gravar_extras(pasta_id, &inicio.to_string_lossy(), &extras)?;
 
     let mut conhecidas = banco.assinaturas(pasta_id)?;
     conhecidas.retain(|c, _| Path::new(c).starts_with(inicio));
@@ -333,6 +360,8 @@ mod testes {
         t.set_track(1);
         t.insert_text(ItemKey::AlbumArtist, artista.into());
         t.insert_text(ItemKey::ReplayGainTrackGain, "-7.25 dB".into());
+        t.insert_text(ItemKey::Producer, "Rick Rubin".into());
+        t.insert_text(ItemKey::MusicBrainzReleaseGroupId, "1234-abcd".into());
         if let Some(c) = capa {
             let mut pic = Picture::from_reader(&mut Cursor::new(c)).unwrap();
             pic.set_pic_type(PictureType::CoverFront);
@@ -366,6 +395,8 @@ mod testes {
         let r = varrer(&mut banco, pid, &raiz, None, &op, |p| fases.push(p.fase)).unwrap();
         assert_eq!((r.encontrados, r.novos, r.erros_leitura), (4, 4, 1));
         assert_eq!((r.capas_embutidas, r.capas_da_pasta, r.sem_capa), (1, 2, 1));
+        assert_eq!(r.extras, 2, "Folder.PNG e notas.txt");
+        assert_eq!(banco.extras_de(&b.to_string_lossy()).unwrap()[0].tipo, "texto");
         assert_eq!(fases.first(), Some(&Fase::Listando));
         assert_eq!(fases.last(), Some(&Fase::Concluida));
 
@@ -415,6 +446,14 @@ mod testes {
         assert!((990..=1010).contains(&l.faixa.duracao_ms), "{}", l.faixa.duracao_ms);
         assert!(l.capa.is_some());
         assert!(l.faixa.artistas.contains("AC/DC"), "{}", l.faixa.artistas);
+        assert_eq!(l.faixa.mb_grupo, "1234-abcd");
+        assert_eq!(
+            l.faixa.creditos,
+            [core_store::Credito {
+                papel: "produção".into(),
+                nome: "Rick Rubin".into()
+            }]
+        );
         let _ = std::fs::remove_dir_all(&base);
     }
 }

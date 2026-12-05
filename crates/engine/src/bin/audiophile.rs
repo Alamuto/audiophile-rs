@@ -32,6 +32,7 @@ uso:
   audiophile saidas               saídas de áudio
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
+      --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
       --saida N                   saída N da lista de `saidas`
       --rg faixa|album            ReplayGain
       --eq NOME                   predefinição do equalizador (ex.: Rock)
@@ -389,10 +390,12 @@ fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
     let mut busca = None;
     let (mut exclusivo, mut saida_n, mut rg, mut eq, mut xf, mut vol, mut aleatorio) =
         (false, None, None, None, 0.0f32, 1.0f32, false);
+    let mut manter_taxa = false;
     let mut it = params.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--exclusivo" => exclusivo = true,
+            "--manter-taxa" => manter_taxa = true,
             "--aleatorio" => aleatorio = true,
             "--saida" => saida_n = it.next().and_then(|v| v.parse::<usize>().ok()),
             "--rg" => rg = it.next().cloned(),
@@ -434,6 +437,7 @@ fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
     });
     player.definir_dispositivo(dispositivo);
     player.definir_exclusivo(exclusivo);
+    player.definir_manter_taxa(manter_taxa);
     player.definir_volume(vol);
     player.definir_crossfade(xf);
     player.definir_aleatorio(aleatorio);
@@ -482,7 +486,12 @@ fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                 eprint!("\r{:<100}\r", "");
                 println!("[{}/{total}] {titulo} — {artistas}  ({fonte})", f.pos_fila + 1);
             }
-            Ok(EventoAudio::Saida(s)) => saida_txt = descrever_saida(&s),
+            Ok(EventoAudio::Saida(s)) => {
+                saida_txt = descrever_saida(&s);
+                let txt: Vec<String> = s.caminho.iter().map(|e| e.rotulo()).collect();
+                eprint!("\r{:<100}\r", "");
+                eprintln!("  caminho: {}", txt.join(" → "));
+            }
             Ok(EventoAudio::Erro { caminho, mensagem }) => {
                 eprint!("\r{:<100}\r", "");
                 match caminho {

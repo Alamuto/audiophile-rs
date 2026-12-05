@@ -17,7 +17,10 @@ pub use texto::dobrar;
 pub const MODULE: &str = "core-store";
 
 /// Migrações em ordem. A posição + 1 é a versão gravada em `PRAGMA user_version`.
-const MIGRACOES: &[&str] = &[include_str!("../migracoes/0001_biblioteca.sql")];
+const MIGRACOES: &[&str] = &[
+    include_str!("../migracoes/0001_biblioteca.sql"),
+    include_str!("../migracoes/0002_alicerces.sql"),
+];
 
 #[derive(Debug, thiserror::Error)]
 pub enum Erro {
@@ -70,6 +73,42 @@ pub struct Faixa {
     pub capa_origem: String,
     pub leitura_ok: bool,
     pub leitura_erro: String,
+    pub edicao: String,
+    pub mb_gravacao: String,
+    pub mb_lancamento: String,
+    pub mb_grupo: String,
+    pub creditos: Vec<Credito>,
+}
+
+/// Quem fez o quê numa faixa.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Credito {
+    pub papel: String,
+    pub nome: String,
+}
+
+/// Uma reprodução para o histórico.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Reproducao {
+    pub faixa_id: Option<i64>,
+    pub caminho: String,
+    pub titulo: String,
+    pub artistas: String,
+    pub album: String,
+    pub duracao_ms: u64,
+    pub quando: i64,
+    pub tocado_ms: u64,
+    pub aparelho: String,
+}
+
+/// Arquivo que acompanha o álbum na pasta.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Extra {
+    pub caminho: String,
+    pub diretorio: String,
+    pub tipo: String,
+    pub tamanho: u64,
+    pub modificado_ns: i64,
 }
 
 /// Capa já guardada em disco pelo chamador; o banco registra só os dados dela.
@@ -335,6 +374,105 @@ impl Banco {
         self.apagar_faixas(caminhos)
     }
 
+    /// Guarda uma reprodução no histórico unificado e devolve o id dela.
+    pub fn registrar_reproducao(&self, r: &Reproducao) -> Res<i64> {
+        self.conn.execute(
+            "INSERT INTO historico (faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![r.faixa_id, r.caminho, r.titulo, r.artistas, r.album, r.duracao_ms as i64, r.quando, r.tocado_ms as i64, r.aparelho],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    /// As últimas reproduções, da mais nova para a mais velha.
+    pub fn historico(&self, limite: usize) -> Res<Vec<Reproducao>> {
+        let mut st = self.conn.prepare(
+            "SELECT faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho
+             FROM historico ORDER BY quando DESC, id DESC LIMIT ?1",
+        )?;
+        let v = st
+            .query_map([limite as i64], |r| {
+                Ok(Reproducao {
+                    faixa_id: r.get(0)?,
+                    caminho: r.get(1)?,
+                    titulo: r.get(2)?,
+                    artistas: r.get(3)?,
+                    album: r.get(4)?,
+                    duracao_ms: r.get::<_, i64>(5)? as u64,
+                    quando: r.get(6)?,
+                    tocado_ms: r.get::<_, i64>(7)? as u64,
+                    aparelho: r.get(8)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Troca os extras de um pedaço da pasta (`escopo`, um diretório) pelos achados agora.
+    pub fn gravar_extras(&mut self, pasta_id: i64, escopo: &str, extras: &[Extra]) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        // o escopo e tudo abaixo dele (o separador evita pegar "D:\m\ab" ao rever "D:\m\a")
+        let sep = if escopo.contains('\\') { '\\' } else { '/' };
+        let abaixo = format!("{}{sep}%", escopo.trim_end_matches(sep));
+        tx.execute(
+            "DELETE FROM extras WHERE pasta_id = ?1 AND (diretorio = ?2 OR diretorio LIKE ?3)",
+            params![pasta_id, escopo.trim_end_matches(sep), abaixo],
+        )?;
+        {
+            let mut st = tx.prepare_cached(
+                "INSERT OR REPLACE INTO extras (pasta_id, caminho, diretorio, tipo, tamanho, modificado_ns)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            )?;
+            for e in extras {
+                st.execute(params![
+                    pasta_id,
+                    e.caminho,
+                    e.diretorio,
+                    e.tipo,
+                    e.tamanho as i64,
+                    e.modificado_ns
+                ])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Extras de uma pasta de álbum.
+    pub fn extras_de(&self, diretorio: &str) -> Res<Vec<Extra>> {
+        let mut st = self.conn.prepare(
+            "SELECT caminho, diretorio, tipo, tamanho, modificado_ns FROM extras WHERE diretorio = ?1 ORDER BY tipo, caminho",
+        )?;
+        let v = st
+            .query_map([diretorio], |r| {
+                Ok(Extra {
+                    caminho: r.get(0)?,
+                    diretorio: r.get(1)?,
+                    tipo: r.get(2)?,
+                    tamanho: r.get::<_, i64>(3)? as u64,
+                    modificado_ns: r.get(4)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// Créditos de uma faixa, pelo caminho.
+    pub fn creditos(&self, caminho: &str) -> Res<Vec<Credito>> {
+        let mut st = self.conn.prepare(
+            "SELECT c.papel, c.nome FROM creditos c JOIN faixas f ON f.id = c.faixa_id WHERE f.caminho = ?1 ORDER BY c.papel, c.nome",
+        )?;
+        let v = st
+            .query_map([caminho], |r| {
+                Ok(Credito {
+                    papel: r.get(0)?,
+                    nome: r.get(1)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
     /// Faixas com erro de leitura, para o diagnóstico.
     pub fn erros(&self, limite: usize) -> Res<Vec<(String, String)>> {
         let mut st = self
@@ -462,6 +600,18 @@ fn gravar(tx: &Transaction, pasta_id: i64, f: &Faixa) -> Res<()> {
             ],
             |r| r.get(0),
         )?;
+    tx.prepare_cached(
+        "UPDATE faixas SET edicao = ?1, mb_gravacao = ?2, mb_lancamento = ?3, mb_grupo = ?4 WHERE id = ?5",
+    )?
+    .execute(params![f.edicao, f.mb_gravacao, f.mb_lancamento, f.mb_grupo, id])?;
+    tx.prepare_cached("DELETE FROM creditos WHERE faixa_id = ?1")?
+        .execute([id])?;
+    {
+        let mut st = tx.prepare_cached("INSERT OR IGNORE INTO creditos (faixa_id, papel, nome) VALUES (?1, ?2, ?3)")?;
+        for c in &f.creditos {
+            st.execute(params![id, c.papel, c.nome])?;
+        }
+    }
     tx.prepare_cached("DELETE FROM faixas_busca WHERE rowid = ?1")?
         .execute([id])?;
     tx.prepare_cached("INSERT INTO faixas_busca (rowid, texto) VALUES (?1, ?2)")?
@@ -596,5 +746,81 @@ mod testes {
         assert_eq!(b.remover_da_colecao(&c, 1).unwrap(), 1);
         assert!(b.removidas().unwrap().contains(&c[0]));
         assert_eq!(b.contagens().unwrap().faixas, 2);
+    }
+
+    #[test]
+    fn alicerces_creditos_historico_e_extras() {
+        let (mut b, p) = banco_com_tres();
+        assert_eq!(b.versao().unwrap(), 2);
+        let mut f = faixa(r"D:\m\c\01.flac", "Teo", "Miles Davis", "Someday");
+        f.creditos = vec![
+            Credito {
+                papel: "produtor".into(),
+                nome: "Teo Macero".into(),
+            },
+            Credito {
+                papel: "engenheiro".into(),
+                nome: "Fred Plaut".into(),
+            },
+        ];
+        f.mb_grupo = "abc".into();
+        b.gravar_faixas(p, &[f.clone()]).unwrap();
+        assert_eq!(b.creditos(&f.caminho).unwrap().len(), 2);
+        // regravar troca os créditos, não acumula
+        f.creditos.truncate(1);
+        b.gravar_faixas(p, &[f.clone()]).unwrap();
+        assert_eq!(
+            b.creditos(&f.caminho).unwrap(),
+            [Credito {
+                papel: "produtor".into(),
+                nome: "Teo Macero".into()
+            }]
+        );
+
+        for (q, ap) in [(10, "pc"), (20, "celular")] {
+            b.registrar_reproducao(&Reproducao {
+                caminho: f.caminho.clone(),
+                titulo: "Teo".into(),
+                quando: q,
+                tocado_ms: 1000,
+                aparelho: ap.into(),
+                ..Default::default()
+            })
+            .unwrap();
+        }
+        let h = b.historico(10).unwrap();
+        assert_eq!(
+            h.iter().map(|r| r.aparelho.as_str()).collect::<Vec<_>>(),
+            ["celular", "pc"]
+        );
+
+        let ex = |c: &str, d: &str, t: &str| Extra {
+            caminho: c.into(),
+            diretorio: d.into(),
+            tipo: t.into(),
+            tamanho: 1,
+            modificado_ns: 0,
+        };
+        b.gravar_extras(
+            p,
+            r"D:\m",
+            &[
+                ex(r"D:\m\a\encarte.pdf", r"D:\m\a", "encarte"),
+                ex(r"D:\m\ab\x.log", r"D:\m\ab", "log"),
+            ],
+        )
+        .unwrap();
+        // rever só "a" não apaga os extras de "ab"
+        b.gravar_extras(p, r"D:\m\a", &[ex(r"D:\m\a\rip.cue", r"D:\m\a", "cue")])
+            .unwrap();
+        assert_eq!(
+            b.extras_de(r"D:\m\a")
+                .unwrap()
+                .iter()
+                .map(|e| e.tipo.as_str())
+                .collect::<Vec<_>>(),
+            ["cue"]
+        );
+        assert_eq!(b.extras_de(r"D:\m\ab").unwrap().len(), 1);
     }
 }

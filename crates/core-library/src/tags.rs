@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use core_store::Faixa;
+use core_store::{Credito, Faixa};
 use lofty::picture::PictureType;
 use lofty::prelude::*;
 use lofty::tag::Tag;
@@ -104,6 +104,42 @@ fn preencher(f: &mut Faixa, tag: &Tag) {
     f.rg_faixa_pico = decibeis(&um(tag, ItemKey::ReplayGainTrackPeak));
     f.rg_album_ganho = decibeis(&um(tag, ItemKey::ReplayGainAlbumGain));
     f.rg_album_pico = decibeis(&um(tag, ItemKey::ReplayGainAlbumPeak));
+    f.mb_gravacao = um(tag, ItemKey::MusicBrainzRecordingId);
+    f.mb_lancamento = um(tag, ItemKey::MusicBrainzReleaseId);
+    f.mb_grupo = um(tag, ItemKey::MusicBrainzReleaseGroupId);
+    f.creditos = creditos(tag);
+}
+
+/// Papéis lidos das tags, com o nome em português que a interface mostra.
+const PAPEIS: &[(ItemKey, &str)] = &[
+    (ItemKey::Composer, "composição"),
+    (ItemKey::Lyricist, "letra"),
+    (ItemKey::Writer, "autoria"),
+    (ItemKey::Producer, "produção"),
+    (ItemKey::Engineer, "engenharia"),
+    (ItemKey::MixEngineer, "mixagem"),
+    (ItemKey::MixDj, "mixagem (DJ)"),
+    (ItemKey::Arranger, "arranjo"),
+    (ItemKey::Conductor, "regência"),
+    (ItemKey::Performer, "intérprete"),
+    (ItemKey::Remixer, "remix"),
+    (ItemKey::Director, "direção"),
+];
+
+fn creditos(tag: &Tag) -> Vec<Credito> {
+    let mut v = Vec::new();
+    for (chave, papel) in PAPEIS {
+        for nome in juntar_nomes_com_barra(&varios(tag, *chave)) {
+            // "Músico (instrumento)" das tags de intérprete fica como está: é a informação que interessa
+            if !v.iter().any(|c: &Credito| c.papel == *papel && c.nome == nome) {
+                v.push(Credito {
+                    papel: (*papel).to_owned(),
+                    nome,
+                });
+            }
+        }
+    }
+    v
 }
 
 fn capa_de(tag: &Tag) -> Option<CapaEmbutida> {
