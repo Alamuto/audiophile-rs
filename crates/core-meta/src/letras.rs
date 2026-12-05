@@ -1,0 +1,375 @@
+//! Letras: leitura local (arquivo `.lrc` ao lado da música, depois a letra gravada nas tags) e
+//! interpretação do formato LRC, inclusive o LRC "rico" com o tempo de cada palavra (`<mm:ss.xx>`).
+//!
+//! Baixar letras que faltam (LRCLIB) fica na R2.6, em segundo plano e só no computador (R-D14).
+
+use std::path::Path;
+
+/// Uma palavra com o instante em que começa a ser cantada (LRC rico).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Palavra {
+    pub inicio_ms: u64,
+    pub texto: String,
+}
+
+/// Uma linha sincronizada. `palavras` fica vazio quando o LRC não traz o tempo de cada palavra.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Linha {
+    pub inicio_ms: u64,
+    /// Texto da linha; vazio marca um trecho instrumental.
+    pub texto: String,
+    pub palavras: Vec<Palavra>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Letra {
+    /// Linhas em ordem de tempo.
+    Sincronizada(Vec<Linha>),
+    /// Texto sem tempos, uma entrada por linha.
+    Simples(Vec<String>),
+}
+
+/// De onde a letra veio (aparece na interface).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Origem {
+    ArquivoLrc,
+    Tags,
+}
+
+impl Origem {
+    pub fn nome(self) -> &'static str {
+        match self {
+            Origem::ArquivoLrc => "arquivo .lrc",
+            Origem::Tags => "tags do arquivo",
+        }
+    }
+}
+
+impl Letra {
+    pub fn sincronizada(&self) -> bool {
+        matches!(self, Letra::Sincronizada(_))
+    }
+
+    /// Tem palavra com tempo próprio (LRC rico)?
+    pub fn rica(&self) -> bool {
+        matches!(self, Letra::Sincronizada(l) if l.iter().any(|x| !x.palavras.is_empty()))
+    }
+}
+
+/// `mm:ss`, `mm:ss.x`, `mm:ss.xx`, `mm:ss.xxx` ou `h:mm:ss.xx` → milissegundos.
+fn tempo(s: &str) -> Option<u64> {
+    let s = s.trim();
+    let (resto, frac) = match s.split_once(['.', ',']) {
+        Some((a, b)) => (a, Some(b)),
+        None => (s, None),
+    };
+    let partes: Vec<&str> = resto.split(':').collect();
+    if !(2..=3).contains(&partes.len())
+        || partes
+            .iter()
+            .any(|p| p.is_empty() || !p.bytes().all(|b| b.is_ascii_digit()))
+    {
+        return None;
+    }
+    let n: Vec<u64> = partes.iter().map(|p| p.parse().unwrap_or(0)).collect();
+    let (h, m, sec) = if n.len() == 3 {
+        (n[0], n[1], n[2])
+    } else {
+        (0, n[0], n[1])
+    };
+    if sec >= 60 {
+        return None;
+    }
+    let ms = match frac {
+        None => 0,
+        Some(f) if !f.is_empty() && f.len() <= 3 && f.bytes().all(|b| b.is_ascii_digit()) => {
+            let v: u64 = f.parse().ok()?;
+            v * 10u64.pow(3 - f.len() as u32)
+        }
+        Some(_) => return None,
+    };
+    Some(((h * 60 + m) * 60 + sec) * 1000 + ms)
+}
+
+/// Separa as palavras com tempo (`<00:12.30>palavra`) do texto de uma linha.
+fn palavras(texto: &str, inicio: u64) -> (String, Vec<Palavra>) {
+    if !texto.contains('<') {
+        return (texto.trim().to_owned(), Vec::new());
+    }
+    let mut v: Vec<Palavra> = Vec::new();
+    let mut atual = inicio;
+    let mut buf = String::new();
+    let mut resto = texto;
+    let mut achou = false;
+    while let Some(i) = resto.find('<') {
+        let Some(j) = resto[i..].find('>') else { break };
+        let Some(t) = tempo(&resto[i + 1..i + j]) else {
+            buf.push_str(&resto[..i + j + 1]);
+            resto = &resto[i + j + 1..];
+            continue;
+        };
+        buf.push_str(&resto[..i]);
+        if !buf.is_empty() {
+            v.push(Palavra {
+                inicio_ms: atual,
+                texto: std::mem::take(&mut buf),
+            });
+        }
+        achou = true;
+        atual = t;
+        resto = &resto[i + j + 1..];
+    }
+    buf.push_str(resto);
+    if !buf.trim().is_empty() {
+        v.push(Palavra {
+            inicio_ms: atual,
+            texto: buf,
+        });
+    }
+    if !achou {
+        return (texto.trim().to_owned(), Vec::new());
+    }
+    // a primeira palavra começa no tempo da própria marca, se houver; tira espaços das pontas
+    if let Some(p) = v.first_mut() {
+        p.texto = p.texto.trim_start().to_owned();
+    }
+    if let Some(p) = v.last_mut() {
+        p.texto = p.texto.trim_end().to_owned();
+    }
+    v.retain(|p| !p.texto.is_empty());
+    let linha: String = v.iter().map(|p| p.texto.as_str()).collect::<String>().trim().to_owned();
+    (linha, v)
+}
+
+/// Interpreta LRC (simples ou rico) ou texto puro. `None` se não houver texto nenhum.
+pub fn interpretar(texto: &str) -> Option<Letra> {
+    let texto = texto.trim_start_matches('\u{feff}');
+    let mut offset: i64 = 0;
+    let mut linhas: Vec<Linha> = Vec::new();
+    let mut simples: Vec<String> = Vec::new();
+    let mut tem_tempo = false;
+    for bruta in texto.lines() {
+        let mut resto = bruta.trim();
+        let mut tempos: Vec<u64> = Vec::new();
+        let mut eh_meta = false;
+        while resto.starts_with('[') {
+            let Some(f) = resto.find(']') else { break };
+            let dentro = &resto[1..f];
+            if let Some(t) = tempo(dentro) {
+                tempos.push(t);
+            } else if let Some((chave, valor)) = dentro.split_once(':') {
+                // [ar:...], [ti:...], [offset:+250]
+                if chave.trim().eq_ignore_ascii_case("offset") {
+                    offset = valor.trim().trim_start_matches('+').parse().unwrap_or(0);
+                }
+                eh_meta = true;
+            } else {
+                break;
+            }
+            resto = resto[f + 1..].trim_start();
+        }
+        if !tempos.is_empty() {
+            tem_tempo = true;
+            for t in tempos {
+                let (txt, pal) = palavras(resto, t);
+                linhas.push(Linha {
+                    inicio_ms: t,
+                    texto: txt,
+                    palavras: pal,
+                });
+            }
+        } else if !eh_meta {
+            simples.push(bruta.trim_end().to_owned());
+        }
+    }
+    if tem_tempo {
+        // offset positivo adianta a letra (padrão do formato)
+        let ajustar = |t: u64| (t as i64 - offset).max(0) as u64;
+        for l in &mut linhas {
+            l.inicio_ms = ajustar(l.inicio_ms);
+            for p in &mut l.palavras {
+                p.inicio_ms = ajustar(p.inicio_ms);
+            }
+        }
+        linhas.sort_by_key(|l| l.inicio_ms);
+        // tira vazias repetidas em seguida (sobra de editores de LRC)
+        linhas.dedup_by(|b, a| a.texto.is_empty() && b.texto.is_empty());
+        while linhas.last().is_some_and(|l| l.texto.is_empty()) && linhas.len() > 1 {
+            linhas.pop();
+        }
+        if linhas.iter().all(|l| l.texto.is_empty()) {
+            return None;
+        }
+        return Some(Letra::Sincronizada(linhas));
+    }
+    while simples.first().is_some_and(|s| s.trim().is_empty()) {
+        simples.remove(0);
+    }
+    while simples.last().is_some_and(|s| s.trim().is_empty()) {
+        simples.pop();
+    }
+    (!simples.is_empty()).then_some(Letra::Simples(simples))
+}
+
+/// Índice da linha que está sendo cantada em `ms` (a última que já começou).
+pub fn linha_em(linhas: &[Linha], ms: u64) -> Option<usize> {
+    let n = linhas.partition_point(|l| l.inicio_ms <= ms);
+    n.checked_sub(1)
+}
+
+/// Quanto da linha `i` já foi cantado em `ms`, de 0 a 1, palavra por palavra quando o LRC é rico e
+/// proporcional ao tempo até a próxima linha quando não é. Serve para preencher a linha cantada.
+pub fn progresso_da_linha(linhas: &[Linha], i: usize, ms: u64) -> f32 {
+    let Some(l) = linhas.get(i) else { return 0.0 };
+    let fim = linhas
+        .get(i + 1)
+        .map_or(l.inicio_ms + 4000, |p| p.inicio_ms)
+        .max(l.inicio_ms + 1);
+    if ms <= l.inicio_ms {
+        return 0.0;
+    }
+    if ms >= fim {
+        return 1.0;
+    }
+    if l.palavras.is_empty() {
+        return (ms - l.inicio_ms) as f32 / (fim - l.inicio_ms) as f32;
+    }
+    // proporção em caracteres: as palavras inteiras já cantadas e a fração da atual
+    let total: usize = l.palavras.iter().map(|p| p.texto.chars().count()).sum::<usize>().max(1);
+    let mut feito = 0.0f32;
+    for (k, p) in l.palavras.iter().enumerate() {
+        let n = p.texto.chars().count() as f32;
+        let prox = l.palavras.get(k + 1).map_or(fim, |q| q.inicio_ms);
+        if ms >= prox {
+            feito += n;
+        } else if ms > p.inicio_ms {
+            feito += n * (ms - p.inicio_ms) as f32 / (prox - p.inicio_ms).max(1) as f32;
+            break;
+        } else {
+            break;
+        }
+    }
+    (feito / total as f32).clamp(0.0, 1.0)
+}
+
+/// O arquivo `.lrc` de uma música: mesmo nome ao lado dela (`faixa.flac` → `faixa.lrc`).
+pub fn arquivo_lrc(musica: &Path) -> std::path::PathBuf {
+    musica.with_extension("lrc")
+}
+
+/// Lê a letra de uma música: o `.lrc` ao lado vence (é o que o usuário editou), depois a das tags.
+pub fn ler(musica: &Path) -> Option<(Letra, Origem)> {
+    if let Ok(bytes) = std::fs::read(arquivo_lrc(musica)) {
+        let texto = String::from_utf8(bytes.clone()).unwrap_or_else(|_| latin1(&bytes));
+        if let Some(l) = interpretar(&texto) {
+            return Some((l, Origem::ArquivoLrc));
+        }
+    }
+    let texto = das_tags(musica)?;
+    interpretar(&texto).map(|l| (l, Origem::Tags))
+}
+
+fn latin1(b: &[u8]) -> String {
+    b.iter().map(|&c| c as char).collect()
+}
+
+fn das_tags(musica: &Path) -> Option<String> {
+    use lofty::file::TaggedFileExt;
+    use lofty::prelude::ItemKey;
+    let f = lofty::read_from_path(musica).ok()?;
+    for tag in f.tags() {
+        for k in [ItemKey::Lyrics, ItemKey::UnsyncLyrics] {
+            if let Some(s) = tag.get_string(k)
+                && !s.trim().is_empty()
+            {
+                return Some(s.to_owned());
+            }
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    fn sinc(l: Letra) -> Vec<Linha> {
+        match l {
+            Letra::Sincronizada(v) => v,
+            Letra::Simples(_) => panic!("devia ser sincronizada"),
+        }
+    }
+
+    #[test]
+    fn tempos_em_todos_os_formatos() {
+        assert_eq!(tempo("01:02"), Some(62_000));
+        assert_eq!(tempo("01:02.5"), Some(62_500));
+        assert_eq!(tempo("01:02.50"), Some(62_500));
+        assert_eq!(tempo("01:02.503"), Some(62_503));
+        assert_eq!(tempo("1:01:02.00"), Some(3_662_000));
+        assert_eq!(tempo("00:61.00"), None);
+        assert_eq!(tempo("ar:Fulano"), None);
+        assert_eq!(tempo("01:02.5x"), None);
+    }
+
+    #[test]
+    fn lrc_simples_com_metadados_varias_marcas_e_offset() {
+        let l = sinc(
+            interpretar(
+                "\u{feff}[ar:Alguém]\r\n[offset:+500]\r\n[00:10.00][00:30.00]Refrão\r\n[00:20.00]Verso\r\n[00:25.00]\r\n[00:26.00]\r\n",
+            )
+            .unwrap(),
+        );
+        let v: Vec<(u64, &str)> = l.iter().map(|x| (x.inicio_ms, x.texto.as_str())).collect();
+        assert_eq!(
+            v,
+            [(9_500, "Refrão"), (19_500, "Verso"), (24_500, ""), (29_500, "Refrão")]
+        );
+        assert_eq!(linha_em(&l, 0), None);
+        assert_eq!(linha_em(&l, 9_500), Some(0));
+        assert_eq!(linha_em(&l, 22_000), Some(1));
+        assert_eq!(linha_em(&l, 99_000), Some(3));
+    }
+
+    #[test]
+    fn lrc_rico_palavra_por_palavra() {
+        let l = sinc(interpretar("[00:01.00]<00:01.00>Olha <00:01.50>que <00:02.00>coisa\n[00:03.00]fim").unwrap());
+        assert_eq!(l[0].texto, "Olha que coisa");
+        let p: Vec<(u64, &str)> = l[0].palavras.iter().map(|x| (x.inicio_ms, x.texto.as_str())).collect();
+        assert_eq!(p, [(1_000, "Olha "), (1_500, "que "), (2_000, "coisa")]);
+        assert!(l[1].palavras.is_empty());
+        assert!(Letra::Sincronizada(l.clone()).rica());
+        // "Olha " são 5 de 14 caracteres: cantada inteira aos 1,5 s
+        let a = progresso_da_linha(&l, 0, 1_500);
+        assert!((a - 5.0 / 14.0).abs() < 1e-4, "{a}");
+        assert_eq!(progresso_da_linha(&l, 0, 900), 0.0);
+        assert_eq!(progresso_da_linha(&l, 0, 3_000), 1.0);
+        // linha sem palavras: proporcional ao tempo até o fim estimado (4 s)
+        assert!((progresso_da_linha(&l, 1, 5_000) - 0.5).abs() < 1e-4);
+    }
+
+    #[test]
+    fn texto_puro_e_vazio() {
+        assert_eq!(
+            interpretar("\n\nPrimeira\n\nSegunda\n\n"),
+            Some(Letra::Simples(vec!["Primeira".into(), "".into(), "Segunda".into()]))
+        );
+        assert_eq!(interpretar("  \n "), None);
+        assert_eq!(interpretar("[ar:Só metadado]\n[ti:Nada]"), None);
+        assert_eq!(interpretar("[00:01.00]\n[00:02.00]"), None, "só marcas vazias");
+    }
+
+    #[test]
+    fn lrc_ao_lado_vence_e_latin1_funciona() {
+        let d = std::env::temp_dir().join(format!("audiophile-letras-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let musica = d.join("faixa.flac");
+        std::fs::write(&musica, b"nao e audio").unwrap();
+        assert!(ler(&musica).is_none(), "sem .lrc e sem tags legíveis");
+        std::fs::write(arquivo_lrc(&musica), b"[00:01.00]Cora\xe7\xe3o").unwrap();
+        let (l, o) = ler(&musica).unwrap();
+        assert_eq!(o, Origem::ArquivoLrc);
+        assert_eq!(sinc(l)[0].texto, "Coração");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

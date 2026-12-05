@@ -108,6 +108,32 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/volume-2.svg", include_bytes!("../assets/icons/volume-2.svg")),
     ("icons/volume-x.svg", include_bytes!("../assets/icons/volume-x.svg")),
     ("icons/x.svg", include_bytes!("../assets/icons/x.svg")),
+    (
+        "icons/picture-in-picture-2.svg",
+        include_bytes!("../assets/icons/picture-in-picture-2.svg"),
+    ),
+    ("icons/maximize-2.svg", include_bytes!("../assets/icons/maximize-2.svg")),
+    ("icons/minimize-2.svg", include_bytes!("../assets/icons/minimize-2.svg")),
+    (
+        "icons/grip-vertical.svg",
+        include_bytes!("../assets/icons/grip-vertical.svg"),
+    ),
+    ("icons/list-plus.svg", include_bytes!("../assets/icons/list-plus.svg")),
+    ("icons/list-end.svg", include_bytes!("../assets/icons/list-end.svg")),
+    ("icons/list-start.svg", include_bytes!("../assets/icons/list-start.svg")),
+    (
+        "icons/folder-search.svg",
+        include_bytes!("../assets/icons/folder-search.svg"),
+    ),
+    (
+        "icons/chevrons-down.svg",
+        include_bytes!("../assets/icons/chevrons-down.svg"),
+    ),
+    (
+        "icons/locate-fixed.svg",
+        include_bytes!("../assets/icons/locate-fixed.svg"),
+    ),
+    ("icons/text-quote.svg", include_bytes!("../assets/icons/text-quote.svg")),
 ];
 
 /// Inter estática (3.19) em dois pesos. A Inter variável foi tentada primeiro, mas o GPUI no Windows

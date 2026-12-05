@@ -1277,6 +1277,7 @@ name = "core-meta"
 version = "0.0.1"
 dependencies = [
  "core-model",
+ "lofty",
 ]
 
 [[package]]
@@ -8632,6 +8633,7 @@ dependencies = [
  "async-channel",
  "core-audio",
  "core-library",
+ "core-meta",
  "core-model",
  "core-store",
  "engine",

@@ -1,0 +1,1172 @@
+//! "Tocando agora" (R2.4): capa, dados e caminho do sinal à esquerda; letra sincronizada ou fila à
+//! direita. Também a capa cheia (por cima de tudo) e o menu de contexto das faixas e álbuns.
+
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use core_meta::letras::{self, Letra};
+use gpui_kit::{HighlightStyle, IntoElement, ParentElement, Render, ScrollEvent, StyledText, uniform_list};
+
+use super::*;
+use crate::app::{LetraCarregada, Painel};
+
+/// Tamanho da letra rica (o Dopamine deixa escolher; a escolha entra na R2.7).
+const LETRA_PX: f32 = 26.0;
+const LETRA_LINHA: f32 = 34.0;
+const LINHA_FILA: f32 = 56.0;
+/// Depois de rolar a letra na mão, ela volta a seguir a música sozinha depois deste tempo.
+const PAUSA_MANUAL: Duration = Duration::from_secs(4);
+
+/// O que se arrasta na fila (e a prévia que segue o mouse).
+#[derive(Clone)]
+pub struct ArrastoFila {
+    pub de: usize,
+    pub titulo: String,
+    pub fundo: Hsla,
+    pub texto: Hsla,
+}
+
+impl Render for ArrastoFila {
+    fn render(&mut self, _w: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+        tipo(div(), t().tipo.callout)
+            .px(px(14.0))
+            .h(px(36.0))
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .rounded_full()
+            .bg(self.fundo)
+            .text_color(self.texto)
+            .font_weight(peso(600.0))
+            .shadow(sombra(4, true))
+            .child(ico("grip-vertical", 14.0, self.texto))
+            .child(self.titulo.clone())
+    }
+}
+
+/// Byte onde termina o `n`-ésimo caractere (para pintar a parte já cantada).
+fn byte_do_char(s: &str, n: usize) -> usize {
+    s.char_indices().nth(n).map_or(s.len(), |(i, _)| i)
+}
+
+impl Casca {
+    pub(super) fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(a) = self.atual.clone() else {
+            let b = self.botao(
+                "tocar_tudo_vazio",
+                Some("shuffle"),
+                "Tocar tudo no aleatório",
+                true,
+                v,
+                cx,
+                Acao::TocarTudo,
+            );
+            return div()
+                .size_full()
+                .flex()
+                .flex_col()
+                .items_center()
+                .justify_center()
+                .gap(px(14.0))
+                .child(Self::entrar(
+                    div()
+                        .size(px(76.0))
+                        .rounded_full()
+                        .bg(v.ac_a(0.12))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .child(ico("audio-lines", 32.0, v.ac())),
+                    0,
+                    p,
+                ))
+                .child(Self::entrar(tipo(div(), t().tipo.title2).child("Nada tocando"), 1, p))
+                .child(Self::entrar(
+                    tipo(div(), t().tipo.body)
+                        .text_color(v.fraco())
+                        .child("Escolha algo na coleção, na busca (Ctrl K) ou deixe o app escolher."),
+                    2,
+                    p,
+                ))
+                .child(Self::entrar(div().mt(px(6.0)).child(b), 3, p));
+        };
+        let util_l = largura - 72.0;
+        let util_a = altura - 72.0;
+        let esq_l = (util_l * 0.42).clamp(300.0, 520.0);
+        let lado = (util_a * 0.56).min(esq_l).clamp(180.0, 420.0);
+        let tp = suave(0.15, 1.0, p);
+
+        let b_cheia = self.botao_icone(
+            "capa_cheia",
+            "maximize-2",
+            16.0,
+            false,
+            "Capa cheia (F11)",
+            v,
+            cx,
+            Acao::AlternarCapaCheia,
+        );
+        let b_mini = self.botao_icone(
+            "abrir_mini",
+            "picture-in-picture-2",
+            16.0,
+            false,
+            "Miniplayer",
+            v,
+            cx,
+            Acao::AlternarMini,
+        );
+        let artista_principal = a.artistas.split(['\u{1f}', ';']).next().unwrap_or("").to_owned();
+        let h_art = self.v("h_art_toc", 0.0);
+        let artista = tipo(div(), t().tipo.headline)
+            .id("toc_artista")
+            .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, h_art)))
+            .cursor_pointer()
+            .truncate()
+            .child(artistas(&a.artistas))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_art_toc", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(&Acao::AbrirArtistaDoNome(artista_principal.clone()), w, cx)
+            }));
+        let id_atual = a.id;
+        let h_alb = self.v("h_alb_toc", 0.0);
+        let album = tipo(div(), t().tipo.body)
+            .id("toc_album")
+            .text_color(hsla(cor::misturar(v.p.text_faint, v.acento, h_alb)))
+            .cursor_pointer()
+            .truncate()
+            .child(
+                [
+                    a.album.clone(),
+                    if a.ano > 0 { a.ano.to_string() } else { String::new() },
+                ]
+                .into_iter()
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>()
+                .join(" · "),
+            )
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_alb_toc", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)));
+
+        let esquerda = div()
+            .w(px(esq_l))
+            .flex_none()
+            .h_full()
+            .flex()
+            .flex_col()
+            .justify_center()
+            .gap(px(18.0))
+            .child(
+                div()
+                    .id("capa_toc")
+                    .relative()
+                    .w(px(lado))
+                    .opacity(if self.voo.is_some() { 0.0 } else { suave(0.0, 0.6, p) })
+                    .mt(px(if self.voo.is_some() { 0.0 } else { 16.0 * (1.0 - p) }))
+                    .child({
+                        let c = self.caixa_capa_toc.clone();
+                        canvas(move |b, _, _| c.set(b), |_, _, _, _| {}).absolute().size_full()
+                    })
+                    .rounded(px(t().raio.large))
+                    .shadow(sombra(4, true))
+                    .cursor_pointer()
+                    .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx))),
+            )
+            .child(
+                div()
+                    .opacity(tp)
+                    .ml(px(16.0 * (1.0 - tp)))
+                    .flex()
+                    .flex_col()
+                    .gap(px(4.0))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(
+                                if self.inst.estado == Estado::Tocando {
+                                    "TOCANDO AGORA"
+                                } else {
+                                    "EM PAUSA"
+                                },
+                            ))
+                            .child(div().flex().gap(px(4.0)).child(b_mini).child(b_cheia)),
+                    )
+                    .child(tipo(div(), t().tipo.title1).line_clamp(2).child(a.titulo.clone()))
+                    .child(artista)
+                    .child(album)
+                    .child(div().mt(px(14.0)).child(self.caminho_do_sinal(&a, v))),
+            );
+
+        let painel = self.painel_direito(v, util_a, cx);
+        div().size_full().flex().gap(px(40.0)).child(esquerda).child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .h_full()
+                .opacity(suave(0.2, 1.0, p))
+                .ml(px(30.0 * (1.0 - p)))
+                .child(painel),
+        )
+    }
+
+    /// Formato, taxa e as etapas do sinal até a placa, em fichas.
+    fn caminho_do_sinal(&self, a: &core_store::ParaTocar, v: &V) -> Div {
+        let fonte = {
+            let bits = if a.bits > 0 {
+                format!("{} bits ", a.bits)
+            } else {
+                String::new()
+            };
+            let khz = format!("{:.1}", a.taxa as f64 / 1000.0);
+            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
+            format!("{} · {bits}{khz} kHz", a.formato.to_uppercase())
+        };
+        let caminho = self.inst.saida.as_ref().map(|s| (s.bitperfect, s.caminho.clone()));
+        let mut cadeia = div().flex().flex_wrap().items_center().gap(px(6.0));
+        if let Some((_, etapas)) = &caminho {
+            for (i, e) in etapas.iter().enumerate() {
+                if i > 0 {
+                    cadeia = cadeia.child(ico("chevron-right", 12.0, v.tenue()));
+                }
+                let destaque = matches!(
+                    e,
+                    core_audio::player::Etapa::Fonte { .. } | core_audio::player::Etapa::Saida { .. }
+                );
+                cadeia = cadeia.child(
+                    tipo(div(), t().tipo.caption)
+                        .px(px(9.0))
+                        .h(px(24.0))
+                        .flex()
+                        .items_center()
+                        .rounded_full()
+                        .bg(if destaque {
+                            v.ac_a(0.14)
+                        } else {
+                            hsla(com_alfa(v.p.surface_raised, 0.8))
+                        })
+                        .text_color(if destaque { v.texto() } else { v.fraco() })
+                        .child(e.rotulo()),
+                );
+            }
+        }
+        let selo = caminho.as_ref().map(|(bp, _)| {
+            let (cor_s, texto, icone) = if *bp {
+                (t().tom_ok, "Bit-perfect", "shield-check")
+            } else {
+                (v.p.text_muted, "Com processamento", "sliders-horizontal")
+            };
+            div()
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .child(ico(icone, 14.0, hsla(cor_s)))
+                .child(tipo(div(), t().tipo.caption).text_color(hsla(cor_s)).child(texto))
+        });
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(8.0))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .font_features(tnum())
+                            .child(fonte),
+                    )
+                    .children(selo),
+            )
+            .child(cadeia)
+    }
+
+    // ------------------------------------------------------------------ painel da direita
+
+    fn painel_direito(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let seg = self.segmentado_painel(v, cx);
+        let (extra, corpo): (Option<AnyElement>, AnyElement) = match self.painel {
+            Painel::Letra => {
+                let letra = self.letra.as_ref().map(|(_, l)| l.clone());
+                let origem = letra.as_ref().and_then(|l| l.as_ref()).map(|l| {
+                    let (lt, o) = &**l;
+                    let tipo_l = if lt.rica() {
+                        "palavra por palavra"
+                    } else if lt.sincronizada() {
+                        "sincronizada"
+                    } else {
+                        "sem tempos"
+                    };
+                    tipo(div(), t().tipo.caption)
+                        .text_color(v.tenue())
+                        .child(format!("{tipo_l} · {}", o.nome()))
+                        .into_any_element()
+                });
+                (origem, self.vista_letra(letra, v, altura, cx).into_any_element())
+            }
+            Painel::Fila => {
+                let n = self.fila_itens.len();
+                let limpar = (n > 0).then(|| {
+                    self.botao("fila_limpar", Some("x"), "Limpar", false, v, cx, Acao::LimparFila)
+                        .into_any_element()
+                });
+                (limpar, self.vista_fila(v, cx).into_any_element())
+            }
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .rounded(px(t().raio.large))
+            .bg(hsla(com_alfa(v.p.surface, 0.55)))
+            .border_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.45)))
+            .overflow_hidden()
+            .child(
+                div()
+                    .h(px(60.0))
+                    .flex_none()
+                    .px(px(16.0))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .border_b_1()
+                    .border_color(hsla(com_alfa(v.p.outline, 0.35)))
+                    .child(seg)
+                    .children(extra),
+            )
+            .child(div().flex_1().min_h_0().relative().child(corpo))
+    }
+
+    fn segmentado_painel(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        const W: f32 = 96.0;
+        let i_atual = if self.painel == Painel::Letra { 0.0 } else { 1.0 };
+        self.alvo("seg_painel", "smooth", i_atual);
+        let x = self.v("seg_painel", i_atual);
+        let mut seg = div()
+            .relative()
+            .flex()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.surface_raised, 0.8)))
+            .child(
+                div()
+                    .absolute()
+                    .top(px(3.0))
+                    .left(px(3.0 + W * x))
+                    .w(px(W))
+                    .h(px(30.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .bg(v.sup())
+                    .shadow(sombra(2, self.escuro())),
+            );
+        let n_fila = self.fila_itens.len();
+        for (i, (pn, nome, icone)) in [
+            (Painel::Letra, "Letra".to_owned(), "mic-vocal"),
+            (
+                Painel::Fila,
+                if n_fila > 0 {
+                    format!("Fila · {}", formatar_num(n_fila as u64))
+                } else {
+                    "Fila".to_owned()
+                },
+                "list-music",
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let sel = pn == self.painel;
+            seg = seg.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("painel", i))
+                    .relative()
+                    .min_w(px(W))
+                    .h(px(30.0))
+                    .px(px(8.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
+                    .child(nome)
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Painel(pn), w, cx))),
+            );
+        }
+        seg
+    }
+
+    // ------------------------------------------------------------------ letra
+
+    fn vista_letra(&mut self, letra: Option<LetraCarregada>, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(carregada) = letra else {
+            return self.sem_letra(v);
+        };
+        let Some(l) = carregada else {
+            // lendo (ou sem letra: a leitura termina em milissegundos, então o vazio aparece logo)
+            return self.sem_letra(v);
+        };
+        match &l.0 {
+            Letra::Simples(linhas) => {
+                let mut col = div()
+                    .id("letra_simples")
+                    .size_full()
+                    .overflow_y_scroll()
+                    .px(px(28.0))
+                    .py(px(24.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.0));
+                for s in linhas {
+                    col = col.child(
+                        tipo(div(), t().tipo.body)
+                            .text_size(px(18.0))
+                            .line_height(px(28.0))
+                            .text_color(if s.trim().is_empty() { v.tenue() } else { v.texto() })
+                            .child(if s.trim().is_empty() { " ".to_owned() } else { s.clone() }),
+                    );
+                }
+                div().size_full().child(col)
+            }
+            Letra::Sincronizada(linhas) => self.letra_sincronizada(l.clone(), linhas.len(), v, altura, cx),
+        }
+    }
+
+    fn sem_letra(&self, v: &V) -> Div {
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .items_center()
+            .justify_center()
+            .gap(px(10.0))
+            .px(px(32.0))
+            .child(
+                div()
+                    .size(px(60.0))
+                    .rounded_full()
+                    .bg(v.ac_a(0.10))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico("text-quote", 24.0, v.ac())),
+            )
+            .child(tipo(div(), t().tipo.headline).child("Sem letra para esta faixa"))
+            .child(
+                tipo(div(), t().tipo.callout).text_color(v.fraco()).text_center().child(
+                    "Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.",
+                ),
+            )
+    }
+
+    fn letra_sincronizada(
+        &mut self,
+        l: Rc<(Letra, core_meta::letras::Origem)>,
+        n: usize,
+        v: &V,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let Letra::Sincronizada(linhas) = &l.0 else {
+            return div();
+        };
+        let ms = (self.posicao_agora() * 1000.0) as u64;
+        let ativa = letras::linha_em(linhas, ms);
+        let manual = self.letra_manual_ate.is_some_and(|t| Instant::now() < t);
+        if !manual {
+            self.letra_manual_ate = None;
+        }
+        // seguir a linha ativa: centraliza com mola (as alturas vêm do quadro anterior)
+        let caixa = self.rolagem_letra.bounds();
+        let alto = f32::from(caixa.size.height).max(altura * 0.6);
+        let espaco = alto * 0.42;
+        if !manual {
+            let alvo_y = match ativa.and_then(|i| self.rolagem_letra.bounds_for_item(i + 1)) {
+                Some(b) => {
+                    // `bounds_for_item` dá a posição no conteúdo (sem a rolagem)
+                    let topo = f32::from(b.origin.y) - f32::from(caixa.origin.y);
+                    let max = f32::from(self.rolagem_letra.max_offset().y);
+                    (-(topo + f32::from(b.size.height) / 2.0 - alto * 0.42)).clamp(-max, 0.0)
+                }
+                None => 0.0,
+            };
+            // pixels inteiros e só quando muda de verdade: as caixas oscilam em frações a cada
+            // quadro e a mola nunca repousaria (e pediria quadros sem parar)
+            let alvo_y = alvo_y.round();
+            if self.molas.get("letra_y").is_none_or(|m| (m.alvo - alvo_y).abs() >= 1.0) {
+                self.alvo("letra_y", "smooth", alvo_y);
+            }
+            let y = self.v("letra_y", alvo_y);
+            self.rolagem_letra.set_offset(point(px(0.0), px(y)));
+        } else if let Some(m) = self.molas.get_mut("letra_y") {
+            // ao voltar a seguir, parte de onde a mão deixou
+            let off = f32::from(self.rolagem_letra.offset().y);
+            m.pos = off;
+            m.vel = 0.0;
+            m.ir(off);
+        }
+        // com o mini aberto a principal está minimizada: ninguém vê a letra preencher
+        if self.inst.estado == Estado::Tocando
+            && self.mini.is_none()
+            && let Some(i) = ativa
+        {
+            // redesenha quando a próxima letra acende (o player já manda a posição a 10 Hz; isto só
+            // completa nas linhas rápidas), entre 33 e 250 ms
+            let ln = &linhas[i];
+            let fim = linhas.get(i + 1).map_or(ln.inicio_ms + 4000, |p| p.inicio_ms);
+            let letras_n = ln.texto.chars().count().max(3) as u64;
+            let passo = if ms < fim { (fim - ln.inicio_ms) / letras_n } else { 250 };
+            self.agendar_tique(Duration::from_millis(passo.clamp(33, 250)), cx);
+        }
+
+        let texto = hsla(v.p.text);
+        let mut col = div()
+            .id("letra")
+            .size_full()
+            .overflow_y_scroll()
+            .track_scroll(&self.rolagem_letra)
+            .px(px(28.0))
+            .flex()
+            .flex_col()
+            .child(div().h(px(espaco)).flex_none())
+            .on_scroll(cx.listener(|me, _: &ScrollEvent, _, cx| {
+                me.letra_manual_ate = Some(Instant::now() + PAUSA_MANUAL);
+                cx.notify();
+            }));
+        for (i, ln) in linhas.iter().enumerate() {
+            let e_ativa = ativa == Some(i);
+            let dist = ativa.map_or(i + 1, |a| a.abs_diff(i));
+            let passada = ativa.is_some_and(|a| i < a);
+            let alfa = if e_ativa {
+                1.0
+            } else if passada {
+                0.28
+            } else {
+                match dist {
+                    1 => 0.55,
+                    2 => 0.42,
+                    _ => 0.32,
+                }
+            };
+            let inicio = ln.inicio_ms as f64 / 1000.0;
+            let chave = format!("hl{i}");
+            let h = self.v(&chave, 0.0);
+            let conteudo: AnyElement = if ln.texto.is_empty() {
+                // trecho instrumental: três pontos que acendem com o tempo
+                let prog = if e_ativa {
+                    letras::progresso_da_linha(linhas, i, ms)
+                } else {
+                    0.0
+                };
+                let mut pts = div().flex().gap(px(8.0)).h(px(LETRA_LINHA)).items_center();
+                for k in 0..3 {
+                    let acesa = ((prog * 3.0) - k as f32).clamp(0.0, 1.0);
+                    pts = pts.child(div().size(px(9.0 + 3.0 * acesa)).rounded_full().bg(hsla(com_alfa(
+                        v.p.text,
+                        if e_ativa { 0.25 + 0.75 * acesa } else { alfa * 0.6 },
+                    ))));
+                }
+                pts.into_any_element()
+            } else if e_ativa {
+                let prog = letras::progresso_da_linha(linhas, i, ms);
+                let total = ln.texto.chars().count();
+                let corte = byte_do_char(&ln.texto, (prog * total as f32).round() as usize);
+                let base = hsla(com_alfa(v.p.text, 0.42));
+                div()
+                    .text_color(base)
+                    .child(StyledText::new(ln.texto.clone()).with_highlights(vec![(
+                        0..corte,
+                        HighlightStyle {
+                            color: Some(texto),
+                            ..Default::default()
+                        },
+                    )]))
+                    .into_any_element()
+            } else {
+                div()
+                    .text_color(hsla(com_alfa(v.p.text, (alfa + 0.25 * h).min(1.0))))
+                    .child(ln.texto.clone())
+                    .into_any_element()
+            };
+            col = col.child(
+                div()
+                    .id(("linha", i))
+                    .flex_none()
+                    .py(px(7.0))
+                    .px(px(10.0))
+                    .ml(px(-10.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(com_alfa(v.p.text, 0.04 * h)))
+                    .text_size(px(LETRA_PX))
+                    .line_height(px(LETRA_LINHA))
+                    .font_weight(peso(600.0))
+                    .cursor_pointer()
+                    .child(conteudo)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("hl{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::BuscarPara(inicio), w, cx))),
+            );
+        }
+        col = col.child(div().h(px(espaco)).flex_none());
+        let _ = n;
+
+        // bordas que somem (o painel é translúcido: o degradê vai da cor do painel ao transparente)
+        let cor_painel = cor::misturar(v.p.bg, v.p.surface, 0.55);
+        let borda = |de_cima: bool| {
+            div()
+                .absolute()
+                .left_0()
+                .right_0()
+                .h(px(56.0))
+                .when(de_cima, |d| d.top_0())
+                .when(!de_cima, |d| d.bottom_0())
+                .bg(gpui_kit::linear_gradient(
+                    if de_cima { 180.0 } else { 0.0 },
+                    gpui_kit::linear_color_stop(hsla(com_alfa(cor_painel, 0.85)), 0.0),
+                    gpui_kit::linear_color_stop(hsla(com_alfa(cor_painel, 0.0)), 1.0),
+                ))
+        };
+        let mut raiz = div()
+            .size_full()
+            .relative()
+            .child(col)
+            .child(borda(true))
+            .child(borda(false));
+        if manual {
+            let hv = self.v("h_seguir", 0.0);
+            raiz = raiz.child(
+                div()
+                    .absolute()
+                    .bottom(px(18.0))
+                    .left_0()
+                    .right_0()
+                    .flex()
+                    .justify_center()
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .id("seguir_letra")
+                            .h(px(34.0))
+                            .px(px(14.0))
+                            .rounded_full()
+                            .bg(hsla(cor::misturar(v.acento, v.sobre_ui, 0.08 * hv)))
+                            .text_color(V::h(v.sobre_ui))
+                            .font_weight(peso(600.0))
+                            .shadow(sombra(3, true))
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .cursor_pointer()
+                            .child(ico("locate-fixed", 14.0, V::h(v.sobre_ui)))
+                            .child("Voltar à linha atual")
+                            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                                me.alvo("h_seguir", "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::SeguirLetra, w, cx))),
+                    ),
+            );
+        }
+        raiz
+    }
+
+    /// Um redesenho daqui a `passo`, enquanto a letra preenche (sem pedir quadro a 144 Hz quando nada
+    /// mais mexe).
+    pub(super) fn agendar_tique(&mut self, passo: Duration, cx: &mut Context<Self>) {
+        if self.tique_agendado {
+            return;
+        }
+        self.tique_agendado = true;
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(passo).await;
+            let _ = this.update(cx, |me, cx| {
+                me.tique_agendado = false;
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    // ------------------------------------------------------------------ fila
+
+    fn vista_fila(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let n = self.fila_itens.len();
+        if n == 0 {
+            return div()
+                .size_full()
+                .flex()
+                .flex_col()
+                .items_center()
+                .justify_center()
+                .gap(px(10.0))
+                .child(ico("list-music", 28.0, v.tenue()))
+                .child(tipo(div(), t().tipo.headline).child("A fila está vazia"))
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .text_color(v.fraco())
+                        .child("Clique com o botão direito numa faixa ou álbum para pôr aqui."),
+                );
+        }
+        let vv = *v;
+        let lista = uniform_list(
+            "fila",
+            n,
+            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| r.map(|i| me.linha_fila(i, &vv, cx)).collect()),
+        )
+        .track_scroll(&self.rolagem("fila"))
+        .size_full()
+        .py(px(6.0));
+        div().size_full().image_cache(self.capas_lru.clone()).child(lista)
+    }
+
+    fn linha_fila(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let Some(it) = self.fila_itens.get(i).cloned() else {
+            return div().id(("fila", i));
+        };
+        let (titulo, artista, capa, dur) = self.rotulo_do_item(&it);
+        let atual = self.fila_pos == Some(i);
+        let passada = self.fila_pos.is_some_and(|p| i < p);
+        let tocando = atual && self.inst.estado == Estado::Tocando;
+        let chave = format!("hq{i}");
+        let h = self.v(&chave, 0.0);
+        let capa_el = self.capa_grade_el(capa.as_deref(), 40.0, t().raio.small, v, cx);
+        let num: AnyElement = if tocando {
+            ico("audio-lines", 15.0, v.ac()).into_any_element()
+        } else if h > 0.5 && !atual {
+            ico("play", 14.0, v.texto()).into_any_element()
+        } else {
+            tipo(div(), t().tipo.caption)
+                .font_features(tnum())
+                .text_color(if atual { v.ac() } else { v.tenue() })
+                .child(formatar_num(i as u64 + 1))
+                .into_any_element()
+        };
+        let remover = div()
+            .id(("fila_x", i))
+            .size(px(28.0))
+            .rounded_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .opacity(h)
+            .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
+            .cursor_pointer()
+            .child(ico("x", 14.0, v.fraco()))
+            .tooltip(|w, cx| Tooltip::new("Tirar da fila").build(w, cx))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                cx.stop_propagation();
+                me.executar(&Acao::RemoverDaFila(i), w, cx);
+            }));
+        let arrasto = ArrastoFila {
+            de: i,
+            titulo: titulo.clone(),
+            fundo: hsla(v.acento),
+            texto: V::h(v.sobre_ui),
+        };
+        div()
+            .id(("fila", i))
+            .w_full()
+            .h(px(LINHA_FILA))
+            .px(px(12.0))
+            .flex()
+            .items_center()
+            .gap(px(12.0))
+            .bg(if atual {
+                v.ac_a(0.12 + 0.04 * h)
+            } else {
+                hsla(com_alfa(v.p.text, 0.05 * h))
+            })
+            .opacity(if passada { 0.55 + 0.45 * h } else { 1.0 })
+            .cursor_pointer()
+            .child(
+                div()
+                    .w(px(14.0))
+                    .opacity(0.3 + 0.7 * h)
+                    .child(ico("grip-vertical", 14.0, v.tenue())),
+            )
+            .child(div().w(px(26.0)).flex().justify_center().child(num))
+            .child(capa_el)
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .truncate()
+                            .font_weight(peso(if atual { 600.0 } else { 500.0 }))
+                            .text_color(if atual { v.ac() } else { v.texto() })
+                            .child(titulo),
+                    )
+                    .when(!artista.is_empty(), |d| {
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .truncate()
+                                .text_color(v.fraco())
+                                .child(artista),
+                        )
+                    }),
+            )
+            .when(dur > 0, |d| {
+                d.child(
+                    tipo(div(), t().tipo.caption)
+                        .font_features(tnum())
+                        .text_color(v.tenue())
+                        .child(tempo(dur as f64 / 1000.0)),
+                )
+            })
+            .child(remover)
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hq{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::IrNaFila(i), w, cx)))
+            .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
+            .drag_over::<ArrastoFila>(move |s, _, _, _| {
+                s.border_t_2().border_color(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.0)))
+            })
+            .on_drop(cx.listener(move |me, d: &ArrastoFila, w, cx| {
+                me.executar(&Acao::MoverNaFila { de: d.de, para: i }, w, cx);
+            }))
+    }
+
+    /// A capa em voo entre a barra e o "Tocando agora", por cima de tudo, nas posições reais das duas
+    /// pontas (lidas do quadro anterior).
+    pub(super) fn voo_vista(&mut self, v: &V) -> Option<AnyElement> {
+        let ida = self.voo?;
+        let a = self.atual.clone()?;
+        let k = self.v("voo", 1.0).clamp(0.0, 1.0);
+        let (de, para) = if ida {
+            (self.caixa_capa_barra.get(), self.caixa_capa_toc.get())
+        } else {
+            (self.caixa_capa_toc.get(), self.caixa_capa_barra.get())
+        };
+        let mix = |x: gpui_kit::Pixels, y: gpui_kit::Pixels| f32::from(x) + (f32::from(y) - f32::from(x)) * k;
+        let lado = mix(de.size.width, para.size.width);
+        let (r_de, r_para) = if ida {
+            (t().raio.small, t().raio.large)
+        } else {
+            (t().raio.large, t().raio.small)
+        };
+        let raio = r_de + (r_para - r_de) * k;
+        // um leve arco: sobe um pouco no meio do caminho
+        let arco = -24.0 * (std::f32::consts::PI * k).sin();
+        Some(
+            div()
+                .absolute()
+                .left(px(mix(de.origin.x, para.origin.x)))
+                .top(px(mix(de.origin.y, para.origin.y) + arco))
+                .rounded(px(raio))
+                .shadow(sombra(4, true))
+                .child(self.capa(a.capa.as_deref(), lado, raio, v))
+                .into_any_element(),
+        )
+    }
+
+    // ------------------------------------------------------------------ capa cheia
+
+    pub(super) fn capa_cheia_vista(
+        &mut self,
+        v: &V,
+        largura: f32,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        let k = self.v("capa_cheia", 0.0).clamp(0.0, 1.0);
+        if k < 0.005 && !self.capa_cheia {
+            return None;
+        }
+        let a = self.atual.clone()?;
+        let lado = (altura * 0.58).min(largura * 0.42).max(200.0);
+        let escala = 0.94 + 0.06 * k;
+        let tocando = self.inst.estado == Estado::Tocando;
+        // a linha da letra que está sendo cantada, se houver
+        let linha_atual = self
+            .letra
+            .as_ref()
+            .and_then(|(_, l)| l.clone())
+            .and_then(|l| match &l.0 {
+                Letra::Sincronizada(ls) => {
+                    let ms = (self.posicao_agora() * 1000.0) as u64;
+                    letras::linha_em(ls, ms)
+                        .map(|i| ls[i].texto.clone())
+                        .filter(|s| !s.is_empty())
+                }
+                Letra::Simples(_) => None,
+            });
+        let dur = self.duracao();
+        let pos = self.posicao_agora();
+        let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
+        let b_ant = self.botao_icone("cc_ant", "skip-back", 22.0, false, "Anterior", v, cx, Acao::Anterior);
+        let b_prox = self.botao_icone("cc_prox", "skip-forward", 22.0, false, "Próxima", v, cx, Acao::Proxima);
+        let hp = self.v("h_cc_play", 0.0);
+        let b_play = div()
+            .id("cc_play")
+            .size(px(60.0 + 4.0 * hp))
+            .rounded_full()
+            .bg(hsla(cor::misturar(v.acento, v.sobre_ui, 0.08 * hp)))
+            .shadow(sombra(3, true))
+            .flex()
+            .items_center()
+            .justify_center()
+            .cursor_pointer()
+            .child(ico(if tocando { "pause" } else { "play" }, 24.0, V::h(v.sobre_ui)))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_cc_play", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+        let b_fechar = self.botao_icone(
+            "cc_fechar",
+            "minimize-2",
+            18.0,
+            false,
+            "Sair da capa cheia (Esc)",
+            v,
+            cx,
+            Acao::AlternarCapaCheia,
+        );
+        let mut fundo = div().absolute().size_full().bg(hsla(v.p.bg));
+        if let Some(f) = self.fundo_atual.clone() {
+            fundo = fundo.child(img(f).absolute().size_full().object_fit(ObjectFit::Cover).opacity(0.75));
+        }
+        fundo = fundo.child(div().absolute().size_full().bg(gpui_kit::linear_gradient(
+            180.0,
+            gpui_kit::linear_color_stop(hsla(com_alfa(v.p.bg, 0.35)), 0.0),
+            gpui_kit::linear_color_stop(hsla(com_alfa(v.p.bg, 0.80)), 1.0),
+        )));
+        Some(
+            div()
+                .id("capa_cheia")
+                .absolute()
+                .top_0()
+                .left_0()
+                .size_full()
+                .opacity(k)
+                .occlude()
+                .child(fundo)
+                .child(div().absolute().top(px(14.0)).right(px(18.0)).child(b_fechar))
+                .child(
+                    div()
+                        .absolute()
+                        .size_full()
+                        .flex()
+                        .flex_col()
+                        .items_center()
+                        .justify_center()
+                        .gap(px(22.0))
+                        .child(
+                            div()
+                                .rounded(px(t().raio.large + 4.0))
+                                .shadow(sombra(4, true))
+                                .child(self.capa(a.capa.as_deref(), lado * escala, t().raio.large + 4.0, v)),
+                        )
+                        .child(
+                            div()
+                                .w(px(lado.max(420.0)))
+                                .flex()
+                                .flex_col()
+                                .items_center()
+                                .gap(px(4.0))
+                                .mt(px(12.0 * (1.0 - k)))
+                                .child(
+                                    tipo(div(), t().tipo.title1)
+                                        .text_center()
+                                        .line_clamp(2)
+                                        .child(a.titulo.clone()),
+                                )
+                                .child(
+                                    tipo(div(), t().tipo.headline)
+                                        .text_color(v.fraco())
+                                        .text_center()
+                                        .child(artistas(&a.artistas)),
+                                ),
+                        )
+                        .child(
+                            div()
+                                .h(px(30.0))
+                                .max_w(px(760.0))
+                                .px(px(24.0))
+                                .text_size(px(20.0))
+                                .line_height(px(30.0))
+                                .font_weight(peso(600.0))
+                                .text_color(hsla(com_alfa(v.p.text, 0.85)))
+                                .truncate()
+                                .child(linha_atual.unwrap_or_default()),
+                        )
+                        .child(
+                            div()
+                                .w(px(lado.max(420.0)))
+                                .flex()
+                                .items_center()
+                                .gap(px(12.0))
+                                .child(
+                                    tipo(div(), t().tipo.caption)
+                                        .font_features(tnum())
+                                        .text_color(v.fraco())
+                                        .child(tempo(pos)),
+                                )
+                                .child(
+                                    div()
+                                        .flex_1()
+                                        .h(px(4.0))
+                                        .rounded_full()
+                                        .bg(hsla(com_alfa(v.p.text, 0.15)))
+                                        .child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac())),
+                                )
+                                .child(
+                                    tipo(div(), t().tipo.caption)
+                                        .font_features(tnum())
+                                        .text_color(v.fraco())
+                                        .child(dur.map_or("–:––".into(), tempo)),
+                                ),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(28.0))
+                                .child(b_ant)
+                                .child(b_play)
+                                .child(b_prox),
+                        ),
+                )
+                .into_any_element(),
+        )
+    }
+
+    // ------------------------------------------------------------------ menu de contexto
+
+    pub(super) fn menu_ctx_vista(
+        &mut self,
+        v: &V,
+        largura: f32,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        let k = self.v("menu_ctx", 0.0).clamp(0.0, 1.0);
+        let m = self.menu.clone()?;
+        const W: f32 = 248.0;
+        let mut itens: Vec<(&'static str, &'static str, Acao)> = vec![
+            (
+                "play",
+                "Tocar",
+                Acao::TocarIds {
+                    ids: m.ids.clone(),
+                    inicio: 0,
+                    aleatorio: false,
+                },
+            ),
+            ("list-start", "Tocar a seguir", Acao::TocarEmSeguida(m.ids.clone())),
+            (
+                "list-end",
+                "Adicionar ao fim da fila",
+                Acao::AdicionarAFila(m.ids.clone()),
+            ),
+        ];
+        let separador = itens.len();
+        if let Some(id) = m.faixa {
+            itens.push(("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id)));
+        }
+        if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
+            itens.push(("user-round", "Ir para o artista", Acao::AbrirArtistaDoNome(a)));
+        }
+        if let Some(c) = m.caminho.clone() {
+            itens.push(("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c)));
+        }
+        let alto = 44.0 + itens.len() as f32 * 34.0 + 12.0;
+        let x = m.x.min(largura - W - 8.0).max(8.0);
+        let y = if m.y + alto > altura - 8.0 {
+            (m.y - alto).max(8.0)
+        } else {
+            m.y
+        };
+        let mut caixa = div()
+            .id("menu_ctx")
+            .absolute()
+            .left(px(x))
+            .top(px(y + 6.0 * (1.0 - k)))
+            .w(px(W))
+            .p(px(6.0))
+            .rounded(px(t().raio.medium + 2.0))
+            .bg(hsla(v.p.surface_overlay))
+            .border_1()
+            .border_color(v.borda())
+            .shadow(sombra(4, self.escuro()))
+            .opacity(k)
+            .flex()
+            .flex_col()
+            .occlude()
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .px(px(10.0))
+                    .pt(px(6.0))
+                    .pb(px(8.0))
+                    .text_color(v.tenue())
+                    .truncate()
+                    .child(m.titulo.clone()),
+            );
+        for (i, (icone, rotulo, acao)) in itens.into_iter().enumerate() {
+            if i == separador && i > 0 {
+                caixa = caixa.child(div().h(px(1.0)).my(px(4.0)).bg(hsla(com_alfa(v.p.outline, 0.6))));
+            }
+            let chave = format!("hm{i}");
+            let h = self.v(&chave, 0.0);
+            caixa = caixa.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("menu_item", i))
+                    .h(px(34.0))
+                    .px(px(10.0))
+                    .rounded(px(t().raio.small))
+                    .bg(v.ac_a(0.12 * h))
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .cursor_pointer()
+                    .child(ico(icone, 15.0, if h > 0.5 { v.ac() } else { v.fraco() }))
+                    .child(rotulo)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&acao, w, cx);
+                        me.executar(&Acao::FecharMenu, w, cx);
+                    })),
+            );
+        }
+        Some(
+            div()
+                .id("menu_fundo")
+                .absolute()
+                .top_0()
+                .left_0()
+                .size_full()
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                )
+                .on_mouse_down(
+                    MouseButton::Right,
+                    cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                )
+                .child(caixa)
+                .into_any_element(),
+        )
+    }
+}

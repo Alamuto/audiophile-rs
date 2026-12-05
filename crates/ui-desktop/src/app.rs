@@ -13,10 +13,13 @@ use core_audio::dsp::ReplayGain;
 use core_audio::fila::{Item, Repetir};
 use core_audio::player::{Estado, EventoAudio, Instantaneo, Player};
 use core_library::colecao::{Colecao, ColunaFaixa, OrdemAlbum, TipoArtista};
+use core_meta::letras::{Letra, Origem};
 use core_store::{Contagens, ParaTocar};
 use engine::Motor;
 use gpui_kit::component::input::{InputEvent, InputState};
-use gpui_kit::{App, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, Subscription, Window};
+use gpui_kit::{
+    AnyWindowHandle, App, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
+};
 
 use crate::capas_lru::CapasLru;
 use crate::cor::{self, Cor};
@@ -195,7 +198,62 @@ pub enum Acao {
     OrdenarFaixas(ColunaFaixa),
     AlternarMenuOrdem,
     LimparFiltro,
+    // R2.4: tocar
+    Painel(Painel),
+    IrNaFila(usize),
+    RemoverDaFila(usize),
+    MoverNaFila {
+        de: usize,
+        para: usize,
+    },
+    LimparFila,
+    TocarEmSeguida(Vec<i64>),
+    AdicionarAFila(Vec<i64>),
+    MostrarNaPasta(String),
+    AbrirAlbumDaFaixa(i64),
+    AbrirArtistaDoNome(String),
+    FecharMenu,
+    BuscarPara(f64),
+    AlternarCapaCheia,
+    AlternarMini,
+    SeguirLetra,
 }
+
+/// O painel da direita no "Tocando agora".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Painel {
+    Letra,
+    Fila,
+}
+
+impl Painel {
+    pub fn chave(self) -> &'static str {
+        match self {
+            Painel::Letra => "letra",
+            Painel::Fila => "fila",
+        }
+    }
+
+    pub fn de_chave(s: &str) -> Self {
+        if s == "fila" { Painel::Fila } else { Painel::Letra }
+    }
+}
+
+/// Menu de contexto (clique direito) sobre faixas e álbuns.
+#[derive(Debug, Clone)]
+pub struct MenuCtx {
+    pub titulo: String,
+    pub ids: Vec<i64>,
+    /// a faixa de referência (para "ir para o álbum" e "mostrar na pasta")
+    pub faixa: Option<i64>,
+    pub artista: Option<String>,
+    pub caminho: Option<String>,
+    pub x: f32,
+    pub y: f32,
+}
+
+/// A letra da faixa atual: `None` enquanto lê ou quando não há.
+pub type LetraCarregada = Option<Rc<(Letra, Origem)>>;
 
 /// O que está aberto por cima da lista de uma tela da coleção.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -290,6 +348,11 @@ pub struct Casca {
 
     pub busca_bounds: Rc<Cell<Bounds<Pixels>>>,
     pub volume_bounds: Rc<Cell<Bounds<Pixels>>>,
+    /// onde a capa estava no último quadro, na barra e no "Tocando agora" (para a capa voar entre elas)
+    pub caixa_capa_barra: Rc<Cell<Bounds<Pixels>>>,
+    pub caixa_capa_toc: Rc<Cell<Bounds<Pixels>>>,
+    /// capa voando: `Some(true)` da barra para o "Tocando agora", `Some(false)` de volta
+    pub voo: Option<bool>,
     pub arrastando_busca: Option<f32>,
     pub arrastando_volume: bool,
 
@@ -320,6 +383,34 @@ pub struct Casca {
     grades_pendentes: HashSet<String>,
     /// Para capturas: posição na grade de álbuns a abrir quando a coleção ficar pronta.
     pub album_inicial: Option<usize>,
+    /// capturas: abre o menu de contexto do primeiro álbum quando a coleção chega
+    pub menu_inicial: bool,
+
+    // R2.4
+    pub painel: Painel,
+    /// caminho da faixa a que a letra pertence, e a letra (se houver)
+    pub letra: Option<(String, LetraCarregada)>,
+    pub rolagem_letra: ScrollHandle,
+    /// rolou a letra na mão: para de seguir até este instante
+    pub letra_manual_ate: Option<Instant>,
+    /// última posição conhecida do player e quando chegou (a interface interpola entre eventos)
+    pub pos_ref: (f64, Instant),
+    pub fila_itens: Vec<Item>,
+    pub fila_pos: Option<usize>,
+    pub menu: Option<MenuCtx>,
+    pub capa_cheia: bool,
+    pub mini: Option<AnyWindowHandle>,
+    /// a janela principal (para voltar a ela ao fechar o mini)
+    pub principal: Option<AnyWindowHandle>,
+    /// id da faixa → índice em `colecao.faixas`
+    pub por_id: HashMap<i64, usize>,
+    /// item com o cursor do teclado, por tela da coleção
+    pub cursor: HashMap<Tela, usize>,
+    /// o cursor só aparece depois de usar o teclado (some ao mexer o mouse)
+    pub cursor_visivel: bool,
+    /// colunas das grades no último quadro (para as setas para cima e para baixo)
+    pub colunas: HashMap<Tela, usize>,
+    pub tique_agendado: bool,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -364,6 +455,25 @@ pub fn casar(consulta: &str, alvo: &str) -> Option<usize> {
         pos += achou + 1;
     }
     Some(nota)
+}
+
+/// Abre o gerenciador de arquivos com o arquivo selecionado.
+fn mostrar_na_pasta(caminho: &str) {
+    #[cfg(windows)]
+    let r = std::process::Command::new("explorer")
+        .arg(format!("/select,{caminho}"))
+        .spawn();
+    #[cfg(target_os = "macos")]
+    let r = std::process::Command::new("open").args(["-R", caminho]).spawn();
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let r = std::process::Command::new("xdg-open")
+        .arg(
+            std::path::Path::new(caminho)
+                .parent()
+                .unwrap_or(std::path::Path::new(".")),
+        )
+        .spawn();
+    let _ = r;
 }
 
 fn item_de(f: &ParaTocar) -> Item {
@@ -440,6 +550,10 @@ impl Casca {
         molas.insert("fundo".into(), Mola::de("gentle", 1.0));
         molas.insert("detalhe".into(), Mola::de("smooth", 1.0));
         molas.insert("menu_ordem".into(), Mola::de("snappy", 0.0));
+        molas.insert("menu_ctx".into(), Mola::de("snappy", 0.0));
+        molas.insert("capa_cheia".into(), Mola::de("smooth", 0.0));
+        molas.insert("letra_y".into(), Mola::de("smooth", 0.0).em_pixels());
+        molas.insert("voo".into(), Mola::de("smooth", 1.0));
 
         let mut me = Self {
             foco: cx.focus_handle(),
@@ -477,6 +591,9 @@ impl Casca {
             _assinatura: assinatura,
             busca_bounds: Rc::default(),
             volume_bounds: Rc::default(),
+            caixa_capa_barra: Rc::default(),
+            caixa_capa_toc: Rc::default(),
+            voo: None,
             arrastando_busca: None,
             arrastando_volume: false,
             aviso: None,
@@ -503,6 +620,23 @@ impl Casca {
             grades: HashMap::new(),
             grades_pendentes: HashSet::new(),
             album_inicial: None,
+            menu_inicial: false,
+            painel: Painel::de_chave(&sessao.painel),
+            letra: None,
+            rolagem_letra: ScrollHandle::new(),
+            letra_manual_ate: None,
+            pos_ref: (0.0, Instant::now()),
+            fila_itens: Vec::new(),
+            fila_pos: None,
+            menu: None,
+            capa_cheia: false,
+            mini: None,
+            principal: None,
+            por_id: HashMap::new(),
+            cursor: HashMap::new(),
+            cursor_visivel: false,
+            colunas: HashMap::new(),
+            tique_agendado: false,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
@@ -528,6 +662,7 @@ impl Casca {
                 me.carregando = false;
                 match c {
                     Ok(c) => {
+                        me.por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
                         me.colecao = Some(Arc::new(c));
                         me.colecao_ms = Some(ms);
                         me.vistas = Vistas::default();
@@ -535,6 +670,11 @@ impl Casca {
                             && let Some(&a) = me.vista_albuns().get(n)
                         {
                             me.abrir_detalhe(Detalhe::Album(a));
+                        }
+                        if std::mem::take(&mut me.menu_inicial)
+                            && let Some(&a) = me.vista_albuns().first()
+                        {
+                            me.menu_do_album(a, 330.0, 250.0);
                         }
                     }
                     Err(e) => me.avisar(format!("Não consegui montar a coleção: {e}"), true),
@@ -663,6 +803,15 @@ impl Casca {
     }
 
     pub fn voltar(&mut self) -> bool {
+        if self.menu.is_some() {
+            self.fechar_menu();
+            return true;
+        }
+        if self.capa_cheia {
+            self.capa_cheia = false;
+            self.alvo("capa_cheia", "smooth", 0.0);
+            return true;
+        }
         if self.menu_ordem {
             self.menu_ordem = false;
             self.alvo("menu_ordem", "snappy", 0.0);
@@ -815,6 +964,19 @@ impl Casca {
             return;
         }
         self.direcao = if tela.ordem() > self.tela.ordem() { 1.0 } else { -1.0 };
+        // a capa voa entre a barra e o "Tocando agora" (só se as duas pontas já foram desenhadas)
+        let ida = tela == Tela::Tocando;
+        let volta = self.tela == Tela::Tocando;
+        let pontas = f32::from(self.caixa_capa_toc.get().size.width) > 1.0
+            && f32::from(self.caixa_capa_barra.get().size.width) > 1.0;
+        if (ida || volta) && pontas && self.atual.is_some() && !self.reduzido {
+            self.voo = Some(ida);
+            if let Some(m) = self.molas.get_mut("voo") {
+                m.pos = 0.0;
+                m.vel = 0.0;
+                m.ir(1.0);
+            }
+        }
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
         if let Some(m) = self.molas.get_mut("tela") {
@@ -900,6 +1062,104 @@ impl Casca {
                 let alvo = if self.menu_ordem { 1.0 } else { 0.0 };
                 self.alvo("menu_ordem", "snappy", alvo);
             }
+            Acao::Painel(p) => {
+                self.painel = *p;
+                self.sessao_mudou = true;
+                if self.tela != Tela::Tocando {
+                    self.ir(Tela::Tocando);
+                }
+                match p {
+                    Painel::Letra => self.letra_manual_ate = None,
+                    Painel::Fila => {
+                        if let Some(pos) = self.fila_pos {
+                            self.rolagem("fila")
+                                .scroll_to_item(pos.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
+                        }
+                    }
+                }
+            }
+            Acao::IrNaFila(pos) => self.player.ir_para(*pos),
+            Acao::RemoverDaFila(pos) => self.player.remover_da_fila(*pos),
+            Acao::MoverNaFila { de, para } => self.player.mover_na_fila(*de, *para),
+            Acao::LimparFila => {
+                self.player.limpar_fila();
+                self.tocar_som(Som::Atencao);
+            }
+            Acao::TocarEmSeguida(ids) => {
+                let it = self.itens_de_ids(ids);
+                let n = it.len();
+                if self.fila_itens.is_empty() {
+                    self.player.tocar_fila(it, 0);
+                } else {
+                    self.player.tocar_em_seguida(it);
+                }
+                self.fechar_menu();
+                self.avisar(
+                    format!("{n} {} a seguir", if n == 1 { "faixa toca" } else { "faixas tocam" }),
+                    false,
+                );
+                self.tocar_som(Som::Enviado);
+            }
+            Acao::AdicionarAFila(ids) => {
+                let it = self.itens_de_ids(ids);
+                let n = it.len();
+                if self.fila_itens.is_empty() {
+                    self.player.tocar_fila(it, 0);
+                } else {
+                    self.player.adicionar(it);
+                }
+                self.fechar_menu();
+                self.avisar(
+                    format!("{n} {} no fim da fila", if n == 1 { "faixa" } else { "faixas" }),
+                    false,
+                );
+                self.tocar_som(Som::Enviado);
+            }
+            Acao::MostrarNaPasta(c) => {
+                self.fechar_menu();
+                mostrar_na_pasta(c);
+            }
+            Acao::AbrirAlbumDaFaixa(id) => {
+                self.fechar_menu();
+                self.capa_cheia = false;
+                if let Some(c) = self.colecao.clone()
+                    && let Some(&i) = self.por_id.get(id)
+                {
+                    self.ir(Tela::Albuns);
+                    self.sincronizar_filtro(window, cx);
+                    self.abrir_detalhe(Detalhe::Album(c.faixas[i].album_idx));
+                }
+            }
+            Acao::AbrirArtistaDoNome(nome) => {
+                self.fechar_menu();
+                self.capa_cheia = false;
+                if let Some(c) = self.colecao.clone() {
+                    let achar = |t: TipoArtista| c.artistas(t).iter().position(|a| a.nome.eq_ignore_ascii_case(nome));
+                    let (tipo, i) = match achar(TipoArtista::Album) {
+                        Some(i) => (TipoArtista::Album, Some(i)),
+                        None => (TipoArtista::Faixa, achar(TipoArtista::Faixa)),
+                    };
+                    if let Some(i) = i {
+                        self.ir(Tela::Artistas);
+                        self.sincronizar_filtro(window, cx);
+                        self.abrir_detalhe(Detalhe::Artista(tipo, i));
+                    }
+                }
+            }
+            Acao::FecharMenu => self.fechar_menu(),
+            Acao::BuscarPara(s) => {
+                self.player.buscar(*s);
+                self.inst.posicao = *s;
+                self.pos_ref = (*s, Instant::now());
+                self.letra_manual_ate = None;
+            }
+            Acao::AlternarCapaCheia => {
+                self.capa_cheia = !self.capa_cheia;
+                let alvo = if self.capa_cheia { 1.0 } else { 0.0 };
+                self.alvo("capa_cheia", "smooth", alvo);
+            }
+            Acao::AlternarMini => crate::mini::alternar(self, window, cx),
+            Acao::SeguirLetra => self.letra_manual_ate = None,
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);
@@ -1069,6 +1329,274 @@ impl Casca {
         }
         self.atual = nova;
         self.recalcular_acento(cx);
+        self.carregar_letra(cx);
+    }
+
+    /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
+    pub fn carregar_letra(&mut self, cx: &mut Context<Self>) {
+        let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
+            self.letra = None;
+            return;
+        };
+        if self.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
+            return;
+        }
+        self.letra = Some((caminho.clone(), None));
+        self.letra_manual_ate = None;
+        self.rolagem_letra
+            .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
+        if let Some(m) = self.molas.get_mut("letra_y") {
+            m.pos = 0.0;
+            m.vel = 0.0;
+            m.ir(0.0);
+        }
+        cx.spawn(async move |this, cx| {
+            let c2 = caminho.clone();
+            let lida = cx
+                .background_executor()
+                .spawn(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
+                    me.letra = Some((caminho, lida.map(Rc::new)));
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// Posição da música agora, interpolada entre os eventos do player (que chegam a cada ~250 ms).
+    pub fn posicao_agora(&self) -> f64 {
+        if self.inst.estado == Estado::Tocando {
+            let d = self.duracao().unwrap_or(f64::MAX);
+            (self.pos_ref.0 + self.pos_ref.1.elapsed().as_secs_f64()).min(d)
+        } else {
+            self.inst.posicao
+        }
+    }
+
+    /// Para capturas: põe na fila as músicas da pasta de `arquivo` e para nele, em `segundos`.
+    pub fn preparar_arquivo(&mut self, arquivo: &std::path::Path, segundos: f64) {
+        let pasta = arquivo.parent().unwrap_or(std::path::Path::new("."));
+        let mut v: Vec<PathBuf> = std::fs::read_dir(pasta)
+            .map(|d| {
+                d.filter_map(|e| e.ok().map(|e| e.path()))
+                    .filter(|p| {
+                        p.extension().and_then(|e| e.to_str()).is_some_and(|e| {
+                            matches!(
+                                e.to_ascii_lowercase().as_str(),
+                                "flac" | "mp3" | "m4a" | "ogg" | "opus" | "wav"
+                            )
+                        })
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        v.sort();
+        let inicio = v.iter().position(|p| p == arquivo).unwrap_or(0);
+        let itens: Vec<Item> = v.iter().map(|p| item_de(&self.meta_de(p))).collect();
+        self.player.preparar(itens, inicio, segundos);
+        self.pos_ref = (segundos, Instant::now());
+    }
+
+    /// Ids → itens da fila, na ordem pedida.
+    fn itens_de_ids(&self, ids: &[i64]) -> Vec<Item> {
+        let v = self.motor.com_banco(|b| b.para_tocar(ids)).unwrap_or_default();
+        let por: HashMap<i64, &ParaTocar> = v.iter().map(|f| (f.id, f)).collect();
+        ids.iter().filter_map(|id| por.get(id).map(|f| item_de(f))).collect()
+    }
+
+    /// Título e artista de um item da fila (pela coleção; o nome do arquivo quando não está nela).
+    pub fn rotulo_do_item(&self, it: &Item) -> (String, String, Option<String>, u64) {
+        if let Some(c) = &self.colecao
+            && let Some(&i) = self.por_id.get(&it.id)
+        {
+            let f = &c.faixas[i];
+            return (
+                f.titulo_ou_arquivo().to_owned(),
+                f.artistas_texto(),
+                f.capa.clone(),
+                f.duracao_ms,
+            );
+        }
+        let nome = it
+            .caminho
+            .file_stem()
+            .map(|x| x.to_string_lossy().to_string())
+            .unwrap_or_default();
+        (nome, String::new(), None, 0)
+    }
+
+    /// Abre o menu de contexto de uma faixa da coleção no ponto (x, y) da janela.
+    pub fn menu_da_faixa(&mut self, fi: usize, ids: Vec<i64>, x: f32, y: f32) {
+        let Some(c) = &self.colecao else { return };
+        let f = &c.faixas[fi];
+        let artista = f.artistas.first().cloned();
+        let ids = if ids.is_empty() { vec![f.id] } else { ids };
+        self.menu = Some(MenuCtx {
+            titulo: f.titulo_ou_arquivo().to_owned(),
+            ids,
+            faixa: Some(f.id),
+            artista,
+            caminho: Some(f.caminho.clone()),
+            x,
+            y,
+        });
+        self.alvo("menu_ctx", "snappy", 1.0);
+    }
+
+    /// Menu de contexto de um álbum.
+    pub fn menu_do_album(&mut self, ai: usize, x: f32, y: f32) {
+        let Some(c) = &self.colecao else { return };
+        let a = &c.albuns[ai];
+        let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
+        let primeira = a.faixas.first().map(|&i| &c.faixas[i]);
+        self.menu = Some(MenuCtx {
+            titulo: a.titulo.clone(),
+            ids,
+            faixa: primeira.map(|f| f.id),
+            artista: Some(a.artista.clone()),
+            caminho: primeira.map(|f| f.caminho.clone()),
+            x,
+            y,
+        });
+        self.alvo("menu_ctx", "snappy", 1.0);
+    }
+
+    /// Onde está o cursor do teclado nesta tela (só quando visível).
+    pub fn cursor_de(&self, tela: Tela) -> Option<usize> {
+        if self.cursor_visivel && self.tela == tela && self.detalhe.is_none() {
+            self.cursor.get(&tela).copied()
+        } else {
+            None
+        }
+    }
+
+    /// Pastas e faixas listadas na tela de pastas, na ordem da tela.
+    pub fn entradas_pasta(&self) -> (Vec<(String, usize)>, Vec<usize>) {
+        let Some(c) = &self.colecao else {
+            return (Vec::new(), Vec::new());
+        };
+        match &self.pasta_atual {
+            None => (
+                c.pastas.raizes.iter().map(|r| (r.clone(), c.pastas.total(r))).collect(),
+                Vec::new(),
+            ),
+            Some(d) => (c.pastas.filhas(d), c.pastas.faixas(d).to_vec()),
+        }
+    }
+
+    fn itens_na_tela(&mut self) -> usize {
+        match self.tela {
+            Tela::Albuns => self.vista_albuns().len(),
+            Tela::Artistas => self.vista_artistas().len(),
+            Tela::Generos => self.vista_generos().len(),
+            Tela::Faixas => self.vista_faixas().len(),
+            Tela::Pastas => {
+                let (p, f) = self.entradas_pasta();
+                p.len() + f.len()
+            }
+            _ => 0,
+        }
+    }
+
+    /// Setas, Home, End, PageUp e PageDown nas listas e grades da coleção. `false` se não for com ela.
+    pub fn mover_cursor(&mut self, tecla: &str) -> bool {
+        if !self.tela.e_colecao() || self.detalhe.is_some() || self.menu_ordem || self.menu.is_some() {
+            return false;
+        }
+        let n = self.itens_na_tela();
+        if n == 0 {
+            return false;
+        }
+        let grade = matches!(self.tela, Tela::Albuns | Tela::Generos);
+        let cols = if grade {
+            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
+        } else {
+            1
+        };
+        let c = self.cursor.get(&self.tela).copied().unwrap_or(0).min(n - 1);
+        let pagina = if grade { cols * 3 } else { 10 };
+        let novo = if !self.cursor_visivel {
+            c // a primeira tecla só mostra onde o cursor está
+        } else {
+            match tecla {
+                "down" => (c + cols).min(n - 1),
+                "up" => c.saturating_sub(cols),
+                "right" if grade => (c + 1).min(n - 1),
+                "left" if grade => c.saturating_sub(1),
+                "home" => 0,
+                "end" => n - 1,
+                "pagedown" => (c + pagina).min(n - 1),
+                "pageup" => c.saturating_sub(pagina),
+                _ => return false,
+            }
+        };
+        if !grade && matches!(tecla, "left" | "right") {
+            return false;
+        }
+        self.cursor_visivel = true;
+        self.cursor.insert(self.tela, novo);
+        let nome = match self.tela {
+            Tela::Albuns => "albuns",
+            Tela::Artistas => "artistas",
+            Tela::Generos => "generos",
+            Tela::Faixas => "faixas",
+            _ => "pastas",
+        };
+        self.rolagem(nome)
+            .scroll_to_item(novo / cols, gpui_kit::ScrollStrategy::Nearest);
+        true
+    }
+
+    /// Enter no item do cursor.
+    pub fn ativar_cursor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        let Some(c) = self.cursor_de(self.tela) else {
+            return false;
+        };
+        let acao = match self.tela {
+            Tela::Albuns => self.vista_albuns().get(c).map(|&a| Acao::AbrirAlbum(a)),
+            Tela::Artistas => self
+                .vista_artistas()
+                .get(c)
+                .map(|&a| Acao::AbrirArtista(self.tipo_artista, a)),
+            Tela::Generos => self.vista_generos().get(c).map(|&g| Acao::AbrirGenero(g)),
+            Tela::Faixas => {
+                let l = self.vista_faixas();
+                self.colecao.as_ref().map(|col| Acao::TocarIds {
+                    ids: l.iter().map(|&i| col.faixas[i].id).collect(),
+                    inicio: c,
+                    aleatorio: false,
+                })
+            }
+            Tela::Pastas => {
+                let (p, f) = self.entradas_pasta();
+                if c < p.len() {
+                    Some(Acao::AbrirPasta(Some(p[c].0.clone())))
+                } else {
+                    self.colecao.as_ref().map(|col| Acao::TocarIds {
+                        ids: f.iter().map(|&i| col.faixas[i].id).collect(),
+                        inicio: c - p.len(),
+                        aleatorio: false,
+                    })
+                }
+            }
+            _ => None,
+        };
+        let Some(a) = acao else { return false };
+        if matches!(a, Acao::AbrirPasta(_)) {
+            self.cursor.insert(Tela::Pastas, 0);
+        }
+        self.executar(&a, window, cx);
+        true
+    }
+
+    fn fechar_menu(&mut self) {
+        if self.menu.is_some() {
+            self.menu = None;
+            self.alvo("menu_ctx", "snappy", 0.0);
+        }
     }
 
     /// Acento e fundo da capa atual, calculados fora da linha da interface (com cache por capa).
@@ -1166,6 +1694,7 @@ impl Casca {
 
     fn drenar(&mut self, primeiro: Option<EventoAudio>, cx: &mut Context<Self>) -> bool {
         let mut mudou = false;
+        let mut fila_mudou = self.fila_itens.is_empty() && self.fila_len > 0;
         let mut erros = Vec::new();
         let eventos: Vec<EventoAudio> = primeiro
             .into_iter()
@@ -1175,12 +1704,13 @@ impl Casca {
             mudou = true;
             match e {
                 EventoAudio::Faixa(Some(info)) => {
+                    fila_mudou = true;
                     let m = self.meta_de(&info.item.caminho);
                     self.trocar_atual(Some(m), cx);
                     self.sessao_mudou = true;
                 }
                 EventoAudio::Fila => {
-                    self.fila_len = self.player.fila().0.len();
+                    fila_mudou = true;
                     self.sessao_mudou = true;
                 }
                 EventoAudio::Erro { caminho, mensagem } => {
@@ -1196,6 +1726,13 @@ impl Casca {
         }
         if mudou {
             self.inst = self.player.instantaneo();
+            self.pos_ref = (self.inst.posicao, Instant::now());
+            if fila_mudou {
+                let (itens, pos) = self.player.fila();
+                self.fila_len = itens.len();
+                self.fila_itens = itens;
+                self.fila_pos = pos;
+            }
             if self.inst.faixa.is_none() && self.atual.is_none() {
                 self.mostrar_da_fila(cx);
             }
@@ -1254,7 +1791,10 @@ impl Casca {
         if s.aleatorio {
             self.player.definir_aleatorio(true);
         }
-        self.fila_len = self.player.fila().0.len();
+        let (itens, pos) = self.player.fila();
+        self.fila_len = itens.len();
+        self.fila_itens = itens;
+        self.fila_pos = pos;
     }
 
     pub fn salvar(&mut self) {
@@ -1283,6 +1823,7 @@ impl Casca {
             tipo_artista: chave_tipo(self.tipo_artista).into(),
             coluna_faixas: self.coluna_faixas.chave().into(),
             faixas_desc: self.faixas_desc,
+            painel: self.painel.chave().into(),
         };
         let _ = s.gravar(&self.motor.locais().dados);
         let vol = (i.volume * 100.0).round() as u8;

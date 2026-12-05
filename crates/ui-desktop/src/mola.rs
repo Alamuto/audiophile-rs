@@ -8,6 +8,8 @@ pub struct Mola {
     pub alvo: f32,
     rigidez: f32,
     amortecimento: f32,
+    /// distância do alvo em que a mola repousa (0,001 nas de 0 a 1; um quarto de pixel nas de pixels)
+    tolerancia: f32,
 }
 
 impl Mola {
@@ -20,6 +22,7 @@ impl Mola {
             alvo: valor,
             rigidez: w * w,
             amortecimento: 2.0 * fracao * w,
+            tolerancia: 0.001,
         }
     }
 
@@ -27,6 +30,13 @@ impl Mola {
     pub fn de(nome: &str, v: f32) -> Self {
         let (r, f) = crate::tokens::t().mola(nome);
         Self::nova(v, r, f)
+    }
+
+    /// Para molas medidas em pixels: repousa a um quarto de pixel (senão a cauda dura segundos e
+    /// pede quadros o tempo todo).
+    pub fn em_pixels(mut self) -> Self {
+        self.tolerancia = 0.25;
+        self
     }
 
     pub fn ir(&mut self, alvo: f32) {
@@ -51,7 +61,7 @@ impl Mola {
 
     /// Repouso: menos de 0,1% do curso e velocidade desprezível (equivale a < 0,5 px numa tela).
     pub fn repousou(&self) -> bool {
-        (self.pos - self.alvo).abs() < 0.001 && self.vel.abs() < 0.01
+        (self.pos - self.alvo).abs() < self.tolerancia && self.vel.abs() < self.tolerancia * 10.0
     }
 
     /// Movimento reduzido: vai direto ao destino.
@@ -82,6 +92,22 @@ mod testes {
         let (fim, maximo) = simular(m, 2.0);
         assert!((fim - 1.0).abs() < 1e-6);
         assert!(maximo <= 1.0 + 1e-4, "ultrapassou: {maximo}");
+    }
+
+    /// Uma mola de pixels percorrendo 600 px repousa bem antes da de 0 a 1 com a mesma folga relativa
+    /// (e então para de pedir quadros).
+    #[test]
+    fn mola_de_pixels_repousa_cedo() {
+        let quadros_ate_repousar = |mut m: Mola| {
+            m.ir(-600.0);
+            (1..=600).find(|_| {
+                m.avancar(1.0 / 120.0);
+                m.repousou()
+            })
+        };
+        let px = quadros_ate_repousar(Mola::de("smooth", 0.0).em_pixels()).expect("não repousou");
+        let fino = quadros_ate_repousar(Mola::de("smooth", 0.0)).unwrap_or(601);
+        assert!(px < fino, "pixels {px} vs fina {fino}");
     }
 
     #[test]

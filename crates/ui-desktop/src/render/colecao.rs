@@ -338,7 +338,14 @@ impl Casca {
     }
 
     /// Capa de grade: miniatura de 256 px pelo cache com limite; esqueleto enquanto não fica pronta.
-    fn capa_grade_el(&mut self, hash: Option<&str>, lado: f32, raio: f32, v: &V, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn capa_grade_el(
+        &mut self,
+        hash: Option<&str>,
+        lado: f32,
+        raio: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let Some(h) = hash else {
             return div()
                 .size(px(lado))
@@ -472,9 +479,12 @@ impl Casca {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
             let cols = ((largura + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+            self.colunas.insert(Tela::Albuns, cols);
             let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
             let linhas = lista.len().div_ceil(cols);
             let vv = *v;
+            let cur = self.cursor_de(Tela::Albuns);
+            let acc = v.ac();
             uniform_list(
                 "grade_albuns",
                 linhas,
@@ -482,7 +492,9 @@ impl Casca {
                     r.map(|l| {
                         let mut linha = div().w_full().flex().gap(px(VAO)).pb(px(VAO));
                         for i in l * cols..((l + 1) * cols).min(lista.len()) {
-                            linha = linha.child(me.cartao_album(lista[i], w, &vv, cx));
+                            linha = linha.child(me.cartao_album(lista[i], w, &vv, cx).when(cur == Some(i), |d| {
+                                d.rounded(px(t().raio.card + 4.0)).border_2().border_color(acc)
+                            }));
                         }
                         linha
                     })
@@ -619,6 +631,13 @@ impl Casca {
                 me.alvo(&format!("ha{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    me.menu_do_album(ai, f32::from(e.position.x), f32::from(e.position.y));
+                    cx.notify();
+                }),
+            )
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)))
     }
 
@@ -951,6 +970,13 @@ impl Casca {
                 me.alvo(&format!("hf{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
+                    cx.notify();
+                }),
+            )
             .on_click(cx.listener(move |me, _, w, cx| {
                 me.executar(
                     &Acao::TocarIds {
@@ -1051,11 +1077,22 @@ impl Casca {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
             let vv = *v;
+            let cur = self.cursor_de(Tela::Artistas);
+            let acc = v.ac();
             uniform_list(
                 "lista_artistas",
                 lista.len(),
                 cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                    r.map(|i| me.linha_artista(tipo_a, lista[i], &vv, cx)).collect()
+                    r.map(|i| {
+                        me.linha_artista(tipo_a, lista[i], &vv, cx)
+                            .border_1()
+                            .border_color(if cur == Some(i) {
+                                acc
+                            } else {
+                                gpui_kit::transparent_black()
+                            })
+                    })
+                    .collect()
                 }),
             )
             .track_scroll(&self.rolagem("artistas"))
@@ -1230,6 +1267,9 @@ impl Casca {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
             let cols = ((largura + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
+            self.colunas.insert(Tela::Generos, cols);
+            let cur = self.cursor_de(Tela::Generos);
+            let acc = hsla(v.p.text);
             let w = (largura - 16.0 * (cols as f32 - 1.0)) / cols as f32;
             let linhas = lista.len().div_ceil(cols);
             let vv = *v;
@@ -1240,7 +1280,10 @@ impl Casca {
                     r.map(|l| {
                         let mut linha = div().w_full().flex().gap(px(16.0)).pb(px(16.0));
                         for i in l * cols..((l + 1) * cols).min(lista.len()) {
-                            linha = linha.child(me.ladrilho_genero(lista[i], w, &vv, cx));
+                            linha = linha.child(
+                                me.ladrilho_genero(lista[i], w, &vv, cx)
+                                    .when(cur == Some(i), |d| d.border_2().border_color(acc)),
+                            );
                         }
                         linha
                     })
@@ -1496,11 +1539,22 @@ impl Casca {
         } else {
             let vv = *v;
             let lista2 = lista.clone();
+            let cur = self.cursor_de(Tela::Faixas);
+            let acc = v.ac();
             uniform_list(
                 "tabela_faixas",
                 lista.len(),
                 cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                    r.map(|i| me.linha_tabela(lista2[i], i, ids.clone(), &vv, cx)).collect()
+                    r.map(|i| {
+                        me.linha_tabela(lista2[i], i, ids.clone(), &vv, cx)
+                            .border_1()
+                            .border_color(if cur == Some(i) {
+                                acc
+                            } else {
+                                gpui_kit::transparent_black()
+                            })
+                    })
+                    .collect()
                 }),
             )
             .track_scroll(&self.rolagem("faixas"))
@@ -1631,6 +1685,13 @@ impl Casca {
                 me.alvo(&format!("ht{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
+                    cx.notify();
+                }),
+            )
             .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
                 // na linha, dois cliques tocam (um clique no número, que vira ▶ no hover, também)
                 if e.click_count() >= 2 {
@@ -1731,18 +1792,25 @@ impl Casca {
         let pastas = Rc::new(pastas);
         let faixas = Rc::new(faixas);
         let vv = *v;
+        let cur = self.cursor_de(Tela::Pastas);
+        let acc = v.ac();
         let corpo = uniform_list(
             "lista_pastas",
             total,
             cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                 r.map(|i| {
-                    if i < n_pastas {
+                    let el = if i < n_pastas {
                         let (d, n) = pastas[i].clone();
                         me.linha_pasta(i, d, n, &vv, cx)
                     } else {
                         let k = i - n_pastas;
                         me.linha_tabela(faixas[k], k, ids.clone(), &vv, cx)
-                    }
+                    };
+                    el.border_1().border_color(if cur == Some(i) {
+                        acc
+                    } else {
+                        gpui_kit::transparent_black()
+                    })
                 })
                 .collect()
             }),

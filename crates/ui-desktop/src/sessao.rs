@@ -21,6 +21,8 @@ pub struct Sessao {
     pub tipo_artista: String,
     pub coluna_faixas: String,
     pub faixas_desc: bool,
+    /// painel do "Tocando agora": `letra` ou `fila`
+    pub painel: String,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -63,6 +65,7 @@ mod testes {
             tipo_artista: "album".into(),
             coluna_faixas: "duracao".into(),
             faixas_desc: true,
+            painel: "fila".into(),
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

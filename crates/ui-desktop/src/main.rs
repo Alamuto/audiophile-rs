@@ -11,6 +11,12 @@
 //!   audiophile-desktop --album N           abre o N-ésimo álbum da grade (capturas)
 //!   audiophile-desktop --filtro TEXTO      já filtra a tela da coleção (capturas)
 //!   audiophile-desktop --menu-ordem        abre com o menu de ordem dos álbuns aberto (capturas)
+//!   audiophile-desktop --menu-ctx          abre o menu de contexto do primeiro álbum (capturas)
+//!   audiophile-desktop --arquivo CAMINHO   põe a pasta do arquivo na fila, parada nele (capturas)
+//!   audiophile-desktop --em SEGUNDOS       posição na faixa do --arquivo
+//!   audiophile-desktop --painel letra|fila painel do "Tocando agora"
+//!   audiophile-desktop --capa-cheia        abre na capa cheia (capturas)
+//!   audiophile-desktop --mini              abre o miniplayer (capturas)
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -20,6 +26,7 @@ mod assets;
 mod capa;
 mod capas_lru;
 mod cor;
+mod mini;
 mod mola;
 mod pacote;
 mod render;
@@ -62,6 +69,12 @@ fn main() {
     let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
     let filtro = arg("--filtro");
     let menu_ordem = tem("--menu-ordem");
+    let menu_ctx = tem("--menu-ctx");
+    let arquivo = arg("--arquivo");
+    let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
+    let painel = arg("--painel");
+    let capa_cheia = tem("--capa-cheia");
+    let mini = tem("--mini");
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
     gpui_kit::application()
@@ -105,8 +118,21 @@ fn main() {
                     }
                     me.sincronizar_filtro(window, cx);
                     me.album_inicial = album;
+                    me.menu_inicial = menu_ctx;
                     if menu_ordem {
                         me.executar(&app::Acao::AlternarMenuOrdem, window, cx);
+                    }
+                    if let Some(a) = &arquivo {
+                        me.preparar_arquivo(std::path::Path::new(a), em);
+                    }
+                    if let Some(p) = &painel {
+                        me.painel = app::Painel::de_chave(p);
+                    }
+                    if capa_cheia {
+                        me.executar(&app::Acao::AlternarCapaCheia, window, cx);
+                    }
+                    if mini {
+                        me.executar(&app::Acao::AlternarMini, window, cx);
                     }
                     let _ = tokens::t();
                     if let Some(a) = pacote::avisos().into_iter().next() {

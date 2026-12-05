@@ -1,6 +1,8 @@
 //! MusicBrainz, AcoustID, letras, scrobbling e Discord.
 //!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
+//! Letras locais (R2.4). O resto entra na fase indicada em `docs/paridade.md`.
+
+pub mod letras;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use core_model as _;

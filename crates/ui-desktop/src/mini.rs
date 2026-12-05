@@ -1,0 +1,92 @@
+//! Miniplayer (R2.4): uma janela pequena, sem moldura, sempre por cima das outras, que se arrasta
+//! pela capa. Abrir minimiza a janela principal; o botão de expandir fecha o mini e a traz de volta.
+//!
+//! O mini não tem estado próprio: desenha a partir da `Casca` (que ele observa) e manda as ações para
+//! ela, então a fila, o volume e a faixa são sempre os mesmos nas duas janelas.
+
+use gpui_kit::{
+    AppContext, Bounds, Context, Entity, IntoElement, Render, Subscription, Window, WindowBackgroundAppearance,
+    WindowBounds, WindowKind, WindowOptions, point, px, size,
+};
+
+use crate::app::Casca;
+
+pub const LARGURA: f32 = 380.0;
+pub const ALTURA: f32 = 112.0;
+
+pub struct Mini {
+    casca: Entity<Casca>,
+    _observa: Subscription,
+}
+
+impl Render for Mini {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        self.casca.update(cx, |me, cx| me.mini_vista(window, cx))
+    }
+}
+
+/// Abre o mini (e minimiza a principal) ou fecha (e devolve a principal).
+pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
+    if let Some(h) = me.mini.take() {
+        let principal = me.principal;
+        // fora do evento atual: o clique pode ter vindo da própria janela do mini
+        cx.defer(move |cx| {
+            let _ = h.update(cx, |_, w, _| w.remove_window());
+            if let Some(p) = principal {
+                let _ = p.update(cx, |_, w, _| w.activate_window());
+            }
+        });
+        cx.notify();
+        return;
+    }
+    me.principal = Some(window.window_handle());
+    let casca = cx.entity();
+    let origem = cx
+        .primary_display()
+        .map(|d| {
+            let b = d.visible_bounds();
+            point(
+                b.origin.x + b.size.width - px(LARGURA + 24.0),
+                b.origin.y + b.size.height - px(ALTURA + 24.0),
+            )
+        })
+        .unwrap_or(point(px(80.0), px(80.0)));
+    let opcoes = WindowOptions {
+        titlebar: None,
+        kind: WindowKind::PopUp,
+        is_resizable: false,
+        is_movable: true,
+        focus: true,
+        show: true,
+        window_background: WindowBackgroundAppearance::Transparent,
+        window_bounds: Some(WindowBounds::Windowed(Bounds {
+            origin: origem,
+            size: size(px(LARGURA), px(ALTURA)),
+        })),
+        ..Default::default()
+    };
+    // fora da atualização da casca: abrir a janela já desenha o mini, que lê a casca
+    let principal = window.window_handle();
+    cx.defer(move |cx| {
+        let alvo = casca.clone();
+        let aberta = cx.open_window(opcoes, move |_, cx| {
+            cx.new(|cx| Mini {
+                _observa: cx.observe(&alvo, |_, _, cx| cx.notify()),
+                casca: alvo,
+            })
+        });
+        match aberta {
+            Ok(h) => {
+                casca.update(cx, |me, cx| {
+                    me.mini = Some(h.into());
+                    cx.notify();
+                });
+                let _ = principal.update(cx, |_, w, _| w.minimize_window());
+            }
+            Err(e) => casca.update(cx, |me, cx| {
+                me.avisar(format!("Não consegui abrir o miniplayer: {e}"), true);
+                cx.notify();
+            }),
+        }
+    });
+}
