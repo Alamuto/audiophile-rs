@@ -163,6 +163,7 @@ impl Casca {
                 }
                 vec![e]
             }
+            Dialogo::ItemDeLista(l) => vec![novo(l.dica(), window, cx)],
             _ => Vec::new(),
         };
         if let Some(c) = self.campos_servico.first().cloned() {
@@ -190,6 +191,7 @@ impl Casca {
                 .unwrap_or_default()
         };
         match self.listas.dialogo.as_ref() {
+            Some(Dialogo::ItemDeLista(_) | Dialogo::Atalho(_)) => self.confirmar_config(window, cx),
             Some(Dialogo::Servicos) => self.fechar_dialogo(window, cx),
             Some(Dialogo::Lastfm) => {
                 let (chave, segredo) = (campo(self, 0, cx), campo(self, 1, cx));

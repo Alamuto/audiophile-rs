@@ -171,6 +171,7 @@ pub enum Acao {
     TocarPausar,
     Proxima,
     Anterior,
+    Parar,
     AlternarAleatorio,
     CiclarRepetir,
     Tema(ModoTema),
@@ -227,6 +228,7 @@ pub enum Acao {
     Lista(crate::listas::AcaoLista),
     // R2.6
     Servico(crate::servicos_ui::AcaoServico),
+    Config(crate::config_ui::AcaoConfig),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -411,6 +413,8 @@ pub struct Casca {
     pub fila_pos: Option<usize>,
     pub menu: Option<MenuCtx>,
     pub capa_cheia: bool,
+    /// último movimento do mouse na capa cheia (os controles somem depois de um tempo parado)
+    pub capa_cheia_mov: std::time::Instant,
     pub mini: Option<AnyWindowHandle>,
     /// a janela principal (para voltar a ela ao fechar o mini)
     pub principal: Option<AnyWindowHandle>,
@@ -455,6 +459,23 @@ pub struct Casca {
     pub existe: HashMap<PathBuf, bool>,
     /// atalhos globais que outro programa já registrou (o painel de serviços mostra)
     pub atalhos_ocupados: Vec<String>,
+    // R2.7: tela de configurações
+    pub secao_config: crate::config_ui::Secao,
+    pub config_rolagem: ScrollHandle,
+    /// capturas: quadros que faltam para rolar a configuração até o fim
+    pub rolar_config_fim: u8,
+    pub busca_config: Entity<InputState>,
+    /// onde o último botão de menu foi clicado (os menus suspensos abrem ali)
+    pub ponto_menu: (f32, f32),
+    /// configuração mudando enquanto um deslizador é arrastado (grava ao soltar)
+    pub config_em_edicao: Option<engine::config::Config>,
+    pub arrastando_ajuste: Option<crate::config_ui::Ajuste>,
+    pub ajuste_bounds: HashMap<crate::config_ui::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
+    /// varredura da coleção andando: (pasta, feitos, total)
+    pub varredura: Option<(String, u64, u64)>,
+    /// "Atualizar agora" rodando (as revisões do observador não contam)
+    pub atualizando: bool,
+    pub observador: Option<core_library::observar::Observador>,
     /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
     pub avisar_atalhos: bool,
 }
@@ -548,12 +569,8 @@ impl Casca {
         if !cfg.audio.dispositivo.is_empty() {
             player.definir_dispositivo(Some(cfg.audio.dispositivo.clone()));
         }
-        player.definir_crossfade(cfg.audio.crossfade_s);
-        if cfg.audio.equalizador.len() == 10 {
-            let mut g = [0.0; 10];
-            g.copy_from_slice(&cfg.audio.equalizador);
-            player.definir_equalizador(g);
-        }
+        crate::config_ui::aplicar_audio(&player, &cfg.audio);
+        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder("Procurar uma configuração"));
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar ações, telas e faixas…"));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -677,6 +694,7 @@ impl Casca {
             fila_pos: None,
             menu: None,
             capa_cheia: false,
+            capa_cheia_mov: std::time::Instant::now(),
             mini: None,
             principal: None,
             por_id: HashMap::new(),
@@ -705,6 +723,17 @@ impl Casca {
             artistas_pedidos: HashSet::new(),
             existe: HashMap::new(),
             atalhos_ocupados: Vec::new(),
+            secao_config: Default::default(),
+            config_rolagem: ScrollHandle::new(),
+            rolar_config_fim: 0,
+            busca_config,
+            ponto_menu: (0.0, 0.0),
+            config_em_edicao: None,
+            arrastando_ajuste: None,
+            ajuste_bounds: HashMap::new(),
+            varredura: None,
+            atualizando: false,
+            observador: None,
             avisar_atalhos: false,
         };
         me.reduzido = me.calcular_reduzido(cx);
@@ -1227,6 +1256,7 @@ impl Casca {
             }
             Acao::AlternarCapaCheia => {
                 self.capa_cheia = !self.capa_cheia;
+                self.capa_cheia_mov = std::time::Instant::now();
                 let alvo = if self.capa_cheia { 1.0 } else { 0.0 };
                 self.alvo("capa_cheia", "smooth", alvo);
             }
@@ -1234,6 +1264,7 @@ impl Casca {
             Acao::SeguirLetra => self.letra_manual_ate = None,
             Acao::Lista(l) => self.executar_lista(l, window, cx),
             Acao::Servico(a) => self.executar_servico(a, window, cx),
+            Acao::Config(a) => self.executar_config(a, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);
@@ -1244,6 +1275,7 @@ impl Casca {
                 self.player.proxima();
             }
             Acao::Anterior => self.player.anterior(),
+            Acao::Parar => self.player.parar(),
             Acao::AlternarAleatorio => {
                 let a = !self.inst.aleatorio;
                 self.player.definir_aleatorio(a);
@@ -1865,7 +1897,7 @@ impl Casca {
     }
 
     fn restaurar(&mut self, s: &Sessao) {
-        if s.itens.is_empty() {
+        if s.itens.is_empty() || !self.motor.config().audio.lembrar_sessao {
             return;
         }
         let ids: Vec<i64> = s.itens.iter().map(|x| x.0).filter(|id| *id > 0).collect();

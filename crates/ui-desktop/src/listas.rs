@@ -206,6 +206,9 @@ pub enum Dialogo {
     LastfmEspera,
     ListenBrainz,
     Discord,
+    // R2.7: configurações
+    ItemDeLista(crate::config_ui::Lista),
+    Atalho(usize),
 }
 
 /// Uma linha da playlist aberta.
@@ -1489,6 +1492,11 @@ pub fn erro_nas_regras(r: &Regras) -> Option<String> {
         return Some("O limite precisa ser maior que zero.".into());
     }
     None
+}
+
+/// Texto dobrado para busca (sem acento, sem caixa), aparado.
+pub fn dobrar_busca(s: &str) -> String {
+    crate::app::dobrar(s.trim())
 }
 
 #[cfg(test)]

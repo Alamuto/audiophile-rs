@@ -7,6 +7,44 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
+    ("icons/wrench.svg", include_bytes!("../assets/icons/wrench.svg")),
+    ("icons/search-x.svg", include_bytes!("../assets/icons/search-x.svg")),
+    ("icons/paintbrush.svg", include_bytes!("../assets/icons/paintbrush.svg")),
+    ("icons/wind.svg", include_bytes!("../assets/icons/wind.svg")),
+    ("icons/split.svg", include_bytes!("../assets/icons/split.svg")),
+    (
+        "icons/arrow-down-a-z.svg",
+        include_bytes!("../assets/icons/arrow-down-a-z.svg"),
+    ),
+    ("icons/gauge.svg", include_bytes!("../assets/icons/gauge.svg")),
+    ("icons/activity.svg", include_bytes!("../assets/icons/activity.svg")),
+    ("icons/blend.svg", include_bytes!("../assets/icons/blend.svg")),
+    ("icons/history.svg", include_bytes!("../assets/icons/history.svg")),
+    ("icons/equal.svg", include_bytes!("../assets/icons/equal.svg")),
+    ("icons/shield.svg", include_bytes!("../assets/icons/shield.svg")),
+    (
+        "icons/mouse-pointer.svg",
+        include_bytes!("../assets/icons/mouse-pointer.svg"),
+    ),
+    ("icons/square.svg", include_bytes!("../assets/icons/square.svg")),
+    (
+        "icons/text-cursor.svg",
+        include_bytes!("../assets/icons/text-cursor.svg"),
+    ),
+    (
+        "icons/a-large-small.svg",
+        include_bytes!("../assets/icons/a-large-small.svg"),
+    ),
+    ("icons/file-pen.svg", include_bytes!("../assets/icons/file-pen.svg")),
+    ("icons/folder-x.svg", include_bytes!("../assets/icons/folder-x.svg")),
+    ("icons/refresh-cw.svg", include_bytes!("../assets/icons/refresh-cw.svg")),
+    ("icons/rotate-ccw.svg", include_bytes!("../assets/icons/rotate-ccw.svg")),
+    ("icons/eye.svg", include_bytes!("../assets/icons/eye.svg")),
+    (
+        "icons/scroll-text.svg",
+        include_bytes!("../assets/icons/scroll-text.svg"),
+    ),
+    ("icons/info.svg", include_bytes!("../assets/icons/info.svg")),
     ("icons/arrow-down.svg", include_bytes!("../assets/icons/arrow-down.svg")),
     (
         "icons/arrow-up-right.svg",

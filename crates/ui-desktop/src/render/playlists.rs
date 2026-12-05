@@ -129,6 +129,9 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
+        if !self.motor.config().avaliacao.mostrar_estrelas {
+            return div().id(id);
+        }
         let sobre = self
             .listas
             .hover_estrela
@@ -210,6 +213,9 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
+        if !self.motor.config().avaliacao.mostrar_amei {
+            return div().id(id);
+        }
         let h = self.v(&format!("h_{id}"), 0.0);
         let pulso = if amada { self.v("pulso_amei", 1.0) } else { 1.0 };
         let cor = if amada {
@@ -303,6 +309,34 @@ impl Casca {
             "apagar" => {
                 if let Some(id) = self.listas.sel {
                     self.executar(&l(AcaoLista::Apagar(id)), window, cx);
+                }
+            }
+            // capturas da R2.7: cfg0..cfg6 (seções), cfg_item, cfg_atalho, cfg_busca
+            q if q.starts_with("cfg") => {
+                use crate::config_ui::{AcaoConfig, Lista, Secao};
+                self.executar(&Acao::Ir(Tela::Config), window, cx);
+                let cfg = |a| Acao::Config(a);
+                match q {
+                    "cfg_item" => {
+                        self.executar(&cfg(AcaoConfig::Secao(Secao::Colecao)), window, cx);
+                        self.executar(&cfg(AcaoConfig::NovoItem(Lista::Separadores)), window, cx);
+                    }
+                    "cfg_atalho" => {
+                        self.executar(&cfg(AcaoConfig::Secao(Secao::Sistema)), window, cx);
+                        self.executar(&cfg(AcaoConfig::Atalho(0)), window, cx);
+                    }
+                    "cfg_busca" => self
+                        .busca_config
+                        .update(cx, |i, cx| i.set_value("crossfade", window, cx)),
+                    _ => {
+                        // `cfg2_fim`: a seção rolada até o fim
+                        let (n, fim) = q[3..].split_once('_').unwrap_or((&q[3..], ""));
+                        let i = n.parse::<usize>().unwrap_or(0).min(6);
+                        self.executar(&cfg(AcaoConfig::Secao(Secao::TODAS[i])), window, cx);
+                        if fim == "fim" {
+                            self.rolar_config_fim = 3;
+                        }
+                    }
                 }
             }
             // capturas da R2.6
@@ -1789,6 +1823,8 @@ impl Casca {
             }
             Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
             Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
+            Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, v, cx)),
+            Dialogo::Atalho(i) => (480.0, self.dialogo_atalho(*i, v, cx)),
             Dialogo::Lastfm => (520.0, self.dialogo_lastfm(v, cx)),
             Dialogo::LastfmEspera => (460.0, self.dialogo_lastfm_espera(v, cx)),
             Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),

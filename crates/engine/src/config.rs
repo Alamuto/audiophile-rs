@@ -21,6 +21,7 @@ pub struct Config {
     pub listenbrainz: ListenBrainz,
     pub discord: Discord,
     pub sistema: Sistema,
+    pub tocando: Tocando,
     pub logs: Logs,
 }
 
@@ -40,6 +41,16 @@ pub struct Audio {
     pub crossfade_s: f32,
     /// 10 ganhos em dB, de 31 Hz a 16 kHz.
     pub equalizador: Vec<f32>,
+    /// Equalizador ligado (desligado, os ganhos ficam guardados e o som passa reto).
+    pub eq_ligado: bool,
+    /// Nome do predefinido escolhido; vazio quando o usuário mexeu nas bandas.
+    pub eq_predefinido: String,
+    /// Somado ao ganho do ReplayGain, em dB (-15 a +15).
+    pub preamp_db: f32,
+    /// O ReplayGain nunca deixa o pico passar de 0 dBFS.
+    pub evitar_corte: bool,
+    /// Ao abrir, volta a fila e a posição de quando fechou.
+    pub lembrar_sessao: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -55,6 +66,37 @@ pub struct Interface {
     pub reduzir_movimento: String,
     /// Pacote de tema em `temas/<nome>` ao lado da configuração; vazio: o padrão.
     pub pacote: String,
+    /// Telas da coleção escondidas da lateral (`albuns`, `artistas`, `generos`, `faixas`, `pastas`,
+    /// `playlists`).
+    pub telas_ocultas: Vec<String>,
+    /// Botão "parar" na barra de reprodução.
+    pub botao_parar: bool,
+}
+
+/// O que o "Tocando agora" mostra (Dopamine: `showAlbumOnNowPlayingPage`, `showRichLyrics`…).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Tocando {
+    pub mostrar_album: bool,
+    pub mostrar_ano: bool,
+    /// Na capa cheia, os controles não somem quando o mouse para.
+    pub controles_sempre: bool,
+    /// A letra sincronizada acende palavra por palavra (desligado: a linha inteira de uma vez).
+    pub letra_palavra: bool,
+    /// Escala da letra, de 0,8 a 1,4.
+    pub letra_tamanho: f32,
+}
+
+impl Default for Tocando {
+    fn default() -> Self {
+        Self {
+            mostrar_album: true,
+            mostrar_ano: true,
+            controles_sempre: false,
+            letra_palavra: true,
+            letra_tamanho: 1.0,
+        }
+    }
 }
 
 impl Default for Audio {
@@ -67,6 +109,11 @@ impl Default for Audio {
             replaygain: "desligado".into(),
             crossfade_s: 0.0,
             equalizador: vec![0.0; 10],
+            eq_ligado: false,
+            eq_predefinido: "Plano".into(),
+            preamp_db: 0.0,
+            evitar_corte: true,
+            lembrar_sessao: true,
         }
     }
 }
@@ -79,6 +126,8 @@ impl Default for Interface {
             sons: true,
             reduzir_movimento: "sistema".into(),
             pacote: String::new(),
+            telas_ocultas: Vec::new(),
+            botao_parar: false,
         }
     }
 }
@@ -96,6 +145,8 @@ pub struct Biblioteca {
     pub observar_pastas: bool,
     /// Espera depois da última mudança antes de rever, em milissegundos.
     pub calma_ms: u64,
+    /// Palavras ignoradas no começo do nome ao ordenar ("The Beatles" entra no B).
+    pub prefixos_ordem: Vec<String>,
 }
 
 /// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
@@ -256,6 +307,7 @@ impl Default for Config {
             listenbrainz: ListenBrainz::default(),
             discord: Discord::default(),
             sistema: Sistema::default(),
+            tocando: Tocando::default(),
             logs: Logs::default(),
         }
     }
@@ -272,6 +324,7 @@ impl Default for Biblioteca {
             nao_separar: Vec::new(),
             observar_pastas: true,
             calma_ms: 2000,
+            prefixos_ordem: vec!["The".into()],
         }
     }
 }

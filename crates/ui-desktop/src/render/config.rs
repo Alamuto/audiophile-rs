@@ -1,0 +1,1861 @@
+//! Tela de configurações (R2.7): seções à esquerda, cartões à direita, busca que atravessa tudo.
+
+use super::playlists::Estilo;
+use super::*;
+use crate::config_ui::{ATALHOS, AcaoConfig, Ajuste, BANDAS, Chave, Lista, Secao, atalho};
+use crate::listas::AcaoLista;
+
+fn c(a: AcaoConfig) -> Acao {
+    Acao::Config(a)
+}
+
+/// Uma opção da tela: título e explicação (a busca procura nos dois) e o elemento desenhado.
+struct Linha {
+    titulo: String,
+    sub: String,
+    el: AnyElement,
+}
+
+/// Um cartão de opções.
+struct Bloco {
+    titulo: &'static str,
+    linhas: Vec<Linha>,
+}
+
+const ALTURA_NAV: f32 = 40.0;
+const PASSO_NAV: f32 = 44.0;
+
+impl Casca {
+    pub(super) fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        if self.rolar_config_fim > 0 {
+            self.rolar_config_fim -= 1;
+            let max = self.config_rolagem.max_offset().y;
+            self.config_rolagem.set_offset(point(px(0.0), -max));
+            cx.notify();
+        }
+        let consulta = crate::listas::dobrar_busca(&self.busca_config.read(cx).value());
+        let k = self.v("secao_cfg", 1.0).clamp(0.0, 1.0);
+
+        // conteúdo: a seção escolhida, ou o que casa com a busca em todas
+        let mut corpo = div().flex().flex_col().gap(px(18.0)).pb(px(48.0));
+        if consulta.is_empty() {
+            let s = self.secao_config;
+            corpo = corpo.child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .pb(px(4.0))
+                    .child(tipo(div(), t().tipo.title2).child(s.nome()))
+                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(s.resumo())),
+            );
+            for (i, b) in self.blocos(s, v, cx).into_iter().enumerate() {
+                let e = suave(i.min(6) as f32 * 0.08, 0.6 + i.min(6) as f32 * 0.08, k);
+                corpo = corpo.child(self.cartao_cfg(b, v).opacity(e).mt(px(12.0 * (1.0 - e))));
+            }
+        } else {
+            let palavras: Vec<&str> = consulta.split_whitespace().collect();
+            let mut achou = 0;
+            for s in Secao::TODAS {
+                for mut b in self.blocos(s, v, cx) {
+                    let tb = crate::listas::dobrar_busca(&format!("{} {}", s.nome(), b.titulo));
+                    b.linhas.retain(|l| {
+                        let t = format!(
+                            "{tb} {}",
+                            crate::listas::dobrar_busca(&format!("{} {}", l.titulo, l.sub))
+                        );
+                        palavras.iter().all(|p| t.contains(p))
+                    });
+                    if !b.linhas.is_empty() {
+                        achou += b.linhas.len();
+                        corpo = corpo.child(tipo(div(), t().tipo.micro).text_color(v.tenue()).child(format!(
+                            "{} · {}",
+                            s.nome().to_uppercase(),
+                            b.titulo.to_uppercase()
+                        )));
+                        corpo = corpo.child(self.cartao_cfg(Bloco { titulo: "", ..b }, v));
+                    }
+                }
+            }
+            if achou == 0 {
+                corpo = corpo.child(
+                    div()
+                        .pt(px(80.0))
+                        .flex()
+                        .flex_col()
+                        .items_center()
+                        .gap(px(10.0))
+                        .child(
+                            div()
+                                .size(px(56.0))
+                                .rounded_full()
+                                .bg(v.ac_a(0.10))
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .child(ico("search-x", 22.0, v.ac())),
+                        )
+                        .child(tipo(div(), t().tipo.headline).child("Nenhuma configuração com isso"))
+                        .child(
+                            tipo(div(), t().tipo.callout)
+                                .text_color(v.fraco())
+                                .child("Tente outra palavra: tema, pasta, equalizador, atalho…"),
+                        ),
+                );
+            }
+        }
+
+        let busca = div()
+            .w(px(300.0))
+            .flex_none()
+            .h(px(36.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .child(ico("search", 15.0, v.tenue()))
+            .child(
+                div().flex_1().min_w_0().child(
+                    gpui_kit::component::input::Input::new(&self.busca_config)
+                        .appearance(false)
+                        .bordered(false)
+                        .cleanable(true),
+                ),
+            );
+        let cabeca = div()
+            .flex()
+            .items_end()
+            .justify_between()
+            .gap(px(16.0))
+            .child(Self::cabecalho(
+                "Configurações",
+                "Tudo aqui vale na hora e fica salvo.",
+                v,
+            ))
+            .child(busca);
+
+        let conteudo = div()
+            .id("cfg_conteudo")
+            .flex_1()
+            .min_w_0()
+            .h_full()
+            .overflow_y_scroll()
+            .track_scroll(&self.config_rolagem)
+            .pr(px(8.0))
+            .child(div().max_w(px(760.0)).child(corpo));
+
+        div()
+            .h_full()
+            .flex()
+            .flex_col()
+            .gap(px(24.0))
+            .child(Self::entrar(cabeca, 0, p))
+            .child(Self::entrar(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .flex()
+                    .gap(px(28.0))
+                    .child(self.nav_config(!consulta.is_empty(), v, cx))
+                    .child(conteudo),
+                1,
+                p,
+            ))
+    }
+
+    /// Lista das seções, com a pílula do escolhido deslizando em mola.
+    fn nav_config(&mut self, buscando: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        let i_sel = Secao::TODAS.iter().position(|s| *s == self.secao_config).unwrap_or(0) as f32;
+        self.alvo("nav_cfg", "smooth", i_sel);
+        let y = self.v("nav_cfg", i_sel);
+        let mut nav = div()
+            .relative()
+            .w(px(208.0))
+            .flex_none()
+            .flex()
+            .flex_col()
+            .gap(px(PASSO_NAV - ALTURA_NAV))
+            .opacity(if buscando { 0.45 } else { 1.0 })
+            .child(
+                div()
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .top(px(PASSO_NAV * y))
+                    .h(px(ALTURA_NAV))
+                    .rounded(px(t().raio.medium))
+                    .bg(v.ac_a(0.14))
+                    .child(
+                        div()
+                            .absolute()
+                            .left_0()
+                            .top(px(10.0))
+                            .w(px(3.0))
+                            .h(px(ALTURA_NAV - 20.0))
+                            .rounded_full()
+                            .bg(v.ac()),
+                    ),
+            );
+        for (i, s) in Secao::TODAS.into_iter().enumerate() {
+            let sel = s == self.secao_config && !buscando;
+            let hk = format!("h_nav_cfg{i}");
+            let h = self.v(&hk, 0.0);
+            nav = nav.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("nav_cfg", i))
+                    .relative()
+                    .h(px(ALTURA_NAV))
+                    .px(px(14.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(com_alfa(v.p.text, if sel { 0.0 } else { 0.05 * h })))
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 620.0 } else { 520.0 }))
+                    .child(ico(s.icone(), 16.0, if sel { v.ac() } else { v.tenue() }))
+                    .child(s.nome())
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_nav_cfg{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        // escolher uma seção limpa a busca
+                        me.busca_config.update(cx, |b, cx| b.set_value("", w, cx));
+                        me.executar(&c(AcaoConfig::Secao(s)), w, cx);
+                    })),
+            );
+        }
+        nav
+    }
+
+    fn cartao_cfg(&mut self, b: Bloco, v: &V) -> Div {
+        let n = b.linhas.len();
+        let mut d = div()
+            .w_full()
+            .p(px(6.0))
+            .rounded(px(t().raio.large))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+            .flex()
+            .flex_col();
+        if !b.titulo.is_empty() {
+            d = d.child(
+                tipo(div(), t().tipo.micro)
+                    .px(px(14.0))
+                    .pt(px(10.0))
+                    .pb(px(4.0))
+                    .text_color(v.tenue())
+                    .child(b.titulo.to_uppercase()),
+            );
+        }
+        for (i, l) in b.linhas.into_iter().enumerate() {
+            d = d.child(l.el);
+            if i + 1 < n {
+                d = d.child(div().mx(px(14.0)).h(px(1.0)).bg(hsla(com_alfa(v.p.outline, 0.35))));
+            }
+        }
+        d
+    }
+
+    // ------------------------------------------------------------------ linhas
+
+    /// Linha genérica: ícone, título, explicação e um controle à direita. Com `acao`, a linha toda clica.
+    #[allow(clippy::too_many_arguments)]
+    fn linha_cfg(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: &str,
+        controle: Option<AnyElement>,
+        acao: Option<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Linha {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let clicavel = acao.is_some();
+        let el = div()
+            .id(id)
+            .min_h(px(56.0))
+            .px(px(10.0))
+            .py(px(9.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, if clicavel { 0.045 * h } else { 0.0 })))
+            .flex()
+            .items_center()
+            .gap(px(12.0))
+            .when(clicavel, |d| d.cursor_pointer())
+            .child(
+                div()
+                    .size(px(32.0))
+                    .flex_none()
+                    .rounded(px(9.0))
+                    .bg(v.ac_a(0.10 + 0.06 * h))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(icone, 16.0, v.ac())),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(560.0))
+                            .child(titulo.to_owned()),
+                    )
+                    .when(!sub.is_empty(), |d| {
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .text_color(v.fraco())
+                                .child(sub.to_owned()),
+                        )
+                    }),
+            )
+            .when_some(controle, |d, e| d.child(div().flex_none().child(e)))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .when_some(acao, |d, a| {
+                d.on_click(cx.listener(move |me, _, w, cx| me.executar(&a, w, cx)))
+            })
+            .into_any_element();
+        Linha {
+            titulo: titulo.to_owned(),
+            sub: sub.to_owned(),
+            el,
+        }
+    }
+
+    /// Opção liga/desliga.
+    #[allow(clippy::too_many_arguments)]
+    fn op_cfg(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: &str,
+        k: Chave,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Linha {
+        let ligado = k.ler(&self.motor.config());
+        let sw = self.chave_liga(id, ligado, true, v).into_any_element();
+        self.linha_cfg(
+            id,
+            icone,
+            titulo,
+            sub,
+            Some(sw),
+            Some(c(AcaoConfig::Alternar(k))),
+            v,
+            cx,
+        )
+    }
+
+    /// Linha que embrulha uma opção já desenhada (serviços, Windows).
+    fn embrulhar(el: Stateful<Div>, titulo: &str, sub: &str) -> Linha {
+        Linha {
+            titulo: titulo.to_owned(),
+            sub: sub.to_owned(),
+            el: el.into_any_element(),
+        }
+    }
+
+    // ------------------------------------------------------------------ controles
+
+    /// Deslizador horizontal com o valor escrito à direita. A roda do mouse anda um passo.
+    fn deslizador(
+        &mut self,
+        id: &'static str,
+        aj: Ajuste,
+        largura: f32,
+        habilitado: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let valor = self.valor_ajuste(aj);
+        let alvo = aj.fracao(valor);
+        let chave = format!("aj_{aj:?}");
+        if self.arrastando_ajuste != Some(aj) {
+            self.alvo(&chave, "snappy", alvo);
+        }
+        let f = if self.arrastando_ajuste == Some(aj) {
+            alvo
+        } else {
+            self.v(&chave, alvo).clamp(0.0, 1.0)
+        };
+        let hk = format!("h_{id}");
+        let h = self
+            .v(&hk, 0.0)
+            .max(if self.arrastando_ajuste == Some(aj) { 1.0 } else { 0.0 });
+        let b = self.ajuste_bounds.entry(aj).or_default().clone();
+        let cor_trilho = if habilitado { v.acento } else { v.p.text_muted };
+        div()
+            .w_full()
+            .flex()
+            .items_center()
+            .gap(px(16.0))
+            .opacity(if habilitado { 1.0 } else { 0.5 })
+            .child(
+                div()
+                    .id(id)
+                    .relative()
+                    .flex_1()
+                    .min_w(px(largura))
+                    .h(px(22.0))
+                    .cursor_pointer()
+                    .child(
+                        canvas(move |bb, _, _| b.set(bb), |_, _, _, _| {})
+                            .absolute()
+                            .size_full(),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .left_0()
+                            .right_0()
+                            .top(px(11.0 - (2.0 + h)))
+                            .h(px(4.0 + 2.0 * h))
+                            .rounded_full()
+                            .bg(hsla(com_alfa(v.p.text, 0.12)))
+                            .child(div().h_full().w(relative(f)).rounded_full().bg(hsla(cor_trilho))),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .left(relative(f))
+                            .top(px(11.0 - 8.0 - 1.5 * h))
+                            .ml(px(-8.0 - 1.5 * h))
+                            .size(px(16.0 + 3.0 * h))
+                            .rounded_full()
+                            .bg(hsla(v.p.text))
+                            .shadow(sombra(2, self.escuro())),
+                    )
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .when(habilitado, |d| {
+                        d.on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
+                                cx.stop_propagation();
+                                me.arrastando_ajuste = Some(aj);
+                                if let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get()) {
+                                    let f = crate::render::fracao_ajuste(aj, &b, ev.position);
+                                    me.ajustar(aj, f);
+                                }
+                                cx.notify();
+                            }),
+                        )
+                        .on_scroll(cx.listener(
+                            move |me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                                let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
+                                if d != 0.0 {
+                                    cx.stop_propagation();
+                                    me.executar(&c(AcaoConfig::Passo(aj, if d > 0.0 { 1 } else { -1 })), w, cx);
+                                }
+                            },
+                        ))
+                    }),
+            )
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .w(px(64.0))
+                    .text_right()
+                    .font_features(tnum())
+                    .text_color(v.fraco())
+                    .child(aj.texto(valor)),
+            )
+    }
+
+    /// Uma banda do equalizador: deslizador vertical com o zero no meio.
+    fn banda(&mut self, i: usize, ligado: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        const IDS: [&str; 10] = ["eq0", "eq1", "eq2", "eq3", "eq4", "eq5", "eq6", "eq7", "eq8", "eq9"];
+        const ALTURA: f32 = 148.0;
+        let aj = Ajuste::Banda(i);
+        let valor = self.valor_ajuste(aj);
+        let alvo = aj.fracao(valor);
+        let chave = format!("aj_{aj:?}");
+        let arrastando = self.arrastando_ajuste == Some(aj);
+        if !arrastando {
+            self.alvo(&chave, "snappy", alvo);
+        }
+        let f = if arrastando {
+            alvo
+        } else {
+            self.v(&chave, alvo).clamp(0.0, 1.0)
+        };
+        let id = IDS[i];
+        let h = self.v(&format!("h_{id}"), 0.0).max(if arrastando { 1.0 } else { 0.0 });
+        let b = self.ajuste_bounds.entry(aj).or_default().clone();
+        let cor = if ligado { v.acento } else { v.p.text_muted };
+        // preenchimento do zero (meio) até o valor
+        let (topo, altura_fill) = if f >= 0.5 {
+            ((1.0 - f) * ALTURA, (f - 0.5) * ALTURA)
+        } else {
+            (0.5 * ALTURA, (0.5 - f) * ALTURA)
+        };
+        div()
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap(px(6.0))
+            .w(px(44.0))
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .font_features(tnum())
+                    .text_color(if valor.abs() > 0.01 { v.texto() } else { v.tenue() })
+                    .child(format!("{:+.0}", valor).replace("+0", "0")),
+            )
+            .child(
+                div()
+                    .id(id)
+                    .relative()
+                    .w(px(28.0))
+                    .h(px(ALTURA))
+                    .cursor_pointer()
+                    .child(
+                        canvas(move |bb, _, _| b.set(bb), |_, _, _, _| {})
+                            .absolute()
+                            .size_full(),
+                    )
+                    // trilho
+                    .child(
+                        div()
+                            .absolute()
+                            .top_0()
+                            .bottom_0()
+                            .left(px(14.0 - (2.0 + h)))
+                            .w(px(4.0 + 2.0 * h))
+                            .rounded_full()
+                            .bg(hsla(com_alfa(v.p.text, 0.12))),
+                    )
+                    // marca do zero
+                    .child(
+                        div()
+                            .absolute()
+                            .top(px(ALTURA / 2.0))
+                            .left(px(6.0))
+                            .w(px(16.0))
+                            .h(px(1.0))
+                            .bg(hsla(com_alfa(v.p.text, 0.25))),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .top(px(topo))
+                            .h(px(altura_fill))
+                            .left(px(14.0 - (2.0 + h)))
+                            .w(px(4.0 + 2.0 * h))
+                            .rounded_full()
+                            .bg(hsla(cor)),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .top(px((1.0 - f) * ALTURA - 8.0 - 1.5 * h))
+                            .left(px(14.0 - 8.0 - 1.5 * h))
+                            .size(px(16.0 + 3.0 * h))
+                            .rounded_full()
+                            .bg(hsla(v.p.text))
+                            .shadow(sombra(2, self.escuro())),
+                    )
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
+                            cx.stop_propagation();
+                            me.arrastando_ajuste = Some(aj);
+                            if let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get()) {
+                                let f = crate::render::fracao_ajuste(aj, &b, ev.position);
+                                me.ajustar(aj, f);
+                            }
+                            cx.notify();
+                        }),
+                    )
+                    .on_scroll(cx.listener(move |me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                        let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
+                        if d != 0.0 {
+                            cx.stop_propagation();
+                            me.executar(&c(AcaoConfig::Passo(aj, if d > 0.0 { 1 } else { -1 })), w, cx);
+                        }
+                    })),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .font_features(tnum())
+                    .text_color(v.fraco())
+                    .child(BANDAS[i]),
+            )
+    }
+
+    /// Escolha entre poucas opções, com o indicador deslizando em mola.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "uma peça do design system; os parâmetros são o desenho"
+    )]
+    pub(super) fn segmentos(
+        &mut self,
+        id: &'static str,
+        opcoes: &[(&'static str, &'static str)],
+        atual: usize,
+        largura: f32,
+        acoes: Vec<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let chave = format!("seg_{id}");
+        self.alvo(&chave, "smooth", atual as f32);
+        let x = self.v(&chave, atual as f32);
+        let mut seg = div()
+            .relative()
+            .flex()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .child(
+                div()
+                    .absolute()
+                    .top(px(3.0))
+                    .left(px(3.0 + largura * x))
+                    .w(px(largura))
+                    .h(px(30.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .bg(v.sup())
+                    .shadow(sombra(2, self.escuro())),
+            );
+        for (i, ((icone, nome), acao)) in opcoes.iter().zip(acoes).enumerate() {
+            let sel = i == atual;
+            seg = seg.child(
+                tipo(div(), t().tipo.callout)
+                    .id((id, i))
+                    .relative()
+                    .w(px(largura))
+                    .h(px(30.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .when(!icone.is_empty(), |d| {
+                        d.child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
+                    })
+                    .child(*nome)
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+            );
+        }
+        seg
+    }
+
+    /// Botão que abre um menu suspenso logo abaixo dele.
+    fn seletor(&mut self, id: &'static str, texto: String, acao: Acao, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        tipo(div(), t().tipo.callout)
+            .id(id)
+            .h(px(34.0))
+            .max_w(px(320.0))
+            .pl(px(12.0))
+            .pr(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.05 + 0.04 * h)))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .cursor_pointer()
+            .child(
+                div()
+                    .min_w_0()
+                    .overflow_hidden()
+                    .text_ellipsis()
+                    .whitespace_nowrap()
+                    .child(texto),
+            )
+            .child(ico("chevron-down", 14.0, v.tenue()))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(move |me, e: &MouseDownEvent, w, cx| {
+                    cx.stop_propagation();
+                    me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
+                    me.executar(&acao, w, cx);
+                }),
+            )
+    }
+
+    /// Fichas de uma lista de palavras, com "×" em cada uma e "+" no fim.
+    fn fichas(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
+        const IDS: [&str; 3] = ["fx_sep", "fx_nao", "fx_pre"];
+        let base = match l {
+            Lista::Separadores => 0,
+            Lista::NaoSeparar => 1,
+            Lista::Prefixos => 2,
+        };
+        let itens = l.ler(&self.motor.config());
+        let mut d = div().flex().flex_wrap().gap(px(6.0)).px(px(54.0)).pb(px(12.0));
+        for (i, item) in itens.iter().enumerate() {
+            let mostrado = if item.trim() != item.as_str() {
+                format!("“{item}”")
+            } else {
+                item.clone()
+            };
+            d = d.child(
+                tipo(div(), t().tipo.callout)
+                    .id((IDS[base], i))
+                    .h(px(28.0))
+                    .pl(px(10.0))
+                    .pr(px(4.0))
+                    .rounded_full()
+                    .bg(hsla(com_alfa(v.p.text, 0.07)))
+                    .flex()
+                    .items_center()
+                    .gap(px(4.0))
+                    .child(mostrado)
+                    .child(
+                        div()
+                            .id((IDS[base], 1000 + i))
+                            .size(px(20.0))
+                            .rounded_full()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .cursor_pointer()
+                            .hover(|s| s.bg(hsla(com_alfa(t().tom_erro, 0.18))))
+                            .child(ico("x", 12.0, v.tenue()))
+                            .on_click(
+                                cx.listener(move |me, _, w, cx| me.executar(&c(AcaoConfig::TirarItem(l, i)), w, cx)),
+                            ),
+                    ),
+            );
+        }
+        d.child(
+            tipo(div(), t().tipo.callout)
+                .id((IDS[base], 9999usize))
+                .h(px(28.0))
+                .px(px(10.0))
+                .rounded_full()
+                .border_1()
+                .border_dashed()
+                .border_color(v.ac_a(0.5))
+                .text_color(v.ac())
+                .flex()
+                .items_center()
+                .gap(px(4.0))
+                .cursor_pointer()
+                .hover(|s| s.bg(v.ac_a(0.10)))
+                .child(ico("plus", 12.0, v.ac()))
+                .child("Adicionar")
+                .on_click(cx.listener(move |me, _, w, cx| me.executar(&c(AcaoConfig::NovoItem(l)), w, cx))),
+        )
+    }
+
+    /// Teclas de um atalho, cada uma numa tampinha ("Ctrl" "Alt" "Espaço").
+    pub(super) fn tampinhas(texto: &str, grande: bool, v: &V) -> Div {
+        let mut d = div().flex().items_center().gap(px(if grande { 8.0 } else { 4.0 }));
+        for (i, parte) in texto.split('+').filter(|p| !p.is_empty()).enumerate() {
+            if i > 0 {
+                d = d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("+"));
+            }
+            let nome = match parte {
+                "Direita" => "→",
+                "Esquerda" => "←",
+                "Cima" => "↑",
+                "Baixo" => "↓",
+                p => p,
+            };
+            d = d.child(
+                tipo(div(), if grande { t().tipo.headline } else { t().tipo.caption })
+                    .h(px(if grande { 44.0 } else { 24.0 }))
+                    .min_w(px(if grande { 44.0 } else { 24.0 }))
+                    .px(px(if grande { 14.0 } else { 7.0 }))
+                    .rounded(px(if grande { 10.0 } else { 6.0 }))
+                    .bg(hsla(v.p.surface_raised))
+                    .border_1()
+                    .border_b_2()
+                    .border_color(v.borda())
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .font_weight(peso(600.0))
+                    .child(nome.to_owned()),
+            );
+        }
+        d
+    }
+
+    // ------------------------------------------------------------------ seções
+
+    fn blocos(&mut self, s: Secao, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        match s {
+            Secao::Aparencia => self.blocos_aparencia(v, cx),
+            Secao::Colecao => self.blocos_colecao(v, cx),
+            Secao::Reproducao => self.blocos_reproducao(v, cx),
+            Secao::Tocando => self.blocos_tocando(v, cx),
+            Secao::Servicos => self.blocos_servicos(v, cx),
+            Secao::Sistema => self.blocos_sistema(v, cx),
+            Secao::Avancado => self.blocos_avancado(v, cx),
+        }
+    }
+
+    fn blocos_aparencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let i_tema = ModoTema::TODOS.iter().position(|m| *m == self.modo_tema).unwrap_or(0);
+        let opcoes: Vec<(&'static str, &'static str)> = ModoTema::TODOS
+            .iter()
+            .map(|m| {
+                (
+                    match m {
+                        ModoTema::Claro => "sun",
+                        ModoTema::Sistema => "contrast",
+                        _ => "moon",
+                    },
+                    m.nome(),
+                )
+            })
+            .collect();
+        let acoes = ModoTema::TODOS.iter().map(|m| Acao::Tema(*m)).collect();
+        let seg = self
+            .segmentos("tema", &opcoes, i_tema, 96.0, acoes, v, cx)
+            .into_any_element();
+        let tema = self.linha_cfg(
+            "cfg_tema",
+            "palette",
+            "Tema",
+            "Claro, escuro, preto ou o do Windows",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let sw = self
+            .chave_liga("cor_capa", self.cor_da_capa, true, v)
+            .into_any_element();
+        let cor = self.linha_cfg(
+            "cfg_cor_capa",
+            "paintbrush",
+            "Cor da capa",
+            "O destaque do app nasce da capa que está tocando",
+            Some(sw),
+            Some(Acao::AlternarCorDaCapa),
+            v,
+            cx,
+        );
+        let sw = self.chave_liga("movimento", self.reduzido, true, v).into_any_element();
+        let mov = self.linha_cfg(
+            "cfg_movimento",
+            "wind",
+            "Reduzir movimento",
+            "Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui",
+            Some(sw),
+            Some(Acao::AlternarMovimento),
+            v,
+            cx,
+        );
+        let excl = self.inst.exclusivo;
+        let sw = self.chave_liga("sons", self.sons_ligados, true, v).into_any_element();
+        let sons = self.linha_cfg(
+            "cfg_sons",
+            "bell",
+            "Sons da interface",
+            if excl {
+                "Mudos agora: no modo exclusivo nada se mistura à música"
+            } else {
+                "Sinos discretos para o que importa; a música abaixa por baixo"
+            },
+            Some(sw),
+            Some(Acao::AlternarSons),
+            v,
+            cx,
+        );
+        let mut ouvir = div().px(px(54.0)).pb(px(12.0)).flex().flex_wrap().gap(px(8.0));
+        for (i, s) in crate::sons::Som::TODOS.into_iter().enumerate() {
+            const IDS: [&str; 5] = ["som0", "som1", "som2", "som3", "som4"];
+            ouvir = ouvir.child(self.botao(IDS[i], Some("volume-2"), s.nome(), false, v, cx, Acao::TestarSom(s)));
+        }
+        vec![
+            Bloco {
+                titulo: "Tema",
+                linhas: vec![tema, cor, mov],
+            },
+            Bloco {
+                titulo: "Sons",
+                linhas: vec![
+                    sons,
+                    Linha {
+                        titulo: "Ouvir os sons".into(),
+                        sub: "testar".into(),
+                        el: ouvir.into_any_element(),
+                    },
+                ],
+            },
+        ]
+    }
+
+    fn blocos_colecao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let cfg = self.motor.config();
+        let mut pastas = Vec::new();
+        const IDS_P: [&str; 12] = [
+            "pasta0", "pasta1", "pasta2", "pasta3", "pasta4", "pasta5", "pasta6", "pasta7", "pasta8", "pasta9",
+            "pasta10", "pasta11",
+        ];
+        const IDS_X: [&str; 12] = [
+            "pastax0", "pastax1", "pastax2", "pastax3", "pastax4", "pastax5", "pastax6", "pastax7", "pastax8",
+            "pastax9", "pastax10", "pastax11",
+        ];
+        let n_faixas = |p: &std::path::Path, me: &Self| -> usize {
+            let pref = p.to_string_lossy().to_lowercase();
+            me.colecao
+                .as_ref()
+                .map(|c| {
+                    c.faixas
+                        .iter()
+                        .filter(|f| f.caminho.to_lowercase().starts_with(&pref))
+                        .count()
+                })
+                .unwrap_or(0)
+        };
+        for (i, p) in cfg.biblioteca.pastas.iter().enumerate().take(IDS_P.len()) {
+            let existe = p.is_dir();
+            let n = n_faixas(p, self);
+            let sub = if !existe {
+                "não está acessível agora (disco desligado?); as faixas ficam como estavam".to_owned()
+            } else if n == 1 {
+                "1 faixa".to_owned()
+            } else {
+                format!("{} faixas", formatar_milhar(n))
+            };
+            let tirar = self.botao_icone(
+                IDS_X[i],
+                "trash-2",
+                15.0,
+                false,
+                "Tirar da coleção",
+                v,
+                cx,
+                c(AcaoConfig::RemoverPasta(i)),
+            );
+            let mut l = self.linha_cfg(
+                IDS_P[i],
+                if existe { "folder" } else { "folder-x" },
+                &p.display().to_string(),
+                &sub,
+                Some(tirar.into_any_element()),
+                Some(c(AcaoConfig::AbrirPasta(p.clone()))),
+                v,
+                cx,
+            );
+            l.titulo = format!("pasta {}", l.titulo);
+            pastas.push(l);
+        }
+        if pastas.is_empty() {
+            pastas.push(self.linha_cfg(
+                "pasta_nenhuma",
+                "folder-plus",
+                "Nenhuma pasta ainda",
+                "Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção",
+                None,
+                None,
+                v,
+                cx,
+            ));
+        }
+        let add = self.botao(
+            "cfg_add_pasta",
+            Some("folder-plus"),
+            "Adicionar pasta…",
+            true,
+            v,
+            cx,
+            c(AcaoConfig::AdicionarPasta),
+        );
+        let (titulo_at, sub_at, progresso) = match &self.varredura {
+            Some((pasta, feitos, total)) if *total > 0 => (
+                "Atualizando a coleção…".to_owned(),
+                format!(
+                    "{} de {} · {}",
+                    formatar_milhar(*feitos as usize),
+                    formatar_milhar(*total as usize),
+                    std::path::Path::new(pasta)
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default()
+                ),
+                Some(*feitos as f32 / *total as f32),
+            ),
+            Some(_) => (
+                "Atualizando a coleção…".to_owned(),
+                "Procurando arquivos nas pastas".to_owned(),
+                Some(-1.0),
+            ),
+            None => (
+                "Atualizar agora".to_owned(),
+                "Relê as pastas: o que entrou, mudou ou saiu".to_owned(),
+                None,
+            ),
+        };
+        let at_botao = if progresso.is_some() {
+            Self::girando(16.0, v).into_any_element()
+        } else {
+            self.botao(
+                "cfg_atualizar",
+                Some("refresh-cw"),
+                "Atualizar",
+                false,
+                v,
+                cx,
+                c(AcaoConfig::Atualizar),
+            )
+            .into_any_element()
+        };
+        let mut atualizar = self.linha_cfg(
+            "cfg_atualizar_l",
+            "refresh-cw",
+            &titulo_at,
+            &sub_at,
+            Some(at_botao),
+            None,
+            v,
+            cx,
+        );
+        if let Some(f) = progresso {
+            let t0 = crate::render::segundos_desde_inicio();
+            let barra = div()
+                .mx(px(54.0))
+                .mb(px(10.0))
+                .h(px(4.0))
+                .rounded_full()
+                .bg(hsla(com_alfa(v.p.text, 0.10)))
+                .overflow_hidden()
+                .relative()
+                .child(if f >= 0.0 {
+                    div().h_full().w(relative(f.clamp(0.02, 1.0))).rounded_full().bg(v.ac())
+                } else {
+                    // indeterminado: um pedaço vai e volta
+                    let x = 0.5 + 0.5 * (t0 * 2.4).sin();
+                    div()
+                        .absolute()
+                        .h_full()
+                        .w(relative(0.3))
+                        .left(relative(x * 0.7))
+                        .rounded_full()
+                        .bg(v.ac())
+                });
+            atualizar.el = div()
+                .flex()
+                .flex_col()
+                .child(atualizar.el)
+                .child(barra)
+                .into_any_element();
+        }
+        let obs = self.op_cfg(
+            "cfg_observar",
+            "eye",
+            "Acompanhar as pastas",
+            "Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar",
+            Chave::ObservarPastas,
+            v,
+            cx,
+        );
+        let mut bloco_pastas = pastas;
+        bloco_pastas.push(Linha {
+            titulo: "Adicionar pasta".into(),
+            sub: "coleção música".into(),
+            el: div().px(px(10.0)).py(px(10.0)).child(add).into_any_element(),
+        });
+
+        let sep = self.linha_cfg(
+            "cfg_sep",
+            "split",
+            "Separar artistas em",
+            "“Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let sep_f = self.fichas(Lista::Separadores, v, cx);
+        let nao = self.linha_cfg(
+            "cfg_nao_sep",
+            "link",
+            "Nunca separar",
+            "Nomes que têm um separador mas são um artista só (Simon & Garfunkel)",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let nao_f = self.fichas(Lista::NaoSeparar, v, cx);
+        let pre = self.linha_cfg(
+            "cfg_prefixos",
+            "arrow-down-a-z",
+            "Ignorar ao ordenar",
+            "“The Beatles” entra no B. O nome continua igual na tela",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let pre_f = self.fichas(Lista::Prefixos, v, cx);
+        let juntar = |l: Linha, f: Div| Linha {
+            titulo: l.titulo,
+            sub: l.sub,
+            el: div().flex().flex_col().child(l.el).child(f).into_any_element(),
+        };
+
+        let telas = [
+            ("albuns", "disc-3", "Álbuns"),
+            ("artistas", "mic-vocal", "Artistas"),
+            ("generos", "tags", "Gêneros"),
+            ("faixas", "list-music", "Faixas"),
+            ("pastas", "folder", "Pastas"),
+            ("playlists", "library", "Playlists"),
+        ];
+        const IDS_T: [&str; 6] = [
+            "tela_albuns",
+            "tela_artistas",
+            "tela_generos",
+            "tela_faixas",
+            "tela_pastas",
+            "tela_playlists",
+        ];
+        let mut linhas_telas = Vec::new();
+        for (i, (k, icone, nome)) in telas.into_iter().enumerate() {
+            linhas_telas.push(self.op_cfg(IDS_T[i], icone, nome, "na lateral", Chave::Tela(k), v, cx));
+        }
+
+        vec![
+            Bloco {
+                titulo: "Pastas da coleção",
+                linhas: bloco_pastas,
+            },
+            Bloco {
+                titulo: "Atualização",
+                linhas: vec![atualizar, obs],
+            },
+            Bloco {
+                titulo: "Artistas e ordem",
+                linhas: vec![juntar(sep, sep_f), juntar(nao, nao_f), juntar(pre, pre_f)],
+            },
+            Bloco {
+                titulo: "Telas da lateral",
+                linhas: linhas_telas,
+            },
+        ]
+    }
+
+    fn blocos_reproducao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let cfg = self.motor.config();
+        let excl = self.inst.exclusivo;
+        let nome_saida = if cfg.audio.dispositivo.is_empty() {
+            "Padrão do Windows".to_owned()
+        } else {
+            self.player
+                .dispositivos()
+                .into_iter()
+                .find(|d| d.id == cfg.audio.dispositivo)
+                .map(|d| d.nome)
+                .unwrap_or_else(|| "Saída escolhida (desligada agora)".into())
+        };
+        let sel = self
+            .seletor("cfg_saida_sel", nome_saida, c(AcaoConfig::MenuSaida), v, cx)
+            .into_any_element();
+        let saida = self.linha_cfg(
+            "cfg_saida",
+            "speaker",
+            "Saída",
+            "Onde o som toca",
+            Some(sel),
+            None,
+            v,
+            cx,
+        );
+        let sw = self.chave_liga("exclusivo", excl, true, v).into_any_element();
+        let exclusivo = self.linha_cfg(
+            "cfg_exclusivo",
+            "audio-waveform",
+            "Modo exclusivo",
+            "Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som",
+            Some(sw),
+            Some(Acao::AlternarExclusivo),
+            v,
+            cx,
+        );
+        let sw = self
+            .chave_liga("manter_taxa", self.inst.manter_taxa, true, v)
+            .into_any_element();
+        let taxa = self.linha_cfg(
+            "cfg_manter_taxa",
+            "gauge",
+            "Manter a taxa entre faixas",
+            "Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect",
+            Some(sw),
+            Some(Acao::AlternarManterTaxa),
+            v,
+            cx,
+        );
+        let agora = self
+            .inst
+            .saida
+            .as_ref()
+            .map(|s| s.caminho.last().map(|e| e.rotulo()).unwrap_or_default())
+            .unwrap_or_else(|| "Nada tocando agora".into());
+        let agora_el = tipo(div(), t().tipo.callout)
+            .text_color(v.fraco())
+            .font_features(tnum())
+            .child(agora)
+            .into_any_element();
+        let agora = self.linha_cfg(
+            "cfg_saida_agora",
+            "activity",
+            "Saída agora",
+            "",
+            Some(agora_el),
+            None,
+            v,
+            cx,
+        );
+
+        // transições
+        let cross_ligado = Chave::Crossfade.ler(&cfg);
+        let mut cross = self.op_cfg(
+            "cfg_crossfade",
+            "blend",
+            "Crossfade",
+            "Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum",
+            Chave::Crossfade,
+            v,
+            cx,
+        );
+        let d = self.deslizador("sl_cross", Ajuste::Crossfade, 260.0, cross_ligado, v, cx);
+        cross.el = div()
+            .flex()
+            .flex_col()
+            .child(cross.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
+            .into_any_element();
+        let lembrar = self.op_cfg(
+            "cfg_lembrar",
+            "history",
+            "Voltar de onde parou",
+            "Ao abrir, a fila e a posição de quando fechou",
+            Chave::LembrarSessao,
+            v,
+            cx,
+        );
+
+        // ReplayGain
+        let modos = [("", "Desligado"), ("", "Por faixa"), ("", "Por álbum")];
+        let i_modo = match cfg.audio.replaygain.as_str() {
+            "faixa" => 1,
+            "album" | "álbum" => 2,
+            _ => 0,
+        };
+        let acoes = vec![
+            c(AcaoConfig::ModoRg("desligado")),
+            c(AcaoConfig::ModoRg("faixa")),
+            c(AcaoConfig::ModoRg("album")),
+        ];
+        let seg = self
+            .segmentos("rg", &modos, i_modo, 92.0, acoes, v, cx)
+            .into_any_element();
+        let rg = self.linha_cfg(
+            "cfg_rg",
+            "equal",
+            "Volume igual (ReplayGain)",
+            "Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let rg_ligado = i_modo > 0;
+        let mut preamp = self.linha_cfg(
+            "cfg_preamp",
+            "volume-2",
+            "Pré-amplificação",
+            "Somada às faixas que têm ReplayGain",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let d = self.deslizador("sl_preamp", Ajuste::Preamp, 260.0, rg_ligado, v, cx);
+        preamp.el = div()
+            .flex()
+            .flex_col()
+            .child(preamp.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
+            .into_any_element();
+        let corte = self.op_cfg(
+            "cfg_corte",
+            "shield",
+            "Evitar distorção",
+            "Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação",
+            Chave::EvitarCorte,
+            v,
+            cx,
+        );
+
+        // equalizador
+        let eq_ligado = cfg.audio.eq_ligado;
+        let mut eq = self.op_cfg(
+            "cfg_eq",
+            "sliders-horizontal",
+            "Equalizador",
+            if excl {
+                "No modo exclusivo com tudo plano, o som continua bit-perfect"
+            } else {
+                "Dez bandas; escolha um predefinido ou mexa à mão"
+            },
+            Chave::EqLigado,
+            v,
+            cx,
+        );
+        let nome_pre = if cfg.audio.eq_predefinido.is_empty() {
+            "Personalizado".to_owned()
+        } else {
+            cfg.audio.eq_predefinido.clone()
+        };
+        let pre = self.seletor("cfg_eq_pre", nome_pre, c(AcaoConfig::MenuPredefinido), v, cx);
+        let zerar = self.botao(
+            "cfg_eq_zerar",
+            Some("rotate-ccw"),
+            "Zerar",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::ZerarEq),
+        );
+        let mut bandas = div().flex().justify_between().px(px(8.0));
+        for i in 0..10 {
+            bandas = bandas.child(self.banda(i, eq_ligado, v, cx));
+        }
+        eq.el = div()
+            .flex()
+            .flex_col()
+            .child(eq.el)
+            .child(
+                div()
+                    .px(px(14.0))
+                    .pb(px(14.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(14.0))
+                    .opacity(if eq_ligado { 1.0 } else { 0.6 })
+                    .child(div().flex().items_center().gap(px(8.0)).child(pre).child(zerar))
+                    .child(bandas),
+            )
+            .into_any_element();
+
+        vec![
+            Bloco {
+                titulo: "Saída",
+                linhas: vec![saida, exclusivo, taxa, agora],
+            },
+            Bloco {
+                titulo: "Entre as faixas",
+                linhas: vec![cross, lembrar],
+            },
+            Bloco {
+                titulo: "Volume igual",
+                linhas: vec![rg, preamp, corte],
+            },
+            Bloco {
+                titulo: "Equalizador",
+                linhas: vec![eq],
+            },
+        ]
+    }
+
+    fn blocos_tocando(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let album = self.op_cfg(
+            "cfg_mostrar_album",
+            "disc-3",
+            "Mostrar o álbum",
+            "Embaixo do artista",
+            Chave::MostrarAlbum,
+            v,
+            cx,
+        );
+        let ano = self.op_cfg(
+            "cfg_mostrar_ano",
+            "calendar",
+            "Mostrar o ano",
+            "Ao lado do álbum",
+            Chave::MostrarAno,
+            v,
+            cx,
+        );
+        let controles = self.op_cfg(
+            "cfg_controles",
+            "mouse-pointer",
+            "Controles sempre à vista na capa cheia",
+            "Senão, somem quando o mouse para e voltam quando ele mexe",
+            Chave::ControlesSempre,
+            v,
+            cx,
+        );
+        let parar = self.op_cfg(
+            "cfg_parar",
+            "square",
+            "Botão parar",
+            "Na barra de reprodução, ao lado de tocar",
+            Chave::BotaoParar,
+            v,
+            cx,
+        );
+        let palavra = self.op_cfg(
+            "cfg_palavra",
+            "text-cursor",
+            "Acender palavra por palavra",
+            "Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez",
+            Chave::LetraPalavra,
+            v,
+            cx,
+        );
+        let mut tamanho = self.linha_cfg(
+            "cfg_letra_tam",
+            "a-large-small",
+            "Tamanho da letra",
+            "No tocando agora e na capa cheia",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let d = self.deslizador("sl_letra", Ajuste::LetraTamanho, 260.0, true, v, cx);
+        tamanho.el = div()
+            .flex()
+            .flex_col()
+            .child(tamanho.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
+            .into_any_element();
+        let estrelas = self.op_cfg(
+            "cfg_estrelas",
+            "star",
+            "Mostrar as estrelas",
+            "Nas listas, no tocando agora e no menu",
+            Chave::MostrarEstrelas,
+            v,
+            cx,
+        );
+        let amei = self.op_cfg(
+            "cfg_amei",
+            "heart",
+            "Mostrar o “amei”",
+            "O coração no tocando agora, na barra e no menu",
+            Chave::MostrarAmei,
+            v,
+            cx,
+        );
+        let gravar = self.op_cfg(
+            "cfg_gravar",
+            "file-pen",
+            "Gravar as estrelas nos arquivos",
+            "RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre",
+            Chave::GravarNosArquivos,
+            v,
+            cx,
+        );
+        vec![
+            Bloco {
+                titulo: "Tocando agora",
+                linhas: vec![album, ano, controles, parar],
+            },
+            Bloco {
+                titulo: "Letras",
+                linhas: vec![palavra, tamanho],
+            },
+            Bloco {
+                titulo: "Avaliação",
+                linhas: vec![estrelas, amei, gravar],
+            },
+        ]
+    }
+
+    fn blocos_servicos(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let (contas, fundo, _) = self.linhas_servicos(v, cx);
+        let nomes_c = [
+            ("Last.fm", "scrobbling amei perfil conta"),
+            ("ListenBrainz", "escutas scrobbling conta"),
+            ("Discord", "ouvindo perfil rich presence"),
+        ];
+        let nomes_f = [
+            ("Letras que faltam", "LRCLIB baixar letras online"),
+            ("Fotos e resumos dos artistas", "Wikipédia imagens artistas"),
+            ("Dados dos álbuns", "MusicBrainz metadados"),
+            ("Capas que faltam", "Cover Art Archive baixar capas"),
+        ];
+        vec![
+            Bloco {
+                titulo: "Contas",
+                linhas: contas
+                    .into_iter()
+                    .zip(nomes_c)
+                    .map(|(e, (t, s))| Self::embrulhar(e, t, s))
+                    .collect(),
+            },
+            Bloco {
+                titulo: "Em segundo plano · só no computador",
+                linhas: fundo
+                    .into_iter()
+                    .zip(nomes_f)
+                    .map(|(e, (t, s))| Self::embrulhar(e, t, s))
+                    .collect(),
+            },
+        ]
+    }
+
+    fn blocos_sistema(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        use crate::servicos_ui::{AcaoServico, Opcao};
+        let cfg0 = self.motor.config();
+        let icone = cfg0.sistema.icone_na_bandeja;
+        // (id, ícone, título, explicação, palavras extras da busca, opção, habilitada)
+        let defs: [(&'static str, &'static str, &str, &str, &str, Opcao, bool); 5] = [
+            (
+                "cfg_midia",
+                "audio-lines",
+                "Controles de mídia do Windows",
+                "Teclas de mídia, painel de volume e tela de bloqueio",
+                "smtc",
+                Opcao::Midia,
+                true,
+            ),
+            (
+                "cfg_icone",
+                "app-window",
+                "Ícone na área de notificação",
+                "Clique mostra ou esconde; botão direito, os controles",
+                "bandeja tray",
+                Opcao::Icone,
+                true,
+            ),
+            (
+                "cfg_min",
+                "minimize-2",
+                "Minimizar para a área de notificação",
+                "Some da barra de tarefas e fica só o ícone",
+                "bandeja tray",
+                Opcao::Minimizar,
+                icone,
+            ),
+            (
+                "cfg_fechar",
+                "x",
+                "Fechar para a área de notificação",
+                "A música continua; “Sair” no ícone encerra",
+                "bandeja tray",
+                Opcao::Fechar,
+                icone,
+            ),
+            (
+                "cfg_inverter",
+                "contrast",
+                "Ícone escuro",
+                "Para barras de tarefas claras",
+                "bandeja inverter cor",
+                Opcao::Inverter,
+                icone,
+            ),
+        ];
+        let mut windows = Vec::new();
+        for (id, ic, titulo, sub, extra, o, hab) in defs {
+            let sw = self.chave_liga(id, o.ler(&cfg0), hab, v).into_any_element();
+            let mut l = self.linha_cfg(
+                id,
+                ic,
+                titulo,
+                sub,
+                Some(sw),
+                hab.then_some(Acao::Servico(AcaoServico::Alternar(o))),
+                v,
+                cx,
+            );
+            if !hab {
+                l.el = div().opacity(0.55).child(l.el).into_any_element();
+                l.sub = format!("{} · precisa do ícone na área de notificação", l.sub);
+            }
+            l.sub = format!("{} {extra}", l.sub);
+            windows.push(l);
+        }
+        let globais = cfg0.sistema.atalhos_globais;
+        let sw = self.chave_liga("cfg_globais", globais, true, v).into_any_element();
+        let liga_atalhos = self.linha_cfg(
+            "cfg_globais",
+            "keyboard",
+            "Atalhos globais",
+            if self.atalhos_ocupados.is_empty() || !globais {
+                "Funcionam mesmo com o app em segundo plano"
+            } else {
+                "Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa"
+            },
+            Some(sw),
+            Some(Acao::Servico(AcaoServico::Alternar(Opcao::Atalhos))),
+            v,
+            cx,
+        );
+        let cfg = self.motor.config();
+        const IDS_A: [&str; 7] = [
+            "atalho0", "atalho1", "atalho2", "atalho3", "atalho4", "atalho5", "atalho6",
+        ];
+        let mut atalhos = vec![liga_atalhos];
+        for (i, nome) in ATALHOS.iter().enumerate() {
+            let texto = atalho(&cfg, i);
+            let ocupado = self.atalhos_ocupados.iter().any(|o| o.eq_ignore_ascii_case(&texto));
+            let tamp = div()
+                .flex()
+                .items_center()
+                .gap(px(8.0))
+                .when(ocupado, |d| {
+                    d.child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(hsla(t().tom_erro))
+                            .child("outro programa usa"),
+                    )
+                })
+                .child(Self::tampinhas(&texto, false, v))
+                .into_any_element();
+            atalhos.push(self.linha_cfg(
+                IDS_A[i],
+                "keyboard",
+                nome,
+                "Clique para trocar",
+                Some(tamp),
+                Some(c(AcaoConfig::Atalho(i))),
+                v,
+                cx,
+            ));
+        }
+        let padrao = self.botao(
+            "cfg_atalhos_padrao",
+            Some("rotate-ccw"),
+            "Voltar aos padrões",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::AtalhosPadrao),
+        );
+        atalhos.push(Linha {
+            titulo: "Voltar aos padrões".into(),
+            sub: "atalhos".into(),
+            el: div().px(px(10.0)).py(px(10.0)).child(padrao).into_any_element(),
+        });
+        vec![
+            Bloco {
+                titulo: "Windows",
+                linhas: windows,
+            },
+            Bloco {
+                titulo: "Atalhos",
+                linhas: atalhos,
+            },
+        ]
+    }
+
+    fn blocos_avancado(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        let cfg = self.motor.config();
+        let niveis = [("", "Erros"), ("", "Avisos"), ("", "Normal"), ("", "Detalhado")];
+        let chaves = ["erro", "aviso", "info", "depuracao"];
+        let i_nivel = match cfg.filtro_de_log() {
+            "error" => 0,
+            "warn" => 1,
+            "debug" | "trace" => 3,
+            _ => 2,
+        };
+        let acoes = chaves.iter().map(|k| c(AcaoConfig::NivelLog(k))).collect();
+        let seg = self
+            .segmentos("log", &niveis, i_nivel, 84.0, acoes, v, cx)
+            .into_any_element();
+        let log = self.linha_cfg(
+            "cfg_log",
+            "scroll-text",
+            "Registro",
+            "Quanto o app anota para achar defeitos. Vale na próxima vez que abrir",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let abrir = self.botao(
+            "cfg_abrir_dados",
+            Some("folder-open"),
+            "Abrir",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::AbrirDados),
+        );
+        let dados = self.linha_cfg(
+            "cfg_dados",
+            "database",
+            "Pasta de dados",
+            &self.motor.locais().dados.display().to_string(),
+            Some(abrir.into_any_element()),
+            None,
+            v,
+            cx,
+        );
+        let medidas = medir(&self.quadros);
+        let quadros = medidas.map_or_else(
+            || "Mexa em algo para medir os quadros.".to_owned(),
+            |m| {
+                format!(
+                    "{} quadros animados · p50 {:.1} ms · p99 {:.1} ms · pior {:.1} ms",
+                    m.0, m.1, m.2, m.3
+                )
+                .replace('.', ",")
+            },
+        );
+        let desempenho = self.linha_cfg("cfg_quadros", "activity", "Desempenho", &quadros, None, None, v, cx);
+        let versao = self.linha_cfg(
+            "cfg_versao",
+            "info",
+            "Audiophile",
+            &format!("Versão {} · reconstrução em Rust", env!("CARGO_PKG_VERSION")),
+            None,
+            None,
+            v,
+            cx,
+        );
+        vec![
+            Bloco {
+                titulo: "Diagnóstico",
+                linhas: vec![log, dados, desempenho],
+            },
+            Bloco {
+                titulo: "Sobre",
+                linhas: vec![versao],
+            },
+        ]
+    }
+
+    // ------------------------------------------------------------------ diálogos
+
+    pub(super) fn dialogo_item_lista(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
+        let campo = self.campo_servico(0, v);
+        let rodape = self.rodape_cfg("Adicionar", true, v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta("plus", l.titulo_dialogo(), l.dica(), v))
+            .child(div().mt(px(16.0)).child(campo))
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(rodape)
+    }
+
+    pub(super) fn dialogo_atalho(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Div {
+        let atual = atalho(&self.motor.config(), i);
+        let pulso = 0.55 + 0.45 * crate::render::pulso_lento();
+        let rodape = self.rodape_cfg("", false, v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "keyboard",
+                &format!("Atalho para “{}”", ATALHOS[i]),
+                "Funciona mesmo com o app em segundo plano",
+                v,
+            ))
+            .child(
+                div()
+                    .mt(px(22.0))
+                    .h(px(110.0))
+                    .rounded(px(t().raio.large))
+                    .border_1()
+                    .border_dashed()
+                    .border_color(v.ac_a(0.3 + 0.3 * pulso))
+                    .bg(v.ac_a(0.05))
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(10.0))
+                    .child(Self::tampinhas(&atual, true, v))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .text_color(v.fraco())
+                            .opacity(pulso)
+                            .child("Aperte as teclas novas agora"),
+                    ),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .mt(px(10.0))
+                    .text_color(v.tenue())
+                    .child("Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela."),
+            )
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(rodape)
+    }
+
+    /// Rodapé dos diálogos desta tela: Cancelar e, se houver, o botão principal.
+    fn rodape_cfg(&mut self, botao: &str, com_ok: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            "Cancelar",
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Fechar),
+        );
+        let mut d = div().mt(px(20.0)).flex().justify_end().gap(px(8.0)).child(cancelar);
+        if com_ok {
+            d = d.child(self.botao_dialogo(
+                "dlg_ok",
+                botao,
+                Estilo::Primario,
+                v,
+                cx,
+                Acao::Lista(AcaoLista::Confirmar),
+            ));
+        }
+        d
+    }
+}
+
+/// 4827 → "4.827".
+fn formatar_milhar(n: usize) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, ch) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i).is_multiple_of(3) {
+            out.push('.');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+#[cfg(test)]
+mod testes {
+    #[test]
+    fn milhar() {
+        assert_eq!(super::formatar_milhar(4827), "4.827");
+        assert_eq!(super::formatar_milhar(999), "999");
+        assert_eq!(super::formatar_milhar(1_000_000), "1.000.000");
+    }
+}

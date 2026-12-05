@@ -25,6 +25,7 @@ mod app;
 mod assets;
 mod capa;
 mod capas_lru;
+mod config_ui;
 mod cor;
 mod integracao;
 mod listas;

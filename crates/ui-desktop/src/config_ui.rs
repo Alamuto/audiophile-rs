@@ -1,0 +1,847 @@
+//! Tela de configurações (R2.7): seções, opções liga/desliga, deslizadores, pastas da coleção,
+//! equalizador e atalhos. Tudo vale na hora e fica salvo no `config.toml`.
+//!
+//! As opções de serviços e do Windows continuam em `servicos_ui` (`Opcao`); aqui ficam as outras.
+
+use std::path::PathBuf;
+
+use core_audio::dsp::{AjusteRg, ModoRg};
+use core_audio::player::Player;
+use engine::config::{Audio, Config};
+use gpui_kit::{Context, PathPromptOptions, Window};
+
+use crate::app::Casca;
+use crate::listas::Dialogo;
+use crate::sons::Som;
+
+/// Seções da tela, na ordem da lateral.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum Secao {
+    #[default]
+    Aparencia,
+    Colecao,
+    Reproducao,
+    Tocando,
+    Servicos,
+    Sistema,
+    Avancado,
+}
+
+impl Secao {
+    pub const TODAS: [Secao; 7] = [
+        Secao::Aparencia,
+        Secao::Colecao,
+        Secao::Reproducao,
+        Secao::Tocando,
+        Secao::Servicos,
+        Secao::Sistema,
+        Secao::Avancado,
+    ];
+
+    pub fn nome(self) -> &'static str {
+        match self {
+            Secao::Aparencia => "Aparência",
+            Secao::Colecao => "Coleção",
+            Secao::Reproducao => "Reprodução",
+            Secao::Tocando => "Tocando agora",
+            Secao::Servicos => "Serviços",
+            Secao::Sistema => "Sistema",
+            Secao::Avancado => "Avançado",
+        }
+    }
+
+    pub fn icone(self) -> &'static str {
+        match self {
+            Secao::Aparencia => "palette",
+            Secao::Colecao => "library",
+            Secao::Reproducao => "sliders-horizontal",
+            Secao::Tocando => "audio-lines",
+            Secao::Servicos => "globe",
+            Secao::Sistema => "app-window",
+            Secao::Avancado => "wrench",
+        }
+    }
+
+    pub fn resumo(self) -> &'static str {
+        match self {
+            Secao::Aparencia => "Tema, cor e movimento",
+            Secao::Colecao => "Pastas, artistas e telas",
+            Secao::Reproducao => "Saída, transições, volume igual e equalizador",
+            Secao::Tocando => "O que aparece enquanto toca, letras e estrelas",
+            Secao::Servicos => "Contas e downloads em segundo plano",
+            Secao::Sistema => "Windows, bandeja e atalhos",
+            Secao::Avancado => "Registros, dados e desempenho",
+        }
+    }
+}
+
+/// Opção liga/desliga que não é de serviço nem do Windows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Chave {
+    ObservarPastas,
+    EqLigado,
+    EvitarCorte,
+    LembrarSessao,
+    Crossfade,
+    BotaoParar,
+    MostrarAlbum,
+    MostrarAno,
+    ControlesSempre,
+    LetraPalavra,
+    MostrarEstrelas,
+    MostrarAmei,
+    GravarNosArquivos,
+    /// Tela da coleção visível na lateral (`albuns`, `artistas`…).
+    Tela(&'static str),
+}
+
+impl Chave {
+    pub fn ler(self, c: &Config) -> bool {
+        match self {
+            Chave::ObservarPastas => c.biblioteca.observar_pastas,
+            Chave::EqLigado => c.audio.eq_ligado,
+            Chave::EvitarCorte => c.audio.evitar_corte,
+            Chave::LembrarSessao => c.audio.lembrar_sessao,
+            Chave::Crossfade => c.audio.crossfade_s > 0.0,
+            Chave::BotaoParar => c.interface.botao_parar,
+            Chave::MostrarAlbum => c.tocando.mostrar_album,
+            Chave::MostrarAno => c.tocando.mostrar_ano,
+            Chave::ControlesSempre => c.tocando.controles_sempre,
+            Chave::LetraPalavra => c.tocando.letra_palavra,
+            Chave::MostrarEstrelas => c.avaliacao.mostrar_estrelas,
+            Chave::MostrarAmei => c.avaliacao.mostrar_amei,
+            Chave::GravarNosArquivos => c.avaliacao.gravar_nos_arquivos,
+            Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
+        }
+    }
+
+    fn mudar(self, c: &mut Config, v: bool) {
+        match self {
+            Chave::ObservarPastas => c.biblioteca.observar_pastas = v,
+            Chave::EqLigado => c.audio.eq_ligado = v,
+            Chave::EvitarCorte => c.audio.evitar_corte = v,
+            Chave::LembrarSessao => c.audio.lembrar_sessao = v,
+            // ligar volta ao último tempo usado (guardado como negativo quando desligado)
+            Chave::Crossfade => {
+                let t = c.audio.crossfade_s.abs();
+                c.audio.crossfade_s = if v { if t > 0.0 { t } else { 4.0 } } else { -t.max(4.0) };
+            }
+            Chave::BotaoParar => c.interface.botao_parar = v,
+            Chave::MostrarAlbum => c.tocando.mostrar_album = v,
+            Chave::MostrarAno => c.tocando.mostrar_ano = v,
+            Chave::ControlesSempre => c.tocando.controles_sempre = v,
+            Chave::LetraPalavra => c.tocando.letra_palavra = v,
+            Chave::MostrarEstrelas => c.avaliacao.mostrar_estrelas = v,
+            Chave::MostrarAmei => c.avaliacao.mostrar_amei = v,
+            Chave::GravarNosArquivos => c.avaliacao.gravar_nos_arquivos = v,
+            Chave::Tela(t) => {
+                c.interface.telas_ocultas.retain(|x| x != t);
+                if !v {
+                    c.interface.telas_ocultas.push(t.to_owned());
+                }
+            }
+        }
+    }
+}
+
+/// Valor contínuo mexido por um deslizador.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Ajuste {
+    Crossfade,
+    Preamp,
+    Banda(usize),
+    LetraTamanho,
+}
+
+impl Ajuste {
+    /// (mínimo, máximo, passo)
+    pub fn faixa(self) -> (f32, f32, f32) {
+        match self {
+            Ajuste::Crossfade => (1.0, 12.0, 0.5),
+            Ajuste::Preamp => (-15.0, 15.0, 0.5),
+            Ajuste::Banda(_) => (-12.0, 12.0, 0.5),
+            Ajuste::LetraTamanho => (0.8, 1.4, 0.05),
+        }
+    }
+
+    pub fn ler(self, c: &Config) -> f32 {
+        match self {
+            Ajuste::Crossfade => c.audio.crossfade_s.abs().max(1.0),
+            Ajuste::Preamp => c.audio.preamp_db,
+            Ajuste::Banda(i) => c.audio.equalizador.get(i).copied().unwrap_or(0.0),
+            Ajuste::LetraTamanho => c.tocando.letra_tamanho,
+        }
+    }
+
+    fn mudar(self, c: &mut Config, v: f32) {
+        match self {
+            Ajuste::Crossfade => c.audio.crossfade_s = v,
+            Ajuste::Preamp => c.audio.preamp_db = v,
+            Ajuste::Banda(i) => {
+                c.audio.equalizador.resize(10, 0.0);
+                c.audio.equalizador[i] = v;
+                c.audio.eq_predefinido = PREDEFINIDOS
+                    .iter()
+                    .find(|(_, g)| g.iter().zip(&c.audio.equalizador).all(|(a, b)| (a - b).abs() < 0.01))
+                    .map(|(n, _)| (*n).to_owned())
+                    .unwrap_or_default();
+                c.audio.eq_ligado = true;
+            }
+            Ajuste::LetraTamanho => c.tocando.letra_tamanho = v,
+        }
+    }
+
+    /// O valor como se lê ("4,5 s", "+3 dB", "110%").
+    pub fn texto(self, v: f32) -> String {
+        match self {
+            Ajuste::Crossfade => format!("{v:.1} s").replace('.', ","),
+            Ajuste::Preamp | Ajuste::Banda(_) => {
+                let s = format!("{:+.1} dB", v).replace('.', ",");
+                s.replace("+0,0", "0").replace("-0,0", "0")
+            }
+            Ajuste::LetraTamanho => format!("{:.0}%", v * 100.0),
+        }
+    }
+
+    /// Converte a fração do trilho (0 a 1) no valor, arredondado ao passo.
+    pub fn de_fracao(self, f: f32) -> f32 {
+        let (a, b, p) = self.faixa();
+        let v = a + (b - a) * f.clamp(0.0, 1.0);
+        ((v / p).round() * p).clamp(a, b)
+    }
+
+    pub fn fracao(self, v: f32) -> f32 {
+        let (a, b, _) = self.faixa();
+        ((v - a) / (b - a)).clamp(0.0, 1.0)
+    }
+}
+
+/// Bandas do equalizador (Hz).
+pub const BANDAS: [&str; 10] = ["31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"];
+
+/// Predefinidos do equalizador (os mesmos do Dopamine, em dB).
+pub const PREDEFINIDOS: [(&str, [f32; 10]); 14] = [
+    ("Plano", [0.0; 10]),
+    ("Acústico", [5.0, 5.0, 4.0, 1.0, 2.0, 2.0, 4.0, 4.0, 3.0, 2.0]),
+    ("Mais graves", [7.0, 6.0, 5.0, 3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    ("Menos graves", [-7.0, -6.0, -5.0, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    ("Clássica", [5.0, 4.0, 3.0, 2.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0]),
+    ("Dance", [4.0, 7.0, 5.0, 0.0, 2.0, 3.0, 5.0, 4.0, 3.0, 0.0]),
+    ("Eletrônica", [5.0, 4.0, 1.0, 0.0, -2.0, 2.0, 1.0, 1.0, 4.0, 5.0]),
+    ("Hip-hop", [6.0, 5.0, 2.0, 3.0, -1.0, -1.0, 1.0, 0.0, 2.0, 3.0]),
+    ("Jazz", [4.0, 3.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 3.0, 4.0]),
+    ("Pop", [-1.0, 0.0, 2.0, 4.0, 5.0, 4.0, 2.0, 0.0, -1.0, -1.0]),
+    ("Rock", [6.0, 5.0, 3.0, 1.0, -1.0, -1.0, 1.0, 3.0, 4.0, 5.0]),
+    ("Mais agudos", [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0, 7.0]),
+    ("Menos agudos", [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.0, -5.0, -6.0, -7.0]),
+    ("Voz", [-2.0, -3.0, -2.0, 2.0, 5.0, 5.0, 4.0, 3.0, 0.0, -2.0]),
+];
+
+/// Lista de palavras editável em fichas.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Lista {
+    Separadores,
+    NaoSeparar,
+    Prefixos,
+}
+
+impl Lista {
+    pub fn ler(self, c: &Config) -> Vec<String> {
+        match self {
+            Lista::Separadores => c.biblioteca.separadores_artista.clone(),
+            Lista::NaoSeparar => c.biblioteca.nao_separar.clone(),
+            Lista::Prefixos => c.biblioteca.prefixos_ordem.clone(),
+        }
+    }
+
+    fn lista_mut(self, c: &mut Config) -> &mut Vec<String> {
+        match self {
+            Lista::Separadores => &mut c.biblioteca.separadores_artista,
+            Lista::NaoSeparar => &mut c.biblioteca.nao_separar,
+            Lista::Prefixos => &mut c.biblioteca.prefixos_ordem,
+        }
+    }
+
+    pub fn titulo_dialogo(self) -> &'static str {
+        match self {
+            Lista::Separadores => "Novo separador de artistas",
+            Lista::NaoSeparar => "Nome que nunca se separa",
+            Lista::Prefixos => "Palavra ignorada ao ordenar",
+        }
+    }
+
+    pub fn dica(self) -> &'static str {
+        match self {
+            Lista::Separadores => "Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)",
+            Lista::NaoSeparar => "O nome inteiro, como aparece: Simon & Garfunkel",
+            Lista::Prefixos => "Uma palavra: The, Los, Os…",
+        }
+    }
+}
+
+/// Ações da tela de configurações.
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoConfig {
+    Secao(Secao),
+    Alternar(Chave),
+    /// Um passo para cima ou para baixo (teclado, roda do mouse).
+    Passo(Ajuste, i32),
+    AdicionarPasta,
+    RemoverPasta(usize),
+    AbrirPasta(PathBuf),
+    Atualizar,
+    MenuSaida,
+    Saida(String),
+    ModoRg(&'static str),
+    MenuPredefinido,
+    Predefinido(usize),
+    ZerarEq,
+    NovoItem(Lista),
+    TirarItem(Lista, usize),
+    /// Abre a captura de um atalho global (índice em `ATALHOS`).
+    Atalho(usize),
+    AtalhosPadrao,
+    NivelLog(&'static str),
+    AbrirDados,
+}
+
+/// Atalhos globais editáveis: (nome, ler, gravar).
+pub const ATALHOS: [&str; 7] = [
+    "Tocar ou pausar",
+    "Próxima",
+    "Anterior",
+    "Aumentar o volume",
+    "Diminuir o volume",
+    "Amei",
+    "Mostrar o Audiophile",
+];
+
+pub fn atalho(c: &Config, i: usize) -> String {
+    let a = &c.sistema.atalhos;
+    match i {
+        0 => a.tocar_pausar.clone(),
+        1 => a.proxima.clone(),
+        2 => a.anterior.clone(),
+        3 => a.volume_mais.clone(),
+        4 => a.volume_menos.clone(),
+        5 => a.amei.clone(),
+        _ => a.mostrar.clone(),
+    }
+}
+
+fn mudar_atalho(c: &mut Config, i: usize, v: String) {
+    let a = &mut c.sistema.atalhos;
+    match i {
+        0 => a.tocar_pausar = v,
+        1 => a.proxima = v,
+        2 => a.anterior = v,
+        3 => a.volume_mais = v,
+        4 => a.volume_menos = v,
+        5 => a.amei = v,
+        _ => a.mostrar = v,
+    }
+}
+
+/// O atalho de uma tecla apertada, no formato do `config.toml` ("Ctrl+Alt+Espaço"). `None` se falta
+/// modificador ou a tecla não serve.
+pub fn atalho_da_tecla(k: &gpui_kit::Keystroke) -> Option<String> {
+    let tecla = match k.key.as_str() {
+        "space" => "Espaço".to_owned(),
+        "right" => "Direita".to_owned(),
+        "left" => "Esquerda".to_owned(),
+        "up" => "Cima".to_owned(),
+        "down" => "Baixo".to_owned(),
+        "home" => "Home".to_owned(),
+        "end" => "End".to_owned(),
+        "pageup" => "PageUp".to_owned(),
+        "pagedown" => "PageDown".to_owned(),
+        "insert" => "Insert".to_owned(),
+        "delete" => "Delete".to_owned(),
+        "," | "." | "-" | "=" => k.key.clone(),
+        t if t.len() == 1 && t.chars().all(|c| c.is_ascii_alphanumeric()) => t.to_uppercase(),
+        t if t.starts_with('f') && t[1..].parse::<u32>().is_ok_and(|n| (1..=24).contains(&n)) => t.to_uppercase(),
+        _ => return None,
+    };
+    let m = &k.modifiers;
+    if !(m.control || m.alt || m.platform) {
+        return None;
+    }
+    let mut s = String::new();
+    if m.control {
+        s.push_str("Ctrl+");
+    }
+    if m.alt {
+        s.push_str("Alt+");
+    }
+    if m.shift {
+        s.push_str("Shift+");
+    }
+    if m.platform {
+        s.push_str("Win+");
+    }
+    s.push_str(&tecla);
+    crate::sistema::interpretar_atalho(&s).map(|_| s)
+}
+
+/// Põe no player tudo o que é de áudio na configuração (ao abrir e a cada mudança).
+pub fn aplicar_audio(player: &Player, a: &Audio) {
+    player.definir_crossfade(a.crossfade_s.max(0.0));
+    let mut g = [0.0; 10];
+    if a.eq_ligado && a.equalizador.len() == 10 {
+        g.copy_from_slice(&a.equalizador);
+    }
+    player.definir_equalizador(g);
+    player.definir_replaygain(AjusteRg {
+        modo: match a.replaygain.as_str() {
+            "faixa" => ModoRg::Faixa,
+            "album" | "álbum" => ModoRg::Album,
+            _ => ModoRg::Desligado,
+        },
+        preamp_db: f64::from(a.preamp_db),
+        evitar_corte: a.evitar_corte,
+    });
+}
+
+impl Casca {
+    pub fn executar_config(&mut self, a: &AcaoConfig, window: &mut Window, cx: &mut Context<Self>) {
+        match a {
+            AcaoConfig::Secao(s) => {
+                if self.secao_config != *s {
+                    self.secao_config = *s;
+                    self.config_rolagem
+                        .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
+                    // o conteúdo novo entra deslizando
+                    self.mola("secao_cfg", || crate::mola::Mola::de("smooth", 0.0))
+                        .saltar_para(0.0);
+                    self.alvo("secao_cfg", "smooth", 1.0);
+                }
+            }
+            AcaoConfig::Alternar(k) => {
+                let novo = !k.ler(&self.motor.config());
+                if let Err(e) = self.motor.mudar_config(|c| k.mudar(c, novo)) {
+                    self.avisar(format!("Não deu para gravar: {e}"), true);
+                    return;
+                }
+                self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
+                self.depois_de_mudar(*k, cx);
+            }
+            AcaoConfig::Passo(aj, d) => {
+                let (_, _, p) = aj.faixa();
+                let v = aj.ler(&self.motor.config()) + p * *d as f32;
+                self.ajustar(*aj, aj.fracao(v));
+                self.soltar_ajuste();
+            }
+            AcaoConfig::AdicionarPasta => {
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: false,
+                    directories: true,
+                    multiple: true,
+                    prompt: Some("Adicionar à coleção".into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let Ok(Ok(Some(pastas))) = rx.await else { return };
+                    let _ = this.update(cx, |me, cx| {
+                        let mut novas = 0;
+                        let r = me.motor.mudar_config(|c| {
+                            for p in pastas {
+                                let ja = c.biblioteca.pastas.iter().any(|x| {
+                                    p.starts_with(x) || x.to_string_lossy().eq_ignore_ascii_case(&p.to_string_lossy())
+                                });
+                                if !ja {
+                                    c.biblioteca.pastas.push(p);
+                                    novas += 1;
+                                }
+                            }
+                        });
+                        match r {
+                            Ok(()) if novas > 0 => {
+                                me.tocar_som(Som::Chegou);
+                                me.atualizar_colecao(cx);
+                            }
+                            Ok(()) => me.avisar("Essa pasta já está na coleção (ou dentro de uma que está).", false),
+                            Err(e) => me.avisar(format!("Não deu para gravar: {e}"), true),
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoConfig::RemoverPasta(i) => {
+                let i = *i;
+                let mut tirada = None;
+                let r = self.motor.mudar_config(|c| {
+                    if i < c.biblioteca.pastas.len() {
+                        tirada = Some(c.biblioteca.pastas.remove(i));
+                    }
+                });
+                if let Err(e) = r {
+                    self.avisar(format!("Não deu para gravar: {e}"), true);
+                } else if let Some(p) = tirada {
+                    self.avisar(
+                        format!("{} saiu da coleção. Os arquivos continuam no disco.", p.display()),
+                        false,
+                    );
+                    self.atualizar_colecao(cx);
+                }
+            }
+            AcaoConfig::AbrirPasta(p) => abrir_no_sistema(p),
+            AcaoConfig::Atualizar => self.atualizar_colecao(cx),
+            AcaoConfig::MenuSaida => {
+                let atual = self.motor.config().audio.dispositivo;
+                let mut itens = vec![{
+                    let mut i = crate::listas::ItemSuspenso::novo(
+                        "speaker",
+                        "Padrão do Windows",
+                        crate::app::Acao::Config(AcaoConfig::Saida(String::new())),
+                    );
+                    i.marcado = atual.is_empty();
+                    i
+                }];
+                for d in self.player.dispositivos() {
+                    let mut i = crate::listas::ItemSuspenso::novo(
+                        "speaker",
+                        if d.padrao {
+                            format!("{} (padrão agora)", d.nome)
+                        } else {
+                            d.nome.clone()
+                        },
+                        crate::app::Acao::Config(AcaoConfig::Saida(d.id.clone())),
+                    );
+                    i.marcado = d.id == atual;
+                    itens.push(i);
+                }
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x - 300.0, y + 14.0, 340.0);
+            }
+            AcaoConfig::Saida(id) => {
+                let id = id.clone();
+                self.player
+                    .definir_dispositivo(if id.is_empty() { None } else { Some(id.clone()) });
+                let _ = self.motor.mudar_config(|c| c.audio.dispositivo = id);
+                self.fechar_suspenso();
+                self.tocar_som(Som::Enviado);
+            }
+            AcaoConfig::ModoRg(m) => {
+                let m = (*m).to_owned();
+                let _ = self.motor.mudar_config(|c| c.audio.replaygain = m);
+                aplicar_audio(&self.player, &self.motor.config().audio);
+            }
+            AcaoConfig::MenuPredefinido => {
+                let atual = self.motor.config().audio.eq_predefinido;
+                let itens = PREDEFINIDOS
+                    .iter()
+                    .enumerate()
+                    .map(|(i, (n, _))| {
+                        let mut it = crate::listas::ItemSuspenso::novo(
+                            "sliders-horizontal",
+                            *n,
+                            crate::app::Acao::Config(AcaoConfig::Predefinido(i)),
+                        );
+                        it.marcado = *n == atual;
+                        it
+                    })
+                    .collect();
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x - 200.0, y + 14.0, 240.0);
+            }
+            AcaoConfig::Predefinido(i) => {
+                if let Some((n, g)) = PREDEFINIDOS.get(*i) {
+                    let _ = self.motor.mudar_config(|c| {
+                        c.audio.equalizador = g.to_vec();
+                        c.audio.eq_predefinido = (*n).to_owned();
+                        c.audio.eq_ligado = true;
+                    });
+                    self.animar_bandas();
+                    aplicar_audio(&self.player, &self.motor.config().audio);
+                }
+                self.fechar_suspenso();
+            }
+            AcaoConfig::ZerarEq => {
+                let _ = self.motor.mudar_config(|c| {
+                    c.audio.equalizador = vec![0.0; 10];
+                    c.audio.eq_predefinido = "Plano".into();
+                });
+                self.animar_bandas();
+                aplicar_audio(&self.player, &self.motor.config().audio);
+            }
+            AcaoConfig::NovoItem(l) => self.abrir_dialogo_servico(Dialogo::ItemDeLista(*l), window, cx),
+            AcaoConfig::TirarItem(l, i) => {
+                let (l, i) = (*l, *i);
+                let _ = self.motor.mudar_config(|c| {
+                    let v = l.lista_mut(c);
+                    if i < v.len() {
+                        v.remove(i);
+                    }
+                });
+                self.carregar_colecao(cx);
+            }
+            AcaoConfig::Atalho(i) => self.abrir_dialogo_servico(Dialogo::Atalho(*i), window, cx),
+            AcaoConfig::AtalhosPadrao => {
+                let _ = self
+                    .motor
+                    .mudar_config(|c| c.sistema.atalhos = engine::config::Atalhos::default());
+                self.avisar_atalhos = true;
+                self.reconfigurar_integracao();
+            }
+            AcaoConfig::NivelLog(n) => {
+                let n = (*n).to_owned();
+                let _ = self.motor.mudar_config(|c| c.logs.nivel = n);
+            }
+            AcaoConfig::AbrirDados => abrir_no_sistema(&self.motor.locais().dados),
+        }
+        cx.notify();
+    }
+
+    /// O que muda fora do arquivo quando uma opção muda.
+    fn depois_de_mudar(&mut self, k: Chave, cx: &mut Context<Self>) {
+        match k {
+            Chave::EqLigado | Chave::EvitarCorte | Chave::Crossfade => {
+                aplicar_audio(&self.player, &self.motor.config().audio)
+            }
+            Chave::ObservarPastas => self.reiniciar_observador(),
+            Chave::Tela(t) => {
+                // escondeu a tela aberta: vai para o início
+                if !Chave::Tela(t).ler(&self.motor.config()) && self.tela.chave() == t {
+                    self.ir(crate::app::Tela::Inicio);
+                }
+            }
+            Chave::GravarNosArquivos if k.ler(&self.motor.config()) => self.avisar(
+                "As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.",
+                false,
+            ),
+            _ => {}
+        }
+        cx.notify();
+    }
+
+    /// Deslizador arrastado: muda o valor (a gravação no arquivo fica para quando soltar).
+    pub fn ajustar(&mut self, aj: Ajuste, fracao: f32) {
+        let v = aj.de_fracao(fracao);
+        let mut c = self.motor.config();
+        if (aj.ler(&c) - v).abs() < f32::EPSILON {
+            return;
+        }
+        aj.mudar(&mut c, v);
+        self.config_em_edicao = Some(c.clone());
+        aplicar_audio(&self.player, &c.audio);
+        self.alvo(&format!("aj_{aj:?}"), "snappy", aj.fracao(v));
+    }
+
+    /// Soltou o deslizador: grava.
+    pub fn soltar_ajuste(&mut self) {
+        self.arrastando_ajuste = None;
+        if let Some(c) = self.config_em_edicao.take() {
+            let _ = self.motor.mudar_config(|x| *x = c);
+        }
+    }
+
+    /// Valor mostrado por um deslizador (o que está sendo arrastado ganha do arquivo).
+    pub fn valor_ajuste(&self, aj: Ajuste) -> f32 {
+        match &self.config_em_edicao {
+            Some(c) => aj.ler(c),
+            None => aj.ler(&self.motor.config()),
+        }
+    }
+
+    fn animar_bandas(&mut self) {
+        let c = self.motor.config();
+        for i in 0..10 {
+            let aj = Ajuste::Banda(i);
+            self.alvo(&format!("aj_{aj:?}"), "bouncy", aj.fracao(aj.ler(&c)));
+        }
+    }
+
+    /// Revê as pastas da coleção numa thread de trabalho; o progresso chega pelos eventos do motor.
+    pub fn atualizar_colecao(&mut self, cx: &mut Context<Self>) {
+        if self.atualizando {
+            return;
+        }
+        self.atualizando = true;
+        self.varredura = Some((String::new(), 0, 0));
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx.background_executor().spawn(async move { motor.indexar() }).await;
+            let _ = this.update(cx, |me, cx| {
+                me.varredura = None;
+                me.atualizando = false;
+                match r {
+                    Ok(rel) => {
+                        let (n, m, x): (u64, u64, u64) = rel.iter().fold((0, 0, 0), |a, (_, r)| {
+                            (a.0 + r.novos as u64, a.1 + r.alterados as u64, a.2 + r.removidos as u64)
+                        });
+                        me.avisar(
+                            if n + m + x == 0 {
+                                "Coleção em dia: nada mudou nas pastas.".to_owned()
+                            } else {
+                                format!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.")
+                            },
+                            false,
+                        );
+                        me.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => me.avisar(format!("Não deu para atualizar a coleção: {e}"), true),
+                }
+                me.carregar_colecao(cx);
+                me.reiniciar_observador();
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Liga (ou desliga) o observador das pastas, conforme a configuração.
+    pub fn reiniciar_observador(&mut self) {
+        self.observador = None;
+        let c = self.motor.config().biblioteca;
+        if c.observar_pastas && !c.pastas.is_empty() {
+            match self.motor.observar() {
+                Ok(o) => self.observador = Some(o),
+                Err(e) => tracing::warn!(erro = %e, "observador das pastas"),
+            }
+        }
+    }
+
+    /// Enter / botão principal nos diálogos da tela de configurações.
+    pub fn confirmar_config(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        match self.listas.dialogo.as_ref().map(|d| match d {
+            Dialogo::ItemDeLista(l) => (Some(*l), None),
+            Dialogo::Atalho(i) => (None, Some(*i)),
+            _ => (None, None),
+        }) {
+            Some((Some(l), _)) => {
+                let texto = self
+                    .campos_servico
+                    .first()
+                    .map(|e| e.read(cx).value().to_string())
+                    .unwrap_or_default();
+                // separadores podem ter espaços de propósito (" & "); os outros, não
+                let texto = if l == Lista::Separadores {
+                    texto
+                } else {
+                    texto.trim().to_owned()
+                };
+                if texto.trim().is_empty() {
+                    self.listas.erro_dialogo = Some("Escreva alguma coisa.".into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                if l.ler(&self.motor.config())
+                    .iter()
+                    .any(|x| x.eq_ignore_ascii_case(&texto))
+                {
+                    self.listas.erro_dialogo = Some("Já está na lista.".into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let _ = self.motor.mudar_config(|c| l.lista_mut(c).push(texto));
+                self.tocar_som(Som::Chegou);
+                self.fechar_dialogo(window, cx);
+                self.carregar_colecao(cx);
+            }
+            Some((_, Some(_))) => self.fechar_dialogo(window, cx),
+            _ => {}
+        }
+    }
+
+    /// Tecla apertada com o diálogo de atalho aberto. Devolve `true` se usou a tecla.
+    pub fn tecla_no_atalho(&mut self, k: &gpui_kit::Keystroke, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        let Some(&Dialogo::Atalho(i)) = self.listas.dialogo.as_ref() else {
+            return false;
+        };
+        if k.key == "escape" {
+            return false;
+        }
+        // só modificadores: espera a tecla
+        if matches!(k.key.as_str(), "control" | "alt" | "shift" | "platform" | "") {
+            return true;
+        }
+        match atalho_da_tecla(k) {
+            Some(s) => {
+                let c = self.motor.config();
+                if let Some(j) = (0..ATALHOS.len()).find(|&j| j != i && atalho(&c, j).eq_ignore_ascii_case(&s)) {
+                    self.listas.erro_dialogo = Some(format!("{s} já é “{}”.", ATALHOS[j]));
+                    self.tocar_som(Som::Atencao);
+                } else {
+                    let _ = self.motor.mudar_config(|c| {
+                        mudar_atalho(c, i, s.clone());
+                        c.sistema.atalhos_globais = true;
+                    });
+                    self.avisar_atalhos = true;
+                    self.reconfigurar_integracao();
+                    self.tocar_som(Som::Chegou);
+                    self.fechar_dialogo(window, cx);
+                }
+            }
+            None => {
+                self.listas.erro_dialogo =
+                    Some("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.".into());
+                self.tocar_som(Som::Atencao);
+            }
+        }
+        cx.notify();
+        true
+    }
+}
+
+/// Abre uma pasta no gerenciador de arquivos.
+pub fn abrir_no_sistema(p: &std::path::Path) {
+    #[cfg(windows)]
+    let r = std::process::Command::new("explorer").arg(p).spawn();
+    #[cfg(target_os = "macos")]
+    let r = std::process::Command::new("open").arg(p).spawn();
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let r = std::process::Command::new("xdg-open").arg(p).spawn();
+    if let Err(e) = r {
+        tracing::warn!(erro = %e, pasta = %p.display(), "abrir pasta");
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn deslizador_arredonda_ao_passo() {
+        let a = Ajuste::Crossfade;
+        assert_eq!(a.de_fracao(0.0), 1.0);
+        assert_eq!(a.de_fracao(1.0), 12.0);
+        assert_eq!(a.de_fracao(0.5), 6.5);
+        assert!((a.fracao(a.de_fracao(0.3)) - 0.3).abs() < 0.05);
+        assert_eq!(Ajuste::Preamp.texto(3.0), "+3,0 dB");
+        assert_eq!(Ajuste::Banda(0).texto(0.0), "0 dB");
+        assert_eq!(Ajuste::LetraTamanho.texto(1.1), "110%");
+    }
+
+    #[test]
+    fn crossfade_lembra_o_tempo() {
+        let mut c = Config::default();
+        assert!(!Chave::Crossfade.ler(&c));
+        Chave::Crossfade.mudar(&mut c, true);
+        assert_eq!(c.audio.crossfade_s, 4.0);
+        Ajuste::Crossfade.mudar(&mut c, 7.5);
+        Chave::Crossfade.mudar(&mut c, false);
+        assert!(!Chave::Crossfade.ler(&c));
+        Chave::Crossfade.mudar(&mut c, true);
+        assert_eq!(c.audio.crossfade_s, 7.5);
+    }
+
+    #[test]
+    fn banda_mexida_perde_o_predefinido() {
+        let mut c = Config::default();
+        Ajuste::Banda(0).mudar(&mut c, 3.0);
+        assert!(c.audio.eq_predefinido.is_empty());
+        assert!(c.audio.eq_ligado);
+        Ajuste::Banda(0).mudar(&mut c, 0.0);
+        assert_eq!(c.audio.eq_predefinido, "Plano");
+    }
+
+    #[test]
+    fn telas_escondidas() {
+        let mut c = Config::default();
+        assert!(Chave::Tela("generos").ler(&c));
+        Chave::Tela("generos").mudar(&mut c, false);
+        assert_eq!(c.interface.telas_ocultas, vec!["generos".to_owned()]);
+        Chave::Tela("generos").mudar(&mut c, true);
+        assert!(c.interface.telas_ocultas.is_empty());
+    }
+}

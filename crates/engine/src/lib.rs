@@ -182,7 +182,9 @@ impl Motor {
         let seps: Vec<&str> = c.biblioteca.separadores_artista.iter().map(String::as_str).collect();
         let exc: Vec<&str> = c.biblioteca.nao_separar.iter().map(String::as_str).collect();
         let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();
-        Ok(core_library::colecao::Colecao::montar(linhas, &seps, &exc, &raizes))
+        let mut col = core_library::colecao::Colecao::montar(linhas, &seps, &exc, &raizes);
+        col.aplicar_prefixos(&c.biblioteca.prefixos_ordem);
+        Ok(col)
     }
 
     pub fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> core_store::Res<T>) -> Res<T> {

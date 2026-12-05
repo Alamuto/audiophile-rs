@@ -10,7 +10,7 @@ use gpui_kit::{HighlightStyle, IntoElement, ParentElement, Render, ScrollEvent, 
 use super::*;
 use crate::app::{LetraCarregada, Painel};
 
-/// Tamanho da letra rica (o Dopamine deixa escolher; a escolha entra na R2.7).
+/// Tamanho base da letra rica; Configurações → Tocando agora multiplica (`letra_tamanho`).
 const LETRA_PX: f32 = 26.0;
 const LETRA_LINHA: f32 = 34.0;
 const LINHA_FILA: f32 = 56.0;
@@ -129,6 +129,7 @@ impl Casca {
                 me.executar(&Acao::AbrirArtistaDoNome(artista_principal.clone()), w, cx)
             }));
         let id_atual = a.id;
+        let cfg_toc = self.motor.config().tocando.clone();
         let h_alb = self.v("h_alb_toc", 0.0);
         let album = tipo(div(), t().tipo.body)
             .id("toc_album")
@@ -137,8 +138,16 @@ impl Casca {
             .truncate()
             .child(
                 [
-                    a.album.clone(),
-                    if a.ano > 0 { a.ano.to_string() } else { String::new() },
+                    if cfg_toc.mostrar_album {
+                        a.album.clone()
+                    } else {
+                        String::new()
+                    },
+                    if cfg_toc.mostrar_ano && a.ano > 0 {
+                        a.ano.to_string()
+                    } else {
+                        String::new()
+                    },
                 ]
                 .into_iter()
                 .filter(|s| !s.is_empty())
@@ -567,7 +576,17 @@ impl Casca {
             m.ir(off);
         }
         // palavras da linha cantada: cada uma acende inteira no seu instante, com um esmaecer curto
-        let palavras = ativa.map(|i| letras::palavras_da_linha(linhas, i)).unwrap_or_default();
+        let cfg_toc = self.motor.config().tocando.clone();
+        let escala = cfg_toc.letra_tamanho.clamp(0.7, 1.6);
+        // palavra por palavra (padrão) ou a linha inteira acesa de uma vez
+        let palavras = if cfg_toc.letra_palavra {
+            ativa.map(|i| letras::palavras_da_linha(linhas, i)).unwrap_or_default()
+        } else {
+            ativa
+                .and_then(|i| linhas.get(i))
+                .map(|l| vec![(0..l.texto.len(), l.inicio_ms)])
+                .unwrap_or_default()
+        };
         // com o mini aberto a principal está minimizada: ninguém vê a letra acender
         if self.inst.estado == Estado::Tocando
             && self.mini.is_none()
@@ -628,7 +647,7 @@ impl Casca {
                 } else {
                     0.0
                 };
-                let mut pts = div().flex().gap(px(8.0)).h(px(LETRA_LINHA)).items_center();
+                let mut pts = div().flex().gap(px(8.0)).h(px(LETRA_LINHA * escala)).items_center();
                 for k in 0..3 {
                     let acesa = ((prog * 3.0) - k as f32).clamp(0.0, 1.0);
                     pts = pts.child(div().size(px(9.0 + 3.0 * acesa)).rounded_full().bg(hsla(com_alfa(
@@ -691,8 +710,8 @@ impl Casca {
                     .ml(px(-10.0))
                     .rounded(px(t().raio.medium))
                     .bg(hsla(com_alfa(v.p.text, 0.04 * h)))
-                    .text_size(px(LETRA_PX))
-                    .line_height(px(LETRA_LINHA))
+                    .text_size(px(LETRA_PX * escala))
+                    .line_height(px(LETRA_LINHA * escala))
                     .font_weight(peso(600.0))
                     .cursor_pointer()
                     .child(conteudo)
@@ -1022,6 +1041,18 @@ impl Casca {
             cx,
             Acao::AlternarCapaCheia,
         );
+        // controles e textos somem depois de 3 s sem mexer o mouse (a não ser que a opção peça sempre)
+        let sempre = self.motor.config().tocando.controles_sempre;
+        let parado = self.capa_cheia_mov.elapsed();
+        let mostrar = sempre || parado < Duration::from_secs(3);
+        self.alvo("cc_ui", "smooth", if mostrar { 1.0 } else { 0.0 });
+        let ui = self.v("cc_ui", 1.0).clamp(0.0, 1.0);
+        if !sempre && mostrar && self.capa_cheia {
+            self.agendar_tique(
+                Duration::from_secs(3).saturating_sub(parado) + Duration::from_millis(20),
+                cx,
+            );
+        }
         let mut fundo = div().absolute().size_full().bg(hsla(v.p.bg));
         if let Some(f) = self.fundo_atual.clone() {
             fundo = fundo.child(img(f).absolute().size_full().object_fit(ObjectFit::Cover).opacity(0.75));
@@ -1040,8 +1071,22 @@ impl Casca {
                 .size_full()
                 .opacity(k)
                 .occlude()
+                .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| {
+                    let antes = me.capa_cheia_mov.elapsed() >= Duration::from_secs(3);
+                    me.capa_cheia_mov = Instant::now();
+                    if antes {
+                        cx.notify();
+                    }
+                }))
                 .child(fundo)
-                .child(div().absolute().top(px(14.0)).right(px(18.0)).child(b_fechar))
+                .child(
+                    div()
+                        .absolute()
+                        .top(px(14.0))
+                        .right(px(18.0))
+                        .opacity(ui)
+                        .child(b_fechar),
+                )
                 .child(
                     div()
                         .absolute()
@@ -1096,6 +1141,7 @@ impl Casca {
                                 .flex()
                                 .items_center()
                                 .gap(px(12.0))
+                                .opacity(ui)
                                 .child(
                                     tipo(div(), t().tipo.caption)
                                         .font_features(tnum())
@@ -1122,6 +1168,7 @@ impl Casca {
                                 .flex()
                                 .items_center()
                                 .gap(px(28.0))
+                                .opacity(ui)
                                 .child(b_ant)
                                 .child(b_play)
                                 .child(b_prox),

@@ -13,6 +13,7 @@ fn s(a: AcaoServico) -> Acao {
 }
 
 type Resumo = (u64, usize, usize);
+pub(super) type LinhasServicos = (Vec<Stateful<Div>>, Vec<Stateful<Div>>, Vec<Stateful<Div>>);
 
 /// Números dos downloads, relidos no máximo a cada 2 s (a tela pede a cada quadro).
 fn resumo_fundo(motor: &engine::Motor) -> Resumo {
@@ -48,7 +49,7 @@ enum Tom {
 
 impl Casca {
     /// Interruptor liga/desliga com o botão deslizando em mola.
-    fn chave_liga(&mut self, id: &str, ligado: bool, habilitado: bool, v: &V) -> Div {
+    pub(super) fn chave_liga(&mut self, id: &str, ligado: bool, habilitado: bool, v: &V) -> Div {
         let chave = format!("sw_{id}");
         let alvo = if ligado { 1.0 } else { 0.0 };
         if !self.molas.contains_key(&chave) {
@@ -230,7 +231,9 @@ impl Casca {
             .child(b)
     }
 
-    pub(super) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    /// As linhas do painel de serviços: (contas, em segundo plano, Windows). O diálogo e a tela de
+    /// configurações usam as mesmas.
+    pub(super) fn linhas_servicos(&mut self, v: &V, cx: &mut Context<Self>) -> LinhasServicos {
         let c = self.motor.config();
         let painel = self.motor.painel();
         let cred = self.motor.credenciais();
@@ -429,7 +432,7 @@ impl Casca {
             "op_midia",
             "audio-lines",
             "Controles de mídia do Windows",
-            "teclas de mídia, painel de volume e tela de bloqueio".into(),
+            "Teclas de mídia, painel de volume e tela de bloqueio".into(),
             Opcao::Midia,
             true,
             v,
@@ -439,7 +442,7 @@ impl Casca {
             "op_icone",
             "app-window",
             "Ícone na área de notificação",
-            "clique mostra ou esconde; botão direito, os controles".into(),
+            "Clique mostra ou esconde; botão direito, os controles".into(),
             Opcao::Icone,
             true,
             v,
@@ -459,7 +462,7 @@ impl Casca {
             "op_fechar",
             "x",
             "Fechar para a área de notificação",
-            "a música continua; “Sair” no ícone encerra".into(),
+            "A música continua; “Sair” no ícone encerra".into(),
             Opcao::Fechar,
             icone,
             v,
@@ -469,7 +472,7 @@ impl Casca {
             "op_inv",
             "contrast",
             "Ícone escuro",
-            "para barras de tarefas claras".into(),
+            "Para barras de tarefas claras".into(),
             Opcao::Inverter,
             icone,
             v,
@@ -486,6 +489,15 @@ impl Casca {
             cx,
         );
 
+        (
+            vec![lfm, lb, dc],
+            vec![o_letras, o_art, o_mb, o_capas],
+            vec![o_midia, o_icone, o_min, o_fechar, o_inv, o_at],
+        )
+    }
+
+    pub(super) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let (contas, fundo, windows) = self.linhas_servicos(v, cx);
         let lista = div()
             .id("servicos_lista")
             .max_h(px((altura - 210.0).max(240.0)))
@@ -494,21 +506,11 @@ impl Casca {
             .flex()
             .flex_col()
             .child(Self::titulo_secao("CONTAS", v))
-            .child(lfm)
-            .child(lb)
-            .child(dc)
+            .children(contas)
             .child(Self::titulo_secao("EM SEGUNDO PLANO · SÓ NO COMPUTADOR", v))
-            .child(o_letras)
-            .child(o_art)
-            .child(o_mb)
-            .child(o_capas)
+            .children(fundo)
             .child(Self::titulo_secao("WINDOWS", v))
-            .child(o_midia)
-            .child(o_icone)
-            .child(o_min)
-            .child(o_fechar)
-            .child(o_inv)
-            .child(o_at)
+            .children(windows)
             // folga: a última linha sai de baixo do esmaecido quando a rolagem chega ao fim
             .child(div().h(px(28.0)).flex_none());
         // esmaecido embaixo: diz que a lista continua
@@ -546,7 +548,7 @@ impl Casca {
 
     /// Passos numerados de um diálogo de conta.
     #[allow(clippy::type_complexity)]
-    fn passos(
+    pub(super) fn passos(
         &mut self,
         passos: &[(&str, Option<(&'static str, &str, String)>)],
         v: &V,
@@ -619,7 +621,7 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)))
     }
 
-    fn rotulo_campo(texto: &str, v: &V) -> Div {
+    pub(super) fn rotulo_campo(texto: &str, v: &V) -> Div {
         tipo(div(), t().tipo.caption)
             .mt(px(12.0))
             .mb(px(4.0))
@@ -653,7 +655,7 @@ impl Casca {
             .child(ok)
     }
 
-    fn cabeca_conta(icone: &str, titulo: &str, sub: &str, v: &V) -> Div {
+    pub(super) fn cabeca_conta(icone: &str, titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex()
             .items_center()
@@ -683,14 +685,14 @@ impl Casca {
             )
     }
 
-    fn campo_servico(&mut self, i: usize, v: &V) -> Div {
+    pub(super) fn campo_servico(&mut self, i: usize, v: &V) -> Div {
         match self.campos_servico.get(i).cloned() {
             Some(e) => div().flex().child(self.campo(&e, None, v)),
             None => div(),
         }
     }
 
-    fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
+    pub(super) fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
         let e = self.listas.erro_dialogo.clone()?;
         // mensagens de andamento ("Falando com…") não são erro
         if e.ends_with('…') {
@@ -710,7 +712,7 @@ impl Casca {
     }
 
     /// Ícone de carregando, girando.
-    fn girando(tamanho: f32, v: &V) -> gpui_kit::Svg {
+    pub(super) fn girando(tamanho: f32, v: &V) -> gpui_kit::Svg {
         let t0 = crate::render::segundos_desde_inicio();
         ico("loader-circle", tamanho, v.ac()).with_transformation(gpui_kit::Transformation::rotate(gpui_kit::radians(
             t0 * std::f32::consts::TAU * 0.9,

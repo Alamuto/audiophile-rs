@@ -37,6 +37,8 @@ impl Casca {
         self.motor.iniciar_servicos();
         self.motor.iniciar_fundo();
         self.hwnd = hwnd_de(window);
+        // pastas mudando no disco: a coleção se revê sozinha
+        self.reiniciar_observador();
         let cfg = self.motor.config();
         if self.hwnd != 0 {
             sistema::vigiar_janela(self.hwnd);
@@ -223,6 +225,25 @@ impl Casca {
             Event::CoversChanged { tracks } if tracks > 0 => {
                 // capas novas: a coleção relê (os álbuns ganham capa)
                 self.carregar_colecao(cx);
+            }
+            Event::LibraryScanProgress { folder, done, total } => {
+                self.varredura = Some((folder, done, total));
+                cx.notify();
+            }
+            Event::LibraryScanFinished {
+                added,
+                changed,
+                removed,
+                ..
+            } => {
+                // revisão do observador (a do botão "Atualizar" recarrega ao terminar)
+                if !self.atualizando {
+                    self.varredura = None;
+                    if added + changed + removed > 0 {
+                        self.carregar_colecao(cx);
+                    }
+                    cx.notify();
+                }
             }
             Event::ServiceStatus { service, ok, message } => {
                 let nome = match service.as_str() {

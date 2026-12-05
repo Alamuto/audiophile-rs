@@ -22,6 +22,7 @@ use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
 
 mod colecao;
+mod config;
 mod mini;
 mod playlists;
 mod servicos;
@@ -136,14 +137,49 @@ fn suave(a: f32, b: f32, x: f32) -> f32 {
 }
 
 /// Posição vertical de cada item da lateral (com os cabeçalhos de seção).
-fn y_nav(ordem: usize) -> f32 {
-    let cab = match ordem {
-        0 => 0,
-        1..=6 => 1,
-        7 => 2,
-        _ => 3,
-    };
-    ordem as f32 * (ITEM_NAV + 2.0) + cab as f32 * CABECALHO_NAV
+/// Posições das telas na lateral com algumas escondidas: (y de cada tela, cabeçalho de seção antes
+/// dela, se houver). Uma tela escondida fica na posição da próxima visível (o indicador passa reto).
+fn posicoes_nav(ocultas: &[String]) -> ([f32; 9], [Option<&'static str>; 9], [bool; 9]) {
+    let mut ys = [0.0; 9];
+    let mut cabs = [None; 9];
+    let mut vis = [true; 9];
+    let mut y = 0.0;
+    let mut grupo_com_cab = None;
+    for (i, tl) in Tela::TODAS.iter().enumerate() {
+        vis[i] = !ocultas.iter().any(|o| o == tl.chave());
+        let grupo = match i {
+            0 => 0,
+            1..=6 => 1,
+            7 => 2,
+            _ => 3,
+        };
+        if vis[i] {
+            if grupo_com_cab != Some(grupo)
+                && let Some(c) = secao_nav(match grupo {
+                    1 => 1,
+                    2 => 7,
+                    3 => 8,
+                    _ => 0,
+                })
+            {
+                y += CABECALHO_NAV;
+                cabs[i] = Some(c);
+                grupo_com_cab = Some(grupo);
+            }
+            ys[i] = y;
+            y += ITEM_NAV + 2.0;
+        }
+    }
+    // escondidas: a posição da próxima visível (ou o fim)
+    let mut prox = y;
+    for i in (0..9).rev() {
+        if vis[i] {
+            prox = ys[i];
+        } else {
+            ys[i] = prox;
+        }
+    }
+    (ys, cabs, vis)
 }
 
 fn secao_nav(ordem: usize) -> Option<&'static str> {
@@ -336,88 +372,6 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    /// Interruptor: o botão desliza com `snappy`, o trilho troca de cor junto.
-    #[allow(clippy::too_many_arguments)]
-    fn interruptor(
-        &mut self,
-        id: &'static str,
-        titulo: &str,
-        detalhe: &str,
-        ligado: bool,
-        v: &V,
-        cx: &mut Context<Self>,
-        acao: Acao,
-    ) -> Stateful<Div> {
-        let chave = format!("sw_{id}");
-        let x = {
-            let m = self.mola(&chave, || {
-                crate::mola::Mola::de("snappy", if ligado { 1.0 } else { 0.0 })
-            });
-            m.ir(if ligado { 1.0 } else { 0.0 });
-            m.pos
-        };
-        let h = self.v(&format!("h_{id}"), 0.0);
-        let trilho = cor::misturar(v.p.outline, v.acento, x.clamp(0.0, 1.0));
-        div()
-            .id(id)
-            .w_full()
-            .min_h(px(52.0))
-            .px(px(16.0))
-            .py(px(10.0))
-            .rounded(px(t().raio.medium))
-            .bg(v.ac_a(0.05 * h))
-            .flex()
-            .items_center()
-            .gap(px(16.0))
-            .cursor_pointer()
-            .child(
-                div()
-                    .flex_1()
-                    .flex()
-                    .flex_col()
-                    .gap(px(2.0))
-                    .child(
-                        tipo(div(), t().tipo.body)
-                            .font_weight(peso(550.0))
-                            .child(titulo.to_owned()),
-                    )
-                    .when(!detalhe.is_empty(), |d| {
-                        d.child(
-                            tipo(div(), t().tipo.caption)
-                                .text_color(v.fraco())
-                                .child(detalhe.to_owned()),
-                        )
-                    }),
-            )
-            .child(
-                div()
-                    .relative()
-                    .w(px(40.0))
-                    .h(px(22.0))
-                    .flex_none()
-                    .rounded_full()
-                    .bg(hsla(trilho))
-                    .when(x < 0.5, |d| d.border_1().border_color(hsla(v.p.text_faint)))
-                    .child({
-                        // desligado: botão pequeno no tom apagado; ligado: cresce no acento (Material 3)
-                        let lado = 12.0 + 6.0 * x.clamp(0.0, 1.0) + 2.0 * h;
-                        div()
-                            .absolute()
-                            .top(px(11.0 - lado / 2.0))
-                            .left(px(11.0 - lado / 2.0 + 18.0 * x))
-                            .size(px(lado))
-                            .rounded_full()
-                            .bg(hsla(cor::misturar(v.p.text_muted, v.sobre_ui, x.clamp(0.0, 1.0))))
-                            .shadow(sombra(1, self.escuro()))
-                    }),
-            )
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
-                cx.notify();
-            }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
-    }
-
     fn kbd(texto: &str, v: &V) -> Div {
         tipo(div(), t().tipo.micro)
             .px(px(6.0))
@@ -460,9 +414,14 @@ impl Casca {
     // ------------------------------------------------------------------ lateral
 
     fn lateral(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let ocultas = self.motor.config().interface.telas_ocultas;
+        let (ys, cabs, vis) = posicoes_nav(&ocultas);
+        // a altura das telas escondidas encolhe em mola (some e volta suave)
         let ind = self.v("indicador", self.tela.ordem() as f32);
         let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
-        let y_ind = y_nav(a) + (y_nav(b.min(8)) - y_nav(a)) * (ind - a as f32);
+        let ya = self.v(&format!("y_nav{a}"), ys[a.min(8)]);
+        let yb = self.v(&format!("y_nav{}", b.min(8)), ys[b.min(8)]);
+        let y_ind = ya + (yb - ya) * (ind - a as f32);
         let mut lista = div().relative().w_full();
         lista = lista.child(
             div()
@@ -486,11 +445,20 @@ impl Casca {
         );
         for tl in Tela::TODAS {
             let i = tl.ordem();
-            if let Some(s) = secao_nav(i) {
+            self.alvo(&format!("y_nav{i}"), "smooth", ys[i]);
+            self.alvo(&format!("vis_nav{i}"), "smooth", if vis[i] { 1.0 } else { 0.0 });
+            let y_i = self.v(&format!("y_nav{i}"), ys[i]);
+            let op = self
+                .v(&format!("vis_nav{i}"), if vis[i] { 1.0 } else { 0.0 })
+                .clamp(0.0, 1.0);
+            if op < 0.01 {
+                continue;
+            }
+            if let Some(s) = cabs[i] {
                 lista = lista.child(
                     tipo(div(), t().tipo.micro)
                         .absolute()
-                        .top(px(y_nav(i) - CABECALHO_NAV + 10.0))
+                        .top(px(y_i - CABECALHO_NAV + 10.0))
                         .left(px(12.0))
                         .text_color(v.tenue())
                         .child(s),
@@ -507,7 +475,8 @@ impl Casca {
                 tipo(div(), t().tipo.callout)
                     .id(("nav", i))
                     .absolute()
-                    .top(px(y_nav(i)))
+                    .top(px(y_i))
+                    .opacity(op)
                     .left_0()
                     .w_full()
                     .h(px(ITEM_NAV))
@@ -540,7 +509,7 @@ impl Casca {
             .pt(px(8.0))
             .flex()
             .flex_col()
-            .child(lista.h(px(y_nav(8) + ITEM_NAV)))
+            .child(lista.h(px(ys[8] + ITEM_NAV)))
     }
 
     // ------------------------------------------------------------------ telas
@@ -668,211 +637,6 @@ impl Casca {
             7,
             p,
         ))
-    }
-
-    fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        // seletor de tema: o indicador desliza entre as opções
-        let i_tema = ModoTema::TODOS.iter().position(|m| *m == self.modo_tema).unwrap_or(0) as f32;
-        self.alvo("tema_seg", "smooth", i_tema);
-        let x = self.v("tema_seg", i_tema);
-        const W: f32 = 104.0;
-        let mut seg = div()
-            .relative()
-            .flex()
-            .p(px(3.0))
-            .rounded(px(t().raio.medium))
-            .bg(hsla(v.p.surface_raised))
-            .border_1()
-            .border_color(v.borda())
-            .child(
-                div()
-                    .absolute()
-                    .top(px(3.0))
-                    .left(px(3.0 + W * x))
-                    .w(px(W))
-                    .h(px(30.0))
-                    .rounded(px(t().raio.small + 1.0))
-                    .bg(v.sup())
-                    .shadow(sombra(2, self.escuro())),
-            );
-        for (i, m) in ModoTema::TODOS.into_iter().enumerate() {
-            let sel = m == self.modo_tema;
-            seg = seg.child(
-                tipo(div(), t().tipo.callout)
-                    .id(("tema", i))
-                    .relative()
-                    .w(px(W))
-                    .h(px(30.0))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .gap(px(6.0))
-                    .cursor_pointer()
-                    .text_color(if sel { v.texto() } else { v.fraco() })
-                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
-                    .child(ico(
-                        match m {
-                            ModoTema::Claro => "sun",
-                            ModoTema::Sistema => "contrast",
-                            _ => "moon",
-                        },
-                        14.0,
-                        if sel { v.ac() } else { v.tenue() },
-                    ))
-                    .child(m.nome())
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Tema(m), w, cx))),
-            );
-        }
-        let cartao = |titulo: &str, filhos: Vec<AnyElement>| {
-            div()
-                .w_full()
-                .max_w(px(720.0))
-                .p(px(8.0))
-                .rounded(px(t().raio.large))
-                .bg(hsla(v.p.surface_raised))
-                .border_1()
-                .border_color(hsla(com_alfa(v.p.outline, 0.6)))
-                .flex()
-                .flex_col()
-                .child(
-                    tipo(div(), t().tipo.headline)
-                        .px(px(16.0))
-                        .pt(px(10.0))
-                        .pb(px(6.0))
-                        .child(titulo.to_owned()),
-                )
-                .children(filhos)
-        };
-        let excl = self.inst.exclusivo;
-        let aparencia = vec![
-            div()
-                .px(px(16.0))
-                .py(px(10.0))
-                .flex()
-                .items_center()
-                .justify_between()
-                .child(tipo(div(), t().tipo.body).font_weight(peso(550.0)).child("Tema"))
-                .child(seg)
-                .into_any_element(),
-            self.interruptor(
-                "cor_capa",
-                "Cor da capa",
-                "O destaque do app nasce da capa que está tocando",
-                self.cor_da_capa,
-                v,
-                cx,
-                Acao::AlternarCorDaCapa,
-            )
-            .into_any_element(),
-            self.interruptor(
-                "movimento",
-                "Reduzir movimento",
-                "Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui",
-                self.reduzido,
-                v,
-                cx,
-                Acao::AlternarMovimento,
-            )
-            .into_any_element(),
-            self.interruptor(
-                "sons",
-                "Sons da interface",
-                if excl {
-                    "Mudos agora: no modo exclusivo nada se mistura à música"
-                } else {
-                    "Sinos discretos para o que importa; a música abaixa por baixo"
-                },
-                self.sons_ligados,
-                v,
-                cx,
-                Acao::AlternarSons,
-            )
-            .into_any_element(),
-        ];
-        let mut ouvir = div().px(px(16.0)).pb(px(12.0)).flex().flex_wrap().gap(px(8.0));
-        for (i, s) in crate::sons::Som::TODOS.into_iter().enumerate() {
-            const IDS: [&str; 5] = ["som0", "som1", "som2", "som3", "som4"];
-            ouvir = ouvir.child(self.botao(IDS[i], Some("bell"), s.nome(), false, v, cx, Acao::TestarSom(s)));
-        }
-        let mut aparencia = aparencia;
-        aparencia.push(ouvir.into_any_element());
-        let saida_txt = self
-            .inst
-            .saida
-            .as_ref()
-            .map(|s| s.caminho.last().map(|e| e.rotulo()).unwrap_or_default())
-            .unwrap_or_else(|| "Nada tocando agora".into());
-        let audio = vec![
-            self.interruptor(
-                "exclusivo",
-                "Modo exclusivo",
-                "Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som",
-                excl,
-                v,
-                cx,
-                Acao::AlternarExclusivo,
-            )
-            .into_any_element(),
-            self.interruptor(
-                "manter_taxa",
-                "Manter a taxa entre faixas",
-                "Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect",
-                self.inst.manter_taxa,
-                v,
-                cx,
-                Acao::AlternarManterTaxa,
-            )
-            .into_any_element(),
-            div()
-                .px(px(16.0))
-                .py(px(12.0))
-                .flex()
-                .items_center()
-                .justify_between()
-                .child(tipo(div(), t().tipo.body).font_weight(peso(550.0)).child("Saída agora"))
-                .child(
-                    tipo(div(), t().tipo.callout)
-                        .text_color(v.fraco())
-                        .font_features(tnum())
-                        .child(saida_txt),
-                )
-                .into_any_element(),
-        ];
-        let medidas = medir(&self.quadros);
-        let desempenho = vec![
-            div()
-                .px(px(16.0))
-                .pb(px(12.0))
-                .child(
-                    tipo(div(), t().tipo.callout)
-                        .text_color(v.fraco())
-                        .font_features(tnum())
-                        .child(medidas.map_or_else(
-                            || "Mexa em algo para medir os quadros.".to_owned(),
-                            |m| {
-                                format!(
-                                    "Quadros animados: {} · p50 {:.1} ms · p99 {:.1} ms · pior {:.1} ms",
-                                    m.0, m.1, m.2, m.3
-                                )
-                                .replace('.', ",")
-                            },
-                        )),
-                )
-                .into_any_element(),
-        ];
-        div()
-            .flex()
-            .flex_col()
-            .gap(px(20.0))
-            .pb(px(32.0))
-            .child(Self::entrar(
-                Self::cabecalho("Configurações", "Tudo aqui vale na hora e fica salvo.", v),
-                0,
-                p,
-            ))
-            .child(Self::entrar(cartao("Aparência", aparencia), 1, p))
-            .child(Self::entrar(cartao("Saída de áudio", audio), 2, p))
-            .child(Self::entrar(cartao("Desempenho", desempenho), 3, p))
     }
 
     fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
@@ -1070,6 +834,12 @@ impl Casca {
             cx,
             Acao::CiclarRepetir,
         );
+        let b_parar = self
+            .motor
+            .config()
+            .interface
+            .botao_parar
+            .then(|| self.botao_icone("parar", "square", 15.0, false, "Parar", v, cx, Acao::Parar));
         let controles = div()
             .flex()
             .items_center()
@@ -1077,6 +847,7 @@ impl Casca {
             .child(b_alea)
             .child(b_ant)
             .child(play)
+            .when_some(b_parar, |d, b| d.child(b))
             .child(b_prox)
             .child(b_rep);
 
@@ -1680,6 +1451,20 @@ impl Casca {
     }
 }
 
+/// Fração de um deslizador de configuração: as bandas do equalizador são verticais (cima = mais).
+pub(crate) fn fracao_ajuste(
+    aj: crate::config_ui::Ajuste,
+    b: &gpui_kit::Bounds<gpui_kit::Pixels>,
+    p: gpui_kit::Point<gpui_kit::Pixels>,
+) -> f32 {
+    if matches!(aj, crate::config_ui::Ajuste::Banda(_)) {
+        let h = f32::from(b.size.height).max(1.0);
+        1.0 - ((f32::from(p.y) - f32::from(b.origin.y)) / h).clamp(0.0, 1.0)
+    } else {
+        fracao(b, p.x)
+    }
+}
+
 fn fracao(b: &gpui_kit::Bounds<gpui_kit::Pixels>, x: gpui_kit::Pixels) -> f32 {
     let w = f32::from(b.size.width).max(1.0);
     ((f32::from(x) - f32::from(b.origin.x)) / w).clamp(0.0, 1.0)
@@ -1882,7 +1667,7 @@ impl Render for Casca {
         } else {
             self.pagina(self.tela, p, &v, area_l, area_a, cx)
         };
-        let rolavel = self.tela == Tela::Config;
+        let rolavel = false;
         let mut camada = div()
             .id("pagina")
             .absolute()
@@ -1980,6 +1765,10 @@ impl Render for Casca {
                     return;
                 }
                 if me.listas.dialogo.is_some() && !me.listas.dialogo_fechando {
+                    // capturando um atalho global: a tecla é o atalho
+                    if me.tecla_no_atalho(k, w, cx) {
+                        return;
+                    }
                     match k.key.as_str() {
                         "escape" => me.executar(&Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx),
                         "enter" if me.listas.suspenso.is_none() => {
@@ -2047,6 +1836,17 @@ impl Render for Casca {
                     (true, ",") => Acao::Ir(Tela::Config),
                     (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8")) => {
                         let i = n.parse::<usize>().unwrap_or(1) - 1;
+                        // tela escondida nas configurações: o atalho não leva a ela
+                        if me
+                            .motor
+                            .config()
+                            .interface
+                            .telas_ocultas
+                            .iter()
+                            .any(|o| o == Tela::TODAS[i].chave())
+                        {
+                            return;
+                        }
                         Acao::Ir(Tela::TODAS[i])
                     }
                     (true, "up") | (false, "up") => {
@@ -2076,6 +1876,12 @@ impl Render for Casca {
                 } else if me.arrastando_volume {
                     let f = fracao(&me.volume_bounds.get(), ev.position.x);
                     me.definir_volume(f);
+                    cx.notify();
+                } else if let Some(aj) = me.arrastando_ajuste
+                    && let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get())
+                {
+                    let f = fracao_ajuste(aj, &b, ev.position);
+                    me.ajustar(aj, f);
                     cx.notify();
                 }
             }))
@@ -2117,6 +1923,9 @@ impl Casca {
         {
             self.player.buscar(f as f64 * d);
             self.inst.posicao = f as f64 * d;
+        }
+        if self.arrastando_ajuste.is_some() {
+            self.soltar_ajuste();
         }
         if self.arrastando_volume {
             self.arrastando_volume = false;

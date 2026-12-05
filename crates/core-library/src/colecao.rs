@@ -415,6 +415,24 @@ impl Colecao {
         }
     }
 
+    /// Ordena ignorando palavras do começo do nome ("The Beatles" entra no B). O nome mostrado não
+    /// muda; só as chaves de ordem dos álbuns (pelo artista) e a ordem das listas de artistas.
+    pub fn aplicar_prefixos(&mut self, prefixos: &[String]) {
+        if prefixos.is_empty() {
+            return;
+        }
+        for a in &mut self.albuns {
+            a.chave_artista = dobrar(sem_prefixo(&a.artista, prefixos));
+        }
+        for lista in [
+            &mut self.artistas_faixa,
+            &mut self.artistas_album,
+            &mut self.artistas_todos,
+        ] {
+            lista.sort_by_cached_key(|a| (a.nome.is_empty(), dobrar(sem_prefixo(&a.nome, prefixos))));
+        }
+    }
+
     pub fn artistas(&self, tipo: TipoArtista) -> &[Artista] {
         match tipo {
             TipoArtista::Faixa => &self.artistas_faixa,
@@ -578,6 +596,23 @@ fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artis
     grupos
 }
 
+/// O nome sem o primeiro prefixo que casar (sem caixa, seguido de espaço): "The Cure" → "Cure".
+pub fn sem_prefixo<'a>(nome: &'a str, prefixos: &[String]) -> &'a str {
+    for p in prefixos {
+        let p = p.trim();
+        if p.is_empty() || nome.len() <= p.len() + 1 {
+            continue;
+        }
+        if let (Some(cabeca), Some(resto)) = (nome.get(..p.len()), nome.get(p.len()..))
+            && cabeca.eq_ignore_ascii_case(p)
+            && resto.starts_with(' ')
+        {
+            return resto.trim_start();
+        }
+    }
+    nome
+}
+
 /// Índices cujo texto dobrado contém todas as palavras do filtro (em qualquer ordem).
 fn filtrar<'a>(textos: impl Iterator<Item = &'a str>, filtro: &str) -> Vec<usize> {
     let palavras: Vec<String> = dobrar(filtro).split_whitespace().map(str::to_owned).collect();
@@ -679,6 +714,22 @@ pub fn nome_da_pasta(caminho: &str) -> &str {
         .file_name()
         .and_then(|s| s.to_str())
         .unwrap_or(caminho)
+}
+
+#[cfg(test)]
+mod testes_prefixos {
+    use super::sem_prefixo;
+
+    #[test]
+    fn tira_so_o_prefixo_inteiro() {
+        let p = vec!["The".to_owned(), "Los".to_owned()];
+        assert_eq!(sem_prefixo("The Cure", &p), "Cure");
+        assert_eq!(sem_prefixo("the beatles", &p), "beatles");
+        assert_eq!(sem_prefixo("Theatre of Tragedy", &p), "Theatre of Tragedy");
+        assert_eq!(sem_prefixo("The", &p), "The");
+        assert_eq!(sem_prefixo("Los Hermanos", &p), "Hermanos");
+        assert_eq!(sem_prefixo("Ásgeir", &p), "Ásgeir");
+    }
 }
 
 #[cfg(test)]
