@@ -252,6 +252,56 @@ pub fn progresso_da_linha(linhas: &[Linha], i: usize, ms: u64) -> f32 {
     (feito / total as f32).clamp(0.0, 1.0)
 }
 
+/// As palavras da linha `i` como trechos (bytes) de `texto`, cada uma com o instante em que acende.
+///
+/// No LRC rico vale o tempo de cada palavra. No simples, o tempo da linha é dividido pelas palavras na
+/// proporção das letras, mas só dentro do trecho que a voz provavelmente ocupa: a linha seguinte
+/// costuma começar depois de uma pausa, e espalhar as palavras até lá atrasaria as últimas.
+/// A interface acende uma palavra inteira de cada vez, o que parece mais em sincronia do que
+/// preencher letra a letra.
+pub fn palavras_da_linha(linhas: &[Linha], i: usize) -> Vec<(std::ops::Range<usize>, u64)> {
+    let Some(l) = linhas.get(i) else { return Vec::new() };
+    if !l.palavras.is_empty() {
+        let mut v = Vec::with_capacity(l.palavras.len());
+        let mut b = 0;
+        for p in &l.palavras {
+            let fim = (b + p.texto.len()).min(l.texto.len());
+            v.push((b..fim, p.inicio_ms));
+            b = fim;
+        }
+        return v;
+    }
+    // trechos das palavras (sem os espaços) e quantas letras cada uma tem
+    let mut trechos: Vec<(std::ops::Range<usize>, usize)> = Vec::new();
+    let mut inicio: Option<usize> = None;
+    for (b, c) in l.texto.char_indices().chain(std::iter::once((l.texto.len(), ' '))) {
+        match (c.is_whitespace(), inicio) {
+            (false, None) => inicio = Some(b),
+            (true, Some(a)) => {
+                trechos.push((a..b, l.texto[a..b].chars().count()));
+                inicio = None;
+            }
+            _ => {}
+        }
+    }
+    let letras: usize = trechos.iter().map(|t| t.1).sum::<usize>().max(1);
+    let intervalo = linhas
+        .get(i + 1)
+        .map_or(4000, |p| p.inicio_ms.saturating_sub(l.inicio_ms))
+        .max(1);
+    // ~80 ms por letra cantada, nunca além de 90% do intervalo até a próxima linha
+    let voz = ((letras as u64) * 80 + 300).min(intervalo * 9 / 10).max(1);
+    let mut feitas = 0usize;
+    trechos
+        .into_iter()
+        .map(|(r, n)| {
+            let t = l.inicio_ms + voz * feitas as u64 / letras as u64;
+            feitas += n;
+            (r, t)
+        })
+        .collect()
+}
+
 /// O arquivo `.lrc` de uma música: mesmo nome ao lado dela (`faixa.flac` → `faixa.lrc`).
 pub fn arquivo_lrc(musica: &Path) -> std::path::PathBuf {
     musica.with_extension("lrc")
@@ -298,6 +348,29 @@ mod testes {
             Letra::Sincronizada(v) => v,
             Letra::Simples(_) => panic!("devia ser sincronizada"),
         }
+    }
+
+    #[test]
+    fn palavras_acendem_uma_a_uma() {
+        let Some(Letra::Sincronizada(l)) = interpretar(
+            "[00:10.00]Ready aim fire
+[00:20.00]x",
+        ) else {
+            panic!()
+        };
+        let p = palavras_da_linha(&l, 0);
+        let textos: Vec<&str> = p.iter().map(|(r, _)| &l[0].texto[r.clone()]).collect();
+        assert_eq!(textos, ["Ready", "aim", "fire"]);
+        assert_eq!(p[0].1, 10_000);
+        assert!(p[1].1 > p[0].1 && p[2].1 > p[1].1);
+        // a voz ocupa ~80 ms por letra, não o intervalo inteiro de 10 s até a próxima linha
+        assert!(p[2].1 < 11_500, "{}", p[2].1);
+        let Some(Letra::Sincronizada(r)) = interpretar("[00:01.00]<00:01.00>Um <00:01.50>dois") else {
+            panic!()
+        };
+        let p = palavras_da_linha(&r, 0);
+        assert_eq!(p.iter().map(|x| x.1).collect::<Vec<_>>(), [1000, 1500]);
+        assert_eq!(&r[0].texto[p[1].0.clone()], "dois");
     }
 
     #[test]

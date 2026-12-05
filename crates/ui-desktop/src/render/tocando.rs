@@ -15,6 +15,8 @@ const LETRA_PX: f32 = 26.0;
 const LETRA_LINHA: f32 = 34.0;
 const LINHA_FILA: f32 = 56.0;
 /// Depois de rolar a letra na mão, ela volta a seguir a música sozinha depois deste tempo.
+/// quanto uma palavra leva para acender (esmaecer de entrada)
+const ACENDER_MS: u64 = 140;
 const PAUSA_MANUAL: Duration = Duration::from_secs(4);
 
 /// O que se arrasta na fila (e a prévia que segue o mouse).
@@ -42,11 +44,6 @@ impl Render for ArrastoFila {
             .child(ico("grip-vertical", 14.0, self.texto))
             .child(self.titulo.clone())
     }
-}
-
-/// Byte onde termina o `n`-ésimo caractere (para pintar a parte já cantada).
-fn byte_do_char(s: &str, n: usize) -> usize {
-    s.char_indices().nth(n).map_or(s.len(), |(i, _)| i)
 }
 
 impl Casca {
@@ -518,18 +515,27 @@ impl Casca {
             m.vel = 0.0;
             m.ir(off);
         }
-        // com o mini aberto a principal está minimizada: ninguém vê a letra preencher
+        // palavras da linha cantada: cada uma acende inteira no seu instante, com um esmaecer curto
+        let palavras = ativa.map(|i| letras::palavras_da_linha(linhas, i)).unwrap_or_default();
+        // com o mini aberto a principal está minimizada: ninguém vê a letra acender
         if self.inst.estado == Estado::Tocando
             && self.mini.is_none()
             && let Some(i) = ativa
         {
-            // redesenha quando a próxima letra acende (o player já manda a posição a 10 Hz; isto só
-            // completa nas linhas rápidas), entre 33 e 250 ms
-            let ln = &linhas[i];
-            let fim = linhas.get(i + 1).map_or(ln.inicio_ms + 4000, |p| p.inicio_ms);
-            let letras_n = ln.texto.chars().count().max(3) as u64;
-            let passo = if ms < fim { (fim - ln.inicio_ms) / letras_n } else { 250 };
-            self.agendar_tique(Duration::from_millis(passo.clamp(33, 250)), cx);
+            // redesenha durante o esmaecer da palavra que acabou de acender e, depois, na hora da
+            // próxima (o player já manda a posição a 10 Hz); entre 16 e 250 ms
+            let esmaecendo = palavras.iter().any(|(_, t)| *t <= ms && ms < t + ACENDER_MS);
+            let proxima = palavras
+                .iter()
+                .map(|(_, t)| *t)
+                .chain(linhas.get(i + 1).map(|l| l.inicio_ms))
+                .find(|t| *t > ms);
+            let passo = if esmaecendo {
+                16
+            } else {
+                proxima.map_or(250, |t| (t - ms).clamp(16, 250))
+            };
+            self.agendar_tique(Duration::from_millis(passo), cx);
         }
 
         let texto = hsla(v.p.text);
@@ -581,19 +587,43 @@ impl Casca {
                 }
                 pts.into_any_element()
             } else if e_ativa {
-                let prog = letras::progresso_da_linha(linhas, i, ms);
-                let total = ln.texto.chars().count();
-                let corte = byte_do_char(&ln.texto, (prog * total as f32).round() as usize);
-                let base = hsla(com_alfa(v.p.text, 0.42));
+                let base = com_alfa(v.p.text, 0.42);
+                // as palavras já cantadas por inteiro num trecho só; a mais recente esmaece até acender
+                let mut realces = Vec::new();
+                let mut fim_cheio = 0;
+                for (r, t) in &palavras {
+                    if *t > ms {
+                        break;
+                    }
+                    let k = ((ms - t) as f32 / ACENDER_MS as f32).clamp(0.0, 1.0);
+                    if k >= 1.0 {
+                        fim_cheio = r.end;
+                    } else {
+                        let k = 1.0 - (1.0 - k).powi(3);
+                        realces.push((
+                            r.clone(),
+                            HighlightStyle {
+                                color: Some(hsla(cor::misturar(base, v.p.text, k))),
+                                ..Default::default()
+                            },
+                        ));
+                    }
+                }
+                if fim_cheio > 0 {
+                    realces.insert(
+                        0,
+                        (
+                            0..fim_cheio,
+                            HighlightStyle {
+                                color: Some(texto),
+                                ..Default::default()
+                            },
+                        ),
+                    );
+                }
                 div()
-                    .text_color(base)
-                    .child(StyledText::new(ln.texto.clone()).with_highlights(vec![(
-                        0..corte,
-                        HighlightStyle {
-                            color: Some(texto),
-                            ..Default::default()
-                        },
-                    )]))
+                    .text_color(hsla(base))
+                    .child(StyledText::new(ln.texto.clone()).with_highlights(realces))
                     .into_any_element()
             } else {
                 div()
