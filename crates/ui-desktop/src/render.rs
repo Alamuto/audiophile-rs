@@ -17,9 +17,11 @@ use gpui_kit::{
 };
 
 use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
-use crate::assets::{FAMILIA, icone};
+use crate::assets::icone;
 use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
+
+mod colecao;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
 
@@ -176,7 +178,7 @@ impl Casca {
         c.title_bar_border = hsla(com_alfa(v.p.outline, 0.0));
         c.scrollbar_thumb = hsla(com_alfa(v.p.text_faint, 0.5));
         c.scrollbar_thumb_hover = v.tenue();
-        th.font_family = FAMILIA.into();
+        th.font_family = t().tipo.familia.clone().into();
     }
 
     // ------------------------------------------------------------------ peças reutilizáveis
@@ -652,58 +654,6 @@ impl Casca {
         ))
     }
 
-    fn tela_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        let c = &self.contagens;
-        let sub = match tl {
-            Tela::Albuns => format!("{} álbuns na coleção", formatar_num(c.albuns)),
-            Tela::Artistas => format!("{} artistas na coleção", formatar_num(c.artistas)),
-            Tela::Faixas => format!("{} faixas na coleção", formatar_num(c.faixas)),
-            Tela::Pastas => format!("{} pastas vigiadas", c.pastas),
-            _ => String::new(),
-        };
-        let botao = self.botao(
-            "vazia_buscar",
-            Some("search"),
-            "Buscar",
-            false,
-            v,
-            cx,
-            Acao::AbrirPaleta,
-        );
-        div()
-            .flex()
-            .flex_col()
-            .gap(px(28.0))
-            .child(Self::entrar(Self::cabecalho(tl.nome(), &sub, v), 0, p))
-            .child(Self::entrar(
-                div()
-                    .mt(px(48.0))
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .gap(px(14.0))
-                    .child(
-                        div()
-                            .size(px(72.0))
-                            .rounded_full()
-                            .bg(v.ac_a(0.12))
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .child(ico(tl.icone(), 30.0, v.ac())),
-                    )
-                    .child(tipo(div(), t().tipo.headline).child("Esta tela está sendo construída"))
-                    .child(
-                        tipo(div(), t().tipo.body)
-                            .text_color(v.fraco())
-                            .child("Enquanto isso, qualquer faixa está a uma busca de distância."),
-                    )
-                    .child(div().mt(px(6.0)).child(botao)),
-                1,
-                p,
-            ))
-    }
-
     fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32) -> Div {
         let Some(a) = self.atual.clone() else {
             return div().flex().flex_col().gap(px(28.0)).child(Self::entrar(
@@ -1058,7 +1008,9 @@ impl Casca {
             Tela::Inicio => self.tela_inicio(p, v, cx),
             Tela::Tocando => self.tela_tocando(p, v, largura, altura),
             Tela::Config => self.tela_config(p, v, cx),
-            outra => self.tela_vazia(outra, p, v, cx),
+            Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
+                self.tela_colecao(tl, p, v, largura, altura, cx)
+            }
         }
     }
 
@@ -1730,24 +1682,36 @@ impl Casca {
     fn passo_demo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((inicio, passo)) = self.demo else { return };
         let s = inicio.elapsed().as_secs_f32();
-        let roteiro: [(f32, u8); 12] = [
+        // (segundo, ação). A grade de álbuns rola em saltos para medir a virtualização e o cache de capas.
+        const ROTEIRO: [(f32, u8); 22] = [
             (0.6, 0),
-            (1.4, 1),
-            (2.2, 2),
-            (3.0, 3),
-            (3.9, 4),
-            (4.8, 5),
-            (5.7, 6),
-            (6.5, 7),
-            (7.4, 8),
-            (8.2, 9),
-            (9.0, 10),
-            (9.8, 11),
+            (1.4, 12),
+            (2.0, 13),
+            (2.6, 14),
+            (3.2, 15),
+            (3.8, 16),
+            (4.6, 17),
+            (5.4, 18),
+            (6.0, 19),
+            (6.8, 20),
+            (7.6, 21),
+            (8.4, 1),
+            (9.2, 2),
+            (10.0, 3),
+            (10.9, 4),
+            (11.8, 5),
+            (12.7, 6),
+            (13.5, 7),
+            (14.4, 8),
+            (15.2, 9),
+            (16.0, 10),
+            (16.8, 11),
         ];
-        if let Some(&(quando, acao)) = roteiro.get(passo)
+        if let Some(&(quando, acao)) = ROTEIRO.get(passo)
             && s >= quando
         {
             self.demo = Some((inicio, passo + 1));
+            let n_albuns = self.colecao.as_ref().map_or(0, |c| c.albuns.len());
             match acao {
                 0 => self.ir(Tela::Albuns),
                 1 => self.ir(Tela::Tocando),
@@ -1760,6 +1724,23 @@ impl Casca {
                 8 => self.fechar_paleta_com(window, cx),
                 9 => self.ir(Tela::Inicio),
                 10 => self.ir(Tela::Faixas),
+                12..=15 => {
+                    // linhas de ~5 álbuns: 1/4, 1/2, 3/4 e o fim da coleção
+                    let f = f32::from(acao - 11) / 4.0;
+                    self.rolar_albuns(((n_albuns as f32 / 5.0) * f) as usize);
+                }
+                16 => self.rolar_albuns(0),
+                17 => {
+                    if n_albuns > 0 {
+                        self.executar(&Acao::AbrirAlbum(0), window, cx);
+                    }
+                }
+                18 => {
+                    self.voltar();
+                }
+                19 => self.ir(Tela::Artistas),
+                20 => self.ir(Tela::Generos),
+                21 => self.ir(Tela::Pastas),
                 _ => {
                     let m = medir(&self.quadros);
                     if let Some((n, p50, p99, pior)) = m {
@@ -1769,6 +1750,12 @@ impl Casca {
                             "quadros animados: {n}  p50 {p50:.2} ms  p99 {p99:.2} ms  pior {pior:.2} ms  >8,3 ms: {acima}  >16,7 ms: {muito}"
                         );
                     }
+                    println!(
+                        "coleção: {} álbuns montados em {:.0} ms; capas no cache: {}",
+                        n_albuns,
+                        self.colecao_ms.unwrap_or(-1.0),
+                        self.capas_lru.read(cx).len()
+                    );
                     cx.quit();
                 }
             }
@@ -2034,7 +2021,7 @@ impl Render for Casca {
             .flex_col()
             .bg(v.bg())
             .text_color(v.texto())
-            .font_family(FAMILIA)
+            .font_family(t().tipo.familia.clone())
             .text_size(px(t().tipo.body.tamanho))
             .track_focus(&self.foco)
             .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
@@ -2043,6 +2030,24 @@ impl Render for Casca {
                 }
                 let k = &ev.keystroke;
                 let ctrl = k.modifiers.control || k.modifiers.platform;
+                let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
+                if k.key == "escape" || (k.modifiers.alt && k.key == "left") {
+                    if digitando {
+                        w.focus(&me.foco, cx);
+                    } else {
+                        me.voltar();
+                    }
+                    cx.notify();
+                    return;
+                }
+                if ctrl && k.key == "f" && me.tela.e_colecao() {
+                    me.filtro.update(cx, |s, cx| s.focus(w, cx));
+                    cx.notify();
+                    return;
+                }
+                if digitando {
+                    return;
+                }
                 let acao = match (ctrl, k.key.as_str()) {
                     (true, "k") => {
                         me.abrir_paleta(w, cx);

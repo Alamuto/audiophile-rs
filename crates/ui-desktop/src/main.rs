@@ -2,11 +2,15 @@
 //!
 //!   audiophile-desktop                     abre o app
 //!   audiophile-desktop --tela NOME         abre numa tela (inicio, albuns, tocando, config…)
+//!   audiophile-desktop --pacote NOME       usa o pacote de tema temas/NOME nesta execução
 //!   audiophile-desktop --tema NOME         força o tema nesta execução (escuro, claro, preto)
 //!   audiophile-desktop --buscar TEXTO      paleta aberta já com a busca (capturas)
 //!   audiophile-desktop --paleta            abre com a paleta de comandos aberta (capturas)
 //!   audiophile-desktop --tocar             começa a tocar a fila restaurada (capturas)
 //!   audiophile-desktop --volume N          volume nesta execução, 0 a 100
+//!   audiophile-desktop --album N           abre o N-ésimo álbum da grade (capturas)
+//!   audiophile-desktop --filtro TEXTO      já filtra a tela da coleção (capturas)
+//!   audiophile-desktop --menu-ordem        abre com o menu de ordem dos álbuns aberto (capturas)
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -14,8 +18,10 @@
 mod app;
 mod assets;
 mod capa;
+mod capas_lru;
 mod cor;
 mod mola;
+mod pacote;
 mod render;
 mod sessao;
 mod sons;
@@ -45,12 +51,17 @@ fn main() {
             std::process::exit(1);
         }
     };
+    let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
+    pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
     let tela = arg("--tela").and_then(|t| app::Tela::de_chave(&t));
     let tema = arg("--tema").map(|t| app::ModoTema::de_chave(&t));
     let busca = arg("--buscar");
     let paleta = tem("--paleta") || busca.is_some();
     let demo = tem("--demo");
     let tocar = tem("--tocar");
+    let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
+    let filtro = arg("--filtro");
+    let menu_ordem = tem("--menu-ordem");
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
     gpui_kit::application()
@@ -60,6 +71,15 @@ fn main() {
             let _ = cx
                 .text_system()
                 .add_fonts(assets::INTER.iter().map(|f| Cow::Borrowed(*f)).collect());
+            let do_pacote = pacote::fontes();
+            if !do_pacote.is_empty()
+                && cx
+                    .text_system()
+                    .add_fonts(do_pacote.into_iter().map(Cow::Owned).collect())
+                    .is_err()
+            {
+                pacote::avisar("Uma fonte do pacote de tema não carregou; usando a Inter.".into());
+            }
             render::atalhos(cx);
             let bounds = Bounds::centered(None, size(px(1360.0), px(860.0)), cx);
             let opcoes = WindowOptions {
@@ -80,6 +100,18 @@ fn main() {
                         me.demo = Some((Instant::now(), 0));
                     }
                     window.focus(&me.foco, cx);
+                    if let Some(q) = &filtro {
+                        me.filtros.insert(me.tela, q.clone());
+                    }
+                    me.sincronizar_filtro(window, cx);
+                    me.album_inicial = album;
+                    if menu_ordem {
+                        me.executar(&app::Acao::AlternarMenuOrdem, window, cx);
+                    }
+                    let _ = tokens::t();
+                    if let Some(a) = pacote::avisos().into_iter().next() {
+                        me.avisar(a, true);
+                    }
                     if let Some(v) = volume {
                         me.definir_volume(v / 100.0);
                     }

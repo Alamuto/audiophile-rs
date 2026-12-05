@@ -2,6 +2,7 @@
 
 pub mod agrupar;
 pub mod capas;
+pub mod colecao;
 pub mod delimitado;
 pub mod generos;
 mod nomes_com_barra;

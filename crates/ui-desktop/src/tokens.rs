@@ -249,10 +249,45 @@ impl Tokens {
     }
 }
 
-/// Os tokens do app (lidos uma vez).
+/// Os tokens padrão com o `tokens.toml` de um pacote por cima.
+pub fn com_pacote(sobre: &str) -> Result<Tokens, ErroTokens> {
+    let mut base: toml::Table = toml::from_str(FONTE)?;
+    crate::pacote::mesclar(&mut base, toml::from_str(sobre)?);
+    let t = Tokens::ler(&toml::to_string(&base).map_err(|e| ErroTokens::Campo(e.to_string()))?)?;
+    // o pacote pode mudar cores; o texto continua legível ou o pacote é recusado
+    for (nome, p) in [("escuro", t.escuro), ("claro", t.claro), ("preto", t.preto)] {
+        for fundo in [p.bg, p.surface, p.surface_raised, p.surface_overlay] {
+            if crate::cor::contraste(p.text, fundo) < 4.5 {
+                return Err(ErroTokens::Campo(format!(
+                    "theme.{nome}: o texto não tem contraste 4,5:1"
+                )));
+            }
+        }
+    }
+    Ok(t)
+}
+
+/// Os tokens do app (lidos uma vez): os padrão, ou os do pacote de tema escolhido.
 pub fn t() -> &'static Tokens {
     static T: OnceLock<Tokens> = OnceLock::new();
-    T.get_or_init(|| Tokens::ler(FONTE).expect("design/tokens.toml válido (há teste)"))
+    T.get_or_init(|| {
+        let padrao = || Tokens::ler(FONTE).expect("design/tokens.toml válido (há teste)");
+        let Some(arq) = crate::pacote::arquivo("tokens.toml") else {
+            return padrao();
+        };
+        match std::fs::read_to_string(&arq)
+            .map_err(|e| e.to_string())
+            .and_then(|s| com_pacote(&s).map_err(|e| e.to_string()))
+        {
+            Ok(t) => t,
+            Err(e) => {
+                crate::pacote::avisar(format!(
+                    "O tokens.toml do pacote de tema não carregou ({e}); usando o padrão."
+                ));
+                padrao()
+            }
+        }
+    })
 }
 
 #[cfg(test)]
@@ -270,6 +305,16 @@ mod testes {
         assert_eq!(t.tipo.body.tamanho, 14.0);
         assert_eq!(t.esp("x4"), 16.0);
         assert_eq!(t.som.abaixar_db, -9.0);
+    }
+
+    #[test]
+    fn pacote_muda_so_o_que_traz_e_recusa_texto_ilegivel() {
+        let t = com_pacote("[radius]\ncard = 2\n[type]\nfamily = \"Outra\"\n").unwrap();
+        assert_eq!(t.raio.card, 2.0);
+        assert_eq!(t.tipo.familia, "Outra");
+        assert_eq!(t.tipo.body.tamanho, 14.0, "o resto continua o padrão");
+        assert!(com_pacote("[theme.dark]\ntext = \"#16181D\"\n").is_err());
+        assert!(com_pacote("isto não é toml [").is_err());
     }
 
     #[test]

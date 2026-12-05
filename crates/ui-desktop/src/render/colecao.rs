@@ -1,0 +1,1866 @@
+//! As telas da coleção (R2.3): álbuns, artistas, gêneros, faixas e pastas, com os detalhes de álbum,
+//! artista e gênero por cima. Listas longas são virtuais (`uniform_list`): só o que aparece é
+//! desenhado, e as capas das grades vêm de miniaturas de 256 px num cache com limite.
+
+use std::rc::Rc;
+use std::time::Instant;
+
+use core_library::colecao::{
+    ALBUM_DESCONHECIDO, ARTISTA_DESCONHECIDO, ColunaFaixa, GENERO_DESCONHECIDO, OrdemAlbum, TipoArtista, nome_da_pasta,
+};
+use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
+
+use super::*;
+use crate::app::Detalhe;
+
+/// Menor largura de um cartão de álbum; a grade usa quantas colunas couberem.
+const CARTAO_MIN: f32 = 172.0;
+const VAO: f32 = 22.0;
+/// Altura do texto embaixo da capa (título + artista).
+const TEXTO_CARTAO: f32 = 54.0;
+const LINHA_FAIXA: f32 = 44.0;
+const LINHA_ARTISTA: f32 = 64.0;
+const ALTURA_GENERO: f32 = 104.0;
+
+fn pulso() -> f32 {
+    use std::sync::OnceLock;
+    static T0: OnceLock<Instant> = OnceLock::new();
+    let t = T0.get_or_init(Instant::now).elapsed().as_secs_f32();
+    0.5 + 0.5 * (t * 3.2).sin()
+}
+
+/// Cor estável de um nome (avatar de artista, ladrilho de gênero): matiz do hash, em OKLCH.
+fn cor_do_nome(nome: &str, l: f32, c: f32) -> Cor {
+    cor_do_nome_girada(nome, l, c, 0.0)
+}
+
+/// Igual a [`cor_do_nome`], com a matiz girada `graus`: os degradês ficam numa família só.
+fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
+    let mut h: u32 = 2_166_136_261;
+    for b in nome.to_lowercase().bytes() {
+        h = (h ^ u32::from(b)).wrapping_mul(16_777_619);
+    }
+    let ang = ((h % 360) as f32 + graus) * std::f32::consts::PI / 180.0;
+    cor::de_oklab([l, c * ang.cos(), c * ang.sin()], 1.0)
+}
+
+fn iniciais(nome: &str) -> String {
+    let v: Vec<char> = nome
+        .split_whitespace()
+        .filter_map(|p| p.chars().find(|c| c.is_alphanumeric()))
+        .take(2)
+        .collect();
+    if v.is_empty() {
+        "?".into()
+    } else {
+        v.into_iter().flat_map(char::to_uppercase).collect()
+    }
+}
+
+fn duracao_longa(ms: u64) -> String {
+    let min = ms / 60_000;
+    if min >= 60 {
+        format!("{} h {} min", min / 60, min % 60)
+    } else {
+        format!("{min} min")
+    }
+}
+
+fn plural(n: usize, um: &str, varios: &str) -> String {
+    format!("{} {}", formatar_num(n as u64), if n == 1 { um } else { varios })
+}
+
+impl Casca {
+    /// Entrada das telas da coleção.
+    pub(super) fn tela_colecao(
+        &mut self,
+        tl: Tela,
+        p: f32,
+        v: &V,
+        largura: f32,
+        altura: f32,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let Some(c) = self.colecao.clone() else {
+            return self.esqueleto(tl, p, v, largura);
+        };
+        if c.faixas.is_empty() {
+            return self.colecao_vazia(tl, p, v, cx);
+        }
+        let largura_util = largura - 74.0;
+        if let Some(d) = self.detalhe {
+            let pd = self.v("detalhe", 1.0).clamp(0.0, 1.0);
+            let corpo = match d {
+                Detalhe::Album(a) => self.detalhe_album(a, v, cx),
+                Detalhe::Artista(tp, a) => self.detalhe_artista(tp, a, v, largura_util, cx),
+                Detalhe::Genero(g) => self.detalhe_genero(g, v, largura_util, cx),
+            };
+            return div()
+                .size_full()
+                .relative()
+                .left(px(20.0 * (1.0 - pd)))
+                .opacity(suave(0.0, 0.8, pd))
+                .child(corpo);
+        }
+        let _ = altura;
+        match tl {
+            Tela::Albuns => self.tela_albuns(p, v, largura_util, cx),
+            Tela::Artistas => self.tela_artistas(p, v, cx),
+            Tela::Generos => self.tela_generos(p, v, largura_util, cx),
+            Tela::Faixas => self.tela_faixas(p, v, cx),
+            _ => self.tela_pastas(p, v, cx),
+        }
+    }
+
+    // ------------------------------------------------------------------ peças comuns
+
+    fn campo_filtro(&self, v: &V) -> Div {
+        div()
+            .w(px(260.0))
+            .h(px(36.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .child(ico("list-filter", 15.0, v.tenue()))
+            .child(
+                div().flex_1().min_w_0().child(
+                    Input::new(&self.filtro)
+                        .appearance(false)
+                        .bordered(false)
+                        .cleanable(true),
+                ),
+            )
+    }
+
+    /// Título, subtítulo e os controles da direita.
+    fn topo(&self, titulo: &str, sub: String, controles: Vec<AnyElement>, p: f32, v: &V) -> Div {
+        Self::entrar(
+            div()
+                .flex()
+                .items_end()
+                .justify_between()
+                .gap(px(16.0))
+                .pb(px(20.0))
+                .child(Self::cabecalho(titulo, &sub, v))
+                .child(div().flex().items_center().gap(px(10.0)).children(controles)),
+            0,
+            p,
+        )
+    }
+
+    fn segmentado<T: Copy + PartialEq + 'static>(
+        &mut self,
+        id: &'static str,
+        opcoes: &[(T, &'static str)],
+        atual: T,
+        acao: impl Fn(T) -> Acao + 'static,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        const W: f32 = 92.0;
+        let i_atual = opcoes.iter().position(|(o, _)| *o == atual).unwrap_or(0) as f32;
+        let mola = format!("seg_{id}");
+        self.alvo(&mola, "smooth", i_atual);
+        let x = self.v(&mola, i_atual);
+        let acao = Rc::new(acao);
+        let mut seg = div()
+            .relative()
+            .flex()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .child(
+                div()
+                    .absolute()
+                    .top(px(3.0))
+                    .left(px(3.0 + W * x))
+                    .w(px(W))
+                    .h(px(28.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .bg(v.sup())
+                    .shadow(sombra(2, self.escuro())),
+            );
+        for (i, (o, nome)) in opcoes.iter().enumerate() {
+            let sel = *o == atual;
+            let o = *o;
+            let acao = acao.clone();
+            seg = seg.child(
+                tipo(div(), t().tipo.callout)
+                    .id((id, i))
+                    .relative()
+                    .w(px(W))
+                    .h(px(28.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(*nome)
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao(o), w, cx))),
+            );
+        }
+        seg
+    }
+
+    /// Lista vazia por causa do filtro.
+    fn sem_resultado(&mut self, q: &str, v: &V, cx: &mut Context<Self>) -> Div {
+        let limpar = self.botao(
+            "limpar_filtro",
+            Some("circle-x"),
+            "Limpar filtro",
+            false,
+            v,
+            cx,
+            Acao::LimparFiltro,
+        );
+        let buscar = self.botao(
+            "buscar_tudo",
+            Some("search"),
+            "Buscar em tudo",
+            false,
+            v,
+            cx,
+            Acao::AbrirPaleta,
+        );
+        div()
+            .pt(px(64.0))
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap(px(12.0))
+            .child(
+                div()
+                    .size(px(64.0))
+                    .rounded_full()
+                    .bg(v.ac_a(0.10))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico("search", 26.0, v.ac())),
+            )
+            .child(tipo(div(), t().tipo.headline).child(format!("Nada com “{q}”")))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .text_color(v.fraco())
+                    .child("O filtro olha título, artista e álbum, sem acento."),
+            )
+            .child(div().mt(px(4.0)).flex().gap(px(10.0)).child(limpar).child(buscar))
+    }
+
+    fn colecao_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let b = self.botao(
+            "vazia_config",
+            Some("folder-open"),
+            "Escolher pastas",
+            true,
+            v,
+            cx,
+            Acao::Ir(Tela::Config),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(24.0))
+            .child(Self::entrar(Self::cabecalho(tl.nome(), "", v), 0, p))
+            .child(Self::entrar(
+                div()
+                    .mt(px(48.0))
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .gap(px(14.0))
+                    .child(
+                        div()
+                            .size(px(72.0))
+                            .rounded_full()
+                            .bg(v.ac_a(0.12))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico(tl.icone(), 30.0, v.ac())),
+                    )
+                    .child(tipo(div(), t().tipo.headline).child("Sua coleção está vazia"))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .text_color(v.fraco())
+                            .child("Diga onde está a sua música e ela aparece aqui, já organizada."),
+                    )
+                    .child(div().mt(px(6.0)).child(b)),
+                1,
+                p,
+            ))
+    }
+
+    /// Enquanto a coleção monta: cartões que pulsam no lugar dos de verdade.
+    fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
+        let a = 0.35 + 0.35 * pulso();
+        let base = hsla(com_alfa(v.p.text, 0.06 + 0.04 * a));
+        let cols = (((largura - 74.0) + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+        let w = ((largura - 74.0) - VAO * (cols as f32 - 1.0)) / cols as f32;
+        let mut grade = div().flex().flex_wrap().gap(px(VAO));
+        for i in 0..cols * 2 {
+            grade = grade.child(Self::entrar(
+                div()
+                    .w(px(w))
+                    .flex()
+                    .flex_col()
+                    .gap(px(8.0))
+                    .child(div().size(px(w)).rounded(px(t().raio.card)).bg(base))
+                    .child(div().w(px(w * 0.7)).h(px(12.0)).rounded(px(4.0)).bg(base))
+                    .child(div().w(px(w * 0.45)).h(px(10.0)).rounded(px(4.0)).bg(base)),
+                i + 1,
+                p,
+            ));
+        }
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(20.0))
+            .child(Self::entrar(Self::cabecalho(tl.nome(), "Montando a coleção…", v), 0, p))
+            .child(grade)
+    }
+
+    fn capa_pulsando(lado: f32, raio: f32, v: &V) -> AnyElement {
+        let a = 0.35 + 0.35 * pulso();
+        div()
+            .size(px(lado))
+            .rounded(px(raio))
+            .bg(hsla(com_alfa(v.p.text, 0.05 + 0.05 * a)))
+            .into_any_element()
+    }
+
+    /// Capa de grade: miniatura de 256 px pelo cache com limite; esqueleto enquanto não fica pronta.
+    fn capa_grade_el(&mut self, hash: Option<&str>, lado: f32, raio: f32, v: &V, cx: &mut Context<Self>) -> AnyElement {
+        let Some(h) = hash else {
+            return div()
+                .size(px(lado))
+                .rounded(px(raio))
+                .bg(hsla(v.p.surface_raised))
+                .border_1()
+                .border_color(hsla(com_alfa(v.p.outline, 0.5)))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(ico("disc-3", lado * 0.36, v.tenue()))
+                .into_any_element();
+        };
+        match self.capa_grade(h, cx) {
+            Some(caminho) => {
+                let vv = *v;
+                img(caminho)
+                    .size(px(lado))
+                    .rounded(px(raio))
+                    .object_fit(ObjectFit::Cover)
+                    .with_loading(move || Self::capa_pulsando(lado, raio, &vv))
+                    .into_any_element()
+            }
+            None => Self::capa_pulsando(lado, raio, v),
+        }
+    }
+
+    // ------------------------------------------------------------------ álbuns
+
+    fn botao_ordem(&mut self, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let h = self.v("h_ordem", 0.0);
+        let aberto = self.menu_ordem;
+        tipo(div(), t().tipo.callout)
+            .id("ordem")
+            .h(px(36.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(cor::misturar(
+                v.p.surface_raised,
+                v.acento,
+                0.06 * h + if aberto { 0.08 } else { 0.0 },
+            )))
+            .border_1()
+            .border_color(if aberto { v.ac_a(0.6) } else { v.borda() })
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .cursor_pointer()
+            .child(ico("arrow-up-down", 15.0, v.fraco()))
+            .child(self.ordem_albuns.nome())
+            .child(ico(if aberto { "chevron-up" } else { "chevron-down" }, 14.0, v.tenue()))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_ordem", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMenuOrdem, w, cx)))
+    }
+
+    /// O menu de ordem, por cima da grade (cresce do botão).
+    fn menu_ordem_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let m = self.v("menu_ordem", 0.0);
+        if m < 0.01 && !self.menu_ordem {
+            return None;
+        }
+        let atual = self.ordem_albuns;
+        let mut lista = div()
+            .id("menu_ordem")
+            .absolute()
+            .top(px(62.0 - 8.0 * (1.0 - m)))
+            .right(px(0.0))
+            .w(px(232.0))
+            .p(px(6.0))
+            .rounded(px(t().raio.medium + 2.0))
+            .bg(hsla(v.p.surface_overlay))
+            .border_1()
+            .border_color(v.borda())
+            .shadow(sombra(4, self.escuro()))
+            .opacity(m.clamp(0.0, 1.0))
+            .flex()
+            .flex_col()
+            .occlude();
+        for (i, o) in OrdemAlbum::TODAS.into_iter().enumerate() {
+            let sel = o == atual;
+            let chave = format!("h_ord{i}");
+            let h = self.v(&chave, 0.0);
+            lista = lista.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("ord", i))
+                    .h(px(34.0))
+                    .px(px(10.0))
+                    .rounded(px(t().raio.small))
+                    .bg(v.ac_a(0.10 * h))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 450.0 }))
+                    .child(o.nome())
+                    .when(sel, |d| d.child(ico("check", 15.0, v.ac())))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::OrdemAlbuns(o), w, cx))),
+            );
+        }
+        Some(lista.into_any_element())
+    }
+
+    fn tela_albuns(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        let lista = self.vista_albuns();
+        let total = self.colecao.as_ref().map_or(0, |c| c.albuns.len());
+        let q = self.filtro_de(Tela::Albuns);
+        let sub = if q.is_empty() {
+            plural(total, "álbum", "álbuns")
+        } else {
+            format!(
+                "{} de {}",
+                formatar_num(lista.len() as u64),
+                plural(total, "álbum", "álbuns")
+            )
+        };
+        let controles = vec![
+            self.campo_filtro(v).into_any_element(),
+            self.botao_ordem(v, cx).into_any_element(),
+        ];
+        let topo = self.topo("Álbuns", sub, controles, p, v);
+        let menu = self.menu_ordem_vista(v, cx);
+        let corpo = if lista.is_empty() {
+            self.sem_resultado(&q, v, cx).into_any_element()
+        } else {
+            let cols = ((largura + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+            let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
+            let linhas = lista.len().div_ceil(cols);
+            let vv = *v;
+            uniform_list(
+                "grade_albuns",
+                linhas,
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|l| {
+                        let mut linha = div().w_full().flex().gap(px(VAO)).pb(px(VAO));
+                        for i in l * cols..((l + 1) * cols).min(lista.len()) {
+                            linha = linha.child(me.cartao_album(lista[i], w, &vv, cx));
+                        }
+                        linha
+                    })
+                    .collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("albuns"))
+            .size_full()
+            .opacity(suave(0.15, 0.9, p))
+            .into_any_element()
+        };
+        div()
+            .size_full()
+            .relative()
+            .flex()
+            .flex_col()
+            .child(topo)
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .image_cache(self.capas_lru.clone())
+                    .child(corpo),
+            )
+            .children(menu)
+    }
+
+    /// Cartão de álbum: sobe e ganha sombra no hover; o botão de tocar aparece sobre a capa.
+    fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let Some(c) = self.colecao.clone() else {
+            return div().id(("alb", ai));
+        };
+        let a = &c.albuns[ai];
+        let chave = format!("ha{ai}");
+        let h = self.v(&chave, 0.0);
+        let tocando = self
+            .atual
+            .as_ref()
+            .is_some_and(|f| a.faixas.iter().any(|&i| c.faixas[i].id == f.id));
+        let raio = t().raio.card;
+        let capa = self.capa_grade_el(a.capa.as_deref(), w, raio, v, cx);
+        let chave_play = format!("hp{ai}");
+        let hp = self.v(&chave_play, 0.0);
+        let play = div()
+            .id(("play_alb", ai))
+            .absolute()
+            .right(px(10.0))
+            .bottom(px(10.0 - 6.0 * (1.0 - h)))
+            .size(px(44.0 + 4.0 * hp))
+            .rounded_full()
+            .bg(hsla(cor::misturar(v.acento, v.sobre_ui, 0.08 * hp)))
+            .shadow(vec![
+                BoxShadow::new(px(0.0), px(4.0), hsla([0.0, 0.0, 0.0, 0.35])).blur_radius(px(12.0)),
+            ])
+            .opacity(h)
+            .flex()
+            .items_center()
+            .justify_center()
+            .cursor_pointer()
+            .child(ico("play", 18.0, V::h(v.sobre_ui)))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hp{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                cx.stop_propagation();
+                me.executar(
+                    &Acao::TocarAlbum {
+                        album: ai,
+                        aleatorio: false,
+                    },
+                    w,
+                    cx,
+                );
+            }));
+        let sub = if a.ano > 0 {
+            format!("{} · {}", a.artista, a.ano)
+        } else {
+            a.artista.clone()
+        };
+        div()
+            .id(("alb", ai))
+            .w(px(w))
+            .flex()
+            .flex_col()
+            .gap(px(8.0))
+            .cursor_pointer()
+            .child(
+                div()
+                    .relative()
+                    .top(px(-4.0 * h))
+                    .rounded(px(raio))
+                    .shadow(sombra(if h > 0.3 { 3 } else { 1 }, self.escuro()))
+                    .child(capa)
+                    .child(play)
+                    .when(tocando, |d| {
+                        d.child(
+                            div()
+                                .absolute()
+                                .left(px(10.0))
+                                .top(px(10.0))
+                                .px(px(8.0))
+                                .h(px(24.0))
+                                .rounded_full()
+                                .bg(v.ac())
+                                .flex()
+                                .items_center()
+                                .gap(px(4.0))
+                                .child(ico("audio-lines", 13.0, V::h(v.sobre_ui))),
+                        )
+                    }),
+            )
+            .child(
+                div()
+                    .h(px(TEXTO_CARTAO - 8.0))
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .font_weight(peso(600.0))
+                            .text_color(if tocando { v.ac() } else { v.texto() })
+                            .truncate()
+                            .child(a.titulo.clone()),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.fraco())
+                            .truncate()
+                            .child(sub),
+                    ),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("ha{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)))
+    }
+
+    /// Grade de álbuns sem virtualizar (detalhes de artista e gênero, poucos itens).
+    fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let cols = ((largura + VAO) / (CARTAO_MIN + VAO)).floor().max(2.0) as usize;
+        let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
+        let mut g = div().flex().flex_wrap().gap(px(VAO));
+        for &a in albuns {
+            g = g.child(self.cartao_album(a, w, v, cx));
+        }
+        g.image_cache(self.capas_lru.clone())
+    }
+
+    // ------------------------------------------------------------------ detalhe de álbum
+
+    fn botao_voltar(&mut self, rotulo: &str, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let h = self.v("h_voltar", 0.0);
+        tipo(div(), t().tipo.callout)
+            .id("voltar")
+            .h(px(32.0))
+            .pl(px(6.0))
+            .pr(px(12.0))
+            .rounded_full()
+            .bg(v.ac_a(0.08 * h))
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .cursor_pointer()
+            .text_color(v.fraco())
+            .child(
+                div()
+                    .relative()
+                    .left(px(-2.0 * h))
+                    .child(ico("chevron-left", 18.0, v.fraco())),
+            )
+            .child(rotulo.to_owned())
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_voltar", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Voltar, w, cx)))
+    }
+
+    fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
+        tipo(div(), t().tipo.micro)
+            .px(px(8.0))
+            .h(px(22.0))
+            .rounded_full()
+            .flex()
+            .items_center()
+            .font_features(tnum())
+            .when(destaque, |d| d.bg(v.ac_a(0.16)).text_color(v.ac()))
+            .when(!destaque, |d| {
+                d.bg(hsla(com_alfa(v.p.text, 0.07))).text_color(v.fraco())
+            })
+            .child(texto.into())
+    }
+
+    fn detalhe_album(&mut self, ai: usize, v: &V, cx: &mut Context<Self>) -> Div {
+        let Some(c) = self.colecao.clone() else {
+            return div();
+        };
+        let Some(a) = c.albuns.get(ai) else {
+            return div();
+        };
+        let voltar = self.botao_voltar(self.tela.nome(), v, cx);
+        let tocar = self.botao(
+            "alb_tocar",
+            Some("play"),
+            "Tocar",
+            true,
+            v,
+            cx,
+            Acao::TocarAlbum {
+                album: ai,
+                aleatorio: false,
+            },
+        );
+        let aleat = self.botao(
+            "alb_aleat",
+            Some("shuffle"),
+            "Aleatório",
+            false,
+            v,
+            cx,
+            Acao::TocarAlbum {
+                album: ai,
+                aleatorio: true,
+            },
+        );
+        let artista_idx = c
+            .artistas(TipoArtista::Album)
+            .iter()
+            .position(|x| x.nome.eq_ignore_ascii_case(&a.artista));
+        let h_art = self.v("h_art", 0.0);
+        let artista = tipo(div(), t().tipo.headline)
+            .id("alb_artista")
+            .text_color(cor_mix(v.p.text_muted, v.acento, h_art))
+            .when(artista_idx.is_some(), |d| d.cursor_pointer())
+            .child(a.artista.clone())
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_art", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                if let Some(i) = artista_idx {
+                    me.tela = Tela::Artistas;
+                    me.alvo("indicador", "smooth", Tela::Artistas.ordem() as f32);
+                    me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
+                }
+            }));
+        let mut meta = vec![];
+        if a.ano > 0 {
+            meta.push(a.ano.to_string());
+        }
+        meta.push(plural(a.faixas.len(), "faixa", "faixas"));
+        meta.push(duracao_longa(a.duracao_ms));
+        let fundo = a.capa.as_deref().and_then(|h| self.fundo_de(h, cx));
+        let ids: Rc<Vec<i64>> = Rc::new(a.faixas.iter().map(|&i| c.faixas[i].id).collect());
+        let tocando_id = self.atual.as_ref().map(|f| f.id);
+        let tocando = self.inst.estado == Estado::Tocando;
+
+        let mut faixas = div().flex().flex_col().mt(px(28.0));
+        let mut disco_atual = u32::MAX;
+        for (pos, &fi) in a.faixas.iter().enumerate() {
+            let f = &c.faixas[fi];
+            if a.discos > 1 && f.disco != disco_atual {
+                disco_atual = f.disco;
+                faixas = faixas.child(
+                    tipo(div(), t().tipo.micro)
+                        .pt(px(if pos == 0 { 0.0 } else { 18.0 }))
+                        .pb(px(6.0))
+                        .px(px(12.0))
+                        .text_color(v.tenue())
+                        .flex()
+                        .items_center()
+                        .gap(px(6.0))
+                        .child(ico("disc-3", 13.0, v.tenue()))
+                        .child(format!("DISCO {}", f.disco.max(1))),
+                );
+            }
+            let mostrar_artista = f.artistas_texto() != a.artista;
+            faixas = faixas.child(self.linha_faixa_album(
+                fi,
+                pos,
+                ids.clone(),
+                tocando_id == Some(f.id),
+                tocando,
+                mostrar_artista,
+                v,
+                cx,
+            ));
+        }
+
+        let cabeca =
+            div()
+                .flex()
+                .items_end()
+                .gap(px(28.0))
+                .child(
+                    div()
+                        .rounded(px(t().raio.large))
+                        .shadow(sombra(4, self.escuro()))
+                        .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .gap(px(6.0))
+                        .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(
+                            if a.titulo == ALBUM_DESCONHECIDO {
+                                "FAIXAS SEM ÁLBUM"
+                            } else {
+                                "ÁLBUM"
+                            },
+                        ))
+                        .child(tipo(div(), t().tipo.display).line_clamp(2).child(a.titulo.clone()))
+                        .child(artista)
+                        .child(
+                            div()
+                                .mt(px(4.0))
+                                .flex()
+                                .flex_wrap()
+                                .items_center()
+                                .gap(px(8.0))
+                                .child(
+                                    tipo(div(), t().tipo.callout)
+                                        .text_color(v.fraco())
+                                        .font_features(tnum())
+                                        .child(meta.join(" · ")),
+                                )
+                                .when(!a.qualidade.is_empty(), |d| {
+                                    d.child(Self::selo(a.qualidade.clone(), false, v))
+                                })
+                                .when(a.hi_res, |d| d.child(Self::selo("Hi-Res", true, v))),
+                        )
+                        .child(div().mt(px(14.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
+                );
+
+        let mut raiz = div().size_full().relative();
+        if let Some(f) = fundo {
+            raiz = raiz.child(
+                div()
+                    .absolute()
+                    .top(px(-36.0))
+                    .left(px(-36.0))
+                    .right(px(-36.0))
+                    .h(px(380.0))
+                    .overflow_hidden()
+                    .child(img(f).w_full().h(px(380.0)).object_fit(ObjectFit::Cover).opacity(0.45))
+                    .child(
+                        div()
+                            .absolute()
+                            .top_0()
+                            .left_0()
+                            .size_full()
+                            .bg(gpui_kit::linear_gradient(
+                                180.0,
+                                gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.25)), 0.0),
+                                gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
+                            )),
+                    ),
+            );
+        }
+        raiz.child(
+            div()
+                .id("det_album")
+                .relative()
+                .size_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .child(div().pb(px(18.0)).child(voltar))
+                .child(cabeca)
+                .child(faixas)
+                .child(div().h(px(24.0))),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn linha_faixa_album(
+        &mut self,
+        fi: usize,
+        pos: usize,
+        ids: Rc<Vec<i64>>,
+        esta_tocando: bool,
+        tocando: bool,
+        mostrar_artista: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let Some(c) = self.colecao.clone() else {
+            return div().id(("fa", fi));
+        };
+        let f = &c.faixas[fi];
+        let chave = format!("hf{fi}");
+        let h = self.v(&chave, 0.0);
+        let num: AnyElement = if esta_tocando && tocando {
+            ico("audio-lines", 16.0, v.ac()).into_any_element()
+        } else if h > 0.5 {
+            ico("play", 15.0, v.texto()).into_any_element()
+        } else {
+            tipo(div(), t().tipo.callout)
+                .font_features(tnum())
+                .text_color(if esta_tocando { v.ac() } else { v.tenue() })
+                .child(if f.numero > 0 {
+                    f.numero.to_string()
+                } else {
+                    "–".into()
+                })
+                .into_any_element()
+        };
+        div()
+            .id(("fa", fi))
+            .h(px(LINHA_FAIXA + 4.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(if esta_tocando {
+                v.ac_a(0.10 + 0.04 * h)
+            } else {
+                hsla(com_alfa(v.p.text, 0.05 * h))
+            })
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .cursor_pointer()
+            .child(div().w(px(28.0)).flex().justify_center().child(num))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(if esta_tocando { 600.0 } else { 450.0 }))
+                            .text_color(if esta_tocando { v.ac() } else { v.texto() })
+                            .truncate()
+                            .child(f.titulo_ou_arquivo().to_owned()),
+                    )
+                    .when(mostrar_artista, |d| {
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .text_color(v.fraco())
+                                .truncate()
+                                .child(f.artistas_texto()),
+                        )
+                    }),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .text_color(v.tenue())
+                    .font_features(tnum())
+                    .child(f.qualidade()),
+            )
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .w(px(52.0))
+                    .flex()
+                    .justify_end()
+                    .font_features(tnum())
+                    .text_color(v.fraco())
+                    .child(tempo(f.duracao_ms as f64 / 1000.0)),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hf{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(
+                    &Acao::TocarIds {
+                        ids: ids.to_vec(),
+                        inicio: pos,
+                        aleatorio: false,
+                    },
+                    w,
+                    cx,
+                );
+            }))
+    }
+
+    /// Fundo desfocado de uma capa (gerado uma vez em segundo plano, como o do "tocando agora").
+    fn fundo_de(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
+        if let Some(d) = self.derivados.get(hash) {
+            return d.fundo.clone();
+        }
+        let f = crate::capa::fundo(&self.dir_capas, hash);
+        if f.exists() {
+            return Some(f);
+        }
+        let chave = format!("fundo:{hash}");
+        if self.grades.contains_key(&chave) {
+            return None;
+        }
+        self.grades.insert(chave, None);
+        let dir = self.dir_capas.clone();
+        let h = hash.to_owned();
+        let croma = t().croma_min;
+        cx.spawn(async move |this, cx| {
+            let h2 = h.clone();
+            let d = cx
+                .background_executor()
+                .spawn(async move { crate::capa::derivar(&dir, &h2, croma) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.derivados.insert(h, d);
+                cx.notify();
+            });
+        })
+        .detach();
+        None
+    }
+
+    // ------------------------------------------------------------------ artistas
+
+    fn avatar(nome: &str, lado: f32) -> Div {
+        let fundo = cor_do_nome_girada(nome, 0.56, 0.10, 20.0);
+        let topo = cor_do_nome(nome, 0.70, 0.12);
+        div()
+            .size(px(lado))
+            .flex_none()
+            .rounded_full()
+            .bg(gpui_kit::linear_gradient(
+                135.0,
+                gpui_kit::linear_color_stop(hsla(topo), 0.0),
+                gpui_kit::linear_color_stop(hsla(fundo), 1.0),
+            ))
+            .flex()
+            .items_center()
+            .justify_center()
+            .text_size(px(lado * 0.36))
+            .font_weight(peso(600.0))
+            .text_color(hsla(cor::sobre(fundo)))
+            .child(if nome.is_empty() { "?".into() } else { iniciais(nome) })
+    }
+
+    fn tela_artistas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let tipo_a = self.tipo_artista;
+        let lista = self.vista_artistas();
+        let total = self.colecao.as_ref().map_or(0, |c| c.artistas(tipo_a).len());
+        let q = self.filtro_de(Tela::Artistas);
+        let sub = if q.is_empty() {
+            plural(total, "artista", "artistas")
+        } else {
+            format!(
+                "{} de {}",
+                formatar_num(lista.len() as u64),
+                plural(total, "artista", "artistas")
+            )
+        };
+        let seg = self.segmentado(
+            "tipo_artista",
+            &[
+                (TipoArtista::Faixa, "Da faixa"),
+                (TipoArtista::Album, "Do álbum"),
+                (TipoArtista::Todos, "Todos"),
+            ],
+            tipo_a,
+            Acao::MostrarArtistas,
+            v,
+            cx,
+        );
+        let controles = vec![self.campo_filtro(v).into_any_element(), seg.into_any_element()];
+        let topo = self.topo("Artistas", sub, controles, p, v);
+        let corpo = if lista.is_empty() {
+            self.sem_resultado(&q, v, cx).into_any_element()
+        } else {
+            let vv = *v;
+            uniform_list(
+                "lista_artistas",
+                lista.len(),
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|i| me.linha_artista(tipo_a, lista[i], &vv, cx)).collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("artistas"))
+            .size_full()
+            .opacity(suave(0.15, 0.9, p))
+            .into_any_element()
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(topo)
+            .child(div().flex_1().min_h_0().child(corpo))
+    }
+
+    fn linha_artista(&mut self, tipo_a: TipoArtista, ai: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let Some(c) = self.colecao.clone() else {
+            return div().id(("art", ai));
+        };
+        let a = &c.artistas(tipo_a)[ai];
+        let nome = if a.nome.is_empty() {
+            ARTISTA_DESCONHECIDO.to_owned()
+        } else {
+            a.nome.clone()
+        };
+        let chave = format!("hr{ai}");
+        let h = self.v(&chave, 0.0);
+        div()
+            .id(("art", ai))
+            .w_full()
+            .h(px(LINHA_ARTISTA))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.05 * h)))
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .cursor_pointer()
+            .child(Self::avatar(&a.nome, 44.0))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(600.0))
+                            .truncate()
+                            .child(nome),
+                    )
+                    .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(format!(
+                        "{} · {}",
+                        plural(a.albuns.len(), "álbum", "álbuns"),
+                        plural(a.faixas.len(), "faixa", "faixas")
+                    ))),
+            )
+            .child(
+                div()
+                    .relative()
+                    .left(px(-6.0 * (1.0 - h)))
+                    .opacity(h)
+                    .child(ico("chevron-right", 18.0, v.tenue())),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hr{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtista(tipo_a, ai), w, cx)))
+    }
+
+    fn detalhe_artista(&mut self, tipo_a: TipoArtista, ai: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(c) = self.colecao.clone() else {
+            return div();
+        };
+        let Some(a) = c.artistas(tipo_a).get(ai) else {
+            return div();
+        };
+        let nome = if a.nome.is_empty() {
+            ARTISTA_DESCONHECIDO.to_owned()
+        } else {
+            a.nome.clone()
+        };
+        let voltar = self.botao_voltar(Tela::Artistas.nome(), v, cx);
+        let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
+        let tocar = self.botao(
+            "art_tocar",
+            Some("play"),
+            "Tocar",
+            true,
+            v,
+            cx,
+            Acao::TocarIds {
+                ids: ids.clone(),
+                inicio: 0,
+                aleatorio: false,
+            },
+        );
+        let aleat = self.botao(
+            "art_aleat",
+            Some("shuffle"),
+            "Aleatório",
+            false,
+            v,
+            cx,
+            Acao::TocarIds {
+                ids,
+                inicio: 0,
+                aleatorio: true,
+            },
+        );
+        let albuns = c.albuns_do_artista(a);
+        let grade = self.grade_simples(&albuns, largura, v, cx);
+        div().size_full().child(
+            div()
+                .id("det_artista")
+                .size_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .child(div().pb(px(18.0)).child(voltar))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(24.0))
+                        .child(
+                            div()
+                                .rounded_full()
+                                .shadow(sombra(3, self.escuro()))
+                                .child(Self::avatar(&a.nome, 128.0)),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(6.0))
+                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child("ARTISTA"))
+                                .child(tipo(div(), t().tipo.display).child(nome))
+                                .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
+                                    "{} · {}",
+                                    plural(a.albuns.len(), "álbum", "álbuns"),
+                                    plural(a.faixas.len(), "faixa", "faixas")
+                                )))
+                                .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
+                        ),
+                )
+                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child("Álbuns"))
+                .child(grade)
+                .child(div().h(px(24.0))),
+        )
+    }
+
+    // ------------------------------------------------------------------ gêneros
+
+    fn tela_generos(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        let lista = self.vista_generos();
+        let total = self.colecao.as_ref().map_or(0, |c| c.generos.len());
+        let q = self.filtro_de(Tela::Generos);
+        let sub = if q.is_empty() {
+            plural(total, "gênero", "gêneros")
+        } else {
+            format!(
+                "{} de {}",
+                formatar_num(lista.len() as u64),
+                plural(total, "gênero", "gêneros")
+            )
+        };
+        let controles = vec![self.campo_filtro(v).into_any_element()];
+        let topo = self.topo("Gêneros", sub, controles, p, v);
+        let corpo = if lista.is_empty() {
+            self.sem_resultado(&q, v, cx).into_any_element()
+        } else {
+            let cols = ((largura + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
+            let w = (largura - 16.0 * (cols as f32 - 1.0)) / cols as f32;
+            let linhas = lista.len().div_ceil(cols);
+            let vv = *v;
+            uniform_list(
+                "grade_generos",
+                linhas,
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|l| {
+                        let mut linha = div().w_full().flex().gap(px(16.0)).pb(px(16.0));
+                        for i in l * cols..((l + 1) * cols).min(lista.len()) {
+                            linha = linha.child(me.ladrilho_genero(lista[i], w, &vv, cx));
+                        }
+                        linha
+                    })
+                    .collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("generos"))
+            .size_full()
+            .opacity(suave(0.15, 0.9, p))
+            .into_any_element()
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(topo)
+            .child(div().flex_1().min_h_0().child(corpo))
+    }
+
+    fn ladrilho_genero(&mut self, gi: usize, w: f32, _v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let Some(c) = self.colecao.clone() else {
+            return div().id(("gen", gi));
+        };
+        let g = &c.generos[gi];
+        let nome = if g.nome.is_empty() {
+            GENERO_DESCONHECIDO.to_owned()
+        } else {
+            g.nome.clone()
+        };
+        let chave = format!("hg{gi}");
+        let h = self.v(&chave, 0.0);
+        let a = cor_do_nome(&nome, 0.52, 0.11);
+        let b = cor_do_nome_girada(&nome, 0.42, 0.10, 35.0);
+        let texto = cor::sobre(a);
+        div()
+            .id(("gen", gi))
+            .relative()
+            .top(px(-3.0 * h))
+            .w(px(w))
+            .h(px(ALTURA_GENERO))
+            .p(px(16.0))
+            .rounded(px(t().raio.card))
+            .overflow_hidden()
+            .bg(gpui_kit::linear_gradient(
+                135.0,
+                gpui_kit::linear_color_stop(hsla(cor::misturar(a, [1.0, 1.0, 1.0, 1.0], 0.08 * h)), 0.0),
+                gpui_kit::linear_color_stop(hsla(b), 1.0),
+            ))
+            .shadow(sombra(if h > 0.3 { 3 } else { 1 }, self.escuro()))
+            .flex()
+            .flex_col()
+            .justify_between()
+            .cursor_pointer()
+            .child(
+                tipo(div(), t().tipo.headline)
+                    .text_color(hsla(texto))
+                    .line_clamp(2)
+                    .child(nome),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .text_color(hsla(com_alfa(texto, 0.8)))
+                    .child(format!(
+                        "{} · {}",
+                        plural(g.albuns.len(), "álbum", "álbuns"),
+                        plural(g.faixas.len(), "faixa", "faixas")
+                    )),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hg{gi}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirGenero(gi), w, cx)))
+    }
+
+    fn detalhe_genero(&mut self, gi: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(c) = self.colecao.clone() else {
+            return div();
+        };
+        let Some(g) = c.generos.get(gi) else {
+            return div();
+        };
+        let nome = if g.nome.is_empty() {
+            GENERO_DESCONHECIDO.to_owned()
+        } else {
+            g.nome.clone()
+        };
+        let voltar = self.botao_voltar(Tela::Generos.nome(), v, cx);
+        let ids: Vec<i64> = g.faixas.iter().map(|&i| c.faixas[i].id).collect();
+        let tocar = self.botao(
+            "gen_tocar",
+            Some("play"),
+            "Tocar",
+            true,
+            v,
+            cx,
+            Acao::TocarIds {
+                ids: ids.clone(),
+                inicio: 0,
+                aleatorio: false,
+            },
+        );
+        let aleat = self.botao(
+            "gen_aleat",
+            Some("shuffle"),
+            "Aleatório",
+            false,
+            v,
+            cx,
+            Acao::TocarIds {
+                ids,
+                inicio: 0,
+                aleatorio: true,
+            },
+        );
+        let mut albuns = g.albuns.clone();
+        c.ordenar_albuns(&mut albuns, OrdemAlbum::Artista);
+        let grade = self.grade_simples(&albuns, largura, v, cx);
+        let a = cor_do_nome(&nome, 0.52, 0.11);
+        div().size_full().child(
+            div()
+                .id("det_genero")
+                .size_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .child(div().pb(px(18.0)).child(voltar))
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(6.0))
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(10.0))
+                                .child(div().size(px(12.0)).rounded_full().bg(hsla(a)))
+                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child("GÊNERO")),
+                        )
+                        .child(tipo(div(), t().tipo.display).child(nome))
+                        .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
+                            "{} · {}",
+                            plural(g.albuns.len(), "álbum", "álbuns"),
+                            plural(g.faixas.len(), "faixa", "faixas")
+                        )))
+                        .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
+                )
+                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child("Álbuns"))
+                .child(grade)
+                .child(div().h(px(24.0))),
+        )
+    }
+
+    // ------------------------------------------------------------------ faixas
+
+    fn cabecalho_coluna(
+        &mut self,
+        col: ColunaFaixa,
+        rotulo: &'static str,
+        largura: Option<f32>,
+        direita: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let ativa = self.coluna_faixas == col;
+        let chave = format!("hcol{}", col.chave());
+        let h = self.v(&chave, 0.0);
+        let seta = if self.faixas_desc { "arrow-down" } else { "arrow-up" };
+        let mut d = tipo(div(), t().tipo.micro)
+            .id(("col", col as usize))
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .cursor_pointer()
+            .text_color(if ativa {
+                v.texto()
+            } else {
+                cor_mix(v.p.text_faint, v.p.text, 0.6 * h)
+            })
+            .child(rotulo.to_uppercase())
+            .when(ativa, |d| d.child(ico(seta, 12.0, v.ac())));
+        d = match largura {
+            Some(w) => d.w(px(w)),
+            None => d.flex_1().min_w_0(),
+        };
+        if direita {
+            d = d.justify_end();
+        }
+        d.on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            me.alvo(&format!("hcol{}", col.chave()), "snappy", if *e { 1.0 } else { 0.0 });
+            cx.notify();
+        }))
+        .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)))
+    }
+
+    fn tela_faixas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let lista = self.vista_faixas();
+        let total = self.colecao.as_ref().map_or(0, |c| c.faixas.len());
+        let q = self.filtro_de(Tela::Faixas);
+        let dur: u64 = self
+            .colecao
+            .as_ref()
+            .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
+        let sub = if q.is_empty() {
+            format!("{} · {}", plural(total, "faixa", "faixas"), duracao_longa(dur))
+        } else {
+            format!(
+                "{} de {} · {}",
+                formatar_num(lista.len() as u64),
+                plural(total, "faixa", "faixas"),
+                duracao_longa(dur)
+            )
+        };
+        let ids: Rc<Vec<i64>> = Rc::new(
+            self.colecao
+                .as_ref()
+                .map(|c| lista.iter().map(|&i| c.faixas[i].id).collect())
+                .unwrap_or_default(),
+        );
+        let tocar = self.botao(
+            "fx_tocar",
+            Some("shuffle"),
+            "Aleatório",
+            false,
+            v,
+            cx,
+            Acao::TocarIds {
+                ids: ids.to_vec(),
+                inicio: 0,
+                aleatorio: true,
+            },
+        );
+        let controles = vec![self.campo_filtro(v).into_any_element(), tocar.into_any_element()];
+        let topo = self.topo("Faixas", sub, controles, p, v);
+        let cab = div()
+            .h(px(32.0))
+            .px(px(12.0))
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .border_b_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+            .child(div().w(px(28.0)))
+            .child(div().w(px(36.0)))
+            .child(self.cabecalho_coluna(ColunaFaixa::Titulo, "Título", None, false, v, cx))
+            .child(self.cabecalho_coluna(ColunaFaixa::Artista, "Artista", None, false, v, cx))
+            .child(self.cabecalho_coluna(ColunaFaixa::Album, "Álbum", None, false, v, cx))
+            .child(self.cabecalho_coluna(ColunaFaixa::Qualidade, "Qualidade", Some(104.0), false, v, cx))
+            .child(self.cabecalho_coluna(ColunaFaixa::Duracao, "Duração", Some(64.0), true, v, cx));
+        let corpo = if lista.is_empty() {
+            self.sem_resultado(&q, v, cx).into_any_element()
+        } else {
+            let vv = *v;
+            let lista2 = lista.clone();
+            uniform_list(
+                "tabela_faixas",
+                lista.len(),
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|i| me.linha_tabela(lista2[i], i, ids.clone(), &vv, cx)).collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("faixas"))
+            .size_full()
+            .opacity(suave(0.15, 0.9, p))
+            .into_any_element()
+        };
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(topo)
+            .child(Self::entrar(cab, 1, p))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .pt(px(4.0))
+                    .image_cache(self.capas_lru.clone())
+                    .child(corpo),
+            )
+    }
+
+    fn linha_tabela(
+        &mut self,
+        fi: usize,
+        pos: usize,
+        ids: Rc<Vec<i64>>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let Some(c) = self.colecao.clone() else {
+            return div().id(("tf", fi));
+        };
+        let f = &c.faixas[fi];
+        let al = &c.albuns[f.album_idx];
+        let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
+        let tocando = esta && self.inst.estado == Estado::Tocando;
+        let chave = format!("ht{fi}");
+        let h = self.v(&chave, 0.0);
+        let capa = self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx);
+        let num: AnyElement = if tocando {
+            ico("audio-lines", 15.0, v.ac()).into_any_element()
+        } else if h > 0.5 {
+            ico("play", 14.0, v.texto()).into_any_element()
+        } else {
+            tipo(div(), t().tipo.caption)
+                .font_features(tnum())
+                .text_color(if esta { v.ac() } else { v.tenue() })
+                .child(formatar_num(pos as u64 + 1))
+                .into_any_element()
+        };
+        let texto = |s: String, cor: Hsla| {
+            tipo(div(), t().tipo.callout)
+                .flex_1()
+                .min_w_0()
+                .truncate()
+                .text_color(cor)
+                .child(s)
+        };
+        div()
+            .id(("tf", fi))
+            .w_full()
+            .h(px(LINHA_FAIXA))
+            .px(px(12.0))
+            .rounded(px(t().raio.small + 2.0))
+            .bg(if esta {
+                v.ac_a(0.10 + 0.04 * h)
+            } else {
+                hsla(com_alfa(v.p.text, 0.05 * h))
+            })
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .cursor_pointer()
+            .child({
+                let ids = ids.clone();
+                div()
+                    .id(("tf_num", fi))
+                    .w(px(28.0))
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(num)
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        cx.stop_propagation();
+                        me.executar(
+                            &Acao::TocarIds {
+                                ids: ids.to_vec(),
+                                inicio: pos,
+                                aleatorio: false,
+                            },
+                            w,
+                            cx,
+                        );
+                    }))
+            })
+            .child(capa)
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .font_weight(peso(if esta { 600.0 } else { 500.0 }))
+                    .text_color(if esta { v.ac() } else { v.texto() })
+                    .child(f.titulo_ou_arquivo().to_owned()),
+            )
+            .child(texto(f.artistas_texto(), v.fraco()))
+            .child(texto(al.titulo.clone(), v.fraco()))
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .w(px(104.0))
+                    .font_features(tnum())
+                    .text_color(v.tenue())
+                    .child(f.qualidade()),
+            )
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .w(px(64.0))
+                    .flex()
+                    .justify_end()
+                    .font_features(tnum())
+                    .text_color(v.fraco())
+                    .child(tempo(f.duracao_ms as f64 / 1000.0)),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("ht{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+                // na linha, dois cliques tocam (um clique no número, que vira ▶ no hover, também)
+                if e.click_count() >= 2 {
+                    me.executar(
+                        &Acao::TocarIds {
+                            ids: ids.to_vec(),
+                            inicio: pos,
+                            aleatorio: false,
+                        },
+                        w,
+                        cx,
+                    );
+                }
+            }))
+    }
+
+    // ------------------------------------------------------------------ pastas
+
+    fn tela_pastas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let Some(c) = self.colecao.clone() else {
+            return div();
+        };
+        let atual = self.pasta_atual.clone();
+        // entradas: pastas (caminho, total) e depois faixas (índice)
+        let (pastas, faixas): (Vec<(String, usize)>, Vec<usize>) = match &atual {
+            None => (
+                c.pastas.raizes.iter().map(|r| (r.clone(), c.pastas.total(r))).collect(),
+                Vec::new(),
+            ),
+            Some(d) => (c.pastas.filhas(d), c.pastas.faixas(d).to_vec()),
+        };
+        let titulo = atual.as_deref().map_or("Pastas", nome_da_pasta).to_owned();
+        let sub = match &atual {
+            None => plural(pastas.len(), "pasta vigiada", "pastas vigiadas"),
+            Some(d) => format!(
+                "{} · {}",
+                plural(pastas.len(), "pasta", "pastas"),
+                plural(c.pastas.total(d), "faixa", "faixas")
+            ),
+        };
+        let mut controles = Vec::new();
+        if let Some(d) = &atual {
+            let ids: Vec<i64> = c.pastas.faixas_abaixo(d).iter().map(|&i| c.faixas[i].id).collect();
+            controles.push(
+                self.botao(
+                    "pasta_tocar",
+                    Some("play"),
+                    "Tocar pasta",
+                    true,
+                    v,
+                    cx,
+                    Acao::TocarIds {
+                        ids,
+                        inicio: 0,
+                        aleatorio: false,
+                    },
+                )
+                .into_any_element(),
+            );
+        }
+        let topo = self.topo(&titulo, sub, controles, p, v);
+        // trilha: Pastas › raiz › … › atual
+        let mut trilha = div().flex().items_center().gap(px(4.0)).pb(px(14.0)).flex_wrap();
+        if let Some(d) = &atual {
+            let raiz = c
+                .pastas
+                .raizes
+                .iter()
+                .filter(|r| std::path::Path::new(d).starts_with(std::path::Path::new(r.as_str())))
+                .max_by_key(|r| r.len())
+                .cloned();
+            let mut passos: Vec<String> = Vec::new();
+            let mut x = Some(std::path::Path::new(d));
+            while let Some(pp) = x {
+                passos.push(pp.to_string_lossy().to_string());
+                if raiz.as_deref() == Some(&*pp.to_string_lossy()) {
+                    break;
+                }
+                x = pp.parent();
+            }
+            passos.reverse();
+            trilha = trilha.child(self.passo_trilha("Pastas".into(), None, false, 0, v, cx));
+            let n = passos.len();
+            for (i, s) in passos.into_iter().enumerate() {
+                let nome = if i == 0 {
+                    s.clone()
+                } else {
+                    nome_da_pasta(&s).to_owned()
+                };
+                trilha = trilha
+                    .child(ico("chevron-right", 13.0, v.tenue()))
+                    .child(self.passo_trilha(nome, Some(s), i + 1 == n, i + 1, v, cx));
+            }
+        }
+        let n_pastas = pastas.len();
+        let total = n_pastas + faixas.len();
+        let ids: Rc<Vec<i64>> = Rc::new(faixas.iter().map(|&i| c.faixas[i].id).collect());
+        let pastas = Rc::new(pastas);
+        let faixas = Rc::new(faixas);
+        let vv = *v;
+        let corpo = uniform_list(
+            "lista_pastas",
+            total,
+            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                r.map(|i| {
+                    if i < n_pastas {
+                        let (d, n) = pastas[i].clone();
+                        me.linha_pasta(i, d, n, &vv, cx)
+                    } else {
+                        let k = i - n_pastas;
+                        me.linha_tabela(faixas[k], k, ids.clone(), &vv, cx)
+                    }
+                })
+                .collect()
+            }),
+        )
+        .track_scroll(&self.rolagem("pastas"))
+        .size_full()
+        .opacity(suave(0.15, 0.9, p));
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(topo)
+            .when(atual.is_some(), |d| d.child(trilha))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .image_cache(self.capas_lru.clone())
+                    .child(corpo),
+            )
+    }
+
+    fn passo_trilha(
+        &mut self,
+        nome: String,
+        destino: Option<String>,
+        ultimo: bool,
+        i: usize,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let chave = format!("htr{i}");
+        let h = self.v(&chave, 0.0);
+        tipo(div(), t().tipo.caption)
+            .id(("trilha", i))
+            .px(px(6.0))
+            .py(px(2.0))
+            .rounded(px(t().raio.small))
+            .bg(v.ac_a(if ultimo { 0.0 } else { 0.08 * h }))
+            .text_color(if ultimo { v.texto() } else { v.fraco() })
+            .font_weight(peso(if ultimo { 600.0 } else { 450.0 }))
+            .when(!ultimo, |d| d.cursor_pointer())
+            .child(nome)
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("htr{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                if !ultimo {
+                    me.executar(&Acao::AbrirPasta(destino.clone()), w, cx);
+                }
+            }))
+    }
+
+    fn linha_pasta(&mut self, i: usize, dir: String, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let chave = format!("hpa{i}");
+        let h = self.v(&chave, 0.0);
+        let raiz = self.pasta_atual.is_none();
+        let nome = if raiz {
+            dir.clone()
+        } else {
+            nome_da_pasta(&dir).to_owned()
+        };
+        div()
+            .id(("pasta", i))
+            .w_full()
+            .h(px(LINHA_FAIXA + 8.0))
+            .px(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.05 * h)))
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .cursor_pointer()
+            .child(
+                div()
+                    .size(px(36.0))
+                    .rounded(px(t().raio.small + 2.0))
+                    .bg(v.ac_a(0.10 + 0.06 * h))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(if raiz { "hard-drive" } else { "folder" }, 17.0, v.ac())),
+            )
+            .child(
+                tipo(div(), t().tipo.body)
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .font_weight(peso(550.0))
+                    .child(nome),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .text_color(v.fraco())
+                    .font_features(tnum())
+                    .child(plural(n, "faixa", "faixas")),
+            )
+            .child(
+                div()
+                    .relative()
+                    .left(px(-6.0 * (1.0 - h)))
+                    .opacity(0.3 + 0.7 * h)
+                    .child(ico("chevron-right", 18.0, v.tenue())),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("hpa{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirPasta(Some(dir.clone())), w, cx)))
+    }
+
+    /// Para o roteiro de medida: rola a grade de álbuns até a linha `l`.
+    pub(super) fn rolar_albuns(&mut self, item: usize) {
+        self.rolagem("albuns").scroll_to_item(item, ScrollStrategy::Top);
+    }
+}
+
+fn cor_mix(a: Cor, b: Cor, t: f32) -> Hsla {
+    hsla(cor::misturar(a, b, t.clamp(0.0, 1.0)))
+}

@@ -3,18 +3,22 @@
 
 use std::cell::Cell;
 use std::collections::HashMap;
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use core_audio::dsp::ReplayGain;
 use core_audio::fila::{Item, Repetir};
 use core_audio::player::{Estado, EventoAudio, Instantaneo, Player};
+use core_library::colecao::{Colecao, ColunaFaixa, OrdemAlbum, TipoArtista};
 use core_store::{Contagens, ParaTocar};
 use engine::Motor;
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::{App, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, Subscription, Window};
 
+use crate::capas_lru::CapasLru;
 use crate::cor::{self, Cor};
 use crate::mola::Mola;
 use crate::sessao::Sessao;
@@ -44,6 +48,14 @@ impl Tela {
         Tela::Tocando,
         Tela::Config,
     ];
+
+    /// As telas da coleção, que têm filtro e voltam de um detalhe.
+    pub fn e_colecao(self) -> bool {
+        matches!(
+            self,
+            Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas
+        )
+    }
 
     pub fn nome(self) -> &'static str {
         match self {
@@ -163,6 +175,59 @@ pub enum Acao {
     TocarFaixa(i64),
     AbrirPaleta,
     AlternarMudo,
+    AbrirAlbum(usize),
+    AbrirArtista(TipoArtista, usize),
+    AbrirGenero(usize),
+    /// `None`: a lista das pastas vigiadas
+    AbrirPasta(Option<String>),
+    Voltar,
+    TocarAlbum {
+        album: usize,
+        aleatorio: bool,
+    },
+    TocarIds {
+        ids: Vec<i64>,
+        inicio: usize,
+        aleatorio: bool,
+    },
+    OrdemAlbuns(OrdemAlbum),
+    MostrarArtistas(TipoArtista),
+    OrdenarFaixas(ColunaFaixa),
+    AlternarMenuOrdem,
+    LimparFiltro,
+}
+
+/// O que está aberto por cima da lista de uma tela da coleção.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Detalhe {
+    Album(usize),
+    Artista(TipoArtista, usize),
+    Genero(usize),
+}
+
+pub fn chave_tipo(t: TipoArtista) -> &'static str {
+    match t {
+        TipoArtista::Faixa => "faixa",
+        TipoArtista::Album => "album",
+        TipoArtista::Todos => "todos",
+    }
+}
+
+pub fn tipo_de_chave(s: &str) -> TipoArtista {
+    match s {
+        "album" => TipoArtista::Album,
+        "todos" => TipoArtista::Todos,
+        _ => TipoArtista::Faixa,
+    }
+}
+
+/// Listas já ordenadas e filtradas, refeitas só quando a ordem ou o filtro mudam.
+#[derive(Default)]
+pub struct Vistas {
+    pub albuns: Option<(OrdemAlbum, String, Rc<Vec<usize>>)>,
+    pub artistas: Option<(TipoArtista, String, Rc<Vec<usize>>)>,
+    pub generos: Option<(String, Rc<Vec<usize>>)>,
+    pub faixas: Option<(ColunaFaixa, bool, String, Rc<Vec<usize>>)>,
 }
 
 #[derive(Debug, Clone)]
@@ -233,6 +298,28 @@ pub struct Casca {
     salvo_em: Instant,
     sessao_mudou: bool,
     pub demo: Option<(Instant, usize)>,
+
+    // coleção (R2.3)
+    pub colecao: Option<Arc<Colecao>>,
+    pub colecao_ms: Option<f32>,
+    pub carregando: bool,
+    pub ordem_albuns: OrdemAlbum,
+    pub tipo_artista: TipoArtista,
+    pub coluna_faixas: ColunaFaixa,
+    pub faixas_desc: bool,
+    pub filtro: Entity<InputState>,
+    pub filtros: HashMap<Tela, String>,
+    _assinatura_filtro: Subscription,
+    pub detalhe: Option<Detalhe>,
+    pub pasta_atual: Option<String>,
+    pub menu_ordem: bool,
+    pub vistas: Vistas,
+    pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
+    pub capas_lru: Entity<CapasLru>,
+    pub grades: HashMap<String, Option<PathBuf>>,
+    grades_pendentes: HashSet<String>,
+    /// Para capturas: posição na grade de álbuns a abrir quando a coleção ficar pronta.
+    pub album_inicial: Option<usize>,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -320,6 +407,16 @@ impl Casca {
             }
         });
 
+        let filtro = cx.new(|cx| InputState::new(window, cx).placeholder("Filtrar"));
+        let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::Change) {
+                let q = this.filtro.read(cx).value().to_string();
+                this.filtros.insert(this.tela, q);
+                cx.notify();
+            }
+        });
+        let capas_lru = cx.new(|_| CapasLru::novo(320));
+
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
         let dir_capas = motor.locais().capas();
@@ -341,6 +438,8 @@ impl Casca {
         molas.insert("paleta".into(), Mola::de("smooth", 0.0));
         molas.insert("titulo".into(), Mola::de("smooth", 1.0));
         molas.insert("fundo".into(), Mola::de("gentle", 1.0));
+        molas.insert("detalhe".into(), Mola::de("smooth", 1.0));
+        molas.insert("menu_ordem".into(), Mola::de("snappy", 0.0));
 
         let mut me = Self {
             foco: cx.focus_handle(),
@@ -385,11 +484,241 @@ impl Casca {
             salvo_em: Instant::now(),
             sessao_mudou: false,
             demo: None,
+            colecao: None,
+            colecao_ms: None,
+            carregando: false,
+            ordem_albuns: OrdemAlbum::de_chave(&sessao.ordem_albuns).unwrap_or(OrdemAlbum::Recentes),
+            tipo_artista: tipo_de_chave(&sessao.tipo_artista),
+            coluna_faixas: ColunaFaixa::de_chave(&sessao.coluna_faixas).unwrap_or(ColunaFaixa::Titulo),
+            faixas_desc: sessao.faixas_desc,
+            filtro,
+            filtros: HashMap::new(),
+            _assinatura_filtro: assinatura_filtro,
+            detalhe: None,
+            pasta_atual: None,
+            menu_ordem: false,
+            vistas: Vistas::default(),
+            rolagens: HashMap::new(),
+            capas_lru,
+            grades: HashMap::new(),
+            grades_pendentes: HashSet::new(),
+            album_inicial: None,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
+        me.carregar_colecao(cx);
         me
+    }
+
+    // ------------------------------------------------------------------ coleção
+
+    /// Monta a coleção fora da linha da interface; as telas mostram esqueletos até chegar.
+    pub fn carregar_colecao(&mut self, cx: &mut Context<Self>) {
+        if self.carregando {
+            return;
+        }
+        self.carregando = true;
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let ini = Instant::now();
+            let c = cx.background_executor().spawn(async move { motor.colecao() }).await;
+            let ms = ini.elapsed().as_secs_f32() * 1000.0;
+            let _ = this.update(cx, |me, cx| {
+                me.carregando = false;
+                match c {
+                    Ok(c) => {
+                        me.colecao = Some(Arc::new(c));
+                        me.colecao_ms = Some(ms);
+                        me.vistas = Vistas::default();
+                        if let Some(n) = me.album_inicial.take()
+                            && let Some(&a) = me.vista_albuns().get(n)
+                        {
+                            me.abrir_detalhe(Detalhe::Album(a));
+                        }
+                    }
+                    Err(e) => me.avisar(format!("Não consegui montar a coleção: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    pub fn filtro_de(&self, tela: Tela) -> String {
+        self.filtros.get(&tela).cloned().unwrap_or_default()
+    }
+
+    pub fn vista_albuns(&mut self) -> Rc<Vec<usize>> {
+        let Some(c) = self.colecao.clone() else {
+            return Rc::default();
+        };
+        let f = self.filtro_de(Tela::Albuns);
+        if let Some((o, q, v)) = &self.vistas.albuns
+            && *o == self.ordem_albuns
+            && *q == f
+        {
+            return v.clone();
+        }
+        let v = Rc::new(c.albuns_em(self.ordem_albuns, &f));
+        self.vistas.albuns = Some((self.ordem_albuns, f, v.clone()));
+        v
+    }
+
+    pub fn vista_artistas(&mut self) -> Rc<Vec<usize>> {
+        let Some(c) = self.colecao.clone() else {
+            return Rc::default();
+        };
+        let f = self.filtro_de(Tela::Artistas);
+        if let Some((tp, q, v)) = &self.vistas.artistas
+            && *tp == self.tipo_artista
+            && *q == f
+        {
+            return v.clone();
+        }
+        let v = Rc::new(c.artistas_em(self.tipo_artista, &f));
+        self.vistas.artistas = Some((self.tipo_artista, f, v.clone()));
+        v
+    }
+
+    pub fn vista_generos(&mut self) -> Rc<Vec<usize>> {
+        let Some(c) = self.colecao.clone() else {
+            return Rc::default();
+        };
+        let f = self.filtro_de(Tela::Generos);
+        if let Some((q, v)) = &self.vistas.generos
+            && *q == f
+        {
+            return v.clone();
+        }
+        let v = Rc::new(c.generos_em(&f));
+        self.vistas.generos = Some((f, v.clone()));
+        v
+    }
+
+    pub fn vista_faixas(&mut self) -> Rc<Vec<usize>> {
+        let Some(c) = self.colecao.clone() else {
+            return Rc::default();
+        };
+        let f = self.filtro_de(Tela::Faixas);
+        if let Some((col, d, q, v)) = &self.vistas.faixas
+            && *col == self.coluna_faixas
+            && *d == self.faixas_desc
+            && *q == f
+        {
+            return v.clone();
+        }
+        let v = Rc::new(c.faixas_em(self.coluna_faixas, self.faixas_desc, &f));
+        self.vistas.faixas = Some((self.coluna_faixas, self.faixas_desc, f, v.clone()));
+        v
+    }
+
+    pub fn rolagem(&mut self, nome: &'static str) -> gpui_kit::UniformListScrollHandle {
+        self.rolagens.entry(nome).or_default().clone()
+    }
+
+    /// A miniatura de grade de uma capa. Na primeira vez gera em segundo plano e devolve `None` (o
+    /// cartão mostra o esqueleto); quando fica pronta, a tela se redesenha.
+    pub fn capa_grade(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<PathBuf> {
+        if let Some(r) = self.grades.get(hash) {
+            return r.clone();
+        }
+        let p = core_library::capas::miniatura_grade(&self.dir_capas, hash);
+        if p.exists() {
+            self.grades.insert(hash.to_owned(), Some(p.clone()));
+            return Some(p);
+        }
+        if self.grades_pendentes.insert(hash.to_owned()) {
+            let dir = self.dir_capas.clone();
+            let h = hash.to_owned();
+            cx.spawn(async move |this, cx| {
+                let h2 = h.clone();
+                let r = cx
+                    .background_executor()
+                    .spawn(async move { core_library::capas::garantir_grade(&dir, &h2) })
+                    .await;
+                let _ = this.update(cx, |me, cx| {
+                    me.grades_pendentes.remove(&h);
+                    me.grades.insert(h, r);
+                    cx.notify();
+                });
+            })
+            .detach();
+        }
+        None
+    }
+
+    pub fn abrir_detalhe(&mut self, d: Detalhe) {
+        self.detalhe = Some(d);
+        self.menu_ordem = false;
+        if let Some(m) = self.molas.get_mut("detalhe") {
+            m.pos = 0.0;
+            m.vel = 0.0;
+            m.ir(1.0);
+            if self.reduzido {
+                m.saltar();
+            }
+        }
+        self.rolagens.remove("detalhe");
+    }
+
+    pub fn voltar(&mut self) -> bool {
+        if self.menu_ordem {
+            self.menu_ordem = false;
+            self.alvo("menu_ordem", "snappy", 0.0);
+            return true;
+        }
+        if self.detalhe.take().is_some() {
+            if let Some(m) = self.molas.get_mut("detalhe") {
+                m.pos = 0.0;
+                m.ir(1.0);
+                if self.reduzido {
+                    m.saltar();
+                }
+            }
+            return true;
+        }
+        if self.tela == Tela::Pastas
+            && let Some(atual) = self.pasta_atual.clone()
+        {
+            let raizes = self
+                .colecao
+                .as_ref()
+                .map(|c| c.pastas.raizes.clone())
+                .unwrap_or_default();
+            self.pasta_atual = if raizes.contains(&atual) {
+                None
+            } else {
+                std::path::Path::new(&atual)
+                    .parent()
+                    .map(|p| p.to_string_lossy().to_string())
+            };
+            self.rolagens.remove("pastas");
+            return true;
+        }
+        false
+    }
+
+    pub fn tocar_ids(&mut self, ids: &[i64], inicio: usize, aleatorio: bool) {
+        let Ok(v) = self.motor.com_banco(|b| b.para_tocar(ids)) else {
+            return;
+        };
+        if v.is_empty() {
+            return;
+        }
+        let inicio = if aleatorio {
+            let n = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.subsec_nanos() as usize);
+            n % v.len()
+        } else {
+            inicio.min(v.len() - 1)
+        };
+        self.player.tocar_fila(v.iter().map(item_de).collect(), inicio);
+        if aleatorio != self.inst.aleatorio {
+            self.player.definir_aleatorio(aleatorio);
+        }
+        self.tocar_som(Som::Enviado);
     }
 
     fn calcular_reduzido(&self, cx: &App) -> bool {
@@ -498,13 +827,83 @@ impl Casca {
         }
         self.alvo("indicador", "smooth", tela.ordem() as f32);
         self.sessao_mudou = true;
+        self.detalhe = None;
+        self.menu_ordem = false;
+    }
+
+    /// Põe no campo de filtro o texto lembrado da tela atual.
+    pub fn sincronizar_filtro(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let q = self.filtro_de(self.tela);
+        let ph = match self.tela {
+            Tela::Albuns => "Filtrar álbuns",
+            Tela::Artistas => "Filtrar artistas",
+            Tela::Generos => "Filtrar gêneros",
+            Tela::Faixas => "Filtrar faixas",
+            _ => "Filtrar",
+        };
+        self.filtro.update(cx, |s, cx| {
+            s.set_placeholder(ph, window, cx);
+            s.set_value(q, window, cx);
+        });
     }
 
     // ------------------------------------------------------------------ player
 
     pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
         match a {
-            Acao::Ir(tl) => self.ir(*tl),
+            Acao::Ir(tl) => {
+                self.ir(*tl);
+                self.sincronizar_filtro(window, cx);
+            }
+            Acao::AbrirAlbum(a) => self.abrir_detalhe(Detalhe::Album(*a)),
+            Acao::AbrirArtista(tp, a) => self.abrir_detalhe(Detalhe::Artista(*tp, *a)),
+            Acao::AbrirGenero(g) => self.abrir_detalhe(Detalhe::Genero(*g)),
+            Acao::AbrirPasta(p) => {
+                self.pasta_atual = p.clone();
+                self.rolagens.remove("pastas");
+            }
+            Acao::Voltar => {
+                self.voltar();
+            }
+            Acao::TocarAlbum { album, aleatorio } => {
+                if let Some(c) = self.colecao.clone()
+                    && let Some(a) = c.albuns.get(*album)
+                {
+                    let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
+                    self.tocar_ids(&ids, 0, *aleatorio);
+                }
+            }
+            Acao::TocarIds { ids, inicio, aleatorio } => self.tocar_ids(ids, *inicio, *aleatorio),
+            Acao::OrdemAlbuns(o) => {
+                self.ordem_albuns = *o;
+                self.menu_ordem = false;
+                self.alvo("menu_ordem", "snappy", 0.0);
+                self.rolagens.remove("albuns");
+                self.sessao_mudou = true;
+            }
+            Acao::MostrarArtistas(tp) => {
+                self.tipo_artista = *tp;
+                self.rolagens.remove("artistas");
+                self.sessao_mudou = true;
+            }
+            Acao::OrdenarFaixas(col) => {
+                if self.coluna_faixas == *col {
+                    self.faixas_desc = !self.faixas_desc;
+                } else {
+                    self.coluna_faixas = *col;
+                    self.faixas_desc = false;
+                }
+                self.sessao_mudou = true;
+            }
+            Acao::AlternarMenuOrdem => {
+                self.menu_ordem = !self.menu_ordem;
+                let alvo = if self.menu_ordem { 1.0 } else { 0.0 };
+                self.alvo("menu_ordem", "snappy", alvo);
+            }
+            Acao::LimparFiltro => {
+                self.filtros.remove(&self.tela);
+                self.sincronizar_filtro(window, cx);
+            }
             Acao::TocarPausar => self.player.alternar(),
             Acao::Proxima => self.player.proxima(),
             Acao::Anterior => self.player.anterior(),
@@ -880,6 +1279,10 @@ impl Casca {
             .into(),
             aleatorio: i.aleatorio,
             tela: self.tela.chave().into(),
+            ordem_albuns: self.ordem_albuns.chave().into(),
+            tipo_artista: chave_tipo(self.tipo_artista).into(),
+            coluna_faixas: self.coluna_faixas.chave().into(),
+            faixas_desc: self.faixas_desc,
         };
         let _ = s.gravar(&self.motor.locais().dados);
         let vol = (i.volume * 100.0).round() as u8;
@@ -892,8 +1295,14 @@ impl Casca {
 
     pub fn abrir_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.paleta_aberta = true;
+        // vindo de um filtro sem resultado, a busca já começa com o que foi digitado
+        let q = if self.tela.e_colecao() {
+            self.filtro_de(self.tela)
+        } else {
+            String::new()
+        };
         self.paleta.update(cx, |s, cx| {
-            s.set_value("", window, cx);
+            s.set_value(q, window, cx);
             s.focus(window, cx);
         });
         self.sel = 0;

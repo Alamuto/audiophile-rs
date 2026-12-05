@@ -47,6 +47,8 @@ pub struct Interface {
     pub sons: bool,
     /// `sistema`, `sim` ou `nao`.
     pub reduzir_movimento: String,
+    /// Pacote de tema em `temas/<nome>` ao lado da configuração; vazio: o padrão.
+    pub pacote: String,
 }
 
 impl Default for Audio {
@@ -70,6 +72,7 @@ impl Default for Interface {
             cor_da_capa: true,
             sons: true,
             reduzir_movimento: "sistema".into(),
+            pacote: String::new(),
         }
     }
 }

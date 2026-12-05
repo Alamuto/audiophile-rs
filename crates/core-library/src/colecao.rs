@@ -1,0 +1,913 @@
+//! A coleção como as telas a mostram: álbuns, artistas (por tipo), gêneros e pastas, montados na
+//! memória a partir das linhas do banco. ~5 mil faixas montam em poucos milissegundos, então as telas
+//! ordenam e filtram sem voltar ao banco.
+//!
+//! Regras do Dopamine: o álbum é a `chave_album` (título + artistas do álbum); os artistas da faixa são
+//! separados por `feat.`/`ft.` com as exceções; sem artista do álbum, valem os artistas da faixa.
+
+use std::cmp::Ordering;
+use std::collections::{BTreeSet, HashMap};
+use std::path::Path;
+
+use core_store::{LinhaColecao, dobrar};
+
+use crate::agrupar::separar_artistas;
+use crate::delimitado::de_delimitado;
+
+pub const ALBUM_DESCONHECIDO: &str = "Álbum desconhecido";
+pub const ARTISTA_DESCONHECIDO: &str = "Artista desconhecido";
+pub const GENERO_DESCONHECIDO: &str = "Gênero desconhecido";
+pub const VARIOS_ARTISTAS: &str = "Vários artistas";
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Faixa {
+    pub id: i64,
+    pub caminho: String,
+    pub titulo: String,
+    /// separados (feat., ft.), na ordem das tags
+    pub artistas: Vec<String>,
+    pub artistas_album: Vec<String>,
+    pub album: String,
+    pub generos: Vec<String>,
+    pub ano: u32,
+    pub numero: u32,
+    pub disco: u32,
+    pub duracao_ms: u64,
+    pub formato: String,
+    pub taxa: u32,
+    pub bits: u32,
+    pub kbps: u32,
+    pub capa: Option<String>,
+    pub adicionada_em: i64,
+    pub tocada_vezes: u32,
+    pub tocada_em: i64,
+    pub amada: bool,
+    pub nota: u32,
+    /// índice em `Colecao::albuns`
+    pub album_idx: usize,
+    /// texto dobrado (sem acento, minúsculo) de título, artistas e álbum, para o filtro
+    pub busca: String,
+}
+
+impl Faixa {
+    /// Título para mostrar: o da tag, ou o nome do arquivo sem extensão.
+    pub fn titulo_ou_arquivo(&self) -> &str {
+        if self.titulo.trim().is_empty() {
+            Path::new(&self.caminho)
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or(&self.caminho)
+        } else {
+            &self.titulo
+        }
+    }
+
+    pub fn artistas_texto(&self) -> String {
+        if self.artistas.is_empty() {
+            ARTISTA_DESCONHECIDO.into()
+        } else {
+            self.artistas.join(", ")
+        }
+    }
+
+    /// "FLAC 24/96", "MP3 320", "FLAC 16/44,1".
+    pub fn qualidade(&self) -> String {
+        qualidade(&self.formato, self.bits, self.taxa, self.kbps)
+    }
+}
+
+/// Rótulo curto da qualidade de um arquivo.
+pub fn qualidade(formato: &str, bits: u32, taxa: u32, kbps: u32) -> String {
+    let f = formato.to_uppercase();
+    let perdas = matches!(f.as_str(), "MP3" | "AAC" | "M4A" | "OGG" | "OPUS" | "VORBIS" | "WMA");
+    if perdas || bits == 0 {
+        if kbps > 0 { format!("{f} {kbps}") } else { f }
+    } else {
+        let khz = taxa as f32 / 1000.0;
+        let khz = if (khz - khz.round()).abs() < 0.05 {
+            format!("{}", khz.round() as u32)
+        } else {
+            format!("{khz:.1}").replace('.', ",")
+        };
+        format!("{f} {bits}/{khz}")
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Album {
+    pub chave: String,
+    pub titulo: String,
+    /// para mostrar: artistas do álbum, ou os da faixa, ou "Vários artistas"
+    pub artista: String,
+    pub ano: u32,
+    /// índices em `Colecao::faixas`, na ordem do disco
+    pub faixas: Vec<usize>,
+    pub duracao_ms: u64,
+    pub capa: Option<String>,
+    pub adicionado: i64,
+    pub tocado_em: i64,
+    pub tocadas: u32,
+    /// a melhor qualidade entre as faixas
+    pub qualidade: String,
+    pub hi_res: bool,
+    pub discos: u32,
+    pub busca: String,
+    chave_titulo: String,
+    chave_artista: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Artista {
+    pub nome: String,
+    pub faixas: Vec<usize>,
+    pub albuns: Vec<usize>,
+    pub busca: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Genero {
+    pub nome: String,
+    pub faixas: Vec<usize>,
+    pub albuns: Vec<usize>,
+    pub busca: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum TipoArtista {
+    /// quem canta ou toca em cada faixa
+    Faixa,
+    /// o artista do álbum (sem ele, os da faixa)
+    Album,
+    Todos,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum OrdemAlbum {
+    AZ,
+    ZA,
+    Recentes,
+    Artista,
+    AnoNovo,
+    AnoVelho,
+    MaisTocados,
+    TocadosAgora,
+}
+
+impl OrdemAlbum {
+    pub const TODAS: [OrdemAlbum; 8] = [
+        OrdemAlbum::Recentes,
+        OrdemAlbum::AZ,
+        OrdemAlbum::ZA,
+        OrdemAlbum::Artista,
+        OrdemAlbum::AnoNovo,
+        OrdemAlbum::AnoVelho,
+        OrdemAlbum::MaisTocados,
+        OrdemAlbum::TocadosAgora,
+    ];
+
+    pub fn nome(self) -> &'static str {
+        match self {
+            OrdemAlbum::AZ => "A a Z",
+            OrdemAlbum::ZA => "Z a A",
+            OrdemAlbum::Recentes => "Adicionados há pouco",
+            OrdemAlbum::Artista => "Artista",
+            OrdemAlbum::AnoNovo => "Mais novos",
+            OrdemAlbum::AnoVelho => "Mais antigos",
+            OrdemAlbum::MaisTocados => "Mais tocados",
+            OrdemAlbum::TocadosAgora => "Tocados há pouco",
+        }
+    }
+
+    pub fn chave(self) -> &'static str {
+        match self {
+            OrdemAlbum::AZ => "az",
+            OrdemAlbum::ZA => "za",
+            OrdemAlbum::Recentes => "recentes",
+            OrdemAlbum::Artista => "artista",
+            OrdemAlbum::AnoNovo => "ano-novo",
+            OrdemAlbum::AnoVelho => "ano-velho",
+            OrdemAlbum::MaisTocados => "mais-tocados",
+            OrdemAlbum::TocadosAgora => "tocados-agora",
+        }
+    }
+
+    pub fn de_chave(s: &str) -> Option<Self> {
+        Self::TODAS.into_iter().find(|o| o.chave() == s)
+    }
+}
+
+/// Colunas da lista de faixas que ordenam.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ColunaFaixa {
+    Titulo,
+    Artista,
+    Album,
+    Duracao,
+    Qualidade,
+    Ano,
+    Adicionada,
+    Tocadas,
+}
+
+impl ColunaFaixa {
+    pub fn chave(self) -> &'static str {
+        match self {
+            ColunaFaixa::Titulo => "titulo",
+            ColunaFaixa::Artista => "artista",
+            ColunaFaixa::Album => "album",
+            ColunaFaixa::Duracao => "duracao",
+            ColunaFaixa::Qualidade => "qualidade",
+            ColunaFaixa::Ano => "ano",
+            ColunaFaixa::Adicionada => "adicionada",
+            ColunaFaixa::Tocadas => "tocadas",
+        }
+    }
+
+    pub fn de_chave(s: &str) -> Option<Self> {
+        [
+            ColunaFaixa::Titulo,
+            ColunaFaixa::Artista,
+            ColunaFaixa::Album,
+            ColunaFaixa::Duracao,
+            ColunaFaixa::Qualidade,
+            ColunaFaixa::Ano,
+            ColunaFaixa::Adicionada,
+            ColunaFaixa::Tocadas,
+        ]
+        .into_iter()
+        .find(|c| c.chave() == s)
+    }
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Colecao {
+    pub faixas: Vec<Faixa>,
+    pub albuns: Vec<Album>,
+    artistas_faixa: Vec<Artista>,
+    artistas_album: Vec<Artista>,
+    artistas_todos: Vec<Artista>,
+    pub generos: Vec<Genero>,
+    pub pastas: Pastas,
+}
+
+impl Colecao {
+    /// Monta tudo. `raizes` são as pastas vigiadas (para a árvore de pastas).
+    pub fn montar(linhas: Vec<LinhaColecao>, separadores: &[&str], excecoes: &[&str], raizes: &[String]) -> Self {
+        let mut faixas: Vec<Faixa> = linhas
+            .into_iter()
+            .map(|l| {
+                let artistas = separar_artistas(&limpos(&l.artistas), separadores, excecoes);
+                let artistas_album = limpos(&l.artistas_album);
+                let generos = limpos(&l.generos);
+                Faixa {
+                    id: l.id,
+                    caminho: l.caminho,
+                    titulo: l.titulo,
+                    artistas,
+                    artistas_album,
+                    album: l.album,
+                    generos,
+                    ano: l.ano,
+                    numero: l.faixa,
+                    disco: l.disco,
+                    duracao_ms: l.duracao_ms,
+                    formato: l.formato,
+                    taxa: l.taxa,
+                    bits: l.bits,
+                    kbps: l.kbps,
+                    capa: l.capa,
+                    adicionada_em: l.adicionada_em,
+                    tocada_vezes: l.tocada_vezes,
+                    tocada_em: l.tocada_em,
+                    amada: l.amada,
+                    nota: l.nota,
+                    album_idx: 0,
+                    busca: String::new(),
+                }
+                .com_chave(l.chave_album)
+            })
+            .collect();
+
+        // álbuns, pela chave do Dopamine
+        let mut por_chave: HashMap<String, usize> = HashMap::new();
+        let mut albuns: Vec<Album> = Vec::new();
+        for (i, f) in faixas.iter().enumerate() {
+            let chave = &f.busca;
+            let a = *por_chave.entry(chave.clone()).or_insert_with(|| {
+                albuns.push(Album {
+                    chave: chave.clone(),
+                    titulo: if f.album.trim().is_empty() {
+                        ALBUM_DESCONHECIDO.into()
+                    } else {
+                        f.album.clone()
+                    },
+                    ..Album::default()
+                });
+                albuns.len() - 1
+            });
+            albuns[a].faixas.push(i);
+        }
+        for a in &mut albuns {
+            a.faixas.sort_by(|&x, &y| ordem_no_disco(&faixas[x], &faixas[y]));
+            let mut artistas_album: Vec<String> = Vec::new();
+            let mut artistas_faixa: Vec<String> = Vec::new();
+            let mut melhor: Option<&Faixa> = None;
+            let mut discos = BTreeSet::new();
+            for &i in &a.faixas {
+                let f = &faixas[i];
+                a.duracao_ms += f.duracao_ms;
+                a.ano = a.ano.max(f.ano);
+                a.adicionado = a.adicionado.max(f.adicionada_em);
+                a.tocado_em = a.tocado_em.max(f.tocada_em);
+                a.tocadas += f.tocada_vezes;
+                if a.capa.is_none() {
+                    a.capa = f.capa.clone();
+                }
+                if f.disco > 0 {
+                    discos.insert(f.disco);
+                }
+                for n in &f.artistas_album {
+                    if !artistas_album.iter().any(|x| x.eq_ignore_ascii_case(n)) {
+                        artistas_album.push(n.clone());
+                    }
+                }
+                for n in &f.artistas {
+                    if !artistas_faixa.iter().any(|x| x.eq_ignore_ascii_case(n)) {
+                        artistas_faixa.push(n.clone());
+                    }
+                }
+                let nota = |x: &Faixa| (x.bits, x.taxa, x.kbps);
+                if melhor.is_none_or(|m| nota(f) > nota(m)) {
+                    melhor = Some(f);
+                }
+            }
+            a.artista = if !artistas_album.is_empty() {
+                artistas_album.join(", ")
+            } else if artistas_faixa.len() > 2 {
+                VARIOS_ARTISTAS.into()
+            } else if artistas_faixa.is_empty() {
+                ARTISTA_DESCONHECIDO.into()
+            } else {
+                artistas_faixa.join(", ")
+            };
+            if let Some(m) = melhor {
+                a.qualidade = m.qualidade();
+                a.hi_res = m.bits > 16 || m.taxa > 48_000;
+            }
+            a.discos = discos.len().max(1) as u32;
+            a.chave_titulo = dobrar(&a.titulo);
+            a.chave_artista = dobrar(&a.artista);
+            a.busca = format!("{} {}", a.chave_titulo, a.chave_artista);
+        }
+        for (ai, a) in albuns.iter().enumerate() {
+            for &i in &a.faixas {
+                faixas[i].album_idx = ai;
+            }
+        }
+        for f in &mut faixas {
+            f.busca = dobrar(&format!(
+                "{} {} {}",
+                f.titulo_ou_arquivo(),
+                f.artistas.join(" "),
+                f.album
+            ));
+        }
+
+        let artistas_faixa = agrupar(&faixas, |f| f.artistas.clone());
+        let artistas_album = agrupar(&faixas, |f| {
+            if f.artistas_album.is_empty() {
+                f.artistas.clone()
+            } else {
+                f.artistas_album.clone()
+            }
+        });
+        let artistas_todos = agrupar(&faixas, |f| {
+            let mut v = f.artistas_album.clone();
+            for a in &f.artistas {
+                if !v.iter().any(|x| x.eq_ignore_ascii_case(a)) {
+                    v.push(a.clone());
+                }
+            }
+            v
+        });
+        let generos = agrupar(&faixas, |f| f.generos.clone())
+            .into_iter()
+            .map(|a| Genero {
+                nome: a.nome,
+                faixas: a.faixas,
+                albuns: a.albuns,
+                busca: a.busca,
+            })
+            .collect();
+        let pastas = Pastas::montar(raizes, &faixas);
+        Self {
+            faixas,
+            albuns,
+            artistas_faixa,
+            artistas_album,
+            artistas_todos,
+            generos,
+            pastas,
+        }
+    }
+
+    pub fn artistas(&self, tipo: TipoArtista) -> &[Artista] {
+        match tipo {
+            TipoArtista::Faixa => &self.artistas_faixa,
+            TipoArtista::Album => &self.artistas_album,
+            TipoArtista::Todos => &self.artistas_todos,
+        }
+    }
+
+    /// Índices dos álbuns na ordem pedida, só os que casam com `filtro` (vazio: todos).
+    pub fn albuns_em(&self, ordem: OrdemAlbum, filtro: &str) -> Vec<usize> {
+        let mut v = filtrar(self.albuns.iter().map(|a| a.busca.as_str()), filtro);
+        self.ordenar_albuns(&mut v, ordem);
+        v
+    }
+
+    pub fn ordenar_albuns(&self, v: &mut [usize], ordem: OrdemAlbum) {
+        let a = &self.albuns;
+        let az = |x: usize, y: usize| {
+            desconhecido_por_ultimo(&a[x].titulo, &a[y].titulo, ALBUM_DESCONHECIDO)
+                .then_with(|| a[x].chave_titulo.cmp(&a[y].chave_titulo))
+                .then_with(|| a[x].chave_artista.cmp(&a[y].chave_artista))
+        };
+        match ordem {
+            OrdemAlbum::AZ => v.sort_by(|&x, &y| az(x, y)),
+            OrdemAlbum::ZA => v.sort_by(|&x, &y| az(y, x)),
+            OrdemAlbum::Recentes => v.sort_by(|&x, &y| a[y].adicionado.cmp(&a[x].adicionado).then_with(|| az(x, y))),
+            OrdemAlbum::Artista => v.sort_by(|&x, &y| {
+                desconhecido_por_ultimo(&a[x].artista, &a[y].artista, ARTISTA_DESCONHECIDO)
+                    .then_with(|| a[x].chave_artista.cmp(&a[y].chave_artista))
+                    .then_with(|| a[x].ano.cmp(&a[y].ano))
+                    .then_with(|| az(x, y))
+            }),
+            OrdemAlbum::AnoNovo => v.sort_by(|&x, &y| a[y].ano.cmp(&a[x].ano).then_with(|| az(x, y))),
+            OrdemAlbum::AnoVelho => v.sort_by(|&x, &y| {
+                // sem ano vai para o fim
+                (a[x].ano == 0)
+                    .cmp(&(a[y].ano == 0))
+                    .then_with(|| a[x].ano.cmp(&a[y].ano))
+                    .then_with(|| az(x, y))
+            }),
+            OrdemAlbum::MaisTocados => v.sort_by(|&x, &y| a[y].tocadas.cmp(&a[x].tocadas).then_with(|| az(x, y))),
+            OrdemAlbum::TocadosAgora => v.sort_by(|&x, &y| a[y].tocado_em.cmp(&a[x].tocado_em).then_with(|| az(x, y))),
+        }
+    }
+
+    /// Artistas de um tipo em ordem alfabética (desconhecido no fim), filtrados.
+    pub fn artistas_em(&self, tipo: TipoArtista, filtro: &str) -> Vec<usize> {
+        let lista = self.artistas(tipo);
+        filtrar(lista.iter().map(|a| a.busca.as_str()), filtro)
+    }
+
+    pub fn generos_em(&self, filtro: &str) -> Vec<usize> {
+        filtrar(self.generos.iter().map(|g| g.busca.as_str()), filtro)
+    }
+
+    /// Faixas ordenadas por uma coluna; `desc` inverte. Empates seguem álbum, disco e número.
+    pub fn faixas_em(&self, coluna: ColunaFaixa, desc: bool, filtro: &str) -> Vec<usize> {
+        let mut v = filtrar(self.faixas.iter().map(|f| f.busca.as_str()), filtro);
+        let f = &self.faixas;
+        let al = &self.albuns;
+        let desempate = |x: usize, y: usize| {
+            al[f[x].album_idx]
+                .chave_titulo
+                .cmp(&al[f[y].album_idx].chave_titulo)
+                .then_with(|| ordem_no_disco(&f[x], &f[y]))
+        };
+        let chave_texto = |s: &str| dobrar(s);
+        v.sort_by(|&x, &y| {
+            let o = match coluna {
+                ColunaFaixa::Titulo => {
+                    chave_texto(f[x].titulo_ou_arquivo()).cmp(&chave_texto(f[y].titulo_ou_arquivo()))
+                }
+                ColunaFaixa::Artista => chave_texto(&f[x].artistas_texto()).cmp(&chave_texto(&f[y].artistas_texto())),
+                ColunaFaixa::Album => Ordering::Equal,
+                ColunaFaixa::Duracao => f[x].duracao_ms.cmp(&f[y].duracao_ms),
+                ColunaFaixa::Qualidade => (f[x].bits, f[x].taxa, f[x].kbps).cmp(&(f[y].bits, f[y].taxa, f[y].kbps)),
+                ColunaFaixa::Ano => f[x].ano.cmp(&f[y].ano),
+                ColunaFaixa::Adicionada => f[x].adicionada_em.cmp(&f[y].adicionada_em),
+                ColunaFaixa::Tocadas => f[x].tocada_vezes.cmp(&f[y].tocada_vezes),
+            };
+            let o = if desc { o.reverse() } else { o };
+            o.then_with(|| desempate(x, y))
+        });
+        v
+    }
+
+    /// Álbuns de um artista, do mais novo ao mais antigo.
+    pub fn albuns_do_artista(&self, a: &Artista) -> Vec<usize> {
+        let mut v = a.albuns.clone();
+        self.ordenar_albuns(&mut v, OrdemAlbum::AnoNovo);
+        v
+    }
+}
+
+impl Faixa {
+    /// Guarda a chave do álbum no campo de busca até os álbuns serem montados.
+    fn com_chave(mut self, chave: String) -> Self {
+        self.busca = chave;
+        self
+    }
+}
+
+/// Valores de um campo delimitado, sem os vazios.
+fn limpos(s: &str) -> Vec<String> {
+    de_delimitado(s)
+        .into_iter()
+        .map(|x| x.trim().to_owned())
+        .filter(|x| !x.is_empty())
+        .collect()
+}
+
+fn ordem_no_disco(x: &Faixa, y: &Faixa) -> Ordering {
+    x.disco
+        .cmp(&y.disco)
+        .then_with(|| (x.numero == 0).cmp(&(y.numero == 0)))
+        .then_with(|| x.numero.cmp(&y.numero))
+        .then_with(|| dobrar(x.titulo_ou_arquivo()).cmp(&dobrar(y.titulo_ou_arquivo())))
+        .then_with(|| x.caminho.cmp(&y.caminho))
+}
+
+fn desconhecido_por_ultimo(a: &str, b: &str, desconhecido: &str) -> Ordering {
+    (a == desconhecido).cmp(&(b == desconhecido))
+}
+
+/// Agrupa faixas por nomes (artistas ou gêneros), sem diferenciar maiúsculas. O nome mostrado é a
+/// primeira grafia vista. Faixas sem nome entram no grupo "desconhecido", que fica por último.
+fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artista> {
+    let mut por_nome: HashMap<String, usize> = HashMap::new();
+    let mut grupos: Vec<Artista> = Vec::new();
+    for (i, f) in faixas.iter().enumerate() {
+        let mut v = nomes(f);
+        if v.is_empty() {
+            v.push(String::new());
+        }
+        for n in v {
+            let k = dobrar(&n);
+            let g = *por_nome.entry(k.clone()).or_insert_with(|| {
+                grupos.push(Artista {
+                    nome: n.clone(),
+                    busca: k,
+                    ..Artista::default()
+                });
+                grupos.len() - 1
+            });
+            let gr = &mut grupos[g];
+            if gr.faixas.last() != Some(&i) {
+                gr.faixas.push(i);
+            }
+            if !gr.albuns.contains(&f.album_idx) {
+                gr.albuns.push(f.album_idx);
+            }
+        }
+    }
+    grupos.sort_by(|a, b| {
+        a.nome
+            .is_empty()
+            .cmp(&b.nome.is_empty())
+            .then_with(|| a.busca.cmp(&b.busca))
+    });
+    grupos
+}
+
+/// Índices cujo texto dobrado contém todas as palavras do filtro (em qualquer ordem).
+fn filtrar<'a>(textos: impl Iterator<Item = &'a str>, filtro: &str) -> Vec<usize> {
+    let palavras: Vec<String> = dobrar(filtro).split_whitespace().map(str::to_owned).collect();
+    textos
+        .enumerate()
+        .filter(|(_, t)| palavras.iter().all(|p| t.contains(p.as_str())))
+        .map(|(i, _)| i)
+        .collect()
+}
+
+/// A árvore de pastas que têm música, a partir das pastas vigiadas. Montada só com os caminhos do
+/// banco: navegar não toca o disco.
+#[derive(Debug, Clone, Default)]
+pub struct Pastas {
+    pub raizes: Vec<String>,
+    filhas: HashMap<String, BTreeSet<String>>,
+    diretas: HashMap<String, Vec<usize>>,
+    total: HashMap<String, usize>,
+}
+
+impl Pastas {
+    fn montar(raizes: &[String], faixas: &[Faixa]) -> Self {
+        let mut p = Pastas {
+            raizes: raizes.to_vec(),
+            ..Self::default()
+        };
+        for (i, f) in faixas.iter().enumerate() {
+            let Some(dir) = Path::new(&f.caminho).parent() else {
+                continue;
+            };
+            let dir_s = dir.to_string_lossy().to_string();
+            p.diretas.entry(dir_s).or_default().push(i);
+            let raiz = raizes
+                .iter()
+                .filter(|r| dir.starts_with(Path::new(r.as_str())))
+                .max_by_key(|r| r.len());
+            let mut atual = Some(dir);
+            while let Some(d) = atual {
+                let ds = d.to_string_lossy().to_string();
+                *p.total.entry(ds.clone()).or_default() += 1;
+                if raiz.is_some_and(|r| Path::new(r.as_str()) == d) {
+                    break;
+                }
+                let pai = d.parent();
+                match (pai, raiz) {
+                    (Some(pai), Some(_)) => {
+                        p.filhas
+                            .entry(pai.to_string_lossy().to_string())
+                            .or_default()
+                            .insert(ds);
+                    }
+                    _ => break,
+                }
+                atual = pai;
+            }
+        }
+        for v in p.diretas.values_mut() {
+            v.sort_by(|&x, &y| ordem_no_disco(&faixas[x], &faixas[y]));
+        }
+        p
+    }
+
+    /// Subpastas com música, em ordem alfabética, com o total de faixas abaixo de cada uma.
+    pub fn filhas(&self, dir: &str) -> Vec<(String, usize)> {
+        let mut v: Vec<(String, usize)> = self
+            .filhas
+            .get(dir)
+            .map(|s| {
+                s.iter()
+                    .map(|d| (d.clone(), self.total.get(d).copied().unwrap_or(0)))
+                    .collect()
+            })
+            .unwrap_or_default();
+        v.sort_by_key(|(d, _)| dobrar(nome_da_pasta(d)));
+        v
+    }
+
+    /// Faixas direto nesta pasta, na ordem do disco.
+    pub fn faixas(&self, dir: &str) -> &[usize] {
+        self.diretas.get(dir).map_or(&[], Vec::as_slice)
+    }
+
+    /// Todas as faixas desta pasta e das de baixo, pasta por pasta em ordem alfabética.
+    pub fn faixas_abaixo(&self, dir: &str) -> Vec<usize> {
+        let mut v = self.faixas(dir).to_vec();
+        for (filha, _) in self.filhas(dir) {
+            v.extend(self.faixas_abaixo(&filha));
+        }
+        v
+    }
+
+    pub fn total(&self, dir: &str) -> usize {
+        self.total.get(dir).copied().unwrap_or(0)
+    }
+}
+
+pub fn nome_da_pasta(caminho: &str) -> &str {
+    Path::new(caminho)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or(caminho)
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use crate::agrupar::{SEPARADORES_PADRAO, chave_album};
+    use crate::delimitado::para_delimitado;
+
+    #[allow(clippy::too_many_arguments)]
+    fn linha(
+        id: i64,
+        caminho: &str,
+        titulo: &str,
+        artistas: &[&str],
+        album_artista: &[&str],
+        album: &str,
+        ano: u32,
+        disco_faixa: (u32, u32),
+    ) -> LinhaColecao {
+        LinhaColecao {
+            id,
+            caminho: caminho.into(),
+            titulo: titulo.into(),
+            artistas: para_delimitado(artistas),
+            artistas_album: para_delimitado(album_artista),
+            album: album.into(),
+            chave_album: chave_album(album, album_artista),
+            generos: para_delimitado(&["Rock"]),
+            ano,
+            disco: disco_faixa.0,
+            faixa: disco_faixa.1,
+            duracao_ms: 200_000,
+            formato: "FLAC".into(),
+            taxa: 44_100,
+            bits: 16,
+            adicionada_em: id,
+            ..LinhaColecao::default()
+        }
+    }
+
+    fn colecao() -> Colecao {
+        let linhas = vec![
+            linha(
+                1,
+                r"D:\m\Radiohead\OK Computer\02.flac",
+                "Paranoid Android",
+                &["Radiohead"],
+                &[],
+                "OK Computer",
+                1997,
+                (1, 2),
+            ),
+            linha(
+                2,
+                r"D:\m\Radiohead\OK Computer\01.flac",
+                "Airbag",
+                &["Radiohead"],
+                &[],
+                "OK Computer",
+                1997,
+                (1, 1),
+            ),
+            linha(
+                3,
+                r"D:\m\Elis\Elis & Tom\01.flac",
+                "Águas de Março",
+                &["Elis Regina", "Tom Jobim"],
+                &["Elis Regina"],
+                "Elis & Tom",
+                1974,
+                (1, 1),
+            ),
+            linha(
+                4,
+                r"D:\m\Vários\Hits\01.flac",
+                "Um",
+                &["A feat. B"],
+                &[],
+                "Hits",
+                2001,
+                (0, 0),
+            ),
+            linha(
+                5,
+                r"D:\m\Vários\Hits\02.flac",
+                "Dois",
+                &["C"],
+                &[],
+                "Hits",
+                2001,
+                (0, 0),
+            ),
+            linha(
+                6,
+                r"D:\m\Vários\Hits\03.flac",
+                "Três",
+                &["D"],
+                &[],
+                "Hits",
+                2001,
+                (0, 0),
+            ),
+            LinhaColecao {
+                generos: String::new(),
+                ..linha(7, r"D:\m\solto.flac", "", &[], &[], "", 0, (0, 0))
+            },
+        ];
+        let mut c = Colecao::montar(linhas, SEPARADORES_PADRAO, &[], &[r"D:\m".into()]);
+        c.faixas[0].bits = 24;
+        c.faixas[0].taxa = 96_000;
+        c
+    }
+
+    #[test]
+    fn albuns_agrupados_na_ordem_do_disco() {
+        let c = colecao();
+        assert_eq!(c.albuns.len(), 4);
+        let ok = c.albuns.iter().find(|a| a.titulo == "OK Computer").unwrap();
+        let titulos: Vec<&str> = ok.faixas.iter().map(|&i| c.faixas[i].titulo.as_str()).collect();
+        assert_eq!(titulos, ["Airbag", "Paranoid Android"]);
+        assert_eq!(ok.artista, "Radiohead");
+        assert_eq!(ok.duracao_ms, 400_000);
+        let hits = c.albuns.iter().find(|a| a.titulo == "Hits").unwrap();
+        assert_eq!(hits.artista, VARIOS_ARTISTAS, "4 artistas de faixa e nenhum do álbum");
+        let elis = c.albuns.iter().find(|a| a.titulo == "Elis & Tom").unwrap();
+        assert_eq!(elis.artista, "Elis Regina", "o artista do álbum vence");
+        assert!(c.albuns.iter().any(|a| a.titulo == ALBUM_DESCONHECIDO));
+        for (ai, a) in c.albuns.iter().enumerate() {
+            assert!(a.faixas.iter().all(|&i| c.faixas[i].album_idx == ai));
+        }
+    }
+
+    #[test]
+    fn ordens_de_album() {
+        let c = colecao();
+        let nomes = |o| -> Vec<String> { c.albuns_em(o, "").iter().map(|&i| c.albuns[i].titulo.clone()).collect() };
+        assert_eq!(
+            nomes(OrdemAlbum::AZ),
+            ["Elis & Tom", "Hits", "OK Computer", ALBUM_DESCONHECIDO]
+        );
+        assert_eq!(nomes(OrdemAlbum::AnoNovo)[0], "Hits");
+        assert_eq!(
+            nomes(OrdemAlbum::AnoVelho),
+            ["Elis & Tom", "OK Computer", "Hits", ALBUM_DESCONHECIDO]
+        );
+        assert_eq!(
+            nomes(OrdemAlbum::Recentes)[0],
+            ALBUM_DESCONHECIDO,
+            "adicionada por último"
+        );
+        assert_eq!(
+            c.albuns_em(OrdemAlbum::AZ, "agua").len(),
+            0,
+            "o filtro de álbum olha título e artista"
+        );
+        assert_eq!(c.albuns_em(OrdemAlbum::AZ, "elis").len(), 1);
+        for o in OrdemAlbum::TODAS {
+            assert_eq!(OrdemAlbum::de_chave(o.chave()), Some(o));
+        }
+    }
+
+    #[test]
+    fn artistas_por_tipo_separados_e_sem_acento() {
+        let c = colecao();
+        let nomes = |t| -> Vec<String> { c.artistas(t).iter().map(|a| a.nome.clone()).collect() };
+        let faixa = nomes(TipoArtista::Faixa);
+        assert!(
+            faixa.contains(&"A".to_string()) && faixa.contains(&"B".to_string()),
+            "feat. separa: {faixa:?}"
+        );
+        assert!(faixa.contains(&"Tom Jobim".to_string()));
+        assert_eq!(faixa.last().unwrap(), "", "desconhecido por último");
+        let album = nomes(TipoArtista::Album);
+        assert!(album.contains(&"Elis Regina".to_string()));
+        assert!(!album.contains(&"Tom Jobim".to_string()), "Tom só é artista de faixa");
+        let todos = nomes(TipoArtista::Todos);
+        assert!(todos.contains(&"Tom Jobim".to_string()) && todos.contains(&"Elis Regina".to_string()));
+        let elis = c
+            .artistas(TipoArtista::Todos)
+            .iter()
+            .find(|a| a.nome == "Elis Regina")
+            .unwrap();
+        assert_eq!(elis.faixas.len(), 1);
+        assert_eq!(c.artistas_em(TipoArtista::Faixa, "jobim").len(), 1);
+    }
+
+    #[test]
+    fn faixas_por_coluna_e_filtro_sem_acento() {
+        let c = colecao();
+        let v = c.faixas_em(ColunaFaixa::Titulo, false, "");
+        assert_eq!(c.faixas[v[0]].titulo, "Águas de Março", "Á ordena como A");
+        let q = c.faixas_em(ColunaFaixa::Qualidade, true, "");
+        assert_eq!(c.faixas[q[0]].titulo, "Paranoid Android");
+        assert_eq!(c.faixas[q[0]].qualidade(), "FLAC 24/96");
+        assert_eq!(c.faixas_em(ColunaFaixa::Titulo, false, "marco elis").len(), 1);
+        assert_eq!(
+            c.faixas[c.faixas_em(ColunaFaixa::Titulo, false, "solto")[0]].titulo_ou_arquivo(),
+            "solto"
+        );
+    }
+
+    #[test]
+    fn generos_e_pastas() {
+        let c = colecao();
+        assert_eq!(c.generos.len(), 2, "Rock e o desconhecido");
+        let raiz = r"D:\m";
+        let filhas = c.pastas.filhas(raiz);
+        let nomes: Vec<&str> = filhas.iter().map(|(d, _)| nome_da_pasta(d)).collect();
+        assert_eq!(nomes, ["Elis", "Radiohead", "Vários"]);
+        assert_eq!(filhas[1].1, 2);
+        assert_eq!(c.pastas.total(raiz), 7);
+        assert_eq!(c.pastas.faixas(raiz).len(), 1, "solto.flac fica na raiz");
+        let tudo = c.pastas.faixas_abaixo(raiz);
+        assert_eq!(tudo.len(), 7);
+        assert_eq!(
+            c.faixas[tudo[0]].titulo_ou_arquivo(),
+            "solto",
+            "as da própria pasta primeiro"
+        );
+        let ok = format!(r"{raiz}\Radiohead\OK Computer");
+        let t: Vec<&str> = c
+            .pastas
+            .faixas(&ok)
+            .iter()
+            .map(|&i| c.faixas[i].titulo.as_str())
+            .collect();
+        assert_eq!(t, ["Airbag", "Paranoid Android"]);
+    }
+
+    #[test]
+    fn rotulo_de_qualidade() {
+        assert_eq!(qualidade("flac", 16, 44_100, 0), "FLAC 16/44,1");
+        assert_eq!(qualidade("FLAC", 24, 96_000, 0), "FLAC 24/96");
+        assert_eq!(qualidade("MP3", 0, 44_100, 320), "MP3 320");
+        assert_eq!(qualidade("opus", 0, 48_000, 0), "OPUS");
+    }
+}

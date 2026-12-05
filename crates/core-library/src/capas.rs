@@ -58,6 +58,31 @@ pub fn miniatura(dir: &Path, hash: &str) -> PathBuf {
     dir.join(format!("{hash}-{MINIATURA_PX}.jpg"))
 }
 
+/// Lado da miniatura das grades (cartões de até ~200 px em telas de densidade 1,25 a 1,5).
+pub const GRADE_PX: u32 = 256;
+
+/// Caminho da miniatura de grade de uma capa.
+pub fn miniatura_grade(dir: &Path, hash: &str) -> PathBuf {
+    dir.join(format!("{hash}-{GRADE_PX}.jpg"))
+}
+
+/// Gera a miniatura de grade a partir da de 512 px, se ainda não existe. Devolve o caminho dela, ou
+/// `None` se a capa não está no cache. Roda fora da linha da interface.
+pub fn garantir_grade(dir: &Path, hash: &str) -> Option<PathBuf> {
+    let destino = miniatura_grade(dir, hash);
+    if destino.exists() {
+        return Some(destino);
+    }
+    let img = image::open(miniatura(dir, hash)).ok()?;
+    let reduzida = img.resize(GRADE_PX, GRADE_PX, image::imageops::FilterType::Lanczos3);
+    let mut jpg = Vec::new();
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpg, 86)
+        .encode_image(&reduzida.to_rgb8())
+        .ok()?;
+    gravar_atomico(&destino, &jpg).ok()?;
+    Some(destino)
+}
+
 fn gravar_atomico(destino: &Path, bytes: &[u8]) -> std::io::Result<()> {
     let tmp = destino.with_extension(format!("tmp{}", std::process::id()));
     std::fs::write(&tmp, bytes)?;
@@ -142,6 +167,12 @@ mod testes {
         assert_eq!(guardar(&dir, &png).unwrap(), c);
         assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);
         assert!(guardar(&dir, b"lixo").is_err());
+        // a miniatura de grade nasce da de 512 px, uma vez
+        let g = garantir_grade(&dir, &c.hash).unwrap();
+        let gi = image::open(&g).unwrap();
+        assert_eq!((gi.width(), gi.height()), (256, 171));
+        assert_eq!(garantir_grade(&dir, &c.hash).unwrap(), g);
+        assert!(garantir_grade(&dir, "nao-existe").is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

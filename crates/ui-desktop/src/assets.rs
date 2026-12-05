@@ -7,6 +7,41 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
+    ("icons/arrow-down.svg", include_bytes!("../assets/icons/arrow-down.svg")),
+    ("icons/arrow-left.svg", include_bytes!("../assets/icons/arrow-left.svg")),
+    ("icons/arrow-up.svg", include_bytes!("../assets/icons/arrow-up.svg")),
+    (
+        "icons/arrow-up-down.svg",
+        include_bytes!("../assets/icons/arrow-up-down.svg"),
+    ),
+    ("icons/calendar.svg", include_bytes!("../assets/icons/calendar.svg")),
+    (
+        "icons/chevron-down.svg",
+        include_bytes!("../assets/icons/chevron-down.svg"),
+    ),
+    (
+        "icons/chevron-left.svg",
+        include_bytes!("../assets/icons/chevron-left.svg"),
+    ),
+    ("icons/chevron-up.svg", include_bytes!("../assets/icons/chevron-up.svg")),
+    ("icons/circle-x.svg", include_bytes!("../assets/icons/circle-x.svg")),
+    ("icons/clock.svg", include_bytes!("../assets/icons/clock.svg")),
+    ("icons/disc-album.svg", include_bytes!("../assets/icons/disc-album.svg")),
+    ("icons/folder.svg", include_bytes!("../assets/icons/folder.svg")),
+    ("icons/hard-drive.svg", include_bytes!("../assets/icons/hard-drive.svg")),
+    ("icons/heart.svg", include_bytes!("../assets/icons/heart.svg")),
+    (
+        "icons/layout-grid.svg",
+        include_bytes!("../assets/icons/layout-grid.svg"),
+    ),
+    (
+        "icons/list-filter.svg",
+        include_bytes!("../assets/icons/list-filter.svg"),
+    ),
+    ("icons/music.svg", include_bytes!("../assets/icons/music.svg")),
+    ("icons/star.svg", include_bytes!("../assets/icons/star.svg")),
+    ("icons/user-round.svg", include_bytes!("../assets/icons/user-round.svg")),
+    ("icons/users.svg", include_bytes!("../assets/icons/users.svg")),
     (
         "icons/audio-lines.svg",
         include_bytes!("../assets/icons/audio-lines.svg"),
@@ -81,13 +116,18 @@ pub const INTER: [&[u8]; 2] = [
     include_bytes!("../assets/fonts/Inter-Regular.otf"),
     include_bytes!("../assets/fonts/Inter-SemiBold.otf"),
 ];
-/// O nome de família (tipográfica) dentro dos arquivos.
-pub const FAMILIA: &str = "Inter";
 
 pub struct Recursos;
 
 impl AssetSource for Recursos {
     fn load(&self, caminho: &str) -> Result<Option<Cow<'static, [u8]>>> {
+        // o pacote de tema vem primeiro
+        if let Some(nome) = caminho.strip_prefix("icons/")
+            && let Some(arq) = crate::pacote::arquivo(&format!("icones/{nome}"))
+            && let Ok(b) = std::fs::read(arq)
+        {
+            return Ok(Some(Cow::Owned(b)));
+        }
         if let Some((_, b)) = ICONES.iter().find(|(c, _)| *c == caminho) {
             return Ok(Some(Cow::Borrowed(b)));
         }

@@ -190,6 +190,33 @@ fn para_tocar(r: &rusqlite::Row) -> rusqlite::Result<ParaTocar> {
     })
 }
 
+/// Uma faixa como as telas da coleção a usam: leve, com os campos de várias vozes ainda delimitados.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct LinhaColecao {
+    pub id: i64,
+    pub caminho: String,
+    pub titulo: String,
+    pub artistas: String,
+    pub artistas_album: String,
+    pub album: String,
+    pub chave_album: String,
+    pub generos: String,
+    pub ano: u32,
+    pub faixa: u32,
+    pub disco: u32,
+    pub duracao_ms: u64,
+    pub formato: String,
+    pub taxa: u32,
+    pub bits: u32,
+    pub kbps: u32,
+    pub capa: Option<String>,
+    pub adicionada_em: i64,
+    pub tocada_vezes: u32,
+    pub tocada_em: i64,
+    pub amada: bool,
+    pub nota: u32,
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Contagens {
     pub pastas: u64,
@@ -402,6 +429,46 @@ impl Banco {
                 para_tocar,
             )
             .optional()?)
+    }
+
+    /// A coleção inteira para as telas (só pastas que estão na coleção). ~5 mil linhas em dezenas de ms.
+    pub fn linhas_colecao(&self) -> Res<Vec<LinhaColecao>> {
+        let mut st = self.conn.prepare(
+            "SELECT f.id, f.caminho, f.titulo, f.artistas, f.artistas_album, f.album, f.chave_album, f.generos,
+                    f.ano, f.faixa_numero, f.disco_numero, f.duracao_ms, f.formato, f.taxa, f.bits, f.kbps, f.capa,
+                    f.adicionada_em, f.tocada_vezes, f.tocada_em, f.amada, f.nota
+               FROM faixas f JOIN pastas p ON p.id = f.pasta_id
+              WHERE p.na_colecao = 1",
+        )?;
+        let v = st
+            .query_map([], |r| {
+                Ok(LinhaColecao {
+                    id: r.get(0)?,
+                    caminho: r.get(1)?,
+                    titulo: r.get(2)?,
+                    artistas: r.get(3)?,
+                    artistas_album: r.get(4)?,
+                    album: r.get(5)?,
+                    chave_album: r.get(6)?,
+                    generos: r.get(7)?,
+                    ano: r.get(8)?,
+                    faixa: r.get(9)?,
+                    disco: r.get(10)?,
+                    duracao_ms: r.get::<_, i64>(11)? as u64,
+                    formato: r.get(12)?,
+                    taxa: r.get(13)?,
+                    bits: r.get(14)?,
+                    kbps: r.get(15)?,
+                    capa: r.get(16)?,
+                    adicionada_em: r.get(17)?,
+                    tocada_vezes: r.get(18)?,
+                    tocada_em: r.get(19)?,
+                    amada: r.get::<_, i64>(20)? != 0,
+                    nota: r.get(21)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
     }
 
     /// Até `limite` faixas legíveis da coleção, sorteadas.
@@ -838,6 +905,18 @@ mod testes {
         let um = b.para_tocar_caminho(&v[0].caminho).unwrap().unwrap();
         assert_eq!(um, v[0]);
         assert!(b.para_tocar_caminho("nada").unwrap().is_none());
+    }
+
+    #[test]
+    fn linhas_da_colecao_so_das_pastas_na_colecao() {
+        let (b, p) = banco_com_tres();
+        let v = b.linhas_colecao().unwrap();
+        assert_eq!(v.len(), 3);
+        assert!(v.iter().any(|l| l.titulo == "Airbag" && l.album == "OK Computer"));
+        b.conn
+            .execute("UPDATE pastas SET na_colecao = 0 WHERE id = ?", [p])
+            .unwrap();
+        assert!(b.linhas_colecao().unwrap().is_empty());
     }
 
     #[test]

@@ -16,6 +16,11 @@ pub struct Sessao {
     pub aleatorio: bool,
     /// tela aberta
     pub tela: String,
+    /// ordens lembradas das telas da coleção
+    pub ordem_albuns: String,
+    pub tipo_artista: String,
+    pub coluna_faixas: String,
+    pub faixas_desc: bool,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -54,6 +59,10 @@ mod testes {
             repetir: "tudo".into(),
             aleatorio: true,
             tela: "inicio".into(),
+            ordem_albuns: "ano_novo".into(),
+            tipo_artista: "album".into(),
+            coluna_faixas: "duracao".into(),
+            faixas_desc: true,
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

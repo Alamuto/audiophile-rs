@@ -65,6 +65,12 @@ impl Locais {
     pub fn banco(&self) -> PathBuf {
         self.dados.join("biblioteca.db")
     }
+    /// Pacotes de tema, ao lado da configuração.
+    pub fn temas(&self) -> PathBuf {
+        self.config
+            .parent()
+            .map_or_else(|| PathBuf::from("temas"), |d| d.join("temas"))
+    }
     pub fn capas(&self) -> PathBuf {
         self.dados.join("capas")
     }
@@ -147,6 +153,17 @@ impl Motor {
     }
 
     /// Acesso de leitura ao banco, para consultas que o motor ainda não embrulha.
+    /// A coleção montada para as telas (álbuns, artistas, gêneros, pastas), com as regras de artista
+    /// da configuração.
+    pub fn colecao(&self) -> Res<core_library::colecao::Colecao> {
+        let c = self.config();
+        let (linhas, pastas) = self.com_banco(|b| Ok((b.linhas_colecao()?, b.pastas()?)))?;
+        let seps: Vec<&str> = c.biblioteca.separadores_artista.iter().map(String::as_str).collect();
+        let exc: Vec<&str> = c.biblioteca.nao_separar.iter().map(String::as_str).collect();
+        let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();
+        Ok(core_library::colecao::Colecao::montar(linhas, &seps, &exc, &raizes))
+    }
+
     pub fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> core_store::Res<T>) -> Res<T> {
         Ok(f(&mut self.banco())?)
     }
