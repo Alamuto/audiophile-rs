@@ -9,6 +9,24 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "audiophile_nucleo"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
 [dependencies]
 core-model = { path = "../core-model" }
 sync = { path = "../sync" }
+uniffi = "0.33"
+thiserror = "2"
+# prova 4 do lado do celular; na R5 isto passa para a crate `sync`
+iroh = "1.6"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
+blake3 = "1"

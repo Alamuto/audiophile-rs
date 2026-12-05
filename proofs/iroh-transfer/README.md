@@ -21,7 +21,8 @@ direto quando a rede deixa e por relay quando não deixa?
 - **Relay:** funciona e chega íntegro, mas o relay gratuito da n0 (nos EUA) limita a vazão. Pelo relay
   público, um álbum Opus de 60 MB levaria uns 8 minutos.
 
-**Decisão nova para o usuário (R-D12):** relay próprio para o caminho de reserva.
+**R-D12, decidida pelo usuário em 04/12/2026: opção 3, relay público padrão, sem VPS** (álbuns inteiros
+não são baixados fora de casa). As opções avaliadas:
 - Opção 1: o `iroh-relay` (código aberto) numa VPS barata no Brasil. Custa alguns dólares por mês e
   rende a vazão da VPS.
 - Opção 2: relay dedicado pago da n0.
@@ -29,9 +30,13 @@ direto quando a rede deixa e por relay quando não deixa?
 
 O app funciona nas três; muda só a velocidade quando o furo de NAT falha.
 
+## Lado do celular (04/12/2026, na prova 5)
+
+PC → emulador Android só pela chave: 1,1 s para conectar (relay, depois direto), 300 MB em 35 s
+(8,5 MB/s, teto da rede do emulador), BLAKE3 igual. O receptor roda em `crates/mobile-ffi`.
+
 ## A fazer na R5/R6
 
-- Lado do celular: depende da prova 5 (UniFFI).
 - Pareamento por QR code com a chave.
 - Permissões por aparelho.
 - Retomada de transferência interrompida.
