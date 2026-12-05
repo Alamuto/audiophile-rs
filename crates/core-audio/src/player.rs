@@ -1,0 +1,1495 @@
+//! O player: duas linhas de execução e um buffer entre elas.
+//!
+//! - **Produtora**: abre as faixas na ordem da fila, decodifica adiante (~0,5 s), aplica ReplayGain,
+//!   ajusta canais, reamostra quando a saída pede, emenda faixas sem intervalo ou com crossfade, e
+//!   deixa marcas no buffer (início de faixa, troca de formato, fim da fila) presas à posição exata da
+//!   amostra.
+//! - **Saída**: tira do buffer o que o driver pede, aplica equalizador e volume na hora, e reage às
+//!   marcas quando elas chegam ao alto-falante (não quando foram decodificadas).
+//!
+//! Ordem dos cadeados: `ctrl` antes de `buf`, nunca o contrário. O ouvinte é sempre chamado sem
+//! nenhum cadeado preso.
+
+use std::collections::VecDeque;
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Condvar, Mutex};
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
+
+use crate::decodificar::{Decodificador, ErroDecodificar};
+use crate::dsp::{AjusteRg, Equalizador, Espectro, Rampa, ganho_rg};
+use crate::fila::{Fila, Item, Repetir};
+use crate::reamostrar::Reamostrador;
+use crate::saida::{Abridor, Dispositivo, FormatoSaida, Pedido, Saida, TipoAmostra};
+
+/// Quanto a produtora decodifica adiante.
+const ADIANTE_S: f64 = 0.5;
+/// Quadros por rodada da produtora.
+const PEDACO: usize = 2048;
+/// Rampa de pausa e retomada.
+const RAMPA_MS: u32 = 12;
+/// Antes disto, "anterior" volta para a faixa anterior; depois, reinicia a atual.
+const ANTERIOR_REINICIA_S: f64 = 3.0;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Estado {
+    Parado,
+    Tocando,
+    Pausado,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct InfoFaixa {
+    /// posição na ordem de tocar
+    pub pos_fila: usize,
+    pub item: Item,
+    pub duracao: Option<f64>,
+    pub taxa: u32,
+    pub canais: usize,
+    pub bits: Option<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct InfoSaida {
+    pub formato: FormatoSaida,
+    /// O que chega ao driver é exatamente o que está no arquivo.
+    pub bitperfect: bool,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum EventoAudio {
+    Estado(Estado),
+    /// Começou a tocar (ou nada mais toca).
+    Faixa(Option<InfoFaixa>),
+    Posicao {
+        segundos: f64,
+        duracao: Option<f64>,
+    },
+    Saida(InfoSaida),
+    Fila,
+    Erro {
+        caminho: Option<PathBuf>,
+        mensagem: String,
+    },
+    FimDaFila,
+}
+
+/// Fotografia do player para a interface.
+#[derive(Debug, Clone)]
+pub struct Instantaneo {
+    pub estado: Estado,
+    pub faixa: Option<InfoFaixa>,
+    pub posicao: f64,
+    pub volume: f32,
+    pub mudo: bool,
+    pub saida: Option<InfoSaida>,
+    pub repetir: Repetir,
+    pub aleatorio: bool,
+    pub equalizador: [f32; 10],
+    pub replaygain: AjusteRg,
+    pub crossfade_s: f32,
+    pub exclusivo: bool,
+    pub dispositivo: Option<String>,
+    pub falhas: u64,
+}
+
+// ------------------------------------------------------------------------------------------ interno
+
+#[derive(Debug)]
+enum CmdProd {
+    /// Tocar a posição `pos` da fila a partir de `inicio` segundos.
+    Carregar {
+        pos: usize,
+        inicio: f64,
+    },
+    Buscar(f64),
+    FilaMudou,
+    Parar,
+    /// ReplayGain, crossfade: vale do próximo pedaço em diante.
+    Ajustes,
+    /// Saída ou modo exclusivo mudou: reabre a faixa atual onde está.
+    Reabrir,
+}
+
+// poucas marcas vivas por vez (uma por faixa no buffer): o tamanho não pesa
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug, Clone)]
+enum TipoMarca {
+    /// Começo de faixa. A saída reabre se não está aberta neste formato.
+    Faixa {
+        info: InfoFaixa,
+        inicio: f64,
+        intacta: bool,
+        formato: FormatoSaida,
+        pedido: Pedido,
+    },
+    Fim,
+}
+
+impl TipoMarca {
+    fn formato(&self) -> Option<FormatoSaida> {
+        match self {
+            TipoMarca::Faixa { formato, .. } => Some(*formato),
+            TipoMarca::Fim => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+struct Marca {
+    /// posição absoluta da amostra (contando desde a criação do player)
+    em: u64,
+    tipo: TipoMarca,
+}
+
+#[derive(Default)]
+struct Buffer {
+    amostras: VecDeque<f32>,
+    marcas: VecDeque<Marca>,
+    lidas: u64,
+}
+
+impl Buffer {
+    fn escritas(&self) -> u64 {
+        self.lidas + self.amostras.len() as u64
+    }
+
+    fn esvaziar(&mut self) {
+        self.lidas = self.escritas();
+        self.amostras.clear();
+        self.marcas.clear();
+    }
+
+    /// Corta tudo a partir da primeira marca de faixa ainda não tocada. Devolve se cortou.
+    fn cortar_proximas(&mut self) -> bool {
+        let Some(i) = self
+            .marcas
+            .iter()
+            .position(|m| matches!(m.tipo, TipoMarca::Faixa { .. }))
+        else {
+            return false;
+        };
+        let em = self.marcas[i].em;
+        self.marcas.truncate(i);
+        let manter = em.saturating_sub(self.lidas) as usize;
+        self.amostras.truncate(manter);
+        true
+    }
+}
+
+struct Ctrl {
+    fila: Fila,
+    estado: Estado,
+    volume: f32,
+    mudo: bool,
+    eq: [f32; 10],
+    rg: AjusteRg,
+    crossfade_s: f32,
+    exclusivo: bool,
+    dispositivo: Option<String>,
+    pendentes: VecDeque<CmdProd>,
+    // o que está saindo agora (escrito pela saída)
+    faixa: Option<InfoFaixa>,
+    posicao: f64,
+    saida: Option<InfoSaida>,
+    formato_tocando: Option<(FormatoSaida, Pedido)>,
+    falhas: u64,
+}
+
+struct Nucleo {
+    ctrl: Mutex<Ctrl>,
+    acordar_saida: Condvar,
+    buf: Mutex<Buffer>,
+    acordar_prod: Condvar,
+    abridor: Box<dyn Abridor>,
+    ouvinte: Box<dyn Fn(EventoAudio) + Send + Sync>,
+    espectro: Mutex<(Espectro, u32)>,
+    sair: AtomicBool,
+}
+
+impl Nucleo {
+    fn avisar(&self, e: EventoAudio) {
+        (self.ouvinte)(e);
+    }
+
+    fn mandar(&self, c: &mut Ctrl, cmd: CmdProd) {
+        c.pendentes.push_back(cmd);
+        self.acordar_prod.notify_all();
+    }
+}
+
+// ------------------------------------------------------------------------------------------ API
+
+/// O player. Soltá-lo para a reprodução e as linhas de execução.
+pub struct Player {
+    n: Arc<Nucleo>,
+    linhas: Vec<JoinHandle<()>>,
+}
+
+impl Player {
+    pub fn novo(abridor: Box<dyn Abridor>, ouvinte: impl Fn(EventoAudio) + Send + Sync + 'static) -> Self {
+        let n = Arc::new(Nucleo {
+            ctrl: Mutex::new(Ctrl {
+                fila: Fila::default(),
+                estado: Estado::Parado,
+                volume: 1.0,
+                mudo: false,
+                eq: [0.0; 10],
+                rg: AjusteRg::default(),
+                crossfade_s: 0.0,
+                exclusivo: false,
+                dispositivo: None,
+                pendentes: VecDeque::new(),
+                faixa: None,
+                posicao: 0.0,
+                saida: None,
+                formato_tocando: None,
+                falhas: 0,
+            }),
+            acordar_saida: Condvar::new(),
+            buf: Mutex::new(Buffer::default()),
+            acordar_prod: Condvar::new(),
+            abridor,
+            ouvinte: Box::new(ouvinte),
+            espectro: Mutex::new((Espectro::default(), 48_000)),
+            sair: AtomicBool::new(false),
+        });
+        let (a, b) = (n.clone(), n.clone());
+        let linhas = vec![
+            std::thread::Builder::new()
+                .name("audio-produtora".into())
+                .spawn(move || produtora(&a))
+                .expect("thread"),
+            std::thread::Builder::new()
+                .name("audio-saida".into())
+                .spawn(move || saida(&b))
+                .expect("thread"),
+        ];
+        Self { n, linhas }
+    }
+
+    fn com<T>(&self, f: impl FnOnce(&Nucleo, &mut Ctrl) -> T) -> T {
+        let mut c = self.n.ctrl.lock().unwrap();
+        let r = f(&self.n, &mut c);
+        drop(c);
+        self.n.acordar_saida.notify_all();
+        r
+    }
+
+    fn mudar_estado(&self, novo: Estado) {
+        let mudou = self.com(|_, c| std::mem::replace(&mut c.estado, novo) != novo);
+        if mudou {
+            self.n.avisar(EventoAudio::Estado(novo));
+        }
+    }
+
+    /// Troca a fila e começa a tocar o item `indice`.
+    pub fn tocar_fila(&self, itens: Vec<Item>, indice: usize) {
+        let tem = self.com(|n, c| {
+            c.fila.definir(itens, indice);
+            match c.fila.pos() {
+                Some(pos) => {
+                    n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
+                    true
+                }
+                None => {
+                    n.mandar(c, CmdProd::Parar);
+                    false
+                }
+            }
+        });
+        self.n.avisar(EventoAudio::Fila);
+        self.mudar_estado(if tem { Estado::Tocando } else { Estado::Parado });
+    }
+
+    pub fn tocar(&self) {
+        let ok = self.com(|n, c| match (c.estado, c.fila.pos()) {
+            (Estado::Parado, Some(pos)) => {
+                n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
+                true
+            }
+            (Estado::Parado, None) => false,
+            _ => true,
+        });
+        if ok {
+            self.mudar_estado(Estado::Tocando);
+        }
+    }
+
+    pub fn pausar(&self) {
+        if self.com(|_, c| c.estado == Estado::Tocando) {
+            self.mudar_estado(Estado::Pausado);
+        }
+    }
+
+    pub fn alternar(&self) {
+        match self.com(|_, c| c.estado) {
+            Estado::Tocando => self.pausar(),
+            _ => self.tocar(),
+        }
+    }
+
+    pub fn parar(&self) {
+        self.com(|n, c| n.mandar(c, CmdProd::Parar));
+        self.mudar_estado(Estado::Parado);
+    }
+
+    fn carregar(&self, pos: usize) {
+        let tocar = self.com(|n, c| {
+            c.fila.ir_para(pos);
+            n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
+            c.estado != Estado::Tocando
+        });
+        if tocar {
+            self.mudar_estado(Estado::Tocando);
+        }
+    }
+
+    pub fn proxima(&self) {
+        let alvo = self.com(|_, c| c.fila.pos().and_then(|p| c.fila.seguinte(p, false)));
+        match alvo {
+            Some(p) => self.carregar(p),
+            None => self.parar(),
+        }
+    }
+
+    pub fn anterior(&self) {
+        let (pos, alvo) = self.com(|_, c| (c.posicao, c.fila.pos().and_then(|p| c.fila.anterior_de(p))));
+        match alvo {
+            Some(p) if pos < ANTERIOR_REINICIA_S => self.carregar(p),
+            _ => self.buscar(0.0),
+        }
+    }
+
+    pub fn ir_para(&self, pos: usize) {
+        if self.com(|_, c| pos < c.fila.len()) {
+            self.carregar(pos);
+        }
+    }
+
+    pub fn buscar(&self, segundos: f64) {
+        self.com(|n, c| {
+            if c.faixa.is_some() || c.estado != Estado::Parado {
+                c.posicao = segundos.max(0.0);
+                n.mandar(c, CmdProd::Buscar(segundos.max(0.0)));
+            }
+        });
+    }
+
+    pub fn definir_volume(&self, v: f32) {
+        self.com(|_, c| c.volume = v.clamp(0.0, 1.0));
+    }
+
+    pub fn definir_mudo(&self, m: bool) {
+        self.com(|_, c| c.mudo = m);
+    }
+
+    pub fn definir_equalizador(&self, ganhos: [f32; 10]) {
+        self.com(|_, c| c.eq = ganhos);
+    }
+
+    pub fn definir_replaygain(&self, a: AjusteRg) {
+        self.com(|n, c| {
+            c.rg = a;
+            n.mandar(c, CmdProd::Ajustes);
+        });
+    }
+
+    pub fn definir_crossfade(&self, segundos: f32) {
+        self.com(|n, c| {
+            c.crossfade_s = segundos.clamp(0.0, 12.0);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+    }
+
+    pub fn definir_repetir(&self, r: Repetir) {
+        self.com(|n, c| {
+            c.fila.repetir = r;
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn definir_aleatorio(&self, ligar: bool) {
+        self.com(|n, c| {
+            c.fila.ligar_aleatorio(ligar);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn definir_exclusivo(&self, ligar: bool) {
+        self.com(|n, c| {
+            if c.exclusivo != ligar {
+                c.exclusivo = ligar;
+                n.mandar(c, CmdProd::Reabrir);
+            }
+        });
+    }
+
+    pub fn definir_dispositivo(&self, id: Option<String>) {
+        self.com(|n, c| {
+            if c.dispositivo != id {
+                c.dispositivo = id;
+                n.mandar(c, CmdProd::Reabrir);
+            }
+        });
+    }
+
+    pub fn adicionar(&self, itens: Vec<Item>) {
+        self.com(|n, c| {
+            c.fila.adicionar(itens);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn tocar_em_seguida(&self, itens: Vec<Item>) {
+        self.com(|n, c| {
+            c.fila.em_seguida(itens);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn remover_da_fila(&self, pos: usize) {
+        let parar = self.com(|n, c| {
+            let era_atual = c.fila.remover(pos);
+            let tocando = c.estado != Estado::Parado;
+            match (era_atual, c.fila.pos()) {
+                (true, Some(p)) if tocando => n.mandar(c, CmdProd::Carregar { pos: p, inicio: 0.0 }),
+                (true, None) => return true,
+                _ => n.mandar(c, CmdProd::FilaMudou),
+            }
+            false
+        });
+        self.n.avisar(EventoAudio::Fila);
+        if parar {
+            self.parar();
+        }
+    }
+
+    pub fn mover_na_fila(&self, de: usize, para: usize) {
+        self.com(|n, c| {
+            c.fila.mover(de, para);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn limpar_fila(&self) {
+        self.com(|_, c| c.fila.limpar());
+        self.parar();
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    pub fn fila(&self) -> (Vec<Item>, Option<usize>) {
+        self.com(|_, c| (c.fila.em_ordem().into_iter().cloned().collect(), c.fila.pos()))
+    }
+
+    pub fn instantaneo(&self) -> Instantaneo {
+        self.com(|_, c| Instantaneo {
+            estado: c.estado,
+            faixa: c.faixa.clone(),
+            posicao: c.posicao,
+            volume: c.volume,
+            mudo: c.mudo,
+            saida: c.saida.clone(),
+            repetir: c.fila.repetir,
+            aleatorio: c.fila.aleatorio(),
+            equalizador: c.eq,
+            replaygain: c.rg,
+            crossfade_s: c.crossfade_s,
+            exclusivo: c.exclusivo,
+            dispositivo: c.dispositivo.clone(),
+            falhas: c.falhas,
+        })
+    }
+
+    /// `n` bandas de 0 a 1 do que está saindo agora, para o visualizador.
+    pub fn espectro(&self, bandas: usize) -> Vec<f32> {
+        let e = self.n.espectro.lock().unwrap();
+        e.0.bandas(bandas, e.1)
+    }
+
+    pub fn dispositivos(&self) -> Vec<Dispositivo> {
+        self.n.abridor.dispositivos()
+    }
+}
+
+impl Drop for Player {
+    fn drop(&mut self) {
+        self.n.sair.store(true, Ordering::SeqCst);
+        self.n.acordar_prod.notify_all();
+        self.n.acordar_saida.notify_all();
+        for l in self.linhas.drain(..) {
+            let _ = l.join();
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------ produtora
+
+/// Uma faixa aberta, convertendo para o formato da saída.
+struct Fonte {
+    dec: Decodificador,
+    info: InfoFaixa,
+    ganho: f32,
+    rs: Option<Reamostrador>,
+    canais_saida: usize,
+    pend: VecDeque<f32>,
+    tmp: Vec<f32>,
+    tmp2: Vec<f32>,
+    acabou: bool,
+}
+
+/// Mono vira todos os canais; muitos viram estéreo (média dos pares); o resto fica.
+fn ajustar_canais(entrada: &[f32], de: usize, para: usize, saida: &mut Vec<f32>) {
+    saida.clear();
+    if de == para {
+        saida.extend_from_slice(entrada);
+        return;
+    }
+    for q in entrada.chunks_exact(de) {
+        match (de, para) {
+            (1, _) => saida.extend(std::iter::repeat_n(q[0], para)),
+            (_, 1) => saida.push(q.iter().sum::<f32>() / de as f32),
+            (_, 2) => {
+                let (mut l, mut r) = (0.0, 0.0);
+                for (i, s) in q.iter().enumerate() {
+                    if i % 2 == 0 { l += s } else { r += s }
+                }
+                let k = de.div_ceil(2) as f32;
+                saida.push(l / k);
+                saida.push(r / k);
+            }
+            _ => {
+                saida.extend(q.iter().take(para));
+                saida.extend(std::iter::repeat_n(0.0, para.saturating_sub(de)));
+            }
+        }
+    }
+}
+
+impl Fonte {
+    fn restante_saida(&self, taxa_saida: u32) -> Option<u64> {
+        let total = self.dec.quadros_total?;
+        let resto = total.saturating_sub(self.dec.posicao);
+        Some(
+            (resto as f64 * f64::from(taxa_saida) / f64::from(self.dec.taxa.max(1))) as u64
+                + (self.pend.len() / self.canais_saida) as u64,
+        )
+    }
+
+    /// Até `quadros` quadros no formato da saída. Menos que isso só no fim da faixa.
+    fn ler(&mut self, quadros: usize, out: &mut Vec<f32>) -> Result<usize, ErroDecodificar> {
+        let cs = self.canais_saida;
+        while self.pend.len() < quadros * cs && !self.acabou {
+            self.tmp.clear();
+            let n = self.dec.ler(&mut self.tmp)?;
+            if n == 0 {
+                self.acabou = true;
+                if let Some(rs) = &mut self.rs {
+                    self.tmp2.clear();
+                    rs.terminar(&mut self.tmp2);
+                    self.pend.extend(self.tmp2.drain(..));
+                }
+                break;
+            }
+            if self.ganho != 1.0 {
+                self.tmp.iter_mut().for_each(|s| *s *= self.ganho);
+            }
+            ajustar_canais(&self.tmp, self.info.canais, cs, &mut self.tmp2);
+            match &mut self.rs {
+                Some(rs) => {
+                    self.tmp.clear();
+                    rs.processar(&self.tmp2, &mut self.tmp);
+                    self.pend.extend(self.tmp.drain(..));
+                }
+                None => self.pend.extend(self.tmp2.drain(..)),
+            }
+        }
+        let n = (quadros * cs).min(self.pend.len());
+        out.extend(self.pend.drain(..n));
+        Ok(n / cs)
+    }
+}
+
+struct Producao {
+    atual: Option<Fonte>,
+    prox: Option<Fonte>,
+    /// crossfade em curso: (total, feito) em quadros
+    xf: (usize, usize),
+    pos_fila: Option<usize>,
+    formato: Option<(FormatoSaida, Pedido)>,
+    /// a faixa da posição dada terminou de entrar no buffer: abrir a seguinte
+    abrir_depois_de: Option<usize>,
+}
+
+struct Abertura {
+    fonte: Fonte,
+    formato: FormatoSaida,
+    pedido: Pedido,
+    intacta: bool,
+}
+
+fn abrir_fonte(n: &Nucleo, item: &Item, pos: usize, inicio: f64) -> Result<Abertura, String> {
+    let (rg, xf, exclusivo, dispositivo) = {
+        let c = n.ctrl.lock().unwrap();
+        (c.rg, c.crossfade_s, c.exclusivo, c.dispositivo.clone())
+    };
+    let mut dec = Decodificador::abrir(&item.caminho).map_err(|e| e.to_string())?;
+    if dec.taxa == 0 || dec.canais == 0 {
+        return Err("formato de áudio sem taxa ou sem canais".into());
+    }
+    let mut inicio_real = 0.0;
+    if inicio > 0.0 {
+        inicio_real = dec.buscar(inicio).map_err(|e| e.to_string())? as f64 / f64::from(dec.taxa);
+    }
+    let pedido = Pedido {
+        dispositivo,
+        taxa: dec.taxa,
+        canais: dec.canais,
+        bits: dec.bits,
+        exclusivo,
+    };
+    let formato = n.abridor.negociar(&pedido).map_err(|e| e.to_string())?;
+    let ganho = ganho_rg(&item.rg, &rg);
+    let rs = (formato.taxa != dec.taxa).then(|| Reamostrador::novo(dec.taxa, formato.taxa, formato.canais));
+    let cabe = match (formato.amostra, dec.bits) {
+        (TipoAmostra::Int { bits, .. }, Some(b)) => u32::from(bits) >= b && b <= 24,
+        _ => false,
+    };
+    let intacta =
+        formato.exclusivo && cabe && ganho == 1.0 && rs.is_none() && formato.canais == dec.canais && xf == 0.0;
+    let info = InfoFaixa {
+        pos_fila: pos,
+        item: item.clone(),
+        duracao: dec.duracao(),
+        taxa: dec.taxa,
+        canais: dec.canais,
+        bits: dec.bits,
+    };
+    let _ = inicio_real;
+    Ok(Abertura {
+        fonte: Fonte {
+            dec,
+            info,
+            ganho,
+            rs,
+            canais_saida: formato.canais,
+            pend: VecDeque::new(),
+            tmp: Vec::new(),
+            tmp2: Vec::new(),
+            acabou: false,
+        },
+        formato,
+        pedido,
+        intacta,
+    })
+}
+
+impl Producao {
+    /// Abre a faixa da posição `pos` (pulando as que falham) e marca o começo dela no buffer.
+    fn abrir(&mut self, n: &Nucleo, pos: usize, inicio: f64, sozinha: bool) {
+        let mut pos = Some(pos);
+        let mut tentativas = 0;
+        while let Some(p) = pos {
+            let item = n.ctrl.lock().unwrap().fila.item_em(p).cloned();
+            let Some(item) = item else { break };
+            match abrir_fonte(n, &item, p, if tentativas == 0 { inicio } else { 0.0 }) {
+                Ok(a) => {
+                    let mut b = n.buf.lock().unwrap();
+                    let em = b.escritas();
+                    let inicio_marca = a.fonte.dec.posicao as f64 / f64::from(a.fonte.dec.taxa);
+                    b.marcas.push_back(Marca {
+                        em,
+                        tipo: TipoMarca::Faixa {
+                            info: a.fonte.info.clone(),
+                            inicio: inicio_marca,
+                            intacta: a.intacta,
+                            formato: a.formato,
+                            pedido: a.pedido.clone(),
+                        },
+                    });
+                    drop(b);
+                    self.formato = Some((a.formato, a.pedido));
+                    self.atual = Some(a.fonte);
+                    self.pos_fila = Some(p);
+                    self.abrir_depois_de = None;
+                    return;
+                }
+                Err(e) => {
+                    n.ctrl.lock().unwrap().falhas += 1;
+                    n.avisar(EventoAudio::Erro {
+                        caminho: Some(item.caminho.clone()),
+                        mensagem: e,
+                    });
+                    tentativas += 1;
+                    let c = n.ctrl.lock().unwrap();
+                    if tentativas >= c.fila.len() {
+                        break;
+                    }
+                    pos = c.fila.seguinte(p, sozinha && c.fila.repetir != Repetir::Uma);
+                }
+            }
+        }
+        // nada mais para tocar
+        let mut b = n.buf.lock().unwrap();
+        let em = b.escritas();
+        b.marcas.push_back(Marca {
+            em,
+            tipo: TipoMarca::Fim,
+        });
+        self.atual = None;
+        self.abrir_depois_de = None;
+    }
+
+    fn esvaziar(&mut self, n: &Nucleo) {
+        n.buf.lock().unwrap().esvaziar();
+        self.atual = None;
+        self.prox = None;
+        self.xf = (0, 0);
+        self.abrir_depois_de = None;
+        // o formato da saída continua o mesmo até uma nova marca
+    }
+}
+
+fn produtora(n: &Nucleo) {
+    let mut p = Producao {
+        atual: None,
+        prox: None,
+        xf: (0, 0),
+        pos_fila: None,
+        formato: None,
+        abrir_depois_de: None,
+    };
+    let mut a = Vec::with_capacity(PEDACO * 8);
+    let mut bb = Vec::with_capacity(PEDACO * 8);
+    while !n.sair.load(Ordering::SeqCst) {
+        // comandos
+        let cmds: Vec<CmdProd> = n.ctrl.lock().unwrap().pendentes.drain(..).collect();
+        for cmd in cmds {
+            match cmd {
+                CmdProd::Carregar { pos, inicio } => {
+                    p.esvaziar(n);
+                    p.abrir(n, pos, inicio, false);
+                }
+                CmdProd::Buscar(s) => {
+                    let pos = n.ctrl.lock().unwrap().fila.pos();
+                    if let Some(pos) = pos {
+                        p.esvaziar(n);
+                        p.abrir(n, pos, s, false);
+                    }
+                }
+                CmdProd::Reabrir => {
+                    let (pos, seg, tocando) = {
+                        let c = n.ctrl.lock().unwrap();
+                        (c.fila.pos(), c.posicao, c.estado != Estado::Parado)
+                    };
+                    p.esvaziar(n);
+                    p.formato = None;
+                    if let (Some(pos), true) = (pos, tocando) {
+                        p.abrir(n, pos, seg, false);
+                    }
+                }
+                CmdProd::FilaMudou | CmdProd::Ajustes => {
+                    // o que já foi decodificado da faixa seguinte pode estar errado agora
+                    let cortou = n.buf.lock().unwrap().cortar_proximas();
+                    let (pos_tocando, formato) = {
+                        let c = n.ctrl.lock().unwrap();
+                        (c.fila.pos(), c.formato_tocando.clone())
+                    };
+                    p.prox = None;
+                    p.xf = (0, 0);
+                    if cortou {
+                        p.atual = None;
+                        p.formato = formato;
+                        p.abrir_depois_de = pos_tocando;
+                    } else if let Some(f) = &mut p.atual {
+                        let rg = n.ctrl.lock().unwrap().rg;
+                        f.ganho = ganho_rg(&f.info.item.rg, &rg);
+                    }
+                }
+                CmdProd::Parar => {
+                    p.esvaziar(n);
+                    p.formato = None;
+                }
+            }
+        }
+
+        if p.atual.is_none() {
+            if let Some(depois) = p.abrir_depois_de.take() {
+                let seguinte = n.ctrl.lock().unwrap().fila.seguinte(depois, true);
+                match seguinte {
+                    Some(s) => p.abrir(n, s, 0.0, true),
+                    None => {
+                        let mut b = n.buf.lock().unwrap();
+                        let em = b.escritas();
+                        b.marcas.push_back(Marca {
+                            em,
+                            tipo: TipoMarca::Fim,
+                        });
+                    }
+                }
+                continue;
+            }
+            let b = n.buf.lock().unwrap();
+            let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(50)).unwrap();
+            continue;
+        }
+
+        // espaço no buffer?
+        let (formato, _) = p.formato.clone().expect("formato definido ao abrir");
+        let alvo = (ADIANTE_S * f64::from(formato.taxa)) as usize * formato.canais;
+        {
+            let b = n.buf.lock().unwrap();
+            if b.amostras.len() >= alvo {
+                let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(20)).unwrap();
+                continue;
+            }
+        }
+
+        // crossfade: abrir a próxima quando faltar o tempo do crossfade
+        let xf_s = n.ctrl.lock().unwrap().crossfade_s;
+        if xf_s > 0.0
+            && p.prox.is_none()
+            && let Some(atual) = &p.atual
+            && let Some(resto) = atual.restante_saida(formato.taxa)
+        {
+            let xf_q = (f64::from(xf_s) * f64::from(formato.taxa)) as u64;
+            if resto <= xf_q {
+                let pos = p.pos_fila.unwrap_or(0);
+                let seguinte = n.ctrl.lock().unwrap().fila.seguinte(pos, true);
+                if let Some(s) = seguinte {
+                    let item = n.ctrl.lock().unwrap().fila.item_em(s).cloned();
+                    if let Some(item) = item
+                        && let Ok(ab) = abrir_fonte(n, &item, s, 0.0)
+                        && ab.formato == formato
+                        && resto > 0
+                    {
+                        let mut b = n.buf.lock().unwrap();
+                        let em = b.escritas();
+                        b.marcas.push_back(Marca {
+                            em,
+                            tipo: TipoMarca::Faixa {
+                                info: ab.fonte.info.clone(),
+                                inicio: 0.0,
+                                intacta: false,
+                                formato: ab.formato,
+                                pedido: ab.pedido,
+                            },
+                        });
+                        drop(b);
+                        p.prox = Some(ab.fonte);
+                        p.xf = (resto as usize, 0);
+                        p.pos_fila = Some(s);
+                    }
+                }
+            }
+        }
+
+        // um pedaço
+        a.clear();
+        let atual = p.atual.as_mut().expect("verificado acima");
+        let lidos = match atual.ler(PEDACO, &mut a) {
+            Ok(q) => q,
+            Err(e) => {
+                n.avisar(EventoAudio::Erro {
+                    caminho: Some(atual.info.item.caminho.clone()),
+                    mensagem: e.to_string(),
+                });
+                n.ctrl.lock().unwrap().falhas += 1;
+                0
+            }
+        };
+        if let Some(prox) = &mut p.prox {
+            bb.clear();
+            let pedir = if lidos > 0 { lidos } else { PEDACO };
+            let lidos_b = prox.ler(pedir, &mut bb).unwrap_or(0);
+            let cs = formato.canais;
+            let (total, feito) = p.xf;
+            let quadros = lidos.max(lidos_b);
+            a.resize(quadros * cs, 0.0);
+            bb.resize(quadros * cs, 0.0);
+            for q in 0..quadros {
+                let t = ((feito + q) as f32 / total.max(1) as f32).min(1.0);
+                let (ga, gb) = (
+                    (t * std::f32::consts::FRAC_PI_2).cos(),
+                    (t * std::f32::consts::FRAC_PI_2).sin(),
+                );
+                for ch in 0..cs {
+                    let i = q * cs + ch;
+                    a[i] = a[i] * ga + bb[i] * gb;
+                }
+            }
+            p.xf.1 += quadros;
+            if lidos == 0 {
+                // a anterior acabou: a próxima vira a atual
+                p.atual = p.prox.take();
+                p.xf = (0, 0);
+            }
+        } else if lidos == 0 {
+            p.abrir_depois_de = p.pos_fila;
+            p.atual = None;
+        }
+        if !a.is_empty() {
+            let mut b = n.buf.lock().unwrap();
+            b.amostras.extend(a.iter().copied());
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------ saída
+
+fn saida(n: &Nucleo) {
+    let mut dev: Option<Box<dyn Saida>> = None;
+    let mut formato: Option<FormatoSaida> = None;
+    let mut eq = Equalizador::novo(48_000, 2);
+    let mut rampa = Rampa::new(0.0);
+    let mut faixa: Option<(u64, f64, InfoFaixa, bool)> = None; // (em, inicio, info, intacta)
+    let mut reabrir: Option<(FormatoSaida, Pedido)> = None;
+    let mut pedido_aberto: Option<Pedido> = None;
+    let mut fim_visto = false;
+    let mut bloco: Vec<f32> = Vec::new();
+    let mut ultimo_aviso = Instant::now();
+    let mut bitperfect_avisado: Option<bool> = None;
+    let mut pausado_no_driver = false;
+
+    while !n.sair.load(Ordering::SeqCst) {
+        let (estado, vol, eqg) = {
+            let c = n.ctrl.lock().unwrap();
+            (c.estado, if c.mudo { 0.0 } else { c.volume }, c.eq)
+        };
+
+        if estado != Estado::Tocando {
+            // pausa: rampa até o silêncio antes de parar o driver
+            if let (Some(d), Some(f)) = (&mut dev, formato)
+                && !rampa.parada_em(0.0)
+                && estado == Estado::Pausado
+            {
+                rampa.ir(0.0, (f.taxa * RAMPA_MS / 1000) as usize);
+                if let Ok(q) = d.esperar_espaco() {
+                    bloco.clear();
+                    let mut b = n.buf.lock().unwrap();
+                    let k = (q * f.canais).min(b.amostras.len());
+                    bloco.extend(b.amostras.drain(..k));
+                    b.lidas += k as u64;
+                    drop(b);
+                    bloco.resize(q * f.canais, 0.0);
+                    rampa.processar(&mut bloco, f.canais);
+                    let _ = d.escrever(&bloco, true);
+                }
+                continue;
+            }
+            if estado == Estado::Parado {
+                if dev.take().is_some() {
+                    let mut c = n.ctrl.lock().unwrap();
+                    c.saida = None;
+                    c.faixa = None;
+                    c.formato_tocando = None;
+                }
+                formato = None;
+                faixa = None;
+                pedido_aberto = None;
+                fim_visto = false;
+                bitperfect_avisado = None;
+                n.espectro.lock().unwrap().0.silenciar();
+            } else if let Some(d) = &mut dev
+                && !pausado_no_driver
+            {
+                let _ = d.parar();
+                pausado_no_driver = true;
+            }
+            let c = n.ctrl.lock().unwrap();
+            let _ = n.acordar_saida.wait_timeout(c, Duration::from_millis(50)).unwrap();
+            continue;
+        }
+
+        // marcas na cabeça do buffer; uma faixa em outro formato (ou sem saída aberta) reabre a saída
+        {
+            let mut b = n.buf.lock().unwrap();
+            while let Some(m) = b.marcas.front() {
+                if m.em > b.lidas {
+                    break;
+                }
+                let m = b.marcas.pop_front().expect("existe");
+                match m.tipo {
+                    TipoMarca::Faixa {
+                        info,
+                        inicio,
+                        intacta,
+                        formato: fm,
+                        pedido,
+                    } => {
+                        if dev.is_none()
+                            || formato != Some(fm)
+                            || pedido_aberto.as_ref().map(|p| &p.dispositivo) != Some(&pedido.dispositivo)
+                        {
+                            reabrir = Some((fm, pedido));
+                        }
+                        faixa = Some((m.em, inicio, info, intacta));
+                    }
+                    TipoMarca::Fim => fim_visto = true,
+                }
+            }
+        }
+        if let Some((f, ped)) = reabrir.take() {
+            dev = None;
+            match n.abridor.abrir(&ped, f) {
+                Ok(mut d) => {
+                    let _ = d.iniciar();
+                    pausado_no_driver = false;
+                    eq = Equalizador::novo(f.taxa, f.canais);
+                    formato = Some(f);
+                    n.espectro.lock().unwrap().1 = f.taxa;
+                    dev = Some(d);
+                    bitperfect_avisado = None;
+                    pedido_aberto = Some(ped.clone());
+                    n.ctrl.lock().unwrap().formato_tocando = Some((f, ped));
+                    // começo de faixa entra no volume certo, sem rampa (a rampa é só da pausa)
+                    rampa = Rampa::new(vol);
+                }
+                Err(e) => {
+                    n.avisar(EventoAudio::Erro {
+                        caminho: None,
+                        mensagem: format!("não consegui abrir a saída: {e}"),
+                    });
+                    let mut c = n.ctrl.lock().unwrap();
+                    c.estado = Estado::Pausado;
+                    drop(c);
+                    n.avisar(EventoAudio::Estado(Estado::Pausado));
+                    continue;
+                }
+            }
+        }
+        if let Some((_, _, info, _)) = &faixa
+            && n.ctrl.lock().unwrap().faixa.as_ref() != Some(info)
+        {
+            let info = info.clone();
+            {
+                let mut c = n.ctrl.lock().unwrap();
+                c.fila.ir_para(info.pos_fila);
+                c.faixa = Some(info.clone());
+            }
+            n.avisar(EventoAudio::Faixa(Some(info)));
+        }
+
+        let (Some(d), Some(f)) = (&mut dev, formato) else {
+            if fim_visto {
+                fim_da_fila(n, &mut fim_visto);
+                continue;
+            }
+            // esperando a produtora
+            let b = n.buf.lock().unwrap();
+            let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(5)).unwrap();
+            continue;
+        };
+        if pausado_no_driver {
+            let _ = d.iniciar();
+            pausado_no_driver = false;
+        }
+        if eqg != eq.ganhos() {
+            eq.definir(eqg);
+        }
+        rampa.ir(vol, (f.taxa * RAMPA_MS / 1000) as usize);
+
+        let quadros = match d.esperar_espaco() {
+            Ok(q) => q,
+            Err(e) => {
+                n.avisar(EventoAudio::Erro {
+                    caminho: None,
+                    mensagem: e.to_string(),
+                });
+                dev = None;
+                reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+                std::thread::sleep(Duration::from_millis(200));
+                continue;
+            }
+        };
+        if quadros == 0 {
+            continue;
+        }
+        if !d.tempo_real() {
+            // saída de teste: espera a produtora ter o bloco inteiro (ou chegar ao fim)
+            let b = n.buf.lock().unwrap();
+            let tem = fim_visto
+                || b.amostras.len() >= quadros * f.canais
+                || b.marcas
+                    .iter()
+                    .any(|m| matches!(m.tipo, TipoMarca::Fim) || m.tipo.formato().is_some_and(|fm| fm != f));
+            if !tem {
+                let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(5)).unwrap();
+                continue;
+            }
+        }
+        bloco.clear();
+        let mut cruzou_faixa = None;
+        let tirados;
+        {
+            let mut b = n.buf.lock().unwrap();
+            let mut quero = quadros * f.canais;
+            // parar antes de uma faixa em outro formato: a saída reabre na próxima volta
+            for m in &b.marcas {
+                let ate = (m.em - b.lidas) as usize;
+                if ate >= quero {
+                    break;
+                }
+                if m.tipo.formato().is_some_and(|fm| fm != f) {
+                    quero = ate;
+                    break;
+                }
+            }
+            let k = quero.min(b.amostras.len());
+            bloco.extend(b.amostras.drain(..k));
+            let antes = b.lidas;
+            b.lidas += k as u64;
+            tirados = k;
+            while let Some(m) = b.marcas.front() {
+                if m.em > b.lidas || m.em == b.lidas && m.tipo.formato().is_some_and(|fm| fm != f) {
+                    break;
+                }
+                let m = b.marcas.pop_front().expect("existe");
+                match m.tipo {
+                    TipoMarca::Faixa {
+                        info, inicio, intacta, ..
+                    } => cruzou_faixa = Some((m.em.max(antes), inicio, info, intacta)),
+                    TipoMarca::Fim => fim_visto = true,
+                }
+            }
+        }
+        n.acordar_prod.notify_all();
+        if tirados < quadros * f.canais {
+            if tirados == 0 && fim_visto {
+                fim_da_fila(n, &mut fim_visto);
+                dev = None;
+                formato = None;
+                faixa = None;
+                pedido_aberto = None;
+                continue;
+            }
+            // faltou: completa com silêncio (só conta como falha se não é o fim nem troca de formato)
+            let troca = n
+                .buf
+                .lock()
+                .unwrap()
+                .marcas
+                .front()
+                .is_some_and(|m| m.tipo.formato().is_some_and(|fm| fm != f));
+            if !fim_visto && !troca && tirados == 0 {
+                n.ctrl.lock().unwrap().falhas += 1;
+            }
+            bloco.resize(quadros * f.canais, 0.0);
+        }
+        if let Some(nova) = cruzou_faixa {
+            faixa = Some(nova);
+        }
+
+        eq.processar(&mut bloco);
+        rampa.processar(&mut bloco, f.canais);
+        n.espectro.lock().unwrap().0.alimentar(&bloco, f.canais);
+        let intacta = faixa.as_ref().is_some_and(|x| x.3);
+        let bitperfect = f.exclusivo && intacta && !eq.ativo() && rampa.parada_em(1.0);
+        if let Err(e) = d.escrever(&bloco, !bitperfect) {
+            n.avisar(EventoAudio::Erro {
+                caminho: None,
+                mensagem: e.to_string(),
+            });
+            dev = None;
+            continue;
+        }
+
+        // avisos
+        if let Some((em, inicio, info, _)) = &faixa {
+            let lidas = n.buf.lock().unwrap().lidas;
+            let seg = inicio + lidas.saturating_sub(*em) as f64 / (f.taxa as f64 * f.canais as f64);
+            let mudou_faixa = {
+                let mut c = n.ctrl.lock().unwrap();
+                c.posicao = seg;
+                if c.faixa.as_ref() != Some(info) {
+                    c.fila.ir_para(info.pos_fila);
+                    c.faixa = Some(info.clone());
+                    true
+                } else {
+                    false
+                }
+            };
+            if mudou_faixa {
+                n.avisar(EventoAudio::Faixa(Some(info.clone())));
+            }
+            if ultimo_aviso.elapsed() >= Duration::from_millis(100) {
+                ultimo_aviso = Instant::now();
+                n.avisar(EventoAudio::Posicao {
+                    segundos: seg,
+                    duracao: info.duracao,
+                });
+            }
+        }
+        if bitperfect_avisado != Some(bitperfect) {
+            bitperfect_avisado = Some(bitperfect);
+            let info = InfoSaida { formato: f, bitperfect };
+            n.ctrl.lock().unwrap().saida = Some(info.clone());
+            n.avisar(EventoAudio::Saida(info));
+        }
+    }
+}
+
+fn fim_da_fila(n: &Nucleo, fim_visto: &mut bool) {
+    *fim_visto = false;
+    {
+        let mut c = n.ctrl.lock().unwrap();
+        c.estado = Estado::Parado;
+        c.faixa = None;
+        c.posicao = 0.0;
+        c.saida = None;
+        c.formato_tocando = None;
+    }
+    n.avisar(EventoAudio::Faixa(None));
+    n.avisar(EventoAudio::FimDaFila);
+    n.avisar(EventoAudio::Estado(Estado::Parado));
+}
+
+#[cfg(test)]
+mod testes {
+    use std::path::Path;
+    use std::sync::{Arc, Mutex};
+
+    use super::*;
+    use crate::decodificar::testes::{dir, wav};
+    use crate::saida::{AbridorNulo, Captura};
+
+    struct Banco {
+        player: Player,
+        eventos: Arc<Mutex<Vec<EventoAudio>>>,
+        captura: Arc<Mutex<Captura>>,
+    }
+
+    fn montar(ajustar: impl FnOnce(&mut AbridorNulo)) -> Banco {
+        let mut ab = AbridorNulo::novo(false);
+        ajustar(&mut ab);
+        let captura = ab.captura.clone();
+        let eventos: Arc<Mutex<Vec<EventoAudio>>> = Arc::default();
+        let e2 = eventos.clone();
+        let player = Player::novo(Box::new(ab), move |e| e2.lock().unwrap().push(e));
+        Banco {
+            player,
+            eventos,
+            captura,
+        }
+    }
+
+    impl Banco {
+        fn esperar(&self, f: impl Fn(&[EventoAudio]) -> bool) {
+            let t0 = Instant::now();
+            while !f(&self.eventos.lock().unwrap()) {
+                assert!(
+                    t0.elapsed() < Duration::from_secs(20),
+                    "tempo esgotado; eventos: {:?}",
+                    self.eventos.lock().unwrap()
+                );
+                std::thread::sleep(Duration::from_millis(2));
+            }
+        }
+
+        fn esperar_fim(&self) {
+            self.esperar(|e| e.contains(&EventoAudio::FimDaFila));
+        }
+
+        fn faixas_tocadas(&self) -> Vec<usize> {
+            self.eventos
+                .lock()
+                .unwrap()
+                .iter()
+                .filter_map(|e| match e {
+                    EventoAudio::Faixa(Some(i)) => Some(i.pos_fila),
+                    _ => None,
+                })
+                .collect()
+        }
+    }
+
+    fn item(p: &Path) -> Item {
+        Item::arquivo(p)
+    }
+
+    #[test]
+    fn sem_intervalo_e_bitperfect_no_exclusivo() {
+        let d = dir("player-gapless");
+        // um sinal contínuo cortado em três arquivos, em pontos que não caem em fronteira de bloco
+        let (a, b, c) = (d.join("a.wav"), d.join("b.wav"), d.join("c.wav"));
+        let todo = wav(&d.join("todo.wav"), 96_000, 2, 24, 30_001);
+        wav(&a, 96_000, 2, 24, 10_007);
+        // os pedaços seguintes continuam a rampa: gera e corta à mão
+        let corte = |nome: &Path, de: usize, ate: usize| {
+            let bytes = std::fs::read(d.join("todo.wav")).unwrap();
+            let mut v = bytes[..44].to_vec();
+            let dados = &bytes[44 + de * 6..44 + ate * 6];
+            v[40..44].copy_from_slice(&(dados.len() as u32).to_le_bytes());
+            v[4..8].copy_from_slice(&(36 + dados.len() as u32).to_le_bytes());
+            v.extend_from_slice(dados);
+            std::fs::write(nome, v).unwrap();
+        };
+        corte(&a, 0, 10_007);
+        corte(&b, 10_007, 20_011);
+        corte(&c, 20_011, 30_001);
+        let t = montar(|_| {});
+        t.player.definir_exclusivo(true);
+        t.player.tocar_fila(vec![item(&a), item(&b), item(&c)], 0);
+        t.esperar_fim();
+        let cap = t.captura.lock().unwrap();
+        assert_eq!(cap.aberturas.len(), 1, "mesmo formato: a saída abre uma vez só");
+        let esperado: Vec<i32> = todo.iter().map(|x| x << 8).collect();
+        assert!(cap.inteiros.len() >= esperado.len());
+        assert_eq!(
+            &cap.inteiros[..esperado.len()],
+            &esperado[..],
+            "cada amostra igual ao arquivo, sem buraco nas emendas"
+        );
+        assert!(
+            cap.inteiros[esperado.len()..].iter().all(|&x| x == 0),
+            "depois do fim, só silêncio"
+        );
+        drop(cap);
+        assert_eq!(t.faixas_tocadas(), [0, 1, 2]);
+        let saidas: Vec<bool> = t
+            .eventos
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(|e| match e {
+                EventoAudio::Saida(s) => Some(s.bitperfect),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(saidas.first(), Some(&true));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn volume_e_equalizador_tiram_do_bitperfect_e_compartilhado_reamostra() {
+        let d = dir("player-rs");
+        let a = d.join("a.wav");
+        wav(&a, 44_100, 2, 16, 44_100);
+        let t = montar(|_| {});
+        t.player.definir_volume(0.5);
+        t.player.tocar_fila(vec![item(&a)], 0);
+        t.esperar_fim();
+        let cap = t.captura.lock().unwrap();
+        assert_eq!(cap.aberturas[0].taxa, 48_000);
+        assert_eq!(cap.aberturas[0].amostra, TipoAmostra::F32);
+        let quadros = cap.f32.len() / 2;
+        assert!((48_000..48_000 + 1000).contains(&quadros), "{quadros}");
+        drop(cap);
+        let s = t
+            .eventos
+            .lock()
+            .unwrap()
+            .iter()
+            .find_map(|e| match e {
+                EventoAudio::Saida(s) => Some(s.clone()),
+                _ => None,
+            })
+            .unwrap();
+        assert!(!s.bitperfect);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn troca_de_taxa_reabre_a_saida_no_exclusivo() {
+        let d = dir("player-taxa");
+        let (a, b) = (d.join("a.wav"), d.join("b.wav"));
+        wav(&a, 44_100, 2, 16, 4410);
+        wav(&b, 96_000, 2, 24, 9600);
+        let t = montar(|_| {});
+        t.player.definir_exclusivo(true);
+        t.player.tocar_fila(vec![item(&a), item(&b)], 0);
+        t.esperar_fim();
+        let taxas: Vec<u32> = t.captura.lock().unwrap().aberturas.iter().map(|f| f.taxa).collect();
+        assert_eq!(taxas, [44_100, 96_000]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn arquivo_quebrado_e_pulado_com_aviso() {
+        let d = dir("player-erro");
+        let (a, b) = (d.join("ruim.flac"), d.join("b.wav"));
+        std::fs::write(&a, b"nada").unwrap();
+        wav(&b, 48_000, 2, 16, 4800);
+        let t = montar(|_| {});
+        t.player.tocar_fila(vec![item(&a), item(&b)], 0);
+        t.esperar_fim();
+        let ev = t.eventos.lock().unwrap();
+        assert!(
+            ev.iter()
+                .any(|e| matches!(e, EventoAudio::Erro { caminho: Some(c), .. } if c == &a))
+        );
+        drop(ev);
+        assert_eq!(t.faixas_tocadas(), [1]);
+        assert_eq!(t.player.instantaneo().falhas, 1);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn crossfade_encurta_e_mistura() {
+        let d = dir("player-xf");
+        let (a, b) = (d.join("a.wav"), d.join("b.wav"));
+        wav(&a, 48_000, 2, 16, 48_000);
+        wav(&b, 48_000, 2, 16, 48_000);
+        let t = montar(|_| {});
+        t.player.definir_crossfade(0.5);
+        t.player.tocar_fila(vec![item(&a), item(&b)], 0);
+        t.esperar_fim();
+        let quadros = t.captura.lock().unwrap().f32.len() / 2;
+        // 2 s de música com 0,5 s sobrepostos = ~1,5 s
+        assert!((72_000..74_000).contains(&quadros), "{quadros}");
+        assert_eq!(t.faixas_tocadas(), [0, 1]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn comandos_de_fila_e_busca_em_tempo_real() {
+        let d = dir("player-cmd");
+        let itens: Vec<Item> = (0..3)
+            .map(|i| {
+                let p = d.join(format!("{i}.wav"));
+                wav(&p, 48_000, 2, 16, 48_000 * 3);
+                item(&p)
+            })
+            .collect();
+        let mut ab = AbridorNulo::novo(true);
+        ab.taxa_compartilhada = 48_000;
+        let eventos: Arc<Mutex<Vec<EventoAudio>>> = Arc::default();
+        let e2 = eventos.clone();
+        let player = Player::novo(Box::new(ab), move |e| e2.lock().unwrap().push(e));
+        player.tocar_fila(itens, 0);
+        std::thread::sleep(Duration::from_millis(300));
+        assert_eq!(player.instantaneo().estado, Estado::Tocando);
+        player.buscar(2.0);
+        std::thread::sleep(Duration::from_millis(150));
+        let pos = player.instantaneo().posicao;
+        assert!((2.0..3.0).contains(&pos), "{pos}");
+        player.proxima();
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(player.instantaneo().faixa.unwrap().pos_fila, 1);
+        player.anterior(); // < 3 s: volta para a anterior
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(player.instantaneo().faixa.unwrap().pos_fila, 0);
+        player.pausar();
+        std::thread::sleep(Duration::from_millis(100));
+        let p1 = player.instantaneo().posicao;
+        std::thread::sleep(Duration::from_millis(200));
+        assert_eq!(player.instantaneo().posicao, p1, "pausado não anda");
+        player.tocar();
+        std::thread::sleep(Duration::from_millis(200));
+        assert!(player.instantaneo().posicao > p1);
+        player.remover_da_fila(1);
+        assert_eq!(player.fila().0.len(), 2);
+        player.parar();
+        std::thread::sleep(Duration::from_millis(100));
+        let i = player.instantaneo();
+        assert_eq!(i.estado, Estado::Parado);
+        assert!(i.faixa.is_none());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

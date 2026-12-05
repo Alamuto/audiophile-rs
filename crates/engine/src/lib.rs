@@ -1,6 +1,7 @@
 //! Junta os serviços: barramento de eventos, configuração, biblioteca, logs e diagnóstico.
 //! A interface e o celular não chamam o banco: pedem ao motor e ouvem os eventos (§6.1).
 
+pub mod audio;
 pub mod config;
 pub mod diagnostico;
 pub mod logs;
@@ -19,7 +20,6 @@ use tracing::{info, warn};
 pub use config::Config;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
-use core_audio as _;
 use core_meta as _;
 use core_pipeline as _;
 use slsk_client as _;

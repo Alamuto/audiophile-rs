@@ -1,11 +1,17 @@
-//! Decodificação, DSP, saída (WASAPI/cpal), fila, gapless e crossfade.
-//!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
+//! Motor de áudio: decodificação em fluxo, DSP, fila sem intervalo, crossfade e saída WASAPI.
 
-// dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
+pub mod decodificar;
+pub mod dsp;
+pub mod fila;
+pub mod player;
+pub mod reamostrar;
+pub mod saida;
+#[cfg(windows)]
+pub mod wasapi;
+
+// dependência ligada desde a R0
 use core_model as _;
 
-/// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "core-audio";
 
 #[cfg(test)]

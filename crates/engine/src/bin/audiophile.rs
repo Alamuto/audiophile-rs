@@ -29,6 +29,15 @@ uso:
   audiophile tirar PASTA          tira uma pasta da coleção (os arquivos ficam)
   audiophile observar             revê e fica olhando as pastas (Ctrl+C para sair)
   audiophile diagnostico [ZIP]    gera o pacote de diagnóstico
+  audiophile saidas               saídas de áudio
+  audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
+      --exclusivo                 modo exclusivo (bit-perfect quando possível)
+      --saida N                   saída N da lista de `saidas`
+      --rg faixa|album            ReplayGain
+      --eq NOME                   predefinição do equalizador (ex.: Rock)
+      --crossfade S               crossfade de S segundos
+      --volume P                  volume de 0 a 100
+      --aleatorio                 ordem aleatória
 
 opções:
   --dados PASTA                   configuração e dados nessa pasta
@@ -315,6 +324,12 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
                 }
             }
         }
+        "saidas" | "saídas" => {
+            for (i, d) in engine::audio::abridor_padrao().dispositivos().iter().enumerate() {
+                println!("  {i}  {}{}", d.nome, if d.padrao { "  (padrão)" } else { "" });
+            }
+        }
+        "tocar" => return tocar(&m, params),
         "diagnostico" | "diagnóstico" => {
             let saida = params
                 .first()
@@ -344,6 +359,159 @@ fn main() -> ExitCode {
             ExitCode::from(1)
         }
     }
+}
+
+fn tempo(seg: f64) -> String {
+    let s = seg.max(0.0) as u64;
+    format!("{}:{:02}", s / 60, s % 60)
+}
+
+fn descrever_saida(s: &core_audio::player::InfoSaida) -> String {
+    use core_audio::saida::TipoAmostra;
+    let f = &s.formato;
+    let khz = format!("{:.1}", f.taxa as f64 / 1000.0)
+        .replace(".0", "")
+        .replace('.', ",");
+    let amostra = match f.amostra {
+        TipoAmostra::F32 => "32 bits flutuante".to_owned(),
+        TipoAmostra::Int { bits, .. } => format!("{bits} bits"),
+    };
+    let modo = if f.exclusivo { "exclusivo" } else { "compartilhado" };
+    let bp = if s.bitperfect { " · bit-perfect" } else { "" };
+    format!("{modo} {khz} kHz {amostra}{bp}")
+}
+
+fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
+    use core_audio::dsp::{AjusteRg, ModoRg, PREDEFINICOES};
+    use core_audio::player::{Estado, EventoAudio, Player};
+
+    let mut alvos = Vec::new();
+    let mut busca = None;
+    let (mut exclusivo, mut saida_n, mut rg, mut eq, mut xf, mut vol, mut aleatorio) =
+        (false, None, None, None, 0.0f32, 1.0f32, false);
+    let mut it = params.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--exclusivo" => exclusivo = true,
+            "--aleatorio" => aleatorio = true,
+            "--saida" => saida_n = it.next().and_then(|v| v.parse::<usize>().ok()),
+            "--rg" => rg = it.next().cloned(),
+            "--eq" => eq = it.next().cloned(),
+            "--crossfade" => xf = it.next().and_then(|v| v.replace(',', ".").parse().ok()).unwrap_or(0.0),
+            "--volume" => vol = it.next().and_then(|v| v.parse::<f32>().ok()).map_or(1.0, |v| v / 100.0),
+            "--buscar" => busca = Some(it.by_ref().cloned().collect::<Vec<_>>().join(" ")),
+            _ => alvos.push(PathBuf::from(a)),
+        }
+    }
+    let itens = match busca {
+        Some(q) => {
+            let achados = m.buscar(&q, 200)?;
+            achados
+                .iter()
+                .map(|a| engine::audio::item_do_arquivo(std::path::Path::new(&a.caminho)))
+                .collect()
+        }
+        None => engine::audio::itens_de(&alvos),
+    };
+    if itens.is_empty() {
+        eprintln!("nada para tocar");
+        return Ok(ExitCode::from(1));
+    }
+    let abridor = engine::audio::abridor_padrao();
+    let dispositivo = match saida_n {
+        Some(i) => match abridor.dispositivos().get(i) {
+            Some(d) => Some(d.id.clone()),
+            None => {
+                eprintln!("não há saída {i}; veja `audiophile saidas`");
+                return Ok(ExitCode::from(1));
+            }
+        },
+        None => None,
+    };
+    let (tx, rx) = std::sync::mpsc::channel();
+    let player = Player::novo(abridor, move |e| {
+        let _ = tx.send(e);
+    });
+    player.definir_dispositivo(dispositivo);
+    player.definir_exclusivo(exclusivo);
+    player.definir_volume(vol);
+    player.definir_crossfade(xf);
+    player.definir_aleatorio(aleatorio);
+    if let Some(modo) = rg {
+        let modo = if modo.starts_with('a') {
+            ModoRg::Album
+        } else {
+            ModoRg::Faixa
+        };
+        player.definir_replaygain(AjusteRg {
+            modo,
+            ..AjusteRg::default()
+        });
+    }
+    if let Some(nome) = eq {
+        match PREDEFINICOES.iter().find(|(n, _)| n.eq_ignore_ascii_case(&nome)) {
+            Some((_, g)) => player.definir_equalizador(*g),
+            None => {
+                let nomes: Vec<&str> = PREDEFINICOES.iter().map(|p| p.0).collect();
+                eprintln!("predefinição desconhecida; as que existem: {}", nomes.join(", "));
+                return Ok(ExitCode::from(2));
+            }
+        }
+    }
+    let total = itens.len();
+    player.tocar_fila(itens, 0);
+    let mut saida_txt = String::new();
+    loop {
+        match rx.recv_timeout(std::time::Duration::from_millis(250)) {
+            Ok(EventoAudio::Faixa(Some(f))) => {
+                let t = core_library::tags::ler(&f.item.caminho).faixa;
+                let titulo = if t.titulo.is_empty() {
+                    t.nome_arquivo.clone()
+                } else {
+                    t.titulo.clone()
+                };
+                let artistas = core_library::delimitado::de_delimitado(&t.artistas).join(", ");
+                let fonte = format!(
+                    "{} {}{} kHz",
+                    t.formato.to_uppercase(),
+                    f.bits.map(|b| format!("{b}/")).unwrap_or_default(),
+                    format!("{:.1}", f.taxa as f64 / 1000.0)
+                        .replace(".0", "")
+                        .replace('.', ",")
+                );
+                eprint!("\r{:<100}\r", "");
+                println!("[{}/{total}] {titulo} — {artistas}  ({fonte})", f.pos_fila + 1);
+            }
+            Ok(EventoAudio::Saida(s)) => saida_txt = descrever_saida(&s),
+            Ok(EventoAudio::Erro { caminho, mensagem }) => {
+                eprint!("\r{:<100}\r", "");
+                match caminho {
+                    Some(c) => eprintln!("  ! {}: {mensagem}", c.display()),
+                    None => eprintln!("  ! {mensagem}"),
+                }
+            }
+            Ok(EventoAudio::FimDaFila) => break,
+            Ok(_) | Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
+            Err(_) => break,
+        }
+        let i = player.instantaneo();
+        if i.estado == Estado::Tocando {
+            let dur = i
+                .faixa
+                .as_ref()
+                .and_then(|f| f.duracao)
+                .map(tempo)
+                .unwrap_or_else(|| "?".into());
+            eprint!("\r  {} / {dur}   {saida_txt}   ", tempo(i.posicao));
+            let _ = std::io::stderr().flush();
+        }
+    }
+    eprint!("\r{:<100}\r", "");
+    let falhas = player.instantaneo().falhas;
+    if falhas > 0 {
+        println!("{falhas} falha(s) durante a reprodução");
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 #[cfg(test)]
