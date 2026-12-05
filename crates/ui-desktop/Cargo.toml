@@ -7,7 +7,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [[bin]]
-name = "audiophile"
+name = "audiophile-desktop"
 path = "src/main.rs"
 
 [lints]
@@ -15,3 +15,15 @@ workspace = true
 
 [dependencies]
 engine = { path = "../engine" }
+core-audio = { path = "../core-audio" }
+core-store = { path = "../core-store" }
+core-model = { path = "../core-model" }
+# versão exata: a API do GPUI muda entre versões (memorando, R2.2)
+gpui-kit = { version = "=0.12.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+core-library = { path = "../core-library" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.2"
+thiserror = "2"
+async-channel = "2"

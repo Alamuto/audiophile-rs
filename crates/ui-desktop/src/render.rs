@@ -1,0 +1,2119 @@
+//! O desenho da casca. Tudo que se mexe anda por molas (design system, seção 5); cores e medidas vêm
+//! dos tokens.
+
+use std::sync::Arc;
+use std::time::Instant;
+
+use core_audio::fila::Repetir;
+use core_audio::player::Estado;
+use core_audio::saida::TipoAmostra;
+use gpui_kit::component::input::Input;
+use gpui_kit::component::tooltip::Tooltip;
+use gpui_kit::component::{Theme, TitleBar};
+use gpui_kit::prelude::*;
+use gpui_kit::{
+    AnyElement, BoxShadow, Context, Div, FontFeatures, FontWeight, Hsla, KeyDownEvent, MouseButton, MouseDownEvent,
+    MouseMoveEvent, ObjectFit, SharedString, Stateful, Window, canvas, div, img, point, px, relative, svg,
+};
+
+use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
+use crate::assets::{FAMILIA, icone};
+use crate::cor::{self, Cor, com_alfa, hsla};
+use crate::tokens::{Degrau, Papeis, t};
+
+gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
+
+pub fn atalhos(cx: &mut gpui_kit::App) {
+    cx.bind_keys([
+        gpui_kit::KeyBinding::new("up", PaletaAcima, Some("Paleta > Input")),
+        gpui_kit::KeyBinding::new("down", PaletaAbaixo, Some("Paleta > Input")),
+        gpui_kit::KeyBinding::new("escape", PaletaFechar, Some("Paleta > Input")),
+    ]);
+}
+
+const LARGURA_LATERAL: f32 = 232.0;
+const ALTURA_BARRA: f32 = 88.0;
+const ITEM_NAV: f32 = 36.0;
+const CABECALHO_NAV: f32 = 30.0;
+
+/// Cores do quadro, já misturadas (tema em transição e acento em mola).
+#[derive(Clone, Copy)]
+pub struct V {
+    pub p: Papeis,
+    pub acento: Cor,
+    pub sobre: Cor,
+    /// para ícones e peças gráficas sobre o acento (3:1)
+    pub sobre_ui: Cor,
+}
+
+impl V {
+    fn h(c: Cor) -> Hsla {
+        hsla(c)
+    }
+    fn bg(&self) -> Hsla {
+        hsla(self.p.bg)
+    }
+    fn sup(&self) -> Hsla {
+        hsla(self.p.surface)
+    }
+    fn texto(&self) -> Hsla {
+        hsla(self.p.text)
+    }
+    fn fraco(&self) -> Hsla {
+        hsla(self.p.text_muted)
+    }
+    fn tenue(&self) -> Hsla {
+        hsla(self.p.text_faint)
+    }
+    fn borda(&self) -> Hsla {
+        hsla(self.p.outline)
+    }
+    fn ac(&self) -> Hsla {
+        hsla(self.acento)
+    }
+    fn ac_a(&self, a: f32) -> Hsla {
+        hsla(com_alfa(self.acento, a))
+    }
+}
+
+/// Peso dos tokens no peso que existe: só há Inter Regular e SemiBold embutidas.
+fn peso(w: f32) -> FontWeight {
+    FontWeight(if w < 550.0 { 400.0 } else { 600.0 })
+}
+
+fn tipo(d: Div, g: Degrau) -> Div {
+    d.text_size(px(g.tamanho))
+        .line_height(px(g.linha))
+        .font_weight(peso(g.peso))
+}
+
+fn tnum() -> FontFeatures {
+    FontFeatures(Arc::new(vec![("tnum".into(), 1), ("cv11".into(), 1)]))
+}
+
+fn ico(nome: &str, tamanho: f32, cor: Hsla) -> gpui_kit::Svg {
+    svg().path(icone(nome)).size(px(tamanho)).flex_none().text_color(cor)
+}
+
+/// Sombra em camadas do token `e1`..`e4` (curta e nítida + longa e difusa).
+fn sombra(nivel: usize, escuro: bool) -> Vec<BoxShadow> {
+    let camadas: &[(f32, f32, f32)] = match nivel {
+        1 => &[(0.0, 1.0, 0.10), (0.0, 1.0, 0.06)],
+        2 => &[(0.0, 2.0, 0.10), (0.0, 6.0, 0.08)],
+        3 => &[(0.0, 4.0, 0.12), (0.0, 16.0, 0.10)],
+        _ => &[(0.0, 8.0, 0.14), (0.0, 32.0, 0.14)],
+    };
+    let k = if escuro { 2.2 } else { 1.0 };
+    camadas
+        .iter()
+        .map(|(_, b, a)| {
+            BoxShadow::new(px(0.0), px(b / 2.0), hsla([0.0, 0.0, 0.0, (a * k).min(0.6)])).blur_radius(px(*b))
+        })
+        .collect()
+}
+
+fn suave(a: f32, b: f32, x: f32) -> f32 {
+    let t = ((x - a) / (b - a)).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+/// Posição vertical de cada item da lateral (com os cabeçalhos de seção).
+fn y_nav(ordem: usize) -> f32 {
+    let cab = match ordem {
+        0 => 0,
+        1..=5 => 1,
+        6 => 2,
+        _ => 3,
+    };
+    ordem as f32 * (ITEM_NAV + 2.0) + cab as f32 * CABECALHO_NAV
+}
+
+fn secao_nav(ordem: usize) -> Option<&'static str> {
+    match ordem {
+        1 => Some("Coleção"),
+        6 => Some("Ouvir"),
+        7 => Some("App"),
+        _ => None,
+    }
+}
+
+impl Casca {
+    fn v_quadro(&self) -> V {
+        let p = self.papeis();
+        let acento = self.acento();
+        V {
+            p,
+            acento,
+            sobre: cor::sobre(acento),
+            sobre_ui: cor::sobre_ui(acento),
+        }
+    }
+
+    fn escuro(&self) -> bool {
+        cor::luminancia(self.papeis().bg) < 0.2
+    }
+
+    /// Os componentes do `gpui-component` (campo de texto, dica) seguem as nossas cores.
+    fn tema_dos_componentes(&self, v: &V, cx: &mut Context<Self>) {
+        let th = Theme::global_mut(cx);
+        let c = &mut th.colors;
+        c.background = v.sup();
+        c.foreground = v.texto();
+        c.border = v.borda();
+        c.input = v.borda();
+        c.ring = v.ac();
+        c.caret = v.ac();
+        c.selection = v.ac_a(0.30);
+        c.primary = v.ac();
+        c.primary_foreground = V::h(v.sobre);
+        c.popover = hsla(v.p.surface_overlay);
+        c.popover_foreground = v.texto();
+        c.muted = hsla(v.p.surface_raised);
+        c.muted_foreground = v.fraco();
+        c.accent = v.ac_a(0.10);
+        c.accent_foreground = v.texto();
+        c.title_bar = v.bg();
+        c.title_bar_border = hsla(com_alfa(v.p.outline, 0.0));
+        c.scrollbar_thumb = hsla(com_alfa(v.p.text_faint, 0.5));
+        c.scrollbar_thumb_hover = v.tenue();
+        th.font_family = FAMILIA.into();
+    }
+
+    // ------------------------------------------------------------------ peças reutilizáveis
+
+    /// Botão redondo com ícone: camada de hover 8%, pressão 14% e escala 0,92 (molas `snappy`).
+    #[allow(clippy::too_many_arguments)]
+    fn botao_icone(
+        &mut self,
+        id: &'static str,
+        nome: &str,
+        tamanho: f32,
+        ativo: bool,
+        dica: &'static str,
+        v: &V,
+        cx: &mut Context<Self>,
+        acao: Acao,
+    ) -> Stateful<Div> {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let pr = self.v(&format!("p_{id}"), 1.0);
+        let cor_ico = if ativo { v.ac() } else { v.fraco() };
+        let lado = tamanho + 16.0;
+        div()
+            .id(id)
+            .size(px(lado))
+            .flex_none()
+            .rounded_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .bg(v.ac_a(0.08 * h + 0.06 * (1.0 - pr) / 0.08))
+            .cursor_pointer()
+            .child(ico(nome, tamanho * pr, cor_ico))
+            .when(ativo, |d| {
+                d.relative().child(
+                    div()
+                        .absolute()
+                        .bottom(px(2.0))
+                        .left(px(lado / 2.0 - 2.0))
+                        .size(px(4.0))
+                        .rounded_full()
+                        .bg(v.ac()),
+                )
+            })
+            .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(move |me, _, _, cx| {
+                    me.alvo(&format!("p_{id}"), "snappy", 0.92);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(move |me, _, _, cx| {
+                    me.alvo(&format!("p_{id}"), "snappy", 1.0);
+                    cx.notify();
+                }),
+            )
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(&acao, w, cx);
+            }))
+    }
+
+    /// Botão de texto. `primario`: fundo no acento.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "um botão do design system; os parâmetros são o próprio desenho"
+    )]
+    fn botao(
+        &mut self,
+        id: &'static str,
+        nome_icone: Option<&'static str>,
+        rotulo: impl Into<SharedString>,
+        primario: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+        acao: Acao,
+    ) -> Stateful<Div> {
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let pr = self.v(&format!("p_{id}"), 1.0);
+        let (fundo, frente) = if primario {
+            (
+                hsla(cor::misturar(v.acento, v.sobre, 0.10 * h + (1.0 - pr) * 1.2)),
+                V::h(v.sobre),
+            )
+        } else {
+            (
+                hsla(cor::misturar(v.p.surface_raised, v.acento, 0.08 * h + (1.0 - pr) * 1.5)),
+                v.texto(),
+            )
+        };
+        let r = t().raio.medium;
+        let mut d = tipo(div(), t().tipo.callout)
+            .id(id)
+            .h(px(36.0))
+            .px(px(16.0 * pr + 2.0 * (1.0 - pr) / 0.08))
+            .rounded(px(r))
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(px(8.0))
+            .bg(fundo)
+            .text_color(frente)
+            .font_weight(peso(600.0))
+            .cursor_pointer();
+        if primario {
+            d = d.shadow(vec![
+                BoxShadow::new(px(0.0), px(4.0 + 4.0 * h), v.ac_a(0.28 + 0.12 * h)).blur_radius(px(14.0 + 8.0 * h)),
+            ]);
+        } else {
+            d = d.border_1().border_color(v.borda());
+        }
+        if let Some(n) = nome_icone {
+            d = d.child(ico(n, 16.0, frente));
+        }
+        d.child(rotulo.into())
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(move |me, _, _, cx| {
+                    me.alvo(&format!("p_{id}"), "snappy", 0.96);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(move |me, _, _, cx| {
+                    me.alvo(&format!("p_{id}"), "snappy", 1.0);
+                    cx.notify();
+                }),
+            )
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+    }
+
+    /// Interruptor: o botão desliza com `snappy`, o trilho troca de cor junto.
+    #[allow(clippy::too_many_arguments)]
+    fn interruptor(
+        &mut self,
+        id: &'static str,
+        titulo: &str,
+        detalhe: &str,
+        ligado: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+        acao: Acao,
+    ) -> Stateful<Div> {
+        let chave = format!("sw_{id}");
+        let x = {
+            let m = self.mola(&chave, || {
+                crate::mola::Mola::de("snappy", if ligado { 1.0 } else { 0.0 })
+            });
+            m.ir(if ligado { 1.0 } else { 0.0 });
+            m.pos
+        };
+        let h = self.v(&format!("h_{id}"), 0.0);
+        let trilho = cor::misturar(v.p.outline, v.acento, x.clamp(0.0, 1.0));
+        div()
+            .id(id)
+            .w_full()
+            .min_h(px(52.0))
+            .px(px(16.0))
+            .py(px(10.0))
+            .rounded(px(t().raio.medium))
+            .bg(v.ac_a(0.05 * h))
+            .flex()
+            .items_center()
+            .gap(px(16.0))
+            .cursor_pointer()
+            .child(
+                div()
+                    .flex_1()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(550.0))
+                            .child(titulo.to_owned()),
+                    )
+                    .when(!detalhe.is_empty(), |d| {
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .text_color(v.fraco())
+                                .child(detalhe.to_owned()),
+                        )
+                    }),
+            )
+            .child(
+                div()
+                    .relative()
+                    .w(px(40.0))
+                    .h(px(22.0))
+                    .flex_none()
+                    .rounded_full()
+                    .bg(hsla(trilho))
+                    .when(x < 0.5, |d| d.border_1().border_color(hsla(v.p.text_faint)))
+                    .child({
+                        // desligado: botão pequeno no tom apagado; ligado: cresce no acento (Material 3)
+                        let lado = 12.0 + 6.0 * x.clamp(0.0, 1.0) + 2.0 * h;
+                        div()
+                            .absolute()
+                            .top(px(11.0 - lado / 2.0))
+                            .left(px(11.0 - lado / 2.0 + 18.0 * x))
+                            .size(px(lado))
+                            .rounded_full()
+                            .bg(hsla(cor::misturar(v.p.text_muted, v.sobre_ui, x.clamp(0.0, 1.0))))
+                            .shadow(sombra(1, self.escuro()))
+                    }),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+    }
+
+    fn kbd(texto: &str, v: &V) -> Div {
+        tipo(div(), t().tipo.micro)
+            .px(px(6.0))
+            .h(px(20.0))
+            .flex()
+            .items_center()
+            .rounded(px(t().raio.small))
+            .border_1()
+            .border_color(v.borda())
+            .bg(hsla(v.p.surface_raised))
+            .text_color(v.fraco())
+            .child(texto.to_owned())
+    }
+
+    fn capa(&self, hash: Option<&str>, lado: f32, raio: f32, v: &V) -> AnyElement {
+        let base = div()
+            .size(px(lado))
+            .flex_none()
+            .rounded(px(raio))
+            .overflow_hidden()
+            .bg(hsla(v.p.surface_raised));
+        match hash {
+            Some(h) => base
+                .child(
+                    img(crate::capa::miniatura(&self.dir_capas, h))
+                        .size_full()
+                        .object_fit(ObjectFit::Cover)
+                        .rounded(px(raio)),
+                )
+                .into_any_element(),
+            None => base
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(ico("disc-3", lado * 0.42, v.tenue()))
+                .into_any_element(),
+        }
+    }
+
+    // ------------------------------------------------------------------ lateral
+
+    fn lateral(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let ind = self.v("indicador", self.tela.ordem() as f32);
+        let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
+        let y_ind = y_nav(a) + (y_nav(b.min(7)) - y_nav(a)) * (ind - a as f32);
+        let mut lista = div().relative().w_full();
+        lista = lista.child(
+            div()
+                .absolute()
+                .top(px(y_ind))
+                .left_0()
+                .w_full()
+                .h(px(ITEM_NAV))
+                .rounded(px(t().raio.medium))
+                .bg(v.ac_a(0.14))
+                .child(
+                    div()
+                        .absolute()
+                        .left(px(0.0))
+                        .top(px(9.0))
+                        .w(px(3.0))
+                        .h(px(18.0))
+                        .rounded_full()
+                        .bg(v.ac()),
+                ),
+        );
+        for tl in Tela::TODAS {
+            let i = tl.ordem();
+            if let Some(s) = secao_nav(i) {
+                lista = lista.child(
+                    tipo(div(), t().tipo.micro)
+                        .absolute()
+                        .top(px(y_nav(i) - CABECALHO_NAV + 10.0))
+                        .left(px(12.0))
+                        .text_color(v.tenue())
+                        .child(s),
+                );
+            }
+            let sel = tl == self.tela;
+            let h = self.v(&format!("h_nav{i}"), 0.0);
+            let cor_t = if sel {
+                v.ac()
+            } else {
+                hsla(cor::misturar(v.p.text_muted, v.p.text, h))
+            };
+            lista = lista.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("nav", i))
+                    .absolute()
+                    .top(px(y_nav(i)))
+                    .left_0()
+                    .w_full()
+                    .h(px(ITEM_NAV))
+                    .px(px(12.0 + 2.0 * h))
+                    .rounded(px(t().raio.medium))
+                    .bg(v.ac_a(if sel { 0.0 } else { 0.07 * h }))
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .cursor_pointer()
+                    .text_color(cor_t)
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(ico(tl.icone(), 18.0, cor_t))
+                    .child(tl.nome())
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_nav{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, _, cx| {
+                        me.ir(tl);
+                        cx.notify();
+                    })),
+            );
+        }
+        div()
+            .w(px(LARGURA_LATERAL))
+            .flex_none()
+            .h_full()
+            .px(px(12.0))
+            .pt(px(8.0))
+            .flex()
+            .flex_col()
+            .child(lista.h(px(y_nav(7) + ITEM_NAV)))
+    }
+
+    // ------------------------------------------------------------------ telas
+
+    fn cabecalho(titulo: &str, sub: &str, v: &V) -> Div {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(4.0))
+            .child(tipo(div(), t().tipo.title1).child(titulo.to_owned()))
+            .when(!sub.is_empty(), |d| {
+                d.child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(sub.to_owned()))
+            })
+    }
+
+    fn entrar(d: Div, i: usize, p: f32) -> Div {
+        // cascata de 30 ms, no máximo 8 itens; sobe 10 px enquanto aparece
+        let e = suave(i.min(8) as f32 * 0.06, 0.55 + i.min(8) as f32 * 0.06, p);
+        d.opacity(e).mt(px(10.0 * (1.0 - e)))
+    }
+
+    fn tela_inicio(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let c = self.contagens.clone();
+        let hora = chrono_hora();
+        let saudacao = match hora {
+            5..=11 => "Bom dia",
+            12..=17 => "Boa tarde",
+            _ => "Boa noite",
+        };
+        let horas = c.duracao_ms as f64 / 3_600_000.0;
+        let gb = c.bytes as f64 / 1e9;
+        let cartoes = [
+            ("list-music", "Faixas", formatar_num(c.faixas)),
+            ("disc-3", "Álbuns", formatar_num(c.albuns)),
+            ("mic-vocal", "Artistas", formatar_num(c.artistas)),
+            ("audio-waveform", "Horas de música", formatar_num(horas.round() as u64)),
+            ("library", "Na coleção", format!("{:.0} GB", gb).replace('.', ",")),
+        ];
+        let mut linha = div().flex().flex_wrap().gap(px(12.0));
+        for (i, (icone_n, rotulo, valor)) in cartoes.into_iter().enumerate() {
+            linha = linha.child(Self::entrar(
+                div()
+                    .w(px(168.0))
+                    .p(px(16.0))
+                    .rounded(px(t().raio.card))
+                    .bg(hsla(v.p.surface_raised))
+                    .border_1()
+                    .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+                    .flex()
+                    .flex_col()
+                    .gap(px(10.0))
+                    .child(ico(icone_n, 18.0, v.ac()))
+                    .child(tipo(div(), t().tipo.title2).font_features(tnum()).child(valor))
+                    .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(rotulo)),
+                i + 1,
+                p,
+            ));
+        }
+        let continuar = self.atual.clone().map(|a| {
+            let tocando = self.inst.estado == Estado::Tocando;
+            div()
+                .w(px(520.0))
+                .p(px(16.0))
+                .rounded(px(t().raio.large))
+                .bg(hsla(v.p.surface_raised))
+                .border_1()
+                .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+                .flex()
+                .items_center()
+                .gap(px(16.0))
+                .child(self.capa(a.capa.as_deref(), 72.0, t().raio.medium, v))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .gap(px(2.0))
+                        .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(if tocando {
+                            "Tocando"
+                        } else {
+                            "Continue de onde parou"
+                        }))
+                        .child(tipo(div(), t().tipo.headline).truncate().child(a.titulo.clone()))
+                        .child(
+                            tipo(div(), t().tipo.callout)
+                                .text_color(v.fraco())
+                                .truncate()
+                                .child(artistas(&a.artistas)),
+                        ),
+                )
+        });
+        let botao = self.botao(
+            "tocar_tudo",
+            Some("shuffle"),
+            "Tocar a coleção no aleatório",
+            true,
+            v,
+            cx,
+            Acao::TocarTudo,
+        );
+        let mut d = div()
+            .flex()
+            .flex_col()
+            .gap(px(28.0))
+            .child(Self::entrar(
+                Self::cabecalho(saudacao, "Sua coleção, do jeito que você deixou.", v),
+                0,
+                p,
+            ))
+            .child(linha);
+        if let Some(cn) = continuar {
+            d = d.child(Self::entrar(cn, 6, p));
+        }
+        d.child(Self::entrar(
+            div().flex().items_center().gap(px(16.0)).child(botao).child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .text_color(v.tenue())
+                    .child(Self::kbd("Ctrl K", v))
+                    .child(tipo(div(), t().tipo.caption).child("busca qualquer coisa")),
+            ),
+            7,
+            p,
+        ))
+    }
+
+    fn tela_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let c = &self.contagens;
+        let sub = match tl {
+            Tela::Albuns => format!("{} álbuns na coleção", formatar_num(c.albuns)),
+            Tela::Artistas => format!("{} artistas na coleção", formatar_num(c.artistas)),
+            Tela::Faixas => format!("{} faixas na coleção", formatar_num(c.faixas)),
+            Tela::Pastas => format!("{} pastas vigiadas", c.pastas),
+            _ => String::new(),
+        };
+        let botao = self.botao(
+            "vazia_buscar",
+            Some("search"),
+            "Buscar",
+            false,
+            v,
+            cx,
+            Acao::AbrirPaleta,
+        );
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(28.0))
+            .child(Self::entrar(Self::cabecalho(tl.nome(), &sub, v), 0, p))
+            .child(Self::entrar(
+                div()
+                    .mt(px(48.0))
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .gap(px(14.0))
+                    .child(
+                        div()
+                            .size(px(72.0))
+                            .rounded_full()
+                            .bg(v.ac_a(0.12))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico(tl.icone(), 30.0, v.ac())),
+                    )
+                    .child(tipo(div(), t().tipo.headline).child("Esta tela está sendo construída"))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .text_color(v.fraco())
+                            .child("Enquanto isso, qualquer faixa está a uma busca de distância."),
+                    )
+                    .child(div().mt(px(6.0)).child(botao)),
+                1,
+                p,
+            ))
+    }
+
+    fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32) -> Div {
+        let Some(a) = self.atual.clone() else {
+            return div().flex().flex_col().gap(px(28.0)).child(Self::entrar(
+                Self::cabecalho(
+                    "Nada tocando",
+                    "Escolha algo na busca (Ctrl K) ou toque a coleção no aleatório.",
+                    v,
+                ),
+                0,
+                p,
+            ));
+        };
+        let lado = (altura * 0.62).min(largura * 0.38).clamp(200.0, 440.0);
+        let fonte = {
+            let bits = if a.bits > 0 {
+                format!("{} bits ", a.bits)
+            } else {
+                String::new()
+            };
+            let khz = format!("{:.1}", a.taxa as f64 / 1000.0);
+            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
+            format!("{} · {bits}{khz} kHz", a.formato.to_uppercase())
+        };
+        let caminho = self.inst.saida.as_ref().map(|s| (s.bitperfect, s.caminho.clone()));
+        let mut cadeia = div().flex().flex_wrap().items_center().gap(px(6.0));
+        if let Some((_, etapas)) = &caminho {
+            for (i, e) in etapas.iter().enumerate() {
+                if i > 0 {
+                    cadeia = cadeia.child(ico("chevron-right", 14.0, v.tenue()));
+                }
+                let destaque = matches!(
+                    e,
+                    core_audio::player::Etapa::Fonte { .. } | core_audio::player::Etapa::Saida { .. }
+                );
+                cadeia = cadeia.child(
+                    tipo(div(), t().tipo.caption)
+                        .px(px(10.0))
+                        .h(px(26.0))
+                        .flex()
+                        .items_center()
+                        .rounded_full()
+                        .bg(if destaque {
+                            v.ac_a(0.14)
+                        } else {
+                            hsla(com_alfa(v.p.surface_raised, 0.8))
+                        })
+                        .text_color(if destaque { v.texto() } else { v.fraco() })
+                        .child(e.rotulo()),
+                );
+            }
+        } else {
+            cadeia = cadeia.child(
+                tipo(div(), t().tipo.caption)
+                    .text_color(v.tenue())
+                    .child("O caminho aparece quando a música começa."),
+            );
+        }
+        let selo = caminho.as_ref().map(|(bp, _)| {
+            let (cor_s, texto) = if *bp {
+                (
+                    t().tom_ok,
+                    "Bit-perfect: chega à placa exatamente o que está no arquivo",
+                )
+            } else {
+                (v.p.text_muted, "O sinal passa por processamento antes da placa")
+            };
+            div()
+                .flex()
+                .items_center()
+                .gap(px(8.0))
+                .child(ico(
+                    if *bp { "shield-check" } else { "sliders-horizontal" },
+                    16.0,
+                    hsla(cor_s),
+                ))
+                .child(tipo(div(), t().tipo.callout).text_color(hsla(cor_s)).child(texto))
+        });
+        let tp = suave(0.15, 1.0, p);
+        div()
+            .size_full()
+            .flex()
+            .items_center()
+            .gap(px(56.0))
+            .child(
+                div()
+                    .opacity(suave(0.0, 0.6, p))
+                    .mt(px(16.0 * (1.0 - p)))
+                    .rounded(px(t().raio.large))
+                    .shadow(sombra(4, true))
+                    .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .opacity(tp)
+                    .ml(px(24.0 * (1.0 - tp)))
+                    .flex()
+                    .flex_col()
+                    .gap(px(10.0))
+                    .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(
+                        if self.inst.estado == Estado::Tocando {
+                            "Tocando agora"
+                        } else {
+                            "Em pausa"
+                        },
+                    ))
+                    .child(tipo(div(), t().tipo.display).child(a.titulo.clone()))
+                    .child(
+                        tipo(div(), t().tipo.title2)
+                            .text_color(v.fraco())
+                            .child(artistas(&a.artistas)),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.body).text_color(v.tenue()).child(
+                            [
+                                a.album.clone(),
+                                if a.ano > 0 { a.ano.to_string() } else { String::new() },
+                            ]
+                            .into_iter()
+                            .filter(|s| !s.is_empty())
+                            .collect::<Vec<_>>()
+                            .join(" · "),
+                        ),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .font_features(tnum())
+                            .child(fonte),
+                    )
+                    .child(
+                        div()
+                            .mt(px(28.0))
+                            .flex()
+                            .flex_col()
+                            .gap(px(10.0))
+                            .child(tipo(div(), t().tipo.headline).child("Caminho do sinal"))
+                            .child(cadeia)
+                            .children(selo),
+                    ),
+            )
+    }
+
+    fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        // seletor de tema: o indicador desliza entre as opções
+        let i_tema = ModoTema::TODOS.iter().position(|m| *m == self.modo_tema).unwrap_or(0) as f32;
+        self.alvo("tema_seg", "smooth", i_tema);
+        let x = self.v("tema_seg", i_tema);
+        const W: f32 = 104.0;
+        let mut seg = div()
+            .relative()
+            .flex()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .child(
+                div()
+                    .absolute()
+                    .top(px(3.0))
+                    .left(px(3.0 + W * x))
+                    .w(px(W))
+                    .h(px(30.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .bg(v.sup())
+                    .shadow(sombra(2, self.escuro())),
+            );
+        for (i, m) in ModoTema::TODOS.into_iter().enumerate() {
+            let sel = m == self.modo_tema;
+            seg = seg.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("tema", i))
+                    .relative()
+                    .w(px(W))
+                    .h(px(30.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(ico(
+                        match m {
+                            ModoTema::Claro => "sun",
+                            ModoTema::Sistema => "contrast",
+                            _ => "moon",
+                        },
+                        14.0,
+                        if sel { v.ac() } else { v.tenue() },
+                    ))
+                    .child(m.nome())
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Tema(m), w, cx))),
+            );
+        }
+        let cartao = |titulo: &str, filhos: Vec<AnyElement>| {
+            div()
+                .w_full()
+                .max_w(px(720.0))
+                .p(px(8.0))
+                .rounded(px(t().raio.large))
+                .bg(hsla(v.p.surface_raised))
+                .border_1()
+                .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+                .flex()
+                .flex_col()
+                .child(
+                    tipo(div(), t().tipo.headline)
+                        .px(px(16.0))
+                        .pt(px(10.0))
+                        .pb(px(6.0))
+                        .child(titulo.to_owned()),
+                )
+                .children(filhos)
+        };
+        let excl = self.inst.exclusivo;
+        let aparencia = vec![
+            div()
+                .px(px(16.0))
+                .py(px(10.0))
+                .flex()
+                .items_center()
+                .justify_between()
+                .child(tipo(div(), t().tipo.body).font_weight(peso(550.0)).child("Tema"))
+                .child(seg)
+                .into_any_element(),
+            self.interruptor(
+                "cor_capa",
+                "Cor da capa",
+                "O destaque do app nasce da capa que está tocando",
+                self.cor_da_capa,
+                v,
+                cx,
+                Acao::AlternarCorDaCapa,
+            )
+            .into_any_element(),
+            self.interruptor(
+                "movimento",
+                "Reduzir movimento",
+                "Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui",
+                self.reduzido,
+                v,
+                cx,
+                Acao::AlternarMovimento,
+            )
+            .into_any_element(),
+            self.interruptor(
+                "sons",
+                "Sons da interface",
+                if excl {
+                    "Mudos agora: no modo exclusivo nada se mistura à música"
+                } else {
+                    "Sinos discretos para o que importa; a música abaixa por baixo"
+                },
+                self.sons_ligados,
+                v,
+                cx,
+                Acao::AlternarSons,
+            )
+            .into_any_element(),
+        ];
+        let mut ouvir = div().px(px(16.0)).pb(px(12.0)).flex().flex_wrap().gap(px(8.0));
+        for (i, s) in crate::sons::Som::TODOS.into_iter().enumerate() {
+            const IDS: [&str; 5] = ["som0", "som1", "som2", "som3", "som4"];
+            ouvir = ouvir.child(self.botao(IDS[i], Some("bell"), s.nome(), false, v, cx, Acao::TestarSom(s)));
+        }
+        let mut aparencia = aparencia;
+        aparencia.push(ouvir.into_any_element());
+        let saida_txt = self
+            .inst
+            .saida
+            .as_ref()
+            .map(|s| s.caminho.last().map(|e| e.rotulo()).unwrap_or_default())
+            .unwrap_or_else(|| "Nada tocando agora".into());
+        let audio = vec![
+            self.interruptor(
+                "exclusivo",
+                "Modo exclusivo",
+                "Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som",
+                excl,
+                v,
+                cx,
+                Acao::AlternarExclusivo,
+            )
+            .into_any_element(),
+            self.interruptor(
+                "manter_taxa",
+                "Manter a taxa entre faixas",
+                "Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect",
+                self.inst.manter_taxa,
+                v,
+                cx,
+                Acao::AlternarManterTaxa,
+            )
+            .into_any_element(),
+            div()
+                .px(px(16.0))
+                .py(px(12.0))
+                .flex()
+                .items_center()
+                .justify_between()
+                .child(tipo(div(), t().tipo.body).font_weight(peso(550.0)).child("Saída agora"))
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .text_color(v.fraco())
+                        .font_features(tnum())
+                        .child(saida_txt),
+                )
+                .into_any_element(),
+        ];
+        let medidas = medir(&self.quadros);
+        let desempenho = vec![
+            div()
+                .px(px(16.0))
+                .pb(px(12.0))
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .text_color(v.fraco())
+                        .font_features(tnum())
+                        .child(medidas.map_or_else(
+                            || "Mexa em algo para medir os quadros.".to_owned(),
+                            |m| {
+                                format!(
+                                    "Quadros animados: {} · p50 {:.1} ms · p99 {:.1} ms · pior {:.1} ms",
+                                    m.0, m.1, m.2, m.3
+                                )
+                                .replace('.', ",")
+                            },
+                        )),
+                )
+                .into_any_element(),
+        ];
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(20.0))
+            .pb(px(32.0))
+            .child(Self::entrar(
+                Self::cabecalho("Configurações", "Tudo aqui vale na hora e fica salvo.", v),
+                0,
+                p,
+            ))
+            .child(Self::entrar(cartao("Aparência", aparencia), 1, p))
+            .child(Self::entrar(cartao("Saída de áudio", audio), 2, p))
+            .child(Self::entrar(cartao("Desempenho", desempenho), 3, p))
+    }
+
+    fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+        match tl {
+            Tela::Inicio => self.tela_inicio(p, v, cx),
+            Tela::Tocando => self.tela_tocando(p, v, largura, altura),
+            Tela::Config => self.tela_config(p, v, cx),
+            outra => self.tela_vazia(outra, p, v, cx),
+        }
+    }
+
+    // ------------------------------------------------------------------ barra de reprodução
+
+    fn barra(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let tocando = self.inst.estado == Estado::Tocando;
+        let dur = self.duracao();
+        let pos = self
+            .arrastando_busca
+            .map_or(self.inst.posicao, |f| f as f64 * dur.unwrap_or(0.0));
+        let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
+
+        // título com crossfade: o anterior sobe e some, o novo vem de baixo
+        let tt = self.v("titulo", 1.0);
+        let (titulo, art) = self
+            .atual
+            .as_ref()
+            .map(|a| (a.titulo.clone(), artistas(&a.artistas)))
+            .unwrap_or_else(|| ("Nada tocando".into(), "Ctrl K para buscar".into()));
+        let mut textos = div().relative().flex_1().min_w_0().h(px(40.0)).child(
+            div()
+                .absolute()
+                .top(px(4.0 * (1.0 - tt)))
+                .w_full()
+                .opacity(tt)
+                .flex()
+                .flex_col()
+                .child(
+                    tipo(div(), t().tipo.body)
+                        .font_weight(peso(600.0))
+                        .truncate()
+                        .child(titulo),
+                )
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .text_color(v.fraco())
+                        .truncate()
+                        .child(art),
+                ),
+        );
+        if let Some((ta, aa)) = self.titulo_anterior.clone()
+            && tt < 1.0
+        {
+            textos = textos.child(
+                div()
+                    .absolute()
+                    .top(px(-4.0 * tt))
+                    .w_full()
+                    .opacity(1.0 - tt)
+                    .flex()
+                    .flex_col()
+                    .child(tipo(div(), t().tipo.body).font_weight(peso(600.0)).truncate().child(ta))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .text_color(v.fraco())
+                            .truncate()
+                            .child(artistas(&aa)),
+                    ),
+            );
+        }
+        let capa_hash = self.atual.as_ref().and_then(|a| a.capa.clone());
+        let esquerda = div()
+            .w(relative(0.3))
+            .min_w(px(220.0))
+            .flex()
+            .items_center()
+            .gap(px(14.0))
+            .child(
+                div()
+                    .id("barra_capa")
+                    .rounded(px(t().raio.small))
+                    .shadow(sombra(2, self.escuro()))
+                    .cursor_pointer()
+                    .child(self.capa(capa_hash.as_deref(), 56.0, t().raio.small, v))
+                    .on_click(cx.listener(|me, _, _, cx| {
+                        me.ir(Tela::Tocando);
+                        cx.notify();
+                    })),
+            )
+            .child(textos);
+
+        // controles
+        let pr = self.v("p_play", 1.0);
+        let hp = self.v("h_play", 0.0);
+        let lado = 40.0 * pr;
+        let play = div()
+            .id("play")
+            .size(px(44.0))
+            .flex()
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .child(
+                div()
+                    .size(px(lado))
+                    .rounded_full()
+                    .bg(hsla(cor::misturar(v.acento, v.sobre_ui, 0.08 * hp)))
+                    .shadow(vec![
+                        BoxShadow::new(px(0.0), px(4.0 + 3.0 * hp), v.ac_a(0.30 + 0.15 * hp))
+                            .blur_radius(px(14.0 + 6.0 * hp)),
+                    ])
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico(if tocando { "pause" } else { "play" }, 18.0 * pr, V::h(v.sobre_ui))),
+            )
+            .cursor_pointer()
+            .tooltip(move |w, cx| Tooltip::new(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" }).build(w, cx))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_play", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, _, _, cx| {
+                    me.alvo("p_play", "snappy", 0.9);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(|me, _, _, cx| {
+                    me.alvo("p_play", "snappy", 1.0);
+                    cx.notify();
+                }),
+            )
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+        let repetir_icone = if self.inst.repetir == Repetir::Uma {
+            "repeat-1"
+        } else {
+            "repeat"
+        };
+        let aleatorio = self.inst.aleatorio;
+        let repetir_ativo = self.inst.repetir != Repetir::Desligado;
+        let b_alea = self.botao_icone(
+            "alea",
+            "shuffle",
+            16.0,
+            aleatorio,
+            "Aleatório (Ctrl S)",
+            v,
+            cx,
+            Acao::AlternarAleatorio,
+        );
+        let b_ant = self.botao_icone(
+            "ant",
+            "skip-back",
+            18.0,
+            false,
+            "Anterior (Ctrl ←)",
+            v,
+            cx,
+            Acao::Anterior,
+        );
+        let b_prox = self.botao_icone(
+            "prox",
+            "skip-forward",
+            18.0,
+            false,
+            "Próxima (Ctrl →)",
+            v,
+            cx,
+            Acao::Proxima,
+        );
+        let b_rep = self.botao_icone(
+            "rep",
+            repetir_icone,
+            16.0,
+            repetir_ativo,
+            "Repetir (Ctrl R)",
+            v,
+            cx,
+            Acao::CiclarRepetir,
+        );
+        let controles = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(b_alea)
+            .child(b_ant)
+            .child(play)
+            .child(b_prox)
+            .child(b_rep);
+
+        // linha do tempo
+        let hb = self
+            .v("h_busca", 0.0)
+            .max(if self.arrastando_busca.is_some() { 1.0 } else { 0.0 });
+        let grossura = 4.0 + 2.0 * hb;
+        let cel = self.busca_bounds.clone();
+        let busca = div()
+            .id("busca")
+            .relative()
+            .flex_1()
+            .h(px(18.0))
+            .cursor_pointer()
+            .child(
+                canvas(move |b, _, _| cel.set(b), |_, _, _, _| {})
+                    .absolute()
+                    .size_full(),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .top(px(9.0 - grossura / 2.0))
+                    .h(px(grossura))
+                    .rounded_full()
+                    .bg(hsla(com_alfa(v.p.text, 0.12)))
+                    .child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac())),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .left(relative(frac))
+                    .top(px(9.0 - 6.0 * hb))
+                    .ml(px(-6.0 * hb))
+                    .size(px(12.0 * hb))
+                    .rounded_full()
+                    .bg(hsla(v.p.text))
+                    .shadow(sombra(2, true)),
+            )
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_busca", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                    if me.duracao().is_some() {
+                        me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
+                        cx.notify();
+                    }
+                }),
+            );
+        let tempo_txt = |s: String| {
+            tipo(div(), t().tipo.caption)
+                .w(px(44.0))
+                .flex_none()
+                .text_color(v.tenue())
+                .font_features(tnum())
+                .child(s)
+        };
+        let meio = div()
+            .flex_1()
+            .max_w(px(640.0))
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap(px(2.0))
+            .child(controles)
+            .child(
+                div()
+                    .w_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .child(tempo_txt(tempo(pos)).flex().justify_end())
+                    .child(busca)
+                    .child(tempo_txt(dur.map(tempo).unwrap_or_else(|| "–:––".into()))),
+            );
+
+        // selo da saída + volume
+        let selo = self.inst.saida.clone().map(|s| {
+            let f = s.formato;
+            let khz = format!("{:.1}", f.taxa as f64 / 1000.0);
+            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
+            let bits = match f.amostra {
+                TipoAmostra::Int { bits, .. } => format!("{bits}/"),
+                TipoAmostra::F32 => String::new(),
+            };
+            let (cor_s, texto, icone_s) = if s.bitperfect {
+                (t().tom_ok, format!("Bit-perfect · {bits}{khz}"), "shield-check")
+            } else if f.exclusivo {
+                (v.p.text_muted, format!("Exclusivo · {bits}{khz} kHz"), "speaker")
+            } else {
+                (v.p.text_faint, format!("Compartilhado · {khz} kHz"), "speaker")
+            };
+            let dica: SharedString = s
+                .caminho
+                .iter()
+                .map(|e| e.rotulo())
+                .collect::<Vec<_>>()
+                .join("  →  ")
+                .into();
+            tipo(div(), t().tipo.caption)
+                .id("selo")
+                .h(px(26.0))
+                .px(px(10.0))
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .rounded_full()
+                .bg(hsla(com_alfa(cor_s, 0.12)))
+                .text_color(hsla(cor_s))
+                .font_weight(peso(600.0))
+                .font_features(tnum())
+                .cursor_pointer()
+                .child(ico(icone_s, 13.0, hsla(cor_s)))
+                .child(texto)
+                .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
+                .on_click(cx.listener(|me, _, _, cx| {
+                    me.ir(Tela::Tocando);
+                    cx.notify();
+                }))
+        });
+        let vol = if self.inst.mudo { 0.0 } else { self.inst.volume };
+        let icone_vol = if vol == 0.0 {
+            "volume-x"
+        } else if vol < 0.5 {
+            "volume-1"
+        } else {
+            "volume-2"
+        };
+        let hv = self.v("h_vol", 0.0).max(if self.arrastando_volume { 1.0 } else { 0.0 });
+        let celv = self.volume_bounds.clone();
+        let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, "Sem som", v, cx, Acao::AlternarMudo);
+        let volume = div()
+            .id("volume")
+            .relative()
+            .w(px(96.0))
+            .h(px(18.0))
+            .cursor_pointer()
+            .child(
+                canvas(move |b, _, _| celv.set(b), |_, _, _, _| {})
+                    .absolute()
+                    .size_full(),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .top(px(9.0 - (2.0 + hv)))
+                    .h(px(4.0 + 2.0 * hv))
+                    .rounded_full()
+                    .bg(hsla(com_alfa(v.p.text, 0.12)))
+                    .child(div().h_full().w(relative(vol)).rounded_full().bg(hsla(cor::misturar(
+                        v.p.text_muted,
+                        v.acento,
+                        hv,
+                    )))),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .left(relative(vol))
+                    .top(px(9.0 - 6.0 * hv))
+                    .ml(px(-6.0 * hv))
+                    .size(px(12.0 * hv))
+                    .rounded_full()
+                    .bg(hsla(v.p.text)),
+            )
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_vol", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                    me.arrastando_volume = true;
+                    let f = fracao(&me.volume_bounds.get(), ev.position.x);
+                    me.definir_volume(f);
+                    cx.notify();
+                }),
+            )
+            .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, _, cx| {
+                let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
+                let v = me.inst.volume + d.signum() * 0.05;
+                me.definir_volume(v);
+                cx.notify();
+            }));
+        let direita = div()
+            .w(relative(0.3))
+            .min_w(px(220.0))
+            .flex()
+            .items_center()
+            .justify_end()
+            .gap(px(10.0))
+            .children(selo)
+            .child(b_mudo)
+            .child(volume);
+
+        div()
+            .h(px(ALTURA_BARRA))
+            .flex_none()
+            .w_full()
+            .px(px(20.0))
+            .flex()
+            .items_center()
+            .gap(px(24.0))
+            .bg(v.sup())
+            .border_t_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.7)))
+            .child(esquerda)
+            .child(div().flex_1().flex().justify_center().child(meio))
+            .child(direita)
+    }
+
+    // ------------------------------------------------------------------ paleta
+
+    fn paleta_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let pv = self.v("paleta", 0.0);
+        if pv <= 0.001 && !self.paleta_aberta {
+            return None;
+        }
+        let pvc = pv.clamp(0.0, 1.0);
+        const LINHA: f32 = 44.0;
+        const CAB: f32 = 26.0;
+        let mut ys = Vec::new();
+        let mut y = 4.0;
+        let mut secao = "";
+        let mut lista = div().relative().w_full();
+        let mut linhas: Vec<AnyElement> = Vec::new();
+        for (i, it) in self.itens_paleta.iter().enumerate() {
+            if it.secao != secao {
+                secao = it.secao;
+                linhas.push(
+                    tipo(div(), t().tipo.micro)
+                        .absolute()
+                        .top(px(y + 8.0))
+                        .left(px(16.0))
+                        .text_color(v.tenue())
+                        .child(it.secao)
+                        .into_any_element(),
+                );
+                y += CAB;
+            }
+            ys.push(y);
+            let sel = i == self.sel;
+            linhas.push(
+                div()
+                    .id(("pal", i))
+                    .absolute()
+                    .top(px(y))
+                    .left(px(8.0))
+                    .right(px(8.0))
+                    .h(px(LINHA))
+                    .px(px(10.0))
+                    .rounded(px(t().raio.medium))
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .cursor_pointer()
+                    .child(
+                        div()
+                            .size(px(28.0))
+                            .flex_none()
+                            .rounded(px(t().raio.small))
+                            .bg(if sel { v.ac_a(0.18) } else { hsla(v.p.surface_raised) })
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico(it.icone, 15.0, if sel { v.ac() } else { v.fraco() })),
+                    )
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .items_baseline()
+                            .gap(px(10.0))
+                            .child(
+                                tipo(div(), t().tipo.body)
+                                    .flex_none()
+                                    .max_w(relative(0.7))
+                                    .truncate()
+                                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                                    .child(it.titulo.clone()),
+                            )
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .min_w_0()
+                                    .truncate()
+                                    .text_color(v.tenue())
+                                    .child(it.detalhe.clone()),
+                            ),
+                    )
+                    .children(it.atalho.map(|a| Self::kbd(a, v)))
+                    .on_mouse_move(cx.listener(move |me, _: &MouseMoveEvent, _, cx| {
+                        if me.sel != i {
+                            me.sel = i;
+                            me.alvo("paleta_sel", "snappy", i as f32);
+                            cx.notify();
+                        }
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.sel = i;
+                        me.confirmar_paleta(w, cx);
+                    }))
+                    .into_any_element(),
+            );
+            y += LINHA;
+        }
+        let altura_lista = (y + 4.0).min(420.0).max(if ys.is_empty() { 96.0 } else { 0.0 });
+        if !ys.is_empty() {
+            let s = self.v("paleta_sel", self.sel as f32).clamp(0.0, (ys.len() - 1) as f32);
+            let (a, b) = (s.floor() as usize, s.ceil() as usize);
+            let ysel = ys[a] + (ys[b] - ys[a]) * (s - a as f32);
+            // a rolagem acompanha a seleção
+            let rolar = (ysel + LINHA + 8.0 - altura_lista).max(0.0);
+            lista = lista.child(
+                div()
+                    .absolute()
+                    .top(px(ysel - rolar))
+                    .left(px(8.0))
+                    .right(px(8.0))
+                    .h(px(LINHA))
+                    .rounded(px(t().raio.medium))
+                    .bg(v.ac_a(0.10)),
+            );
+            lista = lista.child(div().absolute().top(px(-rolar)).size_full().children(linhas));
+        } else {
+            let q = self.paleta.read(cx).value().to_string();
+            lista = lista.child(
+                div()
+                    .size_full()
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(4.0))
+                    .child(tipo(div(), t().tipo.body).child(format!("Nada encontrado para \u{201c}{q}\u{201d}")))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .child("Tente parte do título, do artista ou do álbum."),
+                    ),
+            );
+        }
+        let painel = div()
+            .key_context("Paleta")
+            .on_action(cx.listener(|me, _: &PaletaAcima, _, cx| {
+                me.mover_sel(-1);
+                cx.notify();
+            }))
+            .on_action(cx.listener(|me, _: &PaletaAbaixo, _, cx| {
+                me.mover_sel(1);
+                cx.notify();
+            }))
+            .on_action(cx.listener(|me, _: &PaletaFechar, w, cx| {
+                me.fechar_paleta_com(w, cx);
+                cx.notify();
+            }))
+            .w(px(640.0))
+            .mt(px(12.0 * (1.0 - pvc)))
+            .opacity(pvc)
+            .rounded(px(t().raio.large))
+            .bg(hsla(v.p.surface_overlay))
+            .border_1()
+            .border_color(v.borda())
+            .shadow(sombra(4, self.escuro()))
+            .overflow_hidden()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .h(px(56.0))
+                    .px(px(16.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .border_b_1()
+                    .border_color(v.borda())
+                    .child(ico("search", 18.0, v.fraco()))
+                    .child(
+                        div()
+                            .flex_1()
+                            .text_size(px(t().tipo.headline.tamanho))
+                            .child(Input::new(&self.paleta).appearance(false).bordered(false)),
+                    )
+                    .child(Self::kbd("Esc", v)),
+            )
+            .child(lista.h(px(altura_lista)).overflow_hidden())
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .h(px(36.0))
+                    .px(px(16.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(14.0))
+                    .border_t_1()
+                    .border_color(v.borda())
+                    .text_color(v.tenue())
+                    .child(
+                        div()
+                            .flex()
+                            .gap(px(6.0))
+                            .items_center()
+                            .child(Self::kbd("↑↓", v))
+                            .child("navegar"),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .gap(px(6.0))
+                            .items_center()
+                            .child(Self::kbd("Enter", v))
+                            .child("abrir"),
+                    )
+                    .child(
+                        div()
+                            .flex()
+                            .gap(px(6.0))
+                            .items_center()
+                            .child(Self::kbd("Esc", v))
+                            .child("fechar"),
+                    ),
+            );
+        Some(
+            div()
+                .absolute()
+                .size_full()
+                .flex()
+                .flex_col()
+                .items_center()
+                .pt(relative(0.12))
+                .child(
+                    div()
+                        .id("veu")
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        .size_full()
+                        .bg(hsla(com_alfa(v.p.scrim, pvc)))
+                        .on_click(cx.listener(|me, _, w, cx| {
+                            me.fechar_paleta_com(w, cx);
+                            cx.notify();
+                        })),
+                )
+                .child(painel)
+                .into_any_element(),
+        )
+    }
+
+    fn aviso_vista(&self, v: &V) -> Option<AnyElement> {
+        let a = self.aviso.as_ref()?;
+        let p = a.mola.pos.clamp(0.0, 1.0);
+        if p <= 0.001 && a.mola.alvo == 0.0 {
+            return None;
+        }
+        let cor_a = if a.erro { t().tom_erro } else { v.acento };
+        Some(
+            div()
+                .absolute()
+                .right(px(20.0))
+                .bottom(px(ALTURA_BARRA + 16.0 - 12.0 * (1.0 - p)))
+                .opacity(p)
+                .max_w(px(440.0))
+                .p(px(14.0))
+                .rounded(px(t().raio.card))
+                .bg(hsla(v.p.surface_overlay))
+                .border_1()
+                .border_color(v.borda())
+                .shadow(sombra(3, self.escuro()))
+                .flex()
+                .items_start()
+                .gap(px(10.0))
+                .child(ico(if a.erro { "circle-alert" } else { "check" }, 18.0, hsla(cor_a)))
+                .child(tipo(div(), t().tipo.callout).child(a.texto.clone()))
+                .into_any_element(),
+        )
+    }
+
+    // ------------------------------------------------------------------ demo (medida dos quadros)
+
+    fn passo_demo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((inicio, passo)) = self.demo else { return };
+        let s = inicio.elapsed().as_secs_f32();
+        let roteiro: [(f32, u8); 12] = [
+            (0.6, 0),
+            (1.4, 1),
+            (2.2, 2),
+            (3.0, 3),
+            (3.9, 4),
+            (4.8, 5),
+            (5.7, 6),
+            (6.5, 7),
+            (7.4, 8),
+            (8.2, 9),
+            (9.0, 10),
+            (9.8, 11),
+        ];
+        if let Some(&(quando, acao)) = roteiro.get(passo)
+            && s >= quando
+        {
+            self.demo = Some((inicio, passo + 1));
+            match acao {
+                0 => self.ir(Tela::Albuns),
+                1 => self.ir(Tela::Tocando),
+                2 => self.ir(Tela::Config),
+                3 => self.mudar_tema(ModoTema::Claro, window),
+                4 => self.mudar_tema(ModoTema::Preto, window),
+                5 => self.mudar_tema(ModoTema::Escuro, window),
+                6 => self.abrir_paleta(window, cx),
+                7 => self.mover_sel(3),
+                8 => self.fechar_paleta_com(window, cx),
+                9 => self.ir(Tela::Inicio),
+                10 => self.ir(Tela::Faixas),
+                _ => {
+                    let m = medir(&self.quadros);
+                    if let Some((n, p50, p99, pior)) = m {
+                        let acima = self.quadros.iter().filter(|q| **q > 8.33).count();
+                        let muito = self.quadros.iter().filter(|q| **q > 16.7).count();
+                        println!(
+                            "quadros animados: {n}  p50 {p50:.2} ms  p99 {p99:.2} ms  pior {pior:.2} ms  >8,3 ms: {acima}  >16,7 ms: {muito}"
+                        );
+                    }
+                    cx.quit();
+                }
+            }
+        }
+    }
+}
+
+fn fracao(b: &gpui_kit::Bounds<gpui_kit::Pixels>, x: gpui_kit::Pixels) -> f32 {
+    let w = f32::from(b.size.width).max(1.0);
+    ((f32::from(x) - f32::from(b.origin.x)) / w).clamp(0.0, 1.0)
+}
+
+/// (n, p50, p99, pior) em ms.
+pub fn medir(q: &[f32]) -> Option<(usize, f32, f32, f32)> {
+    if q.len() < 10 {
+        return None;
+    }
+    let mut v = q.to_vec();
+    v.sort_by(f32::total_cmp);
+    let p = |x: f32| v[((v.len() - 1) as f32 * x) as usize];
+    Some((v.len(), p(0.5), p(0.99), *v.last().unwrap()))
+}
+
+fn artistas(s: &str) -> String {
+    let v = core_library::delimitado::de_delimitado(s);
+    if v.is_empty() {
+        "Artista desconhecido".into()
+    } else {
+        v.join(", ")
+    }
+}
+
+fn formatar_num(n: u64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i).is_multiple_of(3) {
+            out.push('.');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn chrono_hora() -> u32 {
+    // hora local sem dependência: o Windows dá o fuso pela API de tempo do sistema
+    #[cfg(windows)]
+    {
+        #[repr(C)]
+        #[derive(Default)]
+        struct SystemTime {
+            ano: u16,
+            mes: u16,
+            dia_semana: u16,
+            dia: u16,
+            hora: u16,
+            minuto: u16,
+            segundo: u16,
+            ms: u16,
+        }
+        unsafe extern "system" {
+            fn GetLocalTime(t: *mut SystemTime);
+        }
+        let mut st = SystemTime::default();
+        // SAFETY: GetLocalTime só escreve na estrutura que recebe, do tamanho certo.
+        unsafe { GetLocalTime(&mut st) };
+        u32::from(st.hora)
+    }
+    #[cfg(not(windows))]
+    {
+        let s = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs());
+        ((s / 3600) % 24) as u32
+    }
+}
+
+impl Render for Casca {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // relógio e molas
+        let agora = Instant::now();
+        let dt = self.ultimo_quadro.map_or(0.0, |u| (agora - u).as_secs_f32());
+        if self.animando && dt > 0.0 {
+            self.quadros.push(dt * 1000.0);
+            if let Some((t0, passo)) = self.demo
+                && dt > 0.0167
+            {
+                println!(
+                    "lento: passo {passo} em {:.2} s: {:.1} ms",
+                    t0.elapsed().as_secs_f32(),
+                    dt * 1000.0
+                );
+            }
+            if self.quadros.len() > 4000 {
+                self.quadros.drain(..1000);
+            }
+        }
+        self.ultimo_quadro = Some(agora);
+        self.passo_demo(window, cx);
+        let dt = dt.min(0.05);
+        let mut movendo = self.avancar(dt);
+        if let Some(a) = &mut self.aviso {
+            a.mola.avancar(dt);
+            movendo |= !a.mola.repousou();
+        }
+        if self.titulo_anterior.is_some() && self.v("titulo", 1.0) >= 1.0 {
+            self.titulo_anterior = None;
+        }
+        if self.tela_anterior.is_some() && self.v("tela", 1.0) >= 0.999 {
+            self.tela_anterior = None;
+        }
+        movendo |= self.demo.is_some();
+        self.animando = movendo;
+        if movendo {
+            window.request_animation_frame();
+        }
+
+        let v = self.v_quadro();
+        self.tema_dos_componentes(&v, cx);
+
+        let vp = window.viewport_size();
+        let (largura, altura) = (f32::from(vp.width), f32::from(vp.height));
+        let area_l = largura - LARGURA_LATERAL - 8.0;
+        let area_a = altura - ALTURA_BARRA - 40.0;
+
+        // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
+        let p = self.v("tela", 1.0).clamp(0.0, 1.0);
+        let mut conteudo = div()
+            .id("conteudo")
+            .relative()
+            .flex_1()
+            .h_full()
+            .mr(px(8.0))
+            .mb(px(8.0))
+            .rounded(px(t().raio.large))
+            .bg(v.sup())
+            .border_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.5)))
+            .overflow_hidden();
+
+        if self.tela == Tela::Tocando {
+            // fundo de capa desfocado e escurecido, em crossfade quando a capa troca
+            let pf = self.v("fundo", 1.0).clamp(0.0, 1.0);
+            let opacidade = 0.55 * p;
+            if let Some(f) = self.fundo_anterior.clone()
+                && pf < 1.0
+            {
+                conteudo = conteudo.child(
+                    img(f)
+                        .absolute()
+                        .size_full()
+                        .object_fit(ObjectFit::Cover)
+                        .opacity(opacidade * (1.0 - pf)),
+                );
+            }
+            if let Some(f) = self.fundo_atual.clone() {
+                conteudo = conteudo.child(
+                    img(f)
+                        .absolute()
+                        .size_full()
+                        .object_fit(ObjectFit::Cover)
+                        .opacity(opacidade * pf),
+                );
+            }
+            conteudo = conteudo.child(div().absolute().size_full().bg(gpui_kit::linear_gradient(
+                90.0,
+                gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.35)), 0.0),
+                gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.85)), 1.0),
+            )));
+        }
+        if let Some(ant) = self.tela_anterior {
+            let saida = (1.0 - p * 1.6).clamp(0.0, 1.0);
+            if saida > 0.0 {
+                let pag = self.pagina(ant, 1.0, &v, area_l, area_a, cx);
+                conteudo = conteudo.child(
+                    div()
+                        .absolute()
+                        .top_0()
+                        .left(px(-12.0 * self.direcao * (1.0 - saida)))
+                        .size_full()
+                        .p(px(36.0))
+                        .opacity(saida)
+                        .child(pag),
+                );
+            }
+        }
+        let pag = self.pagina(self.tela, p, &v, area_l, area_a, cx);
+        let rolavel = self.tela == Tela::Config;
+        let mut camada = div()
+            .id("pagina")
+            .absolute()
+            .top_0()
+            .left(px(24.0 * self.direcao * (1.0 - p)))
+            .size_full()
+            .p(px(36.0))
+            .opacity(suave(0.0, 0.7, p));
+        if rolavel {
+            camada = camada.overflow_y_scroll();
+        }
+        conteudo = conteudo.child(camada.child(pag));
+
+        let barra_titulo = TitleBar::new().child(
+            div()
+                .flex_1()
+                .flex()
+                .items_center()
+                .justify_between()
+                .pr(px(12.0))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(8.0))
+                        .pl(px(8.0))
+                        .child(ico("audio-waveform", 16.0, v.ac()))
+                        .child(
+                            tipo(div(), t().tipo.callout)
+                                .font_weight(peso(650.0))
+                                .text_color(v.texto())
+                                .child("Audiophile"),
+                        ),
+                )
+                .child({
+                    let h = self.v("h_busca_topo", 0.0);
+                    tipo(div(), t().tipo.callout)
+                        .id("busca_topo")
+                        .w(px(360.0))
+                        .h(px(28.0))
+                        .px(px(10.0))
+                        .rounded(px(t().raio.medium))
+                        .bg(hsla(cor::misturar(v.p.surface, v.acento, 0.06 * h)))
+                        .border_1()
+                        .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.5 * h)))
+                        .flex()
+                        .items_center()
+                        .gap(px(8.0))
+                        .text_color(v.tenue())
+                        .cursor_pointer()
+                        .child(ico("search", 14.0, v.tenue()))
+                        .child(div().flex_1().child("Buscar faixas, telas e ações"))
+                        .child(Self::kbd("Ctrl K", &v))
+                        .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                            me.alvo("h_busca_topo", "snappy", if *e { 1.0 } else { 0.0 });
+                            cx.notify();
+                        }))
+                        .on_click(cx.listener(|me, _, w, cx| {
+                            me.abrir_paleta(w, cx);
+                            cx.notify();
+                        }))
+                })
+                .child(div().w(px(120.0))),
+        );
+
+        let lateral = self.lateral(&v, cx);
+        let barra = self.barra(&v, cx);
+        let paleta = self.paleta_vista(&v, cx);
+        let aviso = self.aviso_vista(&v);
+
+        let mut raiz = div()
+            .size_full()
+            .relative()
+            .flex()
+            .flex_col()
+            .bg(v.bg())
+            .text_color(v.texto())
+            .font_family(FAMILIA)
+            .text_size(px(t().tipo.body.tamanho))
+            .track_focus(&self.foco)
+            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+                if me.paleta_aberta {
+                    return;
+                }
+                let k = &ev.keystroke;
+                let ctrl = k.modifiers.control || k.modifiers.platform;
+                let acao = match (ctrl, k.key.as_str()) {
+                    (true, "k") => {
+                        me.abrir_paleta(w, cx);
+                        cx.notify();
+                        return;
+                    }
+                    (false, "space") => Acao::TocarPausar,
+                    (true, "right") => Acao::Proxima,
+                    (true, "left") => Acao::Anterior,
+                    (true, "s") => Acao::AlternarAleatorio,
+                    (true, "r") => Acao::CiclarRepetir,
+                    (true, ",") => Acao::Ir(Tela::Config),
+                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7")) => {
+                        let i = n.parse::<usize>().unwrap_or(1) - 1;
+                        Acao::Ir(Tela::TODAS[i])
+                    }
+                    (false, "up") => {
+                        let v = me.inst.volume + 0.05;
+                        me.definir_volume(v);
+                        cx.notify();
+                        return;
+                    }
+                    (false, "down") => {
+                        let v = me.inst.volume - 0.05;
+                        me.definir_volume(v);
+                        cx.notify();
+                        return;
+                    }
+                    _ => return,
+                };
+                me.executar(&acao, w, cx);
+            }))
+            .on_mouse_move(cx.listener(|me, ev: &MouseMoveEvent, _, cx| {
+                if me.arrastando_busca.is_some() {
+                    me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
+                    cx.notify();
+                } else if me.arrastando_volume {
+                    let f = fracao(&me.volume_bounds.get(), ev.position.x);
+                    me.definir_volume(f);
+                    cx.notify();
+                }
+            }))
+            .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
+            .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
+            .child(barra_titulo)
+            .child(div().flex_1().min_h_0().flex().child(lateral).child(conteudo))
+            .child(barra);
+        if let Some(pal) = paleta {
+            raiz = raiz.child(pal);
+        }
+        if let Some(a) = aviso {
+            raiz = raiz.child(a);
+        }
+        let _ = point(px(0.0), px(0.0));
+        raiz
+    }
+}
+
+impl Casca {
+    fn soltar_arrasto(&mut self, cx: &mut Context<Self>) {
+        if let Some(f) = self.arrastando_busca.take()
+            && let Some(d) = self.duracao()
+        {
+            self.player.buscar(f as f64 * d);
+            self.inst.posicao = f as f64 * d;
+        }
+        if self.arrastando_volume {
+            self.arrastando_volume = false;
+            let vol = (self.inst.volume * 100.0).round() as u8;
+            let _ = self.motor.mudar_config(|c| c.audio.volume = vol);
+        }
+        cx.notify();
+    }
+}

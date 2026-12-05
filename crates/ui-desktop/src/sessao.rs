@@ -1,0 +1,64 @@
+//! A fila e a posição sobrevivem ao fechar o app (`sessao.json` na pasta de dados).
+
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Sessao {
+    /// itens na ordem de tocar: id no banco (0 fora da biblioteca) e caminho
+    pub itens: Vec<(i64, String)>,
+    pub pos: usize,
+    pub segundos: f64,
+    /// `desligado`, `tudo` ou `uma`
+    pub repetir: String,
+    pub aleatorio: bool,
+    /// tela aberta
+    pub tela: String,
+}
+
+pub fn arquivo(dados: &Path) -> PathBuf {
+    dados.join("sessao.json")
+}
+
+impl Sessao {
+    pub fn ler(dados: &Path) -> Self {
+        std::fs::read_to_string(arquivo(dados))
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default()
+    }
+
+    /// Por arquivo temporário + troca: nunca fica pela metade.
+    pub fn gravar(&self, dados: &Path) -> std::io::Result<()> {
+        std::fs::create_dir_all(dados)?;
+        let destino = arquivo(dados);
+        let tmp = destino.with_extension("json.tmp");
+        std::fs::write(&tmp, serde_json::to_vec_pretty(self).expect("sessão sempre serializa"))?;
+        std::fs::rename(tmp, destino)
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn ida_e_volta_e_arquivo_ruim_vira_padrao() {
+        let d = std::env::temp_dir().join(format!("audiophile-sessao-{}", std::process::id()));
+        let s = Sessao {
+            itens: vec![(3, r"D:\m\a.flac".into()), (0, r"D:\m\b.flac".into())],
+            pos: 1,
+            segundos: 42.5,
+            repetir: "tudo".into(),
+            aleatorio: true,
+            tela: "inicio".into(),
+        };
+        s.gravar(&d).unwrap();
+        assert_eq!(Sessao::ler(&d), s);
+        std::fs::write(arquivo(&d), "{ quebrado").unwrap();
+        assert_eq!(Sessao::ler(&d), Sessao::default());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

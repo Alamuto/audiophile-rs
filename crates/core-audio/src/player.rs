@@ -31,6 +31,10 @@ const PEDACO: usize = 2048;
 const RAMPA_MS: u32 = 12;
 /// Antes disto, "anterior" volta para a faixa anterior; depois, reinicia a atual.
 const ANTERIOR_REINICIA_S: f64 = 3.0;
+/// Sons da interface: a música abaixa 9 dB por baixo deles (design system, seção 7).
+const ABAIXAR_GANHO: f32 = 0.354_813_4; // -9 dB
+const ABAIXAR_ATAQUE_MS: u32 = 60;
+const ABAIXAR_SOLTURA_MS: u32 = 400;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Estado {
@@ -268,6 +272,10 @@ struct Ctrl {
     exclusivo: bool,
     manter_taxa: bool,
     dispositivo: Option<String>,
+    /// posição para começar quando `tocar` vier com o player parado (fila restaurada)
+    retomar: Option<f64>,
+    /// até quando a música fica abaixada por um som da interface
+    abaixar_ate: Option<Instant>,
     pendentes: VecDeque<CmdProd>,
     // o que está saindo agora (escrito pela saída)
     faixa: Option<InfoFaixa>,
@@ -321,6 +329,8 @@ impl Player {
                 exclusivo: false,
                 manter_taxa: false,
                 dispositivo: None,
+                retomar: None,
+                abaixar_ate: None,
                 pendentes: VecDeque::new(),
                 faixa: None,
                 posicao: 0.0,
@@ -369,6 +379,7 @@ impl Player {
     pub fn tocar_fila(&self, itens: Vec<Item>, indice: usize) {
         let tem = self.com(|n, c| {
             c.fila.definir(itens, indice);
+            c.retomar = None;
             match c.fila.pos() {
                 Some(pos) => {
                     n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
@@ -384,10 +395,28 @@ impl Player {
         self.mudar_estado(if tem { Estado::Tocando } else { Estado::Parado });
     }
 
+    /// Põe a fila sem tocar; `tocar` começa do item `indice` em `segundos` (restaurar a sessão).
+    pub fn preparar(&self, itens: Vec<Item>, indice: usize, segundos: f64) {
+        self.com(|n, c| {
+            n.mandar(c, CmdProd::Parar);
+            c.fila.definir(itens, indice);
+            c.retomar = Some(segundos.max(0.0));
+            c.posicao = segundos.max(0.0);
+        });
+        self.n.avisar(EventoAudio::Fila);
+        self.mudar_estado(Estado::Parado);
+    }
+
+    /// A música abaixa 9 dB por `segundos` (um som da interface vai tocar por cima).
+    pub fn abaixar(&self, segundos: f32) {
+        self.com(|_, c| c.abaixar_ate = Some(Instant::now() + Duration::from_secs_f32(segundos.max(0.0))));
+    }
+
     pub fn tocar(&self) {
         let ok = self.com(|n, c| match (c.estado, c.fila.pos()) {
             (Estado::Parado, Some(pos)) => {
-                n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
+                let inicio = c.retomar.take().unwrap_or(0.0);
+                n.mandar(c, CmdProd::Carregar { pos, inicio });
                 true
             }
             (Estado::Parado, None) => false,
@@ -418,6 +447,7 @@ impl Player {
 
     fn carregar(&self, pos: usize) {
         let tocar = self.com(|n, c| {
+            c.retomar = None;
             c.fila.ir_para(pos);
             n.mandar(c, CmdProd::Carregar { pos, inicio: 0.0 });
             c.estado != Estado::Tocando
@@ -1110,11 +1140,13 @@ fn saida(n: &Nucleo) {
     let mut ultimo_aviso = Instant::now();
     let mut saida_avisada: Option<InfoSaida> = None;
     let mut pausado_no_driver = false;
+    let mut estava_abaixada = false;
 
     while !n.sair.load(Ordering::SeqCst) {
-        let (estado, vol, eqg) = {
+        let (estado, vol, eqg, abaixada) = {
             let c = n.ctrl.lock().unwrap();
-            (c.estado, if c.mudo { 0.0 } else { c.volume }, c.eq)
+            let abaixada = c.abaixar_ate.is_some_and(|t| Instant::now() < t);
+            (c.estado, if c.mudo { 0.0 } else { c.volume }, c.eq, abaixada)
         };
 
         if estado != Estado::Tocando {
@@ -1254,7 +1286,19 @@ fn saida(n: &Nucleo) {
         if eqg != eq.ganhos() {
             eq.definir(eqg);
         }
-        rampa.ir(vol, (f.taxa * RAMPA_MS / 1000) as usize);
+        // som da interface por cima: abaixa rápido, volta devagar
+        let (alvo_vol, ms) = if abaixada {
+            (vol * ABAIXAR_GANHO, ABAIXAR_ATAQUE_MS)
+        } else if rampa.atual() < vol * 0.99 && estava_abaixada {
+            (vol, ABAIXAR_SOLTURA_MS)
+        } else {
+            estava_abaixada = false;
+            (vol, RAMPA_MS)
+        };
+        if abaixada {
+            estava_abaixada = true;
+        }
+        rampa.ir(alvo_vol, (f.taxa * ms / 1000) as usize);
 
         let quadros = match d.esperar_espaco() {
             Ok(q) => q,
@@ -1600,6 +1644,33 @@ mod testes {
         t.esperar_fim();
         let taxas: Vec<u32> = t.captura.lock().unwrap().aberturas.iter().map(|f| f.taxa).collect();
         assert_eq!(taxas, [44_100, 96_000]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn preparar_restaura_a_fila_e_a_posicao_sem_tocar() {
+        let d = dir("player-preparar");
+        let (a, b) = (d.join("a.wav"), d.join("b.wav"));
+        wav(&a, 48_000, 2, 16, 4800);
+        wav(&b, 48_000, 2, 16, 96_000);
+        let t = montar(|_| {});
+        t.player.preparar(vec![item(&a), item(&b)], 1, 1.0);
+        std::thread::sleep(Duration::from_millis(100));
+        assert_eq!(t.player.instantaneo().estado, Estado::Parado);
+        assert!(
+            t.captura.lock().unwrap().aberturas.is_empty(),
+            "preparar não abre a saída"
+        );
+        assert_eq!(t.player.fila().1, Some(1));
+        t.player.tocar();
+        t.esperar_fim();
+        // a segunda faixa tem 2 s; começando em 1 s, sai ~1 s
+        let quadros = {
+            let cap = t.captura.lock().unwrap();
+            cap.inteiros.len().max(cap.f32.len()) / 2
+        };
+        assert!((47_000..=49_500).contains(&quadros), "{quadros}");
+        assert_eq!(t.faixas_tocadas(), [1]);
         let _ = std::fs::remove_dir_all(&d);
     }
 

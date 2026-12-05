@@ -13,7 +13,65 @@ pub const VERSAO: u32 = 1;
 pub struct Config {
     pub versao: u32,
     pub biblioteca: Biblioteca,
+    pub audio: Audio,
+    pub interface: Interface,
     pub logs: Logs,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Audio {
+    /// Fala direto com a placa (bit-perfect quando possível).
+    pub exclusivo: bool,
+    /// No exclusivo, reamostra para a taxa aberta em vez de reabrir a saída entre faixas.
+    pub manter_taxa: bool,
+    /// Identificador da saída; vazio é a padrão do sistema.
+    pub dispositivo: String,
+    /// 0 a 100.
+    pub volume: u8,
+    /// `desligado`, `faixa` ou `album`.
+    pub replaygain: String,
+    pub crossfade_s: f32,
+    /// 10 ganhos em dB, de 31 Hz a 16 kHz.
+    pub equalizador: Vec<f32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Interface {
+    /// `sistema`, `escuro`, `claro` ou `preto`.
+    pub tema: String,
+    /// O acento nasce da capa que está tocando.
+    pub cor_da_capa: bool,
+    /// Sons da interface (mudos no modo exclusivo, sempre).
+    pub sons: bool,
+    /// `sistema`, `sim` ou `nao`.
+    pub reduzir_movimento: String,
+}
+
+impl Default for Audio {
+    fn default() -> Self {
+        Self {
+            exclusivo: false,
+            manter_taxa: false,
+            dispositivo: String::new(),
+            volume: 100,
+            replaygain: "desligado".into(),
+            crossfade_s: 0.0,
+            equalizador: vec![0.0; 10],
+        }
+    }
+}
+
+impl Default for Interface {
+    fn default() -> Self {
+        Self {
+            tema: "sistema".into(),
+            cor_da_capa: true,
+            sons: true,
+            reduzir_movimento: "sistema".into(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -45,6 +103,8 @@ impl Default for Config {
         Self {
             versao: VERSAO,
             biblioteca: Biblioteca::default(),
+            audio: Audio::default(),
+            interface: Interface::default(),
             logs: Logs::default(),
         }
     }

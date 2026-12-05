@@ -147,6 +147,49 @@ pub struct Achado {
     pub formato: String,
 }
 
+/// O que a interface precisa para tocar e mostrar uma faixa.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ParaTocar {
+    pub id: i64,
+    pub caminho: String,
+    pub titulo: String,
+    pub artistas: String,
+    pub album: String,
+    pub ano: u32,
+    pub formato: String,
+    pub duracao_ms: u64,
+    pub taxa: u32,
+    pub bits: u32,
+    /// hash da capa (o arquivo fica na pasta de capas)
+    pub capa: Option<String>,
+    pub rg_faixa_ganho: Option<f64>,
+    pub rg_faixa_pico: Option<f64>,
+    pub rg_album_ganho: Option<f64>,
+    pub rg_album_pico: Option<f64>,
+}
+
+const COLUNAS_PARA_TOCAR: &str = "id, caminho, titulo, artistas, album, ano, formato, duracao_ms, taxa, bits, capa,      rg_faixa_ganho, rg_faixa_pico, rg_album_ganho, rg_album_pico";
+
+fn para_tocar(r: &rusqlite::Row) -> rusqlite::Result<ParaTocar> {
+    Ok(ParaTocar {
+        id: r.get(0)?,
+        caminho: r.get(1)?,
+        titulo: r.get(2)?,
+        artistas: r.get(3)?,
+        album: r.get(4)?,
+        ano: r.get(5)?,
+        formato: r.get(6)?,
+        duracao_ms: r.get::<_, i64>(7)? as u64,
+        taxa: r.get(8)?,
+        bits: r.get(9)?,
+        capa: r.get(10)?,
+        rg_faixa_ganho: r.get(11)?,
+        rg_faixa_pico: r.get(12)?,
+        rg_album_ganho: r.get(13)?,
+        rg_album_pico: r.get(14)?,
+    })
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Contagens {
     pub pastas: u64,
@@ -333,6 +376,40 @@ impl Banco {
                 })
             })?
             .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// As faixas dos `ids`, na ordem dada (os que não existem mais ficam de fora).
+    pub fn para_tocar(&self, ids: &[i64]) -> Res<Vec<ParaTocar>> {
+        let mut st = self
+            .conn
+            .prepare_cached(&format!("SELECT {COLUNAS_PARA_TOCAR} FROM faixas WHERE id = ?"))?;
+        let mut v = Vec::with_capacity(ids.len());
+        for id in ids {
+            if let Some(f) = st.query_row([id], para_tocar).optional()? {
+                v.push(f);
+            }
+        }
+        Ok(v)
+    }
+
+    pub fn para_tocar_caminho(&self, caminho: &str) -> Res<Option<ParaTocar>> {
+        Ok(self
+            .conn
+            .query_row(
+                &format!("SELECT {COLUNAS_PARA_TOCAR} FROM faixas WHERE caminho = ?"),
+                [caminho],
+                para_tocar,
+            )
+            .optional()?)
+    }
+
+    /// Até `limite` faixas legíveis da coleção, sorteadas.
+    pub fn ids_sorteados(&self, limite: usize) -> Res<Vec<i64>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT id FROM faixas WHERE leitura_ok = 1 ORDER BY random() LIMIT ?")?;
+        let v = st.query_map([limite as i64], |r| r.get(0))?.collect::<Result<_, _>>()?;
         Ok(v)
     }
 
@@ -746,6 +823,21 @@ mod testes {
         assert_eq!(b.remover_da_colecao(&c, 1).unwrap(), 1);
         assert!(b.removidas().unwrap().contains(&c[0]));
         assert_eq!(b.contagens().unwrap().faixas, 2);
+    }
+
+    #[test]
+    fn para_tocar_na_ordem_e_sorteio() {
+        let (b, _) = banco_com_tres();
+        let ids = b.ids_sorteados(10).unwrap();
+        assert_eq!(ids.len(), 3);
+        let mut ao_contrario = ids.clone();
+        ao_contrario.reverse();
+        ao_contrario.push(9999);
+        let v = b.para_tocar(&ao_contrario).unwrap();
+        assert_eq!(v.iter().map(|f| f.id).collect::<Vec<_>>(), &ao_contrario[..3]);
+        let um = b.para_tocar_caminho(&v[0].caminho).unwrap().unwrap();
+        assert_eq!(um, v[0]);
+        assert!(b.para_tocar_caminho("nada").unwrap().is_none());
     }
 
     #[test]
