@@ -40,13 +40,13 @@ impl Casca {
         // pastas mudando no disco: a coleção se revê sozinha
         self.reiniciar_observador();
         let cfg = self.motor.config();
+        // comandos do sistema (teclas de mídia, ícone, atalhos, botões da miniatura)
+        let (tx, rx) = async_channel::unbounded();
         if self.hwnd != 0 {
-            sistema::vigiar_janela(self.hwnd);
+            sistema::vigiar_janela(self.hwnd, tx.clone());
         }
         sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
 
-        // comandos do sistema (teclas de mídia, ícone, atalhos)
-        let (tx, rx) = async_channel::unbounded();
         self.sistema = Some(Sistema::iniciar(&OpcoesSistema::de(&cfg.sistema), tx));
         cx.spawn_in(window, async move |this, cx| {
             while let Ok(c) = rx.recv().await {
@@ -265,8 +265,29 @@ impl Casca {
         }
     }
 
+    /// A capa no ícone da barra de tarefas, quando a opção está ligada (senão, o ícone do app).
+    pub fn atualizar_icone_da_janela(&mut self) {
+        let capa = self
+            .motor
+            .config()
+            .sistema
+            .capa_no_icone
+            .then(|| self.atual.as_ref().and_then(|a| a.capa.clone()))
+            .flatten();
+        if capa == self.icone_capa {
+            return;
+        }
+        let caminho = capa
+            .as_ref()
+            .map(|h| core_library::capas::miniatura(&self.dir_capas, h))
+            .filter(|p| p.exists());
+        crate::sistema::icone_da_janela(self.hwnd, caminho.as_deref());
+        self.icone_capa = capa;
+    }
+
     /// Faixa nova: o sistema e os serviços ficam sabendo.
     pub fn atualizar_midia_faixa(&mut self) {
+        self.atualizar_icone_da_janela();
         let Some(a) = self.atual.clone() else {
             self.faixa_servicos = None;
             return;
@@ -332,6 +353,7 @@ impl Casca {
         self.midia_pos = Some((pos, Instant::now()));
         // tocando, o computador não entra em suspensão no meio do disco
         sistema::impedir_suspensao(e == Estado::Tocando);
+        sistema::miniatura_tocando(e == Estado::Tocando);
         if let Some(s) = self.sistema.as_ref() {
             s.estado(
                 match e {

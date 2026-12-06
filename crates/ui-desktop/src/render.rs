@@ -421,14 +421,26 @@ impl Casca {
             .overflow_hidden()
             .bg(hsla(v.p.surface_raised));
         match hash {
-            Some(h) => base
-                .child(
+            Some(h) => {
+                let cor = v.tenue();
+                base.child(
                     img(crate::capa::miniatura(&self.dir_capas, h))
                         .size_full()
                         .object_fit(ObjectFit::Cover)
-                        .rounded(px(raio)),
+                        .rounded(px(raio))
+                        // arquivo da capa sumido (cache apagado): o disco, como sem capa
+                        .with_fallback(move || {
+                            div()
+                                .size_full()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .child(ico("disc-3", lado * 0.42, cor))
+                                .into_any_element()
+                        }),
                 )
-                .into_any_element(),
+                .into_any_element()
+            }
             None => base
                 .flex()
                 .items_center()
@@ -1747,57 +1759,68 @@ impl Render for Casca {
         }
         conteudo = conteudo.child(camada.child(pag));
 
-        let barra_titulo = TitleBar::new().child(
+        let conteudo_titulo = div()
+            .flex_1()
+            .flex()
+            .items_center()
+            .justify_between()
+            .pr(px(12.0))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .pl(px(8.0))
+                    .child(ico("audio-waveform", 16.0, v.ac()))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .font_weight(peso(650.0))
+                            .text_color(v.texto())
+                            .child("Audiophile"),
+                    ),
+            )
+            .child({
+                let h = self.v("h_busca_topo", 0.0);
+                tipo(div(), t().tipo.callout)
+                    .id("busca_topo")
+                    .w(px(360.0))
+                    .h(px(28.0))
+                    .px(px(10.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(cor::misturar(v.p.surface, v.acento, 0.06 * h)))
+                    .border_1()
+                    .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.5 * h)))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .text_color(v.tenue())
+                    .cursor_pointer()
+                    .child(ico("search", 14.0, v.tenue()))
+                    .child(div().flex_1().child("Buscar faixas, telas e ações"))
+                    .child(Self::kbd("Ctrl K", &v))
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_busca_topo", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(|me, _, w, cx| {
+                        me.abrir_paleta(w, cx);
+                        cx.notify();
+                    }))
+            })
+            .child(div().w(px(120.0)));
+        // com a barra do Windows (opção), a faixa de cima fica só com o nome e a busca, sem
+        // arrastar a janela nem botões de janela
+        let barra_titulo = if self.barra_sistema {
             div()
-                .flex_1()
+                .h(gpui_kit::component::TITLE_BAR_HEIGHT)
+                .flex_none()
                 .flex()
                 .items_center()
-                .justify_between()
-                .pr(px(12.0))
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .gap(px(8.0))
-                        .pl(px(8.0))
-                        .child(ico("audio-waveform", 16.0, v.ac()))
-                        .child(
-                            tipo(div(), t().tipo.callout)
-                                .font_weight(peso(650.0))
-                                .text_color(v.texto())
-                                .child("Audiophile"),
-                        ),
-                )
-                .child({
-                    let h = self.v("h_busca_topo", 0.0);
-                    tipo(div(), t().tipo.callout)
-                        .id("busca_topo")
-                        .w(px(360.0))
-                        .h(px(28.0))
-                        .px(px(10.0))
-                        .rounded(px(t().raio.medium))
-                        .bg(hsla(cor::misturar(v.p.surface, v.acento, 0.06 * h)))
-                        .border_1()
-                        .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.5 * h)))
-                        .flex()
-                        .items_center()
-                        .gap(px(8.0))
-                        .text_color(v.tenue())
-                        .cursor_pointer()
-                        .child(ico("search", 14.0, v.tenue()))
-                        .child(div().flex_1().child("Buscar faixas, telas e ações"))
-                        .child(Self::kbd("Ctrl K", &v))
-                        .on_hover(cx.listener(|me, e: &bool, _, cx| {
-                            me.alvo("h_busca_topo", "snappy", if *e { 1.0 } else { 0.0 });
-                            cx.notify();
-                        }))
-                        .on_click(cx.listener(|me, _, w, cx| {
-                            me.abrir_paleta(w, cx);
-                            cx.notify();
-                        }))
-                })
-                .child(div().w(px(120.0))),
-        );
+                .child(conteudo_titulo)
+                .into_any_element()
+        } else {
+            TitleBar::new().child(conteudo_titulo).into_any_element()
+        };
 
         let lateral = self.lateral(&v, cx);
         let barra = self.barra(&v, cx);

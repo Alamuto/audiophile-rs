@@ -13,6 +13,17 @@ use crate::app::Casca;
 
 pub const LARGURA: f32 = 380.0;
 pub const ALTURA: f32 = 112.0;
+/// Lado da janela no formato capa.
+pub const LADO_CAPA: f32 = 288.0;
+
+/// Tamanho da janela do mini (lógico) para o formato.
+pub fn tamanho(capa: bool) -> (f32, f32) {
+    if capa {
+        (LADO_CAPA, LADO_CAPA)
+    } else {
+        (LARGURA, ALTURA)
+    }
+}
 
 pub struct Mini {
     casca: Entity<Casca>,
@@ -41,14 +52,16 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
     }
     me.principal = Some(window.window_handle());
     me.mini_topo = None;
+    me.mini_formato = None;
+    let (larg, alt) = tamanho(me.motor.config().tocando.mini_estilo == "capa");
     let casca = cx.entity();
     let origem = cx
         .primary_display()
         .map(|d| {
             let b = d.visible_bounds();
             point(
-                b.origin.x + b.size.width - px(LARGURA + 24.0),
-                b.origin.y + b.size.height - px(ALTURA + 24.0),
+                b.origin.x + b.size.width - px(larg + 24.0),
+                b.origin.y + b.size.height - px(alt + 24.0),
             )
         })
         .unwrap_or(point(px(80.0), px(80.0)));
@@ -62,7 +75,7 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
         window_background: WindowBackgroundAppearance::Transparent,
         window_bounds: Some(WindowBounds::Windowed(Bounds {
             origin: origem,
-            size: size(px(LARGURA), px(ALTURA)),
+            size: size(px(larg), px(alt)),
         })),
         ..Default::default()
     };

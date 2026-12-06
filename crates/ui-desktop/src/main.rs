@@ -69,6 +69,7 @@ fn main() {
     };
     // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
+    let barra_do_sistema = motor.config().interface.barra_do_sistema;
     let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
     if let Some(a) = tokens::recarregar(motor.config().interface.tamanho_texto) {
@@ -111,11 +112,23 @@ fn main() {
             }
             render::atalhos(cx);
             let bounds = Bounds::centered(None, size(px(1360.0), px(860.0)), cx);
+            let base = if barra_do_sistema {
+                WindowOptions {
+                    titlebar: Some(gpui_kit::TitlebarOptions {
+                        title: Some("Audiophile".into()),
+                        appears_transparent: false,
+                        traffic_light_position: None,
+                    }),
+                    ..Default::default()
+                }
+            } else {
+                TitleBar::window_options()
+            };
             let opcoes = WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 window_min_size: Some(size(px(960.0), px(600.0))),
                 focus: true,
-                ..TitleBar::window_options()
+                ..base
             };
             let aberto = gpui_kit::open_window(opcoes, cx, move |window, cx| {
                 let view = cx.new(|cx| app::Casca::new(motor, tela, window, cx));

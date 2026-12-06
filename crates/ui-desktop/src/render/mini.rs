@@ -2,6 +2,7 @@
 //! o hover usa os estilos do próprio GPUI, que não dependem do relógio da casca.
 
 use super::*;
+use gpui_kit::{linear_color_stop, linear_gradient};
 
 impl Casca {
     pub(crate) fn mini_vista(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
@@ -15,12 +16,7 @@ impl Casca {
             .as_ref()
             .map(|a| (a.titulo.clone(), artistas(&a.artistas)))
             .unwrap_or_else(|| ("Nada tocando".into(), "Audiophile".into()));
-        let capa = self.capa(
-            self.atual.as_ref().and_then(|a| a.capa.as_deref()),
-            88.0,
-            t().raio.medium,
-            &v,
-        );
+        let hash_capa = self.atual.as_ref().and_then(|a| a.capa.clone());
         let hover = hsla(com_alfa(v.p.text, 0.10));
         let botao = |id: &'static str, icone: &'static str, tam: f32, dica: &'static str| {
             div()
@@ -55,6 +51,23 @@ impl Casca {
         if self.mini_topo != Some(no_topo) {
             crate::sistema::por_cima(crate::integracao::hwnd_de(window), no_topo);
             self.mini_topo = Some(no_topo);
+        }
+        // trocar o formato muda o tamanho da janela, ancorada no canto de baixo à direita
+        let (formato_capa, sempre_musica) = {
+            let c = &self.motor.config().tocando;
+            (c.mini_estilo == "capa", c.mini_sempre_musica)
+        };
+        if self.mini_formato != Some(formato_capa) {
+            if self.mini_formato.is_some() {
+                let (w, h) = crate::mini::tamanho(formato_capa);
+                let k = window.scale_factor();
+                crate::sistema::redimensionar_ancorado(
+                    crate::integracao::hwnd_de(window),
+                    (w * k).round() as i32,
+                    (h * k).round() as i32,
+                );
+            }
+            self.mini_formato = Some(formato_capa);
         }
         let ativo = v.ac();
         let alternar = |id: &'static str, icone: &'static str, ligado: bool, dica: &'static str| {
@@ -111,10 +124,40 @@ impl Casca {
                 w.start_window_move();
             }
         };
+        let b_formato = alternar(
+            "mini_formato",
+            if formato_capa { "picture-in-picture-2" } else { "square" },
+            false,
+            if formato_capa { "Formato barra" } else { "Formato capa" },
+        )
+        .on_click(cx.listener(move |me, _, _, cx| {
+            let novo = if formato_capa { "barra" } else { "capa" };
+            let _ = me.motor.mudar_config(|c| c.tocando.mini_estilo = novo.into());
+            cx.notify();
+        }));
+        if formato_capa {
+            return self.mini_capa(
+                MiniCapa {
+                    hash: hash_capa,
+                    titulo,
+                    art,
+                    frac,
+                    pos,
+                    tocando,
+                    travado,
+                    sempre_musica,
+                },
+                [b_topo, b_trava, b_formato],
+                &v,
+                cx,
+            );
+        }
         div()
             .id("mini_raiz")
             .group("mini")
             .size_full()
+            .opacity(self.motor.config().tocando.mini_opacidade.clamp(0.3, 1.0))
+            .hover(|s| s.opacity(1.0))
             .p(px(4.0))
             .font_family(t().tipo.familia.clone())
             .text_color(v.texto())
@@ -136,7 +179,7 @@ impl Casca {
                             .id("mini_capa")
                             .flex_none()
                             .when(!travado, |d| d.cursor_grab())
-                            .child(capa)
+                            .child(self.capa(hash_capa.as_deref(), 88.0, t().raio.medium, &v))
                             .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, _| mover(me, w))),
                     )
                     .child(
@@ -175,6 +218,7 @@ impl Casca {
                                                 cx.listener(move |me, _, w, _| mover(me, w)),
                                             ),
                                     )
+                                    .child(b_formato)
                                     .child(b_topo)
                                     .child(b_trava)
                                     .child(
@@ -218,4 +262,182 @@ impl Casca {
             )
             .into_any_element()
     }
+
+    /// O mini no formato capa (o "coverplayer" do Dopamine): a capa ocupa a janela; com o mouse em
+    /// cima, um degradê escuro sobe de baixo com o nome, os controles e o progresso.
+    fn mini_capa(&mut self, m: MiniCapa, botoes: [Stateful<Div>; 3], v: &V, cx: &mut Context<Self>) -> AnyElement {
+        let lado = crate::mini::LADO_CAPA - 8.0;
+        let branco = gpui_kit::white();
+        let fraco = gpui_kit::hsla(0.0, 0.0, 1.0, 0.72);
+        let travado = m.travado;
+        let mover = move |me: &mut Casca, w: &mut Window| {
+            if !me.motor.config().tocando.mini_travado {
+                w.start_window_move();
+            }
+        };
+        let botao = |id: &'static str, icone: &'static str, tam: f32, d: f32, dica: &'static str| {
+            div()
+                .id(id)
+                .size(px(d))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .cursor_pointer()
+                .hover(|s| s.bg(gpui_kit::hsla(0.0, 0.0, 1.0, 0.16)))
+                .child(ico(icone, tam, branco))
+                .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+        };
+        let play = div()
+            .id("mini_play")
+            .size(px(44.0))
+            .rounded_full()
+            .bg(branco)
+            .hover(|s| s.opacity(0.9))
+            .flex()
+            .items_center()
+            .justify_center()
+            .cursor_pointer()
+            .child(ico(
+                if m.tocando { "pause" } else { "play" },
+                18.0,
+                gpui_kit::hsla(0.0, 0.0, 0.08, 1.0),
+            ))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+        let [b_topo, b_trava, b_formato] = botoes;
+        // os alternadores ficam numa pílula de vidro escuro para lerem sobre qualquer capa
+        let topo = div()
+            .absolute()
+            .top(px(8.0))
+            .right(px(8.0))
+            .flex()
+            .items_center()
+            .gap(px(2.0))
+            .p(px(2.0))
+            .rounded_full()
+            .bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.0))
+            .group_hover("mini", |s| s.bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.42)))
+            .child(b_formato)
+            .child(b_topo)
+            .child(b_trava)
+            .child(
+                botao("mini_expandir", "maximize-2", 13.0, 26.0, "Voltar à janela completa")
+                    .opacity(0.0)
+                    .group_hover("mini", |s| s.opacity(1.0))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx))),
+            );
+        let textos = div()
+            .flex()
+            .flex_col()
+            .min_w_0()
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .font_weight(peso(650.0))
+                    .text_color(branco)
+                    .truncate()
+                    .child(m.titulo),
+            )
+            .child(tipo(div(), t().tipo.caption).text_color(fraco).truncate().child(m.art));
+        // os controles no meio da capa, sobre um véu escuro, só com o mouse em cima
+        let controles = div()
+            .absolute()
+            .inset_0()
+            .flex()
+            .items_center()
+            .justify_center()
+            .gap(px(18.0))
+            .bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.0))
+            .group_hover("mini", |s| s.bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.34)))
+            .child(
+                botao("mini_ant", "skip-back", 18.0, 40.0, "Anterior")
+                    .opacity(0.0)
+                    .group_hover("mini", |s| s.opacity(1.0))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Anterior, w, cx))),
+            )
+            .child(play.opacity(0.0).group_hover("mini", |s| s.opacity(1.0)))
+            .child(
+                botao("mini_prox", "skip-forward", 18.0, 40.0, "Próxima")
+                    .opacity(0.0)
+                    .group_hover("mini", |s| s.opacity(1.0))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Proxima, w, cx))),
+            );
+        let progresso = div()
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .child(
+                div()
+                    .flex_1()
+                    .h(px(3.0))
+                    .rounded_full()
+                    .bg(gpui_kit::hsla(0.0, 0.0, 1.0, 0.22))
+                    .child(div().h_full().w(relative(m.frac)).rounded_full().bg(branco)),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .font_features(tnum())
+                    .text_color(fraco)
+                    .child(tempo(m.pos)),
+            );
+        // embaixo: nome e progresso sobre um degradê (sempre, ou só com o mouse em cima)
+        let painel = div()
+            .absolute()
+            .left_0()
+            .right_0()
+            .bottom_0()
+            .pt(px(56.0))
+            .px(px(14.0))
+            .pb(px(12.0))
+            .flex()
+            .flex_col()
+            .gap(px(8.0))
+            .bg(linear_gradient(
+                180.0,
+                linear_color_stop(gpui_kit::hsla(0.0, 0.0, 0.0, 0.0), 0.0),
+                linear_color_stop(gpui_kit::hsla(0.0, 0.0, 0.0, 0.72), 0.7),
+            ))
+            .opacity(if m.sempre_musica { 1.0 } else { 0.0 })
+            .group_hover("mini", |s| s.opacity(1.0))
+            .child(textos)
+            .child(progresso);
+        div()
+            .id("mini_raiz")
+            .group("mini")
+            .size_full()
+            .opacity(self.motor.config().tocando.mini_opacidade.clamp(0.3, 1.0))
+            .hover(|s| s.opacity(1.0))
+            .p(px(4.0))
+            .font_family(t().tipo.familia.clone())
+            .child(
+                div()
+                    .id("mini_capa")
+                    .relative()
+                    .size(px(lado))
+                    .rounded(px(t().raio.large))
+                    .overflow_hidden()
+                    .bg(v.sup())
+                    .border_1()
+                    .border_color(hsla(com_alfa(v.p.outline, 0.8)))
+                    .shadow(sombra(3, self.escuro()))
+                    .when(!travado, |d| d.cursor_grab())
+                    .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, _| mover(me, w)))
+                    .child(self.capa(m.hash.as_deref(), lado, t().raio.large, v))
+                    .child(controles)
+                    .child(painel)
+                    .child(topo),
+            )
+            .into_any_element()
+    }
+}
+
+/// O que o mini capa desenha, já lido da casca.
+pub(crate) struct MiniCapa {
+    hash: Option<String>,
+    titulo: String,
+    art: String,
+    frac: f32,
+    pos: f64,
+    tocando: bool,
+    travado: bool,
+    sempre_musica: bool,
 }

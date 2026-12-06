@@ -920,10 +920,24 @@ impl Casca {
         );
         let pacotes = self.linhas_pacotes(v, cx);
         let barra = self.linhas_barra(v, cx);
+        let pedida = self.motor.config().interface.barra_do_sistema;
+        let barra_win = self.op_cfg(
+            "cfg_barra_sistema",
+            "app-window",
+            "Barra de título do Windows",
+            if pedida != self.barra_sistema {
+                "Muda ao reabrir o Audiophile"
+            } else {
+                "A moldura padrão do Windows no lugar da barra desenhada pelo app"
+            },
+            Chave::BarraDoSistema,
+            v,
+            cx,
+        );
         vec![
             Bloco {
                 titulo: "Tema",
-                linhas: vec![tema, cor, destaque, tamanho, mov],
+                linhas: vec![tema, cor, destaque, tamanho, mov, barra_win],
             },
             Bloco {
                 titulo: "Barra de reprodução",
@@ -1502,6 +1516,38 @@ impl Casca {
             el: div().flex().flex_col().child(l.el).child(f).into_any_element(),
         };
 
+        const MODOS_ALBUM: [(&str, &str, &str); 3] = [
+            ("titulo_artista", "disc-3", "Título e artista"),
+            ("titulo", "type", "Só o título"),
+            ("pasta", "folder", "Pasta"),
+        ];
+        let i_alb = MODOS_ALBUM
+            .iter()
+            .position(|(k, _, _)| *k == cfg.biblioteca.albuns_por)
+            .unwrap_or(0);
+        let op: Vec<(&'static str, &'static str)> = MODOS_ALBUM.iter().map(|(_, i, n)| (*i, *n)).collect();
+        let ac = MODOS_ALBUM
+            .iter()
+            .map(|(k, _, _)| Acao::Config(AcaoConfig::AlbunsPor(k)))
+            .collect();
+        let seg = self
+            .segmentos("albuns_por", &op, i_alb, 128.0, ac, v, cx)
+            .into_any_element();
+        let albuns_por = self.linha_cfg(
+            "cfg_albuns_por",
+            "disc-3",
+            "O que forma um álbum",
+            match cfg.biblioteca.albuns_por.as_str() {
+                "titulo" => "Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes",
+                "pasta" => "Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas",
+                _ => "Mesmo nome de álbum e mesmo artista do álbum (o jeito do Dopamine)",
+            },
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+
         let telas = [
             ("albuns", "disc-3", "Álbuns"),
             ("artistas", "mic-vocal", "Artistas"),
@@ -1533,8 +1579,8 @@ impl Casca {
                 linhas: vec![atualizar, obs],
             },
             Bloco {
-                titulo: "Artistas e ordem",
-                linhas: vec![juntar(sep, sep_f), juntar(nao, nao_f), juntar(pre, pre_f)],
+                titulo: "Álbuns, artistas e ordem",
+                linhas: vec![albuns_por, juntar(sep, sep_f), juntar(nao, nao_f), juntar(pre, pre_f)],
             },
             Bloco {
                 titulo: "Listas",
@@ -2106,6 +2152,65 @@ impl Casca {
             v,
             cx,
         );
+        let i_est = if self.motor.config().tocando.mini_estilo == "capa" {
+            1
+        } else {
+            0
+        };
+        let op: Vec<(&'static str, &'static str)> = vec![("picture-in-picture-2", "Barra"), ("square", "Capa")];
+        let ac = vec![c(AcaoConfig::MiniEstilo("barra")), c(AcaoConfig::MiniEstilo("capa"))];
+        let seg = self
+            .segmentos("mini_estilo", &op, i_est, 92.0, ac, v, cx)
+            .into_any_element();
+        let estilo = self.linha_cfg(
+            "cfg_mini_estilo",
+            "picture-in-picture-2",
+            "Formato",
+            if i_est == 1 {
+                "A capa grande; os controles aparecem com o mouse em cima"
+            } else {
+                "Capa pequena, nome e controles lado a lado"
+            },
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let sempre = self.op_cfg(
+            "cfg_mini_sempre",
+            "text-quote",
+            "Nome da música sempre à vista",
+            "No formato capa, o título e o artista não somem quando o mouse sai",
+            Chave::MiniSempreMusica,
+            v,
+            cx,
+        );
+        let mut opac = self.linha_cfg(
+            "cfg_mini_opac",
+            "blend",
+            "Opacidade",
+            "O mini fica translúcido parado e inteiro com o mouse em cima",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let d = self.deslizador("sl_mini_opac", Ajuste::MiniOpacidade, 260.0, true, v, cx);
+        opac.el = div()
+            .flex()
+            .flex_col()
+            .child(opac.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
+            .into_any_element();
+        let sempre = if i_est == 1 {
+            sempre
+        } else {
+            Linha {
+                titulo: sempre.titulo,
+                sub: sempre.sub,
+                el: Self::desligado("mini_sempre_off", sempre.el, "Só vale no formato capa").into_any_element(),
+            }
+        };
         vec![
             Bloco {
                 titulo: "Tocando agora",
@@ -2121,7 +2226,7 @@ impl Casca {
             },
             Bloco {
                 titulo: "Miniplayer",
-                linhas: vec![topo, travado],
+                linhas: vec![estilo, sempre, opac, topo, travado],
             },
         ]
     }

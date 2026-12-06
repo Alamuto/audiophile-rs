@@ -97,8 +97,10 @@ pub enum Chave {
     PularParaTocando,
     LembrarRolagem,
     BarraOnda,
+    BarraDoSistema,
     MiniNoTopo,
     MiniTravado,
+    MiniSempreMusica,
     BarrasGrossas,
     Visualizador,
     /// Coluna visível na lista de faixas (chave de `COLUNAS`).
@@ -129,8 +131,10 @@ impl Chave {
             Chave::PularParaTocando => c.vista.pular_para_tocando,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem,
             Chave::BarraOnda => c.interface.barra_onda,
+            Chave::BarraDoSistema => c.interface.barra_do_sistema,
             Chave::MiniNoTopo => c.tocando.mini_no_topo,
             Chave::MiniTravado => c.tocando.mini_travado,
+            Chave::MiniSempreMusica => c.tocando.mini_sempre_musica,
             Chave::BarrasGrossas => c.interface.barras_grossas,
             Chave::Visualizador => c.interface.visualizador,
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
@@ -163,8 +167,10 @@ impl Chave {
             Chave::PularParaTocando => c.vista.pular_para_tocando = v,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem = v,
             Chave::BarraOnda => c.interface.barra_onda = v,
+            Chave::BarraDoSistema => c.interface.barra_do_sistema = v,
             Chave::MiniNoTopo => c.tocando.mini_no_topo = v,
             Chave::MiniTravado => c.tocando.mini_travado = v,
+            Chave::MiniSempreMusica => c.tocando.mini_sempre_musica = v,
             Chave::BarrasGrossas => c.interface.barras_grossas = v,
             Chave::Visualizador => c.interface.visualizador = v,
             Chave::Coluna(k) => {
@@ -190,6 +196,7 @@ pub enum Ajuste {
     Preamp,
     Banda(usize),
     LetraTamanho,
+    MiniOpacidade,
 }
 
 impl Ajuste {
@@ -200,6 +207,7 @@ impl Ajuste {
             Ajuste::Preamp => (-15.0, 15.0, 0.5),
             Ajuste::Banda(_) => (-12.0, 12.0, 0.5),
             Ajuste::LetraTamanho => (0.8, 1.4, 0.05),
+            Ajuste::MiniOpacidade => (0.3, 1.0, 0.05),
         }
     }
 
@@ -209,6 +217,7 @@ impl Ajuste {
             Ajuste::Preamp => c.audio.preamp_db,
             Ajuste::Banda(i) => c.audio.equalizador.get(i).copied().unwrap_or(0.0),
             Ajuste::LetraTamanho => c.tocando.letra_tamanho,
+            Ajuste::MiniOpacidade => c.tocando.mini_opacidade,
         }
     }
 
@@ -227,6 +236,7 @@ impl Ajuste {
                 c.audio.eq_ligado = true;
             }
             Ajuste::LetraTamanho => c.tocando.letra_tamanho = v,
+            Ajuste::MiniOpacidade => c.tocando.mini_opacidade = v,
         }
     }
 
@@ -238,7 +248,7 @@ impl Ajuste {
                 let s = format!("{:+.1} dB", v).replace('.', ",");
                 s.replace("+0,0", "0").replace("-0,0", "0")
             }
-            Ajuste::LetraTamanho => format!("{:.0}%", v * 100.0),
+            Ajuste::LetraTamanho | Ajuste::MiniOpacidade => format!("{:.0}%", v * 100.0),
         }
     }
 
@@ -354,6 +364,10 @@ pub enum AcaoConfig {
     Capa(&'static str),
     /// Tamanho do mosaico da playlist.
     CapaPlaylist(&'static str),
+    /// Formato do miniplayer: `barra` ou `capa`.
+    MiniEstilo(&'static str),
+    /// O que define um álbum: `titulo_artista`, `titulo` ou `pasta`.
+    AlbunsPor(&'static str),
     /// Estilo do visualizador (`chamas`, `linhas`, `barras`).
     EstiloVis(&'static str),
     /// Quadros por segundo do visualizador.
@@ -724,6 +738,17 @@ impl Casca {
             AcaoConfig::FpsVis(f) => {
                 let f = *f;
                 let _ = self.motor.mudar_config(|c| c.interface.visualizador_fps = f);
+            }
+            AcaoConfig::MiniEstilo(k) => {
+                let k = (*k).to_owned();
+                let _ = self.motor.mudar_config(|c| c.tocando.mini_estilo = k);
+            }
+            AcaoConfig::AlbunsPor(k) => {
+                let k = (*k).to_owned();
+                if self.motor.config().biblioteca.albuns_por != k {
+                    let _ = self.motor.mudar_config(|c| c.biblioteca.albuns_por = k);
+                    self.carregar_colecao(cx);
+                }
             }
             AcaoConfig::CapaPlaylist(t) => {
                 let t = (*t).to_owned();

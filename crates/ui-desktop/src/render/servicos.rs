@@ -478,6 +478,16 @@ impl Casca {
             v,
             cx,
         );
+        let o_capa = self.linha_opcao(
+            "op_capa_icone",
+            "disc-3",
+            "Capa no ícone da barra de tarefas",
+            "O ícone do Audiophile vira a capa da música que está tocando".into(),
+            Opcao::CapaNoIcone,
+            true,
+            v,
+            cx,
+        );
         let o_at = self.linha_opcao(
             "op_at",
             "keyboard",
@@ -492,7 +502,7 @@ impl Casca {
         (
             vec![lfm, lb, dc],
             vec![o_letras, o_art, o_mb, o_capas],
-            vec![o_midia, o_icone, o_min, o_fechar, o_inv, o_at],
+            vec![o_midia, o_capa, o_icone, o_min, o_fechar, o_inv, o_at],
         )
     }
 

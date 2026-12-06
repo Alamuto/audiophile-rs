@@ -178,7 +178,8 @@ impl Motor {
     /// da configuração.
     pub fn colecao(&self) -> Res<core_library::colecao::Colecao> {
         let c = self.config();
-        let (linhas, pastas) = self.com_banco(|b| Ok((b.linhas_colecao()?, b.pastas()?)))?;
+        let (linhas, pastas) =
+            self.com_banco(|b| Ok((b.linhas_colecao_por(&c.biblioteca.albuns_por)?, b.pastas()?)))?;
         let seps: Vec<&str> = c.biblioteca.separadores_artista.iter().map(String::as_str).collect();
         let exc: Vec<&str> = c.biblioteca.nao_separar.iter().map(String::as_str).collect();
         let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();

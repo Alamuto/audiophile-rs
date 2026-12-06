@@ -454,6 +454,8 @@ pub struct Casca {
     pub boas_vindas_fechando: bool,
     /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
     pub mini_topo: Option<bool>,
+    /// Formato do mini já aplicado à janela (true: capa).
+    pub mini_formato: Option<bool>,
     /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
     pub espectro: Vec<f32>,
     pub espectro_t: Option<Instant>,
@@ -470,6 +472,10 @@ pub struct Casca {
     pub sistema: Option<crate::sistema::Sistema>,
     /// a janela principal no Windows (esconder na bandeja, mostrar de volta)
     pub hwnd: isize,
+    /// A janela abriu com a barra de título do Windows (a opção só vale ao reabrir).
+    pub barra_sistema: bool,
+    /// A capa posta no ícone da janela agora (hash), para não refazer à toa.
+    pub icone_capa: Option<String>,
     /// foto e resumo dos artistas, pela chave (nome dobrado)
     pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
     /// letra pedida ao LRCLIB para esta faixa (a tela diz "procurando")
@@ -588,6 +594,7 @@ fn item_de(f: &ParaTocar) -> Item {
 
 impl Casca {
     pub fn new(motor: Motor, tela_inicial: Option<Tela>, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let motor_barra_sistema = motor.config().interface.barra_do_sistema;
         let (tx, rx) = async_channel::unbounded();
         let player = Player::novo(engine::audio::abridor_padrao(), move |e| {
             let _ = tx.try_send(e);
@@ -773,6 +780,7 @@ impl Casca {
             boas_vindas: abrir_boas_vindas.then_some(0),
             boas_vindas_fechando: false,
             mini_topo: None,
+            mini_formato: None,
             espectro: vec![0.0; BANDAS_VIS],
             espectro_t: None,
             listas: crate::listas::Listas {
@@ -785,6 +793,8 @@ impl Casca {
             abrir_inicial: None,
             sistema: None,
             hwnd: 0,
+            barra_sistema: motor_barra_sistema,
+            icone_capa: None,
             artistas_info: HashMap::new(),
             letra_pedida: None,
             letra_instrumental: None,

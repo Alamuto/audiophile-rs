@@ -185,6 +185,145 @@ pub fn por_cima(hwnd: isize, sim: bool) {
 #[cfg(not(windows))]
 pub fn por_cima(_: isize, _: bool) {}
 
+/// Muda o tamanho da janela mantendo o canto de baixo à direita no lugar (o mini mora no canto da
+/// tela, então crescer para cima e para a esquerda não o empurra para fora). `w`/`h` em px físicos.
+#[cfg(windows)]
+pub fn redimensionar_ancorado(hwnd: isize, w: i32, h: i32) {
+    use windows::Win32::Foundation::{HWND, RECT};
+    use windows::Win32::UI::WindowsAndMessaging::{GetWindowRect, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos};
+    if hwnd == 0 {
+        return;
+    }
+    let h_ = HWND(hwnd as *mut _);
+    let mut r = RECT::default();
+    unsafe {
+        if GetWindowRect(h_, &mut r).is_err() {
+            return;
+        }
+        let _ = SetWindowPos(h_, None, r.right - w, r.bottom - h, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+}
+
+#[cfg(not(windows))]
+pub fn redimensionar_ancorado(_: isize, _: i32, _: i32) {}
+
+/// A capa recortada num quadrado de cantos arredondados, em PNG (o formato que o Windows aceita
+/// direto como ícone desde o Vista).
+fn icone_png(capa: &std::path::Path, lado: u32) -> Option<Vec<u8>> {
+    let img = image::open(capa).ok()?.to_rgba8();
+    let mut q = image::imageops::resize(&img, lado, lado, image::imageops::FilterType::Lanczos3);
+    // cantos com 18% de raio e borda suavizada (o mesmo jeito das capas na interface)
+    let r = lado as f32 * 0.18;
+    let n = lado as f32;
+    for (x, y, p) in q.enumerate_pixels_mut() {
+        let (fx, fy) = (x as f32 + 0.5, y as f32 + 0.5);
+        let cx = fx.clamp(r, n - r);
+        let cy = fy.clamp(r, n - r);
+        let d = ((fx - cx).powi(2) + (fy - cy).powi(2)).sqrt();
+        let a = (r - d + 0.5).clamp(0.0, 1.0);
+        p.0[3] = (p.0[3] as f32 * a) as u8;
+    }
+    let mut out = Vec::new();
+    q.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)
+        .ok()?;
+    Some(out)
+}
+
+/// Desenhos dos botões da miniatura da barra de tarefas.
+#[derive(Debug, Clone, Copy)]
+pub enum Glifo {
+    Anterior,
+    Tocar,
+    Pausar,
+    Proxima,
+}
+
+/// O glifo branco num quadrado transparente, em PNG. Cada forma é uma lista de polígonos em
+/// coordenadas de 0 a 1; a borda é suavizada com 4×4 amostras por pixel.
+pub fn glifo_png(g: Glifo, lado: u32) -> Vec<u8> {
+    type Poli = Vec<(f32, f32)>;
+    let tri_d = |x0: f32, x1: f32| -> Poli { vec![(x0, 0.22), (x1, 0.5), (x0, 0.78)] };
+    let tri_e = |x0: f32, x1: f32| -> Poli { vec![(x1, 0.22), (x0, 0.5), (x1, 0.78)] };
+    let ret = |x0: f32, x1: f32| -> Poli { vec![(x0, 0.22), (x1, 0.22), (x1, 0.78), (x0, 0.78)] };
+    let formas: Vec<Poli> = match g {
+        Glifo::Tocar => vec![vec![(0.3, 0.18), (0.8, 0.5), (0.3, 0.82)]],
+        Glifo::Pausar => vec![ret(0.27, 0.42), ret(0.58, 0.73)],
+        Glifo::Proxima => vec![tri_d(0.2, 0.66), ret(0.68, 0.8)],
+        Glifo::Anterior => vec![ret(0.2, 0.32), tri_e(0.34, 0.8)],
+    };
+    let dentro = |p: &Poli, x: f32, y: f32| -> bool {
+        let mut d = false;
+        let mut j = p.len() - 1;
+        for i in 0..p.len() {
+            let (xi, yi) = p[i];
+            let (xj, yj) = p[j];
+            if (yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi {
+                d = !d;
+            }
+            j = i;
+        }
+        d
+    };
+    let mut img = image::RgbaImage::new(lado, lado);
+    let n = lado as f32;
+    for (x, y, p) in img.enumerate_pixels_mut() {
+        let mut cob = 0u32;
+        for sy in 0..4 {
+            for sx in 0..4 {
+                let fx = (x as f32 + (sx as f32 + 0.5) / 4.0) / n;
+                let fy = (y as f32 + (sy as f32 + 0.5) / 4.0) / n;
+                if formas.iter().any(|f| dentro(f, fx, fy)) {
+                    cob += 1;
+                }
+            }
+        }
+        *p = image::Rgba([255, 255, 255, (cob * 255 / 16) as u8]);
+    }
+    let mut out = Vec::new();
+    let _ = img.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png);
+    out
+}
+
+#[cfg(windows)]
+static ICONES_NOSSOS: std::sync::Mutex<Vec<isize>> = std::sync::Mutex::new(Vec::new());
+
+/// Põe a capa como ícone da janela (barra de tarefas e Alt+Tab); `None` devolve o ícone do app.
+/// O equivalente no Windows ao `showAlbumArtOnDockIcon` do Dopamine.
+#[cfg(windows)]
+pub fn icone_da_janela(hwnd: isize, capa: Option<&std::path::Path>) {
+    use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+    use windows::Win32::UI::WindowsAndMessaging::{
+        CreateIconFromResourceEx, DestroyIcon, HICON, ICON_BIG, ICON_SMALL, LR_DEFAULTCOLOR, SendMessageW, WM_SETICON,
+    };
+    if hwnd == 0 {
+        return;
+    }
+    let h = HWND(hwnd as *mut _);
+    let criar = |lado: u32| -> Option<HICON> {
+        let png = icone_png(capa?, lado)?;
+        unsafe { CreateIconFromResourceEx(&png, true, 0x0003_0000, lado as i32, lado as i32, LR_DEFAULTCOLOR).ok() }
+    };
+    let (grande, pequeno) = (criar(64), criar(32));
+    let mut nossos = ICONES_NOSSOS.lock().unwrap();
+    let antigos = std::mem::take(&mut *nossos);
+    unsafe {
+        for (tipo, ic) in [(ICON_BIG, grande), (ICON_SMALL, pequeno)] {
+            // sem capa: ícone nulo, e o Windows volta ao da classe (o do app)
+            let v = ic.map_or(0, |i| i.0 as isize);
+            SendMessageW(h, WM_SETICON, Some(WPARAM(tipo as usize)), Some(LPARAM(v)));
+            if v != 0 {
+                nossos.push(v);
+            }
+        }
+        for a in antigos {
+            let _ = DestroyIcon(HICON(a as *mut _));
+        }
+    }
+}
+
+#[cfg(not(windows))]
+pub fn icone_da_janela(_: isize, _: Option<&std::path::Path>) {}
+
 pub fn interpretar_atalho(s: &str) -> Option<(u32, u32)> {
     let mut mods = 0;
     let mut tecla = None;
@@ -928,7 +1067,17 @@ mod win {
         _dados: usize,
     ) -> LRESULT {
         use windows::Win32::UI::Shell::DefSubclassProc;
-        use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, SW_HIDE, ShowWindow, WM_SIZE};
+        use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, SW_HIDE, ShowWindow, WM_COMMAND, WM_SIZE};
+        if msg != 0 && msg == MSG_BOTAO_CRIADO.load(std::sync::atomic::Ordering::Relaxed) {
+            miniatura::criar_botoes(hwnd);
+        }
+        // THBN_CLICKED: um dos botões da miniatura da barra de tarefas
+        if msg == WM_COMMAND && (wp.0 >> 16) & 0xFFFF == 0x1800 {
+            if let (Some(c), Some(tx)) = (miniatura::comando((wp.0 & 0xFFFF) as u32), TX_JANELA.get()) {
+                let _ = tx.send_blocking(c);
+            }
+            return LRESULT(0);
+        }
         if msg == WM_SIZE
             && wp.0 as u32 == SIZE_MINIMIZED
             && MINIMIZAR_PARA_BANDEJA.load(std::sync::atomic::Ordering::Relaxed)
@@ -943,18 +1092,162 @@ mod win {
         unsafe { DefSubclassProc(hwnd, msg, wp, lp) }
     }
 
-    /// Escuta o "minimizar" da janela principal (para esconder na bandeja quando pedido).
-    pub fn vigiar_janela(hwnd: isize) {
+    static MSG_BOTAO_CRIADO: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    static TX_JANELA: std::sync::OnceLock<async_channel::Sender<ComandoSistema>> = std::sync::OnceLock::new();
+
+    /// Escuta o "minimizar" da janela principal (para esconder na bandeja quando pedido) e os
+    /// botões da miniatura da barra de tarefas (anterior, tocar/pausar, próxima).
+    pub fn vigiar_janela(hwnd: isize, tx: async_channel::Sender<ComandoSistema>) {
         use windows::Win32::UI::Shell::SetWindowSubclass;
+        use windows::Win32::UI::WindowsAndMessaging::RegisterWindowMessageW;
+        let _ = TX_JANELA.set(tx);
         // SAFETY: subclasse na linha de execução dona da janela (a da interface)
         unsafe {
+            let m = RegisterWindowMessageW(windows::core::w!("TaskbarButtonCreated"));
+            MSG_BOTAO_CRIADO.store(m, std::sync::atomic::Ordering::Relaxed);
             let _ = SetWindowSubclass(HWND(hwnd as *mut _), Some(subclasse), 0xA0D1, 0);
+        }
+        // a janela já pode ter o botão na barra (a mensagem veio antes da subclasse)
+        miniatura::criar_botoes(HWND(hwnd as *mut _));
+    }
+
+    /// Os três botões embaixo da miniatura da janela na barra de tarefas.
+    pub mod miniatura {
+        use std::cell::RefCell;
+
+        use windows::Win32::Foundation::HWND;
+        use windows::Win32::System::Com::{
+            CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+        };
+        use windows::Win32::UI::Shell::{
+            ITaskbarList3, THB_FLAGS, THB_ICON, THB_TOOLTIP, THBF_ENABLED, THUMBBUTTON, TaskbarList,
+        };
+        use windows::Win32::UI::WindowsAndMessaging::{CreateIconFromResourceEx, HICON, LR_DEFAULTCOLOR};
+
+        use super::super::ComandoSistema;
+
+        const ANT: u32 = 1;
+        const TOCAR: u32 = 2;
+        const PROX: u32 = 3;
+
+        struct Estado {
+            barra: ITaskbarList3,
+            hwnd: HWND,
+            icones: [HICON; 4],
+            tocando: bool,
+        }
+
+        thread_local! {
+            static ESTADO: RefCell<Option<Estado>> = const { RefCell::new(None) };
+        }
+
+        pub fn comando(id: u32) -> Option<ComandoSistema> {
+            Some(match id {
+                ANT => ComandoSistema::Anterior,
+                TOCAR => ComandoSistema::TocarPausar,
+                PROX => ComandoSistema::Proxima,
+                _ => return None,
+            })
+        }
+
+        fn icone(desenho: super::super::Glifo) -> HICON {
+            let lado = 32;
+            let png = super::super::glifo_png(desenho, lado);
+            // SAFETY: bytes de PNG válidos e o tamanho que eles têm
+            unsafe {
+                CreateIconFromResourceEx(&png, true, 0x0003_0000, lado as i32, lado as i32, LR_DEFAULTCOLOR)
+                    .unwrap_or_default()
+            }
+        }
+
+        fn botao(id: u32, ic: HICON, dica: &str) -> THUMBBUTTON {
+            let mut b = THUMBBUTTON {
+                dwMask: THB_ICON | THB_TOOLTIP | THB_FLAGS,
+                iId: id,
+                hIcon: ic,
+                dwFlags: THBF_ENABLED,
+                ..Default::default()
+            };
+            for (i, c) in dica.encode_utf16().take(259).enumerate() {
+                b.szTip[i] = c;
+            }
+            b
+        }
+
+        fn botoes(e: &Estado) -> [THUMBBUTTON; 3] {
+            [
+                botao(ANT, e.icones[0], "Anterior"),
+                if e.tocando {
+                    botao(TOCAR, e.icones[2], "Pausar")
+                } else {
+                    botao(TOCAR, e.icones[1], "Tocar")
+                },
+                botao(PROX, e.icones[3], "Próxima"),
+            ]
+        }
+
+        pub fn criar_botoes(hwnd: HWND) {
+            ESTADO.with(|c| {
+                let mut g = c.borrow_mut();
+                // SAFETY: COM na linha da interface; a barra só é usada nela
+                unsafe {
+                    let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+                    let Ok(barra) = CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER)
+                    else {
+                        return;
+                    };
+                    if barra.HrInit().is_err() {
+                        return;
+                    }
+                    let tocando = g.as_ref().is_some_and(|e| e.tocando);
+                    let icones = g.as_ref().map(|e| e.icones).unwrap_or_else(|| {
+                        use super::super::Glifo::*;
+                        [icone(Anterior), icone(Tocar), icone(Pausar), icone(Proxima)]
+                    });
+                    let e = Estado {
+                        barra,
+                        hwnd,
+                        icones,
+                        tocando,
+                    };
+                    // a segunda vez (Explorer reiniciou) os botões já existem: atualiza
+                    if e.barra.ThumbBarAddButtons(hwnd, &botoes(&e)).is_err() {
+                        let _ = e.barra.ThumbBarUpdateButtons(hwnd, &botoes(&e));
+                    }
+                    *g = Some(e);
+                }
+            });
+        }
+
+        /// Troca o botão do meio entre tocar e pausar.
+        pub fn tocando(sim: bool) {
+            ESTADO.with(|c| {
+                let mut g = c.borrow_mut();
+                let Some(e) = g.as_mut() else { return };
+                if e.tocando == sim {
+                    return;
+                }
+                e.tocando = sim;
+                // SAFETY: a mesma linha que criou os botões
+                unsafe {
+                    let _ = e.barra.ThumbBarUpdateButtons(e.hwnd, &botoes(e));
+                }
+            });
         }
     }
 }
 
 #[cfg(windows)]
 pub use win::{esconder, impedir_suspensao, minimizar_para_bandeja, mostrar, vigiar_janela, visivel};
+
+/// Botão do meio da miniatura da barra de tarefas: tocar ou pausar.
+#[cfg(windows)]
+pub fn miniatura_tocando(sim: bool) {
+    win::miniatura::tocando(sim);
+}
+
+#[cfg(not(windows))]
+pub fn miniatura_tocando(_: bool) {}
 
 #[cfg(not(windows))]
 pub fn impedir_suspensao(_: bool) {}
@@ -970,7 +1263,7 @@ pub fn visivel(_: isize) -> bool {
 #[cfg(not(windows))]
 pub fn minimizar_para_bandeja(_: bool) {}
 #[cfg(not(windows))]
-pub fn vigiar_janela(_: isize) {}
+pub fn vigiar_janela(_: isize, _: async_channel::Sender<ComandoSistema>) {}
 
 /// A cor de destaque do Windows (Personalização → Cores), lida do registro do usuário.
 #[cfg(windows)]

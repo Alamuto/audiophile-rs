@@ -26,6 +26,7 @@ pub enum Opcao {
     Minimizar,
     Fechar,
     Inverter,
+    CapaNoIcone,
     Atalhos,
     Discord,
 }
@@ -42,6 +43,7 @@ impl Opcao {
             Opcao::Minimizar => c.sistema.minimizar_para_bandeja,
             Opcao::Fechar => c.sistema.fechar_para_bandeja,
             Opcao::Inverter => c.sistema.inverter_icone,
+            Opcao::CapaNoIcone => c.sistema.capa_no_icone,
             Opcao::Atalhos => c.sistema.atalhos_globais,
             Opcao::Discord => c.discord.ligado,
         }
@@ -58,6 +60,7 @@ impl Opcao {
             Opcao::Minimizar => c.sistema.minimizar_para_bandeja = v,
             Opcao::Fechar => c.sistema.fechar_para_bandeja = v,
             Opcao::Inverter => c.sistema.inverter_icone = v,
+            Opcao::CapaNoIcone => c.sistema.capa_no_icone = v,
             Opcao::Atalhos => c.sistema.atalhos_globais = v,
             Opcao::Discord => c.discord.ligado = v,
         }
@@ -141,6 +144,9 @@ impl Casca {
         self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
         self.avisar_atalhos = o == Opcao::Atalhos && novo;
         self.reconfigurar_integracao();
+        if o == Opcao::CapaNoIcone {
+            self.atualizar_icone_da_janela();
+        }
     }
 
     /// Abre (ou troca para) um diálogo de serviço, criando os campos que ele usa.

@@ -89,6 +89,9 @@ pub struct Interface {
     pub visualizador_fps: u32,
     /// As boas-vindas já foram vistas (ou puladas); sem isso e sem pastas, elas abrem.
     pub boas_vindas: bool,
+    /// Usa a barra de título do Windows em vez da desenhada pelo app (Dopamine: `useSystemTitleBar`).
+    /// Vale ao reabrir.
+    pub barra_do_sistema: bool,
 }
 
 /// Como as listas da coleção aparecem (Dopamine: `albumCoverSize`, `useCompactTrackListView`,
@@ -143,6 +146,14 @@ pub struct Tocando {
     pub mini_no_topo: bool,
     /// O miniplayer não se arrasta (`miniPlayerLockPosition`).
     pub mini_travado: bool,
+    /// Formato do miniplayer: "barra" (capa pequena e controles ao lado) ou "capa" (a capa grande,
+    /// com os controles por cima; o "coverplayer" do Dopamine).
+    pub mini_estilo: String,
+    /// No mini "capa", o nome da música fica sempre à vista, não só com o mouse em cima
+    /// (`miniPlayerAlwaysShowSong`).
+    pub mini_sempre_musica: bool,
+    /// Opacidade do miniplayer parado (0,3 a 1); com o mouse em cima ele fica inteiro.
+    pub mini_opacidade: f32,
 }
 
 impl Default for Tocando {
@@ -155,6 +166,9 @@ impl Default for Tocando {
             letra_tamanho: 1.0,
             mini_no_topo: true,
             mini_travado: false,
+            mini_estilo: "barra".into(),
+            mini_sempre_musica: false,
+            mini_opacidade: 1.0,
         }
     }
 }
@@ -196,6 +210,7 @@ impl Default for Interface {
             visualizador_estilo: "chamas".into(),
             visualizador_fps: 30,
             boas_vindas: false,
+            barra_do_sistema: false,
         }
     }
 }
@@ -219,6 +234,8 @@ pub struct Biblioteca {
     pub busca_aproximada: bool,
     /// Faixas repetidas aparecem uma vez só na lista de faixas.
     pub esconder_duplicadas: bool,
+    /// O que define um álbum: "titulo_artista", "titulo" ou "pasta" (Dopamine: `albumsDefinedBy*`).
+    pub albuns_por: String,
 }
 
 /// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
@@ -311,6 +328,9 @@ pub struct Sistema {
     pub fechar_para_bandeja: bool,
     /// Ícone claro, para barras de tarefas claras (`invertNotificationAreaIconColor`).
     pub inverter_icone: bool,
+    /// A capa da música vira o ícone da janela na barra de tarefas (Dopamine:
+    /// `showAlbumArtOnDockIcon`, que lá é do Dock do macOS).
+    pub capa_no_icone: bool,
     /// Atalhos que funcionam com o programa em segundo plano.
     pub atalhos_globais: bool,
     pub atalhos: Atalhos,
@@ -324,6 +344,7 @@ impl Default for Sistema {
             minimizar_para_bandeja: false,
             fechar_para_bandeja: false,
             inverter_icone: false,
+            capa_no_icone: false,
             atalhos_globais: true,
             atalhos: Atalhos::default(),
         }
@@ -400,6 +421,7 @@ impl Default for Biblioteca {
             prefixos_ordem: vec!["The".into()],
             busca_aproximada: true,
             esconder_duplicadas: false,
+            albuns_por: "titulo_artista".into(),
         }
     }
 }

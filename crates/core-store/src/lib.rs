@@ -465,13 +465,24 @@ impl Banco {
 
     /// A coleção inteira para as telas (só pastas que estão na coleção). ~5 mil linhas em dezenas de ms.
     pub fn linhas_colecao(&self) -> Res<Vec<LinhaColecao>> {
-        let mut st = self.conn.prepare(
-            "SELECT f.id, f.caminho, f.titulo, f.artistas, f.artistas_album, f.album, f.chave_album, f.generos,
+        self.linhas_colecao_por("titulo_artista")
+    }
+
+    /// Como `linhas_colecao`, escolhendo o que define um álbum (Dopamine: `albumsDefinedBy*`):
+    /// "titulo_artista" (título + artistas do álbum), "titulo" (só o título) ou "pasta".
+    pub fn linhas_colecao_por(&self, albuns_por: &str) -> Res<Vec<LinhaColecao>> {
+        let chave = match albuns_por {
+            "titulo" => "f.chave_album2",
+            "pasta" => "f.chave_album3",
+            _ => "f.chave_album",
+        };
+        let mut st = self.conn.prepare(&format!(
+            "SELECT f.id, f.caminho, f.titulo, f.artistas, f.artistas_album, f.album, {chave}, f.generos,
                     f.ano, f.faixa_numero, f.disco_numero, f.duracao_ms, f.formato, f.taxa, f.bits, f.kbps, f.capa,
                     f.adicionada_em, f.tocada_vezes, f.tocada_em, f.amada, f.nota
                FROM faixas f JOIN pastas p ON p.id = f.pasta_id
-              WHERE p.na_colecao = 1",
-        )?;
+              WHERE p.na_colecao = 1"
+        ))?;
         let v = st
             .query_map([], |r| {
                 Ok(LinhaColecao {
@@ -1038,6 +1049,8 @@ mod testes {
             album: album.into(),
             chave_album: format!(";{album};;{};", artista.to_lowercase()),
             chave_artistas: format!(";{};", artista.to_lowercase()),
+            chave_album2: format!(";{album};"),
+            chave_album3: format!(";{};", caminho.rsplit_once('\\').map_or("", |(d, _)| d)),
             formato: "flac".into(),
             leitura_ok: true,
             ..Default::default()
@@ -1057,6 +1070,24 @@ mod testes {
         )
         .unwrap();
         (b, p)
+    }
+
+    #[test]
+    fn o_que_define_um_album_escolhe_a_chave() {
+        let (b, _) = banco_com_tres();
+        let chave = |modo: &str, c: &str| {
+            b.linhas_colecao_por(modo)
+                .unwrap()
+                .into_iter()
+                .find(|l| l.caminho == c)
+                .unwrap()
+                .chave_album
+        };
+        assert_eq!(chave("titulo_artista", "D:\\m\\a\\01.flac"), ";OK Computer;;radiohead;");
+        assert_eq!(chave("titulo", "D:\\m\\a\\01.flac"), ";OK Computer;");
+        assert_eq!(chave("pasta", "D:\\m\\b\\01.flac"), ";D:\\m\\b;");
+        // modo desconhecido cai no padrão
+        assert_eq!(chave("??", "D:\\m\\a\\01.flac"), ";OK Computer;;radiohead;");
     }
 
     #[test]
