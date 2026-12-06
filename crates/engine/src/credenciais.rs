@@ -12,6 +12,7 @@ pub struct Credenciais {
     pub lastfm: CredLastfm,
     pub listenbrainz: CredListenBrainz,
     pub soulseek: CredSoulseek,
+    pub acoustid: CredAcoustId,
 }
 
 #[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -34,6 +35,13 @@ pub struct CredSoulseek {
     pub senha: String,
 }
 
+/// Chave de aplicação do AcoustID (criada pelo usuário em acoustid.org; nunca vem embutida).
+#[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CredAcoustId {
+    pub chave: String,
+}
+
 // sem `Debug` derivado: um `{:?}` por engano não pode imprimir segredo
 impl std::fmt::Debug for Credenciais {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -42,6 +50,7 @@ impl std::fmt::Debug for Credenciais {
             .field("lastfm_sessao", &(!self.lastfm.sessao.is_empty()))
             .field("listenbrainz_token", &(!self.listenbrainz.token.is_empty()))
             .field("soulseek_senha", &(!self.soulseek.senha.is_empty()))
+            .field("acoustid_chave", &(!self.acoustid.chave.is_empty()))
             .finish()
     }
 }
@@ -86,9 +95,11 @@ mod testes {
         let mut c = Credenciais::default();
         c.listenbrainz.token = "segredo-de-verdade".into();
         c.soulseek.senha = "senha-de-verdade".into();
+        c.acoustid.chave = "chave-de-verdade".into();
         let d = format!("{c:?}");
         assert!(!d.contains("segredo-de-verdade"));
         assert!(!d.contains("senha-de-verdade"));
+        assert!(!d.contains("chave-de-verdade"));
         assert!(d.contains("listenbrainz_token: true"));
         let dir = std::env::temp_dir().join(format!("audiophile-cred-{}", std::process::id()));
         let p = dir.join("credenciais.toml");

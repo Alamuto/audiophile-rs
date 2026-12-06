@@ -57,6 +57,8 @@ pub struct Opcoes {
     pub ffmpeg: Option<PathBuf>,
     /// Linhas de execução de cada ffmpeg (`--ffmpeg-threads`).
     pub fios_ffmpeg: usize,
+    /// Completar pela internet as tags e a capa que faltarem (`--fetch-missing-metadata`).
+    pub completar: Option<std::sync::Arc<crate::metadados::Completar>>,
 }
 
 impl Opcoes {
@@ -77,6 +79,7 @@ impl Opcoes {
             capa_max: 0,
             ffmpeg: crate::ffmpeg::achar(),
             fios_ffmpeg: 1,
+            completar: None,
         }
     }
 }
@@ -107,6 +110,8 @@ pub struct Resultado {
     /// Medição do ReplayGain (para o ganho de álbum).
     pub sonoridade: Option<Sonoridade>,
     pub nota_replaygain: String,
+    /// O que a busca online fez (com `completar`).
+    pub completar: Option<crate::metadados::Resultado>,
 }
 
 impl Resultado {
@@ -126,6 +131,7 @@ impl Resultado {
             nota_modo: String::new(),
             sonoridade: None,
             nota_replaygain: String::new(),
+            completar: None,
         }
     }
 }
@@ -261,6 +267,28 @@ fn converter_dentro(
     res.substituido = vencida.is_some();
     res.tamanho_origem = std::fs::metadata(origem).map(|m| m.len()).unwrap_or(0);
 
+    // busca online: sempre um extra, nunca derruba uma conversão que já deu certo
+    if let Some(c) = &op.completar
+        && !cancelado(ctx)
+    {
+        let dica = destino.file_stem().map(|s| s.to_string_lossy().into_owned());
+        let pedido = crate::metadados::Pedido {
+            aceita_capa: op.formato.aceita_capa,
+            dica_nome: dica.as_deref(),
+            origem: Some(origem),
+            simular: false,
+        };
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            crate::metadados::enriquecer(tmp, pedido, c)
+        }))
+        .unwrap_or_else(|_| crate::metadados::Resultado {
+            tentou: true,
+            nota: "erro ao buscar metadados online".into(),
+            ..Default::default()
+        });
+        res.completar = Some(r);
+    }
+
     let mut final_ = destino.clone();
     if !op.padrao_nomes.trim().is_empty() {
         let tags = tags_para_nome(&crate::organizar::tags_da_fonte(tmp).0);
@@ -290,6 +318,10 @@ fn converter_dentro(
         res.renomeado_para = Some(final_.clone());
     }
     res.destino = final_.clone();
+    // a revisão grava no arquivo final, não no `.part`
+    if let Some(p) = res.completar.as_mut().and_then(|c| c.pendente.as_mut()) {
+        p.caminho = final_.clone();
+    }
     res.tamanho_saida = std::fs::metadata(&final_).map(|m| m.len()).unwrap_or(0);
     if let Some(v) = vencida
         && v != final_

@@ -12,6 +12,7 @@ use core_pipeline::conversao::arquivo::{self, Opcoes, Status};
 use core_pipeline::conversao::lote::{self, Ajustes, Aviso, Orfaos, Resumo};
 use core_pipeline::conversao::manifesto::Manifesto;
 use core_pipeline::conversao::{capas, formatos, perfis, plano, vigia};
+use core_pipeline::metadados;
 
 pub const AJUDA: &str = "\
 audiophile converter ORIGEM DESTINO --to FORMATO [opções]
@@ -37,7 +38,16 @@ audiophile converter ORIGEM DESTINO --to FORMATO [opções]
   --folder-cover          gravar cover.jpg em cada pasta de saída sem capa
   --always-reencode       sempre recodificar (sem a cópia inteligente)
   --playlists             converter também as playlists .m3u/.m3u8
-  --dry-run               só mostrar o que seria feito
+  --fetch-missing-metadata
+                          completar no MusicBrainz/Cover Art Archive as tags e a capa que faltarem
+                          (nunca sobrescreve uma tag que já existe)
+  --contact-info C        e-mail ou URL de contato (o MusicBrainz pede um no User-Agent)
+  --acoustid-api-key K    chave do acoustid.org: identifica pelo som as faixas sem título/artista
+  --review-uncertain      correspondências incertas (< 80%) não são gravadas: no fim, mostra e
+                          pergunta uma a uma (só num terminal; senão, só lista)
+  --no-lookup-cache       não usar o cache em disco das consultas ao MusicBrainz
+  --dry-run               só mostrar o que seria feito (e, com --fetch-missing-metadata, o que seria
+                          buscado online), sem gravar nada
   --watch                 depois de converter, vigiar a origem e converter o que chegar (Ctrl+C sai)
   --watch-interval S      segundos entre verificações no --watch (padrão: 30)
   --profile NOME          rodar os destinos salvos no perfil NOME
@@ -76,6 +86,11 @@ struct Args {
     save_profile: Option<String>,
     list_profiles: bool,
     list_formats: bool,
+    fetch_missing: bool,
+    contact_info: String,
+    acoustid_api_key: String,
+    review_uncertain: bool,
+    no_lookup_cache: bool,
     /// Opções do Python que não existem aqui (ficam em perfis antigos): avisadas e ignoradas.
     ignoradas: Vec<String>,
 }
@@ -93,9 +108,9 @@ const COM_VALOR: &[&str] = &[
     "--watch-interval",
     "--profile",
     "--save-profile",
-    // do Python, ignoradas
     "--contact-info",
     "--acoustid-api-key",
+    // do Python, ignorada
     "--export-log",
 ];
 
@@ -168,12 +183,12 @@ fn analisar(argv: &[String]) -> Result<Args, String> {
             "--list-profiles" => a.list_profiles = true,
             "--list-formats" => a.list_formats = true,
             "--verbose" => {}
-            "--fetch-missing-metadata"
-            | "--review-uncertain"
-            | "--no-lookup-cache"
-            | "--contact-info"
-            | "--acoustid-api-key"
-            | "--export-log" => a.ignoradas.push(nome.to_owned()),
+            "--fetch-missing-metadata" => a.fetch_missing = true,
+            "--contact-info" => a.contact_info = v(),
+            "--acoustid-api-key" => a.acoustid_api_key = v(),
+            "--review-uncertain" => a.review_uncertain = true,
+            "--no-lookup-cache" => a.no_lookup_cache = true,
+            "--export-log" => a.ignoradas.push(nome.to_owned()),
             _ => return Err(format!("opção desconhecida: {nome}")),
         }
     }
@@ -303,7 +318,7 @@ pub fn rodar(argv: &[String]) -> ExitCode {
         return rodar_perfil(nome, &resto, &caminho_perfis);
     }
     for i in &a.ignoradas {
-        println!("[AVISO] {i} não existe nesta versão (a busca online de metadados fica na esteira); ignorado.");
+        println!("[AVISO] {i} não existe nesta versão (os detalhes vão para o log do Audiophile); ignorado.");
     }
     let (Ok([origem, saida]), Some(to)) = (<[String; 2]>::try_from(a.pastas.clone()), a.to.clone()) else {
         return erro("ORIGEM, DESTINO e --to são obrigatórios (ou use --list-formats)");
@@ -400,6 +415,13 @@ pub fn rodar(argv: &[String]) -> ExitCode {
     op.replaygain = a.replaygain;
     op.capa_max = a.max_cover_size as u32;
     op.fios_ffmpeg = a.ffmpeg_threads.unwrap_or(1).max(1) as usize;
+    if a.fetch_missing {
+        if a.contact_info.trim().is_empty() {
+            println!("[AVISO] O MusicBrainz pede um contato (e-mail ou URL) no User-Agent das requisições.");
+            println!("        Use --contact-info seuemail@exemplo.com para seguir a política deles corretamente.\n");
+        }
+        op.completar = Some(Arc::new(completar(&a, op.capa_max)));
+    }
     let aj = Ajustes {
         tarefas: workers as usize,
         capa_de_pasta: a.folder_cover,
@@ -472,6 +494,13 @@ pub fn rodar(argv: &[String]) -> ExitCode {
     if a.playlists {
         extras.push("playlists".into());
     }
+    if a.fetch_missing {
+        extras.push(if a.review_uncertain {
+            "completar metadados (incertas para revisão)".into()
+        } else {
+            "completar metadados".into()
+        });
+    }
     if !extras.is_empty() {
         println!("Opções: {}", extras.join("; "));
     }
@@ -522,6 +551,18 @@ fn simular(pares: &[(PathBuf, PathBuf)], op: &Opcoes, origem: &Path, saida: &Pat
             (&it.destino, String::new())
         };
         println!("  {}  ->  {}{nota}", it.origem.display(), mostrado.display());
+        if let Some(c) = op.completar.as_deref().filter(|_| it.acao == plano::Acao::Converter) {
+            let pedido = metadados::Pedido {
+                aceita_capa: op.formato.aceita_capa,
+                dica_nome: None,
+                origem: None,
+                simular: true,
+            };
+            println!(
+                "      [preview metadados] {}",
+                metadados::enriquecer(&it.origem, pedido, c).nota
+            );
+        }
     }
     if !a.rename_pattern.is_empty() {
         println!("\n(Com --rename-pattern o nome final só é conhecido depois da conversão, pelas tags.)");
@@ -587,7 +628,7 @@ fn lote_e_resumo(
         }
     };
     let s = lote::rodar(pares, op, aj, origem, saida, cancelar, &avisar);
-    resumo(&s, a);
+    resumo(&s, a, op);
     let falhas: Vec<PathBuf> = s.falhas().map(|r| r.origem.clone()).collect();
     let rc = if cancelar.load(Ordering::Relaxed) {
         ExitCode::from(130)
@@ -599,7 +640,7 @@ fn lote_e_resumo(
     (rc, falhas)
 }
 
-fn resumo(s: &Resumo, a: &Args) {
+fn resumo(s: &Resumo, a: &Args, op: &Opcoes) {
     println!("\n\n--- Resumo ---");
     println!("Convertidos: {}", s.ok);
     println!("Pulados (já existiam): {}", s.pulados);
@@ -662,6 +703,34 @@ fn resumo(s: &Resumo, a: &Args) {
             println!("  {}: {}", nome(&r.destino), r.nota_capa);
         }
     }
+    if let Some(c) = op.completar.as_deref() {
+        let feitos: Vec<_> = s.completados().collect();
+        println!(
+            "\nMetadados/capa completados via internet em {} arquivo(s).",
+            feitos.len()
+        );
+        for r in feitos {
+            let k = r.completar.as_ref().expect("filtrado");
+            println!(
+                "  {}: {} (fonte: {}, confiança {:.0}%)",
+                nome(&r.destino),
+                k.preenchidos.join(", "),
+                k.origem.map_or("-", metadados::Origem::nome),
+                k.confianca * 100.0
+            );
+        }
+        println!(
+            "Cache de álbum: {} reaproveitado(s), {} nova(s) busca(s).",
+            c.cache.acertos.load(Ordering::Relaxed),
+            c.cache.faltas.load(Ordering::Relaxed)
+        );
+        let reaproveitadas = CACHE_DISCO.get().map_or(0, |d| d.acertos.load(Ordering::Relaxed));
+        if reaproveitadas > 0 {
+            println!(
+                "Cache em disco: {reaproveitadas} consulta(s) ao MusicBrainz reaproveitada(s) de execuções anteriores."
+            );
+        }
+    }
     if let Some(pl) = &s.playlists {
         let falta = if pl.faltando > 0 {
             format!("; {} sem arquivo convertido, retiradas", pl.faltando)
@@ -675,6 +744,19 @@ fn resumo(s: &Resumo, a: &Args) {
         for e in &pl.erros {
             println!("  [ERRO] {e}");
         }
+    }
+    let pendentes: Vec<_> = s.pendentes().collect();
+    if let Some(c) = op.completar.as_deref().filter(|_| !pendentes.is_empty()) {
+        use std::io::IsTerminal;
+        let mut ler = |p: &str| -> Option<String> {
+            print!("{p}");
+            let _ = std::io::stdout().flush();
+            let mut l = String::new();
+            (std::io::stdin().read_line(&mut l).ok()? > 0).then_some(l)
+        };
+        revisar_pendentes(&pendentes, std::io::stdin().is_terminal(), &mut ler, |p| {
+            metadados::aplicar(p, Some(c.fonte.as_ref()))
+        });
     }
     let mut renomeados: Vec<_> = s.resultados.iter().filter(|r| r.renomeado_para.is_some()).collect();
     renomeados.sort_by(|x, y| x.origem.cmp(&y.origem));
@@ -696,6 +778,74 @@ fn resumo(s: &Resumo, a: &Args) {
             println!("  {}: {}", r.origem.display(), r.mensagem);
         }
     }
+}
+
+/// O cache em disco do completar, para o resumo contar o que foi reaproveitado.
+static CACHE_DISCO: std::sync::OnceLock<Arc<core_store::consultas::Consultas>> = std::sync::OnceLock::new();
+
+/// O completar da linha de comando: caches na pasta de dados do Audiophile (os mesmos da esteira).
+fn completar(a: &Args, capa_max: u32) -> metadados::Completar {
+    core_meta::musicbrainz::definir_contato(&a.contact_info);
+    let fonte = if a.no_lookup_cache {
+        metadados::Internet::sem_cache()
+    } else {
+        metadados::Internet::em(&engine::Locais::padrao().dados.join("metadados"))
+    };
+    let disco = fonte.consultas.ligado().then(|| fonte.consultas.clone());
+    let _ = CACHE_DISCO.set(fonte.consultas.clone());
+    let mut c = metadados::Completar::novo(Box::new(fonte), disco);
+    a.acoustid_api_key.trim().clone_into(&mut c.chave_acoustid);
+    c.revisar = a.review_uncertain;
+    c.capa_max = capa_max;
+    c
+}
+
+/// Mostra as correspondências incertas e, num terminal, pergunta uma a uma (`review_pending`).
+/// Devolve quantas gravou.
+fn revisar_pendentes(
+    itens: &[&metadados::Pendente],
+    mut interativo: bool,
+    perguntar: &mut dyn FnMut(&str) -> Option<String>,
+    aplicar: impl Fn(&metadados::Pendente) -> Result<Vec<String>, String>,
+) -> usize {
+    println!("\n{} correspondência(s) incerta(s) não foram gravadas:", itens.len());
+    let mut feitas = 0;
+    for p in itens {
+        println!(
+            "\n  {}  (confiança {:.0}%, fonte: {})",
+            nome(&p.caminho),
+            p.confianca * 100.0,
+            p.origem.nome()
+        );
+        for l in p.descrever() {
+            println!("    {l}");
+        }
+        if !interativo {
+            continue;
+        }
+        let Some(resp) = perguntar("  Gravar? [s/N] ") else {
+            interativo = false;
+            continue;
+        };
+        if matches!(resp.trim().to_lowercase().as_str(), "s" | "sim" | "y" | "yes") {
+            match aplicar(p) {
+                Ok(f) => {
+                    feitas += usize::from(!f.is_empty());
+                    let o = if f.is_empty() {
+                        "nada (os campos já estavam preenchidos)".to_owned()
+                    } else {
+                        f.join(", ")
+                    };
+                    println!("    gravado: {o}");
+                }
+                Err(e) => println!("    [ERRO] {e}"),
+            }
+        }
+    }
+    if !interativo {
+        println!("\n(Rode num terminal interativo para aprovar uma a uma.)");
+    }
+    feitas
 }
 
 fn nome(p: &Path) -> String {
@@ -782,6 +932,10 @@ mod testes {
             "-v",
             "--contact-info",
             "x@y",
+            "--export-log",
+            "log.txt",
+            "--fetch-missing-metadata",
+            "--review-uncertain",
         ]))
         .unwrap();
         assert_eq!(a.pastas, vec!["D:/M", "E:/C"]);
@@ -789,10 +943,36 @@ mod testes {
             (a.to.as_deref(), a.bitrate.as_deref(), a.update, a.prune),
             (Some("mp3"), Some("320k"), true, true)
         );
-        assert_eq!(a.ignoradas, vec!["--contact-info"]);
+        assert_eq!(a.ignoradas, vec!["--export-log"]);
+        assert!(a.fetch_missing && a.review_uncertain && a.contact_info == "x@y");
         assert!(analisar(&s(&["--workers", "x"])).unwrap_err().contains("inteiro"));
         assert!(analisar(&s(&["--to"])).unwrap_err().contains("precisa de um valor"));
         assert!(analisar(&s(&["--nada"])).unwrap_err().contains("desconhecida"));
         assert!(analisar(&s(&["--overwrite=1"])).is_err());
+    }
+
+    #[test]
+    fn revisao_pergunta_uma_a_uma() {
+        let p = |n: &str| metadados::Pendente {
+            caminho: PathBuf::from(n),
+            campos: vec![("title".into(), "T".into())],
+            confianca: 0.7,
+            ..Default::default()
+        };
+        let (a, b, c) = (p("a.opus"), p("b.opus"), p("c.opus"));
+        let gravados = std::cell::RefCell::new(Vec::new());
+        let aplicar = |x: &metadados::Pendente| {
+            gravados.borrow_mut().push(nome(&x.caminho));
+            Ok(vec!["title".to_owned()])
+        };
+        let mut respostas = vec![Some("s\n".to_owned()), Some("\n".to_owned()), Some("SIM".to_owned())].into_iter();
+        let n = revisar_pendentes(&[&a, &b, &c], true, &mut |_| respostas.next().flatten(), aplicar);
+        assert_eq!(n, 2);
+        assert_eq!(*gravados.borrow(), ["a.opus", "c.opus"]);
+        // fora de um terminal (ou com a entrada fechada) só lista
+        gravados.borrow_mut().clear();
+        assert_eq!(revisar_pendentes(&[&a], false, &mut |_| Some("s".into()), aplicar), 0);
+        assert_eq!(revisar_pendentes(&[&a, &b], true, &mut |_| None, aplicar), 0);
+        assert!(gravados.borrow().is_empty());
     }
 }

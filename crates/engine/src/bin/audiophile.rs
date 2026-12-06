@@ -53,6 +53,9 @@ uso:
   audiophile esteira tentar ID    tenta de novo (erro, quarentena)
   audiophile esteira aceitar ID   aceita o que está na quarentena e segue
   audiophile esteira cancelar ID  cancela
+  audiophile esteira revisar ID [N... | todas | descartar]
+                                  metadados incertos do pedido: sem mais nada lista; com números
+                                  (ou todas) grava esses e descarta os outros; descartar joga fora
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
       --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
@@ -887,10 +890,11 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         return Ok(ExitCode::SUCCESS);
     }
     let c = m.config();
-    let Some(a) = engine::esteira::ajustes(&c) else {
+    let Some(mut a) = engine::esteira::ajustes(&c) else {
         eprintln!("escolha a coleção da esteira em [esteira] colecao, no config.toml");
         return Ok(ExitCode::from(2));
     };
+    engine::esteira::ligar_metadados(&mut a, &c, &m.locais().dados, &m.credenciais().acoustid.chave);
     let mut e = Esteira::new(Pedidos::new(core_store::Banco::abrir(&m.locais().banco())?), a);
     let alvo = params.get(1).cloned().unwrap_or_default();
     let id = match sub {
@@ -906,6 +910,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         }
         "tentar" if !alvo.is_empty() => e.tentar_de_novo(&alvo)?.id,
         "aceitar" if !alvo.is_empty() => e.aceitar_quarentena(&alvo)?.id,
+        "revisar" if !alvo.is_empty() => return revisar(&mut e, &alvo, &params[2..]),
         "cancelar" if !alvo.is_empty() => {
             e.cancelar(&alvo)?;
             println!("cancelado");
@@ -921,6 +926,72 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         println!("  {l}");
     }
     esteira(m, &["ver".into(), id])
+}
+
+/// `audiophile esteira revisar`: as correspondências incertas guardadas no laudo do pedido.
+fn revisar(
+    e: &mut core_pipeline::esteira::Esteira,
+    id: &str,
+    escolha: &[String],
+) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    let lista = e.revisoes(id)?;
+    if lista.is_empty() {
+        println!("nada esperando revisão");
+        return Ok(ExitCode::SUCCESS);
+    }
+    if escolha.is_empty() {
+        for (i, p) in lista.iter().enumerate() {
+            println!(
+                "  {}. {}  (confiança {:.0}%, fonte: {})",
+                i + 1,
+                p.caminho.display(),
+                p.confianca * 100.0,
+                p.origem.nome()
+            );
+            for l in p.descrever() {
+                println!("       {l}");
+            }
+        }
+        println!(
+            "
+Gravar: audiophile esteira revisar {id} 1 3 ...  (ou todas; descartar joga fora)"
+        );
+        return Ok(ExitCode::SUCCESS);
+    }
+    let aprovar: Vec<usize> = match escolha[0].as_str() {
+        "todas" => (0..lista.len()).collect(),
+        "descartar" => Vec::new(),
+        _ => {
+            let mut v = Vec::new();
+            for x in escolha {
+                match x.parse::<usize>() {
+                    Ok(n) if (1..=lista.len()).contains(&n) => v.push(n - 1),
+                    _ => {
+                        eprintln!("número fora da lista (1 a {}): {x}", lista.len());
+                        return Ok(ExitCode::from(2));
+                    }
+                }
+            }
+            v
+        }
+    };
+    let mut rc = ExitCode::SUCCESS;
+    for (i, r) in e.revisar(id, &aprovar, true)? {
+        let nome = lista[i].caminho.file_name().unwrap_or_default().to_string_lossy();
+        match r {
+            Ok(f) if f.is_empty() => println!("  {}. {nome}: nada (os campos já estavam preenchidos)", i + 1),
+            Ok(f) => println!("  {}. {nome}: gravado {}", i + 1, f.join(", ")),
+            Err(err) => {
+                println!("  {}. {nome}: [ERRO] {err}", i + 1);
+                rc = ExitCode::from(1);
+            }
+        }
+    }
+    let descartadas = lista.len() - aprovar.len();
+    if descartadas > 0 {
+        println!("  {descartadas} descartada(s)");
+    }
+    Ok(rc)
 }
 
 #[cfg(test)]

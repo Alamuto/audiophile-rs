@@ -14,6 +14,7 @@ core-model = { path = "../core-model" }
 core-library = { path = "../core-library" }
 core-store = { path = "../core-store" }
 core-audio = { path = "../core-audio" }
+core-meta = { path = "../core-meta" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
@@ -37,6 +38,8 @@ ebur128 = "0.1.11"
 base64 = "0.23.1"
 # reduzir capas; MIT OR Apache-2.0
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+# impressão digital do áudio para o AcoustID (porte do Chromaprint); MIT
+rusty-chromaprint = "0.3.0"
 
 [target.'cfg(windows)'.dependencies]
 # HD ou SSD (atraso de busca); MIT OR Apache-2.0

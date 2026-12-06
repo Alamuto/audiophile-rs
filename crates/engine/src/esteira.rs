@@ -3,6 +3,7 @@
 //! cada pedido adiante. A interface lê os pedidos pelo banco do motor e ouve `Event::RequestChanged`.
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
@@ -73,7 +74,42 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     } else {
         core_pipeline::conversao::capas::MINIMO_PX
     };
+    a.letras_lrc = e.letras_lrc;
+    a.letras_online = e.letras_online;
     Some(a)
+}
+
+/// Liga o completar de metadados (se pedido) e o cache de letras, com os caches na pasta de dados do
+/// motor. Separado de [`ajustes`] porque abre arquivos.
+pub fn ligar_metadados(a: &mut Ajustes, c: &config::Config, dados: &Path, chave_acoustid: &str) {
+    use core_pipeline::metadados::{Completar, Internet};
+    use core_store::consultas::Consultas;
+    let e = &c.esteira;
+    core_meta::musicbrainz::definir_contato(&e.contato_musicbrainz);
+    if e.letras_lrc && e.letras_online {
+        a.cache_letras = Some(Arc::new(Consultas::abrir(
+            &dados.join("letras.db"),
+            Duration::from_secs(30 * 86_400),
+        )));
+    }
+    a.completar = None;
+    if !e.completar_metadados {
+        return;
+    }
+    let base = Internet::em(&dados.join("metadados"));
+    let (consultas, pasta_capas) = (base.consultas, base.pasta_capas);
+    let (chave, revisar, capa_max) = (chave_acoustid.trim().to_owned(), e.revisar_incertas, a.capa_max);
+    a.completar = Some(core_pipeline::esteira::FabricaCompletar(Arc::new(move || {
+        let fonte = Internet {
+            consultas: consultas.clone(),
+            pasta_capas: pasta_capas.clone(),
+        };
+        let mut k = Completar::novo(Box::new(fonte), Some(consultas.clone()));
+        k.chave_acoustid.clone_from(&chave);
+        k.revisar = revisar;
+        k.capa_max = capa_max;
+        k
+    })));
 }
 
 fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
@@ -132,10 +168,11 @@ impl Motor {
     pub fn esteira_ligar(&self) -> Res<bool> {
         let c = self.config();
         let mut g = self.0.esteira.lock().unwrap();
-        let Some(a) = ajustes(&c).filter(|_| c.esteira.ligada) else {
+        let Some(mut a) = ajustes(&c).filter(|_| c.esteira.ligada) else {
             *g = None;
             return Ok(false);
         };
+        ligar_metadados(&mut a, &c, &self.locais().dados, &self.credenciais().acoustid.chave);
         if let Some(l) = g.as_ref() {
             let _ = l.tx.send(Comando::Ajustes(a));
             return Ok(true);
@@ -299,6 +336,29 @@ mod testes {
             ("160k", 100),
             "valores ruins não passam"
         );
+    }
+
+    #[test]
+    fn metadados_so_quando_pedidos() {
+        let dados = std::env::temp_dir().join(format!("motor-meta-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dados);
+        let mut c = config::Config::default();
+        c.esteira.colecao = "D:/flacs".into();
+        let mut a = ajustes(&c).unwrap();
+        assert!(a.letras_lrc && a.letras_online);
+        ligar_metadados(&mut a, &c, &dados, "");
+        assert!(a.completar.is_none(), "como no Python: desligado por padrão");
+        assert!(a.cache_letras.as_ref().is_some_and(|k| k.ligado()));
+        c.esteira.completar_metadados = true;
+        c.esteira.letras_online = false;
+        let mut a = ajustes(&c).unwrap();
+        ligar_metadados(&mut a, &c, &dados, " chave ");
+        assert!(a.cache_letras.is_none());
+        let k = (a.completar.as_ref().unwrap().0)();
+        assert_eq!((k.chave_acoustid.as_str(), k.revisar, k.capa_max), ("chave", true, 600));
+        assert!(dados.join("metadados").join("consultas.db").exists());
+        drop((a, k));
+        let _ = std::fs::remove_dir_all(&dados);
     }
 
     #[test]

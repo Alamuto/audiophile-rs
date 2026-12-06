@@ -53,6 +53,49 @@ pub struct Ajustes {
     pub taxa_opus: String,
     /// Capa embutida reduzida para caber nisto (0 = como está).
     pub capa_max: u32,
+    /// Completar pela internet as tags e a capa que faltarem nos prontos (desligado de fábrica, como no
+    /// Python). As incertas ficam no laudo `revisao` do pedido.
+    pub completar: Option<FabricaCompletar>,
+    /// `.lrc` ao lado de cada pronto (copiado, extraído das tags ou buscado).
+    pub letras_lrc: bool,
+    /// Buscar no LRCLIB as letras que faltam.
+    pub letras_online: bool,
+    /// Cache das respostas do LRCLIB.
+    pub cache_letras: Option<Arc<core_store::consultas::Consultas>>,
+    pub buscar_letra: BuscarLetra,
+}
+
+/// Monta um [`crate::metadados::Completar`] novo a cada pedido (o cache por álbum guarda capas em
+/// memória: numa esteira que roda dias, não pode crescer para sempre; o cache em disco continua valendo).
+#[derive(Clone)]
+pub struct FabricaCompletar(pub Arc<dyn Fn() -> crate::metadados::Completar + Send + Sync>);
+
+impl std::fmt::Debug for FabricaCompletar {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("FabricaCompletar")
+    }
+}
+
+/// Como buscar uma letra online (os testes trocam pela de mentira).
+#[derive(Clone)]
+pub struct BuscarLetra(pub Arc<FnBuscarLetra>);
+
+/// A busca de uma letra: `None` quando não achou (ou sem rede).
+pub type FnBuscarLetra = dyn Fn(&crate::metadados::letras::InfoFaixa) -> Option<String> + Send + Sync;
+
+/// Por revisão aprovada: (índice, campos gravados ou o erro).
+pub type Revisadas = Vec<(usize, Result<Vec<String>, String>)>;
+
+impl Default for BuscarLetra {
+    fn default() -> Self {
+        BuscarLetra(Arc::new(crate::metadados::letras::buscar_no_lrclib))
+    }
+}
+
+impl std::fmt::Debug for BuscarLetra {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("BuscarLetra")
+    }
 }
 
 impl Ajustes {
@@ -71,6 +114,11 @@ impl Ajustes {
             prontos: None,
             taxa_opus: "160k".into(),
             capa_max: 600,
+            completar: None,
+            letras_lrc: true,
+            letras_online: true,
+            cache_letras: None,
+            buscar_letra: BuscarLetra::default(),
         }
     }
 }
@@ -828,6 +876,7 @@ impl Esteira {
         op.taxa = Some(self.ajustes.taxa_opus.clone()).filter(|t| !t.trim().is_empty());
         op.capa_max = self.ajustes.capa_max;
         op.replaygain = true;
+        op.completar = self.ajustes.completar.as_ref().map(|f| Arc::new((f.0)()));
         let aj = lote::Ajustes {
             tarefas: self.ajustes.tarefas.clamp(1, 8),
             capa_de_pasta: false,
@@ -871,8 +920,19 @@ impl Esteira {
             "replaygain_albuns": r.albuns_replaygain,
             "orfaos": r.orfaos.len(),
             "avisos": r.avisos,
+            "completados": r.completados().count(),
+            "incertas": r.pendentes().count(),
         });
         self.juntar_laudo(&p.id, "conversao", laudo)?;
+        let pendentes: Vec<&crate::metadados::Pendente> = r.pendentes().collect();
+        if !pendentes.is_empty() {
+            self.juntar_laudo(&p.id, "revisao", json!(pendentes))?;
+            self.log(format!(
+                "{}: {} correspondência(s) incerta(s) na internet esperando revisão",
+                p.titulo,
+                pendentes.len()
+            ));
+        }
         self.pedidos.alterar(
             &p.id,
             &Mudar {
@@ -888,9 +948,89 @@ impl Esteira {
                 .falhar(&p.id, &format!("{} arquivo(s) não converteram", r.falhas))?;
             return Ok(());
         }
+        let pares_ok: Vec<(PathBuf, PathBuf)> = r
+            .resultados
+            .iter()
+            .filter(|x| matches!(x.status, arquivo::Status::Ok | arquivo::Status::Pulado))
+            .map(|x| (x.origem.clone(), x.destino.clone()))
+            .collect();
+        self.colocar_letras(p, &pares_ok)?;
+        if self.cancelado() {
+            return Ok(());
+        }
         self.pedidos
             .mover(&p.id, Estado::Pronto, &format!("{} arquivo(s) em Opus", saidas.len()))?;
         Ok(())
+    }
+
+    /// `.lrc` ao lado de cada Opus (cópia, tag gravada ou LRCLIB). Nunca derruba a esteira.
+    fn colocar_letras(&mut self, p: &Pedido, pares: &[(PathBuf, PathBuf)]) -> Res<()> {
+        if !self.ajustes.letras_lrc || pares.is_empty() {
+            return Ok(());
+        }
+        let buscar = Arc::clone(&self.ajustes.buscar_letra.0);
+        let cancelar = Arc::clone(&self.controle.cancelar);
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            crate::metadados::letras::colocar(
+                pares,
+                self.ajustes.letras_online,
+                self.ajustes.cache_letras.as_deref(),
+                &cancelar,
+                &*buscar,
+            )
+        }));
+        let Ok(r) = r else {
+            self.log(format!("{}: letras não colocadas (erro inesperado)", p.titulo));
+            return Ok(());
+        };
+        if r.sem_rede {
+            self.log(format!(
+                "{}: LRCLIB fora do ar; as letras que faltam ficam para depois",
+                p.titulo
+            ));
+        }
+        self.juntar_laudo(&p.id, "letras", json!(r))?;
+        Ok(())
+    }
+
+    /// As correspondências incertas de um pedido (laudo `revisao`), na ordem.
+    pub fn revisoes(&self, id: &str) -> Res<Vec<crate::metadados::Pendente>> {
+        let laudo = self.exigir(id)?.laudo;
+        Ok(laudo
+            .get("revisao")
+            .cloned()
+            .and_then(|v| serde_json::from_value(v).ok())
+            .unwrap_or_default())
+    }
+
+    /// Aplica as revisões `aprovar` (índices de [`Esteira::revisoes`]) e descarta as outras; com
+    /// `descartar_resto` falso, as não citadas continuam esperando. Devolve, por índice aprovado, os campos
+    /// gravados (ou o erro).
+    pub fn revisar(&mut self, id: &str, aprovar: &[usize], descartar_resto: bool) -> Res<Revisadas> {
+        let lista = self.revisoes(id)?;
+        let completar = self.ajustes.completar.as_ref().map(|f| (f.0)());
+        let fonte = completar.as_ref().map(|c| c.fonte.as_ref());
+        let mut feitos = Vec::new();
+        let mut ficam = Vec::new();
+        for (i, item) in lista.into_iter().enumerate() {
+            if aprovar.contains(&i) {
+                feitos.push((i, crate::metadados::aplicar(&item, fonte)));
+            } else if !descartar_resto {
+                ficam.push(item);
+            }
+        }
+        let p = self.exigir(id)?;
+        let gravados: usize = feitos
+            .iter()
+            .filter(|(_, r)| r.as_ref().is_ok_and(|v| !v.is_empty()))
+            .count();
+        self.juntar_laudo(id, "revisao", json!(ficam))?;
+        self.log(format!(
+            "{}: revisão: {gravados} gravada(s), {} esperando",
+            p.titulo,
+            ficam.len()
+        ));
+        Ok(feitos)
     }
 
     /// Troca de versão (R4.6 marca o pedido com `substitui`, relativo à coleção, e `substitui_arquivos`):
@@ -1027,6 +1167,8 @@ mod testes {
             a.recebidos = Some(recebidos);
             a.espera_estavel = Duration::ZERO;
             a.silencio_soltos = Duration::from_secs(120);
+            // nada de rede nos testes
+            a.buscar_letra = BuscarLetra(Arc::new(|_| Some(String::new())));
             let e = Esteira::new(Pedidos::new(Banco::abrir(&t.0.join("b.db")).unwrap()), a);
             Amb { t, e }
         }
@@ -1109,6 +1251,83 @@ mod testes {
         assert!(prontos.join(&q.saidas[0]).is_file());
         assert_eq!(q.laudo["conversao"]["ok"], 2);
         assert!(!prontos.join(QUARENTENA).exists());
+        drop(a.t);
+    }
+
+    /// Uma busca online que sempre acha um candidato parecido, mas não igual (confiança ~0,79).
+    struct Incerta;
+    impl crate::metadados::Fonte for Incerta {
+        fn buscar_gravacoes(&self, t: Option<&str>, _a: Option<&str>, _al: Option<&str>) -> Result<Value, String> {
+            Ok(
+                json!({"recordings": [{"title": t, "artist-credit": [{"name": "The Pink Floyd Experience"}],
+                "releases": [{"title": "Outro Álbum"}]}]}),
+            )
+        }
+        fn lancamento(&self, _: &str, _: &str) -> Result<Option<Value>, String> {
+            Ok(None)
+        }
+        fn gravacao(&self, _: &str, _: &str) -> Result<Option<Value>, String> {
+            Ok(None)
+        }
+        fn acoustid(&self, _: &str, _: &str, _: u32) -> Result<Value, String> {
+            Err("sem rede".into())
+        }
+        fn capa(&self, _: &str) -> Result<Option<(Vec<u8>, String)>, String> {
+            Ok(None)
+        }
+    }
+
+    #[test]
+    fn prontos_com_letras_e_revisao_das_incertas() {
+        use crate::metadados::{Completar, tags};
+        use crate::testes_comuns::gravar_flac;
+        const LRC: &str = "[00:01.00]um\n[00:02.00]dois\n[00:03.00]tres\n";
+        let mut a = Amb::new("est-letras");
+        let d = a.recebidos().join("Pink Floyd - DSOTM");
+        for (i, t) in ["Time", "Money"].iter().enumerate() {
+            gravar_flac(
+                &d.join(format!("0{}.flac", i + 1)),
+                &vec![0; 44_100],
+                &[("TITLE", t), ("ARTIST", "Pink Floyd")],
+            );
+        }
+        std::fs::write(d.join("01.lrc"), LRC).unwrap();
+        let prontos = a.t.0.join("prontos");
+        let mut aj = a.e.ajustes().clone();
+        aj.prontos = Some(prontos.clone());
+        aj.buscar_letra = BuscarLetra(Arc::new(|i| {
+            Some(if i.titulo == "Money" { LRC.into() } else { String::new() })
+        }));
+        aj.completar = Some(FabricaCompletar(Arc::new(|| {
+            let mut c = Completar::novo(Box::new(Incerta), None);
+            c.revisar = true;
+            c
+        })));
+        a.e.trocar_ajustes(aj);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Pronto, "{:?}", q.erro);
+        let alb = prontos.join("Pink Floyd - DSOTM");
+        // letras: a do lado copiada (ela foi junto para a coleção), a outra do LRCLIB
+        assert_eq!(std::fs::read_to_string(alb.join("01.lrc")).unwrap(), LRC);
+        assert!(alb.join("02.lrc").is_file());
+        assert_eq!(q.laudo["letras"]["copiadas"], 1);
+        assert_eq!(q.laudo["letras"]["baixadas"], 1);
+        // revisão: duas incertas, nada gravado
+        assert_eq!(q.laudo["conversao"]["incertas"], 2);
+        let r = a.e.revisoes(&p.id).unwrap();
+        assert_eq!(r.len(), 2);
+        assert_eq!(tags::ler(&alb.join("01.opus")).album, None);
+        // aprova a primeira, a outra continua esperando
+        let feitos = a.e.revisar(&p.id, &[0], false).unwrap();
+        assert_eq!(feitos[0].1.as_deref().unwrap(), ["album"]);
+        assert_eq!(tags::ler(&r[0].caminho).album.as_deref(), Some("Outro Álbum"));
+        assert_eq!(a.e.revisoes(&p.id).unwrap().len(), 1);
+        // descarta o resto
+        a.e.revisar(&p.id, &[], true).unwrap();
+        assert!(a.e.revisoes(&p.id).unwrap().is_empty());
+        assert_eq!(tags::ler(&r[1].caminho).album, None);
         drop(a.t);
     }
 

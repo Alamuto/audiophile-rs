@@ -2,8 +2,9 @@
 //! Wikidata/Wikipédia (foto e biografia do artista), scrobbling (Last.fm, ListenBrainz) e Discord.
 //!
 //! Só clientes, sem estado: quem decide quando chamar, guarda no banco e respeita as escolhas do
-//! usuário é o motor (`engine::servicos`). Identificação pelo som (AcoustID) fica para a R4.
+//! usuário é o motor (`engine::servicos`). Identificação pelo som: `acoustid` (R4.5).
 
+pub mod acoustid;
 pub mod discord;
 pub mod http;
 pub mod lastfm;

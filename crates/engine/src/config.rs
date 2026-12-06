@@ -61,6 +61,17 @@ pub struct Esteira {
     pub taxa_opus: String,
     /// Capa embutida nos prontos reduzida para caber em N×N pixels (0 = como está).
     pub capa_max: u32,
+    /// Ao converter: completar no MusicBrainz (e AcoustID, com chave) as tags e a capa que faltam nos
+    /// prontos. Só toca nos prontos, nunca na coleção.
+    pub completar_metadados: bool,
+    /// Correspondências incertas ficam para revisão em vez de gravadas.
+    pub revisar_incertas: bool,
+    /// Pôr a letra sincronizada (`.lrc`) ao lado de cada pronto.
+    pub letras_lrc: bool,
+    /// Procurar no LRCLIB a letra que não estiver ao lado nem embutida.
+    pub letras_online: bool,
+    /// E-mail ou site posto no User-Agent do MusicBrainz (opcional; eles pedem um contato).
+    pub contato_musicbrainz: String,
 }
 
 impl Default for Esteira {
@@ -79,6 +90,11 @@ impl Default for Esteira {
             organizar_generos: true,
             taxa_opus: "160k".into(),
             capa_max: 600,
+            completar_metadados: false,
+            revisar_incertas: true,
+            letras_lrc: true,
+            letras_online: true,
+            contato_musicbrainz: String::new(),
         }
     }
 }

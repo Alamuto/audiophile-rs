@@ -142,3 +142,13 @@ pub fn aiff(caminho: &Path, taxa: u32, canais: u16, amostras: &[i32]) -> PathBuf
     std::fs::write(caminho, v).unwrap();
     caminho.to_path_buf()
 }
+
+/// JPEG de verdade (cinza), para capas.
+pub fn jpeg(l: u32, a: u32) -> Vec<u8> {
+    let img = image::RgbImage::from_pixel(l, a, image::Rgb([120, 120, 120]));
+    let mut v = Vec::new();
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut v, 90)
+        .encode_image(&img)
+        .unwrap();
+    v
+}

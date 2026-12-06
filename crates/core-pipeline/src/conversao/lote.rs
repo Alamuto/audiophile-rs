@@ -98,6 +98,21 @@ impl Resumo {
     pub fn falhas(&self) -> impl Iterator<Item = &Resultado> {
         self.resultados.iter().filter(|r| r.status == Status::Falhou)
     }
+
+    /// Os que ganharam tags ou capa pela internet.
+    pub fn completados(&self) -> impl Iterator<Item = &Resultado> {
+        self.resultados
+            .iter()
+            .filter(|r| r.status == Status::Ok && r.completar.as_ref().is_some_and(|c| !c.preenchidos.is_empty()))
+    }
+
+    /// As correspondências incertas, à espera de revisão (com a revisão ligada).
+    pub fn pendentes(&self) -> impl Iterator<Item = &crate::metadados::Pendente> {
+        self.resultados
+            .iter()
+            .filter(|r| r.status == Status::Ok)
+            .filter_map(|r| r.completar.as_ref()?.pendente.as_ref())
+    }
 }
 
 /// Roda o lote. `pares` = (origem, destino) já com destinos únicos ([`plano::pares`]).

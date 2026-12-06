@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
+pub mod consultas;
 pub mod esteira;
 pub mod servicos;
 pub mod texto;

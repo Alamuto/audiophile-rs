@@ -12,6 +12,7 @@ pub mod ffmpeg;
 pub mod flac;
 pub mod importar;
 pub mod ja_tenho;
+pub mod metadados;
 pub mod nomes;
 pub mod ogg;
 pub mod opus;

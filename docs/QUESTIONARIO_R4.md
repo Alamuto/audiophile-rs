@@ -82,3 +82,30 @@ dinâmica, mas uma faixa muito dinâmica pode ficar abaixo do alvo). O ReplayGai
 continua sendo o recomendado.
 - a) Ganho limitado pelo pico **(atual)**
 - b) Igual ao Python (`loudnorm`, comprime)
+
+## E. Metadados (R4.5)
+
+**13. Completar metadados ligado ou desligado por padrão.** No Python vinha desligado. Ligado, cada faixa
+convertida para os prontos consulta o MusicBrainz (1 por segundo) e o Cover Art Archive. Só os prontos são
+alterados, nunca a coleção.
+- a) Desligado, liga em `[esteira] completar_metadados` **(atual)**
+- b) Ligado por padrão
+
+**14. O que fazer com as correspondências incertas (< 80%) na esteira.** O hub do Python jogava fora. Aqui
+ficam no pedido (`revisao`) para aprovar depois, uma a uma, pelo `audiophile esteira revisar` (e pela tela,
+na R4.8).
+- a) Guardar para revisar **(atual)**
+- b) Gravar direto mesmo incertas
+- c) Jogar fora, como o Python
+
+**15. Qual álbum quando a música está em vários.** O MusicBrainz devolve gravações diferentes da mesma música
+(a do álbum original, a da trilha sonora, a da coletânea), todas com nota máxima. Fica a primeira, como no
+Python: no teste, "Angel" (Massive Attack) ganhou o álbum da trilha de "π" em vez de "Mezzanine". Quando a
+faixa já tem a tag de álbum, ela decide e isso não acontece.
+- a) Como o Python (a primeira) **(atual)**
+- b) Buscar mais resultados e preferir o álbum original de estúdio, mesmo sendo uma consulta a mais
+
+**16. Letras.** Para cada pronto, `.lrc` ao lado: a da origem, a embutida, ou a do LRCLIB.
+- a) Ligado, com o LRCLIB **(atual)**
+- b) Só as que já existem (sem internet)
+- c) Desligado

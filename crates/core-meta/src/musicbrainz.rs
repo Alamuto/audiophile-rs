@@ -1,7 +1,7 @@
 //! MusicBrainz (metadados por ID) e Cover Art Archive (capas).
 //!
-//! Só consultas por ID ou pelo nome exato do artista. Identificar faixas pelo som (AcoustID) e corrigir
-//! tags é da R4, com revisão antes de gravar (R-D14). Aqui nada vai para os arquivos: tudo fica no banco.
+//! Consultas por ID, pelo nome exato do artista e (R4.5) a busca de gravações e as consultas cruas que o
+//! completar metadados da esteira usa (`core_pipeline::metadados`). Aqui nada vai para os arquivos.
 
 use std::time::Duration;
 
@@ -14,20 +14,150 @@ const BASE: &str = "https://musicbrainz.org/ws/2";
 static RITMO: Ritmo = Ritmo::novo(Duration::from_millis(1100));
 static RITMO_CAA: Ritmo = Ritmo::novo(Duration::from_millis(500));
 
+/// Contato opcional para a identificação junto ao MusicBrainz (a política deles pede um jeito de falar
+/// com quem roda o programa). Só vai se o usuário escrever um (`--contact-info`, configuração).
+static CONTATO: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+pub fn definir_contato(contato: &str) {
+    if let Ok(mut c) = CONTATO.lock() {
+        contato.trim().clone_into(&mut c);
+    }
+}
+
+fn agente_usuario() -> String {
+    let c = CONTATO.lock().map(|c| c.clone()).unwrap_or_default();
+    if c.is_empty() {
+        http::USER_AGENT.to_owned()
+    } else {
+        format!("{} ( {c} )", http::USER_AGENT)
+    }
+}
+
+/// Tentativas extras em erro passageiro (rede, 5xx), com espera de 2 s, 4 s (como o Python).
+const TENTATIVAS: u32 = 2;
+
 fn consultar(caminho: &str, q: &[(&str, &str)]) -> Res<Option<Value>> {
     let mut q = q.to_vec();
     q.push(("fmt", "json"));
-    let mut r = http::get_com_ritmo(&RITMO, &format!("{BASE}/{caminho}"), &q)?;
-    // 503 é como o MusicBrainz diz "devagar": uma segunda tentativa, com folga, antes de desistir
-    if r.status == 503 {
-        std::thread::sleep(Duration::from_secs(3));
-        r = http::get_com_ritmo(&RITMO, &format!("{BASE}/{caminho}"), &q)?;
+    let url = format!("{BASE}/{caminho}");
+    let ua = agente_usuario();
+    let mut tentativa = 0;
+    loop {
+        RITMO.esperar();
+        let r = http::get(&url, &q, &[("User-Agent", ua.as_str())]);
+        let erro = match r {
+            Ok(r) => match r.status {
+                404 | 400 => return Ok(None),
+                _ if r.ok() => return r.json().map(Some),
+                _ => r.erro(),
+            },
+            Err(e) => e,
+        };
+        // 503 é como o MusicBrainz diz "devagar"
+        if tentativa >= TENTATIVAS || !erro.passageiro() {
+            return Err(erro);
+        }
+        tentativa += 1;
+        std::thread::sleep(Duration::from_secs(2 * u64::from(tentativa)));
     }
-    match r.status {
-        404 | 400 => Ok(None),
-        // 503: passou do ritmo (outro programa na mesma rede, por exemplo)
-        _ => r.json_ok().map(Some),
+}
+
+/// Escapa os caracteres especiais do Lucene, como o `musicbrainzngs`.
+pub fn escapar_lucene(texto: &str) -> String {
+    let mut s = String::with_capacity(texto.len());
+    for c in texto.chars() {
+        if r#"+-&|!(){}[]^"~*?:\/"#.contains(c) {
+            s.push('\\');
+        }
+        s.push(c);
     }
+    s
+}
+
+/// A consulta "não estrita" do `musicbrainzngs`: `campo:(valor)` em minúsculas (para "and"/"or" não
+/// virarem operadores), separados por espaço.
+pub fn consulta_lucene(campos: &[(&str, &str)]) -> String {
+    campos
+        .iter()
+        .filter_map(|(k, v)| {
+            let v = escapar_lucene(v.trim()).to_lowercase();
+            (!v.is_empty()).then(|| format!("{k}:({v})"))
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Busca gravações por título, artista e álbum (até 5). A resposta crua (`{"recordings": [...]}`).
+pub fn buscar_gravacoes(titulo: Option<&str>, artista: Option<&str>, album: Option<&str>) -> Res<Value> {
+    let mut campos = Vec::new();
+    if let Some(t) = titulo.filter(|t| !t.trim().is_empty()) {
+        campos.push(("recording", t));
+    }
+    if let Some(a) = artista.filter(|a| !a.trim().is_empty()) {
+        campos.push(("artist", a));
+    }
+    if let Some(a) = album.filter(|a| !a.trim().is_empty()) {
+        campos.push(("release", a));
+    }
+    let q = consulta_lucene(&campos);
+    if q.is_empty() {
+        return Ok(serde_json::json!({"recordings": []}));
+    }
+    Ok(consultar("recording", &[("query", q.as_str()), ("limit", "5")])?
+        .unwrap_or_else(|| serde_json::json!({"recordings": []})))
+}
+
+/// Um lançamento pelo ID com os `inc` pedidos, cru. `Ok(None)`: não existe.
+pub fn lancamento_bruto(mbid: &str, inc: &str) -> Res<Option<Value>> {
+    if !e_mbid(mbid) {
+        return Ok(None);
+    }
+    consultar(&format!("release/{mbid}"), &[("inc", inc)])
+}
+
+/// Uma gravação pelo ID com os `inc` pedidos, crua. `Ok(None)`: não existe.
+pub fn gravacao_bruta(mbid: &str, inc: &str) -> Res<Option<Value>> {
+    if !e_mbid(mbid) {
+        return Ok(None);
+    }
+    consultar(&format!("recording/{mbid}"), &[("inc", inc)])
+}
+
+/// O nome do artista como o MusicBrainz escreve o crédito ("A feat. B"): nome + frase de ligação.
+pub fn creditos(v: &Value) -> String {
+    v.get("artist-credit")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .map(|c| {
+                    let nome = s(c, "name");
+                    let nome = if nome.is_empty() {
+                        c.get("artist").map(|x| s(x, "name")).unwrap_or_default()
+                    } else {
+                        nome
+                    };
+                    nome + &s(c, "joinphrase")
+                })
+                .collect::<String>()
+        })
+        .unwrap_or_default()
+}
+
+/// Baixa uma imagem do Cover Art Archive pela URL. `Ok(None)`: não tem (404 ou não é imagem).
+pub fn capa_url(url: &str) -> Res<Option<(Vec<u8>, String)>> {
+    RITMO_CAA.esperar();
+    let r = http::get(url, &[], &[])?;
+    if r.status == 404 {
+        return Ok(None);
+    }
+    if !r.ok() {
+        return Err(r.erro());
+    }
+    let tipo = r.tipo.split(';').next().unwrap_or("").trim().to_owned();
+    if !tipo.starts_with("image/") || r.corpo.len() < 512 {
+        return Ok(None);
+    }
+    Ok(Some((r.corpo, tipo)))
 }
 
 /// O que interessa de um lançamento.
@@ -234,6 +364,28 @@ pub fn e_mbid(s: &str) -> bool {
 mod testes {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn consulta_como_o_musicbrainzngs() {
+        assert_eq!(
+            consulta_lucene(&[("recording", "Time"), ("artist", "Pink Floyd"), ("release", "")]),
+            "recording:(time) artist:(pink floyd)"
+        );
+        assert_eq!(
+            consulta_lucene(&[("recording", "AC/DC: Live (1992) - Part 1?")]),
+            r"recording:(ac\/dc\: live \(1992\) \- part 1\?)"
+        );
+    }
+
+    #[test]
+    fn credito_com_frase_de_ligacao() {
+        let v = json!({"artist-credit": [
+            {"name": "Jacob Collier", "joinphrase": " & "},
+            {"artist": {"name": "VOCES8"}, "joinphrase": ""}
+        ]});
+        assert_eq!(creditos(&v), "Jacob Collier & VOCES8");
+        assert_eq!(creditos(&json!({})), "");
+    }
 
     #[test]
     fn mbid_valido() {
