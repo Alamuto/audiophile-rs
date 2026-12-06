@@ -1,6 +1,6 @@
 # Questionário do fim da R4
 
-> Em montagem: cresce a cada etapa da R4 e vai para você inteiro no fecho (R4.9).
+> Final: R4.1 a R4.9 (06/12/2026). 31 perguntas, de A a I.
 
 Juntei aqui as decisões que tomei sozinho durante a R4 porque você pediu para não parar a cada etapa.
 Todas já estão no código com a opção marcada **(atual)**. Para responder, basta dizer o número e a letra do
