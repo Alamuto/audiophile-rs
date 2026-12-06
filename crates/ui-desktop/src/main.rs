@@ -59,6 +59,7 @@ fn main() {
     let locais = arg("--portatil")
         .map(|d| engine::Locais::em(std::path::Path::new(&d)))
         .unwrap_or_else(engine::Locais::padrao);
+    let portatil = arg("--portatil").is_some();
     let motor = match engine::Motor::abrir(locais) {
         Ok(m) => m,
         Err(e) => {
@@ -66,6 +67,8 @@ fn main() {
             std::process::exit(1);
         }
     };
+    // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
+    sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
     let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
     if let Some(a) = tokens::recarregar(motor.config().interface.tamanho_texto) {

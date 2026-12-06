@@ -687,7 +687,13 @@ impl Casca {
 
     pub(super) fn campo_servico(&mut self, i: usize, v: &V) -> Div {
         match self.campos_servico.get(i).cloned() {
-            Some(e) => div().flex().child(self.campo(&e, None, v)),
+            Some(e) => {
+                let secreto = matches!(
+                    self.listas.dialogo,
+                    Some(crate::listas::Dialogo::Lastfm | crate::listas::Dialogo::ListenBrainz)
+                );
+                div().flex().child(self.campo_com(&e, None, secreto, v))
+            }
             None => div(),
         }
     }

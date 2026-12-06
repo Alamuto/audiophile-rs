@@ -312,6 +312,11 @@ impl Casca {
                 }
             }
             // R2.7c: faixas com 4 selecionadas e o menu delas
+            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" => {
+                let n = qual.as_bytes()[11] - b'0';
+                self.boas_vindas = Some(0);
+                self.passo_boas_vindas(Some(n as usize));
+            }
             "faixas_sel" => {
                 self.executar(&Acao::Ir(Tela::Faixas), window, cx);
                 let v = self.vista_faixas();
@@ -980,7 +985,14 @@ impl Casca {
         let faltando = itens.iter().filter(|i| i.fi.is_none()).count();
         let troca = self.v("lista_troca", 1.0).clamp(0.0, 1.0);
 
-        let capa = self.mosaico(&itens, inteligente, 132.0, v, cx);
+        let alvo_lado = match self.motor.config().vista.capa_playlist.as_str() {
+            "pequena" => 104.0,
+            "grande" => 184.0,
+            _ => 132.0,
+        };
+        self.alvo("pl_capa_lado", "smooth", alvo_lado);
+        let lado = self.v("pl_capa_lado", alvo_lado);
+        let capa = self.mosaico(&itens, inteligente, lado, v, cx);
         let mut sub = div().flex().items_center().flex_wrap().gap(px(6.0)).child(
             tipo(div(), t().tipo.body).text_color(v.fraco()).child(format!(
                 "{} · {}",
@@ -1063,6 +1075,17 @@ impl Casca {
                 inicio: 0,
             }),
         );
+        // nada que toque (vazia, ou só faixas que sumiram do disco): os dois botões esperam
+        let tocaveis = itens.iter().any(|i| i.fi.is_some());
+        let (tocar, aleatorio) = if tocaveis {
+            (tocar.into_any_element(), aleatorio.into_any_element())
+        } else {
+            let dica = "Nada para tocar nesta playlist ainda";
+            (
+                Self::desligado("pl_tocar_off", tocar, dica).into_any_element(),
+                Self::desligado("pl_aleatorio_off", aleatorio, dica).into_any_element(),
+            )
+        };
         let mut botoes = div()
             .flex()
             .items_center()
@@ -1731,6 +1754,21 @@ impl Casca {
         largura: Option<f32>,
         v: &V,
     ) -> Div {
+        self.campo_com(ent, largura, false, v)
+    }
+
+    /// `secreto`: o campo ganha o olho para mostrar ou esconder o que foi digitado.
+    pub(super) fn campo_com(
+        &self,
+        ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
+        largura: Option<f32>,
+        secreto: bool,
+        v: &V,
+    ) -> Div {
+        let mut entrada = Input::new(ent).appearance(false).bordered(false);
+        if secreto {
+            entrada = entrada.mask_toggle();
+        }
         let d = div()
             .h(px(36.0))
             .px(px(12.0))
@@ -1740,12 +1778,7 @@ impl Casca {
             .border_color(v.borda())
             .flex()
             .items_center()
-            .child(
-                div()
-                    .flex_1()
-                    .min_w_0()
-                    .child(Input::new(ent).appearance(false).bordered(false)),
-            );
+            .child(div().flex_1().min_w_0().child(entrada));
         match largura {
             Some(w) => d.w(px(w)).flex_none(),
             None => d.flex_1().min_w_0(),

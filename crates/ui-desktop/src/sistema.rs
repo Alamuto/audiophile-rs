@@ -94,6 +94,97 @@ pub const MOD_WIN: u32 = 0x8;
 /// `Ctrl+Alt+Espaço` → (modificadores, tecla virtual do Windows). Aceita nomes em português e em
 /// inglês. Exige ao menos um modificador (um atalho global sem modificador roubaria a tecla de todos
 /// os programas).
+/// Identidade do app para o Windows (AUMID). O painel de mídia, as notificações e a barra de tarefas
+/// mostram "Audiophile" e o disco roxo em vez do nome do executável.
+pub const AUMID: &str = "Audiophile.Desktop";
+
+/// Diz ao Windows quem é este processo. `icone_em`: onde gravar o ícone e registrar o nome em
+/// `HKCU\Software\Classes\AppUserModelId` (nada no modo portátil, para não apontar o registro
+/// para uma pasta que pode sumir).
+#[cfg(windows)]
+pub fn registrar_identidade(icone_em: Option<&std::path::Path>) {
+    use windows::Win32::System::Registry::{
+        HKEY, HKEY_CURRENT_USER, KEY_WRITE, REG_OPTION_NON_VOLATILE, REG_SZ, RegCloseKey, RegCreateKeyExW,
+        RegSetValueExW,
+    };
+    use windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
+    use windows::core::{HSTRING, PCWSTR};
+    unsafe {
+        let _ = SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(AUMID));
+    }
+    let Some(pasta) = icone_em else { return };
+    let icone = pasta.join("audiophile.png");
+    if !icone.exists() {
+        let lado = 256;
+        let px = desenhar_icone_cor(lado, [124, 92, 255]);
+        if let Some(img) = image::RgbaImage::from_raw(lado, lado, px) {
+            let _ = std::fs::create_dir_all(pasta);
+            if let Err(e) = img.save(&icone) {
+                tracing::warn!("ícone do app: {e}");
+            }
+        }
+    }
+    let chave = HSTRING::from(format!(r"Software\Classes\AppUserModelId\{AUMID}"));
+    let mut h = HKEY::default();
+    unsafe {
+        if RegCreateKeyExW(
+            HKEY_CURRENT_USER,
+            PCWSTR(chave.as_ptr()),
+            None,
+            None,
+            REG_OPTION_NON_VOLATILE,
+            KEY_WRITE,
+            None,
+            &mut h,
+            None,
+        )
+        .is_err()
+        {
+            return;
+        }
+        let gravar = |nome: &str, valor: &str| {
+            let n = HSTRING::from(nome);
+            let v: Vec<u16> = valor.encode_utf16().chain(std::iter::once(0)).collect();
+            let bytes = std::slice::from_raw_parts(v.as_ptr() as *const u8, v.len() * 2);
+            let _ = RegSetValueExW(h, PCWSTR(n.as_ptr()), None, REG_SZ, Some(bytes));
+        };
+        gravar("DisplayName", "Audiophile");
+        gravar("IconUri", &icone.to_string_lossy());
+        gravar("IconBackgroundColor", "FF1E1B2E");
+        let _ = RegCloseKey(h);
+    }
+}
+
+#[cfg(not(windows))]
+pub fn registrar_identidade(_: Option<&std::path::Path>) {}
+
+/// Põe (ou tira) a janela por cima das outras, sem mexer no tamanho nem no foco.
+#[cfg(windows)]
+pub fn por_cima(hwnd: isize, sim: bool) {
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::UI::WindowsAndMessaging::{
+        HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetWindowPos,
+    };
+    if hwnd == 0 {
+        return;
+    }
+    let depois = if sim { HWND_TOPMOST } else { HWND_NOTOPMOST };
+    unsafe {
+        let _ = SetWindowPos(
+            HWND(hwnd as *mut _),
+            Some(depois),
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+        );
+    }
+}
+
+#[cfg(not(windows))]
+pub fn por_cima(_: isize, _: bool) {}
+
 pub fn interpretar_atalho(s: &str) -> Option<(u32, u32)> {
     let mut mods = 0;
     let mut tecla = None;
@@ -153,7 +244,11 @@ fn tecla_virtual(p: &str) -> Option<u32> {
 /// Desenha o ícone da bandeja (um disco com sulcos), em RGBA, com borda suavizada. `claro`: branco,
 /// para a barra de tarefas escura (o padrão do Windows 11); senão, quase preto.
 pub fn desenhar_icone(lado: u32, claro: bool) -> Vec<u8> {
-    let (r, g, b) = if claro { (255u8, 255u8, 255u8) } else { (24, 24, 28) };
+    desenhar_icone_cor(lado, if claro { [255, 255, 255] } else { [24, 24, 28] })
+}
+
+/// O mesmo disco numa cor qualquer (o ícone do app no painel de mídia do Windows).
+pub fn desenhar_icone_cor(lado: u32, [r, g, b]: [u8; 3]) -> Vec<u8> {
     let c = lado as f32 / 2.0;
     let raio = c - 0.5;
     let mut px = vec![0u8; (lado * lado * 4) as usize];

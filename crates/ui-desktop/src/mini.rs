@@ -40,6 +40,7 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
         return;
     }
     me.principal = Some(window.window_handle());
+    me.mini_topo = None;
     let casca = cx.entity();
     let origem = cx
         .primary_display()

@@ -149,12 +149,17 @@ impl Casca {
             let ph = ph.to_owned();
             cx.new(|cx| InputState::new(window, cx).placeholder(ph))
         };
+        // chaves e tokens aparecem como pontinhos; o olho no campo mostra quando a pessoa quer conferir
+        let secreto = |ph: &str, window: &mut Window, cx: &mut Context<Self>| {
+            let ph = ph.to_owned();
+            cx.new(|cx| InputState::new(window, cx).placeholder(ph).masked(true))
+        };
         self.campos_servico = match &d {
             Dialogo::Lastfm => vec![
-                novo("Chave da API (32 letras e números)", window, cx),
-                novo("Segredo compartilhado", window, cx),
+                secreto("Chave da API (32 letras e números)", window, cx),
+                secreto("Segredo compartilhado", window, cx),
             ],
-            Dialogo::ListenBrainz => vec![novo("Token do usuário", window, cx)],
+            Dialogo::ListenBrainz => vec![secreto("Token do usuário", window, cx)],
             Dialogo::Discord => {
                 let e = novo("ID do aplicativo (só números)", window, cx);
                 let atual = self.motor.config().discord.id_aplicativo;

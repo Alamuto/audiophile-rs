@@ -175,6 +175,8 @@ pub enum Acao {
     Proxima,
     Anterior,
     Parar,
+    /// Boas-vindas: vai ao passo (ou fecha com `None`, marcando como vistas).
+    BoasVindas(Option<usize>),
     /// Ctrl+J: a lista de faixas rola até a que está tocando.
     IrParaTocando,
     AlternarAleatorio,
@@ -447,6 +449,11 @@ pub struct Casca {
     /// colunas das grades no último quadro (para as setas para cima e para baixo)
     pub colunas: HashMap<Tela, usize>,
     pub tique_agendado: bool,
+    /// Passo das boas-vindas abertas (0 a 2), ou fechadas.
+    pub boas_vindas: Option<usize>,
+    pub boas_vindas_fechando: bool,
+    /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
+    pub mini_topo: Option<bool>,
     /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
     pub espectro: Vec<f32>,
     pub espectro_t: Option<Instant>,
@@ -586,6 +593,9 @@ impl Casca {
             let _ = tx.try_send(e);
         });
         let cfg = motor.config();
+        let abrir_boas_vindas = !cfg.interface.boas_vindas
+            && cfg.biblioteca.pastas.is_empty()
+            && motor.contagens().is_ok_and(|c| c.faixas == 0);
         player.definir_volume(f32::from(cfg.audio.volume.min(100)) / 100.0);
         player.definir_exclusivo(cfg.audio.exclusivo);
         player.definir_manter_taxa(cfg.audio.manter_taxa);
@@ -759,6 +769,10 @@ impl Casca {
             cursor_visivel: false,
             colunas: HashMap::new(),
             tique_agendado: false,
+            // só para quem chega de mãos vazias: sem pastas e sem nada no banco
+            boas_vindas: abrir_boas_vindas.then_some(0),
+            boas_vindas_fechando: false,
+            mini_topo: None,
             espectro: vec![0.0; BANDAS_VIS],
             espectro_t: None,
             listas: crate::listas::Listas {
@@ -1399,6 +1413,7 @@ impl Casca {
             }
             Acao::Anterior => self.player.anterior(),
             Acao::Parar => self.player.parar(),
+            Acao::BoasVindas(passo) => self.passo_boas_vindas(*passo),
             Acao::IrParaTocando => {
                 if self.atual.is_none() {
                     self.avisar("Nada tocando agora.", false);

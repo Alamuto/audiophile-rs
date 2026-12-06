@@ -21,6 +21,7 @@ use crate::assets::icone;
 use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
 
+mod boas_vindas;
 mod colecao;
 pub use colecao::COLUNAS;
 mod config;
@@ -377,6 +378,25 @@ impl Casca {
                 }),
             )
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+    }
+
+    /// Um botão que não age agora: esmaecido, com o cursor de "não pode" e uma dica do porquê.
+    /// Uma película por cima segura o clique e o hover do botão de baixo.
+    fn desligado(id: &'static str, b: impl IntoElement, dica: &'static str) -> Stateful<Div> {
+        div()
+            .id(id)
+            .relative()
+            .flex_none()
+            .opacity(0.42)
+            .child(b)
+            .child(
+                div()
+                    .absolute()
+                    .inset_0()
+                    .occlude()
+                    .cursor(gpui_kit::CursorStyle::OperationNotAllowed),
+            )
+            .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
     }
 
     fn kbd(texto: &str, v: &V) -> Div {
@@ -1788,6 +1808,7 @@ impl Render for Casca {
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
         let dialogo = self.dialogo_vista(&v, largura, altura, cx);
         let suspenso = self.suspenso_vista(&v, largura, altura, cx);
+        let boas_vindas = self.boas_vindas_vista(&v, largura, cx);
 
         let mut raiz = div()
             .size_full()
@@ -1804,6 +1825,14 @@ impl Render for Casca {
                     return;
                 }
                 let k = &ev.keystroke;
+                // boas-vindas por cima de tudo: Esc pula (o resto espera)
+                if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.listas.dialogo.is_none() {
+                    if k.key == "escape" {
+                        me.passo_boas_vindas(None);
+                        cx.notify();
+                    }
+                    return;
+                }
                 // menu suspenso e diálogos de playlist: Esc fecha, Enter confirma; o resto é do campo
                 if me.listas.suspenso.is_some() && !me.listas.suspenso_fechando && k.key == "escape" {
                     me.fechar_suspenso();
@@ -1967,6 +1996,9 @@ impl Render for Casca {
         }
         if let Some(pal) = paleta {
             raiz = raiz.child(pal);
+        }
+        if let Some(b) = boas_vindas {
+            raiz = raiz.child(b);
         }
         if let Some(a) = aviso {
             raiz = raiz.child(a);

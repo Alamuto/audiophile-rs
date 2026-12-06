@@ -24,7 +24,7 @@ pub fn juntar(campo: &str) -> String {
     }
 }
 
-fn hwnd_de(window: &Window) -> isize {
+pub(crate) fn hwnd_de(window: &Window) -> isize {
     use raw_window_handle::{HasWindowHandle, RawWindowHandle};
     match HasWindowHandle::window_handle(window).map(|h| h.as_raw()) {
         Ok(RawWindowHandle::Win32(h)) => h.hwnd.get(),

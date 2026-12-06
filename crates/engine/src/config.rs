@@ -87,6 +87,8 @@ pub struct Interface {
     pub visualizador_estilo: String,
     /// Quadros por segundo do visualizador: 10, 30 ou 60 (`audioVisualizerFrameRate`).
     pub visualizador_fps: u32,
+    /// As boas-vindas já foram vistas (ou puladas); sem isso e sem pastas, elas abrem.
+    pub boas_vindas: bool,
 }
 
 /// Como as listas da coleção aparecem (Dopamine: `albumCoverSize`, `useCompactTrackListView`,
@@ -96,6 +98,9 @@ pub struct Interface {
 pub struct Vista {
     /// Tamanho das capas nas grades: `pequena`, `media` ou `grande`.
     pub capa: String,
+    /// Tamanho da capa (mosaico) no detalhe da playlist: `pequena`, `media` ou `grande`
+    /// (Dopamine: `playlistCoverSize`).
+    pub capa_playlist: String,
     /// Linhas baixas e sem miniatura na lista de faixas.
     pub faixas_compactas: bool,
     /// Colunas visíveis na lista de faixas, na ordem (`artista`, `album`, `ano`, `qualidade`,
@@ -111,6 +116,7 @@ impl Default for Vista {
     fn default() -> Self {
         Self {
             capa: "media".into(),
+            capa_playlist: "media".into(),
             faixas_compactas: false,
             colunas_faixas: ["artista", "album", "qualidade", "nota", "duracao"]
                 .map(String::from)
@@ -133,6 +139,10 @@ pub struct Tocando {
     pub letra_palavra: bool,
     /// Escala da letra, de 0,8 a 1,4.
     pub letra_tamanho: f32,
+    /// O miniplayer fica por cima das outras janelas (Dopamine: `miniPlayerAlwaysOnTop`).
+    pub mini_no_topo: bool,
+    /// O miniplayer não se arrasta (`miniPlayerLockPosition`).
+    pub mini_travado: bool,
 }
 
 impl Default for Tocando {
@@ -143,6 +153,8 @@ impl Default for Tocando {
             controles_sempre: false,
             letra_palavra: true,
             letra_tamanho: 1.0,
+            mini_no_topo: true,
+            mini_travado: false,
         }
     }
 }
@@ -183,6 +195,7 @@ impl Default for Interface {
             visualizador: true,
             visualizador_estilo: "chamas".into(),
             visualizador_fps: 30,
+            boas_vindas: false,
         }
     }
 }

@@ -948,7 +948,8 @@ impl Casca {
     }
 
     /// Destaque: o do tema, o do Windows ou uma das cores fixas. Bolinhas com anel no escolhido.
-    fn linha_destaque(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    /// As bolinhas de cor do destaque (Configurações e boas-vindas) e o nome do escolhido.
+    pub(super) fn bolinhas_destaque(&mut self, _v: &V, cx: &mut Context<Self>) -> (Div, String) {
         let atual = self.motor.config().interface.acento;
         let padrao = crate::tokens::padrao().acento_padrao;
         let mut opcoes: Vec<(String, String, Cor, Option<&'static str>)> = vec![
@@ -1014,6 +1015,11 @@ impl Casca {
                     })),
             );
         }
+        (fila, nome_atual)
+    }
+
+    fn linha_destaque(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+        let (fila, nome_atual) = self.bolinhas_destaque(v, cx);
         let capa_manda = self.cor_da_capa && self.atual.is_some();
         let sub = if capa_manda {
             format!("Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada")
@@ -1643,6 +1649,25 @@ impl Casca {
             v,
             cx,
         );
+        let i_pl = CAPAS
+            .iter()
+            .position(|(k, _)| *k == cfg.vista.capa_playlist)
+            .unwrap_or(1);
+        let op: Vec<(&'static str, &'static str)> = CAPAS.iter().map(|(_, n)| ("list-music", *n)).collect();
+        let ac = CAPAS.iter().map(|(k, _)| c(AcaoConfig::CapaPlaylist(k))).collect();
+        let seg = self
+            .segmentos("capa_pl", &op, i_pl, 104.0, ac, v, cx)
+            .into_any_element();
+        let capa_pl = self.linha_cfg(
+            "cfg_capa_pl",
+            "list-music",
+            "Capa das playlists",
+            "O mosaico no alto de cada playlist aberta",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
         let compactas = self.op_cfg(
             "cfg_compactas",
             "rows-3",
@@ -1746,7 +1771,7 @@ impl Casca {
             v,
             cx,
         );
-        vec![capas, compactas, colunas, aprox, dup, pular, lembrar]
+        vec![capas, capa_pl, compactas, colunas, aprox, dup, pular, lembrar]
     }
 
     fn blocos_reproducao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
@@ -2063,6 +2088,24 @@ impl Casca {
             v,
             cx,
         );
+        let topo = self.op_cfg(
+            "cfg_mini_topo",
+            "pin",
+            "Sempre por cima",
+            "O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca",
+            Chave::MiniNoTopo,
+            v,
+            cx,
+        );
+        let travado = self.op_cfg(
+            "cfg_mini_trava",
+            "lock",
+            "Travar a posição",
+            "O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer",
+            Chave::MiniTravado,
+            v,
+            cx,
+        );
         vec![
             Bloco {
                 titulo: "Tocando agora",
@@ -2075,6 +2118,10 @@ impl Casca {
             Bloco {
                 titulo: "Avaliação",
                 linhas: vec![estrelas, amei, gravar],
+            },
+            Bloco {
+                titulo: "Miniplayer",
+                linhas: vec![topo, travado],
             },
         ]
     }

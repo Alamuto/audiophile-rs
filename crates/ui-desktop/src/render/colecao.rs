@@ -1862,7 +1862,12 @@ impl Casca {
                 aleatorio: true,
             },
         );
-        let controles = vec![self.campo_filtro(v).into_any_element(), tocar.into_any_element()];
+        let tocar = if ids.is_empty() {
+            Self::desligado("fx_tocar_off", tocar, "Nenhuma faixa com esse filtro").into_any_element()
+        } else {
+            tocar.into_any_element()
+        };
+        let controles = vec![self.campo_filtro(v).into_any_element(), tocar];
         let topo = self.topo("Faixas", sub, controles, p, v);
         let vista_cfg = self.motor.config().vista;
         let compacta = vista_cfg.faixas_compactas;

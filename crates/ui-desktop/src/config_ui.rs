@@ -97,6 +97,8 @@ pub enum Chave {
     PularParaTocando,
     LembrarRolagem,
     BarraOnda,
+    MiniNoTopo,
+    MiniTravado,
     BarrasGrossas,
     Visualizador,
     /// Coluna visível na lista de faixas (chave de `COLUNAS`).
@@ -127,6 +129,8 @@ impl Chave {
             Chave::PularParaTocando => c.vista.pular_para_tocando,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem,
             Chave::BarraOnda => c.interface.barra_onda,
+            Chave::MiniNoTopo => c.tocando.mini_no_topo,
+            Chave::MiniTravado => c.tocando.mini_travado,
             Chave::BarrasGrossas => c.interface.barras_grossas,
             Chave::Visualizador => c.interface.visualizador,
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
@@ -159,6 +163,8 @@ impl Chave {
             Chave::PularParaTocando => c.vista.pular_para_tocando = v,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem = v,
             Chave::BarraOnda => c.interface.barra_onda = v,
+            Chave::MiniNoTopo => c.tocando.mini_no_topo = v,
+            Chave::MiniTravado => c.tocando.mini_travado = v,
             Chave::BarrasGrossas => c.interface.barras_grossas = v,
             Chave::Visualizador => c.interface.visualizador = v,
             Chave::Coluna(k) => {
@@ -346,6 +352,8 @@ pub enum AcaoConfig {
     AbrirTemas,
     /// `pequena`, `media` ou `grande`.
     Capa(&'static str),
+    /// Tamanho do mosaico da playlist.
+    CapaPlaylist(&'static str),
     /// Estilo do visualizador (`chamas`, `linhas`, `barras`).
     EstiloVis(&'static str),
     /// Quadros por segundo do visualizador.
@@ -716,6 +724,10 @@ impl Casca {
             AcaoConfig::FpsVis(f) => {
                 let f = *f;
                 let _ = self.motor.mudar_config(|c| c.interface.visualizador_fps = f);
+            }
+            AcaoConfig::CapaPlaylist(t) => {
+                let t = (*t).to_owned();
+                let _ = self.motor.mudar_config(|c| c.vista.capa_playlist = t);
             }
             AcaoConfig::Capa(t) => {
                 let t = (*t).to_owned();
