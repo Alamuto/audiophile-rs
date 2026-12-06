@@ -29,6 +29,7 @@ A conta das linhas está em `paridade.md`. Das 176 linhas da R2: **119 feitas, 5
 
 - Saída WASAPI exclusiva bit-perfect, com o caminho do sinal à vista.
 - Letra sincronizada palavra por palavra.
+- Importação de perfis do AutoEQ no equalizador (arquivo, colar ou soltar).
 - Pacotes de tema com recarga ao vivo e galeria com prévia.
 - Paleta de comandos (Ctrl+K) que atravessa telas, ações e configurações.
 - Busca aproximada e "esconder repetidas" em Faixas.

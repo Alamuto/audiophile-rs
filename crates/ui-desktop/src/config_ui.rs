@@ -265,6 +265,21 @@ impl Ajuste {
     }
 }
 
+/// O aviso depois de importar: o nome, e quando for o caso, o quanto as bandas ficam longe do
+/// perfil e os filtros deixados de fora.
+pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
+    let mut t = format!("AutoEQ de “{nome}” aplicado");
+    if p.erro_db >= 0.75 {
+        t.push_str(&format!("; as 10 bandas ficam a ±{:.1} dB do perfil", p.erro_db).replace('.', ","));
+    }
+    match p.ignorados {
+        0 => {}
+        1 => t.push_str("; 1 filtro que não cabe em bandas ficou de fora"),
+        n => t.push_str(&format!("; {n} filtros que não cabem em bandas ficaram de fora")),
+    }
+    t
+}
+
 /// Bandas do equalizador (Hz).
 pub const BANDAS: [&str; 10] = ["31", "62", "125", "250", "500", "1k", "2k", "4k", "8k", "16k"];
 
@@ -345,6 +360,12 @@ pub enum AcaoConfig {
     MenuPredefinido,
     Predefinido(usize),
     ZerarEq,
+    /// Menu do AutoEQ: abrir um arquivo ou colar o texto.
+    MenuAutoEq,
+    AutoEqArquivo,
+    AutoEqColar,
+    /// Um arquivo do AutoEQ escolhido ou solto no cartão.
+    AutoEqDe(PathBuf),
     NovoItem(Lista),
     TirarItem(Lista, usize),
     /// Abre a captura de um atalho global (índice em `ATALHOS`).
@@ -640,6 +661,51 @@ impl Casca {
                 }
                 self.fechar_suspenso();
             }
+            AcaoConfig::MenuAutoEq => {
+                let itens = vec![
+                    crate::listas::ItemSuspenso::novo(
+                        "folder-open",
+                        "Abrir arquivo do AutoEQ…",
+                        crate::app::Acao::Config(AcaoConfig::AutoEqArquivo),
+                    ),
+                    crate::listas::ItemSuspenso::novo(
+                        "clipboard-paste",
+                        "Colar perfil do AutoEQ",
+                        crate::app::Acao::Config(AcaoConfig::AutoEqColar),
+                    ),
+                ];
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x - 230.0, y + 14.0, 250.0);
+            }
+            AcaoConfig::AutoEqArquivo => {
+                self.fechar_suspenso();
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: true,
+                    directories: false,
+                    multiple: false,
+                    prompt: Some("Importar".into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let Ok(Ok(Some(arqs))) = rx.await else { return };
+                    let Some(arq) = arqs.into_iter().next() else { return };
+                    let _ = this.update(cx, |me, cx| {
+                        me.importar_autoeq_de(&arq);
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoConfig::AutoEqColar => {
+                self.fechar_suspenso();
+                match cx.read_from_clipboard().and_then(|c| c.text()) {
+                    Some(t) if !t.trim().is_empty() => self.aplicar_autoeq(&t, "perfil colado"),
+                    _ => self.avisar(
+                        "A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.",
+                        true,
+                    ),
+                }
+            }
+            AcaoConfig::AutoEqDe(arq) => self.importar_autoeq_de(&arq.clone()),
             AcaoConfig::ZerarEq => {
                 let _ = self.motor.mudar_config(|c| {
                     c.audio.equalizador = vec![0.0; 10];
@@ -876,6 +942,40 @@ impl Casca {
         }
     }
 
+    fn importar_autoeq_de(&mut self, arq: &std::path::Path) {
+        match std::fs::read(arq) {
+            Ok(b) => {
+                let nome = core_audio::autoeq::nome_do_arquivo(&arq.to_string_lossy());
+                self.aplicar_autoeq(&String::from_utf8_lossy(&b), &nome);
+            }
+            Err(e) => self.avisar(format!("Não consegui abrir o arquivo: {e}"), true),
+        }
+    }
+
+    /// Ajusta as 10 bandas ao perfil do AutoEQ e liga o equalizador.
+    pub fn aplicar_autoeq(&mut self, texto: &str, nome: &str) {
+        let p = match core_audio::autoeq::ler(texto) {
+            Ok(p) => p,
+            Err(e) => {
+                self.avisar(format!("Não deu para ler o perfil: {e}."), true);
+                return;
+            }
+        };
+        let r = self.motor.mudar_config(|c| {
+            c.audio.equalizador = p.ganhos.to_vec();
+            c.audio.eq_predefinido = format!("AutoEQ · {nome}");
+            c.audio.eq_ligado = true;
+        });
+        if let Err(e) = r {
+            self.avisar(format!("Não deu para gravar: {e}"), true);
+            return;
+        }
+        self.animar_bandas();
+        aplicar_audio(&self.player, &self.motor.config().audio);
+        self.tocar_som(Som::Chegou);
+        self.avisar(texto_autoeq(&p, nome), false);
+    }
+
     fn animar_bandas(&mut self) {
         let c = self.motor.config();
         for i in 0..10 {
@@ -1076,5 +1176,17 @@ mod testes {
         assert_eq!(c.interface.telas_ocultas, vec!["generos".to_owned()]);
         Chave::Tela("generos").mudar(&mut c, true);
         assert!(c.interface.telas_ocultas.is_empty());
+    }
+
+    #[test]
+    fn aviso_do_autoeq_conta_o_que_importa() {
+        let mut p = core_audio::autoeq::ler("Filter 1: ON PK Fc 1000 Hz Gain 3 dB Q 1.41").unwrap();
+        assert_eq!(texto_autoeq(&p, "HD 600"), "AutoEQ de “HD 600” aplicado");
+        p.erro_db = 1.14;
+        p.ignorados = 2;
+        assert_eq!(
+            texto_autoeq(&p, "HD 600"),
+            "AutoEQ de “HD 600” aplicado; as 10 bandas ficam a ±1,1 dB do perfil; 2 filtros que não cabem em bandas ficaram de fora"
+        );
     }
 }

@@ -338,6 +338,13 @@ impl Casca {
                         self.executar(&cfg(AcaoConfig::Secao(Secao::Sistema)), window, cx);
                         self.executar(&cfg(AcaoConfig::Atalho(0)), window, cx);
                     }
+                    // `cfg_autoeq:ARQUIVO`: importa o perfil e mostra o equalizador
+                    _ if q.starts_with("cfg_autoeq:") => {
+                        self.busca_config
+                            .update(cx, |i, cx| i.set_value("equalizador", window, cx));
+                        let arq = std::path::PathBuf::from(&q["cfg_autoeq:".len()..]);
+                        self.executar(&cfg(AcaoConfig::AutoEqDe(arq)), window, cx);
+                    }
                     // `cfg_busca` ou `cfg_busca:texto`
                     _ if q.starts_with("cfg_busca") => {
                         let texto = q.split_once(':').map_or("crossfade", |(_, t)| t).to_owned();

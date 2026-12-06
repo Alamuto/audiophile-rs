@@ -1,5 +1,6 @@
 //! Motor de áudio: decodificação em fluxo, DSP, fila sem intervalo, crossfade e saída WASAPI.
 
+pub mod autoeq;
 pub mod decodificar;
 pub mod dsp;
 pub mod fila;

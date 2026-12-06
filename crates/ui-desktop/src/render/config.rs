@@ -9,6 +9,19 @@ fn c(a: AcaoConfig) -> Acao {
     Acao::Config(a)
 }
 
+/// Valor de uma banda acima do trilho: inteiro quando é inteiro, senão uma casa ("+6,5",
+/// "-0,3"); zero sem sinal.
+fn rotulo_banda(v: f32) -> String {
+    let d = (v * 10.0).round() / 10.0;
+    if d == 0.0 {
+        "0".into()
+    } else if d.fract() == 0.0 {
+        format!("{d:+.0}")
+    } else {
+        format!("{d:+.1}").replace('.', ",")
+    }
+}
+
 /// Curva do equalizador: Catmull-Rom pelos centros dos botões (passa exatamente por eles),
 /// traço fino e preenchimento em degradê do traço até o zero.
 fn pintar_curva_eq(pontos: &[(gpui_kit::Bounds<gpui_kit::Pixels>, f32)], cor: Cor, w: &mut Window) {
@@ -572,7 +585,7 @@ impl Casca {
                 tipo(div(), t().tipo.caption)
                     .font_features(tnum())
                     .text_color(if valor.abs() > 0.01 { v.texto() } else { v.tenue() })
-                    .child(format!("{:+.0}", valor).replace("+0", "0")),
+                    .child(rotulo_banda(valor)),
             )
             .child(
                 div()
@@ -2056,6 +2069,22 @@ impl Casca {
             cx,
             c(AcaoConfig::ZerarEq),
         );
+        let autoeq = self.botao(
+            "cfg_eq_autoeq",
+            Some("headphones"),
+            "AutoEQ",
+            false,
+            v,
+            cx,
+            c(AcaoConfig::MenuAutoEq),
+        )
+        // o menu abre embaixo do botão, no ponto do clique
+        .on_mouse_down(
+            MouseButton::Left,
+            cx.listener(|me, e: &MouseDownEvent, _, _| {
+                me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
+            }),
+        );
         let mut colunas = Vec::with_capacity(10);
         for i in 0..10 {
             colunas.push(self.banda(i, eq_ligado, v, cx));
@@ -2097,9 +2126,32 @@ impl Casca {
                     .flex_col()
                     .gap(px(14.0))
                     .opacity(if eq_ligado { 1.0 } else { 0.6 })
-                    .child(div().flex().items_center().gap(px(8.0)).child(pre).child(zerar))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(8.0))
+                            .child(pre)
+                            .child(zerar)
+                            .child(div().flex_1())
+                            .child(autoeq),
+                    )
                     .child(bandas),
             )
+            // soltar um .txt do AutoEQ em cima do cartão importa o perfil
+            .id("cfg_eq_soltar")
+            .rounded(px(12.0))
+            .border_2()
+            .border_color(gpui_kit::transparent_black())
+            .drag_over::<gpui_kit::ExternalPaths>({
+                let borda = v.acento;
+                move |s, _, _, _| s.border_color(hsla(com_alfa(borda, 0.8))).bg(hsla(com_alfa(borda, 0.06)))
+            })
+            .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+                if let Some(arq) = p.paths().first() {
+                    me.executar(&c(AcaoConfig::AutoEqDe(arq.clone())), w, cx);
+                }
+            }))
             .into_any_element();
 
         vec![

@@ -1431,7 +1431,8 @@ impl Casca {
                 .items_start()
                 .gap(px(10.0))
                 .child(ico(if a.erro { "circle-alert" } else { "check" }, 18.0, hsla(cor_a)))
-                .child(tipo(div(), t().tipo.callout).child(a.texto.clone()))
+                // min_w_0: sem ele o texto não quebra e vaza do aviso
+                .child(tipo(div().flex_1().min_w_0(), t().tipo.callout).child(a.texto.clone()))
                 .into_any_element(),
         )
     }
