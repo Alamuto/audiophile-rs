@@ -1049,6 +1049,91 @@ impl Casca {
     }
 
     /// A linha da playlist recém-criada (ou que ganhou faixas) acende no acento e apaga devagar.
+    /// Teclado na tela de playlists: ↑/↓ andam nas faixas, ←/→ trocam de playlist (na ordem da
+    /// árvore), Enter toca a partir da faixa, Delete tira a faixa (playlists guardadas).
+    /// `false` quando a tecla não é desta tela.
+    pub fn tecla_playlists(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if self.tela != Tela::Playlists || self.menu.is_some() || self.listas.dialogo.is_some() {
+            return false;
+        }
+        if matches!(tecla, "left" | "right") {
+            let ordem: Vec<i64> = self
+                .listas
+                .arvore()
+                .into_iter()
+                .filter_map(|(_, n)| match n {
+                    NoArvore::Playlist(id) => Some(id),
+                    NoArvore::Pasta(_) => None,
+                })
+                .collect();
+            if ordem.is_empty() {
+                return false;
+            }
+            let i = self.listas.sel.and_then(|s| ordem.iter().position(|&x| x == s));
+            let j = match (i, tecla) {
+                (None, _) => 0,
+                (Some(i), "left") => i.saturating_sub(1),
+                (Some(i), _) => (i + 1).min(ordem.len() - 1),
+            };
+            if Some(j) != i {
+                self.executar_lista(&AcaoLista::Selecionar(ordem[j]), window, cx);
+                self.cursor.remove(&Tela::Playlists);
+            }
+            return true;
+        }
+        let n = self.listas.itens.len();
+        if n == 0 {
+            return false;
+        }
+        let c = self.cursor.get(&Tela::Playlists).copied().unwrap_or(0).min(n - 1);
+        match tecla {
+            "enter" if self.cursor_visivel => {
+                self.executar_lista(
+                    &AcaoLista::Tocar {
+                        aleatorio: false,
+                        inicio: c,
+                    },
+                    window,
+                    cx,
+                );
+                return true;
+            }
+            "delete" if self.cursor_visivel => {
+                let guardada = self.listas.selecionada().is_some_and(|p| p.regras.trim().is_empty());
+                if guardada {
+                    self.executar_lista(&AcaoLista::RemoverPosicoes(vec![c]), window, cx);
+                    let n = self.listas.itens.len();
+                    if n > 0 {
+                        self.cursor.insert(Tela::Playlists, c.min(n - 1));
+                    }
+                }
+                return guardada;
+            }
+            _ => {}
+        }
+        let novo = if !self.cursor_visivel {
+            c
+        } else {
+            match tecla {
+                "down" => (c + 1).min(n - 1),
+                "up" => c.saturating_sub(1),
+                "home" => 0,
+                "end" => n - 1,
+                "pagedown" => (c + 10).min(n - 1),
+                "pageup" => c.saturating_sub(10),
+                _ => return false,
+            }
+        };
+        if !matches!(tecla, "down" | "up" | "home" | "end" | "pagedown" | "pageup") {
+            return false;
+        }
+        self.cursor_visivel = true;
+        self.cursor.insert(Tela::Playlists, novo);
+        self.rolagem("playlist")
+            .scroll_to_item(novo, gpui_kit::ScrollStrategy::Nearest);
+        true
+    }
+
     pub fn marcar_destaque(&mut self, id: i64) {
         self.listas.destaque = Some((id, Instant::now()));
         self.mola("destaque", || crate::mola::Mola::de("gentle", 0.0))

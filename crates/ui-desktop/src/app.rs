@@ -472,6 +472,8 @@ pub struct Casca {
     pub sistema: Option<crate::sistema::Sistema>,
     /// a janela principal no Windows (esconder na bandeja, mostrar de volta)
     pub hwnd: isize,
+    /// Há faixas sendo arrastadas (mostra o painel de soltar numa playlist).
+    pub arrasto_faixas: Rc<std::cell::Cell<bool>>,
     /// A janela abriu com a barra de título do Windows (a opção só vale ao reabrir).
     pub barra_sistema: bool,
     /// A capa posta no ícone da janela agora (hash), para não refazer à toa.
@@ -793,6 +795,7 @@ impl Casca {
             abrir_inicial: None,
             sistema: None,
             hwnd: 0,
+            arrasto_faixas: Rc::default(),
             barra_sistema: motor_barra_sistema,
             icone_capa: None,
             artistas_info: HashMap::new(),

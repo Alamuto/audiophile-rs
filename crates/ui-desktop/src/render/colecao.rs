@@ -607,6 +607,14 @@ impl Casca {
 
     /// Cartão de álbum: sobe e ganha sombra no hover; o botão de tocar aparece sobre a capa.
     fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let el = self.cartao_album_base(ai, w, v, cx);
+        let Some(c) = self.colecao.clone() else { return el };
+        let a = &c.albuns[ai];
+        let caminhos = a.faixas.iter().map(|&i| c.faixas[i].caminho.clone()).collect();
+        self.arrastavel(el, caminhos, a.titulo.clone(), v)
+    }
+
+    fn cartao_album_base(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let Some(c) = self.colecao.clone() else {
             return div().id(("alb", ai));
         };
@@ -965,7 +973,26 @@ impl Casca {
     }
 
     #[allow(clippy::too_many_arguments)]
+    #[allow(clippy::too_many_arguments)]
     fn linha_faixa_album(
+        &mut self,
+        fi: usize,
+        pos: usize,
+        ids: Rc<Vec<i64>>,
+        esta_tocando: bool,
+        tocando: bool,
+        mostrar_artista: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let el = self.linha_faixa_album_base(fi, pos, ids, esta_tocando, tocando, mostrar_artista, v, cx);
+        let Some(c) = self.colecao.clone() else { return el };
+        let f = &c.faixas[fi];
+        self.arrastavel(el, vec![f.caminho.clone()], f.titulo_ou_arquivo().to_owned(), v)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn linha_faixa_album_base(
         &mut self,
         fi: usize,
         pos: usize,
@@ -1943,6 +1970,33 @@ impl Casca {
     }
 
     fn linha_tabela(
+        &mut self,
+        fi: usize,
+        pos: usize,
+        ids: Rc<Vec<i64>>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let el = self.linha_tabela_base(fi, pos, ids, v, cx);
+        let Some(c) = self.colecao.clone() else { return el };
+        let (caminhos, rotulo) = if self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi) {
+            // na ordem da lista, não na do conjunto
+            let ordem = self.vista_faixas();
+            let v_: Vec<String> = ordem
+                .iter()
+                .filter(|i| self.sel_faixas.contains(i))
+                .map(|&i| c.faixas[i].caminho.clone())
+                .collect();
+            let n = v_.len();
+            (v_, plural(n, "faixa", "faixas"))
+        } else {
+            let f = &c.faixas[fi];
+            (vec![f.caminho.clone()], f.titulo_ou_arquivo().to_owned())
+        };
+        self.arrastavel(el, caminhos, rotulo, v)
+    }
+
+    fn linha_tabela_base(
         &mut self,
         fi: usize,
         pos: usize,

@@ -21,6 +21,7 @@ use crate::assets::icone;
 use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
 
+mod arrastar;
 mod boas_vindas;
 mod colecao;
 pub use colecao::COLUNAS;
@@ -1831,6 +1832,7 @@ impl Render for Casca {
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
         let dialogo = self.dialogo_vista(&v, largura, altura, cx);
         let suspenso = self.suspenso_vista(&v, largura, altura, cx);
+        let soltar = self.painel_soltar(&v, cx);
         let boas_vindas = self.boas_vindas_vista(&v, largura, cx);
 
         let mut raiz = div()
@@ -1917,6 +1919,10 @@ impl Render for Casca {
                     return;
                 }
                 if !ctrl && !k.modifiers.alt {
+                    if me.tecla_playlists(&k.key, w, cx) {
+                        cx.notify();
+                        return;
+                    }
                     if k.key == "enter" && me.ativar_cursor(w, cx) {
                         cx.notify();
                         return;
@@ -2015,6 +2021,9 @@ impl Render for Casca {
             raiz = raiz.child(d);
         }
         if let Some(s) = suspenso {
+            raiz = raiz.child(s);
+        }
+        if let Some(s) = soltar {
             raiz = raiz.child(s);
         }
         if let Some(pal) = paleta {

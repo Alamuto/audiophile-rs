@@ -1223,12 +1223,22 @@ impl Casca {
         } else {
             let vv = *v;
             let itens2 = itens.clone();
+            let cur = self.cursor_de(Tela::Playlists);
+            let acc = v.ac();
             uniform_list(
                 "tabela_playlist",
                 itens.len(),
                 cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                    r.map(|i| me.linha_playlist(i, &itens2[i], inteligente, &vv, cx))
-                        .collect()
+                    r.map(|i| {
+                        me.linha_playlist(i, &itens2[i], inteligente, &vv, cx)
+                            .border_1()
+                            .border_color(if cur == Some(i) {
+                                acc
+                            } else {
+                                gpui_kit::transparent_black()
+                            })
+                    })
+                    .collect()
                 }),
             )
             .track_scroll(&self.rolagem("playlist"))
