@@ -47,7 +47,10 @@ fn pintar_curva_eq(pontos: &[(gpui_kit::Bounds<gpui_kit::Pixels>, f32)], cor: Co
             let t = k as f32 / 12.0;
             let (t2, t3) = (t * t, t * t * t);
             let cr = |a: f32, b: f32, c: f32, d: f32| {
-                0.5 * (2.0 * b + (c - a) * t + (2.0 * a - 5.0 * b + 4.0 * c - d) * t2 + (3.0 * b - a - 3.0 * c + d) * t3)
+                0.5 * (2.0 * b
+                    + (c - a) * t
+                    + (2.0 * a - 5.0 * b + 4.0 * c - d) * t2
+                    + (3.0 * b - a - 3.0 * c + d) * t3)
             };
             amostras.push((cr(p0.0, p1.0, p2.0, p3.0), cr(p0.1, p1.1, p2.1, p3.1)));
         }
@@ -2069,22 +2072,23 @@ impl Casca {
             cx,
             c(AcaoConfig::ZerarEq),
         );
-        let autoeq = self.botao(
-            "cfg_eq_autoeq",
-            Some("headphones"),
-            "AutoEQ",
-            false,
-            v,
-            cx,
-            c(AcaoConfig::MenuAutoEq),
-        )
-        // o menu abre embaixo do botão, no ponto do clique
-        .on_mouse_down(
-            MouseButton::Left,
-            cx.listener(|me, e: &MouseDownEvent, _, _| {
-                me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
-            }),
-        );
+        let autoeq = self
+            .botao(
+                "cfg_eq_autoeq",
+                Some("headphones"),
+                "AutoEQ",
+                false,
+                v,
+                cx,
+                c(AcaoConfig::MenuAutoEq),
+            )
+            // o menu abre embaixo do botão, no ponto do clique
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, e: &MouseDownEvent, _, _| {
+                    me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
+                }),
+            );
         let mut colunas = Vec::with_capacity(10);
         for i in 0..10 {
             colunas.push(self.banda(i, eq_ligado, v, cx));
@@ -2104,12 +2108,9 @@ impl Casca {
             })
             .collect();
         let cor_curva = if eq_ligado { v.acento } else { v.p.text_muted };
-        let curva = canvas(
-            |_, _, _| {},
-            move |_, _, w, _| pintar_curva_eq(&pontos, cor_curva, w),
-        )
-        .absolute()
-        .size_full();
+        let curva = canvas(|_, _, _| {}, move |_, _, w, _| pintar_curva_eq(&pontos, cor_curva, w))
+            .absolute()
+            .size_full();
         let mut bandas = div().relative().flex().justify_between().px(px(8.0)).child(curva);
         for col in colunas {
             bandas = bandas.child(col);
@@ -2145,7 +2146,10 @@ impl Casca {
             .border_color(gpui_kit::transparent_black())
             .drag_over::<gpui_kit::ExternalPaths>({
                 let borda = v.acento;
-                move |s, _, _, _| s.border_color(hsla(com_alfa(borda, 0.8))).bg(hsla(com_alfa(borda, 0.06)))
+                move |s, _, _, _| {
+                    s.border_color(hsla(com_alfa(borda, 0.8)))
+                        .bg(hsla(com_alfa(borda, 0.06)))
+                }
             })
             .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(arq) = p.paths().first() {

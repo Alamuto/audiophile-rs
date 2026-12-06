@@ -9,8 +9,10 @@ use std::net::{TcpStream, ToSocketAddrs};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use slsk_proto::servidor::{self, RespostaLogin, codigo};
-use slsk_proto::{DecodeError, Reader, split_frame};
+use slsk_proto::servidor::envio::{self, Envio};
+use slsk_proto::servidor::recebe::{self, Recebe};
+use slsk_proto::servidor::{self};
+use slsk_proto::{DecodeError, split_frame};
 
 fn main() -> ExitCode {
     match executar() {
@@ -55,7 +57,7 @@ fn executar() -> Result<(), String> {
     conexao.set_read_timeout(Some(Duration::from_millis(500))).ok();
     conexao.set_nodelay(true).ok();
     conexao
-        .write_all(&servidor::login(&usuario, &senha))
+        .write_all(&Envio::from(envio::Login::novo(&usuario, &senha)).quadro())
         .map_err(|e| format!("enviar login: {e}"))?;
     drop(senha);
 
@@ -83,45 +85,43 @@ fn executar() -> Result<(), String> {
             let corpo = corpo.to_vec();
             buffer.drain(..consumidos);
             vistas.push((cod, corpo.len()));
-            match cod {
-                codigo::LOGIN => match RespostaLogin::ler(&corpo).map_err(|e| format!("{e:?}"))? {
-                    RespostaLogin::Aceito {
-                        mensagem_do_dia,
-                        ip,
-                        apoiador,
-                    } => {
-                        aceito = true;
-                        println!("LOGIN ACEITO em {} ms", t0.elapsed().as_millis());
-                        println!(
-                            "  seu IP público visto pelo servidor: {}.{}.{}.{}",
-                            ip[0], ip[1], ip[2], ip[3]
-                        );
-                        if let Some(a) = apoiador {
-                            println!("  conta com privilégios: {}", if a { "sim" } else { "não" });
-                        }
-                        let motd: String = mensagem_do_dia.chars().take(200).collect();
-                        println!("  mensagem do servidor: {}", motd.replace('\n', " "));
-                        // Porta de escuta (a prova não aceita conexões; a parte 2, de busca, vai aceitar).
-                        conexao.write_all(&servidor::set_wait_port(2234)).ok();
-                    }
-                    RespostaLogin::Recusado { motivo, detalhe } => {
-                        println!(
-                            "LOGIN RECUSADO: {} ({motivo}){}",
-                            servidor::explicar_recusa(&motivo),
-                            detalhe.map(|d| format!(": {d}")).unwrap_or_default()
-                        );
-                        return Err("login recusado".into());
-                    }
-                },
-                codigo::ROOM_LIST => {
-                    let salas = Reader::new(&corpo).u32().unwrap_or(0);
-                    println!("  lista de salas: {salas} salas públicas");
+            match Recebe::decodificar(cod, &corpo)
+                .map_err(|e| format!("{} ilegível: {e}", Recebe::nome_do_codigo(cod)))?
+            {
+                Recebe::Login(recebe::Login::Aceito {
+                    mensagem_do_dia,
+                    ip,
+                    apoiador,
+                    ..
+                }) => {
+                    aceito = true;
+                    println!("LOGIN ACEITO em {} ms", t0.elapsed().as_millis());
+                    println!("  seu IP público visto pelo servidor: {ip}");
+                    println!("  conta com privilégios: {}", if apoiador { "sim" } else { "não" });
+                    let motd: String = mensagem_do_dia.chars().take(200).collect();
+                    println!("  mensagem do servidor: {}", motd.replace('\n', " "));
+                    // Porta de escuta (a prova não aceita conexões; a parte 2, de busca, vai aceitar).
+                    let porta = envio::SetWaitPort {
+                        porta: 2234,
+                        ofuscada: None,
+                    };
+                    conexao.write_all(&Envio::from(porta).quadro()).ok();
                 }
-                codigo::PRIVILEGED_USERS => {
-                    let n = Reader::new(&corpo).u32().unwrap_or(0);
-                    println!("  usuários com privilégios na rede: {n}");
+                Recebe::Login(recebe::Login::Recusado { motivo, detalhe }) => {
+                    println!(
+                        "LOGIN RECUSADO: {} ({motivo}){}",
+                        servidor::explicar_recusa(&motivo),
+                        detalhe.map(|d| format!(": {d}")).unwrap_or_default()
+                    );
+                    return Err("login recusado".into());
                 }
-                codigo::RELOGGED => {
+                Recebe::RoomList(l) => {
+                    println!("  lista de salas: {} salas públicas", l.salas.0.len());
+                }
+                Recebe::PrivilegedUsers(p) => {
+                    println!("  usuários com privilégios na rede: {}", p.usuarios.len());
+                }
+                Recebe::Relogged(_) => {
                     println!("  o servidor encerrou esta sessão porque a conta entrou em outro lugar");
                     break;
                 }
@@ -131,7 +131,7 @@ fn executar() -> Result<(), String> {
     }
     println!("\nmensagens recebidas do servidor:");
     for (cod, tamanho) in &vistas {
-        println!("  {cod:>4} {:<22} {tamanho} bytes", servidor::nome(*cod));
+        println!("  {cod:>4} {:<22} {tamanho} bytes", Recebe::nome_do_codigo(*cod));
     }
     let _ = conexao.shutdown(std::net::Shutdown::Both);
     if aceito {

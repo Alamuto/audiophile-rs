@@ -57,7 +57,14 @@ fn coeficientes(f: Filtro) -> [f64; 5] {
     let (s, c) = w.sin_cos();
     let alfa = s / (2.0 * f.q.max(0.05));
     let (b0, b1, b2, a0, a1, a2) = match f.tipo {
-        Tipo::Pico => (1.0 + alfa * a, -2.0 * c, 1.0 - alfa * a, 1.0 + alfa / a, -2.0 * c, 1.0 - alfa / a),
+        Tipo::Pico => (
+            1.0 + alfa * a,
+            -2.0 * c,
+            1.0 - alfa * a,
+            1.0 + alfa / a,
+            -2.0 * c,
+            1.0 - alfa / a,
+        ),
         Tipo::PrateleiraGraves => {
             let r = 2.0 * a.sqrt() * alfa;
             (
@@ -148,10 +155,11 @@ pub fn ler(texto: &str) -> Result<Perfil, String> {
     let mut alvo = vec![0.0; PONTOS];
     let mut ignorados = 0;
     let formato;
-    if let Some(dados) = texto
-        .lines()
-        .find_map(|l| l.trim().strip_prefix("GraphicEQ:").or_else(|| l.trim().strip_prefix("graphiceq:")))
-    {
+    if let Some(dados) = texto.lines().find_map(|l| {
+        l.trim()
+            .strip_prefix("GraphicEQ:")
+            .or_else(|| l.trim().strip_prefix("graphiceq:"))
+    }) {
         formato = Formato::Grafico;
         let mut pares: Vec<(f64, f64)> = dados
             .split(';')
@@ -312,7 +320,14 @@ pub fn nome_do_arquivo(arquivo: &str) -> String {
         .and_then(|s| s.to_str())
         .unwrap_or("perfil");
     let mut nome = base.to_owned();
-    for fim in ["ParametricEQ", "FixedBandEQ", "GraphicEQ", "ParametricEq", "Parametric", "Graphic"] {
+    for fim in [
+        "ParametricEQ",
+        "FixedBandEQ",
+        "GraphicEQ",
+        "ParametricEq",
+        "Parametric",
+        "Graphic",
+    ] {
         if let Some(s) = nome.strip_suffix(fim) {
             nome = s.trim_end_matches([' ', '_', '-', '.']).to_owned();
             break;
@@ -374,7 +389,10 @@ mod testes {
 
     #[test]
     fn nome_vem_do_arquivo() {
-        assert_eq!(nome_do_arquivo("C:/x/Sennheiser HD 600 ParametricEQ.txt"), "Sennheiser HD 600");
+        assert_eq!(
+            nome_do_arquivo("C:/x/Sennheiser HD 600 ParametricEQ.txt"),
+            "Sennheiser HD 600"
+        );
         assert_eq!(nome_do_arquivo("meu.txt"), "meu");
     }
 }

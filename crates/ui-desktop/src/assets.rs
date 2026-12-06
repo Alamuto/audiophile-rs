@@ -87,7 +87,10 @@ const ICONES: &[(&str, &[u8])] = &[
     ),
     ("icons/radio.svg", include_bytes!("../assets/icons/radio.svg")),
     ("icons/headphones.svg", include_bytes!("../assets/icons/headphones.svg")),
-    ("icons/clipboard-paste.svg", include_bytes!("../assets/icons/clipboard-paste.svg")),
+    (
+        "icons/clipboard-paste.svg",
+        include_bytes!("../assets/icons/clipboard-paste.svg"),
+    ),
     (
         "icons/message-circle.svg",
         include_bytes!("../assets/icons/message-circle.svg"),

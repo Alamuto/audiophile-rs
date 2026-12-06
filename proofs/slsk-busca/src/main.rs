@@ -17,8 +17,12 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use slsk_proto::pares::{self, ArquivoCompartilhado, ConnectToPeer, EnderecoPar, RespostaBusca, TransferRequest};
-use slsk_proto::servidor::{self, RespostaLogin};
+use slsk_proto::pares::abertura::{self, Abertura};
+use slsk_proto::pares::{self, FileSearchResponse, Par, QueueUpload, TransferResponse};
+use slsk_proto::servidor::envio::{self, Envio};
+use slsk_proto::servidor::recebe::{self, Recebe};
+use slsk_proto::servidor::{self};
+use slsk_proto::tipos::Arquivo;
 use slsk_proto::{DecodeError, split_frame};
 
 const TEMPO_DE_BUSCA: Duration = Duration::from_secs(20);
@@ -76,9 +80,9 @@ fn ler_molduras(mut s: TcpStream, mut f: impl FnMut(u32, Vec<u8>) -> bool) -> Re
     }
 }
 
-fn conectar(ip: [u8; 4], porta: u32, timeout: Duration) -> std::io::Result<TcpStream> {
+fn conectar(ip: Ipv4Addr, porta: u32, timeout: Duration) -> std::io::Result<TcpStream> {
     let porta = u16::try_from(porta).map_err(|_| std::io::Error::other("porta inválida"))?;
-    let s = TcpStream::connect_timeout(&SocketAddr::from((Ipv4Addr::from(ip), porta)), timeout)?;
+    let s = TcpStream::connect_timeout(&SocketAddr::from((ip, porta)), timeout)?;
     s.set_nodelay(true).ok();
     Ok(s)
 }
@@ -106,12 +110,14 @@ fn servir_par(usuario: String, s: TcpStream, tx: Sender<Ev>) {
     });
 }
 
-fn atender_connect_to_peer(c: ConnectToPeer, tx: Sender<Ev>) {
+fn atender_connect_to_peer(c: recebe::ConnectToPeer, tx: Sender<Ev>) {
     thread::spawn(move || {
         let Ok(mut s) = conectar(c.ip, c.porta, Duration::from_secs(8)) else {
             return;
         };
-        if s.write_all(&pares::pierce_firewall(c.token)).is_err() {
+        if s.write_all(&Abertura::from(abertura::PierceFireWall { token: c.token }).quadro())
+            .is_err()
+        {
             return;
         }
         match c.tipo.as_str() {
@@ -136,7 +142,7 @@ fn baixar(mut s: TcpStream, destino: PathBuf, tamanho: u64, tx: Sender<Ev>) {
     thread::spawn(move || {
         let t0 = Instant::now();
         let resultado = (|| -> Result<u64, String> {
-            s.write_all(&pares::file_offset(0))
+            s.write_all(&pares::arquivo::file_offset(0))
                 .map_err(|e| format!("enviar posição: {e}"))?;
             s.set_read_timeout(Some(Duration::from_secs(30))).ok();
             let mut f = File::create(&destino).map_err(|e| format!("criar {}: {e}", destino.display()))?;
@@ -169,6 +175,14 @@ fn baixar(mut s: TcpStream, destino: PathBuf, tamanho: u64, tx: Sender<Ev>) {
     });
 }
 
+/// QueueUpload pronto para a conexão P.
+fn fila(caminho: &str) -> Vec<u8> {
+    Par::from(QueueUpload {
+        caminho: caminho.to_owned(),
+    })
+    .quadro()
+}
+
 fn perguntar(rotulo: &str) -> Result<String, String> {
     print!("{rotulo}");
     std::io::stdout().flush().ok();
@@ -181,9 +195,8 @@ fn mb(b: u64) -> String {
     format!("{:.1} MB", b as f64 / 1_000_000.0)
 }
 
-fn descrever(a: &ArquivoCompartilhado) -> String {
-    let at = &a.atributos;
-    let qualidade = match (at.bits, at.taxa, at.kbps) {
+fn descrever(a: &Arquivo) -> String {
+    let qualidade = match (a.bits(), a.taxa(), a.kbps()) {
         (Some(b), Some(t), _) => format!("{b} bits/{:.1} kHz", t as f64 / 1000.0),
         (_, _, Some(k)) => format!("{k} kbps"),
         _ => String::new(),
@@ -194,7 +207,7 @@ fn descrever(a: &ArquivoCompartilhado) -> String {
 
 struct Candidato {
     usuario: String,
-    arquivo: ArquivoCompartilhado,
+    arquivo: Arquivo,
     velocidade: u32,
 }
 
@@ -245,7 +258,7 @@ fn executar() -> Result<(), String> {
     let mut srv =
         TcpStream::connect_timeout(&endereco, Duration::from_secs(10)).map_err(|e| format!("conectar: {e}"))?;
     srv.set_nodelay(true).ok();
-    srv.write_all(&servidor::login(&usuario, &senha))
+    srv.write_all(&Envio::from(envio::Login::novo(&usuario, &senha)).quadro())
         .map_err(|e| e.to_string())?;
     drop(senha);
 
@@ -262,7 +275,7 @@ fn executar() -> Result<(), String> {
     let token_busca: u32 = (Instant::now().elapsed().as_nanos() as u32) ^ 0x5eed_0000 ^ std::process::id();
     let inicio = Instant::now();
     let mut fase: Option<Fase> = None;
-    let mut respostas: Vec<RespostaBusca> = Vec::new();
+    let mut respostas: Vec<FileSearchResponse> = Vec::new();
     let mut saidas: HashMap<String, TcpStream> = HashMap::new();
     let mut candidatos: Vec<Candidato> = Vec::new();
     let mut destino = PathBuf::new();
@@ -272,10 +285,13 @@ fn executar() -> Result<(), String> {
         println!("\npedindo a {}: {}", c.usuario, descrever(&c.arquivo));
         let enviado = saidas
             .get_mut(&c.usuario)
-            .is_some_and(|s| s.write_all(&pares::queue_upload(&c.arquivo.caminho)).is_ok());
+            .is_some_and(|s| s.write_all(&fila(&c.arquivo.caminho)).is_ok());
         if !enviado {
             saidas.remove(&c.usuario);
-            let _ = srv.write_all(&pares::get_peer_address(&c.usuario));
+            let pedido = envio::GetPeerAddress {
+                usuario: c.usuario.clone(),
+            };
+            let _ = srv.write_all(&Envio::from(pedido).quadro());
         }
     };
 
@@ -289,35 +305,38 @@ fn executar() -> Result<(), String> {
             Err(RecvTimeoutError::Disconnected) => return Err("canal fechado".into()),
         };
         match ev {
-            Some(Ev::Servidor(1, corpo)) => match RespostaLogin::ler(&corpo).map_err(|e| e.to_string())? {
-                RespostaLogin::Aceito { .. } => {
+            Some(Ev::Servidor(cod, corpo)) => match Recebe::decodificar(cod, &corpo) {
+                Ok(Recebe::Login(recebe::Login::Aceito { .. })) => {
                     println!(
                         "login aceito; buscando \"{termo}\" por {} s…\n",
                         TEMPO_DE_BUSCA.as_secs()
                     );
-                    for m in [
-                        servidor::set_wait_port(2234),
-                        servidor::set_status(2),
-                        servidor::shared_folders_files(0, 0),
-                        pares::file_search(token_busca, &termo),
-                    ] {
-                        srv.write_all(&m).map_err(|e| e.to_string())?;
+                    let pedidos: [Envio; 4] = [
+                        envio::SetWaitPort {
+                            porta: 2234,
+                            ofuscada: None,
+                        }
+                        .into(),
+                        envio::SetStatus { status: 2 }.into(),
+                        envio::SharedFoldersFiles { pastas: 0, arquivos: 0 }.into(),
+                        envio::FileSearch {
+                            token: token_busca,
+                            termo: termo.clone(),
+                        }
+                        .into(),
+                    ];
+                    for m in pedidos {
+                        srv.write_all(&m.quadro()).map_err(|e| e.to_string())?;
                     }
                     fase = Some(Fase::Buscando {
                         ate: Instant::now() + TEMPO_DE_BUSCA,
                     });
                 }
-                RespostaLogin::Recusado { motivo, .. } => {
+                Ok(Recebe::Login(recebe::Login::Recusado { motivo, .. })) => {
                     return Err(format!("login recusado: {}", servidor::explicar_recusa(&motivo)));
                 }
-            },
-            Some(Ev::Servidor(pares::codigo::CONNECT_TO_PEER, corpo)) => {
-                if let Ok(c) = ConnectToPeer::ler(&corpo) {
-                    atender_connect_to_peer(c, tx.clone());
-                }
-            }
-            Some(Ev::Servidor(pares::codigo::GET_PEER_ADDRESS, corpo)) => {
-                if let Ok(e) = EnderecoPar::ler(&corpo) {
+                Ok(Recebe::ConnectToPeer(c)) => atender_connect_to_peer(c, tx.clone()),
+                Ok(Recebe::GetPeerAddress(e)) => {
                     let (tx, nosso) = (tx.clone(), usuario.clone());
                     let caminho = candidatos
                         .iter()
@@ -330,20 +349,23 @@ fn executar() -> Result<(), String> {
                         let Ok(mut s) = conectar(e.ip, e.porta, Duration::from_secs(8)) else {
                             return;
                         };
-                        if s.write_all(&pares::peer_init(&nosso, "P")).is_err() {
+                        if s.write_all(&Abertura::from(abertura::PeerInit::novo(&nosso, "P")).quadro())
+                            .is_err()
+                        {
                             return;
                         }
                         if let Some(c) = caminho {
-                            let _ = s.write_all(&pares::queue_upload(&c));
+                            let _ = s.write_all(&fila(&c));
                         }
                         servir_par(e.usuario, s, tx);
                     });
                 }
-            }
-            Some(Ev::Servidor(41, _)) => {
-                return Err("o servidor encerrou a sessão: a conta entrou em outro lugar".into());
-            }
-            Some(Ev::Servidor(_, _)) => {}
+                Ok(Recebe::Relogged(_)) => {
+                    return Err("o servidor encerrou a sessão: a conta entrou em outro lugar".into());
+                }
+                Err(e) if cod == 1 => return Err(format!("resposta de login ilegível: {e}")),
+                _ => {}
+            },
             Some(Ev::ServidorCaiu(e)) => return Err(format!("conexão com o servidor caiu: {e}")),
             Some(Ev::ParAberto { usuario, saida }) => {
                 saidas.insert(usuario, saida);
@@ -352,12 +374,9 @@ fn executar() -> Result<(), String> {
                 usuario: par,
                 codigo,
                 corpo,
-            }) => match codigo {
-                pares::codigo::FILE_SEARCH_RESPONSE => {
-                    if let Ok(r) = RespostaBusca::ler(&corpo)
-                        && r.token == token_busca
-                        && matches!(fase, Some(Fase::Buscando { .. }))
-                    {
+            }) => match Par::decodificar(codigo, &corpo) {
+                Ok(Par::FileSearchResponse(r)) => {
+                    if r.token == token_busca && matches!(fase, Some(Fase::Buscando { .. })) {
                         println!(
                             "• {} — {} arquivos · {} · fila {} · {}/s",
                             r.usuario,
@@ -372,27 +391,32 @@ fn executar() -> Result<(), String> {
                         respostas.push(r);
                     }
                 }
-                pares::codigo::TRANSFER_REQUEST => {
-                    if let (Some(Fase::Pedindo { c, token, .. }), Ok(t)) = (&mut fase, TransferRequest::ler(&corpo))
+                Ok(Par::TransferRequest(t)) => {
+                    if let Some(Fase::Pedindo { c, token, .. }) = &mut fase
                         && t.direcao == 1
                         && candidatos[*c].usuario == par
                         && t.caminho == candidatos[*c].arquivo.caminho
                     {
                         println!("  {par} vai enviar ({}); aceitando", mb(t.tamanho.unwrap_or(0)));
                         if let Some(s) = saidas.get_mut(&par) {
-                            let _ = s.write_all(&pares::transfer_response_aceita(t.token));
+                            let aceite = TransferResponse::Aceita {
+                                token: t.token,
+                                tamanho: None,
+                            };
+                            let _ = s.write_all(&Par::from(aceite).quadro());
                         }
                         *token = Some(t.token);
                         tamanho_esperado = t.tamanho.unwrap_or(candidatos[*c].arquivo.tamanho);
                     }
                 }
-                pares::codigo::PLACE_IN_QUEUE_RESPONSE => {
-                    if let Ok((_, lugar)) = pares::ler_lugar_na_fila(&corpo) {
-                        println!("  {par}: na fila, posição {lugar}");
-                    }
+                Ok(Par::PlaceInQueueResponse(p)) => {
+                    println!("  {par}: na fila, posição {}", p.lugar);
                 }
-                pares::codigo::UPLOAD_DENIED | pares::codigo::UPLOAD_FAILED => {
-                    let (_, motivo) = pares::ler_caminho_e_texto(&corpo).unwrap_or_default();
+                Ok(m @ (Par::UploadDenied(_) | Par::UploadFailed(_))) => {
+                    let motivo = match m {
+                        Par::UploadDenied(d) => d.motivo,
+                        _ => String::new(),
+                    };
                     if let Some(Fase::Pedindo { c, desde, token }) = &mut fase
                         && candidatos[*c].usuario == par
                     {
@@ -478,7 +502,7 @@ fn executar() -> Result<(), String> {
                         })
                     })
                     .filter(|c| {
-                        audio.contains(&c.arquivo.extensao().as_str())
+                        audio.contains(&c.arquivo.extensao_do_nome().as_str())
                             && (500_000..80_000_000).contains(&c.arquivo.tamanho)
                     })
                     .collect();

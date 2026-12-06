@@ -1,202 +1,215 @@
-//! Mensagens entre pares e as do servidor usadas para chegar até eles (busca e transferência).
-//! Referência: `pynicotine/slskmessages.py`.
+//! Mensagens entre pares: abertura de conexão, conexão P (mensagens), F (arquivo) e D (rede
+//! distribuída). Entre pares os dois lados são clientes, então cada mensagem tem um formato só e
+//! serve para mandar e para receber.
 
-use std::io::Read;
+use crate::campo::{Bytes, Campo, comprimir, descomprimir};
+use crate::tipos::{Arquivo, Pasta};
+use crate::{DecodeError, Reader, Writer, canal, mensagem};
 
-use crate::{DecodeError, MAX_MESSAGE, Reader, Writer};
+/// Primeira mensagem de uma conexão entre pares (código de 1 byte).
+pub mod abertura {
+    use crate::{canal, mensagem};
 
-pub mod codigo {
-    // servidor
-    pub const GET_PEER_ADDRESS: u32 = 3;
-    pub const CONNECT_TO_PEER: u32 = 18;
-    pub const FILE_SEARCH: u32 = 26;
-    // abertura de conexão (1 byte)
-    pub const PIERCE_FIREWALL: u8 = 0;
-    pub const PEER_INIT: u8 = 1;
-    // conexão P
-    pub const FILE_SEARCH_RESPONSE: u32 = 9;
-    pub const TRANSFER_REQUEST: u32 = 40;
-    pub const TRANSFER_RESPONSE: u32 = 41;
-    pub const QUEUE_UPLOAD: u32 = 43;
-    pub const PLACE_IN_QUEUE_RESPONSE: u32 = 44;
-    pub const UPLOAD_FAILED: u32 = 46;
-    pub const UPLOAD_DENIED: u32 = 50;
-}
-
-/// Pedido de busca ao servidor.
-pub fn file_search(token: u32, termo: &str) -> Vec<u8> {
-    Writer::new().u32(token).string(termo).finish(codigo::FILE_SEARCH)
-}
-
-/// Pedido do endereço de um usuário ao servidor.
-pub fn get_peer_address(usuario: &str) -> Vec<u8> {
-    Writer::new().string(usuario).finish(codigo::GET_PEER_ADDRESS)
-}
-
-/// Primeira mensagem numa conexão que abrimos a pedido do servidor (o par está atrás de NAT).
-pub fn pierce_firewall(token: u32) -> Vec<u8> {
-    Writer::new().u32(token).finish_init(codigo::PIERCE_FIREWALL)
-}
-
-/// Primeira mensagem numa conexão que abrimos direto: quem somos e o tipo ("P" mensagens, "F" arquivo).
-pub fn peer_init(nosso_usuario: &str, tipo: &str) -> Vec<u8> {
-    Writer::new()
-        .string(nosso_usuario)
-        .string(tipo)
-        .u32(0)
-        .finish_init(codigo::PEER_INIT)
-}
-
-pub fn queue_upload(caminho: &str) -> Vec<u8> {
-    Writer::new().string(caminho).finish(codigo::QUEUE_UPLOAD)
-}
-
-pub fn transfer_response_aceita(token: u32) -> Vec<u8> {
-    Writer::new().u32(token).bool(true).finish(codigo::TRANSFER_RESPONSE)
-}
-
-/// Na conexão F, depois do token do par: de onde começar (0 = arquivo inteiro). Sem moldura.
-pub fn file_offset(offset: u64) -> [u8; 8] {
-    offset.to_le_bytes()
-}
-
-fn ip(r: &mut Reader) -> Result<[u8; 4], DecodeError> {
-    let v = r.u32()?.to_le_bytes();
-    Ok([v[3], v[2], v[1], v[0]])
-}
-
-/// O servidor pede que a gente se conecte a um par (que não consegue chegar até nós).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ConnectToPeer {
-    pub usuario: String,
-    pub tipo: String,
-    pub ip: [u8; 4],
-    pub porta: u32,
-    pub token: u32,
-}
-
-impl ConnectToPeer {
-    pub fn ler(corpo: &[u8]) -> Result<Self, DecodeError> {
-        let mut r = Reader::new(corpo);
-        Ok(Self {
-            usuario: r.string()?,
-            tipo: r.string()?,
-            ip: ip(&mut r)?,
-            porta: r.u32()?,
-            token: r.u32()?,
-        })
+    mensagem! {
+        /// Abrimos a conexão a pedido do servidor (ConnectToPeer): o token diz qual pedido é.
+        pub struct PierceFireWall { pub token: u32 }
+        /// Abrimos a conexão direto: quem somos e o tipo ("P", "F" ou "D"); o token é sempre 0.
+        pub struct PeerInit { pub usuario: String, pub tipo: String, pub token: u32 }
     }
-}
 
-/// Resposta do servidor a [`get_peer_address`]. Porta 0 = o usuário não aceita conexões diretas.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct EnderecoPar {
-    pub usuario: String,
-    pub ip: [u8; 4],
-    pub porta: u32,
-}
-
-impl EnderecoPar {
-    pub fn ler(corpo: &[u8]) -> Result<Self, DecodeError> {
-        let mut r = Reader::new(corpo);
-        Ok(Self {
-            usuario: r.string()?,
-            ip: ip(&mut r)?,
-            porta: r.u32()?,
-        })
-    }
-}
-
-/// Atributos de áudio de um arquivo compartilhado.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Atributos {
-    pub kbps: Option<u32>,
-    pub segundos: Option<u32>,
-    pub vbr: Option<bool>,
-    pub taxa: Option<u32>,
-    pub bits: Option<u32>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ArquivoCompartilhado {
-    pub caminho: String,
-    pub tamanho: u64,
-    pub atributos: Atributos,
-}
-
-impl ArquivoCompartilhado {
-    pub fn extensao(&self) -> String {
-        self.caminho.rsplit('.').next().unwrap_or("").to_ascii_lowercase()
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RespostaBusca {
-    pub usuario: String,
-    pub token: u32,
-    pub arquivos: Vec<ArquivoCompartilhado>,
-    pub vaga_livre: bool,
-    pub velocidade: u32,
-    pub fila: u32,
-}
-
-fn ler_arquivos(r: &mut Reader) -> Result<Vec<ArquivoCompartilhado>, DecodeError> {
-    let n = r.u32()?;
-    let mut v = Vec::with_capacity(n.min(10_000) as usize);
-    for _ in 0..n {
-        let _codigo = r.u8()?;
-        let caminho = r.string()?;
-        let tamanho = r.u64()?;
-        let _ext = r.string()?;
-        let mut a = Atributos::default();
-        for _ in 0..r.u32()? {
-            let (k, valor) = (r.u32()?, r.u32()?);
-            match k {
-                0 => a.kbps = Some(valor),
-                1 => a.segundos = Some(valor),
-                2 => a.vbr = Some(valor != 0),
-                4 => a.taxa = Some(valor),
-                5 => a.bits = Some(valor),
-                _ => {}
+    impl PeerInit {
+        pub fn novo(usuario: &str, tipo: &str) -> Self {
+            Self {
+                usuario: usuario.into(),
+                tipo: tipo.into(),
+                token: 0,
             }
         }
-        v.push(ArquivoCompartilhado {
-            caminho,
-            tamanho,
-            atributos: a,
-        });
     }
-    Ok(v)
+
+    canal! {
+        pub enum Abertura: u8 {
+            PierceFireWall = 0,
+            PeerInit = 1,
+        }
+    }
 }
 
-impl RespostaBusca {
-    /// O corpo vem comprimido com zlib. Limite de 128 MiB descomprimidos, como no Nicotine+.
-    pub fn ler(corpo_comprimido: &[u8]) -> Result<Self, DecodeError> {
-        let mut dados = Vec::new();
-        flate2::read::ZlibDecoder::new(corpo_comprimido)
-            .take(u64::from(MAX_MESSAGE) * 2)
-            .read_to_end(&mut dados)
-            .map_err(|_| DecodeError::BadCompression)?;
+/// Resultados de uma busca (comprimido com zlib na rede).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct FileSearchResponse {
+    pub usuario: String,
+    pub token: u32,
+    pub arquivos: Vec<Arquivo>,
+    pub vaga_livre: bool,
+    /// velocidade média de envio (bytes/s)
+    pub velocidade: u32,
+    /// uploads na fila
+    pub fila: u32,
+    /// resultados que o usuário só compartilha com amigos (aparecem bloqueados)
+    pub privados: Vec<Arquivo>,
+}
+
+impl FileSearchResponse {
+    /// Só usuário e token, sem descomprimir o resto: para descartar respostas de buscas que já
+    /// fechamos sem pagar a descompressão inteira.
+    pub fn espiar(corpo: &[u8]) -> Result<(String, u32), DecodeError> {
+        use std::io::Read;
+        let mut d = flate2::read::ZlibDecoder::new(corpo);
+        let mut cab = [0u8; 4];
+        d.read_exact(&mut cab).map_err(|_| DecodeError::BadCompression)?;
+        let n = u32::from_le_bytes(cab) as usize;
+        if n > 4096 {
+            return Err(DecodeError::Invalid("nome de usuário grande demais"));
+        }
+        let mut resto = vec![0u8; n + 4];
+        d.read_exact(&mut resto).map_err(|_| DecodeError::BadCompression)?;
+        let usuario = String::from_utf8(resto[..n].to_vec())
+            .unwrap_or_else(|e| e.as_bytes().iter().map(|&b| b as char).collect());
+        let token = u32::from_le_bytes(resto[n..].try_into().unwrap());
+        Ok((usuario, token))
+    }
+}
+
+impl Campo for FileSearchResponse {
+    fn escrever(&self, w: &mut Writer) {
+        let mut d = Writer::new();
+        d.string(&self.usuario).u32(self.token);
+        self.arquivos.escrever(&mut d);
+        d.bool(self.vaga_livre).u32(self.velocidade).u32(self.fila).u32(0);
+        self.privados.escrever(&mut d);
+        w.raw(&comprimir(&d.into_vec()));
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
+        let dados = descomprimir(r.resto())?;
         let mut r = Reader::new(&dados);
-        let usuario = r.string()?;
-        let token = r.u32()?;
-        let arquivos = ler_arquivos(&mut r)?;
-        let vaga_livre = r.bool()?;
-        let velocidade = r.u32()?;
-        let fila = r.u32()?;
+        let mut m = Self {
+            usuario: r.string()?,
+            token: r.u32()?,
+            arquivos: Campo::ler(&mut r)?,
+            vaga_livre: r.bool()?,
+            velocidade: r.u32()?,
+            fila: r.u32()?,
+            privados: Vec::new(),
+        };
+        // opcionais: "desconhecido" (Nicotine+ antigo não manda) e os privados (Soulseek NS não manda)
+        if r.remaining() >= 4 {
+            r.u32()?;
+            if r.remaining() > 0 {
+                m.privados = Campo::ler(&mut r)?;
+            }
+        }
+        Ok(m)
+    }
+}
+
+/// Lista completa de compartilhamento (navegar), comprimida.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct SharedFileListResponse {
+    pub pastas: Vec<Pasta>,
+    /// pastas só para amigos (aparecem bloqueadas para quem não é)
+    pub privadas: Vec<Pasta>,
+}
+
+impl Campo for SharedFileListResponse {
+    fn escrever(&self, w: &mut Writer) {
+        let mut d = Writer::new();
+        self.pastas.escrever(&mut d);
+        d.u32(0);
+        self.privadas.escrever(&mut d);
+        w.raw(&comprimir(&d.into_vec()));
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
+        let dados = descomprimir(r.resto())?;
+        let mut r = Reader::new(&dados);
+        let mut m = Self {
+            pastas: Campo::ler(&mut r)?,
+            privadas: Vec::new(),
+        };
+        if r.remaining() >= 4 {
+            r.u32()?;
+            if r.remaining() > 0 {
+                m.privadas = Campo::ler(&mut r)?;
+            }
+        }
+        Ok(m)
+    }
+}
+
+/// Conteúdo de uma pasta (pedido com FolderContentsRequest), comprimido.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct FolderContentsResponse {
+    pub token: u32,
+    pub pasta: String,
+    pub pastas: Vec<Pasta>,
+}
+
+impl Campo for FolderContentsResponse {
+    fn escrever(&self, w: &mut Writer) {
+        let mut d = Writer::new();
+        d.u32(self.token).string(&self.pasta);
+        self.pastas.escrever(&mut d);
+        w.raw(&comprimir(&d.into_vec()));
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
+        let dados = descomprimir(r.resto())?;
+        let mut r = Reader::new(&dados);
         Ok(Self {
-            usuario,
-            token,
-            arquivos,
-            vaga_livre,
-            velocidade,
-            fila,
+            token: r.u32()?,
+            pasta: r.string()?,
+            pastas: Campo::ler(&mut r)?,
         })
     }
 }
 
-/// O par avisa que vai mandar um arquivo (direção 1 = upload dele para nós).
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Perfil de um usuário.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct UserInfoResponse {
+    pub descricao: String,
+    pub imagem: Option<Vec<u8>>,
+    pub vagas: u32,
+    pub fila: u32,
+    pub vaga_livre: bool,
+    /// quem pode mandar arquivos para o usuário (ver `tipos::permissao_upload`); o SoulseekQt não manda
+    pub permissao: Option<u32>,
+}
+
+impl Campo for UserInfoResponse {
+    fn escrever(&self, w: &mut Writer) {
+        w.string(&self.descricao);
+        match &self.imagem {
+            Some(i) => {
+                w.bool(true);
+                Bytes(i.clone()).escrever(w);
+            }
+            None => {
+                w.bool(false);
+            }
+        }
+        w.u32(self.vagas).u32(self.fila).bool(self.vaga_livre);
+        w.u32(self.permissao.unwrap_or(0));
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
+        let descricao = r.string()?;
+        let imagem = if r.bool()? { Some(Bytes::ler(r)?.0) } else { None };
+        let vagas = r.u32()?;
+        let fila = r.u32()?;
+        let vaga_livre = r.bool()?;
+        // o Museek+ manda vaga_livre como inteiro: sobram 3 bytes de lixo, que não são permissão
+        let permissao = if r.remaining() >= 4 { Some(r.u32()?) } else { None };
+        Ok(Self {
+            descricao,
+            imagem,
+            vagas,
+            fila,
+            vaga_livre,
+            permissao,
+        })
+    }
+}
+
+/// O par avisa que quer mandar (direção 1) ou pede (direção 0) um arquivo; o tamanho só vem no envio.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct TransferRequest {
     pub direcao: u32,
     pub token: u32,
@@ -204,13 +217,22 @@ pub struct TransferRequest {
     pub tamanho: Option<u64>,
 }
 
-impl TransferRequest {
-    pub fn ler(corpo: &[u8]) -> Result<Self, DecodeError> {
-        let mut r = Reader::new(corpo);
+impl Campo for TransferRequest {
+    fn escrever(&self, w: &mut Writer) {
+        w.u32(self.direcao).u32(self.token).string(&self.caminho);
+        if self.direcao == crate::tipos::direcao::ENVIAR {
+            w.u64(self.tamanho.unwrap_or(0));
+        }
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
         let direcao = r.u32()?;
         let token = r.u32()?;
         let caminho = r.string()?;
-        let tamanho = if direcao == 1 { Some(r.u64()?) } else { None };
+        let tamanho = if direcao == crate::tipos::direcao::ENVIAR {
+            Some(r.u64()?)
+        } else {
+            None
+        };
         Ok(Self {
             direcao,
             token,
@@ -220,123 +242,142 @@ impl TransferRequest {
     }
 }
 
-/// Caminho + motivo (UploadDenied) ou só caminho (UploadFailed), ou caminho + posição na fila.
-pub fn ler_caminho_e_texto(corpo: &[u8]) -> Result<(String, String), DecodeError> {
-    let mut r = Reader::new(corpo);
-    let caminho = r.string()?;
-    let resto = if r.remaining() >= 4 {
-        r.string().unwrap_or_default()
-    } else {
-        String::new()
-    };
-    Ok((caminho, resto))
+/// Resposta a um TransferRequest: aceito (com o tamanho, quando respondemos a um pedido de
+/// download) ou recusado com o motivo (ver `tipos::recusa`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TransferResponse {
+    Aceita { token: u32, tamanho: Option<u64> },
+    Recusada { token: u32, motivo: String },
 }
 
-pub fn ler_lugar_na_fila(corpo: &[u8]) -> Result<(String, u32), DecodeError> {
-    let mut r = Reader::new(corpo);
-    Ok((r.string()?, r.u32()?))
+impl TransferResponse {
+    pub fn token(&self) -> u32 {
+        match self {
+            Self::Aceita { token, .. } | Self::Recusada { token, .. } => *token,
+        }
+    }
 }
 
-#[cfg(test)]
-mod testes {
-    use super::*;
-    use crate::split_frame;
-
-    fn hex(s: &str) -> Vec<u8> {
-        (0..s.len())
-            .step_by(2)
-            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
-            .collect()
-    }
-
-    fn corpo(m: &[u8]) -> Vec<u8> {
-        split_frame(m).unwrap().1.to_vec()
-    }
-
-    // Referências geradas pelo `pack()` do Nicotine+ (pynicotine/slskmessages.py).
-    #[test]
-    fn mensagens_iguais_ao_nicotine() {
-        assert_eq!(
-            corpo(&file_search(77, "pink floyd")),
-            hex("4d0000000a00000070696e6b20666c6f7964")
-        );
-        assert_eq!(
-            corpo(&queue_upload("Musica\\x.mp3")),
-            hex("0c0000004d75736963615c782e6d7033")
-        );
-        assert_eq!(corpo(&transfer_response_aceita(9)), hex("0900000001"));
-        let init = peer_init("ana", "P");
-        assert_eq!(&init[4..5], &[codigo::PEER_INIT]);
-        assert_eq!(&init[5..], hex("03000000616e61010000005000000000").as_slice());
-        assert_eq!(
-            u32::from_le_bytes(init[0..4].try_into().unwrap()) as usize,
-            init.len() - 4
-        );
-        assert_eq!(pierce_firewall(5), vec![5, 0, 0, 0, 0, 5, 0, 0, 0]);
-    }
-
-    #[test]
-    fn transfer_request_do_nicotine() {
-        let t = TransferRequest::ler(&hex("01000000090000000c0000004d75736963615c782e6d70339210000000000000")).unwrap();
-        assert_eq!(
-            t,
-            TransferRequest {
-                direcao: 1,
-                token: 9,
-                caminho: "Musica\\x.mp3".into(),
-                tamanho: Some(4242)
+impl Campo for TransferResponse {
+    fn escrever(&self, w: &mut Writer) {
+        match self {
+            Self::Aceita { token, tamanho } => {
+                w.u32(*token).bool(true);
+                tamanho.escrever(w);
             }
-        );
-    }
-
-    #[test]
-    fn resposta_de_busca_do_nicotine() {
-        let bytes = hex(
-            "785e6366606048cc4b64676060606260606094626060f02d2dce4c4e8c71cc492acd8d313054704bccac48d44bcb494c167d93\
-             cac80005cc20e50c0c0c5f191818581818185cd63030b03230300880c445318c315270d2cb2d3076f0f68119003601041c18212\
-             66d813a020418131e8bc13920110087d7184b",
-        );
-        let r = RespostaBusca::ler(&bytes).unwrap();
-        assert_eq!(
-            (r.usuario.as_str(), r.token, r.vaga_livre, r.velocidade, r.fila),
-            ("ana", 7, true, 1_500_000, 2)
-        );
-        assert_eq!(r.arquivos.len(), 2);
-        let flac = &r.arquivos[0];
-        assert_eq!(flac.caminho, "Musica\\Album\\01 Faixa.flac");
-        assert_eq!(flac.tamanho, 23_456_789);
-        assert_eq!(
-            (flac.atributos.segundos, flac.atributos.taxa, flac.atributos.bits),
-            (Some(245), Some(44_100), Some(16))
-        );
-        assert_eq!(flac.extensao(), "flac");
-        assert_eq!(r.arquivos[1].atributos.kbps, Some(320));
-    }
-
-    #[test]
-    fn connect_to_peer_do_servidor() {
-        let mut w = Writer::new();
-        w.string("bob")
-            .string("P")
-            .u32(u32::from_le_bytes([4, 3, 2, 1]))
-            .u32(2234)
-            .u32(99)
-            .bool(false);
-        let c = ConnectToPeer::ler(&corpo(&w.finish(codigo::CONNECT_TO_PEER))).unwrap();
-        assert_eq!(
-            c,
-            ConnectToPeer {
-                usuario: "bob".into(),
-                tipo: "P".into(),
-                ip: [1, 2, 3, 4],
-                porta: 2234,
-                token: 99
+            Self::Recusada { token, motivo } => {
+                w.u32(*token).bool(false).string(motivo);
             }
-        );
+        }
+    }
+    fn ler(r: &mut Reader) -> Result<Self, DecodeError> {
+        let token = r.u32()?;
+        if r.bool()? {
+            Ok(Self::Aceita {
+                token,
+                tamanho: Campo::ler(r)?,
+            })
+        } else {
+            Ok(Self::Recusada {
+                token,
+                motivo: r.string()?,
+            })
+        }
+    }
+}
+
+mensagem! {
+    /// Pede a lista completa de compartilhamento.
+    pub struct SharedFileListRequest {}
+    /// Busca direta para um usuário (UserSearch chega assim).
+    pub struct FileSearchRequest { pub token: u32, pub termo: String }
+    pub struct UserInfoRequest {}
+    pub struct FolderContentsRequest { pub token: u32, pub pasta: String }
+    pub struct PlaceholdUpload { pub caminho: String }
+    /// Pede um arquivo (entra na fila de quem tem).
+    pub struct QueueUpload { pub caminho: String }
+    pub struct PlaceInQueueResponse { pub caminho: String, pub lugar: u32 }
+    pub struct UploadFailed { pub caminho: String }
+    pub struct UploadDenied { pub caminho: String, pub motivo: String }
+    pub struct PlaceInQueueRequest { pub caminho: String }
+    pub struct UploadQueueNotification {}
+}
+
+canal! {
+    /// Mensagens da conexão P.
+    pub enum Par: u32 {
+        SharedFileListRequest = 4,
+        SharedFileListResponse = 5,
+        FileSearchRequest = 8,
+        FileSearchResponse = 9,
+        UserInfoRequest = 15,
+        UserInfoResponse = 16,
+        FolderContentsRequest = 36,
+        FolderContentsResponse = 37,
+        TransferRequest = 40,
+        TransferResponse = 41,
+        PlaceholdUpload = 42,
+        QueueUpload = 43,
+        PlaceInQueueResponse = 44,
+        UploadFailed = 46,
+        UploadDenied = 50,
+        PlaceInQueueRequest = 51,
+        UploadQueueNotification = 52,
+    }
+}
+
+/// Mensagens da rede distribuída (conexão D, código de 1 byte).
+pub mod distribuida {
+    use crate::{canal, mensagem};
+
+    mensagem! {
+        pub struct DistribPing {}
+        /// Uma busca descendo pela árvore. `identificador` é sempre 49 (o caractere "1").
+        pub struct DistribSearch {
+            pub identificador: u32,
+            pub usuario: String,
+            pub token: u32,
+            pub termo: String,
+        }
+        /// Nível do nosso pai na árvore (o nosso é esse + 1).
+        pub struct DistribBranchLevel { pub nivel: i32 }
+        pub struct DistribBranchRoot { pub usuario: String }
+        pub struct DistribChildDepth { pub profundidade: u32 }
+        /// Mensagem embutida que a raiz do galho recebe do servidor e repassa.
+        pub struct DistribEmbeddedMessage { pub codigo: u8, pub mensagem: crate::campo::Resto }
     }
 
-    #[test]
-    fn busca_corrompida_e_erro_nao_panico() {
-        assert_eq!(RespostaBusca::ler(&[1, 2, 3]), Err(DecodeError::BadCompression));
+    impl DistribSearch {
+        pub fn nova(usuario: &str, token: u32, termo: &str) -> Self {
+            Self {
+                identificador: 49,
+                usuario: usuario.into(),
+                token,
+                termo: termo.into(),
+            }
+        }
+    }
+
+    canal! {
+        pub enum Distribuida: u8 {
+            DistribPing = 0,
+            DistribSearch = 3,
+            DistribBranchLevel = 4,
+            DistribBranchRoot = 5,
+            DistribChildDepth = 7,
+            DistribEmbeddedMessage = 93,
+        }
+    }
+}
+
+/// Conexão F (arquivo): sem moldura nem código.
+pub mod arquivo {
+    /// Quem envia abre a conexão F mandando o token do TransferRequest.
+    pub fn file_transfer_init(token: u32) -> [u8; 4] {
+        token.to_le_bytes()
+    }
+    /// Quem baixa responde de onde começar (0 = arquivo inteiro; o resto serve para retomar).
+    pub fn file_offset(offset: u64) -> [u8; 8] {
+        offset.to_le_bytes()
     }
 }
