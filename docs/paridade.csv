@@ -5,7 +5,7 @@ DOP-checkforupdatesincludesprereleases,dopamine,configuração,checkForUpdatesIn
 DOP-usesystemtitlebar,dopamine,configuração,useSystemTitleBar,R2,feita,"interface.barra_do_sistema (Aparência > Tema), vale ao reabrir"
 DOP-fontsize,dopamine,configuração,fontSize,R2,feita,interface.tamanho_texto (90–125%)
 DOP-theme,dopamine,configuração,theme,R2,feita,interface.tema + pacotes de tema (R2.7b)
-DOP-showwelcome,dopamine,configuração,showWelcome,R2,absorvida,primeira execução guiada (R7)
+DOP-showwelcome,dopamine,configuração,showWelcome,R2,feita,boas-vindas na primeira execução (R2.7c)
 DOP-followsystemtheme,dopamine,configuração,followSystemTheme,R2,feita,"tema ""sistema"" acompanha claro/escuro do Windows"
 DOP-uselightbackgroundtheme,dopamine,configuração,useLightBackgroundTheme,R2,feita,"tema ""claro"""
 DOP-followsystemcolor,dopamine,configuração,followSystemColor,R2,feita,"acento ""sistema"" lê a cor de destaque do Windows"

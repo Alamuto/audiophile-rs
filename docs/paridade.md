@@ -34,7 +34,7 @@ o que foi marcado.
 
 | Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |
 |---|---|---|---|---|---|
-| dopamine | 186 | 9 | 118 | 56 | 3 |
+| dopamine | 186 | 9 | 119 | 55 | 3 |
 | nicotine | 233 | 147 | 0 | 70 | 16 |
 | auxio | 69 | 64 | 0 | 4 | 1 |
 | audiophile | 56 | 46 | 0 | 10 | 0 |
@@ -77,7 +77,7 @@ o que foi marcado.
 | `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | feita | interface.barra_do_sistema (Aparência > Tema), vale ao reabrir |
 | `DOP-fontsize` | configuração | `fontSize` | R2 | feita | interface.tamanho_texto (90–125%) |
 | `DOP-theme` | configuração | `theme` | R2 | feita | interface.tema + pacotes de tema (R2.7b) |
-| `DOP-showwelcome` | configuração | `showWelcome` | R2 | absorvida | primeira execução guiada (R7) |
+| `DOP-showwelcome` | configuração | `showWelcome` | R2 | feita | boas-vindas na primeira execução (R2.7c) |
 | `DOP-followsystemtheme` | configuração | `followSystemTheme` | R2 | feita | tema "sistema" acompanha claro/escuro do Windows |
 | `DOP-uselightbackgroundtheme` | configuração | `useLightBackgroundTheme` | R2 | feita | tema "claro" |
 | `DOP-followsystemcolor` | configuração | `followSystemColor` | R2 | feita | acento "sistema" lê a cor de destaque do Windows |

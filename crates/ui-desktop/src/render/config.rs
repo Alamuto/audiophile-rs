@@ -9,6 +9,59 @@ fn c(a: AcaoConfig) -> Acao {
     Acao::Config(a)
 }
 
+/// Curva do equalizador: Catmull-Rom pelos centros dos botões (passa exatamente por eles),
+/// traço fino e preenchimento em degradê do traço até o zero.
+fn pintar_curva_eq(pontos: &[(gpui_kit::Bounds<gpui_kit::Pixels>, f32)], cor: Cor, w: &mut Window) {
+    if pontos.len() < 2 || pontos.iter().any(|(b, _)| f32::from(b.size.height) < 1.0) {
+        return; // primeiro quadro: os limites ainda não foram medidos
+    }
+    let p: Vec<(f32, f32)> = pontos
+        .iter()
+        .map(|(b, f)| {
+            let x = f32::from(b.origin.x) + f32::from(b.size.width) / 2.0;
+            let y = f32::from(b.origin.y) + (1.0 - f) * f32::from(b.size.height);
+            (x, y)
+        })
+        .collect();
+    let zero = f32::from(pontos[0].0.origin.y) + f32::from(pontos[0].0.size.height) / 2.0;
+    let n = p.len();
+    let mut amostras = Vec::with_capacity(n * 12);
+    for i in 0..n - 1usize {
+        let p0 = p[i.saturating_sub(1)];
+        let (p1, p2) = (p[i], p[i + 1]);
+        let p3 = p[(i + 2).min(n - 1)];
+        for k in 0..12 {
+            let t = k as f32 / 12.0;
+            let (t2, t3) = (t * t, t * t * t);
+            let cr = |a: f32, b: f32, c: f32, d: f32| {
+                0.5 * (2.0 * b + (c - a) * t + (2.0 * a - 5.0 * b + 4.0 * c - d) * t2 + (3.0 * b - a - 3.0 * c + d) * t3)
+            };
+            amostras.push((cr(p0.0, p1.0, p2.0, p3.0), cr(p0.1, p1.1, p2.1, p3.1)));
+        }
+    }
+    amostras.push(p[n - 1]);
+    let pt = |x: f32, y: f32| gpui_kit::point(px(x), px(y));
+    // preenchimento: da curva até a linha do zero
+    let mut fill = gpui_kit::PathBuilder::fill();
+    fill.move_to(pt(amostras[0].0, zero));
+    for &(x, y) in &amostras {
+        fill.line_to(pt(x, y));
+    }
+    fill.line_to(pt(amostras[amostras.len() - 1].0, zero));
+    fill.close();
+    if let Ok(path) = fill.build() {
+        w.paint_path(path, hsla(com_alfa(cor, 0.16)));
+    }
+    let mut traco = gpui_kit::PathBuilder::stroke(px(2.0));
+    traco.move_to(pt(amostras[0].0, amostras[0].1));
+    for &(x, y) in &amostras[1..] {
+        traco.line_to(pt(x, y));
+    }
+    if let Ok(path) = traco.build() {
+        w.paint_path(path, hsla(com_alfa(cor, 0.55)));
+    }
+}
+
 /// Uma opção da tela: título e explicação (a busca procura nos dois) e o elemento desenhado.
 struct Linha {
     titulo: String,
@@ -2003,9 +2056,34 @@ impl Casca {
             cx,
             c(AcaoConfig::ZerarEq),
         );
-        let mut bandas = div().flex().justify_between().px(px(8.0));
+        let mut colunas = Vec::with_capacity(10);
         for i in 0..10 {
-            bandas = bandas.child(self.banda(i, eq_ligado, v, cx));
+            colunas.push(self.banda(i, eq_ligado, v, cx));
+        }
+        // a curva passa pelo centro de cada botão (as mesmas molas que movem os botões), com
+        // preenchimento em degradê até o zero: a forma do som, como no Dopamine
+        let pontos: Vec<(gpui_kit::Bounds<gpui_kit::Pixels>, f32)> = (0..10)
+            .map(|i| {
+                let aj = Ajuste::Banda(i);
+                let alvo = aj.fracao(self.valor_ajuste(aj));
+                let f = if self.arrastando_ajuste == Some(aj) {
+                    alvo
+                } else {
+                    self.v(&format!("aj_{aj:?}"), alvo).clamp(0.0, 1.0)
+                };
+                (self.ajuste_bounds.entry(aj).or_default().get(), f)
+            })
+            .collect();
+        let cor_curva = if eq_ligado { v.acento } else { v.p.text_muted };
+        let curva = canvas(
+            |_, _, _| {},
+            move |_, _, w, _| pintar_curva_eq(&pontos, cor_curva, w),
+        )
+        .absolute()
+        .size_full();
+        let mut bandas = div().relative().flex().justify_between().px(px(8.0)).child(curva);
+        for col in colunas {
+            bandas = bandas.child(col);
         }
         eq.el = div()
             .flex()
