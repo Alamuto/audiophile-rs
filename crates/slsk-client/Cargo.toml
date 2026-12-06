@@ -12,3 +12,13 @@ workspace = true
 [dependencies]
 slsk-net = { path = "../slsk-net" }
 core-model = { path = "../core-model" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "time", "io-util", "sync", "macros", "fs"] }
+async-channel = "2"
+serde = { version = "1", features = ["derive"] }
+regex = "1"
+flate2 = "1"
+tracing = "0.1"
+fastrand = "2"
+
+[dev-dependencies]
+toml = "1.2"

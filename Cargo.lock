@@ -7572,8 +7572,16 @@ dependencies = [
 name = "slsk-client"
 version = "0.0.1"
 dependencies = [
+ "async-channel",
  "core-model",
+ "fastrand",
+ "flate2",
+ "regex",
+ "serde",
  "slsk-net",
+ "tokio",
+ "toml 1.2.3+spec-1.1.0",
+ "tracing",
 ]
 
 [[package]]

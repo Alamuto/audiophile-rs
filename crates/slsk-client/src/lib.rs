@@ -1,18 +1,90 @@
-//! Buscas, filas, compartilhamento, chat e amigos: a API do Soulseek para o motor.
+//! Buscas, filas, compartilhamento, chat e amigos: a API do Soulseek para o motor (plano, A7).
 //!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
+//! [`Cliente::iniciar`] sobe uma thread com o runtime da rede; a interface manda [`Pedido`]s
+//! (síncronos, não bloqueiam) e ouve [`Evento`]s num canal que serve tanto para código síncrono
+//! quanto assíncrono.
+
+pub mod busca;
+pub mod config;
+pub mod filtro;
+mod nucleo;
+pub mod pais;
+
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::thread::JoinHandle;
+
+pub use config::ConfigSoulseek;
+pub use nucleo::{Evento, Pedido};
+pub use slsk_net::{Estado, InfoDistribuida};
+use tokio::sync::mpsc;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use core_model as _;
-use slsk_net as _;
 
 /// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "slsk-client";
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn module_name() {
-        assert_eq!(super::MODULE, "slsk-client");
+/// Ponta do cliente. Ao cair, o cliente sai da rede e a thread termina.
+pub struct Cliente {
+    tx: mpsc::UnboundedSender<Pedido>,
+    eventos: async_channel::Receiver<Evento>,
+    tokens: Arc<AtomicU32>,
+    thread: Option<JoinHandle<()>>,
+}
+
+impl Cliente {
+    /// Sobe o cliente com a configuração (não conecta sozinho: mande [`Pedido::Conectar`]).
+    pub fn iniciar(config: ConfigSoulseek, pasta_dados: std::path::PathBuf) -> std::io::Result<Self> {
+        let (tx, rx) = mpsc::unbounded_channel();
+        let (tx_ev, eventos) = async_channel::unbounded();
+        let tokens = Arc::new(AtomicU32::new(fastrand::u32(1 << 20..1 << 30)));
+        let t = tokens.clone();
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .thread_name("soulseek")
+            .enable_all()
+            .build()?;
+        let thread = std::thread::Builder::new().name("soulseek".into()).spawn(move || {
+            rt.block_on(nucleo::Nucleo::novo(config, pasta_dados, tx_ev, t).rodar(rx));
+        })?;
+        Ok(Self {
+            tx,
+            eventos,
+            tokens,
+            thread: Some(thread),
+        })
+    }
+
+    pub fn pedir(&self, p: Pedido) {
+        let _ = self.tx.send(p);
+    }
+
+    /// Começa uma busca e devolve o token dela (os resultados chegam com ele).
+    pub fn buscar(&self, termo: &str, modo: busca::Modo) -> u32 {
+        let token = self.novo_token();
+        self.pedir(Pedido::Buscar {
+            token,
+            termo: termo.to_owned(),
+            modo,
+        });
+        token
+    }
+
+    pub fn novo_token(&self) -> u32 {
+        self.tokens.fetch_add(1, Ordering::Relaxed)
+    }
+
+    pub fn eventos(&self) -> async_channel::Receiver<Evento> {
+        self.eventos.clone()
+    }
+}
+
+impl Drop for Cliente {
+    fn drop(&mut self) {
+        let _ = self.tx.send(Pedido::Encerrar);
+        if let Some(t) = self.thread.take() {
+            let _ = t.join();
+        }
     }
 }

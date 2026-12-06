@@ -61,6 +61,7 @@ struct Estado {
     velocidade_minima: u32,
     razao: u32,
     intervalo_wishlist: u32,
+    frases: Vec<String>,
 }
 
 /// O servidor falso rodando numa porta local.
@@ -153,6 +154,16 @@ impl ServidorFalso {
             .filter(|(u, _)| u == usuario)
             .map(|(_, m)| m.clone())
             .collect()
+    }
+
+    /// Intervalo da wishlist mandado no login (segundos).
+    pub fn intervalo_wishlist(&self, segundos: u32) {
+        self.e().intervalo_wishlist = segundos;
+    }
+
+    /// Frases que o servidor proíbe nos resultados (mandadas no login).
+    pub fn frases_excluidas(&self, frases: &[&str]) {
+        self.e().frases = frases.iter().map(|f| (*f).to_owned()).collect();
     }
 
     /// Velocidade de envio que o servidor diz ter medido para o usuário.
