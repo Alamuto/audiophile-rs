@@ -398,6 +398,8 @@ pub struct Notificacoes {
     pub sala: bool,
     pub mencao_sala: bool,
     pub desejo_encontrado: bool,
+    /// também na central de notificações do Windows quando a janela não está na frente
+    pub windows: bool,
 }
 
 impl Default for Notificacoes {
@@ -413,6 +415,7 @@ impl Default for Notificacoes {
             sala: false,
             mencao_sala: true,
             desejo_encontrado: true,
+            windows: true,
         }
     }
 }

@@ -2610,6 +2610,26 @@ impl Casca {
             v,
             cx,
         );
+        // a licença CC BY-SA 4.0 da tabela de países pede o crédito visível no produto
+        let site = self.botao(
+            "cfg_ip2location_site",
+            Some("external-link"),
+            "Abrir site",
+            false,
+            v,
+            cx,
+            Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl("https://lite.ip2location.com".into())),
+        );
+        let paises = self.linha_cfg(
+            "cfg_ip2location",
+            "globe",
+            "Dados de país",
+            "Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.",
+            Some(site.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         vec![
             Bloco {
                 titulo: "Diagnóstico",
@@ -2617,7 +2637,7 @@ impl Casca {
             },
             Bloco {
                 titulo: "Sobre",
-                linhas: vec![versao],
+                linhas: vec![versao, paises],
             },
         ]
     }

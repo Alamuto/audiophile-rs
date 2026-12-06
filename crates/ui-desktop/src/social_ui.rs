@@ -435,13 +435,16 @@ impl Casca {
                     self.social.descer = true;
                 }
                 self.social.chegou = Some(Instant::now());
-                if !vendo && !nossa {
+                if (!vendo || self.janela_fora()) && !nossa {
+                    let previa: String = texto.chars().take(80).collect();
+                    let alvo = format!("sala:{sala}");
                     if mencao && n.mencao_sala {
                         self.avisar(format!("{usuario} citou você em {sala}"), false);
+                        self.notificar_windows(&format!("{usuario} citou você em {sala}"), &previa, &alvo);
                         self.som_slsk(Som::Atencao);
                     } else if n.sala {
-                        let previa: String = texto.chars().take(60).collect();
-                        self.avisar(format!("{sala} · {usuario}: {previa}"), false);
+                        self.avisar(format!("{sala} · {usuario}: {}", previa.chars().take(60).collect::<String>()), false);
+                        self.notificar_windows(&format!("{sala} · {usuario}"), &previa, &alvo);
                         self.som_slsk(Som::Chegou);
                     }
                 }
@@ -501,9 +504,10 @@ impl Casca {
                 }
                 self.social.chegou = Some(Instant::now());
                 let n = self.motor.config().soulseek.notificacoes;
-                if !nossa && !vendo && nova && (n.mensagem_privada || (mencao && n.mencao_privada)) {
+                if !nossa && (!vendo || self.janela_fora()) && nova && (n.mensagem_privada || (mencao && n.mencao_privada)) {
                     let previa: String = texto.chars().take(80).collect();
                     self.avisar(format!("{usuario}: {previa}"), false);
+                    self.notificar_windows(&usuario, &previa, &format!("privada:{usuario}"));
                     self.som_slsk(if mencao { Som::Atencao } else { Som::Chegou });
                 }
             }
@@ -679,6 +683,49 @@ impl Casca {
             return None;
         }
         Some(s)
+    }
+
+    /// A janela não está na frente (minimizada, na bandeja ou atrás de outra).
+    pub fn janela_fora(&self) -> bool {
+        self.hwnd != 0 && !crate::sistema::em_frente(self.hwnd)
+    }
+
+    /// Notificação do Windows, só com a janela fora da frente (na frente, o aviso do próprio app basta).
+    pub fn notificar_windows(&self, titulo: &str, corpo: &str, alvo: &str) {
+        if !self.motor.config().soulseek.notificacoes.windows || !self.janela_fora() {
+            return;
+        }
+        if let Some(s) = &self.sistema {
+            s.notificar(titulo, corpo, alvo);
+        }
+    }
+
+    /// Clicaram numa notificação do Windows: traz a janela e abre o que ela anunciava.
+    pub fn abrir_aviso(&mut self, alvo: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if self.hwnd != 0 {
+            crate::sistema::mostrar(self.hwnd);
+        }
+        match alvo.split_once(':') {
+            Some(("privada", u)) => self.executar_social(&AcaoSocial::ConversarCom(u.to_owned()), window, cx),
+            Some(("sala", nome)) => {
+                self.ir(Tela::Comunidade);
+                self.executar_social(&AcaoSocial::Aba(AbaSocial::Salas), window, cx);
+                self.executar_social(&AcaoSocial::EntrarSalaNome(nome.to_owned()), window, cx);
+            }
+            Some(("desejo", termo)) => {
+                self.ir(Tela::Soulseek);
+                self.executar_slsk(&crate::slsk_ui::AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                if let Some(i) = self.slsk.buscas.iter().position(|b| b.termo == termo) {
+                    self.slsk.busca_sel = i;
+                    self.slsk.ver_desejos = false;
+                }
+            }
+            _ => {
+                let aba = if alvo == "envios" { Aba::Envios } else { Aba::Downloads };
+                self.ir(Tela::Soulseek);
+                self.executar_slsk(&crate::slsk_ui::AcaoSlsk::Aba(aba), window, cx);
+            }
+        }
     }
 
     pub fn executar_social(&mut self, a: &AcaoSocial, window: &mut Window, cx: &mut Context<Self>) {

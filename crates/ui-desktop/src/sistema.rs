@@ -29,6 +29,35 @@ pub enum ComandoSistema {
     Buscar(f64),
     /// Atalhos que outro programa já usa.
     AtalhosOcupados(Vec<String>),
+    /// Clicaram numa notificação do Windows: o alvo que ela levava ("privada:nome", "sala:nome", ...).
+    Aviso(String),
+}
+
+/// Texto seguro dentro do XML da notificação.
+pub fn escapar_xml(s: &str) -> String {
+    let mut o = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '&' => o.push_str("&amp;"),
+            '<' => o.push_str("&lt;"),
+            '>' => o.push_str("&gt;"),
+            '"' => o.push_str("&quot;"),
+            '\'' => o.push_str("&apos;"),
+            c if (c as u32) < 0x20 && c != '\n' && c != '\t' => o.push(' '),
+            c => o.push(c),
+        }
+    }
+    o
+}
+
+/// O XML de uma notificação simples (título e texto), muda: o app já toca o próprio som.
+pub fn xml_aviso(titulo: &str, corpo: &str, alvo: &str) -> String {
+    format!(
+        "<toast launch=\"{}\"><visual><binding template=\"ToastGeneric\"><text>{}</text><text>{}</text></binding></visual><audio silent=\"true\"/></toast>",
+        escapar_xml(alvo),
+        escapar_xml(titulo),
+        escapar_xml(corpo)
+    )
 }
 
 /// A faixa e o estado, para o sistema mostrar.
@@ -435,6 +464,12 @@ impl Sistema {
     pub fn faixa(&self, _: &InfoMidia) {}
     pub fn estado(&self, _: EstadoMidia, _: f64) {}
     pub fn reconfigurar(&mut self, _: &OpcoesSistema) {}
+    pub fn notificar(&self, _: &str, _: &str, _: &str) {}
+}
+
+#[cfg(not(windows))]
+pub fn em_frente(_: isize) -> bool {
+    true
 }
 
 #[cfg(windows)]
@@ -921,6 +956,7 @@ mod win {
     /// As linhas de execução do sistema e os canais para elas.
     pub struct Sistema {
         midia: mpsc::Sender<PedidoMidia>,
+        avisos: mpsc::Sender<(String, String, String)>,
         bandeja: mpsc::Sender<PedidoBandeja>,
         hwnd_bandeja: isize,
         opcoes: OpcoesSistema,
@@ -939,6 +975,17 @@ mod win {
                 }
                 rodar_midia(mrx, t)
             });
+            let (atx, arx) = mpsc::channel();
+            let t = tx.clone();
+            let _ = std::thread::Builder::new().name("avisos".into()).spawn(move || {
+                // SAFETY: idem, para as notificações
+                unsafe {
+                    let _ = windows::Win32::System::WinRT::RoInitialize(
+                        windows::Win32::System::WinRT::RO_INIT_MULTITHREADED,
+                    );
+                }
+                rodar_avisos(arx, t)
+            });
             let (btx, brx) = mpsc::channel();
             let (htx, hrx) = mpsc::channel();
             let _ = std::thread::Builder::new()
@@ -947,6 +994,7 @@ mod win {
             let hwnd_bandeja = hrx.recv_timeout(std::time::Duration::from_secs(3)).unwrap_or(0);
             let s = Self {
                 midia: mtx,
+                avisos: atx,
                 bandeja: btx,
                 hwnd_bandeja,
                 opcoes: o.clone(),
@@ -986,6 +1034,11 @@ mod win {
             self.pedir(PedidoBandeja::Faixa { dica, tocando: sim });
         }
 
+        /// Notificação do Windows (a central de notificações guarda); clicar traz o app para `alvo`.
+        pub fn notificar(&self, titulo: &str, corpo: &str, alvo: &str) {
+            let _ = self.avisos.send((titulo.to_owned(), corpo.to_owned(), alvo.to_owned()));
+        }
+
         pub fn reconfigurar(&mut self, o: &OpcoesSistema) {
             if *o == self.opcoes {
                 return;
@@ -1007,7 +1060,45 @@ mod win {
         }
     }
 
+    // ------------------------------------------------------------------ notificações
+
+    fn rodar_avisos(rx: mpsc::Receiver<(String, String, String)>, tx: async_channel::Sender<ComandoSistema>) {
+        use windows::Data::Xml::Dom::XmlDocument;
+        use windows::UI::Notifications::{ToastNotification, ToastNotificationManager};
+        use windows::core::{HSTRING, IInspectable};
+        let notificador = match ToastNotificationManager::CreateToastNotifierWithId(&HSTRING::from(super::AUMID)) {
+            Ok(n) => n,
+            Err(e) => {
+                tracing::warn!("notificações do Windows: {e}");
+                return;
+            }
+        };
+        while let Ok((titulo, corpo, alvo)) = rx.recv() {
+            let feito = (|| -> windows::core::Result<()> {
+                let doc = XmlDocument::new()?;
+                doc.LoadXml(&HSTRING::from(super::xml_aviso(&titulo, &corpo, &alvo)))?;
+                let aviso = ToastNotification::CreateToastNotification(&doc)?;
+                let t = tx.clone();
+                aviso.Activated(&TypedEventHandler::<ToastNotification, IInspectable>::new(move |_, _| {
+                    let _ = t.send_blocking(ComandoSistema::Aviso(alvo.clone()));
+                    Ok(())
+                }))?;
+                notificador.Show(&aviso)
+            })();
+            if let Err(e) = feito {
+                tracing::warn!("notificação do Windows: {e}");
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ janela principal
+
+    /// A janela está na frente (visível, não minimizada e com o foco).
+    pub fn em_frente(hwnd: isize) -> bool {
+        use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
+        // SAFETY: só consulta
+        visivel(hwnd) && unsafe { GetForegroundWindow() }.0 as isize == hwnd
+    }
 
     /// Esconde a janela (vai para a bandeja).
     pub fn esconder(hwnd: isize) {
@@ -1238,7 +1329,7 @@ mod win {
 }
 
 #[cfg(windows)]
-pub use win::{esconder, impedir_suspensao, minimizar_para_bandeja, mostrar, vigiar_janela, visivel};
+pub use win::{em_frente, esconder, impedir_suspensao, minimizar_para_bandeja, mostrar, vigiar_janela, visivel};
 
 /// Botão do meio da miniatura da barra de tarefas: tocar ou pausar.
 #[cfg(windows)]
@@ -1303,6 +1394,15 @@ pub fn cor_do_windows() -> Option<crate::cor::Cor> {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn xml_da_notificacao_escapa_tudo() {
+        let x = xml_aviso("Ana & <Bia>", "diz \"oi\" 'já'\u{7}", "privada:a&b");
+        assert!(x.contains("<text>Ana &amp; &lt;Bia&gt;</text>"));
+        assert!(x.contains("<text>diz &quot;oi&quot; &apos;já&apos; </text>"));
+        assert!(x.contains("launch=\"privada:a&amp;b\""));
+        assert!(x.contains("<audio silent=\"true\"/>"));
+    }
 
     #[test]
     fn atalhos_em_portugues_e_ingles() {

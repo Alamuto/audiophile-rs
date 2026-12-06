@@ -189,6 +189,7 @@ impl Casca {
                 cx.quit();
             }
             ComandoSistema::Buscar(s) => self.executar(&Acao::BuscarPara(s), window, cx),
+            ComandoSistema::Aviso(alvo) => self.abrir_aviso(&alvo, window, cx),
             ComandoSistema::AtalhosOcupados(v) => {
                 // ao abrir, só guarda (o painel mostra); avisa quando o usuário acabou de ligá-los
                 if std::mem::take(&mut self.avisar_atalhos) {

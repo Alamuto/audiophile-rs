@@ -58,6 +58,8 @@ campos! {
         Sala => notificacoes.sala,
         MencaoSala => notificacoes.mencao_sala,
         DesejoEncontrado => notificacoes.desejo_encontrado,
+        NotificarWindows => notificacoes.windows,
+        UsarMotivoPais => transferencias.usar_motivo_pais,
     }
 }
 
@@ -74,6 +76,9 @@ campos! {
         BandaEnvio => transferencias.banda_envio,
         QuemEnvia => transferencias.quem_envia,
         ReescanearHora => transferencias.reescanear_hora,
+        MaxMostrados => busca.max_mostrados,
+        EnvioAlt => transferencias.envio_alt_kib,
+        DownloadAlt => transferencias.download_alt_kib,
     }
 }
 
@@ -89,10 +94,28 @@ pub enum Texto {
     FormatoNp,
     FiltrosDownload,
     PaisesBloqueados,
+    Servidor,
+    Interface,
+    Portas,
+    PastaIncompletos,
+    PastaRecebidos,
+    FiltrosCompartilhar,
+    IpsIgnorados,
+    IpsBloqueados,
+    MotivoPais,
 }
 
 impl Texto {
-    pub const TODOS: [Texto; 9] = [
+    pub const TODOS: [Texto; 18] = [
+        Texto::Servidor,
+        Texto::Interface,
+        Texto::Portas,
+        Texto::PastaIncompletos,
+        Texto::PastaRecebidos,
+        Texto::FiltrosCompartilhar,
+        Texto::IpsIgnorados,
+        Texto::IpsBloqueados,
+        Texto::MotivoPais,
         Texto::RespostaAutomatica,
         Texto::PalavrasChave,
         Texto::Descricao,
@@ -115,6 +138,45 @@ impl Texto {
             Texto::FormatoNp => "$a - $t",
             Texto::FiltrosDownload => "*.exe, *.msi, desktop.ini",
             Texto::PaisesBloqueados => "Códigos de duas letras: XX, YY",
+            Texto::Servidor => "server.slsknet.org:2242",
+            Texto::Interface => "Vazio: automático",
+            Texto::Portas => "Ex.: 2234-2239",
+            Texto::PastaIncompletos => "Pasta dos arquivos pela metade",
+            Texto::PastaRecebidos => "Pasta do que mandam para você",
+            Texto::FiltrosCompartilhar => "Ex.: *.cue, Thumbs.db, Rascunhos\\",
+            Texto::IpsIgnorados => "Ex.: 203.0.113.7",
+            Texto::IpsBloqueados => "Ex.: 198.51.100.*",
+            Texto::MotivoPais => "Motivo mostrado a quem está num país bloqueado",
+        }
+    }
+
+    /// Por que o valor digitado não vale (o campo fica vermelho e nada é gravado).
+    pub fn validar(self, valor: &str) -> Result<(), &'static str> {
+        let v = valor.trim();
+        match self {
+            Texto::Servidor => {
+                let (host, porta) = v.rsplit_once(':').map_or((v, None), |(h, p)| (h, Some(p)));
+                if host.trim().is_empty() || host.contains(char::is_whitespace) {
+                    return Err("Escreva o endereço do servidor, por exemplo server.slsknet.org:2242");
+                }
+                match porta.map(|p| p.trim().parse::<u16>()) {
+                    Some(Ok(0) | Err(_)) => Err("A porta do servidor vai de 1 a 65535"),
+                    _ => Ok(()),
+                }
+            }
+            Texto::Interface if !v.is_empty() && v.parse::<std::net::IpAddr>().is_err() => {
+                Err("Escreva um IP deste computador (ou deixe vazio)")
+            }
+            Texto::Portas => match faixa_portas(v) {
+                Some(_) => Ok(()),
+                None => Err("Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239"),
+            },
+            Texto::PastaIncompletos | Texto::PastaRecebidos if v.is_empty() => Err("A pasta não pode ficar vazia"),
+            Texto::IpsIgnorados | Texto::IpsBloqueados => {
+                let ok = v.split(',').map(str::trim).filter(|p| !p.is_empty()).all(ip_ou_padrao);
+                if ok { Ok(()) } else { Err("Escreva IPs (IPv4), separados por vírgula; * vale qualquer número") }
+            }
+            _ => Ok(()),
         }
     }
 
@@ -135,6 +197,21 @@ impl Texto {
                 .collect::<Vec<_>>()
                 .join(", "),
             Texto::PaisesBloqueados => c.transferencias.paises_bloqueados.join(", "),
+            Texto::Servidor => format!("{}:{}", c.servidor, c.porta_servidor),
+            Texto::Interface => c.interface.clone(),
+            Texto::Portas => {
+                if c.porta_de == c.porta_ate {
+                    c.porta_de.to_string()
+                } else {
+                    format!("{}-{}", c.porta_de, c.porta_ate)
+                }
+            }
+            Texto::PastaIncompletos => c.transferencias.pasta_incompletos.display().to_string(),
+            Texto::PastaRecebidos => c.transferencias.pasta_recebidos.display().to_string(),
+            Texto::FiltrosCompartilhar => c.transferencias.filtros_compartilhar.join(", "),
+            Texto::IpsIgnorados => c.ips_ignorados.keys().cloned().collect::<Vec<_>>().join(", "),
+            Texto::IpsBloqueados => c.ips_bloqueados.keys().cloned().collect::<Vec<_>>().join(", "),
+            Texto::MotivoPais => c.transferencias.motivo_pais.clone(),
         }
     }
 
@@ -149,7 +226,40 @@ impl Texto {
             v
         };
         let texto = valor.trim().to_owned();
+        if self.validar(valor).is_err() {
+            return;
+        }
+        // IP → nota: os que continuam guardam a nota que tinham
+        let ips = |antigos: &std::collections::BTreeMap<String, String>| -> std::collections::BTreeMap<String, String> {
+            lista()
+                .into_iter()
+                .map(|ip| {
+                    let nota = antigos.get(&ip).cloned().unwrap_or_default();
+                    (ip, nota)
+                })
+                .collect()
+        };
         match self {
+            Texto::Servidor => {
+                let (host, porta) = texto.rsplit_once(':').map_or((texto.as_str(), None), |(h, p)| (h, Some(p)));
+                c.servidor = host.trim().to_owned();
+                if let Some(Ok(p)) = porta.map(|p| p.trim().parse::<u16>()) {
+                    c.porta_servidor = p;
+                }
+            }
+            Texto::Interface => c.interface = texto,
+            Texto::Portas => {
+                if let Some((de, ate)) = faixa_portas(&texto) {
+                    c.porta_de = de;
+                    c.porta_ate = ate;
+                }
+            }
+            Texto::PastaIncompletos => c.transferencias.pasta_incompletos = texto.into(),
+            Texto::PastaRecebidos => c.transferencias.pasta_recebidos = texto.into(),
+            Texto::FiltrosCompartilhar => c.transferencias.filtros_compartilhar = lista(),
+            Texto::IpsIgnorados => c.ips_ignorados = ips(&c.ips_ignorados),
+            Texto::IpsBloqueados => c.ips_bloqueados = ips(&c.ips_bloqueados),
+            Texto::MotivoPais => c.transferencias.motivo_pais = texto,
             Texto::RespostaAutomatica => c.resposta_automatica = texto,
             Texto::PalavrasChave => c.conversas.palavras_chave = lista(),
             Texto::Descricao => c.perfil.descricao = valor.trim_end().to_owned(),
@@ -216,6 +326,25 @@ pub enum AcaoCfg {
     /// muda a pasta compartilhada de nível: (nível atual, índice, nível novo); 0 todos, 1 amigos,
     /// 2 confiáveis
     NivelPasta(u8, usize, u8),
+    /// liga ou desliga o limite alternativo de velocidade (envios e downloads)
+    AlternarLimiteAlt,
+    /// liga ou desliga um padrão do filtro de download
+    AlternarFiltro(usize),
+    /// abre ou fecha o bloco Avançado
+    VerAvancado,
+}
+
+/// "2234-2239" ou "2234" (uma porta só), entre 1024 e 65535.
+pub fn faixa_portas(s: &str) -> Option<(u16, u16)> {
+    let (a, b) = s.split_once('-').unwrap_or((s, s));
+    let (a, b) = (a.trim().parse::<u16>().ok()?, b.trim().parse::<u16>().ok()?);
+    (a >= 1024 && a <= b).then_some((a, b))
+}
+
+/// IPv4 com `*` no lugar de qualquer parte (como nas listas do Nicotine+).
+fn ip_ou_padrao(s: &str) -> bool {
+    let partes: Vec<&str> = s.split('.').collect();
+    partes.len() == 4 && partes.iter().all(|p| *p == "*" || p.parse::<u8>().is_ok())
 }
 
 /// "Tocando agora" com o modelo do Nicotine+: `$t` título, `$a` artista, `$b` álbum, `$y` ano,
@@ -328,6 +457,11 @@ impl Casca {
     pub fn slsk_gravar_texto(&mut self, t: Texto, cx: &mut Context<Self>) {
         let Some(e) = self.campo_cfg(t) else { return };
         let valor = e.read(cx).value().to_string();
+        if let Err(e) = t.validar(&valor) {
+            self.avisar(e, true);
+            self.tocar_som(Som::Erro);
+            return;
+        }
         if !t.sujo(&self.motor.config().soulseek, &valor) {
             return;
         }
@@ -383,6 +517,33 @@ impl Casca {
                 .detach();
             }
             AcaoCfg::TirarImagem => self.cfg_slsk(|c| c.perfil.imagem = Default::default()),
+            AcaoCfg::AlternarLimiteAlt => self.cfg_slsk(|c| {
+                use engine::soulseek::cliente::config::Limite;
+                let t = &mut c.transferencias;
+                let ligar = !(t.limite_envio == Limite::Alternativo || t.limite_download == Limite::Alternativo);
+                let (de, para) = if ligar {
+                    (Limite::Principal, Limite::Alternativo)
+                } else {
+                    (Limite::Alternativo, Limite::Principal)
+                };
+                // "sem limite" vira o alternativo também: é para isso que ele serve (horário, jogo...)
+                for l in [&mut t.limite_envio, &mut t.limite_download] {
+                    if *l == de || (ligar && *l == Limite::Sem) {
+                        *l = para;
+                    }
+                }
+            }),
+            AcaoCfg::AlternarFiltro(i) => {
+                let i = *i;
+                self.cfg_slsk(|c| {
+                    if let Some((_, l)) = c.transferencias.filtros_download.get_mut(i) {
+                        *l = !*l;
+                    }
+                });
+            }
+            AcaoCfg::VerAvancado => {
+                self.slsk.ver_avancado = !self.slsk.ver_avancado;
+            }
             AcaoCfg::ZerarEstatisticas => {
                 self.cfg_slsk(|c| {
                     c.estatisticas = Estatisticas {
@@ -484,6 +645,43 @@ impl Casca {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn avancado_valida_e_grava() {
+        let mut c = ConfigSoulseek::default();
+        Texto::Servidor.gravar(&mut c, " exemplo.test:2300 ");
+        assert_eq!((c.servidor.as_str(), c.porta_servidor), ("exemplo.test", 2300));
+        assert!(Texto::Servidor.validar("exemplo.test:0").is_err());
+        assert!(Texto::Servidor.validar("exemplo.test:porta").is_err());
+        Texto::Servidor.gravar(&mut c, "outro.test");
+        assert_eq!((c.servidor.as_str(), c.porta_servidor), ("outro.test", 2300), "sem porta: mantém a de antes");
+
+        Texto::Portas.gravar(&mut c, "3000-3004");
+        assert_eq!((c.porta_de, c.porta_ate), (3000, 3004));
+        assert_eq!(Texto::Portas.ler(&c), "3000-3004");
+        Texto::Portas.gravar(&mut c, "4000");
+        assert_eq!(Texto::Portas.ler(&c), "4000");
+        for ruim in ["80", "5000-4000", "a-b", "70000"] {
+            assert!(Texto::Portas.validar(ruim).is_err(), "{ruim}");
+        }
+        Texto::Portas.gravar(&mut c, "5000-4000");
+        assert_eq!((c.porta_de, c.porta_ate), (4000, 4000), "inválido não grava");
+
+        assert!(Texto::Interface.validar("").is_ok());
+        assert!(Texto::Interface.validar("192.0.2.10").is_ok());
+        assert!(Texto::Interface.validar("minha rede").is_err());
+
+        c.ips_bloqueados.insert("198.51.100.1".into(), "nota".into());
+        Texto::IpsBloqueados.gravar(&mut c, "198.51.100.1, 203.0.113.*");
+        assert_eq!(c.ips_bloqueados.get("198.51.100.1").map(String::as_str), Some("nota"), "a nota fica");
+        assert!(c.ips_bloqueados.contains_key("203.0.113.*"));
+        assert!(Texto::IpsIgnorados.validar("1.2.3").is_err());
+        assert!(Texto::IpsIgnorados.validar("1.2.3.999").is_err());
+
+        assert!(Texto::PastaIncompletos.validar("  ").is_err());
+        Texto::FiltrosCompartilhar.gravar(&mut c, r"*.cue, Rascunhos\, *.cue");
+        assert_eq!(c.transferencias.filtros_compartilhar, vec!["*.cue", "Rascunhos\\"]);
+    }
 
     #[test]
     fn opcoes_leem_e_mudam_o_campo_certo() {

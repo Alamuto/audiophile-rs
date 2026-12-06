@@ -307,6 +307,8 @@ pub struct Slsk {
     pub modo_busca: ModoBusca,
     /// campos de texto das configurações (criados com a janela)
     pub campos_cfg: Vec<(crate::slsk_cfg::Texto, Entity<InputState>)>,
+    /// bloco Avançado das configurações aberto
+    pub ver_avancado: bool,
     pub campo_bloqueio: Entity<InputState>,
     pub campo_desejo: Entity<InputState>,
     pub assinaturas: Vec<gpui_kit::Subscription>,
@@ -360,6 +362,7 @@ impl Slsk {
             conectando_desde: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
+            ver_avancado: false,
             campo_bloqueio: campo("Nome do usuário", window, cx),
             campo_desejo: campo("O que procurar sempre (ex.: miles davis kind of blue)", window, cx),
             assinaturas: Vec::new(),
@@ -808,6 +811,8 @@ impl Casca {
                 if !self.slsk.envios.contains_key(&t.id) {
                     self.slsk.novos.insert(t.id, Instant::now());
                     if self.motor.config().soulseek.notificacoes.envio_na_fila && t.estado.na_fila() {
+                        let nome = t.caminho.rsplit('\\').next().unwrap_or(&t.caminho).to_owned();
+                        self.notificar_windows(&format!("{} pediu um arquivo seu", t.usuario), &nome, "envios");
                         self.som_slsk(Som::Enviado);
                     }
                 }
@@ -831,6 +836,7 @@ impl Casca {
                 if self.motor.config().soulseek.notificacoes.arquivo_baixado {
                     let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
                     self.avisar(format!("Baixado: {nome}"), false);
+                    self.notificar_windows("Download concluído", &nome, "downloads");
                     self.som_slsk(Som::Chegou);
                 }
             }
@@ -841,6 +847,7 @@ impl Casca {
                         .map(|n| n.to_string_lossy().into_owned())
                         .unwrap_or_default();
                     self.avisar(format!("Pasta baixada: {nome}"), false);
+                    self.notificar_windows("Pasta baixada", &nome, "downloads");
                     self.som_slsk(Som::Chegou);
                 }
             }
@@ -955,7 +962,9 @@ impl Casca {
             Evento::DesejoEncontrado { termo, quantos }
                 if quantos > 0 && self.motor.config().soulseek.notificacoes.desejo_encontrado =>
             {
-                self.avisar(format!("Wishlist: {} para “{termo}”", plural(quantos, "resultado novo", "resultados novos")), false);
+                let quanto = plural(quantos, "resultado novo", "resultados novos");
+                self.avisar(format!("Wishlist: {quanto} para “{termo}”"), false);
+                self.notificar_windows("Wishlist encontrou algo", &format!("{quanto} para “{termo}”"), &format!("desejo:{termo}"));
                 self.som_slsk(Som::Atencao);
             }
             // os do lado social já foram tratados em `social_evento`
@@ -1820,6 +1829,11 @@ impl Casca {
             c.transferencias.so_amigos = vec![P { nome: "Raridades".into(), caminho: r"D:\Exemplo\Raridades".into() }];
             c.conversas.vigiar_palavras = true;
             c.conversas.palavras_chave = vec!["coltrane".into(), "vinil".into()];
+            c.transferencias.filtros_download_ligados = true;
+            c.transferencias.filtros_download =
+                vec![("*.exe".into(), true), ("*.url".into(), true), ("desktop.ini".into(), false), ("*.lnk".into(), true)];
+            c.transferencias.filtros_compartilhar = vec!["*.cue".into(), "Rascunhos\\".into()];
+            c.ips_bloqueados = [("198.51.100.*".to_owned(), String::new())].into_iter().collect();
         });
         self.slsk.intervalo_desejos = 12;
         if let Some(i) = self.slsk.buscas.iter().position(|b| b.termo.contains("miles")) {

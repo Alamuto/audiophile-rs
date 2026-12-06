@@ -431,18 +431,24 @@ impl Casca {
     }
 
     /// Uma mensagem de sala: hora, autor colorido e texto.
-    fn linha_mensagem_sala(m: &Mensagem, ultima: bool, chegou: f32, v: &V) -> Div {
+    /// Aviso do sistema numa conversa (entrou, saiu, recado).
+    fn linha_sistema(m: &Mensagem, v: &V) -> Div {
+        tipo(div(), t().tipo.caption)
+            .w_full()
+            .py(px(4.0))
+            .flex()
+            .justify_center()
+            .gap(px(6.0))
+            .text_color(v.tenue())
+            .child(m.hora.clone())
+            .child("·")
+            .child(m.texto.clone())
+    }
+
+    /// Uma mensagem de sala: hora, autor colorido (clicável: abre o perfil) e texto.
+    fn linha_mensagem_sala(&self, j: usize, m: &Mensagem, ultima: bool, chegou: f32, v: &V, cx: &mut Context<Self>) -> Div {
         if m.sistema {
-            return tipo(div(), t().tipo.caption)
-                .w_full()
-                .py(px(4.0))
-                .flex()
-                .justify_center()
-                .gap(px(6.0))
-                .text_color(v.tenue())
-                .child(m.hora.clone())
-                .child("·")
-                .child(m.texto.clone());
+            return Self::linha_sistema(m, v);
         }
         let k = if ultima { chegou } else { 1.0 };
         let autor = if m.nossa { v.ac() } else { cor_autor(&m.autor, v) };
@@ -461,7 +467,7 @@ impl Casca {
                     div()
                         .flex()
                         .gap(px(8.0))
-                        .child(div().flex_none().font_weight(peso(600.0)).text_color(autor).child(m.autor.clone()))
+                        .child(self.autor_sala(j, m, autor, v, cx))
                         .child(div().flex_1().min_w_0().text_color(v.texto()).child(m.texto.clone())),
                 )
         };
@@ -500,10 +506,33 @@ impl Casca {
             .child(corpo)
     }
 
+    /// Nome de quem escreveu: clicar abre os arquivos e o perfil da pessoa na tela do Soulseek.
+    fn autor_sala(&self, j: usize, m: &Mensagem, cor_nome: Hsla, v: &V, cx: &mut Context<Self>) -> AnyElement {
+        let nome = div().flex_none().font_weight(peso(600.0)).text_color(cor_nome).child(m.autor.clone());
+        if m.nossa {
+            return nome.into_any_element();
+        }
+        let quem = m.autor.clone();
+        let dica = format!("Ver perfil de {quem}");
+        let fundo = v.ac_a(0.12);
+        nome.id(("social_autor", j))
+            .px(px(4.0))
+            .mx(px(-4.0))
+            .rounded(px(t().raio.small))
+            .cursor_pointer()
+            .hover(move |s| s.bg(fundo))
+            .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                cx.stop_propagation();
+                me.executar(&so(AcaoSocial::VerUsuario(quem.clone())), w, cx);
+            }))
+            .into_any_element()
+    }
+
     /// Uma mensagem privada em balão: as nossas à direita, no acento.
     fn balao(m: &Mensagem, ultima: bool, chegou: f32, v: &V) -> Div {
         if m.sistema {
-            return Self::linha_mensagem_sala(m, ultima, chegou, v);
+            return Self::linha_sistema(m, v);
         }
         let k = if ultima { chegou } else { 1.0 };
         let (fundo, frente) = if m.nossa {
@@ -849,7 +878,7 @@ impl Casca {
             .mensagens
             .iter()
             .enumerate()
-            .map(|(j, m)| Self::linha_mensagem_sala(m, j + 1 == total, chegou, v))
+            .map(|(j, m)| self.linha_mensagem_sala(j, m, j + 1 == total, chegou, v, cx))
             .collect();
         let vazio = mensagens.is_empty();
         let sair = self.mini_botao(("social_sair", i), "log-out", "Sair da sala", false, v, cx, so(AcaoSocial::SairSala(i)));

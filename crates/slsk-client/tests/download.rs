@@ -401,15 +401,14 @@ async fn lista_volta_depois_de_reiniciar() {
     let lista = std::fs::read_to_string(pasta.join("transferencias.json")).unwrap();
     assert!(lista.contains("01 Faixa.flac"));
     let a = Cliente::iniciar(cfg.clone(), pasta.clone()).unwrap();
-    // carregado como "usuário saiu", até o servidor dizer que bia está on-line
+    // interrompido ao fechar: volta na fila e é pedido de novo assim que entra
     let t = download_ate(&a, |t| t.caminho == ARQ).await;
-    assert_eq!(t.estado, EstadoTransf::Falhou(Falha::UsuarioSaiu));
+    assert!(t.estado.na_fila(), "{:?}", t.estado);
     a.pedir(Pedido::Conectar { senha: "senha".into() });
     let Par::QueueUpload(q) = msg_de(&mut b, |m| matches!(m, Par::QueueUpload(_))).await else {
         unreachable!()
     };
     assert_eq!(q.caminho, ARQ);
-    download_ate(&a, |t| t.caminho == ARQ && t.estado.na_fila()).await;
     let _ = std::fs::remove_dir_all(pasta);
 }
 

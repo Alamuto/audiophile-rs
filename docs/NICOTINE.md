@@ -41,16 +41,18 @@ A conta das linhas está em `paridade.md`. As 233 linhas do Nicotine+ (190 R3, 4
 - **Comando ao terminar sem shell:** só o programa e os argumentos, com `$` virando o caminho.
 - **Ler as pastas ao ligar** sempre acontece (sem opção), e o resto da leitura é diária.
 - **Histórico das conversas** fica na pasta de dados, sem escolher outra.
-- **Notificações** são os avisos do app, com som; não há notificação do Windows (fica no questionário).
-- **Descrição do perfil** numa linha (o campo de texto de várias linhas do GPUI é outro tipo; fica no
-  questionário).
+- **Notificações** são os avisos do app, com som, e vão também para a central do Windows quando a
+  janela não está na frente; clicar abre a conversa.
+- **Descrição do perfil** numa linha (o campo de texto de várias linhas do GPUI é outro tipo).
+- **Download interrompido ao fechar** volta na fila e é pedido de novo ao conectar (o Nicotine+ o
+  marca como "usuário saiu" até a pessoa aparecer).
 
-## O que não tem tela (só `config.toml`)
+## Opções avançadas
 
-Valem no núcleo, testadas, mas sem controle na tela, porque quase ninguém mexe: servidor e porta, IP local,
-faixa de portas, pastas de incompletos e de recebidos, filtros do compartilhamento, listas de IPs ignorados
-e bloqueados, motivo para país bloqueado, limite alternativo de velocidade, máximo de resultados guardados
-por busca, liga/desliga de cada padrão do filtro de download.
+Ficam num bloco "Avançado", fechado por padrão no fim da seção Soulseek (a busca das configurações acha
+todas): servidor e porta, IP local, faixa de portas, pastas de incompletos e de recebidos, filtros do
+compartilhamento, listas de IPs ignorados e bloqueados, motivo para país bloqueado, limite alternativo de
+velocidade, máximo de resultados guardados por busca, liga/desliga de cada padrão do filtro de download.
 
 ## O que fica para outra fase
 

@@ -85,8 +85,13 @@ impl Lista {
             t.estado = match t.estado {
                 EstadoTransf::Pausada | EstadoTransf::Concluida => t.estado,
                 EstadoTransf::Falhou(Falha::Filtrada) => t.estado,
-                // o resto espera o usuário aparecer de novo
-                _ => EstadoTransf::Falhou(Falha::UsuarioSaiu),
+                // interrompido ao fechar o app: volta para a fila e é pedido de novo ao entrar
+                EstadoTransf::NaFila { .. } | EstadoTransf::Pedindo | EstadoTransf::Transferindo => EstadoTransf::NaFila {
+                    prioridade: Prioridade::Normal,
+                    lugar: None,
+                },
+                // falhas tentam de novo quando o usuário aparecer (como o Nicotine+)
+                EstadoTransf::Falhou(_) => EstadoTransf::Falhou(Falha::UsuarioSaiu),
             };
             self.itens.insert(t.id, t);
         }
@@ -452,7 +457,7 @@ mod testes {
         l2.carregar(lido.downloads);
         let t = l2.itens.values().next().unwrap();
         assert_eq!(t.id, 50);
-        assert_eq!(t.estado, EstadoTransf::Falhou(Falha::UsuarioSaiu));
+        assert!(t.estado.na_fila(), "interrompido volta para a fila: {:?}", t.estado);
         assert_eq!(t.atributos, vec![(1, 200)]);
         // arquivo estragado não derruba nada
         std::fs::write(&p, "{lixo").unwrap();

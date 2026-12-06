@@ -266,6 +266,12 @@ impl Casca {
             self.slsk_demo("soulseek");
             self.social_demo(qual);
             self.ir(Tela::Comunidade);
+            if qual == "comunidade_aviso" {
+                // a notificação do Windows de verdade (sem esperar a janela sair da frente)
+                if let Some(s) = &self.sistema {
+                    s.notificar("vinil_e_cafe", "achei aquela prensagem japonesa que você procurava", "privada:vinil_e_cafe");
+                }
+            }
             if qual == "comunidade_nota" {
                 self.executar(
                     &Acao::Social(crate::social_ui::AcaoSocial::EditarNota("vinil_e_cafe".into())),
@@ -397,7 +403,11 @@ impl Casca {
                         let (n, fim) = q[3..].split_once('_').unwrap_or((&q[3..], ""));
                         let i = n.parse::<usize>().unwrap_or(0).min(Secao::TODAS.len() - 1);
                         self.executar(&cfg(AcaoConfig::Secao(Secao::TODAS[i])), window, cx);
-                        if fim == "fim" {
+                        // `cfg5_avancado`: o fim do Soulseek com o bloco Avançado aberto
+                        if fim == "avancado" {
+                            self.slsk.ver_avancado = true;
+                        }
+                        if fim == "fim" || fim == "avancado" {
                             self.rolar_config_fim = 3;
                         }
                     }

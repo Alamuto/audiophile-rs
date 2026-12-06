@@ -1,5 +1,8 @@
 # Questionário do fim da R3
 
+> **Respondido em 06/12/2026:** aplicar as recomendadas (3b, 7b, 14a, 18b e 21b); o resto fica como
+> está. O que mudou está em `R3.md`, "Respostas do questionário".
+
 Juntei aqui as decisões que tomei sozinho durante a R3 (R3.1 a R3.8) porque você pediu para não parar a
 cada etapa. Todas já estão no código com a opção marcada **(atual)**. Para responder, basta dizer o número e a
 letra do que quer mudar, por exemplo: "tudo como está, menos 4b e 12c". O que você não citar fica como está.
