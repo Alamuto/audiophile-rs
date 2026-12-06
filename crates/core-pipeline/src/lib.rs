@@ -4,6 +4,7 @@
 
 pub mod arquivos;
 pub mod estados;
+pub mod espectro;
 pub mod esteira;
 pub mod ffmpeg;
 pub mod importar;

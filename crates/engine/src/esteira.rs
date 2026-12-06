@@ -54,6 +54,8 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     a.verificar = e.verificar;
     a.tarefas = e.tarefas.max(1);
     a.silencio_soltos = Duration::from_secs(e.silencio_soltos_s);
+    a.flac_falso = e.flac_falso;
+    a.quarentena_flac_falso = e.quarentena_flac_falso;
     Some(a)
 }
 
@@ -130,7 +132,15 @@ impl Motor {
                 state: p.estado.into(),
             });
         }));
-        let e = Esteira::new(pedidos, a);
+        let mut e = Esteira::new(pedidos, a);
+        let eu = self.clone();
+        e.ao_avisar(Box::new(move |titulo, texto, atencao| {
+            eu.avisar(Event::Notice {
+                title: titulo.into(),
+                message: texto.into(),
+                warn: atencao,
+            });
+        }));
         let controle = e.controle();
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::Builder::new()
@@ -229,6 +239,9 @@ mod testes {
         assert_eq!(a.tarefas, 1);
         c.esteira.recebidos = "E:/rec".into();
         assert_eq!(ajustes(&c).unwrap().recebidos.as_deref(), Some(Path::new("E:/rec")));
+        assert!(a.flac_falso && !a.quarentena_flac_falso, "padrão: procura e só avisa");
+        c.esteira.quarentena_flac_falso = true;
+        assert!(ajustes(&c).unwrap().quarentena_flac_falso);
     }
 
     #[test]

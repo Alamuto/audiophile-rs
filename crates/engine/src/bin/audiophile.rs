@@ -38,6 +38,7 @@ uso:
   audiophile servicos             estado dos serviços (Last.fm, ListenBrainz, Discord, letras)
   audiophile saidas               saídas de áudio
   audiophile verificar ALVO...    decodifica tudo e confere a integridade (só lê; MD5 do FLAC)
+  audiophile espectro ALVO...     procura FLAC falso (corte de MP3/AAC/Opus, falso 24 bits, amostragem falsa)
   audiophile esteira              pedidos da esteira, os mais recentes primeiro
   audiophile esteira avisar PASTA leva uma pasta (ou arquivo) pela esteira agora
   audiophile esteira ver ID       o pedido com a linha do tempo
@@ -506,6 +507,7 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
         }
         "tocar" => return tocar(&m, params),
         "verificar" if !params.is_empty() => return Ok(verificar(params, c.esteira.tarefas)),
+        "espectro" if !params.is_empty() => return Ok(espectro(params, c.esteira.tarefas)),
         "esteira" => {
             return esteira(&m, params).or_else(|e| {
                 eprintln!("{e}");
@@ -704,6 +706,39 @@ fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
     Ok(ExitCode::SUCCESS)
 }
 
+/// `audiophile espectro`: o laudo de FLAC falso de arquivos e pastas (só lê).
+fn espectro(params: &[String], tarefas: usize) -> ExitCode {
+    use core_pipeline::espectro;
+    let niveis = params.iter().any(|p| p == "--niveis");
+    let mut arquivos = Vec::new();
+    for p in params.iter().filter(|p| *p != "--niveis").map(PathBuf::from) {
+        if p.is_dir() {
+            arquivos.extend(core_pipeline::arquivos::audio_em(&p));
+        } else {
+            arquivos.push(p);
+        }
+    }
+    if niveis {
+        let mapa: serde_json::Map<String, serde_json::Value> = arquivos
+            .iter()
+            .map(|a| (a.file_name().unwrap_or_default().to_string_lossy().into_owned(), serde_json::json!(espectro::niveis_do_arquivo(a))))
+            .collect();
+        println!("{}", serde_json::Value::Object(mapa));
+        return ExitCode::SUCCESS;
+    }
+    let inicio = std::time::Instant::now();
+    let l = espectro::analisar(&arquivos, tarefas.max(1), &std::sync::atomic::AtomicBool::new(false));
+    for f in &l.arquivos {
+        let corte = f.corte_hz.map(|c| format!(" corte {c} Hz")).unwrap_or_default();
+        println!("  {:<13} {}{corte} {}", f.veredito.chave(), f.caminho.display(), f.rotulo);
+        for n in &f.notas {
+            println!("      {n}");
+        }
+    }
+    println!("{} — {} ({:.1} s)", l.veredito().chave(), l.rotulo(), inicio.elapsed().as_secs_f64());
+    ExitCode::SUCCESS
+}
+
 /// `audiophile verificar`: confere arquivos e pastas sem mexer em nada.
 fn verificar(params: &[String], tarefas: usize) -> ExitCode {
     let mut arquivos = Vec::new();
@@ -795,7 +830,16 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
             println!("  {}  {:<20} {}", quando(e.quando), e.para.rotulo(), e.motivo);
         }
         if !p.laudo.is_null() && p.laudo != serde_json::json!({}) {
-            println!("  laudo: {}", serde_json::to_string_pretty(&p.laudo)?);
+            // os níveis do espectro (512 números por faixa) são para a tela desenhar
+            let mut laudo = p.laudo.clone();
+            if let Some(arqs) = laudo.pointer_mut("/espectro/arquivos").and_then(|v| v.as_array_mut()) {
+                for a in arqs {
+                    if let Some(n) = a.get_mut("niveis") {
+                        *n = serde_json::json!(format!("[{} níveis]", n.as_array().map_or(0, Vec::len)));
+                    }
+                }
+            }
+            println!("  laudo: {}", serde_json::to_string_pretty(&laudo)?);
         }
         return Ok(ExitCode::SUCCESS);
     }

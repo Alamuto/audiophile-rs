@@ -266,6 +266,10 @@ impl Casca {
                 }
                 cx.notify();
             }
+            Event::Notice { title, message, warn } => {
+                self.avisar(format!("{title}: {message}"), warn);
+                cx.notify();
+            }
             _ => {}
         }
     }

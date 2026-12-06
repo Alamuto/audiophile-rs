@@ -199,6 +199,12 @@ pub enum Event {
         ok: bool,
         message: String,
     },
+    /// Algo que o usuário deve saber (ex.: "Possível FLAC falso"); `warn` pede o tom de atenção.
+    Notice {
+        title: String,
+        message: String,
+        warn: bool,
+    },
 }
 
 #[cfg(test)]

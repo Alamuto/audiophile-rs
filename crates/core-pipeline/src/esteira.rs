@@ -14,6 +14,7 @@ use std::time::{Duration, Instant};
 use serde_json::{Value, json};
 
 use crate::arquivos::{self, audio_em, dentro_de, mesmo_lugar};
+use crate::espectro::{self, Veredito};
 use crate::estados::Estado;
 use crate::importar::{self, Pastas};
 use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
@@ -37,6 +38,10 @@ pub struct Ajustes {
     pub silencio_soltos: Duration,
     /// Espera entre as duas leituras que confirmam que os arquivos pararam de mudar.
     pub espera_estavel: Duration,
+    /// Procurar FLAC falso (espectro) depois da verificação.
+    pub flac_falso: bool,
+    /// FLAC falso com veredito "com perdas" vai para a quarentena; desligado, só avisa.
+    pub quarentena_flac_falso: bool,
 }
 
 impl Ajustes {
@@ -48,6 +53,8 @@ impl Ajustes {
             tarefas: 4,
             silencio_soltos: Duration::from_secs(120),
             espera_estavel: Duration::from_secs(1),
+            flac_falso: true,
+            quarentena_flac_falso: false,
         }
     }
 }
@@ -89,6 +96,12 @@ impl Controle {
     }
 }
 
+/// O detector de FLAC falso (trocável nos testes): arquivos, tarefas, cancelar.
+pub type Analisador = Box<dyn Fn(&[PathBuf], usize, &AtomicBool) -> Result<espectro::Laudo, String> + Send>;
+
+/// Aviso para o usuário: título, texto, tom de atenção.
+pub type Aviso = Box<dyn Fn(&str, &str, bool) + Send>;
+
 pub struct Esteira {
     pub pedidos: Pedidos,
     ajustes: Ajustes,
@@ -97,6 +110,8 @@ pub struct Esteira {
     soltos: HashMap<PathBuf, HashMap<PathBuf, Instant>>,
     /// Mensagens para o registro (a interface mostra).
     pub registro: Vec<String>,
+    analisador: Analisador,
+    aviso: Option<Aviso>,
 }
 
 impl Esteira {
@@ -107,6 +122,25 @@ impl Esteira {
             controle: Controle::default(),
             soltos: HashMap::new(),
             registro: Vec::new(),
+            analisador: Box::new(|a, t, c| Ok(espectro::analisar(a, t, c))),
+            aviso: None,
+        }
+    }
+
+    /// Troca o detector de FLAC falso.
+    pub fn com_analisador(mut self, a: Analisador) -> Self {
+        self.analisador = a;
+        self
+    }
+
+    /// Quem mostra os avisos ao usuário (notificação).
+    pub fn ao_avisar(&mut self, f: Aviso) {
+        self.aviso = Some(f);
+    }
+
+    fn notificar(&self, titulo: &str, texto: &str) {
+        if let Some(f) = &self.aviso {
+            f(titulo, texto, true);
         }
     }
 
@@ -489,6 +523,9 @@ impl Esteira {
         });
         self.juntar_laudo(&p.id, "integridade", resumo.clone())?;
         if rel.ok() {
+            if self.passo_espectro(p, &arquivos_)? {
+                return Ok(());
+            }
             let mut motivo = format!("{} arquivo(s) íntegro(s)", arquivos_.len());
             if rel.sem_verificar() > 0 {
                 motivo.push_str(&format!(
@@ -512,6 +549,63 @@ impl Esteira {
             self.log(format!("{}: movido para {}", p.titulo, m.display()));
         }
         Ok(())
+    }
+
+    /// FLAC falso: grava o laudo "espectro"; com a quarentena de FLAC falso ligada e veredito "com perdas",
+    /// segura o álbum (devolve `true`). Senão só avisa (suspeito nunca vai para a quarentena). O detector
+    /// nunca derruba a esteira: se falhar, o álbum segue.
+    fn passo_espectro(&mut self, p: &Pedido, arquivos_: &[PathBuf]) -> Res<bool> {
+        if !self.ajustes.flac_falso {
+            return Ok(false);
+        }
+        let tarefas = self.ajustes.tarefas;
+        let cancelar = Arc::clone(&self.controle.cancelar);
+        let analisador = &self.analisador;
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| analisador(arquivos_, tarefas, &cancelar)));
+        let laudo = match r {
+            Ok(Ok(l)) => l,
+            Ok(Err(e)) => {
+                self.log(format!("{}: análise espectral falhou ({e})", p.titulo));
+                return Ok(false);
+            }
+            Err(_) => {
+                self.log(format!("{}: análise espectral falhou (erro interno)", p.titulo));
+                return Ok(false);
+            }
+        };
+        if self.cancelado() || laudo.arquivos.is_empty() {
+            return Ok(false);
+        }
+        self.juntar_laudo(&p.id, "espectro", laudo.json(p.pasta_fonte.as_deref()))?;
+        let v = laudo.veredito();
+        let notas = laudo.notas();
+        let alarme = matches!(v, Veredito::ComPerdas | Veredito::Suspeito);
+        if !alarme && notas.is_empty() {
+            return Ok(false);
+        }
+        let rotulo = laudo.rotulo();
+        let mut texto = format!("{}: {rotulo}", p.titulo);
+        if !notas.is_empty() {
+            texto.push_str(" — ");
+            texto.push_str(&notas[..notas.len().min(2)].join("; "));
+        }
+        self.log(texto.clone());
+        if v == Veredito::ComPerdas && self.ajustes.quarentena_flac_falso {
+            let atual = self.exigir(&p.id)?;
+            let movido = self.quarentena(&atual)?;
+            let resumo = json!({ "veredito": v.chave(), "rotulo": rotulo, "notas": notas });
+            self.pedidos
+                .mover_com(&p.id, Estado::Quarentena, &format!("FLAC falso: {rotulo}"), &resumo, None)?;
+            self.notificar("FLAC falso em quarentena", &texto);
+            if let Some(m) = movido {
+                self.log(format!("{}: movido para {}", p.titulo, m.display()));
+            }
+            return Ok(true);
+        }
+        if alarme {
+            self.notificar("Possível FLAC falso", &texto);
+        }
+        Ok(false)
     }
 
     fn juntar_laudo(&self, id: &str, chave: &str, valor: Value) -> Res<Pedido> {
@@ -880,4 +974,133 @@ mod testes {
         assert_eq!(a.e.cancelar(&p.id).unwrap().estado, Estado::Cancelado);
         assert_eq!(a.e.cancelar(&p.id).unwrap().estado, Estado::Cancelado);
     }
+
+    // FLAC falso (`HubSpectralTests` do Python) ----------------------------------------------------
+
+    type Avisos = Arc<Mutex<Vec<(String, String)>>>;
+
+    fn falso(v: Veredito, rotulo: &'static str) -> Analisador {
+        Box::new(move |arquivos, _, _| {
+            Ok(espectro::Laudo {
+                arquivos: arquivos
+                    .iter()
+                    .map(|a| espectro::LaudoArquivo {
+                        veredito: v,
+                        rotulo: rotulo.into(),
+                        corte_hz: Some(16_000),
+                        ..espectro::LaudoArquivo::new(a)
+                    })
+                    .collect(),
+            })
+        })
+    }
+
+    fn com_detector(nome: &str, d: Analisador, quarentena: bool) -> (Amb, Avisos) {
+        let Amb { t, e } = Amb::new(nome);
+        let mut e = e.com_analisador(d);
+        e.ajustes.quarentena_flac_falso = quarentena;
+        let avisos: Avisos = Arc::default();
+        let a2 = Arc::clone(&avisos);
+        e.ao_avisar(Box::new(move |titulo, texto, _| a2.lock().unwrap().push((titulo.into(), texto.into()))));
+        (Amb { t, e }, avisos)
+    }
+
+    #[test]
+    fn flac_falso_so_avisa_com_a_quarentena_desligada() {
+        let (mut a, avisos) = com_detector("esp-avisa", falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"), false);
+        let d = a.album(&a.recebidos(), "Disco", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Convertendo, "{:?}", q.erro);
+        assert_eq!(q.laudo["espectro"]["veredito"], "com_perdas");
+        assert!(q.laudo["espectro"]["rotulo"].as_str().unwrap().contains("128"));
+        assert!(avisos.lock().unwrap().iter().any(|(t, _)| t == "Possível FLAC falso"));
+    }
+
+    #[test]
+    fn flac_falso_com_quarentena_segura_o_album_com_laudo() {
+        let (mut a, avisos) = com_detector("esp-quar", falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"), true);
+        let d = a.album(&a.recebidos(), "Disco", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Quarentena);
+        let ultimo = a.e.pedidos.linha_do_tempo(&p.id).unwrap().pop().unwrap();
+        assert!(ultimo.motivo.contains("FLAC falso"), "{}", ultimo.motivo);
+        assert!(q.pasta_fonte.unwrap().starts_with(a.colecao().join(QUARENTENA)));
+        assert!(!d.exists());
+        assert_eq!(q.laudo["espectro"]["veredito"], "com_perdas");
+        assert!(avisos.lock().unwrap().iter().any(|(t, _)| t == "FLAC falso em quarentena"));
+        // o usuário decide usar mesmo assim
+        a.e.aceitar_quarentena(&p.id).unwrap();
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert!(a.colecao().join("Disco").join("01.flac").exists());
+    }
+
+    #[test]
+    fn suspeito_nunca_vai_para_a_quarentena() {
+        let (mut a, avisos) = com_detector("esp-susp", falso(Veredito::Suspeito, "provável MP3 320 kbps"), true);
+        let d = a.album(&a.recebidos(), "Disco", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert_eq!(avisos.lock().unwrap().len(), 1, "avisa uma vez");
+    }
+
+    #[test]
+    fn flac_falso_desligado_nao_analisa() {
+        let chamado = Arc::new(AtomicBool::new(false));
+        let c2 = Arc::clone(&chamado);
+        let (mut a, _) = com_detector(
+            "esp-desl",
+            Box::new(move |_, _, _| {
+                c2.store(true, Ordering::Relaxed);
+                Ok(espectro::Laudo::default())
+            }),
+            false,
+        );
+        a.e.ajustes.flac_falso = false;
+        let d = a.album(&a.recebidos(), "Disco", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert!(!chamado.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn e2e_11_mp3_128_disfarcado_vai_para_a_quarentena() {
+        // roteiro E2E 11 sem a rede, com o detector de verdade: ruído cortado em 16 kHz, como um MP3 128k
+        let (mut a, _) = com_detector("esp-e2e", Box::new(|f, t, c| Ok(espectro::analisar(f, t, c))), true);
+        let d = a.recebidos().join("Falso");
+        crate::testes_comuns::flac_ruido(&d.join("01.flac"), 4.0, Some(16_000.0));
+        crate::testes_comuns::flac_ruido(&d.join("02.flac"), 4.0, Some(16_000.0));
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Quarentena, "{:?}", q.erro);
+        assert_eq!(q.laudo["espectro"]["veredito"], "com_perdas");
+        assert!(q.laudo["espectro"]["rotulo"].as_str().unwrap().contains("2 de 2"));
+        assert_eq!(q.laudo["espectro"]["arquivos"][0]["niveis"].as_array().unwrap().len(), espectro::LINHAS);
+        assert_eq!(q.laudo["espectro"]["arquivos"][0]["caminho"], "01.flac", "relativo à pasta do álbum");
+        let ultimo = a.e.pedidos.linha_do_tempo(&p.id).unwrap().pop().unwrap();
+        assert!(ultimo.motivo.contains("FLAC falso"));
+    }
+
+    #[test]
+    fn detector_quebrado_nao_derruba_a_esteira() {
+        for (nome, d) in [
+            ("esp-erro", Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| Err("falhou".to_string())) as Analisador),
+            ("esp-panico", Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| panic!("falhou"))),
+        ] {
+            let (mut a, _) = com_detector(nome, d, true);
+            let d = a.album(&a.recebidos(), "Disco", 1);
+            let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+            a.e.andar(&p.id);
+            assert_eq!(a.estado(&p.id), Estado::Convertendo, "{nome}");
+            assert!(a.e.registro.iter().any(|l| l.contains("análise espectral falhou")));
+        }
+    }
+
 }

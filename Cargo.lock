@@ -1367,6 +1367,7 @@ dependencies = [
  "core-store",
  "flacenc",
  "rayon",
+ "rustfft",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

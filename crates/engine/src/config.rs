@@ -48,6 +48,10 @@ pub struct Esteira {
     pub tarefas: usize,
     /// Faixas soltas: segundos sem novidade antes de virarem um pedido.
     pub silencio_soltos_s: u64,
+    /// Procurar FLAC falso (feito a partir de MP3, AAC ou Opus) pelo espectro.
+    pub flac_falso: bool,
+    /// FLAC falso "com perdas" vai para a quarentena; desligado, só avisa.
+    pub quarentena_flac_falso: bool,
 }
 
 impl Default for Esteira {
@@ -60,6 +64,8 @@ impl Default for Esteira {
             verificar: true,
             tarefas: 4,
             silencio_soltos_s: 120,
+            flac_falso: true,
+            quarentena_flac_falso: false,
         }
     }
 }
