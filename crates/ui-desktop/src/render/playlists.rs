@@ -268,6 +268,34 @@ impl Casca {
             .map(|p| p.id);
         // capturas da R3.6: `soulseek_conta` (sem conta), `soulseek_entrar` (diálogo), `soulseek_novo`
         // (sem buscas) e as abas com dados de exemplo (`soulseek`, `soulseek_downloads`...)
+        // capturas da R4.8: `esteira:ID` (o detalhe do pedido; `esteira+:ID` com o Soulseek de exemplo)
+        // e `config_esteira` (a seção das configurações)
+        if let Some(resto) = qual.strip_prefix("esteira") {
+            let (demo, id) = match resto.strip_prefix('+') {
+                Some(r) => (true, r),
+                None => (false, resto),
+            };
+            if demo {
+                self.slsk_demo("soulseek");
+            }
+            self.ir(Tela::Esteira);
+            if let Some(id) = id.strip_prefix(':') {
+                self.esteira.filtro = crate::esteira_ui::Filtro::Todos;
+                self.alvo("est_filtro", "smooth", 3.0);
+                self.esteira.sel = Some(id.to_owned());
+            }
+            self.esteira_recarregar(cx);
+            return;
+        }
+        if qual == "config_esteira" {
+            self.ir(Tela::Config);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),
+                window,
+                cx,
+            );
+            return;
+        }
         if qual.starts_with("comunidade") {
             self.slsk_demo("soulseek");
             self.social_demo(qual);

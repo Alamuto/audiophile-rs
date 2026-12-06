@@ -26,6 +26,7 @@ mod boas_vindas;
 mod colecao;
 pub use colecao::COLUNAS;
 mod config;
+mod esteira;
 mod mini;
 mod playlists;
 mod servicos;
@@ -164,7 +165,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N
             0 => 0,
             1..=6 => 1,
             7 => 2,
-            8 | 9 => 3,
+            8..=10 => 3,
             _ => 4,
         };
         if vis[i] {
@@ -173,7 +174,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N
                     1 => 1,
                     2 => 7,
                     3 => 8,
-                    4 => 10,
+                    4 => 11,
                     _ => 0,
                 })
             {
@@ -202,7 +203,7 @@ fn secao_nav(ordem: usize) -> Option<&'static str> {
         1 => Some("Coleção"),
         7 => Some("Ouvir"),
         8 => Some("Rede"),
-        10 => Some("App"),
+        11 => Some("App"),
         _ => None,
     }
 }
@@ -723,6 +724,7 @@ impl Casca {
             Tela::Playlists => self.tela_playlists(p, v, largura, cx),
             Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
             Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
+            Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 self.tela_colecao(tl, p, v, largura, altura, cx)
             }
@@ -2013,6 +2015,7 @@ impl Render for Casca {
                     (true, "s") => Acao::AlternarAleatorio,
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
+                    (true, "e") => Acao::Ir(Tela::Esteira),
                     (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0")) => {
                         // Ctrl 0 é a décima tela (Comunidade)
                         let i = n.parse::<usize>().map_or(0, |x| if x == 0 { 9 } else { x - 1 });

@@ -24,18 +24,20 @@ pub enum Secao {
     Tocando,
     Servicos,
     Soulseek,
+    Esteira,
     Sistema,
     Avancado,
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 8] = [
+    pub const TODAS: [Secao; 9] = [
         Secao::Aparencia,
         Secao::Colecao,
         Secao::Reproducao,
         Secao::Tocando,
         Secao::Servicos,
         Secao::Soulseek,
+        Secao::Esteira,
         Secao::Sistema,
         Secao::Avancado,
     ];
@@ -48,6 +50,7 @@ impl Secao {
             Secao::Tocando => "Tocando agora",
             Secao::Servicos => "Serviços",
             Secao::Soulseek => "Soulseek",
+            Secao::Esteira => "Esteira",
             Secao::Sistema => "Sistema",
             Secao::Avancado => "Avançado",
         }
@@ -61,6 +64,7 @@ impl Secao {
             Secao::Tocando => "audio-lines",
             Secao::Servicos => "globe",
             Secao::Soulseek => "radio",
+            Secao::Esteira => "workflow",
             Secao::Sistema => "app-window",
             Secao::Avancado => "wrench",
         }
@@ -74,6 +78,7 @@ impl Secao {
             Secao::Tocando => "O que aparece enquanto toca, letras e estrelas",
             Secao::Servicos => "Contas e downloads em segundo plano",
             Secao::Soulseek => "Conta, rede, pastas, transferências, conversas e avisos",
+            Secao::Esteira => "Pastas, conferência, conversão, metadados e curadoria",
             Secao::Sistema => "Windows, bandeja e atalhos",
             Secao::Avancado => "Registros, dados e desempenho",
         }
@@ -112,6 +117,8 @@ pub enum Chave {
     Coluna(&'static str),
     /// Tela da coleção visível na lateral (`albuns`, `artistas`…).
     Tela(&'static str),
+    /// Opção da esteira, pelo nome do campo em `[esteira]` (R4.8).
+    Esteira(&'static str),
 }
 
 impl Chave {
@@ -144,6 +151,7 @@ impl Chave {
             Chave::Visualizador => c.interface.visualizador,
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
+            Chave::Esteira(k) => esteira_bool(&mut c.esteira.clone(), k).is_some_and(|b| *b),
         }
     }
 
@@ -190,8 +198,35 @@ impl Chave {
                     c.interface.telas_ocultas.push(t.to_owned());
                 }
             }
+            Chave::Esteira(k) => {
+                if let Some(b) = esteira_bool(&mut c.esteira, k) {
+                    *b = v;
+                }
+            }
         }
     }
+}
+
+/// O campo liga/desliga de `[esteira]` pelo nome.
+fn esteira_bool<'a>(e: &'a mut engine::config::Esteira, k: &str) -> Option<&'a mut bool> {
+    Some(match k {
+        "ligada" => &mut e.ligada,
+        "verificar" => &mut e.verificar,
+        "flac_falso" => &mut e.flac_falso,
+        "quarentena_flac_falso" => &mut e.quarentena_flac_falso,
+        "organizar_arquivos" => &mut e.organizar_arquivos,
+        "organizar_generos" => &mut e.organizar_generos,
+        "completar_metadados" => &mut e.completar_metadados,
+        "revisar_incertas" => &mut e.revisar_incertas,
+        "letras_lrc" => &mut e.letras_lrc,
+        "letras_online" => &mut e.letras_online,
+        "remocao_propagada" => &mut e.remocao_propagada,
+        "biblioteca_json" => &mut e.biblioteca_json,
+        "playlists_celular" => &mut e.playlists_celular,
+        "estatisticas_pc" => &mut e.estatisticas_pc,
+        "manter_acordado" => &mut e.manter_acordado,
+        _ => return None,
+    })
 }
 
 /// Valor contínuo mexido por um deslizador.
@@ -901,6 +936,8 @@ impl Casca {
                 aplicar_audio(&self.player, &self.motor.config().audio)
             }
             Chave::ObservarPastas => self.reiniciar_observador(),
+            // a esteira recebe os ajustes novos (ou liga/desliga)
+            Chave::Esteira(_) => self.esteira_aplicar(Ok(())),
             // o filtro e a lista de faixas são montados pela coleção: remonta
             Chave::BuscaAproximada | Chave::EsconderDuplicadas => self.carregar_colecao(cx),
             Chave::Tela(t) => {
@@ -1137,6 +1174,38 @@ pub fn abrir_no_sistema(p: &std::path::Path) {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn opcoes_da_esteira_pelo_nome() {
+        let mut c = Config::default();
+        for k in [
+            "ligada",
+            "verificar",
+            "flac_falso",
+            "quarentena_flac_falso",
+            "organizar_arquivos",
+            "organizar_generos",
+            "completar_metadados",
+            "revisar_incertas",
+            "letras_lrc",
+            "letras_online",
+            "remocao_propagada",
+            "biblioteca_json",
+            "playlists_celular",
+            "estatisticas_pc",
+            "manter_acordado",
+        ] {
+            let ch = Chave::Esteira(k);
+            let antes = ch.ler(&c);
+            ch.mudar(&mut c, !antes);
+            assert_eq!(ch.ler(&c), !antes, "{k}");
+        }
+        // nome desconhecido: lê falso e não mexe em nada
+        let antes = c.clone();
+        Chave::Esteira("nao_existe").mudar(&mut c, true);
+        assert!(!Chave::Esteira("nao_existe").ler(&c));
+        assert_eq!(c, antes);
+    }
 
     #[test]
     fn deslizador_arredonda_ao_passo() {

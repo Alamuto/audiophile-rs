@@ -151,3 +151,25 @@ outro disco que a coleção, apagar um álbum copia os FLAC para lá (mais lento
 dias).
 - a) Ao lado dos prontos, como o Python **(atual)**
 - b) Ao lado da coleção (mesmo disco, instantâneo), e só os Opus ao lado dos prontos
+
+## H. Telas e linha de comando (R4.8)
+
+**24. Onde fica a Esteira na lateral.** Em "Rede", depois de Soulseek e Comunidade, com Ctrl+E.
+- a) Em "Rede" **(atual)**
+- b) Num grupo próprio "Esteira", acima de "App"
+- c) Dentro da tela do Soulseek, como uma aba
+
+**25. Revisão de metadados.** As sugestões começam todas marcadas; "Gravar marcadas" grava e descarta as
+desmarcadas.
+- a) Começam marcadas **(atual)**
+- b) Começam desmarcadas (você marca o que confia)
+
+**26. Busca automática por padrão.** A ficha "Automático" começa ligada: com uma fonte de confiança alta
+a esteira já baixa sem perguntar.
+- a) Ligada **(atual)**
+- b) Desligada (sempre escolher)
+
+**27. Esteira sem janela.** `audiophile esteira rodar` faz o papel do `--hub`. Não há trava contra rodar
+junto com o app aberto (os dois mexeriam nos mesmos pedidos).
+- a) Pôr uma trava: só um dos dois roda a esteira por vez
+- b) Deixar como está e só avisar na ajuda **(atual)**

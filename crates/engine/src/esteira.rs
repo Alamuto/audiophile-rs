@@ -42,6 +42,8 @@ pub enum Comando {
     CompletarAlbum(PathBuf, Option<String>),
     /// Uma rodada da curadoria agora (`true`: o usuário confirmou a remoção retida). R4.7.
     Curar(bool),
+    /// Grava as revisões de metadados aprovadas (índices) e descarta as outras (R4.8).
+    Revisar(String, Vec<usize>),
 }
 
 /// De quanto em quanto tempo a curadoria roda sozinha (como a atualização da biblioteca do Python).
@@ -228,6 +230,18 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                         }
                     }
                     None => warn!("esteira: versão melhor: sem faixas legíveis em {}", pasta.display()),
+                }
+                None
+            }
+            Some(Comando::Revisar(id, aprovar)) => {
+                match e.revisar(&id, &aprovar, true) {
+                    Ok(r) => {
+                        let erros = r.iter().filter(|(_, x)| x.is_err()).count();
+                        if erros > 0 {
+                            warn!("esteira: revisão: {erros} arquivo(s) não gravado(s)");
+                        }
+                    }
+                    Err(err) => warn!("esteira: revisão: {err}"),
                 }
                 None
             }

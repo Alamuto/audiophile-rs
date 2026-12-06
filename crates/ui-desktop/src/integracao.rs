@@ -10,7 +10,7 @@ use core_model::Event;
 use engine::servicos::{FaixaTocando, Sinal};
 use gpui_kit::{Context, Window};
 
-use crate::app::{Acao, Casca};
+use crate::app::{Acao, Casca, Tela};
 use crate::listas::AcaoLista;
 use crate::sistema::{self, ComandoSistema, EstadoMidia, InfoMidia, OpcoesSistema, Sistema};
 
@@ -230,6 +230,13 @@ impl Casca {
             Event::CoversChanged { tracks } if tracks > 0 => {
                 // capas novas: a coleção relê (os álbuns ganham capa)
                 self.carregar_colecao(cx);
+            }
+            Event::RequestChanged { .. } => {
+                // pedido da esteira andou: a tela relê (junta vários eventos numa leitura)
+                self.esteira.sujo = true;
+                if self.tela == Tela::Esteira {
+                    self.esteira_ao_mostrar(cx);
+                }
             }
             Event::LibraryScanProgress { folder, done, total } => {
                 self.varredura = Some((folder, done, total));

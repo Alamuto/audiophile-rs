@@ -894,6 +894,7 @@ impl Casca {
             Secao::Tocando => self.blocos_tocando(v, cx),
             Secao::Servicos => self.blocos_servicos(v, cx),
             Secao::Soulseek => self.blocos_soulseek(v, cx),
+            Secao::Esteira => self.blocos_esteira(v, cx),
             Secao::Sistema => self.blocos_sistema(v, cx),
             Secao::Avancado => self.blocos_avancado(v, cx),
         }
@@ -2548,6 +2549,327 @@ impl Casca {
             Bloco {
                 titulo: "Atalhos",
                 linhas: atalhos,
+            },
+        ]
+    }
+
+    /// Esteira (R4.8): pastas, conferência, conversão, metadados e curadoria.
+    fn blocos_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        use crate::esteira_ui::AcaoEsteira;
+        let ee = |a: AcaoEsteira| Acao::Esteira(a);
+        let cfg = self.motor.config().esteira;
+        let ligada = self.motor.esteira_ligada();
+        let sw = self
+            .chave_liga("cfg_est_ligada", cfg.ligada, true, v)
+            .into_any_element();
+        let mut geral = vec![self.linha_cfg(
+            "cfg_est_ligada",
+            "zap",
+            "Esteira ligada",
+            if cfg.ligada && !ligada {
+                "Ligada, mas falta a coleção"
+            } else {
+                "Busca, baixa, confere, organiza e converte sozinha"
+            },
+            Some(sw),
+            Some(c(AcaoConfig::Alternar(Chave::Esteira("ligada")))),
+            v,
+            cx,
+        )];
+        let pastas: [(&'static str, &'static str, &str, &str, &std::path::Path, u8); 3] = [
+            (
+                "cfg_est_colecao",
+                "library",
+                "Coleção",
+                "Onde ficam os álbuns organizados",
+                &cfg.colecao,
+                0,
+            ),
+            (
+                "cfg_est_recebidos",
+                "inbox",
+                "Recebidos",
+                "Downloads do Soulseek e o que chega de fora",
+                &cfg.recebidos,
+                1,
+            ),
+            (
+                "cfg_est_prontos",
+                "folder-clock",
+                "Prontos",
+                "As versões para o celular (o Syncthing leva)",
+                &cfg.prontos,
+                2,
+            ),
+        ];
+        for (id, ic, titulo, sub, caminho, qual) in pastas {
+            let vazio = caminho.as_os_str().is_empty();
+            let texto = if vazio {
+                format!("{sub} · não escolhida")
+            } else {
+                format!("{sub} · {}", caminho.display())
+            };
+            let tamp = tipo(div(), t().tipo.callout)
+                .text_color(v.ac())
+                .child(if vazio { "Escolher" } else { "Trocar" })
+                .into_any_element();
+            geral.push(self.linha_cfg(
+                id,
+                ic,
+                titulo,
+                &texto,
+                Some(tamp),
+                Some(ee(AcaoEsteira::EscolherPasta(qual))),
+                v,
+                cx,
+            ));
+        }
+        let conferir = vec![
+            self.op_cfg(
+                "cfg_est_verificar",
+                "shield-check",
+                "Conferir integridade",
+                "Decodifica cada arquivo antes de organizar",
+                Chave::Esteira("verificar"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_falso",
+                "audio-waveform",
+                "Detectar FLAC falso",
+                "Olha o espectro atrás de corte de MP3",
+                Chave::Esteira("flac_falso"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_quar",
+                "shield",
+                "Quarentena de FLAC falso",
+                "Segura o álbum suspeito até você decidir",
+                Chave::Esteira("quarentena_flac_falso"),
+                v,
+                cx,
+            ),
+        ];
+        let taxas = ["128k", "160k", "192k", "256k"];
+        let i_taxa = taxas.iter().position(|x| *x == cfg.taxa_opus).unwrap_or(1);
+        let seg_taxa = self
+            .segmentos(
+                "est_taxa",
+                &[("", "128"), ("", "160"), ("", "192"), ("", "256")],
+                i_taxa,
+                64.0,
+                taxas.iter().map(|x| ee(AcaoEsteira::TaxaOpus(x))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let capas = [500u32, 600, 800, 1000];
+        let i_capa = capas.iter().position(|x| *x == cfg.capa_max).unwrap_or(1);
+        let seg_capa = self
+            .segmentos(
+                "est_capa",
+                &[("", "500"), ("", "600"), ("", "800"), ("", "1000")],
+                i_capa,
+                64.0,
+                capas.iter().map(|x| ee(AcaoEsteira::CapaMax(*x))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let converter = vec![
+            self.op_cfg(
+                "cfg_est_org",
+                "folder-open",
+                "Organizar arquivos",
+                "Artista / (ano) Álbum / 01 - Faixa",
+                Chave::Esteira("organizar_arquivos"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_gen",
+                "tags",
+                "Pastas por gênero",
+                "Uma pasta de gênero antes do artista",
+                Chave::Esteira("organizar_generos"),
+                v,
+                cx,
+            ),
+            self.linha_cfg(
+                "cfg_est_taxa",
+                "audio-lines",
+                "Opus para o celular",
+                "kbps por canal par; 160 é transparente para quase todos",
+                Some(seg_taxa),
+                None,
+                v,
+                cx,
+            ),
+            self.linha_cfg(
+                "cfg_est_capa",
+                "image",
+                "Capa embutida",
+                "Lado máximo em pixels",
+                Some(seg_capa),
+                None,
+                v,
+                cx,
+            ),
+        ];
+        let horas = [3u32, 6, 12, 24];
+        let i_h = horas
+            .iter()
+            .position(|h| (*h as f64 - cfg.wishlist_horas).abs() < 0.01)
+            .unwrap_or(1);
+        let seg_h = self
+            .segmentos(
+                "est_wish",
+                &[("", "3 h"), ("", "6 h"), ("", "12 h"), ("", "24 h")],
+                i_h,
+                64.0,
+                horas.iter().map(|h| ee(AcaoEsteira::WishlistHoras(*h))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let meta = vec![
+            self.op_cfg(
+                "cfg_est_meta",
+                "sparkles",
+                "Completar metadados",
+                "MusicBrainz e AcoustID preenchem o que falta",
+                Chave::Esteira("completar_metadados"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_rev",
+                "file-pen",
+                "Revisar as incertas",
+                "Abaixo de 80% de certeza, espera você aprovar",
+                Chave::Esteira("revisar_incertas"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_lrc",
+                "text-quote",
+                "Letras em .lrc",
+                "Uma ao lado de cada faixa",
+                Chave::Esteira("letras_lrc"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_lrc_on",
+                "globe",
+                "Buscar letras na internet",
+                "LRCLIB, quando o arquivo não tem",
+                Chave::Esteira("letras_online"),
+                v,
+                cx,
+            ),
+            self.linha_cfg(
+                "cfg_est_wish",
+                "star-plus",
+                "Wishlist",
+                "De quanto em quanto tempo busca de novo",
+                Some(seg_h),
+                None,
+                v,
+                cx,
+            ),
+        ];
+        let rodar = self.botao(
+            "cfg_est_curar",
+            Some("refresh-cw"),
+            "Rodar agora",
+            false,
+            v,
+            cx,
+            ee(AcaoEsteira::Curar(false)),
+        );
+        let lixeira = self.motor.lixeira();
+        let curadoria = vec![
+            self.op_cfg(
+                "cfg_est_rem",
+                "trash-2",
+                "Remoção propagada",
+                "Apagou da coleção, sai do celular (lixeira por 30 dias)",
+                Chave::Esteira("remocao_propagada"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_bib",
+                "database",
+                "Índice da coleção no celular",
+                "biblioteca.json: o celular sabe o que existe no PC",
+                Chave::Esteira("biblioteca_json"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_pl",
+                "list-music",
+                "Playlists nos dois sentidos",
+                "As do app vão ao celular; as do celular voltam",
+                Chave::Esteira("playlists_celular"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_stats",
+                "chart-bar",
+                "Estatísticas do PC",
+                "O que você ouve aqui, para o celular somar",
+                Chave::Esteira("estatisticas_pc"),
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_acordado",
+                "sun",
+                "Manter o PC acordado",
+                "Enquanto a esteira trabalha, o Windows não suspende",
+                Chave::Esteira("manter_acordado"),
+                v,
+                cx,
+            ),
+            self.linha_cfg(
+                "cfg_est_lixeira",
+                "folder-x",
+                "Lixeira",
+                &format!("{} · abrir", lixeira.display()),
+                Some(rodar.into_any_element()),
+                Some(ee(AcaoEsteira::AbrirPasta(lixeira.clone()))),
+                v,
+                cx,
+            ),
+        ];
+        vec![
+            Bloco {
+                titulo: "Esteira",
+                linhas: geral,
+            },
+            Bloco {
+                titulo: "Conferir",
+                linhas: conferir,
+            },
+            Bloco {
+                titulo: "Organizar e converter",
+                linhas: converter,
+            },
+            Bloco {
+                titulo: "Metadados",
+                linhas: meta,
+            },
+            Bloco {
+                titulo: "Curadoria",
+                linhas: curadoria,
             },
         ]
     }

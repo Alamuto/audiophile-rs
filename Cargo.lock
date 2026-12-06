@@ -8929,6 +8929,7 @@ dependencies = [
  "core-library",
  "core-meta",
  "core-model",
+ "core-pipeline",
  "core-store",
  "engine",
  "gpui-kit",

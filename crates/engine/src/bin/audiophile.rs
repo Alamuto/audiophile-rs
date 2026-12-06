@@ -49,6 +49,9 @@ uso:
                                   `audiophile converter --help` lista as opções
   audiophile esteira              pedidos da esteira, os mais recentes primeiro
   audiophile esteira avisar PASTA leva uma pasta (ou arquivo) pela esteira agora
+  audiophile esteira ligar [COLEÇÃO [PRONTOS [RECEBIDOS]]]
+                                  liga a esteira (e grava as pastas dadas); desligar desliga
+  audiophile esteira rodar        roda a esteira sem janela até Ctrl+C (não junto com o app aberto)
   audiophile esteira ver ID       o pedido com a linha do tempo
   audiophile esteira tentar ID    tenta de novo (erro, quarentena)
   audiophile esteira aceitar ID   aceita o que está na quarentena e segue
@@ -851,6 +854,20 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
     use core_pipeline::pedidos::Pedidos;
     let sub = params.first().map(String::as_str).unwrap_or("");
     if sub.is_empty() || sub == "listar" {
+        let c = m.config().esteira;
+        let pasta = |p: &std::path::Path| {
+            if p.as_os_str().is_empty() {
+                "?".to_owned()
+            } else {
+                p.display().to_string()
+            }
+        };
+        println!(
+            "esteira {}; coleção {} → prontos {}",
+            if c.ligada { "ligada" } else { "desligada" },
+            pasta(&c.colecao),
+            pasta(&c.prontos)
+        );
         let ps = m.pedidos(50)?;
         if ps.is_empty() {
             println!("nenhum pedido");
@@ -903,6 +920,34 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         }
         return Ok(ExitCode::SUCCESS);
     }
+    if sub == "ligar" || sub == "desligar" {
+        let ligar = sub == "ligar";
+        let pastas: Vec<PathBuf> = params[1..]
+            .iter()
+            .map(|p| std::path::absolute(p).unwrap_or_else(|_| PathBuf::from(p)))
+            .collect();
+        m.mudar_config(|c| {
+            c.esteira.ligada = ligar;
+            if let Some(p) = pastas.first() {
+                c.esteira.colecao = p.clone();
+            }
+            if let Some(p) = pastas.get(1) {
+                c.esteira.prontos = p.clone();
+            }
+            if let Some(p) = pastas.get(2) {
+                c.esteira.recebidos = p.clone();
+            }
+        })?;
+        let c = m.config().esteira;
+        if ligar && c.colecao.as_os_str().is_empty() {
+            eprintln!("ligada, mas sem coleção: audiophile esteira ligar PASTA");
+            return Ok(ExitCode::from(2));
+        }
+        return esteira(m, &[]);
+    }
+    if sub == "rodar" {
+        return rodar_esteira(m);
+    }
     if sub == "faltando" && params.len() > 1 {
         return faltando(m, &params[1..]);
     }
@@ -948,6 +993,59 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         println!("  {l}");
     }
     esteira(m, &["ver".into(), id])
+}
+
+/// `audiophile esteira rodar`: a esteira sem janela (o `--hub` do Python). Conecta ao Soulseek se houver
+/// conta, mostra cada mudança de pedido e sai no Ctrl+C; o que estava andando é retomado na próxima vez.
+fn rodar_esteira(m: &Motor) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    if !m.config().esteira.ligada {
+        eprintln!("a esteira está desligada: audiophile esteira ligar [COLEÇÃO]");
+        return Ok(ExitCode::from(2));
+    }
+    let mut eventos = m.assinar();
+    let _slsk = m.soulseek_ligar()?;
+    if m.soulseek_conectar() {
+        println!("conectando ao Soulseek…");
+    } else {
+        println!("sem conta do Soulseek: só o que chega aos recebidos anda");
+    }
+    if !m.esteira_ligar()? {
+        eprintln!("escolha a coleção: audiophile esteira ligar PASTA");
+        return Ok(ExitCode::from(2));
+    }
+    let (tx, parar) = std::sync::mpsc::channel();
+    ctrlc::set_handler(move || {
+        let _ = tx.send(());
+    })?;
+    println!("esteira rodando (Ctrl+C para sair)");
+    loop {
+        if parar.try_recv().is_ok() {
+            break;
+        }
+        match eventos.try_recv() {
+            Ok(core_model::Event::RequestChanged { id, .. }) => {
+                let achado = m
+                    .pedidos(200)
+                    .ok()
+                    .and_then(|v| v.into_iter().find(|p| p.id_numerico() == id));
+                if let Some(p) = achado {
+                    let erro = if p.erro.is_empty() {
+                        String::new()
+                    } else {
+                        format!("  — {}", p.erro)
+                    };
+                    println!("  {}  {:<20} {}{erro}", p.id, p.estado.rotulo(), p.titulo);
+                }
+            }
+            Ok(core_model::Event::Notice { title, message, .. }) => println!("* {title}: {message}"),
+            Ok(_) | Err(tokio::sync::broadcast::error::TryRecvError::Lagged(_)) => {}
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(200)),
+        }
+    }
+    m.esteira_desligar();
+    m.soulseek_desligar();
+    println!("esteira parada");
+    Ok(ExitCode::SUCCESS)
 }
 
 /// `audiophile curadoria`: uma rodada agora, ou apagar um álbum para a lixeira.
