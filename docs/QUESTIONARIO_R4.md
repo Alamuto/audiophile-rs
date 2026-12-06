@@ -109,3 +109,26 @@ faixa já tem a tag de álbum, ela decide e isso não acontece.
 - a) Ligado, com o LRCLIB **(atual)**
 - b) Só as que já existem (sem internet)
 - c) Desligado
+
+## F. Busca automática (R4.6)
+
+**17. Quando baixar sozinho.** Como no Python: só com confiança alta e só se o pedido veio com
+"automático". Uma fonte única sem alternativa só chega a alta se o par tiver boa reputação (≥ 80%), então
+uma faixa avulsa (completar álbum) quase sempre espera a escolha.
+- a) Como o Python **(atual)**
+- b) Faixas avulsas de completar álbum baixam sozinhas com confiança média
+
+**18. Limites de busca.** 1 busca a cada 5 s, 60 por hora, 4 ao mesmo tempo (próprios, conservadores, para
+não ser barrado pelo servidor).
+- a) Manter **(atual)**
+- b) Mais folgados (1 a cada 2 s, 120 por hora)
+
+**19. Duas wishlists.** A do Soulseek (tela Soulseek, o servidor busca de tempos em tempos) e a da esteira
+(pedidos sem resultado, buscados de novo a cada `wishlist_horas`, 6 h). Hoje ficam separadas.
+- a) Separadas **(atual)**
+- b) A da esteira usa a do Soulseek por baixo (uma lista só)
+
+**20. Intervalo da wishlist da esteira.** 6 h como no Python, configurável em `[esteira] wishlist_horas`
+(mínimo 1).
+- a) 6 h **(atual)**
+- b) Outro valor

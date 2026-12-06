@@ -8,7 +8,8 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use core_model::Event;
-use core_pipeline::esteira::{Ajustes, Controle, Esteira};
+use core_pipeline::busca::Tipo;
+use core_pipeline::esteira::{Ajustes, Controle, Esteira, PedidoDeBusca, album_da_pasta};
 use core_pipeline::ja_tenho::{self, Entrada, JaTenho};
 use core_pipeline::pedidos::{Evento, Pedido, Pedidos};
 use core_store::Banco;
@@ -27,6 +28,45 @@ pub enum Comando {
     AceitarQuarentena(String),
     Cancelar(String),
     Ajustes(Ajustes),
+    /// Busca no Soulseek (R4.6); a resposta, se pedida, leva o ID do pedido.
+    Pedir(Busca, Option<Sender<Result<String, String>>>),
+    /// Baixa o candidato escolhido (ID do pedido, ID do candidato).
+    Escolher(String, String),
+    /// Outra fonte: a alternativa da mesma pasta ou o candidato dado.
+    TrocarFonte(String, Option<String>),
+    /// Pedido sem resultado vai para a wishlist.
+    ParaWishlist(String),
+    /// Versão melhor de um álbum da coleção (pasta, álbum se a pasta tiver vários, wishlist).
+    Melhorar(PathBuf, Option<String>, bool),
+    /// Pede as faixas que faltam num álbum da coleção (pelo MusicBrainz).
+    CompletarAlbum(PathBuf, Option<String>),
+}
+
+/// Um pedido de busca com dono (o [`PedidoDeBusca`] empresta).
+#[derive(Debug, Clone, Default)]
+pub struct Busca {
+    pub consulta: String,
+    pub tipo: Tipo,
+    pub auto: bool,
+    pub wishlist: bool,
+    pub com_perdas: bool,
+    pub origem: String,
+    pub chave_idem: Option<String>,
+}
+
+impl Busca {
+    pub fn como_pedido(&self) -> PedidoDeBusca<'_> {
+        PedidoDeBusca {
+            consulta: &self.consulta,
+            tipo: self.tipo,
+            auto: self.auto,
+            wishlist: self.wishlist,
+            com_perdas: self.com_perdas,
+            origem: &self.origem,
+            chave_idem: self.chave_idem.as_deref(),
+            extra: Default::default(),
+        }
+    }
 }
 
 /// Ponta da esteira guardada no motor.
@@ -76,6 +116,7 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     };
     a.letras_lrc = e.letras_lrc;
     a.letras_online = e.letras_online;
+    a.wishlist_horas = if e.wishlist_horas >= 1.0 { e.wishlist_horas } else { 1.0 };
     Some(a)
 }
 
@@ -110,6 +151,13 @@ pub fn ligar_metadados(a: &mut Ajustes, c: &config::Config, dados: &Path, chave_
         k.capa_max = capa_max;
         k
     })));
+}
+
+fn registrar<E: std::fmt::Display>(o_que: &str, r: Result<Pedido, E>) -> Option<String> {
+    if let Err(err) = &r {
+        warn!("esteira: {o_que}: {err}");
+    }
+    None
 }
 
 fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
@@ -147,10 +195,48 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
                 e.trocar_ajustes(a);
                 None
             }
+            Some(Comando::Pedir(b, resposta)) => {
+                let r = e.pedir(&b.como_pedido());
+                if let Err(err) = &r {
+                    warn!("esteira: busca recusada: {err}");
+                }
+                if let Some(tx) = resposta {
+                    let _ = tx.send(r.map(|p| p.id).map_err(|e| e.to_string()));
+                }
+                None
+            }
+            Some(Comando::Escolher(id, c)) => registrar("escolher", e.escolher(&id, &c)),
+            Some(Comando::TrocarFonte(id, c)) => registrar("trocar a fonte", e.trocar_fonte(&id, c.as_deref())),
+            Some(Comando::ParaWishlist(id)) => registrar("wishlist", e.para_wishlist(&id)),
+            Some(Comando::Melhorar(pasta, album, wishlist)) => {
+                match album_da_pasta(&pasta, album.as_deref()) {
+                    Some(a) => {
+                        if let Err(err) = e.melhorar(&a, "manual", wishlist) {
+                            warn!("esteira: versão melhor: {err}");
+                        }
+                    }
+                    None => warn!("esteira: versão melhor: sem faixas legíveis em {}", pasta.display()),
+                }
+                None
+            }
+            Some(Comando::CompletarAlbum(pasta, album)) => {
+                match album_da_pasta(&pasta, album.as_deref()) {
+                    Some(a) => {
+                        let mb = core_pipeline::busca::faltando::MusicBrainz;
+                        if let Err(err) = e.completar_album(&a, "manual", &mb) {
+                            warn!("esteira: completar álbum: {err}");
+                        }
+                    }
+                    None => warn!("esteira: completar álbum: sem faixas legíveis em {}", pasta.display()),
+                }
+                None
+            }
         };
         if let Some(id) = andar {
             e.andar(&id);
         }
+        // buscas que fecharam, downloads que terminaram ou falharam, wishlist vencida
+        e.tique();
         match e.juntar_soltos(Instant::now(), false) {
             Ok(novos) => {
                 for p in novos {
@@ -186,7 +272,7 @@ impl Motor {
                 state: p.estado.into(),
             });
         }));
-        let mut e = Esteira::new(pedidos, a);
+        let mut e = self.com_soulseek(Esteira::new(pedidos, a));
         let eu = self.clone();
         e.ao_avisar(Box::new(move |titulo, texto, atencao| {
             eu.avisar(Event::Notice {
@@ -242,6 +328,15 @@ impl Motor {
     pub fn linha_do_tempo(&self, id: &str) -> Res<Vec<Evento>> {
         let banco = Banco::abrir(&self.locais().banco())?;
         Ok(Pedidos::new(banco).linha_do_tempo(id).unwrap_or_default())
+    }
+
+    /// A esteira falando com o Soulseek do motor e sabendo o que a coleção já tem.
+    pub fn com_soulseek(&self, e: Esteira) -> Esteira {
+        let eu = self.clone();
+        e.com_rede(Box::new(crate::rede::RedeMotor(self.clone())))
+            .com_ja_tenho(Box::new(move |artista, album| {
+                eu.ja_tenho(artista, album, "").is_ok_and(|j| j.na_colecao)
+            }))
     }
 
     /// "Já tenho": o que a coleção da esteira já tem de (artista, álbum[, faixa]), pela biblioteca.

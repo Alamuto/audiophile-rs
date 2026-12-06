@@ -72,6 +72,8 @@ pub struct Esteira {
     pub letras_online: bool,
     /// E-mail ou site posto no User-Agent do MusicBrainz (opcional; eles pedem um contato).
     pub contato_musicbrainz: String,
+    /// De quantas em quantas horas a wishlist busca de novo o que não achou (R4.6).
+    pub wishlist_horas: f64,
 }
 
 impl Default for Esteira {
@@ -95,6 +97,7 @@ impl Default for Esteira {
             letras_lrc: true,
             letras_online: true,
             contato_musicbrainz: String::new(),
+            wishlist_horas: 6.0,
         }
     }
 }

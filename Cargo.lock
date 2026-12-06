@@ -1406,6 +1406,7 @@ dependencies = [
  "jiff",
  "lofty",
  "rayon",
+ "regex",
  "rubato 5.1.0",
  "rustfft",
  "rusty-chromaprint",

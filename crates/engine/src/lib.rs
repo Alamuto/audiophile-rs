@@ -8,6 +8,7 @@ pub mod diagnostico;
 pub mod esteira;
 pub mod fundo;
 pub mod logs;
+pub mod rede;
 pub mod servicos;
 pub mod soulseek;
 
@@ -119,6 +120,7 @@ struct Interno {
     soulseek: Mutex<Option<slsk_client::Cliente>>,
     soulseek_eventos: Mutex<Option<async_channel::Receiver<slsk_client::Evento>>>,
     esteira: Mutex<Option<esteira::Ligada>>,
+    espelho: Mutex<rede::Espelho>,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -144,6 +146,7 @@ impl Motor {
             soulseek: Mutex::new(None),
             soulseek_eventos: Mutex::new(None),
             esteira: Mutex::new(None),
+            espelho: Mutex::new(rede::Espelho::default()),
         })))
     }
 

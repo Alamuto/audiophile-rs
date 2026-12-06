@@ -107,6 +107,46 @@ pub fn buscar_gravacoes(titulo: Option<&str>, artista: Option<&str>, album: Opti
         .unwrap_or_else(|| serde_json::json!({"recordings": []})))
 }
 
+/// Busca lançamentos por artista e título (até `limite`). Crua: `{"releases": [...]}`.
+pub fn buscar_lancamentos(artista: &str, album: &str, limite: u32) -> Res<Value> {
+    let q = consulta_lucene(&[("artist", artista), ("release", album)]);
+    if q.is_empty() {
+        return Ok(serde_json::json!({"releases": []}));
+    }
+    let limite = limite.to_string();
+    Ok(
+        consultar("release", &[("query", q.as_str()), ("limit", limite.as_str())])?
+            .unwrap_or_else(|| serde_json::json!({"releases": []})),
+    )
+}
+
+/// Busca artistas pelo nome (até `limite`). Crua: `{"artists": [...]}`.
+pub fn buscar_artistas_brutos(nome: &str, limite: u32) -> Res<Value> {
+    let q = consulta_lucene(&[("artist", nome)]);
+    if q.is_empty() {
+        return Ok(serde_json::json!({"artists": []}));
+    }
+    let limite = limite.to_string();
+    Ok(
+        consultar("artist", &[("query", q.as_str()), ("limit", limite.as_str())])?
+            .unwrap_or_else(|| serde_json::json!({"artists": []})),
+    )
+}
+
+/// Os grupos de lançamento do tipo álbum de um artista (navegação, até `limite`). Crua:
+/// `{"release-groups": [...]}`.
+pub fn grupos_do_artista(mbid: &str, limite: u32) -> Res<Value> {
+    if !e_mbid(mbid) {
+        return Ok(serde_json::json!({"release-groups": []}));
+    }
+    let limite = limite.to_string();
+    Ok(consultar(
+        "release-group",
+        &[("artist", mbid), ("type", "album"), ("limit", limite.as_str())],
+    )?
+    .unwrap_or_else(|| serde_json::json!({"release-groups": []})))
+}
+
 /// Um lançamento pelo ID com os `inc` pedidos, cru. `Ok(None)`: não existe.
 pub fn lancamento_bruto(mbid: &str, inc: &str) -> Res<Option<Value>> {
     if !e_mbid(mbid) {

@@ -21,6 +21,17 @@ use crate::organizar::{self, Ffmpeg};
 use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
 use crate::verificar;
 
+mod pedir;
+pub use pedir::{
+    AlbumDaColecao, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta, nome_baixado,
+    titulo_de_busca,
+};
+
+/// O relógio da esteira, em segundos Unix (os testes trocam).
+pub type Relogio = Arc<dyn Fn() -> f64 + Send + Sync>;
+/// "Já tenho este álbum?" (artista, álbum), respondido por quem conhece a biblioteca.
+pub type JaTenhoFn = Box<dyn Fn(&str, &str) -> bool + Send>;
+
 /// Pasta da quarentena dentro da coleção.
 pub const QUARENTENA: &str = "_quarentena";
 
@@ -63,6 +74,8 @@ pub struct Ajustes {
     /// Cache das respostas do LRCLIB.
     pub cache_letras: Option<Arc<core_store::consultas::Consultas>>,
     pub buscar_letra: BuscarLetra,
+    /// Pedidos na wishlist buscam de novo a cada N horas.
+    pub wishlist_horas: f64,
 }
 
 /// Monta um [`crate::metadados::Completar`] novo a cada pedido (o cache por álbum guarda capas em
@@ -119,6 +132,7 @@ impl Ajustes {
             letras_online: true,
             cache_letras: None,
             buscar_letra: BuscarLetra::default(),
+            wishlist_horas: 6.0,
         }
     }
 }
@@ -168,6 +182,12 @@ pub type Aviso = Box<dyn Fn(&str, &str, bool) + Send>;
 
 pub struct Esteira {
     pub pedidos: Pedidos,
+    /// O Soulseek (busca e download); sem ele, pedidos de busca esperam.
+    rede: Option<Box<dyn crate::busca::Rede>>,
+    buscas: pedir::Buscas,
+    relogio: Relogio,
+    ja_tenho: Option<JaTenhoFn>,
+    ultima_conferida: f64,
     ajustes: Ajustes,
     controle: Controle,
     /// Faixas soltas chegando, por pasta: arquivo → quando chegou.
@@ -184,6 +204,11 @@ impl Esteira {
     pub fn new(pedidos: Pedidos, ajustes: Ajustes) -> Self {
         Esteira {
             pedidos,
+            rede: None,
+            buscas: pedir::Buscas::default(),
+            relogio: pedir::relogio_padrao(),
+            ja_tenho: None,
+            ultima_conferida: 0.0,
             ajustes,
             controle: Controle::default(),
             soltos: HashMap::new(),
@@ -197,6 +222,27 @@ impl Esteira {
     /// Troca a fonte do ffmpeg usada para organizar.
     pub fn com_ffmpeg(mut self, f: fn() -> Option<Ffmpeg>) -> Self {
         self.ffmpeg = f;
+        self
+    }
+
+    /// Liga a rede (Soulseek) para os pedidos de busca.
+    pub fn com_rede(mut self, r: Box<dyn crate::busca::Rede>) -> Self {
+        self.rede = Some(r);
+        self
+    }
+
+    pub fn trocar_rede(&mut self, r: Option<Box<dyn crate::busca::Rede>>) {
+        self.rede = r;
+    }
+
+    pub fn com_relogio(mut self, r: Relogio) -> Self {
+        self.relogio = r;
+        self
+    }
+
+    /// Quem responde "já tenho" (marca candidatos e pula álbuns da discografia).
+    pub fn com_ja_tenho(mut self, f: JaTenhoFn) -> Self {
+        self.ja_tenho = Some(f);
         self
     }
 
@@ -275,6 +321,11 @@ impl Esteira {
         if self.raiz(caminho) {
             self.log(format!("ignorado: a pasta raiz não é um álbum ({})", caminho.display()));
             return Ok(None);
+        }
+        // pasta que a própria esteira mandou baixar: conclui o pedido dela quando todas as partes chegarem
+        if let Some(p) = self.dono_do_download(caminho)? {
+            self.conferir_download(&p)?;
+            return Ok(Some(self.exigir(&p.id)?));
         }
         if let Some(p) = self.pedidos.ativo_para(caminho)? {
             return Ok(Some(p));
@@ -457,6 +508,7 @@ impl Esteira {
             return Ok(p);
         }
         self.controle.cancelar(id);
+        self.soltar_rede(&p)?;
         Ok(self.pedidos.mover(id, Estado::Cancelado, "cancelado pelo usuário")?)
     }
 
@@ -490,10 +542,12 @@ impl Esteira {
             let antes = p.estado;
             match p.estado {
                 Estado::Novo => self.passo_novo(&p)?,
+                Estado::Buscando => self.passo_buscar(&p)?,
+                Estado::NaFila => self.passo_fila(&p)?,
                 Estado::Verificando => self.passo_verificar(&p)?,
                 Estado::Importando => self.passo_importar(&p)?,
                 Estado::Convertendo => self.passo_converter(&p)?,
-                // busca e download (R4.6), sincronização (R5)
+                // escolha do usuário, download em andamento (o relógio confere), sincronização (R5)
                 _ => return Ok(()),
             }
             let depois = self.pedidos.obter(id)?.map(|p| p.estado);
@@ -517,8 +571,11 @@ impl Esteira {
     }
 
     fn passo_novo(&mut self, p: &Pedido) -> Res<()> {
-        if p.consulta.is_some() && p.pasta_fonte.is_none() {
-            // pedido de busca: o passo existe na R4.6
+        if p.pasta_fonte.is_none() {
+            // pedido de busca: começa a buscar
+            if p.consulta.is_some() && p.laudo.get("busca").is_some() {
+                self.iniciar_busca(p)?;
+            }
             return Ok(());
         }
         self.pedidos.mover(&p.id, Estado::Verificando, "download concluído")?;
@@ -807,6 +864,16 @@ impl Esteira {
         } else {
             "já estava na coleção".to_owned()
         };
+        let mut feito = feito;
+        if p.tipo == Tipo::Faixas && p.laudo.get("no_album").is_some() {
+            // completar álbum: a faixa vai para a pasta do álbum
+            let Some((album, colocadas)) = self.colocar_no_album(p, &feito.audio)? else {
+                return Ok(());
+            };
+            nota = format!("faixa colocada em {}", album.display());
+            feito.pasta_album = album;
+            feito.audio = colocadas;
+        }
         if self.substituir_antigo(p, &feito.pasta_album)? {
             nota.push_str(&format!("; versão antiga em {}", organizar::SUBSTITUIDOS));
         }

@@ -36,6 +36,7 @@ impl Motor {
             .name("soulseek-eventos".into())
             .spawn(move || {
                 while let Ok(ev) = original.recv_blocking() {
+                    eu.0.espelho.lock().unwrap().ver(&ev);
                     eu.esteira_do_soulseek(&ev);
                     if tx.send_blocking(ev).is_err() {
                         break;
@@ -52,6 +53,7 @@ impl Motor {
         let c = self.0.soulseek.lock().unwrap().take();
         self.0.soulseek_eventos.lock().unwrap().take();
         drop(c);
+        self.0.espelho.lock().unwrap().limpar();
     }
 
     pub fn soulseek_ligado(&self) -> bool {

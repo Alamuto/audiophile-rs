@@ -54,6 +54,15 @@ uso:
   audiophile esteira aceitar ID   aceita o que está na quarentena e segue
   audiophile esteira cancelar ID  cancela
   audiophile esteira revisar ID [N... | todas | descartar]
+  audiophile esteira pedir [--auto] [--wishlist] [--artista|--faixa] [--com-perdas] TERMO...
+                                  busca no Soulseek e ranqueia (--auto baixa se a confiança for alta)
+  audiophile esteira candidatos ID  os candidatos da busca
+  audiophile esteira escolher ID CANDIDATO   baixa o candidato
+  audiophile esteira trocar ID [CANDIDATO]   outra fonte (a mesma pasta em outro usuário)
+  audiophile esteira wishlist ID  pedido sem resultado vai para a wishlist
+  audiophile esteira melhorar PASTA [ÁLBUM] [--wishlist]   busca uma versão de qualidade maior
+  audiophile esteira completar PASTA [ÁLBUM]  pede as faixas que faltam (MusicBrainz)
+  audiophile esteira faltando ARTISTA  álbuns de estúdio que a coleção não tem (MusicBrainz)
                                   metadados incertos do pedido: sem mais nada lista; com números
                                   (ou todas) grava esses e descarta os outros; descartar joga fora
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
@@ -889,6 +898,9 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         }
         return Ok(ExitCode::SUCCESS);
     }
+    if sub == "faltando" && params.len() > 1 {
+        return faltando(m, &params[1..]);
+    }
     let c = m.config();
     let Some(mut a) = engine::esteira::ajustes(&c) else {
         eprintln!("escolha a coleção da esteira em [esteira] colecao, no config.toml");
@@ -911,6 +923,11 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         "tentar" if !alvo.is_empty() => e.tentar_de_novo(&alvo)?.id,
         "aceitar" if !alvo.is_empty() => e.aceitar_quarentena(&alvo)?.id,
         "revisar" if !alvo.is_empty() => return revisar(&mut e, &alvo, &params[2..]),
+        "candidatos" if !alvo.is_empty() => return candidatos(&e, &alvo),
+        "wishlist" if !alvo.is_empty() => e.para_wishlist(&alvo)?.id,
+        "pedir" | "escolher" | "trocar" | "melhorar" | "completar" if !alvo.is_empty() => {
+            return na_rede(m, e, sub, &params[1..]);
+        }
         "cancelar" if !alvo.is_empty() => {
             e.cancelar(&alvo)?;
             println!("cancelado");
@@ -926,6 +943,215 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         println!("  {l}");
     }
     esteira(m, &["ver".into(), id])
+}
+
+/// Os candidatos de uma busca, o melhor primeiro.
+fn candidatos(e: &core_pipeline::esteira::Esteira, id: &str) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    let lista = e.candidatos(id)?;
+    if lista.is_empty() {
+        println!("nenhum candidato");
+    }
+    for (i, c) in lista.iter().enumerate() {
+        let ja = if c.na_colecao { "  [já na coleção]" } else { "" };
+        println!(
+            "  {}. {}  nota {:.2} ({:?})  {} · {}/{} faixas · {:.0} MB{ja}",
+            i + 1,
+            c.titulo(),
+            c.nota,
+            c.confianca,
+            c.formato,
+            c.faixas,
+            if c.faixas_esperadas == 0 {
+                "?".into()
+            } else {
+                c.faixas_esperadas.to_string()
+            },
+            c.tamanho_mb
+        );
+        println!(
+            "     {}  de {} (+{} alternativa(s))",
+            c.id,
+            c.fonte.usuario,
+            c.alternativas.len()
+        );
+        for a in &c.avisos {
+            println!("     ! {a}");
+        }
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+/// `audiophile esteira faltando ARTISTA`: os álbuns de estúdio (MusicBrainz) que a coleção não tem.
+fn faltando(m: &Motor, nome: &[String]) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    use core_pipeline::busca::faltando::{MusicBrainz, albuns_que_faltam};
+    let artista = nome.join(" ");
+    core_meta::musicbrainz::definir_contato(&m.config().esteira.contato_musicbrainz);
+    let tenho = |a: &str, b: &str| m.ja_tenho(a, b, "").is_ok_and(|j| j.na_colecao);
+    let lista = albuns_que_faltam(&MusicBrainz, &artista, &tenho)?;
+    if lista.is_empty() {
+        println!("nada faltando (ou artista não encontrado)");
+    }
+    for a in lista {
+        let ano = a.ano.map_or("    ".into(), |x| x.to_string());
+        println!("  {ano}  {}", a.titulo);
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+/// Pedidos que precisam do Soulseek: entra na rede, faz a ação e acompanha até o pedido parar de andar
+/// (escolha, sem resultado, wishlist, convertido, erro). Ctrl+C deixa tudo como está: o app retoma.
+fn na_rede(
+    m: &Motor,
+    e: core_pipeline::esteira::Esteira,
+    sub: &str,
+    args: &[String],
+) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    use core_pipeline::busca::Tipo;
+    use core_pipeline::esteira::album_da_pasta;
+    let mut e = m.com_soulseek(e);
+    let _rx = m.soulseek_ligar()?;
+    if !m.soulseek_conectar() {
+        eprintln!("falta o usuário do Soulseek ([soulseek] usuario) ou a senha (guarde pela tela do Soulseek)");
+        return Ok(ExitCode::from(2));
+    }
+    let t0 = Instant::now();
+    while !m.soulseek_conectado() {
+        if t0.elapsed() > std::time::Duration::from_secs(30) {
+            eprintln!("não conectou ao Soulseek em 30 s");
+            m.soulseek_desligar();
+            return Ok(ExitCode::from(1));
+        }
+        std::thread::sleep(std::time::Duration::from_millis(200));
+    }
+    let tem = |f: &str| args.iter().any(|a| a == f);
+    let livres: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
+    let pasta_de = |i: usize| -> Option<(PathBuf, Option<String>)> {
+        let p = std::path::absolute(livres.get(i)?.as_str()).ok()?;
+        Some((p, livres.get(i + 1).map(|s| s.to_string())))
+    };
+    let ids: Vec<String> = match sub {
+        "pedir" => {
+            let consulta = livres.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(" ");
+            let b = engine::esteira::Busca {
+                consulta,
+                tipo: if tem("--artista") {
+                    Tipo::Artista
+                } else if tem("--faixa") {
+                    Tipo::Faixa
+                } else {
+                    Tipo::Album
+                },
+                auto: tem("--auto"),
+                wishlist: tem("--wishlist"),
+                com_perdas: tem("--com-perdas"),
+                origem: "manual".into(),
+                chave_idem: None,
+            };
+            vec![e.pedir(&b.como_pedido())?.id]
+        }
+        "escolher" if livres.len() >= 2 => vec![e.escolher(livres[0], livres[1])?.id],
+        "trocar" => vec![e.trocar_fonte(livres[0], livres.get(1).map(|s| s.as_str()))?.id],
+        "melhorar" | "completar" => {
+            let Some((pasta, album)) = pasta_de(0) else {
+                return Ok(ExitCode::from(2));
+            };
+            let Some(a) = album_da_pasta(&pasta, album.as_deref()) else {
+                eprintln!("sem faixas legíveis em {}", pasta.display());
+                m.soulseek_desligar();
+                return Ok(ExitCode::from(1));
+            };
+            if sub == "melhorar" {
+                vec![e.melhorar(&a, "manual", tem("--wishlist"))?.id]
+            } else {
+                core_meta::musicbrainz::definir_contato(&m.config().esteira.contato_musicbrainz);
+                let c = e.completar_album(&a, "manual", &core_pipeline::busca::faltando::MusicBrainz)?;
+                println!(
+                    "{} - {}: tem {}, faltam {}",
+                    c.artista,
+                    c.album,
+                    c.tem,
+                    c.faltando.len()
+                );
+                for f in &c.faltando {
+                    println!("  {}-{}  {}", f.disco, f.numero, f.titulo);
+                }
+                c.pedidos
+            }
+        }
+        _ => {
+            eprint!("{AJUDA}");
+            m.soulseek_desligar();
+            return Ok(ExitCode::from(2));
+        }
+    };
+    let rc = acompanhar(&mut e, ids.clone());
+    m.soulseek_desligar();
+    for id in &ids {
+        let _ = esteira(m, &["ver".into(), id.clone()])?;
+        if e.pedidos
+            .obter(id)?
+            .is_some_and(|p| p.estado == core_pipeline::estados::Estado::Escolhendo)
+        {
+            let _ = candidatos(&e, id)?;
+            println!("Escolher: audiophile esteira escolher {id} CANDIDATO");
+        }
+    }
+    Ok(rc)
+}
+
+/// Faz o relógio da esteira andar até nenhum dos pedidos (nem os filhos de uma discografia) estar
+/// buscando ou baixando.
+fn acompanhar(e: &mut core_pipeline::esteira::Esteira, mut ids: Vec<String>) -> ExitCode {
+    use core_pipeline::estados::Estado;
+    let mut vistos: std::collections::HashMap<String, Estado> = Default::default();
+    loop {
+        e.tique();
+        let mut andando = false;
+        let mut i = 0;
+        while i < ids.len() {
+            let id = ids[i].clone();
+            i += 1;
+            let Ok(Some(p)) = e.pedidos.obter(&id) else { continue };
+            if vistos.get(&id) != Some(&p.estado) {
+                println!("  {id}  {:<20} {}", p.estado.rotulo(), p.titulo);
+                vistos.insert(id.clone(), p.estado);
+            }
+            for f in p.laudo["filhos"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|v| v.as_str())
+            {
+                if !ids.iter().any(|x| x == f) {
+                    ids.push(f.to_owned());
+                }
+            }
+            match p.estado {
+                Estado::Novo | Estado::Buscando | Estado::Verificando | Estado::Importando => andando = true,
+                Estado::NaFila | Estado::Baixando => {
+                    andando = true;
+                    if let Ok(Some(g)) = e.progresso(&id)
+                        && g.total > 0
+                    {
+                        print!(
+                            "\r    {:>3}%  {}/{} arquivos  {}/s   ",
+                            g.bytes * 100 / g.total,
+                            g.arquivos_feitos,
+                            g.arquivos,
+                            bytes(g.velocidade)
+                        );
+                        let _ = std::io::Write::flush(&mut std::io::stdout());
+                    }
+                }
+                _ => {}
+            }
+        }
+        if !andando {
+            println!();
+            return ExitCode::SUCCESS;
+        }
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
 }
 
 /// `audiophile esteira revisar`: as correspondências incertas guardadas no laudo do pedido.

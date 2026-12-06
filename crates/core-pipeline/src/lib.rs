@@ -3,6 +3,7 @@
 //! Etapas e decisões em `docs/R4.md`.
 
 pub mod arquivos;
+pub mod busca;
 pub mod conversao;
 pub mod cue;
 pub mod espectro;
