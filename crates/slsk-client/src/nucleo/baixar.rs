@@ -10,7 +10,7 @@ use slsk_net::proto::servidor::envio;
 use slsk_net::proto::tipos::{direcao, recusa, status};
 use tracing::{debug, info, warn};
 
-use super::{Evento, Interno, Nucleo, PastaPedida};
+use super::{ArquivoConhecido, Evento, Interno, Nucleo, PastaPedida};
 use crate::config::Limite as QualLimite;
 use crate::download::{self, Gravado, Lista};
 use crate::transferencia::{self, EstadoTransf, Falha, IdTransf};
@@ -107,7 +107,13 @@ impl Nucleo {
     }
 
     /// Pede o conteúdo de uma pasta para baixá-la inteira.
-    pub(super) fn baixar_pasta(&mut self, usuario: &str, pasta: &str, destino: Option<PathBuf>) {
+    pub(super) fn baixar_pasta(
+        &mut self,
+        usuario: &str,
+        pasta: &str,
+        destino: Option<PathBuf>,
+        conhecidos: Vec<ArquivoConhecido>,
+    ) {
         if !self.logado() {
             self.emitir(Evento::PastaFalhou {
                 usuario: usuario.to_owned(),
@@ -115,6 +121,16 @@ impl Nucleo {
                 motivo: "sem conexão com o Soulseek".into(),
             });
             return;
+        }
+        // os que já se conhece vão para a fila agora, no mesmo lugar em que a resposta os poria
+        let base = destino.clone().unwrap_or_else(|| self.pasta_padrao(usuario));
+        let mut adiantados = 0;
+        for (caminho, tamanho, atributos) in conhecidos {
+            let Some((dir, _)) = caminho.rsplit_once('\\') else { continue };
+            let alvo = download::pasta_destino(&base, dir, pasta);
+            if self.baixar(usuario, &caminho, tamanho, atributos, Some(alvo)).is_some() {
+                adiantados += 1;
+            }
         }
         let token = self.token();
         self.pastas_pedidas.insert(
@@ -124,6 +140,7 @@ impl Nucleo {
                 prazo: Instant::now() + PRAZO_PASTA,
                 tentou: false,
                 destino,
+                adiantados,
             },
         );
         self.rede().par(
@@ -406,7 +423,7 @@ impl Nucleo {
             return;
         };
         let arquivos: usize = r.pastas.iter().map(|p| p.arquivos.len()).sum();
-        if arquivos == 0 {
+        if arquivos == 0 && pedida.adiantados == 0 {
             self.emitir(Evento::PastaFalhou {
                 usuario: usuario.to_owned(),
                 pasta: r.pasta,
@@ -466,6 +483,10 @@ impl Nucleo {
             return;
         };
         if p.tentou || desconectado {
+            if p.adiantados > 0 {
+                // a pasta não veio, mas os arquivos da busca já estão na fila: não é falha
+                return;
+            }
             self.emitir(Evento::PastaFalhou {
                 usuario: chave.0,
                 pasta: chave.1,

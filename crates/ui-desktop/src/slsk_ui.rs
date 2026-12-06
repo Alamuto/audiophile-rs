@@ -1194,13 +1194,29 @@ impl Casca {
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::BaixarPastaResultado(u, p) => {
+                // os arquivos dessa pasta que vieram na busca já entram na fila; o resto chega com a
+                // resposta do outro lado (se ela vier)
+                let conhecidos: Vec<_> = self
+                    .slsk
+                    .buscas
+                    .iter()
+                    .flat_map(|b| b.resultados.iter())
+                    .filter(|r| r.usuario == *u && r.pasta() == p.as_str())
+                    .map(|r| (r.caminho.clone(), r.tamanho, atributos(r)))
+                    .collect();
+                let n = conhecidos.len();
                 self.motor.soulseek_pedir(Pedido::BaixarPasta {
                     usuario: u.clone(),
                     pasta: p.clone(),
                     destino: None,
+                    conhecidos,
                 });
                 let nome = p.rsplit('\\').next().unwrap_or(p);
-                self.avisar(format!("Pedindo a pasta {nome} a {u}…"), false);
+                if n > 0 {
+                    self.avisar(format!("Baixando {nome} de {u}"), false);
+                } else {
+                    self.avisar(format!("Pedindo a pasta {nome} a {u}…"), false);
+                }
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::Navegar(u) => {
@@ -1267,8 +1283,22 @@ impl Casca {
                 };
                 let Some(Ok(l)) = &u.lista else { return };
                 let Some((pasta, _)) = l.pastas.get(*p) else { return };
+                // a lista do usuário já diz todos os arquivos: vão para a fila na hora
+                let conhecidos: Vec<_> = pasta
+                    .arquivos
+                    .iter()
+                    .map(|a| (format!("{}\\{}", pasta.caminho, a.caminho), a.tamanho, a.atributos.clone()))
+                    .collect();
                 let (usuario, caminho) = (u.nome.clone(), pasta.caminho.clone());
-                self.executar_slsk(&AcaoSlsk::BaixarPastaResultado(usuario, caminho), window, cx);
+                self.motor.soulseek_pedir(Pedido::BaixarPasta {
+                    usuario: usuario.clone(),
+                    pasta: caminho.clone(),
+                    destino: None,
+                    conhecidos,
+                });
+                let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
+                self.avisar(format!("Baixando {nome} de {usuario}"), false);
+                self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::PausarDownload(id) => self.motor.soulseek_pedir(Pedido::PausarDownloads(vec![*id])),
             AcaoSlsk::RetomarDownload(id) => {

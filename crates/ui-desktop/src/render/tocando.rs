@@ -1305,6 +1305,14 @@ impl Casca {
             if let Some(id) = m.faixa {
                 ir("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id), &mut itens);
             }
+            // só uma ou outra faixa do álbum na coleção? a esteira busca o disco inteiro no Soulseek
+            if let Some(ai) = m
+                .faixa
+                .and_then(|id| self.por_id.get(&id).copied())
+                .and_then(|fi| self.colecao.as_ref().map(|c| c.faixas[fi].album_idx))
+            {
+                ir("download", "Baixar o álbum completo", Acao::BaixarAlbumCompleto(ai), &mut itens);
+            }
             if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
                 ir(
                     "user-round",

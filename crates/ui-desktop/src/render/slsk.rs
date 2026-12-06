@@ -11,7 +11,7 @@ use gpui_kit::{ElementId, uniform_list};
 
 use super::playlists::Estilo;
 use super::*;
-use crate::listas::AcaoLista;
+use crate::listas::{AcaoLista, ItemSuspenso};
 use crate::slsk_ui::{
     Aba, AcaoSlsk, LinhaRes, ListaUsuario, ModoBusca, Tom, bytes, plural, sem_perda, texto_conexao, texto_estado,
     velocidade,
@@ -1380,6 +1380,41 @@ impl Casca {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
+        // botão direito: baixar o arquivo, o álbum (a pasta inteira) ou ver o que a pessoa tem
+        let (menu_usuario, menu_pasta, menu_arquivo) = match linha {
+            LinhaRes::Pasta { usuario, pasta, .. } => (usuario.clone(), pasta.clone(), None),
+            LinhaRes::Arquivo(ri) => {
+                let r: &Resultado = &b.resultados[*ri];
+                (r.usuario.clone(), r.pasta().to_owned(), Some((*ri, r.nome().to_owned())))
+            }
+        };
+        let base = base.on_mouse_down(
+            MouseButton::Right,
+            cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                let mut itens = Vec::new();
+                if let Some((ri, nome)) = &menu_arquivo {
+                    itens.push(ItemSuspenso::novo(
+                        "download",
+                        format!("Baixar “{nome}”"),
+                        s(AcaoSlsk::BaixarResultado(*ri)),
+                    ));
+                }
+                itens.push(ItemSuspenso::novo(
+                    "disc-album",
+                    "Baixar o álbum (a pasta inteira)",
+                    s(AcaoSlsk::BaixarPastaResultado(menu_usuario.clone(), menu_pasta.clone())),
+                ));
+                let mut ver = ItemSuspenso::novo(
+                    "folder-search",
+                    format!("Ver os arquivos de {menu_usuario}"),
+                    s(AcaoSlsk::Navegar(menu_usuario.clone())),
+                );
+                ver.separador_antes = true;
+                itens.push(ver);
+                me.abrir_suspenso(itens, f32::from(e.position.x), f32::from(e.position.y), 300.0);
+                cx.notify();
+            }),
+        );
         match linha {
             LinhaRes::Pasta {
                 usuario,

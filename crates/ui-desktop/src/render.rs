@@ -29,6 +29,9 @@ mod config;
 mod esteira;
 mod mini;
 mod playlists;
+mod rolagem;
+mod inicio;
+pub use inicio::Prateleiras;
 mod servicos;
 mod slsk;
 mod slsk_cfg;
@@ -160,7 +163,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N
     let mut y = 0.0;
     let mut grupo_com_cab = None;
     for (i, tl) in Tela::TODAS.iter().enumerate() {
-        vis[i] = !ocultas.iter().any(|o| o == tl.chave());
+        vis[i] = !tl.fora_da_lateral() && !ocultas.iter().any(|o| o == tl.chave());
         let grupo = match i {
             0 => 0,
             1..=6 => 1,
@@ -468,7 +471,7 @@ impl Casca {
         let ocultas = self.motor.config().interface.telas_ocultas;
         let (ys, cabs, vis) = posicoes_nav(&ocultas);
         // a altura das telas escondidas encolhe em mola (some e volta suave)
-        let ind = self.v("indicador", self.tela.ordem() as f32);
+        let ind = self.v("indicador", self.tela.na_lateral().ordem() as f32);
         let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
         let ya = self.v(&format!("y_nav{a}"), ys[a.min(N_TELAS - 1)]);
         let yb = self.v(&format!("y_nav{}", b.min(N_TELAS - 1)), ys[b.min(N_TELAS - 1)]);
@@ -515,7 +518,7 @@ impl Casca {
                         .child(s),
                 );
             }
-            let sel = tl == self.tela;
+            let sel = tl == self.tela.na_lateral();
             let h = self.v(&format!("h_nav{i}"), 0.0);
             // não lidas da Comunidade: privadas e menções
             let aviso = if tl == Tela::Comunidade {
@@ -573,7 +576,14 @@ impl Casca {
                         cx.notify();
                     }))
                     .on_click(cx.listener(move |me, _, _, cx| {
-                        me.ir(tl);
+                        // Início: o "Tocando agora" quando há música; clicar de novo mostra a página
+                        // de início (e vice-versa)
+                        let alvo = match (tl, me.tela) {
+                            (Tela::Inicio, Tela::Tocando) => Tela::Inicio,
+                            (Tela::Inicio, _) if me.atual.is_some() => Tela::Tocando,
+                            _ => tl,
+                        };
+                        me.ir(alvo);
                         cx.notify();
                     })),
             );
@@ -608,117 +618,11 @@ impl Casca {
         d.opacity(e).mt(px(10.0 * (1.0 - e)))
     }
 
-    fn tela_inicio(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        let c = self.contagens.clone();
-        let hora = chrono_hora();
-        let saudacao = match hora {
-            5..=11 => "Bom dia",
-            12..=17 => "Boa tarde",
-            _ => "Boa noite",
-        };
-        let horas = c.duracao_ms as f64 / 3_600_000.0;
-        let gb = c.bytes as f64 / 1e9;
-        let cartoes = [
-            ("list-music", "Faixas", formatar_num(c.faixas)),
-            ("disc-3", "Álbuns", formatar_num(c.albuns)),
-            ("mic-vocal", "Artistas", formatar_num(c.artistas)),
-            ("audio-waveform", "Horas de música", formatar_num(horas.round() as u64)),
-            ("library", "Na coleção", format!("{:.0} GB", gb).replace('.', ",")),
-        ];
-        let mut linha = div().flex().flex_wrap().gap(px(12.0));
-        for (i, (icone_n, rotulo, valor)) in cartoes.into_iter().enumerate() {
-            linha = linha.child(Self::entrar(
-                div()
-                    .w(px(168.0))
-                    .p(px(16.0))
-                    .rounded(px(t().raio.card))
-                    .bg(hsla(v.p.surface_raised))
-                    .border_1()
-                    .border_color(hsla(com_alfa(v.p.outline, 0.6)))
-                    .flex()
-                    .flex_col()
-                    .gap(px(10.0))
-                    .child(ico(icone_n, 18.0, v.ac()))
-                    .child(tipo(div(), t().tipo.title2).font_features(tnum()).child(valor))
-                    .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(rotulo)),
-                i + 1,
-                p,
-            ));
-        }
-        let continuar = self.atual.clone().map(|a| {
-            let tocando = self.inst.estado == Estado::Tocando;
-            div()
-                .w(px(520.0))
-                .p(px(16.0))
-                .rounded(px(t().raio.large))
-                .bg(hsla(v.p.surface_raised))
-                .border_1()
-                .border_color(hsla(com_alfa(v.p.outline, 0.6)))
-                .flex()
-                .items_center()
-                .gap(px(16.0))
-                .child(self.capa(a.capa.as_deref(), 72.0, t().raio.medium, v))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .flex()
-                        .flex_col()
-                        .gap(px(2.0))
-                        .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(if tocando {
-                            "Tocando"
-                        } else {
-                            "Continue de onde parou"
-                        }))
-                        .child(tipo(div(), t().tipo.headline).truncate().child(a.titulo.clone()))
-                        .child(
-                            tipo(div(), t().tipo.callout)
-                                .text_color(v.fraco())
-                                .truncate()
-                                .child(artistas(&a.artistas)),
-                        ),
-                )
-        });
-        let botao = self.botao(
-            "tocar_tudo",
-            Some("shuffle"),
-            "Tocar a coleção no aleatório",
-            true,
-            v,
-            cx,
-            Acao::TocarTudo,
-        );
-        let mut d = div()
-            .flex()
-            .flex_col()
-            .gap(px(28.0))
-            .child(Self::entrar(
-                Self::cabecalho(saudacao, "Sua coleção, do jeito que você deixou.", v),
-                0,
-                p,
-            ))
-            .child(linha);
-        if let Some(cn) = continuar {
-            d = d.child(Self::entrar(cn, 6, p));
-        }
-        d.child(Self::entrar(
-            div().flex().items_center().gap(px(16.0)).child(botao).child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(6.0))
-                    .text_color(v.tenue())
-                    .child(Self::kbd("Ctrl K", v))
-                    .child(tipo(div(), t().tipo.caption).child("busca qualquer coisa")),
-            ),
-            7,
-            p,
-        ))
-    }
-
     fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
         match tl {
-            Tela::Inicio => self.tela_inicio(p, v, cx),
+            Tela::Inicio => self.tela_inicio(p, v, largura, cx),
+            // nada carregado: o "Tocando agora" vira a página de início
+            Tela::Tocando if self.atual.is_none() => self.tela_inicio(p, v, largura, cx),
             Tela::Tocando => self.tela_tocando(p, v, largura, altura, cx),
             Tela::Config => self.tela_config(p, v, cx),
             Tela::Playlists => self.tela_playlists(p, v, largura, cx),

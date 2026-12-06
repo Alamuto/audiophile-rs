@@ -147,6 +147,20 @@ impl Tela {
     pub fn ordem(self) -> usize {
         Self::TODAS.iter().position(|t| *t == self).unwrap_or(0)
     }
+
+    /// Fora da lateral: "Tocando agora" é o Início quando há música; "Pastas" mora nas configurações.
+    pub fn fora_da_lateral(self) -> bool {
+        matches!(self, Tela::Tocando | Tela::Pastas)
+    }
+
+    /// O item da lateral que acende quando esta tela está aberta.
+    pub fn na_lateral(self) -> Tela {
+        match self {
+            Tela::Tocando => Tela::Inicio,
+            Tela::Pastas => Tela::Config,
+            t => t,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -242,6 +256,8 @@ pub enum Acao {
     TocarEmSeguida(Vec<i64>),
     AdicionarAFila(Vec<i64>),
     MostrarNaPasta(String),
+    /// a esteira busca no Soulseek o álbum inteiro (índice em `Colecao::albuns`)
+    BaixarAlbumCompleto(usize),
     AbrirAlbumDaFaixa(i64),
     AbrirArtistaDoNome(String),
     FecharMenu,
@@ -430,6 +446,10 @@ pub struct Casca {
     pub menu_ordem: bool,
     pub vistas: Vistas,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
+    /// a barra de rolagem que está sendo arrastada (chave da rolagem)
+    pub rolagem_agarrada: Option<&'static str>,
+    /// prateleiras da página Início (refeitas quando a coleção muda ou vira o dia)
+    pub prateleiras: Option<Rc<crate::render::Prateleiras>>,
     /// rolagens lidas da sessão, aplicadas quando cada lista aparece pela primeira vez
     pub rolagens_salvas: HashMap<String, f32>,
     /// rolar a lista até a faixa tocando no próximo quadro
@@ -591,10 +611,22 @@ pub fn casar(consulta: &str, alvo: &str) -> Option<usize> {
 
 /// Abre o gerenciador de arquivos com o arquivo selecionado.
 pub(crate) fn mostrar_na_pasta(caminho: &str) {
+    // O Explorer só entende `/select,"C:\a b\c.flac"`: o `arg` normal põe as aspas em volta de tudo
+    // (`"/select,C:\a b\c.flac"`) e ele abre a pasta Documentos. Barras normais também o confundem.
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer")
-        .arg(format!("/select,{caminho}"))
-        .spawn();
+    let r = {
+        use std::os::windows::process::CommandExt;
+        let c = caminho.replace('/', "\\");
+        if std::path::Path::new(&c).exists() {
+            std::process::Command::new("explorer")
+                .raw_arg(format!("/select,\"{c}\""))
+                .spawn()
+        } else {
+            // o arquivo sumiu: abre ao menos a pasta, se ela existir
+            let pai = std::path::Path::new(&c).parent().map(|p| p.to_path_buf()).unwrap_or_default();
+            std::process::Command::new("explorer").arg(pai).spawn()
+        }
+    };
     #[cfg(target_os = "macos")]
     let r = std::process::Command::new("open").args(["-R", caminho]).spawn();
     #[cfg(all(unix, not(target_os = "macos")))]
@@ -680,7 +712,7 @@ impl Casca {
         }
         molas.insert("tela".into(), Mola::de("smooth", 1.0));
         molas.insert("tema".into(), Mola::de("gentle", 1.0));
-        molas.insert("indicador".into(), Mola::de("smooth", tela.ordem() as f32));
+        molas.insert("indicador".into(), Mola::de("smooth", tela.na_lateral().ordem() as f32));
         molas.insert("paleta".into(), Mola::de("smooth", 0.0));
         molas.insert("titulo".into(), Mola::de("smooth", 1.0));
         molas.insert("fundo".into(), Mola::de("gentle", 1.0));
@@ -786,6 +818,8 @@ impl Casca {
             sel_faixas: std::collections::BTreeSet::new(),
             ancora_sel: None,
             rolagens: HashMap::new(),
+            rolagem_agarrada: None,
+            prateleiras: None,
             capas_lru,
             grades: HashMap::new(),
             grades_pendentes: HashSet::new(),
@@ -1279,7 +1313,7 @@ impl Casca {
                 m.saltar();
             }
         }
-        self.alvo("indicador", "smooth", tela.ordem() as f32);
+        self.alvo("indicador", "smooth", tela.na_lateral().ordem() as f32);
         self.sessao_mudou = true;
         self.detalhe = None;
         self.menu_ordem = false;
@@ -1309,7 +1343,14 @@ impl Casca {
                 self.ir(*tl);
                 self.sincronizar_filtro(window, cx);
             }
-            Acao::AbrirAlbum(a) => self.abrir_detalhe(Detalhe::Album(*a)),
+            Acao::AbrirAlbum(a) => {
+                // da página Início (ou de outra fora da coleção): abre na tela de álbuns
+                if !self.tela.e_colecao() {
+                    self.ir(Tela::Albuns);
+                    self.sincronizar_filtro(window, cx);
+                }
+                self.abrir_detalhe(Detalhe::Album(*a));
+            }
             Acao::AbrirArtista(tp, a) => self.abrir_detalhe(Detalhe::Artista(*tp, *a)),
             Acao::AbrirGenero(g) => self.abrir_detalhe(Detalhe::Genero(*g)),
             Acao::AbrirPasta(p) => {
@@ -1410,6 +1451,10 @@ impl Casca {
             Acao::MostrarNaPasta(c) => {
                 self.fechar_menu();
                 mostrar_na_pasta(c);
+            }
+            Acao::BaixarAlbumCompleto(ai) => {
+                self.fechar_menu();
+                self.baixar_album_completo(*ai, window, cx);
             }
             Acao::AbrirAlbumDaFaixa(id) => {
                 self.fechar_menu();

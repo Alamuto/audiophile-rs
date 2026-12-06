@@ -13,7 +13,7 @@ use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 use super::*;
 use crate::app::Detalhe;
 
-const VAO: f32 = 22.0;
+pub(super) const VAO: f32 = 22.0;
 /// Colunas que a lista de faixas sabe mostrar: (chave na config, coluna, rótulo, largura fixa ou
 /// flexível, alinhada à direita). O título está sempre lá.
 pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
@@ -606,7 +606,7 @@ impl Casca {
     }
 
     /// Cartão de álbum: sobe e ganha sombra no hover; o botão de tocar aparece sobre a capa.
-    fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let el = self.cartao_album_base(ai, w, v, cx);
         let Some(c) = self.colecao.clone() else { return el };
         let a = &c.albuns[ai];
@@ -1155,7 +1155,7 @@ impl Casca {
     }
 
     /// Avatar com a foto baixada (miniatura quadrada), ou as iniciais enquanto não há.
-    fn avatar_de(&mut self, nome: &str, lado: f32) -> AnyElement {
+    pub(super) fn avatar_de(&mut self, nome: &str, lado: f32) -> AnyElement {
         let mini = self
             .foto_do_artista(nome)
             .map(|f| core_library::capas::miniatura_foto(&f))
@@ -1952,6 +1952,8 @@ impl Casca {
             .opacity(suave(0.15, 0.9, p))
             .into_any_element()
         };
+        let base = self.rolagem("faixas").0.borrow().base_handle.clone();
+        let barra = self.barra_rolagem("faixas", &base, v, cx);
         div()
             .size_full()
             .flex()
@@ -1960,11 +1962,13 @@ impl Casca {
             .child(Self::entrar(div().child(cab), 1, p))
             .child(
                 div()
+                    .relative()
                     .flex_1()
                     .min_h_0()
                     .pt(px(4.0))
                     .image_cache(self.capas_lru.clone())
-                    .child(corpo),
+                    .child(corpo)
+                    .children(barra),
             )
     }
 

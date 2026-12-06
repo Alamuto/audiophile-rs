@@ -237,6 +237,8 @@ pub struct Listas {
     pub itens: Rc<Vec<ItemLista>>,
     /// faixas de cada lista inteligente (calculadas)
     pub contagens: HashMap<i64, usize>,
+    /// até quatro capas diferentes de cada playlist (para as miniaturas da lista)
+    pub capas: HashMap<i64, Vec<String>>,
     pub semente: u64,
     pub dialogo: Option<Dialogo>,
     pub dialogo_fechando: bool,
@@ -370,14 +372,36 @@ impl Casca {
 
     fn contar_inteligentes(&mut self) {
         self.listas.contagens.clear();
+        self.listas.capas.clear();
         let Some(c) = self.colecao.clone() else { return };
         let agora = agora_s();
+        let quatro = |fis: &mut dyn Iterator<Item = usize>| {
+            let mut capas: Vec<String> = Vec::new();
+            for fi in fis {
+                if let Some(h) = c.faixas[fi].capa.as_ref()
+                    && !capas.contains(h)
+                {
+                    capas.push(h.clone());
+                    if capas.len() == 4 {
+                        break;
+                    }
+                }
+            }
+            capas
+        };
+        let mut capas = HashMap::new();
         for p in &self.listas.playlists {
             if let Some(r) = Regras::de_json(&p.regras) {
-                let n = inteligente::avaliar(&r, &c.faixas, agora, self.listas.semente).len();
-                self.listas.contagens.insert(p.id, n);
+                let fis = inteligente::avaliar(&r, &c.faixas, agora, self.listas.semente);
+                self.listas.contagens.insert(p.id, fis.len());
+                capas.insert(p.id, quatro(&mut fis.into_iter()));
+            } else {
+                let caminhos = self.motor.com_banco(|b| b.faixas_da_playlist(p.id)).unwrap_or_default();
+                let por = &self.listas.por_caminho;
+                capas.insert(p.id, quatro(&mut caminhos.iter().filter_map(|k| por.get(k).copied())));
             }
         }
+        self.listas.capas = capas;
     }
 
     /// Refaz as linhas da playlist aberta (guardada: do banco; inteligente: pelas regras).

@@ -1631,26 +1631,48 @@ impl Casca {
             ("artistas", "mic-vocal", "Artistas"),
             ("generos", "tags", "Gêneros"),
             ("faixas", "list-music", "Faixas"),
-            ("pastas", "folder", "Pastas"),
             ("playlists", "library", "Playlists"),
         ];
-        const IDS_T: [&str; 6] = [
+        const IDS_T: [&str; 5] = [
             "tela_albuns",
             "tela_artistas",
             "tela_generos",
             "tela_faixas",
-            "tela_pastas",
             "tela_playlists",
         ];
         let mut linhas_telas = Vec::new();
         for (i, (k, icone, nome)) in telas.into_iter().enumerate() {
             linhas_telas.push(self.op_cfg(IDS_T[i], icone, nome, "na lateral", Chave::Tela(k), v, cx));
         }
+        // a coleção pela árvore de pastas saiu da lateral e mora aqui
+        let ver_pastas = self.botao(
+            "cfg_ver_pastas",
+            Some("folder-open"),
+            "Abrir",
+            false,
+            v,
+            cx,
+            Acao::Ir(Tela::Pastas),
+        );
+        let navegar_pastas = self.linha_cfg(
+            "cfg_navegar_pastas",
+            "folder-search",
+            "Navegar pelas pastas",
+            "A coleção como está no disco, pasta por pasta",
+            Some(ver_pastas.into_any_element()),
+            Some(Acao::Ir(Tela::Pastas)),
+            v,
+            cx,
+        );
 
         vec![
             Bloco {
                 titulo: "Pastas da coleção",
-                linhas: bloco_pastas,
+                linhas: {
+                    let mut l = bloco_pastas;
+                    l.push(navegar_pastas);
+                    l
+                },
             },
             Bloco {
                 titulo: "Atualização",

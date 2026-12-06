@@ -13,8 +13,10 @@ use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
 use crate::servicos_ui::AcaoServico;
 
-const LARGURA_ARVORE: f32 = 264.0;
+const LARGURA_ARVORE: f32 = 288.0;
 const LINHA_ARVORE: f32 = 34.0;
+const LINHA_ARVORE_PL: f32 = 52.0;
+const MINI_ARVORE: f32 = 40.0;
 const LINHA_PLAYLIST: f32 = 52.0;
 const ITEM_SUSPENSO: f32 = 32.0;
 
@@ -964,7 +966,7 @@ impl Casca {
         };
         let mut d = tipo(div(), t().tipo.callout)
             .id(SharedString::from(chave.clone()))
-            .h(px(LINHA_ARVORE))
+            .h(px(if conta.is_some() { LINHA_ARVORE_PL } else { LINHA_ARVORE }))
             .pl(px(6.0 + nivel as f32 * 16.0))
             .pr(px(10.0))
             .rounded(px(t().raio.medium))
@@ -979,16 +981,39 @@ impl Casca {
             .cursor_pointer()
             .text_color(cor_t)
             .font_weight(peso(if sel { 600.0 } else { 500.0 }))
-            .child(seta)
-            .child(ico(nome_ico, 16.0, if sel { v.ac() } else { v.fraco() }))
-            .child(div().flex_1().min_w_0().truncate().child(nome));
-        if let Some(n) = conta {
-            d = d.child(
-                tipo(div(), t().tipo.caption)
-                    .font_features(tnum())
-                    .text_color(if sel { v.ac_a(0.8) } else { v.tenue() })
-                    .child(formatar_num(n as u64)),
-            );
+            .child(seta);
+        match conta {
+            // playlist: miniatura com as capas, nome e "N faixas" embaixo
+            Some(n) => {
+                let capas = self.listas.capas.get(&id).cloned().unwrap_or_default();
+                let mini = self.mosaico_capas(capas, nome_ico == "sparkles", MINI_ARVORE, v, cx);
+                let sub = if nome_ico == "sparkles" {
+                    format!("Inteligente · {}", plural(n, "faixa", "faixas"))
+                } else {
+                    plural(n, "faixa", "faixas")
+                };
+                d = d.child(mini).child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .child(div().truncate().child(nome))
+                        .child(
+                            tipo(div(), t().tipo.caption)
+                                .truncate()
+                                .font_weight(peso(400.0))
+                                .font_features(tnum())
+                                .text_color(if sel { v.ac_a(0.8) } else { v.tenue() })
+                                .child(sub),
+                        ),
+                );
+            }
+            None => {
+                d = d
+                    .child(ico(nome_ico, 16.0, if sel { v.ac() } else { v.fraco() }))
+                    .child(div().flex_1().min_w_0().truncate().child(nome));
+            }
         }
         let ch = chave.clone();
         d = d
@@ -1042,12 +1067,25 @@ impl Casca {
                 }
             }
         }
-        let r = t().raio.card;
+        self.mosaico_capas(capas, inteligente, lado, v, cx)
+    }
+
+    /// O mosaico a partir das capas já escolhidas (miniaturas da lista e cabeça da playlist).
+    fn mosaico_capas(
+        &mut self,
+        capas: Vec<String>,
+        inteligente: bool,
+        lado: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let r = t().raio.card.min(lado * 0.14);
+        let sombra_n = if lado > 64.0 { 3 } else { 1 };
         if capas.len() < 4 {
             if let Some(h) = capas.first().cloned() {
                 return div()
                     .rounded(px(r))
-                    .shadow(sombra(3, self.escuro()))
+                    .shadow(sombra(sombra_n, self.escuro()))
                     .child(self.capa_grade_el(Some(&h), lado, r, v, cx))
                     .into_any_element();
             }
@@ -1078,7 +1116,7 @@ impl Casca {
             .flex_none()
             .rounded(px(r))
             .overflow_hidden()
-            .shadow(sombra(3, self.escuro()))
+            .shadow(sombra(sombra_n, self.escuro()))
             .flex()
             .flex_wrap();
         for h in capas {
@@ -1552,7 +1590,30 @@ impl Casca {
             )));
         }
         linha = linha
-            .child(div().w(px(28.0)).flex().justify_center().child(num))
+            .child(
+                // um clique no número (que vira ▶ no hover) toca dali, como na tabela de faixas
+                div()
+                    .id(("pl_num", pos))
+                    .w(px(28.0))
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(num)
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        cx.stop_propagation();
+                        if presente {
+                            me.executar(
+                                &l(AcaoLista::Tocar {
+                                    aleatorio: false,
+                                    inicio: pos,
+                                }),
+                                w,
+                                cx,
+                            );
+                        }
+                    })),
+            )
             .child(div().opacity(if presente { 1.0 } else { 0.45 }).child(capa))
             .child(
                 div()
@@ -2126,6 +2187,7 @@ impl Casca {
                     .child(
                         div()
                             .flex_1()
+                            .min_w_0()
                             .flex()
                             .flex_col()
                             .gap(px(6.0))

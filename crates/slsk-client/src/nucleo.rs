@@ -37,6 +37,9 @@ use crate::transferencia::{self, EstadoTransf, Falha, IdTransf, Limite, Transfer
 /// Limite do histórico de buscas (o do Nicotine+).
 const MAX_HISTORICO: usize = 200;
 
+/// Um arquivo de pasta já conhecido: caminho virtual completo, tamanho e atributos.
+pub type ArquivoConhecido = (String, u64, Vec<(u32, u32)>);
+
 /// O que a interface pede.
 #[derive(Debug)]
 pub enum Pedido {
@@ -99,11 +102,14 @@ pub enum Pedido {
         atributos: Vec<(u32, u32)>,
         pasta: Option<PathBuf>,
     },
-    /// baixa uma pasta inteira (pede o conteúdo ao outro lado)
+    /// baixa uma pasta inteira (pede o conteúdo ao outro lado). `conhecidos`: arquivos dela que já
+    /// se sabe (os que vieram na busca: caminho virtual completo, tamanho, atributos) entram na fila
+    /// na hora, sem esperar a resposta; se o outro lado não responder, ficam só eles.
     BaixarPasta {
         usuario: String,
         pasta: String,
         destino: Option<PathBuf>,
+        conhecidos: Vec<ArquivoConhecido>,
     },
     PausarDownloads(Vec<IdTransf>),
     /// tenta de novo (pausados e falhos)
@@ -330,6 +336,8 @@ struct PastaPedida {
     prazo: Instant,
     tentou: bool,
     destino: Option<PathBuf>,
+    /// quantos arquivos já foram para a fila antes da resposta (sem resposta não é erro, então)
+    adiantados: usize,
 }
 
 /// Recados das tarefas do próprio cliente (varredura, envios) para o núcleo.
@@ -736,7 +744,8 @@ impl Nucleo {
                 usuario,
                 pasta,
                 destino,
-            } => self.baixar_pasta(&usuario, &pasta, destino),
+                conhecidos,
+            } => self.baixar_pasta(&usuario, &pasta, destino, conhecidos),
             Pedido::PausarDownloads(ids) => self.pausar_downloads(ids),
             Pedido::RetomarDownloads(ids) => self.retomar_downloads(ids),
             Pedido::LimparDownloads(ids) => self.limpar_downloads(ids),

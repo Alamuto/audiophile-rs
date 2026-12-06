@@ -511,24 +511,32 @@ impl Casca {
         if consulta.is_empty() || self.esteira.buscando {
             return;
         }
+        let (tipo, auto) = (self.esteira.tipo, self.esteira.auto);
+        if self.esteira_pedir(consulta, tipo, auto, cx) {
+            self.esteira.campo_busca.update(cx, |s, cx| s.set_value("", window, cx));
+        }
+    }
+
+    /// Manda uma busca para a esteira e, quando o pedido existe, abre-o na tela Esteira. Falso se não
+    /// deu para mandar (sem Soulseek ou esteira desligada; o aviso já foi dado).
+    pub fn esteira_pedir(&mut self, consulta: String, tipo: Tipo, auto: bool, cx: &mut Context<Self>) -> bool {
         if !self.slsk.conectado() {
             self.avisar("Conecte ao Soulseek para buscar", true);
-            return;
+            return false;
         }
         let (tx, rx) = std::sync::mpsc::channel();
         let busca = Busca {
             consulta: consulta.clone(),
-            tipo: self.esteira.tipo,
-            auto: self.esteira.auto,
+            tipo,
+            auto,
             origem: "app".into(),
             ..Default::default()
         };
         if !self.motor.esteira(Comando::Pedir(busca, Some(tx))) {
             self.avisar("Ligue a esteira para buscar", true);
-            return;
+            return false;
         }
         self.esteira.buscando = true;
-        self.esteira.campo_busca.update(cx, |s, cx| s.set_value("", window, cx));
         // a resposta chega quando o pedido existe (a busca na rede leva alguns segundos)
         cx.spawn(async move |this, cx| {
             let r = cx
@@ -552,6 +560,40 @@ impl Casca {
             });
         })
         .detach();
+        true
+    }
+
+    /// "Baixar o álbum completo" de uma faixa ou álbum da coleção: a esteira busca a pasta inteira
+    /// (artista + álbum). Sem esteira ligada, abre a busca do Soulseek com o mesmo termo.
+    pub fn baixar_album_completo(&mut self, ai: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(c) = self.colecao.clone() else { return };
+        let Some(a) = c.albuns.get(ai) else { return };
+        let artista = if a.artista.eq_ignore_ascii_case("Vários artistas") {
+            String::new()
+        } else {
+            a.artista.clone()
+        };
+        let consulta = format!("{artista} {}", a.titulo).trim().to_owned();
+        if consulta.is_empty() {
+            self.avisar("Este álbum não tem nome para buscar", true);
+            return;
+        }
+        if self.esteira.buscando {
+            self.avisar("A esteira ainda está mandando a busca anterior", true);
+            return;
+        }
+        if self.motor.esteira_ligada() && self.slsk.conectado() {
+            let auto = self.esteira.auto;
+            if self.esteira_pedir(consulta.clone(), Tipo::Album, auto, cx) {
+                self.avisar(format!("Buscando o álbum “{}” no Soulseek…", a.titulo), false);
+                self.ir(Tela::Esteira);
+                self.esteira_ao_mostrar(cx);
+            }
+        } else {
+            // sem esteira: a busca manual do Soulseek, onde dá para baixar a pasta inteira
+            self.ir(Tela::Soulseek);
+            self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
+        }
     }
 }
 

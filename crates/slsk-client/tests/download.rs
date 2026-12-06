@@ -173,6 +173,7 @@ async fn pasta_inteira() {
         usuario: "bia".into(),
         pasta: "Música\\Artista\\Disco".into(),
         destino: None,
+        conhecidos: Vec::new(),
     });
     let Par::FolderContentsRequest(p) = msg_de(&mut b, |m| matches!(m, Par::FolderContentsRequest(_))).await else {
         unreachable!()
