@@ -149,6 +149,7 @@ impl Casca {
 
     pub(super) fn topo_slsk(&mut self, titulo: &str, sub_conectado: Option<String>, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let (texto, tom) = texto_conexao(&self.slsk.estado);
+        let conectado_ja = self.slsk.conectado();
         let sl = &self.slsk;
         let (esc, pastas, arquivos) = sl.compartilhado;
         let sub = if let (true, Some(x)) = (sl.conectado(), sub_conectado) {
@@ -198,7 +199,21 @@ impl Casca {
                     .rounded_full()
                     .bg(cor_ponto),
             );
+        let ausente = sl.conectado() && self.motor.config().soulseek.ausente;
+        let cor_ponto = if ausente { hsla(AMBAR) } else { cor_ponto };
+        let ponto = if ausente {
+            div()
+                .size(px(10.0))
+                .flex_none()
+                .rounded_full()
+                .bg(cor_ponto)
+        } else {
+            ponto
+        };
+        let texto = if ausente { format!("{texto} · ausente") } else { texto };
+        let h_pil = self.v("h_slsk_pilula", 0.0);
         let pilula = tipo(div(), t().tipo.callout)
+            .id("slsk_pilula")
             .h(px(36.0))
             .px(px(14.0))
             .rounded_full()
@@ -210,7 +225,22 @@ impl Casca {
             .gap(px(10.0))
             .max_w(px(420.0))
             .child(ponto)
-            .child(div().truncate().text_color(v.texto()).child(texto));
+            .child(div().truncate().text_color(v.texto()).child(texto))
+            .when(conectado_ja, |d| {
+                d.cursor_pointer()
+                    .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.06 * h_pil)))
+                    .child(ico(if ausente { "sun" } else { "moon" }, 13.0, v.tenue()))
+                    .tooltip(move |w, cx| {
+                        Tooltip::new(if ausente { "Voltar a ficar disponível" } else { "Ficar ausente" }).build(w, cx)
+                    })
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_slsk_pilula", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(|me, _, w, cx| {
+                        me.executar(&s(AcaoSlsk::Cfg(crate::slsk_cfg::AcaoCfg::AlternarAusente)), w, cx)
+                    }))
+            });
         let conectado = sl.conectado();
         let andando = matches!(
             sl.estado,
@@ -560,9 +590,14 @@ impl Casca {
         if self.slsk.modo_busca == ModoBusca::Usuario {
             barra = barra.child(div().w(px(200.0)).child(Self::campo_slsk(&self.slsk.campo_usuario, "user-round", v)));
         }
-        barra = barra.child(seg).child(buscar);
+        let n_desejos = self.motor.config().soulseek.busca.desejos.len();
+        let rotulo = if n_desejos == 0 { "Wishlist".to_owned() } else { format!("Wishlist · {n_desejos}") };
+        let wish = self.ficha_slsk("slsk_wish", "star", &rotulo, self.slsk.ver_desejos, v, cx, s(AcaoSlsk::VerDesejos));
+        barra = barra.child(seg).child(buscar).child(wish.h(px(40.0)));
 
-        let corpo = if self.slsk.buscas.is_empty() {
+        let corpo = if self.slsk.ver_desejos {
+            self.painel_desejos(v, cx).into_any_element()
+        } else if self.slsk.buscas.is_empty() {
             self.busca_vazia(v, cx).into_any_element()
         } else {
             let chips = self.chips_buscas(v, cx);
@@ -669,6 +704,107 @@ impl Casca {
         d
     }
 
+    /// A wishlist: o que buscar sozinho, de tempos em tempos (o servidor dá o intervalo).
+    fn painel_desejos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let desejos = self.motor.config().soulseek.busca.desejos;
+        let intervalo = self.slsk.intervalo_desejos;
+        let guardar = self.botao("slsk_wish_add", Some("star-plus"), "Guardar", true, v, cx, s(AcaoSlsk::AdicionarDesejo));
+        let topo = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(div().flex_1().min_w_0().child(Self::campo_slsk(&self.slsk.campo_desejo, "star", v)))
+            .child(guardar);
+        let explica = match intervalo {
+            0 => "Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.".to_owned(),
+            m => format!("Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam."),
+        };
+        let mut corpo = div()
+            .flex_1()
+            .min_h_0()
+            .flex()
+            .flex_col()
+            .gap(px(12.0))
+            .child(topo)
+            .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(explica));
+        if desejos.is_empty() {
+            return corpo.child(Self::vazio_slsk(
+                "star",
+                "Nada na wishlist ainda",
+                "Guarde o que você procura e não acha: o app busca sozinho e avisa quando aparecer. A estrela numa busca aberta também guarda.",
+                false,
+                None,
+                v,
+            ));
+        }
+        let p = self.v("slsk_entrada", 1.0);
+        let mut lista = div().id("slsk_wish_lista").flex().flex_col().gap(px(6.0)).overflow_y_scroll();
+        for (i, d) in desejos.iter().enumerate() {
+            let achados = self
+                .slsk
+                .buscas
+                .iter()
+                .find(|b| b.termo == d.termo && b.modo == engine::soulseek::Modo::Desejo)
+                .map(|b| b.resultados.len());
+            let sub = match (d.adicionado, achados) {
+                (0, Some(n)) => format!("{} na última busca", plural(n, "resultado", "resultados")),
+                (a, Some(n)) => format!("Guardado {} · {} na última busca", crate::social_ui::ha_quanto(a), plural(n, "resultado", "resultados")),
+                (0, None) => "Ainda não buscado nesta sessão".to_owned(),
+                (a, None) => format!("Guardado {} · ainda não buscado nesta sessão", crate::social_ui::ha_quanto(a)),
+            };
+            let chave = format!("h_slsk_wish{i}");
+            let h = self.v(&chave, 0.0);
+            let buscar = self.mini_botao(("slsk_wish_buscar", i), "search", "Buscar agora", true, v, cx, s(AcaoSlsk::BuscarDesejo(d.termo.clone())));
+            let tirar = self.mini_botao(("slsk_wish_x", i), "x", "Tirar da wishlist", false, v, cx, s(AcaoSlsk::RemoverDesejo(d.termo.clone())));
+            let entra = (p * 1.4 - i as f32 * 0.08).clamp(0.0, 1.0);
+            lista = lista.child(
+                div()
+                    .id(("slsk_wish", i))
+                    .min_h(px(56.0))
+                    .px(px(14.0))
+                    .py(px(8.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.05 * h)))
+                    .border_1()
+                    .border_color(v.borda())
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .opacity(entra)
+                    .mt(px(8.0 * (1.0 - entra)))
+                    .child(
+                        div()
+                            .size(px(34.0))
+                            .flex_none()
+                            .rounded_full()
+                            .bg(v.ac_a(0.12 + 0.08 * h))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico("star-fill", 16.0, v.ac())),
+                    )
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .gap(px(2.0))
+                            .child(tipo(div(), t().tipo.body).font_weight(peso(560.0)).truncate().child(d.termo.clone()))
+                            .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).truncate().child(sub)),
+                    )
+                    .child(buscar)
+                    .child(tirar)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    })),
+            );
+        }
+        corpo = corpo.child(div().flex_1().min_h_0().child(lista));
+        corpo
+    }
+
     fn chips_buscas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let mut fila = div().flex().flex_wrap().gap(px(8.0));
         let n = self.slsk.buscas.len();
@@ -681,8 +817,10 @@ impl Casca {
             let modo = match &b.modo {
                 engine::soulseek::Modo::Usuario(u) => Some(format!("em {u}")),
                 engine::soulseek::Modo::Amigos => Some("amigos".into()),
+                engine::soulseek::Modo::Desejo => Some("wishlist".into()),
                 _ => None,
             };
+            let guardada = self.motor.config().soulseek.busca.desejos.iter().any(|d| d.termo == termo);
             let chave = format!("h_slsk_chip{i}");
             let h = self.v(&chave, 0.0);
             let fundo = if sel {
@@ -691,6 +829,17 @@ impl Casca {
                 cor::misturar(v.p.surface_raised, v.acento, 0.06 * h)
             };
             let fechar = self.mini_botao(("slsk_chip_x", i), "x", "Fechar esta busca", false, v, cx, s(AcaoSlsk::FecharBusca(i)));
+            let estrela = sel.then(|| {
+                self.mini_botao(
+                    ("slsk_chip_wish", i),
+                    if guardada { "star-fill" } else { "star" },
+                    if guardada { "Tirar da wishlist" } else { "Guardar na wishlist: buscada sozinha de tempos em tempos" },
+                    guardada,
+                    v,
+                    cx,
+                    s(AcaoSlsk::GuardarBusca(i)),
+                )
+            });
             fila = fila.child(
                 tipo(div(), t().tipo.callout)
                     .id(("slsk_chip", i))
@@ -726,6 +875,7 @@ impl Casca {
                             .font_features(tnum())
                             .child(formatar_num(total as u64)),
                     )
+                    .when_some(estrela, |d, e| d.child(e.size(px(26.0))))
                     .child(fechar.size(px(26.0)))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
@@ -741,7 +891,9 @@ impl Casca {
         let filtro = self.slsk.filtro.read(cx).value().to_string();
         let sel = self.slsk.busca_sel.min(self.slsk.buscas.len().saturating_sub(1));
         let (linhas, total, usuarios, rapidos, falhou, idade) = {
+            let sem_privados = !self.motor.config().soulseek.busca.mostrar_privados;
             let b = &mut self.slsk.buscas[sel];
+            b.rapidos.sem_privados = sem_privados;
             let l = b.linhas(&filtro);
             (l, b.resultados.len(), b.usuarios, b.rapidos, b.falhou.clone(), b.inicio.elapsed())
         };
@@ -768,6 +920,9 @@ impl Casca {
         let f1 = self.ficha_slsk("slsk_f_sp", "audio-waveform", "Sem perda", rapidos.sem_perda, v, cx, s(AcaoSlsk::AlternarSemPerda));
         let f2 = self.ficha_slsk("slsk_f_vaga", "users", "Vaga livre", rapidos.vaga_livre, v, cx, s(AcaoSlsk::AlternarVagaLivre));
         let repetir = self.mini_botao(("slsk_repetir", sel), "refresh-cw", "Buscar de novo", false, v, cx, s(AcaoSlsk::RepetirBusca(sel)));
+        let n_av = self.slsk.buscas[sel].filtros.ativos();
+        let rot_av = if n_av == 0 { "Filtros".to_owned() } else { format!("Filtros · {n_av}") };
+        let f3 = self.ficha_slsk("slsk_f_av", "sliders-horizontal", &rot_av, self.slsk.ver_filtros || n_av > 0, v, cx, s(AcaoSlsk::VerFiltros));
         let barra = div()
             .flex()
             .items_center()
@@ -775,9 +930,13 @@ impl Casca {
             .child(div().w(px(240.0)).child(Self::campo_slsk(&self.slsk.filtro, "list-filter", v)))
             .child(f1)
             .child(f2)
+            .child(f3)
             .child(div().flex_1())
             .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).font_features(tnum()).child(resumo))
             .child(repetir);
+        self.alvo("slsk_painel_filtros", "smooth", if self.slsk.ver_filtros { 1.0 } else { 0.0 });
+        let k_av = self.v("slsk_painel_filtros", 0.0).clamp(0.0, 1.0);
+        let painel = (k_av > 0.01).then(|| self.painel_filtros(sel, k_av, v, cx));
         let corpo = if total == 0 {
             let (icone, titulo, texto, gira) = if let Some(m) = falhou {
                 ("circle-alert", "A busca não saiu".to_owned(), m, false)
@@ -830,7 +989,66 @@ impl Casca {
             .flex_col()
             .gap(px(10.0))
             .child(barra)
+            .when_some(painel, |d, p| d.child(p))
             .child(corpo)
+    }
+
+    /// Filtros avançados da busca aberta, na sintaxe do Nicotine+. Valem enquanto se digita.
+    fn painel_filtros(&mut self, sel: usize, k: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let f = self.slsk.buscas[sel].filtros.clone();
+        let c = self.motor.config().soulseek.busca;
+        let padrao = c.filtros_ligados && c.filtros_padrao == f && f.ativos() > 0;
+        use crate::slsk_ui::CampoFiltro as C;
+        let campos = self.slsk.campos_filtro.clone();
+        let celula = |campo: C, v: &V| {
+            let e = campos.iter().find(|(c, _)| *c == campo).map(|(_, e)| e.clone());
+            let ativo = !campo.ler(&f).trim().is_empty();
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap(px(4.0))
+                .child(
+                    tipo(div(), t().tipo.micro)
+                        .text_color(if ativo { v.ac() } else { v.tenue() })
+                        .child(campo.rotulo().to_uppercase()),
+                )
+                .when_some(e, |d, e| {
+                    d.child(Self::campo_slsk(&e, "list-filter", v).h(px(36.0)).border_color(if ativo { v.ac_a(0.5) } else { v.borda() }))
+                })
+        };
+        let linha = |cs: &[C], v: &V| div().flex().gap(px(10.0)).children(cs.iter().map(|c| celula(*c, v)));
+        let grade = div()
+            .flex()
+            .flex_col()
+            .gap(px(10.0))
+            .child(linha(&[C::Incluir, C::Excluir, C::Tipo], v))
+            .child(linha(&[C::Tamanho, C::Bitrate, C::Duracao, C::Pais], v));
+        let limpar = self.botao("slsk_f_limpar", Some("x"), "Limpar", false, v, cx, s(AcaoSlsk::LimparFiltros));
+        let sempre = self.ficha_slsk("slsk_f_padrao", "pin", "Usar em toda busca", padrao, v, cx, s(AcaoSlsk::FiltrosPadrao));
+        let ajuda = "Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video.";
+        div()
+            .p(px(14.0))
+            .rounded(px(t().raio.large))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col()
+            .gap(px(12.0))
+            .opacity(k)
+            .mt(px(-8.0 * (1.0 - k)))
+            .child(grade)
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .child(tipo(div(), t().tipo.caption).flex_1().min_w_0().text_color(v.fraco()).child(ajuda))
+                    .child(sempre)
+                    .child(limpar),
+            )
     }
 
     fn cab_resultados(v: &V) -> Div {
@@ -991,6 +1209,7 @@ impl Casca {
                 let perda = !sem_perda(r);
                 let hi = r.bits > 16 || r.taxa > 48_000;
                 let nome = r.nome().to_owned();
+                let privado = r.privado;
                 let dur = duracao(r.segundos);
                 let tam = bytes(r.tamanho);
                 let estado = baixando.get(&(r.usuario.clone(), r.caminho.clone())).cloned();
@@ -1027,7 +1246,15 @@ impl Casca {
                             .flex()
                             .items_center()
                             .gap(px(8.0))
-                            .child(ico("music", 14.0, v.tenue()))
+                            .child(if privado {
+                                div()
+                                    .id(("slsk_res_priv", i))
+                                    .child(ico("lock", 14.0, hsla(AMBAR)))
+                                    .tooltip(|w, cx| Tooltip::new("Privado: o dono só libera para amigos dele").build(w, cx))
+                                    .into_any_element()
+                            } else {
+                                ico("music", 14.0, v.tenue()).into_any_element()
+                            })
                             .child(tipo(div(), t().tipo.callout).truncate().child(nome)),
                     )
                     .child(div().w(px(104.0)).flex_none().flex().child(selo))
@@ -1582,6 +1809,65 @@ impl Casca {
             s(AcaoSlsk::BuscarNoUsuario(nome.clone())),
         );
         let recarregar = self.mini_botao(("slsk_perfil_rec", sel), "refresh-cw", "Pedir lista e perfil de novo", false, v, cx, s(AcaoSlsk::RecarregarUsuario(sel)));
+        let cfg = self.motor.config().soulseek;
+        let amigo = cfg.amigos.iter().any(|a| a.nome == nome);
+        let ignorado = cfg.ignorados.contains(&nome);
+        let banido = cfg.banidos.contains(&nome);
+        let conversar = self.mini_botao(
+            ("slsk_perfil_msg", sel),
+            "message-circle",
+            "Conversar em particular",
+            false,
+            v,
+            cx,
+            Acao::Social(crate::social_ui::AcaoSocial::ConversarCom(nome.clone())),
+        );
+        let amizade = (!amigo).then(|| {
+            self.mini_botao(
+                ("slsk_perfil_amigo", sel),
+                "user-plus",
+                "Adicionar aos amigos",
+                false,
+                v,
+                cx,
+                Acao::Social(crate::social_ui::AcaoSocial::AdicionarAmigoNome(nome.clone())),
+            )
+        });
+        use crate::slsk_cfg::AcaoCfg;
+        let ignorar = self.mini_botao(
+            ("slsk_perfil_ign", sel),
+            "eye-off",
+            if ignorado { "Deixar de ignorar" } else { "Ignorar: mensagens e buscas dele somem" },
+            ignorado,
+            v,
+            cx,
+            s(AcaoSlsk::Cfg(AcaoCfg::Bloquear(nome.clone(), false, !ignorado))),
+        );
+        let banir = self.mini_botao(
+            ("slsk_perfil_ban", sel),
+            "ban",
+            if banido { "Desbanir" } else { "Banir: não baixa mais de você" },
+            banido,
+            v,
+            cx,
+            s(AcaoSlsk::Cfg(AcaoCfg::Bloquear(nome.clone(), true, !banido))),
+        );
+        let bloqueio = (ignorado || banido).then(|| {
+            let txt = match (ignorado, banido) {
+                (true, true) => "Ignorado e banido",
+                (true, false) => "Ignorado",
+                _ => "Banido",
+            };
+            tipo(div(), t().tipo.micro)
+                .px(px(8.0))
+                .h(px(18.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .bg(hsla(com_alfa(VERMELHO, 0.14)))
+                .text_color(hsla(VERMELHO))
+                .child(txt)
+        });
         div()
             .w_full()
             .p(px(18.0))
@@ -1613,12 +1899,25 @@ impl Casca {
                                     .items_center()
                                     .gap(px(6.0))
                                     .child(div().size(px(8.0)).rounded_full().bg(status_cor))
-                                    .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(status_txt)),
+                                    .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(status_txt))
+                                    .when_some(bloqueio, |d, b| d.child(b)),
                             ),
                     )
                     .child(numeros)
                     .child(div().w(px(1.0)).h(px(44.0)).flex_none().bg(hsla(com_alfa(v.p.outline, 0.5))))
-                    .child(div().flex_none().flex().items_center().gap(px(8.0)).child(buscar).child(recarregar)),
+                    .child(
+                        div()
+                            .flex_none()
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .child(buscar)
+                            .child(conversar)
+                            .when_some(amizade, |d, a| d.child(a))
+                            .child(ignorar)
+                            .child(banir)
+                            .child(recarregar),
+                    ),
             )
             .child(div().w_full().pl(px(84.0)).child(desc))
     }
@@ -2076,10 +2375,25 @@ impl Casca {
 
         // compartilhamento
         let mut comp = Vec::new();
-        for (i, p) in t_.compartilhadas.iter().enumerate() {
-            let tirar = self.mini_botao(("cfg_slsk_tirar", i), "x", "Parar de compartilhar", false, v, cx, s(AcaoSlsk::RemoverCompartilhada(i)));
+        let todas: Vec<(u8, usize, engine::soulseek::cliente::config::Pasta)> = [&t_.compartilhadas, &t_.so_amigos, &t_.de_confianca]
+            .into_iter()
+            .enumerate()
+            .flat_map(|(n, l)| l.iter().cloned().enumerate().map(move |(i, p)| (n as u8, i, p)))
+            .collect();
+        for (k, (nivel, i, p)) in todas.into_iter().enumerate() {
+            let tirar = self.mini_botao(("cfg_slsk_tirar", k), "x", "Parar de compartilhar", false, v, cx, s(AcaoSlsk::RemoverCompartilhada(nivel, i)));
+            let niveis: [(&'static str, &'static str); 3] = [("globe", "Todos"), ("users", "Amigos"), ("shield-check", "Confiáveis")];
+            let acoes = (0..3u8)
+                .map(|para| s(AcaoSlsk::Cfg(crate::slsk_cfg::AcaoCfg::NivelPasta(nivel, i, para))))
+                .collect();
+            let id_seg: &'static str = ["cfg_slsk_nivel0", "cfg_slsk_nivel1", "cfg_slsk_nivel2", "cfg_slsk_nivel3", "cfg_slsk_nivel4", "cfg_slsk_nivel5", "cfg_slsk_nivel6", "cfg_slsk_nivel7"]
+                .get(k)
+                .copied()
+                .unwrap_or("cfg_slsk_nivel_x");
+            let seg = self.segmentos(id_seg, &niveis, nivel as usize, 96.0, acoes, v, cx);
+            let quem = ["todos veem", "só amigos veem", "só amigos de confiança veem"][nivel as usize];
             let el = div()
-                .id(("cfg_slsk_pasta", i))
+                .id(("cfg_slsk_pasta", k))
                 .min_h(px(52.0))
                 .px(px(10.0))
                 .py(px(8.0))
@@ -2095,7 +2409,7 @@ impl Casca {
                         .flex()
                         .items_center()
                         .justify_center()
-                        .child(ico("folder", 16.0, v.ac())),
+                        .child(ico(if nivel == 0 { "folder" } else { "lock" }, 16.0, v.ac())),
                 )
                 .child(
                     div()
@@ -2109,19 +2423,20 @@ impl Casca {
                             tipo(div(), t().tipo.caption)
                                 .truncate()
                                 .text_color(v.fraco())
-                                .child(p.caminho.display().to_string()),
+                                .child(format!("{} · {quem}", p.caminho.display())),
                         ),
                 )
+                .child(seg)
                 .child(tirar)
                 .into_any_element();
             comp.push(Linha {
                 titulo: p.nome.clone(),
-                sub: format!("{} compartilhada", p.caminho.display()),
+                sub: format!("{} compartilhada, {quem}", p.caminho.display()),
                 el,
             });
         }
         let adicionar = self.botao("cfg_slsk_add", Some("folder-plus"), "Adicionar", false, v, cx, s(AcaoSlsk::AdicionarCompartilhada));
-        let sub_add = if t_.compartilhadas.is_empty() {
+        let sub_add = if t_.compartilhadas.is_empty() && t_.so_amigos.is_empty() && t_.de_confianca.is_empty() {
             "Nada compartilhado ainda; quem compartilha costuma ser atendido primeiro"
         } else {
             "Outra pasta para todos verem"
@@ -2249,10 +2564,18 @@ impl Casca {
             v,
             cx,
         );
-        vec![
+        let x = self.extras_slsk(&c, v, cx);
+        let mut conta_l = vec![conta, ao_abrir];
+        conta_l.extend(x.conta);
+        comp.extend(x.compartilhamento);
+        let mut dl = vec![pasta_dl, subpasta, limpar_dl, limite_dl];
+        dl.extend(x.downloads);
+        let mut up = vec![vagas, limite_up, amigos, limpar_up];
+        up.extend(x.envios);
+        let mut blocos = vec![
             Bloco {
                 titulo: "Conta",
-                linhas: vec![conta, ao_abrir],
+                linhas: conta_l,
             },
             Bloco {
                 titulo: "Rede",
@@ -2264,12 +2587,14 @@ impl Casca {
             },
             Bloco {
                 titulo: "Downloads",
-                linhas: vec![pasta_dl, subpasta, limpar_dl, limite_dl],
+                linhas: dl,
             },
             Bloco {
                 titulo: "Envios",
-                linhas: vec![vagas, limite_up, amigos, limpar_up],
+                linhas: up,
             },
-        ]
+        ];
+        blocos.extend(self.blocos_slsk_extra(&c, v, cx));
+        blocos
     }
 }

@@ -30,6 +30,7 @@ mod mini;
 mod playlists;
 mod servicos;
 mod slsk;
+mod slsk_cfg;
 mod social;
 mod tocando;
 pub(crate) mod visual;
@@ -1878,6 +1879,7 @@ impl Render for Casca {
             .text_size(px(t().tipo.body.tamanho))
             .track_focus(&self.foco)
             .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+                me.slsk_atividade();
                 if me.paleta_aberta {
                     return;
                 }
@@ -2035,6 +2037,7 @@ impl Render for Casca {
                 me.executar(&acao, w, cx);
             }))
             .on_mouse_move(cx.listener(|me, ev: &MouseMoveEvent, _, cx| {
+                me.slsk_atividade();
                 if me.cursor_visivel {
                     me.cursor_visivel = false;
                     cx.notify();

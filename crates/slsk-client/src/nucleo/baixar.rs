@@ -648,9 +648,10 @@ impl Nucleo {
         self.emitir(Evento::DownloadConcluido {
             id,
             usuario: usuario.clone(),
-            caminho,
+            caminho: caminho.clone(),
             arquivo: alvo.clone(),
         });
+        self.contar_transferencia(false, tamanho, &usuario, &caminho);
         let cmd = self.config.transferencias.ao_terminar.clone();
         if !cmd.trim().is_empty()
             && let Err(e) = download::rodar(&cmd, &alvo.to_string_lossy())
@@ -702,6 +703,8 @@ impl Nucleo {
                         t.estado = EstadoTransf::Transferindo;
                         let msg = format!("Download começou: {} de {}", t.caminho, t.usuario);
                         self.emitir(Evento::Registro(msg));
+                        self.config.estatisticas.downloads_iniciados += 1;
+                        self.config_mudou();
                     }
                 }
                 self.emitir_download(id);

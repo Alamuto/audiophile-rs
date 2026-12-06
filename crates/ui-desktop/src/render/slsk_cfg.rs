@@ -1,0 +1,778 @@
+//! Configurações do Soulseek, parte 2 (R3.8): as peças genéricas (liga/desliga, escolha de
+//! número, texto que grava sozinho) e os blocos novos: perfil, busca, conversas, notificações,
+//! pessoas bloqueadas e estatísticas, mais as linhas extras dos blocos de antes.
+
+use engine::soulseek::cliente::config::{ConfigSoulseek, QuemBaixa};
+
+use super::*;
+use super::config::{Bloco, Linha};
+use crate::slsk_cfg::{AcaoCfg, Num, Op, Texto, np_de};
+use crate::slsk_ui::{AcaoSlsk, bytes, plural};
+use crate::social_ui::ha_quanto;
+
+fn cf(a: AcaoCfg) -> Acao {
+    Acao::Slsk(AcaoSlsk::Cfg(a))
+}
+
+/// Linhas que entram nos blocos que já existiam.
+pub(super) struct ExtrasSlsk {
+    pub(super) conta: Vec<Linha>,
+    pub(super) compartilhamento: Vec<Linha>,
+    pub(super) downloads: Vec<Linha>,
+    pub(super) envios: Vec<Linha>,
+}
+
+impl Casca {
+    /// Liga/desliga de uma opção.
+    #[allow(clippy::too_many_arguments)]
+    fn op_sk(&mut self, id: &'static str, icone: &'static str, titulo: &str, sub: &str, o: Op, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Linha {
+        let sw = self.chave_liga(id, o.ler(c), true, v).into_any_element();
+        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(cf(AcaoCfg::Op(o))), v, cx)
+    }
+
+    /// Escolha entre poucos valores; um valor fora da lista marca o mais próximo.
+    #[allow(clippy::too_many_arguments)]
+    fn num_sk(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: &str,
+        n: Num,
+        opcoes: &[(u32, &'static str)],
+        largura: f32,
+        c: &ConfigSoulseek,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Linha {
+        let atual = n.ler(c);
+        let i = opcoes
+            .iter()
+            .enumerate()
+            .min_by_key(|(_, (x, _))| x.abs_diff(atual))
+            .map_or(0, |(i, _)| i);
+        let nomes: Vec<(&'static str, &'static str)> = opcoes.iter().map(|(_, r)| ("", *r)).collect();
+        let acoes = opcoes.iter().map(|(x, _)| cf(AcaoCfg::Num(n, *x))).collect();
+        let seg = self.segmentos(id, &nomes, i, largura, acoes, v, cx).into_any_element();
+        self.linha_cfg(id, icone, titulo, sub, Some(seg), None, v, cx)
+    }
+
+    /// Campo de texto com o botão de confirmar, que aparece (em mola) quando há o que gravar.
+    fn campo_texto_cfg(&mut self, id: &'static str, t: Texto, icone: &'static str, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Div {
+        let Some(e) = self.campo_cfg(t) else { return div() };
+        let sujo = t.sujo(c, &e.read(cx).value());
+        let chave = format!("sujo_{id}");
+        self.alvo(&chave, "snappy", if sujo { 1.0 } else { 0.0 });
+        let k = self.v(&chave, 0.0).clamp(0.0, 1.0);
+        let gravar = self.mini_botao((id, 1), "check", "Gravar (Enter)", true, v, cx, cf(AcaoCfg::Gravar(t)));
+        div()
+            .flex()
+            .items_center()
+            .gap(px(6.0))
+            .child(div().flex_1().min_w_0().child(Self::campo_slsk(&e, icone, v).border_color(if sujo {
+                v.ac_a(0.55)
+            } else {
+                v.borda()
+            })))
+            .child(div().w(px(30.0 * k)).opacity(k).overflow_hidden().child(gravar))
+    }
+
+    /// Linha com texto: o campo fica embaixo do título, na largura toda.
+    #[allow(clippy::too_many_arguments)]
+    fn texto_sk(&mut self, id: &'static str, icone: &'static str, titulo: &str, sub: &str, t: Texto, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Linha {
+        let topo = self.linha_cfg(id, icone, titulo, sub, None, None, v, cx);
+        let campo = self.campo_texto_cfg(id, t, "pencil", c, v, cx);
+        let el = div()
+            .flex()
+            .flex_col()
+            .child(topo.el)
+            .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(10.0)).child(campo))
+            .into_any_element();
+        Linha {
+            titulo: titulo.to_owned(),
+            sub: sub.to_owned(),
+            el,
+        }
+    }
+
+    pub(super) fn extras_slsk(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> ExtrasSlsk {
+        let t_ = &c.transferencias;
+
+        // conta: ausente
+        let sw = self.chave_liga("cfg_slsk_ausente", c.ausente, true, v).into_any_element();
+        let ausente = self.linha_cfg(
+            "cfg_slsk_ausente",
+            "moon-star",
+            "Ausente",
+            if self.slsk.ausente_auto {
+                "Ausente porque ficou parado; volta sozinho quando você mexer no app"
+            } else {
+                "Os outros veem que você saiu; mensagens recebem a resposta automática"
+            },
+            Some(sw),
+            Some(cf(AcaoCfg::AlternarAusente)),
+            v,
+            cx,
+        );
+        let ausente_apos = self.num_sk(
+            "cfg_slsk_ausente_apos",
+            "timer",
+            "Ficar ausente sozinho",
+            "Depois de um tempo sem mexer no Audiophile",
+            Num::AusenteApos,
+            &[(0, "Nunca"), (5, "5 min"), (15, "15 min"), (30, "30 min"), (60, "1 h")],
+            62.0,
+            c,
+            v,
+            cx,
+        );
+        let resposta = self.texto_sk(
+            "cfg_slsk_resposta",
+            "message-circle",
+            "Resposta automática",
+            "Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)",
+            Texto::RespostaAutomatica,
+            c,
+            v,
+            cx,
+        );
+
+        // compartilhamento: quem baixa
+        let quem = [
+            (QuemBaixa::Todos, "Todos"),
+            (QuemBaixa::Amigos, "Amigos"),
+            (QuemBaixa::Confiaveis, "Confiáveis"),
+            (QuemBaixa::Ninguem, "Ninguém"),
+        ];
+        let i = quem.iter().position(|(q, _)| *q == t_.quem_baixa).unwrap_or(0);
+        let nomes: Vec<(&'static str, &'static str)> = quem.iter().map(|(_, r)| ("", *r)).collect();
+        let acoes = quem.iter().map(|(q, _)| cf(AcaoCfg::QuemBaixa(*q))).collect();
+        let seg = self.segmentos("cfg_slsk_quem", &nomes, i, 84.0, acoes, v, cx).into_any_element();
+        let quem_baixa = self.linha_cfg(
+            "cfg_slsk_quem",
+            "users",
+            "Quem pode baixar de você",
+            "Fora dessa turma, os pedidos são recusados com um aviso",
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let reescanear = self.op_sk(
+            "cfg_slsk_reescanear",
+            "refresh-cw",
+            "Ler as pastas todo dia",
+            "Arquivos novos aparecem para os outros sem você pedir",
+            Op::ReescanearDiario,
+            c,
+            v,
+            cx,
+        );
+        let mut compartilhamento = vec![quem_baixa, reescanear];
+        if t_.reescanear_diario {
+            compartilhamento.push(self.num_sk(
+                "cfg_slsk_reescanear_hora",
+                "clock",
+                "Hora da leitura",
+                "No horário do computador",
+                Num::ReescanearHora,
+                &[(0, "0 h"), (3, "3 h"), (6, "6 h"), (12, "12 h"), (18, "18 h")],
+                52.0,
+                c,
+                v,
+                cx,
+            ));
+        }
+
+        // downloads: filtros e comandos
+        let filtros = self.op_sk(
+            "cfg_slsk_filtros",
+            "list-filter",
+            "Não baixar certos arquivos",
+            "Pastas inteiras chegam sem o que casar com os padrões abaixo",
+            Op::FiltrosDownload,
+            c,
+            v,
+            cx,
+        );
+        let mut downloads = vec![filtros];
+        if t_.filtros_download_ligados {
+            downloads.push(self.texto_sk(
+                "cfg_slsk_filtros_txt",
+                "list-filter",
+                "Padrões",
+                "Separados por vírgula; * casa qualquer coisa",
+                Texto::FiltrosDownload,
+                c,
+                v,
+                cx,
+            ));
+        }
+        downloads.push(self.texto_sk(
+            "cfg_slsk_ao_terminar",
+            "terminal",
+            "Ao terminar um arquivo",
+            "Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos",
+            Texto::AoTerminar,
+            c,
+            v,
+            cx,
+        ));
+        downloads.push(self.texto_sk(
+            "cfg_slsk_ao_terminar_pasta",
+            "terminal",
+            "Ao terminar uma pasta",
+            "O mesmo, com $ sendo a pasta",
+            Texto::AoTerminarPasta,
+            c,
+            v,
+            cx,
+        ));
+
+        // envios
+        let mut envios = vec![
+            self.op_sk(
+                "cfg_slsk_fila_ordem",
+                "list-start",
+                "Fila em ordem de chegada",
+                "Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)",
+                Op::FilaEmOrdem,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_amigos_livres",
+                "zap",
+                "Amigos sem limite de velocidade",
+                "O limite de envio não vale para eles",
+                Op::AmigosSemLimite,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_por_transf",
+                "gauge",
+                "Limite por envio",
+                "O limite vale para cada envio, não para a soma deles",
+                Op::LimitePorTransferencia,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_por_banda",
+                "activity",
+                "Vagas pela banda",
+                "Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor",
+                Op::VagasPorBanda,
+                c,
+                v,
+                cx,
+            ),
+        ];
+        if t_.vagas_por_banda {
+            envios.push(self.num_sk(
+                "cfg_slsk_banda",
+                "gauge",
+                "Banda para novas vagas",
+                "Envio total abaixo disto abre mais uma vaga",
+                Num::BandaEnvio,
+                &[(25, "25 KiB/s"), (50, "50 KiB/s"), (150, "150 KiB/s"), (500, "500 KiB/s"), (2000, "2 MiB/s")],
+                78.0,
+                c,
+                v,
+                cx,
+            ));
+        }
+        envios.push(self.num_sk(
+            "cfg_slsk_fila_arq",
+            "list",
+            "Fila por pessoa: arquivos",
+            "Pedidos acima disto são recusados (amigos não têm limite)",
+            Num::FilaArquivos,
+            &[(20, "20"), (50, "50"), (100, "100"), (500, "500"), (2000, "2000")],
+            52.0,
+            c,
+            v,
+            cx,
+        ));
+        envios.push(self.num_sk(
+            "cfg_slsk_fila_mb",
+            "hard-drive",
+            "Fila por pessoa: tamanho",
+            "O total que uma pessoa pode deixar esperando",
+            Num::FilaMb,
+            &[(500, "500 MB"), (2000, "2 GB"), (10_000, "10 GB"), (50_000, "50 GB")],
+            66.0,
+            c,
+            v,
+            cx,
+        ));
+        envios.push(self.op_sk(
+            "cfg_slsk_recebidos",
+            "inbox",
+            "Aceitar arquivos mandados",
+            "Outros podem mandar arquivos direto para a pasta de recebidos",
+            Op::EnvioRemoto,
+            c,
+            v,
+            cx,
+        ));
+        if t_.envio_remoto {
+            envios.push(self.num_sk(
+                "cfg_slsk_quem_envia",
+                "user-round",
+                "Quem pode mandar",
+                "Arquivos de fora dessa turma são recusados",
+                Num::QuemEnvia,
+                &[(1, "Todos"), (2, "Amigos"), (3, "Confiáveis")],
+                84.0,
+                c,
+                v,
+                cx,
+            ));
+        }
+
+        ExtrasSlsk {
+            conta: vec![ausente, ausente_apos, resposta],
+            compartilhamento,
+            downloads,
+            envios,
+        }
+    }
+
+    /// Os blocos novos, depois de Envios.
+    pub(super) fn blocos_slsk_extra(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        vec![
+            Bloco {
+                titulo: "Perfil",
+                linhas: self.linhas_perfil(c, v, cx),
+            },
+            Bloco {
+                titulo: "Busca",
+                linhas: self.linhas_busca(c, v, cx),
+            },
+            Bloco {
+                titulo: "Conversas",
+                linhas: self.linhas_conversas(c, v, cx),
+            },
+            Bloco {
+                titulo: "Notificações",
+                linhas: self.linhas_notificacoes(c, v, cx),
+            },
+            Bloco {
+                titulo: "Pessoas bloqueadas",
+                linhas: self.linhas_bloqueio(c, v, cx),
+            },
+            Bloco {
+                titulo: "Estatísticas",
+                linhas: self.linhas_estatisticas(c, v, cx),
+            },
+        ]
+    }
+
+    fn linhas_perfil(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let descricao = self.texto_sk(
+            "cfg_slsk_descricao",
+            "file-text",
+            "Descrição",
+            "Aparece para quem abre o seu perfil. Enter ou sair do campo grava",
+            Texto::Descricao,
+            c,
+            v,
+            cx,
+        );
+        let tem = !c.perfil.imagem.as_os_str().is_empty();
+        let sub = if tem {
+            let nome = c
+                .perfil
+                .imagem
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            if c.perfil.imagem.exists() {
+                format!("{nome} · mandada a quem abre o seu perfil")
+            } else {
+                format!("{nome} sumiu do disco; ninguém vê imagem até você escolher outra")
+            }
+        } else {
+            "Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB".to_owned()
+        };
+        let mut ctl = div().flex().items_center().gap(px(8.0)).child(self.botao(
+            "cfg_slsk_img",
+            Some("image-plus"),
+            if tem { "Trocar" } else { "Escolher" },
+            false,
+            v,
+            cx,
+            cf(AcaoCfg::EscolherImagem),
+        ));
+        if tem {
+            ctl = ctl.child(self.mini_botao(("cfg_slsk_img_x", 0), "x", "Tirar a imagem", false, v, cx, cf(AcaoCfg::TirarImagem)));
+        }
+        let imagem = self.linha_cfg("cfg_slsk_img_l", "image", "Imagem", &sub, Some(ctl.into_any_element()), None, v, cx);
+        vec![descricao, imagem]
+    }
+
+    fn linhas_busca(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let n = c.busca.desejos.len();
+        let intervalo = self.slsk.intervalo_desejos;
+        let sub_w = match (n, intervalo) {
+            (0, _) => "Vazia. Guarde uma busca com a estrela para ela rodar sozinha".to_owned(),
+            (_, 0) => format!("{}; o intervalo chega do servidor ao conectar", plural(n, "item", "itens")),
+            _ => format!("{}, um buscado a cada {intervalo} min", plural(n, "item", "itens")),
+        };
+        let abrir = self.botao("cfg_slsk_wish", Some("star"), "Abrir", false, v, cx, Acao::Slsk(AcaoSlsk::AbrirWishlist));
+        let wishlist = self.linha_cfg("cfg_slsk_wish_l", "star", "Wishlist", &sub_w, Some(abrir.into_any_element()), None, v, cx);
+        vec![
+            wishlist,
+            self.op_sk(
+                "cfg_slsk_hist",
+                "history",
+                "Guardar as buscas recentes",
+                "Aparecem quando a busca está vazia",
+                Op::HistoricoBusca,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_privados",
+                "lock",
+                "Mostrar resultados privados",
+                "Arquivos que o dono só libera para amigos dele aparecem com um cadeado",
+                Op::MostrarPrivados,
+                c,
+                v,
+                cx,
+            ),
+            self.num_sk(
+                "cfg_slsk_max_res",
+                "list",
+                "Resultados que você manda",
+                "Máximo de arquivos por resposta a uma busca dos outros",
+                Num::MaxResultados,
+                &[(50, "50"), (100, "100"), (300, "300"), (1000, "1000")],
+                52.0,
+                c,
+                v,
+                cx,
+            ),
+            self.num_sk(
+                "cfg_slsk_min_car",
+                "type",
+                "Buscas curtas demais",
+                "Buscas dos outros com menos letras que isto são ignoradas",
+                Num::MinCaracteres,
+                &[(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")],
+                40.0,
+                c,
+                v,
+                cx,
+            ),
+        ]
+    }
+
+    fn linhas_conversas(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let mut l = vec![
+            self.op_sk(
+                "cfg_slsk_convites",
+                "door-open",
+                "Aceitar convites para salas privadas",
+                "Desligado, convites são recusados sem aviso",
+                Op::SalasPrivadas,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_reabrir",
+                "messages-square",
+                "Reabrir as conversas privadas",
+                "As que estavam abertas voltam no próximo login",
+                Op::ReabrirPrivadas,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_hist_priv",
+                "scroll-text",
+                "Guardar as conversas privadas",
+                "Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)",
+                Op::GuardarPrivadas,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_hist_salas",
+                "scroll-text",
+                "Guardar as salas",
+                "Num arquivo por sala",
+                Op::GuardarSalas,
+                c,
+                v,
+                cx,
+            ),
+            self.num_sk(
+                "cfg_slsk_linhas",
+                "history",
+                "Histórico ao abrir uma sala",
+                "Linhas lidas do arquivo",
+                Num::LinhasSalas,
+                &[(0, "0"), (50, "50"), (200, "200"), (500, "500")],
+                52.0,
+                c,
+                v,
+                cx,
+            ),
+            self.num_sk(
+                "cfg_slsk_linhas_priv",
+                "history",
+                "Histórico ao abrir uma conversa",
+                "Linhas lidas do arquivo",
+                Num::LinhasPrivadas,
+                &[(0, "0"), (50, "50"), (200, "200"), (500, "500")],
+                52.0,
+                c,
+                v,
+                cx,
+            ),
+            self.op_sk(
+                "cfg_slsk_vigiar",
+                "at-sign",
+                "Vigiar palavras",
+                "Além do seu nome, estas palavras destacam a mensagem e avisam",
+                Op::VigiarPalavras,
+                c,
+                v,
+                cx,
+            ),
+        ];
+        if c.conversas.vigiar_palavras {
+            l.push(self.texto_sk(
+                "cfg_slsk_palavras",
+                "at-sign",
+                "Palavras vigiadas",
+                "Separadas por vírgula; palavra inteira, sem diferença de maiúsculas",
+                Texto::PalavrasChave,
+                c,
+                v,
+                cx,
+            ));
+        }
+        // prévia do /np com o que está tocando
+        let previa = match self.atual.as_ref() {
+            Some(f) => format!("Agora sairia: {}", np_de(&c.tocando_agora.formato, f)),
+            None => "Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração".to_owned(),
+        };
+        l.push(self.texto_sk("cfg_slsk_np", "music", "Tocando agora (/np)", &previa, Texto::FormatoNp, c, v, cx));
+        l.push(self.op_sk(
+            "cfg_slsk_reg_transf",
+            "file-text",
+            "Registrar transferências",
+            "Cada download e envio terminado vira uma linha em transferencias.log",
+            Op::RegistrarTransferencias,
+            c,
+            v,
+            cx,
+        ));
+        l
+    }
+
+    fn linhas_notificacoes(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let itens: [(&'static str, &'static str, &str, &str, Op); 9] = [
+            ("cfg_slsk_n_som", "bell-ring", "Som nos avisos", "Os avisos abaixo tocam um sino (se os sons da interface estiverem ligados)", Op::Som),
+            ("cfg_slsk_n_arq", "download", "Arquivo baixado", "Cada arquivo que termina", Op::ArquivoBaixado),
+            ("cfg_slsk_n_pasta", "folder", "Pasta baixada", "Quando a pasta inteira termina", Op::PastaBaixada),
+            ("cfg_slsk_n_fila", "upload", "Alguém pediu um arquivo seu", "Um envio novo entrou na fila", Op::EnvioNaFila),
+            ("cfg_slsk_n_priv", "message-circle", "Mensagem privada", "Quando você não está olhando a conversa", Op::MensagemPrivada),
+            ("cfg_slsk_n_priv_m", "at-sign", "Seu nome numa mensagem privada", "Mesmo com o aviso de mensagem desligado", Op::MencaoPrivada),
+            ("cfg_slsk_n_sala", "hash", "Toda mensagem de sala", "Pode ser muita coisa em salas cheias", Op::Sala),
+            ("cfg_slsk_n_sala_m", "at-sign", "Seu nome numa sala", "Ou uma palavra vigiada", Op::MencaoSala),
+            ("cfg_slsk_n_wish", "star", "Wishlist encontrou algo", "Resultados novos para um item guardado", Op::DesejoEncontrado),
+        ];
+        itens
+            .into_iter()
+            .map(|(id, icone, titulo, sub, o)| self.op_sk(id, icone, titulo, sub, o, c, v, cx))
+            .collect()
+    }
+
+    fn linhas_bloqueio(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let campo = Self::campo_slsk(&self.slsk.campo_bloqueio, "user-x", v);
+        let ignorar = self.botao("cfg_slsk_ignorar", Some("eye-off"), "Ignorar", false, v, cx, cf(AcaoCfg::BloquearDigitado(false)));
+        let banir = self.botao("cfg_slsk_banir", Some("ban"), "Banir", false, v, cx, cf(AcaoCfg::BloquearDigitado(true)));
+        let topo = self.linha_cfg(
+            "cfg_slsk_bloq",
+            "user-x",
+            "Bloquear alguém",
+            "Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let el = div()
+            .flex()
+            .flex_col()
+            .child(topo.el)
+            .child(
+                div()
+                    .pl(px(54.0))
+                    .pr(px(10.0))
+                    .pb(px(10.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .child(div().flex_1().min_w_0().child(campo))
+                    .child(ignorar)
+                    .child(banir),
+            )
+            .into_any_element();
+        let mut l = vec![Linha {
+            titulo: "Bloquear alguém".into(),
+            sub: "ignorar banir".into(),
+            el,
+        }];
+        let pessoas: Vec<(String, bool)> = c
+            .banidos
+            .iter()
+            .map(|n| (n.clone(), true))
+            .chain(c.ignorados.iter().map(|n| (n.clone(), false)))
+            .collect();
+        for (i, (nome, banido)) in pessoas.into_iter().enumerate() {
+            let tirar = self.mini_botao(
+                ("cfg_slsk_desbloq", i),
+                "x",
+                if banido { "Desbanir" } else { "Deixar de ignorar" },
+                false,
+                v,
+                cx,
+                cf(AcaoCfg::Bloquear(nome.clone(), banido, false)),
+            );
+            let el = div()
+                .id(("cfg_slsk_bloqueado", i))
+                .min_h(px(48.0))
+                .px(px(10.0))
+                .py(px(6.0))
+                .flex()
+                .items_center()
+                .gap(px(12.0))
+                .child(
+                    div()
+                        .size(px(32.0))
+                        .flex_none()
+                        .rounded(px(9.0))
+                        .bg(hsla(com_alfa(super::slsk::VERMELHO, 0.12)))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .child(ico(if banido { "ban" } else { "eye-off" }, 15.0, hsla(super::slsk::VERMELHO))),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .gap(px(2.0))
+                        .child(tipo(div(), t().tipo.body).font_weight(peso(560.0)).truncate().child(nome.clone()))
+                        .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(if banido {
+                            "Banido: não baixa de você"
+                        } else {
+                            "Ignorado: mensagens e buscas somem"
+                        })),
+                )
+                .child(tirar)
+                .into_any_element();
+            l.push(Linha {
+                titulo: nome,
+                sub: if banido { "banido".into() } else { "ignorado".into() },
+                el,
+            });
+        }
+        l.push(self.op_sk(
+            "cfg_slsk_motivo",
+            "ban",
+            "Dizer o motivo a quem está banido",
+            "Senão, o pedido só é recusado",
+            Op::UsarMotivoBanido,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.op_sk(
+            "cfg_slsk_paises",
+            "globe",
+            "Bloquear países",
+            "Quem se conecta de um país da lista é tratado como banido (pelo IP)",
+            Op::BloqueioPaises,
+            c,
+            v,
+            cx,
+        ));
+        if c.transferencias.bloqueio_paises {
+            l.push(self.texto_sk(
+                "cfg_slsk_paises_txt",
+                "globe",
+                "Países",
+                "Códigos ISO de duas letras, separados por vírgula",
+                Texto::PaisesBloqueados,
+                c,
+                v,
+                cx,
+            ));
+        }
+        if c.transferencias.usar_motivo_banido {
+            l.push(self.texto_sk(
+                "cfg_slsk_motivo_txt",
+                "ban",
+                "Motivo",
+                "Em inglês chega a mais gente",
+                Texto::MotivoBanido,
+                c,
+                v,
+                cx,
+            ));
+        }
+        l
+    }
+
+    fn linhas_estatisticas(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let e = &c.estatisticas;
+        let desde = if e.desde == 0 {
+            "Contando desde que o Soulseek foi ligado aqui".to_owned()
+        } else {
+            format!("Zeradas {}", ha_quanto(e.desde))
+        };
+        let numero = |a: u64, b: u64, tam: u64, v: &V| -> AnyElement {
+            div()
+                .flex()
+                .items_baseline()
+                .gap(px(6.0))
+                .child(
+                    tipo(div(), t().tipo.headline)
+                        .font_features(tnum())
+                        .text_color(v.texto())
+                        .child(formatar_num(a)),
+                )
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .font_features(tnum())
+                        .text_color(v.fraco())
+                        .child(format!("de {} · {}", formatar_num(b), bytes(tam))),
+                )
+                .into_any_element()
+        };
+        let d = numero(e.downloads_concluidos, e.downloads_iniciados, e.baixado, v);
+        let u = numero(e.envios_concluidos, e.envios_iniciados, e.enviado, v);
+        let dl = self.linha_cfg("cfg_slsk_est_dl", "download", "Downloads concluídos", "De quantos começaram, e o tamanho", Some(d), None, v, cx);
+        let up = self.linha_cfg("cfg_slsk_est_up", "upload", "Envios concluídos", "De quantos começaram, e o tamanho", Some(u), None, v, cx);
+        let zerar = self.botao("cfg_slsk_zerar", Some("rotate-ccw"), "Zerar", false, v, cx, cf(AcaoCfg::ZerarEstatisticas));
+        let z = self.linha_cfg("cfg_slsk_est_z", "chart-bar", "Contagem", &desde, Some(zerar.into_any_element()), None, v, cx);
+        vec![dl, up, z]
+    }
+}

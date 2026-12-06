@@ -124,6 +124,11 @@ async fn baixa_inteiro_e_retoma() {
     assert_eq!(std::fs::read(&arquivo).unwrap(), conteudo);
     let inc = download::incompleto(&cfg.transferencias.pasta_incompletos, "bia", ARQ);
     assert!(!inc.exists(), "incompleto ficou para trás");
+    // estatísticas: um download começou e terminou, com o tamanho do arquivo
+    let e = esperar(&a, |e| matches!(e, Evento::Config(c) if c.estatisticas.downloads_concluidos == 1)).await;
+    let Evento::Config(c) = e else { unreachable!() };
+    assert_eq!(c.estatisticas.downloads_iniciados, 1);
+    assert_eq!(c.estatisticas.baixado, conteudo.len() as u64);
 
     // retomada: metade já está no incompleto de outro arquivo
     let outro = "Música\\Artista\\Disco\\02 Outra.flac";

@@ -222,8 +222,8 @@ impl Social {
             esperando_sala: None,
             nota_editando: None,
             campo_sala: campo("Nome da sala", window, cx),
-            campo_msg_sala: campo("Mensagem para a sala  (/me age, /ticker deixa recado)", window, cx),
-            campo_msg_privada: campo("Mensagem", window, cx),
+            campo_msg_sala: campo("Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)", window, cx),
+            campo_msg_privada: campo("Mensagem  (/me age, /np anuncia a faixa)", window, cx),
             campo_conversa: campo("Conversar com…", window, cx),
             campo_amigo: campo("Nome de quem adicionar", window, cx),
             campo_interesse: campo("Artista, gênero, assunto…", window, cx),
@@ -435,9 +435,15 @@ impl Casca {
                     self.social.descer = true;
                 }
                 self.social.chegou = Some(Instant::now());
-                if mencao && !vendo && n.mencao_sala {
-                    self.avisar(format!("{usuario} citou você em {sala}"), false);
-                    self.tocar_som(Som::Atencao);
+                if !vendo && !nossa {
+                    if mencao && n.mencao_sala {
+                        self.avisar(format!("{usuario} citou você em {sala}"), false);
+                        self.som_slsk(Som::Atencao);
+                    } else if n.sala {
+                        let previa: String = texto.chars().take(60).collect();
+                        self.avisar(format!("{sala} · {usuario}: {previa}"), false);
+                        self.som_slsk(Som::Chegou);
+                    }
                 }
             }
             Evento::SalaEntrada { sala, membro } => {
@@ -494,10 +500,11 @@ impl Casca {
                     self.social.descer = true;
                 }
                 self.social.chegou = Some(Instant::now());
-                if !nossa && !vendo && self.motor.config().soulseek.notificacoes.mensagem_privada {
+                let n = self.motor.config().soulseek.notificacoes;
+                if !nossa && !vendo && nova && (n.mensagem_privada || (mencao && n.mencao_privada)) {
                     let previa: String = texto.chars().take(80).collect();
                     self.avisar(format!("{usuario}: {previa}"), false);
-                    self.tocar_som(Som::Chegou);
+                    self.som_slsk(if mencao { Som::Atencao } else { Som::Chegou });
                 }
             }
             Evento::Historico { conversa, linhas } => match conversa {
@@ -655,6 +662,25 @@ impl Casca {
         }
     }
 
+    /// `/np` vira o que está tocando, no modelo das configurações. Sem nada tocando, avisa e
+    /// devolve `None` (o texto fica no campo).
+    fn expandir_np(&mut self, texto: String) -> Option<String> {
+        if texto.trim() != "/np" {
+            return Some(texto);
+        }
+        let Some(f) = self.atual.as_ref() else {
+            self.avisar("Nada tocando agora para anunciar", true);
+            self.tocar_som(Som::Atencao);
+            return None;
+        };
+        let s = crate::slsk_cfg::np_de(&self.motor.config().soulseek.tocando_agora.formato, f);
+        if s.is_empty() {
+            self.avisar("O modelo do /np ficou vazio para esta faixa", true);
+            return None;
+        }
+        Some(s)
+    }
+
     pub fn executar_social(&mut self, a: &AcaoSocial, window: &mut Window, cx: &mut Context<Self>) {
         let conectado = self.slsk.conectado();
         match a {
@@ -726,6 +752,7 @@ impl Casca {
                 if texto.trim().is_empty() {
                     return;
                 }
+                let Some(texto) = self.expandir_np(texto) else { return };
                 let campo = self.social.campo_msg_sala.clone();
                 self.limpar(&campo, window, cx);
                 if let Some(t) = texto.trim().strip_prefix("/ticker") {
@@ -787,6 +814,7 @@ impl Casca {
                     self.avisar("Conecte ao Soulseek para mandar mensagens", true);
                     return;
                 }
+                let Some(texto) = self.expandir_np(texto) else { return };
                 let campo = self.social.campo_msg_privada.clone();
                 self.limpar(&campo, window, cx);
                 self.social_pedir(PedidoSocial::MandarPrivada { usuario: u, texto });

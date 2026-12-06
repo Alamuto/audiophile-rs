@@ -274,6 +274,8 @@ impl Nucleo {
                     let msg = format!("Envio começou: {} para {}", t.caminho, t.usuario);
                     self.emitir(Evento::Registro(msg));
                     self.emitir_envio(id);
+                    self.config.estatisticas.envios_iniciados += 1;
+                    self.config_mudou();
                 }
                 self.atualizar_limite();
             }
@@ -298,6 +300,7 @@ impl Nucleo {
                 let (usuario, caminho, tamanho) = (t.usuario.clone(), t.caminho.clone(), t.tamanho);
                 match resultado {
                     Ok(()) => {
+                        let enviados = self.inicio_envio.get(&id).map_or(tamanho, |(_, o)| tamanho.saturating_sub(*o));
                         if let Some((ini, offset)) = self.inicio_envio.get(&id) {
                             let s = ini.elapsed().as_secs_f64();
                             let enviados = tamanho.saturating_sub(*offset);
@@ -314,6 +317,7 @@ impl Nucleo {
                         }
                         self.emitir(Evento::Registro(format!("Envio terminado: {caminho} para {usuario}")));
                         self.encerrar_envio(id, EstadoTransf::Concluida);
+                        self.contar_transferencia(true, enviados, &usuario, &caminho);
                         if self.config.transferencias.limpar_envios {
                             self.envios.remover(id);
                             self.emitir(Evento::EnvioRemovido(id));

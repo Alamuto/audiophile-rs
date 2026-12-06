@@ -73,7 +73,7 @@ impl Secao {
             Secao::Reproducao => "Saída, transições, volume igual e equalizador",
             Secao::Tocando => "O que aparece enquanto toca, letras e estrelas",
             Secao::Servicos => "Contas e downloads em segundo plano",
-            Secao::Soulseek => "Conta, porta, pastas compartilhadas e transferências",
+            Secao::Soulseek => "Conta, rede, pastas, transferências, conversas e avisos",
             Secao::Sistema => "Windows, bandeja e atalhos",
             Secao::Avancado => "Registros, dados e desempenho",
         }

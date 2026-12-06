@@ -850,6 +850,7 @@ impl Casca {
         me.carregar_colecao(cx);
         me.iniciar_integracao(window, cx);
         me.slsk_ao_abrir(cx);
+        me.slsk_criar_campos(window, cx);
         me
     }
 

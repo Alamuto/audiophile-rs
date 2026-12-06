@@ -185,82 +185,82 @@ DOP-nowplaying,dopamine,tela,nowplaying,R2,feita,tela Tocando agora
 DOP-settings,dopamine,tela,settings,R2,feita,tela de configurações (R2.7a)
 DOP-soulseek,dopamine,tela,soulseek,R4,pendente,
 DOP-welcome-2,dopamine,tela,welcome,R2,feita,boas-vindas (R2.7c)
-NIC-server-server,nicotine,opção [server],server.server,R3,pendente,
-NIC-server-login,nicotine,opção [server],server.login,R3,pendente,
-NIC-server-passw,nicotine,opção [server],server.passw,R3,pendente,
-NIC-server-interface,nicotine,opção [server],server.interface,R3,pendente,
-NIC-server-autosearch,nicotine,opção [server],server.autosearch,R3,pendente,
-NIC-server-autoreply,nicotine,opção [server],server.autoreply,R3,pendente,
-NIC-server-portrange,nicotine,opção [server],server.portrange,R3,pendente,
-NIC-server-upnp,nicotine,opção [server],server.upnp,R3,pendente,
-NIC-server-auto-connect-startup,nicotine,opção [server],server.auto_connect_startup,R3,pendente,
-NIC-server-userlist,nicotine,opção [server],server.userlist,R3,pendente,
-NIC-server-banlist,nicotine,opção [server],server.banlist,R3,pendente,
-NIC-server-ignorelist,nicotine,opção [server],server.ignorelist,R3,pendente,
-NIC-server-ipignorelist,nicotine,opção [server],server.ipignorelist,R3,pendente,
-NIC-server-ipblocklist,nicotine,opção [server],server.ipblocklist,R3,pendente,
-NIC-server-autojoin,nicotine,opção [server],server.autojoin,R3,pendente,
-NIC-server-autoaway,nicotine,opção [server],server.autoaway,R3,pendente,
-NIC-server-away,nicotine,opção [server],server.away,R3,pendente,
-NIC-server-private-chatrooms,nicotine,opção [server],server.private_chatrooms,R3,pendente,
-NIC-transfers-incompletedir,nicotine,opção [transfers],transfers.incompletedir,R3,pendente,
-NIC-transfers-downloaddir,nicotine,opção [transfers],transfers.downloaddir,R3,pendente,
-NIC-transfers-uploaddir,nicotine,opção [transfers],transfers.uploaddir,R3,pendente,
-NIC-transfers-usernamesubfolders,nicotine,opção [transfers],transfers.usernamesubfolders,R3,pendente,
-NIC-transfers-shared,nicotine,opção [transfers],transfers.shared,R3,pendente,
-NIC-transfers-buddyshared,nicotine,opção [transfers],transfers.buddyshared,R3,pendente,
-NIC-transfers-trustedshared,nicotine,opção [transfers],transfers.trustedshared,R3,pendente,
-NIC-transfers-share-filters,nicotine,opção [transfers],transfers.share_filters,R3,pendente,
-NIC-transfers-uploadbandwidth,nicotine,opção [transfers],transfers.uploadbandwidth,R3,pendente,
-NIC-transfers-use-upload-speed-limit,nicotine,opção [transfers],transfers.use_upload_speed_limit,R3,pendente,
-NIC-transfers-uploadlimit,nicotine,opção [transfers],transfers.uploadlimit,R3,pendente,
-NIC-transfers-uploadlimitalt,nicotine,opção [transfers],transfers.uploadlimitalt,R3,pendente,
-NIC-transfers-use-download-speed-limit,nicotine,opção [transfers],transfers.use_download_speed_limit,R3,pendente,
-NIC-transfers-downloadlimit,nicotine,opção [transfers],transfers.downloadlimit,R3,pendente,
-NIC-transfers-downloadlimitalt,nicotine,opção [transfers],transfers.downloadlimitalt,R3,pendente,
-NIC-transfers-preferfriends,nicotine,opção [transfers],transfers.preferfriends,R3,pendente,
-NIC-transfers-useupslots,nicotine,opção [transfers],transfers.useupslots,R3,pendente,
-NIC-transfers-uploadslots,nicotine,opção [transfers],transfers.uploadslots,R3,pendente,
-NIC-transfers-afterfinish,nicotine,opção [transfers],transfers.afterfinish,R3,absorvida,a esteira processa o download; ganchos próprios via plugins (pós-R9)
-NIC-transfers-afterfolder,nicotine,opção [transfers],transfers.afterfolder,R3,absorvida,a esteira processa o álbum; ganchos próprios via plugins (pós-R9)
-NIC-transfers-fifoqueue,nicotine,opção [transfers],transfers.fifoqueue,R3,pendente,
-NIC-transfers-usecustomban,nicotine,opção [transfers],transfers.usecustomban,R3,pendente,
-NIC-transfers-limitby,nicotine,opção [transfers],transfers.limitby,R3,pendente,
-NIC-transfers-customban,nicotine,opção [transfers],transfers.customban,R3,pendente,
-NIC-transfers-usecustomgeoblock,nicotine,opção [transfers],transfers.usecustomgeoblock,R3,pendente,
-NIC-transfers-customgeoblock,nicotine,opção [transfers],transfers.customgeoblock,R3,pendente,
-NIC-transfers-queuelimit,nicotine,opção [transfers],transfers.queuelimit,R3,pendente,
-NIC-transfers-filelimit,nicotine,opção [transfers],transfers.filelimit,R3,pendente,
-NIC-transfers-reveal-buddy-shares,nicotine,opção [transfers],transfers.reveal_buddy_shares,R3,pendente,
-NIC-transfers-reveal-trusted-shares,nicotine,opção [transfers],transfers.reveal_trusted_shares,R3,pendente,
-NIC-transfers-friendsnolimits,nicotine,opção [transfers],transfers.friendsnolimits,R3,pendente,
-NIC-transfers-groupdownloads,nicotine,opção [transfers],transfers.groupdownloads,R3,pendente,
-NIC-transfers-groupuploads,nicotine,opção [transfers],transfers.groupuploads,R3,pendente,
-NIC-transfers-geoblock,nicotine,opção [transfers],transfers.geoblock,R3,pendente,
-NIC-transfers-geoblockcc,nicotine,opção [transfers],transfers.geoblockcc,R3,pendente,
-NIC-transfers-remotedownloads,nicotine,opção [transfers],transfers.remotedownloads,R3,pendente,
-NIC-transfers-uploadallowed,nicotine,opção [transfers],transfers.uploadallowed,R3,pendente,
-NIC-transfers-autoclear-downloads,nicotine,opção [transfers],transfers.autoclear_downloads,R3,pendente,
-NIC-transfers-autoclear-uploads,nicotine,opção [transfers],transfers.autoclear_uploads,R3,pendente,
-NIC-transfers-rescanonstartup,nicotine,opção [transfers],transfers.rescanonstartup,R3,pendente,
-NIC-transfers-rescan-shares-daily,nicotine,opção [transfers],transfers.rescan_shares_daily,R3,pendente,
-NIC-transfers-rescan-shares-hour,nicotine,opção [transfers],transfers.rescan_shares_hour,R3,pendente,
-NIC-transfers-enablefilters,nicotine,opção [transfers],transfers.enablefilters,R3,pendente,
-NIC-transfers-downloadfilters,nicotine,opção [transfers],transfers.downloadfilters,R3,pendente,
-NIC-transfers-download-doubleclick,nicotine,opção [transfers],transfers.download_doubleclick,R3,pendente,
-NIC-transfers-upload-doubleclick,nicotine,opção [transfers],transfers.upload_doubleclick,R3,pendente,
-NIC-transfers-expand-downloads,nicotine,opção [transfers],transfers.expand_downloads,R3,pendente,
-NIC-transfers-expand-uploads,nicotine,opção [transfers],transfers.expand_uploads,R3,pendente,
-NIC-userbrowse-expand-folders,nicotine,opção [userbrowse],userbrowse.expand_folders,R3,pendente,
-NIC-userinfo-descr,nicotine,opção [userinfo],userinfo.descr,R3,pendente,
-NIC-userinfo-pic,nicotine,opção [userinfo],userinfo.pic,R3,pendente,
-NIC-userinfo-picture-visible,nicotine,opção [userinfo],userinfo.picture_visible,R3,pendente,
+NIC-server-server,nicotine,opção [server],server.server,R3,feita,"servidor e porta no núcleo (padrão server.slsknet.org:2242); sem tela, só config.toml"
+NIC-server-login,nicotine,opção [server],server.login,R3,feita,diálogo Entrar; nome em config.toml
+NIC-server-passw,nicotine,opção [server],server.passw,R3,feita,senha no arquivo de credenciais (fora do config.toml)
+NIC-server-interface,nicotine,opção [server],server.interface,R3,feita,IP local no núcleo (vazio: automático); sem tela
+NIC-server-autosearch,nicotine,opção [server],server.autosearch,R3,feita,"wishlist: aba Buscar › Wishlist, estrela na busca, rodízio no intervalo do servidor (R3.8)"
+NIC-server-autoreply,nicotine,opção [server],server.autoreply,R3,feita,Configurações › Soulseek › Conta › Resposta automática; uma vez por pessoa enquanto ausente
+NIC-server-portrange,nicotine,opção [server],server.portrange,R3,feita,faixa de portas no núcleo (2234); porta mostrada e testável em Rede
+NIC-server-upnp,nicotine,opção [server],server.upnp,R3,feita,Configurações › Soulseek › Rede › Abrir a porta no roteador (NAT-PMP/UPnP)
+NIC-server-auto-connect-startup,nicotine,opção [server],server.auto_connect_startup,R3,feita,Configurações › Soulseek › Conta › Conectar ao abrir o app
+NIC-server-userlist,nicotine,opção [server],server.userlist,R3,feita,"amigos (Comunidade › Amigos) com nota, avisar, confiável, prioridade, visto por último"
+NIC-server-banlist,nicotine,opção [server],server.banlist,R3,feita,Configurações › Soulseek › Pessoas bloqueadas; também no perfil do usuário
+NIC-server-ignorelist,nicotine,opção [server],server.ignorelist,R3,feita,Configurações › Soulseek › Pessoas bloqueadas; também no perfil do usuário
+NIC-server-ipignorelist,nicotine,opção [server],server.ipignorelist,R3,feita,"no núcleo (mensagens, buscas e pedidos); sem tela, só config.toml"
+NIC-server-ipblocklist,nicotine,opção [server],server.ipblocklist,R3,feita,"no núcleo (conexões recusadas); sem tela, só config.toml"
+NIC-server-autojoin,nicotine,opção [server],server.autojoin,R3,absorvida,salas abertas voltam no próximo login (autojoin = salas em que você está)
+NIC-server-autoaway,nicotine,opção [server],server.autoaway,R3,feita,Configurações › Soulseek › Conta › Ficar ausente sozinho; conta o tempo sem mexer no app
+NIC-server-away,nicotine,opção [server],server.away,R3,feita,pílula do topo do Soulseek e Configurações › Conta › Ausente
+NIC-server-private-chatrooms,nicotine,opção [server],server.private_chatrooms,R3,feita,Configurações › Soulseek › Conversas › Aceitar convites para salas privadas
+NIC-transfers-incompletedir,nicotine,opção [transfers],transfers.incompletedir,R3,feita,no núcleo (Música/Soulseek/incompletos); sem tela
+NIC-transfers-downloaddir,nicotine,opção [transfers],transfers.downloaddir,R3,feita,Configurações › Soulseek › Downloads › Pasta dos downloads
+NIC-transfers-uploaddir,nicotine,opção [transfers],transfers.uploaddir,R3,feita,pasta de recebidos no núcleo; sem tela
+NIC-transfers-usernamesubfolders,nicotine,opção [transfers],transfers.usernamesubfolders,R3,feita,Configurações › Soulseek › Downloads › Uma pasta por usuário
+NIC-transfers-shared,nicotine,opção [transfers],transfers.shared,R3,feita,Configurações › Soulseek › Compartilhamento (nível Todos)
+NIC-transfers-buddyshared,nicotine,opção [transfers],transfers.buddyshared,R3,feita,Configurações › Soulseek › Compartilhamento: nível Amigos em cada pasta (R3.8)
+NIC-transfers-trustedshared,nicotine,opção [transfers],transfers.trustedshared,R3,feita,Configurações › Soulseek › Compartilhamento: nível Confiáveis em cada pasta (R3.8)
+NIC-transfers-share-filters,nicotine,opção [transfers],transfers.share_filters,R3,feita,"no núcleo (padrões do Nicotine+); sem tela, só config.toml"
+NIC-transfers-uploadbandwidth,nicotine,opção [transfers],transfers.uploadbandwidth,R3,feita,Configurações › Soulseek › Envios › Vagas pela banda › Banda para novas vagas
+NIC-transfers-use-upload-speed-limit,nicotine,opção [transfers],transfers.use_upload_speed_limit,R3,feita,Configurações › Soulseek › Envios › Velocidade dos envios
+NIC-transfers-uploadlimit,nicotine,opção [transfers],transfers.uploadlimit,R3,feita,Configurações › Soulseek › Envios › Velocidade dos envios (escolhas prontas)
+NIC-transfers-uploadlimitalt,nicotine,opção [transfers],transfers.uploadlimitalt,R3,feita,limite alternativo no núcleo; a tela só oferece o principal
+NIC-transfers-use-download-speed-limit,nicotine,opção [transfers],transfers.use_download_speed_limit,R3,feita,Configurações › Soulseek › Downloads › Velocidade dos downloads
+NIC-transfers-downloadlimit,nicotine,opção [transfers],transfers.downloadlimit,R3,feita,Configurações › Soulseek › Downloads › Velocidade dos downloads (escolhas prontas)
+NIC-transfers-downloadlimitalt,nicotine,opção [transfers],transfers.downloadlimitalt,R3,feita,limite alternativo no núcleo; a tela só oferece o principal
+NIC-transfers-preferfriends,nicotine,opção [transfers],transfers.preferfriends,R3,feita,Configurações › Soulseek › Envios › Amigos furam a fila
+NIC-transfers-useupslots,nicotine,opção [transfers],transfers.useupslots,R3,feita,Configurações › Soulseek › Envios › Vagas pela banda (desligado: número fixo)
+NIC-transfers-uploadslots,nicotine,opção [transfers],transfers.uploadslots,R3,feita,Configurações › Soulseek › Envios › Envios ao mesmo tempo
+NIC-transfers-afterfinish,nicotine,opção [transfers],transfers.afterfinish,R3,feita,Configurações › Soulseek › Downloads › Ao terminar um arquivo (sem shell)
+NIC-transfers-afterfolder,nicotine,opção [transfers],transfers.afterfolder,R3,feita,Configurações › Soulseek › Downloads › Ao terminar uma pasta (sem shell)
+NIC-transfers-fifoqueue,nicotine,opção [transfers],transfers.fifoqueue,R3,feita,Configurações › Soulseek › Envios › Fila em ordem de chegada
+NIC-transfers-usecustomban,nicotine,opção [transfers],transfers.usecustomban,R3,feita,Configurações › Soulseek › Pessoas bloqueadas › Dizer o motivo
+NIC-transfers-limitby,nicotine,opção [transfers],transfers.limitby,R3,feita,Configurações › Soulseek › Envios › Limite por envio
+NIC-transfers-customban,nicotine,opção [transfers],transfers.customban,R3,feita,Configurações › Soulseek › Pessoas bloqueadas › Motivo
+NIC-transfers-usecustomgeoblock,nicotine,opção [transfers],transfers.usecustomgeoblock,R3,feita,no núcleo (motivo para país bloqueado); sem tela
+NIC-transfers-customgeoblock,nicotine,opção [transfers],transfers.customgeoblock,R3,feita,no núcleo (motivo para país bloqueado); sem tela
+NIC-transfers-queuelimit,nicotine,opção [transfers],transfers.queuelimit,R3,feita,Configurações › Soulseek › Envios › Fila por pessoa: tamanho
+NIC-transfers-filelimit,nicotine,opção [transfers],transfers.filelimit,R3,feita,Configurações › Soulseek › Envios › Fila por pessoa: arquivos
+NIC-transfers-reveal-buddy-shares,nicotine,opção [transfers],transfers.reveal_buddy_shares,R3,feita,Configurações › Soulseek › Compartilhamento › Mostrar pastas restritas trancadas
+NIC-transfers-reveal-trusted-shares,nicotine,opção [transfers],transfers.reveal_trusted_shares,R3,feita,mesma chave de reveal_buddy_shares (uma opção na tela)
+NIC-transfers-friendsnolimits,nicotine,opção [transfers],transfers.friendsnolimits,R3,feita,Configurações › Soulseek › Envios › Amigos sem limite de velocidade
+NIC-transfers-groupdownloads,nicotine,opção [transfers],transfers.groupdownloads,R3,absorvida,a lista mostra pasta e usuário em cada linha; sem modos de agrupar
+NIC-transfers-groupuploads,nicotine,opção [transfers],transfers.groupuploads,R3,absorvida,a lista mostra pasta e usuário em cada linha; sem modos de agrupar
+NIC-transfers-geoblock,nicotine,opção [transfers],transfers.geoblock,R3,feita,Configurações › Soulseek › Pessoas bloqueadas › Bloquear países (base de países por IP)
+NIC-transfers-geoblockcc,nicotine,opção [transfers],transfers.geoblockcc,R3,feita,Configurações › Soulseek › Pessoas bloqueadas › Países
+NIC-transfers-remotedownloads,nicotine,opção [transfers],transfers.remotedownloads,R3,feita,Configurações › Soulseek › Envios › Aceitar arquivos mandados
+NIC-transfers-uploadallowed,nicotine,opção [transfers],transfers.uploadallowed,R3,feita,Configurações › Soulseek › Envios › Quem pode mandar
+NIC-transfers-autoclear-downloads,nicotine,opção [transfers],transfers.autoclear_downloads,R3,feita,Configurações › Soulseek › Downloads › Tirar da lista ao concluir
+NIC-transfers-autoclear-uploads,nicotine,opção [transfers],transfers.autoclear_uploads,R3,feita,Configurações › Soulseek › Envios › Tirar envios terminados da lista
+NIC-transfers-rescanonstartup,nicotine,opção [transfers],transfers.rescanonstartup,R3,absorvida,sempre lê as pastas ao ligar o Soulseek (sem opção)
+NIC-transfers-rescan-shares-daily,nicotine,opção [transfers],transfers.rescan_shares_daily,R3,feita,Configurações › Soulseek › Compartilhamento › Ler as pastas todo dia
+NIC-transfers-rescan-shares-hour,nicotine,opção [transfers],transfers.rescan_shares_hour,R3,feita,Configurações › Soulseek › Compartilhamento › Hora da leitura
+NIC-transfers-enablefilters,nicotine,opção [transfers],transfers.enablefilters,R3,feita,Configurações › Soulseek › Downloads › Não baixar certos arquivos
+NIC-transfers-downloadfilters,nicotine,opção [transfers],transfers.downloadfilters,R3,feita,Configurações › Soulseek › Downloads › Padrões (o liga/desliga de cada um fica no config.toml)
+NIC-transfers-download-doubleclick,nicotine,opção [transfers],transfers.download_doubleclick,R3,absorvida,ações por botão em cada linha; sem duplo clique configurável
+NIC-transfers-upload-doubleclick,nicotine,opção [transfers],transfers.upload_doubleclick,R3,absorvida,ações por botão em cada linha; sem duplo clique configurável
+NIC-transfers-expand-downloads,nicotine,opção [transfers],transfers.expand_downloads,R3,absorvida,"lista plana, sem árvore para expandir"
+NIC-transfers-expand-uploads,nicotine,opção [transfers],transfers.expand_uploads,R3,absorvida,"lista plana, sem árvore para expandir"
+NIC-userbrowse-expand-folders,nicotine,opção [userbrowse],userbrowse.expand_folders,R3,absorvida,árvore de pastas com a primeira pasta com arquivos já aberta
+NIC-userinfo-descr,nicotine,opção [userinfo],userinfo.descr,R3,feita,Configurações › Soulseek › Perfil › Descrição (uma linha)
+NIC-userinfo-pic,nicotine,opção [userinfo],userinfo.pic,R3,feita,Configurações › Soulseek › Perfil › Imagem (até 4 MB)
+NIC-userinfo-picture-visible,nicotine,opção [userinfo],userinfo.picture_visible,R3,absorvida,a imagem do perfil dos outros aparece sempre como avatar
 NIC-words-censored,nicotine,opção [words],words.censored,R3s,descartada,"censura das próprias mensagens; uso raríssimo, filtro de palavras-chave cobre"
 NIC-words-autoreplaced,nicotine,opção [words],words.autoreplaced,R3s,descartada,substituição automática de palavras no chat; o corretor do sistema cobre
-NIC-words-keywords,nicotine,opção [words],words.keywords,R3s,pendente,
+NIC-words-keywords,nicotine,opção [words],words.keywords,R3s,feita,Configurações › Soulseek › Conversas › Palavras vigiadas
 NIC-words-censorwords,nicotine,opção [words],words.censorwords,R3s,descartada,liga a censura acima (descartada)
 NIC-words-replacewords,nicotine,opção [words],words.replacewords,R3s,descartada,lista da substituição automática de palavras (descartada)
-NIC-words-watch-keywords,nicotine,opção [words],words.watch_keywords,R3s,pendente,
+NIC-words-watch-keywords,nicotine,opção [words],words.watch_keywords,R3s,feita,Configurações › Soulseek › Conversas › Vigiar palavras
 NIC-words-tab,nicotine,opção [words],words.tab,R3s,absorvida,"autocompletar no chat com comportamento fixo (usuários, salas, comandos)"
 NIC-words-dropdown,nicotine,opção [words],words.dropdown,R3s,absorvida,"autocompletar no chat com comportamento fixo (usuários, salas, comandos)"
 NIC-words-characters,nicotine,opção [words],words.characters,R3s,absorvida,"autocompletar no chat com comportamento fixo (usuários, salas, comandos)"
@@ -272,49 +272,49 @@ NIC-logging-debug,nicotine,opção [logging],logging.debug,R3s,absorvida,"regist
 NIC-logging-debugmodes,nicotine,opção [logging],logging.debugmodes,R3s,absorvida,"registro estruturado com pacote de diagnóstico (um só lugar, níveis)"
 NIC-logging-debuglogsdir,nicotine,opção [logging],logging.debuglogsdir,R3s,absorvida,"registro estruturado com pacote de diagnóstico (um só lugar, níveis)"
 NIC-logging-logcollapsed,nicotine,opção [logging],logging.logcollapsed,R3s,absorvida,"registro estruturado com pacote de diagnóstico (um só lugar, níveis)"
-NIC-logging-transferslogsdir,nicotine,opção [logging],logging.transferslogsdir,R3s,pendente,
+NIC-logging-transferslogsdir,nicotine,opção [logging],logging.transferslogsdir,R3s,absorvida,transferencias.log na pasta de dados (sem escolher a pasta)
 NIC-logging-rooms-timestamp,nicotine,opção [logging],logging.rooms_timestamp,R3s,absorvida,data e hora no formato do idioma; histórico carregado ao rolar
 NIC-logging-private-timestamp,nicotine,opção [logging],logging.private_timestamp,R3s,absorvida,data e hora no formato do idioma; histórico carregado ao rolar
 NIC-logging-log-timestamp,nicotine,opção [logging],logging.log_timestamp,R3s,absorvida,data e hora no formato do idioma; histórico carregado ao rolar
-NIC-logging-privatechat,nicotine,opção [logging],logging.privatechat,R3s,pendente,
-NIC-logging-chatrooms,nicotine,opção [logging],logging.chatrooms,R3s,pendente,
-NIC-logging-transfers,nicotine,opção [logging],logging.transfers,R3s,pendente,
+NIC-logging-privatechat,nicotine,opção [logging],logging.privatechat,R3s,feita,Configurações › Soulseek › Conversas › Guardar as conversas privadas
+NIC-logging-chatrooms,nicotine,opção [logging],logging.chatrooms,R3s,feita,Configurações › Soulseek › Conversas › Guardar as salas
+NIC-logging-transfers,nicotine,opção [logging],logging.transfers,R3s,feita,Configurações › Soulseek › Conversas › Registrar transferências (R3.8)
 NIC-logging-debug-file-output,nicotine,opção [logging],logging.debug_file_output,R3s,absorvida,"registro estruturado com pacote de diagnóstico (um só lugar, níveis)"
-NIC-logging-roomlogsdir,nicotine,opção [logging],logging.roomlogsdir,R3s,pendente,
-NIC-logging-privatelogsdir,nicotine,opção [logging],logging.privatelogsdir,R3s,pendente,
+NIC-logging-roomlogsdir,nicotine,opção [logging],logging.roomlogsdir,R3s,absorvida,conversas/salas na pasta de dados (sem escolher a pasta)
+NIC-logging-privatelogsdir,nicotine,opção [logging],logging.privatelogsdir,R3s,absorvida,conversas/privadas na pasta de dados (sem escolher a pasta)
 NIC-logging-readroomlines,nicotine,opção [logging],logging.readroomlines,R3s,absorvida,data e hora no formato do idioma; histórico carregado ao rolar
 NIC-logging-readprivatelines,nicotine,opção [logging],logging.readprivatelines,R3s,absorvida,data e hora no formato do idioma; histórico carregado ao rolar
-NIC-logging-private-chats,nicotine,opção [logging],logging.private_chats,R3s,pendente,
-NIC-logging-rooms,nicotine,opção [logging],logging.rooms,R3s,pendente,
-NIC-chatrooms-user-list-visible,nicotine,opção [chatrooms],chatrooms.user_list_visible,R3s,pendente,
-NIC-privatechat-store,nicotine,opção [privatechat],privatechat.store,R3s,pendente,
-NIC-privatechat-users,nicotine,opção [privatechat],privatechat.users,R3s,pendente,
+NIC-logging-private-chats,nicotine,opção [logging],logging.private_chats,R3s,feita,Configurações › Soulseek › Conversas › Histórico ao abrir uma conversa (linhas)
+NIC-logging-rooms,nicotine,opção [logging],logging.rooms,R3s,feita,Configurações › Soulseek › Conversas › Histórico ao abrir uma sala (linhas)
+NIC-chatrooms-user-list-visible,nicotine,opção [chatrooms],chatrooms.user_list_visible,R3s,absorvida,lista de membros aparece sozinha quando a janela é larga
+NIC-privatechat-store,nicotine,opção [privatechat],privatechat.store,R3s,feita,Configurações › Soulseek › Conversas › Reabrir as conversas privadas
+NIC-privatechat-users,nicotine,opção [privatechat],privatechat.users,R3s,feita,conversas abertas guardadas e reabertas no login
 NIC-columns-file-search,nicotine,opção [columns],columns.file_search,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
 NIC-columns-download,nicotine,opção [columns],columns.download,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
 NIC-columns-upload,nicotine,opção [columns],columns.upload,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
 NIC-columns-user-browse,nicotine,opção [columns],columns.user_browse,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
 NIC-columns-buddy-list,nicotine,opção [columns],columns.buddy_list,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
 NIC-columns-chat-room,nicotine,opção [columns],columns.chat_room,R3,absorvida,"um só sistema de colunas (mostrar, ordenar, largura) para todas as listas"
-NIC-searches-expand-results,nicotine,opção [searches],searches.expand_results,R3,pendente,
-NIC-searches-group-searches,nicotine,opção [searches],searches.group_searches,R3,pendente,
-NIC-searches-maxresults,nicotine,opção [searches],searches.maxresults,R3,pendente,
-NIC-searches-enable-history,nicotine,opção [searches],searches.enable_history,R3,pendente,
-NIC-searches-history,nicotine,opção [searches],searches.history,R3,pendente,
-NIC-searches-enablefilters,nicotine,opção [searches],searches.enablefilters,R3,pendente,
-NIC-searches-filters-visible,nicotine,opção [searches],searches.filters_visible,R3,pendente,
-NIC-searches-defilter,nicotine,opção [searches],searches.defilter,R3,pendente,
-NIC-searches-filtercc,nicotine,opção [searches],searches.filtercc,R3,pendente,
-NIC-searches-filterin,nicotine,opção [searches],searches.filterin,R3,pendente,
-NIC-searches-filterout,nicotine,opção [searches],searches.filterout,R3,pendente,
-NIC-searches-filtersize,nicotine,opção [searches],searches.filtersize,R3,pendente,
-NIC-searches-filterbr,nicotine,opção [searches],searches.filterbr,R3,pendente,
-NIC-searches-filtertype,nicotine,opção [searches],searches.filtertype,R3,pendente,
-NIC-searches-filterlength,nicotine,opção [searches],searches.filterlength,R3,pendente,
-NIC-searches-search-results,nicotine,opção [searches],searches.search_results,R3,pendente,
-NIC-searches-max-displayed-results,nicotine,opção [searches],searches.max_displayed_results,R3,pendente,
-NIC-searches-min-search-chars,nicotine,opção [searches],searches.min_search_chars,R3,pendente,
-NIC-searches-private-search-results,nicotine,opção [searches],searches.private_search_results,R3,pendente,
-NIC-ui-language,nicotine,opção [ui],ui.language,R3,pendente,
+NIC-searches-expand-results,nicotine,opção [searches],searches.expand_results,R3,absorvida,"resultados agrupados por pasta, abertos; cada pasta recolhe"
+NIC-searches-group-searches,nicotine,opção [searches],searches.group_searches,R3,absorvida,sempre agrupado por pasta (o melhor do Nicotine+ como padrão)
+NIC-searches-maxresults,nicotine,opção [searches],searches.maxresults,R3,feita,Configurações › Soulseek › Busca › Resultados que você manda
+NIC-searches-enable-history,nicotine,opção [searches],searches.enable_history,R3,feita,Configurações › Soulseek › Busca › Guardar as buscas recentes
+NIC-searches-history,nicotine,opção [searches],searches.history,R3,feita,buscas recentes na busca vazia
+NIC-searches-enablefilters,nicotine,opção [searches],searches.enablefilters,R3,feita,Filtros › Usar em toda busca (R3.8)
+NIC-searches-filters-visible,nicotine,opção [searches],searches.filters_visible,R3,absorvida,ficha Filtros abre o painel; mostra quantos estão ativos
+NIC-searches-defilter,nicotine,opção [searches],searches.defilter,R3,feita,Filtros › Usar em toda busca guarda os filtros padrão
+NIC-searches-filtercc,nicotine,opção [searches],searches.filtercc,R3,feita,Filtros › País (!XX exclui)
+NIC-searches-filterin,nicotine,opção [searches],searches.filterin,R3,feita,Filtros › Com (expressão regular)
+NIC-searches-filterout,nicotine,opção [searches],searches.filterout,R3,feita,Filtros › Sem (expressão regular)
+NIC-searches-filtersize,nicotine,opção [searches],searches.filtersize,R3,feita,"Filtros › Tamanho (sem unidade: MiB, diferente do Nicotine+)"
+NIC-searches-filterbr,nicotine,opção [searches],searches.filterbr,R3,feita,Filtros › Bitrate
+NIC-searches-filtertype,nicotine,opção [searches],searches.filtertype,R3,feita,Filtros › Tipo (extensões ou grupos)
+NIC-searches-filterlength,nicotine,opção [searches],searches.filterlength,R3,feita,Filtros › Duração (m:ss)
+NIC-searches-search-results,nicotine,opção [searches],searches.search_results,R3,feita,Configurações › Soulseek › Compartilhamento › Responder a buscas
+NIC-searches-max-displayed-results,nicotine,opção [searches],searches.max_displayed_results,R3,feita,no núcleo (2500 por busca); sem tela
+NIC-searches-min-search-chars,nicotine,opção [searches],searches.min_search_chars,R3,feita,Configurações › Soulseek › Busca › Buscas curtas demais
+NIC-searches-private-search-results,nicotine,opção [searches],searches.private_search_results,R3,feita,Configurações › Soulseek › Busca › Mostrar resultados privados (com cadeado)
+NIC-ui-language,nicotine,opção [ui],ui.language,R3,absorvida,o app inteiro é PT-BR; idiomas ficam para o plano geral
 NIC-ui-dark-mode,nicotine,opção [ui],ui.dark_mode,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-header-bar,nicotine,opção [ui],ui.header_bar,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-icontheme,nicotine,opção [ui],ui.icontheme,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
@@ -332,7 +332,7 @@ NIC-ui-usernamestyle,nicotine,opção [ui],ui.usernamestyle,R3,absorvida,"design
 NIC-ui-textbg,nicotine,opção [ui],ui.textbg,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-search,nicotine,opção [ui],ui.search,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-inputcolor,nicotine,opção [ui],ui.inputcolor,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
-NIC-ui-spellcheck,nicotine,opção [ui],ui.spellcheck,R3,pendente,
+NIC-ui-spellcheck,nicotine,opção [ui],ui.spellcheck,R3,descartada,o campo de texto do GPUI não tem corretor; o do sistema não chega lá
 NIC-ui-exitdialog,nicotine,opção [ui],ui.exitdialog,R3,absorvida,fechar vai para a bandeja ou sai conforme a preferência da bandeja (R7)
 NIC-ui-tab-default,nicotine,opção [ui],ui.tab_default,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-tab-hilite,nicotine,opção [ui],ui.tab_hilite,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
@@ -353,11 +353,11 @@ NIC-ui-listfont,nicotine,opção [ui],ui.listfont,R3,absorvida,"design system v2
 NIC-ui-browserfont,nicotine,opção [ui],ui.browserfont,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-transfersfont,nicotine,opção [ui],ui.transfersfont,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-ui-last-tab-id,nicotine,opção [ui],ui.last_tab_id,R3,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-NIC-ui-modes-visible,nicotine,opção [ui],ui.modes_visible,R3,pendente,
-NIC-ui-modes-order,nicotine,opção [ui],ui.modes_order,R3,pendente,
-NIC-ui-buddylistinchatrooms,nicotine,opção [ui],ui.buddylistinchatrooms,R3,pendente,
-NIC-ui-trayicon,nicotine,opção [ui],ui.trayicon,R3,pendente,
-NIC-ui-startup-hidden,nicotine,opção [ui],ui.startup_hidden,R3,pendente,
+NIC-ui-modes-visible,nicotine,opção [ui],ui.modes_visible,R3,absorvida,Soulseek e Comunidade são telas do app; a lateral escolhe as telas
+NIC-ui-modes-order,nicotine,opção [ui],ui.modes_order,R3,absorvida,"ordem fixa das abas, pensada para o fluxo buscar → baixar"
+NIC-ui-buddylistinchatrooms,nicotine,opção [ui],ui.buddylistinchatrooms,R3,absorvida,amigos são uma aba da Comunidade
+NIC-ui-trayicon,nicotine,opção [ui],ui.trayicon,R3,absorvida,ícone na bandeja é do app inteiro (Configurações › Sistema)
+NIC-ui-startup-hidden,nicotine,opção [ui],ui.startup_hidden,R3,absorvida,é do app inteiro (Configurações › Sistema)
 NIC-ui-filemanager,nicotine,opção [ui],ui.filemanager,R3,absorvida,abre no gerenciador de arquivos do sistema
 NIC-ui-speechenabled,nicotine,opção [ui],ui.speechenabled,R3,descartada,ler mensagens em voz alta por comando externo; leitores de tela fazem isso
 NIC-ui-speechprivate,nicotine,opção [ui],ui.speechprivate,R3,descartada,ler mensagens em voz alta por comando externo; leitores de tela fazem isso
@@ -368,56 +368,56 @@ NIC-ui-height,nicotine,opção [ui],ui.height,R3,absorvida,"estado de cada tela 
 NIC-ui-xposition,nicotine,opção [ui],ui.xposition,R3,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 NIC-ui-yposition,nicotine,opção [ui],ui.yposition,R3,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 NIC-ui-maximized,nicotine,opção [ui],ui.maximized,R3,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-NIC-ui-reverse-file-paths,nicotine,opção [ui],ui.reverse_file_paths,R3,pendente,
-NIC-ui-file-size-unit,nicotine,opção [ui],ui.file_size_unit,R3,pendente,
+NIC-ui-reverse-file-paths,nicotine,opção [ui],ui.reverse_file_paths,R3,descartada,"caminhos aparecem como trilha (Banda › Disco), sem inverter"
+NIC-ui-file-size-unit,nicotine,opção [ui],ui.file_size_unit,R3,absorvida,"unidades decimais fixas (kB, MB, GB), iguais ao resto do app"
 NIC-urls-protocols,nicotine,opção [urls],urls.protocols,R3,descartada,manipuladores de protocolo por app; o sistema abre os links
-NIC-interests-likes,nicotine,opção [interests],interests.likes,R3s,pendente,
-NIC-interests-dislikes,nicotine,opção [interests],interests.dislikes,R3s,pendente,
+NIC-interests-likes,nicotine,opção [interests],interests.likes,R3s,feita,Comunidade › Interesses (gosto)
+NIC-interests-dislikes,nicotine,opção [interests],interests.dislikes,R3s,feita,Comunidade › Interesses (não gosto)
 NIC-players-npothercommand,nicotine,opção [players],players.npothercommand,R3,absorvida,/np anuncia o que o player interno está tocando
 NIC-players-npplayer,nicotine,opção [players],players.npplayer,R3,absorvida,/np anuncia o que o player interno está tocando
 NIC-players-npformatlist,nicotine,opção [players],players.npformatlist,R3,absorvida,/np anuncia o que o player interno está tocando
-NIC-players-npformat,nicotine,opção [players],players.npformat,R3,pendente,
+NIC-players-npformat,nicotine,opção [players],players.npformat,R3,feita,"/np nas conversas; modelo em Configurações › Soulseek › Conversas › Tocando agora, com prévia"
 NIC-notifications-notification-window-title,nicotine,opção [notifications],notifications.notification_window_title,R3,absorvida,contador de não lidos no título e no ícone
 NIC-notifications-notification-tab-colors,nicotine,opção [notifications],notifications.notification_tab_colors,R3,absorvida,"design system v2: temas e tokens; o usuário escolhe tema, acento e tamanho de fonte, não cor por elemento"
 NIC-notifications-notification-popup-sound,nicotine,opção [notifications],notifications.notification_popup_sound,R3,absorvida,sons de interface do design system v2
-NIC-notifications-notification-popup-file,nicotine,opção [notifications],notifications.notification_popup_file,R3,pendente,
-NIC-notifications-notification-popup-folder,nicotine,opção [notifications],notifications.notification_popup_folder,R3,pendente,
-NIC-notifications-notification-popup-queued-upload,nicotine,opção [notifications],notifications.notification_popup_queued_upload,R3,pendente,
-NIC-notifications-notification-popup-private-message,nicotine,opção [notifications],notifications.notification_popup_private_message,R3,pendente,
-NIC-notifications-notification-popup-private-mention,nicotine,opção [notifications],notifications.notification_popup_private_mention,R3,pendente,
-NIC-notifications-notification-popup-chatroom,nicotine,opção [notifications],notifications.notification_popup_chatroom,R3,pendente,
-NIC-notifications-notification-popup-chatroom-mention,nicotine,opção [notifications],notifications.notification_popup_chatroom_mention,R3,pendente,
-NIC-notifications-notification-popup-wish,nicotine,opção [notifications],notifications.notification_popup_wish,R3,pendente,
+NIC-notifications-notification-popup-file,nicotine,opção [notifications],notifications.notification_popup_file,R3,feita,Configurações › Soulseek › Notificações › Arquivo baixado (aviso do app)
+NIC-notifications-notification-popup-folder,nicotine,opção [notifications],notifications.notification_popup_folder,R3,feita,Configurações › Soulseek › Notificações › Pasta baixada
+NIC-notifications-notification-popup-queued-upload,nicotine,opção [notifications],notifications.notification_popup_queued_upload,R3,feita,Configurações › Soulseek › Notificações › Alguém pediu um arquivo seu
+NIC-notifications-notification-popup-private-message,nicotine,opção [notifications],notifications.notification_popup_private_message,R3,feita,Configurações › Soulseek › Notificações › Mensagem privada
+NIC-notifications-notification-popup-private-mention,nicotine,opção [notifications],notifications.notification_popup_private_mention,R3,feita,Configurações › Soulseek › Notificações › Seu nome numa mensagem privada
+NIC-notifications-notification-popup-chatroom,nicotine,opção [notifications],notifications.notification_popup_chatroom,R3,feita,Configurações › Soulseek › Notificações › Toda mensagem de sala
+NIC-notifications-notification-popup-chatroom-mention,nicotine,opção [notifications],notifications.notification_popup_chatroom_mention,R3,feita,Configurações › Soulseek › Notificações › Seu nome numa sala
+NIC-notifications-notification-popup-wish,nicotine,opção [notifications],notifications.notification_popup_wish,R3,feita,Configurações › Soulseek › Notificações › Wishlist encontrou algo
 NIC-plugins-enable,nicotine,opção [plugins],plugins.enable,pós-R9,absorvida,sistema de plugins em WebAssembly depois do aceite (R-D7)
 NIC-plugins-enabled,nicotine,opção [plugins],plugins.enabled,pós-R9,absorvida,sistema de plugins em WebAssembly depois do aceite (R-D7)
 NIC-ctcp-enable,nicotine,opção [ctcp],ctcp.enable,R3s,descartada,CTCP é herança do IRC (respostas de versão/ping por chat); clientes atuais ignoram
-NIC-statistics-since-timestamp,nicotine,opção [statistics],statistics.since_timestamp,R3,pendente,
-NIC-statistics-started-downloads,nicotine,opção [statistics],statistics.started_downloads,R3,pendente,
-NIC-statistics-completed-downloads,nicotine,opção [statistics],statistics.completed_downloads,R3,pendente,
-NIC-statistics-downloaded-size,nicotine,opção [statistics],statistics.downloaded_size,R3,pendente,
-NIC-statistics-started-uploads,nicotine,opção [statistics],statistics.started_uploads,R3,pendente,
-NIC-statistics-completed-uploads,nicotine,opção [statistics],statistics.completed_uploads,R3,pendente,
-NIC-statistics-uploaded-size,nicotine,opção [statistics],statistics.uploaded_size,R3,pendente,
-NIC-buddies,nicotine,módulo,buddies,R3s,pendente,
-NIC-chatrooms,nicotine,módulo,chatrooms,R3s,pendente,
-NIC-downloads,nicotine,módulo,downloads,R3,pendente,
-NIC-interests,nicotine,módulo,interests,R3s,pendente,
-NIC-networkfilter,nicotine,módulo,networkfilter,R3,pendente,
-NIC-notifications,nicotine,módulo,notifications,R3,pendente,
-NIC-nowplaying,nicotine,módulo,nowplaying,R3,pendente,
-NIC-pluginsystem,nicotine,módulo,pluginsystem,R3,pendente,
-NIC-portchecker,nicotine,módulo,portchecker,R3,pendente,
-NIC-portmapper,nicotine,módulo,portmapper,R3,pendente,
-NIC-privatechat,nicotine,módulo,privatechat,R3s,pendente,
-NIC-search,nicotine,módulo,search,R3,pendente,
-NIC-shares,nicotine,módulo,shares,R3,pendente,
-NIC-slskmessages,nicotine,módulo,slskmessages,R3,pendente,
-NIC-slskproto,nicotine,módulo,slskproto,R3,pendente,
-NIC-transfers,nicotine,módulo,transfers,R3,pendente,
-NIC-uploads,nicotine,módulo,uploads,R3,pendente,
-NIC-userbrowse,nicotine,módulo,userbrowse,R3,pendente,
-NIC-userinfo,nicotine,módulo,userinfo,R3,pendente,
-NIC-users,nicotine,módulo,users,R3,pendente,
+NIC-statistics-since-timestamp,nicotine,opção [statistics],statistics.since_timestamp,R3,feita,Configurações › Soulseek › Estatísticas › Contagem (Zerar)
+NIC-statistics-started-downloads,nicotine,opção [statistics],statistics.started_downloads,R3,feita,contado no núcleo; Estatísticas › Downloads
+NIC-statistics-completed-downloads,nicotine,opção [statistics],statistics.completed_downloads,R3,feita,contado no núcleo; Estatísticas › Downloads
+NIC-statistics-downloaded-size,nicotine,opção [statistics],statistics.downloaded_size,R3,feita,bytes dos downloads concluídos
+NIC-statistics-started-uploads,nicotine,opção [statistics],statistics.started_uploads,R3,feita,contado no núcleo; Estatísticas › Envios
+NIC-statistics-completed-uploads,nicotine,opção [statistics],statistics.completed_uploads,R3,feita,contado no núcleo; Estatísticas › Envios
+NIC-statistics-uploaded-size,nicotine,opção [statistics],statistics.uploaded_size,R3,feita,bytes enviados nos envios concluídos
+NIC-buddies,nicotine,módulo,buddies,R3s,feita,Comunidade › Amigos (R3.7)
+NIC-chatrooms,nicotine,módulo,chatrooms,R3s,feita,"Comunidade › Salas, com salas privadas, tickers e operadores convidando (R3.7)"
+NIC-downloads,nicotine,módulo,downloads,R3,feita,núcleo + aba Downloads (R3.4/R3.6)
+NIC-interests,nicotine,módulo,interests,R3s,feita,Comunidade › Interesses: recomendações e pessoas parecidas (R3.7)
+NIC-networkfilter,nicotine,módulo,networkfilter,R3,feita,"banidos, ignorados, IPs e países no núcleo; pessoas na tela (R3.8)"
+NIC-notifications,nicotine,módulo,notifications,R3,absorvida,avisos do app com som; sem notificação do Windows (questionário)
+NIC-nowplaying,nicotine,módulo,nowplaying,R3,absorvida,o player é o próprio app: /np com o modelo (sem MPRIS/Last.fm)
+NIC-pluginsystem,nicotine,módulo,pluginsystem,R3,absorvida,plugins do app no plano geral (pós-R9); nenhum plugin do Nicotine+
+NIC-portchecker,nicotine,módulo,portchecker,R3,absorvida,o teste abre a página do Soulseek no navegador
+NIC-portmapper,nicotine,módulo,portmapper,R3,feita,NAT-PMP e UPnP no núcleo (R3.2)
+NIC-privatechat,nicotine,módulo,privatechat,R3s,feita,Comunidade › Conversas (R3.7)
+NIC-search,nicotine,módulo,search,R3,feita,"buscas, wishlist, filtros e respostas às buscas dos outros (R3.3/R3.8)"
+NIC-shares,nicotine,módulo,shares,R3,feita,"três níveis, filtros, índice e leitura diária (R3.5/R3.8)"
+NIC-slskmessages,nicotine,módulo,slskmessages,R3,feita,"crate slsk-proto: mensagens de servidor, pares e distribuídas (R3.1)"
+NIC-slskproto,nicotine,módulo,slskproto,R3,feita,"crate slsk-net: conexões, quadros de mensagem, NAT e conexão indireta (R3.1/R3.2)"
+NIC-transfers,nicotine,módulo,transfers,R3,feita,"filas, limites, retomada e prioridades (R3.4/R3.5)"
+NIC-uploads,nicotine,módulo,uploads,R3,feita,aba Envios e regras de fila (R3.5/R3.6)
+NIC-userbrowse,nicotine,módulo,userbrowse,R3,feita,Usuários › navegar pastas e baixar (R3.6)
+NIC-userinfo,nicotine,módulo,userinfo,R3,feita,"Usuários › perfil com imagem, números e ações (R3.6/R3.8)"
+NIC-users,nicotine,módulo,users,R3,feita,"status, estatísticas e vigiar usuários no núcleo (R3.2/R3.7)"
 AUX-ui,auxio,configuração,ui,R6,pendente,
 AUX-personalize,auxio,configuração,personalize,R6,pendente,
 AUX-music,auxio,configuração,music,R6,pendente,

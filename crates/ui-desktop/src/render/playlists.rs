@@ -287,6 +287,13 @@ impl Casca {
                     if qual == "soulseek_novo" {
                         self.slsk.buscas.clear();
                     }
+                    if qual == "soulseek_filtros" {
+                        if let Some(b) = self.slsk.buscas.first_mut() {
+                            b.filtros.tamanho = ">20m".into();
+                            b.filtros.tipo = "flac".into();
+                        }
+                        self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::VerFiltros), window, cx);
+                    }
                 }
             }
             return;
@@ -358,6 +365,9 @@ impl Casca {
             // capturas da R2.7: cfg0..cfg6 (seções), cfg_item, cfg_atalho, cfg_busca
             q if q.starts_with("cfg") => {
                 use crate::config_ui::{AcaoConfig, Lista, Secao};
+                if q.starts_with("cfg5") || q.starts_with("cfg_busca:slsk") {
+                    self.slsk_demo_cfg();
+                }
                 self.executar(&Acao::Ir(Tela::Config), window, cx);
                 let cfg = |a| Acao::Config(a);
                 match q {
@@ -378,7 +388,8 @@ impl Casca {
                     }
                     // `cfg_busca` ou `cfg_busca:texto`
                     _ if q.starts_with("cfg_busca") => {
-                        let texto = q.split_once(':').map_or("crossfade", |(_, t)| t).to_owned();
+                        let texto = q.split_once(':').map_or("crossfade", |(_, t)| t);
+                        let texto = texto.strip_prefix("slsk").unwrap_or(texto).replace('_', " ");
                         self.busca_config.update(cx, |i, cx| i.set_value(texto, window, cx));
                     }
                     _ => {

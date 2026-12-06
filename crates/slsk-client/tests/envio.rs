@@ -254,6 +254,9 @@ async fn envio_inteiro_e_retomado() {
     assert_eq!(dados, original);
     let t = envio_ate(&a, |t| t.estado == EstadoTransf::Concluida).await;
     assert_eq!(t.feito, 200_000);
+    let e = esperar(&a, |e| matches!(e, Evento::Config(c) if c.estatisticas.envios_concluidos == 1)).await;
+    let Evento::Config(c) = e else { unreachable!() };
+    assert_eq!((c.estatisticas.envios_iniciados, c.estatisticas.enviado), (1, 200_000));
 
     // de novo, retomando do meio (com a caixa do caminho trocada, que o índice aceita)
     b.rede.par(

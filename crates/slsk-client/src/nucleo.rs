@@ -544,6 +544,31 @@ impl Nucleo {
         self.emitir(Evento::Config(Box::new(self.config.clone())));
     }
 
+    /// Uma transferência terminou: conta nas estatísticas e, se pedido, anota no registro de
+    /// transferências (`transferencias.log` na pasta de dados).
+    fn contar_transferencia(&mut self, envio: bool, bytes: u64, usuario: &str, caminho: &str) {
+        let e = &mut self.config.estatisticas;
+        if envio {
+            e.envios_concluidos += 1;
+            e.enviado += bytes;
+        } else {
+            e.downloads_concluidos += 1;
+            e.baixado += bytes;
+        }
+        if self.config.conversas.registrar_transferencias {
+            let texto = if envio {
+                format!("Envio terminado: {caminho} para {usuario}")
+            } else {
+                format!("Download terminado: {caminho} de {usuario}")
+            };
+            let arquivo = self.pasta.join("transferencias.log");
+            if let Err(err) = crate::conversa::gravar(&arquivo, agora(), "transferências", &texto) {
+                tracing::warn!("não deu para gravar o registro de transferências: {err}");
+            }
+        }
+        self.config_mudou();
+    }
+
     // ---------- pedidos ----------
 
     fn pedido(&mut self, p: Pedido) {
@@ -571,7 +596,13 @@ impl Nucleo {
                     || a.de_confianca != b.de_confianca
                     || a.filtros_compartilhar != b.filtros_compartilhar;
                 let revelar_mudou = a.revelar_amigos != b.revelar_amigos || a.revelar_confianca != b.revelar_confianca;
+                // os contadores são do núcleo; a interface só os zera (muda `desde`)
+                let zerou = c.estatisticas.desde != self.config.estatisticas.desde;
+                let contadores = self.config.estatisticas.clone();
                 self.config = *c;
+                if !zerou {
+                    self.config.estatisticas = contadores;
+                }
                 if ausente_mudou {
                     if !self.config.ausente {
                         self.voltou_do_ausente();

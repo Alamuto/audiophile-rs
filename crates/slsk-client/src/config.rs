@@ -42,6 +42,7 @@ pub struct ConfigSoulseek {
     pub conversas: Conversas,
     pub notificacoes: Notificacoes,
     pub tocando_agora: TocandoAgora,
+    pub estatisticas: Estatisticas,
 }
 
 impl Default for ConfigSoulseek {
@@ -73,6 +74,7 @@ impl Default for ConfigSoulseek {
             conversas: Conversas::default(),
             notificacoes: Notificacoes::default(),
             tocando_agora: TocandoAgora::default(),
+            estatisticas: Estatisticas::default(),
         }
     }
 }
@@ -431,6 +433,22 @@ impl Default for TocandoAgora {
             formatos_recentes: vec!["$a - $t".into(), "$a - $b - $t".into(), "$t ($a, $y)".into()],
         }
     }
+}
+
+/// Contadores de transferência desde `desde` (zerados pelo usuário).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Estatisticas {
+    /// segundos desde 1970 (0: desde sempre)
+    pub desde: u64,
+    pub downloads_iniciados: u64,
+    pub downloads_concluidos: u64,
+    /// bytes dos downloads concluídos
+    pub baixado: u64,
+    pub envios_iniciados: u64,
+    pub envios_concluidos: u64,
+    /// bytes enviados nos envios concluídos
+    pub enviado: u64,
 }
 
 #[cfg(test)]
