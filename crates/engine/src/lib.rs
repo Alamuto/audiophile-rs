@@ -4,6 +4,7 @@
 pub mod audio;
 pub mod config;
 pub mod credenciais;
+pub mod curadoria;
 pub mod diagnostico;
 pub mod esteira;
 pub mod fundo;
@@ -121,6 +122,7 @@ struct Interno {
     soulseek_eventos: Mutex<Option<async_channel::Receiver<slsk_client::Evento>>>,
     esteira: Mutex<Option<esteira::Ligada>>,
     espelho: Mutex<rede::Espelho>,
+    curadoria: Mutex<curadoria::Estado>,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -147,6 +149,7 @@ impl Motor {
             soulseek_eventos: Mutex::new(None),
             esteira: Mutex::new(None),
             espelho: Mutex::new(rede::Espelho::default()),
+            curadoria: Mutex::new(curadoria::Estado::default()),
         })))
     }
 

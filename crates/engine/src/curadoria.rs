@@ -1,0 +1,338 @@
+//! A curadoria dentro do motor (R4.7): a rodada periódica (remoção propagada, `biblioteca.json`,
+//! estatísticas do PC, playlists com o celular, limpeza diária das lixeiras), apagar álbum para a lixeira
+//! e manter o PC acordado enquanto a esteira trabalha.
+
+use std::path::{Path, PathBuf};
+
+use core_pipeline::curadoria::{self, biblioteca, estatisticas, playlists, remocao};
+use serde::Serialize;
+use tracing::{info, warn};
+
+use crate::{Motor, Res};
+
+/// Faixas por "apagar álbum"; mais que isso, pelo Explorer.
+pub const MAX_APAGAR: usize = 300;
+
+/// O que o motor lembra entre as rodadas.
+#[derive(Default)]
+pub struct Estado {
+    propagador: Option<remocao::Propagador>,
+    ultima_limpeza: i64,
+    /// A última rodada (para o diagnóstico e a tela).
+    pub ultima: Option<Rodada>,
+    acordado: Acordado,
+}
+
+/// Uma rodada da curadoria.
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct Rodada {
+    pub quando: i64,
+    pub remocao: Option<remocao::Relatorio>,
+    pub biblioteca_gravada: bool,
+    pub estatisticas_gravadas: bool,
+    pub playlists: Option<playlists::Relatorio>,
+    pub limpos: usize,
+    pub erros: Vec<String>,
+}
+
+fn agora_s() -> i64 {
+    jiff::Timestamp::now().as_second()
+}
+
+fn primeiro(s: &str) -> Option<String> {
+    core_library::delimitado::de_delimitado(s).into_iter().next()
+}
+
+impl Motor {
+    /// A pasta que vem do celular (`<pai dos prontos>/do-celular`, se existir, ou a configurada).
+    pub fn do_celular(&self) -> Option<PathBuf> {
+        let e = self.config().esteira;
+        if !e.do_celular.as_os_str().is_empty() {
+            return Some(e.do_celular);
+        }
+        let p = e.prontos.parent()?.join("do-celular");
+        p.is_dir().then_some(p)
+    }
+
+    /// A lixeira da curadoria.
+    pub fn lixeira(&self) -> PathBuf {
+        let e = self.config().esteira;
+        let prontos = Some(e.prontos.as_path()).filter(|p| !p.as_os_str().is_empty());
+        curadoria::raiz_lixeira(prontos, &e.colecao)
+    }
+
+    /// Uma rodada da curadoria. `confirmar`: tira as travas da remoção propagada (o usuário confirmou).
+    pub fn curar(&self, confirmar: bool) -> Res<Rodada> {
+        let c = self.config();
+        let e = &c.esteira;
+        let mut r = Rodada {
+            quando: agora_s(),
+            ..Default::default()
+        };
+        if e.colecao.as_os_str().is_empty() {
+            return Ok(r);
+        }
+        let colecao = e.colecao.clone();
+        let lixeira = self.lixeira();
+        let prontos = Some(e.prontos.clone()).filter(|p| !p.as_os_str().is_empty());
+        if let Some(prontos) = &prontos {
+            if e.remocao_propagada || confirmar {
+                let rel = {
+                    let mut g = self.0.curadoria.lock().unwrap();
+                    let p = g.propagador.get_or_insert_with(remocao::Propagador::new);
+                    p.rodar(&colecao, prontos, &lixeira, confirmar, r.quando as f64)
+                };
+                if rel.retidos > 0 {
+                    self.avisar(core_model::Event::Notice {
+                        title: "Remoção pendente".into(),
+                        message: rel.bloqueio.clone(),
+                        warn: true,
+                    });
+                }
+                if !rel.removidos.is_empty() {
+                    info!(
+                        "curadoria: {} arquivo(s) tirados dos prontos (a origem foi apagada)",
+                        rel.removidos.len()
+                    );
+                }
+                r.remocao = Some(rel);
+            }
+            let faixas = self.com_banco(|b| b.faixas_sob(&colecao.to_string_lossy()))?;
+            if e.biblioteca_json {
+                let entradas: Vec<biblioteca::Entrada> = faixas
+                    .iter()
+                    .filter_map(|f| {
+                        let caminho = Path::new(&f.caminho);
+                        Some(biblioteca::Entrada {
+                            rel: caminho.strip_prefix(&colecao).ok()?.to_path_buf(),
+                            artista: primeiro(&f.artistas_album)
+                                .or_else(|| primeiro(&f.artistas))
+                                .unwrap_or_default(),
+                            album: f.album.clone(),
+                            ext: core_pipeline::arquivos::extensao(caminho),
+                            bits: Some(f.bits).filter(|b| *b > 0),
+                            taxa: Some(f.taxa).filter(|t| *t > 0),
+                        })
+                    })
+                    .collect();
+                match biblioteca::gravar(&entradas, prontos, jiff::Timestamp::now()) {
+                    Ok(g) => r.biblioteca_gravada = g,
+                    Err(err) => r.erros.push(format!("biblioteca.json: {err}")),
+                }
+            }
+            if e.estatisticas_pc {
+                let linhas = self.com_banco(|b| b.linhas_colecao())?;
+                let tocadas: Vec<estatisticas::Tocada> = linhas
+                    .into_iter()
+                    .filter(|l| l.tocada_vezes > 0 || l.amada)
+                    .map(|l| estatisticas::Tocada {
+                        caminho: PathBuf::from(&l.caminho),
+                        artista: primeiro(&l.artistas)
+                            .or_else(|| primeiro(&l.artistas_album))
+                            .unwrap_or_default(),
+                        album: l.album,
+                        titulo: l.titulo,
+                        duracao_ms: l.duracao_ms,
+                        vezes: u64::from(l.tocada_vezes),
+                        ultima: l.tocada_em,
+                        amei: l.amada,
+                    })
+                    .collect();
+                let dados = estatisticas::do_pc(&tocadas, &colecao, prontos);
+                match estatisticas::gravar_pc(prontos, &dados, jiff::Timestamp::now()) {
+                    Ok(g) => r.estatisticas_gravadas = g,
+                    Err(err) => r.erros.push(format!("estatisticas-pc.json: {err}")),
+                }
+            }
+            if e.playlists_celular {
+                r.playlists = Some(self.playlists_com_o_celular(&colecao, prontos)?);
+            }
+        }
+        // limpeza das lixeiras, uma vez por dia
+        let limpar = {
+            let mut g = self.0.curadoria.lock().unwrap();
+            let sim = r.quando - g.ultima_limpeza >= 86_400;
+            if sim {
+                g.ultima_limpeza = r.quando;
+            }
+            sim
+        };
+        if limpar {
+            let hoje = jiff::Timestamp::now();
+            r.limpos = curadoria::limpar_antigos(&lixeira, curadoria::DIAS, hoje)
+                + curadoria::limpar_antigos(
+                    &colecao.join(core_pipeline::organizar::SUBSTITUIDOS),
+                    curadoria::DIAS,
+                    hoje,
+                );
+        }
+        for err in r.erros.iter().take(5) {
+            warn!("curadoria: {err}");
+        }
+        self.0.curadoria.lock().unwrap().ultima = Some(r.clone());
+        Ok(r)
+    }
+
+    /// Uma rodada da ponte de playlists; as que voltam do celular sem arquivo de origem entram no app.
+    fn playlists_com_o_celular(&self, colecao: &Path, prontos: &Path) -> Res<playlists::Relatorio> {
+        let do_app: Vec<(i64, playlists::ListaDoApp)> = self.com_banco(|b| {
+            let mut v = Vec::new();
+            for p in b.playlists()?.into_iter().filter(|p| p.regras.is_empty()) {
+                let faixas = b.faixas_da_playlist(p.id)?.into_iter().map(PathBuf::from).collect();
+                v.push((p.id, playlists::ListaDoApp { nome: p.nome, faixas }));
+            }
+            Ok(v)
+        })?;
+        let ponte = playlists::Ponte {
+            colecao: colecao.to_path_buf(),
+            prontos: prontos.to_path_buf(),
+            estado: self.locais().dados.join(playlists::ESTADO),
+            celular: self.do_celular().map(|d| d.join("playlists")),
+        };
+        let listas: Vec<playlists::ListaDoApp> = do_app.iter().map(|(_, l)| l.clone()).collect();
+        let r = ponte.sincronizar(&listas);
+        if !r.para_o_app.is_empty() {
+            self.com_banco(|b| {
+                for l in &r.para_o_app {
+                    let caminhos: Vec<String> = l.faixas.iter().map(|f| f.to_string_lossy().into_owned()).collect();
+                    let id = match do_app.iter().find(|(_, a)| a.nome == l.nome) {
+                        Some((id, _)) => *id,
+                        None => b.criar_playlist(&l.nome, None, "")?,
+                    };
+                    b.definir_faixas_da_playlist(id, &caminhos)?;
+                }
+                Ok(())
+            })?;
+            self.avisar(core_model::Event::Notice {
+                title: "Playlists".into(),
+                message: format!("{} playlist(s) do celular atualizada(s) no PC", r.para_o_app.len()),
+                warn: false,
+            });
+        }
+        if !r.importadas.is_empty() {
+            info!(
+                "curadoria: playlists do celular aplicadas no PC: {}",
+                r.importadas.join(", ")
+            );
+        }
+        Ok(r)
+    }
+
+    /// Apaga um álbum: as faixas vão para a lixeira (30 dias), nada sai de vez; a remoção propagada tira
+    /// os Opus dos prontos na rodada seguinte. Devolve onde ficou.
+    pub fn apagar_album(&self, faixas: &[PathBuf]) -> Res<PathBuf> {
+        if faixas.len() > MAX_APAGAR {
+            return Err(crate::Erro::Arquivo(
+                "muitas faixas de uma vez; apague pelo Explorer".into(),
+            ));
+        }
+        let c = self.config();
+        if c.esteira.colecao.as_os_str().is_empty() {
+            return Err(crate::Erro::Arquivo("escolha a coleção da esteira primeiro".into()));
+        }
+        match curadoria::apagar_para_lixeira(faixas, &c.esteira.colecao, &self.lixeira(), jiff::Timestamp::now())? {
+            Some(p) => {
+                info!("curadoria: álbum apagado ({} faixa(s)) → {}", faixas.len(), p.display());
+                Ok(p)
+            }
+            None => Err(crate::Erro::Arquivo(
+                "os arquivos do álbum não existem mais (ou não são da coleção)".into(),
+            )),
+        }
+    }
+
+    /// Liga ou desliga o "PC acordado" conforme haja trabalho. Chamar sempre da mesma linha de execução
+    /// (o Windows guarda o pedido por linha).
+    pub(crate) fn manter_acordado(&self, ocupado: bool) -> bool {
+        let ligado = ocupado && self.config().esteira.manter_acordado;
+        let mut g = self.0.curadoria.lock().unwrap();
+        g.acordado.atualizar(ligado)
+    }
+
+    /// O "PC acordado" está pedido agora.
+    pub fn acordado(&self) -> bool {
+        self.0.curadoria.lock().unwrap().acordado.ativo
+    }
+
+    /// A última rodada da curadoria.
+    pub fn curadoria_ultima(&self) -> Option<Rodada> {
+        self.0.curadoria.lock().unwrap().ultima.clone()
+    }
+}
+
+/// O pedido ao Windows para não suspender (`SetThreadExecutionState`). A tela pode apagar; só o sono do
+/// sistema é adiado. Em outros sistemas não faz nada.
+#[derive(Default)]
+struct Acordado {
+    ativo: bool,
+}
+
+impl Acordado {
+    fn atualizar(&mut self, ocupado: bool) -> bool {
+        if ocupado == self.ativo {
+            return self.ativo;
+        }
+        if pedir_ao_sistema(ocupado) {
+            self.ativo = ocupado;
+        }
+        self.ativo
+    }
+}
+
+#[cfg(windows)]
+fn pedir_ao_sistema(ocupado: bool) -> bool {
+    use windows_sys::Win32::System::Power::{ES_CONTINUOUS, ES_SYSTEM_REQUIRED, SetThreadExecutionState};
+    let f = if ocupado {
+        ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+    } else {
+        ES_CONTINUOUS
+    };
+    // SAFETY: só muda o estado de energia pedido por esta linha de execução.
+    unsafe { SetThreadExecutionState(f) != 0 }
+}
+
+#[cfg(not(windows))]
+fn pedir_ao_sistema(_: bool) -> bool {
+    false
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn acordado_so_chama_o_sistema_quando_muda() {
+        let mut a = Acordado::default();
+        let esperado = cfg!(windows);
+        assert_eq!(a.atualizar(true), esperado);
+        assert_eq!(a.atualizar(true), esperado);
+        assert!(!a.atualizar(false));
+    }
+
+    #[test]
+    fn rodada_grava_biblioteca_e_apaga_para_a_lixeira() {
+        let dir = std::env::temp_dir().join(format!("motor-cur-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let m = Motor::abrir(crate::Locais::em(&dir.join("dados"))).unwrap();
+        let (colecao, prontos) = (dir.join("flacs"), dir.join("Prontos"));
+        let faixa = colecao.join("Banda").join("Disco").join("01.flac");
+        std::fs::create_dir_all(faixa.parent().unwrap()).unwrap();
+        std::fs::write(&faixa, b"x").unwrap();
+        std::fs::create_dir_all(&prontos).unwrap();
+        m.mudar_config(|c| {
+            c.esteira.colecao = colecao.clone();
+            c.esteira.prontos = prontos.clone();
+        })
+        .unwrap();
+        let r = m.curar(false).unwrap();
+        assert!(r.biblioteca_gravada, "{r:?}");
+        assert!(prontos.join(curadoria::AUDIOFILO).join(biblioteca::NOME).exists());
+        assert!(r.remocao.is_some_and(|x| x.removidos.is_empty()));
+        assert!(m.curadoria_ultima().is_some());
+        let para = m.apagar_album(std::slice::from_ref(&faixa)).unwrap();
+        assert!(para.starts_with(dir.join(curadoria::LIXEIRA)) && !faixa.exists());
+        assert!(m.apagar_album(&[faixa]).is_err());
+        drop(m);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

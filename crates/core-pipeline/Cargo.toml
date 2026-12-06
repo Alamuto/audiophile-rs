@@ -30,6 +30,8 @@ unicode-normalization = "0.1"
 sha1_smol = "1"
 # ranqueamento da busca (porte das expressões do Python); MIT OR Apache-2.0
 regex = "1"
+# biblioteca.json comprimido para o celular (curadoria); MIT OR Apache-2.0
+flate2 = "1"
 # Opus (libopus 1.3.1 traduzida para Rust); BSD-3-Clause
 unsafe-libopus = "0.2"
 # reamostragem para 48 kHz (Opus); MIT

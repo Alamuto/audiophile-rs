@@ -132,3 +132,22 @@ não ser barrado pelo servidor).
 (mínimo 1).
 - a) 6 h **(atual)**
 - b) Outro valor
+
+## G. Curadoria (R4.7)
+
+**21. Playlists e estatísticas do Dopamine.** O Audiophile agora é o player do PC; a ponte usa as
+playlists e as contagens do próprio app (e as `.m3u` da coleção). As do Dopamine não são mais lidas.
+- a) Só o app e a coleção **(atual)**
+- b) Ler também a pasta de playlists do Dopamine (transição)
+- c) Importar uma vez o histórico e as playlists do Dopamine para o app
+
+**22. Playlist nova feita no celular.** Entra como playlist do app (no Python virava um `.m3u` na pasta
+do Dopamine).
+- a) No app **(atual)**
+- b) Num `.m3u` na coleção
+
+**23. Lixeira dos FLAC apagados.** Como no Python, fica ao lado dos prontos. Se os prontos estiverem em
+outro disco que a coleção, apagar um álbum copia os FLAC para lá (mais lento, e ocupa o outro disco por 30
+dias).
+- a) Ao lado dos prontos, como o Python **(atual)**
+- b) Ao lado da coleção (mesmo disco, instantâneo), e só os Opus ao lado dos prontos

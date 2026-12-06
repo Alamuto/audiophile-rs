@@ -54,6 +54,8 @@ uso:
   audiophile esteira aceitar ID   aceita o que está na quarentena e segue
   audiophile esteira cancelar ID  cancela
   audiophile esteira revisar ID [N... | todas | descartar]
+                                  metadados incertos do pedido: sem mais nada lista; com números
+                                  (ou todas) grava esses e descarta os outros; descartar joga fora
   audiophile esteira pedir [--auto] [--wishlist] [--artista|--faixa] [--com-perdas] TERMO...
                                   busca no Soulseek e ranqueia (--auto baixa se a confiança for alta)
   audiophile esteira candidatos ID  os candidatos da busca
@@ -63,8 +65,10 @@ uso:
   audiophile esteira melhorar PASTA [ÁLBUM] [--wishlist]   busca uma versão de qualidade maior
   audiophile esteira completar PASTA [ÁLBUM]  pede as faixas que faltam (MusicBrainz)
   audiophile esteira faltando ARTISTA  álbuns de estúdio que a coleção não tem (MusicBrainz)
-                                  metadados incertos do pedido: sem mais nada lista; com números
-                                  (ou todas) grava esses e descarta os outros; descartar joga fora
+  audiophile curadoria [confirmar] uma rodada: remoção propagada, biblioteca.json, estatísticas,
+                                  playlists com o celular, limpeza das lixeiras (confirmar: tira a
+                                  trava de muita coisa de uma vez)
+  audiophile curadoria apagar PASTA|ARQUIVO...  apaga um álbum para a lixeira (30 dias)
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
       --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
@@ -554,6 +558,7 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
                 Ok(ExitCode::from(1))
             });
         }
+        "curadoria" => return curadoria(&m, params),
         "diagnostico" | "diagnóstico" => {
             let saida = params
                 .first()
@@ -943,6 +948,97 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         println!("  {l}");
     }
     esteira(m, &["ver".into(), id])
+}
+
+/// `audiophile curadoria`: uma rodada agora, ou apagar um álbum para a lixeira.
+fn curadoria(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
+    if m.config().esteira.colecao.as_os_str().is_empty() {
+        eprintln!("escolha a coleção da esteira em [esteira] colecao, no config.toml");
+        return Ok(ExitCode::from(2));
+    }
+    match params.first().map(String::as_str) {
+        Some("apagar") if params.len() > 1 => {
+            let mut faixas = Vec::new();
+            for a in &params[1..] {
+                let p = std::path::absolute(a)?;
+                if p.is_dir() {
+                    faixas.extend(core_pipeline::arquivos::audio_em(&p));
+                } else {
+                    faixas.push(p);
+                }
+            }
+            let para = m.apagar_album(&faixas)?;
+            println!("{} faixa(s) na lixeira: {}", faixas.len(), para.display());
+            println!("os Opus saem dos prontos na próxima rodada (audiophile curadoria)");
+        }
+        None | Some("confirmar") | Some("rodar") => {
+            let r = m.curar(params.first().is_some_and(|p| p == "confirmar"))?;
+            if m.config().esteira.prontos.as_os_str().is_empty() {
+                println!("sem pasta de prontos ([esteira] prontos): só a limpeza das lixeiras");
+            }
+            if let Some(x) = &r.remocao {
+                if !x.bloqueio.is_empty() {
+                    println!("remoção: {}", x.bloqueio);
+                }
+                println!(
+                    "remoção: {} tirado(s), {} esperando a segunda rodada",
+                    x.removidos.len(),
+                    x.esperando
+                );
+                for p in x.pastas().iter().take(10) {
+                    println!("    {}", p.display());
+                }
+                for err in &x.erros {
+                    println!("  ! {err}");
+                }
+            }
+            println!(
+                "biblioteca.json: {}",
+                if r.biblioteca_gravada {
+                    "gravado"
+                } else {
+                    "sem mudança"
+                }
+            );
+            println!(
+                "estatisticas-pc.json: {}",
+                if r.estatisticas_gravadas {
+                    "gravado"
+                } else {
+                    "sem mudança"
+                }
+            );
+            if let Some(p) = &r.playlists {
+                println!(
+                    "playlists: {} gravada(s), {} igual(is), {} removida(s), {} faixa(s) ainda sem Opus",
+                    p.gravadas.len(),
+                    p.iguais,
+                    p.removidas.len(),
+                    p.faltando
+                );
+                for x in &p.importadas {
+                    println!("    do celular para o arquivo: {x}");
+                }
+                for x in &p.para_o_app {
+                    println!("    do celular para o app: {} ({} faixas)", x.nome, x.faixas.len());
+                }
+                for err in &p.erros {
+                    println!("  ! {err}");
+                }
+            }
+            if r.limpos > 0 {
+                println!("lixeiras: {} item(ns) com mais de 30 dias apagado(s)", r.limpos);
+            }
+            for err in &r.erros {
+                println!("  ! {err}");
+            }
+        }
+        _ => {
+            eprint!("{AJUDA}");
+            return Ok(ExitCode::from(2));
+        }
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 /// Os candidatos de uma busca, o melhor primeiro.

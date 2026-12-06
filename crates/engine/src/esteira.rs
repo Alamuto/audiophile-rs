@@ -40,7 +40,18 @@ pub enum Comando {
     Melhorar(PathBuf, Option<String>, bool),
     /// Pede as faixas que faltam num álbum da coleção (pelo MusicBrainz).
     CompletarAlbum(PathBuf, Option<String>),
+    /// Uma rodada da curadoria agora (`true`: o usuário confirmou a remoção retida). R4.7.
+    Curar(bool),
 }
+
+/// De quanto em quanto tempo a curadoria roda sozinha (como a atualização da biblioteca do Python).
+const CURAR_A_CADA: Duration = Duration::from_secs(600);
+
+/// Estados em que há trabalho (o PC não suspende).
+const OCUPADO: &[core_pipeline::estados::Estado] = {
+    use core_pipeline::estados::Estado::*;
+    &[Buscando, NaFila, Baixando, Verificando, Importando, Convertendo]
+};
 
 /// Um pedido de busca com dono (o [`PedidoDeBusca`] empresta).
 #[derive(Debug, Clone, Default)]
@@ -160,12 +171,13 @@ fn registrar<E: std::fmt::Display>(o_que: &str, r: Result<Pedido, E>) -> Option<
     None
 }
 
-fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
+fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
     match e.retomar() {
         Ok(0) => {}
         Ok(n) => tracing::info!("esteira: {n} pedido(s) retomado(s)"),
         Err(err) => warn!("esteira: não deu para retomar: {err}"),
     }
+    let mut curada: Option<Instant> = None;
     loop {
         let cmd = match rx.recv_timeout(Duration::from_secs(1)) {
             Ok(c) => Some(c),
@@ -219,6 +231,13 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
                 }
                 None
             }
+            Some(Comando::Curar(confirmar)) => {
+                if let Err(err) = motor.curar(confirmar) {
+                    warn!("curadoria: {err}");
+                }
+                curada = Some(Instant::now());
+                None
+            }
             Some(Comando::CompletarAlbum(pasta, album)) => {
                 match album_da_pasta(&pasta, album.as_deref()) {
                     Some(a) => {
@@ -237,6 +256,14 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>) {
         }
         // buscas que fecharam, downloads que terminaram ou falharam, wishlist vencida
         e.tique();
+        let ocupado = e.pedidos.listar(OCUPADO, 1).is_ok_and(|v| !v.is_empty());
+        motor.manter_acordado(ocupado);
+        if curada.is_none_or(|t| t.elapsed() >= CURAR_A_CADA) {
+            curada = Some(Instant::now());
+            if let Err(err) = motor.curar(false) {
+                warn!("curadoria: {err}");
+            }
+        }
         match e.juntar_soltos(Instant::now(), false) {
             Ok(novos) => {
                 for p in novos {
@@ -283,9 +310,13 @@ impl Motor {
         }));
         let controle = e.controle();
         let (tx, rx) = std::sync::mpsc::channel();
-        std::thread::Builder::new()
-            .name("esteira".into())
-            .spawn(move || rodar(e, rx))?;
+        std::thread::Builder::new().name("esteira".into()).spawn({
+            let motor = self.clone();
+            move || {
+                rodar(e, rx, motor.clone());
+                motor.manter_acordado(false); // mesma linha que pediu
+            }
+        })?;
         *g = Some(Ligada { tx, controle });
         Ok(true)
     }

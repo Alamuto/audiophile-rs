@@ -6,6 +6,7 @@ pub mod arquivos;
 pub mod busca;
 pub mod conversao;
 pub mod cue;
+pub mod curadoria;
 pub mod espectro;
 pub mod estados;
 pub mod esteira;

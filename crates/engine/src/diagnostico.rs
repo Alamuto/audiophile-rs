@@ -40,6 +40,9 @@ pub enum ErroDiagnostico {
     Motor(#[from] crate::Erro),
 }
 
+/// Pedidos da esteira que entram no pacote.
+const LIMITE_PEDIDOS: usize = 200;
+
 /// Monta o pacote em `saida` e devolve o caminho.
 pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     if let Some(pai) = saida.parent() {
@@ -72,6 +75,44 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     });
     z.start_file("resumo.json", op)?;
     z.write_all(serde_json::to_string_pretty(&resumo).unwrap_or_default().as_bytes())?;
+
+    // a esteira (R4.7): os últimos pedidos, a última rodada da curadoria e o "PC acordado"
+    let pedidos: Vec<serde_json::Value> = motor
+        .pedidos(LIMITE_PEDIDOS)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|p| {
+            let mut laudo = p.laudo.clone();
+            // os níveis do espectro (512 números por faixa) só servem para a tela desenhar
+            if let Some(arqs) = laudo.pointer_mut("/espectro/arquivos").and_then(|v| v.as_array_mut()) {
+                for a in arqs {
+                    if let Some(o) = a.as_object_mut() {
+                        o.remove("niveis");
+                    }
+                }
+            }
+            serde_json::json!({
+                "id": p.id, "tipo": format!("{:?}", p.tipo), "origem": p.origem, "estado": p.estado.chave(),
+                "titulo": p.titulo, "pasta_fonte": p.pasta_fonte, "pasta_album": p.pasta_album,
+                "erro": p.erro, "tentativas": p.tentativas, "consulta": p.consulta,
+                "criado": p.criado, "atualizado": p.atualizado, "laudo": laudo,
+            })
+        })
+        .collect();
+    z.start_file("esteira/pedidos.json", op)?;
+    z.write_all(serde_json::to_string_pretty(&pedidos).unwrap_or_default().as_bytes())?;
+    z.start_file("esteira/curadoria.json", op)?;
+    z.write_all(
+        serde_json::to_string_pretty(&motor.curadoria_ultima())
+            .unwrap_or_default()
+            .as_bytes(),
+    )?;
+    z.start_file("esteira/pc-acordado.json", op)?;
+    let acordado = serde_json::json!({
+        "manter_acordado": motor.config().esteira.manter_acordado,
+        "ativo": motor.acordado(),
+    });
+    z.write_all(acordado.to_string().as_bytes())?;
 
     let dir_logs = motor.locais().logs();
     if let Ok(entradas) = std::fs::read_dir(&dir_logs) {

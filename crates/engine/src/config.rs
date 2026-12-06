@@ -74,6 +74,18 @@ pub struct Esteira {
     pub contato_musicbrainz: String,
     /// De quantas em quantas horas a wishlist busca de novo o que não achou (R4.6).
     pub wishlist_horas: f64,
+    /// Álbum apagado da coleção sai dos prontos e do celular (o Opus vai para a lixeira, 30 dias). R4.7.
+    pub remocao_propagada: bool,
+    /// `prontos/.audiofilo/biblioteca.json`, para o celular saber o que existe no PC.
+    pub biblioteca_json: bool,
+    /// Playlists do PC para `prontos/Playlists` e as do celular de volta.
+    pub playlists_celular: bool,
+    /// `prontos/.audiofilo/estatisticas-pc.json`: mais tocadas e favoritas do PC, para o celular.
+    pub estatisticas_pc: bool,
+    /// O PC não suspende enquanto há buscas, downloads e conversões.
+    pub manter_acordado: bool,
+    /// Pasta que vem do celular pelo Syncthing; vazio = `<pai dos prontos>/do-celular`, se existir.
+    pub do_celular: PathBuf,
 }
 
 impl Default for Esteira {
@@ -98,6 +110,12 @@ impl Default for Esteira {
             letras_online: true,
             contato_musicbrainz: String::new(),
             wishlist_horas: 6.0,
+            remocao_propagada: true,
+            biblioteca_json: true,
+            playlists_celular: true,
+            estatisticas_pc: true,
+            manter_acordado: true,
+            do_celular: PathBuf::new(),
         }
     }
 }

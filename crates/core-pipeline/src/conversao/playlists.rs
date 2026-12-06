@@ -41,12 +41,12 @@ pub fn achar(raiz: &Path, recursivo: bool, excluir: Option<&Path>) -> Vec<PathBu
 
 /// Como gravar de volta: UTF-8, ou Windows-1252 para um `.m3u` que estava nela.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Codificacao {
+pub(crate) enum Codificacao {
     Utf8,
     Cp1252,
 }
 
-fn ler(p: &Path) -> std::io::Result<(Vec<String>, Codificacao)> {
+pub(crate) fn ler(p: &Path) -> std::io::Result<(Vec<String>, Codificacao)> {
     let b = std::fs::read(p)?;
     let utf8 = std::str::from_utf8(b.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&b)).is_ok();
     let cod = if utf8 || extensao(p) == "m3u8" {
@@ -57,7 +57,7 @@ fn ler(p: &Path) -> std::io::Result<(Vec<String>, Codificacao)> {
     Ok((crate::cue::texto(&b).lines().map(str::to_owned).collect(), cod))
 }
 
-fn em_cp1252(s: &str) -> Vec<u8> {
+pub(crate) fn em_cp1252(s: &str) -> Vec<u8> {
     s.chars()
         .map(|c| match u32::from(c) {
             n @ (0..0x80 | 0xA0..=0xFF) => n as u8,
@@ -70,7 +70,7 @@ fn em_cp1252(s: &str) -> Vec<u8> {
 }
 
 /// `alvo` relativo à pasta `base` (como o `os.path.relpath`); `None` em unidades diferentes.
-fn relativo(alvo: &Path, base: &Path) -> Option<PathBuf> {
+pub(crate) fn relativo(alvo: &Path, base: &Path) -> Option<PathBuf> {
     let partes = |p: &Path| -> Vec<String> {
         let abs = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
         let mut v: Vec<String> = Vec::new();
