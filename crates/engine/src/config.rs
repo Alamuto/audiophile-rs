@@ -77,6 +77,16 @@ pub struct Interface {
     pub acento: String,
     /// Escala do texto da interface (0,9 a 1,2).
     pub tamanho_texto: f32,
+    /// A parte tocada da linha do tempo ondula enquanto toca (Dopamine: `showWaveProgress`).
+    pub barra_onda: bool,
+    /// Linha do tempo e volume mais grossos, mais fáceis de pegar (`useThickSliders`).
+    pub barras_grossas: bool,
+    /// Visualizador do som na barra de reprodução (`showAudioVisualizer`).
+    pub visualizador: bool,
+    /// `chamas`, `linhas` ou `barras` (`audioVisualizerStyle`).
+    pub visualizador_estilo: String,
+    /// Quadros por segundo do visualizador: 10, 30 ou 60 (`audioVisualizerFrameRate`).
+    pub visualizador_fps: u32,
 }
 
 /// Como as listas da coleção aparecem (Dopamine: `albumCoverSize`, `useCompactTrackListView`,
@@ -168,6 +178,11 @@ impl Default for Interface {
             botao_parar: false,
             acento: String::new(),
             tamanho_texto: 1.0,
+            barra_onda: true,
+            barras_grossas: false,
+            visualizador: true,
+            visualizador_estilo: "chamas".into(),
+            visualizador_fps: 30,
         }
     }
 }

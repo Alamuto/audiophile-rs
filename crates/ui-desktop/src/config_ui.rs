@@ -96,6 +96,9 @@ pub enum Chave {
     EsconderDuplicadas,
     PularParaTocando,
     LembrarRolagem,
+    BarraOnda,
+    BarrasGrossas,
+    Visualizador,
     /// Coluna visível na lista de faixas (chave de `COLUNAS`).
     Coluna(&'static str),
     /// Tela da coleção visível na lateral (`albuns`, `artistas`…).
@@ -123,6 +126,9 @@ impl Chave {
             Chave::EsconderDuplicadas => c.biblioteca.esconder_duplicadas,
             Chave::PularParaTocando => c.vista.pular_para_tocando,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem,
+            Chave::BarraOnda => c.interface.barra_onda,
+            Chave::BarrasGrossas => c.interface.barras_grossas,
+            Chave::Visualizador => c.interface.visualizador,
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
         }
@@ -152,6 +158,9 @@ impl Chave {
             Chave::EsconderDuplicadas => c.biblioteca.esconder_duplicadas = v,
             Chave::PularParaTocando => c.vista.pular_para_tocando = v,
             Chave::LembrarRolagem => c.vista.lembrar_rolagem = v,
+            Chave::BarraOnda => c.interface.barra_onda = v,
+            Chave::BarrasGrossas => c.interface.barras_grossas = v,
+            Chave::Visualizador => c.interface.visualizador = v,
             Chave::Coluna(k) => {
                 c.vista.colunas_faixas.retain(|x| x != k);
                 if v {
@@ -337,6 +346,10 @@ pub enum AcaoConfig {
     AbrirTemas,
     /// `pequena`, `media` ou `grande`.
     Capa(&'static str),
+    /// Estilo do visualizador (`chamas`, `linhas`, `barras`).
+    EstiloVis(&'static str),
+    /// Quadros por segundo do visualizador.
+    FpsVis(u32),
 }
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
@@ -696,6 +709,14 @@ impl Casca {
                 }
                 Err(e) => self.avisar(format!("Não deu para criar o pacote: {e}"), true),
             },
+            AcaoConfig::EstiloVis(e) => {
+                let e = (*e).to_owned();
+                let _ = self.motor.mudar_config(|c| c.interface.visualizador_estilo = e);
+            }
+            AcaoConfig::FpsVis(f) => {
+                let f = *f;
+                let _ = self.motor.mudar_config(|c| c.interface.visualizador_fps = f);
+            }
             AcaoConfig::Capa(t) => {
                 let t = (*t).to_owned();
                 let _ = self.motor.mudar_config(|c| c.vista.capa = t);

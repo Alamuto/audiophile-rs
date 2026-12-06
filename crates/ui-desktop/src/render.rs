@@ -28,6 +28,7 @@ mod mini;
 mod playlists;
 mod servicos;
 mod tocando;
+pub(crate) mod visual;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
 
@@ -666,6 +667,11 @@ impl Casca {
             .arrastando_busca
             .map_or(self.inst.posicao, |f| f as f64 * dur.unwrap_or(0.0));
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
+        self.tique_da_barra(tocando, cx);
+        let (onda_ligada, grossas) = {
+            let i = &self.motor.config().interface;
+            (i.barra_onda, i.barras_grossas)
+        };
 
         // título com crossfade: o anterior sobe e some, o novo vem de baixo
         let tt = self.v("titulo", 1.0);
@@ -745,6 +751,7 @@ impl Casca {
                     })),
             )
             .child(textos)
+            .when_some(self.visualizador(v, cx), |d, e| d.child(e))
             .when_some(amei, |d, c| d.child(c));
 
         // controles
@@ -861,7 +868,19 @@ impl Casca {
         let hb = self
             .v("h_busca", 0.0)
             .max(if self.arrastando_busca.is_some() { 1.0 } else { 0.0 });
-        let grossura = 4.0 + 2.0 * hb;
+        let base = if grossas { 7.0 } else { 4.0 };
+        let grossura = base + 2.0 * hb;
+        // a onda some (fica reta) na pausa e enquanto arrasta, e respira de volta ao tocar
+        let amp_alvo = if onda_ligada && tocando && self.arrastando_busca.is_none() {
+            1.0
+        } else {
+            0.0
+        };
+        self.alvo("onda", "gentle", amp_alvo);
+        let amp = self.v("onda", amp_alvo) * if grossas { 3.2 } else { 2.6 };
+        let com_onda = onda_ligada && amp > 0.05;
+        let fase = if self.reduzido { 0.0 } else { visual::fase_onda() };
+        let cor_onda = v.ac();
         let cel = self.busca_bounds.clone();
         let busca = div()
             .id("busca")
@@ -883,8 +902,20 @@ impl Casca {
                     .h(px(grossura))
                     .rounded_full()
                     .bg(hsla(com_alfa(v.p.text, 0.12)))
-                    .child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac())),
+                    .when(!com_onda, |d| {
+                        d.child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac()))
+                    }),
             )
+            .when(com_onda, |d| {
+                d.child(
+                    canvas(
+                        |_, _, _| {},
+                        move |b, _, w, _| visual::pintar_onda(b, frac, grossura, amp, fase, cor_onda, w),
+                    )
+                    .absolute()
+                    .size_full(),
+                )
+            })
             .child(
                 div()
                     .absolute()
@@ -990,6 +1021,7 @@ impl Casca {
         };
         let hv = self.v("h_vol", 0.0).max(if self.arrastando_volume { 1.0 } else { 0.0 });
         let celv = self.volume_bounds.clone();
+        let base_vol = if grossas { 7.0 } else { 4.0 };
         let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, "Sem som", v, cx, Acao::AlternarMudo);
         let volume = div()
             .id("volume")
@@ -1007,8 +1039,8 @@ impl Casca {
                     .absolute()
                     .left_0()
                     .right_0()
-                    .top(px(9.0 - (2.0 + hv)))
-                    .h(px(4.0 + 2.0 * hv))
+                    .top(px(9.0 - (base_vol / 2.0 + hv)))
+                    .h(px(base_vol + 2.0 * hv))
                     .rounded_full()
                     .bg(hsla(com_alfa(v.p.text, 0.12)))
                     .child(div().h_full().w(relative(vol)).rounded_full().bg(hsla(cor::misturar(

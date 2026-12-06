@@ -919,10 +919,15 @@ impl Casca {
             cx,
         );
         let pacotes = self.linhas_pacotes(v, cx);
+        let barra = self.linhas_barra(v, cx);
         vec![
             Bloco {
                 titulo: "Tema",
                 linhas: vec![tema, cor, destaque, tamanho, mov],
+            },
+            Bloco {
+                titulo: "Barra de reprodução",
+                linhas: barra,
             },
             Bloco {
                 titulo: "Pacote de tema",
@@ -1537,6 +1542,88 @@ impl Casca {
     }
 
     /// Como as listas aparecem: capas, linhas, colunas, busca, repetidas, rolagem.
+    fn linhas_barra(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let cfg = self.motor.config();
+        let onda = self.op_cfg(
+            "cfg_onda",
+            "waves",
+            "Onda na linha do tempo",
+            "A parte já tocada ondula enquanto a música toca e fica reta na pausa",
+            Chave::BarraOnda,
+            v,
+            cx,
+        );
+        let grossas = self.op_cfg(
+            "cfg_grossas",
+            "sliders-horizontal",
+            "Barras grossas",
+            "Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse",
+            Chave::BarrasGrossas,
+            v,
+            cx,
+        );
+        let vis = self.op_cfg(
+            "cfg_vis",
+            "audio-lines",
+            "Visualizador",
+            "O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo",
+            Chave::Visualizador,
+            v,
+            cx,
+        );
+        let mut linhas = vec![onda, grossas, vis];
+        if cfg.interface.visualizador {
+            let icones = ["flame", "activity", "chart-no-axes-column"];
+            let op: Vec<(&'static str, &'static str)> = crate::render::visual::ESTILOS_VIS
+                .iter()
+                .zip(icones)
+                .map(|((_, r), i)| (i, *r))
+                .collect();
+            let i_est = crate::render::visual::ESTILOS_VIS
+                .iter()
+                .position(|(k, _)| *k == cfg.interface.visualizador_estilo)
+                .unwrap_or(0);
+            let ac = crate::render::visual::ESTILOS_VIS
+                .iter()
+                .map(|(k, _)| c(AcaoConfig::EstiloVis(k)))
+                .collect();
+            let seg = self
+                .segmentos("vis_estilo", &op, i_est, 104.0, ac, v, cx)
+                .into_any_element();
+            linhas.push(self.linha_cfg(
+                "cfg_vis_estilo",
+                "palette",
+                "Estilo do visualizador",
+                "Chamas espelhadas, um contorno suave ou barras",
+                Some(seg),
+                None,
+                v,
+                cx,
+            ));
+            const FPS: [(u32, &str); 3] = [(10, "10"), (30, "30"), (60, "60")];
+            let i_fps = FPS
+                .iter()
+                .position(|(f, _)| *f == cfg.interface.visualizador_fps)
+                .unwrap_or(1);
+            let op: Vec<(&'static str, &'static str)> = FPS.iter().map(|(_, r)| ("gauge", *r)).collect();
+            let ac = FPS.iter().map(|(f, _)| c(AcaoConfig::FpsVis(*f))).collect();
+            let seg = self
+                .segmentos("vis_fps", &op, i_fps, 72.0, ac, v, cx)
+                .into_any_element();
+            linhas.push(self.linha_cfg(
+                "cfg_vis_fps",
+                "gauge",
+                "Quadros por segundo",
+                "Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria",
+                Some(seg),
+                None,
+                v,
+                cx,
+            ));
+        }
+        linhas
+    }
+
     fn linhas_listas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let cfg = self.motor.config();
         const CAPAS: [(&str, &str); 3] = [("pequena", "Pequenas"), ("media", "Médias"), ("grande", "Grandes")];

@@ -1404,8 +1404,9 @@ fn saida(n: &Nucleo) {
         }
 
         eq.processar(&mut bloco);
-        rampa.processar(&mut bloco, f.canais);
+        // o visualizador mede antes do volume: o desenho não encolhe com o som baixo
         n.espectro.lock().unwrap().0.alimentar(&bloco, f.canais);
+        rampa.processar(&mut bloco, f.canais);
         let intacta = faixa.as_ref().is_some_and(|x| x.intacta);
         let bitperfect = f.exclusivo && intacta && !eq.ativo() && rampa.parada_em(1.0);
         if let Err(e) = d.escrever(&bloco, !bitperfect) {

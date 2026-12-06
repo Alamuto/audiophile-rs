@@ -28,6 +28,9 @@ use crate::sessao::Sessao;
 use crate::sons::{Som, Sons};
 use crate::tokens::{Papeis, t};
 
+/// Quantas bandas o visualizador mede (espelhadas no estilo "chamas").
+pub const BANDAS_VIS: usize = 28;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Tela {
     Inicio,
@@ -444,6 +447,9 @@ pub struct Casca {
     /// colunas das grades no último quadro (para as setas para cima e para baixo)
     pub colunas: HashMap<Tela, usize>,
     pub tique_agendado: bool,
+    /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
+    pub espectro: Vec<f32>,
+    pub espectro_t: Option<Instant>,
 
     // R2.5
     pub listas: crate::listas::Listas,
@@ -753,6 +759,8 @@ impl Casca {
             cursor_visivel: false,
             colunas: HashMap::new(),
             tique_agendado: false,
+            espectro: vec![0.0; BANDAS_VIS],
+            espectro_t: None,
             listas: crate::listas::Listas {
                 sel: (sessao.playlist > 0).then_some(sessao.playlist),
                 semente: crate::listas::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,

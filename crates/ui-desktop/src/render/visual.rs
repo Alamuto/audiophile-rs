@@ -1,0 +1,260 @@
+//! Efeitos da barra de reprodução (R2.7c): a onda da linha do tempo e o visualizador do som
+//! (Dopamine: `showWaveProgress`, `showAudioVisualizer`, `audioVisualizerStyle`).
+
+use std::f32::consts::TAU;
+use std::time::{Duration, Instant};
+
+use gpui_kit::{Bounds, PathBuilder, Pixels, Point, fill, linear_color_stop, linear_gradient};
+
+use super::*;
+use crate::app::BANDAS_VIS;
+
+/// Estilos do visualizador, na ordem em que o clique alterna.
+pub const ESTILOS_VIS: [(&str, &str); 3] = [("chamas", "Chamas"), ("linhas", "Linhas"), ("barras", "Barras")];
+
+/// Comprimento de uma ondulação da linha do tempo, em px.
+const ONDA_PASSO: f32 = 22.0;
+/// Quantas ondulações passam por segundo (a onda anda para a direita, como a música).
+const ONDA_HZ: f32 = 0.9;
+
+pub fn rotulo_estilo(estilo: &str) -> &'static str {
+    ESTILOS_VIS
+        .iter()
+        .find(|(k, _)| *k == estilo)
+        .map_or("Chamas", |(_, r)| r)
+}
+
+impl Casca {
+    /// Mede o que está saindo e suaviza (sobe em ~30 ms, desce em ~180 ms). Devolve se ainda há
+    /// movimento, para a barra pedir outro quadro.
+    pub(super) fn atualizar_espectro(&mut self, tocando: bool) -> bool {
+        let agora = Instant::now();
+        let dt = self
+            .espectro_t
+            .map_or(1.0 / 30.0, |t| agora.duration_since(t).as_secs_f32())
+            .min(0.25);
+        self.espectro_t = Some(agora);
+        let novo = if tocando {
+            // o motor dá de −70 a 0 dB; música vive entre −60 e −6, então esse trecho ocupa a altura
+            self.player
+                .espectro(BANDAS_VIS)
+                .into_iter()
+                .map(|b| ((b * 70.0 - 10.0) / 54.0).clamp(0.0, 1.0))
+                .collect()
+        } else {
+            vec![0.0; BANDAS_VIS]
+        };
+        let (sobe, desce) = (1.0 - (-dt / 0.03).exp(), 1.0 - (-dt / 0.18).exp());
+        let mut maior = 0.0f32;
+        for (s, n) in self.espectro.iter_mut().zip(novo) {
+            let k = if n > *s { sobe } else { desce };
+            *s += (n - *s) * k;
+            maior = maior.max(*s);
+        }
+        tocando || maior > 0.004
+    }
+
+    /// O visualizador pequeno ao lado do título: um clique troca o estilo.
+    pub(super) fn visualizador(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let cfg = self.motor.config();
+        let tocando = self.inst.estado == core_audio::player::Estado::Tocando;
+        // na pausa ele se recolhe (e devolve o espaço ao título); ao tocar, abre de novo
+        let mostrar = cfg.interface.visualizador && self.atual.is_some() && tocando;
+        self.alvo("vis_w", "gentle", if mostrar { 1.0 } else { 0.0 });
+        let aberto = self.v("vis_w", 0.0).clamp(0.0, 1.0);
+        if aberto < 0.01 {
+            return None;
+        }
+        let estilo = cfg.interface.visualizador_estilo.clone();
+        let bandas = self.espectro.clone();
+        let (acento, fundo) = (v.acento, v.p.surface);
+        let hv = self.v("h_vis", 0.0);
+        let dica: SharedString = format!("Visualizador · {} (clique troca)", rotulo_estilo(&estilo)).into();
+        Some(
+            div()
+                .id("visualizador")
+                .w(px(84.0 * aberto))
+                .h(px(34.0))
+                .flex_none()
+                .opacity(aberto)
+                .overflow_hidden()
+                .rounded(px(t().raio.small))
+                .bg(hsla(com_alfa(v.p.text, 0.04 * hv)))
+                .cursor_pointer()
+                .child(
+                    canvas(
+                        |_, _, _| {},
+                        move |b, _, w, _| pintar_visualizador(b, &bandas, &estilo, acento, fundo, w),
+                    )
+                    // largura fixa: ao recolher, a caixa corta o desenho em vez de espremê-lo
+                    .w(px(84.0))
+                    .h_full(),
+                )
+                .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
+                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    me.alvo("h_vis", "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(cx.listener(|me, _, _, cx| {
+                    let atual = me.motor.config().interface.visualizador_estilo.clone();
+                    let i = ESTILOS_VIS.iter().position(|(k, _)| *k == atual).unwrap_or(0);
+                    let novo = ESTILOS_VIS[(i + 1) % ESTILOS_VIS.len()].0.to_string();
+                    let _ = me.motor.mudar_config(|c| c.interface.visualizador_estilo = novo);
+                    cx.notify();
+                }))
+                .into_any_element(),
+        )
+    }
+
+    /// Pede o próximo quadro da barra quando a onda ou o visualizador estão mexendo.
+    pub(super) fn tique_da_barra(&mut self, tocando: bool, cx: &mut Context<Self>) {
+        let cfg = self.motor.config();
+        let mut passo: Option<Duration> = None;
+        if cfg.interface.visualizador && self.atual.is_some() && self.atualizar_espectro(tocando) {
+            let fps = cfg.interface.visualizador_fps.clamp(10, 60);
+            passo = Some(Duration::from_millis(1000 / fps as u64));
+        }
+        if cfg.interface.barra_onda && tocando && !self.reduzido {
+            let p = Duration::from_millis(33);
+            passo = Some(passo.map_or(p, |q| q.min(p)));
+        }
+        if let Some(p) = passo {
+            self.agendar_tique(p, cx);
+        }
+    }
+}
+
+fn x0(b: &Bounds<Pixels>) -> f32 {
+    f32::from(b.origin.x)
+}
+fn y0(b: &Bounds<Pixels>) -> f32 {
+    f32::from(b.origin.y)
+}
+fn pt(x: f32, y: f32) -> Point<Pixels> {
+    point(px(x), px(y))
+}
+
+/// A parte tocada da linha do tempo como uma senoide; `amp` 0 a deixa reta (pausa, arrasto).
+#[allow(clippy::too_many_arguments)]
+pub fn pintar_onda(b: Bounds<Pixels>, frac: f32, grossura: f32, amp: f32, fase: f32, cor: Hsla, w: &mut Window) {
+    let largura = f32::from(b.size.width) * frac;
+    if largura < 0.5 {
+        return;
+    }
+    let meio = y0(&b) + f32::from(b.size.height) / 2.0;
+    let raio = grossura / 2.0;
+    // pontas redondas: um círculo em cada extremo
+    for x in [x0(&b), x0(&b) + largura] {
+        let y = meio + amp * ((x - x0(&b)) / ONDA_PASSO * TAU - fase).sin();
+        w.paint_quad(
+            fill(
+                Bounds::new(pt(x - raio, y - raio), gpui_kit::size(px(grossura), px(grossura))),
+                cor,
+            )
+            .corner_radii(px(raio)),
+        );
+    }
+    let mut p = PathBuilder::stroke(px(grossura));
+    let passo = 2.0;
+    let n = (largura / passo).ceil() as usize;
+    for i in 0..=n {
+        let dx = (i as f32 * passo).min(largura);
+        // a onda nasce aos poucos nos primeiros px para não começar num degrau
+        let entrada = (dx / 10.0).min(1.0);
+        let y = meio + amp * entrada * (dx / ONDA_PASSO * TAU - fase).sin();
+        if i == 0 {
+            p.move_to(pt(x0(&b) + dx, y));
+        } else {
+            p.line_to(pt(x0(&b) + dx, y));
+        }
+    }
+    if let Ok(path) = p.build() {
+        w.paint_path(path, cor);
+    }
+}
+
+/// Fase atual da onda (segundos desde o início × velocidade).
+pub fn fase_onda() -> f32 {
+    (segundos_desde_inicio() * ONDA_HZ * TAU) % TAU
+}
+
+fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: Cor, fundo: Cor, w: &mut Window) {
+    let (lx, ly) = (x0(&b), y0(&b));
+    let (larg, alt) = (f32::from(b.size.width), f32::from(b.size.height));
+    let pe = 3.0; // respiro em cima e embaixo
+    let util = alt - pe * 2.0;
+    let base = ly + alt - pe;
+    match estilo {
+        "barras" => {
+            let n = bandas.len().min(14);
+            let vao = 2.0;
+            let bw = (larg - vao * (n as f32 - 1.0)) / n as f32;
+            for i in 0..n {
+                // junta as bandas de duas em duas (14 barras largas leem melhor que 28 finas)
+                let a = bandas.get(i * 2).copied().unwrap_or(0.0);
+                let c = bandas.get(i * 2 + 1).copied().unwrap_or(0.0);
+                let h = (a.max(c) * util).max(2.0);
+                let x = lx + i as f32 * (bw + vao);
+                let cor = hsla(com_alfa(acento, 0.45 + 0.55 * a.max(c)));
+                w.paint_quad(
+                    fill(Bounds::new(pt(x, base - h), gpui_kit::size(px(bw), px(h))), cor).corner_radii(px(1.5)),
+                );
+            }
+        }
+        "linhas" => {
+            // contorno suave pelos topos, espelhado do centro (graves no meio)
+            let n = bandas.len();
+            let centro = lx + larg / 2.0;
+            let dx = larg / 2.0 / (n as f32 - 1.0).max(1.0);
+            let topo = |i: usize| base - bandas[i] * util;
+            for lado in [-1.0f32, 1.0] {
+                let mut p = PathBuilder::stroke(px(1.6));
+                p.move_to(pt(centro, topo(0)));
+                for i in 1..n {
+                    let (xa, ya) = (centro + lado * dx * (i - 1) as f32, topo(i - 1));
+                    let (xb, yb) = (centro + lado * dx * i as f32, topo(i));
+                    p.curve_to(pt((xa + xb) / 2.0, (ya + yb) / 2.0), pt(xa, ya));
+                    if i == n - 1 {
+                        p.line_to(pt(xb, yb));
+                    }
+                }
+                if let Ok(path) = p.build() {
+                    w.paint_path(path, hsla(com_alfa(acento, 0.95)));
+                }
+            }
+            // linha de base fininha, para o desenho não flutuar no silêncio
+            w.paint_quad(fill(
+                Bounds::new(pt(lx, base - 0.5), gpui_kit::size(px(larg), px(1.0))),
+                hsla(com_alfa(acento, 0.25)),
+            ));
+        }
+        _ => {
+            // chamas: barras espelhadas do centro com degradê do fundo para o acento, sobrepostas
+            let n = bandas.len();
+            let bw = larg / (n as f32 * 2.0);
+            let centro = lx + larg / 2.0;
+            let topo_cor = hsla(com_alfa(cor::misturar(fundo, acento, 0.15), 0.15));
+            for (i, &b) in bandas.iter().enumerate() {
+                let h = b * util;
+                if h < 0.5 {
+                    continue;
+                }
+                let grad = linear_gradient(
+                    180.0,
+                    linear_color_stop(topo_cor, 0.0),
+                    linear_color_stop(hsla(com_alfa(acento, 0.85)), 0.8),
+                );
+                for x in [centro - bw / 2.0 - i as f32 * bw, centro - bw / 2.0 + i as f32 * bw] {
+                    if i == 0 && x < centro - bw {
+                        continue;
+                    }
+                    let alarga = bw * 0.6;
+                    w.paint_quad(fill(
+                        Bounds::new(pt(x - alarga, base - h), gpui_kit::size(px(bw + alarga * 2.0), px(h))),
+                        grad,
+                    ));
+                }
+            }
+        }
+    }
+}

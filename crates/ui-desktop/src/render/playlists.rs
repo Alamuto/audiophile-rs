@@ -333,9 +333,11 @@ impl Casca {
                         self.executar(&cfg(AcaoConfig::Secao(Secao::Sistema)), window, cx);
                         self.executar(&cfg(AcaoConfig::Atalho(0)), window, cx);
                     }
-                    "cfg_busca" => self
-                        .busca_config
-                        .update(cx, |i, cx| i.set_value("crossfade", window, cx)),
+                    // `cfg_busca` ou `cfg_busca:texto`
+                    _ if q.starts_with("cfg_busca") => {
+                        let texto = q.split_once(':').map_or("crossfade", |(_, t)| t).to_owned();
+                        self.busca_config.update(cx, |i, cx| i.set_value(texto, window, cx));
+                    }
                     _ => {
                         // `cfg2_fim`: a seção rolada até o fim
                         let (n, fim) = q[3..].split_once('_').unwrap_or((&q[3..], ""));
