@@ -25,6 +25,20 @@ impl Fila {
         }
     }
 
+    /// Recoloca os envios concluídos gravados (os outros não voltam, como no Nicotine+).
+    pub fn carregar(&mut self, lista: Vec<Transferencia>) {
+        for mut t in lista {
+            if t.estado != EstadoTransf::Concluida {
+                continue;
+            }
+            t.id = self.proximo;
+            self.proximo += 1;
+            t.token = None;
+            t.velocidade = 0;
+            self.itens.insert(t.id, t);
+        }
+    }
+
     pub fn achar(&self, usuario: &str, caminho: &str) -> Option<IdTransf> {
         self.itens
             .values()
@@ -91,6 +105,8 @@ impl Fila {
                         adicionada: agora(),
                         token: None,
                         segundos: 0,
+                        atributos: Vec::new(),
+                        arquivo: None,
                     },
                 );
                 id

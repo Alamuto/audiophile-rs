@@ -95,7 +95,7 @@ pub struct Transferencia {
     pub usuario: String,
     /// caminho virtual (como está na rede)
     pub caminho: String,
-    /// envios: o arquivo real; downloads: o destino final
+    /// envios: o arquivo real; downloads: a pasta de destino
     pub local: PathBuf,
     pub tamanho: u64,
     /// bytes já transferidos (posição no arquivo)
@@ -109,6 +109,12 @@ pub struct Transferencia {
     pub token: Option<u32>,
     /// segundos gastos transferindo (soma das tentativas)
     pub segundos: u64,
+    /// atributos de áudio vindos da busca (downloads)
+    #[serde(default)]
+    pub atributos: Vec<(u32, u32)>,
+    /// downloads: o arquivo final, depois de concluído
+    #[serde(default)]
+    pub arquivo: Option<PathBuf>,
 }
 
 impl Transferencia {
@@ -288,6 +294,75 @@ pub async fn enviar_arquivo(
         }
     })
     .await;
+    Ok(())
+}
+
+/// Recebe o arquivo pela conexão F no incompleto: continua de onde parou (ou do zero, com
+/// `truncar`), diz a posição a quem envia e lê até o fim. `inicio` recebe a posição de partida.
+pub async fn receber_arquivo(
+    mut conexao: TcpStream,
+    incompleto: PathBuf,
+    tamanho: u64,
+    truncar: bool,
+    limite: Limite,
+    inicio: impl FnOnce(u64),
+    mut progresso: impl FnMut(u64, u64),
+) -> Result<(), Falha> {
+    use tokio::io::AsyncWriteExt as _;
+    if let Some(d) = incompleto.parent() {
+        tokio::fs::create_dir_all(d)
+            .await
+            .map_err(|e| Falha::PastaDestino(e.to_string()))?;
+    }
+    let mut f = tokio::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&incompleto)
+        .await
+        .map_err(|e| Falha::PastaDestino(e.to_string()))?;
+    if truncar {
+        f.set_len(0).await.map_err(|e| Falha::ErroLocal(e.to_string()))?;
+    }
+    let mut pos = f.metadata().await.map_err(|e| Falha::ErroLocal(e.to_string()))?.len();
+    if pos > tamanho {
+        // incompleto maior que o arquivo: não serve, recomeça
+        f.set_len(0).await.map_err(|e| Falha::ErroLocal(e.to_string()))?;
+        pos = 0;
+    }
+    inicio(pos);
+    if pos >= tamanho {
+        return Ok(());
+    }
+    conexao
+        .write_all(&pos.to_le_bytes())
+        .await
+        .map_err(|_| Falha::ConexaoFechada)?;
+    let mut medidor = Medidor::default();
+    let mut ritmo = Ritmo::default();
+    let mut buf = vec![0u8; 128 * 1024];
+    while pos < tamanho {
+        let lim = limite.valor();
+        let quer = bloco(lim).min((tamanho - pos) as usize);
+        let n = conexao
+            .read(&mut buf[..quer])
+            .await
+            .map_err(|_| Falha::ConexaoFechada)?;
+        if n == 0 {
+            let _ = f.flush().await;
+            return Err(Falha::ConexaoFechada);
+        }
+        f.write_all(&buf[..n])
+            .await
+            .map_err(|e| Falha::ErroLocal(e.to_string()))?;
+        pos += n as u64;
+        if medidor.somar(n as u64) {
+            progresso(pos, medidor.velocidade);
+        }
+        ritmo.esperar(n as u64, lim).await;
+    }
+    f.flush().await.map_err(|e| Falha::ErroLocal(e.to_string()))?;
+    f.sync_all().await.map_err(|e| Falha::ErroLocal(e.to_string()))?;
+    progresso(pos, medidor.velocidade);
     Ok(())
 }
 

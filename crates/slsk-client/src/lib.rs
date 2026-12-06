@@ -7,6 +7,7 @@
 pub mod busca;
 pub mod compartilhar;
 pub mod config;
+pub mod download;
 pub mod envio;
 pub mod filtro;
 mod nucleo;

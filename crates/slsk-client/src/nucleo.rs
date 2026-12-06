@@ -1,8 +1,10 @@
 //! O núcleo do cliente: ouve a rede e os pedidos da interface, guarda buscas, wishlist e o resto
 //! do estado, e conta o que mudou em [`Evento`]s.
 
+mod baixar;
 mod servir;
 
+use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::net::Ipv4Addr;
 use std::path::PathBuf;
@@ -22,6 +24,7 @@ use tracing::{debug, info};
 use crate::busca::{self, Modo, Resposta, Resultado, Termo};
 use crate::compartilhar::Indice;
 use crate::config::{ConfigSoulseek, Desejo};
+use crate::download::Lista;
 use crate::envio::Fila;
 use crate::pais;
 use crate::transferencia::{self, EstadoTransf, Falha, IdTransf, Limite, Transferencia};
@@ -83,6 +86,25 @@ pub enum Pedido {
     Designorar {
         usuario: String,
     },
+    /// baixa um arquivo (de um resultado de busca ou de navegar); `pasta` vazia: o destino padrão
+    Baixar {
+        usuario: String,
+        caminho: String,
+        tamanho: u64,
+        atributos: Vec<(u32, u32)>,
+        pasta: Option<PathBuf>,
+    },
+    /// baixa uma pasta inteira (pede o conteúdo ao outro lado)
+    BaixarPasta {
+        usuario: String,
+        pasta: String,
+        destino: Option<PathBuf>,
+    },
+    PausarDownloads(Vec<IdTransf>),
+    /// tenta de novo (pausados e falhos)
+    RetomarDownloads(Vec<IdTransf>),
+    LimparDownloads(Vec<IdTransf>),
+    LimparDownloadsTerminados,
     Encerrar,
 }
 
@@ -133,6 +155,40 @@ pub enum Evento {
     EnvioRemovido(IdTransf),
     /// atividade para o registro (alguém navegando, envio começou...)
     Registro(String),
+    /// um download entrou na lista ou mudou
+    Download(Transferencia),
+    DownloadRemovido(IdTransf),
+    /// arquivo baixado e no lugar (entrega para a esteira, R4)
+    DownloadConcluido {
+        id: IdTransf,
+        usuario: String,
+        caminho: String,
+        arquivo: PathBuf,
+    },
+    /// todos os arquivos de uma pasta de destino terminaram
+    PastaConcluida {
+        usuario: String,
+        pasta: PathBuf,
+    },
+    /// o conteúdo da pasta pedida chegou e foi para a fila
+    PastaRecebida {
+        usuario: String,
+        pasta: String,
+        arquivos: usize,
+    },
+    PastaFalhou {
+        usuario: String,
+        pasta: String,
+        motivo: String,
+    },
+}
+
+/// Pedido de conteúdo de pasta esperando resposta.
+struct PastaPedida {
+    token: u32,
+    prazo: Instant,
+    tentou: bool,
+    destino: Option<PathBuf>,
 }
 
 /// Recados das tarefas do próprio cliente (varredura, envios) para o núcleo.
@@ -141,6 +197,9 @@ enum Interno {
     EnvioComecou { id: IdTransf, offset: u64 },
     EnvioProgresso { id: IdTransf, pos: u64, velocidade: u64 },
     EnvioFim { id: IdTransf, resultado: Result<(), Falha> },
+    DownloadComecou { id: IdTransf, offset: u64 },
+    DownloadProgresso { id: IdTransf, pos: u64, velocidade: u64 },
+    DownloadFim { id: IdTransf, resultado: Result<(), Falha> },
 }
 
 struct BuscaAtiva {
@@ -190,6 +249,27 @@ pub(crate) struct Nucleo {
     proxima_reposicao: Instant,
     /// dia (aaaammdd) da última varredura diária
     varredura_diaria: Option<i64>,
+    downloads: Lista,
+    limite_download: Limite,
+    tarefas_dl: HashMap<IdTransf, AbortHandle>,
+    prazos_dl: HashMap<IdTransf, Instant>,
+    inicio_download: HashMap<IdTransf, Instant>,
+    /// o outro lado mandou outro tamanho: o incompleto recomeça
+    tamanho_mudou: HashSet<IdTransf>,
+    /// já ganharam a nova tentativa depois de um UploadFailed
+    retentados: HashSet<IdTransf>,
+    /// quantos tentar de novo quando a fila cheia do usuário andar
+    limites_usuario: HashMap<String, usize>,
+    filtro_download: Option<regex::Regex>,
+    vigiados: HashSet<String>,
+    online: HashSet<String>,
+    fora: HashSet<String>,
+    pastas_pedidas: HashMap<(String, String), PastaPedida>,
+    proximas_posicoes: Instant,
+    proxima_retentativa_dl: Instant,
+    proxima_retentativa_io: Instant,
+    sujo: Cell<bool>,
+    proxima_gravacao: Instant,
 }
 
 impl Nucleo {
@@ -232,6 +312,24 @@ impl Nucleo {
             proxima_fila: Instant::now(),
             proxima_reposicao: Instant::now() + Duration::from_secs(180),
             varredura_diaria: None,
+            downloads: Lista::novo(1_000_000),
+            limite_download: Limite::default(),
+            tarefas_dl: HashMap::new(),
+            prazos_dl: HashMap::new(),
+            inicio_download: HashMap::new(),
+            tamanho_mudou: HashSet::new(),
+            retentados: HashSet::new(),
+            limites_usuario: HashMap::new(),
+            filtro_download: None,
+            vigiados: HashSet::new(),
+            online: HashSet::new(),
+            fora: HashSet::new(),
+            pastas_pedidas: HashMap::new(),
+            proximas_posicoes: Instant::now() + Duration::from_secs(300),
+            proxima_retentativa_dl: Instant::now() + Duration::from_secs(180),
+            proxima_retentativa_io: Instant::now() + Duration::from_secs(900),
+            sujo: Cell::new(false),
+            proxima_gravacao: Instant::now() + Duration::from_secs(10),
         }
     }
 
@@ -243,6 +341,9 @@ impl Nucleo {
         let mut interno = self.interno_rx.take().expect("recados internos");
         let mut relogio = tokio::time::interval(Duration::from_secs(1));
         relogio.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+        self.atualizar_filtro_download();
+        self.atualizar_limite_download();
+        self.carregar_lista();
         self.escanear();
         loop {
             tokio::select! {
@@ -255,9 +356,11 @@ impl Nucleo {
                 _ = relogio.tick() => self.relogio(),
             }
         }
-        for (_, t) in self.tarefas.drain() {
+        for (_, t) in self.tarefas.drain().chain(self.tarefas_dl.drain()) {
             t.abort();
         }
+        self.marcar_sujo();
+        self.gravar_lista();
         if let Some(r) = &self.rede {
             r.enviar(Comando::Desconectar);
             r.enviar(Comando::Encerrar);
@@ -323,6 +426,8 @@ impl Nucleo {
                     self.mandar_contagem();
                 }
                 self.atualizar_limite();
+                self.atualizar_filtro_download();
+                self.atualizar_limite_download();
                 self.verificar_fila();
             }
             Pedido::Buscar { token, termo, modo } => self.buscar(token, &termo, modo),
@@ -425,6 +530,33 @@ impl Nucleo {
                 if self.config.ignorados.len() != antes {
                     self.config_mudou();
                 }
+            }
+            Pedido::Baixar {
+                usuario,
+                caminho,
+                tamanho,
+                atributos,
+                pasta,
+            } => {
+                self.baixar(&usuario, &caminho, tamanho, atributos, pasta);
+            }
+            Pedido::BaixarPasta {
+                usuario,
+                pasta,
+                destino,
+            } => self.baixar_pasta(&usuario, &pasta, destino),
+            Pedido::PausarDownloads(ids) => self.pausar_downloads(ids),
+            Pedido::RetomarDownloads(ids) => self.retomar_downloads(ids),
+            Pedido::LimparDownloads(ids) => self.limpar_downloads(ids),
+            Pedido::LimparDownloadsTerminados => {
+                let ids: Vec<IdTransf> = self
+                    .downloads
+                    .itens
+                    .values()
+                    .filter(|t| t.estado.terminada())
+                    .map(|t| t.id)
+                    .collect();
+                self.limpar_downloads(ids);
             }
             Pedido::Encerrar => {}
         }
@@ -626,6 +758,11 @@ impl Nucleo {
         match e {
             E::Estado(s) => {
                 let entrou = matches!(s, Estado::Conectado { .. }) && !self.logado();
+                let saiu = !matches!(s, Estado::Conectado { .. }) && self.logado();
+                if saiu {
+                    self.estado = s.clone();
+                    self.downloads_ao_sair();
+                }
                 if !matches!(s, Estado::Conectado { .. }) {
                     self.frases_excluidas.clear();
                     self.proprios.clear();
@@ -651,6 +788,7 @@ impl Nucleo {
                     "sem conexão com {usuario} ({} mensagens, fora: {desconectado})",
                     mensagens.len()
                 );
+                self.falha_par_download(&usuario, &mensagens, desconectado);
                 let mut mudou = false;
                 for m in mensagens {
                     if let Par::TransferRequest(r) = m
@@ -671,7 +809,7 @@ impl Nucleo {
                 }
             }
             E::Busca { usuario, token, termo } => self.pedido_de_busca(&usuario, token, &termo),
-            E::Arquivo(_) => {}
+            E::Arquivo(a) => self.arquivo_chegou(a),
         }
     }
 
@@ -683,6 +821,7 @@ impl Nucleo {
         self.mandar_contagem();
         self.proxima_fila = Instant::now() + Duration::from_secs(10);
         self.verificar_fila();
+        self.downloads_ao_entrar();
     }
 
     fn do_servidor(&mut self, m: Recebe) {
@@ -708,6 +847,18 @@ impl Nucleo {
                 if let Some(d) = w.dados {
                     self.velocidade_envio = d.estatisticas.velocidade;
                 }
+            }
+            Recebe::WatchUser(w) => {
+                let st = w
+                    .dados
+                    .map_or(slsk_net::proto::tipos::status::DESCONECTADO, |d| d.status);
+                self.status_de(&w.usuario, st);
+            }
+            Recebe::GetUserStatus(g) => {
+                if g.privilegiado {
+                    self.privilegiados.insert(g.usuario.clone());
+                }
+                self.status_de(&g.usuario, g.status);
             }
             _ => {}
         }
@@ -741,6 +892,11 @@ impl Nucleo {
             self.verificar_fila();
         }
         self.varredura_do_dia();
+        self.relogio_downloads(agora);
+        if agora >= self.proxima_gravacao {
+            self.proxima_gravacao = agora + Duration::from_secs(10);
+            self.gravar_lista();
+        }
     }
 }
 

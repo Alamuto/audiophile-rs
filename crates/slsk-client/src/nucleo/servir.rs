@@ -60,6 +60,7 @@ impl Nucleo {
                 self.rede().par(&usuario, r);
             }
             Par::FileSearchRequest(b) => self.pedido_de_busca(&usuario, b.token, &b.termo),
+            Par::TransferRequest(r) if super::baixar::e_envio_para_nos(&r) => self.pedido_de_download(&usuario, r),
             Par::QueueUpload(_) | Par::TransferRequest(_) if self.escaneando => {
                 self.adiados.push((usuario, ip, msg));
             }
@@ -69,6 +70,10 @@ impl Nucleo {
             }
             Par::TransferResponse(r) => self.resposta_de_envio(&usuario, r),
             Par::PlaceInQueueRequest(p) => self.lugar_na_fila(&usuario, p.caminho),
+            Par::FolderContentsResponse(r) => self.pasta_recebida(&usuario, r),
+            Par::UploadDenied(d) => self.upload_negado(&usuario, d),
+            Par::UploadFailed(f) => self.upload_falhou(&usuario, &f.caminho),
+            Par::PlaceInQueueResponse(p) => self.lugar_recebido(&usuario, p),
             _ => {}
         }
     }
@@ -278,6 +283,9 @@ impl Nucleo {
                     self.emitir_envio(id);
                 }
             }
+            Interno::DownloadComecou { .. } | Interno::DownloadProgresso { .. } | Interno::DownloadFim { .. } => {
+                self.interno_download(i);
+            }
             Interno::EnvioFim { id, resultado } => {
                 self.tarefas.remove(&id);
                 let Some(t) = self.envios.itens.get(&id) else { return };
@@ -303,6 +311,10 @@ impl Nucleo {
                         }
                         self.emitir(Evento::Registro(format!("Envio terminado: {caminho} para {usuario}")));
                         self.encerrar_envio(id, EstadoTransf::Concluida);
+                        if self.config.transferencias.limpar_envios {
+                            self.envios.remover(id);
+                            self.emitir(Evento::EnvioRemovido(id));
+                        }
                     }
                     Err(f) => {
                         if matches!(f, Falha::ConexaoFechada | Falha::ErroLocal(_)) && self.logado() {
@@ -363,6 +375,9 @@ impl Nucleo {
 
     pub(super) fn emitir_envio(&self, id: IdTransf) {
         if let Some(t) = self.envios.itens.get(&id) {
+            if !matches!(t.estado, EstadoTransf::Transferindo) {
+                self.marcar_sujo();
+            }
             self.emitir(Evento::Envio(t.clone()));
         }
     }
