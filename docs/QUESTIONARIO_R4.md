@@ -173,3 +173,32 @@ a esteira já baixa sem perguntar.
 junto com o app aberto (os dois mexeriam nos mesmos pedidos).
 - a) Pôr uma trava: só um dos dois roda a esteira por vez
 - b) Deixar como está e só avisar na ajuda **(atual)**
+
+## I. Fecho (R4.9) e as correções desta rodada
+
+**28. Conversão avulsa no app.** Os perfis salvos aparecem em Configurações › Esteira e rodam com um
+clique; criar ou editar um perfil, e converter uma pasta qualquer, ainda é só pela linha de comando
+(`audiophile converter`), como era o modo CLI do Python. A janela de conversão do Python (Tkinter) não
+foi refeita.
+- a) Fica assim: perfis no app, o resto na linha de comando **(atual)**
+- b) Uma tela "Converter" no app (escolher pasta, formato, opções, ver o progresso) e editar perfis
+- c) Só o editor de perfis no app (converter continua pelos perfis)
+
+**29. Botão "Início" com música carregada.** A lateral tem só "Início": com música carregada ele abre o
+"Tocando agora"; clicar de novo nele mostra as prateleiras (e o cartão "Continue de onde parou" volta).
+- a) Assim **(atual)**
+- b) Sempre as prateleiras, com o "Tocando agora" grande no topo delas
+- c) Voltar a ter "Tocando agora" como item próprio na lateral
+
+**30. Onde ficou "Pastas".** Saiu da lateral e abre por Configurações › Biblioteca › "Navegar pelas
+pastas" (o atalho Ctrl+6 continua levando lá).
+- a) Assim **(atual)**
+- b) Como aba dentro de "Faixas" (Lista | Pastas)
+
+**31. "Baixar o álbum completo".** No menu de qualquer faixa: a esteira busca artista + álbum no Soulseek
+como pasta inteira e abre a tela Esteira no pedido. Respeita a ficha "Automático" da esteira (ligada:
+baixa sozinha se a fonte for de confiança alta; desligada: você escolhe a fonte). As faixas que você já
+tem não são puladas: o álbum vem inteiro e a importação junta as cópias como qualquer download.
+- a) Assim **(atual)**
+- b) Sempre perguntar a fonte, mesmo com "Automático" ligado
+- c) Baixar só as faixas que faltam (pelo MusicBrainz, como o "completar álbum" da busca automática)
