@@ -37,6 +37,13 @@ uso:
                                   artistas) por um tempo (padrão 60 s) e conta o que chegou
   audiophile servicos             estado dos serviços (Last.fm, ListenBrainz, Discord, letras)
   audiophile saidas               saídas de áudio
+  audiophile verificar ALVO...    decodifica tudo e confere a integridade (só lê; MD5 do FLAC)
+  audiophile esteira              pedidos da esteira, os mais recentes primeiro
+  audiophile esteira avisar PASTA leva uma pasta (ou arquivo) pela esteira agora
+  audiophile esteira ver ID       o pedido com a linha do tempo
+  audiophile esteira tentar ID    tenta de novo (erro, quarentena)
+  audiophile esteira aceitar ID   aceita o que está na quarentena e segue
+  audiophile esteira cancelar ID  cancela
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
       --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
@@ -498,6 +505,13 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             }
         }
         "tocar" => return tocar(&m, params),
+        "verificar" if !params.is_empty() => return Ok(verificar(params, c.esteira.tarefas)),
+        "esteira" => {
+            return esteira(&m, params).or_else(|e| {
+                eprintln!("{e}");
+                Ok(ExitCode::from(1))
+            });
+        }
         "diagnostico" | "diagnóstico" => {
             let saida = params
                 .first()
@@ -688,6 +702,138 @@ fn tocar(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
         println!("{falhas} falha(s) durante a reprodução");
     }
     Ok(ExitCode::SUCCESS)
+}
+
+/// `audiophile verificar`: confere arquivos e pastas sem mexer em nada.
+fn verificar(params: &[String], tarefas: usize) -> ExitCode {
+    let mut arquivos = Vec::new();
+    for p in params.iter().map(PathBuf::from) {
+        if p.is_dir() {
+            arquivos.extend(core_pipeline::arquivos::audio_em(&p));
+        } else if core_pipeline::arquivos::e_fonte(&p) {
+            arquivos.push(p);
+        } else {
+            eprintln!("  ignorado (não é áudio): {}", p.display());
+        }
+    }
+    let inicio = std::time::Instant::now();
+    let nada = std::sync::atomic::AtomicBool::new(false);
+    let r = core_pipeline::verificar::conferir_todos(&arquivos, tarefas.max(1), &nada);
+    let s = inicio.elapsed().as_secs_f64();
+    for c in r.reprovados() {
+        println!(
+            "  ✗ {}
+      {}",
+            c.caminho.display(),
+            c.problema
+        );
+    }
+    let sem = r.sem_verificar();
+    println!(
+        "{} arquivo(s) em {s:.1} s: {} íntegro(s), {} com problema{}",
+        r.conferidos.len(),
+        r.conferidos.len() - r.reprovados().count() - sem,
+        r.reprovados().count(),
+        if sem > 0 {
+            format!(", {sem} sem verificar (formato que só o ffmpeg lê)")
+        } else {
+            String::new()
+        }
+    );
+    if r.ok() { ExitCode::SUCCESS } else { ExitCode::from(1) }
+}
+
+fn quando(ms: i64) -> String {
+    let t = jiff::Timestamp::from_millisecond(ms).unwrap_or_default();
+    t.to_zoned_datetime(jiff::tz::TimeZone::system())
+        .strftime("%d/%m %H:%M:%S")
+        .to_string()
+}
+
+/// `audiophile esteira`: os pedidos e as ações sobre eles, sem a linha de execução do app.
+fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    use core_pipeline::esteira::Esteira;
+    use core_pipeline::pedidos::Pedidos;
+    let sub = params.first().map(String::as_str).unwrap_or("");
+    if sub.is_empty() || sub == "listar" {
+        let ps = m.pedidos(50)?;
+        if ps.is_empty() {
+            println!("nenhum pedido");
+        }
+        for p in ps {
+            let erro = if p.erro.is_empty() {
+                String::new()
+            } else {
+                format!("  — {}", p.erro)
+            };
+            println!(
+                "  {}  {:<20} {}  {}{erro}",
+                p.id,
+                p.estado.rotulo(),
+                quando(p.atualizado),
+                p.titulo
+            );
+        }
+        return Ok(ExitCode::SUCCESS);
+    }
+    if sub == "ver" {
+        let Some(id) = params.get(1) else {
+            return Ok(ExitCode::from(2));
+        };
+        let Some(p) = m.pedido(id)? else {
+            eprintln!("pedido não encontrado: {id}");
+            return Ok(ExitCode::from(1));
+        };
+        println!("{} — {} ({})", p.titulo, p.estado.rotulo(), p.origem);
+        if let Some(f) = &p.pasta_fonte {
+            println!("  de:   {}", f.display());
+        }
+        if let Some(a) = &p.pasta_album {
+            println!("  para: {}", a.display());
+        }
+        for e in m.linha_do_tempo(id)? {
+            println!("  {}  {:<20} {}", quando(e.quando), e.para.rotulo(), e.motivo);
+        }
+        if !p.laudo.is_null() && p.laudo != serde_json::json!({}) {
+            println!("  laudo: {}", serde_json::to_string_pretty(&p.laudo)?);
+        }
+        return Ok(ExitCode::SUCCESS);
+    }
+    let c = m.config();
+    let Some(a) = engine::esteira::ajustes(&c) else {
+        eprintln!("escolha a coleção da esteira em [esteira] colecao, no config.toml");
+        return Ok(ExitCode::from(2));
+    };
+    let mut e = Esteira::new(Pedidos::new(core_store::Banco::abrir(&m.locais().banco())?), a);
+    let alvo = params.get(1).cloned().unwrap_or_default();
+    let id = match sub {
+        "avisar" if !alvo.is_empty() => {
+            let caminho = std::path::absolute(PathBuf::from(&alvo))?;
+            match e.avisar(&caminho, "manual")? {
+                Some(p) => p.id,
+                None => {
+                    eprintln!("ignorado: fora da coleção e dos recebidos, raiz ou pasta de trabalho");
+                    return Ok(ExitCode::from(1));
+                }
+            }
+        }
+        "tentar" if !alvo.is_empty() => e.tentar_de_novo(&alvo)?.id,
+        "aceitar" if !alvo.is_empty() => e.aceitar_quarentena(&alvo)?.id,
+        "cancelar" if !alvo.is_empty() => {
+            e.cancelar(&alvo)?;
+            println!("cancelado");
+            return Ok(ExitCode::SUCCESS);
+        }
+        _ => {
+            eprint!("{AJUDA}");
+            return Ok(ExitCode::from(2));
+        }
+    };
+    e.andar(&id);
+    for l in &e.registro {
+        println!("  {l}");
+    }
+    esteira(m, &["ver".into(), id])
 }
 
 #[cfg(test)]

@@ -36,6 +36,10 @@ impl Casca {
     pub fn iniciar_integracao(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.motor.iniciar_servicos();
         self.motor.iniciar_fundo();
+        // a esteira (R4) só sobe com a coleção escolhida em [esteira]
+        if let Err(e) = self.motor.esteira_ligar() {
+            tracing::warn!("esteira: {e}");
+        }
         self.hwnd = hwnd_de(window);
         // pastas mudando no disco: a coleção se revê sozinha
         self.reiniciar_observador();

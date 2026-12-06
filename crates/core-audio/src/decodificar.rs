@@ -221,6 +221,104 @@ impl Decodificador {
     }
 }
 
+/// Resultado de [`conferir`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Conferencia {
+    /// Quadros decodificados.
+    pub quadros: u64,
+    /// Quadros que o contêiner diz ter, quando sabe.
+    pub quadros_esperados: Option<u64>,
+    /// Pacotes que não decodificaram.
+    pub pacotes_ruins: u32,
+    /// MD5 do áudio conferido com o que o arquivo guarda (FLAC); `None` quando o formato não tem.
+    pub md5_ok: Option<bool>,
+}
+
+impl Conferencia {
+    /// O arquivo está inteiro: nenhum pacote ruim, o MD5 (se houver) bate e não falta áudio.
+    pub fn integro(&self) -> bool {
+        self.pacotes_ruins == 0
+            && self.md5_ok != Some(false)
+            && self.quadros > 0
+            && self.quadros_esperados.is_none_or(|e| self.quadros + 1 >= e)
+    }
+
+    /// Por que reprovou, em português; vazio se está íntegro.
+    pub fn problema(&self) -> String {
+        if self.quadros == 0 {
+            return "nenhum áudio decodificado".into();
+        }
+        if self.pacotes_ruins > 0 {
+            return format!("{} trecho(s) danificado(s)", self.pacotes_ruins);
+        }
+        if self.md5_ok == Some(false) {
+            return "o áudio não bate com o MD5 gravado no arquivo".into();
+        }
+        if let Some(e) = self.quadros_esperados
+            && self.quadros + 1 < e
+        {
+            let falta = (e - self.quadros) as f64;
+            return format!("arquivo cortado: faltam {falta:.0} amostras");
+        }
+        String::new()
+    }
+}
+
+/// Decodifica o arquivo inteiro sem tocar, contando o que não decodificou e conferindo o MD5 do FLAC.
+/// É a verificação de integridade da esteira; pula a conversão para `f32`.
+pub fn conferir(caminho: &Path, cancelar: &std::sync::atomic::AtomicBool) -> Result<Conferencia, ErroDecodificar> {
+    use std::sync::atomic::Ordering;
+    let arquivo = File::open(caminho)?;
+    let mss = MediaSourceStream::new(Box::new(arquivo), Default::default());
+    let mut dica = Hint::new();
+    if let Some(ext) = caminho.extension().and_then(|e| e.to_str()) {
+        dica.with_extension(ext);
+    }
+    let mut formato = symphonia::default::get_probe()
+        .probe(&dica, mss, FormatOptions::default(), MetadataOptions::default())
+        .map_err(formato_err)?;
+    let t = formato
+        .default_track(TrackType::Audio)
+        .ok_or(ErroDecodificar::SemAudio)?;
+    let trilha = t.id;
+    let esperados = t.num_frames;
+    let params = t
+        .codec_params
+        .as_ref()
+        .and_then(|p| p.audio())
+        .ok_or(ErroDecodificar::SemAudio)?
+        .clone();
+    let mut dec = codecs()
+        .make_audio_decoder(&params, &AudioDecoderOptions::default().verify(true))
+        .map_err(formato_err)?;
+    let mut c = Conferencia { quadros: 0, quadros_esperados: esperados, pacotes_ruins: 0, md5_ok: None };
+    loop {
+        if cancelar.load(Ordering::Relaxed) {
+            return Err(ErroDecodificar::Formato("cancelado".into()));
+        }
+        let pacote = match formato.next_packet() {
+            Ok(Some(p)) => p,
+            Ok(None) | Err(SymError::ResetRequired) => break,
+            Err(SymError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => break,
+            // depois de um trecho ruim o leitor pode não achar o próximo quadro: conta e para
+            Err(_) => {
+                c.pacotes_ruins += 1;
+                break;
+            }
+        };
+        if pacote.track_id != trilha {
+            continue;
+        }
+        match dec.decode(&pacote) {
+            Ok(b) => c.quadros += b.frames() as u64,
+            Err(SymError::DecodeError(_)) => c.pacotes_ruins += 1,
+            Err(e) => return Err(formato_err(e)),
+        }
+    }
+    c.md5_ok = dec.finalize().verify_ok;
+    Ok(c)
+}
+
 #[cfg(test)]
 pub(crate) mod testes {
     use super::*;

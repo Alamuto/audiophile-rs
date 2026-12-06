@@ -27,6 +27,41 @@ pub struct Config {
     pub logs: Logs,
     /// rede Soulseek (a senha fica nas credenciais)
     pub soulseek: slsk_client::ConfigSoulseek,
+    /// a esteira: verificar, importar e converter o que chega (R4)
+    pub esteira: Esteira,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Esteira {
+    /// Desligada até a coleção ser escolhida.
+    pub ligada: bool,
+    /// A coleção mestre (FLAC), para onde os álbuns vão.
+    pub colecao: PathBuf,
+    /// Onde os downloads chegam; vazio = a pasta de downloads do Soulseek.
+    pub recebidos: PathBuf,
+    /// A saída em Opus, que vai para o celular.
+    pub prontos: PathBuf,
+    /// Decodificar tudo antes de importar (o que estiver danificado vai para a quarentena).
+    pub verificar: bool,
+    /// Arquivos verificados ao mesmo tempo.
+    pub tarefas: usize,
+    /// Faixas soltas: segundos sem novidade antes de virarem um pedido.
+    pub silencio_soltos_s: u64,
+}
+
+impl Default for Esteira {
+    fn default() -> Self {
+        Self {
+            ligada: false,
+            colecao: PathBuf::new(),
+            recebidos: PathBuf::new(),
+            prontos: PathBuf::new(),
+            verificar: true,
+            tarefas: 4,
+            silencio_soltos_s: 120,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -407,6 +442,7 @@ impl Default for Config {
             vista: Vista::default(),
             logs: Logs::default(),
             soulseek: slsk_client::ConfigSoulseek::default(),
+            esteira: Esteira::default(),
         }
     }
 }

@@ -5,8 +5,8 @@
 //! mudanças que o cliente faz por dentro (histórico de buscas, wishlist) voltam por
 //! [`Motor::soulseek_config_do_cliente`] e só vão para o arquivo.
 
-pub use slsk_client::busca::Modo;
 pub use slsk_client as cliente;
+pub use slsk_client::busca::Modo;
 pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido, PedidoSocial};
 
 use crate::{Motor, Res};
@@ -17,16 +17,32 @@ impl Motor {
         self.locais().dados.join("soulseek")
     }
 
-    /// Sobe o cliente (se ainda não estiver de pé) e devolve o canal de eventos.
+    /// Sobe o cliente (se ainda não estiver de pé) e devolve o canal de eventos. O motor olha cada
+    /// evento antes (downloads terminados vão para a esteira) e repassa todos.
     pub fn soulseek_ligar(&self) -> Res<async_channel::Receiver<Evento>> {
         let mut g = self.0.soulseek.lock().unwrap();
-        if let Some(c) = g.as_ref() {
-            return Ok(c.eventos());
+        if g.is_some()
+            && let Some(rx) = self.0.soulseek_eventos.lock().unwrap().as_ref()
+        {
+            return Ok(rx.clone());
         }
         let pasta = self.soulseek_pasta();
         std::fs::create_dir_all(&pasta)?;
         let c = slsk_client::Cliente::iniciar(self.config().soulseek, pasta)?;
-        let rx = c.eventos();
+        let original = c.eventos();
+        let (tx, rx) = async_channel::unbounded();
+        let eu = self.clone();
+        std::thread::Builder::new()
+            .name("soulseek-eventos".into())
+            .spawn(move || {
+                while let Ok(ev) = original.recv_blocking() {
+                    eu.esteira_do_soulseek(&ev);
+                    if tx.send_blocking(ev).is_err() {
+                        break;
+                    }
+                }
+            })?;
+        *self.0.soulseek_eventos.lock().unwrap() = Some(rx.clone());
         *g = Some(c);
         Ok(rx)
     }
@@ -34,6 +50,7 @@ impl Motor {
     /// Derruba o cliente (sai da rede, grava a lista de transferências).
     pub fn soulseek_desligar(&self) {
         let c = self.0.soulseek.lock().unwrap().take();
+        self.0.soulseek_eventos.lock().unwrap().take();
         drop(c);
     }
 

@@ -1,0 +1,883 @@
+//! O orquestrador: leva cada pedido adiante, um passo por vez, até ele parar (fim, espera ou erro).
+//!
+//! Síncrono de propósito: quem chama (o motor, numa thread própria) decide quando andar. Cada passo relê o
+//! pedido do banco, então fechar o app no meio não perde nada: ao abrir, [`Esteira::retomar`] continua de
+//! onde parou. Passos que ainda não existem (conversão, R4.4; sincronização, R5) deixam o pedido parado
+//! no estado em que chegou, e a retomada o pega quando o passo existir.
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+use serde_json::{Value, json};
+
+use crate::arquivos::{self, audio_em, dentro_de, mesmo_lugar};
+use crate::estados::Estado;
+use crate::importar::{self, Pastas};
+use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
+use crate::verificar;
+
+/// Pasta da quarentena dentro da coleção.
+pub const QUARENTENA: &str = "_quarentena";
+
+/// Como a esteira trabalha.
+#[derive(Debug, Clone)]
+pub struct Ajustes {
+    /// A coleção (a biblioteca mestre, em FLAC).
+    pub colecao: PathBuf,
+    /// Onde os downloads chegam, se for fora da coleção.
+    pub recebidos: Option<PathBuf>,
+    /// Decodificar tudo antes de importar.
+    pub verificar: bool,
+    /// Arquivos verificados ao mesmo tempo.
+    pub tarefas: usize,
+    /// Faixas soltas: quanto esperar sem novidade antes de juntar num pedido.
+    pub silencio_soltos: Duration,
+    /// Espera entre as duas leituras que confirmam que os arquivos pararam de mudar.
+    pub espera_estavel: Duration,
+}
+
+impl Ajustes {
+    pub fn new(colecao: PathBuf) -> Self {
+        Ajustes {
+            colecao,
+            recebidos: None,
+            verificar: true,
+            tarefas: 4,
+            silencio_soltos: Duration::from_secs(120),
+            espera_estavel: Duration::from_secs(1),
+        }
+    }
+}
+
+/// Recusa de uma ação do usuário.
+#[derive(Debug, thiserror::Error)]
+pub enum ErroAcao {
+    #[error(transparent)]
+    Pedido(#[from] ErroPedido),
+    #[error("{0}")]
+    Conflito(String),
+}
+
+/// Para cancelar o passo em andamento de outra thread.
+#[derive(Clone, Default)]
+pub struct Controle {
+    cancelar: Arc<AtomicBool>,
+    atual: Arc<Mutex<Option<String>>>,
+    parar: Arc<AtomicBool>,
+}
+
+impl Controle {
+    /// Interrompe o passo em andamento se for deste pedido.
+    pub fn cancelar(&self, id: &str) {
+        if self.atual.lock().unwrap().as_deref() == Some(id) {
+            self.cancelar.store(true, Ordering::Relaxed);
+        }
+    }
+
+    /// Pedido sendo trabalhado agora.
+    pub fn atual(&self) -> Option<String> {
+        self.atual.lock().unwrap().clone()
+    }
+
+    /// Pede para tudo parar (o app está fechando).
+    pub fn parar(&self) {
+        self.parar.store(true, Ordering::Relaxed);
+        self.cancelar.store(true, Ordering::Relaxed);
+    }
+}
+
+pub struct Esteira {
+    pub pedidos: Pedidos,
+    ajustes: Ajustes,
+    controle: Controle,
+    /// Faixas soltas chegando, por pasta: arquivo → quando chegou.
+    soltos: HashMap<PathBuf, HashMap<PathBuf, Instant>>,
+    /// Mensagens para o registro (a interface mostra).
+    pub registro: Vec<String>,
+}
+
+impl Esteira {
+    pub fn new(pedidos: Pedidos, ajustes: Ajustes) -> Self {
+        Esteira {
+            pedidos,
+            ajustes,
+            controle: Controle::default(),
+            soltos: HashMap::new(),
+            registro: Vec::new(),
+        }
+    }
+
+    pub fn controle(&self) -> Controle {
+        self.controle.clone()
+    }
+
+    pub fn ajustes(&self) -> &Ajustes {
+        &self.ajustes
+    }
+
+    pub fn trocar_ajustes(&mut self, a: Ajustes) {
+        self.ajustes = a;
+    }
+
+    fn log(&mut self, s: String) {
+        tracing::info!("{s}");
+        self.registro.push(s);
+        if self.registro.len() > 500 {
+            self.registro.drain(..100);
+        }
+    }
+
+    fn parando(&self) -> bool {
+        self.controle.parar.load(Ordering::Relaxed)
+    }
+
+    fn cancelado(&self) -> bool {
+        self.controle.cancelar.load(Ordering::Relaxed)
+    }
+
+    fn aceita(&self, p: &Path) -> bool {
+        dentro_de(p, &self.ajustes.colecao) || self.ajustes.recebidos.as_deref().is_some_and(|r| dentro_de(p, r))
+    }
+
+    fn raiz(&self, p: &Path) -> bool {
+        mesmo_lugar(p, &self.ajustes.colecao) || self.ajustes.recebidos.as_deref().is_some_and(|r| mesmo_lugar(p, r))
+    }
+
+    // Entrada ---------------------------------------------------------------------------------
+
+    /// Uma pasta (álbum) ou um arquivo terminou de chegar. Devolve o pedido (novo ou o que já cuidava
+    /// dela); `None` se for fora das pastas da esteira, uma pasta de trabalho ou uma raiz.
+    pub fn avisar(&mut self, caminho: &Path, origem: &str) -> Res<Option<Pedido>> {
+        if !self.aceita(caminho) {
+            self.log(format!(
+                "ignorado (fora da coleção e dos recebidos): {}",
+                caminho.display()
+            ));
+            return Ok(None);
+        }
+        if arquivos::parcial_ou_lixo(&caminho.join("x")) {
+            return Ok(None);
+        }
+        if caminho.is_file() || arquivos::e_fonte(caminho) {
+            let pasta = caminho.parent().unwrap_or(caminho).to_path_buf();
+            return self.criar_soltos(&pasta, &[caminho.to_path_buf()], origem);
+        }
+        if self.raiz(caminho) {
+            self.log(format!("ignorado: a pasta raiz não é um álbum ({})", caminho.display()));
+            return Ok(None);
+        }
+        if let Some(p) = self.pedidos.ativo_para(caminho)? {
+            return Ok(Some(p));
+        }
+        let titulo = caminho.file_name().unwrap_or_default().to_string_lossy().into_owned();
+        let motivo = format!("pasta concluída ({origem})");
+        let p = self.pedidos.criar(&Novo {
+            motivo: &motivo,
+            ..Novo::pasta(origem, &titulo, caminho)
+        })?;
+        Ok(Some(p))
+    }
+
+    fn criar_soltos(&mut self, pasta: &Path, arquivos_: &[PathBuf], origem: &str) -> Res<Option<Pedido>> {
+        let audio: Vec<PathBuf> = arquivos_.iter().filter(|f| arquivos::e_fonte(f)).cloned().collect();
+        if audio.is_empty() {
+            return Ok(None);
+        }
+        let titulo = if audio.len() == 1 {
+            audio[0].file_stem().unwrap_or_default().to_string_lossy().into_owned()
+        } else {
+            format!("{} faixas avulsas", audio.len())
+        };
+        let motivo = format!("faixas concluídas ({origem})");
+        let p = self.pedidos.criar(&Novo {
+            tipo: Tipo::Faixas,
+            arquivos: &audio,
+            motivo: &motivo,
+            ..Novo::pasta(origem, &titulo, pasta)
+        })?;
+        Ok(Some(p))
+    }
+
+    /// Arquivo solto baixado direto numa pasta raiz: junta com os vizinhos e vira pedido quando parar de
+    /// chegar ([`Esteira::juntar_soltos`]).
+    pub fn anotar_solto(&mut self, arquivo: &Path, agora: Instant) {
+        if !self.aceita(arquivo) || !arquivos::e_fonte(arquivo) {
+            return;
+        }
+        let pasta = arquivo.parent().unwrap_or(arquivo).to_path_buf();
+        self.soltos
+            .entry(pasta)
+            .or_default()
+            .insert(arquivo.to_path_buf(), agora);
+    }
+
+    /// Transforma em pedido cada grupo de soltos que ficou quieto (todos, com `forcar`).
+    pub fn juntar_soltos(&mut self, agora: Instant, forcar: bool) -> Res<Vec<Pedido>> {
+        let silencio = self.ajustes.silencio_soltos;
+        let prontos: Vec<PathBuf> = self
+            .soltos
+            .iter()
+            .filter(|(_, vistos)| {
+                forcar
+                    || vistos
+                        .values()
+                        .max()
+                        .is_some_and(|&u| agora.saturating_duration_since(u) >= silencio)
+            })
+            .map(|(p, _)| p.clone())
+            .collect();
+        let mut criados = Vec::new();
+        for pasta in prontos {
+            let mut grupo: Vec<PathBuf> = self.soltos.remove(&pasta).unwrap_or_default().into_keys().collect();
+            grupo.sort();
+            if let Some(p) = self.criar_soltos(&pasta, &grupo, "soulseek")? {
+                criados.push(p);
+            }
+        }
+        Ok(criados)
+    }
+
+    // Ações do usuário ------------------------------------------------------------------------
+
+    /// Para onde "tentar de novo" leva um pedido parado.
+    fn estado_para_tentar(&self, p: &Pedido) -> Res<Option<Estado>> {
+        Ok(match p.estado {
+            Estado::Quarentena => Some(Estado::Verificando),
+            Estado::SemResultado | Estado::NaWishlist => Some(Estado::Buscando),
+            Estado::Erro => {
+                let antes = self
+                    .pedidos
+                    .linha_do_tempo(&p.id)?
+                    .into_iter()
+                    .rev()
+                    .find(|e| e.para == Estado::Erro)
+                    .and_then(|e| e.de)
+                    .unwrap_or(Estado::Verificando);
+                let tem_candidato = !p.candidato.is_null() && p.candidato != json!({});
+                Some(match antes {
+                    Estado::Buscando | Estado::Escolhendo | Estado::Novo if p.consulta.is_some() && !tem_candidato => {
+                        Estado::Buscando
+                    }
+                    Estado::Escolhendo | Estado::NaFila | Estado::Baixando if tem_candidato => Estado::NaFila,
+                    e @ (Estado::Verificando | Estado::Importando | Estado::Convertendo | Estado::Sincronizando) => e,
+                    _ => Estado::Verificando,
+                })
+            }
+            _ => None,
+        })
+    }
+
+    pub fn tentar_de_novo(&mut self, id: &str) -> Result<Pedido, ErroAcao> {
+        let p = self.exigir(id)?;
+        let Some(alvo) = self.estado_para_tentar(&p)? else {
+            return Err(ErroAcao::Conflito(format!(
+                "não dá para tentar de novo um pedido em \"{}\"",
+                p.estado.rotulo()
+            )));
+        };
+        self.pedidos.mover(id, alvo, "tentar de novo (usuário)")?;
+        Ok(self.pedidos.alterar(
+            id,
+            &Mudar {
+                tentativas: Some(p.tentativas + 1),
+                ..Default::default()
+            },
+        )?)
+    }
+
+    /// O usuário decidiu usar mesmo assim: os arquivos voltam para onde estavam e o pedido segue.
+    pub fn aceitar_quarentena(&mut self, id: &str) -> Result<Pedido, ErroAcao> {
+        let p = self.exigir(id)?;
+        if p.estado != Estado::Quarentena {
+            return Err(ErroAcao::Conflito("o pedido não está em quarentena".into()));
+        }
+        let original = p.laudo.get("quarentena_de").and_then(Value::as_str).map(PathBuf::from);
+        if let (Some(original), Some(guardado)) = (original, p.pasta_fonte.clone())
+            && guardado.exists()
+        {
+            match p.tipo {
+                Tipo::Pasta => {
+                    if original.exists() {
+                        return Err(ErroAcao::Conflito(format!(
+                            "já existe outra pasta em {}; mova-a antes de aceitar",
+                            original.display()
+                        )));
+                    }
+                    mover_pasta(&guardado, &original).map_err(|e| ErroAcao::Conflito(e.to_string()))?;
+                    self.pedidos.alterar(
+                        id,
+                        &Mudar {
+                            pasta_fonte: Some(original),
+                            ..Default::default()
+                        },
+                    )?;
+                }
+                Tipo::Faixas => {
+                    std::fs::create_dir_all(&original).map_err(|e| ErroAcao::Conflito(e.to_string()))?;
+                    let mut novos = Vec::new();
+                    for f in &p.arquivos {
+                        let mut alvo = original.join(f.file_name().unwrap_or_default());
+                        if f.exists() {
+                            // outro arquivo com o mesmo nome chegou depois: não sobrescreve
+                            alvo = arquivos::livre(&alvo);
+                            mover_pasta(f, &alvo).map_err(|e| ErroAcao::Conflito(e.to_string()))?;
+                        }
+                        novos.push(alvo);
+                    }
+                    let _ = std::fs::remove_dir(&guardado);
+                    self.pedidos.alterar(
+                        id,
+                        &Mudar {
+                            pasta_fonte: Some(original),
+                            arquivos: Some(novos),
+                            ..Default::default()
+                        },
+                    )?;
+                }
+            }
+        }
+        Ok(self
+            .pedidos
+            .mover(id, Estado::Importando, "aceito pelo usuário apesar da verificação")?)
+    }
+
+    pub fn cancelar(&mut self, id: &str) -> Result<Pedido, ErroAcao> {
+        let p = self.exigir(id)?;
+        if p.estado.terminal() {
+            return Ok(p);
+        }
+        self.controle.cancelar(id);
+        Ok(self.pedidos.mover(id, Estado::Cancelado, "cancelado pelo usuário")?)
+    }
+
+    fn exigir(&self, id: &str) -> Res<Pedido> {
+        self.pedidos.obter(id)?.ok_or_else(|| ErroPedido::NaoExiste(id.into()))
+    }
+
+    // Trabalho --------------------------------------------------------------------------------
+
+    /// Leva o pedido adiante até parar. Erros inesperados viram o estado Erro, nunca derrubam a esteira.
+    pub fn andar(&mut self, id: &str) {
+        *self.controle.atual.lock().unwrap() = Some(id.to_owned());
+        self.controle.cancelar.store(false, Ordering::Relaxed);
+        if let Err(e) = self.andar_dentro(id) {
+            match e {
+                // o usuário cancelou no meio do passo: nada a fazer
+                ErroPedido::Transicao(_) => {}
+                outro => {
+                    let _ = self.pedidos.falhar(id, &format!("erro inesperado: {outro}"));
+                }
+            }
+        }
+        *self.controle.atual.lock().unwrap() = None;
+    }
+
+    fn andar_dentro(&mut self, id: &str) -> Res<()> {
+        while !self.parando() {
+            let Some(p) = self.pedidos.obter(id)? else {
+                return Ok(());
+            };
+            let antes = p.estado;
+            match p.estado {
+                Estado::Novo => self.passo_novo(&p)?,
+                Estado::Verificando => self.passo_verificar(&p)?,
+                Estado::Importando => self.passo_importar(&p)?,
+                // conversão (R4.4), busca e download (R4.6), sincronização (R5)
+                _ => return Ok(()),
+            }
+            let depois = self.pedidos.obter(id)?.map(|p| p.estado);
+            if depois.is_none_or(|d| d == antes) || self.cancelado() {
+                return Ok(());
+            }
+        }
+        Ok(())
+    }
+
+    /// Continua todos os que estavam no meio do caminho. Devolve quantos andaram.
+    pub fn retomar(&mut self) -> Res<usize> {
+        let ids: Vec<String> = self.pedidos.retomaveis()?.into_iter().map(|p| p.id).collect();
+        for id in &ids {
+            if self.parando() {
+                break;
+            }
+            self.andar(id);
+        }
+        Ok(ids.len())
+    }
+
+    fn passo_novo(&mut self, p: &Pedido) -> Res<()> {
+        if p.consulta.is_some() && p.pasta_fonte.is_none() {
+            // pedido de busca: o passo existe na R4.6
+            return Ok(());
+        }
+        self.pedidos.mover(&p.id, Estado::Verificando, "download concluído")?;
+        Ok(())
+    }
+
+    fn arquivos_do(&self, p: &Pedido) -> Vec<PathBuf> {
+        let Some(fonte) = p.pasta_fonte.as_deref().filter(|f| f.exists()) else {
+            return Vec::new();
+        };
+        match p.tipo {
+            Tipo::Faixas => p
+                .arquivos
+                .iter()
+                .filter(|f| f.is_file() && arquivos::e_fonte(f))
+                .cloned()
+                .collect(),
+            Tipo::Pasta => audio_em(fonte),
+        }
+    }
+
+    /// Tamanho e data de cada arquivo iguais em duas leituras separadas pela espera.
+    fn estaveis(&self, arquivos_: &[PathBuf]) -> bool {
+        let assinatura = || -> Option<Vec<(u64, std::time::SystemTime)>> {
+            arquivos_
+                .iter()
+                .map(|f| {
+                    std::fs::metadata(f)
+                        .ok()
+                        .and_then(|m| Some((m.len(), m.modified().ok()?)))
+                })
+                .collect()
+        };
+        let Some(primeira) = assinatura() else { return false };
+        std::thread::sleep(self.ajustes.espera_estavel);
+        !self.parando() && assinatura().is_some_and(|s| s == primeira)
+    }
+
+    fn passo_verificar(&mut self, p: &Pedido) -> Res<()> {
+        let arquivos_ = self.arquivos_do(p);
+        if arquivos_.is_empty() {
+            let onde = p
+                .pasta_fonte
+                .as_deref()
+                .map(|f| f.display().to_string())
+                .unwrap_or_default();
+            self.pedidos
+                .falhar(&p.id, &format!("nenhum arquivo de áudio em {onde}"))?;
+            return Ok(());
+        }
+        if !(0..3).any(|_| self.estaveis(&arquivos_)) {
+            if !self.parando() {
+                self.pedidos.falhar(
+                    &p.id,
+                    "os arquivos ainda estão mudando (download ou cópia em andamento)",
+                )?;
+            }
+            return Ok(());
+        }
+        if !self.ajustes.verificar {
+            self.pedidos.mover(&p.id, Estado::Importando, "verificação desligada")?;
+            return Ok(());
+        }
+        let rel = verificar::conferir_todos(&arquivos_, self.ajustes.tarefas, &self.controle.cancelar);
+        if self.cancelado() {
+            return Ok(());
+        }
+        let resumo = json!({
+            "ok": rel.ok(),
+            "conferidos": rel.conferidos.len(),
+            "sem_verificar": rel.sem_verificar(),
+            "reprovados": rel.reprovados().map(|c| json!({
+                "arquivo": c.caminho.to_string_lossy(),
+                "problema": c.problema,
+            })).collect::<Vec<_>>(),
+        });
+        self.juntar_laudo(&p.id, "integridade", resumo.clone())?;
+        if rel.ok() {
+            let mut motivo = format!("{} arquivo(s) íntegro(s)", arquivos_.len());
+            if rel.sem_verificar() > 0 {
+                motivo.push_str(&format!(
+                    "; {} sem verificar (sem ffmpeg para o formato)",
+                    rel.sem_verificar()
+                ));
+            }
+            self.pedidos.mover(&p.id, Estado::Importando, &motivo)?;
+            return Ok(());
+        }
+        let n = rel.reprovados().count();
+        let movido = self.quarentena(p)?;
+        self.pedidos.mover_com(
+            &p.id,
+            Estado::Quarentena,
+            &format!("{n} de {} arquivo(s) com erro de decodificação", arquivos_.len()),
+            &resumo,
+            None,
+        )?;
+        if let Some(m) = movido {
+            self.log(format!("{}: movido para {}", p.titulo, m.display()));
+        }
+        Ok(())
+    }
+
+    fn juntar_laudo(&self, id: &str, chave: &str, valor: Value) -> Res<Pedido> {
+        let mut laudo = self.exigir(id)?.laudo;
+        if !laudo.is_object() {
+            laudo = json!({});
+        }
+        laudo[chave] = valor;
+        self.pedidos.alterar(
+            id,
+            &Mudar {
+                laudo: Some(laudo),
+                ..Default::default()
+            },
+        )
+    }
+
+    /// Tira da frente: a pasta (ou as faixas) vai para `coleção/_quarentena`.
+    fn quarentena(&mut self, p: &Pedido) -> Res<Option<PathBuf>> {
+        let qdir = self.ajustes.colecao.join(QUARENTENA);
+        let Some(fonte) = p.pasta_fonte.clone() else {
+            return Ok(None);
+        };
+        if dentro_de(&fonte, &qdir) {
+            // já está guardado (reprovou de novo depois de "tentar de novo"): fica onde está e a origem
+            // de verdade continua a da primeira vez
+            return Ok(Some(fonte));
+        }
+        let r: std::io::Result<PathBuf> = (|| {
+            std::fs::create_dir_all(&qdir)?;
+            match p.tipo {
+                Tipo::Pasta => {
+                    let nome = fonte.file_name().unwrap_or_default().to_string_lossy();
+                    let alvo = qdir.join(format!("{nome} ({})", p.id));
+                    mover_pasta(&fonte, &alvo)?;
+                    Ok(alvo)
+                }
+                Tipo::Faixas => {
+                    let alvo = qdir.join(&p.id);
+                    std::fs::create_dir_all(&alvo)?;
+                    for f in p.arquivos.iter().filter(|f| f.exists()) {
+                        mover_pasta(f, &alvo.join(f.file_name().unwrap_or_default()))?;
+                    }
+                    Ok(alvo)
+                }
+            }
+        })();
+        match r {
+            Ok(alvo) => {
+                let novos: Vec<PathBuf> = p
+                    .arquivos
+                    .iter()
+                    .map(|f| alvo.join(f.file_name().unwrap_or_default()))
+                    .collect();
+                self.pedidos.alterar(
+                    &p.id,
+                    &Mudar {
+                        pasta_fonte: Some(alvo.clone()),
+                        arquivos: (p.tipo == Tipo::Faixas).then_some(novos),
+                        ..Default::default()
+                    },
+                )?;
+                self.juntar_laudo(&p.id, "quarentena_de", json!(fonte.to_string_lossy()))?;
+                Ok(Some(alvo))
+            }
+            Err(e) => {
+                self.log(format!("{}: não deu para mover para a quarentena ({e})", p.titulo));
+                Ok(None)
+            }
+        }
+    }
+
+    fn passo_importar(&mut self, p: &Pedido) -> Res<()> {
+        let Some(fonte) = p.pasta_fonte.clone() else {
+            self.pedidos.falhar(&p.id, "o pedido não diz de onde veio")?;
+            return Ok(());
+        };
+        let pastas = Pastas {
+            colecao: &self.ajustes.colecao,
+            recebidos: self.ajustes.recebidos.as_deref(),
+        };
+        let soltos = if p.tipo == Tipo::Faixas {
+            p.arquivos.clone()
+        } else {
+            Vec::new()
+        };
+        let pedidos = &self.pedidos;
+        let id = p.id.clone();
+        let mut decidido = |alvo: &Path| {
+            // grava o destino ANTES de renomear: se cair no meio, a retomada sabe onde ficou
+            let _ = pedidos.alterar(
+                &id,
+                &Mudar {
+                    destino: Some(Some(alvo.to_path_buf())),
+                    ..Default::default()
+                },
+            );
+        };
+        let r = importar::importar(&fonte, &pastas, &p.id, &soltos, p.destino.as_deref(), &mut decidido);
+        let feito = match r {
+            Ok(f) => f,
+            Err(e) => {
+                self.pedidos.falhar(&p.id, &format!("não deu para importar: {e}"))?;
+                return Ok(());
+            }
+        };
+        self.pedidos.alterar(
+            &p.id,
+            &Mudar {
+                pasta_album: Some(Some(feito.pasta_album.clone())),
+                arquivos: (p.tipo == Tipo::Faixas).then(|| feito.audio.clone()),
+                ..Default::default()
+            },
+        )?;
+        self.juntar_laudo(&p.id, "descartados", json!(feito.descartados))?;
+        let nota = if feito.movido {
+            format!("importado para {}", feito.pasta_album.display())
+        } else {
+            "já estava na coleção".to_owned()
+        };
+        let dados = json!({ "descartados": feito.descartados.iter().take(50).collect::<Vec<_>>() });
+        self.pedidos
+            .mover_com(&p.id, Estado::Convertendo, &nota, &dados, None)?;
+        Ok(())
+    }
+}
+
+/// Renomeia; entre discos diferentes, copia e apaga.
+fn mover_pasta(de: &Path, para: &Path) -> std::io::Result<()> {
+    if let Some(pai) = para.parent() {
+        std::fs::create_dir_all(pai)?;
+    }
+    match std::fs::rename(de, para) {
+        Ok(()) => Ok(()),
+        Err(_) if de.is_file() => {
+            std::fs::copy(de, para)?;
+            std::fs::remove_file(de)
+        }
+        Err(_) => {
+            for e in walkdir::WalkDir::new(de).into_iter().filter_map(Result::ok) {
+                let rel = e.path().strip_prefix(de).unwrap_or(e.path());
+                let alvo = para.join(rel);
+                if e.file_type().is_dir() {
+                    std::fs::create_dir_all(&alvo)?;
+                } else {
+                    std::fs::copy(e.path(), &alvo)?;
+                }
+            }
+            std::fs::remove_dir_all(de)
+        }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use core_store::Banco;
+
+    use super::*;
+    use crate::testes_comuns::{Tmp, flac};
+
+    struct Amb {
+        t: Tmp,
+        e: Esteira,
+    }
+
+    impl Amb {
+        fn new(nome: &str) -> Self {
+            let t = Tmp::new(nome);
+            let colecao = t.0.join("flacs");
+            let recebidos = t.0.join("recebidos");
+            std::fs::create_dir_all(&colecao).unwrap();
+            std::fs::create_dir_all(&recebidos).unwrap();
+            let mut a = Ajustes::new(colecao);
+            a.recebidos = Some(recebidos);
+            a.espera_estavel = Duration::ZERO;
+            a.silencio_soltos = Duration::from_secs(120);
+            let e = Esteira::new(Pedidos::new(Banco::abrir(&t.0.join("b.db")).unwrap()), a);
+            Amb { t, e }
+        }
+        fn colecao(&self) -> PathBuf {
+            self.e.ajustes.colecao.clone()
+        }
+        fn recebidos(&self) -> PathBuf {
+            self.e.ajustes.recebidos.clone().unwrap()
+        }
+        fn album(&self, base: &Path, nome: &str, faixas: usize) -> PathBuf {
+            let d = base.join(nome);
+            for i in 1..=faixas {
+                flac(&d.join(format!("{i:02}.flac")), 0.3);
+            }
+            std::fs::write(d.join("cover.jpg"), b"j").unwrap();
+            d
+        }
+        fn estado(&self, id: &str) -> Estado {
+            self.e.pedidos.obter(id).unwrap().unwrap().estado
+        }
+        fn linha(&self, id: &str) -> Vec<Estado> {
+            self.e
+                .pedidos
+                .linha_do_tempo(id)
+                .unwrap()
+                .into_iter()
+                .map(|e| e.para)
+                .collect()
+        }
+    }
+
+    #[test]
+    fn recebidos_ate_a_conversao() {
+        let mut a = Amb::new("est-feliz");
+        let d = a.album(&a.recebidos(), "(1993) Álbum", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        // a conversão chega na R4.4: o pedido espera em Convertendo
+        assert_eq!(
+            a.linha(&p.id),
+            [
+                Estado::Novo,
+                Estado::Verificando,
+                Estado::Importando,
+                Estado::Convertendo
+            ]
+        );
+        let p = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(
+            p.pasta_album.as_deref(),
+            Some(a.colecao().join("(1993) Álbum").as_path())
+        );
+        assert_eq!(p.laudo["integridade"]["conferidos"], 2);
+        assert!(!d.exists());
+        assert!(p.destino.is_some());
+        drop(a.t);
+    }
+
+    #[test]
+    fn pasta_da_colecao_fica_e_repete_o_pedido_ativo() {
+        let mut a = Amb::new("est-colecao");
+        let d = a.album(&a.colecao(), "Alb", 1);
+        let p = a.e.avisar(&d, "manual").unwrap().unwrap();
+        let de_novo = a.e.avisar(&d, "manual").unwrap().unwrap();
+        assert_eq!(p.id, de_novo.id, "a mesma pasta não vira dois pedidos");
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert!(d.join("01.flac").exists());
+        assert!(
+            a.e.avisar(&a.colecao(), "manual").unwrap().is_none(),
+            "a raiz não é álbum"
+        );
+        assert!(a.e.avisar(&a.t.0.join("fora"), "manual").unwrap().is_none());
+        assert!(
+            a.e.avisar(&a.colecao().join("_quarentena").join("x"), "manual")
+                .unwrap()
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn album_danificado_vai_para_quarentena_e_volta_ao_aceitar() {
+        let mut a = Amb::new("est-quarentena");
+        let d = a.album(&a.recebidos(), "Ruim", 2);
+        let f = d.join("02.flac");
+        let mut b = std::fs::read(&f).unwrap();
+        let n = b.len();
+        b.truncate(n / 2);
+        std::fs::write(&f, b).unwrap();
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Quarentena);
+        assert!(!d.exists());
+        let guardado = q.pasta_fonte.clone().unwrap();
+        assert!(guardado.starts_with(a.colecao().join(QUARENTENA)));
+        assert_eq!(q.laudo["integridade"]["reprovados"].as_array().unwrap().len(), 1);
+        // tentar de novo verifica outra vez e volta para a quarentena
+        a.e.tentar_de_novo(&p.id).unwrap();
+        assert_eq!(a.estado(&p.id), Estado::Verificando);
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Quarentena);
+        // aceitar mesmo assim: volta para onde estava e importa
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.tentativas, 1);
+        let r = a.e.aceitar_quarentena(&p.id).unwrap();
+        assert_eq!(r.estado, Estado::Importando);
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert!(a.colecao().join("Ruim").join("01.flac").exists());
+    }
+
+    #[test]
+    fn aceitar_faixas_soltas_nao_sobrescreve() {
+        let mut a = Amb::new("est-soltas-q");
+        let f = flac(&a.recebidos().join("Solta.flac"), 0.3);
+        let mut b = std::fs::read(&f).unwrap();
+        let n = b.len();
+        b.truncate(n / 2);
+        std::fs::write(&f, b).unwrap();
+        let p = a.e.avisar(&f, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Quarentena);
+        assert!(!f.exists());
+        // outro arquivo com o mesmo nome chegou depois
+        std::fs::write(&f, b"outro").unwrap();
+        a.e.aceitar_quarentena(&p.id).unwrap();
+        assert_eq!(std::fs::read(&f).unwrap(), b"outro");
+        let r = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(r.arquivos[0].file_name().unwrap(), "Solta [2].flac");
+    }
+
+    #[test]
+    fn soltos_juntam_depois_do_silencio() {
+        let mut a = Amb::new("est-soltos");
+        let r = a.recebidos();
+        let t0 = Instant::now();
+        let f1 = flac(&r.join("a.flac"), 0.2);
+        let f2 = flac(&r.join("b.flac"), 0.2);
+        a.e.anotar_solto(&f1, t0);
+        a.e.anotar_solto(&f2, t0 + Duration::from_secs(60));
+        a.e.anotar_solto(&a.t.0.join("fora.flac"), t0);
+        assert!(
+            a.e.juntar_soltos(t0 + Duration::from_secs(150), false)
+                .unwrap()
+                .is_empty()
+        );
+        let criados = a.e.juntar_soltos(t0 + Duration::from_secs(181), false).unwrap();
+        assert_eq!(criados.len(), 1);
+        assert_eq!(criados[0].titulo, "2 faixas avulsas");
+        assert_eq!(criados[0].arquivos, [f1, f2]);
+        a.e.andar(&criados[0].id);
+        assert_eq!(a.estado(&criados[0].id), Estado::Convertendo);
+        assert!(a.colecao().join("a.flac").exists());
+    }
+
+    #[test]
+    fn retoma_depois_de_reabrir() {
+        let a = Amb::new("est-retomar");
+        let d = a.album(&a.recebidos(), "Alb", 1);
+        let banco = a.t.0.join("b.db");
+        let ajustes = a.e.ajustes.clone();
+        let mut e = a.e;
+        let p = e.avisar(&d, "soulseek").unwrap().unwrap();
+        e.pedidos.mover(&p.id, Estado::Verificando, "começou").unwrap();
+        drop(e); // o app fechou no meio
+        let mut e = Esteira::new(Pedidos::new(Banco::abrir(&banco).unwrap()), ajustes);
+        assert_eq!(e.retomar().unwrap(), 1);
+        assert_eq!(e.pedidos.obter(&p.id).unwrap().unwrap().estado, Estado::Convertendo);
+        drop(a.t);
+    }
+
+    #[test]
+    fn cancelar_e_tentar_de_novo_depois_de_erro() {
+        let mut a = Amb::new("est-erro");
+        let d = a.recebidos().join("Vazia");
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("x.txt"), "x").unwrap();
+        let p = a.e.avisar(&d, "manual").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let r = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(r.estado, Estado::Erro);
+        assert!(r.erro.contains("nenhum arquivo de áudio"), "{}", r.erro);
+        // chegou o áudio: tentar de novo volta para a verificação
+        flac(&d.join("01.flac"), 0.2);
+        assert_eq!(a.e.tentar_de_novo(&p.id).unwrap().estado, Estado::Verificando);
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo);
+        assert!(matches!(a.e.tentar_de_novo(&p.id), Err(ErroAcao::Conflito(_))));
+        assert_eq!(a.e.cancelar(&p.id).unwrap().estado, Estado::Cancelado);
+        assert_eq!(a.e.cancelar(&p.id).unwrap().estado, Estado::Cancelado);
+    }
+}
