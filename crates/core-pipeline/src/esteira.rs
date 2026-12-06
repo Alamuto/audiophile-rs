@@ -17,6 +17,7 @@ use crate::arquivos::{self, audio_em, dentro_de, mesmo_lugar};
 use crate::espectro::{self, Veredito};
 use crate::estados::Estado;
 use crate::importar::{self, Pastas};
+use crate::organizar::{self, Ffmpeg};
 use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
 use crate::verificar;
 
@@ -42,6 +43,10 @@ pub struct Ajustes {
     pub flac_falso: bool,
     /// FLAC falso com veredito "com perdas" vai para a quarentena; desligado, só avisa.
     pub quarentena_flac_falso: bool,
+    /// Importação organizada: cue → faixas e outros sem perdas → FLAC.
+    pub organizar_arquivos: bool,
+    /// Gêneros pelo mapa compartilhado com o Dopamine.
+    pub organizar_generos: bool,
 }
 
 impl Ajustes {
@@ -55,6 +60,8 @@ impl Ajustes {
             espera_estavel: Duration::from_secs(1),
             flac_falso: true,
             quarentena_flac_falso: false,
+            organizar_arquivos: true,
+            organizar_generos: true,
         }
     }
 }
@@ -112,6 +119,8 @@ pub struct Esteira {
     pub registro: Vec<String>,
     analisador: Analisador,
     aviso: Option<Aviso>,
+    /// De onde vem o ffmpeg para organizar (trocável nos testes).
+    ffmpeg: fn() -> Option<Ffmpeg>,
 }
 
 impl Esteira {
@@ -124,7 +133,14 @@ impl Esteira {
             registro: Vec::new(),
             analisador: Box::new(|a, t, c| Ok(espectro::analisar(a, t, c))),
             aviso: None,
+            ffmpeg: organizar::ffmpeg_do_sistema,
         }
+    }
+
+    /// Troca a fonte do ffmpeg usada para organizar.
+    pub fn com_ffmpeg(mut self, f: fn() -> Option<Ffmpeg>) -> Self {
+        self.ffmpeg = f;
+        self
     }
 
     /// Troca o detector de FLAC falso.
@@ -721,15 +737,100 @@ impl Esteira {
             },
         )?;
         self.juntar_laudo(&p.id, "descartados", json!(feito.descartados))?;
-        let nota = if feito.movido {
+        let mut nota = if feito.movido {
             format!("importado para {}", feito.pasta_album.display())
         } else {
             "já estava na coleção".to_owned()
         };
+        if self.substituir_antigo(p, &feito.pasta_album)? {
+            nota.push_str(&format!("; versão antiga em {}", organizar::SUBSTITUIDOS));
+        }
+        let soltas = (p.tipo == Tipo::Faixas).then_some(feito.audio.as_slice());
+        let resumo = self.organizar(p, &feito.pasta_album, soltas)?;
+        if self.cancelado() {
+            return Ok(());
+        }
+        if !resumo.is_empty() {
+            nota.push_str("; ");
+            nota.push_str(&resumo);
+        }
         let dados = json!({ "descartados": feito.descartados.iter().take(50).collect::<Vec<_>>() });
         self.pedidos
             .mover_com(&p.id, Estado::Convertendo, &nota, &dados, None)?;
         Ok(())
+    }
+}
+
+impl Esteira {
+    /// Troca de versão (R4.6 marca o pedido com `substitui`, relativo à coleção, e `substitui_arquivos`):
+    /// a versão antiga sai para `_substituidos`. Só as faixas dela, se a pasta tiver outros álbuns.
+    /// Devolve se tirou alguma coisa. Falha aqui não impede a importação: vai para o registro.
+    fn substituir_antigo(&mut self, p: &Pedido, novo: &Path) -> Res<bool> {
+        let laudo = self.exigir(&p.id)?.laudo;
+        let Some(rel) = laudo.get("substitui").and_then(Value::as_str).filter(|s| !s.is_empty()) else {
+            return Ok(false);
+        };
+        let colecao = self.ajustes.colecao.clone();
+        let antigo = colecao.join(rel);
+        if !antigo.is_dir() || mesmo_lugar(&antigo, novo) || dentro_de(novo, &antigo) {
+            return Ok(false);
+        }
+        let faixas: Vec<PathBuf> = laudo
+            .get("substitui_arquivos")
+            .and_then(Value::as_array)
+            .map(|v| v.iter().filter_map(Value::as_str).map(|f| colecao.join(f)).collect())
+            .unwrap_or_default();
+        let agora = jiff::Timestamp::now();
+        let r = if !faixas.is_empty() && crate::substituir::outro_audio(&antigo, &faixas) {
+            let nome = laudo.get("substitui_nome").and_then(Value::as_str).unwrap_or(rel).to_owned();
+            crate::substituir::aposentar_arquivos(&faixas, &colecao, &nome, agora)
+        } else {
+            crate::substituir::aposentar_album(&antigo, &colecao, agora)
+        };
+        match r {
+            Ok(Some(para)) => {
+                self.juntar_laudo(&p.id, "substituido_em", json!(para.to_string_lossy()))?;
+                self.log(format!("{}: versão antiga em {}", p.titulo, para.display()));
+                Ok(true)
+            }
+            Ok(None) => Ok(false),
+            Err(e) => {
+                self.log(format!("{}: não consegui guardar a versão antiga ({e})", p.titulo));
+                Ok(false)
+            }
+        }
+    }
+
+    /// Importação organizada. É melhoria: nunca derruba a esteira. Devolve o resumo para a linha do tempo.
+    fn organizar(&mut self, p: &Pedido, album: &Path, soltas: Option<&[PathBuf]>) -> Res<String> {
+        if !(self.ajustes.organizar_arquivos || self.ajustes.organizar_generos) {
+            return Ok(String::new());
+        }
+        let op = organizar::Opcoes {
+            arquivos: self.ajustes.organizar_arquivos,
+            generos: self.ajustes.organizar_generos,
+            ffmpeg: (self.ffmpeg)(),
+        };
+        let colecao = self.ajustes.colecao.clone();
+        let cancelar = Arc::clone(&self.controle.cancelar);
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            organizar::organizar(album, &colecao, &p.id, soltas, &op, &cancelar)
+        }));
+        let Ok((rel, trocados)) = r else {
+            self.log(format!("{}: não consegui organizar (erro interno)", p.titulo));
+            return Ok(String::new());
+        };
+        self.juntar_laudo(&p.id, "importacao", json!(rel))?;
+        if let Some(s) = soltas
+            && !trocados.is_empty()
+        {
+            let novos: Vec<PathBuf> = s.iter().map(|f| trocados.get(f).cloned().unwrap_or_else(|| f.clone())).collect();
+            self.pedidos.alterar(&p.id, &Mudar { arquivos: Some(novos), ..Default::default() })?;
+        }
+        for problema in &rel.problemas {
+            self.log(format!("{}: {problema}", p.titulo));
+        }
+        Ok(rel.resumo())
     }
 }
 
@@ -1101,6 +1202,99 @@ mod testes {
             assert_eq!(a.estado(&p.id), Estado::Convertendo, "{nome}");
             assert!(a.e.registro.iter().any(|l| l.contains("análise espectral falhou")));
         }
+    }
+
+
+    // Importação organizada (`HubOrganizeTests` do Python) ------------------------------------------
+
+    fn seno(segundos: f64) -> Vec<i32> {
+        (0..(segundos * 44_100.0) as usize)
+            .flat_map(|i| {
+                let v = ((i as f64 / 44_100.0 * 330.0 * std::f64::consts::TAU).sin() * 9000.0) as i32;
+                [v, v / 2]
+            })
+            .collect()
+    }
+
+    #[test]
+    fn cue_recebido_chega_em_faixas() {
+        // sem ffmpeg: a imagem em WAV é dividida por dentro
+        let Amb { t, e } = Amb::new("org-est-cue");
+        let mut a = Amb { t, e: e.com_ffmpeg(|| None) };
+        let d = a.recebidos().join("Banda - Disco");
+        crate::testes_comuns::wav(&d.join("disco.wav"), 44_100, 2, 16, &seno(5.0));
+        let cue = "PERFORMER \"Banda\"
+TITLE \"Disco\"
+FILE \"disco.wav\" WAVE
+  TRACK 01 AUDIO
+    TITLE \"Um\"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE \"Dois\"
+    INDEX 01 00:02:00
+  TRACK 03 AUDIO
+    TITLE \"Três\"
+    INDEX 01 00:03:37
+";
+        std::fs::write(d.join("disco.cue"), cue).unwrap();
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Convertendo, "{:?}", q.erro);
+        assert_eq!(q.laudo["importacao"]["cues"], json!(["disco.cue"]));
+        let ultimo = a.e.pedidos.linha_do_tempo(&p.id).unwrap().pop().unwrap();
+        assert!(ultimo.motivo.contains("1 cue dividido"), "{}", ultimo.motivo);
+        let album = a.colecao().join("Banda - Disco");
+        let flacs = crate::arquivos::audio_em(&album);
+        assert_eq!(flacs.len(), 3, "{flacs:?}");
+        assert!(!album.join("disco.wav").exists(), "a imagem não fica na coleção");
+        assert!(a.colecao().join(organizar::SUBSTITUIDOS).is_dir());
+    }
+
+    #[test]
+    fn versao_nova_aposenta_a_antiga() {
+        let mut a = Amb::new("org-est-subst");
+        let velho = a.album(&a.colecao(), "Banda - Disco (128k)", 2);
+        let d = a.album(&a.recebidos(), "Banda - Disco [FLAC]", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.juntar_laudo(&p.id, "substitui", json!("Banda - Disco (128k)")).unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Convertendo, "{:?}", q.erro);
+        assert!(!velho.exists());
+        let guardado = PathBuf::from(q.laudo["substituido_em"].as_str().unwrap());
+        assert!(guardado.starts_with(a.colecao().join(organizar::SUBSTITUIDOS)));
+        assert!(guardado.join("01.flac").exists());
+        let ultimo = a.e.pedidos.linha_do_tempo(&p.id).unwrap().pop().unwrap();
+        assert!(ultimo.motivo.contains("versão antiga"), "{}", ultimo.motivo);
+        assert!(a.colecao().join("Banda - Disco [FLAC]").join("01.flac").exists());
+    }
+
+    #[test]
+    fn faixa_solta_em_wav_vira_flac_e_o_pedido_sabe() {
+        let mut a = Amb::new("org-est-solta");
+        let f = crate::testes_comuns::wav(&a.recebidos().join("Solta.wav"), 44_100, 2, 16, &seno(0.5));
+        let p = a.e.avisar(&f, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Convertendo, "{:?}", q.erro);
+        assert_eq!(q.arquivos.len(), 1);
+        assert_eq!(q.arquivos[0].extension().unwrap(), "flac", "{:?}", q.arquivos);
+        assert!(q.arquivos[0].exists());
+        assert_eq!(q.laudo["importacao"]["convertidos"].as_array().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn organizar_desligado_nao_mexe() {
+        let mut a = Amb::new("org-est-desl");
+        a.e.ajustes.organizar_arquivos = false;
+        a.e.ajustes.organizar_generos = false;
+        let f = crate::testes_comuns::wav(&a.recebidos().join("Solta.wav"), 44_100, 2, 16, &seno(0.5));
+        let p = a.e.avisar(&f, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.arquivos[0].extension().unwrap(), "wav");
+        assert!(q.laudo.get("importacao").is_none());
     }
 
 }

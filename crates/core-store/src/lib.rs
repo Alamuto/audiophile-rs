@@ -1075,6 +1075,18 @@ mod testes {
     }
 
     #[test]
+    fn faixas_sob_a_pasta_sem_pegar_a_vizinha() {
+        let (mut b, p) = banco_com_tres();
+        b.gravar_faixas(p, &[faixa(r"D:\mais\x.flac", "X", "Y", "Z")]).unwrap();
+        let v = b.faixas_sob(r"d:\M\").unwrap();
+        assert_eq!(v.len(), 3, r"maiúsculas não importam; D:\mais não é D:\m");
+        assert_eq!(v[0].artistas_album, ";Radiohead;");
+        assert_eq!(b.faixas_sob(r"D:\m\a").unwrap().len(), 2);
+        assert!(b.faixas_sob(r"D:\nada").unwrap().is_empty());
+        assert_eq!(b.faixas_sob("D:/m/a/").unwrap().len(), 2, "a configuração usa / e o banco \\");
+    }
+
+    #[test]
     fn o_que_define_um_album_escolhe_a_chave() {
         let (b, _) = banco_com_tres();
         let chave = |modo: &str, c: &str| {

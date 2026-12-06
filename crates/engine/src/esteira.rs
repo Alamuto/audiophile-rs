@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use core_model::Event;
 use core_pipeline::esteira::{Ajustes, Controle, Esteira};
+use core_pipeline::ja_tenho::{self, Entrada, JaTenho};
 use core_pipeline::pedidos::{Evento, Pedido, Pedidos};
 use core_store::Banco;
 use tracing::warn;
@@ -56,6 +57,8 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     a.silencio_soltos = Duration::from_secs(e.silencio_soltos_s);
     a.flac_falso = e.flac_falso;
     a.quarentena_flac_falso = e.quarentena_flac_falso;
+    a.organizar_arquivos = e.organizar_arquivos;
+    a.organizar_generos = e.organizar_generos;
     Some(a)
 }
 
@@ -188,6 +191,28 @@ impl Motor {
     pub fn linha_do_tempo(&self, id: &str) -> Res<Vec<Evento>> {
         let banco = Banco::abrir(&self.locais().banco())?;
         Ok(Pedidos::new(banco).linha_do_tempo(id).unwrap_or_default())
+    }
+
+    /// "Já tenho": o que a coleção da esteira já tem de (artista, álbum[, faixa]), pela biblioteca.
+    pub fn ja_tenho(&self, artista: &str, album: &str, faixa: &str) -> Res<JaTenho> {
+        let c = self.config();
+        let colecao = c.esteira.colecao.to_string_lossy().trim_end_matches(['/', '\\']).to_owned();
+        if colecao.is_empty() {
+            return Ok(JaTenho::default());
+        }
+        let faixas = self.com_banco(|b| b.faixas_sob(&colecao))?;
+        let pular = colecao.chars().count() + 1;
+        let primeiro = |s: &str| core_library::delimitado::de_delimitado(s).into_iter().next();
+        let entradas: Vec<Entrada> = faixas
+            .iter()
+            .map(|f| {
+                let rel: String = f.caminho.chars().skip(pular).collect();
+                let artista = primeiro(&f.artistas_album).or_else(|| primeiro(&f.artistas)).unwrap_or_default();
+                Entrada::nova(&rel, &artista, &f.album, &f.titulo, f.bits, f.taxa)
+            })
+            .collect();
+        let prontos = Some(c.esteira.prontos.as_path()).filter(|p| !p.as_os_str().is_empty());
+        Ok(ja_tenho::procurar(&entradas, artista, album, faixa, prontos))
     }
 
     /// Para o Soulseek: decide o que fazer com cada evento de download que terminou.

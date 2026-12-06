@@ -371,6 +371,45 @@ impl Banco {
             .optional()?
             .unwrap_or_default())
     }
+
+    /// As faixas da biblioteca dentro de `pasta` (para o "já tenho"). Comparação sem diferenciar
+    /// maiúsculas, como os caminhos do Windows.
+    pub fn faixas_sob(&self, pasta: &str) -> Res<Vec<FaixaColecao>> {
+        let base = pasta.trim_end_matches(['/', '\\']);
+        let mut st = self.conn.prepare(
+            r"SELECT caminho, artistas, artistas_album, album, titulo, bits, taxa FROM faixas
+             WHERE length(caminho) > ?2
+               AND replace(substr(caminho, 1, ?2), '/', '\') = replace(?1, '/', '\') COLLATE NOCASE
+               AND substr(caminho, ?2 + 1, 1) IN ('/', '\')",
+        )?;
+        let v = st
+            .query_map(params![base, base.chars().count() as i64], |r| {
+                Ok(FaixaColecao {
+                    caminho: r.get(0)?,
+                    artistas: r.get(1)?,
+                    artistas_album: r.get(2)?,
+                    album: r.get(3)?,
+                    titulo: r.get(4)?,
+                    bits: r.get(5)?,
+                    taxa: r.get(6)?,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(v)
+    }
+}
+
+/// Uma faixa da biblioteca, só o que o "já tenho" usa.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FaixaColecao {
+    pub caminho: String,
+    /// Delimitado (`;A;B;`).
+    pub artistas: String,
+    pub artistas_album: String,
+    pub album: String,
+    pub titulo: String,
+    pub bits: u32,
+    pub taxa: u32,
 }
 
 #[cfg(test)]

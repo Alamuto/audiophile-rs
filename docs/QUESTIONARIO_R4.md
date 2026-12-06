@@ -44,3 +44,27 @@ a quarentena.
 só avisar ("Possível FLAC falso") e guardar o laudo com o espectro.
 - a) Só avisar **(atual)**
 - b) "Com perdas" vai para a quarentena (você decide lá com o laudo na tela; "suspeito" continua só avisando)
+
+## C. Importação organizada (R4.3)
+
+**7. Tags gravadas nos arquivos baixados.** Ao importar, a esteira grava DISCNUMBER/TOTALDISCS (pastas
+CD1, CD2…) e troca o GENRE pelo nome do mapa de gêneros, como o Python fazia. Isso mexe só nos arquivos que
+acabaram de chegar, nunca nos que já estão na coleção, mas a regra R-D14 diz "nada é gravado sem você
+pedir".
+- a) Gravar ao importar, só nos arquivos novos **(atual)**, como o Python
+- b) Não gravar: disco e gênero só no banco do player; gravar só pelo editor de tags
+
+**8. Para onde vai o que sai da coleção.** A imagem dividida pelo cue e a versão antiga trocada por uma
+melhor vão para `coleção/_substituidos/`, e a limpeza de 30 dias (R4.7) apaga.
+- a) `_substituidos` dentro da coleção **(atual)**, como o Python
+- b) Lixeira do Windows na hora
+
+**9. Áudio antes da faixa 1 no cue** (a "faixa escondida" antes do `INDEX 01` da primeira faixa). O Python
+descarta e aqui também.
+- a) Descartar **(atual)**
+- b) Virar `00 - Faixa escondida.flac` quando tiver mais de 2 s
+
+**10. Campos a mais no padrão de nomes.** Além dos do Python (`artist`, `title`, `album`, `date`, `track`,
+`genre`), aceito `albumartist`, `disc` e `year`.
+- a) Com os campos a mais **(atual)**
+- b) Só os do Python

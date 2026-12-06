@@ -3,19 +3,25 @@
 //! Etapas e decisões em `docs/R4.md`.
 
 pub mod arquivos;
+pub mod cue;
 pub mod estados;
 pub mod espectro;
 pub mod esteira;
 pub mod ffmpeg;
+pub mod flac;
 pub mod importar;
+pub mod organizar;
+pub mod ja_tenho;
+pub mod nomes;
 pub mod pedidos;
+pub mod substituir;
+pub mod texto;
 pub mod verificar;
 
 #[cfg(test)]
 pub(crate) mod testes_comuns;
 
-// dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
-use core_library as _;
+// dependência ligada desde a R0 (as camadas do plano, seção 6.4)
 use tracing as _;
 
 /// Nome do módulo, usado no diagnóstico.

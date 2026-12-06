@@ -5,6 +5,7 @@ pub mod avaliacao;
 pub mod capas;
 pub mod colecao;
 pub mod delimitado;
+pub mod flac_comentario;
 pub mod generos;
 pub mod inteligente;
 mod nomes_com_barra;

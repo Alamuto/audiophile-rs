@@ -52,6 +52,11 @@ pub struct Esteira {
     pub flac_falso: bool,
     /// FLAC falso "com perdas" vai para a quarentena; desligado, só avisa.
     pub quarentena_flac_falso: bool,
+    /// Ao importar: cue + imagem vira faixas e APE, WavPack, WAV, AIFF, ALAC e DSD viram FLAC (os
+    /// originais vão para `_substituidos`).
+    pub organizar_arquivos: bool,
+    /// Ao importar: gêneros pelo mapa compartilhado com o Dopamine.
+    pub organizar_generos: bool,
 }
 
 impl Default for Esteira {
@@ -66,6 +71,8 @@ impl Default for Esteira {
             silencio_soltos_s: 120,
             flac_falso: true,
             quarentena_flac_falso: false,
+            organizar_arquivos: true,
+            organizar_generos: true,
         }
     }
 }

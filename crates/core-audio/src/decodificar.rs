@@ -5,7 +5,7 @@
 use std::fs::File;
 use std::path::Path;
 
-use symphonia::core::codecs::audio::well_known::CODEC_ID_OPUS;
+use symphonia::core::codecs::audio::well_known::{CODEC_ID_ALAC, CODEC_ID_OPUS};
 use symphonia::core::codecs::audio::{AudioDecoder, AudioDecoderOptions};
 use symphonia::core::codecs::registry::CodecRegistry;
 use symphonia::core::errors::Error as SymError;
@@ -50,6 +50,17 @@ fn ts_quadros(base: Option<TimeBase>, taxa: u32, ts: i64) -> i64 {
         Some(b) => (ts as f64 * f64::from(b.numer.get()) / f64::from(b.denom.get()) * f64::from(taxa)) as i64,
         None => ts,
     }
+}
+
+/// Bits por amostra do ALAC, lidos do `ALACSpecificConfig` (às vezes dentro de um átomo `alac`):
+/// tamanho do quadro (4 bytes), versão (1) e então os bits (1).
+fn bits_do_alac(extra: &[u8]) -> Option<u32> {
+    let cfg = match extra.get(4..8) {
+        Some(b"alac") => extra.get(12..)?,
+        _ => extra,
+    };
+    let b = u32::from(*cfg.get(5)?);
+    matches!(b, 16 | 20 | 24 | 32).then_some(b)
 }
 
 pub struct Decodificador {
@@ -102,7 +113,11 @@ impl Decodificador {
         let dec = codecs()
             .make_audio_decoder(&params, &AudioDecoderOptions::default().gapless(true))
             .map_err(formato_err)?;
-        let sem_perdas = params.bits_per_sample.is_some() && params.codec != CODEC_ID_OPUS;
+        // o MP4 não informa os bits do ALAC (o FLAC e o PCM, sim): estão no "magic cookie"
+        let bits = params.bits_per_sample.or_else(|| {
+            (params.codec == CODEC_ID_ALAC).then(|| params.extra_data.as_deref().and_then(bits_do_alac)).flatten()
+        });
+        let sem_perdas = bits.is_some() && params.codec != CODEC_ID_OPUS;
         Ok(Self {
             formato,
             dec,
@@ -110,7 +125,7 @@ impl Decodificador {
             base,
             taxa: params.sample_rate.unwrap_or(0),
             canais: params.channels.as_ref().map_or(0, |c| c.count()),
-            bits: if sem_perdas { params.bits_per_sample } else { None },
+            bits: if sem_perdas { bits } else { None },
             quadros_total,
             sem_perdas,
             atraso,
@@ -135,6 +150,43 @@ impl Decodificador {
     /// Acrescenta o próximo pedaço a `destino` e devolve quantos quadros entraram. `Ok(0)` é o fim.
     /// Pacote danificado no meio é pulado (como os players fazem); só um erro de leitura para tudo.
     pub fn ler(&mut self, destino: &mut Vec<f32>) -> Result<usize, ErroDecodificar> {
+        let sem_perdas = self.sem_perdas;
+        self.proximo(|buf, util, tmp_i, tmp_f| {
+            if sem_perdas {
+                buf.copy_to_vec_interleaved(&mut *tmp_i);
+                destino.extend(tmp_i[util].iter().map(|&a| a as f32 * ESCALA_I32));
+            } else {
+                buf.copy_to_vec_interleaved(&mut *tmp_f);
+                destino.extend_from_slice(&tmp_f[util]);
+            }
+        })
+    }
+
+    /// Como [`ler`](Self::ler), mas com as amostras inteiras exatas da fonte, nos bits dela (16 bits: de
+    /// −32768 a 32767). Só para fontes sem perdas (`bits` presente): é o que permite regravar em FLAC sem
+    /// mudar uma amostra.
+    pub fn ler_inteiro(&mut self, destino: &mut Vec<i32>) -> Result<usize, ErroDecodificar> {
+        let Some(bits) = self.bits.filter(|b| (1..=32).contains(b)) else {
+            return Err(ErroDecodificar::Formato("fonte com perdas não tem amostras inteiras".into()));
+        };
+        let deslocar = 32 - bits;
+        self.proximo(|buf, util, tmp_i, _| {
+            buf.copy_to_vec_interleaved(&mut *tmp_i);
+            destino.extend(tmp_i[util].iter().map(|&a| a >> deslocar));
+        })
+    }
+
+    /// O laço comum: acha o próximo pacote com áudio útil, corta o começo e o fim exatos e entrega o
+    /// trecho (em amostras intercaladas) para `usar`. Devolve os quadros entregues; 0 é o fim.
+    fn proximo(
+        &mut self,
+        mut usar: impl FnMut(
+            &symphonia::core::audio::GenericAudioBufferRef<'_>,
+            std::ops::Range<usize>,
+            &mut Vec<i32>,
+            &mut Vec<f32>,
+        ),
+    ) -> Result<usize, ErroDecodificar> {
         loop {
             let pacote = match self.formato.next_packet() {
                 Ok(Some(p)) => p,
@@ -182,14 +234,7 @@ impl Decodificador {
                 continue;
             }
             self.algo_saiu = true;
-            let util = ini * c..fim * c;
-            if self.sem_perdas {
-                buf.copy_to_vec_interleaved(&mut self.tmp_i);
-                destino.extend(self.tmp_i[util].iter().map(|&a| a as f32 * ESCALA_I32));
-            } else {
-                buf.copy_to_vec_interleaved(&mut self.tmp_f);
-                destino.extend_from_slice(&self.tmp_f[util]);
-            }
+            usar(&buf, ini * c..fim * c, &mut self.tmp_i, &mut self.tmp_f);
             let n = fim - ini;
             self.posicao += n as u64;
             return Ok(n);
@@ -383,6 +428,33 @@ pub(crate) mod testes {
             assert_eq!(volta, o, "amostra {i}");
         }
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn inteiro_exato_em_16_e_24_bits() {
+        let d = dir("int");
+        for bits in [16u16, 24] {
+            let p = d.join(format!("a{bits}.wav"));
+            let orig = wav(&p, 44_100, 2, bits, 30_000);
+            let mut dec = Decodificador::abrir(&p).unwrap();
+            let mut v = Vec::new();
+            while dec.ler_inteiro(&mut v).unwrap() > 0 {}
+            assert_eq!(v, orig, "{bits} bits");
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn bits_do_alac_no_cookie() {
+        let mut cfg = vec![0, 0, 16, 0, 0, 24];
+        assert_eq!(bits_do_alac(&cfg), Some(24));
+        let mut atomo = vec![0, 0, 0, 36];
+        atomo.extend_from_slice(b"alac");
+        atomo.extend_from_slice(&[0; 4]);
+        cfg[5] = 16;
+        atomo.extend_from_slice(&cfg);
+        assert_eq!(bits_do_alac(&atomo), Some(16));
+        assert_eq!(bits_do_alac(&[1, 2]), None);
     }
 
     #[test]

@@ -39,6 +39,8 @@ uso:
   audiophile saidas               saídas de áudio
   audiophile verificar ALVO...    decodifica tudo e confere a integridade (só lê; MD5 do FLAC)
   audiophile espectro ALVO...     procura FLAC falso (corte de MP3/AAC/Opus, falso 24 bits, amostragem falsa)
+  audiophile tenho ARTISTA [ÁLBUM] [FAIXA]
+                                  o que a coleção da esteira já tem (pela biblioteca)
   audiophile esteira              pedidos da esteira, os mais recentes primeiro
   audiophile esteira avisar PASTA leva uma pasta (ou arquivo) pela esteira agora
   audiophile esteira ver ID       o pedido com a linha do tempo
@@ -508,6 +510,22 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
         "tocar" => return tocar(&m, params),
         "verificar" if !params.is_empty() => return Ok(verificar(params, c.esteira.tarefas)),
         "espectro" if !params.is_empty() => return Ok(espectro(params, c.esteira.tarefas)),
+        "tenho" if !params.is_empty() => {
+            let campo = |i: usize| params.get(i).map_or("", String::as_str);
+            let r = m.ja_tenho(campo(0), campo(1), campo(2))?;
+            if r.na_colecao {
+                println!(
+                    "  já tem: {} ({} faixa(s), {}){}",
+                    r.pasta.unwrap_or_default(),
+                    r.faixas,
+                    r.qualidade.unwrap_or_default(),
+                    if r.nos_prontos { ", já convertido" } else { "" }
+                );
+            } else {
+                println!("  não tem");
+                return Ok(ExitCode::from(1));
+            }
+        }
         "esteira" => {
             return esteira(&m, params).or_else(|e| {
                 eprintln!("{e}");
