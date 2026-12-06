@@ -34,6 +34,9 @@ impl Nucleo {
             debug!("pedido de usuário ignorado descartado");
             return;
         }
+        let Some(msg) = self.resposta_de_usuario(&usuario, msg) else {
+            return;
+        };
         match msg {
             Par::SharedFileListRequest(_) => {
                 if !self.pode_pedir(&usuario, 0) {
@@ -151,7 +154,7 @@ impl Nucleo {
         true
     }
 
-    fn perfil_para(&self, usuario: &str, ip: Option<Ipv4Addr>) -> pares::UserInfoResponse {
+    pub(super) fn perfil_para(&self, usuario: &str, ip: Option<Ipv4Addr>) -> pares::UserInfoResponse {
         if let Permissao::Banido(motivo) = self.permissao(usuario, ip) {
             return pares::UserInfoResponse {
                 descricao: motivo

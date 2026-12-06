@@ -3,6 +3,7 @@
 
 mod baixar;
 mod servir;
+mod usuarios;
 
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
@@ -105,6 +106,18 @@ pub enum Pedido {
     RetomarDownloads(Vec<IdTransf>),
     LimparDownloads(Vec<IdTransf>),
     LimparDownloadsTerminados,
+    /// pede a lista de compartilhamento de alguém (chega em [`Evento::Lista`])
+    Navegar {
+        usuario: String,
+    },
+    /// pede o perfil, as estatísticas e o status de alguém
+    Perfil {
+        usuario: String,
+    },
+    /// a aba do usuário fechou: respostas que ainda chegarem são descartadas
+    PararUsuario {
+        usuario: String,
+    },
     Encerrar,
 }
 
@@ -179,6 +192,42 @@ pub enum Evento {
     PastaFalhou {
         usuario: String,
         pasta: String,
+        motivo: String,
+    },
+    /// lista de compartilhamento de alguém (navegar)
+    Lista {
+        usuario: String,
+        pastas: Vec<slsk_net::proto::tipos::Pasta>,
+        /// pastas que o outro lado não libera para nós (aparecem trancadas)
+        privadas: Vec<slsk_net::proto::tipos::Pasta>,
+    },
+    Perfil {
+        usuario: String,
+        descricao: String,
+        imagem: Option<Vec<u8>>,
+        vagas: u32,
+        fila: u32,
+        vaga_livre: bool,
+        /// quem pode mandar arquivos para o usuário (`tipos::permissao_upload`)
+        permissao: Option<u32>,
+    },
+    Estatisticas {
+        usuario: String,
+        /// bytes/s
+        velocidade: u32,
+        arquivos: u32,
+        pastas: u32,
+    },
+    /// status no servidor (`tipos::status`)
+    Status {
+        usuario: String,
+        status: u32,
+        privilegiado: bool,
+    },
+    /// não deu para navegar (`lista`) ou ver o perfil
+    UsuarioFalhou {
+        usuario: String,
+        lista: bool,
         motivo: String,
     },
 }
@@ -270,6 +319,9 @@ pub(crate) struct Nucleo {
     proxima_retentativa_io: Instant,
     sujo: Cell<bool>,
     proxima_gravacao: Instant,
+    /// listas e perfis pedidos, esperando resposta
+    navegando: HashSet<String>,
+    perfis: HashSet<String>,
 }
 
 impl Nucleo {
@@ -330,6 +382,8 @@ impl Nucleo {
             proxima_retentativa_io: Instant::now() + Duration::from_secs(900),
             sujo: Cell::new(false),
             proxima_gravacao: Instant::now() + Duration::from_secs(10),
+            navegando: HashSet::new(),
+            perfis: HashSet::new(),
         }
     }
 
@@ -558,6 +612,9 @@ impl Nucleo {
                     .collect();
                 self.limpar_downloads(ids);
             }
+            Pedido::Navegar { usuario } => self.navegar(&usuario),
+            Pedido::Perfil { usuario } => self.ver_perfil(&usuario),
+            Pedido::PararUsuario { usuario } => self.parar_usuario(&usuario),
             Pedido::Encerrar => {}
         }
     }
@@ -789,6 +846,7 @@ impl Nucleo {
                     mensagens.len()
                 );
                 self.falha_par_download(&usuario, &mensagens, desconectado);
+                self.falha_par_usuario(&usuario, &mensagens, desconectado);
                 let mut mudou = false;
                 for m in mensagens {
                     if let Par::TransferRequest(r) = m
@@ -859,7 +917,18 @@ impl Nucleo {
                     self.privilegiados.insert(g.usuario.clone());
                 }
                 self.status_de(&g.usuario, g.status);
+                self.emitir(Evento::Status {
+                    usuario: g.usuario,
+                    status: g.status,
+                    privilegiado: g.privilegiado,
+                });
             }
+            Recebe::GetUserStats(e) => self.emitir(Evento::Estatisticas {
+                usuario: e.usuario,
+                velocidade: e.estatisticas.velocidade,
+                arquivos: e.estatisticas.arquivos,
+                pastas: e.estatisticas.pastas,
+            }),
             _ => {}
         }
     }

@@ -260,6 +260,24 @@ impl Casca {
             .iter()
             .find(|p| !p.regras.is_empty())
             .map(|p| p.id);
+        // capturas da R3.6: `soulseek_conta` (sem conta), `soulseek_entrar` (diálogo), `soulseek_novo`
+        // (sem buscas) e as abas com dados de exemplo (`soulseek`, `soulseek_downloads`...)
+        if qual.starts_with("soulseek") {
+            match qual {
+                "soulseek_conta" => self.ir(Tela::Soulseek),
+                "soulseek_entrar" => {
+                    self.ir(Tela::Soulseek);
+                    self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::Entrar), window, cx);
+                }
+                _ => {
+                    self.slsk_demo(qual);
+                    if qual == "soulseek_novo" {
+                        self.slsk.buscas.clear();
+                    }
+                }
+            }
+            return;
+        }
         match qual {
             "menu_playlist" => {
                 if let Some(&a) = self.vista_albuns().first() {
@@ -353,7 +371,7 @@ impl Casca {
                     _ => {
                         // `cfg2_fim`: a seção rolada até o fim
                         let (n, fim) = q[3..].split_once('_').unwrap_or((&q[3..], ""));
-                        let i = n.parse::<usize>().unwrap_or(0).min(6);
+                        let i = n.parse::<usize>().unwrap_or(0).min(Secao::TODAS.len() - 1);
                         self.executar(&cfg(AcaoConfig::Secao(Secao::TODAS[i])), window, cx);
                         if fim == "fim" {
                             self.rolar_config_fim = 3;
@@ -1889,6 +1907,7 @@ impl Casca {
             Dialogo::LastfmEspera => (460.0, self.dialogo_lastfm_espera(v, cx)),
             Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),
             Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
+            Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);

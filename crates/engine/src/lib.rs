@@ -8,6 +8,7 @@ pub mod diagnostico;
 pub mod fundo;
 pub mod logs;
 pub mod servicos;
+pub mod soulseek;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -24,7 +25,6 @@ pub use config::Config;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use core_pipeline as _;
-use slsk_client as _;
 use sync as _;
 
 /// Nome do módulo, usado no diagnóstico.
@@ -116,6 +116,7 @@ struct Interno {
     painel: Mutex<servicos::PainelServicos>,
     sinais: OnceLock<Mutex<std::sync::mpsc::Sender<servicos::Sinal>>>,
     pedidos: OnceLock<Mutex<std::sync::mpsc::Sender<fundo::Pedido>>>,
+    soulseek: Mutex<Option<slsk_client::Cliente>>,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -138,6 +139,7 @@ impl Motor {
             painel: Mutex::new(servicos::PainelServicos::default()),
             sinais: OnceLock::new(),
             pedidos: OnceLock::new(),
+            soulseek: Mutex::new(None),
         })))
     }
 

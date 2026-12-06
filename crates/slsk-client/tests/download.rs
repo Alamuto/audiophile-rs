@@ -464,3 +464,103 @@ async fn cliente_para_cliente() {
     let _ = std::fs::remove_dir_all(pasta_a);
     let _ = std::fs::remove_dir_all(pasta_b);
 }
+
+#[tokio::test]
+async fn navegar_e_perfil_entre_clientes() {
+    use slsk_client::config::Pasta as PastaCfg;
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let pasta_a = pasta_temp("ana-nav");
+    let musica = pasta_a.join("musica").join("Disco");
+    std::fs::create_dir_all(&musica).unwrap();
+    std::fs::write(musica.join("01 Faixa.flac"), dados(1000)).unwrap();
+    let mut cfg_a = config(&fs, "ana", &pasta_a);
+    cfg_a.transferencias.compartilhadas = vec![PastaCfg {
+        nome: "Música".into(),
+        caminho: pasta_a.join("musica"),
+    }];
+    cfg_a.perfil.descricao = "Só discos bons".into();
+    let a = Cliente::iniciar(cfg_a, pasta_a.clone()).unwrap();
+    a.pedir(Pedido::Conectar { senha: "senha".into() });
+    esperar(&a, |e| {
+        matches!(
+            e,
+            Evento::Compartilhamento {
+                escaneando: false,
+                arquivos: 1,
+                ..
+            }
+        )
+    })
+    .await;
+
+    // a própria lista responde na hora
+    a.pedir(Pedido::Navegar { usuario: "ana".into() });
+    let e = esperar(&a, |e| matches!(e, Evento::Lista { .. })).await;
+    let Evento::Lista { pastas, .. } = e else {
+        unreachable!()
+    };
+    assert_eq!(pastas.len(), 2, "a raiz vazia vem junto, como no Nicotine+");
+
+    let (b, pasta_b) = cliente(&fs, "bia").await;
+    b.pedir(Pedido::Navegar { usuario: "ana".into() });
+    let e = esperar(&b, |e| matches!(e, Evento::Lista { .. })).await;
+    let Evento::Lista {
+        usuario,
+        pastas,
+        privadas,
+    } = e
+    else {
+        unreachable!()
+    };
+    assert_eq!(usuario, "ana");
+    assert_eq!(pastas.len(), 2);
+    assert_eq!(pastas[1].caminho, r"Música\Disco");
+    assert_eq!(pastas[1].arquivos[0].caminho, "01 Faixa.flac");
+    assert!(privadas.is_empty());
+
+    b.pedir(Pedido::Perfil { usuario: "ana".into() });
+    let mut viu = (false, false, false);
+    while viu != (true, true, true) {
+        match esperar(&b, |e| {
+            matches!(
+                e,
+                Evento::Perfil { .. } | Evento::Estatisticas { .. } | Evento::Status { .. }
+            )
+        })
+        .await
+        {
+            Evento::Perfil {
+                descricao, vaga_livre, ..
+            } => {
+                assert_eq!(descricao, "Só discos bons");
+                assert!(vaga_livre);
+                viu.0 = true;
+            }
+            Evento::Estatisticas { usuario, .. } => {
+                assert_eq!(usuario, "ana");
+                viu.1 = true;
+            }
+            Evento::Status { usuario, status, .. } => {
+                assert_eq!(usuario, "ana");
+                assert_eq!(status, 2);
+                viu.2 = true;
+            }
+            _ => unreachable!(),
+        }
+    }
+
+    // usuário que não existe: a lista falha com motivo
+    b.pedir(Pedido::Navegar {
+        usuario: "ninguem".into(),
+    });
+    let e = esperar(&b, |e| matches!(e, Evento::UsuarioFalhou { .. })).await;
+    let Evento::UsuarioFalhou { usuario, lista, .. } = e else {
+        unreachable!()
+    };
+    assert_eq!(usuario, "ninguem");
+    assert!(lista);
+    drop(a);
+    drop(b);
+    let _ = std::fs::remove_dir_all(pasta_a);
+    let _ = std::fs::remove_dir_all(pasta_b);
+}

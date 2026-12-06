@@ -23,17 +23,19 @@ pub enum Secao {
     Reproducao,
     Tocando,
     Servicos,
+    Soulseek,
     Sistema,
     Avancado,
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 7] = [
+    pub const TODAS: [Secao; 8] = [
         Secao::Aparencia,
         Secao::Colecao,
         Secao::Reproducao,
         Secao::Tocando,
         Secao::Servicos,
+        Secao::Soulseek,
         Secao::Sistema,
         Secao::Avancado,
     ];
@@ -45,6 +47,7 @@ impl Secao {
             Secao::Reproducao => "Reprodução",
             Secao::Tocando => "Tocando agora",
             Secao::Servicos => "Serviços",
+            Secao::Soulseek => "Soulseek",
             Secao::Sistema => "Sistema",
             Secao::Avancado => "Avançado",
         }
@@ -57,6 +60,7 @@ impl Secao {
             Secao::Reproducao => "sliders-horizontal",
             Secao::Tocando => "audio-lines",
             Secao::Servicos => "globe",
+            Secao::Soulseek => "radio",
             Secao::Sistema => "app-window",
             Secao::Avancado => "wrench",
         }
@@ -69,6 +73,7 @@ impl Secao {
             Secao::Reproducao => "Saída, transições, volume igual e equalizador",
             Secao::Tocando => "O que aparece enquanto toca, letras e estrelas",
             Secao::Servicos => "Contas e downloads em segundo plano",
+            Secao::Soulseek => "Conta, porta, pastas compartilhadas e transferências",
             Secao::Sistema => "Windows, bandeja e atalhos",
             Secao::Avancado => "Registros, dados e desempenho",
         }

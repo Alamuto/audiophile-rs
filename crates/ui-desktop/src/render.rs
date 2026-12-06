@@ -29,6 +29,7 @@ mod config;
 mod mini;
 mod playlists;
 mod servicos;
+mod slsk;
 mod tocando;
 pub(crate) mod visual;
 
@@ -46,6 +47,7 @@ const LARGURA_LATERAL: f32 = 232.0;
 const ALTURA_BARRA: f32 = 88.0;
 const ITEM_NAV: f32 = 36.0;
 const CABECALHO_NAV: f32 = 30.0;
+const N_TELAS: usize = Tela::TODAS.len();
 
 /// Cores do quadro, já misturadas (tema em transição e acento em mola).
 #[derive(Clone, Copy)]
@@ -148,10 +150,10 @@ fn suave(a: f32, b: f32, x: f32) -> f32 {
 /// Posição vertical de cada item da lateral (com os cabeçalhos de seção).
 /// Posições das telas na lateral com algumas escondidas: (y de cada tela, cabeçalho de seção antes
 /// dela, se houver). Uma tela escondida fica na posição da próxima visível (o indicador passa reto).
-fn posicoes_nav(ocultas: &[String]) -> ([f32; 9], [Option<&'static str>; 9], [bool; 9]) {
-    let mut ys = [0.0; 9];
-    let mut cabs = [None; 9];
-    let mut vis = [true; 9];
+fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N_TELAS], [bool; N_TELAS]) {
+    let mut ys = [0.0; N_TELAS];
+    let mut cabs = [None; N_TELAS];
+    let mut vis = [true; N_TELAS];
     let mut y = 0.0;
     let mut grupo_com_cab = None;
     for (i, tl) in Tela::TODAS.iter().enumerate() {
@@ -160,7 +162,8 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; 9], [Option<&'static str>; 9], [bo
             0 => 0,
             1..=6 => 1,
             7 => 2,
-            _ => 3,
+            8 => 3,
+            _ => 4,
         };
         if vis[i] {
             if grupo_com_cab != Some(grupo)
@@ -168,6 +171,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; 9], [Option<&'static str>; 9], [bo
                     1 => 1,
                     2 => 7,
                     3 => 8,
+                    4 => 9,
                     _ => 0,
                 })
             {
@@ -181,7 +185,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; 9], [Option<&'static str>; 9], [bo
     }
     // escondidas: a posição da próxima visível (ou o fim)
     let mut prox = y;
-    for i in (0..9).rev() {
+    for i in (0..N_TELAS).rev() {
         if vis[i] {
             prox = ys[i];
         } else {
@@ -195,7 +199,8 @@ fn secao_nav(ordem: usize) -> Option<&'static str> {
     match ordem {
         1 => Some("Coleção"),
         7 => Some("Ouvir"),
-        8 => Some("App"),
+        8 => Some("Rede"),
+        9 => Some("App"),
         _ => None,
     }
 }
@@ -459,8 +464,8 @@ impl Casca {
         // a altura das telas escondidas encolhe em mola (some e volta suave)
         let ind = self.v("indicador", self.tela.ordem() as f32);
         let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
-        let ya = self.v(&format!("y_nav{a}"), ys[a.min(8)]);
-        let yb = self.v(&format!("y_nav{}", b.min(8)), ys[b.min(8)]);
+        let ya = self.v(&format!("y_nav{a}"), ys[a.min(N_TELAS - 1)]);
+        let yb = self.v(&format!("y_nav{}", b.min(N_TELAS - 1)), ys[b.min(N_TELAS - 1)]);
         let y_ind = ya + (yb - ya) * (ind - a as f32);
         let mut lista = div().relative().w_full();
         lista = lista.child(
@@ -549,7 +554,7 @@ impl Casca {
             .pt(px(8.0))
             .flex()
             .flex_col()
-            .child(lista.h(px(ys[8] + ITEM_NAV)))
+            .child(lista.h(px(ys[N_TELAS - 1] + ITEM_NAV)))
     }
 
     // ------------------------------------------------------------------ telas
@@ -685,6 +690,7 @@ impl Casca {
             Tela::Tocando => self.tela_tocando(p, v, largura, altura, cx),
             Tela::Config => self.tela_config(p, v, cx),
             Tela::Playlists => self.tela_playlists(p, v, largura, cx),
+            Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 self.tela_colecao(tl, p, v, largura, altura, cx)
             }
@@ -1562,7 +1568,7 @@ fn artistas(s: &str) -> String {
     }
 }
 
-fn formatar_num(n: u64) -> String {
+pub(crate) fn formatar_num(n: u64) -> String {
     let s = n.to_string();
     let mut out = String::new();
     for (i, c) in s.chars().enumerate() {
@@ -1665,6 +1671,7 @@ impl Render for Casca {
             || self.letra_pedida.as_ref().is_some_and(|(c, t)| {
                 t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)
             });
+        movendo |= self.slsk_anima();
         self.animando = movendo;
         if movendo {
             window.request_animation_frame();
@@ -1894,6 +1901,20 @@ impl Render for Casca {
                     me.executar(&Acao::IrParaTocando, w, cx);
                     return;
                 }
+                if me.slsk_tecla(&k.key, w, cx) {
+                    cx.notify();
+                    return;
+                }
+                if ctrl && k.key == "f" && me.tela == Tela::Soulseek {
+                    let alvo = if me.slsk.aba == crate::slsk_ui::Aba::Buscar && me.slsk.buscas.is_empty() {
+                        me.slsk.campo_busca.clone()
+                    } else {
+                        me.slsk.filtro.clone()
+                    };
+                    alvo.update(cx, |s, cx| s.focus(w, cx));
+                    cx.notify();
+                    return;
+                }
                 let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
                 if k.key == "escape" || (k.modifiers.alt && k.key == "left") {
                     if digitando {
@@ -1957,7 +1978,7 @@ impl Render for Casca {
                     (true, "s") => Acao::AlternarAleatorio,
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
-                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8")) => {
+                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9")) => {
                         let i = n.parse::<usize>().unwrap_or(1) - 1;
                         // tela escondida nas configurações: o atalho não leva a ela
                         if me

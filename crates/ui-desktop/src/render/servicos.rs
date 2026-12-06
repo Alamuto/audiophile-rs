@@ -639,7 +639,7 @@ impl Casca {
             .child(texto.to_owned())
     }
 
-    fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
             "Voltar",
@@ -701,7 +701,7 @@ impl Casca {
                 let secreto = matches!(
                     self.listas.dialogo,
                     Some(crate::listas::Dialogo::Lastfm | crate::listas::Dialogo::ListenBrainz)
-                );
+                ) || (matches!(self.listas.dialogo, Some(crate::listas::Dialogo::Soulseek)) && i == 1);
                 div().flex().child(self.campo_com(&e, None, secreto, v))
             }
             None => div(),

@@ -20,6 +20,8 @@ use std::thread::JoinHandle;
 
 pub use config::ConfigSoulseek;
 pub use nucleo::{Evento, Pedido};
+pub use slsk_net::porta::url_teste;
+pub use slsk_net::proto::tipos::{Arquivo, Pasta};
 pub use slsk_net::{Estado, InfoDistribuida};
 use tokio::sync::mpsc;
 

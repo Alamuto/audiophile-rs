@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 pub struct Credenciais {
     pub lastfm: CredLastfm,
     pub listenbrainz: CredListenBrainz,
+    pub soulseek: CredSoulseek,
 }
 
 #[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -27,6 +28,12 @@ pub struct CredListenBrainz {
     pub token: String,
 }
 
+#[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CredSoulseek {
+    pub senha: String,
+}
+
 // sem `Debug` derivado: um `{:?}` por engano não pode imprimir segredo
 impl std::fmt::Debug for Credenciais {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -34,6 +41,7 @@ impl std::fmt::Debug for Credenciais {
             .field("lastfm_chaves", &(!self.lastfm.chave_api.is_empty()))
             .field("lastfm_sessao", &(!self.lastfm.sessao.is_empty()))
             .field("listenbrainz_token", &(!self.listenbrainz.token.is_empty()))
+            .field("soulseek_senha", &(!self.soulseek.senha.is_empty()))
             .finish()
     }
 }
@@ -77,8 +85,10 @@ mod testes {
     fn debug_nao_mostra_segredo() {
         let mut c = Credenciais::default();
         c.listenbrainz.token = "segredo-de-verdade".into();
+        c.soulseek.senha = "senha-de-verdade".into();
         let d = format!("{c:?}");
         assert!(!d.contains("segredo-de-verdade"));
+        assert!(!d.contains("senha-de-verdade"));
         assert!(d.contains("listenbrainz_token: true"));
         let dir = std::env::temp_dir().join(format!("audiophile-cred-{}", std::process::id()));
         let p = dir.join("credenciais.toml");

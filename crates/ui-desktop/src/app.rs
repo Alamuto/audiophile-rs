@@ -41,11 +41,12 @@ pub enum Tela {
     Pastas,
     Playlists,
     Tocando,
+    Soulseek,
     Config,
 }
 
 impl Tela {
-    pub const TODAS: [Tela; 9] = [
+    pub const TODAS: [Tela; 10] = [
         Tela::Inicio,
         Tela::Albuns,
         Tela::Artistas,
@@ -54,6 +55,7 @@ impl Tela {
         Tela::Pastas,
         Tela::Playlists,
         Tela::Tocando,
+        Tela::Soulseek,
         Tela::Config,
     ];
 
@@ -75,6 +77,7 @@ impl Tela {
             Tela::Pastas => "Pastas",
             Tela::Playlists => "Playlists",
             Tela::Tocando => "Tocando agora",
+            Tela::Soulseek => "Soulseek",
             Tela::Config => "Configurações",
         }
     }
@@ -89,6 +92,7 @@ impl Tela {
             Tela::Pastas => "pastas",
             Tela::Playlists => "playlists",
             Tela::Tocando => "tocando",
+            Tela::Soulseek => "soulseek",
             Tela::Config => "config",
         }
     }
@@ -107,6 +111,7 @@ impl Tela {
             Tela::Pastas => "folder-open",
             Tela::Playlists => "library",
             Tela::Tocando => "audio-lines",
+            Tela::Soulseek => "radio",
             Tela::Config => "settings",
         }
     }
@@ -122,6 +127,7 @@ impl Tela {
             Tela::Pastas => "Ctrl 6",
             Tela::Playlists => "Ctrl 7",
             Tela::Tocando => "Ctrl 8",
+            Tela::Soulseek => "Ctrl 9",
             Tela::Config => "Ctrl ,",
         }
     }
@@ -236,6 +242,8 @@ pub enum Acao {
     // R2.6
     Servico(crate::servicos_ui::AcaoServico),
     Config(crate::config_ui::AcaoConfig),
+    // R3.6
+    Slsk(crate::slsk_ui::AcaoSlsk),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -516,6 +524,8 @@ pub struct Casca {
     pub observador: Option<core_library::observar::Observador>,
     /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
     pub avisar_atalhos: bool,
+    // R3.6: Soulseek
+    pub slsk: crate::slsk_ui::Slsk,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -563,7 +573,7 @@ pub fn casar(consulta: &str, alvo: &str) -> Option<usize> {
 }
 
 /// Abre o gerenciador de arquivos com o arquivo selecionado.
-fn mostrar_na_pasta(caminho: &str) {
+pub(crate) fn mostrar_na_pasta(caminho: &str) {
     #[cfg(windows)]
     let r = std::process::Command::new("explorer")
         .arg(format!("/select,{caminho}"))
@@ -613,6 +623,7 @@ impl Casca {
         }
         crate::config_ui::aplicar_audio(&player, &cfg.audio);
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder("Procurar uma configuração"));
+        let slsk = crate::slsk_ui::Slsk::novo(window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar ações, telas e faixas…"));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -821,12 +832,14 @@ impl Casca {
             atualizando: false,
             observador: None,
             avisar_atalhos: false,
+            slsk,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
         me.carregar_colecao(cx);
         me.iniciar_integracao(window, cx);
+        me.slsk_ao_abrir(cx);
         me
     }
 
@@ -1415,6 +1428,7 @@ impl Casca {
             Acao::Lista(l) => self.executar_lista(l, window, cx),
             Acao::Servico(a) => self.executar_servico(a, window, cx),
             Acao::Config(a) => self.executar_config(a, window, cx),
+            Acao::Slsk(a) => self.executar_slsk(a, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);
@@ -2047,6 +2061,9 @@ impl Casca {
                             me.pacote_pendente = true;
                             cx.notify();
                         }
+                    }
+                    if me.slsk_tique(cx) {
+                        cx.notify();
                     }
                     if let Some(a) = me.aviso.as_mut()
                         && a.desde.elapsed() > Duration::from_secs(6)

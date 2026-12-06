@@ -79,16 +79,16 @@ fn pintar_curva_eq(pontos: &[(gpui_kit::Bounds<gpui_kit::Pixels>, f32)], cor: Co
 }
 
 /// Uma opção da tela: título e explicação (a busca procura nos dois) e o elemento desenhado.
-struct Linha {
-    titulo: String,
-    sub: String,
-    el: AnyElement,
+pub(super) struct Linha {
+    pub(super) titulo: String,
+    pub(super) sub: String,
+    pub(super) el: AnyElement,
 }
 
 /// Um cartão de opções.
-struct Bloco {
-    titulo: &'static str,
-    linhas: Vec<Linha>,
+pub(super) struct Bloco {
+    pub(super) titulo: &'static str,
+    pub(super) linhas: Vec<Linha>,
 }
 
 const ALTURA_NAV: f32 = 40.0;
@@ -337,7 +337,7 @@ impl Casca {
 
     /// Linha genérica: ícone, título, explicação e um controle à direita. Com `acao`, a linha toda clica.
     #[allow(clippy::too_many_arguments)]
-    fn linha_cfg(
+    pub(super) fn linha_cfg(
         &mut self,
         id: &'static str,
         icone: &'static str,
@@ -738,7 +738,7 @@ impl Casca {
     }
 
     /// Botão que abre um menu suspenso logo abaixo dele.
-    fn seletor(&mut self, id: &'static str, texto: String, acao: Acao, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn seletor(&mut self, id: &'static str, texto: String, acao: Acao, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let h = self.v(&format!("h_{id}"), 0.0);
         tipo(div(), t().tipo.callout)
             .id(id)
@@ -886,6 +886,7 @@ impl Casca {
             Secao::Reproducao => self.blocos_reproducao(v, cx),
             Secao::Tocando => self.blocos_tocando(v, cx),
             Secao::Servicos => self.blocos_servicos(v, cx),
+            Secao::Soulseek => self.blocos_soulseek(v, cx),
             Secao::Sistema => self.blocos_sistema(v, cx),
             Secao::Avancado => self.blocos_avancado(v, cx),
         }

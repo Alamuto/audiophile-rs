@@ -209,6 +209,8 @@ pub enum Dialogo {
     // R2.7: configurações
     ItemDeLista(crate::config_ui::Lista),
     Atalho(usize),
+    // R3.6: entrar no Soulseek
+    Soulseek,
 }
 
 /// Uma linha da playlist aberta.

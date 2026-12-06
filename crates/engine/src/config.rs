@@ -24,6 +24,8 @@ pub struct Config {
     pub tocando: Tocando,
     pub vista: Vista,
     pub logs: Logs,
+    /// rede Soulseek (a senha fica nas credenciais)
+    pub soulseek: slsk_client::ConfigSoulseek,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -403,6 +405,7 @@ impl Default for Config {
             tocando: Tocando::default(),
             vista: Vista::default(),
             logs: Logs::default(),
+            soulseek: slsk_client::ConfigSoulseek::default(),
         }
     }
 }

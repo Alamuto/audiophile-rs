@@ -36,6 +36,7 @@ mod render;
 mod servicos_ui;
 mod sessao;
 mod sistema;
+mod slsk_ui;
 mod sons;
 mod tokens;
 

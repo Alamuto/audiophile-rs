@@ -1133,7 +1133,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ artistas
 
-    fn avatar(nome: &str, lado: f32) -> Div {
+    pub(super) fn avatar(nome: &str, lado: f32) -> Div {
         let fundo = cor_do_nome_girada(nome, 0.56, 0.10, 20.0);
         let topo = cor_do_nome(nome, 0.70, 0.12);
         div()

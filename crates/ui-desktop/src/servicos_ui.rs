@@ -175,6 +175,14 @@ impl Casca {
                 vec![e]
             }
             Dialogo::ItemDeLista(l) => vec![novo(l.dica(), window, cx)],
+            Dialogo::Soulseek => {
+                let u = novo("Nome de usuário", window, cx);
+                let atual = self.motor.config().soulseek.usuario;
+                if !atual.is_empty() {
+                    u.update(cx, |s, cx| s.set_value(atual, window, cx));
+                }
+                vec![u, secreto("Senha", window, cx)]
+            }
             _ => Vec::new(),
         };
         if let Some(c) = self.campos_servico.first().cloned() {
@@ -240,6 +248,15 @@ impl Casca {
                 .detach();
             }
             Some(Dialogo::LastfmEspera) => {}
+            Some(Dialogo::Soulseek) => {
+                let usuario = campo(self, 0, cx);
+                let senha = self
+                    .campos_servico
+                    .get(1)
+                    .map(|e| e.read(cx).value().to_string())
+                    .unwrap_or_default();
+                self.confirmar_soulseek(usuario, senha);
+            }
             Some(Dialogo::ListenBrainz) => {
                 let token = campo(self, 0, cx);
                 if token.len() < 20 {
