@@ -84,6 +84,7 @@ uso:
 
 opções:
   --dados PASTA                   configuração e dados nessa pasta
+  --version                       a versão
 ";
 
 /// 12345 → "12.345"
@@ -584,7 +585,13 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
 }
 
 fn main() -> ExitCode {
-    match rodar(std::env::args().skip(1).collect()) {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    // `--version` vale sozinho e no `converter` (como no Audiophile em Python)
+    if args.iter().any(|a| a == "--version") {
+        println!("audiophile {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
+    match rodar(args) {
         Ok(c) => c,
         Err(e) => {
             eprintln!("erro: {e}");

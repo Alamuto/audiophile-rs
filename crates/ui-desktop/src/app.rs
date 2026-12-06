@@ -1554,7 +1554,7 @@ impl Casca {
     /// Som de aviso: só nas telas do Soulseek e da Comunidade, e nunca com música tocando (o som
     /// atrapalhava a música e soava a cada clique no resto do app).
     pub fn tocar_som(&mut self, s: Som) {
-        let tela_social = matches!(self.tela, Tela::Soulseek | Tela::Comunidade);
+        let tela_social = matches!(self.tela, Tela::Soulseek | Tela::Comunidade | Tela::Esteira);
         if !tela_social || self.inst.estado == Estado::Tocando {
             return;
         }

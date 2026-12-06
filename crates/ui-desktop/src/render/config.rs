@@ -2850,6 +2850,70 @@ impl Casca {
                 cx,
             ),
         ];
+        // perfis de conversão (os do Audiophile em Python continuam valendo): rodam pelo `audiophile`
+        const IDS_PERFIL: [&str; 8] = [
+            "cfg_perfil0",
+            "cfg_perfil1",
+            "cfg_perfil2",
+            "cfg_perfil3",
+            "cfg_perfil4",
+            "cfg_perfil5",
+            "cfg_perfil6",
+            "cfg_perfil7",
+        ];
+        let salvos = core_pipeline::conversao::perfis::carregar(&core_pipeline::conversao::perfis::caminho_padrao());
+        let mut perfis = Vec::new();
+        for (i, (nome, destinos)) in salvos.iter().enumerate().take(IDS_PERFIL.len()) {
+            let sub = destinos
+                .iter()
+                .map(|d| {
+                    let fora = if core_pipeline::conversao::perfis::unidade_presente(d.saida()) {
+                        ""
+                    } else {
+                        " (unidade desconectada)"
+                    };
+                    format!("{}{fora}", d.rotulo())
+                })
+                .collect::<Vec<_>>()
+                .join(" · ");
+            let rodando = self.esteira.perfis_rodando.contains(nome);
+            let controle = if rodando {
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .child(Self::girando(14.0, v))
+                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child("Rodando…"))
+                    .into_any_element()
+            } else {
+                tipo(div(), t().tipo.callout)
+                    .text_color(v.ac())
+                    .child("Rodar")
+                    .into_any_element()
+            };
+            perfis.push(self.linha_cfg(
+                IDS_PERFIL[i],
+                "copy-minus",
+                nome,
+                &sub,
+                Some(controle),
+                (!rodando).then(|| ee(AcaoEsteira::RodarPerfil(nome.clone()))),
+                v,
+                cx,
+            ));
+        }
+        if perfis.is_empty() {
+            perfis.push(self.linha_cfg(
+                "cfg_perfil_vazio",
+                "copy-minus",
+                "Nenhum perfil salvo",
+                "Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME",
+                None,
+                None,
+                v,
+                cx,
+            ));
+        }
         vec![
             Bloco {
                 titulo: "Esteira",
@@ -2870,6 +2934,10 @@ impl Casca {
             Bloco {
                 titulo: "Curadoria",
                 linhas: curadoria,
+            },
+            Bloco {
+                titulo: "Perfis de conversão",
+                linhas: perfis,
             },
         ]
     }

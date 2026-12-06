@@ -87,6 +87,8 @@ pub struct EsteiraUi {
     /// Revisões de metadados marcadas para gravar (índices), do pedido selecionado.
     pub marcadas: BTreeSet<usize>,
     pub marcadas_de: Option<String>,
+    /// Perfis de conversão rodando agora (pelo `audiophile.exe` ao lado do app).
+    pub perfis_rodando: BTreeSet<String>,
     pub assinaturas: Vec<Subscription>,
 }
 
@@ -109,6 +111,7 @@ impl EsteiraUi {
             buscando: false,
             marcadas: BTreeSet::new(),
             marcadas_de: None,
+            perfis_rodando: BTreeSet::new(),
             assinaturas: Vec::new(),
         }
     }
@@ -178,6 +181,8 @@ pub enum AcaoEsteira {
     TaxaOpus(&'static str),
     CapaMax(u32),
     WishlistHoras(u32),
+    /// Roda um perfil de conversão salvo (`audiophile converter --profile NOME`).
+    RodarPerfil(String),
 }
 
 impl Casca {
@@ -420,6 +425,7 @@ impl Casca {
                 let r = self.motor.mudar_config(|c| c.esteira.capa_max = *n);
                 self.esteira_aplicar(r.map_err(|e| e.to_string()));
             }
+            AcaoEsteira::RodarPerfil(nome) => self.rodar_perfil(nome.clone(), cx),
             AcaoEsteira::WishlistHoras(h) => {
                 let r = self.motor.mudar_config(|c| c.esteira.wishlist_horas = *h as f64);
                 self.esteira_aplicar(r.map_err(|e| e.to_string()));
@@ -445,6 +451,59 @@ impl Casca {
             self.motor.esteira_desligar();
         }
         self.esteira.sujo = true;
+    }
+
+    /// Os perfis moram no `audiophile` (linha de comando); o app roda o executável que vem junto e avisa no
+    /// fim. Uma unidade desconectada é pulada por ele, sem erro.
+    fn rodar_perfil(&mut self, nome: String, cx: &mut Context<Self>) {
+        if !self.esteira.perfis_rodando.insert(nome.clone()) {
+            return;
+        }
+        let exe = std::env::current_exe().ok().and_then(|e| {
+            e.parent()
+                .map(|p| p.join(if cfg!(windows) { "audiophile.exe" } else { "audiophile" }))
+        });
+        let Some(exe) = exe.filter(|e| e.is_file()) else {
+            self.esteira.perfis_rodando.remove(&nome);
+            self.avisar("Não achei o audiophile.exe ao lado do app para rodar o perfil", true);
+            return;
+        };
+        self.avisar(format!("Perfil “{nome}” rodando"), false);
+        let n = nome.clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    let mut c = std::process::Command::new(exe);
+                    c.args(["converter", "--profile", &n])
+                        .stdin(std::process::Stdio::null())
+                        .stdout(std::process::Stdio::null())
+                        .stderr(std::process::Stdio::null());
+                    #[cfg(windows)]
+                    {
+                        use std::os::windows::process::CommandExt;
+                        c.creation_flags(0x0800_0000); // sem janela de console
+                    }
+                    c.status()
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.esteira.perfis_rodando.remove(&nome);
+                match r {
+                    Ok(s) if s.success() => me.avisar(format!("Perfil “{nome}” concluído"), false),
+                    Ok(s) => me.avisar(
+                        format!(
+                            "Perfil “{nome}” terminou com problemas (código {}); detalhes: audiophile converter --profile",
+                            s.code().unwrap_or(-1)
+                        ),
+                        true,
+                    ),
+                    Err(e) => me.avisar(format!("O perfil “{nome}” não rodou: {e}"), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
     fn esteira_buscar(&mut self, window: &mut Window, cx: &mut Context<Self>) {

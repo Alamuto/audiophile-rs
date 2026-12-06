@@ -23,22 +23,22 @@ o que foi marcado.
 | R2 — Player | 176 |
 | R3 — Soulseek | 190 |
 | R3s — Soulseek social | 41 |
-| R4 — Esteira | 107 |
-| R5 — Rede e sync | 24 |
+| R4 — Esteira | 105 |
+| R5 — Rede e sync | 25 |
 | R6 — Celular | 69 |
 | R7 — Acabamento | 4 |
-| R8 — Migração | 3 |
+| R8 — Migração | 4 |
 | pós-R9 — Depois do aceite | 2 |
 
 ## Por origem
 
 | Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |
 |---|---|---|---|---|---|
-| dopamine | 186 | 9 | 119 | 55 | 3 |
+| dopamine | 186 | 4 | 124 | 55 | 3 |
 | nicotine | 233 | 0 | 119 | 96 | 18 |
 | auxio | 69 | 64 | 0 | 4 | 1 |
-| audiophile | 56 | 46 | 0 | 10 | 0 |
-| hub | 63 | 46 | 0 | 17 | 0 |
+| audiophile | 56 | 5 | 38 | 13 | 0 |
+| hub | 63 | 9 | 35 | 19 | 0 |
 | syncthing | 6 | 6 | 0 | 0 | 0 |
 | tailscale | 3 | 3 | 0 | 0 | 0 |
 
@@ -183,10 +183,10 @@ o que foi marcado.
 | `DOP-rememberscrollposition` | configuração | `rememberScrollPosition` | R2 | feita | vista.lembrar_rolagem |
 | `DOP-usefuzzysearch` | configuração | `useFuzzySearch` | R2 | feita | biblioteca.busca_aproximada |
 | `DOP-hideduplicatetracks` | configuração | `hideDuplicateTracks` | R2 | feita | biblioteca.esconder_duplicadas |
-| `DOP-normalizegenresautomatically` | configuração | `normalizeGenresAutomatically` | R4 | pendente |  |
-| `DOP-curatecollectionautomatically` | configuração | `curateCollectionAutomatically` | R4 | pendente |  |
+| `DOP-normalizegenresautomatically` | configuração | `normalizeGenresAutomatically` | R4 | feita | `[esteira] organizar_generos` (Configurações › Esteira › Pastas por gênero); mapa de gêneros em `core-pipeline::organizar` (testes de gênero) |
+| `DOP-curatecollectionautomatically` | configuração | `curateCollectionAutomatically` | R4 | feita | curadoria sozinha a cada 10 min na linha da esteira (`engine::curadoria`, testes da rodada) |
 | `DOP-enableaudiofilointegration` | configuração | `enableAudiofiloIntegration` | R2 | absorvida | a integração é o próprio app |
-| `DOP-audiofilosounds` | configuração | `audiofiloSounds` | R4 | pendente |  |
+| `DOP-audiofilosounds` | configuração | `audiofiloSounds` | R4 | feita | sons do Audiofilo nos estados da esteira (atenção, erro, pronto, na fila) com a opção Sons do app; mesma regra da tela do Soulseek |
 | `DOP-showsquareimages` | configuração | `showSquareImages` | R2 | descartada | a forma diz o tipo: capas quadradas, pessoas redondas; uma regra só no app inteiro |
 | `DOP-usecompactyearview` | configuração | `useCompactYearView` | R2 | descartada | sem cabeçalhos de ano: o ano já aparece sob cada capa, e a ordem por ano agrupa sozinha |
 | `DOP-albumcoversize` | configuração | `albumCoverSize` | R2 | feita | vista.capa (pequena, média, grande) |
@@ -214,7 +214,7 @@ o que foi marcado.
 | `DOP-audiofilo` | serviço | `audiofilo` | R4 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
 | `DOP-collection` | serviço | `collection` | R2 | feita | engine::Motor::colecao |
 | `DOP-collection-navigation` | serviço | `collection-navigation` | R2 | feita | telas da coleção, detalhe e voltar |
-| `DOP-curation` | serviço | `curation` | R4 | pendente |  |
+| `DOP-curation` | serviço | `curation` | R4 | feita | `engine::curadoria` + `core-pipeline::curadoria` (18 testes) |
 | `DOP-dialog` | serviço | `dialog` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
 | `DOP-discord` | serviço | `discord` | R2 | feita | engine::servicos discord |
 | `DOP-dock` | serviço | `dock` | R2 | feita | barra de tarefas: capa no ícone e botões na miniatura (ITaskbarList3) |
@@ -257,7 +257,7 @@ o que foi marcado.
 | `DOP-managecollection` | tela | `managecollection` | R2 | absorvida | Configurações > Coleção |
 | `DOP-nowplaying` | tela | `nowplaying` | R2 | feita | tela Tocando agora |
 | `DOP-settings` | tela | `settings` | R2 | feita | tela de configurações (R2.7a) |
-| `DOP-soulseek` | tela | `soulseek` | R4 | pendente |  |
+| `DOP-soulseek` | tela | `soulseek` | R4 | feita | telas Soulseek e Comunidade (R3) e Esteira (R4.8) |
 | `DOP-welcome-2` | tela | `welcome` | R2 | feita | boas-vindas (R2.7c) |
 
 ## nicotine
@@ -576,17 +576,17 @@ o que foi marcado.
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `AUD-acoustid-api-key` | opção de linha de comando | `--acoustid-api-key` | R4 | pendente |  |
-| `AUD-always-reencode` | opção de linha de comando | `--always-reencode` | R4 | pendente |  |
-| `AUD-bitrate` | opção de linha de comando | `--bitrate` | R4 | pendente |  |
-| `AUD-check-updates` | opção de linha de comando | `--check-updates` | R4 | pendente |  |
-| `AUD-contact-info` | opção de linha de comando | `--contact-info` | R4 | pendente |  |
-| `AUD-dry-run` | opção de linha de comando | `--dry-run` | R4 | pendente |  |
+| `AUD-acoustid-api-key` | opção de linha de comando | `--acoustid-api-key` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-always-reencode` | opção de linha de comando | `--always-reencode` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-bitrate` | opção de linha de comando | `--bitrate` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-check-updates` | opção de linha de comando | `--check-updates` | R8 | pendente | vai com as atualizações do app (R8), como o checkForUpdates do Dopamine |
+| `AUD-contact-info` | opção de linha de comando | `--contact-info` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-dry-run` | opção de linha de comando | `--dry-run` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-export-log` | opção de linha de comando | `--export-log` | R4 | absorvida | pacote de diagnóstico na interface |
-| `AUD-ext` | opção de linha de comando | `--ext` | R4 | pendente |  |
-| `AUD-fetch-missing-metadata` | opção de linha de comando | `--fetch-missing-metadata` | R4 | pendente |  |
-| `AUD-ffmpeg-threads` | opção de linha de comando | `--ffmpeg-threads` | R4 | pendente |  |
-| `AUD-folder-cover` | opção de linha de comando | `--folder-cover` | R4 | pendente |  |
+| `AUD-ext` | opção de linha de comando | `--ext` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-fetch-missing-metadata` | opção de linha de comando | `--fetch-missing-metadata` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-ffmpeg-threads` | opção de linha de comando | `--ffmpeg-threads` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-folder-cover` | opção de linha de comando | `--folder-cover` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-hub` | opção de linha de comando | `--hub` | R4 | absorvida | o hub é o próprio app |
 | `AUD-hub-notify` | opção de linha de comando | `--hub-notify` | R4 | absorvida | o download termina dentro do próprio app |
 | `AUD-hub-retry` | opção de linha de comando | `--hub-retry` | R4 | absorvida | o hub é o próprio app |
@@ -597,107 +597,107 @@ o que foi marcado.
 | `AUD-install-shortcut` | opção de linha de comando | `--install-shortcut` | R4 | absorvida | o instalador cria os atalhos |
 | `AUD-list-formats` | opção de linha de comando | `--list-formats` | R4 | absorvida | a interface mostra os formatos |
 | `AUD-list-profiles` | opção de linha de comando | `--list-profiles` | R4 | absorvida | a interface mostra os perfis |
-| `AUD-max-cover-size` | opção de linha de comando | `--max-cover-size` | R4 | pendente |  |
-| `AUD-no-cover-art` | opção de linha de comando | `--no-cover-art` | R4 | pendente |  |
-| `AUD-no-lookup-cache` | opção de linha de comando | `--no-lookup-cache` | R4 | pendente |  |
-| `AUD-no-recursive` | opção de linha de comando | `--no-recursive` | R4 | pendente |  |
-| `AUD-no-tags` | opção de linha de comando | `--no-tags` | R4 | pendente |  |
-| `AUD-normalize` | opção de linha de comando | `--normalize` | R4 | pendente |  |
-| `AUD-overwrite` | opção de linha de comando | `--overwrite` | R4 | pendente |  |
-| `AUD-playlists` | opção de linha de comando | `--playlists` | R4 | pendente |  |
-| `AUD-profile` | opção de linha de comando | `--profile` | R4 | pendente |  |
-| `AUD-prune` | opção de linha de comando | `--prune` | R4 | pendente |  |
-| `AUD-quality` | opção de linha de comando | `--quality` | R4 | pendente |  |
-| `AUD-rename-pattern` | opção de linha de comando | `--rename-pattern` | R4 | pendente |  |
-| `AUD-replaygain` | opção de linha de comando | `--replaygain` | R4 | pendente |  |
-| `AUD-review-uncertain` | opção de linha de comando | `--review-uncertain` | R4 | pendente |  |
-| `AUD-save-profile` | opção de linha de comando | `--save-profile` | R4 | pendente |  |
-| `AUD-target-lufs` | opção de linha de comando | `--target-lufs` | R4 | pendente |  |
-| `AUD-to` | opção de linha de comando | `--to` | R4 | pendente |  |
-| `AUD-update` | opção de linha de comando | `--update` | R4 | pendente |  |
-| `AUD-verbose` | opção de linha de comando | `--verbose` | R4 | pendente |  |
-| `AUD-version` | opção de linha de comando | `--version` | R4 | pendente |  |
-| `AUD-watch` | opção de linha de comando | `--watch` | R4 | pendente |  |
-| `AUD-watch-interval` | opção de linha de comando | `--watch-interval` | R4 | pendente |  |
-| `AUD-workers` | opção de linha de comando | `--workers` | R4 | pendente |  |
-| `AUD-gui` | módulo | `gui` | R4 | pendente |  |
-| `AUD-gui-profiles` | módulo | `gui_profiles` | R4 | pendente |  |
-| `AUD-gui-review` | módulo | `gui_review` | R4 | pendente |  |
-| `AUD-gui-wizard` | módulo | `gui_wizard` | R4 | pendente |  |
+| `AUD-max-cover-size` | opção de linha de comando | `--max-cover-size` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-no-cover-art` | opção de linha de comando | `--no-cover-art` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-no-lookup-cache` | opção de linha de comando | `--no-lookup-cache` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-no-recursive` | opção de linha de comando | `--no-recursive` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-no-tags` | opção de linha de comando | `--no-tags` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-normalize` | opção de linha de comando | `--normalize` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-overwrite` | opção de linha de comando | `--overwrite` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-playlists` | opção de linha de comando | `--playlists` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-profile` | opção de linha de comando | `--profile` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-prune` | opção de linha de comando | `--prune` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-quality` | opção de linha de comando | `--quality` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-rename-pattern` | opção de linha de comando | `--rename-pattern` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-replaygain` | opção de linha de comando | `--replaygain` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-review-uncertain` | opção de linha de comando | `--review-uncertain` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-save-profile` | opção de linha de comando | `--save-profile` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-target-lufs` | opção de linha de comando | `--target-lufs` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-to` | opção de linha de comando | `--to` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-update` | opção de linha de comando | `--update` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-verbose` | opção de linha de comando | `--verbose` | R4 | absorvida | aceito e ignorado: os detalhes vão para o log do app |
+| `AUD-version` | opção de linha de comando | `--version` | R4 | feita | `audiophile --version` e `audiophile converter --version` |
+| `AUD-watch` | opção de linha de comando | `--watch` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-watch-interval` | opção de linha de comando | `--watch-interval` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-workers` | opção de linha de comando | `--workers` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
+| `AUD-gui` | módulo | `gui` | R4 | absorvida | o conversor com janela virou a esteira (coleção → celular sozinha), os perfis nas configurações e `audiophile converter`; tela de conversão avulsa no questionário R4 (28) |
+| `AUD-gui-profiles` | módulo | `gui_profiles` | R4 | feita | Configurações › Esteira › Perfis de conversão (listar e rodar; criar pela linha de comando, questionário R4 28) |
+| `AUD-gui-review` | módulo | `gui_review` | R4 | feita | revisão de metadados na tela Esteira (marcar, gravar, descartar; `Comando::Revisar`) |
+| `AUD-gui-wizard` | módulo | `gui_wizard` | R4 | absorvida | o assistente virou o estado vazio da tela Esteira (escolher a coleção liga) e as configurações |
 | `AUD-tray` | módulo | `tray` | R7 | pendente |  |
 | `AUD-autostart` | módulo | `autostart` | R7 | pendente |  |
-| `AUD-watcher` | módulo | `watcher` | R4 | pendente |  |
+| `AUD-watcher` | módulo | `watcher` | R4 | feita | `core-pipeline::conversao::vigia` (`--watch`) |
 | `AUD-updates` | módulo | `updates` | R7 | pendente |  |
-| `AUD-profiles` | módulo | `profiles` | R4 | pendente |  |
-| `AUD-replaygain-2` | módulo | `replaygain` | R4 | pendente |  |
-| `AUD-playlists-2` | módulo | `playlists` | R4 | pendente |  |
-| `AUD-enricher` | módulo | `enricher` | R4 | pendente |  |
+| `AUD-profiles` | módulo | `profiles` | R4 | feita | `core-pipeline::conversao::perfis` (mesmo arquivo do Python) |
+| `AUD-replaygain-2` | módulo | `replaygain` | R4 | feita | `core-pipeline::sonoridade` (ReplayGain e LUFS) |
+| `AUD-playlists-2` | módulo | `playlists` | R4 | feita | `core-pipeline::conversao::playlists` |
+| `AUD-enricher` | módulo | `enricher` | R4 | feita | `core-pipeline::metadados::enriquecer` |
 
 ## hub
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `HUB-enabled` | configuração do hub | `enabled` | R4 | pendente |  |
-| `HUB-flacs-dir` | configuração do hub | `flacs_dir` | R4 | pendente |  |
-| `HUB-prontos-dir` | configuração do hub | `prontos_dir` | R4 | pendente |  |
+| `HUB-enabled` | configuração do hub | `enabled` | R4 | feita | `[esteira] ligada`; Configurações › Esteira e `audiophile esteira ligar|desligar` (teste opcoes_da_esteira_pelo_nome) |
+| `HUB-flacs-dir` | configuração do hub | `flacs_dir` | R4 | feita | `[esteira] colecao`; escolhida na tela Esteira ou nas configurações |
+| `HUB-prontos-dir` | configuração do hub | `prontos_dir` | R4 | feita | `[esteira] prontos`; Configurações › Esteira |
 | `HUB-staging-dir` | configuração do hub | `staging_dir` | R4 | absorvida | o download termina dentro do próprio app |
 | `HUB-nicotine-data-dir` | configuração do hub | `nicotine_data_dir` | R4 | absorvida | o Soulseek é interno |
 | `HUB-syncthing-config` | configuração do hub | `syncthing_config` | R5 | absorvida | sincronização própria (R-D3) |
 | `HUB-syncthing-folder-id` | configuração do hub | `syncthing_folder_id` | R5 | absorvida | sincronização própria (R-D3) |
 | `HUB-phone-devices` | configuração do hub | `phone_devices` | R5 | pendente |  |
-| `HUB-bitrate` | configuração do hub | `bitrate` | R4 | pendente |  |
-| `HUB-max-cover` | configuração do hub | `max_cover` | R4 | pendente |  |
-| `HUB-verify-integrity` | configuração do hub | `verify_integrity` | R4 | pendente |  |
-| `HUB-fake-flac-check` | configuração do hub | `fake_flac_check` | R4 | pendente |  |
-| `HUB-fake-flac-quarantine` | configuração do hub | `fake_flac_quarantine` | R4 | pendente |  |
-| `HUB-import-normalize` | configuração do hub | `import_normalize` | R4 | pendente |  |
-| `HUB-genre-normalize` | configuração do hub | `genre_normalize` | R4 | pendente |  |
-| `HUB-lyrics-lrc` | configuração do hub | `lyrics_lrc` | R4 | pendente |  |
-| `HUB-lyrics-online` | configuração do hub | `lyrics_online` | R4 | pendente |  |
-| `HUB-playlists-sync` | configuração do hub | `playlists_sync` | R4 | pendente |  |
+| `HUB-bitrate` | configuração do hub | `bitrate` | R4 | feita | `[esteira] taxa_opus` (128/160/192/256 nas configurações) |
+| `HUB-max-cover` | configuração do hub | `max_cover` | R4 | feita | `[esteira] capa_max` (500/600/800/1000) |
+| `HUB-verify-integrity` | configuração do hub | `verify_integrity` | R4 | feita | `[esteira] verificar` (testes de `core-pipeline::verificar`) |
+| `HUB-fake-flac-check` | configuração do hub | `fake_flac_check` | R4 | feita | `[esteira] flac_falso` (testes de `core-pipeline::espectro`) |
+| `HUB-fake-flac-quarantine` | configuração do hub | `fake_flac_quarantine` | R4 | feita | `[esteira] quarentena_flac_falso` (teste da quarentena na esteira) |
+| `HUB-import-normalize` | configuração do hub | `import_normalize` | R4 | feita | `[esteira] organizar_arquivos` (cue, WAV/AIFF/ALAC/APE/WavPack/DSD → FLAC; testes de `organizar`) |
+| `HUB-genre-normalize` | configuração do hub | `genre_normalize` | R4 | feita | `[esteira] organizar_generos` |
+| `HUB-lyrics-lrc` | configuração do hub | `lyrics_lrc` | R4 | feita | `[esteira] letras_lrc` (testes de `metadados::letras`) |
+| `HUB-lyrics-online` | configuração do hub | `lyrics_online` | R4 | feita | `[esteira] letras_online` (LRCLIB) |
+| `HUB-playlists-sync` | configuração do hub | `playlists_sync` | R4 | feita | `[esteira] playlists_celular` (testes de `curadoria::playlists`) |
 | `HUB-dopamine-playlists-dir` | configuração do hub | `dopamine_playlists_dir` | R4 | absorvida | uma só biblioteca dentro do app |
 | `HUB-do-celular-dir` | configuração do hub | `do_celular_dir` | R4 | absorvida | uma só biblioteca dentro do app |
-| `HUB-propagate-removal` | configuração do hub | `propagate_removal` | R4 | pendente |  |
+| `HUB-propagate-removal` | configuração do hub | `propagate_removal` | R4 | feita | `[esteira] remocao_propagada` (testes de `curadoria::remocao`) |
 | `HUB-library-json` | configuração do hub | `library_json` | R4 | absorvida | uma só biblioteca dentro do app |
-| `HUB-pc-stats` | configuração do hub | `pc_stats` | R4 | pendente |  |
+| `HUB-pc-stats` | configuração do hub | `pc_stats` | R4 | feita | `[esteira] estatisticas_pc` (testes de `curadoria::estatisticas`) |
 | `HUB-dopamine-db` | configuração do hub | `dopamine_db` | R4 | absorvida | uma só biblioteca dentro do app |
-| `HUB-wishlist-hours` | configuração do hub | `wishlist_hours` | R4 | pendente |  |
-| `HUB-loose-quiet-seconds` | configuração do hub | `loose_quiet_seconds` | R4 | pendente |  |
-| `HUB-sync-poll-seconds` | configuração do hub | `sync_poll_seconds` | R4 | pendente |  |
+| `HUB-wishlist-hours` | configuração do hub | `wishlist_hours` | R4 | feita | `[esteira] wishlist_horas` (3/6/12/24 h; testes da wishlist em `esteira/pedir_testes.rs`) |
+| `HUB-loose-quiet-seconds` | configuração do hub | `loose_quiet_seconds` | R4 | feita | `[esteira] silencio_soltos_s` (teste das faixas soltas) |
+| `HUB-sync-poll-seconds` | configuração do hub | `sync_poll_seconds` | R5 | pendente | conferir o Syncthing (Sincronizando → No celular) é da R5; hoje o pedido para em Pronto |
 | `HUB-api-enabled` | configuração do hub | `api_enabled` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
 | `HUB-api-port` | configuração do hub | `api_port` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
 | `HUB-api-hosts` | configuração do hub | `api_hosts` | R5 | pendente |  |
-| `HUB-keep-awake` | configuração do hub | `keep_awake` | R4 | pendente |  |
+| `HUB-keep-awake` | configuração do hub | `keep_awake` | R4 | feita | `[esteira] manter_acordado` (`SetThreadExecutionState`, teste do motor) |
 | `HUB-phone-mailbox` | configuração do hub | `phone_mailbox` | R5 | absorvida | o canal iroh funciona em qualquer rede |
 | `HUB-phone-access` | configuração do hub | `phone_access` | R5 | absorvida | permissões por aparelho no pareamento (R5) |
 | `HUB-api` | módulo do hub | `api` | R5 | pendente |  |
 | `HUB-bridge-client` | módulo do hub | `bridge_client` | R4 | absorvida | o Soulseek é interno |
-| `HUB-curation` | módulo do hub | `curation` | R4 | pendente |  |
-| `HUB-diagnostics` | módulo do hub | `diagnostics` | R4 | pendente |  |
-| `HUB-discography` | módulo do hub | `discography` | R4 | pendente |  |
-| `HUB-downloads` | módulo do hub | `downloads` | R4 | pendente |  |
-| `HUB-events` | módulo do hub | `events` | R4 | pendente |  |
-| `HUB-genres` | módulo do hub | `genres` | R4 | pendente |  |
-| `HUB-importer` | módulo do hub | `importer` | R4 | pendente |  |
-| `HUB-inbox` | módulo do hub | `inbox` | R4 | pendente |  |
-| `HUB-keepawake` | módulo do hub | `keepawake` | R4 | pendente |  |
-| `HUB-library` | módulo do hub | `library` | R4 | pendente |  |
-| `HUB-lyrics` | módulo do hub | `lyrics` | R4 | pendente |  |
+| `HUB-curation` | módulo do hub | `curation` | R4 | feita | `core-pipeline::curadoria` |
+| `HUB-diagnostics` | módulo do hub | `diagnostics` | R4 | feita | `engine::diagnostico` com `esteira/pedidos.json`, `curadoria.json` e `pc-acordado.json` |
+| `HUB-discography` | módulo do hub | `discography` | R4 | feita | `core-pipeline::busca::discografia` (testes) |
+| `HUB-downloads` | módulo do hub | `downloads` | R4 | feita | `esteira/pedir.rs` (download, troca de fonte, reputação; testes de fluxo com rede falsa) |
+| `HUB-events` | módulo do hub | `events` | R4 | absorvida | o barramento de eventos virou `core_model::Event` do motor (`RequestChanged`, `Notice`) |
+| `HUB-genres` | módulo do hub | `genres` | R4 | feita | mapa de gêneros em `core-pipeline::organizar` |
+| `HUB-importer` | módulo do hub | `importer` | R4 | feita | `core-pipeline::importar` (cópia conferida, testes) |
+| `HUB-inbox` | módulo do hub | `inbox` | R4 | absorvida | a caixa de entrada em arquivos (CLI → hub rodando) virou `Comando::Avisar` e `audiophile esteira avisar` |
+| `HUB-keepawake` | módulo do hub | `keepawake` | R4 | feita | `engine::curadoria` (PC acordado) |
+| `HUB-library` | módulo do hub | `library` | R4 | feita | `core-pipeline::curadoria::biblioteca` (biblioteca.json) |
+| `HUB-lyrics` | módulo do hub | `lyrics` | R4 | feita | `core-pipeline::metadados::letras` |
 | `HUB-mailbox` | módulo do hub | `mailbox` | R5 | pendente |  |
-| `HUB-organize` | módulo do hub | `organize` | R4 | pendente |  |
+| `HUB-organize` | módulo do hub | `organize` | R4 | feita | `core-pipeline::organizar` + `nomes` |
 | `HUB-pairing` | módulo do hub | `pairing` | R5 | pendente |  |
-| `HUB-pc-stats-2` | módulo do hub | `pc_stats` | R4 | pendente |  |
+| `HUB-pc-stats-2` | módulo do hub | `pc_stats` | R4 | feita | `core-pipeline::curadoria::estatisticas` |
 | `HUB-phone-stats` | módulo do hub | `phone_stats` | R5 | pendente |  |
 | `HUB-playlist-bridge` | módulo do hub | `playlist_bridge` | R5 | pendente |  |
 | `HUB-plugin-install` | módulo do hub | `plugin_install` | R4 | absorvida | o Soulseek é interno |
-| `HUB-quality` | módulo do hub | `quality` | R4 | pendente |  |
-| `HUB-ranking` | módulo do hub | `ranking` | R4 | pendente |  |
-| `HUB-searches` | módulo do hub | `searches` | R4 | pendente |  |
+| `HUB-quality` | módulo do hub | `quality` | R4 | feita | `core-pipeline::busca::qualidade` |
+| `HUB-ranking` | módulo do hub | `ranking` | R4 | feita | `core-pipeline::busca::ranqueamento` (testes portados) |
+| `HUB-searches` | módulo do hub | `searches` | R4 | feita | buscas com limites em `esteira/pedir.rs` |
 | `HUB-service` | módulo do hub | `service` | R4 | absorvida | o app roda em segundo plano na bandeja (R7) |
 | `HUB-setup` | módulo do hub | `setup` | R4 | absorvida | primeira execução guiada (R7) |
-| `HUB-spectral` | módulo do hub | `spectral` | R4 | pendente |  |
-| `HUB-states` | módulo do hub | `states` | R4 | pendente |  |
-| `HUB-store` | módulo do hub | `store` | R4 | pendente |  |
+| `HUB-spectral` | módulo do hub | `spectral` | R4 | feita | `core-pipeline::espectro` (calibrado contra o Python, 20/20 vereditos) |
+| `HUB-states` | módulo do hub | `states` | R4 | feita | `core-pipeline::estados` (transições testadas) |
+| `HUB-store` | módulo do hub | `store` | R4 | feita | `core-store::esteira` + `core-pipeline::pedidos` (migração 0005) |
 | `HUB-syncthing` | módulo do hub | `syncthing` | R5 | pendente |  |
 | `HUB-wizard` | módulo do hub | `wizard` | R4 | absorvida | primeira execução guiada (R7) |
 

@@ -287,7 +287,10 @@ impl Casca {
             self.esteira_recarregar(cx);
             return;
         }
-        if qual == "config_esteira" {
+        if qual == "config_esteira" || qual == "config_esteira_fim" {
+            if qual.ends_with("_fim") {
+                self.rolar_config_fim = 3;
+            }
             self.ir(Tela::Config);
             self.executar(
                 &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),

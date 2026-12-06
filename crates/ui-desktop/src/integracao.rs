@@ -231,7 +231,19 @@ impl Casca {
                 // capas novas: a coleção relê (os álbuns ganham capa)
                 self.carregar_colecao(cx);
             }
-            Event::RequestChanged { .. } => {
+            Event::RequestChanged { state, .. } => {
+                // os sons do Audiofilo: precisa de você, falhou, ficou pronto, entrou na fila
+                use core_model::RequestState as R;
+                let som = match state {
+                    R::Escolhendo | R::Quarentena => Some(crate::sons::Som::Atencao),
+                    R::Erro => Some(crate::sons::Som::Erro),
+                    R::SemCelular | R::NoCelular | R::Concluido => Some(crate::sons::Som::Chegou),
+                    R::NaFila => Some(crate::sons::Som::Enviado),
+                    _ => None,
+                };
+                if let Some(s) = som {
+                    self.tocar_som(s);
+                }
                 // pedido da esteira andou: a tela relê (junta vários eventos numa leitura)
                 self.esteira.sujo = true;
                 if self.tela == Tela::Esteira {

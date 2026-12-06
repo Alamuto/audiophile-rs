@@ -109,10 +109,10 @@ DOP-jumptoplayingsong,dopamine,configuração,jumpToPlayingSong,R2,feita,"vista.
 DOP-rememberscrollposition,dopamine,configuração,rememberScrollPosition,R2,feita,vista.lembrar_rolagem
 DOP-usefuzzysearch,dopamine,configuração,useFuzzySearch,R2,feita,biblioteca.busca_aproximada
 DOP-hideduplicatetracks,dopamine,configuração,hideDuplicateTracks,R2,feita,biblioteca.esconder_duplicadas
-DOP-normalizegenresautomatically,dopamine,configuração,normalizeGenresAutomatically,R4,pendente,
-DOP-curatecollectionautomatically,dopamine,configuração,curateCollectionAutomatically,R4,pendente,
+DOP-normalizegenresautomatically,dopamine,configuração,normalizeGenresAutomatically,R4,feita,`[esteira] organizar_generos` (Configurações › Esteira › Pastas por gênero); mapa de gêneros em `core-pipeline::organizar` (testes de gênero)
+DOP-curatecollectionautomatically,dopamine,configuração,curateCollectionAutomatically,R4,feita,"curadoria sozinha a cada 10 min na linha da esteira (`engine::curadoria`, testes da rodada)"
 DOP-enableaudiofilointegration,dopamine,configuração,enableAudiofiloIntegration,R2,absorvida,a integração é o próprio app
-DOP-audiofilosounds,dopamine,configuração,audiofiloSounds,R4,pendente,
+DOP-audiofilosounds,dopamine,configuração,audiofiloSounds,R4,feita,"sons do Audiofilo nos estados da esteira (atenção, erro, pronto, na fila) com a opção Sons do app; mesma regra da tela do Soulseek"
 DOP-showsquareimages,dopamine,configuração,showSquareImages,R2,descartada,"a forma diz o tipo: capas quadradas, pessoas redondas; uma regra só no app inteiro"
 DOP-usecompactyearview,dopamine,configuração,useCompactYearView,R2,descartada,"sem cabeçalhos de ano: o ano já aparece sob cada capa, e a ordem por ano agrupa sozinha"
 DOP-albumcoversize,dopamine,configuração,albumCoverSize,R2,feita,"vista.capa (pequena, média, grande)"
@@ -140,7 +140,7 @@ DOP-audio-visualizer,dopamine,serviço,audio-visualizer,R2,feita,Player::espectr
 DOP-audiofilo,dopamine,serviço,audiofilo,R4,absorvida,detalhe interno da implementação atual; não é funcionalidade
 DOP-collection,dopamine,serviço,collection,R2,feita,engine::Motor::colecao
 DOP-collection-navigation,dopamine,serviço,collection-navigation,R2,feita,"telas da coleção, detalhe e voltar"
-DOP-curation,dopamine,serviço,curation,R4,pendente,
+DOP-curation,dopamine,serviço,curation,R4,feita,`engine::curadoria` + `core-pipeline::curadoria` (18 testes)
 DOP-dialog,dopamine,serviço,dialog,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
 DOP-discord,dopamine,serviço,discord,R2,feita,engine::servicos discord
 DOP-dock,dopamine,serviço,dock,R2,feita,barra de tarefas: capa no ícone e botões na miniatura (ITaskbarList3)
@@ -183,7 +183,7 @@ DOP-loading,dopamine,tela,loading,R2,absorvida,esqueletos nas telas enquanto a c
 DOP-managecollection,dopamine,tela,managecollection,R2,absorvida,Configurações > Coleção
 DOP-nowplaying,dopamine,tela,nowplaying,R2,feita,tela Tocando agora
 DOP-settings,dopamine,tela,settings,R2,feita,tela de configurações (R2.7a)
-DOP-soulseek,dopamine,tela,soulseek,R4,pendente,
+DOP-soulseek,dopamine,tela,soulseek,R4,feita,telas Soulseek e Comunidade (R3) e Esteira (R4.8)
 DOP-welcome-2,dopamine,tela,welcome,R2,feita,boas-vindas (R2.7c)
 NIC-server-server,nicotine,opção [server],server.server,R3,feita,"servidor e porta no núcleo (padrão server.slsknet.org:2242); sem tela, só config.toml"
 NIC-server-login,nicotine,opção [server],server.login,R3,feita,diálogo Entrar; nome em config.toml
@@ -487,17 +487,17 @@ AUX-util,auxio,pacote,util,R6,absorvida,detalhe interno da implementação atual
 AUX-widgets,auxio,pacote,widgets,R6,pendente,
 AUX-widgets-2,auxio,funcionalidade,widgets,R6,pendente,
 AUX-android-auto,auxio,funcionalidade,android-auto,R6,pendente,
-AUD-acoustid-api-key,audiophile,opção de linha de comando,--acoustid-api-key,R4,pendente,
-AUD-always-reencode,audiophile,opção de linha de comando,--always-reencode,R4,pendente,
-AUD-bitrate,audiophile,opção de linha de comando,--bitrate,R4,pendente,
-AUD-check-updates,audiophile,opção de linha de comando,--check-updates,R4,pendente,
-AUD-contact-info,audiophile,opção de linha de comando,--contact-info,R4,pendente,
-AUD-dry-run,audiophile,opção de linha de comando,--dry-run,R4,pendente,
+AUD-acoustid-api-key,audiophile,opção de linha de comando,--acoustid-api-key,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-always-reencode,audiophile,opção de linha de comando,--always-reencode,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-bitrate,audiophile,opção de linha de comando,--bitrate,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-check-updates,audiophile,opção de linha de comando,--check-updates,R8,pendente,"vai com as atualizações do app (R8), como o checkForUpdates do Dopamine"
+AUD-contact-info,audiophile,opção de linha de comando,--contact-info,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-dry-run,audiophile,opção de linha de comando,--dry-run,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
 AUD-export-log,audiophile,opção de linha de comando,--export-log,R4,absorvida,pacote de diagnóstico na interface
-AUD-ext,audiophile,opção de linha de comando,--ext,R4,pendente,
-AUD-fetch-missing-metadata,audiophile,opção de linha de comando,--fetch-missing-metadata,R4,pendente,
-AUD-ffmpeg-threads,audiophile,opção de linha de comando,--ffmpeg-threads,R4,pendente,
-AUD-folder-cover,audiophile,opção de linha de comando,--folder-cover,R4,pendente,
+AUD-ext,audiophile,opção de linha de comando,--ext,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-fetch-missing-metadata,audiophile,opção de linha de comando,--fetch-missing-metadata,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-ffmpeg-threads,audiophile,opção de linha de comando,--ffmpeg-threads,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-folder-cover,audiophile,opção de linha de comando,--folder-cover,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
 AUD-hub,audiophile,opção de linha de comando,--hub,R4,absorvida,o hub é o próprio app
 AUD-hub-notify,audiophile,opção de linha de comando,--hub-notify,R4,absorvida,o download termina dentro do próprio app
 AUD-hub-retry,audiophile,opção de linha de comando,--hub-retry,R4,absorvida,o hub é o próprio app
@@ -508,104 +508,104 @@ AUD-install-nicotine-plugin,audiophile,opção de linha de comando,--install-nic
 AUD-install-shortcut,audiophile,opção de linha de comando,--install-shortcut,R4,absorvida,o instalador cria os atalhos
 AUD-list-formats,audiophile,opção de linha de comando,--list-formats,R4,absorvida,a interface mostra os formatos
 AUD-list-profiles,audiophile,opção de linha de comando,--list-profiles,R4,absorvida,a interface mostra os perfis
-AUD-max-cover-size,audiophile,opção de linha de comando,--max-cover-size,R4,pendente,
-AUD-no-cover-art,audiophile,opção de linha de comando,--no-cover-art,R4,pendente,
-AUD-no-lookup-cache,audiophile,opção de linha de comando,--no-lookup-cache,R4,pendente,
-AUD-no-recursive,audiophile,opção de linha de comando,--no-recursive,R4,pendente,
-AUD-no-tags,audiophile,opção de linha de comando,--no-tags,R4,pendente,
-AUD-normalize,audiophile,opção de linha de comando,--normalize,R4,pendente,
-AUD-overwrite,audiophile,opção de linha de comando,--overwrite,R4,pendente,
-AUD-playlists,audiophile,opção de linha de comando,--playlists,R4,pendente,
-AUD-profile,audiophile,opção de linha de comando,--profile,R4,pendente,
-AUD-prune,audiophile,opção de linha de comando,--prune,R4,pendente,
-AUD-quality,audiophile,opção de linha de comando,--quality,R4,pendente,
-AUD-rename-pattern,audiophile,opção de linha de comando,--rename-pattern,R4,pendente,
-AUD-replaygain,audiophile,opção de linha de comando,--replaygain,R4,pendente,
-AUD-review-uncertain,audiophile,opção de linha de comando,--review-uncertain,R4,pendente,
-AUD-save-profile,audiophile,opção de linha de comando,--save-profile,R4,pendente,
-AUD-target-lufs,audiophile,opção de linha de comando,--target-lufs,R4,pendente,
-AUD-to,audiophile,opção de linha de comando,--to,R4,pendente,
-AUD-update,audiophile,opção de linha de comando,--update,R4,pendente,
-AUD-verbose,audiophile,opção de linha de comando,--verbose,R4,pendente,
-AUD-version,audiophile,opção de linha de comando,--version,R4,pendente,
-AUD-watch,audiophile,opção de linha de comando,--watch,R4,pendente,
-AUD-watch-interval,audiophile,opção de linha de comando,--watch-interval,R4,pendente,
-AUD-workers,audiophile,opção de linha de comando,--workers,R4,pendente,
-HUB-enabled,hub,configuração do hub,enabled,R4,pendente,
-HUB-flacs-dir,hub,configuração do hub,flacs_dir,R4,pendente,
-HUB-prontos-dir,hub,configuração do hub,prontos_dir,R4,pendente,
+AUD-max-cover-size,audiophile,opção de linha de comando,--max-cover-size,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-no-cover-art,audiophile,opção de linha de comando,--no-cover-art,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-no-lookup-cache,audiophile,opção de linha de comando,--no-lookup-cache,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-no-recursive,audiophile,opção de linha de comando,--no-recursive,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-no-tags,audiophile,opção de linha de comando,--no-tags,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-normalize,audiophile,opção de linha de comando,--normalize,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-overwrite,audiophile,opção de linha de comando,--overwrite,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-playlists,audiophile,opção de linha de comando,--playlists,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-profile,audiophile,opção de linha de comando,--profile,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-prune,audiophile,opção de linha de comando,--prune,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-quality,audiophile,opção de linha de comando,--quality,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-rename-pattern,audiophile,opção de linha de comando,--rename-pattern,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-replaygain,audiophile,opção de linha de comando,--replaygain,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-review-uncertain,audiophile,opção de linha de comando,--review-uncertain,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-save-profile,audiophile,opção de linha de comando,--save-profile,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-target-lufs,audiophile,opção de linha de comando,--target-lufs,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-to,audiophile,opção de linha de comando,--to,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-update,audiophile,opção de linha de comando,--update,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-verbose,audiophile,opção de linha de comando,--verbose,R4,absorvida,aceito e ignorado: os detalhes vão para o log do app
+AUD-version,audiophile,opção de linha de comando,--version,R4,feita,`audiophile --version` e `audiophile converter --version`
+AUD-watch,audiophile,opção de linha de comando,--watch,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-watch-interval,audiophile,opção de linha de comando,--watch-interval,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+AUD-workers,audiophile,opção de linha de comando,--workers,R4,feita,`audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`)
+HUB-enabled,hub,configuração do hub,enabled,R4,feita,`[esteira] ligada`; Configurações › Esteira e `audiophile esteira ligar|desligar` (teste opcoes_da_esteira_pelo_nome)
+HUB-flacs-dir,hub,configuração do hub,flacs_dir,R4,feita,`[esteira] colecao`; escolhida na tela Esteira ou nas configurações
+HUB-prontos-dir,hub,configuração do hub,prontos_dir,R4,feita,`[esteira] prontos`; Configurações › Esteira
 HUB-staging-dir,hub,configuração do hub,staging_dir,R4,absorvida,o download termina dentro do próprio app
 HUB-nicotine-data-dir,hub,configuração do hub,nicotine_data_dir,R4,absorvida,o Soulseek é interno
 HUB-syncthing-config,hub,configuração do hub,syncthing_config,R5,absorvida,sincronização própria (R-D3)
 HUB-syncthing-folder-id,hub,configuração do hub,syncthing_folder_id,R5,absorvida,sincronização própria (R-D3)
 HUB-phone-devices,hub,configuração do hub,phone_devices,R5,pendente,
-HUB-bitrate,hub,configuração do hub,bitrate,R4,pendente,
-HUB-max-cover,hub,configuração do hub,max_cover,R4,pendente,
-HUB-verify-integrity,hub,configuração do hub,verify_integrity,R4,pendente,
-HUB-fake-flac-check,hub,configuração do hub,fake_flac_check,R4,pendente,
-HUB-fake-flac-quarantine,hub,configuração do hub,fake_flac_quarantine,R4,pendente,
-HUB-import-normalize,hub,configuração do hub,import_normalize,R4,pendente,
-HUB-genre-normalize,hub,configuração do hub,genre_normalize,R4,pendente,
-HUB-lyrics-lrc,hub,configuração do hub,lyrics_lrc,R4,pendente,
-HUB-lyrics-online,hub,configuração do hub,lyrics_online,R4,pendente,
-HUB-playlists-sync,hub,configuração do hub,playlists_sync,R4,pendente,
+HUB-bitrate,hub,configuração do hub,bitrate,R4,feita,`[esteira] taxa_opus` (128/160/192/256 nas configurações)
+HUB-max-cover,hub,configuração do hub,max_cover,R4,feita,`[esteira] capa_max` (500/600/800/1000)
+HUB-verify-integrity,hub,configuração do hub,verify_integrity,R4,feita,`[esteira] verificar` (testes de `core-pipeline::verificar`)
+HUB-fake-flac-check,hub,configuração do hub,fake_flac_check,R4,feita,`[esteira] flac_falso` (testes de `core-pipeline::espectro`)
+HUB-fake-flac-quarantine,hub,configuração do hub,fake_flac_quarantine,R4,feita,`[esteira] quarentena_flac_falso` (teste da quarentena na esteira)
+HUB-import-normalize,hub,configuração do hub,import_normalize,R4,feita,"`[esteira] organizar_arquivos` (cue, WAV/AIFF/ALAC/APE/WavPack/DSD → FLAC; testes de `organizar`)"
+HUB-genre-normalize,hub,configuração do hub,genre_normalize,R4,feita,`[esteira] organizar_generos`
+HUB-lyrics-lrc,hub,configuração do hub,lyrics_lrc,R4,feita,`[esteira] letras_lrc` (testes de `metadados::letras`)
+HUB-lyrics-online,hub,configuração do hub,lyrics_online,R4,feita,`[esteira] letras_online` (LRCLIB)
+HUB-playlists-sync,hub,configuração do hub,playlists_sync,R4,feita,`[esteira] playlists_celular` (testes de `curadoria::playlists`)
 HUB-dopamine-playlists-dir,hub,configuração do hub,dopamine_playlists_dir,R4,absorvida,uma só biblioteca dentro do app
 HUB-do-celular-dir,hub,configuração do hub,do_celular_dir,R4,absorvida,uma só biblioteca dentro do app
-HUB-propagate-removal,hub,configuração do hub,propagate_removal,R4,pendente,
+HUB-propagate-removal,hub,configuração do hub,propagate_removal,R4,feita,`[esteira] remocao_propagada` (testes de `curadoria::remocao`)
 HUB-library-json,hub,configuração do hub,library_json,R4,absorvida,uma só biblioteca dentro do app
-HUB-pc-stats,hub,configuração do hub,pc_stats,R4,pendente,
+HUB-pc-stats,hub,configuração do hub,pc_stats,R4,feita,`[esteira] estatisticas_pc` (testes de `curadoria::estatisticas`)
 HUB-dopamine-db,hub,configuração do hub,dopamine_db,R4,absorvida,uma só biblioteca dentro do app
-HUB-wishlist-hours,hub,configuração do hub,wishlist_hours,R4,pendente,
-HUB-loose-quiet-seconds,hub,configuração do hub,loose_quiet_seconds,R4,pendente,
-HUB-sync-poll-seconds,hub,configuração do hub,sync_poll_seconds,R4,pendente,
+HUB-wishlist-hours,hub,configuração do hub,wishlist_hours,R4,feita,`[esteira] wishlist_horas` (3/6/12/24 h; testes da wishlist em `esteira/pedir_testes.rs`)
+HUB-loose-quiet-seconds,hub,configuração do hub,loose_quiet_seconds,R4,feita,`[esteira] silencio_soltos_s` (teste das faixas soltas)
+HUB-sync-poll-seconds,hub,configuração do hub,sync_poll_seconds,R5,pendente,conferir o Syncthing (Sincronizando → No celular) é da R5; hoje o pedido para em Pronto
 HUB-api-enabled,hub,configuração do hub,api_enabled,R5,absorvida,chamadas internas; o celular usa o canal iroh
 HUB-api-port,hub,configuração do hub,api_port,R5,absorvida,chamadas internas; o celular usa o canal iroh
 HUB-api-hosts,hub,configuração do hub,api_hosts,R5,pendente,
-HUB-keep-awake,hub,configuração do hub,keep_awake,R4,pendente,
+HUB-keep-awake,hub,configuração do hub,keep_awake,R4,feita,"`[esteira] manter_acordado` (`SetThreadExecutionState`, teste do motor)"
 HUB-phone-mailbox,hub,configuração do hub,phone_mailbox,R5,absorvida,o canal iroh funciona em qualquer rede
 HUB-phone-access,hub,configuração do hub,phone_access,R5,absorvida,permissões por aparelho no pareamento (R5)
 HUB-api,hub,módulo do hub,api,R5,pendente,
 HUB-bridge-client,hub,módulo do hub,bridge_client,R4,absorvida,o Soulseek é interno
-HUB-curation,hub,módulo do hub,curation,R4,pendente,
-HUB-diagnostics,hub,módulo do hub,diagnostics,R4,pendente,
-HUB-discography,hub,módulo do hub,discography,R4,pendente,
-HUB-downloads,hub,módulo do hub,downloads,R4,pendente,
-HUB-events,hub,módulo do hub,events,R4,pendente,
-HUB-genres,hub,módulo do hub,genres,R4,pendente,
-HUB-importer,hub,módulo do hub,importer,R4,pendente,
-HUB-inbox,hub,módulo do hub,inbox,R4,pendente,
-HUB-keepawake,hub,módulo do hub,keepawake,R4,pendente,
-HUB-library,hub,módulo do hub,library,R4,pendente,
-HUB-lyrics,hub,módulo do hub,lyrics,R4,pendente,
+HUB-curation,hub,módulo do hub,curation,R4,feita,`core-pipeline::curadoria`
+HUB-diagnostics,hub,módulo do hub,diagnostics,R4,feita,"`engine::diagnostico` com `esteira/pedidos.json`, `curadoria.json` e `pc-acordado.json`"
+HUB-discography,hub,módulo do hub,discography,R4,feita,`core-pipeline::busca::discografia` (testes)
+HUB-downloads,hub,módulo do hub,downloads,R4,feita,"`esteira/pedir.rs` (download, troca de fonte, reputação; testes de fluxo com rede falsa)"
+HUB-events,hub,módulo do hub,events,R4,absorvida,"o barramento de eventos virou `core_model::Event` do motor (`RequestChanged`, `Notice`)"
+HUB-genres,hub,módulo do hub,genres,R4,feita,mapa de gêneros em `core-pipeline::organizar`
+HUB-importer,hub,módulo do hub,importer,R4,feita,"`core-pipeline::importar` (cópia conferida, testes)"
+HUB-inbox,hub,módulo do hub,inbox,R4,absorvida,a caixa de entrada em arquivos (CLI → hub rodando) virou `Comando::Avisar` e `audiophile esteira avisar`
+HUB-keepawake,hub,módulo do hub,keepawake,R4,feita,`engine::curadoria` (PC acordado)
+HUB-library,hub,módulo do hub,library,R4,feita,`core-pipeline::curadoria::biblioteca` (biblioteca.json)
+HUB-lyrics,hub,módulo do hub,lyrics,R4,feita,`core-pipeline::metadados::letras`
 HUB-mailbox,hub,módulo do hub,mailbox,R5,pendente,
-HUB-organize,hub,módulo do hub,organize,R4,pendente,
+HUB-organize,hub,módulo do hub,organize,R4,feita,`core-pipeline::organizar` + `nomes`
 HUB-pairing,hub,módulo do hub,pairing,R5,pendente,
-HUB-pc-stats-2,hub,módulo do hub,pc_stats,R4,pendente,
+HUB-pc-stats-2,hub,módulo do hub,pc_stats,R4,feita,`core-pipeline::curadoria::estatisticas`
 HUB-phone-stats,hub,módulo do hub,phone_stats,R5,pendente,
 HUB-playlist-bridge,hub,módulo do hub,playlist_bridge,R5,pendente,
 HUB-plugin-install,hub,módulo do hub,plugin_install,R4,absorvida,o Soulseek é interno
-HUB-quality,hub,módulo do hub,quality,R4,pendente,
-HUB-ranking,hub,módulo do hub,ranking,R4,pendente,
-HUB-searches,hub,módulo do hub,searches,R4,pendente,
+HUB-quality,hub,módulo do hub,quality,R4,feita,`core-pipeline::busca::qualidade`
+HUB-ranking,hub,módulo do hub,ranking,R4,feita,`core-pipeline::busca::ranqueamento` (testes portados)
+HUB-searches,hub,módulo do hub,searches,R4,feita,buscas com limites em `esteira/pedir.rs`
 HUB-service,hub,módulo do hub,service,R4,absorvida,o app roda em segundo plano na bandeja (R7)
 HUB-setup,hub,módulo do hub,setup,R4,absorvida,primeira execução guiada (R7)
-HUB-spectral,hub,módulo do hub,spectral,R4,pendente,
-HUB-states,hub,módulo do hub,states,R4,pendente,
-HUB-store,hub,módulo do hub,store,R4,pendente,
+HUB-spectral,hub,módulo do hub,spectral,R4,feita,"`core-pipeline::espectro` (calibrado contra o Python, 20/20 vereditos)"
+HUB-states,hub,módulo do hub,states,R4,feita,`core-pipeline::estados` (transições testadas)
+HUB-store,hub,módulo do hub,store,R4,feita,`core-store::esteira` + `core-pipeline::pedidos` (migração 0005)
 HUB-syncthing,hub,módulo do hub,syncthing,R5,pendente,
 HUB-wizard,hub,módulo do hub,wizard,R4,absorvida,primeira execução guiada (R7)
-AUD-gui,audiophile,módulo,gui,R4,pendente,
-AUD-gui-profiles,audiophile,módulo,gui_profiles,R4,pendente,
-AUD-gui-review,audiophile,módulo,gui_review,R4,pendente,
-AUD-gui-wizard,audiophile,módulo,gui_wizard,R4,pendente,
+AUD-gui,audiophile,módulo,gui,R4,absorvida,"o conversor com janela virou a esteira (coleção → celular sozinha), os perfis nas configurações e `audiophile converter`; tela de conversão avulsa no questionário R4 (28)"
+AUD-gui-profiles,audiophile,módulo,gui_profiles,R4,feita,"Configurações › Esteira › Perfis de conversão (listar e rodar; criar pela linha de comando, questionário R4 28)"
+AUD-gui-review,audiophile,módulo,gui_review,R4,feita,"revisão de metadados na tela Esteira (marcar, gravar, descartar; `Comando::Revisar`)"
+AUD-gui-wizard,audiophile,módulo,gui_wizard,R4,absorvida,o assistente virou o estado vazio da tela Esteira (escolher a coleção liga) e as configurações
 AUD-tray,audiophile,módulo,tray,R7,pendente,
 AUD-autostart,audiophile,módulo,autostart,R7,pendente,
-AUD-watcher,audiophile,módulo,watcher,R4,pendente,
+AUD-watcher,audiophile,módulo,watcher,R4,feita,`core-pipeline::conversao::vigia` (`--watch`)
 AUD-updates,audiophile,módulo,updates,R7,pendente,
-AUD-profiles,audiophile,módulo,profiles,R4,pendente,
-AUD-replaygain-2,audiophile,módulo,replaygain,R4,pendente,
-AUD-playlists-2,audiophile,módulo,playlists,R4,pendente,
-AUD-enricher,audiophile,módulo,enricher,R4,pendente,
+AUD-profiles,audiophile,módulo,profiles,R4,feita,`core-pipeline::conversao::perfis` (mesmo arquivo do Python)
+AUD-replaygain-2,audiophile,módulo,replaygain,R4,feita,`core-pipeline::sonoridade` (ReplayGain e LUFS)
+AUD-playlists-2,audiophile,módulo,playlists,R4,feita,`core-pipeline::conversao::playlists`
+AUD-enricher,audiophile,módulo,enricher,R4,feita,`core-pipeline::metadados::enriquecer`
 SYN-enviar-opus-ao-celular,syncthing,funcionalidade,enviar Opus ao celular,R5,pendente,
 SYN-confirmar-no-celular-por-arquivo,syncthing,funcionalidade,confirmar 'no celular' por arquivo,R5,pendente,
 SYN-retomar-transfer-ncia,syncthing,funcionalidade,retomar transferência,R5,pendente,
