@@ -20,31 +20,35 @@ o que foi marcado.
 
 | Fase | Linhas |
 |---|---|
-| R2 — Player | 180 |
+| R2 — Player | 176 |
 | R3 — Soulseek | 190 |
 | R3s — Soulseek social | 41 |
 | R4 — Esteira | 107 |
 | R5 — Rede e sync | 24 |
 | R6 — Celular | 69 |
-| R7 — Acabamento | 3 |
+| R7 — Acabamento | 4 |
+| R8 — Migração | 3 |
 | pós-R9 — Depois do aceite | 2 |
 
 ## Por origem
 
-| Origem | Linhas | Pendentes | Absorvidas | Descartadas |
-|---|---|---|---|---|
-| dopamine | 186 | 154 | 32 | 0 |
-| nicotine | 233 | 147 | 70 | 16 |
-| auxio | 69 | 64 | 4 | 1 |
-| audiophile | 56 | 46 | 10 | 0 |
-| hub | 63 | 46 | 17 | 0 |
-| syncthing | 6 | 6 | 0 | 0 |
-| tailscale | 3 | 3 | 0 | 0 |
+| Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |
+|---|---|---|---|---|---|
+| dopamine | 186 | 9 | 118 | 56 | 3 |
+| nicotine | 233 | 147 | 0 | 70 | 16 |
+| auxio | 69 | 64 | 0 | 4 | 1 |
+| audiophile | 56 | 46 | 0 | 10 | 0 |
+| hub | 63 | 46 | 0 | 17 | 0 |
+| syncthing | 6 | 6 | 0 | 0 | 0 |
+| tailscale | 3 | 3 | 0 | 0 | 0 |
 
 ## Descartadas
 
 | ID | Item | Por quê |
 |---|---|---|
+| `DOP-trackspagecolumnsorder` | `tracksPageColumnsOrder` | a ordem das colunas segue a leitura (título primeiro, duração no fim); só a visibilidade muda |
+| `DOP-showsquareimages` | `showSquareImages` | a forma diz o tipo: capas quadradas, pessoas redondas; uma regra só no app inteiro |
+| `DOP-usecompactyearview` | `useCompactYearView` | sem cabeçalhos de ano: o ano já aparece sob cada capa, e a ordem por ano agrupa sozinha |
 | `NIC-words-censored` | `words.censored` | censura das próprias mensagens; uso raríssimo, filtro de palavras-chave cobre |
 | `NIC-words-autoreplaced` | `words.autoreplaced` | substituição automática de palavras no chat; o corretor do sistema cobre |
 | `NIC-words-censorwords` | `words.censorwords` | liga a censura acima (descartada) |
@@ -67,23 +71,23 @@ o que foi marcado.
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `DOP-language` | configuração | `language` | R2 | pendente |  |
-| `DOP-checkforupdates` | configuração | `checkForUpdates` | R2 | pendente |  |
-| `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R2 | pendente |  |
-| `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | pendente |  |
-| `DOP-fontsize` | configuração | `fontSize` | R2 | pendente |  |
-| `DOP-theme` | configuração | `theme` | R2 | pendente |  |
+| `DOP-language` | configuração | `language` | R7 | pendente | PT-BR pronto; inglês (fluent) e os 25 idiomas do Dopamine vão juntos para o acabamento (decisão do usuário pedida no aceite da R2) |
+| `DOP-checkforupdates` | configuração | `checkForUpdates` | R8 | pendente | sem canal de distribuição ainda; entra com o instalador, na migração do PC real |
+| `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R8 | pendente | idem checkForUpdates |
+| `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | feita | interface.barra_do_sistema (Aparência > Tema), vale ao reabrir |
+| `DOP-fontsize` | configuração | `fontSize` | R2 | feita | interface.tamanho_texto (90–125%) |
+| `DOP-theme` | configuração | `theme` | R2 | feita | interface.tema + pacotes de tema (R2.7b) |
 | `DOP-showwelcome` | configuração | `showWelcome` | R2 | absorvida | primeira execução guiada (R7) |
-| `DOP-followsystemtheme` | configuração | `followSystemTheme` | R2 | pendente |  |
-| `DOP-uselightbackgroundtheme` | configuração | `useLightBackgroundTheme` | R2 | pendente |  |
-| `DOP-followsystemcolor` | configuração | `followSystemColor` | R2 | pendente |  |
-| `DOP-followalbumcovercolor` | configuração | `followAlbumCoverColor` | R2 | pendente |  |
-| `DOP-skipremovedfilesduringrefresh` | configuração | `skipRemovedFilesDuringRefresh` | R2 | pendente |  |
-| `DOP-downloadmissingalbumcovers` | configuração | `downloadMissingAlbumCovers` | R2 | pendente |  |
-| `DOP-showartistimages` | configuração | `showArtistImages` | R2 | pendente |  |
-| `DOP-showartistimagesasbackground` | configuração | `showArtistImagesAsBackground` | R2 | pendente |  |
-| `DOP-showallfoldersincollection` | configuração | `showAllFoldersInCollection` | R2 | pendente |  |
-| `DOP-refreshcollectionautomatically` | configuração | `refreshCollectionAutomatically` | R2 | pendente |  |
+| `DOP-followsystemtheme` | configuração | `followSystemTheme` | R2 | feita | tema "sistema" acompanha claro/escuro do Windows |
+| `DOP-uselightbackgroundtheme` | configuração | `useLightBackgroundTheme` | R2 | feita | tema "claro" |
+| `DOP-followsystemcolor` | configuração | `followSystemColor` | R2 | feita | acento "sistema" lê a cor de destaque do Windows |
+| `DOP-followalbumcovercolor` | configuração | `followAlbumCoverColor` | R2 | feita | interface.cor_da_capa (acento k-means em OKLab) |
+| `DOP-skipremovedfilesduringrefresh` | configuração | `skipRemovedFilesDuringRefresh` | R2 | absorvida | sempre: faixas tiradas da coleção ficam em faixas_removidas e a varredura não as traz de volta (teste removida_da_colecao_fica_lembrada) |
+| `DOP-downloadmissingalbumcovers` | configuração | `downloadMissingAlbumCovers` | R2 | feita | servicos.baixar_capas (Cover Art Archive) |
+| `DOP-showartistimages` | configuração | `showArtistImages` | R2 | feita | servicos.imagens_de_artistas (Wikidata/Commons) |
+| `DOP-showartistimagesasbackground` | configuração | `showArtistImagesAsBackground` | R2 | absorvida | sempre: a página do artista usa a foto desfocada de fundo quando há foto |
+| `DOP-showallfoldersincollection` | configuração | `showAllFoldersInCollection` | R2 | absorvida | toda pasta configurada é da coleção; tirar uma é remover a pasta (as faixas e notas ficam no banco) |
+| `DOP-refreshcollectionautomatically` | configuração | `refreshCollectionAutomatically` | R2 | feita | biblioteca.observar_pastas (vigia o disco, calma_ms) |
 | `DOP-albumsrightpanewidthpercent` | configuração | `albumsRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-foldersleftpanewidthpercent` | configuração | `foldersLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-artistsleftpanewidthpercent` | configuração | `artistsLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
@@ -92,167 +96,167 @@ o que foi marcado.
 | `DOP-genresrightpanewidthpercent` | configuração | `genresRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-playlistsleftpanewidthpercent` | configuração | `playlistsLeftPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-playlistsrightpanewidthpercent` | configuração | `playlistsRightPaneWidthPercent` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-volume` | configuração | `volume` | R2 | pendente |  |
+| `DOP-volume` | configuração | `volume` | R2 | feita | audio.volume, lembrado |
 | `DOP-selectedcollectionpage` | configuração | `selectedCollectionPage` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-folderstabopenedfolder` | configuração | `foldersTabOpenedFolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-folderstabopenedsubfolder` | configuração | `foldersTabOpenedSubfolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-folderstabselectedtrackorder` | configuração | `foldersTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-folderstabselectedtrackorder` | configuração | `foldersTabSelectedTrackOrder` | R2 | absorvida | pastas listam as faixas na ordem do disco (número de faixa), como o explorador de arquivos |
 | `DOP-albumstabselectedalbum` | configuração | `albumsTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-albumstabselectedalbumorder` | configuração | `albumsTabSelectedAlbumOrder` | R2 | pendente |  |
-| `DOP-albumstabselectedtrackorder` | configuração | `albumsTabSelectedTrackOrder` | R2 | pendente |  |
-| `DOP-artiststabselectedartisttype` | configuração | `artistsTabSelectedArtistType` | R2 | pendente |  |
+| `DOP-albumstabselectedalbumorder` | configuração | `albumsTabSelectedAlbumOrder` | R2 | feita | sessao.ordem_albuns |
+| `DOP-albumstabselectedtrackorder` | configuração | `albumsTabSelectedTrackOrder` | R2 | absorvida | faixas do álbum sempre por disco e número |
+| `DOP-artiststabselectedartisttype` | configuração | `artistsTabSelectedArtistType` | R2 | feita | sessao.tipo_artista (da faixa, do álbum, todos) |
 | `DOP-artiststabselectedartist` | configuração | `artistsTabSelectedArtist` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-artiststabselectedartistorder` | configuração | `artistsTabSelectedArtistOrder` | R2 | pendente |  |
+| `DOP-artiststabselectedartistorder` | configuração | `artistsTabSelectedArtistOrder` | R2 | absorvida | artistas em ordem alfabética (com prefixos ignorados) e salto por letra |
 | `DOP-artiststabselectedalbum` | configuração | `artistsTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-artiststabselectedalbumorder` | configuração | `artistsTabSelectedAlbumOrder` | R2 | pendente |  |
-| `DOP-artiststabselectedtrackorder` | configuração | `artistsTabSelectedTrackOrder` | R2 | pendente |  |
+| `DOP-artiststabselectedalbumorder` | configuração | `artistsTabSelectedAlbumOrder` | R2 | absorvida | álbuns do artista por ano |
+| `DOP-artiststabselectedtrackorder` | configuração | `artistsTabSelectedTrackOrder` | R2 | absorvida | faixas do artista por álbum e número |
 | `DOP-genrestabselectedgenre` | configuração | `genresTabSelectedGenre` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-genrestabselectedalbum` | configuração | `genresTabSelectedAlbum` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-genrestabselectedgenreorder` | configuração | `genresTabSelectedGenreOrder` | R2 | pendente |  |
-| `DOP-genrestabselectedalbumorder` | configuração | `genresTabSelectedAlbumOrder` | R2 | pendente |  |
-| `DOP-genrestabselectedtrackorder` | configuração | `genresTabSelectedTrackOrder` | R2 | pendente |  |
-| `DOP-enablediscordrichpresence` | configuração | `enableDiscordRichPresence` | R2 | pendente |  |
-| `DOP-enablelastfmscrobbling` | configuração | `enableLastFmScrobbling` | R2 | pendente |  |
-| `DOP-enablelistenbrainzscrobbling` | configuração | `enableListenbrainzScrobbling` | R2 | pendente |  |
+| `DOP-genrestabselectedgenreorder` | configuração | `genresTabSelectedGenreOrder` | R2 | absorvida | gêneros em ordem alfabética e salto por letra |
+| `DOP-genrestabselectedalbumorder` | configuração | `genresTabSelectedAlbumOrder` | R2 | absorvida | álbuns do gênero por ano |
+| `DOP-genrestabselectedtrackorder` | configuração | `genresTabSelectedTrackOrder` | R2 | absorvida | faixas do gênero por álbum e número |
+| `DOP-enablediscordrichpresence` | configuração | `enableDiscordRichPresence` | R2 | feita | discord.ligado (R2.6) |
+| `DOP-enablelastfmscrobbling` | configuração | `enableLastFmScrobbling` | R2 | feita | lastfm.ligado, fila durável (R2.6) |
+| `DOP-enablelistenbrainzscrobbling` | configuração | `enableListenbrainzScrobbling` | R2 | feita | listenbrainz.ligado, fila durável (R2.6) |
 | `DOP-playliststabselectedplaylistfolder` | configuração | `playlistsTabSelectedPlaylistFolder` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-playliststabselectedplaylist` | configuração | `playlistsTabSelectedPlaylist` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-playliststabselectedplaylistorder` | configuração | `playlistsTabSelectedPlaylistOrder` | R2 | pendente |  |
-| `DOP-playliststabselectedtrackorder` | configuração | `playlistsTabSelectedTrackOrder` | R2 | pendente |  |
-| `DOP-showiconinnotificationarea` | configuração | `showIconInNotificationArea` | R2 | pendente |  |
-| `DOP-minimizetonotificationarea` | configuração | `minimizeToNotificationArea` | R2 | pendente |  |
-| `DOP-closetonotificationarea` | configuração | `closeToNotificationArea` | R2 | pendente |  |
-| `DOP-invertnotificationareaiconcolor` | configuração | `invertNotificationAreaIconColor` | R2 | pendente |  |
-| `DOP-showartistspage` | configuração | `showArtistsPage` | R2 | pendente |  |
-| `DOP-showgenrespage` | configuração | `showGenresPage` | R2 | pendente |  |
-| `DOP-showalbumspage` | configuração | `showAlbumsPage` | R2 | pendente |  |
-| `DOP-showtrackspage` | configuração | `showTracksPage` | R2 | pendente |  |
-| `DOP-showplaylistspage` | configuração | `showPlaylistsPage` | R2 | pendente |  |
-| `DOP-showfolderspage` | configuração | `showFoldersPage` | R2 | pendente |  |
-| `DOP-showrating` | configuração | `showRating` | R2 | pendente |  |
-| `DOP-saveratingtoaudiofiles` | configuração | `saveRatingToAudioFiles` | R2 | pendente |  |
-| `DOP-trackspagevisiblecolumns` | configuração | `tracksPageVisibleColumns` | R2 | pendente |  |
-| `DOP-trackspagecolumnsorder` | configuração | `tracksPageColumnsOrder` | R2 | pendente |  |
-| `DOP-lastfmusername` | configuração | `lastFmUsername` | R2 | pendente |  |
+| `DOP-playliststabselectedplaylistorder` | configuração | `playlistsTabSelectedPlaylistOrder` | R2 | absorvida | árvore de pastas e playlists em ordem alfabética |
+| `DOP-playliststabselectedtrackorder` | configuração | `playlistsTabSelectedTrackOrder` | R2 | absorvida | playlists guardadas seguem a ordem manual (arrastar); inteligentes, a ordem da regra |
+| `DOP-showiconinnotificationarea` | configuração | `showIconInNotificationArea` | R2 | feita | sistema.icone_na_bandeja |
+| `DOP-minimizetonotificationarea` | configuração | `minimizeToNotificationArea` | R2 | feita | sistema.minimizar_para_bandeja |
+| `DOP-closetonotificationarea` | configuração | `closeToNotificationArea` | R2 | feita | sistema.fechar_para_bandeja |
+| `DOP-invertnotificationareaiconcolor` | configuração | `invertNotificationAreaIconColor` | R2 | feita | sistema.inverter_icone |
+| `DOP-showartistspage` | configuração | `showArtistsPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showgenrespage` | configuração | `showGenresPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showalbumspage` | configuração | `showAlbumsPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showtrackspage` | configuração | `showTracksPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showplaylistspage` | configuração | `showPlaylistsPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showfolderspage` | configuração | `showFoldersPage` | R2 | feita | interface.telas_ocultas |
+| `DOP-showrating` | configuração | `showRating` | R2 | feita | avaliacao.mostrar_estrelas |
+| `DOP-saveratingtoaudiofiles` | configuração | `saveRatingToAudioFiles` | R2 | feita | avaliacao.gravar_nos_arquivos (RATING/POPM) |
+| `DOP-trackspagevisiblecolumns` | configuração | `tracksPageVisibleColumns` | R2 | feita | vista.colunas_faixas, também pelo botão direito no cabeçalho |
+| `DOP-trackspagecolumnsorder` | configuração | `tracksPageColumnsOrder` | R2 | descartada | a ordem das colunas segue a leitura (título primeiro, duração no fim); só a visibilidade muda |
+| `DOP-lastfmusername` | configuração | `lastFmUsername` | R2 | feita | lastfm.usuario |
 | `DOP-lastfmpassword` | configuração | `lastFmPassword` | R2 | absorvida | login do Last.fm pelo navegador; o app nunca guarda a senha |
-| `DOP-lastfmsessionkey` | configuração | `lastFmSessionKey` | R2 | pendente |  |
-| `DOP-listenbrainzusername` | configuração | `listenbrainzUsername` | R2 | pendente |  |
-| `DOP-listenbrainztoken` | configuração | `listenbrainzToken` | R2 | pendente |  |
-| `DOP-showlove` | configuração | `showLove` | R2 | pendente |  |
-| `DOP-showalbumonnowplayingpage` | configuração | `showAlbumOnNowPlayingPage` | R2 | pendente |  |
-| `DOP-showyearonnowplayingpage` | configuração | `showYearOnNowPlayingPage` | R2 | pendente |  |
-| `DOP-downloadartistinformationfromlastfm` | configuração | `downloadArtistInformationFromLastFm` | R2 | pendente |  |
-| `DOP-downloadlyricsonline` | configuração | `downloadLyricsOnline` | R2 | pendente |  |
-| `DOP-showwaveprogress` | configuração | `showWaveProgress` | R2 | pendente |  |
-| `DOP-usethicksliders` | configuração | `useThickSliders` | R2 | pendente |  |
-| `DOP-showaudiovisualizer` | configuração | `showAudioVisualizer` | R2 | pendente |  |
-| `DOP-audiovisualizerstyle` | configuração | `audioVisualizerStyle` | R2 | pendente |  |
-| `DOP-audiovisualizerframerate` | configuração | `audioVisualizerFrameRate` | R2 | pendente |  |
-| `DOP-keepplaybackcontrolsvisibleonnowplayingpage` | configuração | `keepPlaybackControlsVisibleOnNowPlayingPage` | R2 | pendente |  |
-| `DOP-showstopbutton` | configuração | `showStopButton` | R2 | pendente |  |
-| `DOP-albumsdefinedbytitleandartist` | configuração | `albumsDefinedByTitleAndArtist` | R2 | pendente |  |
-| `DOP-albumsdefinedbytitle` | configuração | `albumsDefinedByTitle` | R2 | pendente |  |
-| `DOP-albumsdefinedbyfolders` | configuração | `albumsDefinedByFolders` | R2 | pendente |  |
-| `DOP-playbackcontrolsloop` | configuração | `playbackControlsLoop` | R2 | pendente |  |
-| `DOP-playbackcontrolsshuffle` | configuração | `playbackControlsShuffle` | R2 | pendente |  |
-| `DOP-rememberplaybackstateafterrestart` | configuração | `rememberPlaybackStateAfterRestart` | R2 | pendente |  |
-| `DOP-artistsplitseparators` | configuração | `artistSplitSeparators` | R2 | pendente |  |
-| `DOP-artistsplitexceptions` | configuração | `artistSplitExceptions` | R2 | pendente |  |
-| `DOP-sortprefixes` | configuração | `sortPrefixes` | R2 | pendente |  |
+| `DOP-lastfmsessionkey` | configuração | `lastFmSessionKey` | R2 | feita | sessão no cofre do Windows, nunca no config |
+| `DOP-listenbrainzusername` | configuração | `listenbrainzUsername` | R2 | feita | listenbrainz.usuario |
+| `DOP-listenbrainztoken` | configuração | `listenbrainzToken` | R2 | feita | token no cofre do Windows, campo mascarado |
+| `DOP-showlove` | configuração | `showLove` | R2 | feita | avaliacao.mostrar_amei |
+| `DOP-showalbumonnowplayingpage` | configuração | `showAlbumOnNowPlayingPage` | R2 | feita | tocando.mostrar_album |
+| `DOP-showyearonnowplayingpage` | configuração | `showYearOnNowPlayingPage` | R2 | feita | tocando.mostrar_ano |
+| `DOP-downloadartistinformationfromlastfm` | configuração | `downloadArtistInformationFromLastFm` | R2 | absorvida | biografia e foto vêm do MusicBrainz/Wikidata/Wikipedia, sem chave de API |
+| `DOP-downloadlyricsonline` | configuração | `downloadLyricsOnline` | R2 | feita | servicos.baixar_letras (LRCLIB) |
+| `DOP-showwaveprogress` | configuração | `showWaveProgress` | R2 | feita | interface.barra_onda |
+| `DOP-usethicksliders` | configuração | `useThickSliders` | R2 | feita | interface.barras_grossas |
+| `DOP-showaudiovisualizer` | configuração | `showAudioVisualizer` | R2 | feita | interface.visualizador |
+| `DOP-audiovisualizerstyle` | configuração | `audioVisualizerStyle` | R2 | feita | interface.visualizador_estilo (chamas, linhas, barras) |
+| `DOP-audiovisualizerframerate` | configuração | `audioVisualizerFrameRate` | R2 | feita | interface.visualizador_fps |
+| `DOP-keepplaybackcontrolsvisibleonnowplayingpage` | configuração | `keepPlaybackControlsVisibleOnNowPlayingPage` | R2 | feita | tocando.controles_sempre |
+| `DOP-showstopbutton` | configuração | `showStopButton` | R2 | feita | interface.botao_parar |
+| `DOP-albumsdefinedbytitleandartist` | configuração | `albumsDefinedByTitleAndArtist` | R2 | feita | biblioteca.albuns_por = titulo_artista (teste o_que_define_um_album_escolhe_a_chave) |
+| `DOP-albumsdefinedbytitle` | configuração | `albumsDefinedByTitle` | R2 | feita | biblioteca.albuns_por = titulo |
+| `DOP-albumsdefinedbyfolders` | configuração | `albumsDefinedByFolders` | R2 | feita | biblioteca.albuns_por = pasta |
+| `DOP-playbackcontrolsloop` | configuração | `playbackControlsLoop` | R2 | feita | sessao.repetir |
+| `DOP-playbackcontrolsshuffle` | configuração | `playbackControlsShuffle` | R2 | feita | sessao.aleatorio |
+| `DOP-rememberplaybackstateafterrestart` | configuração | `rememberPlaybackStateAfterRestart` | R2 | feita | interface.lembrar_sessao (fila, posição, faixa) |
+| `DOP-artistsplitseparators` | configuração | `artistSplitSeparators` | R2 | feita | biblioteca.separadores_artista |
+| `DOP-artistsplitexceptions` | configuração | `artistSplitExceptions` | R2 | feita | biblioteca.nao_separar |
+| `DOP-sortprefixes` | configuração | `sortPrefixes` | R2 | feita | biblioteca.prefixos_ordem |
 | `DOP-playertype` | configuração | `playerType` | R2 | absorvida | um só player, com modos completa, capa e mini |
 | `DOP-fullplayerpositionsizemaximized` | configuração | `fullPlayerPositionSizeMaximized` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
 | `DOP-coverplayerposition` | configuração | `coverPlayerPosition` | R2 | absorvida | estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel) |
-| `DOP-usegaplessplayback` | configuração | `useGaplessPlayback` | R2 | pendente |  |
-| `DOP-usecrossfade` | configuração | `useCrossfade` | R2 | pendente |  |
-| `DOP-crossfadeduration` | configuração | `crossfadeDuration` | R2 | pendente |  |
-| `DOP-preferredaudiooutputdeviceid` | configuração | `preferredAudioOutputDeviceId` | R2 | pendente |  |
-| `DOP-audioequalizerenabled` | configuração | `audioEqualizerEnabled` | R2 | pendente |  |
-| `DOP-audioequalizerpreset` | configuração | `audioEqualizerPreset` | R2 | pendente |  |
-| `DOP-audioequalizergains` | configuração | `audioEqualizerGains` | R2 | pendente |  |
-| `DOP-usereplaygainnormalization` | configuração | `useReplayGainNormalization` | R2 | pendente |  |
-| `DOP-replaygainmode` | configuração | `replayGainMode` | R2 | pendente |  |
-| `DOP-replaygainpreamp` | configuração | `replayGainPreAmp` | R2 | pendente |  |
-| `DOP-replaygainpreventclipping` | configuração | `replayGainPreventClipping` | R2 | pendente |  |
+| `DOP-usegaplessplayback` | configuração | `useGaplessPlayback` | R2 | absorvida | sempre emendado sem intervalo (teste player-gapless); o crossfade é a outra escolha |
+| `DOP-usecrossfade` | configuração | `useCrossfade` | R2 | feita | audio.crossfade_s (0 desliga) |
+| `DOP-crossfadeduration` | configuração | `crossfadeDuration` | R2 | feita | audio.crossfade_s |
+| `DOP-preferredaudiooutputdeviceid` | configuração | `preferredAudioOutputDeviceId` | R2 | feita | audio.dispositivo |
+| `DOP-audioequalizerenabled` | configuração | `audioEqualizerEnabled` | R2 | feita | audio.eq_ligado |
+| `DOP-audioequalizerpreset` | configuração | `audioEqualizerPreset` | R2 | feita | audio.eq_predefinido |
+| `DOP-audioequalizergains` | configuração | `audioEqualizerGains` | R2 | feita | audio.equalizador (10 bandas) |
+| `DOP-usereplaygainnormalization` | configuração | `useReplayGainNormalization` | R2 | feita | audio.replaygain |
+| `DOP-replaygainmode` | configuração | `replayGainMode` | R2 | feita | audio.replaygain (faixa, álbum, automático) |
+| `DOP-replaygainpreamp` | configuração | `replayGainPreAmp` | R2 | feita | audio.preamp_db |
+| `DOP-replaygainpreventclipping` | configuração | `replayGainPreventClipping` | R2 | feita | audio.evitar_corte |
 | `DOP-logreplaygainattrackstart` | configuração | `logReplayGainAtTrackStart` | R2 | absorvida | registro estruturado com pacote de diagnóstico |
-| `DOP-jumptoplayingsong` | configuração | `jumpToPlayingSong` | R2 | pendente |  |
-| `DOP-rememberscrollposition` | configuração | `rememberScrollPosition` | R2 | pendente |  |
-| `DOP-usefuzzysearch` | configuração | `useFuzzySearch` | R2 | pendente |  |
-| `DOP-hideduplicatetracks` | configuração | `hideDuplicateTracks` | R2 | pendente |  |
+| `DOP-jumptoplayingsong` | configuração | `jumpToPlayingSong` | R2 | feita | vista.pular_para_tocando, Ctrl+J |
+| `DOP-rememberscrollposition` | configuração | `rememberScrollPosition` | R2 | feita | vista.lembrar_rolagem |
+| `DOP-usefuzzysearch` | configuração | `useFuzzySearch` | R2 | feita | biblioteca.busca_aproximada |
+| `DOP-hideduplicatetracks` | configuração | `hideDuplicateTracks` | R2 | feita | biblioteca.esconder_duplicadas |
 | `DOP-normalizegenresautomatically` | configuração | `normalizeGenresAutomatically` | R4 | pendente |  |
 | `DOP-curatecollectionautomatically` | configuração | `curateCollectionAutomatically` | R4 | pendente |  |
 | `DOP-enableaudiofilointegration` | configuração | `enableAudiofiloIntegration` | R2 | absorvida | a integração é o próprio app |
 | `DOP-audiofilosounds` | configuração | `audiofiloSounds` | R4 | pendente |  |
-| `DOP-showsquareimages` | configuração | `showSquareImages` | R2 | pendente |  |
-| `DOP-usecompactyearview` | configuração | `useCompactYearView` | R2 | pendente |  |
-| `DOP-albumcoversize` | configuração | `albumCoverSize` | R2 | pendente |  |
-| `DOP-playlistcoversize` | configuração | `playlistCoverSize` | R2 | pendente |  |
-| `DOP-usecompacttracklistview` | configuração | `useCompactTrackListView` | R2 | pendente |  |
-| `DOP-usecompacttotalduration` | configuração | `useCompactTotalDuration` | R2 | pendente |  |
-| `DOP-showalbumartondockicon` | configuração | `showAlbumArtOnDockIcon` | R2 | pendente |  |
-| `DOP-miniplayeralwaysontop` | configuração | `miniPlayerAlwaysOnTop` | R2 | pendente |  |
-| `DOP-miniplayerlockposition` | configuração | `miniPlayerLockPosition` | R2 | pendente |  |
-| `DOP-miniplayeralwaysshowsong` | configuração | `miniPlayerAlwaysShowSong` | R2 | pendente |  |
-| `DOP-showrichlyrics` | configuração | `showRichLyrics` | R2 | pendente |  |
-| `DOP-richlyricslinecount` | configuração | `richLyricsLineCount` | R2 | pendente |  |
-| `DOP-richlyricsfontsize` | configuração | `richLyricsFontSize` | R2 | pendente |  |
-| `DOP-showrefreshnotificationatstartup` | configuração | `showRefreshNotificationAtStartup` | R2 | pendente |  |
-| `DOP-album` | serviço | `album` | R2 | pendente |  |
-| `DOP-album-accent-color` | serviço | `album-accent-color` | R2 | pendente |  |
-| `DOP-album-artwork-cache` | serviço | `album-artwork-cache` | R2 | pendente |  |
-| `DOP-appearance` | serviço | `appearance` | R2 | pendente |  |
-| `DOP-application` | serviço | `application` | R2 | pendente |  |
-| `DOP-artist` | serviço | `artist` | R2 | pendente |  |
-| `DOP-artist-artwork-cache` | serviço | `artist-artwork-cache` | R2 | pendente |  |
-| `DOP-artist-information` | serviço | `artist-information` | R2 | pendente |  |
-| `DOP-audio-output-device` | serviço | `audio-output-device` | R2 | pendente |  |
-| `DOP-audio-visualizer` | serviço | `audio-visualizer` | R2 | pendente |  |
+| `DOP-showsquareimages` | configuração | `showSquareImages` | R2 | descartada | a forma diz o tipo: capas quadradas, pessoas redondas; uma regra só no app inteiro |
+| `DOP-usecompactyearview` | configuração | `useCompactYearView` | R2 | descartada | sem cabeçalhos de ano: o ano já aparece sob cada capa, e a ordem por ano agrupa sozinha |
+| `DOP-albumcoversize` | configuração | `albumCoverSize` | R2 | feita | vista.capa (pequena, média, grande) |
+| `DOP-playlistcoversize` | configuração | `playlistCoverSize` | R2 | feita | vista.capa_playlist |
+| `DOP-usecompacttracklistview` | configuração | `useCompactTrackListView` | R2 | feita | vista.faixas_compactas |
+| `DOP-usecompacttotalduration` | configuração | `useCompactTotalDuration` | R2 | absorvida | totais sempre no formato curto ("320 h 2 min") |
+| `DOP-showalbumartondockicon` | configuração | `showAlbumArtOnDockIcon` | R2 | feita | sistema.capa_no_icone: a capa vira o ícone da janela na barra de tarefas (o Dock do macOS no Windows) |
+| `DOP-miniplayeralwaysontop` | configuração | `miniPlayerAlwaysOnTop` | R2 | feita | tocando.mini_no_topo, alfinete no mini |
+| `DOP-miniplayerlockposition` | configuração | `miniPlayerLockPosition` | R2 | feita | tocando.mini_travado, cadeado no mini |
+| `DOP-miniplayeralwaysshowsong` | configuração | `miniPlayerAlwaysShowSong` | R2 | feita | tocando.mini_sempre_musica (formato capa) |
+| `DOP-showrichlyrics` | configuração | `showRichLyrics` | R2 | absorvida | a letra tem painel próprio (Ctrl+L) e a capa cheia; não há modo pobre para desligar |
+| `DOP-richlyricslinecount` | configuração | `richLyricsLineCount` | R2 | absorvida | a letra rola inteira com a linha atual no centro; o tamanho da fonte decide quantas cabem |
+| `DOP-richlyricsfontsize` | configuração | `richLyricsFontSize` | R2 | feita | tocando.letra_tamanho (80–140%) |
+| `DOP-showrefreshnotificationatstartup` | configuração | `showRefreshNotificationAtStartup` | R2 | absorvida | a varredura sempre mostra o progresso na lateral, ao abrir e depois |
+| `DOP-album` | serviço | `album` | R2 | feita | core-library::colecao (álbuns) |
+| `DOP-album-accent-color` | serviço | `album-accent-color` | R2 | feita | cor.rs acento_da_capa |
+| `DOP-album-artwork-cache` | serviço | `album-artwork-cache` | R2 | feita | core-library::capas + capas_lru |
+| `DOP-appearance` | serviço | `appearance` | R2 | feita | tokens, temas e pacotes |
+| `DOP-application` | serviço | `application` | R2 | feita | main.rs + app.rs (casca) |
+| `DOP-artist` | serviço | `artist` | R2 | feita | colecao (artistas por tipo) |
+| `DOP-artist-artwork-cache` | serviço | `artist-artwork-cache` | R2 | feita | fotos de artistas em artistas/ com miniatura |
+| `DOP-artist-information` | serviço | `artist-information` | R2 | feita | bio e links (MusicBrainz/Wikidata) |
+| `DOP-audio-output-device` | serviço | `audio-output-device` | R2 | feita | core-audio::saida (WASAPI compartilhado/exclusivo) |
+| `DOP-audio-visualizer` | serviço | `audio-visualizer` | R2 | feita | Player::espectro + render/visual.rs |
 | `DOP-audiofilo` | serviço | `audiofilo` | R4 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-collection` | serviço | `collection` | R2 | pendente |  |
-| `DOP-collection-navigation` | serviço | `collection-navigation` | R2 | pendente |  |
+| `DOP-collection` | serviço | `collection` | R2 | feita | engine::Motor::colecao |
+| `DOP-collection-navigation` | serviço | `collection-navigation` | R2 | feita | telas da coleção, detalhe e voltar |
 | `DOP-curation` | serviço | `curation` | R4 | pendente |  |
 | `DOP-dialog` | serviço | `dialog` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-discord` | serviço | `discord` | R2 | pendente |  |
-| `DOP-dock` | serviço | `dock` | R2 | pendente |  |
-| `DOP-equalizer` | serviço | `equalizer` | R2 | pendente |  |
+| `DOP-discord` | serviço | `discord` | R2 | feita | engine::servicos discord |
+| `DOP-dock` | serviço | `dock` | R2 | feita | barra de tarefas: capa no ícone e botões na miniatura (ITaskbarList3) |
+| `DOP-equalizer` | serviço | `equalizer` | R2 | feita | core-audio dsp (10 bandas) |
 | `DOP-event-listener` | serviço | `event-listener` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
 | `DOP-file` | serviço | `file` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-folder` | serviço | `folder` | R2 | pendente |  |
-| `DOP-genre` | serviço | `genre` | R2 | pendente |  |
-| `DOP-indexing` | serviço | `indexing` | R2 | pendente |  |
+| `DOP-folder` | serviço | `folder` | R2 | feita | pastas da coleção |
+| `DOP-genre` | serviço | `genre` | R2 | feita | colecao (gêneros) |
+| `DOP-indexing` | serviço | `indexing` | R2 | feita | core-library::varredura + observador |
 | `DOP-lifetime` | serviço | `lifetime` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-lyrics` | serviço | `lyrics` | R2 | pendente |  |
-| `DOP-media-session` | serviço | `media-session` | R2 | pendente |  |
-| `DOP-metadata` | serviço | `metadata` | R2 | pendente |  |
-| `DOP-navigation` | serviço | `navigation` | R2 | pendente |  |
-| `DOP-notification` | serviço | `notification` | R2 | pendente |  |
-| `DOP-now-playing-navigation` | serviço | `now-playing-navigation` | R2 | pendente |  |
-| `DOP-playback` | serviço | `playback` | R2 | pendente |  |
-| `DOP-playback-indication` | serviço | `playback-indication` | R2 | pendente |  |
-| `DOP-playback-information` | serviço | `playback-information` | R2 | pendente |  |
+| `DOP-lyrics` | serviço | `lyrics` | R2 | feita | .lrc, tags e LRCLIB |
+| `DOP-media-session` | serviço | `media-session` | R2 | feita | SMTC do Windows (sistema.rs) |
+| `DOP-metadata` | serviço | `metadata` | R2 | feita | lofty + MusicBrainz |
+| `DOP-navigation` | serviço | `navigation` | R2 | feita | Tela + histórico de voltar |
+| `DOP-notification` | serviço | `notification` | R2 | feita | avisos (toasts) da casca |
+| `DOP-now-playing-navigation` | serviço | `now-playing-navigation` | R2 | feita | tocando agora, capa cheia e painéis |
+| `DOP-playback` | serviço | `playback` | R2 | feita | core-audio::player |
+| `DOP-playback-indication` | serviço | `playback-indication` | R2 | feita | faixa tocando marcada nas listas |
+| `DOP-playback-information` | serviço | `playback-information` | R2 | feita | barra e tocando agora |
 | `DOP-player-switcher` | serviço | `player-switcher` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-playlist` | serviço | `playlist` | R2 | pendente |  |
-| `DOP-playlist-folder` | serviço | `playlist-folder` | R2 | pendente |  |
-| `DOP-playlist-session` | serviço | `playlist-session` | R2 | pendente |  |
-| `DOP-rating-backup` | serviço | `rating-backup` | R2 | pendente |  |
-| `DOP-scrobbling` | serviço | `scrobbling` | R2 | pendente |  |
-| `DOP-scroll-position` | serviço | `scroll-position` | R2 | pendente |  |
-| `DOP-search` | serviço | `search` | R2 | pendente |  |
-| `DOP-semantic-zoom` | serviço | `semantic-zoom` | R2 | pendente |  |
-| `DOP-track` | serviço | `track` | R2 | pendente |  |
-| `DOP-track-columns` | serviço | `track-columns` | R2 | pendente |  |
+| `DOP-playlist` | serviço | `playlist` | R2 | feita | listas.rs + core-store playlists |
+| `DOP-playlist-folder` | serviço | `playlist-folder` | R2 | feita | pastas de playlists |
+| `DOP-playlist-session` | serviço | `playlist-session` | R2 | feita | sessao.json (fila e posição) |
+| `DOP-rating-backup` | serviço | `rating-backup` | R2 | feita | Motor::guardar_avaliacoes / restaurar (teste notas_amei_backup_e_varredura_que_nao_apaga_a_nota) |
+| `DOP-scrobbling` | serviço | `scrobbling` | R2 | feita | Last.fm e ListenBrainz com fila durável |
+| `DOP-scroll-position` | serviço | `scroll-position` | R2 | feita | sessao.rolagens |
+| `DOP-search` | serviço | `search` | R2 | feita | FTS5 + busca aproximada + paleta |
+| `DOP-semantic-zoom` | serviço | `semantic-zoom` | R2 | absorvida | uma letra em Artistas ou Gêneros salta para os nomes com ela, sem sair da lista |
+| `DOP-track` | serviço | `track` | R2 | feita | faixas da coleção |
+| `DOP-track-columns` | serviço | `track-columns` | R2 | feita | colunas_faixas |
 | `DOP-translator` | serviço | `translator` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `DOP-tray` | serviço | `tray` | R2 | pendente |  |
-| `DOP-update` | serviço | `update` | R2 | pendente |  |
-| `DOP-welcome` | serviço | `welcome` | R2 | pendente |  |
-| `DOP-collection-2` | tela | `collection` | R2 | pendente |  |
-| `DOP-coverplayer` | tela | `coverplayer` | R2 | pendente |  |
-| `DOP-highlights` | tela | `highlights` | R2 | pendente |  |
-| `DOP-information` | tela | `information` | R2 | pendente |  |
-| `DOP-loading` | tela | `loading` | R2 | pendente |  |
-| `DOP-managecollection` | tela | `managecollection` | R2 | pendente |  |
-| `DOP-nowplaying` | tela | `nowplaying` | R2 | pendente |  |
-| `DOP-settings` | tela | `settings` | R2 | pendente |  |
+| `DOP-tray` | serviço | `tray` | R2 | feita | ícone, menu e atalhos (sistema.rs) |
+| `DOP-update` | serviço | `update` | R8 | pendente | sem canal de distribuição ainda |
+| `DOP-welcome` | serviço | `welcome` | R2 | feita | boas-vindas em três passos (R2.7c) |
+| `DOP-collection-2` | tela | `collection` | R2 | feita | telas Álbuns, Artistas, Gêneros, Faixas, Pastas |
+| `DOP-coverplayer` | tela | `coverplayer` | R2 | feita | mini no formato capa (tocando.mini_estilo) |
+| `DOP-highlights` | tela | `highlights` | R2 | absorvida | Início: tocadas recentemente, mais tocadas e adicionadas |
+| `DOP-information` | tela | `information` | R2 | absorvida | Configurações > Avançado > Sobre e diagnóstico |
+| `DOP-loading` | tela | `loading` | R2 | absorvida | esqueletos nas telas enquanto a coleção monta |
+| `DOP-managecollection` | tela | `managecollection` | R2 | absorvida | Configurações > Coleção |
+| `DOP-nowplaying` | tela | `nowplaying` | R2 | feita | tela Tocando agora |
+| `DOP-settings` | tela | `settings` | R2 | feita | tela de configurações (R2.7a) |
 | `DOP-soulseek` | tela | `soulseek` | R4 | pendente |  |
-| `DOP-welcome-2` | tela | `welcome` | R2 | pendente |  |
+| `DOP-welcome-2` | tela | `welcome` | R2 | feita | boas-vindas (R2.7c) |
 
 ## nicotine
 

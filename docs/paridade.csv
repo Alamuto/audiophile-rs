@@ -1,21 +1,21 @@
 id,origem,tipo,item,fase,estado,nota
-DOP-language,dopamine,configuração,language,R2,pendente,
-DOP-checkforupdates,dopamine,configuração,checkForUpdates,R2,pendente,
-DOP-checkforupdatesincludesprereleases,dopamine,configuração,checkForUpdatesIncludesPreReleases,R2,pendente,
-DOP-usesystemtitlebar,dopamine,configuração,useSystemTitleBar,R2,pendente,
-DOP-fontsize,dopamine,configuração,fontSize,R2,pendente,
-DOP-theme,dopamine,configuração,theme,R2,pendente,
+DOP-language,dopamine,configuração,language,R7,pendente,PT-BR pronto; inglês (fluent) e os 25 idiomas do Dopamine vão juntos para o acabamento (decisão do usuário pedida no aceite da R2)
+DOP-checkforupdates,dopamine,configuração,checkForUpdates,R8,pendente,"sem canal de distribuição ainda; entra com o instalador, na migração do PC real"
+DOP-checkforupdatesincludesprereleases,dopamine,configuração,checkForUpdatesIncludesPreReleases,R8,pendente,idem checkForUpdates
+DOP-usesystemtitlebar,dopamine,configuração,useSystemTitleBar,R2,feita,"interface.barra_do_sistema (Aparência > Tema), vale ao reabrir"
+DOP-fontsize,dopamine,configuração,fontSize,R2,feita,interface.tamanho_texto (90–125%)
+DOP-theme,dopamine,configuração,theme,R2,feita,interface.tema + pacotes de tema (R2.7b)
 DOP-showwelcome,dopamine,configuração,showWelcome,R2,absorvida,primeira execução guiada (R7)
-DOP-followsystemtheme,dopamine,configuração,followSystemTheme,R2,pendente,
-DOP-uselightbackgroundtheme,dopamine,configuração,useLightBackgroundTheme,R2,pendente,
-DOP-followsystemcolor,dopamine,configuração,followSystemColor,R2,pendente,
-DOP-followalbumcovercolor,dopamine,configuração,followAlbumCoverColor,R2,pendente,
-DOP-skipremovedfilesduringrefresh,dopamine,configuração,skipRemovedFilesDuringRefresh,R2,pendente,
-DOP-downloadmissingalbumcovers,dopamine,configuração,downloadMissingAlbumCovers,R2,pendente,
-DOP-showartistimages,dopamine,configuração,showArtistImages,R2,pendente,
-DOP-showartistimagesasbackground,dopamine,configuração,showArtistImagesAsBackground,R2,pendente,
-DOP-showallfoldersincollection,dopamine,configuração,showAllFoldersInCollection,R2,pendente,
-DOP-refreshcollectionautomatically,dopamine,configuração,refreshCollectionAutomatically,R2,pendente,
+DOP-followsystemtheme,dopamine,configuração,followSystemTheme,R2,feita,"tema ""sistema"" acompanha claro/escuro do Windows"
+DOP-uselightbackgroundtheme,dopamine,configuração,useLightBackgroundTheme,R2,feita,"tema ""claro"""
+DOP-followsystemcolor,dopamine,configuração,followSystemColor,R2,feita,"acento ""sistema"" lê a cor de destaque do Windows"
+DOP-followalbumcovercolor,dopamine,configuração,followAlbumCoverColor,R2,feita,interface.cor_da_capa (acento k-means em OKLab)
+DOP-skipremovedfilesduringrefresh,dopamine,configuração,skipRemovedFilesDuringRefresh,R2,absorvida,sempre: faixas tiradas da coleção ficam em faixas_removidas e a varredura não as traz de volta (teste removida_da_colecao_fica_lembrada)
+DOP-downloadmissingalbumcovers,dopamine,configuração,downloadMissingAlbumCovers,R2,feita,servicos.baixar_capas (Cover Art Archive)
+DOP-showartistimages,dopamine,configuração,showArtistImages,R2,feita,servicos.imagens_de_artistas (Wikidata/Commons)
+DOP-showartistimagesasbackground,dopamine,configuração,showArtistImagesAsBackground,R2,absorvida,sempre: a página do artista usa a foto desfocada de fundo quando há foto
+DOP-showallfoldersincollection,dopamine,configuração,showAllFoldersInCollection,R2,absorvida,toda pasta configurada é da coleção; tirar uma é remover a pasta (as faixas e notas ficam no banco)
+DOP-refreshcollectionautomatically,dopamine,configuração,refreshCollectionAutomatically,R2,feita,"biblioteca.observar_pastas (vigia o disco, calma_ms)"
 DOP-albumsrightpanewidthpercent,dopamine,configuração,albumsRightPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-foldersleftpanewidthpercent,dopamine,configuração,foldersLeftPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-artistsleftpanewidthpercent,dopamine,configuração,artistsLeftPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
@@ -24,167 +24,167 @@ DOP-genresleftpanewidthpercent,dopamine,configuração,genresLeftPaneWidthPercen
 DOP-genresrightpanewidthpercent,dopamine,configuração,genresRightPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-playlistsleftpanewidthpercent,dopamine,configuração,playlistsLeftPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-playlistsrightpanewidthpercent,dopamine,configuração,playlistsRightPaneWidthPercent,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-volume,dopamine,configuração,volume,R2,pendente,
+DOP-volume,dopamine,configuração,volume,R2,feita,"audio.volume, lembrado"
 DOP-selectedcollectionpage,dopamine,configuração,selectedCollectionPage,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-folderstabopenedfolder,dopamine,configuração,foldersTabOpenedFolder,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-folderstabopenedsubfolder,dopamine,configuração,foldersTabOpenedSubfolder,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-folderstabselectedtrackorder,dopamine,configuração,foldersTabSelectedTrackOrder,R2,pendente,
+DOP-folderstabselectedtrackorder,dopamine,configuração,foldersTabSelectedTrackOrder,R2,absorvida,"pastas listam as faixas na ordem do disco (número de faixa), como o explorador de arquivos"
 DOP-albumstabselectedalbum,dopamine,configuração,albumsTabSelectedAlbum,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-albumstabselectedalbumorder,dopamine,configuração,albumsTabSelectedAlbumOrder,R2,pendente,
-DOP-albumstabselectedtrackorder,dopamine,configuração,albumsTabSelectedTrackOrder,R2,pendente,
-DOP-artiststabselectedartisttype,dopamine,configuração,artistsTabSelectedArtistType,R2,pendente,
+DOP-albumstabselectedalbumorder,dopamine,configuração,albumsTabSelectedAlbumOrder,R2,feita,sessao.ordem_albuns
+DOP-albumstabselectedtrackorder,dopamine,configuração,albumsTabSelectedTrackOrder,R2,absorvida,faixas do álbum sempre por disco e número
+DOP-artiststabselectedartisttype,dopamine,configuração,artistsTabSelectedArtistType,R2,feita,"sessao.tipo_artista (da faixa, do álbum, todos)"
 DOP-artiststabselectedartist,dopamine,configuração,artistsTabSelectedArtist,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-artiststabselectedartistorder,dopamine,configuração,artistsTabSelectedArtistOrder,R2,pendente,
+DOP-artiststabselectedartistorder,dopamine,configuração,artistsTabSelectedArtistOrder,R2,absorvida,artistas em ordem alfabética (com prefixos ignorados) e salto por letra
 DOP-artiststabselectedalbum,dopamine,configuração,artistsTabSelectedAlbum,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-artiststabselectedalbumorder,dopamine,configuração,artistsTabSelectedAlbumOrder,R2,pendente,
-DOP-artiststabselectedtrackorder,dopamine,configuração,artistsTabSelectedTrackOrder,R2,pendente,
+DOP-artiststabselectedalbumorder,dopamine,configuração,artistsTabSelectedAlbumOrder,R2,absorvida,álbuns do artista por ano
+DOP-artiststabselectedtrackorder,dopamine,configuração,artistsTabSelectedTrackOrder,R2,absorvida,faixas do artista por álbum e número
 DOP-genrestabselectedgenre,dopamine,configuração,genresTabSelectedGenre,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-genrestabselectedalbum,dopamine,configuração,genresTabSelectedAlbum,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-genrestabselectedgenreorder,dopamine,configuração,genresTabSelectedGenreOrder,R2,pendente,
-DOP-genrestabselectedalbumorder,dopamine,configuração,genresTabSelectedAlbumOrder,R2,pendente,
-DOP-genrestabselectedtrackorder,dopamine,configuração,genresTabSelectedTrackOrder,R2,pendente,
-DOP-enablediscordrichpresence,dopamine,configuração,enableDiscordRichPresence,R2,pendente,
-DOP-enablelastfmscrobbling,dopamine,configuração,enableLastFmScrobbling,R2,pendente,
-DOP-enablelistenbrainzscrobbling,dopamine,configuração,enableListenbrainzScrobbling,R2,pendente,
+DOP-genrestabselectedgenreorder,dopamine,configuração,genresTabSelectedGenreOrder,R2,absorvida,gêneros em ordem alfabética e salto por letra
+DOP-genrestabselectedalbumorder,dopamine,configuração,genresTabSelectedAlbumOrder,R2,absorvida,álbuns do gênero por ano
+DOP-genrestabselectedtrackorder,dopamine,configuração,genresTabSelectedTrackOrder,R2,absorvida,faixas do gênero por álbum e número
+DOP-enablediscordrichpresence,dopamine,configuração,enableDiscordRichPresence,R2,feita,discord.ligado (R2.6)
+DOP-enablelastfmscrobbling,dopamine,configuração,enableLastFmScrobbling,R2,feita,"lastfm.ligado, fila durável (R2.6)"
+DOP-enablelistenbrainzscrobbling,dopamine,configuração,enableListenbrainzScrobbling,R2,feita,"listenbrainz.ligado, fila durável (R2.6)"
 DOP-playliststabselectedplaylistfolder,dopamine,configuração,playlistsTabSelectedPlaylistFolder,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-playliststabselectedplaylist,dopamine,configuração,playlistsTabSelectedPlaylist,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-playliststabselectedplaylistorder,dopamine,configuração,playlistsTabSelectedPlaylistOrder,R2,pendente,
-DOP-playliststabselectedtrackorder,dopamine,configuração,playlistsTabSelectedTrackOrder,R2,pendente,
-DOP-showiconinnotificationarea,dopamine,configuração,showIconInNotificationArea,R2,pendente,
-DOP-minimizetonotificationarea,dopamine,configuração,minimizeToNotificationArea,R2,pendente,
-DOP-closetonotificationarea,dopamine,configuração,closeToNotificationArea,R2,pendente,
-DOP-invertnotificationareaiconcolor,dopamine,configuração,invertNotificationAreaIconColor,R2,pendente,
-DOP-showartistspage,dopamine,configuração,showArtistsPage,R2,pendente,
-DOP-showgenrespage,dopamine,configuração,showGenresPage,R2,pendente,
-DOP-showalbumspage,dopamine,configuração,showAlbumsPage,R2,pendente,
-DOP-showtrackspage,dopamine,configuração,showTracksPage,R2,pendente,
-DOP-showplaylistspage,dopamine,configuração,showPlaylistsPage,R2,pendente,
-DOP-showfolderspage,dopamine,configuração,showFoldersPage,R2,pendente,
-DOP-showrating,dopamine,configuração,showRating,R2,pendente,
-DOP-saveratingtoaudiofiles,dopamine,configuração,saveRatingToAudioFiles,R2,pendente,
-DOP-trackspagevisiblecolumns,dopamine,configuração,tracksPageVisibleColumns,R2,pendente,
-DOP-trackspagecolumnsorder,dopamine,configuração,tracksPageColumnsOrder,R2,pendente,
-DOP-lastfmusername,dopamine,configuração,lastFmUsername,R2,pendente,
+DOP-playliststabselectedplaylistorder,dopamine,configuração,playlistsTabSelectedPlaylistOrder,R2,absorvida,árvore de pastas e playlists em ordem alfabética
+DOP-playliststabselectedtrackorder,dopamine,configuração,playlistsTabSelectedTrackOrder,R2,absorvida,"playlists guardadas seguem a ordem manual (arrastar); inteligentes, a ordem da regra"
+DOP-showiconinnotificationarea,dopamine,configuração,showIconInNotificationArea,R2,feita,sistema.icone_na_bandeja
+DOP-minimizetonotificationarea,dopamine,configuração,minimizeToNotificationArea,R2,feita,sistema.minimizar_para_bandeja
+DOP-closetonotificationarea,dopamine,configuração,closeToNotificationArea,R2,feita,sistema.fechar_para_bandeja
+DOP-invertnotificationareaiconcolor,dopamine,configuração,invertNotificationAreaIconColor,R2,feita,sistema.inverter_icone
+DOP-showartistspage,dopamine,configuração,showArtistsPage,R2,feita,interface.telas_ocultas
+DOP-showgenrespage,dopamine,configuração,showGenresPage,R2,feita,interface.telas_ocultas
+DOP-showalbumspage,dopamine,configuração,showAlbumsPage,R2,feita,interface.telas_ocultas
+DOP-showtrackspage,dopamine,configuração,showTracksPage,R2,feita,interface.telas_ocultas
+DOP-showplaylistspage,dopamine,configuração,showPlaylistsPage,R2,feita,interface.telas_ocultas
+DOP-showfolderspage,dopamine,configuração,showFoldersPage,R2,feita,interface.telas_ocultas
+DOP-showrating,dopamine,configuração,showRating,R2,feita,avaliacao.mostrar_estrelas
+DOP-saveratingtoaudiofiles,dopamine,configuração,saveRatingToAudioFiles,R2,feita,avaliacao.gravar_nos_arquivos (RATING/POPM)
+DOP-trackspagevisiblecolumns,dopamine,configuração,tracksPageVisibleColumns,R2,feita,"vista.colunas_faixas, também pelo botão direito no cabeçalho"
+DOP-trackspagecolumnsorder,dopamine,configuração,tracksPageColumnsOrder,R2,descartada,"a ordem das colunas segue a leitura (título primeiro, duração no fim); só a visibilidade muda"
+DOP-lastfmusername,dopamine,configuração,lastFmUsername,R2,feita,lastfm.usuario
 DOP-lastfmpassword,dopamine,configuração,lastFmPassword,R2,absorvida,login do Last.fm pelo navegador; o app nunca guarda a senha
-DOP-lastfmsessionkey,dopamine,configuração,lastFmSessionKey,R2,pendente,
-DOP-listenbrainzusername,dopamine,configuração,listenbrainzUsername,R2,pendente,
-DOP-listenbrainztoken,dopamine,configuração,listenbrainzToken,R2,pendente,
-DOP-showlove,dopamine,configuração,showLove,R2,pendente,
-DOP-showalbumonnowplayingpage,dopamine,configuração,showAlbumOnNowPlayingPage,R2,pendente,
-DOP-showyearonnowplayingpage,dopamine,configuração,showYearOnNowPlayingPage,R2,pendente,
-DOP-downloadartistinformationfromlastfm,dopamine,configuração,downloadArtistInformationFromLastFm,R2,pendente,
-DOP-downloadlyricsonline,dopamine,configuração,downloadLyricsOnline,R2,pendente,
-DOP-showwaveprogress,dopamine,configuração,showWaveProgress,R2,pendente,
-DOP-usethicksliders,dopamine,configuração,useThickSliders,R2,pendente,
-DOP-showaudiovisualizer,dopamine,configuração,showAudioVisualizer,R2,pendente,
-DOP-audiovisualizerstyle,dopamine,configuração,audioVisualizerStyle,R2,pendente,
-DOP-audiovisualizerframerate,dopamine,configuração,audioVisualizerFrameRate,R2,pendente,
-DOP-keepplaybackcontrolsvisibleonnowplayingpage,dopamine,configuração,keepPlaybackControlsVisibleOnNowPlayingPage,R2,pendente,
-DOP-showstopbutton,dopamine,configuração,showStopButton,R2,pendente,
-DOP-albumsdefinedbytitleandartist,dopamine,configuração,albumsDefinedByTitleAndArtist,R2,pendente,
-DOP-albumsdefinedbytitle,dopamine,configuração,albumsDefinedByTitle,R2,pendente,
-DOP-albumsdefinedbyfolders,dopamine,configuração,albumsDefinedByFolders,R2,pendente,
-DOP-playbackcontrolsloop,dopamine,configuração,playbackControlsLoop,R2,pendente,
-DOP-playbackcontrolsshuffle,dopamine,configuração,playbackControlsShuffle,R2,pendente,
-DOP-rememberplaybackstateafterrestart,dopamine,configuração,rememberPlaybackStateAfterRestart,R2,pendente,
-DOP-artistsplitseparators,dopamine,configuração,artistSplitSeparators,R2,pendente,
-DOP-artistsplitexceptions,dopamine,configuração,artistSplitExceptions,R2,pendente,
-DOP-sortprefixes,dopamine,configuração,sortPrefixes,R2,pendente,
+DOP-lastfmsessionkey,dopamine,configuração,lastFmSessionKey,R2,feita,"sessão no cofre do Windows, nunca no config"
+DOP-listenbrainzusername,dopamine,configuração,listenbrainzUsername,R2,feita,listenbrainz.usuario
+DOP-listenbrainztoken,dopamine,configuração,listenbrainzToken,R2,feita,"token no cofre do Windows, campo mascarado"
+DOP-showlove,dopamine,configuração,showLove,R2,feita,avaliacao.mostrar_amei
+DOP-showalbumonnowplayingpage,dopamine,configuração,showAlbumOnNowPlayingPage,R2,feita,tocando.mostrar_album
+DOP-showyearonnowplayingpage,dopamine,configuração,showYearOnNowPlayingPage,R2,feita,tocando.mostrar_ano
+DOP-downloadartistinformationfromlastfm,dopamine,configuração,downloadArtistInformationFromLastFm,R2,absorvida,"biografia e foto vêm do MusicBrainz/Wikidata/Wikipedia, sem chave de API"
+DOP-downloadlyricsonline,dopamine,configuração,downloadLyricsOnline,R2,feita,servicos.baixar_letras (LRCLIB)
+DOP-showwaveprogress,dopamine,configuração,showWaveProgress,R2,feita,interface.barra_onda
+DOP-usethicksliders,dopamine,configuração,useThickSliders,R2,feita,interface.barras_grossas
+DOP-showaudiovisualizer,dopamine,configuração,showAudioVisualizer,R2,feita,interface.visualizador
+DOP-audiovisualizerstyle,dopamine,configuração,audioVisualizerStyle,R2,feita,"interface.visualizador_estilo (chamas, linhas, barras)"
+DOP-audiovisualizerframerate,dopamine,configuração,audioVisualizerFrameRate,R2,feita,interface.visualizador_fps
+DOP-keepplaybackcontrolsvisibleonnowplayingpage,dopamine,configuração,keepPlaybackControlsVisibleOnNowPlayingPage,R2,feita,tocando.controles_sempre
+DOP-showstopbutton,dopamine,configuração,showStopButton,R2,feita,interface.botao_parar
+DOP-albumsdefinedbytitleandartist,dopamine,configuração,albumsDefinedByTitleAndArtist,R2,feita,biblioteca.albuns_por = titulo_artista (teste o_que_define_um_album_escolhe_a_chave)
+DOP-albumsdefinedbytitle,dopamine,configuração,albumsDefinedByTitle,R2,feita,biblioteca.albuns_por = titulo
+DOP-albumsdefinedbyfolders,dopamine,configuração,albumsDefinedByFolders,R2,feita,biblioteca.albuns_por = pasta
+DOP-playbackcontrolsloop,dopamine,configuração,playbackControlsLoop,R2,feita,sessao.repetir
+DOP-playbackcontrolsshuffle,dopamine,configuração,playbackControlsShuffle,R2,feita,sessao.aleatorio
+DOP-rememberplaybackstateafterrestart,dopamine,configuração,rememberPlaybackStateAfterRestart,R2,feita,"interface.lembrar_sessao (fila, posição, faixa)"
+DOP-artistsplitseparators,dopamine,configuração,artistSplitSeparators,R2,feita,biblioteca.separadores_artista
+DOP-artistsplitexceptions,dopamine,configuração,artistSplitExceptions,R2,feita,biblioteca.nao_separar
+DOP-sortprefixes,dopamine,configuração,sortPrefixes,R2,feita,biblioteca.prefixos_ordem
 DOP-playertype,dopamine,configuração,playerType,R2,absorvida,"um só player, com modos completa, capa e mini"
 DOP-fullplayerpositionsizemaximized,dopamine,configuração,fullPlayerPositionSizeMaximized,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
 DOP-coverplayerposition,dopamine,configuração,coverPlayerPosition,R2,absorvida,"estado de cada tela lembrado automaticamente (um só mecanismo, sem uma chave por painel)"
-DOP-usegaplessplayback,dopamine,configuração,useGaplessPlayback,R2,pendente,
-DOP-usecrossfade,dopamine,configuração,useCrossfade,R2,pendente,
-DOP-crossfadeduration,dopamine,configuração,crossfadeDuration,R2,pendente,
-DOP-preferredaudiooutputdeviceid,dopamine,configuração,preferredAudioOutputDeviceId,R2,pendente,
-DOP-audioequalizerenabled,dopamine,configuração,audioEqualizerEnabled,R2,pendente,
-DOP-audioequalizerpreset,dopamine,configuração,audioEqualizerPreset,R2,pendente,
-DOP-audioequalizergains,dopamine,configuração,audioEqualizerGains,R2,pendente,
-DOP-usereplaygainnormalization,dopamine,configuração,useReplayGainNormalization,R2,pendente,
-DOP-replaygainmode,dopamine,configuração,replayGainMode,R2,pendente,
-DOP-replaygainpreamp,dopamine,configuração,replayGainPreAmp,R2,pendente,
-DOP-replaygainpreventclipping,dopamine,configuração,replayGainPreventClipping,R2,pendente,
+DOP-usegaplessplayback,dopamine,configuração,useGaplessPlayback,R2,absorvida,sempre emendado sem intervalo (teste player-gapless); o crossfade é a outra escolha
+DOP-usecrossfade,dopamine,configuração,useCrossfade,R2,feita,audio.crossfade_s (0 desliga)
+DOP-crossfadeduration,dopamine,configuração,crossfadeDuration,R2,feita,audio.crossfade_s
+DOP-preferredaudiooutputdeviceid,dopamine,configuração,preferredAudioOutputDeviceId,R2,feita,audio.dispositivo
+DOP-audioequalizerenabled,dopamine,configuração,audioEqualizerEnabled,R2,feita,audio.eq_ligado
+DOP-audioequalizerpreset,dopamine,configuração,audioEqualizerPreset,R2,feita,audio.eq_predefinido
+DOP-audioequalizergains,dopamine,configuração,audioEqualizerGains,R2,feita,audio.equalizador (10 bandas)
+DOP-usereplaygainnormalization,dopamine,configuração,useReplayGainNormalization,R2,feita,audio.replaygain
+DOP-replaygainmode,dopamine,configuração,replayGainMode,R2,feita,"audio.replaygain (faixa, álbum, automático)"
+DOP-replaygainpreamp,dopamine,configuração,replayGainPreAmp,R2,feita,audio.preamp_db
+DOP-replaygainpreventclipping,dopamine,configuração,replayGainPreventClipping,R2,feita,audio.evitar_corte
 DOP-logreplaygainattrackstart,dopamine,configuração,logReplayGainAtTrackStart,R2,absorvida,registro estruturado com pacote de diagnóstico
-DOP-jumptoplayingsong,dopamine,configuração,jumpToPlayingSong,R2,pendente,
-DOP-rememberscrollposition,dopamine,configuração,rememberScrollPosition,R2,pendente,
-DOP-usefuzzysearch,dopamine,configuração,useFuzzySearch,R2,pendente,
-DOP-hideduplicatetracks,dopamine,configuração,hideDuplicateTracks,R2,pendente,
+DOP-jumptoplayingsong,dopamine,configuração,jumpToPlayingSong,R2,feita,"vista.pular_para_tocando, Ctrl+J"
+DOP-rememberscrollposition,dopamine,configuração,rememberScrollPosition,R2,feita,vista.lembrar_rolagem
+DOP-usefuzzysearch,dopamine,configuração,useFuzzySearch,R2,feita,biblioteca.busca_aproximada
+DOP-hideduplicatetracks,dopamine,configuração,hideDuplicateTracks,R2,feita,biblioteca.esconder_duplicadas
 DOP-normalizegenresautomatically,dopamine,configuração,normalizeGenresAutomatically,R4,pendente,
 DOP-curatecollectionautomatically,dopamine,configuração,curateCollectionAutomatically,R4,pendente,
 DOP-enableaudiofilointegration,dopamine,configuração,enableAudiofiloIntegration,R2,absorvida,a integração é o próprio app
 DOP-audiofilosounds,dopamine,configuração,audiofiloSounds,R4,pendente,
-DOP-showsquareimages,dopamine,configuração,showSquareImages,R2,pendente,
-DOP-usecompactyearview,dopamine,configuração,useCompactYearView,R2,pendente,
-DOP-albumcoversize,dopamine,configuração,albumCoverSize,R2,pendente,
-DOP-playlistcoversize,dopamine,configuração,playlistCoverSize,R2,pendente,
-DOP-usecompacttracklistview,dopamine,configuração,useCompactTrackListView,R2,pendente,
-DOP-usecompacttotalduration,dopamine,configuração,useCompactTotalDuration,R2,pendente,
-DOP-showalbumartondockicon,dopamine,configuração,showAlbumArtOnDockIcon,R2,pendente,
-DOP-miniplayeralwaysontop,dopamine,configuração,miniPlayerAlwaysOnTop,R2,pendente,
-DOP-miniplayerlockposition,dopamine,configuração,miniPlayerLockPosition,R2,pendente,
-DOP-miniplayeralwaysshowsong,dopamine,configuração,miniPlayerAlwaysShowSong,R2,pendente,
-DOP-showrichlyrics,dopamine,configuração,showRichLyrics,R2,pendente,
-DOP-richlyricslinecount,dopamine,configuração,richLyricsLineCount,R2,pendente,
-DOP-richlyricsfontsize,dopamine,configuração,richLyricsFontSize,R2,pendente,
-DOP-showrefreshnotificationatstartup,dopamine,configuração,showRefreshNotificationAtStartup,R2,pendente,
-DOP-album,dopamine,serviço,album,R2,pendente,
-DOP-album-accent-color,dopamine,serviço,album-accent-color,R2,pendente,
-DOP-album-artwork-cache,dopamine,serviço,album-artwork-cache,R2,pendente,
-DOP-appearance,dopamine,serviço,appearance,R2,pendente,
-DOP-application,dopamine,serviço,application,R2,pendente,
-DOP-artist,dopamine,serviço,artist,R2,pendente,
-DOP-artist-artwork-cache,dopamine,serviço,artist-artwork-cache,R2,pendente,
-DOP-artist-information,dopamine,serviço,artist-information,R2,pendente,
-DOP-audio-output-device,dopamine,serviço,audio-output-device,R2,pendente,
-DOP-audio-visualizer,dopamine,serviço,audio-visualizer,R2,pendente,
+DOP-showsquareimages,dopamine,configuração,showSquareImages,R2,descartada,"a forma diz o tipo: capas quadradas, pessoas redondas; uma regra só no app inteiro"
+DOP-usecompactyearview,dopamine,configuração,useCompactYearView,R2,descartada,"sem cabeçalhos de ano: o ano já aparece sob cada capa, e a ordem por ano agrupa sozinha"
+DOP-albumcoversize,dopamine,configuração,albumCoverSize,R2,feita,"vista.capa (pequena, média, grande)"
+DOP-playlistcoversize,dopamine,configuração,playlistCoverSize,R2,feita,vista.capa_playlist
+DOP-usecompacttracklistview,dopamine,configuração,useCompactTrackListView,R2,feita,vista.faixas_compactas
+DOP-usecompacttotalduration,dopamine,configuração,useCompactTotalDuration,R2,absorvida,"totais sempre no formato curto (""320 h 2 min"")"
+DOP-showalbumartondockicon,dopamine,configuração,showAlbumArtOnDockIcon,R2,feita,sistema.capa_no_icone: a capa vira o ícone da janela na barra de tarefas (o Dock do macOS no Windows)
+DOP-miniplayeralwaysontop,dopamine,configuração,miniPlayerAlwaysOnTop,R2,feita,"tocando.mini_no_topo, alfinete no mini"
+DOP-miniplayerlockposition,dopamine,configuração,miniPlayerLockPosition,R2,feita,"tocando.mini_travado, cadeado no mini"
+DOP-miniplayeralwaysshowsong,dopamine,configuração,miniPlayerAlwaysShowSong,R2,feita,tocando.mini_sempre_musica (formato capa)
+DOP-showrichlyrics,dopamine,configuração,showRichLyrics,R2,absorvida,a letra tem painel próprio (Ctrl+L) e a capa cheia; não há modo pobre para desligar
+DOP-richlyricslinecount,dopamine,configuração,richLyricsLineCount,R2,absorvida,a letra rola inteira com a linha atual no centro; o tamanho da fonte decide quantas cabem
+DOP-richlyricsfontsize,dopamine,configuração,richLyricsFontSize,R2,feita,tocando.letra_tamanho (80–140%)
+DOP-showrefreshnotificationatstartup,dopamine,configuração,showRefreshNotificationAtStartup,R2,absorvida,"a varredura sempre mostra o progresso na lateral, ao abrir e depois"
+DOP-album,dopamine,serviço,album,R2,feita,core-library::colecao (álbuns)
+DOP-album-accent-color,dopamine,serviço,album-accent-color,R2,feita,cor.rs acento_da_capa
+DOP-album-artwork-cache,dopamine,serviço,album-artwork-cache,R2,feita,core-library::capas + capas_lru
+DOP-appearance,dopamine,serviço,appearance,R2,feita,"tokens, temas e pacotes"
+DOP-application,dopamine,serviço,application,R2,feita,main.rs + app.rs (casca)
+DOP-artist,dopamine,serviço,artist,R2,feita,colecao (artistas por tipo)
+DOP-artist-artwork-cache,dopamine,serviço,artist-artwork-cache,R2,feita,fotos de artistas em artistas/ com miniatura
+DOP-artist-information,dopamine,serviço,artist-information,R2,feita,bio e links (MusicBrainz/Wikidata)
+DOP-audio-output-device,dopamine,serviço,audio-output-device,R2,feita,core-audio::saida (WASAPI compartilhado/exclusivo)
+DOP-audio-visualizer,dopamine,serviço,audio-visualizer,R2,feita,Player::espectro + render/visual.rs
 DOP-audiofilo,dopamine,serviço,audiofilo,R4,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-collection,dopamine,serviço,collection,R2,pendente,
-DOP-collection-navigation,dopamine,serviço,collection-navigation,R2,pendente,
+DOP-collection,dopamine,serviço,collection,R2,feita,engine::Motor::colecao
+DOP-collection-navigation,dopamine,serviço,collection-navigation,R2,feita,"telas da coleção, detalhe e voltar"
 DOP-curation,dopamine,serviço,curation,R4,pendente,
 DOP-dialog,dopamine,serviço,dialog,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-discord,dopamine,serviço,discord,R2,pendente,
-DOP-dock,dopamine,serviço,dock,R2,pendente,
-DOP-equalizer,dopamine,serviço,equalizer,R2,pendente,
+DOP-discord,dopamine,serviço,discord,R2,feita,engine::servicos discord
+DOP-dock,dopamine,serviço,dock,R2,feita,barra de tarefas: capa no ícone e botões na miniatura (ITaskbarList3)
+DOP-equalizer,dopamine,serviço,equalizer,R2,feita,core-audio dsp (10 bandas)
 DOP-event-listener,dopamine,serviço,event-listener,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
 DOP-file,dopamine,serviço,file,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-folder,dopamine,serviço,folder,R2,pendente,
-DOP-genre,dopamine,serviço,genre,R2,pendente,
-DOP-indexing,dopamine,serviço,indexing,R2,pendente,
+DOP-folder,dopamine,serviço,folder,R2,feita,pastas da coleção
+DOP-genre,dopamine,serviço,genre,R2,feita,colecao (gêneros)
+DOP-indexing,dopamine,serviço,indexing,R2,feita,core-library::varredura + observador
 DOP-lifetime,dopamine,serviço,lifetime,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-lyrics,dopamine,serviço,lyrics,R2,pendente,
-DOP-media-session,dopamine,serviço,media-session,R2,pendente,
-DOP-metadata,dopamine,serviço,metadata,R2,pendente,
-DOP-navigation,dopamine,serviço,navigation,R2,pendente,
-DOP-notification,dopamine,serviço,notification,R2,pendente,
-DOP-now-playing-navigation,dopamine,serviço,now-playing-navigation,R2,pendente,
-DOP-playback,dopamine,serviço,playback,R2,pendente,
-DOP-playback-indication,dopamine,serviço,playback-indication,R2,pendente,
-DOP-playback-information,dopamine,serviço,playback-information,R2,pendente,
+DOP-lyrics,dopamine,serviço,lyrics,R2,feita,".lrc, tags e LRCLIB"
+DOP-media-session,dopamine,serviço,media-session,R2,feita,SMTC do Windows (sistema.rs)
+DOP-metadata,dopamine,serviço,metadata,R2,feita,lofty + MusicBrainz
+DOP-navigation,dopamine,serviço,navigation,R2,feita,Tela + histórico de voltar
+DOP-notification,dopamine,serviço,notification,R2,feita,avisos (toasts) da casca
+DOP-now-playing-navigation,dopamine,serviço,now-playing-navigation,R2,feita,"tocando agora, capa cheia e painéis"
+DOP-playback,dopamine,serviço,playback,R2,feita,core-audio::player
+DOP-playback-indication,dopamine,serviço,playback-indication,R2,feita,faixa tocando marcada nas listas
+DOP-playback-information,dopamine,serviço,playback-information,R2,feita,barra e tocando agora
 DOP-player-switcher,dopamine,serviço,player-switcher,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-playlist,dopamine,serviço,playlist,R2,pendente,
-DOP-playlist-folder,dopamine,serviço,playlist-folder,R2,pendente,
-DOP-playlist-session,dopamine,serviço,playlist-session,R2,pendente,
-DOP-rating-backup,dopamine,serviço,rating-backup,R2,pendente,
-DOP-scrobbling,dopamine,serviço,scrobbling,R2,pendente,
-DOP-scroll-position,dopamine,serviço,scroll-position,R2,pendente,
-DOP-search,dopamine,serviço,search,R2,pendente,
-DOP-semantic-zoom,dopamine,serviço,semantic-zoom,R2,pendente,
-DOP-track,dopamine,serviço,track,R2,pendente,
-DOP-track-columns,dopamine,serviço,track-columns,R2,pendente,
+DOP-playlist,dopamine,serviço,playlist,R2,feita,listas.rs + core-store playlists
+DOP-playlist-folder,dopamine,serviço,playlist-folder,R2,feita,pastas de playlists
+DOP-playlist-session,dopamine,serviço,playlist-session,R2,feita,sessao.json (fila e posição)
+DOP-rating-backup,dopamine,serviço,rating-backup,R2,feita,Motor::guardar_avaliacoes / restaurar (teste notas_amei_backup_e_varredura_que_nao_apaga_a_nota)
+DOP-scrobbling,dopamine,serviço,scrobbling,R2,feita,Last.fm e ListenBrainz com fila durável
+DOP-scroll-position,dopamine,serviço,scroll-position,R2,feita,sessao.rolagens
+DOP-search,dopamine,serviço,search,R2,feita,FTS5 + busca aproximada + paleta
+DOP-semantic-zoom,dopamine,serviço,semantic-zoom,R2,absorvida,"uma letra em Artistas ou Gêneros salta para os nomes com ela, sem sair da lista"
+DOP-track,dopamine,serviço,track,R2,feita,faixas da coleção
+DOP-track-columns,dopamine,serviço,track-columns,R2,feita,colunas_faixas
 DOP-translator,dopamine,serviço,translator,R2,absorvida,detalhe interno da implementação atual; não é funcionalidade
-DOP-tray,dopamine,serviço,tray,R2,pendente,
-DOP-update,dopamine,serviço,update,R2,pendente,
-DOP-welcome,dopamine,serviço,welcome,R2,pendente,
-DOP-collection-2,dopamine,tela,collection,R2,pendente,
-DOP-coverplayer,dopamine,tela,coverplayer,R2,pendente,
-DOP-highlights,dopamine,tela,highlights,R2,pendente,
-DOP-information,dopamine,tela,information,R2,pendente,
-DOP-loading,dopamine,tela,loading,R2,pendente,
-DOP-managecollection,dopamine,tela,managecollection,R2,pendente,
-DOP-nowplaying,dopamine,tela,nowplaying,R2,pendente,
-DOP-settings,dopamine,tela,settings,R2,pendente,
+DOP-tray,dopamine,serviço,tray,R2,feita,"ícone, menu e atalhos (sistema.rs)"
+DOP-update,dopamine,serviço,update,R8,pendente,sem canal de distribuição ainda
+DOP-welcome,dopamine,serviço,welcome,R2,feita,boas-vindas em três passos (R2.7c)
+DOP-collection-2,dopamine,tela,collection,R2,feita,"telas Álbuns, Artistas, Gêneros, Faixas, Pastas"
+DOP-coverplayer,dopamine,tela,coverplayer,R2,feita,mini no formato capa (tocando.mini_estilo)
+DOP-highlights,dopamine,tela,highlights,R2,absorvida,"Início: tocadas recentemente, mais tocadas e adicionadas"
+DOP-information,dopamine,tela,information,R2,absorvida,Configurações > Avançado > Sobre e diagnóstico
+DOP-loading,dopamine,tela,loading,R2,absorvida,esqueletos nas telas enquanto a coleção monta
+DOP-managecollection,dopamine,tela,managecollection,R2,absorvida,Configurações > Coleção
+DOP-nowplaying,dopamine,tela,nowplaying,R2,feita,tela Tocando agora
+DOP-settings,dopamine,tela,settings,R2,feita,tela de configurações (R2.7a)
 DOP-soulseek,dopamine,tela,soulseek,R4,pendente,
-DOP-welcome-2,dopamine,tela,welcome,R2,pendente,
+DOP-welcome-2,dopamine,tela,welcome,R2,feita,boas-vindas (R2.7c)
 NIC-server-server,nicotine,opção [server],server.server,R3,pendente,
 NIC-server-login,nicotine,opção [server],server.login,R3,pendente,
 NIC-server-passw,nicotine,opção [server],server.passw,R3,pendente,

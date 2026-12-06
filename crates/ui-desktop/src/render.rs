@@ -1919,6 +1919,10 @@ impl Render for Casca {
                     return;
                 }
                 if !ctrl && !k.modifiers.alt {
+                    if !k.modifiers.shift && me.saltar_para_letra(&k.key) {
+                        cx.notify();
+                        return;
+                    }
                     if me.tecla_playlists(&k.key, w, cx) {
                         cx.notify();
                         return;

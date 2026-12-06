@@ -1852,6 +1852,64 @@ impl Casca {
         true
     }
 
+    /// Uma letra (ou algarismo) em Artistas ou Gêneros pula para o primeiro nome que começa com ela,
+    /// ignorando "The" e acentos como a ordem faz; repetir a letra anda entre os que começam com
+    /// ela (o "zoom semântico" do Dopamine, sem sair da lista).
+    pub fn saltar_para_letra(&mut self, tecla: &str) -> bool {
+        let mut ch = tecla.chars();
+        let (Some(letra), None) = (ch.next(), ch.next()) else {
+            return false;
+        };
+        if !letra.is_alphanumeric() || self.detalhe.is_some() || self.menu.is_some() {
+            return false;
+        }
+        let Some(c) = self.colecao.clone() else {
+            return false;
+        };
+        let prefixos = self.motor.config().biblioteca.prefixos_ordem;
+        let (lista, nomes): (Rc<Vec<usize>>, Vec<&str>) = match self.tela {
+            Tela::Artistas => {
+                let l = self.vista_artistas();
+                let a = c.artistas(self.tipo_artista);
+                let n = l.iter().map(|&i| a[i].nome.as_str()).collect();
+                (l, n)
+            }
+            Tela::Generos => {
+                let l = self.vista_generos();
+                let n = l.iter().map(|&i| c.generos[i].nome.as_str()).collect();
+                (l, n)
+            }
+            _ => return false,
+        };
+        let alvo = core_store::dobrar(&letra.to_string());
+        let comeca = |n: &str| core_store::dobrar(core_library::colecao::sem_prefixo(n, &prefixos)).starts_with(&alvo);
+        let atual = self.cursor.get(&self.tela).copied();
+        // a partir do item seguinte ao cursor, dando a volta
+        let n = lista.len();
+        let inicio = match atual {
+            Some(a) if self.cursor_visivel && a < n && comeca(nomes[a]) => a + 1,
+            _ => 0,
+        };
+        let Some(k) = (0..n).map(|d| (inicio + d) % n).find(|&i| comeca(nomes[i])) else {
+            return true; // nenhuma com a letra: a tecla é desta tela, mas nada muda
+        };
+        let cols = if self.tela == Tela::Generos {
+            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
+        } else {
+            1
+        };
+        self.cursor_visivel = true;
+        self.cursor.insert(self.tela, k);
+        let nome = if self.tela == Tela::Artistas {
+            "artistas"
+        } else {
+            "generos"
+        };
+        self.rolagem(nome)
+            .scroll_to_item(k / cols, gpui_kit::ScrollStrategy::Center);
+        true
+    }
+
     /// Enter no item do cursor.
     pub fn ativar_cursor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let Some(c) = self.cursor_de(self.tela) else {

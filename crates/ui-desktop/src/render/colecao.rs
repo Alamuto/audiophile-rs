@@ -973,7 +973,6 @@ impl Casca {
     }
 
     #[allow(clippy::too_many_arguments)]
-    #[allow(clippy::too_many_arguments)]
     fn linha_faixa_album(
         &mut self,
         fi: usize,

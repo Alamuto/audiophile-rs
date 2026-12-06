@@ -236,6 +236,10 @@ def main() -> int:
             prev.get("estado") in ("absorvida", "descartada") and prev.get("nota") in ("", None))
         state = prev["estado"] if keep else auto_state
         note = prev.get("nota") if keep and prev.get("nota") else auto_note
+        # pendente com nota foi revisto à mão (adiado para outra fase, com o porquê): fase e nota ficam
+        if not keep and prev.get("estado") == "pendente" and prev.get("nota"):
+            note = prev["nota"]
+            phase = prev.get("fase") or phase
         rows.append({"id": rid, "origem": origin, "tipo": kind, "item": item, "fase": phase, "estado": state,
                      "nota": note})
     out_csv.parent.mkdir(exist_ok=True)
@@ -264,11 +268,11 @@ def main() -> int:
     for ph, name in PHASES.items():
         if ph in by_phase:
             md.append(f"| {ph} — {name} | {by_phase[ph]} |")
-    md += ["", "## Por origem", "", "| Origem | Linhas | Pendentes | Absorvidas | Descartadas |",
-           "|---|---|---|---|---|"]
+    md += ["", "## Por origem", "", "| Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |",
+           "|---|---|---|---|---|---|"]
     for o, rs in by_origin.items():
         md.append(f"| {o} | {len(rs)} | " + " | ".join(str(sum(r['estado'] == e for r in rs))
-                                                       for e in ("pendente", "absorvida", "descartada")) + " |")
+                                                       for e in ("pendente", "feita", "absorvida", "descartada")) + " |")
     disc = [r for r in rows if r["estado"] == "descartada"]
     md += ["", "## Descartadas", "", "| ID | Item | Por quê |", "|---|---|---|"]
     md += [f"| `{r['id']}` | `{r['item']}` | {r['nota']} |" for r in disc]
@@ -276,7 +280,7 @@ def main() -> int:
         md += ["", f"## {o}", "", "| ID | Tipo | Item | Fase | Estado | Nota |", "|---|---|---|---|---|---|"]
         md += [f"| `{r['id']}` | {r['tipo']} | `{r['item']}` | {r['fase']} | {r['estado']} | {r['nota']} |" for r in rs]
     (HERE / "docs/paridade.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(rows)} linhas;", {e: sum(r['estado'] == e for r in rows) for e in ("pendente", "absorvida", "descartada")}, ", ".join(f"{k}={v}" for k, v in by_phase.items()))
+    print(f"{len(rows)} linhas;", {e: sum(r['estado'] == e for r in rows) for e in ("pendente", "feita", "absorvida", "descartada")}, ", ".join(f"{k}={v}" for k, v in by_phase.items()))
     return 0
 
 
