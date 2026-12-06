@@ -1083,7 +1083,11 @@ mod testes {
         assert_eq!(v[0].artistas_album, ";Radiohead;");
         assert_eq!(b.faixas_sob(r"D:\m\a").unwrap().len(), 2);
         assert!(b.faixas_sob(r"D:\nada").unwrap().is_empty());
-        assert_eq!(b.faixas_sob("D:/m/a/").unwrap().len(), 2, "a configuração usa / e o banco \\");
+        assert_eq!(
+            b.faixas_sob("D:/m/a/").unwrap().len(),
+            2,
+            "a configuração usa / e o banco \\"
+        );
     }
 
     #[test]

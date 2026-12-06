@@ -25,8 +25,18 @@ pub fn achar() -> Option<PathBuf> {
 
 /// Roda o ffmpeg sem janela e devolve (código, stderr). Para no meio se `cancelar` ligar.
 pub fn rodar(ffmpeg: &Path, args: &[&std::ffi::OsStr], cancelar: &AtomicBool) -> std::io::Result<(i32, String)> {
+    let mut v: Vec<&std::ffi::OsStr> = ["-nostdin", "-hide_banner", "-v", "error"]
+        .iter()
+        .map(std::ffi::OsStr::new)
+        .collect();
+    v.extend_from_slice(args);
+    rodar_cru(ffmpeg, &v, cancelar)
+}
+
+/// Como [`rodar`], com os argumentos exatamente como vêm (o chamador escolhe o nível do log).
+pub fn rodar_cru(ffmpeg: &Path, args: &[&std::ffi::OsStr], cancelar: &AtomicBool) -> std::io::Result<(i32, String)> {
     let mut cmd = Command::new(ffmpeg);
-    cmd.args(["-nostdin", "-hide_banner", "-v", "error"]).args(args);
+    cmd.args(args);
     cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::piped());
     #[cfg(windows)]
     {

@@ -29,13 +29,21 @@ impl Entrada {
     pub fn nova(rel: &str, artista: &str, album: &str, titulo: &str, bits: u32, taxa: u32) -> Self {
         let p = Path::new(rel);
         let album = if album.trim().is_empty() {
-            let pai = p.parent().and_then(Path::file_name).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            let pai = p
+                .parent()
+                .and_then(Path::file_name)
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
             tirar_ano(&pai).to_owned()
         } else {
             album.to_owned()
         };
         let titulo = if titulo.trim().is_empty() {
-            tirar_numero(&p.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
+            tirar_numero(
+                &p.file_stem()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
+            )
         } else {
             titulo.to_owned()
         };
@@ -44,7 +52,10 @@ impl Entrada {
             artista: artista.to_owned(),
             album,
             titulo,
-            ext: p.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).unwrap_or_default(),
+            ext: p
+                .extension()
+                .map(|e| e.to_string_lossy().to_ascii_lowercase())
+                .unwrap_or_default(),
             bits: (bits > 0).then_some(bits),
             taxa: (taxa > 0).then_some(taxa),
         }
@@ -104,18 +115,38 @@ pub fn procurar(entradas: &[Entrada], artista: &str, album: &str, faixa: &str, p
     }
     let mut pastas: BTreeMap<String, Vec<&Entrada>> = BTreeMap::new();
     for e in achados {
-        let pasta = Path::new(&e.rel).parent().map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+        let pasta = Path::new(&e.rel)
+            .parent()
+            .map(|p| p.to_string_lossy().replace('\\', "/"))
+            .unwrap_or_default();
         pastas.entry(pasta).or_default().push(e);
     }
     // a pasta com mais faixas (empate: a de maior nome, como no Python)
-    let (pasta, faixas) = pastas.into_iter().max_by(|a, b| a.1.len().cmp(&b.1.len()).then(a.0.cmp(&b.0))).expect("não vazio");
-    let melhor = faixas.iter().max_by_key(|e| (e.bits.unwrap_or(0), e.taxa.unwrap_or(0))).expect("não vazio");
+    let (pasta, faixas) = pastas
+        .into_iter()
+        .max_by(|a, b| a.1.len().cmp(&b.1.len()).then(a.0.cmp(&b.0)))
+        .expect("não vazio");
+    let melhor = faixas
+        .iter()
+        .max_by_key(|e| (e.bits.unwrap_or(0), e.taxa.unwrap_or(0)))
+        .expect("não vazio");
     let mut qualidade = melhor.ext.to_uppercase();
     if let (Some(b), Some(t)) = (melhor.bits, melhor.taxa) {
         let khz = f64::from(t) / 1000.0;
-        qualidade.push_str(&format!(" {b}/{}", if khz.fract() == 0.0 { format!("{khz:.0}") } else { format!("{khz}") }));
+        qualidade.push_str(&format!(
+            " {b}/{}",
+            if khz.fract() == 0.0 {
+                format!("{khz:.0}")
+            } else {
+                format!("{khz}")
+            }
+        ));
     }
-    let nos_prontos = prontos.is_some_and(|p| faixas.iter().any(|e| p.join(Path::new(&e.rel).with_extension("opus")).exists()));
+    let nos_prontos = prontos.is_some_and(|p| {
+        faixas
+            .iter()
+            .any(|e| p.join(Path::new(&e.rel).with_extension("opus")).exists())
+    });
     JaTenho {
         na_colecao: true,
         nos_prontos,
@@ -148,9 +179,16 @@ mod testes {
         assert_eq!(r.qualidade.as_deref(), Some("FLAC 24/96"));
         // sem tag de álbum: vale o nome da pasta
         assert!(procurar(&e, "fulano", "outro", "", None).na_colecao);
-        assert_eq!(procurar(&e, "", "", "dois", None).faixas, 1, "título pelo nome do arquivo");
+        assert_eq!(
+            procurar(&e, "", "", "dois", None).faixas,
+            1,
+            "título pelo nome do arquivo"
+        );
         assert_eq!(procurar(&e, "", "", "solta", None).pasta.as_deref(), Some("solta.flac"));
-        assert_eq!(procurar(&e, "", "", "solta", None).qualidade.as_deref(), Some("FLAC 16/48"));
+        assert_eq!(
+            procurar(&e, "", "", "solta", None).qualidade.as_deref(),
+            Some("FLAC 16/48")
+        );
         assert!(!procurar(&e, "Ninguém", "Nada", "", None).na_colecao);
         assert_eq!(procurar(&e, "", "", "", None), JaTenho::default());
     }

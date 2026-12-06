@@ -4,8 +4,8 @@
 
 use engine::soulseek::cliente::config::{ConfigSoulseek, QuemBaixa};
 
-use super::*;
 use super::config::{Bloco, Linha};
+use super::*;
 use crate::slsk_cfg::{AcaoCfg, Num, Op, Texto, np_de};
 use crate::slsk_ui::{AcaoSlsk, bytes, plural};
 use crate::social_ui::ha_quanto;
@@ -25,7 +25,17 @@ pub(super) struct ExtrasSlsk {
 impl Casca {
     /// Liga/desliga de uma opção.
     #[allow(clippy::too_many_arguments)]
-    fn op_sk(&mut self, id: &'static str, icone: &'static str, titulo: &str, sub: &str, o: Op, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn op_sk(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: &str,
+        o: Op,
+        c: &ConfigSoulseek,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Linha {
         let sw = self.chave_liga(id, o.ler(c), true, v).into_any_element();
         self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(cf(AcaoCfg::Op(o))), v, cx)
     }
@@ -58,7 +68,15 @@ impl Casca {
     }
 
     /// Campo de texto com o botão de confirmar, que aparece (em mola) quando há o que gravar.
-    fn campo_texto_cfg(&mut self, id: &'static str, t: Texto, icone: &'static str, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Div {
+    fn campo_texto_cfg(
+        &mut self,
+        id: &'static str,
+        t: Texto,
+        icone: &'static str,
+        c: &ConfigSoulseek,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
         let Some(e) = self.campo_cfg(t) else { return div() };
         let sujo = t.sujo(c, &e.read(cx).value());
         let chave = format!("sujo_{id}");
@@ -69,17 +87,28 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(6.0))
-            .child(div().flex_1().min_w_0().child(Self::campo_slsk(&e, icone, v).border_color(if sujo {
-                v.ac_a(0.55)
-            } else {
-                v.borda()
-            })))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Self::campo_slsk(&e, icone, v).border_color(if sujo { v.ac_a(0.55) } else { v.borda() })),
+            )
             .child(div().w(px(30.0 * k)).opacity(k).overflow_hidden().child(gravar))
     }
 
     /// Linha com texto: o campo fica embaixo do título, na largura toda.
     #[allow(clippy::too_many_arguments)]
-    fn texto_sk(&mut self, id: &'static str, icone: &'static str, titulo: &str, sub: &str, t: Texto, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn texto_sk(
+        &mut self,
+        id: &'static str,
+        icone: &'static str,
+        titulo: &str,
+        sub: &str,
+        t: Texto,
+        c: &ConfigSoulseek,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Linha {
         let topo = self.linha_cfg(id, icone, titulo, sub, None, None, v, cx);
         let campo = self.campo_texto_cfg(id, t, "pencil", c, v, cx);
         let el = div()
@@ -99,7 +128,9 @@ impl Casca {
         let t_ = &c.transferencias;
 
         // conta: ausente
-        let sw = self.chave_liga("cfg_slsk_ausente", c.ausente, true, v).into_any_element();
+        let sw = self
+            .chave_liga("cfg_slsk_ausente", c.ausente, true, v)
+            .into_any_element();
         let ausente = self.linha_cfg(
             "cfg_slsk_ausente",
             "moon-star",
@@ -147,7 +178,9 @@ impl Casca {
         let i = quem.iter().position(|(q, _)| *q == t_.quem_baixa).unwrap_or(0);
         let nomes: Vec<(&'static str, &'static str)> = quem.iter().map(|(_, r)| ("", *r)).collect();
         let acoes = quem.iter().map(|(q, _)| cf(AcaoCfg::QuemBaixa(*q))).collect();
-        let seg = self.segmentos("cfg_slsk_quem", &nomes, i, 84.0, acoes, v, cx).into_any_element();
+        let seg = self
+            .segmentos("cfg_slsk_quem", &nomes, i, 84.0, acoes, v, cx)
+            .into_any_element();
         let quem_baixa = self.linha_cfg(
             "cfg_slsk_quem",
             "users",
@@ -279,7 +312,13 @@ impl Casca {
                 "Banda para novas vagas",
                 "Envio total abaixo disto abre mais uma vaga",
                 Num::BandaEnvio,
-                &[(25, "25 KiB/s"), (50, "50 KiB/s"), (150, "150 KiB/s"), (500, "500 KiB/s"), (2000, "2 MiB/s")],
+                &[
+                    (25, "25 KiB/s"),
+                    (50, "50 KiB/s"),
+                    (150, "150 KiB/s"),
+                    (500, "500 KiB/s"),
+                    (2000, "2 MiB/s"),
+                ],
                 78.0,
                 c,
                 v,
@@ -385,8 +424,20 @@ impl Casca {
         self.alvo("slsk_avancado", "smooth", if aberto { 1.0 } else { 0.0 });
         let k = self.v("slsk_avancado", 0.0).clamp(0.0, 1.0);
         let rotulo = if self.slsk.ver_avancado { "Esconder" } else { "Mostrar" };
-        let icone = if self.slsk.ver_avancado { "chevron-up" } else { "chevron-down" };
-        let botao = self.botao("cfg_slsk_avancado_b", Some(icone), rotulo, false, v, cx, cf(AcaoCfg::VerAvancado));
+        let icone = if self.slsk.ver_avancado {
+            "chevron-up"
+        } else {
+            "chevron-down"
+        };
+        let botao = self.botao(
+            "cfg_slsk_avancado_b",
+            Some(icone),
+            rotulo,
+            false,
+            v,
+            cx,
+            cf(AcaoCfg::VerAvancado),
+        );
         let topo = self.linha_cfg(
             "cfg_slsk_avancado",
             "sliders-horizontal",
@@ -401,11 +452,56 @@ impl Casca {
             return vec![topo];
         }
         let mut l = Vec::new();
-        l.push(self.texto_sk("cfg_slsk_av_servidor", "server", "Servidor", "Endereço e porta. Vale na próxima conexão", Texto::Servidor, c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_portas", "plug", "Portas de escuta", "Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão", Texto::Portas, c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_interface", "network", "IP local", "Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe", Texto::Interface, c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_incompletos", "folder-clock", "Pasta dos incompletos", "Onde os downloads ficam enquanto não terminam", Texto::PastaIncompletos, c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_recebidos", "inbox", "Pasta dos recebidos", "Arquivos que outras pessoas mandam para você", Texto::PastaRecebidos, c, v, cx));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_servidor",
+            "server",
+            "Servidor",
+            "Endereço e porta. Vale na próxima conexão",
+            Texto::Servidor,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_portas",
+            "plug",
+            "Portas de escuta",
+            "Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão",
+            Texto::Portas,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_interface",
+            "network",
+            "IP local",
+            "Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe",
+            Texto::Interface,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_incompletos",
+            "folder-clock",
+            "Pasta dos incompletos",
+            "Onde os downloads ficam enquanto não terminam",
+            Texto::PastaIncompletos,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_recebidos",
+            "inbox",
+            "Pasta dos recebidos",
+            "Arquivos que outras pessoas mandam para você",
+            Texto::PastaRecebidos,
+            c,
+            v,
+            cx,
+        ));
         l.push(self.texto_sk(
             "cfg_slsk_av_filtros_comp",
             "eye-off",
@@ -417,8 +513,26 @@ impl Casca {
             cx,
         ));
         l.push(self.linha_filtros_download(c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_ips_ign", "user-x", "IPs ignorados", "Mensagens e buscas destes IPs não chegam", Texto::IpsIgnorados, c, v, cx));
-        l.push(self.texto_sk("cfg_slsk_av_ips_bloq", "ban", "IPs bloqueados", "Nenhuma conexão com estes IPs", Texto::IpsBloqueados, c, v, cx));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_ips_ign",
+            "user-x",
+            "IPs ignorados",
+            "Mensagens e buscas destes IPs não chegam",
+            Texto::IpsIgnorados,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_ips_bloq",
+            "ban",
+            "IPs bloqueados",
+            "Nenhuma conexão com estes IPs",
+            Texto::IpsBloqueados,
+            c,
+            v,
+            cx,
+        ));
         l.push(self.op_sk(
             "cfg_slsk_av_motivo_pais",
             "globe",
@@ -429,7 +543,16 @@ impl Casca {
             v,
             cx,
         ));
-        l.push(self.texto_sk("cfg_slsk_av_motivo_pais_t", "message-square", "Motivo do bloqueio por país", "Mandado a quem tenta baixar", Texto::MotivoPais, c, v, cx));
+        l.push(self.texto_sk(
+            "cfg_slsk_av_motivo_pais_t",
+            "message-square",
+            "Motivo do bloqueio por país",
+            "Mandado a quem tenta baixar",
+            Texto::MotivoPais,
+            c,
+            v,
+            cx,
+        ));
         {
             use engine::soulseek::cliente::config::Limite;
             let t_ = &c.transferencias;
@@ -447,8 +570,30 @@ impl Casca {
             ));
         }
         let vel: [(u32, &'static str); 5] = [(50, "50"), (100, "100"), (250, "250"), (500, "500"), (1000, "1000")];
-        l.push(self.num_sk("cfg_slsk_av_alt_up", "upload", "Envios no limite alternativo", "KiB/s, somando todos os envios", Num::EnvioAlt, &vel, 50.0, c, v, cx));
-        l.push(self.num_sk("cfg_slsk_av_alt_dl", "download", "Downloads no limite alternativo", "KiB/s, somando todos os downloads", Num::DownloadAlt, &vel, 50.0, c, v, cx));
+        l.push(self.num_sk(
+            "cfg_slsk_av_alt_up",
+            "upload",
+            "Envios no limite alternativo",
+            "KiB/s, somando todos os envios",
+            Num::EnvioAlt,
+            &vel,
+            50.0,
+            c,
+            v,
+            cx,
+        ));
+        l.push(self.num_sk(
+            "cfg_slsk_av_alt_dl",
+            "download",
+            "Downloads no limite alternativo",
+            "KiB/s, somando todos os downloads",
+            Num::DownloadAlt,
+            &vel,
+            50.0,
+            c,
+            v,
+            cx,
+        ));
         l.push(self.num_sk(
             "cfg_slsk_av_mostrados",
             "list",
@@ -466,7 +611,12 @@ impl Casca {
         let mut todas = vec![topo];
         for (i, mut x) in l.into_iter().enumerate() {
             let ki = suave(i as f32 / (n + 4.0), (i as f32 + 5.0) / (n + 4.0), k);
-            x.el = div().opacity(ki).top(px(8.0 * (1.0 - ki))).relative().child(x.el).into_any_element();
+            x.el = div()
+                .opacity(ki)
+                .top(px(8.0 * (1.0 - ki)))
+                .relative()
+                .child(x.el)
+                .into_any_element();
             todas.push(x);
         }
         todas
@@ -475,9 +625,30 @@ impl Casca {
     /// Cada padrão do filtro de download, ligado ou desligado sem apagar.
     fn linha_filtros_download(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Linha {
         const IDS: [&str; 24] = [
-            "cfg_fd_0", "cfg_fd_1", "cfg_fd_2", "cfg_fd_3", "cfg_fd_4", "cfg_fd_5", "cfg_fd_6", "cfg_fd_7", "cfg_fd_8",
-            "cfg_fd_9", "cfg_fd_10", "cfg_fd_11", "cfg_fd_12", "cfg_fd_13", "cfg_fd_14", "cfg_fd_15", "cfg_fd_16",
-            "cfg_fd_17", "cfg_fd_18", "cfg_fd_19", "cfg_fd_20", "cfg_fd_21", "cfg_fd_22", "cfg_fd_23",
+            "cfg_fd_0",
+            "cfg_fd_1",
+            "cfg_fd_2",
+            "cfg_fd_3",
+            "cfg_fd_4",
+            "cfg_fd_5",
+            "cfg_fd_6",
+            "cfg_fd_7",
+            "cfg_fd_8",
+            "cfg_fd_9",
+            "cfg_fd_10",
+            "cfg_fd_11",
+            "cfg_fd_12",
+            "cfg_fd_13",
+            "cfg_fd_14",
+            "cfg_fd_15",
+            "cfg_fd_16",
+            "cfg_fd_17",
+            "cfg_fd_18",
+            "cfg_fd_19",
+            "cfg_fd_20",
+            "cfg_fd_21",
+            "cfg_fd_22",
+            "cfg_fd_23",
         ];
         let titulo = "Padrões do filtro de download";
         let filtros = c.transferencias.filtros_download.clone();
@@ -485,7 +656,10 @@ impl Casca {
             "Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões".to_owned()
         } else {
             let ligados = filtros.iter().filter(|(_, l)| *l).count();
-            format!("{ligados} de {} valendo; clique para ligar ou desligar sem apagar", filtros.len())
+            format!(
+                "{ligados} de {} valendo; clique para ligar ou desligar sem apagar",
+                filtros.len()
+            )
         };
         let topo = self.linha_cfg("cfg_slsk_av_fd", "list-filter", titulo, &sub, None, None, v, cx);
         let mut fichas = div().flex().flex_wrap().gap(px(6.0));
@@ -497,7 +671,9 @@ impl Casca {
             .flex()
             .flex_col()
             .child(topo.el)
-            .when(!filtros.is_empty(), |d| d.child(div().pl(px(54.0)).pr(px(10.0)).pb(px(10.0)).child(fichas)))
+            .when(!filtros.is_empty(), |d| {
+                d.child(div().pl(px(54.0)).pr(px(10.0)).pb(px(10.0)).child(fichas))
+            })
             .into_any_element();
         Linha {
             titulo: titulo.to_owned(),
@@ -543,9 +719,26 @@ impl Casca {
             cf(AcaoCfg::EscolherImagem),
         ));
         if tem {
-            ctl = ctl.child(self.mini_botao(("cfg_slsk_img_x", 0), "x", "Tirar a imagem", false, v, cx, cf(AcaoCfg::TirarImagem)));
+            ctl = ctl.child(self.mini_botao(
+                ("cfg_slsk_img_x", 0),
+                "x",
+                "Tirar a imagem",
+                false,
+                v,
+                cx,
+                cf(AcaoCfg::TirarImagem),
+            ));
         }
-        let imagem = self.linha_cfg("cfg_slsk_img_l", "image", "Imagem", &sub, Some(ctl.into_any_element()), None, v, cx);
+        let imagem = self.linha_cfg(
+            "cfg_slsk_img_l",
+            "image",
+            "Imagem",
+            &sub,
+            Some(ctl.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         vec![descricao, imagem]
     }
 
@@ -554,11 +747,31 @@ impl Casca {
         let intervalo = self.slsk.intervalo_desejos;
         let sub_w = match (n, intervalo) {
             (0, _) => "Vazia. Guarde uma busca com a estrela para ela rodar sozinha".to_owned(),
-            (_, 0) => format!("{}; o intervalo chega do servidor ao conectar", plural(n, "item", "itens")),
+            (_, 0) => format!(
+                "{}; o intervalo chega do servidor ao conectar",
+                plural(n, "item", "itens")
+            ),
             _ => format!("{}, um buscado a cada {intervalo} min", plural(n, "item", "itens")),
         };
-        let abrir = self.botao("cfg_slsk_wish", Some("star"), "Abrir", false, v, cx, Acao::Slsk(AcaoSlsk::AbrirWishlist));
-        let wishlist = self.linha_cfg("cfg_slsk_wish_l", "star", "Wishlist", &sub_w, Some(abrir.into_any_element()), None, v, cx);
+        let abrir = self.botao(
+            "cfg_slsk_wish",
+            Some("star"),
+            "Abrir",
+            false,
+            v,
+            cx,
+            Acao::Slsk(AcaoSlsk::AbrirWishlist),
+        );
+        let wishlist = self.linha_cfg(
+            "cfg_slsk_wish_l",
+            "star",
+            "Wishlist",
+            &sub_w,
+            Some(abrir.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         vec![
             wishlist,
             self.op_sk(
@@ -702,7 +915,16 @@ impl Casca {
             Some(f) => format!("Agora sairia: {}", np_de(&c.tocando_agora.formato, f)),
             None => "Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração".to_owned(),
         };
-        l.push(self.texto_sk("cfg_slsk_np", "music", "Tocando agora (/np)", &previa, Texto::FormatoNp, c, v, cx));
+        l.push(self.texto_sk(
+            "cfg_slsk_np",
+            "music",
+            "Tocando agora (/np)",
+            &previa,
+            Texto::FormatoNp,
+            c,
+            v,
+            cx,
+        ));
         l.push(self.op_sk(
             "cfg_slsk_reg_transf",
             "file-text",
@@ -718,16 +940,76 @@ impl Casca {
 
     fn linhas_notificacoes(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let itens: [(&'static str, &'static str, &str, &str, Op); 10] = [
-            ("cfg_slsk_n_som", "bell-ring", "Som nos avisos", "Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada", Op::Som),
-            ("cfg_slsk_n_arq", "download", "Arquivo baixado", "Cada arquivo que termina", Op::ArquivoBaixado),
-            ("cfg_slsk_n_pasta", "folder", "Pasta baixada", "Quando a pasta inteira termina", Op::PastaBaixada),
-            ("cfg_slsk_n_fila", "upload", "Alguém pediu um arquivo seu", "Um envio novo entrou na fila", Op::EnvioNaFila),
-            ("cfg_slsk_n_priv", "message-circle", "Mensagem privada", "Quando você não está olhando a conversa", Op::MensagemPrivada),
-            ("cfg_slsk_n_priv_m", "at-sign", "Seu nome numa mensagem privada", "Mesmo com o aviso de mensagem desligado", Op::MencaoPrivada),
-            ("cfg_slsk_n_sala", "hash", "Toda mensagem de sala", "Pode ser muita coisa em salas cheias", Op::Sala),
-            ("cfg_slsk_n_sala_m", "at-sign", "Seu nome numa sala", "Ou uma palavra vigiada", Op::MencaoSala),
-            ("cfg_slsk_n_wish", "star", "Wishlist encontrou algo", "Resultados novos para um item guardado", Op::DesejoEncontrado),
-            ("cfg_slsk_n_win", "monitor", "Também no Windows", "Quando a janela não está na frente; clicar na notificação abre a conversa", Op::NotificarWindows),
+            (
+                "cfg_slsk_n_som",
+                "bell-ring",
+                "Som nos avisos",
+                "Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada",
+                Op::Som,
+            ),
+            (
+                "cfg_slsk_n_arq",
+                "download",
+                "Arquivo baixado",
+                "Cada arquivo que termina",
+                Op::ArquivoBaixado,
+            ),
+            (
+                "cfg_slsk_n_pasta",
+                "folder",
+                "Pasta baixada",
+                "Quando a pasta inteira termina",
+                Op::PastaBaixada,
+            ),
+            (
+                "cfg_slsk_n_fila",
+                "upload",
+                "Alguém pediu um arquivo seu",
+                "Um envio novo entrou na fila",
+                Op::EnvioNaFila,
+            ),
+            (
+                "cfg_slsk_n_priv",
+                "message-circle",
+                "Mensagem privada",
+                "Quando você não está olhando a conversa",
+                Op::MensagemPrivada,
+            ),
+            (
+                "cfg_slsk_n_priv_m",
+                "at-sign",
+                "Seu nome numa mensagem privada",
+                "Mesmo com o aviso de mensagem desligado",
+                Op::MencaoPrivada,
+            ),
+            (
+                "cfg_slsk_n_sala",
+                "hash",
+                "Toda mensagem de sala",
+                "Pode ser muita coisa em salas cheias",
+                Op::Sala,
+            ),
+            (
+                "cfg_slsk_n_sala_m",
+                "at-sign",
+                "Seu nome numa sala",
+                "Ou uma palavra vigiada",
+                Op::MencaoSala,
+            ),
+            (
+                "cfg_slsk_n_wish",
+                "star",
+                "Wishlist encontrou algo",
+                "Resultados novos para um item guardado",
+                Op::DesejoEncontrado,
+            ),
+            (
+                "cfg_slsk_n_win",
+                "monitor",
+                "Também no Windows",
+                "Quando a janela não está na frente; clicar na notificação abre a conversa",
+                Op::NotificarWindows,
+            ),
         ];
         itens
             .into_iter()
@@ -737,8 +1019,24 @@ impl Casca {
 
     fn linhas_bloqueio(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let campo = Self::campo_slsk(&self.slsk.campo_bloqueio, "user-x", v);
-        let ignorar = self.botao("cfg_slsk_ignorar", Some("eye-off"), "Ignorar", false, v, cx, cf(AcaoCfg::BloquearDigitado(false)));
-        let banir = self.botao("cfg_slsk_banir", Some("ban"), "Banir", false, v, cx, cf(AcaoCfg::BloquearDigitado(true)));
+        let ignorar = self.botao(
+            "cfg_slsk_ignorar",
+            Some("eye-off"),
+            "Ignorar",
+            false,
+            v,
+            cx,
+            cf(AcaoCfg::BloquearDigitado(false)),
+        );
+        let banir = self.botao(
+            "cfg_slsk_banir",
+            Some("ban"),
+            "Banir",
+            false,
+            v,
+            cx,
+            cf(AcaoCfg::BloquearDigitado(true)),
+        );
         let topo = self.linha_cfg(
             "cfg_slsk_bloq",
             "user-x",
@@ -804,7 +1102,11 @@ impl Casca {
                         .flex()
                         .items_center()
                         .justify_center()
-                        .child(ico(if banido { "ban" } else { "eye-off" }, 15.0, hsla(super::slsk::VERMELHO))),
+                        .child(ico(
+                            if banido { "ban" } else { "eye-off" },
+                            15.0,
+                            hsla(super::slsk::VERMELHO),
+                        )),
                 )
                 .child(
                     div()
@@ -813,7 +1115,12 @@ impl Casca {
                         .flex()
                         .flex_col()
                         .gap(px(2.0))
-                        .child(tipo(div(), t().tipo.body).font_weight(peso(560.0)).truncate().child(nome.clone()))
+                        .child(
+                            tipo(div(), t().tipo.body)
+                                .font_weight(peso(560.0))
+                                .truncate()
+                                .child(nome.clone()),
+                        )
                         .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(if banido {
                             "Banido: não baixa de você"
                         } else {
@@ -903,10 +1210,45 @@ impl Casca {
         };
         let d = numero(e.downloads_concluidos, e.downloads_iniciados, e.baixado, v);
         let u = numero(e.envios_concluidos, e.envios_iniciados, e.enviado, v);
-        let dl = self.linha_cfg("cfg_slsk_est_dl", "download", "Downloads concluídos", "De quantos começaram, e o tamanho", Some(d), None, v, cx);
-        let up = self.linha_cfg("cfg_slsk_est_up", "upload", "Envios concluídos", "De quantos começaram, e o tamanho", Some(u), None, v, cx);
-        let zerar = self.botao("cfg_slsk_zerar", Some("rotate-ccw"), "Zerar", false, v, cx, cf(AcaoCfg::ZerarEstatisticas));
-        let z = self.linha_cfg("cfg_slsk_est_z", "chart-bar", "Contagem", &desde, Some(zerar.into_any_element()), None, v, cx);
+        let dl = self.linha_cfg(
+            "cfg_slsk_est_dl",
+            "download",
+            "Downloads concluídos",
+            "De quantos começaram, e o tamanho",
+            Some(d),
+            None,
+            v,
+            cx,
+        );
+        let up = self.linha_cfg(
+            "cfg_slsk_est_up",
+            "upload",
+            "Envios concluídos",
+            "De quantos começaram, e o tamanho",
+            Some(u),
+            None,
+            v,
+            cx,
+        );
+        let zerar = self.botao(
+            "cfg_slsk_zerar",
+            Some("rotate-ccw"),
+            "Zerar",
+            false,
+            v,
+            cx,
+            cf(AcaoCfg::ZerarEstatisticas),
+        );
+        let z = self.linha_cfg(
+            "cfg_slsk_est_z",
+            "chart-bar",
+            "Contagem",
+            &desde,
+            Some(zerar.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         vec![dl, up, z]
     }
 }

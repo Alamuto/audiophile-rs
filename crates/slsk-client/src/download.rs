@@ -86,10 +86,12 @@ impl Lista {
                 EstadoTransf::Pausada | EstadoTransf::Concluida => t.estado,
                 EstadoTransf::Falhou(Falha::Filtrada) => t.estado,
                 // interrompido ao fechar o app: volta para a fila e é pedido de novo ao entrar
-                EstadoTransf::NaFila { .. } | EstadoTransf::Pedindo | EstadoTransf::Transferindo => EstadoTransf::NaFila {
-                    prioridade: Prioridade::Normal,
-                    lugar: None,
-                },
+                EstadoTransf::NaFila { .. } | EstadoTransf::Pedindo | EstadoTransf::Transferindo => {
+                    EstadoTransf::NaFila {
+                        prioridade: Prioridade::Normal,
+                        lugar: None,
+                    }
+                }
                 // falhas tentam de novo quando o usuário aparecer (como o Nicotine+)
                 EstadoTransf::Falhou(_) => EstadoTransf::Falhou(Falha::UsuarioSaiu),
             };

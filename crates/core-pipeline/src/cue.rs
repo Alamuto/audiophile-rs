@@ -39,7 +39,7 @@ pub struct Cue {
     pub arquivos: usize,
 }
 
-const CP1252: [char; 32] = [
+pub(crate) const CP1252: [char; 32] = [
     '€', '\u{81}', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\u{8d}', 'Ž', '\u{8f}', '\u{90}', '‘', '’',
     '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\u{9d}', 'ž', 'Ÿ',
 ];
@@ -171,7 +171,11 @@ pub fn imagem_de(caminho_cue: &Path, cue: &Cue) -> Option<PathBuf> {
     if citado.is_file() {
         return Some(citado);
     }
-    let stem = |p: &Path| p.file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let stem = |p: &Path| {
+        p.file_stem()
+            .map(|s| s.to_string_lossy().to_lowercase())
+            .unwrap_or_default()
+    };
     let alvos = [stem(Path::new(nome)), stem(caminho_cue)];
     let mut achados: Vec<PathBuf> = std::fs::read_dir(pasta)
         .ok()?
@@ -196,7 +200,14 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
     fn cue_completo() {
         let c = analisar(&CUE.replace("{image}", "disco.wav"));
         assert_eq!(
-            (c.titulo.as_str(), c.interprete.as_str(), c.data.as_str(), c.genero.as_str(), c.arquivo.as_str(), c.arquivos),
+            (
+                c.titulo.as_str(),
+                c.interprete.as_str(),
+                c.data.as_str(),
+                c.genero.as_str(),
+                c.arquivo.as_str(),
+                c.arquivos
+            ),
             ("Disco Inteiro", "Banda Teste", "1999", "Indie Rock", "disco.wav", 1)
         );
         assert_eq!(c.faixas.iter().map(|f| f.numero).collect::<Vec<_>>(), [1, 2, 3]);
@@ -234,6 +245,10 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         assert_eq!(imagem_de(&t.0.join("qualquer.cue"), &c), Some(t.0.join("disco.flac")));
         std::fs::remove_file(t.0.join("disco.flac")).unwrap();
         std::fs::write(t.0.join("qualquer.ape"), b"x").unwrap();
-        assert_eq!(imagem_de(&t.0.join("qualquer.cue"), &c), Some(t.0.join("qualquer.ape")), "pelo nome do cue");
+        assert_eq!(
+            imagem_de(&t.0.join("qualquer.cue"), &c),
+            Some(t.0.join("qualquer.ape")),
+            "pelo nome do cue"
+        );
     }
 }

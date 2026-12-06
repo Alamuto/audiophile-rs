@@ -59,6 +59,20 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     a.quarentena_flac_falso = e.quarentena_flac_falso;
     a.organizar_arquivos = e.organizar_arquivos;
     a.organizar_generos = e.organizar_generos;
+    a.prontos = Some(e.prontos.clone()).filter(|p| !p.as_os_str().is_empty());
+    if core_pipeline::conversao::formatos::taxa_bits(&e.taxa_opus).is_some() {
+        a.taxa_opus = e.taxa_opus.clone();
+    } else {
+        warn!(
+            "esteira: taxa do Opus inválida ({:?}); usando {}",
+            e.taxa_opus, a.taxa_opus
+        );
+    }
+    a.capa_max = if e.capa_max == 0 || e.capa_max >= core_pipeline::conversao::capas::MINIMO_PX {
+        e.capa_max
+    } else {
+        core_pipeline::conversao::capas::MINIMO_PX
+    };
     Some(a)
 }
 
@@ -196,7 +210,12 @@ impl Motor {
     /// "Já tenho": o que a coleção da esteira já tem de (artista, álbum[, faixa]), pela biblioteca.
     pub fn ja_tenho(&self, artista: &str, album: &str, faixa: &str) -> Res<JaTenho> {
         let c = self.config();
-        let colecao = c.esteira.colecao.to_string_lossy().trim_end_matches(['/', '\\']).to_owned();
+        let colecao = c
+            .esteira
+            .colecao
+            .to_string_lossy()
+            .trim_end_matches(['/', '\\'])
+            .to_owned();
         if colecao.is_empty() {
             return Ok(JaTenho::default());
         }
@@ -207,7 +226,9 @@ impl Motor {
             .iter()
             .map(|f| {
                 let rel: String = f.caminho.chars().skip(pular).collect();
-                let artista = primeiro(&f.artistas_album).or_else(|| primeiro(&f.artistas)).unwrap_or_default();
+                let artista = primeiro(&f.artistas_album)
+                    .or_else(|| primeiro(&f.artistas))
+                    .unwrap_or_default();
                 Entrada::nova(&rel, &artista, &f.album, &f.titulo, f.bits, f.taxa)
             })
             .collect();
@@ -267,6 +288,17 @@ mod testes {
         assert!(a.flac_falso && !a.quarentena_flac_falso, "padrão: procura e só avisa");
         c.esteira.quarentena_flac_falso = true;
         assert!(ajustes(&c).unwrap().quarentena_flac_falso);
+        assert!(a.prontos.is_none() && a.taxa_opus == "160k" && a.capa_max == 600);
+        c.esteira.prontos = "E:/prontos".into();
+        c.esteira.taxa_opus = "lixo".into();
+        c.esteira.capa_max = 1;
+        let a = ajustes(&c).unwrap();
+        assert_eq!(a.prontos.as_deref(), Some(Path::new("E:/prontos")));
+        assert_eq!(
+            (a.taxa_opus.as_str(), a.capa_max),
+            ("160k", 100),
+            "valores ruins não passam"
+        );
     }
 
     #[test]

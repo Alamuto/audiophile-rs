@@ -18,6 +18,9 @@ use std::time::Instant;
 use core_model::Event;
 use engine::{Locais, Motor, logs};
 
+#[path = "audiophile/converter.rs"]
+mod converter;
+
 const AJUDA: &str = "\
 audiophile — o motor do Audiophile, sem janela
 
@@ -41,6 +44,9 @@ uso:
   audiophile espectro ALVO...     procura FLAC falso (corte de MP3/AAC/Opus, falso 24 bits, amostragem falsa)
   audiophile tenho ARTISTA [ÁLBUM] [FAIXA]
                                   o que a coleção da esteira já tem (pela biblioteca)
+  audiophile converter ORIGEM DESTINO --to FORMATO [opções]
+                                  converte uma pasta (opus, mp3, m4a, flac, ogg, wav, alac);
+                                  `audiophile converter --help` lista as opções
   audiophile esteira              pedidos da esteira, os mais recentes primeiro
   audiophile esteira avisar PASTA leva uma pasta (ou arquivo) pela esteira agora
   audiophile esteira ver ID       o pedido com a linha do tempo
@@ -508,6 +514,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             }
         }
         "tocar" => return tocar(&m, params),
+        "converter" if params.is_empty() || params.iter().any(|p| p == "--help" || p == "-h") => {
+            print!("{}", converter::AJUDA);
+        }
+        "converter" => return Ok(converter::rodar(params)),
         "verificar" if !params.is_empty() => return Ok(verificar(params, c.esteira.tarefas)),
         "espectro" if !params.is_empty() => return Ok(espectro(params, c.esteira.tarefas)),
         "tenho" if !params.is_empty() => {
@@ -739,7 +749,12 @@ fn espectro(params: &[String], tarefas: usize) -> ExitCode {
     if niveis {
         let mapa: serde_json::Map<String, serde_json::Value> = arquivos
             .iter()
-            .map(|a| (a.file_name().unwrap_or_default().to_string_lossy().into_owned(), serde_json::json!(espectro::niveis_do_arquivo(a))))
+            .map(|a| {
+                (
+                    a.file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                    serde_json::json!(espectro::niveis_do_arquivo(a)),
+                )
+            })
             .collect();
         println!("{}", serde_json::Value::Object(mapa));
         return ExitCode::SUCCESS;
@@ -748,12 +763,22 @@ fn espectro(params: &[String], tarefas: usize) -> ExitCode {
     let l = espectro::analisar(&arquivos, tarefas.max(1), &std::sync::atomic::AtomicBool::new(false));
     for f in &l.arquivos {
         let corte = f.corte_hz.map(|c| format!(" corte {c} Hz")).unwrap_or_default();
-        println!("  {:<13} {}{corte} {}", f.veredito.chave(), f.caminho.display(), f.rotulo);
+        println!(
+            "  {:<13} {}{corte} {}",
+            f.veredito.chave(),
+            f.caminho.display(),
+            f.rotulo
+        );
         for n in &f.notas {
             println!("      {n}");
         }
     }
-    println!("{} — {} ({:.1} s)", l.veredito().chave(), l.rotulo(), inicio.elapsed().as_secs_f64());
+    println!(
+        "{} — {} ({:.1} s)",
+        l.veredito().chave(),
+        l.rotulo(),
+        inicio.elapsed().as_secs_f64()
+    );
     ExitCode::SUCCESS
 }
 

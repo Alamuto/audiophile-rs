@@ -115,7 +115,9 @@ impl Decodificador {
             .map_err(formato_err)?;
         // o MP4 não informa os bits do ALAC (o FLAC e o PCM, sim): estão no "magic cookie"
         let bits = params.bits_per_sample.or_else(|| {
-            (params.codec == CODEC_ID_ALAC).then(|| params.extra_data.as_deref().and_then(bits_do_alac)).flatten()
+            (params.codec == CODEC_ID_ALAC)
+                .then(|| params.extra_data.as_deref().and_then(bits_do_alac))
+                .flatten()
         });
         let sem_perdas = bits.is_some() && params.codec != CODEC_ID_OPUS;
         Ok(Self {
@@ -167,7 +169,9 @@ impl Decodificador {
     /// mudar uma amostra.
     pub fn ler_inteiro(&mut self, destino: &mut Vec<i32>) -> Result<usize, ErroDecodificar> {
         let Some(bits) = self.bits.filter(|b| (1..=32).contains(b)) else {
-            return Err(ErroDecodificar::Formato("fonte com perdas não tem amostras inteiras".into()));
+            return Err(ErroDecodificar::Formato(
+                "fonte com perdas não tem amostras inteiras".into(),
+            ));
         };
         let deslocar = 32 - bits;
         self.proximo(|buf, util, tmp_i, _| {
@@ -336,7 +340,12 @@ pub fn conferir(caminho: &Path, cancelar: &std::sync::atomic::AtomicBool) -> Res
     let mut dec = codecs()
         .make_audio_decoder(&params, &AudioDecoderOptions::default().verify(true))
         .map_err(formato_err)?;
-    let mut c = Conferencia { quadros: 0, quadros_esperados: esperados, pacotes_ruins: 0, md5_ok: None };
+    let mut c = Conferencia {
+        quadros: 0,
+        quadros_esperados: esperados,
+        pacotes_ruins: 0,
+        md5_ok: None,
+    };
     loop {
         if cancelar.load(Ordering::Relaxed) {
             return Err(ErroDecodificar::Formato("cancelado".into()));

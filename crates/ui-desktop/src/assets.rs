@@ -7,11 +7,20 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
-    ("icons/message-square.svg", include_bytes!("../assets/icons/message-square.svg")),
-    ("icons/folder-clock.svg", include_bytes!("../assets/icons/folder-clock.svg")),
+    (
+        "icons/message-square.svg",
+        include_bytes!("../assets/icons/message-square.svg"),
+    ),
+    (
+        "icons/folder-clock.svg",
+        include_bytes!("../assets/icons/folder-clock.svg"),
+    ),
     ("icons/network.svg", include_bytes!("../assets/icons/network.svg")),
     ("icons/server.svg", include_bytes!("../assets/icons/server.svg")),
-    ("icons/external-link.svg", include_bytes!("../assets/icons/external-link.svg")),
+    (
+        "icons/external-link.svg",
+        include_bytes!("../assets/icons/external-link.svg"),
+    ),
     ("icons/ban.svg", include_bytes!("../assets/icons/ban.svg")),
     ("icons/user-x.svg", include_bytes!("../assets/icons/user-x.svg")),
     ("icons/terminal.svg", include_bytes!("../assets/icons/terminal.svg")),
@@ -26,9 +35,15 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/zap.svg", include_bytes!("../assets/icons/zap.svg")),
     ("icons/heart-off.svg", include_bytes!("../assets/icons/heart-off.svg")),
     ("icons/thumbs-up.svg", include_bytes!("../assets/icons/thumbs-up.svg")),
-    ("icons/thumbs-down.svg", include_bytes!("../assets/icons/thumbs-down.svg")),
+    (
+        "icons/thumbs-down.svg",
+        include_bytes!("../assets/icons/thumbs-down.svg"),
+    ),
     ("icons/hash.svg", include_bytes!("../assets/icons/hash.svg")),
-    ("icons/messages-square.svg", include_bytes!("../assets/icons/messages-square.svg")),
+    (
+        "icons/messages-square.svg",
+        include_bytes!("../assets/icons/messages-square.svg"),
+    ),
     ("icons/send.svg", include_bytes!("../assets/icons/send.svg")),
     ("icons/user-plus.svg", include_bytes!("../assets/icons/user-plus.svg")),
     ("icons/door-open.svg", include_bytes!("../assets/icons/door-open.svg")),

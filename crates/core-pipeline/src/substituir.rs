@@ -14,7 +14,10 @@ const ACOMPANHANTES: &[&str] = &["lrc", "cue", "log"];
 
 /// Carimbo do momento, no fuso do computador: `20261206-153000`.
 pub fn carimbo(agora: jiff::Timestamp) -> String {
-    agora.to_zoned_datetime(jiff::tz::TimeZone::system()).strftime("%Y%m%d-%H%M%S").to_string()
+    agora
+        .to_zoned_datetime(jiff::tz::TimeZone::system())
+        .strftime("%Y%m%d-%H%M%S")
+        .to_string()
 }
 
 fn mover(de: &Path, para: &Path) -> io::Result<()> {
@@ -29,7 +32,10 @@ pub fn aposentar_album(antigo: &Path, colecao: &Path, agora: jiff::Timestamp) ->
     if !antigo.is_dir() || !dentro_de(antigo, colecao) || mesmo_lugar(antigo, colecao) {
         return Ok(None);
     }
-    let nome = antigo.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let nome = antigo
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let destino = arquivos::livre(&colecao.join(SUBSTITUIDOS).join(format!("{} {nome}", carimbo(agora))));
     mover(antigo, &destino)?;
     Ok(Some(destino))
@@ -62,10 +68,20 @@ pub fn aposentar_arquivos(
             break;
         }
     }
-    let alvo = arquivos::livre(&colecao.join(SUBSTITUIDOS).join(format!("{} {}", carimbo(agora), limpar_nome(nome))));
+    let alvo = arquivos::livre(
+        &colecao
+            .join(SUBSTITUIDOS)
+            .join(format!("{} {}", carimbo(agora), limpar_nome(nome))),
+    );
     for f in faixas {
-        let rel = f.strip_prefix(&base).map(Path::to_path_buf).unwrap_or_else(|_| PathBuf::from(f.file_name().unwrap_or_default()));
-        let junto = ACOMPANHANTES.iter().map(|e| f.with_extension(e)).filter(|p| p.is_file());
+        let rel = f
+            .strip_prefix(&base)
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|_| PathBuf::from(f.file_name().unwrap_or_default()));
+        let junto = ACOMPANHANTES
+            .iter()
+            .map(|e| f.with_extension(e))
+            .filter(|p| p.is_file());
         for de in std::iter::once(f.to_path_buf()).chain(junto) {
             let para = alvo.join(rel.with_extension(de.extension().unwrap_or_default()));
             mover(&de, &para)?;
@@ -95,9 +111,15 @@ mod testes {
         assert!(!antigo.exists());
         assert!(destino.join("cover.jpg").exists());
         let nome = destino.file_name().unwrap().to_string_lossy().into_owned();
-        assert!(nome.ends_with(" Banda - Disco") && nome.len() == "20261206-153000 Banda - Disco".len(), "{nome}");
+        assert!(
+            nome.ends_with(" Banda - Disco") && nome.len() == "20261206-153000 Banda - Disco".len(),
+            "{nome}"
+        );
         assert!(destino.starts_with(colecao.join(SUBSTITUIDOS)));
-        assert!(aposentar_album(&colecao, &colecao, agora()).unwrap().is_none(), "a coleção fica");
+        assert!(
+            aposentar_album(&colecao, &colecao, agora()).unwrap().is_none(),
+            "a coleção fica"
+        );
         assert!(aposentar_album(&t.0.join("fora"), &colecao, agora()).unwrap().is_none());
     }
 
@@ -114,8 +136,13 @@ mod testes {
         std::fs::write(pasta.join("02.lrc"), b"[00:01]oi").unwrap();
         std::fs::write(pasta.join("outra.flac"), b"y").unwrap();
         assert!(outro_audio(&pasta, &velhas));
-        assert!(!outro_audio(&pasta, &[velhas[0].clone(), velhas[1].clone(), pasta.join("outra.flac")]));
-        let alvo = aposentar_arquivos(&velhas, &colecao, "Banda: Disco", agora()).unwrap().unwrap();
+        assert!(!outro_audio(
+            &pasta,
+            &[velhas[0].clone(), velhas[1].clone(), pasta.join("outra.flac")]
+        ));
+        let alvo = aposentar_arquivos(&velhas, &colecao, "Banda: Disco", agora())
+            .unwrap()
+            .unwrap();
         assert!(alvo.file_name().unwrap().to_string_lossy().ends_with(" Banda_ Disco"));
         assert!(alvo.join("CD1").join("01.flac").exists());
         assert!(alvo.join("02.lrc").exists(), "a letra vai junto");

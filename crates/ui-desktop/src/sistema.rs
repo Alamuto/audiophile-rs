@@ -201,7 +201,12 @@ pub fn sem_moldura(hwnd: isize) {
     // SAFETY: atributos de aparência da janela do próprio programa; ponteiros para valores locais
     unsafe {
         let canto = DWMWCP_DONOTROUND;
-        let _ = DwmSetWindowAttribute(h, DWMWA_WINDOW_CORNER_PREFERENCE, (&raw const canto).cast(), size_of_val(&canto) as u32);
+        let _ = DwmSetWindowAttribute(
+            h,
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            (&raw const canto).cast(),
+            size_of_val(&canto) as u32,
+        );
         let cor = DWMWA_COLOR_NONE;
         let _ = DwmSetWindowAttribute(h, DWMWA_BORDER_COLOR, (&raw const cor).cast(), size_of_val(&cor) as u32);
     }
@@ -1080,10 +1085,12 @@ mod win {
                 doc.LoadXml(&HSTRING::from(super::xml_aviso(&titulo, &corpo, &alvo)))?;
                 let aviso = ToastNotification::CreateToastNotification(&doc)?;
                 let t = tx.clone();
-                aviso.Activated(&TypedEventHandler::<ToastNotification, IInspectable>::new(move |_, _| {
-                    let _ = t.send_blocking(ComandoSistema::Aviso(alvo.clone()));
-                    Ok(())
-                }))?;
+                aviso.Activated(&TypedEventHandler::<ToastNotification, IInspectable>::new(
+                    move |_, _| {
+                        let _ = t.send_blocking(ComandoSistema::Aviso(alvo.clone()));
+                        Ok(())
+                    },
+                ))?;
                 notificador.Show(&aviso)
             })();
             if let Err(e) = feito {

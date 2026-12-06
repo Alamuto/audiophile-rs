@@ -68,3 +68,17 @@ descarta e aqui também.
 `genre`), aceito `albumartist`, `disc` e `year`.
 - a) Com os campos a mais **(atual)**
 - b) Só os do Python
+
+## D. Conversão (R4.4)
+
+**11. Sem pasta de prontos.** Quando a esteira chega em "Convertendo" e não há pasta de prontos (para o
+celular) configurada, o pedido fica esperando ali; assim que a pasta for escolhida, converte.
+- a) Esperar em Convertendo **(atual)**
+- b) Ir direto para Pronto sem converter (o celular recebe o FLAC)
+
+**12. Normalizar volume.** O Python usava o `loudnorm` do ffmpeg, que comprime a dinâmica para chegar no
+alvo. Aqui é um ganho só, até o alvo, limitado para o pico não passar de −1,5 dB (a música não perde
+dinâmica, mas uma faixa muito dinâmica pode ficar abaixo do alvo). O ReplayGain (sem mexer no áudio)
+continua sendo o recomendado.
+- a) Ganho limitado pelo pico **(atual)**
+- b) Igual ao Python (`loudnorm`, comprime)

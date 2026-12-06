@@ -275,7 +275,11 @@ impl Casca {
             if qual == "comunidade_aviso" {
                 // a notificação do Windows de verdade (sem esperar a janela sair da frente)
                 if let Some(s) = &self.sistema {
-                    s.notificar("vinil_e_cafe", "achei aquela prensagem japonesa que você procurava", "privada:vinil_e_cafe");
+                    s.notificar(
+                        "vinil_e_cafe",
+                        "achei aquela prensagem japonesa que você procurava",
+                        "privada:vinil_e_cafe",
+                    );
                 }
             }
             if qual == "comunidade_nota" {
@@ -373,7 +377,11 @@ impl Casca {
                     cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
                     let _ = this.update(cx, |me, cx| {
                         let _ = me.motor.mudar_config(|c| {
-                            c.tocando.mini_estilo = if c.tocando.mini_estilo == "capa" { "barra".into() } else { "capa".into() };
+                            c.tocando.mini_estilo = if c.tocando.mini_estilo == "capa" {
+                                "barra".into()
+                            } else {
+                                "capa".into()
+                            };
                         });
                         cx.notify();
                     });

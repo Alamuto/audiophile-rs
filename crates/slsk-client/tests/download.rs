@@ -125,7 +125,11 @@ async fn baixa_inteiro_e_retoma() {
     let inc = download::incompleto(&cfg.transferencias.pasta_incompletos, "bia", ARQ);
     assert!(!inc.exists(), "incompleto ficou para trás");
     // estatísticas: um download começou e terminou, com o tamanho do arquivo
-    let e = esperar(&a, |e| matches!(e, Evento::Config(c) if c.estatisticas.downloads_concluidos == 1)).await;
+    let e = esperar(
+        &a,
+        |e| matches!(e, Evento::Config(c) if c.estatisticas.downloads_concluidos == 1),
+    )
+    .await;
     let Evento::Config(c) = e else { unreachable!() };
     assert_eq!(c.estatisticas.downloads_iniciados, 1);
     assert_eq!(c.estatisticas.baixado, conteudo.len() as u64);

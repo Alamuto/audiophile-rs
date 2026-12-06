@@ -3,17 +3,21 @@
 //! Etapas e decisões em `docs/R4.md`.
 
 pub mod arquivos;
+pub mod conversao;
 pub mod cue;
-pub mod estados;
 pub mod espectro;
+pub mod estados;
 pub mod esteira;
 pub mod ffmpeg;
 pub mod flac;
 pub mod importar;
-pub mod organizar;
 pub mod ja_tenho;
 pub mod nomes;
+pub mod ogg;
+pub mod opus;
+pub mod organizar;
 pub mod pedidos;
+pub mod sonoridade;
 pub mod substituir;
 pub mod texto;
 pub mod verificar;

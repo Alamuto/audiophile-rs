@@ -28,6 +28,30 @@ fn erro(e: impl std::fmt::Display) -> io::Error {
     io::Error::other(e.to_string())
 }
 
+/// Corpo do bloco PICTURE do FLAC (o mesmo vai, em base64, no `METADATA_BLOCK_PICTURE` do Opus e do
+/// Vorbis). Largura e altura saem da própria imagem quando ela é legível; senão ficam 0 ("não informado").
+pub(crate) fn corpo_imagem(im: &Imagem) -> Vec<u8> {
+    let (largura, altura) = image::ImageReader::new(io::Cursor::new(&im.dados))
+        .with_guessed_format()
+        .ok()
+        .and_then(|r| r.into_dimensions().ok())
+        .unwrap_or((0, 0));
+    let profundidade: u32 = if largura > 0 { 24 } else { 0 };
+    let mut v = Vec::with_capacity(im.dados.len() + 64);
+    v.extend_from_slice(&im.tipo.to_be_bytes());
+    v.extend_from_slice(&(im.mime.len() as u32).to_be_bytes());
+    v.extend_from_slice(im.mime.as_bytes());
+    v.extend_from_slice(&(im.descricao.len() as u32).to_be_bytes());
+    v.extend_from_slice(im.descricao.as_bytes());
+    v.extend_from_slice(&largura.to_be_bytes());
+    v.extend_from_slice(&altura.to_be_bytes());
+    v.extend_from_slice(&profundidade.to_be_bytes());
+    v.extend_from_slice(&0u32.to_be_bytes()); // cores da paleta: só para GIF
+    v.extend_from_slice(&(im.dados.len() as u32).to_be_bytes());
+    v.extend_from_slice(&im.dados);
+    v
+}
+
 /// Uma imagem para o bloco PICTURE.
 #[derive(Debug, Clone)]
 pub struct Imagem {
@@ -40,7 +64,10 @@ pub struct Imagem {
 
 /// Onde o arquivo em andamento fica: `01 - X.part.flac` ao lado do destino.
 pub fn parcial_de(destino: &Path) -> PathBuf {
-    let stem = destino.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let stem = destino
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
     destino.with_file_name(format!("{stem}{MARCA_PARCIAL}.flac"))
 }
 
@@ -70,9 +97,13 @@ impl EscritorFlac {
         imagens: &[Imagem],
     ) -> io::Result<Self> {
         if !(4..=24).contains(&bits) || !(1..=8).contains(&canais) || taxa == 0 {
-            return Err(erro(format!("formato fora do que o FLAC grava aqui: {taxa} Hz, {canais} canais, {bits} bits")));
+            return Err(erro(format!(
+                "formato fora do que o FLAC grava aqui: {taxa} Hz, {canais} canais, {bits} bits"
+            )));
         }
-        let cfg = flacenc::config::Encoder::default().into_verified().map_err(|(_, e)| erro(e))?;
+        let cfg = flacenc::config::Encoder::default()
+            .into_verified()
+            .map_err(|(_, e)| erro(e))?;
         let mut info = StreamInfo::new(taxa as usize, canais, bits as usize).map_err(erro)?;
         info.set_block_sizes(BLOCO, BLOCO).map_err(erro)?;
         let parcial = parcial_de(destino);
@@ -94,7 +125,7 @@ impl EscritorFlac {
             .collect();
         blocos.push((4, core_library::flac_comentario::compor(b"Audiophile", &entradas)));
         for im in imagens {
-            blocos.push((6, Self::corpo_imagem(im)));
+            blocos.push((6, corpo_imagem(im)));
         }
         blocos.push((1, vec![0; ENCHIMENTO]));
         let n = blocos.len();
@@ -130,20 +161,6 @@ impl EscritorFlac {
             return Err(erro(format!("STREAMINFO com {} bytes", v.len())));
         }
         Ok(v)
-    }
-
-    fn corpo_imagem(im: &Imagem) -> Vec<u8> {
-        let mut v = Vec::with_capacity(im.dados.len() + 64);
-        v.extend_from_slice(&im.tipo.to_be_bytes());
-        v.extend_from_slice(&(im.mime.len() as u32).to_be_bytes());
-        v.extend_from_slice(im.mime.as_bytes());
-        v.extend_from_slice(&(im.descricao.len() as u32).to_be_bytes());
-        v.extend_from_slice(im.descricao.as_bytes());
-        // largura, altura, profundidade e cores: 0 = não informado
-        v.extend_from_slice(&[0; 16]);
-        v.extend_from_slice(&(im.dados.len() as u32).to_be_bytes());
-        v.extend_from_slice(&im.dados);
-        v
     }
 
     /// Codifica blocos inteiros (e, no fim, o resto curto). Os quadros são independentes: saem em paralelo
@@ -200,7 +217,12 @@ impl EscritorFlac {
         // o último bloco curto não conta como menor bloco (ver o começo do módulo)
         self.info.set_block_sizes(BLOCO, BLOCO).map_err(erro)?;
         let corpo = Self::corpo_info(&self.info)?;
-        let mut arq = self.saida.take().expect("aberto").into_inner().map_err(|e| e.into_error())?;
+        let mut arq = self
+            .saida
+            .take()
+            .expect("aberto")
+            .into_inner()
+            .map_err(|e| e.into_error())?;
         arq.seek(SeekFrom::Start(self.pos_info))?;
         arq.write_all(&corpo)?;
         arq.sync_all()?;
@@ -245,7 +267,9 @@ pub fn regravar(
     cancelar: &AtomicBool,
 ) -> Result<PathBuf, ErroRegravar> {
     let mut dec = Decodificador::abrir(fonte).map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
-    let bits = dec.bits.ok_or_else(|| ErroRegravar::Falhou("a fonte não é sem perdas".into()))?;
+    let bits = dec
+        .bits
+        .ok_or_else(|| ErroRegravar::Falhou("a fonte não é sem perdas".into()))?;
     let mut w = EscritorFlac::novo(destino, dec.taxa, dec.canais, bits, comentarios, imagens)?;
     let mut buf = Vec::new();
     let mut quadros = 0u64;
@@ -254,7 +278,9 @@ pub fn regravar(
             return Err(ErroRegravar::Cancelado);
         }
         buf.clear();
-        let n = dec.ler_inteiro(&mut buf).map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
+        let n = dec
+            .ler_inteiro(&mut buf)
+            .map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
         if n == 0 {
             break;
         }
@@ -264,7 +290,9 @@ pub fn regravar(
     if let Some(esperado) = dec.quadros_total
         && esperado != quadros
     {
-        return Err(ErroRegravar::Falhou(format!("a fonte tem {esperado} amostras, li {quadros}")));
+        return Err(ErroRegravar::Falhou(format!(
+            "a fonte tem {esperado} amostras, li {quadros}"
+        )));
     }
     if quadros == 0 {
         return Err(ErroRegravar::Falhou("a fonte não tem áudio".into()));
@@ -297,12 +325,33 @@ mod testes {
     #[test]
     fn grava_exato_com_ultimo_bloco_curto_e_md5() {
         let t = Tmp::new("flac-grava");
-        for (bits, canais, quadros) in [(16u32, 2usize, BLOCO * 3 + 123), (24, 2, BLOCO + 1), (16, 1, 777), (16, 2, LOTE * BLOCO * 2 + 5000)] {
+        for (bits, canais, quadros) in [
+            (16u32, 2usize, BLOCO * 3 + 123),
+            (24, 2, BLOCO + 1),
+            (16, 1, 777),
+            (16, 2, LOTE * BLOCO * 2 + 5000),
+        ] {
             let orig = amostras(quadros, canais, bits);
             let destino = t.0.join(format!("a{bits}-{canais}-{quadros}.flac"));
-            let comentarios = [("TITLE".to_string(), "Canção".to_string()), ("ARTIST".into(), "Fulano".into())];
-            let capa = Imagem { tipo: 3, mime: "image/jpeg".into(), descricao: String::new(), dados: vec![0xFF, 0xD8, 1, 2] };
-            let mut w = EscritorFlac::novo(&destino, 44_100, canais, bits, &comentarios, std::slice::from_ref(&capa)).unwrap();
+            let comentarios = [
+                ("TITLE".to_string(), "Canção".to_string()),
+                ("ARTIST".into(), "Fulano".into()),
+            ];
+            let capa = Imagem {
+                tipo: 3,
+                mime: "image/jpeg".into(),
+                descricao: String::new(),
+                dados: vec![0xFF, 0xD8, 1, 2],
+            };
+            let mut w = EscritorFlac::novo(
+                &destino,
+                44_100,
+                canais,
+                bits,
+                &comentarios,
+                std::slice::from_ref(&capa),
+            )
+            .unwrap();
             assert!(parcial_de(&destino).exists() && !destino.exists());
             // em pedaços de tamanho qualquer
             for pedaco in orig.chunks(10_007 * canais) {
@@ -332,7 +381,10 @@ mod testes {
         w.escrever(&amostras(5000, 2, 16)).unwrap();
         drop(w);
         assert!(std::fs::read_dir(&t.0).unwrap().next().is_none());
-        assert!(EscritorFlac::novo(&destino, 48_000, 2, 32, &[], &[]).is_err(), "32 bits fica de fora");
+        assert!(
+            EscritorFlac::novo(&destino, 48_000, 2, 32, &[], &[]).is_err(),
+            "32 bits fica de fora"
+        );
     }
 
     #[test]

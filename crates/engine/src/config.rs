@@ -57,6 +57,10 @@ pub struct Esteira {
     pub organizar_arquivos: bool,
     /// Ao importar: gêneros pelo mapa compartilhado com o Dopamine.
     pub organizar_generos: bool,
+    /// Taxa do Opus nos prontos (ex.: `160k`).
+    pub taxa_opus: String,
+    /// Capa embutida nos prontos reduzida para caber em N×N pixels (0 = como está).
+    pub capa_max: u32,
 }
 
 impl Default for Esteira {
@@ -73,6 +77,8 @@ impl Default for Esteira {
             quarentena_flac_falso: false,
             organizar_arquivos: true,
             organizar_generos: true,
+            taxa_opus: "160k".into(),
+            capa_max: 600,
         }
     }
 }

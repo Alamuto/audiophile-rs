@@ -7,7 +7,10 @@ use unicode_normalization::char::is_combining_mark;
 
 /// Minúsculas, sem acentos: "Ação" e "acao" se encontram.
 pub fn dobrar(s: &str) -> String {
-    s.nfkd().filter(|c| !is_combining_mark(*c)).flat_map(char::to_lowercase).collect()
+    s.nfkd()
+        .filter(|c| !is_combining_mark(*c))
+        .flat_map(char::to_lowercase)
+        .collect()
 }
 
 fn palavra(c: char) -> bool {
@@ -51,7 +54,10 @@ fn juntar_siglas(s: &str) -> String {
 /// As palavras do texto, para comparar.
 pub fn tokens(s: &str) -> Vec<String> {
     let s = juntar_siglas(&dobrar(s).replace('&', " and "));
-    s.split(|c: char| !palavra(c)).filter(|t| !t.is_empty()).map(str::to_owned).collect()
+    s.split(|c: char| !palavra(c))
+        .filter(|t| !t.is_empty())
+        .map(str::to_owned)
+        .collect()
 }
 
 /// `consulta` cabe em `valor`: todas as palavras dela estão nele, ou as duas se parecem (≥ 75% em comum).

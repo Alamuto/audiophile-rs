@@ -300,7 +300,10 @@ impl Nucleo {
                 let (usuario, caminho, tamanho) = (t.usuario.clone(), t.caminho.clone(), t.tamanho);
                 match resultado {
                     Ok(()) => {
-                        let enviados = self.inicio_envio.get(&id).map_or(tamanho, |(_, o)| tamanho.saturating_sub(*o));
+                        let enviados = self
+                            .inicio_envio
+                            .get(&id)
+                            .map_or(tamanho, |(_, o)| tamanho.saturating_sub(*o));
                         if let Some((ini, offset)) = self.inicio_envio.get(&id) {
                             let s = ini.elapsed().as_secs_f64();
                             let enviados = tamanho.saturating_sub(*offset);

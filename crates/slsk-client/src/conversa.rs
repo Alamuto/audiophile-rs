@@ -89,9 +89,9 @@ pub fn mencao(texto: &str, nosso: &str, palavras: &[String]) -> bool {
 
 fn tem_palavra(texto: &str, palavra: &str) -> bool {
     let separa = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric() && c != '_');
-    texto.match_indices(palavra).any(|(i, _)| {
-        separa(texto[..i].chars().next_back()) && separa(texto[i + palavra.len()..].chars().next())
-    })
+    texto
+        .match_indices(palavra)
+        .any(|(i, _)| separa(texto[..i].chars().next_back()) && separa(texto[i + palavra.len()..].chars().next()))
 }
 
 /// Hora local de um instante (segundos desde 1970) no formato do `strftime`.
@@ -99,7 +99,11 @@ pub fn hora_local(quando: u64, formato: &str) -> String {
     i64::try_from(quando)
         .ok()
         .and_then(|s| jiff::Timestamp::from_second(s).ok())
-        .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::system()).strftime(formato).to_string())
+        .map(|t| {
+            t.to_zoned_datetime(jiff::tz::TimeZone::system())
+                .strftime(formato)
+                .to_string()
+        })
         .unwrap_or_default()
 }
 
@@ -107,7 +111,10 @@ pub fn hora_local(quando: u64, formato: &str) -> String {
 pub fn formatar(quando: u64, autor: &str, texto: &str) -> String {
     let hora = hora_local(quando, "%Y-%m-%d %H:%M:%S");
     // quebras de linha viram espaço: uma mensagem, uma linha
-    let limpo: String = texto.chars().map(|c| if c == '\n' || c == '\r' { ' ' } else { c }).collect();
+    let limpo: String = texto
+        .chars()
+        .map(|c| if c == '\n' || c == '\r' { ' ' } else { c })
+        .collect();
     match acao(&limpo) {
         Some(a) => format!("{hora} * {autor} {a}"),
         None => format!("{hora} [{autor}] {limpo}"),
@@ -148,7 +155,11 @@ pub fn ler(arquivo: &Path, n: usize) -> Vec<Linha> {
         linhas.remove(0);
     }
     let inicio = linhas.len().saturating_sub(n);
-    linhas[inicio..].iter().filter(|l| !l.trim().is_empty()).map(|l| ler_linha(l)).collect()
+    linhas[inicio..]
+        .iter()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| ler_linha(l))
+        .collect()
 }
 
 fn ler_linha(l: &str) -> Linha {
@@ -208,11 +219,17 @@ mod testes {
     #[test]
     fn arquivo_por_conversa_com_nome_limpo() {
         let p = Path::new("dados");
-        assert_eq!(Conversa::Sala("rock".into()).arquivo(p), p.join("conversas/salas/rock.log"));
+        assert_eq!(
+            Conversa::Sala("rock".into()).arquivo(p),
+            p.join("conversas/salas/rock.log")
+        );
         let a = Conversa::Privada("a/b:c?".into()).arquivo(p);
         assert!(a.starts_with(p.join("conversas").join("privadas")));
         let nome = a.file_name().unwrap().to_string_lossy().into_owned();
-        assert!(!nome.contains('/') && !nome.contains(':') && !nome.contains('?'), "{nome}");
+        assert!(
+            !nome.contains('/') && !nome.contains(':') && !nome.contains('?'),
+            "{nome}"
+        );
         assert!(Conversa::Privada(String::new()).arquivo(p).ends_with("_.log"));
     }
 
@@ -230,8 +247,14 @@ mod testes {
         assert!(bruto.lines().nth(1).unwrap().ends_with(" * bia acena"));
         let l = ler(&f, 10);
         assert_eq!(l.len(), 3);
-        assert_eq!((l[0].autor.as_str(), l[0].texto.as_str(), l[0].acao), ("ana", "oi, gente", false));
-        assert_eq!((l[1].autor.as_str(), l[1].texto.as_str(), l[1].acao), ("bia", "acena", true));
+        assert_eq!(
+            (l[0].autor.as_str(), l[0].texto.as_str(), l[0].acao),
+            ("ana", "oi, gente", false)
+        );
+        assert_eq!(
+            (l[1].autor.as_str(), l[1].texto.as_str(), l[1].acao),
+            ("bia", "acena", true)
+        );
         assert_eq!(l[2].texto, "duas linhas");
         assert_eq!(l[0].quando.len(), 19);
         // só as últimas
@@ -256,7 +279,10 @@ mod testes {
         let l = ler(&f, 3);
         assert_eq!(l.len(), 3);
         assert_eq!(l[0].texto, "mensagem 4998");
-        assert_eq!((l[2].autor.as_str(), l[2].texto.as_str()), ("", "linha solta sem formato"));
+        assert_eq!(
+            (l[2].autor.as_str(), l[2].texto.as_str()),
+            ("", "linha solta sem formato")
+        );
         let _ = std::fs::remove_dir_all(pasta);
     }
 

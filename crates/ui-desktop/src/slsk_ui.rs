@@ -554,7 +554,13 @@ pub enum AcaoSlsk {
 }
 
 /// Limites de velocidade oferecidos (KiB/s; 0: sem limite).
-pub const LIMITES: [(u32, &str); 5] = [(0, "Sem limite"), (256, "256 KiB/s"), (1024, "1 MiB/s"), (4096, "4 MiB/s"), (10240, "10 MiB/s")];
+pub const LIMITES: [(u32, &str); 5] = [
+    (0, "Sem limite"),
+    (256, "256 KiB/s"),
+    (1024, "1 MiB/s"),
+    (4096, "4 MiB/s"),
+    (10240, "10 MiB/s"),
+];
 pub const VAGAS: [u32; 5] = [1, 2, 3, 5, 10];
 
 /// Tamanho para ler ("4,2 MB").
@@ -569,7 +575,11 @@ pub fn bytes(n: u64) -> String {
     } else {
         return format!("{} B", n as u64);
     };
-    let s = if v >= 100.0 { format!("{v:.0}") } else { format!("{v:.1}") };
+    let s = if v >= 100.0 {
+        format!("{v:.0}")
+    } else {
+        format!("{v:.1}")
+    };
     format!("{} {u}", s.replace('.', ","))
 }
 
@@ -641,10 +651,9 @@ pub fn texto_conexao(e: &Estado) -> (String, Tom) {
         Estado::Desconectado => ("Desconectado".into(), Tom::Neutro),
         Estado::Conectando => ("Conectando…".into(), Tom::Andando),
         Estado::Conectado { usuario, .. } => (format!("Conectado como {usuario}"), Tom::Bom),
-        Estado::Esperando { segundos, motivo } => (
-            format!("Caiu ({motivo}); tenta de novo em {segundos} s"),
-            Tom::Andando,
-        ),
+        Estado::Esperando { segundos, motivo } => {
+            (format!("Caiu ({motivo}); tenta de novo em {segundos} s"), Tom::Andando)
+        }
         Estado::Recusado { motivo } => (format!("Recusado: {}", motivo_login(motivo)), Tom::Ruim),
         Estado::Substituido => ("Sua conta entrou em outro lugar".into(), Tom::Ruim),
         Estado::SemPorta { erro } => (format!("Sem porta livre: {erro}"), Tom::Ruim),
@@ -755,10 +764,7 @@ impl Casca {
                         self.slsk.conectando_desde = None;
                     }
                     Estado::Substituido => {
-                        self.avisar(
-                            "Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.",
-                            true,
-                        );
+                        self.avisar("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.", true);
                         self.tocar_som(Som::Atencao);
                     }
                     Estado::SemPorta { erro } => {
@@ -776,11 +782,7 @@ impl Casca {
                     self.slsk.buscas.push(nova);
                 }
             }
-            Evento::Resultados {
-                token,
-                resultados,
-                ..
-            } => {
+            Evento::Resultados { token, resultados, .. } => {
                 if !self.slsk.buscas.iter().any(|b| b.token == token)
                     && let Some(termo) = self.slsk.desejos_tokens.get(&token).cloned()
                 {
@@ -854,10 +856,7 @@ impl Casca {
             Evento::PastaRecebida { pasta, arquivos, .. } => {
                 let nome = pasta.rsplit('\\').next().unwrap_or(&pasta).to_owned();
                 self.avisar(
-                    format!(
-                        "{nome}: {} na fila",
-                        plural(arquivos, "arquivo", "arquivos")
-                    ),
+                    format!("{nome}: {} na fila", plural(arquivos, "arquivo", "arquivos")),
                     false,
                 );
             }
@@ -889,16 +888,14 @@ impl Casca {
             } => {
                 if let Some(u) = self.slsk.usuarios.iter_mut().find(|u| u.nome == usuario) {
                     let imagem = imagem.and_then(|b| {
-                        let formato = gpui_kit::ImageFormat::from_mime_type(
-                            match image::guess_format(&b).ok()? {
-                                image::ImageFormat::Png => "image/png",
-                                image::ImageFormat::Jpeg => "image/jpeg",
-                                image::ImageFormat::Gif => "image/gif",
-                                image::ImageFormat::WebP => "image/webp",
-                                image::ImageFormat::Bmp => "image/bmp",
-                                _ => return None,
-                            },
-                        )?;
+                        let formato = gpui_kit::ImageFormat::from_mime_type(match image::guess_format(&b).ok()? {
+                            image::ImageFormat::Png => "image/png",
+                            image::ImageFormat::Jpeg => "image/jpeg",
+                            image::ImageFormat::Gif => "image/gif",
+                            image::ImageFormat::WebP => "image/webp",
+                            image::ImageFormat::Bmp => "image/bmp",
+                            _ => return None,
+                        })?;
                         Some(std::sync::Arc::new(gpui_kit::Image::from_bytes(formato, b)))
                     });
                     u.perfil = Some(Ok(Perfil {
@@ -950,7 +947,7 @@ impl Casca {
                         }
                         None => {
                             let nova = self.nova_busca(token, termo.clone(), Modo::Desejo);
-                    self.slsk.buscas.push(nova);
+                            self.slsk.buscas.push(nova);
                             self.slsk.buscas.len() - 1
                         }
                     };
@@ -964,7 +961,11 @@ impl Casca {
             {
                 let quanto = plural(quantos, "resultado novo", "resultados novos");
                 self.avisar(format!("Wishlist: {quanto} para “{termo}”"), false);
-                self.notificar_windows("Wishlist encontrou algo", &format!("{quanto} para “{termo}”"), &format!("desejo:{termo}"));
+                self.notificar_windows(
+                    "Wishlist encontrou algo",
+                    &format!("{quanto} para “{termo}”"),
+                    &format!("desejo:{termo}"),
+                );
                 self.som_slsk(Som::Atencao);
             }
             // os do lado social já foram tratados em `social_evento`
@@ -1115,14 +1116,23 @@ impl Casca {
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::FiltrosPadrao => {
-                let Some(f) = self.slsk.buscas.get(self.slsk.busca_sel).map(|b| b.filtros.clone()) else { return };
+                let Some(f) = self.slsk.buscas.get(self.slsk.busca_sel).map(|b| b.filtros.clone()) else {
+                    return;
+                };
                 let c = self.motor.config().soulseek.busca;
                 let ja = c.filtros_ligados && c.filtros_padrao == f;
                 self.slsk_cfg(|c| {
                     c.busca.filtros_ligados = !ja && f.ativos() > 0;
                     c.busca.filtros_padrao = if ja { Filtros::default() } else { f };
                 });
-                self.avisar(if ja { "Buscas novas começam sem filtros" } else { "Estes filtros valem para toda busca nova" }, false);
+                self.avisar(
+                    if ja {
+                        "Buscas novas começam sem filtros"
+                    } else {
+                        "Estes filtros valem para toda busca nova"
+                    },
+                    false,
+                );
             }
             AcaoSlsk::FecharBusca(i) => {
                 if *i < self.slsk.buscas.len() {
@@ -1353,14 +1363,20 @@ impl Casca {
                         me.slsk_cfg(|c| {
                             for p in pastas {
                                 let t = &mut c.transferencias;
-                                if t.compartilhadas.iter().chain(&t.so_amigos).chain(&t.de_confianca).any(|x| x.caminho == p) {
+                                if t.compartilhadas
+                                    .iter()
+                                    .chain(&t.so_amigos)
+                                    .chain(&t.de_confianca)
+                                    .any(|x| x.caminho == p)
+                                {
                                     continue;
                                 }
                                 let nome = p
                                     .file_name()
                                     .map(|n| n.to_string_lossy().into_owned())
                                     .unwrap_or_else(|| "Compartilhada".into());
-                                t.compartilhadas.push(engine::soulseek::cliente::config::Pasta { nome, caminho: p });
+                                t.compartilhadas
+                                    .push(engine::soulseek::cliente::config::Pasta { nome, caminho: p });
                             }
                         });
                         cx.notify();
@@ -1438,7 +1454,15 @@ impl Casca {
             AcaoSlsk::GuardarBusca(i) => {
                 let Some(b) = self.slsk.buscas.get(*i) else { return };
                 let termo = b.termo.clone();
-                if self.motor.config().soulseek.busca.desejos.iter().any(|d| d.termo == termo) {
+                if self
+                    .motor
+                    .config()
+                    .soulseek
+                    .busca
+                    .desejos
+                    .iter()
+                    .any(|d| d.termo == termo)
+                {
                     self.executar_slsk(&AcaoSlsk::RemoverDesejo(termo), window, cx);
                 } else {
                     self.adicionar_desejo(termo);
@@ -1475,7 +1499,12 @@ impl Casca {
 
     /// Põe os filtros da busca aberta nos campos.
     fn carregar_filtros(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let f = self.slsk.buscas.get(self.slsk.busca_sel).map(|b| b.filtros.clone()).unwrap_or_default();
+        let f = self
+            .slsk
+            .buscas
+            .get(self.slsk.busca_sel)
+            .map(|b| b.filtros.clone())
+            .unwrap_or_default();
         for (c, e) in self.slsk.campos_filtro.clone() {
             let valor = c.ler(&f).to_owned();
             if e.read(cx).value() != valor.as_str() {
@@ -1485,12 +1514,24 @@ impl Casca {
     }
 
     fn adicionar_desejo(&mut self, termo: String) {
-        if self.motor.config().soulseek.busca.desejos.iter().any(|d| d.termo == termo) {
+        if self
+            .motor
+            .config()
+            .soulseek
+            .busca
+            .desejos
+            .iter()
+            .any(|d| d.termo == termo)
+        {
             self.avisar(format!("“{termo}” já está na wishlist"), false);
             return;
         }
-        self.motor.soulseek_pedir(Pedido::AdicionarDesejo { termo: termo.clone() });
-        self.avisar(format!("“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos"), false);
+        self.motor
+            .soulseek_pedir(Pedido::AdicionarDesejo { termo: termo.clone() });
+        self.avisar(
+            format!("“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos"),
+            false,
+        );
         self.tocar_som(Som::Pareado);
     }
 
@@ -1601,7 +1642,10 @@ impl Casca {
             self.slsk_ligar(cx);
             self.motor.soulseek_conectar();
             mudou = true;
-        } else if self.slsk.conectando_desde.is_some_and(|t| t.elapsed() < Duration::from_millis(700))
+        } else if self
+            .slsk
+            .conectando_desde
+            .is_some_and(|t| t.elapsed() < Duration::from_millis(700))
             && self.slsk.rx.is_some()
             && self.listas.dialogo.is_none()
             && matches!(self.slsk.estado, Estado::Conectando)
@@ -1713,20 +1757,101 @@ impl Casca {
         };
         let base = "Música\\Banda Exemplo\\2019 - Disco Exemplo\\";
         self.slsk.downloads = [
-            tr(1, "discoteca_azul", &format!("{base}01 Abertura.flac"), 38_000_000, 38_000_000, 0, EstadoTransf::Concluida),
-            tr(2, "discoteca_azul", &format!("{base}02 Céu de Inverno.flac"), 41_100_000, 26_500_000, 4_650_000, EstadoTransf::Transferindo),
-            tr(3, "discoteca_azul", &format!("{base}03 Ruas Molhadas.flac"), 44_200_000, 0, 0, EstadoTransf::NaFila { prioridade: Default::default(), lugar: None }),
-            tr(4, "mp3_do_bairro", "mp3\\Outra Banda\\Single\\01 Single.mp3", 9_000_000, 0, 0, EstadoTransf::NaFila { prioridade: Default::default(), lugar: Some(7) }),
-            tr(5, "vinil_e_cafe", "share\\Coletânea\\05 Faixa Rara.flac", 31_000_000, 4_000_000, 0, EstadoTransf::Pausada),
-            tr(6, "sumido", "musicas\\Ao Vivo\\09 Bis.flac", 52_000_000, 0, 0, EstadoTransf::Falhou(Falha::UsuarioSaiu)),
+            tr(
+                1,
+                "discoteca_azul",
+                &format!("{base}01 Abertura.flac"),
+                38_000_000,
+                38_000_000,
+                0,
+                EstadoTransf::Concluida,
+            ),
+            tr(
+                2,
+                "discoteca_azul",
+                &format!("{base}02 Céu de Inverno.flac"),
+                41_100_000,
+                26_500_000,
+                4_650_000,
+                EstadoTransf::Transferindo,
+            ),
+            tr(
+                3,
+                "discoteca_azul",
+                &format!("{base}03 Ruas Molhadas.flac"),
+                44_200_000,
+                0,
+                0,
+                EstadoTransf::NaFila {
+                    prioridade: Default::default(),
+                    lugar: None,
+                },
+            ),
+            tr(
+                4,
+                "mp3_do_bairro",
+                "mp3\\Outra Banda\\Single\\01 Single.mp3",
+                9_000_000,
+                0,
+                0,
+                EstadoTransf::NaFila {
+                    prioridade: Default::default(),
+                    lugar: Some(7),
+                },
+            ),
+            tr(
+                5,
+                "vinil_e_cafe",
+                "share\\Coletânea\\05 Faixa Rara.flac",
+                31_000_000,
+                4_000_000,
+                0,
+                EstadoTransf::Pausada,
+            ),
+            tr(
+                6,
+                "sumido",
+                "musicas\\Ao Vivo\\09 Bis.flac",
+                52_000_000,
+                0,
+                0,
+                EstadoTransf::Falhou(Falha::UsuarioSaiu),
+            ),
         ]
         .into_iter()
         .map(|t| (t.id, t))
         .collect();
         self.slsk.envios = [
-            tr(11, "visitante_um", "Música\\Coleção\\Álbum Bom\\03 Faixa.flac", 30_000_000, 12_000_000, 1_200_000, EstadoTransf::Transferindo),
-            tr(12, "visitante_dois", "Música\\Coleção\\Álbum Bom\\04 Faixa.flac", 28_000_000, 0, 0, EstadoTransf::NaFila { prioridade: Default::default(), lugar: Some(1) }),
-            tr(13, "visitante_tres", "Música\\Coleção\\Outro\\01 Abre.flac", 22_000_000, 22_000_000, 0, EstadoTransf::Concluida),
+            tr(
+                11,
+                "visitante_um",
+                "Música\\Coleção\\Álbum Bom\\03 Faixa.flac",
+                30_000_000,
+                12_000_000,
+                1_200_000,
+                EstadoTransf::Transferindo,
+            ),
+            tr(
+                12,
+                "visitante_dois",
+                "Música\\Coleção\\Álbum Bom\\04 Faixa.flac",
+                28_000_000,
+                0,
+                0,
+                EstadoTransf::NaFila {
+                    prioridade: Default::default(),
+                    lugar: Some(1),
+                },
+            ),
+            tr(
+                13,
+                "visitante_tres",
+                "Música\\Coleção\\Outro\\01 Abre.flac",
+                22_000_000,
+                22_000_000,
+                0,
+                EstadoTransf::Concluida,
+            ),
         ]
         .into_iter()
         .map(|t| (t.id, t))
@@ -1738,8 +1863,14 @@ impl Casca {
             atributos: vec![(1, s), (4, 44_100), (5, 16)],
         };
         let pastas = vec![
-            Pasta { caminho: "Música".into(), arquivos: Vec::new() },
-            Pasta { caminho: "Música\\Banda Exemplo".into(), arquivos: Vec::new() },
+            Pasta {
+                caminho: "Música".into(),
+                arquivos: Vec::new(),
+            },
+            Pasta {
+                caminho: "Música\\Banda Exemplo".into(),
+                arquivos: Vec::new(),
+            },
             Pasta {
                 caminho: "Música\\Banda Exemplo\\2019 - Disco Exemplo".into(),
                 arquivos: faixas
@@ -1750,7 +1881,10 @@ impl Casca {
             },
             Pasta {
                 caminho: "Música\\Banda Exemplo\\2021 - Segundo Disco".into(),
-                arquivos: vec![arq("01 Volta.flac", 30_000_000, 250), arq("02 Ponte.flac", 28_000_000, 233)],
+                arquivos: vec![
+                    arq("01 Volta.flac", 30_000_000, 250),
+                    arq("02 Ponte.flac", 28_000_000, 233),
+                ],
             },
             Pasta {
                 caminho: "Música\\Outra Banda\\Single".into(),
@@ -1785,14 +1919,17 @@ impl Casca {
             _ => Aba::Buscar,
         };
         if qual == "soulseek_usuario_bloq" {
-            let _ = self.motor.soulseek_mudar(|c| c.ignorados = vec!["discoteca_azul".into()]);
+            let _ = self
+                .motor
+                .soulseek_mudar(|c| c.ignorados = vec!["discoteca_azul".into()]);
         }
         if qual == "soulseek_wishlist" {
             self.slsk_demo_cfg();
             self.slsk.ver_desejos = true;
         }
         let i = Aba::TODAS.iter().position(|a| *a == self.slsk.aba).unwrap_or(0) as f32;
-        self.mola("slsk_aba", || crate::mola::Mola::de("smooth", i)).saltar_para(i);
+        self.mola("slsk_aba", || crate::mola::Mola::de("smooth", i))
+            .saltar_para(i);
         self.ir(Tela::Soulseek);
     }
 }
@@ -1804,15 +1941,19 @@ impl Casca {
         use engine::soulseek::cliente::config::{Desejo, Estatisticas};
         let agora = engine::soulseek::cliente::transferencia::agora();
         let _ = self.motor.soulseek_mudar(|c| {
-            c.busca.desejos = [("miles davis kind of blue flac", 3 * 86_400), ("nara leão 1964", 3600), ("trilha sonora exemplo", 40 * 86_400)]
-                .into_iter()
-                .map(|(t, h)| Desejo {
-                    termo: t.into(),
-                    automatico: true,
-                    adicionado: agora - h,
-                    ..Desejo::default()
-                })
-                .collect();
+            c.busca.desejos = [
+                ("miles davis kind of blue flac", 3 * 86_400),
+                ("nara leão 1964", 3600),
+                ("trilha sonora exemplo", 40 * 86_400),
+            ]
+            .into_iter()
+            .map(|(t, h)| Desejo {
+                termo: t.into(),
+                automatico: true,
+                adicionado: agora - h,
+                ..Desejo::default()
+            })
+            .collect();
             c.banidos = vec!["copiador_veloz".into()];
             c.ignorados = vec!["spam_de_sala".into()];
             c.estatisticas = Estatisticas {
@@ -1825,13 +1966,23 @@ impl Casca {
                 enviado: 14_300_000_000,
             };
             use engine::soulseek::cliente::config::Pasta as P;
-            c.transferencias.compartilhadas = vec![P { nome: "Música".into(), caminho: r"D:\Exemplo\Música".into() }];
-            c.transferencias.so_amigos = vec![P { nome: "Raridades".into(), caminho: r"D:\Exemplo\Raridades".into() }];
+            c.transferencias.compartilhadas = vec![P {
+                nome: "Música".into(),
+                caminho: r"D:\Exemplo\Música".into(),
+            }];
+            c.transferencias.so_amigos = vec![P {
+                nome: "Raridades".into(),
+                caminho: r"D:\Exemplo\Raridades".into(),
+            }];
             c.conversas.vigiar_palavras = true;
             c.conversas.palavras_chave = vec!["coltrane".into(), "vinil".into()];
             c.transferencias.filtros_download_ligados = true;
-            c.transferencias.filtros_download =
-                vec![("*.exe".into(), true), ("*.url".into(), true), ("desktop.ini".into(), false), ("*.lnk".into(), true)];
+            c.transferencias.filtros_download = vec![
+                ("*.exe".into(), true),
+                ("*.url".into(), true),
+                ("desktop.ini".into(), false),
+                ("*.lnk".into(), true),
+            ];
             c.transferencias.filtros_compartilhar = vec!["*.cue".into(), "Rascunhos\\".into()];
             c.ips_bloqueados = [("198.51.100.*".to_owned(), String::new())].into_iter().collect();
         });
@@ -1850,7 +2001,11 @@ fn dirs_downloads() -> PathBuf {
 }
 
 pub fn plural(n: usize, um: &str, varios: &str) -> String {
-    if n == 1 { format!("1 {um}") } else { format!("{} {varios}", crate::render::formatar_num(n as u64)) }
+    if n == 1 {
+        format!("1 {um}")
+    } else {
+        format!("{} {varios}", crate::render::formatar_num(n as u64))
+    }
 }
 
 #[cfg(test)]
@@ -1873,7 +2028,9 @@ mod testes {
     #[test]
     fn motivo_de_recusa_em_portugues() {
         assert_eq!(motivo_login("INVALIDPASS"), "senha errada");
-        let (t, tom) = texto_conexao(&Estado::Recusado { motivo: "INVALIDPASS".into() });
+        let (t, tom) = texto_conexao(&Estado::Recusado {
+            motivo: "INVALIDPASS".into(),
+        });
         assert_eq!(t, "Recusado: senha errada");
         assert_eq!(tom, Tom::Ruim);
     }

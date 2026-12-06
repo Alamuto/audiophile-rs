@@ -174,7 +174,11 @@ impl Texto {
             Texto::PastaIncompletos | Texto::PastaRecebidos if v.is_empty() => Err("A pasta não pode ficar vazia"),
             Texto::IpsIgnorados | Texto::IpsBloqueados => {
                 let ok = v.split(',').map(str::trim).filter(|p| !p.is_empty()).all(ip_ou_padrao);
-                if ok { Ok(()) } else { Err("Escreva IPs (IPv4), separados por vírgula; * vale qualquer número") }
+                if ok {
+                    Ok(())
+                } else {
+                    Err("Escreva IPs (IPv4), separados por vírgula; * vale qualquer número")
+                }
             }
             _ => Ok(()),
         }
@@ -241,7 +245,9 @@ impl Texto {
         };
         match self {
             Texto::Servidor => {
-                let (host, porta) = texto.rsplit_once(':').map_or((texto.as_str(), None), |(h, p)| (h, Some(p)));
+                let (host, porta) = texto
+                    .rsplit_once(':')
+                    .map_or((texto.as_str(), None), |(h, p)| (h, Some(p)));
                 c.servidor = host.trim().to_owned();
                 if let Some(Ok(p)) = porta.map(|p| p.trim().parse::<u16>()) {
                     c.porta_servidor = p;
@@ -376,7 +382,14 @@ pub fn tocando_agora(formato: &str, titulo: &str, artista: &str, album: &str, an
     let mut t = s.split_whitespace().collect::<Vec<_>>().join(" ");
     loop {
         let antes = t.len();
-        for (de, para) in [("(, ", "("), ("( ", "("), (", )", ")"), (" )", ")"), ("()", ""), (" ,", ",")] {
+        for (de, para) in [
+            ("(, ", "("),
+            ("( ", "("),
+            (", )", ")"),
+            (" )", ")"),
+            ("()", ""),
+            (" ,", ","),
+        ] {
             t = t.replace(de, para);
         }
         if t.len() == antes {
@@ -390,7 +403,11 @@ pub fn tocando_agora(formato: &str, titulo: &str, artista: &str, album: &str, an
 /// O `/np` da faixa: o modelo preenchido com os dados dela.
 pub fn np_de(formato: &str, f: &core_store::ParaTocar) -> String {
     let ano = if f.ano > 0 { f.ano.to_string() } else { String::new() };
-    let dur = if f.duracao_ms > 0 { crate::app::tempo(f.duracao_ms as f64 / 1000.0) } else { String::new() };
+    let dur = if f.duracao_ms > 0 {
+        crate::app::tempo(f.duracao_ms as f64 / 1000.0)
+    } else {
+        String::new()
+    };
     tocando_agora(formato, &f.titulo, &f.artistas, &f.album, &ano, &dur)
 }
 
@@ -443,14 +460,22 @@ impl Casca {
         let e = self.slsk.campo_desejo.clone();
         let sub = cx.subscribe_in(&e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
             if let InputEvent::PressEnter { .. } = ev {
-                me.executar(&crate::app::Acao::Slsk(crate::slsk_ui::AcaoSlsk::AdicionarDesejo), w, cx);
+                me.executar(
+                    &crate::app::Acao::Slsk(crate::slsk_ui::AcaoSlsk::AdicionarDesejo),
+                    w,
+                    cx,
+                );
             }
         });
         self.slsk.assinaturas.push(sub);
     }
 
     pub fn campo_cfg(&self, t: Texto) -> Option<Entity<InputState>> {
-        self.slsk.campos_cfg.iter().find(|(x, _)| *x == t).map(|(_, e)| e.clone())
+        self.slsk
+            .campos_cfg
+            .iter()
+            .find(|(x, _)| *x == t)
+            .map(|(_, e)| e.clone())
     }
 
     /// Grava o texto do campo, se mudou.
@@ -654,7 +679,11 @@ mod testes {
         assert!(Texto::Servidor.validar("exemplo.test:0").is_err());
         assert!(Texto::Servidor.validar("exemplo.test:porta").is_err());
         Texto::Servidor.gravar(&mut c, "outro.test");
-        assert_eq!((c.servidor.as_str(), c.porta_servidor), ("outro.test", 2300), "sem porta: mantém a de antes");
+        assert_eq!(
+            (c.servidor.as_str(), c.porta_servidor),
+            ("outro.test", 2300),
+            "sem porta: mantém a de antes"
+        );
 
         Texto::Portas.gravar(&mut c, "3000-3004");
         assert_eq!((c.porta_de, c.porta_ate), (3000, 3004));
@@ -673,7 +702,11 @@ mod testes {
 
         c.ips_bloqueados.insert("198.51.100.1".into(), "nota".into());
         Texto::IpsBloqueados.gravar(&mut c, "198.51.100.1, 203.0.113.*");
-        assert_eq!(c.ips_bloqueados.get("198.51.100.1").map(String::as_str), Some("nota"), "a nota fica");
+        assert_eq!(
+            c.ips_bloqueados.get("198.51.100.1").map(String::as_str),
+            Some("nota"),
+            "a nota fica"
+        );
         assert!(c.ips_bloqueados.contains_key("203.0.113.*"));
         assert!(Texto::IpsIgnorados.validar("1.2.3").is_err());
         assert!(Texto::IpsIgnorados.validar("1.2.3.999").is_err());
@@ -717,12 +750,21 @@ mod testes {
 
     #[test]
     fn tocando_agora_no_modelo() {
-        assert_eq!(tocando_agora("$a - $t", "So What", "Miles Davis", "", "", ""), "Miles Davis - So What");
-        assert_eq!(tocando_agora("$t ($a, $y)", "So What", "Miles Davis", "", "1959", ""), "So What (Miles Davis, 1959)");
+        assert_eq!(
+            tocando_agora("$a - $t", "So What", "Miles Davis", "", "", ""),
+            "Miles Davis - So What"
+        );
+        assert_eq!(
+            tocando_agora("$t ($a, $y)", "So What", "Miles Davis", "", "1959", ""),
+            "So What (Miles Davis, 1959)"
+        );
         assert_eq!(tocando_agora("$a - $t", "So What", "", "", "", ""), "So What");
         assert_eq!(tocando_agora("$t ($y)", "So What", "", "", "", ""), "So What");
         assert_eq!(tocando_agora("custa $5", "x", "", "", "", ""), "custa $5");
-        assert_eq!(tocando_agora("$t ($a, $y)", "So What", "", "", "1959", ""), "So What (1959)");
+        assert_eq!(
+            tocando_agora("$t ($a, $y)", "So What", "", "", "1959", ""),
+            "So What (1959)"
+        );
         assert_eq!(tocando_agora("$a - $t", "", "", "", "", ""), "");
     }
 }

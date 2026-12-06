@@ -22,34 +22,80 @@ pub enum PedidoSocial {
     /// pede a lista de salas (chega em [`Evento::Salas`])
     ListarSalas,
     /// entra (ou cria) uma sala; `privada` só vale se ela ainda não existe
-    EntrarSala { sala: String, privada: bool },
-    SairSala { sala: String },
-    FalarSala { sala: String, texto: String },
+    EntrarSala {
+        sala: String,
+        privada: bool,
+    },
+    SairSala {
+        sala: String,
+    },
+    FalarSala {
+        sala: String,
+        texto: String,
+    },
     /// ticker nosso na sala (vazio tira)
-    Ticker { sala: String, texto: String },
+    Ticker {
+        sala: String,
+        texto: String,
+    },
     /// dá ou tira acesso a uma sala privada nossa (ou em que somos operadores)
-    Membro { sala: String, usuario: String, dar: bool },
-    Operador { sala: String, usuario: String, dar: bool },
+    Membro {
+        sala: String,
+        usuario: String,
+        dar: bool,
+    },
+    Operador {
+        sala: String,
+        usuario: String,
+        dar: bool,
+    },
     /// larga uma sala privada em que fomos aceitos
-    LargarSalaPrivada { sala: String },
+    LargarSalaPrivada {
+        sala: String,
+    },
     /// desfaz uma sala privada nossa
-    DesfazerSalaPrivada { sala: String },
+    DesfazerSalaPrivada {
+        sala: String,
+    },
     /// abre a conversa (histórico e status) e lembra dela para reabrir
-    AbrirPrivada { usuario: String },
-    FecharPrivada { usuario: String },
-    MandarPrivada { usuario: String, texto: String },
-    AdicionarAmigo { usuario: String },
-    RemoverAmigo { usuario: String },
+    AbrirPrivada {
+        usuario: String,
+    },
+    FecharPrivada {
+        usuario: String,
+    },
+    MandarPrivada {
+        usuario: String,
+        texto: String,
+    },
+    AdicionarAmigo {
+        usuario: String,
+    },
+    RemoverAmigo {
+        usuario: String,
+    },
     /// nota e marcas do amigo (pelo nome)
     MudarAmigo(Amigo),
     /// `gosta`: lista de gostos (senão, de não gostos); `por`: adiciona (senão, tira)
-    Interesse { item: String, gosta: bool, por: bool },
+    Interesse {
+        item: String,
+        gosta: bool,
+        por: bool,
+    },
     /// as nossas (`global` falso) ou as da rede toda
-    Recomendacoes { global: bool },
+    Recomendacoes {
+        global: bool,
+    },
     Semelhantes,
-    InteressesDe { usuario: String },
-    RecomendacoesDoItem { item: String },
-    SemelhantesDoItem { item: String },
+    InteressesDe {
+        usuario: String,
+    },
+    RecomendacoesDoItem {
+        item: String,
+    },
+    SemelhantesDoItem {
+        item: String,
+    },
 }
 
 impl Nucleo {
@@ -379,7 +425,10 @@ impl Nucleo {
                     velocidade: u.estatisticas.velocidade,
                     arquivos: u.estatisticas.arquivos,
                 };
-                self.emitir(Evento::SalaEntrada { sala: u.sala, membro: m });
+                self.emitir(Evento::SalaEntrada {
+                    sala: u.sala,
+                    membro: m,
+                });
             }
             Recebe::UserLeftRoom(u) => self.emitir(Evento::SalaSaida {
                 sala: u.sala,
@@ -489,8 +538,7 @@ impl Nucleo {
         }
         // resposta automática: só para mensagem nova, uma vez por pessoa enquanto ausente
         let resposta = self.config.resposta_automatica.trim().to_owned();
-        if m.nova && self.config.ausente && !resposta.is_empty() && self.respondidos_ausente.insert(m.usuario.clone())
-        {
+        if m.nova && self.config.ausente && !resposta.is_empty() && self.respondidos_ausente.insert(m.usuario.clone()) {
             self.mandar_privada(&m.usuario, &resposta);
         }
     }

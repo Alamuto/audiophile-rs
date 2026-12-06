@@ -1051,7 +1051,8 @@ impl Nucleo {
             Recebe::WatchUser(w) => {
                 let st = w
                     .dados
-                    .as_ref().map_or(slsk_net::proto::tipos::status::DESCONECTADO, |d| d.status);
+                    .as_ref()
+                    .map_or(slsk_net::proto::tipos::status::DESCONECTADO, |d| d.status);
                 self.status_de(&w.usuario, st);
                 self.emitir(Evento::Status {
                     usuario: w.usuario.clone(),

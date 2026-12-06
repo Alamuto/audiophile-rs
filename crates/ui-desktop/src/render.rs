@@ -560,7 +560,11 @@ impl Casca {
                                 .bg(v.ac())
                                 .text_color(V::h(v.sobre))
                                 .font_features(tnum())
-                                .child(if aviso > 99 { "99+".to_owned() } else { aviso.to_string() }),
+                                .child(if aviso > 99 {
+                                    "99+".to_owned()
+                                } else {
+                                    aviso.to_string()
+                                }),
                         )
                     })
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {

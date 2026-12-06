@@ -58,7 +58,10 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
         .primary_display()
         .map(|d| {
             let b = d.visible_bounds();
-            point(b.origin.x + b.size.width - px(24.0), b.origin.y + b.size.height - px(24.0))
+            point(
+                b.origin.x + b.size.width - px(24.0),
+                b.origin.y + b.size.height - px(24.0),
+            )
         })
         .unwrap_or(point(px(80.0 + larg), px(80.0 + alt)));
     abrir(me, canto, true, cx);

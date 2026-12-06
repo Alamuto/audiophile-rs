@@ -112,7 +112,11 @@ pub struct Laudo {
 impl Laudo {
     /// Maioria com perdas condena; uma faixa só deixa suspeito.
     pub fn veredito(&self) -> Veredito {
-        let julgados: Vec<_> = self.arquivos.iter().filter(|f| f.veredito != Veredito::Indeterminado).collect();
+        let julgados: Vec<_> = self
+            .arquivos
+            .iter()
+            .filter(|f| f.veredito != Veredito::Indeterminado)
+            .collect();
         if julgados.is_empty() {
             return Veredito::Indeterminado;
         }
@@ -141,7 +145,12 @@ impl Laudo {
                 // o rótulo mais comum (empate: o primeiro que aparece)
                 let comum = rotulos
                     .iter()
-                    .max_by_key(|r| (rotulos.iter().filter(|x| x == r).count(), std::cmp::Reverse(rotulos.iter().position(|x| x == *r))))
+                    .max_by_key(|r| {
+                        (
+                            rotulos.iter().filter(|x| x == r).count(),
+                            std::cmp::Reverse(rotulos.iter().position(|x| x == *r)),
+                        )
+                    })
                     .copied();
                 match comum {
                     Some(c) => format!("{c} ({n} de {} faixas)", self.arquivos.len()),
@@ -333,7 +342,10 @@ pub fn achar_prateleira(niveis: &[f64], nyquist: f64) -> Option<f64> {
 /// Frequência mais alta com algum conteúdo acima do chão (hi-res de verdade passa de 26 kHz).
 pub fn topo_do_conteudo(niveis: &[f64], nyquist: f64) -> f64 {
     let hz = nyquist / niveis.len().max(1) as f64;
-    niveis.iter().rposition(|&v| v > CHAO_MAX).map_or(0.0, |i| (i + 1) as f64 * hz)
+    niveis
+        .iter()
+        .rposition(|&v| v > CHAO_MAX)
+        .map_or(0.0, |i| (i + 1) as f64 * hz)
 }
 
 /// Janela de Blackman.
@@ -436,7 +448,10 @@ fn ler(caminho: &Path, cancelar: &AtomicBool) -> Result<Leitura, String> {
     let duracao = d.duracao().ok_or("não consegui ler a duração")?;
     let seg = SEGMENTO_S.min((duracao / 3.0).max(1.0));
     let inicios: Vec<f64> = if duracao > seg * 1.5 {
-        [0.15, 0.5, 0.85].iter().map(|p| (duracao * p - seg / 2.0).min(duracao - seg).max(0.0)).collect()
+        [0.15, 0.5, 0.85]
+            .iter()
+            .map(|p| (duracao * p - seg / 2.0).min(duracao - seg).max(0.0))
+            .collect()
     } else {
         vec![0.0]
     };
@@ -473,7 +488,12 @@ fn ler(caminho: &Path, cancelar: &AtomicBool) -> Result<Leitura, String> {
         }
     }
     let bits_usados = olhar_bits.then(|| if ou == 0 { 0 } else { 32 - ou.trailing_zeros() });
-    Ok(Leitura { taxa, bits, bits_usados, mono })
+    Ok(Leitura {
+        taxa,
+        bits,
+        bits_usados,
+        mono,
+    })
 }
 
 /// Os níveis de um arquivo, para calibrar (`audiophile espectro --niveis`).
@@ -529,8 +549,11 @@ fn julgar(r: &mut LaudoArquivo, niveis: &[f64], taxa: f64) {
             topo / 1000.0
         ));
     }
-    let prateleira =
-        if corte.is_none_or(|c| c >= SUSPEITO_ABAIXO_HZ) { achar_prateleira(niveis, nyquist) } else { None };
+    let prateleira = if corte.is_none_or(|c| c >= SUSPEITO_ABAIXO_HZ) {
+        achar_prateleira(niveis, nyquist)
+    } else {
+        None
+    };
     match (corte, prateleira) {
         (Some(c), _) if c < COM_PERDAS_ABAIXO_HZ => {
             r.veredito = Veredito::ComPerdas;
@@ -551,7 +574,11 @@ fn julgar(r: &mut LaudoArquivo, niveis: &[f64], taxa: f64) {
 
 /// Extensões sem perdas: só elas podem ser "FLAC falso" (MP3 de verdade não é).
 pub fn sem_perdas(p: &Path) -> bool {
-    let e = p.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).unwrap_or_default();
+    let e = p
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(str::to_ascii_lowercase)
+        .unwrap_or_default();
     matches!(e.as_str(), "flac" | "wav" | "aiff" | "aif" | "ape" | "wv" | "alac")
 }
 
@@ -561,7 +588,9 @@ pub fn analisar(arquivos: &[PathBuf], tarefas: usize, cancelar: &AtomicBool) -> 
     if alvos.is_empty() {
         return Laudo::default();
     }
-    let pool = rayon::ThreadPoolBuilder::new().num_threads(tarefas.clamp(1, alvos.len())).build();
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(tarefas.clamp(1, alvos.len()))
+        .build();
     let arquivos = match pool {
         Ok(p) => p.install(|| alvos.par_iter().map(|a| analisar_arquivo(a, cancelar)).collect()),
         Err(_) => alvos.iter().map(|a| analisar_arquivo(a, cancelar)).collect(),
@@ -600,7 +629,10 @@ mod testes {
 
     #[test]
     fn degrau_abrupto_vira_corte() {
-        assert!(perto(achar_corte(&niveis(Some(16_000.0), 300.0, 75.0, None), 22_050.0).0, 16_000.0));
+        assert!(perto(
+            achar_corte(&niveis(Some(16_000.0), 300.0, 75.0, None), 22_050.0).0,
+            16_000.0
+        ));
     }
 
     #[test]
@@ -610,12 +642,20 @@ mod testes {
 
     #[test]
     fn queda_suave_nao_e_corte() {
-        assert!(achar_corte(&niveis(None, 300.0, 75.0, Some(12_000.0)), 22_050.0).0.is_none());
+        assert!(
+            achar_corte(&niveis(None, 300.0, 75.0, Some(12_000.0)), 22_050.0)
+                .0
+                .is_none()
+        );
     }
 
     #[test]
     fn filtro_anti_aliasing_perto_do_limite_nao_conta() {
-        assert!(achar_corte(&niveis(Some(21_900.0), 300.0, 75.0, None), 22_050.0).0.is_none());
+        assert!(
+            achar_corte(&niveis(Some(21_900.0), 300.0, 75.0, None), 22_050.0)
+                .0
+                .is_none()
+        );
     }
 
     #[test]
@@ -644,7 +684,9 @@ mod testes {
 
     #[test]
     fn oscilacao_de_musica_alta_nao_vira_degrau() {
-        let lv: Vec<f64> = (0..512).map(|i| 75.0 + if (i / 6) % 2 == 1 { 4.0 } else { -4.0 }).collect();
+        let lv: Vec<f64> = (0..512)
+            .map(|i| 75.0 + if (i / 6) % 2 == 1 { 4.0 } else { -4.0 })
+            .collect();
         assert!(achar_corte(&lv, 22_050.0).0.is_none());
     }
 
@@ -652,7 +694,11 @@ mod testes {
         (0..512)
             .map(|i| {
                 let f = i as f64 * 22_050.0 / 512.0;
-                if f < em { 80.0 - (f - 15_000.0).max(0.0) / 75.0 } else { chao }
+                if f < em {
+                    80.0 - (f - 15_000.0).max(0.0) / 75.0
+                } else {
+                    chao
+                }
             })
             .collect()
     }
@@ -680,7 +726,11 @@ mod testes {
     }
 
     fn la(v: Veredito, rotulo: &str) -> LaudoArquivo {
-        LaudoArquivo { veredito: v, rotulo: rotulo.into(), ..LaudoArquivo::new(Path::new("x")) }
+        LaudoArquivo {
+            veredito: v,
+            rotulo: rotulo.into(),
+            ..LaudoArquivo::new(Path::new("x"))
+        }
     }
 
     #[test]
@@ -696,8 +746,18 @@ mod testes {
         assert!(r.rotulo().contains("2 de 3"), "{}", r.rotulo());
         let mut um = vec![la(Veredito::ComPerdas, "x")];
         um.extend((0..5).map(|_| la(Veredito::Ok, "")));
-        assert_eq!(Laudo { arquivos: um }.veredito(), Veredito::Suspeito, "uma faixa só não condena o álbum");
-        assert_eq!(Laudo { arquivos: vec![la(Veredito::Indeterminado, "")] }.veredito(), Veredito::Indeterminado);
+        assert_eq!(
+            Laudo { arquivos: um }.veredito(),
+            Veredito::Suspeito,
+            "uma faixa só não condena o álbum"
+        );
+        assert_eq!(
+            Laudo {
+                arquivos: vec![la(Veredito::Indeterminado, "")]
+            }
+            .veredito(),
+            Veredito::Indeterminado
+        );
     }
 
     #[test]
@@ -726,7 +786,11 @@ mod testes {
             .map(|i| (0.01 * (i as f64 / taxa * f * std::f64::consts::TAU).sin()) as f32)
             .collect();
         let lv = niveis_de(&mono).unwrap();
-        let (pico, nivel) = lv.iter().copied().enumerate().fold((0, 0.0), |m, (i, v)| if v > m.1 { (i, v) } else { m });
+        let (pico, nivel) = lv
+            .iter()
+            .copied()
+            .enumerate()
+            .fold((0, 0.0), |m, (i, v)| if v > m.1 { (i, v) } else { m });
         assert!(pico.abs_diff(100) <= 1, "{pico}");
         let esperado = nivel_do_db(-40.0 + AJUSTE_DB);
         // a janela perde ~1 dB entre duas faixas (≈1,5 nível)
@@ -750,7 +814,11 @@ mod testes {
         let falso = analisar_arquivo(&flac_ruido(&t.0.join("f.flac"), 4.0, Some(16_000.0)), &nada);
         assert_eq!(falso.veredito, Veredito::ComPerdas, "{falso:?}");
         assert!(falso.rotulo.contains("128"), "{}", falso.rotulo);
-        assert!(falso.corte_hz.is_some_and(|c| c.abs_diff(16_000) < 150), "{:?}", falso.corte_hz);
+        assert!(
+            falso.corte_hz.is_some_and(|c| c.abs_diff(16_000) < 150),
+            "{:?}",
+            falso.corte_hz
+        );
         assert_eq!(falso.niveis.len(), LINHAS);
         let bom = analisar_arquivo(&flac_ruido(&t.0.join("b.flac"), 4.0, None), &nada);
         assert_eq!(bom.veredito, Veredito::Ok, "{bom:?}");
@@ -759,6 +827,10 @@ mod testes {
     #[test]
     fn so_sem_perdas_entram() {
         let nada = AtomicBool::new(false);
-        assert!(analisar(&[PathBuf::from("x.mp3"), PathBuf::from("y.opus")], 2, &nada).arquivos.is_empty());
+        assert!(
+            analisar(&[PathBuf::from("x.mp3"), PathBuf::from("y.opus")], 2, &nada)
+                .arquivos
+                .is_empty()
+        );
     }
 }

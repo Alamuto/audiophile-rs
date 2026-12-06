@@ -23,7 +23,7 @@ pub const EXTENSOES_JUNTO: &[&str] = &[
     "jpg", "jpeg", "png", "webp", "cue", "log", "lrc", "m3u", "m3u8", "txt", "pdf", "accurip", "md5", "sfv", "ffp",
 ];
 
-fn extensao(p: &Path) -> String {
+pub fn extensao(p: &Path) -> String {
     p.extension()
         .and_then(|e| e.to_str())
         .map(str::to_ascii_lowercase)
@@ -102,7 +102,7 @@ pub fn limpar_nome(nome: &str) -> String {
 }
 
 /// Caminho absoluto e comparável: sem `.`/`..` e, no Windows, sem diferença de maiúsculas.
-fn chave(p: &Path) -> String {
+pub(crate) fn chave(p: &Path) -> String {
     let abs = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
     let mut partes: Vec<String> = Vec::new();
     for c in abs.components() {

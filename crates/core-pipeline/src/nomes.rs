@@ -35,7 +35,11 @@ pub fn tem_pastas(padrao: &str) -> bool {
 }
 
 fn segmentos(padrao: &str) -> Vec<&str> {
-    padrao.trim().split(['/', '\\']).filter(|s| !s.trim().is_empty()).collect()
+    padrao
+        .trim()
+        .split(['/', '\\'])
+        .filter(|s| !s.trim().is_empty())
+        .collect()
 }
 
 /// "3/12" → "3".
@@ -45,12 +49,32 @@ fn so_o_numero(v: &str) -> String {
 
 fn valor(campo: &str, t: &Tags, stem: &str) -> Option<String> {
     Some(match campo {
-        "artist" => if t.artista.trim().is_empty() { "Artista desconhecido".into() } else { t.artista.clone() },
-        "albumartist" => {
-            let a = if t.artista_album.trim().is_empty() { &t.artista } else { &t.artista_album };
-            if a.trim().is_empty() { "Artista desconhecido".into() } else { a.clone() }
+        "artist" => {
+            if t.artista.trim().is_empty() {
+                "Artista desconhecido".into()
+            } else {
+                t.artista.clone()
+            }
         }
-        "title" => if t.titulo.trim().is_empty() { stem.into() } else { t.titulo.clone() },
+        "albumartist" => {
+            let a = if t.artista_album.trim().is_empty() {
+                &t.artista
+            } else {
+                &t.artista_album
+            };
+            if a.trim().is_empty() {
+                "Artista desconhecido".into()
+            } else {
+                a.clone()
+            }
+        }
+        "title" => {
+            if t.titulo.trim().is_empty() {
+                stem.into()
+            } else {
+                t.titulo.clone()
+            }
+        }
         "album" => t.album.clone(),
         "date" => t.data.clone(),
         "year" => t.data.chars().take_while(char::is_ascii_digit).take(4).collect(),
@@ -94,7 +118,11 @@ fn formatar(v: &str, spec: &str) -> Option<String> {
         None => (resto, None),
     };
     let zeros = largura_txt.starts_with('0') && largura_txt.len() > 1;
-    let largura: usize = if largura_txt.is_empty() { 0 } else { largura_txt.parse().ok()? };
+    let largura: usize = if largura_txt.is_empty() {
+        0
+    } else {
+        largura_txt.parse().ok()?
+    };
     let numero = !v.is_empty() && v.chars().all(|ch| ch.is_ascii_digit());
     let mut s = if tipo == Some('d') {
         if v.is_empty() {
@@ -129,7 +157,11 @@ fn formatar(v: &str, spec: &str) -> Option<String> {
             '^' => (falta / 2, falta - falta / 2),
             _ => (0, falta),
         };
-        s = format!("{}{s}{}", preencher.to_string().repeat(esq), preencher.to_string().repeat(dir));
+        s = format!(
+            "{}{s}{}",
+            preencher.to_string().repeat(esq),
+            preencher.to_string().repeat(dir)
+        );
     }
     Some(s)
 }
@@ -178,19 +210,32 @@ pub fn alvo(destino: &Path, padrao: &str, tags: &Tags, raiz: Option<&Path>) -> O
     if segs.is_empty() {
         return None;
     }
-    let stem = destino.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let stem = destino
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let partes: Vec<String> = segs.iter().map(|s| aplicar(s, tags, &stem)).collect::<Option<_>>()?;
     let (nome, pastas) = partes.split_last()?;
-    let ext = destino.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
+    let ext = destino
+        .extension()
+        .map(|e| format!(".{}", e.to_string_lossy()))
+        .unwrap_or_default();
     let novo = format!("{}{ext}", limpar_nome(nome));
     if pastas.is_empty() {
         return Some(caber(&destino.with_file_name(novo)));
     }
-    let base = raiz.map(Path::to_path_buf).or_else(|| destino.parent().map(Path::to_path_buf)).unwrap_or_default();
+    let base = raiz
+        .map(Path::to_path_buf)
+        .or_else(|| destino.parent().map(Path::to_path_buf))
+        .unwrap_or_default();
     let mut p = base;
     for f in pastas {
         let limpo = f.trim_matches([' ', '.', '_']);
-        p.push(if limpo.is_empty() { PASTA_DESCONHECIDA.to_owned() } else { limpar_nome(f) });
+        p.push(if limpo.is_empty() {
+            PASTA_DESCONHECIDA.to_owned()
+        } else {
+            limpar_nome(f)
+        });
     }
     Some(caber(&p.join(novo)))
 }
@@ -206,8 +251,14 @@ fn caber_em(p: &Path, limite: usize, windows: bool) -> PathBuf {
     if !windows || total <= limite {
         return p.to_path_buf();
     }
-    let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    let ext = p.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
+    let stem = p
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let ext = p
+        .extension()
+        .map(|e| format!(".{}", e.to_string_lossy()))
+        .unwrap_or_default();
     let n = stem.chars().count();
     let sobra = total - limite;
     let Some(manter) = n.checked_sub(sobra + 7).filter(|&m| m >= 12) else {
@@ -225,8 +276,14 @@ pub fn sem_colisao(alvo: &Path, reaproveitar: Option<&Path>) -> PathBuf {
     if livre(alvo) {
         return alvo.to_path_buf();
     }
-    let stem = alvo.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    let ext = alvo.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
+    let stem = alvo
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let ext = alvo
+        .extension()
+        .map(|e| format!(".{}", e.to_string_lossy()))
+        .unwrap_or_default();
     (2..)
         .map(|n| alvo.with_file_name(format!("{stem} ({n}){ext}")))
         .find(|p| livre(p))
@@ -238,7 +295,13 @@ mod testes {
     use super::*;
 
     fn tags() -> Tags {
-        Tags { titulo: "Time".into(), artista: "Pink Floyd".into(), album: "DSOTM".into(), data: "1973-03-01".into(), ..Default::default() }
+        Tags {
+            titulo: "Time".into(),
+            artista: "Pink Floyd".into(),
+            album: "DSOTM".into(),
+            data: "1973-03-01".into(),
+            ..Default::default()
+        }
     }
 
     fn a(destino: &str, padrao: &str, t: &Tags) -> Option<PathBuf> {
@@ -247,9 +310,18 @@ mod testes {
 
     #[test]
     fn basico_e_extensao() {
-        assert_eq!(a("/x/musica.opus", "{artist} - {title}", &tags()), Some(PathBuf::from("/x/Pink Floyd - Time.opus")));
-        assert_eq!(a("/x/musica.flac", "{title}", &tags()).unwrap().extension().unwrap(), "flac");
-        assert_eq!(a("/x/m.opus", "{year} {title}", &tags()), Some(PathBuf::from("/x/1973 Time.opus")));
+        assert_eq!(
+            a("/x/musica.opus", "{artist} - {title}", &tags()),
+            Some(PathBuf::from("/x/Pink Floyd - Time.opus"))
+        );
+        assert_eq!(
+            a("/x/musica.flac", "{title}", &tags()).unwrap().extension().unwrap(),
+            "flac"
+        );
+        assert_eq!(
+            a("/x/m.opus", "{year} {title}", &tags()),
+            Some(PathBuf::from("/x/1973 Time.opus"))
+        );
     }
 
     #[test]
@@ -270,15 +342,28 @@ mod testes {
     fn numeros_e_formatos() {
         let mut t = tags();
         t.faixa = "3".into();
-        assert_eq!(a("/x/m.opus", "{track:02d} - {title}", &t), Some(PathBuf::from("/x/03 - Time.opus")));
+        assert_eq!(
+            a("/x/m.opus", "{track:02d} - {title}", &t),
+            Some(PathBuf::from("/x/03 - Time.opus"))
+        );
         t.faixa = "3/12".into();
-        assert_eq!(a("/x/m.opus", "{track} - {title}", &t), Some(PathBuf::from("/x/3 - Time.opus")));
+        assert_eq!(
+            a("/x/m.opus", "{track} - {title}", &t),
+            Some(PathBuf::from("/x/3 - Time.opus"))
+        );
         t.faixa = String::new();
-        assert_eq!(a("/x/m.opus", "{track:02d}{title}", &t), Some(PathBuf::from("/x/Time.opus")));
+        assert_eq!(
+            a("/x/m.opus", "{track:02d}{title}", &t),
+            Some(PathBuf::from("/x/Time.opus"))
+        );
         assert_eq!(formatar("Time", ">6"), Some("  Time".into()));
         assert_eq!(formatar("Time", ".2"), Some("Ti".into()));
         assert_eq!(formatar("7", "03d"), Some("007".into()));
-        assert_eq!(formatar("Lado A", "02d"), Some("Lado A".into()), "texto com d fica como está");
+        assert_eq!(
+            formatar("Lado A", "02d"),
+            Some("Lado A".into()),
+            "texto com d fica como está"
+        );
         assert_eq!(aplicar("{{literal}}", &t, ""), Some("{literal}".into()));
     }
 
@@ -287,7 +372,13 @@ mod testes {
         let mut t = tags();
         t.artista = "AC/DC".into();
         t.album = String::new();
-        let p = alvo(Path::new("/x/sub/m.opus"), "{artist}/{album}/{title}", &t, Some(Path::new("/saida"))).unwrap();
+        let p = alvo(
+            Path::new("/x/sub/m.opus"),
+            "{artist}/{album}/{title}",
+            &t,
+            Some(Path::new("/saida")),
+        )
+        .unwrap();
         assert_eq!(p, PathBuf::from("/saida/AC_DC/Desconhecido/Time.opus"));
         assert!(tem_pastas("{artist}\\{title}") && !tem_pastas("{artist} - {title}"));
     }
@@ -300,7 +391,10 @@ mod testes {
         assert!(c.to_string_lossy().chars().count() <= CAMINHO_MAX, "{}", c.display());
         assert!(c.file_stem().unwrap().to_string_lossy().contains('~'));
         assert_eq!(caber_em(&p, CAMINHO_MAX, false), p);
-        assert_eq!(caber_em(Path::new("C:/curto.opus"), CAMINHO_MAX, true), PathBuf::from("C:/curto.opus"));
+        assert_eq!(
+            caber_em(Path::new("C:/curto.opus"), CAMINHO_MAX, true),
+            PathBuf::from("C:/curto.opus")
+        );
     }
 
     #[test]
@@ -310,7 +404,11 @@ mod testes {
         assert_eq!(sem_colisao(&alvo, None), alvo);
         std::fs::write(&alvo, b"x").unwrap();
         assert_eq!(sem_colisao(&alvo, None), t.0.join("musica (2).mp3"));
-        assert_eq!(sem_colisao(&alvo, Some(&alvo)), alvo, "a saída anterior da mesma música");
+        assert_eq!(
+            sem_colisao(&alvo, Some(&alvo)),
+            alvo,
+            "a saída anterior da mesma música"
+        );
         std::fs::write(t.0.join("musica (2).mp3"), b"x").unwrap();
         assert_eq!(sem_colisao(&alvo, None), t.0.join("musica (3).mp3"));
     }

@@ -126,7 +126,9 @@ pub fn trocar(entradas: &mut Vec<Vec<u8>>, chave_: &str, novos: &[String]) -> bo
     }
     let pos = entradas.iter().position(|e| chave(e).eq_ignore_ascii_case(chave_));
     entradas.retain(|e| !chave(e).eq_ignore_ascii_case(chave_));
-    let novas = novos.iter().map(|v| format!("{}={v}", chave_.to_ascii_uppercase()).into_bytes());
+    let novas = novos
+        .iter()
+        .map(|v| format!("{}={v}", chave_.to_ascii_uppercase()).into_bytes());
     let pos = pos.unwrap_or(entradas.len()).min(entradas.len());
     entradas.splice(pos..pos, novas);
     true
@@ -224,7 +226,12 @@ mod testes {
 
     #[test]
     fn trocar_mantem_a_ordem_e_o_resto() {
-        let mut v = vec![e("TITLE=Um"), e("genre=Indie Rock"), e("GENRE=Vocal"), e("TRACKNUMBER=09")];
+        let mut v = vec![
+            e("TITLE=Um"),
+            e("genre=Indie Rock"),
+            e("GENRE=Vocal"),
+            e("TRACKNUMBER=09"),
+        ];
         assert_eq!(valores(&v, "Genre"), ["Indie Rock", "Vocal"]);
         assert!(trocar(&mut v, "GENRE", &["Alternative".into()]));
         assert_eq!(v, [e("TITLE=Um"), e("GENRE=Alternative"), e("TRACKNUMBER=09")]);

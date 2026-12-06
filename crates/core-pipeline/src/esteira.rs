@@ -2,8 +2,8 @@
 //!
 //! Síncrono de propósito: quem chama (o motor, numa thread própria) decide quando andar. Cada passo relê o
 //! pedido do banco, então fechar o app no meio não perde nada: ao abrir, [`Esteira::retomar`] continua de
-//! onde parou. Passos que ainda não existem (conversão, R4.4; sincronização, R5) deixam o pedido parado
-//! no estado em que chegou, e a retomada o pega quando o passo existir.
+//! onde parou. Passos que ainda não existem (busca, R4.6; sincronização, R5) deixam o pedido parado no
+//! estado em que chegou, e a retomada o pega quando o passo existir.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -47,6 +47,12 @@ pub struct Ajustes {
     pub organizar_arquivos: bool,
     /// Gêneros pelo mapa compartilhado com o Dopamine.
     pub organizar_generos: bool,
+    /// Saída em Opus (o que vai para o celular). Sem ela, o pedido espera em "Convertendo".
+    pub prontos: Option<PathBuf>,
+    /// Taxa do Opus nos prontos.
+    pub taxa_opus: String,
+    /// Capa embutida reduzida para caber nisto (0 = como está).
+    pub capa_max: u32,
 }
 
 impl Ajustes {
@@ -62,6 +68,9 @@ impl Ajustes {
             quarentena_flac_falso: false,
             organizar_arquivos: true,
             organizar_generos: true,
+            prontos: None,
+            taxa_opus: "160k".into(),
+            capa_max: 600,
         }
     }
 }
@@ -435,7 +444,8 @@ impl Esteira {
                 Estado::Novo => self.passo_novo(&p)?,
                 Estado::Verificando => self.passo_verificar(&p)?,
                 Estado::Importando => self.passo_importar(&p)?,
-                // conversão (R4.4), busca e download (R4.6), sincronização (R5)
+                Estado::Convertendo => self.passo_converter(&p)?,
+                // busca e download (R4.6), sincronização (R5)
                 _ => return Ok(()),
             }
             let depois = self.pedidos.obter(id)?.map(|p| p.estado);
@@ -577,7 +587,9 @@ impl Esteira {
         let tarefas = self.ajustes.tarefas;
         let cancelar = Arc::clone(&self.controle.cancelar);
         let analisador = &self.analisador;
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| analisador(arquivos_, tarefas, &cancelar)));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            analisador(arquivos_, tarefas, &cancelar)
+        }));
         let laudo = match r {
             Ok(Ok(l)) => l,
             Ok(Err(e)) => {
@@ -610,8 +622,13 @@ impl Esteira {
             let atual = self.exigir(&p.id)?;
             let movido = self.quarentena(&atual)?;
             let resumo = json!({ "veredito": v.chave(), "rotulo": rotulo, "notas": notas });
-            self.pedidos
-                .mover_com(&p.id, Estado::Quarentena, &format!("FLAC falso: {rotulo}"), &resumo, None)?;
+            self.pedidos.mover_com(
+                &p.id,
+                Estado::Quarentena,
+                &format!("FLAC falso: {rotulo}"),
+                &resumo,
+                None,
+            )?;
             self.notificar("FLAC falso em quarentena", &texto);
             if let Some(m) = movido {
                 self.log(format!("{}: movido para {}", p.titulo, m.display()));
@@ -762,6 +779,120 @@ impl Esteira {
 }
 
 impl Esteira {
+    /// Converte o álbum (ou as faixas do pedido) da coleção para os prontos, em Opus com ReplayGain e a
+    /// capa reduzida, como o Audiophile em Python. O caminho dentro dos prontos espelha o da coleção.
+    fn passo_converter(&mut self, p: &Pedido) -> Res<()> {
+        use crate::conversao::{arquivo, formatos, lote, plano};
+        let Some(prontos) = self.ajustes.prontos.clone() else {
+            // espera: a retomada converte quando a pasta for escolhida
+            self.log(format!("{}: sem pasta de prontos, a conversão espera", p.titulo));
+            return Ok(());
+        };
+        let colecao = self.ajustes.colecao.clone();
+        if dentro_de(&prontos, &colecao) || dentro_de(&colecao, &prontos) {
+            self.pedidos.falhar(
+                &p.id,
+                "a pasta de prontos e a coleção não podem ficar uma dentro da outra",
+            )?;
+            return Ok(());
+        }
+        let Some(album) = p.pasta_album.clone() else {
+            self.pedidos
+                .falhar(&p.id, "o pedido não diz onde o álbum ficou na coleção")?;
+            return Ok(());
+        };
+        let fora = |f: &Path| {
+            let rel = f.strip_prefix(&colecao).unwrap_or(f);
+            rel.starts_with(organizar::SUBSTITUIDOS) || rel.starts_with(QUARENTENA)
+        };
+        let aceito = |f: &Path| formatos::EXTENSOES_ORIGEM.contains(&arquivos::extensao(f).as_str());
+        let mut fontes: Vec<PathBuf> = if p.tipo == Tipo::Faixas {
+            p.arquivos
+                .iter()
+                .filter(|f| f.is_file() && aceito(f))
+                .cloned()
+                .collect()
+        } else {
+            plano::arquivos(&album, formatos::EXTENSOES_ORIGEM, true, None)
+        };
+        fontes.retain(|f| !fora(f) && dentro_de(f, &colecao));
+        fontes.sort();
+        if fontes.is_empty() {
+            self.pedidos
+                .falhar(&p.id, &format!("nenhum arquivo de áudio em {}", album.display()))?;
+            return Ok(());
+        }
+        let opus = formatos::resolver("opus").expect("o Opus está na tabela");
+        let (pares, _) = plano::pares(&colecao, &prontos, &fontes, opus.ext);
+        let mut op = arquivo::Opcoes::new(opus);
+        op.taxa = Some(self.ajustes.taxa_opus.clone()).filter(|t| !t.trim().is_empty());
+        op.capa_max = self.ajustes.capa_max;
+        op.replaygain = true;
+        let aj = lote::Ajustes {
+            tarefas: self.ajustes.tarefas.clamp(1, 8),
+            capa_de_pasta: false,
+            playlists: false,
+            recursivo: true,
+            orfaos: lote::Orfaos::Listar,
+        };
+        let cancelar = Arc::clone(&self.controle.cancelar);
+        let r = lote::rodar(&pares, &op, &aj, &colecao, &prontos, &cancelar, &|_| {});
+        if self.cancelado() || r.cancelado {
+            return Ok(());
+        }
+        let mut saidas: Vec<PathBuf> = r
+            .resultados
+            .iter()
+            .filter(|x| matches!(x.status, arquivo::Status::Ok | arquivo::Status::Pulado))
+            .filter_map(|x| x.destino.strip_prefix(&prontos).ok().map(Path::to_path_buf))
+            .collect();
+        saidas.sort();
+        saidas.dedup();
+        let falhas: Vec<Value> = r
+            .falhas()
+            .take(50)
+            .map(|x| {
+                let nome = x
+                    .origem
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                json!({ "arquivo": nome, "erro": x.mensagem })
+            })
+            .collect();
+        let laudo = json!({
+            "ok": r.ok,
+            "pulados": r.pulados,
+            "falhas": falhas,
+            "segundos": (r.segundos * 10.0).round() / 10.0,
+            "bytes_origem": r.bytes_origem,
+            "bytes_saida": r.bytes_saida,
+            "replaygain_faixas": r.faixas_replaygain,
+            "replaygain_albuns": r.albuns_replaygain,
+            "orfaos": r.orfaos.len(),
+            "avisos": r.avisos,
+        });
+        self.juntar_laudo(&p.id, "conversao", laudo)?;
+        self.pedidos.alterar(
+            &p.id,
+            &Mudar {
+                saidas: Some(saidas.clone()),
+                ..Default::default()
+            },
+        )?;
+        for w in &r.avisos {
+            self.log(format!("{}: {w}", p.titulo));
+        }
+        if r.falhas > 0 {
+            self.pedidos
+                .falhar(&p.id, &format!("{} arquivo(s) não converteram", r.falhas))?;
+            return Ok(());
+        }
+        self.pedidos
+            .mover(&p.id, Estado::Pronto, &format!("{} arquivo(s) em Opus", saidas.len()))?;
+        Ok(())
+    }
+
     /// Troca de versão (R4.6 marca o pedido com `substitui`, relativo à coleção, e `substitui_arquivos`):
     /// a versão antiga sai para `_substituidos`. Só as faixas dela, se a pasta tiver outros álbuns.
     /// Devolve se tirou alguma coisa. Falha aqui não impede a importação: vai para o registro.
@@ -782,7 +913,11 @@ impl Esteira {
             .unwrap_or_default();
         let agora = jiff::Timestamp::now();
         let r = if !faixas.is_empty() && crate::substituir::outro_audio(&antigo, &faixas) {
-            let nome = laudo.get("substitui_nome").and_then(Value::as_str).unwrap_or(rel).to_owned();
+            let nome = laudo
+                .get("substitui_nome")
+                .and_then(Value::as_str)
+                .unwrap_or(rel)
+                .to_owned();
             crate::substituir::aposentar_arquivos(&faixas, &colecao, &nome, agora)
         } else {
             crate::substituir::aposentar_album(&antigo, &colecao, agora)
@@ -824,8 +959,17 @@ impl Esteira {
         if let Some(s) = soltas
             && !trocados.is_empty()
         {
-            let novos: Vec<PathBuf> = s.iter().map(|f| trocados.get(f).cloned().unwrap_or_else(|| f.clone())).collect();
-            self.pedidos.alterar(&p.id, &Mudar { arquivos: Some(novos), ..Default::default() })?;
+            let novos: Vec<PathBuf> = s
+                .iter()
+                .map(|f| trocados.get(f).cloned().unwrap_or_else(|| f.clone()))
+                .collect();
+            self.pedidos.alterar(
+                &p.id,
+                &Mudar {
+                    arquivos: Some(novos),
+                    ..Default::default()
+                },
+            )?;
         }
         for problema in &rel.problemas {
             self.log(format!("{}: {problema}", p.titulo));
@@ -920,7 +1064,7 @@ mod testes {
         let d = a.album(&a.recebidos(), "(1993) Álbum", 2);
         let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
         a.e.andar(&p.id);
-        // a conversão chega na R4.4: o pedido espera em Convertendo
+        // sem pasta de prontos: o pedido espera em Convertendo
         assert_eq!(
             a.linha(&p.id),
             [
@@ -938,6 +1082,33 @@ mod testes {
         assert_eq!(p.laudo["integridade"]["conferidos"], 2);
         assert!(!d.exists());
         assert!(p.destino.is_some());
+        drop(a.t);
+    }
+
+    #[test]
+    fn converte_para_os_prontos_e_fica_pronto() {
+        let mut a = Amb::new("est-converter");
+        let d = a.album(&a.recebidos(), "Fulano - Disco", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Convertendo, "sem prontos, espera");
+        let prontos = a.t.0.join("prontos");
+        let mut aj = a.e.ajustes().clone();
+        aj.prontos = Some(a.colecao().join("dentro"));
+        a.e.trocar_ajustes(aj.clone());
+        a.e.andar(&p.id);
+        assert_eq!(a.estado(&p.id), Estado::Erro, "prontos dentro da coleção");
+        aj.prontos = Some(prontos.clone());
+        a.e.trocar_ajustes(aj);
+        a.e.tentar_de_novo(&p.id).unwrap();
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Pronto, "{:?}", q.erro);
+        let rel = PathBuf::from("Fulano - Disco");
+        assert_eq!(q.saidas, [rel.join("01.opus"), rel.join("02.opus")]);
+        assert!(prontos.join(&q.saidas[0]).is_file());
+        assert_eq!(q.laudo["conversao"]["ok"], 2);
+        assert!(!prontos.join(QUARENTENA).exists());
         drop(a.t);
     }
 
@@ -1102,13 +1273,19 @@ mod testes {
         e.ajustes.quarentena_flac_falso = quarentena;
         let avisos: Avisos = Arc::default();
         let a2 = Arc::clone(&avisos);
-        e.ao_avisar(Box::new(move |titulo, texto, _| a2.lock().unwrap().push((titulo.into(), texto.into()))));
+        e.ao_avisar(Box::new(move |titulo, texto, _| {
+            a2.lock().unwrap().push((titulo.into(), texto.into()))
+        }));
         (Amb { t, e }, avisos)
     }
 
     #[test]
     fn flac_falso_so_avisa_com_a_quarentena_desligada() {
-        let (mut a, avisos) = com_detector("esp-avisa", falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"), false);
+        let (mut a, avisos) = com_detector(
+            "esp-avisa",
+            falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"),
+            false,
+        );
         let d = a.album(&a.recebidos(), "Disco", 2);
         let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
         a.e.andar(&p.id);
@@ -1121,7 +1298,11 @@ mod testes {
 
     #[test]
     fn flac_falso_com_quarentena_segura_o_album_com_laudo() {
-        let (mut a, avisos) = com_detector("esp-quar", falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"), true);
+        let (mut a, avisos) = com_detector(
+            "esp-quar",
+            falso(Veredito::ComPerdas, "provável MP3 128–256 kbps"),
+            true,
+        );
         let d = a.album(&a.recebidos(), "Disco", 2);
         let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
         a.e.andar(&p.id);
@@ -1132,7 +1313,13 @@ mod testes {
         assert!(q.pasta_fonte.unwrap().starts_with(a.colecao().join(QUARENTENA)));
         assert!(!d.exists());
         assert_eq!(q.laudo["espectro"]["veredito"], "com_perdas");
-        assert!(avisos.lock().unwrap().iter().any(|(t, _)| t == "FLAC falso em quarentena"));
+        assert!(
+            avisos
+                .lock()
+                .unwrap()
+                .iter()
+                .any(|(t, _)| t == "FLAC falso em quarentena")
+        );
         // o usuário decide usar mesmo assim
         a.e.aceitar_quarentena(&p.id).unwrap();
         a.e.andar(&p.id);
@@ -1183,8 +1370,14 @@ mod testes {
         assert_eq!(q.estado, Estado::Quarentena, "{:?}", q.erro);
         assert_eq!(q.laudo["espectro"]["veredito"], "com_perdas");
         assert!(q.laudo["espectro"]["rotulo"].as_str().unwrap().contains("2 de 2"));
-        assert_eq!(q.laudo["espectro"]["arquivos"][0]["niveis"].as_array().unwrap().len(), espectro::LINHAS);
-        assert_eq!(q.laudo["espectro"]["arquivos"][0]["caminho"], "01.flac", "relativo à pasta do álbum");
+        assert_eq!(
+            q.laudo["espectro"]["arquivos"][0]["niveis"].as_array().unwrap().len(),
+            espectro::LINHAS
+        );
+        assert_eq!(
+            q.laudo["espectro"]["arquivos"][0]["caminho"], "01.flac",
+            "relativo à pasta do álbum"
+        );
         let ultimo = a.e.pedidos.linha_do_tempo(&p.id).unwrap().pop().unwrap();
         assert!(ultimo.motivo.contains("FLAC falso"));
     }
@@ -1192,8 +1385,14 @@ mod testes {
     #[test]
     fn detector_quebrado_nao_derruba_a_esteira() {
         for (nome, d) in [
-            ("esp-erro", Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| Err("falhou".to_string())) as Analisador),
-            ("esp-panico", Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| panic!("falhou"))),
+            (
+                "esp-erro",
+                Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| Err("falhou".to_string())) as Analisador,
+            ),
+            (
+                "esp-panico",
+                Box::new(|_: &[PathBuf], _: usize, _: &AtomicBool| panic!("falhou")),
+            ),
         ] {
             let (mut a, _) = com_detector(nome, d, true);
             let d = a.album(&a.recebidos(), "Disco", 1);
@@ -1203,7 +1402,6 @@ mod testes {
             assert!(a.e.registro.iter().any(|l| l.contains("análise espectral falhou")));
         }
     }
-
 
     // Importação organizada (`HubOrganizeTests` do Python) ------------------------------------------
 
@@ -1220,7 +1418,10 @@ mod testes {
     fn cue_recebido_chega_em_faixas() {
         // sem ffmpeg: a imagem em WAV é dividida por dentro
         let Amb { t, e } = Amb::new("org-est-cue");
-        let mut a = Amb { t, e: e.com_ffmpeg(|| None) };
+        let mut a = Amb {
+            t,
+            e: e.com_ffmpeg(|| None),
+        };
         let d = a.recebidos().join("Banda - Disco");
         crate::testes_comuns::wav(&d.join("disco.wav"), 44_100, 2, 16, &seno(5.0));
         let cue = "PERFORMER \"Banda\"
@@ -1257,7 +1458,8 @@ FILE \"disco.wav\" WAVE
         let velho = a.album(&a.colecao(), "Banda - Disco (128k)", 2);
         let d = a.album(&a.recebidos(), "Banda - Disco [FLAC]", 2);
         let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
-        a.e.juntar_laudo(&p.id, "substitui", json!("Banda - Disco (128k)")).unwrap();
+        a.e.juntar_laudo(&p.id, "substitui", json!("Banda - Disco (128k)"))
+            .unwrap();
         a.e.andar(&p.id);
         let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
         assert_eq!(q.estado, Estado::Convertendo, "{:?}", q.erro);
@@ -1296,5 +1498,4 @@ FILE \"disco.wav\" WAVE
         assert_eq!(q.arquivos[0].extension().unwrap(), "wav");
         assert!(q.laudo.get("importacao").is_none());
     }
-
 }

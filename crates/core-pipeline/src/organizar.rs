@@ -23,7 +23,7 @@ use serde::Serialize;
 
 use crate::arquivos::{self, limpar_nome, parcial_ou_lixo};
 use crate::cue::{self, Cue};
-use crate::flac::{self, EscritorFlac, ErroRegravar, Imagem};
+use crate::flac::{self, ErroRegravar, EscritorFlac, Imagem};
 
 /// Pasta (dentro da coleção) dos originais trocados por FLAC.
 pub const SUBSTITUIDOS: &str = "_substituidos";
@@ -122,7 +122,10 @@ fn substituidos(colecao: &Path, album: &Path, id: &str) -> PathBuf {
     let nome = if arquivos::mesmo_lugar(album, colecao) {
         "avulsas".to_owned()
     } else {
-        album.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+        album
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default()
     };
     colecao.join(SUBSTITUIDOS).join(format!("{nome} ({id})"))
 }
@@ -130,7 +133,10 @@ fn substituidos(colecao: &Path, album: &Path, id: &str) -> PathBuf {
 /// Tira da frente sem apagar: vai para `_substituidos`, com o caminho relativo ao álbum.
 fn deixar_de_lado(c: &Ctx<'_>, p: &Path) -> std::io::Result<()> {
     let base = substituidos(c.colecao, c.album, c.id);
-    let rel = p.strip_prefix(c.album).map(Path::to_path_buf).unwrap_or_else(|_| PathBuf::from(p.file_name().unwrap_or_default()));
+    let rel = p
+        .strip_prefix(c.album)
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|_| PathBuf::from(p.file_name().unwrap_or_default()));
     let mut destino = base.join(&rel);
     if let Some(d) = destino.parent() {
         std::fs::create_dir_all(d)?;
@@ -146,27 +152,47 @@ fn dentro_de_trabalho(c: &Ctx<'_>, p: &Path) -> bool {
     parcial_ou_lixo(rel) || p.strip_prefix(c.colecao).is_ok_and(|r| r.starts_with(SUBSTITUIDOS))
 }
 
-/// Comentários e imagens de uma fonte qualquer, já com as chaves do Vorbis (via `lofty`).
+/// Comentários e imagens de uma fonte qualquer, com as chaves do Vorbis: de FLAC e Opus, as linhas como
+/// estão; dos outros formatos, pelo `lofty`.
 pub fn tags_da_fonte(p: &Path) -> (Vec<(String, String)>, Vec<Imagem>) {
     use lofty::file::TaggedFileExt;
-    let Ok(f) = lofty::read_from_path(p) else {
-        return Default::default();
+    // FLAC e Opus: as linhas do comentário como estão (o lofty descarta as chaves que não conhece)
+    let linhas = match crate::arquivos::extensao(p).as_str() {
+        "flac" => core_library::flac_comentario::ler(p).ok(),
+        "opus" => crate::ogg::ler_tags(p).ok().map(|t| t.linhas),
+        _ => None,
     };
-    let Some(tag) = f.primary_tag().or_else(|| f.first_tag()) else {
-        return Default::default();
-    };
+    let lido = lofty::read_from_path(p).ok();
+    let tag = lido.as_ref().and_then(|f| f.primary_tag().or_else(|| f.first_tag()));
     let imagens = tag
-        .pictures()
-        .iter()
-        .map(|pic| Imagem {
-            tipo: u32::from(pic.pic_type().as_u8()),
-            mime: pic.mime_type().map_or("image/jpeg", |m| m.as_str()).to_owned(),
-            descricao: pic.description().unwrap_or_default().to_owned(),
-            dados: pic.data().to_vec(),
+        .map(|tag| {
+            tag.pictures()
+                .iter()
+                .map(|pic| Imagem {
+                    tipo: u32::from(pic.pic_type().as_u8()),
+                    mime: pic.mime_type().map_or("image/jpeg", |m| m.as_str()).to_owned(),
+                    descricao: pic.description().unwrap_or_default().to_owned(),
+                    dados: pic.data().to_vec(),
+                })
+                .collect()
         })
-        .collect();
-    let vc: lofty::ogg::tag::VorbisComments = tag.clone().into();
-    let comentarios = vc.items().map(|(k, v)| (k.to_owned(), v.to_owned())).collect();
+        .unwrap_or_default();
+    let comentarios = match linhas {
+        Some(l) => l
+            .iter()
+            .filter_map(|l| {
+                let t = String::from_utf8_lossy(l);
+                let (k, v) = t.split_once('=')?;
+                (!k.eq_ignore_ascii_case("METADATA_BLOCK_PICTURE")).then(|| (k.to_owned(), v.to_owned()))
+            })
+            .collect(),
+        None => tag
+            .map(|tag| {
+                let vc: lofty::ogg::tag::VorbisComments = tag.clone().into();
+                vc.items().map(|(k, v)| (k.to_owned(), v.to_owned())).collect()
+            })
+            .unwrap_or_default(),
+    };
     (comentarios, imagens)
 }
 
@@ -195,20 +221,49 @@ fn ffmpeg_para_flac(
                 a.extend([os("-to"), os(&format!("{f:.6}"))]);
             }
         }
-        a.extend([os("-map"), os("0:a:0"), os("-map_metadata"), os(if tags.is_some() { "-1" } else { "0" })]);
+        a.extend([
+            os("-map"),
+            os("0:a:0"),
+            os("-map_metadata"),
+            os(if tags.is_some() { "-1" } else { "0" }),
+        ]);
         if tags.is_none() {
-            a.extend([os("-map"), os("0:v?"), os("-c:v"), os("copy"), os("-disposition:v"), os("attached_pic")]);
+            a.extend([
+                os("-map"),
+                os("0:v?"),
+                os("-c:v"),
+                os("copy"),
+                os("-disposition:v"),
+                os("attached_pic"),
+            ]);
         }
         if dsd {
-            let filtro = if sem_soxr { "aresample=88200" } else { "aresample=88200:resampler=soxr:precision=28" };
-            a.extend([os("-af"), os(filtro), os("-sample_fmt"), os("s32"), os("-bits_per_raw_sample"), os("24")]);
+            let filtro = if sem_soxr {
+                "aresample=88200"
+            } else {
+                "aresample=88200:resampler=soxr:precision=28"
+            };
+            a.extend([
+                os("-af"),
+                os(filtro),
+                os("-sample_fmt"),
+                os("s32"),
+                os("-bits_per_raw_sample"),
+                os("24"),
+            ]);
         }
         for (k, v) in tags.unwrap_or_default() {
             if !v.is_empty() {
                 a.extend([os("-metadata"), os(&format!("{k}={v}"))]);
             }
         }
-        a.extend([os("-c:a"), os("flac"), os("-compression_level"), os("8"), parcial.as_os_str().to_owned()]);
+        a.extend([
+            os("-c:a"),
+            os("flac"),
+            os("-compression_level"),
+            os("8"),
+            parcial.as_os_str().to_owned(),
+        ]);
         a
     };
     let tentativa = |sem_soxr: bool| -> Result<(i32, String), ErroRegravar> {
@@ -231,7 +286,11 @@ fn ffmpeg_para_flac(
     if codigo != 0 || tamanho == 0 {
         limpar();
         let linha = crate::ffmpeg::linha_de_erro(&err);
-        return Err(ErroRegravar::Falhou(if linha.is_empty() { format!("ffmpeg saiu com código {codigo}") } else { linha }));
+        return Err(ErroRegravar::Falhou(if linha.is_empty() {
+            format!("ffmpeg saiu com código {codigo}")
+        } else {
+            linha
+        }));
     }
     std::fs::rename(&parcial, destino).inspect_err(|_| limpar())?;
     Ok(())
@@ -247,7 +306,11 @@ fn le_por_dentro(p: &Path) -> bool {
 
 fn tags_da_faixa(cue: &Cue, i: usize) -> Vec<(String, String)> {
     let f = &cue.faixas[i];
-    let artista = if f.interprete.is_empty() { &cue.interprete } else { &f.interprete };
+    let artista = if f.interprete.is_empty() {
+        &cue.interprete
+    } else {
+        &f.interprete
+    };
     vec![
         ("TITLE".into(), f.titulo.clone()),
         ("ARTIST".into(), artista.clone()),
@@ -263,7 +326,9 @@ fn tags_da_faixa(cue: &Cue, i: usize) -> Vec<(String, String)> {
 /// Divide a imagem lendo uma vez só, do começo ao fim: cada amostra vai para a faixa em que cai.
 fn dividir_por_dentro(c: &Ctx<'_>, imagem: &Path, cue: &Cue, saidas: &[PathBuf]) -> Result<(), ErroRegravar> {
     let mut dec = Decodificador::abrir(imagem).map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
-    let bits = dec.bits.ok_or_else(|| ErroRegravar::Falhou("a imagem não é sem perdas".into()))?;
+    let bits = dec
+        .bits
+        .ok_or_else(|| ErroRegravar::Falhou("a imagem não é sem perdas".into()))?;
     let canais = dec.canais.max(1);
     let inicios: Vec<u64> = cue.faixas.iter().map(|f| f.inicio_em(dec.taxa)).collect();
     if inicios.windows(2).any(|w| w[1] <= w[0]) {
@@ -282,7 +347,9 @@ fn dividir_por_dentro(c: &Ctx<'_>, imagem: &Path, cue: &Cue, saidas: &[PathBuf])
             return Err(ErroRegravar::Cancelado);
         }
         buf.clear();
-        let n = dec.ler_inteiro(&mut buf).map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
+        let n = dec
+            .ler_inteiro(&mut buf)
+            .map_err(|e| ErroRegravar::Falhou(e.to_string()))?;
         if n == 0 {
             break;
         }
@@ -304,7 +371,14 @@ fn dividir_por_dentro(c: &Ctx<'_>, imagem: &Path, cue: &Cue, saidas: &[PathBuf])
                 let w = if saidas[i].is_file() {
                     None
                 } else {
-                    Some(EscritorFlac::novo(&saidas[i], dec.taxa, canais, bits, &tags_da_faixa(cue, i), &[])?)
+                    Some(EscritorFlac::novo(
+                        &saidas[i],
+                        dec.taxa,
+                        canais,
+                        bits,
+                        &tags_da_faixa(cue, i),
+                        &[],
+                    )?)
                 };
                 atual = Some((i, w));
             }
@@ -343,7 +417,10 @@ fn dividir_cues(c: &mut Ctx<'_>) -> HashSet<PathBuf> {
         if dentro_de_trabalho(c, &caminho) {
             continue;
         }
-        let nome = caminho.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let nome = caminho
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
         let mut folha = match cue::ler(&caminho) {
             Ok(f) => f,
             Err(e) => {
@@ -360,7 +437,11 @@ fn dividir_cues(c: &mut Ctx<'_>) -> HashSet<PathBuf> {
             .faixas
             .iter()
             .map(|f| {
-                let titulo = if f.titulo.trim().is_empty() { format!("Faixa {}", f.numero) } else { f.titulo.clone() };
+                let titulo = if f.titulo.trim().is_empty() {
+                    format!("Faixa {}", f.numero)
+                } else {
+                    f.titulo.clone()
+                };
                 pasta.join(format!("{:02} - {}.flac", f.numero, limpar_nome(&titulo)))
             })
             .collect();
@@ -373,7 +454,13 @@ fn dividir_cues(c: &mut Ctx<'_>) -> HashSet<PathBuf> {
                     continue;
                 }
                 let fim = folha.faixas.get(i + 1).map(|p| p.inicio_s());
-                r = ffmpeg_para_flac(c, &imagem, &saidas[i], Some((f.inicio_s(), fim)), Some(&tags_da_faixa(&folha, i)));
+                r = ffmpeg_para_flac(
+                    c,
+                    &imagem,
+                    &saidas[i],
+                    Some((f.inicio_s(), fim)),
+                    Some(&tags_da_faixa(&folha, i)),
+                );
                 if r.is_err() {
                     break;
                 }
@@ -394,7 +481,9 @@ fn dividir_cues(c: &mut Ctx<'_>) -> HashSet<PathBuf> {
         }
         for p in [&imagem, &caminho] {
             if let Err(e) = deixar_de_lado(c, p) {
-                c.rel.problemas.push(format!("{}: não consegui guardar o original ({e})", p.display()));
+                c.rel
+                    .problemas
+                    .push(format!("{}: não consegui guardar o original ({e})", p.display()));
             }
         }
         c.rel.cues.push(nome);
@@ -421,7 +510,11 @@ fn para_flac(c: &mut Ctx<'_>, faixas: Option<&[PathBuf]>, pular: &HashSet<PathBu
     };
     for fonte in candidatos {
         let ext = extensao(&fonte);
-        if !fonte.is_file() || !PARA_FLAC.contains(&ext.as_str()) || dentro_de_trabalho(c, &fonte) || pular.contains(&fonte) {
+        if !fonte.is_file()
+            || !PARA_FLAC.contains(&ext.as_str())
+            || dentro_de_trabalho(c, &fonte)
+            || pular.contains(&fonte)
+        {
             continue;
         }
         if c.cancelar.load(Ordering::Relaxed) {
@@ -433,7 +526,10 @@ fn para_flac(c: &mut Ctx<'_>, faixas: Option<&[PathBuf]>, pular: &HashSet<PathBu
         }
         let mut destino = fonte.with_extension("flac");
         if destino.exists() {
-            let stem = fonte.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            let stem = fonte
+                .file_stem()
+                .map(|s| s.to_string_lossy().into_owned())
+                .unwrap_or_default();
             destino = fonte.with_file_name(format!("{stem} ({ext}).flac"));
         }
         let r = if por_dentro {
@@ -442,13 +538,21 @@ fn para_flac(c: &mut Ctx<'_>, faixas: Option<&[PathBuf]>, pular: &HashSet<PathBu
         } else {
             ffmpeg_para_flac(c, &fonte, &destino, None, None)
         };
-        let nome = fonte.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let nome = fonte
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
         match r {
             Ok(()) => {
                 if let Err(e) = deixar_de_lado(c, &fonte) {
-                    c.rel.problemas.push(format!("{nome}: não consegui guardar o original ({e})"));
+                    c.rel
+                        .problemas
+                        .push(format!("{nome}: não consegui guardar o original ({e})"));
                 }
-                let novo = destino.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                let novo = destino
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
                 c.rel.convertidos.push(format!("{nome} → {novo}"));
                 trocados.insert(fonte, destino);
             }
@@ -465,7 +569,9 @@ fn para_flac(c: &mut Ctx<'_>, faixas: Option<&[PathBuf]>, pular: &HashSet<PathBu
 pub fn disco_da_pasta(nome: &str) -> Option<u32> {
     let baixo = nome.to_lowercase();
     for prefixo in ["disco", "disc", "disk", "dvd", "cd"] {
-        let Some(resto) = baixo.strip_prefix(prefixo) else { continue };
+        let Some(resto) = baixo.strip_prefix(prefixo) else {
+            continue;
+        };
         let resto = resto.trim_start();
         let resto = resto.strip_prefix(['-', '_', '.']).unwrap_or(resto).trim_start();
         let digitos: String = resto.chars().take_while(char::is_ascii_digit).collect();
@@ -486,12 +592,20 @@ fn numeros_de_disco(c: &mut Ctx<'_>, atuais: &[PathBuf]) {
     let mut discos: Vec<(&PathBuf, u32)> = Vec::new();
     for f in atuais {
         let Ok(rel) = f.strip_prefix(c.album) else { continue };
-        let pastas = rel.parent().map(|p| p.components().collect::<Vec<_>>()).unwrap_or_default();
-        if let Some(n) = pastas.iter().find_map(|p| disco_da_pasta(&p.as_os_str().to_string_lossy())) {
+        let pastas = rel
+            .parent()
+            .map(|p| p.components().collect::<Vec<_>>())
+            .unwrap_or_default();
+        if let Some(n) = pastas
+            .iter()
+            .find_map(|p| disco_da_pasta(&p.as_os_str().to_string_lossy()))
+        {
             discos.push((f, n));
         }
     }
-    let Some(total) = discos.iter().map(|d| d.1).max() else { return };
+    let Some(total) = discos.iter().map(|d| d.1).max() else {
+        return;
+    };
     c.rel.discos = discos.iter().map(|d| d.1).collect::<HashSet<_>>().len();
     for (f, n) in discos {
         if extensao(f) != "flac" {
@@ -506,7 +620,9 @@ fn numeros_de_disco(c: &mut Ctx<'_>, atuais: &[PathBuf]) {
             true
         });
         if let Err(e) = r {
-            c.rel.problemas.push(format!("{}: não gravei o disco ({e})", f.display()));
+            c.rel
+                .problemas
+                .push(format!("{}: não gravei o disco ({e})", f.display()));
         }
     }
 }
@@ -536,7 +652,10 @@ fn normalizar_generos(c: &mut Ctx<'_>, atuais: &[PathBuf]) {
                     c.rel.generos.insert(a, d);
                 }
             }
-            Err(e) => c.rel.problemas.push(format!("{}: não normalizei o gênero ({e})", f.display())),
+            Err(e) => c
+                .rel
+                .problemas
+                .push(format!("{}: não normalizei o gênero ({e})", f.display())),
         }
     }
 }
@@ -561,11 +680,18 @@ pub fn organizar(
     };
     let mut trocados = HashMap::new();
     if op.arquivos {
-        let mantidas = if faixas.is_none() { dividir_cues(&mut c) } else { HashSet::new() };
+        let mantidas = if faixas.is_none() {
+            dividir_cues(&mut c)
+        } else {
+            HashSet::new()
+        };
         trocados = para_flac(&mut c, faixas, &mantidas);
     }
     let atuais: Vec<PathBuf> = match faixas {
-        Some(f) => f.iter().map(|p| trocados.get(p).cloned().unwrap_or_else(|| p.clone())).collect(),
+        Some(f) => f
+            .iter()
+            .map(|p| trocados.get(p).cloned().unwrap_or_else(|| p.clone()))
+            .collect(),
         None => arquivos::audio_em(album),
     };
     if faixas.is_none() {
@@ -600,7 +726,11 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
     }
 
     fn sem_ffmpeg() -> Opcoes {
-        Opcoes { arquivos: true, generos: true, ffmpeg: None }
+        Opcoes {
+            arquivos: true,
+            generos: true,
+            ffmpeg: None,
+        }
     }
 
     fn nomes(d: &Path, ext: &str) -> Vec<String> {
@@ -635,11 +765,17 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         std::fs::write(album.join("disco.cue"), CUE.replace("{image}", "disco.wav")).unwrap();
         let nada = AtomicBool::new(false);
         let (rel, _) = organizar(&album, &colecao, "r1", None, &sem_ffmpeg(), &nada);
-        assert_eq!(nomes(&album, ".flac"), ["01 - Primeira.flac", "02 - Segunda_ a volta.flac", "03 - Terceira.flac"]);
+        assert_eq!(
+            nomes(&album, ".flac"),
+            ["01 - Primeira.flac", "02 - Segunda_ a volta.flac", "03 - Terceira.flac"]
+        );
         assert_eq!(rel.cues, ["disco.cue"]);
         assert!(rel.problemas.is_empty(), "{:?}", rel.problemas);
         // os cortes caem na amostra exata e juntas as faixas são a imagem inteira
-        let faixas: Vec<Vec<i32>> = nomes(&album, ".flac").iter().map(|n| amostras(&album.join(n))).collect();
+        let faixas: Vec<Vec<i32>> = nomes(&album, ".flac")
+            .iter()
+            .map(|n| amostras(&album.join(n)))
+            .collect();
         assert_eq!(faixas[0].len() / 2, 2 * 44_100);
         assert_eq!(faixas[2].len() / 2, 5 * 44_100 - (3 * 44_100 + 37 * 588));
         assert_eq!(faixas.concat(), img);
@@ -665,7 +801,11 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         let colecao = t.0.join("flacs");
         let album = colecao.join("Album");
         crate::testes_comuns::flac(&album.join("01.flac"), 0.2);
-        std::fs::write(album.join("x.cue"), "FILE \"01.flac\" WAVE\n  TRACK 01 AUDIO\nFILE \"02.flac\" WAVE\n  TRACK 02 AUDIO\n").unwrap();
+        std::fs::write(
+            album.join("x.cue"),
+            "FILE \"01.flac\" WAVE\n  TRACK 01 AUDIO\nFILE \"02.flac\" WAVE\n  TRACK 02 AUDIO\n",
+        )
+        .unwrap();
         let (rel, _) = organizar(&album, &colecao, "r1", None, &sem_ffmpeg(), &AtomicBool::new(false));
         assert!(rel.cues.is_empty());
         assert!(album.join("x.cue").exists());
@@ -683,7 +823,10 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         wav(&album.join("03.wav"), 44_100, 2, 16, &a);
         gravar_flac(&album.join("03.flac"), &a, &[]);
         let (rel, trocados) = organizar(&album, &colecao, "r2", None, &sem_ffmpeg(), &AtomicBool::new(false));
-        assert_eq!(nomes(&album, ".flac"), ["01.flac", "02.flac", "03 (wav).flac", "03.flac"]);
+        assert_eq!(
+            nomes(&album, ".flac"),
+            ["01.flac", "02.flac", "03 (wav).flac", "03.flac"]
+        );
         assert_eq!(rel.convertidos.len(), 3, "{:?}", rel.problemas);
         assert_eq!(trocados.len(), 3);
         assert_eq!(amostras(&album.join("02.flac")), a, "AIFF chega idêntico");
@@ -735,7 +878,14 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
             std::fs::write(saida, b"flac").unwrap();
             Ok((0, String::new()))
         });
-        (Opcoes { arquivos: true, generos: false, ffmpeg: Some(f) }, chamadas)
+        (
+            Opcoes {
+                arquivos: true,
+                generos: false,
+                ffmpeg: Some(f),
+            },
+            chamadas,
+        )
     }
 
     #[test]
@@ -780,7 +930,10 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         assert!(nomes(&album, ".flac").is_empty(), "{:?}", nomes(&album, ".flac"));
         assert!(album.join("disco.ape").exists());
         assert!(!rel.problemas.is_empty());
-        assert!(rel.convertidos.is_empty(), "a imagem que não dividiu não é convertida inteira");
+        assert!(
+            rel.convertidos.is_empty(),
+            "a imagem que não dividiu não é convertida inteira"
+        );
     }
 
     #[test]
@@ -802,18 +955,33 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         let colecao = t.0.join("flacs");
         let album = colecao.join("Album");
         let a = seno(0.2);
-        gravar_flac(&album.join("CD1").join("01.flac"), &a, &[("GENRE", "Indie Rock"), ("GENRE", "Vocal"), ("TRACKNUMBER", "01")]);
+        gravar_flac(
+            &album.join("CD1").join("01.flac"),
+            &a,
+            &[("GENRE", "Indie Rock"), ("GENRE", "Vocal"), ("TRACKNUMBER", "01")],
+        );
         gravar_flac(&album.join("Disc 2").join("01.flac"), &a, &[]);
         gravar_flac(&album.join("Disco 3").join("01.flac"), &a, &[("DISCNUMBER", "7")]);
         let (rel, _) = organizar(&album, &colecao, "r5", None, &sem_ffmpeg(), &AtomicBool::new(false));
         assert_eq!(rel.discos, 3);
         assert_eq!(tag(&album.join("Disc 2").join("01.flac"), "DISCNUMBER"), ["2"]);
         assert_eq!(tag(&album.join("CD1").join("01.flac"), "TOTALDISCS"), ["3"]);
-        assert_eq!(tag(&album.join("Disco 3").join("01.flac"), "DISCNUMBER"), ["7"], "a tag que existe fica");
+        assert_eq!(
+            tag(&album.join("Disco 3").join("01.flac"), "DISCNUMBER"),
+            ["7"],
+            "a tag que existe fica"
+        );
         let cd1 = album.join("CD1").join("01.flac");
         assert_eq!(tag(&cd1, "GENRE"), ["Alternative"]);
-        assert_eq!(tag(&cd1, "TRACKNUMBER"), ["01"], "o resto do comentário fica byte a byte");
-        assert_eq!(rel.generos, BTreeMap::from([("Indie Rock / Vocal".into(), "Alternative".into())]));
+        assert_eq!(
+            tag(&cd1, "TRACKNUMBER"),
+            ["01"],
+            "o resto do comentário fica byte a byte"
+        );
+        assert_eq!(
+            rel.generos,
+            BTreeMap::from([("Indie Rock / Vocal".into(), "Alternative".into())])
+        );
         assert_eq!(amostras(&cd1), a, "o áudio não muda");
     }
 
@@ -824,7 +992,14 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
         let a = seno(0.2);
         let um = wav(&colecao.join("um.wav"), 44_100, 2, 16, &a);
         let outro = wav(&colecao.join("outro.wav"), 44_100, 2, 16, &a);
-        let (rel, trocados) = organizar(&colecao, &colecao, "r6", Some(std::slice::from_ref(&um)), &sem_ffmpeg(), &AtomicBool::new(false));
+        let (rel, trocados) = organizar(
+            &colecao,
+            &colecao,
+            "r6",
+            Some(std::slice::from_ref(&um)),
+            &sem_ffmpeg(),
+            &AtomicBool::new(false),
+        );
         assert_eq!(trocados.get(&um), Some(&colecao.join("um.flac")));
         assert!(outro.exists(), "o que não é do pedido fica");
         assert!(colecao.join(SUBSTITUIDOS).join("avulsas (r6)").join("um.wav").exists());
@@ -833,7 +1008,13 @@ FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00
 
     #[test]
     fn pastas_de_disco() {
-        for (n, d) in [("CD1", Some(1)), ("Disc 2", Some(2)), ("disco_03", Some(3)), ("DVD 1 - Extras", Some(1)), ("cd-12", Some(12))] {
+        for (n, d) in [
+            ("CD1", Some(1)),
+            ("Disc 2", Some(2)),
+            ("disco_03", Some(3)),
+            ("DVD 1 - Extras", Some(1)),
+            ("cd-12", Some(12)),
+        ] {
             assert_eq!(disco_da_pasta(n), d, "{n}");
         }
         for n in ["Discography", "CD12a", "Disco", "Extras", "cd 123"] {

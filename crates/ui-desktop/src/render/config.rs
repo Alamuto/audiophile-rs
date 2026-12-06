@@ -738,7 +738,14 @@ impl Casca {
     }
 
     /// Botão que abre um menu suspenso logo abaixo dele.
-    pub(super) fn seletor(&mut self, id: &'static str, texto: String, acao: Acao, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn seletor(
+        &mut self,
+        id: &'static str,
+        texto: String,
+        acao: Acao,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         let h = self.v(&format!("h_{id}"), 0.0);
         tipo(div(), t().tipo.callout)
             .id(id)
@@ -2618,7 +2625,9 @@ impl Casca {
             false,
             v,
             cx,
-            Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl("https://lite.ip2location.com".into())),
+            Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl(
+                "https://lite.ip2location.com".into(),
+            )),
         );
         let paises = self.linha_cfg(
             "cfg_ip2location",
