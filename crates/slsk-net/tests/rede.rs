@@ -1,0 +1,309 @@
+//! A rede contra o servidor falso: login, recusa, queda e reconexão, "entrou em outro lugar",
+//! conexão direta e indireta, usuário desconectado, transferência F nos dois caminhos e a rede
+//! distribuída (raiz de galho, pai, repasse de busca).
+
+use std::time::Duration;
+
+use slsk_net::falso::ServidorFalso;
+use slsk_net::proto::pares::arquivo;
+use slsk_net::proto::pares::{Par, UserInfoRequest};
+use slsk_net::proto::servidor::envio;
+use slsk_net::{Comando, Estado, Evento, Opcoes, Rede};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::sync::{mpsc, oneshot};
+
+const ESPERA: Duration = Duration::from_secs(15);
+
+struct Cliente {
+    rede: Rede,
+    ev: mpsc::UnboundedReceiver<Evento>,
+}
+
+fn opcoes(fs: &ServidorFalso, usuario: &str) -> Opcoes {
+    Opcoes {
+        servidor: "127.0.0.1".into(),
+        porta_servidor: fs.porta(),
+        portas: (0, 0),
+        mapear_porta: false,
+        ip_local: Some(std::net::Ipv4Addr::LOCALHOST),
+        espera: (1, 1),
+        ..Opcoes::novo(usuario, "senha")
+    }
+}
+
+impl Cliente {
+    fn novo() -> Self {
+        let (rede, ev) = Rede::iniciar();
+        Self { rede, ev }
+    }
+
+    async fn entrar(fs: &ServidorFalso, usuario: &str) -> Self {
+        let mut c = Self::novo();
+        c.rede.enviar(Comando::Conectar(opcoes(fs, usuario)));
+        c.esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+            .await;
+        c
+    }
+
+    /// Espera um evento que satisfaça `f`, descartando os outros.
+    async fn esperar(&mut self, mut f: impl FnMut(&Evento) -> bool) -> Evento {
+        tokio::time::timeout(ESPERA, async {
+            loop {
+                let e = self.ev.recv().await.expect("rede parou");
+                if f(&e) {
+                    return e;
+                }
+            }
+        })
+        .await
+        .expect("evento não chegou a tempo")
+    }
+}
+
+#[tokio::test]
+async fn login_aceito_e_recusado() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    assert_eq!(fs.conectados(), vec!["ana"]);
+    // o login vai com a porta de escuta logo atrás, e a rede pede um pai na rede distribuída
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    let r = fs.recebidas("ana");
+    assert_eq!(r.first().map(String::as_str), Some("SetWaitPort"));
+    assert!(r.iter().any(|m| m == "HaveNoParent"));
+    a.rede.enviar(Comando::Desconectar);
+    a.esperar(|e| matches!(e, Evento::Estado(Estado::Desconectado))).await;
+
+    fs.conta("bia", "certa");
+    let mut b = Cliente::novo();
+    b.rede.enviar(Comando::Conectar(opcoes(&fs, "bia")));
+    let e = b
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Recusado { .. })))
+        .await;
+    let Evento::Estado(Estado::Recusado { motivo }) = e else {
+        unreachable!()
+    };
+    assert_eq!(motivo, "INVALIDPASS");
+    // senha recusada não reconecta
+    tokio::time::sleep(Duration::from_millis(1500)).await;
+    assert!(fs.conectados().is_empty());
+}
+
+#[tokio::test]
+async fn queda_reconecta_e_outra_sessao_derruba() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    fs.derrubar("ana");
+    let e = a
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Esperando { .. })))
+        .await;
+    assert!(matches!(e, Evento::Estado(Estado::Esperando { segundos: 1, .. })));
+    a.esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+        .await;
+
+    // a mesma conta em outro lugar: a sessão antiga recebe Relogged e não volta
+    let _b = Cliente::entrar(&fs, "ana").await;
+    a.esperar(|e| matches!(e, Evento::Estado(Estado::Substituido))).await;
+    tokio::time::sleep(Duration::from_millis(1500)).await;
+    assert_eq!(fs.conectados(), vec!["ana"]);
+}
+
+async fn mensagem_chega(fs: &ServidorFalso, a: &mut Cliente, b: &mut Cliente) {
+    a.rede.par("bia", UserInfoRequest {});
+    let e = b.esperar(|e| matches!(e, Evento::Par { .. })).await;
+    let Evento::Par { usuario, msg, .. } = e else {
+        unreachable!()
+    };
+    assert_eq!(usuario, "ana");
+    assert_eq!(msg, Par::UserInfoRequest(UserInfoRequest {}));
+    // a resposta volta pela mesma conexão, sem pedir endereço de novo
+    let pedidos_antes = fs.recebidas("bia").iter().filter(|m| *m == "GetPeerAddress").count();
+    b.rede.par("ana", UserInfoRequest {});
+    a.esperar(|e| matches!(e, Evento::Par { usuario, .. } if usuario == "bia"))
+        .await;
+    let pedidos = fs.recebidas("bia").iter().filter(|m| *m == "GetPeerAddress").count();
+    assert_eq!(pedidos, pedidos_antes);
+}
+
+#[tokio::test]
+async fn conexao_direta() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    let mut b = Cliente::entrar(&fs, "bia").await;
+    mensagem_chega(&fs, &mut a, &mut b).await;
+}
+
+#[tokio::test]
+async fn conexao_indireta_quando_o_outro_esta_atras_de_firewall() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    let mut b = Cliente::entrar(&fs, "bia").await;
+    // porta anunciada da bia está fechada: só a conexão indireta (bia → ana) funciona
+    fs.porta_falsa("bia", 1);
+    mensagem_chega(&fs, &mut a, &mut b).await;
+    assert!(fs.recebidas("ana").iter().any(|m| m == "ConnectToPeer"));
+}
+
+#[tokio::test]
+async fn sem_caminho_e_usuario_desconectado() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    let _b = Cliente::entrar(&fs, "bia").await;
+
+    a.rede.par("ninguem", UserInfoRequest {});
+    let e = a.esperar(|e| matches!(e, Evento::FalhaPar { .. })).await;
+    let Evento::FalhaPar {
+        usuario,
+        mensagens,
+        desconectado,
+    } = e
+    else {
+        unreachable!()
+    };
+    assert_eq!((usuario.as_str(), desconectado, mensagens.len()), ("ninguem", true, 1));
+
+    // os dois atrás de firewall: a bia não alcança a ana, avisa o servidor, e a ana desiste já
+    fs.porta_falsa("ana", 1);
+    fs.porta_falsa("bia", 1);
+    let antes = std::time::Instant::now();
+    a.rede.par("bia", UserInfoRequest {});
+    let e = a.esperar(|e| matches!(e, Evento::FalhaPar { .. })).await;
+    assert!(matches!(
+        e,
+        Evento::FalhaPar {
+            desconectado: false,
+            ..
+        }
+    ));
+    assert!(
+        antes.elapsed() < Duration::from_secs(10),
+        "CantConnectToPeer não encurtou a espera"
+    );
+}
+
+async fn transferir(fs: &ServidorFalso, firewall: bool) {
+    let a = Cliente::entrar(fs, "ana").await;
+    let mut b = Cliente::entrar(fs, "bia").await;
+    if firewall {
+        fs.porta_falsa("bia", 1);
+    }
+    let (tx, rx) = oneshot::channel();
+    a.rede.enviar(Comando::AbrirArquivo {
+        usuario: "bia".into(),
+        token: 77,
+        resposta: tx,
+    });
+    let e = b.esperar(|e| matches!(e, Evento::Arquivo(_))).await;
+    let Evento::Arquivo(mut entrada) = e else {
+        unreachable!()
+    };
+    assert_eq!((entrada.usuario.as_str(), entrada.token), ("ana", 77));
+    entrada.conexao.write_all(&arquivo::file_offset(5)).await.unwrap();
+    let mut saida = tokio::time::timeout(ESPERA, rx).await.unwrap().unwrap().unwrap();
+    assert_eq!(saida.offset, 5);
+    saida.conexao.write_all(b"musica").await.unwrap();
+    saida.conexao.shutdown().await.unwrap();
+    let mut v = Vec::new();
+    entrada.conexao.read_to_end(&mut v).await.unwrap();
+    assert_eq!(v, b"musica");
+}
+
+#[tokio::test]
+async fn transferencia_direta() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    transferir(&fs, false).await;
+}
+
+#[tokio::test]
+async fn transferencia_indireta() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    transferir(&fs, true).await;
+}
+
+#[tokio::test]
+async fn arquivo_para_desconectado_falha() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let a = Cliente::entrar(&fs, "ana").await;
+    let (tx, rx) = oneshot::channel();
+    a.rede.enviar(Comando::AbrirArquivo {
+        usuario: "ninguem".into(),
+        token: 1,
+        resposta: tx,
+    });
+    let r = tokio::time::timeout(ESPERA, rx).await.unwrap().unwrap();
+    assert_eq!(r.unwrap_err(), "usuário desconectado");
+}
+
+#[tokio::test]
+async fn rede_distribuida() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    let c = Cliente::entrar(&fs, "caio").await;
+    // o servidor mediu a ana: 50 000 B/s ÷ razão 50 ÷ 100 = 10 filhos
+    fs.velocidade("ana", 50_000);
+    a.esperar(|e| matches!(e, Evento::Distribuida(i) if i.max_filhos == 10))
+        .await;
+
+    // sem pai, a ana é raiz de galho: recebe a busca embutida do servidor
+    c.rede.servidor(envio::FileSearch {
+        token: 9,
+        termo: "jazz".into(),
+    });
+    a.esperar(|e| matches!(e, Evento::Distribuida(i) if i.servidor_e_pai))
+        .await;
+    let e = a.esperar(|e| matches!(e, Evento::Busca { .. })).await;
+    assert!(matches!(e, Evento::Busca { ref usuario, token: 9, ref termo } if usuario == "caio" && termo == "jazz"));
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert!(fs.recebidas("ana").iter().any(|m| m == "AcceptChildren"));
+
+    // o davi entra, recebe a ana como candidata, conecta e a adota ao receber a próxima busca
+    let mut d = Cliente::entrar(&fs, "davi").await;
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    c.rede.servidor(envio::FileSearch {
+        token: 10,
+        termo: "blues".into(),
+    });
+    let e = d
+        .esperar(|e| matches!(e, Evento::Distribuida(i) if i.pai.as_deref() == Some("ana")))
+        .await;
+    let Evento::Distribuida(info) = e else { unreachable!() };
+    assert_eq!((info.nivel, info.raiz.as_str()), (1, "ana"));
+    a.esperar(|e| matches!(e, Evento::Distribuida(i) if i.filhos == 1))
+        .await;
+
+    // agora a busca desce pela ana até o davi
+    c.rede.servidor(envio::FileSearch {
+        token: 11,
+        termo: "soul".into(),
+    });
+    d.esperar(|e| matches!(e, Evento::Busca { token: 11, .. })).await;
+}
+
+#[tokio::test]
+async fn lixo_na_porta_de_escuta_nao_derruba_nada() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::novo();
+    a.rede.enviar(Comando::Conectar(opcoes(&fs, "ana")));
+    let e = a
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+        .await;
+    let Evento::Estado(Estado::Conectado { porta, .. }) = e else {
+        unreachable!()
+    };
+    for lixo in [
+        &[0xffu8, 0xff, 0xff, 0xff, 1][..],
+        &[5, 0, 0, 0, 9, 1, 2, 3, 4],
+        &[0, 0, 0, 0],
+    ] {
+        let mut s = tokio::net::TcpStream::connect(("127.0.0.1", porta)).await.unwrap();
+        s.write_all(lixo).await.unwrap();
+        drop(s);
+    }
+    // PeerInit com nome inválido também é ignorado
+    let mut s = tokio::net::TcpStream::connect(("127.0.0.1", porta)).await.unwrap();
+    let init = slsk_net::proto::pares::abertura::Abertura::from(slsk_net::proto::pares::abertura::PeerInit::novo(
+        "server", "P",
+    ));
+    s.write_all(&init.quadro()).await.unwrap();
+    let mut b = Cliente::entrar(&fs, "bia").await;
+    mensagem_chega(&fs, &mut a, &mut b).await;
+}

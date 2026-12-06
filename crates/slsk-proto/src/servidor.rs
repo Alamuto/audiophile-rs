@@ -28,7 +28,8 @@ pub fn explicar_recusa(motivo: &str) -> &'static str {
     }
 }
 
-fn md5_hex(s: &str) -> String {
+/// MD5 em hexadecimal minúsculo (checksum do login).
+pub fn md5_hex(s: &str) -> String {
     Md5::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
 }
 

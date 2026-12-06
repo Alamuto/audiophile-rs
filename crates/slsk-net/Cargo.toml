@@ -11,3 +11,8 @@ workspace = true
 
 [dependencies]
 slsk-proto = { path = "../slsk-proto" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "time", "io-util", "sync", "macros", "process", "fs"] }
+socket2 = "0.6"
+fastrand = "2"
+tracing = "0.1"
+igd-next = { version = "0.18", default-features = false, features = ["aio_tokio"] }

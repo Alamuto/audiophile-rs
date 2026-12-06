@@ -7588,7 +7588,12 @@ dependencies = [
 name = "slsk-net"
 version = "0.0.1"
 dependencies = [
+ "fastrand",
+ "igd-next",
  "slsk-proto",
+ "socket2",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
