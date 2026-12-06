@@ -718,7 +718,7 @@ impl Casca {
 
     fn linhas_notificacoes(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let itens: [(&'static str, &'static str, &str, &str, Op); 10] = [
-            ("cfg_slsk_n_som", "bell-ring", "Som nos avisos", "Os avisos abaixo tocam um sino (se os sons da interface estiverem ligados)", Op::Som),
+            ("cfg_slsk_n_som", "bell-ring", "Som nos avisos", "Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada", Op::Som),
             ("cfg_slsk_n_arq", "download", "Arquivo baixado", "Cada arquivo que termina", Op::ArquivoBaixado),
             ("cfg_slsk_n_pasta", "folder", "Pasta baixada", "Quando a pasta inteira termina", Op::PastaBaixada),
             ("cfg_slsk_n_fila", "upload", "Alguém pediu um arquivo seu", "Um envio novo entrou na fila", Op::EnvioNaFila),

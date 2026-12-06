@@ -187,6 +187,29 @@ pub fn registrar_identidade(icone_em: Option<&std::path::Path>) {
 #[cfg(not(windows))]
 pub fn registrar_identidade(_: Option<&std::path::Path>) {}
 
+/// Tira a moldura fina e os cantos arredondados que o Windows 11 põe nas janelas sem borda.
+#[cfg(windows)]
+pub fn sem_moldura(hwnd: isize) {
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::Graphics::Dwm::{
+        DWMWA_BORDER_COLOR, DWMWA_COLOR_NONE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND, DwmSetWindowAttribute,
+    };
+    if hwnd == 0 {
+        return;
+    }
+    let h = HWND(hwnd as *mut _);
+    // SAFETY: atributos de aparência da janela do próprio programa; ponteiros para valores locais
+    unsafe {
+        let canto = DWMWCP_DONOTROUND;
+        let _ = DwmSetWindowAttribute(h, DWMWA_WINDOW_CORNER_PREFERENCE, (&raw const canto).cast(), size_of_val(&canto) as u32);
+        let cor = DWMWA_COLOR_NONE;
+        let _ = DwmSetWindowAttribute(h, DWMWA_BORDER_COLOR, (&raw const cor).cast(), size_of_val(&cor) as u32);
+    }
+}
+
+#[cfg(not(windows))]
+pub fn sem_moldura(_: isize) {}
+
 /// Põe (ou tira) a janela por cima das outras, sem mexer no tamanho nem no foco.
 #[cfg(windows)]
 pub fn por_cima(hwnd: isize, sim: bool) {
@@ -213,28 +236,6 @@ pub fn por_cima(hwnd: isize, sim: bool) {
 
 #[cfg(not(windows))]
 pub fn por_cima(_: isize, _: bool) {}
-
-/// Muda o tamanho da janela mantendo o canto de baixo à direita no lugar (o mini mora no canto da
-/// tela, então crescer para cima e para a esquerda não o empurra para fora). `w`/`h` em px físicos.
-#[cfg(windows)]
-pub fn redimensionar_ancorado(hwnd: isize, w: i32, h: i32) {
-    use windows::Win32::Foundation::{HWND, RECT};
-    use windows::Win32::UI::WindowsAndMessaging::{GetWindowRect, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos};
-    if hwnd == 0 {
-        return;
-    }
-    let h_ = HWND(hwnd as *mut _);
-    let mut r = RECT::default();
-    unsafe {
-        if GetWindowRect(h_, &mut r).is_err() {
-            return;
-        }
-        let _ = SetWindowPos(h_, None, r.right - w, r.bottom - h, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
-    }
-}
-
-#[cfg(not(windows))]
-pub fn redimensionar_ancorado(_: isize, _: i32, _: i32) {}
 
 /// A capa recortada num quadrado de cantos arredondados, em PNG (o formato que o Windows aceita
 /// direto como ícone desde o Vista).

@@ -253,6 +253,12 @@ impl Casca {
     }
 
     /// Capturas (`--abrir`): abre um menu ou diálogo da R2.5 sem precisar de clique.
+    /// Para os casos que não esperam a janela principal desenhar (ela fica minimizada com o mini).
+    pub(crate) fn abrir_para_captura_agora(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.abrir_inicial = None;
+        self.abrir_para_captura(qual, window, cx);
+    }
+
     pub(super) fn abrir_para_captura(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
         let intel = self
             .listas
@@ -360,6 +366,19 @@ impl Casca {
                 let n = qual.as_bytes()[11] - b'0';
                 self.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
+            }
+            // troca o formato do mini 2 s depois de abrir (prova que a janela é refeita no tamanho novo)
+            "mini_trocar" => {
+                cx.spawn(async move |this, cx| {
+                    cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
+                    let _ = this.update(cx, |me, cx| {
+                        let _ = me.motor.mudar_config(|c| {
+                            c.tocando.mini_estilo = if c.tocando.mini_estilo == "capa" { "barra".into() } else { "capa".into() };
+                        });
+                        cx.notify();
+                    });
+                })
+                .detach();
             }
             "faixas_sel" => {
                 self.executar(&Acao::Ir(Tela::Faixas), window, cx);

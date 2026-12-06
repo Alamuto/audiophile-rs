@@ -877,6 +877,10 @@ impl Casca {
                         me.vistas = Vistas::default();
                         me.indexar_caminhos();
                         me.recarregar_listas();
+                        // a paleta aberta antes da coleção ganha agora as faixas da busca aproximada
+                        if me.paleta_aberta {
+                            me.atualizar_paleta(cx);
+                        }
                         if let Some(n) = me.album_inicial.take()
                             && let Some(&a) = me.vista_albuns().get(n)
                         {
@@ -1520,7 +1524,7 @@ impl Casca {
                 let m = !self.inst.mudo;
                 self.player.definir_mudo(m);
             }
-            Acao::TestarSom(s) => self.tocar_som(*s),
+            Acao::TestarSom(s) => self.som_agora(*s),
             Acao::TocarFaixa(id) => {
                 if let Ok(v) = self.motor.com_banco(|b| b.para_tocar(&[*id])) {
                     let itens: Vec<Item> = v.iter().map(item_de).collect();
@@ -1534,7 +1538,18 @@ impl Casca {
         cx.notify();
     }
 
+    /// Som de aviso: só nas telas do Soulseek e da Comunidade, e nunca com música tocando (o som
+    /// atrapalhava a música e soava a cada clique no resto do app).
     pub fn tocar_som(&mut self, s: Som) {
+        let tela_social = matches!(self.tela, Tela::Soulseek | Tela::Comunidade);
+        if !tela_social || self.inst.estado == Estado::Tocando {
+            return;
+        }
+        self.som_agora(s);
+    }
+
+    /// Toca o som já (a prévia das configurações), abaixando a música se ela estiver tocando.
+    pub fn som_agora(&mut self, s: Som) {
         let exclusivo = self.inst.exclusivo || self.inst.saida.as_ref().is_some_and(|x| x.formato.exclusivo);
         let volume = if self.inst.mudo { 0.0 } else { self.inst.volume };
         let tocando = self.inst.estado == Estado::Tocando;
@@ -2588,6 +2603,7 @@ impl Casca {
             // o FTS acha; a ordem vem do título: igual, começa com, contém palavra, o resto
             let mut achados = achados;
             achados.sort_by_key(|a| ordem_do_titulo(q, &a.titulo));
+            let ja: std::collections::HashSet<i64> = achados.iter().map(|a| a.id).collect();
             for a in achados {
                 let artistas = core_library::delimitado::de_delimitado(&a.artistas).join(", ");
                 let detalhe = [artistas.as_str(), a.album.as_str()]
@@ -2608,6 +2624,38 @@ impl Casca {
                     atalho: None,
                     acao: Acao::TocarFaixa(a.id),
                 });
+            }
+            // depois, as que só a busca aproximada acha (um erro de digitação, ou da própria tag)
+            if let Some(col) = self.colecao.clone()
+                && col.busca_aproximada
+            {
+                let mut extras: Vec<usize> = col
+                    .faixas_em(ColunaFaixa::Titulo, false, q)
+                    .into_iter()
+                    .filter(|&i| !ja.contains(&col.faixas[i].id))
+                    .collect();
+                extras.sort_by_key(|&i| ordem_do_titulo(q, &col.faixas[i].titulo));
+                let vagas = 30usize.saturating_sub(ja.len());
+                for i in extras.into_iter().take(vagas) {
+                    let f = &col.faixas[i];
+                    let detalhe = [f.artistas.join(", "), f.album.clone()]
+                        .into_iter()
+                        .filter(|s| !s.is_empty())
+                        .collect::<Vec<_>>()
+                        .join(" · ");
+                    itens.push(ItemPaleta {
+                        secao: "Faixas",
+                        icone: "list-music",
+                        titulo: if f.titulo.is_empty() {
+                            f.caminho.rsplit(['/', '\\']).next().unwrap_or("").to_owned()
+                        } else {
+                            f.titulo.clone()
+                        },
+                        detalhe,
+                        atalho: None,
+                        acao: Acao::TocarFaixa(f.id),
+                    });
+                }
             }
         }
         self.itens_paleta = itens;

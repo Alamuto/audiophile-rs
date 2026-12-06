@@ -838,6 +838,7 @@ mod testes_busca {
         assert!(casa_aproximado("radiohaed", "radiohead the bends"));
         assert!(casa_aproximado("coltrnae", "john coltrane"), "vizinhas trocadas");
         assert!(casa_aproximado("beatl", "the beatles"), "começo de palavra");
+        assert!(casa_aproximado("machuca", "para machuchar meu coracao"), "erro na própria tag");
         assert!(!casa_aproximado("abc", "abd"), "curta só exata");
         assert!(!casa_aproximado("madonna", "metallica"));
         assert_eq!(

@@ -54,17 +54,33 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
     me.mini_topo = None;
     me.mini_formato = None;
     let (larg, alt) = tamanho(me.motor.config().tocando.mini_estilo == "capa");
-    let casca = cx.entity();
-    let origem = cx
+    let canto = cx
         .primary_display()
         .map(|d| {
             let b = d.visible_bounds();
-            point(
-                b.origin.x + b.size.width - px(larg + 24.0),
-                b.origin.y + b.size.height - px(alt + 24.0),
-            )
+            point(b.origin.x + b.size.width - px(24.0), b.origin.y + b.size.height - px(24.0))
         })
-        .unwrap_or(point(px(80.0), px(80.0)));
+        .unwrap_or(point(px(80.0 + larg), px(80.0 + alt)));
+    abrir(me, canto, true, cx);
+}
+
+/// O formato mudou: a janela é refeita no tamanho novo, com o canto de baixo à direita no mesmo lugar
+/// (mudar o tamanho da janela viva deixava o GPUI desenhando no tamanho antigo).
+pub fn reabrir(me: &mut Casca, canto: gpui_kit::Point<gpui_kit::Pixels>, cx: &mut Context<Casca>) {
+    let Some(h) = me.mini.take() else { return };
+    me.mini_topo = None;
+    cx.defer(move |cx| {
+        let _ = h.update(cx, |_, w, _| w.remove_window());
+    });
+    abrir(me, canto, false, cx);
+}
+
+/// Abre a janela do mini com o canto de baixo à direita em `canto`; `minimizar` minimiza a principal.
+fn abrir(me: &Casca, canto: gpui_kit::Point<gpui_kit::Pixels>, minimizar: bool, cx: &mut Context<Casca>) {
+    // lido daqui (a casca está no meio de uma atualização: ler a entidade de novo entraria em pânico)
+    let (larg, alt) = tamanho(me.motor.config().tocando.mini_estilo == "capa");
+    let casca = cx.entity();
+    let origem = point(canto.x - px(larg), canto.y - px(alt));
     let opcoes = WindowOptions {
         titlebar: None,
         kind: WindowKind::PopUp,
@@ -80,7 +96,7 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
         ..Default::default()
     };
     // fora da atualização da casca: abrir a janela já desenha o mini, que lê a casca
-    let principal = window.window_handle();
+    let principal = me.principal;
     cx.defer(move |cx| {
         let alvo = casca.clone();
         let aberta = cx.open_window(opcoes, move |_, cx| {
@@ -95,7 +111,9 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
                     me.mini = Some(h.into());
                     cx.notify();
                 });
-                let _ = principal.update(cx, |_, w, _| w.minimize_window());
+                if minimizar && let Some(p) = principal {
+                    let _ = p.update(cx, |_, w, _| w.minimize_window());
+                }
             }
             Err(e) => casca.update(cx, |me, cx| {
                 me.avisar(format!("Não consegui abrir o miniplayer: {e}"), true);

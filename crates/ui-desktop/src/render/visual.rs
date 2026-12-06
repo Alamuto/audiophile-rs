@@ -66,17 +66,18 @@ impl Casca {
             return None;
         }
         let estilo = cfg.interface.visualizador_estilo.clone();
-        let bandas = self.espectro.clone();
+        // as barras sobem da base ao abrir e descem ao recolher (a caixa não muda de largura)
+        let bandas: Vec<f32> = self.espectro.iter().map(|b| b * aberto).collect();
         let (acento, fundo) = (v.acento, v.p.surface);
         let hv = self.v("h_vis", 0.0);
         let dica: SharedString = format!("Visualizador · {} (clique troca)", rotulo_estilo(&estilo)).into();
         Some(
             div()
                 .id("visualizador")
-                .w(px(84.0 * aberto))
+                .w(px(84.0))
                 .h(px(34.0))
                 .flex_none()
-                .opacity(aberto)
+                .opacity(suave(0.0, 0.5, aberto))
                 .overflow_hidden()
                 .rounded(px(t().raio.small))
                 .bg(hsla(com_alfa(v.p.text, 0.04 * hv)))
@@ -86,9 +87,10 @@ impl Casca {
                         |_, _, _| {},
                         move |b, _, w, _| pintar_visualizador(b, &bandas, &estilo, acento, fundo, w),
                     )
-                    // largura fixa: ao recolher, a caixa corta o desenho em vez de espremê-lo
                     .w(px(84.0))
-                    .h_full(),
+                    .h_full()
+                    .relative()
+                    .top(px(10.0 * (1.0 - aberto))),
                 )
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {

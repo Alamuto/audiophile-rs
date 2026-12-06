@@ -17,6 +17,7 @@
 //!   audiophile-desktop --painel letra|fila painel do "Tocando agora"
 //!   audiophile-desktop --capa-cheia        abre na capa cheia (capturas)
 //!   audiophile-desktop --mini              abre o miniplayer (capturas)
+//!   audiophile-desktop --mini-trocar       idem, e troca o formato 2 s depois
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -94,7 +95,8 @@ fn main() {
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
     let capa_cheia = tem("--capa-cheia");
-    let mini = tem("--mini");
+    let mini_trocar = tem("--mini-trocar");
+    let mini = tem("--mini") || mini_trocar;
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
     gpui_kit::application()
@@ -166,6 +168,9 @@ fn main() {
                     }
                     if mini {
                         me.executar(&app::Acao::AlternarMini, window, cx);
+                    }
+                    if mini_trocar {
+                        me.abrir_para_captura_agora("mini_trocar", window, cx);
                     }
                     let _ = tokens::t();
                     if let Some(a) = pacote::avisos().into_iter().next() {

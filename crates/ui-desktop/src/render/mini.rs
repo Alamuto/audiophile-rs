@@ -49,7 +49,10 @@ impl Casca {
             (c.mini_no_topo, c.mini_travado)
         };
         if self.mini_topo != Some(no_topo) {
-            crate::sistema::por_cima(crate::integracao::hwnd_de(window), no_topo);
+            let hwnd = crate::integracao::hwnd_de(window);
+            // sem a moldura e os cantos do Windows: o mini desenha os próprios cantos
+            crate::sistema::sem_moldura(hwnd);
+            crate::sistema::por_cima(hwnd, no_topo);
             self.mini_topo = Some(no_topo);
         }
         // trocar o formato muda o tamanho da janela, ancorada no canto de baixo à direita
@@ -59,15 +62,13 @@ impl Casca {
         };
         if self.mini_formato != Some(formato_capa) {
             if self.mini_formato.is_some() {
-                let (w, h) = crate::mini::tamanho(formato_capa);
-                let k = window.scale_factor();
-                crate::sistema::redimensionar_ancorado(
-                    crate::integracao::hwnd_de(window),
-                    (w * k).round() as i32,
-                    (h * k).round() as i32,
-                );
+                let b = window.bounds();
+                let canto = point(b.origin.x + b.size.width, b.origin.y + b.size.height);
+                self.mini_formato = None;
+                crate::mini::reabrir(self, canto, cx);
+            } else {
+                self.mini_formato = Some(formato_capa);
             }
-            self.mini_formato = Some(formato_capa);
         }
         let ativo = v.ac();
         let alternar = |id: &'static str, icone: &'static str, ligado: bool, dica: &'static str| {

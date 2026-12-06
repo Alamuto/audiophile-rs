@@ -6,7 +6,8 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 /// Versão do formato do arquivo. Sobe quando um campo muda de sentido.
-pub const VERSAO: u32 = 1;
+/// 2: a linha do tempo passou a ser lisa por padrão (a onda desliga uma vez).
+pub const VERSAO: u32 = 2;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -206,7 +207,7 @@ impl Default for Interface {
             botao_parar: false,
             acento: String::new(),
             tamanho_texto: 1.0,
-            barra_onda: true,
+            barra_onda: false,
             barras_grossas: false,
             visualizador: true,
             visualizador_estilo: "chamas".into(),
@@ -458,10 +459,21 @@ impl Config {
     /// Lê o arquivo; se ele não existe, devolve o padrão (sem criar nada).
     pub fn ler(caminho: &Path) -> Result<Self, ErroConfig> {
         match std::fs::read_to_string(caminho) {
-            Ok(s) => toml::from_str(&s).map_err(|e| ErroConfig::Formato(caminho.into(), e)),
+            Ok(s) => toml::from_str::<Self>(&s)
+                .map(Self::migrar)
+                .map_err(|e| ErroConfig::Formato(caminho.into(), e)),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Self::default()),
             Err(e) => Err(ErroConfig::Ler(caminho.into(), e)),
         }
+    }
+
+    /// Ajustes de uma vez nas configurações gravadas por versões antigas.
+    fn migrar(mut self) -> Self {
+        if self.versao < 2 {
+            self.interface.barra_onda = false;
+        }
+        self.versao = VERSAO;
+        self
     }
 
     /// Grava por arquivo temporário + troca, para nunca deixar o arquivo pela metade.
@@ -517,5 +529,27 @@ mod testes {
         std::fs::write(&p, "[biblioteca\n").unwrap();
         assert!(matches!(Config::ler(&p), Err(ErroConfig::Formato(..))));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn versao_antiga_desliga_a_onda_uma_vez() {
+        let d = std::env::temp_dir().join(format!("cfg_onda_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let p = d.join("config.toml");
+        let mut c = Config {
+            versao: 1,
+            ..Config::default()
+        };
+        c.interface.barra_onda = true;
+        c.gravar(&p).unwrap();
+        let lido = Config::ler(&p).unwrap();
+        assert!(!lido.interface.barra_onda);
+        assert_eq!(lido.versao, VERSAO);
+        // já migrada: quem religar a onda continua com ela
+        let mut c = lido;
+        c.interface.barra_onda = true;
+        c.gravar(&p).unwrap();
+        assert!(Config::ler(&p).unwrap().interface.barra_onda);
+        let _ = std::fs::remove_dir_all(d);
     }
 }

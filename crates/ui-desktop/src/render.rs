@@ -246,6 +246,9 @@ impl Casca {
         c.title_bar_border = hsla(com_alfa(v.p.outline, 0.0));
         c.scrollbar_thumb = hsla(com_alfa(v.p.text_faint, 0.5));
         c.scrollbar_thumb_hover = v.tenue();
+        // os componentes desenham pelos tokens (dica, campo, realce de lista): sem isto ficavam com as
+        // cores do tema claro de fábrica, e o texto claro sobre fundo claro não se lia
+        th.tokens = th.colors.into();
         th.font_family = t().tipo.familia.clone().into();
     }
 
@@ -1829,6 +1832,8 @@ impl Render for Casca {
                     .gap(px(8.0))
                     .text_color(v.tenue())
                     .cursor_pointer()
+                    // bloqueia o mouse: sem isto a área de arrastar a janela (atrás) ficava com o clique
+                    .occlude()
                     .child(ico("search", 14.0, v.tenue()))
                     .child(div().flex_1().child("Buscar faixas, telas e ações"))
                     .child(Self::kbd("Ctrl K", &v))

@@ -955,7 +955,7 @@ impl Casca {
             if excl {
                 "Mudos agora: no modo exclusivo nada se mistura à música"
             } else {
-                "Sinos discretos para o que importa; a música abaixa por baixo"
+                "Sinos discretos no Soulseek e na Comunidade, só com a música parada"
             },
             Some(sw),
             Some(Acao::AlternarSons),
