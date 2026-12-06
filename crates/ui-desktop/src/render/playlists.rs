@@ -262,6 +262,19 @@ impl Casca {
             .map(|p| p.id);
         // capturas da R3.6: `soulseek_conta` (sem conta), `soulseek_entrar` (diálogo), `soulseek_novo`
         // (sem buscas) e as abas com dados de exemplo (`soulseek`, `soulseek_downloads`...)
+        if qual.starts_with("comunidade") {
+            self.slsk_demo("soulseek");
+            self.social_demo(qual);
+            self.ir(Tela::Comunidade);
+            if qual == "comunidade_nota" {
+                self.executar(
+                    &Acao::Social(crate::social_ui::AcaoSocial::EditarNota("vinil_e_cafe".into())),
+                    window,
+                    cx,
+                );
+            }
+            return;
+        }
         if qual.starts_with("soulseek") {
             match qual {
                 "soulseek_conta" => self.ir(Tela::Soulseek),

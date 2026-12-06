@@ -65,7 +65,7 @@ impl Nucleo {
         ));
     }
 
-    fn vigiar(&mut self, usuario: &str) {
+    pub(super) fn vigiar(&mut self, usuario: &str) {
         if self.logado() && self.vigiados.insert(usuario.to_owned()) {
             self.rede().servidor(envio::WatchUser {
                 usuario: usuario.to_owned(),

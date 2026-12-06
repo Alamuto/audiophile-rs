@@ -580,6 +580,7 @@ impl Casca {
     }
 
     fn slsk_evento(&mut self, e: Evento, _cx: &mut Context<Self>) {
+        let Some(e) = self.social_evento(e) else { return };
         match e {
             Evento::Estado(s) => {
                 let antes = self.slsk.conectado();
@@ -780,10 +781,8 @@ impl Casca {
                     }
                 }
             }
-            Evento::Distribuida(_)
-            | Evento::DesejoBuscado { .. }
-            | Evento::DesejoEncontrado { .. }
-            | Evento::IntervaloDesejos(_) => {}
+            // os do lado social já foram tratados em `social_evento`
+            _ => {}
         }
     }
 

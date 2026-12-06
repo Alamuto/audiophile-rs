@@ -42,11 +42,12 @@ pub enum Tela {
     Playlists,
     Tocando,
     Soulseek,
+    Comunidade,
     Config,
 }
 
 impl Tela {
-    pub const TODAS: [Tela; 10] = [
+    pub const TODAS: [Tela; 11] = [
         Tela::Inicio,
         Tela::Albuns,
         Tela::Artistas,
@@ -56,6 +57,7 @@ impl Tela {
         Tela::Playlists,
         Tela::Tocando,
         Tela::Soulseek,
+        Tela::Comunidade,
         Tela::Config,
     ];
 
@@ -78,6 +80,7 @@ impl Tela {
             Tela::Playlists => "Playlists",
             Tela::Tocando => "Tocando agora",
             Tela::Soulseek => "Soulseek",
+            Tela::Comunidade => "Comunidade",
             Tela::Config => "Configurações",
         }
     }
@@ -93,6 +96,7 @@ impl Tela {
             Tela::Playlists => "playlists",
             Tela::Tocando => "tocando",
             Tela::Soulseek => "soulseek",
+            Tela::Comunidade => "comunidade",
             Tela::Config => "config",
         }
     }
@@ -112,6 +116,7 @@ impl Tela {
             Tela::Playlists => "library",
             Tela::Tocando => "audio-lines",
             Tela::Soulseek => "radio",
+            Tela::Comunidade => "messages-square",
             Tela::Config => "settings",
         }
     }
@@ -128,6 +133,7 @@ impl Tela {
             Tela::Playlists => "Ctrl 7",
             Tela::Tocando => "Ctrl 8",
             Tela::Soulseek => "Ctrl 9",
+            Tela::Comunidade => "Ctrl 0",
             Tela::Config => "Ctrl ,",
         }
     }
@@ -244,6 +250,7 @@ pub enum Acao {
     Config(crate::config_ui::AcaoConfig),
     // R3.6
     Slsk(crate::slsk_ui::AcaoSlsk),
+    Social(crate::social_ui::AcaoSocial),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -526,6 +533,7 @@ pub struct Casca {
     pub avisar_atalhos: bool,
     // R3.6: Soulseek
     pub slsk: crate::slsk_ui::Slsk,
+    pub social: crate::social_ui::Social,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -624,6 +632,7 @@ impl Casca {
         crate::config_ui::aplicar_audio(&player, &cfg.audio);
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder("Procurar uma configuração"));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
+        let social = crate::social_ui::Social::novo(window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar ações, telas e faixas…"));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -833,6 +842,7 @@ impl Casca {
             observador: None,
             avisar_atalhos: false,
             slsk,
+            social,
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
@@ -1233,6 +1243,7 @@ impl Casca {
         }
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
+        self.ao_ver_social();
         self.sel_faixas.clear();
         self.ancora_sel = None;
         let vista = self.motor.config().vista;
@@ -1429,6 +1440,7 @@ impl Casca {
             Acao::Servico(a) => self.executar_servico(a, window, cx),
             Acao::Config(a) => self.executar_config(a, window, cx),
             Acao::Slsk(a) => self.executar_slsk(a, window, cx),
+            Acao::Social(a) => self.executar_social(a, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);

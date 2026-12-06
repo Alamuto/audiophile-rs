@@ -3,7 +3,10 @@
 
 mod baixar;
 mod servir;
+mod social;
 mod usuarios;
+
+pub use social::PedidoSocial;
 
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
@@ -25,6 +28,7 @@ use tracing::{debug, info};
 use crate::busca::{self, Modo, Resposta, Resultado, Termo};
 use crate::compartilhar::Indice;
 use crate::config::{ConfigSoulseek, Desejo};
+use crate::conversa::{Conversa, Linha as LinhaConversa, MembroSala, MudancaSala};
 use crate::download::Lista;
 use crate::envio::Fila;
 use crate::pais;
@@ -118,6 +122,8 @@ pub enum Pedido {
     PararUsuario {
         usuario: String,
     },
+    /// salas, privadas, amigos e interesses
+    Social(PedidoSocial),
     Encerrar,
 }
 
@@ -230,6 +236,92 @@ pub enum Evento {
         lista: bool,
         motivo: String,
     },
+    /// lista de salas: públicas, privadas nossas, privadas em que somos membros (nome e pessoas) e
+    /// aquelas em que somos operadores
+    Salas {
+        publicas: Vec<(String, u32)>,
+        nossas: Vec<(String, u32)>,
+        membro: Vec<(String, u32)>,
+        operador: Vec<String>,
+    },
+    /// entramos na sala; nas privadas vêm o dono e os operadores
+    SalaEntrou {
+        sala: String,
+        usuarios: Vec<MembroSala>,
+        privada: Option<(String, Vec<String>)>,
+    },
+    SalaSaiu {
+        sala: String,
+    },
+    /// o servidor não deixou entrar (sala privada de outra pessoa)
+    SalaRecusada {
+        sala: String,
+    },
+    SalaMensagem {
+        sala: String,
+        usuario: String,
+        texto: String,
+        quando: u64,
+        /// cita nosso nome ou uma palavra vigiada
+        mencao: bool,
+    },
+    SalaEntrada {
+        sala: String,
+        membro: MembroSala,
+    },
+    SalaSaida {
+        sala: String,
+        usuario: String,
+    },
+    /// todos os tickers da sala (usuário, texto)
+    SalaTickers {
+        sala: String,
+        tickers: Vec<(String, String)>,
+    },
+    /// um ticker mudou (`None`: saiu)
+    SalaTicker {
+        sala: String,
+        usuario: String,
+        texto: Option<String>,
+    },
+    SalaPrivada {
+        sala: String,
+        mudanca: MudancaSala,
+    },
+    /// mensagem privada que chegou ou que mandamos (`nossa`); `nova` falso: guardada enquanto
+    /// estávamos fora
+    Privada {
+        usuario: String,
+        texto: String,
+        quando: u64,
+        nossa: bool,
+        nova: bool,
+        mencao: bool,
+    },
+    /// as últimas linhas guardadas de uma conversa (ao abrir)
+    Historico {
+        conversa: Conversa,
+        linhas: Vec<LinhaConversa>,
+    },
+    Recomendacoes {
+        global: bool,
+        gosta: Vec<(String, i32)>,
+        nao_gosta: Vec<(String, i32)>,
+    },
+    /// usuários parecidos conosco (`item` vazio, com a nota) ou que gostam de um item
+    Semelhantes {
+        item: Option<String>,
+        usuarios: Vec<(String, u32)>,
+    },
+    RecomendacoesDoItem {
+        item: String,
+        recomendacoes: Vec<(String, i32)>,
+    },
+    Interesses {
+        usuario: String,
+        gosta: Vec<String>,
+        nao_gosta: Vec<String>,
+    },
 }
 
 /// Pedido de conteúdo de pasta esperando resposta.
@@ -322,6 +414,11 @@ pub(crate) struct Nucleo {
     /// listas e perfis pedidos, esperando resposta
     navegando: HashSet<String>,
     perfis: HashSet<String>,
+    /// salas em que estamos
+    salas_abertas: HashSet<String>,
+    /// já receberam a resposta automática nesta ausência
+    respondidos_ausente: HashSet<String>,
+    amigos_online: HashSet<String>,
 }
 
 impl Nucleo {
@@ -384,6 +481,9 @@ impl Nucleo {
             proxima_gravacao: Instant::now() + Duration::from_secs(10),
             navegando: HashSet::new(),
             perfis: HashSet::new(),
+            salas_abertas: HashSet::new(),
+            respondidos_ausente: HashSet::new(),
+            amigos_online: HashSet::new(),
         }
     }
 
@@ -398,6 +498,7 @@ impl Nucleo {
         self.atualizar_filtro_download();
         self.atualizar_limite_download();
         self.carregar_lista();
+        self.reabrir_privadas();
         self.escanear();
         loop {
             tokio::select! {
@@ -472,6 +573,9 @@ impl Nucleo {
                 let revelar_mudou = a.revelar_amigos != b.revelar_amigos || a.revelar_confianca != b.revelar_confianca;
                 self.config = *c;
                 if ausente_mudou {
+                    if !self.config.ausente {
+                        self.voltou_do_ausente();
+                    }
                     self.mandar_status();
                 }
                 if pastas_mudaram {
@@ -522,6 +626,9 @@ impl Nucleo {
             Pedido::Ausente(a) => {
                 if self.config.ausente != a {
                     self.config.ausente = a;
+                    if !a {
+                        self.voltou_do_ausente();
+                    }
                     self.mandar_status();
                     self.config_mudou();
                 }
@@ -615,6 +722,7 @@ impl Nucleo {
             Pedido::Navegar { usuario } => self.navegar(&usuario),
             Pedido::Perfil { usuario } => self.ver_perfil(&usuario),
             Pedido::PararUsuario { usuario } => self.parar_usuario(&usuario),
+            Pedido::Social(p) => self.pedido_social(p),
             Pedido::Encerrar => {}
         }
     }
@@ -819,6 +927,7 @@ impl Nucleo {
                 if saiu {
                     self.estado = s.clone();
                     self.downloads_ao_sair();
+                    self.social_ao_sair();
                 }
                 if !matches!(s, Estado::Conectado { .. }) {
                     self.frases_excluidas.clear();
@@ -880,9 +989,11 @@ impl Nucleo {
         self.proxima_fila = Instant::now() + Duration::from_secs(10);
         self.verificar_fila();
         self.downloads_ao_entrar();
+        self.social_ao_entrar();
     }
 
     fn do_servidor(&mut self, m: Recebe) {
+        let Some(m) = self.do_servidor_social(m) else { return };
         match m {
             Recebe::WishlistInterval(w) => {
                 self.intervalo_desejos = w.segundos;
@@ -909,8 +1020,22 @@ impl Nucleo {
             Recebe::WatchUser(w) => {
                 let st = w
                     .dados
-                    .map_or(slsk_net::proto::tipos::status::DESCONECTADO, |d| d.status);
+                    .as_ref().map_or(slsk_net::proto::tipos::status::DESCONECTADO, |d| d.status);
                 self.status_de(&w.usuario, st);
+                self.emitir(Evento::Status {
+                    usuario: w.usuario.clone(),
+                    status: st,
+                    privilegiado: self.privilegiados.contains(&w.usuario),
+                });
+                self.status_social(&w.usuario, st);
+                if let Some(d) = w.dados {
+                    self.emitir(Evento::Estatisticas {
+                        usuario: w.usuario,
+                        velocidade: d.estatisticas.velocidade,
+                        arquivos: d.estatisticas.arquivos,
+                        pastas: d.estatisticas.pastas,
+                    });
+                }
             }
             Recebe::GetUserStatus(g) => {
                 if g.privilegiado {
@@ -918,10 +1043,11 @@ impl Nucleo {
                 }
                 self.status_de(&g.usuario, g.status);
                 self.emitir(Evento::Status {
-                    usuario: g.usuario,
+                    usuario: g.usuario.clone(),
                     status: g.status,
                     privilegiado: g.privilegiado,
                 });
+                self.status_social(&g.usuario, g.status);
             }
             Recebe::GetUserStats(e) => self.emitir(Evento::Estatisticas {
                 usuario: e.usuario,

@@ -26,11 +26,11 @@ const ALTURA_TRANSF: f32 = 60.0;
 const ALTURA_PASTA: f32 = 34.0;
 const ALTURA_ARQ: f32 = 40.0;
 /// estados: verde (bom), âmbar (andando), vermelho (falhou); os mesmos tons em todos os temas
-const VERDE: Cor = [0.184, 0.702, 0.416, 1.0];
-const AMBAR: Cor = [0.91, 0.64, 0.227, 1.0];
-const VERMELHO: Cor = [0.898, 0.282, 0.302, 1.0];
+pub(super) const VERDE: Cor = [0.184, 0.702, 0.416, 1.0];
+pub(super) const AMBAR: Cor = [0.91, 0.64, 0.227, 1.0];
+pub(super) const VERMELHO: Cor = [0.898, 0.282, 0.302, 1.0];
 
-fn cor_tom(t: Tom, v: &V) -> Hsla {
+pub(super) fn cor_tom(t: Tom, v: &V) -> Hsla {
     match t {
         Tom::Bom => hsla(VERDE),
         Tom::Andando => hsla(AMBAR),
@@ -110,7 +110,7 @@ impl Casca {
         let cfg = self.motor.config().soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
         let demo = matches!(&self.slsk.estado, engine::soulseek::Estado::Conectado { usuario, .. } if usuario == "ouvinte_exemplo");
-        let topo = self.topo_slsk(p, v, cx);
+        let topo = self.topo_slsk("Soulseek", None, p, v, cx);
         if sem_conta && !demo {
             return div()
                 .size_full()
@@ -147,11 +147,13 @@ impl Casca {
 
     // ------------------------------------------------------------------ topo
 
-    fn topo_slsk(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn topo_slsk(&mut self, titulo: &str, sub_conectado: Option<String>, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let (texto, tom) = texto_conexao(&self.slsk.estado);
         let sl = &self.slsk;
         let (esc, pastas, arquivos) = sl.compartilhado;
-        let sub = if sl.conectado() {
+        let sub = if let (true, Some(x)) = (sl.conectado(), sub_conectado) {
+            x
+        } else if sl.conectado() {
             let comp = if esc {
                 "Lendo as pastas compartilhadas…".to_owned()
             } else if arquivos == 0 {
@@ -234,7 +236,7 @@ impl Casca {
                 .justify_between()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho("Soulseek", &sub, v))
+                .child(Self::cabecalho(titulo, &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
             0,
             p,
@@ -395,7 +397,7 @@ impl Casca {
 
     /// Botãozinho redondo de ação numa linha (dica no hover).
     #[allow(clippy::too_many_arguments)]
-    fn mini_botao(
+    pub(super) fn mini_botao(
         &mut self,
         id: (&'static str, usize),
         icone: &'static str,
@@ -437,7 +439,7 @@ impl Casca {
 
     /// Ficha liga/desliga (filtros rápidos).
     #[allow(clippy::too_many_arguments)]
-    fn ficha_slsk(
+    pub(super) fn ficha_slsk(
         &mut self,
         id: &'static str,
         icone: &'static str,
@@ -477,7 +479,7 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    fn campo_slsk(ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>, icone: &str, v: &V) -> Div {
+    pub(super) fn campo_slsk(ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>, icone: &str, v: &V) -> Div {
         div()
             .h(px(40.0))
             .px(px(12.0))
@@ -498,7 +500,7 @@ impl Casca {
     }
 
     /// Estado vazio no meio da área: ícone num círculo, título, texto e um botão opcional.
-    fn vazio_slsk(icone: &str, titulo: &str, texto: &str, girando: bool, extra: Option<AnyElement>, v: &V) -> Div {
+    pub(super) fn vazio_slsk(icone: &str, titulo: &str, texto: &str, girando: bool, extra: Option<AnyElement>, v: &V) -> Div {
         let simbolo = if girando {
             Self::girando(22.0, v).into_any_element()
         } else {

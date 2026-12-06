@@ -7,7 +7,7 @@
 
 pub use slsk_client::busca::Modo;
 pub use slsk_client as cliente;
-pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido};
+pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido, PedidoSocial};
 
 use crate::{Motor, Res};
 

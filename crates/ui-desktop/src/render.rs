@@ -30,6 +30,7 @@ mod mini;
 mod playlists;
 mod servicos;
 mod slsk;
+mod social;
 mod tocando;
 pub(crate) mod visual;
 
@@ -162,7 +163,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N
             0 => 0,
             1..=6 => 1,
             7 => 2,
-            8 => 3,
+            8 | 9 => 3,
             _ => 4,
         };
         if vis[i] {
@@ -171,7 +172,7 @@ fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N
                     1 => 1,
                     2 => 7,
                     3 => 8,
-                    4 => 9,
+                    4 => 10,
                     _ => 0,
                 })
             {
@@ -200,7 +201,7 @@ fn secao_nav(ordem: usize) -> Option<&'static str> {
         1 => Some("Coleção"),
         7 => Some("Ouvir"),
         8 => Some("Rede"),
-        9 => Some("App"),
+        10 => Some("App"),
         _ => None,
     }
 }
@@ -511,6 +512,12 @@ impl Casca {
             }
             let sel = tl == self.tela;
             let h = self.v(&format!("h_nav{i}"), 0.0);
+            // não lidas da Comunidade: privadas e menções
+            let aviso = if tl == Tela::Comunidade {
+                self.social.nao_lidas_privadas() + self.social.nao_lidas_salas()
+            } else {
+                0
+            };
             let cor_t = if sel {
                 v.ac()
             } else {
@@ -535,7 +542,23 @@ impl Casca {
                     .text_color(cor_t)
                     .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                     .child(ico(tl.icone(), 18.0, cor_t))
-                    .child(tl.nome())
+                    .child(div().flex_1().min_w_0().truncate().child(tl.nome()))
+                    .when(aviso > 0, |d| {
+                        d.child(
+                            tipo(div(), t().tipo.micro)
+                                .min_w(px(20.0))
+                                .h(px(18.0))
+                                .px(px(6.0))
+                                .rounded_full()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .bg(v.ac())
+                                .text_color(V::h(v.sobre))
+                                .font_features(tnum())
+                                .child(if aviso > 99 { "99+".to_owned() } else { aviso.to_string() }),
+                        )
+                    })
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_nav{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
@@ -691,6 +714,7 @@ impl Casca {
             Tela::Config => self.tela_config(p, v, cx),
             Tela::Playlists => self.tela_playlists(p, v, largura, cx),
             Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
+            Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 self.tela_colecao(tl, p, v, largura, altura, cx)
             }
@@ -1671,7 +1695,7 @@ impl Render for Casca {
             || self.letra_pedida.as_ref().is_some_and(|(c, t)| {
                 t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)
             });
-        movendo |= self.slsk_anima();
+        movendo |= self.slsk_anima() || self.social_anima();
         self.animando = movendo;
         if movendo {
             window.request_animation_frame();
@@ -1901,7 +1925,7 @@ impl Render for Casca {
                     me.executar(&Acao::IrParaTocando, w, cx);
                     return;
                 }
-                if me.slsk_tecla(&k.key, w, cx) {
+                if me.slsk_tecla(&k.key, w, cx) || me.social_tecla(&k.key, w, cx) {
                     cx.notify();
                     return;
                 }
@@ -1978,8 +2002,9 @@ impl Render for Casca {
                     (true, "s") => Acao::AlternarAleatorio,
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
-                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9")) => {
-                        let i = n.parse::<usize>().unwrap_or(1) - 1;
+                    (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0")) => {
+                        // Ctrl 0 é a décima tela (Comunidade)
+                        let i = n.parse::<usize>().map_or(0, |x| if x == 0 { 9 } else { x - 1 });
                         // tela escondida nas configurações: o atalho não leva a ela
                         if me
                             .motor

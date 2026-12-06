@@ -7,6 +7,7 @@
 pub mod busca;
 pub mod compartilhar;
 pub mod config;
+pub mod conversa;
 pub mod download;
 pub mod envio;
 pub mod filtro;
@@ -19,7 +20,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread::JoinHandle;
 
 pub use config::ConfigSoulseek;
-pub use nucleo::{Evento, Pedido};
+pub use nucleo::{Evento, Pedido, PedidoSocial};
 pub use slsk_net::porta::url_teste;
 pub use slsk_net::proto::tipos::{Arquivo, Pasta};
 pub use slsk_net::{Estado, InfoDistribuida};
