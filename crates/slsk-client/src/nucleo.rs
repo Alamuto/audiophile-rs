@@ -1,7 +1,10 @@
 //! O núcleo do cliente: ouve a rede e os pedidos da interface, guarda buscas, wishlist e o resto
 //! do estado, e conta o que mudou em [`Evento`]s.
 
+mod servir;
+
 use std::collections::{HashMap, HashSet};
+use std::net::Ipv4Addr;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -10,13 +13,18 @@ use std::time::{Duration, Instant};
 use slsk_net::proto::pares::{FileSearchResponse, Par};
 use slsk_net::proto::servidor::envio;
 use slsk_net::proto::servidor::recebe::Recebe;
+use slsk_net::proto::tipos::direcao;
 use slsk_net::{Comando, Estado, InfoDistribuida, Opcoes, Rede};
 use tokio::sync::mpsc;
+use tokio::task::AbortHandle;
 use tracing::{debug, info};
 
 use crate::busca::{self, Modo, Resposta, Resultado, Termo};
+use crate::compartilhar::Indice;
 use crate::config::{ConfigSoulseek, Desejo};
+use crate::envio::Fila;
 use crate::pais;
+use crate::transferencia::{self, EstadoTransf, Falha, IdTransf, Limite, Transferencia};
 
 /// Limite do histórico de buscas (o do Nicotine+).
 const MAX_HISTORICO: usize = 200;
@@ -55,6 +63,26 @@ pub enum Pedido {
         termo: String,
     },
     Ausente(bool),
+    /// varre as pastas compartilhadas de novo
+    Reescanear,
+    CancelarEnvios(Vec<IdTransf>),
+    RepetirEnvios(Vec<IdTransf>),
+    /// tira da lista (os que estão na fila recebem recusa)
+    LimparEnvios(Vec<IdTransf>),
+    /// tira da lista todos os terminados (concluídos e falhos)
+    LimparEnviosTerminados,
+    Banir {
+        usuario: String,
+    },
+    Desbanir {
+        usuario: String,
+    },
+    Ignorar {
+        usuario: String,
+    },
+    Designorar {
+        usuario: String,
+    },
     Encerrar,
 }
 
@@ -94,6 +122,25 @@ pub enum Evento {
     Aviso(String),
     /// a configuração mudou por dentro (histórico, wishlist); a interface grava
     Config(Box<ConfigSoulseek>),
+    /// varredura do compartilhamento: começou (`escaneando`) ou terminou com estes números
+    Compartilhamento {
+        escaneando: bool,
+        pastas: u32,
+        arquivos: u32,
+    },
+    /// um envio entrou na lista ou mudou
+    Envio(Transferencia),
+    EnvioRemovido(IdTransf),
+    /// atividade para o registro (alguém navegando, envio começou...)
+    Registro(String),
+}
+
+/// Recados das tarefas do próprio cliente (varredura, envios) para o núcleo.
+enum Interno {
+    Varredura(Box<Indice>),
+    EnvioComecou { id: IdTransf, offset: u64 },
+    EnvioProgresso { id: IdTransf, pos: u64, velocidade: u64 },
+    EnvioFim { id: IdTransf, resultado: Result<(), Falha> },
 }
 
 struct BuscaAtiva {
@@ -108,7 +155,7 @@ struct BuscaAtiva {
 
 pub(crate) struct Nucleo {
     config: ConfigSoulseek,
-    _pasta: PathBuf,
+    pasta: PathBuf,
     eventos: async_channel::Sender<Evento>,
     tokens: Arc<AtomicU32>,
     rede: Option<Rede>,
@@ -122,6 +169,27 @@ pub(crate) struct Nucleo {
     intervalo_desejos: u32,
     proximo_desejo: Option<Instant>,
     desejo_vez: usize,
+    interno: mpsc::UnboundedSender<Interno>,
+    interno_rx: Option<mpsc::UnboundedReceiver<Interno>>,
+    indice: Indice,
+    escaneando: bool,
+    /// varredura pedida enquanto outra rodava
+    reescanear_depois: bool,
+    /// pedidos de envio que chegaram durante a varredura
+    adiados: Vec<(String, Ipv4Addr, Par)>,
+    envios: Fila,
+    limite_envio: Limite,
+    tarefas: HashMap<IdTransf, AbortHandle>,
+    prazos: HashMap<IdTransf, Instant>,
+    /// início do envio atual (para a velocidade média mandada ao servidor)
+    inicio_envio: HashMap<IdTransf, (Instant, u64)>,
+    privilegiados: HashSet<String>,
+    velocidade_envio: u32,
+    ultimo_pedido: HashMap<(String, u8), Instant>,
+    proxima_fila: Instant,
+    proxima_reposicao: Instant,
+    /// dia (aaaammdd) da última varredura diária
+    varredura_diaria: Option<i64>,
 }
 
 impl Nucleo {
@@ -131,9 +199,10 @@ impl Nucleo {
         eventos: async_channel::Sender<Evento>,
         tokens: Arc<AtomicU32>,
     ) -> Self {
+        let (tx_interno, rx_interno) = mpsc::unbounded_channel();
         Self {
             config,
-            _pasta: pasta,
+            pasta,
             eventos,
             tokens,
             rede: None,
@@ -146,6 +215,23 @@ impl Nucleo {
             intervalo_desejos: 0,
             proximo_desejo: None,
             desejo_vez: 0,
+            interno: tx_interno,
+            interno_rx: Some(rx_interno),
+            indice: Indice::default(),
+            escaneando: false,
+            reescanear_depois: false,
+            adiados: Vec::new(),
+            envios: Fila::novo(1),
+            limite_envio: Limite::default(),
+            tarefas: HashMap::new(),
+            prazos: HashMap::new(),
+            inicio_envio: HashMap::new(),
+            privilegiados: HashSet::new(),
+            velocidade_envio: 0,
+            ultimo_pedido: HashMap::new(),
+            proxima_fila: Instant::now(),
+            proxima_reposicao: Instant::now() + Duration::from_secs(180),
+            varredura_diaria: None,
         }
     }
 
@@ -154,8 +240,10 @@ impl Nucleo {
         self.rede = Some(rede);
         self.rede_ev = Some(ev);
         let mut rede_ev = self.rede_ev.take().expect("eventos da rede");
+        let mut interno = self.interno_rx.take().expect("recados internos");
         let mut relogio = tokio::time::interval(Duration::from_secs(1));
         relogio.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+        self.escanear();
         loop {
             tokio::select! {
                 p = pedidos.recv() => match p {
@@ -163,8 +251,12 @@ impl Nucleo {
                     Some(p) => self.pedido(p),
                 },
                 Some(e) = rede_ev.recv() => self.da_rede(e),
+                Some(i) = interno.recv() => self.do_interno(i),
                 _ = relogio.tick() => self.relogio(),
             }
+        }
+        for (_, t) in self.tarefas.drain() {
+            t.abort();
         }
         if let Some(r) = &self.rede {
             r.enviar(Comando::Desconectar);
@@ -215,10 +307,23 @@ impl Nucleo {
             Pedido::Desconectar => self.rede().enviar(Comando::Desconectar),
             Pedido::Config(c) => {
                 let ausente_mudou = c.ausente != self.config.ausente;
+                let (a, b) = (&c.transferencias, &self.config.transferencias);
+                let pastas_mudaram = a.compartilhadas != b.compartilhadas
+                    || a.so_amigos != b.so_amigos
+                    || a.de_confianca != b.de_confianca
+                    || a.filtros_compartilhar != b.filtros_compartilhar;
+                let revelar_mudou = a.revelar_amigos != b.revelar_amigos || a.revelar_confianca != b.revelar_confianca;
                 self.config = *c;
                 if ausente_mudou {
                     self.mandar_status();
                 }
+                if pastas_mudaram {
+                    self.escanear();
+                } else if revelar_mudou {
+                    self.mandar_contagem();
+                }
+                self.atualizar_limite();
+                self.verificar_fila();
             }
             Pedido::Buscar { token, termo, modo } => self.buscar(token, &termo, modo),
             Pedido::PararBusca { token } => {
@@ -259,6 +364,65 @@ impl Nucleo {
                 if self.config.ausente != a {
                     self.config.ausente = a;
                     self.mandar_status();
+                    self.config_mudou();
+                }
+            }
+            Pedido::Reescanear => self.escanear(),
+            Pedido::CancelarEnvios(ids) => {
+                for id in ids {
+                    self.cancelar_envio(id, false);
+                }
+                self.verificar_fila();
+            }
+            Pedido::RepetirEnvios(ids) => {
+                for id in ids {
+                    self.repetir_envio(id);
+                }
+                self.verificar_fila();
+            }
+            Pedido::LimparEnvios(ids) => {
+                for id in ids {
+                    self.cancelar_envio(id, true);
+                }
+                self.verificar_fila();
+            }
+            Pedido::LimparEnviosTerminados => {
+                let ids: Vec<IdTransf> = self
+                    .envios
+                    .itens
+                    .values()
+                    .filter(|t| t.estado.terminada())
+                    .map(|t| t.id)
+                    .collect();
+                for id in ids {
+                    self.envios.remover(id);
+                    self.emitir(Evento::EnvioRemovido(id));
+                }
+            }
+            Pedido::Banir { usuario } => {
+                if !self.config.banidos.contains(&usuario) {
+                    self.config.banidos.push(usuario.clone());
+                    self.config_mudou();
+                }
+                self.recusar_tudo_de(&usuario);
+            }
+            Pedido::Desbanir { usuario } => {
+                let antes = self.config.banidos.len();
+                self.config.banidos.retain(|u| *u != usuario);
+                if self.config.banidos.len() != antes {
+                    self.config_mudou();
+                }
+            }
+            Pedido::Ignorar { usuario } => {
+                if !self.config.ignorados.contains(&usuario) {
+                    self.config.ignorados.push(usuario);
+                    self.config_mudou();
+                }
+            }
+            Pedido::Designorar { usuario } => {
+                let antes = self.config.ignorados.len();
+                self.config.ignorados.retain(|u| *u != usuario);
+                if self.config.ignorados.len() != antes {
                     self.config_mudou();
                 }
             }
@@ -487,6 +651,24 @@ impl Nucleo {
                     "sem conexão com {usuario} ({} mensagens, fora: {desconectado})",
                     mensagens.len()
                 );
+                let mut mudou = false;
+                for m in mensagens {
+                    if let Par::TransferRequest(r) = m
+                        && r.direcao == direcao::ENVIAR
+                        && let Some(id) = self.envios.por_token(&usuario, r.token)
+                    {
+                        let f = if desconectado {
+                            Falha::UsuarioSaiu
+                        } else {
+                            Falha::TempoEsgotado
+                        };
+                        self.encerrar_envio(id, EstadoTransf::Falhou(f));
+                        mudou = true;
+                    }
+                }
+                if mudou {
+                    self.verificar_fila();
+                }
             }
             E::Busca { usuario, token, termo } => self.pedido_de_busca(&usuario, token, &termo),
             E::Arquivo(_) => {}
@@ -498,8 +680,9 @@ impl Nucleo {
         let nosso = self.nosso.clone();
         self.rede().servidor(envio::WatchUser { usuario: nosso });
         self.rede().servidor(envio::CheckPrivileges {});
-        self.rede()
-            .servidor(envio::SharedFoldersFiles { pastas: 0, arquivos: 0 });
+        self.mandar_contagem();
+        self.proxima_fila = Instant::now() + Duration::from_secs(10);
+        self.verificar_fila();
     }
 
     fn do_servidor(&mut self, m: Recebe) {
@@ -515,31 +698,52 @@ impl Nucleo {
                 self.frases_excluidas = f.frases.iter().map(|x| x.to_lowercase()).collect();
             }
             Recebe::AdminMessage(a) => self.emitir(Evento::Aviso(a.texto)),
+            Recebe::PrivilegedUsers(p) => {
+                self.privilegiados = p.usuarios.into_iter().collect();
+            }
+            Recebe::GetUserStats(e) if e.usuario == self.nosso => {
+                self.velocidade_envio = e.estatisticas.velocidade;
+            }
+            Recebe::WatchUser(w) if w.usuario == self.nosso => {
+                if let Some(d) = w.dados {
+                    self.velocidade_envio = d.estatisticas.velocidade;
+                }
+            }
             _ => {}
         }
     }
 
-    fn de_par(&mut self, usuario: String, ip: std::net::Ipv4Addr, msg: Par) {
-        if let Par::FileSearchResponse(r) = msg {
-            self.resultados(usuario, ip, r);
-        }
-    }
-
-    /// Alguém buscou: a resposta vem na R3.4 (compartilhamento).
-    fn pedido_de_busca(&mut self, usuario: &str, token: u32, _termo: &str) {
-        if usuario == self.nosso && !self.proprios.remove(&token) {}
-    }
-
     fn relogio(&mut self) {
-        if self.logado() && self.intervalo_desejos > 0 && self.proximo_desejo.is_some_and(|t| t <= Instant::now()) {
-            self.proximo_desejo = Some(Instant::now() + Duration::from_secs(u64::from(self.intervalo_desejos)));
+        let agora = Instant::now();
+        if self.logado() && self.intervalo_desejos > 0 && self.proximo_desejo.is_some_and(|t| t <= agora) {
+            self.proximo_desejo = Some(agora + Duration::from_secs(u64::from(self.intervalo_desejos)));
             self.proximo_da_wishlist();
         }
+        // pedidos de envio sem resposta
+        let vencidos: Vec<IdTransf> = self
+            .prazos
+            .iter()
+            .filter(|(_, t)| **t <= agora)
+            .map(|(i, _)| *i)
+            .collect();
+        for id in &vencidos {
+            self.encerrar_envio(*id, EstadoTransf::Falhou(Falha::TempoEsgotado));
+        }
+        if !vencidos.is_empty() || agora >= self.proxima_fila {
+            self.proxima_fila = agora + Duration::from_secs(10);
+            self.verificar_fila();
+        }
+        if agora >= self.proxima_reposicao {
+            self.proxima_reposicao = agora + Duration::from_secs(180);
+            for id in self.envios.repor_esgotados() {
+                self.emitir_envio(id);
+            }
+            self.verificar_fila();
+        }
+        self.varredura_do_dia();
     }
 }
 
 fn agora() -> u64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs())
+    transferencia::agora()
 }

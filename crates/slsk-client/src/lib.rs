@@ -5,10 +5,13 @@
 //! quanto assíncrono.
 
 pub mod busca;
+pub mod compartilhar;
 pub mod config;
+pub mod envio;
 pub mod filtro;
 mod nucleo;
 pub mod pais;
+pub mod transferencia;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};

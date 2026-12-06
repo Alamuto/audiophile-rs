@@ -7576,6 +7576,8 @@ dependencies = [
  "core-model",
  "fastrand",
  "flate2",
+ "jiff",
+ "lofty",
  "regex",
  "serde",
  "slsk-net",

@@ -19,6 +19,8 @@ regex = "1"
 flate2 = "1"
 tracing = "0.1"
 fastrand = "2"
+lofty = "0.25"
+jiff = "1"
 
 [dev-dependencies]
 toml = "1.2"
