@@ -20,13 +20,22 @@ struct PcFalso {
     recebidos: Mutex<Vec<(usize, bool)>>,
     /// Corta o envio de arquivos depois de N bytes (simula a rede caindo).
     entregues: Mutex<HashMap<String, String>>,
+    /// Pastas sendo escritas (pedido convertendo).
+    ocupadas: Mutex<Vec<PathBuf>>,
 }
 
 impl Hub for PcFalso {
     fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
         match op {
             Operacao::Manifesto => {
-                let (albuns, extras, adiados) = manifesto::listar(&self.prontos, &Regras::default(), i64::MAX / 2);
+                let (albuns, extras, adiados) = manifesto::listar(
+                    &self.prontos,
+                    &Regras {
+                        ocupadas: self.ocupadas.lock().unwrap().clone(),
+                        ..Default::default()
+                    },
+                    i64::MAX / 2,
+                );
                 let m = manifesto::montar(albuns, extras, adiados, |_, _| true, |a| manifesto::hash_arquivo(&a.abs).ok());
                 *self.servidos.lock().unwrap() = m
                     .arquivos()
@@ -87,6 +96,7 @@ async fn cena(nome: &str) -> Cena {
         servidos: Default::default(),
         recebidos: Default::default(),
         entregues: Default::default(),
+        ocupadas: Default::default(),
     });
     let pc = Servidor::iniciar(
         ConfigServidor {
@@ -269,5 +279,59 @@ async fn sem_permissao_de_receber_nao_sincroniza() {
     c.pc.mudar_permissoes(&c.ap.id(), &[core_model::Permission::Receive]);
     let e = c.ap.abrir_arquivo(&"0".repeat(64), 0).await.unwrap_err();
     assert_eq!(e.codigo, codigos::NAO_ACHADO);
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn vai_tudo_dos_prontos_como_o_syncthing() {
+    let c = cena("syncthing").await;
+    let p = &c.hub.prontos;
+    // o que o Syncthing mandava e o manifesto antigo deixava de fora
+    escrever(&p.join("Favoritas.m3u"), b"#EXTM3U
+Portishead/Dummy/01 Mysterons.opus
+");
+    escrever(&p.join("solto.opus"), &audio(5, 1000));
+    escrever(&p.join("Massive Attack/Mezzanine/Mezzanine.m3u"), b"01 Angel.opus
+");
+    escrever(&p.join(".audiofilo/estatisticas-pc.json"), b"{}");
+    // e o que ele não mandava
+    escrever(&p.join("Massive Attack/Mezzanine/03 Teardrop.part.opus"), b"meio");
+    escrever(&p.join(".audiofilo/tmp/x.json"), b"{}");
+    escrever(&p.join(".stignore"), b"*.part.*
+");
+    let r = c.rodada().await;
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    for rel in [
+        "Favoritas.m3u",
+        "solto.opus",
+        "Massive Attack/Mezzanine/Mezzanine.m3u",
+        ".audiofilo/estatisticas-pc.json",
+    ] {
+        assert!(mesmo(&p.join(rel), &c.celular.join(rel)), "{rel}");
+    }
+    for rel in ["Massive Attack/Mezzanine/03 Teardrop.part.opus", ".audiofilo/tmp/x.json", ".stignore"] {
+        assert!(!c.celular.join(rel).exists(), "{rel}");
+    }
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn album_sendo_regravado_nao_sai_do_celular() {
+    let c = cena("regravado").await;
+    c.rodada().await;
+    let angel = c.celular.join("Massive Attack/Mezzanine/01 Angel.opus");
+    assert!(angel.is_file());
+    // o PC está convertendo a versão melhor: o álbum fica fora desta rodada
+    c.hub.ocupadas.lock().unwrap().push(c.hub.prontos.join("Massive Attack/Mezzanine"));
+    let r = c.rodada().await;
+    assert_eq!(r.removidos, 0, "{r:?}");
+    assert!(angel.is_file());
+    assert!(Indice::ler(&c.celular).arquivos.contains_key("Massive Attack/Mezzanine/01 Angel.opus"));
+    // terminou: vem a versão nova
+    c.hub.ocupadas.lock().unwrap().clear();
+    escrever(&c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(7, 500_000));
+    let r = c.rodada().await;
+    assert_eq!((r.baixados, r.versionados), (1, 1), "{r:?}");
+    assert_eq!(std::fs::read(&angel).unwrap(), audio(7, 500_000));
     c.fim().await;
 }

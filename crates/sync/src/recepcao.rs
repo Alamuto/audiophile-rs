@@ -392,12 +392,18 @@ pub async fn sincronizar(
         }
     }
 
-    // o que saiu do manifesto (e fomos nós que pusemos) sai do aparelho
+    // o que saiu do manifesto (e fomos nós que pusemos) sai do aparelho; álbum adiado (sendo
+    // regravado no PC) fica como está até a próxima rodada
     let no_manifesto: std::collections::HashSet<&str> = m.arquivos().map(|a| a.caminho.as_str()).collect();
+    let adiado = |k: &str| {
+        m.adiados
+            .iter()
+            .any(|p| k.rsplit_once('/').is_some_and(|(pasta, _)| pasta == p))
+    };
     let sair: Vec<String> = indice
         .arquivos
         .keys()
-        .filter(|k| !no_manifesto.contains(k.as_str()))
+        .filter(|k| !no_manifesto.contains(k.as_str()) && !adiado(k))
         .cloned()
         .collect();
     if sair.len() > MAX_REMOVER && !confirmar_remocao {
