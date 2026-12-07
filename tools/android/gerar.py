@@ -35,7 +35,7 @@ USADOS = [
     "pin", "chevron-up", "compass", "bookmark", "bookmark-check",
     # R6.2+: player cheio, ações, PC, configurações
     "grip-vertical", "info", "pencil", "moon", "palette", "bell", "qr-code", "link", "chart-bar",
-    "calendar", "folder-plus", "eye-off", "sun", "circle-alert", "volume-x", "zap", "upload",
+    "calendar", "folder-plus", "eye-off", "file-music", "sun", "circle-alert", "volume-x", "zap", "upload",
     "sliders-horizontal", "timer", "clipboard-paste", "folder-x", "wifi", "plug", "circle-check",
     "loader-circle", "lock", "rotate-ccw",
 ]

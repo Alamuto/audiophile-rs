@@ -131,6 +131,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
                 override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
                     contarSeTocou()
+                    // R7.7: a fila chegou sozinha numa faixa escondida: pula
+                    if (motivo == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && item?.mediaId in prefs.faixasOcultas && player.hasNextMediaItem()) {
+                        player.seekToNextMediaItem()
+                        return
+                    }
                     if (motivo == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT && prefs.pausarAoRepetir) player.pause()
                     preparar(item?.mediaId)
                 }

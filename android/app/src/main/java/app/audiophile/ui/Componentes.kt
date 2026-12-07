@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -129,11 +130,23 @@ fun Etiqueta(texto: String, destaque: Boolean = false) {
 
 /** Uma faixa numa lista: capa (ou número), título, artistas; a que toca fica no acento. */
 @Composable
-fun LinhaFaixa(c: Colecao, i: Int, numero: Int? = null, mostrarCapa: Boolean = true, aoTocar: () -> Unit) {
+fun LinhaFaixa(
+    c: Colecao,
+    i: Int,
+    numero: Int? = null,
+    mostrarCapa: Boolean = true,
+    selecionada: Boolean = false,
+    aoSegurar: (() -> Unit)? = null,
+    aoTocar: () -> Unit,
+) {
     val f = c.faixas[i]
     val tocando = estado.tocador.atual == i
+    val oculta = f.caminho in estado.prefs.faixasOcultas
     Row(
-        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, longo = { acoesDaFaixa(c, i) }, acao = aoTocar).padding(start = Tokens.x4),
+        Modifier.fillMaxWidth().height(64.dp)
+            .background(if (selecionada) acento.copy(alpha = 0.18f) else Color.Transparent)
+            .alpha(if (oculta) 0.45f else 1f)
+            .toque(0.98f, longo = aoSegurar ?: { acoesDaFaixa(c, i) }, acao = aoTocar).padding(start = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (mostrarCapa) {
@@ -157,6 +170,14 @@ fun LinhaFaixa(c: Colecao, i: Int, numero: Int? = null, mostrarCapa: Boolean = t
             }
         }
         Spacer(Modifier.width(Tokens.x2))
+        if (oculta) {
+            Icon(Icones.eyeOff, "Escondida", Modifier.size(14.dp), tint = cores.textFaint)
+            Spacer(Modifier.width(Tokens.x2))
+        }
+        if (selecionada) {
+            Icon(Icones.check, "Selecionada", Modifier.size(16.dp), tint = acento)
+            Spacer(Modifier.width(Tokens.x2))
+        }
         Texto(duracao(f.duracaoMs.toLong()), Tokens.tipoCaption, cores.textFaint, numeros = true)
         BotaoIcone(Icones.ellipsis, "Mais ações", cores.textMuted, 18.dp) { acoesDaFaixa(c, i) }
     }

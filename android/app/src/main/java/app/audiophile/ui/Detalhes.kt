@@ -93,7 +93,7 @@ private fun BarraTopo(lista: LazyListState, titulo: String, cor: Color, nav: Nav
 }
 
 @Composable
-private fun CapaGrande(hash: String?, icone: androidx.compose.ui.graphics.vector.ImageVector = Icones.disc3, redonda: Boolean = false) {
+fun CapaGrande(hash: String?, icone: androidx.compose.ui.graphics.vector.ImageVector = Icones.disc3, redonda: Boolean = false) {
     Box(Modifier.fillMaxWidth().padding(top = Tokens.x2, bottom = Tokens.x5), contentAlignment = Alignment.Center) {
         Capa(
             hash,
@@ -138,6 +138,10 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     val faixas = remember(c, i, ordemAlbum) { if (ordemAlbum == "Disco") c.faixasDoAlbum(i) else c.ordenar(c.faixasDoAlbum(i), ordemAlbum) }
     val todasAmadas = faixas.isNotEmpty() && faixas.all { c.faixas[it].amada }
     val discos = ordemAlbum == "Disco" && faixas.map { c.faixas[it].disco }.distinct().size > 1
+    // R7.7: segurar uma faixa começa a seleção; com seleção, tocar marca/desmarca
+    val sel = remember(c, i) { androidx.compose.runtime.mutableStateListOf<Int>() }
+    androidx.activity.compose.BackHandler(sel.isNotEmpty()) { sel.clear() }
+    Box(Modifier.fillMaxSize()) {
     TelaColecao(a.titulo, cor.fundo, nav, pad, {
         CapaGrande(a.capa)
         Column(Modifier.padding(horizontal = Tokens.x4)) {
@@ -176,8 +180,13 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 }
             }
             item(key = "f$f") {
-                LinhaFaixa(c, f, numero = c.faixas[f].numero.toInt().takeIf { it > 0 } ?: (n + 1), mostrarCapa = false) {
-                    estado.tocador.tocarDaLista(faixas, f, doPai = true, de = origemDe(c, Alvo.Album(i)))
+                val alternar = { if (f in sel) sel.remove(f) else sel.add(f); Unit }
+                LinhaFaixa(
+                    c, f, numero = c.faixas[f].numero.toInt().takeIf { it > 0 } ?: (n + 1), mostrarCapa = false,
+                    selecionada = f in sel, aoSegurar = alternar,
+                ) {
+                    if (sel.isNotEmpty()) alternar()
+                    else estado.tocador.tocarDaLista(faixas, f, doPai = true, de = origemDe(c, Alvo.Album(i)))
                 }
             }
         }
@@ -190,40 +199,14 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 modifier = Modifier.padding(Tokens.x4),
             )
         }
+        if (sel.isNotEmpty()) item(key = "folga-sel") { Spacer(Modifier.height(140.dp)) }
     }
-}
-
-@Composable
-fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
-    val a = c.artistas.getOrNull(i) ?: return
-    val capa = c.capaDoArtista(a)
-    val cor = coresDaCapa(capa)
-    val populares = remember(c, i) { c.populares(a, 5) }
-    val ordemArtista = estado.prefs.ordemFaixasDoArtista
-    val todas = remember(c, i, ordemArtista) { c.ordenar(a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) }, ordemArtista) }
-    TelaColecao(a.nome, cor.fundo, nav, pad, {
-        CapaGrande(capa, Icones.userRound, redonda = true)
-        Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.nome, Tokens.tipoDisplay, linhas = 2)
-            Spacer(Modifier.height(Tokens.x1))
-            Texto("${plural(a.albuns.size, "álbum", "álbuns")} · ${plural(a.faixas.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
-        }
-        Acoes(todas, c, null, null, Alvo.Artista(i))
-    }) {
-        item(key = "pop-t") { Texto("Populares", Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x3, bottom = Tokens.x2)) }
-        items(populares, key = { "p$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(populares, f, doPai = true, de = origemDe(c, Alvo.Artista(i))) } }
-        item(key = "disc") {
-            Column(Modifier.padding(top = Tokens.x6)) {
-                Texto("Discografia", Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
-                val albuns = a.albuns.map { it.toInt() }.sortedByDescending { c.albuns[it].ano }
-                LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
-                    items(albuns, key = { it }) { al ->
-                        val ano = c.albuns[al].ano
-                        CartaoAlbum(c, al, 140.dp, if (ano > 0u) "$ano · Álbum" else "Álbum") { nav.abrir(Tela.Album(al)) }
-                    }
-                }
-            }
-        }
+    androidx.compose.animation.AnimatedVisibility(
+        sel.isNotEmpty(),
+        Modifier.align(Alignment.BottomCenter).padding(bottom = pad.calculateBottomPadding()),
+        enter = androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn(),
+        exit = androidx.compose.animation.slideOutVertically { it } + androidx.compose.animation.fadeOut(),
+    ) { BarraSelecao(c, sel.toList()) { sel.clear() } }
     }
 }
 

@@ -25,3 +25,11 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 12. **"Esquecidas".** ★ a) Tocados antes e parados há mais de 6 meses. b) 3 meses. c) 1 ano.
 13. **Abas de resultado no celular.** ★ a) O ajuste antigo "Filtros da busca" agora esconde/mostra as abas. b) As abas sempre aparecem e o ajuste sai.
 14. **Soulseek na busca do PC.** ★ a) A aba convida e abre a tela do Soulseek já buscando. b) Os resultados do Soulseek aparecem dentro da própria aba Buscar.
+
+## R7.7 Páginas
+
+15. **Tipo de lançamento.** ★ a) Pela contagem (até 3 faixas, ou até 6 com < 30 min = Single/EP; "Vários artistas" ou greatest hits/best of = Coletânea). b) Ler o tipo do MusicBrainz das etiquetas (precisa guardar no banco).
+16. **"Mandar para o celular".** ★ a) Põe as faixas numa playlist "Para o celular", que sincroniza. b) Uma fila própria de envio.
+17. **Soulseek na barra do PC.** ★ a) Fixa no lugar do Descobrir (seu pedido); Descobrir em Ferramentas, Ctrl 9. b) As duas fixas.
+18. **Clique na faixa do álbum (PC).** ★ a) Um clique seleciona, duplo clique toca, o número toca. b) Um clique toca; Ctrl+clique seleciona.
+19. **Faixa oculta.** ★ a) Esmaecida nas listas, fora do Descobrir/Rádio, a fila pula (menos quando tocada de propósito). b) Some de todas as listas.

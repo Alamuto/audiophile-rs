@@ -98,7 +98,10 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             c.artistaPorNome[f.artistas.firstOrNull() ?: al.artista]?.let { a ->
                 lista += Acao(Icones.userRound, "Ir para o artista") { Ui.player = false; Ui.nav?.abrir(Tela.Artista(a)) }
             }
+            lista += Acao(Icones.fileMusic, "Ver a faixa") { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
             lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
+            val oculta = f.caminho in estado.prefs.faixasOcultas
+            lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) "Mostrar a faixa de novo" else "Ocultar faixa") { alternarOculta(f.caminho) }
             lista += Acao(Icones.info, "Detalhes") { Ui.detalhes = f.caminho }
             if (pc.pareado) lista += Acao(Icones.sparkles, "Pedir versão melhor ao PC") { pc.biblioteca("melhorar", al.artista, al.titulo) }
         }

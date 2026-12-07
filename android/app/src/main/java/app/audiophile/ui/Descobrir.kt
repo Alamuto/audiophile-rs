@@ -79,7 +79,7 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     var decorrido by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { generos = withContext(Dispatchers.IO) { runCatching { b.generosDescobrir() }.getOrDefault(emptyList()) }.take(12) }
     LaunchedEffect(genero, c) {
-        feed = withContext(Dispatchers.IO) { runCatching { b.descobrir(genero, semente, 60u, emptyList()) }.getOrDefault(emptyList()) }.map { it.toInt() }
+        feed = withContext(Dispatchers.IO) { runCatching { b.descobrir(genero, semente, 60u, estado.prefs.faixasOcultas) }.getOrDefault(emptyList()) }.map { it.toInt() }
     }
     val pager = rememberPagerState { feed.size }
     LaunchedEffect(genero) { if (pager.currentPage != 0) pager.scrollToPage(0) }

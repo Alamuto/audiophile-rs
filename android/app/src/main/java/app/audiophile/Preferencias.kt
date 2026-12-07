@@ -139,6 +139,9 @@ class Preferencias(ctx: Context) {
     var inicioOrdem by lista("inicio_ordem", emptyList())
     var inicioOcultas by lista("inicio_ocultas", emptyList())
 
+    /** R7.7: faixas escondidas (caminhos): somem do Descobrir e a fila pula. */
+    var faixasOcultas by lista("faixas_ocultas", emptyList())
+
     // ── Interface (novas) ──
     var tato by bool("tato", true)
     var sons by bool("sons", false)

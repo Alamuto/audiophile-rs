@@ -112,6 +112,25 @@ pub trait OuvinteVarredura: Send + Sync {
     fn andamento(&self, fase: FaseVarredura, feitos: u32, total: u32);
 }
 
+/// A página do artista (R7.7): índices de álbuns e faixas da coleção.
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct PaginaArtistaInfo {
+    pub albuns: Vec<u32>,
+    pub singles: Vec<u32>,
+    pub coletaneas: Vec<u32>,
+    pub participacoes: Vec<u32>,
+    pub mais_tocadas: Vec<u32>,
+    pub destaque: Option<u32>,
+    /// tocar o artista: as suas mais tocadas primeiro
+    pub ordem_tocar: Vec<u32>,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CreditoInfo {
+    pub papel: String,
+    pub nome: String,
+}
+
 /// A forma de onda de uma faixa (R7.5): picos de 0 a 255 e onde começa o trecho mais forte.
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct OndaInfo {
@@ -461,6 +480,34 @@ impl Biblioteca {
             ..Default::default()
         };
         Ok(u(&core_library::parecidas::parecidas(&c, base as usize, n as usize, semente, &ev)))
+    }
+
+    /// A página de um artista: lançamentos separados, participações, as suas mais tocadas e o destaque.
+    pub fn pagina_artista(&self, nome: String) -> Result<PaginaArtistaInfo, ErroBiblioteca> {
+        let c = self.montar()?;
+        let p = core_library::artista::pagina(&c, &nome, 5);
+        let ordem = core_library::artista::ordem_de_tocar(&c, &p, &nome);
+        Ok(PaginaArtistaInfo {
+            albuns: u(&p.albuns),
+            singles: u(&p.singles),
+            coletaneas: u(&p.coletaneas),
+            participacoes: u(&p.participacoes),
+            mais_tocadas: u(&p.mais_tocadas),
+            destaque: p.destaque.map(|d| d as u32),
+            ordem_tocar: u(&ordem),
+        })
+    }
+
+    /// Os créditos das etiquetas de uma faixa (compositor, produtor...).
+    pub fn creditos(&self, caminho: String) -> Vec<CreditoInfo> {
+        self.banco
+            .lock()
+            .unwrap()
+            .creditos(&caminho)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|c| CreditoInfo { papel: c.papel, nome: c.nome })
+            .collect()
     }
 
     /// A forma de onda e o clímax de uma faixa (analisa uma vez; fica em `ondas/` ao lado das capas).
