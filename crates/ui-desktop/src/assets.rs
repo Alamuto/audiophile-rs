@@ -312,6 +312,8 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/layers-2.svg", include_bytes!("../assets/icons/layers-2.svg")),
     ("icons/panel-left.svg", include_bytes!("../assets/icons/panel-left.svg")),
     ("icons/tag.svg", include_bytes!("../assets/icons/tag.svg")),
+    ("icons/radio-tower.svg", include_bytes!("../assets/icons/radio-tower.svg")),
+    ("icons/monitor-speaker.svg", include_bytes!("../assets/icons/monitor-speaker.svg")),
 ];
 
 /// Figtree estática em quatro pesos (R7.1: a fonte geométrica do dicionário de design), tirada da

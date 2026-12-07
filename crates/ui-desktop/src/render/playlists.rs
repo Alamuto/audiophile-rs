@@ -272,6 +272,18 @@ impl Casca {
         // (sem buscas) e as abas com dados de exemplo (`soulseek`, `soulseek_downloads`...)
         // capturas da R4.8: `esteira:ID` (o detalhe do pedido; `esteira+:ID` com o Soulseek de exemplo)
         // e `config_esteira` (a seção das configurações)
+        // R7.3: `letra_flut` mostra a letra flutuante; `radio` liga a rádio da faixa atual; `barra_mais` abre o "Mais"
+        if qual == "letra_flut" {
+            self.letra_flutuante = true;
+            return;
+        }
+        if qual == "radio" || qual == "barra_mais" {
+            if qual == "radio" {
+                self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Radio), window, cx);
+            }
+            self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Mais), window, cx);
+            return;
+        }
         // R7.2: `abas` abre uma ferramenta, um álbum e um artista em abas (e fixa um álbum e uma playlist)
         if qual == "abas" {
             use crate::abas::Lugar;

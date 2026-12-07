@@ -463,7 +463,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ barra de reprodução
 
-    fn barra(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn barra(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        use crate::barra_ui::AcaoBarra;
         let tocando = self.inst.estado == Estado::Tocando;
         let dur = self.duracao();
         let pos = self
@@ -475,14 +476,52 @@ impl Casca {
             let i = &self.motor.config().interface;
             (i.barra_onda, i.barras_grossas)
         };
+        // larguras: abaixo de 1180 px o selo e a rádio/letra vão para o "Mais"; abaixo de 980, o volume vira só o botão
+        let estreita = largura < 1180.0;
+        let apertada = largura < 980.0;
 
-        // título com crossfade: o anterior sobe e some, o novo vem de baixo
+        // ---------------------------------------------------------------- centro: capa e faixa
         let tt = self.v("titulo", 1.0);
-        let (titulo, art) = self
-            .atual
+        let atual = self.atual.clone();
+        let (titulo, art, album) = atual
             .as_ref()
-            .map(|a| (a.titulo.clone(), artistas(&a.artistas)))
-            .unwrap_or_else(|| ("Nada tocando".into(), "Ctrl K para buscar".into()));
+            .map(|a| (a.titulo.clone(), artistas(&a.artistas), a.album.clone()))
+            .unwrap_or_else(|| ("Nada tocando".into(), "Ctrl K para buscar".into(), String::new()));
+        let id_atual = atual.as_ref().map(|a| a.id);
+        let primeiro_artista = atual
+            .as_ref()
+            .and_then(|a| core_library::delimitado::de_delimitado(&a.artistas).into_iter().next());
+        let link = |id: &'static str, texto: String, h: Hsla, acao: Option<Acao>, cx: &mut Context<Self>| {
+            let tem = acao.is_some();
+            div()
+                .id(id)
+                .min_w_0()
+                .truncate()
+                .text_color(h)
+                .when(tem, |d| d.cursor_pointer().hover(|s| s.underline()))
+                .child(texto)
+                .when_some(acao, |d, a| d.on_click(cx.listener(move |me, _, w, cx| me.executar(&a, w, cx))))
+        };
+        let linha2 = div()
+            .flex()
+            .min_w_0()
+            .gap(px(4.0))
+            .child(
+                link(
+                    "barra_artista",
+                    art,
+                    v.fraco(),
+                    primeiro_artista.map(Acao::AbrirArtistaDoNome),
+                    cx,
+                )
+                .flex_shrink_0()
+                .max_w(relative(0.6)),
+            )
+            .when(!album.is_empty(), |d| {
+                d.child(div().flex_none().text_color(v.tenue()).child("·")).child(
+                    link("barra_album", album, v.fraco(), id_atual.map(Acao::AbrirAlbumDaFaixa), cx).flex_1(),
+                )
+            });
         let mut textos = div().relative().flex_1().min_w_0().h(px(40.0)).child(
             div()
                 .absolute()
@@ -492,17 +531,15 @@ impl Casca {
                 .flex()
                 .flex_col()
                 .child(
-                    tipo(div(), t().tipo.body)
-                        .font_weight(peso(600.0))
-                        .truncate()
-                        .child(titulo),
+                    tipo(div(), t().tipo.body).font_weight(peso(600.0)).flex().min_w_0().child(link(
+                        "barra_titulo",
+                        titulo,
+                        v.texto(),
+                        id_atual.map(|_| Acao::Ir(Tela::Tocando)),
+                        cx,
+                    )),
                 )
-                .child(
-                    tipo(div(), t().tipo.callout)
-                        .text_color(v.fraco())
-                        .truncate()
-                        .child(art),
-                ),
+                .child(tipo(div(), t().tipo.callout).child(linha2)),
         );
         if let Some((ta, aa)) = self.titulo_anterior.clone()
             && tt < 1.0
@@ -524,46 +561,52 @@ impl Casca {
                     ),
             );
         }
-        let capa_hash = self.atual.as_ref().and_then(|a| a.capa.clone());
-        let amei = self.atual.as_ref().map(|a| a.caminho.clone()).map(|c| {
-            let (_, amada) = self.avaliacao_de(&c);
-            self.coracao_el("barra_amei", vec![c], amada, 16.0, v, cx)
-        });
-        let esquerda = div()
-            .w(relative(0.3))
-            .min_w(px(220.0))
+        let capa_hash = atual.as_ref().and_then(|a| a.capa.clone());
+        let centro = div()
+            .flex_1()
+            .min_w_0()
             .flex()
             .items_center()
-            .gap(px(14.0))
+            .justify_center()
             .child(
                 div()
-                    .id("barra_capa")
-                    .relative()
-                    .opacity(if self.voo.is_some() { 0.0 } else { 1.0 })
-                    .child({
-                        let c = self.caixa_capa_barra.clone();
-                        canvas(move |b, _, _| c.set(b), |_, _, _, _| {}).absolute().size_full()
-                    })
-                    .rounded(px(t().raio.small))
-                    .shadow(sombra(2, self.escuro()))
-                    .cursor_pointer()
-                    .child(self.capa(capa_hash.as_deref(), 56.0, t().raio.small, v))
-                    .on_click(cx.listener(|me, _, _, cx| {
-                        me.ir(Tela::Tocando);
-                        cx.notify();
-                    })),
-            )
-            .child(textos)
-            .when_some(self.visualizador(v, cx), |d, e| d.child(e))
-            .when_some(amei, |d, c| d.child(c));
+                    .w_full()
+                    .max_w(px(460.0))
+                    .min_w_0()
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .child(
+                        div()
+                            .id("barra_capa")
+                            .relative()
+                            .flex_none()
+                            .opacity(if self.voo.is_some() { 0.0 } else { 1.0 })
+                            .child({
+                                let c = self.caixa_capa_barra.clone();
+                                canvas(move |b, _, _| c.set(b), |_, _, _, _| {}).absolute().size_full()
+                            })
+                            .rounded(px(t().raio.small))
+                            .shadow(sombra(2, self.escuro()))
+                            .cursor_pointer()
+                            .child(self.capa(capa_hash.as_deref(), 52.0, t().raio.small, v))
+                            .tooltip(|w, cx| Tooltip::new("Abrir Tocando agora").build(w, cx))
+                            .on_click(cx.listener(|me, _, _, cx| {
+                                me.ir(Tela::Tocando);
+                                cx.notify();
+                            })),
+                    )
+                    .child(textos)
+                    .when_some(self.visualizador(v, cx), |d, e| d.child(e)),
+            );
 
-        // controles
+        // ---------------------------------------------------------------- esquerda: controles e onda
         let pr = self.v("p_play", 1.0);
         let hp = self.v("h_play", 0.0);
-        let lado = 40.0 * pr;
+        let lado = 38.0 * pr;
         let play = div()
             .id("play")
-            .size(px(44.0))
+            .size(px(40.0))
             .flex()
             .flex_none()
             .items_center()
@@ -580,7 +623,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(ico(if tocando { "pause" } else { "play" }, 18.0 * pr, V::h(v.sobre_ui))),
+                    .child(ico(if tocando { "pause" } else { "play" }, 17.0 * pr, V::h(v.sobre_ui))),
             )
             .cursor_pointer()
             .tooltip(move |w, cx| Tooltip::new(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" }).build(w, cx))
@@ -610,46 +653,10 @@ impl Casca {
         };
         let aleatorio = self.inst.aleatorio;
         let repetir_ativo = self.inst.repetir != Repetir::Desligado;
-        let b_alea = self.botao_icone(
-            "alea",
-            "shuffle",
-            16.0,
-            aleatorio,
-            "Aleatório (Ctrl S)",
-            v,
-            cx,
-            Acao::AlternarAleatorio,
-        );
-        let b_ant = self.botao_icone(
-            "ant",
-            "skip-back",
-            18.0,
-            false,
-            "Anterior (Ctrl ←)",
-            v,
-            cx,
-            Acao::Anterior,
-        );
-        let b_prox = self.botao_icone(
-            "prox",
-            "skip-forward",
-            18.0,
-            false,
-            "Próxima (Ctrl →)",
-            v,
-            cx,
-            Acao::Proxima,
-        );
-        let b_rep = self.botao_icone(
-            "rep",
-            repetir_icone,
-            16.0,
-            repetir_ativo,
-            "Repetir (Ctrl R)",
-            v,
-            cx,
-            Acao::CiclarRepetir,
-        );
+        let b_alea = self.botao_icone("alea", "shuffle", 16.0, aleatorio, "Aleatório (Ctrl S)", v, cx, Acao::AlternarAleatorio);
+        let b_ant = self.botao_icone("ant", "skip-back", 18.0, false, "Anterior (Ctrl ←)", v, cx, Acao::Anterior);
+        let b_prox = self.botao_icone("prox", "skip-forward", 18.0, false, "Próxima (Ctrl →)", v, cx, Acao::Proxima);
+        let b_rep = self.botao_icone("rep", repetir_icone, 16.0, repetir_ativo, "Repetir (Ctrl R)", v, cx, Acao::CiclarRepetir);
         let b_parar = self
             .motor
             .config()
@@ -657,9 +664,11 @@ impl Casca {
             .botao_parar
             .then(|| self.botao_icone("parar", "square", 15.0, false, "Parar", v, cx, Acao::Parar));
         let controles = div()
+            .w_full()
             .flex()
             .items_center()
-            .gap(px(10.0))
+            .justify_center()
+            .gap(px(6.0))
             .child(b_alea)
             .child(b_ant)
             .child(play)
@@ -667,48 +676,69 @@ impl Casca {
             .child(b_prox)
             .child(b_rep);
 
-        // linha do tempo
+        // linha do tempo: a forma de onda da faixa quando a análise já chegou; senão, a linha (ou a senoide)
         let hb = self
             .v("h_busca", 0.0)
             .max(if self.arrastando_busca.is_some() { 1.0 } else { 0.0 });
+        let picos = self.onda_atual();
+        let cresce = self.v("onda_real", 0.0);
+        let com_picos = picos.is_some();
+        let alt_busca = if com_picos { 20.0 } else { 18.0 };
         let base = if grossas { 7.0 } else { 4.0 };
         let grossura = base + 2.0 * hb;
-        // a onda some (fica reta) na pausa e enquanto arrasta, e respira de volta ao tocar
-        let amp_alvo = if onda_ligada && tocando && self.arrastando_busca.is_none() {
+        let amp_alvo = if onda_ligada && !com_picos && tocando && self.arrastando_busca.is_none() {
             1.0
         } else {
             0.0
         };
         self.alvo("onda", "gentle", amp_alvo);
         let amp = self.v("onda", amp_alvo) * if grossas { 3.2 } else { 2.6 };
-        let com_onda = onda_ligada && amp > 0.05;
+        let com_onda = !com_picos && onda_ligada && amp > 0.05;
         let fase = if self.reduzido { 0.0 } else { visual::fase_onda() };
         let cor_onda = v.ac();
+        let resto = hsla(com_alfa(v.p.text, 0.20 + 0.08 * hb));
         let cel = self.busca_bounds.clone();
+        let meio_y = alt_busca / 2.0;
         let busca = div()
             .id("busca")
             .relative()
             .flex_1()
-            .h(px(18.0))
+            .h(px(alt_busca))
             .cursor_pointer()
             .child(
                 canvas(move |b, _, _| cel.set(b), |_, _, _, _| {})
                     .absolute()
                     .size_full(),
             )
-            .child(
-                div()
+            .when_some(picos, |d, o| {
+                d.child(
+                    canvas(
+                        |_, _, _| {},
+                        move |b, _, w, _| {
+                            let n = ((f32::from(b.size.width) / 4.0) as usize).clamp(24, 200);
+                            let p = o.em(n);
+                            visual::pintar_picos(b, &p, frac, cresce, -1.0, cor_onda, resto, w);
+                        },
+                    )
                     .absolute()
-                    .left_0()
-                    .right_0()
-                    .top(px(9.0 - grossura / 2.0))
-                    .h(px(grossura))
-                    .rounded_full()
-                    .bg(hsla(com_alfa(v.p.text, 0.12)))
-                    .when(!com_onda, |d| {
-                        d.child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac()))
-                    }),
-            )
+                    .size_full(),
+                )
+            })
+            .when(!com_picos, |d| {
+                d.child(
+                    div()
+                        .absolute()
+                        .left_0()
+                        .right_0()
+                        .top(px(meio_y - grossura / 2.0))
+                        .h(px(grossura))
+                        .rounded_full()
+                        .bg(hsla(com_alfa(v.p.text, 0.12)))
+                        .when(!com_onda, |d| {
+                            d.child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac()))
+                        }),
+                )
+            })
             .when(com_onda, |d| {
                 d.child(
                     canvas(
@@ -723,9 +753,10 @@ impl Casca {
                 div()
                     .absolute()
                     .left(relative(frac))
-                    .top(px(9.0 - 6.0 * hb))
-                    .ml(px(-6.0 * hb))
-                    .size(px(12.0 * hb))
+                    .top(px(meio_y - if com_picos { 9.0 * hb } else { 6.0 * hb }))
+                    .ml(px(if com_picos { -1.5 * hb } else { -6.0 * hb }))
+                    .w(px(if com_picos { 3.0 * hb } else { 12.0 * hb }))
+                    .h(px(if com_picos { 18.0 * hb } else { 12.0 * hb }))
                     .rounded_full()
                     .bg(hsla(v.p.text))
                     .shadow(sombra(2, true)),
@@ -745,15 +776,15 @@ impl Casca {
             );
         let tempo_txt = |s: String| {
             tipo(div(), t().tipo.caption)
-                .w(px(44.0))
+                .w(px(40.0))
                 .flex_none()
                 .text_color(v.tenue())
                 .font_features(tnum())
                 .child(s)
         };
-        let meio = div()
-            .flex_1()
-            .max_w(px(640.0))
+        let esquerda = div()
+            .w(px(if apertada { 260.0 } else { 320.0 }))
+            .flex_none()
             .flex()
             .flex_col()
             .items_center()
@@ -764,14 +795,14 @@ impl Casca {
                     .w_full()
                     .flex()
                     .items_center()
-                    .gap(px(10.0))
-                    .child(tempo_txt(tempo(pos)).flex().justify_end())
+                    .gap(px(8.0))
+                    .child(tempo_txt(tempo(pos)))
                     .child(busca)
-                    .child(tempo_txt(dur.map(tempo).unwrap_or_else(|| "–:––".into()))),
+                    .child(tempo_txt(dur.map(tempo).unwrap_or_else(|| "–:––".into())).flex().justify_end()),
             );
 
-        // selo da saída + volume
-        let selo = self.inst.saida.clone().map(|s| {
+        // ---------------------------------------------------------------- direita: ações
+        let selo = (!estreita).then(|| self.inst.saida.clone()).flatten().map(|s| {
             let f = s.formato;
             let khz = format!("{:.1}", f.taxa as f64 / 1000.0);
             let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
@@ -779,34 +810,33 @@ impl Casca {
                 TipoAmostra::Int { bits, .. } => format!("{bits}/"),
                 TipoAmostra::F32 => String::new(),
             };
-            let (cor_s, texto, icone_s) = if s.bitperfect {
-                (t().tom_ok, format!("Bit-perfect · {bits}{khz}"), "shield-check")
+            let (cor_s, texto, icone_s, nome) = if s.bitperfect {
+                (t().tom_ok, format!("{bits}{khz}"), "shield-check", "Bit-perfect")
             } else if f.exclusivo {
-                (v.p.text_muted, format!("Exclusivo · {bits}{khz} kHz"), "speaker")
+                (v.p.text_muted, format!("{bits}{khz}"), "speaker", "Exclusivo")
             } else {
-                (v.p.text_faint, format!("Compartilhado · {khz} kHz"), "speaker")
+                (v.p.text_faint, format!("{khz} kHz"), "speaker", "Compartilhado")
             };
-            let dica: SharedString = s
-                .caminho
-                .iter()
-                .map(|e| e.rotulo())
-                .collect::<Vec<_>>()
-                .join("  →  ")
-                .into();
+            let dica: SharedString = format!(
+                "{nome}: {}",
+                s.caminho.iter().map(|e| e.rotulo()).collect::<Vec<_>>().join("  →  ")
+            )
+            .into();
             tipo(div(), t().tipo.caption)
                 .id("selo")
-                .h(px(26.0))
-                .px(px(10.0))
+                .h(px(24.0))
+                .px(px(8.0))
                 .flex()
+                .flex_none()
                 .items_center()
-                .gap(px(6.0))
+                .gap(px(5.0))
                 .rounded_full()
                 .bg(hsla(com_alfa(cor_s, 0.12)))
                 .text_color(hsla(cor_s))
                 .font_weight(peso(600.0))
                 .font_features(tnum())
                 .cursor_pointer()
-                .child(ico(icone_s, 13.0, hsla(cor_s)))
+                .child(ico(icone_s, 12.0, hsla(cor_s)))
                 .child(texto)
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
                 .on_click(cx.listener(|me, _, _, cx| {
@@ -814,6 +844,67 @@ impl Casca {
                     cx.notify();
                 }))
         });
+        let amei = atual.as_ref().map(|a| a.caminho.clone()).map(|c| {
+            let (_, amada) = self.avaliacao_de(&c);
+            self.coracao_el("barra_amei", vec![c], amada, 16.0, v, cx)
+        });
+        let b_playlist = self.botao_icone(
+            "barra_playlist",
+            "list-plus",
+            16.0,
+            false,
+            "Adicionar à playlist",
+            v,
+            cx,
+            Acao::Barra(AcaoBarra::Playlist),
+        );
+        let radio = self.radio.as_ref().map(|r| r.nome.clone());
+        let b_radio = (!estreita).then(|| {
+            self.botao_icone(
+                "barra_radio",
+                "radio-tower",
+                16.0,
+                radio.is_some(),
+                if radio.is_some() { "Rádio ligada: clique para desligar" } else { "Começar rádio desta faixa" },
+                v,
+                cx,
+                Acao::Barra(AcaoBarra::Radio),
+            )
+        });
+        let b_letra = (!estreita).then(|| {
+            self.botao_icone(
+                "barra_letra",
+                "mic-vocal",
+                16.0,
+                self.letra_flutuante,
+                "Letra (Ctrl L)",
+                v,
+                cx,
+                Acao::Barra(AcaoBarra::Letra),
+            )
+        });
+        let no_tocando = self.tela == Tela::Tocando;
+        let painel = self.painel;
+        let b_fila = self.botao_icone(
+            "barra_fila",
+            "list-music",
+            16.0,
+            no_tocando && painel == crate::app::Painel::Fila,
+            "Fila (Ctrl Q)",
+            v,
+            cx,
+            Acao::Painel(crate::app::Painel::Fila),
+        );
+        let b_disp = self.botao_icone(
+            "barra_disp",
+            "monitor-speaker",
+            16.0,
+            self.tela == Tela::Aparelhos,
+            "Dispositivos",
+            v,
+            cx,
+            Acao::Ir(Tela::Aparelhos),
+        );
         let vol = if self.inst.mudo { 0.0 } else { self.inst.volume };
         let icone_vol = if vol == 0.0 {
             "volume-x"
@@ -826,119 +917,189 @@ impl Casca {
         let celv = self.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
         let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, "Sem som", v, cx, Acao::AlternarMudo);
-        let volume = div()
-            .id("volume")
-            .relative()
-            .w(px(96.0))
-            .h(px(18.0))
-            .cursor_pointer()
-            .child(
-                canvas(move |b, _, _| celv.set(b), |_, _, _, _| {})
-                    .absolute()
-                    .size_full(),
-            )
-            .child(
-                div()
-                    .absolute()
-                    .left_0()
-                    .right_0()
-                    .top(px(9.0 - (base_vol / 2.0 + hv)))
-                    .h(px(base_vol + 2.0 * hv))
-                    .rounded_full()
-                    .bg(hsla(com_alfa(v.p.text, 0.12)))
-                    .child(div().h_full().w(relative(vol)).rounded_full().bg(hsla(cor::misturar(
-                        v.p.text_muted,
-                        v.acento,
-                        hv,
-                    )))),
-            )
-            .child(
-                div()
-                    .absolute()
-                    .left(relative(vol))
-                    .top(px(9.0 - 6.0 * hv))
-                    .ml(px(-6.0 * hv))
-                    .size(px(12.0 * hv))
-                    .rounded_full()
-                    .bg(hsla(v.p.text)),
-            )
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
-                me.alvo("h_vol", "snappy", if *e { 1.0 } else { 0.0 });
-                cx.notify();
-            }))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(|me, ev: &MouseDownEvent, _, cx| {
-                    me.arrastando_volume = true;
-                    let f = fracao(&me.volume_bounds.get(), ev.position.x);
-                    me.definir_volume(f);
+        let volume = (!apertada).then(|| {
+            div()
+                .id("volume")
+                .relative()
+                .w(px(88.0))
+                .h(px(18.0))
+                .cursor_pointer()
+                .child(
+                    canvas(move |b, _, _| celv.set(b), |_, _, _, _| {})
+                        .absolute()
+                        .size_full(),
+                )
+                .child(
+                    div()
+                        .absolute()
+                        .left_0()
+                        .right_0()
+                        .top(px(9.0 - (base_vol / 2.0 + hv)))
+                        .h(px(base_vol + 2.0 * hv))
+                        .rounded_full()
+                        .bg(hsla(com_alfa(v.p.text, 0.12)))
+                        .child(div().h_full().w(relative(vol)).rounded_full().bg(hsla(cor::misturar(
+                            v.p.text_muted,
+                            v.acento,
+                            hv,
+                        )))),
+                )
+                .child(
+                    div()
+                        .absolute()
+                        .left(relative(vol))
+                        .top(px(9.0 - 6.0 * hv))
+                        .ml(px(-6.0 * hv))
+                        .size(px(12.0 * hv))
+                        .rounded_full()
+                        .bg(hsla(v.p.text)),
+                )
+                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    me.alvo("h_vol", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
-                }),
-            )
-            .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, _, cx| {
-                let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
-                let v = me.inst.volume + d.signum() * 0.05;
-                me.definir_volume(v);
-                cx.notify();
-            }));
-        let no_tocando = self.tela == Tela::Tocando;
-        let painel = self.painel;
-        let b_letra = self.botao_icone(
-            "barra_letra",
-            "mic-vocal",
-            16.0,
-            no_tocando && painel == crate::app::Painel::Letra,
-            "Letra (Ctrl L)",
+                }))
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                        me.arrastando_volume = true;
+                        let f = fracao(&me.volume_bounds.get(), ev.position.x);
+                        me.definir_volume(f);
+                        cx.notify();
+                    }),
+                )
+                .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, _, cx| {
+                    let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
+                    let v = me.inst.volume + d.signum() * 0.05;
+                    me.definir_volume(v);
+                    cx.notify();
+                }))
+        });
+        let b_mais = self.botao_icone("barra_mais", "ellipsis", 16.0, false, "Mais", v, cx, Acao::Barra(AcaoBarra::Mais));
+        let b_expandir = self.botao_icone(
+            "barra_expandir",
+            if no_tocando { "minimize-2" } else { "maximize-2" },
+            15.0,
+            no_tocando,
+            if no_tocando { "Voltar" } else { "Tocando agora" },
             v,
             cx,
-            Acao::Painel(crate::app::Painel::Letra),
-        );
-        let b_fila = self.botao_icone(
-            "barra_fila",
-            "list-music",
-            16.0,
-            no_tocando && painel == crate::app::Painel::Fila,
-            "Fila (Ctrl Q)",
-            v,
-            cx,
-            Acao::Painel(crate::app::Painel::Fila),
-        );
-        let b_mini = self.botao_icone(
-            "barra_mini",
-            "picture-in-picture-2",
-            16.0,
-            self.mini.is_some(),
-            "Miniplayer (Ctrl M)",
-            v,
-            cx,
-            Acao::AlternarMini,
+            if no_tocando { Acao::Voltar } else { Acao::Ir(Tela::Tocando) },
         );
         let direita = div()
-            .w(relative(0.3))
-            .min_w(px(220.0))
+            .flex_none()
             .flex()
             .items_center()
             .justify_end()
-            .gap(px(10.0))
+            .gap(px(4.0))
             .children(selo)
-            .child(div().flex().gap(px(2.0)).child(b_letra).child(b_fila).child(b_mini))
+            .when_some(amei, |d, c| d.child(div().ml(px(6.0)).child(c)))
+            .child(b_playlist)
+            .children(b_radio)
+            .children(b_letra)
+            .child(b_fila)
+            .child(b_disp)
             .child(b_mudo)
-            .child(volume);
+            .children(volume)
+            .child(b_mais)
+            .child(b_expandir);
 
+        // a barra pega a cor da capa enquanto toca e volta ao cinza na pausa
+        self.alvo("barra_cor", "gentle", if tocando { 1.0 } else { 0.0 });
+        let k = self.v("barra_cor", 0.0);
+        let fundo = cor::misturar(v.p.surface, v.acento, (if self.escuro() { 0.16 } else { 0.10 }) * k);
         div()
+            .relative()
             .h(px(ALTURA_BARRA))
             .flex_none()
             .w_full()
-            .px(px(20.0))
+            .px(px(16.0))
             .flex()
             .items_center()
-            .gap(px(24.0))
-            .bg(v.sup())
+            .gap(px(20.0))
+            .bg(hsla(fundo))
             .border_t_1()
-            .border_color(hsla(com_alfa(v.p.outline, 0.7)))
+            .border_color(hsla(com_alfa(cor::misturar(v.p.outline, v.acento, 0.4 * k), 0.7)))
             .child(esquerda)
-            .child(div().flex_1().flex().justify_center().child(meio))
+            .child(centro)
             .child(direita)
+    }
+
+    /// A letra flutuante (R7.3): um cartão sobre a barra, à direita, com a linha que toca e as vizinhas.
+    fn cartao_letra(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+        self.alvo("letra_flut", "snappy", if self.letra_flutuante { 1.0 } else { 0.0 });
+        let a = self.v("letra_flut", 0.0);
+        if a < 0.01 {
+            return None;
+        }
+        let ms = (self.posicao_agora() * 1000.0) as u64;
+        let (antes, agora, depois): (String, String, String) = match self.letra.as_ref().and_then(|(_, l)| l.clone()) {
+            Some(l) => match &l.0 {
+                core_meta::letras::Letra::Sincronizada(linhas) => {
+                    let i = core_meta::letras::linha_em(linhas, ms);
+                    let txt = |j: Option<usize>| {
+                        j.and_then(|j| linhas.get(j))
+                            .map(|x| if x.texto.trim().is_empty() { "♪".to_owned() } else { x.texto.clone() })
+                            .unwrap_or_default()
+                    };
+                    match i {
+                        Some(i) => (txt(i.checked_sub(1)), txt(Some(i)), txt(Some(i + 1))),
+                        None => (String::new(), "♪".into(), txt(Some(0))),
+                    }
+                }
+                core_meta::letras::Letra::Simples(linhas) => {
+                    let mut it = linhas.iter().filter(|s| !s.trim().is_empty());
+                    let um = it.next().cloned().unwrap_or_default();
+                    let dois = it.next().cloned().unwrap_or_default();
+                    ("Letra sem tempos".into(), um, dois)
+                }
+            },
+            None => (String::new(), "Sem letra para esta faixa".into(), String::new()),
+        };
+        let linha = |s: String, forte: bool| {
+            tipo(div(), if forte { t().tipo.headline } else { t().tipo.callout })
+                .when(forte, |d| d.font_weight(peso(700.0)))
+                .text_color(if forte { v.texto() } else { v.fraco() })
+                .line_clamp(2)
+                .child(if s.is_empty() { " ".to_owned() } else { s })
+        };
+        Some(
+            div()
+                .id("letra_flutuante")
+                .absolute()
+                .right(px(20.0))
+                .bottom(px(ALTURA_BARRA + 12.0 - 10.0 * (1.0 - a)))
+                .w(px(380.0))
+                .opacity(a)
+                .p(px(18.0))
+                .rounded(px(t().raio.large))
+                .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.14)))
+                .border_1()
+                .border_color(v.ac_a(0.25))
+                .shadow(sombra(4, self.escuro()))
+                .flex()
+                .flex_col()
+                .gap(px(6.0))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(6.0))
+                        .child(ico("mic-vocal", 13.0, v.ac()))
+                        .child(tipo(div(), t().tipo.caption).flex_1().text_color(v.ac()).font_weight(peso(600.0)).child("Letra"))
+                        .child(
+                            div()
+                                .id("letra_flut_fechar")
+                                .cursor_pointer()
+                                .child(ico("x", 14.0, v.fraco()))
+                                .on_click(cx.listener(|me, _, w, cx| {
+                                    me.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Letra), w, cx)
+                                })),
+                        ),
+                )
+                .child(linha(antes, false))
+                .child(linha(agora, true))
+                .child(linha(depois, false)),
+        )
     }
 
     // ------------------------------------------------------------------ paleta
@@ -1549,7 +1710,7 @@ impl Render for Casca {
         };
 
         let lateral = self.lateral_biblioteca(&v, cx);
-        let barra = self.barra(&v, cx);
+        let barra = self.barra(&v, largura, cx);
         let paleta = self.paleta_vista(&v, cx);
         let aviso = self.aviso_vista(&v);
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
@@ -1769,6 +1930,9 @@ impl Render for Casca {
             .child(barra_titulo)
             .child(div().flex_1().min_h_0().flex().child(lateral).child(conteudo))
             .child(barra);
+        if let Some(c) = self.cartao_letra(&v, cx) {
+            raiz = raiz.child(c);
+        }
         if let Some(c) = voo {
             raiz = raiz.child(c);
         }

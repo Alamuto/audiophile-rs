@@ -175,6 +175,46 @@ pub fn pintar_onda(b: Bounds<Pixels>, frac: f32, grossura: f32, amp: f32, fase: 
     }
 }
 
+/// A forma de onda de verdade (R7.3): barras finas e redondas, espelhadas no meio; a parte tocada no
+/// acento, o resto apagado. `cresce` (0 a 1) faz as barras nascerem do meio quando a análise chega, e
+/// `hover` (fração ou negativo) clareia até onde o clique levaria.
+#[allow(clippy::too_many_arguments)]
+pub fn pintar_picos(
+    b: Bounds<Pixels>,
+    picos: &[f32],
+    frac: f32,
+    cresce: f32,
+    hover: f32,
+    feito: Hsla,
+    resto: Hsla,
+    w: &mut Window,
+) {
+    let (lx, larg, alt) = (x0(&b), f32::from(b.size.width), f32::from(b.size.height));
+    if picos.is_empty() || larg < 4.0 {
+        return;
+    }
+    let meio = y0(&b) + alt / 2.0;
+    let n = picos.len() as f32;
+    let passo = larg / n;
+    let bw = (passo * 0.5).clamp(1.5, 2.0);
+    let corte = lx + larg * frac;
+    let ate_hover = if hover >= 0.0 { lx + larg * hover } else { f32::MIN };
+    for (i, &p) in picos.iter().enumerate() {
+        let x = lx + i as f32 * passo + (passo - bw) / 2.0;
+        let h = (p * alt * 0.9 * cresce).max(bw);
+        let cor = if x + bw / 2.0 <= corte {
+            feito
+        } else if x <= ate_hover {
+            Hsla { a: (resto.a * 2.2).min(1.0), ..resto }
+        } else {
+            resto
+        };
+        w.paint_quad(
+            fill(Bounds::new(pt(x, meio - h / 2.0), gpui_kit::size(px(bw), px(h))), cor).corner_radii(px(bw / 2.0)),
+        );
+    }
+}
+
 /// Fase atual da onda (segundos desde o início × velocidade).
 pub fn fase_onda() -> f32 {
     (segundos_desde_inicio() * ONDA_HZ * TAU) % TAU

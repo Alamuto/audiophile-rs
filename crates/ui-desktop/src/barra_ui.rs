@@ -1,0 +1,201 @@
+//! A barra do player da R7.3: forma de onda de verdade, Rádio local, "+ playlist", letra flutuante e o
+//! menu "Mais". O desenho fica em `render.rs` (`barra`); aqui ficam o estado e as ações.
+
+use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+
+use core_audio::onda::Onda;
+use core_library::delimitado::de_delimitado;
+use core_library::parecidas::{Evitar, parecidas};
+use gpui_kit::{Context, Window};
+
+use crate::app::{Acao, Casca};
+use crate::listas::ItemSuspenso;
+
+/// Quantas faixas a rádio põe de cada vez, e com quantas restantes ela renova.
+const LOTE: usize = 20;
+const RENOVAR_COM: usize = 4;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoBarra {
+    /// Liga a rádio a partir da faixa atual (ou desliga, se já estiver ligada).
+    Radio,
+    /// Pula a faixa e evita o artista dela nesta rádio.
+    NaoCurti,
+    /// Abre a lista "Adicionar à playlist" para a faixa atual.
+    Playlist,
+    /// Mostra ou esconde a letra flutuante sobre a barra.
+    Letra,
+    /// O menu "Mais" (⋯) da faixa atual.
+    Mais,
+}
+
+/// A rádio local: a fila se renova sozinha com faixas parecidas com a que está tocando.
+#[derive(Debug, Clone)]
+pub struct Radio {
+    /// "Rádio de <faixa>"
+    pub nome: String,
+    pub evitar: Evitar,
+    pub semente: u64,
+}
+
+impl Casca {
+    pub fn executar_barra(&mut self, a: &AcaoBarra, window: &mut Window, cx: &mut Context<Self>) {
+        match a {
+            AcaoBarra::Radio => {
+                if self.radio.take().is_some() {
+                    self.avisar("Rádio desligada; a fila fica como está", false);
+                } else {
+                    self.ligar_radio();
+                }
+            }
+            AcaoBarra::NaoCurti => {
+                if let Some(r) = &mut self.radio
+                    && let Some(a) = &self.atual
+                {
+                    for nome in de_delimitado(&a.artistas) {
+                        r.evitar.artistas.insert(nome.to_lowercase());
+                    }
+                    self.avisar("Certo, menos disso nesta rádio", false);
+                }
+                self.executar(&Acao::Proxima, window, cx);
+            }
+            AcaoBarra::Playlist => {
+                let Some(fi) = self.indice_atual() else { return };
+                let (x, y) = self.canto_da_barra(window, 300.0);
+                self.menu_da_faixa(fi, Vec::new(), x, y - 380.0);
+                self.listas.pagina_menu = true;
+            }
+            AcaoBarra::Letra => self.letra_flutuante = !self.letra_flutuante,
+            AcaoBarra::Mais => self.menu_mais(window),
+        }
+        cx.notify();
+    }
+
+    /// Índice da faixa atual na coleção.
+    pub fn indice_atual(&self) -> Option<usize> {
+        let id = self.atual.as_ref()?.id;
+        self.por_id.get(&id).copied()
+    }
+
+    /// Um ponto perto do canto direito da barra, para menus que sobem dela.
+    fn canto_da_barra(&self, window: &Window, largura: f32) -> (f32, f32) {
+        let tam = window.viewport_size();
+        let x = (f32::from(tam.width) - largura - 24.0).max(8.0);
+        (x, f32::from(tam.height) - 96.0)
+    }
+
+    fn menu_mais(&mut self, window: &Window) {
+        let Some(a) = self.atual.clone() else { return };
+        let radio = self.radio.is_some();
+        let mut itens = vec![
+            ItemSuspenso::novo("disc-3", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(a.id)),
+            ItemSuspenso::novo(
+                "user-round",
+                "Ir para o artista",
+                Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
+            ),
+            ItemSuspenso::novo("radio-tower", if radio { "Desligar a rádio" } else { "Começar rádio" }, Acao::Barra(AcaoBarra::Radio)),
+            ItemSuspenso::novo("list-plus", "Adicionar à playlist", Acao::Barra(AcaoBarra::Playlist)),
+            ItemSuspenso::novo("picture-in-picture-2", "Miniplayer", Acao::AlternarMini),
+            ItemSuspenso::novo("folder-open", "Mostrar na pasta", Acao::MostrarNaPasta(a.caminho.clone())),
+        ];
+        if radio {
+            itens.insert(3, ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
+        }
+        let largura = 260.0;
+        let (x, y) = self.canto_da_barra(window, largura);
+        self.abrir_suspenso(itens, x, y - 44.0 * 7.0, largura);
+    }
+
+    /// Liga a rádio: o que vem depois da faixa atual dá lugar às parecidas.
+    fn ligar_radio(&mut self) {
+        let (Some(fi), Some(a)) = (self.indice_atual(), self.atual.clone()) else {
+            self.avisar("Toque uma faixa da biblioteca para começar uma rádio", true);
+            return;
+        };
+        let semente = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(1, |d| d.as_nanos() as u64);
+        let mut radio = Radio { nome: format!("Rádio de {}", a.titulo), evitar: Evitar::default(), semente };
+        radio.evitar.ids.insert(a.id);
+        // tira o que vinha depois da atual (de trás para a frente, para os índices não mudarem)
+        if let Some(p) = self.fila_pos {
+            for i in (p + 1..self.fila_itens.len()).rev() {
+                self.player.remover_da_fila(i);
+            }
+        }
+        let novas = self.lote_da_radio(fi, &mut radio);
+        let n = novas.len();
+        if n == 0 {
+            self.avisar("Não achei faixas parecidas na biblioteca", true);
+            return;
+        }
+        self.player.adicionar(novas);
+        self.avisar(format!("{}: {n} faixas a seguir", radio.nome), false);
+        self.radio = Some(radio);
+    }
+
+    fn lote_da_radio(&self, fi: usize, radio: &mut Radio) -> Vec<core_audio::fila::Item> {
+        let Some(c) = &self.colecao else { return Vec::new() };
+        radio.semente = radio.semente.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+        let escolhidas = parecidas(c, fi, LOTE, radio.semente, &radio.evitar);
+        let ids: Vec<i64> = escolhidas.iter().map(|&i| c.faixas[i].id).collect();
+        radio.evitar.ids.extend(&ids);
+        self.itens_de_ids(&ids)
+    }
+
+    /// Chamada a cada troca de faixa: com a rádio ligada e a fila no fim, põe mais.
+    pub fn renovar_radio(&mut self) {
+        let Some(mut r) = self.radio.take() else { return };
+        if let Some(a) = &self.atual {
+            r.evitar.ids.insert(a.id);
+        }
+        let restantes = self.fila_pos.map_or(0, |p| self.fila_itens.len().saturating_sub(p + 1));
+        if restantes < RENOVAR_COM
+            && let Some(fi) = self.indice_atual()
+        {
+            let novas = self.lote_da_radio(fi, &mut r);
+            if !novas.is_empty() {
+                self.player.adicionar(novas);
+            }
+        }
+        self.radio = Some(r);
+    }
+
+    /// Pede a forma de onda da faixa atual (do cache ou analisando fora da linha da interface).
+    pub fn carregar_onda(&mut self, cx: &mut Context<Self>) {
+        let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
+            self.onda = None;
+            return;
+        };
+        if self.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
+            return;
+        }
+        self.onda = Some((caminho.clone(), None));
+        let cache = self.motor.locais().dados.join("ondas");
+        cx.spawn(async move |this, cx| {
+            let c2 = caminho.clone();
+            let o = cx
+                .background_executor()
+                .spawn(async move {
+                    core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok()
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                if me.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
+                    me.onda = Some((caminho, o.map(Arc::new)));
+                    me.alvo("onda_real", "gentle", 1.0);
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// A onda da faixa atual, quando já analisada.
+    pub fn onda_atual(&self) -> Option<Arc<Onda>> {
+        self.onda.as_ref().and_then(|(_, o)| o.clone())
+    }
+}

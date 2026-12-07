@@ -10,6 +10,7 @@ pub mod generos;
 pub mod inteligente;
 mod nomes_com_barra;
 pub mod observar;
+pub mod parecidas;
 pub mod playlist_io;
 pub mod tags;
 pub mod varredura;

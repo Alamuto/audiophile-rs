@@ -25,6 +25,7 @@
 mod abas;
 mod app;
 mod aparelhos_ui;
+mod barra_ui;
 mod assets;
 mod capa;
 mod capas_lru;

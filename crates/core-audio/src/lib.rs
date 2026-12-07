@@ -4,6 +4,7 @@ pub mod autoeq;
 pub mod decodificar;
 pub mod dsp;
 pub mod fila;
+pub mod onda;
 pub mod player;
 pub mod reamostrar;
 pub mod saida;

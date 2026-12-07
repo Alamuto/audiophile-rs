@@ -301,6 +301,8 @@ pub enum Acao {
     AbrirAmei,
     /// Vai para um lugar na aba ativa.
     AbrirLugar(crate::abas::Lugar),
+    // R7.3
+    Barra(crate::barra_ui::AcaoBarra),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -571,6 +573,10 @@ pub struct Casca {
     pub letra_pedida: Option<(String, std::time::Instant)>,
     /// o LRCLIB disse que esta faixa é instrumental
     pub letra_instrumental: Option<String>,
+    /// R7.3: a rádio local, a forma de onda da faixa atual (caminho, picos) e a letra flutuante
+    pub radio: Option<crate::barra_ui::Radio>,
+    pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
+    pub letra_flutuante: bool,
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -919,6 +925,9 @@ impl Casca {
             artistas_info: HashMap::new(),
             letra_pedida: None,
             letra_instrumental: None,
+            radio: None,
+            onda: None,
+            letra_flutuante: false,
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1395,6 +1404,10 @@ impl Casca {
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
             Acao::Aba(a) => self.executar_aba(a, window, cx),
             Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),
+            Acao::Barra(a) => {
+                self.fechar_menu();
+                self.executar_barra(a, window, cx);
+            }
             Acao::Fixar(k) => {
                 let k = k.clone();
                 let _ = self.motor.mudar_config(|c| {
@@ -1788,6 +1801,8 @@ impl Casca {
         self.letra_pedida = None;
         self.letra_instrumental = None;
         self.carregar_letra(cx);
+        self.carregar_onda(cx);
+        self.renovar_radio();
         self.atualizar_midia_faixa();
     }
 
@@ -1862,7 +1877,7 @@ impl Casca {
     }
 
     /// Ids → itens da fila, na ordem pedida.
-    fn itens_de_ids(&self, ids: &[i64]) -> Vec<Item> {
+    pub(crate) fn itens_de_ids(&self, ids: &[i64]) -> Vec<Item> {
         let v = self.motor.com_banco(|b| b.para_tocar(ids)).unwrap_or_default();
         let por: HashMap<i64, &ParaTocar> = v.iter().map(|f| (f.id, f)).collect();
         ids.iter().filter_map(|id| por.get(id).map(|f| item_de(f))).collect()
