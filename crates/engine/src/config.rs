@@ -42,6 +42,8 @@ pub struct Rede {
     pub nome: String,
     /// Aparelhos novos podem parear pelo QR (os já pareados continuam funcionando).
     pub aceitar_pareamento: bool,
+    /// Pastas dos prontos que nunca vão para os aparelhos (nome da pasta ou caminho relativo).
+    pub ignorar: Vec<String>,
 }
 
 impl Default for Rede {
@@ -50,6 +52,7 @@ impl Default for Rede {
             ligada: false,
             nome: String::new(),
             aceitar_pareamento: true,
+            ignorar: Vec::new(),
         }
     }
 }

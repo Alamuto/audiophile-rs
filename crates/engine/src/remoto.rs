@@ -103,7 +103,11 @@ impl Motor {
             nome: nome_do_pc(&c.rede.nome),
             rede,
         };
-        let hub: Arc<dyn Hub> = Arc::new(HubMotor(self.clone(), Default::default()));
+        let hub: Arc<dyn Hub> = Arc::new(HubMotor {
+            m: self.clone(),
+            buscas: Default::default(),
+            servidos: Default::default(),
+        });
         let servidor = rt
             .block_on(Servidor::iniciar(cfg, hub))
             .map_err(crate::Erro::Arquivo)?;
@@ -123,6 +127,15 @@ impl Motor {
                         let Some(r) = fraco.upgrade() else { break };
                         if let Some(dados) = evento_para_aparelho(&motor, &ev) {
                             r.servidor.publicar(&dados);
+                        }
+                        // pedido convertido, ou aparelhos mudaram: quem deve receber?
+                        // (Pronto chega como `SemCelular` no contrato)
+                        if matches!(
+                            ev,
+                            Event::RequestChanged { state: core_model::RequestState::SemCelular, .. }
+                                | Event::DevicesChanged
+                        ) {
+                            motor.sincronia_avaliar();
                         }
                     }
                     Err(TryRecvError::Lagged(_)) => {}
@@ -186,8 +199,17 @@ pub const BUSCA_INTERVALO: Duration = Duration::from_secs(5);
 pub const BUSCAS_POR_HORA: usize = 60;
 pub const BUSCAS_ABERTAS: usize = 4;
 
+/// O que um aparelho pode pedir: hash → (arquivo, tamanho).
+type Servidos = std::collections::HashMap<String, (PathBuf, u64)>;
+
 /// O motor visto pelos aparelhos.
-struct HubMotor(Motor, std::sync::Mutex<std::collections::HashMap<String, std::collections::VecDeque<std::time::Instant>>>);
+struct HubMotor {
+    m: Motor,
+    /// Buscas recentes por aparelho (limites).
+    buscas: std::sync::Mutex<std::collections::HashMap<String, std::collections::VecDeque<std::time::Instant>>>,
+    /// Do último manifesto de cada aparelho: hash → (arquivo, tamanho). Só isto pode ser pedido.
+    servidos: std::sync::Mutex<std::collections::HashMap<String, Servidos>>,
+}
 
 fn erro(codigo: &str, msg: impl Into<String>) -> ErroRemoto {
     ErroRemoto::novo(codigo, msg)
@@ -272,7 +294,7 @@ impl HubMotor {
     /// Manda uma ação para a linha da esteira e espera a resposta.
     fn acao(&self, a: AcaoRemota) -> Result<Vec<String>, ErroRemoto> {
         let (tx, rx) = std::sync::mpsc::channel();
-        if !self.0.esteira(Comando::Remoto(a, tx)) {
+        if !self.m.esteira(Comando::Remoto(a, tx)) {
             return Err(erro(codigos::INDISPONIVEL, "a esteira está desligada no PC").repetivel(None));
         }
         match rx.recv_timeout(ESPERA_ESTEIRA) {
@@ -283,7 +305,7 @@ impl HubMotor {
     }
 
     fn pedido(&self, id: &str) -> Result<Pedido, ErroRemoto> {
-        self.0
+        self.m
             .pedido(id)
             .map_err(interno)?
             .ok_or_else(|| erro(codigos::NAO_ACHADO, format!("pedido não encontrado: {id}")))
@@ -291,8 +313,8 @@ impl HubMotor {
 
     fn vistas(&self, ids: &[String]) -> Value {
         ids.iter()
-            .filter_map(|id| self.0.pedido(id).ok().flatten())
-            .map(|p| vista_pedido(&self.0, &p, false))
+            .filter_map(|id| self.m.pedido(id).ok().flatten())
+            .map(|p| vista_pedido(&self.m, &p, false))
             .collect()
     }
 
@@ -300,13 +322,13 @@ impl HubMotor {
     fn sobre(&self, a: AcaoRemota) -> Result<Value, ErroRemoto> {
         let ids = self.acao(a)?;
         let id = ids.first().ok_or_else(|| interno("a esteira não devolveu o pedido"))?;
-        Ok(vista_pedido(&self.0, &self.pedido(id)?, false))
+        Ok(vista_pedido(&self.m, &self.pedido(id)?, false))
     }
 
     /// Os limites de busca do aparelho (chamado antes de cada busca nova).
     fn limite_de_busca(&self, aparelho: &str) -> Result<(), ErroRemoto> {
         let abertas = self
-            .0
+            .m
             .pedidos(300)
             .map_err(interno)?
             .iter()
@@ -316,7 +338,7 @@ impl HubMotor {
             return Err(erro(codigos::RITMO, "buscas demais abertas; espere uma terminar").repetivel(Some(15)));
         }
         let agora = std::time::Instant::now();
-        let mut g = self.1.lock().unwrap();
+        let mut g = self.buscas.lock().unwrap();
         let q = g.entry(aparelho.to_owned()).or_default();
         while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(3600)) {
             q.pop_front();
@@ -335,8 +357,20 @@ impl HubMotor {
         Ok(())
     }
 
+    /// O manifesto do aparelho (o que ele deve ter) e a lista do que ele pode pedir.
+    fn manifesto(&self, a: &Aparelho) -> Result<sync::manifesto::Manifesto, ErroRemoto> {
+        let man = self.m.manifesto_para(a).map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()))?;
+        let prontos = self.m.config().esteira.prontos;
+        let mapa: std::collections::HashMap<String, (PathBuf, u64)> = man
+            .arquivos()
+            .map(|x| (x.hash.clone(), (prontos.join(&x.caminho), x.tamanho)))
+            .collect();
+        self.servidos.lock().unwrap().insert(a.id.clone(), mapa);
+        Ok(man)
+    }
+
     fn exigir_soulseek(&self) -> Result<(), ErroRemoto> {
-        if self.0.soulseek_conectado() {
+        if self.m.soulseek_conectado() {
             Ok(())
         } else {
             Err(erro(codigos::SOULSEEK, "o PC não está conectado ao Soulseek").repetivel(Some(30)))
@@ -344,7 +378,7 @@ impl HubMotor {
     }
 
     fn estado(&self) -> Result<Value, ErroRemoto> {
-        let m = &self.0;
+        let m = &self.m;
         let pedidos = m.pedidos(1000).map_err(interno)?;
         let mut contagens = serde_json::Map::new();
         for p in &pedidos {
@@ -365,7 +399,7 @@ impl HubMotor {
     /// O álbum que o aparelho apontou: pelos arquivos dos prontos (como o celular os vê) ou por artista
     /// e álbum na coleção. Devolve a pasta da coleção e o nome do álbum.
     fn album_da_colecao(&self, arquivos: &[String], artista: &str, album: &str) -> Result<(PathBuf, String), ErroRemoto> {
-        let c = self.0.config().esteira;
+        let c = self.m.config().esteira;
         if c.colecao.as_os_str().is_empty() {
             return Err(erro(codigos::INDISPONIVEL, "a esteira não tem coleção escolhida"));
         }
@@ -381,7 +415,7 @@ impl HubMotor {
             }
             return Ok((pasta, album.to_owned()));
         }
-        let j = self.0.ja_tenho(artista, album, "").map_err(interno)?;
+        let j = self.m.ja_tenho(artista, album, "").map_err(interno)?;
         match j.pasta.filter(|_| j.na_colecao) {
             Some(rel) => Ok((c.colecao.join(rel), album.to_owned())),
             None => Err(erro(codigos::NAO_ACHADO, "álbum fora da coleção")),
@@ -420,7 +454,7 @@ impl HubMotor {
                 let a = core_pipeline::esteira::album_da_pasta(&pasta, album_opt.as_deref())
                     .ok_or_else(|| erro(codigos::NAO_ACHADO, "sem faixas legíveis"))?;
                 let faixas: Vec<PathBuf> = a.faixas.iter().map(|f| f.caminho.clone()).collect();
-                let lixeira = self.0.apagar_album(&faixas).map_err(|e| erro(codigos::CONFLITO, e.to_string()))?;
+                let lixeira = self.m.apagar_album(&faixas).map_err(|e| erro(codigos::CONFLITO, e.to_string()))?;
                 Ok(json!({"status": "deleted", "tracks": faixas.len(), "trash": lixeira}))
             }
         }
@@ -428,7 +462,7 @@ impl HubMotor {
 
     /// Grava o que veio do aparelho onde a curadoria lê (`do-celular/`), como o Syncthing fazia.
     fn do_aparelho(&self, nome: &str, conteudo: &[u8]) -> Result<(), ErroRemoto> {
-        let dir = self.0.do_celular_para_gravar();
+        let dir = self.m.do_celular_para_gravar();
         let alvo = dir.join(nome);
         if let Some(p) = alvo.parent() {
             std::fs::create_dir_all(p).map_err(interno)?;
@@ -440,10 +474,10 @@ impl HubMotor {
     }
 
     fn controle(&self, a: &Aparelho, cmd: Command) -> Result<Value, ErroRemoto> {
-        if !self.0.0.controle_remoto.load(Ordering::Relaxed) {
+        if !self.m.0.controle_remoto.load(Ordering::Relaxed) {
             return Err(erro(codigos::INDISPONIVEL, "o PC está sem janela: nada para controlar"));
         }
-        self.0.avisar(Event::RemoteCommand {
+        self.m.avisar(Event::RemoteCommand {
             device: a.id.clone(),
             command: cmd,
         });
@@ -453,7 +487,7 @@ impl HubMotor {
 
 impl Hub for HubMotor {
     fn atender(&self, a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
-        let m = &self.0;
+        let m = &self.m;
         match op {
             Operacao::Estado => self.estado(),
             Operacao::Buscar { consulta, tipo: t, permitir_perdas } => {
@@ -651,9 +685,19 @@ impl Hub for HubMotor {
             Operacao::Anterior => self.controle(a, Command::Previous),
             Operacao::Volume { volume } => self.controle(a, Command::SetVolume(volume.clamp(0.0, 1.0))),
             Operacao::Tocando => Ok(m.0.tocando.lock().unwrap().clone().unwrap_or(json!({"playing": false}))),
-            Operacao::Manifesto | Operacao::Recebidos { .. } | Operacao::Selecao { .. } => {
-                Err(erro(codigos::INDISPONIVEL, "a sincronização chega na R5.3"))
+            Operacao::Manifesto => {
+                let man = self.manifesto(a)?;
+                serde_json::to_value(&man).map_err(interno)
             }
+            Operacao::Recebidos { arquivos, tudo } => {
+                let lista: Vec<(String, String)> = arquivos.into_iter().map(|r| (r.caminho, r.hash)).collect();
+                let n = lista.len();
+                m.com_banco(|b| b.sync_entregues_marcar(&a.id, &lista, tudo)).map_err(interno)?;
+                let movidos = m.sincronia_avaliar();
+                m.avisar(Event::DevicesChanged);
+                Ok(json!({"ok": true, "files": n, "moved": movidos}))
+            }
+            Operacao::Selecao { .. } => Err(erro(codigos::INDISPONIVEL, "a escolha do que vai chega na R5.4")),
             // tratadas pelo servidor
             Operacao::Saude
             | Operacao::Parear { .. }
@@ -665,22 +709,29 @@ impl Hub for HubMotor {
         }
     }
 
+    fn arquivo(&self, a: &Aparelho, hash: &str) -> Option<(PathBuf, u64)> {
+        let g = self.servidos.lock().unwrap();
+        let (p, t) = g.get(&a.id)?.get(hash)?.clone();
+        // ainda é o mesmo arquivo?
+        (std::fs::metadata(&p).ok()?.len() == t).then_some((p, t))
+    }
+
     fn aviso(&self, a: Aviso) {
         match &a {
             Aviso::Pareou(ap) => {
-                self.0.avisar(Event::Notice {
+                self.m.avisar(Event::Notice {
                     title: "Aparelho novo".into(),
                     message: format!("{} quer entrar. Permita em Aparelhos.", ap.nome),
                     warn: true,
                 });
-                if let Some(r) = self.0.remoto() {
+                if let Some(r) = self.m.remoto() {
                     r.servidor().publicar(&json!({"type": "device.pending", "id": ap.id, "name": ap.nome}));
                 }
             }
             Aviso::Conectou { nome, caminho, .. } => info!("aparelhos: {nome} conectou ({caminho})"),
             Aviso::Desconectou { id } => info!("aparelhos: {id} desconectou"),
         }
-        self.0.avisar(Event::DevicesChanged);
+        self.m.avisar(Event::DevicesChanged);
     }
 }
 

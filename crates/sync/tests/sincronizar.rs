@@ -1,0 +1,273 @@
+//! A sincronização de ponta a ponta: um PC falso que monta o manifesto dos prontos e um aparelho que
+//! recebe numa pasta, só por IP local.
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+use serde_json::{Value, json};
+use sync::aparelho::Cliente;
+use sync::aparelhos::Aparelho;
+use sync::manifesto::{self, Regras};
+use sync::ponto::Rede;
+use sync::protocolo::{ErroRemoto, Operacao, codigos};
+use sync::recepcao::{self, Indice, MAX_REMOVER, Progresso, TRABALHO};
+use sync::servidor::{ConfigServidor, Hub, Servidor};
+
+struct PcFalso {
+    prontos: PathBuf,
+    servidos: Mutex<HashMap<String, (PathBuf, u64)>>,
+    recebidos: Mutex<Vec<(usize, bool)>>,
+    /// Corta o envio de arquivos depois de N bytes (simula a rede caindo).
+    entregues: Mutex<HashMap<String, String>>,
+}
+
+impl Hub for PcFalso {
+    fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
+        match op {
+            Operacao::Manifesto => {
+                let (albuns, extras, adiados) = manifesto::listar(&self.prontos, &Regras::default(), i64::MAX / 2);
+                let m = manifesto::montar(albuns, extras, adiados, |_, _| true, |a| manifesto::hash_arquivo(&a.abs).ok());
+                *self.servidos.lock().unwrap() = m
+                    .arquivos()
+                    .map(|x| (x.hash.clone(), (self.prontos.join(&x.caminho), x.tamanho)))
+                    .collect();
+                Ok(serde_json::to_value(m).unwrap())
+            }
+            Operacao::Recebidos { arquivos, tudo } => {
+                self.recebidos.lock().unwrap().push((arquivos.len(), tudo));
+                let mut e = self.entregues.lock().unwrap();
+                if tudo {
+                    e.clear();
+                }
+                for a in arquivos {
+                    e.insert(a.caminho, a.hash);
+                }
+                Ok(json!({"ok": true}))
+            }
+            _ => Err(ErroRemoto::novo(codigos::PROIBIDO, "x")),
+        }
+    }
+
+    fn arquivo(&self, _a: &Aparelho, hash: &str) -> Option<(PathBuf, u64)> {
+        self.servidos.lock().unwrap().get(hash).cloned()
+    }
+}
+
+fn escrever(p: &Path, b: &[u8]) {
+    std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+    std::fs::write(p, b).unwrap();
+}
+
+/// Bytes de áudio falsos, grandes o bastante para vários pedaços.
+fn audio(semente: u8, n: usize) -> Vec<u8> {
+    (0..n).map(|i| (i as u8).wrapping_mul(31).wrapping_add(semente)).collect()
+}
+
+struct Cena {
+    dir: PathBuf,
+    pc: Servidor,
+    hub: Arc<PcFalso>,
+    ap: Cliente,
+    celular: PathBuf,
+}
+
+async fn cena(nome: &str) -> Cena {
+    let dir = std::env::temp_dir().join(format!("sincronizar-{nome}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let prontos = dir.join("prontos");
+    escrever(&prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(1, 700_000));
+    escrever(&prontos.join("Massive Attack/Mezzanine/02 Risingson.opus"), &audio(2, 300_000));
+    escrever(&prontos.join("Massive Attack/Mezzanine/cover.jpg"), b"jpg");
+    escrever(&prontos.join("Portishead/Dummy/01 Mysterons.opus"), &audio(3, 200_000));
+    escrever(&prontos.join(".audiofilo/biblioteca.json"), b"{\"v\":1}");
+    escrever(&prontos.join("Playlists/Estrada.m3u8"), b"#EXTM3U\nPortishead/Dummy/01 Mysterons.opus\n");
+    let hub = Arc::new(PcFalso {
+        prontos,
+        servidos: Default::default(),
+        recebidos: Default::default(),
+        entregues: Default::default(),
+    });
+    let pc = Servidor::iniciar(
+        ConfigServidor {
+            chave: dir.join("pc.chave"),
+            pareamento: dir.join("pareamento.json"),
+            banco: dir.join("biblioteca.db"),
+            nome: "PC".into(),
+            rede: Rede::Local,
+        },
+        hub.clone(),
+    )
+    .await
+    .unwrap();
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc.endereco(), None)
+        .await
+        .unwrap();
+    ap.parear(&pc.convite(), "Pixel", "celular").await.unwrap();
+    pc.permitir(&ap.id());
+    let celular = dir.join("celular").join("Music");
+    Cena { dir, pc, hub, ap, celular }
+}
+
+impl Cena {
+    async fn rodada(&self) -> recepcao::Relatorio {
+        let mut ultimo = Progresso::default();
+        let r = recepcao::sincronizar(&self.ap, &self.celular, false, &mut |p: &Progresso| ultimo = p.clone())
+            .await
+            .unwrap();
+        assert_eq!(ultimo.arquivos_feitos, ultimo.arquivos, "{ultimo:?}");
+        assert_eq!(ultimo.bytes_feitos, ultimo.bytes, "{ultimo:?}");
+        r
+    }
+
+    async fn fim(self) {
+        self.ap.fechar().await;
+        self.pc.fechar().await;
+        let _ = std::fs::remove_dir_all(&self.dir);
+    }
+}
+
+fn mesmo(a: &Path, b: &Path) -> bool {
+    std::fs::read(a).ok() == std::fs::read(b).ok()
+}
+
+#[tokio::test]
+async fn primeira_rodada_traz_tudo_e_a_segunda_nada() {
+    let c = cena("tudo").await;
+    let r = c.rodada().await;
+    assert_eq!(r.baixados, 6, "{r:?}");
+    assert_eq!(r.albuns_novos, 2);
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    let p = &c.hub.prontos;
+    for rel in [
+        "Massive Attack/Mezzanine/01 Angel.opus",
+        "Massive Attack/Mezzanine/02 Risingson.opus",
+        "Massive Attack/Mezzanine/cover.jpg",
+        "Portishead/Dummy/01 Mysterons.opus",
+        ".audiofilo/biblioteca.json",
+        "Playlists/Estrada.m3u8",
+    ] {
+        assert!(mesmo(&p.join(rel), &c.celular.join(rel)), "{rel}");
+    }
+    // nada pela metade sobrou
+    let parcial = c.celular.join(TRABALHO).join("parcial");
+    assert_eq!(std::fs::read_dir(&parcial).map(|d| d.count()).unwrap_or(0), 0);
+    // o PC soube a cada álbum e no fim a lista inteira
+    let rec = c.hub.recebidos.lock().unwrap().clone();
+    assert_eq!(rec, vec![(3, false), (1, false), (6, true)]);
+    assert_eq!(c.hub.entregues.lock().unwrap().len(), 6);
+    // segunda rodada: nada a baixar
+    let r = c.rodada().await;
+    assert_eq!((r.baixados, r.iguais, r.bytes), (0, 6, 0));
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn retoma_a_parte_e_adota_o_que_ja_estava_la() {
+    let c = cena("retoma").await;
+    // o que chegou pelo Syncthing: mesmo arquivo, fora do índice
+    let rel = "Portishead/Dummy/01 Mysterons.opus";
+    escrever(&c.celular.join(rel), &std::fs::read(c.hub.prontos.join(rel)).unwrap());
+    // meio Angel já baixado de uma rodada que caiu
+    let angel = std::fs::read(c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap();
+    let h = blake3::hash(&angel).to_hex().to_string();
+    escrever(&c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")), &angel[..400_000]);
+    let r = c.rodada().await;
+    assert_eq!(r.adotados, 1, "{r:?}");
+    assert_eq!(r.baixados, 5);
+    // só o que faltava do Angel veio pela rede
+    let total: u64 = [700_000u64, 300_000, 3, 7, 43].iter().sum::<u64>() - 400_000;
+    assert_eq!(r.bytes, total);
+    assert!(mesmo(
+        &c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &c.celular.join("Massive Attack/Mezzanine/01 Angel.opus")
+    ));
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn parte_estragada_e_baixada_de_novo() {
+    let c = cena("estragada").await;
+    let angel = std::fs::read(c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap();
+    let h = blake3::hash(&angel).to_hex().to_string();
+    let mut ruim = angel[..400_000].to_vec();
+    ruim[1000] ^= 0xFF;
+    escrever(&c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")), &ruim);
+    let r = c.rodada().await;
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    assert!(mesmo(
+        &c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &c.celular.join("Massive Attack/Mezzanine/01 Angel.opus")
+    ));
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn versao_melhor_guarda_a_antiga_e_removido_sai() {
+    let c = cena("versao").await;
+    c.rodada().await;
+    // versão melhor do Mezzanine (E2E 8): o Angel muda
+    escrever(&c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(9, 650_000));
+    // o Dummy foi apagado no PC (E2E 9)
+    std::fs::remove_dir_all(c.hub.prontos.join("Portishead")).unwrap();
+    let r = c.rodada().await;
+    assert_eq!(r.baixados, 1, "{r:?}");
+    assert_eq!(r.versionados, 1);
+    assert_eq!(r.removidos, 1);
+    assert!(mesmo(
+        &c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &c.celular.join("Massive Attack/Mezzanine/01 Angel.opus")
+    ));
+    assert!(!c.celular.join("Portishead").exists(), "pasta vazia também sai");
+    let versoes = c.celular.join(TRABALHO).join("versoes");
+    let dia = std::fs::read_dir(&versoes).unwrap().next().unwrap().unwrap().path();
+    let antiga = dia.join("Massive Attack").join("Mezzanine").join("01 Angel.opus");
+    assert_eq!(std::fs::read(antiga).unwrap(), audio(1, 700_000));
+    assert!(!Indice::ler(&c.celular).arquivos.contains_key("Portishead/Dummy/01 Mysterons.opus"));
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn musica_do_usuario_nunca_sai_e_remocao_grande_espera() {
+    let c = cena("trava").await;
+    // música que já estava no celular (não veio do PC)
+    let minha = c.celular.join("Minhas/gravacao.mp3");
+    escrever(&minha, b"minha");
+    c.rodada().await;
+    assert!(minha.is_file());
+    // finge que o índice tem mais que o limite de arquivos que somem
+    let mut idx = Indice::ler(&c.celular);
+    for i in 0..=MAX_REMOVER {
+        idx.arquivos.insert(format!("Velho/{i}.opus"), (1, "h".into()));
+    }
+    std::fs::write(
+        c.celular.join(TRABALHO).join("indice.json"),
+        serde_json::to_vec(&idx).unwrap(),
+    )
+    .unwrap();
+    let r = c.rodada().await;
+    assert_eq!(r.retidos, MAX_REMOVER + 1);
+    assert_eq!(r.removidos, 0);
+    // confirmado: sai
+    let r = recepcao::sincronizar(&c.ap, &c.celular, true, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!(r.retidos, 0);
+    assert!(minha.is_file(), "o que não veio do PC nunca é tocado");
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn sem_permissao_de_receber_nao_sincroniza() {
+    let c = cena("permissao").await;
+    c.pc.mudar_permissoes(&c.ap.id(), &[core_model::Permission::Request]);
+    let e = recepcao::sincronizar(&c.ap, &c.celular, false, &mut |_: &Progresso| {})
+        .await
+        .unwrap_err();
+    assert_eq!(e.codigo, codigos::PROIBIDO);
+    // e um hash fora do manifesto nunca é servido
+    c.pc.mudar_permissoes(&c.ap.id(), &[core_model::Permission::Receive]);
+    let e = c.ap.abrir_arquivo(&"0".repeat(64), 0).await.unwrap_err();
+    assert_eq!(e.codigo, codigos::NAO_ACHADO);
+    c.fim().await;
+}

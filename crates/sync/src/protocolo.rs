@@ -206,10 +206,22 @@ pub enum Operacao {
         #[serde(default)]
         desde: u64,
     },
-    /// O aparelho confirma o que tem (hashes) depois de uma rodada: Sincronizando → No celular.
-    Recebidos { hashes: Vec<String> },
+    /// O aparelho conta o que tem (caminho e hash): a cada álbum que chega e, com `tudo`, a lista inteira
+    /// no fim da rodada. Sincronizando → No celular.
+    Recebidos {
+        arquivos: Vec<RecebidoArquivo>,
+        #[serde(default)]
+        tudo: bool,
+    },
     /// Muda o que vai para este aparelho.
     Selecao { selecao: Value },
+}
+
+/// Um arquivo que o aparelho tem.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RecebidoArquivo {
+    pub caminho: String,
+    pub hash: String,
 }
 
 fn tipo_celular() -> String {

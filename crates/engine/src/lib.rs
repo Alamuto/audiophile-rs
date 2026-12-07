@@ -12,6 +12,7 @@ pub mod logs;
 pub mod rede;
 pub mod remoto;
 pub mod servicos;
+pub mod sincronia;
 pub mod soulseek;
 
 use std::path::{Path, PathBuf};

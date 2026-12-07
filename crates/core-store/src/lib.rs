@@ -13,6 +13,7 @@ pub mod aparelhos;
 pub mod consultas;
 pub mod esteira;
 pub mod servicos;
+pub mod sincronia;
 pub mod texto;
 
 pub use texto::dobrar;
@@ -28,6 +29,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0004_servicos.sql"),
     include_str!("../migracoes/0005_esteira.sql"),
     include_str!("../migracoes/0006_aparelhos.sql"),
+    include_str!("../migracoes/0007_sincronia.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

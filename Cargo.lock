@@ -8255,6 +8255,7 @@ dependencies = [
  "core-model",
  "core-store",
  "iroh",
+ "jiff",
  "qrcode",
  "serde",
  "serde_json",

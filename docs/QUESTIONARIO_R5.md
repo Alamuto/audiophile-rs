@@ -39,3 +39,22 @@ Decisões que tomei sozinho durante a R5, com a opção que está no código mar
 prontos (a do Syncthing).
 - a. **(atual)** Vão para `do-celular` dentro dos dados do app (fora da coleção e dos prontos).
 - b. Criar `do-celular` ao lado dos prontos.
+
+## C. Sincronização (R5.3)
+
+**8. Remoção grande no celular** (o PC apagou muitos álbuns de uma vez).
+- a. **(atual)** Acima de 200 arquivos, o celular espera você confirmar; abaixo disso, apaga sozinho.
+- b. Sempre perguntar.
+- c. Nunca perguntar.
+
+**9. Versão anterior de um arquivo trocado** (versão melhor, metadados corrigidos).
+- a. **(atual)** Fica em `.audiophile/versoes/<dia>` no celular por 30 dias, depois some.
+- b. Apagar na hora (economiza espaço).
+
+**10. Álbum que o conversor ainda está escrevendo.**
+- a. **(atual)** Arquivo mexido há menos de 60 s adia o álbum para a próxima rodada.
+- b. Esperar mais (5 min).
+
+**11. Quando o pedido vira "No celular".**
+- a. **(atual)** Quando **um** aparelho que recebe tem todos os arquivos.
+- b. Só quando **todos** os aparelhos que recebem têm.

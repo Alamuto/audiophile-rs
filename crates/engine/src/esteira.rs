@@ -47,6 +47,8 @@ pub enum Comando {
     /// Uma ação vinda de um aparelho (R5.2), com a resposta: os IDs dos pedidos afetados, ou o erro
     /// (`conflict`/`not_found`/...) e a mensagem.
     Remoto(AcaoRemota, Sender<Result<Vec<String>, (String, String)>>),
+    /// A sincronização com os aparelhos mudou o pedido (Pronto ⇄ Sincronizando → No celular). R5.3.
+    Mover(String, core_pipeline::estados::Estado, String),
 }
 
 /// O que um aparelho pode pedir à esteira (as ações da API v1 do hub).
@@ -315,6 +317,12 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                     warn!("curadoria: {err}");
                 }
                 curada = Some(Instant::now());
+                None
+            }
+            Some(Comando::Mover(id, para, motivo)) => {
+                if let Err(err) = e.pedidos.mover(&id, para, &motivo) {
+                    warn!("esteira: sincronização: {err}");
+                }
                 None
             }
             Some(Comando::Remoto(acao, resposta)) => {

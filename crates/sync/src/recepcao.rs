@@ -1,0 +1,474 @@
+//! O lado do aparelho na sincronização (R5.3): pede o manifesto, baixa o que falta e monta os álbuns.
+//!
+//! As regras do Syncthing que o sistema antigo usava, e as que ele não tinha:
+//! - **nunca arquivo pela metade:** cada arquivo chega em `.audiophile/parcial/<hash>.part`, é conferido
+//!   pelo BLAKE3 e só então vai para o lugar;
+//! - **álbum só completo:** os arquivos de um álbum só vão para a pasta dele quando todos chegaram;
+//! - **retomada:** uma parte já baixada continua do byte onde parou (o PC manda a partir dali);
+//! - **reconhece o que já está lá** (o que chegou pelo Syncthing, por exemplo): mesmo caminho e mesmo
+//!   tamanho são conferidos pelo hash e adotados, sem baixar de novo;
+//! - **versões:** um arquivo substituído (álbum em versão melhor) vai para `.audiophile/versoes/<dia>/`
+//!   por 30 dias;
+//! - **remoção:** o que saiu do manifesto e foi posto aqui por nós sai do aparelho; mais de 200 arquivos
+//!   de uma vez esperam confirmação (a trava da remoção propagada). Músicas que já estavam no aparelho e
+//!   que o PC não mandou nunca são tocadas.
+//!
+//! No fim (e a cada álbum) o aparelho conta ao PC o que tem, e o pedido passa a "No celular".
+
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use tokio::io::AsyncWriteExt;
+
+use crate::aparelho::Cliente;
+use crate::manifesto::{ArquivoNoManifesto, Manifesto, hash_arquivo};
+use crate::protocolo::{ErroRemoto, Operacao, RecebidoArquivo, codigos};
+
+/// Pasta de trabalho dentro da raiz da música do aparelho.
+pub const TRABALHO: &str = ".audiophile";
+/// Arquivos removidos de uma vez sem confirmação.
+pub const MAX_REMOVER: usize = 200;
+/// Dias que uma versão substituída fica guardada.
+pub const DIAS_VERSOES: i64 = 30;
+
+/// O que nós pusemos no aparelho: caminho → (tamanho, hash).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Indice {
+    pub arquivos: BTreeMap<String, (u64, String)>,
+}
+
+impl Indice {
+    fn arquivo(raiz: &Path) -> PathBuf {
+        raiz.join(TRABALHO).join("indice.json")
+    }
+
+    pub fn ler(raiz: &Path) -> Self {
+        std::fs::read(Self::arquivo(raiz))
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default()
+    }
+
+    fn gravar(&self, raiz: &Path) -> std::io::Result<()> {
+        let a = Self::arquivo(raiz);
+        std::fs::create_dir_all(a.parent().unwrap_or(raiz))?;
+        let tmp = a.with_extension("tmp");
+        std::fs::write(&tmp, serde_json::to_vec(self).unwrap_or_default())?;
+        std::fs::rename(&tmp, &a)
+    }
+}
+
+/// Andamento da rodada.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Progresso {
+    pub arquivos_feitos: u64,
+    pub arquivos: u64,
+    pub bytes_feitos: u64,
+    pub bytes: u64,
+    /// O arquivo sendo baixado.
+    pub atual: String,
+}
+
+/// Como a rodada terminou.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Relatorio {
+    /// Arquivos baixados.
+    pub baixados: usize,
+    /// Já estavam aqui (do índice ou adotados pelo hash).
+    pub iguais: usize,
+    pub adotados: usize,
+    /// O que veio de fato pela rede (sem o que já estava nas partes).
+    pub bytes: u64,
+    pub albuns_novos: usize,
+    pub versionados: usize,
+    pub removidos: usize,
+    /// Remoção grande esperando confirmação.
+    pub retidos: usize,
+    pub erros: Vec<String>,
+}
+
+fn agora() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+/// Caminho seguro dentro da raiz (o PC nunca manda `..`, mas o aparelho confere).
+fn destino(raiz: &Path, rel: &str) -> Option<PathBuf> {
+    let mut p = raiz.to_path_buf();
+    for parte in rel.split('/') {
+        if parte.is_empty() || parte == "." || parte == ".." || parte.contains(['\\', ':']) {
+            return None;
+        }
+        p.push(parte);
+    }
+    Some(p)
+}
+
+fn io(e: impl std::fmt::Display) -> ErroRemoto {
+    ErroRemoto::novo(codigos::INTERNO, format!("disco do aparelho: {e}"))
+}
+
+/// Já temos este arquivo no lugar? (índice com o mesmo hash, ou arquivo igual adotado.)
+fn ja_tem(raiz: &Path, indice: &mut Indice, a: &ArquivoNoManifesto, r: &mut Relatorio) -> bool {
+    let Some(p) = destino(raiz, &a.caminho) else { return false };
+    let Ok(md) = std::fs::metadata(&p) else { return false };
+    if md.len() != a.tamanho {
+        return false;
+    }
+    if indice.arquivos.get(&a.caminho).is_some_and(|(t, h)| *t == a.tamanho && h == &a.hash) {
+        r.iguais += 1;
+        return true;
+    }
+    // mesmo caminho e tamanho: confere pelo hash (o que chegou pelo Syncthing não vem de novo)
+    if hash_arquivo(&p).is_ok_and(|h| h == a.hash) {
+        indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
+        r.adotados += 1;
+        return true;
+    }
+    false
+}
+
+/// Baixa um arquivo para a parte (retomando) e confere. Devolve o caminho da parte pronta.
+async fn baixar(
+    cliente: &Cliente,
+    raiz: &Path,
+    a: &ArquivoNoManifesto,
+    feito_antes: u64,
+    progresso: &mut (impl FnMut(&Progresso) + ?Sized),
+    prog: &mut Progresso,
+) -> Result<(PathBuf, u64), ErroRemoto> {
+    let dir = raiz.join(TRABALHO).join("parcial");
+    let mut veio = 0u64;
+    tokio::fs::create_dir_all(&dir).await.map_err(io)?;
+    let parte = dir.join(format!("{}.part", a.hash));
+    for tentativa in 0..2 {
+        let mut desde = tokio::fs::metadata(&parte).await.map(|m| m.len()).unwrap_or(0);
+        if desde > a.tamanho {
+            let _ = tokio::fs::remove_file(&parte).await;
+            desde = 0;
+        }
+        if desde < a.tamanho {
+            let (tamanho, mut fluxo) = cliente.abrir_arquivo(&a.hash, desde).await?;
+            if tamanho != a.tamanho {
+                return Err(ErroRemoto::novo(codigos::CONFLITO, "o arquivo mudou no PC"));
+            }
+            let mut f = tokio::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(&parte)
+                .await
+                .map_err(io)?;
+            let mut buf = vec![0u8; 256 * 1024];
+            let mut tenho = desde;
+            loop {
+                match fluxo.read(&mut buf).await {
+                    Ok(Some(n)) => {
+                        f.write_all(&buf[..n]).await.map_err(io)?;
+                        tenho += n as u64;
+                        veio += n as u64;
+                        prog.bytes_feitos = feito_antes + tenho;
+                        progresso(prog);
+                    }
+                    Ok(None) => break,
+                    Err(e) => {
+                        f.flush().await.map_err(io)?;
+                        return Err(ErroRemoto::novo(codigos::INDISPONIVEL, format!("transferência caiu: {e}"))
+                            .repetivel(None));
+                    }
+                }
+            }
+            f.flush().await.map_err(io)?;
+            f.sync_all().await.map_err(io)?;
+            if tenho < a.tamanho {
+                return Err(
+                    ErroRemoto::novo(codigos::INDISPONIVEL, "transferência incompleta").repetivel(None)
+                );
+            }
+        }
+        let p2 = parte.clone();
+        let h = tokio::task::spawn_blocking(move || hash_arquivo(&p2))
+            .await
+            .map_err(io)?
+            .map_err(io)?;
+        if h == a.hash {
+            return Ok((parte, veio));
+        }
+        // estragou no caminho: joga fora e baixa de novo, uma vez
+        let _ = tokio::fs::remove_file(&parte).await;
+        if tentativa == 1 {
+            break;
+        }
+    }
+    Err(ErroRemoto::novo(codigos::CONFLITO, format!("{}: o hash não confere", a.caminho)))
+}
+
+/// Põe a parte no lugar; o que já estava lá (outra versão) vai para as versões.
+fn colocar(raiz: &Path, parte: &Path, a: &ArquivoNoManifesto, dia: &str, r: &mut Relatorio) -> std::io::Result<()> {
+    let alvo = destino(raiz, &a.caminho).ok_or_else(|| std::io::Error::other("caminho inválido"))?;
+    if let Some(d) = alvo.parent() {
+        std::fs::create_dir_all(d)?;
+    }
+    if alvo.exists() {
+        let v = raiz.join(TRABALHO).join("versoes").join(dia).join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
+        if let Some(d) = v.parent() {
+            std::fs::create_dir_all(d)?;
+        }
+        let _ = std::fs::remove_file(&v);
+        std::fs::rename(&alvo, &v)?;
+        r.versionados += 1;
+    }
+    std::fs::rename(parte, &alvo)
+}
+
+/// Apaga as versões com mais de 30 dias (pastas com nome `AAAA-MM-DD`).
+fn limpar_versoes(raiz: &Path, hoje: i64) {
+    let Ok(rd) = std::fs::read_dir(raiz.join(TRABALHO).join("versoes")) else { return };
+    for e in rd.flatten() {
+        let nome = e.file_name().to_string_lossy().into_owned();
+        let velho = dia_em_segundos(&nome).is_some_and(|d| hoje - d > DIAS_VERSOES * 86_400);
+        if velho {
+            let _ = std::fs::remove_dir_all(e.path());
+        }
+    }
+}
+
+/// "AAAA-MM-DD" → segundos Unix da meia-noite UTC (dias desde 1970 pelo calendário civil).
+fn dia_em_segundos(s: &str) -> Option<i64> {
+    let mut it = s.split('-');
+    let (y, m, d): (i64, i64, i64) = (it.next()?.parse().ok()?, it.next()?.parse().ok()?, it.next()?.parse().ok()?);
+    if it.next().is_some() || !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    Some((era * 146_097 + doe - 719_468) * 86_400)
+}
+
+/// Tira pastas vazias subindo até a raiz.
+fn podar_vazias(raiz: &Path, mut d: PathBuf) {
+    while d != raiz && d.starts_with(raiz) {
+        if std::fs::remove_dir(&d).is_err() {
+            break;
+        }
+        if !d.pop() {
+            break;
+        }
+    }
+}
+
+fn dia_de_hoje() -> String {
+    jiff::Timestamp::now().strftime("%Y-%m-%d").to_string()
+}
+
+/// Uma rodada de sincronização com o PC. `confirmar_remocao`: tira a trava de remoção grande.
+pub async fn sincronizar(
+    cliente: &Cliente,
+    raiz: &Path,
+    confirmar_remocao: bool,
+    progresso: &mut (impl FnMut(&Progresso) + ?Sized),
+) -> Result<Relatorio, ErroRemoto> {
+    std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
+    limpar_versoes(raiz, agora());
+    let v: Value = cliente.chamar(Operacao::Manifesto).await?;
+    let m: Manifesto = serde_json::from_value(v).map_err(|e| ErroRemoto::novo(codigos::INTERNO, e.to_string()))?;
+    let mut indice = Indice::ler(raiz);
+    let mut r = Relatorio::default();
+    let dia = dia_de_hoje();
+
+    // o que falta
+    let mut prog = Progresso::default();
+    let mut faltam_por_album: Vec<(usize, Vec<&ArquivoNoManifesto>)> = Vec::new();
+    for (i, al) in m.albuns.iter().enumerate() {
+        let faltam: Vec<&ArquivoNoManifesto> = al
+            .arquivos
+            .iter()
+            .filter(|a| !ja_tem(raiz, &mut indice, a, &mut r))
+            .collect();
+        if !faltam.is_empty() {
+            prog.arquivos += faltam.len() as u64;
+            prog.bytes += faltam.iter().map(|a| a.tamanho).sum::<u64>();
+            faltam_por_album.push((i, faltam));
+        }
+    }
+    let extras_faltam: Vec<&ArquivoNoManifesto> = m
+        .extras
+        .iter()
+        .filter(|a| !ja_tem(raiz, &mut indice, a, &mut r))
+        .collect();
+    prog.arquivos += extras_faltam.len() as u64;
+    prog.bytes += extras_faltam.iter().map(|a| a.tamanho).sum::<u64>();
+    indice.gravar(raiz).map_err(io)?;
+    progresso(&prog);
+
+    // álbum por álbum: baixa tudo, confere, só então põe no lugar
+    for (i, faltam) in faltam_por_album {
+        let al = &m.albuns[i];
+        let mut partes = Vec::new();
+        let mut falhou = false;
+        for a in &faltam {
+            prog.atual = a.caminho.clone();
+            let antes = prog.bytes_feitos;
+            match baixar(cliente, raiz, a, antes, progresso, &mut prog).await {
+                Ok((p, veio)) => {
+                    partes.push((p, *a));
+                    prog.arquivos_feitos += 1;
+                    prog.bytes_feitos = antes + a.tamanho;
+                    r.bytes += veio;
+                    progresso(&prog);
+                }
+                Err(e) if e.codigo == codigos::INDISPONIVEL => {
+                    // a rede caiu: o que veio fica nas partes, para retomar
+                    indice.gravar(raiz).map_err(io)?;
+                    return Err(e);
+                }
+                Err(e) => {
+                    r.erros.push(format!("{}: {}", a.caminho, e.mensagem));
+                    falhou = true;
+                    break;
+                }
+            }
+        }
+        if falhou {
+            continue;
+        }
+        for (parte, a) in &partes {
+            match colocar(raiz, parte, a, &dia, &mut r) {
+                Ok(()) => {
+                    indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
+                    r.baixados += 1;
+                }
+                Err(e) => r.erros.push(format!("{}: {e}", a.caminho)),
+            }
+        }
+        indice.gravar(raiz).map_err(io)?;
+        r.albuns_novos += 1;
+        // conta ao PC já (o pedido passa a "No celular" sem esperar o resto)
+        let recebidos: Vec<RecebidoArquivo> = al
+            .arquivos
+            .iter()
+            .filter(|a| indice.arquivos.get(&a.caminho).is_some_and(|(_, h)| h == &a.hash))
+            .map(|a| RecebidoArquivo {
+                caminho: a.caminho.clone(),
+                hash: a.hash.clone(),
+            })
+            .collect();
+        let _ = cliente
+            .chamar(Operacao::Recebidos {
+                arquivos: recebidos,
+                tudo: false,
+            })
+            .await;
+    }
+
+    // extras: trocados no lugar (são do PC, sem versão)
+    for a in extras_faltam {
+        prog.atual = a.caminho.clone();
+        let antes = prog.bytes_feitos;
+        match baixar(cliente, raiz, a, antes, progresso, &mut prog).await {
+            Ok((parte, veio)) => {
+                let alvo = destino(raiz, &a.caminho).ok_or_else(|| io("caminho inválido"))?;
+                if let Some(d) = alvo.parent() {
+                    std::fs::create_dir_all(d).map_err(io)?;
+                }
+                std::fs::rename(&parte, &alvo).map_err(io)?;
+                indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
+                prog.arquivos_feitos += 1;
+                r.baixados += 1;
+                r.bytes += veio;
+            }
+            Err(e) if e.codigo == codigos::INDISPONIVEL => {
+                indice.gravar(raiz).map_err(io)?;
+                return Err(e);
+            }
+            Err(e) => r.erros.push(format!("{}: {}", a.caminho, e.mensagem)),
+        }
+    }
+
+    // o que saiu do manifesto (e fomos nós que pusemos) sai do aparelho
+    let no_manifesto: std::collections::HashSet<&str> = m.arquivos().map(|a| a.caminho.as_str()).collect();
+    let sair: Vec<String> = indice
+        .arquivos
+        .keys()
+        .filter(|k| !no_manifesto.contains(k.as_str()))
+        .cloned()
+        .collect();
+    if sair.len() > MAX_REMOVER && !confirmar_remocao {
+        r.retidos = sair.len();
+    } else {
+        for k in sair {
+            if let Some(p) = destino(raiz, &k) {
+                match std::fs::remove_file(&p) {
+                    Ok(()) => r.removidos += 1,
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(e) => {
+                        r.erros.push(format!("{k}: {e}"));
+                        continue;
+                    }
+                }
+                if let Some(d) = p.parent() {
+                    podar_vazias(raiz, d.to_path_buf());
+                }
+            }
+            indice.arquivos.remove(&k);
+        }
+    }
+    indice.gravar(raiz).map_err(io)?;
+    // as partes que sobraram de arquivos que saíram do manifesto
+    if let Ok(rd) = std::fs::read_dir(raiz.join(TRABALHO).join("parcial")) {
+        let hashes: std::collections::HashSet<String> = m.arquivos().map(|a| format!("{}.part", a.hash)).collect();
+        for e in rd.flatten() {
+            if !hashes.contains(&e.file_name().to_string_lossy().into_owned()) {
+                let _ = std::fs::remove_file(e.path());
+            }
+        }
+    }
+    // tudo o que temos do manifesto, para o PC trocar a lista inteira
+    let tudo: Vec<RecebidoArquivo> = m
+        .arquivos()
+        .filter(|a| indice.arquivos.get(&a.caminho).is_some_and(|(_, h)| h == &a.hash))
+        .map(|a| RecebidoArquivo {
+            caminho: a.caminho.clone(),
+            hash: a.hash.clone(),
+        })
+        .collect();
+    cliente
+        .chamar(Operacao::Recebidos {
+            arquivos: tudo,
+            tudo: true,
+        })
+        .await?;
+    prog.atual.clear();
+    progresso(&prog);
+    Ok(r)
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn dias_das_versoes() {
+        assert_eq!(dia_em_segundos("1970-01-01"), Some(0));
+        assert_eq!(dia_em_segundos("2026-12-06"), Some(1_796_515_200));
+        assert_eq!(dia_em_segundos("2026-13-01"), None);
+        assert_eq!(dia_em_segundos("lixo"), None);
+    }
+
+    #[test]
+    fn destino_nunca_sai_da_raiz() {
+        let raiz = Path::new("/musica");
+        assert_eq!(destino(raiz, "A/B/1.opus"), Some(raiz.join("A").join("B").join("1.opus")));
+        assert_eq!(destino(raiz, "../x"), None);
+        assert_eq!(destino(raiz, "A//x"), None);
+        assert_eq!(destino(raiz, "C:/x"), None);
+        assert_eq!(destino(raiz, "A\\..\\x"), None);
+    }
+}

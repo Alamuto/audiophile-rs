@@ -126,3 +126,68 @@ fn motor_atende_o_aparelho() {
     m.remoto_desligar();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+fn escrever_velho(p: &std::path::Path, b: &[u8]) {
+    std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+    std::fs::write(p, b).unwrap();
+    // mais velho que QUIETO_S: senão o álbum fica para a próxima rodada
+    let f = std::fs::File::options().write(true).open(p).unwrap();
+    f.set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(600)).unwrap();
+}
+
+#[test]
+fn pedido_pronto_vai_ao_celular() {
+    use core_pipeline::estados::Estado;
+    use core_pipeline::pedidos::{Mudar, Novo, Pedidos};
+    use sync::recepcao::{self, Progresso};
+
+    let dir = base("sincronia");
+    let prontos = dir.join("prontos");
+    let album = prontos.join("Massive Attack").join("Mezzanine");
+    let faixas = [album.join("01 Angel.opus"), album.join("02 Risingson.opus")];
+    escrever_velho(&faixas[0], &[1u8; 5000]);
+    escrever_velho(&faixas[1], &[2u8; 3000]);
+    escrever_velho(&prontos.join("Portishead/Dummy/01 Mysterons.opus"), b"dummy");
+    let m = Motor::abrir(Locais::em(&dir.join("dados"))).unwrap();
+    m.mudar_config(|c| {
+        c.rede.ligada = true;
+        c.esteira.prontos = prontos.clone();
+        c.rede.ignorar = vec!["Portishead".into()];
+    })
+    .unwrap();
+    // um pedido já convertido, sem aparelho que receba
+    let id = {
+        let mut ps = Pedidos::new(core_store::Banco::abrir(&m.locais().banco()).unwrap());
+        let mut n = Novo::pasta("teste", "Mezzanine", &album);
+        n.estado = Estado::Pronto;
+        let p = ps.criar(&n).unwrap();
+        ps.alterar(&p.id, &Mudar { saidas: Some(faixas.to_vec()), ..Default::default() }).unwrap();
+        p.id
+    };
+    let estado = |m: &Motor| m.pedidos(10).unwrap().into_iter().find(|p| p.id == id).unwrap().estado;
+    assert_eq!(m.sincronia_avaliar(), 0);
+    assert_eq!(estado(&m), Estado::Pronto);
+
+    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    let pc = m.remoto().unwrap().servidor().endereco();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let celular = dir.join("celular");
+    rt.block_on(async {
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None).await.unwrap();
+        let conv = m.remoto().unwrap().servidor().convite();
+        ap.parear(&conv, "Pixel", "celular").await.unwrap();
+        m.remoto().unwrap().servidor().permitir(&ap.id());
+        // agora há quem receba: Sincronizando
+        assert_eq!(m.sincronia_avaliar(), 1);
+        assert_eq!(estado(&m), Estado::Sincronizando);
+        let r = recepcao::sincronizar(&ap, &celular, false, &mut |_: &Progresso| {}).await.unwrap();
+        assert_eq!(r.baixados, 2, "{r:?}");
+        assert!(r.erros.is_empty(), "{:?}", r.erros);
+        assert!(!celular.join("Portishead").exists(), "pasta ignorada não vai");
+        assert_eq!(std::fs::read(celular.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap(), vec![1u8; 5000]);
+        ap.fechar().await;
+    });
+    assert_eq!(estado(&m), Estado::NoCelular);
+    m.remoto_desligar();
+    let _ = std::fs::remove_dir_all(&dir);
+}
