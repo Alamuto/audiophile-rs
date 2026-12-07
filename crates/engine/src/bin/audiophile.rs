@@ -59,9 +59,7 @@ uso:
   audiophile esteira revisar ID [N... | todas | descartar]
                                   metadados incertos do pedido: sem mais nada lista; com números
                                   (ou todas) grava esses e descarta os outros; descartar joga fora
-  audiophile esteira pedir [--auto] [--wishlist] [--artista|--faixa] [--com-perdas] TERMO...
-                                  busca no Soulseek e ranqueia (--auto baixa se a confiança for alta)
-  audiophile esteira candidatos ID  os candidatos da busca
+  audiophile esteira candidatos ID  os candidatos da busca (pedido feito pelo celular)
   audiophile esteira escolher ID CANDIDATO   baixa o candidato
   audiophile esteira trocar ID [CANDIDATO]   outra fonte (a mesma pasta em outro usuário)
   audiophile esteira wishlist ID  pedido sem resultado vai para a wishlist
@@ -991,7 +989,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
         "revisar" if !alvo.is_empty() => return revisar(&mut e, &alvo, &params[2..]),
         "candidatos" if !alvo.is_empty() => return candidatos(&e, &alvo),
         "wishlist" if !alvo.is_empty() => e.para_wishlist(&alvo)?.id,
-        "pedir" | "escolher" | "trocar" | "melhorar" | "completar" if !alvo.is_empty() => {
+        "escolher" | "trocar" | "melhorar" | "completar" if !alvo.is_empty() => {
             return na_rede(m, e, sub, &params[1..]);
         }
         "cancelar" if !alvo.is_empty() => {
@@ -1216,7 +1214,6 @@ fn na_rede(
     sub: &str,
     args: &[String],
 ) -> Result<ExitCode, Box<dyn std::error::Error>> {
-    use core_pipeline::busca::Tipo;
     use core_pipeline::esteira::album_da_pasta;
     let mut e = m.com_soulseek(e);
     let _rx = m.soulseek_ligar()?;
@@ -1240,25 +1237,6 @@ fn na_rede(
         Some((p, livres.get(i + 1).map(|s| s.to_string())))
     };
     let ids: Vec<String> = match sub {
-        "pedir" => {
-            let consulta = livres.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(" ");
-            let b = engine::esteira::Busca {
-                consulta,
-                tipo: if tem("--artista") {
-                    Tipo::Artista
-                } else if tem("--faixa") {
-                    Tipo::Faixa
-                } else {
-                    Tipo::Album
-                },
-                auto: tem("--auto"),
-                wishlist: tem("--wishlist"),
-                com_perdas: tem("--com-perdas"),
-                origem: "manual".into(),
-                chave_idem: None,
-            };
-            vec![e.pedir(&b.como_pedido())?.id]
-        }
         "escolher" if livres.len() >= 2 => vec![e.escolher(livres[0], livres[1])?.id],
         "trocar" => vec![e.trocar_fonte(livres[0], livres.get(1).map(|s| s.as_str()))?.id],
         "melhorar" | "completar" => {

@@ -69,6 +69,8 @@ pub enum AcaoLista {
         para: usize,
     },
     TirarFaltando,
+    /// Pede à esteira o i-ésimo álbum do diálogo "Álbuns que faltam".
+    PedirQueFalta(usize),
     Estrelas {
         caminhos: Vec<String>,
         n: u32,
@@ -199,6 +201,13 @@ pub enum Dialogo {
         nome: String,
         achadas: usize,
         faltando: Vec<String>,
+    },
+    /// Álbuns de estúdio do artista que a coleção não tem (`None` enquanto o MusicBrainz responde);
+    /// `pedidos`: os que já foram mandados à esteira.
+    Faltam {
+        artista: String,
+        lista: Option<Result<Vec<core_pipeline::busca::faltando::AlbumQueFalta>, String>>,
+        pedidos: std::collections::BTreeSet<usize>,
     },
     // R2.6: serviços e integração
     Servicos,
@@ -726,7 +735,7 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.fazer_confirmado(&acao);
             }
-            Some(Dialogo::Faltando { .. }) => self.fechar_dialogo(window, cx),
+            Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. }) => self.fechar_dialogo(window, cx),
             Some(_) => self.confirmar_servico(window, cx),
             None => {}
         }
@@ -808,6 +817,7 @@ impl Casca {
         // um item do menu suspenso fecha o menu (a não ser que abra outro)
         self.fechar_suspenso();
         match a {
+            AcaoLista::PedirQueFalta(i) => self.pedir_que_falta(*i, window, cx),
             AcaoLista::Selecionar(id) => {
                 if self.listas.sel != Some(*id) {
                     self.listas.sel = Some(*id);

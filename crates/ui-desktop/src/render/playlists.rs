@@ -574,6 +574,21 @@ impl Casca {
                 });
                 self.alvo("dialogo", "smooth", 1.0);
             }
+            // "Álbuns que faltam" com uma lista fixa (sem consultar o MusicBrainz)
+            "faltam" => {
+                use core_pipeline::busca::faltando::AlbumQueFalta;
+                let a = |titulo: &str, ano| AlbumQueFalta {
+                    titulo: titulo.into(),
+                    ano: Some(ano),
+                    mbid: String::new(),
+                };
+                self.listas.dialogo = Some(Dialogo::Faltam {
+                    artista: "Portishead".into(),
+                    lista: Some(Ok(vec![a("Dummy", 1994), a("Portishead", 1997), a("Third", 2008)])),
+                    pedidos: [1].into_iter().collect(),
+                });
+                self.alvo("dialogo", "smooth", 1.0);
+            }
             _ => {}
         }
     }
@@ -2052,6 +2067,7 @@ impl Casca {
                 let (n, a, f) = (nome.clone(), *achadas, faltando.clone());
                 (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
             }
+            Dialogo::Faltam { .. } => (520.0, self.dialogo_faltam(v, cx)),
             Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
             Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
             Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, v, cx)),
@@ -2250,6 +2266,126 @@ impl Casca {
             )
             .child(lista)
             .child(div().mt(px(20.0)).flex().justify_end().child(ok))
+    }
+
+    /// "Álbuns que faltam de X": a discografia de estúdio (MusicBrainz) sem o que a coleção tem; cada
+    /// linha pede o álbum à esteira.
+    fn dialogo_faltam(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let Some(Dialogo::Faltam {
+            artista,
+            lista,
+            pedidos,
+        }) = self.listas.dialogo.as_ref()
+        else {
+            return div();
+        };
+        let (artista, lista, pedidos) = (artista.clone(), lista.clone(), pedidos.clone());
+        let fechar = self.botao_dialogo("dlg_ok", "Fechar", Estilo::Secundario, v, cx, l(AcaoLista::Confirmar));
+        let pronta = self.motor.esteira_ligada() && self.slsk.conectado();
+        let (texto, corpo): (String, AnyElement) = match lista {
+            None => (
+                "Consultando o MusicBrainz…".into(),
+                div()
+                    .mt(px(14.0))
+                    .h(px(120.0))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico("disc-3", 28.0, v.tenue()))
+                    .into_any_element(),
+            ),
+            Some(Err(e)) => (format!("O MusicBrainz não respondeu: {e}"), div().into_any_element()),
+            Some(Ok(albuns)) if albuns.is_empty() => (
+                format!("A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz)."),
+                div().into_any_element(),
+            ),
+            Some(Ok(albuns)) => {
+                let mut caixa = div()
+                    .id("faltam_lista")
+                    .max_h(px(320.0))
+                    .overflow_y_scroll()
+                    .mt(px(14.0))
+                    .p(px(6.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(v.p.surface_raised))
+                    .border_1()
+                    .border_color(v.borda())
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0));
+                for (i, a) in albuns.iter().enumerate() {
+                    let pedido = pedidos.contains(&i);
+                    let chave = format!("h_faltam{i}");
+                    let h = self.v(&chave, 0.0);
+                    let (icone, rotulo) = if pedido {
+                        ("check", "Pedido")
+                    } else if pronta {
+                        ("download", "Pedir")
+                    } else {
+                        ("search", "Buscar")
+                    };
+                    let botao = tipo(div(), t().tipo.caption)
+                        .px(px(10.0))
+                        .h(px(26.0))
+                        .rounded(px(t().raio.small))
+                        .flex()
+                        .items_center()
+                        .gap(px(6.0))
+                        .font_weight(peso(600.0))
+                        .text_color(if pedido { v.tenue() } else { v.ac() })
+                        .bg(v.ac_a(if pedido { 0.0 } else { 0.08 + 0.10 * h }))
+                        .child(ico(icone, 13.0, if pedido { v.tenue() } else { v.ac() }))
+                        .child(rotulo);
+                    caixa = caixa.child(
+                        tipo(div(), t().tipo.callout)
+                            .id(("faltam", i))
+                            .h(px(36.0))
+                            .px(px(8.0))
+                            .rounded(px(t().raio.small))
+                            .bg(v.ac_a(0.05 * h))
+                            .flex()
+                            .items_center()
+                            .gap(px(10.0))
+                            .when(!pedido, |d| d.cursor_pointer())
+                            .child(
+                                div()
+                                    .w(px(40.0))
+                                    .text_color(v.tenue())
+                                    .child(a.ano.map(|x| x.to_string()).unwrap_or_default()),
+                            )
+                            .child(div().flex_1().min_w_0().truncate().child(a.titulo.clone()))
+                            .child(botao)
+                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                                me.alvo(&format!("h_faltam{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(cx.listener(move |me, _, w, cx| {
+                                me.executar(&l(AcaoLista::PedirQueFalta(i)), w, cx);
+                            })),
+                    );
+                }
+                let n = albuns.len();
+                (
+                    format!(
+                        "{} de estúdio que a coleção não tem. {}",
+                        plural(n, "álbum", "álbuns"),
+                        if pronta {
+                            "Pedir manda à esteira: ela busca, baixa e segue até o celular."
+                        } else {
+                            "A esteira está desligada ou o Soulseek desconectado: Buscar abre a busca do Soulseek."
+                        }
+                    ),
+                    caixa.into_any_element(),
+                )
+            }
+        };
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).child(format!("Álbuns que faltam de {artista}")))
+            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(texto))
+            .child(corpo)
+            .child(div().mt(px(20.0)).flex().justify_end().child(fechar))
     }
 
     fn dialogo_regras(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {

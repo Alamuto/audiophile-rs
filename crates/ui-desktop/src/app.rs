@@ -257,7 +257,12 @@ pub enum Acao {
     AdicionarAFila(Vec<i64>),
     MostrarNaPasta(String),
     /// a esteira busca no Soulseek o álbum inteiro (índice em `Colecao::albuns`)
-    BaixarAlbumCompleto(usize),
+    /// Esteira sobre a coleção (menu de contexto): faixas que faltam nos álbuns dados.
+    CompletarAlbuns(Vec<usize>),
+    /// Esteira sobre a coleção: versão melhor dos álbuns dados.
+    VersaoMelhor(Vec<usize>),
+    /// Álbuns de estúdio do artista que a coleção não tem (MusicBrainz), num diálogo.
+    AlbunsQueFaltam(String),
     AbrirAlbumDaFaixa(i64),
     AbrirArtistaDoNome(String),
     FecharMenu,
@@ -674,7 +679,7 @@ impl Casca {
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder("Procurar uma configuração"));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
-        let esteira = crate::esteira_ui::EsteiraUi::novo(window, cx);
+        let esteira = crate::esteira_ui::EsteiraUi::novo();
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar ações, telas e faixas…"));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -896,7 +901,6 @@ impl Casca {
         me.iniciar_integracao(window, cx);
         me.slsk_ao_abrir(cx);
         me.slsk_criar_campos(window, cx);
-        me.esteira_criar_campos(window, cx);
         me
     }
 
@@ -1452,9 +1456,17 @@ impl Casca {
                 self.fechar_menu();
                 mostrar_na_pasta(c);
             }
-            Acao::BaixarAlbumCompleto(ai) => {
+            Acao::CompletarAlbuns(ais) => {
                 self.fechar_menu();
-                self.baixar_album_completo(*ai, window, cx);
+                self.completar_albuns(ais, window, cx);
+            }
+            Acao::VersaoMelhor(ais) => {
+                self.fechar_menu();
+                self.melhorar_albuns(ais, window, cx);
+            }
+            Acao::AlbunsQueFaltam(artista) => {
+                self.fechar_menu();
+                self.albuns_que_faltam(artista.clone(), window, cx);
             }
             Acao::AbrirAlbumDaFaixa(id) => {
                 self.fechar_menu();

@@ -1,4 +1,4 @@
-//! A tela da esteira (R4.8): buscar e pedir, acompanhar cada pedido, escolher candidato, ver o laudo
+//! A tela da esteira (R4.8): o caminho do que foi baixado até o celular. Acompanhar cada pedido, escolher candidato, ver o laudo
 //! (integridade e espectro), aprovar a revisão de metadados e a linha do tempo.
 
 use core_pipeline::busca::{Candidato, Confianca};
@@ -8,7 +8,7 @@ use serde_json::Value;
 
 use super::slsk::{AMBAR, VERDE, VERMELHO, cor_tom};
 use super::*;
-use crate::esteira_ui::{AcaoEsteira, Filtro, TIPOS, candidatos, pronto, revisoes};
+use crate::esteira_ui::{AcaoEsteira, Filtro, candidatos, pronto, revisoes};
 use crate::slsk_ui::{Tom, bytes, plural, velocidade};
 use crate::social_ui::ha_quanto;
 
@@ -87,8 +87,8 @@ impl Casca {
             let (titulo, texto) = if sem_colecao {
                 (
                     "A esteira ainda não tem coleção",
-                    "Ela busca no Soulseek, baixa, confere (integridade e FLAC falso), organiza na coleção, \
-                     completa os metadados e converte para o celular. Escolha a pasta da coleção para começar.",
+                    "Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
+                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.",
                 )
             } else {
                 (
@@ -102,7 +102,6 @@ impl Casca {
                 p,
             ));
         }
-        let busca = self.barra_busca_esteira(v, cx);
         let filtros = self.filtros_esteira(v, cx);
         let aviso = self.aviso_curadoria(v, cx);
         let compacto = largura < 900.0;
@@ -114,7 +113,6 @@ impl Casca {
             .flex()
             .flex_col()
             .child(topo)
-            .child(Self::entrar(busca, 1, p))
             .when_some(aviso, |d, a| d.child(Self::entrar(a, 2, p)))
             .child(Self::entrar(filtros, 2, p))
             .child(
@@ -144,11 +142,11 @@ impl Casca {
         let andando = es.contagem(Filtro::Andando);
         let esperando = es.contagem(Filtro::Esperando);
         let sub = if sem_colecao {
-            "Buscar, baixar, conferir, organizar e converter, sozinha.".to_owned()
+            "Do que foi baixado ao celular: conferir, organizar, converter e enviar.".to_owned()
         } else if !ligada {
             "Desligada: nada anda até ligar.".to_owned()
         } else if andando + esperando == 0 {
-            "Tudo em dia. Busque algo para pedir.".to_owned()
+            "Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.".to_owned()
         } else {
             let mut partes = Vec::new();
             if andando > 0 {
@@ -223,64 +221,6 @@ impl Casca {
             0,
             p,
         )
-    }
-
-    fn barra_busca_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let tipo_i = TIPOS.iter().position(|t| *t == self.esteira.tipo).unwrap_or(0);
-        let tipos = self.segmentos(
-            "est_tipo",
-            &[("disc-3", "Álbum"), ("music", "Faixa"), ("mic-vocal", "Artista")],
-            tipo_i,
-            96.0,
-            TIPOS.iter().map(|t| e(AcaoEsteira::Tipo(*t))).collect(),
-            v,
-            cx,
-        );
-        let auto = self.ficha_slsk(
-            "est_auto",
-            "sparkles",
-            "Automático",
-            self.esteira.auto,
-            v,
-            cx,
-            e(AcaoEsteira::AlternarAuto),
-        );
-        let auto = div().id("est_auto_dica").child(auto).tooltip(|w, cx| {
-            Tooltip::new("Ligado: com uma fonte de confiança alta, já baixa. Desligado: você escolhe sempre.")
-                .build(w, cx)
-        });
-        let buscando = self.esteira.buscando;
-        let conectado = self.slsk.conectado();
-        let rotulo = if buscando { "Buscando…" } else { "Buscar" };
-        let b = self.botao(
-            "est_buscar",
-            Some("search"),
-            rotulo,
-            true,
-            v,
-            cx,
-            e(AcaoEsteira::Buscar),
-        );
-        let botao = if !conectado {
-            Self::desligado("est_buscar_off", b, "Conecte ao Soulseek para buscar").into_any_element()
-        } else if buscando {
-            Self::desligado("est_buscar_esp", b, "Esperando a rede responder").into_any_element()
-        } else {
-            b.into_any_element()
-        };
-        div()
-            .flex()
-            .items_center()
-            .gap(px(10.0))
-            .child(
-                div()
-                    .flex_1()
-                    .min_w(px(220.0))
-                    .child(Self::campo_slsk(&self.esteira.campo_busca, "search", v)),
-            )
-            .child(tipos)
-            .child(auto)
-            .child(botao)
     }
 
     /// A remoção propagada reteve muita coisa de uma vez: pede confirmação.
@@ -426,11 +366,11 @@ impl Casca {
             let (titulo, texto) = match self.esteira.filtro {
                 Filtro::Andando => (
                     "Nada andando",
-                    "Busque um álbum acima ou deixe chegar algo nos recebidos.",
+                    "Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.",
                 ),
                 Filtro::Esperando => ("Nada esperando você", "Escolhas, quarentenas e erros aparecem aqui."),
                 Filtro::Prontos => ("Nada pronto ainda", "O que passa por toda a esteira aparece aqui."),
-                Filtro::Todos => ("Nenhum pedido", "Busque um álbum acima para fazer o primeiro."),
+                Filtro::Todos => ("Nada ainda", "Baixe um álbum na tela Soulseek, ou peça pelo celular."),
             };
             return lista.child(
                 div()

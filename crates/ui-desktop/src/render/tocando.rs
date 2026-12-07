@@ -1305,14 +1305,6 @@ impl Casca {
             if let Some(id) = m.faixa {
                 ir("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id), &mut itens);
             }
-            // só uma ou outra faixa do álbum na coleção? a esteira busca o disco inteiro no Soulseek
-            if let Some(ai) = m
-                .faixa
-                .and_then(|id| self.por_id.get(&id).copied())
-                .and_then(|fi| self.colecao.as_ref().map(|c| c.faixas[fi].album_idx))
-            {
-                ir("download", "Baixar o álbum completo", Acao::BaixarAlbumCompleto(ai), &mut itens);
-            }
             if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
                 ir(
                     "user-round",
@@ -1323,6 +1315,39 @@ impl Casca {
             }
             if let Some(c) = m.caminho.clone() {
                 ir("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c), &mut itens);
+            }
+            // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
+            let mut albuns: Vec<usize> = Vec::new();
+            if let Some(c) = self.colecao.as_ref() {
+                for id in &m.ids {
+                    if let Some(&fi) = self.por_id.get(id) {
+                        let ai = c.faixas[fi].album_idx;
+                        if !albuns.contains(&ai) {
+                            albuns.push(ai);
+                        }
+                    }
+                }
+            }
+            if !albuns.is_empty() {
+                let (completar, melhorar) = if albuns.len() == 1 {
+                    ("Completar o álbum".to_owned(), "Achar versão melhor".to_owned())
+                } else {
+                    (
+                        format!("Completar os {} álbuns", albuns.len()),
+                        format!("Achar versão melhor dos {} álbuns", albuns.len()),
+                    )
+                };
+                // um grupo à parte (com separador), como o da playlist
+                itens.push(("download", completar, Acao::CompletarAlbuns(albuns.clone()), true, true, false));
+                itens.push(("sparkles", melhorar, Acao::VersaoMelhor(albuns), true, false, false));
+            }
+            if let Some(a) = m
+                .artista
+                .clone()
+                .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case("Vários artistas"))
+            {
+                let rotulo = format!("Álbuns que faltam de {a}");
+                ir("disc-3", &rotulo, Acao::AlbunsQueFaltam(a), &mut itens);
             }
         }
 

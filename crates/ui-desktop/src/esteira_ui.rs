@@ -11,10 +11,10 @@ use core_pipeline::estados::Estado;
 use core_pipeline::metadados::Pendente;
 use core_pipeline::pedidos::{Evento, Pedido};
 use engine::esteira::{Busca, Comando};
-use gpui_kit::component::input::{InputEvent, InputState};
-use gpui_kit::{AppContext, Context, Entity, PathPromptOptions, Subscription, Window};
+use gpui_kit::{Context, PathPromptOptions, Window};
 
 use crate::app::{Casca, Tela};
+use crate::slsk_ui::plural;
 
 /// Quantos pedidos a tela lê de cada vez.
 const LIMITE: usize = 400;
@@ -67,9 +67,6 @@ pub fn pronto(e: Estado) -> bool {
     matches!(e, Estado::Pronto | Estado::Concluido | Estado::NoCelular)
 }
 
-/// Os tipos de busca, na ordem dos segmentos.
-pub const TIPOS: [Tipo; 3] = [Tipo::Album, Tipo::Faixa, Tipo::Artista];
-
 pub struct EsteiraUi {
     pub filtro: Filtro,
     pub sel: Option<String>,
@@ -80,22 +77,15 @@ pub struct EsteiraUi {
     pub carregando: bool,
     pub lido: Option<Instant>,
     pub erro: Option<String>,
-    pub campo_busca: Entity<InputState>,
-    pub tipo: Tipo,
-    pub auto: bool,
-    pub buscando: bool,
     /// Revisões de metadados marcadas para gravar (índices), do pedido selecionado.
     pub marcadas: BTreeSet<usize>,
     pub marcadas_de: Option<String>,
     /// Perfis de conversão rodando agora (pelo `audiophile.exe` ao lado do app).
     pub perfis_rodando: BTreeSet<String>,
-    pub assinaturas: Vec<Subscription>,
 }
 
 impl EsteiraUi {
-    pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
-        let campo_busca =
-            cx.new(|cx| InputState::new(window, cx).placeholder("Artista e álbum, faixa ou artista…  (Enter busca)"));
+    pub fn novo() -> Self {
         Self {
             filtro: Filtro::Andando,
             sel: None,
@@ -105,14 +95,9 @@ impl EsteiraUi {
             carregando: false,
             lido: None,
             erro: None,
-            campo_busca,
-            tipo: Tipo::Album,
-            auto: true,
-            buscando: false,
             marcadas: BTreeSet::new(),
             marcadas_de: None,
             perfis_rodando: BTreeSet::new(),
-            assinaturas: Vec::new(),
         }
     }
 
@@ -159,9 +144,6 @@ pub fn revisoes(p: &Pedido) -> Vec<Pendente> {
 pub enum AcaoEsteira {
     Filtro(Filtro),
     Selecionar(String),
-    Tipo(Tipo),
-    AlternarAuto,
-    Buscar,
     TentarDeNovo(String),
     AceitarQuarentena(String),
     Cancelar(String),
@@ -186,16 +168,6 @@ pub enum AcaoEsteira {
 }
 
 impl Casca {
-    pub fn esteira_criar_campos(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let e = self.esteira.campo_busca.clone();
-        let sub = cx.subscribe_in(&e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
-            if let InputEvent::PressEnter { .. } = ev {
-                me.executar_esteira(&AcaoEsteira::Buscar, w, cx);
-            }
-        });
-        self.esteira.assinaturas.push(sub);
-    }
-
     /// Relê pedidos (e a linha do tempo do selecionado) fora da linha da interface.
     pub fn esteira_recarregar(&mut self, cx: &mut Context<Self>) {
         if self.esteira.carregando {
@@ -286,7 +258,7 @@ impl Casca {
         }
     }
 
-    pub fn executar_esteira(&mut self, a: &AcaoEsteira, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn executar_esteira(&mut self, a: &AcaoEsteira, _window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoEsteira::Filtro(f) => {
                 self.esteira.filtro = *f;
@@ -311,9 +283,6 @@ impl Casca {
                     self.esteira_recarregar(cx);
                 }
             }
-            AcaoEsteira::Tipo(t) => self.esteira.tipo = *t,
-            AcaoEsteira::AlternarAuto => self.esteira.auto = !self.esteira.auto,
-            AcaoEsteira::Buscar => self.esteira_buscar(window, cx),
             AcaoEsteira::TentarDeNovo(id) => self.esteira_mandar(Comando::TentarDeNovo(id.clone())),
             AcaoEsteira::AceitarQuarentena(id) => self.esteira_mandar(Comando::AceitarQuarentena(id.clone())),
             AcaoEsteira::Cancelar(id) => self.esteira_mandar(Comando::Cancelar(id.clone())),
@@ -506,18 +475,8 @@ impl Casca {
         .detach();
     }
 
-    fn esteira_buscar(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let consulta = self.esteira.campo_busca.read(cx).value().trim().to_owned();
-        if consulta.is_empty() || self.esteira.buscando {
-            return;
-        }
-        let (tipo, auto) = (self.esteira.tipo, self.esteira.auto);
-        if self.esteira_pedir(consulta, tipo, auto, cx) {
-            self.esteira.campo_busca.update(cx, |s, cx| s.set_value("", window, cx));
-        }
-    }
-
-    /// Manda uma busca para a esteira e, quando o pedido existe, abre-o na tela Esteira. Falso se não
+    /// Manda uma busca para a esteira (um álbum que falta, pedido pelo menu de contexto); quando o
+    /// pedido existe, ele fica selecionado na tela Esteira. Falso se não
     /// deu para mandar (sem Soulseek ou esteira desligada; o aviso já foi dado).
     pub fn esteira_pedir(&mut self, consulta: String, tipo: Tipo, auto: bool, cx: &mut Context<Self>) -> bool {
         if !self.slsk.conectado() {
@@ -536,7 +495,6 @@ impl Casca {
             self.avisar("Ligue a esteira para buscar", true);
             return false;
         }
-        self.esteira.buscando = true;
         // a resposta chega quando o pedido existe (a busca na rede leva alguns segundos)
         cx.spawn(async move |this, cx| {
             let r = cx
@@ -547,12 +505,10 @@ impl Casca {
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                me.esteira.buscando = false;
                 match r {
                     Ok(id) => {
-                        me.esteira.filtro = Filtro::Todos;
                         me.esteira.sel = Some(id);
-                        me.esteira_recarregar(cx);
+                        me.esteira.sujo = true;
                     }
                     Err(e) => me.avisar(format!("A busca falhou: {e}"), true),
                 }
@@ -563,36 +519,155 @@ impl Casca {
         true
     }
 
-    /// "Baixar o álbum completo" de uma faixa ou álbum da coleção: a esteira busca a pasta inteira
-    /// (artista + álbum). Sem esteira ligada, abre a busca do Soulseek com o mesmo termo.
-    pub fn baixar_album_completo(&mut self, ai: usize, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(c) = self.colecao.clone() else { return };
-        let Some(a) = c.albuns.get(ai) else { return };
+    /// A pasta, o título e o termo de busca ("artista álbum") de um álbum da coleção.
+    fn album_para_esteira(&self, ai: usize) -> Option<(PathBuf, String, String)> {
+        let c = self.colecao.as_ref()?;
+        let a = c.albuns.get(ai)?;
+        let pasta = PathBuf::from(&c.faixas[*a.faixas.first()?].caminho).parent()?.to_path_buf();
         let artista = if a.artista.eq_ignore_ascii_case("Vários artistas") {
-            String::new()
+            ""
         } else {
-            a.artista.clone()
+            a.artista.as_str()
         };
         let consulta = format!("{artista} {}", a.titulo).trim().to_owned();
-        if consulta.is_empty() {
-            self.avisar("Este álbum não tem nome para buscar", true);
-            return;
-        }
-        if self.esteira.buscando {
-            self.avisar("A esteira ainda está mandando a busca anterior", true);
-            return;
-        }
+        Some((pasta, a.titulo.clone(), consulta))
+    }
+
+    /// As ações da esteira sobre a coleção (menu de contexto) precisam dela ligada e do Soulseek.
+    /// Sem isso, com um álbum só, abre a busca do Soulseek com o termo, para baixar à mão.
+    fn esteira_pronta_para(&mut self, ais: &[usize], window: &mut Window, cx: &mut Context<Self>) -> bool {
         if self.motor.esteira_ligada() && self.slsk.conectado() {
-            let auto = self.esteira.auto;
-            if self.esteira_pedir(consulta.clone(), Tipo::Album, auto, cx) {
-                self.avisar(format!("Buscando o álbum “{}” no Soulseek…", a.titulo), false);
-                self.ir(Tela::Esteira);
-                self.esteira_ao_mostrar(cx);
-            }
+            return true;
+        }
+        let falta = if !self.motor.esteira_ligada() {
+            "A esteira está desligada"
         } else {
-            // sem esteira: a busca manual do Soulseek, onde dá para baixar a pasta inteira
+            "O Soulseek não está conectado"
+        };
+        match ais {
+            [ai] => {
+                if let Some((_, _, consulta)) = self.album_para_esteira(*ai) {
+                    self.avisar(format!("{falta}: abrindo a busca do Soulseek para você escolher"), false);
+                    self.ir(Tela::Soulseek);
+                    self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
+                }
+            }
+            _ => self.avisar(format!("{falta}: ligue a esteira e conecte ao Soulseek"), true),
+        }
+        false
+    }
+
+    /// "Completar o álbum": a esteira procura as faixas que faltam (pelo MusicBrainz) no Soulseek.
+    pub fn completar_albuns(&mut self, ais: &[usize], window: &mut Window, cx: &mut Context<Self>) {
+        if !self.esteira_pronta_para(ais, window, cx) {
+            return;
+        }
+        let mut n = 0;
+        for &ai in ais {
+            if let Some((pasta, titulo, _)) = self.album_para_esteira(ai)
+                && self.motor.esteira(Comando::CompletarAlbum(pasta, Some(titulo)))
+            {
+                n += 1;
+            }
+        }
+        self.avisar(
+            format!(
+                "Completando {}: a esteira busca o que falta e mostra na tela Esteira",
+                plural(n, "álbum", "álbuns")
+            ),
+            false,
+        );
+        self.esteira.sujo = true;
+    }
+
+    /// "Achar versão melhor": a esteira busca uma fonte melhor que a da coleção e troca (a antiga vai
+    /// para a lixeira).
+    pub fn melhorar_albuns(&mut self, ais: &[usize], window: &mut Window, cx: &mut Context<Self>) {
+        if !self.esteira_pronta_para(ais, window, cx) {
+            return;
+        }
+        let mut n = 0;
+        for &ai in ais {
+            if let Some((pasta, titulo, _)) = self.album_para_esteira(ai)
+                && self.motor.esteira(Comando::Melhorar(pasta, Some(titulo), false))
+            {
+                n += 1;
+            }
+        }
+        self.avisar(
+            format!(
+                "Procurando versão melhor de {}: acompanhe na tela Esteira",
+                plural(n, "álbum", "álbuns")
+            ),
+            false,
+        );
+        self.esteira.sujo = true;
+    }
+
+    /// "Álbuns que faltam": os álbuns de estúdio do artista (MusicBrainz) que a coleção não tem, num
+    /// diálogo onde cada um pode ser pedido à esteira.
+    pub fn albuns_que_faltam(&mut self, artista: String, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::listas::Dialogo;
+        self.listas.dialogo = Some(Dialogo::Faltam {
+            artista: artista.clone(),
+            lista: None,
+            pedidos: BTreeSet::new(),
+        });
+        self.alvo("dialogo", "smooth", 1.0);
+        let _ = window;
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let a = artista.clone();
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    use core_pipeline::busca::faltando::{MusicBrainz, albuns_que_faltam};
+                    core_meta::musicbrainz::definir_contato(&motor.config().esteira.contato_musicbrainz);
+                    let tenho = |x: &str, y: &str| motor.ja_tenho(x, y, "").is_ok_and(|j| j.na_colecao);
+                    albuns_que_faltam(&MusicBrainz, &a, &tenho)
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                if let Some(Dialogo::Faltam { artista: x, lista, .. }) = me.listas.dialogo.as_mut()
+                    && *x == artista
+                {
+                    *lista = Some(r);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Pede à esteira um álbum que falta (o i-ésimo do diálogo).
+    pub fn pedir_que_falta(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::listas::Dialogo;
+        let Some(Dialogo::Faltam {
+            artista,
+            lista: Some(Ok(lista)),
+            pedidos,
+        }) = self.listas.dialogo.as_ref()
+        else {
+            return;
+        };
+        let Some(a) = lista.get(i) else { return };
+        if pedidos.contains(&i) {
+            return;
+        }
+        let consulta = format!("{artista} {}", a.titulo);
+        if !(self.motor.esteira_ligada() && self.slsk.conectado()) {
+            self.fechar_dialogo(window, cx);
+            self.esteira_pronta_para(&[], window, cx);
             self.ir(Tela::Soulseek);
             self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
+            return;
+        }
+        let titulo = a.titulo.clone();
+        if self.esteira_pedir(consulta, Tipo::Album, true, cx) {
+            if let Some(Dialogo::Faltam { pedidos, .. }) = self.listas.dialogo.as_mut() {
+                pedidos.insert(i);
+            }
+            self.avisar(format!("“{titulo}” pedido: a esteira busca e baixa"), false);
         }
     }
 }

@@ -164,7 +164,8 @@ desmarcadas.
 - a) Começam marcadas **(atual)**
 - b) Começam desmarcadas (você marca o que confia)
 
-**26. Busca automática por padrão.** A ficha "Automático" começa ligada: com uma fonte de confiança alta
+**26. Busca automática por padrão.** *(Superada em 06/12/2026: a busca saiu da tela Esteira; os pedidos
+do celular e o "Álbuns que faltam" baixam sozinhos com confiança alta.)* A ficha "Automático" começa ligada: com uma fonte de confiança alta
 a esteira já baixa sem perguntar.
 - a) Ligada **(atual)**
 - b) Desligada (sempre escolher)
@@ -195,7 +196,8 @@ pastas" (o atalho Ctrl+6 continua levando lá).
 - a) Assim **(atual)**
 - b) Como aba dentro de "Faixas" (Lista | Pastas)
 
-**31. "Baixar o álbum completo".** No menu de qualquer faixa: a esteira busca artista + álbum no Soulseek
+**31. "Baixar o álbum completo".** *(Superada em 06/12/2026: virou "Completar o álbum" e "Achar versão
+melhor" no menu, ver R4.md.)* No menu de qualquer faixa: a esteira busca artista + álbum no Soulseek
 como pasta inteira e abre a tela Esteira no pedido. Respeita a ficha "Automático" da esteira (ligada:
 baixa sozinha se a fonte for de confiança alta; desligada: você escolhe a fonte). As faixas que você já
 tem não são puladas: o álbum vem inteiro e a importação junta as cópias como qualquer download.
