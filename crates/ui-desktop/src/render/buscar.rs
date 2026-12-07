@@ -1,10 +1,20 @@
 //! A aba Buscar (R7.2; completa na R7.6): o campo mora na própria aba, lá em cima. Vazia, a página
-//! explora a coleção por gêneros; com texto, mostra faixas, álbuns e artistas que casam.
+//! explora a coleção por categorias (Descobrir, Da sua coleção, Gêneros, Décadas); com texto, mostra
+//! os resultados em abas sublinhadas: Tudo, Faixas, Álbuns, Artistas, Playlists e Soulseek.
 
 use super::colecao::VAO;
 use super::colecao::{cor_do_nome, cor_do_nome_girada};
 use super::*;
+use crate::buscar_ui::{ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
 use core_library::colecao::{ColunaFaixa, OrdemAlbum};
+
+/// O que a busca achou (calculado a cada quadro: a coleção já tem os índices prontos).
+struct Achados {
+    faixas: Vec<usize>,
+    albuns: Vec<usize>,
+    artistas: Vec<String>,
+    playlists: Vec<i64>,
+}
 
 impl Casca {
     pub(super) fn tela_buscar(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
@@ -15,84 +25,463 @@ impl Casca {
         };
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
-        let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
-        if q.is_empty() {
-            corpo = corpo.child(Self::entrar(
-                Self::cabecalho("Buscar", "Digite lá em cima, na aba, ou explore a sua coleção por gênero.", v),
-                0,
-                p,
-            ));
-            let mut gs: Vec<usize> = (0..c.generos.len()).collect();
-            gs.sort_by_key(|&i| std::cmp::Reverse(c.generos[i].faixas.len()));
-            let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
-            let gw = (util - 16.0 * (gcols as f32 - 1.0)) / gcols as f32;
-            let mut grade = div().flex().flex_wrap().gap(px(16.0));
-            for (k, &gi) in gs.iter().filter(|&&i| !c.generos[i].nome.trim().is_empty()).take(gcols * 4).enumerate() {
-                let nome = c.generos[gi].nome.clone();
-                let h = self.v(&format!("h_bus_g{k}"), 0.0);
-                grade = grade.child(cartao_genero(&nome, gw, h).id(("bus_g", k))
-                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                            me.alvo(&format!("h_bus_g{k}"), "snappy", if *e { 1.0 } else { 0.0 });
-                            cx.notify();
-                        }))
-                        .on_click(cx.listener(move |me, _, w, cx| {
-                            me.executar(
-                                &Acao::AbrirLugar(crate::abas::Lugar {
-                                    tela: Tela::Generos,
-                                    detalhe: Some(crate::app::Detalhe::Genero(gi)),
-                                    playlist: None,
-                                }),
-                                w,
-                                cx,
-                            );
-                            cx.notify();
-                        })),
-                );
+        let corpo = if q.is_empty() {
+            match self.busca_categoria {
+                Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, v, cx),
+                None => self.buscar_explorar(&c, p, util, v, cx),
             }
-            corpo = corpo.child(Self::entrar(Self::prateleira("Seus gêneros", None, grade, v), 1, p));
         } else {
-            let faixas = c.faixas_em(ColunaFaixa::Tocadas, true, &q);
-            let albuns = c.albuns_em(OrdemAlbum::MaisTocados, &q);
-            let artistas: Vec<String> = c
-                .artistas_em(self.tipo_artista, &q)
-                .into_iter()
-                .map(|i| c.artistas(self.tipo_artista)[i].nome.clone())
-                .collect();
-            corpo = corpo.child(Self::entrar(
-                Self::cabecalho(
-                    &format!("Resultados para “{q}”"),
-                    &format!(
-                        "{} · {} · {}",
-                        super::colecao::plural(faixas.len(), "faixa", "faixas"),
-                        super::colecao::plural(albuns.len(), "álbum", "álbuns"),
-                        super::colecao::plural(artistas.len(), "artista", "artistas")
-                    ),
-                    v,
-                ),
-                0,
-                p,
-            ));
-            if !faixas.is_empty() {
-                let el = self.faixas_recentes(&faixas, util, v, cx);
-                corpo = corpo.child(Self::entrar(Self::prateleira("Faixas", None, el, v), 1, p));
-            }
-            if !albuns.is_empty() {
-                let l: Vec<usize> = albuns.into_iter().take(cols).collect();
-                let el = self.linha_albuns(&l, w, v, cx);
-                corpo = corpo.child(Self::entrar(Self::prateleira("Álbuns", None, el, v), 2, p));
-            }
-            if !artistas.is_empty() {
-                let el = self.linha_artistas(&artistas, cols, w, v, cx);
-                corpo = corpo.child(Self::entrar(Self::prateleira("Artistas", None, el, v), 3, p));
-            }
-        }
+            self.buscar_resultados(&q, &c, p, util, cols, w, v, cx)
+        };
         div().size_full().image_cache(self.capas_lru.clone()).child(
             div()
                 .id("buscar_rolagem")
                 .size_full()
                 .overflow_y_scroll()
-                .child(corpo),
+                .track_scroll(&self.rolagem_busca)
+                .child(corpo.pb(px(40.0))),
         )
+    }
+
+    /// Vazia: as categorias para explorar.
+    fn buscar_explorar(&mut self, c: &Arc<core_library::colecao::Colecao>, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let mut corpo = div().flex().flex_col().gap(px(30.0));
+        corpo = corpo.child(Self::entrar(
+            Self::cabecalho("Explorar", "Digite lá em cima, na aba, ou explore a sua coleção.", v),
+            0,
+            p,
+        ));
+        let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
+        let gw = (util - 16.0 * (gcols as f32 - 1.0)) / gcols as f32;
+        let agora = crate::listas::agora_s();
+
+        // Descobrir e Salvos
+        let mut linha = div().flex().flex_wrap().gap(px(16.0));
+        let salvos = self.id_salvos();
+        let n_salvos = salvos.and_then(|id| self.listas.playlist(id)).map_or(0, |pl| pl.faixas);
+        let cartoes: Vec<(String, String, &'static str, Acao)> = vec![
+            (
+                "Descobrir".into(),
+                "Prévias do que você quase não ouve".into(),
+                "compass",
+                Acao::AbrirLugar(crate::abas::Lugar::de(Tela::Descobrir)),
+            ),
+            (
+                crate::descobrir_ui::SALVOS.into(),
+                if n_salvos > 0 { crate::listas::plural_faixas(n_salvos) } else { "Salve no Descobrir".into() },
+                "bookmark",
+                match salvos {
+                    Some(id) => Acao::AbrirLugar(crate::abas::Lugar { tela: Tela::Playlists, detalhe: None, playlist: Some(id) }),
+                    None => Acao::AbrirLugar(crate::abas::Lugar::de(Tela::Descobrir)),
+                },
+            ),
+        ];
+        for (k, (nome, sub, icone, acao)) in cartoes.into_iter().enumerate() {
+            linha = linha.child(self.cartao_explorar(&format!("exd{k}"), &nome, Some(&sub), icone, gw, acao, cx));
+        }
+        corpo = corpo.child(Self::entrar(Self::prateleira("Descobrir", None, linha, v), 1, p));
+
+        // da sua coleção
+        let mut linha = div().flex().flex_wrap().gap(px(16.0));
+        for (k, cat) in [Categoria::Chegou, Categoria::Esquecidas, Categoria::Nunca].into_iter().enumerate() {
+            let n = cat.albuns(c, agora).len();
+            if n == 0 && cat != Categoria::Chegou {
+                continue;
+            }
+            let sub = super::colecao::plural(n, "álbum", "álbuns");
+            linha = linha.child(self.cartao_explorar(
+                &format!("exc{k}"),
+                &cat.titulo(),
+                Some(&sub),
+                cat.icone(),
+                gw,
+                Acao::Busca(AcaoBusca::Categoria(Some(cat))),
+                cx,
+            ));
+        }
+        corpo = corpo.child(Self::entrar(Self::prateleira("Da sua coleção", None, linha, v), 2, p));
+
+        // gêneros
+        let mut gs: Vec<usize> = (0..c.generos.len()).filter(|&i| !c.generos[i].nome.trim().is_empty()).collect();
+        gs.sort_by_key(|&i| std::cmp::Reverse(c.generos[i].faixas.len()));
+        let mut grade = div().flex().flex_wrap().gap(px(16.0));
+        for (k, &gi) in gs.iter().take(gcols * 3).enumerate() {
+            let nome = c.generos[gi].nome.clone();
+            let sub = super::colecao::plural(c.generos[gi].albuns.len(), "álbum", "álbuns");
+            let acao = Acao::AbrirLugar(crate::abas::Lugar {
+                tela: Tela::Generos,
+                detalhe: Some(crate::app::Detalhe::Genero(gi)),
+                playlist: None,
+            });
+            grade = grade.child(self.cartao_explorar(&format!("exg{k}"), &nome, Some(&sub), "tag", gw, acao, cx));
+        }
+        if !gs.is_empty() {
+            corpo = corpo.child(Self::entrar(Self::prateleira("Gêneros", None, grade, v), 3, p));
+        }
+
+        // décadas
+        let ds = crate::buscar_ui::decadas(c);
+        if ds.len() > 1 {
+            let mut grade = div().flex().flex_wrap().gap(px(16.0));
+            for (k, (d, n)) in ds.into_iter().rev().enumerate() {
+                let cat = Categoria::Decada(d);
+                let sub = super::colecao::plural(n, "álbum", "álbuns");
+                grade = grade.child(self.cartao_explorar(
+                    &format!("exa{k}"),
+                    &cat.titulo(),
+                    Some(&sub),
+                    cat.icone(),
+                    gw,
+                    Acao::Busca(AcaoBusca::Categoria(Some(cat))),
+                    cx,
+                ));
+            }
+            corpo = corpo.child(Self::entrar(Self::prateleira("Décadas", None, grade, v), 4, p));
+        }
+        corpo
+    }
+
+    /// Uma categoria aberta: os álbuns dela em grade, com o "voltar".
+    #[allow(clippy::too_many_arguments)]
+    fn buscar_categoria(
+        &mut self,
+        k: Categoria,
+        c: &Arc<core_library::colecao::Colecao>,
+        p: f32,
+        _util: f32,
+        cols: usize,
+        w: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let l = k.albuns(c, crate::listas::agora_s());
+        let h = self.v("h_bus_volta", 0.0);
+        let voltar = tipo(div(), t().tipo.callout)
+            .id("bus_volta")
+            .h(px(32.0))
+            .pl(px(6.0))
+            .pr(px(12.0))
+            .rounded_full()
+            .bg(v.ac_a(0.08 * h))
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .cursor_pointer()
+            .text_color(v.fraco())
+            .child(div().relative().left(px(-2.0 * h)).child(ico("chevron-left", 18.0, v.fraco())))
+            .child("Explorar")
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_bus_volta", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Categoria(None)), w, cx)));
+        let mut corpo = div().flex().flex_col().gap(px(24.0));
+        corpo = corpo.child(Self::entrar(
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(10.0))
+                .child(div().flex().child(voltar))
+                .child(Self::cabecalho(
+                    &k.titulo(),
+                    &format!("{} · {}", k.subtitulo(), super::colecao::plural(l.len(), "álbum", "álbuns")),
+                    v,
+                )),
+            0,
+            p,
+        ));
+        if l.is_empty() {
+            corpo = corpo.child(
+                tipo(div(), t().tipo.body).text_color(v.fraco()).child("Nada aqui por enquanto."),
+            );
+        }
+        let mut grade = div().flex().flex_col().gap(px(28.0));
+        for linha in l.chunks(cols) {
+            grade = grade.child(self.linha_albuns(linha, w, v, cx));
+        }
+        corpo.child(Self::entrar(grade, 1, p))
+    }
+
+    /// Com texto: as abas de resultado e a aba aberta.
+    #[allow(clippy::too_many_arguments)]
+    fn buscar_resultados(
+        &mut self,
+        q: &str,
+        c: &Arc<core_library::colecao::Colecao>,
+        p: f32,
+        util: f32,
+        cols: usize,
+        w: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let nomes: Vec<(i64, String)> = self.listas.playlists.iter().map(|pl| (pl.id, pl.nome.clone())).collect();
+        let a = Achados {
+            faixas: c.faixas_em(ColunaFaixa::Tocadas, true, q),
+            albuns: c.albuns_em(OrdemAlbum::MaisTocados, q),
+            artistas: c
+                .artistas_em(self.tipo_artista, q)
+                .into_iter()
+                .map(|i| c.artistas(self.tipo_artista)[i].nome.clone())
+                .collect(),
+            playlists: crate::buscar_ui::playlists_que_casam(&nomes, q),
+        };
+        let contagem = [
+            None,
+            Some(a.faixas.len()),
+            Some(a.albuns.len()),
+            Some(a.artistas.len()),
+            Some(a.playlists.len()),
+            None,
+        ];
+        let aba = self.busca_aba.min(ABAS.len() - 1);
+        let mut corpo = div().flex().flex_col().gap(px(26.0));
+        corpo = corpo.child(Self::entrar(
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(14.0))
+                .child(tipo(div(), t().tipo.title1).truncate().child(format!("“{q}”")))
+                .child(self.abas_resultado(aba, &contagem, v, cx)),
+            0,
+            p,
+        ));
+        let vazio = |texto: String| tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto);
+        match aba {
+            0 => {
+                let nada = a.faixas.is_empty() && a.albuns.is_empty() && a.artistas.is_empty() && a.playlists.is_empty();
+                if nada {
+                    corpo = corpo.child(vazio(format!("Nada na sua coleção com “{q}”.")));
+                }
+                if !a.faixas.is_empty() {
+                    let el = self.faixas_grade(&a.faixas, util, 2, v, cx);
+                    corpo = corpo.child(Self::entrar(self.secao_resultado("Faixas", 1, a.faixas.len(), el, v, cx), 1, p));
+                }
+                if !a.albuns.is_empty() {
+                    let l: Vec<usize> = a.albuns.iter().copied().take(cols).collect();
+                    let el = self.linha_albuns(&l, w, v, cx);
+                    corpo = corpo.child(Self::entrar(self.secao_resultado("Álbuns", 2, a.albuns.len(), el, v, cx), 2, p));
+                }
+                if !a.artistas.is_empty() {
+                    let el = self.linha_artistas(&a.artistas, cols, w, v, cx);
+                    corpo = corpo.child(Self::entrar(self.secao_resultado("Artistas", 3, a.artistas.len(), el, v, cx), 3, p));
+                }
+                if !a.playlists.is_empty() {
+                    let l: Vec<i64> = a.playlists.iter().copied().take(cols).collect();
+                    let el = self.linha_playlists(&l, w, v, cx);
+                    corpo = corpo.child(Self::entrar(self.secao_resultado("Playlists", 4, a.playlists.len(), el, v, cx), 4, p));
+                }
+                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, nada, v, cx), 5, p));
+            }
+            1 => {
+                if a.faixas.is_empty() {
+                    corpo = corpo.child(vazio("Nenhuma faixa.".into()));
+                } else {
+                    let linhas = a.faixas.len().min(150).div_ceil(if util > 1100.0 { 3 } else { 2 });
+                    corpo = corpo.child(Self::entrar(self.faixas_grade(&a.faixas, util, linhas, v, cx), 1, p));
+                }
+            }
+            2 => {
+                if a.albuns.is_empty() {
+                    corpo = corpo.child(vazio("Nenhum álbum.".into()));
+                }
+                let mut grade = div().flex().flex_col().gap(px(28.0));
+                for linha in a.albuns.iter().copied().take(cols * 12).collect::<Vec<_>>().chunks(cols) {
+                    grade = grade.child(self.linha_albuns(linha, w, v, cx));
+                }
+                corpo = corpo.child(Self::entrar(grade, 1, p));
+            }
+            3 => {
+                if a.artistas.is_empty() {
+                    corpo = corpo.child(vazio("Nenhum artista.".into()));
+                }
+                let mut grade = div().flex().flex_col().gap(px(24.0));
+                let l: Vec<String> = a.artistas.iter().take(cols * 10).cloned().collect();
+                for (r, linha) in l.chunks(cols).enumerate() {
+                    grade = grade.child(self.linha_artistas_de(linha, r * cols, cols, w, v, cx));
+                }
+                corpo = corpo.child(Self::entrar(grade, 1, p));
+            }
+            4 => {
+                if a.playlists.is_empty() {
+                    corpo = corpo.child(vazio("Nenhuma playlist com esse nome.".into()));
+                }
+                let mut grade = div().flex().flex_col().gap(px(28.0));
+                for linha in a.playlists.chunks(cols) {
+                    grade = grade.child(self.linha_playlists(linha, w, v, cx));
+                }
+                corpo = corpo.child(Self::entrar(grade, 1, p));
+            }
+            _ => {
+                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, true, v, cx), 1, p));
+            }
+        }
+        corpo
+    }
+
+    /// As abas de resultado: texto com um traço embaixo da aberta (diferentes das pílulas do Início).
+    fn abas_resultado(&mut self, aba: usize, contagem: &[Option<usize>], v: &V, cx: &mut Context<Self>) -> Div {
+        let mut linha = div()
+            .flex()
+            .items_end()
+            .gap(px(22.0))
+            .border_b_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.6)));
+        for (i, nome) in ABAS.iter().enumerate() {
+            let hk = format!("h_bus_aba{i}");
+            let h = self.v(&hk, 0.0);
+            let sel = self.v(&format!("s_bus_aba{i}"), if i == aba { 1.0 } else { 0.0 });
+            self.alvo(&format!("s_bus_aba{i}"), "snappy", if i == aba { 1.0 } else { 0.0 });
+            let cor_txt = hsla(cor::misturar(cor::misturar(v.p.text_muted, v.p.text, 0.5 * h), v.p.text, sel));
+            let mut rotulo = div().flex().items_center().gap(px(6.0)).child(
+                tipo(div(), t().tipo.body).font_weight(peso(if i == aba { 650.0 } else { 500.0 })).text_color(cor_txt).child(*nome),
+            );
+            if i == ABA_SOULSEEK {
+                rotulo = rotulo.child(ico("radio", 14.0, cor_txt));
+            }
+            if let Some(Some(n)) = contagem.get(i) {
+                rotulo = rotulo.child(
+                    tipo(div(), t().tipo.micro)
+                        .font_features(tnum())
+                        .text_color(if i == aba { v.ac() } else { v.tenue() })
+                        .child(n.to_string()),
+                );
+            }
+            linha = linha.child(
+                div()
+                    .id(("bus_aba", i))
+                    .flex()
+                    .flex_col()
+                    .gap(px(8.0))
+                    .cursor_pointer()
+                    .child(rotulo)
+                    .child(
+                        div()
+                            .h(px(3.0))
+                            .w(relative(sel.clamp(0.0, 1.0)))
+                            .rounded_full()
+                            .bg(v.ac()),
+                    )
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Aba(i)), w, cx))),
+            );
+        }
+        linha
+    }
+
+    /// Uma seção da aba Tudo, com "Ver tudo" que abre a aba dela.
+    fn secao_resultado(&mut self, titulo: &str, aba: usize, n: usize, conteudo: Div, v: &V, cx: &mut Context<Self>) -> Div {
+        let hk = format!("h_bus_ver{aba}");
+        let h = self.v(&hk, 0.0);
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(14.0))
+            .child(
+                div()
+                    .flex()
+                    .items_baseline()
+                    .gap(px(10.0))
+                    .child(tipo(div(), t().tipo.title2).child(titulo.to_owned()))
+                    .child(tipo(div(), t().tipo.caption).font_features(tnum()).text_color(v.tenue()).child(n.to_string()))
+                    .child(div().flex_1())
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .id(("bus_ver", aba))
+                            .cursor_pointer()
+                            .font_weight(peso(600.0))
+                            .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
+                            .child("Ver tudo")
+                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                                me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Aba(aba)), w, cx))),
+                    ),
+            )
+            .child(conteudo)
+    }
+
+    /// O convite para buscar o mesmo texto no Soulseek (a aba Soulseek e o fim da aba Tudo).
+    fn cartao_soulseek(&mut self, q: &str, grande: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        let conectado = self.slsk.conectado();
+        let sub = if conectado {
+            "Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira."
+        } else {
+            "O Soulseek está desconectado: a tela dele abre para você entrar e buscar."
+        };
+        let botao = self.botao_dialogo(
+            "bus_slsk",
+            "Buscar no Soulseek",
+            super::playlists::Estilo::Primario,
+            v,
+            cx,
+            Acao::Busca(AcaoBusca::Soulseek),
+        );
+        div()
+            .p(px(if grande { 22.0 } else { 16.0 }))
+            .rounded(px(t().raio.card))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.5)))
+            .flex()
+            .items_center()
+            .gap(px(16.0))
+            .child(
+                div()
+                    .size(px(if grande { 52.0 } else { 40.0 }))
+                    .rounded_full()
+                    .bg(v.ac_a(0.14))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico("radio", if grande { 24.0 } else { 18.0 }, v.ac())),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(
+                        tipo(div(), if grande { t().tipo.title2 } else { t().tipo.body })
+                            .font_weight(peso(600.0))
+                            .truncate()
+                            .child(if grande { format!("Buscar “{q}” no Soulseek") } else { "Não achou? Procure no Soulseek".to_owned() }),
+                    )
+                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(sub)),
+            )
+            .child(botao)
+    }
+
+    /// Um cartão colorido do Explorar (a cor vem do nome; o ícone diz o tipo).
+    #[allow(clippy::too_many_arguments)]
+    fn cartao_explorar(
+        &mut self,
+        id: &str,
+        nome: &str,
+        sub: Option<&str>,
+        icone: &'static str,
+        largura: f32,
+        acao: Acao,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let hk = format!("h_bus_{id}");
+        let h = self.v(&hk, 0.0);
+        cartao_categoria(nome, sub, icone, largura, h)
+            .id(SharedString::from(format!("bus_{id}")))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| {
+                me.executar(&acao, w, cx);
+                cx.notify();
+            }))
     }
 
     /// A aba Descobrir (R7.2; o feed de prévias chega na R7.5).
@@ -351,7 +740,7 @@ impl Casca {
 
 /// O cartão de gênero (dicionário: o formato diz o tipo): o gradiente do gênero, o nome no alto e a
 /// etiqueta inclinada no canto de baixo, que é o sinal de "gênero" em todo o app.
-pub(super) fn cartao_genero(nome: &str, largura: f32, h: f32) -> Div {
+pub(super) fn cartao_categoria(nome: &str, sub: Option<&str>, icone: &'static str, largura: f32, h: f32) -> Div {
     let fundo = cor_do_nome_girada(nome, 0.52, 0.12, 40.0);
     let topo = cor_do_nome(nome, 0.64, 0.13);
     let texto = cor::sobre(fundo);
@@ -388,6 +777,18 @@ pub(super) fn cartao_genero(nome: &str, largura: f32, h: f32) -> Div {
                 .flex()
                 .items_center()
                 .justify_center()
-                .child(ico("tag", 20.0, hsla(texto))),
+                .child(ico(icone, 20.0, hsla(texto))),
         )
+        .when_some(sub, |d, s| {
+            d.child(
+                tipo(div(), t().tipo.caption)
+                    .absolute()
+                    .bottom(px(14.0))
+                    .left(px(16.0))
+                    .right(px(64.0))
+                    .truncate()
+                    .text_color(hsla(com_alfa(texto, 0.78)))
+                    .child(s.to_owned()),
+            )
+        })
 }

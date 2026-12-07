@@ -1,0 +1,27 @@
+# Questionário da R7 (em construção)
+
+As dúvidas que aparecem ao longo da R7 ficam aqui, cada uma com o que foi feito (a opção marcada ★) e as
+alternativas. No fim da R7 este arquivo vira o questionário final.
+
+## R7.1 a R7.4
+
+1. **Fonte.** ★ a) Figtree em todo lugar (sua escolha). b) Voltar à Inter.
+2. **Pílulas do Início** (Tudo, Álbuns, Artistas, Playlists). ★ a) Filtram as seções. b) Viram atalhos para as telas da biblioteca.
+3. **Aba PC no celular.** ★ a) Vai para dentro de "Você" na R7.10, como cartão. b) Continua uma aba própria (aí seriam 6 abas).
+4. **Abas fixas do PC.** ★ a) Início, Descobrir e Buscar sempre com o nome. b) Só ícones, para sobrar espaço às abas abertas.
+5. **Esteira e Aparelhos.** ★ a) Esteira pelo sino (avisos) e Aparelhos pelo botão de dispositivos da barra. b) Também como abas fixas.
+6. **Telas escondidas.** ★ a) A opção antiga `telas_ocultas` vale também para as abas. b) Uma opção nova só para as abas.
+7. **Rádio.** ★ a) Parecidas da coleção: artista +3, gênero +2 cada (até 2), época ±3 anos +1,5 / ±8 +0,75, bônus para amadas e bem avaliadas; "Não curti" −5 no artista; no máximo 1/5 da lista por artista e 2 por álbum. b) Outros pesos (diga quais).
+8. **Estatísticas no celular.** ★ a) O atalho saiu do topo do Início (fica no cartão "Seu ano em música" e em "Você"). b) Voltar o atalho ao topo.
+
+## R7.5 Descobrir
+
+9. **Prévia.** ★ a) 30 s a partir do clímax; ao sair, a fila de antes volta pausada no mesmo ponto. b) 15 s. c) A prévia substitui a fila.
+10. **Salvos.** ★ a) Uma playlist comum "Salvos" (sincroniza, dá para renomear). b) Uma lista especial, como o Amei.
+11. **Aba Descobrir no celular.** ★ a) Já entrou como 2ª aba na R7.5 (a aba PC sai na R7.10). b) Só entrar junto com a R7.10.
+
+## R7.6 Buscar e Explorar
+
+12. **"Esquecidas".** ★ a) Tocados antes e parados há mais de 6 meses. b) 3 meses. c) 1 ano.
+13. **Abas de resultado no celular.** ★ a) O ajuste antigo "Filtros da busca" agora esconde/mostra as abas. b) As abas sempre aparecem e o ajuste sai.
+14. **Soulseek na busca do PC.** ★ a) A aba convida e abre a tela do Soulseek já buscando. b) Os resultados do Soulseek aparecem dentro da própria aba Buscar.

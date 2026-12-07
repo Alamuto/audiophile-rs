@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyRow
@@ -138,8 +139,12 @@ private fun CartaoDescobrir(c: Colecao, fi: Int, onda: OndaInfo?, decorrido: Flo
             Modifier.fillMaxSize().padding(pad).windowInsetsPadding(WindowInsets.statusBars).padding(top = 56.dp, start = Tokens.x5, end = Tokens.x5, bottom = Tokens.x4),
             verticalArrangement = Arrangement.Bottom,
         ) {
-            Capa(f.capa ?: a.capa, Modifier.fillMaxWidth(0.86f).aspectRatio(1f).align(Alignment.CenterHorizontally), raio = Tokens.raioLarge, grande = true)
-            Spacer(Modifier.weight(1f))
+            // a capa fica com o espaço que sobra (em telas baixas ela encolhe, e a onda nunca some)
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                val lado = minOf(maxWidth * 0.86f, maxHeight - Tokens.x4)
+                Capa(f.capa ?: a.capa, Modifier.size(lado), raio = Tokens.raioLarge, grande = true)
+            }
+            Spacer(Modifier.height(Tokens.x4))
             Row(verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
                     Texto(f.titulo, Tokens.tipoTitle1, Color.White, linhas = 2)

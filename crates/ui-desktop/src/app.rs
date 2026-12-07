@@ -307,6 +307,7 @@ pub enum Acao {
     Inicio(crate::inicio_ui::AcaoInicio),
     // R7.5
     Descobrir(crate::descobrir_ui::AcaoDescobrir),
+    Busca(crate::buscar_ui::AcaoBusca),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -590,6 +591,10 @@ pub struct Casca {
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::descobrir_ui::Descobrir,
     pub descobrir_salvas: std::collections::HashSet<String>,
+    /// R7.6: a aba de resultado aberta e a categoria do Explorar
+    pub busca_aba: usize,
+    pub busca_categoria: Option<crate::buscar_ui::Categoria>,
+    pub rolagem_busca: ScrollHandle,
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -948,6 +953,9 @@ impl Casca {
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
             descobrir_salvas: Default::default(),
+            busca_aba: 0,
+            busca_categoria: None,
+            rolagem_busca: ScrollHandle::new(),
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1427,6 +1435,10 @@ impl Casca {
             Acao::Descobrir(a) => {
                 self.fechar_menu();
                 self.executar_descobrir(a, window, cx);
+            }
+            Acao::Busca(a) => {
+                self.fechar_menu();
+                self.executar_busca(a, window, cx);
             }
             Acao::Inicio(a) => {
                 self.fechar_menu();

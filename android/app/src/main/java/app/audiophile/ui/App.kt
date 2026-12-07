@@ -85,6 +85,9 @@ sealed interface Tela {
 
     data class Genero(val i: Int) : Tela
 
+    /** R7.6: uma categoria do Explorar ("chegou", "esquecidas", "nunca", "dec:1970"). */
+    data class Categoria(val chave: String) : Tela
+
     data object Amadas : Tela
 
     data class Playlist(val id: Long) : Tela
@@ -184,6 +187,7 @@ fun App() {
                         is Tela.Album -> TelaAlbum(c, tela.i, nav, pad)
                         is Tela.Artista -> TelaArtista(c, tela.i, nav, pad)
                         is Tela.Genero -> TelaGenero(c, tela.i, nav, pad)
+                        is Tela.Categoria -> TelaCategoria(c, tela.chave, nav, pad)
                         Tela.Amadas -> TelaAmadas(c, nav, pad)
                         is Tela.Playlist -> TelaPlaylist(c, tela.id, nav, pad)
                         Tela.Estatisticas -> TelaEstatisticas(c, nav, pad)

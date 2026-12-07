@@ -108,39 +108,55 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         }
         val a = achados
         if (a == null) {
-            generos(c, nav)
-        } else if (a.faixas.isEmpty() && a.albuns.isEmpty() && a.artistas.isEmpty()) {
-            item(key = "nada") {
-                if (estado.pc.pareado) {
-                    Vazio(Icones.search, "Nada encontrado para “$termo”", "Não está no aparelho. O PC pode procurar e baixar para você.", "Pedir ao PC") {
-                        Ui.pedirAoPc = termo
-                        nav.ir(Aba.Pc)
-                    }
-                } else {
-                    Vazio(Icones.search, "Nada encontrado para “$termo”", "Confira a grafia ou procure por outro artista, álbum ou faixa.")
-                }
-            }
+            explorar(c, nav)
         } else {
+            val norm = { s: String -> java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase() }
+            val playlists = estado.playlists.filter { norm(it.nome).contains(norm(termo.trim())) }
+            // R7.6: abas de resultado sublinhadas (o ajuste "filtros da busca" esconde as abas)
             if (estado.prefs.filtrosDaBusca) {
-                item(key = "filtros") {
-                    LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-                        items(FiltroBusca.entries, key = { it }) { f -> Chip(f.rotulo, filtroBusca == f) { filtroBusca = f } }
+                item(key = "abas") {
+                    Column(Modifier.background(cores.bg)) {
+                        AbasResultado(filtroBusca, { f ->
+                            when (f) {
+                                FiltroBusca.Faixas -> a.faixas.size
+                                FiltroBusca.Albuns -> a.albuns.size
+                                FiltroBusca.Artistas -> a.artistas.size
+                                FiltroBusca.Playlists -> playlists.size
+                                else -> null
+                            }
+                        }) { filtroBusca = it }
                     }
                 }
             }
-            resultados(c, a, nav, filtroBusca) { foco.clearFocus() }
-            if (estado.pc.pareado) {
-                item(key = "pedir-pc") {
-                    Row(
-                        Modifier.fillMaxWidth().padding(top = Tokens.x5).toque(0.98f, "Pedir ao PC") {
-                            Ui.pedirAoPc = termo
-                            nav.ir(Aba.Pc)
-                        }.padding(horizontal = Tokens.x4, vertical = Tokens.x3),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icones.download, null, Modifier.size(22.dp), tint = cores.textMuted)
-                        Spacer(Modifier.width(Tokens.x3))
-                        Texto("Não é isso? Pedir “$termo” ao PC", Tokens.tipoCallout, cores.textMuted)
+            val vazio = a.faixas.isEmpty() && a.albuns.isEmpty() && a.artistas.isEmpty() && playlists.isEmpty()
+            when {
+                filtroBusca == FiltroBusca.Pc -> item(key = "pc") { CartaoPedirAoPc(termo.trim(), nav) }
+                filtroBusca == FiltroBusca.Playlists -> {
+                    if (playlists.isEmpty()) item(key = "nada-pl") { Vazio(Icones.listMusic, "Nenhuma playlist", "Nenhuma playlist com “$termo” no nome.") }
+                    items(playlists, key = { "pl${it.id}" }) { pl ->
+                        LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, "faixa", "faixas")}", { Capa(pl.faixas.firstNotNullOfOrNull { cam -> c.porCaminho[cam]?.let { f -> c.faixas[f].capa } }, it, icone = Icones.listMusic) }) {
+                            foco.clearFocus()
+                            nav.abrir(Tela.Playlist(pl.id))
+                        }
+                    }
+                }
+                vazio && filtroBusca == FiltroBusca.Tudo -> {
+                    item(key = "nada") { Vazio(Icones.search, "Nada no aparelho com “$termo”", "Confira a grafia, ou peça ao PC.") }
+                    item(key = "pc") { CartaoPedirAoPc(termo.trim(), nav) }
+                }
+                else -> {
+                    resultados(c, a, nav, filtroBusca) { foco.clearFocus() }
+                    if (filtroBusca == FiltroBusca.Tudo) {
+                        if (playlists.isNotEmpty()) {
+                            item(key = "pl-t") { Texto("Playlists", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
+                            items(playlists.take(4), key = { "plt${it.id}" }) { pl ->
+                                LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, "faixa", "faixas")}", { Capa(null, it, icone = Icones.listMusic) }) {
+                                    foco.clearFocus()
+                                    nav.abrir(Tela.Playlist(pl.id))
+                                }
+                            }
+                        }
+                        item(key = "pc-fim") { CartaoPedirAoPc(termo.trim(), nav) }
                     }
                 }
             }
@@ -148,13 +164,13 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.generos(c: Colecao, nav: Navegacao) {
+fun androidx.compose.foundation.lazy.LazyListScope.generos(c: Colecao, nav: Navegacao) {
     val g = c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }
     if (g.isEmpty()) return
     item(key = "gen-titulo") {
-        Texto("Navegar por gênero", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x3))
+        Texto("Gêneros", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x3))
     }
-    for (par in g.chunked(2)) {
+    for (par in g.take(12).chunked(2)) {
         item(key = "gen-${par.first()}") {
             Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x1), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                 for (i in par) CartaoGenero(c, i, Modifier.weight(1f)) { nav.abrir(Tela.Genero(i)) }
@@ -175,7 +191,7 @@ private fun CartaoGenero(c: Colecao, i: Int, modifier: Modifier, abrir: () -> Un
     }
 }
 
-enum class FiltroBusca(val rotulo: String) { Tudo("Tudo"), Faixas("Faixas"), Albuns("Álbuns"), Artistas("Artistas") }
+enum class FiltroBusca(val rotulo: String) { Tudo("Tudo"), Faixas("Faixas"), Albuns("Álbuns"), Artistas("Artistas"), Playlists("Playlists"), Pc("Pedir ao PC") }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao, a: Achados, nav: Navegacao, filtro: FiltroBusca, soltar: () -> Unit) {
     when (filtro) {
@@ -198,7 +214,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
             }
             return
         }
-        FiltroBusca.Tudo -> {}
+        FiltroBusca.Tudo, FiltroBusca.Playlists, FiltroBusca.Pc -> {}
     }
     // o melhor resultado: o artista se o termo casou com um, senão o álbum, senão a faixa
     val topo: (@Composable () -> Unit)? =

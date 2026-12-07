@@ -57,7 +57,7 @@ import app.audiophile.tema.tato
  * desce até o fundo, a capa grande, título, ações e a lista. Ao rolar, uma barra com o título aparece.
  */
 @Composable
-private fun TelaColecao(
+fun TelaColecao(
     titulo: String,
     corFundo: Color,
     nav: Navegacao,
@@ -108,7 +108,7 @@ private fun CapaGrande(hash: String?, icone: androidx.compose.ui.graphics.vector
 
 /** A linha de ações: amar e embaralhar à esquerda, o botão de tocar grande à direita. */
 @Composable
-private fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?, alvo: Alvo? = null) {
+fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?, alvo: Alvo? = null) {
     val t = estado.tocador
     val view = LocalView.current
     val tocandoDaqui = t.atual != null && t.atual in faixas && t.fila == faixas

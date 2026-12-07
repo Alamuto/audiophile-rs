@@ -31,6 +31,7 @@ mod capa;
 mod capas_lru;
 mod config_ui;
 mod cor;
+mod buscar_ui;
 mod descobrir_ui;
 mod esteira_ui;
 mod inicio_ui;

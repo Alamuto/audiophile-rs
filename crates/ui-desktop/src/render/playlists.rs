@@ -283,6 +283,27 @@ impl Casca {
             }
             return;
         }
+        // R7.6: `busca:TEXTO:N` abre a aba Buscar com o texto e a aba de resultado N; `explorar:CHAVE`
+        // abre uma categoria do Explorar (chegou, esquecidas, nunca, 1970...)
+        if let Some(r) = qual.strip_prefix("busca:") {
+            let (q, n) = r.rsplit_once(':').unwrap_or((r, "0"));
+            self.tela = Tela::Buscar;
+            let q = q.to_owned();
+            self.busca.update(cx, |s, cx| s.set_value(q, window, cx));
+            self.busca_aba = n.parse().unwrap_or(0);
+            return;
+        }
+        if let Some(k) = qual.strip_prefix("explorar:") {
+            use crate::buscar_ui::Categoria;
+            self.tela = Tela::Buscar;
+            self.busca_categoria = match k {
+                "chegou" => Some(Categoria::Chegou),
+                "esquecidas" => Some(Categoria::Esquecidas),
+                "nunca" => Some(Categoria::Nunca),
+                d => d.parse().ok().map(Categoria::Decada),
+            };
+            return;
+        }
         if qual == "letra_flut" {
             self.letra_flutuante = true;
             return;
