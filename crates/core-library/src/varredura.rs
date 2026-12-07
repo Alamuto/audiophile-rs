@@ -35,6 +35,8 @@ pub struct Opcoes {
     pub excecoes: Vec<String>,
     /// Faixas por transação; também o ritmo dos avisos de progresso.
     pub lote: usize,
+    /// Relê as etiquetas de todos os arquivos, mesmo os que não mudaram (Auxio: "rescan").
+    pub reler_tudo: bool,
 }
 
 impl Opcoes {
@@ -44,6 +46,7 @@ impl Opcoes {
             separadores: SEPARADORES_PADRAO.iter().map(|s| (*s).to_owned()).collect(),
             excecoes: Vec::new(),
             lote: 256,
+            reler_tudo: false,
         }
     }
 }
@@ -256,7 +259,7 @@ pub fn varrer(
             continue;
         }
         match conhecidas.get(&chave) {
-            Some(s) if *s == a.assinatura => rel.inalterados += 1,
+            Some(s) if *s == a.assinatura && !op.reler_tudo => rel.inalterados += 1,
             Some(_) => {
                 rel.alterados += 1;
                 ler.push(a);

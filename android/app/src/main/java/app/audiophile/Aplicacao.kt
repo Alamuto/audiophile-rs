@@ -10,5 +10,9 @@ class Aplicacao : Application() {
     override fun onCreate() {
         super.onCreate()
         estado = Estado(this)
+        Diagnostico.instalar(this)
+        estado.observar()
+        estado.pc.conectar()
+        Sincronizacao.agendar(this, estado.prefs, agora = false)
     }
 }

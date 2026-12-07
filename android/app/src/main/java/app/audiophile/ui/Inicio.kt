@@ -54,6 +54,9 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Texto(saudacao(), Tokens.tipoTitle1, modifier = Modifier.weight(1f))
+                    SeloPc(nav)
+                    BotaoIcone(Icones.chartBar, "Suas estatísticas") { nav.abrir(Tela.Estatisticas) }
+                    BotaoIcone(Icones.settings, "Configurações") { nav.abrir(Tela.Configuracoes) }
                 }
             }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
@@ -63,6 +66,9 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             }
             item(key = "atalhos") { Atalhos(c, nav) }
             prateleira("Tocados recentemente", c.albunsRecentes.take(12)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            val doPc = c.albunsNovos.filter { c.albuns[it].faixas.firstOrNull()?.let { f -> c.faixas[f.toInt()].caminho.startsWith(estado.pastaSync) } == true }
+            prateleira("Chegou do PC", doPc.take(16)) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
+            item(key = "seu-ano") { CartaoSeuAno(nav) }
             prateleira("Adicionados recentemente", c.albunsNovos.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
             prateleira("Seus artistas", c.artistasPrincipais.take(16)) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
             prateleira("Mais tocados", c.albunsMaisTocados.take(16)) {
@@ -71,6 +77,12 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             prateleira("Para redescobrir", c.albunsEsquecidos.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
             prateleira("Em alta resolução", c.albunsHiRes.take(16)) {
                 CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) }
+            }
+            // uma prateleira por gênero, dos três que você mais ouve
+            for (g in c.generosMaisOuvidos.take(3)) {
+                val nome = c.info.generos[g].nome
+                val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct().sortedByDescending { c.albuns[it].tocadas }
+                prateleira("Mais de $nome", albuns.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
             }
             item(key = "resumo") { Resumo(c) }
         }
@@ -161,5 +173,42 @@ fun SemMusica() {
             "Copie músicas para a pasta Música do aparelho, ou pareie com o PC para trazer a sua coleção.",
             "Procurar de novo",
         ) { estado.varrer() }
+    }
+}
+
+/** O selo do PC no topo do Início: some sem PC; a cor diz se está conectado. */
+@Composable
+private fun SeloPc(nav: Navegacao) {
+    val pc = estado.pc
+    if (!pc.pareado) return
+    val cor =
+        when (pc.ligacao) {
+            app.audiophile.Ligacao.Ok -> Tokens.tomOk
+            app.audiophile.Ligacao.Pendente, app.audiophile.Ligacao.Conectando -> Tokens.tomWarn
+            else -> Tokens.tomError
+        }
+    Box(Modifier.size(Tokens.alvoMin).toque(0.9f, "PC: ${pc.ligacao.rotulo}") { nav.ir(Aba.Pc) }, contentAlignment = Alignment.Center) {
+        Icon(Icones.monitor, "PC: ${pc.ligacao.rotulo}", Modifier.size(22.dp), tint = cores.text)
+        Box(Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 10.dp).size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(cor))
+    }
+}
+
+/** O cartão "Seu ano em música" (o Wrapped, mas o ano todo e só no aparelho). */
+@Composable
+private fun CartaoSeuAno(nav: Navegacao) {
+    val ano = Calendar.getInstance().get(Calendar.YEAR)
+    Row(
+        Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x6).fillMaxWidth().height(88.dp)
+            .clip(RoundedCornerShape(Tokens.raioCard))
+            .background(Brush.linearGradient(listOf(acento, acento.copy(alpha = 0.35f), cores.surfaceRaised)))
+            .toque(0.98f, "Abrir suas estatísticas") { nav.abrir(Tela.Estatisticas) }
+            .padding(horizontal = Tokens.x4),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Texto("Seu $ano em música", Tokens.tipoHeadline, androidx.compose.ui.graphics.Color.White)
+            Texto("O que, quanto e quando você ouviu", Tokens.tipoCaption, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f))
+        }
+        Icon(Icones.chartBar, null, Modifier.size(28.dp), tint = androidx.compose.ui.graphics.Color.White)
     }
 }

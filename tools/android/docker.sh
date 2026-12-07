@@ -1,5 +1,5 @@
 #!/bin/bash
-# Uso (Git Bash, na pasta audiophile-rs):  bash tools/android/docker.sh [apk | app]
+# Uso (Git Bash, na pasta audiophile-rs):  bash tools/android/docker.sh [apk | app | release]
 # Compila o núcleo para Android (arm64 e x86_64) na imagem auxio-build, gera o Kotlin (UniFFI) e,
 # com "apk", monta o app de prova; "app" só remonta o app (Kotlin), sem recompilar o núcleo. Rust, alvo e cache do Gradle ficam em volumes do Docker.
 # Imagem: docker build -t audiophile-android tools/android  (depende da auxio-build do app3).

@@ -14,6 +14,9 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.media3.common.Player
+import app.audiophile.AcaoDaBarra
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -69,6 +72,7 @@ enum class Aba(val rotulo: String, val icone: ImageVector) {
     Inicio("Início", Icones.house),
     Buscar("Buscar", Icones.search),
     Biblioteca("Sua biblioteca", Icones.library),
+    Pc("PC", Icones.monitor),
 }
 
 sealed interface Tela {
@@ -81,6 +85,18 @@ sealed interface Tela {
     data class Genero(val i: Int) : Tela
 
     data object Amadas : Tela
+
+    data class Playlist(val id: Long) : Tela
+
+    data object Estatisticas : Tela
+
+    data object Configuracoes : Tela
+
+    data class Pedido(val id: String) : Tela
+
+    data class Faltando(val artista: String) : Tela
+
+    data object LerQr : Tela
 }
 
 /** Uma pilha de telas por aba, como no Spotify: trocar de aba não perde onde você estava. */
@@ -120,6 +136,13 @@ class Navegacao {
 @Composable
 fun App() {
     val nav = remember { Navegacao() }
+    Ui.nav = nav
+    androidx.compose.runtime.LaunchedEffect(Ui.pendente) {
+        Ui.pendente?.let {
+            Ui.pendente = null
+            it()
+        }
+    }
     val c = estado.colecao
     val guardado = rememberSaveableStateHolder()
     BackHandler(nav.podeVoltar) { nav.voltar() }
@@ -154,11 +177,18 @@ fun App() {
                                 Aba.Inicio -> TelaInicio(c, nav, pad)
                                 Aba.Buscar -> TelaBuscar(c, nav, pad)
                                 Aba.Biblioteca -> TelaBiblioteca(c, nav, pad)
+                                Aba.Pc -> TelaPc(c, nav, pad)
                             }
                         is Tela.Album -> TelaAlbum(c, tela.i, nav, pad)
                         is Tela.Artista -> TelaArtista(c, tela.i, nav, pad)
                         is Tela.Genero -> TelaGenero(c, tela.i, nav, pad)
                         Tela.Amadas -> TelaAmadas(c, nav, pad)
+                        is Tela.Playlist -> TelaPlaylist(c, tela.id, nav, pad)
+                        Tela.Estatisticas -> TelaEstatisticas(c, nav, pad)
+                        Tela.Configuracoes -> TelaConfiguracoes(nav, pad)
+                        is Tela.Pedido -> TelaPedido(tela.id, nav, pad)
+                        is Tela.Faltando -> TelaFaltando(tela.artista, nav, pad)
+                        Tela.LerQr -> TelaLerQr(nav)
                     }
                 }
             }
@@ -178,8 +208,26 @@ fun App() {
             ) {
                 if (c != null) MiniPlayer(c)
             }
+            Ui.Aviso(Modifier)
             BarraAbas(nav)
         }
+
+        // o player cheio sobe do mini-player
+        AnimatedVisibility(
+            c != null && tocando && Ui.player,
+            enter = slideInVertically(Tokens.smooth()) { it } + fadeIn(tween(Tokens.msFade)),
+            exit = slideOutVertically(Tokens.smooth()) { it } + fadeOut(tween(Tokens.msFade)),
+        ) {
+            if (c != null) PlayerCheio(c)
+        }
+        if (c != null) {
+            if (Ui.fila) FolhaFila(c)
+            Ui.acoes?.let { FolhaAcoes(c, it) }
+            Ui.detalhes?.let { DialogoDetalhes(c, it) }
+        }
+        Ui.paraPlaylist?.let { FolhaParaPlaylist(it) }
+        Ui.texto?.let { DialogoTexto(it) }
+        Ui.confirmar?.let { (t, x, a) -> DialogoConfirmar(t, x, a) }
     }
 }
 
@@ -230,6 +278,15 @@ private fun MiniPlayer(c: Colecao) {
             .height(60.dp)
             .clip(RoundedCornerShape(Tokens.raioMedium))
             .background(cor.fundo)
+            .toque(0.99f, "Abrir o player") { Ui.player = true }
+            .pointerInput(Unit) {
+                detectVerticalDragGestures { ch, d ->
+                    if (d < -12) {
+                        ch.consume()
+                        Ui.player = true
+                    }
+                }
+            }
             .pointerInput(i) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
@@ -257,9 +314,19 @@ private fun MiniPlayer(c: Colecao) {
                 Texto(f.titulo, Tokens.tipoCallout, Color.White, peso = 600)
                 Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
             }
-            BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar", if (f.amada) cor.acento else Color.White) {
-                view.tato(Tato.Confirmar)
-                estado.amar(listOf(f.caminho), !f.amada)
+            when (estado.prefs.acaoDaBarra) {
+                AcaoDaBarra.Amar ->
+                    BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar", if (f.amada) cor.acento else Color.White) {
+                        view.tato(Tato.Confirmar)
+                        estado.amar(listOf(f.caminho), !f.amada)
+                    }
+                AcaoDaBarra.Proxima -> BotaoIcone(Icones.skipForward, "Próxima", Color.White) { view.tato(Tato.Tique); t.proxima() }
+                AcaoDaBarra.Repetir ->
+                    BotaoIcone(if (t.repetir == Player.REPEAT_MODE_ONE) Icones.repeat1 else Icones.repeat, "Repetir", if (t.repetir != Player.REPEAT_MODE_OFF) cor.acento else Color.White) {
+                        view.tato(Tato.Tique)
+                        t.alternarRepetir()
+                    }
+                AcaoDaBarra.Embaralhar -> BotaoIcone(Icones.shuffle, "Embaralhar", if (t.embaralhado) cor.acento else Color.White) { view.tato(Tato.Tique); t.alternarEmbaralhar() }
             }
             BotaoIcone(if (t.tocando) Icones.pause else Icones.play, if (t.tocando) "Pausar" else "Tocar", Color.White) {
                 view.tato(Tato.Confirmar)

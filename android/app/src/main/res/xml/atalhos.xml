@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- atalhos do ícone (segurar o ícone do app) -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="embaralhar" android:enabled="true" android:icon="@drawable/atalho_embaralhar"
+        android:shortcutShortLabel="@string/atalho_embaralhar" android:shortcutLongLabel="@string/atalho_embaralhar_longo">
+        <intent android:action="app.audiophile.EMBARALHAR" android:targetPackage="app.audiophile" android:targetClass="app.audiophile.Principal" />
+    </shortcut>
+    <shortcut android:shortcutId="amadas" android:enabled="true" android:icon="@drawable/atalho_amadas"
+        android:shortcutShortLabel="@string/atalho_amadas" android:shortcutLongLabel="@string/atalho_amadas_longo">
+        <intent android:action="app.audiophile.AMADAS" android:targetPackage="app.audiophile" android:targetClass="app.audiophile.Principal" />
+    </shortcut>
+    <shortcut android:shortcutId="pedir" android:enabled="true" android:icon="@drawable/atalho_pedir"
+        android:shortcutShortLabel="@string/atalho_pedir" android:shortcutLongLabel="@string/atalho_pedir_longo">
+        <intent android:action="app.audiophile.PEDIR" android:targetPackage="app.audiophile" android:targetClass="app.audiophile.Principal" />
+    </shortcut>
+</shortcuts>

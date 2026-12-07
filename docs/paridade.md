@@ -36,7 +36,7 @@ o que foi marcado.
 |---|---|---|---|---|---|
 | dopamine | 186 | 4 | 124 | 55 | 3 |
 | nicotine | 233 | 0 | 119 | 96 | 18 |
-| auxio | 69 | 64 | 0 | 4 | 1 |
+| auxio | 69 | 0 | 53 | 15 | 1 |
 | audiophile | 56 | 4 | 39 | 13 | 0 |
 | hub | 63 | 0 | 41 | 22 | 0 |
 | syncthing | 6 | 0 | 6 | 0 | 0 |
@@ -502,75 +502,75 @@ o que foi marcado.
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `AUX-ui` | configuração | `ui` | R6 | pendente |  |
-| `AUX-personalize` | configuração | `personalize` | R6 | pendente |  |
-| `AUX-music` | configuração | `music` | R6 | pendente |  |
-| `AUX-audio` | configuração | `audio` | R6 | pendente |  |
-| `AUX-theme` | configuração | `theme` | R6 | pendente |  |
-| `AUX-black-theme` | configuração | `black_theme` | R6 | pendente |  |
-| `AUX-accent` | configuração | `accent` | R6 | pendente |  |
-| `AUX-reindex` | configuração | `reindex` | R6 | pendente |  |
-| `AUX-rescan` | configuração | `rescan` | R6 | pendente |  |
-| `AUX-observing` | configuração | `observing` | R6 | pendente |  |
-| `AUX-music-dirs` | configuração | `music_dirs` | R6 | pendente |  |
-| `AUX-excluded-dirs` | configuração | `excluded_dirs` | R6 | pendente |  |
+| `AUX-ui` | configuração | `ui` | R6 | absorvida | grupo de telas do Auxio; as seções viraram Aparência e Interface nas Configurações (R6.7) |
+| `AUX-personalize` | configuração | `personalize` | R6 | absorvida | grupo de telas; seção Aparência das Configurações (R6.7) |
+| `AUX-music` | configuração | `music` | R6 | absorvida | grupo de telas; seção Biblioteca das Configurações (R6.7) |
+| `AUX-audio` | configuração | `audio` | R6 | absorvida | grupo de telas; seção Reprodução das Configurações (R6.7) |
+| `AUX-theme` | configuração | `theme` | R6 | feita | tema do sistema, escuro, preto puro, claro; Configurações > Aparência; a troca vale na hora (R6.7) |
+| `AUX-black-theme` | configuração | `black_theme` | R6 | feita | opção "Preto puro" do tema (R6.7) |
+| `AUX-accent` | configuração | `accent` | R6 | feita | cor de destaque da capa (padrão) ou fixa, com animação de troca (R6.7) |
+| `AUX-reindex` | configuração | `reindex` | R6 | absorvida | a varredura é incremental pela assinatura do arquivo; "Ler tudo de novo" cobre a releitura completa (núcleo: Opcoes::reler_tudo) |
+| `AUX-rescan` | configuração | `rescan` | R6 | feita | "Ler tudo de novo" e "Procurar música agora" nas Configurações > Biblioteca (R6.3) |
+| `AUX-observing` | configuração | `observing` | R6 | feita | ContentObserver do MediaStore com espera de 3 s, desligável (Estado.observar, R6.3) |
+| `AUX-music-dirs` | configuração | `music_dirs` | R6 | feita | pastas de música pela tela do sistema; a pasta da sincronização entra sempre (R6.3) |
+| `AUX-excluded-dirs` | configuração | `excluded_dirs` | R6 | feita | pastas excluídas (ConfigBiblioteca::excluir, R6.3) |
 | `AUX-fs-cache` | configuração | `fs_cache` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `AUX-cover-mode` | configuração | `cover_mode` | R6 | pendente |  |
-| `AUX-square-covers` | configuração | `square_covers` | R6 | pendente |  |
-| `AUX-exclude-non-music` | configuração | `exclude_non_music` | R6 | pendente |  |
-| `AUX-with-hidden` | configuração | `with_hidden` | R6 | pendente |  |
+| `AUX-cover-mode` | configuração | `cover_mode` | R6 | feita | capas desligadas, rápidas ou alta qualidade (ui/Capa.kt, R6.7) |
+| `AUX-square-covers` | configuração | `square_covers` | R6 | feita | capas quadradas cortam (Crop) ou mostram inteiras (Fit) (R6.7) |
+| `AUX-exclude-non-music` | configuração | `exclude_non_music` | R6 | feita | "Só música": sem toques, alarmes, notificações, gravações e audiolivros (R6.3) |
+| `AUX-with-hidden` | configuração | `with_hidden` | R6 | feita | incluir pastas e arquivos ocultos (R6.3) |
 | `AUX-saf-multithread` | configuração | `saf_multithread` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `AUX-music-locations` | configuração | `music_locations` | R6 | pendente |  |
-| `AUX-excluded-locations` | configuração | `excluded_locations` | R6 | pendente |  |
-| `AUX-filter-mode` | configuração | `filter_mode` | R6 | pendente |  |
-| `AUX-filtered-locations` | configuração | `filtered_locations` | R6 | pendente |  |
-| `AUX-separators` | configuração | `separators` | R6 | pendente |  |
-| `AUX-auto-sort-names` | configuração | `auto_sort_names` | R6 | pendente |  |
-| `AUX-locations-mode` | configuração | `locations_mode` | R6 | pendente |  |
-| `AUX-headset-autoplay` | configuração | `headset_autoplay` | R6 | pendente |  |
-| `AUX-replay-gain` | configuração | `replay_gain` | R6 | pendente |  |
-| `AUX-pre-amp` | configuração | `pre_amp` | R6 | pendente |  |
-| `AUX-pre-amp-with` | configuração | `pre_amp_with` | R6 | pendente |  |
-| `AUX-pre-amp-without` | configuração | `pre_amp_without` | R6 | pendente |  |
-| `AUX-play-in-list-with` | configuração | `play_in_list_with` | R6 | pendente |  |
-| `AUX-play-in-parent-with` | configuração | `play_in_parent_with` | R6 | pendente |  |
-| `AUX-keep-shuffle` | configuração | `keep_shuffle` | R6 | pendente |  |
-| `AUX-rewind-prev` | configuração | `rewind_prev` | R6 | pendente |  |
-| `AUX-repeat-pause` | configuração | `repeat_pause` | R6 | pendente |  |
-| `AUX-remember-pause` | configuração | `remember_pause` | R6 | pendente |  |
-| `AUX-home-tabs` | configuração | `home_tabs` | R6 | pendente |  |
-| `AUX-hide-collaborators` | configuração | `hide_collaborators` | R6 | pendente |  |
-| `AUX-round-mode` | configuração | `round_mode` | R6 | pendente |  |
-| `AUX-bar-action` | configuração | `bar_action` | R6 | pendente |  |
-| `AUX-search-filters` | configuração | `search_filters` | R6 | pendente |  |
-| `AUX-task-exit` | configuração | `task_exit` | R6 | pendente |  |
-| `AUX-songs-sort` | configuração | `songs_sort` | R6 | pendente |  |
-| `AUX-albums-sort` | configuração | `albums_sort` | R6 | pendente |  |
-| `AUX-artists-sort` | configuração | `artists_sort` | R6 | pendente |  |
-| `AUX-genres-sort` | configuração | `genres_sort` | R6 | pendente |  |
-| `AUX-playlists-sort` | configuração | `playlists_sort` | R6 | pendente |  |
-| `AUX-album-songs-sort` | configuração | `album_songs_sort` | R6 | pendente |  |
-| `AUX-artist-songs-sort` | configuração | `artist_songs_sort` | R6 | pendente |  |
-| `AUX-genre-songs-sort` | configuração | `genre_songs_sort` | R6 | pendente |  |
+| `AUX-music-locations` | configuração | `music_locations` | R6 | absorvida | as pastas de música (AUX-music-dirs) com o URI da árvore do sistema |
+| `AUX-excluded-locations` | configuração | `excluded_locations` | R6 | absorvida | as pastas excluídas (AUX-excluded-dirs) |
+| `AUX-filter-mode` | configuração | `filter_mode` | R6 | absorvida | incluir e excluir convivem: pastas de música mais a lista de exclusão; não precisa do modo |
+| `AUX-filtered-locations` | configuração | `filtered_locations` | R6 | absorvida | a lista de pastas excluídas |
+| `AUX-separators` | configuração | `separators` | R6 | feita | separadores de artista (; / & feat. ...) na ConfigBiblioteca (R6.3) |
+| `AUX-auto-sort-names` | configuração | `auto_sort_names` | R6 | feita | "Ordenar sem artigos" (The/A/O/Os/El/Le/Der...) em todas as listas (R6.3) |
+| `AUX-locations-mode` | configuração | `locations_mode` | R6 | absorvida | um só modo: pastas escolhidas pela tela do sistema, ou a pasta Música quando não há escolha |
+| `AUX-headset-autoplay` | configuração | `headset_autoplay` | R6 | feita | tocar ao conectar o fone (AudioDeviceCallback no Tocador, R6.2) |
+| `AUX-replay-gain` | configuração | `replay_gain` | R6 | feita | ReplayGain de faixa, de álbum, dinâmico ou desligado; o pico limita o ganho; desligado no bit-perfect (tocar/ProcessadorGanho.kt, R6.2) |
+| `AUX-pre-amp` | configuração | `pre_amp` | R6 | absorvida | as duas pré-amplificações abaixo, cada uma com o seu controle |
+| `AUX-pre-amp-with` | configuração | `pre_amp_with` | R6 | feita | pré-amplificação com etiqueta, passos de 0,5 dB (R6.2/R6.7) |
+| `AUX-pre-amp-without` | configuração | `pre_amp_without` | R6 | feita | pré-amplificação sem etiqueta, padrão −6 dB (R6.2/R6.7) |
+| `AUX-play-in-list-with` | configuração | `play_in_list_with` | R6 | feita | ao tocar de uma lista: a lista toda ou só a faixa (Tocador.tocarDaLista, R6.2) |
+| `AUX-play-in-parent-with` | configuração | `play_in_parent_with` | R6 | feita | ao tocar de um álbum, artista ou gênero: a coleção ou a lista mostrada (R6.2) |
+| `AUX-keep-shuffle` | configuração | `keep_shuffle` | R6 | feita | manter embaralhado ao tocar outra lista (R6.2) |
+| `AUX-rewind-prev` | configuração | `rewind_prev` | R6 | feita | anterior volta ao começo depois de 3 s (R6.2) |
+| `AUX-repeat-pause` | configuração | `repeat_pause` | R6 | feita | pausar ao repetir a faixa (R6.2) |
+| `AUX-remember-pause` | configuração | `remember_pause` | R6 | feita | pular de faixa pausado continua pausado (R6.2) |
+| `AUX-home-tabs` | configuração | `home_tabs` | R6 | feita | fichas da biblioteca: quais aparecem e em que ordem (R6.7) |
+| `AUX-hide-collaborators` | configuração | `hide_collaborators` | R6 | feita | esconder colaboradores: só artistas de álbum (núcleo ConfigBiblioteca::colaboradores, R6.3) |
+| `AUX-round-mode` | configuração | `round_mode` | R6 | feita | cantos arredondados nas capas e cartões (R6.7) |
+| `AUX-bar-action` | configuração | `bar_action` | R6 | feita | botão do mini-player: amar, próxima, repetir ou embaralhar (R6.7) |
+| `AUX-search-filters` | configuração | `search_filters` | R6 | feita | fichas Tudo/Faixas/Álbuns/Artistas na busca, desligáveis (R6.3) |
+| `AUX-task-exit` | configuração | `task_exit` | R6 | feita | parar ao fechar o app pelos recentes (ServicoTocador.onTaskRemoved, R6.2) |
+| `AUX-songs-sort` | configuração | `songs_sort` | R6 | feita | ordem lembrada da lista de faixas (R6.3) |
+| `AUX-albums-sort` | configuração | `albums_sort` | R6 | feita | ordem lembrada da lista de álbuns (R6.3) |
+| `AUX-artists-sort` | configuração | `artists_sort` | R6 | feita | ordem lembrada da lista de artistas (R6.3) |
+| `AUX-genres-sort` | configuração | `genres_sort` | R6 | feita | ordem lembrada da lista de gêneros (R6.3) |
+| `AUX-playlists-sort` | configuração | `playlists_sort` | R6 | feita | ordem lembrada da lista de playlists (R6.3) |
+| `AUX-album-songs-sort` | configuração | `album_songs_sort` | R6 | feita | ordem das faixas no álbum: disco, alfabética, mais tocadas (Colecao.ordenar, R6.3) |
+| `AUX-artist-songs-sort` | configuração | `artist_songs_sort` | R6 | feita | ordem das faixas no artista, padrão mais tocadas (R6.3) |
+| `AUX-genre-songs-sort` | configuração | `genre_songs_sort` | R6 | feita | ordem das faixas no gênero (R6.3) |
 | `AUX-library-revision` | configuração | `library_revision` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
 | `AUX-force-reload-workaround` | configuração | `force_reload_workaround` | R6 | descartada | contorno de um defeito antigo do Android; a biblioteca nova não precisa |
-| `AUX-audiofilo` | pacote | `audiofilo` | R6 | pendente |  |
-| `AUX-detail` | pacote | `detail` | R6 | pendente |  |
-| `AUX-diagnostics` | pacote | `diagnostics` | R6 | pendente |  |
-| `AUX-home` | pacote | `home` | R6 | pendente |  |
-| `AUX-image` | pacote | `image` | R6 | pendente |  |
-| `AUX-list` | pacote | `list` | R6 | pendente |  |
-| `AUX-lyrics` | pacote | `lyrics` | R6 | pendente |  |
-| `AUX-music-2` | pacote | `music` | R6 | pendente |  |
-| `AUX-playback` | pacote | `playback` | R6 | pendente |  |
-| `AUX-search` | pacote | `search` | R6 | pendente |  |
-| `AUX-settings` | pacote | `settings` | R6 | pendente |  |
-| `AUX-tasker` | pacote | `tasker` | R6 | pendente |  |
-| `AUX-ui-2` | pacote | `ui` | R6 | pendente |  |
+| `AUX-audiofilo` | pacote | `audiofilo` | R6 | feita | a integração com o PC: aba PC (pareamento, pedidos, tocar no PC, sincronização, estatísticas e playlists) (R6.5) |
+| `AUX-detail` | pacote | `detail` | R6 | feita | telas de álbum, artista, gênero e playlist com ações (ui/Detalhes.kt, R6.1–R6.3) |
+| `AUX-diagnostics` | pacote | `diagnostics` | R6 | feita | relatório de diagnóstico pelo compartilhar, sem serviço de terceiros (Diagnostico.kt, R6.7) |
+| `AUX-home` | pacote | `home` | R6 | feita | Início com prateleiras, "Chegou do PC", gêneros e o cartão do ano (ui/Inicio.kt, R6.1/R6.4) |
+| `AUX-image` | pacote | `image` | R6 | feita | capas da pasta, embutidas e de alta qualidade, com cache (ui/Capa.kt) |
+| `AUX-list` | pacote | `list` | R6 | feita | listas e grades com toque longo e folha de ações (ui/Componentes.kt, ui/Acoes.kt, R6.3) |
+| `AUX-lyrics` | pacote | `lyrics` | R6 | feita | letra sincronizada (LRC e embutida) no player e em tela cheia (R6.2) |
+| `AUX-music-2` | pacote | `music` | R6 | feita | biblioteca pelo núcleo Rust (mobile-ffi::Biblioteca): varredura, coleção, busca, playlists, estatísticas |
+| `AUX-playback` | pacote | `playback` | R6 | feita | Media3/ExoPlayer com sessão, notificação, fila, bit-perfect e ReplayGain (Tocador.kt, tocar/, R6.2) |
+| `AUX-search` | pacote | `search` | R6 | feita | busca com filtros e "Pedir ao PC" (ui/Buscar.kt, R6.3) |
+| `AUX-settings` | pacote | `settings` | R6 | feita | Configurações completas (ui/Configuracoes.kt, R6.7) |
+| `AUX-tasker` | pacote | `tasker` | R6 | feita | ações "Tocar" e "Pedir ao PC" para o Tasker (fora/Tasker.kt, R6.6) |
+| `AUX-ui-2` | pacote | `ui` | R6 | feita | design system v2 gerado dos tokens (tools/android/gerar.py), tema, tato e sons (R6.1/R6.6) |
 | `AUX-util` | pacote | `util` | R6 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
-| `AUX-widgets` | pacote | `widgets` | R6 | pendente |  |
-| `AUX-widgets-2` | funcionalidade | `widgets` | R6 | pendente |  |
-| `AUX-android-auto` | funcionalidade | `android-auto` | R6 | pendente |  |
+| `AUX-widgets` | pacote | `widgets` | R6 | feita | widget "Tocando agora" (fora/Widget.kt, R6.6) |
+| `AUX-widgets-2` | funcionalidade | `widgets` | R6 | feita | widget com capa e controles que funcionam com o app fechado (R6.6) |
+| `AUX-android-auto` | funcionalidade | `android-auto` | R6 | feita | árvore de navegação para o carro: recentes, amadas, álbuns, artistas (ServicoTocador.Arvore, R6.2) |
 
 ## audiophile
 

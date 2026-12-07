@@ -133,7 +133,7 @@ fun LinhaFaixa(c: Colecao, i: Int, numero: Int? = null, mostrarCapa: Boolean = t
     val f = c.faixas[i]
     val tocando = estado.tocador.atual == i
     Row(
-        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, acao = aoTocar).padding(horizontal = Tokens.x4),
+        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, longo = { acoesDaFaixa(c, i) }, acao = aoTocar).padding(start = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (mostrarCapa) {
@@ -158,15 +158,16 @@ fun LinhaFaixa(c: Colecao, i: Int, numero: Int? = null, mostrarCapa: Boolean = t
         }
         Spacer(Modifier.width(Tokens.x2))
         Texto(duracao(f.duracaoMs.toLong()), Tokens.tipoCaption, cores.textFaint, numeros = true)
+        BotaoIcone(Icones.ellipsis, "Mais ações", cores.textMuted, 18.dp) { acoesDaFaixa(c, i) }
     }
 }
 
 /** Um álbum numa prateleira ou grade: capa, título e uma linha de apoio. */
 @Composable
-fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, aoAbrir: () -> Unit) {
+fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: (() -> Unit)? = { Ui.acoes = Alvo.Album(i) }, aoAbrir: () -> Unit) {
     val a = c.albuns[i]
     val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
-    Column(m.toque(0.97f, a.titulo, acao = aoAbrir)) {
+    Column(m.toque(0.97f, a.titulo, longo, aoAbrir)) {
         Box {
             Capa(a.capa, Modifier.fillMaxWidth().aspectRatio(1f), raio = Tokens.raioSmall)
             if (a.hiRes) {
@@ -184,7 +185,7 @@ fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, aoAbrir
 @Composable
 fun CartaoArtista(c: Colecao, i: Int, largura: Dp, aoAbrir: () -> Unit) {
     val a = c.artistas[i]
-    Column(Modifier.width(largura).toque(0.97f, a.nome, acao = aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.width(largura).toque(0.97f, a.nome, { Ui.acoes = Alvo.Artista(i) }, aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
         Capa(c.capaDoArtista(a), Modifier.size(largura), redonda = true, icone = Icones.userRound)
         Spacer(Modifier.height(Tokens.x2))
         Texto(a.nome, Tokens.tipoCallout, peso = 600, centro = true)

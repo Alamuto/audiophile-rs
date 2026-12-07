@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O widget "Tocando agora": o mesmo fundo e a mesma tipografia do app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_corpo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/w_fundo"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/w_capa"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:contentDescription="Capa"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/w_titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_semibold"
+            android:maxLines="1"
+            android:textColor="#ECEDEF"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/w_artista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter_regular"
+            android:maxLines="1"
+            android:textColor="#A3A8B3"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/w_anterior"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Anterior"
+        android:src="@drawable/w_anterior" />
+
+    <ImageButton
+        android:id="@+id/w_tocar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/w_botao"
+        android:contentDescription="Tocar"
+        android:src="@drawable/w_tocar" />
+
+    <ImageButton
+        android:id="@+id/w_proxima"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="Próxima"
+        android:src="@drawable/w_proxima" />
+</LinearLayout>

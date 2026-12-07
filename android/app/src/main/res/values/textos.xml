@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atalho_embaralhar">Embaralhar</string>
+    <string name="atalho_embaralhar_longo">Embaralhar tudo</string>
+    <string name="atalho_amadas">Amadas</string>
+    <string name="atalho_amadas_longo">Tocar as amadas</string>
+    <string name="atalho_pedir">Pedir ao PC</string>
+    <string name="atalho_pedir_longo">Pedir música ao PC</string>
+    <string name="widget_nome">Tocando agora</string>
+    <string name="tasker_consulta">Consulta (artista e álbum ou faixa)</string>
+    <string name="tasker_tipo">Tipo (album ou faixa)</string>
+    <string name="tasker_tocar">Tocar no Audiophile</string>
+    <string name="tasker_pedir">Pedir ao PC</string>
+</resources>

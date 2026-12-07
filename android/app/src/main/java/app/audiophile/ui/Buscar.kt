@@ -63,6 +63,7 @@ fun corDoGenero(nome: String): Color {
 fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     var termo by rememberSaveable { mutableStateOf("") }
     var achados by remember { mutableStateOf<Achados?>(null) }
+    var filtroBusca by rememberSaveable { mutableStateOf(FiltroBusca.Tudo) }
     val foco = LocalFocusManager.current
     LaunchedEffect(termo, c) {
         if (termo.isBlank()) {
@@ -110,10 +111,39 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             generos(c, nav)
         } else if (a.faixas.isEmpty() && a.albuns.isEmpty() && a.artistas.isEmpty()) {
             item(key = "nada") {
-                Vazio(Icones.search, "Nada encontrado para “$termo”", "Confira a grafia ou procure por outro artista, álbum ou faixa.")
+                if (estado.pc.pareado) {
+                    Vazio(Icones.search, "Nada encontrado para “$termo”", "Não está no aparelho. O PC pode procurar e baixar para você.", "Pedir ao PC") {
+                        Ui.pedirAoPc = termo
+                        nav.ir(Aba.Pc)
+                    }
+                } else {
+                    Vazio(Icones.search, "Nada encontrado para “$termo”", "Confira a grafia ou procure por outro artista, álbum ou faixa.")
+                }
             }
         } else {
-            resultados(c, a, nav) { foco.clearFocus() }
+            if (estado.prefs.filtrosDaBusca) {
+                item(key = "filtros") {
+                    LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+                        items(FiltroBusca.entries, key = { it }) { f -> Chip(f.rotulo, filtroBusca == f) { filtroBusca = f } }
+                    }
+                }
+            }
+            resultados(c, a, nav, filtroBusca) { foco.clearFocus() }
+            if (estado.pc.pareado) {
+                item(key = "pedir-pc") {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = Tokens.x5).toque(0.98f, "Pedir ao PC") {
+                            Ui.pedirAoPc = termo
+                            nav.ir(Aba.Pc)
+                        }.padding(horizontal = Tokens.x4, vertical = Tokens.x3),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icones.download, null, Modifier.size(22.dp), tint = cores.textMuted)
+                        Spacer(Modifier.width(Tokens.x3))
+                        Texto("Não é isso? Pedir “$termo” ao PC", Tokens.tipoCallout, cores.textMuted)
+                    }
+                }
+            }
         }
     }
 }
@@ -145,7 +175,31 @@ private fun CartaoGenero(c: Colecao, i: Int, modifier: Modifier, abrir: () -> Un
     }
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao, a: Achados, nav: Navegacao, soltar: () -> Unit) {
+enum class FiltroBusca(val rotulo: String) { Tudo("Tudo"), Faixas("Faixas"), Albuns("Álbuns"), Artistas("Artistas") }
+
+private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao, a: Achados, nav: Navegacao, filtro: FiltroBusca, soltar: () -> Unit) {
+    when (filtro) {
+        FiltroBusca.Faixas -> {
+            val fila = a.faixas.map { it.toInt() }
+            items(fila, key = { "ff$it" }) { i -> LinhaFaixa(c, i) { soltar(); estado.tocador.tocarDaLista(fila, i) } }
+            return
+        }
+        FiltroBusca.Albuns -> {
+            items(a.albuns.map { it.toInt() }, key = { "fa$it" }) { i ->
+                val al = c.albuns[i]
+                LinhaColecao(al.titulo, "Álbum · ${al.artista}", { Capa(al.capa, it) }, al.qualidade.takeIf { al.hiRes }, { Ui.acoes = Alvo.Album(i) }) { soltar(); nav.abrir(Tela.Album(i)) }
+            }
+            return
+        }
+        FiltroBusca.Artistas -> {
+            items(a.artistas.map { it.toInt() }, key = { "fr$it" }) { i ->
+                val ar = c.artistas[i]
+                LinhaColecao(ar.nome, "Artista", { Capa(c.capaDoArtista(ar), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) { soltar(); nav.abrir(Tela.Artista(i)) }
+            }
+            return
+        }
+        FiltroBusca.Tudo -> {}
+    }
     // o melhor resultado: o artista se o termo casou com um, senão o álbum, senão a faixa
     val topo: (@Composable () -> Unit)? =
         when {
@@ -169,7 +223,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
         items(fila.take(8), key = { "f$it" }) { i ->
             LinhaFaixa(c, i) {
                 soltar()
-                estado.tocador.tocar(fila, fila.indexOf(i))
+                estado.tocador.tocarDaLista(fila, i)
             }
         }
     }

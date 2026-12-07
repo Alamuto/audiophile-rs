@@ -31,6 +31,11 @@ USADOS = [
     "tags", "layout-grid", "list", "arrow-up-down", "star-fill", "flame", "radio", "mic-vocal",
     "headphones", "wifi-off", "speaker", "volume-2", "check", "plus", "trash-2", "text-quote",
     "share-2" if (ICONES / "share-2.svg").exists() else "external-link",
+    # R6.2+: player cheio, ações, PC, configurações
+    "grip-vertical", "info", "pencil", "moon", "palette", "bell", "qr-code", "link", "chart-bar",
+    "calendar", "folder-plus", "eye-off", "sun", "circle-alert", "volume-x", "zap", "upload",
+    "sliders-horizontal", "timer", "clipboard-paste", "folder-x", "wifi", "plug", "circle-check",
+    "loader-circle", "lock", "rotate-ccw",
 ]
 CHEIOS = {"play", "pause", "skip-back", "skip-forward", "heart-fill", "star-fill"}
 
@@ -206,9 +211,54 @@ def icones() -> str:
     return "\n".join(o) + "\n"
 
 
+# Drawables do sistema (atalhos do ícone, notificação, widget): Lucide em XML de vetor do Android.
+RES = RAIZ / "android/app/src/main/res/drawable"
+DRAWABLES = {
+    # nome: (ícone, fundo redondo no acento?, cor do traço)
+    "atalho_embaralhar": ("shuffle", True, "#FFFFFF"),
+    "atalho_amadas": ("heart-fill", True, "#FFFFFF"),
+    "atalho_pedir": ("download", True, "#FFFFFF"),
+    "media3_notification_small_icon": ("audio-waveform", False, "#FFFFFF"),
+    "w_tocar": ("play", False, "#FFFFFF"),
+    "w_pausar": ("pause", False, "#FFFFFF"),
+    "w_proxima": ("skip-forward", False, "#FFFFFF"),
+    "w_anterior": ("skip-back", False, "#FFFFFF"),
+    "w_disco": ("disc-3", False, "#A3A8B3"),
+}
+
+
+def drawable(icone: str, redondo: bool, cor: str) -> str:
+    raiz = ET.parse(ICONES / f"{icone}.svg").getroot()
+    cheio = icone in CHEIOS or raiz.attrib.get("fill") == "currentColor"
+    # o acento padrão dos tokens (fora do app não há capa tocando)
+    acento = tomllib.loads((RAIZ / "design/tokens.toml").read_text("utf-8"))["accent"]["default"]
+    o = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        f"<!-- GERADO por tools/android/gerar.py (Lucide {icone}, ISC). Não edite à mão. -->",
+        '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
+        '    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">',
+    ]
+    if redondo:
+        o.append(f'    <path android:fillColor="{acento}" android:pathData="M12 0a12 12 0 1 1 0 24a12 12 0 1 1 0-24z" />')
+        o.append('    <group android:scaleX="0.55" android:scaleY="0.55" android:pivotX="12" android:pivotY="12">')
+    for e in raiz:
+        d = d_de(e)
+        enche = f' android:fillColor="{cor}"' if cheio else ""
+        o.append(
+            f'        <path android:pathData="{d}"{enche} android:strokeColor="{cor}" android:strokeWidth="2"'
+            ' android:strokeLineCap="round" android:strokeLineJoin="round" />'
+        )
+    if redondo:
+        o.append("    </group>")
+    o.append("</vector>")
+    return "\n".join(o) + "\n"
+
+
 def main() -> int:
     conferir = "--conferir" in sys.argv
     saidas = {TEMA / "Tokens.kt": tokens(), TEMA / "Icones.kt": icones()}
+    for nome, (ic, red, cor) in DRAWABLES.items():
+        saidas[RES / f"{nome}.xml"] = drawable(ic, red, cor)
     velho = False
     for p, txt in saidas.items():
         atual = p.read_text("utf-8") if p.exists() else ""

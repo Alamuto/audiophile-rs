@@ -123,17 +123,22 @@ fun Capa(
     icone: ImageVector = Icones.disc3,
     redonda: Boolean = false,
 ) {
-    val forma = if (redonda) RoundedCornerShape(50) else RoundedCornerShape(raio)
+    val p = app.audiophile.estado.prefs
+    // "cantos arredondados" desligado: capas retas (as redondas de artista continuam redondas)
+    val forma = if (redonda) RoundedCornerShape(50) else RoundedCornerShape(if (p.cantosRedondos) raio else 0.dp)
+    // modo das capas: sem capas, só miniaturas, ou a grande onde ela cabe
+    val h = if (p.modoCapas == app.audiophile.ModoCapas.Desligadas) null else hash
+    val g = grande && p.modoCapas == app.audiophile.ModoCapas.Qualidade
     // o estado é por capa: um item reaproveitado (lista, resultado da busca) nunca mostra a capa anterior
-    var img by remember(hash, grande) { mutableStateOf(hash?.let { Capas.naMemoria(it, grande) }) }
-    LaunchedEffect(hash, grande) { if (img == null && hash != null) img = Capas.imagem(hash, grande) }
+    var img by remember(h, g) { mutableStateOf(h?.let { Capas.naMemoria(it, g) }) }
+    LaunchedEffect(h, g) { if (img == null && h != null) img = Capas.imagem(h, g) }
     val alfa by animateFloatAsState(if (img != null) 1f else 0f, tween(Tokens.msFade), label = "capa")
     Box(modifier.clip(forma).background(cores.surfaceRaised), contentAlignment = Alignment.Center) {
         if (img == null || alfa < 1f) {
             Icon(icone, null, Modifier.fillMaxWidth(0.36f), tint = cores.textFaint)
         }
         img?.let {
-            Image(it, null, Modifier.fillMaxSize().graphicsLayer { alpha = alfa }, contentScale = ContentScale.Crop)
+            Image(it, null, Modifier.fillMaxSize().graphicsLayer { alpha = alfa }, contentScale = if (p.capasQuadradas || redonda) ContentScale.Crop else ContentScale.Fit)
         }
     }
 }

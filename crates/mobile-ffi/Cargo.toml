@@ -26,6 +26,7 @@ core-model = { path = "../core-model" }
 sync = { path = "../sync" }
 core-library = { path = "../core-library" }
 core-store = { path = "../core-store" }
+core-meta = { path = "../core-meta" }
 uniffi = "0.33"
 thiserror = "2"
 # prova 4 do lado do celular; na R5 isto passa para a crate `sync`

@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
+import app.audiophile.Origem
 import app.audiophile.estado
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Tato
@@ -43,17 +45,51 @@ import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import java.text.Collator
 
-enum class Filtro(val rotulo: String) { Albuns("Álbuns"), Artistas("Artistas"), Faixas("Faixas"), Generos("Gêneros") }
+enum class Filtro(val rotulo: String) { Albuns("Álbuns"), Artistas("Artistas"), Faixas("Faixas"), Generos("Gêneros"), Playlists("Playlists") }
 
 enum class Ordem(val rotulo: String) { Recentes("Recentes"), Adicionados("Adicionados"), Alfabetica("Alfabética"), MaisTocados("Mais tocados") }
 
 private val alfabeto = Collator.getInstance().apply { strength = Collator.PRIMARY }
 
+private val artigos = Regex("^(the|a|an|o|os|as|um|uma|el|la|los|las|le|les|der|die|das)\\s+", RegexOption.IGNORE_CASE)
+
+/** "Ordenar sem artigos" (auto_sort_names): "The Beatles" fica no B. */
+fun chaveAlfabetica(s: String): String = if (estado.prefs.ordenarSemArtigos) s.replace(artigos, "") else s
+
+val porNome: Comparator<String> = Comparator { a, b -> alfabeto.compare(chaveAlfabetica(a), chaveAlfabetica(b)) }
+
+/** A ordem lembrada de cada lista (songs_sort, albums_sort, ...). */
+private fun ordemDe(f: Filtro): Ordem {
+    val p = estado.prefs
+    val n = when (f) {
+        Filtro.Albuns -> p.ordemAlbuns
+        Filtro.Artistas -> p.ordemArtistas
+        Filtro.Faixas -> p.ordemFaixas
+        Filtro.Generos -> p.ordemGeneros
+        Filtro.Playlists -> p.ordemPlaylists
+    }
+    return Ordem.entries.firstOrNull { it.name == n } ?: Ordem.Recentes
+}
+
+private fun guardarOrdem(f: Filtro, o: Ordem) {
+    val p = estado.prefs
+    when (f) {
+        Filtro.Albuns -> p.ordemAlbuns = o.name
+        Filtro.Artistas -> p.ordemArtistas = o.name
+        Filtro.Faixas -> p.ordemFaixas = o.name
+        Filtro.Generos -> p.ordemGeneros = o.name
+        Filtro.Playlists -> p.ordemPlaylists = o.name
+    }
+}
+
 @Composable
 fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
-    var filtro by rememberSaveable { mutableStateOf(Filtro.Albuns) }
-    var ordem by rememberSaveable { mutableStateOf(Ordem.Recentes) }
-    var grade by rememberSaveable { mutableStateOf(false) }
+    // as fichas visíveis e a ordem delas vêm das configurações (home_tabs)
+    val fichas = estado.prefs.abas.mapNotNull { n -> Filtro.entries.firstOrNull { it.name == n } }.ifEmpty { Filtro.entries }
+    var filtro by rememberSaveable { mutableStateOf(fichas.first()) }
+    if (filtro !in fichas) filtro = fichas.first()
+    val ordem = ordemDe(filtro)
+    val grade = estado.prefs.gradeAlbuns
     val view = LocalView.current
 
     val albuns =
@@ -62,13 +98,13 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             when (ordem) {
                 Ordem.Recentes -> idx.sortedByDescending { maxOf(c.albuns[it].tocadoEm, c.albuns[it].adicionado) }
                 Ordem.Adicionados -> c.albunsNovos
-                Ordem.Alfabetica -> idx.sortedWith { a, b -> alfabeto.compare(c.albuns[a].titulo, c.albuns[b].titulo) }
+                Ordem.Alfabetica -> idx.sortedWith { a, b -> porNome.compare(c.albuns[a].titulo, c.albuns[b].titulo) }
                 Ordem.MaisTocados -> idx.sortedByDescending { c.albuns[it].tocadas }
             }
         }
     val artistas =
         remember(c, ordem) {
-            if (ordem == Ordem.Alfabetica) c.artistas.indices.sortedWith { a, b -> alfabeto.compare(c.artistas[a].nome, c.artistas[b].nome) }
+            if (ordem == Ordem.Alfabetica) c.artistas.indices.sortedWith { a, b -> porNome.compare(c.artistas[a].nome, c.artistas[b].nome) }
             else c.artistasPrincipais
         }
     val faixas =
@@ -77,7 +113,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             when (ordem) {
                 Ordem.Recentes -> idx.sortedByDescending { c.faixas[it].tocadaEm }
                 Ordem.Adicionados -> idx.sortedByDescending { c.faixas[it].adicionadaEm }
-                Ordem.Alfabetica -> idx.sortedWith { a, b -> alfabeto.compare(c.faixas[a].titulo, c.faixas[b].titulo) }
+                Ordem.Alfabetica -> idx.sortedWith { a, b -> porNome.compare(c.faixas[a].titulo, c.faixas[b].titulo) }
                 Ordem.MaisTocados -> idx.sortedByDescending { c.faixas[it].tocadas }
             }
         }
@@ -104,7 +140,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 contentPadding = PaddingValues(horizontal = Tokens.x4, vertical = Tokens.x3),
                 horizontalArrangement = Arrangement.spacedBy(Tokens.x2),
             ) {
-                items(Filtro.entries, key = { it }) { f -> Chip(f.rotulo, filtro == f) { filtro = f } }
+                items(fichas, key = { it }) { f -> Chip(f.rotulo, filtro == f) { filtro = f } }
             }
         }
         if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
@@ -117,7 +153,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Row(
                     Modifier.toque(0.95f, "Ordenar") {
                         view.tato(Tato.Tique)
-                        ordem = Ordem.entries[(ordem.ordinal + 1) % Ordem.entries.size]
+                        guardarOrdem(filtro, Ordem.entries[(ordem.ordinal + 1) % Ordem.entries.size])
                     }.padding(vertical = Tokens.x2),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -127,7 +163,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 }
                 Spacer(Modifier.weight(1f))
                 if (filtro == Filtro.Albuns) {
-                    BotaoIcone(if (grade) Icones.list else Icones.layoutGrid, if (grade) "Ver em lista" else "Ver em grade", tamanho = 18.dp) { grade = !grade }
+                    BotaoIcone(if (grade) Icones.list else Icones.layoutGrid, if (grade) "Ver em lista" else "Ver em grade", tamanho = 18.dp) { estado.prefs.gradeAlbuns = !grade }
                 }
             }
         }
@@ -142,7 +178,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     for (trio in albuns.chunked(3)) {
                         item(key = "g${trio.first()}") {
                             Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                                for (i in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, i, null) { nav.abrir(Tela.Album(i)) } }
+                                for (i in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, i, null, longo = { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) } }
                                 repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
@@ -150,18 +186,45 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 } else {
                     items(albuns, key = { "a$it" }) { i ->
                         val a = c.albuns[i]
-                        LinhaColecao(a.titulo, "Álbum · ${a.artista}", { Capa(a.capa, it) }, a.qualidade.takeIf { a.hiRes }) { nav.abrir(Tela.Album(i)) }
+                        LinhaColecao(a.titulo, "Álbum · ${a.artista}", { Capa(a.capa, it) }, a.qualidade.takeIf { a.hiRes }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
                     }
                 }
             }
             Filtro.Artistas ->
                 items(artistas, key = { "r$it" }) { i ->
                     val a = c.artistas[i]
-                    LinhaColecao(a.nome, plural(a.albuns.size, "álbum", "álbuns"), { Capa(c.capaDoArtista(a), it, redonda = true, icone = Icones.userRound) }) {
+                    LinhaColecao(a.nome, plural(a.albuns.size, "álbum", "álbuns"), { Capa(c.capaDoArtista(a), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) {
                         nav.abrir(Tela.Artista(i))
                     }
                 }
-            Filtro.Faixas -> items(faixas, key = { "f$it" }) { i -> LinhaFaixa(c, i) { estado.tocador.tocar(faixas, faixas.indexOf(i)) } }
+            Filtro.Faixas -> items(faixas, key = { "f$it" }) { i -> LinhaFaixa(c, i) { estado.tocador.tocarDaLista(faixas, i, de = Origem("Tocando da biblioteca", "Faixas")) } }
+            Filtro.Playlists -> {
+                item(key = "nova") {
+                    LinhaColecao("Nova playlist", "Crie e adicione faixas pela folha de ações", {
+                        Box(it.background(cores.surfaceOverlay), contentAlignment = Alignment.Center) { Icon(Icones.plus, null, Modifier.size(28.dp), tint = cores.text) }
+                    }) {
+                        Ui.texto = PedidoTexto("Nova playlist", "", "Criar") { nome ->
+                            estado.playlist { b -> val id = b.criarPlaylist(nome, emptyList()); estado.escopo.launch { nav.abrir(Tela.Playlist(id)) }; null }
+                        }
+                    }
+                }
+                if (c.amadas.isNotEmpty()) {
+                    item(key = "amadas-p") {
+                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaAmadas(it) }) { nav.abrir(Tela.Amadas) }
+                    }
+                }
+                val pls =
+                    when (ordem) {
+                        Ordem.Alfabetica -> estado.playlists.sortedWith { a, b -> porNome.compare(a.nome, b.nome) }
+                        Ordem.MaisTocados -> estado.playlists.sortedByDescending { p -> p.faixas.sumOf { cm -> c.porCaminho[cm]?.let { c.faixas[it].tocadas.toInt() } ?: 0 } }
+                        else -> estado.playlists
+                    }
+                items(pls, key = { "p${it.id}" }) { p ->
+                    LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}", { CapaPlaylist(c, p.faixas, it) }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
+                        nav.abrir(Tela.Playlist(p.id))
+                    }
+                }
+            }
             Filtro.Generos ->
                 items(c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }, key = { "g$it" }) { i ->
                     val g = c.info.generos[i]
@@ -175,9 +238,9 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
 
 /** Um item da biblioteca: capa de 64, título e uma linha de apoio (e a qualidade, se for hi-res). */
 @Composable
-private fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modifier) -> Unit, etiqueta: String? = null, abrir: () -> Unit) {
+fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modifier) -> Unit, etiqueta: String? = null, longo: (() -> Unit)? = null, abrir: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, acao = abrir).padding(horizontal = Tokens.x4),
+        Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, longo, abrir).padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         capa(Modifier.size(64.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)))
@@ -191,6 +254,23 @@ private fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modif
                     Spacer(Modifier.width(Tokens.x2))
                 }
                 Texto(apoio, Tokens.tipoCaption, cores.textMuted)
+            }
+        }
+    }
+}
+
+/** A capa de uma playlist: as quatro primeiras capas diferentes num mosaico (ou o ícone). */
+@Composable
+fun CapaPlaylist(c: Colecao, caminhos: List<String>, modifier: Modifier) {
+    val capas = remember(c, caminhos) {
+        caminhos.asSequence().mapNotNull { c.porCaminho[it] }.mapNotNull { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }.distinct().take(4).toList()
+    }
+    if (capas.size < 4) {
+        Capa(capas.firstOrNull(), modifier, raio = 0.dp, icone = Icones.listMusic)
+    } else {
+        Column(modifier) {
+            for (linha in capas.chunked(2)) {
+                Row(Modifier.weight(1f)) { for (h in linha) Capa(h, Modifier.weight(1f).fillMaxSize(), raio = 0.dp) }
             }
         }
     }

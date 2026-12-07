@@ -43,10 +43,10 @@ val acento: Color
     @Composable get() = LocalPaleta.current.acento
 
 @Composable
-fun Tema(acentoAlvo: Color, conteudo: @Composable () -> Unit) {
+fun Tema(acentoAlvo: Color, papeis: Cores = Tokens.temaDark, conteudo: @Composable () -> Unit) {
     // a troca do acento é uma mola `gentle`: o app inteiro muda de cor junto com a capa
     val a by animateColorAsState(acentoAlvo, Tokens.gentle(), label = "acento")
-    CompositionLocalProvider(LocalPaleta provides Paleta(Tokens.temaDark, a), content = conteudo)
+    CompositionLocalProvider(LocalPaleta provides Paleta(papeis, a), content = conteudo)
 }
 
 fun estilo(d: Degrau, cor: Color, peso: Int = d.peso, numeros: Boolean = false): TextStyle =
@@ -86,6 +86,9 @@ fun Texto(
 enum class Tato { Confirmar, Recusar, Contexto, Tique, Arrastar, Soltar }
 
 fun View.tato(t: Tato) {
+    val p = app.audiophile.estado.prefs
+    if (p.sons && app.audiophile.estado.tocador.saida == null) Sons.para(t)
+    if (!p.tato) return
     val c =
         when (t) {
             Tato.Confirmar -> if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY

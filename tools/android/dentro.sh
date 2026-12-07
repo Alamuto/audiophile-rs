@@ -7,6 +7,8 @@ if ! command -v rustup >/dev/null; then
   curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
 fi
 if [ "${1:-}" = "app" ]; then cd /src/android && exec ./gradlew --no-daemon --console=plain assembleDebug; fi
+# o build de medida (R6.8): o mesmo app, otimizado, assinado com a chave de depuração
+if [ "${1:-}" = "release" ]; then cd /src/android && exec ./gradlew --no-daemon --console=plain assembleRelease; fi
 cd /src
 rustup target add aarch64-linux-android x86_64-linux-android >/dev/null
 command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked --version 4.1.2

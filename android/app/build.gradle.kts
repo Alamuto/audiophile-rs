@@ -22,6 +22,17 @@ android {
 
     buildFeatures { compose = true }
 
+    buildTypes {
+        // R6.8: o build de medida (partida a frio, rolagem) assinado com a chave de depuração
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    // UnstableApi do Media3 é só um aviso do lint; o lint de release não barra o build
+    lint { checkReleaseBuilds = false }
+
     // As bibliotecas do núcleo já vêm sem símbolos (tools/android/dentro.sh).
     packaging { jniLibs { keepDebugSymbols += "**/libaudiophile_nucleo.so" } }
 }
@@ -36,4 +47,15 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // UniFFI fala com o Rust por JNA
     implementation("net.java.dev.jna:jna:5.19.1@aar")
+    // R6.2: o player (as mesmas versões do Auxio Plus, já no cache do Gradle)
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-session:1.11.1")
+    // R6.5: ler o QR do PC e sincronizar em segundo plano com restrições
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    // R6.6: ações do Tasker (a mesma biblioteca do Auxio Plus)
+    implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
 }

@@ -1,0 +1,382 @@
+package app.audiophile
+
+import android.content.Context
+import android.os.Build
+import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.audiophile.ui.Ui
+import java.io.File
+import java.time.Instant
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import uniffi.audiophile_nucleo.AndamentoSync
+import uniffi.audiophile_nucleo.Aparelho
+import uniffi.audiophile_nucleo.ErroAparelho
+import uniffi.audiophile_nucleo.FimSync
+import uniffi.audiophile_nucleo.OuvinteEventos
+import uniffi.audiophile_nucleo.OuvinteSync
+import uniffi.audiophile_nucleo.PcInfo
+import uniffi.audiophile_nucleo.RedeAparelho
+import uniffi.audiophile_nucleo.abrirAparelho
+import uniffi.audiophile_nucleo.esquecerPc
+import uniffi.audiophile_nucleo.parearAparelho
+import uniffi.audiophile_nucleo.pcPareado
+
+/** Como está a ligação com o PC, para a aba PC e o selo do Início. */
+enum class Ligacao(val rotulo: String) {
+    SemPc("Nenhum PC pareado"),
+    Conectando("Conectando…"),
+    Pendente("Esperando o PC permitir"),
+    Ok("Conectado"),
+    Fora("PC fora do ar"),
+    Revogado("O PC tirou o acesso"),
+}
+
+/**
+ * O PC, visto do celular: parear (QR, link ou colar), pedir música, acompanhar os pedidos pelos eventos,
+ * controlar o que toca no PC, receber a música sincronizada e mandar estatísticas e playlists. Tudo pelo
+ * `Aparelho` do núcleo (o mesmo caminho do `audiophile aparelho`), em JSON do fio.
+ */
+class Pc(private val ctx: Context, private val e: Estado) {
+    private val pasta = File(ctx.filesDir, "aparelho").apply { mkdirs() }.absolutePath
+    var info by mutableStateOf<PcInfo?>(runCatching { pcPareado(pasta) }.getOrNull())
+        private set
+    var ligacao by mutableStateOf(if (info == null) Ligacao.SemPc else Ligacao.Conectando)
+        private set
+    var caminho by mutableStateOf("")
+        private set
+    var permissoes by mutableStateOf<List<String>>(emptyList())
+        private set
+    var pedidos by mutableStateOf<List<JSONObject>>(emptyList())
+        private set
+    var naFila by mutableIntStateOf(0)
+        private set
+    var tocandoNoPc by mutableStateOf<JSONObject?>(null)
+        private set
+    var sync by mutableStateOf<AndamentoSync?>(null)
+        private set
+    var ultimoSync by mutableStateOf<FimSync?>(null)
+        private set
+    var erro by mutableStateOf<String?>(null)
+        private set
+
+    private var ap: Aparelho? = null
+    private var eventos: Job? = null
+
+    val pareado: Boolean get() = info != null
+
+    fun pode(p: String) = p in permissoes
+
+    // ── ligação ──
+
+    /** Abre (ou reabre) o aparelho e passa a seguir os eventos. Chamado na abertura e ao voltar a rede. */
+    fun conectar() {
+        if (info == null || eventos?.isActive == true) return
+        eventos =
+            e.escopo.launch {
+                var espera = 2_000L
+                while (isActive && info != null) {
+                    ligacao = if (ligacao == Ligacao.Ok) Ligacao.Ok else Ligacao.Conectando
+                    val a = runCatching { aparelho() }.getOrNull()
+                    if (a == null) {
+                        ligacao = Ligacao.Fora
+                    } else {
+                        if (eu(a)) {
+                            esvaziarFila(a)
+                            recarregarPedidos()
+                            caminho = runCatching { a.caminho() }.getOrDefault("")
+                            runCatching { a.seguirEventos(Ouvinte()) }.onFailure { tratar(it) }
+                            espera = 2_000L
+                        }
+                    }
+                    if (ligacao == Ligacao.Revogado) break
+                    delay(espera)
+                    espera = (espera * 2).coerceAtMost(60_000L)
+                }
+            }
+    }
+
+    private suspend fun aparelho(): Aparelho {
+        ap?.let { return it }
+        val a = abrirAparelho(pasta, RedeAparelho.INTERNET)
+        ap = a
+        return a
+    }
+
+    /** Quem sou eu para o PC; `true` se está permitido. */
+    private suspend fun eu(a: Aparelho): Boolean =
+        runCatching { JSONObject(a.chamar("""{"op":"eu"}""")) }
+            .map { j ->
+                permissoes = j.optJSONArray("permissoes")?.let { arr -> List(arr.length()) { arr.getString(it) } } ?: emptyList()
+                ligacao =
+                    when (j.optString("estado")) {
+                        "permitido" -> Ligacao.Ok
+                        "pendente" -> Ligacao.Pendente
+                        else -> Ligacao.Revogado
+                    }
+                ligacao == Ligacao.Ok
+            }
+            .getOrElse {
+                tratar(it)
+                false
+            }
+
+    private fun tratar(x: Throwable) {
+        Log.w("audiophile", "pc", x)
+        if (x is ErroAparelho.Remoto) {
+            // o PC respondeu: só "revogado" e "pendente" mudam a ligação. O resto é sobre o pedido
+            // ("o PC não está conectado ao Soulseek") e vai no aviso de quem chamou, sem dizer que o PC caiu.
+            when (x.codigo) {
+                "revoked" -> { ligacao = Ligacao.Revogado; erro = x.mensagem }
+                "pending_approval" -> { ligacao = Ligacao.Pendente; erro = x.mensagem }
+                else -> naFila = ap?.fila()?.size ?: naFila
+            }
+        } else {
+            ligacao = Ligacao.Fora
+        }
+    }
+
+    private inner class Ouvinte : OuvinteEventos {
+        override fun inicio(ultimo: Long, recarregar: Boolean) {
+            if (recarregar) e.escopo.launch { recarregarPedidos() }
+        }
+
+        override fun evento(json: String): Boolean {
+            val j = runCatching { JSONObject(json) }.getOrNull() ?: return true
+            e.escopo.launch { aoEvento(j) }
+            return info != null
+        }
+    }
+
+    private suspend fun aoEvento(j: JSONObject) {
+        when (j.optString("type")) {
+            "request.state" -> {
+                val id = j.optString("id")
+                val k = pedidos.indexOfFirst { it.optString("id") == id }
+                // o evento traz só o estado; o pedido inteiro vem de uma leitura
+                val novo = runCatching { chamar(JSONObject().put("op", "pedido").put("id", id)) }.getOrNull()
+                if (novo != null) pedidos = if (k >= 0) pedidos.toMutableList().also { it[k] = novo } else listOf(novo) + pedidos
+                if (j.optString("state") in setOf("pronto", "concluido", "sincronizando")) {
+                    Ui.avisar("Chegou no PC: ${novo?.optString("title")?.ifBlank { null } ?: j.optString("label")}")
+                    if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
+                }
+            }
+            "notice" -> Ui.avisar(listOf(j.optString("title"), j.optString("message")).filter { it.isNotBlank() }.joinToString(": "))
+            "library.changed" -> if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = false)
+        }
+    }
+
+    /** Uma operação no PC; a resposta (o `dados`) em JSON. Erros sobem como [ErroAparelho]. */
+    suspend fun chamar(op: JSONObject): JSONObject {
+        val a = aparelho()
+        val r = a.chamar(op.toString())
+        return runCatching { JSONObject(r) }.getOrElse { JSONObject().put("valor", r) }
+    }
+
+    /** Operações que mudam algo: sem rede, entram na fila do aparelho e vão quando o PC voltar. */
+    fun enviar(op: JSONObject, ok: String) {
+        e.escopo.launch {
+            val r = runCatching { aparelho().chamarOuEnfileirar(op.toString()) }
+            r.onSuccess {
+                if (it.naFila != null) {
+                    naFila = ap?.fila()?.size ?: (naFila + 1)
+                    Ui.avisar("Sem conexão: vai quando o PC voltar")
+                } else {
+                    Ui.avisar(ok)
+                    recarregarPedidos()
+                }
+            }
+            r.onFailure {
+                tratar(it)
+                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: "O PC não respondeu")
+            }
+        }
+    }
+
+    private suspend fun esvaziarFila(a: Aparelho) {
+        val entregues = runCatching { a.esvaziarFila() }.getOrDefault(emptyList())
+        if (entregues.isNotEmpty()) Ui.avisar("${entregues.size} pedido(s) da fila entregue(s) ao PC")
+        naFila = a.fila().size
+    }
+
+    suspend fun recarregarPedidos() {
+        val r = runCatching { chamar(JSONObject().put("op", "pedidos").put("limite", 60)) }.getOrNull() ?: return
+        val arr = r.optJSONArray("requests") ?: return
+        pedidos = List(arr.length()) { arr.getJSONObject(it) }
+    }
+
+    // ── parear ──
+
+    /** Pareia com o link do QR (`audiophile:parear?...`). */
+    fun parear(link: String, aoTerminar: (String?) -> Unit) {
+        e.escopo.launch {
+            val nome = Build.MODEL.ifBlank { "Celular" }
+            val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList()) }
+            r.onSuccess {
+                ap = it.aparelho
+                info = it.aparelho.pc()
+                ligacao = Ligacao.Pendente
+                eventos?.cancel()
+                eventos = null
+                conectar()
+                aoTerminar(null)
+            }
+            r.onFailure { aoTerminar((it as? ErroAparelho.Remoto)?.mensagem ?: it.message ?: "Não deu para parear") }
+        }
+    }
+
+    fun esquecer() {
+        eventos?.cancel()
+        eventos = null
+        val a = ap
+        ap = null
+        e.escopo.launch {
+            withContext(Dispatchers.IO) {
+                runCatching { a?.fechar() }
+                runCatching { esquecerPc(pasta) }
+            }
+            info = null
+            ligacao = Ligacao.SemPc
+            pedidos = emptyList()
+            permissoes = emptyList()
+            Sincronizacao.cancelar(ctx)
+        }
+    }
+
+    // ── pedidos ──
+
+    fun pedir(consulta: String, tipo: String) =
+        enviar(JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("chave", chave(consulta, tipo)), "Pedido ao PC: $consulta")
+
+    fun pedirCandidato(candidato: String, rotulo: String) =
+        enviar(JSONObject().put("op", "pedir").put("candidato", candidato).put("chave", chave(candidato, "c")), "Pedido ao PC: $rotulo")
+
+    fun acaoPedido(op: String, id: String, ok: String) = enviar(JSONObject().put("op", op).put("id", id), ok)
+
+    fun escolher(id: String, candidato: String) =
+        enviar(JSONObject().put("op", "escolher").put("id", id).put("candidato", candidato), "Escolha mandada ao PC")
+
+    /** "Pedir versão melhor" / "completar o álbum": o PC acha o álbum por artista + álbum. */
+    fun biblioteca(acao: String, artista: String, album: String) =
+        enviar(
+            JSONObject().put("op", "biblioteca").put("acao", acao).put("artista", artista).put("album", album),
+            if (acao == "melhorar") "Pedido ao PC: versão melhor de $album" else "Pedido ao PC: completar $album",
+        )
+
+    /** Evita pedir duas vezes o mesmo no mesmo dia (8 a 80 caracteres). */
+    private fun chave(a: String, b: String): String {
+        val dia = System.currentTimeMillis() / 86_400_000L
+        return "cel-${(a.lowercase() + "|" + b + "|" + dia).hashCode().toUInt().toString(16)}-${a.length}".take(80).padEnd(8, '0')
+    }
+
+    /** Busca no PC (Soulseek): cria a busca e devolve o ID do pedido. */
+    suspend fun buscar(consulta: String, tipo: String, perdas: Boolean): String =
+        chamar(JSONObject().put("op", "buscar").put("consulta", consulta).put("tipo", tipo).put("permitir_perdas", perdas)).optString("id")
+
+    suspend fun busca(id: String): JSONObject = chamar(JSONObject().put("op", "busca").put("id", id).put("limite", 25))
+
+    // ── tocar no PC ──
+
+    fun controlar(op: String, extra: JSONObject.() -> Unit = {}) {
+        e.escopo.launch {
+            runCatching { chamar(JSONObject().put("op", op).apply(extra)) }.onFailure {
+                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: "O PC não respondeu")
+            }
+            lerTocando()
+        }
+    }
+
+    suspend fun lerTocando() {
+        tocandoNoPc = runCatching { chamar(JSONObject().put("op", "tocando")) }.getOrNull()
+    }
+
+    // ── mandar estatísticas e playlists (o phone-stats v1 e a ponte de playlists) ──
+
+    suspend fun enviarEstatisticas(): Boolean {
+        val b = e.bib ?: return false
+        val c = e.colecao ?: return false
+        val hist = withContext(Dispatchers.IO) { runCatching { b.estatisticas(0, 0, 100_000u) }.getOrNull() } ?: return false
+        val plays = JSONArray()
+        for (f in c.faixas) {
+            if (f.tocadas == 0u) continue
+            plays.put(
+                JSONObject()
+                    .put("artist", f.artistas.joinToString(", "))
+                    .put("album", c.albuns[f.album.toInt()].titulo)
+                    .put("title", f.titulo)
+                    .put("duration_ms", f.duracaoMs.toLong())
+                    .put("count", f.tocadas.toInt())
+                    .put("seconds", f.tocadas.toLong() * f.duracaoMs.toLong() / 1000)
+                    .put("last", if (f.tocadaEm > 0) Instant.ofEpochSecond(f.tocadaEm).toString() else JSONObject.NULL)
+            )
+        }
+        val favs = JSONArray()
+        for (i in c.amadas) {
+            val f = c.faixas[i]
+            favs.put(JSONObject().put("artist", f.artistas.joinToString(", ")).put("album", c.albuns[f.album.toInt()].titulo).put("title", f.titulo).put("duration_ms", f.duracaoMs.toLong()))
+        }
+        val dados = JSONObject().put("v", 1).put("exported", Instant.now().toString()).put("plays", plays).put("favorites", favs).put("total_ms", hist.ms.toLong())
+        return runCatching { chamar(JSONObject().put("op", "estatisticas_aparelho").put("dados", dados)) }.isSuccess
+    }
+
+    suspend fun enviarPlaylists(): Boolean {
+        val b = e.bib ?: return false
+        val c = e.colecao
+        val pls = withContext(Dispatchers.IO) { runCatching { b.playlists() }.getOrNull() } ?: return false
+        val arr = JSONArray()
+        for (p in pls) {
+            val m3u = buildString {
+                append("#EXTM3U\n")
+                for (cm in p.faixas) {
+                    // o PC casa pela linha #EXTINF (artista - título); o caminho é o do celular
+                    val f = c?.porCaminho?.get(cm)?.let { c.faixas[it] }
+                    if (f != null) append("#EXTINF:${f.duracaoMs.toLong() / 1000},${f.artistas.joinToString(", ")} - ${f.titulo}\n")
+                    append(cm).append('\n')
+                }
+            }
+            arr.put(JSONObject().put("nome", p.nome).put("m3u8", m3u))
+        }
+        return runCatching { chamar(JSONObject().put("op", "playlists_aparelho").put("dados", JSONObject().put("playlists", arr))) }.isSuccess
+    }
+
+    // ── sincronizar (no WorkManager; aqui o trabalho em si) ──
+
+    suspend fun sincronizarAgora(): FimSync? {
+        val a = runCatching { aparelho() }.getOrNull() ?: return null
+        // o andamento chega de outra linha e entra na fila da principal: um que chegue depois do fim não
+        // pode trazer de volta o "Recebendo"
+        var terminou = false
+        val fim =
+            runCatching {
+                a.sincronizar(
+                    e.pastaSync,
+                    false,
+                    object : OuvinteSync {
+                        override fun andamento(x: AndamentoSync) {
+                            e.escopo.launch { if (!terminou) sync = x }
+                        }
+                    },
+                )
+            }
+        withContext(Dispatchers.Main) {
+            terminou = true
+            sync = null
+        }
+        fim.onFailure { tratar(it) }
+        val f = fim.getOrNull() ?: return null
+        ultimoSync = f
+        if (f.baixados > 0u || f.removidos > 0u) e.varrer()
+        if (e.prefs.enviarEstatisticas) enviarEstatisticas()
+        if (e.prefs.enviarPlaylists) enviarPlaylists()
+        return f
+    }
+}

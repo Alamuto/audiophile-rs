@@ -1,165 +1,545 @@
 package app.audiophile
 
-import android.media.AudioAttributes
-import android.media.MediaPlayer
+import android.content.Context
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.net.Uri
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.ForwardingPlayer
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.session.MediaSession
+import app.audiophile.tocar.BitPerfeito
+import app.audiophile.tocar.ProcessadorGanho
+import java.io.File
+import kotlin.math.min
+import kotlin.math.pow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import uniffi.audiophile_nucleo.InfoTocar
+import uniffi.audiophile_nucleo.LetraInfo
 
 /**
- * A fila e o que toca. Na R6.1 é um MediaPlayer simples, para o mini-player ter vida; a R6.2 troca o
- * motor por Media3 (sessão, notificação, ReplayGain, saída USB bit-perfect) sem mudar esta interface.
+ * O que toca: um ExoPlayer do processo inteiro. A interface fala com ele por aqui; a notificação, a
+ * tela de bloqueio, o Android Auto e o Tasker falam pela sessão do [ServicoTocador], que embrulha o
+ * mesmo player ([sessao]). O estado observável (fila, posição, tocando) é sempre lido do player, então
+ * os dois lados nunca discordam.
+ *
+ * A fila guarda caminhos (o `mediaId` de cada item), não índices da coleção: uma varredura no meio da
+ * música renumera a coleção e a fila continua certa. Embaralhar reordena a fila de verdade (e guarda a
+ * ordem original para desembaralhar), para "tocar a seguir" e arrastar na fila valerem o que se vê.
  */
-class Tocador(private val e: Estado) {
-    var fila by mutableStateOf<List<Int>>(emptyList())
+@OptIn(UnstableApi::class)
+class Tocador(private val ctx: Context, private val e: Estado) {
+    private val prefs get() = e.prefs
+    private val guardado = ctx.getSharedPreferences("fila", Context.MODE_PRIVATE)
+    val ganho = ProcessadorGanho()
+    val bitPerfeito = BitPerfeito(ctx)
+
+    val player: ExoPlayer =
+        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
+            .setHandleAudioBecomingNoisy(true)
+            .setWakeMode(C.WAKE_MODE_LOCAL)
+            .build()
+
+    /** O player que a sessão expõe: "anterior" e "próxima" seguem as configurações daqui. */
+    val sessao: Player =
+        object : ForwardingPlayer(player) {
+            override fun seekToPrevious() = anterior()
+
+            override fun seekToNext() = proxima()
+
+            override fun seekToPreviousMediaItem() = anterior()
+
+            override fun seekToNextMediaItem() = proxima()
+        }
+
+    var caminhos by mutableStateOf<List<String>>(emptyList())
         private set
     var pos by mutableIntStateOf(0)
         private set
     var tocando by mutableStateOf(false)
         private set
+    var carregando by mutableStateOf(false)
+        private set
     var posMs by mutableLongStateOf(0L)
         private set
     var durMs by mutableLongStateOf(0L)
         private set
+    var embaralhado by mutableStateOf(false)
 
-    val atual: Int? get() = fila.getOrNull(pos)
+    /** De onde veio a fila, para o topo do player ("Tocando da playlist"); nulo = deduz da fila. */
+    var origem by mutableStateOf<Origem?>(null)
+        private set
+    var repetir by mutableIntStateOf(Player.REPEAT_MODE_OFF)
+        private set
+    var letra by mutableStateOf<LetraInfo?>(null)
+        private set
+    var info by mutableStateOf<InfoTocar?>(null)
+        private set
 
-    private var mp: MediaPlayer? = null
+    /** O ganho aplicado na faixa atual, em dB (`null`: sem ReplayGain). */
+    var ganhoDb by mutableStateOf<Float?>(null)
+        private set
+
+    /** "bit-perfect: 96 kHz · 24 bits em <DAC>", quando o caminho está bit-perfect. */
+    var saida by mutableStateOf<String?>(null)
+        private set
+    var erro by mutableStateOf<String?>(null)
+        private set
+
+    /** A ordem antes de embaralhar (os caminhos), para voltar a ela. */
+    private var original: List<String> = emptyList()
+
+    /** Faixa atual como índice da coleção de agora. */
+    val atual: Int? get() = caminhos.getOrNull(pos)?.let { e.colecao?.porCaminho?.get(it) }
+
+    /** A fila como índices da coleção (faixas que sumiram da coleção ficam de fora). */
+    val fila: List<Int> get() = e.colecao?.porCaminho?.let { m -> caminhos.mapNotNull { m[it] } } ?: emptyList()
+
     private var relogio: Job? = null
+    private var contado: Pair<String, Long>? = null
 
-    fun tocar(lista: List<Int>, inicio: Int = 0, embaralhar: Boolean = false) {
-        if (lista.isEmpty()) return
-        contarSeTocou()
-        if (embaralhar) {
-            val primeira = lista[inicio.coerceIn(lista.indices)]
-            fila = listOf(primeira) + (lista - primeira).shuffled()
-            pos = 0
-        } else {
-            fila = lista
-            pos = inicio.coerceIn(lista.indices)
-        }
-        abrir(true)
+    init {
+        player.addListener(
+            object : Player.Listener {
+                override fun onEvents(p: Player, ev: Player.Events) = ler()
+
+                override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
+                    contarSeTocou()
+                    if (motivo == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT && prefs.pausarAoRepetir) player.pause()
+                    preparar(item?.mediaId)
+                }
+
+                override fun onPlayerError(x: PlaybackException) {
+                    Log.w("audiophile", "player: ${x.errorCodeName}", x)
+                    erro = "Não deu para tocar esta faixa (${x.errorCodeName})"
+                    // pula a faixa quebrada em vez de parar a fila inteira
+                    if (player.hasNextMediaItem()) {
+                        player.seekToNextMediaItem()
+                        player.prepare()
+                        player.play()
+                    }
+                }
+            }
+        )
+        ouvirFones()
     }
 
-    fun alternar() {
-        val m = mp ?: return abrir(true)
-        if (m.isPlaying) {
-            m.pause()
-            tocando = false
-        } else {
-            m.start()
-            tocando = true
-            seguir()
+    private fun ler() {
+        val n = player.mediaItemCount
+        val novos = List(n) { player.getMediaItemAt(it).mediaId }
+        if (novos != caminhos) caminhos = novos
+        pos = player.currentMediaItemIndex.coerceAtLeast(0)
+        tocando = player.isPlaying
+        carregando = player.playbackState == Player.STATE_BUFFERING
+        repetir = player.repeatMode
+        val d = player.duration
+        if (d != C.TIME_UNSET && d > 0) durMs = d
+        posMs = player.currentPosition
+        if (tocando) seguir() else salvar()
+        val chave = caminhos.getOrNull(pos) to tocando
+        if (chave != ultimoWidget) {
+            ultimoWidget = chave
+            runCatching { app.audiophile.fora.Widget.atualizar(ctx) }
         }
+    }
+
+    private var ultimoWidget: Pair<String?, Boolean>? = null
+
+    private fun seguir() {
+        if (relogio?.isActive == true) return
+        relogio =
+            e.escopo.launch {
+                var n = 0
+                while (isActive && player.isPlaying) {
+                    posMs = player.currentPosition
+                    if (++n % 20 == 0) salvar()
+                    delay(200)
+                }
+            }
+    }
+
+    // ── a fila ──
+
+    /** Toca `lista` (índices da coleção) a partir de `inicio`. */
+    fun tocar(lista: List<Int>, inicio: Int = 0, embaralhar: Boolean = false, de: Origem? = null) {
+        val c = e.colecao ?: return
+        if (lista.isEmpty()) return
+        tocarCaminhos(lista.map { c.faixas[it].caminho }, inicio.coerceIn(lista.indices), embaralhar || (prefs.manterEmbaralhado && embaralhado), de)
+    }
+
+    fun tocarCaminhos(lista: List<String>, inicio: Int, embaralhar: Boolean, de: Origem? = null) {
+        contarSeTocou()
+        erro = null
+        origem = de
+        podeSalvar = true
+        original = lista
+        embaralhado = embaralhar
+        val ordem = if (embaralhar) listOf(lista[inicio]) + (lista.filterIndexed { i, _ -> i != inicio }).shuffled() else lista
+        player.setMediaItems(ordem.map { item(it) }, if (embaralhar) 0 else inicio, 0L)
+        player.prepare()
+        player.play()
+    }
+
+    /**
+     * Toca a faixa `i` vinda de uma lista na tela (`mostrada`), respeitando "ao tocar de uma lista" (ou
+     * "de um álbum/artista", quando `doPai`).
+     */
+    fun tocarDaLista(mostrada: List<Int>, i: Int, doPai: Boolean = false, de: Origem? = null) {
+        val c = e.colecao ?: return
+        val f = c.faixas.getOrNull(i) ?: return
+        val modo = if (doPai) prefs.tocarNoPai else prefs.tocarNaLista
+        val lista =
+            when (modo) {
+                TocarDe.Mostrado -> mostrada
+                TocarDe.Tudo -> c.faixas.indices.sortedWith(compareBy({ c.faixas[it].album }, { c.faixas[it].disco }, { c.faixas[it].numero }))
+                TocarDe.Album -> c.faixasDoAlbum(f.album.toInt())
+                TocarDe.Artista -> c.artistaPorNome[c.albuns[f.album.toInt()].artista]?.let { a -> c.artistas[a].faixas.map { it.toInt() } } ?: mostrada
+                TocarDe.Genero -> f.generos.firstOrNull()?.let { g -> c.info.generos.firstOrNull { it.nome == g }?.faixas?.map { it.toInt() } } ?: mostrada
+                TocarDe.SoEla -> listOf(i)
+            }
+        val inicio = lista.indexOf(i).takeIf { it >= 0 } ?: return tocar(listOf(i))
+        // a origem só vale quando a fila é a lista mostrada; as outras o player deduz (álbum, artista)
+        tocar(lista, inicio, de = if (modo == TocarDe.Mostrado) de else if (modo == TocarDe.Tudo) Origem("Tocando", "Todas as faixas") else null)
+    }
+
+    /** "Tocar a seguir": logo depois da atual. */
+    fun aSeguir(lista: List<String>) {
+        if (lista.isEmpty()) return
+        if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
+        player.addMediaItems(pos + 1, lista.map { item(it) })
+        val atual = caminhos.getOrNull(pos)
+        val k = original.indexOf(atual)
+        original = if (k >= 0) original.take(k + 1) + lista + original.drop(k + 1) else original + lista
+    }
+
+    /** "Adicionar à fila": no fim. */
+    fun naFila(lista: List<String>) {
+        if (lista.isEmpty()) return
+        if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
+        player.addMediaItems(lista.map { item(it) })
+        original = original + lista
+    }
+
+    fun mover(de: Int, para: Int) {
+        if (de == para || de !in caminhos.indices || para !in caminhos.indices) return
+        player.moveMediaItem(de, para)
+        if (!embaralhado) original = List(player.mediaItemCount) { player.getMediaItemAt(it).mediaId }
+    }
+
+    fun tirar(k: Int) {
+        if (k !in caminhos.indices) return
+        val c = caminhos[k]
+        player.removeMediaItem(k)
+        original = original - c
+    }
+
+    fun irParaItem(k: Int) {
+        if (k !in caminhos.indices) return
+        contarSeTocou()
+        player.seekTo(k, 0L)
+        if (!prefs.lembrarPausa) player.play()
+    }
+
+    /** Limpa o que vem depois da atual. */
+    fun limparASeguir() {
+        val n = player.mediaItemCount
+        if (pos + 1 < n) player.removeMediaItems(pos + 1, n)
+    }
+
+    // ── controles ──
+
+    fun alternar() {
+        if (player.mediaItemCount == 0) return
+        if (player.playbackState == Player.STATE_IDLE) player.prepare()
+        if (player.playbackState == Player.STATE_ENDED) player.seekTo(0, 0L)
+        if (player.isPlaying) player.pause() else player.play()
     }
 
     fun proxima() {
-        if (fila.isEmpty()) return
+        if (player.mediaItemCount == 0) return
         contarSeTocou()
-        if (pos + 1 < fila.size) {
-            pos += 1
-            abrir(true)
-        } else {
-            parar()
-        }
+        if (player.hasNextMediaItem()) player.seekToNextMediaItem() else if (player.repeatMode == Player.REPEAT_MODE_ALL) player.seekTo(0, 0L) else return
+        if (!prefs.lembrarPausa) player.play()
     }
 
     fun anterior() {
-        if (fila.isEmpty()) return
-        // como em todo player: depois de 3 s, "anterior" volta ao começo da mesma faixa
-        if (posMs > 3000 || pos == 0) {
-            mp?.seekTo(0)
-            posMs = 0
-            return
+        if (player.mediaItemCount == 0) return
+        // "anterior volta ao começo": depois de 3 s, a mesma faixa do começo
+        if ((prefs.anteriorVolta && player.currentPosition > 3000) || !player.hasPreviousMediaItem()) {
+            player.seekTo(0L)
+        } else {
+            contarSeTocou()
+            player.seekToPreviousMediaItem()
         }
-        contarSeTocou()
-        pos -= 1
-        abrir(tocando)
+        posMs = player.currentPosition
+        if (!prefs.lembrarPausa) player.play()
     }
 
     fun irPara(ms: Long) {
-        mp?.seekTo(ms.toInt())
+        player.seekTo(ms)
         posMs = ms
     }
 
-    private fun parar() {
-        relogio?.cancel()
-        mp?.release()
-        mp = null
-        tocando = false
-        posMs = 0
-    }
-
-    private fun abrir(tocar: Boolean) {
-        val c = e.colecao ?: return
-        val i = atual ?: return
-        val f = c.faixas.getOrNull(i) ?: return
-        relogio?.cancel()
-        mp?.release()
-        posMs = 0
-        durMs = f.duracaoMs.toLong()
-        val m = MediaPlayer()
-        mp = m
-        m.setAudioAttributes(
-            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
-        )
-        m.setOnCompletionListener {
-            posMs = durMs
-            proxima()
-        }
-        m.setOnErrorListener { _, what, extra ->
-            Log.w("audiophile", "MediaPlayer erro $what/$extra em ${f.caminho}")
-            tocando = false
-            true
-        }
-        runCatching {
-            m.setDataSource(f.caminho)
-            m.setOnPreparedListener {
-                if (it.duration > 0) durMs = it.duration.toLong()
-                if (tocar) {
-                    it.start()
-                    tocando = true
-                    seguir()
-                }
-            }
-            m.prepareAsync()
-        }.onFailure {
-            Log.w("audiophile", "não abriu ${f.caminho}", it)
-            tocando = false
-        }
-    }
-
-    private fun seguir() {
-        relogio?.cancel()
-        relogio =
-            e.escopo.launch {
-                while (true) {
-                    val m = mp ?: break
-                    if (!m.isPlaying) break
-                    posMs = m.currentPosition.toLong()
-                    delay(250)
-                }
+    fun alternarRepetir() {
+        player.repeatMode =
+            when (player.repeatMode) {
+                Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
+                Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
+                else -> Player.REPEAT_MODE_OFF
             }
     }
+
+    /**
+     * Liga ou desliga o embaralhado sem cortar a faixa: a atual fica onde está, o resto se reordena em
+     * volta dela.
+     */
+    fun alternarEmbaralhar() {
+        val n = player.mediaItemCount
+        if (n == 0) {
+            embaralhado = !embaralhado
+            return
+        }
+        val atual = caminhos.getOrNull(pos) ?: return
+        val resto: List<String>
+        val antes: List<String>
+        if (embaralhado) {
+            val k = original.indexOf(atual).coerceAtLeast(0)
+            antes = original.take(k)
+            resto = original.drop(k + 1)
+        } else {
+            original = caminhos
+            antes = emptyList()
+            resto = (caminhos - atual).shuffled()
+        }
+        embaralhado = !embaralhado
+        if (pos + 1 < n) player.removeMediaItems(pos + 1, n)
+        if (pos > 0) player.removeMediaItems(0, pos)
+        if (antes.isNotEmpty()) player.addMediaItems(0, antes.map { item(it) })
+        if (resto.isNotEmpty()) player.addMediaItems(resto.map { item(it) })
+        salvar()
+    }
+
+    /** Para tudo (o "sair" do app, ou fechar a tarefa com a opção ligada). */
+    fun parar() {
+        contarSeTocou()
+        player.pause()
+        salvar()
+    }
+
+    // ── os itens ──
+
+    /** O item do player para um caminho, com os metadados da coleção (notificação, Auto). */
+    fun item(caminho: String): MediaItem {
+        val c = e.colecao
+        val f = c?.porCaminho?.get(caminho)?.let { c.faixas[it] }
+        val m = MediaMetadata.Builder().setIsPlayable(true).setIsBrowsable(false).setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
+        if (f != null && c != null) {
+            val a = c.albuns[f.album.toInt()]
+            m.setTitle(f.titulo)
+                .setArtist(f.artistas.joinToString(", "))
+                .setAlbumTitle(a.titulo)
+                .setAlbumArtist(a.artista)
+                .setTrackNumber(f.numero.toInt())
+                .setDiscNumber(f.disco.toInt())
+                .setDurationMs(f.duracaoMs.toLong())
+            if (f.ano > 0u) m.setRecordingYear(f.ano.toInt())
+            f.generos.firstOrNull()?.let { m.setGenre(it) }
+            (f.capa ?: a.capa)?.let { h -> e.caminhoCapa(h, true)?.let { m.setArtworkUri(Uri.fromFile(File(it))) } }
+        } else {
+            m.setTitle(File(caminho).nameWithoutExtension)
+        }
+        return MediaItem.Builder().setMediaId(caminho).setUri(Uri.fromFile(File(caminho))).setMediaMetadata(m.build()).build()
+    }
+
+    // ── a faixa nova: ganho, saída, letra ──
+
+    private fun preparar(caminho: String?) {
+        letra = null
+        info = null
+        if (caminho == null) return
+        val b = e.bib ?: return
+        val vizinhos = listOfNotNull(caminhos.getOrNull(pos - 1), caminhos.getOrNull(pos + 1))
+        e.escopo.launch {
+            val (i, l) = withContext(Dispatchers.IO) { runCatching { b.infoTocar(caminho) }.getOrNull() to runCatching { b.letra(caminho) }.getOrNull() }
+            if (caminhos.getOrNull(pos) != caminho) return@launch
+            info = i
+            letra = l
+            val bp = withContext(Dispatchers.IO) { bitPerfeito.ajustar(prefs.bitPerfeito, i?.taxa?.toInt() ?: 0, i?.bits?.toInt() ?: 0) }
+            saida = if (bp) bitPerfeito.descricao else null
+            aplicarGanho(i, caminho, vizinhos, bp)
+        }
+    }
+
+    /** Relê o ganho da faixa atual (a configuração mudou). */
+    fun reaplicarGanho() {
+        preparar(caminhos.getOrNull(pos))
+    }
+
+    private fun aplicarGanho(i: InfoTocar?, caminho: String, vizinhos: List<String>, bitPerfeitoAtivo: Boolean) {
+        // bit-perfect é bit-perfect: nenhum ganho
+        if (bitPerfeitoAtivo || prefs.modoGanho == ModoGanho.Desligado || i == null) {
+            ganho.ganho = 1f
+            ganhoDb = null
+            return
+        }
+        val c = e.colecao
+        val album = c?.porCaminho?.get(caminho)?.let { c.faixas[it].album }
+        val doAlbum =
+            when (prefs.modoGanho) {
+                ModoGanho.Album -> true
+                ModoGanho.Faixa -> false
+                // dinâmico: ganho de álbum quando a fila está tocando o álbum (o vizinho é do mesmo disco)
+                else -> album != null && vizinhos.any { v -> c.porCaminho[v]?.let { c.faixas[it].album } == album }
+            }
+        val (g, pico) =
+            if (doAlbum && i.rgAlbumGanho != null) i.rgAlbumGanho to i.rgAlbumPico
+            else if (i.rgFaixaGanho != null) i.rgFaixaGanho to i.rgFaixaPico
+            else i.rgAlbumGanho to i.rgAlbumPico
+        val db = if (g != null) g.toFloat() + prefs.preAmpCom else prefs.preAmpSem
+        var lin = 10f.pow(db / 20f)
+        // nunca passa do pico: ganho positivo não pode clipar
+        if (pico != null && pico > 0) lin = min(lin, (1.0 / pico).toFloat())
+        ganho.ganho = lin
+        ganhoDb = (20 * kotlin.math.log10(lin))
+    }
+
+    // ── contar, guardar, restaurar ──
 
     /** Conta a reprodução a partir da metade da faixa ou de 4 minutos, como o PC. */
     private fun contarSeTocou() {
-        val c = e.colecao ?: return
-        val f = atual?.let { c.faixas.getOrNull(it) } ?: return
-        val ms = if (posMs >= durMs - 500) durMs else posMs
-        if (durMs <= 0 || ms < minOf(durMs / 2, 240_000L)) return
+        val caminho = caminhos.getOrNull(pos) ?: return
+        val dur = durMs
+        val ms = if (posMs >= dur - 1500) dur else posMs
+        if (dur <= 0 || ms < minOf(dur / 2, 240_000L)) return
+        if (contado == caminho to ms) return
+        contado = caminho to ms
         val b = e.bib ?: return
         e.escopo.launch {
-            withContext(Dispatchers.IO) { runCatching { b.tocou(f.caminho, ms.toULong()) } }
+            withContext(Dispatchers.IO) { runCatching { b.tocou(caminho, ms.toULong()) } }
             e.recarregar()
         }
     }
+
+    /** Só guarda depois de a fila de antes voltar (ou de tocar algo novo): os eventos do player vazio, na
+     * abertura, apagavam a fila guardada antes de ela voltar. */
+    private var podeSalvar = false
+
+    private fun salvar() {
+        if (!podeSalvar) return
+        guardado
+            .edit()
+            .putString("caminhos", caminhos.joinToString("\n"))
+            .putString("original", original.joinToString("\n"))
+            .putInt("pos", pos)
+            .putLong("ms", player.currentPosition)
+            .putBoolean("embaralhado", embaralhado)
+            .putInt("repetir", player.repeatMode)
+            .apply()
+    }
+
+    /** Na primeira coleção do processo: a fila de antes volta, pausada onde estava. */
+    fun restaurar() {
+        if (player.mediaItemCount > 0) return
+        podeSalvar = true
+        val r = paraRetomar() ?: return
+        player.setMediaItems(r.mediaItems, r.startIndex, r.startPositionMs)
+        player.prepare()
+    }
+
+    /**
+     * A fila guardada, para voltar (o "tocar" do widget, do fone Bluetooth ou do cartão "retomar" do sistema
+     * com o processo novo: o Media3 pede pelo `onPlaybackResumption`). Volta também o embaralhar e o repetir.
+     */
+    fun paraRetomar(): MediaSession.MediaItemsWithStartPosition? {
+        podeSalvar = true
+        val lista = guardado.getString("caminhos", null)?.split('\n')?.filter { it.isNotEmpty() && File(it).exists() } ?: return null
+        if (lista.isEmpty()) return null
+        original = guardado.getString("original", null)?.split('\n')?.filter { it.isNotEmpty() } ?: lista
+        embaralhado = guardado.getBoolean("embaralhado", false)
+        player.repeatMode = guardado.getInt("repetir", Player.REPEAT_MODE_OFF)
+        return MediaSession.MediaItemsWithStartPosition(lista.map { item(it) }, guardado.getInt("pos", 0).coerceIn(lista.indices), guardado.getLong("ms", 0L))
+    }
+
+    /** Uma varredura trouxe metadados novos (capa, título): atualiza os itens sem parar a música. */
+    fun atualizarMetadados() {
+        for (k in 0 until player.mediaItemCount) {
+            val velho = player.getMediaItemAt(k)
+            val novo = item(velho.mediaId)
+            if (novo.mediaMetadata != velho.mediaMetadata) player.replaceMediaItem(k, novo)
+        }
+    }
+
+    // ── fones: "tocar ao conectar" ──
+
+    private fun ouvirFones() {
+        val am = ctx.getSystemService(AudioManager::class.java)
+        var primeira = true
+        am.registerAudioDeviceCallback(
+            object : AudioDeviceCallback() {
+                override fun onAudioDevicesAdded(novos: Array<out AudioDeviceInfo>) {
+                    // o registro entrega os aparelhos que já estavam ligados: esses não contam
+                    if (primeira) {
+                        primeira = false
+                        return
+                    }
+                    val fone =
+                        novos.any {
+                            it.isSink &&
+                                it.type in
+                                setOf(
+                                    AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+                                    AudioDeviceInfo.TYPE_WIRED_HEADSET,
+                                    AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+                                    AudioDeviceInfo.TYPE_USB_HEADSET,
+                                )
+                        }
+                    if (fone && prefs.autoplayFone && player.mediaItemCount > 0 && !player.isPlaying) {
+                        if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                        player.play()
+                    }
+                }
+            },
+            Handler(Looper.getMainLooper()),
+        )
+    }
 }
+
+/** A saída de áudio do ExoPlayer com o ReplayGain na cadeia. */
+@OptIn(UnstableApi::class)
+private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho) : DefaultRenderersFactory(ctx) {
+    override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
+        DefaultAudioSink.Builder(context)
+            .setAudioProcessors(arrayOf(ganho))
+            .setEnableFloatOutput(enableFloatOutput)
+            .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+            .build()
+}
+
+/** O topo do player: "TOCANDO DA PLAYLIST" / "Domingo". */
+data class Origem(val tipo: String, val nome: String)

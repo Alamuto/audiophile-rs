@@ -116,6 +116,118 @@ pub struct Biblioteca {
     banco: Mutex<Banco>,
     capas: PathBuf,
     colecao: Mutex<Option<Arc<Colecao>>>,
+    config: Mutex<ConfigBiblioteca>,
+}
+
+/// As configurações de biblioteca do Auxio que mexem no que entra na coleção.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct ConfigBiblioteca {
+    /// Separadores de artista (`;`, ` feat. `...). Vazio: os padrões.
+    pub separadores: Vec<String>,
+    /// Pastas cujas faixas ficam fora da coleção (Auxio: pastas excluídas).
+    pub excluidas: Vec<String>,
+    /// Incluir arquivos e pastas ocultos (que começam com ponto).
+    pub ocultos: bool,
+    /// Deixar de fora toques, notificações, alarmes e gravações (Auxio: "excluir o que não é música").
+    pub so_musica: bool,
+    /// Listar também quem só participa de faixas (Auxio: o contrário de "esconder colaboradores").
+    pub colaboradores: bool,
+}
+
+impl Default for ConfigBiblioteca {
+    fn default() -> Self {
+        Self { separadores: vec![], excluidas: vec![], ocultos: false, so_musica: true, colaboradores: false }
+    }
+}
+
+/// O que o player precisa além da coleção: ganho (ReplayGain) e o formato real.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct InfoTocar {
+    pub rg_faixa_ganho: Option<f64>,
+    pub rg_faixa_pico: Option<f64>,
+    pub rg_album_ganho: Option<f64>,
+    pub rg_album_pico: Option<f64>,
+    pub formato: String,
+    pub taxa: u32,
+    pub bits: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct LinhaLetra {
+    pub inicio_ms: u64,
+    pub texto: String,
+}
+
+/// Letra local (`.lrc` ao lado ou nas tags). Sem tempos, `inicio_ms` vale 0 em todas as linhas.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct LetraInfo {
+    pub sincronizada: bool,
+    pub linhas: Vec<LinhaLetra>,
+    pub origem: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct PlaylistInfo {
+    pub id: i64,
+    pub nome: String,
+    /// Caminhos, na ordem.
+    pub faixas: Vec<String>,
+    pub modificada: i64,
+}
+
+/// Uma linha de ranking das estatísticas.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Contagem {
+    pub nome: String,
+    /// Faixa: o caminho. Álbum: o nome do álbum. Artista: o nome.
+    pub chave: String,
+    pub vezes: u32,
+    pub ms: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Estatisticas {
+    pub reproducoes: u32,
+    pub ms: u64,
+    pub faixas_distintas: u32,
+    pub artistas: Vec<Contagem>,
+    pub albuns: Vec<Contagem>,
+    pub faixas: Vec<Contagem>,
+    /// 24 posições, na hora local (o Kotlin manda o fuso).
+    pub por_hora: Vec<u32>,
+    /// 7 posições, domingo primeiro.
+    pub por_dia: Vec<u32>,
+    /// Maior sequência de dias seguidos com música.
+    pub dias_seguidos: u32,
+    /// A reprodução mais antiga do período (0 sem nenhuma).
+    pub primeira: i64,
+}
+
+fn caminho_excluido(caminho: &str, c: &ConfigBiblioteca) -> bool {
+    let p = caminho.replace('\\', "/");
+    let fora = c.excluidas.iter().any(|e| {
+        let e = e.replace('\\', "/");
+        let e = e.trim_end_matches('/');
+        !e.is_empty() && (p == e || p.starts_with(&format!("{e}/")))
+    });
+    if fora {
+        return true;
+    }
+    if !c.ocultos && p.split('/').any(|s| s.len() > 1 && s.starts_with('.')) {
+        return true;
+    }
+    const NAO_MUSICA: [&str; 6] =
+        ["/Ringtones/", "/Notifications/", "/Alarms/", "/Recordings/", "/Call recordings/", "/Audiobooks/"];
+    c.so_musica && NAO_MUSICA.iter().any(|f| p.contains(f))
+}
+
+/// Ranking por chave, do mais tocado; empate pelo tempo ouvido.
+fn ranking(m: std::collections::HashMap<String, (String, u32, u64)>, n: usize) -> Vec<Contagem> {
+    let mut v: Vec<Contagem> =
+        m.into_iter().map(|(chave, (nome, vezes, ms))| Contagem { nome, chave, vezes, ms }).collect();
+    v.sort_by(|a, b| b.vezes.cmp(&a.vezes).then(b.ms.cmp(&a.ms)).then(a.nome.cmp(&b.nome)));
+    v.truncate(n);
+    v
 }
 
 /// Abre (ou cria) a biblioteca na pasta de dados do app.
@@ -128,6 +240,7 @@ pub fn abrir_biblioteca(dados: String) -> Result<Arc<Biblioteca>, ErroBiblioteca
         banco: Mutex::new(banco),
         capas: dir.join("capas"),
         colecao: Mutex::new(None),
+        config: Mutex::new(ConfigBiblioteca::default()),
     }))
 }
 
@@ -142,6 +255,10 @@ fn agora_s() -> i64 {
 }
 
 impl Biblioteca {
+    fn tipo_artista(&self) -> TipoArtista {
+        if self.config.lock().map(|c| c.colaboradores).unwrap_or(false) { TipoArtista::Todos } else { TipoArtista::Album }
+    }
+
     fn montar(&self) -> Result<Arc<Colecao>, ErroBiblioteca> {
         if let Some(c) = self.colecao.lock().unwrap().clone() {
             return Ok(c);
@@ -158,7 +275,13 @@ impl Biblioteca {
                 .collect();
             (linhas, raizes)
         };
-        let seps: Vec<&str> = core_library::agrupar::SEPARADORES_PADRAO.to_vec();
+        let cfg = self.config.lock().unwrap().clone();
+        let linhas: Vec<_> = linhas.into_iter().filter(|l| !caminho_excluido(&l.caminho, &cfg)).collect();
+        let seps: Vec<&str> = if cfg.separadores.is_empty() {
+            core_library::agrupar::SEPARADORES_PADRAO.to_vec()
+        } else {
+            cfg.separadores.iter().map(String::as_str).collect()
+        };
         let c = Arc::new(Colecao::montar(linhas, &seps, &[], &raizes));
         *self.colecao.lock().unwrap() = Some(c.clone());
         Ok(c)
@@ -176,6 +299,7 @@ impl Biblioteca {
     pub fn varrer(
         &self,
         pastas: Vec<String>,
+        tudo: bool,
         ouvinte: Arc<dyn OuvinteVarredura>,
     ) -> Result<ResumoVarredura, ErroBiblioteca> {
         let t0 = std::time::Instant::now();
@@ -186,7 +310,8 @@ impl Biblioteca {
                 b.remover_pasta(p.id).map_err(falhou)?;
             }
         }
-        let op = varredura::Opcoes::new(&self.capas);
+        let mut op = varredura::Opcoes::new(&self.capas);
+        op.reler_tudo = tudo;
         let mut r = ResumoVarredura {
             encontrados: 0,
             novos: 0,
@@ -265,7 +390,7 @@ impl Biblioteca {
                 })
                 .collect(),
             artistas: c
-                .artistas(TipoArtista::Album)
+                .artistas(self.tipo_artista())
                 .iter()
                 .map(|a| ArtistaInfo {
                     nome: a.nome.clone(),
@@ -301,7 +426,7 @@ impl Biblioteca {
         faixas.truncate(n);
         let mut albuns = c.albuns_em(core_library::colecao::OrdemAlbum::MaisTocados, t);
         albuns.truncate(n);
-        let mut artistas = c.artistas_em(TipoArtista::Album, t);
+        let mut artistas = c.artistas_em(self.tipo_artista(), t);
         artistas.truncate(n);
         Ok(Achados {
             faixas: u(&faixas),
@@ -369,6 +494,144 @@ impl Biblioteca {
         self.sujar();
         Ok(n as u32)
     }
+
+    /// Troca as configurações de biblioteca; a próxima `colecao()` já sai filtrada.
+    pub fn configurar(&self, config: ConfigBiblioteca) {
+        let mudou = *self.config.lock().unwrap() != config;
+        *self.config.lock().unwrap() = config;
+        if mudou {
+            self.sujar();
+        }
+    }
+
+    /// Ganho e formato de uma faixa, para o player.
+    pub fn info_tocar(&self, caminho: String) -> Option<InfoTocar> {
+        let p = self.banco.lock().unwrap().para_tocar_caminho(&caminho).ok()??;
+        Some(InfoTocar {
+            rg_faixa_ganho: p.rg_faixa_ganho,
+            rg_faixa_pico: p.rg_faixa_pico,
+            rg_album_ganho: p.rg_album_ganho,
+            rg_album_pico: p.rg_album_pico,
+            formato: p.formato,
+            taxa: p.taxa,
+            bits: p.bits,
+        })
+    }
+
+    /// A letra local da faixa (`.lrc` ao lado vence; depois a das tags). Nada de rede no celular.
+    pub fn letra(&self, caminho: String) -> Option<LetraInfo> {
+        use core_meta::letras::{ler, Letra};
+        let (l, origem) = ler(Path::new(&caminho))?;
+        let (sincronizada, linhas) = match l {
+            Letra::Sincronizada(v) => {
+                (true, v.into_iter().map(|x| LinhaLetra { inicio_ms: x.inicio_ms, texto: x.texto }).collect())
+            }
+            Letra::Simples(v) => (false, v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect()),
+        };
+        Some(LetraInfo { sincronizada, linhas, origem: origem.nome().to_owned() })
+    }
+
+    /// As playlists comuns (as inteligentes ficam no PC), com as faixas.
+    pub fn playlists(&self) -> Result<Vec<PlaylistInfo>, ErroBiblioteca> {
+        let b = self.banco.lock().unwrap();
+        let mut v = Vec::new();
+        for p in b.playlists().map_err(falhou)? {
+            if !p.regras.is_empty() {
+                continue;
+            }
+            let faixas = b.faixas_da_playlist(p.id).map_err(falhou)?;
+            v.push(PlaylistInfo { id: p.id, nome: p.nome, faixas, modificada: p.modificada });
+        }
+        v.sort_by_key(|a| std::cmp::Reverse(a.modificada));
+        Ok(v)
+    }
+
+    pub fn criar_playlist(&self, nome: String, caminhos: Vec<String>) -> Result<i64, ErroBiblioteca> {
+        let mut b = self.banco.lock().unwrap();
+        let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
+        if !caminhos.is_empty() {
+            b.definir_faixas_da_playlist(id, &caminhos).map_err(falhou)?;
+        }
+        Ok(id)
+    }
+
+    pub fn renomear_playlist(&self, id: i64, nome: String) -> Result<(), ErroBiblioteca> {
+        self.banco.lock().unwrap().renomear_playlist(id, &nome).map_err(falhou)
+    }
+
+    pub fn apagar_playlist(&self, id: i64) -> Result<(), ErroBiblioteca> {
+        self.banco.lock().unwrap().apagar_playlist(id).map_err(falhou)
+    }
+
+    /// Acrescenta no fim; com `sem_repetir`, o que já está fica de fora. Devolve quantas entraram.
+    pub fn adicionar_a_playlist(&self, id: i64, caminhos: Vec<String>, sem_repetir: bool) -> Result<u32, ErroBiblioteca> {
+        let n = self.banco.lock().unwrap().adicionar_a_playlist(id, &caminhos, sem_repetir).map_err(falhou)?;
+        Ok(n as u32)
+    }
+
+    /// Reordenar ou tirar faixas: a lista nova inteira.
+    pub fn definir_faixas_da_playlist(&self, id: i64, caminhos: Vec<String>) -> Result<(), ErroBiblioteca> {
+        self.banco.lock().unwrap().definir_faixas_da_playlist(id, &caminhos).map_err(falhou)
+    }
+
+    /// Estatísticas do que tocou desde `desde` (segundos Unix; 0 = sempre). `fuso_s` é o deslocamento
+    /// da hora local (para "por hora" e para contar os dias).
+    pub fn estatisticas(&self, desde: i64, fuso_s: i64, limite: u32) -> Result<Estatisticas, ErroBiblioteca> {
+        use std::collections::{BTreeSet, HashMap, HashSet};
+        let h = self.banco.lock().unwrap().historico(1_000_000).map_err(falhou)?;
+        let n = limite as usize;
+        let (mut artistas, mut albuns, mut faixas) = (HashMap::new(), HashMap::new(), HashMap::new());
+        let mut por_hora = vec![0u32; 24];
+        let mut por_dia = vec![0u32; 7];
+        let mut dias = BTreeSet::new();
+        let mut distintas = HashSet::new();
+        let (mut total, mut ms, mut primeira) = (0u32, 0u64, 0i64);
+        for r in h.iter().filter(|r| r.quando >= desde) {
+            total += 1;
+            ms += r.tocado_ms;
+            primeira = if primeira == 0 { r.quando } else { primeira.min(r.quando) };
+            distintas.insert(r.caminho.as_str());
+            let local = r.quando + fuso_s;
+            let dia = local.div_euclid(86_400);
+            dias.insert(dia);
+            por_hora[(local.rem_euclid(86_400) / 3600) as usize] += 1;
+            // 1/1/1970 foi uma quinta-feira (4, com domingo = 0)
+            por_dia[((dia + 4).rem_euclid(7)) as usize] += 1;
+            let somar = |m: &mut HashMap<String, (String, u32, u64)>, chave: &str, nome: &str| {
+                let e = m.entry(chave.to_owned()).or_insert_with(|| (nome.to_owned(), 0, 0));
+                e.1 += 1;
+                e.2 += r.tocado_ms;
+            };
+            let titulo = if r.titulo.is_empty() { &r.caminho } else { &r.titulo };
+            somar(&mut faixas, &r.caminho, titulo);
+            if !r.album.is_empty() {
+                somar(&mut albuns, &r.album, &r.album);
+            }
+            // o histórico guarda os artistas juntados por ", " (`artistas_texto`)
+            for a in r.artistas.split(", ").map(str::trim).filter(|a| !a.is_empty()) {
+                somar(&mut artistas, a, a);
+            }
+        }
+        // a maior sequência de dias seguidos
+        let (mut melhor, mut atual, mut antes) = (0u32, 0u32, i64::MIN);
+        for &d in &dias {
+            atual = if d == antes + 1 { atual + 1 } else { 1 };
+            melhor = melhor.max(atual);
+            antes = d;
+        }
+        Ok(Estatisticas {
+            reproducoes: total,
+            ms,
+            faixas_distintas: distintas.len() as u32,
+            artistas: ranking(artistas, n),
+            albuns: ranking(albuns, n),
+            faixas: ranking(faixas, n),
+            por_hora,
+            por_dia,
+            dias_seguidos: melhor,
+            primeira,
+        })
+    }
 }
 
 #[cfg(test)]
@@ -414,7 +677,7 @@ mod testes {
 
         let bib = abrir_biblioteca(dados.to_string_lossy().into_owned()).unwrap();
         let pasta = base.join("Music").to_string_lossy().into_owned();
-        let r = bib.varrer(vec![pasta.clone()], Arc::new(Mudo)).unwrap();
+        let r = bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
         assert_eq!(r.encontrados, 2);
         assert_eq!(r.novos, 2);
 
@@ -435,10 +698,43 @@ mod testes {
         assert_eq!(bib.amar(vec![caminho.clone()], true).unwrap(), 1);
         assert!(bib.colecao().unwrap().faixas.iter().any(|f| f.amada));
 
+        // estatísticas: uma reprodução, da faixa e do álbum certos; um dia seguido
+        let e = bib.estatisticas(0, 0, 10).unwrap();
+        assert_eq!(e.reproducoes, 1);
+        assert_eq!(e.faixas[0].chave, caminho);
+        assert_eq!(e.dias_seguidos, 1);
+        assert_eq!(e.por_hora.iter().sum::<u32>(), 1);
+        assert_eq!(bib.estatisticas(i64::MAX, 0, 10).unwrap().reproducoes, 0);
+
+        // letra: o .lrc ao lado da música
+        std::fs::write(f1.with_extension("lrc"), "[00:01.00]primeira linha\n[00:02.50]segunda\n").unwrap();
+        let l = bib.letra(caminho.clone()).unwrap();
+        assert!(l.sincronizada);
+        assert_eq!(l.linhas[1].inicio_ms, 2500);
+        assert!(bib.info_tocar(caminho.clone()).is_some());
+
+        // playlists: criar, acrescentar sem repetir, reordenar, apagar
+        let outra = c.faixas.iter().find(|f| f.caminho != caminho).unwrap().caminho.clone();
+        let id = bib.criar_playlist("Minha".into(), vec![caminho.clone()]).unwrap();
+        assert_eq!(bib.adicionar_a_playlist(id, vec![caminho.clone(), outra.clone()], true).unwrap(), 1);
+        bib.definir_faixas_da_playlist(id, vec![outra.clone(), caminho.clone()]).unwrap();
+        assert_eq!(bib.playlists().unwrap()[0].faixas, vec![outra.clone(), caminho.clone()]);
+        bib.apagar_playlist(id).unwrap();
+        assert!(bib.playlists().unwrap().is_empty());
+
+        // pasta excluída some da coleção sem varrer de novo
+        bib.configurar(ConfigBiblioteca { excluidas: vec![musica.to_string_lossy().into_owned()], ..Default::default() });
+        assert!(bib.colecao().unwrap().faixas.is_empty());
+        bib.configurar(ConfigBiblioteca::default());
+        assert_eq!(bib.colecao().unwrap().faixas.len(), 2);
+        assert!(caminho_excluido("/sdcard/Ringtones/x.ogg", &ConfigBiblioteca::default()));
+        assert!(caminho_excluido("/sdcard/.oculta/x.ogg", &ConfigBiblioteca::default()));
+        assert!(!caminho_excluido("/sdcard/Music/x.ogg", &ConfigBiblioteca::default()));
+
         // segunda varredura: nada novo; tirar a pasta da lista some com tudo
-        let r = bib.varrer(vec![pasta], Arc::new(Mudo)).unwrap();
+        let r = bib.varrer(vec![pasta], false, Arc::new(Mudo)).unwrap();
         assert_eq!(r.novos, 0);
-        bib.varrer(vec![], Arc::new(Mudo)).unwrap();
+        bib.varrer(vec![], false, Arc::new(Mudo)).unwrap();
         assert!(bib.colecao().unwrap().faixas.is_empty());
         drop(bib);
         let _ = std::fs::remove_dir_all(&base);

@@ -1,6 +1,12 @@
 package app.audiophile
 
 import android.content.Context
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -15,9 +21,11 @@ import uniffi.audiophile_nucleo.AlbumInfo
 import uniffi.audiophile_nucleo.ArtistaInfo
 import uniffi.audiophile_nucleo.Biblioteca
 import uniffi.audiophile_nucleo.ColecaoInfo
+import uniffi.audiophile_nucleo.ConfigBiblioteca
 import uniffi.audiophile_nucleo.FaixaInfo
 import uniffi.audiophile_nucleo.FaseVarredura
 import uniffi.audiophile_nucleo.OuvinteVarredura
+import uniffi.audiophile_nucleo.PlaylistInfo
 import uniffi.audiophile_nucleo.abrirBiblioteca
 
 /** A coleção do núcleo (um lote) mais os índices que as telas usam. */
@@ -50,10 +58,28 @@ class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
     }
     val albunsHiRes: List<Int> by lazy { info.albuns.indices.filter { info.albuns[it].hiRes } }
     val artistasPrincipais: List<Int> by lazy { info.artistas.indices.sortedByDescending { info.artistas[it].faixas.size } }
+    /** Gêneros pelo total de reproduções das faixas deles. */
+    val generosMaisOuvidos: List<Int> by lazy {
+        info.generos.indices.map { g -> g to info.generos[g].faixas.sumOf { info.faixas[it.toInt()].tocadas.toLong() } }
+            .filter { it.second > 0 }.sortedByDescending { it.second }.map { it.first }
+    }
     val amadas: List<Int> by lazy { info.faixas.indices.filter { info.faixas[it].amada } }
     val duracaoTotalMs: Long by lazy { info.faixas.sumOf { it.duracaoMs.toLong() } }
 
     fun capaDoArtista(a: ArtistaInfo): String? = a.albuns.firstNotNullOfOrNull { info.albuns[it.toInt()].capa }
+
+    /**
+     * Ordena faixas por uma das ordens das configurações (album_songs_sort, artist_songs_sort,
+     * genre_songs_sort): "Disco" (álbum, disco, número), "Alfabetica", "MaisTocados", "Recentes".
+     */
+    fun ordenar(lista: List<Int>, ordem: String): List<Int> =
+        when (ordem) {
+            "Alfabetica" -> lista.sortedWith { a, b -> app.audiophile.ui.porNome.compare(info.faixas[a].titulo, info.faixas[b].titulo) }
+            "MaisTocados" -> lista.sortedByDescending { info.faixas[it].tocadas }
+            "Recentes" -> lista.sortedByDescending { info.faixas[it].tocadaEm }
+            "Ano" -> lista.sortedWith(compareBy({ info.faixas[it].ano }, { info.faixas[it].album }, { info.faixas[it].disco }, { info.faixas[it].numero }))
+            else -> lista.sortedWith(compareBy({ info.faixas[it].album }, { info.faixas[it].disco }, { info.faixas[it].numero }))
+        }
 
     /** Faixas de um álbum, na ordem do disco. */
     fun faixasDoAlbum(i: Int): List<Int> = info.albuns[i].faixas.map { it.toInt() }
@@ -74,32 +100,95 @@ class Estado(private val ctx: Context) {
         private set
     var varredura by mutableStateOf<Varredura?>(null)
         private set
+
+    /** Sobe a cada coleção nova (as telas que leem do núcleo, como playlists e estatísticas, releem). */
+    var versao by mutableStateOf(0)
+        private set
     var permissao by mutableStateOf(false)
 
     /** A Activity liga isto ao pedido de permissão do sistema. */
     var pedirPermissao: () -> Unit = {}
-    val tocador = Tocador(this)
+    val prefs = Preferencias(ctx)
+    val tocador = Tocador(ctx, this)
+    val pc = Pc(ctx, this)
 
-    private val prefs = ctx.getSharedPreferences("audiophile", Context.MODE_PRIVATE)
+    /** As playlists do aparelho (as regulares; as inteligentes são do PC). */
+    var playlists by mutableStateOf<List<PlaylistInfo>>(emptyList())
+        private set
 
-    /** As pastas varridas. Por enquanto a Música do aparelho; a escolha de pastas vem na R6.3. */
+    /** A pasta que a sincronização com o PC enche (do app; some se o app for desinstalado). */
+    val pastaSync: String = (ctx.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: ctx.filesDir).absolutePath
+
+    /** As pastas varridas: as escolhidas (ou a Música do aparelho) mais a da sincronização. */
     fun pastas(): List<String> =
-        prefs.getStringSet("pastas", null)?.toList()
-            ?: listOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath)
+        (prefs.pastas.ifEmpty { listOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath) } + pastaSync).distinct()
 
     init {
+        configurar()
         recarregar()
+    }
+
+    private var observador: ContentObserver? = null
+    private var adiada: Job? = null
+
+    /** "Observar mudanças": o MediaStore avisa quando entra ou sai música; varre 3 s depois do último aviso. */
+    fun observar() {
+        val cr = ctx.contentResolver
+        observador?.let { cr.unregisterContentObserver(it) }
+        observador = null
+        if (!prefs.observar) return
+        val o =
+            object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    adiada?.cancel()
+                    adiada =
+                        escopo.launch {
+                            delay(3000)
+                            if (permissao) varrer()
+                        }
+                }
+            }
+        runCatching { cr.registerContentObserver(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, o) }.onSuccess { observador = o }
+    }
+
+    /** Leva as opções da biblioteca ao núcleo (o filtro vale já na próxima leitura da coleção). */
+    fun configurar() {
+        bib?.configurar(ConfigBiblioteca(prefs.separadores, prefs.excluidas, prefs.ocultos, prefs.soMusica, !prefs.esconderColaboradores))
+    }
+
+    private var restaurada = false
+    private val aoCarregarFila = mutableListOf<(Colecao) -> Unit>()
+
+    /** Roda `f` com a coleção: já, se ela existe; senão, quando chegar (atalhos na abertura fria). */
+    fun aoCarregar(f: (Colecao) -> Unit) {
+        val c = colecao
+        if (c != null) f(c) else aoCarregarFila += f
     }
 
     fun recarregar() {
         val b = bib ?: return
         escopo.launch {
             val c = withContext(Dispatchers.IO) { runCatching { Colecao(b.colecao(), b.recentes(40u)) }.getOrNull() }
-            if (c != null) colecao = c
+            if (c != null) {
+                colecao = c
+                if (!restaurada) {
+                    restaurada = true
+                    tocador.restaurar()
+                } else {
+                    tocador.atualizarMetadados()
+                }
+                versao++
+                recarregarPlaylists()
+                if (aoCarregarFila.isNotEmpty()) {
+                    val fs = aoCarregarFila.toList()
+                    aoCarregarFila.clear()
+                    fs.forEach { it(c) }
+                }
+            }
         }
     }
 
-    fun varrer() {
+    fun varrer(tudo: Boolean = false) {
         val b = bib ?: return
         if (varredura != null) return
         varredura = Varredura(FaseVarredura.LISTANDO, 0, 0)
@@ -110,7 +199,7 @@ class Estado(private val ctx: Context) {
                         escopo.launch { if (varredura != null) varredura = Varredura(fase, feitos.toInt(), total.toInt()) }
                     }
                 }
-            val r = withContext(Dispatchers.IO) { runCatching { b.varrer(pastas(), ouvinte) } }
+            val r = withContext(Dispatchers.IO) { runCatching { b.varrer(pastas(), tudo, ouvinte) } }
             r.onFailure { Log.e("audiophile", "varredura", it) }
             r.onSuccess { Log.i("audiophile", "varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
             varredura = null
@@ -127,4 +216,23 @@ class Estado(private val ctx: Context) {
     }
 
     fun caminhoCapa(hash: String, grande: Boolean): String? = bib?.caminhoCapa(hash, grande)
+
+    fun recarregarPlaylists() {
+        val b = bib ?: return
+        escopo.launch { playlists = withContext(Dispatchers.IO) { runCatching { b.playlists() }.getOrDefault(emptyList()) } }
+    }
+
+    /** Uma mudança em playlist: roda no núcleo, relê e mostra o aviso que ela devolver. */
+    fun playlist(f: (Biblioteca) -> String?) {
+        val b = bib ?: return
+        escopo.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { f(b) } }
+            r.onFailure {
+                Log.w("audiophile", "playlist", it)
+                app.audiophile.ui.Ui.avisar("Não deu: ${it.message}")
+            }
+            r.getOrNull()?.let { app.audiophile.ui.Ui.avisar(it) }
+            recarregarPlaylists()
+        }
+    }
 }
