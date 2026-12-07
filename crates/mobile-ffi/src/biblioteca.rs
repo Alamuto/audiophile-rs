@@ -112,6 +112,14 @@ pub trait OuvinteVarredura: Send + Sync {
     fn andamento(&self, fase: FaseVarredura, feitos: u32, total: u32);
 }
 
+/// A forma de onda de uma faixa (R7.5): picos de 0 a 255 e onde começa o trecho mais forte.
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct OndaInfo {
+    pub picos: Vec<u8>,
+    pub climax_s: f64,
+    pub duracao_s: f64,
+}
+
 #[derive(uniffi::Object)]
 pub struct Biblioteca {
     banco: Mutex<Banco>,
@@ -429,6 +437,37 @@ impl Biblioteca {
                 })
                 .collect(),
         })
+    }
+
+    /// R7.5: o feed do Descobrir (índices em `colecao().faixas`), uma faixa por álbum, as menos ouvidas antes.
+    pub fn descobrir(&self, genero: Option<String>, semente: u64, n: u32, pular: Vec<String>) -> Result<Vec<u32>, ErroBiblioteca> {
+        let c = self.montar()?;
+        let pular: std::collections::HashSet<&str> = pular.iter().map(String::as_str).collect();
+        let ids: std::collections::HashSet<i64> =
+            c.faixas.iter().filter(|f| pular.contains(f.caminho.as_str())).map(|f| f.id).collect();
+        Ok(u(&core_library::descobrir::feed(&c, genero.as_deref(), semente, n as usize, &ids)))
+    }
+
+    /// Os gêneros com faixas bastantes para um feed.
+    pub fn generos_descobrir(&self) -> Result<Vec<String>, ErroBiblioteca> {
+        Ok(core_library::descobrir::generos_do_feed(&*self.montar()?, 6))
+    }
+
+    /// Faixas parecidas com a do índice `base` (mesmo artista, gênero, época): a Rádio e "Parecidas".
+    pub fn parecidas(&self, base: u32, n: u32, semente: u64, evitar_artistas: Vec<String>) -> Result<Vec<u32>, ErroBiblioteca> {
+        let c = self.montar()?;
+        let ev = core_library::parecidas::Evitar {
+            artistas: evitar_artistas.into_iter().map(|a| a.to_lowercase()).collect(),
+            ..Default::default()
+        };
+        Ok(u(&core_library::parecidas::parecidas(&c, base as usize, n as usize, semente, &ev)))
+    }
+
+    /// A forma de onda e o clímax de uma faixa (analisa uma vez; fica em `ondas/` ao lado das capas).
+    pub fn onda(&self, caminho: String) -> Option<OndaInfo> {
+        let cache = self.capas.parent()?.join("ondas");
+        let o = core_audio::onda::obter(&cache, std::path::Path::new(&caminho), &std::sync::atomic::AtomicBool::new(false)).ok()?;
+        Some(OndaInfo { picos: o.picos, climax_s: o.climax, duracao_s: o.duracao })
     }
 
     /// Busca na coleção (sem acento, aproximada), a cada tecla.

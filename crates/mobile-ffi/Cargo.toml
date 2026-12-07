@@ -25,6 +25,7 @@ bindgen = ["uniffi/cli"]
 core-model = { path = "../core-model" }
 sync = { path = "../sync" }
 core-library = { path = "../core-library" }
+core-audio = { path = "../core-audio" }
 core-store = { path = "../core-store" }
 core-meta = { path = "../core-meta" }
 uniffi = "0.33"

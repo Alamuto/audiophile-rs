@@ -305,6 +305,8 @@ pub enum Acao {
     Barra(crate::barra_ui::AcaoBarra),
     // R7.4
     Inicio(crate::inicio_ui::AcaoInicio),
+    // R7.5
+    Descobrir(crate::descobrir_ui::AcaoDescobrir),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -585,6 +587,9 @@ pub struct Casca {
     pub rolagens_inicio: HashMap<String, ScrollHandle>,
     pub rolagem_inicio_v: ScrollHandle,
     pub mouse: (f32, f32),
+    /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
+    pub descobrir: crate::descobrir_ui::Descobrir,
+    pub descobrir_salvas: std::collections::HashSet<String>,
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -941,6 +946,8 @@ impl Casca {
             rolagens_inicio: HashMap::new(),
             rolagem_inicio_v: ScrollHandle::new(),
             mouse: (0.0, 0.0),
+            descobrir: Default::default(),
+            descobrir_salvas: Default::default(),
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1417,6 +1424,10 @@ impl Casca {
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
             Acao::Aba(a) => self.executar_aba(a, window, cx),
             Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),
+            Acao::Descobrir(a) => {
+                self.fechar_menu();
+                self.executar_descobrir(a, window, cx);
+            }
             Acao::Inicio(a) => {
                 self.fechar_menu();
                 self.executar_inicio(a, window, cx);

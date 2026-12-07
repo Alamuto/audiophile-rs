@@ -301,6 +301,39 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         if (!prefs.lembrarPausa) player.play()
     }
 
+    // ── prévias do Descobrir (R7.5): a fila de antes fica guardada e volta ao sair ──
+    private var guardadaPrevia: Triple<List<MediaItem>, Int, Long>? = null
+    var emPrevia by mutableStateOf(false)
+        private set
+
+    fun previa(caminho: String, inicioMs: Long) {
+        if (guardadaPrevia == null) {
+            guardadaPrevia = Triple((0 until player.mediaItemCount).map { player.getMediaItemAt(it) }, player.currentMediaItemIndex, player.currentPosition)
+        }
+        contarSeTocou()
+        emPrevia = true
+        podeSalvar = false
+        player.setMediaItems(listOf(item(caminho)), 0, inicioMs)
+        player.prepare()
+        player.play()
+    }
+
+    /** Sai das prévias; com `devolver`, a fila de antes volta pausada onde estava. */
+    fun sairDaPrevia(devolver: Boolean) {
+        val g = guardadaPrevia
+        guardadaPrevia = null
+        if (!emPrevia) return
+        emPrevia = false
+        podeSalvar = true
+        if (devolver) {
+            player.pause()
+            if (g != null && g.first.isNotEmpty()) {
+                player.setMediaItems(g.first, g.second.coerceAtLeast(0), g.third)
+                player.prepare()
+            }
+        }
+    }
+
     fun irPara(ms: Long) {
         player.seekTo(ms)
         posMs = ms
@@ -438,6 +471,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     /** Conta a reprodução a partir da metade da faixa ou de 4 minutos, como o PC. */
     private fun contarSeTocou() {
+        if (emPrevia) return // prévia do Descobrir não conta como ouvida
         val caminho = caminhos.getOrNull(pos) ?: return
         val dur = durMs
         val ms = if (posMs >= dur - 1500) dur else posMs

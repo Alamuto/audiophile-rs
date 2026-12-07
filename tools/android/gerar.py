@@ -32,7 +32,7 @@ USADOS = [
     "headphones", "wifi-off", "speaker", "volume-2", "check", "plus", "trash-2", "text-quote",
     "share-2", "external-link", "eye",
     # R7.4+
-    "pin", "chevron-up",
+    "pin", "chevron-up", "compass", "bookmark", "bookmark-check",
     # R6.2+: player cheio, ações, PC, configurações
     "grip-vertical", "info", "pencil", "moon", "palette", "bell", "qr-code", "link", "chart-bar",
     "calendar", "folder-plus", "eye-off", "sun", "circle-alert", "volume-x", "zap", "upload",

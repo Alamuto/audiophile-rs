@@ -70,6 +70,7 @@ import kotlinx.coroutines.launch
 
 enum class Aba(val rotulo: String, val icone: ImageVector) {
     Inicio("Início", Icones.house),
+    Descobrir("Descobrir", Icones.compass),
     Buscar("Buscar", Icones.search),
     Biblioteca("Sua biblioteca", Icones.library),
     Pc("PC", Icones.monitor),
@@ -175,6 +176,7 @@ fun App() {
                         Tela.Raiz ->
                             when (aba) {
                                 Aba.Inicio -> TelaInicio(c, nav, pad)
+                                Aba.Descobrir -> TelaDescobrir(c, nav, pad)
                                 Aba.Buscar -> TelaBuscar(c, nav, pad)
                                 Aba.Biblioteca -> TelaBiblioteca(c, nav, pad)
                                 Aba.Pc -> TelaPc(c, nav, pad)

@@ -1561,6 +1561,7 @@ impl Render for Casca {
         self.ultimo_quadro = Some(agora);
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
+        self.seguir_descobrir(cx);
         if self.pular_pendente && self.colecao.is_some() {
             self.pular_pendente = false;
             self.pular_para_tocando();
@@ -1797,6 +1798,21 @@ impl Render for Casca {
                         me.ir_pela_aba(Tela::Buscar, w, cx);
                         me.busca.update(cx, |s, cx| s.focus(w, cx));
                         cx.notify();
+                        return;
+                    }
+                }
+                // Descobrir: setas (ou J/K) trocam de prévia, S salva, Enter toca inteira
+                if me.tela == Tela::Descobrir && !ctrl && !digitando_agora(me, w, cx) {
+                    use crate::descobrir_ui::AcaoDescobrir as D;
+                    let a = match k.key.as_str() {
+                        "down" | "j" => Some(D::Proxima),
+                        "up" | "k" => Some(D::Anterior),
+                        "s" => Some(D::Salvar),
+                        "enter" => Some(D::TocarInteira),
+                        _ => None,
+                    };
+                    if let Some(a) = a {
+                        me.executar(&Acao::Descobrir(a), w, cx);
                         return;
                     }
                 }
