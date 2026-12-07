@@ -3,6 +3,9 @@
 Decisões que tomei sozinho durante a R5, com a opção que está no código marcada **(atual)**. Responda
 "tudo como está", ou só as exceções (por exemplo "tudo como está, menos 2b").
 
+**Resposta (06/12/2026):** "Questionário R5 ok": as perguntas 1 a 11 ficam como estão. As que surgirem
+na R5.4 em diante vão no fecho.
+
 ## A. Pareamento e aparelhos (R5.1)
 
 **1. Código de pareamento.** O QR leva a chave do PC e um código.
