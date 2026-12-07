@@ -3,6 +3,7 @@ package app.audiophile.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,7 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -76,7 +77,6 @@ fun FolhaFila(c: Colecao) {
         val alturaPx = with(LocalDensity.current) { altura.toPx() }
         var arrastando by remember { mutableStateOf<Int?>(null) }
         var dy by remember { mutableFloatStateOf(0f) }
-        val alvo = arrastando?.let { k -> (k + (dy / alturaPx).roundToInt()).coerceIn(t.pos + 1, t.caminhos.lastIndex) }
 
         Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
             Texto("Fila", Tokens.tipoTitle2, modifier = Modifier.weight(1f))
@@ -94,81 +94,146 @@ fun FolhaFila(c: Colecao) {
                 )
             }
         }
+        // R7.8: a fila em blocos (sequências de faixas que vieram do mesmo lugar)
+        val trechos = remember(t.caminhos, t.pos, t.blocoDe.toMap()) {
+            val l = mutableListOf<Pair<Int?, IntRange>>()
+            var k = t.pos
+            while (k in t.caminhos.indices) {
+                val b = t.blocoDe[t.caminhos[k]]
+                var z = k
+                while (z + 1 < t.caminhos.size && t.blocoDe[t.caminhos[z + 1]] == b) z++
+                l += b to (k..z)
+                k = z + 1
+            }
+            l
+        }
         LazyColumn(Modifier.fillMaxWidth().fillMaxHeight(0.92f), contentPadding = PaddingValues(bottom = Tokens.x8)) {
-            item(key = "agora-t") { Cabecalho("Tocando agora") }
-            t.caminhos.getOrNull(t.pos)?.let { cm -> item(key = "agora") { LinhaFila(c, cm, true, null, {}, {}) } }
-            if (t.pos + 1 < t.caminhos.size) {
-                item(key = "seguir-t") {
-                    Cabecalho(
-                        buildString {
-                            append("A seguir")
-                            if (t.embaralhado) append(" · embaralhado")
-                            when (t.repetir) {
-                                androidx.media3.common.Player.REPEAT_MODE_ALL -> append(" · repetindo a fila")
-                                androidx.media3.common.Player.REPEAT_MODE_ONE -> append(" · repetindo a faixa")
-                            }
-                        }
+            for ((n, trecho) in trechos.withIndex()) {
+                val (b, r) = trecho
+                val nome = b?.let { t.nomeDoBloco[it] } ?: "Na fila"
+                val primeiro = n == 0
+                val continua = !primeiro && trechos.take(n).any { it.first == b && b != null }
+                val restantes = if (primeiro) r.last - r.first else r.last - r.first + 1
+                item(key = "b$n/${r.first}") {
+                    CabecaBloco(
+                        if (primeiro) "TOCANDO DE" else if (continua) "CONTINUA" else "A SEGUIR",
+                        nome,
+                        restantes,
+                        b != null && t.blocoRepetido == b,
+                        aoEmbaralhar = b?.let { { view.tato(Tato.Confirmar); t.embaralharBloco(it) } },
+                        aoRepetir = b?.let { { view.tato(Tato.Confirmar); t.repetirBloco(it) } },
+                        aoTirar = b?.let { { view.tato(Tato.Confirmar); t.tirarBloco(it) } },
                     )
                 }
-            }
-            itemsIndexed(t.caminhos.drop(t.pos + 1), key = { n, cm -> "q${t.pos + 1 + n}/$cm" }) { n, cm ->
-                val k = t.pos + 1 + n
-                val desloc =
-                    when {
-                        arrastando == k -> dy
-                        arrastando != null && alvo != null && arrastando!! < k && k <= alvo -> -alturaPx
-                        arrastando != null && alvo != null && alvo <= k && k < arrastando!! -> alturaPx
-                        else -> 0f
+                if (primeiro) t.caminhos.getOrNull(t.pos)?.let { cm -> item(key = "agora") { LinhaFila(c, cm, true, null, {}, {}) } }
+                val faixas = if (primeiro) (r.first + 1)..r.last else r
+                items(faixas.toList(), key = { k -> "q$k/${t.caminhos[k]}" }) { k ->
+                    val cm = t.caminhos[k]
+                    // arrastar reordena dentro do bloco
+                    val alvoAqui = arrastando?.takeIf { it in faixas }?.let { a -> (a + (dy / alturaPx).roundToInt()).coerceIn(faixas.first, faixas.last) }
+                    val desloc =
+                        when {
+                            arrastando == k -> dy
+                            alvoAqui != null && arrastando!! < k && k <= alvoAqui -> -alturaPx
+                            alvoAqui != null && alvoAqui <= k && k < arrastando!! -> alturaPx
+                            else -> 0f
+                        }
+                    val anim by animateFloatAsState(desloc, if (arrastando == k) Tokens.drag() else Tokens.snappy(), label = "fila")
+                    Box(
+                        Modifier.offset { IntOffset(0, (if (arrastando == k) dy else anim).roundToInt()) }
+                            .graphicsLayer { if (arrastando == k) { scaleX = 1.02f; scaleY = 1.02f } }
+                            .then(if (arrastando == k) Modifier.shadow(12.dp).background(cores.surfaceOverlay) else Modifier)
+                    ) {
+                        LinhaFila(
+                            c,
+                            cm,
+                            false,
+                            Modifier.pointerInput(k, faixas) {
+                                detectDragGestures(
+                                    onDragStart = {
+                                        view.tato(Tato.Arrastar)
+                                        arrastando = k
+                                        dy = 0f
+                                    },
+                                    onDragEnd = {
+                                        val de = arrastando
+                                        val para = de?.let { (it + (dy / alturaPx).roundToInt()).coerceIn(faixas.first, faixas.last) }
+                                        arrastando = null
+                                        dy = 0f
+                                        view.tato(Tato.Soltar)
+                                        if (de != null && para != null) t.mover(de, para)
+                                    },
+                                    onDragCancel = {
+                                        arrastando = null
+                                        dy = 0f
+                                    },
+                                ) { ch, d ->
+                                    ch.consume()
+                                    dy += d.y
+                                }
+                            },
+                            { t.irParaItem(k) },
+                            {
+                                view.tato(Tato.Confirmar)
+                                t.tirar(k)
+                            },
+                        )
                     }
-                val anim by animateFloatAsState(desloc, if (arrastando == k) Tokens.drag() else Tokens.snappy(), label = "fila")
-                Box(
-                    Modifier.offset { IntOffset(0, (if (arrastando == k) dy else anim).roundToInt()) }
-                        .graphicsLayer { if (arrastando == k) { scaleX = 1.02f; scaleY = 1.02f } }
-                        .then(if (arrastando == k) Modifier.shadow(12.dp).background(cores.surfaceOverlay) else Modifier)
-                ) {
-                    LinhaFila(
-                        c,
-                        cm,
-                        false,
-                        Modifier.pointerInput(k) {
-                            detectDragGestures(
-                                onDragStart = {
-                                    view.tato(Tato.Arrastar)
-                                    arrastando = k
-                                    dy = 0f
-                                },
-                                onDragEnd = {
-                                    val de = arrastando
-                                    val para = alvo
-                                    arrastando = null
-                                    dy = 0f
-                                    view.tato(Tato.Soltar)
-                                    if (de != null && para != null) t.mover(de, para)
-                                },
-                                onDragCancel = {
-                                    arrastando = null
-                                    dy = 0f
-                                },
-                            ) { ch, d ->
-                                ch.consume()
-                                dy += d.y
-                            }
-                        },
-                        { t.irParaItem(k) },
-                        {
-                            view.tato(Tato.Confirmar)
-                            t.tirar(k)
-                        },
-                    )
                 }
             }
         }
     }
 }
 
+/** R7.8: o cabeçalho de um bloco da fila. Arrastar para o lado tira o bloco inteiro. */
 @Composable
-private fun Cabecalho(t: String) {
-    Texto(t, Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x2))
+private fun CabecaBloco(
+    quando: String,
+    nome: String,
+    restantes: Int,
+    repete: Boolean,
+    aoEmbaralhar: (() -> Unit)?,
+    aoRepetir: (() -> Unit)?,
+    aoTirar: (() -> Unit)?,
+) {
+    var dx by remember(nome, quando) { mutableFloatStateOf(0f) }
+    val largura = with(LocalDensity.current) { 360.dp.toPx() }
+    val anim by animateFloatAsState(dx, Tokens.snappy(), label = "bloco")
+    val podeTirar = aoTirar != null && restantes > 0
+    Row(
+        Modifier.fillMaxWidth()
+            .offset { IntOffset(anim.roundToInt(), 0) }
+            .graphicsLayer { alpha = 1f - (kotlin.math.abs(anim) / largura).coerceIn(0f, 0.7f) }
+            .then(
+                if (podeTirar) {
+                    Modifier.pointerInput(nome, quando) {
+                        detectHorizontalDragGestures(
+                            onDragEnd = {
+                                if (kotlin.math.abs(dx) > largura * 0.4f) aoTirar?.invoke()
+                                dx = 0f
+                            },
+                            onDragCancel = { dx = 0f },
+                        ) { ch, d ->
+                            ch.consume()
+                            dx += d
+                        }
+                    }
+                } else Modifier
+            )
+            .padding(start = Tokens.x4, end = Tokens.x2, top = Tokens.x4, bottom = Tokens.x1),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Texto(quando, Tokens.tipoMicro, if (quando == "TOCANDO DE") acento else cores.textMuted)
+            Texto(nome, Tokens.tipoHeadline)
+        }
+        if (restantes > 0) {
+            Texto("$restantes", Tokens.tipoCaption, cores.textMuted, numeros = true, modifier = Modifier.padding(end = Tokens.x1))
+            if (restantes > 1 && aoEmbaralhar != null) BotaoIcone(Icones.shuffle, "Embaralhar este bloco", cores.textMuted, 20.dp, aoEmbaralhar)
+            if (aoRepetir != null) BotaoIcone(Icones.repeat, if (repete) "Parar de repetir o bloco" else "Repetir só este bloco", if (repete) acento else cores.textMuted, 20.dp, aoRepetir)
+            if (podeTirar) BotaoIcone(Icones.x, "Tirar o bloco da fila", cores.textMuted, 20.dp) { aoTirar?.invoke() }
+        }
+    }
 }
 
 @Composable

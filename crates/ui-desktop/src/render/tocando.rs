@@ -9,6 +9,8 @@ use gpui_kit::{HighlightStyle, IntoElement, ParentElement, Render, ScrollEvent, 
 
 use super::*;
 use crate::app::{LetraCarregada, Painel};
+use crate::fila_ui::{AcaoFila, LinhaFila, momento};
+use crate::barra_ui::AcaoBarra;
 
 /// Tamanho base da letra rica; Configurações → Tocando agora multiplica (`letra_tamanho`).
 const LETRA_PX: f32 = 26.0;
@@ -822,15 +824,98 @@ impl Casca {
                 );
         }
         let vv = *v;
+        let n_linhas = self.linhas_fila.len();
         let lista = uniform_list(
             "fila",
-            n,
-            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| r.map(|i| me.linha_fila(i, &vv, cx)).collect()),
+            n_linhas,
+            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                r.map(|k| match me.linhas_fila.get(k).copied() {
+                    Some(LinhaFila::Cabeca { bloco, inicio, n }) => me.cabeca_fila(k, bloco, inicio, n, &vv, cx),
+                    Some(LinhaFila::Item(i)) => me.linha_fila(i, &vv, cx),
+                    None => div().id(("fila_nada", k)),
+                })
+                .collect()
+            }),
         )
         .track_scroll(&self.rolagem("fila"))
         .size_full()
         .py(px(6.0));
         div().size_full().image_cache(self.capas_lru.clone()).child(lista)
+    }
+
+    /// R7.8: o cabeçalho de um bloco: de onde veio, quantas faltam, e embaralhar/repetir/tirar o bloco.
+    fn cabeca_fila(&mut self, k: usize, bloco: u32, inicio: usize, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let (nome, icone) = self.bloco(bloco);
+        let ja_veio = self.linhas_fila[..k].iter().any(|l| matches!(l, LinhaFila::Cabeca { bloco: b, .. } if *b == bloco));
+        let quando = match momento(inicio, n, self.fila_pos) {
+            "A SEGUIR" if ja_veio => "CONTINUA",
+            m => m,
+        };
+        let passado = quando == "JÁ TOCOU";
+        let repete = self.inst.repetir_bloco == Some(bloco);
+        let faltam = self.fila_pos.map_or(n, |p| (inicio + n).saturating_sub((p + 1).max(inicio)));
+        let botao = |id: &'static str, icone: &'static str, dica: &'static str, ativo: bool, acao: AcaoFila, cx: &mut Context<Self>| {
+            div()
+                .id((id, k))
+                .size(px(28.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .when(ativo, |d| d.bg(v.ac_a(0.16)))
+                .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
+                .cursor_pointer()
+                .child(ico(icone, 14.0, if ativo { v.ac() } else { v.fraco() }))
+                .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .on_click(cx.listener(move |me, _, w, cx| {
+                    cx.stop_propagation();
+                    me.executar(&Acao::Fila(acao.clone()), w, cx);
+                }))
+        };
+        let mut d = div()
+            .id(("fila_bloco", k))
+            .w_full()
+            .h(px(LINHA_FILA))
+            .px(px(14.0))
+            .pt(px(10.0))
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .opacity(if passado { 0.6 } else { 1.0 })
+            .child(ico(icone, 16.0, if quando == "TOCANDO DE" { v.ac() } else { v.fraco() }))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        tipo(div(), t().tipo.micro)
+                            .text_color(if quando == "TOCANDO DE" { v.ac() } else { v.tenue() })
+                            .child(quando),
+                    )
+                    .child(tipo(div(), t().tipo.callout).font_weight(peso(650.0)).truncate().child(nome)),
+            );
+        if !passado && faltam > 0 {
+            d = d
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .font_features(tnum())
+                        .text_color(v.tenue())
+                        .child(formatar_num(faltam as u64)),
+                )
+                .when(faltam > 1, |d| {
+                    d.child(botao("bloco_emb", "shuffle", "Embaralhar este bloco", false, AcaoFila::Embaralhar(bloco), cx))
+                })
+                .child(botao("bloco_rep", "repeat", "Repetir só este bloco", repete, AcaoFila::Repetir(bloco), cx))
+                .child(botao("bloco_x", "x", "Tirar o bloco da fila", false, AcaoFila::Tirar(bloco), cx));
+        }
+        // soltar uma faixa no cabeçalho a põe no começo do bloco
+        d.drag_over::<ArrastoFila>(move |s, _, _, _| s.bg(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.12))))
+            .on_drop(cx.listener(move |me, a: &ArrastoFila, w, cx| {
+                let para = if a.de < inicio { inicio.saturating_sub(1) } else { inicio };
+                me.executar(&Acao::MoverNaFila { de: a.de, para }, w, cx);
+            }))
     }
 
     fn linha_fila(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
@@ -992,7 +1077,7 @@ impl Casca {
             return None;
         }
         let a = self.atual.clone()?;
-        let lado = (altura * 0.58).min(largura * 0.42).max(200.0);
+        let lado = (altura * 0.50).min(largura * 0.42).max(200.0);
         let escala = 0.94 + 0.06 * k;
         let tocando = self.inst.estado == Estado::Tocando;
         // a linha da letra que está sendo cantada, se houver
@@ -1041,6 +1126,40 @@ impl Casca {
             cx,
             Acao::AlternarCapaCheia,
         );
+        // R7.8: Amei, "+" e os 5 atalhos (Dispositivos, Compartilhar, Letra, Fila, Mais), como no celular
+        let b_amei = {
+            let c = a.caminho.clone();
+            let (_, amada) = self.avaliacao_de(&c);
+            Some(self.coracao_el("cc_amei", vec![c], amada, 20.0, v, cx))
+        };
+        let b_mais = self.botao_icone("cc_mais", "circle-plus", 20.0, false, "Adicionar à playlist", v, cx, Acao::Barra(AcaoBarra::Playlist));
+        use crate::barra_ui::AtalhoCheio as At;
+        let atalhos: Vec<AnyElement> = [
+            ("cc_disp", "monitor-speaker", "Dispositivos", AcaoBarra::DaCapaCheia(At::Dispositivos)),
+            ("cc_comp", "share-2", "Compartilhar", AcaoBarra::Compartilhar),
+            ("cc_letra", "mic-vocal", "Letra", AcaoBarra::DaCapaCheia(At::Letra)),
+            ("cc_fila", "list-music", "Fila", AcaoBarra::DaCapaCheia(At::Fila)),
+            ("cc_mais2", "ellipsis", "Mais", AcaoBarra::DaCapaCheia(At::Mais)),
+        ]
+        .into_iter()
+        .map(|(id, icone, rotulo, acao)| {
+            div()
+                .id(id)
+                .w(px(76.0))
+                .py(px(6.0))
+                .rounded(px(t().raio.medium))
+                .flex()
+                .flex_col()
+                .items_center()
+                .gap(px(4.0))
+                .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.08))))
+                .cursor_pointer()
+                .child(ico(icone, 18.0, v.texto()))
+                .child(tipo(div(), t().tipo.micro).text_color(v.fraco()).child(rotulo))
+                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)))
+                .into_any_element()
+        })
+        .collect();
         // controles e textos somem depois de 3 s sem mexer o mouse (a não ser que a opção peça sempre)
         let sempre = self.motor.config().tocando.controles_sempre;
         let parado = self.capa_cheia_mov.elapsed();
@@ -1121,6 +1240,16 @@ impl Casca {
                                         .text_color(v.fraco())
                                         .text_center()
                                         .child(artistas(&a.artistas)),
+                                )
+                                // R7.8: Amei e "+" separados, como no celular
+                                .child(
+                                    div()
+                                        .mt(px(6.0))
+                                        .flex()
+                                        .gap(px(10.0))
+                                        .opacity(ui)
+                                        .child(b_mais)
+                                        .children(b_amei),
                                 ),
                         )
                         .child(
@@ -1172,7 +1301,8 @@ impl Casca {
                                 .child(b_ant)
                                 .child(b_play)
                                 .child(b_prox),
-                        ),
+                        )
+                        .child(div().flex().gap(px(18.0)).opacity(ui).children(atalhos)),
                 )
                 .into_any_element(),
         )

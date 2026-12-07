@@ -33,3 +33,11 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 17. **Soulseek na barra do PC.** ★ a) Fixa no lugar do Descobrir (seu pedido); Descobrir em Ferramentas, Ctrl 9. b) As duas fixas.
 18. **Clique na faixa do álbum (PC).** ★ a) Um clique seleciona, duplo clique toca, o número toca. b) Um clique toca; Ctrl+clique seleciona.
 19. **Faixa oculta.** ★ a) Esmaecida nas listas, fora do Descobrir/Rádio, a fila pula (menos quando tocada de propósito). b) Some de todas as listas.
+
+## R7.8 Tocando e fila
+
+20. **Nome do bloco.** ★ a) O lugar onde você deu play (álbum, artista, playlist; no Início, "Início"). b) Sempre o álbum/artista em comum das faixas.
+21. **Tirar o bloco.** ★ a) Tira só o que falta tocar; a faixa atual continua. b) Tira tudo, inclusive a atual (pula para o próximo bloco).
+22. **Arrastar na fila do celular.** ★ a) Reordena dentro do bloco; para mudar de bloco, use "Tocar a seguir". b) Arrastar livre entre blocos.
+23. **Compartilhar no PC.** ★ a) Copia "Título — Artista". b) Abre o compartilhar do Windows.
+24. **Mini-player.** ★ a) + fixo e o botão escolhido nos ajustes ao lado. b) Só o + (o ajuste sai).

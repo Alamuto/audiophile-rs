@@ -230,7 +230,8 @@ impl Casca {
                 let a = &c.albuns[f.album_idx];
                 let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
                 let inicio = ids.iter().position(|&x| x == f.id).unwrap_or(0);
-                let itens = self.itens_de_ids(&ids);
+                let bloco = self.novo_bloco(a.titulo.clone(), "disc-3");
+                let itens = Self::no_bloco(self.itens_de_ids(&ids), bloco);
                 self.descobrir.guardada = None;
                 self.descobrir.ativo = false;
                 self.descobrir.inicio = None;

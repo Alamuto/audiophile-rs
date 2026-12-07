@@ -23,6 +23,7 @@ pub fn item_do_arquivo(caminho: &Path) -> Item {
     let f = core_library::tags::ler(caminho).faixa;
     Item {
         id: 0,
+        bloco: 0,
         caminho: caminho.to_path_buf(),
         rg: ReplayGain {
             faixa_ganho: f.rg_faixa_ganho,

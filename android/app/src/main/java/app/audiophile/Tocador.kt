@@ -112,6 +112,73 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     var erro by mutableStateOf<String?>(null)
         private set
 
+    // ── R7.8: a fila em blocos (de onde cada faixa veio) ──
+
+    /** O bloco de cada faixa da fila (pelo caminho) e o nome de cada bloco. */
+    val blocoDe = androidx.compose.runtime.mutableStateMapOf<String, Int>()
+    val nomeDoBloco = androidx.compose.runtime.mutableStateMapOf<Int, String>()
+    private var blocoSeq = 0
+
+    /** O bloco que se repete (ao chegar ao fim dele, volta ao começo dele). */
+    var blocoRepetido by mutableStateOf<Int?>(null)
+        private set
+
+    private fun novoBloco(nome: String, lista: List<String>) {
+        val b = ++blocoSeq
+        nomeDoBloco[b] = nome
+        for (c in lista) blocoDe[c] = b
+    }
+
+    /** O nome de um bloco novo de "tocar": quem mandou, ou o álbum/artista em comum, ou "Sua seleção". */
+    private fun nomeDaLista(lista: List<String>, de: Origem?): String {
+        de?.let { return it.nome }
+        val c = e.colecao ?: return "Sua seleção"
+        val fx = lista.mapNotNull { c.porCaminho[it] }.map { c.faixas[it] }
+        val albuns = fx.map { it.album }.distinct()
+        if (albuns.size == 1) return c.albuns[albuns[0].toInt()].titulo
+        val artistas = fx.mapNotNull { it.artistas.firstOrNull() }.distinct()
+        if (artistas.size == 1) return artistas[0]
+        return if (lista.size == 1) "Uma faixa" else "Sua seleção"
+    }
+
+    /** As posições (na fila) da sequência do bloco `b` que contém `k`. */
+    private fun trecho(k: Int): IntRange {
+        val b = caminhos.getOrNull(k)?.let { blocoDe[it] } ?: return k..k
+        var a = k
+        var z = k
+        while (a > 0 && blocoDe[caminhos[a - 1]] == b) a--
+        while (z < caminhos.lastIndex && blocoDe[caminhos[z + 1]] == b) z++
+        return a..z
+    }
+
+    /** Tira o que falta tocar de um bloco (a atual fica). */
+    fun tirarBloco(b: Int) {
+        for (k in caminhos.indices.reversed()) if (k > pos && blocoDe[caminhos[k]] == b) tirar(k)
+        if (blocoRepetido == b) blocoRepetido = null
+    }
+
+    /** Sorteia de novo o que falta tocar do bloco (cada sequência dele, depois da atual). */
+    fun embaralharBloco(b: Int) {
+        var k = pos + 1
+        while (k < caminhos.size) {
+            if (blocoDe[caminhos[k]] != b) { k++; continue }
+            val r = k..trecho(k).last
+            val sorteio = r.shuffled()
+            // põe, na ordem sorteada, cada item no fim do trecho: o trecho fica embaralhado
+            for (de in sorteio.map { caminhos[it] }) {
+                val agora = List(player.mediaItemCount) { player.getMediaItemAt(it).mediaId }
+                val onde = (r.first..r.last).firstOrNull { agora[it] == de } ?: continue
+                player.moveMediaItem(onde, r.last)
+            }
+            ler()
+            k = r.last + 1
+        }
+    }
+
+    fun repetirBloco(b: Int) {
+        blocoRepetido = if (blocoRepetido == b) null else b
+    }
+
     /** A ordem antes de embaralhar (os caminhos), para voltar a ela. */
     private var original: List<String> = emptyList()
 
@@ -131,6 +198,18 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
                 override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
                     contarSeTocou()
+                    // R7.8: repetir só o bloco: a faixa que acabou era a última da sequência dele
+                    val rb = blocoRepetido
+                    if (rb != null && motivo == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
+                        val k = player.currentMediaItemIndex
+                        val antes = List(player.mediaItemCount) { player.getMediaItemAt(it).mediaId }
+                        if (k > 0 && blocoDe[antes[k - 1]] == rb && blocoDe[antes[k]] != rb) {
+                            var a = k - 1
+                            while (a > 0 && blocoDe[antes[a - 1]] == rb) a--
+                            player.seekTo(a, 0L)
+                            return
+                        }
+                    }
                     // R7.7: a fila chegou sozinha numa faixa escondida: pula
                     if (motivo == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && item?.mediaId in prefs.faixasOcultas && player.hasNextMediaItem()) {
                         player.seekToNextMediaItem()
@@ -138,6 +217,15 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                     }
                     if (motivo == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT && prefs.pausarAoRepetir) player.pause()
                     preparar(item?.mediaId)
+                }
+
+                override fun onPlaybackStateChanged(st: Int) {
+                    // R7.8: o bloco repetido era o fim da fila
+                    val rb = blocoRepetido ?: return
+                    if (st == Player.STATE_ENDED && caminhos.lastOrNull()?.let { blocoDe[it] } == rb) {
+                        player.seekTo(trecho(caminhos.lastIndex).first, 0L)
+                        player.play()
+                    }
                 }
 
                 override fun onPlayerError(x: PlaybackException) {
@@ -202,6 +290,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         contarSeTocou()
         erro = null
         origem = de
+        blocoDe.clear()
+        nomeDoBloco.clear()
+        blocoRepetido = null
+        novoBloco(nomeDaLista(lista, de), lista)
         podeSalvar = true
         original = lista
         embaralhado = embaralhar
@@ -237,6 +329,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     fun aSeguir(lista: List<String>) {
         if (lista.isEmpty()) return
         if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
+        novoBloco("Tocar a seguir", lista)
         player.addMediaItems(pos + 1, lista.map { item(it) })
         val atual = caminhos.getOrNull(pos)
         val k = original.indexOf(atual)
@@ -247,6 +340,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     fun naFila(lista: List<String>) {
         if (lista.isEmpty()) return
         if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
+        novoBloco("Postas na fila", lista)
         player.addMediaItems(lista.map { item(it) })
         original = original + lista
     }

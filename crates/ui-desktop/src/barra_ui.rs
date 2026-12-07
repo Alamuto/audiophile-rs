@@ -29,6 +29,18 @@ pub enum AcaoBarra {
     Letra,
     /// O menu "Mais" (⋯) da faixa atual.
     Mais,
+    /// R7.8: copia "Título — Artista" para compartilhar.
+    Compartilhar,
+    /// R7.8: um atalho da capa cheia: sai dela e faz a ação (Dispositivos, Letra, Fila, Mais).
+    DaCapaCheia(AtalhoCheio),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum AtalhoCheio {
+    Dispositivos,
+    Letra,
+    Fila,
+    Mais,
 }
 
 /// A rádio local: a fila se renova sozinha com faixas parecidas com a que está tocando.
@@ -38,6 +50,8 @@ pub struct Radio {
     pub nome: String,
     pub evitar: Evitar,
     pub semente: u64,
+    /// R7.8: o bloco da fila onde as faixas da rádio entram
+    pub bloco: u32,
 }
 
 impl Casca {
@@ -69,6 +83,23 @@ impl Casca {
             }
             AcaoBarra::Letra => self.letra_flutuante = !self.letra_flutuante,
             AcaoBarra::Mais => self.menu_mais(window),
+            AcaoBarra::Compartilhar => {
+                let Some(a) = self.atual.clone() else { return };
+                let texto = if a.artistas.is_empty() { a.titulo.clone() } else { format!("{} — {}", a.titulo, a.artistas) };
+                cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto));
+                self.avisar("Copiado: cole onde quiser compartilhar", false);
+            }
+            AcaoBarra::DaCapaCheia(x) => {
+                if self.capa_cheia {
+                    self.executar(&Acao::AlternarCapaCheia, window, cx);
+                }
+                match x {
+                    AtalhoCheio::Dispositivos => self.executar(&Acao::Ir(crate::app::Tela::Aparelhos), window, cx),
+                    AtalhoCheio::Letra => self.executar(&Acao::Painel(crate::app::Painel::Letra), window, cx),
+                    AtalhoCheio::Fila => self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx),
+                    AtalhoCheio::Mais => self.menu_mais(window),
+                }
+            }
         }
         cx.notify();
     }
@@ -124,7 +155,9 @@ impl Casca {
         let semente = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(1, |d| d.as_nanos() as u64);
-        let mut radio = Radio { nome: format!("Rádio de {}", a.titulo), evitar: Evitar::default(), semente };
+        let nome = format!("Rádio de {}", a.titulo);
+        let bloco = self.novo_bloco(nome.clone(), "radio");
+        let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };
         radio.evitar.ids.insert(a.id);
         // tira o que vinha depois da atual (de trás para a frente, para os índices não mudarem)
         if let Some(p) = self.fila_pos {
@@ -151,7 +184,7 @@ impl Casca {
         let escolhidas = parecidas(c, fi, LOTE, radio.semente, &radio.evitar);
         let ids: Vec<i64> = escolhidas.iter().map(|&i| c.faixas[i].id).collect();
         radio.evitar.ids.extend(&ids);
-        self.itens_de_ids(&ids)
+        Self::no_bloco(self.itens_de_ids(&ids), radio.bloco)
     }
 
     /// R7.7: começa uma rádio a partir de uma faixa qualquer (a página da faixa): toca ela sozinha e a
@@ -162,10 +195,12 @@ impl Casca {
         let semente = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(1, |d| d.as_nanos() as u64);
-        let mut radio = Radio { nome: format!("Rádio de {}", f.titulo_ou_arquivo()), evitar: Evitar::default(), semente };
+        let nome = format!("Rádio de {}", f.titulo_ou_arquivo());
+        self.tocar_ids(&[f.id], 0, false);
+        let bloco = self.novo_bloco(nome.clone(), "radio");
+        let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };
         radio.evitar.ids.insert(f.id);
         self.radio = Some(radio);
-        self.tocar_ids(&[f.id], 0, false);
     }
 
     /// Chamada a cada troca de faixa: com a rádio ligada e a fila no fim, põe mais.

@@ -12,6 +12,36 @@ use crate::abas::Lugar;
 use crate::app::{AcaoAba, Detalhe};
 use crate::listas::{AcaoLista, ItemSuspenso, NoArvore};
 
+/// R7.9: o que se arrasta na Biblioteca (e a prévia que segue o mouse).
+#[derive(Clone)]
+pub struct ArrastoBib {
+    /// a playlist, se for uma (para soltar numa pasta)
+    pub playlist: Option<i64>,
+    /// a chave de fixar ("pl:3", "al:…", "ar:…", "ge:…")
+    pub fixar: Option<String>,
+    pub titulo: String,
+    pub fundo: Hsla,
+    pub texto: Hsla,
+}
+
+impl Render for ArrastoBib {
+    fn render(&mut self, _w: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+        tipo(div(), t().tipo.callout)
+            .px(px(14.0))
+            .h(px(36.0))
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .rounded_full()
+            .bg(self.fundo)
+            .text_color(self.texto)
+            .font_weight(peso(600.0))
+            .shadow(sombra(4, true))
+            .child(ico(if self.playlist.is_some() { "list-music" } else { "pin" }, 14.0, self.texto))
+            .child(self.titulo.clone())
+    }
+}
+
 pub(super) const LARGURA_LATERAL_BIB: f32 = 272.0;
 /// Todas as linhas têm a mesma altura (a lista é virtual: `uniform_list`).
 const LINHA: f32 = 48.0;
@@ -35,6 +65,8 @@ enum Linha {
     Artista(usize, bool),
     Genero(usize, bool),
     Vazio(&'static str),
+    /// R7.9: os Fixados vazios viram um lugar para soltar
+    SoltarFixados,
 }
 
 impl Linha {
@@ -140,6 +172,11 @@ impl Casca {
                 _ => Vec::new(),
             };
             if *k == "fixados" && itens.is_empty() {
+                // vazios, os Fixados ficam como um lugar para soltar (R7.9)
+                v.push(Linha::Secao(si, 0));
+                if !recolhida(k) {
+                    v.push(Linha::SoltarFixados);
+                }
                 continue;
             }
             v.push(Linha::Secao(si, itens.len()));
@@ -323,6 +360,38 @@ impl Casca {
                         me.executar(&Acao::Secao(k), w, cx);
                         cx.notify();
                     }))
+                    // soltar em "Fixados" fixa; em "Playlists", leva a playlist para a raiz
+                    .when(k == "fixados" || k == "playlists", |d| {
+                        let realce = v.ac_a(0.18);
+                        d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(
+                            move |me, a: &ArrastoBib, w, cx| {
+                                if k == "fixados" {
+                                    if let Some(c) = a.fixar.clone() {
+                                        me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
+                                    }
+                                } else if let Some(id) = a.playlist {
+                                    me.executar(&Acao::Lista(AcaoLista::MoverPara { id, pasta: None }), w, cx);
+                                }
+                                cx.notify();
+                            },
+                        ))
+                    })
+            }
+            Linha::SoltarFixados => {
+                let realce = v.ac_a(0.18);
+                base.pl(px(34.0))
+                    .border_1()
+                    .border_dashed()
+                    .border_color(hsla(com_alfa(v.p.outline, 0.8)))
+                    .child(ico("pin", 12.0, v.tenue()))
+                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("Arraste para cá para fixar"))
+                    .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
+                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                        if let Some(c) = a.fixar.clone() {
+                            me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
+                        }
+                        cx.notify();
+                    }))
             }
             Linha::Vazio(msg) => base
                 .pl(px(34.0))
@@ -338,6 +407,16 @@ impl Casca {
                     .child(tipo(div(), t().tipo.callout).flex_1().truncate().child(nome))
                     .on_click(cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Lista(AcaoLista::AlternarPasta(id)), w, cx);
+                        cx.notify();
+                    }))
+                    .drag_over::<ArrastoBib>({
+                        let realce = v.ac_a(0.18);
+                        move |s, _, _, _| s.bg(realce)
+                    })
+                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                        if let Some(pl) = a.playlist {
+                            me.executar(&Acao::Lista(AcaoLista::MoverPara { id: pl, pasta: Some(id) }), w, cx);
+                        }
                         cx.notify();
                     }))
             }
@@ -403,6 +482,24 @@ impl Casca {
 
     /// Clique leva para lá (com Ctrl, numa aba nova); botão direito: nova aba e fixar.
     fn linha_navegavel(&mut self, base: Stateful<Div>, l: Linha, _i: usize, sel: bool, h: f32, cx: &mut Context<Self>) -> Stateful<Div> {
+        // R7.9: arrastar a linha (para uma pasta, para os Fixados, ou entre os fixados)
+        let chave = l.chave_fixar(self);
+        let playlist = match l {
+            Linha::Playlist(id, ..) => Some(id),
+            _ => None,
+        };
+        let fixado = matches!(l, Linha::Playlist(_, _, true) | Linha::Album(_, true) | Linha::Artista(_, true) | Linha::Genero(_, true));
+        let titulo = self.rotulo_da_aba(&crate::abas::Aba { lugar: l.lugar(self).unwrap_or_else(|| self.lugar_atual()), fixa: None, atras: Vec::new() }).0;
+        let arrasto = ArrastoBib { playlist, fixar: chave.clone(), titulo, fundo: hsla(self.acento()), texto: V::h(cor::sobre_ui(self.acento())) };
+        let realce = hsla(com_alfa(self.acento(), 0.18));
+        let base = base.on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone())).when(fixado, |d| {
+            d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                if let Some(c) = a.fixar.clone() {
+                    me.executar(&Acao::FixarEm { chave: c, antes: chave.clone() }, w, cx);
+                }
+                cx.notify();
+            }))
+        });
         let (l1, l2) = (l.clone(), l);
         base.cursor_pointer()
             .bg(hsla(com_alfa(self.acento(), if sel { 0.14 } else { 0.07 * h })))

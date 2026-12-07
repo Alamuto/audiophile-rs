@@ -10,6 +10,9 @@ pub struct Item {
     pub id: i64,
     pub caminho: PathBuf,
     pub rg: ReplayGain,
+    /// De que bloco da fila o item veio (R7.8: a fila se agrupa pela origem; 0 = sem bloco). Quem
+    /// sabe o nome de cada bloco é a interface.
+    pub bloco: u32,
 }
 
 impl Item {
@@ -18,6 +21,7 @@ impl Item {
             id: 0,
             caminho: caminho.into(),
             rg: ReplayGain::default(),
+            bloco: 0,
         }
     }
 }
@@ -53,6 +57,8 @@ pub struct Fila {
     /// posição atual em `ordem`
     pos: Option<usize>,
     pub repetir: Repetir,
+    /// R7.8: repetir só este bloco (ao chegar ao fim dele, volta ao primeiro item dele).
+    pub repetir_bloco: Option<u32>,
     aleatorio: bool,
     sorteio: Sorteio,
 }
@@ -68,6 +74,7 @@ impl Default for Fila {
             ordem: Vec::new(),
             pos: None,
             repetir: Repetir::Desligado,
+            repetir_bloco: None,
             aleatorio: false,
             sorteio: Sorteio(semente),
         }
@@ -169,6 +176,17 @@ impl Fila {
         }
         if sozinha && self.repetir == Repetir::Uma {
             return Some(pos);
+        }
+        if let Some(b) = self.repetir_bloco {
+            let do_bloco = |p: usize| self.ordem.get(p).is_some_and(|&i| self.itens[i].bloco == b);
+            if do_bloco(pos) && !do_bloco(pos + 1) {
+                // fim do bloco: volta ao começo dele
+                let mut ini = pos;
+                while ini > 0 && do_bloco(ini - 1) {
+                    ini -= 1;
+                }
+                return Some(ini);
+            }
         }
         if pos + 1 < self.ordem.len() {
             Some(pos + 1)
@@ -274,6 +292,35 @@ impl Fila {
         self.itens.clear();
         self.ordem.clear();
         self.pos = None;
+        self.repetir_bloco = None;
+    }
+
+    /// R7.8: tira da fila todos os itens do bloco `bloco` que ainda não tocaram (o que toca agora
+    /// fica). Devolve quantos saíram.
+    pub fn remover_bloco(&mut self, bloco: u32) -> usize {
+        let atual = self.pos;
+        let alvo: Vec<usize> = (0..self.ordem.len())
+            .rev()
+            .filter(|&p| Some(p) != atual && atual.is_none_or(|a| p > a) && self.itens[self.ordem[p]].bloco == bloco)
+            .collect();
+        for &p in &alvo {
+            self.remover(p);
+        }
+        if self.repetir_bloco == Some(bloco) {
+            self.repetir_bloco = None;
+        }
+        alvo.len()
+    }
+
+    /// R7.8: sorteia de novo a ordem dos itens do bloco que ainda vão tocar (as posições do bloco
+    /// ficam as mesmas; só trocam entre si).
+    pub fn embaralhar_bloco(&mut self, bloco: u32) {
+        let de = self.pos.map_or(0, |p| p + 1);
+        let posicoes: Vec<usize> = (de..self.ordem.len()).filter(|&p| self.itens[self.ordem[p]].bloco == bloco).collect();
+        for k in (1..posicoes.len()).rev() {
+            let j = self.sorteio.proximo(k + 1);
+            self.ordem.swap(posicoes[k], posicoes[j]);
+        }
     }
 }
 
@@ -325,6 +372,35 @@ mod testes {
         f.ligar_aleatorio(false);
         assert_eq!(f.atual().unwrap().id, atual);
         assert_eq!(ids(&f), (0..20).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn blocos_tirar_embaralhar_e_repetir() {
+        let mut f = Fila::com_semente(7);
+        let mut v = itens(10);
+        for (k, it) in v.iter_mut().enumerate() {
+            it.bloco = if k < 4 { 1 } else if k < 7 { 2 } else { 3 };
+        }
+        f.definir(v, 1);
+        // repetir o bloco 1: do fim dele (pos 3) volta ao começo (pos 0)
+        f.repetir_bloco = Some(1);
+        assert_eq!(f.seguinte(3, true), Some(0));
+        assert_eq!(f.seguinte(2, false), Some(3));
+        // embaralhar o bloco 2 não mexe nos outros
+        f.embaralhar_bloco(2);
+        let o = ids(&f);
+        assert_eq!(&o[..4], &[0, 1, 2, 3]);
+        assert_eq!(&o[7..], &[7, 8, 9]);
+        let mut meio = o[4..7].to_vec();
+        meio.sort();
+        assert_eq!(meio, [4, 5, 6]);
+        // tirar o bloco 1: o que toca (id 1) e o que já tocou (id 0) ficam
+        assert_eq!(f.remover_bloco(1), 2);
+        assert_eq!(f.atual().unwrap().id, 1);
+        assert_eq!(f.len(), 8);
+        assert_eq!(f.repetir_bloco, None);
+        assert_eq!(f.remover_bloco(3), 3);
+        assert_eq!(f.len(), 5);
     }
 
     #[test]

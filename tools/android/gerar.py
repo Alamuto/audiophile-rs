@@ -38,6 +38,8 @@ USADOS = [
     "calendar", "folder-plus", "eye-off", "file-music", "sun", "circle-alert", "volume-x", "zap", "upload",
     "sliders-horizontal", "timer", "clipboard-paste", "folder-x", "wifi", "plug", "circle-check",
     "loader-circle", "lock", "rotate-ccw",
+    # R7.8: tocando agora e mini-player
+    "circle-plus",
 ]
 CHEIOS = {"play", "pause", "skip-back", "skip-forward", "heart-fill", "star-fill"}
 

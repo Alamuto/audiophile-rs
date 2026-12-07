@@ -164,6 +164,11 @@ fun PlayerCheio(c: Colecao) {
                             },
                     )
                 }
+                // R7.8: Amei e "+" separados (o + põe numa playlist)
+                BotaoIcone(Icones.circlePlus, "Adicionar a uma playlist", Color.White, 28.dp) {
+                    view.tato(Tato.Tique)
+                    Ui.paraPlaylist = listOf(f.caminho)
+                }
                 BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar", if (f.amada) cor.acento else Color.White, 28.dp) {
                     view.tato(Tato.Confirmar)
                     estado.amar(listOf(f.caminho), !f.amada)
@@ -175,6 +180,8 @@ fun PlayerCheio(c: Colecao) {
             Controles()
             Spacer(Modifier.height(Tokens.x3))
             Saida(f.qualidade)
+            Spacer(Modifier.height(Tokens.x5))
+            Atalhos(f.caminho, "${f.titulo} — ${f.artistas.joinToString(", ")}")
             Spacer(Modifier.height(Tokens.x6))
             t.letra?.takeIf { it.linhas.isNotEmpty() }?.let { CartaoLetra(it, cor.fundo) }
             Spacer(Modifier.height(Tokens.x8))
@@ -359,11 +366,6 @@ private fun Saida(qualidade: String) {
             t.saida != null -> EtiquetaClara("bit-perfect", true)
             t.ganhoDb != null -> EtiquetaClara("RG ${"%+.1f".format(t.ganhoDb)} dB", false)
         }
-        Spacer(Modifier.weight(1f))
-        BotaoIcone(Icones.listMusic, "Fila", Color.White, 22.dp) {
-            view.tato(Tato.Tique)
-            Ui.fila = true
-        }
     }
     t.saida?.let { Texto(it, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f)) }
 }
@@ -421,6 +423,59 @@ private fun CartaoLetra(l: LetraInfo, fundo: Color) {
 
 private fun lerpEscuro(c: Color) = Color(c.red * 0.7f, c.green * 0.7f, c.blue * 0.7f, 1f)
 
+/** R7.8: os 5 atalhos embaixo do player: Dispositivos, Compartilhar, Letra, Fila e Mais. */
+@Composable
+private fun Atalhos(caminho: String, texto: String) {
+    val t = estado.tocador
+    val view = LocalView.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    Row(Modifier.fillMaxWidth()) {
+        Atalho(Icones.speaker, "Dispositivos") {
+            view.tato(Tato.Tique)
+            abrirSaidas(ctx)
+        }
+        Atalho(Icones.share2, "Enviar") {
+            view.tato(Tato.Tique)
+            val i = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, texto)
+            runCatching { ctx.startActivity(android.content.Intent.createChooser(i, "Compartilhar").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+        Atalho(Icones.micVocal, "Letra") {
+            view.tato(Tato.Tique)
+            if (t.letra?.linhas?.isNotEmpty() == true) Ui.letra = true else Ui.avisar("Esta faixa não tem letra")
+        }
+        Atalho(Icones.listMusic, "Fila") {
+            view.tato(Tato.Tique)
+            Ui.fila = true
+        }
+        Atalho(Icones.ellipsis, "Mais") {
+            view.tato(Tato.Tique)
+            Ui.acoes = Alvo.Faixa(caminho)
+        }
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.Atalho(icone: androidx.compose.ui.graphics.vector.ImageVector, rotulo: String, acao: () -> Unit) {
+    Column(
+        Modifier.weight(1f).clip(RoundedCornerShape(Tokens.raioMedium)).toque(0.92f, rotulo, acao = acao).padding(vertical = Tokens.x2),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(icone, null, Modifier.size(22.dp), tint = Color.White)
+        Spacer(Modifier.height(Tokens.x1))
+        Texto(rotulo, Tokens.tipoMicro, Color.White.copy(alpha = 0.72f), centro = true)
+    }
+}
+
+/** O seletor de saída do sistema (Android 14+), o painel de mídia, ou o Bluetooth. */
+private fun abrirSaidas(ctx: android.content.Context) {
+    if (Build.VERSION.SDK_INT >= 34 && runCatching { android.media.MediaRouter2.getInstance(ctx).showSystemOutputSwitcher() }.getOrDefault(false)) return
+    val painel = android.content.Intent("com.android.settings.panel.action.MEDIA_OUTPUT")
+        .putExtra("com.android.settings.panel.extra.PACKAGE_NAME", ctx.packageName)
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    if (runCatching { ctx.startActivity(painel) }.isSuccess) return
+    runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
 /** A letra na tela toda: rola com a música; tocar numa linha pula para ela. */
 @Composable
 private fun LetraCheia(l: LetraInfo, fundo: Color) {
@@ -430,9 +485,29 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
     val lista = rememberLazyListState()
     BackHandler { Ui.letra = false }
     LaunchedEffect(atual) { if (atual >= 0) lista.animateScrollToItem((atual - 2).coerceAtLeast(0)) }
-    Box(Modifier.fillMaxSize().background(lerpEscuro(fundo))) {
+    // R7.8: arrastar o topo para baixo fecha, como o player
+    val escopo = rememberCoroutineScope()
+    val desce = remember { Animatable(0f) }
+    val fechar = with(LocalDensity.current) { 140.dp.toPx() }
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, desce.value.roundToInt()) }.background(lerpEscuro(fundo))) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).windowInsetsPadding(WindowInsets.navigationBars)) {
-            Row(Modifier.height(56.dp).padding(horizontal = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth().height(56.dp).padding(horizontal = Tokens.x2).pointerInput(Unit) {
+                    detectVerticalDragGestures(
+                        onDragEnd = {
+                            if (desce.value > fechar) {
+                                view.tato(Tato.Soltar)
+                                Ui.letra = false
+                            }
+                            escopo.launch { desce.animateTo(0f, Tokens.snappy()) }
+                        }
+                    ) { ch, d ->
+                        ch.consume()
+                        escopo.launch { desce.snapTo((desce.value + d).coerceAtLeast(0f)) }
+                    }
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 BotaoIcone(Icones.chevronDown, "Fechar a letra", Color.White, 28.dp) { Ui.letra = false }
             }
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), lista, contentPadding = PaddingValues(horizontal = Tokens.x6, vertical = Tokens.x4)) {

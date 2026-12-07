@@ -9,6 +9,7 @@ use core_library::playlist_io::Formato;
 use gpui_kit::{ClickEvent, uniform_list};
 
 use super::colecao::{duracao_longa, plural};
+use super::lateral::ArrastoBib;
 use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
 use crate::servicos_ui::AcaoServico;
@@ -326,6 +327,20 @@ impl Casca {
                 "nunca" => Some(Categoria::Nunca),
                 d => d.parse().ok().map(Categoria::Decada),
             };
+            return;
+        }
+        // R7.8: a fila em blocos (um álbum tocando, dois "a seguir" e um "na fila"), parada
+        if qual == "fila_blocos" {
+            let Some(c) = self.colecao.clone() else { return };
+            let ids_do = |a: usize| -> Vec<i64> {
+                c.albuns.get(a).map(|al| al.faixas.iter().map(|&i| c.faixas[i].id).collect()).unwrap_or_default()
+            };
+            self.detalhe = Some(crate::app::Detalhe::Album(0));
+            self.tocar_ids(&ids_do(0), 1, false);
+            self.player.pausar();
+            self.executar(&Acao::TocarEmSeguida(ids_do(1).into_iter().take(3).collect()), window, cx);
+            self.executar(&Acao::AdicionarAFila(ids_do(2)), window, cx);
+            self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx);
             return;
         }
         if qual == "letra_flut" {
@@ -1003,11 +1018,20 @@ impl Casca {
                     cx.notify();
                 }),
             );
+        let realce = v.ac_a(0.12);
         let cabeca = div()
+            .id("pl_cabeca_raiz")
             .flex()
             .items_center()
             .justify_between()
             .pb(px(14.0))
+            .rounded(px(t().raio.medium))
+            .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
+            .on_drop(cx.listener(|me, a: &ArrastoBib, w, cx| {
+                if let Some(id) = a.playlist {
+                    me.executar(&l(AcaoLista::MoverPara { id, pasta: None }), w, cx);
+                }
+            }))
             .child(
                 div()
                     .flex()
@@ -1074,6 +1098,7 @@ impl Casca {
                 )
             }
         };
+        let nome_arrasto = nome.clone();
         let h = self.v(&chave, 0.0);
         let destaque = match self.listas.destaque {
             Some((d, _)) if d == id && matches!(no, NoArvore::Playlist(_)) => self.v("destaque", 0.0),
@@ -1178,6 +1203,29 @@ impl Casca {
                     cx.notify();
                 }),
             );
+        // R7.9: arrastar a playlist para uma pasta (ou para "Playlists", a raiz); a pasta recebe
+        let realce = v.ac_a(0.18);
+        match no {
+            NoArvore::Playlist(pl) => {
+                let arrasto = ArrastoBib {
+                    playlist: Some(pl),
+                    fixar: Some(format!("pl:{pl}")),
+                    titulo: nome_arrasto,
+                    fundo: hsla(self.acento()),
+                    texto: V::h(cor::sobre_ui(self.acento())),
+                };
+                d = d.on_drag(arrasto, |a, _, _, cx| cx.new(|_| a.clone()));
+            }
+            NoArvore::Pasta(pasta) => {
+                d = d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(
+                    move |me, a: &ArrastoBib, w, cx| {
+                        if let Some(id) = a.playlist {
+                            me.executar(&l(AcaoLista::MoverPara { id, pasta: Some(pasta) }), w, cx);
+                        }
+                    },
+                ));
+            }
+        }
         div().child(d)
     }
 

@@ -296,6 +296,8 @@ pub enum Acao {
     Aba(AcaoAba),
     /// Fixa ou desafixa no topo da Biblioteca (`pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`).
     Fixar(String),
+    /// R7.9: fixa (ou muda de lugar entre os fixados) antes de outro fixado, ou no fim
+    FixarEm { chave: String, antes: Option<String> },
     /// Recolhe ou abre uma seção da Biblioteca na lateral.
     Secao(&'static str),
     /// A lista "Amei" (a inteligente com as faixas amadas; criada na primeira vez).
@@ -310,6 +312,8 @@ pub enum Acao {
     Descobrir(crate::descobrir_ui::AcaoDescobrir),
     Busca(crate::buscar_ui::AcaoBusca),
     Pagina(crate::paginas_ui::AcaoPagina),
+    /// R7.8: os cabeçalhos dos blocos da fila
+    Fila(crate::fila_ui::AcaoFila),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -531,6 +535,10 @@ pub struct Casca {
     pub pos_ref: (f64, Instant),
     pub fila_itens: Vec<Item>,
     pub fila_pos: Option<usize>,
+    /// R7.8: o nome de cada bloco da fila, o último número dado e as linhas do painel
+    pub blocos: HashMap<u32, crate::fila_ui::Bloco>,
+    pub bloco_seq: u32,
+    pub linhas_fila: Vec<crate::fila_ui::LinhaFila>,
     pub menu: Option<MenuCtx>,
     pub capa_cheia: bool,
     /// último movimento do mouse na capa cheia (os controles somem depois de um tempo parado)
@@ -726,6 +734,7 @@ pub(crate) fn mostrar_na_pasta(caminho: &str) {
 fn item_de(f: &ParaTocar) -> Item {
     Item {
         id: f.id,
+        bloco: 0,
         caminho: PathBuf::from(&f.caminho),
         rg: ReplayGain {
             faixa_ganho: f.rg_faixa_ganho,
@@ -926,6 +935,9 @@ impl Casca {
             pos_ref: (0.0, Instant::now()),
             fila_itens: Vec::new(),
             fila_pos: None,
+            blocos: HashMap::new(),
+            bloco_seq: 0,
+            linhas_fila: Vec::new(),
             menu: None,
             capa_cheia: false,
             capa_cheia_mov: std::time::Instant::now(),
@@ -1285,7 +1297,8 @@ impl Casca {
         };
         // a escondida que você escolheu tocar não é pulada
         self.tocar_explicito = Some(v[inicio].caminho.clone());
-        self.player.tocar_fila(v.iter().map(item_de).collect(), inicio);
+        let bloco = self.bloco_daqui();
+        self.player.tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), inicio);
         if aleatorio != self.inst.aleatorio {
             self.player.definir_aleatorio(aleatorio);
         }
@@ -1470,6 +1483,10 @@ impl Casca {
                 self.fechar_menu();
                 self.executar_pagina(a, window, cx);
             }
+            Acao::Fila(a) => {
+                self.fechar_menu();
+                self.executar_fila(a, window, cx);
+            }
             Acao::Inicio(a) => {
                 self.fechar_menu();
                 self.executar_inicio(a, window, cx);
@@ -1489,6 +1506,7 @@ impl Casca {
                     }
                 });
             }
+            Acao::FixarEm { chave, antes } => self.fixar_em(chave, antes.as_deref()),
             Acao::Secao(s) => {
                 let s = (*s).to_owned();
                 let _ = self.motor.mudar_config(|c| {
@@ -1563,8 +1581,9 @@ impl Casca {
                     Painel::Letra => self.letra_manual_ate = None,
                     Painel::Fila => {
                         if let Some(pos) = self.fila_pos {
+                            let l = crate::fila_ui::linha_do_item(&self.linhas_fila, pos);
                             self.rolagem("fila")
-                                .scroll_to_item(pos.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
+                                .scroll_to_item(l.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
                         }
                     }
                 }
@@ -1577,7 +1596,8 @@ impl Casca {
                 self.tocar_som(Som::Atencao);
             }
             Acao::TocarEmSeguida(ids) => {
-                let it = self.itens_de_ids(ids);
+                let bloco = self.novo_bloco("Tocar a seguir", "list-start");
+                let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
                     self.player.tocar_fila(it, 0);
@@ -1592,7 +1612,8 @@ impl Casca {
                 self.tocar_som(Som::Enviado);
             }
             Acao::AdicionarAFila(ids) => {
-                let it = self.itens_de_ids(ids);
+                let bloco = self.novo_bloco("Postas na fila", "list-end");
+                let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
                     self.player.tocar_fila(it, 0);
@@ -1796,7 +1817,8 @@ impl Casca {
             self.avisar("A coleção está vazia. Adicione uma pasta em Configurações.", true);
             return;
         }
-        self.player.tocar_fila(v.iter().map(item_de).collect(), 0);
+        let bloco = self.novo_bloco("Embaralhando a coleção", "shuffle");
+        self.player.tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
     }
 
     pub fn definir_volume(&mut self, v: f32) {
@@ -2377,6 +2399,7 @@ impl Casca {
                 self.fila_len = itens.len();
                 self.fila_itens = itens;
                 self.fila_pos = pos;
+                self.refazer_linhas_fila();
             }
             if self.inst.faixa.is_none() && self.atual.is_none() {
                 self.mostrar_da_fila(cx);
@@ -2444,6 +2467,7 @@ impl Casca {
         self.fila_len = itens.len();
         self.fila_itens = itens;
         self.fila_pos = pos;
+        self.refazer_linhas_fila();
     }
 
     pub fn salvar(&mut self) {

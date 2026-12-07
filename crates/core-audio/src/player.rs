@@ -164,6 +164,8 @@ pub struct Instantaneo {
     pub mudo: bool,
     pub saida: Option<InfoSaida>,
     pub repetir: Repetir,
+    /// R7.8: o bloco da fila que se repete (se algum).
+    pub repetir_bloco: Option<u32>,
     pub aleatorio: bool,
     pub equalizador: [f32; 10],
     pub replaygain: AjusteRg,
@@ -591,6 +593,35 @@ impl Player {
         }
     }
 
+    /// R7.8: tira o resto de um bloco da fila (o que toca agora continua). Devolve quantos saíram.
+    pub fn remover_bloco(&self, bloco: u32) -> usize {
+        let n_fora = self.com(|n, c| {
+            let k = c.fila.remover_bloco(bloco);
+            n.mandar(c, CmdProd::FilaMudou);
+            k
+        });
+        self.n.avisar(EventoAudio::Fila);
+        n_fora
+    }
+
+    /// R7.8: sorteia de novo o que falta tocar de um bloco.
+    pub fn embaralhar_bloco(&self, bloco: u32) {
+        self.com(|n, c| {
+            c.fila.embaralhar_bloco(bloco);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
+    /// R7.8: repetir só um bloco (`None` desliga).
+    pub fn repetir_bloco(&self, bloco: Option<u32>) {
+        self.com(|n, c| {
+            c.fila.repetir_bloco = bloco;
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
     pub fn mover_na_fila(&self, de: usize, para: usize) {
         self.com(|n, c| {
             c.fila.mover(de, para);
@@ -618,6 +649,7 @@ impl Player {
             mudo: c.mudo,
             saida: c.saida.clone(),
             repetir: c.fila.repetir,
+            repetir_bloco: c.fila.repetir_bloco,
             aleatorio: c.fila.aleatorio(),
             equalizador: c.eq,
             replaygain: c.rg,

@@ -288,7 +288,8 @@ private fun MiniPlayer(c: Colecao) {
             .height(60.dp)
             .clip(RoundedCornerShape(Tokens.raioMedium))
             .background(cor.fundo)
-            .toque(0.99f, "Abrir o player") { Ui.player = true }
+            // R7.8: segurar abre as ações da faixa
+            .toque(0.99f, "Abrir o player", longo = { view.tato(Tato.Contexto); Ui.acoes = Alvo.Faixa(f.caminho) }) { Ui.player = true }
             .pointerInput(Unit) {
                 detectVerticalDragGestures { ch, d ->
                     if (d < -12) {
@@ -323,6 +324,11 @@ private fun MiniPlayer(c: Colecao) {
             Column(Modifier.weight(1f)) {
                 Texto(f.titulo, Tokens.tipoCallout, Color.White, peso = 600)
                 Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
+            }
+            // R7.8: o "+" (pôr numa playlist) fica sempre; o outro botão é o escolhido nos ajustes
+            BotaoIcone(Icones.circlePlus, "Adicionar a uma playlist", Color.White) {
+                view.tato(Tato.Tique)
+                Ui.paraPlaylist = listOf(f.caminho)
             }
             when (estado.prefs.acaoDaBarra) {
                 AcaoDaBarra.Amar ->
