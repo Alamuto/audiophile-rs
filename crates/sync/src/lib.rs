@@ -14,6 +14,7 @@ pub mod protocolo;
 pub mod qr;
 pub mod quadro;
 pub mod recepcao;
+pub mod selecao;
 pub mod servidor;
 
 pub use iroh::{EndpointAddr, EndpointId, SecretKey};

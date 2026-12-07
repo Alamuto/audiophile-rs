@@ -51,6 +51,12 @@ pub struct Manifesto {
     /// já tem delas.
     #[serde(default)]
     pub adiados: Vec<String>,
+    /// Álbuns escolhidos que não couberam no limite de espaço do aparelho.
+    #[serde(default)]
+    pub fora_por_espaco: usize,
+    /// Álbuns tirados pela limpeza do que não toca no aparelho.
+    #[serde(default)]
+    pub fora_por_limpeza: usize,
 }
 
 impl Manifesto {

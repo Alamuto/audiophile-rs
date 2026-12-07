@@ -6,6 +6,16 @@ use rusqlite::{OptionalExtension, params};
 
 use crate::{Banco, Res, agora_s};
 
+/// Uma faixa da coleção tocada (ou favorita) num aparelho.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct TocadaNoAparelho {
+    pub caminho: String,
+    pub vezes: u64,
+    /// Segundos (0: nunca).
+    pub ultima: i64,
+    pub favorita: bool,
+}
+
 impl Banco {
     /// O hash guardado, se o tamanho e a data ainda são os mesmos.
     pub fn sync_hash(&self, caminho: &str, tamanho: u64, modificado: i64) -> Res<Option<String>> {
@@ -77,10 +87,59 @@ impl Banco {
         Ok(v)
     }
 
+    /// Quando cada arquivo chegou ao aparelho (segundos).
+    pub fn sync_entregues_em(&self, aparelho: &str) -> Res<HashMap<String, i64>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, em FROM sync_entregues WHERE aparelho = ?1")?;
+        let v = st
+            .query_map([aparelho], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<rusqlite::Result<HashMap<String, i64>>>()?;
+        Ok(v)
+    }
+
+    /// Troca o que o aparelho tocou (caminho na coleção, vezes, última vez, favorita).
+    pub fn aparelho_tocadas_trocar(&mut self, aparelho: &str, linhas: &[TocadaNoAparelho]) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        tx.execute("DELETE FROM aparelho_tocadas WHERE aparelho = ?1", [aparelho])?;
+        {
+            let mut st = tx.prepare(
+                "INSERT INTO aparelho_tocadas (aparelho, caminho, vezes, ultima, favorita) VALUES (?1, ?2, ?3, ?4, ?5)
+                 ON CONFLICT(aparelho, caminho) DO UPDATE SET vezes = vezes + excluded.vezes,
+                   ultima = MAX(ultima, excluded.ultima), favorita = MAX(favorita, excluded.favorita)",
+            )?;
+            for l in linhas {
+                st.execute(params![aparelho, l.caminho, l.vezes as i64, l.ultima, l.favorita as i64])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// O que o aparelho tocou (vazio se ele nunca mandou).
+    pub fn aparelho_tocadas(&self, aparelho: &str) -> Res<Vec<TocadaNoAparelho>> {
+        let mut st = self.conn.prepare(
+            "SELECT caminho, vezes, ultima, favorita FROM aparelho_tocadas WHERE aparelho = ?1",
+        )?;
+        let v = st
+            .query_map([aparelho], |r| {
+                Ok(TocadaNoAparelho {
+                    caminho: r.get(0)?,
+                    vezes: r.get::<_, i64>(1)? as u64,
+                    ultima: r.get(2)?,
+                    favorita: r.get::<_, i64>(3)? != 0,
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(v)
+    }
+
     /// Esquece o que um aparelho tinha (esquecido da lista).
     pub fn sync_esquecer(&mut self, aparelho: &str) -> Res<()> {
         self.conn
             .execute("DELETE FROM sync_entregues WHERE aparelho = ?1", [aparelho])?;
+        self.conn
+            .execute("DELETE FROM aparelho_tocadas WHERE aparelho = ?1", [aparelho])?;
         Ok(())
     }
 }
@@ -116,5 +175,25 @@ mod testes {
         assert!(b.sync_entregues("outro").unwrap().is_empty());
         b.sync_esquecer("k").unwrap();
         assert!(b.sync_entregues("k").unwrap().is_empty());
+    }
+
+    #[test]
+    fn tocadas_do_aparelho_sao_trocadas_inteiras() {
+        let mut b = Banco::em_memoria().unwrap();
+        let t = |c: &str, v, u, f| TocadaNoAparelho {
+            caminho: c.into(),
+            vezes: v,
+            ultima: u,
+            favorita: f,
+        };
+        b.aparelho_tocadas_trocar("k", &[t("a", 3, 10, false), t("b", 0, 0, true)]).unwrap();
+        b.aparelho_tocadas_trocar("k", &[t("a", 5, 20, true), t("a", 1, 30, false)]).unwrap();
+        b.aparelho_tocadas_trocar("outro", &[t("c", 1, 1, false)]).unwrap();
+        let v = b.aparelho_tocadas("k").unwrap();
+        assert_eq!(v, vec![t("a", 6, 30, true)]);
+        assert_eq!(b.sync_entregues_em("k").unwrap().len(), 0);
+        b.sync_esquecer("k").unwrap();
+        assert!(b.aparelho_tocadas("k").unwrap().is_empty());
+        assert_eq!(b.aparelho_tocadas("outro").unwrap().len(), 1);
     }
 }

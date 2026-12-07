@@ -221,7 +221,8 @@ impl Nucleo {
         if let Operacao::Eu = c.op {
             let a = a.ok_or_else(|| interno("eu sem aparelho"))?;
             return Ok(json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
-                              "nome_pc": self.nome }));
+                              "nome_pc": self.nome,
+                              "selecao": crate::selecao::Selecao::de(&a.selecao).para_json() }));
         }
         let a = a.ok_or_else(|| interno("sem aparelho"))?;
         if !matches!(c.op, Operacao::Manifesto | Operacao::Recebidos { .. }) {

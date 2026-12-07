@@ -61,3 +61,28 @@ prontos (a do Syncthing).
 **11. Quando o pedido vira "No celular".**
 - a. **(atual)** Quando **um** aparelho que recebe tem todos os arquivos.
 - b. Só quando **todos** os aparelhos que recebem têm.
+
+## D. O que vai para o aparelho (R5.4)
+
+**12. Playlist escolhida para o aparelho.**
+- a. **(atual)** Leva os álbuns inteiros das faixas dela (a regra "álbum só completo" da sincronização).
+- b. Só as faixas da playlist (o álbum chega pela metade no celular).
+
+**13. Ordem quando não cabe tudo no limite de espaço.**
+- a. **(atual)** Primeiro o que você escolheu à mão (álbuns, artistas, playlists), depois as mais tocadas,
+  depois o resto; dentro de cada grupo, do mais tocado para o menos.
+- b. Do mais recente (convertido por último) para o mais antigo.
+
+**14. Favoritas do celular.**
+- a. **(atual)** Viram "amei" no PC (só soma: desmarcar no celular não tira o "amei" do PC).
+- b. Ficam só como informação (não mexem no "amei" do PC).
+
+**15. Artista na escolha.** É a pasta de primeiro nível dos prontos (o padrão de nomes da esteira põe
+`Artista/Álbum`).
+- a. **(atual)** Assim.
+- b. Pelo artista das tags (acha o artista mesmo em coletâneas, mas é mais lento).
+
+**16. Limpeza do que não toca** (desligada por padrão). Quando ligada com N meses: só o que veio por "tudo",
+que chegou ao aparelho há mais de N meses e não tocou nele desde então (1 mês = 30 dias).
+- a. **(atual)** Assim.
+- b. Contar também o que tocou no PC (não tira o que você ouve no PC).

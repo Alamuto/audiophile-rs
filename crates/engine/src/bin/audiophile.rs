@@ -76,6 +76,9 @@ uso:
   audiophile aparelhos convite    o QR e o link para parear um aparelho
   audiophile aparelhos novo-codigo  troca o código (o QR anterior para de valer)
   audiophile aparelhos permitir|revogar|esquecer ID  (o começo do ID basta)
+  audiophile aparelhos escolher ID [tudo|nada] [artista=X] [album=PASTA] [playlist=NOME] [mais=N]
+                                  [limite=MB] [limpeza=MESES]   o que vai para o aparelho (sem mais
+                                  nada mostra a escolha de agora); nada começa do zero
   audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
@@ -1517,6 +1520,43 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                 "revogar" => "revogado (a próxima chamada dele é recusada)",
                 _ => "esquecido",
             });
+        }
+        "escolher" if !alvo.is_empty() => {
+            let Some(a) = achar_aparelho(m, alvo)? else {
+                return Ok(ExitCode::from(1));
+            };
+            let atual = sync::selecao::Selecao::de(&serde_json::from_str(&a.selecao).unwrap_or_default());
+            let args = &params[2..];
+            if args.is_empty() {
+                println!("{}: {}", a.nome, serde_json::to_string_pretty(&atual.para_json()).unwrap_or_default());
+                return Ok(ExitCode::SUCCESS);
+            }
+            let mut s = atual;
+            for x in args {
+                let (k, v) = x.split_once('=').unwrap_or((x.as_str(), ""));
+                let n = || v.trim().parse::<u64>().ok();
+                match k {
+                    "tudo" => s.tudo = true,
+                    "nada" => {
+                        s = sync::selecao::Selecao {
+                            tudo: false,
+                            ..Default::default()
+                        }
+                    }
+                    "artista" => s.artistas.push(v.into()),
+                    "album" => s.albuns.push(v.into()),
+                    "playlist" => s.playlists.push(v.into()),
+                    "mais" if n().is_some() => s.mais_tocadas = n().unwrap_or(0) as u32,
+                    "limite" if n().is_some() => s.limite_mb = n().unwrap_or(0),
+                    "limpeza" if n().is_some() => s.limpeza_meses = n().unwrap_or(0) as u32,
+                    _ => {
+                        eprintln!("não entendi {x}");
+                        return Ok(ExitCode::from(2));
+                    }
+                }
+            }
+            let s = m.aparelho_escolher(&a.id, s)?;
+            println!("{}: {}", a.nome, serde_json::to_string_pretty(&s.para_json()).unwrap_or_default());
         }
         "servir" => return servir(m),
         _ => {

@@ -635,7 +635,8 @@ impl Hub for HubMotor {
                 }
                 let b = serde_json::to_vec_pretty(&dados).map_err(interno)?;
                 self.do_aparelho(core_pipeline::curadoria::estatisticas::NOME_CELULAR, &b)?;
-                Ok(json!({"ok": true}))
+                let (achadas, total) = m.estatisticas_do_aparelho(&a.id, &dados).map_err(interno)?;
+                Ok(json!({"ok": true, "matched": achadas, "total": total}))
             }
             Operacao::Remocao => {
                 let u = m.curadoria_ultima();
@@ -697,7 +698,13 @@ impl Hub for HubMotor {
                 m.avisar(Event::DevicesChanged);
                 Ok(json!({"ok": true, "files": n, "moved": movidos}))
             }
-            Operacao::Selecao { .. } => Err(erro(codigos::INDISPONIVEL, "a escolha do que vai chega na R5.4")),
+            Operacao::Selecao { selecao } => {
+                let s: sync::selecao::Selecao = serde_json::from_value(selecao)
+                    .map_err(|e| erro(codigos::PEDIDO_INVALIDO, format!("escolha: {e}")))?;
+                let s = s.validar().map_err(|e| erro(codigos::PEDIDO_INVALIDO, e))?;
+                let s = m.aparelho_escolher(&a.id, s).map_err(interno)?;
+                Ok(json!({"selecao": s.para_json()}))
+            }
             // tratadas pelo servidor
             Operacao::Saude
             | Operacao::Parear { .. }

@@ -191,3 +191,127 @@ fn pedido_pronto_vai_ao_celular() {
     m.remoto_desligar();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
+    use sync::recepcao::{self, Progresso};
+
+    let dir = base("escolha");
+    let (colecao, prontos) = (dir.join("flacs"), dir.join("prontos"));
+    let albuns = [("Massive Attack", "Mezzanine", "Angel"), ("Portishead", "Dummy", "Mysterons")];
+    for (art, alb, tit) in albuns {
+        let flac = colecao.join(art).join(alb).join(format!("01 {tit}.flac"));
+        std::fs::create_dir_all(flac.parent().unwrap()).unwrap();
+        std::fs::write(&flac, b"flac").unwrap();
+        escrever_velho(&prontos.join(art).join(alb).join(format!("01 {tit}.opus")), tit.as_bytes());
+    }
+    let m = Motor::abrir(Locais::em(&dir.join("dados"))).unwrap();
+    m.mudar_config(|c| {
+        c.rede.ligada = true;
+        c.esteira.colecao = colecao.clone();
+        c.esteira.prontos = prontos.clone();
+    })
+    .unwrap();
+    // a coleção no banco do app, com o Mezzanine tocado 5 vezes no PC
+    let flac = |i: usize| {
+        let (a, b, t) = albuns[i];
+        colecao.join(a).join(b).join(format!("01 {t}.flac")).to_string_lossy().into_owned()
+    };
+    m.com_banco(|b| {
+        let id = b.adicionar_pasta(&colecao.to_string_lossy())?;
+        let faixas: Vec<core_store::Faixa> = (0..2)
+            .map(|i| {
+                let (a, alb, t) = albuns[i];
+                core_store::Faixa {
+                    caminho: flac(i),
+                    nome_arquivo: format!("01 {t}.flac"),
+                    titulo: t.into(),
+                    artistas: format!(";{a};"),
+                    artistas_album: format!(";{a};"),
+                    album: alb.into(),
+                    chave_album: format!("{a}|{alb}"),
+                    chave_album2: alb.into(),
+                    chave_album3: alb.into(),
+                    leitura_ok: true,
+                    ..Default::default()
+                }
+            })
+            .collect();
+        b.gravar_faixas(id, &faixas)?;
+        for _ in 0..5 {
+            b.contar_reproducao(&flac(0), 1_000)?;
+        }
+        Ok(())
+    })
+    .unwrap();
+    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    let pc = m.remoto().unwrap().servidor().endereco();
+    let celular = dir.join("celular");
+    let tem = |rel: &str| celular.join(rel).is_file();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None).await.unwrap();
+        ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular").await.unwrap();
+        m.remoto().unwrap().servidor().permitir(&ap.id());
+        macro_rules! rodada {
+            () => {
+                recepcao::sincronizar(&ap, &celular, false, &mut |_: &Progresso| {})
+            };
+        }
+
+        // padrão: tudo
+        assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["selecao"]["tudo"], true);
+        rodada!().await.unwrap();
+        assert!(tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
+
+        // o aparelho escolhe só um artista: o outro sai
+        let r = ap
+            .chamar(Operacao::Selecao { selecao: json!({"tudo": false, "artistas": ["portishead", "portishead"]}) })
+            .await
+            .unwrap();
+        assert_eq!(r["selecao"]["artistas"], json!(["portishead"]));
+        let rel = rodada!().await.unwrap();
+        assert_eq!(rel.removidos, 1, "{rel:?}");
+        assert!(!tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
+
+        // escolha inválida
+        let e = ap.chamar(Operacao::Selecao { selecao: json!({"limpeza_meses": 999}) }).await.unwrap_err();
+        assert_eq!(e.codigo, codigos::PEDIDO_INVALIDO);
+
+        // só a mais tocada: a do PC (Mezzanine, 5 vezes)
+        ap.chamar(Operacao::Selecao { selecao: json!({"tudo": false, "mais_tocadas": 1}) }).await.unwrap();
+        rodada!().await.unwrap();
+        assert!(tem("Massive Attack/Mezzanine/01 Angel.opus") && !tem("Portishead/Dummy/01 Mysterons.opus"));
+
+        // o celular conta que tocou o Dummy 9 vezes e que ele é favorito
+        let r = ap
+            .chamar(Operacao::EstatisticasAparelho {
+                dados: json!({"v": 1, "exported": "2026-12-06T00:00:00Z",
+                    "plays": [{"artist": "Portishead", "album": "Dummy", "title": "Mysterons", "count": 9,
+                               "seconds": 2000, "last": "2026-12-01T00:00:00Z"},
+                              {"artist": "Ninguém", "album": "X", "title": "Y", "count": 1}],
+                    "favorites": [{"artist": "Portishead", "album": "Dummy", "title": "Mysterons"}]}),
+            })
+            .await
+            .unwrap();
+        assert_eq!((r["matched"].as_u64(), r["total"].as_u64()), (Some(2), Some(3)));
+        let ap_id = ap.id();
+        let t = m.com_banco(|b| b.aparelho_tocadas(&ap_id)).unwrap();
+        assert!(t.iter().any(|x| x.caminho == flac(1) && x.vezes == 9 && x.ultima > 0));
+        assert!(t.iter().any(|x| x.caminho == flac(1) && x.favorita));
+        let amada = m
+            .com_banco(|b| b.linhas_colecao())
+            .unwrap()
+            .into_iter()
+            .find(|l| l.caminho == flac(1))
+            .unwrap()
+            .amada;
+        assert!(amada, "a favorita do celular vira \"amei\" no PC");
+        // agora a mais tocada é o Dummy (9 no celular contra 5 no PC)
+        rodada!().await.unwrap();
+        assert!(!tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
+        ap.fechar().await;
+    });
+    m.remoto_desligar();
+    let _ = std::fs::remove_dir_all(&dir);
+}

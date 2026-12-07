@@ -10,6 +10,7 @@ use core_pipeline::pedidos::Pedidos;
 use core_store::Banco;
 use sync::aparelhos::Aparelho;
 use sync::manifesto::{self, Manifesto, Regras};
+use sync::selecao::{self, Contexto, Escolha, Selecao};
 use tracing::warn;
 
 use crate::esteira::Comando;
@@ -61,9 +62,146 @@ impl Motor {
         })
     }
 
-    /// O aparelho quer este álbum? (A escolha do que vai é a R5.4; por enquanto, tudo.)
-    pub fn aparelho_quer(&self, _a: &Aparelho, _pasta: &str) -> bool {
-        true
+    /// O que a escolha precisa saber: vezes tocadas por pasta de álbum dos prontos (PC + aparelho), a
+    /// última vez no aparelho, quando cada álbum chegou nele e as playlists dos prontos.
+    fn contexto_da_escolha(&self, a: &Aparelho, prontos: &Path) -> Contexto {
+        let mut cx = Contexto {
+            agora: agora_s(),
+            ..Default::default()
+        };
+        let pasta_de = |rel: &str| rel.rsplit_once('/').map(|(p, _)| p.to_owned());
+        let colecao = self.config().esteira.colecao;
+        if !colecao.as_os_str().is_empty() {
+            let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&colecao, prontos);
+            let pasta_do_flac = |c: &str| {
+                let opus = mapa.opus_de(Path::new(c))?;
+                pasta_de(&rel_de(prontos, &opus)?)
+            };
+            for l in self.com_banco(|b| b.linhas_colecao()).unwrap_or_default() {
+                if l.tocada_vezes > 0
+                    && let Some(p) = pasta_do_flac(&l.caminho)
+                {
+                    *cx.vezes.entry(p).or_default() += u64::from(l.tocada_vezes);
+                }
+            }
+            for t in self.com_banco(|b| b.aparelho_tocadas(&a.id)).unwrap_or_default() {
+                if let Some(p) = pasta_do_flac(&t.caminho) {
+                    *cx.vezes.entry(p.clone()).or_default() += t.vezes;
+                    let u = cx.ultima_no_aparelho.entry(p).or_default();
+                    *u = (*u).max(t.ultima);
+                }
+            }
+        }
+        for (rel, em) in self.com_banco(|b| b.sync_entregues_em(&a.id)).unwrap_or_default() {
+            if let Some(p) = pasta_de(&rel) {
+                let c = cx.chegou.entry(p).or_insert(em);
+                *c = (*c).min(em);
+            }
+        }
+        if let Ok(rd) = std::fs::read_dir(prontos.join("Playlists")) {
+            for e in rd.flatten() {
+                let p = e.path();
+                let ext = p.extension().map(|x| x.to_string_lossy().to_lowercase()).unwrap_or_default();
+                if (ext == "m3u8" || ext == "m3u")
+                    && let (Some(nome), Ok(texto)) = (p.file_stem(), std::fs::read_to_string(&p))
+                {
+                    cx.playlists
+                        .entry(nome.to_string_lossy().to_lowercase())
+                        .or_default()
+                        .extend(selecao::pastas_da_playlist(&texto));
+                }
+            }
+        }
+        cx
+    }
+
+    /// Guarda o que vai para um aparelho (pela tela ou pelo próprio aparelho) e reavalia os pedidos.
+    pub fn aparelho_escolher(&self, id: &str, s: Selecao) -> Res<Selecao> {
+        let s = s.validar().map_err(Erro::Arquivo)?;
+        let txt = s.para_json().to_string();
+        if !self.com_banco(|b| b.aparelho_selecao(id, &txt))? {
+            return Err(Erro::Arquivo(format!("aparelho {id} não existe")));
+        }
+        self.avisar(Event::DevicesChanged);
+        self.sincronia_avaliar();
+        Ok(s)
+    }
+
+    /// As estatísticas que o aparelho mandou (`estatisticas.json` do celular): cada faixa achada na
+    /// coleção pelas tags vira "tocada no aparelho" (para as mais tocadas e a limpeza) e as favoritas
+    /// viram "amei" no PC (só soma, nunca tira). Devolve (achadas, total).
+    pub fn estatisticas_do_aparelho(&self, id: &str, dados: &serde_json::Value) -> Res<(usize, usize)> {
+        use core_pipeline::curadoria::estatisticas::{FaixaColecao, resolver_celular};
+        use core_store::sincronia::TocadaNoAparelho;
+        let colecao = self.config().esteira.colecao;
+        if colecao.as_os_str().is_empty() {
+            return Ok((0, 0));
+        }
+        let primeiro = |s: &str| s.split(';').map(str::trim).find(|x| !x.is_empty()).unwrap_or("").to_owned();
+        let faixas: Vec<FaixaColecao> = self
+            .com_banco(|b| b.linhas_colecao())?
+            .into_iter()
+            .filter_map(|l| {
+                let rel = Path::new(&l.caminho).strip_prefix(&colecao).ok()?.to_path_buf();
+                let artista = match primeiro(&l.artistas) {
+                    a if a.is_empty() => primeiro(&l.artistas_album),
+                    a => a,
+                };
+                Some(FaixaColecao {
+                    rel,
+                    artista,
+                    album: l.album,
+                    titulo: l.titulo,
+                })
+            })
+            .collect();
+        let r = resolver_celular(dados, &faixas, &colecao, usize::MAX / 8);
+        let num = |v: &serde_json::Value, c: &str| v.get(c).and_then(serde_json::Value::as_f64).unwrap_or(0.0);
+        let mut linhas: Vec<TocadaNoAparelho> = Vec::new();
+        for p in r["plays"].as_array().into_iter().flatten() {
+            if let Some(c) = p["path"].as_str() {
+                linhas.push(TocadaNoAparelho {
+                    caminho: c.to_owned(),
+                    vezes: num(p, "count") as u64,
+                    ultima: segundos(&p["last"]),
+                    favorita: false,
+                });
+            }
+        }
+        let favoritas: Vec<String> = r["favorites"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|f| f["path"].as_str().map(str::to_owned))
+            .collect();
+        linhas.extend(favoritas.iter().map(|c| TocadaNoAparelho {
+            caminho: c.clone(),
+            favorita: true,
+            ..Default::default()
+        }));
+        self.com_banco(|b| b.aparelho_tocadas_trocar(id, &linhas))?;
+        if !favoritas.is_empty() {
+            self.com_banco(|b| b.definir_amada(&favoritas, true))?;
+        }
+        let achadas = r["matched"].as_u64().unwrap_or(0) as usize;
+        let total = r["total"].as_u64().unwrap_or(0) as usize;
+        Ok((achadas, total))
+    }
+
+    /// Os álbuns que vão para o aparelho, pela escolha dele (R5.4).
+    pub fn escolha_de(&self, a: &Aparelho, albuns: &manifesto::Albuns) -> Escolha {
+        let prontos = self.config().esteira.prontos;
+        let s = Selecao::de(&a.selecao);
+        let tamanhos: Vec<(String, u64)> = albuns
+            .iter()
+            .map(|(p, arqs)| (p.clone(), arqs.iter().map(|x| x.tamanho).sum()))
+            .collect();
+        let cx = if s.tudo && s.mais_tocadas == 0 && s.limite_mb == 0 && s.limpeza_meses == 0 && s.playlists.is_empty() {
+            Contexto::default() // tudo, sem mais nada: não precisa ler estatísticas
+        } else {
+            self.contexto_da_escolha(a, &prontos)
+        };
+        selecao::escolher(&tamanhos, &s, &cx)
     }
 
     /// O que o aparelho deve ter agora.
@@ -79,9 +217,12 @@ impl Motor {
             ocupadas: Vec::new(),
         };
         let (albuns, extras, adiados) = manifesto::listar(&prontos, &regras, agora_s());
-        let m = manifesto::montar(albuns, extras, adiados, |pasta, _| self.aparelho_quer(a, pasta), |x| {
+        let escolha = self.escolha_de(a, &albuns);
+        let mut m = manifesto::montar(albuns, extras, adiados, |pasta, _| escolha.vao.contains(pasta), |x| {
             self.hash_de(x)
         });
+        m.fora_por_espaco = escolha.fora_por_espaco;
+        m.fora_por_limpeza = escolha.fora_por_limpeza;
         Ok(m)
     }
 
@@ -115,6 +256,19 @@ impl Motor {
             .map(|a| (a.id.clone(), self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default()))
             .collect();
         let Ok(pedidos) = self.pedidos(1000) else { return 0 };
+        // a escolha de cada aparelho sobre os álbuns de agora (sem a espera do "sendo escrito")
+        let (albuns, _, _) = manifesto::listar(
+            &prontos,
+            &Regras {
+                ignorar: self.config().rede.ignorar.clone(),
+                ..Default::default()
+            },
+            agora_s(),
+        );
+        let escolhas: HashMap<String, Escolha> = aparelhos
+            .iter()
+            .map(|a| (a.id.clone(), self.escolha_de(a, &albuns)))
+            .collect();
         let mut moves: Vec<(String, Vec<Estado>, String)> = Vec::new();
         for p in pedidos
             .iter()
@@ -129,7 +283,10 @@ impl Motor {
                 continue;
             }
             let pasta = saidas[0].0.rsplit_once('/').map_or("", |x| x.0).to_owned();
-            let querem: Vec<&Aparelho> = aparelhos.iter().filter(|a| self.aparelho_quer(a, &pasta)).collect();
+            let querem: Vec<&Aparelho> = aparelhos
+                .iter()
+                .filter(|a| escolhas[&a.id].vao.contains(&pasta))
+                .collect();
             if querem.is_empty() {
                 if p.estado == Estado::Sincronizando {
                     moves.push((p.id.clone(), vec![Estado::Pronto], "nenhum aparelho recebe".into()));
@@ -186,4 +343,14 @@ impl Motor {
             Err(e) => warn!("sincronização: {id}: {e}"),
         }
     }
+}
+
+/// "last" do celular: ISO 8601, ou um número (segundos, ou milissegundos se for grande).
+fn segundos(v: &serde_json::Value) -> i64 {
+    if let Some(n) = v.as_f64() {
+        return if n > 1e11 { (n / 1000.0) as i64 } else { n as i64 };
+    }
+    v.as_str()
+        .and_then(|s| s.parse::<jiff::Timestamp>().ok())
+        .map_or(0, |t| t.as_second())
 }

@@ -30,6 +30,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0005_esteira.sql"),
     include_str!("../migracoes/0006_aparelhos.sql"),
     include_str!("../migracoes/0007_sincronia.sql"),
+    include_str!("../migracoes/0008_aparelho_tocadas.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
