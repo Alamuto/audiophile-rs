@@ -187,9 +187,14 @@ pub struct Interface {
     pub reduzir_movimento: String,
     /// Pacote de tema em `temas/<nome>` ao lado da configuração; vazio: o padrão.
     pub pacote: String,
-    /// Telas da coleção escondidas da lateral (`albuns`, `artistas`, `generos`, `faixas`, `pastas`,
-    /// `playlists`).
+    /// Seções da Biblioteca escondidas da lateral (`fixados`, `playlists`, `amei`, `albuns`,
+    /// `artistas`, `generos`). Até a R7.2 eram as telas da coleção escondidas da lateral; as chaves
+    /// que sobram de antes (`faixas`, `pastas`) não fazem nada.
     pub telas_ocultas: Vec<String>,
+    /// Seções da Biblioteca recolhidas na lateral (R7.2).
+    pub secoes_recolhidas: Vec<String>,
+    /// O que está fixado no topo da Biblioteca (R7.2): `pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`.
+    pub fixados: Vec<String>,
     /// Botão "parar" na barra de reprodução.
     pub botao_parar: bool,
     /// O acento quando a capa não dá cor (ou a cor da capa está desligada): vazio = o do tema,
@@ -321,6 +326,8 @@ impl Default for Interface {
             reduzir_movimento: "sistema".into(),
             pacote: String::new(),
             telas_ocultas: Vec::new(),
+            secoes_recolhidas: vec!["albuns".into(), "artistas".into(), "generos".into()],
+            fixados: Vec::new(),
             botao_parar: false,
             acento: String::new(),
             tamanho_texto: 1.0,

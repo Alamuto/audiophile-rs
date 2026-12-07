@@ -169,7 +169,7 @@ fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: 
     val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
     Column(m.toque(0.97f, a.titulo, longo, aoAbrir)) {
         Box {
-            Capa(a.capa, Modifier.fillMaxWidth().aspectRatio(1f), raio = Tokens.raioSmall)
+            Capa(a.capa, Modifier.fillMaxWidth().aspectRatio(1f), raio = Tokens.raioMedium)
             if (a.hiRes) {
                 Box(Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xCC000000)).padding(horizontal = 5.dp, vertical = 1.dp)) {
                     Texto("HI-RES", Tokens.tipoMicro, Color.White)
@@ -239,5 +239,59 @@ fun Vazio(icone: ImageVector, titulo: String, texto: String, rotulo: String? = n
                 Texto(rotulo, Tokens.tipoHeadline, cores.bg)
             }
         }
+    }
+}
+
+/**
+ * O formato diz o tipo (dicionário de design, R7.1): artista é círculo, álbum é quadrado e a playlist é
+ * um quadrado com duas abas empilhadas no topo (como uma pilha de discos) e o número de faixas no canto.
+ * `pequena` é a versão das linhas da biblioteca (abas mais finas, sem o contador).
+ */
+@Composable
+fun CapaPilha(faixas: Int, modifier: Modifier, pequena: Boolean = false, capa: @Composable (Modifier) -> Unit) {
+    val aba = if (pequena) 3.dp else 5.dp
+    val raio = if (pequena) Tokens.raioSmall else Tokens.raioMedium
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth(0.78f).height(aba).clip(RoundedCornerShape(topStart = raio, topEnd = raio)).background(cores.text.copy(alpha = 0.16f)))
+        Spacer(Modifier.height(1.dp))
+        Box(Modifier.fillMaxWidth(0.89f).height(aba).clip(RoundedCornerShape(topStart = raio, topEnd = raio)).background(cores.text.copy(alpha = 0.30f)))
+        Spacer(Modifier.height(1.dp))
+        Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(raio))) {
+            capa(Modifier.matchParentSize())
+            if (!pequena && faixas > 0) {
+                Row(
+                    Modifier.align(Alignment.BottomEnd).padding(6.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(Color(0xCC000000)).padding(horizontal = 7.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icones.listMusic, null, Modifier.size(11.dp), tint = Color.White)
+                    Spacer(Modifier.width(3.dp))
+                    Texto("$faixas", Tokens.tipoMicro, Color.White, numeros = true)
+                }
+            }
+        }
+    }
+}
+
+/** Uma playlist numa prateleira ou grade: a capa em pilha, o nome e quantas faixas. */
+@Composable
+fun CartaoPlaylist(c: Colecao, nome: String, caminhos: List<String>, largura: Dp?, longo: (() -> Unit)? = null, aoAbrir: () -> Unit) {
+    val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
+    Column(m.toque(0.97f, nome, longo, aoAbrir)) {
+        // a pilha soma 2 abas (5 + 1 dp cada) ao quadrado
+        CapaPilha(caminhos.size, Modifier.fillMaxWidth().aspectRatio(1f / 1.06f)) { CapaPlaylist(c, caminhos, it) }
+        Spacer(Modifier.height(Tokens.x2))
+        Texto(nome, Tokens.tipoCallout, peso = 600)
+        Texto("Playlist · ${plural(caminhos.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
+    }
+}
+
+/** Um gênero: quadrado na cor do gênero com a etiqueta (o ícone de tag) no canto, o tipo dos cartões de categoria. */
+@Composable
+fun CapaGenero(nome: String, cor: Color, modifier: Modifier, pequena: Boolean = false) {
+    Box(modifier.clip(RoundedCornerShape(if (pequena) Tokens.raioSmall else Tokens.raioMedium)).background(cor)) {
+        if (!pequena) Box(Modifier.align(Alignment.TopStart).padding(10.dp)) { Texto(nome, Tokens.tipoHeadline, Color.White, linhas = 2) }
+        Box(
+            Modifier.align(Alignment.BottomEnd).padding(if (pequena) 4.dp else 8.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(Color(0x33FFFFFF)).padding(if (pequena) 3.dp else 5.dp),
+        ) { Icon(Icones.tags, null, Modifier.size(if (pequena) 12.dp else 16.dp), tint = Color.White) }
     }
 }

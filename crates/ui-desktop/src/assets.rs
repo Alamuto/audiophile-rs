@@ -1,5 +1,5 @@
-//! Ícones (Lucide, licença ISC em `assets/icons/LICENSE-LUCIDE`) e a fonte Inter (OFL, em
-//! `assets/fonts/Inter-LICENSE`), embutidos no binário. O que não está aqui vem do pacote de ícones
+//! Ícones (Lucide, licença ISC em `assets/icons/LICENSE-LUCIDE`) e a fonte Figtree (OFL, em
+//! `assets/fonts/Figtree-LICENSE`), embutidos no binário. O que não está aqui vem do pacote de ícones
 //! do `gpui-component` (os componentes usam os dele).
 
 use std::borrow::Cow;
@@ -300,13 +300,28 @@ const ICONES: &[(&str, &[u8])] = &[
         include_bytes!("../assets/icons/locate-fixed.svg"),
     ),
     ("icons/text-quote.svg", include_bytes!("../assets/icons/text-quote.svg")),
+    ("icons/user-check.svg", include_bytes!("../assets/icons/user-check.svg")),
+    ("icons/user-minus.svg", include_bytes!("../assets/icons/user-minus.svg")),
+    ("icons/funnel.svg", include_bytes!("../assets/icons/funnel.svg")),
+    ("icons/circle.svg", include_bytes!("../assets/icons/circle.svg")),
+    ("icons/pen-line.svg", include_bytes!("../assets/icons/pen-line.svg")),
+    ("icons/bookmark.svg", include_bytes!("../assets/icons/bookmark.svg")),
+    ("icons/bookmark-check.svg", include_bytes!("../assets/icons/bookmark-check.svg")),
+    ("icons/share-2.svg", include_bytes!("../assets/icons/share-2.svg")),
+    ("icons/circle-user-round.svg", include_bytes!("../assets/icons/circle-user-round.svg")),
+    ("icons/layers-2.svg", include_bytes!("../assets/icons/layers-2.svg")),
+    ("icons/panel-left.svg", include_bytes!("../assets/icons/panel-left.svg")),
+    ("icons/tag.svg", include_bytes!("../assets/icons/tag.svg")),
 ];
 
-/// Inter estática (3.19) em dois pesos. A Inter variável foi tentada primeiro, mas o GPUI no Windows
-/// (coleção DirectWrite em memória) ignora o eixo de peso dela: tudo saía Regular.
-pub const INTER: [&[u8]; 2] = [
-    include_bytes!("../assets/fonts/Inter-Regular.otf"),
-    include_bytes!("../assets/fonts/Inter-SemiBold.otf"),
+/// Figtree estática em quatro pesos (R7.1: a fonte geométrica do dicionário de design), tirada da
+/// variável do google/fonts com o `fonttools varLib.instancer`. A variável não serve: o GPUI no Windows
+/// (coleção DirectWrite em memória) ignora o eixo de peso, e tudo sai Regular (visto com a Inter na R2).
+pub const FONTE: [&[u8]; 4] = [
+    include_bytes!("../assets/fonts/Figtree-Regular.ttf"),
+    include_bytes!("../assets/fonts/Figtree-Medium.ttf"),
+    include_bytes!("../assets/fonts/Figtree-SemiBold.ttf"),
+    include_bytes!("../assets/fonts/Figtree-Bold.ttf"),
 ];
 
 pub struct Recursos;

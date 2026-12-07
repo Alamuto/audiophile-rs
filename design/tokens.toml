@@ -56,18 +56,18 @@ min-contrast-ui     = 3.0      # WCAG 1.4.11 para ícones, bordas, anéis de foc
 min-chroma          = 0.06     # OKLCH; capas cinzentas caem no acento padrão
 transition-spring   = "gentle"
 
-# ── Tipografia (Inter variável, OFL, embutida; números tabulares em durações e contagens) ────────
+# ── Tipografia (Figtree, geométrica, OFL, embutida em 4 pesos; números tabulares em durações) ──
 [type]
-family      = "Inter"
-features    = ["cv11", "ss01"]        # a de um andar, dígitos abertos
+family      = "Figtree"
+features    = []
 numeric     = ["tnum"]                # aplicado a tempos, contagens, tamanhos, velocidades
 # nome = [tamanho_px_desktop, altura_linha_px, peso, tracking_em, tamanho_sp_celular]
-display  = [34, 40, 650, -0.020, 34]
-title1   = [26, 32, 650, -0.015, 28]
+display  = [34, 40, 700, -0.020, 34]
+title1   = [26, 32, 700, -0.015, 28]
 title2   = [20, 26, 600, -0.010, 22]
 headline = [16, 22, 600, -0.005, 18]
-body     = [14, 20, 450,  0.000, 16]
-callout  = [13, 18, 450,  0.000, 15]
+body     = [14, 20, 400,  0.000, 16]
+callout  = [13, 18, 400,  0.000, 15]
 caption  = [12, 16, 500,  0.005, 13]
 micro    = [11, 14, 600,  0.020, 12]   # etiquetas de estado, em caixa alta só em inglês
 
@@ -85,11 +85,11 @@ x12 = 48
 x16 = 64
 
 [radius]
-small = 6
-medium = 10
-card  = 12
-large = 16
-sheet = 24
+small = 8
+medium = 12
+card  = 16
+large = 20
+sheet = 28   # R7.1: cantos mais redondos (o dicionário pede um visual amigável e arredondado)
 pill  = 9999
 
 [stroke]

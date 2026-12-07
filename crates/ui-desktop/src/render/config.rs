@@ -846,7 +846,7 @@ impl Casca {
                 .gap(px(4.0))
                 .cursor_pointer()
                 .hover(|s| s.bg(v.ac_a(0.10)))
-                .child(ico("plus", 12.0, v.ac()))
+                .child(ico("pen-line", 12.0, v.ac()))
                 .child("Adicionar")
                 .on_click(cx.listener(move |me, _, w, cx| me.executar(&c(AcaoConfig::NovoItem(l)), w, cx))),
         )
@@ -3157,7 +3157,7 @@ impl Casca {
         div()
             .flex()
             .flex_col()
-            .child(Self::cabeca_conta("plus", l.titulo_dialogo(), l.dica(), v))
+            .child(Self::cabeca_conta("pen-line", l.titulo_dialogo(), l.dica(), v))
             .child(div().mt(px(16.0)).child(campo))
             .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
             .child(rodape)

@@ -373,7 +373,7 @@ mod testes {
         for nome in ["snappy", "smooth", "bouncy", "flight", "gentle", "drag"] {
             assert!(t.molas.contains_key(nome), "{nome}");
         }
-        assert_eq!(t.tipo.familia, "Inter");
+        assert_eq!(t.tipo.familia, "Figtree");
         assert_eq!(t.tipo.body.tamanho, 14.0);
         assert_eq!(t.esp("x4"), 16.0);
         assert_eq!(t.som.abaixar_db, -9.0);

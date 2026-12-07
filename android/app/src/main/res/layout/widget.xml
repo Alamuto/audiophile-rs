@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="@font/inter_semibold"
+            android:fontFamily="@font/figtree_semibold"
             android:maxLines="1"
             android:textColor="#ECEDEF"
             android:textSize="15sp" />
@@ -38,7 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="@font/inter_regular"
+            android:fontFamily="@font/figtree_regular"
             android:maxLines="1"
             android:textColor="#A3A8B3"
             android:textSize="13sp" />

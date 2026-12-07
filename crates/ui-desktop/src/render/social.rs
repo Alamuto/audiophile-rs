@@ -180,7 +180,7 @@ impl Casca {
                     v,
                 ))
                 .child(item(
-                    "heart",
+                    "users",
                     "Amigos",
                     "Passam na frente da fila e podem ver as pastas de confiança.",
                     v,
@@ -1261,7 +1261,7 @@ impl Casca {
                     .when(amigo, |d| d.font_weight(peso(600.0)))
                     .child(nome.to_owned()),
             )
-            .when(amigo && botoes.is_none(), |d| d.child(ico("heart", 12.0, v.ac())))
+            .when(amigo && botoes.is_none(), |d| d.child(ico("user-check", 12.0, v.ac())))
             .when(botoes.is_none() && vel > 0, |d| {
                 d.child(
                     tipo(div(), t().tipo.micro)
@@ -1309,7 +1309,7 @@ impl Casca {
         ordem.sort_by(|a, b| self.social.privadas[*b].ultima.cmp(&self.social.privadas[*a].ultima));
         let abrir = self.mini_botao(
             ("social_nova", 0),
-            "plus",
+            "message-square",
             "Abrir conversa",
             false,
             v,
@@ -1510,7 +1510,7 @@ impl Casca {
                             .items_center()
                             .gap(px(8.0))
                             .child(tipo(div(), t().tipo.headline).truncate().child(usuario))
-                            .when(amigo, |d| d.child(ico("heart", 14.0, v.ac()))),
+                            .when(amigo, |d| d.child(ico("user-check", 14.0, v.ac()))),
                     )
                     .child(
                         tipo(div(), t().tipo.caption)
@@ -1617,7 +1617,7 @@ impl Casca {
                 .gap(px(12.0))
                 .child(cab)
                 .child(Self::vazio_slsk(
-                    "heart",
+                    "users",
                     "Nenhum amigo ainda",
                     "Amigos passam na frente da fila, podem ver as pastas de confiança e avisam quando entram.",
                     false,
@@ -1761,7 +1761,7 @@ impl Casca {
             ))
             .child(self.mini_botao(
                 ("social_am_x", j),
-                "heart-off",
+                "user-minus",
                 "Tirar dos amigos",
                 false,
                 v,

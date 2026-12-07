@@ -27,6 +27,11 @@ pub struct Sessao {
     pub playlist: i64,
     /// onde cada lista estava rolada (pixels do topo)
     pub rolagens: std::collections::HashMap<String, f32>,
+    /// abas abertas pelo usuário (R7.2): a tela e a playlist escolhida (0: nenhuma); as fixas sempre
+    /// existem e não entram aqui
+    pub abas: Vec<(String, i64)>,
+    /// a aba ativa (índice contando as três fixas)
+    pub aba_ativa: usize,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -72,6 +77,8 @@ mod testes {
             painel: "fila".into(),
             playlist: 7,
             rolagens: [("albuns".to_string(), 1234.5)].into(),
+            abas: vec![("soulseek".into(), 0), ("playlists".into(), 7)],
+            aba_ativa: 4,
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

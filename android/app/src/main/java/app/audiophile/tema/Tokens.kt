@@ -46,11 +46,11 @@ object Tokens {
     val x10 = 40.dp
     val x12 = 48.dp
     val x16 = 64.dp
-    val raioSmall = 6.dp
-    val raioMedium = 10.dp
-    val raioCard = 12.dp
-    val raioLarge = 16.dp
-    val raioSheet = 24.dp
+    val raioSmall = 8.dp
+    val raioMedium = 12.dp
+    val raioCard = 16.dp
+    val raioLarge = 20.dp
+    val raioSheet = 28.dp
     val raioPill = 1000.dp
     val tracoHairline = 1.dp
     val tracoStateBand = 3.dp
@@ -59,12 +59,12 @@ object Tokens {
     val alvoMin = 48.dp
 
     // tipografia: tamanho sp do celular, altura de linha proporcional, peso, tracking em em
-    val tipoDisplay = Degrau(34.sp, 40.0.sp, 650, -0.02f)
-    val tipoTitle1 = Degrau(28.sp, 34.5.sp, 650, -0.015f)
+    val tipoDisplay = Degrau(34.sp, 40.0.sp, 700, -0.02f)
+    val tipoTitle1 = Degrau(28.sp, 34.5.sp, 700, -0.015f)
     val tipoTitle2 = Degrau(22.sp, 28.6.sp, 600, -0.01f)
     val tipoHeadline = Degrau(18.sp, 24.8.sp, 600, -0.005f)
-    val tipoBody = Degrau(16.sp, 22.9.sp, 450, 0.0f)
-    val tipoCallout = Degrau(15.sp, 20.8.sp, 450, 0.0f)
+    val tipoBody = Degrau(16.sp, 22.9.sp, 400, 0.0f)
+    val tipoCallout = Degrau(15.sp, 20.8.sp, 400, 0.0f)
     val tipoCaption = Degrau(13.sp, 17.3.sp, 500, 0.005f)
     val tipoMicro = Degrau(12.sp, 15.3.sp, 600, 0.02f)
 

@@ -404,7 +404,7 @@ impl Casca {
             .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.6 * k)))
             .text_color(frente)
             .font_weight(peso(if ligada { 600.0 } else { 500.0 }))
-            .child(ico(if ligada { "check" } else { "plus" }, 12.0, frente))
+            .child(ico(if ligada { "check" } else { "circle" }, 12.0, frente))
             .child(rotulo.to_owned())
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });

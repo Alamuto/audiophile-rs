@@ -134,7 +134,7 @@ impl Casca {
             .border_color(hsla(com_alfa(v.p.outline, 0.9)))
             .text_color(v.fraco())
             .drag_over::<ArrastoFaixas>(move |s, _, _, _| s.bg(realce).border_color(borda))
-            .child(ico("plus", 16.0, v.fraco()))
+            .child(ico("list-plus", 16.0, v.fraco()))
             .child("Nova playlist")
             .on_drop(cx.listener(|me, d: &ArrastoFaixas, w, cx| {
                 me.arrasto_faixas.set(false);

@@ -251,7 +251,7 @@ impl Casca {
         )
     }
 
-    fn prateleira(titulo: &str, sub: Option<&str>, conteudo: impl IntoElement, v: &V) -> Div {
+    pub(super) fn prateleira(titulo: &str, sub: Option<&str>, conteudo: impl IntoElement, v: &V) -> Div {
         div()
             .flex()
             .flex_col()
@@ -269,7 +269,7 @@ impl Casca {
             .child(conteudo)
     }
 
-    fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &a in albuns {
             d = d.child(self.cartao_album(a, w, v, cx));
@@ -277,7 +277,7 @@ impl Casca {
         d
     }
 
-    fn linha_artistas(&mut self, nomes: &[String], cols: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn linha_artistas(&mut self, nomes: &[String], cols: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let lado = (w - 24.0).clamp(72.0, 148.0);
         let mut d = div().flex().gap(px(VAO));
         for (i, nome) in nomes.iter().take(cols).enumerate() {
@@ -325,7 +325,7 @@ impl Casca {
     }
 
     /// Faixas tocadas há pouco em colunas de linhas compactas; o clique toca a lista a partir dali.
-    fn faixas_recentes(&mut self, fis: &[usize], util: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn faixas_recentes(&mut self, fis: &[usize], util: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let Some(c) = self.colecao.clone() else { return div() };
         let colunas = if util > 1100.0 { 3 } else { 2 };
         let linhas = 2;

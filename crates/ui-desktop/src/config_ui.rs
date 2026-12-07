@@ -941,7 +941,7 @@ impl Casca {
                 .add_fonts(fontes.into_iter().map(std::borrow::Cow::Owned).collect())
                 .is_err()
         {
-            aviso.get_or_insert_with(|| "Uma fonte do pacote de tema não carregou; usando a Inter.".into());
+            aviso.get_or_insert_with(|| "Uma fonte do pacote de tema não carregou; usando a Figtree.".into());
         }
         aviso = aviso.or_else(|| crate::pacote::avisos().into_iter().next());
         self.pacote_assinatura = crate::pacote::assinatura();

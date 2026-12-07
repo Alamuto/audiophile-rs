@@ -272,6 +272,39 @@ impl Casca {
         // (sem buscas) e as abas com dados de exemplo (`soulseek`, `soulseek_downloads`...)
         // capturas da R4.8: `esteira:ID` (o detalhe do pedido; `esteira+:ID` com o Soulseek de exemplo)
         // e `config_esteira` (a seção das configurações)
+        // R7.2: `abas` abre uma ferramenta, um álbum e um artista em abas (e fixa um álbum e uma playlist)
+        if qual == "abas" {
+            use crate::abas::Lugar;
+            use crate::app::{AcaoAba, Detalhe};
+            self.executar(&Acao::Aba(AcaoAba::Ferramenta(Tela::Soulseek)), window, cx);
+            let pl = self.listas.playlists.first().map(|p| p.id);
+            if let Some(id) = pl {
+                self.executar(
+                    &Acao::Aba(AcaoAba::Nova(Lugar {
+                        tela: Tela::Playlists,
+                        detalhe: None,
+                        playlist: Some(id),
+                    })),
+                    window,
+                    cx,
+                );
+                self.executar(&Acao::Fixar(format!("pl:{id}")), window, cx);
+            }
+            let chave = self.colecao.as_ref().and_then(|c| c.albuns.get(1).map(|a| a.chave.clone()));
+            if let Some(k) = chave {
+                self.executar(&Acao::Fixar(format!("al:{k}")), window, cx);
+            }
+            self.executar(
+                &Acao::Aba(AcaoAba::Nova(Lugar {
+                    tela: Tela::Albuns,
+                    detalhe: Some(Detalhe::Album(2)),
+                    playlist: None,
+                })),
+                window,
+                cx,
+            );
+            return;
+        }
         if let Some(resto) = qual.strip_prefix("esteira") {
             let (demo, id) = match resto.strip_prefix('+') {
                 Some(r) => (true, r),
@@ -646,7 +679,7 @@ impl Casca {
     fn sem_playlists(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let criar = self.botao(
             "pl_vazio_criar",
-            Some("plus"),
+            Some("list-plus"),
             "Criar playlist",
             true,
             v,
@@ -797,7 +830,7 @@ impl Casca {
                 l(AcaoLista::EditarRegras(id)),
             ));
         }
-        v.push(ItemSuspenso::novo("list-plus", "Duplicar", l(AcaoLista::Duplicar(id))));
+        v.push(ItemSuspenso::novo("copy", "Duplicar", l(AcaoLista::Duplicar(id))));
         // mover: a raiz e cada pasta (a atual marcada)
         let mut primeira = true;
         let mut mover = |icone, rotulo: String, pasta: Option<i64>, nivel: usize, v: &mut Vec<ItemSuspenso>| {
@@ -883,7 +916,7 @@ impl Casca {
             .justify_center()
             .bg(v.ac_a(0.10 + 0.08 * h_mais))
             .cursor_pointer()
-            .child(ico("plus", 16.0, v.ac()))
+            .child(ico("list-plus", 16.0, v.ac()))
             .tooltip(|w, cx| Tooltip::new("Criar ou importar").build(w, cx))
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
@@ -1230,7 +1263,7 @@ impl Casca {
             } else {
                 "PLAYLIST"
             }))
-            .child(tipo(div(), t().tipo.title1).line_clamp(2).child(pl.nome.clone()))
+            .child(tipo(div(), t().tipo.title1).line_clamp(3).child(pl.nome.clone()))
             .child(sub);
         if let Some(r) = &regras {
             info = info.child(
@@ -2605,7 +2638,7 @@ impl Casca {
             .text_color(v.ac())
             .font_weight(peso(600.0))
             .cursor_pointer()
-            .child(ico("plus", 15.0, v.ac()))
+            .child(ico("funnel", 15.0, v.ac()))
             .child("Adicionar regra")
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_rg_add", "snappy", if *e { 1.0 } else { 0.0 });

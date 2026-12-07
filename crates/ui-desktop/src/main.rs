@@ -22,6 +22,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod abas;
 mod app;
 mod aparelhos_ui;
 mod assets;
@@ -107,7 +108,7 @@ fn main() {
             gpui_kit::init(cx);
             let _ = cx
                 .text_system()
-                .add_fonts(assets::INTER.iter().map(|f| Cow::Borrowed(*f)).collect());
+                .add_fonts(assets::FONTE.iter().map(|f| Cow::Borrowed(*f)).collect());
             let do_pacote = pacote::fontes();
             if !do_pacote.is_empty()
                 && cx
@@ -115,7 +116,7 @@ fn main() {
                     .add_fonts(do_pacote.into_iter().map(Cow::Owned).collect())
                     .is_err()
             {
-                pacote::avisar("Uma fonte do pacote de tema não carregou; usando a Inter.".into());
+                pacote::avisar("Uma fonte do pacote de tema não carregou; usando a Figtree.".into());
             }
             render::atalhos(cx);
             let bounds = Bounds::centered(None, size(px(1360.0), px(860.0)), cx);

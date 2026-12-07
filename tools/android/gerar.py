@@ -4,7 +4,7 @@
 
 - design/tokens.toml            -> android/app/src/main/java/app/audiophile/tema/Tokens.kt
 - crates/ui-desktop/assets/icons (Lucide, ISC) -> .../tema/Icones.kt (ImageVector, só os usados)
-- crates/ui-desktop/assets/fonts (Inter, OFL)  -> android/app/src/main/res/font/
+- crates/ui-desktop/assets/fonts (Figtree, OFL)  -> android/app/src/main/res/font/
 
 Ninguém edita os .kt gerados à mão; `--conferir` falha se estiverem desatualizados (para o CI).
 """
@@ -30,7 +30,7 @@ USADOS = [
     "audio-waveform", "audio-lines", "list-plus", "list-end", "list-start", "download", "send",
     "tags", "layout-grid", "list", "arrow-up-down", "star-fill", "flame", "radio", "mic-vocal",
     "headphones", "wifi-off", "speaker", "volume-2", "check", "plus", "trash-2", "text-quote",
-    "share-2" if (ICONES / "share-2.svg").exists() else "external-link",
+    "share-2", "external-link", "eye",
     # R6.2+: player cheio, ações, PC, configurações
     "grip-vertical", "info", "pencil", "moon", "palette", "bell", "qr-code", "link", "chart-bar",
     "calendar", "folder-plus", "eye-off", "sun", "circle-alert", "volume-x", "zap", "upload",
@@ -272,12 +272,15 @@ def main() -> int:
         print("desatualizado" if velho else "em dia")
         return 1 if velho else 0
     FONTES.mkdir(parents=True, exist_ok=True)
-    for src, dst in (("Inter-Regular.otf", "inter_regular.otf"), ("Inter-SemiBold.otf", "inter_semibold.otf")):
-        shutil.copyfile(RAIZ / "crates/ui-desktop/assets/fonts" / src, FONTES / dst)
-    # as licenças vão junto (Inter: OFL; Lucide: ISC)
+    for velho in FONTES.glob("inter_*"):
+        velho.unlink()
+    for peso in ("Regular", "Medium", "SemiBold", "Bold"):
+        shutil.copyfile(RAIZ / "crates/ui-desktop/assets/fonts" / f"Figtree-{peso}.ttf", FONTES / f"figtree_{peso.lower()}.ttf")
+    # as licenças vão junto (Figtree: OFL; Lucide: ISC)
     lic = RAIZ / "android/licencas"
     lic.mkdir(exist_ok=True)
-    shutil.copyfile(RAIZ / "crates/ui-desktop/assets/fonts/Inter-LICENSE", lic / "Inter-LICENSE")
+    (lic / "Inter-LICENSE").unlink(missing_ok=True)
+    shutil.copyfile(RAIZ / "crates/ui-desktop/assets/fonts/Figtree-LICENSE", lic / "Figtree-LICENSE")
     shutil.copyfile(ICONES / "LICENSE-LUCIDE", lic / "LICENSE-LUCIDE")
     return 0
 

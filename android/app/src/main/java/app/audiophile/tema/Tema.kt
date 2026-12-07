@@ -21,10 +21,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.em
 import app.audiophile.R
 
-val Inter =
+/** Figtree (geométrica, OFL) em quatro pesos estáticos: R7.1, o dicionário de design. */
+val Figtree =
     FontFamily(
-        Font(R.font.inter_regular, FontWeight.Normal),
-        Font(R.font.inter_semibold, FontWeight.SemiBold),
+        Font(R.font.figtree_regular, FontWeight.Normal),
+        Font(R.font.figtree_medium, FontWeight.Medium),
+        Font(R.font.figtree_semibold, FontWeight.SemiBold),
+        Font(R.font.figtree_bold, FontWeight.Bold),
     )
 
 /** O tema em uso: os papéis de cor e o acento (que nasce da capa que toca). */
@@ -52,13 +55,19 @@ fun Tema(acentoAlvo: Color, papeis: Cores = Tokens.temaDark, conteudo: @Composab
 fun estilo(d: Degrau, cor: Color, peso: Int = d.peso, numeros: Boolean = false): TextStyle =
     TextStyle(
         color = cor,
-        fontFamily = Inter,
+        fontFamily = Figtree,
         fontSize = d.tamanho,
         lineHeight = d.altura,
-        // a Inter embutida tem dois pesos; 450 e 500 caem no regular, 600 e 650 no semibold
-        fontWeight = if (peso >= 560) FontWeight.SemiBold else FontWeight.Normal,
+        // o peso dos tokens no peso embutido mais perto (400, 500, 600, 700)
+        fontWeight =
+            when {
+                peso < 450 -> FontWeight.Normal
+                peso < 550 -> FontWeight.Medium
+                peso < 650 -> FontWeight.SemiBold
+                else -> FontWeight.Bold
+            },
         letterSpacing = d.tracking.em,
-        fontFeatureSettings = if (numeros) "cv11, ss01, tnum" else "cv11, ss01",
+        fontFeatureSettings = if (numeros) "tnum" else null,
     )
 
 /** Texto de uma linha (ou `linhas`) com reticências: o padrão de toda lista do app. */

@@ -31,7 +31,10 @@ mod esteira;
 mod mini;
 mod playlists;
 mod rolagem;
+mod buscar;
 mod inicio;
+mod lateral;
+mod topo;
 pub use inicio::Prateleiras;
 mod servicos;
 mod slsk;
@@ -50,11 +53,7 @@ pub fn atalhos(cx: &mut gpui_kit::App) {
     ]);
 }
 
-const LARGURA_LATERAL: f32 = 232.0;
 const ALTURA_BARRA: f32 = 88.0;
-const ITEM_NAV: f32 = 36.0;
-const CABECALHO_NAV: f32 = 30.0;
-const N_TELAS: usize = Tela::TODAS.len();
 
 /// Cores do quadro, já misturadas (tema em transição e acento em mola).
 #[derive(Clone, Copy)]
@@ -96,9 +95,14 @@ impl V {
     }
 }
 
-/// Peso dos tokens no peso que existe: só há Inter Regular e SemiBold embutidas.
+/// Peso dos tokens no peso que existe: a Figtree vai embutida em 400, 500, 600 e 700.
 fn peso(w: f32) -> FontWeight {
-    FontWeight(if w < 550.0 { 400.0 } else { 600.0 })
+    FontWeight(match w {
+        w if w < 450.0 => 400.0,
+        w if w < 550.0 => 500.0,
+        w if w < 650.0 => 600.0,
+        _ => 700.0,
+    })
 }
 
 fn tipo(d: Div, g: Degrau) -> Div {
@@ -113,7 +117,7 @@ fn digitando_agora(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
 }
 
 fn tnum() -> FontFeatures {
-    FontFeatures(Arc::new(vec![("tnum".into(), 1), ("cv11".into(), 1)]))
+    FontFeatures(Arc::new(vec![("tnum".into(), 1)]))
 }
 
 /// Segundos desde que a interface abriu (animações contínuas: carregando).
@@ -152,64 +156,6 @@ fn sombra(nivel: usize, escuro: bool) -> Vec<BoxShadow> {
 fn suave(a: f32, b: f32, x: f32) -> f32 {
     let t = ((x - a) / (b - a)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
-}
-
-/// Posição vertical de cada item da lateral (com os cabeçalhos de seção).
-/// Posições das telas na lateral com algumas escondidas: (y de cada tela, cabeçalho de seção antes
-/// dela, se houver). Uma tela escondida fica na posição da próxima visível (o indicador passa reto).
-fn posicoes_nav(ocultas: &[String]) -> ([f32; N_TELAS], [Option<&'static str>; N_TELAS], [bool; N_TELAS]) {
-    let mut ys = [0.0; N_TELAS];
-    let mut cabs = [None; N_TELAS];
-    let mut vis = [true; N_TELAS];
-    let mut y = 0.0;
-    let mut grupo_com_cab = None;
-    for (i, tl) in Tela::TODAS.iter().enumerate() {
-        vis[i] = !tl.fora_da_lateral() && !ocultas.iter().any(|o| o == tl.chave());
-        let grupo = match i {
-            0 => 0,
-            1..=6 => 1,
-            7 => 2,
-            8..=10 => 3,
-            _ => 4,
-        };
-        if vis[i] {
-            if grupo_com_cab != Some(grupo)
-                && let Some(c) = secao_nav(match grupo {
-                    1 => 1,
-                    2 => 7,
-                    3 => 8,
-                    4 => 11,
-                    _ => 0,
-                })
-            {
-                y += CABECALHO_NAV;
-                cabs[i] = Some(c);
-                grupo_com_cab = Some(grupo);
-            }
-            ys[i] = y;
-            y += ITEM_NAV + 2.0;
-        }
-    }
-    // escondidas: a posição da próxima visível (ou o fim)
-    let mut prox = y;
-    for i in (0..N_TELAS).rev() {
-        if vis[i] {
-            prox = ys[i];
-        } else {
-            ys[i] = prox;
-        }
-    }
-    (ys, cabs, vis)
-}
-
-fn secao_nav(ordem: usize) -> Option<&'static str> {
-    match ordem {
-        1 => Some("Coleção"),
-        7 => Some("Ouvir"),
-        8 => Some("Rede"),
-        12 => Some("App"),
-        _ => None,
-    }
 }
 
 impl Casca {
@@ -468,138 +414,6 @@ impl Casca {
 
     // ------------------------------------------------------------------ lateral
 
-    fn lateral(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let ocultas = self.motor.config().interface.telas_ocultas;
-        let (ys, cabs, vis) = posicoes_nav(&ocultas);
-        // a altura das telas escondidas encolhe em mola (some e volta suave)
-        let ind = self.v("indicador", self.tela.na_lateral().ordem() as f32);
-        let (a, b) = (ind.floor().max(0.0) as usize, ind.ceil().max(0.0) as usize);
-        let ya = self.v(&format!("y_nav{a}"), ys[a.min(N_TELAS - 1)]);
-        let yb = self.v(&format!("y_nav{}", b.min(N_TELAS - 1)), ys[b.min(N_TELAS - 1)]);
-        let y_ind = ya + (yb - ya) * (ind - a as f32);
-        let mut lista = div().relative().w_full();
-        lista = lista.child(
-            div()
-                .absolute()
-                .top(px(y_ind))
-                .left_0()
-                .w_full()
-                .h(px(ITEM_NAV))
-                .rounded(px(t().raio.medium))
-                .bg(v.ac_a(0.14))
-                .child(
-                    div()
-                        .absolute()
-                        .left(px(0.0))
-                        .top(px(9.0))
-                        .w(px(3.0))
-                        .h(px(18.0))
-                        .rounded_full()
-                        .bg(v.ac()),
-                ),
-        );
-        for tl in Tela::TODAS {
-            let i = tl.ordem();
-            self.alvo(&format!("y_nav{i}"), "smooth", ys[i]);
-            self.alvo(&format!("vis_nav{i}"), "smooth", if vis[i] { 1.0 } else { 0.0 });
-            let y_i = self.v(&format!("y_nav{i}"), ys[i]);
-            let op = self
-                .v(&format!("vis_nav{i}"), if vis[i] { 1.0 } else { 0.0 })
-                .clamp(0.0, 1.0);
-            if op < 0.01 {
-                continue;
-            }
-            if let Some(s) = cabs[i] {
-                lista = lista.child(
-                    tipo(div(), t().tipo.micro)
-                        .absolute()
-                        .top(px(y_i - CABECALHO_NAV + 10.0))
-                        .left(px(12.0))
-                        .text_color(v.tenue())
-                        .child(s),
-                );
-            }
-            let sel = tl == self.tela.na_lateral();
-            let h = self.v(&format!("h_nav{i}"), 0.0);
-            // não lidas da Comunidade: privadas e menções
-            let aviso = if tl == Tela::Comunidade {
-                self.social.nao_lidas_privadas() + self.social.nao_lidas_salas()
-            } else {
-                0
-            };
-            let cor_t = if sel {
-                v.ac()
-            } else {
-                hsla(cor::misturar(v.p.text_muted, v.p.text, h))
-            };
-            lista = lista.child(
-                tipo(div(), t().tipo.callout)
-                    .id(("nav", i))
-                    .absolute()
-                    .top(px(y_i))
-                    .opacity(op)
-                    .left_0()
-                    .w_full()
-                    .h(px(ITEM_NAV))
-                    .px(px(12.0 + 2.0 * h))
-                    .rounded(px(t().raio.medium))
-                    .bg(v.ac_a(if sel { 0.0 } else { 0.07 * h }))
-                    .flex()
-                    .items_center()
-                    .gap(px(12.0))
-                    .cursor_pointer()
-                    .text_color(cor_t)
-                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
-                    .child(ico(tl.icone(), 18.0, cor_t))
-                    .child(div().flex_1().min_w_0().truncate().child(tl.nome()))
-                    .when(aviso > 0, |d| {
-                        d.child(
-                            tipo(div(), t().tipo.micro)
-                                .min_w(px(20.0))
-                                .h(px(18.0))
-                                .px(px(6.0))
-                                .rounded_full()
-                                .flex()
-                                .items_center()
-                                .justify_center()
-                                .bg(v.ac())
-                                .text_color(V::h(v.sobre))
-                                .font_features(tnum())
-                                .child(if aviso > 99 {
-                                    "99+".to_owned()
-                                } else {
-                                    aviso.to_string()
-                                }),
-                        )
-                    })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&format!("h_nav{i}"), "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(cx.listener(move |me, _, _, cx| {
-                        // Início: o "Tocando agora" quando há música; clicar de novo mostra a página
-                        // de início (e vice-versa)
-                        let alvo = match (tl, me.tela) {
-                            (Tela::Inicio, Tela::Tocando) => Tela::Inicio,
-                            (Tela::Inicio, _) if me.atual.is_some() => Tela::Tocando,
-                            _ => tl,
-                        };
-                        me.ir(alvo);
-                        cx.notify();
-                    })),
-            );
-        }
-        div()
-            .w(px(LARGURA_LATERAL))
-            .flex_none()
-            .h_full()
-            .px(px(12.0))
-            .pt(px(8.0))
-            .flex()
-            .flex_col()
-            .child(lista.h(px(ys[N_TELAS - 1] + ITEM_NAV)))
-    }
-
     // ------------------------------------------------------------------ telas
 
     fn cabecalho(titulo: &str, sub: &str, v: &V) -> Div {
@@ -622,17 +436,27 @@ impl Casca {
     fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
         match tl {
             Tela::Inicio => self.tela_inicio(p, v, largura, cx),
+            Tela::Buscar => self.tela_buscar(p, v, largura, cx),
+            Tela::Descobrir => self.tela_descobrir(p, v, largura, altura, cx),
             // nada carregado: o "Tocando agora" vira a página de início
             Tela::Tocando if self.atual.is_none() => self.tela_inicio(p, v, largura, cx),
             Tela::Tocando => self.tela_tocando(p, v, largura, altura, cx),
             Tela::Config => self.tela_config(p, v, cx),
-            Tela::Playlists => self.tela_playlists(p, v, largura, cx),
+            Tela::Playlists => {
+                let pg = self.tela_playlists(p, v, largura, cx);
+                self.com_fichas(tl, pg, v, cx)
+            }
             Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
             Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
-                self.tela_colecao(tl, p, v, largura, altura, cx)
+                let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
+                if self.detalhe.is_none() && tl != Tela::Pastas {
+                    self.com_fichas(tl, pg, v, cx)
+                } else {
+                    pg
+                }
             }
         }
     }
@@ -1575,6 +1399,7 @@ impl Render for Casca {
         }
         self.ultimo_quadro = Some(agora);
         self.passo_demo(window, cx);
+        self.seguir_abas(window, cx);
         if self.pular_pendente && self.colecao.is_some() {
             self.pular_pendente = false;
             self.pular_para_tocando();
@@ -1622,7 +1447,7 @@ impl Render for Casca {
 
         let vp = window.viewport_size();
         let (largura, altura) = (f32::from(vp.width), f32::from(vp.height));
-        let area_l = largura - LARGURA_LATERAL - 8.0;
+        let area_l = largura - lateral::LARGURA_LATERAL_BIB - 24.0;
         let area_a = altura - ALTURA_BARRA - 40.0;
 
         // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
@@ -1708,57 +1533,7 @@ impl Render for Casca {
         }
         conteudo = conteudo.child(camada.child(pag));
 
-        let conteudo_titulo = div()
-            .flex_1()
-            .flex()
-            .items_center()
-            .justify_between()
-            .pr(px(12.0))
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(8.0))
-                    .pl(px(8.0))
-                    .child(ico("audio-waveform", 16.0, v.ac()))
-                    .child(
-                        tipo(div(), t().tipo.callout)
-                            .font_weight(peso(650.0))
-                            .text_color(v.texto())
-                            .child("Audiophile"),
-                    ),
-            )
-            .child({
-                let h = self.v("h_busca_topo", 0.0);
-                tipo(div(), t().tipo.callout)
-                    .id("busca_topo")
-                    .w(px(360.0))
-                    .h(px(28.0))
-                    .px(px(10.0))
-                    .rounded(px(t().raio.medium))
-                    .bg(hsla(cor::misturar(v.p.surface, v.acento, 0.06 * h)))
-                    .border_1()
-                    .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.5 * h)))
-                    .flex()
-                    .items_center()
-                    .gap(px(8.0))
-                    .text_color(v.tenue())
-                    .cursor_pointer()
-                    // bloqueia o mouse: sem isto a área de arrastar a janela (atrás) ficava com o clique
-                    .occlude()
-                    .child(ico("search", 14.0, v.tenue()))
-                    .child(div().flex_1().child("Buscar faixas, telas e ações"))
-                    .child(Self::kbd("Ctrl K", &v))
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
-                        me.alvo("h_busca_topo", "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(cx.listener(|me, _, w, cx| {
-                        me.abrir_paleta(w, cx);
-                        cx.notify();
-                    }))
-            })
-            .child(div().w(px(120.0)));
+        let conteudo_titulo = self.barra_topo(&v, window, cx);
         // com a barra do Windows (opção), a faixa de cima fica só com o nome e a busca, sem
         // arrastar a janela nem botões de janela
         let barra_titulo = if self.barra_sistema {
@@ -1773,7 +1548,7 @@ impl Render for Casca {
             TitleBar::new().child(conteudo_titulo).into_any_element()
         };
 
-        let lateral = self.lateral(&v, cx);
+        let lateral = self.lateral_biblioteca(&v, cx);
         let barra = self.barra(&v, cx);
         let paleta = self.paleta_vista(&v, cx);
         let aviso = self.aviso_vista(&v);
@@ -1844,6 +1619,26 @@ impl Render for Casca {
                     me.executar(&Acao::IrParaTocando, w, cx);
                     return;
                 }
+                // abas (R7.2): Ctrl W fecha, Ctrl Tab troca, Ctrl Shift T reabre, Ctrl T vai à busca
+                if ctrl {
+                    let aba = match k.key.as_str() {
+                        "w" => Some(crate::app::AcaoAba::Fechar(me.abas.ativa)),
+                        "tab" => Some(crate::app::AcaoAba::Passo(if k.modifiers.shift { -1 } else { 1 })),
+                        "t" if k.modifiers.shift => Some(crate::app::AcaoAba::Reabrir),
+                        _ => None,
+                    };
+                    if let Some(a) = aba {
+                        me.executar(&Acao::Aba(a), w, cx);
+                        cx.notify();
+                        return;
+                    }
+                    if k.key == "t" {
+                        me.ir_pela_aba(Tela::Buscar, w, cx);
+                        me.busca.update(cx, |s, cx| s.focus(w, cx));
+                        cx.notify();
+                        return;
+                    }
+                }
                 if me.slsk_tecla(&k.key, w, cx) || me.social_tecla(&k.key, w, cx) {
                     cx.notify();
                     return;
@@ -1863,7 +1658,7 @@ impl Render for Casca {
                     if digitando {
                         w.focus(&me.foco, cx);
                     } else {
-                        me.voltar();
+                        me.voltar_completo(w, cx);
                     }
                     cx.notify();
                     return;
@@ -1924,19 +1719,8 @@ impl Render for Casca {
                     (true, "e") => Acao::Ir(Tela::Esteira),
                     (true, "d") => Acao::Ir(Tela::Aparelhos),
                     (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0")) => {
-                        // Ctrl 0 é a décima tela (Comunidade)
+                        // Ctrl 1 a 3: as abas fixas; 4 a 0: as telas da Biblioteca, Soulseek e Comunidade
                         let i = n.parse::<usize>().map_or(0, |x| if x == 0 { 9 } else { x - 1 });
-                        // tela escondida nas configurações: o atalho não leva a ela
-                        if me
-                            .motor
-                            .config()
-                            .interface
-                            .telas_ocultas
-                            .iter()
-                            .any(|o| o == Tela::TODAS[i].chave())
-                        {
-                            return;
-                        }
                         Acao::Ir(Tela::TODAS[i])
                     }
                     (true, "up") | (false, "up") => {
@@ -1975,6 +1759,10 @@ impl Render for Casca {
                     me.ajustar(aj, f);
                     cx.notify();
                 }
+            }))
+            // Ctrl+clique abre o lugar numa aba nova (R7.2): marcado antes de qualquer peça tratar o clique
+            .capture_any_mouse_down(cx.listener(|me, ev: &MouseDownEvent, _, _| {
+                me.marcar_ctrl_clique(ev.modifiers.control && ev.button == MouseButton::Left);
             }))
             .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
             .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))

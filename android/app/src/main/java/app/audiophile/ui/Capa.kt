@@ -118,7 +118,7 @@ fun coresDaCapa(hash: String?, padrao: Color = Color(0xFF3A3550)): CoresDaCapa {
 fun Capa(
     hash: String?,
     modifier: Modifier = Modifier,
-    raio: Dp = 4.dp,
+    raio: Dp = Tokens.raioSmall,
     grande: Boolean = false,
     icone: ImageVector = Icones.disc3,
     redonda: Boolean = false,

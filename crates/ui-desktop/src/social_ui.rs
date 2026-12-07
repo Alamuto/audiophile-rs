@@ -51,7 +51,7 @@ impl AbaSocial {
         match self {
             AbaSocial::Salas => "hash",
             AbaSocial::Conversas => "message-circle",
-            AbaSocial::Amigos => "heart",
+            AbaSocial::Amigos => "users",
             AbaSocial::Interesses => "sparkles",
         }
     }

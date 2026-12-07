@@ -161,7 +161,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         item(key = "excl-t") { Subtitulo("Pastas excluídas", "O que está nelas fica fora da coleção") }
         items(p.excluidas, key = { "ex$it" }) { cm -> LinhaPasta(cm) { p.excluidas = p.excluidas - cm; estado.configurar(); estado.recarregar() } }
         item(key = "excl-add") { Opcao(Icones.folderX, "Excluir uma pasta", null) { excluirPasta.launch(null) } }
-        item(key = "observar") { Interruptor(Icones.eyeOff, "Observar mudanças", "Música nova ou apagada entra na coleção sozinha", p.observar) { p.observar = it; estado.observar() } }
+        item(key = "observar") { Interruptor(Icones.eye, "Observar mudanças", "Música nova ou apagada entra na coleção sozinha", p.observar) { p.observar = it; estado.observar() } }
         item(key = "ocultos") { Interruptor(Icones.eyeOff, "Incluir ocultos", "Arquivos e pastas que começam com ponto", p.ocultos) { p.ocultos = it; estado.configurar(); estado.varrer() } }
         item(key = "somusica") { Interruptor(Icones.music, "Só música", "Deixa de fora toques, alarmes, gravações e audiolivros", p.soMusica) { p.soMusica = it; estado.configurar(); estado.recarregar() } }
         item(key = "sep") {
@@ -202,7 +202,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
                 ctx.startActivity(Intent.createChooser(Diagnostico.relatorio(ctx), "Mandar o relatório").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
-        item(key = "licencas") { Opcao(Icones.textQuote, "Licenças", "Inter (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)") {} }
+        item(key = "licencas") { Opcao(Icones.textQuote, "Licenças", "Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)") {} }
     }
     escolha?.let { e -> FolhaEscolha(e) { escolha = null } }
 }

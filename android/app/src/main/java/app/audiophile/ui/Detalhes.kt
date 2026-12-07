@@ -141,7 +141,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     TelaColecao(a.titulo, cor.fundo, nav, pad, {
         CapaGrande(a.capa)
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.titulo, Tokens.tipoTitle1, linhas = 2)
+            Texto(a.titulo, Tokens.tipoTitle1, linhas = 3)
             Spacer(Modifier.height(Tokens.x2))
             val art = c.artistaPorNome[a.artista]
             Row(
@@ -291,7 +291,7 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
             CapaPlaylist(c, p.faixas, Modifier.size(232.dp).shadow(24.dp, RoundedCornerShape(Tokens.raioSmall)).clip(RoundedCornerShape(Tokens.raioSmall)))
         }
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(p.nome, Tokens.tipoTitle1, linhas = 2)
+            Texto(p.nome, Tokens.tipoTitle1, linhas = 3)
             Spacer(Modifier.height(Tokens.x1))
             val ms = faixas.sumOf { c.faixas[it].duracaoMs.toLong() }
             Texto("Playlist · ${plural(p.faixas.size, "faixa", "faixas")} · ${duracaoLonga(ms)}", Tokens.tipoCaption, cores.textMuted, numeros = true)

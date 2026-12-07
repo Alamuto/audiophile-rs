@@ -59,12 +59,12 @@ fn pulso() -> f32 {
 }
 
 /// Cor estável de um nome (avatar de artista, ladrilho de gênero): matiz do hash, em OKLCH.
-fn cor_do_nome(nome: &str, l: f32, c: f32) -> Cor {
+pub(super) fn cor_do_nome(nome: &str, l: f32, c: f32) -> Cor {
     cor_do_nome_girada(nome, l, c, 0.0)
 }
 
 /// Igual a [`cor_do_nome`], com a matiz girada `graus`: os degradês ficam numa família só.
-fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
+pub(super) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
     let mut h: u32 = 2_166_136_261;
     for b in nome.to_lowercase().bytes() {
         h = (h ^ u32::from(b)).wrapping_mul(16_777_619);
@@ -909,7 +909,7 @@ impl Casca {
                                 "ÁLBUM"
                             },
                         ))
-                        .child(tipo(div(), t().tipo.display).line_clamp(2).child(a.titulo.clone()))
+                        .child(tipo(div(), t().tipo.display).line_clamp(3).child(a.titulo.clone()))
                         .child(artista)
                         .child(
                             div()

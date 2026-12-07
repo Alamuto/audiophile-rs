@@ -1204,7 +1204,7 @@ impl Casca {
         let mut itens: Vec<(&'static str, String, Acao, bool, bool, bool)> = Vec::new();
         if pagina {
             itens.push((
-                "plus",
+                "list-plus",
                 "Nova playlist…".into(),
                 Acao::Lista(AcaoLista::NovaPlaylist {
                     pasta: None,

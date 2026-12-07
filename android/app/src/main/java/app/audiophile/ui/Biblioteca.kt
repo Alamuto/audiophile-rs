@@ -171,7 +171,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             Filtro.Albuns -> {
                 if (c.amadas.isNotEmpty()) {
                     item(key = "amadas") {
-                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaAmadas(it) }) { nav.abrir(Tela.Amadas) }
+                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
                     }
                 }
                 if (grade) {
@@ -201,7 +201,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             Filtro.Playlists -> {
                 item(key = "nova") {
                     LinhaColecao("Nova playlist", "Crie e adicione faixas pela folha de ações", {
-                        Box(it.background(cores.surfaceOverlay), contentAlignment = Alignment.Center) { Icon(Icones.plus, null, Modifier.size(28.dp), tint = cores.text) }
+                        Box(it.background(cores.surfaceOverlay), contentAlignment = Alignment.Center) { Icon(Icones.listPlus, null, Modifier.size(28.dp), tint = cores.text) }
                     }) {
                         Ui.texto = PedidoTexto("Nova playlist", "", "Criar") { nome ->
                             estado.playlist { b -> val id = b.criarPlaylist(nome, emptyList()); estado.escopo.launch { nav.abrir(Tela.Playlist(id)) }; null }
@@ -210,7 +210,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 }
                 if (c.amadas.isNotEmpty()) {
                     item(key = "amadas-p") {
-                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaAmadas(it) }) { nav.abrir(Tela.Amadas) }
+                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
                     }
                 }
                 val pls =
@@ -220,7 +220,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         else -> estado.playlists
                     }
                 items(pls, key = { "p${it.id}" }) { p ->
-                    LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}", { CapaPlaylist(c, p.faixas, it) }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
+                    LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}", { CapaPilha(p.faixas.size, it, pequena = true) { m -> CapaPlaylist(c, p.faixas, m) } }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
                         nav.abrir(Tela.Playlist(p.id))
                     }
                 }
@@ -228,7 +228,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             Filtro.Generos ->
                 items(c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }, key = { "g$it" }) { i ->
                     val g = c.info.generos[i]
-                    LinhaColecao(g.nome, plural(g.faixas.size, "faixa", "faixas"), { Box(it.background(corDoGenero(g.nome)), contentAlignment = Alignment.Center) { Icon(Icones.tags, null, Modifier.size(22.dp), tint = androidx.compose.ui.graphics.Color.White) } }) {
+                    LinhaColecao(g.nome, plural(g.faixas.size, "faixa", "faixas"), { CapaGenero(g.nome, corDoGenero(g.nome), it, pequena = true) }) {
                         nav.abrir(Tela.Genero(i))
                     }
                 }
@@ -243,7 +243,7 @@ fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modifier) -> 
         Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, longo, abrir).padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        capa(Modifier.size(64.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)))
+        capa(Modifier.size(64.dp))
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
             Texto(titulo, Tokens.tipoBody, peso = 600)

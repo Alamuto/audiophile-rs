@@ -1,0 +1,565 @@
+//! A lateral só com a Biblioteca (R7.2, o dicionário de design): lista com seções que recolhem
+//! (Fixados, Playlists, Álbuns, Artistas, Gêneros), a linha "Amei" no topo e o botão de abrir a
+//! Biblioteca em tela cheia. As telas que moravam aqui foram para as abas e para a barra de cima.
+
+use std::rc::Rc;
+
+use gpui_kit::{ClickEvent, uniform_list};
+
+use super::colecao::{cor_do_nome, cor_do_nome_girada};
+use super::*;
+use crate::abas::Lugar;
+use crate::app::{AcaoAba, Detalhe};
+use crate::listas::{AcaoLista, ItemSuspenso, NoArvore};
+
+pub(super) const LARGURA_LATERAL_BIB: f32 = 272.0;
+/// Todas as linhas têm a mesma altura (a lista é virtual: `uniform_list`).
+const LINHA: f32 = 48.0;
+
+/// As seções, na ordem: chave (a mesma das configurações), título, ícone.
+pub const SECOES: [(&str, &str, &str); 5] = [
+    ("fixados", "Fixados", "pin"),
+    ("playlists", "Playlists", "library"),
+    ("albuns", "Álbuns", "disc-3"),
+    ("artistas", "Artistas", "mic-vocal"),
+    ("generos", "Gêneros", "tags"),
+];
+
+#[derive(Debug, Clone, PartialEq)]
+enum Linha {
+    Amei,
+    Secao(usize, usize),
+    Pasta(i64, usize),
+    Playlist(i64, usize, bool),
+    Album(usize, bool),
+    Artista(usize, bool),
+    Genero(usize, bool),
+    Vazio(&'static str),
+}
+
+impl Linha {
+    fn chave_fixar(&self, me: &Casca) -> Option<String> {
+        let c = me.colecao.as_ref()?;
+        Some(match self {
+            Linha::Playlist(id, ..) => format!("pl:{id}"),
+            Linha::Album(i, _) => format!("al:{}", c.albuns.get(*i)?.chave),
+            Linha::Artista(i, _) => format!("ar:{}", c.artistas(me.tipo_artista).get(*i)?.nome),
+            Linha::Genero(i, _) => format!("ge:{}", c.generos.get(*i)?.nome),
+            _ => return None,
+        })
+    }
+
+    /// Para onde a linha leva (o mesmo lugar do Ctrl+clique e do "Abrir em nova aba").
+    fn lugar(&self, me: &Casca) -> Option<Lugar> {
+        Some(match self {
+            Linha::Playlist(id, ..) => Lugar {
+                tela: Tela::Playlists,
+                detalhe: None,
+                playlist: Some(*id),
+            },
+            Linha::Album(i, _) => Lugar {
+                tela: Tela::Albuns,
+                detalhe: Some(Detalhe::Album(*i)),
+                playlist: None,
+            },
+            Linha::Artista(i, _) => Lugar {
+                tela: Tela::Artistas,
+                detalhe: Some(Detalhe::Artista(me.tipo_artista, *i)),
+                playlist: None,
+            },
+            Linha::Genero(i, _) => Lugar {
+                tela: Tela::Generos,
+                detalhe: Some(Detalhe::Genero(*i)),
+                playlist: None,
+            },
+            _ => return None,
+        })
+    }
+}
+
+impl Casca {
+    /// As linhas da lateral na ordem de desenho.
+    fn linhas_biblioteca(&self) -> Vec<Linha> {
+        let cfg = self.motor.config().interface;
+        let ocultas = &cfg.telas_ocultas;
+        let recolhida = |k: &str| cfg.secoes_recolhidas.iter().any(|x| x == k);
+        let mut v = Vec::new();
+        if !ocultas.iter().any(|o| o == "amei") {
+            v.push(Linha::Amei);
+        }
+        let Some(c) = self.colecao.as_ref() else {
+            return v;
+        };
+        let artistas = c.artistas(self.tipo_artista);
+        for (si, (k, _, _)) in SECOES.iter().enumerate() {
+            if ocultas.iter().any(|o| o == k) {
+                continue;
+            }
+            let itens: Vec<Linha> = match *k {
+                "fixados" => cfg
+                    .fixados
+                    .iter()
+                    .filter_map(|f| {
+                        let (tp, resto) = f.split_once(':')?;
+                        match tp {
+                            "pl" => {
+                                let id = resto.parse().ok()?;
+                                self.listas.playlist(id).map(|_| Linha::Playlist(id, 0, true))
+                            }
+                            "al" => c.albuns.iter().position(|a| a.chave == resto).map(|i| Linha::Album(i, true)),
+                            "ar" => artistas.iter().position(|a| a.nome == resto).map(|i| Linha::Artista(i, true)),
+                            "ge" => c.generos.iter().position(|g| g.nome == resto).map(|i| Linha::Genero(i, true)),
+                            _ => None,
+                        }
+                    })
+                    .collect(),
+                "playlists" => self
+                    .listas
+                    .arvore()
+                    .into_iter()
+                    .map(|(nivel, no)| match no {
+                        NoArvore::Pasta(id) => Linha::Pasta(id, nivel),
+                        NoArvore::Playlist(id) => Linha::Playlist(id, nivel, false),
+                    })
+                    .collect(),
+                "albuns" => {
+                    let mut a: Vec<usize> = (0..c.albuns.len()).collect();
+                    c.ordenar_albuns(&mut a, core_library::colecao::OrdemAlbum::TocadosAgora);
+                    a.into_iter().map(|i| Linha::Album(i, false)).collect()
+                }
+                "artistas" => {
+                    let mut a: Vec<usize> = (0..artistas.len()).collect();
+                    a.sort_by_key(|&i| crate::app::dobrar(&artistas[i].nome));
+                    a.into_iter().map(|i| Linha::Artista(i, false)).collect()
+                }
+                "generos" => {
+                    let mut g: Vec<usize> = (0..c.generos.len()).collect();
+                    g.sort_by_key(|&i| std::cmp::Reverse(c.generos[i].faixas.len()));
+                    g.into_iter().map(|i| Linha::Genero(i, false)).collect()
+                }
+                _ => Vec::new(),
+            };
+            if *k == "fixados" && itens.is_empty() {
+                continue;
+            }
+            v.push(Linha::Secao(si, itens.len()));
+            if recolhida(k) {
+                continue;
+            }
+            if itens.is_empty() {
+                v.push(Linha::Vazio(match *k {
+                    "playlists" => "Nenhuma playlist ainda",
+                    _ => "Nada aqui ainda",
+                }));
+            }
+            v.extend(itens);
+        }
+        v
+    }
+
+    pub(super) fn lateral_biblioteca(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let linhas = Rc::new(self.linhas_biblioteca());
+        let n = linhas.len();
+        let vv = *v;
+        let l2 = linhas.clone();
+        let cabeca = div()
+            .flex()
+            .items_center()
+            .gap(px(6.0))
+            .px(px(8.0))
+            .pb(px(8.0))
+            .child(ico("library", 18.0, v.fraco()))
+            .child(
+                tipo(div(), t().tipo.headline)
+                    .flex_1()
+                    .text_color(v.texto())
+                    .child("Sua biblioteca"),
+            )
+            .child(self.botao_icone(
+                "lat_nova",
+                "list-plus",
+                16.0,
+                false,
+                "Nova playlist",
+                v,
+                cx,
+                Acao::Lista(AcaoLista::NovaPlaylist {
+                    pasta: None,
+                    caminhos: Vec::new(),
+                }),
+            ))
+            .child(self.botao_icone(
+                "lat_cheia",
+                "maximize-2",
+                16.0,
+                self.tela.e_biblioteca(),
+                "Abrir a Biblioteca em tela cheia",
+                v,
+                cx,
+                Acao::Ir(Tela::Albuns),
+            ));
+        let h_rol = self.rolagem("lateral");
+        let barra = self.barra_rolagem("lateral", &h_rol.0.borrow().base_handle.clone(), v, cx);
+        div()
+            .w(px(LARGURA_LATERAL_BIB))
+            .flex_none()
+            .h_full()
+            .ml(px(8.0))
+            .mr(px(8.0))
+            .mb(px(8.0))
+            .pt(px(12.0))
+            .px(px(6.0))
+            .rounded(px(t().raio.large))
+            .bg(v.sup())
+            .border_1()
+            .border_color(hsla(com_alfa(v.p.outline, 0.5)))
+            .flex()
+            .flex_col()
+            .child(cabeca)
+            .child(
+                div()
+                    .relative()
+                    .flex_1()
+                    .min_h_0()
+                    .child(
+                        uniform_list(
+                            "lateral_bib",
+                            n,
+                            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                                r.map(|i| me.linha_lateral(i, &l2[i], &vv, cx).into_any_element()).collect()
+                            }),
+                        )
+                        .track_scroll(&h_rol)
+                        .size_full(),
+                    )
+                    .children(barra),
+            )
+    }
+
+    fn linha_lateral(&mut self, i: usize, l: &Linha, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let h = self.v(&format!("h_lat{i}"), 0.0);
+        let base = div()
+            .id(("lat", i))
+            .h(px(LINHA))
+            .w_full()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .px(px(8.0))
+            .rounded(px(t().raio.medium))
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&format!("h_lat{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }));
+        let Some(c) = self.colecao.clone() else {
+            return base;
+        };
+        let texto = |titulo: String, sub: String, sel: bool| {
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .truncate()
+                        .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                        .text_color(if sel { v.ac() } else { v.texto() })
+                        .child(titulo),
+                )
+                .child(tipo(div(), t().tipo.caption).truncate().text_color(v.tenue()).child(sub))
+        };
+        let pino = |fixado: bool| {
+            div()
+                .when(fixado, |d| d.child(ico("pin", 12.0, v.ac())))
+                .into_any_element()
+        };
+        let lugar_agora = self.lugar_atual();
+        let marcada = |lugar: Option<Lugar>| lugar.is_some_and(|l| l == lugar_agora);
+        match l {
+            Linha::Amei => {
+                let sel = self.tela == Tela::Playlists && self.listas.sel.is_some() && self.listas.sel == self.id_amei();
+                let n = self.id_amei().map(|id| self.listas.contagens.get(&id).copied().unwrap_or(0));
+                base.cursor_pointer()
+                    .bg(v.ac_a(if sel { 0.14 } else { 0.07 * h }))
+                    .child(capa_amei(36.0, v))
+                    .child(texto(
+                        "Amei".into(),
+                        match n {
+                            Some(n) => format!("Playlist · {}", super::colecao::plural(n, "faixa", "faixas")),
+                            None => "As faixas que você amou".into(),
+                        },
+                        sel,
+                    ))
+                    .on_click(cx.listener(|me, _, w, cx| {
+                        me.executar(&Acao::AbrirAmei, w, cx);
+                        cx.notify();
+                    }))
+            }
+            Linha::Secao(si, total) => {
+                let (k, titulo, _) = SECOES[*si];
+                let aberta = !self.motor.config().interface.secoes_recolhidas.iter().any(|x| x == k);
+                let giro = self.v(&format!("sec_{k}"), if aberta { 1.0 } else { 0.0 });
+                self.alvo(&format!("sec_{k}"), "snappy", if aberta { 1.0 } else { 0.0 });
+                base.cursor_pointer()
+                    .bg(v.ac_a(0.05 * h))
+                    .child(
+                        div()
+                            .size(px(16.0))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico(if giro > 0.5 { "chevron-down" } else { "chevron-right" }, 14.0, v.fraco())),
+                    )
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .flex_1()
+                            .font_weight(peso(600.0))
+                            .text_color(v.fraco())
+                            .child(titulo),
+                    )
+                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).font_features(tnum()).child(total.to_string()))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&Acao::Secao(k), w, cx);
+                        cx.notify();
+                    }))
+            }
+            Linha::Vazio(msg) => base
+                .pl(px(34.0))
+                .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(*msg)),
+            Linha::Pasta(id, nivel) => {
+                let aberta = self.listas.abertas.contains(id);
+                let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
+                let id = *id;
+                base.pl(px(8.0 + 14.0 * *nivel as f32))
+                    .cursor_pointer()
+                    .bg(v.ac_a(0.07 * h))
+                    .child(ico(if aberta { "folder-open" } else { "folder" }, 16.0, v.fraco()))
+                    .child(tipo(div(), t().tipo.callout).flex_1().truncate().child(nome))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&Acao::Lista(AcaoLista::AlternarPasta(id)), w, cx);
+                        cx.notify();
+                    }))
+            }
+            Linha::Playlist(id, nivel, fixado) => {
+                let Some(p) = self.listas.playlist(*id).cloned() else {
+                    return base;
+                };
+                let sel = marcada(l.lugar(self));
+                let capa = self.listas.capas.get(id).and_then(|v| v.first().cloned());
+                let n = self.listas.total(&p);
+                let inteligente = !p.regras.is_empty();
+                let capa_el = self.capa_pilha(capa.as_deref(), 36.0, if inteligente { "list-filter" } else { "list-music" }, v);
+                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                    .pl(px(8.0 + 14.0 * *nivel as f32))
+                    .child(capa_el)
+                    .child(texto(
+                        p.nome.clone(),
+                        format!(
+                            "{} · {}",
+                            if inteligente { "Lista inteligente" } else { "Playlist" },
+                            super::colecao::plural(n, "faixa", "faixas")
+                        ),
+                        sel,
+                    ))
+                    .child(pino(*fixado))
+            }
+            Linha::Album(ai, fixado) => {
+                let Some(a) = c.albuns.get(*ai) else {
+                    return base;
+                };
+                let sel = marcada(l.lugar(self));
+                let capa = self.capa(a.capa.as_deref(), 36.0, t().raio.small, v);
+                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                    .child(capa)
+                    .child(texto(a.titulo.clone(), format!("Álbum · {}", a.artista), sel))
+                    .child(pino(*fixado))
+            }
+            Linha::Artista(ai, fixado) => {
+                let Some(a) = c.artistas(self.tipo_artista).get(*ai) else {
+                    return base;
+                };
+                let nome = a.nome.clone();
+                let sel = marcada(l.lugar(self));
+                let foto = self.avatar_de(&nome, 36.0);
+                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                    .child(foto)
+                    .child(texto(nome, "Artista".into(), sel))
+                    .child(pino(*fixado))
+            }
+            Linha::Genero(gi, fixado) => {
+                let Some(g) = c.generos.get(*gi) else {
+                    return base;
+                };
+                let sel = marcada(l.lugar(self));
+                let n = g.faixas.len();
+                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                    .child(capa_genero(&g.nome, 36.0, v))
+                    .child(texto(g.nome.clone(), format!("Gênero · {}", super::colecao::plural(n, "faixa", "faixas")), sel))
+                    .child(pino(*fixado))
+            }
+        }
+    }
+
+    /// Clique leva para lá (com Ctrl, numa aba nova); botão direito: nova aba e fixar.
+    fn linha_navegavel(&mut self, base: Stateful<Div>, l: Linha, _i: usize, sel: bool, h: f32, cx: &mut Context<Self>) -> Stateful<Div> {
+        let (l1, l2) = (l.clone(), l);
+        base.cursor_pointer()
+            .bg(hsla(com_alfa(self.acento(), if sel { 0.14 } else { 0.07 * h })))
+            .on_click(cx.listener(move |me, ev: &ClickEvent, w, cx| {
+                let Some(lugar) = l1.lugar(me) else {
+                    return;
+                };
+                if ev.modifiers().control {
+                    me.executar(&Acao::Aba(AcaoAba::Nova(lugar)), w, cx);
+                } else {
+                    me.executar(&Acao::AbrirLugar(lugar), w, cx);
+                }
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
+                    let Some(lugar) = l2.lugar(me) else {
+                        return;
+                    };
+                    let mut itens = vec![ItemSuspenso::novo("app-window", "Abrir em nova aba", Acao::Aba(AcaoAba::Nova(lugar)))];
+                    if let Some(k) = l2.chave_fixar(me) {
+                        let fixado = me.motor.config().interface.fixados.contains(&k);
+                        itens.push(ItemSuspenso::novo(
+                            if fixado { "pin-off" } else { "pin" },
+                            if fixado { "Desafixar" } else { "Fixar na Biblioteca" },
+                            Acao::Fixar(k),
+                        ));
+                    }
+                    me.abrir_suspenso(itens, f32::from(ev.position.x), f32::from(ev.position.y), 220.0);
+                    cx.stop_propagation();
+                    cx.notify();
+                }),
+            )
+    }
+
+    /// A Biblioteca em tela cheia: as fichas no topo trocam entre as telas dela.
+    pub(super) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
+        let mut fichas = div().flex().items_center().gap(px(8.0)).pb(px(18.0));
+        fichas = fichas.child(
+            tipo(div(), t().tipo.headline)
+                .mr(px(8.0))
+                .text_color(v.fraco())
+                .child("Sua biblioteca"),
+        );
+        for tl in [Tela::Playlists, Tela::Albuns, Tela::Artistas, Tela::Faixas, Tela::Generos] {
+            let ativa = tl == atual;
+            let chave = format!("h_ficha_{}", tl.chave());
+            let h = self.v(&chave, 0.0);
+            fichas = fichas.child(
+                tipo(div(), t().tipo.callout)
+                    .id(SharedString::from(format!("ficha_{}", tl.chave())))
+                    .h(px(32.0))
+                    .px(px(14.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .font_weight(peso(if ativa { 600.0 } else { 500.0 }))
+                    .bg(if ativa {
+                        v.ac()
+                    } else {
+                        hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.05 * h))
+                    })
+                    .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
+                    .child(ico(tl.icone(), 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
+                    .child(tl.nome())
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&Acao::Ir(tl), w, cx);
+                        cx.notify();
+                    })),
+            );
+        }
+        div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .child(fichas)
+            .child(div().flex_1().min_h_0().child(pagina))
+    }
+
+    /// A capa de playlist (dicionário: "quadrado com aba/pilha no topo"): duas abas finas empilhadas
+    /// acima da capa, que dizem "playlist" mesmo sem ler o texto.
+    pub(super) fn capa_pilha(&self, hash: Option<&str>, lado: f32, icone: &'static str, v: &V) -> Div {
+        let aba = (lado * 0.07).max(2.0);
+        let raio = if lado < 60.0 { t().raio.small } else { t().raio.medium };
+        let topo = |frac: f32, alfa: f32| {
+            div()
+                .w(px(lado * frac))
+                .h(px(aba))
+                .rounded_tl(px(raio * 0.6))
+                .rounded_tr(px(raio * 0.6))
+                .bg(hsla(com_alfa(v.p.text, alfa)))
+        };
+        let corpo = match hash {
+            Some(_) => self.capa(hash, lado - 2.0 * aba - 2.0, raio, v),
+            None => div()
+                .size(px(lado - 2.0 * aba - 2.0))
+                .rounded(px(raio))
+                .bg(hsla(v.p.surface_overlay))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(ico(icone, lado * 0.36, v.fraco()))
+                .into_any_element(),
+        };
+        div()
+            .size(px(lado))
+            .flex_none()
+            .flex()
+            .flex_col()
+            .items_center()
+            .gap(px(1.0))
+            .child(topo(0.70, 0.16))
+            .child(topo(0.84, 0.30))
+            .child(corpo)
+    }
+}
+
+/// O coração em gradiente do acento (a capa da lista Amei).
+fn capa_amei(lado: f32, v: &V) -> Div {
+    div()
+        .size(px(lado))
+        .flex_none()
+        .rounded(px(t().raio.small))
+        .bg(gpui_kit::linear_gradient(
+            135.0,
+            gpui_kit::linear_color_stop(hsla(v.acento), 0.0),
+            gpui_kit::linear_color_stop(hsla(cor::misturar(v.acento, v.p.bg, 0.55)), 1.0),
+        ))
+        .flex()
+        .items_center()
+        .justify_center()
+        .child(ico("heart-fill", lado * 0.42, gpui_kit::white()))
+}
+
+/// O gênero (dicionário: o tipo se vê pelo formato): quadrado na cor do gênero com a etiqueta.
+pub(super) fn capa_genero(nome: &str, lado: f32, v: &V) -> Div {
+    let _ = v;
+    let fundo = cor_do_nome_girada(nome, 0.55, 0.12, 40.0);
+    let topo = cor_do_nome(nome, 0.68, 0.13);
+    div()
+        .size(px(lado))
+        .flex_none()
+        .rounded(px(t().raio.small))
+        .bg(gpui_kit::linear_gradient(
+            135.0,
+            gpui_kit::linear_color_stop(hsla(topo), 0.0),
+            gpui_kit::linear_color_stop(hsla(fundo), 1.0),
+        ))
+        .flex()
+        .items_center()
+        .justify_center()
+        .child(ico("tags", lado * 0.42, hsla(cor::sobre(fundo))))
+}

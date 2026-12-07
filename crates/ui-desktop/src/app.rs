@@ -34,32 +34,37 @@ pub const BANDAS_VIS: usize = 28;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Tela {
     Inicio,
+    Descobrir,
+    Buscar,
     Albuns,
     Artistas,
     Generos,
     Faixas,
-    Pastas,
     Playlists,
-    Tocando,
     Soulseek,
     Comunidade,
+    Pastas,
+    Tocando,
     Esteira,
     Aparelhos,
     Config,
 }
 
 impl Tela {
-    pub const TODAS: [Tela; 13] = [
+    /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (R7.2: as três abas fixas primeiro).
+    pub const TODAS: [Tela; 15] = [
         Tela::Inicio,
+        Tela::Descobrir,
+        Tela::Buscar,
         Tela::Albuns,
         Tela::Artistas,
         Tela::Generos,
         Tela::Faixas,
-        Tela::Pastas,
         Tela::Playlists,
-        Tela::Tocando,
         Tela::Soulseek,
         Tela::Comunidade,
+        Tela::Pastas,
+        Tela::Tocando,
         Tela::Esteira,
         Tela::Aparelhos,
         Tela::Config,
@@ -73,9 +78,16 @@ impl Tela {
         )
     }
 
+    /// As telas da Biblioteca em tela cheia (as fichas no topo trocam entre elas).
+    pub fn e_biblioteca(self) -> bool {
+        self.e_colecao() || self == Tela::Playlists
+    }
+
     pub fn nome(self) -> &'static str {
         match self {
             Tela::Inicio => "Início",
+            Tela::Descobrir => "Descobrir",
+            Tela::Buscar => "Buscar",
             Tela::Albuns => "Álbuns",
             Tela::Artistas => "Artistas",
             Tela::Generos => "Gêneros",
@@ -94,6 +106,8 @@ impl Tela {
     pub fn chave(self) -> &'static str {
         match self {
             Tela::Inicio => "inicio",
+            Tela::Descobrir => "descobrir",
+            Tela::Buscar => "buscar",
             Tela::Albuns => "albuns",
             Tela::Artistas => "artistas",
             Tela::Generos => "generos",
@@ -116,6 +130,8 @@ impl Tela {
     pub fn icone(self) -> &'static str {
         match self {
             Tela::Inicio => "house",
+            Tela::Descobrir => "compass",
+            Tela::Buscar => "search",
             Tela::Albuns => "disc-3",
             Tela::Artistas => "mic-vocal",
             Tela::Generos => "tags",
@@ -131,19 +147,21 @@ impl Tela {
         }
     }
 
-    /// Atalho Ctrl+número.
+    /// Atalho de teclado.
     pub fn atalho(self) -> &'static str {
         match self {
             Tela::Inicio => "Ctrl 1",
-            Tela::Albuns => "Ctrl 2",
-            Tela::Artistas => "Ctrl 3",
-            Tela::Generos => "Ctrl 4",
-            Tela::Faixas => "Ctrl 5",
-            Tela::Pastas => "Ctrl 6",
-            Tela::Playlists => "Ctrl 7",
-            Tela::Tocando => "Ctrl 8",
+            Tela::Descobrir => "Ctrl 2",
+            Tela::Buscar => "Ctrl 3",
+            Tela::Albuns => "Ctrl 4",
+            Tela::Artistas => "Ctrl 5",
+            Tela::Generos => "Ctrl 6",
+            Tela::Faixas => "Ctrl 7",
+            Tela::Playlists => "Ctrl 8",
             Tela::Soulseek => "Ctrl 9",
             Tela::Comunidade => "Ctrl 0",
+            Tela::Pastas => "",
+            Tela::Tocando => "Ctrl J",
             Tela::Esteira => "Ctrl E",
             Tela::Aparelhos => "Ctrl D",
             Tela::Config => "Ctrl ,",
@@ -152,20 +170,6 @@ impl Tela {
 
     pub fn ordem(self) -> usize {
         Self::TODAS.iter().position(|t| *t == self).unwrap_or(0)
-    }
-
-    /// Fora da lateral: "Tocando agora" é o Início quando há música; "Pastas" mora nas configurações.
-    pub fn fora_da_lateral(self) -> bool {
-        matches!(self, Tela::Tocando | Tela::Pastas)
-    }
-
-    /// O item da lateral que acende quando esta tela está aberta.
-    pub fn na_lateral(self) -> Tela {
-        match self {
-            Tela::Tocando => Tela::Inicio,
-            Tela::Pastas => Tela::Config,
-            t => t,
-        }
     }
 }
 
@@ -287,6 +291,27 @@ pub enum Acao {
     // R4.8
     Esteira(crate::esteira_ui::AcaoEsteira),
     Aparelhos(crate::aparelhos_ui::AcaoAparelhos),
+    // R7.2
+    Aba(AcaoAba),
+    /// Fixa ou desafixa no topo da Biblioteca (`pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`).
+    Fixar(String),
+    /// Recolhe ou abre uma seção da Biblioteca na lateral.
+    Secao(&'static str),
+    /// A lista "Amei" (a inteligente com as faixas amadas; criada na primeira vez).
+    AbrirAmei,
+    /// Vai para um lugar na aba ativa.
+    AbrirLugar(crate::abas::Lugar),
+}
+
+/// Abas estilo navegador (R7.2).
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoAba {
+    Ativar(usize),
+    Fechar(usize),
+    Reabrir,
+    Passo(isize),
+    Nova(crate::abas::Lugar),
+    Ferramenta(Tela),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -397,6 +422,10 @@ pub struct Casca {
     pub tela: Tela,
     pub tela_anterior: Option<Tela>,
     pub direcao: f32,
+    /// Abas estilo navegador (R7.2).
+    pub abas: crate::abas::Abas,
+    /// Ctrl apertado no último clique (e quando): a navegação que ele causar abre numa aba nova.
+    pub ctrl_clique: Option<Instant>,
 
     pub modo_tema: ModoTema,
     pub papeis_de: Papeis,
@@ -439,7 +468,7 @@ pub struct Casca {
     pub aviso: Option<Aviso>,
     pub titulo_anterior: Option<(String, String)>,
     salvo_em: Instant,
-    sessao_mudou: bool,
+    pub(crate) sessao_mudou: bool,
     pub demo: Option<(Instant, usize)>,
 
     // coleção (R2.3)
@@ -453,6 +482,9 @@ pub struct Casca {
     pub filtro: Entity<InputState>,
     pub filtros: HashMap<Tela, String>,
     _assinatura_filtro: Subscription,
+    /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
+    pub busca: Entity<InputState>,
+    _assinatura_busca: Subscription,
     pub detalhe: Option<Detalhe>,
     pub pasta_atual: Option<String>,
     pub menu_ordem: bool,
@@ -698,6 +730,12 @@ impl Casca {
         });
 
         let filtro = cx.new(|cx| InputState::new(window, cx).placeholder("Filtrar"));
+        let busca = cx.new(|cx| InputState::new(window, cx).placeholder("O que você quer ouvir?"));
+        let assinatura_busca = cx.subscribe_in(&busca, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::Change) {
+                cx.notify();
+            }
+        });
         let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 let q = this.filtro.read(cx).value().to_string();
@@ -725,7 +763,6 @@ impl Casca {
         }
         molas.insert("tela".into(), Mola::de("smooth", 1.0));
         molas.insert("tema".into(), Mola::de("gentle", 1.0));
-        molas.insert("indicador".into(), Mola::de("smooth", tela.na_lateral().ordem() as f32));
         molas.insert("paleta".into(), Mola::de("smooth", 0.0));
         molas.insert("titulo".into(), Mola::de("smooth", 1.0));
         molas.insert("fundo".into(), Mola::de("gentle", 1.0));
@@ -752,6 +789,8 @@ impl Casca {
             fundo_anterior: None,
             tela,
             tela_anterior: None,
+            abas: crate::abas::Abas::da_sessao(&sessao.abas, sessao.aba_ativa, tela),
+            ctrl_clique: None,
             direcao: 1.0,
             modo_tema,
             papeis_de: papeis,
@@ -818,6 +857,8 @@ impl Casca {
             filtro,
             filtros: HashMap::new(),
             _assinatura_filtro: assinatura_filtro,
+            busca,
+            _assinatura_busca: assinatura_busca,
             detalhe: None,
             pasta_atual: None,
             menu_ordem: false,
@@ -1326,7 +1367,6 @@ impl Casca {
                 m.saltar();
             }
         }
-        self.alvo("indicador", "smooth", tela.na_lateral().ordem() as f32);
         self.sessao_mudou = true;
         self.detalhe = None;
         self.menu_ordem = false;
@@ -1352,10 +1392,32 @@ impl Casca {
 
     pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
         match a {
-            Acao::Ir(tl) => {
-                self.ir(*tl);
-                self.sincronizar_filtro(window, cx);
+            Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
+            Acao::Aba(a) => self.executar_aba(a, window, cx),
+            Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),
+            Acao::Fixar(k) => {
+                let k = k.clone();
+                let _ = self.motor.mudar_config(|c| {
+                    let f = &mut c.interface.fixados;
+                    if let Some(i) = f.iter().position(|x| *x == k) {
+                        f.remove(i);
+                    } else {
+                        f.insert(0, k);
+                    }
+                });
             }
+            Acao::Secao(s) => {
+                let s = (*s).to_owned();
+                let _ = self.motor.mudar_config(|c| {
+                    let r = &mut c.interface.secoes_recolhidas;
+                    if let Some(i) = r.iter().position(|x| *x == s) {
+                        r.remove(i);
+                    } else {
+                        r.push(s);
+                    }
+                });
+            }
+            Acao::AbrirAmei => self.abrir_amei(window, cx),
             Acao::AbrirAlbum(a) => {
                 // da página Início (ou de outra fora da coleção): abre na tela de álbuns
                 if !self.tela.e_colecao() {
@@ -1371,7 +1433,7 @@ impl Casca {
                 self.rolagens.remove("pastas");
             }
             Acao::Voltar => {
-                self.voltar();
+                self.voltar_completo(window, cx);
             }
             Acao::TocarAlbum { album, aleatorio } => {
                 if let Some(c) = self.colecao.clone()
@@ -2326,6 +2388,12 @@ impl Casca {
             faixas_desc: self.faixas_desc,
             painel: self.painel.chave().into(),
             playlist: self.listas.sel.unwrap_or(0),
+            abas: self
+                .abas
+                .abertas()
+                .map(|a| (a.lugar.tela.chave().to_owned(), a.lugar.playlist.unwrap_or(0)))
+                .collect(),
+            aba_ativa: self.abas.ativa,
             rolagens: if self.motor.config().vista.lembrar_rolagem {
                 self.rolagens
                     .iter()

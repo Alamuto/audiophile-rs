@@ -214,7 +214,7 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
         Texto("Adicionar a uma playlist", Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
             item {
-                LinhaSimples(Icones.plus, "Nova playlist", null) {
+                LinhaSimples(Icones.listPlus, "Nova playlist", null) {
                     Ui.paraPlaylist = null
                     Ui.texto =
                         PedidoTexto("Nova playlist", "", "Criar") { nome ->
