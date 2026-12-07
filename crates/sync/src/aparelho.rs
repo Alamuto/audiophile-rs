@@ -390,6 +390,11 @@ impl Cliente {
     }
 
     pub async fn fechar(self) {
+        self.encerrar().await;
+    }
+
+    /// Fecha a conexão e o ponto sem consumir o cliente (quem divide o cliente entre tarefas).
+    pub async fn encerrar(&self) {
         if let Some(c) = self.conn.lock().await.take() {
             c.close(0u32.into(), b"tchau");
         }

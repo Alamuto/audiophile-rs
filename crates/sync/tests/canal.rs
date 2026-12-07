@@ -344,3 +344,68 @@ async fn convite_do_qr_tem_a_chave_do_pc() {
     }
     c.fim().await;
 }
+
+/// O aparelho com estado na pasta (R5.6): pareia pelo link, guarda o PC, reabre sozinho, retoma os
+/// eventos do cursor guardado e esquece o PC.
+#[tokio::test]
+async fn celular_guarda_o_pc_e_retoma_os_eventos() {
+    use sync::celular::Celular;
+    let c = cena("celular").await;
+    let dir = c.dir.join("celular");
+    let enderecos: Vec<std::net::SocketAddr> = c.pc.endereco().ip_addrs().copied().collect();
+    assert!(Celular::pareado(&dir).is_none());
+    // link estragado
+    let e = Celular::parear(&dir, Rede::Local, "audiophile:parear?x=1", "Pixel", "celular", enderecos.clone())
+        .await
+        .unwrap_err();
+    assert_eq!(e.codigo, codigos::PEDIDO_INVALIDO);
+    let (cel, r) = Celular::parear(&dir, Rede::Local, &c.pc.convite().link(), "Pixel", "celular", enderecos)
+        .await
+        .unwrap();
+    assert_eq!(r["estado"], "pendente");
+    let id = Celular::id(&dir).unwrap();
+    assert_eq!(cel.cliente().id(), id);
+    assert_eq!(cel.pc().nome, "PC de teste");
+    cel.fechar().await;
+    // reabre do que ficou na pasta, com a mesma identidade
+    assert!(c.pc.permitir(&id));
+    let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
+    assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");
+    // sem cursor ainda: só os novos (publicado com o fluxo aberto)
+    let pc = &c.pc;
+    let publicador = async {
+        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+        pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "baixando"}))
+    };
+    let mut vistos = Vec::new();
+    let (ultimo, s1) = tokio::join!(
+        cel.eventos(|_| {}, |e| {
+            vistos.push(e.seq);
+            false
+        }),
+        publicador
+    );
+    let ultimo = ultimo.unwrap();
+    assert_eq!(vistos, vec![s1]);
+    assert_eq!(ultimo, s1);
+    assert_eq!(Celular::pareado(&dir).unwrap().cursor, s1);
+    cel.fechar().await;
+    // na volta, só o que veio depois
+    let s2 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "pronto"}));
+    let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
+    let mut vistos = Vec::new();
+    cel.eventos(|_| {}, |e| {
+        vistos.push(e.seq);
+        false
+    })
+    .await
+    .unwrap();
+    assert_eq!(vistos, vec![s2]);
+    cel.fechar().await;
+    assert!(Celular::esquecer(&dir));
+    assert_eq!(
+        Celular::abrir(&dir, Rede::Local).await.unwrap_err().codigo,
+        codigos::DESCONHECIDO
+    );
+    c.fim().await;
+}

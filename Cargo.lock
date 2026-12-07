@@ -4875,6 +4875,7 @@ dependencies = [
  "blake3",
  "core-model",
  "iroh",
+ "serde_json",
  "sync",
  "thiserror 2.0.21",
  "tokio",

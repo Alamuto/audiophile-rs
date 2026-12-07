@@ -8,7 +8,6 @@ use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use core_model::{Command, Permission, RequestState, SearchKind, Tone};
-use sync as _;
 
 uniffi::setup_scaffolding!();
 
@@ -289,9 +288,412 @@ pub async fn abrir_receptor(ouvinte: Arc<dyn Ouvinte>) -> Result<Arc<Receptor>, 
     .map_err(|e| ErroNucleo::Iroh { detalhe: e.to_string() })?
 }
 
+// ---- o aparelho (R5.6): a API que o app do celular usa ------------------------------------------
+//
+// O mesmo caminho do `audiophile aparelho` (`sync::celular`): a pasta do app guarda a identidade, o PC
+// pareado, a fila sem rede e o cursor dos eventos. As operações vão como o JSON do fio
+// (`{"op": "estado"}`, `{"op": "pedir", "consulta": "..."}`), para o app usar as mesmas rotas da API v1
+// sem um tipo por operação; as respostas voltam em JSON.
+
+/// Como o aparelho chega ao PC.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum RedeAparelho {
+    /// O normal: direto quando dá, relay quando não dá.
+    Internet,
+    /// Só pelo relay (diagnóstico).
+    SoRelay,
+    /// Só pela rede local, nos endereços dados.
+    Local,
+}
+
+impl From<RedeAparelho> for sync::ponto::Rede {
+    fn from(r: RedeAparelho) -> Self {
+        match r {
+            RedeAparelho::Internet => Self::Internet,
+            RedeAparelho::SoRelay => Self::SoRelay,
+            RedeAparelho::Local => Self::Local,
+        }
+    }
+}
+
+/// O erro do PC (ou do caminho até ele), com o código do contrato (`pending_approval`, `revoked`,
+/// `unavailable`...).
+#[derive(Debug, thiserror::Error, uniffi::Error)]
+pub enum ErroAparelho {
+    #[error("{codigo}: {mensagem}")]
+    Remoto {
+        codigo: String,
+        mensagem: String,
+        /// Vale tentar de novo depois.
+        repetir: bool,
+    },
+}
+
+impl From<sync::protocolo::ErroRemoto> for ErroAparelho {
+    fn from(e: sync::protocolo::ErroRemoto) -> Self {
+        ErroAparelho::Remoto {
+            codigo: e.codigo,
+            mensagem: e.mensagem,
+            repetir: e.repetir,
+        }
+    }
+}
+
+fn invalido(m: impl std::fmt::Display) -> ErroAparelho {
+    ErroAparelho::Remoto {
+        codigo: sync::protocolo::codigos::PEDIDO_INVALIDO.into(),
+        mensagem: m.to_string(),
+        repetir: false,
+    }
+}
+
+fn ler_op(json: &str) -> Result<sync::protocolo::Operacao, ErroAparelho> {
+    serde_json::from_str(json).map_err(|e| invalido(format!("operação inválida: {e}")))
+}
+
+/// O PC com quem o aparelho pareou.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct PcInfo {
+    pub chave: String,
+    pub nome: String,
+}
+
+/// O que `chamar_ou_enfileirar` fez: a resposta, ou o ID na fila sem rede.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Envio {
+    pub resposta: Option<String>,
+    pub na_fila: Option<String>,
+}
+
+/// Um item da fila mandado (ou recusado pelo PC).
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Entregue {
+    pub fila: String,
+    pub op: String,
+    pub resposta: Option<String>,
+    pub erro: Option<String>,
+}
+
+/// Andamento da sincronização.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct AndamentoSync {
+    pub arquivos_feitos: u64,
+    pub arquivos: u64,
+    pub bytes_feitos: u64,
+    pub bytes: u64,
+    pub atual: String,
+}
+
+/// Como a rodada de sincronização terminou.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct FimSync {
+    pub baixados: u64,
+    pub iguais: u64,
+    pub adotados: u64,
+    pub bytes: u64,
+    pub albuns_novos: u64,
+    pub versionados: u64,
+    pub removidos: u64,
+    /// Remoção grande esperando confirmação.
+    pub retidos: u64,
+    pub erros: Vec<String>,
+}
+
+/// O Kotlin implementa: o andamento da sincronização.
+#[uniffi::export(with_foreign)]
+pub trait OuvinteSync: Send + Sync {
+    fn andamento(&self, a: AndamentoSync);
+}
+
+/// O Kotlin implementa: cada evento do PC (JSON com `seq`). Devolve `false` para parar.
+#[uniffi::export(with_foreign)]
+pub trait OuvinteEventos: Send + Sync {
+    /// `recarregar`: o PC já apagou eventos que o aparelho não viu; releia o estado inteiro.
+    fn inicio(&self, ultimo: i64, recarregar: bool);
+    fn evento(&self, json: String) -> bool;
+}
+
+/// A chave pública deste aparelho (cria a identidade na primeira vez).
+#[uniffi::export]
+pub fn id_do_aparelho(pasta: String) -> Result<String, ErroAparelho> {
+    Ok(sync::celular::Celular::id(std::path::Path::new(&pasta))?)
+}
+
+/// O PC pareado guardado na pasta.
+#[uniffi::export]
+pub fn pc_pareado(pasta: String) -> Option<PcInfo> {
+    sync::celular::Celular::pareado(std::path::Path::new(&pasta)).map(|p| PcInfo {
+        chave: p.pc,
+        nome: p.nome,
+    })
+}
+
+/// Esquece o PC (para parear com outro).
+#[uniffi::export]
+pub fn esquecer_pc(pasta: String) -> bool {
+    sync::celular::Celular::esquecer(std::path::Path::new(&pasta))
+}
+
+/// O aparelho aberto (pareado, ou pendente esperando o "Permitir" no PC).
+#[derive(uniffi::Object)]
+pub struct Aparelho {
+    cel: Arc<sync::celular::Celular>,
+}
+
+/// Pareia pelo link do QR. Devolve o aparelho e a resposta do PC (JSON; `estado` = `pendente`).
+#[derive(uniffi::Record)]
+pub struct Pareado {
+    pub aparelho: Arc<Aparelho>,
+    pub resposta: String,
+}
+
+#[uniffi::export]
+pub async fn parear_aparelho(
+    pasta: String,
+    rede: RedeAparelho,
+    link: String,
+    nome: String,
+    tipo: String,
+    enderecos: Vec<String>,
+) -> Result<Pareado, ErroAparelho> {
+    let ends = enderecos
+        .iter()
+        .map(|e| e.parse().map_err(|_| invalido(format!("endereço inválido: {e}"))))
+        .collect::<Result<Vec<std::net::SocketAddr>, _>>()?;
+    RT.spawn(async move {
+        let (cel, v) =
+            sync::celular::Celular::parear(std::path::Path::new(&pasta), rede.into(), &link, &nome, &tipo, ends)
+                .await?;
+        Ok(Pareado {
+            aparelho: Arc::new(Aparelho { cel: Arc::new(cel) }),
+            resposta: v.to_string(),
+        })
+    })
+    .await
+    .map_err(invalido)?
+}
+
+/// Abre o aparelho já pareado.
+#[uniffi::export]
+pub async fn abrir_aparelho(pasta: String, rede: RedeAparelho) -> Result<Arc<Aparelho>, ErroAparelho> {
+    RT.spawn(async move {
+        let cel = sync::celular::Celular::abrir(std::path::Path::new(&pasta), rede.into()).await?;
+        Ok(Arc::new(Aparelho { cel: Arc::new(cel) }))
+    })
+    .await
+    .map_err(invalido)?
+}
+
+#[uniffi::export]
+impl Aparelho {
+    pub fn id(&self) -> String {
+        self.cel.cliente().id()
+    }
+
+    pub fn pc(&self) -> PcInfo {
+        let p = self.cel.pc();
+        PcInfo {
+            chave: p.pc,
+            nome: p.nome,
+        }
+    }
+
+    /// Uma operação (JSON do fio); a resposta em JSON.
+    pub async fn chamar(&self, operacao: String) -> Result<String, ErroAparelho> {
+        let op = ler_op(&operacao)?;
+        let cel = self.cel.clone();
+        RT.spawn(async move { Ok(cel.chamar(op).await?.to_string()) })
+            .await
+            .map_err(invalido)?
+    }
+
+    /// Chama; sem rede, o que muda algo no PC fica na fila e sai sozinho depois.
+    pub async fn chamar_ou_enfileirar(&self, operacao: String) -> Result<Envio, ErroAparelho> {
+        let op = ler_op(&operacao)?;
+        let cel = self.cel.clone();
+        RT.spawn(async move {
+            Ok(match cel.chamar_ou_enfileirar(op).await? {
+                Ok(v) => Envio {
+                    resposta: Some(v.to_string()),
+                    na_fila: None,
+                },
+                Err(id) => Envio {
+                    resposta: None,
+                    na_fila: Some(id),
+                },
+            })
+        })
+        .await
+        .map_err(invalido)?
+    }
+
+    /// O que está na fila sem rede (JSON de cada chamada).
+    pub fn fila(&self) -> Vec<String> {
+        self.cel
+            .cliente()
+            .fila()
+            .into_iter()
+            .map(|i| serde_json::to_string(&i).unwrap_or_default())
+            .collect()
+    }
+
+    /// Manda a fila (para no primeiro "sem rede").
+    pub async fn esvaziar_fila(&self) -> Vec<Entregue> {
+        let cel = self.cel.clone();
+        RT.spawn(async move {
+            cel.esvaziar_fila()
+                .await
+                .into_iter()
+                .map(|e| Entregue {
+                    fila: e.fila,
+                    op: e.op.nome().to_owned(),
+                    resposta: e.resultado.as_ref().ok().map(ToString::to_string),
+                    erro: e.resultado.err().map(|x| format!("{}: {}", x.codigo, x.mensagem)),
+                })
+                .collect()
+        })
+        .await
+        .unwrap_or_default()
+    }
+
+    /// Acompanha os eventos do PC a partir do último lido, até o ouvinte devolver `false` ou o PC
+    /// fechar. Devolve o último número visto.
+    pub async fn seguir_eventos(&self, ouvinte: Arc<dyn OuvinteEventos>) -> Result<i64, ErroAparelho> {
+        let cel = self.cel.clone();
+        RT.spawn(async move {
+            let o = ouvinte.clone();
+            Ok(cel
+                .eventos(
+                    move |ini| o.inicio(ini.ultimo, ini.recarregar),
+                    |e| ouvinte.evento(serde_json::to_string(e).unwrap_or_default()),
+                )
+                .await?)
+        })
+        .await
+        .map_err(invalido)?
+    }
+
+    /// Uma rodada de sincronização para a pasta da música.
+    pub async fn sincronizar(
+        &self,
+        pasta: String,
+        confirmar_remocao: bool,
+        ouvinte: Arc<dyn OuvinteSync>,
+    ) -> Result<FimSync, ErroAparelho> {
+        let cel = self.cel.clone();
+        RT.spawn(async move {
+            let r = cel
+                .sincronizar(std::path::Path::new(&pasta), confirmar_remocao, &mut |p: &sync::recepcao::Progresso| {
+                    ouvinte.andamento(AndamentoSync {
+                        arquivos_feitos: p.arquivos_feitos,
+                        arquivos: p.arquivos,
+                        bytes_feitos: p.bytes_feitos,
+                        bytes: p.bytes,
+                        atual: p.atual.clone(),
+                    });
+                })
+                .await?;
+            Ok(FimSync {
+                baixados: r.baixados as u64,
+                iguais: r.iguais as u64,
+                adotados: r.adotados as u64,
+                bytes: r.bytes,
+                albuns_novos: r.albuns_novos as u64,
+                versionados: r.versionados as u64,
+                removidos: r.removidos as u64,
+                retidos: r.retidos as u64,
+                erros: r.erros,
+            })
+        })
+        .await
+        .map_err(invalido)?
+    }
+
+    /// "direto", "relay" ou "" (sem conexão).
+    pub async fn caminho(&self) -> String {
+        let cel = self.cel.clone();
+        RT.spawn(async move { cel.caminho().await.to_owned() }).await.unwrap_or_default()
+    }
+
+    pub async fn fechar(&self) {
+        let cel = self.cel.clone();
+        let _ = RT.spawn(async move { cel.encerrar().await }).await;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    struct HubFalso;
+    impl sync::servidor::Hub for HubFalso {
+        fn atender(
+            &self,
+            ap: &sync::aparelhos::Aparelho,
+            op: sync::protocolo::Operacao,
+        ) -> Result<serde_json::Value, sync::protocolo::ErroRemoto> {
+            Ok(serde_json::json!({"quem": ap.nome, "op": op.nome()}))
+        }
+    }
+
+    /// A API do app de ponta a ponta, com um PC de verdade na rede local: parear pelo link, pendente,
+    /// permitir, reabrir pela pasta e chamar com o JSON do fio.
+    #[test]
+    fn aparelho_pareia_e_chama_pelo_json() {
+        let dir = std::env::temp_dir().join(format!("ffi-aparelho-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let d = dir.clone();
+        let pc = RT
+            .block_on(async move {
+                RT.spawn(sync::servidor::Servidor::iniciar(
+                    sync::servidor::ConfigServidor {
+                        chave: d.join("pc.chave"),
+                        pareamento: d.join("pareamento.json"),
+                        banco: d.join("biblioteca.db"),
+                        nome: "PC".into(),
+                        rede: sync::ponto::Rede::Local,
+                    },
+                    Arc::new(HubFalso),
+                ))
+                .await
+            })
+            .unwrap()
+            .unwrap();
+        let pasta = dir.join("app").to_string_lossy().into_owned();
+        let ends: Vec<String> = pc.endereco().ip_addrs().map(ToString::to_string).collect();
+        assert!(pc_pareado(pasta.clone()).is_none());
+        let p = RT
+            .block_on(parear_aparelho(
+                pasta.clone(),
+                RedeAparelho::Local,
+                pc.convite().link(),
+                "Pixel".into(),
+                "celular".into(),
+                ends,
+            ))
+            .unwrap();
+        assert!(p.resposta.contains("pendente"));
+        let id = id_do_aparelho(pasta.clone()).unwrap();
+        assert_eq!(p.aparelho.id(), id);
+        // pendente: o PC recusa com o código do contrato
+        let e = RT.block_on(p.aparelho.chamar(r#"{"op":"estado"}"#.into())).unwrap_err();
+        assert!(matches!(e, ErroAparelho::Remoto { ref codigo, .. } if codigo == "pending_approval"));
+        RT.block_on(p.aparelho.fechar());
+        assert!(pc.permitir(&id));
+        let ap = RT.block_on(abrir_aparelho(pasta.clone(), RedeAparelho::Local)).unwrap();
+        assert_eq!(ap.pc().nome, "PC");
+        let r = RT.block_on(ap.chamar(r#"{"op":"estado"}"#.into())).unwrap();
+        assert!(r.contains("Pixel"), "{r}");
+        let e = RT.block_on(ap.chamar(r#"{"op":"nao_existe"}"#.into())).unwrap_err();
+        assert!(matches!(e, ErroAparelho::Remoto { ref codigo, .. } if codigo == "invalid_request"));
+        assert_eq!(RT.block_on(ap.caminho()), "direto");
+        RT.block_on(ap.fechar());
+        assert!(esquecer_pc(pasta.clone()));
+        assert!(pc_pareado(pasta).is_none());
+        RT.block_on(pc.fechar());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn estados_e_tons_atravessam() {

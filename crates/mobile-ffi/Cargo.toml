@@ -30,3 +30,4 @@ thiserror = "2"
 iroh = "1.6"
 tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
 blake3 = "1"
+serde_json = "1"

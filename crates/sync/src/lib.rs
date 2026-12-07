@@ -7,6 +7,7 @@
 
 pub mod aparelho;
 pub mod aparelhos;
+pub mod celular;
 pub mod manifesto;
 pub mod pareamento;
 pub mod ponto;

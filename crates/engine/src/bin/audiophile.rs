@@ -80,6 +80,14 @@ uso:
                                   [limite=MB] [limpeza=MESES]   o que vai para o aparelho (sem mais
                                   nada mostra a escolha de agora); nada começa do zero
   audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
+  audiophile aparelho [OPÇÕES] COMANDO   faz de celular (teste do canal, R5.6):
+      --pasta DIR                 onde o aparelho guarda a identidade, o PC e a fila
+                                  (padrão: DADOS/aparelho-teste)
+      --relay                     só pelo relay (teste do caminho de reserva)
+      --local --endereco IP:PORTA sem internet, direto no endereço (o servir mostra)
+    id | parear LINK [nome=X] [tipo=X] | eu | estado | pedidos | tocando | fila | enviar-fila
+    buscar TEXTO | pedir TEXTO | cancelar ID | tocar | pausar | proxima | anterior | volume 0-100
+    seguir (os eventos até Ctrl+C) | sincronizar PASTA [--confirmar] | esquecer
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
       --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
@@ -315,6 +323,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
         return Ok(ExitCode::SUCCESS);
     };
     let params = &resto[1..];
+    // o aparelho de teste não abre o motor (é o outro lado do canal)
+    if cmd == "aparelho" {
+        return aparelho_de_teste(&locais, params);
+    }
     let m = Motor::abrir(locais)?;
     let c = m.config();
     let _guarda = logs::ligar(&m.locais().logs(), c.filtro_de_log(), c.logs.dias, false)?;
@@ -1584,6 +1596,10 @@ fn servir(m: &Motor) -> engine::Res<ExitCode> {
     m.remoto_ligar()?;
     let r = m.remoto().ok_or_else(|| engine::Erro::Arquivo("o canal não ligou".into()))?;
     println!("PC: {}", r.servidor().id());
+    for a in r.servidor().endereco().ip_addrs() {
+        println!("endereço: {a}");
+    }
+    println!("convite: {}", r.servidor().convite().link());
     r.bloquear(r.servidor().online());
     println!("na internet (descoberta e relay prontos); aparelhos pareados já podem chamar");
     let (tx, parar) = std::sync::mpsc::channel();
@@ -1658,6 +1674,252 @@ fn status(m: &Motor) -> engine::Res<ExitCode> {
         println!("  {:<24} {:<10} visto {}", a.nome, a.estado, visto(a.visto));
     }
     Ok(ExitCode::SUCCESS)
+}
+
+/// `audiophile aparelho`: um aparelho de teste com estado numa pasta, pelo mesmo caminho do app do
+/// celular (`sync::celular`).
+fn aparelho_de_teste(locais: &Locais, params: &[String]) -> engine::Res<ExitCode> {
+    use serde_json::Value;
+    use sync::celular::Celular;
+    use sync::ponto::Rede;
+    use sync::protocolo::{Operacao, TipoBusca};
+
+    let mut pasta = locais.dados.join("aparelho-teste");
+    let mut rede = Rede::Internet;
+    let mut enderecos = Vec::new();
+    let mut confirmar = false;
+    let mut resto = Vec::new();
+    let mut it = params.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--pasta" => pasta = it.next().map(PathBuf::from).unwrap_or(pasta),
+            "--relay" => rede = Rede::SoRelay,
+            "--local" => rede = Rede::Local,
+            "--confirmar" => confirmar = true,
+            "--endereco" | "--endereço" => match it.next().and_then(|e| e.parse().ok()) {
+                Some(e) => enderecos.push(e),
+                None => {
+                    eprintln!("--endereco precisa de IP:PORTA");
+                    return Ok(ExitCode::from(2));
+                }
+            },
+            _ => resto.push(a.clone()),
+        }
+    }
+    let Some(cmd) = resto.first().cloned() else {
+        eprint!("{AJUDA}");
+        return Ok(ExitCode::from(2));
+    };
+    let args = &resto[1..];
+    let texto = args.join(" ");
+    let erro = |e: sync::protocolo::ErroRemoto| engine::Erro::Arquivo(format!("{}: {}", e.codigo, e.mensagem));
+    let mostrar = |v: &Value| println!("{}", serde_json::to_string_pretty(v).unwrap_or_default());
+    match cmd.as_str() {
+        "id" => {
+            println!("{}", Celular::id(&pasta).map_err(erro)?);
+            if let Some(pc) = Celular::pareado(&pasta) {
+                println!("pareado com {} ({})", pc.nome, pc.pc);
+            }
+            return Ok(ExitCode::SUCCESS);
+        }
+        "esquecer" => {
+            println!(
+                "{}",
+                if Celular::esquecer(&pasta) { "PC esquecido" } else { "não havia PC pareado" }
+            );
+            return Ok(ExitCode::SUCCESS);
+        }
+        _ => {}
+    }
+    if Celular::pareado(&pasta).is_none() && cmd != "parear" {
+        eprintln!("este aparelho ainda não pareou: audiophile aparelho parear LINK");
+        return Ok(ExitCode::from(2));
+    }
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+        .map_err(|e| engine::Erro::Arquivo(e.to_string()))?;
+    rt.block_on(async move {
+        let cel = if cmd == "parear" {
+            let Some(link) = args.first() else {
+                eprintln!("parear precisa do link do QR (audiophile aparelhos convite)");
+                return Ok(ExitCode::from(2));
+            };
+            let campo = |k: &str| {
+                args.iter()
+                    .find_map(|a| a.strip_prefix(&format!("{k}=")).map(str::to_owned))
+            };
+            let nome = campo("nome").unwrap_or_else(|| "Aparelho de teste".into());
+            let tipo = campo("tipo").unwrap_or_else(|| "celular".into());
+            let (cel, v) = Celular::parear(&pasta, rede, link, &nome, &tipo, enderecos)
+                .await
+                .map_err(erro)?;
+            println!("pareado com {}: {}", cel.pc().nome, v["estado"].as_str().unwrap_or("?"));
+            if v["estado"] == "pendente" {
+                println!("permita no PC (tela Aparelhos ou audiophile aparelhos permitir {})", cel.cliente().id());
+            }
+            cel.fechar().await;
+            return Ok(ExitCode::SUCCESS);
+        } else {
+            Celular::abrir(&pasta, rede).await.map_err(erro)?
+        };
+        let op = match cmd.as_str() {
+            "eu" => Some(Operacao::Eu),
+            "estado" => Some(Operacao::Estado),
+            "pedidos" => Some(Operacao::Pedidos {
+                estados: Vec::new(),
+                limite: None,
+                desde: None,
+            }),
+            "tocando" => Some(Operacao::Tocando),
+            "tocar" => Some(Operacao::Tocar),
+            "pausar" => Some(Operacao::Pausar),
+            "proxima" | "próxima" => Some(Operacao::Proxima),
+            "anterior" => Some(Operacao::Anterior),
+            "volume" => match texto.parse::<f32>() {
+                Ok(v) => Some(Operacao::Volume {
+                    volume: (v / 100.0).clamp(0.0, 1.0),
+                }),
+                Err(_) => {
+                    eprintln!("volume de 0 a 100");
+                    return Ok(ExitCode::from(2));
+                }
+            },
+            "buscar" if !texto.is_empty() => Some(Operacao::Buscar {
+                consulta: texto.clone(),
+                tipo: TipoBusca::Album,
+                permitir_perdas: false,
+            }),
+            "cancelar" if !texto.is_empty() => Some(Operacao::Cancelar { id: texto.clone() }),
+            _ => None,
+        };
+        let codigo = match (cmd.as_str(), op) {
+            (_, Some(op)) => {
+                mostrar(&cel.chamar(op).await.map_err(erro)?);
+                ExitCode::SUCCESS
+            }
+            ("pedir", None) if !texto.is_empty() => {
+                let op = Operacao::Pedir {
+                    candidato: None,
+                    consulta: Some(texto.clone()),
+                    tipo: TipoBusca::Album,
+                    auto: Some(true),
+                    wishlist: false,
+                    chave: None,
+                };
+                match cel.chamar_ou_enfileirar(op).await.map_err(erro)? {
+                    Ok(v) => mostrar(&v),
+                    Err(id) => println!("sem rede: ficou na fila ({id}); sai sozinho quando o PC voltar"),
+                }
+                ExitCode::SUCCESS
+            }
+            ("fila", None) => {
+                for i in cel.cliente().fila() {
+                    println!(
+                        "{} {}{}",
+                        i.chamada.fila.clone().unwrap_or_default(),
+                        i.chamada.op.nome(),
+                        i.erro.map(|e| format!(" ({e})")).unwrap_or_default()
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            ("enviar-fila", None) => {
+                for e in cel.esvaziar_fila().await {
+                    match e.resultado {
+                        Ok(_) => println!("{} {}: feito", e.fila, e.op.nome()),
+                        Err(x) => println!("{} {}: {} {}", e.fila, e.op.nome(), x.codigo, x.mensagem),
+                    }
+                }
+                for i in cel.cliente().fila() {
+                    println!(
+                        "{} {}: continua na fila{}",
+                        i.chamada.fila.clone().unwrap_or_default(),
+                        i.chamada.op.nome(),
+                        i.erro.map(|e| format!(" ({e})")).unwrap_or_default()
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            ("seguir", None) => {
+                println!("seguindo os eventos do PC ({}); Ctrl+C para sair", cel.pc().nome);
+                let (tx, mut parar) = tokio::sync::oneshot::channel::<()>();
+                let tx = std::sync::Mutex::new(Some(tx));
+                let _ = ctrlc::set_handler(move || {
+                    if let Some(t) = tx.lock().unwrap().take() {
+                        let _ = t.send(());
+                    }
+                });
+                let r = tokio::select! {
+                    r = cel.eventos(
+                        |ini| {
+                            if ini.recarregar {
+                                println!("(perdi eventos antigos: recarregar tudo)");
+                            }
+                        },
+                        |e| {
+                            println!("#{} {}", e.seq, e.dados);
+                            true
+                        },
+                    ) => Some(r),
+                    _ = &mut parar => None,
+                };
+                if let Some(r) = r {
+                    r.map_err(erro)?;
+                    println!("o PC fechou o fluxo");
+                }
+                ExitCode::SUCCESS
+            }
+            ("sincronizar", None) if !texto.is_empty() => {
+                let destino = PathBuf::from(&texto);
+                let mut ultimo = std::time::Instant::now();
+                let r = cel
+                    .sincronizar(&destino, confirmar, &mut |p: &sync::recepcao::Progresso| {
+                        if ultimo.elapsed().as_millis() > 500 {
+                            ultimo = std::time::Instant::now();
+                            println!(
+                                "{}/{} arquivos, {:.1}/{:.1} MB  {}",
+                                p.arquivos_feitos,
+                                p.arquivos,
+                                p.bytes_feitos as f64 / 1e6,
+                                p.bytes as f64 / 1e6,
+                                p.atual
+                            );
+                        }
+                    })
+                    .await
+                    .map_err(erro)?;
+                println!(
+                    "pelo {}: {} baixados, {} iguais, {} adotados, {:.1} MB pela rede, {} álbuns novos, {} versões guardadas, {} removidos",
+                    cel.caminho().await,
+                    r.baixados,
+                    r.iguais,
+                    r.adotados,
+                    r.bytes as f64 / 1e6,
+                    r.albuns_novos,
+                    r.versionados,
+                    r.removidos
+                );
+                if r.retidos > 0 {
+                    println!("{} arquivos para remover esperam confirmação: repita com --confirmar", r.retidos);
+                }
+                for e in &r.erros {
+                    eprintln!("erro: {e}");
+                }
+                if r.erros.is_empty() { ExitCode::SUCCESS } else { ExitCode::from(1) }
+            }
+            _ => {
+                eprint!("{AJUDA}");
+                ExitCode::from(2)
+            }
+        };
+        let caminho = cel.caminho().await;
+        if !caminho.is_empty() {
+            eprintln!("(conexão: {caminho})");
+        }
+        cel.fechar().await;
+        Ok(codigo)
+    })
 }
 
 #[cfg(test)]
