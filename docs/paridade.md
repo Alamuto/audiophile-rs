@@ -23,8 +23,8 @@ o que foi marcado.
 | R2 — Player | 176 |
 | R3 — Soulseek | 190 |
 | R3s — Soulseek social | 41 |
-| R4 — Esteira | 105 |
-| R5 — Rede e sync | 25 |
+| R4 — Esteira | 106 |
+| R5 — Rede e sync | 24 |
 | R6 — Celular | 69 |
 | R7 — Acabamento | 4 |
 | R8 — Migração | 4 |
@@ -37,10 +37,10 @@ o que foi marcado.
 | dopamine | 186 | 4 | 124 | 55 | 3 |
 | nicotine | 233 | 0 | 119 | 96 | 18 |
 | auxio | 69 | 64 | 0 | 4 | 1 |
-| audiophile | 56 | 5 | 38 | 13 | 0 |
-| hub | 63 | 9 | 35 | 19 | 0 |
-| syncthing | 6 | 6 | 0 | 0 | 0 |
-| tailscale | 3 | 3 | 0 | 0 | 0 |
+| audiophile | 56 | 4 | 39 | 13 | 0 |
+| hub | 63 | 0 | 41 | 22 | 0 |
+| syncthing | 6 | 0 | 6 | 0 | 0 |
+| tailscale | 3 | 0 | 3 | 0 | 0 |
 
 ## Descartadas
 
@@ -591,7 +591,7 @@ o que foi marcado.
 | `AUD-hub-notify` | opção de linha de comando | `--hub-notify` | R4 | absorvida | o download termina dentro do próprio app |
 | `AUD-hub-retry` | opção de linha de comando | `--hub-retry` | R4 | absorvida | o hub é o próprio app |
 | `AUD-hub-setup` | opção de linha de comando | `--hub-setup` | R4 | absorvida | primeira execução guiada (R7) |
-| `AUD-hub-status` | opção de linha de comando | `--hub-status` | R5 | pendente |  |
+| `AUD-hub-status` | opção de linha de comando | `--hub-status` | R5 | feita | `audiophile status` e `audiophile aparelhos` (R5.1) |
 | `AUD-install-ffmpeg` | opção de linha de comando | `--install-ffmpeg` | R4 | absorvida | ffmpeg opcional baixado sob demanda (R-D9) — continua, com outro mecanismo |
 | `AUD-install-nicotine-plugin` | opção de linha de comando | `--install-nicotine-plugin` | R4 | absorvida | o Soulseek é interno |
 | `AUD-install-shortcut` | opção de linha de comando | `--install-shortcut` | R4 | absorvida | o instalador cria os atalhos |
@@ -644,7 +644,7 @@ o que foi marcado.
 | `HUB-nicotine-data-dir` | configuração do hub | `nicotine_data_dir` | R4 | absorvida | o Soulseek é interno |
 | `HUB-syncthing-config` | configuração do hub | `syncthing_config` | R5 | absorvida | sincronização própria (R-D3) |
 | `HUB-syncthing-folder-id` | configuração do hub | `syncthing_folder_id` | R5 | absorvida | sincronização própria (R-D3) |
-| `HUB-phone-devices` | configuração do hub | `phone_devices` | R5 | pendente |  |
+| `HUB-phone-devices` | configuração do hub | `phone_devices` | R5 | feita | aparelhos pareados no banco (migração 0006), tela Aparelhos (R5.5); `canal.rs::pareamento_pendente_permitir_e_eu` |
 | `HUB-bitrate` | configuração do hub | `bitrate` | R4 | feita | `[esteira] taxa_opus` (128/160/192/256 nas configurações) |
 | `HUB-max-cover` | configuração do hub | `max_cover` | R4 | feita | `[esteira] capa_max` (500/600/800/1000) |
 | `HUB-verify-integrity` | configuração do hub | `verify_integrity` | R4 | feita | `[esteira] verificar` (testes de `core-pipeline::verificar`) |
@@ -663,14 +663,14 @@ o que foi marcado.
 | `HUB-dopamine-db` | configuração do hub | `dopamine_db` | R4 | absorvida | uma só biblioteca dentro do app |
 | `HUB-wishlist-hours` | configuração do hub | `wishlist_hours` | R4 | feita | `[esteira] wishlist_horas` (3/6/12/24 h; testes da wishlist em `esteira/pedir_testes.rs`) |
 | `HUB-loose-quiet-seconds` | configuração do hub | `loose_quiet_seconds` | R4 | feita | `[esteira] silencio_soltos_s` (teste das faixas soltas) |
-| `HUB-sync-poll-seconds` | configuração do hub | `sync_poll_seconds` | R5 | pendente | conferir o Syncthing (Sincronizando → No celular) é da R5; hoje o pedido para em Pronto |
+| `HUB-sync-poll-seconds` | configuração do hub | `sync_poll_seconds` | R4 | absorvida | sem sondagem: `sincronia_avaliar` roda quando o aparelho confirma o que recebeu, quando a lista de aparelhos muda e quando um pedido fica Pronto (R5.3) |
 | `HUB-api-enabled` | configuração do hub | `api_enabled` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
 | `HUB-api-port` | configuração do hub | `api_port` | R5 | absorvida | chamadas internas; o celular usa o canal iroh |
-| `HUB-api-hosts` | configuração do hub | `api_hosts` | R5 | pendente |  |
+| `HUB-api-hosts` | configuração do hub | `api_hosts` | R5 | absorvida | sem servidor HTTP: o celular fala pelo canal iroh, que só aceita chaves pareadas |
 | `HUB-keep-awake` | configuração do hub | `keep_awake` | R4 | feita | `[esteira] manter_acordado` (`SetThreadExecutionState`, teste do motor) |
 | `HUB-phone-mailbox` | configuração do hub | `phone_mailbox` | R5 | absorvida | o canal iroh funciona em qualquer rede |
 | `HUB-phone-access` | configuração do hub | `phone_access` | R5 | absorvida | permissões por aparelho no pareamento (R5) |
-| `HUB-api` | módulo do hub | `api` | R5 | pendente |  |
+| `HUB-api` | módulo do hub | `api` | R5 | feita | as rotas da API v1 como operações do canal (`sync::protocolo`, `engine::remoto`); `remoto.rs::motor_atende_o_aparelho`, `canal.rs` |
 | `HUB-bridge-client` | módulo do hub | `bridge_client` | R4 | absorvida | o Soulseek é interno |
 | `HUB-curation` | módulo do hub | `curation` | R4 | feita | `core-pipeline::curadoria` |
 | `HUB-diagnostics` | módulo do hub | `diagnostics` | R4 | feita | `engine::diagnostico` com `esteira/pedidos.json`, `curadoria.json` e `pc-acordado.json` |
@@ -683,12 +683,12 @@ o que foi marcado.
 | `HUB-keepawake` | módulo do hub | `keepawake` | R4 | feita | `engine::curadoria` (PC acordado) |
 | `HUB-library` | módulo do hub | `library` | R4 | feita | `core-pipeline::curadoria::biblioteca` (biblioteca.json) |
 | `HUB-lyrics` | módulo do hub | `lyrics` | R4 | feita | `core-pipeline::metadados::letras` |
-| `HUB-mailbox` | módulo do hub | `mailbox` | R5 | pendente |  |
+| `HUB-mailbox` | módulo do hub | `mailbox` | R5 | feita | fila sem rede no aparelho, processada uma vez pelo ID (R5.1); `canal.rs::fila_*` |
 | `HUB-organize` | módulo do hub | `organize` | R4 | feita | `core-pipeline::organizar` + `nomes` |
-| `HUB-pairing` | módulo do hub | `pairing` | R5 | pendente |  |
+| `HUB-pairing` | módulo do hub | `pairing` | R5 | feita | QR com a chave do PC e código de uso único, pendente até permitir (R5.1); `pareamento.rs`, `canal.rs` |
 | `HUB-pc-stats-2` | módulo do hub | `pc_stats` | R4 | feita | `core-pipeline::curadoria::estatisticas` |
-| `HUB-phone-stats` | módulo do hub | `phone_stats` | R5 | pendente |  |
-| `HUB-playlist-bridge` | módulo do hub | `playlist_bridge` | R5 | pendente |  |
+| `HUB-phone-stats` | módulo do hub | `phone_stats` | R5 | feita | `estatisticas_aparelho` → `aparelho_tocadas` e "amei" (R5.4); `remoto.rs::aparelho_escolhe_o_que_vai_e_manda_estatisticas` |
+| `HUB-playlist-bridge` | módulo do hub | `playlist_bridge` | R5 | feita | ponte de playlists da R4.7 pelo canal (`playlists`/`playlists_aparelho`, R5.2); `curadoria/playlists.rs`, `remoto.rs::motor_atende_o_aparelho` |
 | `HUB-plugin-install` | módulo do hub | `plugin_install` | R4 | absorvida | o Soulseek é interno |
 | `HUB-quality` | módulo do hub | `quality` | R4 | feita | `core-pipeline::busca::qualidade` |
 | `HUB-ranking` | módulo do hub | `ranking` | R4 | feita | `core-pipeline::busca::ranqueamento` (testes portados) |
@@ -698,24 +698,24 @@ o que foi marcado.
 | `HUB-spectral` | módulo do hub | `spectral` | R4 | feita | `core-pipeline::espectro` (calibrado contra o Python, 20/20 vereditos) |
 | `HUB-states` | módulo do hub | `states` | R4 | feita | `core-pipeline::estados` (transições testadas) |
 | `HUB-store` | módulo do hub | `store` | R4 | feita | `core-store::esteira` + `core-pipeline::pedidos` (migração 0005) |
-| `HUB-syncthing` | módulo do hub | `syncthing` | R5 | pendente |  |
+| `HUB-syncthing` | módulo do hub | `syncthing` | R5 | absorvida | sincronização própria pelo canal (R-D3, R5.3) |
 | `HUB-wizard` | módulo do hub | `wizard` | R4 | absorvida | primeira execução guiada (R7) |
 
 ## syncthing
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `SYN-enviar-opus-ao-celular` | funcionalidade | `enviar Opus ao celular` | R5 | pendente |  |
-| `SYN-confirmar-no-celular-por-arquivo` | funcionalidade | `confirmar 'no celular' por arquivo` | R5 | pendente |  |
-| `SYN-retomar-transfer-ncia` | funcionalidade | `retomar transferência` | R5 | pendente |  |
-| `SYN-nunca-mandar-arquivo-pela-metade` | funcionalidade | `nunca mandar arquivo pela metade` | R5 | pendente |  |
-| `SYN-vers-es-de-arquivos-substitu-dos` | funcionalidade | `versões de arquivos substituídos` | R5 | pendente |  |
-| `SYN-pastas-ignoradas` | funcionalidade | `pastas ignoradas` | R5 | pendente |  |
+| `SYN-enviar-opus-ao-celular` | funcionalidade | `enviar Opus ao celular` | R5 | feita | tudo dos prontos, como o Syncthing (R5.3); `sincronizar.rs::vai_tudo_dos_prontos_como_o_syncthing` |
+| `SYN-confirmar-no-celular-por-arquivo` | funcionalidade | `confirmar 'no celular' por arquivo` | R5 | feita | o aparelho confirma cada arquivo pelo BLAKE3 e o pedido vira No celular (R5.3); `remoto.rs::pedido_pronto_vai_ao_celular` |
+| `SYN-retomar-transfer-ncia` | funcionalidade | `retomar transferência` | R5 | feita | `.part` com retomada (R5.3); `sincronizar.rs::retoma_a_parte_e_adota_o_que_ja_estava_la` |
+| `SYN-nunca-mandar-arquivo-pela-metade` | funcionalidade | `nunca mandar arquivo pela metade` | R5 | feita | álbum só entra inteiro e conferido; regravado no PC não sai do celular (R5.3); `sincronizar.rs::parte_estragada_e_baixada_de_novo`, `album_sendo_regravado_nao_sai_do_celular` |
+| `SYN-vers-es-de-arquivos-substitu-dos` | funcionalidade | `versões de arquivos substituídos` | R5 | feita | versões guardadas 30 dias (R5.3); `sincronizar.rs::versao_melhor_guarda_a_antiga_e_removido_sai` |
+| `SYN-pastas-ignoradas` | funcionalidade | `pastas ignoradas` | R5 | feita | `[rede] ignorar` e as regras do `.stignore` (R5.3, configurável na R5.5); `remoto.rs::pedido_pronto_vai_ao_celular` |
 
 ## tailscale
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `TSC-acesso-de-qualquer-rede` | funcionalidade | `acesso de qualquer rede` | R5 | pendente |  |
-| `TSC-conex-o-direta-com-furo-de-nat` | funcionalidade | `conexão direta com furo de NAT` | R5 | pendente |  |
-| `TSC-relay-quando-n-o-d-direto` | funcionalidade | `relay quando não dá direto` | R5 | pendente |  |
+| `TSC-acesso-de-qualquer-rede` | funcionalidade | `acesso de qualquer rede` | R5 | feita | iroh: o PC é achado pela chave em qualquer rede (R5.1); E2E pela internet na R5.6 |
+| `TSC-conex-o-direta-com-furo-de-nat` | funcionalidade | `conexão direta com furo de NAT` | R5 | feita | iroh fura o NAT e prefere o direto (R5.1); E2E da R5.6 conectou direto; entre redes de verdade foi a prova 4 da R0 e volta no celular na R6 |
+| `TSC-relay-quando-n-o-d-direto` | funcionalidade | `relay quando não dá direto` | R5 | feita | relay da n0 quando não dá direto; E2E da R5.6 com `--relay` (só relay) respondeu |

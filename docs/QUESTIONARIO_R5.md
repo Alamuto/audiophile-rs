@@ -105,3 +105,16 @@ que chegou ao aparelho há mais de N meses e não tocou nele desde então (1 mê
 **20. Controle remoto pelo celular.**
 - a. **(atual)** Toca, pausa, pula e muda o volume sem aviso no PC.
 - b. Mostrar um aviso curto no PC a cada comando ("Meu celular pausou").
+
+## F. Aparelho de teste e API do celular (R5.6)
+
+**21. Como o app chama o PC pelo `mobile-ffi`.**
+- a. **(atual)** Cada operação vai como o JSON do fio (`{"op": "pedir", "consulta": "..."}`) e a resposta
+  volta em JSON: o app reaproveita o código da API v1 do hub (Auxio) e uma operação nova não muda a API.
+- b. Uma função tipada por operação (mais segura no Kotlin, mas a API cresce a cada operação).
+
+**22. Teste no celular de verdade.**
+- a. **(atual)** Fica para a R6, junto com o app: emulador, aparelho Android, troca Wi-Fi ↔ 4G no meio da
+  sincronização e o app em segundo plano. Na R5 o E2E foi PC ↔ PC pela internet (direto, só relay e fila
+  sem rede).
+- b. Fazer já um teste no emulador com o `.so` (como a prova 5 da R0), antes de começar a R6.
