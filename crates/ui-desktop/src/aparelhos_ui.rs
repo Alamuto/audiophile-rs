@@ -1,0 +1,448 @@
+//! A tela Aparelhos (R5.5): parear pelo QR, permitir os pendentes, as permissões de cada aparelho, o que
+//! vai para ele e quanto já chegou. O canal dos aparelhos liga e desliga daqui.
+
+use std::collections::HashMap;
+use std::time::{Duration, Instant};
+
+use core_model::Permission;
+use engine::sincronia::{Andamento, MudarAparelho};
+use gpui_kit::{ClipboardItem, Context, Window};
+use sync::aparelhos::{Aparelho, EstadoAparelho};
+use sync::selecao::Selecao;
+
+use crate::app::{Casca, Tela};
+
+/// De quanto em quanto a tela relê com ela aberta (visto por último, conectados, andamento).
+const RELER: Duration = Duration::from_secs(5);
+
+/// O convite de agora: o link (que vai no QR), o código e quando ele vence.
+#[derive(Debug, Clone)]
+pub struct Convite {
+    pub link: String,
+    pub codigo: String,
+    pub vence: i64,
+    pub qr: Option<std::sync::Arc<Vec<Vec<bool>>>>,
+}
+
+#[derive(Default)]
+pub struct AparelhosUi {
+    pub lista: Vec<Aparelho>,
+    pub andamento: HashMap<String, Andamento>,
+    /// Quem está conectado agora: id → "direto" ou "relay".
+    pub conectados: HashMap<String, &'static str>,
+    pub convite: Option<Convite>,
+    /// Artistas (pastas dos prontos) e playlists, para a escolha.
+    pub opcoes: (Vec<String>, Vec<String>),
+    pub carregando: bool,
+    pub sujo: bool,
+    pub lido: Option<Instant>,
+    /// Revogados à mostra (ficam recolhidos).
+    pub ver_revogados: bool,
+    /// Captura de tela (`--abrir aparelhos`): dados de exemplo, sem canal nem releitura.
+    pub demo: bool,
+}
+
+/// O diálogo "O que vai para ...".
+#[derive(Debug, Clone, PartialEq)]
+pub struct EditorEscolha {
+    pub id: String,
+    pub nome: String,
+    pub s: Selecao,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoAparelhos {
+    LigarCanal(bool),
+    NovoCodigo,
+    CopiarLink,
+    Permitir(String),
+    /// Pendente recusado: some da lista (pode parear de novo com outro código).
+    Recusar(String),
+    Revogar(String),
+    Esquecer(String),
+    Permissao(String, Permission, bool),
+    VerRevogados,
+    /// Abre o diálogo da escolha.
+    Escolher(String),
+    EscTudo(bool),
+    EscArtista(String),
+    EscPlaylist(String),
+    EscMais(u32),
+    EscLimite(u64),
+    EscLimpeza(u32),
+    EscSalvar,
+}
+
+pub fn ordem(e: EstadoAparelho) -> u8 {
+    match e {
+        EstadoAparelho::Pendente => 0,
+        EstadoAparelho::Permitido => 1,
+        EstadoAparelho::Revogado => 2,
+    }
+}
+
+/// "Tudo", "2 artistas, 1 playlist e as 50 mais tocadas", com o limite.
+pub fn resumo(s: &Selecao) -> String {
+    use crate::slsk_ui::plural;
+    let mut partes = Vec::new();
+    if s.tudo {
+        partes.push("Tudo dos prontos".to_owned());
+    }
+    if !s.artistas.is_empty() {
+        partes.push(plural(s.artistas.len(), "artista", "artistas"));
+    }
+    if !s.albuns.is_empty() {
+        partes.push(plural(s.albuns.len(), "álbum", "álbuns"));
+    }
+    if !s.playlists.is_empty() {
+        partes.push(plural(s.playlists.len(), "playlist", "playlists"));
+    }
+    if s.mais_tocadas > 0 {
+        partes.push(format!("as {} mais tocadas", s.mais_tocadas));
+    }
+    let mut t = match partes.len() {
+        0 => "Nada".to_owned(),
+        1 => partes.remove(0),
+        _ => {
+            let ultimo = partes.pop().unwrap_or_default();
+            format!("{} e {ultimo}", partes.join(", "))
+        }
+    };
+    if s.limite_mb > 0 {
+        t.push_str(&format!(" · até {}", gb(s.limite_mb)));
+    }
+    if s.limpeza_meses > 0 {
+        t.push_str(&format!(" · tira o que não toca há {} meses", s.limpeza_meses));
+    }
+    t
+}
+
+pub fn gb(mb: u64) -> String {
+    if mb >= 1024 && mb.is_multiple_of(1024) {
+        format!("{} GB", mb / 1024)
+    } else if mb >= 1024 {
+        format!("{:.1} GB", mb as f64 / 1024.0).replace('.', ",")
+    } else {
+        format!("{mb} MB")
+    }
+}
+
+impl Casca {
+    /// Relê aparelhos, convite e andamento fora da linha da interface.
+    pub fn aparelhos_recarregar(&mut self, cx: &mut Context<Self>) {
+        if self.aparelhos.demo {
+            return;
+        }
+        if self.aparelhos.carregando {
+            self.aparelhos.sujo = true;
+            return;
+        }
+        self.aparelhos.carregando = true;
+        self.aparelhos.sujo = false;
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    let mut lista = motor.aparelhos_lista();
+                    lista.sort_by(|a, b| ordem(a.estado).cmp(&ordem(b.estado)).then(b.visto.cmp(&a.visto)));
+                    let andamento: HashMap<String, Andamento> =
+                        lista.iter().map(|a| (a.id.clone(), motor.andamento(a))).collect();
+                    let (conectados, convite) = match motor.remoto() {
+                        Some(r) => {
+                            let s = r.servidor();
+                            let c = s.convite();
+                            let link = c.link();
+                            let qr = sync::qr::matriz(&link).map(std::sync::Arc::new);
+                            (
+                                s.conectados().into_iter().collect::<HashMap<_, _>>(),
+                                Some((link, c.codigo, s.convite_vence(), qr)),
+                            )
+                        }
+                        None => (HashMap::new(), None),
+                    };
+                    let opcoes = motor.opcoes_de_escolha();
+                    (lista, andamento, conectados, convite, opcoes)
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                let (lista, andamento, conectados, convite, opcoes) = r;
+                // um aparelho novo pedindo para parear: avisa onde quer que esteja (a primeira leitura
+                // só conta, não avisa)
+                let pendentes = |l: &[Aparelho]| -> Vec<String> {
+                    l.iter().filter(|x| x.estado == EstadoAparelho::Pendente).map(|x| x.id.clone()).collect()
+                };
+                if me.aparelhos.lido.is_some() && me.tela != Tela::Aparelhos {
+                    let antes = pendentes(&me.aparelhos.lista);
+                    if let Some(novo) = lista
+                        .iter()
+                        .find(|x| x.estado == EstadoAparelho::Pendente && !antes.contains(&x.id))
+                    {
+                        me.avisar(format!("{} quer parear: abra Aparelhos (Ctrl D) para permitir", novo.nome), false);
+                    }
+                }
+                let a = &mut me.aparelhos;
+                a.carregando = false;
+                a.lido = Some(Instant::now());
+                a.lista = lista;
+                a.andamento = andamento;
+                a.conectados = conectados;
+                a.convite = convite.map(|(link, codigo, vence, qr)| Convite { link, codigo, vence, qr });
+                a.opcoes = opcoes;
+                if me.aparelhos.sujo && me.tela == Tela::Aparelhos {
+                    me.aparelhos_recarregar(cx);
+                } else if me.tela == Tela::Aparelhos {
+                    me.aparelhos_reler_depois(cx);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn aparelhos_reler_depois(&mut self, cx: &mut Context<Self>) {
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(RELER).await;
+            let _ = this.update(cx, |me, cx| {
+                if me.tela == Tela::Aparelhos && !me.aparelhos.carregando {
+                    me.aparelhos_recarregar(cx);
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// A tela abriu (ou um evento chegou com ela aberta).
+    pub fn aparelhos_ao_mostrar(&mut self, cx: &mut Context<Self>) {
+        let velho = self.aparelhos.lido.is_none_or(|l| l.elapsed() > RELER);
+        if (self.aparelhos.sujo || velho) && !self.aparelhos.carregando {
+            self.aparelhos_recarregar(cx);
+        }
+    }
+
+    fn mudar_aparelho(&mut self, id: &str, m: MudarAparelho, aviso: Option<String>, cx: &mut Context<Self>) {
+        match self.motor.aparelho_mudar(id, m) {
+            Ok(()) => {
+                if let Some(a) = aviso {
+                    self.avisar(a, false);
+                }
+            }
+            Err(e) => self.avisar(format!("Não deu: {e}"), true),
+        }
+        self.aparelhos_recarregar(cx);
+    }
+
+    fn nome_do_aparelho(&self, id: &str) -> String {
+        self.aparelhos
+            .lista
+            .iter()
+            .find(|a| a.id == id)
+            .map_or_else(|| "o aparelho".to_owned(), |a| a.nome.clone())
+    }
+
+    /// Liga o canal dos aparelhos ao abrir o app (se ligado nas configurações) e avisa o motor que há
+    /// janela para o controle remoto.
+    pub fn aparelhos_iniciar(&mut self) {
+        self.motor.definir_controle_remoto(true);
+        if self.motor.config().rede.ligada
+            && let Err(e) = self.motor.remoto_ligar()
+        {
+            tracing::warn!("canal dos aparelhos: {e}");
+        }
+    }
+
+    /// Dados de exemplo para a captura (`--abrir aparelhos`): um pendente, dois permitidos (um
+    /// conectado), um revogado e um convite. Não liga o canal.
+    pub fn aparelhos_demo(&mut self) {
+        let agora = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs() as i64);
+        let ap = |id: &str, nome: &str, tipo: &str, estado, perms: &[&str], visto: Option<i64>, sel: Selecao| Aparelho {
+            id: id.into(),
+            nome: nome.into(),
+            tipo: tipo.into(),
+            estado,
+            permissoes: perms.iter().map(|s| (*s).to_owned()).collect(),
+            criado: agora - 300,
+            visto,
+            caminho: "direto".into(),
+            selecao: sel.para_json(),
+            cursor: 0,
+        };
+        let escolha = Selecao {
+            tudo: false,
+            artistas: vec!["Portishead".into(), "Massive Attack".into()],
+            playlists: vec!["Domingo".into()],
+            mais_tocadas: 50,
+            limite_mb: 32 * 1024,
+            ..Default::default()
+        };
+        let a = &mut self.aparelhos;
+        a.demo = true;
+        a.lista = vec![
+            ap("a", "Pixel 8 da sala", "android", EstadoAparelho::Pendente, &[], None, Selecao::default()),
+            ap("b", "Meu celular", "android", EstadoAparelho::Permitido, &["pedir", "controlar", "receber"], Some(agora - 20), escolha),
+            ap("c", "Notebook", "pc", EstadoAparelho::Permitido, &["receber"], Some(agora - 3 * 86_400), Selecao::default()),
+            ap("d", "Celular antigo", "android", EstadoAparelho::Revogado, &[], Some(agora - 40 * 86_400), Selecao::default()),
+        ];
+        a.conectados = [("b".to_owned(), "direto")].into_iter().collect();
+        a.andamento = [
+            (
+                "b".to_owned(),
+                Andamento { escolhidos: 64, no_aparelho: 41, bytes_escolhidos: 9_800 * 1024 * 1024, fora_por_espaco: 3, fora_por_limpeza: 0 },
+            ),
+            (
+                "c".to_owned(),
+                Andamento { escolhidos: 212, no_aparelho: 212, bytes_escolhidos: 31_200 * 1024 * 1024, fora_por_espaco: 0, fora_por_limpeza: 0 },
+            ),
+        ]
+        .into_iter()
+        .collect();
+        let link = "audiophile://parear?pc=demo&codigo=482915".to_owned();
+        a.convite = Some(Convite {
+            qr: sync::qr::matriz(&link).map(std::sync::Arc::new),
+            link,
+            codigo: "482915".into(),
+            vence: agora + 540,
+        });
+        a.opcoes = (
+            ["Arctic Monkeys", "Björk", "Massive Attack", "Portishead", "Radiohead", "Legião Urbana", "Titãs"]
+                .iter()
+                .map(|s| (*s).to_owned())
+                .collect(),
+            ["Domingo", "Para correr", "Favoritas"].iter().map(|s| (*s).to_owned()).collect(),
+        );
+        a.lido = Some(Instant::now());
+    }
+
+    pub fn executar_aparelhos(&mut self, a: &AcaoAparelhos, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::listas::Dialogo;
+        match a {
+            AcaoAparelhos::LigarCanal(sim) => {
+                let r = self.motor.mudar_config(|c| c.rede.ligada = *sim);
+                if let Err(e) = r {
+                    self.avisar(format!("Não gravei a configuração: {e}"), true);
+                    return;
+                }
+                if *sim {
+                    match self.motor.remoto_ligar() {
+                        Ok(true) => self.avisar("Canal dos aparelhos ligado: leia o QR no celular", false),
+                        Ok(false) => {}
+                        Err(e) => self.avisar(format!("O canal não ligou: {e}"), true),
+                    }
+                } else {
+                    self.motor.remoto_desligar();
+                    self.avisar("Canal desligado: os aparelhos não falam mais com o PC", false);
+                }
+                self.aparelhos_recarregar(cx);
+            }
+            AcaoAparelhos::NovoCodigo => {
+                if let Some(r) = self.motor.remoto() {
+                    r.servidor().trocar_codigo();
+                    self.avisar("Código novo: o QR anterior parou de valer", false);
+                }
+                self.aparelhos_recarregar(cx);
+            }
+            AcaoAparelhos::CopiarLink => {
+                if let Some(c) = &self.aparelhos.convite {
+                    cx.write_to_clipboard(ClipboardItem::new_string(c.link.clone()));
+                    self.avisar("Link do convite copiado", false);
+                }
+            }
+            AcaoAparelhos::Permitir(id) => {
+                let aviso = format!("{} permitido", self.nome_do_aparelho(id));
+                self.mudar_aparelho(id, MudarAparelho::Permitir, Some(aviso), cx);
+            }
+            AcaoAparelhos::Recusar(id) => {
+                let aviso = format!("{} recusado", self.nome_do_aparelho(id));
+                self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
+            }
+            AcaoAparelhos::Revogar(id) => {
+                let aviso = format!("{} revogado: a conexão caiu e nada mais passa", self.nome_do_aparelho(id));
+                self.mudar_aparelho(id, MudarAparelho::Revogar, Some(aviso), cx);
+            }
+            AcaoAparelhos::Esquecer(id) => {
+                let aviso = format!("{} saiu da lista", self.nome_do_aparelho(id));
+                self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
+            }
+            AcaoAparelhos::Permissao(id, p, sim) => {
+                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else { return };
+                let mut ps: Vec<Permission> = sync::aparelhos::ler_permissoes(&ap.permissoes.join(","));
+                ps.retain(|x| x != p);
+                if *sim {
+                    ps.push(*p);
+                }
+                self.mudar_aparelho(id, MudarAparelho::Permissoes(ps), None, cx);
+            }
+            AcaoAparelhos::VerRevogados => self.aparelhos.ver_revogados = !self.aparelhos.ver_revogados,
+            AcaoAparelhos::Escolher(id) => {
+                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else { return };
+                self.listas.dialogo = Some(Dialogo::Escolha(EditorEscolha {
+                    id: id.clone(),
+                    nome: ap.nome.clone(),
+                    s: Selecao::de(&ap.selecao),
+                }));
+                self.alvo("dialogo", "smooth", 1.0);
+            }
+            AcaoAparelhos::EscSalvar => {
+                let ed = match self.listas.dialogo.as_ref() {
+                    Some(Dialogo::Escolha(ed)) => ed.clone(),
+                    _ => return,
+                };
+                match self.motor.aparelho_escolher(&ed.id, ed.s.clone()) {
+                    Ok(_) => {
+                        self.fechar_dialogo(window, cx);
+                        self.avisar(format!("{}: {}", ed.nome, resumo(&ed.s)), false);
+                    }
+                    Err(e) => self.avisar(format!("Não gravei: {e}"), true),
+                }
+                self.aparelhos_recarregar(cx);
+            }
+            outra => {
+                let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_mut() else { return };
+                let s = &mut ed.s;
+                let alternar = |v: &mut Vec<String>, x: &str| {
+                    if let Some(i) = v.iter().position(|y| y.eq_ignore_ascii_case(x)) {
+                        v.remove(i);
+                    } else {
+                        v.push(x.to_owned());
+                    }
+                };
+                match outra {
+                    AcaoAparelhos::EscTudo(t) => s.tudo = *t,
+                    AcaoAparelhos::EscArtista(x) => alternar(&mut s.artistas, x),
+                    AcaoAparelhos::EscPlaylist(x) => alternar(&mut s.playlists, x),
+                    AcaoAparelhos::EscMais(n) => s.mais_tocadas = *n,
+                    AcaoAparelhos::EscLimite(mb) => s.limite_mb = *mb,
+                    AcaoAparelhos::EscLimpeza(m) => s.limpeza_meses = *m,
+                    _ => {}
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn resumo_da_escolha() {
+        assert_eq!(resumo(&Selecao::default()), "Tudo dos prontos");
+        let s = Selecao {
+            tudo: false,
+            artistas: vec!["A".into(), "B".into()],
+            playlists: vec!["P".into()],
+            mais_tocadas: 50,
+            limite_mb: 32 * 1024,
+            ..Default::default()
+        };
+        assert_eq!(resumo(&s), "2 artistas, 1 playlist e as 50 mais tocadas · até 32 GB");
+        let nada = Selecao {
+            tudo: false,
+            ..Default::default()
+        };
+        assert_eq!(resumo(&nada), "Nada");
+        assert_eq!(gb(1536), "1,5 GB");
+    }
+}

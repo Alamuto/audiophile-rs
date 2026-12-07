@@ -44,11 +44,12 @@ pub enum Tela {
     Soulseek,
     Comunidade,
     Esteira,
+    Aparelhos,
     Config,
 }
 
 impl Tela {
-    pub const TODAS: [Tela; 12] = [
+    pub const TODAS: [Tela; 13] = [
         Tela::Inicio,
         Tela::Albuns,
         Tela::Artistas,
@@ -60,6 +61,7 @@ impl Tela {
         Tela::Soulseek,
         Tela::Comunidade,
         Tela::Esteira,
+        Tela::Aparelhos,
         Tela::Config,
     ];
 
@@ -84,6 +86,7 @@ impl Tela {
             Tela::Soulseek => "Soulseek",
             Tela::Comunidade => "Comunidade",
             Tela::Esteira => "Esteira",
+            Tela::Aparelhos => "Aparelhos",
             Tela::Config => "Configurações",
         }
     }
@@ -101,6 +104,7 @@ impl Tela {
             Tela::Soulseek => "soulseek",
             Tela::Comunidade => "comunidade",
             Tela::Esteira => "esteira",
+            Tela::Aparelhos => "aparelhos",
             Tela::Config => "config",
         }
     }
@@ -122,6 +126,7 @@ impl Tela {
             Tela::Soulseek => "radio",
             Tela::Comunidade => "messages-square",
             Tela::Esteira => "workflow",
+            Tela::Aparelhos => "smartphone",
             Tela::Config => "settings",
         }
     }
@@ -140,6 +145,7 @@ impl Tela {
             Tela::Soulseek => "Ctrl 9",
             Tela::Comunidade => "Ctrl 0",
             Tela::Esteira => "Ctrl E",
+            Tela::Aparelhos => "Ctrl D",
             Tela::Config => "Ctrl ,",
         }
     }
@@ -280,6 +286,7 @@ pub enum Acao {
     Social(crate::social_ui::AcaoSocial),
     // R4.8
     Esteira(crate::esteira_ui::AcaoEsteira),
+    Aparelhos(crate::aparelhos_ui::AcaoAparelhos),
 }
 
 /// O painel da direita no "Tocando agora".
@@ -568,6 +575,7 @@ pub struct Casca {
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
     pub esteira: crate::esteira_ui::EsteiraUi,
+    pub aparelhos: crate::aparelhos_ui::AparelhosUi,
 }
 
 pub fn dobrar(s: &str) -> String {
@@ -893,6 +901,7 @@ impl Casca {
             slsk,
             social,
             esteira,
+            aparelhos: Default::default(),
         };
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
@@ -1516,6 +1525,7 @@ impl Casca {
             Acao::Slsk(a) => self.executar_slsk(a, window, cx),
             Acao::Social(a) => self.executar_social(a, window, cx),
             Acao::Esteira(a) => self.executar_esteira(a, window, cx),
+            Acao::Aparelhos(a) => self.executar_aparelhos(a, window, cx),
             Acao::LimparFiltro => {
                 self.filtros.remove(&self.tela);
                 self.sincronizar_filtro(window, cx);

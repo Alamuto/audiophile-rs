@@ -26,6 +26,7 @@ mod boas_vindas;
 mod colecao;
 pub use colecao::COLUNAS;
 mod config;
+mod aparelhos;
 mod esteira;
 mod mini;
 mod playlists;
@@ -206,7 +207,7 @@ fn secao_nav(ordem: usize) -> Option<&'static str> {
         1 => Some("Coleção"),
         7 => Some("Ouvir"),
         8 => Some("Rede"),
-        11 => Some("App"),
+        12 => Some("App"),
         _ => None,
     }
 }
@@ -629,6 +630,7 @@ impl Casca {
             Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
             Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
+            Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 self.tela_colecao(tl, p, v, largura, altura, cx)
             }
@@ -1920,6 +1922,7 @@ impl Render for Casca {
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
                     (true, "e") => Acao::Ir(Tela::Esteira),
+                    (true, "d") => Acao::Ir(Tela::Aparelhos),
                     (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0")) => {
                         // Ctrl 0 é a décima tela (Comunidade)
                         let i = n.parse::<usize>().map_or(0, |x| if x == 0 { 9 } else { x - 1 });

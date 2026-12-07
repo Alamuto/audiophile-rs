@@ -23,6 +23,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod aparelhos_ui;
 mod assets;
 mod capa;
 mod capas_lru;

@@ -354,3 +354,136 @@ fn segundos(v: &serde_json::Value) -> i64 {
         .and_then(|s| s.parse::<jiff::Timestamp>().ok())
         .map_or(0, |t| t.as_second())
 }
+
+/// O que fazer com um aparelho pela tela (com o canal ligado passa pelo servidor, que fecha as conexões
+/// na hora; desligado, direto no banco).
+#[derive(Debug, Clone, PartialEq)]
+pub enum MudarAparelho {
+    Permitir,
+    Revogar,
+    Esquecer,
+    Permissoes(Vec<core_model::Permission>),
+    Renomear(String),
+}
+
+/// Quanto da escolha já está no aparelho (para a tela Aparelhos).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Andamento {
+    /// Álbuns que vão (pela escolha) e quantos deles o aparelho já tem inteiros, com o hash de agora
+    /// ou não (o hash é conferido na sincronização; aqui só o caminho).
+    pub escolhidos: usize,
+    pub no_aparelho: usize,
+    pub bytes_escolhidos: u64,
+    pub fora_por_espaco: usize,
+    pub fora_por_limpeza: usize,
+}
+
+impl Motor {
+    /// Os aparelhos pareados (do servidor com o canal ligado; do banco, desligado).
+    pub fn aparelhos_lista(&self) -> Vec<Aparelho> {
+        match self.remoto() {
+            Some(r) => r.servidor().aparelhos(),
+            None => self
+                .com_banco(|b| b.aparelhos())
+                .unwrap_or_default()
+                .into_iter()
+                .map(Aparelho::from)
+                .collect(),
+        }
+    }
+
+    pub fn aparelho_mudar(&self, id: &str, m: MudarAparelho) -> Res<()> {
+        use sync::aparelhos::escrever_permissoes;
+        let ok = match (self.remoto(), m.clone()) {
+            (Some(r), MudarAparelho::Permitir) => r.servidor().permitir(id),
+            (Some(r), MudarAparelho::Revogar) => r.servidor().revogar(id),
+            (Some(r), MudarAparelho::Esquecer) => r.servidor().esquecer(id),
+            (Some(r), MudarAparelho::Permissoes(ps)) => r.servidor().mudar_permissoes(id, &ps),
+            (Some(r), MudarAparelho::Renomear(n)) => r.servidor().renomear(id, &n),
+            (None, MudarAparelho::Permitir) => self.com_banco(|b| b.aparelho_estado(id, "permitido"))?,
+            (None, MudarAparelho::Revogar) => self.com_banco(|b| b.aparelho_estado(id, "revogado"))?,
+            (None, MudarAparelho::Esquecer) => self.com_banco(|b| b.aparelho_esquecer(id))?,
+            (None, MudarAparelho::Permissoes(ps)) => {
+                self.com_banco(|b| b.aparelho_permissoes(id, &escrever_permissoes(&ps)))?
+            }
+            (None, MudarAparelho::Renomear(n)) => {
+                self.com_banco(|b| b.aparelho_renomear(id, &sync::pareamento::limpar_nome(&n)))?
+            }
+        };
+        if matches!(m, MudarAparelho::Esquecer) {
+            let _ = self.com_banco(|b| b.sync_esquecer(id));
+        }
+        if !ok {
+            return Err(Erro::Arquivo(format!("aparelho {id} não existe")));
+        }
+        self.avisar(Event::DevicesChanged);
+        if matches!(m, MudarAparelho::Permitir | MudarAparelho::Revogar | MudarAparelho::Esquecer | MudarAparelho::Permissoes(_)) {
+            self.sincronia_avaliar();
+        }
+        Ok(())
+    }
+
+    /// Quanto da escolha do aparelho já chegou (lê os prontos, sem calcular hash).
+    pub fn andamento(&self, a: &Aparelho) -> Andamento {
+        let prontos = self.config().esteira.prontos;
+        if prontos.as_os_str().is_empty() || !a.pode(core_model::Permission::Receive) {
+            return Andamento::default();
+        }
+        let regras = Regras {
+            ignorar: self.config().rede.ignorar.clone(),
+            ..Default::default()
+        };
+        let (albuns, _, _) = manifesto::listar(&prontos, &regras, agora_s());
+        let e = self.escolha_de(a, &albuns);
+        let tem = self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default();
+        let mut r = Andamento {
+            fora_por_espaco: e.fora_por_espaco,
+            fora_por_limpeza: e.fora_por_limpeza,
+            ..Default::default()
+        };
+        for (pasta, arqs) in &albuns {
+            if e.vao.contains(pasta) {
+                r.escolhidos += 1;
+                r.bytes_escolhidos += arqs.iter().map(|x| x.tamanho).sum::<u64>();
+                if arqs.iter().all(|x| tem.contains_key(&x.rel)) {
+                    r.no_aparelho += 1;
+                }
+            }
+        }
+        r
+    }
+
+    /// As pastas de primeiro nível dos prontos (os "artistas" da escolha) e as playlists de
+    /// `Playlists/`, para a tela escolher.
+    pub fn opcoes_de_escolha(&self) -> (Vec<String>, Vec<String>) {
+        let prontos = self.config().esteira.prontos;
+        let ignorar = self.config().rede.ignorar;
+        let mut artistas: Vec<String> = std::fs::read_dir(&prontos)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|n| {
+                !n.starts_with('.')
+                    && !n.eq_ignore_ascii_case("Playlists")
+                    && n != "_substituidos"
+                    && !ignorar.iter().any(|i| i.trim().eq_ignore_ascii_case(n))
+            })
+            .collect();
+        artistas.sort_by_key(|a| a.to_lowercase());
+        let mut playlists: Vec<String> = std::fs::read_dir(prontos.join("Playlists"))
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter_map(|e| {
+                let p = e.path();
+                let ext = p.extension()?.to_string_lossy().to_lowercase();
+                (ext == "m3u8" || ext == "m3u").then(|| p.file_stem().map(|s| s.to_string_lossy().into_owned()))?
+            })
+            .collect();
+        playlists.sort_by_key(|p| p.to_lowercase());
+        playlists.dedup();
+        (artistas, playlists)
+    }
+}

@@ -86,3 +86,22 @@ prontos (a do Syncthing).
 que chegou ao aparelho há mais de N meses e não tocou nele desde então (1 mês = 30 dias).
 - a. **(atual)** Assim.
 - b. Contar também o que tocou no PC (não tira o que você ouve no PC).
+
+## E. A tela Aparelhos (R5.5)
+
+**17. Atalho da tela Aparelhos.**
+- a. **(atual)** `Ctrl D` (os números já são das outras telas; `Ctrl E` é a Esteira).
+- b. Outro (diga qual).
+
+**18. Aparelho novo pedindo para parear com outra tela aberta.**
+- a. **(atual)** Um aviso ("X quer parear: abra Aparelhos (Ctrl D) para permitir").
+- b. Abrir a tela Aparelhos sozinho.
+- c. Nada (só aparece quando você abrir a tela).
+
+**19. Aparelho revogado.**
+- a. **(atual)** Fica recolhido na lista, com "Permitir de novo" e "Esquecer".
+- b. Sai da lista ao revogar (para voltar, pareia de novo pelo QR).
+
+**20. Controle remoto pelo celular.**
+- a. **(atual)** Toca, pausa, pula e muda o volume sem aviso no PC.
+- b. Mostrar um aviso curto no PC a cada comando ("Meu celular pausou").

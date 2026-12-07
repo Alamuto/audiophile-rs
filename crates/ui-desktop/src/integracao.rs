@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 use core_audio::player::Estado;
-use core_model::Event;
+use core_model::{Command, Event};
 use engine::servicos::{FaixaTocando, Sinal};
 use gpui_kit::{Context, Window};
 
@@ -36,6 +36,8 @@ impl Casca {
     pub fn iniciar_integracao(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.motor.iniciar_servicos();
         self.motor.iniciar_fundo();
+        // o canal dos aparelhos (R5), se ligado nas configurações
+        self.aparelhos_iniciar();
         // a esteira (R4) só sobe com a coleção escolhida em [esteira]
         if let Err(e) = self.motor.esteira_ligar() {
             tracing::warn!("esteira: {e}");
@@ -81,9 +83,9 @@ impl Casca {
                 }
             }
         });
-        cx.spawn(async move |this, cx| {
+        cx.spawn_in(window, async move |this, cx| {
             while let Ok(e) = erx.recv().await {
-                if this.update(cx, |me, cx| me.evento_motor(e, cx)).is_err() {
+                if this.update_in(cx, |me, w, cx| me.evento_motor(e, w, cx)).is_err() {
                     break;
                 }
             }
@@ -208,8 +210,33 @@ impl Casca {
         }
     }
 
-    fn evento_motor(&mut self, e: Event, cx: &mut Context<Self>) {
+    fn evento_motor(&mut self, e: Event, window: &mut Window, cx: &mut Context<Self>) {
         match e {
+            Event::DevicesChanged => {
+                // relê sempre: um pendente novo vira aviso mesmo com outra tela aberta
+                self.aparelhos.sujo = true;
+                self.aparelhos_recarregar(cx);
+            }
+            Event::RemoteCommand { device, command } => {
+                let c = match command {
+                    Command::Play => Some(ComandoSistema::Tocar),
+                    Command::Pause => Some(ComandoSistema::Pausar),
+                    Command::Next => Some(ComandoSistema::Proxima),
+                    Command::Previous => Some(ComandoSistema::Anterior),
+                    Command::SetVolume(x) => {
+                        self.definir_volume(x.clamp(0.0, 1.0));
+                        self.publicar_tocando();
+                        None
+                    }
+                    // busca e cancelamento o motor resolve sozinho
+                    Command::Search { .. } | Command::CancelRequest { .. } => None,
+                };
+                tracing::debug!("controle remoto de {device}");
+                if let Some(c) = c {
+                    self.comando_sistema(c, window, cx);
+                }
+                cx.notify();
+            }
             Event::LyricsFound { path } => {
                 if self.atual.as_ref().is_some_and(|a| a.caminho == path) {
                     // a letra da faixa tocando chegou: relê (agora do banco)
@@ -417,6 +444,36 @@ impl Casca {
             Estado::Pausado => self.motor.sinal(Sinal::Pausado { posicao_s: pos }),
             Estado::Parado => self.motor.sinal(Sinal::Parou),
         }
+        self.publicar_tocando();
+    }
+
+    /// O que está tocando, para o controle remoto dos aparelhos (`GET` tocando). A posição vale no
+    /// instante `at` (segundos Unix): o aparelho anda o relógio sozinho enquanto `playing`.
+    pub fn publicar_tocando(&self) {
+        let at = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0.0, |d| d.as_secs_f64());
+        let estado = match self.inst.estado {
+            Estado::Tocando => "playing",
+            Estado::Pausado => "paused",
+            Estado::Parado => "stopped",
+        };
+        let mut j = serde_json::json!({
+            "playing": self.inst.estado == Estado::Tocando,
+            "state": estado,
+            "volume": self.inst.volume,
+            "muted": self.inst.mudo,
+            "position": self.inst.posicao,
+            "at": at,
+        });
+        if let Some(a) = self.atual.as_ref() {
+            j["title"] = a.titulo.clone().into();
+            j["artist"] = juntar(&a.artistas).into();
+            j["album"] = a.album.clone().into();
+            j["duration"] = (a.duracao_ms as f64 / 1000.0).into();
+            j["path"] = a.caminho.clone().into();
+        }
+        self.motor.definir_tocando(j);
     }
 
     /// "Amei" mudou: o Last.fm e o ListenBrainz ficam sabendo (até 50 faixas por vez).

@@ -301,6 +301,15 @@ impl Casca {
             );
             return;
         }
+        if qual == "config_aparelhos" {
+            self.ir(Tela::Config);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Aparelhos)),
+                window,
+                cx,
+            );
+            return;
+        }
         if qual.starts_with("comunidade") {
             self.slsk_demo("soulseek");
             self.social_demo(qual);
@@ -588,6 +597,18 @@ impl Casca {
                     pedidos: [1].into_iter().collect(),
                 });
                 self.alvo("dialogo", "smooth", 1.0);
+            }
+            // a tela Aparelhos com aparelhos de exemplo (sem ligar o canal); "escolha" abre o diálogo
+            "aparelhos" | "escolha" => {
+                self.aparelhos_demo();
+                self.ir(Tela::Aparelhos);
+                if qual == "escolha" {
+                    self.executar(
+                        &Acao::Aparelhos(crate::aparelhos_ui::AcaoAparelhos::Escolher("b".into())),
+                        window,
+                        cx,
+                    );
+                }
             }
             _ => {}
         }
@@ -2077,6 +2098,7 @@ impl Casca {
             Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),
             Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
             Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
+            Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);

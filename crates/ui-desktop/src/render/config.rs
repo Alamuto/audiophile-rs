@@ -786,11 +786,13 @@ impl Casca {
 
     /// Fichas de uma lista de palavras, com "×" em cada uma e "+" no fim.
     fn fichas(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
-        const IDS: [&str; 3] = ["fx_sep", "fx_nao", "fx_pre"];
+        const IDS: [&str; 5] = ["fx_sep", "fx_nao", "fx_pre", "fx_ign", "fx_nome"];
         let base = match l {
             Lista::Separadores => 0,
             Lista::NaoSeparar => 1,
             Lista::Prefixos => 2,
+            Lista::IgnorarRede => 3,
+            Lista::NomePc => 4,
         };
         let itens = l.ler(&self.motor.config());
         let mut d = div().flex().flex_wrap().gap(px(6.0)).px(px(54.0)).pb(px(12.0));
@@ -895,6 +897,7 @@ impl Casca {
             Secao::Servicos => self.blocos_servicos(v, cx),
             Secao::Soulseek => self.blocos_soulseek(v, cx),
             Secao::Esteira => self.blocos_esteira(v, cx),
+            Secao::Aparelhos => self.blocos_aparelhos(v, cx),
             Secao::Sistema => self.blocos_sistema(v, cx),
             Secao::Avancado => self.blocos_avancado(v, cx),
         }
@@ -2571,6 +2574,89 @@ impl Casca {
             Bloco {
                 titulo: "Atalhos",
                 linhas: atalhos,
+            },
+        ]
+    }
+
+    /// Aparelhos (R5.5): o canal, o pareamento, o nome do PC e as pastas que não vão.
+    fn blocos_aparelhos(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        use crate::aparelhos_ui::AcaoAparelhos;
+        let cfg = self.motor.config().rede;
+        let ligado = self.motor.remoto().is_some();
+        let sw = self.chave_liga("cfg_rede_ligada", cfg.ligada, true, v).into_any_element();
+        let canal = self.linha_cfg(
+            "cfg_rede_ligada",
+            "wifi",
+            "Canal dos aparelhos",
+            if cfg.ligada && !ligado {
+                "Ligado, mas não subiu (veja o registro)"
+            } else {
+                "O celular pareia, pede álbuns, controla o player e recebe os prontos"
+            },
+            Some(sw),
+            Some(Acao::Aparelhos(AcaoAparelhos::LigarCanal(!cfg.ligada))),
+            v,
+            cx,
+        );
+        let aceitar = self.op_cfg(
+            "cfg_rede_aceitar",
+            "qr-code",
+            "Aceitar pareamento",
+            "Desligado, só os aparelhos já pareados conectam",
+            Chave::AceitarPareamento,
+            v,
+            cx,
+        );
+        let nome = if cfg.nome.is_empty() {
+            "O nome do computador".to_owned()
+        } else {
+            cfg.nome.clone()
+        };
+        let tamp = tipo(div(), t().tipo.callout).text_color(v.ac()).child("Mudar").into_any_element();
+        let nome = self.linha_cfg(
+            "cfg_rede_nome",
+            "laptop",
+            "Nome do PC",
+            &format!("Como o aparelho mostra este computador · {nome}"),
+            Some(tamp),
+            Some(c(AcaoConfig::NovoItem(Lista::NomePc))),
+            v,
+            cx,
+        );
+        let abrir = self.linha_cfg(
+            "cfg_rede_tela",
+            "smartphone",
+            "Aparelhos pareados",
+            "Permitir, permissões e o que vai para cada um (Ctrl D)",
+            None,
+            Some(Acao::Ir(crate::app::Tela::Aparelhos)),
+            v,
+            cx,
+        );
+        let ign = self.linha_cfg(
+            "cfg_rede_ignorar",
+            "folder-x",
+            "Pastas que não vão",
+            "Pastas dos prontos que nunca vão para os aparelhos, mesmo com \"tudo\"",
+            None,
+            None,
+            v,
+            cx,
+        );
+        let ign_f = self.fichas(Lista::IgnorarRede, v, cx);
+        let ign = Linha {
+            titulo: ign.titulo,
+            sub: ign.sub,
+            el: div().flex().flex_col().child(ign.el).child(ign_f).into_any_element(),
+        };
+        vec![
+            Bloco {
+                titulo: "Canal",
+                linhas: vec![canal, aceitar, nome, abrir],
+            },
+            Bloco {
+                titulo: "Sincronização",
+                linhas: vec![ign],
             },
         ]
     }

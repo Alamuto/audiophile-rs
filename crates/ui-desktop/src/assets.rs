@@ -7,6 +7,14 @@ use std::borrow::Cow;
 use gpui_kit::{AssetSource, Result, SharedString};
 
 const ICONES: &[(&str, &[u8])] = &[
+    ("icons/smartphone.svg", include_bytes!("../assets/icons/smartphone.svg")),
+    ("icons/laptop.svg", include_bytes!("../assets/icons/laptop.svg")),
+    ("icons/qr-code.svg", include_bytes!("../assets/icons/qr-code.svg")),
+    ("icons/copy.svg", include_bytes!("../assets/icons/copy.svg")),
+    ("icons/wifi.svg", include_bytes!("../assets/icons/wifi.svg")),
+    ("icons/wifi-off.svg", include_bytes!("../assets/icons/wifi-off.svg")),
+    ("icons/unplug.svg", include_bytes!("../assets/icons/unplug.svg")),
+    ("icons/circle-check.svg", include_bytes!("../assets/icons/circle-check.svg")),
     (
         "icons/message-square.svg",
         include_bytes!("../assets/icons/message-square.svg"),

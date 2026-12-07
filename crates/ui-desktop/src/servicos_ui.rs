@@ -174,7 +174,14 @@ impl Casca {
                 }
                 vec![e]
             }
-            Dialogo::ItemDeLista(l) => vec![novo(l.dica(), window, cx)],
+            Dialogo::ItemDeLista(l) => {
+                let e = novo(l.dica(), window, cx);
+                if *l == crate::config_ui::Lista::NomePc {
+                    let atual = self.motor.config().rede.nome;
+                    e.update(cx, |s, cx| s.set_value(atual, window, cx));
+                }
+                vec![e]
+            }
             Dialogo::Soulseek => {
                 let u = novo("Nome de usuário", window, cx);
                 let atual = self.motor.config().soulseek.usuario;

@@ -15,6 +15,7 @@ workspace = true
 
 [dependencies]
 engine = { path = "../engine" }
+sync = { path = "../sync" }
 core-audio = { path = "../core-audio" }
 core-store = { path = "../core-store" }
 core-model = { path = "../core-model" }

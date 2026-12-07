@@ -25,12 +25,13 @@ pub enum Secao {
     Servicos,
     Soulseek,
     Esteira,
+    Aparelhos,
     Sistema,
     Avancado,
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 9] = [
+    pub const TODAS: [Secao; 10] = [
         Secao::Aparencia,
         Secao::Colecao,
         Secao::Reproducao,
@@ -38,6 +39,7 @@ impl Secao {
         Secao::Servicos,
         Secao::Soulseek,
         Secao::Esteira,
+        Secao::Aparelhos,
         Secao::Sistema,
         Secao::Avancado,
     ];
@@ -51,6 +53,7 @@ impl Secao {
             Secao::Servicos => "Serviços",
             Secao::Soulseek => "Soulseek",
             Secao::Esteira => "Esteira",
+            Secao::Aparelhos => "Aparelhos",
             Secao::Sistema => "Sistema",
             Secao::Avancado => "Avançado",
         }
@@ -65,6 +68,7 @@ impl Secao {
             Secao::Servicos => "globe",
             Secao::Soulseek => "radio",
             Secao::Esteira => "workflow",
+            Secao::Aparelhos => "smartphone",
             Secao::Sistema => "app-window",
             Secao::Avancado => "wrench",
         }
@@ -79,6 +83,7 @@ impl Secao {
             Secao::Servicos => "Contas e downloads em segundo plano",
             Secao::Soulseek => "Conta, rede, pastas, transferências, conversas e avisos",
             Secao::Esteira => "Pastas, conferência, conversão, metadados e curadoria",
+            Secao::Aparelhos => "Canal, pareamento, nome do PC e o que não vai",
             Secao::Sistema => "Windows, bandeja e atalhos",
             Secao::Avancado => "Registros, dados e desempenho",
         }
@@ -119,6 +124,8 @@ pub enum Chave {
     Tela(&'static str),
     /// Opção da esteira, pelo nome do campo em `[esteira]` (R4.8).
     Esteira(&'static str),
+    /// Aparelhos novos podem parear pelo QR (`[rede] aceitar_pareamento`, R5.5).
+    AceitarPareamento,
 }
 
 impl Chave {
@@ -152,6 +159,7 @@ impl Chave {
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
             Chave::Esteira(k) => esteira_bool(&mut c.esteira.clone(), k).is_some_and(|b| *b),
+            Chave::AceitarPareamento => c.rede.aceitar_pareamento,
         }
     }
 
@@ -203,6 +211,7 @@ impl Chave {
                     *b = v;
                 }
             }
+            Chave::AceitarPareamento => c.rede.aceitar_pareamento = v,
         }
     }
 }
@@ -347,6 +356,10 @@ pub enum Lista {
     Separadores,
     NaoSeparar,
     Prefixos,
+    /// Pastas dos prontos que não vão aos aparelhos (`[rede] ignorar`).
+    IgnorarRede,
+    /// O nome do PC no aparelho (`[rede] nome`): um valor só, que o diálogo troca.
+    NomePc,
 }
 
 impl Lista {
@@ -355,6 +368,8 @@ impl Lista {
             Lista::Separadores => c.biblioteca.separadores_artista.clone(),
             Lista::NaoSeparar => c.biblioteca.nao_separar.clone(),
             Lista::Prefixos => c.biblioteca.prefixos_ordem.clone(),
+            Lista::IgnorarRede => c.rede.ignorar.clone(),
+            Lista::NomePc => [c.rede.nome.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
         }
     }
 
@@ -363,6 +378,7 @@ impl Lista {
             Lista::Separadores => &mut c.biblioteca.separadores_artista,
             Lista::NaoSeparar => &mut c.biblioteca.nao_separar,
             Lista::Prefixos => &mut c.biblioteca.prefixos_ordem,
+            Lista::IgnorarRede | Lista::NomePc => &mut c.rede.ignorar,
         }
     }
 
@@ -371,6 +387,8 @@ impl Lista {
             Lista::Separadores => "Novo separador de artistas",
             Lista::NaoSeparar => "Nome que nunca se separa",
             Lista::Prefixos => "Palavra ignorada ao ordenar",
+            Lista::IgnorarRede => "Pasta que não vai aos aparelhos",
+            Lista::NomePc => "Nome do PC nos aparelhos",
         }
     }
 
@@ -379,6 +397,8 @@ impl Lista {
             Lista::Separadores => "Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)",
             Lista::NaoSeparar => "O nome inteiro, como aparece: Simon & Garfunkel",
             Lista::Prefixos => "Uma palavra: The, Los, Os…",
+            Lista::IgnorarRede => "O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)",
+            Lista::NomePc => "Vazio usa o nome do computador",
         }
     }
 }
@@ -763,7 +783,12 @@ impl Casca {
                         v.remove(i);
                     }
                 });
-                self.carregar_colecao(cx);
+                if l == Lista::IgnorarRede {
+                    self.motor.sincronia_avaliar();
+                    self.aparelhos_recarregar(cx);
+                } else {
+                    self.carregar_colecao(cx);
+                }
             }
             AcaoConfig::Atalho(i) => self.abrir_dialogo_servico(Dialogo::Atalho(*i), window, cx),
             AcaoConfig::AtalhosPadrao => {
@@ -938,6 +963,8 @@ impl Casca {
             Chave::ObservarPastas => self.reiniciar_observador(),
             // a esteira recebe os ajustes novos (ou liga/desliga)
             Chave::Esteira(_) => self.esteira_aplicar(Ok(())),
+            // o servidor lê a configuração a cada pareamento; a tela mostra (ou esconde) o QR
+            Chave::AceitarPareamento => self.aparelhos_recarregar(cx),
             // o filtro e a lista de faixas são montados pela coleção: remonta
             Chave::BuscaAproximada | Chave::EsconderDuplicadas => self.carregar_colecao(cx),
             Chave::Tela(t) => {
@@ -1083,6 +1110,19 @@ impl Casca {
             Dialogo::Atalho(i) => (None, Some(*i)),
             _ => (None, None),
         }) {
+            Some((Some(Lista::NomePc), _)) => {
+                let texto = self
+                    .campos_servico
+                    .first()
+                    .map(|e| e.read(cx).value().trim().to_owned())
+                    .unwrap_or_default();
+                let _ = self.motor.mudar_config(|c| c.rede.nome = texto);
+                self.tocar_som(Som::Chegou);
+                self.fechar_dialogo(window, cx);
+                if self.motor.remoto().is_some() {
+                    self.avisar("O nome novo vale quando o canal religar", false);
+                }
+            }
             Some((Some(l), _)) => {
                 let texto = self
                     .campos_servico
@@ -1111,7 +1151,12 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| l.lista_mut(c).push(texto));
                 self.tocar_som(Som::Chegou);
                 self.fechar_dialogo(window, cx);
-                self.carregar_colecao(cx);
+                if l == Lista::IgnorarRede {
+                    self.motor.sincronia_avaliar();
+                    self.aparelhos_recarregar(cx);
+                } else {
+                    self.carregar_colecao(cx);
+                }
             }
             Some((_, Some(_))) => self.fechar_dialogo(window, cx),
             _ => {}

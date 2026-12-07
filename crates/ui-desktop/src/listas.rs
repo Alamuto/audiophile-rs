@@ -220,6 +220,8 @@ pub enum Dialogo {
     Atalho(usize),
     // R3.6: entrar no Soulseek
     Soulseek,
+    // R5.5: o que vai para um aparelho
+    Escolha(crate::aparelhos_ui::EditorEscolha),
 }
 
 /// Uma linha da playlist aberta.
@@ -736,6 +738,9 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. }) => self.fechar_dialogo(window, cx),
+            Some(Dialogo::Escolha(_)) => {
+                self.executar_aparelhos(&crate::aparelhos_ui::AcaoAparelhos::EscSalvar, window, cx)
+            }
             Some(_) => self.confirmar_servico(window, cx),
             None => {}
         }
