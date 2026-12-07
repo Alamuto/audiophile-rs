@@ -194,11 +194,13 @@ fun CartaoArtista(c: Colecao, i: Int, largura: Dp, aoAbrir: () -> Unit) {
 }
 
 /** Uma prateleira horizontal com título, como as do Início. Some se estiver vazia. */
-fun LazyListScope.prateleira(titulo: String, itens: List<Int>, item: @Composable (Int) -> Unit) {
+fun LazyListScope.prateleira(titulo: String, itens: List<Int>, aoSegurar: (() -> Unit)? = null, item: @Composable (Int) -> Unit) {
     if (itens.isEmpty()) return
     item(key = "prat-$titulo") {
         Column(Modifier.padding(top = Tokens.x6)) {
-            Texto(titulo, Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4))
+            // segurar o título abre as opções da seção (pôr no topo, esconder)
+            val m = if (aoSegurar != null) Modifier.toque(1f, titulo, aoSegurar) {} else Modifier
+            Texto(titulo, Tokens.tipoTitle2, modifier = m.padding(horizontal = Tokens.x4))
             Spacer(Modifier.height(Tokens.x3))
             LazyRow(
                 contentPadding = PaddingValues(horizontal = Tokens.x4),

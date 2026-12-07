@@ -135,6 +135,10 @@ class Preferencias(ctx: Context) {
     var enviarEstatisticas by bool("enviar_estatisticas", true)
     var enviarPlaylists by bool("enviar_playlists", true)
 
+    // ── Início (R7.4): ordem das seções e as escondidas ──
+    var inicioOrdem by lista("inicio_ordem", emptyList())
+    var inicioOcultas by lista("inicio_ocultas", emptyList())
+
     // ── Interface (novas) ──
     var tato by bool("tato", true)
     var sons by bool("sons", false)

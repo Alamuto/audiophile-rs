@@ -128,6 +128,7 @@ impl Casca {
     }
 
     pub(super) fn tela_inicio(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        use crate::inicio_ui::{AcaoInicio, FILTROS, filtro_aceita};
         let hora = chrono_hora();
         let saudacao = match hora {
             5..=11 => "Bom dia",
@@ -135,6 +136,7 @@ impl Casca {
             _ => "Boa noite",
         };
         let util = (largura - 72.0 - 16.0).max(320.0);
+        let editando = self.inicio_editando;
         let botao = self.botao(
             "tocar_tudo",
             Some("shuffle"),
@@ -144,6 +146,15 @@ impl Casca {
             cx,
             Acao::TocarTudo,
         );
+        let b_editar = self.botao(
+            "inicio_editar",
+            Some(if editando { "check" } else { "sliders-horizontal" }),
+            if editando { "Pronto" } else { "Personalizar" },
+            false,
+            v,
+            cx,
+            Acao::Inicio(AcaoInicio::Editar),
+        );
         let topo = div()
             .flex()
             .items_end()
@@ -151,104 +162,374 @@ impl Casca {
             .gap(px(16.0))
             .child(Self::cabecalho(
                 saudacao,
-                if self.atual.is_some() {
+                if editando {
+                    "Mude a ordem com as setas, esconda o que não quer ver e adicione da sua biblioteca."
+                } else if self.atual.is_some() {
                     "Continue de onde parou, ou escolha outra coisa."
                 } else {
                     "O que tocou há pouco, o que você mais ouve e o que está esquecido."
                 },
                 v,
             ))
-            .child(botao);
-        let mut corpo = div().flex().flex_col().gap(px(34.0)).pb(px(40.0));
-        corpo = corpo.child(Self::entrar(topo, 0, p));
+            .child(div().flex().gap(px(8.0)).child(b_editar).child(botao));
+
+        // pílulas de filtro
+        let filtro = self.inicio_filtro;
+        let mut pilulas = div().flex().gap(px(8.0));
+        for (i, (chave, nome, icone)) in FILTROS.iter().enumerate() {
+            let ativa = *chave == filtro;
+            let hk = format!("h_ini_f{i}");
+            let h = self.v(&hk, 0.0);
+            pilulas = pilulas.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("ini_filtro", i))
+                    .h(px(32.0))
+                    .px(px(14.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .font_weight(peso(if ativa { 600.0 } else { 500.0 }))
+                    .bg(if ativa { v.ac() } else { hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.05 * h)) })
+                    .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
+                    .when(!icone.is_empty(), |d| d.child(ico(icone, 14.0, if ativa { V::h(v.sobre) } else { v.fraco() })))
+                    .child(*nome)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&Acao::Inicio(AcaoInicio::Filtro(chave)), w, cx);
+                    })),
+            );
+        }
+
+        let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
+        corpo = corpo.child(Self::entrar(div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas), 0, p));
         let mut n = 1;
 
-        if let Some(cn) = self.cartao_continuar(v, cx) {
-            corpo = corpo.child(Self::entrar(div().child(cn), n, p));
-            n += 1;
-        }
-
-        let Some(pr) = self.prateleiras() else {
-            return corpo.child(Self::entrar(self.numeros_colecao(v), n, p));
-        };
-
+        let pr = self.prateleiras();
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
-        // um álbum aparece numa prateleira só (o hover e o id do cartão são por álbum)
         let mut usados = std::collections::HashSet::new();
-        let mut tirar = |l: &[usize]| -> Vec<usize> {
-            l.iter().copied().filter(|a| usados.insert(*a)).take(cols).collect()
-        };
-
-        if !pr.faixas_recentes.is_empty() {
-            let el = self.faixas_recentes(&pr.faixas_recentes, util, v, cx);
-            corpo = corpo.child(Self::entrar(Self::prateleira("Tocadas há pouco", None, el, v), n, p));
-            n += 1;
-        }
-        let recentes = tirar(&pr.albuns_recentes);
-        if !recentes.is_empty() {
-            let el = self.linha_albuns(&recentes, w, v, cx);
-            corpo = corpo.child(Self::entrar(Self::prateleira("Álbuns que você ouviu", None, el, v), n, p));
-            n += 1;
-        }
-        if !pr.artistas.is_empty() {
-            let el = self.linha_artistas(&pr.artistas, cols, w, v, cx);
-            let titulo = if self.colecao.as_ref().is_some_and(|c| c.faixas.iter().any(|f| f.tocada_vezes > 0)) {
-                "Artistas que você mais ouve"
-            } else {
-                "Artistas da sua coleção"
-            };
-            corpo = corpo.child(Self::entrar(Self::prateleira(titulo, None, el, v), n, p));
-            n += 1;
-        }
-        if let Some((g, l)) = &pr.genero {
-            let l = tirar(l);
-            if !l.is_empty() {
-                let nome = self.colecao.as_ref().map(|c| c.generos[*g].nome.clone()).unwrap_or_default();
-                let el = self.linha_albuns(&l, w, v, cx);
-                corpo = corpo.child(Self::entrar(
-                    Self::prateleira(
-                        &format!("Porque você ouve {nome}"),
-                        Some("Do seu gênero favorito, os que menos tocaram"),
-                        el,
-                        v,
-                    ),
-                    n,
-                    p,
-                ));
-                n += 1;
+        let ocultas = self.motor.config().interface.inicio_ocultas.clone();
+        let ordem = self.ordem_inicio();
+        let total = ordem.len();
+        for (pos, chave) in ordem.into_iter().enumerate() {
+            let oculta = ocultas.contains(&chave);
+            if (oculta && !editando) || !filtro_aceita(filtro, &chave) {
+                continue;
             }
-        }
-        let chegaram = tirar(&pr.chegaram);
-        if !chegaram.is_empty() {
-            let el = self.linha_albuns(&chegaram, w, v, cx);
-            corpo = corpo.child(Self::entrar(Self::prateleira("Chegaram há pouco", None, el, v), n, p));
+            let Some((titulo, sub, el, rola)) = self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, v, cx)
+            else {
+                continue;
+            };
+            // o cartão "continue" já diz o que é: fora do modo personalizar, sem título
+            let s = if chave == "continuar" && !editando {
+                el
+            } else {
+                self.prateleira_inicio(&chave, &titulo, sub.as_deref(), el, rola, oculta, editando, pos, total, v, cx)
+            };
+            corpo = corpo.child(Self::entrar(s, n, p));
             n += 1;
         }
-        let mais = tirar(&pr.mais_tocados);
-        if !mais.is_empty() {
-            let el = self.linha_albuns(&mais, w, v, cx);
-            corpo = corpo.child(Self::entrar(Self::prateleira("Seus mais tocados", None, el, v), n, p));
-            n += 1;
+        if editando {
+            let b = self.botao(
+                "inicio_adicionar",
+                Some("plus"),
+                "Adicionar da biblioteca",
+                false,
+                v,
+                cx,
+                Acao::Inicio(AcaoInicio::MenuAdicionar),
+            );
+            corpo = corpo.child(Self::entrar(div().flex().child(b), n, p));
         }
-        let rd = tirar(&pr.redescobrir);
-        if !rd.is_empty() {
-            let el = self.linha_albuns(&rd, w, v, cx);
-            corpo = corpo.child(Self::entrar(
-                Self::prateleira("Para redescobrir", Some("Na coleção, mas quase nunca tocados · muda a cada dia"), el, v),
-                n,
-                p,
-            ));
-            n += 1;
-        }
-        corpo = corpo.child(Self::entrar(self.numeros_colecao(v), n, p));
         div().size_full().image_cache(self.capas_lru.clone()).child(
             div()
                 .id("inicio_rolagem")
                 .size_full()
                 .overflow_y_scroll()
+                .track_scroll(&self.rolagem_inicio_v)
                 .child(corpo),
         )
+    }
+
+    /// Monta uma seção do Início: título, subtítulo, conteúdo e se rola de lado (carrossel).
+    #[allow(clippy::too_many_arguments)]
+    fn secao_inicio(
+        &mut self,
+        chave: &str,
+        pr: Option<&Prateleiras>,
+        usados: &mut std::collections::HashSet<usize>,
+        cols: usize,
+        w: f32,
+        util: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Option<(String, Option<String>, Div, bool)> {
+        const NO_CARROSSEL: usize = 18;
+        let mut tirar = |l: &[usize]| -> Vec<usize> {
+            l.iter().copied().filter(|a| usados.insert(*a)).take(NO_CARROSSEL).collect()
+        };
+        let album_linha = |me: &mut Self, l: Vec<usize>, cx: &mut Context<Self>| -> Option<Div> {
+            (!l.is_empty()).then(|| me.linha_albuns(&l, w, v, cx))
+        };
+        let s = |x: &str| x.to_owned();
+        match chave {
+            "continuar" => {
+                let c = self.cartao_continuar(v, cx)?;
+                Some((s("Continue de onde parou"), None, div().child(c), false))
+            }
+            "numeros" => Some((s("Sua coleção"), None, self.numeros_colecao(v), false)),
+            "recentes" => {
+                let pr = pr?;
+                (!pr.faixas_recentes.is_empty()).then(|| {
+                    let l = pr.faixas_recentes.clone();
+                    (s("Tocadas há pouco"), None, self.faixas_recentes(&l, util, v, cx), false)
+                })
+            }
+            "albuns_ouvidos" => {
+                let l = tirar(&pr?.albuns_recentes);
+                album_linha(self, l, cx).map(|e| (s("Álbuns que você ouviu"), None, e, true))
+            }
+            "artistas" => {
+                let pr = pr?;
+                (!pr.artistas.is_empty()).then(|| {
+                    let titulo = if self.colecao.as_ref().is_some_and(|c| c.faixas.iter().any(|f| f.tocada_vezes > 0)) {
+                        "Artistas que você mais ouve"
+                    } else {
+                        "Artistas da sua coleção"
+                    };
+                    let nomes = pr.artistas.clone();
+                    (s(titulo), None, self.linha_artistas(&nomes, NO_CARROSSEL, w, v, cx), true)
+                })
+            }
+            "genero" => {
+                let (g, l) = pr?.genero.clone()?;
+                let l = tirar(&l);
+                let nome = self.colecao.as_ref().map(|c| c.generos[g].nome.clone()).unwrap_or_default();
+                album_linha(self, l, cx).map(|e| {
+                    (format!("Porque você ouve {nome}"), Some(s("Do seu gênero favorito, os que menos tocaram")), e, true)
+                })
+            }
+            "chegaram" => {
+                let l = tirar(&pr?.chegaram);
+                album_linha(self, l, cx).map(|e| (s("Chegaram há pouco"), None, e, true))
+            }
+            "mais_tocados" => {
+                let l = tirar(&pr?.mais_tocados);
+                album_linha(self, l, cx).map(|e| (s("Seus mais tocados"), None, e, true))
+            }
+            "redescobrir" => {
+                let l = tirar(&pr?.redescobrir);
+                album_linha(self, l, cx).map(|e| {
+                    (s("Para redescobrir"), Some(s("Na coleção, mas quase nunca tocados · muda a cada dia")), e, true)
+                })
+            }
+            "playlists" => {
+                let ids: Vec<i64> = self.listas.playlists.iter().map(|p| p.id).take(NO_CARROSSEL).collect();
+                (!ids.is_empty()).then(|| (s("Suas playlists"), None, self.linha_playlists(&ids, w, v, cx), true))
+            }
+            k if k.starts_with("pl:") => {
+                let id: i64 = k[3..].parse().ok()?;
+                let nome = self.listas.playlist(id)?.nome.clone();
+                let caminhos = self.motor.com_banco(|b| b.faixas_da_playlist(id)).ok()?;
+                let mut vistos = std::collections::HashSet::new();
+                let c = self.colecao.clone()?;
+                let albuns: Vec<usize> = caminhos
+                    .iter()
+                    .filter_map(|cm| self.listas.por_caminho.get(cm).copied())
+                    .map(|fi| c.faixas[fi].album_idx)
+                    .filter(|a| vistos.insert(*a))
+                    .take(NO_CARROSSEL)
+                    .collect();
+                album_linha(self, albuns, cx).map(|e| (nome, Some(s("Da sua playlist")), e, true))
+            }
+            k if k.starts_with("ge:") => {
+                let c = self.colecao.clone()?;
+                let g = c.generos.iter().find(|g| g.nome == k[3..])?;
+                let l: Vec<usize> = g.albuns.iter().copied().take(NO_CARROSSEL).collect();
+                album_linha(self, l, cx).map(|e| (g.nome.clone(), Some(s("Gênero")), e, true))
+            }
+            k if k.starts_with("ar:") => {
+                let c = self.colecao.clone()?;
+                let nome = &k[3..];
+                let l: Vec<usize> = (0..c.albuns.len())
+                    .filter(|&a| c.albuns[a].artista.eq_ignore_ascii_case(nome))
+                    .take(NO_CARROSSEL)
+                    .collect();
+                album_linha(self, l, cx).map(|e| (nome.to_owned(), Some(s("Artista")), e, true))
+            }
+            _ => {
+                let _ = cols;
+                None
+            }
+        }
+    }
+
+    /// Cartões de playlist (capa empilhada com o mosaico, nome, quantas faixas).
+    fn linha_playlists(&mut self, ids: &[i64], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let mut d = div().flex().gap(px(VAO));
+        for &id in ids {
+            let Some(pl) = self.listas.playlist(id).cloned() else { continue };
+            let capas = self.listas.capas.get(&id).cloned().unwrap_or_default();
+            let inteligente = !pl.regras.trim().is_empty();
+            let chave = format!("h_ini_pl{id}");
+            let h = self.v(&chave, 0.0);
+            let mosaico = self.mosaico_capas(capas, inteligente, w, v, cx);
+            let sub = if inteligente {
+                "Playlist inteligente".to_owned()
+            } else {
+                format!("Playlist · {}", crate::listas::plural_faixas(pl.faixas))
+            };
+            d = d.child(
+                div()
+                    .id(("ini_pl", id as usize))
+                    .w(px(w))
+                    .flex_none()
+                    .flex()
+                    .flex_col()
+                    .gap(px(8.0))
+                    .cursor_pointer()
+                    .child(div().relative().top(px(-4.0 * h)).child(mosaico))
+                    .child(
+                        tipo(div(), t().tipo.body)
+                            .font_weight(peso(600.0))
+                            .truncate()
+                            .text_color(hsla(cor::misturar(v.p.text, v.acento, 0.6 * h)))
+                            .child(pl.nome.clone()),
+                    )
+                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).truncate().child(sub))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        let lugar = crate::abas::Lugar { tela: Tela::Playlists, detalhe: None, playlist: Some(id) };
+                        me.executar(&Acao::AbrirLugar(lugar), w, cx);
+                    })),
+            );
+        }
+        d
+    }
+
+    /// O cabeçalho de uma seção do Início com as setas do carrossel e, no modo de personalizar, os
+    /// controles de subir, descer, esconder e tirar.
+    #[allow(clippy::too_many_arguments)]
+    fn prateleira_inicio(
+        &mut self,
+        chave: &str,
+        titulo: &str,
+        sub: Option<&str>,
+        conteudo: Div,
+        rola: bool,
+        oculta: bool,
+        editando: bool,
+        pos: usize,
+        total: usize,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        use crate::inicio_ui::AcaoInicio;
+        let k = chave.to_owned();
+        let mut acoes = div().flex().items_center().gap(px(4.0));
+        let botao = |me: &mut Self, id: String, icone: &'static str, dica: &'static str, a: AcaoInicio, cx: &mut Context<Self>| {
+            let hk = format!("h_{id}");
+            let h = me.v(&hk, 0.0);
+            div()
+                .id(SharedString::from(id))
+                .size(px(32.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .cursor_pointer()
+                .bg(hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.06 + 0.06 * h)))
+                .child(ico(icone, 16.0, v.texto()))
+                .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Inicio(a.clone()), w, cx)))
+        };
+        if editando {
+            if pos > 0 {
+                acoes = acoes.child(botao(self, format!("ini_sobe_{k}"), "chevron-up", "Subir", AcaoInicio::Mover(k.clone(), -1), cx));
+            }
+            if pos + 1 < total {
+                acoes = acoes.child(botao(self, format!("ini_desce_{k}"), "chevron-down", "Descer", AcaoInicio::Mover(k.clone(), 1), cx));
+            }
+            acoes = acoes.child(botao(
+                self,
+                format!("ini_olho_{k}"),
+                if oculta { "eye" } else { "eye-off" },
+                if oculta { "Mostrar no Início" } else { "Esconder do Início" },
+                AcaoInicio::Alternar(k.clone()),
+                cx,
+            ));
+            if k.contains(':') {
+                acoes = acoes.child(botao(self, format!("ini_tirar_{k}"), "x", "Tirar do Início", AcaoInicio::Tirar(k.clone()), cx));
+            }
+        } else {
+            if rola {
+                acoes = acoes
+                    .child(botao(self, format!("ini_esq_{k}"), "chevron-left", "Voltar", AcaoInicio::Rolar(k.clone(), -1), cx))
+                    .child(botao(self, format!("ini_dir_{k}"), "chevron-right", "Avançar", AcaoInicio::Rolar(k.clone(), 1), cx));
+            }
+            acoes = acoes.child(botao(self, format!("ini_mais_{k}"), "ellipsis", "Opções da seção", AcaoInicio::MenuSecao(k.clone()), cx));
+        }
+        let corpo: AnyElement = if rola && !editando {
+            let alca = self.rolagem_inicio(&k);
+            div()
+                .id(SharedString::from(format!("ini_car_{k}")))
+                .w_full()
+                .overflow_x_scroll()
+                .track_scroll(&alca)
+                .child(conteudo)
+                .into_any_element()
+        } else if editando {
+            div().w_full().overflow_hidden().h(px(96.0)).opacity(if oculta { 0.35 } else { 0.8 }).child(conteudo).into_any_element()
+        } else {
+            div().w_full().overflow_hidden().child(conteudo).into_any_element()
+        };
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(14.0))
+            .when(editando, |d| {
+                d.p(px(16.0))
+                    .rounded(px(t().raio.card))
+                    .border_1()
+                    .border_color(if oculta { v.borda() } else { v.ac_a(0.35) })
+            })
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .items_baseline()
+                            .gap(px(10.0))
+                            .child(
+                                tipo(div(), t().tipo.title2)
+                                    .text_color(if oculta { v.tenue() } else { v.texto() })
+                                    .child(titulo.to_owned()),
+                            )
+                            .when_some(sub, |d, s| {
+                                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s.to_owned()))
+                            })
+                            .when(oculta, |d| d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("escondida"))),
+                    )
+                    .child(acoes),
+            )
+            .child(corpo)
     }
 
     pub(super) fn prateleira(titulo: &str, sub: Option<&str>, conteudo: impl IntoElement, v: &V) -> Div {
@@ -272,7 +553,7 @@ impl Casca {
     pub(super) fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &a in albuns {
-            d = d.child(self.cartao_album(a, w, v, cx));
+            d = d.child(self.cartao_album(a, w, v, cx).flex_none());
         }
         d
     }
@@ -290,6 +571,7 @@ impl Casca {
                 div()
                     .id(("ini_art", i))
                     .w(px(w))
+                    .flex_none()
                     .flex()
                     .flex_col()
                     .items_center()

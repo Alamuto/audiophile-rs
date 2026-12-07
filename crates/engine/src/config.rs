@@ -195,6 +195,12 @@ pub struct Interface {
     pub secoes_recolhidas: Vec<String>,
     /// O que está fixado no topo da Biblioteca (R7.2): `pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`.
     pub fixados: Vec<String>,
+    /// R7.4: a ordem das seções do Início (vazia = a padrão). Chaves fixas (`continuar`, `recentes`,
+    /// `albuns_ouvidos`, `artistas`, `genero`, `playlists`, `chegaram`, `mais_tocados`, `redescobrir`,
+    /// `numeros`) e as que o usuário põe da biblioteca (`pl:ID`, `ge:NOME`, `ar:NOME`).
+    pub inicio_ordem: Vec<String>,
+    /// Seções do Início escondidas.
+    pub inicio_ocultas: Vec<String>,
     /// Botão "parar" na barra de reprodução.
     pub botao_parar: bool,
     /// O acento quando a capa não dá cor (ou a cor da capa está desligada): vazio = o do tema,
@@ -328,6 +334,8 @@ impl Default for Interface {
             telas_ocultas: Vec::new(),
             secoes_recolhidas: vec!["albuns".into(), "artistas".into(), "generos".into()],
             fixados: Vec::new(),
+            inicio_ordem: Vec::new(),
+            inicio_ocultas: Vec::new(),
             botao_parar: false,
             acento: String::new(),
             tamanho_texto: 1.0,

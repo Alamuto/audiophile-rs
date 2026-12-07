@@ -303,6 +303,8 @@ pub enum Acao {
     AbrirLugar(crate::abas::Lugar),
     // R7.3
     Barra(crate::barra_ui::AcaoBarra),
+    // R7.4
+    Inicio(crate::inicio_ui::AcaoInicio),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -577,6 +579,12 @@ pub struct Casca {
     pub radio: Option<crate::barra_ui::Radio>,
     pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
     pub letra_flutuante: bool,
+    /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
+    pub inicio_editando: bool,
+    pub inicio_filtro: &'static str,
+    pub rolagens_inicio: HashMap<String, ScrollHandle>,
+    pub rolagem_inicio_v: ScrollHandle,
+    pub mouse: (f32, f32),
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -928,6 +936,11 @@ impl Casca {
             radio: None,
             onda: None,
             letra_flutuante: false,
+            inicio_editando: false,
+            inicio_filtro: "tudo",
+            rolagens_inicio: HashMap::new(),
+            rolagem_inicio_v: ScrollHandle::new(),
+            mouse: (0.0, 0.0),
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1404,6 +1417,10 @@ impl Casca {
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
             Acao::Aba(a) => self.executar_aba(a, window, cx),
             Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),
+            Acao::Inicio(a) => {
+                self.fechar_menu();
+                self.executar_inicio(a, window, cx);
+            }
             Acao::Barra(a) => {
                 self.fechar_menu();
                 self.executar_barra(a, window, cx);

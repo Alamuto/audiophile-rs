@@ -273,6 +273,16 @@ impl Casca {
         // capturas da R4.8: `esteira:ID` (o detalhe do pedido; `esteira+:ID` com o Soulseek de exemplo)
         // e `config_esteira` (a seção das configurações)
         // R7.3: `letra_flut` mostra a letra flutuante; `radio` liga a rádio da faixa atual; `barra_mais` abre o "Mais"
+        // R7.4: `inicio_editar` abre o Início no modo personalizar; `inicio_albuns` com a pílula Álbuns
+        if qual == "inicio_editar" || qual == "inicio_albuns" {
+            self.tela = Tela::Inicio;
+            if qual == "inicio_editar" {
+                self.inicio_editando = true;
+            } else {
+                self.inicio_filtro = "albuns";
+            }
+            return;
+        }
         if qual == "letra_flut" {
             self.letra_flutuante = true;
             return;
@@ -1152,7 +1162,7 @@ impl Casca {
     }
 
     /// O mosaico a partir das capas já escolhidas (miniaturas da lista e cabeça da playlist).
-    fn mosaico_capas(
+    pub(super) fn mosaico_capas(
         &mut self,
         capas: Vec<String>,
         inteligente: bool,

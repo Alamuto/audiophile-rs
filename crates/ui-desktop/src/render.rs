@@ -1924,6 +1924,7 @@ impl Render for Casca {
             // Ctrl+clique abre o lugar numa aba nova (R7.2): marcado antes de qualquer peça tratar o clique
             .capture_any_mouse_down(cx.listener(|me, ev: &MouseDownEvent, _, _| {
                 me.marcar_ctrl_clique(ev.modifiers.control && ev.button == MouseButton::Left);
+                me.mouse = (f32::from(ev.position.x), f32::from(ev.position.y));
             }))
             .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
             .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))

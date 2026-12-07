@@ -17,10 +17,17 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,9 +49,49 @@ private fun saudacao(): String =
         else -> "Boa noite"
     }
 
+/** As seções fixas do Início, na ordem padrão (R7.4); o usuário reordena, esconde e põe da biblioteca (`pl:`, `ge:`, `ar:`). */
+val PADRAO_INICIO = listOf("atalhos", "recentes", "do_pc", "seu_ano", "playlists", "adicionados", "artistas", "mais_tocados", "redescobrir", "hires", "generos", "resumo")
+
+private val NOMES_INICIO = mapOf(
+    "atalhos" to "Atalhos", "recentes" to "Tocados recentemente", "do_pc" to "Chegou do PC", "seu_ano" to "Seu ano em música",
+    "playlists" to "Suas playlists", "adicionados" to "Adicionados recentemente", "artistas" to "Seus artistas", "mais_tocados" to "Mais tocados",
+    "redescobrir" to "Para redescobrir", "hires" to "Em alta resolução", "generos" to "Mais dos seus gêneros", "resumo" to "Números da coleção",
+)
+
+/** A ordem guardada completada com as seções padrão que faltam (perto de onde ficam na ordem padrão). */
+fun ordemInicio(guardada: List<String>): List<String> {
+    val o = guardada.toMutableList()
+    for ((i, k) in PADRAO_INICIO.withIndex()) {
+        if (k in o) continue
+        val antes = PADRAO_INICIO.take(i).lastOrNull { it in o }
+        o.add(antes?.let { o.indexOf(it) + 1 } ?: 0, k)
+    }
+    return o
+}
+
+private fun filtroAceita(f: String, k: String) =
+    when (f) {
+        "albuns" -> k in setOf("recentes", "do_pc", "adicionados", "mais_tocados", "redescobrir", "hires", "generos") || k.startsWith("ge:") || k.startsWith("ar:")
+        "artistas" -> k == "artistas" || k.startsWith("ar:")
+        "playlists" -> k == "playlists" || k.startsWith("pl:")
+        else -> true
+    }
+
+private fun nomeSecao(c: Colecao, k: String): String =
+    when {
+        k.startsWith("pl:") -> estado.playlists.firstOrNull { it.id.toString() == k.drop(3) }?.nome ?: "Playlist"
+        k.startsWith("ge:") || k.startsWith("ar:") -> k.drop(3)
+        else -> NOMES_INICIO[k] ?: k
+    }
+
 @Composable
 fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     val lista = rememberLazyListState()
+    val p = estado.prefs
+    var filtro by remember { mutableStateOf("tudo") }
+    var personalizar by remember { mutableStateOf(false) }
+    var menuSecao by remember { mutableStateOf<String?>(null) }
+    val ordem = ordemInicio(p.inicioOrdem)
     // um véu do acento no topo, que acompanha a capa que toca
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to acento.copy(alpha = 0.22f), 0.35f to cores.bg))) {
         LazyColumn(Modifier.fillMaxSize(), lista, contentPadding = pad) {
@@ -55,7 +102,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 ) {
                     Texto(saudacao(), Tokens.tipoTitle1, modifier = Modifier.weight(1f))
                     SeloPc(nav)
-                    BotaoIcone(Icones.chartBar, "Suas estatísticas") { nav.abrir(Tela.Estatisticas) }
+                    BotaoIcone(Icones.slidersHorizontal, "Personalizar o Início") { personalizar = true }
                     BotaoIcone(Icones.settings, "Configurações") { nav.abrir(Tela.Configuracoes) }
                 }
             }
@@ -64,28 +111,149 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 item(key = "vazio") { SemMusica() }
                 return@LazyColumn
             }
-            item(key = "atalhos") { Atalhos(c, nav) }
-            prateleira("Tocados recentemente", c.albunsRecentes.take(12)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-            val doPc = c.albunsNovos.filter { c.albuns[it].faixas.firstOrNull()?.let { f -> c.faixas[f.toInt()].caminho.startsWith(estado.pastaSync) } == true }
-            prateleira("Chegou do PC", doPc.take(16)) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
-            item(key = "seu-ano") { CartaoSeuAno(nav) }
-            prateleira("Adicionados recentemente", c.albunsNovos.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-            prateleira("Seus artistas", c.artistasPrincipais.take(16)) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
-            prateleira("Mais tocados", c.albunsMaisTocados.take(16)) {
-                CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), "vez", "vezes")) { nav.abrir(Tela.Album(it)) }
+            item(key = "pilulas") {
+                LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x2), modifier = Modifier.padding(top = Tokens.x2)) {
+                    items(listOf("tudo" to "Tudo", "albuns" to "Álbuns", "artistas" to "Artistas", "playlists" to "Playlists")) { (k, nome) -> Chip(nome, filtro == k) { filtro = k } }
+                }
             }
-            prateleira("Para redescobrir", c.albunsEsquecidos.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-            prateleira("Em alta resolução", c.albunsHiRes.take(16)) {
-                CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) }
+            val segurar = { k: String -> { menuSecao = k } }
+            for (k in ordem) {
+                if (k in p.inicioOcultas || !filtroAceita(filtro, k)) continue
+                secaoInicio(c, nav, k, segurar(k))
             }
-            // uma prateleira por gênero, dos três que você mais ouve
-            for (g in c.generosMaisOuvidos.take(3)) {
-                val nome = c.info.generos[g].nome
-                val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct().sortedByDescending { c.albuns[it].tocadas }
-                prateleira("Mais de $nome", albuns.take(16)) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            item(key = "personalizar") {
+                Row(Modifier.fillMaxWidth().padding(top = Tokens.x6), horizontalArrangement = Arrangement.Center) {
+                    Chip("Personalizar o Início", false) { personalizar = true }
+                }
             }
-            item(key = "resumo") { Resumo(c) }
         }
+    }
+    if (personalizar) FolhaPersonalizarInicio(c) { personalizar = false }
+    menuSecao?.let { k ->
+        Folha({ menuSecao = null }) {
+            Texto(nomeSecao(c, k), Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+            LinhaMenu(Icones.pin, "Pôr no topo") { p.inicioOrdem = listOf(k) + ordem.filter { it != k }; menuSecao = null }
+            LinhaMenu(Icones.eyeOff, "Esconder do Início") { p.inicioOcultas = p.inicioOcultas + k; menuSecao = null }
+            if (':' in k) LinhaMenu(Icones.x, "Tirar do Início") { p.inicioOrdem = ordem.filter { it != k }; menuSecao = null }
+            LinhaMenu(Icones.slidersHorizontal, "Personalizar o Início") { menuSecao = null; personalizar = true }
+        }
+    }
+}
+
+private fun LazyListScope.secaoInicio(c: Colecao, nav: Navegacao, k: String, segurar: () -> Unit) {
+    when {
+        k == "atalhos" -> item(key = "atalhos") { Atalhos(c, nav) }
+        k == "recentes" -> prateleira("Tocados recentemente", c.albunsRecentes.take(12), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "do_pc" -> {
+            val doPc = c.albunsNovos.filter { c.albuns[it].faixas.firstOrNull()?.let { f -> c.faixas[f.toInt()].caminho.startsWith(estado.pastaSync) } == true }
+            prateleira("Chegou do PC", doPc.take(16), segurar) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
+        }
+        k == "seu_ano" -> item(key = "seu-ano") { CartaoSeuAno(nav) }
+        k == "playlists" -> {
+            val pls = estado.playlists
+            if (pls.isNotEmpty()) {
+                prateleira("Suas playlists", pls.indices.take(16).toList(), segurar) { i ->
+                    val pl = pls[i]
+                    CartaoPlaylist(c, pl.nome, pl.faixas, 140.dp) { nav.abrir(Tela.Playlist(pl.id)) }
+                }
+            }
+        }
+        k == "adicionados" -> prateleira("Adicionados recentemente", c.albunsNovos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "artistas" -> prateleira("Seus artistas", c.artistasPrincipais.take(16), segurar) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
+        k == "mais_tocados" -> prateleira("Mais tocados", c.albunsMaisTocados.take(16), segurar) {
+            CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), "vez", "vezes")) { nav.abrir(Tela.Album(it)) }
+        }
+        k == "redescobrir" -> prateleira("Para redescobrir", c.albunsEsquecidos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "hires" -> prateleira("Em alta resolução", c.albunsHiRes.take(16), segurar) { CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) } }
+        k == "generos" -> for (g in c.generosMaisOuvidos.take(3)) {
+            // uma prateleira por gênero, dos três que você mais ouve
+            val nome = c.info.generos[g].nome
+            val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct().sortedByDescending { c.albuns[it].tocadas }
+            prateleira("Mais de $nome", albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        }
+        k == "resumo" -> item(key = "resumo") { Resumo(c) }
+        k.startsWith("pl:") -> {
+            val pl = estado.playlists.firstOrNull { it.id.toString() == k.drop(3) } ?: return
+            val albuns = pl.faixas.mapNotNull { c.porCaminho[it]?.let { f -> c.faixas[f].album.toInt() } }.distinct()
+            prateleira(pl.nome, albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        }
+        k.startsWith("ge:") -> {
+            val g = c.info.generos.indexOfFirst { it.nome == k.drop(3) }
+            if (g < 0) return
+            val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct()
+            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        }
+        k.startsWith("ar:") -> {
+            val albuns = c.albuns.indices.filter { c.albuns[it].artista.equals(k.drop(3), ignoreCase = true) }
+            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        }
+    }
+}
+
+/** "Personalizar o Início": ligar e desligar, mudar a ordem e pôr seções da biblioteca. */
+@Composable
+private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
+    val p = estado.prefs
+    var adicionar by remember { mutableStateOf(false) }
+    Folha(aoFechar, cheia = true) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
+            Texto("Personalizar o Início", Tokens.tipoTitle2, modifier = Modifier.weight(1f))
+            Chip("Pronto", true, aoFechar)
+        }
+        Texto("Toque para mostrar ou esconder; as setas mudam a ordem.", Tokens.tipoCaption, cores.textMuted, modifier = Modifier.padding(horizontal = Tokens.x4))
+        Spacer(Modifier.height(Tokens.x2))
+        val ordem = ordemInicio(p.inicioOrdem)
+        LazyColumn(Modifier.weight(1f, fill = false)) {
+            items(ordem.size, key = { ordem[it] }) { n ->
+                val k = ordem[n]
+                val visivel = k !in p.inicioOcultas
+                Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(if (visivel) Icones.eye else Icones.eyeOff, null, Modifier.size(20.dp).toque(0.9f, if (visivel) "Esconder" else "Mostrar") {
+                        p.inicioOcultas = if (visivel) p.inicioOcultas + k else p.inicioOcultas - k
+                    }, tint = if (visivel) acento else cores.textFaint)
+                    Spacer(Modifier.width(Tokens.x3))
+                    Texto(nomeSecao(c, k), Tokens.tipoBody, if (visivel) cores.text else cores.textFaint, modifier = Modifier.weight(1f))
+                    if (n > 0) BotaoIcone(Icones.chevronUp, "Subir", cores.textMuted, 20.dp) {
+                        val l = ordem.toMutableList(); l.add(n - 1, l.removeAt(n)); p.inicioOrdem = l
+                    }
+                    if (n < ordem.lastIndex) BotaoIcone(Icones.chevronDown, "Descer", cores.textMuted, 20.dp) {
+                        val l = ordem.toMutableList(); l.add(n + 1, l.removeAt(n)); p.inicioOrdem = l
+                    }
+                    if (':' in k) BotaoIcone(Icones.x, "Tirar", cores.textMuted, 20.dp) { p.inicioOrdem = ordem.filter { it != k } }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(Tokens.x4), horizontalArrangement = Arrangement.Center) {
+            Chip("+ Adicionar da biblioteca", false) { adicionar = true }
+        }
+    }
+    if (adicionar) {
+        val ordem = ordemInicio(p.inicioOrdem)
+        val opcoes = buildList {
+            estado.playlists.forEach { add(Triple("pl:${it.id}", it.nome, Icones.listMusic)) }
+            c.generosMaisOuvidos.take(10).forEach { add(Triple("ge:${c.info.generos[it].nome}", c.info.generos[it].nome, Icones.tags)) }
+            c.artistasPrincipais.take(10).forEach { add(Triple("ar:${c.info.artistas[it].nome}", c.info.artistas[it].nome, Icones.userRound)) }
+        }.filter { it.first !in ordem }
+        Folha({ adicionar = false }) {
+            Texto("Adicionar ao Início", Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+            if (opcoes.isEmpty()) Texto("Tudo da biblioteca já está no Início.", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4))
+            LazyColumn {
+                items(opcoes.size) { i ->
+                    val (k, nome, icone) = opcoes[i]
+                    LinhaMenu(icone, nome) { p.inicioOrdem = listOf(ordem.first(), k) + ordem.drop(1); adicionar = false }
+                }
+            }
+        }
+    }
+}
+
+/** Uma linha de menu numa folha: ícone e texto. */
+@Composable
+fun LinhaMenu(icone: androidx.compose.ui.graphics.vector.ImageVector, texto: String, acao: () -> Unit) {
+    Row(Modifier.fillMaxWidth().height(52.dp).toque(0.98f, texto, acao = acao).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icone, null, Modifier.size(22.dp), tint = cores.textMuted)
+        Spacer(Modifier.width(Tokens.x4))
+        Texto(texto, Tokens.tipoBody)
     }
 }
 
