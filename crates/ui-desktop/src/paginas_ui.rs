@@ -1,0 +1,244 @@
+//! As páginas (R7.7): artista com abas (Início, Álbuns, Singles e EPs, Coletâneas, Participações,
+//! Sobre) e busca interna; álbum em duas colunas com seleção múltipla e ações em massa; a página da
+//! faixa com Letra, Créditos e Parecidas; e "Ocultar faixa" (some das rádios, do Descobrir e do
+//! tocar do artista, e é pulada quando a fila chega nela sozinha).
+
+use std::rc::Rc;
+use std::sync::Arc;
+
+use core_library::artista::PaginaArtista;
+use core_library::colecao::Colecao;
+use core_meta::letras::{Letra, Origem};
+use gpui_kit::{Context, Window};
+
+use crate::app::{Acao, Casca, Detalhe};
+
+pub const ABAS_ARTISTA: [&str; 6] = ["Início", "Álbuns", "Singles e EPs", "Coletâneas", "Participações", "Sobre"];
+pub const ABAS_FAIXA: [&str; 3] = ["Letra", "Créditos", "Parecidas"];
+/// A playlist que junta o que você manda para o celular.
+pub const PARA_CELULAR: &str = "Para o celular";
+/// Quantas "Suas mais tocadas" a página do artista mostra.
+pub const MAIS_TOCADAS: usize = 5;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoPagina {
+    AbaArtista(usize),
+    AbaFaixa(usize),
+    /// toca o artista começando pelas suas mais tocadas
+    TocarArtista(String),
+    AbrirFaixa(usize),
+    /// começa uma rádio a partir da faixa
+    Radio(usize),
+    /// seleção do álbum aberto: soma/tira (Ctrl), estende (Shift) ou limpa
+    Selecionar { fi: usize, ctrl: bool, shift: bool },
+    LimparSelecao,
+    SelecionarAlbum(usize),
+    /// põe as faixas na playlist Salvos
+    Salvar(Vec<usize>),
+    /// esconde (ou mostra de novo) uma faixa pelo caminho
+    Ocultar(String),
+    /// põe as faixas na playlist "Para o celular" (que o celular sincroniza se estiver na escolha)
+    ParaCelular(Vec<String>),
+}
+
+/// A página do artista calculada (guardada enquanto a coleção e o nome não mudam).
+pub struct CachePagina {
+    pub colecao: usize,
+    pub nome: String,
+    pub pagina: Rc<PaginaArtista>,
+}
+
+/// O que a página da faixa mostra (lido uma vez ao abrir).
+pub struct InfoFaixa {
+    pub fi: usize,
+    pub letra: Option<(Letra, Origem)>,
+    pub creditos: Vec<(String, String)>,
+    pub parecidas: Vec<usize>,
+}
+
+impl Casca {
+    pub fn pagina_do_artista(&mut self, nome: &str) -> Option<Rc<PaginaArtista>> {
+        let c = self.colecao.clone()?;
+        let chave = Arc::as_ptr(&c) as usize;
+        if let Some(p) = &self.cache_artista
+            && p.colecao == chave
+            && p.nome == nome
+        {
+            return Some(p.pagina.clone());
+        }
+        let p = Rc::new(core_library::artista::pagina(&c, nome, MAIS_TOCADAS));
+        self.cache_artista = Some(CachePagina { colecao: chave, nome: nome.to_owned(), pagina: p.clone() });
+        Some(p)
+    }
+
+    /// A faixa está escondida?
+    pub fn oculta(&self, caminho: &str) -> bool {
+        self.ocultas.contains(caminho)
+    }
+
+    /// Lê a letra, os créditos e as parecidas da faixa da página (só uma vez por faixa).
+    pub fn info_da_faixa(&mut self, fi: usize, cx: &mut Context<Self>) -> Option<Rc<InfoFaixa>> {
+        if let Some(i) = &self.info_faixa
+            && i.fi == fi
+        {
+            return Some(i.clone());
+        }
+        let c = self.colecao.clone()?;
+        let f = c.faixas.get(fi)?;
+        let caminho = f.caminho.clone();
+        let creditos: Vec<(String, String)> = self
+            .motor
+            .com_banco(|b| b.creditos(&caminho))
+            .unwrap_or_default()
+            .into_iter()
+            .map(|c| (c.papel, c.nome))
+            .collect();
+        let evitar = core_library::parecidas::Evitar { ids: self.ids_ocultos(&c), artistas: Default::default() };
+        let parecidas = core_library::parecidas::parecidas(&c, fi, 20, 7, &evitar);
+        let letra = core_meta::letras::ler(std::path::Path::new(&caminho)).or_else(|| {
+            let g = self.motor.letra_online(&caminho)?;
+            if !g.achou {
+                return None;
+            }
+            if let Some(l) = g.sincronizada.as_deref().and_then(core_meta::letras::interpretar) {
+                return Some((l, Origem::Lrclib));
+            }
+            g.simples.map(|t| (Letra::Simples(t.lines().map(str::to_owned).collect()), Origem::Lrclib))
+        });
+        let i = Rc::new(InfoFaixa { fi, letra, creditos, parecidas });
+        self.info_faixa = Some(i.clone());
+        cx.notify();
+        Some(i)
+    }
+
+    /// Os ids das faixas escondidas (para tirar das listas automáticas).
+    pub fn ids_ocultos(&self, c: &Colecao) -> std::collections::HashSet<i64> {
+        if self.ocultas.is_empty() {
+            return Default::default();
+        }
+        c.faixas.iter().filter(|f| self.ocultas.contains(&f.caminho)).map(|f| f.id).collect()
+    }
+
+    /// Tira as escondidas de uma lista de faixas (índices da coleção).
+    pub fn sem_ocultas(&self, c: &Colecao, l: Vec<usize>) -> Vec<usize> {
+        if self.ocultas.is_empty() {
+            return l;
+        }
+        l.into_iter().filter(|&i| !self.ocultas.contains(&c.faixas[i].caminho)).collect()
+    }
+
+    pub fn executar_pagina(&mut self, a: &AcaoPagina, window: &mut Window, cx: &mut Context<Self>) {
+        match a {
+            AcaoPagina::AbaArtista(i) => {
+                self.artista_aba = (*i).min(ABAS_ARTISTA.len() - 1);
+                self.rolagem_pagina.set_offset(Default::default());
+            }
+            AcaoPagina::AbaFaixa(i) => self.faixa_aba = (*i).min(ABAS_FAIXA.len() - 1),
+            AcaoPagina::TocarArtista(nome) => {
+                let (Some(c), Some(p)) = (self.colecao.clone(), self.pagina_do_artista(nome)) else { return };
+                let l = self.sem_ocultas(&c, core_library::artista::ordem_de_tocar(&c, &p, nome));
+                let ids = l.iter().map(|&i| c.faixas[i].id).collect();
+                self.executar(&Acao::TocarIds { ids, inicio: 0, aleatorio: false }, window, cx);
+            }
+            AcaoPagina::Radio(fi) => self.radio_da_faixa(*fi),
+            AcaoPagina::AbrirFaixa(fi) => {
+                self.faixa_aba = 0;
+                self.abrir_detalhe(Detalhe::Faixa(*fi));
+            }
+            AcaoPagina::Selecionar { fi, ctrl, shift } => {
+                let Some(c) = self.colecao.clone() else { return };
+                let ordem = c.albuns[c.faixas[*fi].album_idx].faixas.clone();
+                let pos = ordem.iter().position(|x| x == fi).unwrap_or(0);
+                if *shift {
+                    let a = self.ancora_sel.unwrap_or(pos).min(ordem.len().saturating_sub(1));
+                    let (de, ate) = (a.min(pos), a.max(pos));
+                    self.sel_faixas = ordem[de..=ate].iter().copied().collect();
+                } else if *ctrl {
+                    if !self.sel_faixas.remove(fi) {
+                        self.sel_faixas.insert(*fi);
+                    }
+                    self.ancora_sel = Some(pos);
+                } else {
+                    self.sel_faixas.clear();
+                    self.sel_faixas.insert(*fi);
+                    self.ancora_sel = Some(pos);
+                }
+            }
+            AcaoPagina::LimparSelecao => {
+                self.sel_faixas.clear();
+                self.ancora_sel = None;
+            }
+            AcaoPagina::SelecionarAlbum(ai) => {
+                if let Some(c) = &self.colecao {
+                    self.sel_faixas = c.albuns[*ai].faixas.iter().copied().collect();
+                }
+            }
+            AcaoPagina::Salvar(l) => {
+                let Some(c) = self.colecao.clone() else { return };
+                let caminhos: Vec<String> = l.iter().map(|&i| c.faixas[i].caminho.clone()).collect();
+                let n = self.salvar_caminhos(&caminhos);
+                if n > 0 {
+                    self.avisar(format!("{} em {}", crate::listas::plural_faixas(n), crate::descobrir_ui::SALVOS), false);
+                } else {
+                    self.avisar(format!("Já estavam em {}", crate::descobrir_ui::SALVOS), false);
+                }
+            }
+            AcaoPagina::ParaCelular(caminhos) => {
+                let id = match self.listas.playlists.iter().find(|p| p.nome == PARA_CELULAR && p.regras.trim().is_empty()) {
+                    Some(p) => p.id,
+                    None => match self.motor.com_banco(|b| b.criar_playlist(PARA_CELULAR, None, "")) {
+                        Ok(id) => id,
+                        Err(e) => {
+                            self.avisar(format!("Não deu para criar a lista: {e}"), true);
+                            return;
+                        }
+                    },
+                };
+                let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true));
+                self.recarregar_listas();
+                self.avisar(
+                    format!("{} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ir para o celular", crate::listas::plural_faixas(caminhos.len())),
+                    false,
+                );
+            }
+            AcaoPagina::Ocultar(caminho) => {
+                let agora = !self.ocultas.contains(caminho);
+                if agora {
+                    self.ocultas.insert(caminho.clone());
+                } else {
+                    self.ocultas.remove(caminho);
+                }
+                let lista: Vec<String> = self.ocultas.iter().cloned().collect();
+                let _ = self.motor.mudar_config(|c| c.interface.faixas_ocultas = lista);
+                self.avisar(
+                    if agora {
+                        "Faixa escondida: some das rádios e do Descobrir, e a fila pula ela"
+                    } else {
+                        "A faixa voltou a aparecer"
+                    }
+                    .to_owned(),
+                    false,
+                );
+            }
+        }
+        cx.notify();
+    }
+
+    /// As faixas selecionadas do álbum da faixa `fi`, na ordem do disco.
+    pub fn selecao_do_album(&self, fi: usize) -> Vec<usize> {
+        let Some(c) = &self.colecao else { return Vec::new() };
+        c.albuns[c.faixas[fi].album_idx].faixas.iter().copied().filter(|i| self.sel_faixas.contains(i)).collect()
+    }
+
+    /// Se a faixa que começou agora está escondida e a fila chegou nela sozinha, pula.
+    pub fn pular_se_oculta(&mut self) {
+        let Some(a) = &self.atual else { return };
+        if !self.oculta(&a.caminho) {
+            return;
+        }
+        if self.tocar_explicito.as_deref() == Some(a.caminho.as_str()) {
+            return;
+        }
+        self.player.proxima();
+    }
+}

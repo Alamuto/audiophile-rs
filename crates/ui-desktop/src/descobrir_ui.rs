@@ -74,13 +74,15 @@ impl Casca {
 
     fn entrar_descobrir(&mut self, cx: &mut Context<Self>) {
         let Some(c) = self.colecao.clone() else { return };
+        let ocultas = self.ids_ocultos(&c);
         let d = &mut self.descobrir;
         if d.generos.is_empty() {
             d.generos = core_library::descobrir::generos_do_feed(&c, 6).into_iter().take(12).collect();
         }
         if d.feed.is_empty() {
             d.semente = crate::listas::agora_s() as u64;
-            d.feed = core_library::descobrir::feed(&c, d.genero.as_deref(), d.semente, 60, &d.vistas);
+            let pular: HashSet<i64> = d.vistas.union(&ocultas).copied().collect();
+            d.feed = core_library::descobrir::feed(&c, d.genero.as_deref(), d.semente, 60, &pular);
             d.i = 0;
         }
         if self.descobrir.feed.is_empty() {
@@ -211,9 +213,10 @@ impl Casca {
             AcaoDescobrir::Anterior => self.passo_descobrir(-1, cx),
             AcaoDescobrir::Genero(g) => {
                 let Some(c) = self.colecao.clone() else { return };
+                let ocultas = self.ids_ocultos(&c);
                 let d = &mut self.descobrir;
                 d.genero = g.clone();
-                d.feed = core_library::descobrir::feed(&c, g.as_deref(), d.semente, 60, &HashSet::new());
+                d.feed = core_library::descobrir::feed(&c, g.as_deref(), d.semente, 60, &ocultas);
                 d.i = 0;
                 if d.ativo {
                     self.tocar_previa(cx);
@@ -280,6 +283,28 @@ impl Casca {
             self.avisar("Salva em Salvos", false);
         }
         self.recarregar_listas();
+    }
+
+    /// Põe faixas nos Salvos (criando a lista na primeira vez); devolve quantas entraram de novo.
+    pub fn salvar_caminhos(&mut self, caminhos: &[String]) -> usize {
+        let id = match self.id_salvos() {
+            Some(id) => id,
+            None => match self.motor.com_banco(|b| b.criar_playlist(SALVOS, None, "")) {
+                Ok(id) => id,
+                Err(e) => {
+                    self.avisar(format!("Não deu para criar a lista Salvos: {e}"), true);
+                    return 0;
+                }
+            },
+        };
+        let atuais: HashSet<String> = self.motor.com_banco(|b| b.faixas_da_playlist(id)).unwrap_or_default().into_iter().collect();
+        let novas: Vec<String> = caminhos.iter().filter(|c| !atuais.contains(*c)).cloned().collect();
+        if !novas.is_empty() {
+            let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, &novas, true));
+            self.descobrir_salvas.extend(novas.iter().cloned());
+            self.recarregar_listas();
+        }
+        novas.len()
     }
 
     /// Lê quais faixas já estão nos Salvos (uma vez, ao abrir o Descobrir).

@@ -293,6 +293,30 @@ impl Casca {
             self.busca_aba = n.parse().unwrap_or(0);
             return;
         }
+        // R7.7: `artista:NOME[:ABA]`, `album_sel:N` (álbum N com três faixas selecionadas), `faixa:N[:ABA]`
+        if let Some(r) = qual.strip_prefix("artista:") {
+            let (nome, aba) = r.rsplit_once(':').filter(|(_, a)| a.parse::<usize>().is_ok()).unwrap_or((r, "0"));
+            self.artista_aba = aba.parse().unwrap_or(0);
+            self.executar(&Acao::AbrirArtistaDoNome(nome.to_owned()), window, cx);
+            return;
+        }
+        if let Some(n) = qual.strip_prefix("album_sel:").and_then(|n| n.parse::<usize>().ok()) {
+            self.tela = Tela::Albuns;
+            self.executar(&Acao::AbrirAlbum(n), window, cx);
+            if let Some(c) = &self.colecao {
+                self.sel_faixas = c.albuns[n].faixas.iter().skip(1).take(3).copied().collect();
+            }
+            return;
+        }
+        if let Some(r) = qual.strip_prefix("faixa:") {
+            let (n, aba) = r.split_once(':').unwrap_or((r, "0"));
+            if let Ok(n) = n.parse::<usize>() {
+                self.tela = Tela::Albuns;
+                self.executar(&Acao::Pagina(crate::paginas_ui::AcaoPagina::AbrirFaixa(n)), window, cx);
+                self.faixa_aba = aba.parse().unwrap_or(0);
+            }
+            return;
+        }
         if let Some(k) = qual.strip_prefix("explorar:") {
             use crate::buscar_ui::Categoria;
             self.tela = Tela::Buscar;
@@ -319,7 +343,7 @@ impl Casca {
         if qual == "abas" {
             use crate::abas::Lugar;
             use crate::app::{AcaoAba, Detalhe};
-            self.executar(&Acao::Aba(AcaoAba::Ferramenta(Tela::Soulseek)), window, cx);
+            self.executar(&Acao::Aba(AcaoAba::Ferramenta(Tela::Comunidade)), window, cx);
             let pl = self.listas.playlists.first().map(|p| p.id);
             if let Some(id) = pl {
                 self.executar(

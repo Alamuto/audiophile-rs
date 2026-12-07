@@ -33,6 +33,7 @@ mod config_ui;
 mod cor;
 mod buscar_ui;
 mod descobrir_ui;
+mod paginas_ui;
 mod esteira_ui;
 mod inicio_ui;
 mod integracao;

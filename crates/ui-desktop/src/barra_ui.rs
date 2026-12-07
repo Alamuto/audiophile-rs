@@ -89,6 +89,7 @@ impl Casca {
     fn menu_mais(&mut self, window: &Window) {
         let Some(a) = self.atual.clone() else { return };
         let radio = self.radio.is_some();
+        let fi = self.indice_atual();
         let mut itens = vec![
             ItemSuspenso::novo("disc-3", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(a.id)),
             ItemSuspenso::novo(
@@ -97,16 +98,21 @@ impl Casca {
                 Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
             ),
             ItemSuspenso::novo("radio-tower", if radio { "Desligar a rádio" } else { "Começar rádio" }, Acao::Barra(AcaoBarra::Radio)),
+            ItemSuspenso::novo("eye-off", "Ocultar faixa", Acao::Pagina(crate::paginas_ui::AcaoPagina::Ocultar(a.caminho.clone()))),
             ItemSuspenso::novo("list-plus", "Adicionar à playlist", Acao::Barra(AcaoBarra::Playlist)),
             ItemSuspenso::novo("picture-in-picture-2", "Miniplayer", Acao::AlternarMini),
             ItemSuspenso::novo("folder-open", "Mostrar na pasta", Acao::MostrarNaPasta(a.caminho.clone())),
         ];
+        if let Some(fi) = fi {
+            itens.insert(0, ItemSuspenso::novo("file-music", "Ver a faixa", Acao::Pagina(crate::paginas_ui::AcaoPagina::AbrirFaixa(fi))));
+        }
         if radio {
-            itens.insert(3, ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
+            itens.insert(4, ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
         }
         let largura = 260.0;
         let (x, y) = self.canto_da_barra(window, largura);
-        self.abrir_suspenso(itens, x, y - 44.0 * 7.0, largura);
+        let n = itens.len() as f32;
+        self.abrir_suspenso(itens, x, y - 44.0 * n, largura);
     }
 
     /// Liga a rádio: o que vem depois da faixa atual dá lugar às parecidas.
@@ -140,10 +146,26 @@ impl Casca {
     fn lote_da_radio(&self, fi: usize, radio: &mut Radio) -> Vec<core_audio::fila::Item> {
         let Some(c) = &self.colecao else { return Vec::new() };
         radio.semente = radio.semente.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+        // as escondidas nunca entram (R7.7)
+        radio.evitar.ids.extend(self.ids_ocultos(c));
         let escolhidas = parecidas(c, fi, LOTE, radio.semente, &radio.evitar);
         let ids: Vec<i64> = escolhidas.iter().map(|&i| c.faixas[i].id).collect();
         radio.evitar.ids.extend(&ids);
         self.itens_de_ids(&ids)
+    }
+
+    /// R7.7: começa uma rádio a partir de uma faixa qualquer (a página da faixa): toca ela sozinha e a
+    /// rádio completa a fila na troca de faixa.
+    pub fn radio_da_faixa(&mut self, fi: usize) {
+        let Some(c) = self.colecao.clone() else { return };
+        let f = &c.faixas[fi];
+        let semente = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(1, |d| d.as_nanos() as u64);
+        let mut radio = Radio { nome: format!("Rádio de {}", f.titulo_ou_arquivo()), evitar: Evitar::default(), semente };
+        radio.evitar.ids.insert(f.id);
+        self.radio = Some(radio);
+        self.tocar_ids(&[f.id], 0, false);
     }
 
     /// Chamada a cada troca de faixa: com a rádio ligada e a fila no fim, põe mais.

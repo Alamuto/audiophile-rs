@@ -201,6 +201,8 @@ pub struct Interface {
     pub inicio_ordem: Vec<String>,
     /// Seções do Início escondidas.
     pub inicio_ocultas: Vec<String>,
+    /// R7.7: faixas escondidas (caminhos): somem das rádios e do Descobrir, e a fila pula.
+    pub faixas_ocultas: Vec<String>,
     /// Botão "parar" na barra de reprodução.
     pub botao_parar: bool,
     /// O acento quando a capa não dá cor (ou a cor da capa está desligada): vazio = o do tema,
@@ -336,6 +338,7 @@ impl Default for Interface {
             fixados: Vec::new(),
             inicio_ordem: Vec::new(),
             inicio_ocultas: Vec::new(),
+            faixas_ocultas: Vec::new(),
             botao_parar: false,
             acento: String::new(),
             tamanho_texto: 1.0,

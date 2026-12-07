@@ -1316,6 +1316,21 @@ impl Casca {
             if let Some(c) = m.caminho.clone() {
                 ir("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c), &mut itens);
             }
+            // R7.7: a página da faixa e esconder (só no menu de uma faixa)
+            if m.ids.len() == 1
+                && let (Some(id), Some(c)) = (m.faixa, m.caminho.clone())
+                && let Some(&fi) = self.por_id.get(&id)
+            {
+                use crate::paginas_ui::AcaoPagina;
+                ir("file-music", "Ver a faixa", Acao::Pagina(AcaoPagina::AbrirFaixa(fi)), &mut itens);
+                let oculta = self.oculta(&c);
+                ir(
+                    if oculta { "eye" } else { "eye-off" },
+                    if oculta { "Mostrar a faixa de novo" } else { "Ocultar faixa" },
+                    Acao::Pagina(AcaoPagina::Ocultar(c)),
+                    &mut itens,
+                );
+            }
             // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
             let mut albuns: Vec<usize> = Vec::new();
             if let Some(c) = self.colecao.as_ref() {

@@ -29,7 +29,7 @@ impl Lugar {
 #[derive(Debug, Clone)]
 pub struct Aba {
     pub lugar: Lugar,
-    /// A raiz de uma aba fixa (Início, Descobrir, Buscar); `None` nas abertas pelo usuário.
+    /// A raiz de uma aba fixa (Início, Soulseek, Buscar); `None` nas abertas pelo usuário.
     pub fixa: Option<Tela>,
     /// Para onde o "voltar" leva, do mais antigo ao mais recente.
     pub atras: Vec<Lugar>,
@@ -39,12 +39,12 @@ pub struct Aba {
 pub fn e_ferramenta(t: Tela) -> bool {
     matches!(
         t,
-        Tela::Soulseek | Tela::Comunidade | Tela::Esteira | Tela::Aparelhos | Tela::Config
+        Tela::Descobrir | Tela::Comunidade | Tela::Esteira | Tela::Aparelhos | Tela::Config
     )
 }
 
 /// As raízes das abas fixas, na ordem da barra.
-pub const FIXAS: [Tela; 3] = [Tela::Inicio, Tela::Descobrir, Tela::Buscar];
+pub const FIXAS: [Tela; 3] = [Tela::Inicio, Tela::Soulseek, Tela::Buscar];
 
 /// Quantos lugares o "voltar" de uma aba guarda.
 const MAX_ATRAS: usize = 50;
@@ -92,7 +92,8 @@ impl Abas {
     pub fn da_sessao(abertas: &[(String, i64)], ativa: usize, tela: Tela) -> Self {
         let mut a = Abas::default();
         for (k, pl) in abertas {
-            if let Some(t) = Tela::de_chave(k) {
+            // uma aba guardada de uma tela que hoje é fixa (o Soulseek, antes da troca) não duplica
+            if let Some(t) = Tela::de_chave(k).filter(|t| !FIXAS.contains(t) || *pl > 0) {
                 a.lista.push(Aba {
                     lugar: Lugar {
                         tela: t,
@@ -430,6 +431,11 @@ impl Casca {
                     return (g.nome.clone(), "tags");
                 }
             }
+            Some(crate::app::Detalhe::Faixa(i)) => {
+                if let Some(f) = c.and_then(|c| c.faixas.get(i)) {
+                    return (f.titulo_ou_arquivo().to_owned(), "file-music");
+                }
+            }
             None => {}
         }
         if l.tela == Tela::Playlists
@@ -485,16 +491,16 @@ mod testes {
     #[test]
     fn ferramenta_reusa_a_aba_e_fechar_reabrir() {
         let mut a = Abas::default();
-        assert_eq!(a.ferramenta(Tela::Soulseek), Efeito::Ir(Lugar::de(Tela::Soulseek)));
+        assert_eq!(a.ferramenta(Tela::Comunidade), Efeito::Ir(Lugar::de(Tela::Comunidade)));
         let i = a.ativa;
         a.ativar(0);
-        assert_eq!(a.ferramenta(Tela::Soulseek), Efeito::Ir(Lugar::de(Tela::Soulseek)));
+        assert_eq!(a.ferramenta(Tela::Comunidade), Efeito::Ir(Lugar::de(Tela::Comunidade)));
         assert_eq!(a.ativa, i);
         assert_eq!(a.lista.len(), 4);
         assert_eq!(i, 3);
         assert_eq!(a.fechar(i), Efeito::Ir(Lugar::de(Tela::Buscar)));
         assert_eq!(a.lista.len(), 3);
-        assert_eq!(a.reabrir(), Efeito::Ir(Lugar::de(Tela::Soulseek)));
+        assert_eq!(a.reabrir(), Efeito::Ir(Lugar::de(Tela::Comunidade)));
         assert_eq!(a.lista.len(), 4);
         assert_eq!(a.proxima(1), Efeito::Ir(Lugar::de(Tela::Inicio)));
     }

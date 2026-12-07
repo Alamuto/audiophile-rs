@@ -32,6 +32,7 @@ mod mini;
 mod playlists;
 mod rolagem;
 mod buscar;
+mod paginas;
 mod inicio;
 mod lateral;
 mod topo;
@@ -112,8 +113,10 @@ fn tipo(d: Div, g: Degrau) -> Div {
 }
 
 /// O campo de filtro tem o foco (Ctrl+A ali seleciona o texto, não as faixas).
-fn digitando_agora(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
-    gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w)
+/// Algum campo de texto tem o foco? (Qualquer foco que não seja o da janela: o filtro, a busca da
+/// aba, a busca do artista, o Soulseek...) Aí as teclas soltas, como Espaço, são texto, não atalho.
+fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
+    w.focused(_cx).is_some_and(|f| f != me.foco)
 }
 
 fn tnum() -> FontFeatures {
@@ -1777,6 +1780,15 @@ impl Render for Casca {
                     cx.notify();
                     return;
                 }
+                // R7.7: na página do álbum, Ctrl A seleciona o disco inteiro
+                if ctrl
+                    && k.key == "a"
+                    && let Some(crate::app::Detalhe::Album(ai)) = me.detalhe
+                    && !digitando_agora(me, w, cx)
+                {
+                    me.executar(&Acao::Pagina(crate::paginas_ui::AcaoPagina::SelecionarAlbum(ai)), w, cx);
+                    return;
+                }
                 if ctrl && k.key == "j" {
                     me.executar(&Acao::IrParaTocando, w, cx);
                     return;
@@ -1876,6 +1888,10 @@ impl Render for Casca {
                         cx.notify();
                         return;
                     }
+                }
+                // num campo de texto, as teclas sem Ctrl são do campo (Espaço não toca/pausa)
+                if !ctrl && !k.modifiers.alt && digitando_agora(me, w, cx) {
+                    return;
                 }
                 let acao = match (ctrl, k.key.as_str()) {
                     (true, "k") => {

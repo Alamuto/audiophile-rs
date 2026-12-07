@@ -64,7 +64,7 @@ impl Casca {
                 "Descobrir".into(),
                 "Prévias do que você quase não ouve".into(),
                 "compass",
-                Acao::AbrirLugar(crate::abas::Lugar::de(Tela::Descobrir)),
+                Acao::Ir(Tela::Descobrir),
             ),
             (
                 crate::descobrir_ui::SALVOS.into(),
@@ -72,7 +72,7 @@ impl Casca {
                 "bookmark",
                 match salvos {
                     Some(id) => Acao::AbrirLugar(crate::abas::Lugar { tela: Tela::Playlists, detalhe: None, playlist: Some(id) }),
-                    None => Acao::AbrirLugar(crate::abas::Lugar::de(Tela::Descobrir)),
+                    None => Acao::Ir(Tela::Descobrir),
                 },
             ),
         ];
@@ -321,55 +321,17 @@ impl Casca {
 
     /// As abas de resultado: texto com um traço embaixo da aberta (diferentes das pílulas do Início).
     fn abas_resultado(&mut self, aba: usize, contagem: &[Option<usize>], v: &V, cx: &mut Context<Self>) -> Div {
-        let mut linha = div()
-            .flex()
-            .items_end()
-            .gap(px(22.0))
-            .border_b_1()
-            .border_color(hsla(com_alfa(v.p.outline, 0.6)));
-        for (i, nome) in ABAS.iter().enumerate() {
-            let hk = format!("h_bus_aba{i}");
-            let h = self.v(&hk, 0.0);
-            let sel = self.v(&format!("s_bus_aba{i}"), if i == aba { 1.0 } else { 0.0 });
-            self.alvo(&format!("s_bus_aba{i}"), "snappy", if i == aba { 1.0 } else { 0.0 });
-            let cor_txt = hsla(cor::misturar(cor::misturar(v.p.text_muted, v.p.text, 0.5 * h), v.p.text, sel));
-            let mut rotulo = div().flex().items_center().gap(px(6.0)).child(
-                tipo(div(), t().tipo.body).font_weight(peso(if i == aba { 650.0 } else { 500.0 })).text_color(cor_txt).child(*nome),
-            );
-            if i == ABA_SOULSEEK {
-                rotulo = rotulo.child(ico("radio", 14.0, cor_txt));
-            }
-            if let Some(Some(n)) = contagem.get(i) {
-                rotulo = rotulo.child(
-                    tipo(div(), t().tipo.micro)
-                        .font_features(tnum())
-                        .text_color(if i == aba { v.ac() } else { v.tenue() })
-                        .child(n.to_string()),
-                );
-            }
-            linha = linha.child(
-                div()
-                    .id(("bus_aba", i))
-                    .flex()
-                    .flex_col()
-                    .gap(px(8.0))
-                    .cursor_pointer()
-                    .child(rotulo)
-                    .child(
-                        div()
-                            .h(px(3.0))
-                            .w(relative(sel.clamp(0.0, 1.0)))
-                            .rounded_full()
-                            .bg(v.ac()),
-                    )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Aba(i)), w, cx))),
-            );
-        }
-        linha
+        let abas = ABAS
+            .iter()
+            .enumerate()
+            .map(|(i, nome)| super::paginas::AbaSub {
+                rotulo: (*nome).to_owned(),
+                icone: (i == ABA_SOULSEEK).then_some("radio"),
+                // aqui as vazias ficam (mostram 0): a busca diz o que não achou
+                n: contagem.get(i).copied().flatten().map(|n| n.max(usize::from(n == 0 && i != aba))),
+            })
+            .collect();
+        self.abas_sublinhadas("bus_aba", abas, aba, |i| Acao::Busca(AcaoBusca::Aba(i)), v, cx)
     }
 
     /// Uma seção da aba Tudo, com "Ver tudo" que abre a aba dela.

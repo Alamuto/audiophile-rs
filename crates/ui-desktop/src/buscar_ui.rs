@@ -5,7 +5,7 @@
 use core_library::colecao::Colecao;
 use gpui_kit::{Context, Window};
 
-use crate::app::{Acao, Casca, Tela};
+use crate::app::{Casca, Tela};
 
 /// As abas de resultado, na ordem em que aparecem.
 pub const ABAS: [&str; 6] = ["Tudo", "Faixas", "Álbuns", "Artistas", "Playlists", "Soulseek"];
@@ -133,7 +133,7 @@ impl Casca {
                 if q.is_empty() {
                     return;
                 }
-                self.executar(&Acao::AbrirLugar(crate::abas::Lugar::de(Tela::Soulseek)), window, cx);
+                self.ir_pela_aba(Tela::Soulseek, window, cx);
                 self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(q), window, cx);
             }
         }

@@ -74,7 +74,7 @@ pub(super) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor 
 }
 
 /// Rótulo do topo da página do artista, do tipo e do país no MusicBrainz ("GRUPO · REINO UNIDO").
-fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
+pub(super) fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
     let t = match tipo_mb {
         "Person" => "ARTISTA",
         "Group" => "GRUPO",
@@ -174,9 +174,10 @@ impl Casca {
         if let Some(d) = self.detalhe {
             let pd = self.v("detalhe", 1.0).clamp(0.0, 1.0);
             let corpo = match d {
-                Detalhe::Album(a) => self.detalhe_album(a, v, cx),
+                Detalhe::Album(a) => self.detalhe_album(a, v, largura_util, cx),
                 Detalhe::Artista(tp, a) => self.detalhe_artista(tp, a, v, largura_util, cx),
                 Detalhe::Genero(g) => self.detalhe_genero(g, v, largura_util, cx),
+                Detalhe::Faixa(f) => self.detalhe_faixa(f, v, largura_util, cx),
             };
             return div()
                 .size_full()
@@ -733,7 +734,7 @@ impl Casca {
     }
 
     /// Grade de álbuns sem virtualizar (detalhes de artista e gênero, poucos itens).
-    fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
         let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
         let mut g = div().flex().flex_wrap().gap(px(VAO));
@@ -745,7 +746,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ detalhe de álbum
 
-    fn botao_voltar(&mut self, rotulo: &str, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn botao_voltar(&mut self, rotulo: &str, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let h = self.v("h_voltar", 0.0);
         tipo(div(), t().tipo.callout)
             .id("voltar")
@@ -773,7 +774,7 @@ impl Casca {
             .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Voltar, w, cx)))
     }
 
-    fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
+    pub(super) fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
         tipo(div(), t().tipo.micro)
             .px(px(8.0))
             .h(px(22.0))
@@ -788,7 +789,7 @@ impl Casca {
             .child(texto.into())
     }
 
-    fn detalhe_album(&mut self, ai: usize, v: &V, cx: &mut Context<Self>) -> Div {
+    fn detalhe_album(&mut self, ai: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let Some(c) = self.colecao.clone() else {
             return div();
         };
@@ -884,79 +885,122 @@ impl Casca {
             ));
         }
 
-        let cabeca =
-            div()
-                .flex()
-                .items_end()
-                .gap(px(28.0))
-                .child(
-                    div()
-                        .rounded(px(t().raio.large))
-                        .shadow(sombra(4, self.escuro()))
-                        .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
-                )
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .flex()
-                        .flex_col()
-                        .gap(px(6.0))
-                        .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(
-                            if a.titulo == ALBUM_DESCONHECIDO {
-                                "FAIXAS SEM ÁLBUM"
-                            } else {
-                                "ÁLBUM"
-                            },
-                        ))
-                        .child(tipo(div(), t().tipo.display).line_clamp(3).child(a.titulo.clone()))
-                        .child(artista)
-                        .child(
-                            div()
-                                .mt(px(4.0))
-                                .flex()
-                                .flex_wrap()
-                                .items_center()
-                                .gap(px(8.0))
-                                .child(
-                                    tipo(div(), t().tipo.callout)
-                                        .text_color(v.fraco())
-                                        .font_features(tnum())
-                                        .child(meta.join(" · ")),
-                                )
-                                .when(!a.qualidade.is_empty(), |d| {
-                                    d.child(Self::selo(a.qualidade.clone(), false, v))
-                                })
-                                .when(a.hi_res, |d| d.child(Self::selo("Hi-Res", true, v))),
-                        )
-                        .child(div().mt(px(14.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
-                );
+        // R7.7: duas colunas quando cabe (a lista à esquerda; capa, título, gêneros e ações à direita)
+        let duas = largura >= 940.0;
+        let rotulo = if a.titulo == ALBUM_DESCONHECIDO {
+            "FAIXAS SEM ÁLBUM"
+        } else {
+            match core_library::artista::lancamento(&c, ai) {
+                core_library::artista::Lancamento::Album => "ÁLBUM",
+                core_library::artista::Lancamento::SingleEp => "SINGLE OU EP",
+                core_library::artista::Lancamento::Coletanea => "COLETÂNEA",
+            }
+        };
+        let mut generos: Vec<String> = Vec::new();
+        for &fi in &a.faixas {
+            for g in &c.faixas[fi].generos {
+                if !generos.iter().any(|x| x.eq_ignore_ascii_case(g)) {
+                    generos.push(g.clone());
+                }
+            }
+        }
+        let mut fichas = div().flex().flex_wrap().gap(px(8.0));
+        for (k, g) in generos.iter().take(6).enumerate() {
+            let gi = c.generos.iter().position(|x| x.nome.eq_ignore_ascii_case(g));
+            let hk = format!("h_alb_g{k}");
+            let h = self.v(&hk, 0.0);
+            fichas = fichas.child(
+                tipo(div(), t().tipo.caption)
+                    .id(("alb_g", k))
+                    .h(px(26.0))
+                    .px(px(10.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .bg(hsla(com_alfa(cor_do_nome(g, 0.6, 0.12), 0.22 + 0.18 * h)))
+                    .text_color(v.texto())
+                    .when(gi.is_some(), |d| d.cursor_pointer())
+                    .child(g.clone())
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        if let Some(gi) = gi {
+                            me.executar(&Acao::AbrirGenero(gi), w, cx);
+                        }
+                    })),
+            );
+        }
+        let info_meta = div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap(px(8.0))
+            .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).font_features(tnum()).child(meta.join(" · ")))
+            .when(!a.qualidade.is_empty(), |d| d.child(Self::selo(a.qualidade.clone(), false, v)))
+            .when(a.hi_res, |d| d.child(Self::selo("Hi-Res", true, v)));
+        let botoes = div().flex().gap(px(10.0)).child(tocar).child(aleat);
+        let painel_sel = self.painel_selecao(ai, v, cx);
 
         let mut raiz = div().size_full().relative();
         if let Some(f) = fundo {
-            raiz = raiz.child(
-                div()
-                    .absolute()
-                    .top(px(-36.0))
-                    .left(px(-36.0))
-                    .right(px(-36.0))
-                    .h(px(380.0))
-                    .overflow_hidden()
-                    .child(img(f).w_full().h(px(380.0)).object_fit(ObjectFit::Cover).opacity(0.45))
-                    .child(
-                        div()
-                            .absolute()
-                            .top_0()
-                            .left_0()
-                            .size_full()
-                            .bg(gpui_kit::linear_gradient(
-                                180.0,
-                                gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.25)), 0.0),
-                                gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
-                            )),
-                    ),
-            );
+            raiz = raiz.child(self.fundo_foto(f, v));
         }
+        if duas {
+            let lado = 300.0;
+            let direita = div()
+                .id("alb_dir")
+                .w(px(lado))
+                .flex_none()
+                .h_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .gap(px(12.0))
+                .pt(px(50.0))
+                .child(div().rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)))
+                .child(tipo(div(), t().tipo.micro).mt(px(8.0)).text_color(v.ac()).child(rotulo))
+                .child(tipo(div(), t().tipo.title1).w_full().flex_none().child(a.titulo.clone()))
+                .child(artista)
+                .child(info_meta)
+                .when(!generos.is_empty(), |d| d.child(fichas))
+                .child(botoes.mt(px(6.0)))
+                .when_some(painel_sel, |d, p| d.child(p))
+                .child(div().h(px(24.0)));
+            let esquerda = div()
+                .id("det_album")
+                .flex_1()
+                .min_w_0()
+                .h_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .child(div().pb(px(4.0)).child(voltar))
+                .child(faixas.mt(px(10.0)))
+                .child(div().h(px(24.0)));
+            return raiz.child(div().size_full().flex().gap(px(32.0)).child(esquerda).child(direita));
+        }
+
+        let cabeca = div()
+            .flex()
+            .items_end()
+            .gap(px(28.0))
+            .child(div().rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.0))
+                    .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
+                    .child(tipo(div(), t().tipo.display).line_clamp(3).child(a.titulo.clone()))
+                    .child(artista)
+                    .child(info_meta.mt(px(4.0)))
+                    .when(!generos.is_empty(), |d| d.child(fichas))
+                    .child(botoes.mt(px(14.0))),
+            );
         raiz.child(
             div()
                 .id("det_album")
@@ -967,6 +1011,7 @@ impl Casca {
                 .flex_col()
                 .child(div().pb(px(18.0)).child(voltar))
                 .child(cabeca)
+                .when_some(painel_sel, |d, p| d.child(p.mt(px(18.0))))
                 .child(faixas)
                 .child(div().h(px(24.0))),
         )
@@ -1008,6 +1053,10 @@ impl Casca {
         let f = &c.faixas[fi];
         let chave = format!("hf{fi}");
         let h = self.v(&chave, 0.0);
+        // R7.7: seleção múltipla e faixas escondidas
+        let sel = self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi);
+        let oculta = self.oculta(&f.caminho);
+        let ids_num = ids.clone();
         let num: AnyElement = if esta_tocando && tocando {
             ico("audio-lines", 16.0, v.ac()).into_any_element()
         } else if h > 0.5 {
@@ -1028,16 +1077,31 @@ impl Casca {
             .h(px(LINHA_FAIXA + 4.0))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
-            .bg(if esta_tocando {
+            .bg(if sel {
+                v.ac_a(0.18 + 0.04 * h)
+            } else if esta_tocando {
                 v.ac_a(0.10 + 0.04 * h)
             } else {
                 hsla(com_alfa(v.p.text, 0.05 * h))
             })
+            .when(oculta, |d| d.opacity(0.45))
             .flex()
             .items_center()
             .gap(px(14.0))
             .cursor_pointer()
-            .child(div().w(px(28.0)).flex().justify_center().child(num))
+            .child(
+                // o número (que vira ▶) toca com um clique; o resto da linha seleciona
+                div()
+                    .id(("fa_num", fi))
+                    .w(px(28.0))
+                    .flex()
+                    .justify_center()
+                    .child(num)
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        cx.stop_propagation();
+                        me.executar(&Acao::TocarIds { ids: ids_num.to_vec(), inicio: pos, aleatorio: false }, w, cx);
+                    })),
+            )
             .child(
                 div()
                     .flex_1()
@@ -1060,6 +1124,7 @@ impl Casca {
                         )
                     }),
             )
+            .when(oculta, |d| d.child(ico("eye-off", 14.0, v.tenue())))
             .child(
                 tipo(div(), t().tipo.caption)
                     .text_color(v.tenue())
@@ -1082,17 +1147,25 @@ impl Casca {
             .on_mouse_down(
                 MouseButton::Right,
                 cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                    me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
+                    let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
+                    if me.sel_faixas.len() > 1 && me.sel_faixas.contains(&fi) {
+                        let sel = me.selecao_do_album(fi);
+                        me.menu_de_faixas("Seleção".to_owned(), &sel, None, x, y);
+                    } else {
+                        me.menu_da_faixa(fi, Vec::new(), x, y);
+                    }
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+                // um clique seleciona (Ctrl soma, Shift estende); dois cliques tocam
+                let m = e.modifiers();
+                if e.click_count() >= 2 && !m.control && !m.shift {
+                    me.executar(&Acao::TocarIds { ids: ids.to_vec(), inicio: pos, aleatorio: false }, w, cx);
+                    return;
+                }
                 me.executar(
-                    &Acao::TocarIds {
-                        ids: ids.to_vec(),
-                        inicio: pos,
-                        aleatorio: false,
-                    },
+                    &Acao::Pagina(crate::paginas_ui::AcaoPagina::Selecionar { fi, ctrl: m.control || m.platform, shift: m.shift }),
                     w,
                     cx,
                 );
@@ -1100,7 +1173,7 @@ impl Casca {
     }
 
     /// Fundo desfocado de uma capa (gerado uma vez em segundo plano, como o do "tocando agora").
-    fn fundo_de(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
+    pub(super) fn fundo_de(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
         if let Some(d) = self.derivados.get(hash) {
             return d.fundo.clone();
         }
@@ -1176,7 +1249,7 @@ impl Casca {
     }
 
     /// A foto inteira (para o topo da página do artista).
-    fn avatar_grande(&mut self, nome: &str, lado: f32) -> AnyElement {
+    pub(super) fn avatar_grande(&mut self, nome: &str, lado: f32) -> AnyElement {
         // a miniatura quadrada (a foto inteira mantém a proporção dela e vira oval)
         let foto = self.foto_do_artista(nome);
         let quadrada = foto
@@ -1209,7 +1282,7 @@ impl Casca {
     }
 
     /// Resumo da Wikipédia, com "Ler mais" e os créditos (texto e foto com a fonte).
-    fn bio_artista(
+    pub(super) fn bio_artista(
         &mut self,
         i: &core_store::servicos::ArtistaInfo,
         largura: f32,
@@ -1455,134 +1528,6 @@ impl Casca {
                     }
                 }),
             )
-    }
-
-    fn detalhe_artista(&mut self, tipo_a: TipoArtista, ai: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        let Some(c) = self.colecao.clone() else {
-            return div();
-        };
-        let Some(a) = c.artistas(tipo_a).get(ai) else {
-            return div();
-        };
-        let nome = if a.nome.is_empty() {
-            ARTISTA_DESCONHECIDO.to_owned()
-        } else {
-            a.nome.clone()
-        };
-        let voltar = self.botao_voltar(Tela::Artistas.nome(), v, cx);
-        let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
-        let tocar = self.botao(
-            "art_tocar",
-            Some("play"),
-            "Tocar",
-            true,
-            v,
-            cx,
-            Acao::TocarIds {
-                ids: ids.clone(),
-                inicio: 0,
-                aleatorio: false,
-            },
-        );
-        let aleat = self.botao(
-            "art_aleat",
-            Some("shuffle"),
-            "Aleatório",
-            false,
-            v,
-            cx,
-            Acao::TocarIds {
-                ids,
-                inicio: 0,
-                aleatorio: true,
-            },
-        );
-        let albuns = c.albuns_do_artista(a);
-        let grade = self.grade_simples(&albuns, largura, v, cx);
-        self.pedir_artista(&a.nome);
-        let info = self.info_do_artista(&a.nome);
-        let rotulo = info
-            .as_ref()
-            .map(|i| tipo_de_artista_mb(&i.tipo, &i.pais))
-            .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| "ARTISTA".to_owned());
-        let fundo = self
-            .foto_do_artista(&a.nome)
-            .map(|f| core_library::capas::fundo_foto(&f))
-            .filter(|f| f.exists());
-        let bio = info
-            .filter(|i| !i.bio.is_empty())
-            .map(|i| self.bio_artista(&i, largura, v, cx));
-        let corpo = div().size_full().relative().child(
-            div()
-                .id("det_artista")
-                .size_full()
-                .overflow_y_scroll()
-                .flex()
-                .flex_col()
-                .child(div().pb(px(18.0)).child(voltar))
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .gap(px(24.0))
-                        .child(
-                            div()
-                                .size(px(128.0))
-                                .flex_none()
-                                .rounded_full()
-                                .shadow(sombra(3, self.escuro()))
-                                .child(self.avatar_grande(&a.nome, 128.0)),
-                        )
-                        .child(
-                            div()
-                                .flex()
-                                .flex_col()
-                                .gap(px(6.0))
-                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
-                                .child(tipo(div(), t().tipo.display).child(nome))
-                                .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
-                                    "{} · {}",
-                                    plural(a.albuns.len(), "álbum", "álbuns"),
-                                    plural(a.faixas.len(), "faixa", "faixas")
-                                )))
-                                .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
-                        ),
-                )
-                .when_some(bio, |d, b| d.child(b))
-                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child("Álbuns"))
-                .child(grade)
-                .child(div().h(px(24.0))),
-        );
-        match fundo {
-            Some(f) => div()
-                .size_full()
-                .relative()
-                .child(
-                    div()
-                        .absolute()
-                        .top(px(-36.0))
-                        .left(px(-36.0))
-                        .right(px(-36.0))
-                        .h(px(380.0))
-                        .overflow_hidden()
-                        .child(img(f).w_full().h(px(380.0)).object_fit(ObjectFit::Cover).opacity(0.45))
-                        .child(
-                            div()
-                                .absolute()
-                                .top_0()
-                                .left_0()
-                                .size_full()
-                                .bg(gpui_kit::linear_gradient(
-                                    180.0,
-                                    gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.25)), 0.0),
-                                    gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
-                                )),
-                        ),
-                )
-                .child(corpo),
-            None => corpo,
-        }
     }
 
     // ------------------------------------------------------------------ gêneros

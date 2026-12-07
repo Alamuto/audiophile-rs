@@ -51,17 +51,18 @@ pub enum Tela {
 }
 
 impl Tela {
-    /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (R7.2: as três abas fixas primeiro).
+    /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
+    /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
     pub const TODAS: [Tela; 15] = [
         Tela::Inicio,
-        Tela::Descobrir,
+        Tela::Soulseek,
         Tela::Buscar,
         Tela::Albuns,
         Tela::Artistas,
         Tela::Generos,
         Tela::Faixas,
         Tela::Playlists,
-        Tela::Soulseek,
+        Tela::Descobrir,
         Tela::Comunidade,
         Tela::Pastas,
         Tela::Tocando,
@@ -151,14 +152,14 @@ impl Tela {
     pub fn atalho(self) -> &'static str {
         match self {
             Tela::Inicio => "Ctrl 1",
-            Tela::Descobrir => "Ctrl 2",
+            Tela::Descobrir => "Ctrl 9",
             Tela::Buscar => "Ctrl 3",
             Tela::Albuns => "Ctrl 4",
             Tela::Artistas => "Ctrl 5",
             Tela::Generos => "Ctrl 6",
             Tela::Faixas => "Ctrl 7",
             Tela::Playlists => "Ctrl 8",
-            Tela::Soulseek => "Ctrl 9",
+            Tela::Soulseek => "Ctrl 2",
             Tela::Comunidade => "Ctrl 0",
             Tela::Pastas => "",
             Tela::Tocando => "Ctrl J",
@@ -308,6 +309,7 @@ pub enum Acao {
     // R7.5
     Descobrir(crate::descobrir_ui::AcaoDescobrir),
     Busca(crate::buscar_ui::AcaoBusca),
+    Pagina(crate::paginas_ui::AcaoPagina),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -365,6 +367,8 @@ pub enum Detalhe {
     Album(usize),
     Artista(TipoArtista, usize),
     Genero(usize),
+    /// R7.7: a página da faixa (Letra, Créditos, Parecidas)
+    Faixa(usize),
 }
 
 pub fn chave_tipo(t: TipoArtista) -> &'static str {
@@ -595,6 +599,16 @@ pub struct Casca {
     pub busca_aba: usize,
     pub busca_categoria: Option<crate::buscar_ui::Categoria>,
     pub rolagem_busca: ScrollHandle,
+    /// R7.7: as páginas
+    pub artista_aba: usize,
+    pub faixa_aba: usize,
+    pub rolagem_pagina: ScrollHandle,
+    pub busca_artista: Entity<InputState>,
+    pub cache_artista: Option<crate::paginas_ui::CachePagina>,
+    pub info_faixa: Option<Rc<crate::paginas_ui::InfoFaixa>>,
+    pub ocultas: std::collections::HashSet<String>,
+    /// a faixa escondida que o usuário mandou tocar (essa não é pulada)
+    pub tocar_explicito: Option<String>,
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -755,6 +769,8 @@ impl Casca {
 
         let filtro = cx.new(|cx| InputState::new(window, cx).placeholder("Filtrar"));
         let busca = cx.new(|cx| InputState::new(window, cx).placeholder("O que você quer ouvir?"));
+        let ocultas_cfg: std::collections::HashSet<String> = motor.config().interface.faixas_ocultas.iter().cloned().collect();
+        let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar neste artista"));
         let assinatura_busca = cx.subscribe_in(&busca, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 cx.notify();
@@ -956,6 +972,14 @@ impl Casca {
             busca_aba: 0,
             busca_categoria: None,
             rolagem_busca: ScrollHandle::new(),
+            artista_aba: 0,
+            faixa_aba: 0,
+            rolagem_pagina: ScrollHandle::new(),
+            busca_artista,
+            cache_artista: None,
+            info_faixa: None,
+            ocultas: ocultas_cfg,
+            tocar_explicito: None,
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1259,6 +1283,8 @@ impl Casca {
         } else {
             inicio.min(v.len() - 1)
         };
+        // a escondida que você escolheu tocar não é pulada
+        self.tocar_explicito = Some(v[inicio].caminho.clone());
         self.player.tocar_fila(v.iter().map(item_de).collect(), inicio);
         if aleatorio != self.inst.aleatorio {
             self.player.definir_aleatorio(aleatorio);
@@ -1439,6 +1465,10 @@ impl Casca {
             Acao::Busca(a) => {
                 self.fechar_menu();
                 self.executar_busca(a, window, cx);
+            }
+            Acao::Pagina(a) => {
+                self.fechar_menu();
+                self.executar_pagina(a, window, cx);
             }
             Acao::Inicio(a) => {
                 self.fechar_menu();
@@ -1844,6 +1874,7 @@ impl Casca {
         self.carregar_onda(cx);
         self.renovar_radio();
         self.atualizar_midia_faixa();
+        self.pular_se_oculta();
     }
 
     /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
