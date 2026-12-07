@@ -117,12 +117,15 @@ class Pc(private val ctx: Context, private val e: Estado) {
         runCatching { JSONObject(a.chamar("""{"op":"eu"}""")) }
             .map { j ->
                 permissoes = j.optJSONArray("permissoes")?.let { arr -> List(arr.length()) { arr.getString(it) } } ?: emptyList()
+                val antes = ligacao
                 ligacao =
                     when (j.optString("estado")) {
                         "permitido" -> Ligacao.Ok
                         "pendente" -> Ligacao.Pendente
                         else -> Ligacao.Revogado
                     }
+                // o PC acabou de permitir: a primeira sincronização vai já (ligada no pareamento, 14b)
+                if (antes == Ligacao.Pendente && ligacao == Ligacao.Ok && e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
                 ligacao == Ligacao.Ok
             }
             .getOrElse {
@@ -225,6 +228,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 ap = it.aparelho
                 info = it.aparelho.pc()
                 ligacao = Ligacao.Pendente
+                // receber a música vem ligado no pareamento (questionário da R6, 14b); dá para desligar na aba PC
+                e.prefs.sincronizar = true
+                Sincronizacao.agendar(ctx, e.prefs, agora = false)
                 eventos?.cancel()
                 eventos = null
                 conectar()

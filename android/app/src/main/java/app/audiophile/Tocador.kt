@@ -393,6 +393,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             val bp = withContext(Dispatchers.IO) { bitPerfeito.ajustar(prefs.bitPerfeito, i?.taxa?.toInt() ?: 0, i?.bits?.toInt() ?: 0) }
             saida = if (bp) bitPerfeito.descricao else null
             aplicarGanho(i, caminho, vizinhos, bp)
+            // sem letra no aparelho: o LRCLIB (questionário da R6, 9b); fica guardada no banco do app
+            if (l == null && prefs.letrasOnline) {
+                val online = withContext(Dispatchers.IO) { runCatching { b.buscarLetraOnline(caminho) }.getOrNull() }
+                if (online != null && caminhos.getOrNull(pos) == caminho) letra = online
+            }
         }
     }
 

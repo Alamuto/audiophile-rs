@@ -1,5 +1,9 @@
 # Questionário da R6 (o app do celular)
 
+> **Respondido em 07/12/2026: "9 b / 14 b / O restante aceito."** R6 aceita. 9b: o celular busca a letra no
+> LRCLIB quando a faixa não tem nenhuma (interruptor em Configurações, ligado por padrão). 14b: parear já liga
+> a sincronização. As outras respostas ficam como a opção **(atual)**.
+
 Decisões que tomei sozinho durante a R6, com a opção que está no código marcada **(atual)**. Responda
 "tudo como está", ou só as exceções (por exemplo "tudo como está, menos 4b").
 

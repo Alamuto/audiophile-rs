@@ -7,6 +7,7 @@ use std::sync::{Arc, Mutex};
 
 use core_library::colecao::{Colecao, TipoArtista};
 use core_library::{capas, varredura};
+use core_store::servicos::LetraGuardada;
 use core_store::{Banco, Reproducao};
 
 #[derive(Debug, thiserror::Error, uniffi::Error)]
@@ -252,6 +253,27 @@ fn agora_s() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.as_secs() as i64)
+}
+
+fn letra_info(l: core_meta::letras::Letra, origem: &str) -> LetraInfo {
+    use core_meta::letras::Letra;
+    let (sincronizada, linhas) = match l {
+        Letra::Sincronizada(v) => {
+            (true, v.into_iter().map(|x| LinhaLetra { inicio_ms: x.inicio_ms, texto: x.texto }).collect())
+        }
+        Letra::Simples(v) => (false, v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect()),
+    };
+    LetraInfo { sincronizada, linhas, origem: origem.to_owned() }
+}
+
+/// A letra do LRCLIB guardada no banco (a sincronizada vence). `None`: o serviço não tinha.
+fn guardada_em_info(g: &core_store::servicos::LetraGuardada) -> Option<LetraInfo> {
+    let origem = core_meta::letras::Origem::Lrclib.nome();
+    if let Some(l) = g.sincronizada.as_deref().and_then(core_meta::letras::interpretar) {
+        return Some(letra_info(l, origem));
+    }
+    let s = g.simples.as_deref()?;
+    Some(letra_info(core_meta::letras::Letra::Simples(s.lines().map(str::to_owned).collect()), origem))
 }
 
 impl Biblioteca {
@@ -518,17 +540,44 @@ impl Biblioteca {
         })
     }
 
-    /// A letra local da faixa (`.lrc` ao lado vence; depois a das tags). Nada de rede no celular.
+    /// A letra da faixa sem rede: o `.lrc` ao lado vence, depois a das tags, depois a do LRCLIB já guardada
+    /// no banco do app (nunca nos arquivos de música, R-D14).
     pub fn letra(&self, caminho: String) -> Option<LetraInfo> {
-        use core_meta::letras::{ler, Letra};
-        let (l, origem) = ler(Path::new(&caminho))?;
-        let (sincronizada, linhas) = match l {
-            Letra::Sincronizada(v) => {
-                (true, v.into_iter().map(|x| LinhaLetra { inicio_ms: x.inicio_ms, texto: x.texto }).collect())
-            }
-            Letra::Simples(v) => (false, v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect()),
+        if let Some((l, origem)) = core_meta::letras::ler(Path::new(&caminho)) {
+            return Some(letra_info(l, origem.nome()));
+        }
+        let g = self.banco.lock().unwrap().letra_online(&caminho).ok()??;
+        guardada_em_info(&g)
+    }
+
+    /// Procura no LRCLIB a letra que não está no aparelho (questionário da R6, 9b). Bloqueia na rede: chame
+    /// fora da linha principal. Não busca se há letra local ou se o LRCLIB respondeu "não tem" há menos de 30
+    /// dias. A resposta, achando ou não, fica no banco; só saem do aparelho artista, título, álbum e duração.
+    pub fn buscar_letra_online(&self, caminho: String) -> Option<LetraInfo> {
+        const DE_NOVO_S: i64 = 30 * 86_400;
+        if core_meta::letras::ler(Path::new(&caminho)).is_some() {
+            return None;
+        }
+        if let Ok(Some(g)) = self.banco.lock().unwrap().letra_online(&caminho)
+            && (g.achou || g.quando > agora_s() - DE_NOVO_S)
+        {
+            return guardada_em_info(&g);
+        }
+        let c = self.montar().ok()?;
+        let f = c.faixas.iter().find(|f| f.caminho == caminho)?;
+        // sem rede ou serviço fora do ar: não grava nada, tenta de novo na próxima vez que tocar
+        let achada = core_meta::lrclib::buscar(&f.artistas_texto(), &f.titulo, &f.album, (f.duracao_ms / 1000) as u32)
+            .ok()?
+            .unwrap_or_default();
+        let g = LetraGuardada {
+            achou: !achada.vazia(),
+            sincronizada: achada.sincronizada,
+            simples: achada.simples,
+            instrumental: achada.instrumental,
+            quando: agora_s(),
         };
-        Some(LetraInfo { sincronizada, linhas, origem: origem.nome().to_owned() })
+        let _ = self.banco.lock().unwrap().gravar_letra_online(&caminho, &g);
+        guardada_em_info(&g)
     }
 
     /// As playlists comuns (as inteligentes ficam no PC), com as faixas.
@@ -712,6 +761,30 @@ mod testes {
         assert!(l.sincronizada);
         assert_eq!(l.linhas[1].inicio_ms, 2500);
         assert!(bib.info_tocar(caminho.clone()).is_some());
+        // a local vence: nem consulta o LRCLIB
+        assert!(bib.buscar_letra_online(caminho.clone()).is_none());
+
+        // letra do LRCLIB guardada no banco: sai sem rede, por `letra` e por `buscar_letra_online`
+        let outra = c.faixas.iter().find(|f| f.titulo.contains("Segunda")).unwrap().caminho.clone();
+        assert!(bib.letra(outra.clone()).is_none());
+        let g = LetraGuardada {
+            sincronizada: Some("[00:00.50]do LRCLIB\n".into()),
+            simples: Some("do LRCLIB".into()),
+            instrumental: false,
+            achou: true,
+            quando: agora_s(),
+        };
+        bib.banco.lock().unwrap().gravar_letra_online(&outra, &g).unwrap();
+        let l = bib.letra(outra.clone()).unwrap();
+        assert!(l.sincronizada);
+        assert_eq!(l.origem, "LRCLIB");
+        assert_eq!(l.linhas[0].texto, "do LRCLIB");
+        assert_eq!(bib.buscar_letra_online(outra.clone()).unwrap().linhas[0].inicio_ms, 500);
+        // "não tem" há pouco: não pergunta de novo (e não precisa de rede para responder)
+        let nada = LetraGuardada { achou: false, quando: agora_s(), ..Default::default() };
+        bib.banco.lock().unwrap().gravar_letra_online(&outra, &nada).unwrap();
+        assert!(bib.buscar_letra_online(outra.clone()).is_none());
+        assert!(bib.letra(outra).is_none());
 
         // playlists: criar, acrescentar sem repetir, reordenar, apagar
         let outra = c.faixas.iter().find(|f| f.caminho != caminho).unwrap().caminho.clone();

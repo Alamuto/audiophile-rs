@@ -137,6 +137,14 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
                 p.bitPerfeito,
             ) { p.bitPerfeito = it; estado.tocador.reaplicarGanho() }
         }
+        item(key = "letras") {
+            Interruptor(
+                Icones.micVocal,
+                "Buscar letras na internet",
+                "Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app",
+                p.letrasOnline,
+            ) { p.letrasOnline = it }
+        }
         item(key = "fone") { Interruptor(Icones.headphones, "Tocar ao conectar o fone", "Com fio, Bluetooth ou USB", p.autoplayFone) { p.autoplayFone = it } }
         item(key = "lista") { Opcao(Icones.listMusic, "Ao tocar uma faixa de uma lista", p.tocarNaLista.rotulo) { escolha = Escolha("Ao tocar de uma lista, tocar…", TocarDe.entries, p.tocarNaLista, { it.rotulo }) { p.tocarNaLista = it } } }
         item(key = "pai") { Opcao(Icones.disc3, "Ao tocar de um álbum ou artista", p.tocarNoPai.rotulo) { escolha = Escolha("Ao tocar de um álbum ou artista, tocar…", TocarDe.entries, p.tocarNoPai, { it.rotulo }) { p.tocarNoPai = it } } }

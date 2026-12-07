@@ -126,6 +126,7 @@ class Preferencias(ctx: Context) {
     var lembrarPausa by bool("lembrar_pausa", true) // remember_pause
     /** Novo: saída bit-perfect para DAC USB (Android 14+). */
     var bitPerfeito by bool("bit_perfeito", true)
+    var letrasOnline by bool("letras_online", true) // questionário da R6, 9b (o Auxio não tem)
 
     // ── PC (o que era o Audiófilo do Auxio Plus) ──
     var sincronizar by bool("sincronizar", false)
