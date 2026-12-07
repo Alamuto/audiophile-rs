@@ -72,6 +72,13 @@ uso:
                                   playlists com o celular, limpeza das lixeiras (confirmar: tira a
                                   trava de muita coisa de uma vez)
   audiophile curadoria apagar PASTA|ARQUIVO...  apaga um álbum para a lixeira (30 dias)
+  audiophile status               o estado da esteira e dos aparelhos (o --hub-status do Python)
+  audiophile aparelhos            os aparelhos pareados (celular, outro PC)
+  audiophile aparelhos ligar|desligar  aceitar aparelhos pelo canal iroh (vale ao abrir o app)
+  audiophile aparelhos convite    o QR e o link para parear um aparelho
+  audiophile aparelhos novo-codigo  troca o código (o QR anterior para de valer)
+  audiophile aparelhos permitir|revogar|esquecer ID  (o começo do ID basta)
+  audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
   audiophile tocar ALVO...        toca arquivos, pastas ou --buscar TERMO
       --exclusivo                 modo exclusivo (bit-perfect quando possível)
       --manter-taxa               no exclusivo, reamostra para a taxa aberta em vez de reabrir
@@ -563,6 +570,8 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             });
         }
         "curadoria" => return curadoria(&m, params),
+        "aparelhos" => return aparelhos(&m, params),
+        "status" => return status(&m),
         "diagnostico" | "diagnóstico" => {
             let saida = params
                 .first()
@@ -1419,6 +1428,218 @@ Gravar: audiophile esteira revisar {id} 1 3 ...  (ou todas; descartar joga fora)
         println!("  {descartadas} descartada(s)");
     }
     Ok(rc)
+}
+
+
+/// Um aparelho pelo começo do ID.
+fn achar_aparelho(m: &Motor, prefixo: &str) -> engine::Res<Option<core_store::aparelhos::AparelhoSalvo>> {
+    let todos = m.com_banco(|b| b.aparelhos())?;
+    let achados: Vec<_> = todos.into_iter().filter(|a| a.id.starts_with(prefixo.trim())).collect();
+    Ok(match achados.len() {
+        1 => achados.into_iter().next(),
+        0 => {
+            eprintln!("nenhum aparelho com o ID {prefixo}");
+            None
+        }
+        _ => {
+            eprintln!("mais de um aparelho começa com {prefixo}; mande mais letras");
+            None
+        }
+    })
+}
+
+fn visto(t: Option<i64>) -> String {
+    match t.and_then(|s| jiff::Timestamp::from_second(s).ok()) {
+        Some(t) => t
+            .to_zoned_datetime(jiff::tz::TimeZone::system())
+            .strftime("%d/%m %H:%M")
+            .to_string(),
+        None => "nunca".into(),
+    }
+}
+
+/// `audiophile aparelhos ...`: lista, convite (QR), permitir, revogar, esquecer, ligar, servir.
+fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
+    let sub = params.first().map(String::as_str).unwrap_or("");
+    let alvo = params.get(1).map(String::as_str).unwrap_or("");
+    match sub {
+        "" | "listar" => {
+            let c = m.config().rede;
+            println!(
+                "canal dos aparelhos: {}{}",
+                if c.ligada { "ligado" } else { "desligado (audiophile aparelhos ligar)" },
+                if c.ligada && !c.aceitar_pareamento { ", sem pareamentos novos" } else { "" }
+            );
+            let lista = m.com_banco(|b| b.aparelhos())?;
+            if lista.is_empty() {
+                println!("nenhum aparelho pareado: audiophile aparelhos convite");
+            }
+            for a in lista {
+                println!(
+                    "  {}  {:<10} {:<24} {:<8} visto {}{}  [{}]",
+                    &a.id[..a.id.len().min(10)],
+                    a.estado,
+                    a.nome,
+                    a.tipo,
+                    visto(a.visto),
+                    if a.caminho.is_empty() { String::new() } else { format!(" ({})", a.caminho) },
+                    a.permissoes
+                );
+            }
+        }
+        "ligar" | "desligar" => {
+            let sim = sub == "ligar";
+            m.mudar_config(|c| c.rede.ligada = sim)?;
+            println!(
+                "canal dos aparelhos {} (vale na próxima vez que o app abrir)",
+                if sim { "ligado" } else { "desligado" }
+            );
+        }
+        "convite" | "novo-codigo" => {
+            let (chave, arq) = engine::remoto::arquivos(&m.locais().dados);
+            let k = sync::ponto::chave(&chave)?;
+            let agora = jiff::Timestamp::now().as_second();
+            let mut p = sync::pareamento::Pareamento::abrir(Some(&arq), agora);
+            if sub == "novo-codigo" {
+                p.trocar(agora);
+                println!("código trocado; o QR anterior não vale mais");
+            }
+            let (codigo, vence) = p.codigo(agora);
+            let conv = sync::pareamento::Convite {
+                pc: k.public().to_string(),
+                codigo: codigo.clone(),
+                nome: engine::remoto::nome_do_pc(&m.config().rede.nome),
+            };
+            if let Some(q) = sync::qr::terminal(&conv.link()) {
+                println!("{q}");
+            }
+            println!("link:   {}", conv.link());
+            println!("código: {codigo} (vale até {}; troca a cada uso)", visto(Some(vence)));
+            if !m.config().rede.ligada {
+                println!("o canal está desligado: audiophile aparelhos ligar");
+            }
+        }
+        "permitir" | "revogar" | "esquecer" if !alvo.is_empty() => {
+            let Some(a) = achar_aparelho(m, alvo)? else {
+                return Ok(ExitCode::from(1));
+            };
+            match sub {
+                "permitir" => {
+                    m.com_banco(|b| b.aparelho_estado(&a.id, "permitido"))?;
+                }
+                "revogar" => {
+                    m.com_banco(|b| b.aparelho_estado(&a.id, "revogado"))?;
+                }
+                _ => {
+                    m.com_banco(|b| b.aparelho_esquecer(&a.id))?;
+                }
+            }
+            println!("{}: {}", a.nome, match sub {
+                "permitir" => "permitido",
+                "revogar" => "revogado (a próxima chamada dele é recusada)",
+                _ => "esquecido",
+            });
+        }
+        "servir" => return servir(m),
+        _ => {
+            eprint!("{AJUDA}");
+            return Ok(ExitCode::from(2));
+        }
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+/// `audiophile aparelhos servir`: o canal sem janela (com a esteira e o Soulseek, se ligados).
+fn servir(m: &Motor) -> engine::Res<ExitCode> {
+    if !m.config().rede.ligada {
+        m.mudar_config(|c| c.rede.ligada = true)?;
+        println!("canal dos aparelhos ligado");
+    }
+    let mut eventos = m.assinar();
+    let _slsk = m.soulseek_ligar().ok();
+    if m.config().esteira.ligada {
+        m.soulseek_conectar();
+        if let Err(e) = m.esteira_ligar() {
+            eprintln!("esteira: {e}");
+        }
+    }
+    m.remoto_ligar()?;
+    let r = m.remoto().ok_or_else(|| engine::Erro::Arquivo("o canal não ligou".into()))?;
+    println!("PC: {}", r.servidor().id());
+    r.bloquear(r.servidor().online());
+    println!("na internet (descoberta e relay prontos); aparelhos pareados já podem chamar");
+    let (tx, parar) = std::sync::mpsc::channel();
+    let _ = ctrlc::set_handler(move || {
+        let _ = tx.send(());
+    });
+    println!("esperando aparelhos (Ctrl+C para sair)");
+    let mut conectados = Vec::new();
+    loop {
+        if parar.try_recv().is_ok() {
+            break;
+        }
+        match eventos.try_recv() {
+            Ok(core_model::Event::Notice { title, message, .. }) => println!("* {title}: {message}"),
+            Ok(core_model::Event::DevicesChanged) => {
+                let agora = r.servidor().conectados();
+                if agora != conectados {
+                    let nomes = r.servidor().aparelhos();
+                    for (id, caminho) in &agora {
+                        let nome = nomes.iter().find(|a| &a.id == id).map_or(id.as_str(), |a| a.nome.as_str());
+                        println!("  conectado: {nome} ({caminho})");
+                    }
+                    if agora.is_empty() {
+                        println!("  nenhum aparelho conectado");
+                    }
+                    conectados = agora;
+                }
+            }
+            Ok(_) | Err(tokio::sync::broadcast::error::TryRecvError::Lagged(_)) => {}
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(200)),
+        }
+    }
+    drop(r);
+    m.remoto_desligar();
+    m.esteira_desligar();
+    m.soulseek_desligar();
+    println!("canal parado");
+    Ok(ExitCode::SUCCESS)
+}
+
+/// `audiophile status`: o `--hub-status` do Python (esteira, Soulseek, pedidos por estado, aparelhos).
+fn status(m: &Motor) -> engine::Res<ExitCode> {
+    let c = m.config();
+    println!("audiophile {}", env!("CARGO_PKG_VERSION"));
+    println!(
+        "esteira: {}",
+        if c.esteira.ligada {
+            format!("ligada, coleção {}", c.esteira.colecao.display())
+        } else {
+            "desligada".into()
+        }
+    );
+    let pedidos = m.pedidos(1000)?;
+    let mut por: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+    for p in &pedidos {
+        *por.entry(p.estado.rotulo()).or_default() += 1;
+    }
+    if por.is_empty() {
+        println!("pedidos: nenhum");
+    } else {
+        let partes: Vec<String> = por.iter().map(|(k, v)| format!("{k}: {v}")).collect();
+        println!("pedidos: {}", partes.join(" · "));
+    }
+    let lista = m.com_banco(|b| b.aparelhos())?;
+    println!(
+        "aparelhos: canal {}; {} pareado(s), {} pendente(s)",
+        if c.rede.ligada { "ligado" } else { "desligado" },
+        lista.iter().filter(|a| a.estado == "permitido").count(),
+        lista.iter().filter(|a| a.estado == "pendente").count()
+    );
+    for a in lista.iter().filter(|a| a.estado != "revogado") {
+        println!("  {:<24} {:<10} visto {}", a.nome, a.estado, visto(a.visto));
+    }
+    Ok(ExitCode::SUCCESS)
 }
 
 #[cfg(test)]

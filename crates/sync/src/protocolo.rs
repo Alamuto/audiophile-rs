@@ -1,0 +1,503 @@
+//! O protocolo entre o PC e os aparelhos (R5.1/R5.2), sobre o canal iroh.
+//!
+//! Cada chamada abre um fluxo bidirecional do QUIC: o aparelho manda um quadro com a [`Chamada`] e o PC
+//! responde um quadro com a [`Resposta`]. Os eventos e os arquivos usam um fluxo longo (o aparelho pede,
+//! o PC vai mandando). Um quadro é o tamanho (u32, little-endian) seguido do JSON.
+//!
+//! As operações são as rotas da API v1 do hub (`app3/contracts/hub-v1.md`) com os mesmos nomes de
+//! estado e os mesmos códigos de erro; só o transporte mudou. Quem chama é identificado pela chave do
+//! iroh (o QUIC prova a posse da chave privada), então não há HMAC nem nonce: a fila sem rede usa só o
+//! `id` da chamada para não processar nada duas vezes.
+
+use core_model::Permission;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// ALPN do canal (muda quando o protocolo deixar de ser compatível).
+pub const ALPN: &[u8] = b"audiophile/1";
+/// Versão do protocolo dentro do ALPN, para avisos de "atualize o app".
+pub const VERSAO: u32 = 1;
+/// Quadro maior que isto é recusado (como o `MAX_BODY` da API, com folga para listas grandes).
+pub const MAX_QUADRO: usize = 4 << 20;
+
+/// Uma chamada do aparelho.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Chamada {
+    /// Presente quando a chamada veio da fila sem rede: o PC processa cada `id` uma vez só e devolve
+    /// a mesma resposta se ela chegar de novo. 12 a 64 caracteres `[A-Za-z0-9_-]`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fila: Option<String>,
+    /// Quando a chamada foi feita no aparelho (segundos Unix); a fila sem rede vence em 14 dias.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub feita: Option<i64>,
+    #[serde(flatten)]
+    pub op: Operacao,
+}
+
+impl Chamada {
+    pub fn agora(op: Operacao) -> Self {
+        Self {
+            fila: None,
+            feita: None,
+            op,
+        }
+    }
+}
+
+/// Tipo de busca (o `kind` da API).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum TipoBusca {
+    #[default]
+    Album,
+    Faixa,
+    Artista,
+}
+
+/// O que fazer com um álbum da coleção (`POST /v1/library/actions`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AcaoBiblioteca {
+    /// Versão melhor.
+    Melhorar,
+    /// Pedir as faixas que faltam.
+    Completar,
+    /// Apagar (para a lixeira de 30 dias); exige `confirmar`.
+    Apagar,
+}
+
+/// As operações. O nome em `op` é o que vai no fio.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum Operacao {
+    // ---- canal e pareamento (R5.1) ----
+    /// Está vivo? Livre, como `GET /v1/health`.
+    Saude,
+    /// Parear com o código do QR. A única operação aceita de uma chave desconhecida.
+    Parear {
+        codigo: String,
+        nome: String,
+        #[serde(default = "tipo_celular")]
+        tipo: String,
+    },
+    /// Quem sou eu para o PC (pendente, permitido, revogado) e o que posso. `GET /v1/me`.
+    Eu,
+    /// Fluxo de eventos depois do número `desde` (0: só os novos). `GET /v1/events`.
+    Eventos {
+        #[serde(default)]
+        desde: i64,
+    },
+
+    // ---- pedidos e buscas (R5.2) ----
+    /// `GET /v1/status`.
+    Estado,
+    /// `POST /v1/searches`.
+    Buscar {
+        consulta: String,
+        #[serde(default)]
+        tipo: TipoBusca,
+        #[serde(default)]
+        permitir_perdas: bool,
+    },
+    /// `GET /v1/searches/{id}`.
+    Busca {
+        id: String,
+        #[serde(default)]
+        limite: Option<usize>,
+    },
+    /// `GET /v1/candidates/{id}`.
+    Candidato { id: String },
+    /// `POST /v1/requests`: por candidato ou por consulta.
+    Pedir {
+        #[serde(default)]
+        candidato: Option<String>,
+        #[serde(default)]
+        consulta: Option<String>,
+        #[serde(default)]
+        tipo: TipoBusca,
+        #[serde(default)]
+        auto: Option<bool>,
+        #[serde(default)]
+        wishlist: bool,
+        /// Evita pedir duas vezes o mesmo (8 a 80 caracteres).
+        #[serde(default)]
+        chave: Option<String>,
+    },
+    /// `GET /v1/requests`.
+    Pedidos {
+        #[serde(default)]
+        estados: Vec<String>,
+        #[serde(default)]
+        limite: Option<usize>,
+        /// Só os mudados depois disto (segundos Unix).
+        #[serde(default)]
+        desde: Option<i64>,
+    },
+    /// `GET /v1/requests/{id}`.
+    Pedido { id: String },
+    Cancelar { id: String },
+    TentarDeNovo { id: String },
+    AceitarQuarentena { id: String },
+    Escolher { id: String, candidato: String },
+    ParaWishlist { id: String },
+    TrocarFonte {
+        id: String,
+        #[serde(default)]
+        candidato: Option<String>,
+    },
+
+    // ---- biblioteca ----
+    /// `GET /v1/library/lookup`.
+    JaTenho {
+        #[serde(default)]
+        artista: String,
+        #[serde(default)]
+        album: String,
+        #[serde(default)]
+        faixa: String,
+    },
+    /// `POST /v1/library/actions`. O álbum é dado pelos arquivos dos prontos (como o celular os vê)
+    /// ou por artista + álbum.
+    Biblioteca {
+        acao: AcaoBiblioteca,
+        #[serde(default)]
+        arquivos: Vec<String>,
+        #[serde(default)]
+        artista: String,
+        #[serde(default)]
+        album: String,
+        #[serde(default)]
+        confirmar: bool,
+    },
+    /// `GET /v1/library/missing`.
+    Faltando { artista: String },
+    /// `GET /v1/library/pc-stats`.
+    EstatisticasPc,
+    /// O aparelho manda as estatísticas e favoritas dele (o `phone-stats` do Syncthing).
+    EstatisticasAparelho { dados: Value },
+    /// `GET /v1/library/removal`.
+    Remocao,
+    /// `POST /v1/library/removal/confirm`: só o próprio PC.
+    ConfirmarRemocao,
+    /// `GET /v1/playlists`.
+    Playlists,
+    /// O aparelho manda as playlists dele (a ponte de playlists).
+    PlaylistsAparelho { dados: Value },
+
+    // ---- aparelhos ----
+    /// `GET /v1/devices`: só o próprio PC.
+    Aparelhos,
+
+    // ---- controle da reprodução no PC ----
+    Tocar,
+    Pausar,
+    Proxima,
+    Anterior,
+    Volume { volume: f32 },
+    /// O que está tocando no PC.
+    Tocando,
+
+    // ---- sincronização (R5.3/R5.4) ----
+    /// O que este aparelho deve ter (álbuns completos, com o BLAKE3 de cada arquivo).
+    Manifesto,
+    /// Um arquivo pelo hash, a partir do byte `desde` (fluxo longo: cabeçalho e os bytes).
+    Arquivo {
+        hash: String,
+        #[serde(default)]
+        desde: u64,
+    },
+    /// O aparelho confirma o que tem (hashes) depois de uma rodada: Sincronizando → No celular.
+    Recebidos { hashes: Vec<String> },
+    /// Muda o que vai para este aparelho.
+    Selecao { selecao: Value },
+}
+
+fn tipo_celular() -> String {
+    "celular".into()
+}
+
+/// Quem pode chamar.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Acesso {
+    /// Qualquer um, até chave desconhecida.
+    Livre,
+    /// Aparelho conhecido, mesmo pendente (para saber se já foi permitido).
+    Conhecido,
+    /// Aparelho permitido, com esta permissão.
+    Exige(Permission),
+    /// Só o próprio PC (nunca por aqui).
+    SoPc,
+}
+
+impl Operacao {
+    pub fn acesso(&self) -> Acesso {
+        use Operacao::*;
+        match self {
+            Saude | Parear { .. } => Acesso::Livre,
+            Eu => Acesso::Conhecido,
+            Eventos { .. }
+            | Estado
+            | Buscar { .. }
+            | Busca { .. }
+            | Candidato { .. }
+            | Pedir { .. }
+            | Pedidos { .. }
+            | Pedido { .. }
+            | Cancelar { .. }
+            | TentarDeNovo { .. }
+            | AceitarQuarentena { .. }
+            | Escolher { .. }
+            | ParaWishlist { .. }
+            | TrocarFonte { .. }
+            | JaTenho { .. }
+            | Biblioteca { .. }
+            | Faltando { .. }
+            | Remocao => Acesso::Exige(Permission::Request),
+            Tocar | Pausar | Proxima | Anterior | Volume { .. } | Tocando => {
+                Acesso::Exige(Permission::RemoteControl)
+            }
+            EstatisticasPc
+            | EstatisticasAparelho { .. }
+            | Playlists
+            | PlaylistsAparelho { .. }
+            | Manifesto
+            | Arquivo { .. }
+            | Recebidos { .. }
+            | Selecao { .. } => Acesso::Exige(Permission::Receive),
+            ConfirmarRemocao | Aparelhos => Acesso::SoPc,
+        }
+    }
+
+    /// Muda alguma coisa no PC (só estas entram na fila sem rede, como na caixa postal do Python).
+    pub fn muda_algo(&self) -> bool {
+        use Operacao::*;
+        matches!(
+            self,
+            Pedir { .. }
+                | Cancelar { .. }
+                | TentarDeNovo { .. }
+                | AceitarQuarentena { .. }
+                | Escolher { .. }
+                | ParaWishlist { .. }
+                | TrocarFonte { .. }
+                | Biblioteca { .. }
+                | EstatisticasAparelho { .. }
+                | PlaylistsAparelho { .. }
+                | Selecao { .. }
+        )
+    }
+
+    /// Nome no fio (para registro e limites).
+    pub fn nome(&self) -> String {
+        serde_json::to_value(self)
+            .ok()
+            .and_then(|v| v.get("op").and_then(Value::as_str).map(str::to_owned))
+            .unwrap_or_default()
+    }
+}
+
+/// Códigos de erro (os da API v1).
+pub mod codigos {
+    pub const PEDIDO_INVALIDO: &str = "invalid_request";
+    pub const NAO_ACHADO: &str = "not_found";
+    pub const CONFLITO: &str = "conflict";
+    pub const PROIBIDO: &str = "forbidden";
+    pub const NAO_APROVADO: &str = "pending_approval";
+    pub const REVOGADO: &str = "revoked";
+    pub const DESCONHECIDO: &str = "unknown_device";
+    pub const CODIGO_ERRADO: &str = "bad_code";
+    pub const RITMO: &str = "rate_limited";
+    pub const INDISPONIVEL: &str = "unavailable";
+    pub const SOULSEEK: &str = "soulseek_disconnected";
+    pub const VENCIDO: &str = "expired";
+    pub const INTERNO: &str = "internal";
+    pub const VERSAO: &str = "version_mismatch";
+}
+
+/// Um erro para o aparelho.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ErroRemoto {
+    pub codigo: String,
+    pub mensagem: String,
+    /// Vale tentar de novo depois (Soulseek fora, limite de ritmo).
+    #[serde(default)]
+    pub repetir: bool,
+    /// Segundos para tentar de novo, quando se sabe.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub depois: Option<i64>,
+}
+
+impl ErroRemoto {
+    pub fn novo(codigo: &str, mensagem: impl Into<String>) -> Self {
+        Self {
+            codigo: codigo.into(),
+            mensagem: mensagem.into(),
+            repetir: false,
+            depois: None,
+        }
+    }
+
+    pub fn repetivel(mut self, depois: Option<i64>) -> Self {
+        self.repetir = true;
+        self.depois = depois;
+        self
+    }
+}
+
+impl std::fmt::Display for ErroRemoto {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} ({})", self.mensagem, self.codigo)
+    }
+}
+
+impl std::error::Error for ErroRemoto {}
+
+/// A resposta de uma chamada.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "r", rename_all = "snake_case")]
+pub enum Resposta {
+    Ok { dados: Value },
+    Erro(ErroRemoto),
+}
+
+impl From<Result<Value, ErroRemoto>> for Resposta {
+    fn from(r: Result<Value, ErroRemoto>) -> Self {
+        match r {
+            Ok(dados) => Resposta::Ok { dados },
+            Err(e) => Resposta::Erro(e),
+        }
+    }
+}
+
+impl From<Resposta> for Result<Value, ErroRemoto> {
+    fn from(r: Resposta) -> Self {
+        match r {
+            Resposta::Ok { dados } => Ok(dados),
+            Resposta::Erro(e) => Err(e),
+        }
+    }
+}
+
+/// Um evento para o aparelho: o número (para retomar) e o conteúdo.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EventoRemoto {
+    pub seq: i64,
+    #[serde(flatten)]
+    pub dados: Value,
+}
+
+/// Primeiro quadro do fluxo de eventos: de onde começa e se o aparelho tem de recarregar tudo
+/// (o `desde` pedido já foi apagado).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct InicioEventos {
+    pub ultimo: i64,
+    pub recarregar: bool,
+}
+
+/// ID válido da fila sem rede (o mesmo formato da caixa postal do Python).
+pub fn id_valido(id: &str) -> bool {
+    (12..=64).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn chamada_no_fio() {
+        // o ID da fila sem rede fica em `fila`, para não colidir com o `id` das operações
+        let c = Chamada {
+            fila: Some("abcdefabcdef".into()),
+            feita: Some(5),
+            op: Operacao::Cancelar { id: "p1".into() },
+        };
+        let j = serde_json::to_value(&c).unwrap();
+        assert_eq!(j, serde_json::json!({"fila": "abcdefabcdef", "feita": 5, "op": "cancelar", "id": "p1"}));
+        assert_eq!(serde_json::from_value::<Chamada>(j).unwrap(), c);
+    }
+
+    #[test]
+    fn operacoes_vao_e_voltam() {
+        let ops = [
+            Operacao::Saude,
+            Operacao::Parear {
+                codigo: "123456".into(),
+                nome: "Pixel".into(),
+                tipo: "celular".into(),
+            },
+            Operacao::Buscar {
+                consulta: "Massive Attack Mezzanine".into(),
+                tipo: TipoBusca::Album,
+                permitir_perdas: false,
+            },
+            Operacao::Pedir {
+                candidato: None,
+                consulta: Some("x".into()),
+                tipo: TipoBusca::Artista,
+                auto: Some(true),
+                wishlist: true,
+                chave: Some("k-12345678".into()),
+            },
+            Operacao::Volume { volume: 0.5 },
+            Operacao::Arquivo {
+                hash: "ab".into(),
+                desde: 10,
+            },
+        ];
+        for op in ops {
+            let s = serde_json::to_string(&Chamada::agora(op.clone())).unwrap();
+            let c: Chamada = serde_json::from_str(&s).unwrap();
+            assert_eq!(c.op, op, "{s}");
+        }
+        let c: Chamada = serde_json::from_str(r#"{"op":"parear","codigo":"1","nome":"x"}"#).unwrap();
+        assert_eq!(
+            c.op,
+            Operacao::Parear {
+                codigo: "1".into(),
+                nome: "x".into(),
+                tipo: "celular".into()
+            }
+        );
+        assert_eq!(Operacao::TentarDeNovo { id: "x".into() }.nome(), "tentar_de_novo");
+    }
+
+    #[test]
+    fn acesso_por_operacao() {
+        assert_eq!(Operacao::Saude.acesso(), Acesso::Livre);
+        assert_eq!(Operacao::Eu.acesso(), Acesso::Conhecido);
+        assert_eq!(Operacao::Estado.acesso(), Acesso::Exige(Permission::Request));
+        assert_eq!(Operacao::Tocar.acesso(), Acesso::Exige(Permission::RemoteControl));
+        assert_eq!(Operacao::Manifesto.acesso(), Acesso::Exige(Permission::Receive));
+        assert_eq!(Operacao::ConfirmarRemocao.acesso(), Acesso::SoPc);
+        assert_eq!(Operacao::Aparelhos.acesso(), Acesso::SoPc);
+        assert!(Operacao::Cancelar { id: "x".into() }.muda_algo());
+        assert!(!Operacao::Estado.muda_algo());
+        assert!(!Operacao::Parear {
+            codigo: String::new(),
+            nome: String::new(),
+            tipo: String::new()
+        }
+        .muda_algo());
+    }
+
+    #[test]
+    fn resposta_no_fio() {
+        let r: Resposta = Ok(serde_json::json!({"a": 1})).into();
+        assert_eq!(serde_json::to_value(&r).unwrap(), serde_json::json!({"r": "ok", "dados": {"a": 1}}));
+        let r: Resposta = Err(ErroRemoto::novo(codigos::RITMO, "espere").repetivel(Some(3))).into();
+        let j = serde_json::to_value(&r).unwrap();
+        assert_eq!(j["r"], "erro");
+        assert_eq!(j["codigo"], "rate_limited");
+        assert_eq!(j["depois"], 3);
+        let volta: Resposta = serde_json::from_value(j).unwrap();
+        assert_eq!(volta, r);
+    }
+
+    #[test]
+    fn ids_da_fila() {
+        assert!(id_valido("abcDEF012_-x"));
+        assert!(!id_valido("curto"));
+        assert!(!id_valido("tem espaço no meio"));
+        assert!(!id_valido(&"a".repeat(65)));
+    }
+}

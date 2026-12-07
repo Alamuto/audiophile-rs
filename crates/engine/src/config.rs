@@ -29,6 +29,29 @@ pub struct Config {
     pub soulseek: slsk_client::ConfigSoulseek,
     /// a esteira: verificar, importar e converter o que chega (R4)
     pub esteira: Esteira,
+    /// aparelhos (celular, outro PC) pelo canal iroh (R5)
+    pub rede: Rede,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Rede {
+    /// Aceitar aparelhos pelo canal iroh. Desligado até o usuário parear o primeiro.
+    pub ligada: bool,
+    /// Nome do PC mostrado no aparelho; vazio = o nome do computador.
+    pub nome: String,
+    /// Aparelhos novos podem parear pelo QR (os já pareados continuam funcionando).
+    pub aceitar_pareamento: bool,
+}
+
+impl Default for Rede {
+    fn default() -> Self {
+        Self {
+            ligada: false,
+            nome: String::new(),
+            aceitar_pareamento: true,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -499,6 +522,7 @@ impl Default for Config {
             logs: Logs::default(),
             soulseek: slsk_client::ConfigSoulseek::default(),
             esteira: Esteira::default(),
+            rede: Rede::default(),
         }
     }
 }

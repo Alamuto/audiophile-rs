@@ -44,14 +44,26 @@ fn primeiro(s: &str) -> Option<String> {
 }
 
 impl Motor {
-    /// A pasta que vem do celular (`<pai dos prontos>/do-celular`, se existir, ou a configurada).
+    /// A pasta que vem do celular (a configurada, ou `<pai dos prontos>/do-celular` se existir, ou a
+    /// `do-celular` dos dados do app, onde o canal dos aparelhos grava, R5).
     pub fn do_celular(&self) -> Option<PathBuf> {
         let e = self.config().esteira;
         if !e.do_celular.as_os_str().is_empty() {
             return Some(e.do_celular);
         }
-        let p = e.prontos.parent()?.join("do-celular");
+        let p = e.prontos.parent().map(|p| p.join("do-celular"));
+        if let Some(p) = p.filter(|p| p.is_dir()) {
+            return Some(p);
+        }
+        let p = self.locais().dados.join("do-celular");
         p.is_dir().then_some(p)
+    }
+
+    /// Onde gravar o que chega de um aparelho pelo canal: a pasta que vem do celular, se já existe; se
+    /// não, a `do-celular` dos dados do app (fora da coleção e dos prontos).
+    pub fn do_celular_para_gravar(&self) -> PathBuf {
+        self.do_celular()
+            .unwrap_or_else(|| self.locais().dados.join("do-celular"))
     }
 
     /// A lixeira da curadoria.

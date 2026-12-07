@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
+pub mod aparelhos;
 pub mod consultas;
 pub mod esteira;
 pub mod servicos;
@@ -26,6 +27,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0003_playlists.sql"),
     include_str!("../migracoes/0004_servicos.sql"),
     include_str!("../migracoes/0005_esteira.sql"),
+    include_str!("../migracoes/0006_aparelhos.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

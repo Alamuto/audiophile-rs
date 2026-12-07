@@ -1,0 +1,41 @@
+# Questionário da R5 (rede e sincronização)
+
+Decisões que tomei sozinho durante a R5, com a opção que está no código marcada **(atual)**. Responda
+"tudo como está", ou só as exceções (por exemplo "tudo como está, menos 2b").
+
+## A. Pareamento e aparelhos (R5.1)
+
+**1. Código de pareamento.** O QR leva a chave do PC e um código.
+- a. **(atual)** 6 dígitos, vale 24 h, troca a cada uso, 5 erros em 5 minutos bloqueiam (igual ao Python).
+  A trava de verdade é o "Permitir" no PC.
+- b. Código longo (só pelo QR), vale 15 minutos.
+
+**2. Permissões de um aparelho novo.**
+- a. **(atual)** Pedir, controlar a reprodução e receber músicas. Você tira o que quiser na tela Aparelhos.
+- b. Só pedir e receber; controlar a reprodução você liga à mão.
+
+**3. Aparelho já permitido que lê o QR de novo** (reinstalou o app, por exemplo, mas a chave é a mesma).
+- a. **(atual)** Continua permitido, com as permissões que tinha.
+- b. Volta a esperar o "Permitir".
+
+**4. Aparelho revogado.**
+- a. **(atual)** As conexões caem na hora; se ele voltar, toda chamada recebe "revogado no PC; pareie de novo"
+  (o app mostra o motivo).
+- b. O PC nem responde (parece fora do ar).
+
+**5. Canal dos aparelhos.**
+- a. **(atual)** Desligado até você ligar (Configurações ou `audiophile aparelhos ligar`), como o "acesso do
+  celular" do Python.
+- b. Ligado desde o começo.
+
+## B. Operações (R5.2)
+
+**6. Progresso do download no celular.**
+- a. **(atual)** Vem quando o celular lê o pedido (a tela do pedido aberta lê a cada poucos segundos). Nada é
+  gravado por segundo.
+- b. Um evento por segundo empurrado para o celular (como o SSE do Python).
+
+**7. Estatísticas e playlists que chegam do celular** quando não existe a pasta `do-celular` ao lado dos
+prontos (a do Syncthing).
+- a. **(atual)** Vão para `do-celular` dentro dos dados do app (fora da coleção e dos prontos).
+- b. Criar `do-celular` ao lado dos prontos.

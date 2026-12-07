@@ -1,0 +1,346 @@
+//! O canal de ponta a ponta: PC e aparelho no mesmo processo, só por IP local (sem internet).
+//! Os casos são os do `test_hub_pairing.py`, `test_hub_api.py` (acesso) e `test_mailbox.py`.
+
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
+
+use core_model::Permission;
+use serde_json::{Value, json};
+use sync::aparelho::{Cliente, Fila};
+use sync::aparelhos::{Aparelho, EstadoAparelho};
+use sync::pareamento::Convite;
+use sync::ponto::Rede;
+use sync::protocolo::{Chamada, ErroRemoto, Operacao, codigos};
+use sync::servidor::{Aviso, ConfigServidor, Hub, RITMO_POR_MINUTO, Servidor};
+
+#[derive(Default)]
+struct HubFalso {
+    chamadas: AtomicUsize,
+    avisos: Mutex<Vec<Aviso>>,
+    /// Faz `pedir` falhar como "Soulseek fora" (vale repetir).
+    soulseek_fora: std::sync::atomic::AtomicBool,
+}
+
+impl Hub for HubFalso {
+    fn atender(&self, aparelho: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
+        self.chamadas.fetch_add(1, Ordering::SeqCst);
+        match op {
+            Operacao::Estado => Ok(json!({"ok": true, "quem": aparelho.nome})),
+            Operacao::Pedir { consulta, .. } => {
+                if self.soulseek_fora.load(Ordering::SeqCst) {
+                    return Err(ErroRemoto::novo(codigos::SOULSEEK, "Soulseek desconectado").repetivel(Some(30)));
+                }
+                Ok(json!({"id": format!("p{}", self.chamadas.load(Ordering::SeqCst)), "consulta": consulta}))
+            }
+            Operacao::Cancelar { id } if id == "nao-existe" => Err(ErroRemoto::novo(codigos::NAO_ACHADO, "pedido")),
+            _ => Ok(json!({"feito": op.nome()})),
+        }
+    }
+
+    fn aviso(&self, a: Aviso) {
+        self.avisos.lock().unwrap().push(a);
+    }
+}
+
+struct Cena {
+    dir: PathBuf,
+    hub: Arc<HubFalso>,
+    pc: Servidor,
+}
+
+async fn cena(nome: &str) -> Cena {
+    let dir = std::env::temp_dir().join(format!("canal-{nome}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let hub = Arc::new(HubFalso::default());
+    let pc = Servidor::iniciar(
+        ConfigServidor {
+            chave: dir.join("pc.chave"),
+            pareamento: dir.join("pareamento.json"),
+            banco: dir.join("biblioteca.db"),
+            nome: "PC de teste".into(),
+            rede: Rede::Local,
+        },
+        hub.clone(),
+    )
+    .await
+    .unwrap();
+    Cena { dir, hub, pc }
+}
+
+impl Cena {
+    async fn aparelho(&self, nome: &str) -> Cliente {
+        let chave = sync::ponto::chave(&self.dir.join(format!("{nome}.chave"))).unwrap();
+        Cliente::abrir(chave, Rede::Local, self.pc.endereco(), Some(&self.dir.join(format!("{nome}.fila.json"))))
+            .await
+            .unwrap()
+    }
+
+    async fn pareado(&self, nome: &str) -> Cliente {
+        let c = self.aparelho(nome).await;
+        c.parear(&self.pc.convite(), nome, "celular").await.unwrap();
+        assert!(self.pc.permitir(&c.id()));
+        c
+    }
+
+    async fn fim(self) {
+        self.pc.fechar().await;
+        let _ = std::fs::remove_dir_all(&self.dir);
+    }
+}
+
+fn codigo(r: Result<Value, ErroRemoto>) -> String {
+    r.err().map(|e| e.codigo).unwrap_or_else(|| "ok".into())
+}
+
+#[tokio::test]
+async fn pareamento_pendente_permitir_e_eu() {
+    let c = cena("parear").await;
+    let ap = c.aparelho("pixel").await;
+    // chave desconhecida: só saúde e parear
+    let s = ap.chamar(Operacao::Saude).await.unwrap();
+    assert_eq!(s["nome_pc"], "PC de teste");
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::DESCONHECIDO);
+    assert_eq!(codigo(ap.chamar(Operacao::Eu).await), codigos::DESCONHECIDO);
+    // código errado
+    let mut errado = c.pc.convite();
+    errado.codigo = if errado.codigo == "000000" { "111111".into() } else { "000000".into() };
+    assert_eq!(codigo(ap.parear(&errado, "Pixel", "celular").await), codigos::CODIGO_ERRADO);
+    // certo: pendente e o PC é avisado
+    let convite = c.pc.convite();
+    let r = ap.parear(&convite, "  Pixel   9 ", "celular").await.unwrap();
+    assert_eq!(r["estado"], "pendente");
+    assert_eq!(r["nome_pc"], "PC de teste");
+    assert!(matches!(&c.hub.avisos.lock().unwrap()[..], [Aviso::Pareou(a), ..] if a.nome == "Pixel 9"));
+    // o código foi usado: outro aparelho com o mesmo código não entra
+    let outro = c.aparelho("intruso").await;
+    assert_eq!(codigo(outro.parear(&convite, "x", "celular").await), codigos::CODIGO_ERRADO);
+    // pendente só pode "eu"
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::NAO_APROVADO);
+    let eu = ap.chamar(Operacao::Eu).await.unwrap();
+    assert_eq!(eu["estado"], "pendente");
+    // permitir vale na próxima chamada, sem reconectar
+    assert!(c.pc.permitir(&ap.id()));
+    assert_eq!(ap.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel 9");
+    assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["permissoes"], json!(["pedir", "controlar", "receber"]));
+    let lista = c.pc.aparelhos();
+    assert_eq!(lista.len(), 1);
+    assert_eq!(lista[0].estado, EstadoAparelho::Permitido);
+    assert!(lista[0].visto.is_some());
+    ap.fechar().await;
+    outro.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn permissoes_so_pc_e_revogar() {
+    let c = cena("revogar").await;
+    let ap = c.pareado("pixel").await;
+    assert_eq!(codigo(ap.chamar(Operacao::Manifesto).await), "ok");
+    // tirar "receber"
+    assert!(c.pc.mudar_permissoes(&ap.id(), &[Permission::Request]));
+    assert_eq!(codigo(ap.chamar(Operacao::Manifesto).await), codigos::PROIBIDO);
+    assert_eq!(codigo(ap.chamar(Operacao::Tocar).await), codigos::PROIBIDO);
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), "ok");
+    // o que é só do PC nunca passa
+    assert_eq!(codigo(ap.chamar(Operacao::Aparelhos).await), codigos::PROIBIDO);
+    assert_eq!(codigo(ap.chamar(Operacao::ConfirmarRemocao).await), codigos::PROIBIDO);
+    // revogar: a próxima chamada é recusada (E2E 13)
+    assert!(c.pc.revogar(&ap.id()));
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::REVOGADO);
+    assert_eq!(codigo(ap.chamar(Operacao::Eu).await), codigos::REVOGADO);
+    // parear de novo volta a pendente
+    let r = ap.parear(&c.pc.convite(), "Pixel", "celular").await.unwrap();
+    assert_eq!(r["estado"], "pendente");
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::NAO_APROVADO);
+    // permitido que pareia de novo continua permitido, com as permissões que tinha
+    c.pc.permitir(&ap.id());
+    c.pc.mudar_permissoes(&ap.id(), &[Permission::Request]);
+    let r = ap.parear(&c.pc.convite(), "Pixel", "celular").await.unwrap();
+    assert_eq!(r["estado"], "permitido");
+    assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["permissoes"], json!(["pedir"]));
+    // esquecer tira da lista
+    assert!(c.pc.esquecer(&ap.id()));
+    assert!(c.pc.aparelhos().is_empty());
+    assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::DESCONHECIDO);
+    ap.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn limite_de_ritmo_por_aparelho() {
+    let c = cena("ritmo").await;
+    let a = c.pareado("a").await;
+    let b = c.pareado("b").await;
+    for _ in 0..RITMO_POR_MINUTO {
+        a.chamar(Operacao::Estado).await.unwrap();
+    }
+    let e = a.chamar(Operacao::Estado).await.unwrap_err();
+    assert_eq!(e.codigo, codigos::RITMO);
+    assert!(e.repetir && e.depois.is_some_and(|d| d >= 1));
+    // o outro aparelho não sofre
+    assert_eq!(codigo(b.chamar(Operacao::Estado).await), "ok");
+    // a sincronização não conta
+    assert_eq!(codigo(a.chamar(Operacao::Manifesto).await), "ok");
+    a.fechar().await;
+    b.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn fila_sem_rede_processa_uma_vez() {
+    let c = cena("fila").await;
+    let ap = c.pareado("pixel").await;
+    let ch = Chamada {
+        fila: Some("fila-000000000001".into()),
+        feita: Some(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() as i64),
+        op: Operacao::Pedir {
+            candidato: None,
+            consulta: Some("Mezzanine".into()),
+            tipo: Default::default(),
+            auto: None,
+            wishlist: false,
+            chave: None,
+        },
+    };
+    let r1 = ap.chamar_inteira(&ch).await.unwrap();
+    let r2 = ap.chamar_inteira(&ch).await.unwrap();
+    assert_eq!(r1, r2, "a mesma resposta guardada");
+    assert_eq!(c.hub.chamadas.load(Ordering::SeqCst), 1, "processado uma vez só");
+    // erro definitivo também fica marcado
+    let cancelar = Chamada {
+        fila: Some("fila-000000000002".into()),
+        feita: ch.feita,
+        op: Operacao::Cancelar { id: "nao-existe".into() },
+    };
+    assert_eq!(codigo(ap.chamar_inteira(&cancelar).await), codigos::NAO_ACHADO);
+    assert_eq!(codigo(ap.chamar_inteira(&cancelar).await), codigos::NAO_ACHADO);
+    assert_eq!(c.hub.chamadas.load(Ordering::SeqCst), 2);
+    // erro que vale repetir não marca: chega de novo depois e é feito
+    c.hub.soulseek_fora.store(true, Ordering::SeqCst);
+    let p3 = Chamada {
+        fila: Some("fila-000000000003".into()),
+        ..ch.clone()
+    };
+    assert_eq!(codigo(ap.chamar_inteira(&p3).await), codigos::SOULSEEK);
+    c.hub.soulseek_fora.store(false, Ordering::SeqCst);
+    assert_eq!(codigo(ap.chamar_inteira(&p3).await), "ok");
+    // vencido (mais de 14 dias), ID inválido, operação que não muda nada
+    let velho = Chamada {
+        fila: Some("fila-000000000004".into()),
+        feita: Some(1),
+        ..ch.clone()
+    };
+    assert_eq!(codigo(ap.chamar_inteira(&velho).await), codigos::VENCIDO);
+    let curto = Chamada {
+        fila: Some("x".into()),
+        ..ch.clone()
+    };
+    assert_eq!(codigo(ap.chamar_inteira(&curto).await), codigos::PEDIDO_INVALIDO);
+    let leitura = Chamada {
+        fila: Some("fila-000000000005".into()),
+        feita: ch.feita,
+        op: Operacao::Estado,
+    };
+    assert_eq!(codigo(ap.chamar_inteira(&leitura).await), codigos::PEDIDO_INVALIDO);
+    ap.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn fila_do_aparelho_sai_quando_o_canal_volta() {
+    let c = cena("fila2").await;
+    let arquivo = c.dir.join("pixel.fila.json");
+    // o aparelho guardou dois pedidos sem rede (o app fechou e abriu de novo: está no arquivo)
+    {
+        let mut f = Fila::abrir(Some(&arquivo));
+        assert!(f.por(Operacao::Estado).is_none(), "leitura não entra na fila");
+        f.por(Operacao::Cancelar { id: "p9".into() }).unwrap();
+        f.por(Operacao::ParaWishlist { id: "p8".into() }).unwrap();
+    }
+    let ap = c.pareado("pixel").await;
+    assert_eq!(ap.fila().len(), 2);
+    let entregues = ap.esvaziar_fila().await;
+    assert_eq!(entregues.len(), 2);
+    assert!(entregues.iter().all(|e| e.resultado.is_ok()));
+    assert!(ap.fila().is_empty());
+    assert!(Fila::abrir(Some(&arquivo)).itens().is_empty(), "o arquivo também esvaziou");
+    ap.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn fila_guarda_quando_o_pc_nao_responde() {
+    let dir = std::env::temp_dir().join(format!("canal-semrede-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    // um PC que não existe (porta fechada)
+    let pc = sync::SecretKey::generate().public();
+    let endereco = sync::EndpointAddr::new(pc).with_ip_addr("127.0.0.1:9".parse().unwrap());
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, endereco, Some(&dir.join("fila.json")))
+        .await
+        .unwrap()
+        .com_espera(std::time::Duration::from_secs(2));
+    let r = ap.chamar_ou_enfileirar(Operacao::Cancelar { id: "p1".into() }).await.unwrap();
+    assert!(r.is_err(), "ficou na fila");
+    let e = ap.chamar_ou_enfileirar(Operacao::Estado).await.unwrap_err();
+    assert_eq!(e.codigo, codigos::INDISPONIVEL);
+    assert_eq!(ap.fila().len(), 1);
+    ap.fechar().await;
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[tokio::test]
+async fn eventos_com_retomada() {
+    let c = cena("eventos").await;
+    let ap = c.pareado("pixel").await;
+    let s1 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "baixando"}));
+    let s2 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "verificando"}));
+    // retoma depois de s1: recebe só s2, e depois um novo publicado com o fluxo aberto
+    let pc = &c.pc;
+    let mut vistos = Vec::new();
+    let publicador = async {
+        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+        pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "pronto"}))
+    };
+    let (ultimo, s3) = tokio::join!(
+        ap.eventos(
+            s1,
+            |ini| assert!(!ini.recarregar),
+            |e| {
+                vistos.push((e.seq, e.dados["estado"].as_str().unwrap_or("").to_string()));
+                vistos.len() < 2
+            }
+        ),
+        publicador
+    );
+    assert_eq!(vistos, vec![(s2, "verificando".into()), (s3, "pronto".into())]);
+    assert_eq!(ultimo.unwrap(), s3);
+    // o PC lembra até onde o aparelho leu
+    let a = c.pc.aparelhos().into_iter().next().unwrap();
+    assert!(a.cursor >= s2);
+    // sem permissão de pedir: recusado
+    c.pc.mudar_permissoes(&ap.id(), &[Permission::Receive]);
+    let e = ap.eventos(0, |_| {}, |_| true).await.unwrap_err();
+    assert_eq!(e.codigo, codigos::PROIBIDO);
+    ap.fechar().await;
+    c.fim().await;
+}
+
+#[tokio::test]
+async fn convite_do_qr_tem_a_chave_do_pc() {
+    let c = cena("qr").await;
+    let conv = c.pc.convite();
+    assert_eq!(conv.pc, c.pc.id());
+    assert_eq!(Convite::ler(&conv.link()), Some(conv.clone()));
+    // a chave do convite é a mesma que o aparelho usa para achar o PC
+    assert_eq!(sync::aparelho::ler_chave(&conv.pc).unwrap(), c.pc.endereco().id);
+    c.pc.trocar_codigo();
+    let novo = c.pc.convite();
+    if novo.codigo != conv.codigo {
+        let ap = c.aparelho("x").await;
+        assert_eq!(codigo(ap.parear(&conv, "x", "celular").await), codigos::CODIGO_ERRADO);
+        ap.fechar().await;
+    }
+    c.fim().await;
+}

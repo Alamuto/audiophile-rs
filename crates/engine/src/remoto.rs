@@ -1,0 +1,697 @@
+//! Os aparelhos dentro do motor (R5): o servidor do canal iroh e as operações que ele atende.
+//!
+//! O servidor roda num runtime tokio próprio (duas linhas); as operações que mexem nos pedidos vão
+//! para a linha da esteira ([`esteira::Comando::Remoto`]) e esperam a resposta, e as leituras vão
+//! direto ao banco. O JSON das respostas usa as chaves da API v1 do hub (`contracts/hub-v1.md`), que é
+//! o que o app do celular já sabe ler.
+
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::time::Duration;
+
+use core_model::{Command, Event};
+use core_pipeline::busca::Tipo;
+use core_pipeline::estados::Estado;
+use core_pipeline::pedidos::Pedido;
+use serde_json::{Value, json};
+use sync::aparelhos::Aparelho;
+use sync::protocolo::{AcaoBiblioteca, ErroRemoto, Operacao, TipoBusca, VERSAO, codigos};
+use sync::servidor::{Aviso, ConfigServidor, Hub, Servidor};
+use tracing::{info, warn};
+
+use crate::esteira::{AcaoRemota, Busca, Comando};
+use crate::{Motor, Res};
+
+/// Quanto o aparelho espera a esteira responder uma ação.
+const ESPERA_ESTEIRA: Duration = Duration::from_secs(20);
+
+/// O servidor ligado.
+pub struct Remoto {
+    rt: tokio::runtime::Runtime,
+    servidor: Servidor,
+    parar: Arc<AtomicBool>,
+}
+
+impl std::fmt::Debug for Remoto {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Remoto").field("servidor", &self.servidor).finish()
+    }
+}
+
+impl Remoto {
+    pub fn servidor(&self) -> &Servidor {
+        &self.servidor
+    }
+
+    /// Roda algo assíncrono do servidor a partir de uma linha comum.
+    pub fn bloquear<F: std::future::Future>(&self, f: F) -> F::Output {
+        self.rt.block_on(f)
+    }
+}
+
+impl Drop for Remoto {
+    fn drop(&mut self) {
+        self.parar.store(true, Ordering::Relaxed);
+        self.rt.block_on(self.servidor.fechar());
+    }
+}
+
+/// Onde o servidor guarda as coisas dele.
+pub fn arquivos(dados: &Path) -> (PathBuf, PathBuf) {
+    (dados.join("pc.chave"), dados.join("pareamento.json"))
+}
+
+/// O nome do PC no aparelho: o configurado, ou o do computador.
+pub fn nome_do_pc(configurado: &str) -> String {
+    let n = configurado.trim();
+    if !n.is_empty() {
+        return n.to_owned();
+    }
+    std::env::var("COMPUTERNAME")
+        .or_else(|_| std::env::var("HOSTNAME"))
+        .unwrap_or_else(|_| "Audiophile".into())
+}
+
+impl Motor {
+    /// Liga (ou desliga, conforme `[rede] ligada`) o servidor dos aparelhos. `true` se ficou ligado.
+    pub fn remoto_ligar(&self) -> Res<bool> {
+        self.remoto_ligar_com(sync::ponto::Rede::Internet)
+    }
+
+    /// Como [`Motor::remoto_ligar`], escolhendo a rede (testes usam `Local`).
+    pub fn remoto_ligar_com(&self, rede: sync::ponto::Rede) -> Res<bool> {
+        let c = self.config();
+        if !c.rede.ligada {
+            self.remoto_desligar();
+            return Ok(false);
+        }
+        if let Some(r) = self.remoto() {
+            r.servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
+            return Ok(true);
+        }
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .thread_name("aparelhos")
+            .enable_all()
+            .build()?;
+        let (chave, pareamento) = arquivos(&self.locais().dados);
+        let cfg = ConfigServidor {
+            chave,
+            pareamento,
+            banco: self.locais().banco(),
+            nome: nome_do_pc(&c.rede.nome),
+            rede,
+        };
+        let hub: Arc<dyn Hub> = Arc::new(HubMotor(self.clone(), Default::default()));
+        let servidor = rt
+            .block_on(Servidor::iniciar(cfg, hub))
+            .map_err(crate::Erro::Arquivo)?;
+        servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
+        info!("aparelhos: PC {} esperando", servidor.id());
+        let parar = Arc::new(AtomicBool::new(false));
+        let remoto = Arc::new(Remoto { rt, servidor, parar: parar.clone() });
+        // os eventos do motor viram eventos para os aparelhos
+        let mut rx = self.assinar();
+        let fraco = Arc::downgrade(&remoto);
+        let motor = self.clone();
+        std::thread::Builder::new().name("aparelhos-eventos".into()).spawn(move || {
+            use tokio::sync::broadcast::error::TryRecvError;
+            while !parar.load(Ordering::Relaxed) {
+                match rx.try_recv() {
+                    Ok(ev) => {
+                        let Some(r) = fraco.upgrade() else { break };
+                        if let Some(dados) = evento_para_aparelho(&motor, &ev) {
+                            r.servidor.publicar(&dados);
+                        }
+                    }
+                    Err(TryRecvError::Lagged(_)) => {}
+                    Err(TryRecvError::Closed) => break,
+                    Err(TryRecvError::Empty) => std::thread::sleep(Duration::from_millis(100)),
+                }
+            }
+        })?;
+        *self.0.remoto.lock().unwrap() = Some(remoto);
+        self.avisar(Event::DevicesChanged);
+        Ok(true)
+    }
+
+    pub fn remoto_desligar(&self) {
+        let r = self.0.remoto.lock().unwrap().take();
+        if r.is_some() {
+            drop(r);
+            self.avisar(Event::DevicesChanged);
+        }
+    }
+
+    /// O servidor, se ligado.
+    pub fn remoto(&self) -> Option<Arc<Remoto>> {
+        self.0.remoto.lock().unwrap().clone()
+    }
+
+    /// A interface conta o que está tocando (para o controle remoto mostrar).
+    pub fn definir_tocando(&self, dados: Value) {
+        *self.0.tocando.lock().unwrap() = Some(dados);
+    }
+
+    /// Alguém (a interface) está ouvindo os comandos de reprodução.
+    pub fn definir_controle_remoto(&self, sim: bool) {
+        self.0.controle_remoto.store(sim, Ordering::Relaxed);
+    }
+}
+
+/// O evento do motor como o aparelho vê (os tipos do SSE da API v1).
+fn evento_para_aparelho(m: &Motor, ev: &Event) -> Option<Value> {
+    match ev {
+        Event::RequestChanged { id, .. } => {
+            let id = format!("{id:012x}");
+            let p = m.pedido(&id).ok().flatten()?;
+            Some(json!({
+                "type": "request.state", "id": p.id, "state": p.estado.chave(), "label": p.estado.rotulo(),
+                "title": p.titulo, "origin": p.origem,
+            }))
+        }
+        Event::LibraryScanFinished { added, changed, removed, .. } if added + changed + removed > 0 => {
+            Some(json!({"type": "library.changed", "files": added + changed, "removed": removed}))
+        }
+        Event::Notice { title, message, warn } => {
+            Some(json!({"type": "notice", "title": title, "message": message, "warn": warn}))
+        }
+        _ => None,
+    }
+}
+
+/// Limites de busca por aparelho (os da API v1): uma a cada 5 s, 60 por hora, 4 abertas ao mesmo tempo.
+pub const BUSCA_INTERVALO: Duration = Duration::from_secs(5);
+pub const BUSCAS_POR_HORA: usize = 60;
+pub const BUSCAS_ABERTAS: usize = 4;
+
+/// O motor visto pelos aparelhos.
+struct HubMotor(Motor, std::sync::Mutex<std::collections::HashMap<String, std::collections::VecDeque<std::time::Instant>>>);
+
+fn erro(codigo: &str, msg: impl Into<String>) -> ErroRemoto {
+    ErroRemoto::novo(codigo, msg)
+}
+
+fn interno(e: impl std::fmt::Display) -> ErroRemoto {
+    erro(codigos::INTERNO, e.to_string())
+}
+
+fn tipo(t: TipoBusca) -> Tipo {
+    match t {
+        TipoBusca::Album => Tipo::Album,
+        TipoBusca::Faixa => Tipo::Faixa,
+        TipoBusca::Artista => Tipo::Artista,
+    }
+}
+
+/// Estados em que o pedido mostra os candidatos (para escolher ou trocar a fonte).
+fn com_candidatos(e: Estado) -> bool {
+    matches!(e, Estado::Escolhendo | Estado::NaFila | Estado::Baixando)
+}
+
+/// A visão de um pedido (o `request.json` da API v1).
+pub fn vista_pedido(m: &Motor, p: &Pedido, detalhe: bool) -> Value {
+    let mut v = json!({
+        "id": p.id, "kind": p.tipo.chave(), "origin": p.origem, "state": p.estado.chave(), "label": p.estado.rotulo(),
+        "title": p.titulo, "error": p.erro, "attempts": p.tentativas, "query": p.consulta,
+        "created": p.criado, "updated": p.atualizado,
+        "quality_warning": p.laudo.get("espectro").filter(|e| e.get("veredito").and_then(Value::as_str) != Some("ok"))
+            .map(|e| json!({"verdict": e.get("veredito"), "label": e.get("rotulo")})),
+    });
+    if com_candidatos(p.estado) {
+        v["candidates"] = p.laudo.get("candidatos").cloned().unwrap_or(json!([]));
+    }
+    if p.estado == Estado::Baixando
+        && let Some(prog) = progresso(m, p)
+    {
+        v["progress"] = prog;
+    }
+    if detalhe {
+        let mut laudo = p.laudo.clone();
+        if let Some(o) = laudo.as_object_mut() {
+            o.remove("candidatos");
+        }
+        v["report"] = laudo;
+        v["timeline"] = m
+            .linha_do_tempo(&p.id)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|e| json!({"ts": e.quando, "from": e.de.map(|x| x.chave()), "to": e.para.chave(), "reason": e.motivo, "data": e.dados}))
+            .collect();
+    }
+    v
+}
+
+fn progresso(m: &Motor, p: &Pedido) -> Option<Value> {
+    use core_pipeline::busca::{Rede, Situacao};
+    let dl = p.laudo.get("download")?;
+    let usuario = dl.get("usuario")?.as_str()?;
+    let caminhos: Vec<&str> = dl.get("caminhos")?.as_array()?.iter().filter_map(Value::as_str).collect();
+    let rede = crate::rede::RedeMotor(m.clone());
+    let minhas: Vec<_> = rede
+        .transferencias(usuario)
+        .into_iter()
+        .filter(|t| caminhos.contains(&t.caminho.as_str()))
+        .collect();
+    let total = minhas
+        .iter()
+        .map(|t| t.tamanho)
+        .sum::<u64>()
+        .max(dl.get("total").and_then(Value::as_u64).unwrap_or(0));
+    Some(json!({
+        "bytes": minhas.iter().map(|t| t.feito.min(t.tamanho)).sum::<u64>(),
+        "total": total,
+        "files_done": minhas.iter().filter(|t| t.situacao == Situacao::Concluida).count(),
+        "files": caminhos.len().max(minhas.len()),
+        "speed": minhas.iter().map(|t| t.velocidade).sum::<u64>(),
+    }))
+}
+
+impl HubMotor {
+    /// Manda uma ação para a linha da esteira e espera a resposta.
+    fn acao(&self, a: AcaoRemota) -> Result<Vec<String>, ErroRemoto> {
+        let (tx, rx) = std::sync::mpsc::channel();
+        if !self.0.esteira(Comando::Remoto(a, tx)) {
+            return Err(erro(codigos::INDISPONIVEL, "a esteira está desligada no PC").repetivel(None));
+        }
+        match rx.recv_timeout(ESPERA_ESTEIRA) {
+            Ok(Ok(ids)) => Ok(ids),
+            Ok(Err((codigo, msg))) => Err(erro(&codigo, msg)),
+            Err(_) => Err(erro(codigos::INDISPONIVEL, "a esteira não respondeu").repetivel(Some(10))),
+        }
+    }
+
+    fn pedido(&self, id: &str) -> Result<Pedido, ErroRemoto> {
+        self.0
+            .pedido(id)
+            .map_err(interno)?
+            .ok_or_else(|| erro(codigos::NAO_ACHADO, format!("pedido não encontrado: {id}")))
+    }
+
+    fn vistas(&self, ids: &[String]) -> Value {
+        ids.iter()
+            .filter_map(|id| self.0.pedido(id).ok().flatten())
+            .map(|p| vista_pedido(&self.0, &p, false))
+            .collect()
+    }
+
+    /// Ação sobre um pedido: devolve o pedido como ficou.
+    fn sobre(&self, a: AcaoRemota) -> Result<Value, ErroRemoto> {
+        let ids = self.acao(a)?;
+        let id = ids.first().ok_or_else(|| interno("a esteira não devolveu o pedido"))?;
+        Ok(vista_pedido(&self.0, &self.pedido(id)?, false))
+    }
+
+    /// Os limites de busca do aparelho (chamado antes de cada busca nova).
+    fn limite_de_busca(&self, aparelho: &str) -> Result<(), ErroRemoto> {
+        let abertas = self
+            .0
+            .pedidos(300)
+            .map_err(interno)?
+            .iter()
+            .filter(|p| p.estado == Estado::Buscando && p.origem == "celular")
+            .count();
+        if abertas >= BUSCAS_ABERTAS {
+            return Err(erro(codigos::RITMO, "buscas demais abertas; espere uma terminar").repetivel(Some(15)));
+        }
+        let agora = std::time::Instant::now();
+        let mut g = self.1.lock().unwrap();
+        let q = g.entry(aparelho.to_owned()).or_default();
+        while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(3600)) {
+            q.pop_front();
+        }
+        if let Some(ultima) = q.back()
+            && agora.duration_since(*ultima) < BUSCA_INTERVALO
+        {
+            let falta = (BUSCA_INTERVALO - agora.duration_since(*ultima)).as_secs().max(1) as i64;
+            return Err(erro(codigos::RITMO, "uma busca a cada 5 segundos").repetivel(Some(falta)));
+        }
+        if q.len() >= BUSCAS_POR_HORA {
+            let falta = 3600 - q.front().map_or(0, |t| agora.duration_since(*t).as_secs()) as i64;
+            return Err(erro(codigos::RITMO, "buscas demais nesta hora").repetivel(Some(falta.max(1))));
+        }
+        q.push_back(agora);
+        Ok(())
+    }
+
+    fn exigir_soulseek(&self) -> Result<(), ErroRemoto> {
+        if self.0.soulseek_conectado() {
+            Ok(())
+        } else {
+            Err(erro(codigos::SOULSEEK, "o PC não está conectado ao Soulseek").repetivel(Some(30)))
+        }
+    }
+
+    fn estado(&self) -> Result<Value, ErroRemoto> {
+        let m = &self.0;
+        let pedidos = m.pedidos(1000).map_err(interno)?;
+        let mut contagens = serde_json::Map::new();
+        for p in &pedidos {
+            let n = contagens.entry(p.estado.chave()).or_insert(json!(0));
+            *n = json!(n.as_u64().unwrap_or(0) + 1);
+        }
+        let c = m.contagens().map_err(interno)?;
+        let cursor = m.remoto().map(|r| r.servidor().publicar_ultimo()).unwrap_or(0);
+        Ok(json!({
+            "version": env!("CARGO_PKG_VERSION"), "api": VERSAO,
+            "running": m.esteira_ligada(), "current": m.esteira_atual(),
+            "soulseek": {"ok": m.soulseek_conectado()},
+            "counts": contagens, "library": {"files": c.faixas, "albums": c.albuns},
+            "cursor": cursor,
+        }))
+    }
+
+    /// O álbum que o aparelho apontou: pelos arquivos dos prontos (como o celular os vê) ou por artista
+    /// e álbum na coleção. Devolve a pasta da coleção e o nome do álbum.
+    fn album_da_colecao(&self, arquivos: &[String], artista: &str, album: &str) -> Result<(PathBuf, String), ErroRemoto> {
+        let c = self.0.config().esteira;
+        if c.colecao.as_os_str().is_empty() {
+            return Err(erro(codigos::INDISPONIVEL, "a esteira não tem coleção escolhida"));
+        }
+        if let Some(rel) = arquivos.first() {
+            // prontos/<rel>.opus → coleção/<rel>.<flac...>: a pasta é a mesma, relativa
+            let rel = Path::new(rel.trim_start_matches(['/', '\\']));
+            if rel.components().any(|x| matches!(x, std::path::Component::ParentDir)) {
+                return Err(erro(codigos::PEDIDO_INVALIDO, "caminho inválido"));
+            }
+            let pasta = c.colecao.join(rel.parent().unwrap_or(Path::new("")));
+            if !pasta.is_dir() {
+                return Err(erro(codigos::NAO_ACHADO, "álbum fora da coleção"));
+            }
+            return Ok((pasta, album.to_owned()));
+        }
+        let j = self.0.ja_tenho(artista, album, "").map_err(interno)?;
+        match j.pasta.filter(|_| j.na_colecao) {
+            Some(rel) => Ok((c.colecao.join(rel), album.to_owned())),
+            None => Err(erro(codigos::NAO_ACHADO, "álbum fora da coleção")),
+        }
+    }
+
+    fn biblioteca(
+        &self,
+        acao: AcaoBiblioteca,
+        arquivos: &[String],
+        artista: &str,
+        album: &str,
+        confirmar: bool,
+    ) -> Result<Value, ErroRemoto> {
+        let (pasta, album) = self.album_da_colecao(arquivos, artista, album)?;
+        let album_opt = Some(album.clone()).filter(|a| !a.is_empty());
+        match acao {
+            AcaoBiblioteca::Melhorar => {
+                self.exigir_soulseek()?;
+                let ids = self.acao(AcaoRemota::Melhorar(pasta, album_opt, false))?;
+                Ok(json!({"status": "requested", "requests": self.vistas(&ids)}))
+            }
+            AcaoBiblioteca::Completar => {
+                self.exigir_soulseek()?;
+                let ids = self.acao(AcaoRemota::CompletarAlbum(pasta, album_opt))?;
+                if ids.is_empty() {
+                    Ok(json!({"status": "complete"}))
+                } else {
+                    Ok(json!({"status": "requested", "requests": self.vistas(&ids)}))
+                }
+            }
+            AcaoBiblioteca::Apagar => {
+                if !confirmar {
+                    return Err(erro(codigos::PEDIDO_INVALIDO, "apagar exige confirmar"));
+                }
+                let a = core_pipeline::esteira::album_da_pasta(&pasta, album_opt.as_deref())
+                    .ok_or_else(|| erro(codigos::NAO_ACHADO, "sem faixas legíveis"))?;
+                let faixas: Vec<PathBuf> = a.faixas.iter().map(|f| f.caminho.clone()).collect();
+                let lixeira = self.0.apagar_album(&faixas).map_err(|e| erro(codigos::CONFLITO, e.to_string()))?;
+                Ok(json!({"status": "deleted", "tracks": faixas.len(), "trash": lixeira}))
+            }
+        }
+    }
+
+    /// Grava o que veio do aparelho onde a curadoria lê (`do-celular/`), como o Syncthing fazia.
+    fn do_aparelho(&self, nome: &str, conteudo: &[u8]) -> Result<(), ErroRemoto> {
+        let dir = self.0.do_celular_para_gravar();
+        let alvo = dir.join(nome);
+        if let Some(p) = alvo.parent() {
+            std::fs::create_dir_all(p).map_err(interno)?;
+        }
+        let tmp = alvo.with_extension("tmp");
+        std::fs::write(&tmp, conteudo).map_err(interno)?;
+        std::fs::rename(&tmp, &alvo).map_err(interno)?;
+        Ok(())
+    }
+
+    fn controle(&self, a: &Aparelho, cmd: Command) -> Result<Value, ErroRemoto> {
+        if !self.0.0.controle_remoto.load(Ordering::Relaxed) {
+            return Err(erro(codigos::INDISPONIVEL, "o PC está sem janela: nada para controlar"));
+        }
+        self.0.avisar(Event::RemoteCommand {
+            device: a.id.clone(),
+            command: cmd,
+        });
+        Ok(json!({"ok": true}))
+    }
+}
+
+impl Hub for HubMotor {
+    fn atender(&self, a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
+        let m = &self.0;
+        match op {
+            Operacao::Estado => self.estado(),
+            Operacao::Buscar { consulta, tipo: t, permitir_perdas } => {
+                if consulta.trim().is_empty() {
+                    return Err(erro(codigos::PEDIDO_INVALIDO, "busca vazia"));
+                }
+                self.exigir_soulseek()?;
+                self.limite_de_busca(&a.id)?;
+                let b = Busca {
+                    consulta,
+                    tipo: tipo(t),
+                    auto: false,
+                    wishlist: false,
+                    com_perdas: permitir_perdas,
+                    origem: "celular".into(),
+                    chave_idem: None,
+                };
+                self.sobre(AcaoRemota::Pedir(b))
+            }
+            Operacao::Busca { id, limite } => {
+                let p = self.pedido(&id)?;
+                let mut v = vista_pedido(m, &p, false);
+                let cands = p.laudo.get("candidatos").cloned().unwrap_or(json!([]));
+                let cands: Vec<Value> = cands.as_array().cloned().unwrap_or_default();
+                let n = limite.unwrap_or(cands.len()).min(cands.len());
+                v["candidates"] = Value::Array(cands[..n].to_vec());
+                v["done"] = json!(p.estado != Estado::Buscando);
+                Ok(v)
+            }
+            Operacao::Candidato { id } => {
+                for p in m.pedidos(300).map_err(interno)? {
+                    if let Some(c) = p
+                        .laudo
+                        .get("candidatos")
+                        .and_then(Value::as_array)
+                        .and_then(|v| v.iter().find(|c| c.get("id").and_then(Value::as_str) == Some(&id)))
+                    {
+                        let mut c = c.clone();
+                        c["request_id"] = json!(p.id);
+                        return Ok(c);
+                    }
+                }
+                Err(erro(codigos::NAO_ACHADO, "candidato não encontrado"))
+            }
+            Operacao::Pedir { candidato: Some(c), .. } => {
+                // o candidato é de um pedido esperando escolha: escolher nele
+                for p in m.pedidos(300).map_err(interno)? {
+                    let tem = p
+                        .laudo
+                        .get("candidatos")
+                        .and_then(Value::as_array)
+                        .is_some_and(|v| v.iter().any(|x| x.get("id").and_then(Value::as_str) == Some(&c)));
+                    if tem {
+                        self.exigir_soulseek()?;
+                        return self.sobre(AcaoRemota::Escolher(p.id, c));
+                    }
+                }
+                Err(erro(codigos::NAO_ACHADO, "candidato não encontrado"))
+            }
+            Operacao::Pedir { consulta, tipo: t, auto, wishlist, chave, .. } => {
+                let consulta = consulta.unwrap_or_default();
+                if consulta.trim().is_empty() {
+                    return Err(erro(codigos::PEDIDO_INVALIDO, "falta a consulta ou o candidato"));
+                }
+                if let Some(k) = &chave
+                    && !(8..=80).contains(&k.len())
+                {
+                    return Err(erro(codigos::PEDIDO_INVALIDO, "chave de idempotência com 8 a 80 caracteres"));
+                }
+                self.exigir_soulseek()?;
+                self.limite_de_busca(&a.id)?;
+                let b = Busca {
+                    consulta,
+                    tipo: tipo(t),
+                    auto: auto.unwrap_or(false),
+                    wishlist,
+                    com_perdas: false,
+                    origem: "celular".into(),
+                    chave_idem: chave,
+                };
+                self.sobre(AcaoRemota::Pedir(b))
+            }
+            Operacao::Pedidos { estados, limite, desde } => {
+                let limite = limite.unwrap_or(100).clamp(1, 500);
+                let todos = m.pedidos(1000).map_err(interno)?;
+                let v: Vec<Value> = todos
+                    .iter()
+                    .filter(|p| estados.is_empty() || estados.iter().any(|e| e == p.estado.chave()))
+                    .filter(|p| desde.is_none_or(|d| p.atualizado > d))
+                    .take(limite)
+                    .map(|p| vista_pedido(m, p, false))
+                    .collect();
+                let cursor = m.remoto().map(|r| r.servidor().publicar_ultimo()).unwrap_or(0);
+                Ok(json!({"requests": v, "cursor": cursor}))
+            }
+            Operacao::Pedido { id } => Ok(vista_pedido(m, &self.pedido(&id)?, true)),
+            Operacao::Cancelar { id } => self.sobre(AcaoRemota::Cancelar(id)),
+            Operacao::TentarDeNovo { id } => self.sobre(AcaoRemota::TentarDeNovo(id)),
+            Operacao::AceitarQuarentena { id } => self.sobre(AcaoRemota::AceitarQuarentena(id)),
+            Operacao::Escolher { id, candidato } => {
+                self.exigir_soulseek()?;
+                self.sobre(AcaoRemota::Escolher(id, candidato))
+            }
+            Operacao::ParaWishlist { id } => self.sobre(AcaoRemota::ParaWishlist(id)),
+            Operacao::TrocarFonte { id, candidato } => {
+                self.exigir_soulseek()?;
+                self.sobre(AcaoRemota::TrocarFonte(id, candidato))
+            }
+            Operacao::JaTenho { artista, album, faixa } => {
+                let j = m.ja_tenho(&artista, &album, &faixa).map_err(interno)?;
+                Ok(json!({
+                    "in_flacs": j.na_colecao, "in_prontos": j.nos_prontos, "quality": j.qualidade,
+                    "path_rel": j.pasta, "tracks": j.faixas, "index_ready": true,
+                }))
+            }
+            Operacao::Biblioteca { acao, arquivos, artista, album, confirmar } => {
+                self.biblioteca(acao, &arquivos, &artista, &album, confirmar)
+            }
+            Operacao::Faltando { artista } => {
+                use core_pipeline::busca::faltando::{MusicBrainz, albuns_que_faltam};
+                core_meta::musicbrainz::definir_contato(&m.config().esteira.contato_musicbrainz);
+                let tenho = |a: &str, b: &str| m.ja_tenho(a, b, "").is_ok_and(|j| j.na_colecao);
+                let lista = albuns_que_faltam(&MusicBrainz, &artista, &tenho)
+                    .map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()).repetivel(Some(60)))?;
+                Ok(json!({
+                    "artist": artista,
+                    "albums": lista.iter().map(|a| json!({"title": a.titulo, "year": a.ano, "mbid": a.mbid})).collect::<Vec<_>>(),
+                }))
+            }
+            Operacao::EstatisticasPc => {
+                let prontos = m.config().esteira.prontos;
+                let arq = prontos
+                    .join(core_pipeline::curadoria::AUDIOFILO)
+                    .join(core_pipeline::curadoria::estatisticas::NOME_PC);
+                let mut v: Value = std::fs::read(&arq)
+                    .ok()
+                    .and_then(|b| serde_json::from_slice(&b).ok())
+                    .unwrap_or(json!({"plays": [], "favorites": []}));
+                v["available"] = json!(arq.is_file());
+                Ok(v)
+            }
+            Operacao::EstatisticasAparelho { dados } => {
+                if dados.get("v") != Some(&json!(1)) {
+                    return Err(erro(codigos::PEDIDO_INVALIDO, "estatísticas: só a versão 1"));
+                }
+                let b = serde_json::to_vec_pretty(&dados).map_err(interno)?;
+                self.do_aparelho(core_pipeline::curadoria::estatisticas::NOME_CELULAR, &b)?;
+                Ok(json!({"ok": true}))
+            }
+            Operacao::Remocao => {
+                let u = m.curadoria_ultima();
+                Ok(json!({
+                    "enabled": m.config().esteira.remocao_propagada,
+                    "last": u.as_ref().and_then(|r| r.remocao.as_ref()),
+                    "pending_confirmation": u.as_ref().and_then(|r| r.remocao.as_ref()).is_some_and(|r| r.retidos > 0),
+                }))
+            }
+            Operacao::Playlists => {
+                let u = m.curadoria_ultima();
+                Ok(json!({
+                    "enabled": m.config().esteira.playlists_celular,
+                    "last": u.as_ref().and_then(|r| r.playlists.as_ref()).map(|p| json!({
+                        "written": p.gravadas, "removed": p.removidas, "imported": p.importadas,
+                    })),
+                }))
+            }
+            Operacao::PlaylistsAparelho { dados } => {
+                // [{"nome": "...", "m3u8": "..."}]: cada uma vira do-celular/playlists/<nome>.m3u8
+                let lista = dados
+                    .get("playlists")
+                    .and_then(Value::as_array)
+                    .ok_or_else(|| erro(codigos::PEDIDO_INVALIDO, "faltam as playlists"))?;
+                let mut n = 0;
+                for p in lista {
+                    let (Some(nome), Some(texto)) = (
+                        p.get("nome").and_then(Value::as_str),
+                        p.get("m3u8").and_then(Value::as_str),
+                    ) else {
+                        continue;
+                    };
+                    let nome = core_pipeline::curadoria::playlists::nome_de_playlist(nome);
+                    if nome.is_empty() {
+                        continue;
+                    }
+                    self.do_aparelho(&format!("playlists/{nome}.m3u8"), texto.as_bytes())?;
+                    n += 1;
+                }
+                // a ponte roda já (na linha da esteira), sem esperar a rodada de 10 min
+                m.esteira(Comando::Curar(false));
+                Ok(json!({"received": n}))
+            }
+            Operacao::Tocar => self.controle(a, Command::Play),
+            Operacao::Pausar => self.controle(a, Command::Pause),
+            Operacao::Proxima => self.controle(a, Command::Next),
+            Operacao::Anterior => self.controle(a, Command::Previous),
+            Operacao::Volume { volume } => self.controle(a, Command::SetVolume(volume.clamp(0.0, 1.0))),
+            Operacao::Tocando => Ok(m.0.tocando.lock().unwrap().clone().unwrap_or(json!({"playing": false}))),
+            Operacao::Manifesto | Operacao::Recebidos { .. } | Operacao::Selecao { .. } => {
+                Err(erro(codigos::INDISPONIVEL, "a sincronização chega na R5.3"))
+            }
+            // tratadas pelo servidor
+            Operacao::Saude
+            | Operacao::Parear { .. }
+            | Operacao::Eu
+            | Operacao::Eventos { .. }
+            | Operacao::Arquivo { .. }
+            | Operacao::Aparelhos
+            | Operacao::ConfirmarRemocao => Err(erro(codigos::PROIBIDO, "não por aqui")),
+        }
+    }
+
+    fn aviso(&self, a: Aviso) {
+        match &a {
+            Aviso::Pareou(ap) => {
+                self.0.avisar(Event::Notice {
+                    title: "Aparelho novo".into(),
+                    message: format!("{} quer entrar. Permita em Aparelhos.", ap.nome),
+                    warn: true,
+                });
+                if let Some(r) = self.0.remoto() {
+                    r.servidor().publicar(&json!({"type": "device.pending", "id": ap.id, "name": ap.nome}));
+                }
+            }
+            Aviso::Conectou { nome, caminho, .. } => info!("aparelhos: {nome} conectou ({caminho})"),
+            Aviso::Desconectou { id } => info!("aparelhos: {id} desconectou"),
+        }
+        self.0.avisar(Event::DevicesChanged);
+    }
+}
+
+/// Liga o servidor, se a configuração pedir; erros só vão para o registro.
+pub fn ligar_se_pedido(m: &Motor) {
+    if let Err(e) = m.remoto_ligar() {
+        warn!("aparelhos: não liguei o servidor: {e}");
+    }
+}
+
+/// O servidor de testes e da linha de comando precisa do nome dos estados.
+pub fn estado_aparelho(a: &Aparelho) -> &'static str {
+    a.estado.nome()
+}

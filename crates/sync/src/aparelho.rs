@@ -1,0 +1,398 @@
+//! O lado do aparelho (celular, outro PC): conecta ao PC só pela chave, pareia, chama operações,
+//! acompanha os eventos e guarda a fila sem rede. É o que o app Android usa pelo `mobile-ffi` (R6) e o
+//! que o `audiophile aparelho` usa nos testes (R5.6).
+//!
+//! A fila sem rede substitui a caixa postal do Syncthing: o que muda algo no PC e não pôde ser mandado
+//! fica num arquivo do aparelho, com um ID único e a hora, e sai sozinho quando o canal volta. O PC
+//! processa cada ID uma vez só; depois de 14 dias o pedido vence.
+
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::Duration;
+
+use iroh::endpoint::Connection;
+use iroh::{Endpoint, EndpointAddr, EndpointId, SecretKey};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use tokio::sync::Mutex as AMutex;
+
+use crate::pareamento::Convite;
+use crate::ponto::{self, Rede};
+use crate::protocolo::{
+    ALPN, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, codigos,
+};
+use crate::quadro;
+use crate::servidor::FILA_VALIDADE_S;
+
+/// Tempo para achar o PC (descoberta + furo de NAT ou relay).
+pub const ESPERA_CONEXAO: Duration = Duration::from_secs(30);
+/// Tempo para uma resposta (a busca no Soulseek responde na hora; o resto é rápido).
+pub const ESPERA_RESPOSTA: Duration = Duration::from_secs(60);
+
+fn agora() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+fn sem_rede(e: impl std::fmt::Display) -> ErroRemoto {
+    ErroRemoto::novo(codigos::INDISPONIVEL, format!("sem contato com o PC: {e}")).repetivel(None)
+}
+
+/// Uma chamada esperando na fila sem rede.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct NaFila {
+    pub chamada: Chamada,
+    /// Última tentativa e o erro (para a tela mostrar).
+    #[serde(default)]
+    pub erro: Option<String>,
+}
+
+/// A fila sem rede, guardada num arquivo JSON do aparelho.
+#[derive(Debug)]
+pub struct Fila {
+    arquivo: Option<PathBuf>,
+    itens: Vec<NaFila>,
+}
+
+/// O que aconteceu com uma chamada da fila quando o canal voltou.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Entregue {
+    pub fila: String,
+    pub op: Operacao,
+    pub resultado: Result<Value, ErroRemoto>,
+}
+
+fn novo_id() -> String {
+    let b = SecretKey::generate().to_bytes();
+    b[..12].iter().map(|x| format!("{x:02x}")).collect()
+}
+
+impl Fila {
+    pub fn abrir(arquivo: Option<&Path>) -> Self {
+        let itens = arquivo
+            .and_then(|a| std::fs::read(a).ok())
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default();
+        Self {
+            arquivo: arquivo.map(Path::to_path_buf),
+            itens,
+        }
+    }
+
+    fn gravar(&self) {
+        if let Some(a) = &self.arquivo {
+            if let Some(d) = a.parent() {
+                let _ = std::fs::create_dir_all(d);
+            }
+            let tmp = a.with_extension("tmp");
+            if let Ok(b) = serde_json::to_vec_pretty(&self.itens)
+                && std::fs::write(&tmp, b).is_ok()
+            {
+                let _ = std::fs::rename(&tmp, a);
+            }
+        }
+    }
+
+    /// Põe na fila (só o que muda algo no PC) e devolve o ID.
+    pub fn por(&mut self, op: Operacao) -> Option<String> {
+        if !op.muda_algo() {
+            return None;
+        }
+        let id = novo_id();
+        self.itens.push(NaFila {
+            chamada: Chamada {
+                fila: Some(id.clone()),
+                feita: Some(agora()),
+                op,
+            },
+            erro: None,
+        });
+        self.gravar();
+        Some(id)
+    }
+
+    pub fn itens(&self) -> &[NaFila] {
+        &self.itens
+    }
+
+    pub fn tirar(&mut self, id: &str) -> bool {
+        let n = self.itens.len();
+        self.itens.retain(|i| i.chamada.fila.as_deref() != Some(id));
+        let mudou = self.itens.len() != n;
+        if mudou {
+            self.gravar();
+        }
+        mudou
+    }
+
+    /// Joga fora os vencidos (14 dias). Devolve quantos.
+    pub fn podar(&mut self, agora: i64) -> usize {
+        let n = self.itens.len();
+        self.itens
+            .retain(|i| i.chamada.feita.is_none_or(|f| agora - f <= FILA_VALIDADE_S));
+        let tirados = n - self.itens.len();
+        if tirados > 0 {
+            self.gravar();
+        }
+        tirados
+    }
+}
+
+/// O aparelho conectado (ou tentando) a um PC.
+pub struct Cliente {
+    ep: Endpoint,
+    pc: EndpointAddr,
+    conn: AMutex<Option<Connection>>,
+    fila: Mutex<Fila>,
+    espera: Duration,
+}
+
+impl std::fmt::Debug for Cliente {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Cliente").field("pc", &self.pc.id).finish_non_exhaustive()
+    }
+}
+
+/// Lê a chave do PC (o texto do QR).
+pub fn ler_chave(pc: &str) -> Result<EndpointId, ErroRemoto> {
+    pc.trim()
+        .parse()
+        .map_err(|e| ErroRemoto::novo(codigos::PEDIDO_INVALIDO, format!("chave do PC inválida: {e}")))
+}
+
+impl Cliente {
+    /// Abre o ponto do aparelho. `chave` é a identidade dele (guardada pelo app); `fila` o arquivo
+    /// da fila sem rede.
+    pub async fn abrir(chave: SecretKey, rede: Rede, pc: EndpointAddr, fila: Option<&Path>) -> Result<Self, String> {
+        let ep = ponto::abrir(chave, rede, vec![]).await?;
+        Ok(Self {
+            ep,
+            pc,
+            conn: AMutex::new(None),
+            fila: Mutex::new(Fila::abrir(fila)),
+            espera: ESPERA_CONEXAO,
+        })
+    }
+
+    /// Outro tempo para achar o PC (o app encurta quando sabe que está sem rede).
+    pub fn com_espera(mut self, espera: Duration) -> Self {
+        self.espera = espera;
+        self
+    }
+
+    /// A chave pública deste aparelho.
+    pub fn id(&self) -> String {
+        self.ep.id().to_string()
+    }
+
+    /// A conexão aberta (`true` se foi reaproveitada) ou uma nova.
+    async fn conexao_de(&self, nova: bool) -> Result<(Connection, bool), ErroRemoto> {
+        let mut g = self.conn.lock().await;
+        if !nova
+            && let Some(c) = g.as_ref()
+            && c.close_reason().is_none()
+        {
+            return Ok((c.clone(), true));
+        }
+        let c = tokio::time::timeout(self.espera, self.ep.connect(self.pc.clone(), ALPN))
+            .await
+            .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))?
+            .map_err(sem_rede)?;
+        *g = Some(c.clone());
+        Ok((c, false))
+    }
+
+    /// Abre um fluxo; se a conexão reaproveitada tinha caído (o PC fechou, a rede trocou de Wi-Fi
+    /// para 4G), reconecta uma vez.
+    async fn fluxo(&self) -> Result<(iroh::endpoint::SendStream, iroh::endpoint::RecvStream), ErroRemoto> {
+        let (c, reaproveitada) = self.conexao_de(false).await?;
+        match c.open_bi().await {
+            Ok(f) => Ok(f),
+            Err(_) if reaproveitada => {
+                let (c, _) = self.conexao_de(true).await?;
+                c.open_bi().await.map_err(sem_rede)
+            }
+            Err(e) => Err(sem_rede(e)),
+        }
+    }
+
+    /// "direto", "relay" ou "" (sem conexão).
+    pub async fn caminho(&self) -> &'static str {
+        match self.conn.lock().await.as_ref() {
+            Some(c) if c.close_reason().is_none() => ponto::caminho(c),
+            _ => "",
+        }
+    }
+
+    /// Manda uma chamada e espera a resposta.
+    pub async fn chamar_inteira(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
+        let tinha = self.conn.lock().await.as_ref().is_some_and(|c| c.close_reason().is_none());
+        match self.uma_vez(c).await {
+            // a conexão guardada morreu no meio (o fluxo abriu, mas a resposta não veio): de novo,
+            // numa conexão nova. O PC não processa duas vezes o que tem `fila`; o resto é leitura
+            // ou ação que o motor confere (cancelar um cancelado é conflito, não duplicata).
+            Err(e) if tinha && e.codigo == codigos::INDISPONIVEL => {
+                self.conn.lock().await.take();
+                self.uma_vez(c).await
+            }
+            r => r,
+        }
+    }
+
+    async fn uma_vez(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
+        let (mut s, mut r) = self.fluxo().await?;
+        quadro::escrever(&mut s, c).await.map_err(sem_rede)?;
+        s.finish().map_err(sem_rede)?;
+        let resp = tokio::time::timeout(ESPERA_RESPOSTA, quadro::ler::<Resposta>(&mut r))
+            .await
+            .map_err(|_| sem_rede("o PC não respondeu"))?
+            .map_err(sem_rede)?
+            .ok_or_else(|| sem_rede("o PC fechou sem responder"))?;
+        resp.into()
+    }
+
+    pub async fn chamar(&self, op: Operacao) -> Result<Value, ErroRemoto> {
+        self.chamar_inteira(&Chamada::agora(op)).await
+    }
+
+    /// Chama; se o PC estiver fora de alcance e a operação mudar algo, guarda na fila.
+    /// `Ok(Ok(valor))`: feito. `Ok(Err(id))`: ficou na fila com este ID. `Err(erro)`: o PC recusou
+    /// (ou está fora e a operação não entra na fila).
+    pub async fn chamar_ou_enfileirar(&self, op: Operacao) -> Result<Result<Value, String>, ErroRemoto> {
+        match self.chamar(op.clone()).await {
+            Ok(v) => Ok(Ok(v)),
+            Err(e) if e.codigo == codigos::INDISPONIVEL && op.muda_algo() => {
+                let id = self.fila.lock().unwrap().por(op).ok_or(e)?;
+                Ok(Err(id))
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Pareia com o convite do QR.
+    pub async fn parear(&self, convite: &Convite, nome: &str, tipo: &str) -> Result<Value, ErroRemoto> {
+        self.chamar(Operacao::Parear {
+            codigo: convite.codigo.clone(),
+            nome: nome.into(),
+            tipo: tipo.into(),
+        })
+        .await
+    }
+
+    /// Manda o que está na fila. Para no primeiro "sem rede" (o resto espera a próxima vez).
+    pub async fn esvaziar_fila(&self) -> Vec<Entregue> {
+        self.fila.lock().unwrap().podar(agora());
+        let itens: Vec<NaFila> = self.fila.lock().unwrap().itens().to_vec();
+        let mut v = Vec::new();
+        for i in itens {
+            let id = i.chamada.fila.clone().unwrap_or_default();
+            let r = self.chamar_inteira(&i.chamada).await;
+            match &r {
+                Err(e) if e.repetir => {
+                    if let Some(x) = self
+                        .fila
+                        .lock()
+                        .unwrap()
+                        .itens
+                        .iter_mut()
+                        .find(|x| x.chamada.fila.as_deref() == Some(&id))
+                    {
+                        x.erro = Some(e.mensagem.clone());
+                    }
+                    if e.codigo == codigos::INDISPONIVEL {
+                        break;
+                    }
+                }
+                _ => {
+                    self.fila.lock().unwrap().tirar(&id);
+                    v.push(Entregue {
+                        fila: id,
+                        op: i.chamada.op.clone(),
+                        resultado: r,
+                    });
+                }
+            }
+        }
+        self.fila.lock().unwrap().gravar();
+        v
+    }
+
+    pub fn fila(&self) -> Vec<NaFila> {
+        self.fila.lock().unwrap().itens().to_vec()
+    }
+
+    /// Acompanha os eventos: chama `f` com cada um até o PC fechar ou `f` devolver `false`.
+    /// Devolve o último número visto (para retomar dali).
+    pub async fn eventos(
+        &self,
+        desde: i64,
+        mut inicio: impl FnMut(&InicioEventos),
+        mut f: impl FnMut(&EventoRemoto) -> bool,
+    ) -> Result<i64, ErroRemoto> {
+        let (mut s, mut r) = self.fluxo().await?;
+        quadro::escrever(&mut s, &Chamada::agora(Operacao::Eventos { desde }))
+            .await
+            .map_err(sem_rede)?;
+        s.finish().map_err(sem_rede)?;
+        // o primeiro quadro é o início, ou um erro (sem permissão)
+        let primeiro: Value = quadro::ler(&mut r)
+            .await
+            .map_err(sem_rede)?
+            .ok_or_else(|| sem_rede("o PC fechou"))?;
+        if primeiro.get("r").is_some() {
+            let resp: Resposta = serde_json::from_value(primeiro).map_err(sem_rede)?;
+            let r: Result<Value, ErroRemoto> = resp.into();
+            r?;
+            return Ok(desde);
+        }
+        let ini: InicioEventos = serde_json::from_value(primeiro).map_err(sem_rede)?;
+        inicio(&ini);
+        let mut ultimo = if ini.recarregar { ini.ultimo } else { desde.max(0) };
+        loop {
+            match quadro::ler::<EventoRemoto>(&mut r).await {
+                Ok(Some(e)) => {
+                    ultimo = e.seq;
+                    if e.dados.get("tipo").and_then(Value::as_str) == Some("pulso") {
+                        continue;
+                    }
+                    if !f(&e) {
+                        return Ok(ultimo);
+                    }
+                }
+                Ok(None) => return Ok(ultimo),
+                Err(e) => return Err(sem_rede(e)),
+            }
+        }
+    }
+
+    /// Abre um fluxo de arquivo: devolve o tamanho total e o fluxo para ler os bytes (R5.3).
+    pub async fn abrir_arquivo(&self, hash: &str, desde: u64) -> Result<(u64, iroh::endpoint::RecvStream), ErroRemoto> {
+        let (mut s, mut r) = self.fluxo().await?;
+        quadro::escrever(
+            &mut s,
+            &Chamada::agora(Operacao::Arquivo {
+                hash: hash.into(),
+                desde,
+            }),
+        )
+        .await
+        .map_err(sem_rede)?;
+        s.finish().map_err(sem_rede)?;
+        let resp: Resposta = quadro::ler(&mut r)
+            .await
+            .map_err(sem_rede)?
+            .ok_or_else(|| sem_rede("o PC fechou"))?;
+        let v: Value = Result::<Value, ErroRemoto>::from(resp)?;
+        let tamanho = v.get("tamanho").and_then(Value::as_u64).unwrap_or(0);
+        Ok((tamanho, r))
+    }
+
+    pub async fn fechar(self) {
+        if let Some(c) = self.conn.lock().await.take() {
+            c.close(0u32.into(), b"tchau");
+        }
+        self.ep.close().await;
+    }
+}

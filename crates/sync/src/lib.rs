@@ -1,9 +1,20 @@
-//! Pareamento, canal iroh com o celular, sincronização de álbuns e streaming.
+//! Pareamento, canal iroh com os aparelhos (celular, outro PC), sincronização de álbuns e streaming.
 //!
-//! Fase R0: esqueleto. O conteúdo entra na fase indicada em `docs/paridade.md`.
+//! - [`protocolo`]: as operações (as rotas da API v1 do hub) e os quadros no fio;
+//! - [`pareamento`]: o QR e o código de uso único;
+//! - [`servidor`]: o lado do PC (quem pode o quê, fila sem rede, eventos);
+//! - [`aparelho`]: o lado do aparelho (o app do celular e o aparelho de teste).
 
-// dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
-use core_model as _;
+pub mod aparelho;
+pub mod aparelhos;
+pub mod pareamento;
+pub mod ponto;
+pub mod protocolo;
+pub mod qr;
+pub mod quadro;
+pub mod servidor;
+
+pub use iroh::{EndpointAddr, EndpointId, SecretKey};
 
 /// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "sync";

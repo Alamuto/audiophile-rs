@@ -205,6 +205,22 @@ pub enum Event {
         message: String,
         warn: bool,
     },
+    /// A lista de aparelhos mudou (pareou, conectou, desconectou, permitido, revogado). R5.
+    DevicesChanged,
+    /// Um aparelho pediu para a reprodução do PC fazer algo (controle remoto, R5.2). Quem toca (a
+    /// interface) executa.
+    RemoteCommand {
+        device: String,
+        command: Command,
+    },
+    /// A sincronização com um aparelho andou (R5.3): arquivos e bytes feitos e o total.
+    SyncProgress {
+        device: String,
+        files_done: u64,
+        files: u64,
+        bytes_done: u64,
+        bytes: u64,
+    },
 }
 
 #[cfg(test)]

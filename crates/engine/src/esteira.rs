@@ -44,6 +44,71 @@ pub enum Comando {
     Curar(bool),
     /// Grava as revisões de metadados aprovadas (índices) e descarta as outras (R4.8).
     Revisar(String, Vec<usize>),
+    /// Uma ação vinda de um aparelho (R5.2), com a resposta: os IDs dos pedidos afetados, ou o erro
+    /// (`conflict`/`not_found`/...) e a mensagem.
+    Remoto(AcaoRemota, Sender<Result<Vec<String>, (String, String)>>),
+}
+
+/// O que um aparelho pode pedir à esteira (as ações da API v1 do hub).
+#[derive(Debug, Clone)]
+pub enum AcaoRemota {
+    Pedir(Busca),
+    TentarDeNovo(String),
+    AceitarQuarentena(String),
+    Cancelar(String),
+    Escolher(String, String),
+    TrocarFonte(String, Option<String>),
+    ParaWishlist(String),
+    /// Versão melhor (pasta, álbum se a pasta tiver vários, wishlist).
+    Melhorar(PathBuf, Option<String>, bool),
+    CompletarAlbum(PathBuf, Option<String>),
+}
+
+fn erro_acao(e: core_pipeline::esteira::ErroAcao) -> (String, String) {
+    use core_pipeline::esteira::ErroAcao;
+    use core_pipeline::pedidos::ErroPedido;
+    let codigo = match &e {
+        ErroAcao::Conflito(_) => "conflict",
+        ErroAcao::Pedido(ErroPedido::NaoExiste(_)) => "not_found",
+        ErroAcao::Pedido(ErroPedido::Transicao(_)) => "conflict",
+        ErroAcao::Pedido(_) => "internal",
+    };
+    (codigo.into(), e.to_string())
+}
+
+fn executar_remota(e: &mut Esteira, a: AcaoRemota) -> Result<Vec<String>, (String, String)> {
+    let um = |r: Result<Pedido, core_pipeline::esteira::ErroAcao>| r.map(|p| vec![p.id]).map_err(erro_acao);
+    match a {
+        AcaoRemota::Pedir(b) => e
+            .pedir(&b.como_pedido())
+            .map(|p| vec![p.id])
+            .map_err(|x| ("invalid_request".into(), x.to_string())),
+        AcaoRemota::TentarDeNovo(id) => um(e.tentar_de_novo(&id)),
+        AcaoRemota::AceitarQuarentena(id) => um(e.aceitar_quarentena(&id)),
+        AcaoRemota::Cancelar(id) => {
+            e.controle().cancelar(&id);
+            um(e.cancelar(&id))
+        }
+        AcaoRemota::Escolher(id, c) => um(e.escolher(&id, &c)),
+        AcaoRemota::TrocarFonte(id, c) => um(e.trocar_fonte(&id, c.as_deref())),
+        AcaoRemota::ParaWishlist(id) => um(e.para_wishlist(&id)),
+        AcaoRemota::Melhorar(pasta, album, wishlist) => match album_da_pasta(&pasta, album.as_deref()) {
+            Some(a) => e
+                .melhorar(&a, "celular", wishlist)
+                .map(|p| vec![p.id])
+                .map_err(|x| ("conflict".into(), x.to_string())),
+            None => Err(("not_found".into(), "álbum fora da coleção".into())),
+        },
+        AcaoRemota::CompletarAlbum(pasta, album) => match album_da_pasta(&pasta, album.as_deref()) {
+            Some(a) => {
+                let mb = core_pipeline::busca::faltando::MusicBrainz;
+                e.completar_album(&a, "celular", &mb)
+                    .map(|c| c.pedidos)
+                    .map_err(|x| ("not_found".into(), x.to_string()))
+            }
+            None => Err(("not_found".into(), "álbum fora da coleção".into())),
+        },
+    }
 }
 
 /// De quanto em quanto tempo a curadoria roda sozinha (como a atualização da biblioteca do Python).
@@ -251,6 +316,12 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                 }
                 curada = Some(Instant::now());
                 None
+            }
+            Some(Comando::Remoto(acao, resposta)) => {
+                let r = executar_remota(&mut e, acao);
+                let andar = r.as_ref().ok().and_then(|v| v.first().cloned());
+                let _ = resposta.send(r);
+                andar
             }
             Some(Comando::CompletarAlbum(pasta, album)) => {
                 match album_da_pasta(&pasta, album.as_deref()) {

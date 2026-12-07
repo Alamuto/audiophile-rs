@@ -10,6 +10,7 @@ pub mod esteira;
 pub mod fundo;
 pub mod logs;
 pub mod rede;
+pub mod remoto;
 pub mod servicos;
 pub mod soulseek;
 
@@ -123,6 +124,12 @@ struct Interno {
     esteira: Mutex<Option<esteira::Ligada>>,
     espelho: Mutex<rede::Espelho>,
     curadoria: Mutex<curadoria::Estado>,
+    /// O servidor dos aparelhos (R5), se ligado.
+    remoto: Mutex<Option<Arc<remoto::Remoto>>>,
+    /// O que está tocando, contado pela interface (para o controle remoto).
+    tocando: Mutex<Option<serde_json::Value>>,
+    /// A interface executa os comandos de reprodução dos aparelhos.
+    controle_remoto: std::sync::atomic::AtomicBool,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -150,6 +157,9 @@ impl Motor {
             esteira: Mutex::new(None),
             espelho: Mutex::new(rede::Espelho::default()),
             curadoria: Mutex::new(curadoria::Estado::default()),
+            remoto: Mutex::new(None),
+            tocando: Mutex::new(None),
+            controle_remoto: std::sync::atomic::AtomicBool::new(false),
         })))
     }
 

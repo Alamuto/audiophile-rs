@@ -1,0 +1,616 @@
+//! O lado do PC: aceita os aparelhos pelo iroh, confere quem é e o que pode, e passa as operações ao
+//! motor (a trait [`Hub`]). Porte do `hub/api.py` + `hub/pairing.py` + `hub/mailbox.py` sobre o canal.
+//!
+//! - Chave desconhecida só pode `saude` e `parear` (com o código do QR).
+//! - Aparelho pendente só pode `eu` (para saber se já foi permitido).
+//! - Revogado: tudo recusado, e as conexões abertas fecham na hora.
+//! - Cada chamada relê o aparelho no banco, então permitir, revogar e mudar permissões valem já na
+//!   próxima chamada.
+//! - 60 chamadas por minuto por aparelho (os arquivos da sincronização não contam).
+//! - Fila sem rede: chamada com `fila` é processada uma vez só por aparelho (30 dias) e vence em 14
+//!   dias; erro que vale repetir (Soulseek fora) não marca, para o aparelho mandar de novo depois.
+
+use std::collections::{HashMap, VecDeque};
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+use core_store::Banco;
+use iroh::endpoint::{Connection, RecvStream, SendStream};
+use iroh::protocol::{AcceptError, ProtocolHandler, Router};
+use serde_json::{Value, json};
+use tokio::io::AsyncReadExt;
+use tokio::sync::watch;
+use tracing::{debug, warn};
+
+use crate::aparelhos::{Aparelho, EstadoAparelho, PERMISSOES_PADRAO, escrever_permissoes};
+use crate::pareamento::{Convite, Pareamento, Recusa, limpar_nome};
+use crate::ponto::{self, Rede};
+use crate::protocolo::{
+    ALPN, Acesso, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, VERSAO, codigos,
+    id_valido,
+};
+use crate::quadro;
+
+/// Chamadas por minuto por aparelho (`RATE_PER_MINUTE` do Python).
+pub const RITMO_POR_MINUTO: usize = 60;
+/// Validade de uma chamada da fila sem rede (`MAX_AGE` da caixa postal).
+pub const FILA_VALIDADE_S: i64 = 14 * 86_400;
+/// Uma chamada tem este tempo para chegar inteira depois de aberto o fluxo (`IDLE_TIMEOUT`).
+pub const ESPERA_CHAMADA: Duration = Duration::from_secs(30);
+/// Pulso no fluxo de eventos, para o aparelho saber que o PC continua lá.
+pub const PULSO: Duration = Duration::from_secs(15);
+/// Pedaço da leitura de arquivos.
+const BLOCO: usize = 256 * 1024;
+
+/// O que o motor faz pelos aparelhos.
+pub trait Hub: Send + Sync + 'static {
+    /// Uma operação de um aparelho permitido (o acesso já foi conferido). Pode bloquear: roda fora
+    /// das tarefas do iroh.
+    fn atender(&self, aparelho: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto>;
+
+    /// Algo que o PC deve mostrar (aparelho novo pedindo para entrar, conectou, desconectou).
+    fn aviso(&self, _aviso: Aviso) {}
+
+    /// O arquivo com este BLAKE3, se o aparelho pode recebê-lo (R5.3): caminho e tamanho.
+    fn arquivo(&self, _aparelho: &Aparelho, _hash: &str) -> Option<(PathBuf, u64)> {
+        None
+    }
+}
+
+/// Avisos para a tela do PC.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Aviso {
+    /// Um aparelho pareou e espera "Permitir".
+    Pareou(Aparelho),
+    Conectou { id: String, nome: String, caminho: String },
+    Desconectou { id: String },
+}
+
+/// Onde o servidor guarda as coisas dele.
+#[derive(Debug, Clone)]
+pub struct ConfigServidor {
+    /// Chave privada do PC.
+    pub chave: PathBuf,
+    /// Código de pareamento em vigor.
+    pub pareamento: PathBuf,
+    /// O banco da biblioteca (aparelhos, fila, eventos).
+    pub banco: PathBuf,
+    /// Nome do PC mostrado no aparelho.
+    pub nome: String,
+    pub rede: Rede,
+}
+
+struct Nucleo {
+    banco: Mutex<Banco>,
+    pareamento: Mutex<Pareamento>,
+    hub: Arc<dyn Hub>,
+    nome: String,
+    parear_ligado: AtomicBool,
+    conexoes: Mutex<HashMap<String, Vec<Connection>>>,
+    eventos: watch::Sender<i64>,
+    ritmo: Mutex<HashMap<String, VecDeque<Instant>>>,
+}
+
+fn agora() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+fn interno(e: impl std::fmt::Display) -> ErroRemoto {
+    ErroRemoto::novo(codigos::INTERNO, e.to_string())
+}
+
+impl Nucleo {
+    fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
+        Ok(self.banco.lock().unwrap().aparelho(id).map_err(interno)?.map(Aparelho::from))
+    }
+
+    fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
+        let agora = Instant::now();
+        let mut m = self.ritmo.lock().unwrap();
+        let q = m.entry(id.to_string()).or_default();
+        while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(60)) {
+            q.pop_front();
+        }
+        if q.len() >= RITMO_POR_MINUTO {
+            let espera = 60 - q.front().map(|t| agora.duration_since(*t).as_secs()).unwrap_or(0) as i64;
+            return Err(
+                ErroRemoto::novo(codigos::RITMO, "chamadas demais; espere um pouco").repetivel(Some(espera.max(1)))
+            );
+        }
+        q.push_back(agora);
+        Ok(())
+    }
+
+    fn parear(&self, id: &str, codigo: &str, nome: &str, tipo: &str) -> Result<Value, ErroRemoto> {
+        if !self.parear_ligado.load(Ordering::Relaxed) {
+            return Err(ErroRemoto::novo(
+                codigos::PROIBIDO,
+                "o pareamento de aparelhos está desligado no PC",
+            ));
+        }
+        match self.pareamento.lock().unwrap().conferir(codigo, agora()) {
+            Ok(()) => {}
+            Err(Recusa::CodigoErrado) => {
+                return Err(ErroRemoto::novo(
+                    codigos::CODIGO_ERRADO,
+                    "código de pareamento errado ou vencido",
+                ));
+            }
+            Err(Recusa::Tentativas { segundos }) => {
+                return Err(
+                    ErroRemoto::novo(codigos::RITMO, "tentativas demais; espere alguns minutos")
+                        .repetivel(Some(segundos)),
+                );
+            }
+            Err(Recusa::Desligado) => {
+                return Err(ErroRemoto::novo(codigos::PROIBIDO, "pareamento desligado"));
+            }
+        }
+        let nome = limpar_nome(nome);
+        let tipo = match tipo {
+            "pc" | "tablet" => tipo,
+            _ => "celular",
+        };
+        let ja = self.aparelho(id)?;
+        // A chave já provou quem é: um aparelho permitido que lê o QR de novo continua permitido (e
+        // com as permissões que tinha). Revogado volta a pendente; novo entra pendente.
+        let (estado, permissoes) = match &ja {
+            Some(a) if a.estado == EstadoAparelho::Permitido => (EstadoAparelho::Permitido, a.permissoes.join(",")),
+            _ => (EstadoAparelho::Pendente, escrever_permissoes(PERMISSOES_PADRAO)),
+        };
+        self.banco
+            .lock()
+            .unwrap()
+            .aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes)
+            .map_err(interno)?;
+        let a = self
+            .aparelho(id)?
+            .ok_or_else(|| interno("o aparelho sumiu do banco"))?;
+        if estado == EstadoAparelho::Pendente {
+            self.hub.aviso(Aviso::Pareou(a.clone()));
+        }
+        Ok(json!({ "id": id, "estado": estado.nome(), "nome_pc": self.nome }))
+    }
+
+    /// Confere o acesso. `Ok(Some(aparelho))` para quem é conhecido.
+    fn conferir(&self, id: &str, op: &Operacao) -> Result<Option<Aparelho>, ErroRemoto> {
+        let acesso = op.acesso();
+        if acesso == Acesso::Livre {
+            return Ok(None);
+        }
+        let Some(a) = self.aparelho(id)? else {
+            return Err(ErroRemoto::novo(
+                codigos::DESCONHECIDO,
+                "aparelho desconhecido: pareie pelo QR do PC",
+            ));
+        };
+        match (a.estado, acesso) {
+            (EstadoAparelho::Revogado, _) => Err(ErroRemoto::novo(
+                codigos::REVOGADO,
+                "este aparelho foi revogado no PC; pareie de novo",
+            )),
+            (_, Acesso::Conhecido) => Ok(Some(a)),
+            (_, Acesso::SoPc) => Err(ErroRemoto::novo(codigos::PROIBIDO, "só no próprio PC")),
+            (EstadoAparelho::Pendente, _) => Err(ErroRemoto::novo(
+                codigos::NAO_APROVADO,
+                "falta permitir este aparelho no PC",
+            )),
+            (EstadoAparelho::Permitido, Acesso::Exige(p)) if a.pode(p) => Ok(Some(a)),
+            (EstadoAparelho::Permitido, _) => Err(ErroRemoto::novo(
+                codigos::PROIBIDO,
+                "o PC não deu esta permissão a este aparelho",
+            )),
+        }
+    }
+
+    /// Uma chamada curta (pergunta e resposta).
+    async fn chamada(self: &Arc<Self>, id: &str, c: Chamada) -> Result<Value, ErroRemoto> {
+        let op_nome = c.op.nome();
+        if let Operacao::Saude = c.op {
+            return Ok(json!({ "ok": true, "api": VERSAO, "nome_pc": self.nome }));
+        }
+        if let Operacao::Parear { codigo, nome, tipo } = &c.op {
+            return self.parear(id, codigo, nome, tipo);
+        }
+        let a = self.conferir(id, &c.op)?;
+        if let Operacao::Eu = c.op {
+            let a = a.ok_or_else(|| interno("eu sem aparelho"))?;
+            return Ok(json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
+                              "nome_pc": self.nome }));
+        }
+        let a = a.ok_or_else(|| interno("sem aparelho"))?;
+        if !matches!(c.op, Operacao::Manifesto | Operacao::Recebidos { .. }) {
+            self.ritmo(id)?;
+        }
+        // fila sem rede
+        if let Some(fila) = &c.fila {
+            if !id_valido(fila) {
+                return Err(ErroRemoto::novo(codigos::PEDIDO_INVALIDO, "ID da fila inválido"));
+            }
+            if !c.op.muda_algo() {
+                return Err(ErroRemoto::novo(
+                    codigos::PEDIDO_INVALIDO,
+                    "esta operação não entra na fila sem rede",
+                ));
+            }
+            if c.feita.is_some_and(|f| agora() - f > FILA_VALIDADE_S) {
+                return Err(ErroRemoto::novo(codigos::VENCIDO, "pedido da fila com mais de 14 dias"));
+            }
+            let guardada = self.banco.lock().unwrap().remoto_visto(id, fila).map_err(interno)?;
+            if let Some(r) = guardada {
+                debug!("fila: {fila} de {id} já processado");
+                return serde_json::from_str::<Resposta>(&r)
+                    .map(Into::into)
+                    .unwrap_or_else(|_| Ok(Value::Null));
+            }
+        }
+        let hub = self.hub.clone();
+        let a2 = a.clone();
+        let op = c.op.clone();
+        let r = tokio::task::spawn_blocking(move || hub.atender(&a2, op))
+            .await
+            .map_err(interno)?;
+        if let Some(fila) = &c.fila
+            && r.as_ref().err().is_none_or(|e| !e.repetir)
+        {
+            let guardar = serde_json::to_string(&Resposta::from(r.clone())).unwrap_or_default();
+            if let Err(e) = self.banco.lock().unwrap().remoto_marcar(id, fila, &guardar) {
+                warn!("fila: não marquei {fila}: {e}");
+            }
+        }
+        debug!("{op_nome} de {}: {}", a.nome, if r.is_ok() { "ok" } else { "erro" });
+        r
+    }
+
+    /// O fluxo de eventos: o início, os guardados depois de `desde` e os novos, até o aparelho fechar.
+    async fn eventos(self: &Arc<Self>, id: &str, desde: i64, s: &mut SendStream) -> Result<(), quadro::ErroQuadro> {
+        let mut rx = self.eventos.subscribe();
+        let ultimo = self.banco.lock().unwrap().remoto_ultimo_evento().unwrap_or(0);
+        let (mut cursor, recarregar) = if desde <= 0 {
+            (ultimo, false)
+        } else {
+            match self.banco.lock().unwrap().remoto_eventos_desde(desde, 0) {
+                Ok(Some(_)) => (desde, false),
+                _ => (ultimo, true),
+            }
+        };
+        quadro::escrever(s, &InicioEventos { ultimo, recarregar }).await?;
+        loop {
+            let lote = self
+                .banco
+                .lock()
+                .unwrap()
+                .remoto_eventos_desde(cursor, 200)
+                .ok()
+                .flatten()
+                .unwrap_or_default();
+            for (seq, dados) in &lote {
+                let dados: Value = serde_json::from_str(dados).unwrap_or(Value::Null);
+                quadro::escrever(s, &EventoRemoto { seq: *seq, dados }).await?;
+                cursor = *seq;
+            }
+            if !lote.is_empty() {
+                let _ = self.banco.lock().unwrap().aparelho_cursor(id, cursor);
+                if lote.len() == 200 {
+                    continue;
+                }
+            }
+            // ainda pode? (revogado ou sem permissão: fecha)
+            if self.conferir(id, &Operacao::Eventos { desde: 0 }).is_err() {
+                return Ok(());
+            }
+            match tokio::time::timeout(PULSO, rx.changed()).await {
+                Ok(Ok(())) => {}
+                Ok(Err(_)) => return Ok(()),
+                Err(_) => {
+                    quadro::escrever(s, &EventoRemoto { seq: cursor, dados: json!({"tipo": "pulso"}) }).await?;
+                }
+            }
+        }
+    }
+
+    /// Manda um arquivo pelo hash a partir de `desde` (R5.3): um quadro com o tamanho total e os
+    /// bytes crus até o fim.
+    async fn arquivo(self: &Arc<Self>, a: &Aparelho, hash: &str, desde: u64, s: &mut SendStream) -> Result<(), String> {
+        let hub = self.hub.clone();
+        let (a2, h2) = (a.clone(), hash.to_string());
+        let achado = tokio::task::spawn_blocking(move || hub.arquivo(&a2, &h2))
+            .await
+            .map_err(|e| e.to_string())?;
+        let Some((caminho, tamanho)) = achado else {
+            let r: Resposta = Err(ErroRemoto::novo(codigos::NAO_ACHADO, "arquivo fora do que vai para este aparelho")).into();
+            quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
+            return Ok(());
+        };
+        let mut f = tokio::fs::File::open(&caminho).await.map_err(|e| e.to_string())?;
+        let real = f.metadata().await.map_err(|e| e.to_string())?.len();
+        if real != tamanho || desde > real {
+            let r: Resposta =
+                Err(ErroRemoto::novo(codigos::CONFLITO, "o arquivo mudou no PC; peça o manifesto de novo")).into();
+            quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
+            return Ok(());
+        }
+        let r: Resposta = Ok(json!({ "tamanho": real })).into();
+        quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
+        use tokio::io::AsyncSeekExt;
+        f.seek(std::io::SeekFrom::Start(desde)).await.map_err(|e| e.to_string())?;
+        let mut buf = vec![0u8; BLOCO];
+        loop {
+            let n = f.read(&mut buf).await.map_err(|e| e.to_string())?;
+            if n == 0 {
+                break;
+            }
+            s.write_all(&buf[..n]).await.map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+
+    async fn fluxo(self: Arc<Self>, id: String, mut s: SendStream, mut r: RecvStream) {
+        let c = match tokio::time::timeout(ESPERA_CHAMADA, quadro::ler::<Chamada>(&mut r)).await {
+            Ok(Ok(Some(c))) => c,
+            Ok(Ok(None)) | Err(_) => return,
+            Ok(Err(e)) => {
+                let resp: Resposta = Err(ErroRemoto::novo(codigos::PEDIDO_INVALIDO, e.to_string())).into();
+                let _ = quadro::escrever(&mut s, &resp).await;
+                let _ = s.finish();
+                return;
+            }
+        };
+        match c.op {
+            Operacao::Eventos { desde } => match self.conferir(&id, &c.op) {
+                Ok(_) => {
+                    if let Err(e) = self.eventos(&id, desde, &mut s).await {
+                        debug!("eventos de {id}: {e}");
+                    }
+                }
+                Err(e) => {
+                    let _ = quadro::escrever(&mut s, &Resposta::Erro(e)).await;
+                }
+            },
+            Operacao::Arquivo { ref hash, desde } => match self.conferir(&id, &c.op) {
+                Ok(Some(a)) => {
+                    if let Err(e) = self.arquivo(&a, hash, desde, &mut s).await {
+                        debug!("arquivo para {id}: {e}");
+                    }
+                }
+                Ok(None) => {}
+                Err(e) => {
+                    let _ = quadro::escrever(&mut s, &Resposta::Erro(e)).await;
+                }
+            },
+            _ => {
+                let resp: Resposta = self.chamada(&id, c).await.into();
+                let _ = quadro::escrever(&mut s, &resp).await;
+            }
+        }
+        let _ = s.finish();
+    }
+}
+
+#[derive(Clone)]
+struct Protocolo(Arc<Nucleo>);
+
+impl std::fmt::Debug for Protocolo {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Protocolo")
+    }
+}
+
+impl ProtocolHandler for Protocolo {
+    async fn accept(&self, conn: Connection) -> Result<(), AcceptError> {
+        let n = self.0.clone();
+        let id = conn.remote_id().to_string();
+        let conhecido = n.aparelho(&id).ok().flatten();
+        if let Some(a) = &conhecido {
+            let caminho = ponto::caminho(&conn);
+            let _ = n.banco.lock().unwrap().aparelho_visto(&id, caminho);
+            // revogado: a conexão fica, mas toda chamada recebe `revoked` (o aparelho mostra o motivo)
+            if a.estado != EstadoAparelho::Revogado {
+                n.hub.aviso(Aviso::Conectou {
+                id: id.clone(),
+                nome: a.nome.clone(),
+                caminho: caminho.into(),
+                });
+            }
+        }
+        n.conexoes.lock().unwrap().entry(id.clone()).or_default().push(conn.clone());
+        while let Ok((s, r)) = conn.accept_bi().await {
+            tokio::spawn(n.clone().fluxo(id.clone(), s, r));
+        }
+        {
+            let mut m = n.conexoes.lock().unwrap();
+            if let Some(v) = m.get_mut(&id) {
+                v.retain(|c| c.stable_id() != conn.stable_id());
+                if v.is_empty() {
+                    m.remove(&id);
+                }
+            }
+        }
+        if conhecido.is_some() {
+            let _ = n.banco.lock().unwrap().aparelho_visto(&id, "");
+            n.hub.aviso(Aviso::Desconectou { id });
+        }
+        Ok(())
+    }
+}
+
+/// O servidor rodando. Fechar com [`Servidor::fechar`].
+pub struct Servidor {
+    router: Router,
+    n: Arc<Nucleo>,
+}
+
+impl std::fmt::Debug for Servidor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Servidor").field("id", &self.id()).finish()
+    }
+}
+
+impl Servidor {
+    /// Abre o ponto iroh e começa a aceitar aparelhos. Precisa de um runtime tokio.
+    pub async fn iniciar(cfg: ConfigServidor, hub: Arc<dyn Hub>) -> Result<Self, String> {
+        let chave = ponto::chave(&cfg.chave).map_err(|e| format!("chave do PC: {e}"))?;
+        let banco = Banco::abrir(&cfg.banco).map_err(|e| format!("banco: {e}"))?;
+        let ultimo = banco.remoto_ultimo_evento().unwrap_or(0);
+        let ep = ponto::abrir(chave, cfg.rede, vec![ALPN.to_vec()]).await?;
+        let n = Arc::new(Nucleo {
+            banco: Mutex::new(banco),
+            pareamento: Mutex::new(Pareamento::abrir(Some(&cfg.pareamento), agora())),
+            hub,
+            nome: cfg.nome,
+            parear_ligado: AtomicBool::new(true),
+            conexoes: Mutex::new(HashMap::new()),
+            eventos: watch::channel(ultimo).0,
+            ritmo: Mutex::new(HashMap::new()),
+        });
+        let router = Router::builder(ep).accept(ALPN, Protocolo(n.clone())).spawn();
+        Ok(Self { router, n })
+    }
+
+    /// A chave pública do PC (o endereço dele).
+    pub fn id(&self) -> String {
+        self.router.endpoint().id().to_string()
+    }
+
+    /// O endereço completo agora (chave + IPs + relay), para testes locais.
+    pub fn endereco(&self) -> iroh::EndpointAddr {
+        let ep = self.router.endpoint();
+        let mut a = ep.addr();
+        for s in ep.bound_sockets() {
+            let ip = if s.ip().is_unspecified() {
+                std::net::SocketAddr::new(std::net::Ipv4Addr::LOCALHOST.into(), s.port())
+            } else {
+                s
+            };
+            a = a.with_ip_addr(ip);
+        }
+        a
+    }
+
+    /// Espera estar alcançável pela internet (relay escolhido). Só faz sentido com `Rede::Internet`.
+    pub async fn online(&self) {
+        self.router.endpoint().online().await;
+    }
+
+    /// O QR de agora.
+    pub fn convite(&self) -> Convite {
+        let (codigo, _) = self.n.pareamento.lock().unwrap().codigo(agora());
+        Convite {
+            pc: self.id(),
+            codigo,
+            nome: self.n.nome.clone(),
+        }
+    }
+
+    /// Quando o código atual vence (segundos Unix).
+    pub fn convite_vence(&self) -> i64 {
+        self.n.pareamento.lock().unwrap().codigo(agora()).1
+    }
+
+    /// Outro código (o QR anterior para de valer).
+    pub fn trocar_codigo(&self) {
+        self.n.pareamento.lock().unwrap().trocar(agora());
+    }
+
+    /// Liga ou desliga novos pareamentos (os já pareados continuam).
+    pub fn aceitar_pareamento(&self, sim: bool) {
+        self.n.parear_ligado.store(sim, Ordering::Relaxed);
+    }
+
+    pub fn aparelhos(&self) -> Vec<Aparelho> {
+        self.n
+            .banco
+            .lock()
+            .unwrap()
+            .aparelhos()
+            .unwrap_or_default()
+            .into_iter()
+            .map(Aparelho::from)
+            .collect()
+    }
+
+    pub fn permitir(&self, id: &str) -> bool {
+        self.n.banco.lock().unwrap().aparelho_estado(id, "permitido").unwrap_or(false)
+    }
+
+    /// Revoga e derruba as conexões abertas dele.
+    pub fn revogar(&self, id: &str) -> bool {
+        let ok = self.n.banco.lock().unwrap().aparelho_estado(id, "revogado").unwrap_or(false);
+        if let Some(v) = self.n.conexoes.lock().unwrap().remove(id) {
+            for c in v {
+                c.close(1u32.into(), b"revogado");
+            }
+        }
+        // acorda os fluxos de eventos para eles conferirem e fecharem
+        self.n.eventos.send_modify(|_| {});
+        ok
+    }
+
+    /// Tira da lista (revogando antes).
+    pub fn esquecer(&self, id: &str) -> bool {
+        self.revogar(id);
+        self.n.banco.lock().unwrap().aparelho_esquecer(id).unwrap_or(false)
+    }
+
+    pub fn mudar_permissoes(&self, id: &str, ps: &[core_model::Permission]) -> bool {
+        let ok = self
+            .n
+            .banco
+            .lock()
+            .unwrap()
+            .aparelho_permissoes(id, &escrever_permissoes(ps))
+            .unwrap_or(false);
+        self.n.eventos.send_modify(|_| {});
+        ok
+    }
+
+    pub fn renomear(&self, id: &str, nome: &str) -> bool {
+        self.n
+            .banco
+            .lock()
+            .unwrap()
+            .aparelho_renomear(id, &limpar_nome(nome))
+            .unwrap_or(false)
+    }
+
+    /// Quem está conectado agora, com o caminho (direto ou relay).
+    pub fn conectados(&self) -> Vec<(String, &'static str)> {
+        self.n
+            .conexoes
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(|(id, v)| v.last().map(|c| (id.clone(), ponto::caminho(c))))
+            .collect()
+    }
+
+    /// Publica um evento para os aparelhos (guardado com número, para retomar).
+    pub fn publicar(&self, dados: &Value) -> i64 {
+        let seq = self
+            .n
+            .banco
+            .lock()
+            .unwrap()
+            .remoto_evento(&dados.to_string())
+            .unwrap_or(0);
+        if seq > 0 {
+            self.n.eventos.send_replace(seq);
+        }
+        seq
+    }
+
+    /// O número do último evento publicado (o `cursor` da API).
+    pub fn publicar_ultimo(&self) -> i64 {
+        *self.n.eventos.borrow()
+    }
+
+    /// Fecha tudo (conexões e ponto).
+    pub async fn fechar(&self) {
+        let _ = self.router.shutdown().await;
+    }
+}
