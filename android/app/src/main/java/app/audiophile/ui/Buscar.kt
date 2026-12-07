@@ -1,0 +1,209 @@
+package app.audiophile.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import app.audiophile.Colecao
+import app.audiophile.estado
+import app.audiophile.tema.Icones
+import app.audiophile.tema.Texto
+import app.audiophile.tema.Tokens
+import app.audiophile.tema.cores
+import app.audiophile.tema.estilo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import uniffi.audiophile_nucleo.Achados
+
+/** A cor de um gênero: sempre a mesma para o mesmo nome, em tons que aguentam texto branco. */
+fun corDoGenero(nome: String): Color {
+    val h = ((nome.lowercase().hashCode() % 360) + 360) % 360
+    return Color(android.graphics.Color.HSVToColor(floatArrayOf(h.toFloat(), 0.62f, 0.62f)))
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
+    var termo by rememberSaveable { mutableStateOf("") }
+    var achados by remember { mutableStateOf<Achados?>(null) }
+    val foco = LocalFocusManager.current
+    LaunchedEffect(termo, c) {
+        if (termo.isBlank()) {
+            achados = null
+            return@LaunchedEffect
+        }
+        delay(60) // junta as teclas rápidas; a busca no núcleo leva poucos milissegundos
+        achados = withContext(Dispatchers.IO) { runCatching { estado.bib?.buscar(termo, 30u) }.getOrNull() }
+    }
+
+    LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
+        item(key = "titulo") {
+            Texto(
+                "Buscar",
+                Tokens.tipoTitle1,
+                modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x3),
+            )
+        }
+        stickyHeader(key = "campo") {
+            Box(Modifier.background(cores.bg).padding(horizontal = Tokens.x4, vertical = Tokens.x2)) {
+                Row(
+                    Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.text).padding(horizontal = Tokens.x3),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icones.search, null, Modifier.size(22.dp), tint = cores.bg)
+                    Spacer(Modifier.width(Tokens.x3))
+                    Box(Modifier.weight(1f)) {
+                        if (termo.isEmpty()) Texto("O que você quer ouvir?", Tokens.tipoBody, cores.bg.copy(alpha = 0.6f))
+                        BasicTextField(
+                            termo,
+                            { termo = it },
+                            Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            textStyle = estilo(Tokens.tipoBody, cores.bg),
+                            cursorBrush = SolidColor(cores.bg),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        )
+                    }
+                    if (termo.isNotEmpty()) BotaoIcone(Icones.x, "Limpar", cores.bg, 20.dp) { termo = "" }
+                }
+            }
+        }
+        val a = achados
+        if (a == null) {
+            generos(c, nav)
+        } else if (a.faixas.isEmpty() && a.albuns.isEmpty() && a.artistas.isEmpty()) {
+            item(key = "nada") {
+                Vazio(Icones.search, "Nada encontrado para “$termo”", "Confira a grafia ou procure por outro artista, álbum ou faixa.")
+            }
+        } else {
+            resultados(c, a, nav) { foco.clearFocus() }
+        }
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.generos(c: Colecao, nav: Navegacao) {
+    val g = c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }
+    if (g.isEmpty()) return
+    item(key = "gen-titulo") {
+        Texto("Navegar por gênero", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x3))
+    }
+    for (par in g.chunked(2)) {
+        item(key = "gen-${par.first()}") {
+            Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x1), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
+                for (i in par) CartaoGenero(c, i, Modifier.weight(1f)) { nav.abrir(Tela.Genero(i)) }
+                if (par.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CartaoGenero(c: Colecao, i: Int, modifier: Modifier, abrir: () -> Unit) {
+    val g = c.info.generos[i]
+    val capa = g.faixas.firstNotNullOfOrNull { c.albuns[c.faixas[it.toInt()].album.toInt()].capa }
+    Box(modifier.height(100.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(g.nome)).toque(0.97f, g.nome, acao = abrir)) {
+        Texto(g.nome, Tokens.tipoHeadline, Color.White, linhas = 2, modifier = Modifier.padding(Tokens.x3).fillMaxWidth(0.7f))
+        // a capa inclinada no canto, como um disco saindo da pilha
+        Capa(capa, Modifier.align(Alignment.BottomEnd).offset(x = 16.dp, y = 8.dp).size(68.dp).rotate(25f), raio = 4.dp)
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao, a: Achados, nav: Navegacao, soltar: () -> Unit) {
+    // o melhor resultado: o artista se o termo casou com um, senão o álbum, senão a faixa
+    val topo: (@Composable () -> Unit)? =
+        when {
+            a.artistas.isNotEmpty() -> {
+                val i = a.artistas.first().toInt()
+                ({ MelhorResultado(c.capaDoArtista(c.artistas[i]), c.artistas[i].nome, "Artista", true) { soltar(); nav.abrir(Tela.Artista(i)) } })
+            }
+            a.albuns.isNotEmpty() -> {
+                val i = a.albuns.first().toInt()
+                ({ MelhorResultado(c.albuns[i].capa, c.albuns[i].titulo, "Álbum · ${c.albuns[i].artista}", false) { soltar(); nav.abrir(Tela.Album(i)) } })
+            }
+            else -> null
+        }
+    if (topo != null) {
+        item(key = "melhor-t") { Texto("Melhor resultado", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x3)) }
+        item(key = "melhor") { topo() }
+    }
+    if (a.faixas.isNotEmpty()) {
+        item(key = "faixas-t") { Texto("Faixas", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
+        val fila = a.faixas.map { it.toInt() }
+        items(fila.take(8), key = { "f$it" }) { i ->
+            LinhaFaixa(c, i) {
+                soltar()
+                estado.tocador.tocar(fila, fila.indexOf(i))
+            }
+        }
+    }
+    if (a.albuns.isNotEmpty()) {
+        item(key = "albuns") {
+            Column(Modifier.padding(top = Tokens.x5)) {
+                Texto("Álbuns", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
+                LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
+                    items(a.albuns.map { it.toInt() }, key = { it }) { i -> CartaoAlbum(c, i, 130.dp) { soltar(); nav.abrir(Tela.Album(i)) } }
+                }
+            }
+        }
+    }
+    if (a.artistas.size > 1) {
+        item(key = "artistas") {
+            Column(Modifier.padding(top = Tokens.x5)) {
+                Texto("Artistas", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
+                LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
+                    items(a.artistas.map { it.toInt() }, key = { it }) { i -> CartaoArtista(c, i, 110.dp) { soltar(); nav.abrir(Tela.Artista(i)) } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MelhorResultado(capa: String?, titulo: String, apoio: String, redonda: Boolean, abrir: () -> Unit) {
+    Column(
+        Modifier.padding(horizontal = Tokens.x4).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised).toque(0.98f, titulo, acao = abrir).padding(Tokens.x4)
+    ) {
+        Capa(capa, Modifier.size(96.dp), raio = Tokens.raioSmall, redonda = redonda, icone = if (redonda) Icones.userRound else Icones.disc3)
+        Spacer(Modifier.height(Tokens.x4))
+        Texto(titulo, Tokens.tipoTitle2)
+        Spacer(Modifier.height(Tokens.x1))
+        Texto(apoio, Tokens.tipoCallout, cores.textMuted)
+    }
+}

@@ -1,7 +1,17 @@
 # App Android (Kotlin + Compose sobre o núcleo Rust)
 
-Na R0 este diretório contém só a **prova 5**: o núcleo Rust (`crates/mobile-ffi`) chamado de um app
-Compose mínimo por UniFFI. O app de verdade (Media3, biblioteca, pedidos) começa na R6.
+O app do celular (R6): Compose sobre o núcleo Rust (`crates/mobile-ffi`, por UniFFI). A experiência é
+a de um app de streaming (abas Início, Buscar e Sua biblioteca, mini-player, telas de álbum e
+artista tingidas pela capa), mas com a sua coleção no aparelho, sem anúncios e sem internet. O plano
+está em `docs/R6.md`. A prova 5 (R0), que veio antes, está registrada abaixo.
+
+Os tokens (`tema/Tokens.kt`), os ícones (`tema/Icones.kt`, Lucide, os mesmos do desktop) e as fontes
+(Inter) são gerados de `design/tokens.toml` e dos recursos do desktop:
+
+```
+python tools/android/gerar.py              # regenera
+python tools/android/gerar.py --conferir   # falha se os .kt gerados estiverem velhos
+```
 
 ## Como compilar
 

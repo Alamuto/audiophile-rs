@@ -4873,7 +4873,9 @@ name = "mobile-ffi"
 version = "0.0.1"
 dependencies = [
  "blake3",
+ "core-library",
  "core-model",
+ "core-store",
  "iroh",
  "serde_json",
  "sync",

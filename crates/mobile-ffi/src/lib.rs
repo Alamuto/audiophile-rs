@@ -11,6 +11,8 @@ use core_model::{Command, Permission, RequestState, SearchKind, Tone};
 
 uniffi::setup_scaffolding!();
 
+pub mod biblioteca;
+
 /// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "mobile-ffi";
 

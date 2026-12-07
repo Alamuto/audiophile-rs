@@ -6,6 +6,8 @@ Decisões que tomei sozinho durante a R5, com a opção que está no código mar
 **Resposta (06/12/2026):** "Questionário R5 ok": as perguntas 1 a 11 ficam como estão. As que surgirem
 na R5.4 em diante vão no fecho.
 
+**Resposta (07/12/2026):** "Tudo como está": as perguntas 12 a 22 ficam como estão. A R5 está aceita.
+
 ## A. Pareamento e aparelhos (R5.1)
 
 **1. Código de pareamento.** O QR leva a chave do PC e um código.

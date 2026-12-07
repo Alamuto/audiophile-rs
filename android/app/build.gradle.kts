@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "app.audiophile.prova5"
+    namespace = "app.audiophile"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.audiophile.prova5"
+        applicationId = "app.audiophile"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "0.0.1-prova5"
+        versionName = "0.6.1"
     }
 
     compileOptions {
