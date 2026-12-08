@@ -14,6 +14,7 @@ i18n = { path = "../i18n" }
 core-model = { path = "../core-model" }
 core-store = { path = "../core-store" }
 lofty = "0.25"
+sha2 = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }  # a ordem do mapa de gêneros importa, como no Python
 blake3 = "1"

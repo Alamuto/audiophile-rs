@@ -189,6 +189,8 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
             }
         }
 
+        item(key = "auxio") { Opcao(Icones.upload, tr("Trazer do Auxio Plus"), tr("Estatísticas, playlists e configurações do backup dele")) { nav.abrir(Tela.ImportarAuxio) } }
+
         secao(tr("PC"))
         item(key = "est") { Interruptor(Icones.chartBar, tr("Mandar estatísticas ao PC"), tr("Contagens e amadas vão na sincronização (o PC junta com as dele)"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
         item(key = "pls") { Interruptor(Icones.listMusic, tr("Mandar playlists ao PC"), tr("As playlists daqui aparecem no PC"), p.enviarPlaylists) { p.enviarPlaylists = it } }
@@ -257,12 +259,12 @@ private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
     }
 }
 
-private fun LazyListScope.secao(t: String) {
+internal fun LazyListScope.secao(t: String) {
     item(key = "s-$t") { Texto(t, Tokens.tipoHeadline, acento, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
 }
 
 @Composable
-private fun Subtitulo(t: String, sub: String) {
+internal fun Subtitulo(t: String, sub: String) {
     Column(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2)) {
         Texto(t, Tokens.tipoBody)
         Texto(sub, Tokens.tipoCaption, cores.textMuted, linhas = 2)
@@ -270,7 +272,7 @@ private fun Subtitulo(t: String, sub: String) {
 }
 
 @Composable
-private fun Opcao(icone: ImageVector, titulo: String, valor: String?, acao: () -> Unit) {
+internal fun Opcao(icone: ImageVector, titulo: String, valor: String?, acao: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).toque(0.99f, titulo, acao = acao).padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
         Icon(icone, null, Modifier.size(22.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x4))

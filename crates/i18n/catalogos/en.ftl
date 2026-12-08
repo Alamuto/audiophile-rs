@@ -9,6 +9,142 @@ t-bc1a1d3f = Couldn't do it: { $message }
 # tr: Request sent to the PC: {consulta}
 t-403f7572 = Request sent to the PC: { $consulta }
 
+# pt: Anterior volta ao começo
+# tr: Previous goes back to the start
+t-686f5d5a = Previous goes back to the start
+
+# pt: Ao tocar de um álbum ou artista
+# tr: When playing from an album or artist
+t-815f2fb5 = When playing from an album or artist
+
+# pt: Ao tocar uma faixa de uma lista
+# tr: When playing a track from a list
+t-c90adddf = When playing a track from a list
+
+# pt: Botão do mini-player
+# tr: Mini-player button
+t-a9b57945 = Mini-player button
+
+# pt: Cantos arredondados
+# tr: Rounded corners
+t-5fc7d709 = Rounded corners
+
+# pt: Capas
+# tr: Covers
+t-4f10d607 = Covers
+
+# pt: Capas quadradas
+# tr: Square covers
+t-fdd8d499 = Square covers
+
+# pt: Esconder colaboradores
+# tr: Hide collaborators
+t-7fdf8c8a = Hide collaborators
+
+# pt: Filtros na busca
+# tr: Search filters
+t-1fb2867b = Search filters
+
+# pt: Incluir ocultos
+# tr: Include hidden
+t-141a4d70 = Include hidden
+
+# pt: Lembrar a pausa
+# tr: Remember pause
+t-c3c1d77b = Remember pause
+
+# pt: Manter o embaralhado
+# tr: Keep shuffle on
+t-0305b7db = Keep shuffle on
+
+# pt: Observar mudanças
+# tr: Watch for changes
+t-72644d20 = Watch for changes
+
+# pt: Ordenar sem artigos
+# tr: Sort without articles
+t-2ab7e2c4 = Sort without articles
+
+# pt: Parar ao fechar o app
+# tr: Stop when the app closes
+t-1d145d7c = Stop when the app closes
+
+# pt: Pausar ao repetir
+# tr: Pause on repeat
+t-5ada2662 = Pause on repeat
+
+# pt: Pré-amplificação com ReplayGain
+# tr: Pre-amp with ReplayGain
+t-931ff54e = Pre-amp with ReplayGain
+
+# pt: Pré-amplificação sem ReplayGain
+# tr: Pre-amp without ReplayGain
+t-de885fa0 = Pre-amp without ReplayGain
+
+# pt: ReplayGain
+# tr: ReplayGain
+t-7066c995 = ReplayGain
+
+# pt: Separadores de artistas
+# tr: Artist separators
+t-6726151e = Artist separators
+
+# pt: Só música
+# tr: Music only
+t-53c23ce2 = Music only
+
+# pt: Tocar ao conectar o fone
+# tr: Play when headphones connect
+t-2e8f98ea = Play when headphones connect
+
+# pt: a paleta do Auxio não existe aqui; o destaque vem da capa ou das cores daqui
+# tr: Auxio's palette doesn't exist here; the accent comes from the cover or the colors here
+t-3b9fc101 = Auxio's palette doesn't exist here; the accent comes from the cover or the colors here
+
+# pt: aqui é sempre ligado
+# tr: always on here
+t-4fb5bbb1 = always on here
+
+# pt: as fichas da biblioteca daqui são outras
+# tr: the library tabs here are different
+t-f0440ae2 = the library tabs here are different
+
+# pt: as ordenações daqui são outras e ficam lembradas por tela
+# tr: the sort orders here are different and are remembered per screen
+t-947628ff = the sort orders here are different and are remembered per screen
+
+# pt: este app lê a música de outro jeito
+# tr: this app reads music in a different way
+t-59f28772 = this app reads music in a different way
+
+# pt: o celular não tem equalizador; ele fica no PC
+# tr: the phone has no equalizer; it lives on the PC
+t-019e11c6 = the phone has no equalizer; it lives on the PC
+
+# pt: o pareamento com o PC é refeito pelo QR
+# tr: pairing with the PC is redone with the QR code
+t-756cc620 = pairing with the PC is redone with the QR code
+
+# pt: o tocador daqui decide sozinho
+# tr: the player here decides on its own
+t-40441392 = the player here decides on its own
+
+# pt: sem equivalente aqui
+# tr: no equivalent here
+t-70584eed = no equivalent here
+
+# pt: valor que este app não reconhece
+# tr: a value this app doesn't recognize
+t-89b66849 = a value this app doesn't recognize
+
+# pt: velocidade, tom e pular silêncio não existem aqui
+# tr: speed, pitch and skip silence don't exist here
+t-af39f9f0 = speed, pitch and skip silence don't exist here
+
+# pt: {r}: fica a escolha feita aqui
+# tr: {r}: your choice here stays
+t-28cac137 = { $r }: your choice here stays
+
 # pt: Celular
 # tr: Phone
 t-9a05b141 = Phone
@@ -421,9 +557,17 @@ t-c9c4b5b6 = Your music
 # tr: Have Audiophile on your PC?
 t-0957f34b = Have Audiophile on your PC?
 
+# pt: Trazer do Auxio Plus
+# tr: Bring over from Auxio Plus
+t-8bad3af6 = Bring over from Auxio Plus
+
 # pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
 # tr: A player for your music: the sound comes out as it is in the file and the covers give the color. Three quick steps.
 t-9603b8ac = A player for your music: the sound comes out as it is in the file and the covers give the color. Three quick steps.
+
+# pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
+# tr: Coming from Auxio Plus? Bring your stats, playlists and settings over with its backup.
+t-1d419b3c = Coming from Auxio Plus? Bring your stats, playlists and settings over with its backup.
 
 # pt: Buscar na biblioteca
 # tr: Search the library
@@ -473,14 +617,6 @@ t-ba7471e1 = Selected
 # tr: Android 14+: the DAC gets the track at its original rate and bit depth, with no mixing or gain. Takes effect the next time the app opens.
 t-14bdcd12 = Android 14+: the DAC gets the track at its original rate and bit depth, with no mixing or gain. Takes effect the next time the app opens.
 
-# pt: Anterior volta ao começo
-# tr: Previous goes back to the start
-t-686f5d5a = Previous goes back to the start
-
-# pt: Ao tocar de um álbum ou artista
-# tr: When playing from an album or artist
-t-815f2fb5 = When playing from an album or artist
-
 # pt: Ao tocar de um álbum ou artista, tocar…
 # tr: When playing from an album or artist, play…
 t-f379e0de = When playing from an album or artist, play…
@@ -488,10 +624,6 @@ t-f379e0de = When playing from an album or artist, play…
 # pt: Ao tocar de uma lista, tocar…
 # tr: When playing from a list, play…
 t-cd2e825e = When playing from a list, play…
-
-# pt: Ao tocar uma faixa de uma lista
-# tr: When playing a track from a list
-t-c90adddf = When playing a track from a list
 
 # pt: Arquivos e pastas que começam com ponto
 # tr: Files and folders that start with a dot
@@ -512,22 +644,6 @@ t-cb03a019 = Library
 # pt: Bit-perfect no DAC USB
 # tr: Bit-perfect on USB DAC
 t-90e679c1 = Bit-perfect on USB DAC
-
-# pt: Botão do mini-player
-# tr: Mini-player button
-t-a9b57945 = Mini-player button
-
-# pt: Cantos arredondados
-# tr: Rounded corners
-t-5fc7d709 = Rounded corners
-
-# pt: Capas
-# tr: Covers
-t-4f10d607 = Covers
-
-# pt: Capas quadradas
-# tr: Square covers
-t-fdd8d499 = Square covers
 
 # pt: Cliques discretos (−26 dB); mudos no bit-perfect
 # tr: Subtle clicks (−26 dB); muted in bit-perfect
@@ -557,9 +673,9 @@ t-bef3eebc = Leaves out ringtones, alarms, recordings and audiobooks
 # tr: After 3 seconds, “previous” restarts the track
 t-7778783a = After 3 seconds, “previous” restarts the track
 
-# pt: Esconder colaboradores
-# tr: Hide collaborators
-t-7fdf8c8a = Hide collaborators
+# pt: Estatísticas, playlists e configurações do backup dele
+# tr: Stats, playlists and settings from its backup
+t-4f4300ec = Stats, playlists and settings from its backup
 
 # pt: Excluir uma pasta
 # tr: Exclude a folder
@@ -589,25 +705,13 @@ t-6052ebb0 = Tracks, Albums and Artists chips in results
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Filtros na busca
-# tr: Search filters
-t-1fb2867b = Search filters
-
 # pt: Há uma falha registrada
 # tr: There's a recorded crash
 t-43cf4006 = There's a recorded crash
 
-# pt: Incluir ocultos
-# tr: Include hidden
-t-141a4d70 = Include hidden
-
 # pt: Interface
 # tr: Interface
 t-7d000dd0 = Interface
-
-# pt: Lembrar a pausa
-# tr: Remember pause
-t-c3c1d77b = Remember pause
 
 # pt: Ler tudo de novo
 # tr: Rescan everything
@@ -636,10 +740,6 @@ t-f3809fff = Send the report
 # pt: Mandar playlists ao PC
 # tr: Send playlists to the PC
 t-e803212c = Send playlists to the PC
-
-# pt: Manter o embaralhado
-# tr: Keep shuffle on
-t-0305b7db = Keep shuffle on
 
 # pt: Menos movimento
 # tr: Reduce motion
@@ -673,14 +773,6 @@ t-60e1669f = On “repeat track”, pause at the end instead of starting over
 # tr: What's in them stays out of the collection
 t-964caa46 = What's in them stays out of the collection
 
-# pt: Observar mudanças
-# tr: Watch for changes
-t-72644d20 = Watch for changes
-
-# pt: Ordenar sem artigos
-# tr: Sort without articles
-t-2ab7e2c4 = Sort without articles
-
 # pt: Os padrões ( ; / feat. & )
 # tr: The defaults ( ; / feat. & )
 t-88479987 = The defaults ( ; / feat. & )
@@ -697,10 +789,6 @@ t-0c443c7e = To the right
 # tr: To the left
 t-bd7e9662 = To the left
 
-# pt: Parar ao fechar o app
-# tr: Stop when the app closes
-t-1d145d7c = Stop when the app closes
-
 # pt: Pareamento e sincronização
 # tr: Pairing and sync
 t-9bbecc99 = Pairing and sync
@@ -712,10 +800,6 @@ t-cc00670e = Music folders
 # pt: Pastas excluídas
 # tr: Excluded folders
 t-007d6e30 = Excluded folders
-
-# pt: Pausar ao repetir
-# tr: Pause on repeat
-t-5ada2662 = Pause on repeat
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: It can take a few minutes on a large collection. Play counts and loves stay.
@@ -733,14 +817,6 @@ t-665c8a5c = Looking for new music
 # tr: Look for music now
 t-80d77b97 = Look for music now
 
-# pt: Pré-amplificação com ReplayGain
-# tr: Pre-amp with ReplayGain
-t-931ff54e = Pre-amp with ReplayGain
-
-# pt: Pré-amplificação sem ReplayGain
-# tr: Pre-amp without ReplayGain
-t-de885fa0 = Pre-amp without ReplayGain
-
 # pt: Pular de faixa pausado continua pausado
 # tr: Skipping tracks while paused stays paused
 t-c2d5a4ee = Skipping tracks while paused stays paused
@@ -757,10 +833,6 @@ t-b4214a89 = Diagnostic report
 # tr: Rereads the tags of every file
 t-926cfa08 = Rereads the tags of every file
 
-# pt: ReplayGain
-# tr: ReplayGain
-t-7066c995 = ReplayGain
-
 # pt: Sem desfoque nem animações longas
 # tr: No blur and no long animations
 t-0672ac14 = No blur and no long animations
@@ -773,14 +845,6 @@ t-1b0d508f = With none, the device's Music folder. The PC folder is always inclu
 # tr: Separators (one space between them)
 t-32f0ffc4 = Separators (one space between them)
 
-# pt: Separadores de artistas
-# tr: Artist separators
-t-6726151e = Artist separators
-
-# pt: Só música
-# tr: Music only
-t-53c23ce2 = Music only
-
 # pt: Tirar o app dos recentes para a música
 # tr: Swiping the app from recents stops the music
 t-27c7e1a1 = Swiping the app from recents stops the music
@@ -792,10 +856,6 @@ t-effc6602 = Remove { $caminho }
 # pt: Tocadas há pouco primeiro
 # tr: Recently played first
 t-3d5b33d7 = Recently played first
-
-# pt: Tocar ao conectar o fone
-# tr: Play when headphones connect
-t-2e8f98ea = Play when headphones connect
 
 # pt: Tocar outra lista continua embaralhando se já estava
 # tr: Playing another list keeps shuffling if it already was
@@ -1000,6 +1060,66 @@ t-3bd01376 = Pin { $titulo }
 # pt: Subir {titulo}
 # tr: Move {titulo} up
 t-810036e9 = Move { $titulo } up
+
+# pt: As estatísticas já foram trazidas antes: não somam de novo.
+# tr: The stats were already brought over: they won't be added again.
+t-e2def2a6 = The stats were already brought over: they won't be added again.
+
+# pt: Backup
+# tr: Backup
+t-06bfc1ff = Backup
+
+# pt: Backup do Auxio Plus {v}
+# tr: Auxio Plus backup {v}
+t-8c33597a = Auxio Plus backup { $v }
+
+# pt: Backup do Auxio importado
+# tr: Auxio backup imported
+t-3af983db = Auxio backup imported
+
+# pt: Desfazer a importação
+# tr: Undo the import
+t-2249926d = Undo the import
+
+# pt: Desfazer a importação do Auxio?
+# tr: Undo the Auxio import?
+t-3fd50c11 = Undo the Auxio import?
+
+# pt: Escolher o arquivo do backup
+# tr: Choose the backup file
+t-27d3dcd3 = Choose the backup file
+
+# pt: Estatísticas, playlists e configurações voltam a ser como antes. O app recomeça.
+# tr: Stats, playlists and settings go back to how they were. The app restarts.
+t-dd53f642 = Stats, playlists and settings go back to how they were. The app restarts.
+
+# pt: Importado. O que veio e o que ficou:
+# tr: Imported. What came over and what stayed:
+t-2db2e7ce = Imported. What came over and what stayed:
+
+# pt: Lendo as músicas e casando com o backup…
+# tr: Reading your music and matching it to the backup…
+t-163a4628 = Reading your music and matching it to the backup…
+
+# pt: No Auxio Plus, abra Configurações › Backup › Exportar backup. Depois escolha o arquivo aqui: primeiro você vê o que vai acontecer, e nada muda até tocar em Importar.
+# tr: In Auxio Plus, open Settings › Backup › Export backup. Then pick the file here: first you see what will happen, and nothing changes until you tap Import.
+t-af0a2865 = In Auxio Plus, open Settings › Backup › Export backup. Then pick the file here: first you see what will happen, and nothing changes until you tap Import.
+
+# pt: Não deu para ler o arquivo
+# tr: Couldn't read the file
+t-7fbb71e5 = Couldn't read the file
+
+# pt: não vem
+# tr: not coming
+t-91016058 = not coming
+
+# pt: {area} ({n})
+# tr: {area} ({n})
+t-2b1b5cb9 = { $area } ({ $n })
+
+# pt: {a} músicas com estatísticas achadas, {n} que não estão aqui; {p} playlists novas; {c} configurações
+# tr: {a} tracks with stats found, {n} not on this phone; {p} new playlists; {c} settings
+t-badc08d9 = { $a } tracks with stats found, { $n } not on this phone; { $p } new playlists; { $c } settings
 
 # pt: + Adicionar da biblioteca
 # tr: + Add from library
@@ -1916,6 +2036,622 @@ t-70eb465d = {""}.lrc file
 # pt: tags do arquivo
 # tr: file tags
 t-df019b42 = file tags
+
+# pt: Playlist importada
+# tr: Playlist imported
+t-ca104ab4 = Playlist imported
+
+# pt: a curadoria agora é da esteira (remoção propagada, playlists e estatísticas para o celular)
+# tr: curation now belongs to the pipeline (propagated removal, playlists and stats to the phone)
+t-b758dd2d = curation now belongs to the pipeline (propagated removal, playlists and stats to the phone)
+
+# pt: a saída padrão do sistema
+# tr: the system's default output
+t-38668570 = the system's default output
+
+# pt: a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços
+# tr: the Last.fm session is tied to Dopamine's API key; sign in again in Settings › Services
+t-fe18fe1b = the Last.fm session is tied to Dopamine's API key; sign in again in Settings › Services
+
+# pt: arquivo ausente ou ilegível
+# tr: file missing or unreadable
+t-813459b1 = file missing or unreadable
+
+# pt: as bandas vieram em audioEqualizerGains
+# tr: the bands came in audioEqualizerGains
+t-fbf97690 = the bands came in audioEqualizerGains
+
+# pt: banco ilegível
+# tr: unreadable database
+t-17d72730 = unreadable database
+
+# pt: configuração que o app novo não conhece
+# tr: a setting the new app doesn't know
+t-15f02d29 = a setting the new app doesn't know
+
+# pt: data em que cada faixa entrou
+# tr: the date each track was added
+t-fc74951d = the date each track was added
+
+# pt: entra na próxima leitura da coleção
+# tr: takes effect on the next collection scan
+t-3d3e0f86 = takes effect on the next collection scan
+
+# pt: estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele
+# tr: Dopamine's screen state (what was open, widths, position); the new app remembers its own
+t-d37b3054 = Dopamine's screen state (what was open, widths, position); the new app remembers its own
+
+# pt: estava escondida da coleção no Dopamine
+# tr: was hidden from the collection in Dopamine
+t-8b2a4774 = was hidden from the collection in Dopamine
+
+# pt: faixa fora da coleção (apagada ou movida)
+# tr: track outside the collection (deleted or moved)
+t-fc0616f3 = track outside the collection (deleted or moved)
+
+# pt: fica a mais antiga (o "Chegou agora" não muda de uma vez)
+# tr: the oldest one stays ("Just added" doesn't change all at once)
+t-2666e33f = the oldest one stays ("Just added" doesn't change all at once)
+
+# pt: ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}
+# tr: the new app's choice stayed ({atual}); Dopamine had {dop}
+t-813cf2cf = the new app's choice stayed ({ $atual }); Dopamine had { $dop }
+
+# pt: formato desconhecido
+# tr: unknown format
+t-9b28ec83 = unknown format
+
+# pt: guardado nas credenciais (não aparece aqui)
+# tr: saved in the credentials (not shown here)
+t-e5f5bca7 = saved in the credentials (not shown here)
+
+# pt: nenhuma
+# tr: none
+t-7acbb303 = none
+
+# pt: notas, amei, tocadas e puladas
+# tr: ratings, loves, plays and skips
+t-1506cf6a = ratings, loves, plays and skips
+
+# pt: não deu para abrir o banco
+# tr: couldn't open the database
+t-a19b47fa = couldn't open the database
+
+# pt: não tem as 10 bandas
+# tr: doesn't have the 10 bands
+t-583dd3ba = doesn't have the 10 bands
+
+# pt: o ID de saída do Dopamine (navegador) não vale no WASAPI; escolha em Configurações › Áudio
+# tr: Dopamine's output ID (browser) doesn't work with WASAPI; choose one in Settings › Audio
+t-793a8341 = Dopamine's output ID (browser) doesn't work with WASAPI; choose one in Settings › Audio
+
+# pt: o app novo guarda a própria fila; a do Dopamine não substitui a dele
+# tr: the new app keeps its own queue; Dopamine's doesn't replace it
+t-bce38460 = the new app keeps its own queue; Dopamine's doesn't replace it
+
+# pt: o app novo já tem um token
+# tr: the new app already has a token
+t-69bbb2a2 = the new app already has a token
+
+# pt: o app novo já tem uma playlist com este nome
+# tr: the new app already has a playlist with this name
+t-a1d6f03d = the new app already has a playlist with this name
+
+# pt: o app novo não guarda a senha do Last.fm, só a sessão
+# tr: the new app doesn't store the Last.fm password, only the session
+t-6beef039 = the new app doesn't store the Last.fm password, only the session
+
+# pt: o app novo precisa do ID do seu aplicativo do Discord (Configurações › Serviços)
+# tr: the new app needs your own Discord application ID (Settings › Services)
+t-6a0f48a1 = the new app needs your own Discord application ID (Settings › Services)
+
+# pt: o número da faixa já aparece em toda lista de álbum
+# tr: the track number already shows in every album list
+t-6435be6d = the track number already shows in every album list
+
+# pt: são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem
+# tr: they are the album's own order (from the CD rip), not your playlists; the album already plays in that order
+t-878ab33b = they are the album's own order (from the CD rip), not your playlists; the album already plays in that order
+
+# pt: tabela Track ilegível
+# tr: unreadable Track table
+t-1a241373 = unreadable Track table
+
+# pt: tracksPageVisibleColumns: {c}
+# tr: tracksPageVisibleColumns: {c}
+t-6e0ee6d6 = tracksPageVisibleColumns: { $c }
+
+# pt: vazio
+# tr: empty
+t-b1a855b6 = empty
+
+# pt: {faixas} faixas, {uso} com uso
+# tr: {faixas} tracks, {uso} with usage
+t-ca510e00 = { $faixas } tracks, { $uso } with usage
+
+# pt: {n} faixas
+# tr: {n} tracks
+t-dd788d15 = { $n } tracks
+
+# pt: {n} faixas com uso: {m} juntadas, {i} já iguais, {f} fora da coleção
+# tr: {n} tracks with usage: {m} merged, {i} already equal, {f} outside the collection
+t-6a0db238 = { $n } tracks with usage: { $m } merged, { $i } already equal, { $f } outside the collection
+
+# pt: {n} faixas na fila
+# tr: {n} tracks in the queue
+t-6f234058 = { $n } tracks in the queue
+
+# pt: {n} faixas; {f} fora da coleção: {quais}
+# tr: {n} tracks; {f} outside the collection: {quais}
+t-8fb797c0 = { $n } tracks; { $f } outside the collection: { $quais }
+
+# pt: {n} listas dentro das pastas de álbum
+# tr: {n} lists inside album folders
+t-720d60b6 = { $n } lists inside album folders
+
+# pt: {n} notas que só o backup tinha
+# tr: {n} ratings only the backup had
+t-83d8dfd5 = { $n } ratings only the backup had
+
+# pt: {n} tiradas daqui também (os arquivos ficam)
+# tr: {n} removed here too (the files stay)
+t-d64458c3 = { $n } removed here too (the files stay)
+
+# pt: Arquivos do hub
+# tr: Hub files
+t-92ce8d4d = Hub files
+
+# pt: a bandeja é do app novo (Configurações › Sistema)
+# tr: the tray belongs to the new app (Settings › System)
+t-12e5ab62 = the tray belongs to the new app (Settings › System)
+
+# pt: a capa da pasta vem junto quando existe
+# tr: the folder cover comes along when there is one
+t-c1099f8f = the folder cover comes along when there is one
+
+# pt: a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis
+# tr: the pipeline converts to Opus; other formats via `audiophile converter` or the profiles
+t-59a85d3c = the pipeline converts to Opus; other formats via `audiophile converter` or the profiles
+
+# pt: a esteira organiza pelos nomes da coleção
+# tr: the pipeline organizes by the collection's names
+t-fd302de6 = the pipeline organizes by the collection's names
+
+# pt: a esteira sempre calcula o ReplayGain
+# tr: the pipeline always computes ReplayGain
+t-aa1492a5 = the pipeline always computes ReplayGain
+
+# pt: a esteira sempre copia as tags
+# tr: the pipeline always copies the tags
+t-a9001928 = the pipeline always copies the tags
+
+# pt: a esteira sempre embute a capa (tamanho em hub.max_cover)
+# tr: the pipeline always embeds the cover (size in hub.max_cover)
+t-24ab236d = the pipeline always embeds the cover (size in hub.max_cover)
+
+# pt: a esteira sempre lê as subpastas
+# tr: the pipeline always reads subfolders
+t-b4dd785e = the pipeline always reads subfolders
+
+# pt: a esteira só reconverte o que mudou
+# tr: the pipeline only re-converts what changed
+t-aaee7025 = the pipeline only re-converts what changed
+
+# pt: a esteira usa a taxa (bitrate); outros ajustes pelos perfis
+# tr: the pipeline uses the bitrate; other settings via the profiles
+t-9cd65eeb = the pipeline uses the bitrate; other settings via the profiles
+
+# pt: a esteira vigia as pastas sempre que está ligada
+# tr: the pipeline watches the folders whenever it's on
+t-07a193e0 = the pipeline watches the folders whenever it's on
+
+# pt: a extensão segue o formato
+# tr: the extension follows the format
+t-d3833076 = the extension follows the format
+
+# pt: a mesma (não mostrada)
+# tr: the same (not shown)
+t-0e811c44 = the same (not shown)
+
+# pt: a ponte com o Dopamine não existe mais (o player é o próprio app)
+# tr: the Dopamine bridge no longer exists (the player is the app itself)
+t-a7355f27 = the Dopamine bridge no longer exists (the player is the app itself)
+
+# pt: a saída é a pasta dos prontos
+# tr: the output is the ready folder
+t-9815d444 = the output is the ready folder
+
+# pt: arquivo ilegível
+# tr: unreadable file
+t-bbef36d4 = unreadable file
+
+# pt: as letras são buscadas de novo quando faltarem (LRCLIB)
+# tr: lyrics are fetched again when missing (LRCLIB)
+t-5b62dafe = lyrics are fetched again when missing (LRCLIB)
+
+# pt: buscas antigas e seus candidatos vencem; uma busca nova traz os de agora
+# tr: old searches and their candidates expire; a new search brings current ones
+t-d19f5acc = old searches and their candidates expire; a new search brings current ones
+
+# pt: com {n} eventos da linha do tempo
+# tr: with {n} timeline events
+t-294645fb = with { $n } timeline events
+
+# pt: configuração do conversor
+# tr: converter settings
+t-0cb10436 = converter settings
+
+# pt: controle interno do canal antigo
+# tr: internal bookkeeping of the old channel
+t-605ea000 = internal bookkeeping of the old channel
+
+# pt: entregas e falhas por usuário
+# tr: deliveries and failures per user
+t-61217da8 = deliveries and failures per user
+
+# pt: estado da janela do conversor antigo
+# tr: the old converter's window state
+t-1f71fe69 = the old converter's window state
+
+# pt: ficou a escolha do app novo ({atual}); o antigo tinha {velho}
+# tr: the new app's choice stayed ({atual}); the old one had {velho}
+t-e7370443 = the new app's choice stayed ({ $atual }); the old one had { $velho }
+
+# pt: guardada nas credenciais (não aparece aqui)
+# tr: saved in the credentials (not shown here)
+t-1498c205 = saved in the credentials (not shown here)
+
+# pt: o ReplayGain vai nas tags; o player normaliza
+# tr: ReplayGain goes in the tags; the player normalizes
+t-04bcb01f = ReplayGain goes in the tags; the player normalizes
+
+# pt: o app novo escolhe pelo número de núcleos
+# tr: the new app picks by the number of cores
+t-71bf8f76 = the new app picks by the number of cores
+
+# pt: o app novo já tem este pedido
+# tr: the new app already has this request
+t-424ff8ef = the new app already has this request
+
+# pt: o app novo já tem outra chave; ficou a dele
+# tr: the new app already has another key; its own stayed
+t-c38110cd = the new app already has another key; its own stayed
+
+# pt: o app novo lê os mesmos perfis (Configurações › Esteira › Perfis)
+# tr: the new app reads the same profiles (Settings › Pipeline › Profiles)
+t-35804646 = the new app reads the same profiles (Settings › Pipeline › Profiles)
+
+# pt: o cache de buscas do MusicBrainz é refeito pelo app novo
+# tr: the MusicBrainz search cache is rebuilt by the new app
+t-afe8242b = the MusicBrainz search cache is rebuilt by the new app
+
+# pt: o estado da ponte de playlists é refeito pela curadoria do app novo
+# tr: the playlist bridge state is rebuilt by the new app's curation
+t-d0ce862b = the playlist bridge state is rebuilt by the new app's curation
+
+# pt: o pareamento novo é pelo QR do app novo (canal iroh)
+# tr: new pairing is via the new app's QR code (iroh channel)
+t-26722575 = new pairing is via the new app's QR code (iroh channel)
+
+# pt: o tema é o do app novo
+# tr: the theme is the new app's
+t-05892576 = the theme is the new app's
+
+# pt: o índice "já tenho" é a própria biblioteca do app novo
+# tr: the "already have" index is the new app's own library
+t-61d05d6c = the "already have" index is the new app's own library
+
+# pt: opção que o app novo não tem
+# tr: an option the new app doesn't have
+t-6e20d747 = an option the new app doesn't have
+
+# pt: os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)
+# tr: devices pair again via the new app's QR code (another channel, another key)
+t-9012b1de = devices pair again via the new app's QR code (another channel, another key)
+
+# pt: os avisos são do app novo
+# tr: notifications come from the new app
+t-30adb1fa = notifications come from the new app
+
+# pt: os logs do app novo têm nível em Configurações › Avançado
+# tr: the new app's log level is in Settings › Advanced
+t-9a670d0b = the new app's log level is in Settings › Advanced
+
+# pt: tabela ilegível
+# tr: unreadable table
+t-e715acf4 = unreadable table
+
+# pt: vazia
+# tr: empty
+t-bba86574 = empty
+
+# pt: vem de hub.max_cover
+# tr: comes from hub.max_cover
+t-a819eb49 = comes from hub.max_cover
+
+# pt: vem de hub.playlists_sync
+# tr: comes from hub.playlists_sync
+t-8c3c7eb2 = comes from hub.playlists_sync
+
+# pt: {n} pedidos
+# tr: {n} requests
+t-eb0e7dc1 = { $n } requests
+
+# pt: {n} usuários somados
+# tr: {n} users added up
+t-9b048abd = { $n } users added up
+
+# pt: {t} ({q})
+# tr: {t} ({q})
+t-0a436217 = { $t } ({ $q })
+
+# pt: já trazido em {quando} ({resumo})
+# tr: already brought over on {quando} ({resumo})
+t-654da4ac = already brought over on { $quando } ({ $resumo })
+
+# pt: (não mostrado)
+# tr: (not shown)
+t-eff3c534 = (not shown)
+
+# pt: Compartilhamento
+# tr: Sharing
+t-fca86fee = Sharing
+
+# pt: Transferências
+# tr: Transfers
+t-50a505c7 = Transfers
+
+# pt: aparência da janela do Nicotine+ (o app novo tem o próprio tema)
+# tr: Nicotine+ window appearance (the new app has its own theme)
+t-ca1a62b5 = Nicotine+ window appearance (the new app has its own theme)
+
+# pt: as abas do app novo mostram o não lido de outro jeito
+# tr: the new app's tabs show unread items differently
+t-ca633b38 = the new app's tabs show unread items differently
+
+# pt: calculado a partir dos filtros de download
+# tr: computed from the download filters
+t-12ab2d40 = computed from the download filters
+
+# pt: censura e troca de palavras não existem no app novo
+# tr: word censoring and replacement don't exist in the new app
+t-d21973ff = word censoring and replacement don't exist in the new app
+
+# pt: comportamento da janela do Nicotine+
+# tr: Nicotine+ window behavior
+t-931c5fa2 = Nicotine+ window behavior
+
+# pt: comportamento de clique e árvore da janela do Nicotine+
+# tr: click and tree behavior of the Nicotine+ window
+t-9d062981 = click and tree behavior of the Nicotine+ window
+
+# pt: configuração ilegível
+# tr: unreadable settings
+t-33099410 = unreadable settings
+
+# pt: envios em andamento recomeçam quando quem pediu pedir de novo
+# tr: uploads in progress restart when the requester asks again
+t-e2c79d89 = uploads in progress restart when the requester asks again
+
+# pt: ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}
+# tr: the new app's choice stayed ({atual}); Nicotine+ had {nic}
+t-8cb22b9d = the new app's choice stayed ({ $atual }); Nicotine+ had { $nic }
+
+# pt: já estavam na fila do app novo
+# tr: were already in the new app's queue
+t-cbb058e7 = were already in the new app's queue
+
+# pt: o "tocando agora" do app novo é o próprio player (formato em Conversas)
+# tr: the new app's "now playing" is its own player (format in Chats)
+t-aca9bc61 = the new app's "now playing" is its own player (format in Chats)
+
+# pt: o app novo abre links no navegador do sistema
+# tr: the new app opens links in the system browser
+t-611cbe99 = the new app opens links in the system browser
+
+# pt: o app novo guarda os históricos e logs na pasta de dados dele
+# tr: the new app keeps histories and logs in its own data folder
+t-c82cc3eb = the new app keeps histories and logs in its own data folder
+
+# pt: o app novo já tem outra senha; ficou a dele (não mostrada)
+# tr: the new app already has another password; its own stayed (not shown)
+t-bf9b90c6 = the new app already has another password; its own stayed (not shown)
+
+# pt: o app novo não responde CTCP
+# tr: the new app doesn't answer CTCP
+t-ff3fd3b4 = the new app doesn't answer CTCP
+
+# pt: o app novo refaz o índice dele lendo as mesmas pastas
+# tr: the new app rebuilds its index by reading the same folders
+t-8a17f775 = the new app rebuilds its index by reading the same folders
+
+# pt: o índice é refeito na próxima leitura
+# tr: the index is rebuilt on the next scan
+t-460fbef5 = the index is rebuilt on the next scan
+
+# pt: os arquivos já estão nas pastas; a lista de concluídos do Nicotine+ não vem
+# tr: the files are already in the folders; the Nicotine+ finished list doesn't come over
+t-677c87e8 = the files are already in the folders; the Nicotine+ finished list doesn't come over
+
+# pt: os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app
+# tr: Nicotine+ plugins don't come over; the bridge to the old Audiophile is now the app itself
+t-b00bf47b = Nicotine+ plugins don't come over; the bridge to the old Audiophile is now the app itself
+
+# pt: server.autosearch (wishlist)
+# tr: server.autosearch (wishlist)
+t-1620ae07 = server.autosearch (wishlist)
+
+# pt: server.userlist (amigos)
+# tr: server.userlist (friends)
+t-24d0a30e = server.userlist (friends)
+
+# pt: volta para a fila de downloads
+# tr: goes back to the download queue
+t-a3766056 = goes back to the download queue
+
+# pt: {c} pastas compartilhadas, {a} amigos, {d} downloads na lista
+# tr: {c} shared folders, {a} friends, {d} downloads in the list
+t-e592b64e = { $c } shared folders, { $a } friends, { $d } downloads in the list
+
+# pt: {d} downloads e {e} envios somados
+# tr: {d} downloads and {e} uploads added up
+t-abe54706 = { $d } downloads and { $e } uploads added up
+
+# pt: {n} downloads
+# tr: {n} downloads
+t-18d36512 = { $n } downloads
+
+# pt: {n} downloads concluídos
+# tr: {n} finished downloads
+t-cdbeb992 = { $n } finished downloads
+
+# pt: {n} históricos copiados, {j} já existiam
+# tr: {n} histories copied, {j} already existed
+t-bed973eb = { $n } histories copied, { $j } already existed
+
+# pt: {n} novos
+# tr: {n} new
+t-3f380db2 = { $n } new
+
+# pt: {n} termos novos
+# tr: {n} new terms
+t-f865dc08 = { $n } new terms
+
+# pt: índice das pastas compartilhadas (*.dbn)
+# tr: shared folders index (*.dbn)
+t-0ae0788f = shared folders index (*.dbn)
+
+# pt: Migração aplicada
+# tr: Migration applied
+t-7d6350ff = Migration applied
+
+# pt: Ponto de volta: {pasta}
+# tr: Restore point: {pasta}
+t-a9becdf1 = Restore point: { $pasta }
+
+# pt: Simulação da migração (nada foi gravado)
+# tr: Migration simulation (nothing was saved)
+t-b18ac382 = Migration simulation (nothing was saved)
+
+# pt: absorvido
+# tr: absorbed
+t-0a62c1a2 = absorbed
+
+# pt: descartado
+# tr: dropped
+t-a30da455 = dropped
+
+# pt: falhou
+# tr: failed
+t-0c03e764 = failed
+
+# pt: importado
+# tr: imported
+t-b74d051a = imported
+
+# pt: juntado
+# tr: merged
+t-b108b338 = merged
+
+# pt: já tinha
+# tr: already had
+t-114c28b9 = already had
+
+# pt: Abrir com
+# tr: Open with
+t-1e7a308a = Open with
+
+# pt: Conta do Soulseek
+# tr: Soulseek account
+t-a3e64678 = Soulseek account
+
+# pt: Iniciar com o Windows
+# tr: Start with Windows
+t-199162d3 = Start with Windows
+
+# pt: Música (Audiophile)
+# tr: Music (Audiophile)
+t-f1fd315a = Music (Audiophile)
+
+# pt: entra no "Abrir com" de {n} tipos de arquivo; o padrão fica para você escolher no Windows
+# tr: added to "Open with" for {n} file types; the default is yours to choose in Windows
+t-fc15a086 = added to "Open with" for { $n } file types; the default is yours to choose in Windows
+
+# pt: já entra sozinho ao abrir
+# tr: already signs in on its own at startup
+t-fc7660e5 = already signs in on its own at startup
+
+# pt: já não entrava sozinho
+# tr: already didn't sign in on its own
+t-2be3c089 = already didn't sign in on its own
+
+# pt: não entra mais sozinho ao abrir; feche-o antes de abrir o app novo
+# tr: no longer signs in on its own at startup; close it before opening the new app
+t-c8e77ce6 = no longer signs in on its own at startup; close it before opening the new app
+
+# pt: o app antigo não iniciava com o Windows; nada muda
+# tr: the old app didn't start with Windows; nothing changes
+t-007004bf = the old app didn't start with Windows; nothing changes
+
+# pt: o app já está no "Abrir com" dos arquivos de música
+# tr: the app is already in "Open with" for music files
+t-003ba6fe = the app is already in "Open with" for music files
+
+# pt: o app novo inicia no lugar do antigo
+# tr: the new app starts in place of the old one
+t-e92134ed = the new app starts in place of the old one
+
+# pt: o app novo já iniciava com o Windows
+# tr: the new app already started with Windows
+t-0d0a915e = the new app already started with Windows
+
+# pt: passa a entrar sozinho ao abrir
+# tr: now signs in on its own at startup
+t-a644312c = now signs in on its own at startup
+
+# pt: sem conta configurada; entre em Soulseek › Conta
+# tr: no account set up; sign in under Soulseek › Account
+t-dcf833a7 = no account set up; sign in under Soulseek › Account
+
+# pt: Nada para desfazer
+# tr: Nothing to undo
+t-014be083 = Nothing to undo
+
+# pt: Não é um backup do Auxio Plus
+# tr: Not an Auxio Plus backup
+t-3d9d41f5 = Not an Auxio Plus backup
+
+# pt: já existe uma com esse nome
+# tr: there's already one with this name
+t-22c925bc = there's already one with this name
+
+# pt: já trazidas antes; não somam de novo
+# tr: already brought over; not added again
+t-33507972 = already brought over; not added again
+
+# pt: tocadas somadas às daqui, última vez a mais recente
+# tr: plays added to the ones here, last played is the most recent
+t-f15d8b90 = plays added to the ones here, last played is the most recent
+
+# pt: versão mais nova que a conhecida; o que for reconhecido entra
+# tr: newer version than known; whatever is recognized comes over
+t-26000e0f = newer version than known; whatever is recognized comes over
+
+# pt: {n} de {total} músicas; {f} não estão neste celular
+# tr: {n} of {total} tracks; {f} aren't on this phone
+t-4e1aa651 = { $n } of { $total } tracks; { $f } aren't on this phone
+
+# pt: {n} mudaram
+# tr: {n} changed
+t-d4b8519c = { $n } changed
+
+# pt: {n} músicas
+# tr: {n} tracks
+t-f1fd9bb2 = { $n } tracks
+
+# pt: {n} tocadas; a música não está neste celular
+# tr: {n} plays; the track isn't on this phone
+t-e56faaea = { $n } plays; the track isn't on this phone
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Couldn't create the Loved list: {e}
@@ -3533,10 +4269,6 @@ t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
 # tr: {a0} removed from the playlist
 t-16b26f47 = { $a0 } removed from the playlist
 
-# pt: {n} faixas
-# tr: {n} tracks
-t-dd788d15 = { $n } tracks
-
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” imported: {a1}
 t-005c9c44 = “{ $a0 }” imported: { $a1 }
@@ -5008,10 +5740,6 @@ t-c084d5de = Ignore when sorting
 # pt: Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.
 # tr: Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
 t-dd64b46a = Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
-
-# pt: Iniciar com o Windows
-# tr: Start with Windows
-t-199162d3 = Start with Windows
 
 # pt: Ir até a faixa tocando
 # tr: Go to the playing track
@@ -6972,10 +7700,6 @@ t-ade5397e = Cancel the upload
 # pt: Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video.
 # tr: With and Without: words or a regular expression. Numbers: >, >=, <, <=, = and !, several at once. Size in k, m, g (no unit: MiB). Duration in m:ss. Country: codes, !XX removes. Type: extensions or audio, image, video.
 t-902552be = With and Without: words or a regular expression. Numbers: >, >=, <, <=, = and !, several at once. Size in k, m, g (no unit: MiB). Duration in m:ss. Country: codes, !XX removes. Type: extensions or audio, image, video.
-
-# pt: Compartilhamento
-# tr: Sharing
-t-fca86fee = Sharing
 
 # pt: Compartilhando {a0} em {a1}
 # tr: Sharing {a0} in {a1}

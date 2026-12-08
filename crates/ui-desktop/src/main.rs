@@ -110,14 +110,18 @@ fn main() {
     let paleta = tem("--paleta") || busca.is_some();
     let demo = tem("--demo");
     let estresse = tem("--estresse");
-    let tocar = tem("--tocar");
+    // R8.6: "Abrir com" passa o arquivo como argumento solto: põe a pasta na fila e toca
+    let solto = std::env::args().skip(1).find(|x| {
+        !x.starts_with("--") && { let p = std::path::Path::new(x); p.is_file() && core_library::tags::e_audio(p) }
+    });
+    let tocar = tem("--tocar") || solto.is_some();
     let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
     let filtro = arg("--filtro");
     let menu_ordem = tem("--menu-ordem");
     let menu_ctx = tem("--menu-ctx");
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
     let abrir = arg("--abrir");
-    let arquivo = arg("--arquivo");
+    let arquivo = arg("--arquivo").or(solto);
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
     let capa_cheia = tem("--capa-cheia");

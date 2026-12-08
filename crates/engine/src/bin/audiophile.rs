@@ -80,7 +80,7 @@ uso:
                                   [limite=MB] [limpeza=MESES]   o que vai para o aparelho (sem mais
                                   nada mostra a escolha de agora); nada começa do zero
   audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
-  audiophile migrar [origens|simular|aplicar|desfazer [PONTO]|pontos] [--origens DIR]
+  audiophile migrar [origens|simular|aplicar|trocar [confirmar]|desfazer [PONTO]|pontos] [--origens DIR]
                                   traz o Dopamine, o Nicotine+ e o Audiophile antigo (R8): origens
                                   mostra o que achou; simular lê tudo e mostra o relatório sem gravar;
                                   aplicar guarda um ponto de volta e aplica (com o app fechado);
@@ -652,6 +652,14 @@ fn migrar(locais: &Locais, params: &[String]) -> ExitCode {
         }
         "simular" => migracao::simular(locais, &origens),
         "aplicar" => migracao::aplicar(locais, &origens),
+        // R8.6: `trocar` só simula; `trocar confirmar` muda o registro e o Nicotine+ de verdade
+        "trocar" => {
+            let exe = std::env::current_exe()
+                .map(|e| e.with_file_name("audiophile-desktop.exe"))
+                .unwrap_or_else(|_| PathBuf::from("audiophile-desktop.exe"));
+            let confirmar = resto.get(1) == Some(&"confirmar");
+            migracao::trocar(locais, &origens, &exe, &mut migracao::troca::RegistroWindows, !confirmar)
+        }
         "desfazer" => {
             return match migracao::desfazer(locais, resto.get(1).map(std::path::Path::new)) {
                 Ok(p) => {

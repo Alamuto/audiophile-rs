@@ -14,6 +14,7 @@ pub mod hub;
 pub mod nicotine;
 pub mod pyval;
 pub mod relatorio;
+pub mod troca;
 
 use std::path::{Path, PathBuf};
 
@@ -298,40 +299,83 @@ pub fn pontos(locais: &Locais) -> Vec<PathBuf> {
     v
 }
 
-/// Guarda o perfil num ponto de volta, aplica a migração no perfil real e grava o relatório no ponto.
-/// O app precisa estar fechado (ou recarregar tudo depois).
-pub fn aplicar(locais: &Locais, o: &Origens) -> Res<Relatorio> {
-    if !o.alguma() {
-        return Err(ErroMigracao::SemOrigens);
-    }
+/// Uma pasta nova para um ponto de volta (hora local; dois no mesmo segundo não colidem).
+fn novo_ponto(locais: &Locais) -> PathBuf {
     let nome = jiff::Timestamp::now()
         .to_zoned_datetime(jiff::tz::TimeZone::system())
         .strftime("%Y-%m-%d_%H%M%S")
         .to_string();
-    // dois na mesma hora (segundo) não podem cair na mesma pasta
     let mut dir = pasta_pontos(locais).join(&nome);
     let mut n = 2;
     while dir.exists() || PathBuf::from(format!("{}-desfeito", dir.display())).exists() {
         dir = pasta_pontos(locais).join(format!("{nome}-{n}"));
         n += 1;
     }
+    dir
+}
+
+fn gravar_ponto(dir: &Path, p: &Ponto) -> Res<()> {
+    std::fs::write(dir.join("ponto.json"), serde_json::to_vec_pretty(p).unwrap_or_default())?;
+    Ok(())
+}
+
+fn gravar_relatorio(dir: &Path, r: &Relatorio) -> Res<()> {
+    std::fs::write(dir.join("relatorio.json"), serde_json::to_vec_pretty(r).unwrap_or_default())?;
+    std::fs::write(dir.join("relatorio.txt"), r.texto())?;
+    Ok(())
+}
+
+/// Guarda o perfil num ponto de volta, aplica a migração no perfil real e grava o relatório no ponto.
+/// O app precisa estar fechado (ou recarregar tudo depois).
+pub fn aplicar(locais: &Locais, o: &Origens) -> Res<Relatorio> {
+    if !o.alguma() {
+        return Err(ErroMigracao::SemOrigens);
+    }
+    let dir = novo_ponto(locais);
     let arquivos = copiar_perfil(locais, &dir)?;
-    let ponto = Ponto {
-        quando: agora_s(),
-        arquivos,
-        externos: Vec::new(),
-    };
-    std::fs::write(dir.join("ponto.json"), serde_json::to_vec_pretty(&ponto).unwrap_or_default())?;
+    gravar_ponto(&dir, &Ponto { quando: agora_s(), arquivos, externos: Vec::new() })?;
     let mut r = aplicar_em(locais, o, false)?;
     r.ponto = dir.display().to_string();
-    std::fs::write(dir.join("relatorio.json"), serde_json::to_vec_pretty(&r).unwrap_or_default())?;
-    std::fs::write(dir.join("relatorio.txt"), r.texto())?;
+    gravar_relatorio(&dir, &r)?;
     Ok(r)
 }
 
-/// Devolve o perfil ao que era no ponto de volta (o mais novo, se nenhum for dado). O app precisa estar
-/// fechado. O ponto fica guardado (renomeado com `-desfeito`), para nada se perder.
+/// R8.6: a troca fora do perfil (conta do Soulseek, iniciar com o Windows, "Abrir com"), com ponto de
+/// volta próprio. `exe` é o `audiophile-desktop.exe` que fica no lugar dos antigos.
+pub fn trocar(locais: &Locais, o: &Origens, exe: &Path, reg: &mut dyn troca::Registro, simular: bool) -> Res<Relatorio> {
+    let mut cfg = Config::ler(&locais.config).unwrap_or_default();
+    let cred = Credenciais::ler(&locais.credenciais());
+    let tem_usuario = !cfg.soulseek.usuario.is_empty() && !cred.soulseek.senha.is_empty();
+    let mut r = Relatorio { quando: agora_s(), simulacao: simular, origens: descrever(o), ..Default::default() };
+    if simular {
+        let mut c = cfg.soulseek.conectar_ao_iniciar;
+        troca::trocar(o.nicotine.as_deref(), exe, reg, &mut c, tem_usuario, true, &mut r);
+        return Ok(r);
+    }
+    let dir = novo_ponto(locais);
+    let arquivos = copiar_perfil(locais, &dir)?;
+    let mut ponto = Ponto { quando: agora_s(), arquivos, externos: Vec::new() };
+    gravar_ponto(&dir, &ponto)?;
+    let antes = cfg.soulseek.conectar_ao_iniciar;
+    let ext = troca::trocar(o.nicotine.as_deref(), exe, reg, &mut cfg.soulseek.conectar_ao_iniciar, tem_usuario, false, &mut r);
+    if cfg.soulseek.conectar_ao_iniciar != antes {
+        cfg.gravar(&locais.config)?;
+    }
+    ponto.externos = ext.iter().filter_map(|e| serde_json::to_value(e).ok()).collect();
+    gravar_ponto(&dir, &ponto)?;
+    r.ponto = dir.display().to_string();
+    gravar_relatorio(&dir, &r)?;
+    Ok(r)
+}
+
+/// Devolve o perfil ao que era no ponto de volta (o mais novo, se nenhum for dado), e desfaz as mudanças
+/// fora do perfil no registro de verdade. O app precisa estar fechado. O ponto fica guardado (renomeado
+/// com `-desfeito`), para nada se perder.
 pub fn desfazer(locais: &Locais, ponto: Option<&Path>) -> Res<PathBuf> {
+    desfazer_com(locais, ponto, &mut troca::RegistroWindows)
+}
+
+pub fn desfazer_com(locais: &Locais, ponto: Option<&Path>, reg: &mut dyn troca::Registro) -> Res<PathBuf> {
     let dir = match ponto {
         Some(p) => p.to_path_buf(),
         None => pontos(locais)
@@ -343,6 +387,8 @@ pub fn desfazer(locais: &Locais, ponto: Option<&Path>) -> Res<PathBuf> {
         .ok()
         .and_then(|b| serde_json::from_slice(&b).ok())
         .ok_or_else(|| ErroMigracao::SemPonto(dir.display().to_string()))?;
+    let ext: Vec<troca::Externo> = p.externos.iter().filter_map(|v| serde_json::from_value(v.clone()).ok()).collect();
+    let falhas = troca::desfazer_externos(&ext, reg);
     for a in &p.arquivos {
         let original = PathBuf::from(&a.original);
         if a.nome == "biblioteca.db" {
@@ -355,6 +401,9 @@ pub fn desfazer(locais: &Locais, ponto: Option<&Path>) -> Res<PathBuf> {
         } else if original.is_file() {
             std::fs::remove_file(&original)?;
         }
+    }
+    if !falhas.is_empty() {
+        std::fs::write(dir.join("desfazer-falhas.txt"), falhas.join("\n"))?;
     }
     let desfeito = PathBuf::from(format!("{}-desfeito", dir.display()));
     std::fs::rename(&dir, &desfeito)?;

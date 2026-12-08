@@ -2,6 +2,9 @@
 //! pastas do celular e montando a coleção. Regra da prova 5: o Kotlin recebe a coleção inteira em
 //! **um** lote e só pede de novo quando ela muda; nada de uma chamada por item de lista.
 
+mod auxio;
+pub use auxio::{ConfigAuxio, ImportacaoAuxio, ItemImportado};
+
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 

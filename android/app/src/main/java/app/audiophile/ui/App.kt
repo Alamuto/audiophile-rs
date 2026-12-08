@@ -118,6 +118,9 @@ sealed interface Tela {
     data object Historico : Tela
 
     data object Novidades : Tela
+
+    /** R8.5: importar o backup do Auxio Plus. */
+    data object ImportarAuxio : Tela
 }
 
 /** Uma pilha de telas por aba, como no Spotify: trocar de aba não perde onde você estava. */
@@ -227,6 +230,7 @@ fun App() {
                         Tela.LerQr -> TelaLerQr(nav)
                         Tela.Pc -> TelaPc(c, nav, pad)
                         Tela.Historico -> TelaHistorico(c, nav, pad)
+                        Tela.ImportarAuxio -> TelaImportarAuxio(nav, pad)
                         Tela.Novidades -> TelaNovidades(nav, pad)
                     }
                 }

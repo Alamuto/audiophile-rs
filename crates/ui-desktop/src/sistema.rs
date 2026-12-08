@@ -182,10 +182,9 @@ pub fn registrar_identidade(icone_em: Option<&std::path::Path>) {
 #[cfg(not(windows))]
 pub fn registrar_identidade(_: Option<&std::path::Path>) {}
 
-/// Nome do valor na chave Run do usuário. Diferente do "Audiophile" do app antigo, para os dois
-/// conviverem até a migração (R8).
-const VALOR_RUN: &str = "AudiophileDesktop";
-const CHAVE_RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+// R8.6: o nome final do valor na chave Run é "Audiophile", o mesmo do app antigo; enquanto o antigo
+// ainda estiver lá (antes da troca da migração), o novo usa o provisório "AudiophileDesktop".
+use engine::migracao::troca::{CHAVE_RUN, Registro, RegistroWindows, VALOR_RUN, VALOR_RUN_PROVISORIO, e_do_app_novo};
 /// Cache do estado lido do registro (lido uma vez; muda só por `iniciar_com_windows`).
 static INICIA: std::sync::OnceLock<std::sync::atomic::AtomicBool> = std::sync::OnceLock::new();
 /// Modo portátil: a opção não aparece ligada nem grava (a pasta pode sumir).
@@ -218,36 +217,29 @@ pub fn comando_run(exe: &std::path::Path) -> String {
 
 #[cfg(windows)]
 fn ler_run() -> bool {
-    use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_SZ, RegGetValueW};
-    use windows::core::HSTRING;
-    let (k, v) = (HSTRING::from(CHAVE_RUN), HSTRING::from(VALOR_RUN));
-    unsafe { RegGetValueW(HKEY_CURRENT_USER, &k, &v, RRF_RT_REG_SZ, None, None, None).is_ok() }
+    let r = RegistroWindows;
+    r.ler(CHAVE_RUN, VALOR_RUN).is_some_and(|c| e_do_app_novo(&c)) || r.ler(CHAVE_RUN, VALOR_RUN_PROVISORIO).is_some()
 }
 
 #[cfg(windows)]
 fn gravar_run(ligar: bool) -> Result<(), String> {
-    use windows::Win32::System::Registry::{
-        HKEY, HKEY_CURRENT_USER, KEY_SET_VALUE, REG_SZ, RegCloseKey, RegDeleteKeyValueW, RegOpenKeyExW,
-        RegSetValueExW,
-    };
-    use windows::core::{HSTRING, PCWSTR};
-    let (k, v) = (HSTRING::from(CHAVE_RUN), HSTRING::from(VALOR_RUN));
-    unsafe {
-        if !ligar {
-            let r = RegDeleteKeyValueW(HKEY_CURRENT_USER, &k, &v);
-            // já não existir também é "desligado"
-            return if r.is_ok() || r.0 == 2 { Ok(()) } else { Err(format!("registro: {r:?}")) };
+    let mut r = RegistroWindows;
+    let do_antigo = r.ler(CHAVE_RUN, VALOR_RUN).is_some_and(|c| !e_do_app_novo(&c));
+    let e = |x: std::io::Error| format!("registro: {x}");
+    if !ligar {
+        r.apagar(CHAVE_RUN, VALOR_RUN_PROVISORIO).map_err(e)?;
+        if !do_antigo {
+            r.apagar(CHAVE_RUN, VALOR_RUN).map_err(e)?;
         }
-        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-        let cmd: Vec<u16> = comando_run(&exe).encode_utf16().chain(std::iter::once(0)).collect();
-        let mut h = HKEY::default();
-        RegOpenKeyExW(HKEY_CURRENT_USER, &k, None, KEY_SET_VALUE, &mut h)
-            .ok()
-            .map_err(|e| e.to_string())?;
-        let bytes = std::slice::from_raw_parts(cmd.as_ptr() as *const u8, cmd.len() * 2);
-        let r = RegSetValueExW(h, PCWSTR(v.as_ptr()), None, REG_SZ, Some(bytes));
-        let _ = RegCloseKey(h);
-        r.ok().map_err(|e| e.to_string())
+        return Ok(());
+    }
+    let exe = std::env::current_exe().map_err(|x| x.to_string())?;
+    if do_antigo {
+        // o app antigo ainda inicia com o Windows: os dois convivem até a troca
+        r.gravar(CHAVE_RUN, VALOR_RUN_PROVISORIO, &comando_run(&exe)).map_err(e)
+    } else {
+        r.gravar(CHAVE_RUN, VALOR_RUN, &comando_run(&exe)).map_err(e)?;
+        r.apagar(CHAVE_RUN, VALOR_RUN_PROVISORIO).map_err(e)
     }
 }
 

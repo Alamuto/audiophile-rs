@@ -127,6 +127,13 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                                     val n = estado.colecao?.faixas?.size ?: 0
                                     Texto(if (n > 0) trf("Acesso liberado · {n} faixas", "n" to n) else tr("Acesso liberado"), Tokens.tipoCallout, cores.text)
                                 }
+                                Spacer(Modifier.height(Tokens.x4))
+                                Texto(tr("Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele."), Tokens.tipoCaption, cores.textMuted, linhas = 3)
+                                Spacer(Modifier.height(Tokens.x2))
+                                Botao(tr("Trazer do Auxio Plus"), secundario = true) {
+                                    fechar()
+                                    nav.abrir(Tela.ImportarAuxio)
+                                }
                             } else {
                                 Botao(tr("Permitir acesso"), secundario = true) { estado.pedirPermissao() }
                             }

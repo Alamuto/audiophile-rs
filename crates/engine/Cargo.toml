@@ -41,7 +41,7 @@ ctrlc = "3"
 
 [target.'cfg(windows)'.dependencies]
 # manter o PC acordado enquanto a esteira trabalha (SetThreadExecutionState); MIT OR Apache-2.0
-windows-sys = { version = "0.61", features = ["Win32_System_Power"] }
+windows-sys = { version = "0.61", features = ["Win32_System_Power", "Win32_System_Registry", "Win32_Foundation"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
