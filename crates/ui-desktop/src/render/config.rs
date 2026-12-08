@@ -900,6 +900,7 @@ impl Casca {
             Secao::Aparelhos => self.blocos_aparelhos(v, cx),
             Secao::Sistema => self.blocos_sistema(v, cx),
             Secao::Avancado => self.blocos_avancado(v, cx),
+            Secao::Migracao => self.blocos_migracao(v, cx),
         }
     }
 
@@ -3079,6 +3080,100 @@ impl Casca {
                 linhas: perfis,
             },
         ]
+    }
+
+    /// R8.7: o assistente da migração: o que foi achado, simular, trazer, trocar e desfazer.
+    fn blocos_migracao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        use engine::migracao::{self, Estado};
+        let texto = |titulo: String, sub: String, v: &V| Linha {
+            titulo: titulo.clone(),
+            sub: sub.clone(),
+            el: div()
+                .px(px(10.0))
+                .py(px(8.0))
+                .flex()
+                .flex_col()
+                .gap(px(2.0))
+                .child(tipo(div(), t().tipo.callout).text_color(hsla(v.p.text)).child(titulo))
+                .when(!sub.is_empty(), |d| d.child(tipo(div(), t().tipo.caption).text_color(hsla(v.p.text_muted)).child(sub)))
+                .into_any_element(),
+        };
+        let locais = self.motor.locais().clone();
+        let origens = self.migracao_origens.get_or_insert_with(|| migracao::descrever(&migracao::Origens::achar())).clone();
+        let mut achados: Vec<Linha> = origens.iter().map(|o| texto(format!("{} — {}", o.origem, o.resumo), o.onde.clone(), v)).collect();
+        if achados.is_empty() {
+            achados.push(texto(tr!("Nenhum app antigo encontrado neste PC").into(), String::new(), v));
+        }
+
+        let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed);
+        let mut passos = Vec::new();
+        let defs: [(&'static str, &'static str, &str, &str, Acao); 4] = [
+            ("mig_simular", "search", tr!("Simular"), tr!("Mostra tudo o que viria, item por item, sem mudar nada"), c(AcaoConfig::MigrarSimular)),
+            ("mig_aplicar", "download", tr!("Trazer"), tr!("Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça"), c(AcaoConfig::MigrarRodar("aplicar"))),
+            ("mig_trocar", "split", tr!("Trocar os apps"), tr!("O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no \"Abrir com\". O app recomeça"), c(AcaoConfig::MigrarRodar("trocar"))),
+            ("mig_desfazer", "rotate-ccw", tr!("Desfazer o último"), tr!("Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça"), c(AcaoConfig::MigrarRodar("desfazer"))),
+        ];
+        for (id, ic, titulo, sub, acao) in defs {
+            let hab = (id == "mig_simular" || !portatil) && (id != "mig_simular" || !self.migracao_rodando) && (id != "mig_desfazer" || migracao::pontos(&locais).iter().any(|p| !p.to_string_lossy().ends_with("-desfeito")));
+            let b = self.botao(id, Some(ic), titulo, id == "mig_simular", v, cx, acao);
+            let mut l = self.linha_cfg(id, ic, titulo, sub, Some(b.into_any_element()), None, v, cx);
+            if !hab {
+                l.el = div().opacity(0.45).child(l.el).into_any_element();
+            }
+            passos.push(l);
+        }
+        if portatil {
+            passos.push(texto(tr!("Não vale no modo portátil").into(), String::new(), v));
+        }
+
+        let mut blocos = vec![Bloco { titulo: tr!("Apps antigos neste PC"), linhas: achados }, Bloco { titulo: tr!("Passos"), linhas: passos }];
+
+        if let Some(u) = self.migracao_ultimo.get_or_insert_with(|| std::fs::read_to_string(migracao::pasta_pontos(&locais).join("ultimo.txt")).unwrap_or_default()).clone().lines().next().map(str::to_string)
+            && !u.is_empty() {
+                let resumo = self.migracao_ultimo.as_deref().unwrap_or("").lines().find(|l| l.contains(" · ")).unwrap_or("").to_string();
+                blocos.push(Bloco { titulo: tr!("Último passo feito"), linhas: vec![texto(u, resumo, v)] });
+            }
+        if !migracao::pontos(&locais).is_empty() {
+            let linhas = migracao::pontos(&locais)
+                .iter()
+                .take(8)
+                .map(|p| {
+                    let nome = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let desfeito = nome.ends_with("-desfeito");
+                    texto(nome, if desfeito { tr!("desfeito").into() } else { p.display().to_string() }, v)
+                })
+                .collect();
+            blocos.push(Bloco { titulo: tr!("Pontos de volta"), linhas });
+        }
+
+        match &self.migracao_rel {
+            _ if self.migracao_rodando => blocos.push(Bloco { titulo: tr!("Simulação"), linhas: vec![texto(tr!("Simulando…").into(), tr!("Copiando o perfil e lendo os apps antigos").into(), v)] }),
+            Some(Err(e)) => blocos.push(Bloco { titulo: tr!("Simulação"), linhas: vec![texto(tr!("Não deu").into(), e.clone(), v)] }),
+            Some(Ok(r)) => {
+                let cont = r.contagem();
+                let resumo = cont.iter().map(|(e, n)| format!("{n} {}", e.rotulo())).collect::<Vec<_>>().join(" · ");
+                let mut linhas = vec![texto(tr!("Nada foi gravado").into(), resumo, v)];
+                let mut itens: Vec<&migracao::Item> = r.itens.iter().collect();
+                // o que muda primeiro, depois o que fica de fora
+                itens.sort_by_key(|i| match i.estado {
+                    Estado::Falhou => 0,
+                    Estado::Importado | Estado::Juntado => 1,
+                    Estado::Descartado => 2,
+                    _ => 3,
+                });
+                for i in itens.into_iter().take(400) {
+                    let sub = if i.detalhe.is_empty() {
+                        format!("{} · {} › {}", i.estado.rotulo(), i.origem, i.area)
+                    } else {
+                        format!("{} · {} › {} · {}", i.estado.rotulo(), i.origem, i.area, i.detalhe)
+                    };
+                    linhas.push(texto(i.nome.clone(), sub, v));
+                }
+                blocos.push(Bloco { titulo: tr!("Simulação"), linhas });
+            }
+            None => {}
+        }
+        blocos
     }
 
     fn blocos_avancado(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {

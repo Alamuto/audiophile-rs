@@ -83,6 +83,14 @@ fn main() {
     sistema::PORTATIL.store(portatil, std::sync::atomic::Ordering::Relaxed);
     // `--minimizado`: o comando do "Iniciar com o Windows"
     let minimizado = tem("--minimizado");
+    // R8.7: `--migrar aplicar|trocar|desfazer --esperar PID`: a cópia aberta pelo assistente espera a
+    // outra fechar, faz a migração antes de abrir o banco e segue aberta na seção Migração.
+    let migrou = arg("--migrar").map(|cmd| {
+        if let Some(pid) = arg("--esperar").and_then(|p| p.parse::<u32>().ok()) {
+            sistema::esperar_processo(pid, 20_000);
+        }
+        migrar(&locais, &cmd)
+    });
     let motor = match engine::Motor::abrir(locais) {
         Ok(m) => m,
         Err(e) => {
@@ -120,7 +128,7 @@ fn main() {
     let menu_ordem = tem("--menu-ordem");
     let menu_ctx = tem("--menu-ctx");
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
-    let abrir = arg("--abrir");
+    let abrir = arg("--abrir").or_else(|| migrou.as_ref().map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1)));
     let arquivo = arg("--arquivo").or(solto);
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
@@ -240,4 +248,24 @@ fn main() {
             }
             cx.activate(true);
         });
+}
+
+/// Roda um passo da migração no perfil, antes do motor abrir, e guarda o texto para a seção Migração.
+fn migrar(locais: &engine::Locais, cmd: &str) -> String {
+    use engine::migracao::{self, Origens};
+    let o = Origens::achar();
+    let r = match cmd {
+        "aplicar" => migracao::aplicar(locais, &o).map(|r| r.texto()),
+        "trocar" => {
+            let exe = std::env::current_exe().unwrap_or_default();
+            migracao::trocar(locais, &o, &exe, &mut migracao::troca::RegistroWindows, false).map(|r| r.texto())
+        }
+        "desfazer" => migracao::desfazer(locais, None).map(|p| i18n::trf!("Perfil devolvido ao ponto de volta ({p}).", p = p.display())),
+        _ => Ok(String::new()),
+    };
+    let texto = r.unwrap_or_else(|e| i18n::trf!("Não deu: {e}", e = e));
+    let pasta = migracao::pasta_pontos(locais);
+    let _ = std::fs::create_dir_all(&pasta);
+    let _ = std::fs::write(pasta.join("ultimo.txt"), &texto);
+    texto
 }

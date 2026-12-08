@@ -472,6 +472,16 @@ impl Casca {
             );
             return;
         }
+        // R8.7: a seção Migração já simulando (capturas)
+        if qual == "migracao_simular" || qual == "migracao_simular_meio" {
+            self.ir(Tela::Config);
+            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Migracao)), window, cx);
+            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::MigrarSimular), window, cx);
+            if qual == "migracao_simular_meio" {
+                self.config_rolagem.set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1150.0)));
+            }
+            return;
+        }
         // R7.14: `config:N` abre a seção N das configurações (0 Aparência … 9 Avançado)
         if let Some(s) = qual
             .strip_prefix("config:")

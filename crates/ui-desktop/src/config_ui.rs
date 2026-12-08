@@ -28,10 +28,12 @@ pub enum Secao {
     Aparelhos,
     Sistema,
     Avancado,
+    /// R8.7: trazer o que os apps antigos guardam.
+    Migracao,
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 10] = [
+    pub const TODAS: [Secao; 11] = [
         Secao::Aparencia,
         Secao::Colecao,
         Secao::Reproducao,
@@ -42,6 +44,7 @@ impl Secao {
         Secao::Aparelhos,
         Secao::Sistema,
         Secao::Avancado,
+        Secao::Migracao,
     ];
 
     pub fn nome(self) -> &'static str {
@@ -56,6 +59,7 @@ impl Secao {
             Secao::Aparelhos => tr!("Aparelhos"),
             Secao::Sistema => tr!("Sistema"),
             Secao::Avancado => tr!("Avançado"),
+            Secao::Migracao => tr!("Migração"),
         }
     }
 
@@ -71,6 +75,7 @@ impl Secao {
             Secao::Aparelhos => "smartphone",
             Secao::Sistema => "app-window",
             Secao::Avancado => "wrench",
+            Secao::Migracao => "package",
         }
     }
 
@@ -86,6 +91,7 @@ impl Secao {
             Secao::Aparelhos => tr!("Canal, pareamento, nome do PC e o que não vai"),
             Secao::Sistema => tr!("Windows, bandeja e atalhos"),
             Secao::Avancado => tr!("Registros, dados e desempenho"),
+            Secao::Migracao => tr!("Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer"),
         }
     }
 }
@@ -456,6 +462,10 @@ pub enum AcaoConfig {
     EstiloVis(&'static str),
     /// Quadros por segundo do visualizador.
     FpsVis(u32),
+    /// R8.7: simular a migração (o perfil não muda).
+    MigrarSimular,
+    /// R8.7: `aplicar`, `trocar` ou `desfazer`: o app fecha, faz e abre de novo.
+    MigrarRodar(&'static str),
 }
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
@@ -806,6 +816,8 @@ impl Casca {
                 }
             }
             AcaoConfig::Atalho(i) => self.abrir_dialogo_servico(Dialogo::Atalho(*i), window, cx),
+            AcaoConfig::MigrarSimular => self.migracao_simular(cx),
+            AcaoConfig::MigrarRodar(cmd) => self.migracao_rodar(cmd, cx),
             AcaoConfig::AtalhosPadrao => {
                 let _ = self
                     .motor
@@ -1266,6 +1278,45 @@ pub fn abrir_no_sistema(p: &std::path::Path) {
     }
 }
 
+impl Casca {
+    /// R8.7: roda a simulação numa thread de trabalho (copia o perfil para uma pasta temporária).
+    pub fn migracao_simular(&mut self, cx: &mut Context<Self>) {
+        if self.migracao_rodando {
+            return;
+        }
+        self.migracao_rodando = true;
+        let locais = self.motor.locais().clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    engine::migracao::simular(&locais, &engine::migracao::Origens::achar()).map_err(|e| e.to_string())
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.migracao_rodando = false;
+                me.migracao_rel = Some(r);
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// R8.7: aplicar, trocar e desfazer mexem no banco e na config: o app abre outra cópia dele com
+    /// `--migrar CMD --esperar PID` e fecha; a cópia espera esta sair, faz e segue aberta no relatório.
+    pub fn migracao_rodar(&mut self, cmd: &'static str, cx: &mut Context<Self>) {
+        if crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) {
+            return;
+        }
+        let Ok(exe) = std::env::current_exe() else { return };
+        let pid = std::process::id().to_string();
+        match std::process::Command::new(exe).args(["--migrar", cmd, "--esperar", &pid]).spawn() {
+            Ok(_) => cx.quit(),
+            Err(e) => self.avisar(trf!("Não deu para recomeçar o app: {e}", e = e), true),
+        }
+    }
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
@@ -1359,3 +1410,4 @@ mod testes {
         );
     }
 }
+

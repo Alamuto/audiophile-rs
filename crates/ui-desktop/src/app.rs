@@ -642,6 +642,11 @@ pub struct Casca {
     pub existe: HashMap<PathBuf, bool>,
     /// atalhos globais que outro programa já registrou (o painel de serviços mostra)
     pub atalhos_ocupados: Vec<String>,
+    /// R8.7: a última simulação da migração (ou o erro) e se há uma rodando.
+    pub migracao_rel: Option<Result<engine::migracao::Relatorio, String>>,
+    pub migracao_rodando: bool,
+    pub migracao_origens: Option<Vec<engine::migracao::OrigemAchada>>,
+    pub migracao_ultimo: Option<String>,
     // R2.7: tela de configurações
     pub secao_config: crate::config_ui::Secao,
     pub config_rolagem: ScrollHandle,
@@ -1023,6 +1028,10 @@ impl Casca {
             artistas_pedidos: HashSet::new(),
             existe: HashMap::new(),
             atalhos_ocupados: Vec::new(),
+            migracao_rel: None,
+            migracao_rodando: false,
+            migracao_origens: None,
+            migracao_ultimo: None,
             secao_config: Default::default(),
             config_rolagem: ScrollHandle::new(),
             rolar_config_fim: 0,
