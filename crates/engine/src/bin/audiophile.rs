@@ -80,6 +80,11 @@ uso:
                                   [limite=MB] [limpeza=MESES]   o que vai para o aparelho (sem mais
                                   nada mostra a escolha de agora); nada começa do zero
   audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
+  audiophile migrar [origens|simular|aplicar|desfazer [PONTO]|pontos] [--origens DIR]
+                                  traz o Dopamine, o Nicotine+ e o Audiophile antigo (R8): origens
+                                  mostra o que achou; simular lê tudo e mostra o relatório sem gravar;
+                                  aplicar guarda um ponto de volta e aplica (com o app fechado);
+                                  desfazer volta ao ponto (o mais novo, se nenhum for dado)
   audiophile aparelho [OPÇÕES] COMANDO   faz de celular (teste do canal, R5.6):
       --pasta DIR                 onde o aparelho guarda a identidade, o PC e a fila
                                   (padrão: DADOS/aparelho-teste)
@@ -326,6 +331,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
     // o aparelho de teste não abre o motor (é o outro lado do canal)
     if cmd == "aparelho" {
         return aparelho_de_teste(&locais, params);
+    }
+    // a migração mexe no perfil inteiro: não abre o motor (que gravaria a configuração por cima)
+    if cmd == "migrar" {
+        return Ok(migrar(&locais, params));
     }
     let m = Motor::abrir(locais)?;
     let c = m.config();
@@ -604,6 +613,72 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
         }
     }
     Ok(ExitCode::SUCCESS)
+}
+
+fn migrar(locais: &Locais, params: &[String]) -> ExitCode {
+    use engine::migracao::{self, Origens};
+    let mut origens = Origens::achar();
+    let mut resto = Vec::new();
+    let mut it = params.iter();
+    while let Some(a) = it.next() {
+        if a == "--origens" {
+            match it.next() {
+                Some(d) => origens = Origens::em(&PathBuf::from(d)),
+                None => {
+                    eprintln!("--origens precisa de uma pasta");
+                    return ExitCode::from(2);
+                }
+            }
+        } else {
+            resto.push(a.as_str());
+        }
+    }
+    let r = match resto.first().copied().unwrap_or("origens") {
+        "origens" => {
+            let v = migracao::descrever(&origens);
+            if v.is_empty() {
+                println!("nenhum app antigo encontrado");
+            }
+            for o in v {
+                println!("{} — {} ({})", o.origem, o.onde, o.resumo);
+            }
+            return ExitCode::SUCCESS;
+        }
+        "pontos" => {
+            for p in migracao::pontos(locais) {
+                println!("{}", p.display());
+            }
+            return ExitCode::SUCCESS;
+        }
+        "simular" => migracao::simular(locais, &origens),
+        "aplicar" => migracao::aplicar(locais, &origens),
+        "desfazer" => {
+            return match migracao::desfazer(locais, resto.get(1).map(std::path::Path::new)) {
+                Ok(p) => {
+                    println!("perfil devolvido ao ponto de volta; o ponto ficou em {}", p.display());
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("erro: {e}");
+                    ExitCode::from(1)
+                }
+            };
+        }
+        outro => {
+            eprintln!("migrar: comando desconhecido: {outro}");
+            return ExitCode::from(2);
+        }
+    };
+    match r {
+        Ok(r) => {
+            print!("{}", r.texto());
+            if r.falhas() > 0 { ExitCode::from(1) } else { ExitCode::SUCCESS }
+        }
+        Err(e) => {
+            eprintln!("erro: {e}");
+            ExitCode::from(1)
+        }
+    }
 }
 
 fn main() -> ExitCode {

@@ -64,7 +64,7 @@ pub struct Alteracao<'a> {
 }
 
 /// Um evento da linha do tempo.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct EventoSalvo {
     pub quando: i64,
     pub de: Option<String>,

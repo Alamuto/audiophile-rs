@@ -9,6 +9,7 @@ pub mod diagnostico;
 pub mod esteira;
 pub mod fundo;
 pub mod logs;
+pub mod migracao;
 pub mod rede;
 pub mod remoto;
 pub mod servicos;

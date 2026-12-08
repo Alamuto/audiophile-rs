@@ -12,6 +12,7 @@ use rusqlite::{Connection, OptionalExtension, Transaction, params};
 pub mod aparelhos;
 pub mod consultas;
 pub mod esteira;
+pub mod migracao;
 pub mod servicos;
 pub mod sincronia;
 pub mod texto;
@@ -31,6 +32,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0006_aparelhos.sql"),
     include_str!("../migracoes/0007_sincronia.sql"),
     include_str!("../migracoes/0008_aparelho_tocadas.sql"),
+    include_str!("../migracoes/0009_migracao.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
