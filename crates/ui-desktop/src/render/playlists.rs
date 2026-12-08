@@ -343,6 +343,34 @@ impl Casca {
             self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx);
             return;
         }
+        // R7.9: uma lista inteligente com fichas de filtro, filtrada pelo primeiro artista
+        if qual == "pl_filtro" || qual == "pl_dinamica" {
+            use core_library::inteligente::{Op, Regra};
+            let nome = "Mais de um minuto";
+            let id = match self.listas.playlists.iter().find(|p| p.nome == nome) {
+                Some(p) => p.id,
+                None => {
+                    let r = Regras {
+                        todas: true,
+                        regras: vec![Regra { campo: Campo::Duracao, op: Op::Maior, valor: "60".into() }],
+                        limite: None,
+                        ordem: Ordem::Artista,
+                        decrescente: false,
+                    };
+                    let Ok(id) = self.motor.com_banco(|b| b.criar_playlist(nome, None, &r.para_json())) else { return };
+                    self.recarregar_listas();
+                    id
+                }
+            };
+            self.executar(&l(AcaoLista::Selecionar(id)), window, cx);
+            if let Some((campo, valor, _)) = self.listas.facetas.first().cloned() {
+                self.executar(&l(AcaoLista::Filtrar(Some((campo, valor)))), window, cx);
+            }
+            if qual == "pl_dinamica" {
+                self.executar(&l(AcaoLista::Dinamica), window, cx);
+            }
+            return;
+        }
         if qual == "letra_flut" {
             self.letra_flutuante = true;
             return;
@@ -1534,6 +1562,7 @@ impl Casca {
             .child(capa)
             .child(info.child(botoes));
 
+        let filtros = if inteligente { self.fichas_filtro(v, cx) } else { None };
         let cab = div()
             .h(px(32.0))
             .px(px(12.0))
@@ -1591,6 +1620,7 @@ impl Casca {
             .opacity(suave(0.0, 0.9, troca))
             .mt(px(8.0 * (1.0 - troca)))
             .child(Self::entrar(topo, 1, p))
+            .children(filtros.map(|f| Self::entrar(f, 2, p)))
             .child(Self::entrar(cab, 2, p))
             .child(
                 div()
@@ -2158,6 +2188,65 @@ impl Casca {
     }
 
     /// Ficha que abre um seletor (campo, operador, ordem, medida).
+    /// R7.9: as fichas de filtro da lista inteligente aberta (Todas, os artistas e gêneros que mais
+    /// aparecem) e, com um filtro ligado, o botão que vira o filtro numa playlist dinâmica nova.
+    fn fichas_filtro(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+        if self.listas.facetas.is_empty() {
+            return None;
+        }
+        let atual = self.listas.filtro.clone();
+        let mut opcoes: Vec<(Option<(Campo, String)>, String, Option<&'static str>)> = vec![(None, "Todas".into(), None)];
+        for (campo, valor, _) in self.listas.facetas.clone() {
+            let ic = if campo == Campo::Genero { "tag" } else { "mic-vocal" };
+            opcoes.push((Some((campo, valor.clone())), valor, Some(ic)));
+        }
+        let mut linha = div().flex().items_center().flex_wrap().gap(px(8.0)).pb(px(14.0));
+        for (i, (f, rotulo, ic)) in opcoes.into_iter().enumerate() {
+            let sel = f == atual;
+            let chave = format!("h_pl_filtro_{i}");
+            let h = self.v(&chave, 0.0);
+            let (fundo, texto) = if sel {
+                (hsla(self.acento()), V::h(cor::sobre_ui(self.acento())))
+            } else {
+                (hsla(cor::misturar(v.p.surface_raised, v.acento, 0.10 * h)), v.texto())
+            };
+            let mut d = tipo(div(), t().tipo.callout)
+                .id(("pl_filtro", i))
+                .h(px(32.0))
+                .px(px(14.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .bg(fundo)
+                .text_color(texto)
+                .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                .cursor_pointer();
+            if let Some(ic) = ic {
+                d = d.child(ico(ic, 13.0, texto));
+            }
+            linha = linha.child(
+                d.child(div().max_w(px(180.0)).truncate().child(rotulo))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        // clicar na ficha ligada desliga
+                        let novo = if me.listas.filtro == f { None } else { f.clone() };
+                        me.executar(&l(AcaoLista::Filtrar(novo)), w, cx);
+                    })),
+            );
+        }
+        if atual.is_some() {
+            linha = linha.child(div().w(px(6.0))).child(
+                self.botao("pl_dinamica", Some("list-plus"), "Playlist dinâmica", false, v, cx, l(AcaoLista::Dinamica))
+                    .tooltip(|w, cx| Tooltip::new("Uma lista inteligente nova: estas regras mais o filtro").build(w, cx)),
+            );
+        }
+        Some(linha)
+    }
+
     fn ficha(
         &mut self,
         id: SharedString,

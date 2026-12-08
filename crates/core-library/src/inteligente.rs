@@ -257,6 +257,22 @@ impl Regras {
         serde_json::to_string(self).unwrap_or_default()
     }
 
+    /// R7.9, playlist dinâmica a partir de filtros: estas regras mais "`campo` é `valor`". Só quando
+    /// dá para somar sem mudar o sentido: "todas" (ou uma regra só, que vira "todas"). Com "qualquer
+    /// uma" e duas ou mais regras, `None` (precisaria de grupos de regras).
+    pub fn com_filtro(&self, campo: Campo, valor: &str) -> Option<Regras> {
+        if !self.todas && self.regras.len() > 1 {
+            return None;
+        }
+        let mut r = self.clone();
+        r.todas = true;
+        let nova = Regra { campo, op: Op::E, valor: valor.to_owned() };
+        if !r.regras.contains(&nova) {
+            r.regras.push(nova);
+        }
+        Some(r)
+    }
+
     /// Modelos prontos oferecidos ao criar uma lista.
     pub fn modelos() -> Vec<(&'static str, Regras)> {
         let r = |campo, op, valor: &str| Regra {
@@ -502,6 +518,23 @@ pub fn avaliar(r: &Regras, faixas: &[Faixa], agora_s: i64, semente: u64) -> Vec<
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn filtro_soma_regra_so_quando_cabe() {
+        let amei = Regras {
+            todas: false,
+            regras: vec![Regra { campo: Campo::Amada, op: Op::E, valor: "sim".into() }],
+            ..Regras::default()
+        };
+        let r = amei.com_filtro(Campo::Artista, "Angra").unwrap();
+        assert!(r.todas);
+        assert_eq!(r.regras.len(), 2);
+        assert_eq!(r.regras[1].op, Op::E);
+        // repetir o mesmo filtro não duplica
+        assert_eq!(r.com_filtro(Campo::Artista, "Angra").unwrap().regras.len(), 2);
+        let ou = Regras { todas: false, regras: vec![r.regras[0].clone(), r.regras[1].clone()], ..Regras::default() };
+        assert!(ou.com_filtro(Campo::Genero, "Metal").is_none());
+    }
 
     fn f(titulo: &str, artista: &str, nota: u32, vezes: u32, bits: u32) -> Faixa {
         Faixa {

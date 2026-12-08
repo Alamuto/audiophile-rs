@@ -41,3 +41,10 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 22. **Arrastar na fila do celular.** ★ a) Reordena dentro do bloco; para mudar de bloco, use "Tocar a seguir". b) Arrastar livre entre blocos.
 23. **Compartilhar no PC.** ★ a) Copia "Título — Artista". b) Abre o compartilhar do Windows.
 24. **Mini-player.** ★ a) + fixo e o botão escolhido nos ajustes ao lado. b) Só o + (o ajuste sai).
+
+## R7.9 Biblioteca
+
+25. **Filtro em playlist comum (PC).** ★ a) As fichas de filtro só nas inteligentes (numa comum, filtrar quebraria arrastar e tirar faixas pela posição). b) Nas comuns também, com "Salvar como playlist" copiando as filtradas.
+26. **Fixados por ficha no celular.** ★ a) Cada ficha mostra só os fixados do tipo dela (como o Spotify). b) Os fixados sempre todos no topo, qualquer que seja a ficha.
+27. **Pastas e inteligentes no celular.** ★ a) Ficam só no PC por enquanto; o celular mostra as playlists comuns. b) Levar pastas e inteligentes para o celular (sincronizar as regras e calcular lá).
+28. **Reordenar fixados no celular.** ★ a) Botões subir/descer no modo Organizar (dá para usar com leitor de tela). b) Arrastar pela alça.

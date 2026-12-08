@@ -120,6 +120,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Álbum na fila") }
             lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
             c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, "Ir para o artista") { Ui.nav?.abrir(Tela.Artista(a)) } }
+            Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
                 lista += Acao(Icones.sparkles, "Pedir versão melhor ao PC") { pc.biblioteca("melhorar", al.artista, al.titulo) }
@@ -139,6 +140,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
             lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
+            Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, a.nome) }
             if (pc.pareado) lista += Acao(Icones.download, "Pedir ao PC o que falta dele") { Ui.nav?.let { it.ir(Aba.Pc); it.abrir(Tela.Faltando(a.nome)) } }
         }
@@ -153,6 +155,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.shuffle, "Tocar embaralhado") { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
+            lista += acaoFixar(Fixar.playlist(p.id))
             lista += Acao(Icones.pencil, "Renomear") {
                 Ui.texto = PedidoTexto("Renomear playlist", p.nome, "Renomear") { n -> estado.playlist { it.renomearPlaylist(p.id, n); "Renomeada" } }
             }
@@ -367,3 +370,7 @@ fun origemDe(c: Colecao, alvo: Alvo): Origem? =
         is Alvo.Faixas -> Origem("Tocando", alvo.titulo)
         is Alvo.Faixa -> null
     }
+
+/** R7.9: fixar no topo da biblioteca (ou desafixar). */
+private fun acaoFixar(k: String) =
+    if (Fixar.tem(k)) Acao(Icones.pinOff, "Desafixar da biblioteca") { Fixar.alternar(k) } else Acao(Icones.pin, "Fixar na biblioteca") { Fixar.alternar(k) }

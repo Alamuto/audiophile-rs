@@ -90,6 +90,10 @@ pub enum AcaoLista {
     Regra(EdicaoRegra),
     /// sorteia de novo a ordem das listas inteligentes aleatórias
     Sortear,
+    /// R7.9: filtra a lista inteligente aberta por um artista ou gênero (`None` tira o filtro)
+    Filtrar(Option<(Campo, String)>),
+    /// R7.9: abre o editor de regras com uma lista nova = a aberta + o filtro
+    Dinamica,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -263,6 +267,10 @@ pub struct Listas {
     pub destaque: Option<(i64, Instant)>,
     /// estrela sob o mouse: (peça, nota que o clique daria)
     pub hover_estrela: Option<(gpui_kit::SharedString, u32)>,
+    /// R7.9: filtro da lista inteligente aberta (campo, valor)
+    pub filtro: Option<(Campo, String)>,
+    /// R7.9: os artistas e gêneros que mais aparecem na lista aberta (sem filtro), para as fichas
+    pub facetas: Vec<(Campo, String, usize)>,
 }
 
 impl Listas {
@@ -421,15 +429,33 @@ impl Casca {
             self.listas.itens = Rc::default();
             return;
         };
+        self.listas.facetas.clear();
         let itens: Vec<ItemLista> = if let Some(r) = Regras::de_json(&p.regras) {
             match self.colecao.clone() {
-                Some(c) => inteligente::avaliar(&r, &c.faixas, agora_s(), self.listas.semente)
-                    .into_iter()
+                Some(c) => {
+                    let todas = inteligente::avaliar(&r, &c.faixas, agora_s(), self.listas.semente);
+                    self.listas.facetas = facetas(&c, &todas);
+                    let fis = match &self.listas.filtro {
+                        Some((campo, valor)) => {
+                            let alvo = core_store::dobrar(valor);
+                            todas
+                                .into_iter()
+                                .filter(|&i| {
+                                    let f = &c.faixas[i];
+                                    let vs = if *campo == Campo::Genero { &f.generos } else { &f.artistas };
+                                    vs.iter().any(|v| core_store::dobrar(v) == alvo)
+                                })
+                                .collect()
+                        }
+                        None => todas,
+                    };
+                    fis.into_iter()
                     .map(|i| ItemLista {
                         caminho: c.faixas[i].caminho.clone(),
                         fi: Some(i),
                     })
-                    .collect(),
+                    .collect()
+                }
                 None => Vec::new(),
             }
         } else {
@@ -826,6 +852,7 @@ impl Casca {
             AcaoLista::Selecionar(id) => {
                 if self.listas.sel != Some(*id) {
                     self.listas.sel = Some(*id);
+                    self.listas.filtro = None;
                     self.recalcular_itens();
                     self.alvo_trocar_lista();
                 }
@@ -1077,6 +1104,29 @@ impl Casca {
             AcaoLista::Confirmar => self.confirmar_dialogo(window, cx),
             AcaoLista::Fechar => self.fechar_dialogo(window, cx),
             AcaoLista::Regra(e) => self.editar_regra(e, window, cx),
+            AcaoLista::Filtrar(f) => {
+                if self.listas.filtro != *f {
+                    self.listas.filtro = f.clone();
+                    self.recalcular_itens();
+                    self.alvo_trocar_lista();
+                }
+            }
+            AcaoLista::Dinamica => {
+                let Some(p) = self.listas.selecionada().cloned() else { return };
+                let (Some(r), Some((campo, valor))) = (Regras::de_json(&p.regras), self.listas.filtro.clone()) else {
+                    return;
+                };
+                match r.com_filtro(campo, &valor) {
+                    Some(nova) => {
+                        let nome = format!("{} · {valor}", p.nome);
+                        self.abrir_regras(None, p.pasta, &nome, nova, window, cx);
+                    }
+                    None => self.avisar(
+                        "Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.",
+                        true,
+                    ),
+                }
+            }
             AcaoLista::Sortear => {
                 self.listas.semente = self
                     .listas
@@ -1703,4 +1753,27 @@ mod testes {
         );
         assert_eq!(l.pastas_em_ordem().len(), 2);
     }
+}
+
+/// R7.9: os cinco artistas e os três gêneros que mais aparecem nas faixas `fis` (para as fichas de
+/// filtro da lista inteligente). Só valem os que aparecem em pelo menos duas faixas e não em todas.
+pub fn facetas(c: &Colecao, fis: &[usize]) -> Vec<(Campo, String, usize)> {
+    let mut v = Vec::new();
+    for (campo, quantos) in [(Campo::Artista, 5), (Campo::Genero, 3)] {
+        let mut conta: HashMap<String, (String, usize)> = HashMap::new();
+        for &i in fis {
+            let f = &c.faixas[i];
+            let vs = if campo == Campo::Genero { &f.generos } else { &f.artistas };
+            for s in vs {
+                if s.trim().is_empty() {
+                    continue;
+                }
+                conta.entry(core_store::dobrar(s)).or_insert_with(|| (s.clone(), 0)).1 += 1;
+            }
+        }
+        let mut l: Vec<(String, usize)> = conta.into_values().filter(|(_, n)| *n >= 2 && *n < fis.len()).collect();
+        l.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        v.extend(l.into_iter().take(quantos).map(|(s, n)| (campo, s, n)));
+    }
+    v
 }
