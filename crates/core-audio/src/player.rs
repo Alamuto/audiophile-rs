@@ -311,6 +311,17 @@ impl Nucleo {
 
 // ------------------------------------------------------------------------------------------ API
 
+/// Lê o espectro do que está saindo (o mesmo de `Player::espectro`).
+#[derive(Clone)]
+pub struct LeitorEspectro(Arc<Nucleo>);
+
+impl LeitorEspectro {
+    pub fn bandas(&self, bandas: usize) -> Vec<f32> {
+        let e = self.0.espectro.lock().unwrap();
+        e.0.bandas(bandas, e.1)
+    }
+}
+
 /// O player. Soltá-lo para a reprodução e as linhas de execução.
 pub struct Player {
     n: Arc<Nucleo>,
@@ -665,6 +676,11 @@ impl Player {
     pub fn espectro(&self, bandas: usize) -> Vec<f32> {
         let e = self.n.espectro.lock().unwrap();
         e.0.bandas(bandas, e.1)
+    }
+
+    /// Quem lê o espectro sem segurar o player (o visualizador numa vista própria, R8.9).
+    pub fn leitor_espectro(&self) -> LeitorEspectro {
+        LeitorEspectro(self.n.clone())
     }
 
     pub fn dispositivos(&self) -> Vec<Dispositivo> {

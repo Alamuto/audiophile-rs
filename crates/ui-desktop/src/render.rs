@@ -106,7 +106,7 @@ fn peso(w: f32) -> FontWeight {
     })
 }
 
-fn tipo(d: Div, g: Degrau) -> Div {
+pub(crate) fn tipo(d: Div, g: Degrau) -> Div {
     d.text_size(px(g.tamanho))
         .line_height(px(g.linha))
         .font_weight(peso(g.peso))
@@ -119,7 +119,7 @@ fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
     w.focused(_cx).is_some_and(|f| f != me.foco)
 }
 
-fn tnum() -> FontFeatures {
+pub(crate) fn tnum() -> FontFeatures {
     FontFeatures(Arc::new(vec![("tnum".into(), 1)]))
 }
 
@@ -140,7 +140,7 @@ fn ico(nome: &str, tamanho: f32, cor: Hsla) -> gpui_kit::Svg {
 }
 
 /// Sombra em camadas do token `e1`..`e4` (curta e nítida + longa e difusa).
-fn sombra(nivel: usize, escuro: bool) -> Vec<BoxShadow> {
+pub(crate) fn sombra(nivel: usize, escuro: bool) -> Vec<BoxShadow> {
     let camadas: &[(f32, f32, f32)] = match nivel {
         1 => &[(0.0, 1.0, 0.10), (0.0, 1.0, 0.06)],
         2 => &[(0.0, 2.0, 0.10), (0.0, 6.0, 0.08)],
@@ -156,7 +156,7 @@ fn sombra(nivel: usize, escuro: bool) -> Vec<BoxShadow> {
         .collect()
 }
 
-fn suave(a: f32, b: f32, x: f32) -> f32 {
+pub(crate) fn suave(a: f32, b: f32, x: f32) -> f32 {
     let t = ((x - a) / (b - a)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
@@ -487,6 +487,49 @@ impl Casca {
 
     // ------------------------------------------------------------------ barra de reprodução
 
+    /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
+    #[allow(clippy::too_many_arguments)]
+    fn publicar_prog(
+        &mut self,
+        ativo: bool,
+        frac: f32,
+        texto: String,
+        picos: Option<Arc<core_audio::onda::Onda>>,
+        cresce: f32,
+        hb: f32,
+        grossura: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) {
+        let novo = {
+            let e = self.prog_estado.borrow();
+            crate::ilhas::EstadoProg {
+                ativo,
+                trilha: e.trilha,
+                rotulo: e.rotulo,
+                frac,
+                texto,
+                picos,
+                cresce,
+                hb,
+                grossura,
+                feito: v.ac(),
+                botao: hsla(v.p.text),
+                texto_cor: v.tenue(),
+                escuro: self.escuro(),
+            }
+        };
+        if self.prog_estado.borrow().igual(&novo) {
+            return;
+        }
+        *self.prog_estado.borrow_mut() = novo;
+        if let Some(p) = self.prog.clone() {
+            cx.defer(move |cx| {
+                let _ = p.update(cx, |_, cx| cx.notify());
+            });
+        }
+    }
+
     fn barra(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         use crate::barra_ui::AcaoBarra;
         let tocando = self.inst.estado == Estado::Tocando;
@@ -735,10 +778,16 @@ impl Casca {
         self.alvo("onda", "gentle", amp_alvo);
         let amp = self.v("onda", amp_alvo) * if grossas { 3.2 } else { 2.6 };
         let com_onda = !com_picos && onda_ligada && amp > 0.05;
+        // R8.9: sem a senoide, a parte tocada, o botão e o relógio são da ilha `Progresso`
+        let ilha = !com_onda && self.prog.is_some();
+        self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, v, cx);
+        let frac_casca = if ilha { 0.0 } else { frac };
+        let hb_casca = if ilha { 0.0 } else { hb };
         let fase = if self.reduzido { 0.0 } else { visual::fase_onda() };
         let cor_onda = v.ac();
         let resto = hsla(com_alfa(v.p.text, 0.20 + 0.08 * hb));
         let cel = self.busca_bounds.clone();
+        let (prog_c, prog_e) = (self.prog_estado.clone(), self.prog.clone());
         let meio_y = alt_busca / 2.0;
         let busca = div()
             .id("busca")
@@ -747,7 +796,21 @@ impl Casca {
             .h(px(alt_busca))
             .cursor_pointer()
             .child(
-                canvas(move |b, _, _| cel.set(b), |_, _, _, _| {})
+                canvas(
+                    move |b, _, cx| {
+                        cel.set(b);
+                        let mut e = prog_c.borrow_mut();
+                        if e.trilha != Some(b) {
+                            e.trilha = Some(b);
+                            if let Some(p) = prog_e.clone() {
+                                cx.defer(move |cx| {
+                                    let _ = p.update(cx, |_, cx| cx.notify());
+                                });
+                            }
+                        }
+                    },
+                    |_, _, _, _| {},
+                )
                     .absolute()
                     .size_full(),
             )
@@ -758,7 +821,7 @@ impl Casca {
                         move |b, _, w, _| {
                             let n = ((f32::from(b.size.width) / 4.0) as usize).clamp(24, 200);
                             let p = o.em(n);
-                            visual::pintar_picos(b, &p, frac, cresce, -1.0, cor_onda, resto, w);
+                            visual::pintar_picos(b, &p, frac_casca, cresce, -1.0, cor_onda, resto, w);
                         },
                     )
                     .absolute()
@@ -775,7 +838,7 @@ impl Casca {
                         .h(px(grossura))
                         .rounded_full()
                         .bg(hsla(com_alfa(v.p.text, 0.12)))
-                        .when(!com_onda, |d| {
+                        .when(!com_onda && !ilha, |d| {
                             d.child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac()))
                         }),
                 )
@@ -790,10 +853,10 @@ impl Casca {
                     .size_full(),
                 )
             })
-            .child(
+            .when(hb_casca > 0.01, |d| d.child(
                 div()
                     .absolute()
-                    .left(relative(frac))
+                    .left(relative(frac_casca))
                     .top(px(meio_y - if com_picos { 9.0 * hb } else { 6.0 * hb }))
                     .ml(px(if com_picos { -1.5 * hb } else { -6.0 * hb }))
                     .w(px(if com_picos { 3.0 * hb } else { 12.0 * hb }))
@@ -801,7 +864,7 @@ impl Casca {
                     .rounded_full()
                     .bg(hsla(v.p.text))
                     .shadow(sombra(2, true)),
-            )
+            ))
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_busca", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -837,7 +900,33 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(8.0))
-                    .child(tempo_txt(tempo(pos)))
+                    .child(if ilha {
+                        // o relógio é pintado pela ilha; aqui fica a caixa (e onde ela está)
+                        let c = self.prog_estado.clone();
+                        let prog = self.prog.clone();
+                        tempo_txt(String::new()).relative().h(px(t().tipo.caption.linha)).child(
+                            canvas(
+                                move |b, _, cx| {
+                                    let mut e = c.borrow_mut();
+                                    if e.rotulo != Some(b) {
+                                        e.rotulo = Some(b);
+                                        if let Some(p) = prog.clone() {
+                                            cx.defer(move |cx| {
+                                                let _ = p.update(cx, |_, cx| cx.notify());
+                                            });
+                                        }
+                                    }
+                                },
+                                |_, _, _, _| {},
+                            )
+                            .absolute()
+                            .top_0()
+                            .left_0()
+                            .size_full(),
+                        )
+                    } else {
+                        tempo_txt(tempo(pos))
+                    })
                     .child(busca)
                     .child(tempo_txt(dur.map(tempo).unwrap_or_else(|| "–:––".into())).flex().justify_end()),
             );

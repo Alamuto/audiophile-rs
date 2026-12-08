@@ -2,12 +2,11 @@
 //! (Dopamine: `showWaveProgress`, `showAudioVisualizer`, `audioVisualizerStyle`).
 
 use std::f32::consts::TAU;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use gpui_kit::{Bounds, PathBuilder, Pixels, Point, fill, linear_color_stop, linear_gradient};
 
 use super::*;
-use crate::app::BANDAS_VIS;
 
 /// Estilos do visualizador, na ordem em que o clique alterna.
 pub const ESTILOS_VIS: [(&str, &str); 3] = [("chamas", tr_chave!("Chamas")), ("linhas", tr_chave!("Linhas")), ("barras", tr_chave!("Barras"))];
@@ -25,52 +24,56 @@ pub fn rotulo_estilo(estilo: &str) -> &'static str {
 }
 
 impl Casca {
-    /// Mede o que está saindo e suaviza (sobe em ~30 ms, desce em ~180 ms). Devolve se ainda há
-    /// movimento, para a barra pedir outro quadro.
-    pub(super) fn atualizar_espectro(&mut self, tocando: bool) -> bool {
-        let agora = Instant::now();
-        let dt = self
-            .espectro_t
-            .map_or(1.0 / 30.0, |t| agora.duration_since(t).as_secs_f32())
-            .min(0.25);
-        self.espectro_t = Some(agora);
-        let novo = if tocando {
-            // o motor dá de −70 a 0 dB; música vive entre −60 e −6, então esse trecho ocupa a altura
-            self.player
-                .espectro(BANDAS_VIS)
-                .into_iter()
-                .map(|b| ((b * 70.0 - 10.0) / 54.0).clamp(0.0, 1.0))
-                .collect()
-        } else {
-            vec![0.0; BANDAS_VIS]
+    /// R8.9: diz à ilha do visualizador onde e como aparecer; se algo mudou, acorda a ilha (ela pede os
+    /// próprios quadros enquanto houver som, sem redesenhar a casca).
+    fn publicar_vis(&mut self, novo: crate::ilhas::EstadoVis, cx: &mut Context<Self>) {
+        let mudou = {
+            let mut e = self.vis_estado.borrow_mut();
+            // a caixa vem do desenho; quem a grava é o canvas abaixo
+            let caixa = e.caixa;
+            let novo = crate::ilhas::EstadoVis { caixa: if novo.aberto < 0.01 { None } else { caixa }, ..novo };
+            let m = *e != novo;
+            *e = novo;
+            m
         };
-        let (sobe, desce) = (1.0 - (-dt / 0.03).exp(), 1.0 - (-dt / 0.18).exp());
-        let mut maior = 0.0f32;
-        for (s, n) in self.espectro.iter_mut().zip(novo) {
-            let k = if n > *s { sobe } else { desce };
-            *s += (n - *s) * k;
-            maior = maior.max(*s);
+        if mudou && let Some(vis) = self.vis.clone() {
+            cx.defer(move |cx| {
+                let _ = vis.update(cx, |_, cx| cx.notify());
+            });
         }
-        tocando || maior > 0.004
     }
 
-    /// O visualizador pequeno ao lado do título: um clique troca o estilo.
+    /// O visualizador pequeno ao lado do título: um clique troca o estilo. A caixa é da casca; as barras
+    /// são pintadas por cima pela ilha (`ilhas::Visualizador`).
     pub(super) fn visualizador(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         let cfg = self.motor.config();
         let tocando = self.inst.estado == core_audio::player::Estado::Tocando;
         // na pausa ele se recolhe (e devolve o espaço ao título); ao tocar, abre de novo
-        let mostrar = cfg.interface.visualizador && self.atual.is_some() && tocando;
+        let ligado = cfg.interface.visualizador && self.atual.is_some();
+        let mostrar = ligado && tocando;
         self.alvo("vis_w", "gentle", if mostrar { 1.0 } else { 0.0 });
         let aberto = self.v("vis_w", 0.0).clamp(0.0, 1.0);
+        let estilo = cfg.interface.visualizador_estilo.clone();
+        self.publicar_vis(
+            crate::ilhas::EstadoVis {
+                caixa: None,
+                aberto,
+                ligado,
+                tocando,
+                estilo: estilo.clone(),
+                acento: v.acento,
+                fundo: v.p.surface,
+                fps: cfg.interface.visualizador_fps,
+            },
+            cx,
+        );
         if aberto < 0.01 {
             return None;
         }
-        let estilo = cfg.interface.visualizador_estilo.clone();
-        // as barras sobem da base ao abrir e descem ao recolher (a caixa não muda de largura)
-        let bandas: Vec<f32> = self.espectro.iter().map(|b| b * aberto).collect();
-        let (acento, fundo) = (v.acento, v.p.surface);
         let hv = self.v("h_vis", 0.0);
         let dica: SharedString = trf!("Visualizador · {a0} (clique troca)", a0 = rotulo_estilo(&estilo)).into();
+        let compartilhado = self.vis_estado.clone();
+        let vis = self.vis.clone();
         Some(
             div()
                 .id("visualizador")
@@ -83,14 +86,23 @@ impl Casca {
                 .bg(hsla(com_alfa(v.p.text, 0.04 * hv)))
                 .cursor_pointer()
                 .child(
+                    // onde a caixa ficou: a ilha pinta ali
                     canvas(
-                        |_, _, _| {},
-                        move |b, _, w, _| pintar_visualizador(b, &bandas, &estilo, acento, fundo, w),
+                        move |b, _, cx| {
+                            let mut e = compartilhado.borrow_mut();
+                            if e.caixa != Some(b) {
+                                e.caixa = Some(b);
+                                if let Some(vis) = vis.clone() {
+                                    cx.defer(move |cx| {
+                                        let _ = vis.update(cx, |_, cx| cx.notify());
+                                    });
+                                }
+                            }
+                        },
+                        |_, _, _, _| {},
                     )
-                    .w(px(84.0))
-                    .h_full()
-                    .relative()
-                    .top(px(10.0 * (1.0 - aberto))),
+                    .absolute()
+                    .size_full(),
                 )
                 .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
@@ -109,20 +121,11 @@ impl Casca {
         )
     }
 
-    /// Pede o próximo quadro da barra quando a onda ou o visualizador estão mexendo.
+    /// Pede o próximo quadro da barra quando a onda está mexendo (o visualizador anda sozinho, R8.9).
     pub(super) fn tique_da_barra(&mut self, tocando: bool, cx: &mut Context<Self>) {
         let cfg = self.motor.config();
-        let mut passo: Option<Duration> = None;
-        if cfg.interface.visualizador && self.atual.is_some() && self.atualizar_espectro(tocando) {
-            let fps = cfg.interface.visualizador_fps.clamp(10, 60);
-            passo = Some(Duration::from_millis(1000 / fps as u64));
-        }
         if cfg.interface.barra_onda && tocando && !self.reduzido {
-            let p = Duration::from_millis(33);
-            passo = Some(passo.map_or(p, |q| q.min(p)));
-        }
-        if let Some(p) = passo {
-            self.agendar_tique(p, cx);
+            self.agendar_tique(Duration::from_millis(33), cx);
         }
     }
 }
@@ -221,7 +224,8 @@ pub fn fase_onda() -> f32 {
     (segundos_desde_inicio() * ONDA_HZ * TAU) % TAU
 }
 
-fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: Cor, fundo: Cor, w: &mut Window) {
+/// `opac`: a caixa aparecendo ou sumindo (0 a 1).
+pub(crate) fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: Cor, fundo: Cor, opac: f32, w: &mut Window) {
     let (lx, ly) = (x0(&b), y0(&b));
     let (larg, alt) = (f32::from(b.size.width), f32::from(b.size.height));
     let pe = 3.0; // respiro em cima e embaixo
@@ -238,7 +242,7 @@ fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: 
                 let c = bandas.get(i * 2 + 1).copied().unwrap_or(0.0);
                 let h = (a.max(c) * util).max(2.0);
                 let x = lx + i as f32 * (bw + vao);
-                let cor = hsla(com_alfa(acento, 0.45 + 0.55 * a.max(c)));
+                let cor = hsla(com_alfa(acento, (0.45 + 0.55 * a.max(c)) * opac));
                 w.paint_quad(
                     fill(Bounds::new(pt(x, base - h), gpui_kit::size(px(bw), px(h))), cor).corner_radii(px(1.5)),
                 );
@@ -262,13 +266,13 @@ fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: 
                     }
                 }
                 if let Ok(path) = p.build() {
-                    w.paint_path(path, hsla(com_alfa(acento, 0.95)));
+                    w.paint_path(path, hsla(com_alfa(acento, 0.95 * opac)));
                 }
             }
             // linha de base fininha, para o desenho não flutuar no silêncio
             w.paint_quad(fill(
                 Bounds::new(pt(lx, base - 0.5), gpui_kit::size(px(larg), px(1.0))),
-                hsla(com_alfa(acento, 0.25)),
+                hsla(com_alfa(acento, 0.25 * opac)),
             ));
         }
         _ => {
@@ -276,7 +280,7 @@ fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: 
             let n = bandas.len();
             let bw = larg / (n as f32 * 2.0);
             let centro = lx + larg / 2.0;
-            let topo_cor = hsla(com_alfa(cor::misturar(fundo, acento, 0.15), 0.15));
+            let topo_cor = hsla(com_alfa(cor::misturar(fundo, acento, 0.15), 0.15 * opac));
             for (i, &b) in bandas.iter().enumerate() {
                 let h = b * util;
                 if h < 0.5 {
@@ -285,7 +289,7 @@ fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: 
                 let grad = linear_gradient(
                     180.0,
                     linear_color_stop(topo_cor, 0.0),
-                    linear_color_stop(hsla(com_alfa(acento, 0.85)), 0.8),
+                    linear_color_stop(hsla(com_alfa(acento, 0.85 * opac)), 0.8),
                 );
                 for x in [centro - bw / 2.0 - i as f32 * bw, centro - bw / 2.0 + i as f32 * bw] {
                     if i == 0 && x < centro - bw {

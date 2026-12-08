@@ -573,8 +573,12 @@ pub struct Casca {
     /// Formato do mini já aplicado à janela (true: capa).
     pub mini_formato: Option<bool>,
     /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
-    pub espectro: Vec<f32>,
-    pub espectro_t: Option<Instant>,
+    /// R8.9: o visualizador é uma ilha (`ilhas::Visualizador`); a casca só diz onde e como
+    pub vis_estado: crate::ilhas::VisCompartilhado,
+    pub vis: Option<gpui_kit::WeakEntity<crate::ilhas::Visualizador>>,
+    /// R8.9: a parte tocada da linha do tempo e o relógio (`ilhas::Progresso`)
+    pub prog_estado: crate::ilhas::ProgCompartilhado,
+    pub prog: Option<gpui_kit::WeakEntity<crate::ilhas::Progresso>>,
 
     // R2.5
     pub listas: crate::listas::Listas,
@@ -982,8 +986,10 @@ impl Casca {
             boas_vindas_fechando: false,
             mini_topo: None,
             mini_formato: None,
-            espectro: vec![0.0; BANDAS_VIS],
-            espectro_t: None,
+            vis_estado: Default::default(),
+            vis: None,
+            prog_estado: Default::default(),
+            prog: None,
             listas: crate::listas::Listas {
                 sel: (sessao.playlist > 0).then_some(sessao.playlist),
                 semente: crate::listas::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,
@@ -2470,10 +2476,41 @@ impl Casca {
         if mudou && so_posicao && self.pos_redesenho.elapsed() < Duration::from_millis(250) {
             return false;
         }
+        // R8.9: se a posição só aparece na barra, só a ilha do progresso redesenha (não a casca)
+        if mudou && so_posicao && self.posicao_so_na_barra() {
+            self.pos_redesenho = Instant::now();
+            let dur = self.duracao();
+            let pos = self.inst.posicao;
+            let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
+            let mudou_ilha = {
+                let mut e = self.prog_estado.borrow_mut();
+                let texto = tempo(pos);
+                let m = e.frac.to_bits() != frac.to_bits() || e.texto != texto;
+                e.frac = frac;
+                e.texto = texto;
+                m
+            };
+            if mudou_ilha && let Some(p) = self.prog.clone() {
+                let _ = p.update(cx, |_, cx| cx.notify());
+            }
+            return false;
+        }
         if mudou {
             self.pos_redesenho = Instant::now();
         }
         mudou
+    }
+
+    /// R8.9: nada além da barra mostra a posição agora (sem Tocando, capa cheia, miniplayer, letra
+    /// flutuante, Descobrir ou Buscar, que tocam trechos)? Então a casca não precisa redesenhar por ela.
+    fn posicao_so_na_barra(&self) -> bool {
+        self.prog.is_some()
+            && self.prog_estado.borrow().ativo
+            && !matches!(self.tela, Tela::Tocando | Tela::Descobrir | Tela::Buscar)
+            && !self.capa_cheia
+            && !self.letra_flutuante
+            && self.mini.is_none()
+            && self.arrastando_busca.is_none()
     }
 
     /// Parado com fila (sessão restaurada): mostra o item da posição atual.

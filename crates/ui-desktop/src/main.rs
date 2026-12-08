@@ -43,6 +43,7 @@ mod fila_ui;
 mod dormir_ui;
 mod biblioteca_ui;
 mod inicio_ui;
+mod ilhas;
 mod instalar_ui;
 mod integracao;
 mod layout;
@@ -289,7 +290,18 @@ fn main() {
                     v.update(cx, |me, _| me.salvar());
                     true
                 });
-                view
+                // R8.9: a casca em cache e o visualizador como ilha por cima
+                let (estado, leitor) = {
+                    let c = view.read(cx);
+                    (c.vis_estado.clone(), c.player.leitor_espectro())
+                };
+                let vis = cx.new(|_| ilhas::Visualizador::new(estado, leitor));
+                let prog = cx.new(|cx| ilhas::Progresso::new(view.read(cx).prog_estado.clone()));
+                view.update(cx, |me, _| {
+                    me.vis = Some(vis.downgrade());
+                    me.prog = Some(prog.downgrade());
+                });
+                cx.new(|_| ilhas::Janela { casca: view, vis, prog })
             });
             if let Err(e) = aberto {
                 eprintln!("não consegui abrir a janela: {e}");
