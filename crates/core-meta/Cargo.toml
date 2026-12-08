@@ -11,6 +11,7 @@ workspace = true
 
 [dependencies]
 core-model = { path = "../core-model" }
+i18n = { path = "../i18n" }
 lofty = "0.25"
 md-5 = "0.10"
 serde = { version = "1.0.229", features = ["derive"] }

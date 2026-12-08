@@ -1379,6 +1379,7 @@ name = "core-meta"
 version = "0.0.1"
 dependencies = [
  "core-model",
+ "i18n",
  "lofty",
  "md-5",
  "serde",

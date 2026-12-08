@@ -1909,6 +1909,14 @@ t-4e4f080d = Text (artist - title)
 # tr: XSPF (VLC, open standard)
 t-4e0ddd6f = XSPF (VLC, open standard)
 
+# pt: arquivo .lrc
+# tr: .lrc file
+t-70eb465d = {""}.lrc file
+
+# pt: tags do arquivo
+# tr: file tags
+t-df019b42 = file tags
+
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Couldn't create the Loved list: {e}
 t-17cdc99a = Couldn't create the Loved list: { $e }

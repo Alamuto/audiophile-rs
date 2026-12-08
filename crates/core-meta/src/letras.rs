@@ -41,8 +41,8 @@ pub enum Origem {
 impl Origem {
     pub fn nome(self) -> &'static str {
         match self {
-            Origem::ArquivoLrc => "arquivo .lrc",
-            Origem::Tags => "tags do arquivo",
+            Origem::ArquivoLrc => i18n::tr!("arquivo .lrc"),
+            Origem::Tags => i18n::tr!("tags do arquivo"),
             Origem::Lrclib => "LRCLIB",
         }
     }
