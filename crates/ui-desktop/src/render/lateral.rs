@@ -42,7 +42,6 @@ impl Render for ArrastoBib {
     }
 }
 
-pub(super) const LARGURA_LATERAL_BIB: f32 = 272.0;
 /// Todas as linhas têm a mesma altura (a lista é virtual: `uniform_list`).
 const LINHA: f32 = 48.0;
 
@@ -238,9 +237,10 @@ impl Casca {
         let h_rol = self.rolagem("lateral");
         let barra = self.barra_rolagem("lateral", &h_rol.0.borrow().base_handle.clone(), v, cx);
         div()
-            .w(px(LARGURA_LATERAL_BIB))
+            .w(px(crate::layout::atual().largura_lateral))
             .flex_none()
             .h_full()
+            .when(crate::layout::atual().barra_em_cima, |d| d.mt(px(8.0)))
             .ml(px(8.0))
             .mr(px(8.0))
             .mb(px(8.0))

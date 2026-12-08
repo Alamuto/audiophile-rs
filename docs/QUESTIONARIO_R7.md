@@ -72,3 +72,8 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 39. **Trocar de idioma com o app aberto.** ★ a) Vale na hora para tudo o que se desenha; menu da bandeja e avisos já mostrados mudam ao reabrir. b) Pedir para reabrir o app ao trocar.
 40. **Primeira execução no celular.** ★ a) Só para quem ainda não deu acesso às músicas (quem já usa não vê). b) Para todo mundo, uma vez.
 
+## R7.13 Pacotes de layout
+
+41. **Pacotes de layout no celular.** ★ a) Só no PC (no celular a tela é pequena e o dicionário já decide o lugar de cada coisa; os pacotes de tema do celular também não existem). b) Levar ao celular as peças que fazem sentido (ordem dos atalhos do player, botão do mini-player).
+42. **Quanto o layout mexe.** ★ a) Casca, barra e Tocando agora por enquanto; as outras telas ganham peças com nome quando alguém pedir. b) Todas as telas já no R7 (cada lista, cada cabeçalho).
+

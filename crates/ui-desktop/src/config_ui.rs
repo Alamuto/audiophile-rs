@@ -980,6 +980,10 @@ impl Casca {
     pub fn recarregar_visual(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let escala = self.motor.config().interface.tamanho_texto;
         let mut aviso = crate::tokens::recarregar(escala);
+        // R7.13: o layout do pacote; o primeiro problema vira aviso
+        if let Some(a) = crate::layout::recarregar().into_iter().next() {
+            aviso.get_or_insert(a);
+        }
         let fontes = crate::pacote::fontes();
         if !fontes.is_empty()
             && cx

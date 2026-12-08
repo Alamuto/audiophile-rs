@@ -43,6 +43,7 @@ mod dormir_ui;
 mod biblioteca_ui;
 mod inicio_ui;
 mod integracao;
+mod layout;
 mod listas;
 mod mini;
 mod mola;
@@ -93,6 +94,10 @@ fn main() {
     let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
     if let Some(a) = tokens::recarregar(motor.config().interface.tamanho_texto) {
+        pacote::avisar(a);
+    }
+    // R7.13: o layout.toml do pacote (posição, ordem e presença das peças)
+    for a in layout::recarregar() {
         pacote::avisar(a);
     }
     let tela = arg("--tela").and_then(|t| app::Tela::de_chave(&t));

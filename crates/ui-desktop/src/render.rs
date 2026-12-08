@@ -697,18 +697,25 @@ impl Casca {
             .interface
             .botao_parar
             .then(|| self.botao_icone("parar", "square", 15.0, false, tr!("Parar"), v, cx, Acao::Parar));
+        // R7.13: a ordem e a presença dos controles vêm do layout
+        let lay = crate::layout::atual();
+        let mut pecas_ctl: Vec<(&str, AnyElement)> = vec![
+            ("aleatorio", b_alea.into_any_element()),
+            ("anterior", b_ant.into_any_element()),
+            ("tocar", play.into_any_element()),
+            ("proxima", b_prox.into_any_element()),
+            ("repetir", b_rep.into_any_element()),
+        ];
+        if let Some(b) = b_parar {
+            pecas_ctl.push(("parar", b.into_any_element()));
+        }
         let controles = div()
             .w_full()
             .flex()
             .items_center()
             .justify_center()
             .gap(px(6.0))
-            .child(b_alea)
-            .child(b_ant)
-            .child(play)
-            .when_some(b_parar, |d, b| d.child(b))
-            .child(b_prox)
-            .child(b_rep);
+            .children(ordenar_pecas(&lay.controles, pecas_ctl));
 
         // linha do tempo: a forma de onda da faixa quando a análise já chegou; senão, a linha (ou a senoide)
         let hb = self
@@ -1020,23 +1027,36 @@ impl Casca {
             cx,
             if no_tocando { Acao::Voltar } else { Acao::Ir(Tela::Tocando) },
         );
+        let mut pecas_acao: Vec<(&str, AnyElement)> = Vec::new();
+        if let Some(s) = selo {
+            pecas_acao.push(("selo", s.into_any_element()));
+        }
+        if let Some(c) = amei {
+            pecas_acao.push(("amei", div().ml(px(6.0)).child(c).into_any_element()));
+        }
+        pecas_acao.push(("playlist", b_playlist.into_any_element()));
+        if let Some(b) = b_radio {
+            pecas_acao.push(("radio", b.into_any_element()));
+        }
+        if let Some(b) = b_letra {
+            pecas_acao.push(("letra", b.into_any_element()));
+        }
+        pecas_acao.push(("fila", b_fila.into_any_element()));
+        pecas_acao.push(("dispositivos", b_disp.into_any_element()));
+        // o volume é o botão de mudo e a barrinha juntos
+        pecas_acao.push((
+            "volume",
+            div().flex().items_center().gap(px(4.0)).child(b_mudo).children(volume).into_any_element(),
+        ));
+        pecas_acao.push(("mais", b_mais.into_any_element()));
+        pecas_acao.push(("expandir", b_expandir.into_any_element()));
         let direita = div()
             .flex_none()
             .flex()
             .items_center()
             .justify_end()
             .gap(px(4.0))
-            .children(selo)
-            .when_some(amei, |d, c| d.child(div().ml(px(6.0)).child(c)))
-            .child(b_playlist)
-            .children(b_radio)
-            .children(b_letra)
-            .child(b_fila)
-            .child(b_disp)
-            .child(b_mudo)
-            .children(volume)
-            .child(b_mais)
-            .child(b_expandir);
+            .children(ordenar_pecas(&lay.acoes, pecas_acao));
 
         // a barra pega a cor da capa enquanto toca e volta ao cinza na pausa
         self.alvo("barra_cor", "gentle", if tocando { 1.0 } else { 0.0 });
@@ -1052,11 +1072,16 @@ impl Casca {
             .items_center()
             .gap(px(20.0))
             .bg(hsla(fundo))
-            .border_t_1()
+            .map(|d| if lay.barra_em_cima { d.border_b_1() } else { d.border_t_1() })
             .border_color(hsla(com_alfa(cor::misturar(v.p.outline, v.acento, 0.4 * k), 0.7)))
-            .child(esquerda)
-            .child(centro)
-            .child(direita)
+            .children(ordenar_pecas(
+                &lay.zonas,
+                vec![
+                    ("controles", esquerda.into_any_element()),
+                    ("faixa", centro.into_any_element()),
+                    ("acoes", direita.into_any_element()),
+                ],
+            ))
     }
 
     /// A letra flutuante (R7.3): um cartão sobre a barra, à direita, com a linha que toca e as vizinhas.
@@ -1644,7 +1669,10 @@ impl Render for Casca {
 
         let vp = window.viewport_size();
         let (largura, altura) = (f32::from(vp.width), f32::from(vp.height));
-        let area_l = largura - lateral::LARGURA_LATERAL_BIB - 24.0;
+        // R7.13: o pacote de layout diz de que lado fica a lateral (ou se some) e onde vai a barra
+        let lay = crate::layout::atual();
+        let com_lateral = lay.lateral != crate::layout::Lado::Oculta;
+        let area_l = largura - if com_lateral { lay.largura_lateral + 24.0 } else { 16.0 };
         let area_a = altura - ALTURA_BARRA - 40.0;
 
         // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
@@ -1654,7 +1682,9 @@ impl Render for Casca {
             .relative()
             .flex_1()
             .h_full()
-            .mr(px(8.0))
+            .when(lay.lateral != crate::layout::Lado::Esquerda, |d| d.ml(px(8.0)))
+            .when(lay.lateral != crate::layout::Lado::Direita, |d| d.mr(px(8.0)))
+            .when(lay.barra_em_cima, |d| d.mt(px(8.0)))
             .mb(px(8.0))
             .rounded(px(t().raio.large))
             .bg(v.sup())
@@ -1745,7 +1775,7 @@ impl Render for Casca {
             TitleBar::new().child(conteudo_titulo).into_any_element()
         };
 
-        let lateral = self.lateral_biblioteca(&v, cx);
+        let lateral = com_lateral.then(|| self.lateral_biblioteca(&v, cx));
         let barra = self.barra(&v, largura, cx);
         let paleta = self.paleta_vista(&v, cx);
         let aviso = self.aviso_vista(&v);
@@ -1992,9 +2022,12 @@ impl Render for Casca {
             }))
             .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
             .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
-            .child(barra_titulo)
-            .child(div().flex_1().min_h_0().flex().child(lateral).child(conteudo))
-            .child(barra);
+            .child(barra_titulo);
+        let meio = match lay.lateral {
+            crate::layout::Lado::Direita => div().flex_1().min_h_0().flex().child(conteudo).children(lateral),
+            _ => div().flex_1().min_h_0().flex().children(lateral).child(conteudo),
+        };
+        raiz = if lay.barra_em_cima { raiz.child(barra).child(meio) } else { raiz.child(meio).child(barra) };
         if let Some(c) = self.cartao_letra(&v, cx) {
             raiz = raiz.child(c);
         }
@@ -2083,4 +2116,15 @@ mod testes_a11y {
         assert_eq!(super::separar_atalho("Tocar (Espaço)"), ("Tocar".into(), Some("Espaço".into())));
         assert_eq!(super::separar_atalho("Fila"), ("Fila".into(), None));
     }
+}
+
+/// R7.13: as peças com nome na ordem do layout; as que não estão na lista ficam de fora.
+fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> Vec<AnyElement> {
+    let mut out = Vec::with_capacity(ordem.len());
+    for nome in ordem {
+        if let Some(i) = pecas.iter().position(|(n, _)| n == nome) {
+            out.push(pecas.swap_remove(i).1);
+        }
+    }
+    out
 }

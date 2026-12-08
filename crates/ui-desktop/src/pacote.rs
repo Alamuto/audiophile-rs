@@ -6,6 +6,7 @@
 //!   tokens.toml        só as chaves que mudam (mesmo formato de design/tokens.toml)
 //!   icones/<nome>.svg  substitui o ícone de mesmo nome
 //!   fontes/*.ttf|otf   fontes do pacote; `type.family` no tokens.toml diz qual família usar
+//!   layout.toml        posição, ordem e presença das peças (R7.13, `crate::layout`)
 //! ```
 //!
 //! Um pacote quebrado nunca impede o app de abrir: o que não carrega volta ao padrão, com um aviso.
@@ -107,8 +108,16 @@ pub fn info(d: &Path) -> Info {
         erro: None,
     };
     let Ok(texto) = std::fs::read_to_string(d.join("tokens.toml")) else {
-        if i.icones == 0 && i.fontes == 0 {
-            i.erro = Some(tr!("Pasta vazia: falta o tokens.toml").into());
+        // R7.13: um pacote só de layout também vale
+        if let Ok(l) = std::fs::read_to_string(d.join("layout.toml")) {
+            if let Some(a) = crate::layout::ler(&l).1.into_iter().next() {
+                i.erro = Some(a);
+            }
+            if i.descricao.is_empty() {
+                i.descricao = tr!("Só layout").into();
+            }
+        } else if i.icones == 0 && i.fontes == 0 {
+            i.erro = Some(tr!("Pasta vazia: falta o tokens.toml ou o layout.toml").into());
         }
         return i;
     };
@@ -125,6 +134,11 @@ pub fn info(d: &Path) -> Info {
     match crate::tokens::com_pacote(&texto) {
         Ok(t) => i.amostra = Some(amostra_de(&t)),
         Err(e) => i.erro = Some(erro_legivel(&e)),
+    }
+    if i.erro.is_none()
+        && let Ok(l) = std::fs::read_to_string(d.join("layout.toml"))
+    {
+        i.erro = crate::layout::ler(&l).1.into_iter().next();
     }
     i
 }
@@ -189,6 +203,7 @@ pub fn criar_exemplo(temas: &Path) -> std::io::Result<PathBuf> {
     std::fs::create_dir_all(d.join("icones"))?;
     std::fs::create_dir_all(d.join("fontes"))?;
     std::fs::write(d.join("tokens.toml"), EXEMPLO)?;
+    std::fs::write(d.join("layout.toml"), crate::layout::EXEMPLO)?;
     Ok(d)
 }
 

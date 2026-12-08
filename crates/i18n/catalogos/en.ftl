@@ -3081,6 +3081,34 @@ t-045a2d05 = “{ $a0 }” in Loved
 # tr: “{a0}” removed from Loved
 t-d8971ee6 = “{ $a0 }” removed from Loved
 
+# pt: No layout.toml, o valor de {n} não serve; ficou o padrão.
+# tr: In layout.toml, the value of {n} does not work; the default was kept.
+t-5d14f93e = In layout.toml, the value of { $n } does not work; the default was kept.
+
+# pt: No layout.toml, {n} não existe; foi ignorado.
+# tr: In layout.toml, {n} does not exist; it was ignored.
+t-402a8d79 = In layout.toml, { $n } does not exist; it was ignored.
+
+# pt: No layout.toml, {n} tem a peça “{p}”, que não existe (as que existem: {k}).
+# tr: In layout.toml, {n} has the piece “{p}”, which does not exist (the ones that do: {k}).
+t-ffe3838a = In layout.toml, { $n } has the piece “{ $p }”, which does not exist (the ones that do: { $k }).
+
+# pt: No layout.toml, {s} deveria ser uma seção [{s}].
+# tr: In layout.toml, {s} should be a [{s}] section.
+t-ecc4b370 = In layout.toml, { $s } should be a [{ $s }] section.
+
+# pt: Não deu para ler o layout.toml: {e}
+# tr: Couldn't read layout.toml: {e}
+t-75463837 = Couldn't read layout.toml: { $e }
+
+# pt: O layout.toml tem um erro na linha {n}; usando o layout padrão.
+# tr: layout.toml has an error on line {n}; using the default layout.
+t-3676beff = layout.toml has an error on line { $n }; using the default layout.
+
+# pt: O layout.toml tem um erro; usando o layout padrão.
+# tr: layout.toml has an error; using the default layout.
+t-685116b6 = layout.toml has an error; using the default layout.
+
 # pt:  (e mais {a0})
 # tr:  (and {a0} more)
 t-c66410a4 = {""} (and { $a0 } more)
@@ -3317,9 +3345,13 @@ t-558e0bc7 = Write error in tokens.toml: { $a0 }
 # tr: Theme pack {a0} wasn't found; using the default.
 t-18594b81 = Theme pack { $a0 } wasn't found; using the default.
 
-# pt: Pasta vazia: falta o tokens.toml
-# tr: Empty folder: tokens.toml is missing
-t-c481443e = Empty folder: tokens.toml is missing
+# pt: Pasta vazia: falta o tokens.toml ou o layout.toml
+# tr: Empty folder: tokens.toml or layout.toml is missing
+t-ba9db337 = Empty folder: tokens.toml or layout.toml is missing
+
+# pt: Só layout
+# tr: Layout only
+t-dd958f26 = Layout only
 
 # pt: Texto sem contraste no tema {nome}
 # tr: Text without contrast in the {nome} theme
@@ -4581,9 +4613,9 @@ t-aade2445 = Colors, fonts and icons from a folder in themes/. Switches right aw
 # tr: Cover Art Archive download covers
 t-86dab78a = Cover Art Archive download covers
 
-# pt: Cria um tokens.toml comentado e abre; salve e o app aplica na hora
-# tr: Creates a commented tokens.toml and opens it; save and the app applies it right away
-t-fde16295 = Creates a commented tokens.toml and opens it; save and the app applies it right away
+# pt: Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora
+# tr: Creates a commented tokens.toml (colors, fonts) and layout.toml (where pieces go); save and the app applies it right away
+t-9aba0d82 = Creates a commented tokens.toml (colors, fonts) and layout.toml (where pieces go); save and the app applies it right away
 
 # pt: Criar um pacote
 # tr: Create a pack

@@ -1244,7 +1244,7 @@ impl Casca {
             "cfg_pacote_fazer",
             "file-pen",
             tr!("Fazer o seu"),
-            tr!("Cria um tokens.toml comentado e abre; salve e o app aplica na hora"),
+            tr!("Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora"),
             Some(botoes.into_any_element()),
             None,
             v,

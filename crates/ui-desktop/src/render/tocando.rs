@@ -241,16 +241,24 @@ impl Casca {
                     .child(div().mt(px(14.0)).child(self.caminho_do_sinal(&a, v))),
             );
 
+        // R7.13: o pacote de layout põe a letra e a fila do outro lado, ou as tira
+        let lado = crate::layout::atual().painel_tocando;
+        if lado == crate::layout::Lado::Oculta {
+            return div().size_full().flex().justify_center().child(esquerda);
+        }
         let painel = self.painel_direito(v, util_a, cx);
-        div().size_full().flex().gap(px(40.0)).child(esquerda).child(
-            div()
-                .flex_1()
-                .min_w_0()
-                .h_full()
-                .opacity(suave(0.2, 1.0, p))
-                .ml(px(30.0 * (1.0 - p)))
-                .child(painel),
-        )
+        let painel = div()
+            .flex_1()
+            .min_w_0()
+            .h_full()
+            .opacity(suave(0.2, 1.0, p))
+            .ml(px(30.0 * (1.0 - p)))
+            .child(painel);
+        if lado == crate::layout::Lado::Esquerda {
+            div().size_full().flex().gap(px(40.0)).child(painel).child(esquerda)
+        } else {
+            div().size_full().flex().gap(px(40.0)).child(esquerda).child(painel)
+        }
     }
 
     /// Formato, taxa e as etapas do sinal até a placa, em fichas.
