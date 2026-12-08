@@ -19,7 +19,6 @@ import app.audiophile.tema.Tema
 import app.audiophile.tema.Tokens
 import app.audiophile.tocar.ServicoTocador
 import app.audiophile.ui.App
-import app.audiophile.ui.Aba
 import app.audiophile.ui.Tela
 import app.audiophile.ui.Ui
 import app.audiophile.ui.coresDaCapa
@@ -102,7 +101,7 @@ class Principal : ComponentActivity() {
         val dados = i.data
         when {
             dados?.scheme == "audiophile" -> {
-                Ui.pendente = { Ui.nav?.ir(Aba.Pc) }
+                Ui.pendente = { Ui.nav?.irPc() }
                 estado.pc.parear(dados.toString()) { erro -> Ui.avisar(erro ?: "Pareado. Agora permita este celular no PC.") }
             }
             i.action == "app.audiophile.EMBARALHAR" ->
@@ -114,7 +113,7 @@ class Principal : ComponentActivity() {
                 Ui.player = false
                 Ui.fila = false
                 Ui.acoes = null
-                Ui.pendente = { Ui.nav?.ir(Aba.Pc) }
+                Ui.pendente = { Ui.nav?.irPc() }
             }
             i.getBooleanExtra("abrir_player", false) -> Ui.player = true
         }

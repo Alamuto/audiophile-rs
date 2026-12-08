@@ -203,6 +203,17 @@ pub struct PlaylistInfo {
     pub modificada: i64,
 }
 
+/// R7.10: uma vez que você ouviu (o Histórico da aba Você).
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct Ouvida {
+    pub caminho: String,
+    pub titulo: String,
+    pub artistas: String,
+    /// segundos desde 1970
+    pub quando: i64,
+    pub tocado_ms: u64,
+}
+
 /// Uma linha de ranking das estatísticas.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct Contagem {
@@ -590,6 +601,14 @@ impl Biblioteca {
             }
         }
         Ok(v)
+    }
+
+    /// R7.10: as últimas `limite` vezes que algo tocou, da mais nova (com repetidas).
+    pub fn historico(&self, limite: u32) -> Result<Vec<Ouvida>, ErroBiblioteca> {
+        let h = self.banco.lock().unwrap().historico(limite as usize).map_err(falhou)?;
+        Ok(h.into_iter()
+            .map(|r| Ouvida { caminho: r.caminho, titulo: r.titulo, artistas: r.artistas, quando: r.quando, tocado_ms: r.tocado_ms })
+            .collect())
     }
 
     pub fn amar(&self, caminhos: Vec<String>, amada: bool) -> Result<u32, ErroBiblioteca> {

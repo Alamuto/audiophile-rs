@@ -117,30 +117,61 @@ impl Casca {
         (x, f32::from(tam.height) - 96.0)
     }
 
+    /// R7.10: o menu ⋯ da faixa atual, na ordem do dicionário (seção 4), a mesma da folha de ações do
+    /// celular: Amei, playlist, Salvar, a seguir, fila, Baixar (mandar para o celular), Rádio, Timer,
+    /// Ocultar, Compartilhar, álbum, artista, Créditos; depois o que é só do computador.
     fn menu_mais(&mut self, window: &Window) {
+        use crate::paginas_ui::AcaoPagina;
         let Some(a) = self.atual.clone() else { return };
         let radio = self.radio.is_some();
         let fi = self.indice_atual();
+        let caminho = a.caminho.clone();
+        let (_, amada) = self.avaliacao_de(&caminho);
+        let salva = self.id_salvos().is_some_and(|_| self.descobrir_salvas.contains(&caminho));
+        let oculta = self.oculta(&caminho);
+        let texto = if a.artistas.is_empty() { a.titulo.clone() } else { format!("{} — {}", a.titulo, a.artistas) };
         let mut itens = vec![
-            ItemSuspenso::novo("disc-3", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(a.id)),
             ItemSuspenso::novo(
-                "user-round",
-                "Ir para o artista",
-                Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
+                if amada { "heart-fill" } else { "heart" },
+                if amada { "Tirar do Amei" } else { "Amar" },
+                Acao::Lista(crate::listas::AcaoLista::Amar { caminhos: vec![caminho.clone()], amada: !amada }),
             ),
-            ItemSuspenso::novo("radio-tower", if radio { "Desligar a rádio" } else { "Começar rádio" }, Acao::Barra(AcaoBarra::Radio)),
-            ItemSuspenso::novo("eye-off", "Ocultar faixa", Acao::Pagina(crate::paginas_ui::AcaoPagina::Ocultar(a.caminho.clone()))),
             ItemSuspenso::novo("list-plus", "Adicionar à playlist", Acao::Barra(AcaoBarra::Playlist)),
-            ItemSuspenso::novo("picture-in-picture-2", "Miniplayer", Acao::AlternarMini),
-            ItemSuspenso::novo("folder-open", "Mostrar na pasta", Acao::MostrarNaPasta(a.caminho.clone())),
         ];
         if let Some(fi) = fi {
-            itens.insert(0, ItemSuspenso::novo("file-music", "Ver a faixa", Acao::Pagina(crate::paginas_ui::AcaoPagina::AbrirFaixa(fi))));
+            itens.push(ItemSuspenso::novo(if salva { "bookmark-check" } else { "bookmark" }, if salva { "Salva em Salvos" } else { "Salvar" }, Acao::Pagina(AcaoPagina::Salvar(vec![fi]))));
         }
+        itens.push(ItemSuspenso::novo("list-start", "Tocar a seguir", Acao::TocarEmSeguida(vec![a.id])));
+        itens.push(ItemSuspenso::novo("list-end", "Adicionar à fila", Acao::AdicionarAFila(vec![a.id])));
+        itens.push(ItemSuspenso::novo("smartphone", "Mandar para o celular", Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()]))));
+        itens.push(ItemSuspenso::novo("radio-tower", if radio { "Desligar a rádio" } else { "Começar rádio" }, Acao::Barra(AcaoBarra::Radio)));
         if radio {
-            itens.insert(4, ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
+            itens.push(ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
         }
+        itens.push(ItemSuspenso::novo("timer", self.rotulo_dormir(), Acao::MenuDormir));
+        itens.push(ItemSuspenso::novo(if oculta { "eye" } else { "eye-off" }, if oculta { "Mostrar a faixa de novo" } else { "Ocultar faixa" }, Acao::Pagina(AcaoPagina::Ocultar(caminho.clone()))));
+        itens.push(ItemSuspenso::novo("share-2", "Compartilhar", Acao::Copiar(texto)));
+        itens.push(ItemSuspenso::novo("disc-3", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(a.id)));
+        itens.push(ItemSuspenso::novo(
+            "user-round",
+            "Ir para o artista",
+            Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
+        ));
+        if let Some(fi) = fi {
+            itens.push(ItemSuspenso::novo("file-music", "Créditos", Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+        }
+        itens.push(ItemSuspenso::novo("picture-in-picture-2", "Miniplayer", Acao::AlternarMini));
+        itens.push(ItemSuspenso::novo("folder-open", "Mostrar na pasta", Acao::MostrarNaPasta(caminho)));
         let largura = 260.0;
+        let (x, y) = self.canto_da_barra(window, largura);
+        let n = itens.len() as f32;
+        self.abrir_suspenso(itens, x, y - 44.0 * n, largura);
+    }
+
+    /// R7.10: o submenu do timer para dormir, no mesmo canto da barra.
+    pub fn menu_dormir(&mut self, window: &Window) {
+        let itens = self.itens_dormir();
+        let largura = 240.0;
         let (x, y) = self.canto_da_barra(window, largura);
         let n = itens.len() as f32;
         self.abrir_suspenso(itens, x, y - 44.0 * n, largura);

@@ -88,6 +88,8 @@ class Preferencias(ctx: Context) {
     var modoCapas by enum("modo_capas", ModoCapas.Qualidade) // cover_mode
     /** Fichas da biblioteca, na ordem; as que não estão ficam escondidas (home_tabs). */
     var abas by lista("abas", listOf("Albuns", "Artistas", "Faixas", "Generos", "Playlists"))
+    /** R7.10: o nome deste aparelho (perfil da aba Você; vazio: o modelo do celular). */
+    var nomeAparelho by texto("nome_aparelho", "")
     /** R7.9: o que fica fixado no topo da biblioteca, na ordem (chaves de `Fixar`). */
     var fixados by lista("fixados", emptyList())
     var esconderColaboradores by bool("esconder_colaboradores", true) // hide_collaborators

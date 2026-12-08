@@ -371,6 +371,22 @@ impl Casca {
             }
             return;
         }
+        // R7.10: o menu ⋯ de uma faixa (na ordem do dicionário), a página com a nova playlist digitada
+        // ali dentro e o timer para dormir ligado no menu da barra
+        if qual == "menu_faixa" || qual == "menu_nova" {
+            self.menu_da_faixa(0, Vec::new(), 760.0, 160.0);
+            if qual == "menu_nova" {
+                self.executar(&l(AcaoLista::PaginaDoMenu(true)), window, cx);
+                self.executar(&l(AcaoLista::NovaNoMenu), window, cx);
+                self.nome_lista.update(cx, |s, cx| s.set_value("Para a estrada", window, cx));
+            }
+            return;
+        }
+        if qual == "menu_dormir" {
+            self.escolher_dormir(crate::dormir_ui::EscolhaDormir::Minutos(30));
+            self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Mais), window, cx);
+            return;
+        }
         if qual == "letra_flut" {
             self.letra_flutuante = true;
             return;
@@ -2195,7 +2211,8 @@ impl Casca {
             return None;
         }
         let atual = self.listas.filtro.clone();
-        let mut opcoes: Vec<(Option<(Campo, String)>, String, Option<&'static str>)> = vec![(None, "Todas".into(), None)];
+        type Opcao = (Option<(Campo, String)>, String, Option<&'static str>);
+        let mut opcoes: Vec<Opcao> = vec![(None, "Todas".into(), None)];
         for (campo, valor, _) in self.listas.facetas.clone() {
             let ic = if campo == Campo::Genero { "tag" } else { "mic-vocal" };
             opcoes.push((Some((campo, valor.clone())), valor, Some(ic)));

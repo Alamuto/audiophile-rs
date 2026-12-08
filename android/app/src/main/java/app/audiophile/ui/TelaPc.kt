@@ -94,6 +94,7 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Modifier.windowInsetsPadding(WindowInsets.statusBars).fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x2, top = Tokens.x5, bottom = Tokens.x2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
                 Texto("PC", Tokens.tipoTitle1, modifier = Modifier.weight(1f))
                 if (pc.pareado) {
                     BotaoIcone(Icones.refreshCw, "Atualizar") {

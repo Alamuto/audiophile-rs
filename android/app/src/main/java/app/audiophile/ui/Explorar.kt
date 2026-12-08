@@ -230,7 +230,7 @@ fun CartaoPedirAoPc(termo: String, nav: Navegacao) {
         Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x4).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)
             .toque(0.98f, "Pedir ao PC") {
                 Ui.pedirAoPc = termo
-                nav.ir(Aba.Pc)
+                nav.irPc()
             }.padding(Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {

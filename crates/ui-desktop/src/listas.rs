@@ -81,6 +81,9 @@ pub enum AcaoLista {
     },
     /// o menu de contexto mostra a lista "Adicionar à playlist"
     PaginaDoMenu(bool),
+    /// R7.10: "+ Nova playlist" vira um campo dentro do menu (digita e cria, sem sair dele)
+    NovaNoMenu,
+    CriarNoMenu,
     ExportarAvaliacoes,
     ImportarAvaliacoes,
     /// botão principal do diálogo aberto (ou Enter)
@@ -267,6 +270,8 @@ pub struct Listas {
     pub destaque: Option<(i64, Instant)>,
     /// estrela sob o mouse: (peça, nota que o clique daria)
     pub hover_estrela: Option<(gpui_kit::SharedString, u32)>,
+    /// R7.10: o menu de contexto está com o campo de nova playlist aberto
+    pub nova_no_menu: bool,
     /// R7.9: filtro da lista inteligente aberta (campo, valor)
     pub filtro: Option<(Campo, String)>,
     /// R7.9: os artistas e gêneros que mais aparecem na lista aberta (sem filtro), para as fichas
@@ -824,6 +829,7 @@ impl Casca {
     pub(crate) fn fechar_menu_ctx(&mut self) {
         self.menu = None;
         self.listas.pagina_menu = false;
+        self.listas.nova_no_menu = false;
         self.alvo("menu_ctx", "snappy", 0.0);
     }
 
@@ -1098,6 +1104,37 @@ impl Casca {
                 self.mola("menu_pagina", || crate::mola::Mola::de("snappy", 0.0))
                     .saltar_para(0.0);
                 self.alvo("menu_pagina", "snappy", 1.0);
+            }
+            AcaoLista::NovaNoMenu => {
+                self.listas.nova_no_menu = true;
+                self.nome_lista.update(cx, |s, cx| {
+                    s.set_value("", window, cx);
+                    s.focus(window, cx);
+                });
+            }
+            AcaoLista::CriarNoMenu => {
+                let nome = self.nome_lista.read(cx).value().trim().to_owned();
+                let Some(m) = self.menu.clone() else { return };
+                if nome.is_empty() {
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let caminhos = self.caminhos_de_ids(&m.ids);
+                let r = self.motor.com_banco(|b| {
+                    let id = b.criar_playlist(&nome, None, "")?;
+                    b.adicionar_a_playlist(id, &caminhos, false)?;
+                    Ok(id)
+                });
+                self.fechar_menu_ctx();
+                match r {
+                    Ok(id) => {
+                        self.marcar_destaque(id);
+                        self.recarregar_listas();
+                        self.avisar(format!("Playlist “{nome}” criada com {}", plural_faixas(caminhos.len())), false);
+                        self.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                }
             }
             AcaoLista::ExportarAvaliacoes => self.exportar_avaliacoes(cx),
             AcaoLista::ImportarAvaliacoes => self.importar_avaliacoes(cx),

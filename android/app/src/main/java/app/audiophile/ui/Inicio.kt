@@ -355,7 +355,7 @@ private fun SeloPc(nav: Navegacao) {
             app.audiophile.Ligacao.Pendente, app.audiophile.Ligacao.Conectando -> Tokens.tomWarn
             else -> Tokens.tomError
         }
-    Box(Modifier.size(Tokens.alvoMin).toque(0.9f, "PC: ${pc.ligacao.rotulo}") { nav.ir(Aba.Pc) }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(Tokens.alvoMin).toque(0.9f, "PC: ${pc.ligacao.rotulo}") { nav.irPc() }, contentAlignment = Alignment.Center) {
         Icon(Icones.monitor, "PC: ${pc.ligacao.rotulo}", Modifier.size(22.dp), tint = cores.text)
         Box(Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 10.dp).size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(cor))
     }

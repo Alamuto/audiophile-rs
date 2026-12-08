@@ -23,7 +23,7 @@ ICONES = RAIZ / "crates/ui-desktop/assets/icons"
 
 # Os ícones que o app usa (o mesmo conjunto Lucide do desktop). Os de `CHEIOS` são preenchidos.
 USADOS = [
-    "house", "search", "library", "pin-off", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
+    "house", "search", "library", "pin-off", "circle-user-round", "copy", "megaphone", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
     "repeat-1", "heart", "heart-fill", "ellipsis", "chevron-down", "chevron-right", "chevron-left",
     "arrow-left", "x", "list-music", "disc-3", "user-round", "users", "music", "settings", "clock",
     "history", "sparkles", "folder-open", "refresh-cw", "monitor", "smartphone", "laptop",

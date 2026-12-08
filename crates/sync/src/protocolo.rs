@@ -183,6 +183,8 @@ pub enum Operacao {
     Playlists,
     /// O aparelho manda as playlists dele (a ponte de playlists).
     PlaylistsAparelho { dados: Value },
+    /// R7.10: os amigos do Soulseek do PC (só leitura, para a aba Você do celular).
+    Amigos,
 
     // ---- aparelhos ----
     /// `GET /v1/devices`: só o próprio PC.
@@ -264,6 +266,7 @@ impl Operacao {
             | JaTenho { .. }
             | Biblioteca { .. }
             | Faltando { .. }
+            | Amigos
             | Remocao => Acesso::Exige(Permission::Request),
             Tocar | Pausar | Proxima | Anterior | Volume { .. } | Tocando => {
                 Acesso::Exige(Permission::RemoteControl)
@@ -477,6 +480,9 @@ mod testes {
     fn acesso_por_operacao() {
         assert_eq!(Operacao::Saude.acesso(), Acesso::Livre);
         assert_eq!(Operacao::Eu.acesso(), Acesso::Conhecido);
+        assert_eq!(Operacao::Amigos.acesso(), Acesso::Exige(Permission::Request));
+        assert_eq!(serde_json::to_value(Operacao::Amigos).unwrap(), serde_json::json!({"op": "amigos"}));
+        assert!(!Operacao::Amigos.muda_algo());
         assert_eq!(Operacao::Estado.acesso(), Acesso::Exige(Permission::Request));
         assert_eq!(Operacao::Tocar.acesso(), Acesso::Exige(Permission::RemoteControl));
         assert_eq!(Operacao::Manifesto.acesso(), Acesso::Exige(Permission::Receive));

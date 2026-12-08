@@ -196,6 +196,14 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             object : Player.Listener {
                 override fun onEvents(p: Player, ev: Player.Events) = ler()
 
+                // R7.10: o timer "no fim da faixa" pausou: desliga
+                override fun onPlayWhenReadyChanged(tocar: Boolean, motivo: Int) {
+                    if (motivo == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && dormirFimDaFaixa) {
+                        dormirFimDaFaixa = false
+                        player.pauseAtEndOfMediaItems = false
+                    }
+                }
+
                 override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
                     contarSeTocou()
                     // R7.8: repetir só o bloco: a faixa que acabou era a última da sequência dele
@@ -369,6 +377,65 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     fun limparASeguir() {
         val n = player.mediaItemCount
         if (pos + 1 < n) player.removeMediaItems(pos + 1, n)
+    }
+
+    // ── R7.10: timer para dormir (o mesmo do computador) ──
+
+    /** Quando pausar (relógio, ms), ou `null`. */
+    var dormirAte by mutableStateOf<Long?>(null)
+        private set
+    var dormirFimDaFaixa by mutableStateOf(false)
+        private set
+    private var dormirJob: Job? = null
+
+    /** `null` desliga; `0` pausa no fim da faixa; senão, pausa daqui a tantos minutos. */
+    fun dormir(minutos: Int?) {
+        dormirJob?.cancel()
+        dormirAte = null
+        dormirFimDaFaixa = false
+        player.pauseAtEndOfMediaItems = false
+        when {
+            minutos == null -> Unit
+            minutos == 0 -> {
+                dormirFimDaFaixa = true
+                player.pauseAtEndOfMediaItems = true
+            }
+            else -> {
+                val ate = System.currentTimeMillis() + minutos * 60_000L
+                dormirAte = ate
+                dormirJob = e.escopo.launch {
+                    while (isActive) {
+                        val falta = ate - System.currentTimeMillis()
+                        if (falta <= 0) break
+                        delay(min(falta, 1_000L))
+                    }
+                    if (isActive) {
+                        player.pause()
+                        dormirAte = null
+                    }
+                }
+            }
+        }
+    }
+
+    /** "Timer para dormir · 23 min" / "· fim da faixa" (para o menu). */
+    fun rotuloDormir(): String? =
+        when {
+            dormirFimDaFaixa -> "no fim da faixa"
+            dormirAte != null -> "${((dormirAte!! - System.currentTimeMillis()) / 60_000L + 1).coerceAtLeast(1)} min"
+            else -> null
+        }
+
+    /** R7.10: rádio da faixa `i`: ela e as parecidas (sem as ocultas), num bloco "Rádio de …". */
+    fun radio(i: Int) {
+        val c = e.colecao ?: return
+        val b = e.bib ?: return
+        e.escopo.launch {
+            val p = withContext(Dispatchers.IO) { runCatching { b.parecidas(i.toUInt(), 50u, 7u, emptyList()) }.getOrDefault(emptyList()) }
+                .map { it.toInt() }
+                .filter { it != i && c.faixas[it].caminho !in prefs.faixasOcultas }
+            tocar(listOf(i) + p, 0, de = Origem("Tocando da rádio", "Rádio de ${c.faixas[i].titulo}"))
+        }
     }
 
     // ── controles ──

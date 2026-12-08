@@ -73,7 +73,7 @@ enum class Aba(val rotulo: String, val icone: ImageVector) {
     Descobrir("Descobrir", Icones.compass),
     Buscar("Buscar", Icones.search),
     Biblioteca("Sua biblioteca", Icones.library),
-    Pc("PC", Icones.monitor),
+    Voce("Você", Icones.circleUserRound),
 }
 
 sealed interface Tela {
@@ -104,6 +104,13 @@ sealed interface Tela {
     data class Faltando(val artista: String) : Tela
 
     data object LerQr : Tela
+
+    /** R7.10: o PC mora dentro da aba Você. */
+    data object Pc : Tela
+
+    data object Historico : Tela
+
+    data object Novidades : Tela
 }
 
 /** Uma pilha de telas por aba, como no Spotify: trocar de aba não perde onde você estava. */
@@ -137,6 +144,15 @@ class Navegacao {
         // tocar de novo na aba em que já está volta ao começo dela
         if (a == aba) pilhas.getValue(a).let { while (it.size > 1) it.removeAt(it.lastIndex) } else aba = a
         ultima++
+    }
+
+    /** R7.10: o PC fica dentro da aba Você (abre a tela dele por cima, se já não estiver). */
+    fun irPc() {
+        if (aba != Aba.Voce) {
+            aba = Aba.Voce
+            ultima++
+        }
+        if (topo != Tela.Pc) abrir(Tela.Pc)
     }
 }
 
@@ -185,7 +201,7 @@ fun App() {
                                 Aba.Descobrir -> TelaDescobrir(c, nav, pad)
                                 Aba.Buscar -> TelaBuscar(c, nav, pad)
                                 Aba.Biblioteca -> TelaBiblioteca(c, nav, pad)
-                                Aba.Pc -> TelaPc(c, nav, pad)
+                                Aba.Voce -> TelaVoce(c, nav, pad)
                             }
                         is Tela.Album -> TelaAlbum(c, tela.i, nav, pad)
                         is Tela.Artista -> TelaArtista(c, tela.i, nav, pad)
@@ -199,6 +215,9 @@ fun App() {
                         is Tela.Pedido -> TelaPedido(tela.id, nav, pad)
                         is Tela.Faltando -> TelaFaltando(tela.artista, nav, pad)
                         Tela.LerQr -> TelaLerQr(nav)
+                        Tela.Pc -> TelaPc(c, nav, pad)
+                        Tela.Historico -> TelaHistorico(c, nav, pad)
+                        Tela.Novidades -> TelaNovidades(nav, pad)
                     }
                 }
             }

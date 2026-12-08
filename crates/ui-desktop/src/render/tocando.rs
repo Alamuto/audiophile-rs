@@ -1332,18 +1332,17 @@ impl Casca {
 
         // (ícone, rótulo, ação, fecha o menu, separador antes, seta à direita)
         let mut itens: Vec<(&'static str, String, Acao, bool, bool, bool)> = Vec::new();
-        if pagina {
+        if pagina && !self.listas.nova_no_menu {
             itens.push((
                 "list-plus",
-                "Nova playlist…".into(),
-                Acao::Lista(AcaoLista::NovaPlaylist {
-                    pasta: None,
-                    caminhos: caminhos.clone(),
-                }),
+                "Nova playlist".into(),
+                Acao::Lista(AcaoLista::NovaNoMenu),
                 false,
                 false,
                 false,
             ));
+        }
+        if pagina {
             let mut pls: Vec<(String, String, i64)> = self
                 .listas
                 .playlists
@@ -1390,22 +1389,13 @@ impl Casca {
                 false,
                 false,
             ));
-            itens.push((
-                "list-start",
-                "Tocar a seguir".into(),
-                Acao::TocarEmSeguida(m.ids.clone()),
-                true,
-                false,
-                false,
-            ));
-            itens.push((
-                "list-end",
-                "Adicionar ao fim da fila".into(),
-                Acao::AdicionarAFila(m.ids.clone()),
-                true,
-                false,
-                false,
-            ));
+            // R7.10: a ordem do dicionário (seção 4), a mesma da folha de ações do celular (o Amei é a
+            // linha de estrelas e coração lá em cima; "Tocar" fica antes, porque no computador o menu
+            // de contexto é o jeito de tocar uma seleção)
+            use crate::paginas_ui::AcaoPagina;
+            let fis: Vec<usize> = m.ids.iter().filter_map(|id| self.por_id.get(id).copied()).collect();
+            let uma = m.ids.len() == 1;
+            let item = |icone: &'static str, rotulo: String, acao: Acao| (icone, rotulo, acao, true, false, false);
             if !caminhos.is_empty() {
                 itens.push((
                     "list-plus",
@@ -1416,50 +1406,64 @@ impl Casca {
                     true,
                 ));
             }
-            if !m.posicoes.is_empty() {
-                itens.push((
-                    "circle-minus",
-                    "Tirar desta playlist".into(),
-                    Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())),
-                    true,
-                    caminhos.is_empty(),
-                    false,
+            if !fis.is_empty() && fis.len() == m.ids.len() {
+                let salvas = self.id_salvos().is_some() && caminhos.iter().all(|c| self.descobrir_salvas.contains(c));
+                itens.push(item(
+                    if salvas { "bookmark-check" } else { "bookmark" },
+                    if salvas { "Salva em Salvos".into() } else { "Salvar".into() },
+                    Acao::Pagina(AcaoPagina::Salvar(fis.clone())),
                 ));
             }
+            itens.push(item("list-start", "Tocar a seguir".into(), Acao::TocarEmSeguida(m.ids.clone())));
+            itens.push(item("list-end", "Adicionar à fila".into(), Acao::AdicionarAFila(m.ids.clone())));
+            if !caminhos.is_empty() {
+                itens.push(item("smartphone", "Mandar para o celular".into(), Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone()))));
+            }
+            if uma && let Some(&fi) = fis.first() {
+                itens.push(item("radio-tower", "Começar rádio".into(), Acao::Pagina(AcaoPagina::Radio(fi))));
+            }
+            itens.push((
+                "timer",
+                self.rotulo_dormir(),
+                Acao::MenuDormir,
+                true,
+                false,
+                false,
+            ));
+            if uma && let Some(c) = m.caminho.clone() {
+                let oculta = self.oculta(&c);
+                itens.push(item(
+                    if oculta { "eye" } else { "eye-off" },
+                    if oculta { "Mostrar a faixa de novo".into() } else { "Ocultar faixa".into() },
+                    Acao::Pagina(AcaoPagina::Ocultar(c)),
+                ));
+                let texto = match m.artista.as_deref().filter(|a| !a.is_empty()) {
+                    Some(a) => format!("{} — {a}", m.titulo),
+                    None => m.titulo.clone(),
+                };
+                itens.push(item("share-2", "Compartilhar".into(), Acao::Copiar(texto)));
+            }
+            if let Some(id) = m.faixa {
+                itens.push(item("disc-3", "Ir para o álbum".into(), Acao::AbrirAlbumDaFaixa(id)));
+            }
+            if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
+                itens.push(item("user-round", "Ir para o artista".into(), Acao::AbrirArtistaDoNome(a)));
+            }
+            if uma && let Some(&fi) = fis.first() {
+                itens.push(item("file-music", "Créditos".into(), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+            }
+            // o que é só do computador, num grupo à parte
             let mut primeiro = true;
             let mut ir =
                 |icone, rotulo: &str, acao: Acao, itens: &mut Vec<(&'static str, String, Acao, bool, bool, bool)>| {
                     itens.push((icone, rotulo.to_owned(), acao, true, primeiro, false));
                     primeiro = false;
                 };
-            if let Some(id) = m.faixa {
-                ir("disc-album", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(id), &mut itens);
-            }
-            if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
-                ir(
-                    "user-round",
-                    "Ir para o artista",
-                    Acao::AbrirArtistaDoNome(a),
-                    &mut itens,
-                );
+            if !m.posicoes.is_empty() {
+                ir("circle-minus", "Tirar desta playlist", Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())), &mut itens);
             }
             if let Some(c) = m.caminho.clone() {
                 ir("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c), &mut itens);
-            }
-            // R7.7: a página da faixa e esconder (só no menu de uma faixa)
-            if m.ids.len() == 1
-                && let (Some(id), Some(c)) = (m.faixa, m.caminho.clone())
-                && let Some(&fi) = self.por_id.get(&id)
-            {
-                use crate::paginas_ui::AcaoPagina;
-                ir("file-music", "Ver a faixa", Acao::Pagina(AcaoPagina::AbrirFaixa(fi)), &mut itens);
-                let oculta = self.oculta(&c);
-                ir(
-                    if oculta { "eye" } else { "eye-off" },
-                    if oculta { "Mostrar a faixa de novo" } else { "Ocultar faixa" },
-                    Acao::Pagina(AcaoPagina::Ocultar(c)),
-                    &mut itens,
-                );
             }
             // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
             let mut albuns: Vec<usize> = Vec::new();
@@ -1510,7 +1514,11 @@ impl Casca {
         let seps = itens.iter().filter(|x| x.4).count() as f32;
         let alto_itens = itens.len() as f32 * ITEM + seps * 9.0;
         let max_itens = (altura - 160.0).max(200.0);
-        let alto = 44.0 + alto_itens.min(max_itens) + 12.0 + if avaliacao.is_some() { 46.0 } else { 0.0 };
+        let alto = 44.0
+            + alto_itens.min(max_itens)
+            + 12.0
+            + if avaliacao.is_some() { 46.0 } else { 0.0 }
+            + if pagina && self.listas.nova_no_menu { 46.0 } else { 0.0 };
         let x = m.x.min(largura - W - 8.0).max(8.0);
         let y = if m.y + alto > altura - 8.0 {
             (m.y - alto).max(8.0)
@@ -1596,6 +1604,39 @@ impl Casca {
                     .justify_between()
                     .child(estrelas)
                     .child(coracao),
+            );
+        }
+        // R7.10: a nova playlist se digita aqui dentro (Enter ou "Criar")
+        if pagina && self.listas.nova_no_menu {
+            let h = self.v("hm_criar", 0.0);
+            let vazio = self.nome_lista.read(cx).value().trim().is_empty();
+            caixa = caixa.child(
+                div()
+                    .mx(px(4.0))
+                    .mb(px(6.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .child(div().flex_1().min_w_0().child(self.campo(&self.nome_lista.clone(), None, v)))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .id("menu_criar")
+                            .h(px(34.0))
+                            .px(px(12.0))
+                            .rounded(px(t().raio.small))
+                            .flex()
+                            .items_center()
+                            .font_weight(peso(600.0))
+                            .bg(if vazio { hsla(com_alfa(v.p.text, 0.06)) } else { hsla(cor::misturar(v.acento, v.p.text, 0.08 * h)) })
+                            .text_color(if vazio { v.tenue() } else { V::h(cor::sobre_ui(self.acento())) })
+                            .cursor_pointer()
+                            .child("Criar")
+                            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                                me.alvo("hm_criar", "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Lista(AcaoLista::CriarNoMenu), w, cx))),
+                    ),
             );
         }
         let mut lista = div()

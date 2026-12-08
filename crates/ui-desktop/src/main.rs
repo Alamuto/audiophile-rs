@@ -36,6 +36,7 @@ mod descobrir_ui;
 mod paginas_ui;
 mod esteira_ui;
 mod fila_ui;
+mod dormir_ui;
 mod biblioteca_ui;
 mod inicio_ui;
 mod integracao;

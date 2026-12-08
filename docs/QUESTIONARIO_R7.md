@@ -48,3 +48,11 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 26. **Fixados por ficha no celular.** ★ a) Cada ficha mostra só os fixados do tipo dela (como o Spotify). b) Os fixados sempre todos no topo, qualquer que seja a ficha.
 27. **Pastas e inteligentes no celular.** ★ a) Ficam só no PC por enquanto; o celular mostra as playlists comuns. b) Levar pastas e inteligentes para o celular (sincronizar as regras e calcular lá).
 28. **Reordenar fixados no celular.** ★ a) Botões subir/descer no modo Organizar (dá para usar com leitor de tela). b) Arrastar pela alça.
+
+## R7.10 Celular: abas e Você
+
+29. **Amigos no celular.** ★ a) Só a lista vinda do PC (nome, nota, visto há), sem conversar. b) Conversar pelo celular (o PC repassa as mensagens).
+30. **Editar o nome do aparelho.** ★ a) Muda o nome mostrado aqui e o usado no próximo pareamento (o PC guarda o antigo até lá). b) Mandar o novo nome ao PC na hora (precisa de operação nova).
+31. **"Tocar" no menu do PC.** ★ a) Fica no topo, antes da lista igual à do celular (no PC é o jeito de tocar uma seleção). b) Sai; só duplo clique e Enter tocam.
+32. **"Baixar" no celular.** ★ a) "Baixar versão melhor" (o PC procura e manda). b) Esconder no celular (a faixa já está nele).
+33. **Timer "no fim da faixa".** ★ a) Pausa no fim da faixa atual. b) Pausa no fim do bloco da fila (o álbum, a playlist).

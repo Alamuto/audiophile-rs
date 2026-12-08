@@ -62,7 +62,21 @@ fun acoesDaFaixa(c: Colecao, i: Int) {
     Ui.acoes = Alvo.Faixa(c.faixas[i].caminho)
 }
 
-private class Acao(val icone: ImageVector, val rotulo: String, val fazer: () -> Unit)
+/** Uma linha da folha; com `pagina`, abre uma segunda página (o timer para dormir) em vez de agir. */
+private class Acao(val icone: ImageVector, val rotulo: String, val sub: String? = null, val pagina: List<Acao>? = null, val marcada: Boolean = false, val fazer: () -> Unit = {})
+
+/**
+ * R7.10: o timer para dormir, igual ao do computador: 5, 15, 30, 45 e 60 minutos, no fim da faixa, e
+ * desligar quando está ligado.
+ */
+private fun paginaDormir(): List<Acao> {
+    val t = estado.tocador
+    val l = mutableListOf<Acao>()
+    for (m in listOf(5, 15, 30, 45, 60)) l += Acao(Icones.timer, "$m minutos") { t.dormir(m); Ui.avisar("Pausa em $m minutos") }
+    l += Acao(Icones.music, "No fim da faixa", marcada = t.dormirFimDaFaixa) { t.dormir(0); Ui.avisar("Pausa no fim da faixa") }
+    if (t.rotuloDormir() != null) l += Acao(Icones.x, "Desligar o timer") { t.dormir(null); Ui.avisar("Timer desligado") }
+    return l
+}
 
 /**
  * A folha de ações, como a do Spotify: cabeçalho com a capa, depois as ações. A mais: "pedir versão
@@ -90,20 +104,25 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             titulo = f.titulo
             sub = f.artistas.joinToString(", ")
             caminhos = listOf(f.caminho)
-            lista += Acao(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar") { estado.amar(caminhos, !f.amada) }
+            // R7.10: a mesma lista, na mesma ordem e com os mesmos ícones do menu ⋯ do computador
+            val salva = estado.playlists.firstOrNull { it.nome == SALVOS }?.faixas?.contains(f.caminho) == true
+            lista += Acao(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar do Amei" else "Amar") { estado.amar(caminhos, !f.amada) }
+            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) "Salva em Salvos" else "Salvar") { if (!salva) salvarNosSalvos(caminhos) }
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
+            if (pc.pareado) lista += Acao(Icones.download, "Baixar versão melhor", "o PC procura e manda") { pc.biblioteca("melhorar", al.artista, al.titulo) }
+            lista += Acao(Icones.radio, "Começar rádio") { t.radio(i); Ui.avisar("Rádio de ${f.titulo}") }
+            lista += Acao(Icones.timer, "Timer para dormir", t.rotuloDormir(), pagina = paginaDormir())
+            val oculta = f.caminho in estado.prefs.faixasOcultas
+            lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) "Mostrar a faixa de novo" else "Ocultar faixa") { alternarOculta(f.caminho) }
+            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
             lista += Acao(Icones.disc3, "Ir para o álbum") { Ui.player = false; Ui.nav?.abrir(Tela.Album(f.album.toInt())) }
             c.artistaPorNome[f.artistas.firstOrNull() ?: al.artista]?.let { a ->
                 lista += Acao(Icones.userRound, "Ir para o artista") { Ui.player = false; Ui.nav?.abrir(Tela.Artista(a)) }
             }
-            lista += Acao(Icones.fileMusic, "Ver a faixa") { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
-            lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
-            val oculta = f.caminho in estado.prefs.faixasOcultas
-            lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) "Mostrar a faixa de novo" else "Ocultar faixa") { alternarOculta(f.caminho) }
+            lista += Acao(Icones.fileMusic, "Créditos") { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
             lista += Acao(Icones.info, "Detalhes") { Ui.detalhes = f.caminho }
-            if (pc.pareado) lista += Acao(Icones.sparkles, "Pedir versão melhor ao PC") { pc.biblioteca("melhorar", al.artista, al.titulo) }
         }
         is Alvo.Album -> {
             val al = c.albuns.getOrNull(alvo.i) ?: return
@@ -118,10 +137,10 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(if (todas) Icones.heartFill else Icones.heart, if (todas) "Tirar todas das amadas" else "Amar todas") { estado.amar(caminhos, !todas) }
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("O álbum toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Álbum na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
             c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, "Ir para o artista") { Ui.nav?.abrir(Tela.Artista(a)) } }
             Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
-            lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
+            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
                 lista += Acao(Icones.sparkles, "Pedir versão melhor ao PC") { pc.biblioteca("melhorar", al.artista, al.titulo) }
                 lista += Acao(Icones.download, "Pedir as faixas que faltam") { pc.biblioteca("completar", al.artista, al.titulo) }
@@ -139,10 +158,10 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.shuffle, "Tocar embaralhado") { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
             Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
-            lista += Acao(Icones.externalLink, "Compartilhar") { compartilhar(ctx, a.nome) }
-            if (pc.pareado) lista += Acao(Icones.download, "Pedir ao PC o que falta dele") { Ui.nav?.let { it.ir(Aba.Pc); it.abrir(Tela.Faltando(a.nome)) } }
+            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, a.nome) }
+            if (pc.pareado) lista += Acao(Icones.download, "Pedir ao PC o que falta dele") { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
         }
         is Alvo.Playlist -> {
             val p = estado.playlists.firstOrNull { it.id == alvo.id } ?: return
@@ -173,10 +192,12 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             caminhos = alvo.caminhos
             lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
             lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar a uma playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
         }
     }
 
+    // a segunda página (o timer): o mesmo cabeçalho, as opções e "voltar"
+    var pagina by remember(alvo) { mutableStateOf<Pair<String, List<Acao>>?>(null) }
     Folha(fechar) {
         val view = LocalView.current
         Row(Modifier.padding(horizontal = Tokens.x4).padding(bottom = Tokens.x3), verticalAlignment = Alignment.CenterVertically) {
@@ -189,18 +210,38 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
         }
         Box(Modifier.fillMaxWidth().height(Tokens.tracoHairline).background(cores.outline))
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = Tokens.x6)) {
-            for (a in lista) {
+            val p = pagina
+            if (p != null) {
+                Row(
+                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, "Voltar") { view.tato(Tato.Tique); pagina = null }.padding(horizontal = Tokens.x4),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icones.chevronLeft, null, Modifier.size(22.dp), tint = cores.text)
+                    Spacer(Modifier.width(Tokens.x4))
+                    Texto(p.first, Tokens.tipoBody, peso = 600)
+                }
+            }
+            for (a in p?.second ?: lista) {
                 Row(
                     Modifier.fillMaxWidth().height(52.dp).toque(0.98f, a.rotulo) {
                         view.tato(Tato.Confirmar)
-                        fechar()
-                        a.fazer()
+                        if (a.pagina != null) {
+                            pagina = a.rotulo to a.pagina
+                        } else {
+                            fechar()
+                            a.fazer()
+                        }
                     }.padding(horizontal = Tokens.x4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(a.icone, null, Modifier.size(22.dp), tint = cores.textMuted)
+                    Icon(a.icone, null, Modifier.size(22.dp), tint = if (a.marcada) acento else cores.textMuted)
                     Spacer(Modifier.width(Tokens.x4))
-                    Texto(a.rotulo, Tokens.tipoBody)
+                    Texto(a.rotulo, Tokens.tipoBody, if (a.marcada) acento else cores.text, modifier = Modifier.weight(1f))
+                    if (a.sub != null) Texto(a.sub, Tokens.tipoCaption, if (a.pagina != null) acento else cores.textMuted)
+                    if (a.pagina != null) {
+                        Spacer(Modifier.width(Tokens.x2))
+                        Icon(Icones.chevronRight, null, Modifier.size(18.dp), tint = cores.textMuted)
+                    }
                 }
             }
         }
@@ -217,15 +258,52 @@ private fun compartilhar(ctx: android.content.Context, texto: String) {
 fun FolhaParaPlaylist(caminhos: List<String>) {
     val view = LocalView.current
     Folha({ Ui.paraPlaylist = null }) {
-        Texto("Adicionar a uma playlist", Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+        Texto("Adicionar à playlist", Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+        // R7.10: "+ Nova playlist" se digita aqui mesmo e cria na hora, sem sair do modal (nunca com o
+        // nome da música: começa vazio)
+        var criando by remember { mutableStateOf(false) }
+        var nome by remember { mutableStateOf("") }
+        val criar = {
+            val n = nome.trim()
+            if (n.isNotEmpty()) {
+                view.tato(Tato.Confirmar)
+                Ui.paraPlaylist = null
+                estado.playlist { it.criarPlaylist(n, caminhos); "Playlist “$n” criada com ${plural(caminhos.size, "faixa", "faixas")}" }
+            }
+        }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
             item {
-                LinhaSimples(Icones.listPlus, "Nova playlist", null) {
-                    Ui.paraPlaylist = null
-                    Ui.texto =
-                        PedidoTexto("Nova playlist", "", "Criar") { nome ->
-                            estado.playlist { it.criarPlaylist(nome, caminhos); "Playlist “$nome” criada" }
+                if (!criando) {
+                    LinhaSimples(Icones.listPlus, "Nova playlist", null) {
+                        view.tato(Tato.Tique)
+                        criando = true
+                    }
+                } else {
+                    val foco = remember { FocusRequester() }
+                    LaunchedEffect(Unit) { foco.requestFocus() }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icones.listPlus, null, Modifier.size(22.dp), tint = acento)
+                        Spacer(Modifier.width(Tokens.x3))
+                        Box(Modifier.weight(1f).clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3)) {
+                            if (nome.isEmpty()) Texto("Nome da playlist", Tokens.tipoBody, cores.textMuted)
+                            BasicTextField(
+                                nome,
+                                { nome = it },
+                                Modifier.fillMaxWidth().focusRequester(foco),
+                                textStyle = estilo(Tokens.tipoBody, cores.text),
+                                singleLine = true,
+                                cursorBrush = SolidColor(acento),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(onDone = { criar() }),
+                            )
                         }
+                        Spacer(Modifier.width(Tokens.x2))
+                        Box(
+                            Modifier.clip(RoundedCornerShape(50)).background(if (nome.isBlank()) cores.surfaceOverlay else acento).toque(0.95f, "Criar") { criar() }.padding(horizontal = Tokens.x4, vertical = Tokens.x2),
+                        ) {
+                            Texto("Criar", Tokens.tipoCallout, if (nome.isBlank()) cores.textMuted else LocalPaleta.current.sobreAcento, peso = 600)
+                        }
+                    }
                 }
             }
             items(estado.playlists, key = { it.id }) { p ->

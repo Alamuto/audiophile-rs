@@ -109,7 +109,21 @@ class Pc(private val ctx: Context, private val e: Estado) {
         ap?.let { return it }
         val a = abrirAparelho(pasta, RedeAparelho.INTERNET)
         ap = a
+        meuId = runCatching { a.id() }.getOrNull()
         return a
+    }
+
+    /** R7.10: o ID deste aparelho para o PC (o que o PC mostra em Aparelhos). */
+    var meuId by mutableStateOf<String?>(null)
+
+    /** R7.10: os amigos do Soulseek do PC e o seu nome lá (só leitura). */
+    var amigos by mutableStateOf<List<JSONObject>>(emptyList())
+    var usuarioSlsk by mutableStateOf("")
+
+    suspend fun lerAmigos() {
+        val r = runCatching { chamar(JSONObject().put("op", "amigos")) }.getOrNull() ?: return
+        usuarioSlsk = r.optString("user")
+        amigos = r.optJSONArray("friends")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } } ?: emptyList()
     }
 
     /** Quem sou eu para o PC; `true` se está permitido. */
@@ -222,10 +236,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** Pareia com o link do QR (`audiophile:parear?...`). */
     fun parear(link: String, aoTerminar: (String?) -> Unit) {
         e.escopo.launch {
-            val nome = Build.MODEL.ifBlank { "Celular" }
+            val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { "Celular" } }
             val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList()) }
             r.onSuccess {
                 ap = it.aparelho
+                meuId = runCatching { it.aparelho.id() }.getOrNull()
                 info = it.aparelho.pc()
                 ligacao = Ligacao.Pendente
                 // receber a música vem ligado no pareamento (questionário da R6, 14b); dá para desligar na aba PC

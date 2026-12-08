@@ -188,7 +188,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         secao("PC")
         item(key = "est") { Interruptor(Icones.chartBar, "Mandar estatísticas ao PC", "Contagens e amadas vão na sincronização (o PC junta com as dele)", p.enviarEstatisticas) { p.enviarEstatisticas = it } }
         item(key = "pls") { Interruptor(Icones.listMusic, "Mandar playlists ao PC", "As playlists daqui aparecem no PC", p.enviarPlaylists) { p.enviarPlaylists = it } }
-        item(key = "pc") { Opcao(Icones.monitor, "Pareamento e sincronização", estado.pc.info?.nome ?: "Nenhum PC") { nav.ir(Aba.Pc) } }
+        item(key = "pc") { Opcao(Icones.monitor, "Pareamento e sincronização", estado.pc.info?.nome ?: "Nenhum PC") { nav.irPc() } }
 
         secao("Interface")
         item(key = "tato") { Interruptor(Icones.smartphone, "Vibração ao tocar", "Toques curtos ao confirmar, arrastar e soltar", p.tato) { p.tato = it } }

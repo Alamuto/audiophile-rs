@@ -646,6 +646,15 @@ impl Hub for HubMotor {
                     "pending_confirmation": u.as_ref().and_then(|r| r.remocao.as_ref()).is_some_and(|r| r.retidos > 0),
                 }))
             }
+            Operacao::Amigos => {
+                let s = m.config().soulseek;
+                Ok(json!({
+                    "user": s.usuario,
+                    "friends": s.amigos.iter().map(|a| json!({
+                        "name": a.nome, "note": a.nota, "seen": a.visto, "country": a.pais, "trusted": a.confiavel,
+                    })).collect::<Vec<_>>(),
+                }))
+            }
             Operacao::Playlists => {
                 let u = m.curadoria_ultima();
                 Ok(json!({

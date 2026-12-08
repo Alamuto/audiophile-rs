@@ -281,6 +281,11 @@ pub enum Acao {
     AlternarCapaCheia,
     AlternarMini,
     SeguirLetra,
+    /// R7.10: o timer para dormir (escolha) e o submenu dele, perto da barra
+    Dormir(crate::dormir_ui::EscolhaDormir),
+    MenuDormir,
+    /// R7.10: copia um texto (Compartilhar no menu de uma faixa)
+    Copiar(String),
     // R2.5
     Lista(crate::listas::AcaoLista),
     // R2.6
@@ -497,6 +502,7 @@ pub struct Casca {
     pub filtro: Entity<InputState>,
     pub filtros: HashMap<Tela, String>,
     _assinatura_filtro: Subscription,
+    _assinatura_nome: Subscription,
     /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
     pub busca: Entity<InputState>,
     _assinatura_busca: Subscription,
@@ -592,6 +598,8 @@ pub struct Casca {
     pub letra_instrumental: Option<String>,
     /// R7.3: a rádio local, a forma de onda da faixa atual (caminho, picos) e a letra flutuante
     pub radio: Option<crate::barra_ui::Radio>,
+    /// R7.10: o timer para dormir ligado
+    pub dormir: Option<crate::dormir_ui::Dormir>,
     pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
     pub letra_flutuante: bool,
     /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
@@ -794,6 +802,13 @@ impl Casca {
         });
         let capas_lru = cx.new(|_| CapasLru::novo(320));
         let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder("Nome"));
+        // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
+        let assinatura_nome = cx.subscribe_in(&nome_lista, window, |this: &mut Self, _, ev: &InputEvent, window, cx| {
+            if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
+                this.executar_lista(&crate::listas::AcaoLista::CriarNoMenu, window, cx);
+                cx.notify();
+            }
+        });
 
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
@@ -906,6 +921,7 @@ impl Casca {
             filtro,
             filtros: HashMap::new(),
             _assinatura_filtro: assinatura_filtro,
+            _assinatura_nome: assinatura_nome,
             busca,
             _assinatura_busca: assinatura_busca,
             detalhe: None,
@@ -972,6 +988,7 @@ impl Casca {
             letra_pedida: None,
             letra_instrumental: None,
             radio: None,
+            dormir: None,
             onda: None,
             letra_flutuante: false,
             inicio_editando: false,
@@ -1684,6 +1701,19 @@ impl Casca {
                 self.alvo("capa_cheia", "smooth", alvo);
             }
             Acao::AlternarMini => crate::mini::alternar(self, window, cx),
+            Acao::Dormir(e) => {
+                self.fechar_menu();
+                self.escolher_dormir(*e);
+            }
+            Acao::MenuDormir => {
+                self.fechar_menu();
+                self.menu_dormir(window);
+            }
+            Acao::Copiar(texto) => {
+                self.fechar_menu();
+                cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto.clone()));
+                self.avisar("Copiado: cole onde quiser compartilhar", false);
+            }
             Acao::SeguirLetra => self.letra_manual_ate = None,
             Acao::Lista(l) => self.executar_lista(l, window, cx),
             Acao::Servico(a) => self.executar_servico(a, window, cx),
@@ -2246,6 +2276,7 @@ impl Casca {
 
     fn fechar_menu(&mut self) {
         self.listas.pagina_menu = false;
+        self.listas.nova_no_menu = false;
         if self.menu.is_some() {
             self.menu = None;
             self.alvo("menu_ctx", "snappy", 0.0);
@@ -2341,6 +2372,9 @@ impl Casca {
                         }
                     }
                     if me.slsk_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.dormir_tique() {
                         cx.notify();
                     }
                     if let Some(a) = me.aviso.as_mut()
