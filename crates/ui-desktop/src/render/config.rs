@@ -786,13 +786,14 @@ impl Casca {
 
     /// Fichas de uma lista de palavras, com "×" em cada uma e "+" no fim.
     fn fichas(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
-        const IDS: [&str; 5] = ["fx_sep", "fx_nao", "fx_pre", "fx_ign", "fx_nome"];
+        const IDS: [&str; 6] = ["fx_sep", "fx_nao", "fx_pre", "fx_ign", "fx_nome", "fx_atu"];
         let base = match l {
             Lista::Separadores => 0,
             Lista::NaoSeparar => 1,
             Lista::Prefixos => 2,
             Lista::IgnorarRede => 3,
             Lista::NomePc => 4,
+            Lista::EnderecoAtualizacoes => 5,
         };
         let itens = l.ler(&self.motor.config());
         let mut d = div().flex().flex_wrap().gap(px(6.0)).px(px(54.0)).pb(px(12.0));
@@ -2598,6 +2599,7 @@ impl Casca {
             sub: "atalhos".into(),
             el: div().px(px(10.0)).py(px(10.0)).child(padrao).into_any_element(),
         });
+        let atualizar = self.linhas_atualizacoes(v, cx);
         vec![
             Bloco {
                 titulo: tr!("Windows"),
@@ -2607,7 +2609,139 @@ impl Casca {
                 titulo: tr!("Atalhos"),
                 linhas: atalhos,
             },
+            Bloco {
+                titulo: tr!("Instalação e atualizações"),
+                linhas: atualizar,
+            },
         ]
+    }
+
+    /// R8.8: instalar neste PC, procurar versões novas, baixar e instalar.
+    fn linhas_atualizacoes(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        use crate::instalar_ui::{self as iu, Atualizacao};
+        use engine::atualizacoes::{Estado, VERSAO};
+        let cfg = self.motor.config().atualizacoes;
+        let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !iu::em_teste();
+        let mut linhas = Vec::new();
+
+        let instalado = iu::rodando_instalado();
+        let inst = match &instalado {
+            Some(p) => self.linha_cfg(
+                "cfg_instalado",
+                "hard-drive",
+                tr!("Instalado neste PC"),
+                &trf!("Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam", pasta = p.display().to_string()),
+                None,
+                None,
+                v,
+                cx,
+            ),
+            None => {
+                let b = (!portatil).then(|| self.botao("cfg_instalar", Some("download"), tr!("Instalar"), true, v, cx, c(AcaoConfig::InstalarAqui)).into_any_element());
+                self.linha_cfg(
+                    "cfg_instalar",
+                    "hard-drive",
+                    tr!("Instalar neste PC"),
+                    if portatil {
+                        tr!("Não vale no modo portátil")
+                    } else {
+                        tr!("Copia o app para a sua pasta de programas, põe no Menu Iniciar e em Aplicativos instalados. Não pede administrador")
+                    },
+                    b,
+                    None,
+                    v,
+                    cx,
+                )
+            }
+        };
+        linhas.push(inst);
+        linhas.push(self.op_cfg(
+            "cfg_atu_verificar",
+            "refresh-cw",
+            tr!("Procurar versões novas ao abrir"),
+            tr!("Só avisa; baixar e instalar é sempre você quem pede"),
+            Chave::AtualizacoesVerificar,
+            v,
+            cx,
+        ));
+        linhas.push(self.op_cfg(
+            "cfg_atu_pre",
+            "sparkles",
+            tr!("Incluir pré-lançamentos"),
+            tr!("Versões de teste, que chegam antes e podem ter defeitos"),
+            Chave::PreLancamentos,
+            v,
+            cx,
+        ));
+        let tamp = tipo(div(), t().tipo.callout).text_color(v.ac()).child(tr!("Mudar")).into_any_element();
+        let endereco = if cfg.endereco.is_empty() {
+            tr!("Nenhum: nada é procurado").to_owned()
+        } else {
+            cfg.endereco.clone()
+        };
+        linhas.push(self.linha_cfg(
+            "cfg_atu_endereco",
+            "link",
+            tr!("Endereço das atualizações"),
+            &trf!("De onde vêm as versões novas · {e}", e = endereco),
+            Some(tamp),
+            Some(c(AcaoConfig::NovoItem(Lista::EnderecoAtualizacoes))),
+            v,
+            cx,
+        ));
+
+        let sub = match &self.atualizacao {
+            Atualizacao::Nada if cfg.endereco.is_empty() => tr!("Sem endereço de atualizações").to_owned(),
+            Atualizacao::Nada => tr!("Ainda não procurou nesta sessão").to_owned(),
+            Atualizacao::Procurando => tr!("Procurando…").to_owned(),
+            Atualizacao::Achou(Ok(Estado::Desligado)) => tr!("Sem endereço de atualizações").to_owned(),
+            Atualizacao::Achou(Ok(Estado::EmDia)) => tr!("Você já tem a versão mais nova").to_owned(),
+            Atualizacao::Achou(Ok(Estado::Nova(l))) => {
+                let mut s = if l.pre {
+                    trf!("Pré-lançamento {v} disponível", v = l.versao)
+                } else {
+                    trf!("Versão {v} disponível", v = l.versao)
+                };
+                match &l.pacote {
+                    Some(p) if p.sha256.is_none() => s.push_str(tr!(" · sem SHA-256 publicado: baixe pela página")),
+                    Some(p) if p.tamanho > 0 => s.push_str(&format!(" · {:.0} MB", p.tamanho as f64 / 1_048_576.0)),
+                    None => s.push_str(tr!(" · sem pacote para Windows")),
+                    _ => {}
+                }
+                s
+            }
+            Atualizacao::Achou(Err(e)) => trf!("Não deu para procurar: {e}", e = e),
+            Atualizacao::Baixando => tr!("Baixando e conferindo o pacote… o app recomeça sozinho").to_owned(),
+            Atualizacao::Falhou(e) => trf!("Não deu para atualizar: {e}", e = e),
+        };
+        let nova = match &self.atualizacao {
+            Atualizacao::Achou(Ok(Estado::Nova(l))) => Some((l.pacote.as_ref().is_some_and(|p| p.sha256.is_some()), !l.pagina.is_empty())),
+            _ => None,
+        };
+        let ocupado = matches!(self.atualizacao, Atualizacao::Procurando | Atualizacao::Baixando);
+        let mut botoes = div().flex().items_center().gap(px(8.0));
+        if let Some((baixavel, pagina)) = nova {
+            if pagina {
+                botoes = botoes.child(self.botao("cfg_atu_notas", Some("file-text"), tr!("Notas"), false, v, cx, c(AcaoConfig::AtualizacoesPagina)));
+            }
+            if baixavel && !portatil && !ocupado {
+                botoes = botoes.child(self.botao("cfg_atu_baixar", Some("download"), tr!("Baixar e instalar"), true, v, cx, c(AcaoConfig::AtualizacoesBaixar)));
+            }
+        }
+        if !ocupado && !cfg.endereco.is_empty() {
+            botoes = botoes.child(self.botao("cfg_atu_procurar", Some("refresh-cw"), tr!("Procurar agora"), nova.is_none(), v, cx, c(AcaoConfig::AtualizacoesProcurar)));
+        }
+        linhas.push(self.linha_cfg(
+            "cfg_atu_estado",
+            "package",
+            &trf!("Versão {v}", v = VERSAO),
+            &sub,
+            Some(botoes.into_any_element()),
+            None,
+            v,
+            cx,
+        ));
+        linhas
     }
 
     /// Aparelhos (R5.5): o canal, o pareamento, o nome do PC e as pastas que não vão.

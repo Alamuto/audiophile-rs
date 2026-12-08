@@ -74,8 +74,8 @@ o que foi marcado.
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
 | `DOP-language` | configuração | `language` | R2 | feita | R7.12: PT-BR e inglês (Fluent, troca na hora, os dois apps); os 25 idiomas do Dopamine aguardam o questionário 38 |
-| `DOP-checkforupdates` | configuração | `checkForUpdates` | R8 | pendente | sem canal de distribuição ainda; entra com o instalador, na migração do PC real |
-| `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R8 | pendente | idem checkForUpdates |
+| `DOP-checkforupdates` | configuração | `checkForUpdates` | R8 | feita | R8.8: Configurações › Sistema › "Procurar versões novas ao abrir" (`[atualizacoes] verificar`); a migração traz o valor do Dopamine |
+| `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R8 | feita | R8.8: "Incluir pré-lançamentos" (`[atualizacoes] pre_lancamentos`); a migração traz o valor |
 | `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | feita | interface.barra_do_sistema (Aparência > Tema), vale ao reabrir |
 | `DOP-fontsize` | configuração | `fontSize` | R2 | feita | interface.tamanho_texto (90–125%) |
 | `DOP-theme` | configuração | `theme` | R2 | feita | interface.tema + pacotes de tema (R2.7b) |
@@ -247,7 +247,7 @@ o que foi marcado.
 | `DOP-track-columns` | serviço | `track-columns` | R2 | feita | colunas_faixas |
 | `DOP-translator` | serviço | `translator` | R2 | absorvida | detalhe interno da implementação atual; não é funcionalidade |
 | `DOP-tray` | serviço | `tray` | R2 | feita | ícone, menu e atalhos (sistema.rs) |
-| `DOP-update` | serviço | `update` | R8 | pendente | sem canal de distribuição ainda |
+| `DOP-update` | serviço | `update` | R8 | feita | R8.8: `engine::atualizacoes` (releases do GitHub ou JSON simples, versão semver com pré-lançamentos) e "Baixar e instalar" (SHA-256 conferido, exe novo instala por cima e reabre) |
 | `DOP-welcome` | serviço | `welcome` | R2 | feita | boas-vindas em três passos (R2.7c) |
 | `DOP-collection-2` | tela | `collection` | R2 | feita | telas Álbuns, Artistas, Gêneros, Faixas, Pastas |
 | `DOP-coverplayer` | tela | `coverplayer` | R2 | feita | mini no formato capa (tocando.mini_estilo) |
@@ -579,7 +579,7 @@ o que foi marcado.
 | `AUD-acoustid-api-key` | opção de linha de comando | `--acoustid-api-key` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-always-reencode` | opção de linha de comando | `--always-reencode` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-bitrate` | opção de linha de comando | `--bitrate` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
-| `AUD-check-updates` | opção de linha de comando | `--check-updates` | R8 | pendente | vai com as atualizações do app (R8), como o checkForUpdates do Dopamine |
+| `AUD-check-updates` | opção de linha de comando | `--check-updates` | R8 | feita | R8.8: `audiophile --check-updates` (ou `atualizacoes`): só mostra, nunca baixa |
 | `AUD-contact-info` | opção de linha de comando | `--contact-info` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-dry-run` | opção de linha de comando | `--dry-run` | R4 | feita | `audiophile converter` (testes do conversor em `engine/src/bin/audiophile/converter.rs` e `core-pipeline::conversao`) |
 | `AUD-export-log` | opção de linha de comando | `--export-log` | R4 | absorvida | pacote de diagnóstico na interface |
@@ -627,7 +627,7 @@ o que foi marcado.
 | `AUD-tray` | módulo | `tray` | R7 | feita | ícone na área de notificação, minimizar e fechar para ela, controles no botão direito (R2.7) |
 | `AUD-autostart` | módulo | `autostart` | R7 | feita | R7.14: "Iniciar com o Windows" (chave Run do usuário, abre com --minimizado; desligado no modo portátil) |
 | `AUD-watcher` | módulo | `watcher` | R4 | feita | `core-pipeline::conversao::vigia` (`--watch`) |
-| `AUD-updates` | módulo | `updates` | R8 | pendente | sem canal de distribuição ainda; vai com o instalador e o --check-updates (R8) |
+| `AUD-updates` | módulo | `updates` | R8 | feita | R8.8: `engine::atualizacoes` + `engine::instalar` (instalação por usuário, desinstalar pelo Windows) |
 | `AUD-profiles` | módulo | `profiles` | R4 | feita | `core-pipeline::conversao::perfis` (mesmo arquivo do Python) |
 | `AUD-replaygain-2` | módulo | `replaygain` | R4 | feita | `core-pipeline::sonoridade` (ReplayGain e LUFS) |
 | `AUD-playlists-2` | módulo | `playlists` | R4 | feita | `core-pipeline::conversao::playlists` |

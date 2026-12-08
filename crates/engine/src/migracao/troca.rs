@@ -42,6 +42,10 @@ pub trait Registro {
     fn gravar(&mut self, chave: &str, nome: &str, valor: &str) -> std::io::Result<()>;
     fn apagar(&mut self, chave: &str, nome: &str) -> std::io::Result<()>;
     fn apagar_chave(&mut self, chave: &str) -> std::io::Result<()>;
+    /// Um número (REG_DWORD); os registros de mentira guardam como `dword:N`.
+    fn gravar_dword(&mut self, chave: &str, nome: &str, valor: u32) -> std::io::Result<()> {
+        self.gravar(chave, nome, &format!("dword:{valor}"))
+    }
 }
 
 /// O Run guarda o comando do app antigo (`...\app3\dist\Audiophile.exe --minimized`) ou o nosso.
@@ -289,6 +293,13 @@ mod win {
         fn gravar(&mut self, chave: &str, nome: &str, valor: &str) -> std::io::Result<()> {
             let (k, n, v) = (w(chave), w(nome), w(valor));
             let r = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), REG_SZ, v.as_ptr().cast(), (v.len() * 2) as u32) };
+            if r == ERROR_SUCCESS { Ok(()) } else { Err(std::io::Error::from_raw_os_error(r as i32)) }
+        }
+
+        fn gravar_dword(&mut self, chave: &str, nome: &str, valor: u32) -> std::io::Result<()> {
+            use windows_sys::Win32::System::Registry::REG_DWORD;
+            let (k, n) = (w(chave), w(nome));
+            let r = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), REG_DWORD, (&valor as *const u32).cast(), 4) };
             if r == ERROR_SUCCESS { Ok(()) } else { Err(std::io::Error::from_raw_os_error(r as i32)) }
         }
 

@@ -36,6 +36,9 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tracing-appender = "0.2"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 dirs = "7"
+# R8.8: atualizações (mesmas versões já usadas no workspace)
+ureq = "3"
+sha2 = "0.10"
 # Ctrl+C no `audiophile converter` (cancela e limpa os parciais); MIT/Apache-2.0
 ctrlc = "3"
 

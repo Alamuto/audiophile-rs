@@ -85,6 +85,9 @@ uso:
                                   mostra o que achou; simular lê tudo e mostra o relatório sem gravar;
                                   aplicar guarda um ponto de volta e aplica (com o app fechado);
                                   desfazer volta ao ponto (o mais novo, se nenhum for dado)
+  audiophile atualizacoes | --check-updates
+                                  procura uma versão nova no endereço de [atualizacoes] (R8.8); só
+                                  mostra, nunca baixa (baixar e instalar é pelo app, em Configurações)
   audiophile aparelho [OPÇÕES] COMANDO   faz de celular (teste do canal, R5.6):
       --pasta DIR                 onde o aparelho guarda a identidade, o PC e a fila
                                   (padrão: DADOS/aparelho-teste)
@@ -335,6 +338,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
     // a migração mexe no perfil inteiro: não abre o motor (que gravaria a configuração por cima)
     if cmd == "migrar" {
         return Ok(migrar(&locais, params));
+    }
+    // R8.8: só lê a configuração (o app pode estar aberto)
+    if cmd == "atualizacoes" || cmd == "--check-updates" {
+        return Ok(atualizacoes(&locais));
     }
     let m = Motor::abrir(locais)?;
     let c = m.config();
@@ -613,6 +620,36 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
         }
     }
     Ok(ExitCode::SUCCESS)
+}
+
+fn atualizacoes(locais: &Locais) -> ExitCode {
+    use engine::atualizacoes::{self as at, Estado};
+    let cfg = engine::config::Config::ler(&locais.config).unwrap_or_default().atualizacoes;
+    println!("versão atual: {}", at::VERSAO);
+    match at::verificar(&cfg.endereco, cfg.pre_lancamentos) {
+        Ok(Estado::Desligado) => {
+            println!("sem endereço de atualizações: configure [atualizacoes] endereco");
+            ExitCode::SUCCESS
+        }
+        Ok(Estado::EmDia) => {
+            println!("você já tem a versão mais nova");
+            ExitCode::SUCCESS
+        }
+        Ok(Estado::Nova(l)) => {
+            println!("versão nova: {}{}", l.versao, if l.pre { " (pré-lançamento)" } else { "" });
+            if !l.pagina.is_empty() {
+                println!("  {}", l.pagina);
+            }
+            for linha in l.notas.lines().take(20) {
+                println!("  {linha}");
+            }
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("não deu para procurar: {e}");
+            ExitCode::from(1)
+        }
+    }
 }
 
 fn migrar(locais: &Locais, params: &[String]) -> ExitCode {

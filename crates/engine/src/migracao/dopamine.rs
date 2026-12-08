@@ -458,8 +458,6 @@ const ABSORVIDAS: &[(&str, &str)] = &[
     ("normalizeGenresAutomatically", "a esteira organiza os gêneros ao importar"),
     ("curateCollectionAutomatically", "a curadoria é da esteira"),
     ("enableAudiofiloIntegration", "a integração agora é o próprio app"),
-    ("checkForUpdates", "Configurações › Sistema › Atualizações"),
-    ("checkForUpdatesIncludesPreReleases", "Configurações › Sistema › Atualizações"),
     ("enableLastFmScrobbling", "liga sozinho quando você entrar no Last.fm em Serviços"),
 ];
 
@@ -518,6 +516,14 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
             a.rel.item(O, AREA_CFG, "followSystemColor", Estado::JaTinha, "false");
         }
         usar("followSystemColor");
+    }
+    if let Some(v) = b("checkForUpdates") {
+        campo!(a, "checkForUpdates", atualizacoes.verificar, v);
+        usar("checkForUpdates");
+    }
+    if let Some(v) = b("checkForUpdatesIncludesPreReleases") {
+        campo!(a, "checkForUpdatesIncludesPreReleases", atualizacoes.pre_lancamentos, v);
+        usar("checkForUpdatesIncludesPreReleases");
     }
     if let Some(v) = b("followAlbumCoverColor") {
         campo!(a, "followAlbumCoverColor", interface.cor_da_capa, v);

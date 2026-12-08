@@ -647,6 +647,8 @@ pub struct Casca {
     pub migracao_rodando: bool,
     pub migracao_origens: Option<Vec<engine::migracao::OrigemAchada>>,
     pub migracao_ultimo: Option<String>,
+    /// R8.8: procurar e baixar versões novas
+    pub atualizacao: crate::instalar_ui::Atualizacao,
     // R2.7: tela de configurações
     pub secao_config: crate::config_ui::Secao,
     pub config_rolagem: ScrollHandle,
@@ -1032,6 +1034,7 @@ impl Casca {
             migracao_rodando: false,
             migracao_origens: None,
             migracao_ultimo: None,
+            atualizacao: Default::default(),
             secao_config: Default::default(),
             config_rolagem: ScrollHandle::new(),
             rolar_config_fim: 0,

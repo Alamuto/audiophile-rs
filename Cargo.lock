@@ -2020,6 +2020,7 @@ dependencies = [
  "rusqlite",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "slsk-client",
  "sync",
  "thiserror 2.0.21",
@@ -2028,6 +2029,7 @@ dependencies = [
  "tracing",
  "tracing-appender",
  "tracing-subscriber",
+ "ureq",
  "windows-sys 0.61.2",
  "zip",
 ]

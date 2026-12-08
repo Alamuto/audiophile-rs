@@ -189,6 +189,8 @@ use engine::migracao::troca::{CHAVE_RUN, Registro, RegistroWindows, VALOR_RUN, V
 static INICIA: std::sync::OnceLock<std::sync::atomic::AtomicBool> = std::sync::OnceLock::new();
 /// Modo portátil: a opção não aparece ligada nem grava (a pasta pode sumir).
 pub static PORTATIL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// A pasta do `--portatil` (repassada ao recomeçar para instalar ou atualizar nos testes).
+pub static PASTA_PORTATIL: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
 /// "Iniciar com o Windows" (R7.14, o `autostart` do app antigo): um valor na chave Run do usuário,
 /// sem administrador; desmarcar apaga o valor.

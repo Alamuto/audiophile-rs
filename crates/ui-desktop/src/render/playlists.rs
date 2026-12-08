@@ -472,6 +472,14 @@ impl Casca {
             );
             return;
         }
+        // R8.8: Sistema procurando versão nova (`atualizar`) e já baixando e instalando (`atualizar_baixar`)
+        if qual == "atualizar" || qual == "atualizar_baixar" {
+            self.ir(Tela::Config);
+            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Sistema)), window, cx);
+            self.atualizacoes_procurar(false, qual == "atualizar_baixar", cx);
+            self.config_rolagem.set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-5000.0)));
+            return;
+        }
         // R8.7: a seção Migração já simulando (capturas)
         if qual == "migracao_simular" || qual == "migracao_simular_meio" {
             self.ir(Tela::Config);

@@ -31,6 +31,25 @@ pub struct Config {
     pub esteira: Esteira,
     /// aparelhos (celular, outro PC) pelo canal iroh (R5)
     pub rede: Rede,
+    /// procurar versões novas do app (R8.8)
+    pub atualizacoes: Atualizacoes,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Atualizacoes {
+    /// Procurar uma versão nova ao abrir (Dopamine: `checkForUpdates`). Nunca baixa sozinho.
+    pub verificar: bool,
+    /// Contar também os pré-lançamentos (`checkForUpdatesIncludesPreReleases`).
+    pub pre_lancamentos: bool,
+    /// De onde ler os lançamentos: a API de releases do GitHub ou um JSON simples. Vazio = desligado.
+    pub endereco: String,
+}
+
+impl Default for Atualizacoes {
+    fn default() -> Self {
+        Self { verificar: true, pre_lancamentos: false, endereco: String::new() }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -547,6 +566,7 @@ impl Default for Config {
             soulseek: slsk_client::ConfigSoulseek::default(),
             esteira: Esteira::default(),
             rede: Rede::default(),
+            atualizacoes: Atualizacoes::default(),
         }
     }
 }

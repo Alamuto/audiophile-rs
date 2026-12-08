@@ -1,0 +1,346 @@
+//! R8.8: instalar neste PC, desinstalar e atualizar.
+//!
+//! - `--instalar [--esperar PID]`: copia os executáveis que estão ao lado deste para
+//!   `%LOCALAPPDATA%\Programs\Audiophile` (ou onde já estava instalado), registra o desinstalar, cria o
+//!   atalho do Menu Iniciar e abre o app instalado.
+//! - `--desinstalar`: pergunta, copia este exe para a pasta temporária e roda a cópia com
+//!   `--desinstalar-fim PASTA --esperar PID` (um exe não apaga a si mesmo).
+//! - Atualizar: baixa o pacote (conferido pelo SHA-256), extrai e roda o exe novo com `--instalar`.
+//!
+//! Testes de ponta a ponta sem tocar no Windows de verdade: `--registro-falso ARQ.json`,
+//! `--pasta-instalar DIR` e `--atalho ARQ.lnk` (repassados de um passo para o outro).
+
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+use engine::atualizacoes::{self as at, Estado};
+use engine::instalar as inst;
+use engine::migracao::troca::{Registro, RegistroWindows};
+use gpui_kit::Context;
+
+use crate::app::Casca;
+
+/// Os desvios de teste vindos da linha de comando.
+#[derive(Debug, Default, Clone)]
+pub struct Teste {
+    pub registro: Option<PathBuf>,
+    pub pasta: Option<PathBuf>,
+    pub atalho: Option<PathBuf>,
+}
+
+static TESTE: OnceLock<Teste> = OnceLock::new();
+
+pub fn definir_teste(t: Teste) {
+    let _ = TESTE.set(t);
+}
+
+fn teste() -> Teste {
+    TESTE.get().cloned().unwrap_or_default()
+}
+
+/// Os argumentos para repassar a um passo seguinte.
+fn args_teste() -> Vec<String> {
+    let t = teste();
+    let mut a = Vec::new();
+    for (k, v) in [("--registro-falso", t.registro), ("--pasta-instalar", t.pasta), ("--atalho", t.atalho)] {
+        if let Some(v) = v {
+            a.push(k.to_string());
+            a.push(v.display().to_string());
+        }
+    }
+    a
+}
+
+/// Há desvio de teste (o registro de mentira): instalar vale até no modo portátil.
+pub fn em_teste() -> bool {
+    teste().registro.is_some()
+}
+
+pub fn registro() -> Box<dyn Registro> {
+    match teste().registro {
+        Some(r) => Box::new(inst::RegistroArquivo::abrir(&r)),
+        None => Box::new(RegistroWindows),
+    }
+}
+
+/// Para onde instalar: o desvio de teste, onde já está instalado, ou o padrão.
+pub fn pasta_alvo(reg: &dyn Registro) -> PathBuf {
+    teste().pasta.or_else(|| inst::instalado_em(reg)).unwrap_or_else(inst::pasta_padrao)
+}
+
+fn atalho_alvo() -> Option<PathBuf> {
+    teste().atalho.or_else(inst::atalho_padrao)
+}
+
+/// Onde está instalado, se este exe roda de lá.
+pub fn rodando_instalado() -> Option<PathBuf> {
+    let reg = registro();
+    let pasta = inst::instalado_em(reg.as_ref())?;
+    let exe = std::env::current_exe().ok()?;
+    inst::roda_de(&exe, &pasta).then_some(pasta)
+}
+
+/// Uma caixa de mensagem do Windows (antes de haver janela). `pergunta`: Sim/Não, devolve o Sim.
+pub fn mensagem(texto: &str, erro: bool, pergunta: bool) -> bool {
+    // testes de ponta a ponta: sem caixa (só com o registro de mentira), o texto vai para o registro
+    if em_teste() && std::env::args().any(|a| a == "--sem-perguntar") {
+        tracing::info!(texto, "mensagem");
+        eprintln!("{texto}");
+        return true;
+    }
+    #[cfg(windows)]
+    unsafe {
+        use windows::Win32::UI::WindowsAndMessaging::{
+            IDYES, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION, MB_OK, MB_YESNO, MessageBoxW,
+        };
+        use windows::core::HSTRING;
+        let estilo = if pergunta {
+            MB_YESNO | MB_ICONQUESTION
+        } else if erro {
+            MB_OK | MB_ICONERROR
+        } else {
+            MB_OK | MB_ICONINFORMATION
+        };
+        MessageBoxW(None, &HSTRING::from(texto), &HSTRING::from("Audiophile"), estilo) == IDYES
+    }
+    #[cfg(not(windows))]
+    {
+        eprintln!("{texto}");
+        !pergunta
+    }
+}
+
+/// O atalho `.lnk` do Menu Iniciar (IShellLinkW).
+#[cfg(windows)]
+fn criar_atalho(lnk: &Path, alvo: &Path) -> Result<(), String> {
+    use windows::Win32::System::Com::{
+        CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, IPersistFile,
+    };
+    use windows::Win32::UI::Shell::{IShellLinkW, ShellLink};
+    use windows::core::{HSTRING, Interface};
+    if let Some(p) = lnk.parent() {
+        std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
+    }
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        let l: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).map_err(|e| e.to_string())?;
+        l.SetPath(&HSTRING::from(alvo.as_os_str())).map_err(|e| e.to_string())?;
+        if let Some(p) = alvo.parent() {
+            l.SetWorkingDirectory(&HSTRING::from(p.as_os_str())).map_err(|e| e.to_string())?;
+        }
+        l.SetDescription(&HSTRING::from(tr!("Ouvir, organizar e baixar a sua música"))).map_err(|e| e.to_string())?;
+        l.SetIconLocation(&HSTRING::from(alvo.as_os_str()), 0).map_err(|e| e.to_string())?;
+        let f: IPersistFile = l.cast().map_err(|e| e.to_string())?;
+        f.Save(&HSTRING::from(lnk.as_os_str()), true).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn criar_atalho(_: &Path, _: &Path) -> Result<(), String> {
+    Ok(())
+}
+
+fn esperar(pid: Option<u32>) {
+    if let Some(pid) = pid {
+        crate::sistema::esperar_processo(pid, 30_000);
+    }
+}
+
+/// `--instalar`: instala os executáveis ao lado deste e abre o instalado. Nunca volta.
+pub fn rodar_instalar(pid: Option<u32>, repassar: &[String]) -> ! {
+    esperar(pid);
+    let origem = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)).unwrap_or_default();
+    let mut reg = registro();
+    let pasta = pasta_alvo(reg.as_ref());
+    match inst::instalar(&origem, &pasta, reg.as_mut()) {
+        Ok(f) => {
+            if let Some(lnk) = atalho_alvo()
+                && let Err(e) = criar_atalho(&lnk, &f.exe)
+            {
+                tracing::warn!(erro = %e, "atalho do Menu Iniciar");
+            }
+            let mut args: Vec<String> = repassar.to_vec();
+            args.extend(args_teste());
+            args.push("--instalado".into());
+            if let Some(a) = &f.antes {
+                args.push("--instalado-de".into());
+                args.push(a.clone());
+            }
+            if let Err(e) = std::process::Command::new(&f.exe).args(&args).spawn() {
+                mensagem(&trf!("Instalado em {pasta}, mas não deu para abrir: {e}", pasta = pasta.display().to_string(), e = e), true, false);
+            }
+            std::process::exit(0)
+        }
+        Err(e) => {
+            mensagem(&trf!("Não deu para instalar: {e}", e = e), true, false);
+            std::process::exit(1)
+        }
+    }
+}
+
+/// `--desinstalar` (o "Desinstalar" do Windows): pergunta e passa para uma cópia temporária.
+pub fn rodar_desinstalar() -> ! {
+    let reg = registro();
+    let pasta = inst::instalado_em(reg.as_ref())
+        .or_else(|| std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)))
+        .unwrap_or_default();
+    if !mensagem(tr!("Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá."), false, true) {
+        std::process::exit(0)
+    }
+    let temp = std::env::temp_dir().join(format!("audiophile-desinstalar-{}.exe", std::process::id()));
+    let ok = std::env::current_exe().and_then(|e| std::fs::copy(e, &temp)).is_ok();
+    let mut args = vec!["--desinstalar-fim".to_string(), pasta.display().to_string(), "--esperar".into(), std::process::id().to_string()];
+    args.extend(args_teste());
+    if std::env::args().any(|a| a == "--sem-perguntar") {
+        args.push("--sem-perguntar".into());
+    }
+    if !ok || std::process::Command::new(&temp).args(&args).spawn().is_err() {
+        mensagem(tr!("Não deu para desinstalar (a pasta temporária não aceitou a cópia)."), true, false);
+        std::process::exit(1)
+    }
+    std::process::exit(0)
+}
+
+/// `--desinstalar-fim PASTA`: a cópia temporária tira tudo.
+pub fn rodar_desinstalar_fim(pasta: &Path, pid: Option<u32>) -> ! {
+    esperar(pid);
+    let mut reg = registro();
+    let atalho = atalho_alvo();
+    let mut falhas = inst::desinstalar(pasta, reg.as_mut(), atalho.as_deref());
+    if teste().registro.is_none()
+        && let Err(e) = reg.apagar_chave(&format!(r"Software\Classes\AppUserModelId\{}", crate::sistema::AUMID))
+    {
+        falhas.push(e.to_string());
+    }
+    apagar_a_si_mesmo();
+    if falhas.is_empty() {
+        mensagem(tr!("O Audiophile foi desinstalado. Seus dados continuam guardados."), false, false);
+        std::process::exit(0)
+    }
+    mensagem(&trf!("Desinstalado, com pendências (feche o app e tente de novo):\n{f}", f = falhas.join("\n")), true, false);
+    std::process::exit(1)
+}
+
+/// A cópia temporária do desinstalador sai sozinha: um `cmd` escondido espera ela fechar e apaga.
+fn apagar_a_si_mesmo() {
+    let Ok(exe) = std::env::current_exe() else { return };
+    if !exe.file_name().is_some_and(|n| n.to_string_lossy().starts_with("audiophile-desinstalar-")) {
+        return;
+    }
+    let mut c = std::process::Command::new("cmd");
+    c.args(["/c", "ping", "-n", "4", "127.0.0.1", ">nul", "&", "del", "/f", "/q"]).arg(&exe);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        c.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    let _ = c.spawn();
+}
+
+/// O estado das atualizações na tela.
+#[derive(Debug, Clone, Default)]
+pub enum Atualizacao {
+    #[default]
+    Nada,
+    Procurando,
+    Achou(Result<Estado, String>),
+    Baixando,
+    Falhou(String),
+}
+
+impl Casca {
+    /// Procura numa thread de trabalho. `ao_abrir`: só avisa se houver versão nova.
+    /// `baixar`: achando versão nova, já baixa (capturas e testes).
+    pub fn atualizacoes_procurar(&mut self, ao_abrir: bool, baixar: bool, cx: &mut Context<Self>) {
+        if matches!(self.atualizacao, Atualizacao::Procurando | Atualizacao::Baixando) {
+            return;
+        }
+        let cfg = self.motor.config().atualizacoes;
+        if ao_abrir && (!cfg.verificar || cfg.endereco.trim().is_empty()) {
+            return;
+        }
+        self.atualizacao = Atualizacao::Procurando;
+        cx.notify();
+        cx.spawn(async move |this, cx| {
+            let r = cx.background_executor().spawn(async move { at::verificar(&cfg.endereco, cfg.pre_lancamentos) }).await;
+            let _ = this.update(cx, |me, cx| {
+                if let Ok(Estado::Nova(l)) = &r {
+                    me.avisar(trf!("Versão {v} disponível: Configurações › Sistema", v = l.versao), false);
+                } else if ao_abrir {
+                    // ao abrir, só a versão nova interessa; erro de rede fica no registro
+                    if let Err(e) = &r {
+                        tracing::info!(erro = %e, "atualizações");
+                    }
+                }
+                let nova = matches!(r, Ok(Estado::Nova(_)));
+                me.atualizacao = Atualizacao::Achou(r);
+                if baixar && nova {
+                    me.atualizacoes_baixar(cx);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Baixa, confere, extrai e passa para o exe novo instalar (este fecha).
+    pub fn atualizacoes_baixar(&mut self, cx: &mut Context<Self>) {
+        let Atualizacao::Achou(Ok(Estado::Nova(l))) = &self.atualizacao else { return };
+        let Some(p) = l.pacote.clone() else {
+            self.avisar(tr!("Esse lançamento não tem pacote para Windows; veja a página"), true);
+            return;
+        };
+        if crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !em_teste() {
+            self.avisar(tr!("Não vale no modo portátil"), true);
+            return;
+        }
+        let pasta = self.motor.locais().dados.join("atualizacoes").join(l.versao.replace(['/', '\\', ':'], "_"));
+        self.atualizacao = Atualizacao::Baixando;
+        cx.notify();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    let zip = at::baixar(&p, &pasta, |_, _| {})?;
+                    at::extrair(&zip, &pasta.join("app"))
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| match r {
+                Ok(exe) => me.passar_para(&exe, cx),
+                Err(e) => {
+                    me.atualizacao = Atualizacao::Falhou(e);
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// "Instalar neste PC": o próprio exe com `--instalar` (este fecha).
+    pub fn instalar_aqui(&mut self, cx: &mut Context<Self>) {
+        if crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !em_teste() {
+            self.avisar(tr!("Não vale no modo portátil"), true);
+            return;
+        }
+        if let Ok(exe) = std::env::current_exe() {
+            self.passar_para(&exe, cx);
+        }
+    }
+
+    fn passar_para(&mut self, exe: &Path, cx: &mut Context<Self>) {
+        let mut args = vec!["--instalar".to_string(), "--esperar".into(), std::process::id().to_string()];
+        if let Some(p) = crate::sistema::PASTA_PORTATIL.get() {
+            args.push("--portatil".into());
+            args.push(p.display().to_string());
+        }
+        args.extend(args_teste());
+        match std::process::Command::new(exe).args(&args).spawn() {
+            Ok(_) => cx.quit(),
+            Err(e) => {
+                self.atualizacao = Atualizacao::Falhou(e.to_string());
+                cx.notify();
+            }
+        }
+    }
+}

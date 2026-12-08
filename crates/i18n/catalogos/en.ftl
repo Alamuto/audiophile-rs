@@ -1417,10 +1417,6 @@ t-1a5ac945 = Requests
 # tr: Request music
 t-915ea927 = Request music
 
-# pt: Procurando…
-# tr: Searching…
-t-b8057ba8 = Searching…
-
 # pt: Próxima no PC
 # tr: Next on the PC
 t-759bb7d0 = Next on the PC
@@ -2037,6 +2033,42 @@ t-70eb465d = {""}.lrc file
 # tr: file tags
 t-df019b42 = file tags
 
+# pt: nenhum lançamento publicado nesse endereço
+# tr: no release published at that address
+t-7dcaf552 = no release published at that address
+
+# pt: o endereço das atualizações precisa ser https://
+# tr: the update address must be https://
+t-43acd195 = the update address must be https://
+
+# pt: o endereço do pacote precisa ser https://
+# tr: the package address must be https://
+t-b3bc48e7 = the package address must be https://
+
+# pt: o lançamento não publicou o SHA-256 do pacote; baixe pela página
+# tr: the release did not publish the package's SHA-256; download it from the page
+t-9f4a2e8c = the release did not publish the package's SHA-256; download it from the page
+
+# pt: o pacote baixado não confere (SHA-256 diferente); nada foi instalado
+# tr: the downloaded package does not match (different SHA-256); nothing was installed
+t-1f0293f4 = the downloaded package does not match (different SHA-256); nothing was installed
+
+# pt: o pacote não tem o audiophile-desktop.exe
+# tr: the package does not contain audiophile-desktop.exe
+t-daf1ff5f = the package does not contain audiophile-desktop.exe
+
+# pt: Abrir com
+# tr: Open with
+t-1e7a308a = Open with
+
+# pt: Iniciar com o Windows
+# tr: Start with Windows
+t-199162d3 = Start with Windows
+
+# pt: não achei {nome} em {pasta}
+# tr: couldn't find {nome} in {pasta}
+t-1d02b1de = couldn't find { $nome } in { $pasta }
+
 # pt: Playlist importada
 # tr: Playlist imported
 t-ca104ab4 = Playlist imported
@@ -2557,17 +2589,9 @@ t-b108b338 = merged
 # tr: already had
 t-114c28b9 = already had
 
-# pt: Abrir com
-# tr: Open with
-t-1e7a308a = Open with
-
 # pt: Conta do Soulseek
 # tr: Soulseek account
 t-a3e64678 = Soulseek account
-
-# pt: Iniciar com o Windows
-# tr: Start with Windows
-t-199162d3 = Start with Windows
 
 # pt: Música (Audiophile)
 # tr: Music (Audiophile)
@@ -3505,6 +3529,10 @@ t-4e4a67ed = Right
 # tr: System ({a0})
 t-56912e0e = System ({ $a0 })
 
+# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
+# tr: Dopamine, Nicotine+, old Audiophile: simulate, bring over and undo
+t-a56762b2 = Dopamine, Nicotine+, old Audiophile: simulate, bring over and undo
+
 # pt: Eletrônica
 # tr: Electronic
 t-8e203127 = Electronic
@@ -3512,6 +3540,10 @@ t-8e203127 = Electronic
 # pt: End
 # tr: End
 t-cf93764a = End
+
+# pt: Endereço das atualizações
+# tr: Update address
+t-7c23cdea = Update address
 
 # pt: Escreva alguma coisa.
 # tr: Type something.
@@ -3573,6 +3605,10 @@ t-c508ada0 = Less treble
 # tr: Less bass
 t-3fbd3c75 = Less bass
 
+# pt: Migração
+# tr: Migration
+t-f90fe392 = Migration
+
 # pt: Nome do PC nos aparelhos
 # tr: PC name on devices
 t-d5ff3539 = PC name on devices
@@ -3608,6 +3644,14 @@ t-7dc8589a = Couldn't save: { $e }
 # pt: Não deu para ler o perfil: {e}.
 # tr: Couldn't read the profile: {e}.
 t-697d9acd = Couldn't read the profile: { $e }.
+
+# pt: Não deu para recomeçar o app: {e}
+# tr: Couldn't restart the app: {e}
+t-861a66a3 = Couldn't restart the app: { $e }
+
+# pt: O endereço precisa começar com https://
+# tr: The address must start with https://
+t-482c0ec8 = The address must start with https://
 
 # pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
 # tr: The folder name in ready (Podcasts) or the path (Rock/Old)
@@ -3737,9 +3781,13 @@ t-e4abf598 = Vocal
 # tr: Win+
 t-c9419096 = Win+
 
-# pt: Windows, bandeja e atalhos
-# tr: Windows, tray and shortcuts
-t-a5983e70 = Windows, tray and shortcuts
+# pt: Windows, bandeja, atalhos, instalação e atualizações
+# tr: Windows, tray, shortcuts, installation and updates
+t-8e4fbfc6 = Windows, tray, shortcuts, installation and updates
+
+# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
+# tr: https://api.github.com/repos/OWNER/REPO/releases · empty turns it off
+t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · empty turns it off
 
 # pt: perfil colado
 # tr: pasted profile
@@ -4009,6 +4057,51 @@ t-65d59840 = Remove from Home
 # tr: Everything from the library is already on Home
 t-287af42b = Everything from the library is already on Home
 
+# pt: Desinstalado, com pendências (feche o app e tente de novo):\n{f}
+# tr: Uninstalled, with leftovers (close the app and try again):\n{f}
+t-7cd84ae9 = 
+    Uninstalled, with leftovers (close the app and try again):
+    { $f }
+
+# pt: Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá.
+# tr: Uninstall Audiophile from this computer?\n\nYour collection, playlists, history and settings are kept; if you install again, everything is still there.
+t-9377595a = 
+    Uninstall Audiophile from this computer?
+    {""}
+    Your collection, playlists, history and settings are kept; if you install again, everything is still there.
+
+# pt: Esse lançamento não tem pacote para Windows; veja a página
+# tr: This release has no Windows package; see its page
+t-32e93cdb = This release has no Windows package; see its page
+
+# pt: Instalado em {pasta}, mas não deu para abrir: {e}
+# tr: Installed in {pasta}, but couldn't open it: {e}
+t-41d5ed7a = Installed in { $pasta }, but couldn't open it: { $e }
+
+# pt: Não deu para desinstalar (a pasta temporária não aceitou a cópia).
+# tr: Couldn't uninstall (the temporary folder refused the copy).
+t-781399a7 = Couldn't uninstall (the temporary folder refused the copy).
+
+# pt: Não deu para instalar: {e}
+# tr: Couldn't install: {e}
+t-817582b3 = Couldn't install: { $e }
+
+# pt: Não vale no modo portátil
+# tr: Not available in portable mode
+t-8b513726 = Not available in portable mode
+
+# pt: O Audiophile foi desinstalado. Seus dados continuam guardados.
+# tr: Audiophile was uninstalled. Your data is still kept.
+t-a6a52442 = Audiophile was uninstalled. Your data is still kept.
+
+# pt: Ouvir, organizar e baixar a sua música
+# tr: Listen to, organize and download your music
+t-8e101085 = Listen to, organize and download your music
+
+# pt: Versão {v} disponível: Configurações › Sistema
+# tr: Version {v} available: Settings › System
+t-168edfce = Version { $v } available: Settings › System
+
 # pt: Discord
 # tr: Discord
 t-c839636f = Discord
@@ -4277,9 +4370,21 @@ t-005c9c44 = “{ $a0 }” imported: { $a1 }
 # tr: “{nome}” created
 t-95cd5809 = “{ $nome }” created
 
+# pt: Atualizado da {de} para a {v}
+# tr: Updated from {de} to {v}
+t-1bfb50c6 = Updated from { $de } to { $v }
+
 # pt: Audiophile
 # tr: Audiophile
 t-1c449763 = Audiophile
+
+# pt: Instalado em {onde}
+# tr: Installed in {onde}
+t-93cd5ffa = Installed in { $onde }
+
+# pt: Perfil devolvido ao ponto de volta ({p}).
+# tr: Profile restored to the restore point ({p}).
+t-6d08036f = Profile restored to the restore point ({ $p }).
 
 # pt: Não consegui abrir o miniplayer: {e}
 # tr: Couldn't open the miniplayer: {e}
@@ -5249,6 +5354,14 @@ t-f865cbb1 = INDIA
 # tr:  (drive disconnected)
 t-759e7b26 = {""} (drive disconnected)
 
+# pt:  · sem SHA-256 publicado: baixe pela página
+# tr:  · no SHA-256 published: download from the page
+t-a3cc9906 = {""} · no SHA-256 published: download from the page
+
+# pt:  · sem pacote para Windows
+# tr:  · no Windows package
+t-3aed599a = {""} · no Windows package
+
 # pt: 12 h
 # tr: 12 h
 t-479e33a2 = 12 h
@@ -5345,6 +5458,10 @@ t-85585288 = Now: { $nome_atual }
 # tr: Now: {nome_atual} · applies when the cover has no color or cover color is off
 t-68170255 = Now: { $nome_atual } · applies when the cover has no color or cover color is off
 
+# pt: Ainda não procurou nesta sessão
+# tr: Not checked yet in this session
+t-2c9de66c = Not checked yet in this session
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: When you open the track list it scrolls to the one playing. Ctrl+J does it any time
 t-bde69777 = When you open the track list it scrolls to the one playing. Ctrl+J does it any time
@@ -5368,6 +5485,10 @@ t-e379cd2d = Paired devices
 # pt: Aperte as teclas novas agora
 # tr: Press the new keys now
 t-43a5828f = Press the new keys now
+
+# pt: Apps antigos neste PC
+# tr: Old apps on this PC
+t-c013b720 = Old apps on this PC
 
 # pt: Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar
 # tr: Files that come in, change or leave show up on their own, no refresh needed
@@ -5424,6 +5545,14 @@ t-69317266 = Rating
 # pt: Avisos
 # tr: Notifications
 t-455c3a0c = Notifications
+
+# pt: Baixando e conferindo o pacote… o app recomeça sozinho
+# tr: Downloading and checking the package… the app restarts by itself
+t-b9f44cea = Downloading and checking the package… the app restarts by itself
+
+# pt: Baixar e instalar
+# tr: Download and install
+t-ef9b3c99 = Download and install
 
 # pt: Barra
 # tr: Bar
@@ -5541,6 +5670,14 @@ t-ded95ef4 = Windows media controls
 # tr: Controls always visible on the full cover
 t-9a1e9984 = Controls always visible on the full cover
 
+# pt: Copia o app para a sua pasta de programas, põe no Menu Iniciar e em Aplicativos instalados. Não pede administrador
+# tr: Copies the app to your programs folder, adds it to the Start menu and to Installed apps. No administrator needed
+t-51a065fd = Copies the app to your programs folder, adds it to the Start menu and to Installed apps. No administrator needed
+
+# pt: Copiando o perfil e lendo os apps antigos
+# tr: Copying the profile and reading the old apps
+t-78dd6ce3 = Copying the profile and reading the old apps
+
 # pt: Cor da capa
 # tr: Cover color
 t-4ff1af71 = Cover color
@@ -5585,6 +5722,10 @@ t-24a84387 = Country data
 # tr: Album data
 t-2f62a59c = Album data
 
+# pt: De onde vêm as versões novas · {e}
+# tr: Where new versions come from · {e}
+t-9b8bcd35 = Where new versions come from · { $e }
+
 # pt: De quanto em quanto tempo busca de novo
 # tr: How often it searches again
 t-f7bd6d0c = How often it searches again
@@ -5596,6 +5737,10 @@ t-4e967ac3 = Decodes each file before organizing
 # pt: Desempenho
 # tr: Performance
 t-910686cd = Performance
+
+# pt: Desfazer o último
+# tr: Undo the last one
+t-8b59f4ba = Undo the last one
 
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Off, only already paired devices connect
@@ -5640,6 +5785,10 @@ t-fb446247 = In the background · computer only
 # pt: Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora
 # tr: Across the whole app; song lyrics have their own size in Now playing
 t-39ee33ff = Across the whole app; song lyrics have their own size in Now playing
+
+# pt: Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam
+# tr: In {pasta} · uninstall from Windows, in Installed apps; your data stays
+t-3191ad89 = In { $pasta } · uninstall from Windows, in Installed apps; your data stays
 
 # pt: Embaixo do artista
 # tr: Below the artist
@@ -5729,6 +5878,10 @@ t-23aca2c1 = Large
 # tr: Write ratings into the files
 t-c2822f81 = Write ratings into the files
 
+# pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
+# tr: Saves a restore point and brings over usage, playlists, requests and settings. The app restarts
+t-c94ca8f9 = Saves a restore point and brings over usage, playlists, requests and settings. The app restarts
+
 # pt: Idioma
 # tr: Language
 t-012fad36 = Language
@@ -5740,6 +5893,26 @@ t-c084d5de = Ignore when sorting
 # pt: Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.
 # tr: Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
 t-dd64b46a = Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
+
+# pt: Incluir pré-lançamentos
+# tr: Include pre-releases
+t-2fae8c10 = Include pre-releases
+
+# pt: Instalado neste PC
+# tr: Installed on this PC
+t-9ef6b534 = Installed on this PC
+
+# pt: Instalar
+# tr: Install
+t-3f2e391f = Install
+
+# pt: Instalar neste PC
+# tr: Install on this PC
+t-11ecdb83 = Install on this PC
+
+# pt: Instalação e atualizações
+# tr: Installation and updates
+t-7f7a310a = Installation and updates
 
 # pt: Ir até a faixa tocando
 # tr: Go to the playing track
@@ -5833,6 +6006,10 @@ t-c7ef7b9f = Minimize to the notification area
 # tr: Exclusive mode
 t-33eb18e2 = Exclusive mode
 
+# pt: Mostra tudo o que viria, item por item, sem mudar nada
+# tr: Shows everything that would come over, item by item, without changing anything
+t-ff954e35 = Shows everything that would come over, item by item, without changing anything
+
 # pt: Mostrar as estrelas
 # tr: Show ratings
 t-47872eb4 = Show ratings
@@ -5873,6 +6050,10 @@ t-7c91f033 = Medium
 # tr: In the playback bar, next to play
 t-422bb975 = In the playback bar, next to play
 
+# pt: Nada foi gravado
+# tr: Nothing was saved
+t-145e36a5 = Nothing was saved
+
 # pt: Nada tocando agora
 # tr: Nothing playing right now
 t-8960192f = Nothing playing right now
@@ -5889,9 +6070,17 @@ t-dd269761 = In lists, in now playing and in the menu
 # tr: Browse by folders
 t-202f2098 = Browse by folders
 
+# pt: Nenhum app antigo encontrado neste PC
+# tr: No old app found on this PC
+t-97205a9c = No old app found on this PC
+
 # pt: Nenhum perfil salvo
 # tr: No saved profile
 t-b9c1dd95 = No saved profile
+
+# pt: Nenhum: nada é procurado
+# tr: None: nothing is checked
+t-d86884e7 = None: nothing is checked
 
 # pt: Nenhuma configuração com isso
 # tr: No setting matches that
@@ -5925,6 +6114,10 @@ t-f6ea0326 = PC name
 # tr: Names that have a separator but are a single artist (Simon & Garfunkel)
 t-c286c4a1 = Names that have a separator but are a single artist (Simon & Garfunkel)
 
+# pt: Notas
+# tr: Notes
+t-f7e6fb46 = Notes
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Never lets the peak go over the maximum, even with pre-amp
 t-027fee1d = Never lets the peak go over the maximum, even with pre-amp
@@ -5933,9 +6126,21 @@ t-027fee1d = Never lets the peak go over the maximum, even with pre-amp
 # tr: Never split
 t-e74ff826 = Never split
 
-# pt: Não vale no modo portátil
-# tr: Not available in portable mode
-t-8b513726 = Not available in portable mode
+# pt: Não deu
+# tr: Failed
+t-7281c89a = Failed
+
+# pt: Não deu para atualizar: {e}
+# tr: Couldn't update: {e}
+t-d9e742b6 = Couldn't update: { $e }
+
+# pt: Não deu para procurar: {e}
+# tr: Couldn't check: {e}
+t-e067294d = Couldn't check: { $e }
+
+# pt: O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no "Abrir com". O app recomeça
+# tr: Nicotine+ stops signing in by itself, this app starts with Windows instead of the old one and joins "Open with". The app restarts
+t-7a2c4a4f = Nicotine+ stops signing in by itself, this app starts with Windows instead of the old one and joins "Open with". The app restarts
 
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: The phone pairs, requests albums, controls the player and receives the ready ones
@@ -6045,6 +6250,10 @@ t-17aae17b = Default
 # tr: For light taskbars
 t-a4cb64ed = For light taskbars
 
+# pt: Passos
+# tr: Steps
+t-363c4ff2 = Steps
+
 # pt: Pasta
 # tr: Folder
 t-b74a08d4 = Folder
@@ -6089,6 +6298,10 @@ t-e6399c78 = Custom
 # tr: Playlists both ways
 t-06f83d76 = Playlists both ways
 
+# pt: Pontos de volta
+# tr: Restore points
+t-783042e1 = Restore points
+
 # pt: Por faixa
 # tr: By track
 t-18f89005 = By track
@@ -6101,9 +6314,25 @@ t-7a99a96a = By album
 # tr: Looking for files in the folders
 t-95af3ab6 = Looking for files in the folders
 
+# pt: Procurando…
+# tr: Searching…
+t-b8057ba8 = Searching…
+
+# pt: Procurar agora
+# tr: Check now
+t-2fe06f61 = Check now
+
+# pt: Procurar versões novas ao abrir
+# tr: Check for new versions on start
+t-a4657252 = Check for new versions on start
+
 # pt: Pré-amplificação
 # tr: Pre-amp
 t-f8ead167 = Pre-amp
+
+# pt: Pré-lançamento {v} disponível
+# tr: Pre-release {v} available
+t-1ebec997 = Pre-release { $v } available
 
 # pt: Quadros por segundo
 # tr: Frames per second
@@ -6169,6 +6398,10 @@ t-356e2f5f = Chosen output (off now)
 # tr: Holds the suspicious album until you decide
 t-e5f070e5 = Holds the suspicious album until you decide
 
+# pt: Sem endereço de atualizações
+# tr: No update address
+t-4f3047f2 = No update address
+
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: No gap when the sample rate changes; those tracks are no longer bit-perfect
 t-bcf5fdfa = No gap when the sample rate changes; those tracks are no longer bit-perfect
@@ -6185,6 +6418,18 @@ t-7c680110 = Otherwise, they disappear when the mouse stops and come back when i
 # tr: Split artists on
 t-6c6f9df8 = Split artists on
 
+# pt: Simulando…
+# tr: Simulating…
+t-bca61bed = Simulating…
+
+# pt: Simular
+# tr: Simulate
+t-90b472e2 = Simulate
+
+# pt: Simulação
+# tr: Simulation
+t-9b7c6c61 = Simulation
+
 # pt: Sincronização
 # tr: Sync
 t-921efe2e = Sync
@@ -6200,6 +6445,10 @@ t-ecf2458f = Added to tracks that have ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Leaves the taskbar and only the icon stays
 t-2e8a5eae = Leaves the taskbar and only the icon stays
+
+# pt: Só avisa; baixar e instalar é sempre você quem pede
+# tr: Only tells you; downloading and installing is always your call
+t-93610bcc = Only tells you; downloading and installing is always your call
 
 # pt: Só cores
 # tr: Colors only
@@ -6245,6 +6494,10 @@ t-a9869760 = Remove from the collection
 # tr: Lock the position
 t-eda01912 = Lock the position
 
+# pt: Trazer
+# tr: Bring over
+t-49cfe3c3 = Bring over
+
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: Swaps movement for short transitions. Follows Windows until you change it here
 t-955dffb5 = Swaps movement for short transitions. Follows Windows until you change it here
@@ -6252,6 +6505,10 @@ t-955dffb5 = Swaps movement for short transitions. Follows Windows until you cha
 # pt: Trocar
 # tr: Change
 t-028d417a = Change
+
+# pt: Trocar os apps
+# tr: Switch the apps
+t-cfb96a48 = Switch the apps
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Everything here applies right away and is saved.
@@ -6285,9 +6542,29 @@ t-53995d09 = Use Ctrl, Alt or Win together with a key. Esc cancels.
 # tr: Version {a0} · Rust rebuild
 t-43ac7f0e = Version { $a0 } · Rust rebuild
 
+# pt: Versão {v}
+# tr: Version {v}
+t-a007f07a = Version { $v }
+
+# pt: Versão {v} disponível
+# tr: Version {v} available
+t-e0a69c4e = Version { $v } available
+
+# pt: Versões de teste, que chegam antes e podem ter defeitos
+# tr: Test versions, which arrive earlier and may have bugs
+t-13900e3c = Test versions, which arrive earlier and may have bugs
+
 # pt: Visualizador
 # tr: Visualizer
 t-f10d095a = Visualizer
+
+# pt: Você já tem a versão mais nova
+# tr: You already have the newest version
+t-ec2e9f44 = You already have the newest version
+
+# pt: Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça
+# tr: Brings the profile and Windows back to the latest restore point. The app restarts
+t-a0054826 = Brings the profile and Windows back to the latest restore point. The app restarts
 
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Going back to a screen, or reopening the app, leaves the list where you stopped
@@ -6344,6 +6621,10 @@ t-9a9355fd = biblioteca.json: the phone knows what exists on the PC
 # pt: coleção música
 # tr: collection music
 t-a20201e3 = collection music
+
+# pt: desfeito
+# tr: undone
+t-98c35f64 = undone
 
 # pt: escutas scrobbling conta
 # tr: listens scrobbling account
@@ -6428,6 +6709,10 @@ t-e44dbc88 = Notification area icon
 # pt: Índice da coleção no celular
 # tr: Collection index on the phone
 t-256e19d4 = Collection index on the phone
+
+# pt: Último passo feito
+# tr: Last step done
+t-cc1cb850 = Last step done
 
 # pt: “Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)
 # tr: “Beethovn” finds Beethoven: one wrong, extra or swapped letter (words of 4 letters or more)

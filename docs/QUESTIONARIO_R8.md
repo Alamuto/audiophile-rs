@@ -39,3 +39,16 @@ Cada pergunta tem a opção recomendada marcada com ★. Responder "aceito" vale
 8. **Abrir com no PC**: com o app aberto, abrir outro arquivo abre uma segunda janela (não há instância única).
    - a) ★ Fazer instância única na R9 (o arquivo vai para a janela aberta).
    - b) Deixar assim.
+
+## D. Instalação e atualizações
+
+9. **Onde publicar as versões**: o repositório `audiophile-rs` é privado, então o app não consegue ler os
+   lançamentos dele sem senha. O endereço das atualizações fica vazio (nada é procurado) até isto ser decidido.
+   - a) ★ Um repositório público só de lançamentos (`audiophile-releases`, sem código), com o zip e o SHA-256
+     de cada versão; o app já vem com o endereço dele. Eu crio na R8.11 se você disser sim.
+   - b) Tornar o `audiophile-rs` público.
+   - c) Deixar vazio; você coloca um endereço quando quiser.
+10. **Instalar no seu PC de verdade** (`%LOCALAPPDATA%\Programs\Audiophile`, Menu Iniciar e "Aplicativos
+    instalados"): mexe no seu Windows.
+    - a) Eu instalo na R8.11.
+    - b) ★ Você instala pelo botão "Instalar neste PC" (Configurações › Sistema) quando fizer a troca na R9.

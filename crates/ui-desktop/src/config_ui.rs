@@ -89,7 +89,7 @@ impl Secao {
             Secao::Soulseek => tr!("Conta, rede, pastas, transferências, conversas e avisos"),
             Secao::Esteira => tr!("Pastas, conferência, conversão, metadados e curadoria"),
             Secao::Aparelhos => tr!("Canal, pareamento, nome do PC e o que não vai"),
-            Secao::Sistema => tr!("Windows, bandeja e atalhos"),
+            Secao::Sistema => tr!("Windows, bandeja, atalhos, instalação e atualizações"),
             Secao::Avancado => tr!("Registros, dados e desempenho"),
             Secao::Migracao => tr!("Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer"),
         }
@@ -132,6 +132,9 @@ pub enum Chave {
     Esteira(&'static str),
     /// Aparelhos novos podem parear pelo QR (`[rede] aceitar_pareamento`, R5.5).
     AceitarPareamento,
+    /// `[atualizacoes]` (R8.8)
+    AtualizacoesVerificar,
+    PreLancamentos,
 }
 
 impl Chave {
@@ -166,6 +169,8 @@ impl Chave {
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
             Chave::Esteira(k) => esteira_bool(&mut c.esteira.clone(), k).is_some_and(|b| *b),
             Chave::AceitarPareamento => c.rede.aceitar_pareamento,
+            Chave::AtualizacoesVerificar => c.atualizacoes.verificar,
+            Chave::PreLancamentos => c.atualizacoes.pre_lancamentos,
         }
     }
 
@@ -218,6 +223,8 @@ impl Chave {
                 }
             }
             Chave::AceitarPareamento => c.rede.aceitar_pareamento = v,
+            Chave::AtualizacoesVerificar => c.atualizacoes.verificar = v,
+            Chave::PreLancamentos => c.atualizacoes.pre_lancamentos = v,
         }
     }
 }
@@ -366,6 +373,8 @@ pub enum Lista {
     IgnorarRede,
     /// O nome do PC no aparelho (`[rede] nome`): um valor só, que o diálogo troca.
     NomePc,
+    /// `[atualizacoes] endereco` (R8.8): um valor só.
+    EnderecoAtualizacoes,
 }
 
 impl Lista {
@@ -376,6 +385,7 @@ impl Lista {
             Lista::Prefixos => c.biblioteca.prefixos_ordem.clone(),
             Lista::IgnorarRede => c.rede.ignorar.clone(),
             Lista::NomePc => [c.rede.nome.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
+            Lista::EnderecoAtualizacoes => [c.atualizacoes.endereco.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
         }
     }
 
@@ -384,7 +394,7 @@ impl Lista {
             Lista::Separadores => &mut c.biblioteca.separadores_artista,
             Lista::NaoSeparar => &mut c.biblioteca.nao_separar,
             Lista::Prefixos => &mut c.biblioteca.prefixos_ordem,
-            Lista::IgnorarRede | Lista::NomePc => &mut c.rede.ignorar,
+            Lista::IgnorarRede | Lista::NomePc | Lista::EnderecoAtualizacoes => &mut c.rede.ignorar,
         }
     }
 
@@ -395,6 +405,7 @@ impl Lista {
             Lista::Prefixos => tr!("Palavra ignorada ao ordenar"),
             Lista::IgnorarRede => tr!("Pasta que não vai aos aparelhos"),
             Lista::NomePc => tr!("Nome do PC nos aparelhos"),
+            Lista::EnderecoAtualizacoes => tr!("Endereço das atualizações"),
         }
     }
 
@@ -405,6 +416,7 @@ impl Lista {
             Lista::Prefixos => tr!("Uma palavra: The, Los, Os…"),
             Lista::IgnorarRede => tr!("O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)"),
             Lista::NomePc => tr!("Vazio usa o nome do computador"),
+            Lista::EnderecoAtualizacoes => tr!("https://api.github.com/repos/DONO/REPO/releases · vazio desliga"),
         }
     }
 }
@@ -466,6 +478,11 @@ pub enum AcaoConfig {
     MigrarSimular,
     /// R8.7: `aplicar`, `trocar` ou `desfazer`: o app fecha, faz e abre de novo.
     MigrarRodar(&'static str),
+    /// R8.8
+    AtualizacoesProcurar,
+    AtualizacoesBaixar,
+    AtualizacoesPagina,
+    InstalarAqui,
 }
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
@@ -818,6 +835,16 @@ impl Casca {
             AcaoConfig::Atalho(i) => self.abrir_dialogo_servico(Dialogo::Atalho(*i), window, cx),
             AcaoConfig::MigrarSimular => self.migracao_simular(cx),
             AcaoConfig::MigrarRodar(cmd) => self.migracao_rodar(cmd, cx),
+            AcaoConfig::AtualizacoesProcurar => self.atualizacoes_procurar(false, false, cx),
+            AcaoConfig::AtualizacoesBaixar => self.atualizacoes_baixar(cx),
+            AcaoConfig::AtualizacoesPagina => {
+                if let crate::instalar_ui::Atualizacao::Achou(Ok(engine::atualizacoes::Estado::Nova(l))) = &self.atualizacao
+                    && !l.pagina.is_empty()
+                {
+                    cx.open_url(&l.pagina);
+                }
+            }
+            AcaoConfig::InstalarAqui => self.instalar_aqui(cx),
             AcaoConfig::AtalhosPadrao => {
                 let _ = self
                     .motor
@@ -1172,6 +1199,22 @@ impl Casca {
             Dialogo::Atalho(i) => (None, Some(*i)),
             _ => (None, None),
         }) {
+            Some((Some(Lista::EnderecoAtualizacoes), _)) => {
+                let texto = self
+                    .campos_servico
+                    .first()
+                    .map(|e| e.read(cx).value().trim().to_owned())
+                    .unwrap_or_default();
+                if !texto.is_empty() && !engine::atualizacoes::endereco_valido(&texto) {
+                    self.listas.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let _ = self.motor.mudar_config(|c| c.atualizacoes.endereco = texto);
+                self.atualizacao = Default::default();
+                self.tocar_som(Som::Chegou);
+                self.fechar_dialogo(window, cx);
+            }
             Some((Some(Lista::NomePc), _)) => {
                 let texto = self
                     .campos_servico

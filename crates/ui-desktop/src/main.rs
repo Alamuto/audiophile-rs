@@ -43,6 +43,7 @@ mod fila_ui;
 mod dormir_ui;
 mod biblioteca_ui;
 mod inicio_ui;
+mod instalar_ui;
 mod integracao;
 mod layout;
 mod listas;
@@ -81,6 +82,37 @@ fn main() {
         .unwrap_or_else(engine::Locais::padrao);
     let portatil = arg("--portatil").is_some();
     sistema::PORTATIL.store(portatil, std::sync::atomic::Ordering::Relaxed);
+    if let Some(p) = arg("--portatil") {
+        let _ = sistema::PASTA_PORTATIL.set(std::path::PathBuf::from(p));
+    }
+    // R8.8: instalar, desinstalar e o fim da atualização rodam antes de tudo e não abrem janela
+    instalar_ui::definir_teste(instalar_ui::Teste {
+        registro: arg("--registro-falso").map(Into::into),
+        pasta: arg("--pasta-instalar").map(Into::into),
+        atalho: arg("--atalho").map(Into::into),
+    });
+    if tem("--instalar") || tem("--desinstalar") || arg("--desinstalar-fim").is_some() {
+        i18n::definir(&engine::config::Config::ler(&locais.config).unwrap_or_default().interface.idioma);
+        let pid = arg("--esperar").and_then(|p| p.parse::<u32>().ok());
+        if let Some(d) = arg("--desinstalar-fim") {
+            instalar_ui::rodar_desinstalar_fim(std::path::Path::new(&d), pid);
+        }
+        if tem("--desinstalar") {
+            instalar_ui::rodar_desinstalar();
+        }
+        let repassar: Vec<String> = arg("--portatil").map(|p| vec!["--portatil".into(), p]).unwrap_or_default();
+        instalar_ui::rodar_instalar(pid, &repassar);
+    }
+    let instalado = tem("--instalado");
+    if instalado {
+        // o pacote baixado e a cópia extraída já não servem (a cópia pode estar saindo: espera um pouco)
+        let pasta = locais.dados.join("atualizacoes");
+        std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_secs(5));
+            let _ = std::fs::remove_dir_all(pasta);
+        });
+    }
+    let instalado_de = arg("--instalado-de");
     // `--minimizado`: o comando do "Iniciar com o Windows"
     let minimizado = tem("--minimizado");
     // R8.7: `--migrar aplicar|trocar|desfazer --esperar PID`: a cópia aberta pelo assistente espera a
@@ -128,7 +160,11 @@ fn main() {
     let menu_ordem = tem("--menu-ordem");
     let menu_ctx = tem("--menu-ctx");
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
-    let abrir = arg("--abrir").or_else(|| migrou.as_ref().map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1)));
+    let abrir = arg("--abrir")
+        .or_else(|| migrou.as_ref().map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1)))
+        .or_else(|| {
+            instalado.then(|| config_ui::Secao::TODAS.iter().position(|s| *s == config_ui::Secao::Sistema).map(|i| format!("config:{i}")))?
+        });
     let arquivo = arg("--arquivo").or(solto);
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
@@ -223,6 +259,19 @@ fn main() {
                     }
                     if let Some(v) = volume {
                         me.definir_volume(v / 100.0);
+                    }
+                    // R8.8: o aviso depois de instalar ou atualizar; senão, procura versão nova ao abrir
+                    if instalado {
+                        let onde = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.display().to_string())).unwrap_or_default();
+                        me.avisar(
+                            match &instalado_de {
+                                Some(de) if de != engine::atualizacoes::VERSAO => trf!("Atualizado da {de} para a {v}", de = de, v = engine::atualizacoes::VERSAO),
+                                _ => trf!("Instalado em {onde}", onde = onde),
+                            },
+                            false,
+                        );
+                    } else if !demo && !estresse && (!portatil || instalar_ui::em_teste()) {
+                        me.atualizacoes_procurar(true, false, cx);
                     }
                     if tocar {
                         me.player.tocar();
