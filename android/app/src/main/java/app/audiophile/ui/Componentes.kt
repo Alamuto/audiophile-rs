@@ -37,6 +37,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
@@ -68,6 +72,18 @@ fun Modifier.toque(escala: Float = 0.96f, rotulo: String? = null, longo: (() -> 
             onLongClick = longo?.let { l -> { view.tato(Tato.Contexto); l() } },
             onClick = acao,
         )
+    }
+
+/**
+ * R7.11: segurar o dedo (sem toque curto): a capa e o nome abrem a esteira. O leitor de tela ganha a
+ * mesma ação como "toque duplo e segure".
+ */
+fun Modifier.segurar(longo: (() -> Unit)?): Modifier =
+    if (longo == null) this
+    else composed {
+        val view = LocalView.current
+        this.semantics { onLongClick("Esteira do PC") { longo(); true } }
+            .pointerInput(longo) { detectTapGestures(onLongPress = { view.tato(Tato.Contexto); longo() }) }
     }
 
 @Composable

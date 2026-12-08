@@ -80,7 +80,14 @@ object Tokens {
     val curvaLinear = CubicBezierEasing(0.0f, 0.0f, 1.0f, 1.0f)
 
     /** Mola do design system: (resposta s, fração) → rigidez (2π/resp)², massa 1. */
+    /**
+     * R7.11: "Menos movimento" (Configurações) ou animações desligadas no sistema: as molas de espaço
+     * chegam quase na hora e sem quicar (a cor do acento continua suave, como no PC).
+     */
+    @Volatile var reduzido = false
+
     private fun <V> mola(resposta: Float, fracao: Float): SpringSpec<V> {
+        if (reduzido) return spring(dampingRatio = 1f, stiffness = 20_000f)
         val w = 2f * PI.toFloat() / resposta
         return spring(dampingRatio = fracao, stiffness = w * w)
     }

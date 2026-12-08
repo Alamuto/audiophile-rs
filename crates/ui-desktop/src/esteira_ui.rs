@@ -736,3 +736,85 @@ mod testes {
         assert!(candidatos(&vazio).is_empty() && revisoes(&vazio).is_empty());
     }
 }
+
+/// R7.11: o que o botão direito (no PC) ou o dedo segurado (no celular) sobre a capa ou o nome abre.
+#[derive(Clone, Debug, PartialEq)]
+pub enum AlvoEsteira {
+    Faixa(i64),
+    Album(usize),
+    AlbumDaFaixa(i64),
+    Artista(String),
+}
+
+impl Casca {
+    /// Os álbuns da coleção de um artista (o principal do álbum, sem caixa nem acento).
+    pub fn albuns_do_artista(&self, nome: &str) -> Vec<usize> {
+        let Some(c) = &self.colecao else { return Vec::new() };
+        let alvo = crate::app::dobrar(nome);
+        c.albuns
+            .iter()
+            .enumerate()
+            .filter(|(_, a)| {
+                core_library::delimitado::de_delimitado(&a.artista)
+                    .iter()
+                    .any(|x| crate::app::dobrar(x) == alvo)
+                    || crate::app::dobrar(&a.artista) == alvo
+            })
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    /// Um menu curto só com a esteira: completar o álbum, a discografia, ou achar versão melhor.
+    pub fn menu_esteira(&mut self, alvo: AlvoEsteira, x: f32, y: f32) {
+        use crate::app::Acao;
+        use crate::listas::ItemSuspenso;
+        let Some(c) = self.colecao.clone() else { return };
+        let album_da_faixa = |id: i64| self.por_id.get(&id).map(|&fi| c.faixas[fi].album_idx);
+        let valido = |a: &str| !a.is_empty() && !a.eq_ignore_ascii_case("Vários artistas");
+        let mut itens = Vec::new();
+        match alvo {
+            AlvoEsteira::Faixa(id) => {
+                let Some(ai) = album_da_faixa(id) else { return };
+                itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor", Acao::VersaoMelhor(vec![ai])).com_secao("Esteira"));
+                itens.push(ItemSuspenso::novo("download", "Completar o álbum", Acao::CompletarAlbuns(vec![ai])));
+                let a = c.albuns[ai].artista.clone();
+                if valido(&a) {
+                    itens.push(ItemSuspenso::novo("disc-3", format!("Completar a discografia de {a}"), Acao::AlbunsQueFaltam(a)));
+                }
+            }
+            AlvoEsteira::AlbumDaFaixa(id) => {
+                if let Some(ai) = album_da_faixa(id) {
+                    self.menu_esteira(AlvoEsteira::Album(ai), x, y);
+                }
+                return;
+            }
+            AlvoEsteira::Album(ai) => {
+                if ai >= c.albuns.len() {
+                    return;
+                }
+                itens.push(ItemSuspenso::novo("download", "Completar o álbum", Acao::CompletarAlbuns(vec![ai])).com_secao("Esteira"));
+                itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor", Acao::VersaoMelhor(vec![ai])));
+                let a = c.albuns[ai].artista.clone();
+                if valido(&a) {
+                    itens.push(ItemSuspenso::novo("disc-3", format!("Completar a discografia de {a}"), Acao::AlbunsQueFaltam(a)));
+                }
+            }
+            AlvoEsteira::Artista(nome) => {
+                if !valido(&nome) {
+                    return;
+                }
+                let ais = self.albuns_do_artista(&nome);
+                itens.push(ItemSuspenso::novo("disc-3", "Completar a discografia", Acao::AlbunsQueFaltam(nome)).com_secao("Esteira"));
+                if !ais.is_empty() {
+                    itens.push(ItemSuspenso::novo(
+                        "download",
+                        if ais.len() == 1 { "Completar o álbum".to_owned() } else { format!("Completar os {} álbuns", ais.len()) },
+                        Acao::CompletarAlbuns(ais.clone()),
+                    ));
+                    itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor de tudo", Acao::VersaoMelhor(ais)));
+                }
+            }
+        }
+        self.abrir_suspenso(itens, x, y, 340.0);
+    }
+}

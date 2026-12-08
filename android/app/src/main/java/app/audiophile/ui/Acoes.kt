@@ -186,6 +186,64 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                     }
             }
         }
+        is Alvo.Esteira -> {
+            caminhos = emptyList()
+            val de = alvo.de
+            var al: Int? = null
+            val art: String
+            when (de) {
+                is Alvo.Faixa -> {
+                    val i = c.porCaminho[de.caminho] ?: return
+                    val f = c.faixas[i]
+                    al = f.album.toInt()
+                    capa = f.capa ?: c.albuns[f.album.toInt()].capa
+                    titulo = f.titulo
+                    art = c.albuns[f.album.toInt()].artista
+                }
+                is Alvo.Album -> {
+                    val a = c.albuns.getOrNull(de.i) ?: return
+                    al = de.i
+                    capa = a.capa
+                    titulo = a.titulo
+                    art = a.artista
+                }
+                is Alvo.Artista -> {
+                    val a = c.artistas.getOrNull(de.i) ?: return
+                    capa = c.capaDoArtista(a)
+                    redonda = true
+                    titulo = a.nome
+                    art = a.nome
+                }
+                else -> return
+            }
+            sub = "Esteira do PC"
+            val artValido = art.isNotBlank() && !art.equals("Vários artistas", ignoreCase = true)
+            val discografia = Acao(Icones.disc3, if (de is Alvo.Artista) "Completar a discografia" else "Completar a discografia de $art") {
+                Ui.player = false
+                Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(art)) }
+            }
+            if (!pc.pareado) {
+                lista += Acao(Icones.monitor, "Parear com o PC", "a esteira roda lá") { Ui.player = false; Ui.nav?.irPc() }
+            } else if (al != null) {
+                val a = c.albuns[al]
+                val melhor = Acao(Icones.sparkles, "Procurar versão melhor") { pc.biblioteca("melhorar", a.artista, a.titulo) }
+                val completar = Acao(Icones.download, "Completar o álbum") { pc.biblioteca("completar", a.artista, a.titulo) }
+                if (de is Alvo.Faixa) { lista += melhor; lista += completar } else { lista += completar; lista += melhor }
+                if (artValido) lista += discografia
+            } else {
+                if (artValido) lista += discografia
+                val ar = c.artistas[(de as Alvo.Artista).i]
+                val albuns = ar.albuns.map { c.albuns[it.toInt()] }
+                if (albuns.isNotEmpty()) {
+                    lista += Acao(Icones.download, if (albuns.size == 1) "Completar o álbum" else "Completar os ${albuns.size} álbuns") {
+                        for (x in albuns) pc.biblioteca("completar", x.artista, x.titulo)
+                    }
+                    lista += Acao(Icones.sparkles, "Procurar versão melhor de tudo") {
+                        for (x in albuns) pc.biblioteca("melhorar", x.artista, x.titulo)
+                    }
+                }
+            }
+        }
         is Alvo.Faixas -> {
             titulo = alvo.titulo
             sub = plural(alvo.caminhos.size, "faixa", "faixas")
@@ -446,6 +504,7 @@ fun origemDe(c: Colecao, alvo: Alvo): Origem? =
         is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { Origem("Tocando do artista", it.nome) }
         is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { Origem("Tocando da playlist", it.nome) }
         is Alvo.Faixas -> Origem("Tocando", alvo.titulo)
+        is Alvo.Esteira -> origemDe(c, alvo.de)
         is Alvo.Faixa -> null
     }
 

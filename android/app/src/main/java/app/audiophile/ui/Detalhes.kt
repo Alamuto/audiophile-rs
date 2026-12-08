@@ -93,11 +93,11 @@ private fun BarraTopo(lista: LazyListState, titulo: String, cor: Color, nav: Nav
 }
 
 @Composable
-fun CapaGrande(hash: String?, icone: androidx.compose.ui.graphics.vector.ImageVector = Icones.disc3, redonda: Boolean = false) {
+fun CapaGrande(hash: String?, icone: androidx.compose.ui.graphics.vector.ImageVector = Icones.disc3, redonda: Boolean = false, longo: (() -> Unit)? = null) {
     Box(Modifier.fillMaxWidth().padding(top = Tokens.x2, bottom = Tokens.x5), contentAlignment = Alignment.Center) {
         Capa(
             hash,
-            Modifier.size(232.dp).shadow(24.dp, if (redonda) RoundedCornerShape(50) else RoundedCornerShape(Tokens.raioSmall)),
+            Modifier.size(232.dp).shadow(24.dp, if (redonda) RoundedCornerShape(50) else RoundedCornerShape(Tokens.raioSmall)).segurar(longo),
             raio = Tokens.raioSmall,
             grande = true,
             icone = icone,
@@ -143,13 +143,13 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     androidx.activity.compose.BackHandler(sel.isNotEmpty()) { sel.clear() }
     Box(Modifier.fillMaxSize()) {
     TelaColecao(a.titulo, cor.fundo, nav, pad, {
-        CapaGrande(a.capa)
+        CapaGrande(a.capa, longo = { Ui.acoes = Alvo.Esteira(Alvo.Album(i)) })
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.titulo, Tokens.tipoTitle1, linhas = 3)
+            Texto(a.titulo, Tokens.tipoTitle1, linhas = 3, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Album(i)) })
             Spacer(Modifier.height(Tokens.x2))
             val art = c.artistaPorNome[a.artista]
             Row(
-                Modifier.then(if (art != null) Modifier.toque(0.97f, a.artista) { nav.abrir(Tela.Artista(art)) } else Modifier),
+                Modifier.then(if (art != null) Modifier.toque(0.97f, a.artista, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(art)) }) { nav.abrir(Tela.Artista(art)) } else Modifier),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Capa(art?.let { c.capaDoArtista(c.artistas[it]) }, Modifier.size(24.dp), redonda = true, icone = Icones.userRound)

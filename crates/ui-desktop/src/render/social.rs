@@ -379,6 +379,7 @@ impl Casca {
             })
             .child(ico("send", 17.0, if ligado { V::h(v.sobre_ui) } else { v.tenue() }))
             .tooltip(|w, cx| Tooltip::new("Mandar (Enter)").build(w, cx))
+            .botao_a11y("Mandar (Enter)")
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -567,6 +568,7 @@ impl Casca {
             .rounded(px(t().raio.small))
             .cursor_pointer()
             .hover(move |s| s.bg(fundo))
+            .botao_a11y(dica.clone())
             .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
             .on_click(cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
@@ -1846,6 +1848,7 @@ impl Casca {
             .child(ico(icone, 13.0, frente))
             .child(rotulo)
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{base}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();

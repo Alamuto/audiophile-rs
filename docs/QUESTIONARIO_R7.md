@@ -56,3 +56,10 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 31. **"Tocar" no menu do PC.** ★ a) Fica no topo, antes da lista igual à do celular (no PC é o jeito de tocar uma seleção). b) Sai; só duplo clique e Enter tocam.
 32. **"Baixar" no celular.** ★ a) "Baixar versão melhor" (o PC procura e manda). b) Esconder no celular (a faixa já está nele).
 33. **Timer "no fim da faixa".** ★ a) Pausa no fim da faixa atual. b) Pausa no fim do bloco da fila (o álbum, a playlist).
+
+## R7.11 Movimento, tato e acessibilidade
+
+34. **Segurar na lista.** ★ a) Nas linhas e cartões, segurar (ou botão direito) continua abrindo o menu completo, que tem a esteira no fim; só capa e nome nas telas grandes abrem o menu curto. b) Segurar em qualquer capa abre só a esteira.
+35. **Teclado no PC.** ★ a) Os atalhos que já existem (setas, Enter, Espaço, Ctrl K, Alt ←) e o leitor de tela agindo nos botões; Tab de botão em botão fica para o R8. b) Tab percorrendo todos os botões já no R7.
+36. **Cache de compilação (146 GB).** ★ a) Apagar `target/debug` agora (refaz sozinho, já menor) e manter os ajustes. b) Só os ajustes; apagar quando quiser.
+37. **Teste de fumaça e estresse.** ★ a) Uma etapa só para isso depois do R7 (R7.15): todas as funções, caça a bugs e a vazamentos de memória (horas tocando, esteira, sincronia, busca). b) Junto com o fechamento (R7.14).

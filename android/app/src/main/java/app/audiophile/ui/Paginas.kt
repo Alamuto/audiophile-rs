@@ -119,9 +119,9 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     val p = pg
     val ordem = p?.ordemTocar?.map { it.toInt() }?.filter { c.faixas[it].caminho !in estado.prefs.faixasOcultas }.orEmpty()
     TelaColecao(a.nome, cor.fundo, nav, pad, {
-        CapaGrande(capa, Icones.userRound, redonda = true)
+        CapaGrande(capa, Icones.userRound, redonda = true, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(i)) })
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.nome, Tokens.tipoDisplay, linhas = 2)
+            Texto(a.nome, Tokens.tipoDisplay, linhas = 2, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Artista(i)) })
             Spacer(Modifier.height(Tokens.x1))
             Texto("${plural(a.albuns.size, "álbum", "álbuns")} · ${plural(a.faixas.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
         }

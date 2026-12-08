@@ -48,7 +48,7 @@ val acento: Color
 @Composable
 fun Tema(acentoAlvo: Color, papeis: Cores = Tokens.temaDark, conteudo: @Composable () -> Unit) {
     // a troca do acento é uma mola `gentle`: o app inteiro muda de cor junto com a capa
-    val a by animateColorAsState(acentoAlvo, Tokens.gentle(), label = "acento")
+    val a by animateColorAsState(acentoAlvo, androidx.compose.animation.core.tween(700, easing = Tokens.curvaEmphasized), label = "acento")
     CompositionLocalProvider(LocalPaleta provides Paleta(papeis, a), content = conteudo)
 }
 

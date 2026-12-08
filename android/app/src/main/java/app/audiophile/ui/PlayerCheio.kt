@@ -148,7 +148,7 @@ fun PlayerCheio(c: Colecao) {
             // título, artistas e amar
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    AnimatedContent(f.titulo, transitionSpec = { fadeIn(tween(Tokens.msFade)) togetherWith fadeOut(tween(Tokens.msFadeShort)) }, label = "titulo") {
+                    AnimatedContent(f.titulo, Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Faixa(f.caminho)) }, transitionSpec = { fadeIn(tween(Tokens.msFade)) togetherWith fadeOut(tween(Tokens.msFadeShort)) }, label = "titulo") {
                         Texto(it, Tokens.tipoTitle2, Color.White)
                     }
                     Texto(
@@ -156,7 +156,9 @@ fun PlayerCheio(c: Colecao) {
                         Tokens.tipoBody,
                         Color.White.copy(alpha = 0.72f),
                         modifier =
-                            Modifier.toque(0.97f, "Abrir o artista") {
+                            Modifier.toque(0.97f, "Abrir o artista", longo = {
+                                c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k -> Ui.acoes = Alvo.Esteira(Alvo.Artista(k)) }
+                            }) {
                                 c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k ->
                                     Ui.player = false
                                     Ui.nav?.abrir(Tela.Artista(k))
@@ -215,6 +217,7 @@ private fun CapaDeslizante(c: Colecao, hash: String?) {
             Modifier.fillMaxSize()
                 .offset { IntOffset(dx.value.roundToInt(), 0) }
                 .shadow(28.dp, RoundedCornerShape(raio))
+                .segurar { t.caminhos.getOrNull(t.pos)?.let { Ui.acoes = Alvo.Esteira(Alvo.Faixa(it)) } }
                 .pointerInput(t.pos) {
                     detectHorizontalDragGestures(
                         onDragEnd = {

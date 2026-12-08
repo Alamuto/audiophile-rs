@@ -30,6 +30,7 @@ impl Casca {
                 .hover(move |s| s.bg(hover))
                 .child(ico(icone, tam, v.texto()))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .botao_a11y(dica)
         };
         let play = div()
             .id("mini_play")
@@ -87,6 +88,7 @@ impl Casca {
                 .group_hover("mini", |s| s.opacity(1.0))
                 .child(ico(icone, 13.0, if ligado { ativo } else { v.fraco() }))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .botao_a11y(dica)
         };
         let b_topo = alternar(
             "mini_topo",
@@ -288,6 +290,7 @@ impl Casca {
                 .hover(|s| s.bg(gpui_kit::hsla(0.0, 0.0, 1.0, 0.16)))
                 .child(ico(icone, tam, branco))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .botao_a11y(dica)
         };
         let play = div()
             .id("mini_play")

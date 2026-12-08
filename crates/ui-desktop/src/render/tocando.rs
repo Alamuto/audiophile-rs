@@ -8,6 +8,7 @@ use core_meta::letras::{self, Letra};
 use gpui_kit::{HighlightStyle, IntoElement, ParentElement, Render, ScrollEvent, StyledText, uniform_list};
 
 use super::*;
+use crate::esteira_ui::AlvoEsteira;
 use crate::app::{LetraCarregada, Painel};
 use crate::fila_ui::{AcaoFila, LinhaFila, momento};
 use crate::barra_ui::AcaoBarra;
@@ -127,9 +128,11 @@ impl Casca {
                 me.alvo("h_art_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
-                me.executar(&Acao::AbrirArtistaDoNome(artista_principal.clone()), w, cx)
-            }));
+            .on_click({
+                let n = artista_principal.clone();
+                cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx))
+            });
+        let artista = Self::com_esteira(artista, Some(AlvoEsteira::Artista(artista_principal.clone())), cx);
         let id_atual = a.id;
         let cfg_toc = self.motor.config().tocando.clone();
         let h_alb = self.v("h_alb_toc", 0.0);
@@ -161,6 +164,7 @@ impl Casca {
                 cx.notify();
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)));
+        let album = Self::com_esteira(album, Some(AlvoEsteira::AlbumDaFaixa(id_atual)), cx);
 
         let (nota, amada) = self.avaliacao_de(&a.caminho);
         let avaliar = div()
@@ -186,7 +190,7 @@ impl Casca {
             .flex_col()
             .justify_center()
             .gap(px(18.0))
-            .child(
+            .child(Self::com_esteira(
                 div()
                     .id("capa_toc")
                     .relative()
@@ -202,7 +206,9 @@ impl Casca {
                     .cursor_pointer()
                     .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v))
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx))),
-            )
+                Some(AlvoEsteira::Faixa(id_atual)),
+                cx,
+            ))
             .child(
                 div()
                     .opacity(tp)
@@ -224,7 +230,11 @@ impl Casca {
                             ))
                             .child(div().flex().gap(px(4.0)).child(b_mini).child(b_cheia)),
                     )
-                    .child(tipo(div(), t().tipo.title1).line_clamp(2).child(a.titulo.clone()))
+                    .child(Self::com_esteira(
+                        tipo(div(), t().tipo.title1).id("toc_titulo").line_clamp(2).child(a.titulo.clone()),
+                        Some(AlvoEsteira::Faixa(id_atual)),
+                        cx,
+                    ))
                     .child(artista)
                     .child(album)
                     .child(avaliar)
@@ -867,6 +877,7 @@ impl Casca {
                 .cursor_pointer()
                 .child(ico(icone, 14.0, if ativo { v.ac() } else { v.fraco() }))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .botao_a11y(dica)
                 .on_click(cx.listener(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&Acao::Fila(acao.clone()), w, cx);
@@ -952,6 +963,7 @@ impl Casca {
             .cursor_pointer()
             .child(ico("x", 14.0, v.fraco()))
             .tooltip(|w, cx| Tooltip::new("Tirar da fila").build(w, cx))
+            .botao_a11y("Tirar da fila")
             .on_click(cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&Acao::RemoverDaFila(i), w, cx);
@@ -1662,6 +1674,7 @@ impl Casca {
             lista = lista.child(
                 tipo(div(), t().tipo.callout)
                     .id(("menu_item", i + if pagina { 1000 } else { 0 }))
+                    .com_papel(Role::MenuItem, rotulo.clone())
                     .h(px(ITEM))
                     .flex_none()
                     .px(px(10.0))

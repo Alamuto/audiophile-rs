@@ -238,6 +238,7 @@ impl Casca {
             .cursor_pointer()
             .child(ico(if amada { "heart-fill" } else { "heart" }, tamanho * pulso, cor))
             .tooltip(move |w, cx| Tooltip::new(if amada { "Tirar do “amei”" } else { "Amei" }).build(w, cx))
+            .botao_a11y(if amada { "Tirar do “amei”" } else { "Amei" })
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -380,6 +381,17 @@ impl Casca {
                 self.executar(&l(AcaoLista::NovaNoMenu), window, cx);
                 self.nome_lista.update(cx, |s, cx| s.set_value("Para a estrada", window, cx));
             }
+            return;
+        }
+        if qual == "menu_esteira" || qual == "menu_esteira_art" {
+            use crate::esteira_ui::AlvoEsteira;
+            let alvo = if qual == "menu_esteira" {
+                AlvoEsteira::Album(0)
+            } else {
+                let a = self.colecao.as_ref().map(|c| c.albuns[0].artista.clone()).unwrap_or_default();
+                AlvoEsteira::Artista(a)
+            };
+            self.menu_esteira(alvo, 520.0, 300.0);
             return;
         }
         if qual == "menu_dormir" {
@@ -1044,6 +1056,7 @@ impl Casca {
             .cursor_pointer()
             .child(ico("list-plus", 16.0, v.ac()))
             .tooltip(|w, cx| Tooltip::new("Criar ou importar").build(w, cx))
+            .botao_a11y("Criar ou importar")
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -1404,6 +1417,7 @@ impl Casca {
                         if faltando == 1 { "encontrada" } else { "encontradas" }
                     ))
                     .tooltip(|w, cx| Tooltip::new("Arquivos que saíram da coleção (movidos ou apagados)").build(w, cx))
+                    .botao_a11y("Arquivos que saíram da coleção (movidos ou apagados)")
                     .on_hover(cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
@@ -1551,6 +1565,7 @@ impl Casca {
                 .cursor_pointer()
                 .child(ico("ellipsis", 18.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new("Mais").build(w, cx))
+                .botao_a11y("Mais")
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_pl_tres", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
@@ -1791,6 +1806,7 @@ impl Casca {
                 .cursor_pointer()
                 .child(ico("x", 14.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new("Tirar da playlist").build(w, cx))
+                .botao_a11y("Tirar da playlist")
                 .on_click(cx.listener(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&l(AcaoLista::RemoverPosicoes(vec![pos])), w, cx);
@@ -2044,6 +2060,8 @@ impl Casca {
             caixa = caixa.child(
                 tipo(div(), t().tipo.callout)
                     .id(("suspenso_item", i))
+                    .com_papel(if it.marcado { Role::MenuItemCheckBox } else { Role::MenuItem }, it.rotulo.clone())
+                    .when(it.marcado, |d| d.aria_toggled(Toggled::True))
                     .h(px(ITEM_SUSPENSO))
                     .flex_none()
                     .px(px(10.0))
@@ -2258,7 +2276,8 @@ impl Casca {
         if atual.is_some() {
             linha = linha.child(div().w(px(6.0))).child(
                 self.botao("pl_dinamica", Some("list-plus"), "Playlist dinâmica", false, v, cx, l(AcaoLista::Dinamica))
-                    .tooltip(|w, cx| Tooltip::new("Uma lista inteligente nova: estas regras mais o filtro").build(w, cx)),
+                    .tooltip(|w, cx| Tooltip::new("Uma lista inteligente nova: estas regras mais o filtro").build(w, cx))
+                    .botao_a11y("Uma lista inteligente nova: estas regras mais o filtro"),
             );
         }
         Some(linha)
@@ -2822,6 +2841,7 @@ impl Casca {
                 .cursor_pointer()
                 .child(ico("x", 15.0, if h > 0.5 { hsla(t().tom_erro) } else { v.tenue() }))
                 .tooltip(|w, cx| Tooltip::new("Tirar esta regra").build(w, cx))
+                .botao_a11y("Tirar esta regra")
                 .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                     me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();

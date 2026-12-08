@@ -1100,6 +1100,7 @@ impl Casca {
                     .justify_center()
                     .cursor_pointer()
                     .child(bola)
+                    .botao_a11y(nome.clone())
                     .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(nome.clone()).build(w, cx))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_ac{i}"), "snappy", if *e { 1.0 } else { 0.0 });

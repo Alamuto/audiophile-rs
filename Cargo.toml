@@ -37,3 +37,14 @@ todo = "warn"
 [profile.release]
 lto = "thin"
 codegen-units = 1
+# R7.11: sem símbolos no executável (o tamanho do app); os relatórios de pane usam o backtrace do
+# próprio Rust, que fica só com endereços
+strip = "symbols"
+
+# R7.11: o cache de compilação passava de 140 GB em target/debug. Depuração só com as linhas (o
+# suficiente para backtraces), e nenhuma informação de depuração nas dependências.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

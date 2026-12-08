@@ -491,6 +491,7 @@ impl Casca {
             .bg(v.ac_a(0.06 + 0.10 * h))
             .child(ico(icone, 15.0, cor_i))
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -1652,6 +1653,7 @@ impl Casca {
             .justify_center()
             .child(ico(icone, 15.0, cor_i))
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
     }
 
     // ------------------------------------------------------------------ transferências

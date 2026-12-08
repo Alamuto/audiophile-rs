@@ -572,6 +572,7 @@ impl Casca {
                         .bg(if ativo { v.ac() } else { hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.06 + 0.08 * h)) })
                         .shadow(sombra(if h > 0.3 { 3 } else { 1 }, me.escuro()))
                         .child(ico(icone, 22.0, if ativo { V::h(v.sobre) } else { v.texto() }))
+                        .botao_a11y(rotulo)
                         .tooltip(move |w, cx| Tooltip::new(rotulo).build(w, cx))
                         .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });

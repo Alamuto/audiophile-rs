@@ -449,6 +449,7 @@ impl Casca {
                 .bg(hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.06 + 0.06 * h)))
                 .child(ico(icone, 16.0, v.texto()))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+                .botao_a11y(dica)
                 .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();

@@ -28,6 +28,7 @@ impl Casca {
                     if pode_voltar { v.texto() } else { hsla(com_alfa(v.p.text_faint, 0.5)) },
                 ))
                 .tooltip(|w, cx| Tooltip::new("Voltar (Alt ←)").build(w, cx))
+                .botao_a11y("Voltar (Alt ←)")
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_topo_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
@@ -154,6 +155,7 @@ impl Casca {
                         .opacity(if ativa { 1.0 } else { 0.35 + 0.65 * h })
                         .child(ico("x", 12.0, cor_t))
                         .tooltip(|w, cx| Tooltip::new("Fechar (Ctrl W)").build(w, cx))
+                        .botao_a11y("Fechar (Ctrl W)")
                         .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&format!("h_aba_x{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
@@ -225,6 +227,7 @@ impl Casca {
                 )
             })
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();

@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,7 +97,7 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         BasicTextField(
                             termo,
                             { termo = it },
-                            Modifier.fillMaxWidth(),
+                            Modifier.fillMaxWidth().semantics { contentDescription = "Buscar na biblioteca" },
                             singleLine = true,
                             textStyle = estilo(Tokens.tipoBody, cores.bg),
                             cursorBrush = SolidColor(cores.bg),

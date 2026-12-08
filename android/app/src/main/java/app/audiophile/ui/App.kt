@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -158,6 +160,9 @@ class Navegacao {
 
 @Composable
 fun App() {
+    val ctxMov = androidx.compose.ui.platform.LocalContext.current
+    app.audiophile.tema.Tokens.reduzido = estado.prefs.movimentoReduzido ||
+        android.provider.Settings.Global.getFloat(ctxMov.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     val nav = remember { Navegacao() }
     Ui.nav = nav
     androidx.compose.runtime.LaunchedEffect(Ui.pendente) {
@@ -276,7 +281,7 @@ private fun BarraAbas(nav: Navegacao) {
                 Modifier.weight(1f).fillMaxHeight().toque(0.9f, a.rotulo) {
                     view.tato(Tato.Tique)
                     nav.ir(a)
-                },
+                }.semantics { selected = ativa },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {

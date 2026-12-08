@@ -41,6 +41,9 @@ sealed interface Alvo {
 
     /** Várias faixas de uma vez (amadas, gênero, uma seleção). */
     data class Faixas(val titulo: String, val caminhos: List<String>) : Alvo
+
+    /** R7.11: segurar a capa ou o nome: só a esteira do PC (completar, discografia, versão melhor). */
+    data class Esteira(val de: Alvo) : Alvo
 }
 
 /** Um pedido de texto (nome de playlist, link do PC). */

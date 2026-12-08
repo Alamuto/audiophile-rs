@@ -51,6 +51,10 @@ impl Casca {
             let sel = self.v(&sk, if i == aberta { 1.0 } else { 0.0 });
             self.alvo(&sk, "snappy", if i == aberta { 1.0 } else { 0.0 });
             let cor_txt = hsla(cor::misturar(cor::misturar(v.p.text_muted, v.p.text, 0.5 * h), v.p.text, sel));
+            let nome_a11y = match aba.n {
+                Some(n) => format!("{} ({n})", aba.rotulo),
+                None => aba.rotulo.to_string(),
+            };
             let mut rotulo = div().flex().items_center().gap(px(6.0)).child(
                 tipo(div(), t().tipo.body)
                     .font_weight(peso(if i == aberta { 650.0 } else { 500.0 }))
@@ -72,6 +76,8 @@ impl Casca {
             linha = linha.child(
                 div()
                     .id(SharedString::from(format!("{chave}{i}")))
+                    .com_papel(Role::Tab, nome_a11y)
+                    .aria_selected(i == aberta)
                     .flex()
                     .flex_col()
                     .gap(px(8.0))
@@ -156,14 +162,17 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(24.0))
-            .child(
+            .child(Self::com_esteira(
                 div()
+                    .id("art_foto")
                     .size(px(128.0))
                     .flex_none()
                     .rounded_full()
                     .shadow(sombra(3, self.escuro()))
                     .child(self.avatar_grande(&a.nome, 128.0)),
-            )
+                Some(crate::esteira_ui::AlvoEsteira::Artista(a.nome.clone())),
+                cx,
+            ))
             .child(
                 div()
                     .flex_1()
@@ -172,7 +181,7 @@ impl Casca {
                     .flex_col()
                     .gap(px(6.0))
                     .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
-                    .child(tipo(div(), t().tipo.display).truncate().child(nome.clone()))
+                    .child(Self::com_esteira(tipo(div(), t().tipo.display).id("art_nome").truncate().child(nome.clone()), Some(crate::esteira_ui::AlvoEsteira::Artista(a.nome.clone())), cx))
                     .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
                         "{} · {}",
                         plural(a.albuns.len(), "álbum", "álbuns"),

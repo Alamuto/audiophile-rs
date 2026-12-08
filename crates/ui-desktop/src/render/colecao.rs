@@ -842,6 +842,7 @@ impl Casca {
                     me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
                 }
             }));
+        let artista = Self::com_esteira(artista, Some(crate::esteira_ui::AlvoEsteira::Artista(a.artista.clone())), cx);
         let mut meta = vec![];
         if a.ano > 0 {
             meta.push(a.ano.to_string());
@@ -959,9 +960,9 @@ impl Casca {
                 .flex_col()
                 .gap(px(12.0))
                 .pt(px(50.0))
-                .child(div().rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)))
+                .child(Self::com_esteira(div().id("alb_capa").rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
                 .child(tipo(div(), t().tipo.micro).mt(px(8.0)).text_color(v.ac()).child(rotulo))
-                .child(tipo(div(), t().tipo.title1).w_full().flex_none().child(a.titulo.clone()))
+                .child(Self::com_esteira(tipo(div(), t().tipo.title1).id("alb_titulo").w_full().flex_none().child(a.titulo.clone()), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
                 .child(artista)
                 .child(info_meta)
                 .when(!generos.is_empty(), |d| d.child(fichas))
@@ -986,7 +987,7 @@ impl Casca {
             .flex()
             .items_end()
             .gap(px(28.0))
-            .child(div().rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)))
+            .child(Self::com_esteira(div().id("alb_capa2").rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
             .child(
                 div()
                     .flex_1()
@@ -995,7 +996,7 @@ impl Casca {
                     .flex_col()
                     .gap(px(6.0))
                     .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
-                    .child(tipo(div(), t().tipo.display).line_clamp(3).child(a.titulo.clone()))
+                    .child(Self::com_esteira(tipo(div(), t().tipo.display).id("alb_titulo2").line_clamp(3).child(a.titulo.clone()), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
                     .child(artista)
                     .child(info_meta.mt(px(4.0)))
                     .when(!generos.is_empty(), |d| d.child(fichas))

@@ -13,7 +13,7 @@ use gpui_kit::component::{Theme, TitleBar};
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyElement, BoxShadow, Context, Div, FontFeatures, FontWeight, Hsla, KeyDownEvent, MouseButton, MouseDownEvent,
-    MouseMoveEvent, ObjectFit, SharedString, Stateful, Window, canvas, div, img, point, px, relative, svg,
+    MouseMoveEvent, ObjectFit, Role, SharedString, Stateful, Toggled, Window, canvas, div, img, point, px, relative, svg,
 };
 
 use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
@@ -248,6 +248,8 @@ impl Casca {
                 )
             })
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
+            .when(ativo, |d| d.aria_toggled(Toggled::True))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -269,6 +271,22 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| {
                 me.executar(&acao, w, cx);
             }))
+    }
+
+    /// R7.11: o botão direito sobre a capa ou o nome abre o menu curto da esteira (completar,
+    /// discografia, versão melhor). No celular é o dedo segurado.
+    fn com_esteira(d: Stateful<Div>, alvo: Option<crate::esteira_ui::AlvoEsteira>, cx: &mut Context<Self>) -> Stateful<Div> {
+        match alvo {
+            None => d,
+            Some(a) => d.on_mouse_down(
+                MouseButton::Right,
+                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    me.menu_esteira(a.clone(), f32::from(e.position.x), f32::from(e.position.y));
+                    cx.notify();
+                }),
+            ),
+        }
     }
 
     /// Botão de texto. `primario`: fundo no acento.
@@ -323,7 +341,9 @@ impl Casca {
         if let Some(n) = nome_icone {
             d = d.child(ico(n, 16.0, frente));
         }
-        d.child(rotulo.into())
+        let rotulo: SharedString = rotulo.into();
+        d.botao_a11y(rotulo.clone())
+            .child(rotulo)
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -362,6 +382,7 @@ impl Casca {
                     .cursor(gpui_kit::CursorStyle::OperationNotAllowed),
             )
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
+            .botao_a11y(dica)
     }
 
     fn kbd(texto: &str, v: &V) -> Div {
@@ -495,14 +516,20 @@ impl Casca {
             .as_ref()
             .and_then(|a| core_library::delimitado::de_delimitado(&a.artistas).into_iter().next());
         let link = |id: &'static str, texto: String, h: Hsla, acao: Option<Acao>, cx: &mut Context<Self>| {
+            use crate::esteira_ui::AlvoEsteira;
+            let alvo = match &acao {
+                Some(Acao::AbrirArtistaDoNome(n)) => Some(AlvoEsteira::Artista(n.clone())),
+                Some(Acao::AbrirAlbumDaFaixa(id)) => Some(AlvoEsteira::AlbumDaFaixa(*id)),
+                _ => id_atual.map(AlvoEsteira::Faixa),
+            };
             let tem = acao.is_some();
-            div()
+            Self::com_esteira(div()
                 .id(id)
                 .min_w_0()
                 .truncate()
                 .text_color(h)
                 .when(tem, |d| d.cursor_pointer().hover(|s| s.underline()))
-                .child(texto)
+                .child(texto), alvo, cx)
                 .when_some(acao, |d, a| d.on_click(cx.listener(move |me, _, w, cx| me.executar(&a, w, cx))))
         };
         let linha2 = div()
@@ -579,7 +606,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(12.0))
-                    .child(
+                    .child(Self::com_esteira(
                         div()
                             .id("barra_capa")
                             .relative()
@@ -594,11 +621,14 @@ impl Casca {
                             .cursor_pointer()
                             .child(self.capa(capa_hash.as_deref(), 52.0, t().raio.small, v))
                             .tooltip(|w, cx| Tooltip::new("Abrir Tocando agora").build(w, cx))
+                            .botao_a11y("Abrir Tocando agora")
                             .on_click(cx.listener(|me, _, _, cx| {
                                 me.ir(Tela::Tocando);
                                 cx.notify();
                             })),
-                    )
+                        id_atual.map(crate::esteira_ui::AlvoEsteira::Faixa),
+                        cx,
+                    ))
                     .child(textos)
                     .when_some(self.visualizador(v, cx), |d, e| d.child(e)),
             );
@@ -630,6 +660,7 @@ impl Casca {
             )
             .cursor_pointer()
             .tooltip(move |w, cx| Tooltip::new(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" }).build(w, cx))
+            .botao_a11y(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" })
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -841,6 +872,7 @@ impl Casca {
                 .cursor_pointer()
                 .child(ico(icone_s, 12.0, hsla(cor_s)))
                 .child(texto)
+                .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
                 .on_click(cx.listener(|me, _, _, cx| {
                     me.ir(Tela::Tocando);
@@ -2015,5 +2047,40 @@ impl Casca {
             let _ = self.motor.mudar_config(|c| c.audio.volume = vol);
         }
         cx.notify();
+    }
+}
+
+/// R7.11: o leitor de tela (AccessKit) só enxerga o que tem papel. Os botões levam o papel e um nome;
+/// o atalho que a dica mostra entre parênteses vira `aria_keyshortcuts`, não parte do nome.
+pub(crate) trait Acessivel: StatefulInteractiveElement + Sized {
+    fn botao_a11y(self, rotulo: impl Into<SharedString>) -> Self {
+        self.com_papel(Role::Button, rotulo)
+    }
+    fn com_papel(self, papel: Role, rotulo: impl Into<SharedString>) -> Self {
+        let r: SharedString = rotulo.into();
+        let (nome, atalho) = separar_atalho(&r);
+        let e = self.role(papel).aria_label(nome);
+        match atalho {
+            Some(a) => e.aria_keyshortcuts(a),
+            None => e,
+        }
+    }
+}
+impl<E: StatefulInteractiveElement> Acessivel for E {}
+
+/// "Tocar (Espaço)" → ("Tocar", Some("Espaço")).
+pub(crate) fn separar_atalho(r: &str) -> (String, Option<String>) {
+    match r.rfind(" (") {
+        Some(i) if r.ends_with(')') => (r[..i].to_string(), Some(r[i + 2..r.len() - 1].to_string())),
+        _ => (r.to_string(), None),
+    }
+}
+
+#[cfg(test)]
+mod testes_a11y {
+    #[test]
+    fn atalho_sai_do_nome() {
+        assert_eq!(super::separar_atalho("Tocar (Espaço)"), ("Tocar".into(), Some("Espaço".into())));
+        assert_eq!(super::separar_atalho("Fila"), ("Fila".into(), None));
     }
 }

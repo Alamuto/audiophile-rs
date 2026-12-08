@@ -92,6 +92,7 @@ impl Casca {
                     .relative()
                     .top(px(10.0 * (1.0 - aberto))),
                 )
+                .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_vis", "snappy", if *e { 1.0 } else { 0.0 });

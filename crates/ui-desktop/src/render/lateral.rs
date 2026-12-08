@@ -318,6 +318,8 @@ impl Casca {
                 let sel = self.tela == Tela::Playlists && self.listas.sel.is_some() && self.listas.sel == self.id_amei();
                 let n = self.id_amei().map(|id| self.listas.contagens.get(&id).copied().unwrap_or(0));
                 base.cursor_pointer()
+                    .com_papel(Role::TreeItem, "Amei")
+                    .aria_selected(sel)
                     .bg(v.ac_a(if sel { 0.14 } else { 0.07 * h }))
                     .child(capa_amei(36.0, v))
                     .child(texto(
@@ -339,6 +341,8 @@ impl Casca {
                 let giro = self.v(&format!("sec_{k}"), if aberta { 1.0 } else { 0.0 });
                 self.alvo(&format!("sec_{k}"), "snappy", if aberta { 1.0 } else { 0.0 });
                 base.cursor_pointer()
+                    .com_papel(Role::TreeItem, titulo)
+                    .aria_expanded(aberta)
                     .bg(v.ac_a(0.05 * h))
                     .child(
                         div()
@@ -402,6 +406,8 @@ impl Casca {
                 let id = *id;
                 base.pl(px(8.0 + 14.0 * *nivel as f32))
                     .cursor_pointer()
+                    .com_papel(Role::TreeItem, format!("Pasta {nome}"))
+                    .aria_expanded(aberta)
                     .bg(v.ac_a(0.07 * h))
                     .child(ico(if aberta { "folder-open" } else { "folder" }, 16.0, v.fraco()))
                     .child(tipo(div(), t().tipo.callout).flex_1().truncate().child(nome))
@@ -490,6 +496,7 @@ impl Casca {
         };
         let fixado = matches!(l, Linha::Playlist(_, _, true) | Linha::Album(_, true) | Linha::Artista(_, true) | Linha::Genero(_, true));
         let titulo = self.rotulo_da_aba(&crate::abas::Aba { lugar: l.lugar(self).unwrap_or_else(|| self.lugar_atual()), fixa: None, atras: Vec::new() }).0;
+        let titulo_a11y = titulo.clone();
         let arrasto = ArrastoBib { playlist, fixar: chave.clone(), titulo, fundo: hsla(self.acento()), texto: V::h(cor::sobre_ui(self.acento())) };
         let realce = hsla(com_alfa(self.acento(), 0.18));
         let base = base.on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone())).when(fixado, |d| {
@@ -502,6 +509,8 @@ impl Casca {
         });
         let (l1, l2) = (l.clone(), l);
         base.cursor_pointer()
+            .com_papel(Role::TreeItem, titulo_a11y)
+            .aria_selected(sel)
             .bg(hsla(com_alfa(self.acento(), if sel { 0.14 } else { 0.07 * h })))
             .on_click(cx.listener(move |me, ev: &ClickEvent, w, cx| {
                 let Some(lugar) = l1.lugar(me) else {
