@@ -19,7 +19,7 @@ impl Casca {
         let novo = !self.motor.config().interface.fixados.iter().any(|x| x == chave);
         let _ = self.motor.mudar_config(|c| fixar_em(&mut c.interface.fixados, chave, antes));
         if novo {
-            self.avisar("Fixado na Biblioteca", false);
+            self.avisar(tr!("Fixado na Biblioteca"), false);
         }
     }
 }

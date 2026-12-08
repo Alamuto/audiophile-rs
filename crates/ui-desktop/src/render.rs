@@ -48,9 +48,9 @@ gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
 
 pub fn atalhos(cx: &mut gpui_kit::App) {
     cx.bind_keys([
-        gpui_kit::KeyBinding::new("up", PaletaAcima, Some("Paleta > Input")),
-        gpui_kit::KeyBinding::new("down", PaletaAbaixo, Some("Paleta > Input")),
-        gpui_kit::KeyBinding::new("escape", PaletaFechar, Some("Paleta > Input")),
+        gpui_kit::KeyBinding::new("up", PaletaAcima, Some(tr!("Paleta > Input"))),
+        gpui_kit::KeyBinding::new("down", PaletaAbaixo, Some(tr!("Paleta > Input"))),
+        gpui_kit::KeyBinding::new("escape", PaletaFechar, Some(tr!("Paleta > Input"))),
     ]);
 }
 
@@ -510,7 +510,7 @@ impl Casca {
         let (titulo, art, album) = atual
             .as_ref()
             .map(|a| (a.titulo.clone(), artistas(&a.artistas), a.album.clone()))
-            .unwrap_or_else(|| ("Nada tocando".into(), "Ctrl K para buscar".into(), String::new()));
+            .unwrap_or_else(|| (tr!("Nada tocando").into(), tr!("Ctrl K para buscar").into(), String::new()));
         let id_atual = atual.as_ref().map(|a| a.id);
         let primeiro_artista = atual
             .as_ref()
@@ -620,8 +620,8 @@ impl Casca {
                             .shadow(sombra(2, self.escuro()))
                             .cursor_pointer()
                             .child(self.capa(capa_hash.as_deref(), 52.0, t().raio.small, v))
-                            .tooltip(|w, cx| Tooltip::new("Abrir Tocando agora").build(w, cx))
-                            .botao_a11y("Abrir Tocando agora")
+                            .tooltip(|w, cx| Tooltip::new(tr!("Abrir Tocando agora")).build(w, cx))
+                            .botao_a11y(tr!("Abrir Tocando agora"))
                             .on_click(cx.listener(|me, _, _, cx| {
                                 me.ir(Tela::Tocando);
                                 cx.notify();
@@ -659,8 +659,8 @@ impl Casca {
                     .child(ico(if tocando { "pause" } else { "play" }, 17.0 * pr, V::h(v.sobre_ui))),
             )
             .cursor_pointer()
-            .tooltip(move |w, cx| Tooltip::new(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" }).build(w, cx))
-            .botao_a11y(if tocando { "Pausar (Espaço)" } else { "Tocar (Espaço)" })
+            .tooltip(move |w, cx| Tooltip::new(if tocando { tr!("Pausar (Espaço)") } else { tr!("Tocar (Espaço)") }).build(w, cx))
+            .botao_a11y(if tocando { tr!("Pausar (Espaço)") } else { tr!("Tocar (Espaço)") })
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -687,16 +687,16 @@ impl Casca {
         };
         let aleatorio = self.inst.aleatorio;
         let repetir_ativo = self.inst.repetir != Repetir::Desligado;
-        let b_alea = self.botao_icone("alea", "shuffle", 16.0, aleatorio, "Aleatório (Ctrl S)", v, cx, Acao::AlternarAleatorio);
-        let b_ant = self.botao_icone("ant", "skip-back", 18.0, false, "Anterior (Ctrl ←)", v, cx, Acao::Anterior);
-        let b_prox = self.botao_icone("prox", "skip-forward", 18.0, false, "Próxima (Ctrl →)", v, cx, Acao::Proxima);
-        let b_rep = self.botao_icone("rep", repetir_icone, 16.0, repetir_ativo, "Repetir (Ctrl R)", v, cx, Acao::CiclarRepetir);
+        let b_alea = self.botao_icone("alea", "shuffle", 16.0, aleatorio, tr!("Aleatório (Ctrl S)"), v, cx, Acao::AlternarAleatorio);
+        let b_ant = self.botao_icone("ant", "skip-back", 18.0, false, tr!("Anterior (Ctrl ←)"), v, cx, Acao::Anterior);
+        let b_prox = self.botao_icone("prox", "skip-forward", 18.0, false, tr!("Próxima (Ctrl →)"), v, cx, Acao::Proxima);
+        let b_rep = self.botao_icone("rep", repetir_icone, 16.0, repetir_ativo, tr!("Repetir (Ctrl R)"), v, cx, Acao::CiclarRepetir);
         let b_parar = self
             .motor
             .config()
             .interface
             .botao_parar
-            .then(|| self.botao_icone("parar", "square", 15.0, false, "Parar", v, cx, Acao::Parar));
+            .then(|| self.botao_icone("parar", "square", 15.0, false, tr!("Parar"), v, cx, Acao::Parar));
         let controles = div()
             .w_full()
             .flex()
@@ -845,11 +845,11 @@ impl Casca {
                 TipoAmostra::F32 => String::new(),
             };
             let (cor_s, texto, icone_s, nome) = if s.bitperfect {
-                (t().tom_ok, format!("{bits}{khz}"), "shield-check", "Bit-perfect")
+                (t().tom_ok, format!("{bits}{khz}"), "shield-check", tr!("Bit-perfect"))
             } else if f.exclusivo {
-                (v.p.text_muted, format!("{bits}{khz}"), "speaker", "Exclusivo")
+                (v.p.text_muted, format!("{bits}{khz}"), "speaker", tr!("Exclusivo"))
             } else {
-                (v.p.text_faint, format!("{khz} kHz"), "speaker", "Compartilhado")
+                (v.p.text_faint, format!("{khz} kHz"), "speaker", tr!("Compartilhado"))
             };
             let dica: SharedString = format!(
                 "{nome}: {}",
@@ -888,7 +888,7 @@ impl Casca {
             "list-plus",
             16.0,
             false,
-            "Adicionar à playlist",
+            tr!("Adicionar à playlist"),
             v,
             cx,
             Acao::Barra(AcaoBarra::Playlist),
@@ -900,7 +900,7 @@ impl Casca {
                 "radio-tower",
                 16.0,
                 radio.is_some(),
-                if radio.is_some() { "Rádio ligada: clique para desligar" } else { "Começar rádio desta faixa" },
+                if radio.is_some() { tr!("Rádio ligada: clique para desligar") } else { tr!("Começar rádio desta faixa") },
                 v,
                 cx,
                 Acao::Barra(AcaoBarra::Radio),
@@ -912,7 +912,7 @@ impl Casca {
                 "mic-vocal",
                 16.0,
                 self.letra_flutuante,
-                "Letra (Ctrl L)",
+                tr!("Letra (Ctrl L)"),
                 v,
                 cx,
                 Acao::Barra(AcaoBarra::Letra),
@@ -925,7 +925,7 @@ impl Casca {
             "list-music",
             16.0,
             no_tocando && painel == crate::app::Painel::Fila,
-            "Fila (Ctrl Q)",
+            tr!("Fila (Ctrl Q)"),
             v,
             cx,
             Acao::Painel(crate::app::Painel::Fila),
@@ -935,7 +935,7 @@ impl Casca {
             "monitor-speaker",
             16.0,
             self.tela == Tela::Aparelhos,
-            "Dispositivos",
+            tr!("Dispositivos"),
             v,
             cx,
             Acao::Ir(Tela::Aparelhos),
@@ -951,7 +951,7 @@ impl Casca {
         let hv = self.v("h_vol", 0.0).max(if self.arrastando_volume { 1.0 } else { 0.0 });
         let celv = self.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
-        let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, "Sem som", v, cx, Acao::AlternarMudo);
+        let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, tr!("Sem som"), v, cx, Acao::AlternarMudo);
         let volume = (!apertada).then(|| {
             div()
                 .id("volume")
@@ -1009,13 +1009,13 @@ impl Casca {
                     cx.notify();
                 }))
         });
-        let b_mais = self.botao_icone("barra_mais", "ellipsis", 16.0, false, "Mais", v, cx, Acao::Barra(AcaoBarra::Mais));
+        let b_mais = self.botao_icone("barra_mais", "ellipsis", 16.0, false, tr!("Mais"), v, cx, Acao::Barra(AcaoBarra::Mais));
         let b_expandir = self.botao_icone(
             "barra_expandir",
             if no_tocando { "minimize-2" } else { "maximize-2" },
             15.0,
             no_tocando,
-            if no_tocando { "Voltar" } else { "Tocando agora" },
+            if no_tocando { tr!("Voltar") } else { tr!("Tocando agora") },
             v,
             cx,
             if no_tocando { Acao::Voltar } else { Acao::Ir(Tela::Tocando) },
@@ -1085,10 +1085,10 @@ impl Casca {
                     let mut it = linhas.iter().filter(|s| !s.trim().is_empty());
                     let um = it.next().cloned().unwrap_or_default();
                     let dois = it.next().cloned().unwrap_or_default();
-                    ("Letra sem tempos".into(), um, dois)
+                    (tr!("Letra sem tempos").into(), um, dois)
                 }
             },
-            None => (String::new(), "Sem letra para esta faixa".into(), String::new()),
+            None => (String::new(), tr!("Sem letra para esta faixa").into(), String::new()),
         };
         let linha = |s: String, forte: bool| {
             tipo(div(), if forte { t().tipo.headline } else { t().tipo.callout })
@@ -1120,7 +1120,7 @@ impl Casca {
                         .items_center()
                         .gap(px(6.0))
                         .child(ico("mic-vocal", 13.0, v.ac()))
-                        .child(tipo(div(), t().tipo.caption).flex_1().text_color(v.ac()).font_weight(peso(600.0)).child("Letra"))
+                        .child(tipo(div(), t().tipo.caption).flex_1().text_color(v.ac()).font_weight(peso(600.0)).child(tr!("Letra")))
                         .child(
                             div()
                                 .id("letra_flut_fechar")
@@ -1260,16 +1260,16 @@ impl Casca {
                     .items_center()
                     .justify_center()
                     .gap(px(4.0))
-                    .child(tipo(div(), t().tipo.body).child(format!("Nada encontrado para \u{201c}{q}\u{201d}")))
+                    .child(tipo(div(), t().tipo.body).child(trf!("Nada encontrado para “{q}”", q = q)))
                     .child(
                         tipo(div(), t().tipo.caption)
                             .text_color(v.tenue())
-                            .child("Tente parte do título, do artista ou do álbum."),
+                            .child(tr!("Tente parte do título, do artista ou do álbum.")),
                     ),
             );
         }
         let painel = div()
-            .key_context("Paleta")
+            .key_context(tr!("Paleta"))
             .on_action(cx.listener(|me, _: &PaletaAcima, _, cx| {
                 me.mover_sel(-1);
                 cx.notify();
@@ -1309,7 +1309,7 @@ impl Casca {
                             .text_size(px(t().tipo.headline.tamanho))
                             .child(Input::new(&self.paleta).appearance(false).bordered(false)),
                     )
-                    .child(Self::kbd("Esc", v)),
+                    .child(Self::kbd(tr!("Esc"), v)),
             )
             .child(lista.h(px(altura_lista)).overflow_hidden())
             .child(
@@ -1335,7 +1335,7 @@ impl Casca {
                             .flex()
                             .gap(px(6.0))
                             .items_center()
-                            .child(Self::kbd("Enter", v))
+                            .child(Self::kbd(tr!("Enter"), v))
                             .child("abrir"),
                     )
                     .child(
@@ -1343,7 +1343,7 @@ impl Casca {
                             .flex()
                             .gap(px(6.0))
                             .items_center()
-                            .child(Self::kbd("Esc", v))
+                            .child(Self::kbd(tr!("Esc"), v))
                             .child("fechar"),
                     ),
             );
@@ -1522,7 +1522,7 @@ pub fn medir(q: &[f32]) -> Option<(usize, f32, f32, f32)> {
 fn artistas(s: &str) -> String {
     let v = core_library::delimitado::de_delimitado(s);
     if v.is_empty() {
-        "Artista desconhecido".into()
+        tr!("Artista desconhecido").into()
     } else {
         v.join(", ")
     }

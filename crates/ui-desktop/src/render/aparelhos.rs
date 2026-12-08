@@ -22,9 +22,9 @@ const LARGURA_QR: f32 = 300.0;
 const LADO_QR: f32 = 212.0;
 
 const PERMISSOES: [(Permission, &str, &str); 3] = [
-    (Permission::Request, "search", "Pedir álbuns"),
-    (Permission::RemoteControl, "sliders-horizontal", "Controlar o player"),
-    (Permission::Receive, "download", "Receber músicas"),
+    (Permission::Request, "search", tr_chave!("Pedir álbuns")),
+    (Permission::RemoteControl, "sliders-horizontal", tr_chave!("Controlar o player")),
+    (Permission::Receive, "download", tr_chave!("Receber músicas")),
 ];
 
 const MAIS: [u32; 5] = [0, 25, 50, 100, 200];
@@ -57,9 +57,9 @@ fn agora_s() -> i64 {
 fn validade(vence: i64) -> String {
     let falta = vence - agora_s();
     if falta <= 60 {
-        "vale menos de 1 min".into()
+        tr!("vale menos de 1 min").into()
     } else {
-        format!("vale mais {} min", falta / 60)
+        trf!("vale mais {a0} min", a0 = falta / 60)
     }
 }
 
@@ -74,7 +74,7 @@ impl Casca {
             let botao = self.botao(
                 "ap_ligar_v",
                 Some("wifi"),
-                "Ligar o canal",
+                tr!("Ligar o canal"),
                 true,
                 v,
                 cx,
@@ -83,9 +83,9 @@ impl Casca {
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
                 Self::vazio_slsk(
                     "smartphone",
-                    "O canal dos aparelhos está desligado",
-                    "Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos \
-                     prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.",
+                    tr!("O canal dos aparelhos está desligado"),
+                    tr!("Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos \
+                     prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões."),
                     false,
                     Some(botao.into_any_element()),
                     v,
@@ -130,22 +130,22 @@ impl Casca {
         let permitidos = ap.lista.iter().filter(|x| x.estado == EstadoAparelho::Permitido).count();
         let conectados = ap.conectados.len();
         let sub = if !ligado {
-            "Parear o celular, permitir, escolher o que vai e acompanhar o envio.".to_owned()
+            tr!("Parear o celular, permitir, escolher o que vai e acompanhar o envio.").to_owned()
         } else if ap.lista.is_empty() {
-            "Nenhum aparelho ainda: leia o QR no app do celular.".to_owned()
+            tr!("Nenhum aparelho ainda: leia o QR no app do celular.").to_owned()
         } else {
-            let mut partes = vec![plural(permitidos, "aparelho permitido", "aparelhos permitidos")];
+            let mut partes = vec![plural(permitidos, tr!("aparelho permitido"), tr!("aparelhos permitidos"))];
             if pendentes > 0 {
-                partes.push(format!("{pendentes} esperando você"));
+                partes.push(trf!("{pendentes} esperando você", pendentes = pendentes));
             }
             partes.join(" · ")
         };
         let (texto, cor_p) = if !ligado {
-            ("Desligado".to_owned(), v.tenue())
+            (tr!("Desligado").to_owned(), v.tenue())
         } else if conectados > 0 {
-            (plural(conectados, "conectado", "conectados"), hsla(VERDE))
+            (plural(conectados, tr!("conectado"), tr!("conectados")), hsla(VERDE))
         } else {
-            ("Ligado".to_owned(), v.ac())
+            (tr!("Ligado").to_owned(), v.ac())
         };
         let pilula = tipo(div(), t().tipo.callout)
             .h(px(36.0))
@@ -163,7 +163,7 @@ impl Casca {
             self.botao(
                 "ap_desligar",
                 Some("wifi-off"),
-                "Desligar",
+                tr!("Desligar"),
                 false,
                 v,
                 cx,
@@ -173,7 +173,7 @@ impl Casca {
             self.botao(
                 "ap_ligar",
                 Some("wifi"),
-                "Ligar",
+                tr!("Ligar"),
                 true,
                 v,
                 cx,
@@ -187,7 +187,7 @@ impl Casca {
                 .justify_between()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho("Aparelhos", &sub, v))
+                .child(Self::cabecalho(tr!("Aparelhos"), &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
             0,
             p,
@@ -245,7 +245,7 @@ impl Casca {
         let novo = self.botao(
             "ap_novo_codigo",
             Some("refresh-cw"),
-            "Novo código",
+            tr!("Novo código"),
             false,
             v,
             cx,
@@ -254,7 +254,7 @@ impl Casca {
         let copiar = self.botao(
             "ap_copiar",
             Some("copy"),
-            "Copiar link",
+            tr!("Copiar link"),
             false,
             v,
             cx,
@@ -273,7 +273,7 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .child(ico("qr-code", 18.0, v.ac()))
-                    .child(tipo(div(), t().tipo.headline).child("Parear um aparelho")),
+                    .child(tipo(div(), t().tipo.headline).child(tr!("Parear um aparelho"))),
             );
         let Some(convite) = convite else {
             return c.child(
@@ -289,7 +289,7 @@ impl Casca {
             return c.child(
                 tipo(div(), t().tipo.callout)
                     .text_color(v.fraco())
-                    .child("Pareamento recusado nas configurações (Rede): ligue \"aceitar pareamento\" para mostrar o QR."),
+                    .child(tr!("Pareamento recusado nas configurações (Rede): ligue \"aceitar pareamento\" para mostrar o QR.")),
             );
         }
         c = c
@@ -297,7 +297,7 @@ impl Casca {
                 tipo(div(), t().tipo.callout)
                     .w_full()
                     .text_color(v.fraco())
-                    .child("No app do celular, toque em Parear e leia o código. Depois é só permitir aqui."),
+                    .child(tr!("No app do celular, toque em Parear e leia o código. Depois é só permitir aqui.")),
             )
             .child(match &convite.qr {
                 Some(m) => Self::desenho_qr(m),
@@ -323,7 +323,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.caption)
                             .text_color(v.tenue())
-                            .child(format!("Ou digite o código · {}", validade(convite.vence))),
+                            .child(trf!("Ou digite o código · {a0}", a0 = validade(convite.vence))),
                     ),
             )
             .child(div().flex().gap(px(8.0)).child(novo).child(copiar));
@@ -419,8 +419,8 @@ impl Casca {
         if lista.is_empty() {
             return d.child(Self::cartao_ap(v).child(Self::vazio_slsk(
                 "smartphone",
-                "Nenhum aparelho pareado",
-                "Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.",
+                tr!("Nenhum aparelho pareado"),
+                tr!("Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão."),
                 false,
                 None,
                 v,
@@ -446,7 +446,7 @@ impl Casca {
                     .cursor_pointer()
                     .text_color(v.fraco())
                     .child(ico(if ver { "chevron-down" } else { "chevron-right" }, 14.0, v.tenue()))
-                    .child(plural(revogados.len(), "aparelho revogado", "aparelhos revogados"))
+                    .child(plural(revogados.len(), tr!("aparelho revogado"), tr!("aparelhos revogados")))
                     .on_hover(cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_ap_revogados", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
@@ -466,14 +466,14 @@ impl Casca {
         let conectado = self.aparelhos.conectados.get(&ap.id).copied();
         let (linha, cor_ponto) = match ap.estado {
             EstadoAparelho::Pendente => (
-                format!("Quer parear · pediu {}", ha_quanto(ap.criado.max(0) as u64)),
+                trf!("Quer parear · pediu {a0}", a0 = ha_quanto(ap.criado.max(0) as u64)),
                 Some(hsla(AMBAR)),
             ),
-            EstadoAparelho::Revogado => ("Revogado: não conecta mais".to_owned(), None),
+            EstadoAparelho::Revogado => (tr!("Revogado: não conecta mais").to_owned(), None),
             EstadoAparelho::Permitido => match (conectado, ap.visto) {
-                (Some(c), _) => (format!("Conectado agora · {c}"), Some(hsla(VERDE))),
-                (None, Some(t)) => (format!("Visto {}", ha_quanto(t.max(0) as u64)), None),
-                (None, None) => ("Ainda não conectou".to_owned(), None),
+                (Some(c), _) => (trf!("Conectado agora · {c}", c = c), Some(hsla(VERDE))),
+                (None, Some(t)) => (trf!("Visto {a0}", a0 = ha_quanto(t.max(0) as u64)), None),
+                (None, None) => (tr!("Ainda não conectou").to_owned(), None),
             },
         };
         let mut botoes = div().flex().items_center().gap(px(8.0));
@@ -483,7 +483,7 @@ impl Casca {
                     .child(self.botao_ap(
                         format!("ap_recusar{i}"),
                         "x",
-                        "Recusar",
+                        tr!("Recusar"),
                         Estilo::Secundario,
                         v,
                         cx,
@@ -492,7 +492,7 @@ impl Casca {
                     .child(self.botao_ap(
                         format!("ap_permitir{i}"),
                         "circle-check",
-                        "Permitir",
+                        tr!("Permitir"),
                         Estilo::Primario,
                         v,
                         cx,
@@ -503,7 +503,7 @@ impl Casca {
                 botoes = botoes.child(self.botao_ap(
                     format!("ap_revogar{i}"),
                     "unplug",
-                    "Revogar",
+                    tr!("Revogar"),
                     Estilo::Perigo,
                     v,
                     cx,
@@ -515,7 +515,7 @@ impl Casca {
                     .child(self.botao_ap(
                         format!("ap_repermitir{i}"),
                         "circle-check",
-                        "Permitir de novo",
+                        tr!("Permitir de novo"),
                         Estilo::Secundario,
                         v,
                         cx,
@@ -524,7 +524,7 @@ impl Casca {
                     .child(self.botao_ap(
                         format!("ap_esquecer{i}"),
                         "trash-2",
-                        "Esquecer",
+                        tr!("Esquecer"),
                         Estilo::Perigo,
                         v,
                         cx,
@@ -576,7 +576,7 @@ impl Casca {
             c = c.child(
                 tipo(div(), t().tipo.caption)
                     .text_color(v.fraco())
-                    .child("Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois."),
+                    .child(tr!("Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.")),
             );
         }
         if ap.estado != EstadoAparelho::Permitido {
@@ -588,7 +588,7 @@ impl Casca {
             let tem = ap.permissoes.iter().any(|n| n == nome_permissao(*perm));
             fichas = fichas.child(self.ficha_ap(
                 format!("ap_perm{i}_{j}"),
-                nome,
+                i18n::tr(nome),
                 tem,
                 v,
                 cx,
@@ -602,7 +602,7 @@ impl Casca {
         let mudar = self.botao_ap(
             format!("ap_mudar{i}"),
             "pencil",
-            "Mudar",
+            tr!("Mudar"),
             Estilo::Secundario,
             v,
             cx,
@@ -621,16 +621,16 @@ impl Casca {
         let mut detalhe = vec![format!(
             "{} de {} no aparelho",
             and.no_aparelho,
-            plural(and.escolhidos, "álbum", "álbuns")
+            plural(and.escolhidos, tr!("álbum"), tr!("álbuns"))
         )];
         if and.bytes_escolhidos > 0 {
             detalhe.push(gb(and.bytes_escolhidos / (1024 * 1024)));
         }
         if and.fora_por_espaco > 0 {
-            detalhe.push(format!("{} não couberam no limite", plural(and.fora_por_espaco, "álbum", "álbuns")));
+            detalhe.push(trf!("{a0} não couberam no limite", a0 = plural(and.fora_por_espaco, tr!("álbum"), tr!("álbuns"))));
         }
         if and.fora_por_limpeza > 0 {
-            detalhe.push(format!("{} saíram pela limpeza", plural(and.fora_por_limpeza, "álbum", "álbuns")));
+            detalhe.push(trf!("{a0} saíram pela limpeza", a0 = plural(and.fora_por_limpeza, tr!("álbum"), tr!("álbuns"))));
         }
         let mut bloco = div()
             .p(px(12.0))
@@ -653,7 +653,7 @@ impl Casca {
                             .min_w_0()
                             .flex()
                             .flex_col()
-                            .child(tipo(div(), t().tipo.micro).text_color(v.tenue()).child("O QUE VAI"))
+                            .child(tipo(div(), t().tipo.micro).text_color(v.tenue()).child(tr!("O QUE VAI")))
                             .child(tipo(div(), t().tipo.callout).text_color(v.texto()).child(resumo(&s))),
                     )
                     .child(mudar),
@@ -683,7 +683,7 @@ impl Casca {
             bloco = bloco.child(
                 tipo(div(), t().tipo.caption)
                     .text_color(v.tenue())
-                    .child("Sem a permissão de receber músicas: nada vai para este aparelho."),
+                    .child(tr!("Sem a permissão de receber músicas: nada vai para este aparelho.")),
             );
         }
         c.child(bloco)
@@ -715,11 +715,11 @@ impl Casca {
                     .flex_1()
                     .flex()
                     .flex_col()
-                    .child(tipo(div(), t().tipo.callout).font_weight(peso(600.0)).child("Tudo dos prontos"))
+                    .child(tipo(div(), t().tipo.callout).font_weight(peso(600.0)).child(tr!("Tudo dos prontos")))
                     .child(
                         tipo(div(), t().tipo.caption)
                             .text_color(v.fraco())
-                            .child("Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia."),
+                            .child(tr!("Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.")),
                     ),
             )
             .child(sw)
@@ -757,7 +757,7 @@ impl Casca {
                 ));
             }
             corpo = corpo
-                .child(titulo(if s.tudo { "ARTISTAS PRIMEIRO" } else { "ARTISTAS" }))
+                .child(titulo(if s.tudo { tr!("ARTISTAS PRIMEIRO") } else { tr!("ARTISTAS") }))
                 .child(cx_art);
         }
         if !playlists.is_empty() {
@@ -774,13 +774,13 @@ impl Casca {
                 ));
             }
             corpo = corpo
-                .child(titulo("ÁLBUNS DAS PLAYLISTS"))
+                .child(titulo(tr!("ÁLBUNS DAS PLAYLISTS")))
                 .child(cx_pl);
         }
         let i_mais = MAIS.iter().position(|&n| n == s.mais_tocadas).unwrap_or(0);
         let mais = self.segmentos(
             "esc_mais",
-            &[("", "Não"), ("", "25"), ("", "50"), ("", "100"), ("", "200")],
+            &[("", tr!("Não")), ("", "25"), ("", "50"), ("", "100"), ("", "200")],
             i_mais,
             64.0,
             MAIS.iter().map(|&n| a(AcaoAparelhos::EscMais(n))).collect(),
@@ -790,7 +790,7 @@ impl Casca {
         let i_lim = LIMITES_GB.iter().position(|&g| g * 1024 == s.limite_mb).unwrap_or(0);
         let limite = self.segmentos(
             "esc_limite",
-            &[("", "Sem"), ("", "8 GB"), ("", "16 GB"), ("", "32 GB"), ("", "64 GB"), ("", "128 GB")],
+            &[("", tr!("Sem")), ("", tr!("8 GB")), ("", tr!("16 GB")), ("", tr!("32 GB")), ("", tr!("64 GB")), ("", tr!("128 GB"))],
             i_lim,
             72.0,
             LIMITES_GB.iter().map(|&g| a(AcaoAparelhos::EscLimite(g * 1024))).collect(),
@@ -800,7 +800,7 @@ impl Casca {
         let i_limp = LIMPEZAS.iter().position(|&m| m == s.limpeza_meses).unwrap_or(0);
         let limpeza = self.segmentos(
             "esc_limpeza",
-            &[("", "Desligada"), ("", "3 meses"), ("", "6 meses"), ("", "12 meses")],
+            &[("", tr!("Desligada")), ("", tr!("3 meses")), ("", tr!("6 meses")), ("", tr!("12 meses"))],
             i_limp,
             96.0,
             LIMPEZAS.iter().map(|&m| a(AcaoAparelhos::EscLimpeza(m))).collect(),
@@ -808,17 +808,17 @@ impl Casca {
             cx,
         );
         corpo = corpo
-            .child(titulo("AS MAIS TOCADAS (ÁLBUNS DELAS)"))
+            .child(titulo(tr!("AS MAIS TOCADAS (ÁLBUNS DELAS)")))
             .child(div().flex().child(mais))
-            .child(titulo("LIMITE DE ESPAÇO NO APARELHO"))
+            .child(titulo(tr!("LIMITE DE ESPAÇO NO APARELHO")))
             .child(div().flex().child(limite))
-            .child(titulo("LIMPEZA"))
+            .child(titulo(tr!("LIMPEZA")))
             .child(div().flex().child(limpeza))
             .child(
                 tipo(div(), t().tipo.caption)
                     .pt(px(6.0))
                     .text_color(v.tenue())
-                    .child("Tira do aparelho o que veio por \"tudo\" e não tocou lá nesse tempo. O escolhido à mão fica."),
+                    .child(tr!("Tira do aparelho o que veio por \"tudo\" e não tocou lá nesse tempo. O escolhido à mão fica.")),
             );
         let vazia = !s.tudo
             && s.artistas.is_empty()
@@ -827,7 +827,7 @@ impl Casca {
             && s.mais_tocadas == 0;
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
-            "Cancelar",
+            tr!("Cancelar"),
             Estilo::Secundario,
             v,
             cx,
@@ -835,7 +835,7 @@ impl Casca {
         );
         let salvar = self.botao_dialogo(
             "dlg_ok",
-            "Salvar",
+            tr!("Salvar"),
             Estilo::Primario,
             v,
             cx,
@@ -844,13 +844,13 @@ impl Casca {
         div()
             .flex()
             .flex_col()
-            .child(tipo(div(), t().tipo.headline).child(format!("O que vai para {nome}")))
+            .child(tipo(div(), t().tipo.headline).child(trf!("O que vai para {nome}", nome = nome)))
             .child(
                 tipo(div(), t().tipo.body)
                     .pt(px(6.0))
                     .pb(px(12.0))
                     .text_color(v.fraco())
-                    .child("Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto."),
+                    .child(tr!("Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.")),
             )
             .child(
                 div()
@@ -871,7 +871,7 @@ impl Casca {
                     .gap(px(8.0))
                     .child(ico(if vazia { "circle-alert" } else { "circle-check" }, 16.0, if vazia { hsla(AMBAR) } else { v.ac() }))
                     .child(tipo(div(), t().tipo.callout).flex_1().child(if vazia {
-                        "Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).".to_owned()
+                        tr!("Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).").to_owned()
                     } else {
                         resumo(&s)
                     })),

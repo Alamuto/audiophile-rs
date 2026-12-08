@@ -63,3 +63,12 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 35. **Teclado no PC.** ★ a) Os atalhos que já existem (setas, Enter, Espaço, Ctrl K, Alt ←) e o leitor de tela agindo nos botões; Tab de botão em botão fica para o R8. b) Tab percorrendo todos os botões já no R7.
 36. **Cache de compilação (146 GB).** ★ a) Apagar `target/debug` agora (refaz sozinho, já menor) e manter os ajustes. b) Só os ajustes; apagar quando quiser.
 37. **Teste de fumaça e estresse.** ★ a) Uma etapa só para isso depois do R7 (R7.15): todas as funções, caça a bugs e a vazamentos de memória (horas tocando, esteira, sincronia, busca). b) Junto com o fechamento (R7.14).
+
+**Respostas (07/12/2026):** 34 a 37 aceitas como estão (★); o `target/debug` foi apagado.
+
+## R7.12 Idiomas e primeira execução
+
+38. **Os 25 idiomas do Dopamine.** ★ a) Traduzir a partir do catálogo inglês em lotes paralelos (agentes), marcados como "a revisar" no topo de cada `.ftl`, e oferecer no seletor. b) Só português e inglês agora; os outros quando houver quem revise. c) Baixar um tradutor automático offline (precisa da sua permissão para o download).
+39. **Trocar de idioma com o app aberto.** ★ a) Vale na hora para tudo o que se desenha; menu da bandeja e avisos já mostrados mudam ao reabrir. b) Pedir para reabrir o app ao trocar.
+40. **Primeira execução no celular.** ★ a) Só para quem ainda não deu acesso às músicas (quem já usa não vê). b) Para todo mundo, uma vez.
+

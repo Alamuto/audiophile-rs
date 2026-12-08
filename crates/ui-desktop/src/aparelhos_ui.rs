@@ -86,33 +86,33 @@ pub fn resumo(s: &Selecao) -> String {
     use crate::slsk_ui::plural;
     let mut partes = Vec::new();
     if s.tudo {
-        partes.push("Tudo dos prontos".to_owned());
+        partes.push(tr!("Tudo dos prontos").to_owned());
     }
     if !s.artistas.is_empty() {
-        partes.push(plural(s.artistas.len(), "artista", "artistas"));
+        partes.push(plural(s.artistas.len(), tr!("artista"), tr!("artistas")));
     }
     if !s.albuns.is_empty() {
-        partes.push(plural(s.albuns.len(), "álbum", "álbuns"));
+        partes.push(plural(s.albuns.len(), tr!("álbum"), tr!("álbuns")));
     }
     if !s.playlists.is_empty() {
-        partes.push(plural(s.playlists.len(), "playlist", "playlists"));
+        partes.push(plural(s.playlists.len(), tr!("playlist"), tr!("playlists")));
     }
     if s.mais_tocadas > 0 {
-        partes.push(format!("as {} mais tocadas", s.mais_tocadas));
+        partes.push(trf!("as {a0} mais tocadas", a0 = s.mais_tocadas));
     }
     let mut t = match partes.len() {
-        0 => "Nada".to_owned(),
+        0 => tr!("Nada").to_owned(),
         1 => partes.remove(0),
         _ => {
             let ultimo = partes.pop().unwrap_or_default();
-            format!("{} e {ultimo}", partes.join(", "))
+            trf!("{a0} e {ultimo}", a0 = partes.join(", "), ultimo = ultimo)
         }
     };
     if s.limite_mb > 0 {
-        t.push_str(&format!(" · até {}", gb(s.limite_mb)));
+        t.push_str(&trf!(" · até {a0}", a0 = gb(s.limite_mb)));
     }
     if s.limpeza_meses > 0 {
-        t.push_str(&format!(" · tira o que não toca há {} meses", s.limpeza_meses));
+        t.push_str(&trf!(" · tira o que não toca há {a0} meses", a0 = s.limpeza_meses));
     }
     t
 }
@@ -178,7 +178,7 @@ impl Casca {
                         .iter()
                         .find(|x| x.estado == EstadoAparelho::Pendente && !antes.contains(&x.id))
                     {
-                        me.avisar(format!("{} quer parear: abra Aparelhos (Ctrl D) para permitir", novo.nome), false);
+                        me.avisar(trf!("{a0} quer parear: abra Aparelhos (Ctrl D) para permitir", a0 = novo.nome), false);
                     }
                 }
                 let a = &mut me.aparelhos;
@@ -227,7 +227,7 @@ impl Casca {
                     self.avisar(a, false);
                 }
             }
-            Err(e) => self.avisar(format!("Não deu: {e}"), true),
+            Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
         }
         self.aparelhos_recarregar(cx);
     }
@@ -237,7 +237,7 @@ impl Casca {
             .lista
             .iter()
             .find(|a| a.id == id)
-            .map_or_else(|| "o aparelho".to_owned(), |a| a.nome.clone())
+            .map_or_else(|| tr!("o aparelho").to_owned(), |a| a.nome.clone())
     }
 
     /// Liga o canal dos aparelhos ao abrir o app (se ligado nas configurações) e avisa o motor que há
@@ -271,8 +271,8 @@ impl Casca {
         };
         let escolha = Selecao {
             tudo: false,
-            artistas: vec!["Portishead".into(), "Massive Attack".into()],
-            playlists: vec!["Domingo".into()],
+            artistas: vec![tr!("Portishead").into(), tr!("Massive Attack").into()],
+            playlists: vec![tr!("Domingo").into()],
             mais_tocadas: 50,
             limite_mb: 32 * 1024,
             ..Default::default()
@@ -306,11 +306,11 @@ impl Casca {
             vence: agora + 540,
         });
         a.opcoes = (
-            ["Arctic Monkeys", "Björk", "Massive Attack", "Portishead", "Radiohead", "Legião Urbana", "Titãs"]
+            [tr!("Arctic Monkeys"), tr!("Björk"), tr!("Massive Attack"), tr!("Portishead"), tr!("Radiohead"), tr!("Legião Urbana"), tr!("Titãs")]
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect(),
-            ["Domingo", "Para correr", "Favoritas"].iter().map(|s| (*s).to_owned()).collect(),
+            [tr!("Domingo"), tr!("Para correr"), tr!("Favoritas")].iter().map(|s| (*s).to_owned()).collect(),
         );
         a.lido = Some(Instant::now());
     }
@@ -321,48 +321,48 @@ impl Casca {
             AcaoAparelhos::LigarCanal(sim) => {
                 let r = self.motor.mudar_config(|c| c.rede.ligada = *sim);
                 if let Err(e) = r {
-                    self.avisar(format!("Não gravei a configuração: {e}"), true);
+                    self.avisar(trf!("Não gravei a configuração: {e}", e = e), true);
                     return;
                 }
                 if *sim {
                     match self.motor.remoto_ligar() {
-                        Ok(true) => self.avisar("Canal dos aparelhos ligado: leia o QR no celular", false),
+                        Ok(true) => self.avisar(tr!("Canal dos aparelhos ligado: leia o QR no celular"), false),
                         Ok(false) => {}
-                        Err(e) => self.avisar(format!("O canal não ligou: {e}"), true),
+                        Err(e) => self.avisar(trf!("O canal não ligou: {e}", e = e), true),
                     }
                 } else {
                     self.motor.remoto_desligar();
-                    self.avisar("Canal desligado: os aparelhos não falam mais com o PC", false);
+                    self.avisar(tr!("Canal desligado: os aparelhos não falam mais com o PC"), false);
                 }
                 self.aparelhos_recarregar(cx);
             }
             AcaoAparelhos::NovoCodigo => {
                 if let Some(r) = self.motor.remoto() {
                     r.servidor().trocar_codigo();
-                    self.avisar("Código novo: o QR anterior parou de valer", false);
+                    self.avisar(tr!("Código novo: o QR anterior parou de valer"), false);
                 }
                 self.aparelhos_recarregar(cx);
             }
             AcaoAparelhos::CopiarLink => {
                 if let Some(c) = &self.aparelhos.convite {
                     cx.write_to_clipboard(ClipboardItem::new_string(c.link.clone()));
-                    self.avisar("Link do convite copiado", false);
+                    self.avisar(tr!("Link do convite copiado"), false);
                 }
             }
             AcaoAparelhos::Permitir(id) => {
-                let aviso = format!("{} permitido", self.nome_do_aparelho(id));
+                let aviso = trf!("{a0} permitido", a0 = self.nome_do_aparelho(id));
                 self.mudar_aparelho(id, MudarAparelho::Permitir, Some(aviso), cx);
             }
             AcaoAparelhos::Recusar(id) => {
-                let aviso = format!("{} recusado", self.nome_do_aparelho(id));
+                let aviso = trf!("{a0} recusado", a0 = self.nome_do_aparelho(id));
                 self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
             }
             AcaoAparelhos::Revogar(id) => {
-                let aviso = format!("{} revogado: a conexão caiu e nada mais passa", self.nome_do_aparelho(id));
+                let aviso = trf!("{a0} revogado: a conexão caiu e nada mais passa", a0 = self.nome_do_aparelho(id));
                 self.mudar_aparelho(id, MudarAparelho::Revogar, Some(aviso), cx);
             }
             AcaoAparelhos::Esquecer(id) => {
-                let aviso = format!("{} saiu da lista", self.nome_do_aparelho(id));
+                let aviso = trf!("{a0} saiu da lista", a0 = self.nome_do_aparelho(id));
                 self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
             }
             AcaoAparelhos::Permissao(id, p, sim) => {
@@ -394,7 +394,7 @@ impl Casca {
                         self.fechar_dialogo(window, cx);
                         self.avisar(format!("{}: {}", ed.nome, resumo(&ed.s)), false);
                     }
-                    Err(e) => self.avisar(format!("Não gravei: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não gravei: {e}", e = e), true),
                 }
                 self.aparelhos_recarregar(cx);
             }

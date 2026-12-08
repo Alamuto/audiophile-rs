@@ -46,16 +46,16 @@ impl Secao {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Secao::Aparencia => "Aparência",
-            Secao::Colecao => "Coleção",
-            Secao::Reproducao => "Reprodução",
-            Secao::Tocando => "Tocando agora",
-            Secao::Servicos => "Serviços",
-            Secao::Soulseek => "Soulseek",
-            Secao::Esteira => "Esteira",
-            Secao::Aparelhos => "Aparelhos",
-            Secao::Sistema => "Sistema",
-            Secao::Avancado => "Avançado",
+            Secao::Aparencia => tr!("Aparência"),
+            Secao::Colecao => tr!("Coleção"),
+            Secao::Reproducao => tr!("Reprodução"),
+            Secao::Tocando => tr!("Tocando agora"),
+            Secao::Servicos => tr!("Serviços"),
+            Secao::Soulseek => tr!("Soulseek"),
+            Secao::Esteira => tr!("Esteira"),
+            Secao::Aparelhos => tr!("Aparelhos"),
+            Secao::Sistema => tr!("Sistema"),
+            Secao::Avancado => tr!("Avançado"),
         }
     }
 
@@ -76,16 +76,16 @@ impl Secao {
 
     pub fn resumo(self) -> &'static str {
         match self {
-            Secao::Aparencia => "Tema, cor e movimento",
-            Secao::Colecao => "Pastas, artistas e telas",
-            Secao::Reproducao => "Saída, transições, volume igual e equalizador",
-            Secao::Tocando => "O que aparece enquanto toca, letras e estrelas",
-            Secao::Servicos => "Contas e downloads em segundo plano",
-            Secao::Soulseek => "Conta, rede, pastas, transferências, conversas e avisos",
-            Secao::Esteira => "Pastas, conferência, conversão, metadados e curadoria",
-            Secao::Aparelhos => "Canal, pareamento, nome do PC e o que não vai",
-            Secao::Sistema => "Windows, bandeja e atalhos",
-            Secao::Avancado => "Registros, dados e desempenho",
+            Secao::Aparencia => tr!("Tema, cor e movimento"),
+            Secao::Colecao => tr!("Pastas, artistas e telas"),
+            Secao::Reproducao => tr!("Saída, transições, volume igual e equalizador"),
+            Secao::Tocando => tr!("O que aparece enquanto toca, letras e estrelas"),
+            Secao::Servicos => tr!("Contas e downloads em segundo plano"),
+            Secao::Soulseek => tr!("Conta, rede, pastas, transferências, conversas e avisos"),
+            Secao::Esteira => tr!("Pastas, conferência, conversão, metadados e curadoria"),
+            Secao::Aparelhos => tr!("Canal, pareamento, nome do PC e o que não vai"),
+            Secao::Sistema => tr!("Windows, bandeja e atalhos"),
+            Secao::Avancado => tr!("Registros, dados e desempenho"),
         }
     }
 }
@@ -317,14 +317,14 @@ impl Ajuste {
 /// O aviso depois de importar: o nome, e quando for o caso, o quanto as bandas ficam longe do
 /// perfil e os filtros deixados de fora.
 pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
-    let mut t = format!("AutoEQ de “{nome}” aplicado");
+    let mut t = trf!("AutoEQ de “{nome}” aplicado", nome = nome);
     if p.erro_db >= 0.75 {
-        t.push_str(&format!("; as 10 bandas ficam a ±{:.1} dB do perfil", p.erro_db).replace('.', ","));
+        t.push_str(&trf!("; as 10 bandas ficam a ±{a0_f} dB do perfil", a0_f = format!("{:.1}", p.erro_db)).replace('.', ","));
     }
     match p.ignorados {
         0 => {}
-        1 => t.push_str("; 1 filtro que não cabe em bandas ficou de fora"),
-        n => t.push_str(&format!("; {n} filtros que não cabem em bandas ficaram de fora")),
+        1 => t.push_str(tr!("; 1 filtro que não cabe em bandas ficou de fora")),
+        n => t.push_str(&trf!("; {n} filtros que não cabem em bandas ficaram de fora", n = n)),
     }
     t
 }
@@ -334,20 +334,20 @@ pub const BANDAS: [&str; 10] = ["31", "62", "125", "250", "500", "1k", "2k", "4k
 
 /// Predefinidos do equalizador (os mesmos do Dopamine, em dB).
 pub const PREDEFINIDOS: [(&str, [f32; 10]); 14] = [
-    ("Plano", [0.0; 10]),
-    ("Acústico", [5.0, 5.0, 4.0, 1.0, 2.0, 2.0, 4.0, 4.0, 3.0, 2.0]),
-    ("Mais graves", [7.0, 6.0, 5.0, 3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-    ("Menos graves", [-7.0, -6.0, -5.0, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-    ("Clássica", [5.0, 4.0, 3.0, 2.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0]),
+    (tr_chave!("Plano"), [0.0; 10]),
+    (tr_chave!("Acústico"), [5.0, 5.0, 4.0, 1.0, 2.0, 2.0, 4.0, 4.0, 3.0, 2.0]),
+    (tr_chave!("Mais graves"), [7.0, 6.0, 5.0, 3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    (tr_chave!("Menos graves"), [-7.0, -6.0, -5.0, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    (tr_chave!("Clássica"), [5.0, 4.0, 3.0, 2.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0]),
     ("Dance", [4.0, 7.0, 5.0, 0.0, 2.0, 3.0, 5.0, 4.0, 3.0, 0.0]),
-    ("Eletrônica", [5.0, 4.0, 1.0, 0.0, -2.0, 2.0, 1.0, 1.0, 4.0, 5.0]),
+    (tr_chave!("Eletrônica"), [5.0, 4.0, 1.0, 0.0, -2.0, 2.0, 1.0, 1.0, 4.0, 5.0]),
     ("Hip-hop", [6.0, 5.0, 2.0, 3.0, -1.0, -1.0, 1.0, 0.0, 2.0, 3.0]),
     ("Jazz", [4.0, 3.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 3.0, 4.0]),
     ("Pop", [-1.0, 0.0, 2.0, 4.0, 5.0, 4.0, 2.0, 0.0, -1.0, -1.0]),
     ("Rock", [6.0, 5.0, 3.0, 1.0, -1.0, -1.0, 1.0, 3.0, 4.0, 5.0]),
-    ("Mais agudos", [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0, 7.0]),
-    ("Menos agudos", [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.0, -5.0, -6.0, -7.0]),
-    ("Voz", [-2.0, -3.0, -2.0, 2.0, 5.0, 5.0, 4.0, 3.0, 0.0, -2.0]),
+    (tr_chave!("Mais agudos"), [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0, 7.0]),
+    (tr_chave!("Menos agudos"), [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.0, -5.0, -6.0, -7.0]),
+    (tr_chave!("Voz"), [-2.0, -3.0, -2.0, 2.0, 5.0, 5.0, 4.0, 3.0, 0.0, -2.0]),
 ];
 
 /// Lista de palavras editável em fichas.
@@ -384,21 +384,21 @@ impl Lista {
 
     pub fn titulo_dialogo(self) -> &'static str {
         match self {
-            Lista::Separadores => "Novo separador de artistas",
-            Lista::NaoSeparar => "Nome que nunca se separa",
-            Lista::Prefixos => "Palavra ignorada ao ordenar",
-            Lista::IgnorarRede => "Pasta que não vai aos aparelhos",
-            Lista::NomePc => "Nome do PC nos aparelhos",
+            Lista::Separadores => tr!("Novo separador de artistas"),
+            Lista::NaoSeparar => tr!("Nome que nunca se separa"),
+            Lista::Prefixos => tr!("Palavra ignorada ao ordenar"),
+            Lista::IgnorarRede => tr!("Pasta que não vai aos aparelhos"),
+            Lista::NomePc => tr!("Nome do PC nos aparelhos"),
         }
     }
 
     pub fn dica(self) -> &'static str {
         match self {
-            Lista::Separadores => "Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)",
-            Lista::NaoSeparar => "O nome inteiro, como aparece: Simon & Garfunkel",
-            Lista::Prefixos => "Uma palavra: The, Los, Os…",
-            Lista::IgnorarRede => "O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)",
-            Lista::NomePc => "Vazio usa o nome do computador",
+            Lista::Separadores => tr!("Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)"),
+            Lista::NaoSeparar => tr!("O nome inteiro, como aparece: Simon & Garfunkel"),
+            Lista::Prefixos => tr!("Uma palavra: The, Los, Os…"),
+            Lista::IgnorarRede => tr!("O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)"),
+            Lista::NomePc => tr!("Vazio usa o nome do computador"),
         }
     }
 }
@@ -436,6 +436,9 @@ pub enum AcaoConfig {
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
     Acento(String),
     TamanhoTexto(f32),
+    /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
+    MenuIdioma,
+    Idioma(String),
     /// Pasta do pacote em `temas/`; vazio: o tema padrão.
     Pacote(String),
     MenuPacote,
@@ -457,27 +460,39 @@ pub enum AcaoConfig {
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
 pub const AMOSTRAS: [(&str, &str); 8] = [
-    ("Violeta", "#7C6CF2"),
-    ("Azul", "#3E8BF5"),
-    ("Ciano", "#14B3C7"),
-    ("Verde", "#2FB36A"),
+    (tr_chave!("Violeta"), "#7C6CF2"),
+    (tr_chave!("Azul"), "#3E8BF5"),
+    (tr_chave!("Ciano"), "#14B3C7"),
+    (tr_chave!("Verde"), "#2FB36A"),
     ("Âmbar", "#E8A33A"),
-    ("Laranja", "#F07032"),
-    ("Rosa", "#E8508C"),
-    ("Vermelho", "#E5484D"),
+    (tr_chave!("Laranja"), "#F07032"),
+    (tr_chave!("Rosa"), "#E8508C"),
+    (tr_chave!("Vermelho"), "#E5484D"),
 ];
 
 /// Tamanhos do texto da interface.
-pub const TAMANHOS: [(&str, f32); 4] = [("Menor", 0.9), ("Normal", 1.0), ("Maior", 1.1), ("Grande", 1.2)];
+pub const TAMANHOS: [(&str, f32); 4] = [(tr_chave!("Menor"), 0.9), (tr_chave!("Normal"), 1.0), (tr_chave!("Maior"), 1.1), (tr_chave!("Grande"), 1.2)];
+
+/// O nome de um idioma para os menus: no próprio idioma; `sistema` diz qual o sistema escolheu.
+pub fn nome_idioma(codigo: &str) -> String {
+    fn nome(k: &str) -> String {
+        i18n::IDIOMAS.iter().find(|(c, ..)| *c == k).map_or_else(|| k.to_owned(), |(_, n, _)| (*n).to_owned())
+    }
+    if codigo.is_empty() || codigo == "sistema" {
+        trf!("Do sistema ({a0})", a0 = nome(i18n::do_sistema()))
+    } else {
+        nome(codigo)
+    }
+}
 
 /// Atalhos globais editáveis: (nome, ler, gravar).
 pub const ATALHOS: [&str; 7] = [
-    "Tocar ou pausar",
-    "Próxima",
-    "Anterior",
-    "Aumentar o volume",
-    "Diminuir o volume",
-    "Amei",
+    tr_chave!("Tocar ou pausar"),
+    tr_chave!("Próxima"),
+    tr_chave!("Anterior"),
+    tr_chave!("Aumentar o volume"),
+    tr_chave!("Diminuir o volume"),
+    tr_chave!("Amei"),
     "Mostrar o Audiophile",
 ];
 
@@ -511,17 +526,17 @@ fn mudar_atalho(c: &mut Config, i: usize, v: String) {
 /// modificador ou a tecla não serve.
 pub fn atalho_da_tecla(k: &gpui_kit::Keystroke) -> Option<String> {
     let tecla = match k.key.as_str() {
-        "space" => "Espaço".to_owned(),
-        "right" => "Direita".to_owned(),
-        "left" => "Esquerda".to_owned(),
-        "up" => "Cima".to_owned(),
-        "down" => "Baixo".to_owned(),
-        "home" => "Home".to_owned(),
-        "end" => "End".to_owned(),
-        "pageup" => "PageUp".to_owned(),
-        "pagedown" => "PageDown".to_owned(),
-        "insert" => "Insert".to_owned(),
-        "delete" => "Delete".to_owned(),
+        "space" => tr!("Espaço").to_owned(),
+        "right" => tr!("Direita").to_owned(),
+        "left" => tr!("Esquerda").to_owned(),
+        "up" => tr!("Cima").to_owned(),
+        "down" => tr!("Baixo").to_owned(),
+        "home" => tr!("Home").to_owned(),
+        "end" => tr!("End").to_owned(),
+        "pageup" => tr!("PageUp").to_owned(),
+        "pagedown" => tr!("PageDown").to_owned(),
+        "insert" => tr!("Insert").to_owned(),
+        "delete" => tr!("Delete").to_owned(),
         "," | "." | "-" | "=" => k.key.clone(),
         t if t.len() == 1 && t.chars().all(|c| c.is_ascii_alphanumeric()) => t.to_uppercase(),
         t if t.starts_with('f') && t[1..].parse::<u32>().is_ok_and(|n| (1..=24).contains(&n)) => t.to_uppercase(),
@@ -533,16 +548,16 @@ pub fn atalho_da_tecla(k: &gpui_kit::Keystroke) -> Option<String> {
     }
     let mut s = String::new();
     if m.control {
-        s.push_str("Ctrl+");
+        s.push_str(tr!("Ctrl+"));
     }
     if m.alt {
-        s.push_str("Alt+");
+        s.push_str(tr!("Alt+"));
     }
     if m.shift {
-        s.push_str("Shift+");
+        s.push_str(tr!("Shift+"));
     }
     if m.platform {
-        s.push_str("Win+");
+        s.push_str(tr!("Win+"));
     }
     s.push_str(&tecla);
     crate::sistema::interpretar_atalho(&s).map(|_| s)
@@ -584,7 +599,7 @@ impl Casca {
             AcaoConfig::Alternar(k) => {
                 let novo = !k.ler(&self.motor.config());
                 if let Err(e) = self.motor.mudar_config(|c| k.mudar(c, novo)) {
-                    self.avisar(format!("Não deu para gravar: {e}"), true);
+                    self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
                     return;
                 }
                 self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
@@ -601,7 +616,7 @@ impl Casca {
                     files: false,
                     directories: true,
                     multiple: true,
-                    prompt: Some("Adicionar à coleção".into()),
+                    prompt: Some(tr!("Adicionar à coleção").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
@@ -623,8 +638,8 @@ impl Casca {
                                 me.tocar_som(Som::Chegou);
                                 me.atualizar_colecao(cx);
                             }
-                            Ok(()) => me.avisar("Essa pasta já está na coleção (ou dentro de uma que está).", false),
-                            Err(e) => me.avisar(format!("Não deu para gravar: {e}"), true),
+                            Ok(()) => me.avisar(tr!("Essa pasta já está na coleção (ou dentro de uma que está)."), false),
+                            Err(e) => me.avisar(trf!("Não deu para gravar: {e}", e = e), true),
                         }
                         cx.notify();
                     });
@@ -640,10 +655,10 @@ impl Casca {
                     }
                 });
                 if let Err(e) = r {
-                    self.avisar(format!("Não deu para gravar: {e}"), true);
+                    self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
                 } else if let Some(p) = tirada {
                     self.avisar(
-                        format!("{} saiu da coleção. Os arquivos continuam no disco.", p.display()),
+                        trf!("{a0} saiu da coleção. Os arquivos continuam no disco.", a0 = p.display()),
                         false,
                     );
                     self.atualizar_colecao(cx);
@@ -656,7 +671,7 @@ impl Casca {
                 let mut itens = vec![{
                     let mut i = crate::listas::ItemSuspenso::novo(
                         "speaker",
-                        "Padrão do Windows",
+                        tr!("Padrão do Windows"),
                         crate::app::Acao::Config(AcaoConfig::Saida(String::new())),
                     );
                     i.marcado = atual.is_empty();
@@ -666,7 +681,7 @@ impl Casca {
                     let mut i = crate::listas::ItemSuspenso::novo(
                         "speaker",
                         if d.padrao {
-                            format!("{} (padrão agora)", d.nome)
+                            trf!("{a0} (padrão agora)", a0 = d.nome)
                         } else {
                             d.nome.clone()
                         },
@@ -699,7 +714,7 @@ impl Casca {
                     .map(|(i, (n, _))| {
                         let mut it = crate::listas::ItemSuspenso::novo(
                             "sliders-horizontal",
-                            *n,
+                            i18n::tr(n),
                             crate::app::Acao::Config(AcaoConfig::Predefinido(i)),
                         );
                         it.marcado = *n == atual;
@@ -725,12 +740,12 @@ impl Casca {
                 let itens = vec![
                     crate::listas::ItemSuspenso::novo(
                         "folder-open",
-                        "Abrir arquivo do AutoEQ…",
+                        tr!("Abrir arquivo do AutoEQ…"),
                         crate::app::Acao::Config(AcaoConfig::AutoEqArquivo),
                     ),
                     crate::listas::ItemSuspenso::novo(
                         "clipboard-paste",
-                        "Colar perfil do AutoEQ",
+                        tr!("Colar perfil do AutoEQ"),
                         crate::app::Acao::Config(AcaoConfig::AutoEqColar),
                     ),
                 ];
@@ -743,7 +758,7 @@ impl Casca {
                     files: true,
                     directories: false,
                     multiple: false,
-                    prompt: Some("Importar".into()),
+                    prompt: Some(tr!("Importar").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(arqs))) = rx.await else { return };
@@ -758,9 +773,9 @@ impl Casca {
             AcaoConfig::AutoEqColar => {
                 self.fechar_suspenso();
                 match cx.read_from_clipboard().and_then(|c| c.text()) {
-                    Some(t) if !t.trim().is_empty() => self.aplicar_autoeq(&t, "perfil colado"),
+                    Some(t) if !t.trim().is_empty() => self.aplicar_autoeq(&t, tr!("perfil colado")),
                     _ => self.avisar(
-                        "A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.",
+                        tr!("A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ."),
                         true,
                     ),
                 }
@@ -810,6 +825,37 @@ impl Casca {
                 self.tocar_som(Som::Chegou);
                 self.recalcular_acento(cx);
             }
+            AcaoConfig::MenuIdioma => {
+                let atual = self.motor.config().interface.idioma;
+                let mut itens = vec![
+                    crate::listas::ItemSuspenso::novo(
+                        "monitor",
+                        nome_idioma("sistema"),
+                        crate::app::Acao::Config(AcaoConfig::Idioma("sistema".into())),
+                    )
+                    .marcado(atual.is_empty() || atual == "sistema"),
+                ];
+                for (k, nome, _) in i18n::IDIOMAS {
+                    itens.push(
+                        crate::listas::ItemSuspenso::novo(
+                            "languages",
+                            *nome,
+                            crate::app::Acao::Config(AcaoConfig::Idioma((*k).into())),
+                        )
+                        .marcado(atual == *k),
+                    );
+                }
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x - 120.0, y + 14.0, 260.0);
+            }
+            AcaoConfig::Idioma(k) => {
+                let k = k.clone();
+                let _ = self.motor.mudar_config(|c| c.interface.idioma = k.clone());
+                i18n::definir(&k);
+                self.tocar_som(Som::Chegou);
+                // tudo o que se desenha relê o idioma; recarregar também refaz o que ficou guardado
+                self.recarregar_visual(window, cx);
+            }
             AcaoConfig::TamanhoTexto(k) => {
                 let k = *k;
                 let _ = self.motor.mudar_config(|c| c.interface.tamanho_texto = k);
@@ -823,14 +869,14 @@ impl Casca {
                 let mut itens = vec![
                     crate::listas::ItemSuspenso::novo(
                         "palette",
-                        "Padrão do Audiophile",
+                        tr!("Padrão do Audiophile"),
                         crate::app::Acao::Config(AcaoConfig::Pacote(String::new())),
                     )
                     .marcado(atual.is_empty()),
                 ];
                 for p in crate::pacote::listar(&self.motor.locais().temas()) {
                     let rotulo = if p.erro.is_some() {
-                        format!("{} (com erro)", p.nome)
+                        trf!("{a0} (com erro)", a0 = p.nome)
                     } else {
                         p.nome.clone()
                     };
@@ -856,11 +902,11 @@ impl Casca {
                     self.trocar_pacote(nome, window, cx);
                     abrir_no_sistema(&d.join("tokens.toml"));
                     self.avisar(
-                        "Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.",
+                        tr!("Pacote criado. Edite o tokens.toml e salve: o app aplica na hora."),
                         false,
                     );
                 }
-                Err(e) => self.avisar(format!("Não deu para criar o pacote: {e}"), true),
+                Err(e) => self.avisar(trf!("Não deu para criar o pacote: {e}", e = e), true),
             },
             AcaoConfig::EstiloVis(e) => {
                 let e = (*e).to_owned();
@@ -907,7 +953,7 @@ impl Casca {
             .map(|&(k, _, rotulo, _, _)| {
                 crate::listas::ItemSuspenso::novo(
                     "columns-3",
-                    rotulo,
+                    i18n::tr(rotulo),
                     crate::app::Acao::Config(AcaoConfig::Alternar(Chave::Coluna(k))),
                 )
                 .marcado(Chave::Coluna(k).ler(&cfg))
@@ -920,7 +966,7 @@ impl Casca {
     pub fn trocar_pacote(&mut self, nome: String, window: &mut Window, cx: &mut Context<Self>) {
         let n = nome.clone();
         if let Err(e) = self.motor.mudar_config(|c| c.interface.pacote = n) {
-            self.avisar(format!("Não deu para gravar: {e}"), true);
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
             return;
         }
         let dir = (!nome.trim().is_empty()).then(|| self.motor.locais().temas().join(nome.trim()));
@@ -941,7 +987,7 @@ impl Casca {
                 .add_fonts(fontes.into_iter().map(std::borrow::Cow::Owned).collect())
                 .is_err()
         {
-            aviso.get_or_insert_with(|| "Uma fonte do pacote de tema não carregou; usando a Figtree.".into());
+            aviso.get_or_insert_with(|| tr!("Uma fonte do pacote de tema não carregou; usando a Figtree.").into());
         }
         aviso = aviso.or_else(|| crate::pacote::avisos().into_iter().next());
         self.pacote_assinatura = crate::pacote::assinatura();
@@ -974,7 +1020,7 @@ impl Casca {
                 }
             }
             Chave::GravarNosArquivos if k.ler(&self.motor.config()) => self.avisar(
-                "As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.",
+                tr!("As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco."),
                 false,
             ),
             _ => {}
@@ -1017,7 +1063,7 @@ impl Casca {
                 let nome = core_audio::autoeq::nome_do_arquivo(&arq.to_string_lossy());
                 self.aplicar_autoeq(&String::from_utf8_lossy(&b), &nome);
             }
-            Err(e) => self.avisar(format!("Não consegui abrir o arquivo: {e}"), true),
+            Err(e) => self.avisar(trf!("Não consegui abrir o arquivo: {e}", e = e), true),
         }
     }
 
@@ -1026,17 +1072,17 @@ impl Casca {
         let p = match core_audio::autoeq::ler(texto) {
             Ok(p) => p,
             Err(e) => {
-                self.avisar(format!("Não deu para ler o perfil: {e}."), true);
+                self.avisar(trf!("Não deu para ler o perfil: {e}.", e = e), true);
                 return;
             }
         };
         let r = self.motor.mudar_config(|c| {
             c.audio.equalizador = p.ganhos.to_vec();
-            c.audio.eq_predefinido = format!("AutoEQ · {nome}");
+            c.audio.eq_predefinido = trf!("AutoEQ · {nome}", nome = nome);
             c.audio.eq_ligado = true;
         });
         if let Err(e) = r {
-            self.avisar(format!("Não deu para gravar: {e}"), true);
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
             return;
         }
         self.animar_bandas();
@@ -1073,15 +1119,15 @@ impl Casca {
                         });
                         me.avisar(
                             if n + m + x == 0 {
-                                "Coleção em dia: nada mudou nas pastas.".to_owned()
+                                tr!("Coleção em dia: nada mudou nas pastas.").to_owned()
                             } else {
-                                format!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.")
+                                trf!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.", n = n, m = m, x = x)
                             },
                             false,
                         );
                         me.tocar_som(Som::Chegou);
                     }
-                    Err(e) => me.avisar(format!("Não deu para atualizar a coleção: {e}"), true),
+                    Err(e) => me.avisar(trf!("Não deu para atualizar a coleção: {e}", e = e), true),
                 }
                 me.carregar_colecao(cx);
                 me.reiniciar_observador();
@@ -1120,7 +1166,7 @@ impl Casca {
                 self.tocar_som(Som::Chegou);
                 self.fechar_dialogo(window, cx);
                 if self.motor.remoto().is_some() {
-                    self.avisar("O nome novo vale quando o canal religar", false);
+                    self.avisar(tr!("O nome novo vale quando o canal religar"), false);
                 }
             }
             Some((Some(l), _)) => {
@@ -1136,7 +1182,7 @@ impl Casca {
                     texto.trim().to_owned()
                 };
                 if texto.trim().is_empty() {
-                    self.listas.erro_dialogo = Some("Escreva alguma coisa.".into());
+                    self.listas.erro_dialogo = Some(tr!("Escreva alguma coisa.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1144,7 +1190,7 @@ impl Casca {
                     .iter()
                     .any(|x| x.eq_ignore_ascii_case(&texto))
                 {
-                    self.listas.erro_dialogo = Some("Já está na lista.".into());
+                    self.listas.erro_dialogo = Some(tr!("Já está na lista.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1179,7 +1225,7 @@ impl Casca {
             Some(s) => {
                 let c = self.motor.config();
                 if let Some(j) = (0..ATALHOS.len()).find(|&j| j != i && atalho(&c, j).eq_ignore_ascii_case(&s)) {
-                    self.listas.erro_dialogo = Some(format!("{s} já é “{}”.", ATALHOS[j]));
+                    self.listas.erro_dialogo = Some(trf!("{s} já é “{a0}”.", s = s, a0 = i18n::tr(ATALHOS[j])));
                     self.tocar_som(Som::Atencao);
                 } else {
                     let _ = self.motor.mudar_config(|c| {
@@ -1194,7 +1240,7 @@ impl Casca {
             }
             None => {
                 self.listas.erro_dialogo =
-                    Some("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.".into());
+                    Some(tr!("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.").into());
                 self.tocar_som(Som::Atencao);
             }
         }

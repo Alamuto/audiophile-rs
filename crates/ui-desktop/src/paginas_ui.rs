@@ -13,8 +13,8 @@ use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca, Detalhe};
 
-pub const ABAS_ARTISTA: [&str; 6] = ["Início", "Álbuns", "Singles e EPs", "Coletâneas", "Participações", "Sobre"];
-pub const ABAS_FAIXA: [&str; 3] = ["Letra", "Créditos", "Parecidas"];
+pub const ABAS_ARTISTA: [&str; 6] = [tr_chave!("Início"), tr_chave!("Álbuns"), tr_chave!("Singles e EPs"), tr_chave!("Coletâneas"), tr_chave!("Participações"), tr_chave!("Sobre")];
+pub const ABAS_FAIXA: [&str; 3] = [tr_chave!("Letra"), tr_chave!("Créditos"), tr_chave!("Parecidas")];
 /// A playlist que junta o que você manda para o celular.
 pub const PARA_CELULAR: &str = "Para o celular";
 /// Quantas "Suas mais tocadas" a página do artista mostra.
@@ -178,9 +178,9 @@ impl Casca {
                 let caminhos: Vec<String> = l.iter().map(|&i| c.faixas[i].caminho.clone()).collect();
                 let n = self.salvar_caminhos(&caminhos);
                 if n > 0 {
-                    self.avisar(format!("{} em {}", crate::listas::plural_faixas(n), crate::descobrir_ui::SALVOS), false);
+                    self.avisar(trf!("{a0} em {a1}", a0 = crate::listas::plural_faixas(n), a1 = crate::descobrir_ui::SALVOS), false);
                 } else {
-                    self.avisar(format!("Já estavam em {}", crate::descobrir_ui::SALVOS), false);
+                    self.avisar(trf!("Já estavam em {a0}", a0 = crate::descobrir_ui::SALVOS), false);
                 }
             }
             AcaoPagina::ParaCelular(caminhos) => {
@@ -189,7 +189,7 @@ impl Casca {
                     None => match self.motor.com_banco(|b| b.criar_playlist(PARA_CELULAR, None, "")) {
                         Ok(id) => id,
                         Err(e) => {
-                            self.avisar(format!("Não deu para criar a lista: {e}"), true);
+                            self.avisar(trf!("Não deu para criar a lista: {e}", e = e), true);
                             return;
                         }
                     },
@@ -197,7 +197,7 @@ impl Casca {
                 let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true));
                 self.recarregar_listas();
                 self.avisar(
-                    format!("{} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ir para o celular", crate::listas::plural_faixas(caminhos.len())),
+                    trf!("{a0} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ir para o celular", a0 = crate::listas::plural_faixas(caminhos.len()), PARA_CELULAR = PARA_CELULAR),
                     false,
                 );
             }
@@ -212,9 +212,9 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.interface.faixas_ocultas = lista);
                 self.avisar(
                     if agora {
-                        "Faixa escondida: some das rádios e do Descobrir, e a fila pula ela"
+                        tr!("Faixa escondida: some das rádios e do Descobrir, e a fila pula ela")
                     } else {
-                        "A faixa voltou a aparecer"
+                        tr!("A faixa voltou a aparecer")
                     }
                     .to_owned(),
                     false,

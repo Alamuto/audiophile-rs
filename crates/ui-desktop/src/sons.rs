@@ -32,7 +32,7 @@ impl Som {
         match self {
             Som::Enviado => "enviado",
             Som::Chegou => "chegou",
-            Som::Atencao => "atenção",
+            Som::Atencao => tr!("atenção"),
             Som::Erro => "erro",
             Som::Pareado => "pareado",
         }

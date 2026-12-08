@@ -59,7 +59,7 @@ impl Casca {
         match a {
             AcaoBarra::Radio => {
                 if self.radio.take().is_some() {
-                    self.avisar("Rádio desligada; a fila fica como está", false);
+                    self.avisar(tr!("Rádio desligada; a fila fica como está"), false);
                 } else {
                     self.ligar_radio();
                 }
@@ -71,7 +71,7 @@ impl Casca {
                     for nome in de_delimitado(&a.artistas) {
                         r.evitar.artistas.insert(nome.to_lowercase());
                     }
-                    self.avisar("Certo, menos disso nesta rádio", false);
+                    self.avisar(tr!("Certo, menos disso nesta rádio"), false);
                 }
                 self.executar(&Acao::Proxima, window, cx);
             }
@@ -87,7 +87,7 @@ impl Casca {
                 let Some(a) = self.atual.clone() else { return };
                 let texto = if a.artistas.is_empty() { a.titulo.clone() } else { format!("{} — {}", a.titulo, a.artistas) };
                 cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto));
-                self.avisar("Copiado: cole onde quiser compartilhar", false);
+                self.avisar(tr!("Copiado: cole onde quiser compartilhar"), false);
             }
             AcaoBarra::DaCapaCheia(x) => {
                 if self.capa_cheia {
@@ -133,35 +133,35 @@ impl Casca {
         let mut itens = vec![
             ItemSuspenso::novo(
                 if amada { "heart-fill" } else { "heart" },
-                if amada { "Tirar do Amei" } else { "Amar" },
+                if amada { tr!("Tirar do Amei") } else { tr!("Amar") },
                 Acao::Lista(crate::listas::AcaoLista::Amar { caminhos: vec![caminho.clone()], amada: !amada }),
             ),
-            ItemSuspenso::novo("list-plus", "Adicionar à playlist", Acao::Barra(AcaoBarra::Playlist)),
+            ItemSuspenso::novo("list-plus", tr!("Adicionar à playlist"), Acao::Barra(AcaoBarra::Playlist)),
         ];
         if let Some(fi) = fi {
-            itens.push(ItemSuspenso::novo(if salva { "bookmark-check" } else { "bookmark" }, if salva { "Salva em Salvos" } else { "Salvar" }, Acao::Pagina(AcaoPagina::Salvar(vec![fi]))));
+            itens.push(ItemSuspenso::novo(if salva { "bookmark-check" } else { "bookmark" }, if salva { tr!("Salva em Salvos") } else { tr!("Salvar") }, Acao::Pagina(AcaoPagina::Salvar(vec![fi]))));
         }
-        itens.push(ItemSuspenso::novo("list-start", "Tocar a seguir", Acao::TocarEmSeguida(vec![a.id])));
-        itens.push(ItemSuspenso::novo("list-end", "Adicionar à fila", Acao::AdicionarAFila(vec![a.id])));
-        itens.push(ItemSuspenso::novo("smartphone", "Mandar para o celular", Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()]))));
-        itens.push(ItemSuspenso::novo("radio-tower", if radio { "Desligar a rádio" } else { "Começar rádio" }, Acao::Barra(AcaoBarra::Radio)));
+        itens.push(ItemSuspenso::novo("list-start", tr!("Tocar a seguir"), Acao::TocarEmSeguida(vec![a.id])));
+        itens.push(ItemSuspenso::novo("list-end", tr!("Adicionar à fila"), Acao::AdicionarAFila(vec![a.id])));
+        itens.push(ItemSuspenso::novo("smartphone", tr!("Mandar para o celular"), Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()]))));
+        itens.push(ItemSuspenso::novo("radio-tower", if radio { tr!("Desligar a rádio") } else { tr!("Começar rádio") }, Acao::Barra(AcaoBarra::Radio)));
         if radio {
-            itens.push(ItemSuspenso::novo("thumbs-down", "Não curti (pular e evitar)", Acao::Barra(AcaoBarra::NaoCurti)));
+            itens.push(ItemSuspenso::novo("thumbs-down", tr!("Não curti (pular e evitar)"), Acao::Barra(AcaoBarra::NaoCurti)));
         }
         itens.push(ItemSuspenso::novo("timer", self.rotulo_dormir(), Acao::MenuDormir));
-        itens.push(ItemSuspenso::novo(if oculta { "eye" } else { "eye-off" }, if oculta { "Mostrar a faixa de novo" } else { "Ocultar faixa" }, Acao::Pagina(AcaoPagina::Ocultar(caminho.clone()))));
-        itens.push(ItemSuspenso::novo("share-2", "Compartilhar", Acao::Copiar(texto)));
-        itens.push(ItemSuspenso::novo("disc-3", "Ir para o álbum", Acao::AbrirAlbumDaFaixa(a.id)));
+        itens.push(ItemSuspenso::novo(if oculta { "eye" } else { "eye-off" }, if oculta { tr!("Mostrar a faixa de novo") } else { tr!("Ocultar faixa") }, Acao::Pagina(AcaoPagina::Ocultar(caminho.clone()))));
+        itens.push(ItemSuspenso::novo("share-2", tr!("Compartilhar"), Acao::Copiar(texto)));
+        itens.push(ItemSuspenso::novo("disc-3", tr!("Ir para o álbum"), Acao::AbrirAlbumDaFaixa(a.id)));
         itens.push(ItemSuspenso::novo(
             "user-round",
-            "Ir para o artista",
+            tr!("Ir para o artista"),
             Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
         ));
         if let Some(fi) = fi {
-            itens.push(ItemSuspenso::novo("file-music", "Créditos", Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+            itens.push(ItemSuspenso::novo("file-music", tr!("Créditos"), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
         }
-        itens.push(ItemSuspenso::novo("picture-in-picture-2", "Miniplayer", Acao::AlternarMini));
-        itens.push(ItemSuspenso::novo("folder-open", "Mostrar na pasta", Acao::MostrarNaPasta(caminho)));
+        itens.push(ItemSuspenso::novo("picture-in-picture-2", tr!("Miniplayer"), Acao::AlternarMini));
+        itens.push(ItemSuspenso::novo("folder-open", tr!("Mostrar na pasta"), Acao::MostrarNaPasta(caminho)));
         let largura = 260.0;
         let (x, y) = self.canto_da_barra(window, largura);
         let n = itens.len() as f32;
@@ -180,13 +180,13 @@ impl Casca {
     /// Liga a rádio: o que vem depois da faixa atual dá lugar às parecidas.
     fn ligar_radio(&mut self) {
         let (Some(fi), Some(a)) = (self.indice_atual(), self.atual.clone()) else {
-            self.avisar("Toque uma faixa da biblioteca para começar uma rádio", true);
+            self.avisar(tr!("Toque uma faixa da biblioteca para começar uma rádio"), true);
             return;
         };
         let semente = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(1, |d| d.as_nanos() as u64);
-        let nome = format!("Rádio de {}", a.titulo);
+        let nome = trf!("Rádio de {a0}", a0 = a.titulo);
         let bloco = self.novo_bloco(nome.clone(), "radio");
         let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };
         radio.evitar.ids.insert(a.id);
@@ -199,11 +199,11 @@ impl Casca {
         let novas = self.lote_da_radio(fi, &mut radio);
         let n = novas.len();
         if n == 0 {
-            self.avisar("Não achei faixas parecidas na biblioteca", true);
+            self.avisar(tr!("Não achei faixas parecidas na biblioteca"), true);
             return;
         }
         self.player.adicionar(novas);
-        self.avisar(format!("{}: {n} faixas a seguir", radio.nome), false);
+        self.avisar(trf!("{a0}: {n} faixas a seguir", a0 = radio.nome, n = n), false);
         self.radio = Some(radio);
     }
 
@@ -226,7 +226,7 @@ impl Casca {
         let semente = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(1, |d| d.as_nanos() as u64);
-        let nome = format!("Rádio de {}", f.titulo_ou_arquivo());
+        let nome = trf!("Rádio de {a0}", a0 = f.titulo_ou_arquivo());
         self.tocar_ids(&[f.id], 0, false);
         let bloco = self.novo_bloco(nome.clone(), "radio");
         let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };

@@ -13,6 +13,7 @@ members = [
     "crates/sync",
     "crates/engine",
     "crates/mobile-ffi",
+    "crates/i18n",
     "crates/ui-desktop",
     "proofs/audio-bitperfect",
     "proofs/gpui-nowplaying",
@@ -37,9 +38,8 @@ todo = "warn"
 [profile.release]
 lto = "thin"
 codegen-units = 1
-# R7.11: sem símbolos no executável (o tamanho do app); os relatórios de pane usam o backtrace do
-# próprio Rust, que fica só com endereços
-strip = "symbols"
+# R7.11/R7.12: sem `strip`: no Windows não muda nada (os símbolos ficam no .pdb) e no celular apaga os
+# metadados que o UniFFI lê para gerar o Kotlin
 
 # R7.11: o cache de compilação passava de 140 GB em target/debug. Depuração só com as linhas (o
 # suficiente para backtraces), e nenhuma informação de depuração nas dependências.

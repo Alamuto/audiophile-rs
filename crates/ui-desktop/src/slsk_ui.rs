@@ -36,10 +36,10 @@ impl Aba {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Aba::Buscar => "Buscar",
-            Aba::Downloads => "Downloads",
-            Aba::Envios => "Envios",
-            Aba::Usuarios => "Usuários",
+            Aba::Buscar => tr!("Buscar"),
+            Aba::Downloads => tr!("Downloads"),
+            Aba::Envios => tr!("Envios"),
+            Aba::Usuarios => tr!("Usuários"),
         }
     }
 
@@ -354,17 +354,17 @@ impl Slsk {
             usuarios: Vec::new(),
             usuario_sel: 0,
             registro: VecDeque::new(),
-            campo_busca: campo("Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)", window, cx),
-            campo_usuario: campo("Nome do usuário", window, cx),
-            filtro: campo("Filtrar", window, cx),
+            campo_busca: campo(tr!("Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)"), window, cx),
+            campo_usuario: campo(tr!("Nome do usuário"), window, cx),
+            filtro: campo(tr!("Filtrar"), window, cx),
             porta: None,
             novos: HashMap::new(),
             conectando_desde: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
             ver_avancado: false,
-            campo_bloqueio: campo("Nome do usuário", window, cx),
-            campo_desejo: campo("O que procurar sempre (ex.: miles davis kind of blue)", window, cx),
+            campo_bloqueio: campo(tr!("Nome do usuário"), window, cx),
+            campo_desejo: campo(tr!("O que procurar sempre (ex.: miles davis kind of blue)"), window, cx),
             assinaturas: Vec::new(),
             ultima_atividade: Instant::now(),
             ausente_auto: false,
@@ -422,25 +422,25 @@ impl CampoFiltro {
 
     pub fn rotulo(self) -> &'static str {
         match self {
-            CampoFiltro::Incluir => "Com",
-            CampoFiltro::Excluir => "Sem",
-            CampoFiltro::Tamanho => "Tamanho",
-            CampoFiltro::Bitrate => "Bitrate",
-            CampoFiltro::Duracao => "Duração",
-            CampoFiltro::Pais => "País",
-            CampoFiltro::Tipo => "Tipo",
+            CampoFiltro::Incluir => tr!("Com"),
+            CampoFiltro::Excluir => tr!("Sem"),
+            CampoFiltro::Tamanho => tr!("Tamanho"),
+            CampoFiltro::Bitrate => tr!("Bitrate"),
+            CampoFiltro::Duracao => tr!("Duração"),
+            CampoFiltro::Pais => tr!("País"),
+            CampoFiltro::Tipo => tr!("Tipo"),
         }
     }
 
     pub fn dica(self) -> &'static str {
         match self {
-            CampoFiltro::Incluir => "ex.: remaster|deluxe",
-            CampoFiltro::Excluir => "ex.: live|karaoke",
-            CampoFiltro::Tamanho => "ex.: >20m <=50m",
-            CampoFiltro::Bitrate => "ex.: >=320",
-            CampoFiltro::Duracao => "ex.: >2:00",
-            CampoFiltro::Pais => "ex.: XX !YY",
-            CampoFiltro::Tipo => "ex.: flac !mp3",
+            CampoFiltro::Incluir => tr!("ex.: remaster|deluxe"),
+            CampoFiltro::Excluir => tr!("ex.: live|karaoke"),
+            CampoFiltro::Tamanho => tr!("ex.: >20m <=50m"),
+            CampoFiltro::Bitrate => tr!("ex.: >=320"),
+            CampoFiltro::Duracao => tr!("ex.: >2:00"),
+            CampoFiltro::Pais => tr!("ex.: XX !YY"),
+            CampoFiltro::Tipo => tr!("ex.: flac !mp3"),
         }
     }
 
@@ -567,9 +567,9 @@ pub const VAGAS: [u32; 5] = [1, 2, 3, 5, 10];
 pub fn bytes(n: u64) -> String {
     let n = n as f64;
     let (v, u) = if n >= 1e9 {
-        (n / 1e9, "GB")
+        (n / 1e9, tr!("GB"))
     } else if n >= 1e6 {
-        (n / 1e6, "MB")
+        (n / 1e6, tr!("MB"))
     } else if n >= 1e3 {
         (n / 1e3, "kB")
     } else {
@@ -604,41 +604,36 @@ pub fn texto_estado(t: &Transferencia, envio: bool) -> String {
     match &t.estado {
         EstadoTransf::NaFila { lugar, .. } => {
             if let Some(l) = lugar.filter(|l| *l > 0) {
-                format!("Na fila · {l}º lugar")
+                trf!("Na fila · {l}º lugar", l = l)
             } else if envio {
-                "Na fila".into()
+                tr!("Na fila").into()
             } else {
-                "Na fila do outro lado".into()
+                tr!("Na fila do outro lado").into()
             }
         }
         EstadoTransf::Pedindo => {
             if envio {
-                "Conectando…".into()
+                tr!("Conectando…").into()
             } else {
-                "Pedindo…".into()
+                tr!("Pedindo…").into()
             }
         }
         EstadoTransf::Transferindo => {
             let falta = t.tamanho.saturating_sub(t.feito);
             let eta = if t.velocidade > 0 {
-                format!(" · faltam {}", restante(falta / t.velocidade.max(1)))
+                trf!(" · faltam {a0}", a0 = restante(falta / t.velocidade.max(1)))
             } else {
                 String::new()
             };
-            format!(
-                "{} de {} · {}{eta}",
-                bytes(t.feito),
-                bytes(t.tamanho),
-                velocidade(t.velocidade)
-            )
+            trf!("{a0} de {a1} · {a2}{eta}", a0 = bytes(t.feito), a1 = bytes(t.tamanho), a2 = velocidade(t.velocidade), eta = eta)
         }
-        EstadoTransf::Pausada => "Pausado".into(),
+        EstadoTransf::Pausada => tr!("Pausado").into(),
         EstadoTransf::Concluida => {
             let media = t.tamanho.checked_div(t.segundos).unwrap_or(0);
             if media > 0 {
-                format!("Concluído · {} · média {}", bytes(t.tamanho), velocidade(media))
+                trf!("Concluído · {a0} · média {a1}", a0 = bytes(t.tamanho), a1 = velocidade(media))
             } else {
-                format!("Concluído · {}", bytes(t.tamanho))
+                trf!("Concluído · {a0}", a0 = bytes(t.tamanho))
             }
         }
         EstadoTransf::Falhou(f) => f.texto(),
@@ -648,26 +643,26 @@ pub fn texto_estado(t: &Transferencia, envio: bool) -> String {
 /// Texto do estado da conexão para o cabeçalho.
 pub fn texto_conexao(e: &Estado) -> (String, Tom) {
     match e {
-        Estado::Desconectado => ("Desconectado".into(), Tom::Neutro),
-        Estado::Conectando => ("Conectando…".into(), Tom::Andando),
-        Estado::Conectado { usuario, .. } => (format!("Conectado como {usuario}"), Tom::Bom),
+        Estado::Desconectado => (tr!("Desconectado").into(), Tom::Neutro),
+        Estado::Conectando => (tr!("Conectando…").into(), Tom::Andando),
+        Estado::Conectado { usuario, .. } => (trf!("Conectado como {usuario}", usuario = usuario), Tom::Bom),
         Estado::Esperando { segundos, motivo } => {
-            (format!("Caiu ({motivo}); tenta de novo em {segundos} s"), Tom::Andando)
+            (trf!("Caiu ({motivo}); tenta de novo em {segundos} s", motivo = motivo, segundos = segundos), Tom::Andando)
         }
-        Estado::Recusado { motivo } => (format!("Recusado: {}", motivo_login(motivo)), Tom::Ruim),
-        Estado::Substituido => ("Sua conta entrou em outro lugar".into(), Tom::Ruim),
-        Estado::SemPorta { erro } => (format!("Sem porta livre: {erro}"), Tom::Ruim),
+        Estado::Recusado { motivo } => (trf!("Recusado: {a0}", a0 = motivo_login(motivo)), Tom::Ruim),
+        Estado::Substituido => (tr!("Sua conta entrou em outro lugar").into(), Tom::Ruim),
+        Estado::SemPorta { erro } => (trf!("Sem porta livre: {erro}", erro = erro), Tom::Ruim),
     }
 }
 
 /// O motivo de recusa do servidor em português.
 fn motivo_login(m: &str) -> String {
     match m {
-        "INVALIDPASS" => "senha errada".into(),
-        "INVALIDUSERNAME" => "nome de usuário inválido".into(),
-        "INVALIDVERSION" => "versão do cliente recusada".into(),
-        "SVRFULL" => "servidor cheio".into(),
-        "SVRPRIVATE" => "servidor só para contas registradas".into(),
+        "INVALIDPASS" => tr!("senha errada").into(),
+        "INVALIDUSERNAME" => tr!("nome de usuário inválido").into(),
+        "INVALIDVERSION" => tr!("versão do cliente recusada").into(),
+        "SVRFULL" => tr!("servidor cheio").into(),
+        "SVRPRIVATE" => tr!("servidor só para contas registradas").into(),
         outro => outro.to_lowercase(),
     }
 }
@@ -742,7 +737,7 @@ impl Casca {
                 })
                 .detach();
             }
-            Err(e) => self.avisar(format!("Não deu para ligar o Soulseek: {e}"), true),
+            Err(e) => self.avisar(trf!("Não deu para ligar o Soulseek: {e}", e = e), true),
         }
     }
 
@@ -753,22 +748,22 @@ impl Casca {
                 let antes = self.slsk.conectado();
                 match &s {
                     Estado::Conectado { usuario, .. } if !antes => {
-                        self.avisar(format!("Conectado ao Soulseek como {usuario}"), false);
+                        self.avisar(trf!("Conectado ao Soulseek como {usuario}", usuario = usuario), false);
                         self.tocar_som(Som::Pareado);
                         self.slsk.conectando_desde = None;
                     }
                     Estado::Recusado { motivo } => {
                         let m = motivo_login(motivo);
-                        self.avisar(format!("O Soulseek recusou a entrada: {m}"), true);
+                        self.avisar(trf!("O Soulseek recusou a entrada: {m}", m = m), true);
                         self.tocar_som(Som::Erro);
                         self.slsk.conectando_desde = None;
                     }
                     Estado::Substituido => {
-                        self.avisar("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.", true);
+                        self.avisar(tr!("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu."), true);
                         self.tocar_som(Som::Atencao);
                     }
                     Estado::SemPorta { erro } => {
-                        self.avisar(format!("Nenhuma porta livre para o Soulseek: {erro}"), true);
+                        self.avisar(trf!("Nenhuma porta livre para o Soulseek: {erro}", erro = erro), true);
                         self.tocar_som(Som::Erro);
                     }
                     _ => {}
@@ -801,7 +796,7 @@ impl Casca {
             }
             Evento::Config(c) => {
                 if let Err(e) = self.motor.soulseek_config_do_cliente(*c) {
-                    self.avisar(format!("Não deu para gravar a configuração do Soulseek: {e}"), true);
+                    self.avisar(trf!("Não deu para gravar a configuração do Soulseek: {e}", e = e), true);
                 }
             }
             Evento::Compartilhamento {
@@ -814,7 +809,7 @@ impl Casca {
                     self.slsk.novos.insert(t.id, Instant::now());
                     if self.motor.config().soulseek.notificacoes.envio_na_fila && t.estado.na_fila() {
                         let nome = t.caminho.rsplit('\\').next().unwrap_or(&t.caminho).to_owned();
-                        self.notificar_windows(&format!("{} pediu um arquivo seu", t.usuario), &nome, "envios");
+                        self.notificar_windows(&trf!("{a0} pediu um arquivo seu", a0 = t.usuario), &nome, "envios");
                         self.som_slsk(Som::Enviado);
                     }
                 }
@@ -837,8 +832,8 @@ impl Casca {
                 self.slsk.novos.insert(id, Instant::now());
                 if self.motor.config().soulseek.notificacoes.arquivo_baixado {
                     let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
-                    self.avisar(format!("Baixado: {nome}"), false);
-                    self.notificar_windows("Download concluído", &nome, "downloads");
+                    self.avisar(trf!("Baixado: {nome}", nome = nome), false);
+                    self.notificar_windows(tr!("Download concluído"), &nome, "downloads");
                     self.som_slsk(Som::Chegou);
                 }
             }
@@ -848,21 +843,21 @@ impl Casca {
                         .file_name()
                         .map(|n| n.to_string_lossy().into_owned())
                         .unwrap_or_default();
-                    self.avisar(format!("Pasta baixada: {nome}"), false);
-                    self.notificar_windows("Pasta baixada", &nome, "downloads");
+                    self.avisar(trf!("Pasta baixada: {nome}", nome = nome), false);
+                    self.notificar_windows(tr!("Pasta baixada"), &nome, "downloads");
                     self.som_slsk(Som::Chegou);
                 }
             }
             Evento::PastaRecebida { pasta, arquivos, .. } => {
                 let nome = pasta.rsplit('\\').next().unwrap_or(&pasta).to_owned();
                 self.avisar(
-                    format!("{nome}: {} na fila", plural(arquivos, "arquivo", "arquivos")),
+                    trf!("{nome}: {a0} na fila", nome = nome, a0 = plural(arquivos, tr!("arquivo"), tr!("arquivos"))),
                     false,
                 );
             }
             Evento::PastaFalhou { pasta, motivo, .. } => {
                 let nome = pasta.rsplit('\\').next().unwrap_or(&pasta).to_owned();
-                self.avisar(format!("Não deu para baixar {nome}: {motivo}"), true);
+                self.avisar(trf!("Não deu para baixar {nome}: {motivo}", nome = nome, motivo = motivo), true);
                 self.tocar_som(Som::Erro);
             }
             Evento::Lista {
@@ -959,11 +954,11 @@ impl Casca {
             Evento::DesejoEncontrado { termo, quantos }
                 if quantos > 0 && self.motor.config().soulseek.notificacoes.desejo_encontrado =>
             {
-                let quanto = plural(quantos, "resultado novo", "resultados novos");
-                self.avisar(format!("Wishlist: {quanto} para “{termo}”"), false);
+                let quanto = plural(quantos, tr!("resultado novo"), tr!("resultados novos"));
+                self.avisar(trf!("Wishlist: {quanto} para “{termo}”", quanto = quanto, termo = termo), false);
                 self.notificar_windows(
-                    "Wishlist encontrou algo",
-                    &format!("{quanto} para “{termo}”"),
+                    tr!("Wishlist encontrou algo"),
+                    &trf!("{quanto} para “{termo}”", quanto = quanto, termo = termo),
                     &format!("desejo:{termo}"),
                 );
                 self.som_slsk(Som::Atencao);
@@ -1032,21 +1027,21 @@ impl Casca {
                     .and_then(|_| self.motor.soulseek_mudar(|c| c.ligado = false));
                 match r {
                     Ok(()) => {
-                        self.avisar("Saiu do Soulseek. A senha foi apagada deste computador.", false);
+                        self.avisar(tr!("Saiu do Soulseek. A senha foi apagada deste computador."), false);
                         self.tocar_som(Som::Enviado);
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             AcaoSlsk::Buscar => {
                 let termo = self.termo_digitado(cx);
                 if termo.chars().count() < self.motor.config().soulseek.busca.min_caracteres.max(1) as usize {
-                    self.avisar("Digite um pouco mais para buscar.", true);
+                    self.avisar(tr!("Digite um pouco mais para buscar."), true);
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 if !self.slsk.conectado() {
-                    self.avisar("Conecte ao Soulseek para buscar.", true);
+                    self.avisar(tr!("Conecte ao Soulseek para buscar."), true);
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1056,7 +1051,7 @@ impl Casca {
                     ModoBusca::Usuario => {
                         let u = self.slsk.campo_usuario.read(cx).value().trim().to_owned();
                         if u.is_empty() {
-                            self.avisar("Escreva o nome do usuário no campo ao lado.", true);
+                            self.avisar(tr!("Escreva o nome do usuário no campo ao lado."), true);
                             self.tocar_som(Som::Atencao);
                             return;
                         }
@@ -1127,9 +1122,9 @@ impl Casca {
                 });
                 self.avisar(
                     if ja {
-                        "Buscas novas começam sem filtros"
+                        tr!("Buscas novas começam sem filtros")
                     } else {
-                        "Estes filtros valem para toda busca nova"
+                        tr!("Estes filtros valem para toda busca nova")
                     },
                     false,
                 );
@@ -1190,7 +1185,7 @@ impl Casca {
                     atributos: atributos(&r),
                     pasta: None,
                 });
-                self.avisar(format!("Na fila: {}", r.nome()), false);
+                self.avisar(trf!("Na fila: {a0}", a0 = r.nome()), false);
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::BaixarPastaResultado(u, p) => {
@@ -1213,9 +1208,9 @@ impl Casca {
                 });
                 let nome = p.rsplit('\\').next().unwrap_or(p);
                 if n > 0 {
-                    self.avisar(format!("Baixando {nome} de {u}"), false);
+                    self.avisar(trf!("Baixando {nome} de {u}", nome = nome, u = u), false);
                 } else {
-                    self.avisar(format!("Pedindo a pasta {nome} a {u}…"), false);
+                    self.avisar(trf!("Pedindo a pasta {nome} a {u}…", nome = nome, u = u), false);
                 }
                 self.tocar_som(Som::Enviado);
             }
@@ -1274,7 +1269,7 @@ impl Casca {
                     atributos: arq.atributos.clone(),
                     pasta: None,
                 });
-                self.avisar(format!("Na fila: {}", arq.caminho), false);
+                self.avisar(trf!("Na fila: {a0}", a0 = arq.caminho), false);
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::BaixarPastaUsuario(p) => {
@@ -1297,7 +1292,7 @@ impl Casca {
                     conhecidos,
                 });
                 let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
-                self.avisar(format!("Baixando {nome} de {usuario}"), false);
+                self.avisar(trf!("Baixando {nome} de {usuario}", nome = nome, usuario = usuario), false);
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::PausarDownload(id) => self.motor.soulseek_pedir(Pedido::PausarDownloads(vec![*id])),
@@ -1385,7 +1380,7 @@ impl Casca {
                     files: false,
                     directories: true,
                     multiple: true,
-                    prompt: Some("Compartilhar no Soulseek".into()),
+                    prompt: Some(tr!("Compartilhar no Soulseek").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
@@ -1404,7 +1399,7 @@ impl Casca {
                                 let nome = p
                                     .file_name()
                                     .map(|n| n.to_string_lossy().into_owned())
-                                    .unwrap_or_else(|| "Compartilhada".into());
+                                    .unwrap_or_else(|| tr!("Compartilhada").into());
                                 t.compartilhadas
                                     .push(engine::soulseek::cliente::config::Pasta { nome, caminho: p });
                             }
@@ -1439,7 +1434,7 @@ impl Casca {
                     files: false,
                     directories: true,
                     multiple: false,
-                    prompt: Some("Pasta dos downloads".into()),
+                    prompt: Some(tr!("Pasta dos downloads").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(mut pastas))) = rx.await else { return };
@@ -1500,12 +1495,12 @@ impl Casca {
             }
             AcaoSlsk::RemoverDesejo(t) => {
                 self.motor.soulseek_pedir(Pedido::RemoverDesejo { termo: t.clone() });
-                self.avisar(format!("“{t}” saiu da wishlist"), false);
+                self.avisar(trf!("“{t}” saiu da wishlist", t = t), false);
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::BuscarDesejo(t) => {
                 if !self.slsk.conectado() {
-                    self.avisar("Conecte ao Soulseek para buscar.", true);
+                    self.avisar(tr!("Conecte ao Soulseek para buscar."), true);
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1553,13 +1548,13 @@ impl Casca {
             .iter()
             .any(|d| d.termo == termo)
         {
-            self.avisar(format!("“{termo}” já está na wishlist"), false);
+            self.avisar(trf!("“{termo}” já está na wishlist", termo = termo), false);
             return;
         }
         self.motor
             .soulseek_pedir(Pedido::AdicionarDesejo { termo: termo.clone() });
         self.avisar(
-            format!("“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos"),
+            trf!("“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos", termo = termo),
             false,
         );
         self.tocar_som(Som::Pareado);
@@ -1569,7 +1564,7 @@ impl Casca {
     fn slsk_cfg(&mut self, f: impl FnOnce(&mut engine::soulseek::ConfigSoulseek)) {
         match self.motor.soulseek_mudar(f) {
             Ok(()) => self.tocar_som(Som::Chegou),
-            Err(e) => self.avisar(format!("Não deu para gravar: {e}"), true),
+            Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
         }
     }
 
@@ -1602,12 +1597,12 @@ impl Casca {
     /// Entrar no Soulseek pelo diálogo (usuário e senha).
     pub fn confirmar_soulseek(&mut self, usuario: String, senha: String) {
         if usuario.is_empty() || senha.is_empty() {
-            self.listas.erro_dialogo = Some("Preencha o usuário e a senha.".into());
+            self.listas.erro_dialogo = Some(tr!("Preencha o usuário e a senha.").into());
             self.tocar_som(Som::Atencao);
             return;
         }
         if usuario.chars().count() > 30 || usuario.starts_with(' ') || usuario.ends_with(' ') {
-            self.listas.erro_dialogo = Some("O nome de usuário tem até 30 letras, sem espaço nas pontas.".into());
+            self.listas.erro_dialogo = Some(tr!("O nome de usuário tem até 30 letras, sem espaço nas pontas.").into());
             self.tocar_som(Som::Atencao);
             return;
         }
@@ -1618,7 +1613,7 @@ impl Casca {
             })
         });
         if let Err(e) = r {
-            self.listas.erro_dialogo = Some(format!("Não deu para gravar: {e}"));
+            self.listas.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
             return;
         }
         self.listas.erro_dialogo = None;
@@ -1712,21 +1707,21 @@ impl Casca {
                 velocidade: vel,
                 fila,
                 privado: false,
-                pais: "BR".into(),
+                pais: tr!("BR").into(),
             }
         };
         let mut rs = Vec::new();
         let faixas = [
-            "01 Abertura.flac",
-            "02 Céu de Inverno.flac",
-            "03 Ruas Molhadas.flac",
-            "04 Distância.flac",
-            "05 Farol.flac",
+            tr!("01 Abertura.flac"),
+            tr!("02 Céu de Inverno.flac"),
+            tr!("03 Ruas Molhadas.flac"),
+            tr!("04 Distância.flac"),
+            tr!("05 Farol.flac"),
         ];
         for (i, f) in faixas.iter().enumerate() {
             rs.push(r(
                 "discoteca_azul",
-                &format!("Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}"),
+                &trf!("Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}", f = f),
                 38_000_000 + i as u64 * 3_100_000,
                 0,
                 240 + i as u32 * 31,
@@ -1740,7 +1735,7 @@ impl Casca {
         for (i, f) in faixas.iter().take(4).enumerate() {
             rs.push(r(
                 "vinil_e_cafe",
-                &format!("share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}"),
+                &trf!("share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}", f = f),
                 26_000_000 + i as u64 * 2_000_000,
                 0,
                 240 + i as u32 * 31,
@@ -1754,7 +1749,7 @@ impl Casca {
         for (i, f) in faixas.iter().enumerate() {
             rs.push(r(
                 "mp3_do_bairro",
-                &format!("mp3\\Banda Exemplo\\Disco Exemplo\\{}", f.replace(".flac", ".mp3")),
+                &trf!("mp3\\Banda Exemplo\\Disco Exemplo\\{a0}", a0 = f.replace(".flac", ".mp3")),
                 9_000_000 + i as u64 * 800_000,
                 320,
                 240 + i as u32 * 31,
@@ -1765,11 +1760,11 @@ impl Casca {
                 12,
             ));
         }
-        let mut b1 = Busca::nova(1, "banda exemplo disco exemplo".into(), Modo::Global);
+        let mut b1 = Busca::nova(1, tr!("banda exemplo disco exemplo").into(), Modo::Global);
         b1.usuarios = 3;
         b1.resultados = rs;
         b1.inicio = Instant::now() - Duration::from_secs(4);
-        self.slsk.buscas = vec![b1, Busca::nova(2, "trilha sonora".into(), Modo::Global)];
+        self.slsk.buscas = vec![b1, Busca::nova(2, tr!("trilha sonora").into(), Modo::Global)];
         let tr = |id: u64, u: &str, c: &str, tam: u64, feito: u64, vel: u64, e: EstadoTransf| Transferencia {
             id,
             usuario: u.into(),
@@ -1785,12 +1780,12 @@ impl Casca {
             atributos: Vec::new(),
             arquivo: None,
         };
-        let base = "Música\\Banda Exemplo\\2019 - Disco Exemplo\\";
+        let base = tr!("Música\\Banda Exemplo\\2019 - Disco Exemplo\\");
         self.slsk.downloads = [
             tr(
                 1,
                 "discoteca_azul",
-                &format!("{base}01 Abertura.flac"),
+                &trf!("{base}01 Abertura.flac", base = base),
                 38_000_000,
                 38_000_000,
                 0,
@@ -1799,7 +1794,7 @@ impl Casca {
             tr(
                 2,
                 "discoteca_azul",
-                &format!("{base}02 Céu de Inverno.flac"),
+                &trf!("{base}02 Céu de Inverno.flac", base = base),
                 41_100_000,
                 26_500_000,
                 4_650_000,
@@ -1808,7 +1803,7 @@ impl Casca {
             tr(
                 3,
                 "discoteca_azul",
-                &format!("{base}03 Ruas Molhadas.flac"),
+                &trf!("{base}03 Ruas Molhadas.flac", base = base),
                 44_200_000,
                 0,
                 0,
@@ -1894,15 +1889,15 @@ impl Casca {
         };
         let pastas = vec![
             Pasta {
-                caminho: "Música".into(),
+                caminho: tr!("Música").into(),
                 arquivos: Vec::new(),
             },
             Pasta {
-                caminho: "Música\\Banda Exemplo".into(),
+                caminho: tr!("Música\\Banda Exemplo").into(),
                 arquivos: Vec::new(),
             },
             Pasta {
-                caminho: "Música\\Banda Exemplo\\2019 - Disco Exemplo".into(),
+                caminho: tr!("Música\\Banda Exemplo\\2019 - Disco Exemplo").into(),
                 arquivos: faixas
                     .iter()
                     .enumerate()
@@ -1910,14 +1905,14 @@ impl Casca {
                     .collect(),
             },
             Pasta {
-                caminho: "Música\\Banda Exemplo\\2021 - Segundo Disco".into(),
+                caminho: tr!("Música\\Banda Exemplo\\2021 - Segundo Disco").into(),
                 arquivos: vec![
                     arq("01 Volta.flac", 30_000_000, 250),
                     arq("02 Ponte.flac", 28_000_000, 233),
                 ],
             },
             Pasta {
-                caminho: "Música\\Outra Banda\\Single".into(),
+                caminho: tr!("Música\\Outra Banda\\Single").into(),
                 arquivos: vec![arq("01 Single.flac", 24_000_000, 201)],
             },
         ];
@@ -1931,7 +1926,7 @@ impl Casca {
             pasta: Some(2),
             lista: Some(Ok(Rc::new(l))),
             perfil: Some(Ok(Perfil {
-                descricao: "Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.".into(),
+                descricao: tr!("Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.").into(),
                 imagem: None,
                 vagas: 3,
                 fila: 0,
@@ -1972,9 +1967,9 @@ impl Casca {
         let agora = engine::soulseek::cliente::transferencia::agora();
         let _ = self.motor.soulseek_mudar(|c| {
             c.busca.desejos = [
-                ("miles davis kind of blue flac", 3 * 86_400),
-                ("nara leão 1964", 3600),
-                ("trilha sonora exemplo", 40 * 86_400),
+                (tr!("miles davis kind of blue flac"), 3 * 86_400),
+                (tr!("nara leão 1964"), 3600),
+                (tr!("trilha sonora exemplo"), 40 * 86_400),
             ]
             .into_iter()
             .map(|(t, h)| Desejo {
@@ -1997,11 +1992,11 @@ impl Casca {
             };
             use engine::soulseek::cliente::config::Pasta as P;
             c.transferencias.compartilhadas = vec![P {
-                nome: "Música".into(),
+                nome: tr!("Música").into(),
                 caminho: r"D:\Exemplo\Música".into(),
             }];
             c.transferencias.so_amigos = vec![P {
-                nome: "Raridades".into(),
+                nome: tr!("Raridades").into(),
                 caminho: r"D:\Exemplo\Raridades".into(),
             }];
             c.conversas.vigiar_palavras = true;

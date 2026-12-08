@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.tr
+import app.audiophile.trChave
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.activity.compose.BackHandler
@@ -70,12 +72,15 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-enum class Aba(val rotulo: String, val icone: ImageVector) {
-    Inicio("Início", Icones.house),
-    Descobrir("Descobrir", Icones.compass),
-    Buscar("Buscar", Icones.search),
-    Biblioteca("Sua biblioteca", Icones.library),
-    Voce("Você", Icones.circleUserRound),
+enum class Aba(val rotuloPt: String, val icone: ImageVector) {
+    Inicio(trChave("Início"), Icones.house),
+    Descobrir(trChave("Descobrir"), Icones.compass),
+    Buscar(trChave("Buscar"), Icones.search),
+    Biblioteca(trChave("Sua biblioteca"), Icones.library),
+    Voce(trChave("Você"), Icones.circleUserRound),;
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
 sealed interface Tela {
@@ -262,6 +267,15 @@ fun App() {
         Ui.paraPlaylist?.let { FolhaParaPlaylist(it) }
         Ui.texto?.let { DialogoTexto(it) }
         Ui.confirmar?.let { (t, x, a) -> DialogoConfirmar(t, x, a) }
+
+        // R7.12: a primeira execução guiada, por cima de tudo (quem já tinha dado acesso não vê)
+        var boasVindas by remember { mutableStateOf(!estado.prefs.boasVindasVistas && !estado.permissao) }
+        AnimatedVisibility(boasVindas, enter = fadeIn(tween(Tokens.msFade)), exit = fadeOut(tween(Tokens.msFade))) {
+            BoasVindas(nav) {
+                estado.prefs.boasVindasVistas = true
+                boasVindas = false
+            }
+        }
     }
 }
 
@@ -313,7 +327,7 @@ private fun MiniPlayer(c: Colecao) {
             .clip(RoundedCornerShape(Tokens.raioMedium))
             .background(cor.fundo)
             // R7.8: segurar abre as ações da faixa
-            .toque(0.99f, "Abrir o player", longo = { view.tato(Tato.Contexto); Ui.acoes = Alvo.Faixa(f.caminho) }) { Ui.player = true }
+            .toque(0.99f, tr("Abrir o player"), longo = { view.tato(Tato.Contexto); Ui.acoes = Alvo.Faixa(f.caminho) }) { Ui.player = true }
             .pointerInput(Unit) {
                 detectVerticalDragGestures { ch, d ->
                     if (d < -12) {
@@ -350,25 +364,25 @@ private fun MiniPlayer(c: Colecao) {
                 Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
             }
             // R7.8: o "+" (pôr numa playlist) fica sempre; o outro botão é o escolhido nos ajustes
-            BotaoIcone(Icones.circlePlus, "Adicionar a uma playlist", Color.White) {
+            BotaoIcone(Icones.circlePlus, tr("Adicionar a uma playlist"), Color.White) {
                 view.tato(Tato.Tique)
                 Ui.paraPlaylist = listOf(f.caminho)
             }
             when (estado.prefs.acaoDaBarra) {
                 AcaoDaBarra.Amar ->
-                    BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar", if (f.amada) cor.acento else Color.White) {
+                    BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Tirar das amadas") else tr("Amar"), if (f.amada) cor.acento else Color.White) {
                         view.tato(Tato.Confirmar)
                         estado.amar(listOf(f.caminho), !f.amada)
                     }
-                AcaoDaBarra.Proxima -> BotaoIcone(Icones.skipForward, "Próxima", Color.White) { view.tato(Tato.Tique); t.proxima() }
+                AcaoDaBarra.Proxima -> BotaoIcone(Icones.skipForward, tr("Próxima"), Color.White) { view.tato(Tato.Tique); t.proxima() }
                 AcaoDaBarra.Repetir ->
-                    BotaoIcone(if (t.repetir == Player.REPEAT_MODE_ONE) Icones.repeat1 else Icones.repeat, "Repetir", if (t.repetir != Player.REPEAT_MODE_OFF) cor.acento else Color.White) {
+                    BotaoIcone(if (t.repetir == Player.REPEAT_MODE_ONE) Icones.repeat1 else Icones.repeat, tr("Repetir"), if (t.repetir != Player.REPEAT_MODE_OFF) cor.acento else Color.White) {
                         view.tato(Tato.Tique)
                         t.alternarRepetir()
                     }
-                AcaoDaBarra.Embaralhar -> BotaoIcone(Icones.shuffle, "Embaralhar", if (t.embaralhado) cor.acento else Color.White) { view.tato(Tato.Tique); t.alternarEmbaralhar() }
+                AcaoDaBarra.Embaralhar -> BotaoIcone(Icones.shuffle, tr("Embaralhar"), if (t.embaralhado) cor.acento else Color.White) { view.tato(Tato.Tique); t.alternarEmbaralhar() }
             }
-            BotaoIcone(if (t.tocando) Icones.pause else Icones.play, if (t.tocando) "Pausar" else "Tocar", Color.White) {
+            BotaoIcone(if (t.tocando) Icones.pause else Icones.play, if (t.tocando) tr("Pausar") else tr("Tocar"), Color.White) {
                 view.tato(Tato.Confirmar)
                 t.alternar()
             }

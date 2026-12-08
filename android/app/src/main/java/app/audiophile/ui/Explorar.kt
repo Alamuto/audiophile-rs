@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -48,18 +50,18 @@ private const val MAX_CATEGORIA = 120
 
 /** "chegou", "esquecidas", "nunca" ou "dec:1970". */
 fun tituloCategoria(chave: String): String = when {
-    chave == "chegou" -> "Chegou agora"
-    chave == "esquecidas" -> "Esquecidas"
-    chave == "nunca" -> "Nunca tocadas"
-    chave.startsWith("dec:") -> "Anos ${nomeDecada(chave.removePrefix("dec:").toIntOrNull() ?: 0)}"
+    chave == "chegou" -> tr("Chegou agora")
+    chave == "esquecidas" -> tr("Esquecidas")
+    chave == "nunca" -> tr("Nunca tocadas")
+    chave.startsWith("dec:") -> trf("Anos {d}", "d" to nomeDecada(chave.removePrefix("dec:").toIntOrNull() ?: 0))
     else -> chave
 }
 
 private fun subtituloCategoria(chave: String): String = when {
-    chave == "chegou" -> "Os álbuns que entraram por último"
-    chave == "esquecidas" -> "Você ouvia, mas faz mais de seis meses que não toca"
-    chave == "nunca" -> "Na coleção e nunca tocados"
-    else -> "Pelo ano do álbum, os mais ouvidos primeiro"
+    chave == "chegou" -> tr("Os álbuns que entraram por último")
+    chave == "esquecidas" -> tr("Você ouvia, mas faz mais de seis meses que não toca")
+    chave == "nunca" -> tr("Na coleção e nunca tocados")
+    else -> tr("Pelo ano do álbum, os mais ouvidos primeiro")
 }
 
 private fun iconeCategoria(chave: String): ImageVector = when {
@@ -99,41 +101,41 @@ fun decadas(c: Colecao): List<Pair<Int, Int>> =
     c.albuns.map { it.ano.toInt() }.filter { it in 1900..2100 }.groupingBy { it / 10 * 10 }.eachCount().toSortedMap().toList().reversed()
 
 fun LazyListScope.explorar(c: Colecao, nav: Navegacao) {
-    item(key = "ex-desc-t") { TituloExplorar("Descobrir") }
+    item(key = "ex-desc-t") { TituloExplorar(tr("Descobrir")) }
     item(key = "ex-desc") {
         val salvos = estado.playlists.firstOrNull { it.nome == SALVOS }
         ParDeCartoes(
-            { m -> CartaoExplorar("Descobrir", "Prévias do que você quase não ouve", Icones.compass, m) { nav.ir(Aba.Descobrir) } },
+            { m -> CartaoExplorar(tr("Descobrir"), tr("Prévias do que você quase não ouve"), Icones.compass, m) { nav.ir(Aba.Descobrir) } },
             { m ->
                 val n = salvos?.faixas?.size ?: 0
-                CartaoExplorar(SALVOS, if (n > 0) plural(n, "faixa", "faixas") else "Salve no Descobrir", Icones.bookmark, m) {
+                CartaoExplorar(tr(SALVOS), if (n > 0) plural(n, tr("faixa"), tr("faixas")) else tr("Salve no Descobrir"), Icones.bookmark, m) {
                     if (salvos != null) nav.abrir(Tela.Playlist(salvos.id)) else nav.ir(Aba.Descobrir)
                 }
             },
         )
     }
     val cats = listOf("chegou", "esquecidas", "nunca").map { it to albunsDaCategoria(c, it).size }.filter { it.second > 0 || it.first == "chegou" }
-    item(key = "ex-col-t") { TituloExplorar("Da sua coleção") }
+    item(key = "ex-col-t") { TituloExplorar(tr("Da sua coleção")) }
     for (par in cats.chunked(2)) {
         item(key = "ex-col-${par.first().first}") {
             ParDeCartoes(
-                { m -> CartaoExplorar(tituloCategoria(par[0].first), plural(par[0].second, "álbum", "álbuns"), iconeCategoria(par[0].first), m) { nav.abrir(Tela.Categoria(par[0].first)) } },
-                par.getOrNull(1)?.let { (k, n) -> { m: Modifier -> CartaoExplorar(tituloCategoria(k), plural(n, "álbum", "álbuns"), iconeCategoria(k), m) { nav.abrir(Tela.Categoria(k)) } } },
+                { m -> CartaoExplorar(tituloCategoria(par[0].first), plural(par[0].second, tr("álbum"), tr("álbuns")), iconeCategoria(par[0].first), m) { nav.abrir(Tela.Categoria(par[0].first)) } },
+                par.getOrNull(1)?.let { (k, n) -> { m: Modifier -> CartaoExplorar(tituloCategoria(k), plural(n, tr("álbum"), tr("álbuns")), iconeCategoria(k), m) { nav.abrir(Tela.Categoria(k)) } } },
             )
         }
     }
     generos(c, nav)
     val ds = decadas(c)
     if (ds.size > 1) {
-        item(key = "ex-dec-t") { TituloExplorar("Décadas") }
+        item(key = "ex-dec-t") { TituloExplorar(tr("Décadas")) }
         for (par in ds.chunked(2)) {
             item(key = "ex-dec-${par.first().first}") {
                 val k0 = "dec:${par[0].first}"
                 ParDeCartoes(
-                    { m -> CartaoExplorar(tituloCategoria(k0), plural(par[0].second, "álbum", "álbuns"), Icones.calendar, m) { nav.abrir(Tela.Categoria(k0)) } },
+                    { m -> CartaoExplorar(tituloCategoria(k0), plural(par[0].second, tr("álbum"), tr("álbuns")), Icones.calendar, m) { nav.abrir(Tela.Categoria(k0)) } },
                     par.getOrNull(1)?.let { (d, n) ->
                         val k = "dec:$d"
-                        { m: Modifier -> CartaoExplorar(tituloCategoria(k), plural(n, "álbum", "álbuns"), Icones.calendar, m) { nav.abrir(Tela.Categoria(k)) } }
+                        { m: Modifier -> CartaoExplorar(tituloCategoria(k), plural(n, tr("álbum"), tr("álbuns")), Icones.calendar, m) { nav.abrir(Tela.Categoria(k)) } }
                     },
                 )
             }
@@ -176,11 +178,11 @@ fun TelaCategoria(c: Colecao, chave: String, nav: Navegacao, pad: PaddingValues)
         Column(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x6)) {
             Texto(tituloCategoria(chave), Tokens.tipoDisplay, linhas = 2)
             Spacer(Modifier.height(Tokens.x1))
-            Texto("${subtituloCategoria(chave)} · ${plural(albuns.size, "álbum", "álbuns")}", Tokens.tipoCaption, cores.textMuted)
+            Texto("${subtituloCategoria(chave)} · ${plural(albuns.size, tr("álbum"), tr("álbuns"))}", Tokens.tipoCaption, cores.textMuted)
         }
         Acoes(faixas, c, null, null, Alvo.Faixas(tituloCategoria(chave), faixas.map { c.faixas[it].caminho }))
     }) {
-        if (albuns.isEmpty()) item(key = "vazio") { Vazio(iconeCategoria(chave), "Nada aqui por enquanto", subtituloCategoria(chave)) }
+        if (albuns.isEmpty()) item(key = "vazio") { Vazio(iconeCategoria(chave), tr("Nada aqui por enquanto"), subtituloCategoria(chave)) }
         for (trio in albuns.chunked(3)) {
             item(key = "c${trio.first()}") {
                 Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
@@ -228,7 +230,7 @@ fun CartaoPedirAoPc(termo: String, nav: Navegacao) {
     val pareado = estado.pc.pareado
     Row(
         Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x4).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)
-            .toque(0.98f, "Pedir ao PC") {
+            .toque(0.98f, tr("Pedir ao PC")) {
                 Ui.pedirAoPc = termo
                 nav.irPc()
             }.padding(Tokens.x4),
@@ -239,9 +241,9 @@ fun CartaoPedirAoPc(termo: String, nav: Navegacao) {
         }
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
-            Texto("Pedir “$termo” ao PC", Tokens.tipoHeadline, linhas = 2)
+            Texto(trf("Pedir “{termo}” ao PC", "termo" to termo), Tokens.tipoHeadline, linhas = 2)
             Texto(
-                if (pareado) "O PC procura no Soulseek, baixa, converte e manda para cá." else "Pareie com o PC na aba PC para pedir músicas que não estão aqui.",
+                if (pareado) tr("O PC procura no Soulseek, baixa, converte e manda para cá.") else tr("Pareie com o PC na aba PC para pedir músicas que não estão aqui."),
                 Tokens.tipoCaption,
                 cores.textMuted,
                 linhas = 3,

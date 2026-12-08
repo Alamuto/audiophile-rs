@@ -32,13 +32,16 @@ import uniffi.audiophile_nucleo.parearAparelho
 import uniffi.audiophile_nucleo.pcPareado
 
 /** Como está a ligação com o PC, para a aba PC e o selo do Início. */
-enum class Ligacao(val rotulo: String) {
-    SemPc("Nenhum PC pareado"),
-    Conectando("Conectando…"),
-    Pendente("Esperando o PC permitir"),
-    Ok("Conectado"),
-    Fora("PC fora do ar"),
-    Revogado("O PC tirou o acesso"),
+enum class Ligacao(val rotuloPt: String) {
+    SemPc(trChave("Nenhum PC pareado")),
+    Conectando(trChave("Conectando…")),
+    Pendente(trChave("Esperando o PC permitir")),
+    Ok(trChave("Conectado")),
+    Fora(trChave("PC fora do ar")),
+    Revogado(trChave("O PC tirou o acesso")),;
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
 /**
@@ -183,7 +186,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 val novo = runCatching { chamar(JSONObject().put("op", "pedido").put("id", id)) }.getOrNull()
                 if (novo != null) pedidos = if (k >= 0) pedidos.toMutableList().also { it[k] = novo } else listOf(novo) + pedidos
                 if (j.optString("state") in setOf("pronto", "concluido", "sincronizando")) {
-                    Ui.avisar("Chegou no PC: ${novo?.optString("title")?.ifBlank { null } ?: j.optString("label")}")
+                    Ui.avisar(trf("Chegou no PC: {x}", "x" to (novo?.optString("title")?.ifBlank { null } ?: j.optString("label"))))
                     if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
                 }
             }
@@ -206,7 +209,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             r.onSuccess {
                 if (it.naFila != null) {
                     naFila = ap?.fila()?.size ?: (naFila + 1)
-                    Ui.avisar("Sem conexão: vai quando o PC voltar")
+                    Ui.avisar(tr("Sem conexão: vai quando o PC voltar"))
                 } else {
                     Ui.avisar(ok)
                     recarregarPedidos()
@@ -214,14 +217,14 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
             r.onFailure {
                 tratar(it)
-                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: "O PC não respondeu")
+                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
             }
         }
     }
 
     private suspend fun esvaziarFila(a: Aparelho) {
         val entregues = runCatching { a.esvaziarFila() }.getOrDefault(emptyList())
-        if (entregues.isNotEmpty()) Ui.avisar("${entregues.size} pedido(s) da fila entregue(s) ao PC")
+        if (entregues.isNotEmpty()) Ui.avisar(trf("{size} pedido(s) da fila entregue(s) ao PC", "size" to entregues.size))
         naFila = a.fila().size
     }
 
@@ -236,7 +239,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** Pareia com o link do QR (`audiophile:parear?...`). */
     fun parear(link: String, aoTerminar: (String?) -> Unit) {
         e.escopo.launch {
-            val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { "Celular" } }
+            val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { tr("Celular") } }
             val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList()) }
             r.onSuccess {
                 ap = it.aparelho
@@ -251,7 +254,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 conectar()
                 aoTerminar(null)
             }
-            r.onFailure { aoTerminar((it as? ErroAparelho.Remoto)?.mensagem ?: it.message ?: "Não deu para parear") }
+            r.onFailure { aoTerminar((it as? ErroAparelho.Remoto)?.mensagem ?: it.message ?: tr("Não deu para parear")) }
         }
     }
 
@@ -276,21 +279,21 @@ class Pc(private val ctx: Context, private val e: Estado) {
     // ── pedidos ──
 
     fun pedir(consulta: String, tipo: String) =
-        enviar(JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("chave", chave(consulta, tipo)), "Pedido ao PC: $consulta")
+        enviar(JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("chave", chave(consulta, tipo)), trf("Pedido ao PC: {consulta}", "consulta" to consulta))
 
     fun pedirCandidato(candidato: String, rotulo: String) =
-        enviar(JSONObject().put("op", "pedir").put("candidato", candidato).put("chave", chave(candidato, "c")), "Pedido ao PC: $rotulo")
+        enviar(JSONObject().put("op", "pedir").put("candidato", candidato).put("chave", chave(candidato, "c")), trf("Pedido ao PC: {rotulo}", "rotulo" to rotulo))
 
     fun acaoPedido(op: String, id: String, ok: String) = enviar(JSONObject().put("op", op).put("id", id), ok)
 
     fun escolher(id: String, candidato: String) =
-        enviar(JSONObject().put("op", "escolher").put("id", id).put("candidato", candidato), "Escolha mandada ao PC")
+        enviar(JSONObject().put("op", "escolher").put("id", id).put("candidato", candidato), tr("Escolha mandada ao PC"))
 
     /** "Pedir versão melhor" / "completar o álbum": o PC acha o álbum por artista + álbum. */
     fun biblioteca(acao: String, artista: String, album: String) =
         enviar(
             JSONObject().put("op", "biblioteca").put("acao", acao).put("artista", artista).put("album", album),
-            if (acao == "melhorar") "Pedido ao PC: versão melhor de $album" else "Pedido ao PC: completar $album",
+            if (acao == "melhorar") trf("Pedido ao PC: versão melhor de {album}", "album" to album) else trf("Pedido ao PC: completar {album}", "album" to album),
         )
 
     /** Evita pedir duas vezes o mesmo no mesmo dia (8 a 80 caracteres). */
@@ -310,7 +313,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun controlar(op: String, extra: JSONObject.() -> Unit = {}) {
         e.escopo.launch {
             runCatching { chamar(JSONObject().put("op", op).apply(extra)) }.onFailure {
-                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: "O PC não respondeu")
+                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
             }
             lerTocando()
         }

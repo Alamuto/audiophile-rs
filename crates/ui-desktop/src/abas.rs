@@ -382,7 +382,7 @@ impl Casca {
                         id
                     }
                     Err(e) => {
-                        self.avisar(format!("Não deu para criar a lista Amei: {e}"), true);
+                        self.avisar(trf!("Não deu para criar a lista Amei: {e}", e = e), true);
                         return;
                     }
                 }

@@ -47,10 +47,10 @@ fn cor_status(st: Option<u32>, v: &V) -> Hsla {
 
 fn texto_status(st: Option<u32>) -> &'static str {
     match st {
-        Some(2) => "Conectado",
-        Some(1) => "Ausente",
-        Some(_) => "Desconectado",
-        None => "Status chegando…",
+        Some(2) => tr!("Conectado"),
+        Some(1) => tr!("Ausente"),
+        Some(_) => tr!("Desconectado"),
+        None => tr!("Status chegando…"),
     }
 }
 
@@ -75,12 +75,12 @@ impl Casca {
             .count();
         let sub = format!(
             "{} · {} · {} de {} conectados",
-            plural(self.social.salas.len(), "sala aberta", "salas abertas"),
-            plural(self.social.privadas.len(), "conversa", "conversas"),
+            plural(self.social.salas.len(), tr!("sala aberta"), tr!("salas abertas")),
+            plural(self.social.privadas.len(), tr!("conversa"), tr!("conversas")),
             online,
-            plural(cfg.amigos.len(), "amigo", "amigos"),
+            plural(cfg.amigos.len(), tr!("amigo"), tr!("amigos")),
         );
-        let topo = self.topo_slsk("Comunidade", Some(sub), p, v, cx);
+        let topo = self.topo_slsk(tr!("Comunidade"), Some(sub), p, v, cx);
         if sem_conta && !demo {
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
                 self.convite_comunidade(v, cx),
@@ -115,7 +115,7 @@ impl Casca {
         let entrar = self.botao(
             "social_entrar",
             Some("plug"),
-            "Entrar no Soulseek",
+            tr!("Entrar no Soulseek"),
             true,
             v,
             cx,
@@ -169,26 +169,26 @@ impl Casca {
                 .gap(px(18.0))
                 .child(Self::cabeca_conta(
                     "messages-square",
-                    "Converse com quem ouve o mesmo",
-                    "salas, mensagens e amigos usam a sua conta do Soulseek",
+                    tr!("Converse com quem ouve o mesmo"),
+                    tr!("salas, mensagens e amigos usam a sua conta do Soulseek"),
                     v,
                 ))
                 .child(item(
                     "hash",
-                    "Salas",
-                    "Rodas de conversa por gênero, cena ou assunto; crie a sua.",
+                    tr!("Salas"),
+                    tr!("Rodas de conversa por gênero, cena ou assunto; crie a sua."),
                     v,
                 ))
                 .child(item(
                     "users",
-                    "Amigos",
-                    "Passam na frente da fila e podem ver as pastas de confiança.",
+                    tr!("Amigos"),
+                    tr!("Passam na frente da fila e podem ver as pastas de confiança."),
                     v,
                 ))
                 .child(item(
                     "sparkles",
-                    "Interesses",
-                    "Diga do que gosta e receba recomendações e pessoas parecidas.",
+                    tr!("Interesses"),
+                    tr!("Diga do que gosta e receba recomendações e pessoas parecidas."),
                     v,
                 ))
                 .child(div().pt(px(4.0)).flex().child(entrar)),
@@ -378,8 +378,8 @@ impl Casca {
                 v.ac_a(0.12)
             })
             .child(ico("send", 17.0, if ligado { V::h(v.sobre_ui) } else { v.tenue() }))
-            .tooltip(|w, cx| Tooltip::new("Mandar (Enter)").build(w, cx))
-            .botao_a11y("Mandar (Enter)")
+            .tooltip(|w, cx| Tooltip::new(tr!("Mandar (Enter)")).build(w, cx))
+            .botao_a11y(tr!("Mandar (Enter)"))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -560,7 +560,7 @@ impl Casca {
             return nome.into_any_element();
         }
         let quem = m.autor.clone();
-        let dica = format!("Ver perfil de {quem}");
+        let dica = trf!("Ver perfil de {quem}", quem = quem);
         let fundo = v.ac_a(0.12);
         nome.id(("social_autor", j))
             .px(px(4.0))
@@ -674,7 +674,7 @@ impl Casca {
             })
             .font_weight(peso(if catalogo_sel { 600.0 } else { 500.0 }))
             .child(ico("compass", 16.0, if catalogo_sel { v.ac() } else { v.fraco() }))
-            .child("Explorar salas")
+            .child(tr!("Explorar salas"))
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_social_catalogo", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -689,7 +689,7 @@ impl Casca {
             .gap(px(2.0))
             .child(catalogo)
             .child(div().h(px(8.0)))
-            .child(Self::rotulo_secao("Em que estou", v));
+            .child(Self::rotulo_secao(tr!("Em que estou"), v));
         if self.social.salas.is_empty() {
             col = col.child(
                 tipo(div(), t().tipo.callout)
@@ -697,9 +697,9 @@ impl Casca {
                     .py(px(6.0))
                     .text_color(v.tenue())
                     .child(if self.slsk.conectado() {
-                        "Nenhuma ainda. Explore ou entre pelo nome."
+                        tr!("Nenhuma ainda. Explore ou entre pelo nome.")
                     } else {
-                        "Conecte para entrar nas salas."
+                        tr!("Conecte para entrar nas salas.")
                     }),
             );
         }
@@ -748,7 +748,7 @@ impl Casca {
         let ficha = self.ficha_slsk(
             "social_privada",
             "lock",
-            "Criar como privada",
+            tr!("Criar como privada"),
             privada,
             v,
             cx,
@@ -757,7 +757,7 @@ impl Casca {
         let entrar = self.mini_botao(
             ("social_entrar_sala", 0),
             "door-open",
-            "Entrar na sala (Enter)",
+            tr!("Entrar na sala (Enter)"),
             true,
             v,
             cx,
@@ -792,15 +792,15 @@ impl Casca {
         if !self.slsk.conectado() {
             return Self::vazio_slsk(
                 "compass",
-                "Salas aparecem ao conectar",
-                "Conecte ao Soulseek para ver e entrar nas salas.",
+                tr!("Salas aparecem ao conectar"),
+                tr!("Conecte ao Soulseek para ver e entrar nas salas."),
                 false,
                 None,
                 v,
             );
         }
         let Some(lista) = self.social.lista_salas.clone() else {
-            return Self::vazio_slsk("compass", "Pedindo a lista de salas", "", true, None, v);
+            return Self::vazio_slsk("compass", tr!("Pedindo a lista de salas"), "", true, None, v);
         };
         let filtro = self.social.filtro_salas.read(cx).value().trim().to_lowercase();
         let mut salas: Vec<(String, u32, bool)> = lista
@@ -817,7 +817,7 @@ impl Casca {
         let recarregar = self.mini_botao(
             ("social_rec_salas", 0),
             "refresh-cw",
-            "Pedir a lista de novo",
+            tr!("Pedir a lista de novo"),
             false,
             v,
             cx,
@@ -838,17 +838,17 @@ impl Casca {
                     .text_color(v.tenue())
                     .font_features(tnum())
                     .child(if filtro.is_empty() {
-                        plural(total, "sala", "salas")
+                        plural(total, tr!("sala"), tr!("salas"))
                     } else {
-                        format!("{} de {}", salas.len(), plural(total, "sala", "salas"))
+                        trf!("{a0} de {a1}", a0 = salas.len(), a1 = plural(total, tr!("sala"), tr!("salas")))
                     }),
             )
             .child(recarregar);
         let corpo = if salas.is_empty() {
             Self::vazio_slsk(
                 "search",
-                "Nenhuma sala com esse nome",
-                "Entre mesmo assim: a sala é criada quando alguém entra nela.",
+                tr!("Nenhuma sala com esse nome"),
+                tr!("Entre mesmo assim: a sala é criada quando alguém entra nela."),
                 false,
                 None,
                 v,
@@ -957,7 +957,7 @@ impl Casca {
                         hsla(cor::misturar(v.p.text_muted, v.acento, h))
                     })
                     .font_weight(peso(600.0))
-                    .child(if aberta { "Aberta" } else { "Entrar" }),
+                    .child(if aberta { tr!("Aberta") } else { tr!("Entrar") }),
             )
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
@@ -997,15 +997,15 @@ impl Casca {
         let sair = self.mini_botao(
             ("social_sair", i),
             "log-out",
-            "Sair da sala",
+            tr!("Sair da sala"),
             false,
             v,
             cx,
             so(AcaoSocial::SairSala(i)),
         );
         let sub = match &privada {
-            Some((dono, _)) => format!("{} · sala privada de {dono}", plural(pessoas, "pessoa", "pessoas")),
-            None => plural(pessoas, "pessoa", "pessoas"),
+            Some((dono, _)) => trf!("{a0} · sala privada de {dono}", a0 = plural(pessoas, tr!("pessoa"), tr!("pessoas")), dono = dono),
+            None => plural(pessoas, tr!("pessoa"), tr!("pessoas")),
         };
         let cab = div()
             .flex()
@@ -1064,8 +1064,8 @@ impl Casca {
         let corpo = if vazio {
             Self::vazio_slsk(
                 "hash",
-                "Começo da conversa",
-                "As mensagens desta sala aparecem aqui. Diga oi!",
+                tr!("Começo da conversa"),
+                tr!("As mensagens desta sala aparecem aqui. Diga oi!"),
                 false,
                 None,
                 v,
@@ -1152,7 +1152,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .justify_between()
-                    .child(Self::rotulo_secao("Pessoas", v))
+                    .child(Self::rotulo_secao(tr!("Pessoas"), v))
                     .child(
                         tipo(div(), t().tipo.caption)
                             .px(px(10.0))
@@ -1166,7 +1166,7 @@ impl Casca {
                 let convidar = self.mini_botao(
                     ("social_convidar", i),
                     "user-plus",
-                    "Dar acesso à sala",
+                    tr!("Dar acesso à sala"),
                     false,
                     v,
                     cx,
@@ -1215,7 +1215,7 @@ impl Casca {
                 .child(self.mini_botao(
                     ("social_mb_msg", j),
                     "message-circle",
-                    "Conversar",
+                    tr!("Conversar"),
                     false,
                     v,
                     cx,
@@ -1224,7 +1224,7 @@ impl Casca {
                 .child(self.mini_botao(
                     ("social_mb_ver", j),
                     "folder-open",
-                    "Ver arquivos e perfil",
+                    tr!("Ver arquivos e perfil"),
                     false,
                     v,
                     cx,
@@ -1234,7 +1234,7 @@ impl Casca {
                 b = b.child(self.mini_botao(
                     ("social_mb_amigo", j),
                     "user-plus",
-                    "Adicionar aos amigos",
+                    tr!("Adicionar aos amigos"),
                     false,
                     v,
                     cx,
@@ -1287,8 +1287,8 @@ impl Casca {
         let centro = if self.social.privadas.is_empty() {
             Self::vazio_slsk(
                 "message-circle",
-                "Nenhuma conversa aberta",
-                "Escreva o nome de alguém ao lado, ou abra pela lista de pessoas de uma sala.",
+                tr!("Nenhuma conversa aberta"),
+                tr!("Escreva o nome de alguém ao lado, ou abra pela lista de pessoas de uma sala."),
                 false,
                 None,
                 v,
@@ -1312,7 +1312,7 @@ impl Casca {
         let abrir = self.mini_botao(
             ("social_nova", 0),
             "message-square",
-            "Abrir conversa",
+            tr!("Abrir conversa"),
             false,
             v,
             cx,
@@ -1349,7 +1349,7 @@ impl Casca {
             let h = self.v(&chave, 0.0);
             let previa = ultima.as_ref().map_or(String::new(), |m| {
                 if m.nossa {
-                    format!("Você: {}", m.texto)
+                    trf!("Você: {a0}", a0 = m.texto)
                 } else {
                     m.texto.clone()
                 }
@@ -1359,7 +1359,7 @@ impl Casca {
                 self.mini_botao(
                     ("social_pv_x", i),
                     "x",
-                    "Fechar conversa",
+                    tr!("Fechar conversa"),
                     false,
                     v,
                     cx,
@@ -1458,13 +1458,13 @@ impl Casca {
             linha_status = format!(
                 "{linha_status} · {} · {}",
                 velocidade(u64::from(vel)),
-                plural(arq as usize, "arquivo", "arquivos")
+                plural(arq as usize, tr!("arquivo"), tr!("arquivos"))
             );
         }
         let ver = self.botao(
             "social_pv_ver",
             Some("folder-open"),
-            "Ver arquivos",
+            tr!("Ver arquivos"),
             false,
             v,
             cx,
@@ -1475,7 +1475,7 @@ impl Casca {
             acoes = acoes.child(self.mini_botao(
                 ("social_pv_amigo", 0),
                 "user-plus",
-                "Adicionar aos amigos",
+                tr!("Adicionar aos amigos"),
                 false,
                 v,
                 cx,
@@ -1485,7 +1485,7 @@ impl Casca {
         acoes = acoes.child(self.mini_botao(
             ("social_pv_fechar", 0),
             "x",
-            "Fechar conversa",
+            tr!("Fechar conversa"),
             false,
             v,
             cx,
@@ -1525,8 +1525,8 @@ impl Casca {
         let corpo = if baloes.is_empty() {
             Self::vazio_slsk(
                 "message-circle",
-                "Nada ainda",
-                "Mande a primeira mensagem.",
+                tr!("Nada ainda"),
+                tr!("Mande a primeira mensagem."),
                 false,
                 None,
                 v,
@@ -1586,7 +1586,7 @@ impl Casca {
         let adicionar = self.botao(
             "social_add_amigo",
             Some("user-plus"),
-            "Adicionar",
+            tr!("Adicionar"),
             false,
             v,
             cx,
@@ -1608,7 +1608,7 @@ impl Casca {
                     tipo(div(), t().tipo.caption)
                         .text_color(v.tenue())
                         .font_features(tnum())
-                        .child(format!("{online} de {} conectados", amigos.len())),
+                        .child(trf!("{online} de {a0} conectados", online = online, a0 = amigos.len())),
                 )
             });
         if amigos.is_empty() {
@@ -1620,8 +1620,8 @@ impl Casca {
                 .child(cab)
                 .child(Self::vazio_slsk(
                     "users",
-                    "Nenhum amigo ainda",
-                    "Amigos passam na frente da fila, podem ver as pastas de confiança e avisam quando entram.",
+                    tr!("Nenhum amigo ainda"),
+                    tr!("Amigos passam na frente da fila, podem ver as pastas de confiança e avisam quando entram."),
                     false,
                     None,
                     v,
@@ -1648,7 +1648,7 @@ impl Casca {
         let h = self.v(&chave, 0.0);
         let numeros = self.social.numeros.get(&nome).copied();
         let mut linha = match st {
-            Some(0) | None if a.visto > 0 => format!("Visto {}", ha_quanto(a.visto)),
+            Some(0) | None if a.visto > 0 => trf!("Visto {a0}", a0 = ha_quanto(a.visto)),
             _ => texto_status(st).to_owned(),
         };
         if let (Some((vel, arq)), Some(s)) = (numeros, st)
@@ -1657,7 +1657,7 @@ impl Casca {
             linha = format!(
                 "{linha} · {} · {}",
                 velocidade(u64::from(vel)),
-                plural(arq as usize, "arquivo", "arquivos")
+                plural(arq as usize, tr!("arquivo"), tr!("arquivos"))
             );
         }
         let editando = self.social.nota_editando.as_deref() == Some(nome.as_str());
@@ -1675,7 +1675,7 @@ impl Casca {
                 .child(self.botao(
                     "social_nota_ok",
                     Some("check"),
-                    "Salvar",
+                    tr!("Salvar"),
                     true,
                     v,
                     cx,
@@ -1685,7 +1685,7 @@ impl Casca {
         } else if a.nota.trim().is_empty() {
             tipo(div(), t().tipo.caption)
                 .text_color(v.tenue())
-                .child("Sem nota")
+                .child(tr!("Sem nota"))
                 .into_any_element()
         } else {
             tipo(div(), t().tipo.callout)
@@ -1703,8 +1703,8 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[0], j),
                 "bell",
-                "Avisar",
-                "Avisa quando entra e sai",
+                tr!("Avisar"),
+                tr!("Avisa quando entra e sai"),
                 a.avisar,
                 v,
                 cx,
@@ -1713,8 +1713,8 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[1], j),
                 "shield-check",
-                "Confiável",
-                "Vê as pastas de confiança",
+                tr!("Confiável"),
+                tr!("Vê as pastas de confiança"),
                 a.confiavel,
                 v,
                 cx,
@@ -1723,8 +1723,8 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[2], j),
                 "zap",
-                "Prioridade",
-                "Os pedidos dele passam na frente",
+                tr!("Prioridade"),
+                tr!("Os pedidos dele passam na frente"),
                 a.prioridade,
                 v,
                 cx,
@@ -1737,7 +1737,7 @@ impl Casca {
             .child(self.mini_botao(
                 ("social_am_msg", j),
                 "message-circle",
-                "Conversar",
+                tr!("Conversar"),
                 false,
                 v,
                 cx,
@@ -1746,7 +1746,7 @@ impl Casca {
             .child(self.mini_botao(
                 ("social_am_ver", j),
                 "folder-open",
-                "Ver arquivos e perfil",
+                tr!("Ver arquivos e perfil"),
                 false,
                 v,
                 cx,
@@ -1755,7 +1755,7 @@ impl Casca {
             .child(self.mini_botao(
                 ("social_am_nota", j),
                 "pencil",
-                "Editar a nota",
+                tr!("Editar a nota"),
                 false,
                 v,
                 cx,
@@ -1764,7 +1764,7 @@ impl Casca {
             .child(self.mini_botao(
                 ("social_am_x", j),
                 "user-minus",
-                "Tirar dos amigos",
+                tr!("Tirar dos amigos"),
                 false,
                 v,
                 cx,
@@ -1863,7 +1863,7 @@ impl Casca {
         let gosto = self.botao(
             "social_gosto",
             Some("thumbs-up"),
-            "Gosto",
+            tr!("Gosto"),
             true,
             v,
             cx,
@@ -1872,7 +1872,7 @@ impl Casca {
         let nao = self.botao(
             "social_nao_gosto",
             Some("thumbs-down"),
-            "Não gosto",
+            tr!("Não gosto"),
             false,
             v,
             cx,
@@ -1889,8 +1889,8 @@ impl Casca {
             )
             .child(gosto)
             .child(nao);
-        let gostos = self.caixa_interesses("Do que gosto", "thumbs-up", &int.gosta, true, v, cx);
-        let nao_gostos = self.caixa_interesses("Do que não gosto", "thumbs-down", &int.nao_gosta, false, v, cx);
+        let gostos = self.caixa_interesses(tr!("Do que gosto"), "thumbs-up", &int.gosta, true, v, cx);
+        let nao_gostos = self.caixa_interesses(tr!("Do que não gosto"), "thumbs-down", &int.nao_gosta, false, v, cx);
         let recs = self.caixa_recomendacoes(v, cx);
         let pessoas = self.caixa_semelhantes(v, cx);
         div().size_full().child(
@@ -1953,9 +1953,9 @@ impl Casca {
             )
             .child(if itens.is_empty() {
                 tipo(div(), t().tipo.callout).text_color(v.tenue()).child(if gosta {
-                    "Escreva acima e toque em Gosto: artistas, gêneros, cenas."
+                    tr!("Escreva acima e toque em Gosto: artistas, gêneros, cenas.")
                 } else {
-                    "O que você prefere não ver nas recomendações."
+                    tr!("O que você prefere não ver nas recomendações.")
                 })
             } else {
                 fichas
@@ -1968,7 +1968,7 @@ impl Casca {
             let voltar = self.mini_botao(
                 ("social_item_x", 0),
                 "arrow-left",
-                "Voltar às recomendações",
+                tr!("Voltar às recomendações"),
                 false,
                 v,
                 cx,
@@ -1981,7 +1981,7 @@ impl Casca {
                     pessoas = pessoas.child(
                         tipo(div(), t().tipo.callout)
                             .text_color(v.tenue())
-                            .child("Ninguém conectado gosta disso agora."),
+                            .child(tr!("Ninguém conectado gosta disso agora.")),
                     );
                 }
                 Some(q) => {
@@ -2030,16 +2030,16 @@ impl Casca {
                         .child(voltar)
                         .child(tipo(div(), t().tipo.headline).truncate().child(item)),
                 )
-                .child(Self::rotulo_secao("Quem gosta", v).px_0())
+                .child(Self::rotulo_secao(tr!("Quem gosta"), v).px_0())
                 .child(pessoas)
-                .child(Self::rotulo_secao("Combina com", v).px_0())
+                .child(Self::rotulo_secao(tr!("Combina com"), v).px_0())
                 .child(mais);
         }
         let global = self.social.recomendacoes.as_ref().is_some_and(|r| r.0);
         let seg_meu = self.ficha_slsk(
             "social_rec_meu",
             "user-round",
-            "Para mim",
+            tr!("Para mim"),
             !global,
             v,
             cx,
@@ -2048,7 +2048,7 @@ impl Casca {
         let seg_rede = self.ficha_slsk(
             "social_rec_rede",
             "globe",
-            "Rede toda",
+            tr!("Rede toda"),
             global,
             v,
             cx,
@@ -2059,13 +2059,13 @@ impl Casca {
             None => tipo(div(), t().tipo.callout)
                 .text_color(v.tenue())
                 .child(if self.slsk.conectado() {
-                    "Adicione do que gosta para receber recomendações."
+                    tr!("Adicione do que gosta para receber recomendações.")
                 } else {
-                    "Conecte ao Soulseek para ver recomendações."
+                    tr!("Conecte ao Soulseek para ver recomendações.")
                 }),
             Some((_, itens)) if itens.is_empty() => tipo(div(), t().tipo.callout)
                 .text_color(v.tenue())
-                .child("Sem recomendações ainda: adicione mais do que gosta."),
+                .child(tr!("Sem recomendações ainda: adicione mais do que gosta.")),
             Some((_, itens)) => {
                 let itens = itens.clone();
                 let maior = itens.iter().map(|(_, n)| n.unsigned_abs()).max().unwrap_or(1).max(1);
@@ -2089,7 +2089,7 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .child(ico("sparkles", 16.0, v.ac()))
-                    .child(tipo(div(), t().tipo.headline).flex_1().child("Recomendações"))
+                    .child(tipo(div(), t().tipo.headline).flex_1().child(tr!("Recomendações")))
                     .child(seg_meu)
                     .child(seg_rede),
             )
@@ -2115,7 +2115,7 @@ impl Casca {
             self.mini_botao(
                 ("social_rc_add", i),
                 "thumbs-up",
-                "Também gosto",
+                tr!("Também gosto"),
                 false,
                 v,
                 cx,
@@ -2174,7 +2174,7 @@ impl Casca {
         let recarregar = self.mini_botao(
             ("social_sem_rec", 0),
             "refresh-cw",
-            "Procurar de novo",
+            tr!("Procurar de novo"),
             false,
             v,
             cx,
@@ -2183,10 +2183,10 @@ impl Casca {
         let corpo = match self.social.semelhantes.clone() {
             None => tipo(div(), t().tipo.callout)
                 .text_color(v.tenue())
-                .child("Pessoas com gostos parecidos aparecem aqui."),
+                .child(tr!("Pessoas com gostos parecidos aparecem aqui.")),
             Some(u) if u.is_empty() => tipo(div(), t().tipo.callout)
                 .text_color(v.tenue())
-                .child("Ninguém parecido conectado agora."),
+                .child(tr!("Ninguém parecido conectado agora.")),
             Some(u) => {
                 let maior = u.iter().map(|(_, n)| *n).max().unwrap_or(1).max(1);
                 let mut col = div().flex().flex_col().gap(px(2.0));
@@ -2209,7 +2209,7 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .child(ico("users", 16.0, v.ac()))
-                    .child(tipo(div(), t().tipo.headline).flex_1().child("Pessoas parecidas"))
+                    .child(tipo(div(), t().tipo.headline).flex_1().child(tr!("Pessoas parecidas")))
                     .child(recarregar),
             )
             .child(corpo)
@@ -2237,7 +2237,7 @@ impl Casca {
                 .child(self.mini_botao(
                     ("social_sm_msg", i),
                     "message-circle",
-                    "Conversar",
+                    tr!("Conversar"),
                     false,
                     v,
                     cx,
@@ -2246,7 +2246,7 @@ impl Casca {
                 .child(self.mini_botao(
                     ("social_sm_ver", i),
                     "folder-open",
-                    "Ver arquivos e perfil",
+                    tr!("Ver arquivos e perfil"),
                     false,
                     v,
                     cx,

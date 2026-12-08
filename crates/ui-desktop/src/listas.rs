@@ -363,7 +363,7 @@ impl Casca {
                 self.listas.playlists = pls;
             }
             Err(e) => {
-                self.avisar(format!("Não consegui ler as playlists: {e}"), true);
+                self.avisar(trf!("Não consegui ler as playlists: {e}", e = e), true);
                 return;
             }
         }
@@ -664,7 +664,7 @@ impl Casca {
         match self.listas.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
                 if nome.is_empty() {
-                    self.listas.erro_dialogo = Some("Dê um nome.".into());
+                    self.listas.erro_dialogo = Some(tr!("Dê um nome.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -686,9 +686,9 @@ impl Casca {
                             }
                             self.marcar_destaque(id);
                             if n > 0 {
-                                format!("Playlist “{nome}” criada com {}", plural_faixas(n))
+                                trf!("Playlist “{nome}” criada com {a0}", nome = nome, a0 = plural_faixas(n))
                             } else {
-                                format!("Playlist “{nome}” criada")
+                                trf!("Playlist “{nome}” criada", nome = nome)
                             }
                         }),
                     DestinoNome::NovaPasta { pai } => {
@@ -697,17 +697,17 @@ impl Casca {
                             if let Some(p) = pai {
                                 self.listas.abertas.insert(p);
                             }
-                            format!("Pasta “{nome}” criada")
+                            trf!("Pasta “{nome}” criada", nome = nome)
                         })
                     }
                     DestinoNome::Playlist(id) => self
                         .motor
                         .com_banco(|b| b.renomear_playlist(id, &nome))
-                        .map(|()| "Nome trocado".to_owned()),
+                        .map(|()| tr!("Nome trocado").to_owned()),
                     DestinoNome::Pasta(id) => self
                         .motor
                         .com_banco(|b| b.renomear_pasta_playlist(id, &nome))
-                        .map(|()| "Nome trocado".to_owned()),
+                        .map(|()| tr!("Nome trocado").to_owned()),
                 };
                 self.fechar_dialogo(window, cx);
                 match r {
@@ -719,12 +719,12 @@ impl Casca {
                             // criada a partir do menu de contexto: não troca de tela, só avisa
                         }
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             Some(Dialogo::Regras(ed)) => {
                 if nome.is_empty() {
-                    self.listas.erro_dialogo = Some("Dê um nome à lista.".into());
+                    self.listas.erro_dialogo = Some(tr!("Dê um nome à lista.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -752,15 +752,15 @@ impl Casca {
                         self.recarregar_listas();
                         self.avisar(
                             if id.is_some() {
-                                format!("Lista “{nome}” atualizada")
+                                trf!("Lista “{nome}” atualizada", nome = nome)
                             } else {
-                                format!("Lista inteligente “{nome}” criada")
+                                trf!("Lista inteligente “{nome}” criada", nome = nome)
                             },
                             false,
                         );
                         self.tocar_som(Som::Chegou);
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             Some(Dialogo::Confirmar { acao, .. }) => {
@@ -788,9 +788,9 @@ impl Casca {
                             self.listas.sel = None;
                         }
                         self.recarregar_listas();
-                        self.avisar(format!("Playlist “{nome}” apagada"), false);
+                        self.avisar(trf!("Playlist “{nome}” apagada", nome = nome), false);
                     }
-                    Err(e) => self.avisar(format!("Não deu para apagar: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu para apagar: {e}", e = e), true),
                 }
             }
             AcaoLista::ApagarPasta(id) => {
@@ -798,9 +798,9 @@ impl Casca {
                 match self.motor.com_banco(|b| b.apagar_pasta_playlist(*id)) {
                     Ok(()) => {
                         self.recarregar_listas();
-                        self.avisar(format!("Pasta “{nome}” apagada"), false);
+                        self.avisar(trf!("Pasta “{nome}” apagada", nome = nome), false);
                     }
-                    Err(e) => self.avisar(format!("Não deu para apagar: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu para apagar: {e}", e = e), true),
                 }
             }
             AcaoLista::TirarFaltando => {
@@ -819,7 +819,7 @@ impl Casca {
                     .is_ok()
                 {
                     self.recarregar_listas();
-                    self.avisar(format!("{} fora da playlist", plural_faixas(saem)), false);
+                    self.avisar(trf!("{a0} fora da playlist", a0 = plural_faixas(saem)), false);
                 }
             }
             _ => {}
@@ -873,13 +873,13 @@ impl Casca {
             }
             AcaoLista::NovaPlaylist { pasta, caminhos } => {
                 let titulo = if caminhos.is_empty() {
-                    "Nova playlist".to_owned()
+                    tr!("Nova playlist").to_owned()
                 } else {
-                    format!("Nova playlist com {}", plural_faixas(caminhos.len()))
+                    trf!("Nova playlist com {a0}", a0 = plural_faixas(caminhos.len()))
                 };
                 self.abrir_nome(
                     &titulo,
-                    "Criar",
+                    tr!("Criar"),
                     DestinoNome::NovaPlaylist {
                         pasta: *pasta,
                         caminhos: caminhos.clone(),
@@ -898,8 +898,8 @@ impl Casca {
             }
             AcaoLista::NovaPasta { pai } => {
                 self.abrir_nome(
-                    "Nova pasta",
-                    "Criar",
+                    tr!("Nova pasta"),
+                    tr!("Criar"),
                     DestinoNome::NovaPasta { pai: *pai },
                     "",
                     window,
@@ -909,8 +909,8 @@ impl Casca {
             AcaoLista::Renomear(id) => {
                 let nome = self.listas.playlist(*id).map(|p| p.nome.clone()).unwrap_or_default();
                 self.abrir_nome(
-                    "Renomear playlist",
-                    "Salvar",
+                    tr!("Renomear playlist"),
+                    tr!("Salvar"),
                     DestinoNome::Playlist(*id),
                     &nome,
                     window,
@@ -919,7 +919,7 @@ impl Casca {
             }
             AcaoLista::RenomearPasta(id) => {
                 let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
-                self.abrir_nome("Renomear pasta", "Salvar", DestinoNome::Pasta(*id), &nome, window, cx);
+                self.abrir_nome(tr!("Renomear pasta"), tr!("Salvar"), DestinoNome::Pasta(*id), &nome, window, cx);
             }
             AcaoLista::Apagar(id) => {
                 let Some(p) = self.listas.playlist(*id).cloned() else {
@@ -927,14 +927,11 @@ impl Casca {
                 };
                 let n = self.listas.total(&p);
                 let texto = if p.regras.is_empty() {
-                    format!(
-                        "A playlist e a ordem das suas {} somem. As faixas continuam na coleção.",
-                        plural_faixas(n)
-                    )
+                    trf!("A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.", a0 = plural_faixas(n))
                 } else {
-                    "As regras somem. As faixas continuam na coleção.".to_owned()
+                    tr!("As regras somem. As faixas continuam na coleção.").to_owned()
                 };
-                self.abrir_confirmacao(format!("Apagar “{}”?", p.nome), texto, "Apagar", a.clone());
+                self.abrir_confirmacao(trf!("Apagar “{a0}”?", a0 = p.nome), texto, tr!("Apagar"), a.clone());
             }
             AcaoLista::ApagarPasta(id) => {
                 let Some(p) = self.listas.pasta(*id).cloned() else {
@@ -942,25 +939,25 @@ impl Casca {
                 };
                 let dentro = self.contar_dentro(*id);
                 let texto = if dentro == 0 {
-                    "A pasta está vazia.".to_owned()
+                    tr!("A pasta está vazia.").to_owned()
                 } else {
                     format!(
                         "{} dentro dela também {}. As faixas continuam na coleção.",
                         if dentro == 1 {
-                            "A playlist".to_owned()
+                            tr!("A playlist").to_owned()
                         } else {
-                            format!("As {dentro} playlists")
+                            trf!("As {dentro} playlists", dentro = dentro)
                         },
                         if dentro == 1 { "some" } else { "somem" }
                     )
                 };
-                self.abrir_confirmacao(format!("Apagar a pasta “{}”?", p.nome), texto, "Apagar", a.clone());
+                self.abrir_confirmacao(trf!("Apagar a pasta “{a0}”?", a0 = p.nome), texto, tr!("Apagar"), a.clone());
             }
             AcaoLista::Duplicar(id) => {
                 let Some(p) = self.listas.playlist(*id).cloned() else {
                     return;
                 };
-                let nome = format!("{} (cópia)", p.nome);
+                let nome = trf!("{a0} (cópia)", a0 = p.nome);
                 let r = self.motor.com_banco(|b| {
                     let novo = b.criar_playlist(&nome, p.pasta, &p.regras)?;
                     if p.regras.is_empty() {
@@ -973,7 +970,7 @@ impl Casca {
                     self.listas.sel = Some(novo);
                     self.marcar_destaque(novo);
                     self.recarregar_listas();
-                    self.avisar(format!("“{nome}” criada"), false);
+                    self.avisar(trf!("“{nome}” criada", nome = nome), false);
                 }
             }
             AcaoLista::MoverPara { id, pasta } => {
@@ -984,8 +981,8 @@ impl Casca {
                     self.recarregar_listas();
                     let onde = pasta
                         .and_then(|p| self.listas.pasta(p))
-                        .map_or("a raiz".to_owned(), |p| format!("“{}”", p.nome));
-                    self.avisar(format!("Movida para {onde}"), false);
+                        .map_or(tr!("a raiz").to_owned(), |p| format!("“{}”", p.nome));
+                    self.avisar(trf!("Movida para {onde}", onde = onde), false);
                 }
             }
             AcaoLista::EditarRegras(id) => {
@@ -1008,7 +1005,7 @@ impl Casca {
                     }
                 }
                 if ids.is_empty() {
-                    self.avisar("Nada para tocar: a playlist está vazia.", true);
+                    self.avisar(tr!("Nada para tocar: a playlist está vazia."), true);
                     return;
                 }
                 self.tocar_ids(&ids, comeco, *aleatorio);
@@ -1020,20 +1017,20 @@ impl Casca {
                 let r = self.motor.com_banco(|b| b.adicionar_a_playlist(*id, caminhos, true));
                 self.fechar_menu_ctx();
                 match r {
-                    Ok(0) => self.avisar(format!("Já estava em “{nome}”"), false),
+                    Ok(0) => self.avisar(trf!("Já estava em “{nome}”", nome = nome), false),
                     Ok(n) => {
                         let repetidas = caminhos.len().saturating_sub(n);
                         let extra = if repetidas > 0 {
-                            format!(" ({repetidas} já estavam)")
+                            trf!(" ({repetidas} já estavam)", repetidas = repetidas)
                         } else {
                             String::new()
                         };
-                        self.avisar(format!("{} em “{nome}”{extra}", plural_faixas(n)), false);
+                        self.avisar(trf!("{a0} em “{nome}”{extra}", a0 = plural_faixas(n), nome = nome, extra = extra), false);
                         self.tocar_som(Som::Enviado);
                         self.marcar_destaque(*id);
                         self.recarregar_listas();
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             AcaoLista::RemoverPosicoes(pos) => {
@@ -1054,7 +1051,7 @@ impl Casca {
                     .is_ok()
                 {
                     self.recarregar_listas();
-                    self.avisar(format!("{} fora da playlist", plural_faixas(fora.len())), false);
+                    self.avisar(trf!("{a0} fora da playlist", a0 = plural_faixas(fora.len())), false);
                 }
             }
             AcaoLista::Mover { de, para } => {
@@ -1076,9 +1073,9 @@ impl Casca {
             AcaoLista::TirarFaltando => {
                 let n = self.listas.itens.iter().filter(|i| i.fi.is_none()).count();
                 self.abrir_confirmacao(
-                    format!("Tirar {} não encontradas?", plural_faixas(n)),
-                    "Saem da playlist as faixas cujos arquivos não estão mais na coleção.".into(),
-                    "Tirar",
+                    trf!("Tirar {a0} não encontradas?", a0 = plural_faixas(n)),
+                    tr!("Saem da playlist as faixas cujos arquivos não estão mais na coleção.").into(),
+                    tr!("Tirar"),
                     a.clone(),
                 );
             }
@@ -1096,7 +1093,7 @@ impl Casca {
                             .saltar_para(0.6);
                         self.alvo(&chave, "bouncy", 1.0);
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             AcaoLista::PaginaDoMenu(p) => {
@@ -1130,10 +1127,10 @@ impl Casca {
                     Ok(id) => {
                         self.marcar_destaque(id);
                         self.recarregar_listas();
-                        self.avisar(format!("Playlist “{nome}” criada com {}", plural_faixas(caminhos.len())), false);
+                        self.avisar(trf!("Playlist “{nome}” criada com {a0}", nome = nome, a0 = plural_faixas(caminhos.len())), false);
                         self.tocar_som(Som::Chegou);
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             AcaoLista::ExportarAvaliacoes => self.exportar_avaliacoes(cx),
@@ -1159,7 +1156,7 @@ impl Casca {
                         self.abrir_regras(None, p.pasta, &nome, nova, window, cx);
                     }
                     None => self.avisar(
-                        "Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.",
+                        tr!("Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”."),
                         true,
                     ),
                 }
@@ -1392,16 +1389,16 @@ impl Casca {
                             .map(|x| x.to_string_lossy().to_string())
                             .unwrap_or_default();
                         let mais = if falhas.len() > 1 {
-                            format!(" (e mais {})", falhas.len() - 1)
+                            trf!(" (e mais {a0})", a0 = falhas.len() - 1)
                         } else {
                             String::new()
                         };
                         me.avisar(
-                            format!("Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}"),
+                            trf!("Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}", nome = nome, mais = mais, motivo = motivo),
                             true,
                         );
                     }
-                    Err(e) => me.avisar(format!("Não consegui salvar as estrelas: {e}"), true),
+                    Err(e) => me.avisar(trf!("Não consegui salvar as estrelas: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -1467,7 +1464,7 @@ impl Casca {
                         );
                         me.tocar_som(Som::Enviado);
                     }
-                    Err(e) => me.avisar(format!("Não consegui exportar: {e}"), true),
+                    Err(e) => me.avisar(trf!("Não consegui exportar: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -1477,14 +1474,14 @@ impl Casca {
 
     fn importar(&mut self, cx: &mut Context<Self>) {
         let Some(c) = self.colecao.clone() else {
-            self.avisar("Espere a coleção carregar para importar.", true);
+            self.avisar(tr!("Espere a coleção carregar para importar."), true);
             return;
         };
         let rx = cx.prompt_for_paths(PathPromptOptions {
             files: true,
             directories: false,
             multiple: true,
-            prompt: Some("Importar".into()),
+            prompt: Some(tr!("Importar").into()),
         });
         let motor = self.motor.clone();
         let pasta = self.pasta_da_selecao();
@@ -1536,7 +1533,7 @@ impl Casca {
                     }
                     if faltando_tudo.is_empty() {
                         me.avisar(
-                            format!("“{}” importada: {}", nomes.join("”, “"), plural_faixas(achadas)),
+                            trf!("“{a0}” importada: {a1}", a0 = nomes.join("”, “"), a1 = plural_faixas(achadas)),
                             false,
                         );
                         me.tocar_som(Som::Chegou);
@@ -1572,8 +1569,8 @@ impl Casca {
             let r = motor.exportar_avaliacoes(&destino);
             let _ = this.update(cx, |me, cx| {
                 match r {
-                    Ok(n) => me.avisar(format!("Backup de {} salvo", plural_faixas(n)), false),
-                    Err(e) => me.avisar(format!("Não consegui salvar o backup: {e}"), true),
+                    Ok(n) => me.avisar(trf!("Backup de {a0} salvo", a0 = plural_faixas(n)), false),
+                    Err(e) => me.avisar(trf!("Não consegui salvar o backup: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -1586,7 +1583,7 @@ impl Casca {
             files: true,
             directories: false,
             multiple: false,
-            prompt: Some("Restaurar".into()),
+            prompt: Some(tr!("Restaurar").into()),
         });
         let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
@@ -1596,10 +1593,10 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 match r {
                     Ok(n) => {
-                        me.avisar(format!("Avaliações restauradas em {}", plural_faixas(n)), false);
+                        me.avisar(trf!("Avaliações restauradas em {a0}", a0 = plural_faixas(n)), false);
                         me.carregar_colecao(cx);
                     }
-                    Err(e) => me.avisar(format!("Não consegui restaurar: {e}"), true),
+                    Err(e) => me.avisar(trf!("Não consegui restaurar: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -1678,9 +1675,9 @@ impl Casca {
 
 pub fn plural_faixas(n: usize) -> String {
     if n == 1 {
-        "1 faixa".into()
+        tr!("1 faixa").into()
     } else {
-        format!("{n} faixas")
+        trf!("{n} faixas", n = n)
     }
 }
 
@@ -1690,19 +1687,19 @@ pub fn erro_nas_regras(r: &Regras) -> Option<String> {
         match x.campo.tipo() {
             TipoCampo::Numero | TipoCampo::Dias => {
                 if x.valor.trim().replace(',', ".").parse::<f64>().is_err() {
-                    return Some(format!("A regra {} precisa de um número.", i + 1));
+                    return Some(trf!("A regra {a0} precisa de um número.", a0 = i + 1));
                 }
             }
             TipoCampo::Texto => {
                 if x.valor.trim().is_empty() {
-                    return Some(format!("A regra {} está sem valor.", i + 1));
+                    return Some(trf!("A regra {a0} está sem valor.", a0 = i + 1));
                 }
             }
             TipoCampo::SimNao => {}
         }
     }
     if r.limite.is_some_and(|l| l.quanto == 0) {
-        return Some("O limite precisa ser maior que zero.".into());
+        return Some(tr!("O limite precisa ser maior que zero.").into());
     }
     None
 }

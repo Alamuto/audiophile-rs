@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
@@ -94,10 +96,10 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Modifier.windowInsetsPadding(WindowInsets.statusBars).fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x2, top = Tokens.x5, bottom = Tokens.x2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
-                Texto("PC", Tokens.tipoTitle1, modifier = Modifier.weight(1f))
+                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
+                Texto(tr("PC"), Tokens.tipoTitle1, modifier = Modifier.weight(1f))
                 if (pc.pareado) {
-                    BotaoIcone(Icones.refreshCw, "Atualizar") {
+                    BotaoIcone(Icones.refreshCw, tr("Atualizar")) {
                         estado.escopo.launch { pc.recarregarPedidos() }
                         pc.conectar()
                     }
@@ -115,18 +117,18 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             if (pc.pode("receber")) item(key = "sync") { Sincronia() }
         }
         if (pc.pedidos.isNotEmpty()) {
-            item(key = "pedidos-t") { Texto("Pedidos", Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
+            item(key = "pedidos-t") { Texto(tr("Pedidos"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
             items(pc.pedidos, key = { "p" + it.optString("id") }) { p -> LinhaPedido(p) { nav.abrir(Tela.Pedido(p.optString("id"))) } }
         }
         item(key = "esquecer") {
             Texto(
-                "Esquecer este PC",
+                tr("Esquecer este PC"),
                 Tokens.tipoCallout,
                 Tokens.tomError,
                 peso = 600,
                 modifier =
-                    Modifier.padding(Tokens.x4).toque(0.96f, "Esquecer este PC") {
-                        Ui.confirmar = Triple("Esquecer ${pc.info?.nome ?: "o PC"}?", "O celular deixa de pedir e de sincronizar. A música que já chegou fica.") { pc.esquecer() }
+                    Modifier.padding(Tokens.x4).toque(0.96f, tr("Esquecer este PC")) {
+                        Ui.confirmar = Triple("Esquecer ${pc.info?.nome ?: "o PC"}?", tr("O celular deixa de pedir e de sincronizar. A música que já chegou fica.")) { pc.esquecer() }
                     },
             )
         }
@@ -144,24 +146,24 @@ private fun Parear(nav: Navegacao) {
             Icon(Icones.monitor, null, Modifier.size(36.dp), tint = acento)
         }
         Spacer(Modifier.height(Tokens.x4))
-        Texto("Ligue o celular ao seu PC", Tokens.tipoTitle2)
+        Texto(tr("Ligue o celular ao seu PC"), Tokens.tipoTitle2)
         Spacer(Modifier.height(Tokens.x2))
         Texto(
-            "Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.",
+            tr("Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC."),
             Tokens.tipoCallout,
             cores.textMuted,
             linhas = 6,
         )
         Spacer(Modifier.height(Tokens.x5))
-        Texto("No PC: Aparelhos → Parear um celular. Depois:", Tokens.tipoCaption, cores.textMuted, linhas = 2)
+        Texto(tr("No PC: Aparelhos → Parear um celular. Depois:"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
         Spacer(Modifier.height(Tokens.x3))
-        BotaoGrande(Icones.qrCode, "Ler o QR do PC", true) { nav.abrir(Tela.LerQr) }
+        BotaoGrande(Icones.qrCode, tr("Ler o QR do PC"), true) { nav.abrir(Tela.LerQr) }
         Spacer(Modifier.height(Tokens.x2))
-        BotaoGrande(Icones.clipboardPaste, "Colar o link", false) {
+        BotaoGrande(Icones.clipboardPaste, tr("Colar o link"), false) {
             val cb = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val colado = cb.primaryClip?.getItemAt(0)?.text?.toString()?.takeIf { it.startsWith("audiophile:") } ?: ""
             Ui.texto =
-                PedidoTexto("Link do PC", colado, "Parear") { link ->
+                PedidoTexto(tr("Link do PC"), colado, tr("Parear")) { link ->
                     pareando = true
                     estado.pc.parear(link) {
                         pareando = false
@@ -170,8 +172,8 @@ private fun Parear(nav: Navegacao) {
                 }
         }
         Spacer(Modifier.height(Tokens.x2))
-        Texto("Ou toque no link do QR com a câmera do sistema: o app abre já pareando.", Tokens.tipoCaption, cores.textFaint, linhas = 2)
-        if (pareando) Texto("Pareando…", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(top = Tokens.x3))
+        Texto(tr("Ou toque no link do QR com a câmera do sistema: o app abre já pareando."), Tokens.tipoCaption, cores.textFaint, linhas = 2)
+        if (pareando) Texto(tr("Pareando…"), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(top = Tokens.x3))
         erro?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x3)) }
     }
 }
@@ -217,11 +219,11 @@ private fun Status() {
             Icon(Icones.laptop, null, Modifier.size(28.dp), tint = cores.text)
             Spacer(Modifier.width(Tokens.x3))
             Column(Modifier.weight(1f)) {
-                Texto(pc.info?.nome ?: "PC", Tokens.tipoHeadline)
+                Texto(pc.info?.nome ?: tr("PC"), Tokens.tipoHeadline)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(cor))
                     Spacer(Modifier.width(Tokens.x2))
-                    val via = when (pc.caminho) { "direto" -> " · direto"; "relay" -> " · pelo relay"; else -> "" }
+                    val via = when (pc.caminho) { "direto" -> tr(" · direto"); "relay" -> tr(" · pelo relay"); else -> "" }
                     Texto(pc.ligacao.rotulo + if (pc.ligacao == Ligacao.Ok) via else "", Tokens.tipoCaption, cores.textMuted)
                 }
             }
@@ -229,17 +231,17 @@ private fun Status() {
         when (pc.ligacao) {
             Ligacao.Pendente ->
                 Texto(
-                    "No PC, abra Aparelhos e permita “${android.os.Build.MODEL}”. Esta tela atualiza sozinha.",
+                    trf("No PC, abra Aparelhos e permita “{v}”. Esta tela atualiza sozinha.", "v" to android.os.Build.MODEL),
                     Tokens.tipoCallout,
                     cores.textMuted,
                     linhas = 3,
                     modifier = Modifier.padding(top = Tokens.x3),
                 )
             Ligacao.Revogado ->
-                Texto("O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.", Tokens.tipoCallout, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = Tokens.x3))
+                Texto(tr("O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo."), Tokens.tipoCallout, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = Tokens.x3))
             Ligacao.Fora ->
                 Texto(
-                    "O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar." + (pc.erro?.let { "\n($it)" } ?: ""),
+                    tr("O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.") + (pc.erro?.let { "\n($it)" } ?: ""),
                     Tokens.tipoCallout,
                     cores.textMuted,
                     linhas = 4,
@@ -247,7 +249,7 @@ private fun Status() {
                 )
             else -> {}
         }
-        if (pc.naFila > 0) Texto("${pc.naFila} pedido(s) esperando o PC voltar", Tokens.tipoCaption, Tokens.tomWarn, modifier = Modifier.padding(top = Tokens.x2))
+        if (pc.naFila > 0) Texto(trf("{naFila} pedido(s) esperando o PC voltar", "naFila" to pc.naFila), Tokens.tipoCaption, Tokens.tomWarn, modifier = Modifier.padding(top = Tokens.x2))
     }
 }
 
@@ -268,7 +270,7 @@ private fun Pedir(nav: Navegacao) {
         }
     }
     Cartao {
-        Texto("Pedir música", Tokens.tipoHeadline)
+        Texto(tr("Pedir música"), Tokens.tipoHeadline)
         Spacer(Modifier.height(Tokens.x3))
         Row(
             Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).padding(horizontal = Tokens.x3),
@@ -277,7 +279,7 @@ private fun Pedir(nav: Navegacao) {
             Icon(Icones.search, null, Modifier.size(20.dp), tint = cores.textMuted)
             Spacer(Modifier.width(Tokens.x2))
             Box(Modifier.weight(1f)) {
-                if (termo.isEmpty()) Texto("Artista e álbum (ou faixa)", Tokens.tipoBody, cores.textFaint)
+                if (termo.isEmpty()) Texto(tr("Artista e álbum (ou faixa)"), Tokens.tipoBody, cores.textFaint)
                 BasicTextField(
                     termo,
                     { termo = it },
@@ -289,17 +291,17 @@ private fun Pedir(nav: Navegacao) {
                     keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo); termo = "" } }),
                 )
             }
-            if (termo.isNotEmpty()) BotaoIcone(Icones.x, "Limpar", cores.textMuted, 18.dp) { termo = "" }
+            if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.textMuted, 18.dp) { termo = "" }
         }
         Spacer(Modifier.height(Tokens.x3))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-            items(listOf("album" to "Álbum", "faixa" to "Faixa", "artista" to "Discografia"), key = { it.first }) { (k, r) -> Chip(r, tipo == k) { tipo = k } }
-            item { Chip(if (perdas) "Aceita MP3" else "Só sem perdas", perdas) { perdas = !perdas } }
+            items(listOf("album" to tr("Álbum"), "faixa" to tr("Faixa"), "artista" to tr("Discografia")), key = { it.first }) { (k, r) -> Chip(r, tipo == k) { tipo = k } }
+            item { Chip(if (perdas) tr("Aceita MP3") else tr("Só sem perdas"), perdas) { perdas = !perdas } }
         }
         Spacer(Modifier.height(Tokens.x4))
         Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
             Box(Modifier.weight(1f)) {
-                BotaoGrande(Icones.download, "Pedir", true) {
+                BotaoGrande(Icones.download, tr("Pedir"), true) {
                     if (termo.isBlank()) return@BotaoGrande
                     foco.clearFocus()
                     pc.pedir(termo.trim(), tipo)
@@ -307,7 +309,7 @@ private fun Pedir(nav: Navegacao) {
                 }
             }
             Box(Modifier.weight(1f)) {
-                BotaoGrande(Icones.list, if (buscando) "Procurando…" else "Escolher fonte", false) {
+                BotaoGrande(Icones.list, if (buscando) tr("Procurando…") else tr("Escolher fonte"), false) {
                     if (termo.isBlank() || buscando) return@BotaoGrande
                     foco.clearFocus()
                     buscando = true
@@ -315,13 +317,13 @@ private fun Pedir(nav: Navegacao) {
                         val id = runCatching { pc.buscar(termo.trim(), tipo, perdas) }
                         buscando = false
                         id.onSuccess { if (it.isNotBlank()) nav.abrir(Tela.Pedido(it)) }
-                        id.onFailure { Ui.avisar((it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: "O PC não respondeu") }
+                        id.onFailure { Ui.avisar((it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu")) }
                     }
                 }
             }
         }
         Spacer(Modifier.height(Tokens.x2))
-        Texto("“Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma.", Tokens.tipoCaption, cores.textFaint, linhas = 3)
+        Texto(tr("“Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma."), Tokens.tipoCaption, cores.textFaint, linhas = 3)
     }
 }
 
@@ -340,11 +342,11 @@ private fun TocandoNoPc() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icones.speaker, null, Modifier.size(20.dp), tint = acento)
             Spacer(Modifier.width(Tokens.x2))
-            Texto("Tocando no PC", Tokens.tipoCaption, acento, peso = 600)
+            Texto(tr("Tocando no PC"), Tokens.tipoCaption, acento, peso = 600)
         }
         Spacer(Modifier.height(Tokens.x2))
         if (titulo.isBlank()) {
-            Texto("Nada tocando no PC agora", Tokens.tipoCallout, cores.textMuted)
+            Texto(tr("Nada tocando no PC agora"), Tokens.tipoCallout, cores.textMuted)
         } else {
             Texto(titulo, Tokens.tipoHeadline)
             Texto(t.optString("artist"), Tokens.tipoCaption, cores.textMuted)
@@ -352,19 +354,19 @@ private fun TocandoNoPc() {
         Spacer(Modifier.height(Tokens.x3))
         val tocando = t.optBoolean("playing")
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-            BotaoIcone(Icones.skipBack, "Anterior no PC", cores.text, 26.dp) { pc.controlar("anterior") }
+            BotaoIcone(Icones.skipBack, tr("Anterior no PC"), cores.text, 26.dp) { pc.controlar("anterior") }
             BotaoTocar(tocando, 52.dp) { pc.controlar(if (tocando) "pausar" else "tocar") }
-            BotaoIcone(Icones.skipForward, "Próxima no PC", cores.text, 26.dp) { pc.controlar("proxima") }
+            BotaoIcone(Icones.skipForward, tr("Próxima no PC"), cores.text, 26.dp) { pc.controlar("proxima") }
         }
         val vol = t.optDouble("volume", -1.0)
         if (vol >= 0) {
             Spacer(Modifier.height(Tokens.x2))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.volumeX, "Baixar o volume do PC", cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol - 0.1).coerceAtLeast(0.0)) } }
+                BotaoIcone(Icones.volumeX, tr("Baixar o volume do PC"), cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol - 0.1).coerceAtLeast(0.0)) } }
                 Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
                     Box(Modifier.fillMaxWidth(vol.toFloat().coerceIn(0f, 1f)).fillMaxHeight().background(cores.text))
                 }
-                BotaoIcone(Icones.volume2, "Subir o volume do PC", cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol + 0.1).coerceAtMost(1.0)) } }
+                BotaoIcone(Icones.volume2, tr("Subir o volume do PC"), cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol + 0.1).coerceAtMost(1.0)) } }
             }
         }
     }
@@ -381,21 +383,21 @@ private fun Sincronia() {
         Sincronizacao.agendar(ctx, p, agora = v)
     }
     Cartao {
-        Row(Modifier.toque(0.99f, "Receber a música do PC") { ligarSync(!p.sincronizar) }, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.toque(0.99f, tr("Receber a música do PC")) { ligarSync(!p.sincronizar) }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Texto("Receber a música do PC", Tokens.tipoHeadline)
-                Texto("Os álbuns que você escolher no PC chegam sozinhos", Tokens.tipoCaption, cores.textMuted, linhas = 2)
+                Texto(tr("Receber a música do PC"), Tokens.tipoHeadline)
+                Texto(tr("Os álbuns que você escolher no PC chegam sozinhos"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
             }
             Chave(p.sincronizar, ligarSync)
         }
         AnimatedVisibility(p.sincronizar) {
             Column(Modifier.padding(top = Tokens.x3)) {
-                LinhaChave("Só no Wi-Fi", p.sincronizarSoWifi) { p.sincronizarSoWifi = it; Sincronizacao.agendar(ctx, p, false) }
-                LinhaChave("Só carregando", p.sincronizarCarregando) { p.sincronizarCarregando = it; Sincronizacao.agendar(ctx, p, false) }
+                LinhaChave(tr("Só no Wi-Fi"), p.sincronizarSoWifi) { p.sincronizarSoWifi = it; Sincronizacao.agendar(ctx, p, false) }
+                LinhaChave(tr("Só carregando"), p.sincronizarCarregando) { p.sincronizarCarregando = it; Sincronizacao.agendar(ctx, p, false) }
                 val s = pc.sync
                 if (s != null) {
                     Spacer(Modifier.height(Tokens.x2))
-                    Texto("Recebendo ${s.arquivosFeitos} de ${s.arquivos}" + (if (s.atual.isNotBlank()) " · ${s.atual}" else ""), Tokens.tipoCaption, cores.textMuted, numeros = true)
+                    Texto(trf("Recebendo {arquivosFeitos} de {arquivos}", "arquivosFeitos" to s.arquivosFeitos, "arquivos" to s.arquivos) + (if (s.atual.isNotBlank()) " · ${s.atual}" else ""), Tokens.tipoCaption, cores.textMuted, numeros = true)
                     val f = if (s.bytes > 0u) s.bytesFeitos.toFloat() / s.bytes.toFloat() else 0f
                     Box(Modifier.padding(top = Tokens.x1).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
                         Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(acento))
@@ -410,7 +412,7 @@ private fun Sincronia() {
                         )
                     }
                     Spacer(Modifier.height(Tokens.x3))
-                    BotaoGrande(Icones.refreshCw, "Sincronizar agora", false) { escopo.launch { pc.sincronizarAgora() } }
+                    BotaoGrande(Icones.refreshCw, tr("Sincronizar agora"), false) { escopo.launch { pc.sincronizarAgora() } }
                 }
             }
         }
@@ -433,7 +435,7 @@ fun Chave(valor: Boolean, mudar: (Boolean) -> Unit) {
     val x by androidx.compose.animation.core.animateDpAsState(if (valor) 20.dp else 0.dp, Tokens.snappy(), label = "chave")
     Box(
         Modifier.size(48.dp, 28.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(if (valor) acento else cores.surfaceOverlay)
-            .toque(0.94f, if (valor) "Desligar" else "Ligar") {
+            .toque(0.94f, if (valor) tr("Desligar") else tr("Ligar")) {
                 view.tato(Tato.Tique)
                 mudar(!valor)
             }
@@ -472,9 +474,9 @@ private fun resumoSync(arquivos: Int, albuns: Int, erros: Int): String {
     fun n(q: Int, um: String, varios: String) = if (q == 1) "1 $um" else "$q $varios"
     val novo =
         when {
-            albuns > 0 -> "${n(albuns, "álbum novo", "álbuns novos")} (${n(arquivos, "arquivo", "arquivos")})"
-            arquivos > 0 -> n(arquivos, "arquivo novo", "arquivos novos")
-            else -> "tudo em dia"
+            albuns > 0 -> "${n(albuns, tr("álbum novo"), tr("álbuns novos"))} (${n(arquivos, tr("arquivo"), tr("arquivos"))})"
+            arquivos > 0 -> n(arquivos, tr("arquivo novo"), tr("arquivos novos"))
+            else -> tr("tudo em dia")
         }
-    return "Última sincronização: $novo" + (if (erros > 0) " · ${n(erros, "erro", "erros")}" else "")
+    return trf("Última sincronização: {novo}", "novo" to novo) + (if (erros > 0) " · ${n(erros, tr("erro"), tr("erros"))}" else "")
 }

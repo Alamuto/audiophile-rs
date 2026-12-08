@@ -724,3 +724,23 @@ mod tests {
         ));
     }
 }
+
+/// R7.12: idiomas. O Kotlin passa o código já resolvido ("en", "pt-BR"; "sistema" vira o do aparelho
+/// lá, por `Locale`). Devolve o código em uso.
+#[uniffi::export]
+pub fn definir_idioma(codigo: String) -> String {
+    i18n::definir(&codigo).to_owned()
+}
+
+/// A frase em português → no idioma atual (sem tradução, o próprio português). Variáveis `{x}` ficam
+/// como `{x}` para o Kotlin trocar.
+#[uniffi::export]
+pub fn traduzir(pt: String) -> String {
+    i18n::traduzir(&pt)
+}
+
+/// Os idiomas oferecidos: código e nome no próprio idioma.
+#[uniffi::export]
+pub fn idiomas() -> Vec<String> {
+    i18n::IDIOMAS.iter().map(|(k, n, _)| format!("{k}\t{n}")).collect()
+}

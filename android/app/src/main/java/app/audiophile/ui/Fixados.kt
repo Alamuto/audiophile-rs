@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -46,9 +48,9 @@ object Fixar {
         val l = estado.prefs.fixados.toMutableList()
         if (!l.remove(k)) {
             l += k
-            Ui.avisar("Fixado na biblioteca")
+            Ui.avisar(tr("Fixado na biblioteca"))
         } else {
-            Ui.avisar("Desafixado")
+            Ui.avisar(tr("Desafixado"))
         }
         estado.prefs.fixados = l
     }
@@ -75,23 +77,23 @@ object Fixar {
                     val (t, a) = resto.split(SEP).let { it.getOrElse(0) { "" } to it.getOrElse(1) { "" } }
                     val i = c.albuns.indexOfFirst { it.titulo == t && it.artista == a }.takeIf { it >= 0 } ?: return@mapNotNull null
                     val al = c.albuns[i]
-                    Item(k, al.titulo, "Álbum · ${al.artista}", { m -> Capa(al.capa, m) }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
+                    Item(k, al.titulo, trf("Álbum · {artista}", "artista" to al.artista), { m -> Capa(al.capa, m) }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
                 }
                 "ar" -> {
                     val i = c.artistaPorNome[resto] ?: return@mapNotNull null
                     val a = c.artistas[i]
-                    Item(k, a.nome, "Artista", { m -> Capa(c.capaDoArtista(a), m, redonda = true, icone = Icones.userRound) }, { Ui.acoes = Alvo.Artista(i) }) { nav.abrir(Tela.Artista(i)) }
+                    Item(k, a.nome, tr("Artista"), { m -> Capa(c.capaDoArtista(a), m, redonda = true, icone = Icones.userRound) }, { Ui.acoes = Alvo.Artista(i) }) { nav.abrir(Tela.Artista(i)) }
                 }
                 "pl" -> {
                     val p = estado.playlists.firstOrNull { it.id == resto.toLongOrNull() } ?: return@mapNotNull null
-                    Item(k, p.nome, "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}", { m -> CapaPilha(p.faixas.size, m, pequena = true) { x -> CapaPlaylist(c, p.faixas, x) } }, { Ui.acoes = Alvo.Playlist(p.id) }) {
+                    Item(k, p.nome, "Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))}", { m -> CapaPilha(p.faixas.size, m, pequena = true) { x -> CapaPlaylist(c, p.faixas, x) } }, { Ui.acoes = Alvo.Playlist(p.id) }) {
                         nav.abrir(Tela.Playlist(p.id))
                     }
                 }
                 "ge" -> {
                     val i = c.info.generos.indexOfFirst { it.nome == resto }.takeIf { it >= 0 } ?: return@mapNotNull null
                     val g = c.info.generos[i]
-                    Item(k, g.nome, "Gênero · ${plural(g.faixas.size, "faixa", "faixas")}", { m -> CapaGenero(g.nome, corDoGenero(g.nome), m, pequena = true) }, null) { nav.abrir(Tela.Genero(i)) }
+                    Item(k, g.nome, "Gênero · ${plural(g.faixas.size, tr("faixa"), tr("faixas"))}", { m -> CapaGenero(g.nome, corDoGenero(g.nome), m, pequena = true) }, null) { nav.abrir(Tela.Genero(i)) }
                 }
                 else -> null
             }
@@ -108,11 +110,11 @@ fun LinhaFixada(item: Fixar.Item, organizar: Boolean, acima: String?, abaixo: St
         }
         Row(Modifier.align(Alignment.CenterEnd).padding(end = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
             if (organizar) {
-                if (acima != null) BotaoIcone(Icones.chevronUp, "Subir ${item.titulo}", tamanho = 20.dp) { view.tato(Tato.Tique); Fixar.trocar(item.chave, acima) }
-                if (abaixo != null) BotaoIcone(Icones.chevronDown, "Descer ${item.titulo}", tamanho = 20.dp) { view.tato(Tato.Tique); Fixar.trocar(item.chave, abaixo) }
-                BotaoIcone(Icones.pinOff, "Desafixar ${item.titulo}", tamanho = 20.dp) { view.tato(Tato.Confirmar); Fixar.alternar(item.chave) }
+                if (acima != null) BotaoIcone(Icones.chevronUp, trf("Subir {titulo}", "titulo" to item.titulo), tamanho = 20.dp) { view.tato(Tato.Tique); Fixar.trocar(item.chave, acima) }
+                if (abaixo != null) BotaoIcone(Icones.chevronDown, trf("Descer {titulo}", "titulo" to item.titulo), tamanho = 20.dp) { view.tato(Tato.Tique); Fixar.trocar(item.chave, abaixo) }
+                BotaoIcone(Icones.pinOff, trf("Desafixar {titulo}", "titulo" to item.titulo), tamanho = 20.dp) { view.tato(Tato.Confirmar); Fixar.alternar(item.chave) }
             } else {
-                Icon(Icones.pin, "Fixado", Modifier.padding(end = Tokens.x2).size(16.dp), tint = acento)
+                Icon(Icones.pin, tr("Fixado"), Modifier.padding(end = Tokens.x2).size(16.dp), tint = acento)
             }
         }
     }
@@ -129,7 +131,7 @@ fun ComFixar(chave: String?, titulo: String, organizar: Boolean, linha: @Composa
     Box {
         Box(Modifier.padding(end = 44.dp)) { linha() }
         Box(Modifier.align(Alignment.CenterEnd).padding(end = Tokens.x2)) {
-            BotaoIcone(Icones.pin, "Fixar $titulo", cor = cores.textMuted, tamanho = 20.dp) { view.tato(Tato.Confirmar); Fixar.alternar(chave) }
+            BotaoIcone(Icones.pin, trf("Fixar {titulo}", "titulo" to titulo), cor = cores.textMuted, tamanho = 20.dp) { view.tato(Tato.Confirmar); Fixar.alternar(chave) }
         }
     }
 }
@@ -140,7 +142,7 @@ fun CabecaFixados(n: Int) {
     Row(Modifier.fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x4, top = Tokens.x2, bottom = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icones.pin, null, Modifier.size(14.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x2))
-        Texto("FIXADOS", Tokens.tipoMicro, cores.textMuted, peso = 600, modifier = Modifier.weight(1f))
+        Texto(tr("FIXADOS"), Tokens.tipoMicro, cores.textMuted, peso = 600, modifier = Modifier.weight(1f))
         Texto("$n", Tokens.tipoCaption, cores.textMuted)
     }
     Box(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4).size(1.dp).background(cores.outline))

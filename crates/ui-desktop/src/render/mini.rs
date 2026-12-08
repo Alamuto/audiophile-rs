@@ -15,7 +15,7 @@ impl Casca {
             .atual
             .as_ref()
             .map(|a| (a.titulo.clone(), artistas(&a.artistas)))
-            .unwrap_or_else(|| ("Nada tocando".into(), "Audiophile".into()));
+            .unwrap_or_else(|| (tr!("Nada tocando").into(), tr!("Audiophile").into()));
         let hash_capa = self.atual.as_ref().and_then(|a| a.capa.clone());
         let hover = hsla(com_alfa(v.p.text, 0.10));
         let botao = |id: &'static str, icone: &'static str, tam: f32, dica: &'static str| {
@@ -95,9 +95,9 @@ impl Casca {
             if no_topo { "pin" } else { "pin-off" },
             no_topo,
             if no_topo {
-                "Sempre por cima (ligado)"
+                tr!("Sempre por cima (ligado)")
             } else {
-                "Sempre por cima (desligado)"
+                tr!("Sempre por cima (desligado)")
             },
         )
         .on_click(cx.listener(|me, _, _, cx| {
@@ -111,9 +111,9 @@ impl Casca {
             if travado { "lock" } else { "lock-open" },
             travado,
             if travado {
-                "Posição travada"
+                tr!("Posição travada")
             } else {
-                "Travar a posição"
+                tr!("Travar a posição")
             },
         )
         .on_click(cx.listener(|me, _, _, cx| {
@@ -131,7 +131,7 @@ impl Casca {
             "mini_formato",
             if formato_capa { "picture-in-picture-2" } else { "square" },
             false,
-            if formato_capa { "Formato barra" } else { "Formato capa" },
+            if formato_capa { tr!("Formato barra") } else { tr!("Formato capa") },
         )
         .on_click(cx.listener(move |me, _, _, cx| {
             let novo = if formato_capa { "barra" } else { "capa" };
@@ -225,7 +225,7 @@ impl Casca {
                                     .child(b_topo)
                                     .child(b_trava)
                                     .child(
-                                        botao("mini_expandir", "maximize-2", 14.0, "Voltar à janela completa")
+                                        botao("mini_expandir", "maximize-2", 14.0, tr!("Voltar à janela completa"))
                                             .on_click(
                                                 cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx)),
                                             ),
@@ -237,12 +237,12 @@ impl Casca {
                                     .items_center()
                                     .gap(px(6.0))
                                     .child(
-                                        botao("mini_ant", "skip-back", 15.0, "Anterior")
+                                        botao("mini_ant", "skip-back", 15.0, tr!("Anterior"))
                                             .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Anterior, w, cx))),
                                     )
                                     .child(play)
                                     .child(
-                                        botao("mini_prox", "skip-forward", 15.0, "Próxima")
+                                        botao("mini_prox", "skip-forward", 15.0, tr!("Próxima"))
                                             .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Proxima, w, cx))),
                                     )
                                     .child(
@@ -325,7 +325,7 @@ impl Casca {
             .child(b_topo)
             .child(b_trava)
             .child(
-                botao("mini_expandir", "maximize-2", 13.0, 26.0, "Voltar à janela completa")
+                botao("mini_expandir", "maximize-2", 13.0, 26.0, tr!("Voltar à janela completa"))
                     .opacity(0.0)
                     .group_hover("mini", |s| s.opacity(1.0))
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx))),
@@ -353,14 +353,14 @@ impl Casca {
             .bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.0))
             .group_hover("mini", |s| s.bg(gpui_kit::hsla(0.0, 0.0, 0.0, 0.34)))
             .child(
-                botao("mini_ant", "skip-back", 18.0, 40.0, "Anterior")
+                botao("mini_ant", "skip-back", 18.0, 40.0, tr!("Anterior"))
                     .opacity(0.0)
                     .group_hover("mini", |s| s.opacity(1.0))
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Anterior, w, cx))),
             )
             .child(play.opacity(0.0).group_hover("mini", |s| s.opacity(1.0)))
             .child(
-                botao("mini_prox", "skip-forward", 18.0, 40.0, "Próxima")
+                botao("mini_prox", "skip-forward", 18.0, 40.0, tr!("Próxima"))
                     .opacity(0.0)
                     .group_hover("mini", |s| s.opacity(1.0))
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Proxima, w, cx))),

@@ -1,5 +1,6 @@
 package app.audiophile.tocar
 
+import app.audiophile.tr
 import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
@@ -125,7 +126,7 @@ class ServicoTocador : MediaLibraryService() {
         val c = estado.colecao ?: return emptyList()
         return when {
             id == RAIZ ->
-                listOf(pasta(RECENTES, "Tocadas recentemente"), pasta(AMADAS, "Amadas"), pasta(ALBUNS, "Álbuns"), pasta(ARTISTAS, "Artistas"))
+                listOf(pasta(RECENTES, tr("Tocadas recentemente")), pasta(AMADAS, tr("Amadas")), pasta(ALBUNS, tr("Álbuns")), pasta(ARTISTAS, tr("Artistas")))
             id == RECENTES -> c.albunsRecentes.take(30).map { albumItem(it) }
             id == AMADAS -> c.amadas.map { faixaItem(c.faixas[it].caminho) }
             id == ALBUNS -> c.albunsNovos.map { albumItem(it) }

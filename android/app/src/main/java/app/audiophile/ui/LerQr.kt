@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.tr
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -60,7 +61,7 @@ fun TelaLerQr(nav: Navegacao) {
     val ctx = LocalContext.current
     val view = LocalView.current
     var permitida by remember { mutableStateOf(ctx.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
-    var situacao by remember { mutableStateOf("Aponte para o QR na tela Aparelhos do PC") }
+    var situacao by remember { mutableStateOf(tr("Aponte para o QR na tela Aparelhos do PC")) }
     var lido by remember { mutableStateOf(false) }
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permitida = it }
     LaunchedEffect(Unit) { if (!permitida) pedir.launch(Manifest.permission.CAMERA) }
@@ -74,7 +75,7 @@ fun TelaLerQr(nav: Navegacao) {
                 situacao = "Pareando…"
                 estado.pc.parear(texto) { erro ->
                     if (erro == null) {
-                        Ui.avisar("Pareado. Agora permita este celular no PC.")
+                        Ui.avisar(tr("Pareado. Agora permita este celular no PC."))
                         nav.voltar()
                     } else {
                         situacao = erro
@@ -86,12 +87,12 @@ fun TelaLerQr(nav: Navegacao) {
             Box(Modifier.align(Alignment.Center).size(240.dp).border(3.dp, acento, RoundedCornerShape(Tokens.raioLarge)))
         } else {
             Column(Modifier.align(Alignment.Center).padding(Tokens.x6), horizontalAlignment = Alignment.CenterHorizontally) {
-                Texto("Sem a câmera não dá para ler o QR", Tokens.tipoHeadline, Color.White, centro = true, linhas = 2)
-                Texto("Use “Colar o link” na aba PC, ou permita a câmera nas configurações do Android.", Tokens.tipoCallout, Color.White.copy(alpha = 0.7f), centro = true, linhas = 3)
+                Texto(tr("Sem a câmera não dá para ler o QR"), Tokens.tipoHeadline, Color.White, centro = true, linhas = 2)
+                Texto(tr("Use “Colar o link” na aba PC, ou permita a câmera nas configurações do Android."), Tokens.tipoCallout, Color.White.copy(alpha = 0.7f), centro = true, linhas = 3)
             }
         }
         Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-            BotaoIcone(Icones.x, "Fechar", Color.White) { nav.voltar() }
+            BotaoIcone(Icones.x, tr("Fechar"), Color.White) { nav.voltar() }
         }
         Texto(situacao, Tokens.tipoCallout, Color.White, centro = true, linhas = 3, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp, start = Tokens.x6, end = Tokens.x6))
     }

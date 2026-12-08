@@ -28,6 +28,7 @@ core-library = { path = "../core-library" }
 core-audio = { path = "../core-audio" }
 core-store = { path = "../core-store" }
 core-meta = { path = "../core-meta" }
+i18n = { path = "../i18n" }
 uniffi = "0.33"
 thiserror = "2"
 # prova 4 do lado do celular; na R5 isto passa para a crate `sync`

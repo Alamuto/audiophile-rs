@@ -129,24 +129,24 @@ impl Texto {
 
     pub fn dica(self) -> &'static str {
         match self {
-            Texto::RespostaAutomatica => "Ex.: Estou longe, respondo depois",
-            Texto::PalavrasChave => "jazz, coltrane, vinil",
-            Texto::Descricao => "Quem é você, o que coleciona…",
-            Texto::MotivoBanido => "Motivo mostrado a quem está banido",
-            Texto::AoTerminar => "Comando ($ é o arquivo)",
-            Texto::AoTerminarPasta => "Comando ($ é a pasta)",
-            Texto::FormatoNp => "$a - $t",
-            Texto::FiltrosDownload => "*.exe, *.msi, desktop.ini",
-            Texto::PaisesBloqueados => "Códigos de duas letras: XX, YY",
+            Texto::RespostaAutomatica => tr!("Ex.: Estou longe, respondo depois"),
+            Texto::PalavrasChave => tr!("jazz, coltrane, vinil"),
+            Texto::Descricao => tr!("Quem é você, o que coleciona…"),
+            Texto::MotivoBanido => tr!("Motivo mostrado a quem está banido"),
+            Texto::AoTerminar => tr!("Comando ($ é o arquivo)"),
+            Texto::AoTerminarPasta => tr!("Comando ($ é a pasta)"),
+            Texto::FormatoNp => tr!("$a - $t"),
+            Texto::FiltrosDownload => tr!("*.exe, *.msi, desktop.ini"),
+            Texto::PaisesBloqueados => tr!("Códigos de duas letras: XX, YY"),
             Texto::Servidor => "server.slsknet.org:2242",
-            Texto::Interface => "Vazio: automático",
-            Texto::Portas => "Ex.: 2234-2239",
-            Texto::PastaIncompletos => "Pasta dos arquivos pela metade",
-            Texto::PastaRecebidos => "Pasta do que mandam para você",
-            Texto::FiltrosCompartilhar => "Ex.: *.cue, Thumbs.db, Rascunhos\\",
-            Texto::IpsIgnorados => "Ex.: 203.0.113.7",
-            Texto::IpsBloqueados => "Ex.: 198.51.100.*",
-            Texto::MotivoPais => "Motivo mostrado a quem está num país bloqueado",
+            Texto::Interface => tr!("Vazio: automático"),
+            Texto::Portas => tr!("Ex.: 2234-2239"),
+            Texto::PastaIncompletos => tr!("Pasta dos arquivos pela metade"),
+            Texto::PastaRecebidos => tr!("Pasta do que mandam para você"),
+            Texto::FiltrosCompartilhar => tr!("Ex.: *.cue, Thumbs.db, Rascunhos\\"),
+            Texto::IpsIgnorados => tr!("Ex.: 203.0.113.7"),
+            Texto::IpsBloqueados => tr!("Ex.: 198.51.100.*"),
+            Texto::MotivoPais => tr!("Motivo mostrado a quem está num país bloqueado"),
         }
     }
 
@@ -157,27 +157,27 @@ impl Texto {
             Texto::Servidor => {
                 let (host, porta) = v.rsplit_once(':').map_or((v, None), |(h, p)| (h, Some(p)));
                 if host.trim().is_empty() || host.contains(char::is_whitespace) {
-                    return Err("Escreva o endereço do servidor, por exemplo server.slsknet.org:2242");
+                    return Err(tr!("Escreva o endereço do servidor, por exemplo server.slsknet.org:2242"));
                 }
                 match porta.map(|p| p.trim().parse::<u16>()) {
-                    Some(Ok(0) | Err(_)) => Err("A porta do servidor vai de 1 a 65535"),
+                    Some(Ok(0) | Err(_)) => Err(tr!("A porta do servidor vai de 1 a 65535")),
                     _ => Ok(()),
                 }
             }
             Texto::Interface if !v.is_empty() && v.parse::<std::net::IpAddr>().is_err() => {
-                Err("Escreva um IP deste computador (ou deixe vazio)")
+                Err(tr!("Escreva um IP deste computador (ou deixe vazio)"))
             }
             Texto::Portas => match faixa_portas(v) {
                 Some(_) => Ok(()),
-                None => Err("Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239"),
+                None => Err(tr!("Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239")),
             },
-            Texto::PastaIncompletos | Texto::PastaRecebidos if v.is_empty() => Err("A pasta não pode ficar vazia"),
+            Texto::PastaIncompletos | Texto::PastaRecebidos if v.is_empty() => Err(tr!("A pasta não pode ficar vazia")),
             Texto::IpsIgnorados | Texto::IpsBloqueados => {
                 let ok = v.split(',').map(str::trim).filter(|p| !p.is_empty()).all(ip_ou_padrao);
                 if ok {
                     Ok(())
                 } else {
-                    Err("Escreva IPs (IPv4), separados por vírgula; * vale qualquer número")
+                    Err(tr!("Escreva IPs (IPv4), separados por vírgula; * vale qualquer número"))
                 }
             }
             _ => Ok(()),
@@ -273,7 +273,7 @@ impl Texto {
             Texto::AoTerminar => c.transferencias.ao_terminar = texto,
             Texto::AoTerminarPasta => c.transferencias.ao_terminar_pasta = texto,
             Texto::FormatoNp => {
-                let f = if texto.is_empty() { "$a - $t".to_owned() } else { texto };
+                let f = if texto.is_empty() { tr!("$a - $t").to_owned() } else { texto };
                 let r = &mut c.tocando_agora.formatos_recentes;
                 r.retain(|x| *x != f);
                 r.insert(0, f.clone());
@@ -496,7 +496,7 @@ impl Casca {
     fn cfg_slsk(&mut self, f: impl FnOnce(&mut ConfigSoulseek)) {
         match self.motor.soulseek_mudar(f) {
             Ok(()) => self.tocar_som(Som::Chegou),
-            Err(e) => self.avisar(format!("Não deu para gravar: {e}"), true),
+            Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
         }
     }
 
@@ -523,7 +523,7 @@ impl Casca {
                     files: true,
                     directories: false,
                     multiple: false,
-                    prompt: Some("Imagem do perfil".into()),
+                    prompt: Some(tr!("Imagem do perfil").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(mut v))) = rx.await else { return };
@@ -531,10 +531,10 @@ impl Casca {
                     let _ = this.update(cx, |me, cx| {
                         match std::fs::metadata(&p) {
                             Ok(m) if m.len() > 4 * 1024 * 1024 => {
-                                me.avisar("A imagem passa de 4 MB; escolha uma menor.", true);
+                                me.avisar(tr!("A imagem passa de 4 MB; escolha uma menor."), true);
                             }
                             Ok(_) => me.cfg_slsk(|c| c.perfil.imagem = p),
-                            Err(e) => me.avisar(format!("Não deu para ler a imagem: {e}"), true),
+                            Err(e) => me.avisar(trf!("Não deu para ler a imagem: {e}", e = e), true),
                         }
                         cx.notify();
                     });
@@ -593,10 +593,10 @@ impl Casca {
                     }
                 });
                 let msg = match (banir, por) {
-                    (true, true) => format!("{nome} não baixa mais de você"),
-                    (true, false) => format!("{nome} pode baixar de novo"),
-                    (false, true) => format!("{nome} está ignorado: mensagens e buscas dele somem"),
-                    (false, false) => format!("{nome} não está mais ignorado"),
+                    (true, true) => trf!("{nome} não baixa mais de você", nome = nome),
+                    (true, false) => trf!("{nome} pode baixar de novo", nome = nome),
+                    (false, true) => trf!("{nome} está ignorado: mensagens e buscas dele somem", nome = nome),
+                    (false, false) => trf!("{nome} não está mais ignorado", nome = nome),
                 };
                 self.avisar(msg, false);
             }

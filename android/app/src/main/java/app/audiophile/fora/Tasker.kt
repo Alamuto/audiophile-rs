@@ -1,5 +1,7 @@
 package app.audiophile.fora
 
+import app.audiophile.trf
+import app.audiophile.tr
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
@@ -52,7 +54,7 @@ class TocarHelper(config: TaskerPluginConfig<Unit>) : TaskerPluginConfigHelperNo
     override val runnerClass: Class<TocarRunner> get() = TocarRunner::class.java
 
     override fun addToStringBlurb(input: TaskerInput<Unit>, blurbBuilder: StringBuilder) {
-        blurbBuilder.append("Toca a fila do Audiophile")
+        blurbBuilder.append(tr("Toca a fila do Audiophile"))
     }
 }
 
@@ -69,7 +71,7 @@ class ConfigTocar : Activity(), TaskerPluginConfigNoInput {
 class TocarRunner : TaskerPluginRunnerActionNoOutputOrInput() {
     override fun run(context: Context, input: TaskerInput<Unit>): TaskerPluginResult<Unit> {
         val ok = Controle.executarEsperando(context) { it.prepare(); it.play() }
-        return if (ok) TaskerPluginResultSucess() else TaskerPluginResultError(1, "O player não respondeu")
+        return if (ok) TaskerPluginResultSucess() else TaskerPluginResultError(1, tr("O player não respondeu"))
     }
 }
 
@@ -89,7 +91,7 @@ class PedirHelper(config: TaskerPluginConfig<PedirInput>) : TaskerPluginConfigHe
 
     override fun addToStringBlurb(input: TaskerInput<PedirInput>, blurbBuilder: StringBuilder) {
         blurbBuilder.clear()
-        blurbBuilder.append("Pede ao PC: ${input.regular.consulta.orEmpty()} (${if (input.regular.tipo == "faixa") "faixa" else "álbum"})")
+        blurbBuilder.append(trf("Pede ao PC: {c} ({t})", "c" to input.regular.consulta.orEmpty(), "t" to if (input.regular.tipo == "faixa") tr("faixa") else tr("álbum")))
     }
 }
 
@@ -113,9 +115,9 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
             Tema(Tokens.acentoPadrao) {
                 Column(Modifier.fillMaxSize().background(cores.bg).padding(Tokens.x6)) {
                     Spacer(Modifier.height(Tokens.x8))
-                    Texto("Pedir ao PC", Tokens.tipoTitle1)
+                    Texto(tr("Pedir ao PC"), Tokens.tipoTitle1)
                     Spacer(Modifier.height(Tokens.x2))
-                    Texto("Aceita variáveis do Tasker, como %avcomm.", Tokens.tipoCaption, cores.textMuted)
+                    Texto(tr("Aceita variáveis do Tasker, como %avcomm."), Tokens.tipoCaption, cores.textMuted)
                     Spacer(Modifier.height(Tokens.x4))
                     BasicTextField(
                         consulta,
@@ -127,11 +129,11 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
                     )
                     Spacer(Modifier.height(Tokens.x3))
                     Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-                        Chip("Álbum", tipo == "album") { tipo = "album" }
-                        Chip("Faixa", tipo == "faixa") { tipo = "faixa" }
+                        Chip(tr("Álbum"), tipo == "album") { tipo = "album" }
+                        Chip(tr("Faixa"), tipo == "faixa") { tipo = "faixa" }
                     }
                     Spacer(Modifier.height(Tokens.x6))
-                    BotaoGrande(app.audiophile.tema.Icones.check, "Salvar", true) { ajudante.finishForTasker() }
+                    BotaoGrande(app.audiophile.tema.Icones.check, tr("Salvar"), true) { ajudante.finishForTasker() }
                 }
             }
         }
@@ -141,10 +143,10 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
 class PedirRunner : TaskerPluginRunnerActionNoOutput<PedirInput>() {
     override fun run(context: Context, input: TaskerInput<PedirInput>): TaskerPluginResult<Unit> {
         val q = input.regular.consulta?.trim().orEmpty()
-        if (q.isEmpty()) return TaskerPluginResultError(1, "Consulta vazia")
-        if (!estado.pc.pareado) return TaskerPluginResultError(2, "Nenhum PC pareado")
+        if (q.isEmpty()) return TaskerPluginResultError(1, tr("Consulta vazia"))
+        if (!estado.pc.pareado) return TaskerPluginResultError(2, tr("Nenhum PC pareado"))
         val tipo = if (input.regular.tipo == "faixa") "faixa" else "album"
         val r = runBlocking { runCatching { estado.pc.chamar(JSONObject().put("op", "pedir").put("consulta", q).put("tipo", tipo)) } }
-        return r.fold({ TaskerPluginResultSucess() }, { TaskerPluginResultError(3, it.message ?: "O PC não respondeu") })
+        return r.fold({ TaskerPluginResultSucess() }, { TaskerPluginResultError(3, it.message ?: tr("O PC não respondeu")) })
     }
 }

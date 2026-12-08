@@ -114,15 +114,15 @@ impl Casca {
                     Ok(()) => {
                         self.avisar(
                             if *s == "lastfm" {
-                                "Saiu do Last.fm. As escutas não vão mais para lá."
+                                tr!("Saiu do Last.fm. As escutas não vão mais para lá.")
                             } else {
-                                "Saiu do ListenBrainz. As escutas não vão mais para lá."
+                                tr!("Saiu do ListenBrainz. As escutas não vão mais para lá.")
                             },
                             false,
                         );
                         self.tocar_som(Som::Enviado);
                     }
-                    Err(e) => self.avisar(format!("Não deu: {e}"), true),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
             AcaoServico::Alternar(o) => self.alternar_opcao(*o, None),
@@ -138,7 +138,7 @@ impl Casca {
     fn alternar_opcao(&mut self, o: Opcao, valor: Option<bool>) {
         let novo = valor.unwrap_or(!o.ler(&self.motor.config()));
         if let Err(e) = self.motor.mudar_config(|c| o.mudar(c, novo)) {
-            self.avisar(format!("Não deu para gravar: {e}"), true);
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
             return;
         }
         self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
@@ -162,12 +162,12 @@ impl Casca {
         };
         self.campos_servico = match &d {
             Dialogo::Lastfm => vec![
-                secreto("Chave da API (32 letras e números)", window, cx),
-                secreto("Segredo compartilhado", window, cx),
+                secreto(tr!("Chave da API (32 letras e números)"), window, cx),
+                secreto(tr!("Segredo compartilhado"), window, cx),
             ],
-            Dialogo::ListenBrainz => vec![secreto("Token do usuário", window, cx)],
+            Dialogo::ListenBrainz => vec![secreto(tr!("Token do usuário"), window, cx)],
             Dialogo::Discord => {
-                let e = novo("ID do aplicativo (só números)", window, cx);
+                let e = novo(tr!("ID do aplicativo (só números)"), window, cx);
                 let atual = self.motor.config().discord.id_aplicativo;
                 if !atual.is_empty() {
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
@@ -183,12 +183,12 @@ impl Casca {
                 vec![e]
             }
             Dialogo::Soulseek => {
-                let u = novo("Nome de usuário", window, cx);
+                let u = novo(tr!("Nome de usuário"), window, cx);
                 let atual = self.motor.config().soulseek.usuario;
                 if !atual.is_empty() {
                     u.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
-                vec![u, secreto("Senha", window, cx)]
+                vec![u, secreto(tr!("Senha"), window, cx)]
             }
             _ => Vec::new(),
         };
@@ -223,12 +223,12 @@ impl Casca {
                 let (chave, segredo) = (campo(self, 0, cx), campo(self, 1, cx));
                 if chave.len() != 32 || segredo.len() != 32 {
                     self.listas.erro_dialogo = Some(
-                        "A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.".into(),
+                        tr!("A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.").into(),
                     );
                     self.tocar_som(Som::Atencao);
                     return;
                 }
-                self.listas.erro_dialogo = Some("Falando com o Last.fm…".into());
+                self.listas.erro_dialogo = Some(tr!("Falando com o Last.fm…").into());
                 let motor = self.motor.clone();
                 cx.spawn_in(window, async move |this, cx| {
                     let r = cx
@@ -267,11 +267,11 @@ impl Casca {
             Some(Dialogo::ListenBrainz) => {
                 let token = campo(self, 0, cx);
                 if token.len() < 20 {
-                    self.listas.erro_dialogo = Some("Cole o token inteiro (fica em listenbrainz.org/settings).".into());
+                    self.listas.erro_dialogo = Some(tr!("Cole o token inteiro (fica em listenbrainz.org/settings).").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
-                self.listas.erro_dialogo = Some("Conferindo o token…".into());
+                self.listas.erro_dialogo = Some(tr!("Conferindo o token…").into());
                 let motor = self.motor.clone();
                 cx.spawn_in(window, async move |this, cx| {
                     let r = cx
@@ -283,7 +283,7 @@ impl Casca {
                             Ok(u) => {
                                 me.listas.erro_dialogo = None;
                                 me.listas.dialogo = Some(Dialogo::Servicos);
-                                me.avisar(format!("Conectado ao ListenBrainz como {u}"), false);
+                                me.avisar(trf!("Conectado ao ListenBrainz como {u}", u = u), false);
                                 me.tocar_som(Som::Chegou);
                             }
                             Err(e) => {
@@ -300,7 +300,7 @@ impl Casca {
                 let id = campo(self, 0, cx);
                 if !(17..=20).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_digit()) {
                     self.listas.erro_dialogo = Some(
-                        "O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).".into(),
+                        tr!("O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).").into(),
                     );
                     self.tocar_som(Som::Atencao);
                     return;
@@ -313,7 +313,7 @@ impl Casca {
                         self.reconfigurar_integracao();
                         self.listas.erro_dialogo = None;
                         self.listas.dialogo = Some(Dialogo::Servicos);
-                        self.avisar("Discord ligado: aparece no perfil quando algo tocar", false);
+                        self.avisar(tr!("Discord ligado: aparece no perfil quando algo tocar"), false);
                         self.tocar_som(Som::Chegou);
                     }
                     Err(e) => self.listas.erro_dialogo = Some(e.to_string()),
@@ -340,7 +340,7 @@ impl Casca {
                         me.lastfm_espera = None;
                         me.listas.dialogo = Some(Dialogo::Lastfm);
                         me.listas.erro_dialogo =
-                            Some("O tempo para autorizar acabou. Clique em Continuar para tentar de novo.".into());
+                            Some(tr!("O tempo para autorizar acabou. Clique em Continuar para tentar de novo.").into());
                         cx.notify();
                     });
                     break;
@@ -359,7 +359,7 @@ impl Casca {
                             if matches!(me.listas.dialogo, Some(Dialogo::LastfmEspera)) {
                                 me.listas.dialogo = Some(Dialogo::Servicos);
                             }
-                            me.avisar(format!("Conectado ao Last.fm como {u}"), false);
+                            me.avisar(trf!("Conectado ao Last.fm como {u}", u = u), false);
                             me.tocar_som(Som::Chegou);
                             cx.notify();
                             true

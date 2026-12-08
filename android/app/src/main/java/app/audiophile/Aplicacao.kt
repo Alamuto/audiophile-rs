@@ -10,6 +10,7 @@ class Aplicacao : Application() {
     override fun onCreate() {
         super.onCreate()
         estado = Estado(this)
+        Idioma.definir(estado.prefs.idioma)
         Diagnostico.instalar(this)
         estado.observar()
         estado.pc.conectar()

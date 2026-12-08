@@ -86,21 +86,21 @@ impl Tela {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Tela::Inicio => "Início",
-            Tela::Descobrir => "Descobrir",
-            Tela::Buscar => "Buscar",
-            Tela::Albuns => "Álbuns",
-            Tela::Artistas => "Artistas",
-            Tela::Generos => "Gêneros",
-            Tela::Faixas => "Faixas",
-            Tela::Pastas => "Pastas",
-            Tela::Playlists => "Playlists",
-            Tela::Tocando => "Tocando agora",
-            Tela::Soulseek => "Soulseek",
-            Tela::Comunidade => "Comunidade",
-            Tela::Esteira => "Esteira",
-            Tela::Aparelhos => "Aparelhos",
-            Tela::Config => "Configurações",
+            Tela::Inicio => tr!("Início"),
+            Tela::Descobrir => tr!("Descobrir"),
+            Tela::Buscar => tr!("Buscar"),
+            Tela::Albuns => tr!("Álbuns"),
+            Tela::Artistas => tr!("Artistas"),
+            Tela::Generos => tr!("Gêneros"),
+            Tela::Faixas => tr!("Faixas"),
+            Tela::Pastas => tr!("Pastas"),
+            Tela::Playlists => tr!("Playlists"),
+            Tela::Tocando => tr!("Tocando agora"),
+            Tela::Soulseek => tr!("Soulseek"),
+            Tela::Comunidade => tr!("Comunidade"),
+            Tela::Esteira => tr!("Esteira"),
+            Tela::Aparelhos => tr!("Aparelhos"),
+            Tela::Config => tr!("Configurações"),
         }
     }
 
@@ -151,21 +151,21 @@ impl Tela {
     /// Atalho de teclado.
     pub fn atalho(self) -> &'static str {
         match self {
-            Tela::Inicio => "Ctrl 1",
-            Tela::Descobrir => "Ctrl 9",
-            Tela::Buscar => "Ctrl 3",
-            Tela::Albuns => "Ctrl 4",
-            Tela::Artistas => "Ctrl 5",
-            Tela::Generos => "Ctrl 6",
-            Tela::Faixas => "Ctrl 7",
-            Tela::Playlists => "Ctrl 8",
-            Tela::Soulseek => "Ctrl 2",
-            Tela::Comunidade => "Ctrl 0",
+            Tela::Inicio => tr!("Ctrl 1"),
+            Tela::Descobrir => tr!("Ctrl 9"),
+            Tela::Buscar => tr!("Ctrl 3"),
+            Tela::Albuns => tr!("Ctrl 4"),
+            Tela::Artistas => tr!("Ctrl 5"),
+            Tela::Generos => tr!("Ctrl 6"),
+            Tela::Faixas => tr!("Ctrl 7"),
+            Tela::Playlists => tr!("Ctrl 8"),
+            Tela::Soulseek => tr!("Ctrl 2"),
+            Tela::Comunidade => tr!("Ctrl 0"),
             Tela::Pastas => "",
-            Tela::Tocando => "Ctrl J",
-            Tela::Esteira => "Ctrl E",
-            Tela::Aparelhos => "Ctrl D",
-            Tela::Config => "Ctrl ,",
+            Tela::Tocando => tr!("Ctrl J"),
+            Tela::Esteira => tr!("Ctrl E"),
+            Tela::Aparelhos => tr!("Ctrl D"),
+            Tela::Config => tr!("Ctrl ,"),
         }
     }
 
@@ -187,10 +187,10 @@ impl ModoTema {
 
     pub fn nome(self) -> &'static str {
         match self {
-            ModoTema::Sistema => "Sistema",
-            ModoTema::Escuro => "Escuro",
-            ModoTema::Claro => "Claro",
-            ModoTema::Preto => "Preto",
+            ModoTema::Sistema => tr!("Sistema"),
+            ModoTema::Escuro => tr!("Escuro"),
+            ModoTema::Claro => tr!("Claro"),
+            ModoTema::Preto => tr!("Preto"),
         }
     }
 
@@ -771,12 +771,12 @@ impl Casca {
             player.definir_dispositivo(Some(cfg.audio.dispositivo.clone()));
         }
         crate::config_ui::aplicar_audio(&player, &cfg.audio);
-        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder("Procurar uma configuração"));
+        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Procurar uma configuração")));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
         let esteira = crate::esteira_ui::EsteiraUi::novo();
 
-        let paleta = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar ações, telas e faixas…"));
+        let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 this.atualizar_paleta(cx);
@@ -784,10 +784,10 @@ impl Casca {
             }
         });
 
-        let filtro = cx.new(|cx| InputState::new(window, cx).placeholder("Filtrar"));
-        let busca = cx.new(|cx| InputState::new(window, cx).placeholder("O que você quer ouvir?"));
+        let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
+        let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
         let ocultas_cfg: std::collections::HashSet<String> = motor.config().interface.faixas_ocultas.iter().cloned().collect();
-        let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder("Buscar neste artista"));
+        let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar neste artista")));
         let assinatura_busca = cx.subscribe_in(&busca, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 cx.notify();
@@ -801,7 +801,7 @@ impl Casca {
             }
         });
         let capas_lru = cx.new(|_| CapasLru::novo(320));
-        let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder("Nome"));
+        let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome")));
         // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
         let assinatura_nome = cx.subscribe_in(&nome_lista, window, |this: &mut Self, _, ev: &InputEvent, window, cx| {
             if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
@@ -1082,7 +1082,7 @@ impl Casca {
                             me.menu_do_album(a, 330.0, 250.0);
                         }
                     }
-                    Err(e) => me.avisar(format!("Não consegui montar a coleção: {e}"), true),
+                    Err(e) => me.avisar(trf!("Não consegui montar a coleção: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -1469,11 +1469,11 @@ impl Casca {
     pub fn sincronizar_filtro(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let q = self.filtro_de(self.tela);
         let ph = match self.tela {
-            Tela::Albuns => "Filtrar álbuns",
-            Tela::Artistas => "Filtrar artistas",
-            Tela::Generos => "Filtrar gêneros",
-            Tela::Faixas => "Filtrar faixas",
-            _ => "Filtrar",
+            Tela::Albuns => tr!("Filtrar álbuns"),
+            Tela::Artistas => tr!("Filtrar artistas"),
+            Tela::Generos => tr!("Filtrar gêneros"),
+            Tela::Faixas => tr!("Filtrar faixas"),
+            _ => tr!("Filtrar"),
         };
         self.filtro.update(cx, |s, cx| {
             s.set_placeholder(ph, window, cx);
@@ -1613,7 +1613,7 @@ impl Casca {
                 self.tocar_som(Som::Atencao);
             }
             Acao::TocarEmSeguida(ids) => {
-                let bloco = self.novo_bloco("Tocar a seguir", "list-start");
+                let bloco = self.novo_bloco(tr!("Tocar a seguir"), "list-start");
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
@@ -1623,13 +1623,13 @@ impl Casca {
                 }
                 self.fechar_menu();
                 self.avisar(
-                    format!("{n} {} a seguir", if n == 1 { "faixa toca" } else { "faixas tocam" }),
+                    format!("{n} {} a seguir", if n == 1 { tr!("faixa toca") } else { tr!("faixas tocam") }),
                     false,
                 );
                 self.tocar_som(Som::Enviado);
             }
             Acao::AdicionarAFila(ids) => {
-                let bloco = self.novo_bloco("Postas na fila", "list-end");
+                let bloco = self.novo_bloco(tr!("Postas na fila"), "list-end");
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
@@ -1639,7 +1639,7 @@ impl Casca {
                 }
                 self.fechar_menu();
                 self.avisar(
-                    format!("{n} {} no fim da fila", if n == 1 { "faixa" } else { "faixas" }),
+                    trf!("{n} {a0} no fim da fila", n = n, a0 = if n == 1 { "faixa" } else { "faixas" }),
                     false,
                 );
                 self.tocar_som(Som::Enviado);
@@ -1712,7 +1712,7 @@ impl Casca {
             Acao::Copiar(texto) => {
                 self.fechar_menu();
                 cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto.clone()));
-                self.avisar("Copiado: cole onde quiser compartilhar", false);
+                self.avisar(tr!("Copiado: cole onde quiser compartilhar"), false);
             }
             Acao::SeguirLetra => self.letra_manual_ate = None,
             Acao::Lista(l) => self.executar_lista(l, window, cx),
@@ -1736,7 +1736,7 @@ impl Casca {
             Acao::BoasVindas(passo) => self.passo_boas_vindas(*passo),
             Acao::IrParaTocando => {
                 if self.atual.is_none() {
-                    self.avisar("Nada tocando agora.", false);
+                    self.avisar(tr!("Nada tocando agora."), false);
                 } else if !self.pular_para_tocando() {
                     // fora da lista de faixas, ou filtrada sem ela: vai para a lista inteira
                     self.detalhe = None;
@@ -1765,9 +1765,9 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.audio.exclusivo = e);
                 self.avisar(
                     if e {
-                        "Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos."
+                        tr!("Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos.")
                     } else {
-                        "Modo compartilhado: o Windows mistura o som dos apps."
+                        tr!("Modo compartilhado: o Windows mistura o som dos apps.")
                     },
                     false,
                 );
@@ -1844,10 +1844,10 @@ impl Casca {
             return;
         };
         if v.is_empty() {
-            self.avisar("A coleção está vazia. Adicione uma pasta em Configurações.", true);
+            self.avisar(tr!("A coleção está vazia. Adicione uma pasta em Configurações."), true);
             return;
         }
-        let bloco = self.novo_bloco("Embaralhando a coleção", "shuffle");
+        let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
         self.player.tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
     }
 
@@ -2580,59 +2580,59 @@ impl Casca {
         let mut v = Vec::new();
         let tocando = self.inst.estado == Estado::Tocando;
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: if tocando { "pause" } else { "play" },
-            titulo: if tocando { "Pausar".into() } else { "Tocar".into() },
+            titulo: if tocando { tr!("Pausar").into() } else { tr!("Tocar").into() },
             detalhe: String::new(),
-            atalho: Some("Espaço"),
+            atalho: Some(tr!("Espaço")),
             acao: Acao::TocarPausar,
         });
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: "skip-forward",
-            titulo: "Próxima faixa".into(),
+            titulo: tr!("Próxima faixa").into(),
             detalhe: String::new(),
-            atalho: Some("Ctrl →"),
+            atalho: Some(tr!("Ctrl →")),
             acao: Acao::Proxima,
         });
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: "skip-back",
-            titulo: "Faixa anterior".into(),
+            titulo: tr!("Faixa anterior").into(),
             detalhe: String::new(),
-            atalho: Some("Ctrl ←"),
+            atalho: Some(tr!("Ctrl ←")),
             acao: Acao::Anterior,
         });
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: "shuffle",
-            titulo: "Tocar a coleção no aleatório".into(),
-            detalhe: format!("{} faixas", self.contagens.faixas),
+            titulo: tr!("Tocar a coleção no aleatório").into(),
+            detalhe: trf!("{a0} faixas", a0 = self.contagens.faixas),
             atalho: None,
             acao: Acao::TocarTudo,
         });
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: "shuffle",
             titulo: if self.inst.aleatorio {
-                "Desligar o aleatório".into()
+                tr!("Desligar o aleatório").into()
             } else {
-                "Ligar o aleatório".into()
+                tr!("Ligar o aleatório").into()
             },
             detalhe: String::new(),
-            atalho: Some("Ctrl S"),
+            atalho: Some(tr!("Ctrl S")),
             acao: Acao::AlternarAleatorio,
         });
         v.push(ItemPaleta {
-            secao: "Tocar",
+            secao: tr!("Tocar"),
             icone: "repeat",
-            titulo: "Mudar a repetição".into(),
+            titulo: tr!("Mudar a repetição").into(),
             detalhe: match self.inst.repetir {
-                Repetir::Desligado => "agora: desligada".into(),
-                Repetir::Tudo => "agora: a fila toda".into(),
-                Repetir::Uma => "agora: uma faixa".into(),
+                Repetir::Desligado => tr!("agora: desligada").into(),
+                Repetir::Tudo => tr!("agora: a fila toda").into(),
+                Repetir::Uma => tr!("agora: uma faixa").into(),
             },
-            atalho: Some("Ctrl R"),
+            atalho: Some(tr!("Ctrl R")),
             acao: Acao::CiclarRepetir,
         });
         {
@@ -2640,7 +2640,7 @@ impl Casca {
             let pasta = self.pasta_da_selecao();
             let mut p = |icone, titulo: &str, detalhe: String, acao| {
                 v.push(ItemPaleta {
-                    secao: "Playlists",
+                    secao: tr!("Playlists"),
                     icone,
                     titulo: titulo.into(),
                     detalhe,
@@ -2650,7 +2650,7 @@ impl Casca {
             };
             p(
                 "list-plus",
-                "Nova playlist",
+                tr!("Nova playlist"),
                 String::new(),
                 L::NovaPlaylist {
                     pasta,
@@ -2659,31 +2659,31 @@ impl Casca {
             );
             p(
                 "sparkles",
-                "Nova lista inteligente",
-                "regras que se atualizam sozinhas".into(),
+                tr!("Nova lista inteligente"),
+                tr!("regras que se atualizam sozinhas").into(),
                 L::NovaInteligente { pasta, modelo: None },
             );
             p(
                 "folder-plus",
-                "Nova pasta de playlists",
+                tr!("Nova pasta de playlists"),
                 String::new(),
                 L::NovaPasta { pai: None },
             );
             p(
                 "download",
-                "Importar playlist",
-                "M3U8, XSPF, CSV, JSON, TXT".into(),
+                tr!("Importar playlist"),
+                tr!("M3U8, XSPF, CSV, JSON, TXT").into(),
                 L::Importar,
             );
             p(
                 "upload",
-                "Fazer backup das estrelas e do “amei”",
-                "salva um JSON".into(),
+                tr!("Fazer backup das estrelas e do “amei”"),
+                tr!("salva um JSON").into(),
                 L::ExportarAvaliacoes,
             );
             p(
                 "download",
-                "Restaurar backup das estrelas e do “amei”",
+                tr!("Restaurar backup das estrelas e do “amei”"),
                 String::new(),
                 L::ImportarAvaliacoes,
             );
@@ -2692,7 +2692,7 @@ impl Casca {
             for pl in pls {
                 let n = self.listas.total(pl);
                 v.push(ItemPaleta {
-                    secao: "Playlists",
+                    secao: tr!("Playlists"),
                     icone: if pl.regras.is_empty() { "list-music" } else { "sparkles" },
                     titulo: pl.nome.clone(),
                     detalhe: crate::listas::plural_faixas(n),
@@ -2708,7 +2708,7 @@ impl Casca {
             let cred_lb = c.listenbrainz.ligado && !c.listenbrainz.usuario.is_empty();
             let mut p = |icone, titulo: String, detalhe: String, acao| {
                 v.push(ItemPaleta {
-                    secao: "Serviços",
+                    secao: tr!("Serviços"),
                     icone,
                     titulo,
                     detalhe,
@@ -2718,46 +2718,46 @@ impl Casca {
             };
             p(
                 "plug",
-                "Serviços e integração".into(),
-                "Last.fm, ListenBrainz, Discord, downloads, Windows".into(),
+                tr!("Serviços e integração").into(),
+                tr!("Last.fm, ListenBrainz, Discord, downloads, Windows").into(),
                 S::Painel,
             );
             if cred_lfm {
                 p(
                     "log-out",
-                    "Sair do Last.fm".into(),
+                    tr!("Sair do Last.fm").into(),
                     c.lastfm.usuario.clone(),
                     S::Desconectar("lastfm"),
                 );
             } else {
                 p(
                     "radio",
-                    "Conectar ao Last.fm".into(),
-                    "scrobbling e “amei”".into(),
+                    tr!("Conectar ao Last.fm").into(),
+                    tr!("scrobbling e “amei”").into(),
                     S::Conectar("lastfm"),
                 );
             }
             if cred_lb {
                 p(
                     "log-out",
-                    "Sair do ListenBrainz".into(),
+                    tr!("Sair do ListenBrainz").into(),
                     c.listenbrainz.usuario.clone(),
                     S::Desconectar("listenbrainz"),
                 );
             } else {
                 p(
                     "headphones",
-                    "Conectar ao ListenBrainz".into(),
-                    "scrobbling aberto".into(),
+                    tr!("Conectar ao ListenBrainz").into(),
+                    tr!("scrobbling aberto").into(),
                     S::Conectar("listenbrainz"),
                 );
             }
             p(
                 "message-circle",
                 if c.discord.ligado {
-                    "Discord: parar de mostrar".into()
+                    tr!("Discord: parar de mostrar").into()
                 } else {
-                    "Discord: mostrar o que está tocando".into()
+                    tr!("Discord: mostrar o que está tocando").into()
                 },
                 String::new(),
                 if c.discord.ligado {
@@ -2766,29 +2766,29 @@ impl Casca {
                     S::Conectar("discord")
                 },
             );
-            let liga = |b: bool| if b { "Desligar" } else { "Ligar" };
+            let liga = |b: bool| if b { tr!("Desligar") } else { tr!("Ligar") };
             p(
                 "text-quote",
-                format!("{} o download de letras", liga(c.servicos.baixar_letras)),
-                "LRCLIB".into(),
+                trf!("{a0} o download de letras", a0 = liga(c.servicos.baixar_letras)),
+                tr!("LRCLIB").into(),
                 S::Alternar(Opcao::Letras),
             );
             p(
                 "image",
-                format!("{} fotos e resumos de artistas", liga(c.servicos.imagens_de_artistas)),
-                "Wikipédia e Wikimedia Commons".into(),
+                trf!("{a0} fotos e resumos de artistas", a0 = liga(c.servicos.imagens_de_artistas)),
+                tr!("Wikipédia e Wikimedia Commons").into(),
                 S::Alternar(Opcao::Artistas),
             );
             p(
                 "app-window",
-                format!("{} o ícone na área de notificação", liga(c.sistema.icone_na_bandeja)),
+                trf!("{a0} o ícone na área de notificação", a0 = liga(c.sistema.icone_na_bandeja)),
                 String::new(),
                 S::Alternar(Opcao::Icone),
             );
         }
         for tl in Tela::TODAS {
             v.push(ItemPaleta {
-                secao: "Ir para",
+                secao: tr!("Ir para"),
                 icone: tl.icone(),
                 titulo: tl.nome().into(),
                 detalhe: String::new(),
@@ -2798,15 +2798,15 @@ impl Casca {
         }
         for m in ModoTema::TODOS {
             v.push(ItemPaleta {
-                secao: "Aparência",
+                secao: tr!("Aparência"),
                 icone: match m {
                     ModoTema::Claro => "sun",
                     ModoTema::Sistema => "contrast",
                     _ => "moon",
                 },
-                titulo: format!("Tema: {}", m.nome()),
+                titulo: trf!("Tema: {a0}", a0 = m.nome()),
                 detalhe: if m == self.modo_tema {
-                    "em uso".into()
+                    tr!("em uso").into()
                 } else {
                     String::new()
                 },
@@ -2816,50 +2816,50 @@ impl Casca {
         }
         let liga = |b: bool| if b { "ligado" } else { "desligado" };
         v.push(ItemPaleta {
-            secao: "Aparência",
+            secao: tr!("Aparência"),
             icone: "palette",
-            titulo: "Cor da capa no app".into(),
+            titulo: tr!("Cor da capa no app").into(),
             detalhe: liga(self.cor_da_capa).into(),
             atalho: None,
             acao: Acao::AlternarCorDaCapa,
         });
         v.push(ItemPaleta {
-            secao: "Aparência",
+            secao: tr!("Aparência"),
             icone: "sparkles",
-            titulo: "Reduzir movimento".into(),
+            titulo: tr!("Reduzir movimento").into(),
             detalhe: liga(self.reduzido).into(),
             atalho: None,
             acao: Acao::AlternarMovimento,
         });
         v.push(ItemPaleta {
-            secao: "Aparência",
+            secao: tr!("Aparência"),
             icone: if self.sons_ligados { "bell" } else { "bell-off" },
-            titulo: "Sons da interface".into(),
+            titulo: tr!("Sons da interface").into(),
             detalhe: liga(self.sons_ligados).into(),
             atalho: None,
             acao: Acao::AlternarSons,
         });
         v.push(ItemPaleta {
-            secao: "Saída de áudio",
+            secao: tr!("Saída de áudio"),
             icone: "shield-check",
-            titulo: "Modo exclusivo (bit-perfect)".into(),
+            titulo: tr!("Modo exclusivo (bit-perfect)").into(),
             detalhe: liga(self.inst.exclusivo).into(),
             atalho: None,
             acao: Acao::AlternarExclusivo,
         });
         v.push(ItemPaleta {
-            secao: "Saída de áudio",
+            secao: tr!("Saída de áudio"),
             icone: "audio-waveform",
-            titulo: "Manter a taxa entre faixas".into(),
+            titulo: tr!("Manter a taxa entre faixas").into(),
             detalhe: liga(self.inst.manter_taxa).into(),
             atalho: None,
             acao: Acao::AlternarManterTaxa,
         });
         for s in Som::TODOS {
             v.push(ItemPaleta {
-                secao: "Sons",
+                secao: tr!("Sons"),
                 icone: "bell",
-                titulo: format!("Ouvir o som \u{201c}{}\u{201d}", s.nome()),
+                titulo: trf!("Ouvir o som “{a0}”", a0 = s.nome()),
                 detalhe: String::new(),
                 atalho: None,
                 acao: Acao::TestarSom(s),
@@ -2905,7 +2905,7 @@ impl Casca {
                     .collect::<Vec<_>>()
                     .join(" · ");
                 itens.push(ItemPaleta {
-                    secao: "Faixas",
+                    secao: tr!("Faixas"),
                     icone: "list-music",
                     titulo: if a.titulo.is_empty() {
                         a.caminho.rsplit(['/', '\\']).next().unwrap_or("").to_owned()
@@ -2936,7 +2936,7 @@ impl Casca {
                         .collect::<Vec<_>>()
                         .join(" · ");
                     itens.push(ItemPaleta {
-                        secao: "Faixas",
+                        secao: tr!("Faixas"),
                         icone: "list-music",
                         titulo: if f.titulo.is_empty() {
                             f.caminho.rsplit(['/', '\\']).next().unwrap_or("").to_owned()

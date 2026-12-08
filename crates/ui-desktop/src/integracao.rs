@@ -167,9 +167,9 @@ impl Casca {
                     );
                     self.avisar(
                         if amada {
-                            format!("“{}” saiu de Amei", a.titulo)
+                            trf!("“{a0}” saiu de Amei", a0 = a.titulo)
                         } else {
-                            format!("“{}” em Amei", a.titulo)
+                            trf!("“{a0}” em Amei", a0 = a.titulo)
                         },
                         false,
                     );
@@ -200,7 +200,7 @@ impl Casca {
                 // ao abrir, só guarda (o painel mostra); avisa quando o usuário acabou de ligá-los
                 if std::mem::take(&mut self.avisar_atalhos) {
                     self.avisar(
-                        format!("Estes atalhos já são de outro programa: {}", v.join(", ")),
+                        trf!("Estes atalhos já são de outro programa: {a0}", a0 = v.join(", ")),
                         true,
                     );
                 }
@@ -298,10 +298,10 @@ impl Casca {
             }
             Event::ServiceStatus { service, ok, message } => {
                 let nome = match service.as_str() {
-                    "lastfm" => "Last.fm",
-                    "listenbrainz" => "ListenBrainz",
-                    "discord" => "Discord",
-                    _ => "Serviço",
+                    "lastfm" => tr!("Last.fm"),
+                    "listenbrainz" => tr!("ListenBrainz"),
+                    "discord" => tr!("Discord"),
+                    _ => tr!("Serviço"),
                 };
                 if ok {
                     if service != "discord" {

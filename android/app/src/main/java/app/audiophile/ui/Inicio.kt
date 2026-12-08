@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import app.audiophile.trChave
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,18 +47,18 @@ import java.util.Calendar
 
 private fun saudacao(): String =
     when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
-        in 5..11 -> "Bom dia"
-        in 12..17 -> "Boa tarde"
-        else -> "Boa noite"
+        in 5..11 -> tr("Bom dia")
+        in 12..17 -> tr("Boa tarde")
+        else -> tr("Boa noite")
     }
 
 /** As seções fixas do Início, na ordem padrão (R7.4); o usuário reordena, esconde e põe da biblioteca (`pl:`, `ge:`, `ar:`). */
 val PADRAO_INICIO = listOf("atalhos", "recentes", "do_pc", "seu_ano", "playlists", "adicionados", "artistas", "mais_tocados", "redescobrir", "hires", "generos", "resumo")
 
 private val NOMES_INICIO = mapOf(
-    "atalhos" to "Atalhos", "recentes" to "Tocados recentemente", "do_pc" to "Chegou do PC", "seu_ano" to "Seu ano em música",
-    "playlists" to "Suas playlists", "adicionados" to "Adicionados recentemente", "artistas" to "Seus artistas", "mais_tocados" to "Mais tocados",
-    "redescobrir" to "Para redescobrir", "hires" to "Em alta resolução", "generos" to "Mais dos seus gêneros", "resumo" to "Números da coleção",
+    "atalhos" to trChave("Atalhos"), "recentes" to trChave("Tocados recentemente"), "do_pc" to trChave("Chegou do PC"), "seu_ano" to trChave("Seu ano em música"),
+    "playlists" to trChave("Suas playlists"), "adicionados" to trChave("Adicionados recentemente"), "artistas" to trChave("Seus artistas"), "mais_tocados" to trChave("Mais tocados"),
+    "redescobrir" to trChave("Para redescobrir"), "hires" to trChave("Em alta resolução"), "generos" to trChave("Mais dos seus gêneros"), "resumo" to trChave("Números da coleção"),
 )
 
 /** A ordem guardada completada com as seções padrão que faltam (perto de onde ficam na ordem padrão). */
@@ -79,9 +82,9 @@ private fun filtroAceita(f: String, k: String) =
 
 private fun nomeSecao(c: Colecao, k: String): String =
     when {
-        k.startsWith("pl:") -> estado.playlists.firstOrNull { it.id.toString() == k.drop(3) }?.nome ?: "Playlist"
+        k.startsWith("pl:") -> estado.playlists.firstOrNull { it.id.toString() == k.drop(3) }?.nome ?: tr("Playlist")
         k.startsWith("ge:") || k.startsWith("ar:") -> k.drop(3)
-        else -> NOMES_INICIO[k] ?: k
+        else -> NOMES_INICIO[k]?.let { tr(it) } ?: k
     }
 
 @Composable
@@ -102,8 +105,8 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 ) {
                     Texto(saudacao(), Tokens.tipoTitle1, modifier = Modifier.weight(1f))
                     SeloPc(nav)
-                    BotaoIcone(Icones.slidersHorizontal, "Personalizar o Início") { personalizar = true }
-                    BotaoIcone(Icones.settings, "Configurações") { nav.abrir(Tela.Configuracoes) }
+                    BotaoIcone(Icones.slidersHorizontal, tr("Personalizar o Início")) { personalizar = true }
+                    BotaoIcone(Icones.settings, tr("Configurações")) { nav.abrir(Tela.Configuracoes) }
                 }
             }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
@@ -113,7 +116,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             }
             item(key = "pilulas") {
                 LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x2), modifier = Modifier.padding(top = Tokens.x2)) {
-                    items(listOf("tudo" to "Tudo", "albuns" to "Álbuns", "artistas" to "Artistas", "playlists" to "Playlists")) { (k, nome) -> Chip(nome, filtro == k) { filtro = k } }
+                    items(listOf("tudo" to tr("Tudo"), "albuns" to tr("Álbuns"), "artistas" to tr("Artistas"), "playlists" to tr("Playlists"))) { (k, nome) -> Chip(nome, filtro == k) { filtro = k } }
                 }
             }
             val segurar = { k: String -> { menuSecao = k } }
@@ -123,7 +126,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             }
             item(key = "personalizar") {
                 Row(Modifier.fillMaxWidth().padding(top = Tokens.x6), horizontalArrangement = Arrangement.Center) {
-                    Chip("Personalizar o Início", false) { personalizar = true }
+                    Chip(tr("Personalizar o Início"), false) { personalizar = true }
                 }
             }
         }
@@ -132,10 +135,10 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     menuSecao?.let { k ->
         Folha({ menuSecao = null }) {
             Texto(nomeSecao(c, k), Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
-            LinhaMenu(Icones.pin, "Pôr no topo") { p.inicioOrdem = listOf(k) + ordem.filter { it != k }; menuSecao = null }
-            LinhaMenu(Icones.eyeOff, "Esconder do Início") { p.inicioOcultas = p.inicioOcultas + k; menuSecao = null }
-            if (':' in k) LinhaMenu(Icones.x, "Tirar do Início") { p.inicioOrdem = ordem.filter { it != k }; menuSecao = null }
-            LinhaMenu(Icones.slidersHorizontal, "Personalizar o Início") { menuSecao = null; personalizar = true }
+            LinhaMenu(Icones.pin, tr("Pôr no topo")) { p.inicioOrdem = listOf(k) + ordem.filter { it != k }; menuSecao = null }
+            LinhaMenu(Icones.eyeOff, tr("Esconder do Início")) { p.inicioOcultas = p.inicioOcultas + k; menuSecao = null }
+            if (':' in k) LinhaMenu(Icones.x, tr("Tirar do Início")) { p.inicioOrdem = ordem.filter { it != k }; menuSecao = null }
+            LinhaMenu(Icones.slidersHorizontal, tr("Personalizar o Início")) { menuSecao = null; personalizar = true }
         }
     }
 }
@@ -143,33 +146,33 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
 private fun LazyListScope.secaoInicio(c: Colecao, nav: Navegacao, k: String, segurar: () -> Unit) {
     when {
         k == "atalhos" -> item(key = "atalhos") { Atalhos(c, nav) }
-        k == "recentes" -> prateleira("Tocados recentemente", c.albunsRecentes.take(12), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "recentes" -> prateleira(tr("Tocados recentemente"), c.albunsRecentes.take(12), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
         k == "do_pc" -> {
             val doPc = c.albunsNovos.filter { c.albuns[it].faixas.firstOrNull()?.let { f -> c.faixas[f.toInt()].caminho.startsWith(estado.pastaSync) } == true }
-            prateleira("Chegou do PC", doPc.take(16), segurar) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
+            prateleira(tr("Chegou do PC"), doPc.take(16), segurar) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
         }
         k == "seu_ano" -> item(key = "seu-ano") { CartaoSeuAno(nav) }
         k == "playlists" -> {
             val pls = estado.playlists
             if (pls.isNotEmpty()) {
-                prateleira("Suas playlists", pls.indices.take(16).toList(), segurar) { i ->
+                prateleira(tr("Suas playlists"), pls.indices.take(16).toList(), segurar) { i ->
                     val pl = pls[i]
                     CartaoPlaylist(c, pl.nome, pl.faixas, 140.dp) { nav.abrir(Tela.Playlist(pl.id)) }
                 }
             }
         }
-        k == "adicionados" -> prateleira("Adicionados recentemente", c.albunsNovos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-        k == "artistas" -> prateleira("Seus artistas", c.artistasPrincipais.take(16), segurar) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
-        k == "mais_tocados" -> prateleira("Mais tocados", c.albunsMaisTocados.take(16), segurar) {
-            CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), "vez", "vezes")) { nav.abrir(Tela.Album(it)) }
+        k == "adicionados" -> prateleira(tr("Adicionados recentemente"), c.albunsNovos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "artistas" -> prateleira(tr("Seus artistas"), c.artistasPrincipais.take(16), segurar) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
+        k == "mais_tocados" -> prateleira(tr("Mais tocados"), c.albunsMaisTocados.take(16), segurar) {
+            CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), tr("vez"), tr("vezes"))) { nav.abrir(Tela.Album(it)) }
         }
-        k == "redescobrir" -> prateleira("Para redescobrir", c.albunsEsquecidos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-        k == "hires" -> prateleira("Em alta resolução", c.albunsHiRes.take(16), segurar) { CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) } }
+        k == "redescobrir" -> prateleira(tr("Para redescobrir"), c.albunsEsquecidos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "hires" -> prateleira(tr("Em alta resolução"), c.albunsHiRes.take(16), segurar) { CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) } }
         k == "generos" -> for (g in c.generosMaisOuvidos.take(3)) {
             // uma prateleira por gênero, dos três que você mais ouve
             val nome = c.info.generos[g].nome
             val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct().sortedByDescending { c.albuns[it].tocadas }
-            prateleira("Mais de $nome", albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            prateleira(trf("Mais de {nome}", "nome" to nome), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
         }
         k == "resumo" -> item(key = "resumo") { Resumo(c) }
         k.startsWith("pl:") -> {
@@ -197,10 +200,10 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
     var adicionar by remember { mutableStateOf(false) }
     Folha(aoFechar, cheia = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
-            Texto("Personalizar o Início", Tokens.tipoTitle2, modifier = Modifier.weight(1f))
-            Chip("Pronto", true, aoFechar)
+            Texto(tr("Personalizar o Início"), Tokens.tipoTitle2, modifier = Modifier.weight(1f))
+            Chip(tr("Pronto"), true, aoFechar)
         }
-        Texto("Toque para mostrar ou esconder; as setas mudam a ordem.", Tokens.tipoCaption, cores.textMuted, modifier = Modifier.padding(horizontal = Tokens.x4))
+        Texto(tr("Toque para mostrar ou esconder; as setas mudam a ordem."), Tokens.tipoCaption, cores.textMuted, modifier = Modifier.padding(horizontal = Tokens.x4))
         Spacer(Modifier.height(Tokens.x2))
         val ordem = ordemInicio(p.inicioOrdem)
         LazyColumn(Modifier.weight(1f, fill = false)) {
@@ -208,23 +211,23 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
                 val k = ordem[n]
                 val visivel = k !in p.inicioOcultas
                 Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (visivel) Icones.eye else Icones.eyeOff, null, Modifier.size(20.dp).toque(0.9f, if (visivel) "Esconder" else "Mostrar") {
+                    Icon(if (visivel) Icones.eye else Icones.eyeOff, null, Modifier.size(20.dp).toque(0.9f, if (visivel) tr("Esconder") else tr("Mostrar")) {
                         p.inicioOcultas = if (visivel) p.inicioOcultas + k else p.inicioOcultas - k
                     }, tint = if (visivel) acento else cores.textFaint)
                     Spacer(Modifier.width(Tokens.x3))
                     Texto(nomeSecao(c, k), Tokens.tipoBody, if (visivel) cores.text else cores.textFaint, modifier = Modifier.weight(1f))
-                    if (n > 0) BotaoIcone(Icones.chevronUp, "Subir", cores.textMuted, 20.dp) {
+                    if (n > 0) BotaoIcone(Icones.chevronUp, tr("Subir"), cores.textMuted, 20.dp) {
                         val l = ordem.toMutableList(); l.add(n - 1, l.removeAt(n)); p.inicioOrdem = l
                     }
-                    if (n < ordem.lastIndex) BotaoIcone(Icones.chevronDown, "Descer", cores.textMuted, 20.dp) {
+                    if (n < ordem.lastIndex) BotaoIcone(Icones.chevronDown, tr("Descer"), cores.textMuted, 20.dp) {
                         val l = ordem.toMutableList(); l.add(n + 1, l.removeAt(n)); p.inicioOrdem = l
                     }
-                    if (':' in k) BotaoIcone(Icones.x, "Tirar", cores.textMuted, 20.dp) { p.inicioOrdem = ordem.filter { it != k } }
+                    if (':' in k) BotaoIcone(Icones.x, tr("Tirar"), cores.textMuted, 20.dp) { p.inicioOrdem = ordem.filter { it != k } }
                 }
             }
         }
         Row(Modifier.fillMaxWidth().padding(Tokens.x4), horizontalArrangement = Arrangement.Center) {
-            Chip("+ Adicionar da biblioteca", false) { adicionar = true }
+            Chip(tr("+ Adicionar da biblioteca"), false) { adicionar = true }
         }
     }
     if (adicionar) {
@@ -235,8 +238,8 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
             c.artistasPrincipais.take(10).forEach { add(Triple("ar:${c.info.artistas[it].nome}", c.info.artistas[it].nome, Icones.userRound)) }
         }.filter { it.first !in ordem }
         Folha({ adicionar = false }) {
-            Texto("Adicionar ao Início", Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
-            if (opcoes.isEmpty()) Texto("Tudo da biblioteca já está no Início.", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4))
+            Texto(tr("Adicionar ao Início"), Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+            if (opcoes.isEmpty()) Texto(tr("Tudo da biblioteca já está no Início."), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4))
             LazyColumn {
                 items(opcoes.size) { i ->
                     val (k, nome, icone) = opcoes[i]
@@ -263,7 +266,7 @@ private fun Atalhos(c: Colecao, nav: Navegacao) {
     val albuns = (c.albunsRecentes + c.albunsNovos).distinct().take(if (c.amadas.isEmpty()) 8 else 7)
     data class Item(val titulo: String, val capa: String?, val amadas: Boolean, val abrir: () -> Unit)
     val itens = buildList {
-        if (c.amadas.isNotEmpty()) add(Item("Faixas amadas", null, true) { nav.abrir(Tela.Amadas) })
+        if (c.amadas.isNotEmpty()) add(Item(tr("Faixas amadas"), null, true) { nav.abrir(Tela.Amadas) })
         albuns.forEach { i -> add(Item(c.albuns[i].titulo, c.albuns[i].capa, false) { nav.abrir(Tela.Album(i)) }) }
     }
     Column(Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x3), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
@@ -301,12 +304,12 @@ private fun Resumo(c: Colecao) {
     val hiRes = c.albunsHiRes.size
     Column(Modifier.fillMaxWidth().padding(Tokens.x4).padding(top = Tokens.x6), horizontalAlignment = Alignment.CenterHorizontally) {
         Texto(
-            "${plural(c.albuns.size, "álbum", "álbuns")} · ${plural(c.faixas.size, "faixa", "faixas")} · ${duracaoLonga(c.duracaoTotalMs)}",
+            "${plural(c.albuns.size, tr("álbum"), tr("álbuns"))} · ${plural(c.faixas.size, tr("faixa"), tr("faixas"))} · ${duracaoLonga(c.duracaoTotalMs)}",
             Tokens.tipoCaption,
             cores.textFaint,
             numeros = true,
         )
-        if (hiRes > 0) Texto("$hiRes em alta resolução · tudo no aparelho, sem internet", Tokens.tipoCaption, cores.textFaint)
+        if (hiRes > 0) Texto(trf("{hiRes} em alta resolução · tudo no aparelho, sem internet", "hiRes" to hiRes), Tokens.tipoCaption, cores.textFaint)
     }
 }
 
@@ -314,7 +317,7 @@ private fun Resumo(c: Colecao) {
 fun Varrendo() {
     val v = estado.varredura ?: return
     val texto =
-        if (v.total > 0) "Lendo a sua música · ${v.feitos} de ${v.total}" else "Procurando música no aparelho…"
+        if (v.total > 0) trf("Lendo a sua música · {feitos} de {total}", "feitos" to v.feitos, "total" to v.total) else tr("Procurando música no aparelho…")
     Column(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x3)) {
         Texto(texto, Tokens.tipoCaption, cores.textMuted, numeros = true)
         Spacer(Modifier.height(Tokens.x2))
@@ -330,16 +333,16 @@ fun SemMusica() {
     if (!estado.permissao) {
         Vazio(
             Icones.music,
-            "Sua música, sem anúncios e sem internet",
-            "O Audiophile toca os arquivos que estão no aparelho, na qualidade original. Deixe ele ler a pasta Música.",
-            "Permitir acesso",
+            tr("Sua música, sem anúncios e sem internet"),
+            tr("O Audiophile toca os arquivos que estão no aparelho, na qualidade original. Deixe ele ler a pasta Música."),
+            tr("Permitir acesso"),
         ) { estado.pedirPermissao() }
     } else if (estado.varredura == null) {
         Vazio(
             Icones.folderOpen,
-            "Nenhuma música por aqui ainda",
-            "Copie músicas para a pasta Música do aparelho, ou pareie com o PC para trazer a sua coleção.",
-            "Procurar de novo",
+            tr("Nenhuma música por aqui ainda"),
+            tr("Copie músicas para a pasta Música do aparelho, ou pareie com o PC para trazer a sua coleção."),
+            tr("Procurar de novo"),
         ) { estado.varrer() }
     }
 }
@@ -355,8 +358,8 @@ private fun SeloPc(nav: Navegacao) {
             app.audiophile.Ligacao.Pendente, app.audiophile.Ligacao.Conectando -> Tokens.tomWarn
             else -> Tokens.tomError
         }
-    Box(Modifier.size(Tokens.alvoMin).toque(0.9f, "PC: ${pc.ligacao.rotulo}") { nav.irPc() }, contentAlignment = Alignment.Center) {
-        Icon(Icones.monitor, "PC: ${pc.ligacao.rotulo}", Modifier.size(22.dp), tint = cores.text)
+    Box(Modifier.size(Tokens.alvoMin).toque(0.9f, trf("PC: {rotulo}", "rotulo" to pc.ligacao.rotulo)) { nav.irPc() }, contentAlignment = Alignment.Center) {
+        Icon(Icones.monitor, trf("PC: {rotulo}", "rotulo" to pc.ligacao.rotulo), Modifier.size(22.dp), tint = cores.text)
         Box(Modifier.align(Alignment.TopEnd).padding(top = 12.dp, end = 10.dp).size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(cor))
     }
 }
@@ -369,13 +372,13 @@ private fun CartaoSeuAno(nav: Navegacao) {
         Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x6).fillMaxWidth().height(88.dp)
             .clip(RoundedCornerShape(Tokens.raioCard))
             .background(Brush.linearGradient(listOf(acento, acento.copy(alpha = 0.35f), cores.surfaceRaised)))
-            .toque(0.98f, "Abrir suas estatísticas") { nav.abrir(Tela.Estatisticas) }
+            .toque(0.98f, tr("Abrir suas estatísticas")) { nav.abrir(Tela.Estatisticas) }
             .padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Texto("Seu $ano em música", Tokens.tipoHeadline, androidx.compose.ui.graphics.Color.White)
-            Texto("O que, quanto e quando você ouviu", Tokens.tipoCaption, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f))
+            Texto(trf("Seu {ano} em música", "ano" to ano), Tokens.tipoHeadline, androidx.compose.ui.graphics.Color.White)
+            Texto(tr("O que, quanto e quando você ouviu"), Tokens.tipoCaption, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f))
         }
         Icon(Icones.chartBar, null, Modifier.size(28.dp), tint = androidx.compose.ui.graphics.Color.White)
     }

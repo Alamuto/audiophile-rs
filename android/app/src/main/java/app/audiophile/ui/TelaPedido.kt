@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,7 +63,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                 p = it
                 erro = null
             }
-            r.onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: "O PC não respondeu" }
+            r.onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu") }
             val est = p?.optString("state")
             delay(if (est == "buscando" || est == "baixando") 1500 else 4000)
         }
@@ -75,12 +77,12 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
-                Texto("Pedido", Tokens.tipoHeadline)
+                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
+                Texto(tr("Pedido"), Tokens.tipoHeadline)
             }
         }
         if (x == null) {
-            item(key = "carregando") { Texto(erro ?: "Lendo o pedido no PC…", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
+            item(key = "carregando") { Texto(erro ?: tr("Lendo o pedido no PC…"), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
             return@LazyColumn
         }
         item(key = "cabeca") {
@@ -91,14 +93,14 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                     Box(Modifier.size(10.dp).clip(CircleShape).background(cor))
                     Spacer(Modifier.width(Tokens.x2))
                     Texto(x.optString("label"), Tokens.tipoCallout, cor, peso = 600)
-                    if (est == "buscando") Texto(" · procurando no Soulseek", Tokens.tipoCallout, cores.textMuted)
+                    if (est == "buscando") Texto(tr(" · procurando no Soulseek"), Tokens.tipoCallout, cores.textMuted)
                 }
                 x.optString("error").takeIf { it.isNotBlank() && it != "null" }?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 4, modifier = Modifier.padding(top = Tokens.x2)) }
                 x.optJSONObject("quality_warning")?.let { q ->
                     Row(Modifier.padding(top = Tokens.x3).clip(RoundedCornerShape(Tokens.raioSmall)).background(Tokens.tomWarn.copy(alpha = 0.15f)).padding(Tokens.x3), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icones.circleAlert, null, Modifier.size(18.dp), tint = Tokens.tomWarn)
                         Spacer(Modifier.width(Tokens.x2))
-                        Texto(q.optString("label").ifBlank { "Qualidade suspeita no espectro" }, Tokens.tipoCaption, linhas = 3)
+                        Texto(q.optString("label").ifBlank { tr("Qualidade suspeita no espectro") }, Tokens.tipoCaption, linhas = 3)
                     }
                 }
                 x.optJSONObject("progress")?.let { g ->
@@ -106,7 +108,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                     Spacer(Modifier.height(Tokens.x3))
                     val vel = g.optLong("speed")
                     Texto(
-                        "${g.optInt("files_done")} de ${g.optInt("files")} arquivos · ${"%.1f".format(g.optLong("bytes") / 1_048_576.0)} de ${"%.1f".format(total / 1_048_576.0)} MB" +
+                        trf("{a} de {b} arquivos", "a" to g.optInt("files_done"), "b" to g.optInt("files")) + " · ${"%.1f".format(g.optLong("bytes") / 1_048_576.0)} de ${"%.1f".format(total / 1_048_576.0)} MB" +
                             (if (vel > 0) " · ${"%.0f".format(vel / 1024.0)} KB/s" else ""),
                         Tokens.tipoCaption,
                         cores.textMuted,
@@ -120,24 +122,24 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
         }
         item(key = "acoes") {
             Row(Modifier.padding(Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-                if (est !in finais) Chip("Cancelar", false) { pc.acaoPedido("cancelar", id, "Pedido cancelado") }
-                if (est in setOf("erro", "sem_resultado", "cancelado")) Chip("Tentar de novo", true) { pc.acaoPedido("tentar_de_novo", id, "Tentando de novo") }
-                if (est == "quarentena") Chip("Aceitar assim mesmo", true) { pc.acaoPedido("aceitar_quarentena", id, "Aceito") }
-                if (est == "sem_resultado") Chip("Lista de desejos", false) { pc.acaoPedido("para_wishlist", id, "Na lista de desejos: o PC tenta de tempos em tempos") }
-                if (est in setOf("baixando", "na_fila")) Chip("Trocar a fonte", false) { pc.acaoPedido("trocar_fonte", id, "Procurando outra fonte") }
+                if (est !in finais) Chip(tr("Cancelar"), false) { pc.acaoPedido("cancelar", id, tr("Pedido cancelado")) }
+                if (est in setOf("erro", "sem_resultado", "cancelado")) Chip(tr("Tentar de novo"), true) { pc.acaoPedido("tentar_de_novo", id, tr("Tentando de novo")) }
+                if (est == "quarentena") Chip(tr("Aceitar assim mesmo"), true) { pc.acaoPedido("aceitar_quarentena", id, tr("Aceito")) }
+                if (est == "sem_resultado") Chip(tr("Lista de desejos"), false) { pc.acaoPedido("para_wishlist", id, tr("Na lista de desejos: o PC tenta de tempos em tempos")) }
+                if (est in setOf("baixando", "na_fila")) Chip(tr("Trocar a fonte"), false) { pc.acaoPedido("trocar_fonte", id, tr("Procurando outra fonte")) }
             }
         }
         if (candidatos.isNotEmpty()) {
             item(key = "cand-t") {
                 Texto(
-                    if (est == "escolhendo" || est == "buscando") "Escolha a fonte" else "Fontes encontradas",
+                    if (est == "escolhendo" || est == "buscando") tr("Escolha a fonte") else tr("Fontes encontradas"),
                     Tokens.tipoTitle2,
                     modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x2, bottom = Tokens.x2),
                 )
             }
             items(candidatos, key = { "c" + it.optString("id") }) { k -> Candidato(k, est == "escolhendo" || est == "buscando") { pc.escolher(id, k.optString("id")) } }
         } else if (est == "buscando") {
-            item(key = "procurando") { Texto("Os resultados aparecem aqui conforme chegam.", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
+            item(key = "procurando") { Texto(tr("Os resultados aparecem aqui conforme chegam."), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
         }
     }
 }
@@ -148,7 +150,7 @@ private fun Candidato(k: JSONObject, escolher: Boolean, aoEscolher: () -> Unit) 
     val corConf = when (conf) { "alta" -> Tokens.tomOk; "media" -> Tokens.tomWarn; else -> Tokens.tomError }
     Column(
         Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x1).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)
-            .then(if (escolher) Modifier.toque(0.98f, "Escolher esta fonte", acao = aoEscolher) else Modifier)
+            .then(if (escolher) Modifier.toque(0.98f, tr("Escolher esta fonte"), acao = aoEscolher) else Modifier)
             .padding(Tokens.x3)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -159,7 +161,7 @@ private fun Candidato(k: JSONObject, escolher: Boolean, aoEscolher: () -> Unit) 
             }
             Column(horizontalAlignment = Alignment.End) {
                 Texto("%.0f".format(k.optDouble("nota", 0.0)), Tokens.tipoTitle2, acento, numeros = true)
-                Texto("confiança $conf", Tokens.tipoMicro, corConf)
+                Texto(trf("confiança {conf}", "conf" to conf), Tokens.tipoMicro, corConf)
             }
         }
         Spacer(Modifier.height(Tokens.x2))
@@ -170,13 +172,13 @@ private fun Candidato(k: JSONObject, escolher: Boolean, aoEscolher: () -> Unit) 
             Etiqueta(q, destaque = bits > 16)
             val f = k.optInt("faixas")
             val esp = k.optInt("faixas_esperadas")
-            Texto(if (esp > 0) "$f de $esp faixas" else plural(f, "faixa", "faixas"), Tokens.tipoCaption, cores.textMuted, numeros = true)
+            Texto(if (esp > 0) trf("{f} de {esp} faixas", "f" to f, "esp" to esp) else plural(f, tr("faixa"), tr("faixas")), Tokens.tipoCaption, cores.textMuted, numeros = true)
             Texto("${"%.0f".format(k.optDouble("tamanho_mb", 0.0))} MB", Tokens.tipoCaption, cores.textMuted, numeros = true)
-            if (k.optBoolean("na_colecao")) Etiqueta("já tem")
+            if (k.optBoolean("na_colecao")) Etiqueta(tr("já tem"))
         }
         k.optJSONObject("fonte")?.let { s ->
             Spacer(Modifier.height(Tokens.x1))
-            val vaga = if (s.optBoolean("vaga_livre")) "vaga livre" else "fila ${s.optInt("fila")}"
+            val vaga = if (s.optBoolean("vaga_livre")) tr("vaga livre") else trf("fila {n}", "n" to s.optInt("fila"))
             Texto("${s.optString("usuario")} · $vaga · ${"%.0f".format(s.optDouble("velocidade", 0.0) / 1024)} KB/s", Tokens.tipoMicro, cores.textFaint, numeros = true)
         }
         val avisos = k.optJSONArray("avisos") ?: JSONArray()
@@ -195,20 +197,20 @@ fun TelaFaltando(artista: String, nav: Navegacao, pad: PaddingValues) {
     LaunchedEffect(artista) {
         runCatching { pc.chamar(JSONObject().put("op", "faltando").put("artista", artista)) }
             .onSuccess { r = it }
-            .onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: "O PC não respondeu" }
+            .onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu") }
     }
     val albuns = r?.optJSONArray("albums")?.let { a -> List(a.length()) { a.getJSONObject(it) } }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
-                Texto("O que falta de $artista", Tokens.tipoHeadline)
+                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
+                Texto(trf("O que falta de {artista}", "artista" to artista), Tokens.tipoHeadline)
             }
         }
         when {
             erro != null -> item(key = "erro") { Texto(erro!!, Tokens.tipoCallout, Tokens.tomError, linhas = 3, modifier = Modifier.padding(Tokens.x4)) }
-            albuns == null -> item(key = "carregando") { Texto("O PC está consultando o MusicBrainz…", Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
-            albuns.isEmpty() -> item(key = "nada") { Vazio(Icones.check, "Você tem a discografia toda", "Nenhum álbum de estúdio de $artista falta na coleção do PC.") }
+            albuns == null -> item(key = "carregando") { Texto(tr("O PC está consultando o MusicBrainz…"), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4)) }
+            albuns.isEmpty() -> item(key = "nada") { Vazio(Icones.check, tr("Você tem a discografia toda"), trf("Nenhum álbum de estúdio de {artista} falta na coleção do PC.", "artista" to artista)) }
             else ->
                 items(albuns, key = { "m" + it.optString("mbid") + it.optString("title") }) { a ->
                     Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
@@ -216,7 +218,7 @@ fun TelaFaltando(artista: String, nav: Navegacao, pad: PaddingValues) {
                             Texto(a.optString("title"), Tokens.tipoBody)
                             a.optInt("year").takeIf { it > 0 }?.let { Texto("$it", Tokens.tipoCaption, cores.textMuted) }
                         }
-                        Chip("Pedir", false) { pc.pedir("$artista ${a.optString("title")}", "album") }
+                        Chip(tr("Pedir"), false) { pc.pedir("$artista ${a.optString("title")}", "album") }
                     }
                 }
         }

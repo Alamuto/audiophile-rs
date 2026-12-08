@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -98,7 +99,7 @@ fun BotaoIcone(icone: ImageVector, descricao: String, cor: Color = cores.text, t
 fun BotaoTocar(tocando: Boolean, tamanho: Dp = 56.dp, acao: () -> Unit) {
     val view = LocalView.current
     Box(
-        Modifier.size(tamanho).clip(CircleShape).background(acento).toque(0.92f, if (tocando) "Pausar" else "Tocar") {
+        Modifier.size(tamanho).clip(CircleShape).background(acento).toque(0.92f, if (tocando) tr("Pausar") else tr("Tocar")) {
             view.tato(Tato.Confirmar)
             acao()
         },
@@ -106,7 +107,7 @@ fun BotaoTocar(tocando: Boolean, tamanho: Dp = 56.dp, acao: () -> Unit) {
     ) {
         Icon(
             if (tocando) Icones.pause else Icones.play,
-            if (tocando) "Pausar" else "Tocar",
+            if (tocando) tr("Pausar") else tr("Tocar"),
             Modifier.size(tamanho * 0.42f),
             tint = app.audiophile.tema.LocalPaleta.current.sobreAcento,
         )
@@ -179,7 +180,7 @@ fun LinhaFaixa(
             Texto(f.titulo, Tokens.tipoBody, if (tocando) acento else cores.text)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (f.amada) {
-                    Icon(Icones.heartFill, "Amada", Modifier.size(12.dp), tint = acento)
+                    Icon(Icones.heartFill, tr("Amada"), Modifier.size(12.dp), tint = acento)
                     Spacer(Modifier.width(Tokens.x1))
                 }
                 Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, cores.textMuted)
@@ -187,15 +188,15 @@ fun LinhaFaixa(
         }
         Spacer(Modifier.width(Tokens.x2))
         if (oculta) {
-            Icon(Icones.eyeOff, "Escondida", Modifier.size(14.dp), tint = cores.textFaint)
+            Icon(Icones.eyeOff, tr("Escondida"), Modifier.size(14.dp), tint = cores.textFaint)
             Spacer(Modifier.width(Tokens.x2))
         }
         if (selecionada) {
-            Icon(Icones.check, "Selecionada", Modifier.size(16.dp), tint = acento)
+            Icon(Icones.check, tr("Selecionada"), Modifier.size(16.dp), tint = acento)
             Spacer(Modifier.width(Tokens.x2))
         }
         Texto(duracao(f.duracaoMs.toLong()), Tokens.tipoCaption, cores.textFaint, numeros = true)
-        BotaoIcone(Icones.ellipsis, "Mais ações", cores.textMuted, 18.dp) { acoesDaFaixa(c, i) }
+        BotaoIcone(Icones.ellipsis, tr("Mais ações"), cores.textMuted, 18.dp) { acoesDaFaixa(c, i) }
     }
 }
 
@@ -209,7 +210,7 @@ fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: 
             Capa(a.capa, Modifier.fillMaxWidth().aspectRatio(1f), raio = Tokens.raioMedium)
             if (a.hiRes) {
                 Box(Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xCC000000)).padding(horizontal = 5.dp, vertical = 1.dp)) {
-                    Texto("HI-RES", Tokens.tipoMicro, Color.White)
+                    Texto(tr("HI-RES"), Tokens.tipoMicro, Color.White)
                 }
             }
         }
@@ -226,7 +227,7 @@ fun CartaoArtista(c: Colecao, i: Int, largura: Dp, aoAbrir: () -> Unit) {
         Capa(c.capaDoArtista(a), Modifier.size(largura), redonda = true, icone = Icones.userRound)
         Spacer(Modifier.height(Tokens.x2))
         Texto(a.nome, Tokens.tipoCallout, peso = 600, centro = true)
-        Texto("Artista", Tokens.tipoCaption, cores.textMuted, centro = true)
+        Texto(tr("Artista"), Tokens.tipoCaption, cores.textMuted, centro = true)
     }
 }
 
@@ -320,7 +321,7 @@ fun CartaoPlaylist(c: Colecao, nome: String, caminhos: List<String>, largura: Dp
         CapaPilha(caminhos.size, Modifier.fillMaxWidth().aspectRatio(1f / 1.06f)) { CapaPlaylist(c, caminhos, it) }
         Spacer(Modifier.height(Tokens.x2))
         Texto(nome, Tokens.tipoCallout, peso = 600)
-        Texto("Playlist · ${plural(caminhos.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
+        Texto("Playlist · ${plural(caminhos.size, tr("faixa"), tr("faixas"))}", Tokens.tipoCaption, cores.textMuted)
     }
 }
 

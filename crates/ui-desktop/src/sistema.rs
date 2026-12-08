@@ -52,12 +52,7 @@ pub fn escapar_xml(s: &str) -> String {
 
 /// O XML de uma notificação simples (título e texto), muda: o app já toca o próprio som.
 pub fn xml_aviso(titulo: &str, corpo: &str, alvo: &str) -> String {
-    format!(
-        "<toast launch=\"{}\"><visual><binding template=\"ToastGeneric\"><text>{}</text><text>{}</text></binding></visual><audio silent=\"true\"/></toast>",
-        escapar_xml(alvo),
-        escapar_xml(titulo),
-        escapar_xml(corpo)
-    )
+    trf!("<toast launch=\"{a0}\"><visual><binding template=\"ToastGeneric\"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent=\"true\"/></toast>", a0 = escapar_xml(alvo), a1 = escapar_xml(titulo), a2 = escapar_xml(corpo))
 }
 
 /// A faixa e o estado, para o sistema mostrar.
@@ -722,7 +717,7 @@ mod win {
             ..Default::default()
         };
         let dica: Vec<u16> = if b.dica.is_empty() {
-            "Audiophile".to_owned()
+            tr!("Audiophile").to_owned()
         } else {
             b.dica.clone()
         }
@@ -759,7 +754,7 @@ mod win {
             let mut ocupados = Vec::new();
             for (i, (texto, cmd)) in lista.iter().enumerate() {
                 let Some((mods, vk)) = interpretar_atalho(texto) else {
-                    ocupados.push(format!("{texto} (não entendi)"));
+                    ocupados.push(trf!("{texto} (não entendi)", texto = texto));
                     continue;
                 };
                 let id = 100 + i as i32;
@@ -782,13 +777,13 @@ mod win {
                 let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, PCWSTR(t.as_ptr()));
                 let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
             }
-            let tocar = largo(if b.tocando { "Pausar" } else { "Tocar" });
+            let tocar = largo(if b.tocando { tr!("Pausar") } else { tr!("Tocar") });
             let _ = AppendMenuW(m, MF_STRING, CMD_TOCAR, PCWSTR(tocar.as_ptr()));
-            let _ = AppendMenuW(m, MF_STRING, CMD_PROXIMA, w!("Próxima"));
-            let _ = AppendMenuW(m, MF_STRING, CMD_ANTERIOR, w!("Anterior"));
+            let _ = AppendMenuW(m, MF_STRING, CMD_PROXIMA, &windows::core::HSTRING::from(tr!("Próxima")));
+            let _ = AppendMenuW(m, MF_STRING, CMD_ANTERIOR, &windows::core::HSTRING::from(tr!("Anterior")));
             let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
-            let _ = AppendMenuW(m, MF_STRING, CMD_MOSTRAR, w!("Mostrar o Audiophile"));
-            let _ = AppendMenuW(m, MF_STRING, CMD_SAIR, w!("Sair"));
+            let _ = AppendMenuW(m, MF_STRING, CMD_MOSTRAR, &windows::core::HSTRING::from(tr!("Mostrar o Audiophile")));
+            let _ = AppendMenuW(m, MF_STRING, CMD_SAIR, &windows::core::HSTRING::from(tr!("Sair")));
             let mut p = POINT::default();
             let _ = GetCursorPos(&mut p);
             // sem isto o menu não fecha ao clicar fora (documentado no TrackPopupMenu)
@@ -1275,13 +1270,13 @@ mod win {
 
         fn botoes(e: &Estado) -> [THUMBBUTTON; 3] {
             [
-                botao(ANT, e.icones[0], "Anterior"),
+                botao(ANT, e.icones[0], tr!("Anterior")),
                 if e.tocando {
-                    botao(TOCAR, e.icones[2], "Pausar")
+                    botao(TOCAR, e.icones[2], tr!("Pausar"))
                 } else {
-                    botao(TOCAR, e.icones[1], "Tocar")
+                    botao(TOCAR, e.icones[1], tr!("Tocar"))
                 },
-                botao(PROX, e.icones[3], "Próxima"),
+                botao(PROX, e.icones[3], tr!("Próxima")),
             ]
         }
 

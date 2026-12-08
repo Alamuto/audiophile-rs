@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import app.audiophile.trChave
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,9 +48,17 @@ import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import java.text.Collator
 
-enum class Filtro(val rotulo: String) { Albuns("Álbuns"), Artistas("Artistas"), Faixas("Faixas"), Generos("Gêneros"), Playlists("Playlists") }
+enum class Filtro(val rotuloPt: String) { Albuns(trChave("Álbuns")), Artistas(trChave("Artistas")), Faixas(trChave("Faixas")), Generos(trChave("Gêneros")), Playlists(trChave("Playlists"));
 
-enum class Ordem(val rotulo: String) { Recentes("Recentes"), Adicionados("Adicionados"), Alfabetica("Alfabética"), MaisTocados("Mais tocados") }
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
+
+enum class Ordem(val rotuloPt: String) { Recentes(trChave("Recentes")), Adicionados(trChave("Adicionados")), Alfabetica(trChave("Alfabética")), MaisTocados(trChave("Mais tocados"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 private val alfabeto = Collator.getInstance().apply { strength = Collator.PRIMARY }
 
@@ -140,8 +151,8 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     Icon(Icones.headphones, null, Modifier.size(18.dp), tint = app.audiophile.tema.LocalPaleta.current.sobreAcento)
                 }
                 Spacer(Modifier.width(Tokens.x3))
-                Texto("Sua biblioteca", Tokens.tipoTitle2, modifier = Modifier.weight(1f))
-                BotaoIcone(Icones.refreshCw, "Procurar música nova") {
+                Texto(tr("Sua biblioteca"), Tokens.tipoTitle2, modifier = Modifier.weight(1f))
+                BotaoIcone(Icones.refreshCw, tr("Procurar música nova")) {
                     view.tato(Tato.Confirmar)
                     estado.varrer()
                 }
@@ -163,7 +174,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         item(key = "ordem") {
             Row(Modifier.fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
                 Row(
-                    Modifier.toque(0.95f, "Ordenar") {
+                    Modifier.toque(0.95f, tr("Ordenar")) {
                         view.tato(Tato.Tique)
                         guardarOrdem(filtro, Ordem.entries[(ordem.ordinal + 1) % Ordem.entries.size])
                     }.padding(vertical = Tokens.x2),
@@ -176,7 +187,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Spacer(Modifier.weight(1f))
                 if (prefixo != null) {
                     Row(
-                        Modifier.toque(0.95f, if (organizar) "Pronto" else "Organizar") {
+                        Modifier.toque(0.95f, if (organizar) tr("Pronto") else tr("Organizar")) {
                             view.tato(Tato.Tique)
                             organizar = !organizar
                         }.padding(horizontal = Tokens.x2, vertical = Tokens.x2),
@@ -184,11 +195,11 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     ) {
                         Icon(if (organizar) Icones.check else Icones.pin, null, Modifier.size(16.dp), tint = if (organizar) acento else cores.text)
                         Spacer(Modifier.width(Tokens.x1))
-                        Texto(if (organizar) "Pronto" else "Organizar", Tokens.tipoCaption, if (organizar) acento else cores.text, peso = 600)
+                        Texto(if (organizar) tr("Pronto") else tr("Organizar"), Tokens.tipoCaption, if (organizar) acento else cores.text, peso = 600)
                     }
                 }
                 if (filtro == Filtro.Albuns && !organizar) {
-                    BotaoIcone(if (grade) Icones.list else Icones.layoutGrid, if (grade) "Ver em lista" else "Ver em grade", tamanho = 18.dp) { estado.prefs.gradeAlbuns = !grade }
+                    BotaoIcone(if (grade) Icones.list else Icones.layoutGrid, if (grade) tr("Ver em lista") else tr("Ver em grade"), tamanho = 18.dp) { estado.prefs.gradeAlbuns = !grade }
                 }
             }
         }
@@ -206,7 +217,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             Filtro.Albuns -> {
                 if (c.amadas.isNotEmpty()) {
                     item(key = "amadas") {
-                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
+                        LinhaColecao(tr("Faixas amadas"), "Playlist · ${plural(c.amadas.size, tr("faixa"), tr("faixas"))}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
                     }
                 }
                 if (grade && !organizar) {
@@ -223,7 +234,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         val a = c.albuns[i]
                         val k = Fixar.album(c, i)
                         ComFixar(k.takeIf { it !in fixadas }, a.titulo, organizar) {
-                            LinhaColecao(a.titulo, "Álbum · ${a.artista}", { Capa(a.capa, it) }, a.qualidade.takeIf { a.hiRes }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
+                            LinhaColecao(a.titulo, trf("Álbum · {artista}", "artista" to a.artista), { Capa(a.capa, it) }, a.qualidade.takeIf { a.hiRes }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
                         }
                     }
                 }
@@ -232,25 +243,25 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 items(artistas.filter { Fixar.artista(c, it) !in fixadas }, key = { "r$it" }) { i ->
                     val a = c.artistas[i]
                     ComFixar(Fixar.artista(c, i)?.takeIf { it !in fixadas }, a.nome, organizar) {
-                        LinhaColecao(a.nome, plural(a.albuns.size, "álbum", "álbuns"), { Capa(c.capaDoArtista(a), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) {
+                        LinhaColecao(a.nome, plural(a.albuns.size, tr("álbum"), tr("álbuns")), { Capa(c.capaDoArtista(a), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) {
                             nav.abrir(Tela.Artista(i))
                         }
                     }
                 }
-            Filtro.Faixas -> items(faixas, key = { "f$it" }) { i -> LinhaFaixa(c, i) { estado.tocador.tocarDaLista(faixas, i, de = Origem("Tocando da biblioteca", "Faixas")) } }
+            Filtro.Faixas -> items(faixas, key = { "f$it" }) { i -> LinhaFaixa(c, i) { estado.tocador.tocarDaLista(faixas, i, de = Origem(tr("Tocando da biblioteca"), tr("Faixas"))) } }
             Filtro.Playlists -> {
                 item(key = "nova") {
-                    LinhaColecao("Nova playlist", "Crie e adicione faixas pela folha de ações", {
+                    LinhaColecao(tr("Nova playlist"), tr("Crie e adicione faixas pela folha de ações"), {
                         Box(it.background(cores.surfaceOverlay), contentAlignment = Alignment.Center) { Icon(Icones.listPlus, null, Modifier.size(28.dp), tint = cores.text) }
                     }) {
-                        Ui.texto = PedidoTexto("Nova playlist", "", "Criar") { nome ->
+                        Ui.texto = PedidoTexto(tr("Nova playlist"), "", tr("Criar")) { nome ->
                             estado.playlist { b -> val id = b.criarPlaylist(nome, emptyList()); estado.escopo.launch { nav.abrir(Tela.Playlist(id)) }; null }
                         }
                     }
                 }
                 if (c.amadas.isNotEmpty()) {
                     item(key = "amadas-p") {
-                        LinhaColecao("Faixas amadas", "Playlist · ${plural(c.amadas.size, "faixa", "faixas")}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
+                        LinhaColecao(tr("Faixas amadas"), "Playlist · ${plural(c.amadas.size, tr("faixa"), tr("faixas"))}", { CapaPilha(c.amadas.size, it, pequena = true) { m -> CapaAmadas(m) } }) { nav.abrir(Tela.Amadas) }
                     }
                 }
                 val pls =
@@ -261,7 +272,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     }
                 items(pls.filter { Fixar.playlist(it.id) !in fixadas }, key = { "p${it.id}" }) { p ->
                     ComFixar(Fixar.playlist(p.id).takeIf { it !in fixadas }, p.nome, organizar) {
-                        LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}", { CapaPilha(p.faixas.size, it, pequena = true) { m -> CapaPlaylist(c, p.faixas, m) } }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
+                        LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))}", { CapaPilha(p.faixas.size, it, pequena = true) { m -> CapaPlaylist(c, p.faixas, m) } }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
                             nav.abrir(Tela.Playlist(p.id))
                         }
                     }
@@ -271,7 +282,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 items(c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }.filter { Fixar.genero(c.info.generos[it].nome) !in fixadas }, key = { "g$it" }) { i ->
                     val g = c.info.generos[i]
                     ComFixar(Fixar.genero(g.nome).takeIf { it !in fixadas }, g.nome, organizar) {
-                        LinhaColecao(g.nome, plural(g.faixas.size, "faixa", "faixas"), { CapaGenero(g.nome, corDoGenero(g.nome), it, pequena = true) }) {
+                        LinhaColecao(g.nome, plural(g.faixas.size, tr("faixa"), tr("faixas")), { CapaGenero(g.nome, corDoGenero(g.nome), it, pequena = true) }) {
                             nav.abrir(Tela.Genero(i))
                         }
                     }

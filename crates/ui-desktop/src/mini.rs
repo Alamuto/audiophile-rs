@@ -119,7 +119,7 @@ fn abrir(me: &Casca, canto: gpui_kit::Point<gpui_kit::Pixels>, minimizar: bool, 
                 }
             }
             Err(e) => casca.update(cx, |me, cx| {
-                me.avisar(format!("Não consegui abrir o miniplayer: {e}"), true);
+                me.avisar(trf!("Não consegui abrir o miniplayer: {e}", e = e), true);
                 cx.notify();
             }),
         }

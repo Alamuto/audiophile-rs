@@ -192,7 +192,7 @@ impl Casca {
         let novo = (self.descobrir.i as i64 + i64::from(passo)).clamp(0, n as i64 - 1) as usize;
         if novo == self.descobrir.i {
             if passo > 0 {
-                self.avisar("Fim do feed: escolha outro gênero para continuar", false);
+                self.avisar(tr!("Fim do feed: escolha outro gênero para continuar"), false);
                 self.descobrir.inicio = None;
             }
             return;
@@ -267,7 +267,7 @@ impl Casca {
             None => match self.motor.com_banco(|b| b.criar_playlist(SALVOS, None, "")) {
                 Ok(id) => id,
                 Err(e) => {
-                    self.avisar(format!("Não deu para criar a lista Salvos: {e}"), true);
+                    self.avisar(trf!("Não deu para criar a lista Salvos: {e}", e = e), true);
                     return;
                 }
             },
@@ -277,11 +277,11 @@ impl Casca {
             let sem: Vec<String> = atuais.into_iter().filter(|x| *x != caminho).collect();
             let _ = self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &sem));
             self.descobrir_salvas.remove(&caminho);
-            self.avisar("Tirada dos Salvos", false);
+            self.avisar(tr!("Tirada dos Salvos"), false);
         } else {
             let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, std::slice::from_ref(&caminho), true));
             self.descobrir_salvas.insert(caminho);
-            self.avisar("Salva em Salvos", false);
+            self.avisar(tr!("Salva em Salvos"), false);
         }
         self.recarregar_listas();
     }
@@ -293,7 +293,7 @@ impl Casca {
             None => match self.motor.com_banco(|b| b.criar_playlist(SALVOS, None, "")) {
                 Ok(id) => id,
                 Err(e) => {
-                    self.avisar(format!("Não deu para criar a lista Salvos: {e}"), true);
+                    self.avisar(trf!("Não deu para criar a lista Salvos: {e}", e = e), true);
                     return 0;
                 }
             },

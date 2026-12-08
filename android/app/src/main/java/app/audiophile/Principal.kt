@@ -102,12 +102,12 @@ class Principal : ComponentActivity() {
         when {
             dados?.scheme == "audiophile" -> {
                 Ui.pendente = { Ui.nav?.irPc() }
-                estado.pc.parear(dados.toString()) { erro -> Ui.avisar(erro ?: "Pareado. Agora permita este celular no PC.") }
+                estado.pc.parear(dados.toString()) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
             }
             i.action == "app.audiophile.EMBARALHAR" ->
-                estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem("Embaralhando", "Todas as faixas")); Ui.player = true }
+                estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }
             i.action == "app.audiophile.AMADAS" ->
-                estado.aoCarregar { c -> if (c.amadas.isNotEmpty()) estado.tocador.tocar(c.amadas, 0, de = Origem("Tocando", "Faixas amadas")); Ui.pendente = { Ui.nav?.abrir(Tela.Amadas) } }
+                estado.aoCarregar { c -> if (c.amadas.isNotEmpty()) estado.tocador.tocar(c.amadas, 0, de = Origem(tr("Tocando"), tr("Faixas amadas"))); Ui.pendente = { Ui.nav?.abrir(Tela.Amadas) } }
             i.action == "app.audiophile.PEDIR" -> {
                 // o player e as folhas fecham para o pedido ficar à vista
                 Ui.player = false

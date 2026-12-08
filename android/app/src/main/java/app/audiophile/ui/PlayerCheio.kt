@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -133,13 +135,13 @@ fun PlayerCheio(c: Colecao) {
                 },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BotaoIcone(Icones.chevronDown, "Fechar o player", Color.White, 28.dp) { Ui.player = false }
+                BotaoIcone(Icones.chevronDown, tr("Fechar o player"), Color.White, 28.dp) { Ui.player = false }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     val o = origemDoPlayer(c)
                     Texto(o.tipo.uppercase(), Tokens.tipoMicro, Color.White.copy(alpha = 0.7f))
                     Texto(o.nome, Tokens.tipoCaption, Color.White, peso = 600)
                 }
-                BotaoIcone(Icones.ellipsis, "Mais ações", Color.White) { Ui.acoes = Alvo.Faixa(f.caminho) }
+                BotaoIcone(Icones.ellipsis, tr("Mais ações"), Color.White) { Ui.acoes = Alvo.Faixa(f.caminho) }
             }
             Spacer(Modifier.height(Tokens.x6))
             CapaDeslizante(c, hash)
@@ -156,7 +158,7 @@ fun PlayerCheio(c: Colecao) {
                         Tokens.tipoBody,
                         Color.White.copy(alpha = 0.72f),
                         modifier =
-                            Modifier.toque(0.97f, "Abrir o artista", longo = {
+                            Modifier.toque(0.97f, tr("Abrir o artista"), longo = {
                                 c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k -> Ui.acoes = Alvo.Esteira(Alvo.Artista(k)) }
                             }) {
                                 c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k ->
@@ -167,11 +169,11 @@ fun PlayerCheio(c: Colecao) {
                     )
                 }
                 // R7.8: Amei e "+" separados (o + põe numa playlist)
-                BotaoIcone(Icones.circlePlus, "Adicionar a uma playlist", Color.White, 28.dp) {
+                BotaoIcone(Icones.circlePlus, tr("Adicionar a uma playlist"), Color.White, 28.dp) {
                     view.tato(Tato.Tique)
                     Ui.paraPlaylist = listOf(f.caminho)
                 }
-                BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar das amadas" else "Amar", if (f.amada) cor.acento else Color.White, 28.dp) {
+                BotaoIcone(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Tirar das amadas") else tr("Amar"), if (f.amada) cor.acento else Color.White, 28.dp) {
                     view.tato(Tato.Confirmar)
                     estado.amar(listOf(f.caminho), !f.amada)
                 }
@@ -302,26 +304,26 @@ private fun Controles() {
     val ac = LocalPaleta.current.acento
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Box {
-            BotaoIcone(Icones.shuffle, if (t.embaralhado) "Desembaralhar" else "Embaralhar", if (t.embaralhado) ac else Color.White, 24.dp) {
+            BotaoIcone(Icones.shuffle, if (t.embaralhado) tr("Desembaralhar") else tr("Embaralhar"), if (t.embaralhado) ac else Color.White, 24.dp) {
                 view.tato(Tato.Tique)
                 t.alternarEmbaralhar()
             }
             if (t.embaralhado) Ponto(ac, Modifier.align(Alignment.BottomCenter))
         }
-        BotaoIcone(Icones.skipBack, "Anterior", Color.White, 32.dp) {
+        BotaoIcone(Icones.skipBack, tr("Anterior"), Color.White, 32.dp) {
             view.tato(Tato.Tique)
             t.anterior()
         }
         Box(
-            Modifier.size(68.dp).clip(CircleShape).background(Color.White).toque(0.92f, if (t.tocando) "Pausar" else "Tocar") {
+            Modifier.size(68.dp).clip(CircleShape).background(Color.White).toque(0.92f, if (t.tocando) tr("Pausar") else tr("Tocar")) {
                 view.tato(Tato.Confirmar)
                 t.alternar()
             },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(if (t.tocando) Icones.pause else Icones.play, if (t.tocando) "Pausar" else "Tocar", Modifier.size(28.dp), tint = Color(0xFF0E0F12))
+            Icon(if (t.tocando) Icones.pause else Icones.play, if (t.tocando) tr("Pausar") else tr("Tocar"), Modifier.size(28.dp), tint = Color(0xFF0E0F12))
         }
-        BotaoIcone(Icones.skipForward, "Próxima", Color.White, 32.dp) {
+        BotaoIcone(Icones.skipForward, tr("Próxima"), Color.White, 32.dp) {
             view.tato(Tato.Tique)
             t.proxima()
         }
@@ -330,9 +332,9 @@ private fun Controles() {
             BotaoIcone(
                 if (r == Player.REPEAT_MODE_ONE) Icones.repeat1 else Icones.repeat,
                 when (r) {
-                    Player.REPEAT_MODE_OFF -> "Repetir a fila"
-                    Player.REPEAT_MODE_ALL -> "Repetir a faixa"
-                    else -> "Não repetir"
+                    Player.REPEAT_MODE_OFF -> tr("Repetir a fila")
+                    Player.REPEAT_MODE_ALL -> tr("Repetir a faixa")
+                    else -> tr("Não repetir")
                 },
                 if (r != Player.REPEAT_MODE_OFF) ac else Color.White,
                 24.dp,
@@ -401,13 +403,13 @@ private fun CartaoLetra(l: LetraInfo, fundo: Color) {
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(Tokens.raioCard))
             .background(lerpEscuro(fundo))
-            .toque(0.98f, "Abrir a letra") { Ui.letra = true }
+            .toque(0.98f, tr("Abrir a letra")) { Ui.letra = true }
             .padding(Tokens.x4)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Texto("Letra", Tokens.tipoHeadline, Color.White)
+            Texto(tr("Letra"), Tokens.tipoHeadline, Color.White)
             Spacer(Modifier.weight(1f))
-            Texto(if (l.sincronizada) "sincronizada · ${l.origem}" else l.origem, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f))
+            Texto(if (l.sincronizada) trf("sincronizada · {origem}", "origem" to l.origem) else l.origem, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f))
         }
         Spacer(Modifier.height(Tokens.x3))
         LazyColumn(Modifier.fillMaxWidth().height(232.dp), lista, userScrollEnabled = false) {
@@ -433,24 +435,24 @@ private fun Atalhos(caminho: String, texto: String) {
     val view = LocalView.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     Row(Modifier.fillMaxWidth()) {
-        Atalho(Icones.speaker, "Dispositivos") {
+        Atalho(Icones.speaker, tr("Dispositivos")) {
             view.tato(Tato.Tique)
             abrirSaidas(ctx)
         }
-        Atalho(Icones.share2, "Enviar") {
+        Atalho(Icones.share2, tr("Enviar")) {
             view.tato(Tato.Tique)
             val i = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, texto)
-            runCatching { ctx.startActivity(android.content.Intent.createChooser(i, "Compartilhar").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            runCatching { ctx.startActivity(android.content.Intent.createChooser(i, tr("Compartilhar")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
-        Atalho(Icones.micVocal, "Letra") {
+        Atalho(Icones.micVocal, tr("Letra")) {
             view.tato(Tato.Tique)
-            if (t.letra?.linhas?.isNotEmpty() == true) Ui.letra = true else Ui.avisar("Esta faixa não tem letra")
+            if (t.letra?.linhas?.isNotEmpty() == true) Ui.letra = true else Ui.avisar(tr("Esta faixa não tem letra"))
         }
-        Atalho(Icones.listMusic, "Fila") {
+        Atalho(Icones.listMusic, tr("Fila")) {
             view.tato(Tato.Tique)
             Ui.fila = true
         }
-        Atalho(Icones.ellipsis, "Mais") {
+        Atalho(Icones.ellipsis, tr("Mais")) {
             view.tato(Tato.Tique)
             Ui.acoes = Alvo.Faixa(caminho)
         }
@@ -511,7 +513,7 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
                 },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BotaoIcone(Icones.chevronDown, "Fechar a letra", Color.White, 28.dp) { Ui.letra = false }
+                BotaoIcone(Icones.chevronDown, tr("Fechar a letra"), Color.White, 28.dp) { Ui.letra = false }
             }
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), lista, contentPadding = PaddingValues(horizontal = Tokens.x6, vertical = Tokens.x4)) {
                 itemsIndexed(l.linhas) { n, x ->
@@ -523,7 +525,7 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
                         linhas = 4,
                         modifier =
                             Modifier.padding(vertical = 6.dp).then(
-                                if (l.sincronizada) Modifier.toque(0.98f, "Pular para esta linha") {
+                                if (l.sincronizada) Modifier.toque(0.98f, tr("Pular para esta linha")) {
                                     view.tato(Tato.Tique)
                                     t.irPara(x.inicioMs.toLong())
                                 } else Modifier
@@ -542,8 +544,8 @@ private fun origemDoPlayer(c: Colecao): Origem {
     t.origem?.let { return it }
     val fila = t.fila
     val albuns = fila.map { c.faixas[it].album }.distinct()
-    if (albuns.size == 1) return Origem("Tocando do álbum", c.albuns[albuns[0].toInt()].titulo)
+    if (albuns.size == 1) return Origem(tr("Tocando do álbum"), c.albuns[albuns[0].toInt()].titulo)
     val artistas = albuns.map { c.albuns[it.toInt()].artista }.distinct()
-    if (artistas.size == 1) return Origem("Tocando do artista", artistas[0])
-    return Origem("Tocando", "Sua fila")
+    if (artistas.size == 1) return Origem(tr("Tocando do artista"), artistas[0])
+    return Origem(tr("Tocando"), tr("Sua fila"))
 }

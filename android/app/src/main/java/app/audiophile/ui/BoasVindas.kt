@@ -1,0 +1,179 @@
+package app.audiophile.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import app.audiophile.Idioma
+import app.audiophile.estado
+import app.audiophile.nomeIdioma
+import app.audiophile.tema.Icones
+import app.audiophile.tema.Texto
+import app.audiophile.tema.Tokens
+import app.audiophile.tema.acento
+import app.audiophile.tema.cores
+import app.audiophile.tr
+import app.audiophile.trf
+
+/**
+ * R7.12: a primeira execução guiada. Três passos curtos: idioma, acesso às músicas e o PC. Tudo pode
+ * ser pulado e tudo fica depois em Configurações; aparece uma vez só.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
+    var passo by rememberSaveable { mutableIntStateOf(0) }
+    var sentido by remember { mutableIntStateOf(1) }
+    val ir = { n: Int ->
+        sentido = if (n > passo) 1 else -1
+        passo = n
+    }
+    BackHandler { if (passo > 0) ir(passo - 1) else fechar() }
+    Box(
+        Modifier.fillMaxSize()
+            .background(cores.bg)
+            // engole os toques: nada atrás reage
+            .clickable(remember { MutableInteractionSource() }, null) {}
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(horizontal = Tokens.x6, vertical = Tokens.x6),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            // os pontinhos do passo e o pular
+            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                for (i in 0..2) {
+                    Box(
+                        Modifier.padding(end = 6.dp)
+                            .size(width = if (i == passo) 22.dp else 8.dp, height = 8.dp)
+                            .clip(RoundedCornerShape(Tokens.raioPill))
+                            .background(if (i == passo) acento else cores.surfaceOverlay)
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                Box(Modifier.clip(RoundedCornerShape(Tokens.raioPill)).toque(rotulo = tr("Pular")) { fechar() }.padding(horizontal = Tokens.x3, vertical = Tokens.x2)) {
+                    Texto(tr("Pular"), Tokens.tipoCallout, cores.textMuted)
+                }
+            }
+            AnimatedContent(
+                targetState = passo,
+                transitionSpec = {
+                    (slideInHorizontally(Tokens.smooth()) { sentido * it / 4 } + fadeIn(tween(Tokens.msFade))) togetherWith
+                        (slideOutHorizontally(Tokens.smooth()) { -sentido * it / 4 } + fadeOut(tween(Tokens.msFadeShort)))
+                },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                label = "boas-vindas",
+            ) { p ->
+                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
+                    when (p) {
+                        0 -> {
+                            Cabeca(Icones.audioLines, tr("Boas-vindas ao Audiophile"), tr("Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos."))
+                            Spacer(Modifier.height(Tokens.x6))
+                            Texto(tr("IDIOMA"), Tokens.tipoMicro, cores.textFaint)
+                            Spacer(Modifier.height(Tokens.x2))
+                            val atual = estado.prefs.idioma
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+                                for (k in listOf("sistema") + Idioma.oferecidos().map { it.first }) {
+                                    Chip(nomeIdioma(k), atual == k || (k == "sistema" && atual.isBlank())) {
+                                        estado.prefs.idioma = k
+                                        Idioma.definir(k)
+                                    }
+                                }
+                            }
+                        }
+                        1 -> {
+                            Cabeca(Icones.music, tr("Sua música"), tr("O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música."))
+                            Spacer(Modifier.height(Tokens.x6))
+                            if (estado.permissao) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icones.check, null, Modifier.size(20.dp), tint = acento)
+                                    Spacer(Modifier.width(Tokens.x2))
+                                    val n = estado.colecao?.faixas?.size ?: 0
+                                    Texto(if (n > 0) trf("Acesso liberado · {n} faixas", "n" to n) else tr("Acesso liberado"), Tokens.tipoCallout, cores.text)
+                                }
+                            } else {
+                                Botao(tr("Permitir acesso"), secundario = true) { estado.pedirPermissao() }
+                            }
+                        }
+                        else -> {
+                            Cabeca(Icones.monitor, tr("Tem o Audiophile no PC?"), tr("Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC."))
+                            Spacer(Modifier.height(Tokens.x6))
+                            Botao(tr("Parear com o PC"), secundario = true) {
+                                fechar()
+                                nav.irPc()
+                            }
+                        }
+                    }
+                }
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (passo > 0) {
+                    Box(Modifier.clip(RoundedCornerShape(Tokens.raioPill)).toque(rotulo = tr("Voltar")) { ir(passo - 1) }.padding(horizontal = Tokens.x3, vertical = Tokens.x3)) {
+                        Texto(tr("Voltar"), Tokens.tipoHeadline, cores.textMuted)
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                Botao(if (passo < 2) tr("Seguir") else tr("Começar a ouvir")) { if (passo < 2) ir(passo + 1) else fechar() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Cabeca(icone: ImageVector, titulo: String, texto: String) {
+    Icon(icone, null, Modifier.size(40.dp), tint = acento)
+    Spacer(Modifier.height(Tokens.x4))
+    Box(Modifier.semantics { heading() }) { Texto(titulo, Tokens.tipoTitle1, linhas = 2) }
+    Spacer(Modifier.height(Tokens.x3))
+    Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 6)
+}
+
+@Composable
+private fun Botao(rotulo: String, secundario: Boolean = false, acao: () -> Unit) {
+    Box(
+        Modifier.height(48.dp)
+            .clip(RoundedCornerShape(Tokens.raioPill))
+            .background(if (secundario) cores.surfaceOverlay else cores.text)
+            .toque(rotulo = rotulo, acao = acao)
+            .padding(horizontal = Tokens.x6),
+        contentAlignment = Alignment.Center,
+    ) {
+        Texto(rotulo, Tokens.tipoHeadline, if (secundario) cores.text else cores.bg)
+    }
+}

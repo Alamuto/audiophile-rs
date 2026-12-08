@@ -67,7 +67,7 @@ impl Casca {
                 self.botao(
                     "est_colecao",
                     Some("folder-open"),
-                    "Escolher a pasta da coleção",
+                    tr!("Escolher a pasta da coleção"),
                     true,
                     v,
                     cx,
@@ -77,7 +77,7 @@ impl Casca {
                 self.botao(
                     "est_ligar_v",
                     Some("zap"),
-                    "Ligar a esteira",
+                    tr!("Ligar a esteira"),
                     true,
                     v,
                     cx,
@@ -86,14 +86,14 @@ impl Casca {
             };
             let (titulo, texto) = if sem_colecao {
                 (
-                    "A esteira ainda não tem coleção",
-                    "Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
-                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.",
+                    tr!("A esteira ainda não tem coleção"),
+                    tr!("Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
+                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar."),
                 )
             } else {
                 (
-                    "A esteira está desligada",
-                    "Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.",
+                    tr!("A esteira está desligada"),
+                    tr!("Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha."),
                 )
             };
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
@@ -142,28 +142,28 @@ impl Casca {
         let andando = es.contagem(Filtro::Andando);
         let esperando = es.contagem(Filtro::Esperando);
         let sub = if sem_colecao {
-            "Do que foi baixado ao celular: conferir, organizar, converter e enviar.".to_owned()
+            tr!("Do que foi baixado ao celular: conferir, organizar, converter e enviar.").to_owned()
         } else if !ligada {
-            "Desligada: nada anda até ligar.".to_owned()
+            tr!("Desligada: nada anda até ligar.").to_owned()
         } else if andando + esperando == 0 {
-            "Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.".to_owned()
+            tr!("Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.").to_owned()
         } else {
             let mut partes = Vec::new();
             if andando > 0 {
-                partes.push(format!("{} andando", plural(andando, "pedido", "pedidos")));
+                partes.push(trf!("{a0} andando", a0 = plural(andando, tr!("pedido"), tr!("pedidos"))));
             }
             if esperando > 0 {
-                partes.push(format!("{esperando} esperando você"));
+                partes.push(trf!("{esperando} esperando você", esperando = esperando));
             }
             partes.join(" · ")
         };
         let atual = self.motor.esteira_atual().is_some();
         let (texto, cor_p) = if !ligada {
-            ("Desligada", v.tenue())
+            (tr!("Desligada"), v.tenue())
         } else if atual {
-            ("Trabalhando", v.ac())
+            (tr!("Trabalhando"), v.ac())
         } else {
-            ("Ligada", hsla(VERDE))
+            (tr!("Ligada"), hsla(VERDE))
         };
         let pulso = if atual { pulso_lento() } else { 1.0 };
         let pilula = tipo(div(), t().tipo.callout)
@@ -182,7 +182,7 @@ impl Casca {
             self.botao(
                 "est_desligar",
                 Some("square"),
-                "Desligar",
+                tr!("Desligar"),
                 false,
                 v,
                 cx,
@@ -192,7 +192,7 @@ impl Casca {
             self.botao(
                 "est_colecao_topo",
                 Some("folder-open"),
-                "Escolher coleção",
+                tr!("Escolher coleção"),
                 true,
                 v,
                 cx,
@@ -202,7 +202,7 @@ impl Casca {
             self.botao(
                 "est_ligar",
                 Some("zap"),
-                "Ligar",
+                tr!("Ligar"),
                 true,
                 v,
                 cx,
@@ -216,7 +216,7 @@ impl Casca {
                 .justify_between()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho("Esteira", &sub, v))
+                .child(Self::cabecalho(tr!("Esteira"), &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
             0,
             p,
@@ -232,7 +232,7 @@ impl Casca {
         let confirmar = self.botao(
             "est_confirmar_rem",
             Some("trash-2"),
-            "Tirar do celular",
+            tr!("Tirar do celular"),
             false,
             v,
             cx,
@@ -250,11 +250,8 @@ impl Casca {
                 .items_center()
                 .gap(px(12.0))
                 .child(ico("circle-alert", 18.0, hsla(AMBAR)))
-                .child(tipo(div(), t().tipo.callout).flex_1().child(format!(
-                    "{} da coleção sumiram de uma vez. Confirme para tirar as versões do celular \
-                             (vão para a lixeira por 30 dias).",
-                    plural(r.retidos, "arquivo", "arquivos")
-                )))
+                .child(tipo(div(), t().tipo.callout).flex_1().child(trf!("{a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular \
+                             (vão para a lixeira por 30 dias).", a0 = plural(r.retidos, tr!("arquivo"), tr!("arquivos")))))
                 .child(confirmar),
         )
     }
@@ -318,7 +315,7 @@ impl Casca {
             d = d.child(
                 tipo(div(), t().tipo.caption)
                     .text_color(hsla(VERMELHO))
-                    .child(format!("Não li os pedidos: {err}")),
+                    .child(trf!("Não li os pedidos: {err}", err = err)),
             );
         }
         d
@@ -365,12 +362,12 @@ impl Casca {
         if visiveis.is_empty() {
             let (titulo, texto) = match self.esteira.filtro {
                 Filtro::Andando => (
-                    "Nada andando",
-                    "Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.",
+                    tr!("Nada andando"),
+                    tr!("Baixe um álbum na tela Soulseek: ele entra aqui ao terminar."),
                 ),
-                Filtro::Esperando => ("Nada esperando você", "Escolhas, quarentenas e erros aparecem aqui."),
-                Filtro::Prontos => ("Nada pronto ainda", "O que passa por toda a esteira aparece aqui."),
-                Filtro::Todos => ("Nada ainda", "Baixe um álbum na tela Soulseek, ou peça pelo celular."),
+                Filtro::Esperando => (tr!("Nada esperando você"), tr!("Escolhas, quarentenas e erros aparecem aqui.")),
+                Filtro::Prontos => (tr!("Nada pronto ainda"), tr!("O que passa por toda a esteira aparece aqui.")),
+                Filtro::Todos => (tr!("Nada ainda"), tr!("Baixe um álbum na tela Soulseek, ou peça pelo celular.")),
             };
             return lista.child(
                 div()
@@ -527,8 +524,8 @@ impl Casca {
         let Some(p) = self.esteira.selecionado().cloned() else {
             return base.child(Self::vazio_slsk(
                 "workflow",
-                "Escolha um pedido",
-                "O detalhe mostra os candidatos, o download, o laudo e a linha do tempo.",
+                tr!("Escolha um pedido"),
+                tr!("O detalhe mostra os candidatos, o download, o laudo e a linha do tempo."),
                 false,
                 None,
                 v,
@@ -580,7 +577,7 @@ impl Casca {
             info.insert(0, format!("de {}", p.origem));
         }
         if p.tentativas > 0 {
-            info.push(plural(p.tentativas as usize, "tentativa", "tentativas"));
+            info.push(plural(p.tentativas as usize, tr!("tentativa"), tr!("tentativas")));
         }
         let id = p.id.clone();
         let mut botoes = div().flex().flex_wrap().items_center().gap(px(8.0)).pt(px(12.0));
@@ -591,7 +588,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_aceitar",
                 Some("shield-check"),
-                "Aceitar mesmo assim",
+                tr!("Aceitar mesmo assim"),
                 true,
                 v,
                 cx,
@@ -606,7 +603,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_tentar",
                 Some("rotate-ccw"),
-                "Tentar de novo",
+                tr!("Tentar de novo"),
                 est != Estado::Quarentena,
                 v,
                 cx,
@@ -619,7 +616,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_trocar",
                 Some("repeat"),
-                "Trocar fonte",
+                tr!("Trocar fonte"),
                 false,
                 v,
                 cx,
@@ -631,7 +628,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_wishlist",
                 Some("star-plus"),
-                "Para a wishlist",
+                tr!("Para a wishlist"),
                 false,
                 v,
                 cx,
@@ -643,7 +640,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_pasta",
                 Some("folder-open"),
-                "Abrir pasta",
+                tr!("Abrir pasta"),
                 false,
                 v,
                 cx,
@@ -655,7 +652,7 @@ impl Casca {
             botoes = botoes.child(self.botao(
                 "est_cancelar",
                 Some("x"),
-                "Cancelar",
+                tr!("Cancelar"),
                 false,
                 v,
                 cx,
@@ -696,7 +693,7 @@ impl Casca {
                 d.child(
                     tipo(div(), t().tipo.callout)
                         .text_color(v.fraco())
-                        .child(format!("Busca: {c}")),
+                        .child(trf!("Busca: {c}", c = c)),
                 )
             })
             .when(n_botoes > 0, |d| d.child(botoes))
@@ -714,7 +711,7 @@ impl Casca {
             linha.push(format!("de {usuario}"));
         }
         if n > 0 {
-            linha.push(plural(n, "arquivo", "arquivos"));
+            linha.push(plural(n, tr!("arquivo"), tr!("arquivos")));
         }
         if total > 0 {
             linha.push(bytes(total));
@@ -723,11 +720,11 @@ impl Casca {
             linha.push(velocidade(vel));
         }
         let estado = if p.estado == Estado::NaFila {
-            "Na fila do outro lado"
+            tr!("Na fila do outro lado")
         } else {
-            "Baixando"
+            tr!("Baixando")
         };
-        div().child(Self::secao_esteira("Download", "download", v)).child(
+        div().child(Self::secao_esteira(tr!("Download"), "download", v)).child(
             Self::cartao_esteira(v)
                 .flex()
                 .flex_col()
@@ -762,9 +759,9 @@ impl Casca {
         let escolhido = p.candidato.get("id").and_then(Value::as_str).map(str::to_owned);
         let pode_escolher = matches!(p.estado, Estado::Escolhendo | Estado::SemResultado | Estado::Erro);
         let titulo = if pode_escolher {
-            format!("Escolha uma fonte · {}", cands.len())
+            trf!("Escolha uma fonte · {a0}", a0 = cands.len())
         } else {
-            format!("Fontes · {}", cands.len())
+            trf!("Fontes · {a0}", a0 = cands.len())
         };
         let mut lista = div().flex().flex_col().gap(px(6.0));
         for (i, c) in cands.iter().take(30).enumerate() {
@@ -773,13 +770,13 @@ impl Casca {
             let h = self.v(&chave, 0.0);
             let (cor_c, rot_c) = match c.confianca {
                 Confianca::Alta => (hsla(VERDE), "alta"),
-                Confianca::Media => (hsla(AMBAR), "média"),
+                Confianca::Media => (hsla(AMBAR), tr!("média")),
                 Confianca::Baixa => (v.tenue(), "baixa"),
             };
             let faixas = if c.faixas_esperadas > 0 {
-                format!("{}/{} faixas", c.faixas, c.faixas_esperadas)
+                trf!("{a0}/{a1} faixas", a0 = c.faixas, a1 = c.faixas_esperadas)
             } else {
-                plural(c.faixas, "faixa", "faixas")
+                plural(c.faixas, tr!("faixa"), tr!("faixas"))
             };
             let mut detalhes = vec![qualidade(c), faixas, format!("{:.0} MB", c.tamanho_mb)];
             detalhes.push(format!(
@@ -788,7 +785,7 @@ impl Casca {
                 if c.fonte.vaga_livre { "" } else { " (fila)" }
             ));
             if !c.alternativas.is_empty() {
-                detalhes.push(format!("+{} cópias", c.alternativas.len()));
+                detalhes.push(trf!("+{a0} cópias", a0 = c.alternativas.len()));
             }
             let nome = match c.ano {
                 Some(a) => format!("{} — {} ({a})", c.artista, c.album),
@@ -855,7 +852,7 @@ impl Casca {
                                                 .rounded_full()
                                                 .bg(v.ac_a(0.12))
                                                 .text_color(v.ac())
-                                                .child("já tenho"),
+                                                .child(tr!("já tenho")),
                                         )
                                     }),
                             )
@@ -886,7 +883,7 @@ impl Casca {
                                     .items_center()
                                     .gap(px(4.0))
                                     .child(ico("download", 14.0, v.ac()))
-                                    .child("Baixar"),
+                                    .child(tr!("Baixar")),
                             )
                             .on_click(cx.listener(move |me, _, w, cx| {
                                 me.executar(&Acao::Esteira(AcaoEsteira::Escolher(id_p.clone(), id_c.clone())), w, cx)
@@ -912,13 +909,13 @@ impl Casca {
                 linhas.push((
                     "circle-x",
                     hsla(VERMELHO),
-                    format!("Integridade: {} com defeito", plural(ruins, "arquivo", "arquivos")),
+                    trf!("Integridade: {a0} com defeito", a0 = plural(ruins, tr!("arquivo"), tr!("arquivos"))),
                 ));
             } else {
                 linhas.push((
                     "shield-check",
                     hsla(VERDE),
-                    format!("Integridade: {} conferidos, nenhum defeito", ok),
+                    trf!("Integridade: {a0} conferidos, nenhum defeito", a0 = ok),
                 ));
             }
         }
@@ -936,9 +933,9 @@ impl Casca {
                 icone,
                 cor_e,
                 if rotulo.is_empty() {
-                    "Espectro: sem sinais de FLAC falso".to_owned()
+                    tr!("Espectro: sem sinais de FLAC falso").to_owned()
                 } else {
-                    format!("Espectro: {rotulo}")
+                    trf!("Espectro: {rotulo}", rotulo = rotulo)
                 },
             ));
         }
@@ -951,8 +948,8 @@ impl Casca {
                 "sparkles",
                 v.ac(),
                 match n {
-                    Some(n) => format!("Conversão: {}", plural(n as usize, "faixa", "faixas")),
-                    None => "Convertido para o celular".to_owned(),
+                    Some(n) => trf!("Conversão: {a0}", a0 = plural(n as usize, tr!("faixa"), tr!("faixas"))),
+                    None => tr!("Convertido para o celular").to_owned(),
                 },
             ));
         }
@@ -962,7 +959,7 @@ impl Casca {
                 linhas.push((
                     "text-quote",
                     v.ac(),
-                    format!("Letras: {}", plural(n as usize, "faixa", "faixas")),
+                    trf!("Letras: {a0}", a0 = plural(n as usize, tr!("faixa"), tr!("faixas"))),
                 ));
             }
         }
@@ -1021,14 +1018,14 @@ impl Casca {
                             .justify_between()
                             .child(tipo(div(), t().tipo.micro).text_color(v.tenue()).truncate().child(nome))
                             .child(tipo(div(), t().tipo.micro).text_color(v.tenue()).child(match corte {
-                                Some(c) => format!("corte em {:.1} kHz", c / 1000.0),
-                                None => format!("0–{:.0} kHz", taxa / 2000.0),
+                                Some(c) => trf!("corte em {a0_f} kHz", a0_f = format!("{:.1}", c / 1000.0)),
+                                None => trf!("0–{a0_f} kHz", a0_f = format!("{:.0}", taxa / 2000.0)),
                             })),
                     ),
                 );
             }
         }
-        Some(div().child(Self::secao_esteira("Laudo", "shield", v)).child(cartao))
+        Some(div().child(Self::secao_esteira(tr!("Laudo"), "shield", v)).child(cartao))
     }
 
     fn revisao_pedido(
@@ -1100,7 +1097,7 @@ impl Casca {
                                         tipo(div(), t().tipo.micro)
                                             .flex_none()
                                             .text_color(v.tenue())
-                                            .child(format!("{:.0}% de certeza", r.confianca * 100.0)),
+                                            .child(trf!("{a0_f}% de certeza", a0_f = format!("{:.0}", r.confianca * 100.0))),
                                     ),
                             )
                             .child(linhas),
@@ -1118,21 +1115,21 @@ impl Casca {
         let gravar = self.botao(
             "est_rev_gravar",
             Some("check"),
-            format!("Gravar marcadas ({n})"),
+            trf!("Gravar marcadas ({n})", n = n),
             true,
             v,
             cx,
             e(AcaoEsteira::Revisar(p.id.clone(), true)),
         );
         let gravar = if n == 0 {
-            Self::desligado("est_rev_gravar_off", gravar, "Marque ao menos uma").into_any_element()
+            Self::desligado("est_rev_gravar_off", gravar, tr!("Marque ao menos uma")).into_any_element()
         } else {
             gravar.into_any_element()
         };
         let descartar = self.botao(
             "est_rev_descartar",
             Some("x"),
-            "Descartar todas",
+            tr!("Descartar todas"),
             false,
             v,
             cx,
@@ -1140,7 +1137,7 @@ impl Casca {
         );
         div()
             .child(Self::secao_esteira(
-                &format!("Revisão de metadados · {}", revs.len()),
+                &trf!("Revisão de metadados · {a0}", a0 = revs.len()),
                 "file-pen",
                 v,
             ))
@@ -1148,7 +1145,7 @@ impl Casca {
                 tipo(div(), t().tipo.caption)
                     .pb(px(8.0))
                     .text_color(v.fraco())
-                    .child("A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo."),
+                    .child(tr!("A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo.")),
             )
             .child(lista)
             .child(div().pt(px(10.0)).flex().gap(px(8.0)).child(gravar).child(descartar))
@@ -1157,15 +1154,15 @@ impl Casca {
     fn linha_pedido(&self, v: &V) -> Div {
         let mut d = div()
             .pb(px(24.0))
-            .child(Self::secao_esteira("Linha do tempo", "history", v));
+            .child(Self::secao_esteira(tr!("Linha do tempo"), "history", v));
         if self.esteira.linha.is_empty() {
             return d.child(
                 tipo(div(), t().tipo.caption)
                     .text_color(v.tenue())
                     .child(if self.esteira.carregando {
-                        "Lendo…"
+                        tr!("Lendo…")
                     } else {
-                        "Sem eventos ainda."
+                        tr!("Sem eventos ainda.")
                     }),
             );
         }

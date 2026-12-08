@@ -26,10 +26,7 @@ pub fn definir(dir: Option<PathBuf>) {
     let dir = dir.filter(|d| {
         let ok = d.is_dir();
         if !ok {
-            avisar(format!(
-                "O pacote de tema {} não foi encontrado; usando o padrão.",
-                d.display()
-            ));
+            avisar(trf!("O pacote de tema {a0} não foi encontrado; usando o padrão.", a0 = d.display()));
         }
         ok
     });
@@ -111,7 +108,7 @@ pub fn info(d: &Path) -> Info {
     };
     let Ok(texto) = std::fs::read_to_string(d.join("tokens.toml")) else {
         if i.icones == 0 && i.fontes == 0 {
-            i.erro = Some("Pasta vazia: falta o tokens.toml".into());
+            i.erro = Some(tr!("Pasta vazia: falta o tokens.toml").into());
         }
         return i;
     };
@@ -146,12 +143,12 @@ fn erro_legivel(e: &crate::tokens::ErroTokens) -> String {
         E::Toml(t) => {
             let linha = t.span().map(|s| s.start);
             match linha {
-                Some(_) => format!("Erro de escrita no tokens.toml: {}", t.message()),
-                None => "Erro de escrita no tokens.toml".into(),
+                Some(_) => trf!("Erro de escrita no tokens.toml: {a0}", a0 = t.message()),
+                None => tr!("Erro de escrita no tokens.toml").into(),
             }
         }
-        E::Contraste(nome) => format!("Texto sem contraste no tema {nome}"),
-        E::Campo(c) => format!("Valor errado em {c}"),
+        E::Contraste(nome) => trf!("Texto sem contraste no tema {nome}", nome = nome),
+        E::Campo(c) => trf!("Valor errado em {c}", c = c),
     }
 }
 

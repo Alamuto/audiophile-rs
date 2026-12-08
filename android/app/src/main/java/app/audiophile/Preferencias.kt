@@ -8,42 +8,63 @@ import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 /** Tema: os três de `tokens.toml` mais o do sistema. Auxio: `theme` + `black_theme`. */
-enum class TemaEscolhido(val rotulo: String) { Sistema("Do sistema"), Escuro("Escuro"), Preto("Preto puro (OLED)"), Claro("Claro") }
+enum class TemaEscolhido(val rotuloPt: String) { Sistema(trChave("Do sistema")), Escuro(trChave("Escuro")), Preto(trChave("Preto puro (OLED)")), Claro(trChave("Claro"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 /** De onde vem o acento. Auxio: `accent` (lá, uma paleta fixa; aqui a capa é o padrão). */
-enum class AcentoEscolhido(val rotulo: String, val cor: Long) {
-    DaCapa("Da capa que toca", 0xFF7C6CF2),
-    Violeta("Violeta", 0xFF7C6CF2),
-    Azul("Azul", 0xFF3D8BF2),
-    Verde("Verde", 0xFF2E9E5B),
-    Laranja("Laranja", 0xFFE0822B),
-    Rosa("Rosa", 0xFFE0558C),
-    Vermelho("Vermelho", 0xFFD9534F),
+enum class AcentoEscolhido(val rotuloPt: String, val cor: Long) {
+    DaCapa(trChave("Da capa que toca"), 0xFF7C6CF2),
+    Violeta(trChave("Violeta"), 0xFF7C6CF2),
+    Azul(trChave("Azul"), 0xFF3D8BF2),
+    Verde(trChave("Verde"), 0xFF2E9E5B),
+    Laranja(trChave("Laranja"), 0xFFE0822B),
+    Rosa(trChave("Rosa"), 0xFFE0558C),
+    Vermelho(trChave("Vermelho"), 0xFFD9534F),;
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
 /** Auxio: `replay_gain`. */
-enum class ModoGanho(val rotulo: String) {
-    Desligado("Desligado"),
-    Faixa("Por faixa"),
-    Album("Por álbum"),
-    Dinamico("Dinâmico (álbum quando toca o álbum em ordem)"),
+enum class ModoGanho(val rotuloPt: String) {
+    Desligado(trChave("Desligado")),
+    Faixa(trChave("Por faixa")),
+    Album(trChave("Por álbum")),
+    Dinamico(trChave("Dinâmico (álbum quando toca o álbum em ordem)")),;
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
 /** Auxio: `play_in_list_with` e `play_in_parent_with`: o que entra na fila ao tocar uma faixa. */
-enum class TocarDe(val rotulo: String) {
-    Mostrado("O que está na tela"),
-    Tudo("Todas as faixas"),
-    Album("O álbum da faixa"),
-    Artista("O artista da faixa"),
-    Genero("O gênero da faixa"),
-    SoEla("Só a faixa"),
+enum class TocarDe(val rotuloPt: String) {
+    Mostrado(trChave("O que está na tela")),
+    Tudo(trChave("Todas as faixas")),
+    Album(trChave("O álbum da faixa")),
+    Artista(trChave("O artista da faixa")),
+    Genero(trChave("O gênero da faixa")),
+    SoEla(trChave("Só a faixa")),;
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
 /** Auxio: `bar_action`: o botão extra do mini-player. */
-enum class AcaoDaBarra(val rotulo: String) { Amar("Amar"), Proxima("Próxima"), Repetir("Repetir"), Embaralhar("Embaralhar") }
+enum class AcaoDaBarra(val rotuloPt: String) { Amar(trChave("Amar")), Proxima(trChave("Próxima")), Repetir(trChave("Repetir")), Embaralhar(trChave("Embaralhar"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 /** Auxio: `cover_mode`. */
-enum class ModoCapas(val rotulo: String) { Desligadas("Sem capas"), Rapidas("Rápidas (miniaturas)"), Qualidade("Alta qualidade") }
+enum class ModoCapas(val rotuloPt: String) { Desligadas(trChave("Sem capas")), Rapidas(trChave("Rápidas (miniaturas)")), Qualidade(trChave("Alta qualidade"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 /**
  * Todas as configurações do app, guardadas no aparelho e observáveis pela interface. Os nomes entre
@@ -150,4 +171,10 @@ class Preferencias(ctx: Context) {
     var tato by bool("tato", true)
     var sons by bool("sons", false)
     var movimentoReduzido by bool("movimento_reduzido", false)
+
+    /** R7.12: "sistema" ou um código dos catálogos ("pt-BR", "en"). */
+    var idioma by texto("idioma", "sistema")
+
+    /** R7.12: a primeira execução guiada já foi vista (ou pulada). */
+    var boasVindasVistas by bool("boas_vindas_vistas", false)
 }

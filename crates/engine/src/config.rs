@@ -177,6 +177,8 @@ pub struct Audio {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Interface {
+    /// R7.12: idioma da interface: `sistema` (o do Windows/Android) ou um código (`pt-BR`, `en`).
+    pub idioma: String,
     /// `sistema`, `escuro`, `claro` ou `preto`.
     pub tema: String,
     /// O acento nasce da capa que está tocando.
@@ -328,6 +330,7 @@ impl Default for Audio {
 impl Default for Interface {
     fn default() -> Self {
         Self {
+            idioma: "sistema".into(),
             tema: "sistema".into(),
             cor_da_capa: true,
             sons: true,

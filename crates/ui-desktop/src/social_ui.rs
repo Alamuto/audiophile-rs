@@ -40,10 +40,10 @@ impl AbaSocial {
 
     pub fn nome(self) -> &'static str {
         match self {
-            AbaSocial::Salas => "Salas",
-            AbaSocial::Conversas => "Conversas",
-            AbaSocial::Amigos => "Amigos",
-            AbaSocial::Interesses => "Interesses",
+            AbaSocial::Salas => tr!("Salas"),
+            AbaSocial::Conversas => tr!("Conversas"),
+            AbaSocial::Amigos => tr!("Amigos"),
+            AbaSocial::Interesses => tr!("Interesses"),
         }
     }
 
@@ -226,19 +226,19 @@ impl Social {
             criar_privada: false,
             esperando_sala: None,
             nota_editando: None,
-            campo_sala: campo("Nome da sala", window, cx),
+            campo_sala: campo(tr!("Nome da sala"), window, cx),
             campo_msg_sala: campo(
-                "Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)",
+                tr!("Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)"),
                 window,
                 cx,
             ),
-            campo_msg_privada: campo("Mensagem  (/me age, /np anuncia a faixa)", window, cx),
-            campo_conversa: campo("Conversar com…", window, cx),
-            campo_amigo: campo("Nome de quem adicionar", window, cx),
-            campo_interesse: campo("Artista, gênero, assunto…", window, cx),
-            campo_nota: campo("Nota sobre o amigo", window, cx),
-            campo_convidar: campo("Convidar alguém", window, cx),
-            filtro_salas: campo("Procurar sala", window, cx),
+            campo_msg_privada: campo(tr!("Mensagem  (/me age, /np anuncia a faixa)"), window, cx),
+            campo_conversa: campo(tr!("Conversar com…"), window, cx),
+            campo_amigo: campo(tr!("Nome de quem adicionar"), window, cx),
+            campo_interesse: campo(tr!("Artista, gênero, assunto…"), window, cx),
+            campo_nota: campo(tr!("Nota sobre o amigo"), window, cx),
+            campo_convidar: campo(tr!("Convidar alguém"), window, cx),
+            filtro_salas: campo(tr!("Procurar sala"), window, cx),
             rolagem_sala: ScrollHandle::new(),
             rolagem_privada: ScrollHandle::new(),
             descer: false,
@@ -323,11 +323,11 @@ pub enum AcaoSocial {
 pub fn ha_quanto(desde: u64) -> String {
     let s = agora().saturating_sub(desde);
     match s {
-        0..=89 => "agora há pouco".into(),
-        90..=3599 => format!("há {} min", s / 60),
-        3600..=86_399 => format!("há {} h", s / 3600),
+        0..=89 => tr!("agora há pouco").into(),
+        90..=3599 => trf!("há {a0} min", a0 = s / 60),
+        3600..=86_399 => trf!("há {a0} h", a0 = s / 3600),
         86_400..=172_799 => "ontem".into(),
-        _ => format!("há {} dias", s / 86_400),
+        _ => trf!("há {a0} dias", a0 = s / 86_400),
     }
 }
 
@@ -421,7 +421,7 @@ impl Casca {
                 }
             }
             Evento::SalaRecusada { sala } => {
-                self.avisar(format!("A sala {sala} é privada de outra pessoa"), true);
+                self.avisar(trf!("A sala {sala} é privada de outra pessoa", sala = sala), true);
                 self.tocar_som(Som::Erro);
             }
             Evento::SalaMensagem {
@@ -455,8 +455,8 @@ impl Casca {
                     let previa: String = texto.chars().take(80).collect();
                     let alvo = format!("sala:{sala}");
                     if mencao && n.mencao_sala {
-                        self.avisar(format!("{usuario} citou você em {sala}"), false);
-                        self.notificar_windows(&format!("{usuario} citou você em {sala}"), &previa, &alvo);
+                        self.avisar(trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala), false);
+                        self.notificar_windows(&trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala), &previa, &alvo);
                         self.som_slsk(Som::Atencao);
                     } else if n.sala {
                         self.avisar(
@@ -474,14 +474,14 @@ impl Casca {
                     let nome = membro.nome.clone();
                     s.membros.push(membro);
                     s.ordenar();
-                    empurrar(&mut s.mensagens, Mensagem::sistema(format!("{nome} entrou")));
+                    empurrar(&mut s.mensagens, Mensagem::sistema(trf!("{nome} entrou", nome = nome)));
                 }
             }
             Evento::SalaSaida { sala, usuario } => {
                 if let Some(s) = self.social.sala(&sala) {
                     s.membros.retain(|m| m.nome != usuario);
                     s.tickers.retain(|(u, _)| *u != usuario);
-                    empurrar(&mut s.mensagens, Mensagem::sistema(format!("{usuario} saiu")));
+                    empurrar(&mut s.mensagens, Mensagem::sistema(trf!("{usuario} saiu", usuario = usuario)));
                 }
             }
             Evento::SalaTickers { sala, tickers } => {
@@ -601,9 +601,9 @@ impl Casca {
                     && (antes == 0) != (status == 0)
                 {
                     let txt = if status == 0 {
-                        "saiu do Soulseek"
+                        tr!("saiu do Soulseek")
                     } else {
-                        "entrou no Soulseek"
+                        tr!("entrou no Soulseek")
                     };
                     self.avisar(format!("{usuario} {txt}"), false);
                     self.tocar_som(Som::Pareado);
@@ -645,7 +645,7 @@ impl Casca {
     fn mudanca_sala(&mut self, sala: &str, m: MudancaSala) {
         let Some(s) = self.social.sala(sala) else {
             if let MudancaSala::Membro(true) = m {
-                self.avisar(format!("Você foi aceito na sala privada {sala}"), false);
+                self.avisar(trf!("Você foi aceito na sala privada {sala}", sala = sala), false);
             }
             return;
         };
@@ -660,13 +660,13 @@ impl Casca {
                 if !s.com_acesso.contains(&u) {
                     s.com_acesso.push(u.clone());
                 }
-                empurrar(&mut s.mensagens, Mensagem::sistema(format!("{u} ganhou acesso à sala")));
+                empurrar(&mut s.mensagens, Mensagem::sistema(trf!("{u} ganhou acesso à sala", u = u)));
             }
             MudancaSala::MembroSaiu(u) => {
                 s.com_acesso.retain(|x| *x != u);
                 empurrar(
                     &mut s.mensagens,
-                    Mensagem::sistema(format!("{u} perdeu o acesso à sala")),
+                    Mensagem::sistema(trf!("{u} perdeu o acesso à sala", u = u)),
                 );
             }
             MudancaSala::OperadorEntrou(u) => {
@@ -684,7 +684,7 @@ impl Casca {
             MudancaSala::Membro(false) => {
                 empurrar(
                     &mut s.mensagens,
-                    Mensagem::sistema("Você perdeu o acesso a esta sala".into()),
+                    Mensagem::sistema(tr!("Você perdeu o acesso a esta sala").into()),
                 );
             }
             MudancaSala::Membro(true) | MudancaSala::Operador(_) => {}
@@ -713,13 +713,13 @@ impl Casca {
             return Some(texto);
         }
         let Some(f) = self.atual.as_ref() else {
-            self.avisar("Nada tocando agora para anunciar", true);
+            self.avisar(tr!("Nada tocando agora para anunciar"), true);
             self.tocar_som(Som::Atencao);
             return None;
         };
         let s = crate::slsk_cfg::np_de(&self.motor.config().soulseek.tocando_agora.formato, f);
         if s.is_empty() {
-            self.avisar("O modelo do /np ficou vazio para esta faixa", true);
+            self.avisar(tr!("O modelo do /np ficou vazio para esta faixa"), true);
             return None;
         }
         Some(s)
@@ -807,7 +807,7 @@ impl Casca {
                     return;
                 }
                 if !conectado {
-                    self.avisar("Conecte ao Soulseek para entrar numa sala", true);
+                    self.avisar(tr!("Conecte ao Soulseek para entrar numa sala"), true);
                     return;
                 }
                 self.social.esperando_sala = Some(nome.clone());
@@ -849,9 +849,9 @@ impl Casca {
                 if let Some(t) = texto.trim().strip_prefix("/ticker") {
                     let t = t.trim().to_owned();
                     let msg = if t.is_empty() {
-                        "Recado tirado"
+                        tr!("Recado tirado")
                     } else {
-                        "Recado deixado na sala"
+                        tr!("Recado deixado na sala")
                     };
                     self.social_pedir(PedidoSocial::Ticker { sala, texto: t });
                     self.avisar(msg, false);
@@ -911,7 +911,7 @@ impl Casca {
                     return;
                 }
                 if !conectado {
-                    self.avisar("Conecte ao Soulseek para mandar mensagens", true);
+                    self.avisar(tr!("Conecte ao Soulseek para mandar mensagens"), true);
                     return;
                 }
                 let Some(texto) = self.expandir_np(texto) else { return };
@@ -931,16 +931,16 @@ impl Casca {
             }
             AcaoSocial::AdicionarAmigoNome(nome) => {
                 if self.motor.config().soulseek.amigos.iter().any(|a| a.nome == *nome) {
-                    self.avisar(format!("{nome} já é amigo"), false);
+                    self.avisar(trf!("{nome} já é amigo", nome = nome), false);
                     return;
                 }
                 self.social_pedir(PedidoSocial::AdicionarAmigo { usuario: nome.clone() });
-                self.avisar(format!("{nome} entrou nos amigos"), false);
+                self.avisar(trf!("{nome} entrou nos amigos", nome = nome), false);
                 self.tocar_som(Som::Pareado);
             }
             AcaoSocial::RemoverAmigo(nome) => {
                 self.social_pedir(PedidoSocial::RemoverAmigo { usuario: nome.clone() });
-                self.avisar(format!("{nome} saiu dos amigos"), false);
+                self.avisar(trf!("{nome} saiu dos amigos", nome = nome), false);
             }
             AcaoSocial::AlternarAvisar(n) => self.mudar_amigo(n, |a| a.avisar = !a.avisar),
             AcaoSocial::AlternarConfiavel(n) => self.mudar_amigo(n, |a| a.confiavel = !a.confiavel),
@@ -1026,7 +1026,7 @@ impl Casca {
                     let sala = s.nome.clone();
                     let campo = self.social.campo_convidar.clone();
                     self.limpar(&campo, window, cx);
-                    self.avisar(format!("{u} foi convidado para {sala}"), false);
+                    self.avisar(trf!("{u} foi convidado para {sala}", u = u, sala = sala), false);
                     self.social_pedir(PedidoSocial::Membro {
                         sala,
                         usuario: u,
@@ -1124,10 +1124,10 @@ impl Casca {
         };
         let mut jazz = VecDeque::new();
         for (i, (a, t)) in [
-            ("discoteca_azul", "alguém tem a remasterização de 2020 do Kind of Blue?"),
-            ("vinil_e_cafe", "tenho a de 1997, em FLAC 24/96"),
-            ("ouvinte_exemplo", "eu tenho a de 2020, pode pegar na pasta Jazz"),
-            ("discoteca_azul", "valeu, ouvinte_exemplo! já está na fila"),
+            ("discoteca_azul", tr!("alguém tem a remasterização de 2020 do Kind of Blue?")),
+            ("vinil_e_cafe", tr!("tenho a de 1997, em FLAC 24/96")),
+            ("ouvinte_exemplo", tr!("eu tenho a de 2020, pode pegar na pasta Jazz")),
+            ("discoteca_azul", tr!("valeu, ouvinte_exemplo! já está na fila")),
         ]
         .into_iter()
         .enumerate()
@@ -1156,7 +1156,7 @@ impl Casca {
                     membro("sax_tenor", 1, 300_000, 811),
                     membro("vinil_e_cafe", 2, 2_100_000, 40_210),
                 ],
-                tickers: vec![("vinil_e_cafe".into(), "ouvindo A Love Supreme".into())],
+                tickers: vec![("vinil_e_cafe".into(), tr!("ouvindo A Love Supreme").into())],
                 mensagens: jazz,
                 nao_lidas: 0,
                 mencoes: 0,
@@ -1164,7 +1164,7 @@ impl Casca {
                 com_acesso: Vec::new(),
             },
             Sala {
-                nome: "bossa nova".into(),
+                nome: tr!("bossa nova").into(),
                 membros: vec![membro("ouvinte_exemplo", 2, 1_200_000, 2_873)],
                 tickers: Vec::new(),
                 mensagens: VecDeque::new(),
@@ -1182,7 +1182,7 @@ impl Casca {
                 ("jazz".into(), 128),
                 ("eletronica".into(), 96),
                 ("classica".into(), 77),
-                ("bossa nova".into(), 41),
+                (tr!("bossa nova").into(), 41),
             ],
             nossas: Vec::new(),
             membro: Vec::new(),
@@ -1233,12 +1233,12 @@ impl Casca {
         self.social.recomendacoes = Some((
             false,
             vec![
-                ("hard bop".into(), 18),
-                ("modal jazz".into(), 15),
-                ("cool jazz".into(), 12),
-                ("bossa nova".into(), 9),
-                ("free jazz".into(), 7),
-                ("soul jazz".into(), 6),
+                (tr!("hard bop").into(), 18),
+                (tr!("modal jazz").into(), 15),
+                (tr!("cool jazz").into(), 12),
+                (tr!("bossa nova").into(), 9),
+                (tr!("free jazz").into(), 7),
+                (tr!("soul jazz").into(), 6),
                 ("fusion".into(), 4),
             ],
         ));
@@ -1262,17 +1262,17 @@ impl Casca {
             c.amigos = vec![
                 amigo(
                     "vinil_e_cafe",
-                    "troca discos de jazz; tem o box do Coltrane",
+                    tr!("troca discos de jazz; tem o box do Coltrane"),
                     true,
                     true,
                     true,
                     0,
                 ),
                 amigo("discoteca_azul", "", true, false, false, 0),
-                amigo("sax_tenor", "toca na banda do bairro", false, false, false, 0),
+                amigo("sax_tenor", tr!("toca na banda do bairro"), false, false, false, 0),
                 amigo(
                     "velha_guarda",
-                    "samba de raiz",
+                    tr!("samba de raiz"),
                     false,
                     true,
                     false,
@@ -1281,10 +1281,10 @@ impl Casca {
             ];
             c.interesses.gosta = vec![
                 "jazz".into(),
-                "bossa nova".into(),
-                "john coltrane".into(),
+                tr!("bossa nova").into(),
+                tr!("john coltrane").into(),
                 "samba".into(),
-                "trilhas sonoras".into(),
+                tr!("trilhas sonoras").into(),
             ];
             c.interesses.nao_gosta = vec!["sertanejo".into()];
         });

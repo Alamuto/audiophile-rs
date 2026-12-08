@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -56,10 +58,10 @@ fun alternarOculta(caminho: String) {
     val l = estado.prefs.faixasOcultas
     if (caminho in l) {
         estado.prefs.faixasOcultas = l - caminho
-        Ui.avisar("A faixa voltou a aparecer")
+        Ui.avisar(tr("A faixa voltou a aparecer"))
     } else {
         estado.prefs.faixasOcultas = l + caminho
-        Ui.avisar("Faixa escondida: some do Descobrir e a fila pula ela")
+        Ui.avisar(tr("Faixa escondida: some do Descobrir e a fila pula ela"))
     }
 }
 
@@ -68,7 +70,7 @@ fun salvarNosSalvos(caminhos: List<String>) {
     val existente = estado.playlists.firstOrNull { it.nome == SALVOS }
     estado.playlist { b ->
         if (existente == null) b.criarPlaylist(SALVOS, caminhos) else b.adicionarAPlaylist(existente.id, caminhos, true)
-        "${plural(caminhos.size, "faixa", "faixas")} em $SALVOS"
+        "${plural(caminhos.size, tr("faixa"), tr("faixas"))} em $SALVOS"
     }
 }
 
@@ -123,7 +125,7 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         Column(Modifier.padding(horizontal = Tokens.x4)) {
             Texto(a.nome, Tokens.tipoDisplay, linhas = 2, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Artista(i)) })
             Spacer(Modifier.height(Tokens.x1))
-            Texto("${plural(a.albuns.size, "álbum", "álbuns")} · ${plural(a.faixas.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
+            Texto("${plural(a.albuns.size, tr("álbum"), tr("álbuns"))} · ${plural(a.faixas.size, tr("faixa"), tr("faixas"))}", Tokens.tipoCaption, cores.textMuted)
         }
         // o play começa pelas suas mais tocadas
         Acoes(ordem.ifEmpty { a.faixas.map { it.toInt() } }, c, null, null, Alvo.Artista(i))
@@ -132,11 +134,11 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         item(key = "abas") {
             AbasSublinhadas(
                 listOf(
-                    Triple("Início", null, null),
-                    Triple("Álbuns", null, p.albuns.size),
-                    Triple("Singles e EPs", null, p.singles.size),
-                    Triple("Coletâneas", null, p.coletaneas.size),
-                    Triple("Participações", null, p.participacoes.size),
+                    Triple(tr("Início"), null, null),
+                    Triple(tr("Álbuns"), null, p.albuns.size),
+                    Triple(tr("Singles e EPs"), null, p.singles.size),
+                    Triple(tr("Coletâneas"), null, p.coletaneas.size),
+                    Triple(tr("Participações"), null, p.participacoes.size),
                 ),
                 aba,
             ) { aba = it }
@@ -145,20 +147,20 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         if (aba == 0) {
             val mais = p.maisTocadas.map { it.toInt() }
             if (mais.isNotEmpty()) {
-                item(key = "mt-t") { Texto("Suas mais tocadas", Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x2)) }
+                item(key = "mt-t") { Texto(tr("Suas mais tocadas"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x2)) }
                 items(mais, key = { "mt$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(mais, f, doPai = true, de = origemDe(c, Alvo.Artista(i))) } }
             }
             p.destaque?.toInt()?.let { d ->
                 item(key = "destaque") { Destaque(c, d, c.albuns[d].tocadas > 0u) { nav.abrir(Tela.Album(d)) } }
             }
-            val nomes = listOf("Álbuns", "Singles e EPs", "Coletâneas", "Participações")
+            val nomes = listOf(tr("Álbuns"), tr("Singles e EPs"), tr("Coletâneas"), tr("Participações"))
             for ((k, l) in grupos.withIndex()) {
                 if (l.isEmpty()) continue
                 item(key = "g$k") {
                     Column(Modifier.padding(top = Tokens.x6)) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
                             Texto(nomes[k], Tokens.tipoTitle2, modifier = Modifier.weight(1f))
-                            if (l.size > 3) Texto("Ver tudo", Tokens.tipoCallout, cores.textMuted, peso = 600, modifier = Modifier.toque(0.95f, "Ver tudo") { aba = k + 1 })
+                            if (l.size > 3) Texto(tr("Ver tudo"), Tokens.tipoCallout, cores.textMuted, peso = 600, modifier = Modifier.toque(0.95f, tr("Ver tudo")) { aba = k + 1 })
                         }
                         Spacer(Modifier.height(Tokens.x3))
                         LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
@@ -172,7 +174,7 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
             }
         } else {
             val l = grupos[aba - 1]
-            if (l.isEmpty()) item(key = "nada") { Vazio(Icones.disc3, "Nada aqui", "Este artista não tem lançamentos deste tipo na coleção.") }
+            if (l.isEmpty()) item(key = "nada") { Vazio(Icones.disc3, tr("Nada aqui"), tr("Este artista não tem lançamentos deste tipo na coleção.")) }
             for (trio in l.chunked(3)) {
                 item(key = "t${trio.first()}") {
                     Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
@@ -189,7 +191,7 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
 private fun Destaque(c: Colecao, al: Int, mais: Boolean, abrir: () -> Unit) {
     val a = c.albuns[al]
     Column(Modifier.padding(top = Tokens.x5)) {
-        Texto("Destaque", Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
+        Texto(tr("Destaque"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
         Row(
             Modifier.padding(horizontal = Tokens.x4).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised).toque(0.98f, a.titulo, acao = abrir).padding(Tokens.x3),
             verticalAlignment = Alignment.CenterVertically,
@@ -197,9 +199,9 @@ private fun Destaque(c: Colecao, al: Int, mais: Boolean, abrir: () -> Unit) {
             Capa(a.capa, Modifier.size(88.dp), raio = Tokens.raioSmall)
             Spacer(Modifier.width(Tokens.x3))
             Column(Modifier.weight(1f)) {
-                Texto(if (mais) "O QUE VOCÊ MAIS TOCA" else "CHEGOU POR ÚLTIMO", Tokens.tipoMicro, acento)
+                Texto(if (mais) tr("O QUE VOCÊ MAIS TOCA") else tr("CHEGOU POR ÚLTIMO"), Tokens.tipoMicro, acento)
                 Texto(a.titulo, Tokens.tipoHeadline, linhas = 2)
-                Texto(listOfNotNull(a.ano.takeIf { it > 0u }?.toString(), plural(a.faixas.size, "faixa", "faixas")).joinToString(" · "), Tokens.tipoCaption, cores.textMuted)
+                Texto(listOfNotNull(a.ano.takeIf { it > 0u }?.toString(), plural(a.faixas.size, tr("faixa"), tr("faixas"))).joinToString(" · "), Tokens.tipoCaption, cores.textMuted)
             }
         }
     }
@@ -229,7 +231,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     TelaColecao(f.titulo, cor.fundo, nav, pad, {
         CapaGrande(f.capa ?: al.capa)
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(if (oculta) "FAIXA · ESCONDIDA" else "FAIXA", Tokens.tipoMicro, acento)
+            Texto(if (oculta) tr("FAIXA · ESCONDIDA") else tr("FAIXA"), Tokens.tipoMicro, acento)
             Texto(f.titulo, Tokens.tipoTitle1, linhas = 3)
             Spacer(Modifier.height(Tokens.x1))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -238,48 +240,48 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     f.artistas.joinToString(", "),
                     Tokens.tipoCallout,
                     peso = 600,
-                    modifier = if (art != null) Modifier.toque(0.97f, "Artista") { nav.abrir(Tela.Artista(art)) } else Modifier,
+                    modifier = if (art != null) Modifier.toque(0.97f, tr("Artista")) { nav.abrir(Tela.Artista(art)) } else Modifier,
                 )
                 Texto("  ·  ", Tokens.tipoCallout, cores.textMuted)
-                Texto(al.titulo, Tokens.tipoCallout, cores.textMuted, modifier = Modifier.weight(1f, fill = false).toque(0.97f, "Álbum") { nav.abrir(Tela.Album(f.album.toInt())) })
+                Texto(al.titulo, Tokens.tipoCallout, cores.textMuted, modifier = Modifier.weight(1f, fill = false).toque(0.97f, tr("Álbum")) { nav.abrir(Tela.Album(f.album.toInt())) })
             }
             Spacer(Modifier.height(Tokens.x3))
             Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-                Chip("Tocar", true) {
+                Chip(tr("Tocar"), true) {
                     val l = c.faixasDoAlbum(f.album.toInt())
                     estado.tocador.tocarDaLista(l, i, doPai = true, de = origemDe(c, Alvo.Album(f.album.toInt())))
                 }
-                Chip(if (oculta) "Mostrar" else "Ocultar", false) { alternarOculta(f.caminho) }
-                Chip("Mais", false) { acoesDaFaixaDireto(c, i) }
+                Chip(if (oculta) tr("Mostrar") else tr("Ocultar"), false) { alternarOculta(f.caminho) }
+                Chip(tr("Mais"), false) { acoesDaFaixaDireto(c, i) }
             }
         }
         Spacer(Modifier.height(Tokens.x4))
     }) {
         item(key = "abas") {
-            AbasSublinhadas(listOf(Triple("Letra", null, null), Triple("Créditos", null, null), Triple("Parecidas", null, parecidas.size.takeIf { it > 0 })), aba) { aba = it }
+            AbasSublinhadas(listOf(Triple(tr("Letra"), null, null), Triple(tr("Créditos"), null, null), Triple(tr("Parecidas"), null, parecidas.size.takeIf { it > 0 })), aba) { aba = it }
         }
         when (aba) {
             0 -> {
                 val l = letra
                 if (l == null || l.linhas.isEmpty()) {
-                    item(key = "sem") { Vazio(Icones.micVocal, "Sem letra", "Ponha um .lrc ao lado do arquivo, ou deixe as letras online ligadas.") }
+                    item(key = "sem") { Vazio(Icones.micVocal, tr("Sem letra"), tr("Ponha um .lrc ao lado do arquivo, ou deixe as letras online ligadas.")) }
                 } else {
                     items(l.linhas.size, key = { "l$it" }) { k ->
                         val t = l.linhas[k].texto
                         if (t.isBlank()) Spacer(Modifier.height(Tokens.x3))
                         else Texto(t, Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = 3.dp))
                     }
-                    item(key = "origem") { Texto("Letra: ${l.origem}", Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4)) }
+                    item(key = "origem") { Texto(trf("Letra: {origem}", "origem" to l.origem), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4)) }
                 }
             }
             1 -> {
                 val pares = buildList {
-                    add("Intérpretes" to f.artistas.joinToString(", "))
+                    add(tr("Intérpretes") to f.artistas.joinToString(", "))
                     for (cr in creditos) add(cr.papel.replaceFirstChar { it.uppercase() } to cr.nome)
-                    add("Álbum" to al.titulo)
-                    if (f.numero > 0u) add("Faixa" to "${f.numero}")
-                    if (f.generos.isNotEmpty()) add("Gêneros" to f.generos.joinToString(", "))
-                    add("Arquivo" to al.qualidade)
+                    add(tr("Álbum") to al.titulo)
+                    if (f.numero > 0u) add(tr("Faixa") to "${f.numero}")
+                    if (f.generos.isNotEmpty()) add(tr("Gêneros") to f.generos.joinToString(", "))
+                    add(tr("Arquivo") to al.qualidade)
                     add("De onde veio" to f.caminho)
                 }
                 items(pares.size, key = { "c$it" }) { k ->
@@ -290,7 +292,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 }
                 if (creditos.isEmpty()) {
                     item(key = "c-dica") {
-                        Texto("Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo.", Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4))
+                        Texto(tr("Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo."), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4))
                     }
                 }
             }
@@ -313,15 +315,15 @@ fun BarraSelecao(c: Colecao, sel: List<Int>, limpar: () -> Unit) {
         Modifier.padding(Tokens.x3).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised).padding(vertical = Tokens.x2),
     ) {
         Row(Modifier.padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
-            Texto("${sel.size} selecionadas", Tokens.tipoHeadline, modifier = Modifier.weight(1f))
-            BotaoIcone(Icones.x, "Limpar seleção", cores.textMuted, 20.dp) { limpar() }
+            Texto(trf("{n} selecionadas", "n" to sel.size), Tokens.tipoHeadline, modifier = Modifier.weight(1f))
+            BotaoIcone(Icones.x, tr("Limpar seleção"), cores.textMuted, 20.dp) { limpar() }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = Tokens.x3), horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-            AcaoSel(Icones.listStart, "A seguir") { estado.tocador.aSeguir(caminhos); Ui.avisar("Toca a seguir"); limpar() }
-            AcaoSel(Icones.listEnd, "Fila") { estado.tocador.naFila(caminhos); Ui.avisar("Na fila"); limpar() }
-            AcaoSel(Icones.listPlus, "Playlist") { Ui.paraPlaylist = caminhos; limpar() }
-            AcaoSel(Icones.bookmark, "Salvar") { salvarNosSalvos(caminhos); limpar() }
-            AcaoSel(Icones.heart, "Amar") { estado.amar(caminhos, true); limpar() }
+            AcaoSel(Icones.listStart, tr("A seguir")) { estado.tocador.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")); limpar() }
+            AcaoSel(Icones.listEnd, tr("Fila")) { estado.tocador.naFila(caminhos); Ui.avisar(tr("Na fila")); limpar() }
+            AcaoSel(Icones.listPlus, tr("Playlist")) { Ui.paraPlaylist = caminhos; limpar() }
+            AcaoSel(Icones.bookmark, tr("Salvar")) { salvarNosSalvos(caminhos); limpar() }
+            AcaoSel(Icones.heart, tr("Amar")) { estado.amar(caminhos, true); limpar() }
         }
     }
 }

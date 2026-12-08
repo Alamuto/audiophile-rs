@@ -17,14 +17,14 @@ pub(super) const VAO: f32 = 22.0;
 /// Colunas que a lista de faixas sabe mostrar: (chave na config, coluna, rótulo, largura fixa ou
 /// flexível, alinhada à direita). O título está sempre lá.
 pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
-    ("artista", ColunaFaixa::Artista, "Artista", None, false),
-    ("album", ColunaFaixa::Album, "Álbum", None, false),
-    ("ano", ColunaFaixa::Ano, "Ano", Some(44.0), false),
-    ("qualidade", ColunaFaixa::Qualidade, "Qualidade", Some(104.0), false),
-    ("nota", ColunaFaixa::Nota, "Estrelas", Some(98.0), false),
-    ("tocadas", ColunaFaixa::Tocadas, "Tocadas", Some(62.0), true),
-    ("adicionada", ColunaFaixa::Adicionada, "Adicionada", Some(84.0), false),
-    ("duracao", ColunaFaixa::Duracao, "Duração", Some(64.0), true),
+    ("artista", ColunaFaixa::Artista, tr_chave!("Artista"), None, false),
+    ("album", ColunaFaixa::Album, tr_chave!("Álbum"), None, false),
+    ("ano", ColunaFaixa::Ano, tr_chave!("Ano"), Some(44.0), false),
+    ("qualidade", ColunaFaixa::Qualidade, tr_chave!("Qualidade"), Some(104.0), false),
+    ("nota", ColunaFaixa::Nota, tr_chave!("Estrelas"), Some(98.0), false),
+    ("tocadas", ColunaFaixa::Tocadas, tr_chave!("Tocadas"), Some(62.0), true),
+    ("adicionada", ColunaFaixa::Adicionada, tr_chave!("Adicionada"), Some(84.0), false),
+    ("duracao", ColunaFaixa::Duracao, tr_chave!("Duração"), Some(64.0), true),
 ];
 const LINHA_COMPACTA: f32 = 32.0;
 
@@ -76,48 +76,48 @@ pub(super) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor 
 /// Rótulo do topo da página do artista, do tipo e do país no MusicBrainz ("GRUPO · REINO UNIDO").
 pub(super) fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
     let t = match tipo_mb {
-        "Person" => "ARTISTA",
-        "Group" => "GRUPO",
-        "Orchestra" => "ORQUESTRA",
-        "Choir" => "CORO",
-        "Character" => "PERSONAGEM",
-        _ => "ARTISTA",
+        "Person" => tr!("ARTISTA"),
+        "Group" => tr!("GRUPO"),
+        "Orchestra" => tr!("ORQUESTRA"),
+        "Choir" => tr!("CORO"),
+        "Character" => tr!("PERSONAGEM"),
+        _ => tr!("ARTISTA"),
     };
     let p = match pais {
-        "BR" => "BRASIL",
-        "PT" => "PORTUGAL",
-        "US" => "ESTADOS UNIDOS",
-        "GB" => "REINO UNIDO",
-        "IE" => "IRLANDA",
-        "CA" => "CANADÁ",
-        "AU" => "AUSTRÁLIA",
-        "NZ" => "NOVA ZELÂNDIA",
-        "FR" => "FRANÇA",
-        "DE" => "ALEMANHA",
-        "IT" => "ITÁLIA",
-        "ES" => "ESPANHA",
-        "NL" => "PAÍSES BAIXOS",
-        "BE" => "BÉLGICA",
-        "SE" => "SUÉCIA",
-        "NO" => "NORUEGA",
-        "DK" => "DINAMARCA",
-        "FI" => "FINLÂNDIA",
-        "IS" => "ISLÂNDIA",
-        "JP" => "JAPÃO",
-        "KR" => "COREIA DO SUL",
-        "CU" => "CUBA",
-        "AR" => "ARGENTINA",
-        "MX" => "MÉXICO",
-        "CL" => "CHILE",
-        "CO" => "COLÔMBIA",
-        "JM" => "JAMAICA",
-        "AT" => "ÁUSTRIA",
-        "CH" => "SUÍÇA",
-        "PL" => "POLÔNIA",
-        "RU" => "RÚSSIA",
-        "ZA" => "ÁFRICA DO SUL",
-        "NG" => "NIGÉRIA",
-        "IN" => "ÍNDIA",
+        "BR" => tr!("BRASIL"),
+        "PT" => tr!("PORTUGAL"),
+        "US" => tr!("ESTADOS UNIDOS"),
+        "GB" => tr!("REINO UNIDO"),
+        "IE" => tr!("IRLANDA"),
+        "CA" => tr!("CANADÁ"),
+        "AU" => tr!("AUSTRÁLIA"),
+        "NZ" => tr!("NOVA ZELÂNDIA"),
+        "FR" => tr!("FRANÇA"),
+        "DE" => tr!("ALEMANHA"),
+        "IT" => tr!("ITÁLIA"),
+        "ES" => tr!("ESPANHA"),
+        "NL" => tr!("PAÍSES BAIXOS"),
+        "BE" => tr!("BÉLGICA"),
+        "SE" => tr!("SUÉCIA"),
+        "NO" => tr!("NORUEGA"),
+        "DK" => tr!("DINAMARCA"),
+        "FI" => tr!("FINLÂNDIA"),
+        "IS" => tr!("ISLÂNDIA"),
+        "JP" => tr!("JAPÃO"),
+        "KR" => tr!("COREIA DO SUL"),
+        "CU" => tr!("CUBA"),
+        "AR" => tr!("ARGENTINA"),
+        "MX" => tr!("MÉXICO"),
+        "CL" => tr!("CHILE"),
+        "CO" => tr!("COLÔMBIA"),
+        "JM" => tr!("JAMAICA"),
+        "AT" => tr!("ÁUSTRIA"),
+        "CH" => tr!("SUÍÇA"),
+        "PL" => tr!("POLÔNIA"),
+        "RU" => tr!("RÚSSIA"),
+        "ZA" => tr!("ÁFRICA DO SUL"),
+        "NG" => tr!("NIGÉRIA"),
+        "IN" => tr!("ÍNDIA"),
         _ => "",
     };
     if p.is_empty() {
@@ -143,7 +143,7 @@ fn iniciais(nome: &str) -> String {
 pub(super) fn duracao_longa(ms: u64) -> String {
     let min = ms / 60_000;
     if min >= 60 {
-        format!("{} h {} min", min / 60, min % 60)
+        trf!("{a0} h {a1} min", a0 = min / 60, a1 = min % 60)
     } else {
         format!("{min} min")
     }
@@ -299,7 +299,7 @@ impl Casca {
         let limpar = self.botao(
             "limpar_filtro",
             Some("circle-x"),
-            "Limpar filtro",
+            tr!("Limpar filtro"),
             false,
             v,
             cx,
@@ -308,7 +308,7 @@ impl Casca {
         let buscar = self.botao(
             "buscar_tudo",
             Some("search"),
-            "Buscar em tudo",
+            tr!("Buscar em tudo"),
             false,
             v,
             cx,
@@ -330,11 +330,11 @@ impl Casca {
                     .justify_center()
                     .child(ico("search", 26.0, v.ac())),
             )
-            .child(tipo(div(), t().tipo.headline).child(format!("Nada com “{q}”")))
+            .child(tipo(div(), t().tipo.headline).child(trf!("Nada com “{q}”", q = q)))
             .child(
                 tipo(div(), t().tipo.body)
                     .text_color(v.fraco())
-                    .child("O filtro olha título, artista e álbum, sem acento."),
+                    .child(tr!("O filtro olha título, artista e álbum, sem acento.")),
             )
             .child(div().mt(px(4.0)).flex().gap(px(10.0)).child(limpar).child(buscar))
     }
@@ -343,7 +343,7 @@ impl Casca {
         let b = self.botao(
             "vazia_config",
             Some("folder-open"),
-            "Escolher pastas",
+            tr!("Escolher pastas"),
             true,
             v,
             cx,
@@ -371,11 +371,11 @@ impl Casca {
                             .justify_center()
                             .child(ico(tl.icone(), 30.0, v.ac())),
                     )
-                    .child(tipo(div(), t().tipo.headline).child("Sua coleção está vazia"))
+                    .child(tipo(div(), t().tipo.headline).child(tr!("Sua coleção está vazia")))
                     .child(
                         tipo(div(), t().tipo.body)
                             .text_color(v.fraco())
-                            .child("Diga onde está a sua música e ela aparece aqui, já organizada."),
+                            .child(tr!("Diga onde está a sua música e ela aparece aqui, já organizada.")),
                     )
                     .child(div().mt(px(6.0)).child(b)),
                 1,
@@ -408,7 +408,7 @@ impl Casca {
             .flex()
             .flex_col()
             .gap(px(20.0))
-            .child(Self::entrar(Self::cabecalho(tl.nome(), "Montando a coleção…", v), 0, p))
+            .child(Self::entrar(Self::cabecalho(tl.nome(), tr!("Montando a coleção…"), v), 0, p))
             .child(grade)
     }
 
@@ -545,19 +545,19 @@ impl Casca {
         let total = self.colecao.as_ref().map_or(0, |c| c.albuns.len());
         let q = self.filtro_de(Tela::Albuns);
         let sub = if q.is_empty() {
-            plural(total, "álbum", "álbuns")
+            plural(total, tr!("álbum"), tr!("álbuns"))
         } else {
             format!(
                 "{} de {}",
                 formatar_num(lista.len() as u64),
-                plural(total, "álbum", "álbuns")
+                plural(total, tr!("álbum"), tr!("álbuns"))
             )
         };
         let controles = vec![
             self.campo_filtro(v).into_any_element(),
             self.botao_ordem(v, cx).into_any_element(),
         ];
-        let topo = self.topo("Álbuns", sub, controles, p, v);
+        let topo = self.topo(tr!("Álbuns"), sub, controles, p, v);
         let menu = self.menu_ordem_vista(v, cx);
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
@@ -800,7 +800,7 @@ impl Casca {
         let tocar = self.botao(
             "alb_tocar",
             Some("play"),
-            "Tocar",
+            tr!("Tocar"),
             true,
             v,
             cx,
@@ -812,7 +812,7 @@ impl Casca {
         let aleat = self.botao(
             "alb_aleat",
             Some("shuffle"),
-            "Aleatório",
+            tr!("Aleatório"),
             false,
             v,
             cx,
@@ -847,7 +847,7 @@ impl Casca {
         if a.ano > 0 {
             meta.push(a.ano.to_string());
         }
-        meta.push(plural(a.faixas.len(), "faixa", "faixas"));
+        meta.push(plural(a.faixas.len(), tr!("faixa"), tr!("faixas")));
         meta.push(duracao_longa(a.duracao_ms));
         let fundo = a.capa.as_deref().and_then(|h| self.fundo_de(h, cx));
         let ids: Rc<Vec<i64>> = Rc::new(a.faixas.iter().map(|&i| c.faixas[i].id).collect());
@@ -870,7 +870,7 @@ impl Casca {
                         .items_center()
                         .gap(px(6.0))
                         .child(ico("disc-3", 13.0, v.tenue()))
-                        .child(format!("DISCO {}", f.disco.max(1))),
+                        .child(trf!("DISCO {a0}", a0 = f.disco.max(1))),
                 );
             }
             let mostrar_artista = f.artistas_texto() != a.artista;
@@ -889,12 +889,12 @@ impl Casca {
         // R7.7: duas colunas quando cabe (a lista à esquerda; capa, título, gêneros e ações à direita)
         let duas = largura >= 940.0;
         let rotulo = if a.titulo == ALBUM_DESCONHECIDO {
-            "FAIXAS SEM ÁLBUM"
+            tr!("FAIXAS SEM ÁLBUM")
         } else {
             match core_library::artista::lancamento(&c, ai) {
-                core_library::artista::Lancamento::Album => "ÁLBUM",
-                core_library::artista::Lancamento::SingleEp => "SINGLE OU EP",
-                core_library::artista::Lancamento::Coletanea => "COLETÂNEA",
+                core_library::artista::Lancamento::Album => tr!("ÁLBUM"),
+                core_library::artista::Lancamento::SingleEp => tr!("SINGLE OU EP"),
+                core_library::artista::Lancamento::Coletanea => tr!("COLETÂNEA"),
             }
         };
         let mut generos: Vec<String> = Vec::new();
@@ -940,7 +940,7 @@ impl Casca {
             .gap(px(8.0))
             .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).font_features(tnum()).child(meta.join(" · ")))
             .when(!a.qualidade.is_empty(), |d| d.child(Self::selo(a.qualidade.clone(), false, v)))
-            .when(a.hi_res, |d| d.child(Self::selo("Hi-Res", true, v)));
+            .when(a.hi_res, |d| d.child(Self::selo(tr!("Hi-Res"), true, v)));
         let botoes = div().flex().gap(px(10.0)).child(tocar).child(aleat);
         let painel_sel = self.painel_selecao(ai, v, cx);
 
@@ -1151,7 +1151,7 @@ impl Casca {
                     let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
                     if me.sel_faixas.len() > 1 && me.sel_faixas.contains(&fi) {
                         let sel = me.selecao_do_album(fi);
-                        me.menu_de_faixas("Seleção".to_owned(), &sel, None, x, y);
+                        me.menu_de_faixas(tr!("Seleção").to_owned(), &sel, None, x, y);
                     } else {
                         me.menu_da_faixa(fi, Vec::new(), x, y);
                     }
@@ -1326,7 +1326,7 @@ impl Casca {
         if !cabe {
             creditos = creditos.child(self.link_texto(
                 "bio_mais",
-                if aberta { "Mostrar menos" } else { "Ler mais" },
+                if aberta { tr!("Mostrar menos") } else { tr!("Ler mais") },
                 None,
                 v,
                 cx,
@@ -1334,9 +1334,9 @@ impl Casca {
         }
         if !i.bio_url.is_empty() {
             let fonte = if i.bio_idioma == "en" {
-                "Wikipédia (em inglês)"
+                tr!("Wikipédia (em inglês)")
             } else {
-                "Wikipédia"
+                tr!("Wikipédia")
             };
             creditos = creditos.child(self.link_texto("bio_wiki", fonte, Some(i.bio_url.clone()), v, cx));
         }
@@ -1345,11 +1345,11 @@ impl Casca {
                 "https://commons.wikimedia.org/wiki/File:{}",
                 core_meta::wikidata::codificar(&i.imagem_credito.replace(' ', "_"))
             );
-            creditos = creditos.child(self.link_texto("bio_foto", "Foto: Wikimedia Commons", Some(url), v, cx));
+            creditos = creditos.child(self.link_texto("bio_foto", tr!("Foto: Wikimedia Commons"), Some(url), v, cx));
         }
         if !i.mbid.is_empty() {
             let url = format!("https://musicbrainz.org/artist/{}", i.mbid);
-            creditos = creditos.child(self.link_texto("bio_mb", "MusicBrainz", Some(url), v, cx));
+            creditos = creditos.child(self.link_texto("bio_mb", tr!("MusicBrainz"), Some(url), v, cx));
         }
         div().mt(px(28.0)).flex().flex_col().child(texto).child(creditos)
     }
@@ -1402,20 +1402,20 @@ impl Casca {
         let total = self.colecao.as_ref().map_or(0, |c| c.artistas(tipo_a).len());
         let q = self.filtro_de(Tela::Artistas);
         let sub = if q.is_empty() {
-            plural(total, "artista", "artistas")
+            plural(total, tr!("artista"), tr!("artistas"))
         } else {
             format!(
                 "{} de {}",
                 formatar_num(lista.len() as u64),
-                plural(total, "artista", "artistas")
+                plural(total, tr!("artista"), tr!("artistas"))
             )
         };
         let seg = self.segmentado(
             "tipo_artista",
             &[
-                (TipoArtista::Faixa, "Da faixa"),
-                (TipoArtista::Album, "Do álbum"),
-                (TipoArtista::Todos, "Todos"),
+                (TipoArtista::Faixa, tr!("Da faixa")),
+                (TipoArtista::Album, tr!("Do álbum")),
+                (TipoArtista::Todos, tr!("Todos")),
             ],
             tipo_a,
             Acao::MostrarArtistas,
@@ -1423,7 +1423,7 @@ impl Casca {
             cx,
         );
         let controles = vec![self.campo_filtro(v).into_any_element(), seg.into_any_element()];
-        let topo = self.topo("Artistas", sub, controles, p, v);
+        let topo = self.topo(tr!("Artistas"), sub, controles, p, v);
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
@@ -1497,8 +1497,8 @@ impl Casca {
                     )
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(format!(
                         "{} · {}",
-                        plural(a.albuns.len(), "álbum", "álbuns"),
-                        plural(a.faixas.len(), "faixa", "faixas")
+                        plural(a.albuns.len(), tr!("álbum"), tr!("álbuns")),
+                        plural(a.faixas.len(), tr!("faixa"), tr!("faixas"))
                     ))),
             )
             .child(
@@ -1538,16 +1538,16 @@ impl Casca {
         let total = self.colecao.as_ref().map_or(0, |c| c.generos.len());
         let q = self.filtro_de(Tela::Generos);
         let sub = if q.is_empty() {
-            plural(total, "gênero", "gêneros")
+            plural(total, tr!("gênero"), tr!("gêneros"))
         } else {
             format!(
                 "{} de {}",
                 formatar_num(lista.len() as u64),
-                plural(total, "gênero", "gêneros")
+                plural(total, tr!("gênero"), tr!("gêneros"))
             )
         };
         let controles = vec![self.campo_filtro(v).into_any_element()];
-        let topo = self.topo("Gêneros", sub, controles, p, v);
+        let topo = self.topo(tr!("Gêneros"), sub, controles, p, v);
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
@@ -1633,8 +1633,8 @@ impl Casca {
                     .text_color(hsla(com_alfa(texto, 0.8)))
                     .child(format!(
                         "{} · {}",
-                        plural(g.albuns.len(), "álbum", "álbuns"),
-                        plural(g.faixas.len(), "faixa", "faixas")
+                        plural(g.albuns.len(), tr!("álbum"), tr!("álbuns")),
+                        plural(g.faixas.len(), tr!("faixa"), tr!("faixas"))
                     )),
             )
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
@@ -1677,7 +1677,7 @@ impl Casca {
         let tocar = self.botao(
             "gen_tocar",
             Some("play"),
-            "Tocar",
+            tr!("Tocar"),
             true,
             v,
             cx,
@@ -1690,7 +1690,7 @@ impl Casca {
         let aleat = self.botao(
             "gen_aleat",
             Some("shuffle"),
-            "Aleatório",
+            tr!("Aleatório"),
             false,
             v,
             cx,
@@ -1723,17 +1723,17 @@ impl Casca {
                                 .items_center()
                                 .gap(px(10.0))
                                 .child(div().size(px(12.0)).rounded_full().bg(hsla(a)))
-                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child("GÊNERO")),
+                                .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(tr!("GÊNERO"))),
                         )
                         .child(tipo(div(), t().tipo.display).child(nome))
                         .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(
                             "{} · {}",
-                            plural(g.albuns.len(), "álbum", "álbuns"),
-                            plural(g.faixas.len(), "faixa", "faixas")
+                            plural(g.albuns.len(), tr!("álbum"), tr!("álbuns")),
+                            plural(g.faixas.len(), tr!("faixa"), tr!("faixas"))
                         )))
                         .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
                 )
-                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child("Álbuns"))
+                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child(tr!("Álbuns")))
                 .child(grade)
                 .child(div().h(px(24.0))),
         )
@@ -1790,28 +1790,15 @@ impl Casca {
             .as_ref()
             .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
         let sub = if q.is_empty() && lista.len() == total {
-            format!("{} · {}", plural(total, "faixa", "faixas"), duracao_longa(dur))
+            format!("{} · {}", plural(total, tr!("faixa"), tr!("faixas")), duracao_longa(dur))
         } else if q.is_empty() {
-            format!(
-                "{} · {} repetidas escondidas · {}",
-                plural(lista.len(), "faixa", "faixas"),
-                formatar_num((total - lista.len()) as u64),
-                duracao_longa(dur)
-            )
+            trf!("{a0} · {a1} repetidas escondidas · {a2}", a0 = plural(lista.len(), tr!("faixa"), tr!("faixas")), a1 = formatar_num((total - lista.len()) as u64), a2 = duracao_longa(dur))
         } else {
-            format!(
-                "{} de {} · {}",
-                formatar_num(lista.len() as u64),
-                plural(total, "faixa", "faixas"),
-                duracao_longa(dur)
-            )
+            trf!("{a0} de {a1} · {a2}", a0 = formatar_num(lista.len() as u64), a1 = plural(total, tr!("faixa"), tr!("faixas")), a2 = duracao_longa(dur))
         };
         let n_sel = self.sel_faixas.len();
         let sub = if n_sel > 1 {
-            format!(
-                "{} selecionadas · botão direito age em todas · Esc limpa",
-                formatar_num(n_sel as u64)
-            )
+            trf!("{a0} selecionadas · botão direito age em todas · Esc limpa", a0 = formatar_num(n_sel as u64))
         } else {
             sub
         };
@@ -1824,7 +1811,7 @@ impl Casca {
         let tocar = self.botao(
             "fx_tocar",
             Some("shuffle"),
-            "Aleatório",
+            tr!("Aleatório"),
             false,
             v,
             cx,
@@ -1835,12 +1822,12 @@ impl Casca {
             },
         );
         let tocar = if ids.is_empty() {
-            Self::desligado("fx_tocar_off", tocar, "Nenhuma faixa com esse filtro").into_any_element()
+            Self::desligado("fx_tocar_off", tocar, tr!("Nenhuma faixa com esse filtro")).into_any_element()
         } else {
             tocar.into_any_element()
         };
         let controles = vec![self.campo_filtro(v).into_any_element(), tocar];
-        let topo = self.topo("Faixas", sub, controles, p, v);
+        let topo = self.topo(tr!("Faixas"), sub, controles, p, v);
         let vista_cfg = self.motor.config().vista;
         let compacta = vista_cfg.faixas_compactas;
         let visiveis: Vec<_> = COLUNAS
@@ -1858,10 +1845,10 @@ impl Casca {
             .border_color(hsla(com_alfa(v.p.outline, 0.6)))
             .child(div().w(px(28.0)))
             .when(!compacta, |d| d.child(div().w(px(36.0))))
-            .child(self.cabecalho_coluna(ColunaFaixa::Titulo, "Título", None, false, v, cx));
+            .child(self.cabecalho_coluna(ColunaFaixa::Titulo, tr!("Título"), None, false, v, cx));
         let mut cab = cab;
         for &(_, col, rotulo, largura, direita) in &visiveis {
-            cab = cab.child(self.cabecalho_coluna(col, rotulo, largura, direita, v, cx));
+            cab = cab.child(self.cabecalho_coluna(col, i18n::tr(rotulo), largura, direita, v, cx));
         }
         let cab = div().id("cab_faixas").child(cab).on_mouse_down(
             MouseButton::Right,
@@ -1937,7 +1924,7 @@ impl Casca {
                 .map(|&i| c.faixas[i].caminho.clone())
                 .collect();
             let n = v_.len();
-            (v_, plural(n, "faixa", "faixas"))
+            (v_, plural(n, tr!("faixa"), tr!("faixas")))
         } else {
             let f = &c.faixas[fi];
             (vec![f.caminho.clone()], f.titulo_ou_arquivo().to_owned())
@@ -2099,7 +2086,7 @@ impl Casca {
                         // na ordem da lista
                         let ordem = me.vista_faixas();
                         let sel: Vec<usize> = ordem.iter().copied().filter(|i| me.sel_faixas.contains(i)).collect();
-                        let titulo = "Seleção".to_string();
+                        let titulo = tr!("Seleção").to_string();
                         me.menu_de_faixas(titulo, &sel, None, x, y);
                     } else {
                         me.menu_da_faixa(fi, Vec::new(), x, y);
@@ -2160,13 +2147,13 @@ impl Casca {
             ),
             Some(d) => (c.pastas.filhas(d), c.pastas.faixas(d).to_vec()),
         };
-        let titulo = atual.as_deref().map_or("Pastas", nome_da_pasta).to_owned();
+        let titulo = atual.as_deref().map_or(tr!("Pastas"), nome_da_pasta).to_owned();
         let sub = match &atual {
-            None => plural(pastas.len(), "pasta vigiada", "pastas vigiadas"),
+            None => plural(pastas.len(), tr!("pasta vigiada"), tr!("pastas vigiadas")),
             Some(d) => format!(
                 "{} · {}",
-                plural(pastas.len(), "pasta", "pastas"),
-                plural(c.pastas.total(d), "faixa", "faixas")
+                plural(pastas.len(), tr!("pasta"), tr!("pastas")),
+                plural(c.pastas.total(d), tr!("faixa"), tr!("faixas"))
             ),
         };
         let mut controles = Vec::new();
@@ -2176,7 +2163,7 @@ impl Casca {
                 self.botao(
                     "pasta_tocar",
                     Some("play"),
-                    "Tocar pasta",
+                    tr!("Tocar pasta"),
                     true,
                     v,
                     cx,
@@ -2210,7 +2197,7 @@ impl Casca {
                 x = pp.parent();
             }
             passos.reverse();
-            trilha = trilha.child(self.passo_trilha("Pastas".into(), None, false, 0, v, cx));
+            trilha = trilha.child(self.passo_trilha(tr!("Pastas").into(), None, false, 0, v, cx));
             let n = passos.len();
             for (i, s) in passos.into_iter().enumerate() {
                 let nome = if i == 0 {
@@ -2344,7 +2331,7 @@ impl Casca {
                 tipo(div(), t().tipo.caption)
                     .text_color(v.fraco())
                     .font_features(tnum())
-                    .child(plural(n, "faixa", "faixas")),
+                    .child(plural(n, tr!("faixa"), tr!("faixas"))),
             )
             .child(
                 div()

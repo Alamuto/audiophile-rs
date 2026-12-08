@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trChave
+import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +52,11 @@ import uniffi.audiophile_nucleo.Contagem
 import uniffi.audiophile_nucleo.Estatisticas
 
 /** O período das estatísticas. */
-enum class Periodo(val rotulo: String) { Semanas("4 semanas"), Meses("6 meses"), Ano("Este ano"), Sempre("Desde sempre") }
+enum class Periodo(val rotuloPt: String) { Semanas(trChave("4 semanas")), Meses(trChave("6 meses")), Ano(trChave("Este ano")), Sempre(trChave("Desde sempre"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 private fun desde(p: Periodo): Long {
     val c = Calendar.getInstance()
@@ -78,8 +84,8 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to acento.copy(alpha = 0.3f), 0.3f to cores.bg)), contentPadding = pad) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
-                Texto("Suas estatísticas", Tokens.tipoHeadline)
+                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
+                Texto(tr("Suas estatísticas"), Tokens.tipoHeadline)
             }
         }
         item(key = "periodo") {
@@ -90,43 +96,43 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         val x = e
         if (x == null) return@LazyColumn
         if (x.reproducoes == 0u) {
-            item(key = "nada") { Vazio(Icones.chartBar, "Nada tocado neste período", "Ouça algumas faixas até a metade e elas passam a contar aqui.") }
+            item(key = "nada") { Vazio(Icones.chartBar, tr("Nada tocado neste período"), tr("Ouça algumas faixas até a metade e elas passam a contar aqui.")) }
             return@LazyColumn
         }
         item(key = "numeros") {
             Column(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x3)) {
                 Texto("${x.ms.toLong() / 60_000}", Tokens.tipoDisplay, numeros = true)
-                Texto("minutos ouvidos", Tokens.tipoCallout, cores.textMuted)
+                Texto(tr("minutos ouvidos"), Tokens.tipoCallout, cores.textMuted)
                 Spacer(Modifier.height(Tokens.x4))
                 Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                    Numero("${x.reproducoes}", "reproduções", Modifier.weight(1f))
-                    Numero("${x.faixasDistintas}", "faixas únicas", Modifier.weight(1f))
-                    Numero("${x.diasSeguidos}", if (x.diasSeguidos == 1u) "dia seguido" else "dias seguidos", Modifier.weight(1f))
+                    Numero("${x.reproducoes}", tr("reproduções"), Modifier.weight(1f))
+                    Numero("${x.faixasDistintas}", tr("faixas únicas"), Modifier.weight(1f))
+                    Numero("${x.diasSeguidos}", if (x.diasSeguidos == 1u) tr("dia seguido") else tr("dias seguidos"), Modifier.weight(1f))
                 }
             }
         }
-        ranking("Seus artistas", x.artistas) { k ->
+        ranking(tr("Seus artistas"), x.artistas) { k ->
             val i = c.artistaPorNome[k.chave]
             Triple(i?.let { c.capaDoArtista(c.artistas[it]) }, true) { i?.let { nav.abrir(Tela.Artista(it)) } }
         }
-        ranking("Seus álbuns", x.albuns) { k ->
+        ranking(tr("Seus álbuns"), x.albuns) { k ->
             val i = c.albuns.indices.firstOrNull { c.albuns[it].titulo == k.chave }
             Triple(i?.let { c.albuns[it].capa }, false) { i?.let { nav.abrir(Tela.Album(it)) } }
         }
-        ranking("Suas faixas", x.faixas) { k ->
+        ranking(tr("Suas faixas"), x.faixas) { k ->
             val i = c.porCaminho[k.chave]
             Triple(i?.let { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }, false) { i?.let { estado.tocador.tocar(listOf(it)) } }
         }
         item(key = "hora") {
-            Grafico("Quando você ouve", x.porHora.map { it.toInt() }, (0..23).map { if (it % 6 == 0) "${it}h" else "" })
+            Grafico(tr("Quando você ouve"), x.porHora.map { it.toInt() }, (0..23).map { if (it % 6 == 0) "${it}h" else "" })
         }
         item(key = "dia") {
-            Grafico("Dias da semana", x.porDia.map { it.toInt() }, listOf("D", "S", "T", "Q", "Q", "S", "S"))
+            Grafico(tr("Dias da semana"), x.porDia.map { it.toInt() }, listOf("D", "S", "T", "Q", "Q", "S", "S"))
         }
         item(key = "rodape") {
             Texto(
-                "Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho" +
-                    (if (estado.pc.pareado && estado.prefs.enviarEstatisticas) " e vai para o PC na sincronização." else "."),
+                tr("Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho") +
+                    (if (estado.pc.pareado && estado.prefs.enviarEstatisticas) tr(" e vai para o PC na sincronização.") else "."),
                 Tokens.tipoCaption,
                 cores.textFaint,
                 linhas = 3,
@@ -168,7 +174,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.ranking(
             }
             Spacer(Modifier.width(Tokens.x3))
             Column(horizontalAlignment = Alignment.End) {
-                Texto(plural(k.vezes.toInt(), "vez", "vezes"), Tokens.tipoCaption, numeros = true)
+                Texto(plural(k.vezes.toInt(), tr("vez"), tr("vezes")), Tokens.tipoCaption, numeros = true)
                 Texto("${k.ms.toLong() / 60_000} min", Tokens.tipoMicro, cores.textFaint, numeros = true)
             }
         }

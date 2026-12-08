@@ -27,8 +27,8 @@ impl Casca {
                     18.0,
                     if pode_voltar { v.texto() } else { hsla(com_alfa(v.p.text_faint, 0.5)) },
                 ))
-                .tooltip(|w, cx| Tooltip::new("Voltar (Alt ←)").build(w, cx))
-                .botao_a11y("Voltar (Alt ←)")
+                .tooltip(|w, cx| Tooltip::new(tr!("Voltar (Alt ←)")).build(w, cx))
+                .botao_a11y(tr!("Voltar (Alt ←)"))
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_topo_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
@@ -50,22 +50,22 @@ impl Casca {
             .items_center()
             .gap(px(2.0))
             .occlude()
-            .child(self.acao_topo("topo_atividade", "bell", "Atividade: downloads e Esteira (Ctrl E)", self.atividade_pendente(), v, cx, |me, w, cx| {
+            .child(self.acao_topo("topo_atividade", "bell", tr!("Atividade: downloads e Esteira (Ctrl E)"), self.atividade_pendente(), v, cx, |me, w, cx| {
                 me.ir_pela_aba(Tela::Esteira, w, cx)
             }))
             .child(self.acao_topo(
                 "topo_amigos",
                 "users",
-                "Amigos e conversas do Soulseek (Ctrl 0)",
+                tr!("Amigos e conversas do Soulseek (Ctrl 0)"),
                 self.social.nao_lidas_privadas() + self.social.nao_lidas_salas(),
                 v,
                 cx,
                 |me, w, cx| me.ir_pela_aba(Tela::Comunidade, w, cx),
             ))
-            .child(self.acao_topo("topo_config", "settings", "Configurações (Ctrl ,)", 0, v, cx, |me, w, cx| {
+            .child(self.acao_topo("topo_config", "settings", tr!("Configurações (Ctrl ,)"), 0, v, cx, |me, w, cx| {
                 me.ir_pela_aba(Tela::Config, w, cx)
             }))
-            .child(self.acao_topo("topo_voce", "circle-user-round", "Você", 0, v, cx, |me, w, _| {
+            .child(self.acao_topo("topo_voce", "circle-user-round", tr!("Você"), 0, v, cx, |me, w, _| {
                 me.menu_voce(w)
             }));
 
@@ -154,8 +154,8 @@ impl Casca {
                         .bg(v.ac_a(0.14 * h_x))
                         .opacity(if ativa { 1.0 } else { 0.35 + 0.65 * h })
                         .child(ico("x", 12.0, cor_t))
-                        .tooltip(|w, cx| Tooltip::new("Fechar (Ctrl W)").build(w, cx))
-                        .botao_a11y("Fechar (Ctrl W)")
+                        .tooltip(|w, cx| Tooltip::new(tr!("Fechar (Ctrl W)")).build(w, cx))
+                        .botao_a11y(tr!("Fechar (Ctrl W)"))
                         .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&format!("h_aba_x{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
@@ -169,7 +169,7 @@ impl Casca {
             })
             .tooltip(move |w, cx| {
                 let atalho = match FIXAS.iter().position(|f| aba.fixa == Some(*f)) {
-                    Some(n) => format!("{rotulo} (Ctrl {})", n + 1),
+                    Some(n) => trf!("{rotulo} (Ctrl {a0})", rotulo = rotulo, a0 = n + 1),
                     None => rotulo.clone(),
                 };
                 Tooltip::new(atalho).build(w, cx)
@@ -246,11 +246,11 @@ impl Casca {
     /// O menu "Você": o perfil e o que mora fora das abas fixas.
     fn menu_voce(&mut self, window: &Window) {
         let itens = vec![
-            ItemSuspenso::novo("radio", "Soulseek", Acao::Ir(Tela::Soulseek)),
-            ItemSuspenso::novo("workflow", "Esteira", Acao::Ir(Tela::Esteira)),
-            ItemSuspenso::novo("smartphone", "Aparelhos", Acao::Ir(Tela::Aparelhos)),
-            ItemSuspenso::novo("messages-square", "Comunidade", Acao::Ir(Tela::Comunidade)),
-            ItemSuspenso::novo("settings", "Configurações", Acao::Ir(Tela::Config)),
+            ItemSuspenso::novo("radio", tr!("Soulseek"), Acao::Ir(Tela::Soulseek)),
+            ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
+            ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
+            ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
+            ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
         ];
         let largura = 220.0;
         let x = (f32::from(window.viewport_size().width) - largura - 120.0).max(8.0);

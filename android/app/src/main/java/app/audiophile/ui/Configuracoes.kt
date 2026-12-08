@@ -1,5 +1,9 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
+import app.audiophile.Idioma
+import app.audiophile.nomeIdioma
 import android.content.Intent
 import android.net.Uri
 import android.os.Environment
@@ -101,119 +105,123 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
-                Texto("Configurações", Tokens.tipoHeadline)
+                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
+                Texto(tr("Configurações"), Tokens.tipoHeadline)
             }
         }
 
-        secao("Aparência")
-        item(key = "tema") { Opcao(Icones.moon, "Tema", p.tema.rotulo) { escolha = Escolha("Tema", TemaEscolhido.entries, p.tema, { it.rotulo }) { p.tema = it } } }
-        item(key = "acento") { Opcao(Icones.palette, "Cor de destaque", p.acento.rotulo) { escolha = Escolha("Cor de destaque", AcentoEscolhido.entries, p.acento, { it.rotulo }) { p.acento = it } } }
-        item(key = "cantos") { Interruptor(Icones.layoutGrid, "Cantos arredondados", "Nas capas e nos cartões", p.cantosRedondos) { p.cantosRedondos = it } }
-        item(key = "capas") { Opcao(Icones.disc3, "Capas", p.modoCapas.rotulo) { escolha = Escolha("Capas", ModoCapas.entries, p.modoCapas, { it.rotulo }) { p.modoCapas = it } } }
-        item(key = "quadradas") { Interruptor(Icones.layoutGrid, "Capas quadradas", "Corta as capas que não são quadradas, em vez de mostrar inteiras", p.capasQuadradas) { p.capasQuadradas = it } }
+        secao(tr("Aparência"))
+        item(key = "tema") { Opcao(Icones.moon, tr("Tema"), p.tema.rotulo) { escolha = Escolha(tr("Tema"), TemaEscolhido.entries, p.tema, { it.rotulo }) { p.tema = it } } }
+        item(key = "acento") { Opcao(Icones.palette, tr("Cor de destaque"), p.acento.rotulo) { escolha = Escolha(tr("Cor de destaque"), AcentoEscolhido.entries, p.acento, { it.rotulo }) { p.acento = it } } }
+        item(key = "cantos") { Interruptor(Icones.layoutGrid, tr("Cantos arredondados"), tr("Nas capas e nos cartões"), p.cantosRedondos) { p.cantosRedondos = it } }
+        item(key = "capas") { Opcao(Icones.disc3, tr("Capas"), p.modoCapas.rotulo) { escolha = Escolha(tr("Capas"), ModoCapas.entries, p.modoCapas, { it.rotulo }) { p.modoCapas = it } } }
+        item(key = "quadradas") { Interruptor(Icones.layoutGrid, tr("Capas quadradas"), tr("Corta as capas que não são quadradas, em vez de mostrar inteiras"), p.capasQuadradas) { p.capasQuadradas = it } }
         item(key = "abas") { Fichas() }
         item(key = "colab") {
-            Interruptor(Icones.users, "Esconder colaboradores", "Artistas que só participam de faixas ficam fora da lista de artistas", p.esconderColaboradores) {
+            Interruptor(Icones.users, tr("Esconder colaboradores"), tr("Artistas que só participam de faixas ficam fora da lista de artistas"), p.esconderColaboradores) {
                 p.esconderColaboradores = it
                 estado.configurar()
                 estado.recarregar()
             }
         }
-        item(key = "barra") { Opcao(Icones.slidersHorizontal, "Botão do mini-player", p.acaoDaBarra.rotulo) { escolha = Escolha("Botão do mini-player", AcaoDaBarra.entries, p.acaoDaBarra, { it.rotulo }) { p.acaoDaBarra = it } } }
-        item(key = "filtros") { Interruptor(Icones.search, "Filtros na busca", "Fichas de Faixas, Álbuns e Artistas nos resultados", p.filtrosDaBusca) { p.filtrosDaBusca = it } }
+        item(key = "barra") { Opcao(Icones.slidersHorizontal, tr("Botão do mini-player"), p.acaoDaBarra.rotulo) { escolha = Escolha(tr("Botão do mini-player"), AcaoDaBarra.entries, p.acaoDaBarra, { it.rotulo }) { p.acaoDaBarra = it } } }
+        item(key = "filtros") { Interruptor(Icones.search, tr("Filtros na busca"), tr("Fichas de Faixas, Álbuns e Artistas nos resultados"), p.filtrosDaBusca) { p.filtrosDaBusca = it } }
 
-        secao("Reprodução")
-        item(key = "rg") { Opcao(Icones.audioWaveform, "ReplayGain", p.modoGanho.rotulo) { escolha = Escolha("ReplayGain", ModoGanho.entries, p.modoGanho, { it.rotulo }) { p.modoGanho = it; estado.tocador.reaplicarGanho() } } }
+        secao(tr("Reprodução"))
+        item(key = "rg") { Opcao(Icones.audioWaveform, tr("ReplayGain"), p.modoGanho.rotulo) { escolha = Escolha(tr("ReplayGain"), ModoGanho.entries, p.modoGanho, { it.rotulo }) { p.modoGanho = it; estado.tocador.reaplicarGanho() } } }
         if (p.modoGanho != ModoGanho.Desligado) {
-            item(key = "preamp-com") { Deslizante("Pré-amplificação com ReplayGain", p.preAmpCom, -15f, 15f, "dB") { p.preAmpCom = it; estado.tocador.reaplicarGanho() } }
-            item(key = "preamp-sem") { Deslizante("Pré-amplificação sem ReplayGain", p.preAmpSem, -15f, 15f, "dB") { p.preAmpSem = it; estado.tocador.reaplicarGanho() } }
+            item(key = "preamp-com") { Deslizante(tr("Pré-amplificação com ReplayGain"), p.preAmpCom, -15f, 15f, "dB") { p.preAmpCom = it; estado.tocador.reaplicarGanho() } }
+            item(key = "preamp-sem") { Deslizante(tr("Pré-amplificação sem ReplayGain"), p.preAmpSem, -15f, 15f, "dB") { p.preAmpSem = it; estado.tocador.reaplicarGanho() } }
         }
         item(key = "bp") {
             Interruptor(
                 Icones.zap,
-                "Bit-perfect no DAC USB",
-                "Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.",
+                tr("Bit-perfect no DAC USB"),
+                tr("Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app."),
                 p.bitPerfeito,
             ) { p.bitPerfeito = it; estado.tocador.reaplicarGanho() }
         }
         item(key = "letras") {
             Interruptor(
                 Icones.micVocal,
-                "Buscar letras na internet",
-                "Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app",
+                tr("Buscar letras na internet"),
+                tr("Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app"),
                 p.letrasOnline,
             ) { p.letrasOnline = it }
         }
-        item(key = "fone") { Interruptor(Icones.headphones, "Tocar ao conectar o fone", "Com fio, Bluetooth ou USB", p.autoplayFone) { p.autoplayFone = it } }
-        item(key = "lista") { Opcao(Icones.listMusic, "Ao tocar uma faixa de uma lista", p.tocarNaLista.rotulo) { escolha = Escolha("Ao tocar de uma lista, tocar…", TocarDe.entries, p.tocarNaLista, { it.rotulo }) { p.tocarNaLista = it } } }
-        item(key = "pai") { Opcao(Icones.disc3, "Ao tocar de um álbum ou artista", p.tocarNoPai.rotulo) { escolha = Escolha("Ao tocar de um álbum ou artista, tocar…", TocarDe.entries, p.tocarNoPai, { it.rotulo }) { p.tocarNoPai = it } } }
-        item(key = "emb") { Interruptor(Icones.shuffle, "Manter o embaralhado", "Tocar outra lista continua embaralhando se já estava", p.manterEmbaralhado) { p.manterEmbaralhado = it } }
-        item(key = "ant") { Interruptor(Icones.skipBack, "Anterior volta ao começo", "Depois de 3 segundos, “anterior” reinicia a faixa", p.anteriorVolta) { p.anteriorVolta = it } }
-        item(key = "rep") { Interruptor(Icones.repeat1, "Pausar ao repetir", "No “repetir a faixa”, pausa no fim em vez de recomeçar", p.pausarAoRepetir) { p.pausarAoRepetir = it } }
-        item(key = "pausa") { Interruptor(Icones.pause, "Lembrar a pausa", "Pular de faixa pausado continua pausado", p.lembrarPausa) { p.lembrarPausa = it } }
-        item(key = "sair") { Interruptor(Icones.x, "Parar ao fechar o app", "Tirar o app dos recentes para a música", p.pararAoFechar) { p.pararAoFechar = it } }
+        item(key = "fone") { Interruptor(Icones.headphones, tr("Tocar ao conectar o fone"), tr("Com fio, Bluetooth ou USB"), p.autoplayFone) { p.autoplayFone = it } }
+        item(key = "lista") { Opcao(Icones.listMusic, tr("Ao tocar uma faixa de uma lista"), p.tocarNaLista.rotulo) { escolha = Escolha(tr("Ao tocar de uma lista, tocar…"), TocarDe.entries, p.tocarNaLista, { it.rotulo }) { p.tocarNaLista = it } } }
+        item(key = "pai") { Opcao(Icones.disc3, tr("Ao tocar de um álbum ou artista"), p.tocarNoPai.rotulo) { escolha = Escolha(tr("Ao tocar de um álbum ou artista, tocar…"), TocarDe.entries, p.tocarNoPai, { it.rotulo }) { p.tocarNoPai = it } } }
+        item(key = "emb") { Interruptor(Icones.shuffle, tr("Manter o embaralhado"), tr("Tocar outra lista continua embaralhando se já estava"), p.manterEmbaralhado) { p.manterEmbaralhado = it } }
+        item(key = "ant") { Interruptor(Icones.skipBack, tr("Anterior volta ao começo"), tr("Depois de 3 segundos, “anterior” reinicia a faixa"), p.anteriorVolta) { p.anteriorVolta = it } }
+        item(key = "rep") { Interruptor(Icones.repeat1, tr("Pausar ao repetir"), tr("No “repetir a faixa”, pausa no fim em vez de recomeçar"), p.pausarAoRepetir) { p.pausarAoRepetir = it } }
+        item(key = "pausa") { Interruptor(Icones.pause, tr("Lembrar a pausa"), tr("Pular de faixa pausado continua pausado"), p.lembrarPausa) { p.lembrarPausa = it } }
+        item(key = "sair") { Interruptor(Icones.x, tr("Parar ao fechar o app"), tr("Tirar o app dos recentes para a música"), p.pararAoFechar) { p.pararAoFechar = it } }
 
-        secao("Biblioteca")
-        item(key = "pastas-t") { Subtitulo("Pastas com música", "Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.") }
+        secao(tr("Biblioteca"))
+        item(key = "pastas-t") { Subtitulo(tr("Pastas com música"), tr("Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.")) }
         items(p.pastas, key = { "pa$it" }) { cm -> LinhaPasta(cm) { p.pastas = p.pastas - cm; estado.varrer() } }
-        item(key = "pastas-add") { Opcao(Icones.folderPlus, "Adicionar pasta", null) { escolherPasta.launch(null) } }
-        item(key = "excl-t") { Subtitulo("Pastas excluídas", "O que está nelas fica fora da coleção") }
+        item(key = "pastas-add") { Opcao(Icones.folderPlus, tr("Adicionar pasta"), null) { escolherPasta.launch(null) } }
+        item(key = "excl-t") { Subtitulo(tr("Pastas excluídas"), tr("O que está nelas fica fora da coleção")) }
         items(p.excluidas, key = { "ex$it" }) { cm -> LinhaPasta(cm) { p.excluidas = p.excluidas - cm; estado.configurar(); estado.recarregar() } }
-        item(key = "excl-add") { Opcao(Icones.folderX, "Excluir uma pasta", null) { excluirPasta.launch(null) } }
-        item(key = "observar") { Interruptor(Icones.eye, "Observar mudanças", "Música nova ou apagada entra na coleção sozinha", p.observar) { p.observar = it; estado.observar() } }
-        item(key = "ocultos") { Interruptor(Icones.eyeOff, "Incluir ocultos", "Arquivos e pastas que começam com ponto", p.ocultos) { p.ocultos = it; estado.configurar(); estado.varrer() } }
-        item(key = "somusica") { Interruptor(Icones.music, "Só música", "Deixa de fora toques, alarmes, gravações e audiolivros", p.soMusica) { p.soMusica = it; estado.configurar(); estado.recarregar() } }
+        item(key = "excl-add") { Opcao(Icones.folderX, tr("Excluir uma pasta"), null) { excluirPasta.launch(null) } }
+        item(key = "observar") { Interruptor(Icones.eye, tr("Observar mudanças"), tr("Música nova ou apagada entra na coleção sozinha"), p.observar) { p.observar = it; estado.observar() } }
+        item(key = "ocultos") { Interruptor(Icones.eyeOff, tr("Incluir ocultos"), tr("Arquivos e pastas que começam com ponto"), p.ocultos) { p.ocultos = it; estado.configurar(); estado.varrer() } }
+        item(key = "somusica") { Interruptor(Icones.music, tr("Só música"), tr("Deixa de fora toques, alarmes, gravações e audiolivros"), p.soMusica) { p.soMusica = it; estado.configurar(); estado.recarregar() } }
         item(key = "sep") {
-            Opcao(Icones.users, "Separadores de artistas", p.separadores.joinToString("  ").ifBlank { "Os padrões ( ; / feat. & )" }) {
+            Opcao(Icones.users, tr("Separadores de artistas"), p.separadores.joinToString("  ").ifBlank { tr("Os padrões ( ; / feat. & )") }) {
                 Ui.texto =
-                    PedidoTexto("Separadores (um espaço entre eles)", p.separadores.joinToString(" "), "Salvar") { t ->
+                    PedidoTexto(tr("Separadores (um espaço entre eles)"), p.separadores.joinToString(" "), tr("Salvar")) { t ->
                         p.separadores = t.split(' ').filter { it.isNotBlank() }
                         estado.configurar()
                         estado.recarregar()
                     }
             }
         }
-        item(key = "ord-album") { OrdemFaixas("Faixas no álbum", listOf("Disco", "Alfabetica", "MaisTocados"), p.ordemFaixasDoAlbum) { p.ordemFaixasDoAlbum = it }.let { e -> Opcao(Icones.disc3, e.titulo, rotuloOrdem(p.ordemFaixasDoAlbum)) { escolha = e } } }
-        item(key = "ord-artista") { OrdemFaixas("Faixas do artista (tocar tudo)", listOf("MaisTocados", "Ano", "Alfabetica", "Recentes"), p.ordemFaixasDoArtista) { p.ordemFaixasDoArtista = it }.let { e -> Opcao(Icones.userRound, e.titulo, rotuloOrdem(p.ordemFaixasDoArtista)) { escolha = e } } }
-        item(key = "ord-genero") { OrdemFaixas("Faixas do gênero (tocar tudo)", listOf("Alfabetica", "MaisTocados", "Ano", "Recentes"), p.ordemFaixasDoGenero) { p.ordemFaixasDoGenero = it }.let { e -> Opcao(Icones.tags, e.titulo, rotuloOrdem(p.ordemFaixasDoGenero)) { escolha = e } } }
-        item(key = "artigos") { Interruptor(Icones.arrowUpDown, "Ordenar sem artigos", "“The Beatles” fica no B", p.ordenarSemArtigos) { p.ordenarSemArtigos = it } }
-        item(key = "varrer") { Opcao(Icones.refreshCw, "Procurar música agora", null) { estado.varrer(); Ui.avisar("Procurando música nova") } }
+        item(key = "ord-album") { OrdemFaixas(tr("Faixas no álbum"), listOf("Disco", "Alfabetica", "MaisTocados"), p.ordemFaixasDoAlbum) { p.ordemFaixasDoAlbum = it }.let { e -> Opcao(Icones.disc3, e.titulo, rotuloOrdem(p.ordemFaixasDoAlbum)) { escolha = e } } }
+        item(key = "ord-artista") { OrdemFaixas(tr("Faixas do artista (tocar tudo)"), listOf("MaisTocados", "Ano", "Alfabetica", "Recentes"), p.ordemFaixasDoArtista) { p.ordemFaixasDoArtista = it }.let { e -> Opcao(Icones.userRound, e.titulo, rotuloOrdem(p.ordemFaixasDoArtista)) { escolha = e } } }
+        item(key = "ord-genero") { OrdemFaixas(tr("Faixas do gênero (tocar tudo)"), listOf("Alfabetica", "MaisTocados", "Ano", "Recentes"), p.ordemFaixasDoGenero) { p.ordemFaixasDoGenero = it }.let { e -> Opcao(Icones.tags, e.titulo, rotuloOrdem(p.ordemFaixasDoGenero)) { escolha = e } } }
+        item(key = "artigos") { Interruptor(Icones.arrowUpDown, tr("Ordenar sem artigos"), tr("“The Beatles” fica no B"), p.ordenarSemArtigos) { p.ordenarSemArtigos = it } }
+        item(key = "varrer") { Opcao(Icones.refreshCw, tr("Procurar música agora"), null) { estado.varrer(); Ui.avisar(tr("Procurando música nova")) } }
         item(key = "refazer") {
-            Opcao(Icones.rotateCcw, "Ler tudo de novo", "Relê as etiquetas de todos os arquivos") {
-                Ui.confirmar = Triple("Ler tudo de novo?", "Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.") { estado.varrer(tudo = true) }
+            Opcao(Icones.rotateCcw, tr("Ler tudo de novo"), tr("Relê as etiquetas de todos os arquivos")) {
+                Ui.confirmar = Triple(tr("Ler tudo de novo?"), tr("Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.")) { estado.varrer(tudo = true) }
             }
         }
 
-        secao("PC")
-        item(key = "est") { Interruptor(Icones.chartBar, "Mandar estatísticas ao PC", "Contagens e amadas vão na sincronização (o PC junta com as dele)", p.enviarEstatisticas) { p.enviarEstatisticas = it } }
-        item(key = "pls") { Interruptor(Icones.listMusic, "Mandar playlists ao PC", "As playlists daqui aparecem no PC", p.enviarPlaylists) { p.enviarPlaylists = it } }
-        item(key = "pc") { Opcao(Icones.monitor, "Pareamento e sincronização", estado.pc.info?.nome ?: "Nenhum PC") { nav.irPc() } }
+        secao(tr("PC"))
+        item(key = "est") { Interruptor(Icones.chartBar, tr("Mandar estatísticas ao PC"), tr("Contagens e amadas vão na sincronização (o PC junta com as dele)"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
+        item(key = "pls") { Interruptor(Icones.listMusic, tr("Mandar playlists ao PC"), tr("As playlists daqui aparecem no PC"), p.enviarPlaylists) { p.enviarPlaylists = it } }
+        item(key = "pc") { Opcao(Icones.monitor, tr("Pareamento e sincronização"), estado.pc.info?.nome ?: tr("Nenhum PC")) { nav.irPc() } }
 
-        secao("Interface")
-        item(key = "tato") { Interruptor(Icones.smartphone, "Vibração ao tocar", "Toques curtos ao confirmar, arrastar e soltar", p.tato) { p.tato = it } }
-        item(key = "sons") { Interruptor(Icones.volume2, "Sons da interface", "Cliques discretos (−26 dB); mudos no bit-perfect", p.sons) { p.sons = it } }
-        item(key = "mov") { Interruptor(Icones.sparkles, "Menos movimento", "Sem desfoque nem animações longas", p.movimentoReduzido) { p.movimentoReduzido = it } }
+        secao(tr("Interface"))
+        item(key = "idioma") {
+            Escolha(tr("Idioma"), listOf("sistema") + Idioma.oferecidos().map { it.first }, p.idioma, ::nomeIdioma) { p.idioma = it; Idioma.definir(it) }
+                .let { e -> Opcao(Icones.languages, e.titulo, nomeIdioma(p.idioma)) { escolha = e } }
+        }
+        item(key = "tato") { Interruptor(Icones.smartphone, tr("Vibração ao tocar"), tr("Toques curtos ao confirmar, arrastar e soltar"), p.tato) { p.tato = it } }
+        item(key = "sons") { Interruptor(Icones.volume2, tr("Sons da interface"), tr("Cliques discretos (−26 dB); mudos no bit-perfect"), p.sons) { p.sons = it } }
+        item(key = "mov") { Interruptor(Icones.sparkles, tr("Menos movimento"), tr("Sem desfoque nem animações longas"), p.movimentoReduzido) { p.movimentoReduzido = it } }
 
-        secao("Sobre")
-        item(key = "versao") { Opcao(Icones.info, "Audiophile", "Versão ${ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName} · núcleo ${runCatching { versao() }.getOrDefault("?")}") {} }
+        secao(tr("Sobre"))
+        item(key = "versao") { Opcao(Icones.info, tr("Audiophile"), "Versão ${ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName} · núcleo ${runCatching { versao() }.getOrDefault("?")}") {} }
         item(key = "diag") {
-            Opcao(Icones.circleAlert, "Relatório de diagnóstico", if (Diagnostico.temFalha(ctx)) "Há uma falha registrada" else "Nenhuma falha registrada") {
-                ctx.startActivity(Intent.createChooser(Diagnostico.relatorio(ctx), "Mandar o relatório").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            Opcao(Icones.circleAlert, tr("Relatório de diagnóstico"), if (Diagnostico.temFalha(ctx)) tr("Há uma falha registrada") else tr("Nenhuma falha registrada")) {
+                ctx.startActivity(Intent.createChooser(Diagnostico.relatorio(ctx), tr("Mandar o relatório")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
-        item(key = "licencas") { Opcao(Icones.textQuote, "Licenças", "Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)") {} }
+        item(key = "licencas") { Opcao(Icones.textQuote, tr("Licenças"), tr("Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)")) {} }
     }
     escolha?.let { e -> FolhaEscolha(e) { escolha = null } }
 }
 
 private fun rotuloOrdem(o: String) =
     when (o) {
-        "Disco" -> "Na ordem do disco"
-        "Alfabetica" -> "Alfabética"
-        "MaisTocados" -> "Mais tocadas primeiro"
-        "Recentes" -> "Tocadas há pouco primeiro"
-        "Ano" -> "Por ano"
+        "Disco" -> tr("Na ordem do disco")
+        "Alfabetica" -> tr("Alfabética")
+        "MaisTocados" -> tr("Mais tocadas primeiro")
+        "Recentes" -> tr("Tocadas há pouco primeiro")
+        "Ano" -> tr("Por ano")
         else -> o
     }
 
@@ -293,7 +301,7 @@ private fun LinhaPasta(caminho: String, tirar: () -> Unit) {
         Icon(Icones.folderOpen, null, Modifier.size(18.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x2))
         Texto(caminho.removePrefix(Environment.getExternalStorageDirectory().absolutePath).ifBlank { "/" }, Tokens.tipoCallout, modifier = Modifier.weight(1f))
-        BotaoIcone(Icones.x, "Tirar $caminho", cores.textMuted, 18.dp, tirar)
+        BotaoIcone(Icones.x, trf("Tirar {caminho}", "caminho" to caminho), cores.textMuted, 18.dp, tirar)
     }
 }
 
@@ -342,8 +350,8 @@ private fun Fichas() {
             Icon(Icones.library, null, Modifier.size(22.dp), tint = cores.textMuted)
             Spacer(Modifier.width(Tokens.x4))
             Column {
-                Texto("Fichas da biblioteca", Tokens.tipoBody)
-                Texto("Toque para mostrar ou esconder; as setas mudam a ordem", Tokens.tipoCaption, cores.textMuted)
+                Texto(tr("Fichas da biblioteca"), Tokens.tipoBody)
+                Texto(tr("Toque para mostrar ou esconder; as setas mudam a ordem"), Tokens.tipoCaption, cores.textMuted)
             }
         }
         Spacer(Modifier.height(Tokens.x2))
@@ -356,12 +364,12 @@ private fun Fichas() {
                     p.abas = if (visivel) (p.abas - nome).ifEmpty { p.abas } else ordem.filter { it in p.abas || it == nome }
                 }
                 Spacer(Modifier.weight(1f))
-                if (visivel && n > 0) BotaoIcone(Icones.chevronLeft, "Para a esquerda", cores.textMuted, 18.dp) {
+                if (visivel && n > 0) BotaoIcone(Icones.chevronLeft, tr("Para a esquerda"), cores.textMuted, 18.dp) {
                     val l = p.abas.toMutableList()
                     val k = l.indexOf(nome)
                     if (k > 0) { l.add(k - 1, l.removeAt(k)); p.abas = l }
                 }
-                if (visivel && n < p.abas.lastIndex) BotaoIcone(Icones.chevronRight, "Para a direita", cores.textMuted, 18.dp) {
+                if (visivel && n < p.abas.lastIndex) BotaoIcone(Icones.chevronRight, tr("Para a direita"), cores.textMuted, 18.dp) {
                     val l = p.abas.toMutableList()
                     val k = l.indexOf(nome)
                     if (k < l.lastIndex) { l.add(k + 1, l.removeAt(k)); p.abas = l }

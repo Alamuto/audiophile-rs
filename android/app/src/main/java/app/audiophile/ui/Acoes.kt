@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -72,9 +74,9 @@ private class Acao(val icone: ImageVector, val rotulo: String, val sub: String? 
 private fun paginaDormir(): List<Acao> {
     val t = estado.tocador
     val l = mutableListOf<Acao>()
-    for (m in listOf(5, 15, 30, 45, 60)) l += Acao(Icones.timer, "$m minutos") { t.dormir(m); Ui.avisar("Pausa em $m minutos") }
-    l += Acao(Icones.music, "No fim da faixa", marcada = t.dormirFimDaFaixa) { t.dormir(0); Ui.avisar("Pausa no fim da faixa") }
-    if (t.rotuloDormir() != null) l += Acao(Icones.x, "Desligar o timer") { t.dormir(null); Ui.avisar("Timer desligado") }
+    for (m in listOf(5, 15, 30, 45, 60)) l += Acao(Icones.timer, "$m minutos") { t.dormir(m); Ui.avisar(trf("Pausa em {m} minutos", "m" to m)) }
+    l += Acao(Icones.music, tr("No fim da faixa"), marcada = t.dormirFimDaFaixa) { t.dormir(0); Ui.avisar(tr("Pausa no fim da faixa")) }
+    if (t.rotuloDormir() != null) l += Acao(Icones.x, tr("Desligar o timer")) { t.dormir(null); Ui.avisar(tr("Timer desligado")) }
     return l
 }
 
@@ -106,23 +108,23 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             caminhos = listOf(f.caminho)
             // R7.10: a mesma lista, na mesma ordem e com os mesmos ícones do menu ⋯ do computador
             val salva = estado.playlists.firstOrNull { it.nome == SALVOS }?.faixas?.contains(f.caminho) == true
-            lista += Acao(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Tirar do Amei" else "Amar") { estado.amar(caminhos, !f.amada) }
-            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
-            lista += Acao(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) "Salva em Salvos" else "Salvar") { if (!salva) salvarNosSalvos(caminhos) }
-            lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
-            lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            if (pc.pareado) lista += Acao(Icones.download, "Baixar versão melhor", "o PC procura e manda") { pc.biblioteca("melhorar", al.artista, al.titulo) }
-            lista += Acao(Icones.radio, "Começar rádio") { t.radio(i); Ui.avisar("Rádio de ${f.titulo}") }
-            lista += Acao(Icones.timer, "Timer para dormir", t.rotuloDormir(), pagina = paginaDormir())
+            lista += Acao(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Tirar do Amei") else tr("Amar")) { estado.amar(caminhos, !f.amada) }
+            lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
+            lista += Acao(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) tr("Salva em Salvos") else tr("Salvar")) { if (!salva) salvarNosSalvos(caminhos) }
+            lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
+            lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
+            if (pc.pareado) lista += Acao(Icones.download, tr("Baixar versão melhor"), tr("o PC procura e manda")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
+            lista += Acao(Icones.radio, tr("Começar rádio")) { t.radio(i); Ui.avisar(trf("Rádio de {titulo}", "titulo" to f.titulo)) }
+            lista += Acao(Icones.timer, tr("Timer para dormir"), t.rotuloDormir(), pagina = paginaDormir())
             val oculta = f.caminho in estado.prefs.faixasOcultas
-            lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) "Mostrar a faixa de novo" else "Ocultar faixa") { alternarOculta(f.caminho) }
-            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
-            lista += Acao(Icones.disc3, "Ir para o álbum") { Ui.player = false; Ui.nav?.abrir(Tela.Album(f.album.toInt())) }
+            lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) tr("Mostrar a faixa de novo") else tr("Ocultar faixa")) { alternarOculta(f.caminho) }
+            lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
+            lista += Acao(Icones.disc3, tr("Ir para o álbum")) { Ui.player = false; Ui.nav?.abrir(Tela.Album(f.album.toInt())) }
             c.artistaPorNome[f.artistas.firstOrNull() ?: al.artista]?.let { a ->
-                lista += Acao(Icones.userRound, "Ir para o artista") { Ui.player = false; Ui.nav?.abrir(Tela.Artista(a)) }
+                lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.player = false; Ui.nav?.abrir(Tela.Artista(a)) }
             }
-            lista += Acao(Icones.fileMusic, "Créditos") { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
-            lista += Acao(Icones.info, "Detalhes") { Ui.detalhes = f.caminho }
+            lista += Acao(Icones.fileMusic, tr("Créditos")) { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
+            lista += Acao(Icones.info, tr("Detalhes")) { Ui.detalhes = f.caminho }
         }
         is Alvo.Album -> {
             val al = c.albuns.getOrNull(alvo.i) ?: return
@@ -132,18 +134,18 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             sub = al.artista
             caminhos = fx.map { c.faixas[it].caminho }
             val todas = fx.all { c.faixas[it].amada }
-            lista += Acao(Icones.play, "Tocar") { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, "Tocar embaralhado") { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
-            lista += Acao(if (todas) Icones.heartFill else Icones.heart, if (todas) "Tirar todas das amadas" else "Amar todas") { estado.amar(caminhos, !todas) }
-            lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("O álbum toca a seguir") }
-            lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Álbum na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
-            c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, "Ir para o artista") { Ui.nav?.abrir(Tela.Artista(a)) } }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(if (todas) Icones.heartFill else Icones.heart, if (todas) tr("Tirar todas das amadas") else tr("Amar todas")) { estado.amar(caminhos, !todas) }
+            lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("O álbum toca a seguir")) }
+            lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Álbum na fila")) }
+            lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
+            c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.nav?.abrir(Tela.Artista(a)) } }
             Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
-            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
+            lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
-                lista += Acao(Icones.sparkles, "Pedir versão melhor ao PC") { pc.biblioteca("melhorar", al.artista, al.titulo) }
-                lista += Acao(Icones.download, "Pedir as faixas que faltam") { pc.biblioteca("completar", al.artista, al.titulo) }
+                lista += Acao(Icones.sparkles, tr("Pedir versão melhor ao PC")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
+                lista += Acao(Icones.download, tr("Pedir as faixas que faltam")) { pc.biblioteca("completar", al.artista, al.titulo) }
             }
         }
         is Alvo.Artista -> {
@@ -151,37 +153,37 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             val fx = a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) }
             capa = c.capaDoArtista(a)
             titulo = a.nome
-            sub = "Artista"
+            sub = tr("Artista")
             redonda = true
             caminhos = fx.map { c.faixas[it].caminho }
-            lista += Acao(Icones.play, "Tocar") { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, "Tocar embaralhado") { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
-            lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
+            lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
+            lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
             Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
-            lista += Acao(Icones.share2, "Compartilhar") { compartilhar(ctx, a.nome) }
-            if (pc.pareado) lista += Acao(Icones.download, "Pedir ao PC o que falta dele") { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
+            lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, a.nome) }
+            if (pc.pareado) lista += Acao(Icones.download, tr("Pedir ao PC o que falta dele")) { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
         }
         is Alvo.Playlist -> {
             val p = estado.playlists.firstOrNull { it.id == alvo.id } ?: return
             val fx = p.faixas.mapNotNull { c.porCaminho[it] }
             capa = fx.firstNotNullOfOrNull { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }
             titulo = p.nome
-            sub = "Playlist · ${plural(p.faixas.size, "faixa", "faixas")}"
+            sub = "Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))}"
             caminhos = p.faixas
-            lista += Acao(Icones.play, "Tocar") { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, "Tocar embaralhado") { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
-            lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
+            lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
             lista += acaoFixar(Fixar.playlist(p.id))
-            lista += Acao(Icones.pencil, "Renomear") {
-                Ui.texto = PedidoTexto("Renomear playlist", p.nome, "Renomear") { n -> estado.playlist { it.renomearPlaylist(p.id, n); "Renomeada" } }
+            lista += Acao(Icones.pencil, tr("Renomear")) {
+                Ui.texto = PedidoTexto(tr("Renomear playlist"), p.nome, tr("Renomear")) { n -> estado.playlist { it.renomearPlaylist(p.id, n); tr("Renomeada") } }
             }
-            lista += Acao(Icones.trash2, "Apagar playlist") {
+            lista += Acao(Icones.trash2, tr("Apagar playlist")) {
                 Ui.confirmar =
-                    Triple("Apagar “${p.nome}”?", "As faixas continuam na biblioteca; só a playlist some.") {
-                        estado.playlist { it.apagarPlaylist(p.id); "Playlist apagada" }
+                    Triple(trf("Apagar “{nome}”?", "nome" to p.nome), tr("As faixas continuam na biblioteca; só a playlist some.")) {
+                        estado.playlist { it.apagarPlaylist(p.id); tr("Playlist apagada") }
                         Ui.nav?.let { n -> if (n.topo == Tela.Playlist(p.id)) n.voltar() }
                     }
             }
@@ -216,18 +218,18 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                 }
                 else -> return
             }
-            sub = "Esteira do PC"
+            sub = tr("Esteira do PC")
             val artValido = art.isNotBlank() && !art.equals("Vários artistas", ignoreCase = true)
-            val discografia = Acao(Icones.disc3, if (de is Alvo.Artista) "Completar a discografia" else "Completar a discografia de $art") {
+            val discografia = Acao(Icones.disc3, if (de is Alvo.Artista) tr("Completar a discografia") else trf("Completar a discografia de {art}", "art" to art)) {
                 Ui.player = false
                 Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(art)) }
             }
             if (!pc.pareado) {
-                lista += Acao(Icones.monitor, "Parear com o PC", "a esteira roda lá") { Ui.player = false; Ui.nav?.irPc() }
+                lista += Acao(Icones.monitor, tr("Parear com o PC"), tr("a esteira roda lá")) { Ui.player = false; Ui.nav?.irPc() }
             } else if (al != null) {
                 val a = c.albuns[al]
-                val melhor = Acao(Icones.sparkles, "Procurar versão melhor") { pc.biblioteca("melhorar", a.artista, a.titulo) }
-                val completar = Acao(Icones.download, "Completar o álbum") { pc.biblioteca("completar", a.artista, a.titulo) }
+                val melhor = Acao(Icones.sparkles, tr("Procurar versão melhor")) { pc.biblioteca("melhorar", a.artista, a.titulo) }
+                val completar = Acao(Icones.download, tr("Completar o álbum")) { pc.biblioteca("completar", a.artista, a.titulo) }
                 if (de is Alvo.Faixa) { lista += melhor; lista += completar } else { lista += completar; lista += melhor }
                 if (artValido) lista += discografia
             } else {
@@ -235,10 +237,10 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                 val ar = c.artistas[(de as Alvo.Artista).i]
                 val albuns = ar.albuns.map { c.albuns[it.toInt()] }
                 if (albuns.isNotEmpty()) {
-                    lista += Acao(Icones.download, if (albuns.size == 1) "Completar o álbum" else "Completar os ${albuns.size} álbuns") {
+                    lista += Acao(Icones.download, if (albuns.size == 1) tr("Completar o álbum") else trf("Completar os {size} álbuns", "size" to albuns.size)) {
                         for (x in albuns) pc.biblioteca("completar", x.artista, x.titulo)
                     }
-                    lista += Acao(Icones.sparkles, "Procurar versão melhor de tudo") {
+                    lista += Acao(Icones.sparkles, tr("Procurar versão melhor de tudo")) {
                         for (x in albuns) pc.biblioteca("melhorar", x.artista, x.titulo)
                     }
                 }
@@ -246,11 +248,11 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
         }
         is Alvo.Faixas -> {
             titulo = alvo.titulo
-            sub = plural(alvo.caminhos.size, "faixa", "faixas")
+            sub = plural(alvo.caminhos.size, tr("faixa"), tr("faixas"))
             caminhos = alvo.caminhos
-            lista += Acao(Icones.listStart, "Tocar a seguir") { t.aSeguir(caminhos); Ui.avisar("Toca a seguir") }
-            lista += Acao(Icones.listEnd, "Adicionar à fila") { t.naFila(caminhos); Ui.avisar("Na fila") }
-            lista += Acao(Icones.listPlus, "Adicionar à playlist") { Ui.paraPlaylist = caminhos }
+            lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
+            lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
+            lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
         }
     }
 
@@ -271,7 +273,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             val p = pagina
             if (p != null) {
                 Row(
-                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, "Voltar") { view.tato(Tato.Tique); pagina = null }.padding(horizontal = Tokens.x4),
+                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, tr("Voltar")) { view.tato(Tato.Tique); pagina = null }.padding(horizontal = Tokens.x4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icones.chevronLeft, null, Modifier.size(22.dp), tint = cores.text)
@@ -308,7 +310,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
 
 private fun compartilhar(ctx: android.content.Context, texto: String) {
     val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto)
-    ctx.startActivity(Intent.createChooser(i, "Compartilhar").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    ctx.startActivity(Intent.createChooser(i, tr("Compartilhar")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 
 /** "Adicionar a uma playlist": nova no topo, depois as do aparelho (sem repetir faixas). */
@@ -316,7 +318,7 @@ private fun compartilhar(ctx: android.content.Context, texto: String) {
 fun FolhaParaPlaylist(caminhos: List<String>) {
     val view = LocalView.current
     Folha({ Ui.paraPlaylist = null }) {
-        Texto("Adicionar à playlist", Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
+        Texto(tr("Adicionar à playlist"), Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
         // R7.10: "+ Nova playlist" se digita aqui mesmo e cria na hora, sem sair do modal (nunca com o
         // nome da música: começa vazio)
         var criando by remember { mutableStateOf(false) }
@@ -326,13 +328,13 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
             if (n.isNotEmpty()) {
                 view.tato(Tato.Confirmar)
                 Ui.paraPlaylist = null
-                estado.playlist { it.criarPlaylist(n, caminhos); "Playlist “$n” criada com ${plural(caminhos.size, "faixa", "faixas")}" }
+                estado.playlist { it.criarPlaylist(n, caminhos); "Playlist “$n” criada com ${plural(caminhos.size, tr("faixa"), tr("faixas"))}" }
             }
         }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 480.dp)) {
             item {
                 if (!criando) {
-                    LinhaSimples(Icones.listPlus, "Nova playlist", null) {
+                    LinhaSimples(Icones.listPlus, tr("Nova playlist"), null) {
                         view.tato(Tato.Tique)
                         criando = true
                     }
@@ -343,7 +345,7 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
                         Icon(Icones.listPlus, null, Modifier.size(22.dp), tint = acento)
                         Spacer(Modifier.width(Tokens.x3))
                         Box(Modifier.weight(1f).clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3)) {
-                            if (nome.isEmpty()) Texto("Nome da playlist", Tokens.tipoBody, cores.textMuted)
+                            if (nome.isEmpty()) Texto(tr("Nome da playlist"), Tokens.tipoBody, cores.textMuted)
                             BasicTextField(
                                 nome,
                                 { nome = it },
@@ -357,20 +359,20 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
                         }
                         Spacer(Modifier.width(Tokens.x2))
                         Box(
-                            Modifier.clip(RoundedCornerShape(50)).background(if (nome.isBlank()) cores.surfaceOverlay else acento).toque(0.95f, "Criar") { criar() }.padding(horizontal = Tokens.x4, vertical = Tokens.x2),
+                            Modifier.clip(RoundedCornerShape(50)).background(if (nome.isBlank()) cores.surfaceOverlay else acento).toque(0.95f, tr("Criar")) { criar() }.padding(horizontal = Tokens.x4, vertical = Tokens.x2),
                         ) {
-                            Texto("Criar", Tokens.tipoCallout, if (nome.isBlank()) cores.textMuted else LocalPaleta.current.sobreAcento, peso = 600)
+                            Texto(tr("Criar"), Tokens.tipoCallout, if (nome.isBlank()) cores.textMuted else LocalPaleta.current.sobreAcento, peso = 600)
                         }
                     }
                 }
             }
             items(estado.playlists, key = { it.id }) { p ->
-                LinhaSimples(Icones.listMusic, p.nome, plural(p.faixas.size, "faixa", "faixas")) {
+                LinhaSimples(Icones.listMusic, p.nome, plural(p.faixas.size, tr("faixa"), tr("faixas"))) {
                     view.tato(Tato.Confirmar)
                     Ui.paraPlaylist = null
                     estado.playlist { b ->
                         val n = b.adicionarAPlaylist(p.id, caminhos, true)
-                        if (n == 0u) "Já estava em “${p.nome}”" else "Adicionada a “${p.nome}”"
+                        if (n == 0u) trf("Já estava em “{nome}”", "nome" to p.nome) else trf("Adicionada a “{nome}”", "nome" to p.nome)
                     }
                 }
             }
@@ -407,17 +409,17 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
         val tam = File(caminho).length()
         val linhas =
             listOfNotNull(
-                "Artistas" to f.artistas.joinToString(", "),
-                "Álbum" to al.titulo,
-                if (f.ano > 0u) "Ano" to "${f.ano}" else null,
-                "Faixa" to "${f.numero}${if (f.disco > 1u) " · disco ${f.disco}" else ""}",
-                if (f.generos.isNotEmpty()) "Gêneros" to f.generos.joinToString(", ") else null,
-                "Duração" to duracao(f.duracaoMs.toLong()),
-                "Qualidade" to (info?.let { x -> "${x.formato.uppercase()} · ${if (x.bits > 0u) "${x.bits} bits · " else ""}${x.taxa} Hz" } ?: f.qualidade),
-                info?.rgFaixaGanho?.let { "ReplayGain faixa" to "%+.2f dB".format(it) },
-                info?.rgAlbumGanho?.let { "ReplayGain álbum" to "%+.2f dB".format(it) },
+                tr("Artistas") to f.artistas.joinToString(", "),
+                tr("Álbum") to al.titulo,
+                if (f.ano > 0u) tr("Ano") to "${f.ano}" else null,
+                tr("Faixa") to "${f.numero}${if (f.disco > 1u) trf(" · disco {n}", "n" to f.disco) else ""}",
+                if (f.generos.isNotEmpty()) tr("Gêneros") to f.generos.joinToString(", ") else null,
+                tr("Duração") to duracao(f.duracaoMs.toLong()),
+                tr("Qualidade") to (info?.let { x -> "${x.formato.uppercase()} · ${if (x.bits > 0u) "${x.bits} bits · " else ""}${x.taxa} Hz" } ?: f.qualidade),
+                info?.rgFaixaGanho?.let { tr("ReplayGain faixa") to "%+.2f dB".format(it) },
+                info?.rgAlbumGanho?.let { tr("ReplayGain álbum") to "%+.2f dB".format(it) },
                 "Tamanho" to "%.1f MB".format(tam / 1_048_576.0),
-                "Tocada" to plural(f.tocadas.toInt(), "vez", "vezes"),
+                "Tocada" to plural(f.tocadas.toInt(), tr("vez"), tr("vezes")),
                 "Arquivo" to caminho,
             )
         for ((k, v) in linhas) {
@@ -427,7 +429,7 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
             }
         }
         Spacer(Modifier.height(Tokens.x4))
-        BotoesDialogo(null, "Fechar", { Ui.detalhes = null }) {}
+        BotoesDialogo(null, tr("Fechar"), { Ui.detalhes = null }) {}
     }
 }
 
@@ -480,7 +482,7 @@ fun DialogoTexto(p: PedidoTexto) {
             keyboardActions = KeyboardActions(onDone = { ok(); fechar() }),
         )
         Spacer(Modifier.height(Tokens.x5))
-        BotoesDialogo("Cancelar", p.rotulo, fechar, ok)
+        BotoesDialogo(tr("Cancelar"), p.rotulo, fechar, ok)
     }
     LaunchedEffect(Unit) { foco.requestFocus() }
 }
@@ -493,21 +495,21 @@ fun DialogoConfirmar(titulo: String, texto: String, acao: () -> Unit) {
         Spacer(Modifier.height(Tokens.x2))
         Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 4)
         Spacer(Modifier.height(Tokens.x5))
-        BotoesDialogo("Cancelar", "Confirmar", fechar, acao)
+        BotoesDialogo(tr("Cancelar"), tr("Confirmar"), fechar, acao)
     }
 }
 
 /** O "Tocando de..." do topo do player para o que se tocou a partir de `alvo`. */
 fun origemDe(c: Colecao, alvo: Alvo): Origem? =
     when (alvo) {
-        is Alvo.Album -> c.albuns.getOrNull(alvo.i)?.let { Origem("Tocando do álbum", it.titulo) }
-        is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { Origem("Tocando do artista", it.nome) }
-        is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { Origem("Tocando da playlist", it.nome) }
-        is Alvo.Faixas -> Origem("Tocando", alvo.titulo)
+        is Alvo.Album -> c.albuns.getOrNull(alvo.i)?.let { Origem(tr("Tocando do álbum"), it.titulo) }
+        is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { Origem(tr("Tocando do artista"), it.nome) }
+        is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { Origem(tr("Tocando da playlist"), it.nome) }
+        is Alvo.Faixas -> Origem(tr("Tocando"), alvo.titulo)
         is Alvo.Esteira -> origemDe(c, alvo.de)
         is Alvo.Faixa -> null
     }
 
 /** R7.9: fixar no topo da biblioteca (ou desafixar). */
 private fun acaoFixar(k: String) =
-    if (Fixar.tem(k)) Acao(Icones.pinOff, "Desafixar da biblioteca") { Fixar.alternar(k) } else Acao(Icones.pin, "Fixar na biblioteca") { Fixar.alternar(k) }
+    if (Fixar.tem(k)) Acao(Icones.pinOff, tr("Desafixar da biblioteca")) { Fixar.alternar(k) } else Acao(Icones.pin, tr("Fixar na biblioteca")) { Fixar.alternar(k) }

@@ -132,13 +132,13 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     /** O nome de um bloco novo de "tocar": quem mandou, ou o álbum/artista em comum, ou "Sua seleção". */
     private fun nomeDaLista(lista: List<String>, de: Origem?): String {
         de?.let { return it.nome }
-        val c = e.colecao ?: return "Sua seleção"
+        val c = e.colecao ?: return tr("Sua seleção")
         val fx = lista.mapNotNull { c.porCaminho[it] }.map { c.faixas[it] }
         val albuns = fx.map { it.album }.distinct()
         if (albuns.size == 1) return c.albuns[albuns[0].toInt()].titulo
         val artistas = fx.mapNotNull { it.artistas.firstOrNull() }.distinct()
         if (artistas.size == 1) return artistas[0]
-        return if (lista.size == 1) "Uma faixa" else "Sua seleção"
+        return if (lista.size == 1) tr("Uma faixa") else tr("Sua seleção")
     }
 
     /** As posições (na fila) da sequência do bloco `b` que contém `k`. */
@@ -238,7 +238,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
                 override fun onPlayerError(x: PlaybackException) {
                     Log.w("audiophile", "player: ${x.errorCodeName}", x)
-                    erro = "Não deu para tocar esta faixa (${x.errorCodeName})"
+                    erro = trf("Não deu para tocar esta faixa ({e})", "e" to x.errorCodeName)
                     // pula a faixa quebrada em vez de parar a fila inteira
                     if (player.hasNextMediaItem()) {
                         player.seekToNextMediaItem()
@@ -330,14 +330,14 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             }
         val inicio = lista.indexOf(i).takeIf { it >= 0 } ?: return tocar(listOf(i))
         // a origem só vale quando a fila é a lista mostrada; as outras o player deduz (álbum, artista)
-        tocar(lista, inicio, de = if (modo == TocarDe.Mostrado) de else if (modo == TocarDe.Tudo) Origem("Tocando", "Todas as faixas") else null)
+        tocar(lista, inicio, de = if (modo == TocarDe.Mostrado) de else if (modo == TocarDe.Tudo) Origem(tr("Tocando"), tr("Todas as faixas")) else null)
     }
 
     /** "Tocar a seguir": logo depois da atual. */
     fun aSeguir(lista: List<String>) {
         if (lista.isEmpty()) return
         if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
-        novoBloco("Tocar a seguir", lista)
+        novoBloco(tr("Tocar a seguir"), lista)
         player.addMediaItems(pos + 1, lista.map { item(it) })
         val atual = caminhos.getOrNull(pos)
         val k = original.indexOf(atual)
@@ -348,7 +348,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     fun naFila(lista: List<String>) {
         if (lista.isEmpty()) return
         if (player.mediaItemCount == 0) return tocarCaminhos(lista, 0, false)
-        novoBloco("Postas na fila", lista)
+        novoBloco(tr("Postas na fila"), lista)
         player.addMediaItems(lista.map { item(it) })
         original = original + lista
     }
@@ -421,7 +421,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     /** "Timer para dormir · 23 min" / "· fim da faixa" (para o menu). */
     fun rotuloDormir(): String? =
         when {
-            dormirFimDaFaixa -> "no fim da faixa"
+            dormirFimDaFaixa -> tr("no fim da faixa")
             dormirAte != null -> "${((dormirAte!! - System.currentTimeMillis()) / 60_000L + 1).coerceAtLeast(1)} min"
             else -> null
         }
@@ -434,7 +434,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             val p = withContext(Dispatchers.IO) { runCatching { b.parecidas(i.toUInt(), 50u, 7u, emptyList()) }.getOrDefault(emptyList()) }
                 .map { it.toInt() }
                 .filter { it != i && c.faixas[it].caminho !in prefs.faixasOcultas }
-            tocar(listOf(i) + p, 0, de = Origem("Tocando da rádio", "Rádio de ${c.faixas[i].titulo}"))
+            tocar(listOf(i) + p, 0, de = Origem(tr("Tocando da rádio"), trf("Rádio de {v}", "v" to c.faixas[i].titulo)))
         }
     }
 

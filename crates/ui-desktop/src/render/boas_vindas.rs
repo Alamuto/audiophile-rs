@@ -139,11 +139,11 @@ impl Casca {
                                 .items_center()
                                 .gap(px(6.0))
                                 .opacity(0.8 * k)
-                                .child(Self::kbd("Esc", v))
+                                .child(Self::kbd(tr!("Esc"), v))
                                 .child(
                                     tipo(div(), t().tipo.caption)
                                         .text_color(v.tenue())
-                                        .child("pula as boas-vindas"),
+                                        .child(tr!("pula as boas-vindas")),
                                 ),
                         ),
                 )
@@ -187,32 +187,53 @@ impl Casca {
                 d = d.child(self.botao(
                     "bv_voltar",
                     Some("arrow-left"),
-                    "Voltar",
+                    tr!("Voltar"),
                     false,
                     v,
                     cx,
                     Acao::BoasVindas(Some(p)),
                 ))
             }
-            None => d = d.child(self.botao("bv_pular", None, "Pular", false, v, cx, Acao::BoasVindas(None))),
+            None => d = d.child(self.botao("bv_pular", None, tr!("Pular"), false, v, cx, Acao::BoasVindas(None))),
         }
         d.child(div().flex_1())
             .child(self.botao("bv_seguir", Some("arrow-right"), rotulo, true, v, cx, acao))
     }
 
     fn bv_ola(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let pe = self.bv_rodape(None, ("Começar", Acao::BoasVindas(Some(1))), v, cx);
+        let pe = self.bv_rodape(None, (tr!("Começar"), Acao::BoasVindas(Some(1))), v, cx);
+        // R7.12: o idioma logo na primeira tela (o do sistema já vem escolhido)
+        let atual = self.motor.config().interface.idioma;
+        let mut opcoes: Vec<(&'static str, &'static str)> = vec![("monitor", tr_chave!("Do sistema"))];
+        let mut acoes = vec![Acao::Config(crate::config_ui::AcaoConfig::Idioma("sistema".into()))];
+        let mut i_idioma = 0;
+        for (i, (k, nome, _)) in i18n::IDIOMAS.iter().enumerate() {
+            opcoes.push(("languages", nome));
+            acoes.push(Acao::Config(crate::config_ui::AcaoConfig::Idioma((*k).into())));
+            if atual == *k {
+                i_idioma = i + 1;
+            }
+        }
+        let idiomas = self.segmentos("bv_idioma", &opcoes, i_idioma, 150.0, acoes, v, cx);
         div()
             .flex()
             .flex_col()
             .gap(px(22.0))
             .child(Self::bv_cabeca(
                 "audio-lines",
-                "Boas-vindas ao Audiophile",
-                "Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
-                 disputa atenção com a música. São dois passos rápidos.",
+                tr!("Boas-vindas ao Audiophile"),
+                tr!("Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
+                 disputa atenção com a música. São dois passos rápidos."),
                 v,
             ))
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(8.0))
+                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!("IDIOMA")))
+                    .child(idiomas),
+            )
             .child(pe)
     }
 
@@ -239,7 +260,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.callout)
                             .text_color(v.fraco())
-                            .child("Nenhuma pasta ainda. Clique para escolher"),
+                            .child(tr!("Nenhuma pasta ainda. Clique para escolher")),
                     )
                     .on_hover(cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_bv_vazia", "snappy", if *e { 1.0 } else { 0.0 });
@@ -280,7 +301,7 @@ impl Casca {
             lista = lista.child(div().child(self.botao(
                 "bv_mais",
                 Some("folder-plus"),
-                "Adicionar outra pasta",
+                tr!("Adicionar outra pasta"),
                 false,
                 v,
                 cx,
@@ -288,9 +309,9 @@ impl Casca {
             )));
         }
         let seguir = if pastas.is_empty() {
-            "Pular por agora"
+            tr!("Pular por agora")
         } else {
-            "Continuar"
+            tr!("Continuar")
         };
         let pe = self.bv_rodape(Some(0), (seguir, Acao::BoasVindas(Some(2))), v, cx);
         div()
@@ -299,9 +320,9 @@ impl Casca {
             .gap(px(22.0))
             .child(Self::bv_cabeca(
                 "folder-open",
-                "Onde está a sua música?",
-                "Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar \
-                 nelas. Dá para trocar depois em Configurações → Coleção.",
+                tr!("Onde está a sua música?"),
+                tr!("Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar \
+                 nelas. Dá para trocar depois em Configurações → Coleção."),
                 v,
             ))
             .child(lista)
@@ -328,16 +349,16 @@ impl Casca {
         let temas = self.segmentos("bv_tema", &opcoes, i_tema, 120.0, acoes, v, cx);
         let (bolinhas, nome) = self.bolinhas_destaque(v, cx);
         let rotulo = |s: String| tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s);
-        let pe = self.bv_rodape(Some(1), ("Começar a ouvir", Acao::BoasVindas(None)), v, cx);
+        let pe = self.bv_rodape(Some(1), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
         div()
             .flex()
             .flex_col()
             .gap(px(22.0))
             .child(Self::bv_cabeca(
                 "palette",
-                "Do seu jeito",
-                "Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a \
-                 capa não tem cor. Tudo fica em Configurações → Aparência.",
+                tr!("Do seu jeito"),
+                tr!("Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a \
+                 capa não tem cor. Tudo fica em Configurações → Aparência."),
                 v,
             ))
             .child(
@@ -345,7 +366,7 @@ impl Casca {
                     .flex()
                     .flex_col()
                     .gap(px(8.0))
-                    .child(rotulo("TEMA".into()))
+                    .child(rotulo(tr!("TEMA").into()))
                     .child(temas),
             )
             .child(
@@ -353,7 +374,7 @@ impl Casca {
                     .flex()
                     .flex_col()
                     .gap(px(8.0))
-                    .child(rotulo(format!("DESTAQUE · {}", nome.to_uppercase())))
+                    .child(rotulo(trf!("DESTAQUE · {a0}", a0 = nome.to_uppercase())))
                     .child(bolinhas),
             )
             .child(pe)

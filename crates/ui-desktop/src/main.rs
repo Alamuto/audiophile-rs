@@ -22,6 +22,9 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[macro_use]
+extern crate i18n;
+
 mod abas;
 mod app;
 mod aparelhos_ui;
@@ -84,6 +87,8 @@ fn main() {
     };
     // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
+    // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)
+    i18n::definir(&arg("--idioma").unwrap_or_else(|| motor.config().interface.idioma));
     let barra_do_sistema = motor.config().interface.barra_do_sistema;
     let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
@@ -124,14 +129,14 @@ fn main() {
                     .add_fonts(do_pacote.into_iter().map(Cow::Owned).collect())
                     .is_err()
             {
-                pacote::avisar("Uma fonte do pacote de tema não carregou; usando a Figtree.".into());
+                pacote::avisar(tr!("Uma fonte do pacote de tema não carregou; usando a Figtree.").into());
             }
             render::atalhos(cx);
             let bounds = Bounds::centered(None, size(px(1360.0), px(860.0)), cx);
             let base = if barra_do_sistema {
                 WindowOptions {
                     titlebar: Some(gpui_kit::TitlebarOptions {
-                        title: Some("Audiophile".into()),
+                        title: Some(tr!("Audiophile").into()),
                         appears_transparent: false,
                         traffic_light_position: None,
                     }),

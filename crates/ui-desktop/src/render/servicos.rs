@@ -243,36 +243,36 @@ impl Casca {
         let lfm_conectado = c.lastfm.ligado && !cred.lastfm.sessao.is_empty();
         let (lfm_estado, lfm_tom) = if lfm_conectado {
             let fila = if painel.lastfm.pendentes > 0 {
-                format!(" · {} na fila", painel.lastfm.pendentes)
+                trf!(" · {a0} na fila", a0 = painel.lastfm.pendentes)
             } else {
                 String::new()
             };
             if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() && painel.lastfm.mensagem != "conectado" {
                 (painel.lastfm.mensagem.clone(), Tom::Erro)
             } else {
-                (format!("Conectado como {}{fila}", c.lastfm.usuario), Tom::Ok)
+                (trf!("Conectado como {a0}{fila}", a0 = c.lastfm.usuario, fila = fila), Tom::Ok)
             }
         } else if c.lastfm.ligado {
-            ("Falta entrar de novo".into(), Tom::Erro)
+            (tr!("Falta entrar de novo").into(), Tom::Erro)
         } else {
-            ("Scrobbling e “amei” no seu perfil".into(), Tom::Neutro)
+            (tr!("Scrobbling e “amei” no seu perfil").into(), Tom::Neutro)
         };
         let lfm_botao = if lfm_conectado {
             (
                 "srv_lfm",
-                "Sair",
+                tr!("Sair"),
                 Estilo::Secundario,
                 s(AcaoServico::Desconectar("lastfm")),
             )
         } else {
             (
                 "srv_lfm",
-                "Conectar",
+                tr!("Conectar"),
                 Estilo::Primario,
                 s(AcaoServico::Conectar("lastfm")),
             )
         };
-        let lfm = self.linha_conta("conta_lfm", "radio", "Last.fm", lfm_estado, lfm_tom, lfm_botao, v, cx);
+        let lfm = self.linha_conta("conta_lfm", "radio", tr!("Last.fm"), lfm_estado, lfm_tom, lfm_botao, v, cx);
 
         // ListenBrainz
         let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
@@ -284,26 +284,26 @@ impl Casca {
                 (painel.listenbrainz.mensagem.clone(), Tom::Erro)
             } else {
                 let fila = if painel.listenbrainz.pendentes > 0 {
-                    format!(" · {} na fila", painel.listenbrainz.pendentes)
+                    trf!(" · {a0} na fila", a0 = painel.listenbrainz.pendentes)
                 } else {
                     String::new()
                 };
-                (format!("Conectado como {}{fila}", c.listenbrainz.usuario), Tom::Ok)
+                (trf!("Conectado como {a0}{fila}", a0 = c.listenbrainz.usuario, fila = fila), Tom::Ok)
             }
         } else {
-            ("Escutas num serviço aberto, da MetaBrainz".into(), Tom::Neutro)
+            (tr!("Escutas num serviço aberto, da MetaBrainz").into(), Tom::Neutro)
         };
         let lb_botao = if lb_conectado {
             (
                 "srv_lb",
-                "Sair",
+                tr!("Sair"),
                 Estilo::Secundario,
                 s(AcaoServico::Desconectar("listenbrainz")),
             )
         } else {
             (
                 "srv_lb",
-                "Conectar",
+                tr!("Conectar"),
                 Estilo::Primario,
                 s(AcaoServico::Conectar("listenbrainz")),
             )
@@ -311,7 +311,7 @@ impl Casca {
         let lb = self.linha_conta(
             "conta_lb",
             "headphones",
-            "ListenBrainz",
+            tr!("ListenBrainz"),
             lb_estado,
             lb_tom,
             lb_botao,
@@ -322,29 +322,29 @@ impl Casca {
         // Discord
         let (dc_estado, dc_tom) = if c.discord.ligado {
             if painel.discord.ok {
-                ("Mostrando o que está tocando".into(), Tom::Ok)
+                (tr!("Mostrando o que está tocando").into(), Tom::Ok)
             } else if painel.discord.mensagem.is_empty() {
-                ("Ligado; aparece quando algo tocar".into(), Tom::Ok)
+                (tr!("Ligado; aparece quando algo tocar").into(), Tom::Ok)
             } else {
                 (painel.discord.mensagem.clone(), Tom::Erro)
             }
         } else {
-            ("“Ouvindo” no seu perfil, pelo Discord aberto".into(), Tom::Neutro)
+            (tr!("“Ouvindo” no seu perfil, pelo Discord aberto").into(), Tom::Neutro)
         };
         let dc_botao = if c.discord.ligado {
             (
                 "srv_dc",
-                "Desligar",
+                tr!("Desligar"),
                 Estilo::Secundario,
                 s(AcaoServico::Desconectar("discord")),
             )
         } else {
-            ("srv_dc", "Ligar", Estilo::Primario, s(AcaoServico::Conectar("discord")))
+            ("srv_dc", tr!("Ligar"), Estilo::Primario, s(AcaoServico::Conectar("discord")))
         };
         let dc = self.linha_conta(
             "conta_dc",
             "message-circle",
-            "Discord",
+            tr!("Discord"),
             dc_estado,
             dc_tom,
             dc_botao,
@@ -360,23 +360,19 @@ impl Casca {
             }
         };
         let letras_sub = if letras > 0 {
-            format!("LRCLIB · {} baixadas até agora", letras)
+            trf!("LRCLIB · {a0} baixadas até agora", a0 = letras)
         } else {
-            "LRCLIB · só para as faixas sem letra".into()
+            tr!("LRCLIB · só para as faixas sem letra").into()
         };
         let artistas_sub = if fotos + resumos > 0 {
-            format!(
-                "Wikipédia e Commons · {} e {}",
-                plural_n(fotos, "foto", "fotos"),
-                plural_n(resumos, "resumo", "resumos")
-            )
+            trf!("Wikipédia e Commons · {a0} e {a1}", a0 = plural_n(fotos, tr!("foto"), tr!("fotos")), a1 = plural_n(resumos, tr!("resumo"), tr!("resumos")))
         } else {
-            "Wikipédia e Wikimedia Commons, pelo MusicBrainz".into()
+            tr!("Wikipédia e Wikimedia Commons, pelo MusicBrainz").into()
         };
         let o_letras = self.linha_opcao(
             "op_letras",
             "text-quote",
-            "Letras que faltam",
+            tr!("Letras que faltam"),
             letras_sub,
             Opcao::Letras,
             true,
@@ -386,7 +382,7 @@ impl Casca {
         let o_art = self.linha_opcao(
             "op_art",
             "image",
-            "Fotos e resumos dos artistas",
+            tr!("Fotos e resumos dos artistas"),
             artistas_sub,
             Opcao::Artistas,
             true,
@@ -396,8 +392,8 @@ impl Casca {
         let o_mb = self.linha_opcao(
             "op_mb",
             "database",
-            "Dados dos álbuns",
-            "MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)".into(),
+            tr!("Dados dos álbuns"),
+            tr!("MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)").into(),
             Opcao::MusicBrainz,
             true,
             v,
@@ -406,8 +402,8 @@ impl Casca {
         let o_capas = self.linha_opcao(
             "op_capas",
             "disc-3",
-            "Capas que faltam",
-            "Cover Art Archive · só álbuns com ID do MusicBrainz".into(),
+            tr!("Capas que faltam"),
+            tr!("Cover Art Archive · só álbuns com ID do MusicBrainz").into(),
             Opcao::Capas,
             true,
             v,
@@ -416,23 +412,17 @@ impl Casca {
 
         let icone = c.sistema.icone_na_bandeja;
         let at = &c.sistema.atalhos;
-        let atalhos_sub = format!(
-            "{} tocar · {} próxima · {} anterior · {} amei · {} mostrar",
-            at.tocar_pausar, at.proxima, at.anterior, at.amei, at.mostrar
-        );
+        let atalhos_sub = trf!("{a0} tocar · {a1} próxima · {a2} anterior · {a3} amei · {a4} mostrar", a0 = at.tocar_pausar, a1 = at.proxima, a2 = at.anterior, a3 = at.amei, a4 = at.mostrar);
         let atalhos_sub = if self.atalhos_ocupados.is_empty() || !c.sistema.atalhos_globais {
             atalhos_sub
         } else {
-            format!(
-                "{atalhos_sub} · já usados por outro programa: {}",
-                self.atalhos_ocupados.join(", ")
-            )
+            trf!("{atalhos_sub} · já usados por outro programa: {a0}", atalhos_sub = atalhos_sub, a0 = self.atalhos_ocupados.join(", "))
         };
         let o_midia = self.linha_opcao(
             "op_midia",
             "audio-lines",
-            "Controles de mídia do Windows",
-            "Teclas de mídia, painel de volume e tela de bloqueio".into(),
+            tr!("Controles de mídia do Windows"),
+            tr!("Teclas de mídia, painel de volume e tela de bloqueio").into(),
             Opcao::Midia,
             true,
             v,
@@ -441,8 +431,8 @@ impl Casca {
         let o_icone = self.linha_opcao(
             "op_icone",
             "app-window",
-            "Ícone na área de notificação",
-            "Clique mostra ou esconde; botão direito, os controles".into(),
+            tr!("Ícone na área de notificação"),
+            tr!("Clique mostra ou esconde; botão direito, os controles").into(),
             Opcao::Icone,
             true,
             v,
@@ -451,7 +441,7 @@ impl Casca {
         let o_min = self.linha_opcao(
             "op_min",
             "minimize-2",
-            "Minimizar para a área de notificação",
+            tr!("Minimizar para a área de notificação"),
             String::new(),
             Opcao::Minimizar,
             icone,
@@ -461,8 +451,8 @@ impl Casca {
         let o_fechar = self.linha_opcao(
             "op_fechar",
             "x",
-            "Fechar para a área de notificação",
-            "A música continua; “Sair” no ícone encerra".into(),
+            tr!("Fechar para a área de notificação"),
+            tr!("A música continua; “Sair” no ícone encerra").into(),
             Opcao::Fechar,
             icone,
             v,
@@ -471,8 +461,8 @@ impl Casca {
         let o_inv = self.linha_opcao(
             "op_inv",
             "contrast",
-            "Ícone escuro",
-            "Para barras de tarefas claras".into(),
+            tr!("Ícone escuro"),
+            tr!("Para barras de tarefas claras").into(),
             Opcao::Inverter,
             icone,
             v,
@@ -481,8 +471,8 @@ impl Casca {
         let o_capa = self.linha_opcao(
             "op_capa_icone",
             "disc-3",
-            "Capa no ícone da barra de tarefas",
-            "O ícone do Audiophile vira a capa da música que está tocando".into(),
+            tr!("Capa no ícone da barra de tarefas"),
+            tr!("O ícone do Audiophile vira a capa da música que está tocando").into(),
             Opcao::CapaNoIcone,
             true,
             v,
@@ -491,7 +481,7 @@ impl Casca {
         let o_at = self.linha_opcao(
             "op_at",
             "keyboard",
-            "Atalhos globais",
+            tr!("Atalhos globais"),
             atalhos_sub,
             Opcao::Atalhos,
             true,
@@ -515,11 +505,11 @@ impl Casca {
             .mx(px(-10.0))
             .flex()
             .flex_col()
-            .child(Self::titulo_secao("CONTAS", v))
+            .child(Self::titulo_secao(tr!("CONTAS"), v))
             .children(contas)
-            .child(Self::titulo_secao("EM SEGUNDO PLANO · SÓ NO COMPUTADOR", v))
+            .child(Self::titulo_secao(tr!("EM SEGUNDO PLANO · SÓ NO COMPUTADOR"), v))
             .children(fundo)
-            .child(Self::titulo_secao("WINDOWS", v))
+            .child(Self::titulo_secao(tr!("WINDOWS"), v))
             .children(windows)
             // folga: a última linha sai de baixo do esmaecido quando a rolagem chega ao fim
             .child(div().h(px(28.0)).flex_none());
@@ -539,7 +529,7 @@ impl Casca {
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
-            "Pronto",
+            tr!("Pronto"),
             Estilo::Primario,
             v,
             cx,
@@ -548,9 +538,9 @@ impl Casca {
         div()
             .flex()
             .flex_col()
-            .child(tipo(div(), t().tipo.headline).child("Serviços e integração"))
+            .child(tipo(div(), t().tipo.headline).child(tr!("Serviços e integração")))
             .child(tipo(div(), t().tipo.callout).pt(px(4.0)).text_color(v.fraco()).child(
-                "Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.",
+                tr!("Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos."),
             ))
             .child(lista)
             .child(div().mt(px(18.0)).flex().justify_end().child(ok))
@@ -642,7 +632,7 @@ impl Casca {
     pub(super) fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
-            "Voltar",
+            tr!("Voltar"),
             Estilo::Secundario,
             v,
             cx,
@@ -739,16 +729,16 @@ impl Casca {
         let passos = self.passos(
             &[
                 (
-                    "Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).",
+                    tr!("Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile)."),
                     Some((
                         "lk_lfm_api",
-                        "Criar chave",
+                        tr!("Criar chave"),
                         "https://www.last.fm/api/account/create".to_owned(),
                     )),
                 ),
-                ("Cole aqui a chave e o segredo que aparecem na página.", None),
+                (tr!("Cole aqui a chave e o segredo que aparecem na página."), None),
                 (
-                    "Autorize o Audiophile no navegador. A sua senha fica só no Last.fm.",
+                    tr!("Autorize o Audiophile no navegador. A sua senha fica só no Last.fm."),
                     None,
                 ),
             ],
@@ -757,20 +747,20 @@ impl Casca {
         );
         let c0 = self.campo_servico(0, v);
         let c1 = self.campo_servico(1, v);
-        let rodape = self.rodape_servico("Continuar", v, cx);
+        let rodape = self.rodape_servico(tr!("Continuar"), v, cx);
         div()
             .flex()
             .flex_col()
             .child(Self::cabeca_conta(
                 "radio",
-                "Conectar ao Last.fm",
-                "scrobbling e “amei” no seu perfil",
+                tr!("Conectar ao Last.fm"),
+                tr!("scrobbling e “amei” no seu perfil"),
                 v,
             ))
             .child(passos)
-            .child(Self::rotulo_campo("Chave da API", v))
+            .child(Self::rotulo_campo(tr!("Chave da API"), v))
             .child(c0)
-            .child(Self::rotulo_campo("Segredo compartilhado", v))
+            .child(Self::rotulo_campo(tr!("Segredo compartilhado"), v))
             .child(c1)
             .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
             .child(rodape)
@@ -779,7 +769,7 @@ impl Casca {
     pub(super) fn dialogo_lastfm_espera(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let reabrir = self.botao_dialogo(
             "dlg_reabrir",
-            "Abrir a página de novo",
+            tr!("Abrir a página de novo"),
             Estilo::Secundario,
             v,
             cx,
@@ -787,7 +777,7 @@ impl Casca {
         );
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
-            "Cancelar",
+            tr!("Cancelar"),
             Estilo::Secundario,
             v,
             cx,
@@ -808,13 +798,13 @@ impl Casca {
                     .justify_center()
                     .child(Self::girando(30.0, v)),
             )
-            .child(tipo(div(), t().tipo.headline).mt(px(16.0)).child("Esperando você autorizar"))
+            .child(tipo(div(), t().tipo.headline).mt(px(16.0)).child(tr!("Esperando você autorizar")))
             .child(
                 tipo(div(), t().tipo.callout)
                     .mt(px(6.0))
                     .text_center()
                     .text_color(v.fraco())
-                    .child("Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha."),
+                    .child(tr!("Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.")),
             )
             .child(div().mt(px(22.0)).flex().gap(px(10.0)).child(voltar).child(reabrir))
     }
@@ -823,27 +813,27 @@ impl Casca {
         let passos = self.passos(
             &[
                 (
-                    "Entre no ListenBrainz e abra as configurações.",
-                    Some(("lk_lb", "Abrir", "https://listenbrainz.org/settings/".to_owned())),
+                    tr!("Entre no ListenBrainz e abra as configurações."),
+                    Some(("lk_lb", tr!("Abrir"), "https://listenbrainz.org/settings/".to_owned())),
                 ),
-                ("Copie o “User token” e cole aqui.", None),
+                (tr!("Copie o “User token” e cole aqui."), None),
             ],
             v,
             cx,
         );
         let c0 = self.campo_servico(0, v);
-        let rodape = self.rodape_servico("Conectar", v, cx);
+        let rodape = self.rodape_servico(tr!("Conectar"), v, cx);
         div()
             .flex()
             .flex_col()
             .child(Self::cabeca_conta(
                 "headphones",
-                "Conectar ao ListenBrainz",
-                "escutas num serviço aberto",
+                tr!("Conectar ao ListenBrainz"),
+                tr!("escutas num serviço aberto"),
                 v,
             ))
             .child(passos)
-            .child(Self::rotulo_campo("Token do usuário", v))
+            .child(Self::rotulo_campo(tr!("Token do usuário"), v))
             .child(c0)
             .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
             .child(rodape)
@@ -853,27 +843,27 @@ impl Casca {
         let passos = self.passos(
             &[
                 (
-                    "Crie um aplicativo no Discord Developer Portal com o nome Audiophile (é o nome que aparece em “Ouvindo”).",
-                    Some(("lk_dc", "Abrir", "https://discord.com/developers/applications".to_owned())),
+                    tr!("Crie um aplicativo no Discord Developer Portal com o nome Audiophile (é o nome que aparece em “Ouvindo”)."),
+                    Some(("lk_dc", tr!("Abrir"), "https://discord.com/developers/applications".to_owned())),
                 ),
-                ("Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.", None),
+                (tr!("Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador."), None),
             ],
             v,
             cx,
         );
         let c0 = self.campo_servico(0, v);
-        let rodape = self.rodape_servico("Ligar", v, cx);
+        let rodape = self.rodape_servico(tr!("Ligar"), v, cx);
         div()
             .flex()
             .flex_col()
             .child(Self::cabeca_conta(
                 "message-circle",
-                "Mostrar no Discord",
-                "“Ouvindo” no seu perfil",
+                tr!("Mostrar no Discord"),
+                tr!("“Ouvindo” no seu perfil"),
                 v,
             ))
             .child(passos)
-            .child(Self::rotulo_campo("ID do aplicativo", v))
+            .child(Self::rotulo_campo(tr!("ID do aplicativo"), v))
             .child(c0)
             .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
             .child(rodape)

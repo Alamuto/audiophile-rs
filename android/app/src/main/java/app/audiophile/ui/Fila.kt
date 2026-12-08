@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -79,15 +80,15 @@ fun FolhaFila(c: Colecao) {
         var dy by remember { mutableFloatStateOf(0f) }
 
         Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
-            Texto("Fila", Tokens.tipoTitle2, modifier = Modifier.weight(1f))
+            Texto(tr("Fila"), Tokens.tipoTitle2, modifier = Modifier.weight(1f))
             if (t.pos + 1 < t.caminhos.size) {
                 Texto(
-                    "Limpar",
+                    tr("Limpar"),
                     Tokens.tipoCallout,
                     cores.textMuted,
                     peso = 600,
                     modifier =
-                        Modifier.toque(0.95f, "Limpar o que vem a seguir") {
+                        Modifier.toque(0.95f, tr("Limpar o que vem a seguir")) {
                             view.tato(Tato.Confirmar)
                             t.limparASeguir()
                         }.padding(Tokens.x2),
@@ -110,13 +111,13 @@ fun FolhaFila(c: Colecao) {
         LazyColumn(Modifier.fillMaxWidth().fillMaxHeight(0.92f), contentPadding = PaddingValues(bottom = Tokens.x8)) {
             for ((n, trecho) in trechos.withIndex()) {
                 val (b, r) = trecho
-                val nome = b?.let { t.nomeDoBloco[it] } ?: "Na fila"
+                val nome = b?.let { t.nomeDoBloco[it] } ?: tr("Na fila")
                 val primeiro = n == 0
                 val continua = !primeiro && trechos.take(n).any { it.first == b && b != null }
                 val restantes = if (primeiro) r.last - r.first else r.last - r.first + 1
                 item(key = "b$n/${r.first}") {
                     CabecaBloco(
-                        if (primeiro) "TOCANDO DE" else if (continua) "CONTINUA" else "A SEGUIR",
+                        if (primeiro) tr("TOCANDO DE") else if (continua) tr("CONTINUA") else tr("A SEGUIR"),
                         nome,
                         restantes,
                         b != null && t.blocoRepetido == b,
@@ -224,14 +225,14 @@ private fun CabecaBloco(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Texto(quando, Tokens.tipoMicro, if (quando == "TOCANDO DE") acento else cores.textMuted)
+            Texto(quando, Tokens.tipoMicro, if (quando == tr("TOCANDO DE")) acento else cores.textMuted)
             Texto(nome, Tokens.tipoHeadline)
         }
         if (restantes > 0) {
             Texto("$restantes", Tokens.tipoCaption, cores.textMuted, numeros = true, modifier = Modifier.padding(end = Tokens.x1))
-            if (restantes > 1 && aoEmbaralhar != null) BotaoIcone(Icones.shuffle, "Embaralhar este bloco", cores.textMuted, 20.dp, aoEmbaralhar)
-            if (aoRepetir != null) BotaoIcone(Icones.repeat, if (repete) "Parar de repetir o bloco" else "Repetir só este bloco", if (repete) acento else cores.textMuted, 20.dp, aoRepetir)
-            if (podeTirar) BotaoIcone(Icones.x, "Tirar o bloco da fila", cores.textMuted, 20.dp) { aoTirar?.invoke() }
+            if (restantes > 1 && aoEmbaralhar != null) BotaoIcone(Icones.shuffle, tr("Embaralhar este bloco"), cores.textMuted, 20.dp, aoEmbaralhar)
+            if (aoRepetir != null) BotaoIcone(Icones.repeat, if (repete) tr("Parar de repetir o bloco") else tr("Repetir só este bloco"), if (repete) acento else cores.textMuted, 20.dp, aoRepetir)
+            if (podeTirar) BotaoIcone(Icones.x, tr("Tirar o bloco da fila"), cores.textMuted, 20.dp) { aoTirar?.invoke() }
         }
     }
 }
@@ -251,9 +252,9 @@ private fun LinhaFila(c: Colecao, caminho: String, atual: Boolean, alca: Modifie
             Texto(f?.artistas?.joinToString(", ") ?: "", Tokens.tipoCaption, cores.textMuted)
         }
         if (alca != null) {
-            BotaoIcone(Icones.x, "Tirar da fila", cores.textMuted, 20.dp, aoTirar)
+            BotaoIcone(Icones.x, tr("Tirar da fila"), cores.textMuted, 20.dp, aoTirar)
             Box(alca.size(Tokens.alvoMin), contentAlignment = Alignment.Center) {
-                Icon(Icones.gripVertical, "Arrastar para reordenar", Modifier.size(20.dp), tint = cores.textMuted)
+                Icon(Icones.gripVertical, tr("Arrastar para reordenar"), Modifier.size(20.dp), tint = cores.textMuted)
             }
         } else if (atual) {
             Icon(Icones.audioLines, null, Modifier.padding(end = Tokens.x3).size(18.dp), tint = acento)

@@ -8,7 +8,7 @@ use gpui_kit::{Context, Window};
 use crate::app::{Casca, Tela};
 
 /// As abas de resultado, na ordem em que aparecem.
-pub const ABAS: [&str; 6] = ["Tudo", "Faixas", "Álbuns", "Artistas", "Playlists", "Soulseek"];
+pub const ABAS: [&str; 6] = [tr_chave!("Tudo"), tr_chave!("Faixas"), tr_chave!("Álbuns"), tr_chave!("Artistas"), tr_chave!("Playlists"), "Soulseek"];
 pub const ABA_SOULSEEK: usize = 5;
 
 /// Quantos meses sem tocar fazem um álbum "esquecido".
@@ -28,19 +28,19 @@ pub enum Categoria {
 impl Categoria {
     pub fn titulo(self) -> String {
         match self {
-            Categoria::Chegou => "Chegou agora".into(),
-            Categoria::Esquecidas => "Esquecidas".into(),
-            Categoria::Nunca => "Nunca tocadas".into(),
-            Categoria::Decada(d) => format!("Anos {}", nome_decada(d)),
+            Categoria::Chegou => tr!("Chegou agora").into(),
+            Categoria::Esquecidas => tr!("Esquecidas").into(),
+            Categoria::Nunca => tr!("Nunca tocadas").into(),
+            Categoria::Decada(d) => trf!("Anos {a0}", a0 = nome_decada(d)),
         }
     }
 
     pub fn subtitulo(self) -> &'static str {
         match self {
-            Categoria::Chegou => "Os álbuns que entraram por último na coleção",
-            Categoria::Esquecidas => "Você ouvia, mas faz mais de seis meses que não toca",
-            Categoria::Nunca => "Na coleção e nunca tocados",
-            Categoria::Decada(_) => "Pelo ano do álbum, os mais ouvidos primeiro",
+            Categoria::Chegou => tr!("Os álbuns que entraram por último na coleção"),
+            Categoria::Esquecidas => tr!("Você ouvia, mas faz mais de seis meses que não toca"),
+            Categoria::Nunca => tr!("Na coleção e nunca tocados"),
+            Categoria::Decada(_) => tr!("Pelo ano do álbum, os mais ouvidos primeiro"),
         }
     }
 

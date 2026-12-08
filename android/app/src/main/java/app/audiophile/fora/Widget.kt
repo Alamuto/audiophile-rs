@@ -1,5 +1,6 @@
 package app.audiophile.fora
 
+import app.audiophile.tr
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -44,13 +45,13 @@ class Widget : AppWidgetProvider() {
             val c = estado.colecao
             val f = t.atual?.let { c?.faixas?.getOrNull(it) }
             val v = RemoteViews(ctx.packageName, R.layout.widget)
-            v.setTextViewText(R.id.w_titulo, f?.titulo ?: "Nada tocando")
-            v.setTextViewText(R.id.w_artista, f?.artistas?.joinToString(", ") ?: "Toque para abrir o Audiophile")
+            v.setTextViewText(R.id.w_titulo, f?.titulo ?: tr("Nada tocando"))
+            v.setTextViewText(R.id.w_artista, f?.artistas?.joinToString(", ") ?: tr("Toque para abrir o Audiophile"))
             val hash = f?.let { it.capa ?: c?.albuns?.getOrNull(it.album.toInt())?.capa }
             val bmp = hash?.let { estado.caminhoCapa(it, false) }?.let { runCatching { BitmapFactory.decodeFile(it) }.getOrNull() }
             if (bmp != null) v.setImageViewBitmap(R.id.w_capa, bmp) else v.setImageViewResource(R.id.w_capa, R.drawable.w_disco)
             v.setImageViewResource(R.id.w_tocar, if (t.tocando) R.drawable.w_pausar else R.drawable.w_tocar)
-            v.setContentDescription(R.id.w_tocar, if (t.tocando) "Pausar" else "Tocar")
+            v.setContentDescription(R.id.w_tocar, if (t.tocando) tr("Pausar") else tr("Tocar"))
             v.setOnClickPendingIntent(R.id.w_tocar, acao(ctx, TOCAR, 1))
             v.setOnClickPendingIntent(R.id.w_proxima, acao(ctx, PROXIMA, 2))
             v.setOnClickPendingIntent(R.id.w_anterior, acao(ctx, ANTERIOR, 3))

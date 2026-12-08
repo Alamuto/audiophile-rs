@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import app.audiophile.trChave
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +64,7 @@ import uniffi.audiophile_nucleo.OndaInfo
 private const val PREVIA_MS = 30_000L
 
 /** Nome da playlist das faixas salvas no Descobrir (a mesma do PC; sincroniza). */
-const val SALVOS = "Salvos"
+val SALVOS = trChave("Salvos")
 
 /**
  * Descobrir (R7.5): o feed vertical de prévias da sua coleção, uma faixa por tela, começando no trecho mais
@@ -106,7 +109,7 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
 
     Box(Modifier.fillMaxSize().background(cores.bg)) {
         if (feed.isEmpty()) {
-            Vazio(Icones.compass, "Nada para descobrir aqui", "Escolha outro gênero ou traga mais música do PC.", null) {}
+            Vazio(Icones.compass, tr("Nada para descobrir aqui"), tr("Escolha outro gênero ou traga mais música do PC."), null) {}
         } else {
             VerticalPager(pager, Modifier.fillMaxSize(), key = { feed[it] }) { pagina ->
                 val fi = feed[pagina]
@@ -119,7 +122,7 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             contentPadding = PaddingValues(horizontal = Tokens.x4),
             horizontalArrangement = Arrangement.spacedBy(Tokens.x2),
         ) {
-            item { Chip("Para você", genero == null) { genero = null } }
+            item { Chip(tr("Para você"), genero == null) { genero = null } }
             items(generos) { g -> Chip(g, genero == g) { genero = g } }
         }
     }
@@ -153,10 +156,10 @@ private fun CartaoDescobrir(c: Colecao, fi: Int, onda: OndaInfo?, decorrido: Flo
                     Texto(info, Tokens.tipoCaption, Color.White.copy(alpha = 0.65f))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                    AcaoRedonda(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) "Amei" else "Amar", f.amada) { estado.amar(listOf(f.caminho), !f.amada) }
-                    AcaoRedonda(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) "Salva" else "Salvar", salva) { salvar(f.caminho, salva) }
-                    AcaoRedonda(Icones.disc3, "Álbum", false) { nav.abrir(Tela.Album(f.album.toInt())) }
-                    AcaoRedonda(Icones.play, "Inteira", false) {
+                    AcaoRedonda(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Amei") else tr("Amar"), f.amada) { estado.amar(listOf(f.caminho), !f.amada) }
+                    AcaoRedonda(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) tr("Salva") else tr("Salvar"), salva) { salvar(f.caminho, salva) }
+                    AcaoRedonda(Icones.disc3, tr("Álbum"), false) { nav.abrir(Tela.Album(f.album.toInt())) }
+                    AcaoRedonda(Icones.play, tr("Inteira"), false) {
                         aoTocarInteira()
                         val faixas = a.faixas.map { it.toInt() }
                         estado.tocador.sairDaPrevia(devolver = false)
@@ -211,9 +214,9 @@ private fun salvar(caminho: String, salva: Boolean) {
     val existente = estado.playlists.firstOrNull { it.nome == SALVOS }
     estado.playlist { b ->
         when {
-            existente == null -> { b.criarPlaylist(SALVOS, listOf(caminho)); "Salva em $SALVOS" }
-            salva -> { b.definirFaixasDaPlaylist(existente.id, existente.faixas - caminho); "Tirada de $SALVOS" }
-            else -> { b.adicionarAPlaylist(existente.id, listOf(caminho), true); "Salva em $SALVOS" }
+            existente == null -> { b.criarPlaylist(SALVOS, listOf(caminho)); trf("Salva em {p}", "p" to tr(SALVOS)) }
+            salva -> { b.definirFaixasDaPlaylist(existente.id, existente.faixas - caminho); trf("Tirada de {p}", "p" to tr(SALVOS)) }
+            else -> { b.adicionarAPlaylist(existente.id, listOf(caminho), true); trf("Salva em {p}", "p" to tr(SALVOS)) }
         }
     }
 }

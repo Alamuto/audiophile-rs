@@ -23,10 +23,10 @@ pub const PADRAO: [&str; 10] = [
 
 /// (chave, nome, ícone) das pílulas.
 pub const FILTROS: [(&str, &str, &str); 4] = [
-    ("tudo", "Tudo", ""),
-    ("albuns", "Álbuns", "disc-3"),
-    ("artistas", "Artistas", "user-round"),
-    ("playlists", "Playlists", "list-music"),
+    ("tudo", tr_chave!("Tudo"), ""),
+    ("albuns", tr_chave!("Álbuns"), "disc-3"),
+    ("artistas", tr_chave!("Artistas"), "user-round"),
+    ("playlists", tr_chave!("Playlists"), "list-music"),
 ];
 
 /// A seção aparece com este filtro?
@@ -135,7 +135,7 @@ impl Casca {
                     // entra logo depois do "continuar", onde se vê
                     self.mudar_ordem(|o| o.insert(1.min(o.len()), k));
                 }
-                self.avisar("Seção adicionada ao Início", false);
+                self.avisar(tr!("Seção adicionada ao Início"), false);
             }
             AcaoInicio::Rolar(k, lado) => {
                 let alca = self.rolagem_inicio(k);
@@ -149,16 +149,16 @@ impl Casca {
             AcaoInicio::MenuSecao(k) => {
                 let oculta = self.motor.config().interface.inicio_ocultas.contains(k);
                 let mut itens = vec![
-                    ItemSuspenso::novo("pin", "Pôr no topo", Acao::Inicio(AcaoInicio::Fixar(k.clone()))),
+                    ItemSuspenso::novo("pin", tr!("Pôr no topo"), Acao::Inicio(AcaoInicio::Fixar(k.clone()))),
                     ItemSuspenso::novo(
                         if oculta { "eye" } else { "eye-off" },
-                        if oculta { "Mostrar" } else { "Esconder do Início" },
+                        if oculta { tr!("Mostrar") } else { tr!("Esconder do Início") },
                         Acao::Inicio(AcaoInicio::Alternar(k.clone())),
                     ),
-                    ItemSuspenso::novo("sliders-horizontal", "Personalizar o Início", Acao::Inicio(AcaoInicio::Editar)),
+                    ItemSuspenso::novo("sliders-horizontal", tr!("Personalizar o Início"), Acao::Inicio(AcaoInicio::Editar)),
                 ];
                 if k.contains(':') {
-                    itens.push(ItemSuspenso::novo("x", "Tirar do Início", Acao::Inicio(AcaoInicio::Tirar(k.clone()))));
+                    itens.push(ItemSuspenso::novo("x", tr!("Tirar do Início"), Acao::Inicio(AcaoInicio::Tirar(k.clone()))));
                 }
                 let (x, y) = self.ultimo_mouse();
                 self.abrir_suspenso(itens, x - 220.0, y + 12.0, 230.0);
@@ -171,7 +171,7 @@ impl Casca {
                     if !ordem.contains(&k) {
                         let mut it = ItemSuspenso::novo("list-music", p.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
                         if itens.is_empty() {
-                            it.secao = Some("Playlists");
+                            it.secao = Some(tr!("Playlists"));
                         }
                         itens.push(it);
                     }
@@ -185,7 +185,7 @@ impl Casca {
                         if !ordem.contains(&k) {
                             let mut it = ItemSuspenso::novo("tag", g.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
                             if std::mem::take(&mut primeiro) {
-                                it.secao = Some("Gêneros");
+                                it.secao = Some(tr!("Gêneros"));
                             }
                             itens.push(it);
                         }
@@ -204,14 +204,14 @@ impl Casca {
                         if !ordem.contains(&k) {
                             let mut it = ItemSuspenso::novo("user-round", nome.to_owned(), Acao::Inicio(AcaoInicio::Adicionar(k)));
                             if std::mem::take(&mut primeiro) {
-                                it.secao = Some("Artistas");
+                                it.secao = Some(tr!("Artistas"));
                             }
                             itens.push(it);
                         }
                     }
                 }
                 if itens.is_empty() {
-                    self.avisar("Tudo da biblioteca já está no Início", false);
+                    self.avisar(tr!("Tudo da biblioteca já está no Início"), false);
                 } else {
                     let (x, y) = self.ultimo_mouse();
                     let alto = (itens.len() as f32 * 36.0 + 60.0).min(520.0);

@@ -10,7 +10,7 @@ use super::*;
 use crate::app::BANDAS_VIS;
 
 /// Estilos do visualizador, na ordem em que o clique alterna.
-pub const ESTILOS_VIS: [(&str, &str); 3] = [("chamas", "Chamas"), ("linhas", "Linhas"), ("barras", "Barras")];
+pub const ESTILOS_VIS: [(&str, &str); 3] = [("chamas", tr_chave!("Chamas")), ("linhas", tr_chave!("Linhas")), ("barras", tr_chave!("Barras"))];
 
 /// Comprimento de uma ondulação da linha do tempo, em px.
 const ONDA_PASSO: f32 = 22.0;
@@ -21,7 +21,7 @@ pub fn rotulo_estilo(estilo: &str) -> &'static str {
     ESTILOS_VIS
         .iter()
         .find(|(k, _)| *k == estilo)
-        .map_or("Chamas", |(_, r)| r)
+        .map_or(tr!("Chamas"), |(_, r)| i18n::tr(r))
 }
 
 impl Casca {
@@ -70,7 +70,7 @@ impl Casca {
         let bandas: Vec<f32> = self.espectro.iter().map(|b| b * aberto).collect();
         let (acento, fundo) = (v.acento, v.p.surface);
         let hv = self.v("h_vis", 0.0);
-        let dica: SharedString = format!("Visualizador · {} (clique troca)", rotulo_estilo(&estilo)).into();
+        let dica: SharedString = trf!("Visualizador · {a0} (clique troca)", a0 = rotulo_estilo(&estilo)).into();
         Some(
             div()
                 .id("visualizador")

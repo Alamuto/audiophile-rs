@@ -55,9 +55,9 @@ pub fn linha_do_item(linhas: &[LinhaFila], pos: usize) -> usize {
 /// Em que ponto da fila o bloco está, para o rótulo do cabeçalho.
 pub fn momento(inicio: usize, n: usize, pos: Option<usize>) -> &'static str {
     match pos {
-        Some(p) if p >= inicio && p < inicio + n => "TOCANDO DE",
-        Some(p) if p >= inicio + n => "JÁ TOCOU",
-        _ => "A SEGUIR",
+        Some(p) if p >= inicio && p < inicio + n => tr_chave!("TOCANDO DE"),
+        Some(p) if p >= inicio + n => tr_chave!("JÁ TOCOU"),
+        _ => tr_chave!("A SEGUIR"),
     }
 }
 
@@ -85,7 +85,7 @@ impl Casca {
     pub fn bloco(&self, b: u32) -> (String, &'static str) {
         self.blocos
             .get(&b)
-            .map_or_else(|| ("Na fila".to_owned(), "list-music"), |x| (x.nome.clone(), x.icone))
+            .map_or_else(|| (tr!("Na fila").to_owned(), "list-music"), |x| (x.nome.clone(), x.icone))
     }
 
     /// Refaz as linhas do painel depois que a fila mudou (e esquece os blocos que saíram).
@@ -101,7 +101,7 @@ impl Casca {
                 let n = self.player.remover_bloco(*b);
                 let (nome, _) = self.bloco(*b);
                 if n > 0 {
-                    self.avisar(format!("{n} {} de \"{nome}\" fora da fila", if n == 1 { "faixa" } else { "faixas" }), false);
+                    self.avisar(trf!("{n} {a0} de \"{nome}\" fora da fila", n = n, a0 = if n == 1 { "faixa" } else { "faixas" }, nome = nome), false);
                 }
             }
             AcaoFila::Embaralhar(b) => self.player.embaralhar_bloco(*b),

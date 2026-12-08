@@ -229,7 +229,7 @@ class Estado(private val ctx: Context) {
             val r = withContext(Dispatchers.IO) { runCatching { f(b) } }
             r.onFailure {
                 Log.w("audiophile", "playlist", it)
-                app.audiophile.ui.Ui.avisar("Não deu: ${it.message}")
+                app.audiophile.ui.Ui.avisar(trf("Não deu: {message}", "message" to it.message))
             }
             r.getOrNull()?.let { app.audiophile.ui.Ui.avisar(it) }
             recarregarPlaylists()

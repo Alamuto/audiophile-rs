@@ -1,0 +1,15 @@
+[package]
+name = "i18n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Idiomas do Audiófilo (R7.12): catálogos Fluent com chaves geradas do texto em português"
+
+[dependencies]
+fluent-bundle = "0.16"
+unic-langid = "0.9"
+sys-locale = "0.3"
+
+[lints]
+workspace = true

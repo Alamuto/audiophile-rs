@@ -55,7 +55,7 @@ impl Casca {
             let b = self.botao(
                 "tocar_tudo_vazio",
                 Some("shuffle"),
-                "Tocar tudo no aleatório",
+                tr!("Tocar tudo no aleatório"),
                 true,
                 v,
                 cx,
@@ -80,11 +80,11 @@ impl Casca {
                     0,
                     p,
                 ))
-                .child(Self::entrar(tipo(div(), t().tipo.title2).child("Nada tocando"), 1, p))
+                .child(Self::entrar(tipo(div(), t().tipo.title2).child(tr!("Nada tocando")), 1, p))
                 .child(Self::entrar(
                     tipo(div(), t().tipo.body)
                         .text_color(v.fraco())
-                        .child("Escolha algo na coleção, na busca (Ctrl K) ou deixe o app escolher."),
+                        .child(tr!("Escolha algo na coleção, na busca (Ctrl K) ou deixe o app escolher.")),
                     2,
                     p,
                 ))
@@ -101,7 +101,7 @@ impl Casca {
             "maximize-2",
             16.0,
             false,
-            "Capa cheia (F11)",
+            tr!("Capa cheia (F11)"),
             v,
             cx,
             Acao::AlternarCapaCheia,
@@ -111,7 +111,7 @@ impl Casca {
             "picture-in-picture-2",
             16.0,
             false,
-            "Miniplayer",
+            tr!("Miniplayer"),
             v,
             cx,
             Acao::AlternarMini,
@@ -223,9 +223,9 @@ impl Casca {
                             .justify_between()
                             .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(
                                 if self.inst.estado == Estado::Tocando {
-                                    "TOCANDO AGORA"
+                                    tr!("TOCANDO AGORA")
                                 } else {
-                                    "EM PAUSA"
+                                    tr!("EM PAUSA")
                                 },
                             ))
                             .child(div().flex().gap(px(4.0)).child(b_mini).child(b_cheia)),
@@ -263,7 +263,7 @@ impl Casca {
             };
             let khz = format!("{:.1}", a.taxa as f64 / 1000.0);
             let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
-            format!("{} · {bits}{khz} kHz", a.formato.to_uppercase())
+            trf!("{a0} · {bits}{khz} kHz", a0 = a.formato.to_uppercase(), bits = bits, khz = khz)
         };
         let caminho = self.inst.saida.as_ref().map(|s| (s.bitperfect, s.caminho.clone()));
         let mut cadeia = div().flex().flex_wrap().items_center().gap(px(6.0));
@@ -295,9 +295,9 @@ impl Casca {
         }
         let selo = caminho.as_ref().map(|(bp, _)| {
             let (cor_s, texto, icone) = if *bp {
-                (t().tom_ok, "Bit-perfect", "shield-check")
+                (t().tom_ok, tr!("Bit-perfect"), "shield-check")
             } else {
-                (v.p.text_muted, "Com processamento", "sliders-horizontal")
+                (v.p.text_muted, tr!("Com processamento"), "sliders-horizontal")
             };
             div()
                 .flex()
@@ -336,11 +336,11 @@ impl Casca {
                 let origem = letra.as_ref().and_then(|l| l.as_ref()).map(|l| {
                     let (lt, o) = &**l;
                     let tipo_l = if lt.rica() {
-                        "palavra por palavra"
+                        tr!("palavra por palavra")
                     } else if lt.sincronizada() {
                         "sincronizada"
                     } else {
-                        "sem tempos"
+                        tr!("sem tempos")
                     };
                     tipo(div(), t().tipo.caption)
                         .text_color(v.tenue())
@@ -352,7 +352,7 @@ impl Casca {
             Painel::Fila => {
                 let n = self.fila_itens.len();
                 let limpar = (n > 0).then(|| {
-                    self.botao("fila_limpar", Some("x"), "Limpar", false, v, cx, Acao::LimparFila)
+                    self.botao("fila_limpar", Some("x"), tr!("Limpar"), false, v, cx, Acao::LimparFila)
                         .into_any_element()
                 });
                 (limpar, self.vista_fila(v, cx).into_any_element())
@@ -407,13 +407,13 @@ impl Casca {
             );
         let n_fila = self.fila_itens.len();
         for (i, (pn, nome, icone)) in [
-            (Painel::Letra, "Letra".to_owned(), "mic-vocal"),
+            (Painel::Letra, tr!("Letra").to_owned(), "mic-vocal"),
             (
                 Painel::Fila,
                 if n_fila > 0 {
-                    format!("Fila · {}", formatar_num(n_fila as u64))
+                    trf!("Fila · {a0}", a0 = formatar_num(n_fila as u64))
                 } else {
-                    "Fila".to_owned()
+                    tr!("Fila").to_owned()
                 },
                 "list-music",
             ),
@@ -490,19 +490,19 @@ impl Casca {
         let (icone, titulo, texto) = if procurando {
             (
                 "loader-circle",
-                "Procurando a letra…",
-                "Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.",
+                tr!("Procurando a letra…"),
+                tr!("Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas."),
             )
         } else if instrumental {
-            ("audio-lines", "Instrumental", "Esta faixa não tem letra.")
+            ("audio-lines", tr!("Instrumental"), tr!("Esta faixa não tem letra."))
         } else {
             (
                 "text-quote",
-                "Sem letra para esta faixa",
+                tr!("Sem letra para esta faixa"),
                 if self.motor.config().servicos.baixar_letras {
-                    "O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada."
+                    tr!("O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.")
                 } else {
-                    "Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada."
+                    tr!("Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.")
                 },
             )
         };
@@ -784,7 +784,7 @@ impl Casca {
                             .gap(px(6.0))
                             .cursor_pointer()
                             .child(ico("locate-fixed", 14.0, V::h(v.sobre_ui)))
-                            .child("Voltar à linha atual")
+                            .child(tr!("Voltar à linha atual"))
                             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                                 me.alvo("h_seguir", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
@@ -826,11 +826,11 @@ impl Casca {
                 .justify_center()
                 .gap(px(10.0))
                 .child(ico("list-music", 28.0, v.tenue()))
-                .child(tipo(div(), t().tipo.headline).child("A fila está vazia"))
+                .child(tipo(div(), t().tipo.headline).child(tr!("A fila está vazia")))
                 .child(
                     tipo(div(), t().tipo.callout)
                         .text_color(v.fraco())
-                        .child("Clique com o botão direito numa faixa ou álbum para pôr aqui."),
+                        .child(tr!("Clique com o botão direito numa faixa ou álbum para pôr aqui.")),
                 );
         }
         let vv = *v;
@@ -858,7 +858,7 @@ impl Casca {
         let (nome, icone) = self.bloco(bloco);
         let ja_veio = self.linhas_fila[..k].iter().any(|l| matches!(l, LinhaFila::Cabeca { bloco: b, .. } if *b == bloco));
         let quando = match momento(inicio, n, self.fila_pos) {
-            "A SEGUIR" if ja_veio => "CONTINUA",
+            "A SEGUIR" if ja_veio => tr_chave!("CONTINUA"),
             m => m,
         };
         let passado = quando == "JÁ TOCOU";
@@ -903,7 +903,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.micro)
                             .text_color(if quando == "TOCANDO DE" { v.ac() } else { v.tenue() })
-                            .child(quando),
+                            .child(i18n::tr(quando)),
                     )
                     .child(tipo(div(), t().tipo.callout).font_weight(peso(650.0)).truncate().child(nome)),
             );
@@ -916,10 +916,10 @@ impl Casca {
                         .child(formatar_num(faltam as u64)),
                 )
                 .when(faltam > 1, |d| {
-                    d.child(botao("bloco_emb", "shuffle", "Embaralhar este bloco", false, AcaoFila::Embaralhar(bloco), cx))
+                    d.child(botao("bloco_emb", "shuffle", tr!("Embaralhar este bloco"), false, AcaoFila::Embaralhar(bloco), cx))
                 })
-                .child(botao("bloco_rep", "repeat", "Repetir só este bloco", repete, AcaoFila::Repetir(bloco), cx))
-                .child(botao("bloco_x", "x", "Tirar o bloco da fila", false, AcaoFila::Tirar(bloco), cx));
+                .child(botao("bloco_rep", "repeat", tr!("Repetir só este bloco"), repete, AcaoFila::Repetir(bloco), cx))
+                .child(botao("bloco_x", "x", tr!("Tirar o bloco da fila"), false, AcaoFila::Tirar(bloco), cx));
         }
         // soltar uma faixa no cabeçalho a põe no começo do bloco
         d.drag_over::<ArrastoFila>(move |s, _, _, _| s.bg(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.12))))
@@ -962,8 +962,8 @@ impl Casca {
             .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
             .cursor_pointer()
             .child(ico("x", 14.0, v.fraco()))
-            .tooltip(|w, cx| Tooltip::new("Tirar da fila").build(w, cx))
-            .botao_a11y("Tirar da fila")
+            .tooltip(|w, cx| Tooltip::new(tr!("Tirar da fila")).build(w, cx))
+            .botao_a11y(tr!("Tirar da fila"))
             .on_click(cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&Acao::RemoverDaFila(i), w, cx);
@@ -1109,8 +1109,8 @@ impl Casca {
         let dur = self.duracao();
         let pos = self.posicao_agora();
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
-        let b_ant = self.botao_icone("cc_ant", "skip-back", 22.0, false, "Anterior", v, cx, Acao::Anterior);
-        let b_prox = self.botao_icone("cc_prox", "skip-forward", 22.0, false, "Próxima", v, cx, Acao::Proxima);
+        let b_ant = self.botao_icone("cc_ant", "skip-back", 22.0, false, tr!("Anterior"), v, cx, Acao::Anterior);
+        let b_prox = self.botao_icone("cc_prox", "skip-forward", 22.0, false, tr!("Próxima"), v, cx, Acao::Proxima);
         let hp = self.v("h_cc_play", 0.0);
         let b_play = div()
             .id("cc_play")
@@ -1133,7 +1133,7 @@ impl Casca {
             "minimize-2",
             18.0,
             false,
-            "Sair da capa cheia (Esc)",
+            tr!("Sair da capa cheia (Esc)"),
             v,
             cx,
             Acao::AlternarCapaCheia,
@@ -1144,14 +1144,14 @@ impl Casca {
             let (_, amada) = self.avaliacao_de(&c);
             Some(self.coracao_el("cc_amei", vec![c], amada, 20.0, v, cx))
         };
-        let b_mais = self.botao_icone("cc_mais", "circle-plus", 20.0, false, "Adicionar à playlist", v, cx, Acao::Barra(AcaoBarra::Playlist));
+        let b_mais = self.botao_icone("cc_mais", "circle-plus", 20.0, false, tr!("Adicionar à playlist"), v, cx, Acao::Barra(AcaoBarra::Playlist));
         use crate::barra_ui::AtalhoCheio as At;
         let atalhos: Vec<AnyElement> = [
-            ("cc_disp", "monitor-speaker", "Dispositivos", AcaoBarra::DaCapaCheia(At::Dispositivos)),
-            ("cc_comp", "share-2", "Compartilhar", AcaoBarra::Compartilhar),
-            ("cc_letra", "mic-vocal", "Letra", AcaoBarra::DaCapaCheia(At::Letra)),
-            ("cc_fila", "list-music", "Fila", AcaoBarra::DaCapaCheia(At::Fila)),
-            ("cc_mais2", "ellipsis", "Mais", AcaoBarra::DaCapaCheia(At::Mais)),
+            ("cc_disp", "monitor-speaker", tr!("Dispositivos"), AcaoBarra::DaCapaCheia(At::Dispositivos)),
+            ("cc_comp", "share-2", tr!("Compartilhar"), AcaoBarra::Compartilhar),
+            ("cc_letra", "mic-vocal", tr!("Letra"), AcaoBarra::DaCapaCheia(At::Letra)),
+            ("cc_fila", "list-music", tr!("Fila"), AcaoBarra::DaCapaCheia(At::Fila)),
+            ("cc_mais2", "ellipsis", tr!("Mais"), AcaoBarra::DaCapaCheia(At::Mais)),
         ]
         .into_iter()
         .map(|(id, icone, rotulo, acao)| {
@@ -1347,7 +1347,7 @@ impl Casca {
         if pagina && !self.listas.nova_no_menu {
             itens.push((
                 "list-plus",
-                "Nova playlist".into(),
+                tr!("Nova playlist").into(),
                 Acao::Lista(AcaoLista::NovaNoMenu),
                 false,
                 false,
@@ -1391,7 +1391,7 @@ impl Casca {
         } else {
             itens.push((
                 "play",
-                "Tocar".into(),
+                tr!("Tocar").into(),
                 Acao::TocarIds {
                     ids: m.ids.clone(),
                     inicio: 0,
@@ -1411,7 +1411,7 @@ impl Casca {
             if !caminhos.is_empty() {
                 itens.push((
                     "list-plus",
-                    "Adicionar à playlist".into(),
+                    tr!("Adicionar à playlist").into(),
                     Acao::Lista(AcaoLista::PaginaDoMenu(true)),
                     false,
                     true,
@@ -1422,17 +1422,17 @@ impl Casca {
                 let salvas = self.id_salvos().is_some() && caminhos.iter().all(|c| self.descobrir_salvas.contains(c));
                 itens.push(item(
                     if salvas { "bookmark-check" } else { "bookmark" },
-                    if salvas { "Salva em Salvos".into() } else { "Salvar".into() },
+                    if salvas { tr!("Salva em Salvos").into() } else { tr!("Salvar").into() },
                     Acao::Pagina(AcaoPagina::Salvar(fis.clone())),
                 ));
             }
-            itens.push(item("list-start", "Tocar a seguir".into(), Acao::TocarEmSeguida(m.ids.clone())));
-            itens.push(item("list-end", "Adicionar à fila".into(), Acao::AdicionarAFila(m.ids.clone())));
+            itens.push(item("list-start", tr!("Tocar a seguir").into(), Acao::TocarEmSeguida(m.ids.clone())));
+            itens.push(item("list-end", tr!("Adicionar à fila").into(), Acao::AdicionarAFila(m.ids.clone())));
             if !caminhos.is_empty() {
-                itens.push(item("smartphone", "Mandar para o celular".into(), Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone()))));
+                itens.push(item("smartphone", tr!("Mandar para o celular").into(), Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone()))));
             }
             if uma && let Some(&fi) = fis.first() {
-                itens.push(item("radio-tower", "Começar rádio".into(), Acao::Pagina(AcaoPagina::Radio(fi))));
+                itens.push(item("radio-tower", tr!("Começar rádio").into(), Acao::Pagina(AcaoPagina::Radio(fi))));
             }
             itens.push((
                 "timer",
@@ -1446,23 +1446,23 @@ impl Casca {
                 let oculta = self.oculta(&c);
                 itens.push(item(
                     if oculta { "eye" } else { "eye-off" },
-                    if oculta { "Mostrar a faixa de novo".into() } else { "Ocultar faixa".into() },
+                    if oculta { tr!("Mostrar a faixa de novo").into() } else { tr!("Ocultar faixa").into() },
                     Acao::Pagina(AcaoPagina::Ocultar(c)),
                 ));
                 let texto = match m.artista.as_deref().filter(|a| !a.is_empty()) {
                     Some(a) => format!("{} — {a}", m.titulo),
                     None => m.titulo.clone(),
                 };
-                itens.push(item("share-2", "Compartilhar".into(), Acao::Copiar(texto)));
+                itens.push(item("share-2", tr!("Compartilhar").into(), Acao::Copiar(texto)));
             }
             if let Some(id) = m.faixa {
-                itens.push(item("disc-3", "Ir para o álbum".into(), Acao::AbrirAlbumDaFaixa(id)));
+                itens.push(item("disc-3", tr!("Ir para o álbum").into(), Acao::AbrirAlbumDaFaixa(id)));
             }
             if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
-                itens.push(item("user-round", "Ir para o artista".into(), Acao::AbrirArtistaDoNome(a)));
+                itens.push(item("user-round", tr!("Ir para o artista").into(), Acao::AbrirArtistaDoNome(a)));
             }
             if uma && let Some(&fi) = fis.first() {
-                itens.push(item("file-music", "Créditos".into(), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+                itens.push(item("file-music", tr!("Créditos").into(), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
             }
             // o que é só do computador, num grupo à parte
             let mut primeiro = true;
@@ -1472,10 +1472,10 @@ impl Casca {
                     primeiro = false;
                 };
             if !m.posicoes.is_empty() {
-                ir("circle-minus", "Tirar desta playlist", Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())), &mut itens);
+                ir("circle-minus", tr!("Tirar desta playlist"), Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())), &mut itens);
             }
             if let Some(c) = m.caminho.clone() {
-                ir("folder-search", "Mostrar na pasta", Acao::MostrarNaPasta(c), &mut itens);
+                ir("folder-search", tr!("Mostrar na pasta"), Acao::MostrarNaPasta(c), &mut itens);
             }
             // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
             let mut albuns: Vec<usize> = Vec::new();
@@ -1491,11 +1491,11 @@ impl Casca {
             }
             if !albuns.is_empty() {
                 let (completar, melhorar) = if albuns.len() == 1 {
-                    ("Completar o álbum".to_owned(), "Achar versão melhor".to_owned())
+                    (tr!("Completar o álbum").to_owned(), tr!("Achar versão melhor").to_owned())
                 } else {
                     (
-                        format!("Completar os {} álbuns", albuns.len()),
-                        format!("Achar versão melhor dos {} álbuns", albuns.len()),
+                        trf!("Completar os {a0} álbuns", a0 = albuns.len()),
+                        trf!("Achar versão melhor dos {a0} álbuns", a0 = albuns.len()),
                     )
                 };
                 // um grupo à parte (com separador), como o da playlist
@@ -1507,7 +1507,7 @@ impl Casca {
                 .clone()
                 .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case("Vários artistas"))
             {
-                let rotulo = format!("Álbuns que faltam de {a}");
+                let rotulo = trf!("Álbuns que faltam de {a}", a = a);
                 ir("disc-3", &rotulo, Acao::AlbunsQueFaltam(a), &mut itens);
             }
         }
@@ -1552,7 +1552,7 @@ impl Casca {
                 .cursor_pointer()
                 .font_weight(peso(600.0))
                 .child(ico("chevron-left", 16.0, v.fraco()))
-                .child("Adicionar à playlist")
+                .child(tr!("Adicionar à playlist"))
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("hm_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
@@ -1569,7 +1569,7 @@ impl Casca {
                 .text_color(v.tenue())
                 .truncate()
                 .child(if m.ids.len() > 1 {
-                    format!("{} · {} faixas", m.titulo, m.ids.len())
+                    trf!("{a0} · {a1} faixas", a0 = m.titulo, a1 = m.ids.len())
                 } else {
                     m.titulo.clone()
                 })
@@ -1642,7 +1642,7 @@ impl Casca {
                             .bg(if vazio { hsla(com_alfa(v.p.text, 0.06)) } else { hsla(cor::misturar(v.acento, v.p.text, 0.08 * h)) })
                             .text_color(if vazio { v.tenue() } else { V::h(cor::sobre_ui(self.acento())) })
                             .cursor_pointer()
-                            .child("Criar")
+                            .child(tr!("Criar"))
                             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                                 me.alvo("hm_criar", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();

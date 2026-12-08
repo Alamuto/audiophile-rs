@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import app.audiophile.trChave
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
@@ -79,7 +82,7 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "titulo") {
             Texto(
-                "Buscar",
+                tr("Buscar"),
                 Tokens.tipoTitle1,
                 modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x3),
             )
@@ -93,18 +96,18 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     Icon(Icones.search, null, Modifier.size(22.dp), tint = cores.bg)
                     Spacer(Modifier.width(Tokens.x3))
                     Box(Modifier.weight(1f)) {
-                        if (termo.isEmpty()) Texto("O que você quer ouvir?", Tokens.tipoBody, cores.bg.copy(alpha = 0.6f))
+                        if (termo.isEmpty()) Texto(tr("O que você quer ouvir?"), Tokens.tipoBody, cores.bg.copy(alpha = 0.6f))
                         BasicTextField(
                             termo,
                             { termo = it },
-                            Modifier.fillMaxWidth().semantics { contentDescription = "Buscar na biblioteca" },
+                            Modifier.fillMaxWidth().semantics { contentDescription = tr("Buscar na biblioteca") },
                             singleLine = true,
                             textStyle = estilo(Tokens.tipoBody, cores.bg),
                             cursorBrush = SolidColor(cores.bg),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         )
                     }
-                    if (termo.isNotEmpty()) BotaoIcone(Icones.x, "Limpar", cores.bg, 20.dp) { termo = "" }
+                    if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.bg, 20.dp) { termo = "" }
                 }
             }
         }
@@ -134,25 +137,25 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             when {
                 filtroBusca == FiltroBusca.Pc -> item(key = "pc") { CartaoPedirAoPc(termo.trim(), nav) }
                 filtroBusca == FiltroBusca.Playlists -> {
-                    if (playlists.isEmpty()) item(key = "nada-pl") { Vazio(Icones.listMusic, "Nenhuma playlist", "Nenhuma playlist com “$termo” no nome.") }
+                    if (playlists.isEmpty()) item(key = "nada-pl") { Vazio(Icones.listMusic, tr("Nenhuma playlist"), trf("Nenhuma playlist com “{termo}” no nome.", "termo" to termo)) }
                     items(playlists, key = { "pl${it.id}" }) { pl ->
-                        LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, "faixa", "faixas")}", { Capa(pl.faixas.firstNotNullOfOrNull { cam -> c.porCaminho[cam]?.let { f -> c.faixas[f].capa } }, it, icone = Icones.listMusic) }) {
+                        LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, tr("faixa"), tr("faixas"))}", { Capa(pl.faixas.firstNotNullOfOrNull { cam -> c.porCaminho[cam]?.let { f -> c.faixas[f].capa } }, it, icone = Icones.listMusic) }) {
                             foco.clearFocus()
                             nav.abrir(Tela.Playlist(pl.id))
                         }
                     }
                 }
                 vazio && filtroBusca == FiltroBusca.Tudo -> {
-                    item(key = "nada") { Vazio(Icones.search, "Nada no aparelho com “$termo”", "Confira a grafia, ou peça ao PC.") }
+                    item(key = "nada") { Vazio(Icones.search, trf("Nada no aparelho com “{termo}”", "termo" to termo), tr("Confira a grafia, ou peça ao PC.")) }
                     item(key = "pc") { CartaoPedirAoPc(termo.trim(), nav) }
                 }
                 else -> {
                     resultados(c, a, nav, filtroBusca) { foco.clearFocus() }
                     if (filtroBusca == FiltroBusca.Tudo) {
                         if (playlists.isNotEmpty()) {
-                            item(key = "pl-t") { Texto("Playlists", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
+                            item(key = "pl-t") { Texto(tr("Playlists"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
                             items(playlists.take(4), key = { "plt${it.id}" }) { pl ->
-                                LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, "faixa", "faixas")}", { Capa(null, it, icone = Icones.listMusic) }) {
+                                LinhaColecao(pl.nome, "Playlist · ${plural(pl.faixas.size, tr("faixa"), tr("faixas"))}", { Capa(null, it, icone = Icones.listMusic) }) {
                                     foco.clearFocus()
                                     nav.abrir(Tela.Playlist(pl.id))
                                 }
@@ -170,7 +173,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.generos(c: Colecao, nav: Nave
     val g = c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }
     if (g.isEmpty()) return
     item(key = "gen-titulo") {
-        Texto("Gêneros", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x3))
+        Texto(tr("Gêneros"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x3))
     }
     for (par in g.take(12).chunked(2)) {
         item(key = "gen-${par.first()}") {
@@ -193,7 +196,11 @@ private fun CartaoGenero(c: Colecao, i: Int, modifier: Modifier, abrir: () -> Un
     }
 }
 
-enum class FiltroBusca(val rotulo: String) { Tudo("Tudo"), Faixas("Faixas"), Albuns("Álbuns"), Artistas("Artistas"), Playlists("Playlists"), Pc("Pedir ao PC") }
+enum class FiltroBusca(val rotuloPt: String) { Tudo(trChave("Tudo")), Faixas(trChave("Faixas")), Albuns(trChave("Álbuns")), Artistas(trChave("Artistas")), Playlists(trChave("Playlists")), Pc(trChave("Pedir ao PC"));
+
+    /** R7.12: traduzido ao desenhar (o enum nasce antes do idioma). */
+    val rotulo: String get() = app.audiophile.tr(rotuloPt)
+}
 
 private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao, a: Achados, nav: Navegacao, filtro: FiltroBusca, soltar: () -> Unit) {
     when (filtro) {
@@ -205,14 +212,14 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
         FiltroBusca.Albuns -> {
             items(a.albuns.map { it.toInt() }, key = { "fa$it" }) { i ->
                 val al = c.albuns[i]
-                LinhaColecao(al.titulo, "Álbum · ${al.artista}", { Capa(al.capa, it) }, al.qualidade.takeIf { al.hiRes }, { Ui.acoes = Alvo.Album(i) }) { soltar(); nav.abrir(Tela.Album(i)) }
+                LinhaColecao(al.titulo, trf("Álbum · {artista}", "artista" to al.artista), { Capa(al.capa, it) }, al.qualidade.takeIf { al.hiRes }, { Ui.acoes = Alvo.Album(i) }) { soltar(); nav.abrir(Tela.Album(i)) }
             }
             return
         }
         FiltroBusca.Artistas -> {
             items(a.artistas.map { it.toInt() }, key = { "fr$it" }) { i ->
                 val ar = c.artistas[i]
-                LinhaColecao(ar.nome, "Artista", { Capa(c.capaDoArtista(ar), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) { soltar(); nav.abrir(Tela.Artista(i)) }
+                LinhaColecao(ar.nome, tr("Artista"), { Capa(c.capaDoArtista(ar), it, redonda = true, icone = Icones.userRound) }, longo = { Ui.acoes = Alvo.Artista(i) }) { soltar(); nav.abrir(Tela.Artista(i)) }
             }
             return
         }
@@ -223,20 +230,20 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
         when {
             a.artistas.isNotEmpty() -> {
                 val i = a.artistas.first().toInt()
-                ({ MelhorResultado(c.capaDoArtista(c.artistas[i]), c.artistas[i].nome, "Artista", true) { soltar(); nav.abrir(Tela.Artista(i)) } })
+                ({ MelhorResultado(c.capaDoArtista(c.artistas[i]), c.artistas[i].nome, tr("Artista"), true) { soltar(); nav.abrir(Tela.Artista(i)) } })
             }
             a.albuns.isNotEmpty() -> {
                 val i = a.albuns.first().toInt()
-                ({ MelhorResultado(c.albuns[i].capa, c.albuns[i].titulo, "Álbum · ${c.albuns[i].artista}", false) { soltar(); nav.abrir(Tela.Album(i)) } })
+                ({ MelhorResultado(c.albuns[i].capa, c.albuns[i].titulo, trf("Álbum · {v}", "v" to c.albuns[i].artista), false) { soltar(); nav.abrir(Tela.Album(i)) } })
             }
             else -> null
         }
     if (topo != null) {
-        item(key = "melhor-t") { Texto("Melhor resultado", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x3)) }
+        item(key = "melhor-t") { Texto(tr("Melhor resultado"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x3)) }
         item(key = "melhor") { topo() }
     }
     if (a.faixas.isNotEmpty()) {
-        item(key = "faixas-t") { Texto("Faixas", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
+        item(key = "faixas-t") { Texto(tr("Faixas"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
         val fila = a.faixas.map { it.toInt() }
         items(fila.take(8), key = { "f$it" }) { i ->
             LinhaFaixa(c, i) {
@@ -248,7 +255,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
     if (a.albuns.isNotEmpty()) {
         item(key = "albuns") {
             Column(Modifier.padding(top = Tokens.x5)) {
-                Texto("Álbuns", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
+                Texto(tr("Álbuns"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
                 LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
                     items(a.albuns.map { it.toInt() }, key = { it }) { i -> CartaoAlbum(c, i, 130.dp) { soltar(); nav.abrir(Tela.Album(i)) } }
                 }
@@ -258,7 +265,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.resultados(c: Colecao
     if (a.artistas.size > 1) {
         item(key = "artistas") {
             Column(Modifier.padding(top = Tokens.x5)) {
-                Texto("Artistas", Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
+                Texto(tr("Artistas"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, bottom = Tokens.x3))
                 LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
                     items(a.artistas.map { it.toInt() }, key = { it }) { i -> CartaoArtista(c, i, 110.dp) { soltar(); nav.abrir(Tela.Artista(i)) } }
                 }

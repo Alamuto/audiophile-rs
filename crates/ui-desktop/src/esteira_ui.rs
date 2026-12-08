@@ -36,10 +36,10 @@ impl Filtro {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Filtro::Andando => "Andando",
-            Filtro::Esperando => "Esperando você",
-            Filtro::Prontos => "Prontos",
-            Filtro::Todos => "Todos",
+            Filtro::Andando => tr!("Andando"),
+            Filtro::Esperando => tr!("Esperando você"),
+            Filtro::Prontos => tr!("Prontos"),
+            Filtro::Todos => tr!("Todos"),
         }
     }
 
@@ -254,7 +254,7 @@ impl Casca {
 
     fn esteira_mandar(&mut self, c: Comando) {
         if !self.motor.esteira(c) {
-            self.avisar("A esteira está desligada", true);
+            self.avisar(tr!("A esteira está desligada"), true);
         }
     }
 
@@ -291,7 +291,7 @@ impl Casca {
             AcaoEsteira::ParaWishlist(id) => {
                 self.esteira_mandar(Comando::ParaWishlist(id.clone()));
                 self.avisar(
-                    "Vai para a wishlist: a esteira tenta de novo de tempos em tempos",
+                    tr!("Vai para a wishlist: a esteira tenta de novo de tempos em tempos"),
                     false,
                 );
             }
@@ -311,9 +311,9 @@ impl Casca {
                 self.esteira.marcadas_de = None;
                 self.avisar(
                     if *gravar {
-                        format!("Gravando {n} revisão(ões) de metadados")
+                        trf!("Gravando {n} revisão(ões) de metadados", n = n)
                     } else {
-                        "Revisões descartadas: os arquivos ficam como estão".to_owned()
+                        tr!("Revisões descartadas: os arquivos ficam como estão").to_owned()
                     },
                     false,
                 );
@@ -323,7 +323,7 @@ impl Casca {
                     files: false,
                     directories: true,
                     multiple: false,
-                    prompt: Some("Coleção da esteira".into()),
+                    prompt: Some(tr!("Coleção da esteira").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
@@ -348,9 +348,9 @@ impl Casca {
                 self.esteira_mandar(Comando::Curar(*confirmar));
                 self.avisar(
                     if *confirmar {
-                        "Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)"
+                        tr!("Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)")
                     } else {
-                        "Curadoria rodando"
+                        tr!("Curadoria rodando")
                     },
                     false,
                 );
@@ -364,9 +364,9 @@ impl Casca {
                     multiple: false,
                     prompt: Some(
                         match qual {
-                            0 => "Coleção da esteira",
-                            1 => "Pasta de recebidos",
-                            _ => "Pasta dos prontos (vai ao celular)",
+                            0 => tr!("Coleção da esteira"),
+                            1 => tr!("Pasta de recebidos"),
+                            _ => tr!("Pasta dos prontos (vai ao celular)"),
                         }
                         .into(),
                     ),
@@ -407,14 +407,14 @@ impl Casca {
     /// Liga ou desliga a esteira conforme a configuração gravada.
     pub fn esteira_aplicar(&mut self, gravou: Result<(), String>) {
         if let Err(e) = gravou {
-            self.avisar(format!("Não gravou a configuração: {e}"), true);
+            self.avisar(trf!("Não gravou a configuração: {e}", e = e), true);
             return;
         }
         if self.motor.config().esteira.ligada {
             match self.motor.esteira_ligar() {
                 Ok(true) => {}
-                Ok(false) => self.avisar("Escolha a pasta da coleção para ligar a esteira", true),
-                Err(e) => self.avisar(format!("A esteira não ligou: {e}"), true),
+                Ok(false) => self.avisar(tr!("Escolha a pasta da coleção para ligar a esteira"), true),
+                Err(e) => self.avisar(trf!("A esteira não ligou: {e}", e = e), true),
             }
         } else {
             self.motor.esteira_desligar();
@@ -434,10 +434,10 @@ impl Casca {
         });
         let Some(exe) = exe.filter(|e| e.is_file()) else {
             self.esteira.perfis_rodando.remove(&nome);
-            self.avisar("Não achei o audiophile.exe ao lado do app para rodar o perfil", true);
+            self.avisar(tr!("Não achei o audiophile.exe ao lado do app para rodar o perfil"), true);
             return;
         };
-        self.avisar(format!("Perfil “{nome}” rodando"), false);
+        self.avisar(trf!("Perfil “{nome}” rodando", nome = nome), false);
         let n = nome.clone();
         cx.spawn(async move |this, cx| {
             let r = cx
@@ -459,15 +459,12 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 me.esteira.perfis_rodando.remove(&nome);
                 match r {
-                    Ok(s) if s.success() => me.avisar(format!("Perfil “{nome}” concluído"), false),
+                    Ok(s) if s.success() => me.avisar(trf!("Perfil “{nome}” concluído", nome = nome), false),
                     Ok(s) => me.avisar(
-                        format!(
-                            "Perfil “{nome}” terminou com problemas (código {}); detalhes: audiophile converter --profile",
-                            s.code().unwrap_or(-1)
-                        ),
+                        trf!("Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile", nome = nome, a0 = s.code().unwrap_or(-1)),
                         true,
                     ),
-                    Err(e) => me.avisar(format!("O perfil “{nome}” não rodou: {e}"), true),
+                    Err(e) => me.avisar(trf!("O perfil “{nome}” não rodou: {e}", nome = nome, e = e), true),
                 }
                 cx.notify();
             });
@@ -480,7 +477,7 @@ impl Casca {
     /// deu para mandar (sem Soulseek ou esteira desligada; o aviso já foi dado).
     pub fn esteira_pedir(&mut self, consulta: String, tipo: Tipo, auto: bool, cx: &mut Context<Self>) -> bool {
         if !self.slsk.conectado() {
-            self.avisar("Conecte ao Soulseek para buscar", true);
+            self.avisar(tr!("Conecte ao Soulseek para buscar"), true);
             return false;
         }
         let (tx, rx) = std::sync::mpsc::channel();
@@ -492,7 +489,7 @@ impl Casca {
             ..Default::default()
         };
         if !self.motor.esteira(Comando::Pedir(busca, Some(tx))) {
-            self.avisar("Ligue a esteira para buscar", true);
+            self.avisar(tr!("Ligue a esteira para buscar"), true);
             return false;
         }
         // a resposta chega quando o pedido existe (a busca na rede leva alguns segundos)
@@ -501,7 +498,7 @@ impl Casca {
                 .background_executor()
                 .spawn(async move {
                     rx.recv_timeout(Duration::from_secs(120))
-                        .unwrap_or_else(|_| Err("a esteira não respondeu".into()))
+                        .unwrap_or_else(|_| Err(tr!("a esteira não respondeu").into()))
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
@@ -510,7 +507,7 @@ impl Casca {
                         me.esteira.sel = Some(id);
                         me.esteira.sujo = true;
                     }
-                    Err(e) => me.avisar(format!("A busca falhou: {e}"), true),
+                    Err(e) => me.avisar(trf!("A busca falhou: {e}", e = e), true),
                 }
                 cx.notify();
             });
@@ -540,19 +537,19 @@ impl Casca {
             return true;
         }
         let falta = if !self.motor.esteira_ligada() {
-            "A esteira está desligada"
+            tr!("A esteira está desligada")
         } else {
-            "O Soulseek não está conectado"
+            tr!("O Soulseek não está conectado")
         };
         match ais {
             [ai] => {
                 if let Some((_, _, consulta)) = self.album_para_esteira(*ai) {
-                    self.avisar(format!("{falta}: abrindo a busca do Soulseek para você escolher"), false);
+                    self.avisar(trf!("{falta}: abrindo a busca do Soulseek para você escolher", falta = falta), false);
                     self.ir(Tela::Soulseek);
                     self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
                 }
             }
-            _ => self.avisar(format!("{falta}: ligue a esteira e conecte ao Soulseek"), true),
+            _ => self.avisar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta), true),
         }
         false
     }
@@ -573,7 +570,7 @@ impl Casca {
         self.avisar(
             format!(
                 "Completando {}: a esteira busca o que falta e mostra na tela Esteira",
-                plural(n, "álbum", "álbuns")
+                plural(n, tr!("álbum"), tr!("álbuns"))
             ),
             false,
         );
@@ -597,7 +594,7 @@ impl Casca {
         self.avisar(
             format!(
                 "Procurando versão melhor de {}: acompanhe na tela Esteira",
-                plural(n, "álbum", "álbuns")
+                plural(n, tr!("álbum"), tr!("álbuns"))
             ),
             false,
         );
@@ -667,7 +664,7 @@ impl Casca {
             if let Some(Dialogo::Faltam { pedidos, .. }) = self.listas.dialogo.as_mut() {
                 pedidos.insert(i);
             }
-            self.avisar(format!("“{titulo}” pedido: a esteira busca e baixa"), false);
+            self.avisar(trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo), false);
         }
     }
 }
@@ -775,11 +772,11 @@ impl Casca {
         match alvo {
             AlvoEsteira::Faixa(id) => {
                 let Some(ai) = album_da_faixa(id) else { return };
-                itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor", Acao::VersaoMelhor(vec![ai])).com_secao("Esteira"));
-                itens.push(ItemSuspenso::novo("download", "Completar o álbum", Acao::CompletarAlbuns(vec![ai])));
+                itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor"), Acao::VersaoMelhor(vec![ai])).com_secao(tr!("Esteira")));
+                itens.push(ItemSuspenso::novo("download", tr!("Completar o álbum"), Acao::CompletarAlbuns(vec![ai])));
                 let a = c.albuns[ai].artista.clone();
                 if valido(&a) {
-                    itens.push(ItemSuspenso::novo("disc-3", format!("Completar a discografia de {a}"), Acao::AlbunsQueFaltam(a)));
+                    itens.push(ItemSuspenso::novo("disc-3", trf!("Completar a discografia de {a}", a = a), Acao::AlbunsQueFaltam(a)));
                 }
             }
             AlvoEsteira::AlbumDaFaixa(id) => {
@@ -792,11 +789,11 @@ impl Casca {
                 if ai >= c.albuns.len() {
                     return;
                 }
-                itens.push(ItemSuspenso::novo("download", "Completar o álbum", Acao::CompletarAlbuns(vec![ai])).com_secao("Esteira"));
-                itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor", Acao::VersaoMelhor(vec![ai])));
+                itens.push(ItemSuspenso::novo("download", tr!("Completar o álbum"), Acao::CompletarAlbuns(vec![ai])).com_secao(tr!("Esteira")));
+                itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor"), Acao::VersaoMelhor(vec![ai])));
                 let a = c.albuns[ai].artista.clone();
                 if valido(&a) {
-                    itens.push(ItemSuspenso::novo("disc-3", format!("Completar a discografia de {a}"), Acao::AlbunsQueFaltam(a)));
+                    itens.push(ItemSuspenso::novo("disc-3", trf!("Completar a discografia de {a}", a = a), Acao::AlbunsQueFaltam(a)));
                 }
             }
             AlvoEsteira::Artista(nome) => {
@@ -804,14 +801,14 @@ impl Casca {
                     return;
                 }
                 let ais = self.albuns_do_artista(&nome);
-                itens.push(ItemSuspenso::novo("disc-3", "Completar a discografia", Acao::AlbunsQueFaltam(nome)).com_secao("Esteira"));
+                itens.push(ItemSuspenso::novo("disc-3", tr!("Completar a discografia"), Acao::AlbunsQueFaltam(nome)).com_secao(tr!("Esteira")));
                 if !ais.is_empty() {
                     itens.push(ItemSuspenso::novo(
                         "download",
-                        if ais.len() == 1 { "Completar o álbum".to_owned() } else { format!("Completar os {} álbuns", ais.len()) },
+                        if ais.len() == 1 { tr!("Completar o álbum").to_owned() } else { trf!("Completar os {a0} álbuns", a0 = ais.len()) },
                         Acao::CompletarAlbuns(ais.clone()),
                     ));
-                    itens.push(ItemSuspenso::novo("sparkles", "Procurar versão melhor de tudo", Acao::VersaoMelhor(ais)));
+                    itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor de tudo"), Acao::VersaoMelhor(ais)));
                 }
             }
         }

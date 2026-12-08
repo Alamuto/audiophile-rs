@@ -1,5 +1,6 @@
 package app.audiophile.tocar
 
+import app.audiophile.trf
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
@@ -59,7 +60,7 @@ class BitPerfeito(ctx: Context) {
             return false
         }
         val ok = am.setPreferredMixerAttributes(atributos, usb, escolha)
-        descricao = if (ok) "${taxa / 1000.0} kHz · ${bitsDe(escolha.format.encoding)} bits em ${usb.productName}".replace(".0 kHz", " kHz") else null
+        descricao = if (ok) trf("{k} kHz · {b} bits em {u}", "k" to taxa / 1000.0, "b" to bitsDe(escolha.format.encoding), "u" to usb.productName).replace(".0 kHz", " kHz") else null
         return ok
     }
 

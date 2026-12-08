@@ -27,7 +27,7 @@ pub enum Dormir {
 /// O texto curto do que falta ("23 min", "no fim da faixa"); `None` com o timer desligado.
 pub fn rotulo(d: Option<Dormir>, agora: Instant) -> Option<String> {
     match d? {
-        Dormir::FimDaFaixa(_) => Some("no fim da faixa".into()),
+        Dormir::FimDaFaixa(_) => Some(tr!("no fim da faixa").into()),
         Dormir::Em(t) => {
             let falta = t.saturating_duration_since(agora).as_secs();
             Some(format!("{} min", (falta / 60 + 1).max(1)))
@@ -54,11 +54,11 @@ impl Casca {
     pub fn itens_dormir(&self) -> Vec<ItemSuspenso> {
         let mut v: Vec<ItemSuspenso> = MINUTOS
             .iter()
-            .map(|&m| ItemSuspenso::novo("timer", format!("{m} minutos"), Acao::Dormir(EscolhaDormir::Minutos(m))))
+            .map(|&m| ItemSuspenso::novo("timer", trf!("{m} minutos", m = m), Acao::Dormir(EscolhaDormir::Minutos(m))))
             .collect();
-        v.push(ItemSuspenso::novo("music", "No fim da faixa", Acao::Dormir(EscolhaDormir::FimDaFaixa)));
+        v.push(ItemSuspenso::novo("music", tr!("No fim da faixa"), Acao::Dormir(EscolhaDormir::FimDaFaixa)));
         if self.dormir.is_some() {
-            v.push(ItemSuspenso::novo("x", "Desligar o timer", Acao::Dormir(EscolhaDormir::Desligar)));
+            v.push(ItemSuspenso::novo("x", tr!("Desligar o timer"), Acao::Dormir(EscolhaDormir::Desligar)));
         }
         v
     }
@@ -66,8 +66,8 @@ impl Casca {
     /// "Timer para dormir" ou "Timer para dormir · 23 min".
     pub fn rotulo_dormir(&self) -> String {
         match rotulo(self.dormir, Instant::now()) {
-            Some(r) => format!("Timer para dormir · {r}"),
-            None => "Timer para dormir".into(),
+            Some(r) => trf!("Timer para dormir · {r}", r = r),
+            None => tr!("Timer para dormir").into(),
         }
     }
 
@@ -78,10 +78,10 @@ impl Casca {
             EscolhaDormir::FimDaFaixa => self.atual.as_ref().map(|a| Dormir::FimDaFaixa(a.id)),
         };
         let aviso = match e {
-            EscolhaDormir::Desligar => "Timer desligado".to_owned(),
-            EscolhaDormir::Minutos(m) => format!("Pausa em {m} minutos"),
-            EscolhaDormir::FimDaFaixa if self.dormir.is_some() => "Pausa no fim da faixa".to_owned(),
-            EscolhaDormir::FimDaFaixa => "Nada tocando".to_owned(),
+            EscolhaDormir::Desligar => tr!("Timer desligado").to_owned(),
+            EscolhaDormir::Minutos(m) => trf!("Pausa em {m} minutos", m = m),
+            EscolhaDormir::FimDaFaixa if self.dormir.is_some() => tr!("Pausa no fim da faixa").to_owned(),
+            EscolhaDormir::FimDaFaixa => tr!("Nada tocando").to_owned(),
         };
         self.avisar(aviso, false);
     }
@@ -95,7 +95,7 @@ impl Casca {
         if hora_de_pausar(d, Instant::now(), id, s.posicao, dur) {
             self.player.pausar();
             self.dormir = None;
-            self.avisar("Boa noite: pausado pelo timer", false);
+            self.avisar(tr!("Boa noite: pausado pelo timer"), false);
             return true;
         }
         false

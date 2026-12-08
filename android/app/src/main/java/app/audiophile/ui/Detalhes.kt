@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.trf
+import app.audiophile.tr
 import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -86,7 +88,7 @@ private fun BarraTopo(lista: LazyListState, titulo: String, cor: Color, nav: Nav
     Box(Modifier.fillMaxWidth()) {
         Box(Modifier.matchParentSize().graphicsLayer { alpha = alfa }.background(Brush.verticalGradient(listOf(cor, cor.copy(alpha = 0.92f)))))
         Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-            BotaoIcone(Icones.arrowLeft, "Voltar") { nav.voltar() }
+            BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
             Texto(titulo, Tokens.tipoHeadline, modifier = Modifier.weight(1f).graphicsLayer { alpha = alfa })
         }
     }
@@ -115,16 +117,16 @@ fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?,
     val de = alvo?.let { origemDe(c, it) }
     Row(Modifier.fillMaxWidth().padding(start = Tokens.x2, end = Tokens.x4, top = Tokens.x2, bottom = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
         if (amada != null && aoAmar != null) {
-            BotaoIcone(if (amada) Icones.heartFill else Icones.heart, if (amada) "Tirar das amadas" else "Amar tudo", if (amada) acento else cores.textMuted, 26.dp) {
+            BotaoIcone(if (amada) Icones.heartFill else Icones.heart, if (amada) tr("Tirar das amadas") else tr("Amar tudo"), if (amada) acento else cores.textMuted, 26.dp) {
                 view.tato(Tato.Confirmar)
                 aoAmar()
             }
         }
-        BotaoIcone(Icones.shuffle, "Tocar embaralhado", cores.textMuted, 24.dp) {
+        BotaoIcone(Icones.shuffle, tr("Tocar embaralhado"), cores.textMuted, 24.dp) {
             view.tato(Tato.Confirmar)
             if (faixas.isNotEmpty()) t.tocar(faixas, (faixas.indices).random(), embaralhar = true, de = de)
         }
-        if (alvo != null) BotaoIcone(Icones.ellipsis, "Mais ações", cores.textMuted, 24.dp) { Ui.acoes = alvo }
+        if (alvo != null) BotaoIcone(Icones.ellipsis, tr("Mais ações"), cores.textMuted, 24.dp) { Ui.acoes = alvo }
         Spacer(Modifier.weight(1f))
         BotaoTocar(tocandoDaqui && t.tocando) { if (tocandoDaqui) t.alternar() else t.tocar(faixas, 0, de = de) }
     }
@@ -159,7 +161,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
             Spacer(Modifier.height(Tokens.x2))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val ano = if (a.ano > 0u) " · ${a.ano}" else ""
-                Texto("Álbum$ano", Tokens.tipoCaption, cores.textMuted)
+                Texto(trf("Álbum{ano}", "ano" to ano), Tokens.tipoCaption, cores.textMuted)
                 Spacer(Modifier.width(Tokens.x2))
                 Etiqueta(a.qualidade, destaque = a.hiRes)
             }
@@ -175,7 +177,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     Row(Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icones.disc3, null, Modifier.size(16.dp), tint = cores.textMuted)
                         Spacer(Modifier.width(Tokens.x2))
-                        Texto("Disco $d", Tokens.tipoCaption, cores.textMuted, peso = 600)
+                        Texto(trf("Disco {d}", "d" to d), Tokens.tipoCaption, cores.textMuted, peso = 600)
                     }
                 }
             }
@@ -192,7 +194,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         }
         item(key = "rodape") {
             Texto(
-                "${plural(faixas.size, "faixa", "faixas")} · ${duracaoLonga(a.duracaoMs.toLong())}",
+                "${plural(faixas.size, tr("faixa"), tr("faixas"))} · ${duracaoLonga(a.duracaoMs.toLong())}",
                 Tokens.tipoCaption,
                 cores.textFaint,
                 numeros = true,
@@ -220,7 +222,7 @@ fun TelaGenero(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         Column(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x6)) {
             Texto(g.nome, Tokens.tipoDisplay, linhas = 2)
             Spacer(Modifier.height(Tokens.x1))
-            Texto("${plural(albuns.size, "álbum", "álbuns")} · ${plural(faixas.size, "faixa", "faixas")}", Tokens.tipoCaption, cores.textMuted)
+            Texto("${plural(albuns.size, tr("álbum"), tr("álbuns"))} · ${plural(faixas.size, tr("faixa"), tr("faixas"))}", Tokens.tipoCaption, cores.textMuted)
         }
         Acoes(faixas, c, null, null, Alvo.Faixas(g.nome, faixas.map { c.faixas[it].caminho }))
     }) {
@@ -238,18 +240,18 @@ fun TelaGenero(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
 @Composable
 fun TelaAmadas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     val faixas = c.amadas
-    TelaColecao("Faixas amadas", acento.copy(alpha = 0.7f), nav, pad, {
+    TelaColecao(tr("Faixas amadas"), acento.copy(alpha = 0.7f), nav, pad, {
         Box(Modifier.fillMaxWidth().padding(top = Tokens.x2, bottom = Tokens.x5), contentAlignment = Alignment.Center) {
             CapaAmadas(Modifier.size(232.dp).shadow(24.dp, RoundedCornerShape(Tokens.raioSmall)))
         }
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto("Faixas amadas", Tokens.tipoTitle1)
+            Texto(tr("Faixas amadas"), Tokens.tipoTitle1)
             Spacer(Modifier.height(Tokens.x1))
-            Texto(plural(faixas.size, "faixa", "faixas"), Tokens.tipoCaption, cores.textMuted)
+            Texto(plural(faixas.size, tr("faixa"), tr("faixas")), Tokens.tipoCaption, cores.textMuted)
         }
-        Acoes(faixas, c, null, null, Alvo.Faixas("Faixas amadas", faixas.map { c.faixas[it].caminho }))
+        Acoes(faixas, c, null, null, Alvo.Faixas(tr("Faixas amadas"), faixas.map { c.faixas[it].caminho }))
     }) {
-        items(faixas, key = { "a$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(faixas, f, de = Origem("Tocando", "Faixas amadas")) } }
+        items(faixas, key = { "a$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(faixas, f, de = Origem(tr("Tocando"), tr("Faixas amadas"))) } }
     }
 }
 
@@ -277,18 +279,18 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
             Texto(p.nome, Tokens.tipoTitle1, linhas = 3)
             Spacer(Modifier.height(Tokens.x1))
             val ms = faixas.sumOf { c.faixas[it].duracaoMs.toLong() }
-            Texto("Playlist · ${plural(p.faixas.size, "faixa", "faixas")} · ${duracaoLonga(ms)}", Tokens.tipoCaption, cores.textMuted, numeros = true)
+            Texto("Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))} · ${duracaoLonga(ms)}", Tokens.tipoCaption, cores.textMuted, numeros = true)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { Acoes(faixas, c, null, null, Alvo.Playlist(id)) }
         }
         Row(Modifier.padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
-            Chip(if (editando) "Pronto" else "Editar", editando) { editando = !editando }
+            Chip(if (editando) tr("Pronto") else tr("Editar"), editando) { editando = !editando }
         }
     }) {
         if (faixas.isEmpty()) {
             item(key = "vazia") {
-                Vazio(Icones.listPlus, "Playlist vazia", "Segure uma faixa, um álbum ou um artista e escolha \u201cAdicionar a uma playlist\u201d.")
+                Vazio(Icones.listPlus, tr("Playlist vazia"), tr("Segure uma faixa, um álbum ou um artista e escolha \u201cAdicionar a uma playlist\u201d."))
             }
         }
         itemsIndexed(p.faixas, key = { n, cm -> "pl$n/$cm" }) { n, cm ->
@@ -307,9 +309,9 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
                         view.tato(Tato.Tique)
                         estado.playlist { it.definirFaixasDaPlaylist(id, nova); null }
                     }
-                    if (n > 0) BotaoIcone(Icones.chevronLeft, "Subir", cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n - 1, removeAt(n)) }) }
-                    if (n < p.faixas.lastIndex) BotaoIcone(Icones.chevronRight, "Descer", cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n + 1, removeAt(n)) }) }
-                    BotaoIcone(Icones.x, "Tirar da playlist", cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { removeAt(n) }) }
+                    if (n > 0) BotaoIcone(Icones.chevronLeft, tr("Subir"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n - 1, removeAt(n)) }) }
+                    if (n < p.faixas.lastIndex) BotaoIcone(Icones.chevronRight, tr("Descer"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n + 1, removeAt(n)) }) }
+                    BotaoIcone(Icones.x, tr("Tirar da playlist"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { removeAt(n) }) }
                 }
             }
         }
