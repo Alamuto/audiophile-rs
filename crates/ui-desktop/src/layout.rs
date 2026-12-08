@@ -173,7 +173,7 @@ fn lista(
     let arr = v.as_array()?;
     let mut out: Vec<&'static str> = Vec::new();
     for item in arr {
-        let Some(s) = item.as_str() else { return None };
+        let s = item.as_str()?;
         match conhecidas.iter().find(|k| **k == s) {
             Some(k) if !out.contains(k) => out.push(k),
             Some(_) => {}

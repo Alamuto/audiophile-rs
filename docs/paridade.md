@@ -20,24 +20,24 @@ o que foi marcado.
 
 | Fase | Linhas |
 |---|---|
-| R2 — Player | 176 |
+| R2 — Player | 177 |
 | R3 — Soulseek | 190 |
 | R3s — Soulseek social | 41 |
 | R4 — Esteira | 106 |
 | R5 — Rede e sync | 24 |
 | R6 — Celular | 69 |
-| R7 — Acabamento | 4 |
-| R8 — Migração | 4 |
+| R7 — Acabamento | 2 |
+| R8 — Migração | 5 |
 | pós-R9 — Depois do aceite | 2 |
 
 ## Por origem
 
 | Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |
 |---|---|---|---|---|---|
-| dopamine | 186 | 4 | 124 | 55 | 3 |
+| dopamine | 186 | 3 | 125 | 55 | 3 |
 | nicotine | 233 | 0 | 119 | 96 | 18 |
 | auxio | 69 | 0 | 53 | 15 | 1 |
-| audiophile | 56 | 4 | 39 | 13 | 0 |
+| audiophile | 56 | 2 | 41 | 13 | 0 |
 | hub | 63 | 0 | 41 | 22 | 0 |
 | syncthing | 6 | 0 | 6 | 0 | 0 |
 | tailscale | 3 | 0 | 3 | 0 | 0 |
@@ -73,7 +73,7 @@ o que foi marcado.
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `DOP-language` | configuração | `language` | R7 | pendente | PT-BR pronto; inglês (fluent) e os 25 idiomas do Dopamine vão juntos para o acabamento (decisão do usuário pedida no aceite da R2) |
+| `DOP-language` | configuração | `language` | R2 | feita | R7.12: PT-BR e inglês (Fluent, troca na hora, os dois apps); os 25 idiomas do Dopamine aguardam o questionário 38 |
 | `DOP-checkforupdates` | configuração | `checkForUpdates` | R8 | pendente | sem canal de distribuição ainda; entra com o instalador, na migração do PC real |
 | `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R8 | pendente | idem checkForUpdates |
 | `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | feita | interface.barra_do_sistema (Aparência > Tema), vale ao reabrir |
@@ -624,10 +624,10 @@ o que foi marcado.
 | `AUD-gui-profiles` | módulo | `gui_profiles` | R4 | feita | Configurações › Esteira › Perfis de conversão (listar e rodar; criar pela linha de comando, questionário R4 28) |
 | `AUD-gui-review` | módulo | `gui_review` | R4 | feita | revisão de metadados na tela Esteira (marcar, gravar, descartar; `Comando::Revisar`) |
 | `AUD-gui-wizard` | módulo | `gui_wizard` | R4 | absorvida | o assistente virou o estado vazio da tela Esteira (escolher a coleção liga) e as configurações |
-| `AUD-tray` | módulo | `tray` | R7 | pendente |  |
-| `AUD-autostart` | módulo | `autostart` | R7 | pendente |  |
+| `AUD-tray` | módulo | `tray` | R7 | feita | ícone na área de notificação, minimizar e fechar para ela, controles no botão direito (R2.7) |
+| `AUD-autostart` | módulo | `autostart` | R7 | feita | R7.14: "Iniciar com o Windows" (chave Run do usuário, abre com --minimizado; desligado no modo portátil) |
 | `AUD-watcher` | módulo | `watcher` | R4 | feita | `core-pipeline::conversao::vigia` (`--watch`) |
-| `AUD-updates` | módulo | `updates` | R7 | pendente |  |
+| `AUD-updates` | módulo | `updates` | R8 | pendente | sem canal de distribuição ainda; vai com o instalador e o --check-updates (R8) |
 | `AUD-profiles` | módulo | `profiles` | R4 | feita | `core-pipeline::conversao::perfis` (mesmo arquivo do Python) |
 | `AUD-replaygain-2` | módulo | `replaygain` | R4 | feita | `core-pipeline::sonoridade` (ReplayGain e LUFS) |
 | `AUD-playlists-2` | módulo | `playlists` | R4 | feita | `core-pipeline::conversao::playlists` |

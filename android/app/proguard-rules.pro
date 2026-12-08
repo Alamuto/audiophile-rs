@@ -1,0 +1,16 @@
+# R7.14: R8 no release. O que o R8 não vê sozinho:
+
+# UniFFI fala com o Rust por JNA: as estruturas e callbacks são achados por reflexão.
+-keep class com.sun.jna.** { *; }
+-keep class * implements com.sun.jna.** { *; }
+-keep class uniffi.** { *; }
+-dontwarn java.awt.**
+-dontwarn com.sun.jna.**
+
+# Tasker: a biblioteca lê os campos das entradas e saídas por reflexão.
+-keep class app.audiophile.fora.** { *; }
+-keep class com.joaomgcd.taskerpluginlibrary.** { *; }
+-dontwarn com.joaomgcd.taskerpluginlibrary.**
+
+# WorkManager: o Room acha o banco gerado (WorkDatabase_Impl) por reflexão.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

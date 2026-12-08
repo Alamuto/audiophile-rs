@@ -489,6 +489,8 @@ pub struct Casca {
     pub titulo_anterior: Option<(String, String)>,
     salvo_em: Instant,
     pub(crate) sessao_mudou: bool,
+    /// Último redesenho pedido só por posição (o player avisa a 10 Hz; a barra se interpola).
+    pos_redesenho: Instant,
     pub demo: Option<(Instant, usize)>,
 
     // coleção (R2.3)
@@ -910,6 +912,7 @@ impl Casca {
             titulo_anterior: None,
             salvo_em: Instant::now(),
             sessao_mudou: false,
+            pos_redesenho: Instant::now(),
             demo: None,
             colecao: None,
             colecao_ms: None,
@@ -2338,7 +2341,7 @@ impl Casca {
     }
 
     /// Duas tarefas: uma dorme até o player mandar um evento (parado, nada acorda); a outra, a cada
-    /// meio segundo, grava a sessão e recolhe o aviso.
+    /// segundo, grava a sessão e recolhe o aviso.
     fn bombear(&mut self, cx: &mut Context<Self>) {
         let rx = self.rx.clone();
         cx.spawn(async move |this, cx| {
@@ -2356,7 +2359,7 @@ impl Casca {
         .detach();
         cx.spawn(async move |this, cx| {
             loop {
-                cx.background_executor().timer(Duration::from_millis(500)).await;
+                cx.background_executor().timer(Duration::from_millis(1000)).await;
                 let vivo = this.update(cx, |me, cx| {
                     if me.sessao_mudou && me.salvo_em.elapsed() > Duration::from_secs(5) {
                         me.salvar();
@@ -2401,8 +2404,10 @@ impl Casca {
             .into_iter()
             .chain(std::iter::from_fn(|| self.rx.try_recv().ok()))
             .collect();
+        let mut so_posicao = !eventos.is_empty();
         for e in eventos {
             mudou = true;
+            so_posicao &= matches!(e, EventoAudio::Posicao { .. });
             match e {
                 EventoAudio::Faixa(Some(info)) => {
                     fila_mudou = true;
@@ -2445,6 +2450,13 @@ impl Casca {
         }
         if let Some(e) = erros.pop() {
             self.avisar(e, true);
+        }
+        // só posição: a barra e o relógio se interpolam de `pos_ref`; 4 redesenhos/s bastam
+        if mudou && so_posicao && self.pos_redesenho.elapsed() < Duration::from_millis(250) {
+            return false;
+        }
+        if mudou {
+            self.pos_redesenho = Instant::now();
         }
         mudou
     }

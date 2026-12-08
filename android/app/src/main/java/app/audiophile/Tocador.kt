@@ -569,7 +569,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 .setDurationMs(f.duracaoMs.toLong())
             if (f.ano > 0u) m.setRecordingYear(f.ano.toInt())
             f.generos.firstOrNull()?.let { m.setGenre(it) }
-            (f.capa ?: a.capa)?.let { h -> e.caminhoCapa(h, true)?.let { m.setArtworkUri(Uri.fromFile(File(it))) } }
+            (f.capa ?: a.capa)?.let { h -> e.caminhoCapa(h, true)?.let { m.setArtworkUri(app.audiophile.fora.ProvedorCapas.uri(h, true)) } }
         } else {
             m.setTitle(File(caminho).nameWithoutExtension)
         }

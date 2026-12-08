@@ -25,7 +25,10 @@ android {
     buildTypes {
         // R6.8: o build de medida (partida a frio, rolagem) assinado com a chave de depuração
         release {
-            isMinifyEnabled = false
+            // R7.14: R8 encolhe e ofusca o Kotlin; as regras de JNA/UniFFI e Tasker ficam em proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("debug")
         }
     }

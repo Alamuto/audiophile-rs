@@ -2454,7 +2454,21 @@ impl Casca {
         let cfg0 = self.motor.config();
         let icone = cfg0.sistema.icone_na_bandeja;
         // (id, ícone, título, explicação, palavras extras da busca, opção, habilitada)
-        let defs: [(&'static str, &'static str, &str, &str, &str, Opcao, bool); 5] = [
+        let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed);
+        let defs: [(&'static str, &'static str, &str, &str, &str, Opcao, bool); 6] = [
+            (
+                "cfg_iniciar",
+                "power",
+                tr!("Iniciar com o Windows"),
+                if portatil {
+                    tr!("Não vale no modo portátil")
+                } else {
+                    tr!("Abre minimizado ao entrar no Windows")
+                },
+                tr!("autostart inicializar login entrar"),
+                Opcao::IniciarComWindows,
+                !portatil,
+            ),
             (
                 "cfg_midia",
                 "audio-lines",

@@ -1619,6 +1619,7 @@ impl Render for Casca {
             }
         }
         self.ultimo_quadro = Some(agora);
+        contar_quadro(self.animando);
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
         self.seguir_descobrir(cx);
@@ -2127,4 +2128,32 @@ fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> 
         }
     }
     out
+}
+
+/// R7.14: `AUDIOPHILE_QUADROS=1` escreve, a cada 5 s, quantos quadros a janela desenhou e quantos
+/// pediram o seguinte (diagnóstico de CPU parado; não custa nada desligado).
+fn contar_quadro(animando: bool) {
+    use std::sync::atomic::{AtomicU32, Ordering};
+    use std::sync::{LazyLock, Mutex};
+    static LIGADO: LazyLock<bool> = LazyLock::new(|| std::env::var_os("AUDIOPHILE_QUADROS").is_some());
+    static N: AtomicU32 = AtomicU32::new(0);
+    static ANIM: AtomicU32 = AtomicU32::new(0);
+    static DESDE: Mutex<Option<Instant>> = Mutex::new(None);
+    if !*LIGADO {
+        return;
+    }
+    N.fetch_add(1, Ordering::Relaxed);
+    if animando {
+        ANIM.fetch_add(1, Ordering::Relaxed);
+    }
+    let mut d = DESDE.lock().unwrap_or_else(|p| p.into_inner());
+    let t0 = *d.get_or_insert_with(Instant::now);
+    if t0.elapsed().as_secs_f32() >= 5.0 {
+        println!(
+            "quadros em 5 s: {} (animando: {})",
+            N.swap(0, Ordering::Relaxed),
+            ANIM.swap(0, Ordering::Relaxed)
+        );
+        *d = Some(Instant::now());
+    }
 }

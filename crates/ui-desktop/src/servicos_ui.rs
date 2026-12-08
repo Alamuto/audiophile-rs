@@ -29,6 +29,8 @@ pub enum Opcao {
     CapaNoIcone,
     Atalhos,
     Discord,
+    /// Fica no registro do Windows, não na config (`sistema::iniciar_com_windows`).
+    IniciarComWindows,
 }
 
 impl Opcao {
@@ -46,6 +48,7 @@ impl Opcao {
             Opcao::CapaNoIcone => c.sistema.capa_no_icone,
             Opcao::Atalhos => c.sistema.atalhos_globais,
             Opcao::Discord => c.discord.ligado,
+            Opcao::IniciarComWindows => crate::sistema::inicia_com_windows(),
         }
     }
 
@@ -63,6 +66,7 @@ impl Opcao {
             Opcao::CapaNoIcone => c.sistema.capa_no_icone = v,
             Opcao::Atalhos => c.sistema.atalhos_globais = v,
             Opcao::Discord => c.discord.ligado = v,
+            Opcao::IniciarComWindows => {}
         }
     }
 }
@@ -137,6 +141,13 @@ impl Casca {
 
     fn alternar_opcao(&mut self, o: Opcao, valor: Option<bool>) {
         let novo = valor.unwrap_or(!o.ler(&self.motor.config()));
+        if o == Opcao::IniciarComWindows {
+            match crate::sistema::iniciar_com_windows(novo) {
+                Ok(()) => self.tocar_som(if novo { Som::Chegou } else { Som::Enviado }),
+                Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+            }
+            return;
+        }
         if let Err(e) = self.motor.mudar_config(|c| o.mudar(c, novo)) {
             self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
             return;

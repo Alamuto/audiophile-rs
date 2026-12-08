@@ -4357,6 +4357,10 @@ t-4bd55257 = Aa
 # tr: Below 80% certainty, it waits for your approval
 t-4bec38e2 = Below 80% certainty, it waits for your approval
 
+# pt: Abre minimizado ao entrar no Windows
+# tr: Opens minimized when you sign in to Windows
+t-592b2dd0 = Opens minimized when you sign in to Windows
+
 # pt: Abrir
 # tr: Open
 t-5a216c13 = Open
@@ -4805,6 +4809,10 @@ t-c084d5de = Ignore when sorting
 # tr: Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
 t-dd64b46a = Includes IP2Location LITE data available from https://lite.ip2location.com (CC BY-SA 4.0). Used for the flag in results and Soulseek's country blocking.
 
+# pt: Iniciar com o Windows
+# tr: Start with Windows
+t-199162d3 = Start with Windows
+
 # pt: Ir até a faixa tocando
 # tr: Go to the playing track
 t-0ae3c0d7 = Go to the playing track
@@ -4996,6 +5004,10 @@ t-027fee1d = Never lets the peak go over the maximum, even with pre-amp
 # pt: Nunca separar
 # tr: Never split
 t-e74ff826 = Never split
+
+# pt: Não vale no modo portátil
+# tr: Not available in portable mode
+t-8b513726 = Not available in portable mode
 
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: The phone pairs, requests albums, controls the player and receives the ready ones
@@ -5384,6 +5396,10 @@ t-058fc7e2 = Wishlist
 # pt: Zerar
 # tr: Reset
 t-50087c6d = Reset
+
+# pt: autostart inicializar login entrar
+# tr: autostart startup login sign in
+t-955cf0de = autostart startup login sign in
 
 # pt: bandeja inverter cor
 # tr: tray invert color
@@ -8556,6 +8572,10 @@ t-302e4028 = Show Audiophile
 # pt: Sair
 # tr: Quit
 t-2a2f64e6 = Quit
+
+# pt: não vale no modo portátil
+# tr: not available in portable mode
+t-faaf3b86 = not available in portable mode
 
 # pt: {texto} (não entendi)
 # tr: {texto} (not understood)

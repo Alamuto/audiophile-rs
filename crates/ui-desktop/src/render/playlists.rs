@@ -472,6 +472,16 @@ impl Casca {
             );
             return;
         }
+        // R7.14: `config:N` abre a seção N das configurações (0 Aparência … 9 Avançado)
+        if let Some(s) = qual
+            .strip_prefix("config:")
+            .and_then(|n| n.parse::<usize>().ok())
+            .and_then(|i| crate::config_ui::Secao::TODAS.get(i).copied())
+        {
+            self.ir(Tela::Config);
+            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(s)), window, cx);
+            return;
+        }
         if qual == "config_aparelhos" {
             self.ir(Tela::Config);
             self.executar(

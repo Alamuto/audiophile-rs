@@ -79,6 +79,9 @@ fn main() {
         .map(|d| engine::Locais::em(std::path::Path::new(&d)))
         .unwrap_or_else(engine::Locais::padrao);
     let portatil = arg("--portatil").is_some();
+    sistema::PORTATIL.store(portatil, std::sync::atomic::Ordering::Relaxed);
+    // `--minimizado`: o comando do "Iniciar com o Windows"
+    let minimizado = tem("--minimizado");
     let motor = match engine::Motor::abrir(locais) {
         Ok(m) => m,
         Err(e) => {
@@ -194,6 +197,10 @@ fn main() {
                         me.abrir_para_captura_agora("mini_trocar", window, cx);
                     }
                     let _ = tokens::t();
+                    if minimizado {
+                        // depois do primeiro quadro, para a área de notificação pegar o WM_SIZE
+                        window.on_next_frame(|w, _| w.minimize_window());
+                    }
                     if let Some(a) = pacote::avisos().into_iter().next() {
                         me.avisar(a, true);
                     }

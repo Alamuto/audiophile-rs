@@ -77,3 +77,9 @@ alternativas. No fim da R7 este arquivo vira o questionário final.
 41. **Pacotes de layout no celular.** ★ a) Só no PC (no celular a tela é pequena e o dicionário já decide o lugar de cada coisa; os pacotes de tema do celular também não existem). b) Levar ao celular as peças que fazem sentido (ordem dos atalhos do player, botão do mini-player).
 42. **Quanto o layout mexe.** ★ a) Casca, barra e Tocando agora por enquanto; as outras telas ganham peças com nome quando alguém pedir. b) Todas as telas já no R7 (cada lista, cada cabeçalho).
 
+
+## R7.14 Fecho
+
+43. **CPU tocando com o visualizador.** Medido: parado ~0,6–0,9% de um núcleo (quase tudo é o laço de vsync do próprio GPUI; o app não desenha nada parado); tocando sem visualizador ~2,5% (era 4,5%; a barra agora redesenha a 4 Hz em vez de 10); com o visualizador a 30 qps ~8%, porque cada quadro redesenha a casca inteira. ★ a) Manter ligado a 30 qps e registrar a meta estourada; dividir a casca em views com cache (só o visualizador e a barra redesenham) fica para o R8. b) Visualizador desligado por padrão (quem quiser liga). c) Padrão em 10 qps.
+44. **Celular de verdade e Android Auto.** Aqui só há o emulador: o release com R8 abre, toca e a capa chega pela URI nova (`content://app.audiophile.capas/…`) à notificação, que roda em outro processo como o carro. ★ a) Fechar o R7 assim e testar no seu celular e no carro quando você puder (eu deixo o APK de release pronto). b) Instalar o Desktop Head Unit (simulador do Android Auto, precisa da sua permissão para o download) e testar antes de fechar.
+45. **"Iniciar com o Windows".** O valor na chave Run se chama `AudiophileDesktop`, para não apagar o "Audiophile" do app antigo enquanto os dois convivem. ★ a) Assim; a migração (R8) troca pelo nome definitivo e remove o antigo. b) Usar "Audiophile" já (o novo substitui o antigo ao ligar).

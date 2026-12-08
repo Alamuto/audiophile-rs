@@ -281,6 +281,7 @@ const ICONES: &[(&str, &[u8])] = &[
     ),
     ("icons/maximize-2.svg", include_bytes!("../assets/icons/maximize-2.svg")),
     ("icons/minimize-2.svg", include_bytes!("../assets/icons/minimize-2.svg")),
+    ("icons/power.svg", include_bytes!("../assets/icons/power.svg")),
     (
         "icons/grip-vertical.svg",
         include_bytes!("../assets/icons/grip-vertical.svg"),

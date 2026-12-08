@@ -3,7 +3,6 @@ package app.audiophile.tocar
 import app.audiophile.tr
 import android.app.PendingIntent
 import android.content.Intent
-import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -152,7 +151,7 @@ class ServicoTocador : MediaLibraryService() {
 
     private fun pasta(id: String, titulo: String, sub: String? = null, capa: String? = null, tipo: Int = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED): MediaItem {
         val m = MediaMetadata.Builder().setTitle(titulo).setSubtitle(sub).setIsBrowsable(true).setIsPlayable(false).setMediaType(tipo)
-        capa?.let { h -> estado.caminhoCapa(h, false)?.let { m.setArtworkUri(Uri.fromFile(File(it))) } }
+        capa?.let { h -> estado.caminhoCapa(h, false)?.let { m.setArtworkUri(app.audiophile.fora.ProvedorCapas.uri(h, false)) } }
         return MediaItem.Builder().setMediaId(id).setMediaMetadata(m.build()).build()
     }
 

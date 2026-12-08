@@ -59,6 +59,9 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
 
+        <!-- R7.14: capas para o Android Auto (só leitura, só capas) -->
+        <provider android:name=".fora.ProvedorCapas" android:authorities="app.audiophile.capas" android:exported="true" />
+
         <!-- ações do Tasker (e do Locale) -->
         <activity android:name=".fora.ConfigTocar" android:exported="true" android:label="@string/tasker_tocar" android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
