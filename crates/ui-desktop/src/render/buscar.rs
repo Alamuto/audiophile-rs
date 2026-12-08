@@ -67,7 +67,7 @@ impl Casca {
                 Acao::Ir(Tela::Descobrir),
             ),
             (
-                crate::descobrir_ui::SALVOS.into(),
+                i18n::tr(crate::descobrir_ui::SALVOS).into(),
                 if n_salvos > 0 { crate::listas::plural_faixas(n_salvos) } else { tr!("Salve no Descobrir").into() },
                 "bookmark",
                 match salvos {

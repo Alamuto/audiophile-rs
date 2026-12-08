@@ -492,6 +492,8 @@ pub struct Casca {
     /// Último redesenho pedido só por posição (o player avisa a 10 Hz; a barra se interpola).
     pos_redesenho: Instant,
     pub demo: Option<(Instant, usize)>,
+    /// `--estresse`: o roteiro do `--demo` em volta sem fim (R7.15, caça a vazamentos)
+    pub estresse: Option<u32>,
 
     // coleção (R2.3)
     pub colecao: Option<Arc<Colecao>>,
@@ -914,6 +916,7 @@ impl Casca {
             sessao_mudou: false,
             pos_redesenho: Instant::now(),
             demo: None,
+            estresse: None,
             colecao: None,
             colecao_ms: None,
             carregando: false,

@@ -521,7 +521,7 @@ impl Casca {
         let c = self.colecao.as_ref()?;
         let a = c.albuns.get(ai)?;
         let pasta = PathBuf::from(&c.faixas[*a.faixas.first()?].caminho).parent()?.to_path_buf();
-        let artista = if a.artista.eq_ignore_ascii_case("Vários artistas") {
+        let artista = if a.artista.eq_ignore_ascii_case(core_library::colecao::varios_artistas()) {
             ""
         } else {
             a.artista.as_str()
@@ -767,7 +767,7 @@ impl Casca {
         use crate::listas::ItemSuspenso;
         let Some(c) = self.colecao.clone() else { return };
         let album_da_faixa = |id: i64| self.por_id.get(&id).map(|&fi| c.faixas[fi].album_idx);
-        let valido = |a: &str| !a.is_empty() && !a.eq_ignore_ascii_case("Vários artistas");
+        let valido = |a: &str| !a.is_empty() && !a.eq_ignore_ascii_case(core_library::colecao::varios_artistas());
         let mut itens = Vec::new();
         match alvo {
             AlvoEsteira::Faixa(id) => {

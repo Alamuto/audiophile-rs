@@ -61,23 +61,23 @@ impl Campo {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Campo::Titulo => "Título",
-            Campo::Artista => "Artista",
-            Campo::ArtistaAlbum => "Artista do álbum",
-            Campo::Album => "Álbum",
-            Campo::Genero => "Gênero",
-            Campo::Ano => "Ano",
-            Campo::Nota => "Estrelas",
-            Campo::Amada => "Amei",
-            Campo::TocadaVezes => "Vezes tocada",
-            Campo::TocadaEm => "Tocada pela última vez",
-            Campo::AdicionadaEm => "Adicionada",
-            Campo::Duracao => "Duração",
-            Campo::Formato => "Formato",
-            Campo::Bits => "Bits",
-            Campo::Taxa => "Taxa (kHz)",
-            Campo::Kbps => "Kbps",
-            Campo::Caminho => "Caminho",
+            Campo::Titulo => i18n::tr!("Título"),
+            Campo::Artista => i18n::tr!("Artista"),
+            Campo::ArtistaAlbum => i18n::tr!("Artista do álbum"),
+            Campo::Album => i18n::tr!("Álbum"),
+            Campo::Genero => i18n::tr!("Gênero"),
+            Campo::Ano => i18n::tr!("Ano"),
+            Campo::Nota => i18n::tr!("Estrelas"),
+            Campo::Amada => i18n::tr!("Amei"),
+            Campo::TocadaVezes => i18n::tr!("Vezes tocada"),
+            Campo::TocadaEm => i18n::tr!("Tocada pela última vez"),
+            Campo::AdicionadaEm => i18n::tr!("Adicionada"),
+            Campo::Duracao => i18n::tr!("Duração"),
+            Campo::Formato => i18n::tr!("Formato"),
+            Campo::Bits => i18n::tr!("Bits"),
+            Campo::Taxa => i18n::tr!("Taxa (kHz)"),
+            Campo::Kbps => i18n::tr!("Kbps"),
+            Campo::Caminho => i18n::tr!("Caminho"),
         }
     }
 
@@ -141,16 +141,16 @@ pub enum Op {
 impl Op {
     pub fn nome(self) -> &'static str {
         match self {
-            Op::Contem => "contém",
-            Op::NaoContem => "não contém",
-            Op::E => "é",
-            Op::NaoE => "não é",
-            Op::ComecaCom => "começa com",
-            Op::TerminaCom => "termina com",
-            Op::Maior => "maior que",
-            Op::Menor => "menor que",
-            Op::NosUltimos => "nos últimos (dias)",
-            Op::NaoNosUltimos => "não nos últimos (dias)",
+            Op::Contem => i18n::tr!("contém"),
+            Op::NaoContem => i18n::tr!("não contém"),
+            Op::E => i18n::tr!("é"),
+            Op::NaoE => i18n::tr!("não é"),
+            Op::ComecaCom => i18n::tr!("começa com"),
+            Op::TerminaCom => i18n::tr!("termina com"),
+            Op::Maior => i18n::tr!("maior que"),
+            Op::Menor => i18n::tr!("menor que"),
+            Op::NosUltimos => i18n::tr!("nos últimos (dias)"),
+            Op::NaoNosUltimos => i18n::tr!("não nos últimos (dias)"),
         }
     }
 }
@@ -207,16 +207,16 @@ impl Ordem {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Ordem::Aleatoria => "Aleatória",
-            Ordem::Titulo => "Título",
-            Ordem::Artista => "Artista",
-            Ordem::Album => "Álbum",
-            Ordem::Ano => "Ano",
-            Ordem::AdicionadaEm => "Adicionada",
-            Ordem::TocadaVezes => "Vezes tocada",
-            Ordem::TocadaEm => "Tocada pela última vez",
-            Ordem::Nota => "Estrelas",
-            Ordem::Duracao => "Duração",
+            Ordem::Aleatoria => i18n::tr!("Aleatória"),
+            Ordem::Titulo => i18n::tr!("Título"),
+            Ordem::Artista => i18n::tr!("Artista"),
+            Ordem::Album => i18n::tr!("Álbum"),
+            Ordem::Ano => i18n::tr!("Ano"),
+            Ordem::AdicionadaEm => i18n::tr!("Adicionada"),
+            Ordem::TocadaVezes => i18n::tr!("Vezes tocada"),
+            Ordem::TocadaEm => i18n::tr!("Tocada pela última vez"),
+            Ordem::Nota => i18n::tr!("Estrelas"),
+            Ordem::Duracao => i18n::tr!("Duração"),
         }
     }
 }

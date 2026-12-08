@@ -97,31 +97,31 @@ fn khz(taxa: u32) -> String {
 }
 
 impl Etapa {
-    /// Texto curto em português, para a interface e a linha de comando.
+    /// Texto curto no idioma da interface (português na linha de comando).
     pub fn rotulo(&self) -> String {
         match self {
             Etapa::Fonte { taxa, bits, canais } => {
-                let b = bits.map(|b| format!("{b} bits ")).unwrap_or_default();
-                format!("arquivo {b}{} kHz, {canais} canais", khz(*taxa))
+                let b = bits.map(|b| i18n::trf!("{b} bits", b = b) + " ").unwrap_or_default();
+                i18n::trf!("arquivo {b}{k} kHz, {canais} canais", b = b, k = khz(*taxa), canais = canais)
             }
             Etapa::ReplayGain { db } => format!("ReplayGain {db:+.1} dB").replace('.', ","),
-            Etapa::Canais { de, para } => format!("canais {de} → {para}"),
-            Etapa::Reamostragem { de, para } => format!("reamostragem {} → {} kHz", khz(*de), khz(*para)),
+            Etapa::Canais { de, para } => i18n::trf!("canais {de} → {para}", de = de, para = para),
+            Etapa::Reamostragem { de, para } => i18n::trf!("reamostragem {de} → {para} kHz", de = khz(*de), para = khz(*para)),
             Etapa::Crossfade { segundos } => format!("crossfade {segundos:.1} s").replace('.', ","),
-            Etapa::Equalizador => "equalizador".into(),
-            Etapa::Volume { porcento } => format!("volume {porcento}%"),
-            Etapa::Dither { bits } => format!("dither TPDF para {bits} bits"),
+            Etapa::Equalizador => i18n::tr!("equalizador").into(),
+            Etapa::Volume { porcento } => i18n::trf!("volume {porcento}%", porcento = porcento),
+            Etapa::Dither { bits } => i18n::trf!("dither TPDF para {bits} bits", bits = bits),
             Etapa::Saida { formato } => {
                 let modo = if formato.exclusivo {
-                    "exclusivo"
+                    i18n::tr!("exclusivo")
                 } else {
-                    "compartilhado"
+                    i18n::tr!("compartilhado")
                 };
                 let a = match formato.amostra {
-                    TipoAmostra::F32 => "32 bits flutuante".to_owned(),
+                    TipoAmostra::F32 => i18n::tr!("32 bits flutuante").to_owned(),
                     TipoAmostra::Int { bits, .. } => format!("{bits} bits"),
                 };
-                format!("saída {modo} {} kHz {a}", khz(formato.taxa))
+                i18n::trf!("saída {modo} {k} kHz {a}", modo = modo, k = khz(formato.taxa), a = a)
             }
         }
     }

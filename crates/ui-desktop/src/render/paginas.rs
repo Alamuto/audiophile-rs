@@ -8,7 +8,7 @@ use std::rc::Rc;
 
 use core_library::colecao::TipoArtista;
 use crate::paginas_ui::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
-use core_library::colecao::ARTISTA_DESCONHECIDO;
+
 
 /// Uma aba sublinhada: o rótulo, um ícone opcional e uma contagem opcional.
 pub(super) struct AbaSub {
@@ -129,7 +129,7 @@ impl Casca {
     pub(super) fn detalhe_artista(&mut self, tipo_a: TipoArtista, ai: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let Some(c) = self.colecao.clone() else { return div() };
         let Some(a) = c.artistas(tipo_a).get(ai) else { return div() };
-        let nome = if a.nome.is_empty() { ARTISTA_DESCONHECIDO.to_owned() } else { a.nome.clone() };
+        let nome = if a.nome.is_empty() { core_library::colecao::artista_desconhecido().to_owned() } else { a.nome.clone() };
         let Some(pg) = self.pagina_do_artista(&a.nome) else { return div() };
         let voltar = self.botao_voltar(Tela::Artistas.nome(), v, cx);
         let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();

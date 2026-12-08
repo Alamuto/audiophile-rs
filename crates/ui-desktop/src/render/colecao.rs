@@ -6,7 +6,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 use core_library::colecao::{
-    ALBUM_DESCONHECIDO, ARTISTA_DESCONHECIDO, ColunaFaixa, GENERO_DESCONHECIDO, OrdemAlbum, TipoArtista, nome_da_pasta,
+    ColunaFaixa, OrdemAlbum, TipoArtista, nome_da_pasta,
 };
 use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 
@@ -888,7 +888,7 @@ impl Casca {
 
         // R7.7: duas colunas quando cabe (a lista à esquerda; capa, título, gêneros e ações à direita)
         let duas = largura >= 940.0;
-        let rotulo = if a.titulo == ALBUM_DESCONHECIDO {
+        let rotulo = if a.titulo == core_library::colecao::album_desconhecido() {
             tr!("FAIXAS SEM ÁLBUM")
         } else {
             match core_library::artista::lancamento(&c, ai) {
@@ -1465,7 +1465,7 @@ impl Casca {
         };
         let a = &c.artistas(tipo_a)[ai];
         let nome = if a.nome.is_empty() {
-            ARTISTA_DESCONHECIDO.to_owned()
+            core_library::colecao::artista_desconhecido().to_owned()
         } else {
             a.nome.clone()
         };
@@ -1594,7 +1594,7 @@ impl Casca {
         };
         let g = &c.generos[gi];
         let nome = if g.nome.is_empty() {
-            GENERO_DESCONHECIDO.to_owned()
+            core_library::colecao::genero_desconhecido().to_owned()
         } else {
             g.nome.clone()
         };
@@ -1668,7 +1668,7 @@ impl Casca {
             return div();
         };
         let nome = if g.nome.is_empty() {
-            GENERO_DESCONHECIDO.to_owned()
+            core_library::colecao::genero_desconhecido().to_owned()
         } else {
             g.nome.clone()
         };

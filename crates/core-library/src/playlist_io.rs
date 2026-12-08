@@ -36,11 +36,11 @@ impl Formato {
 
     pub fn nome(self) -> &'static str {
         match self {
-            Formato::M3u8 => "M3U8 (players e celular)",
-            Formato::Xspf => "XSPF (VLC, padrão aberto)",
-            Formato::Csv => "CSV (planilha)",
-            Formato::Json => "JSON",
-            Formato::Txt => "Texto (artista - título)",
+            Formato::M3u8 => i18n::tr!("M3U8 (players e celular)"),
+            Formato::Xspf => i18n::tr!("XSPF (VLC, padrão aberto)"),
+            Formato::Csv => i18n::tr!("CSV (planilha)"),
+            Formato::Json => i18n::tr!("JSON"),
+            Formato::Txt => i18n::tr!("Texto (artista - título)"),
         }
     }
 

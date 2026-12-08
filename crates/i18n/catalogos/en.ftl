@@ -357,10 +357,6 @@ t-6e933dea = Alphabetical
 # tr: Create one and add tracks from the actions sheet
 t-1be1501d = Create one and add tracks from the actions sheet
 
-# pt: Mais tocados
-# tr: Most played
-t-e56c08ea = Most played
-
 # pt: Ordenar
 # tr: Sort
 t-bdf6bc5c = Sort
@@ -836,10 +832,6 @@ t-d27f34aa = Nothing to discover here
 # pt: Salva em {p}
 # tr: Saved to {p}
 t-f51479ca = Saved to { $p }
-
-# pt: Salvos
-# tr: Saved
-t-497cef9d = Saved
 
 # pt: Tirada de {p}
 # tr: Removed from {p}
@@ -1697,6 +1689,226 @@ t-fab2e06f = seen { $q }
 # tr: you are {u}
 t-d1662fd5 = you are { $u }
 
+# pt: 32 bits flutuante
+# tr: 32-bit float
+t-88a851e2 = 32-bit float
+
+# pt: arquivo {b}{k} kHz, {canais} canais
+# tr: file {b}{k} kHz, {canais} channels
+t-7db78776 = file { $b }{ $k } kHz, { $canais } channels
+
+# pt: canais {de} → {para}
+# tr: channels {de} → {para}
+t-c5dd256f = channels { $de } → { $para }
+
+# pt: compartilhado
+# tr: shared
+t-c7e80b4c = shared
+
+# pt: dither TPDF para {bits} bits
+# tr: TPDF dither to {bits} bits
+t-5cc9c785 = TPDF dither to { $bits } bits
+
+# pt: equalizador
+# tr: equalizer
+t-60ba719c = equalizer
+
+# pt: exclusivo
+# tr: exclusive
+t-020f3869 = exclusive
+
+# pt: reamostragem {de} → {para} kHz
+# tr: resampling {de} → {para} kHz
+t-2b413994 = resampling { $de } → { $para } kHz
+
+# pt: saída {modo} {k} kHz {a}
+# tr: output {modo} {k} kHz {a}
+t-787172f4 = output { $modo } { $k } kHz { $a }
+
+# pt: volume {porcento}%
+# tr: volume {porcento}%
+t-883f873c = volume { $porcento }%
+
+# pt: {b} bits
+# tr: {b} bits
+t-c2d56e21 = { $b } bits
+
+# pt: A a Z
+# tr: A to Z
+t-863a9075 = A to Z
+
+# pt: Adicionados há pouco
+# tr: Recently added
+t-996ba78f = Recently added
+
+# pt: Artista
+# tr: Artist
+t-56156f4d = Artist
+
+# pt: Artista desconhecido
+# tr: Unknown artist
+t-ed2b235d = Unknown artist
+
+# pt: Gênero desconhecido
+# tr: Unknown genre
+t-4ea437dd = Unknown genre
+
+# pt: Mais antigos
+# tr: Oldest
+t-c3232078 = Oldest
+
+# pt: Mais novos
+# tr: Newest
+t-db1c2cce = Newest
+
+# pt: Mais tocados
+# tr: Most played
+t-e56c08ea = Most played
+
+# pt: Tocados há pouco
+# tr: Recently played
+t-ca891da4 = Recently played
+
+# pt: Vários artistas
+# tr: Various artists
+t-f0a14125 = Various artists
+
+# pt: Z a A
+# tr: Z to A
+t-73af7e05 = Z to A
+
+# pt: Álbum desconhecido
+# tr: Unknown album
+t-a6b1bad1 = Unknown album
+
+# pt: Adicionada
+# tr: Added
+t-59d51f76 = Added
+
+# pt: Aleatória
+# tr: Random
+t-100ec4ec = Random
+
+# pt: Amei
+# tr: Loved
+t-b9b39c91 = Loved
+
+# pt: Ano
+# tr: Year
+t-78b5f84b = Year
+
+# pt: Artista do álbum
+# tr: Album artist
+t-6148c616 = Album artist
+
+# pt: Bits
+# tr: Bits
+t-0bbc2f99 = Bits
+
+# pt: Caminho
+# tr: Path
+t-34be7cba = Path
+
+# pt: Duração
+# tr: Duration
+t-68e6da54 = Duration
+
+# pt: Estrelas
+# tr: Stars
+t-d2ae1b52 = Stars
+
+# pt: Formato
+# tr: Format
+t-a0a19aa7 = Format
+
+# pt: Gênero
+# tr: Genre
+t-d89890cd = Genre
+
+# pt: Kbps
+# tr: Kbps
+t-5df19db1 = Kbps
+
+# pt: Taxa (kHz)
+# tr: Rate (kHz)
+t-6d627953 = Rate (kHz)
+
+# pt: Tocada pela última vez
+# tr: Last played
+t-c5e65176 = Last played
+
+# pt: Título
+# tr: Title
+t-f0dabef5 = Title
+
+# pt: Vezes tocada
+# tr: Play count
+t-b03495cc = Play count
+
+# pt: começa com
+# tr: starts with
+t-3ca1e87b = starts with
+
+# pt: contém
+# tr: contains
+t-420ce1bc = contains
+
+# pt: maior que
+# tr: greater than
+t-bd6713fe = greater than
+
+# pt: menor que
+# tr: less than
+t-7f130c97 = less than
+
+# pt: nos últimos (dias)
+# tr: in the last (days)
+t-c9e7866e = in the last (days)
+
+# pt: não contém
+# tr: doesn't contain
+t-84c65717 = doesn't contain
+
+# pt: não nos últimos (dias)
+# tr: not in the last (days)
+t-a17b44c9 = not in the last (days)
+
+# pt: não é
+# tr: is not
+t-77cb70b0 = is not
+
+# pt: termina com
+# tr: ends with
+t-2284c6be = ends with
+
+# pt: Álbum
+# tr: Album
+t-589fe421 = Album
+
+# pt: é
+# tr: is
+t-1e9de8c1 = is
+
+# pt: CSV (planilha)
+# tr: CSV (spreadsheet)
+t-2a748119 = CSV (spreadsheet)
+
+# pt: JSON
+# tr: JSON
+t-dfbd7fc3 = JSON
+
+# pt: M3U8 (players e celular)
+# tr: M3U8 (players and phone)
+t-f43456ca = M3U8 (players and phone)
+
+# pt: Texto (artista - título)
+# tr: Text (artist - title)
+t-4e4f080d = Text (artist - title)
+
+# pt: XSPF (VLC, padrão aberto)
+# tr: XSPF (VLC, open standard)
+t-4e0ddd6f = XSPF (VLC, open standard)
+
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Couldn't create the Loved list: {e}
 t-17cdc99a = Couldn't create the Loved list: { $e }
@@ -2457,10 +2669,6 @@ t-e069843a = Add to collection
 # tr: Alt+
 t-b2f68f75 = Alt+
 
-# pt: Amei
-# tr: Loved
-t-b9b39c91 = Loved
-
 # pt: Anterior
 # tr: Previous
 t-7f5df705 = Previous
@@ -2816,6 +3024,10 @@ t-37d7b70d = End of the feed: pick another genre to keep going
 # pt: Não deu para criar a lista Salvos: {e}
 # tr: Couldn't create the Saved list: {e}
 t-65a603f6 = Couldn't create the Saved list: { $e }
+
+# pt: Salvos
+# tr: Saved
+t-497cef9d = Saved
 
 # pt: Tirada dos Salvos
 # tr: Removed from Saved
@@ -3421,10 +3633,6 @@ t-50f226a9 = Shuffle (Ctrl S)
 # tr: Previous (Ctrl ←)
 t-f3e832df = Previous (Ctrl ←)
 
-# pt: Artista desconhecido
-# tr: Unknown artist
-t-ed2b235d = Unknown artist
-
 # pt: Bit-perfect
 # tr: Bit-perfect
 t-b59d2a40 = Bit-perfect
@@ -3524,6 +3732,18 @@ t-0e16276b = Play (Space)
 # pt: Voltar
 # tr: Back
 t-f730f279 = Back
+
+# pt: abrir
+# tr: open
+t-b465fa73 = open
+
+# pt: fechar
+# tr: close
+t-4dc93f40 = close
+
+# pt: navegar
+# tr: navigate
+t-1bfc58e5 = navigate
 
 # pt: 12 meses
 # tr: 12 months
@@ -3961,10 +4181,6 @@ t-e50d879c = Play the whole track
 # tr: See all
 t-90798938 = See all
 
-# pt: Álbum
-# tr: Album
-t-589fe421 = Album
-
 # pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
 # tr: ↑ ↓ or the mouse wheel switch · S saves · Enter plays the whole track · Space pauses
 t-f0b0b60a = ↑ ↓ or the mouse wheel switch · S saves · Enter plays the whole track · Space pauses
@@ -3985,21 +4201,9 @@ t-b91b42cd = ARTIST
 # tr: AUSTRALIA
 t-f1ffdfac = AUSTRALIA
 
-# pt: Adicionada
-# tr: Added
-t-59d51f76 = Added
-
 # pt: Aleatório
 # tr: Shuffle
 t-160ece5e = Shuffle
-
-# pt: Ano
-# tr: Year
-t-78b5f84b = Year
-
-# pt: Artista
-# tr: Artist
-t-56156f4d = Artist
 
 # pt: BRASIL
 # tr: BRAZIL
@@ -4072,10 +4276,6 @@ t-593e42d4 = UNITED STATES
 # pt: Escolher pastas
 # tr: Choose folders
 t-62fa6500 = Choose folders
-
-# pt: Estrelas
-# tr: Stars
-t-d2ae1b52 = Stars
 
 # pt: FAIXAS SEM ÁLBUM
 # tr: TRACKS WITHOUT AN ALBUM
@@ -4232,10 +4432,6 @@ t-71065778 = Plays
 # pt: Tocar pasta
 # tr: Play folder
 t-851585e5 = Play folder
-
-# pt: Título
-# tr: Title
-t-f0dabef5 = Title
 
 # pt: Wikipédia
 # tr: Wikipedia
@@ -4768,10 +4964,6 @@ t-1140ff87 = Make your own
 # pt: Fechar para a área de notificação
 # tr: Close to the notification area
 t-3b91c2d6 = Close to the notification area
-
-# pt: Formato
-# tr: Format
-t-a0a19aa7 = Format
 
 # pt: Fotos e resumos dos artistas
 # tr: Artist photos and bios
@@ -5825,10 +6017,6 @@ t-a441b637 = Move down
 # tr: From your favorite genre, the least played
 t-a2c93627 = From your favorite genre, the least played
 
-# pt: Gênero
-# tr: Genre
-t-d89890cd = Genre
-
 # pt: Mostrar no Início
 # tr: Show on Home
 t-dc0629e2 = Show on Home
@@ -6000,10 +6188,6 @@ t-cd8f4932 = Back to the full window
 # pt: Arquivo
 # tr: File
 t-e7d400cc = File
-
-# pt: Artista do álbum
-# tr: Album artist
-t-6148c616 = Album artist
 
 # pt: CHEGOU POR ÚLTIMO
 # tr: LATEST ARRIVAL
@@ -6425,13 +6609,33 @@ t-7c09810f = up to { $a0 } { $a1 }
 # tr: of the rules:
 t-a417e6bd = of the rules:
 
+# pt: decrescente
+# tr: descending
+t-5ec59cf0 = descending
+
+# pt: e
+# tr: and
+t-e00c22e0 = and
+
 # pt: não
 # tr: no
 t-7c7572e0 = no
 
+# pt: ordem: {ordem}{desc}
+# tr: order: {ordem}{desc}
+t-073c76b6 = order: { $ordem }{ $desc }
+
+# pt: ou
+# tr: or
+t-5c3427f1 = or
+
 # pt: qualquer uma
 # tr: any
 t-0a9113d2 = any
+
+# pt: sem {campo}
+# tr: no {campo}
+t-0384a310 = no { $campo }
 
 # pt: {a0} não {a1} · tirar
 # tr: {a0} not {a1} · remove
@@ -7304,6 +7508,10 @@ t-fab7eb4f = { $a0 } in the last search
 # pt: {a0} · senha guardada neste computador
 # tr: {a0} · password kept on this computer
 t-cd9b5cec = { $a0 } · password kept on this computer
+
+# pt: {arquivos} de {usuarios} em {pastas}
+# tr: {arquivos} from {usuarios} in {pastas}
+t-a55af1c9 = { $arquivos } from { $usuarios } in { $pastas }
 
 # pt: {feitos} terminados
 # tr: {feitos} finished
@@ -8333,6 +8541,10 @@ t-f8638628 = { $a0 } · { $dono }'s private room
 # tr: {online} of {a0} online
 t-35f2f839 = { $online } of { $a0 } online
 
+# pt: {salas} · {conversas} · {online} de {amigos} conectados
+# tr: {salas} · {conversas} · {online} of {amigos} online
+t-9837bebc = { $salas } · { $conversas } · { $online } of { $amigos } online
+
 # pt: A fila está vazia
 # tr: The queue is empty
 t-dd7d8f01 = The queue is empty
@@ -8812,10 +9024,6 @@ t-cf1d1440 = Download finished
 # pt: Downloads
 # tr: Downloads
 t-539307de = Downloads
-
-# pt: Duração
-# tr: Duration
-t-68e6da54 = Duration
 
 # pt: Envios
 # tr: Uploads

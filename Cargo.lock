@@ -1260,6 +1260,7 @@ name = "core-audio"
 version = "0.0.1"
 dependencies = [
  "core-model",
+ "i18n",
  "rustfft",
  "symphonia",
  "symphonia-opus",
@@ -1361,6 +1362,7 @@ dependencies = [
  "blake3",
  "core-model",
  "core-store",
+ "i18n",
  "image",
  "lofty",
  "notify",

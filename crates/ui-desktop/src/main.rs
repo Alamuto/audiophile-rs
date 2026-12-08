@@ -19,6 +19,7 @@
 //!   audiophile-desktop --mini              abre o miniplayer (capturas)
 //!   audiophile-desktop --mini-trocar       idem, e troca o formato 2 s depois
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
+//!   audiophile-desktop --estresse          o mesmo roteiro em volta sem fim, trocando de faixa e buscando
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -108,6 +109,7 @@ fn main() {
     let busca = arg("--buscar");
     let paleta = tem("--paleta") || busca.is_some();
     let demo = tem("--demo");
+    let estresse = tem("--estresse");
     let tocar = tem("--tocar");
     let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
     let filtro = arg("--filtro");
@@ -167,8 +169,11 @@ fn main() {
                         me.papeis_para = me.papeis_de;
                         me.modo_tema = m;
                     }
-                    if demo {
+                    if demo || estresse {
                         me.demo = Some((Instant::now(), 0));
+                    }
+                    if estresse {
+                        me.estresse = Some(0);
                     }
                     window.focus(&me.foco, cx);
                     if let Some(q) = &filtro {

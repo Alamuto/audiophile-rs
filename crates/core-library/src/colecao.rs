@@ -14,10 +14,25 @@ use core_store::{LinhaColecao, dobrar};
 use crate::agrupar::separar_artistas;
 use crate::delimitado::de_delimitado;
 
-pub const ALBUM_DESCONHECIDO: &str = "Álbum desconhecido";
-pub const ARTISTA_DESCONHECIDO: &str = "Artista desconhecido";
-pub const GENERO_DESCONHECIDO: &str = "Gênero desconhecido";
-pub const VARIOS_ARTISTAS: &str = "Vários artistas";
+pub const ALBUM_DESCONHECIDO: &str = i18n::tr_chave!("Álbum desconhecido");
+pub const ARTISTA_DESCONHECIDO: &str = i18n::tr_chave!("Artista desconhecido");
+pub const GENERO_DESCONHECIDO: &str = i18n::tr_chave!("Gênero desconhecido");
+
+/// Os nomes de reserva no idioma da interface (R7.15). A coleção é montada com eles; quem compara usa
+/// estas funções, não as constantes (que são a chave em português).
+pub fn album_desconhecido() -> &'static str {
+    i18n::tr(ALBUM_DESCONHECIDO)
+}
+pub fn artista_desconhecido() -> &'static str {
+    i18n::tr(ARTISTA_DESCONHECIDO)
+}
+pub fn genero_desconhecido() -> &'static str {
+    i18n::tr(GENERO_DESCONHECIDO)
+}
+pub const VARIOS_ARTISTAS: &str = i18n::tr_chave!("Vários artistas");
+pub fn varios_artistas() -> &'static str {
+    i18n::tr(VARIOS_ARTISTAS)
+}
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Faixa {
@@ -64,7 +79,7 @@ impl Faixa {
 
     pub fn artistas_texto(&self) -> String {
         if self.artistas.is_empty() {
-            ARTISTA_DESCONHECIDO.into()
+            artista_desconhecido().into()
         } else {
             self.artistas.join(", ")
         }
@@ -167,14 +182,14 @@ impl OrdemAlbum {
 
     pub fn nome(self) -> &'static str {
         match self {
-            OrdemAlbum::AZ => "A a Z",
-            OrdemAlbum::ZA => "Z a A",
-            OrdemAlbum::Recentes => "Adicionados há pouco",
-            OrdemAlbum::Artista => "Artista",
-            OrdemAlbum::AnoNovo => "Mais novos",
-            OrdemAlbum::AnoVelho => "Mais antigos",
-            OrdemAlbum::MaisTocados => "Mais tocados",
-            OrdemAlbum::TocadosAgora => "Tocados há pouco",
+            OrdemAlbum::AZ => i18n::tr!("A a Z"),
+            OrdemAlbum::ZA => i18n::tr!("Z a A"),
+            OrdemAlbum::Recentes => i18n::tr!("Adicionados há pouco"),
+            OrdemAlbum::Artista => i18n::tr!("Artista"),
+            OrdemAlbum::AnoNovo => i18n::tr!("Mais novos"),
+            OrdemAlbum::AnoVelho => i18n::tr!("Mais antigos"),
+            OrdemAlbum::MaisTocados => i18n::tr!("Mais tocados"),
+            OrdemAlbum::TocadosAgora => i18n::tr!("Tocados há pouco"),
         }
     }
 
@@ -305,7 +320,7 @@ impl Colecao {
                 albuns.push(Album {
                     chave: chave.clone(),
                     titulo: if f.album.trim().is_empty() {
-                        ALBUM_DESCONHECIDO.into()
+                        album_desconhecido().into()
                     } else {
                         f.album.clone()
                     },
@@ -352,9 +367,9 @@ impl Colecao {
             a.artista = if !artistas_album.is_empty() {
                 artistas_album.join(", ")
             } else if artistas_faixa.len() > 2 {
-                VARIOS_ARTISTAS.into()
+                varios_artistas().into()
             } else if artistas_faixa.is_empty() {
-                ARTISTA_DESCONHECIDO.into()
+                artista_desconhecido().into()
             } else {
                 artistas_faixa.join(", ")
             };
@@ -461,7 +476,7 @@ impl Colecao {
     pub fn ordenar_albuns(&self, v: &mut [usize], ordem: OrdemAlbum) {
         let a = &self.albuns;
         let az = |x: usize, y: usize| {
-            desconhecido_por_ultimo(&a[x].titulo, &a[y].titulo, ALBUM_DESCONHECIDO)
+            desconhecido_por_ultimo(&a[x].titulo, &a[y].titulo, album_desconhecido())
                 .then_with(|| a[x].chave_titulo.cmp(&a[y].chave_titulo))
                 .then_with(|| a[x].chave_artista.cmp(&a[y].chave_artista))
         };
@@ -470,7 +485,7 @@ impl Colecao {
             OrdemAlbum::ZA => v.sort_by(|&x, &y| az(y, x)),
             OrdemAlbum::Recentes => v.sort_by(|&x, &y| a[y].adicionado.cmp(&a[x].adicionado).then_with(|| az(x, y))),
             OrdemAlbum::Artista => v.sort_by(|&x, &y| {
-                desconhecido_por_ultimo(&a[x].artista, &a[y].artista, ARTISTA_DESCONHECIDO)
+                desconhecido_por_ultimo(&a[x].artista, &a[y].artista, artista_desconhecido())
                     .then_with(|| a[x].chave_artista.cmp(&a[y].chave_artista))
                     .then_with(|| a[x].ano.cmp(&a[y].ano))
                     .then_with(|| az(x, y))

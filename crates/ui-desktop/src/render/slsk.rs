@@ -1050,11 +1050,11 @@ impl Casca {
         let resumo = if total == 0 {
             String::new()
         } else if n_arq == total {
-            format!(
-                "{} de {} em {}",
-                plural(total, tr!("arquivo"), tr!("arquivos")),
-                plural(usuarios, tr!("usuário"), tr!("usuários")),
-                plural(n_pastas, tr!("pasta"), tr!("pastas"))
+            trf!(
+                "{arquivos} de {usuarios} em {pastas}",
+                arquivos = plural(total, tr!("arquivo"), tr!("arquivos")),
+                usuarios = plural(usuarios, tr!("usuário"), tr!("usuários")),
+                pastas = plural(n_pastas, tr!("pasta"), tr!("pastas"))
             )
         } else {
             trf!("{a0} de {a1} · {a2}", a0 = formatar_num(n_arq as u64), a1 = formatar_num(total as u64), a2 = plural(n_pastas, tr!("pasta"), tr!("pastas")))

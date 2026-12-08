@@ -1353,7 +1353,7 @@ impl Casca {
                             .gap(px(6.0))
                             .items_center()
                             .child(Self::kbd("↑↓", v))
-                            .child("navegar"),
+                            .child(tr!("navegar")),
                     )
                     .child(
                         div()
@@ -1361,7 +1361,7 @@ impl Casca {
                             .gap(px(6.0))
                             .items_center()
                             .child(Self::kbd(tr!("Enter"), v))
-                            .child("abrir"),
+                            .child(tr!("abrir")),
                     )
                     .child(
                         div()
@@ -1369,7 +1369,7 @@ impl Casca {
                             .gap(px(6.0))
                             .items_center()
                             .child(Self::kbd(tr!("Esc"), v))
-                            .child("fechar"),
+                            .child(tr!("fechar")),
                     ),
             );
         Some(
@@ -1492,6 +1492,20 @@ impl Casca {
                 19 => self.ir(Tela::Artistas),
                 20 => self.ir(Tela::Generos),
                 21 => self.ir(Tela::Pastas),
+                _ if self.estresse.is_some() => {
+                    // R7.15: uma volta a mais; troca de faixa, busca na paleta e recomeça
+                    let n = self.estresse.unwrap_or(0) + 1;
+                    self.estresse = Some(n);
+                    self.player.proxima();
+                    self.abrir_paleta(window, cx);
+                    let q: SharedString = ["a", "jazz", "zz", "the", "ç"][n as usize % 5].into();
+                    self.paleta.update(cx, |s, cx| s.set_value(q, window, cx));
+                    self.atualizar_paleta(cx);
+                    self.fechar_paleta_com(window, cx);
+                    self.quadros.clear();
+                    println!("volta {n}");
+                    self.demo = Some((Instant::now(), 0));
+                }
                 _ => {
                     let m = medir(&self.quadros);
                     if let Some((n, p50, p99, pior)) = m {

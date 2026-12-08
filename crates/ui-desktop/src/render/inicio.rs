@@ -77,7 +77,7 @@ impl Prateleiras {
         }
         let mut ar: Vec<(&str, u64)> = por_artista
             .into_iter()
-            .filter(|(n, _)| !n.trim().is_empty() && !n.eq_ignore_ascii_case("Vários artistas"))
+            .filter(|(n, _)| !n.trim().is_empty() && !n.eq_ignore_ascii_case(core_library::colecao::varios_artistas()))
             .collect();
         ar.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
         p.artistas = ar.into_iter().take(N).map(|(n, _)| n.to_owned()).collect();

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -441,7 +442,8 @@ fun Chave(valor: Boolean, mudar: (Boolean) -> Unit) {
             }
             .padding(4.dp)
     ) {
-        Box(Modifier.padding(start = x).size(20.dp).clip(CircleShape).background(if (valor) LocalPaleta.current.sobreAcento else cores.textMuted))
+        // offset, não padding: a mola passa um pouco de 0 e padding negativo derruba o app (achado no monkey, R7.15)
+        Box(Modifier.offset(x = x).size(20.dp).clip(CircleShape).background(if (valor) LocalPaleta.current.sobreAcento else cores.textMuted))
     }
 }
 

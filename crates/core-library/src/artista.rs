@@ -5,7 +5,7 @@
 //! não é guardada na coleção): até 3 faixas é single, até 6 (e menos de 30 min) é EP; "Vários
 //! artistas" ou palavras de coletânea no título ("Greatest Hits", "Best of"...) fazem uma coletânea.
 
-use crate::colecao::{Colecao, VARIOS_ARTISTAS};
+use crate::colecao::{Colecao, varios_artistas};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Lancamento {
@@ -36,7 +36,7 @@ pub fn lancamento(c: &Colecao, album: usize) -> Lancamento {
     let t: String = a.titulo.to_lowercase().chars().map(|ch| if ch.is_alphanumeric() { ch } else { ' ' }).collect();
     let t = format!(" {} ", t.split_whitespace().collect::<Vec<_>>().join(" "));
     let palavra = |p: &str| t.contains(&format!(" {p} "));
-    if a.artista == VARIOS_ARTISTAS || COLETANEA.iter().any(|p| palavra(p)) {
+    if a.artista == varios_artistas() || COLETANEA.iter().any(|p| palavra(p)) {
         return Lancamento::Coletanea;
     }
     let n = a.faixas.len();

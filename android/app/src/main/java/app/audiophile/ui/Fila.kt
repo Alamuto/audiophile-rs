@@ -127,11 +127,12 @@ fun FolhaFila(c: Colecao) {
                     )
                 }
                 if (primeiro) t.caminhos.getOrNull(t.pos)?.let { cm -> item(key = "agora") { LinhaFila(c, cm, true, null, {}, {}) } }
-                val faixas = if (primeiro) (r.first + 1)..r.last else r
-                items(faixas.toList(), key = { k -> "q$k/${t.caminhos[k]}" }) { k ->
-                    val cm = t.caminhos[k]
+                // a fila pode mudar entre a composição e a medida da lista: índice fora vira linha pulada (monkey, R7.15)
+                val faixas = (if (primeiro) (r.first + 1)..r.last else r).filter { it in t.caminhos.indices }
+                items(faixas, key = { k -> "q$k/${t.caminhos.getOrNull(k)}" }) { k ->
+                    val cm = t.caminhos.getOrNull(k) ?: return@items
                     // arrastar reordena dentro do bloco
-                    val alvoAqui = arrastando?.takeIf { it in faixas }?.let { a -> (a + (dy / alturaPx).roundToInt()).coerceIn(faixas.first, faixas.last) }
+                    val alvoAqui = arrastando?.takeIf { it in faixas }?.let { a -> (a + (dy / alturaPx).roundToInt()).coerceIn(faixas.first(), faixas.last()) }
                     val desloc =
                         when {
                             arrastando == k -> dy
@@ -158,7 +159,7 @@ fun FolhaFila(c: Colecao) {
                                     },
                                     onDragEnd = {
                                         val de = arrastando
-                                        val para = de?.let { (it + (dy / alturaPx).roundToInt()).coerceIn(faixas.first, faixas.last) }
+                                        val para = de?.let { (it + (dy / alturaPx).roundToInt()).coerceIn(faixas.first(), faixas.last()) }
                                         arrastando = null
                                         dy = 0f
                                         view.tato(Tato.Soltar)

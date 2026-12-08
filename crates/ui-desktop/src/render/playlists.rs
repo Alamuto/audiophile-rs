@@ -69,26 +69,26 @@ fn resumo_regras(r: &Regras) -> String {
                 if x.valor.trim().eq_ignore_ascii_case("sim") {
                     x.campo.nome().to_owned()
                 } else {
-                    format!("sem {}", x.campo.nome().to_lowercase())
+                    trf!("sem {campo}", campo = x.campo.nome().to_lowercase())
                 }
             }
             _ => format!("{} {} {}", x.campo.nome(), x.op.nome(), x.valor),
         })
         .collect();
     if partes.len() > 1 {
-        let junta = if r.todas { " e " } else { " ou " };
-        partes = vec![partes.join(junta)];
+        let junta = format!(" {} ", if r.todas { tr!("e") } else { tr!("ou") });
+        partes = vec![partes.join(&junta)];
     }
     if partes.is_empty() {
         partes.push(tr!("Todas as faixas").into());
     }
-    partes.push(format!(
-        "ordem: {}{}",
-        r.ordem.nome().to_lowercase(),
-        if r.decrescente && r.ordem != Ordem::Aleatoria {
-            " (decrescente)"
+    partes.push(trf!(
+        "ordem: {ordem}{desc}",
+        ordem = r.ordem.nome().to_lowercase(),
+        desc = if r.decrescente && r.ordem != Ordem::Aleatoria {
+            format!(" ({})", tr!("decrescente"))
         } else {
-            ""
+            String::new()
         }
     ));
     if let Some(lim) = r.limite {

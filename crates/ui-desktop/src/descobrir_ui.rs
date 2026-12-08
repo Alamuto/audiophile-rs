@@ -19,7 +19,7 @@ use crate::app::{Acao, Casca, Tela};
 /// Quanto dura uma prévia antes de passar para a próxima.
 pub const PREVIA: Duration = Duration::from_secs(30);
 /// Nome da playlist das faixas salvas no Descobrir.
-pub const SALVOS: &str = "Salvos";
+pub const SALVOS: &str = tr_chave!("Salvos");
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoDescobrir {

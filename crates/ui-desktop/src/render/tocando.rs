@@ -1513,7 +1513,7 @@ impl Casca {
             if let Some(a) = m
                 .artista
                 .clone()
-                .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case("Vários artistas"))
+                .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case(core_library::colecao::varios_artistas()))
             {
                 let rotulo = trf!("Álbuns que faltam de {a}", a = a);
                 ir("disc-3", &rotulo, Acao::AlbunsQueFaltam(a), &mut itens);

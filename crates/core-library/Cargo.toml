@@ -10,6 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+i18n = { path = "../i18n" }
 core-model = { path = "../core-model" }
 core-store = { path = "../core-store" }
 lofty = "0.25"

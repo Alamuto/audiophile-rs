@@ -73,12 +73,12 @@ impl Casca {
             .iter()
             .filter(|a| self.social.status.get(&a.nome).is_some_and(|s| *s != 0))
             .count();
-        let sub = format!(
-            "{} · {} · {} de {} conectados",
-            plural(self.social.salas.len(), tr!("sala aberta"), tr!("salas abertas")),
-            plural(self.social.privadas.len(), tr!("conversa"), tr!("conversas")),
-            online,
-            plural(cfg.amigos.len(), tr!("amigo"), tr!("amigos")),
+        let sub = trf!(
+            "{salas} · {conversas} · {online} de {amigos} conectados",
+            salas = plural(self.social.salas.len(), tr!("sala aberta"), tr!("salas abertas")),
+            conversas = plural(self.social.privadas.len(), tr!("conversa"), tr!("conversas")),
+            online = online,
+            amigos = plural(cfg.amigos.len(), tr!("amigo"), tr!("amigos")),
         );
         let topo = self.topo_slsk(tr!("Comunidade"), Some(sub), p, v, cx);
         if sem_conta && !demo {
