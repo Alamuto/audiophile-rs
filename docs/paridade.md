@@ -73,7 +73,7 @@ o que foi marcado.
 
 | ID | Tipo | Item | Fase | Estado | Nota |
 |---|---|---|---|---|---|
-| `DOP-language` | configuração | `language` | R2 | feita | R7.12: PT-BR e inglês (Fluent, troca na hora, os dois apps); os 25 idiomas do Dopamine aguardam o questionário 38 |
+| `DOP-language` | configuração | `language` | R2 | feita | R7.12: PT-BR e inglês (Fluent, troca na hora, os dois apps); R8.10: os outros 23 do Dopamine traduzidos por máquina, marcados "a revisar" (árabe, persa e hebraico só no celular; questionário R8 11) |
 | `DOP-checkforupdates` | configuração | `checkForUpdates` | R8 | feita | R8.8: Configurações › Sistema › "Procurar versões novas ao abrir" (`[atualizacoes] verificar`); a migração traz o valor do Dopamine |
 | `DOP-checkforupdatesincludesprereleases` | configuração | `checkForUpdatesIncludesPreReleases` | R8 | feita | R8.8: "Incluir pré-lançamentos" (`[atualizacoes] pre_lancamentos`); a migração traz o valor |
 | `DOP-usesystemtitlebar` | configuração | `useSystemTitleBar` | R2 | feita | interface.barra_do_sistema (Aparência > Tema), vale ao reabrir |

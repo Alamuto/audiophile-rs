@@ -261,6 +261,7 @@ fn config_hub(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
     if let Some(v) = b("enabled") {
         let pronta = !a.config.esteira.colecao.as_os_str().is_empty() && !a.config.esteira.prontos.as_os_str().is_empty();
         campo!(a, "hub.enabled", esteira.ligada, v && pronta);
+        tratadas.push("enabled");
     }
     if let Some(v) = s("bitrate") {
         campo!(a, "hub.bitrate", esteira.taxa_opus, v);

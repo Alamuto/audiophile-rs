@@ -5,7 +5,9 @@ Cada pergunta tem a opção recomendada marcada com ★. Responder "aceito" vale
 ## A. O que muda no seu PC de verdade
 
 1. **Aplicar a migração no seu perfil real** (`audiophile migrar aplicar`, com o app novo fechado). A simulação
-   no real dá 42 importados, 5 juntados, 0 falhas; numa cópia, aplicar e desfazer voltaram byte a byte.
+   no real (09/12) dá 44 importados, 5 juntados, 198 já tinha, 74 absorvidos, 140 descartados (cada um com o
+   motivo), 0 falhas. Numa cópia do seu perfil: aplicar, simular de novo (nada mais a trazer: o uso não soma
+   duas vezes) e desfazer devolveram as 30 tabelas do banco idênticas.
    - a) ★ Eu aplico no fecho da R8 (R8.11), com o ponto de volta guardado.
    - b) Você aplica quando quiser, pelo assistente do PC.
 2. **A troca** (`migrar trocar confirmar`): o Nicotine+ para de entrar sozinho, o app novo inicia com o Windows no

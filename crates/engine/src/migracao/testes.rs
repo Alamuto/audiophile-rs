@@ -102,7 +102,7 @@ fn hub(raiz: &Path) {
          INSERT INTO devices VALUES ('celular');",
     )
     .unwrap();
-    std::fs::write(d.join("config.json"), r#"{"bitrate": "192k", "flacs_dir": "D:\\flacs", "api_port": 1}"#).unwrap();
+    std::fs::write(d.join("config.json"), r#"{"bitrate": "192k", "flacs_dir": "D:\\flacs", "api_port": 1, "enabled": true}"#).unwrap();
     let casa = raiz.join("casa");
     std::fs::create_dir_all(&casa).unwrap();
     std::fs::write(
@@ -167,6 +167,11 @@ fn simular_aplicar_e_desfazer() {
     let s = simular(&locais, &o).unwrap();
     assert!(s.simulacao);
     assert_eq!(s.falhas(), 0, "{}", s.texto());
+    // cada coisa aparece uma vez só no relatório (o "enabled" do hub saía como "já tinha" e "descartado")
+    let mut vistos = std::collections::HashSet::new();
+    for i in &s.itens {
+        assert!(vistos.insert((i.origem.clone(), i.area.clone(), i.nome.clone())), "repetido: {} {}", i.area, i.nome);
+    }
     assert_eq!(std::fs::read(&locais.config).unwrap(), antes_cfg);
     assert_eq!(uso(&locais, &faixa), antes);
     assert!(!locais.credenciais().exists());
