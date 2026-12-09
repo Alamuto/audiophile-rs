@@ -51,6 +51,8 @@ impl Casca {
         if self.hwnd != 0 {
             sistema::vigiar_janela(self.hwnd, tx.clone());
         }
+        // R9: "Abrir com" e abrir de novo chegam aqui pela outra cópia
+        crate::instancia::ouvir(tx.clone());
         sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
 
         self.sistema = Some(Sistema::iniciar(&OpcoesSistema::de(&cfg.sistema), tx));
@@ -180,6 +182,13 @@ impl Casca {
                     sistema::mostrar(self.hwnd);
                 }
             }
+            ComandoSistema::Abrir(p) => {
+                self.preparar_arquivo(&p, 0.0);
+                self.player.tocar();
+                if self.hwnd != 0 {
+                    sistema::mostrar(self.hwnd);
+                }
+            }
             ComandoSistema::AlternarJanela => {
                 if self.hwnd != 0 {
                     if sistema::visivel(self.hwnd) {
@@ -190,6 +199,7 @@ impl Casca {
                 }
             }
             ComandoSistema::Sair => {
+                crate::instancia::largar(&self.motor.locais().dados);
                 self.salvar();
                 self.motor.sinal(Sinal::Parou);
                 cx.quit();

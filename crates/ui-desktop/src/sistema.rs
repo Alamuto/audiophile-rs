@@ -31,6 +31,8 @@ pub enum ComandoSistema {
     AtalhosOcupados(Vec<String>),
     /// Clicaram numa notificação do Windows: o alvo que ela levava ("privada:nome", "sala:nome", ...).
     Aviso(String),
+    /// Outra cópia do app recebeu um arquivo ("Abrir com"): toca aqui, com a pasta dele na fila.
+    Abrir(std::path::PathBuf),
 }
 
 /// Texto seguro dentro do XML da notificação.

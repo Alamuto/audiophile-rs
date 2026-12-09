@@ -58,6 +58,7 @@ mod sistema;
 mod slsk_cfg;
 mod slsk_ui;
 mod social_ui;
+mod instancia;
 mod sons;
 mod tokens;
 
@@ -126,6 +127,21 @@ fn main() {
         }
         migrar(&locais, &cmd)
     });
+    // R9 (questionário R8, 8a): uma janela por perfil. Com o app aberto, abrir um arquivo manda o arquivo
+    // para ela e abrir o app de novo traz a janela; esta cópia fecha. Quem espera a outra fechar (migração,
+    // atualização) não entra nisso.
+    let solto = std::env::args().skip(1).find(|x| {
+        !x.starts_with("--") && { let p = std::path::Path::new(x); p.is_file() && core_library::tags::e_audio(p) }
+    });
+    if migrou.is_none() && !instalado && arg("--esperar").is_none() {
+        let pedido = match &solto {
+            Some(a) => instancia::Pedido::Abrir(std::path::absolute(a).unwrap_or_else(|_| a.into())),
+            None => instancia::Pedido::Mostrar,
+        };
+        if instancia::reivindicar(&locais.dados, &pedido) {
+            return;
+        }
+    }
     let motor = match engine::Motor::abrir(locais) {
         Ok(m) => m,
         Err(e) => {
@@ -153,10 +169,7 @@ fn main() {
     let paleta = tem("--paleta") || busca.is_some();
     let demo = tem("--demo");
     let estresse = tem("--estresse");
-    // R8.6: "Abrir com" passa o arquivo como argumento solto: põe a pasta na fila e toca
-    let solto = std::env::args().skip(1).find(|x| {
-        !x.starts_with("--") && { let p = std::path::Path::new(x); p.is_file() && core_library::tags::e_audio(p) }
-    });
+    // R8.6: "Abrir com" passa o arquivo como argumento solto (`solto`, acima): põe a pasta na fila e toca
     let tocar = tem("--tocar") || solto.is_some();
     let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
     let filtro = arg("--filtro");

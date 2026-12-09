@@ -30,6 +30,42 @@ pub fn sem_segredos(v: &mut toml::Value) {
     }
 }
 
+/// Troca qualquer e-mail do texto por `***@***` (o contato do MusicBrainz, nomes em logs): o pacote vai para
+/// outra pessoa e o e-mail do usuário não sai da máquina.
+pub fn sem_emails(texto: &str) -> String {
+    let b = texto.as_bytes();
+    let local = |c: u8| c.is_ascii_alphanumeric() || b"._%+-".contains(&c);
+    let dominio = |c: u8| c.is_ascii_alphanumeric() || c == b'.' || c == b'-';
+    let mut saida = String::with_capacity(texto.len());
+    let mut copiado = 0;
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'@' {
+            let mut ini = i;
+            while ini > copiado && local(b[ini - 1]) {
+                ini -= 1;
+            }
+            let mut fim = i + 1;
+            while fim < b.len() && dominio(b[fim]) {
+                fim += 1;
+            }
+            let dom = texto[i + 1..fim].trim_end_matches('.');
+            let fim = i + 1 + dom.len();
+            let partes: Vec<&str> = dom.split('.').collect();
+            if ini < i && partes.len() >= 2 && partes.iter().all(|p| !p.is_empty()) {
+                saida.push_str(&texto[copiado..ini]);
+                saida.push_str("***@***");
+                copiado = fim;
+                i = fim;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    saida.push_str(&texto[copiado..]);
+    saida
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum ErroDiagnostico {
     #[error("disco: {0}")]
@@ -54,7 +90,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     let mut cfg = toml::Value::try_from(motor.config()).expect("config sempre serializa");
     sem_segredos(&mut cfg);
     z.start_file("config.toml", op)?;
-    z.write_all(toml::to_string_pretty(&cfg).unwrap_or_default().as_bytes())?;
+    z.write_all(sem_emails(&toml::to_string_pretty(&cfg).unwrap_or_default()).as_bytes())?;
 
     let (contagens, versao, erros) = motor.com_banco(|b| Ok((b.contagens()?, b.versao()?, b.erros(200)?)))?;
     let resumo = serde_json::json!({
@@ -74,7 +110,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         "erros_de_leitura": erros.iter().map(|(c, e)| serde_json::json!({"arquivo": c, "erro": e})).collect::<Vec<_>>(),
     });
     z.start_file("resumo.json", op)?;
-    z.write_all(serde_json::to_string_pretty(&resumo).unwrap_or_default().as_bytes())?;
+    z.write_all(sem_emails(&serde_json::to_string_pretty(&resumo).unwrap_or_default()).as_bytes())?;
 
     // a esteira (R4.7): os últimos pedidos, a última rodada da curadoria e o "PC acordado"
     let pedidos: Vec<serde_json::Value> = motor
@@ -100,12 +136,10 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         })
         .collect();
     z.start_file("esteira/pedidos.json", op)?;
-    z.write_all(serde_json::to_string_pretty(&pedidos).unwrap_or_default().as_bytes())?;
+    z.write_all(sem_emails(&serde_json::to_string_pretty(&pedidos).unwrap_or_default()).as_bytes())?;
     z.start_file("esteira/curadoria.json", op)?;
     z.write_all(
-        serde_json::to_string_pretty(&motor.curadoria_ultima())
-            .unwrap_or_default()
-            .as_bytes(),
+        sem_emails(&serde_json::to_string_pretty(&motor.curadoria_ultima()).unwrap_or_default()).as_bytes(),
     )?;
     z.start_file("esteira/pc-acordado.json", op)?;
     let acordado = serde_json::json!({
@@ -128,7 +162,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         for p in logs {
             if let (Some(nome), Ok(bytes)) = (p.file_name(), std::fs::read(&p)) {
                 z.start_file(format!("logs/{}", nome.to_string_lossy()), op)?;
-                z.write_all(&bytes)?;
+                z.write_all(sem_emails(&String::from_utf8_lossy(&bytes)).as_bytes())?;
             }
         }
     }
@@ -150,5 +184,20 @@ mod testes {
         let s = toml::to_string(&v).unwrap();
         assert!(!s.contains("abc") && !s.contains("'k'") && !s.contains("\"k\"") && !s.contains("\"t\""));
         assert!(s.contains("cel"));
+    }
+
+    #[test]
+    fn emails_nao_saem() {
+        assert_eq!(
+            sem_emails("contato_musicbrainz = \"ana.b+x@exemplo.com.br\"
+fim."),
+            "contato_musicbrainz = \"***@***\"
+fim."
+        );
+        assert_eq!(sem_emails("de ana@x.io, bia@y.org."), "de ***@***, ***@***.");
+        // não é e-mail: fica
+        for t in ["@usuario", "a@b", "x@.com", "foo@bar.", "preço: 3 @ 4", "já"] {
+            assert_eq!(sem_emails(t), t);
+        }
     }
 }
