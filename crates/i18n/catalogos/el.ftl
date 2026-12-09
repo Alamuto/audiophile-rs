@@ -1,0 +1,10566 @@
+# Audiófilo — el. Gerado por tools/i18n/extrair.py a partir do português no código.
+# Para traduzir: python -X utf8 tools/i18n/extrair.py --faltando el
+# A REVISAR: traduzido por máquina a partir do português e do inglês (R8.10); ninguém revisou
+# ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
+# REVISADOS no extrair.py.
+
+# pt: Não deu: {message}
+# tr: Δεν έγινε: {message}
+t-bc1a1d3f = Δεν έγινε: { $message }
+
+# pt: Pedido ao PC: {consulta}
+# tr: Αίτημα προς το PC: {consulta}
+t-403f7572 = Αίτημα προς το PC: { $consulta }
+
+# pt: Anterior volta ao começo
+# tr: Το «Προηγούμενο» επιστρέφει στην αρχή
+t-686f5d5a = Το «Προηγούμενο» επιστρέφει στην αρχή
+
+# pt: Ao tocar de um álbum ou artista
+# tr: Κατά την αναπαραγωγή από άλμπουμ ή καλλιτέχνη
+t-815f2fb5 = Κατά την αναπαραγωγή από άλμπουμ ή καλλιτέχνη
+
+# pt: Ao tocar uma faixa de uma lista
+# tr: Κατά την αναπαραγωγή κομματιού από λίστα
+t-c90adddf = Κατά την αναπαραγωγή κομματιού από λίστα
+
+# pt: Botão do mini-player
+# tr: Κουμπί μίνι πρόγραμμα αναπαραγωγής
+t-a9b57945 = Κουμπί μίνι πρόγραμμα αναπαραγωγής
+
+# pt: Cantos arredondados
+# tr: Στρογγυλεμένες γωνίες
+t-5fc7d709 = Στρογγυλεμένες γωνίες
+
+# pt: Capas
+# tr: Εξώφυλλα
+t-4f10d607 = Εξώφυλλα
+
+# pt: Capas quadradas
+# tr: Τετράγωνα εξώφυλλα
+t-fdd8d499 = Τετράγωνα εξώφυλλα
+
+# pt: Esconder colaboradores
+# tr: Απόκρυψη συνεργατών
+t-7fdf8c8a = Απόκρυψη συνεργατών
+
+# pt: Filtros na busca
+# tr: Φίλτρα στην αναζήτηση
+t-1fb2867b = Φίλτρα στην αναζήτηση
+
+# pt: Incluir ocultos
+# tr: Συμπερίληψη κρυφών
+t-141a4d70 = Συμπερίληψη κρυφών
+
+# pt: Lembrar a pausa
+# tr: Απομνημόνευση παύσης
+t-c3c1d77b = Απομνημόνευση παύσης
+
+# pt: Manter o embaralhado
+# tr: Διατήρηση τυχαίας σειράς
+t-0305b7db = Διατήρηση τυχαίας σειράς
+
+# pt: Observar mudanças
+# tr: Παρακολούθηση αλλαγών
+t-72644d20 = Παρακολούθηση αλλαγών
+
+# pt: Ordenar sem artigos
+# tr: Ταξινόμηση χωρίς άρθρα
+t-2ab7e2c4 = Ταξινόμηση χωρίς άρθρα
+
+# pt: Parar ao fechar o app
+# tr: Διακοπή όταν κλείνει η εφαρμογή
+t-1d145d7c = Διακοπή όταν κλείνει η εφαρμογή
+
+# pt: Pausar ao repetir
+# tr: Παύση στην επανάληψη
+t-5ada2662 = Παύση στην επανάληψη
+
+# pt: Pré-amplificação com ReplayGain
+# tr: Προενίσχυση με ReplayGain
+t-931ff54e = Προενίσχυση με ReplayGain
+
+# pt: Pré-amplificação sem ReplayGain
+# tr: Προενίσχυση χωρίς ReplayGain
+t-de885fa0 = Προενίσχυση χωρίς ReplayGain
+
+# pt: ReplayGain
+# tr: ReplayGain
+t-7066c995 = ReplayGain
+
+# pt: Separadores de artistas
+# tr: Διαχωριστικά καλλιτεχνών
+t-6726151e = Διαχωριστικά καλλιτεχνών
+
+# pt: Só música
+# tr: Μόνο μουσική
+t-53c23ce2 = Μόνο μουσική
+
+# pt: Tocar ao conectar o fone
+# tr: Αναπαραγωγή όταν συνδέονται ακουστικά
+t-2e8f98ea = Αναπαραγωγή όταν συνδέονται ακουστικά
+
+# pt: a paleta do Auxio não existe aqui; o destaque vem da capa ou das cores daqui
+# tr: η παλέτα του Auxio δεν υπάρχει εδώ· ο τόνος προέρχεται από το εξώφυλλο ή τα χρώματα εδώ
+t-3b9fc101 = η παλέτα του Auxio δεν υπάρχει εδώ· ο τόνος προέρχεται από το εξώφυλλο ή τα χρώματα εδώ
+
+# pt: aqui é sempre ligado
+# tr: εδώ είναι πάντα ενεργό
+t-4fb5bbb1 = εδώ είναι πάντα ενεργό
+
+# pt: as fichas da biblioteca daqui são outras
+# tr: οι καρτέλες της βιβλιοθήκης εδώ είναι διαφορετικές
+t-f0440ae2 = οι καρτέλες της βιβλιοθήκης εδώ είναι διαφορετικές
+
+# pt: as ordenações daqui são outras e ficam lembradas por tela
+# tr: οι ταξινομήσεις εδώ είναι διαφορετικές και θυμούνται ανά οθόνη
+t-947628ff = οι ταξινομήσεις εδώ είναι διαφορετικές και θυμούνται ανά οθόνη
+
+# pt: este app lê a música de outro jeito
+# tr: αυτή η εφαρμογή διαβάζει τη μουσική με διαφορετικό τρόπο
+t-59f28772 = αυτή η εφαρμογή διαβάζει τη μουσική με διαφορετικό τρόπο
+
+# pt: o celular não tem equalizador; ele fica no PC
+# tr: το κινητό δεν έχει ισοσταθμιστή· βρίσκεται στο PC
+t-019e11c6 = το κινητό δεν έχει ισοσταθμιστή· βρίσκεται στο PC
+
+# pt: o pareamento com o PC é refeito pelo QR
+# tr: η σύζευξη με το PC γίνεται ξανά μέσω QR
+t-756cc620 = η σύζευξη με το PC γίνεται ξανά μέσω QR
+
+# pt: o tocador daqui decide sozinho
+# tr: το πρόγραμμα αναπαραγωγής εδώ αποφασίζει μόνο του
+t-40441392 = το πρόγραμμα αναπαραγωγής εδώ αποφασίζει μόνο του
+
+# pt: sem equivalente aqui
+# tr: χωρίς αντίστοιχο εδώ
+t-70584eed = χωρίς αντίστοιχο εδώ
+
+# pt: valor que este app não reconhece
+# tr: τιμή που αυτή η εφαρμογή δεν αναγνωρίζει
+t-89b66849 = τιμή που αυτή η εφαρμογή δεν αναγνωρίζει
+
+# pt: velocidade, tom e pular silêncio não existem aqui
+# tr: η ταχύτητα, ο τόνος και η παράλειψη σιωπής δεν υπάρχουν εδώ
+t-af39f9f0 = η ταχύτητα, ο τόνος και η παράλειψη σιωπής δεν υπάρχουν εδώ
+
+# pt: {r}: fica a escolha feita aqui
+# tr: {r}: μένει η επιλογή που έγινε εδώ
+t-28cac137 = { $r }: μένει η επιλογή που έγινε εδώ
+
+# pt: Celular
+# tr: Κινητό
+t-9a05b141 = Κινητό
+
+# pt: Chegou no PC: {x}
+# tr: Έφτασε στο PC: {x}
+t-1c5ae5c6 = Έφτασε στο PC: { $x }
+
+# pt: Escolha mandada ao PC
+# tr: Η επιλογή στάλθηκε στο PC
+t-5d8a0787 = Η επιλογή στάλθηκε στο PC
+
+# pt: Esperando o PC permitir
+# tr: Αναμονή για έγκριση από το PC
+t-3eb7c55c = Αναμονή για έγκριση από το PC
+
+# pt: Nenhum PC pareado
+# tr: Δεν υπάρχει συζευγμένο PC
+t-c749f471 = Δεν υπάρχει συζευγμένο PC
+
+# pt: Não deu para parear
+# tr: Δεν ήταν δυνατή η σύζευξη
+t-48d330c9 = Δεν ήταν δυνατή η σύζευξη
+
+# pt: O PC não respondeu
+# tr: Το PC δεν απάντησε
+t-6609c6df = Το PC δεν απάντησε
+
+# pt: O PC tirou o acesso
+# tr: Το PC αφαίρεσε την πρόσβαση
+t-bd0e5c89 = Το PC αφαίρεσε την πρόσβαση
+
+# pt: PC fora do ar
+# tr: Το PC είναι εκτός σύνδεσης
+t-159c17aa = Το PC είναι εκτός σύνδεσης
+
+# pt: Pedido ao PC: completar {album}
+# tr: Αίτημα προς το PC: συμπλήρωση του {album}
+t-ec8f9d91 = Αίτημα προς το PC: συμπλήρωση του { $album }
+
+# pt: Pedido ao PC: versão melhor de {album}
+# tr: Αίτημα προς το PC: καλύτερη έκδοση του {album}
+t-154732d5 = Αίτημα προς το PC: καλύτερη έκδοση του { $album }
+
+# pt: Pedido ao PC: {rotulo}
+# tr: Αίτημα προς το PC: {rotulo}
+t-548d1ef4 = Αίτημα προς το PC: { $rotulo }
+
+# pt: Sem conexão: vai quando o PC voltar
+# tr: Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
+t-02016940 = Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
+
+# pt: {size} pedido(s) da fila entregue(s) ao PC
+# tr: {size} αιτήματα της ουράς παραδόθηκαν στο PC
+t-d388057a = { $size } αιτήματα της ουράς παραδόθηκαν στο PC
+
+# pt: Alta qualidade
+# tr: Υψηλή ποιότητα
+t-734a8ab1 = Υψηλή ποιότητα
+
+# pt: Da capa que toca
+# tr: Από το εξώφυλλο που παίζει
+t-ec930951 = Από το εξώφυλλο που παίζει
+
+# pt: Dinâmico (álbum quando toca o álbum em ordem)
+# tr: Δυναμικό (άλμπουμ όταν παίζει το άλμπουμ με τη σειρά)
+t-7dacc469 = Δυναμικό (άλμπουμ όταν παίζει το άλμπουμ με τη σειρά)
+
+# pt: Do sistema
+# tr: Του συστήματος
+t-ee2db60c = Του συστήματος
+
+# pt: Embaralhar
+# tr: Τυχαία σειρά
+t-d2a6f690 = Τυχαία σειρά
+
+# pt: O artista da faixa
+# tr: Ο καλλιτέχνης του κομματιού
+t-6496f8fc = Ο καλλιτέχνης του κομματιού
+
+# pt: O gênero da faixa
+# tr: Το είδος του κομματιού
+t-231a0a2c = Το είδος του κομματιού
+
+# pt: O que está na tela
+# tr: Ό,τι υπάρχει στην οθόνη
+t-6a981930 = Ό,τι υπάρχει στην οθόνη
+
+# pt: O álbum da faixa
+# tr: Το άλμπουμ του κομματιού
+t-12e7e3b2 = Το άλμπουμ του κομματιού
+
+# pt: Preto puro (OLED)
+# tr: Καθαρό μαύρο (OLED)
+t-08b70902 = Καθαρό μαύρο (OLED)
+
+# pt: Repetir
+# tr: Επανάληψη
+t-2f63872e = Επανάληψη
+
+# pt: Rápidas (miniaturas)
+# tr: Γρήγορα (μικρογραφίες)
+t-e5d457e6 = Γρήγορα (μικρογραφίες)
+
+# pt: Sem capas
+# tr: Χωρίς εξώφυλλα
+t-863cd580 = Χωρίς εξώφυλλα
+
+# pt: Só a faixa
+# tr: Μόνο το κομμάτι
+t-52c8c4a4 = Μόνο το κομμάτι
+
+# pt: Embaralhando
+# tr: Τυχαία αναπαραγωγή
+t-a0273d9d = Τυχαία αναπαραγωγή
+
+# pt: Faixas amadas
+# tr: Αγαπημένα κομμάτια
+t-ca618224 = Αγαπημένα κομμάτια
+
+# pt: Pareado. Agora permita este celular no PC.
+# tr: Η σύζευξη έγινε. Τώρα επιτρέψτε αυτό το κινητό στο PC.
+t-d098505c = Η σύζευξη έγινε. Τώρα επιτρέψτε αυτό το κινητό στο PC.
+
+# pt: Tocando
+# tr: Παίζει
+t-d16db10b = Παίζει
+
+# pt: Não deu para tocar esta faixa ({e})
+# tr: Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού ({e})
+t-5ff0ff05 = Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού ({ $e })
+
+# pt: Rádio de {v}
+# tr: Ραδιόφωνο {v}
+t-6e80cf62 = Ραδιόφωνο { $v }
+
+# pt: Sua seleção
+# tr: Η επιλογή σας
+t-7fc77db4 = Η επιλογή σας
+
+# pt: Tocando da rádio
+# tr: Αναπαραγωγή από ραδιόφωνο
+t-bfab0184 = Αναπαραγωγή από ραδιόφωνο
+
+# pt: Uma faixa
+# tr: Ένα κομμάτι
+t-764aff69 = Ένα κομμάτι
+
+# pt: Aceita variáveis do Tasker, como %avcomm.
+# tr: Δέχεται μεταβλητές του Tasker, όπως %avcomm.
+t-4305a558 = Δέχεται μεταβλητές του Tasker, όπως %avcomm.
+
+# pt: Consulta vazia
+# tr: Κενό ερώτημα
+t-5e8097ed = Κενό ερώτημα
+
+# pt: O player não respondeu
+# tr: Το πρόγραμμα αναπαραγωγής δεν απάντησε
+t-f8ae5723 = Το πρόγραμμα αναπαραγωγής δεν απάντησε
+
+# pt: Pede ao PC: {c} ({t})
+# tr: Ζητά από το PC: {c} ({t})
+t-e0c71b4a = Ζητά από το PC: { $c } ({ $t })
+
+# pt: Pedir ao PC
+# tr: Ζήτηση από το PC
+t-9dafd74c = Ζήτηση από το PC
+
+# pt: Toca a fila do Audiophile
+# tr: Παίζει την ουρά του Audiophile
+t-d8cbcc8a = Παίζει την ουρά του Audiophile
+
+# pt: Toque para abrir o Audiophile
+# tr: Πατήστε για να ανοίξετε το Audiophile
+t-116e5f6e = Πατήστε για να ανοίξετε το Audiophile
+
+# pt: {k} kHz · {b} bits em {u}
+# tr: {k} kHz · {b} bit σε {u}
+t-5e5d8a09 = { $k } kHz · { $b } bit σε { $u }
+
+# pt: Amadas
+# tr: Αγαπημένα
+t-cda68072 = Αγαπημένα
+
+# pt: Tocadas recentemente
+# tr: Παίχτηκαν πρόσφατα
+t-7edc2865 = Παίχτηκαν πρόσφατα
+
+# pt:  · disco {n}
+# tr:  · δίσκος {n}
+t-4e21a69e = {""} · δίσκος { $n }
+
+# pt: Adicionada a “{nome}”
+# tr: Προστέθηκε στη λίστα «{nome}»
+t-e7d25a6d = Προστέθηκε στη λίστα «{ $nome }»
+
+# pt: Amar todas
+# tr: Αγάπη σε όλα
+t-961ed317 = Αγάπη σε όλα
+
+# pt: Apagar playlist
+# tr: Διαγραφή λίστας
+t-9966ca2f = Διαγραφή λίστας
+
+# pt: Apagar “{nome}”?
+# tr: Διαγραφή της λίστας «{nome}»;
+t-a30bbff8 = Διαγραφή της λίστας «{ $nome }»;
+
+# pt: As faixas continuam na biblioteca; só a playlist some.
+# tr: Τα κομμάτια μένουν στη βιβλιοθήκη· διαγράφεται μόνο η λίστα.
+t-dba5aa4b = Τα κομμάτια μένουν στη βιβλιοθήκη· διαγράφεται μόνο η λίστα.
+
+# pt: Baixar versão melhor
+# tr: Λήψη καλύτερης έκδοσης
+t-0697826a = Λήψη καλύτερης έκδοσης
+
+# pt: Completar a discografia de {art}
+# tr: Συμπλήρωση της δισκογραφίας του/της {art}
+t-a0787559 = Συμπλήρωση της δισκογραφίας του/της { $art }
+
+# pt: Completar os {size} álbuns
+# tr: Συμπλήρωση και των {size} άλμπουμ
+t-f474d76f = Συμπλήρωση και των { $size } άλμπουμ
+
+# pt: Confirmar
+# tr: Επιβεβαίωση
+t-22380468 = Επιβεβαίωση
+
+# pt: Desafixar da biblioteca
+# tr: Αφαίρεση καρφίτσας από τη βιβλιοθήκη
+t-7f856b0f = Αφαίρεση καρφίτσας από τη βιβλιοθήκη
+
+# pt: Detalhes
+# tr: Λεπτομέρειες
+t-de51d1a9 = Λεπτομέρειες
+
+# pt: Esteira do PC
+# tr: Γραμμή επεξεργασίας του PC
+t-b2313b7a = Γραμμή επεξεργασίας του PC
+
+# pt: Fixar na biblioteca
+# tr: Καρφίτσωμα στη βιβλιοθήκη
+t-dfaba4f4 = Καρφίτσωμα στη βιβλιοθήκη
+
+# pt: Nome da playlist
+# tr: Όνομα λίστας
+t-bfa7b1cb = Όνομα λίστας
+
+# pt: O álbum toca a seguir
+# tr: Το άλμπουμ παίζει στη συνέχεια
+t-ff060e0f = Το άλμπουμ παίζει στη συνέχεια
+
+# pt: Parear com o PC
+# tr: Σύζευξη με το PC
+t-d2202261 = Σύζευξη με το PC
+
+# pt: Pedir ao PC o que falta dele
+# tr: Ζητήστε από το PC ό,τι λείπει
+t-7071b1f4 = Ζητήστε από το PC ό,τι λείπει
+
+# pt: Pedir as faixas que faltam
+# tr: Ζήτηση των κομματιών που λείπουν
+t-fbe70f47 = Ζήτηση των κομματιών που λείπουν
+
+# pt: Pedir versão melhor ao PC
+# tr: Ζήτηση καλύτερης έκδοσης από το PC
+t-5bf0b3ce = Ζήτηση καλύτερης έκδοσης από το PC
+
+# pt: Playlist apagada
+# tr: Η λίστα διαγράφηκε
+t-d1701e08 = Η λίστα διαγράφηκε
+
+# pt: Renomeada
+# tr: Μετονομάστηκε
+t-9318d79f = Μετονομάστηκε
+
+# pt: Renomear
+# tr: Μετονομασία
+t-0734df2e = Μετονομασία
+
+# pt: ReplayGain faixa
+# tr: ReplayGain κομματιού
+t-94cf66e2 = ReplayGain κομματιού
+
+# pt: ReplayGain álbum
+# tr: ReplayGain άλμπουμ
+t-97463b53 = ReplayGain άλμπουμ
+
+# pt: Rádio de {titulo}
+# tr: Ραδιόφωνο {titulo}
+t-2c7258a1 = Ραδιόφωνο { $titulo }
+
+# pt: Tirar todas das amadas
+# tr: Αφαίρεση όλων από τα αγαπημένα
+t-97e7ea1f = Αφαίρεση όλων από τα αγαπημένα
+
+# pt: Toca a seguir
+# tr: Παίζει στη συνέχεια
+t-388933ae = Παίζει στη συνέχεια
+
+# pt: Tocando da playlist
+# tr: Αναπαραγωγή από λίστα
+t-5ad86358 = Αναπαραγωγή από λίστα
+
+# pt: Tocando do artista
+# tr: Αναπαραγωγή από καλλιτέχνη
+t-a1079b76 = Αναπαραγωγή από καλλιτέχνη
+
+# pt: Tocando do álbum
+# tr: Αναπαραγωγή από άλμπουμ
+t-7c315e40 = Αναπαραγωγή από άλμπουμ
+
+# pt: Tocar embaralhado
+# tr: Αναπαραγωγή με τυχαία σειρά
+t-7fd024fa = Αναπαραγωγή με τυχαία σειρά
+
+# pt: a esteira roda lá
+# tr: η γραμμή επεξεργασίας τρέχει εκεί
+t-7791f975 = η γραμμή επεξεργασίας τρέχει εκεί
+
+# pt: o PC procura e manda
+# tr: το PC το βρίσκει και το στέλνει
+t-dcbb41b1 = το PC το βρίσκει και το στέλνει
+
+# pt: Álbum na fila
+# tr: Το άλμπουμ μπήκε στην ουρά
+t-25fba45c = Το άλμπουμ μπήκε στην ουρά
+
+# pt: Abrir o player
+# tr: Άνοιγμα του προγράμματος αναπαραγωγής
+t-7e07241f = Άνοιγμα του προγράμματος αναπαραγωγής
+
+# pt: Adicionar a uma playlist
+# tr: Προσθήκη σε λίστα
+t-c7991823 = Προσθήκη σε λίστα
+
+# pt: Tirar das amadas
+# tr: Αφαίρεση από τα αγαπημένα
+t-780974fa = Αφαίρεση από τα αγαπημένα
+
+# pt: Adicionados
+# tr: Προστέθηκαν
+t-6f996cc5 = Προστέθηκαν
+
+# pt: Alfabética
+# tr: Αλφαβητικά
+t-6e933dea = Αλφαβητικά
+
+# pt: Crie e adicione faixas pela folha de ações
+# tr: Δημιουργήστε μία και προσθέστε κομμάτια από το φύλλο ενεργειών
+t-1be1501d = Δημιουργήστε μία και προσθέστε κομμάτια από το φύλλο ενεργειών
+
+# pt: Ordenar
+# tr: Ταξινόμηση
+t-bdf6bc5c = Ταξινόμηση
+
+# pt: Organizar
+# tr: Οργάνωση
+t-75dd0d96 = Οργάνωση
+
+# pt: Procurar música nova
+# tr: Αναζήτηση νέας μουσικής
+t-7073b0ab = Αναζήτηση νέας μουσικής
+
+# pt: Recentes
+# tr: Πρόσφατα
+t-84b09776 = Πρόσφατα
+
+# pt: Tocando da biblioteca
+# tr: Αναπαραγωγή από τη βιβλιοθήκη
+t-682999de = Αναπαραγωγή από τη βιβλιοθήκη
+
+# pt: Ver em grade
+# tr: Προβολή σε πλέγμα
+t-263f2d2b = Προβολή σε πλέγμα
+
+# pt: Ver em lista
+# tr: Προβολή σε λίστα
+t-ee014527 = Προβολή σε λίστα
+
+# pt: Álbum · {artista}
+# tr: Άλμπουμ · {artista}
+t-cb9087a8 = Άλμπουμ · { $artista }
+
+# pt: Acesso liberado
+# tr: Η πρόσβαση δόθηκε
+t-3af782af = Η πρόσβαση δόθηκε
+
+# pt: Acesso liberado · {n} faixas
+# tr: Η πρόσβαση δόθηκε · {n} κομμάτια
+t-3ced99fa = Η πρόσβαση δόθηκε · { $n } κομμάτια
+
+# pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
+# tr: Το Audiophile παίζει τα αρχεία που βρίσκονται στη συσκευή, στην αρχική τους ποιότητα, χωρίς διαφημίσεις και χωρίς διαδίκτυο. Αφήστε το να διαβάσει τον φάκελο Μουσική.
+t-874d80ea = Το Audiophile παίζει τα αρχεία που βρίσκονται στη συσκευή, στην αρχική τους ποιότητα, χωρίς διαφημίσεις και χωρίς διαδίκτυο. Αφήστε το να διαβάσει τον φάκελο Μουσική.
+
+# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
+# tr: Κάντε σύζευξη μέσω QR για να φέρετε τη συλλογή σας, να ζητάτε άλμπουμ και να ελέγχετε το ένα από το άλλο. Μπορείτε να το κάνετε αργότερα, στο Εσείς › PC.
+t-e4344b75 = Κάντε σύζευξη μέσω QR για να φέρετε τη συλλογή σας, να ζητάτε άλμπουμ και να ελέγχετε το ένα από το άλλο. Μπορείτε να το κάνετε αργότερα, στο Εσείς › PC.
+
+# pt: Permitir acesso
+# tr: Να επιτραπεί η πρόσβαση
+t-7c285f4d = Να επιτραπεί η πρόσβαση
+
+# pt: Seguir
+# tr: Επόμενο
+t-50e20016 = Επόμενο
+
+# pt: Sua música
+# tr: Η μουσική σας
+t-c9c4b5b6 = Η μουσική σας
+
+# pt: Tem o Audiophile no PC?
+# tr: Έχετε το Audiophile στο PC;
+t-0957f34b = Έχετε το Audiophile στο PC;
+
+# pt: Trazer do Auxio Plus
+# tr: Μεταφορά από το Auxio Plus
+t-8bad3af6 = Μεταφορά από το Auxio Plus
+
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
+# tr: Ένα πρόγραμμα αναπαραγωγής για τη μουσική σας: ο ήχος βγαίνει όπως είναι στο αρχείο και τα εξώφυλλα δίνουν το χρώμα. Τρία γρήγορα βήματα.
+t-9603b8ac = Ένα πρόγραμμα αναπαραγωγής για τη μουσική σας: ο ήχος βγαίνει όπως είναι στο αρχείο και τα εξώφυλλα δίνουν το χρώμα. Τρία γρήγορα βήματα.
+
+# pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
+# tr: Έρχεστε από το Auxio Plus; Φέρτε τα στατιστικά, τις λίστες και τις ρυθμίσεις μέσω του αντιγράφου ασφαλείας του.
+t-1d419b3c = Έρχεστε από το Auxio Plus; Φέρτε τα στατιστικά, τις λίστες και τις ρυθμίσεις μέσω του αντιγράφου ασφαλείας του.
+
+# pt: Buscar na biblioteca
+# tr: Αναζήτηση στη βιβλιοθήκη
+t-208673fa = Αναζήτηση στη βιβλιοθήκη
+
+# pt: Confira a grafia, ou peça ao PC.
+# tr: Ελέγξτε την ορθογραφία ή ζητήστε το από το PC.
+t-831756f1 = Ελέγξτε την ορθογραφία ή ζητήστε το από το PC.
+
+# pt: Melhor resultado
+# tr: Κορυφαίο αποτέλεσμα
+t-85114dc7 = Κορυφαίο αποτέλεσμα
+
+# pt: Nada no aparelho com “{termo}”
+# tr: Τίποτα στη συσκευή για «{termo}»
+t-8b8ddef7 = Τίποτα στη συσκευή για «{ $termo }»
+
+# pt: Nenhuma playlist
+# tr: Καμία λίστα
+t-3b79d8d7 = Καμία λίστα
+
+# pt: Nenhuma playlist com “{termo}” no nome.
+# tr: Καμία λίστα με «{termo}» στο όνομα.
+t-4bb8721a = Καμία λίστα με «{ $termo }» στο όνομα.
+
+# pt: Álbum · {v}
+# tr: Άλμπουμ · {v}
+t-bda1e2a4 = Άλμπουμ · { $v }
+
+# pt: Amada
+# tr: Αγαπημένο
+t-9d660d75 = Αγαπημένο
+
+# pt: HI-RES
+# tr: HI-RES
+t-03d1fca9 = HI-RES
+
+# pt: Mais ações
+# tr: Περισσότερες ενέργειες
+t-ca566016 = Περισσότερες ενέργειες
+
+# pt: Selecionada
+# tr: Επιλεγμένο
+t-ba7471e1 = Επιλεγμένο
+
+# pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
+# tr: Android 14+: το DAC λαμβάνει το κομμάτι στον αρχικό ρυθμό και βάθος bit, χωρίς ανάμιξη ή ενίσχυση. Ισχύει από το επόμενο άνοιγμα της εφαρμογής.
+t-14bdcd12 = Android 14+: το DAC λαμβάνει το κομμάτι στον αρχικό ρυθμό και βάθος bit, χωρίς ανάμιξη ή ενίσχυση. Ισχύει από το επόμενο άνοιγμα της εφαρμογής.
+
+# pt: Ao tocar de um álbum ou artista, tocar…
+# tr: Κατά την αναπαραγωγή από άλμπουμ ή καλλιτέχνη, να παίζει…
+t-f379e0de = Κατά την αναπαραγωγή από άλμπουμ ή καλλιτέχνη, να παίζει…
+
+# pt: Ao tocar de uma lista, tocar…
+# tr: Κατά την αναπαραγωγή από λίστα, να παίζει…
+t-cd2e825e = Κατά την αναπαραγωγή από λίστα, να παίζει…
+
+# pt: Arquivos e pastas que começam com ponto
+# tr: Αρχεία και φάκελοι που ξεκινούν με τελεία
+t-80a5b8fc = Αρχεία και φάκελοι που ξεκινούν με τελεία
+
+# pt: Artistas que só participam de faixas ficam fora da lista de artistas
+# tr: Οι καλλιτέχνες που συμμετέχουν μόνο σε κομμάτια μένουν εκτός της λίστας καλλιτεχνών
+t-c41aa71b = Οι καλλιτέχνες που συμμετέχουν μόνο σε κομμάτια μένουν εκτός της λίστας καλλιτεχνών
+
+# pt: As playlists daqui aparecem no PC
+# tr: Οι λίστες από εδώ εμφανίζονται στο PC
+t-3d092e92 = Οι λίστες από εδώ εμφανίζονται στο PC
+
+# pt: Biblioteca
+# tr: Βιβλιοθήκη
+t-cb03a019 = Βιβλιοθήκη
+
+# pt: Bit-perfect no DAC USB
+# tr: Bit-perfect σε USB DAC
+t-90e679c1 = Bit-perfect σε USB DAC
+
+# pt: Cliques discretos (−26 dB); mudos no bit-perfect
+# tr: Διακριτικά κλικ (−26 dB)· σίγαση στο bit-perfect
+t-52060d99 = Διακριτικά κλικ (−26 dB)· σίγαση στο bit-perfect
+
+# pt: Com fio, Bluetooth ou USB
+# tr: Ενσύρματα, Bluetooth ή USB
+t-08c010d0 = Ενσύρματα, Bluetooth ή USB
+
+# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
+# tr: Οι μετρήσεις και τα αγαπημένα μεταφέρονται με τον συγχρονισμό (το PC τα συγχωνεύει με τα δικά του)
+t-8d9af6c4 = Οι μετρήσεις και τα αγαπημένα μεταφέρονται με τον συγχρονισμό (το PC τα συγχωνεύει με τα δικά του)
+
+# pt: Cor de destaque
+# tr: Χρώμα έμφασης
+t-fb9c5a0a = Χρώμα έμφασης
+
+# pt: Corta as capas que não são quadradas, em vez de mostrar inteiras
+# tr: Περικόπτει τα εξώφυλλα που δεν είναι τετράγωνα αντί να τα δείχνει ολόκληρα
+t-7e8cbdf9 = Περικόπτει τα εξώφυλλα που δεν είναι τετράγωνα αντί να τα δείχνει ολόκληρα
+
+# pt: Deixa de fora toques, alarmes, gravações e audiolivros
+# tr: Αφήνει εκτός ήχους κλήσης, ξυπνητήρια, ηχογραφήσεις και ηχητικά βιβλία
+t-bef3eebc = Αφήνει εκτός ήχους κλήσης, ξυπνητήρια, ηχογραφήσεις και ηχητικά βιβλία
+
+# pt: Depois de 3 segundos, “anterior” reinicia a faixa
+# tr: Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
+t-7778783a = Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
+
+# pt: Estatísticas, playlists e configurações do backup dele
+# tr: Στατιστικά, λίστες και ρυθμίσεις από το αντίγραφο ασφαλείας του
+t-4f4300ec = Στατιστικά, λίστες και ρυθμίσεις από το αντίγραφο ασφαλείας του
+
+# pt: Excluir uma pasta
+# tr: Εξαίρεση φακέλου
+t-720f5f67 = Εξαίρεση φακέλου
+
+# pt: Faixas do artista (tocar tudo)
+# tr: Κομμάτια του καλλιτέχνη (αναπαραγωγή όλων)
+t-812673d8 = Κομμάτια του καλλιτέχνη (αναπαραγωγή όλων)
+
+# pt: Faixas do gênero (tocar tudo)
+# tr: Κομμάτια του είδους (αναπαραγωγή όλων)
+t-d7451088 = Κομμάτια του είδους (αναπαραγωγή όλων)
+
+# pt: Faixas no álbum
+# tr: Κομμάτια στο άλμπουμ
+t-d2591340 = Κομμάτια στο άλμπουμ
+
+# pt: Fichas da biblioteca
+# tr: Καρτέλες βιβλιοθήκης
+t-cd5cce9a = Καρτέλες βιβλιοθήκης
+
+# pt: Fichas de Faixas, Álbuns e Artistas nos resultados
+# tr: Καρτέλες Κομμάτια, Άλμπουμ και Καλλιτέχνες στα αποτελέσματα
+t-6052ebb0 = Καρτέλες Κομμάτια, Άλμπουμ και Καλλιτέχνες στα αποτελέσματα
+
+# pt: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+# tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+
+# pt: Há uma falha registrada
+# tr: Υπάρχει καταγεγραμμένο σφάλμα
+t-43cf4006 = Υπάρχει καταγεγραμμένο σφάλμα
+
+# pt: Interface
+# tr: Διεπαφή
+t-7d000dd0 = Διεπαφή
+
+# pt: Ler tudo de novo
+# tr: Νέα ανάγνωση των πάντων
+t-ecc68ba3 = Νέα ανάγνωση των πάντων
+
+# pt: Ler tudo de novo?
+# tr: Νέα ανάγνωση των πάντων;
+t-588dc694 = Νέα ανάγνωση των πάντων;
+
+# pt: Licenças
+# tr: Άδειες χρήσης
+t-52bb8c96 = Άδειες χρήσης
+
+# pt: Mais tocadas primeiro
+# tr: Πρώτα τα πιο παιγμένα
+t-416ca59d = Πρώτα τα πιο παιγμένα
+
+# pt: Mandar estatísticas ao PC
+# tr: Αποστολή στατιστικών στο PC
+t-710d36c1 = Αποστολή στατιστικών στο PC
+
+# pt: Mandar o relatório
+# tr: Αποστολή της αναφοράς
+t-f3809fff = Αποστολή της αναφοράς
+
+# pt: Mandar playlists ao PC
+# tr: Αποστολή λιστών στο PC
+t-e803212c = Αποστολή λιστών στο PC
+
+# pt: Menos movimento
+# tr: Λιγότερη κίνηση
+t-c98a7387 = Λιγότερη κίνηση
+
+# pt: Música nova ou apagada entra na coleção sozinha
+# tr: Η νέα ή διαγραμμένη μουσική μπαίνει στη συλλογή αυτόματα
+t-ca8780e3 = Η νέα ή διαγραμμένη μουσική μπαίνει στη συλλογή αυτόματα
+
+# pt: Na ordem do disco
+# tr: Με τη σειρά του δίσκου
+t-f395e454 = Με τη σειρά του δίσκου
+
+# pt: Nas capas e nos cartões
+# tr: Στα εξώφυλλα και στις κάρτες
+t-09f2179c = Στα εξώφυλλα και στις κάρτες
+
+# pt: Nenhum PC
+# tr: Κανένα PC
+t-374d87f9 = Κανένα PC
+
+# pt: Nenhuma falha registrada
+# tr: Δεν υπάρχει καταγεγραμμένο σφάλμα
+t-58416a69 = Δεν υπάρχει καταγεγραμμένο σφάλμα
+
+# pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
+# tr: Στην «επανάληψη κομματιού», κάνει παύση στο τέλος αντί να ξαναρχίσει
+t-60e1669f = Στην «επανάληψη κομματιού», κάνει παύση στο τέλος αντί να ξαναρχίσει
+
+# pt: O que está nelas fica fora da coleção
+# tr: Ό,τι περιέχουν μένει εκτός της συλλογής
+t-964caa46 = Ό,τι περιέχουν μένει εκτός της συλλογής
+
+# pt: Os padrões ( ; / feat. & )
+# tr: Τα προεπιλεγμένα ( ; / feat. & )
+t-88479987 = Τα προεπιλεγμένα ( ; / feat. & )
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Para a direita
+# tr: Προς τα δεξιά
+t-0c443c7e = Προς τα δεξιά
+
+# pt: Para a esquerda
+# tr: Προς τα αριστερά
+t-bd7e9662 = Προς τα αριστερά
+
+# pt: Pareamento e sincronização
+# tr: Σύζευξη και συγχρονισμός
+t-9bbecc99 = Σύζευξη και συγχρονισμός
+
+# pt: Pastas com música
+# tr: Φάκελοι με μουσική
+t-cc00670e = Φάκελοι με μουσική
+
+# pt: Pastas excluídas
+# tr: Εξαιρούμενοι φάκελοι
+t-007d6e30 = Εξαιρούμενοι φάκελοι
+
+# pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
+# tr: Μπορεί να πάρει μερικά λεπτά σε μεγάλη συλλογή. Οι μετρήσεις και τα αγαπημένα μένουν.
+t-96ef1290 = Μπορεί να πάρει μερικά λεπτά σε μεγάλη συλλογή. Οι μετρήσεις και τα αγαπημένα μένουν.
+
+# pt: Por ano
+# tr: Ανά έτος
+t-4da6b58e = Ανά έτος
+
+# pt: Procurando música nova
+# tr: Αναζήτηση νέας μουσικής
+t-665c8a5c = Αναζήτηση νέας μουσικής
+
+# pt: Procurar música agora
+# tr: Αναζήτηση μουσικής τώρα
+t-80d77b97 = Αναζήτηση μουσικής τώρα
+
+# pt: Pular de faixa pausado continua pausado
+# tr: Η αλλαγή κομματιού σε παύση μένει σε παύση
+t-c2d5a4ee = Η αλλαγή κομματιού σε παύση μένει σε παύση
+
+# pt: Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app
+# tr: Όταν το κομμάτι δεν έχει στίχους, τους αναζητά στο LRCLIB (στέλνονται μόνο καλλιτέχνης, τίτλος, άλμπουμ και διάρκεια) και τους κρατά στην εφαρμογή
+t-6835052f = Όταν το κομμάτι δεν έχει στίχους, τους αναζητά στο LRCLIB (στέλνονται μόνο καλλιτέχνης, τίτλος, άλμπουμ και διάρκεια) και τους κρατά στην εφαρμογή
+
+# pt: Relatório de diagnóstico
+# tr: Αναφορά διάγνωσης
+t-b4214a89 = Αναφορά διάγνωσης
+
+# pt: Relê as etiquetas de todos os arquivos
+# tr: Ξαναδιαβάζει τις ετικέτες όλων των αρχείων
+t-926cfa08 = Ξαναδιαβάζει τις ετικέτες όλων των αρχείων
+
+# pt: Sem desfoque nem animações longas
+# tr: Χωρίς θάμπωμα και μεγάλες κινούμενες εικόνες
+t-0672ac14 = Χωρίς θάμπωμα και μεγάλες κινούμενες εικόνες
+
+# pt: Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.
+# tr: Αν δεν υπάρχει κανένας, ο φάκελος Μουσική της συσκευής. Ο φάκελος του PC συμπεριλαμβάνεται πάντα.
+t-1b0d508f = Αν δεν υπάρχει κανένας, ο φάκελος Μουσική της συσκευής. Ο φάκελος του PC συμπεριλαμβάνεται πάντα.
+
+# pt: Separadores (um espaço entre eles)
+# tr: Διαχωριστικά (ένα κενό ανάμεσά τους)
+t-32f0ffc4 = Διαχωριστικά (ένα κενό ανάμεσά τους)
+
+# pt: Tirar o app dos recentes para a música
+# tr: Το σάρωμα της εφαρμογής από τις πρόσφατες σταματά τη μουσική
+t-27c7e1a1 = Το σάρωμα της εφαρμογής από τις πρόσφατες σταματά τη μουσική
+
+# pt: Tirar {caminho}
+# tr: Αφαίρεση του {caminho}
+t-effc6602 = Αφαίρεση του { $caminho }
+
+# pt: Tocadas há pouco primeiro
+# tr: Πρώτα τα πρόσφατα παιγμένα
+t-3d5b33d7 = Πρώτα τα πρόσφατα παιγμένα
+
+# pt: Tocar outra lista continua embaralhando se já estava
+# tr: Η αναπαραγωγή άλλης λίστας συνεχίζει με τυχαία σειρά αν ήταν ήδη ενεργή
+t-c3f4028b = Η αναπαραγωγή άλλης λίστας συνεχίζει με τυχαία σειρά αν ήταν ήδη ενεργή
+
+# pt: Toque para mostrar ou esconder; as setas mudam a ordem
+# tr: Πατήστε για εμφάνιση ή απόκρυψη· τα βέλη αλλάζουν τη σειρά
+t-1030d89f = Πατήστε για εμφάνιση ή απόκρυψη· τα βέλη αλλάζουν τη σειρά
+
+# pt: Toques curtos ao confirmar, arrastar e soltar
+# tr: Σύντομες δονήσεις στην επιβεβαίωση, στη μεταφορά και στην απόθεση
+t-9405dfed = Σύντομες δονήσεις στην επιβεβαίωση, στη μεταφορά και στην απόθεση
+
+# pt: Vibração ao tocar
+# tr: Απτική ανάδραση
+t-a2a96e11 = Απτική ανάδραση
+
+# pt: “The Beatles” fica no B
+# tr: Το «The Beatles» μπαίνει στο B
+t-4ca670c3 = Το «The Beatles» μπαίνει στο B
+
+# pt: Escolha outro gênero ou traga mais música do PC.
+# tr: Επιλέξτε άλλο είδος ή φέρτε περισσότερη μουσική από το PC.
+t-4cbeec84 = Επιλέξτε άλλο είδος ή φέρτε περισσότερη μουσική από το PC.
+
+# pt: Inteira
+# tr: Ολόκληρο
+t-d3a8bd4d = Ολόκληρο
+
+# pt: Nada para descobrir aqui
+# tr: Δεν υπάρχει τίποτα να ανακαλύψετε εδώ
+t-d27f34aa = Δεν υπάρχει τίποτα να ανακαλύψετε εδώ
+
+# pt: Salva em {p}
+# tr: Αποθηκεύτηκε στη λίστα {p}
+t-f51479ca = Αποθηκεύτηκε στη λίστα { $p }
+
+# pt: Tirada de {p}
+# tr: Αφαιρέθηκε από τη λίστα {p}
+t-a48a17f5 = Αφαιρέθηκε από τη λίστα { $p }
+
+# pt: Amar tudo
+# tr: Αγάπη σε όλα
+t-64522fca = Αγάπη σε όλα
+
+# pt: Disco {d}
+# tr: Δίσκος {d}
+t-ba09aae3 = Δίσκος { $d }
+
+# pt: Editar
+# tr: Επεξεργασία
+t-39461426 = Επεξεργασία
+
+# pt: Playlist vazia
+# tr: Κενή λίστα
+t-90b47090 = Κενή λίστα
+
+# pt: Segure uma faixa, um álbum ou um artista e escolha “Adicionar a uma playlist”.
+# tr: Κρατήστε πατημένο ένα κομμάτι, ένα άλμπουμ ή έναν καλλιτέχνη και επιλέξτε «Προσθήκη σε λίστα».
+t-d31d4863 = Κρατήστε πατημένο ένα κομμάτι, ένα άλμπουμ ή έναν καλλιτέχνη και επιλέξτε «Προσθήκη σε λίστα».
+
+# pt: Álbum{ano}
+# tr: Άλμπουμ{ano}
+t-1b59a9fd = Άλμπουμ{ $ano }
+
+# pt:  e vai para o PC na sincronização.
+# tr:  και πηγαίνει στο PC κατά τον συγχρονισμό.
+t-412ff0dc = {""} και πηγαίνει στο PC κατά τον συγχρονισμό.
+
+# pt: 4 semanas
+# tr: 4 εβδομάδες
+t-af03f56f = 4 εβδομάδες
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Μια αναπαραγωγή μετράει όταν το κομμάτι παίξει μέχρι τη μέση (ή 4 λεπτά). Όλα μένουν στη συσκευή
+t-bd5cb77e = Μια αναπαραγωγή μετράει όταν το κομμάτι παίξει μέχρι τη μέση (ή 4 λεπτά). Όλα μένουν στη συσκευή
+
+# pt: Desde sempre
+# tr: Από πάντα
+t-794457a4 = Από πάντα
+
+# pt: Dias da semana
+# tr: Ημέρες της εβδομάδας
+t-523d119c = Ημέρες της εβδομάδας
+
+# pt: Este ano
+# tr: Φέτος
+t-1405eabe = Φέτος
+
+# pt: Nada tocado neste período
+# tr: Δεν παίχτηκε τίποτα σε αυτό το διάστημα
+t-893b429d = Δεν παίχτηκε τίποτα σε αυτό το διάστημα
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Ακούστε μερικά κομμάτια μέχρι τη μέση και θα αρχίσουν να μετράνε εδώ.
+t-36f0c907 = Ακούστε μερικά κομμάτια μέχρι τη μέση και θα αρχίσουν να μετράνε εδώ.
+
+# pt: Quando você ouve
+# tr: Πότε ακούτε
+t-f2ab4849 = Πότε ακούτε
+
+# pt: Seus artistas
+# tr: Οι καλλιτέχνες σας
+t-b7297f34 = Οι καλλιτέχνες σας
+
+# pt: Seus álbuns
+# tr: Τα άλμπουμ σας
+t-2c27e5ab = Τα άλμπουμ σας
+
+# pt: Suas estatísticas
+# tr: Τα στατιστικά σας
+t-e438e6b7 = Τα στατιστικά σας
+
+# pt: Suas faixas
+# tr: Τα κομμάτια σας
+t-9a95bf1b = Τα κομμάτια σας
+
+# pt: dia seguido
+# tr: ημέρα στη σειρά
+t-e765f343 = ημέρα στη σειρά
+
+# pt: dias seguidos
+# tr: ημέρες στη σειρά
+t-1fd9e649 = ημέρες στη σειρά
+
+# pt: faixas únicas
+# tr: μοναδικά κομμάτια
+t-13415010 = μοναδικά κομμάτια
+
+# pt: minutos ouvidos
+# tr: λεπτά ακρόασης
+t-6aca9979 = λεπτά ακρόασης
+
+# pt: reproduções
+# tr: αναπαραγωγές
+t-a9ad9532 = αναπαραγωγές
+
+# pt: Anos {d}
+# tr: Η δεκαετία του {d}
+t-59c5910e = Η δεκαετία του { $d }
+
+# pt: Nada aqui por enquanto
+# tr: Τίποτα εδώ προς το παρόν
+t-cd6f8243 = Τίποτα εδώ προς το παρόν
+
+# pt: O PC procura no Soulseek, baixa, converte e manda para cá.
+# tr: Το PC ψάχνει στο Soulseek, κατεβάζει, μετατρέπει και το στέλνει εδώ.
+t-d1f75d37 = Το PC ψάχνει στο Soulseek, κατεβάζει, μετατρέπει και το στέλνει εδώ.
+
+# pt: Os álbuns que entraram por último
+# tr: Τα άλμπουμ που μπήκαν πιο πρόσφατα
+t-1b5306a9 = Τα άλμπουμ που μπήκαν πιο πρόσφατα
+
+# pt: Pareie com o PC na aba PC para pedir músicas que não estão aqui.
+# tr: Κάντε σύζευξη με το PC στην καρτέλα PC για να ζητήσετε μουσική που δεν υπάρχει εδώ.
+t-f9fe6b02 = Κάντε σύζευξη με το PC στην καρτέλα PC για να ζητήσετε μουσική που δεν υπάρχει εδώ.
+
+# pt: Pedir “{termo}” ao PC
+# tr: Ζήτηση «{termo}» από το PC
+t-7bfd61ca = Ζήτηση «{ $termo }» από το PC
+
+# pt: Arrastar para reordenar
+# tr: Σύρετε για αναδιάταξη
+t-e98da86b = Σύρετε για αναδιάταξη
+
+# pt: Limpar o que vem a seguir
+# tr: Εκκαθάριση όσων έρχονται στη συνέχεια
+t-2f037046 = Εκκαθάριση όσων έρχονται στη συνέχεια
+
+# pt: Parar de repetir o bloco
+# tr: Διακοπή επανάληψης του μπλοκ
+t-11898313 = Διακοπή επανάληψης του μπλοκ
+
+# pt: Desafixado
+# tr: Η καρφίτσα αφαιρέθηκε
+t-4cd3d721 = Η καρφίτσα αφαιρέθηκε
+
+# pt: Desafixar {titulo}
+# tr: Αφαίρεση καρφίτσας από το {titulo}
+t-472dbd3d = Αφαίρεση καρφίτσας από το { $titulo }
+
+# pt: Descer {titulo}
+# tr: Μετακίνηση του {titulo} προς τα κάτω
+t-ba99a5ea = Μετακίνηση του { $titulo } προς τα κάτω
+
+# pt: FIXADOS
+# tr: ΚΑΡΦΙΤΣΩΜΕΝΑ
+t-dd9b48ef = ΚΑΡΦΙΤΣΩΜΕΝΑ
+
+# pt: Fixado
+# tr: Καρφιτσωμένο
+t-39e11b06 = Καρφιτσωμένο
+
+# pt: Fixado na biblioteca
+# tr: Καρφιτσωμένο στη βιβλιοθήκη
+t-43c314b1 = Καρφιτσωμένο στη βιβλιοθήκη
+
+# pt: Fixar {titulo}
+# tr: Καρφίτσωμα του {titulo}
+t-3bd01376 = Καρφίτσωμα του { $titulo }
+
+# pt: Subir {titulo}
+# tr: Μετακίνηση του {titulo} προς τα πάνω
+t-810036e9 = Μετακίνηση του { $titulo } προς τα πάνω
+
+# pt: As estatísticas já foram trazidas antes: não somam de novo.
+# tr: Τα στατιστικά έχουν ήδη μεταφερθεί: δεν θα προστεθούν ξανά.
+t-e2def2a6 = Τα στατιστικά έχουν ήδη μεταφερθεί: δεν θα προστεθούν ξανά.
+
+# pt: Backup
+# tr: Αντίγραφο ασφαλείας
+t-06bfc1ff = Αντίγραφο ασφαλείας
+
+# pt: Backup do Auxio Plus {v}
+# tr: Αντίγραφο ασφαλείας του Auxio Plus {v}
+t-8c33597a = Αντίγραφο ασφαλείας του Auxio Plus { $v }
+
+# pt: Backup do Auxio importado
+# tr: Το αντίγραφο ασφαλείας του Auxio εισήχθη
+t-3af983db = Το αντίγραφο ασφαλείας του Auxio εισήχθη
+
+# pt: Desfazer a importação
+# tr: Αναίρεση της εισαγωγής
+t-2249926d = Αναίρεση της εισαγωγής
+
+# pt: Desfazer a importação do Auxio?
+# tr: Αναίρεση της εισαγωγής από το Auxio;
+t-3fd50c11 = Αναίρεση της εισαγωγής από το Auxio;
+
+# pt: Escolher o arquivo do backup
+# tr: Επιλογή αρχείου αντιγράφου ασφαλείας
+t-27d3dcd3 = Επιλογή αρχείου αντιγράφου ασφαλείας
+
+# pt: Estatísticas, playlists e configurações voltam a ser como antes. O app recomeça.
+# tr: Τα στατιστικά, οι λίστες και οι ρυθμίσεις επιστρέφουν όπως ήταν. Η εφαρμογή επανεκκινείται.
+t-dd53f642 = Τα στατιστικά, οι λίστες και οι ρυθμίσεις επιστρέφουν όπως ήταν. Η εφαρμογή επανεκκινείται.
+
+# pt: Importado. O que veio e o que ficou:
+# tr: Η εισαγωγή ολοκληρώθηκε. Τι ήρθε και τι έμεινε:
+t-2db2e7ce = Η εισαγωγή ολοκληρώθηκε. Τι ήρθε και τι έμεινε:
+
+# pt: Lendo as músicas e casando com o backup…
+# tr: Ανάγνωση της μουσικής σας και αντιστοίχιση με το αντίγραφο ασφαλείας…
+t-163a4628 = Ανάγνωση της μουσικής σας και αντιστοίχιση με το αντίγραφο ασφαλείας…
+
+# pt: No Auxio Plus, abra Configurações › Backup › Exportar backup. Depois escolha o arquivo aqui: primeiro você vê o que vai acontecer, e nada muda até tocar em Importar.
+# tr: Στο Auxio Plus, ανοίξτε Ρυθμίσεις › Αντίγραφο ασφαλείας › Εξαγωγή αντιγράφου. Μετά επιλέξτε το αρχείο εδώ: πρώτα βλέπετε τι θα γίνει και τίποτα δεν αλλάζει μέχρι να πατήσετε Εισαγωγή.
+t-af0a2865 = Στο Auxio Plus, ανοίξτε Ρυθμίσεις › Αντίγραφο ασφαλείας › Εξαγωγή αντιγράφου. Μετά επιλέξτε το αρχείο εδώ: πρώτα βλέπετε τι θα γίνει και τίποτα δεν αλλάζει μέχρι να πατήσετε Εισαγωγή.
+
+# pt: Não deu para ler o arquivo
+# tr: Δεν ήταν δυνατή η ανάγνωση του αρχείου
+t-7fbb71e5 = Δεν ήταν δυνατή η ανάγνωση του αρχείου
+
+# pt: não vem
+# tr: δεν μεταφέρεται
+t-91016058 = δεν μεταφέρεται
+
+# pt: {area} ({n})
+# tr: {area} ({n})
+t-2b1b5cb9 = { $area } ({ $n })
+
+# pt: {a} músicas com estatísticas achadas, {n} que não estão aqui; {p} playlists novas; {c} configurações
+# tr: Βρέθηκαν {a} κομμάτια με στατιστικά, {n} που δεν είναι σε αυτό το κινητό· {p} νέες λίστες· {c} ρυθμίσεις
+t-badc08d9 = Βρέθηκαν { $a } κομμάτια με στατιστικά, { $n } που δεν είναι σε αυτό το κινητό· { $p } νέες λίστες· { $c } ρυθμίσεις
+
+# pt: + Adicionar da biblioteca
+# tr: + Προσθήκη από τη βιβλιοθήκη
+t-75145d75 = + Προσθήκη από τη βιβλιοθήκη
+
+# pt: Abrir suas estatísticas
+# tr: Άνοιγμα των στατιστικών σας
+t-c5e546cb = Άνοιγμα των στατιστικών σας
+
+# pt: Adicionados recentemente
+# tr: Προστέθηκαν πρόσφατα
+t-b5ef4c5e = Προστέθηκαν πρόσφατα
+
+# pt: Adicionar ao Início
+# tr: Προσθήκη στην Αρχική
+t-91de32e7 = Προσθήκη στην Αρχική
+
+# pt: Chegou do PC
+# tr: Ήρθε από το PC
+t-6ce94594 = Ήρθε από το PC
+
+# pt: Copie músicas para a pasta Música do aparelho, ou pareie com o PC para trazer a sua coleção.
+# tr: Αντιγράψτε μουσική στον φάκελο Μουσική της συσκευής ή κάντε σύζευξη με το PC για να φέρετε τη συλλογή σας.
+t-d435ad6e = Αντιγράψτε μουσική στον φάκελο Μουσική της συσκευής ή κάντε σύζευξη με το PC για να φέρετε τη συλλογή σας.
+
+# pt: Em alta resolução
+# tr: Σε υψηλή ανάλυση
+t-98b3b3b6 = Σε υψηλή ανάλυση
+
+# pt: Lendo a sua música · {feitos} de {total}
+# tr: Ανάγνωση της μουσικής σας · {feitos} από {total}
+t-8c2cf6d7 = Ανάγνωση της μουσικής σας · { $feitos } από { $total }
+
+# pt: Mais de {nome}
+# tr: Περισσότερα από {nome}
+t-73160615 = Περισσότερα από { $nome }
+
+# pt: Mais dos seus gêneros
+# tr: Περισσότερα από τα είδη σας
+t-4fb1b266 = Περισσότερα από τα είδη σας
+
+# pt: Nenhuma música por aqui ainda
+# tr: Δεν υπάρχει ακόμα μουσική εδώ
+t-308ee313 = Δεν υπάρχει ακόμα μουσική εδώ
+
+# pt: Números da coleção
+# tr: Αριθμοί της συλλογής
+t-c7aeb9ab = Αριθμοί της συλλογής
+
+# pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original. Deixe ele ler a pasta Música.
+# tr: Το Audiophile παίζει τα αρχεία που βρίσκονται σε αυτή τη συσκευή, στην αρχική τους ποιότητα. Αφήστε το να διαβάσει τον φάκελο Μουσική.
+t-ca9a2bc8 = Το Audiophile παίζει τα αρχεία που βρίσκονται σε αυτή τη συσκευή, στην αρχική τους ποιότητα. Αφήστε το να διαβάσει τον φάκελο Μουσική.
+
+# pt: O que, quanto e quando você ouviu
+# tr: Τι, πόσο και πότε ακούσατε
+t-bac54d29 = Τι, πόσο και πότε ακούσατε
+
+# pt: PC: {rotulo}
+# tr: PC: {rotulo}
+t-a63b0bb1 = PC: { $rotulo }
+
+# pt: Procurando música no aparelho…
+# tr: Αναζήτηση μουσικής στη συσκευή…
+t-6e3c590b = Αναζήτηση μουσικής στη συσκευή…
+
+# pt: Seu ano em música
+# tr: Η χρονιά σας σε μουσική
+t-5f2cfa20 = Η χρονιά σας σε μουσική
+
+# pt: Seu {ano} em música
+# tr: Το {ano} σας σε μουσική
+t-65a3390a = Το { $ano } σας σε μουσική
+
+# pt: Sua música, sem anúncios e sem internet
+# tr: Η μουσική σας, χωρίς διαφημίσεις και χωρίς διαδίκτυο
+t-764d48b0 = Η μουσική σας, χωρίς διαφημίσεις και χωρίς διαδίκτυο
+
+# pt: Tocados recentemente
+# tr: Παίχτηκαν πρόσφατα
+t-3e67844b = Παίχτηκαν πρόσφατα
+
+# pt: Toque para mostrar ou esconder; as setas mudam a ordem.
+# tr: Πατήστε για εμφάνιση ή απόκρυψη· τα βέλη αλλάζουν τη σειρά.
+t-2de51ea3 = Πατήστε για εμφάνιση ή απόκρυψη· τα βέλη αλλάζουν τη σειρά.
+
+# pt: Tudo da biblioteca já está no Início.
+# tr: Όλα από τη βιβλιοθήκη υπάρχουν ήδη στην Αρχική.
+t-be8e23df = Όλα από τη βιβλιοθήκη υπάρχουν ήδη στην Αρχική.
+
+# pt: {hiRes} em alta resolução · tudo no aparelho, sem internet
+# tr: {hiRes} σε υψηλή ανάλυση · όλα στη συσκευή, χωρίς διαδίκτυο
+t-ec3e3205 = { $hiRes } σε υψηλή ανάλυση · όλα στη συσκευή, χωρίς διαδίκτυο
+
+# pt: Aponte para o QR na tela Aparelhos do PC
+# tr: Στρέψτε την κάμερα στον κωδικό QR στην οθόνη Συσκευές του PC
+t-2996bde2 = Στρέψτε την κάμερα στον κωδικό QR στην οθόνη Συσκευές του PC
+
+# pt: Sem a câmera não dá para ler o QR
+# tr: Χωρίς κάμερα δεν μπορεί να διαβαστεί ο κωδικός QR
+t-f16ab502 = Χωρίς κάμερα δεν μπορεί να διαβαστεί ο κωδικός QR
+
+# pt: Use “Colar o link” na aba PC, ou permita a câmera nas configurações do Android.
+# tr: Χρησιμοποιήστε το «Επικόλληση συνδέσμου» στην καρτέλα PC ή επιτρέψτε την κάμερα στις ρυθμίσεις του Android.
+t-514178fd = Χρησιμοποιήστε το «Επικόλληση συνδέσμου» στην καρτέλα PC ή επιτρέψτε την κάμερα στις ρυθμίσεις του Android.
+
+# pt: A seguir
+# tr: Στη συνέχεια
+t-1477df1b = Στη συνέχεια
+
+# pt: Este artista não tem lançamentos deste tipo na coleção.
+# tr: Αυτός ο καλλιτέχνης δεν έχει κυκλοφορίες αυτού του τύπου στη συλλογή.
+t-aea94d11 = Αυτός ο καλλιτέχνης δεν έχει κυκλοφορίες αυτού του τύπου στη συλλογή.
+
+# pt: FAIXA · ESCONDIDA
+# tr: ΚΟΜΜΑΤΙ · ΚΡΥΜΜΕΝΟ
+t-e1ad8b7b = ΚΟΜΜΑΤΙ · ΚΡΥΜΜΕΝΟ
+
+# pt: Faixa escondida: some do Descobrir e a fila pula ela
+# tr: Κρυμμένο κομμάτι: φεύγει από το Ανακάλυψη και η ουρά το προσπερνά
+t-a5afe25c = Κρυμμένο κομμάτι: φεύγει από το Ανακάλυψη και η ουρά το προσπερνά
+
+# pt: Letra: {origem}
+# tr: Στίχοι: {origem}
+t-65eaa800 = Στίχοι: { $origem }
+
+# pt: Limpar seleção
+# tr: Εκκαθάριση επιλογής
+t-1f799884 = Εκκαθάριση επιλογής
+
+# pt: Nada aqui
+# tr: Τίποτα εδώ
+t-9badc48d = Τίποτα εδώ
+
+# pt: Ponha um .lrc ao lado do arquivo, ou deixe as letras online ligadas.
+# tr: Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε ενεργούς τους διαδικτυακούς στίχους.
+t-d63f84de = Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε ενεργούς τους διαδικτυακούς στίχους.
+
+# pt: {n} selecionadas
+# tr: {n} επιλεγμένα
+t-281990ba = { $n } επιλεγμένα
+
+# pt: Abrir a letra
+# tr: Άνοιγμα των στίχων
+t-f8009fe4 = Άνοιγμα των στίχων
+
+# pt: Abrir o artista
+# tr: Άνοιγμα του καλλιτέχνη
+t-e664c808 = Άνοιγμα του καλλιτέχνη
+
+# pt: Desembaralhar
+# tr: Κατάργηση τυχαίας σειράς
+t-a4dd430a = Κατάργηση τυχαίας σειράς
+
+# pt: Enviar
+# tr: Αποστολή
+t-4302a4a0 = Αποστολή
+
+# pt: Esta faixa não tem letra
+# tr: Αυτό το κομμάτι δεν έχει στίχους
+t-5a4f54bc = Αυτό το κομμάτι δεν έχει στίχους
+
+# pt: Fechar a letra
+# tr: Κλείσιμο των στίχων
+t-72b9bfcf = Κλείσιμο των στίχων
+
+# pt: Fechar o player
+# tr: Κλείσιμο του προγράμματος αναπαραγωγής
+t-831972c6 = Κλείσιμο του προγράμματος αναπαραγωγής
+
+# pt: Não repetir
+# tr: Χωρίς επανάληψη
+t-d3604bf1 = Χωρίς επανάληψη
+
+# pt: Pular para esta linha
+# tr: Μετάβαση σε αυτή τη γραμμή
+t-42272a9c = Μετάβαση σε αυτή τη γραμμή
+
+# pt: Repetir a faixa
+# tr: Επανάληψη κομματιού
+t-b60aa246 = Επανάληψη κομματιού
+
+# pt: Repetir a fila
+# tr: Επανάληψη ουράς
+t-002be3b1 = Επανάληψη ουράς
+
+# pt: Sua fila
+# tr: Η ουρά σας
+t-e013fe96 = Η ουρά σας
+
+# pt: sincronizada · {origem}
+# tr: συγχρονισμένοι · {origem}
+t-b7fb14c6 = συγχρονισμένοι · { $origem }
+
+# pt:  · direto
+# tr:  · απευθείας
+t-d38f89fb = {""} · απευθείας
+
+# pt:  · pelo relay
+# tr:  · μέσω relay
+t-de8228ef = {""} · μέσω relay
+
+# pt: Aceita MP3
+# tr: Αποδοχή MP3
+t-f32984b6 = Αποδοχή MP3
+
+# pt: Anterior no PC
+# tr: Προηγούμενο στο PC
+t-e1a91355 = Προηγούμενο στο PC
+
+# pt: Artista e álbum (ou faixa)
+# tr: Καλλιτέχνης και άλμπουμ (ή κομμάτι)
+t-29162074 = Καλλιτέχνης και άλμπουμ (ή κομμάτι)
+
+# pt: Baixar o volume do PC
+# tr: Μείωση έντασης του PC
+t-04d71df1 = Μείωση έντασης του PC
+
+# pt: Colar o link
+# tr: Επικόλληση συνδέσμου
+t-28f62509 = Επικόλληση συνδέσμου
+
+# pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
+# tr: Με το Audiophile στο PC, ζητάτε άλμπουμ από εδώ (το PC ψάχνει, κατεβάζει και ελέγχει την ποιότητα), παίρνετε τη μουσική στο κινητό αυτόματα και ελέγχετε τι παίζει εκεί. Χωρίς λογαριασμό, χωρίς cloud: μόνο το PC σας.
+t-3153308c = Με το Audiophile στο PC, ζητάτε άλμπουμ από εδώ (το PC ψάχνει, κατεβάζει και ελέγχει την ποιότητα), παίρνετε τη μουσική στο κινητό αυτόματα και ελέγχετε τι παίζει εκεί. Χωρίς λογαριασμό, χωρίς cloud: μόνο το PC σας.
+
+# pt: Discografia
+# tr: Δισκογραφία
+t-539b4ff1 = Δισκογραφία
+
+# pt: Escolher fonte
+# tr: Επιλογή πηγής
+t-1a7896d4 = Επιλογή πηγής
+
+# pt: Esquecer este PC
+# tr: Ξεχάστε αυτό το PC
+t-ec65ea08 = Ξεχάστε αυτό το PC
+
+# pt: Ler o QR do PC
+# tr: Σάρωση του QR του PC
+t-0cce3bfe = Σάρωση του QR του PC
+
+# pt: Ligue o celular ao seu PC
+# tr: Συνδέστε το κινητό με το PC σας
+t-ef5dd88e = Συνδέστε το κινητό με το PC σας
+
+# pt: Link do PC
+# tr: Σύνδεσμος PC
+t-82f0b24f = Σύνδεσμος PC
+
+# pt: Nada tocando no PC agora
+# tr: Δεν παίζει τίποτα στο PC αυτή τη στιγμή
+t-efea0123 = Δεν παίζει τίποτα στο PC αυτή τη στιγμή
+
+# pt: No PC, abra Aparelhos e permita “{v}”. Esta tela atualiza sozinha.
+# tr: Στο PC, ανοίξτε το Συσκευές και επιτρέψτε το «{v}». Αυτή η οθόνη ενημερώνεται μόνη της.
+t-f9fa6292 = Στο PC, ανοίξτε το Συσκευές και επιτρέψτε το «{ $v }». Αυτή η οθόνη ενημερώνεται μόνη της.
+
+# pt: No PC: Aparelhos → Parear um celular. Depois:
+# tr: Στο PC: Συσκευές → Σύζευξη κινητού. Μετά:
+t-0031a245 = Στο PC: Συσκευές → Σύζευξη κινητού. Μετά:
+
+# pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
+# tr: Το PC είναι απενεργοποιημένο ή εκτός σύνδεσης. Τα αιτήματα που κάνετε τώρα μπαίνουν στην ουρά και στέλνονται όταν επανέλθει.
+t-2db648dd = Το PC είναι απενεργοποιημένο ή εκτός σύνδεσης. Τα αιτήματα που κάνετε τώρα μπαίνουν στην ουρά και στέλνονται όταν επανέλθει.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: Το PC ανακάλεσε την πρόσβαση αυτού του κινητού. Ξεχάστε το PC και κάντε ξανά σύζευξη.
+t-1f74c3f0 = Το PC ανακάλεσε την πρόσβαση αυτού του κινητού. Ξεχάστε το PC και κάντε ξανά σύζευξη.
+
+# pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
+# tr: Το κινητό σταματά να ζητά και να συγχρονίζει. Η μουσική που έχει ήδη φτάσει μένει.
+t-40d983ac = Το κινητό σταματά να ζητά και να συγχρονίζει. Η μουσική που έχει ήδη φτάσει μένει.
+
+# pt: Os álbuns que você escolher no PC chegam sozinhos
+# tr: Τα άλμπουμ που επιλέγετε στο PC έρχονται μόνα τους
+t-b9f22cc2 = Τα άλμπουμ που επιλέγετε στο PC έρχονται μόνα τους
+
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
+# tr: Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
+t-b817045a = Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
+
+# pt: Pareando…
+# tr: Σύζευξη…
+t-b840be23 = Σύζευξη…
+
+# pt: Parear
+# tr: Σύζευξη
+t-a9500c90 = Σύζευξη
+
+# pt: Pedidos
+# tr: Αιτήματα
+t-1a5ac945 = Αιτήματα
+
+# pt: Pedir música
+# tr: Ζήτηση μουσικής
+t-915ea927 = Ζήτηση μουσικής
+
+# pt: Próxima no PC
+# tr: Επόμενο στο PC
+t-759bb7d0 = Επόμενο στο PC
+
+# pt: Recebendo {arquivosFeitos} de {arquivos}
+# tr: Λήψη {arquivosFeitos} από {arquivos}
+t-d17eef67 = Λήψη { $arquivosFeitos } από { $arquivos }
+
+# pt: Receber a música do PC
+# tr: Λήψη μουσικής από το PC
+t-9e9dbcea = Λήψη μουσικής από το PC
+
+# pt: Sincronizar agora
+# tr: Συγχρονισμός τώρα
+t-6f06ac6d = Συγχρονισμός τώρα
+
+# pt: Subir o volume do PC
+# tr: Αύξηση έντασης του PC
+t-9512fc49 = Αύξηση έντασης του PC
+
+# pt: Só carregando
+# tr: Μόνο όταν φορτίζει
+t-6709e7e6 = Μόνο όταν φορτίζει
+
+# pt: Só no Wi-Fi
+# tr: Μόνο σε Wi-Fi
+t-05a79849 = Μόνο σε Wi-Fi
+
+# pt: Só sem perdas
+# tr: Μόνο χωρίς απώλειες
+t-777900bc = Μόνο χωρίς απώλειες
+
+# pt: Tocando no PC
+# tr: Παίζει στο PC
+t-bdf59c3f = Παίζει στο PC
+
+# pt: arquivo novo
+# tr: νέο αρχείο
+t-e1e4c340 = νέο αρχείο
+
+# pt: arquivos novos
+# tr: νέα αρχεία
+t-86dce790 = νέα αρχεία
+
+# pt: erro
+# tr: σφάλμα
+t-356a7279 = σφάλμα
+
+# pt: erros
+# tr: σφάλματα
+t-209185be = σφάλματα
+
+# pt: tudo em dia
+# tr: όλα ενημερωμένα
+t-e4cfeb2d = όλα ενημερωμένα
+
+# pt: {naFila} pedido(s) esperando o PC voltar
+# tr: {naFila} αίτημα(τα) περιμένουν να επανέλθει το PC
+t-c2142074 = { $naFila } αίτημα(τα) περιμένουν να επανέλθει το PC
+
+# pt: Última sincronização: {novo}
+# tr: Τελευταίος συγχρονισμός: {novo}
+t-5fea5f4e = Τελευταίος συγχρονισμός: { $novo }
+
+# pt: álbum novo
+# tr: νέο άλμπουμ
+t-b1050c1f = νέο άλμπουμ
+
+# pt: álbuns novos
+# tr: νέα άλμπουμ
+t-daea4664 = νέα άλμπουμ
+
+# pt: “Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma.
+# tr: Το «Ζήτηση» αφήνει το PC να διαλέξει την καλύτερη πηγή· το «Επιλογή πηγής» δείχνει τις επιλογές με τη βαθμολογία της καθεμιάς.
+t-ce8c17c9 = Το «Ζήτηση» αφήνει το PC να διαλέξει την καλύτερη πηγή· το «Επιλογή πηγής» δείχνει τις επιλογές με τη βαθμολογία της καθεμιάς.
+
+# pt:  · procurando no Soulseek
+# tr:  · αναζήτηση στο Soulseek
+t-3bcc479b = {""} · αναζήτηση στο Soulseek
+
+# pt: Aceitar assim mesmo
+# tr: Αποδοχή παρ' όλα αυτά
+t-f7b36f0e = Αποδοχή παρ' όλα αυτά
+
+# pt: Aceito
+# tr: Αποδεκτό
+t-920b38de = Αποδεκτό
+
+# pt: Escolha a fonte
+# tr: Επιλέξτε την πηγή
+t-05e2a821 = Επιλέξτε την πηγή
+
+# pt: Escolher esta fonte
+# tr: Επιλογή αυτής της πηγής
+t-c78e3317 = Επιλογή αυτής της πηγής
+
+# pt: Fontes encontradas
+# tr: Πηγές που βρέθηκαν
+t-16afc08a = Πηγές που βρέθηκαν
+
+# pt: Lendo o pedido no PC…
+# tr: Ανάγνωση του αιτήματος στο PC…
+t-a63daac7 = Ανάγνωση του αιτήματος στο PC…
+
+# pt: Lista de desejos
+# tr: Λίστα επιθυμιών
+t-ef8eb6d6 = Λίστα επιθυμιών
+
+# pt: Na lista de desejos: o PC tenta de tempos em tempos
+# tr: Στη λίστα επιθυμιών: το PC προσπαθεί κάθε τόσο
+t-5b06cbcc = Στη λίστα επιθυμιών: το PC προσπαθεί κάθε τόσο
+
+# pt: Nenhum álbum de estúdio de {artista} falta na coleção do PC.
+# tr: Κανένα στούντιο άλμπουμ του/της {artista} δεν λείπει από τη συλλογή του PC.
+t-adbeddc8 = Κανένα στούντιο άλμπουμ του/της { $artista } δεν λείπει από τη συλλογή του PC.
+
+# pt: O PC está consultando o MusicBrainz…
+# tr: Το PC ελέγχει το MusicBrainz…
+t-6bf3bc6f = Το PC ελέγχει το MusicBrainz…
+
+# pt: O que falta de {artista}
+# tr: Τι λείπει από {artista}
+t-b7a7c8da = Τι λείπει από { $artista }
+
+# pt: Os resultados aparecem aqui conforme chegam.
+# tr: Τα αποτελέσματα εμφανίζονται εδώ καθώς φτάνουν.
+t-af7453d5 = Τα αποτελέσματα εμφανίζονται εδώ καθώς φτάνουν.
+
+# pt: Pedido cancelado
+# tr: Το αίτημα ακυρώθηκε
+t-692e5e4c = Το αίτημα ακυρώθηκε
+
+# pt: Procurando outra fonte
+# tr: Αναζήτηση άλλης πηγής
+t-efbe5cb1 = Αναζήτηση άλλης πηγής
+
+# pt: Qualidade suspeita no espectro
+# tr: Ύποπτη ποιότητα στο φάσμα
+t-a8187143 = Ύποπτη ποιότητα στο φάσμα
+
+# pt: Tentando de novo
+# tr: Νέα προσπάθεια
+t-08520617 = Νέα προσπάθεια
+
+# pt: Trocar a fonte
+# tr: Αλλαγή πηγής
+t-38695ef1 = Αλλαγή πηγής
+
+# pt: Você tem a discografia toda
+# tr: Έχετε ολόκληρη τη δισκογραφία
+t-aa024b79 = Έχετε ολόκληρη τη δισκογραφία
+
+# pt: confiança {conf}
+# tr: εμπιστοσύνη {conf}
+t-8a87aa8c = εμπιστοσύνη { $conf }
+
+# pt: fila {n}
+# tr: ουρά {n}
+t-67a0584b = ουρά { $n }
+
+# pt: já tem
+# tr: το έχετε ήδη
+t-e0b44397 = το έχετε ήδη
+
+# pt: vaga livre
+# tr: ελεύθερη θέση
+t-2449dcfe = ελεύθερη θέση
+
+# pt: {a} de {b} arquivos
+# tr: {a} από {b} αρχεία
+t-5d48d175 = { $a } από { $b } αρχεία
+
+# pt: {f} de {esp} faixas
+# tr: {f} από {esp} κομμάτια
+t-63f97ba4 = { $f } από { $esp } κομμάτια
+
+# pt:  · {n} na fila
+# tr:  · {n} στην ουρά
+t-1a8b0741 = {""} · { $n } στην ουρά
+
+# pt: A aba PC virou o cartão do PC dentro de Você
+# tr: Η καρτέλα PC έγινε η κάρτα του PC μέσα στο Εσείς
+t-56a0afb0 = Η καρτέλα PC έγινε η κάρτα του PC μέσα στο Εσείς
+
+# pt: Abas de resultado e categorias para explorar
+# tr: Καρτέλες αποτελεσμάτων και κατηγορίες για εξερεύνηση
+t-90172170 = Καρτέλες αποτελεσμάτων και κατηγορίες για εξερεύνηση
+
+# pt: Abrir o PC
+# tr: Άνοιγμα του PC
+t-38bfb2c3 = Άνοιγμα του PC
+
+# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
+# tr: Φίλοι στο Soulseek, Ιστορικό ανά ημέρα και αυτά τα Νέα
+t-c878e54b = Φίλοι στο Soulseek, Ιστορικό ανά ημέρα και αυτά τα Νέα
+
+# pt: Amigos no Soulseek
+# tr: Φίλοι στο Soulseek
+t-b8035fc3 = Φίλοι στο Soulseek
+
+# pt: Cinco atalhos embaixo do player
+# tr: Πέντε συντομεύσεις κάτω από το πρόγραμμα αναπαραγωγής
+t-b80831e8 = Πέντε συντομεύσεις κάτω από το πρόγραμμα αναπαραγωγής
+
+# pt: Configurações e privacidade
+# tr: Ρυθμίσεις και απόρρητο
+t-a8c06086 = Ρυθμίσεις και απόρρητο
+
+# pt: Copiar ID
+# tr: Αντιγραφή ID
+t-42b919e0 = Αντιγραφή ID
+
+# pt: De confiança
+# tr: Αξιόπιστο
+t-4aef7c35 = Αξιόπιστο
+
+# pt: Este celular
+# tr: Αυτό το κινητό
+t-46cdabbc = Αυτό το κινητό
+
+# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
+# tr: Ουρά σε μπλοκ: ανακατέψτε, επαναλάβετε ή αφαιρέστε ολόκληρο μπλοκ
+t-2fcbcd2c = Ουρά σε μπλοκ: ανακατέψτε, επαναλάβετε ή αφαιρέστε ολόκληρο μπλοκ
+
+# pt: Fixe álbuns, artistas, playlists e gêneros no topo
+# tr: Καρφιτσώστε άλμπουμ, καλλιτέχνες, λίστες και είδη στην κορυφή
+t-8e4d20fc = Καρφιτσώστε άλμπουμ, καλλιτέχνες, λίστες και είδη στην κορυφή
+
+# pt: Histórico
+# tr: Ιστορικό
+t-c8fb2150 = Ιστορικό
+
+# pt: Hoje
+# tr: Σήμερα
+t-22ee0759 = Σήμερα
+
+# pt: ID copiado
+# tr: Το ID αντιγράφηκε
+t-60450e5d = Το ID αντιγράφηκε
+
+# pt: ID {v}…
+# tr: ID {v}…
+t-557c9a04 = ID { $v }…
+
+# pt: Início personalizável: escolha e ordene as seções
+# tr: Προσαρμόσιμη Αρχική: επιλέξτε και ταξινομήστε τις ενότητες
+t-0e62e948 = Προσαρμόσιμη Αρχική: επιλέξτε και ταξινομήστε τις ενότητες
+
+# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
+# tr: Μενού ⋯ όπως στον υπολογιστή και νέα λίστα χωρίς έξοδο από το φύλλο
+t-6055ab48 = Μενού ⋯ όπως στον υπολογιστή και νέα λίστα χωρίς έξοδο από το φύλλο
+
+# pt: Modo Organizar: subir, descer, fixar e desafixar
+# tr: Λειτουργία Οργάνωση: μετακίνηση πάνω, κάτω, καρφίτσωμα και αφαίρεση καρφίτσας
+t-c45808dc = Λειτουργία Οργάνωση: μετακίνηση πάνω, κάτω, καρφίτσωμα και αφαίρεση καρφίτσας
+
+# pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
+# tr: Δεν έχει παιχτεί τίποτα ακόμα. Ό,τι ακούτε εμφανίζεται εδώ, ανά ημέρα.
+t-f638141c = Δεν έχει παιχτεί τίποτα ακόμα. Ό,τι ακούτε εμφανίζεται εδώ, ανά ημέρα.
+
+# pt: Nome deste aparelho
+# tr: Όνομα αυτής της συσκευής
+t-c2416d13 = Όνομα αυτής της συσκευής
+
+# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
+# tr: Νέα γραμματοσειρά (Figtree), πιο στρογγυλεμένες γωνίες και εικονίδια που δείχνουν τι κάνουν
+t-76dd6dca = Νέα γραμματοσειρά (Figtree), πιο στρογγυλεμένες γωνίες και εικονίδια που δείχνουν τι κάνουν
+
+# pt: Novidades
+# tr: Νέα
+t-8a6e2b70 = Νέα
+
+# pt: O que mudou em cada versão
+# tr: Τι άλλαξε σε κάθε έκδοση
+t-bd15e145 = Τι άλλαξε σε κάθε έκδοση
+
+# pt: O que você ouviu, por dia
+# tr: Τι ακούσατε, ανά ημέρα
+t-470f1941 = Τι ακούσατε, ανά ημέρα
+
+# pt: Ocultar faixas
+# tr: Απόκρυψη κομματιών
+t-ceceb71b = Απόκρυψη κομματιών
+
+# pt: Ontem
+# tr: Χθες
+t-0bf5e492 = Χθες
+
+# pt: Pedidos, sincronia e controle do PC
+# tr: Αιτήματα, συγχρονισμός και έλεγχος του PC
+t-dbe96c86 = Αιτήματα, συγχρονισμός και έλεγχος του PC
+
+# pt: Perfil com nome e ID de pareamento
+# tr: Προφίλ με όνομα και ID σύζευξης
+t-615ff4ae = Προφίλ με όνομα και ID σύζευξης
+
+# pt: Por último: {titulo} · {v}
+# tr: Τελευταίο: {titulo} · {v}
+t-ec152cc2 = Τελευταίο: { $titulo } · { $v }
+
+# pt: Página da faixa com letra, créditos e parecidas
+# tr: Σελίδα κομματιού με στίχους, συντελεστές και παρόμοια
+t-35efc804 = Σελίδα κομματιού με στίχους, συντελεστές και παρόμοια
+
+# pt: Página do artista com abas
+# tr: Σελίδα καλλιτέχνη με καρτέλες
+t-40bbcb8f = Σελίδα καλλιτέχνη με καρτέλες
+
+# pt: R7.1 · Design
+# tr: R7.1 · Σχεδιασμός
+t-534ab010 = R7.1 · Σχεδιασμός
+
+# pt: R7.10 · Você
+# tr: R7.10 · Εσείς
+t-c905f091 = R7.10 · Εσείς
+
+# pt: R7.4 · Início
+# tr: R7.4 · Αρχική
+t-ed048c1f = R7.4 · Αρχική
+
+# pt: R7.5 · Descobrir
+# tr: R7.5 · Ανακάλυψη
+t-8d75e44b = R7.5 · Ανακάλυψη
+
+# pt: R7.6 · Buscar e Explorar
+# tr: R7.6 · Αναζήτηση και Εξερεύνηση
+t-2bf6954f = R7.6 · Αναζήτηση και Εξερεύνηση
+
+# pt: R7.7 · Páginas
+# tr: R7.7 · Σελίδες
+t-3e747cca = R7.7 · Σελίδες
+
+# pt: R7.8 · Tocando e fila
+# tr: R7.8 · Παίζει τώρα και ουρά
+t-7b75f51a = R7.8 · Παίζει τώρα και ουρά
+
+# pt: R7.9 · Biblioteca
+# tr: R7.9 · Βιβλιοθήκη
+t-6e2a47f6 = R7.9 · Βιβλιοθήκη
+
+# pt: Segure o mini-player para as ações da faixa
+# tr: Κρατήστε πατημένο το μίνι πρόγραμμα αναπαραγωγής για τις ενέργειες του κομματιού
+t-60cbfcaf = Κρατήστε πατημένο το μίνι πρόγραμμα αναπαραγωγής για τις ενέργειες του κομματιού
+
+# pt: Seu ano em música, artistas e horários
+# tr: Η χρονιά σας σε μουσική, καλλιτέχνες και ώρες
+t-13d27cae = Η χρονιά σας σε μουσική, καλλιτέχνες και ώρες
+
+# pt: Tocando do histórico
+# tr: Αναπαραγωγή από το ιστορικό
+t-5b5ff66d = Αναπαραγωγή από το ιστορικό
+
+# pt: Um feed da sua coleção com prévias que começam no clímax
+# tr: Ένα feed της συλλογής σας με προεπισκοπήσεις που ξεκινούν από το αποκορύφωμα
+t-8d0abcbe = Ένα feed της συλλογής σας με προεπισκοπήσεις που ξεκινούν από το αποκορύφωμα
+
+# pt: agora
+# tr: τώρα
+t-a89a0bdb = τώρα
+
+# pt: ainda não visto
+# tr: δεν έχει εμφανιστεί ακόμα
+t-f4ca06a6 = δεν έχει εμφανιστεί ακόμα
+
+# pt: e mais {v} no PC
+# tr: και {v} ακόμα στο PC
+t-10c3b516 = και { $v } ακόμα στο PC
+
+# pt: hoje {h}
+# tr: σήμερα {h}
+t-89e7e37f = σήμερα { $h }
+
+# pt: há {n} min
+# tr: πριν από {n} λεπτά
+t-8786ad03 = πριν από { $n } λεπτά
+
+# pt: ontem
+# tr: χθες
+t-6638dff2 = χθες
+
+# pt: visto {q}
+# tr: εμφανίστηκε {q}
+t-fab2e06f = εμφανίστηκε { $q }
+
+# pt: você é {u}
+# tr: είστε {u}
+t-d1662fd5 = είστε { $u }
+
+# pt: 32 bits flutuante
+# tr: 32 bit κινητής υποδιαστολής
+t-88a851e2 = 32 bit κινητής υποδιαστολής
+
+# pt: arquivo {b}{k} kHz, {canais} canais
+# tr: αρχείο {b}{k} kHz, {canais} κανάλια
+t-7db78776 = αρχείο { $b }{ $k } kHz, { $canais } κανάλια
+
+# pt: canais {de} → {para}
+# tr: κανάλια {de} → {para}
+t-c5dd256f = κανάλια { $de } → { $para }
+
+# pt: compartilhado
+# tr: κοινόχρηστο
+t-c7e80b4c = κοινόχρηστο
+
+# pt: dither TPDF para {bits} bits
+# tr: dither TPDF στα {bits} bit
+t-5cc9c785 = dither TPDF στα { $bits } bit
+
+# pt: equalizador
+# tr: ισοσταθμιστής
+t-60ba719c = ισοσταθμιστής
+
+# pt: exclusivo
+# tr: αποκλειστικό
+t-020f3869 = αποκλειστικό
+
+# pt: reamostragem {de} → {para} kHz
+# tr: επαναδειγματοληψία {de} → {para} kHz
+t-2b413994 = επαναδειγματοληψία { $de } → { $para } kHz
+
+# pt: saída {modo} {k} kHz {a}
+# tr: έξοδος {modo} {k} kHz {a}
+t-787172f4 = έξοδος { $modo } { $k } kHz { $a }
+
+# pt: volume {porcento}%
+# tr: ένταση {porcento}%
+t-883f873c = ένταση { $porcento }%
+
+# pt: {b} bits
+# tr: {b} bit
+t-c2d56e21 = { $b } bit
+
+# pt: A a Z
+# tr: Α έως Ω
+t-863a9075 = Α έως Ω
+
+# pt: Adicionados há pouco
+# tr: Προστέθηκαν πρόσφατα
+t-996ba78f = Προστέθηκαν πρόσφατα
+
+# pt: Artista
+# tr: Καλλιτέχνης
+t-56156f4d = Καλλιτέχνης
+
+# pt: Artista desconhecido
+# tr: Άγνωστος καλλιτέχνης
+t-ed2b235d = Άγνωστος καλλιτέχνης
+
+# pt: Gênero desconhecido
+# tr: Άγνωστο είδος
+t-4ea437dd = Άγνωστο είδος
+
+# pt: Mais antigos
+# tr: Παλαιότερα
+t-c3232078 = Παλαιότερα
+
+# pt: Mais novos
+# tr: Νεότερα
+t-db1c2cce = Νεότερα
+
+# pt: Mais tocados
+# tr: Πιο παιγμένα
+t-e56c08ea = Πιο παιγμένα
+
+# pt: Tocados há pouco
+# tr: Παίχτηκαν πρόσφατα
+t-ca891da4 = Παίχτηκαν πρόσφατα
+
+# pt: Vários artistas
+# tr: Διάφοροι καλλιτέχνες
+t-f0a14125 = Διάφοροι καλλιτέχνες
+
+# pt: Z a A
+# tr: Ω έως Α
+t-73af7e05 = Ω έως Α
+
+# pt: Álbum desconhecido
+# tr: Άγνωστο άλμπουμ
+t-a6b1bad1 = Άγνωστο άλμπουμ
+
+# pt: Adicionada
+# tr: Προστέθηκε
+t-59d51f76 = Προστέθηκε
+
+# pt: Aleatória
+# tr: Τυχαία
+t-100ec4ec = Τυχαία
+
+# pt: Amei
+# tr: Αγαπήθηκε
+t-b9b39c91 = Αγαπήθηκε
+
+# pt: Ano
+# tr: Έτος
+t-78b5f84b = Έτος
+
+# pt: Artista do álbum
+# tr: Καλλιτέχνης άλμπουμ
+t-6148c616 = Καλλιτέχνης άλμπουμ
+
+# pt: Bits
+# tr: Bit
+t-0bbc2f99 = Bit
+
+# pt: Caminho
+# tr: Διαδρομή
+t-34be7cba = Διαδρομή
+
+# pt: Duração
+# tr: Διάρκεια
+t-68e6da54 = Διάρκεια
+
+# pt: Estrelas
+# tr: Αστέρια
+t-d2ae1b52 = Αστέρια
+
+# pt: Formato
+# tr: Μορφή
+t-a0a19aa7 = Μορφή
+
+# pt: Gênero
+# tr: Είδος
+t-d89890cd = Είδος
+
+# pt: Kbps
+# tr: Kbps
+t-5df19db1 = Kbps
+
+# pt: Taxa (kHz)
+# tr: Ρυθμός (kHz)
+t-6d627953 = Ρυθμός (kHz)
+
+# pt: Tocada pela última vez
+# tr: Τελευταία αναπαραγωγή
+t-c5e65176 = Τελευταία αναπαραγωγή
+
+# pt: Título
+# tr: Τίτλος
+t-f0dabef5 = Τίτλος
+
+# pt: Vezes tocada
+# tr: Αριθμός αναπαραγωγών
+t-b03495cc = Αριθμός αναπαραγωγών
+
+# pt: começa com
+# tr: ξεκινά με
+t-3ca1e87b = ξεκινά με
+
+# pt: contém
+# tr: περιέχει
+t-420ce1bc = περιέχει
+
+# pt: maior que
+# tr: μεγαλύτερο από
+t-bd6713fe = μεγαλύτερο από
+
+# pt: menor que
+# tr: μικρότερο από
+t-7f130c97 = μικρότερο από
+
+# pt: nos últimos (dias)
+# tr: τις τελευταίες (ημέρες)
+t-c9e7866e = τις τελευταίες (ημέρες)
+
+# pt: não contém
+# tr: δεν περιέχει
+t-84c65717 = δεν περιέχει
+
+# pt: não nos últimos (dias)
+# tr: όχι τις τελευταίες (ημέρες)
+t-a17b44c9 = όχι τις τελευταίες (ημέρες)
+
+# pt: não é
+# tr: δεν είναι
+t-77cb70b0 = δεν είναι
+
+# pt: termina com
+# tr: τελειώνει με
+t-2284c6be = τελειώνει με
+
+# pt: Álbum
+# tr: Άλμπουμ
+t-589fe421 = Άλμπουμ
+
+# pt: é
+# tr: είναι
+t-1e9de8c1 = είναι
+
+# pt: CSV (planilha)
+# tr: CSV (υπολογιστικό φύλλο)
+t-2a748119 = CSV (υπολογιστικό φύλλο)
+
+# pt: JSON
+# tr: JSON
+t-dfbd7fc3 = JSON
+
+# pt: M3U8 (players e celular)
+# tr: M3U8 (προγράμματα αναπαραγωγής και κινητό)
+t-f43456ca = M3U8 (προγράμματα αναπαραγωγής και κινητό)
+
+# pt: Texto (artista - título)
+# tr: Κείμενο (καλλιτέχνης - τίτλος)
+t-4e4f080d = Κείμενο (καλλιτέχνης - τίτλος)
+
+# pt: XSPF (VLC, padrão aberto)
+# tr: XSPF (VLC, ανοιχτό πρότυπο)
+t-4e0ddd6f = XSPF (VLC, ανοιχτό πρότυπο)
+
+# pt: arquivo .lrc
+# tr: αρχείο .lrc
+t-70eb465d = αρχείο .lrc
+
+# pt: tags do arquivo
+# tr: ετικέτες αρχείου
+t-df019b42 = ετικέτες αρχείου
+
+# pt: nenhum lançamento publicado nesse endereço
+# tr: δεν έχει δημοσιευτεί κυκλοφορία σε αυτή τη διεύθυνση
+t-7dcaf552 = δεν έχει δημοσιευτεί κυκλοφορία σε αυτή τη διεύθυνση
+
+# pt: o endereço das atualizações precisa ser https://
+# tr: η διεύθυνση των ενημερώσεων πρέπει να είναι https://
+t-43acd195 = η διεύθυνση των ενημερώσεων πρέπει να είναι https://
+
+# pt: o endereço do pacote precisa ser https://
+# tr: η διεύθυνση του πακέτου πρέπει να είναι https://
+t-b3bc48e7 = η διεύθυνση του πακέτου πρέπει να είναι https://
+
+# pt: o lançamento não publicou o SHA-256 do pacote; baixe pela página
+# tr: η κυκλοφορία δεν δημοσίευσε το SHA-256 του πακέτου· κατεβάστε το από τη σελίδα
+t-9f4a2e8c = η κυκλοφορία δεν δημοσίευσε το SHA-256 του πακέτου· κατεβάστε το από τη σελίδα
+
+# pt: o pacote baixado não confere (SHA-256 diferente); nada foi instalado
+# tr: το πακέτο που κατέβηκε δεν ταιριάζει (διαφορετικό SHA-256)· δεν εγκαταστάθηκε τίποτα
+t-1f0293f4 = το πακέτο που κατέβηκε δεν ταιριάζει (διαφορετικό SHA-256)· δεν εγκαταστάθηκε τίποτα
+
+# pt: o pacote não tem o audiophile-desktop.exe
+# tr: το πακέτο δεν περιέχει το audiophile-desktop.exe
+t-daf1ff5f = το πακέτο δεν περιέχει το audiophile-desktop.exe
+
+# pt: Abrir com
+# tr: Άνοιγμα με
+t-1e7a308a = Άνοιγμα με
+
+# pt: Iniciar com o Windows
+# tr: Εκκίνηση με τα Windows
+t-199162d3 = Εκκίνηση με τα Windows
+
+# pt: não achei {nome} em {pasta}
+# tr: δεν βρέθηκε το {nome} στο {pasta}
+t-1d02b1de = δεν βρέθηκε το { $nome } στο { $pasta }
+
+# pt: Playlist importada
+# tr: Η λίστα εισήχθη
+t-ca104ab4 = Η λίστα εισήχθη
+
+# pt: a curadoria agora é da esteira (remoção propagada, playlists e estatísticas para o celular)
+# tr: η επιμέλεια ανήκει πλέον στη γραμμή επεξεργασίας (διάδοση αφαίρεσης, λίστες και στατιστικά στο κινητό)
+t-b758dd2d = η επιμέλεια ανήκει πλέον στη γραμμή επεξεργασίας (διάδοση αφαίρεσης, λίστες και στατιστικά στο κινητό)
+
+# pt: a saída padrão do sistema
+# tr: η προεπιλεγμένη έξοδος του συστήματος
+t-38668570 = η προεπιλεγμένη έξοδος του συστήματος
+
+# pt: a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços
+# tr: η συνεδρία του Last.fm συνδέεται με το κλειδί API του Dopamine· συνδεθείτε ξανά στο Ρυθμίσεις › Υπηρεσίες
+t-fe18fe1b = η συνεδρία του Last.fm συνδέεται με το κλειδί API του Dopamine· συνδεθείτε ξανά στο Ρυθμίσεις › Υπηρεσίες
+
+# pt: arquivo ausente ou ilegível
+# tr: το αρχείο λείπει ή δεν διαβάζεται
+t-813459b1 = το αρχείο λείπει ή δεν διαβάζεται
+
+# pt: as bandas vieram em audioEqualizerGains
+# tr: οι μπάντες ήρθαν στο audioEqualizerGains
+t-fbf97690 = οι μπάντες ήρθαν στο audioEqualizerGains
+
+# pt: banco ilegível
+# tr: η βάση δεδομένων δεν διαβάζεται
+t-17d72730 = η βάση δεδομένων δεν διαβάζεται
+
+# pt: configuração que o app novo não conhece
+# tr: ρύθμιση που η νέα εφαρμογή δεν γνωρίζει
+t-15f02d29 = ρύθμιση που η νέα εφαρμογή δεν γνωρίζει
+
+# pt: data em que cada faixa entrou
+# tr: η ημερομηνία που μπήκε κάθε κομμάτι
+t-fc74951d = η ημερομηνία που μπήκε κάθε κομμάτι
+
+# pt: entra na próxima leitura da coleção
+# tr: ισχύει στην επόμενη ανάγνωση της συλλογής
+t-3d3e0f86 = ισχύει στην επόμενη ανάγνωση της συλλογής
+
+# pt: estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele
+# tr: κατάσταση οθόνης του Dopamine (τι ήταν ανοιχτό, πλάτη, θέση)· η νέα εφαρμογή θυμάται τη δική της
+t-d37b3054 = κατάσταση οθόνης του Dopamine (τι ήταν ανοιχτό, πλάτη, θέση)· η νέα εφαρμογή θυμάται τη δική της
+
+# pt: estava escondida da coleção no Dopamine
+# tr: ήταν κρυμμένο από τη συλλογή στο Dopamine
+t-8b2a4774 = ήταν κρυμμένο από τη συλλογή στο Dopamine
+
+# pt: faixa fora da coleção (apagada ou movida)
+# tr: κομμάτι εκτός συλλογής (διαγράφηκε ή μετακινήθηκε)
+t-fc0616f3 = κομμάτι εκτός συλλογής (διαγράφηκε ή μετακινήθηκε)
+
+# pt: fica a mais antiga (o "Chegou agora" não muda de uma vez)
+# tr: μένει το παλαιότερο (το «Μόλις έφτασε» δεν αλλάζει όλο μαζί)
+t-2666e33f = μένει το παλαιότερο (το «Μόλις έφτασε» δεν αλλάζει όλο μαζί)
+
+# pt: ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}
+# tr: έμεινε η επιλογή της νέας εφαρμογής ({atual})· το Dopamine είχε {dop}
+t-813cf2cf = έμεινε η επιλογή της νέας εφαρμογής ({ $atual })· το Dopamine είχε { $dop }
+
+# pt: formato desconhecido
+# tr: άγνωστη μορφή
+t-9b28ec83 = άγνωστη μορφή
+
+# pt: guardado nas credenciais (não aparece aqui)
+# tr: αποθηκευμένο στα διαπιστευτήρια (δεν εμφανίζεται εδώ)
+t-e5f5bca7 = αποθηκευμένο στα διαπιστευτήρια (δεν εμφανίζεται εδώ)
+
+# pt: nenhuma
+# tr: κανένα
+t-7acbb303 = κανένα
+
+# pt: notas, amei, tocadas e puladas
+# tr: βαθμολογίες, αγαπημένα, αναπαραγωγές και παραλείψεις
+t-1506cf6a = βαθμολογίες, αγαπημένα, αναπαραγωγές και παραλείψεις
+
+# pt: não deu para abrir o banco
+# tr: δεν ήταν δυνατό το άνοιγμα της βάσης δεδομένων
+t-a19b47fa = δεν ήταν δυνατό το άνοιγμα της βάσης δεδομένων
+
+# pt: não tem as 10 bandas
+# tr: δεν έχει τις 10 μπάντες
+t-583dd3ba = δεν έχει τις 10 μπάντες
+
+# pt: o ID de saída do Dopamine (navegador) não vale no WASAPI; escolha em Configurações › Áudio
+# tr: το ID εξόδου του Dopamine (πρόγραμμα περιήγησης) δεν ισχύει στο WASAPI· επιλέξτε ένα στο Ρυθμίσεις › Ήχος
+t-793a8341 = το ID εξόδου του Dopamine (πρόγραμμα περιήγησης) δεν ισχύει στο WASAPI· επιλέξτε ένα στο Ρυθμίσεις › Ήχος
+
+# pt: o app novo guarda a própria fila; a do Dopamine não substitui a dele
+# tr: η νέα εφαρμογή κρατά τη δική της ουρά· αυτή του Dopamine δεν αντικαθιστά τη δική της
+t-bce38460 = η νέα εφαρμογή κρατά τη δική της ουρά· αυτή του Dopamine δεν αντικαθιστά τη δική της
+
+# pt: o app novo já tem um token
+# tr: η νέα εφαρμογή έχει ήδη ένα token
+t-69bbb2a2 = η νέα εφαρμογή έχει ήδη ένα token
+
+# pt: o app novo já tem uma playlist com este nome
+# tr: η νέα εφαρμογή έχει ήδη λίστα με αυτό το όνομα
+t-a1d6f03d = η νέα εφαρμογή έχει ήδη λίστα με αυτό το όνομα
+
+# pt: o app novo não guarda a senha do Last.fm, só a sessão
+# tr: η νέα εφαρμογή δεν αποθηκεύει τον κωδικό του Last.fm, μόνο τη συνεδρία
+t-6beef039 = η νέα εφαρμογή δεν αποθηκεύει τον κωδικό του Last.fm, μόνο τη συνεδρία
+
+# pt: o app novo precisa do ID do seu aplicativo do Discord (Configurações › Serviços)
+# tr: η νέα εφαρμογή χρειάζεται το δικό σας ID εφαρμογής Discord (Ρυθμίσεις › Υπηρεσίες)
+t-6a0f48a1 = η νέα εφαρμογή χρειάζεται το δικό σας ID εφαρμογής Discord (Ρυθμίσεις › Υπηρεσίες)
+
+# pt: o número da faixa já aparece em toda lista de álbum
+# tr: ο αριθμός του κομματιού εμφανίζεται ήδη σε κάθε λίστα άλμπουμ
+t-6435be6d = ο αριθμός του κομματιού εμφανίζεται ήδη σε κάθε λίστα άλμπουμ
+
+# pt: são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem
+# tr: είναι η σειρά του ίδιου του άλμπουμ (από την εξαγωγή του CD), όχι δικές σας λίστες· το άλμπουμ παίζει ήδη με αυτή τη σειρά
+t-878ab33b = είναι η σειρά του ίδιου του άλμπουμ (από την εξαγωγή του CD), όχι δικές σας λίστες· το άλμπουμ παίζει ήδη με αυτή τη σειρά
+
+# pt: tabela Track ilegível
+# tr: ο πίνακας Track δεν διαβάζεται
+t-1a241373 = ο πίνακας Track δεν διαβάζεται
+
+# pt: tracksPageVisibleColumns: {c}
+# tr: tracksPageVisibleColumns: {c}
+t-6e0ee6d6 = tracksPageVisibleColumns: { $c }
+
+# pt: vazio
+# tr: κενό
+t-b1a855b6 = κενό
+
+# pt: {faixas} faixas, {uso} com uso
+# tr: {faixas} κομμάτια, {uso} με χρήση
+t-ca510e00 = { $faixas } κομμάτια, { $uso } με χρήση
+
+# pt: {n} faixas
+# tr: {n} κομμάτια
+t-dd788d15 = { $n } κομμάτια
+
+# pt: {n} faixas com uso: {m} juntadas, {i} já iguais, {f} fora da coleção
+# tr: {n} κομμάτια με χρήση: {m} συγχωνεύθηκαν, {i} ήδη ίδια, {f} εκτός συλλογής
+t-6a0db238 = { $n } κομμάτια με χρήση: { $m } συγχωνεύθηκαν, { $i } ήδη ίδια, { $f } εκτός συλλογής
+
+# pt: {n} faixas na fila
+# tr: {n} κομμάτια στην ουρά
+t-6f234058 = { $n } κομμάτια στην ουρά
+
+# pt: {n} faixas; {f} fora da coleção: {quais}
+# tr: {n} κομμάτια· {f} εκτός συλλογής: {quais}
+t-8fb797c0 = { $n } κομμάτια· { $f } εκτός συλλογής: { $quais }
+
+# pt: {n} listas dentro das pastas de álbum
+# tr: {n} λίστες μέσα σε φακέλους άλμπουμ
+t-720d60b6 = { $n } λίστες μέσα σε φακέλους άλμπουμ
+
+# pt: {n} notas que só o backup tinha
+# tr: {n} βαθμολογίες που είχε μόνο το αντίγραφο ασφαλείας
+t-83d8dfd5 = { $n } βαθμολογίες που είχε μόνο το αντίγραφο ασφαλείας
+
+# pt: {n} tiradas daqui também (os arquivos ficam)
+# tr: {n} αφαιρέθηκαν και εδώ (τα αρχεία μένουν)
+t-d64458c3 = { $n } αφαιρέθηκαν και εδώ (τα αρχεία μένουν)
+
+# pt: Arquivos do hub
+# tr: Αρχεία του hub
+t-92ce8d4d = Αρχεία του hub
+
+# pt: a bandeja é do app novo (Configurações › Sistema)
+# tr: η περιοχή ειδοποιήσεων ανήκει στη νέα εφαρμογή (Ρυθμίσεις › Σύστημα)
+t-12e5ab62 = η περιοχή ειδοποιήσεων ανήκει στη νέα εφαρμογή (Ρυθμίσεις › Σύστημα)
+
+# pt: a capa da pasta vem junto quando existe
+# tr: το εξώφυλλο του φακέλου έρχεται μαζί όταν υπάρχει
+t-c1099f8f = το εξώφυλλο του φακέλου έρχεται μαζί όταν υπάρχει
+
+# pt: a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis
+# tr: η γραμμή επεξεργασίας μετατρέπει σε Opus· άλλες μορφές μέσω `audiophile converter` ή των προφίλ
+t-59a85d3c = η γραμμή επεξεργασίας μετατρέπει σε Opus· άλλες μορφές μέσω `audiophile converter` ή των προφίλ
+
+# pt: a esteira organiza pelos nomes da coleção
+# tr: η γραμμή επεξεργασίας οργανώνει με τα ονόματα της συλλογής
+t-fd302de6 = η γραμμή επεξεργασίας οργανώνει με τα ονόματα της συλλογής
+
+# pt: a esteira sempre calcula o ReplayGain
+# tr: η γραμμή επεξεργασίας υπολογίζει πάντα το ReplayGain
+t-aa1492a5 = η γραμμή επεξεργασίας υπολογίζει πάντα το ReplayGain
+
+# pt: a esteira sempre copia as tags
+# tr: η γραμμή επεξεργασίας αντιγράφει πάντα τις ετικέτες
+t-a9001928 = η γραμμή επεξεργασίας αντιγράφει πάντα τις ετικέτες
+
+# pt: a esteira sempre embute a capa (tamanho em hub.max_cover)
+# tr: η γραμμή επεξεργασίας ενσωματώνει πάντα το εξώφυλλο (μέγεθος στο hub.max_cover)
+t-24ab236d = η γραμμή επεξεργασίας ενσωματώνει πάντα το εξώφυλλο (μέγεθος στο hub.max_cover)
+
+# pt: a esteira sempre lê as subpastas
+# tr: η γραμμή επεξεργασίας διαβάζει πάντα τους υποφακέλους
+t-b4dd785e = η γραμμή επεξεργασίας διαβάζει πάντα τους υποφακέλους
+
+# pt: a esteira só reconverte o que mudou
+# tr: η γραμμή επεξεργασίας μετατρέπει ξανά μόνο ό,τι άλλαξε
+t-aaee7025 = η γραμμή επεξεργασίας μετατρέπει ξανά μόνο ό,τι άλλαξε
+
+# pt: a esteira usa a taxa (bitrate); outros ajustes pelos perfis
+# tr: η γραμμή επεξεργασίας χρησιμοποιεί το bitrate· άλλες ρυθμίσεις μέσω των προφίλ
+t-9cd65eeb = η γραμμή επεξεργασίας χρησιμοποιεί το bitrate· άλλες ρυθμίσεις μέσω των προφίλ
+
+# pt: a esteira vigia as pastas sempre que está ligada
+# tr: η γραμμή επεξεργασίας παρακολουθεί τους φακέλους όποτε είναι ενεργή
+t-07a193e0 = η γραμμή επεξεργασίας παρακολουθεί τους φακέλους όποτε είναι ενεργή
+
+# pt: a extensão segue o formato
+# tr: η επέκταση ακολουθεί τη μορφή
+t-d3833076 = η επέκταση ακολουθεί τη μορφή
+
+# pt: a mesma (não mostrada)
+# tr: το ίδιο (δεν εμφανίζεται)
+t-0e811c44 = το ίδιο (δεν εμφανίζεται)
+
+# pt: a ponte com o Dopamine não existe mais (o player é o próprio app)
+# tr: η γέφυρα με το Dopamine δεν υπάρχει πια (το πρόγραμμα αναπαραγωγής είναι η ίδια η εφαρμογή)
+t-a7355f27 = η γέφυρα με το Dopamine δεν υπάρχει πια (το πρόγραμμα αναπαραγωγής είναι η ίδια η εφαρμογή)
+
+# pt: a saída é a pasta dos prontos
+# tr: η έξοδος είναι ο φάκελος των έτοιμων
+t-9815d444 = η έξοδος είναι ο φάκελος των έτοιμων
+
+# pt: arquivo ilegível
+# tr: μη αναγνώσιμο αρχείο
+t-bbef36d4 = μη αναγνώσιμο αρχείο
+
+# pt: as letras são buscadas de novo quando faltarem (LRCLIB)
+# tr: οι στίχοι ανακτώνται ξανά όταν λείπουν (LRCLIB)
+t-5b62dafe = οι στίχοι ανακτώνται ξανά όταν λείπουν (LRCLIB)
+
+# pt: buscas antigas e seus candidatos vencem; uma busca nova traz os de agora
+# tr: οι παλιές αναζητήσεις και οι υποψήφιοί τους λήγουν· μια νέα αναζήτηση φέρνει τους τρέχοντες
+t-d19f5acc = οι παλιές αναζητήσεις και οι υποψήφιοί τους λήγουν· μια νέα αναζήτηση φέρνει τους τρέχοντες
+
+# pt: com {n} eventos da linha do tempo
+# tr: με {n} γεγονότα του χρονολογίου
+t-294645fb = με { $n } γεγονότα του χρονολογίου
+
+# pt: configuração do conversor
+# tr: ρυθμίσεις του μετατροπέα
+t-0cb10436 = ρυθμίσεις του μετατροπέα
+
+# pt: controle interno do canal antigo
+# tr: εσωτερική τήρηση του παλιού καναλιού
+t-605ea000 = εσωτερική τήρηση του παλιού καναλιού
+
+# pt: entregas e falhas por usuário
+# tr: παραδόσεις και αποτυχίες ανά χρήστη
+t-61217da8 = παραδόσεις και αποτυχίες ανά χρήστη
+
+# pt: estado da janela do conversor antigo
+# tr: κατάσταση παραθύρου του παλιού μετατροπέα
+t-1f71fe69 = κατάσταση παραθύρου του παλιού μετατροπέα
+
+# pt: ficou a escolha do app novo ({atual}); o antigo tinha {velho}
+# tr: έμεινε η επιλογή της νέας εφαρμογής ({atual})· η παλιά είχε {velho}
+t-e7370443 = έμεινε η επιλογή της νέας εφαρμογής ({ $atual })· η παλιά είχε { $velho }
+
+# pt: guardada nas credenciais (não aparece aqui)
+# tr: αποθηκευμένη στα διαπιστευτήρια (δεν εμφανίζεται εδώ)
+t-1498c205 = αποθηκευμένη στα διαπιστευτήρια (δεν εμφανίζεται εδώ)
+
+# pt: o ReplayGain vai nas tags; o player normaliza
+# tr: το ReplayGain μπαίνει στις ετικέτες· το πρόγραμμα αναπαραγωγής εξισώνει την ένταση
+t-04bcb01f = το ReplayGain μπαίνει στις ετικέτες· το πρόγραμμα αναπαραγωγής εξισώνει την ένταση
+
+# pt: o app novo escolhe pelo número de núcleos
+# tr: η νέα εφαρμογή επιλέγει ανάλογα με τον αριθμό πυρήνων
+t-71bf8f76 = η νέα εφαρμογή επιλέγει ανάλογα με τον αριθμό πυρήνων
+
+# pt: o app novo já tem este pedido
+# tr: η νέα εφαρμογή έχει ήδη αυτό το αίτημα
+t-424ff8ef = η νέα εφαρμογή έχει ήδη αυτό το αίτημα
+
+# pt: o app novo já tem outra chave; ficou a dele
+# tr: η νέα εφαρμογή έχει ήδη άλλο κλειδί· έμεινε το δικό της
+t-c38110cd = η νέα εφαρμογή έχει ήδη άλλο κλειδί· έμεινε το δικό της
+
+# pt: o app novo lê os mesmos perfis (Configurações › Esteira › Perfis)
+# tr: η νέα εφαρμογή διαβάζει τα ίδια προφίλ (Ρυθμίσεις › Γραμμή επεξεργασίας › Προφίλ)
+t-35804646 = η νέα εφαρμογή διαβάζει τα ίδια προφίλ (Ρυθμίσεις › Γραμμή επεξεργασίας › Προφίλ)
+
+# pt: o cache de buscas do MusicBrainz é refeito pelo app novo
+# tr: η μνήμη cache αναζητήσεων του MusicBrainz ξαναχτίζεται από τη νέα εφαρμογή
+t-afe8242b = η μνήμη cache αναζητήσεων του MusicBrainz ξαναχτίζεται από τη νέα εφαρμογή
+
+# pt: o estado da ponte de playlists é refeito pela curadoria do app novo
+# tr: η κατάσταση της γέφυρας λιστών ξαναχτίζεται από την επιμέλεια της νέας εφαρμογής
+t-d0ce862b = η κατάσταση της γέφυρας λιστών ξαναχτίζεται από την επιμέλεια της νέας εφαρμογής
+
+# pt: o pareamento novo é pelo QR do app novo (canal iroh)
+# tr: η νέα σύζευξη γίνεται μέσω του QR της νέας εφαρμογής (κανάλι iroh)
+t-26722575 = η νέα σύζευξη γίνεται μέσω του QR της νέας εφαρμογής (κανάλι iroh)
+
+# pt: o tema é o do app novo
+# tr: το θέμα είναι της νέας εφαρμογής
+t-05892576 = το θέμα είναι της νέας εφαρμογής
+
+# pt: o índice "já tenho" é a própria biblioteca do app novo
+# tr: το ευρετήριο «το έχω ήδη» είναι η ίδια η βιβλιοθήκη της νέας εφαρμογής
+t-61d05d6c = το ευρετήριο «το έχω ήδη» είναι η ίδια η βιβλιοθήκη της νέας εφαρμογής
+
+# pt: opção que o app novo não tem
+# tr: επιλογή που η νέα εφαρμογή δεν έχει
+t-6e20d747 = επιλογή που η νέα εφαρμογή δεν έχει
+
+# pt: os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)
+# tr: οι συσκευές κάνουν ξανά σύζευξη μέσω του QR της νέας εφαρμογής (άλλο κανάλι, άλλο κλειδί)
+t-9012b1de = οι συσκευές κάνουν ξανά σύζευξη μέσω του QR της νέας εφαρμογής (άλλο κανάλι, άλλο κλειδί)
+
+# pt: os avisos são do app novo
+# tr: οι ειδοποιήσεις είναι της νέας εφαρμογής
+t-30adb1fa = οι ειδοποιήσεις είναι της νέας εφαρμογής
+
+# pt: os logs do app novo têm nível em Configurações › Avançado
+# tr: τα αρχεία καταγραφής της νέας εφαρμογής έχουν επίπεδο στο Ρυθμίσεις › Για προχωρημένους
+t-9a670d0b = τα αρχεία καταγραφής της νέας εφαρμογής έχουν επίπεδο στο Ρυθμίσεις › Για προχωρημένους
+
+# pt: tabela ilegível
+# tr: ο πίνακας δεν διαβάζεται
+t-e715acf4 = ο πίνακας δεν διαβάζεται
+
+# pt: vazia
+# tr: κενή
+t-bba86574 = κενή
+
+# pt: vem de hub.max_cover
+# tr: προέρχεται από το hub.max_cover
+t-a819eb49 = προέρχεται από το hub.max_cover
+
+# pt: vem de hub.playlists_sync
+# tr: προέρχεται από το hub.playlists_sync
+t-8c3c7eb2 = προέρχεται από το hub.playlists_sync
+
+# pt: {n} pedidos
+# tr: {n} αιτήματα
+t-eb0e7dc1 = { $n } αιτήματα
+
+# pt: {n} usuários somados
+# tr: {n} χρήστες αθροίστηκαν
+t-9b048abd = { $n } χρήστες αθροίστηκαν
+
+# pt: {t} ({q})
+# tr: {t} ({q})
+t-0a436217 = { $t } ({ $q })
+
+# pt: já trazido em {quando} ({resumo})
+# tr: έχει ήδη μεταφερθεί στις {quando} ({resumo})
+t-654da4ac = έχει ήδη μεταφερθεί στις { $quando } ({ $resumo })
+
+# pt: (não mostrado)
+# tr: (δεν εμφανίζεται)
+t-eff3c534 = (δεν εμφανίζεται)
+
+# pt: Compartilhamento
+# tr: Κοινή χρήση
+t-fca86fee = Κοινή χρήση
+
+# pt: Transferências
+# tr: Μεταφορές
+t-50a505c7 = Μεταφορές
+
+# pt: aparência da janela do Nicotine+ (o app novo tem o próprio tema)
+# tr: εμφάνιση παραθύρου του Nicotine+ (η νέα εφαρμογή έχει δικό της θέμα)
+t-ca1a62b5 = εμφάνιση παραθύρου του Nicotine+ (η νέα εφαρμογή έχει δικό της θέμα)
+
+# pt: as abas do app novo mostram o não lido de outro jeito
+# tr: οι καρτέλες της νέας εφαρμογής δείχνουν τα μη αναγνωσμένα με διαφορετικό τρόπο
+t-ca633b38 = οι καρτέλες της νέας εφαρμογής δείχνουν τα μη αναγνωσμένα με διαφορετικό τρόπο
+
+# pt: calculado a partir dos filtros de download
+# tr: υπολογίζεται από τα φίλτρα λήψης
+t-12ab2d40 = υπολογίζεται από τα φίλτρα λήψης
+
+# pt: censura e troca de palavras não existem no app novo
+# tr: η λογοκρισία και η αντικατάσταση λέξεων δεν υπάρχουν στη νέα εφαρμογή
+t-d21973ff = η λογοκρισία και η αντικατάσταση λέξεων δεν υπάρχουν στη νέα εφαρμογή
+
+# pt: comportamento da janela do Nicotine+
+# tr: συμπεριφορά παραθύρου του Nicotine+
+t-931c5fa2 = συμπεριφορά παραθύρου του Nicotine+
+
+# pt: comportamento de clique e árvore da janela do Nicotine+
+# tr: συμπεριφορά κλικ και δέντρου του παραθύρου του Nicotine+
+t-9d062981 = συμπεριφορά κλικ και δέντρου του παραθύρου του Nicotine+
+
+# pt: configuração ilegível
+# tr: οι ρυθμίσεις δεν διαβάζονται
+t-33099410 = οι ρυθμίσεις δεν διαβάζονται
+
+# pt: envios em andamento recomeçam quando quem pediu pedir de novo
+# tr: οι αποστολές σε εξέλιξη ξαναρχίζουν όταν ο παραλήπτης ζητήσει ξανά
+t-e2c79d89 = οι αποστολές σε εξέλιξη ξαναρχίζουν όταν ο παραλήπτης ζητήσει ξανά
+
+# pt: ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}
+# tr: έμεινε η επιλογή της νέας εφαρμογής ({atual})· το Nicotine+ είχε {nic}
+t-8cb22b9d = έμεινε η επιλογή της νέας εφαρμογής ({ $atual })· το Nicotine+ είχε { $nic }
+
+# pt: já estavam na fila do app novo
+# tr: ήταν ήδη στην ουρά της νέας εφαρμογής
+t-cbb058e7 = ήταν ήδη στην ουρά της νέας εφαρμογής
+
+# pt: o "tocando agora" do app novo é o próprio player (formato em Conversas)
+# tr: το «παίζει τώρα» της νέας εφαρμογής είναι το ίδιο το πρόγραμμα αναπαραγωγής (μορφή στις Συνομιλίες)
+t-aca9bc61 = το «παίζει τώρα» της νέας εφαρμογής είναι το ίδιο το πρόγραμμα αναπαραγωγής (μορφή στις Συνομιλίες)
+
+# pt: o app novo abre links no navegador do sistema
+# tr: η νέα εφαρμογή ανοίγει συνδέσμους στο πρόγραμμα περιήγησης του συστήματος
+t-611cbe99 = η νέα εφαρμογή ανοίγει συνδέσμους στο πρόγραμμα περιήγησης του συστήματος
+
+# pt: o app novo guarda os históricos e logs na pasta de dados dele
+# tr: η νέα εφαρμογή κρατά τα ιστορικά και τα αρχεία καταγραφής στον δικό της φάκελο δεδομένων
+t-c82cc3eb = η νέα εφαρμογή κρατά τα ιστορικά και τα αρχεία καταγραφής στον δικό της φάκελο δεδομένων
+
+# pt: o app novo já tem outra senha; ficou a dele (não mostrada)
+# tr: η νέα εφαρμογή έχει ήδη άλλον κωδικό· έμεινε ο δικός της (δεν εμφανίζεται)
+t-bf9b90c6 = η νέα εφαρμογή έχει ήδη άλλον κωδικό· έμεινε ο δικός της (δεν εμφανίζεται)
+
+# pt: o app novo não responde CTCP
+# tr: η νέα εφαρμογή δεν απαντά σε CTCP
+t-ff3fd3b4 = η νέα εφαρμογή δεν απαντά σε CTCP
+
+# pt: o app novo refaz o índice dele lendo as mesmas pastas
+# tr: η νέα εφαρμογή ξαναχτίζει το ευρετήριό της διαβάζοντας τους ίδιους φακέλους
+t-8a17f775 = η νέα εφαρμογή ξαναχτίζει το ευρετήριό της διαβάζοντας τους ίδιους φακέλους
+
+# pt: o índice é refeito na próxima leitura
+# tr: το ευρετήριο ξαναχτίζεται στην επόμενη ανάγνωση
+t-460fbef5 = το ευρετήριο ξαναχτίζεται στην επόμενη ανάγνωση
+
+# pt: os arquivos já estão nas pastas; a lista de concluídos do Nicotine+ não vem
+# tr: τα αρχεία είναι ήδη στους φακέλους· η λίστα ολοκληρωμένων του Nicotine+ δεν μεταφέρεται
+t-677c87e8 = τα αρχεία είναι ήδη στους φακέλους· η λίστα ολοκληρωμένων του Nicotine+ δεν μεταφέρεται
+
+# pt: os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app
+# tr: τα πρόσθετα του Nicotine+ δεν μεταφέρονται· η γέφυρα με το παλιό Audiophile είναι πλέον η ίδια η εφαρμογή
+t-b00bf47b = τα πρόσθετα του Nicotine+ δεν μεταφέρονται· η γέφυρα με το παλιό Audiophile είναι πλέον η ίδια η εφαρμογή
+
+# pt: server.autosearch (wishlist)
+# tr: server.autosearch (wishlist)
+t-1620ae07 = server.autosearch (wishlist)
+
+# pt: server.userlist (amigos)
+# tr: server.userlist (φίλοι)
+t-24d0a30e = server.userlist (φίλοι)
+
+# pt: volta para a fila de downloads
+# tr: επιστρέφει στην ουρά λήψεων
+t-a3766056 = επιστρέφει στην ουρά λήψεων
+
+# pt: {c} pastas compartilhadas, {a} amigos, {d} downloads na lista
+# tr: {c} κοινόχρηστοι φάκελοι, {a} φίλοι, {d} λήψεις στη λίστα
+t-e592b64e = { $c } κοινόχρηστοι φάκελοι, { $a } φίλοι, { $d } λήψεις στη λίστα
+
+# pt: {d} downloads e {e} envios somados
+# tr: {d} λήψεις και {e} αποστολές αθροίστηκαν
+t-abe54706 = { $d } λήψεις και { $e } αποστολές αθροίστηκαν
+
+# pt: {n} downloads
+# tr: {n} λήψεις
+t-18d36512 = { $n } λήψεις
+
+# pt: {n} downloads concluídos
+# tr: {n} ολοκληρωμένες λήψεις
+t-cdbeb992 = { $n } ολοκληρωμένες λήψεις
+
+# pt: {n} históricos copiados, {j} já existiam
+# tr: {n} ιστορικά αντιγράφηκαν, {j} υπήρχαν ήδη
+t-bed973eb = { $n } ιστορικά αντιγράφηκαν, { $j } υπήρχαν ήδη
+
+# pt: {n} novos
+# tr: {n} νέα
+t-3f380db2 = { $n } νέα
+
+# pt: {n} termos novos
+# tr: {n} νέοι όροι
+t-f865dc08 = { $n } νέοι όροι
+
+# pt: índice das pastas compartilhadas (*.dbn)
+# tr: ευρετήριο κοινόχρηστων φακέλων (*.dbn)
+t-0ae0788f = ευρετήριο κοινόχρηστων φακέλων (*.dbn)
+
+# pt: Migração aplicada
+# tr: Η μεταφορά εφαρμόστηκε
+t-7d6350ff = Η μεταφορά εφαρμόστηκε
+
+# pt: Ponto de volta: {pasta}
+# tr: Σημείο επαναφοράς: {pasta}
+t-a9becdf1 = Σημείο επαναφοράς: { $pasta }
+
+# pt: Simulação da migração (nada foi gravado)
+# tr: Προσομοίωση της μεταφοράς (δεν αποθηκεύτηκε τίποτα)
+t-b18ac382 = Προσομοίωση της μεταφοράς (δεν αποθηκεύτηκε τίποτα)
+
+# pt: absorvido
+# tr: απορροφήθηκε
+t-0a62c1a2 = απορροφήθηκε
+
+# pt: descartado
+# tr: απορρίφθηκε
+t-a30da455 = απορρίφθηκε
+
+# pt: falhou
+# tr: απέτυχε
+t-0c03e764 = απέτυχε
+
+# pt: importado
+# tr: εισήχθη
+t-b74d051a = εισήχθη
+
+# pt: juntado
+# tr: συγχωνεύτηκε
+t-b108b338 = συγχωνεύτηκε
+
+# pt: já tinha
+# tr: υπήρχε ήδη
+t-114c28b9 = υπήρχε ήδη
+
+# pt: Conta do Soulseek
+# tr: Λογαριασμός Soulseek
+t-a3e64678 = Λογαριασμός Soulseek
+
+# pt: Música (Audiophile)
+# tr: Μουσική (Audiophile)
+t-f1fd315a = Μουσική (Audiophile)
+
+# pt: entra no "Abrir com" de {n} tipos de arquivo; o padrão fica para você escolher no Windows
+# tr: προστέθηκε στο «Άνοιγμα με» για {n} τύπους αρχείων· την προεπιλογή την επιλέγετε εσείς στα Windows
+t-fc15a086 = προστέθηκε στο «Άνοιγμα με» για { $n } τύπους αρχείων· την προεπιλογή την επιλέγετε εσείς στα Windows
+
+# pt: já entra sozinho ao abrir
+# tr: συνδέεται ήδη αυτόματα κατά την εκκίνηση
+t-fc7660e5 = συνδέεται ήδη αυτόματα κατά την εκκίνηση
+
+# pt: já não entrava sozinho
+# tr: δεν συνδεόταν ήδη αυτόματα
+t-2be3c089 = δεν συνδεόταν ήδη αυτόματα
+
+# pt: não entra mais sozinho ao abrir; feche-o antes de abrir o app novo
+# tr: δεν συνδέεται πια αυτόματα κατά την εκκίνηση· κλείστε το πριν ανοίξετε τη νέα εφαρμογή
+t-c8e77ce6 = δεν συνδέεται πια αυτόματα κατά την εκκίνηση· κλείστε το πριν ανοίξετε τη νέα εφαρμογή
+
+# pt: o app antigo não iniciava com o Windows; nada muda
+# tr: η παλιά εφαρμογή δεν ξεκινούσε με τα Windows· δεν αλλάζει τίποτα
+t-007004bf = η παλιά εφαρμογή δεν ξεκινούσε με τα Windows· δεν αλλάζει τίποτα
+
+# pt: o app já está no "Abrir com" dos arquivos de música
+# tr: η εφαρμογή είναι ήδη στο «Άνοιγμα με» για τα αρχεία μουσικής
+t-003ba6fe = η εφαρμογή είναι ήδη στο «Άνοιγμα με» για τα αρχεία μουσικής
+
+# pt: o app novo inicia no lugar do antigo
+# tr: η νέα εφαρμογή ξεκινά στη θέση της παλιάς
+t-e92134ed = η νέα εφαρμογή ξεκινά στη θέση της παλιάς
+
+# pt: o app novo já iniciava com o Windows
+# tr: η νέα εφαρμογή ξεκινούσε ήδη με τα Windows
+t-0d0a915e = η νέα εφαρμογή ξεκινούσε ήδη με τα Windows
+
+# pt: passa a entrar sozinho ao abrir
+# tr: θα συνδέεται πλέον αυτόματα κατά την εκκίνηση
+t-a644312c = θα συνδέεται πλέον αυτόματα κατά την εκκίνηση
+
+# pt: sem conta configurada; entre em Soulseek › Conta
+# tr: δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
+t-dcf833a7 = δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
+
+# pt: Nada para desfazer
+# tr: Δεν υπάρχει τίποτα για αναίρεση
+t-014be083 = Δεν υπάρχει τίποτα για αναίρεση
+
+# pt: Não é um backup do Auxio Plus
+# tr: Δεν είναι αντίγραφο ασφαλείας του Auxio Plus
+t-3d9d41f5 = Δεν είναι αντίγραφο ασφαλείας του Auxio Plus
+
+# pt: já existe uma com esse nome
+# tr: υπάρχει ήδη μία με αυτό το όνομα
+t-22c925bc = υπάρχει ήδη μία με αυτό το όνομα
+
+# pt: já trazidas antes; não somam de novo
+# tr: έχουν ήδη μεταφερθεί· δεν αθροίζονται ξανά
+t-33507972 = έχουν ήδη μεταφερθεί· δεν αθροίζονται ξανά
+
+# pt: tocadas somadas às daqui, última vez a mais recente
+# tr: οι αναπαραγωγές προστέθηκαν σε αυτές εδώ, η τελευταία φορά είναι η πιο πρόσφατη
+t-f15d8b90 = οι αναπαραγωγές προστέθηκαν σε αυτές εδώ, η τελευταία φορά είναι η πιο πρόσφατη
+
+# pt: versão mais nova que a conhecida; o que for reconhecido entra
+# tr: έκδοση νεότερη από την γνωστή· ό,τι αναγνωρίζεται μεταφέρεται
+t-26000e0f = έκδοση νεότερη από την γνωστή· ό,τι αναγνωρίζεται μεταφέρεται
+
+# pt: {n} de {total} músicas; {f} não estão neste celular
+# tr: {n} από {total} κομμάτια· {f} δεν είναι σε αυτό το κινητό
+t-4e1aa651 = { $n } από { $total } κομμάτια· { $f } δεν είναι σε αυτό το κινητό
+
+# pt: {n} mudaram
+# tr: {n} άλλαξαν
+t-d4b8519c = { $n } άλλαξαν
+
+# pt: {n} músicas
+# tr: {n} κομμάτια
+t-f1fd9bb2 = { $n } κομμάτια
+
+# pt: {n} tocadas; a música não está neste celular
+# tr: {n} αναπαραγωγές· το κομμάτι δεν είναι σε αυτό το κινητό
+t-e56faaea = { $n } αναπαραγωγές· το κομμάτι δεν είναι σε αυτό το κινητό
+
+# pt: Não deu para criar a lista Amei: {e}
+# tr: Δεν ήταν δυνατή η δημιουργία της λίστας Αγαπημένα: {e}
+t-17cdc99a = Δεν ήταν δυνατή η δημιουργία της λίστας Αγαπημένα: { $e }
+
+# pt:  · até {a0}
+# tr:  · έως {a0}
+t-777806b4 = {""} · έως { $a0 }
+
+# pt:  · tira o que não toca há {a0} meses
+# tr:  · αφαιρεί ό,τι δεν έχει παιχτεί εδώ και {a0} μήνες
+t-48bbdc74 = {""} · αφαιρεί ό,τι δεν έχει παιχτεί εδώ και { $a0 } μήνες
+
+# pt: Arctic Monkeys
+# tr: Arctic Monkeys
+t-b4eb7757 = Arctic Monkeys
+
+# pt: Björk
+# tr: Björk
+t-e23e0d0b = Björk
+
+# pt: Canal desligado: os aparelhos não falam mais com o PC
+# tr: Το κανάλι απενεργοποιήθηκε: οι συσκευές δεν μιλούν πια με το PC
+t-0dcfce74 = Το κανάλι απενεργοποιήθηκε: οι συσκευές δεν μιλούν πια με το PC
+
+# pt: Canal dos aparelhos ligado: leia o QR no celular
+# tr: Το κανάλι συσκευών είναι ενεργό: σαρώστε το QR στο κινητό
+t-bc00912f = Το κανάλι συσκευών είναι ενεργό: σαρώστε το QR στο κινητό
+
+# pt: Código novo: o QR anterior parou de valer
+# tr: Νέος κωδικός: το προηγούμενο QR έπαψε να ισχύει
+t-bd594bdf = Νέος κωδικός: το προηγούμενο QR έπαψε να ισχύει
+
+# pt: Domingo
+# tr: Κυριακή
+t-1a02da56 = Κυριακή
+
+# pt: Favoritas
+# tr: Φαβορί
+t-64233396 = Φαβορί
+
+# pt: Legião Urbana
+# tr: Legião Urbana
+t-e41a4a8c = Legião Urbana
+
+# pt: Link do convite copiado
+# tr: Ο σύνδεσμος πρόσκλησης αντιγράφηκε
+t-78a9edfd = Ο σύνδεσμος πρόσκλησης αντιγράφηκε
+
+# pt: Massive Attack
+# tr: Massive Attack
+t-b9e763ff = Massive Attack
+
+# pt: Nada
+# tr: Τίποτα
+t-3fcaf847 = Τίποτα
+
+# pt: Não deu: {e}
+# tr: Δεν έγινε: {e}
+t-adf02ca3 = Δεν έγινε: { $e }
+
+# pt: Não gravei a configuração: {e}
+# tr: Δεν αποθηκεύτηκαν οι ρυθμίσεις: {e}
+t-b229f889 = Δεν αποθηκεύτηκαν οι ρυθμίσεις: { $e }
+
+# pt: Não gravei: {e}
+# tr: Δεν αποθηκεύτηκε: {e}
+t-c5bd4075 = Δεν αποθηκεύτηκε: { $e }
+
+# pt: O canal não ligou: {e}
+# tr: Το κανάλι δεν ξεκίνησε: {e}
+t-4862fb5b = Το κανάλι δεν ξεκίνησε: { $e }
+
+# pt: Para correr
+# tr: Για τρέξιμο
+t-bc4e0e38 = Για τρέξιμο
+
+# pt: Portishead
+# tr: Portishead
+t-5b8dc864 = Portishead
+
+# pt: Radiohead
+# tr: Radiohead
+t-7ef2c446 = Radiohead
+
+# pt: Titãs
+# tr: Titãs
+t-784caf2d = Titãs
+
+# pt: Tudo dos prontos
+# tr: Όλα από τα έτοιμα
+t-6ed54dd6 = Όλα από τα έτοιμα
+
+# pt: artista
+# tr: καλλιτέχνης
+t-7e24d0ad = καλλιτέχνης
+
+# pt: artistas
+# tr: καλλιτέχνες
+t-71f4cd7a = καλλιτέχνες
+
+# pt: as {a0} mais tocadas
+# tr: τα {a0} πιο παιγμένα
+t-0c0f81d1 = τα { $a0 } πιο παιγμένα
+
+# pt: o aparelho
+# tr: η συσκευή
+t-ec723b58 = η συσκευή
+
+# pt: playlist
+# tr: λίστα
+t-ab7dbb6b = λίστα
+
+# pt: playlists
+# tr: λίστες
+t-0eed86c8 = λίστες
+
+# pt: {a0} e {ultimo}
+# tr: {a0} και {ultimo}
+t-2c047b51 = { $a0 } και { $ultimo }
+
+# pt: {a0} permitido
+# tr: {a0} επιτράπηκε
+t-21ef7855 = { $a0 } επιτράπηκε
+
+# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
+# tr: Το {a0} θέλει σύζευξη: ανοίξτε το Συσκευές (Ctrl D) για να το επιτρέψετε
+t-585182ff = Το { $a0 } θέλει σύζευξη: ανοίξτε το Συσκευές (Ctrl D) για να το επιτρέψετε
+
+# pt: {a0} recusado
+# tr: {a0} απορρίφθηκε
+t-96b458fa = { $a0 } απορρίφθηκε
+
+# pt: {a0} revogado: a conexão caiu e nada mais passa
+# tr: {a0} ανακλήθηκε: η σύνδεση έπεσε και τίποτα άλλο δεν περνά
+t-e2dcff5b = { $a0 } ανακλήθηκε: η σύνδεση έπεσε και τίποτα άλλο δεν περνά
+
+# pt: {a0} saiu da lista
+# tr: {a0} αφαιρέθηκε από τη λίστα
+t-f968f0ec = { $a0 } αφαιρέθηκε από τη λίστα
+
+# pt: álbum
+# tr: άλμπουμ
+t-e50ea0c1 = άλμπουμ
+
+# pt: álbuns
+# tr: άλμπουμ
+t-580055a1 = άλμπουμ
+
+# pt: A coleção está vazia. Adicione uma pasta em Configurações.
+# tr: Η συλλογή είναι κενή. Προσθέστε έναν φάκελο στις Ρυθμίσεις.
+t-90d6347f = Η συλλογή είναι κενή. Προσθέστε έναν φάκελο στις Ρυθμίσεις.
+
+# pt: Aparelhos
+# tr: Συσκευές
+t-f7b280ec = Συσκευές
+
+# pt: Aparência
+# tr: Εμφάνιση
+t-76aa042f = Εμφάνιση
+
+# pt: Artistas
+# tr: Καλλιτέχνες
+t-c1be1e9a = Καλλιτέχνες
+
+# pt: Buscar
+# tr: Αναζήτηση
+t-2123cf5d = Αναζήτηση
+
+# pt: Buscar ações, telas e faixas…
+# tr: Αναζήτηση ενεργειών, οθονών και κομματιών…
+t-7e966ed2 = Αναζήτηση ενεργειών, οθονών και κομματιών…
+
+# pt: Buscar neste artista
+# tr: Αναζήτηση σε αυτόν τον καλλιτέχνη
+t-237f7e8e = Αναζήτηση σε αυτόν τον καλλιτέχνη
+
+# pt: Claro
+# tr: Ανοιχτό
+t-44fba952 = Ανοιχτό
+
+# pt: Comunidade
+# tr: Κοινότητα
+t-a649e898 = Κοινότητα
+
+# pt: Conectar ao Last.fm
+# tr: Σύνδεση με το Last.fm
+t-5c9acc5d = Σύνδεση με το Last.fm
+
+# pt: Conectar ao ListenBrainz
+# tr: Σύνδεση με το ListenBrainz
+t-a1b10c4b = Σύνδεση με το ListenBrainz
+
+# pt: Configurações
+# tr: Ρυθμίσεις
+t-049df215 = Ρυθμίσεις
+
+# pt: Copiado: cole onde quiser compartilhar
+# tr: Αντιγράφηκε: επικολλήστε το όπου θέλετε να το μοιραστείτε
+t-93ec326e = Αντιγράφηκε: επικολλήστε το όπου θέλετε να το μοιραστείτε
+
+# pt: Cor da capa no app
+# tr: Χρώμα εξώφυλλου στην εφαρμογή
+t-34886ab3 = Χρώμα εξώφυλλου στην εφαρμογή
+
+# pt: Ctrl ,
+# tr: Ctrl ,
+t-01abd100 = Ctrl ,
+
+# pt: Ctrl 0
+# tr: Ctrl 0
+t-1dabfd14 = Ctrl 0
+
+# pt: Ctrl 1
+# tr: Ctrl 1
+t-1eabfea7 = Ctrl 1
+
+# pt: Ctrl 2
+# tr: Ctrl 2
+t-1fac003a = Ctrl 2
+
+# pt: Ctrl 3
+# tr: Ctrl 3
+t-20ac01cd = Ctrl 3
+
+# pt: Ctrl 4
+# tr: Ctrl 4
+t-19abf6c8 = Ctrl 4
+
+# pt: Ctrl 5
+# tr: Ctrl 5
+t-1aabf85b = Ctrl 5
+
+# pt: Ctrl 6
+# tr: Ctrl 6
+t-1babf9ee = Ctrl 6
+
+# pt: Ctrl 7
+# tr: Ctrl 7
+t-1cabfb81 = Ctrl 7
+
+# pt: Ctrl 8
+# tr: Ctrl 8
+t-15abf07c = Ctrl 8
+
+# pt: Ctrl 9
+# tr: Ctrl 9
+t-16abf20f = Ctrl 9
+
+# pt: Ctrl D
+# tr: Ctrl D
+t-69ac74b8 = Ctrl D
+
+# pt: Ctrl E
+# tr: Ctrl E
+t-6aac764b = Ctrl E
+
+# pt: Ctrl J
+# tr: Ctrl J
+t-67ac7192 = Ctrl J
+
+# pt: Ctrl R
+# tr: Ctrl R
+t-7fac975a = Ctrl R
+
+# pt: Ctrl S
+# tr: Ctrl S
+t-80ac98ed = Ctrl S
+
+# pt: Ctrl ←
+# tr: Ctrl ←
+t-adfa0b5c = Ctrl ←
+
+# pt: Ctrl →
+# tr: Ctrl →
+t-affa0e82 = Ctrl →
+
+# pt: Descobrir
+# tr: Ανακάλυψη
+t-748cee5a = Ανακάλυψη
+
+# pt: Desligar
+# tr: Απενεργοποίηση
+t-864f1af6 = Απενεργοποίηση
+
+# pt: Desligar o aleatório
+# tr: Απενεργοποίηση τυχαίας σειράς
+t-1ae7ecce = Απενεργοποίηση τυχαίας σειράς
+
+# pt: Discord: mostrar o que está tocando
+# tr: Discord: εμφάνιση του τι παίζει
+t-d952f29b = Discord: εμφάνιση του τι παίζει
+
+# pt: Discord: parar de mostrar
+# tr: Discord: διακοπή εμφάνισης
+t-f6d1dbfe = Discord: διακοπή εμφάνισης
+
+# pt: Embaralhando a coleção
+# tr: Τυχαία αναπαραγωγή της συλλογής
+t-d1207594 = Τυχαία αναπαραγωγή της συλλογής
+
+# pt: Escuro
+# tr: Σκούρο
+t-5b6b1b22 = Σκούρο
+
+# pt: Espaço
+# tr: Space
+t-2f737ead = Space
+
+# pt: Esteira
+# tr: Γραμμή επεξεργασίας
+t-4afa2974 = Γραμμή επεξεργασίας
+
+# pt: Faixa anterior
+# tr: Προηγούμενο κομμάτι
+t-ca8f6ea8 = Προηγούμενο κομμάτι
+
+# pt: Faixas
+# tr: Κομμάτια
+t-b27d2c19 = Κομμάτια
+
+# pt: Fazer backup das estrelas e do “amei”
+# tr: Αντίγραφο ασφαλείας των αστεριών και των αγαπημένων
+t-711fd66f = Αντίγραφο ασφαλείας των αστεριών και των αγαπημένων
+
+# pt: Filtrar
+# tr: Φίλτρο
+t-942015e5 = Φίλτρο
+
+# pt: Filtrar artistas
+# tr: Φιλτράρισμα καλλιτεχνών
+t-cbf37c48 = Φιλτράρισμα καλλιτεχνών
+
+# pt: Filtrar faixas
+# tr: Φιλτράρισμα κομματιών
+t-158cb773 = Φιλτράρισμα κομματιών
+
+# pt: Filtrar gêneros
+# tr: Φιλτράρισμα ειδών
+t-5bbaa3c0 = Φιλτράρισμα ειδών
+
+# pt: Filtrar álbuns
+# tr: Φιλτράρισμα άλμπουμ
+t-d03bed5f = Φιλτράρισμα άλμπουμ
+
+# pt: Gêneros
+# tr: Είδη
+t-b62bdb1a = Είδη
+
+# pt: Importar playlist
+# tr: Εισαγωγή λίστας
+t-37c4b2cb = Εισαγωγή λίστας
+
+# pt: Início
+# tr: Αρχική
+t-22a5c71f = Αρχική
+
+# pt: Ir para
+# tr: Μετάβαση σε
+t-a3eabd50 = Μετάβαση σε
+
+# pt: LRCLIB
+# tr: LRCLIB
+t-58173947 = LRCLIB
+
+# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
+# tr: Last.fm, ListenBrainz, Discord, λήψεις, Windows
+t-e9a26c25 = Last.fm, ListenBrainz, Discord, λήψεις, Windows
+
+# pt: Ligar
+# tr: Ενεργοποίηση
+t-8ebba5cc = Ενεργοποίηση
+
+# pt: Ligar o aleatório
+# tr: Ενεργοποίηση τυχαίας σειράς
+t-9d1f4b44 = Ενεργοποίηση τυχαίας σειράς
+
+# pt: M3U8, XSPF, CSV, JSON, TXT
+# tr: M3U8, XSPF, CSV, JSON, TXT
+t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
+
+# pt: Manter a taxa entre faixas
+# tr: Διατήρηση του ρυθμού δειγματοληψίας μεταξύ κομματιών
+t-e77d5b55 = Διατήρηση του ρυθμού δειγματοληψίας μεταξύ κομματιών
+
+# pt: Modo compartilhado: o Windows mistura o som dos apps.
+# tr: Κοινόχρηστη λειτουργία: τα Windows αναμειγνύουν τον ήχο των εφαρμογών.
+t-e9783ae6 = Κοινόχρηστη λειτουργία: τα Windows αναμειγνύουν τον ήχο των εφαρμογών.
+
+# pt: Modo exclusivo (bit-perfect)
+# tr: Αποκλειστική λειτουργία (bit-perfect)
+t-bb099b5c = Αποκλειστική λειτουργία (bit-perfect)
+
+# pt: Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos.
+# tr: Αποκλειστική λειτουργία: η εφαρμογή μιλά απευθείας με την κάρτα ήχου. Οι ήχοι της διεπαφής σιωπούν.
+t-1f0a0c7d = Αποκλειστική λειτουργία: η εφαρμογή μιλά απευθείας με την κάρτα ήχου. Οι ήχοι της διεπαφής σιωπούν.
+
+# pt: Mudar a repetição
+# tr: Αλλαγή επανάληψης
+t-366bff27 = Αλλαγή επανάληψης
+
+# pt: Nada tocando agora.
+# tr: Δεν παίζει τίποτα αυτή τη στιγμή.
+t-43475c93 = Δεν παίζει τίποτα αυτή τη στιγμή.
+
+# pt: Nome
+# tr: Όνομα
+t-20569a90 = Όνομα
+
+# pt: Nova lista inteligente
+# tr: Νέα έξυπνη λίστα
+t-d27d80fc = Νέα έξυπνη λίστα
+
+# pt: Nova pasta de playlists
+# tr: Νέος φάκελος λιστών
+t-40c4b200 = Νέος φάκελος λιστών
+
+# pt: Nova playlist
+# tr: Νέα λίστα
+t-338a3033 = Νέα λίστα
+
+# pt: Não consegui montar a coleção: {e}
+# tr: Δεν ήταν δυνατή η δημιουργία της συλλογής: {e}
+t-fcefcf96 = Δεν ήταν δυνατή η δημιουργία της συλλογής: { $e }
+
+# pt: O que você quer ouvir?
+# tr: Τι θέλετε να ακούσετε;
+t-ffd0e2a7 = Τι θέλετε να ακούσετε;
+
+# pt: Ouvir o som “{a0}”
+# tr: Ακρόαση του ήχου «{a0}»
+t-a250a1b8 = Ακρόαση του ήχου «{ $a0 }»
+
+# pt: Pastas
+# tr: Φάκελοι
+t-308b9ee5 = Φάκελοι
+
+# pt: Pausar
+# tr: Παύση
+t-dc1d8f69 = Παύση
+
+# pt: Playlists
+# tr: Λίστες αναπαραγωγής
+t-3c235368 = Λίστες αναπαραγωγής
+
+# pt: Postas na fila
+# tr: Μπήκαν στην ουρά
+t-6220a706 = Μπήκαν στην ουρά
+
+# pt: Preto
+# tr: Μαύρο
+t-da699cdb = Μαύρο
+
+# pt: Procurar uma configuração
+# tr: Αναζήτηση ρύθμισης
+t-9c80a869 = Αναζήτηση ρύθμισης
+
+# pt: Próxima faixa
+# tr: Επόμενο κομμάτι
+t-48ec29c7 = Επόμενο κομμάτι
+
+# pt: Reduzir movimento
+# tr: Λιγότερη κίνηση
+t-dc7ce27e = Λιγότερη κίνηση
+
+# pt: Restaurar backup das estrelas e do “amei”
+# tr: Επαναφορά του αντιγράφου ασφαλείας των αστεριών και των αγαπημένων
+t-86c96e2c = Επαναφορά του αντιγράφου ασφαλείας των αστεριών και των αγαπημένων
+
+# pt: Sair do Last.fm
+# tr: Αποσύνδεση από το Last.fm
+t-9a0ac19c = Αποσύνδεση από το Last.fm
+
+# pt: Sair do ListenBrainz
+# tr: Αποσύνδεση από το ListenBrainz
+t-e2a67d98 = Αποσύνδεση από το ListenBrainz
+
+# pt: Saída de áudio
+# tr: Έξοδος ήχου
+t-e0b92ea2 = Έξοδος ήχου
+
+# pt: Serviços
+# tr: Υπηρεσίες
+t-d2f263e4 = Υπηρεσίες
+
+# pt: Serviços e integração
+# tr: Υπηρεσίες και ενσωμάτωση
+t-39622b10 = Υπηρεσίες και ενσωμάτωση
+
+# pt: Sistema
+# tr: Σύστημα
+t-af21b997 = Σύστημα
+
+# pt: Sons
+# tr: Ήχοι
+t-7d8b39b8 = Ήχοι
+
+# pt: Sons da interface
+# tr: Ήχοι διεπαφής
+t-6d702168 = Ήχοι διεπαφής
+
+# pt: Soulseek
+# tr: Soulseek
+t-31bf1546 = Soulseek
+
+# pt: Tema: {a0}
+# tr: Θέμα: {a0}
+t-e5bce5e9 = Θέμα: { $a0 }
+
+# pt: Tocando agora
+# tr: Παίζει τώρα
+t-2c924b6f = Παίζει τώρα
+
+# pt: Tocar
+# tr: Αναπαραγωγή
+t-ef09ca9a = Αναπαραγωγή
+
+# pt: Tocar a coleção no aleatório
+# tr: Τυχαία αναπαραγωγή της συλλογής
+t-5a237e65 = Τυχαία αναπαραγωγή της συλλογής
+
+# pt: Tocar a seguir
+# tr: Αναπαραγωγή στη συνέχεια
+t-02a263b4 = Αναπαραγωγή στη συνέχεια
+
+# pt: Wikipédia e Wikimedia Commons
+# tr: Wikipedia και Wikimedia Commons
+t-25b0411e = Wikipedia και Wikimedia Commons
+
+# pt: agora: a fila toda
+# tr: τώρα: όλη η ουρά
+t-bc2d4f6c = τώρα: όλη η ουρά
+
+# pt: agora: desligada
+# tr: τώρα: απενεργοποιημένη
+t-c08f315b = τώρα: απενεργοποιημένη
+
+# pt: agora: uma faixa
+# tr: τώρα: ένα κομμάτι
+t-f34f409d = τώρα: ένα κομμάτι
+
+# pt: em uso
+# tr: σε χρήση
+t-c9f42892 = σε χρήση
+
+# pt: faixa toca
+# tr: κομμάτι παίζει
+t-bc818afd = κομμάτι παίζει
+
+# pt: faixas tocam
+# tr: κομμάτια παίζουν
+t-bec38de5 = κομμάτια παίζουν
+
+# pt: regras que se atualizam sozinhas
+# tr: κανόνες που ενημερώνονται μόνοι τους
+t-471b85a5 = κανόνες που ενημερώνονται μόνοι τους
+
+# pt: salva um JSON
+# tr: αποθηκεύει ένα JSON
+t-75315cf2 = αποθηκεύει ένα JSON
+
+# pt: scrobbling aberto
+# tr: ανοιχτό scrobbling
+t-c159071d = ανοιχτό scrobbling
+
+# pt: scrobbling e “amei”
+# tr: scrobbling και αγαπημένα
+t-0a49dee2 = scrobbling και αγαπημένα
+
+# pt: {a0} faixas
+# tr: {a0} κομμάτια
+t-5c4caf66 = { $a0 } κομμάτια
+
+# pt: {a0} fotos e resumos de artistas
+# tr: {a0} φωτογραφίες και βιογραφικά καλλιτεχνών
+t-93f32872 = { $a0 } φωτογραφίες και βιογραφικά καλλιτεχνών
+
+# pt: {a0} o download de letras
+# tr: {a0} τη λήψη στίχων
+t-3e7047f9 = { $a0 } τη λήψη στίχων
+
+# pt: {a0} o ícone na área de notificação
+# tr: {a0} το εικονίδιο στην περιοχή ειδοποιήσεων
+t-0ac3c4fc = { $a0 } το εικονίδιο στην περιοχή ειδοποιήσεων
+
+# pt: {n} {a0} no fim da fila
+# tr: {n} {a0} στο τέλος της ουράς
+t-26175fea = { $n } { $a0 } στο τέλος της ουράς
+
+# pt: Álbuns
+# tr: Άλμπουμ
+t-e5ac3781 = Άλμπουμ
+
+# pt: Adicionar à fila
+# tr: Προσθήκη στην ουρά
+t-aab47f86 = Προσθήκη στην ουρά
+
+# pt: Adicionar à playlist
+# tr: Προσθήκη σε λίστα
+t-4a204bfa = Προσθήκη σε λίστα
+
+# pt: Amar
+# tr: Αγάπη
+t-c6a923ac = Αγάπη
+
+# pt: Certo, menos disso nesta rádio
+# tr: Εντάξει, λιγότερο από αυτό σε αυτό το ραδιόφωνο
+t-543a58c5 = Εντάξει, λιγότερο από αυτό σε αυτό το ραδιόφωνο
+
+# pt: Começar rádio
+# tr: Έναρξη ραδιοφώνου
+t-bc684766 = Έναρξη ραδιοφώνου
+
+# pt: Compartilhar
+# tr: Κοινοποίηση
+t-7de96f2d = Κοινοποίηση
+
+# pt: Créditos
+# tr: Συντελεστές
+t-cc59aabb = Συντελεστές
+
+# pt: Desligar a rádio
+# tr: Απενεργοποίηση του ραδιοφώνου
+t-cc8c99f9 = Απενεργοποίηση του ραδιοφώνου
+
+# pt: Ir para o artista
+# tr: Μετάβαση στον καλλιτέχνη
+t-4e35cdc3 = Μετάβαση στον καλλιτέχνη
+
+# pt: Ir para o álbum
+# tr: Μετάβαση στο άλμπουμ
+t-3c3e3b3b = Μετάβαση στο άλμπουμ
+
+# pt: Mandar para o celular
+# tr: Αποστολή στο κινητό
+t-f33f360b = Αποστολή στο κινητό
+
+# pt: Miniplayer
+# tr: Μίνι πρόγραμμα αναπαραγωγής
+t-a89a1cd3 = Μίνι πρόγραμμα αναπαραγωγής
+
+# pt: Mostrar a faixa de novo
+# tr: Εμφάνιση του κομματιού ξανά
+t-640619ee = Εμφάνιση του κομματιού ξανά
+
+# pt: Mostrar na pasta
+# tr: Εμφάνιση στον φάκελο
+t-bc2c2bfb = Εμφάνιση στον φάκελο
+
+# pt: Não achei faixas parecidas na biblioteca
+# tr: Δεν βρέθηκαν παρόμοια κομμάτια στη βιβλιοθήκη
+t-e67ef9c3 = Δεν βρέθηκαν παρόμοια κομμάτια στη βιβλιοθήκη
+
+# pt: Não curti (pular e evitar)
+# tr: Δεν μου αρέσει (παράλειψη και αποφυγή)
+t-afcf874e = Δεν μου αρέσει (παράλειψη και αποφυγή)
+
+# pt: Ocultar faixa
+# tr: Απόκρυψη κομματιού
+t-4b40092a = Απόκρυψη κομματιού
+
+# pt: Rádio de {a0}
+# tr: Ραδιόφωνο {a0}
+t-01d1b0f9 = Ραδιόφωνο { $a0 }
+
+# pt: Rádio desligada; a fila fica como está
+# tr: Το ραδιόφωνο απενεργοποιήθηκε· η ουρά μένει όπως είναι
+t-2bfac52e = Το ραδιόφωνο απενεργοποιήθηκε· η ουρά μένει όπως είναι
+
+# pt: Salva em Salvos
+# tr: Αποθηκεύτηκε στα Αποθηκευμένα
+t-a4f78c40 = Αποθηκεύτηκε στα Αποθηκευμένα
+
+# pt: Salvar
+# tr: Αποθήκευση
+t-488bf894 = Αποθήκευση
+
+# pt: Tirar do Amei
+# tr: Αφαίρεση από τα Αγαπημένα
+t-296a9208 = Αφαίρεση από τα Αγαπημένα
+
+# pt: Toque uma faixa da biblioteca para começar uma rádio
+# tr: Παίξτε ένα κομμάτι της βιβλιοθήκης για να ξεκινήσει ένα ραδιόφωνο
+t-9adf481e = Παίξτε ένα κομμάτι της βιβλιοθήκης για να ξεκινήσει ένα ραδιόφωνο
+
+# pt: {a0}: {n} faixas a seguir
+# tr: {a0}: {n} κομμάτια στη συνέχεια
+t-1cab335a = { $a0 }: { $n } κομμάτια στη συνέχεια
+
+# pt: Fixado na Biblioteca
+# tr: Καρφιτσωμένο στη Βιβλιοθήκη
+t-2d069d91 = Καρφιτσωμένο στη Βιβλιοθήκη
+
+# pt: Anos {a0}
+# tr: Η δεκαετία του {a0}
+t-9f3d16ef = Η δεκαετία του { $a0 }
+
+# pt: Chegou agora
+# tr: Μόλις έφτασε
+t-ab1087c2 = Μόλις έφτασε
+
+# pt: Esquecidas
+# tr: Ξεχασμένα
+t-ea41f20e = Ξεχασμένα
+
+# pt: Na coleção e nunca tocados
+# tr: Στη συλλογή και δεν έχουν παιχτεί ποτέ
+t-6fc00579 = Στη συλλογή και δεν έχουν παιχτεί ποτέ
+
+# pt: Nunca tocadas
+# tr: Δεν έχουν παιχτεί ποτέ
+t-09ebbf6d = Δεν έχουν παιχτεί ποτέ
+
+# pt: Os álbuns que entraram por último na coleção
+# tr: Τα άλμπουμ που μπήκαν πιο πρόσφατα στη συλλογή
+t-05d97ecc = Τα άλμπουμ που μπήκαν πιο πρόσφατα στη συλλογή
+
+# pt: Pelo ano do álbum, os mais ouvidos primeiro
+# tr: Ανά έτος άλμπουμ, πρώτα τα πιο ακουσμένα
+t-7cae010e = Ανά έτος άλμπουμ, πρώτα τα πιο ακουσμένα
+
+# pt: Tudo
+# tr: Όλα
+t-14da8447 = Όλα
+
+# pt: Você ouvia, mas faz mais de seis meses que não toca
+# tr: Τα ακούγατε, αλλά έχουν περάσει πάνω από έξι μήνες από την τελευταία αναπαραγωγή
+t-e36ee1d7 = Τα ακούγατε, αλλά έχουν περάσει πάνω από έξι μήνες από την τελευταία αναπαραγωγή
+
+# pt: ; 1 filtro que não cabe em bandas ficou de fora
+# tr: · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
+t-6c62153e = · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
+
+# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
+# tr: · οι 10 μπάντες μένουν εντός ±{a0_f} dB από το προφίλ
+t-974a7e45 = · οι 10 μπάντες μένουν εντός ±{ $a0_f } dB από το προφίλ
+
+# pt: ; {n} filtros que não cabem em bandas ficaram de fora
+# tr: · {n} φίλτρα που δεν χωράνε σε μπάντες έμειναν εκτός
+t-069676e8 = · { $n } φίλτρα που δεν χωράνε σε μπάντες έμειναν εκτός
+
+# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
+# tr: Το πρόχειρο είναι κενό. Αντιγράψτε το κείμενο ParametricEQ ή GraphicEQ από το AutoEQ.
+t-18e91240 = Το πρόχειρο είναι κενό. Αντιγράψτε το κείμενο ParametricEQ ή GraphicEQ από το AutoEQ.
+
+# pt: Abrir arquivo do AutoEQ…
+# tr: Άνοιγμα αρχείου AutoEQ…
+t-e19e01ea = Άνοιγμα αρχείου AutoEQ…
+
+# pt: Acústico
+# tr: Ακουστική
+t-1a71ebec = Ακουστική
+
+# pt: Adicionar à coleção
+# tr: Προσθήκη στη συλλογή
+t-e069843a = Προσθήκη στη συλλογή
+
+# pt: Alt+
+# tr: Alt+
+t-b2f68f75 = Alt+
+
+# pt: Anterior
+# tr: Προηγούμενο
+t-7f5df705 = Προηγούμενο
+
+# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
+# tr: Τα επόμενα αστέρια μπαίνουν και στα αρχεία (FLAC, Ogg, MP3, WAV). Τα παλιά μένουν μόνο στη βάση δεδομένων.
+t-c921754a = Τα επόμενα αστέρια μπαίνουν και στα αρχεία (FLAC, Ogg, MP3, WAV). Τα παλιά μένουν μόνο στη βάση δεδομένων.
+
+# pt: Aumentar o volume
+# tr: Αύξηση έντασης
+t-b0b4dcf9 = Αύξηση έντασης
+
+# pt: AutoEQ de “{nome}” aplicado
+# tr: Το AutoEQ για «{nome}» εφαρμόστηκε
+t-40367b46 = Το AutoEQ για «{ $nome }» εφαρμόστηκε
+
+# pt: AutoEQ · {nome}
+# tr: AutoEQ · {nome}
+t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Avançado
+# tr: Για προχωρημένους
+t-1fd4f743 = Για προχωρημένους
+
+# pt: Azul
+# tr: Μπλε
+t-cba84f3b = Μπλε
+
+# pt: Baixo
+# tr: Κάτω
+t-bb9b5cbe = Κάτω
+
+# pt: Canal, pareamento, nome do PC e o que não vai
+# tr: Κανάλι, σύζευξη, όνομα του PC και τι δεν συγχρονίζεται
+t-1728c903 = Κανάλι, σύζευξη, όνομα του PC και τι δεν συγχρονίζεται
+
+# pt: Ciano
+# tr: Κυανό
+t-76eb05bf = Κυανό
+
+# pt: Cima
+# tr: Πάνω
+t-745543ff = Πάνω
+
+# pt: Clássica
+# tr: Κλασική
+t-29b7e0ff = Κλασική
+
+# pt: Colar perfil do AutoEQ
+# tr: Επικόλληση προφίλ AutoEQ
+t-db5bf952 = Επικόλληση προφίλ AutoEQ
+
+# pt: Coleção
+# tr: Συλλογή
+t-c27d48d9 = Συλλογή
+
+# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
+# tr: Η συλλογή ενημερώθηκε: {n} νέα, {m} αλλαγμένα, {x} αφαιρέθηκαν.
+t-59db8794 = Η συλλογή ενημερώθηκε: { $n } νέα, { $m } αλλαγμένα, { $x } αφαιρέθηκαν.
+
+# pt: Coleção em dia: nada mudou nas pastas.
+# tr: Η συλλογή είναι ενημερωμένη: δεν άλλαξε τίποτα στους φακέλους.
+t-0bce394d = Η συλλογή είναι ενημερωμένη: δεν άλλαξε τίποτα στους φακέλους.
+
+# pt: Conta, rede, pastas, transferências, conversas e avisos
+# tr: Λογαριασμός, δίκτυο, φάκελοι, μεταφορές, συνομιλίες και ειδοποιήσεις
+t-80035e58 = Λογαριασμός, δίκτυο, φάκελοι, μεταφορές, συνομιλίες και ειδοποιήσεις
+
+# pt: Contas e downloads em segundo plano
+# tr: Λογαριασμοί και λήψεις στο παρασκήνιο
+t-5c493904 = Λογαριασμοί και λήψεις στο παρασκήνιο
+
+# pt: Ctrl+
+# tr: Ctrl+
+t-0d8b9c7d = Ctrl+
+
+# pt: Delete
+# tr: Delete
+t-5797ea6a = Delete
+
+# pt: Diminuir o volume
+# tr: Μείωση έντασης
+t-09dfa333 = Μείωση έντασης
+
+# pt: Direita
+# tr: Δεξιά
+t-4e4a67ed = Δεξιά
+
+# pt: Do sistema ({a0})
+# tr: Του συστήματος ({a0})
+t-56912e0e = Του συστήματος ({ $a0 })
+
+# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
+# tr: Dopamine, Nicotine+, παλιό Audiophile: προσομοίωση, μεταφορά και αναίρεση
+t-a56762b2 = Dopamine, Nicotine+, παλιό Audiophile: προσομοίωση, μεταφορά και αναίρεση
+
+# pt: Eletrônica
+# tr: Ηλεκτρονική
+t-8e203127 = Ηλεκτρονική
+
+# pt: End
+# tr: End
+t-cf93764a = End
+
+# pt: Endereço das atualizações
+# tr: Διεύθυνση ενημερώσεων
+t-7c23cdea = Διεύθυνση ενημερώσεων
+
+# pt: Escreva alguma coisa.
+# tr: Γράψτε κάτι.
+t-2fdeb596 = Γράψτε κάτι.
+
+# pt: Esquerda
+# tr: Αριστερά
+t-000d480b = Αριστερά
+
+# pt: Essa pasta já está na coleção (ou dentro de uma que está).
+# tr: Αυτός ο φάκελος είναι ήδη στη συλλογή (ή μέσα σε έναν που είναι).
+t-7ffb25c1 = Αυτός ο φάκελος είναι ήδη στη συλλογή (ή μέσα σε έναν που είναι).
+
+# pt: Grande
+# tr: Μεγάλο
+t-975dcea8 = Μεγάλο
+
+# pt: Home
+# tr: Home
+t-52f50eae = Home
+
+# pt: Importar
+# tr: Εισαγωγή
+t-faa80647 = Εισαγωγή
+
+# pt: Insert
+# tr: Insert
+t-0f317948 = Insert
+
+# pt: Já está na lista.
+# tr: Είναι ήδη στη λίστα.
+t-a96d12ed = Είναι ήδη στη λίστα.
+
+# pt: Laranja
+# tr: Πορτοκαλί
+t-4f91b7be = Πορτοκαλί
+
+# pt: Maior
+# tr: Μεγαλύτερο
+t-90114a6b = Μεγαλύτερο
+
+# pt: Mais agudos
+# tr: Περισσότερα πρίμα
+t-e84354ea = Περισσότερα πρίμα
+
+# pt: Mais graves
+# tr: Περισσότερα μπάσα
+t-b12e543b = Περισσότερα μπάσα
+
+# pt: Menor
+# tr: Μικρότερο
+t-677ca93a = Μικρότερο
+
+# pt: Menos agudos
+# tr: Λιγότερα πρίμα
+t-c508ada0 = Λιγότερα πρίμα
+
+# pt: Menos graves
+# tr: Λιγότερα μπάσα
+t-3fbd3c75 = Λιγότερα μπάσα
+
+# pt: Migração
+# tr: Μεταφορά
+t-f90fe392 = Μεταφορά
+
+# pt: Nome do PC nos aparelhos
+# tr: Όνομα του PC στις συσκευές
+t-d5ff3539 = Όνομα του PC στις συσκευές
+
+# pt: Nome que nunca se separa
+# tr: Όνομα που δεν χωρίζεται ποτέ
+t-65ae70ca = Όνομα που δεν χωρίζεται ποτέ
+
+# pt: Normal
+# tr: Κανονικό
+t-58de2772 = Κανονικό
+
+# pt: Novo separador de artistas
+# tr: Νέο διαχωριστικό καλλιτεχνών
+t-17e36570 = Νέο διαχωριστικό καλλιτεχνών
+
+# pt: Não consegui abrir o arquivo: {e}
+# tr: Δεν ήταν δυνατό το άνοιγμα του αρχείου: {e}
+t-c490d0fe = Δεν ήταν δυνατό το άνοιγμα του αρχείου: { $e }
+
+# pt: Não deu para atualizar a coleção: {e}
+# tr: Δεν ήταν δυνατή η ενημέρωση της συλλογής: {e}
+t-b95474a5 = Δεν ήταν δυνατή η ενημέρωση της συλλογής: { $e }
+
+# pt: Não deu para criar o pacote: {e}
+# tr: Δεν ήταν δυνατή η δημιουργία του πακέτου: {e}
+t-3317e9dd = Δεν ήταν δυνατή η δημιουργία του πακέτου: { $e }
+
+# pt: Não deu para gravar: {e}
+# tr: Δεν ήταν δυνατή η αποθήκευση: {e}
+t-7dc8589a = Δεν ήταν δυνατή η αποθήκευση: { $e }
+
+# pt: Não deu para ler o perfil: {e}.
+# tr: Δεν ήταν δυνατή η ανάγνωση του προφίλ: {e}.
+t-697d9acd = Δεν ήταν δυνατή η ανάγνωση του προφίλ: { $e }.
+
+# pt: Não deu para recomeçar o app: {e}
+# tr: Δεν ήταν δυνατή η επανεκκίνηση της εφαρμογής: {e}
+t-861a66a3 = Δεν ήταν δυνατή η επανεκκίνηση της εφαρμογής: { $e }
+
+# pt: O endereço precisa começar com https://
+# tr: Η διεύθυνση πρέπει να ξεκινά με https://
+t-482c0ec8 = Η διεύθυνση πρέπει να ξεκινά με https://
+
+# pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
+# tr: Το όνομα του φακέλου στα έτοιμα (Podcasts) ή η διαδρομή (Rock/Παλιά)
+t-05575906 = Το όνομα του φακέλου στα έτοιμα (Podcasts) ή η διαδρομή (Rock/Παλιά)
+
+# pt: O nome inteiro, como aparece: Simon & Garfunkel
+# tr: Ολόκληρο το όνομα, όπως εμφανίζεται: Simon & Garfunkel
+t-ed5d4e4b = Ολόκληρο το όνομα, όπως εμφανίζεται: Simon & Garfunkel
+
+# pt: O nome novo vale quando o canal religar
+# tr: Το νέο όνομα ισχύει όταν το κανάλι ξαναεκκινήσει
+t-6e7eb9ed = Το νέο όνομα ισχύει όταν το κανάλι ξαναεκκινήσει
+
+# pt: O que aparece enquanto toca, letras e estrelas
+# tr: Τι εμφανίζεται κατά την αναπαραγωγή, στίχοι και αστέρια
+t-dc763a07 = Τι εμφανίζεται κατά την αναπαραγωγή, στίχοι και αστέρια
+
+# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
+# tr: Το πακέτο δημιουργήθηκε. Επεξεργαστείτε το tokens.toml και αποθηκεύστε: η εφαρμογή το εφαρμόζει αμέσως.
+t-dbd8d1e0 = Το πακέτο δημιουργήθηκε. Επεξεργαστείτε το tokens.toml και αποθηκεύστε: η εφαρμογή το εφαρμόζει αμέσως.
+
+# pt: Padrão do Audiophile
+# tr: Προεπιλογή του Audiophile
+t-ec391d36 = Προεπιλογή του Audiophile
+
+# pt: Padrão do Windows
+# tr: Προεπιλογή των Windows
+t-64235f8d = Προεπιλογή των Windows
+
+# pt: PageDown
+# tr: PageDown
+t-c13511be = PageDown
+
+# pt: PageUp
+# tr: PageUp
+t-3e3d06ab = PageUp
+
+# pt: Palavra ignorada ao ordenar
+# tr: Λέξη που αγνοείται στην ταξινόμηση
+t-800dd4f0 = Λέξη που αγνοείται στην ταξινόμηση
+
+# pt: Pasta que não vai aos aparelhos
+# tr: Φάκελος που δεν πηγαίνει στις συσκευές
+t-43e3e89c = Φάκελος που δεν πηγαίνει στις συσκευές
+
+# pt: Pastas, artistas e telas
+# tr: Φάκελοι, καλλιτέχνες και οθόνες
+t-463e9480 = Φάκελοι, καλλιτέχνες και οθόνες
+
+# pt: Pastas, conferência, conversão, metadados e curadoria
+# tr: Φάκελοι, έλεγχος, μετατροπή, μεταδεδομένα και επιμέλεια
+t-fec31eac = Φάκελοι, έλεγχος, μετατροπή, μεταδεδομένα και επιμέλεια
+
+# pt: Plano
+# tr: Επίπεδο
+t-a4c58c67 = Επίπεδο
+
+# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
+# tr: Για παράδειγμα: feat.  ·  ft.  ·  &  ·  ;  (με κενά γύρω τους, αν χρειάζεται)
+t-a38598b2 = Για παράδειγμα: feat.  ·  ft.  ·  &  ·  ;  (με κενά γύρω τους, αν χρειάζεται)
+
+# pt: Próxima
+# tr: Επόμενο
+t-15b7d664 = Επόμενο
+
+# pt: Registros, dados e desempenho
+# tr: Καταγραφές, δεδομένα και απόδοση
+t-49f3af11 = Καταγραφές, δεδομένα και απόδοση
+
+# pt: Reprodução
+# tr: Αναπαραγωγή
+t-240131ad = Αναπαραγωγή
+
+# pt: Rosa
+# tr: Ροζ
+t-946e6a72 = Ροζ
+
+# pt: Saída, transições, volume igual e equalizador
+# tr: Έξοδος, μεταβάσεις, ίση ένταση και ισοσταθμιστής
+t-4a19dac9 = Έξοδος, μεταβάσεις, ίση ένταση και ισοσταθμιστής
+
+# pt: Shift+
+# tr: Shift+
+t-f08e8d24 = Shift+
+
+# pt: Tema, cor e movimento
+# tr: Θέμα, χρώμα και κίνηση
+t-0516de21 = Θέμα, χρώμα και κίνηση
+
+# pt: Tocar ou pausar
+# tr: Αναπαραγωγή ή παύση
+t-7ccc577a = Αναπαραγωγή ή παύση
+
+# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
+# tr: Μια γραμματοσειρά του πακέτου θέματος δεν φορτώθηκε· χρησιμοποιείται η Figtree.
+t-b5a4f7e6 = Μια γραμματοσειρά του πακέτου θέματος δεν φορτώθηκε· χρησιμοποιείται η Figtree.
+
+# pt: Uma palavra: The, Los, Os…
+# tr: Μία λέξη: The, Los, Os…
+t-00793552 = Μία λέξη: The, Los, Os…
+
+# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
+# tr: Χρησιμοποιήστε Ctrl, Alt ή Win μαζί με γράμμα, αριθμό, βέλος, F1–F24 ή Space.
+t-60300397 = Χρησιμοποιήστε Ctrl, Alt ή Win μαζί με γράμμα, αριθμό, βέλος, F1–F24 ή Space.
+
+# pt: Vazio usa o nome do computador
+# tr: Αν μείνει κενό, χρησιμοποιείται το όνομα του υπολογιστή
+t-e53dafd0 = Αν μείνει κενό, χρησιμοποιείται το όνομα του υπολογιστή
+
+# pt: Verde
+# tr: Πράσινο
+t-7860b2f5 = Πράσινο
+
+# pt: Vermelho
+# tr: Κόκκινο
+t-d7c012b9 = Κόκκινο
+
+# pt: Violeta
+# tr: Βιολετί
+t-a140c209 = Βιολετί
+
+# pt: Voz
+# tr: Φωνητικά
+t-e4abf598 = Φωνητικά
+
+# pt: Win+
+# tr: Win+
+t-c9419096 = Win+
+
+# pt: Windows, bandeja, atalhos, instalação e atualizações
+# tr: Windows, περιοχή ειδοποιήσεων, συντομεύσεις, εγκατάσταση και ενημερώσεις
+t-8e4fbfc6 = Windows, περιοχή ειδοποιήσεων, συντομεύσεις, εγκατάσταση και ενημερώσεις
+
+# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
+# tr: https://api.github.com/repos/OWNER/REPO/releases · αν μείνει κενό, απενεργοποιείται
+t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · αν μείνει κενό, απενεργοποιείται
+
+# pt: perfil colado
+# tr: επικολλημένο προφίλ
+t-93a9d3bd = επικολλημένο προφίλ
+
+# pt: {a0} (com erro)
+# tr: {a0} (με σφάλμα)
+t-a541ada4 = { $a0 } (με σφάλμα)
+
+# pt: {a0} (padrão agora)
+# tr: {a0} (προεπιλογή τώρα)
+t-50f07135 = { $a0 } (προεπιλογή τώρα)
+
+# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
+# tr: Το {a0} αφαιρέθηκε από τη συλλογή. Τα αρχεία μένουν στον δίσκο.
+t-1b128116 = Το { $a0 } αφαιρέθηκε από τη συλλογή. Τα αρχεία μένουν στον δίσκο.
+
+# pt: {a0} · a revisar
+# tr: {a0} · προς έλεγχο
+t-06c28170 = { $a0 } · προς έλεγχο
+
+# pt: {s} já é “{a0}”.
+# tr: Το {s} είναι ήδη «{a0}».
+t-072ce554 = Το { $s } είναι ήδη «{ $a0 }».
+
+# pt: Fim do feed: escolha outro gênero para continuar
+# tr: Τέλος του feed: επιλέξτε άλλο είδος για να συνεχίσετε
+t-37d7b70d = Τέλος του feed: επιλέξτε άλλο είδος για να συνεχίσετε
+
+# pt: Não deu para criar a lista Salvos: {e}
+# tr: Δεν ήταν δυνατή η δημιουργία της λίστας Αποθηκευμένα: {e}
+t-65a603f6 = Δεν ήταν δυνατή η δημιουργία της λίστας Αποθηκευμένα: { $e }
+
+# pt: Salvos
+# tr: Αποθηκευμένα
+t-497cef9d = Αποθηκευμένα
+
+# pt: Tirada dos Salvos
+# tr: Αφαιρέθηκε από τα Αποθηκευμένα
+t-f049878a = Αφαιρέθηκε από τα Αποθηκευμένα
+
+# pt: Boa noite: pausado pelo timer
+# tr: Καληνύχτα: σε παύση από το χρονόμετρο
+t-c8cff4a0 = Καληνύχτα: σε παύση από το χρονόμετρο
+
+# pt: Desligar o timer
+# tr: Απενεργοποίηση του χρονομέτρου
+t-0d78d972 = Απενεργοποίηση του χρονομέτρου
+
+# pt: Nada tocando
+# tr: Δεν παίζει τίποτα
+t-c781f24b = Δεν παίζει τίποτα
+
+# pt: No fim da faixa
+# tr: Στο τέλος του κομματιού
+t-df722f2a = Στο τέλος του κομματιού
+
+# pt: Pausa em {m} minutos
+# tr: Παύση σε {m} λεπτά
+t-6fe34ae5 = Παύση σε { $m } λεπτά
+
+# pt: Pausa no fim da faixa
+# tr: Παύση στο τέλος του κομματιού
+t-a6de34d4 = Παύση στο τέλος του κομματιού
+
+# pt: Timer desligado
+# tr: Το χρονόμετρο απενεργοποιήθηκε
+t-ba497d8c = Το χρονόμετρο απενεργοποιήθηκε
+
+# pt: Timer para dormir
+# tr: Χρονόμετρο ύπνου
+t-a30ecdff = Χρονόμετρο ύπνου
+
+# pt: Timer para dormir · {r}
+# tr: Χρονόμετρο ύπνου · {r}
+t-c69baeaa = Χρονόμετρο ύπνου · { $r }
+
+# pt: no fim da faixa
+# tr: στο τέλος του κομματιού
+t-07a0dc8a = στο τέλος του κομματιού
+
+# pt: {m} minutos
+# tr: {m} λεπτά
+t-98d6cd07 = { $m } λεπτά
+
+# pt: A busca falhou: {e}
+# tr: Η αναζήτηση απέτυχε: {e}
+t-04a15f7c = Η αναζήτηση απέτυχε: { $e }
+
+# pt: A esteira está desligada
+# tr: Η γραμμή επεξεργασίας είναι απενεργοποιημένη
+t-aec9aa37 = Η γραμμή επεξεργασίας είναι απενεργοποιημένη
+
+# pt: A esteira não ligou: {e}
+# tr: Η γραμμή επεξεργασίας δεν ξεκίνησε: {e}
+t-bfc9e9f5 = Η γραμμή επεξεργασίας δεν ξεκίνησε: { $e }
+
+# pt: Andando
+# tr: Σε εξέλιξη
+t-90c43e00 = Σε εξέλιξη
+
+# pt: Coleção da esteira
+# tr: Συλλογή της γραμμής επεξεργασίας
+t-47d407bf = Συλλογή της γραμμής επεξεργασίας
+
+# pt: Completar a discografia
+# tr: Συμπλήρωση της δισκογραφίας
+t-634b1eb9 = Συμπλήρωση της δισκογραφίας
+
+# pt: Completar a discografia de {a}
+# tr: Συμπλήρωση της δισκογραφίας του/της {a}
+t-79aedfff = Συμπλήρωση της δισκογραφίας του/της { $a }
+
+# pt: Completar o álbum
+# tr: Συμπλήρωση του άλμπουμ
+t-f1bc6a0f = Συμπλήρωση του άλμπουμ
+
+# pt: Completar os {a0} álbuns
+# tr: Συμπλήρωση και των {a0} άλμπουμ
+t-f4302faf = Συμπλήρωση και των { $a0 } άλμπουμ
+
+# pt: Conecte ao Soulseek para buscar
+# tr: Συνδεθείτε στο Soulseek για αναζήτηση
+t-b8479875 = Συνδεθείτε στο Soulseek για αναζήτηση
+
+# pt: Curadoria rodando
+# tr: Η επιμέλεια τρέχει
+t-29bd7910 = Η επιμέλεια τρέχει
+
+# pt: Escolha a pasta da coleção para ligar a esteira
+# tr: Επιλέξτε τον φάκελο της συλλογής για να ενεργοποιήσετε τη γραμμή επεξεργασίας
+t-407d1880 = Επιλέξτε τον φάκελο της συλλογής για να ενεργοποιήσετε τη γραμμή επεξεργασίας
+
+# pt: Esperando você
+# tr: Περιμένει εσάς
+t-a7f6b7eb = Περιμένει εσάς
+
+# pt: Gravando {n} revisão(ões) de metadados
+# tr: Αποθήκευση {n} αναθεώρησης/εων μεταδεδομένων
+t-36d7861b = Αποθήκευση { $n } αναθεώρησης/εων μεταδεδομένων
+
+# pt: Ligue a esteira para buscar
+# tr: Ενεργοποιήστε τη γραμμή επεξεργασίας για αναζήτηση
+t-962a33cb = Ενεργοποιήστε τη γραμμή επεξεργασίας για αναζήτηση
+
+# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
+# tr: Δεν βρέθηκε το audiophile.exe δίπλα στην εφαρμογή για την εκτέλεση του προφίλ
+t-64f5b4f2 = Δεν βρέθηκε το audiophile.exe δίπλα στην εφαρμογή για την εκτέλεση του προφίλ
+
+# pt: Não gravou a configuração: {e}
+# tr: Δεν αποθηκεύτηκαν οι ρυθμίσεις: {e}
+t-c467f777 = Δεν αποθηκεύτηκαν οι ρυθμίσεις: { $e }
+
+# pt: O Soulseek não está conectado
+# tr: Το Soulseek δεν είναι συνδεδεμένο
+t-b5f3f334 = Το Soulseek δεν είναι συνδεδεμένο
+
+# pt: O perfil “{nome}” não rodou: {e}
+# tr: Το προφίλ «{nome}» δεν εκτελέστηκε: {e}
+t-0212dc0f = Το προφίλ «{ $nome }» δεν εκτελέστηκε: { $e }
+
+# pt: Pasta de recebidos
+# tr: Φάκελος εισερχομένων
+t-541e1169 = Φάκελος εισερχομένων
+
+# pt: Pasta dos prontos (vai ao celular)
+# tr: Φάκελος έτοιμων (πηγαίνει στο κινητό)
+t-4d840a66 = Φάκελος έτοιμων (πηγαίνει στο κινητό)
+
+# pt: Perfil “{nome}” concluído
+# tr: Το προφίλ «{nome}» ολοκληρώθηκε
+t-68166102 = Το προφίλ «{ $nome }» ολοκληρώθηκε
+
+# pt: Perfil “{nome}” rodando
+# tr: Το προφίλ «{nome}» εκτελείται
+t-604ce550 = Το προφίλ «{ $nome }» εκτελείται
+
+# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
+# tr: Το προφίλ «{nome}» τελείωσε με προβλήματα (κωδικός {a0})· λεπτομέρειες: audiophile converter --profile
+t-ae07f08a = Το προφίλ «{ $nome }» τελείωσε με προβλήματα (κωδικός { $a0 })· λεπτομέρειες: audiophile converter --profile
+
+# pt: Procurar versão melhor
+# tr: Αναζήτηση καλύτερης έκδοσης
+t-e4c99093 = Αναζήτηση καλύτερης έκδοσης
+
+# pt: Procurar versão melhor de tudo
+# tr: Αναζήτηση καλύτερης έκδοσης για όλα
+t-8b816a84 = Αναζήτηση καλύτερης έκδοσης για όλα
+
+# pt: Prontos
+# tr: Έτοιμα
+t-58f0d64c = Έτοιμα
+
+# pt: Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)
+# tr: Η αφαίρεση επιβεβαιώθηκε: τα Opus φεύγουν από τα έτοιμα (πηγαίνουν στον κάδο)
+t-0a5e2bfa = Η αφαίρεση επιβεβαιώθηκε: τα Opus φεύγουν από τα έτοιμα (πηγαίνουν στον κάδο)
+
+# pt: Revisões descartadas: os arquivos ficam como estão
+# tr: Οι αναθεωρήσεις απορρίφθηκαν: τα αρχεία μένουν όπως είναι
+t-6750deae = Οι αναθεωρήσεις απορρίφθηκαν: τα αρχεία μένουν όπως είναι
+
+# pt: Todos
+# tr: Όλα
+t-f5e31faa = Όλα
+
+# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
+# tr: Πηγαίνει στη wishlist: η γραμμή επεξεργασίας ξαναδοκιμάζει κάθε τόσο
+t-f6679fc1 = Πηγαίνει στη wishlist: η γραμμή επεξεργασίας ξαναδοκιμάζει κάθε τόσο
+
+# pt: a esteira não respondeu
+# tr: η γραμμή επεξεργασίας δεν απάντησε
+t-6dfa93ef = η γραμμή επεξεργασίας δεν απάντησε
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: άνοιγμα της αναζήτησης Soulseek για να επιλέξετε
+t-038cef45 = { $falta }: άνοιγμα της αναζήτησης Soulseek για να επιλέξετε
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: ενεργοποιήστε τη γραμμή επεξεργασίας και συνδεθείτε στο Soulseek
+t-10adb368 = { $falta }: ενεργοποιήστε τη γραμμή επεξεργασίας και συνδεθείτε στο Soulseek
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: Ζητήθηκε το «{titulo}»: η γραμμή επεξεργασίας ψάχνει και κατεβάζει
+t-017d1198 = Ζητήθηκε το «{ $titulo }»: η γραμμή επεξεργασίας ψάχνει και κατεβάζει
+
+# pt: A SEGUIR
+# tr: ΣΤΗ ΣΥΝΕΧΕΙΑ
+t-b2c11b9b = ΣΤΗ ΣΥΝΕΧΕΙΑ
+
+# pt: JÁ TOCOU
+# tr: ΕΧΟΥΝ ΠΑΙΧΤΕΙ
+t-332cbfb7 = ΕΧΟΥΝ ΠΑΙΧΤΕΙ
+
+# pt: Na fila
+# tr: Στην ουρά
+t-2afae2f2 = Στην ουρά
+
+# pt: TOCANDO DE
+# tr: ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ
+t-b4c0421e = ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ
+
+# pt: {n} {a0} de "{nome}" fora da fila
+# tr: {n} {a0} από το «{nome}» αφαιρέθηκαν από την ουρά
+t-60b6190f = { $n } { $a0 } από το «{ $nome }» αφαιρέθηκαν από την ουρά
+
+# pt: Esconder do Início
+# tr: Απόκρυψη από την Αρχική
+t-4c56ab2b = Απόκρυψη από την Αρχική
+
+# pt: Mostrar
+# tr: Εμφάνιση
+t-9b6f5f33 = Εμφάνιση
+
+# pt: Personalizar o Início
+# tr: Προσαρμογή της Αρχικής
+t-387cc700 = Προσαρμογή της Αρχικής
+
+# pt: Pôr no topo
+# tr: Μετακίνηση στην κορυφή
+t-884d8abf = Μετακίνηση στην κορυφή
+
+# pt: Seção adicionada ao Início
+# tr: Η ενότητα προστέθηκε στην Αρχική
+t-e1bb8d03 = Η ενότητα προστέθηκε στην Αρχική
+
+# pt: Tirar do Início
+# tr: Αφαίρεση από την Αρχική
+t-65d59840 = Αφαίρεση από την Αρχική
+
+# pt: Tudo da biblioteca já está no Início
+# tr: Όλα από τη βιβλιοθήκη υπάρχουν ήδη στην Αρχική
+t-287af42b = Όλα από τη βιβλιοθήκη υπάρχουν ήδη στην Αρχική
+
+# pt: Desinstalado, com pendências (feche o app e tente de novo):\n{f}
+# tr: Απεγκαταστάθηκε, με υπολείμματα (κλείστε την εφαρμογή και δοκιμάστε ξανά):\n{f}
+t-7cd84ae9 = 
+    Απεγκαταστάθηκε, με υπολείμματα (κλείστε την εφαρμογή και δοκιμάστε ξανά):
+    { $f }
+
+# pt: Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá.
+# tr: Απεγκατάσταση του Audiophile από αυτόν τον υπολογιστή;\n\nΗ συλλογή, οι λίστες, το ιστορικό και οι ρυθμίσεις σας διατηρούνται· αν το εγκαταστήσετε ξανά, θα είναι όλα εκεί.
+t-9377595a = 
+    Απεγκατάσταση του Audiophile από αυτόν τον υπολογιστή;
+    {""}
+    Η συλλογή, οι λίστες, το ιστορικό και οι ρυθμίσεις σας διατηρούνται· αν το εγκαταστήσετε ξανά, θα είναι όλα εκεί.
+
+# pt: Esse lançamento não tem pacote para Windows; veja a página
+# tr: Αυτή η κυκλοφορία δεν έχει πακέτο για Windows· δείτε τη σελίδα της
+t-32e93cdb = Αυτή η κυκλοφορία δεν έχει πακέτο για Windows· δείτε τη σελίδα της
+
+# pt: Instalado em {pasta}, mas não deu para abrir: {e}
+# tr: Εγκαταστάθηκε στο {pasta}, αλλά δεν ήταν δυνατό το άνοιγμα: {e}
+t-41d5ed7a = Εγκαταστάθηκε στο { $pasta }, αλλά δεν ήταν δυνατό το άνοιγμα: { $e }
+
+# pt: Não deu para desinstalar (a pasta temporária não aceitou a cópia).
+# tr: Δεν ήταν δυνατή η απεγκατάσταση (ο προσωρινός φάκελος αρνήθηκε το αντίγραφο).
+t-781399a7 = Δεν ήταν δυνατή η απεγκατάσταση (ο προσωρινός φάκελος αρνήθηκε το αντίγραφο).
+
+# pt: Não deu para instalar: {e}
+# tr: Δεν ήταν δυνατή η εγκατάσταση: {e}
+t-817582b3 = Δεν ήταν δυνατή η εγκατάσταση: { $e }
+
+# pt: Não vale no modo portátil
+# tr: Δεν ισχύει στη φορητή λειτουργία
+t-8b513726 = Δεν ισχύει στη φορητή λειτουργία
+
+# pt: O Audiophile foi desinstalado. Seus dados continuam guardados.
+# tr: Το Audiophile απεγκαταστάθηκε. Τα δεδομένα σας διατηρούνται.
+t-a6a52442 = Το Audiophile απεγκαταστάθηκε. Τα δεδομένα σας διατηρούνται.
+
+# pt: Ouvir, organizar e baixar a sua música
+# tr: Ακούστε, οργανώστε και κατεβάστε τη μουσική σας
+t-8e101085 = Ακούστε, οργανώστε και κατεβάστε τη μουσική σας
+
+# pt: Versão {v} disponível: Configurações › Sistema
+# tr: Διαθέσιμη η έκδοση {v}: Ρυθμίσεις › Σύστημα
+t-168edfce = Διαθέσιμη η έκδοση { $v }: Ρυθμίσεις › Σύστημα
+
+# pt: Discord
+# tr: Discord
+t-c839636f = Discord
+
+# pt: Estes atalhos já são de outro programa: {a0}
+# tr: Αυτές οι συντομεύσεις ανήκουν ήδη σε άλλο πρόγραμμα: {a0}
+t-8f45b74b = Αυτές οι συντομεύσεις ανήκουν ήδη σε άλλο πρόγραμμα: { $a0 }
+
+# pt: Last.fm
+# tr: Last.fm
+t-41552a8c = Last.fm
+
+# pt: ListenBrainz
+# tr: ListenBrainz
+t-dc38fb68 = ListenBrainz
+
+# pt: Serviço
+# tr: Υπηρεσία
+t-2e3b0b7f = Υπηρεσία
+
+# pt: “{a0}” em Amei
+# tr: Το «{a0}» στα Αγαπημένα
+t-045a2d05 = Το «{ $a0 }» στα Αγαπημένα
+
+# pt: “{a0}” saiu de Amei
+# tr: Το «{a0}» αφαιρέθηκε από τα Αγαπημένα
+t-d8971ee6 = Το «{ $a0 }» αφαιρέθηκε από τα Αγαπημένα
+
+# pt: No layout.toml, o valor de {n} não serve; ficou o padrão.
+# tr: Στο layout.toml, η τιμή του {n} δεν είναι έγκυρη· κρατήθηκε η προεπιλογή.
+t-5d14f93e = Στο layout.toml, η τιμή του { $n } δεν είναι έγκυρη· κρατήθηκε η προεπιλογή.
+
+# pt: No layout.toml, {n} não existe; foi ignorado.
+# tr: Στο layout.toml, το {n} δεν υπάρχει· αγνοήθηκε.
+t-402a8d79 = Στο layout.toml, το { $n } δεν υπάρχει· αγνοήθηκε.
+
+# pt: No layout.toml, {n} tem a peça “{p}”, que não existe (as que existem: {k}).
+# tr: Στο layout.toml, το {n} έχει το στοιχείο «{p}», που δεν υπάρχει (αυτά που υπάρχουν: {k}).
+t-ffe3838a = Στο layout.toml, το { $n } έχει το στοιχείο «{ $p }», που δεν υπάρχει (αυτά που υπάρχουν: { $k }).
+
+# pt: No layout.toml, {s} deveria ser uma seção [{s}].
+# tr: Στο layout.toml, το {s} θα έπρεπε να είναι ενότητα [{s}].
+t-ecc4b370 = Στο layout.toml, το { $s } θα έπρεπε να είναι ενότητα [{ $s }].
+
+# pt: Não deu para ler o layout.toml: {e}
+# tr: Δεν ήταν δυνατή η ανάγνωση του layout.toml: {e}
+t-75463837 = Δεν ήταν δυνατή η ανάγνωση του layout.toml: { $e }
+
+# pt: O layout.toml tem um erro na linha {n}; usando o layout padrão.
+# tr: Το layout.toml έχει σφάλμα στη γραμμή {n}· χρησιμοποιείται η προεπιλεγμένη διάταξη.
+t-3676beff = Το layout.toml έχει σφάλμα στη γραμμή { $n }· χρησιμοποιείται η προεπιλεγμένη διάταξη.
+
+# pt: O layout.toml tem um erro; usando o layout padrão.
+# tr: Το layout.toml έχει σφάλμα· χρησιμοποιείται η προεπιλεγμένη διάταξη.
+t-685116b6 = Το layout.toml έχει σφάλμα· χρησιμοποιείται η προεπιλεγμένη διάταξη.
+
+# pt:  (e mais {a0})
+# tr:  (και {a0} ακόμα)
+t-c66410a4 = {""} (και { $a0 } ακόμα)
+
+# pt:  ({repetidas} já estavam)
+# tr:  (ήδη υπήρχαν {repetidas})
+t-d96d9a8e = {""} (ήδη υπήρχαν { $repetidas })
+
+# pt: 1 faixa
+# tr: 1 κομμάτι
+t-ab3e429f = 1 κομμάτι
+
+# pt: A pasta está vazia.
+# tr: Ο φάκελος είναι κενός.
+t-455934da = Ο φάκελος είναι κενός.
+
+# pt: A playlist
+# tr: Η λίστα
+t-b2e6f27a = Η λίστα
+
+# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
+# tr: Η λίστα και η σειρά των {a0} κομματιών της διαγράφονται. Τα κομμάτια μένουν στη συλλογή.
+t-74e2ac44 = Η λίστα και η σειρά των { $a0 } κομματιών της διαγράφονται. Τα κομμάτια μένουν στη συλλογή.
+
+# pt: A regra {a0} está sem valor.
+# tr: Ο κανόνας {a0} δεν έχει τιμή.
+t-c564eaa3 = Ο κανόνας { $a0 } δεν έχει τιμή.
+
+# pt: A regra {a0} precisa de um número.
+# tr: Ο κανόνας {a0} χρειάζεται αριθμό.
+t-65ef327c = Ο κανόνας { $a0 } χρειάζεται αριθμό.
+
+# pt: Apagar
+# tr: Διαγραφή
+t-554a454b = Διαγραφή
+
+# pt: Apagar a pasta “{a0}”?
+# tr: Διαγραφή του φακέλου «{a0}»;
+t-9ac0dbbc = Διαγραφή του φακέλου «{ $a0 }»;
+
+# pt: Apagar “{a0}”?
+# tr: Διαγραφή του «{a0}»;
+t-5adb03d0 = Διαγραφή του «{ $a0 }»;
+
+# pt: As regras somem. As faixas continuam na coleção.
+# tr: Οι κανόνες διαγράφονται. Τα κομμάτια μένουν στη συλλογή.
+t-e3f4d449 = Οι κανόνες διαγράφονται. Τα κομμάτια μένουν στη συλλογή.
+
+# pt: As {dentro} playlists
+# tr: Οι {dentro} λίστες
+t-d69356ca = Οι { $dentro } λίστες
+
+# pt: Avaliações restauradas em {a0}
+# tr: Οι βαθμολογίες επαναφέρθηκαν στο {a0}
+t-6c089819 = Οι βαθμολογίες επαναφέρθηκαν στο { $a0 }
+
+# pt: Backup de {a0} salvo
+# tr: Το αντίγραφο ασφαλείας του {a0} αποθηκεύτηκε
+t-6b6826a2 = Το αντίγραφο ασφαλείας του { $a0 } αποθηκεύτηκε
+
+# pt: Criar
+# tr: Δημιουργία
+t-2f804e84 = Δημιουργία
+
+# pt: Dê um nome à lista.
+# tr: Δώστε ένα όνομα στη λίστα.
+t-c4421b87 = Δώστε ένα όνομα στη λίστα.
+
+# pt: Dê um nome.
+# tr: Δώστε ένα όνομα.
+t-72293425 = Δώστε ένα όνομα.
+
+# pt: Espere a coleção carregar para importar.
+# tr: Περιμένετε να φορτωθεί η συλλογή για να κάνετε εισαγωγή.
+t-d4114f19 = Περιμένετε να φορτωθεί η συλλογή για να κάνετε εισαγωγή.
+
+# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
+# tr: Αυτή η λίστα ταιριάζει με «οποιονδήποτε» από τους κανόνες· το φίλτρο δεν μπορεί να προστεθεί. Αλλάξτε σε «όλους».
+t-090dbcc9 = Αυτή η λίστα ταιριάζει με «οποιονδήποτε» από τους κανόνες· το φίλτρο δεν μπορεί να προστεθεί. Αλλάξτε σε «όλους».
+
+# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
+# tr: Τα αστέρια αποθηκεύτηκαν στην εφαρμογή, αλλά όχι στο αρχείο {nome}{mais}: {motivo}
+t-96f806af = Τα αστέρια αποθηκεύτηκαν στην εφαρμογή, αλλά όχι στο αρχείο { $nome }{ $mais }: { $motivo }
+
+# pt: Já estava em “{nome}”
+# tr: Ήταν ήδη στη λίστα «{nome}»
+t-0837e035 = Ήταν ήδη στη λίστα «{ $nome }»
+
+# pt: Lista inteligente “{nome}” criada
+# tr: Η έξυπνη λίστα «{nome}» δημιουργήθηκε
+t-cb066016 = Η έξυπνη λίστα «{ $nome }» δημιουργήθηκε
+
+# pt: Lista “{nome}” atualizada
+# tr: Η λίστα «{nome}» ενημερώθηκε
+t-757f1dbc = Η λίστα «{ $nome }» ενημερώθηκε
+
+# pt: Movida para {onde}
+# tr: Μετακινήθηκε σε {onde}
+t-d9fa09fb = Μετακινήθηκε σε { $onde }
+
+# pt: Nada para tocar: a playlist está vazia.
+# tr: Δεν υπάρχει τίποτα για αναπαραγωγή: η λίστα είναι κενή.
+t-c99a7c12 = Δεν υπάρχει τίποτα για αναπαραγωγή: η λίστα είναι κενή.
+
+# pt: Nome trocado
+# tr: Το όνομα άλλαξε
+t-19ffb6ea = Το όνομα άλλαξε
+
+# pt: Nova pasta
+# tr: Νέος φάκελος
+t-cb35bfec = Νέος φάκελος
+
+# pt: Nova playlist com {a0}
+# tr: Νέα λίστα με {a0}
+t-14c4b419 = Νέα λίστα με { $a0 }
+
+# pt: Não consegui exportar: {e}
+# tr: Δεν ήταν δυνατή η εξαγωγή: {e}
+t-b9ca261d = Δεν ήταν δυνατή η εξαγωγή: { $e }
+
+# pt: Não consegui ler as playlists: {e}
+# tr: Δεν ήταν δυνατή η ανάγνωση των λιστών: {e}
+t-9afd1ad4 = Δεν ήταν δυνατή η ανάγνωση των λιστών: { $e }
+
+# pt: Não consegui restaurar: {e}
+# tr: Δεν ήταν δυνατή η επαναφορά: {e}
+t-52dcbe17 = Δεν ήταν δυνατή η επαναφορά: { $e }
+
+# pt: Não consegui salvar as estrelas: {e}
+# tr: Δεν ήταν δυνατή η αποθήκευση των αστεριών: {e}
+t-ef302bbc = Δεν ήταν δυνατή η αποθήκευση των αστεριών: { $e }
+
+# pt: Não consegui salvar o backup: {e}
+# tr: Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας: {e}
+t-6cce1902 = Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας: { $e }
+
+# pt: Não deu para apagar: {e}
+# tr: Δεν ήταν δυνατή η διαγραφή: {e}
+t-7e82dac3 = Δεν ήταν δυνατή η διαγραφή: { $e }
+
+# pt: O limite precisa ser maior que zero.
+# tr: Το όριο πρέπει να είναι μεγαλύτερο από μηδέν.
+t-b9917fb6 = Το όριο πρέπει να είναι μεγαλύτερο από μηδέν.
+
+# pt: Pasta “{nome}” apagada
+# tr: Ο φάκελος «{nome}» διαγράφηκε
+t-1680de95 = Ο φάκελος «{ $nome }» διαγράφηκε
+
+# pt: Pasta “{nome}” criada
+# tr: Ο φάκελος «{nome}» δημιουργήθηκε
+t-ba0a1136 = Ο φάκελος «{ $nome }» δημιουργήθηκε
+
+# pt: Playlist “{nome}” apagada
+# tr: Η λίστα «{nome}» διαγράφηκε
+t-67203e14 = Η λίστα «{ $nome }» διαγράφηκε
+
+# pt: Playlist “{nome}” criada
+# tr: Η λίστα «{nome}» δημιουργήθηκε
+t-063be54d = Η λίστα «{ $nome }» δημιουργήθηκε
+
+# pt: Playlist “{nome}” criada com {a0}
+# tr: Η λίστα «{nome}» δημιουργήθηκε με {a0}
+t-b4e28473 = Η λίστα «{ $nome }» δημιουργήθηκε με { $a0 }
+
+# pt: Renomear pasta
+# tr: Μετονομασία φακέλου
+t-ed718521 = Μετονομασία φακέλου
+
+# pt: Renomear playlist
+# tr: Μετονομασία λίστας
+t-001f803c = Μετονομασία λίστας
+
+# pt: Restaurar
+# tr: Επαναφορά
+t-dea9007a = Επαναφορά
+
+# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
+# tr: Τα κομμάτια των οποίων τα αρχεία δεν υπάρχουν πια στη συλλογή φεύγουν από τη λίστα.
+t-17637725 = Τα κομμάτια των οποίων τα αρχεία δεν υπάρχουν πια στη συλλογή φεύγουν από τη λίστα.
+
+# pt: Tirar
+# tr: Αφαίρεση
+t-02fe62f7 = Αφαίρεση
+
+# pt: Tirar {a0} não encontradas?
+# tr: Αφαίρεση {a0} που δεν βρέθηκαν;
+t-90839286 = Αφαίρεση { $a0 } που δεν βρέθηκαν;
+
+# pt: a raiz
+# tr: τη ρίζα
+t-54b7717e = τη ρίζα
+
+# pt: {a0} (cópia)
+# tr: {a0} (αντίγραφο)
+t-6d56d814 = { $a0 } (αντίγραφο)
+
+# pt: {a0} em “{nome}”{extra}
+# tr: {a0} στη λίστα «{nome}»{extra}
+t-b93d84fa = { $a0 } στη λίστα «{ $nome }»{ $extra }
+
+# pt: {a0} fora da playlist
+# tr: {a0} αφαιρέθηκαν από τη λίστα
+t-16b26f47 = { $a0 } αφαιρέθηκαν από τη λίστα
+
+# pt: “{a0}” importada: {a1}
+# tr: Η «{a0}» εισήχθη: {a1}
+t-005c9c44 = Η «{ $a0 }» εισήχθη: { $a1 }
+
+# pt: “{nome}” criada
+# tr: Η «{nome}» δημιουργήθηκε
+t-95cd5809 = Η «{ $nome }» δημιουργήθηκε
+
+# pt: Atualizado da {de} para a {v}
+# tr: Ενημερώθηκε από την {de} στην {v}
+t-1bfb50c6 = Ενημερώθηκε από την { $de } στην { $v }
+
+# pt: Audiophile
+# tr: Audiophile
+t-1c449763 = Audiophile
+
+# pt: Instalado em {onde}
+# tr: Εγκαταστάθηκε στο {onde}
+t-93cd5ffa = Εγκαταστάθηκε στο { $onde }
+
+# pt: Perfil devolvido ao ponto de volta ({p}).
+# tr: Το προφίλ επανήλθε στο σημείο επαναφοράς ({p}).
+t-6d08036f = Το προφίλ επανήλθε στο σημείο επαναφοράς ({ $p }).
+
+# pt: Não consegui abrir o miniplayer: {e}
+# tr: Δεν ήταν δυνατό το άνοιγμα του μίνι προγράμματος αναπαραγωγής: {e}
+t-45ac1a2d = Δεν ήταν δυνατό το άνοιγμα του μίνι προγράμματος αναπαραγωγής: { $e }
+
+# pt: Erro de escrita no tokens.toml
+# tr: Σφάλμα εγγραφής στο tokens.toml
+t-4970880a = Σφάλμα εγγραφής στο tokens.toml
+
+# pt: Erro de escrita no tokens.toml: {a0}
+# tr: Σφάλμα εγγραφής στο tokens.toml: {a0}
+t-558e0bc7 = Σφάλμα εγγραφής στο tokens.toml: { $a0 }
+
+# pt: O pacote de tema {a0} não foi encontrado; usando o padrão.
+# tr: Το πακέτο θέματος {a0} δεν βρέθηκε· χρησιμοποιείται το προεπιλεγμένο.
+t-18594b81 = Το πακέτο θέματος { $a0 } δεν βρέθηκε· χρησιμοποιείται το προεπιλεγμένο.
+
+# pt: Pasta vazia: falta o tokens.toml ou o layout.toml
+# tr: Κενός φάκελος: λείπει το tokens.toml ή το layout.toml
+t-ba9db337 = Κενός φάκελος: λείπει το tokens.toml ή το layout.toml
+
+# pt: Só layout
+# tr: Μόνο διάταξη
+t-dd958f26 = Μόνο διάταξη
+
+# pt: Texto sem contraste no tema {nome}
+# tr: Κείμενο χωρίς αντίθεση στο θέμα {nome}
+t-6ec32c04 = Κείμενο χωρίς αντίθεση στο θέμα { $nome }
+
+# pt: Valor errado em {c}
+# tr: Λάθος τιμή στο {c}
+t-fc58ed83 = Λάθος τιμή στο { $c }
+
+# pt: A faixa voltou a aparecer
+# tr: Το κομμάτι εμφανίζεται ξανά
+t-e24b8106 = Το κομμάτι εμφανίζεται ξανά
+
+# pt: Coletâneas
+# tr: Συλλογές
+t-f6b31750 = Συλλογές
+
+# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
+# tr: Κρυμμένο κομμάτι: φεύγει από τα ραδιόφωνα και το Ανακάλυψη και η ουρά το προσπερνά
+t-4ece94d0 = Κρυμμένο κομμάτι: φεύγει από τα ραδιόφωνα και το Ανακάλυψη και η ουρά το προσπερνά
+
+# pt: Já estavam em {a0}
+# tr: Ήταν ήδη στο {a0}
+t-16f87e65 = Ήταν ήδη στο { $a0 }
+
+# pt: Letra
+# tr: Στίχοι
+t-3bd9b61b = Στίχοι
+
+# pt: Não deu para criar a lista: {e}
+# tr: Δεν ήταν δυνατή η δημιουργία της λίστας: {e}
+t-f4d070f4 = Δεν ήταν δυνατή η δημιουργία της λίστας: { $e }
+
+# pt: Parecidas
+# tr: Παρόμοια
+t-80f2ed19 = Παρόμοια
+
+# pt: Participações
+# tr: Συμμετοχές
+t-48b9c806 = Συμμετοχές
+
+# pt: Singles e EPs
+# tr: Σινγκλ και EP
+t-628fc2e3 = Σινγκλ και EP
+
+# pt: Sobre
+# tr: Σχετικά
+t-9ea631c6 = Σχετικά
+
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ir para o celular
+# tr: {a0} στο «{PARA_CELULAR}»: επιλέξτε αυτή τη λίστα στις επιλογές της συσκευής για να πάει στο κινητό
+t-ea473c47 = { $a0 } στο «{ $PARA_CELULAR }»: επιλέξτε αυτή τη λίστα στις επιλογές της συσκευής για να πάει στο κινητό
+
+# pt: {a0} em {a1}
+# tr: {a0} στο {a1}
+t-e3c3560e = { $a0 } στο { $a1 }
+
+# pt: Abrir Tocando agora
+# tr: Άνοιγμα του Παίζει τώρα
+t-4739c4e3 = Άνοιγμα του Παίζει τώρα
+
+# pt: Aleatório (Ctrl S)
+# tr: Τυχαία σειρά (Ctrl S)
+t-50f226a9 = Τυχαία σειρά (Ctrl S)
+
+# pt: Anterior (Ctrl ←)
+# tr: Προηγούμενο (Ctrl ←)
+t-f3e832df = Προηγούμενο (Ctrl ←)
+
+# pt: Bit-perfect
+# tr: Bit-perfect
+t-b59d2a40 = Bit-perfect
+
+# pt: Começar rádio desta faixa
+# tr: Έναρξη ραδιοφώνου από αυτό το κομμάτι
+t-c97fd3ae = Έναρξη ραδιοφώνου από αυτό το κομμάτι
+
+# pt: Compartilhado
+# tr: Κοινόχρηστο
+t-78440aec = Κοινόχρηστο
+
+# pt: Ctrl K para buscar
+# tr: Ctrl K για αναζήτηση
+t-3295ca8b = Ctrl K για αναζήτηση
+
+# pt: Dispositivos
+# tr: Συσκευές
+t-619d37ef = Συσκευές
+
+# pt: Enter
+# tr: Enter
+t-aff863ad = Enter
+
+# pt: Esc
+# tr: Esc
+t-caa03a5e = Esc
+
+# pt: Exclusivo
+# tr: Αποκλειστικό
+t-31bf6e09 = Αποκλειστικό
+
+# pt: Fila (Ctrl Q)
+# tr: Ουρά (Ctrl Q)
+t-d7c51d28 = Ουρά (Ctrl Q)
+
+# pt: Letra (Ctrl L)
+# tr: Στίχοι (Ctrl L)
+t-09eca86d = Στίχοι (Ctrl L)
+
+# pt: Letra sem tempos
+# tr: Στίχοι χωρίς χρονισμό
+t-d6e0b92c = Στίχοι χωρίς χρονισμό
+
+# pt: Mais
+# tr: Περισσότερα
+t-3e705b3f = Περισσότερα
+
+# pt: Nada encontrado para “{q}”
+# tr: Δεν βρέθηκε τίποτα για «{q}»
+t-8d781cc2 = Δεν βρέθηκε τίποτα για «{ $q }»
+
+# pt: Parar
+# tr: Διακοπή
+t-35833fbb = Διακοπή
+
+# pt: Pausar (Espaço)
+# tr: Παύση (Space)
+t-355a7a68 = Παύση (Space)
+
+# pt: Próxima (Ctrl →)
+# tr: Επόμενο (Ctrl →)
+t-646426fe = Επόμενο (Ctrl →)
+
+# pt: Repetir (Ctrl R)
+# tr: Επανάληψη (Ctrl R)
+t-7fa43e7c = Επανάληψη (Ctrl R)
+
+# pt: Rádio ligada: clique para desligar
+# tr: Ραδιόφωνο ενεργό: κάντε κλικ για απενεργοποίηση
+t-722fab9d = Ραδιόφωνο ενεργό: κάντε κλικ για απενεργοποίηση
+
+# pt: Sem letra para esta faixa
+# tr: Δεν υπάρχουν στίχοι για αυτό το κομμάτι
+t-72cd83ea = Δεν υπάρχουν στίχοι για αυτό το κομμάτι
+
+# pt: Sem som
+# tr: Σίγαση
+t-e98215e5 = Σίγαση
+
+# pt: Tente parte do título, do artista ou do álbum.
+# tr: Δοκιμάστε μέρος του τίτλου, του καλλιτέχνη ή του άλμπουμ.
+t-bd08d8ce = Δοκιμάστε μέρος του τίτλου, του καλλιτέχνη ή του άλμπουμ.
+
+# pt: Tocar (Espaço)
+# tr: Αναπαραγωγή (Space)
+t-0e16276b = Αναπαραγωγή (Space)
+
+# pt: Voltar
+# tr: Πίσω
+t-f730f279 = Πίσω
+
+# pt: abrir
+# tr: άνοιγμα
+t-b465fa73 = άνοιγμα
+
+# pt: fechar
+# tr: κλείσιμο
+t-4dc93f40 = κλείσιμο
+
+# pt: navegar
+# tr: περιήγηση
+t-1bfc58e5 = περιήγηση
+
+# pt: 12 meses
+# tr: 12 μήνες
+t-e5e3db39 = 12 μήνες
+
+# pt: 128 GB
+# tr: 128 GB
+t-545a04e7 = 128 GB
+
+# pt: 16 GB
+# tr: 16 GB
+t-faae7abf = 16 GB
+
+# pt: 3 meses
+# tr: 3 μήνες
+t-b76c42c1 = 3 μήνες
+
+# pt: 32 GB
+# tr: 32 GB
+t-a8527155 = 32 GB
+
+# pt: 6 meses
+# tr: 6 μήνες
+t-b98e4012 = 6 μήνες
+
+# pt: 64 GB
+# tr: 64 GB
+t-354d460c = 64 GB
+
+# pt: 8 GB
+# tr: 8 GB
+t-7eb0ed4c = 8 GB
+
+# pt: ARTISTAS
+# tr: ΚΑΛΛΙΤΕΧΝΕΣ
+t-03e9deba = ΚΑΛΛΙΤΕΧΝΕΣ
+
+# pt: ARTISTAS PRIMEIRO
+# tr: ΠΡΩΤΑ ΟΙ ΚΑΛΛΙΤΕΧΝΕΣ
+t-ae3f303f = ΠΡΩΤΑ ΟΙ ΚΑΛΛΙΤΕΧΝΕΣ
+
+# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
+# tr: ΤΑ ΠΙΟ ΠΑΙΓΜΕΝΑ (ΚΑΙ ΤΑ ΑΛΜΠΟΥΜ ΤΟΥΣ)
+t-eeb4adf0 = ΤΑ ΠΙΟ ΠΑΙΓΜΕΝΑ (ΚΑΙ ΤΑ ΑΛΜΠΟΥΜ ΤΟΥΣ)
+
+# pt: Ainda não conectou
+# tr: Δεν έχει συνδεθεί ακόμα
+t-d0f67a4b = Δεν έχει συνδεθεί ακόμα
+
+# pt: Cancelar
+# tr: Ακύρωση
+t-ea3d2b54 = Ακύρωση
+
+# pt: Conectado agora · {c}
+# tr: Συνδεδεμένο τώρα · {c}
+t-c2955ec1 = Συνδεδεμένο τώρα · { $c }
+
+# pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
+# tr: Ελέγξτε ότι το όνομα είναι της συσκευής σας πριν την επιτρέψετε. Όταν επιτραπεί, μπορεί να ζητά άλμπουμ, να ελέγχει το πρόγραμμα αναπαραγωγής και να λαμβάνει μουσική· μπορείτε να αφαιρέσετε καθένα αργότερα.
+t-7356044c = Ελέγξτε ότι το όνομα είναι της συσκευής σας πριν την επιτρέψετε. Όταν επιτραπεί, μπορεί να ζητά άλμπουμ, να ελέγχει το πρόγραμμα αναπαραγωγής και να λαμβάνει μουσική· μπορείτε να αφαιρέσετε καθένα αργότερα.
+
+# pt: Controlar o player
+# tr: Έλεγχος του προγράμματος αναπαραγωγής
+t-d91b964d = Έλεγχος του προγράμματος αναπαραγωγής
+
+# pt: Copiar link
+# tr: Αντιγραφή συνδέσμου
+t-596718e9 = Αντιγραφή συνδέσμου
+
+# pt: Desligada
+# tr: Ανενεργό
+t-f16429f7 = Ανενεργό
+
+# pt: Desligado
+# tr: Ανενεργό
+t-e7641a39 = Ανενεργό
+
+# pt: Esquecer
+# tr: Διαγραφή συσκευής
+t-b824faf4 = Διαγραφή συσκευής
+
+# pt: Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.
+# tr: Εγκαταστήστε την εφαρμογή στο κινητό και σαρώστε το QR δίπλα. Η συσκευή εμφανίζεται εδώ ζητώντας άδεια.
+t-9abec1fd = Εγκαταστήστε την εφαρμογή στο κινητό και σαρώστε το QR δίπλα. Η συσκευή εμφανίζεται εδώ ζητώντας άδεια.
+
+# pt: LIMITE DE ESPAÇO NO APARELHO
+# tr: ΟΡΙΟ ΧΩΡΟΥ ΣΤΗ ΣΥΣΚΕΥΗ
+t-49011e2f = ΟΡΙΟ ΧΩΡΟΥ ΣΤΗ ΣΥΣΚΕΥΗ
+
+# pt: LIMPEZA
+# tr: ΕΚΚΑΘΑΡΙΣΗ
+t-5d38f64b = ΕΚΚΑΘΑΡΙΣΗ
+
+# pt: Ligado
+# tr: Ενεργό
+t-7488843b = Ενεργό
+
+# pt: Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
+# tr: Όταν είναι ενεργό, το κινητό κάνει σύζευξη μέσω QR, ζητά άλμπουμ, ελέγχει το πρόγραμμα αναπαραγωγής και λαμβάνει ό,τι υπάρχει στα έτοιμα. Καμία συσκευή δεν μπαίνει χωρίς την άδειά σας και κάθε μία έχει τα δικά της δικαιώματα.
+t-adabe808 = Όταν είναι ενεργό, το κινητό κάνει σύζευξη μέσω QR, ζητά άλμπουμ, ελέγχει το πρόγραμμα αναπαραγωγής και λαμβάνει ό,τι υπάρχει στα έτοιμα. Καμία συσκευή δεν μπαίνει χωρίς την άδειά σας και κάθε μία έχει τα δικά της δικαιώματα.
+
+# pt: Ligar o canal
+# tr: Ενεργοποίηση του καναλιού
+t-465a42da = Ενεργοποίηση του καναλιού
+
+# pt: Mudar
+# tr: Αλλαγή
+t-a2b99f7e = Αλλαγή
+
+# pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
+# tr: Δεν επιλέχθηκε τίποτα: τίποτα νέο δεν πηγαίνει στη συσκευή (ό,τι υπάρχει ήδη μένει).
+t-cbb18a0a = Δεν επιλέχθηκε τίποτα: τίποτα νέο δεν πηγαίνει στη συσκευή (ό,τι υπάρχει ήδη μένει).
+
+# pt: Nenhum aparelho ainda: leia o QR no app do celular.
+# tr: Καμία συσκευή ακόμα: σαρώστε το QR στην εφαρμογή του κινητού.
+t-883c80f1 = Καμία συσκευή ακόμα: σαρώστε το QR στην εφαρμογή του κινητού.
+
+# pt: Nenhum aparelho pareado
+# tr: Καμία συζευγμένη συσκευή
+t-6185ad3e = Καμία συζευγμένη συσκευή
+
+# pt: No app do celular, toque em Parear e leia o código. Depois é só permitir aqui.
+# tr: Στην εφαρμογή του κινητού, πατήστε Σύζευξη και σαρώστε τον κωδικό. Μετά απλώς επιτρέψτε το εδώ.
+t-670e87d7 = Στην εφαρμογή του κινητού, πατήστε Σύζευξη και σαρώστε τον κωδικό. Μετά απλώς επιτρέψτε το εδώ.
+
+# pt: Novo código
+# tr: Νέος κωδικός
+t-bd89126b = Νέος κωδικός
+
+# pt: Não
+# tr: Όχι
+t-dffa0840 = Όχι
+
+# pt: O QUE VAI
+# tr: ΤΙ ΠΗΓΑΙΝΕΙ
+t-ce83c8ff = ΤΙ ΠΗΓΑΙΝΕΙ
+
+# pt: O canal dos aparelhos está desligado
+# tr: Το κανάλι συσκευών είναι απενεργοποιημένο
+t-04ee9f7e = Το κανάλι συσκευών είναι απενεργοποιημένο
+
+# pt: O que vai para {nome}
+# tr: Τι πηγαίνει στο {nome}
+t-553277ce = Τι πηγαίνει στο { $nome }
+
+# pt: Ou digite o código · {a0}
+# tr: Ή πληκτρολογήστε τον κωδικό · {a0}
+t-7e2947ba = Ή πληκτρολογήστε τον κωδικό · { $a0 }
+
+# pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
+# tr: Η σύζευξη απορρίφθηκε στις ρυθμίσεις (Δίκτυο): ενεργοποιήστε το «αποδοχή σύζευξης» για να εμφανιστεί το QR.
+t-39343d3f = Η σύζευξη απορρίφθηκε στις ρυθμίσεις (Δίκτυο): ενεργοποιήστε το «αποδοχή σύζευξης» για να εμφανιστεί το QR.
+
+# pt: Parear o celular, permitir, escolher o que vai e acompanhar o envio.
+# tr: Σύζευξη του κινητού, άδεια, επιλογή τι πηγαίνει και παρακολούθηση της αποστολής.
+t-3b2986cb = Σύζευξη του κινητού, άδεια, επιλογή τι πηγαίνει και παρακολούθηση της αποστολής.
+
+# pt: Parear um aparelho
+# tr: Σύζευξη συσκευής
+t-1b8438b0 = Σύζευξη συσκευής
+
+# pt: Pedir álbuns
+# tr: Ζήτηση άλμπουμ
+t-0fd450ef = Ζήτηση άλμπουμ
+
+# pt: Permitir
+# tr: Επιτρέπεται
+t-d4f2636d = Επιτρέπεται
+
+# pt: Permitir de novo
+# tr: Επιτρέπεται ξανά
+t-dc465e38 = Επιτρέπεται ξανά
+
+# pt: Quer parear · pediu {a0}
+# tr: Θέλει σύζευξη · ζήτησε {a0}
+t-db6d63f6 = Θέλει σύζευξη · ζήτησε { $a0 }
+
+# pt: Receber músicas
+# tr: Λήψη μουσικής
+t-6f54810c = Λήψη μουσικής
+
+# pt: Recusar
+# tr: Απόρριψη
+t-24ea8bda = Απόρριψη
+
+# pt: Revogado: não conecta mais
+# tr: Ανακλήθηκε: δεν συνδέεται πια
+t-28f23b34 = Ανακλήθηκε: δεν συνδέεται πια
+
+# pt: Revogar
+# tr: Ανάκληση
+t-b42a4313 = Ανάκληση
+
+# pt: Sem a permissão de receber músicas: nada vai para este aparelho.
+# tr: Χωρίς άδεια λήψης μουσικής: τίποτα δεν πηγαίνει σε αυτή τη συσκευή.
+t-5cfbd926 = Χωρίς άδεια λήψης μουσικής: τίποτα δεν πηγαίνει σε αυτή τη συσκευή.
+
+# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
+# tr: Πάντα ολόκληρα άλμπουμ. Με όριο, πηγαίνουν πρώτα όσα επιλέχθηκαν με το χέρι, μετά τα πιο παιγμένα, μετά τα υπόλοιπα.
+t-1fc29a33 = Πάντα ολόκληρα άλμπουμ. Με όριο, πηγαίνουν πρώτα όσα επιλέχθηκαν με το χέρι, μετά τα πιο παιγμένα, μετά τα υπόλοιπα.
+
+# pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
+# tr: Αφαιρεί από τη συσκευή ό,τι ήρθε μέσω του «όλα» και δεν παίχτηκε εκεί σε αυτό το διάστημα. Ό,τι επιλέχθηκε με το χέρι μένει.
+t-1b498dec = Αφαιρεί από τη συσκευή ό,τι ήρθε μέσω του «όλα» και δεν παίχτηκε εκεί σε αυτό το διάστημα. Ό,τι επιλέχθηκε με το χέρι μένει.
+
+# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
+# tr: Ό,τι υπάρχει στον φάκελο Έτοιμα (opus και m3u), όπως έκανε το Syncthing.
+t-3c690ba7 = Ό,τι υπάρχει στον φάκελο Έτοιμα (opus και m3u), όπως έκανε το Syncthing.
+
+# pt: Visto {a0}
+# tr: Εμφανίστηκε {a0}
+t-9baf927f = Εμφανίστηκε { $a0 }
+
+# pt: aparelho permitido
+# tr: η συσκευή επιτράπηκε
+t-f30337fc = η συσκευή επιτράπηκε
+
+# pt: aparelho revogado
+# tr: η συσκευή ανακλήθηκε
+t-17f1017e = η συσκευή ανακλήθηκε
+
+# pt: aparelhos permitidos
+# tr: επιτρεπόμενες συσκευές
+t-6c79420c = επιτρεπόμενες συσκευές
+
+# pt: aparelhos revogados
+# tr: ανακληθείσες συσκευές
+t-ac165424 = ανακληθείσες συσκευές
+
+# pt: conectado
+# tr: συνδεδεμένη
+t-3e2546dd = συνδεδεμένη
+
+# pt: conectados
+# tr: συνδεδεμένες
+t-82ae43ea = συνδεδεμένες
+
+# pt: vale mais {a0} min
+# tr: ισχύει για {a0} λεπτά ακόμα
+t-ca2d0456 = ισχύει για { $a0 } λεπτά ακόμα
+
+# pt: vale menos de 1 min
+# tr: ισχύει για λιγότερο από 1 λεπτό
+t-ee96b5b3 = ισχύει για λιγότερο από 1 λεπτό
+
+# pt: {a0} não couberam no limite
+# tr: {a0} δεν χωρούσαν στο όριο
+t-9deaa196 = { $a0 } δεν χωρούσαν στο όριο
+
+# pt: {a0} saíram pela limpeza
+# tr: {a0} αφαιρέθηκαν από την εκκαθάριση
+t-3012a6b6 = { $a0 } αφαιρέθηκαν από την εκκαθάριση
+
+# pt: {pendentes} esperando você
+# tr: {pendentes} περιμένουν εσάς
+t-32bbccef = { $pendentes } περιμένουν εσάς
+
+# pt: ÁLBUNS DAS PLAYLISTS
+# tr: ΑΛΜΠΟΥΜ ΑΠΟ ΛΙΣΤΕΣ
+t-58590746 = ΑΛΜΠΟΥΜ ΑΠΟ ΛΙΣΤΕΣ
+
+# pt: Faixas repetidas não entram duas vezes
+# tr: Τα διπλά κομμάτια δεν μπαίνουν δύο φορές
+t-bf2cbd00 = Τα διπλά κομμάτια δεν μπαίνουν δύο φορές
+
+# pt: Soltar numa playlist
+# tr: Απόθεση σε λίστα
+t-eb21abcf = Απόθεση σε λίστα
+
+# pt: Adicionar outra pasta
+# tr: Προσθήκη άλλου φακέλου
+t-9bda48ef = Προσθήκη άλλου φακέλου
+
+# pt: Boas-vindas ao Audiophile
+# tr: Καλώς ήρθατε στο Audiophile
+t-350315b8 = Καλώς ήρθατε στο Audiophile
+
+# pt: Começar
+# tr: Ας ξεκινήσουμε
+t-4fbc898c = Ας ξεκινήσουμε
+
+# pt: Começar a ouvir
+# tr: Ξεκινήστε να ακούτε
+t-a18b779a = Ξεκινήστε να ακούτε
+
+# pt: Continuar
+# tr: Συνέχεια
+t-b9c116de = Συνέχεια
+
+# pt: DESTAQUE · {a0}
+# tr: ΕΜΦΑΣΗ · {a0}
+t-89f5f1fb = ΕΜΦΑΣΗ · { $a0 }
+
+# pt: Do seu jeito
+# tr: Με τον δικό σας τρόπο
+t-d5bf689e = Με τον δικό σας τρόπο
+
+# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
+# tr: Επιλέξτε έναν ή περισσότερους φακέλους. Το Audiophile διαβάζει τις ετικέτες και τα εξώφυλλα και παρακολουθεί ό,τι αλλάζει σε αυτούς. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις → Συλλογή.
+t-d772df1d = Επιλέξτε έναν ή περισσότερους φακέλους. Το Audiophile διαβάζει τις ετικέτες και τα εξώφυλλα και παρακολουθεί ό,τι αλλάζει σε αυτούς. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις → Συλλογή.
+
+# pt: IDIOMA
+# tr: ΓΛΩΣΣΑ
+t-f14391d6 = ΓΛΩΣΣΑ
+
+# pt: Nenhuma pasta ainda. Clique para escolher
+# tr: Κανένας φάκελος ακόμα. Κάντε κλικ για να επιλέξετε
+t-ed41ea8d = Κανένας φάκελος ακόμα. Κάντε κλικ για να επιλέξετε
+
+# pt: Onde está a sua música?
+# tr: Πού είναι η μουσική σας;
+t-b7fa1132 = Πού είναι η μουσική σας;
+
+# pt: Pular
+# tr: Παράλειψη
+t-10973eb5 = Παράλειψη
+
+# pt: Pular por agora
+# tr: Παράλειψη προς το παρόν
+t-8872148c = Παράλειψη προς το παρόν
+
+# pt: TEMA
+# tr: ΘΕΜΑ
+t-b2226d04 = ΘΕΜΑ
+
+# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
+# tr: Θέμα και χρώμα έμφασης. Όταν παίζει ένα τραγούδι, το χρώμα προέρχεται από το εξώφυλλο· αυτό ισχύει όταν το εξώφυλλο δεν έχει χρώμα. Όλα βρίσκονται στις Ρυθμίσεις → Εμφάνιση.
+t-dd0422d1 = Θέμα και χρώμα έμφασης. Όταν παίζει ένα τραγούδι, το χρώμα προέρχεται από το εξώφυλλο· αυτό ισχύει όταν το εξώφυλλο δεν έχει χρώμα. Όλα βρίσκονται στις Ρυθμίσεις → Εμφάνιση.
+
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
+# tr: Ένα πρόγραμμα αναπαραγωγής για τη συλλογή σας: ο ήχος βγαίνει όπως είναι στο αρχείο, τα εξώφυλλα δίνουν το χρώμα και τίποτα δεν διεκδικεί την προσοχή από τη μουσική. Δύο γρήγορα βήματα.
+t-156c40e0 = Ένα πρόγραμμα αναπαραγωγής για τη συλλογή σας: ο ήχος βγαίνει όπως είναι στο αρχείο, τα εξώφυλλα δίνουν το χρώμα και τίποτα δεν διεκδικεί την προσοχή από τη μουσική. Δύο γρήγορα βήματα.
+
+# pt: pula as boas-vindas
+# tr: παραλείπει το καλωσόρισμα
+t-523a04b2 = παραλείπει το καλωσόρισμα
+
+# pt: A seguir: {a0} · {a1}
+# tr: Στη συνέχεια: {a0} · {a1}
+t-3930addd = Στη συνέχεια: { $a0 } · { $a1 }
+
+# pt: Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira.
+# tr: Ανοίγει την οθόνη του Soulseek με αυτή την αναζήτηση· ό,τι κατεβάσετε μπαίνει στη Γραμμή επεξεργασίας.
+t-f36a7279 = Ανοίγει την οθόνη του Soulseek με αυτή την αναζήτηση· ό,τι κατεβάσετε μπαίνει στη Γραμμή επεξεργασίας.
+
+# pt: Buscar no Soulseek
+# tr: Αναζήτηση στο Soulseek
+t-1c30ecd3 = Αναζήτηση στο Soulseek
+
+# pt: Buscar “{q}” no Soulseek
+# tr: Αναζήτηση του «{q}» στο Soulseek
+t-f88f320d = Αναζήτηση του «{ $q }» στο Soulseek
+
+# pt: Da sua coleção
+# tr: Από τη συλλογή σας
+t-e70b75e7 = Από τη συλλογή σας
+
+# pt: Digite lá em cima, na aba, ou explore a sua coleção.
+# tr: Πληκτρολογήστε εκεί πάνω, στην καρτέλα, ή εξερευνήστε τη συλλογή σας.
+t-c1f12013 = Πληκτρολογήστε εκεί πάνω, στην καρτέλα, ή εξερευνήστε τη συλλογή σας.
+
+# pt: Décadas
+# tr: Δεκαετίες
+t-5fc4f505 = Δεκαετίες
+
+# pt: Explorar
+# tr: Εξερεύνηση
+t-c6ca27c6 = Εξερεύνηση
+
+# pt: Nada aqui por enquanto.
+# tr: Τίποτα εδώ προς το παρόν.
+t-d38a5197 = Τίποτα εδώ προς το παρόν.
+
+# pt: Nada na sua coleção com “{q}”.
+# tr: Τίποτα στη συλλογή σας με «{q}».
+t-da11e784 = Τίποτα στη συλλογή σας με «{ $q }».
+
+# pt: Nada para descobrir aqui: escolha outro gênero.
+# tr: Δεν υπάρχει τίποτα να ανακαλύψετε εδώ: επιλέξτε άλλο είδος.
+t-283221fe = Δεν υπάρχει τίποτα να ανακαλύψετε εδώ: επιλέξτε άλλο είδος.
+
+# pt: Nenhum artista.
+# tr: Κανένας καλλιτέχνης.
+t-c114a818 = Κανένας καλλιτέχνης.
+
+# pt: Nenhum álbum.
+# tr: Κανένα άλμπουμ.
+t-b35d36fa = Κανένα άλμπουμ.
+
+# pt: Nenhuma faixa.
+# tr: Κανένα κομμάτι.
+t-2355c00e = Κανένα κομμάτι.
+
+# pt: Nenhuma playlist com esse nome.
+# tr: Καμία λίστα με αυτό το όνομα.
+t-f05da493 = Καμία λίστα με αυτό το όνομα.
+
+# pt: Não achou? Procure no Soulseek
+# tr: Δεν το βρήκατε; Αναζητήστε στο Soulseek
+t-8bd66cc9 = Δεν το βρήκατε; Αναζητήστε στο Soulseek
+
+# pt: O Soulseek está desconectado: a tela dele abre para você entrar e buscar.
+# tr: Το Soulseek είναι αποσυνδεδεμένο: η οθόνη του ανοίγει για να συνδεθείτε και να αναζητήσετε.
+t-e579ddc6 = Το Soulseek είναι αποσυνδεδεμένο: η οθόνη του ανοίγει για να συνδεθείτε και να αναζητήσετε.
+
+# pt: Para você
+# tr: Για εσάς
+t-133cce52 = Για εσάς
+
+# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
+# tr: Προεπισκοπήσεις από τη συλλογή σας, ξεκινώντας από το καλύτερο σημείο. Ό,τι έχετε ακούσει λιγότερο έρχεται πρώτο.
+t-eb5598af = Προεπισκοπήσεις από τη συλλογή σας, ξεκινώντας από το καλύτερο σημείο. Ό,τι έχετε ακούσει λιγότερο έρχεται πρώτο.
+
+# pt: Prévias do que você quase não ouve
+# tr: Προεπισκοπήσεις όσων σχεδόν δεν ακούτε
+t-19fb7948 = Προεπισκοπήσεις όσων σχεδόν δεν ακούτε
+
+# pt: Salva
+# tr: Αποθηκευμένο
+t-38f6d1ee = Αποθηκευμένο
+
+# pt: Salve no Descobrir
+# tr: Αποθήκευση στο Ανακάλυψη
+t-78007018 = Αποθήκευση στο Ανακάλυψη
+
+# pt: Tocar inteira
+# tr: Αναπαραγωγή ολόκληρου του κομματιού
+t-e50d879c = Αναπαραγωγή ολόκληρου του κομματιού
+
+# pt: Ver tudo
+# tr: Προβολή όλων
+t-90798938 = Προβολή όλων
+
+# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
+# tr: ↑ ↓ ή ο τροχός του ποντικιού αλλάζουν · S αποθηκεύει · Enter παίζει ολόκληρο το κομμάτι · Space κάνει παύση
+t-f0b0b60a = ↑ ↓ ή ο τροχός του ποντικιού αλλάζουν · S αποθηκεύει · Enter παίζει ολόκληρο το κομμάτι · Space κάνει παύση
+
+# pt: ALEMANHA
+# tr: ΓΕΡΜΑΝΙΑ
+t-7cbcd1fe = ΓΕΡΜΑΝΙΑ
+
+# pt: ARGENTINA
+# tr: ΑΡΓΕΝΤΙΝΗ
+t-38a284ce = ΑΡΓΕΝΤΙΝΗ
+
+# pt: ARTISTA
+# tr: ΚΑΛΛΙΤΕΧΝΗΣ
+t-b91b42cd = ΚΑΛΛΙΤΕΧΝΗΣ
+
+# pt: AUSTRÁLIA
+# tr: ΑΥΣΤΡΑΛΙΑ
+t-f1ffdfac = ΑΥΣΤΡΑΛΙΑ
+
+# pt: Aleatório
+# tr: Τυχαία σειρά
+t-160ece5e = Τυχαία σειρά
+
+# pt: BRASIL
+# tr: ΒΡΑΖΙΛΙΑ
+t-1c232350 = ΒΡΑΖΙΛΙΑ
+
+# pt: Buscar em tudo
+# tr: Αναζήτηση παντού
+t-3c0ac599 = Αναζήτηση παντού
+
+# pt: BÉLGICA
+# tr: ΒΕΛΓΙΟ
+t-cf2fa5cb = ΒΕΛΓΙΟ
+
+# pt: CANADÁ
+# tr: ΚΑΝΑΔΑΣ
+t-fd007400 = ΚΑΝΑΔΑΣ
+
+# pt: CHILE
+# tr: ΧΙΛΗ
+t-8ee4c56a = ΧΙΛΗ
+
+# pt: COLETÂNEA
+# tr: ΣΥΛΛΟΓΗ
+t-37e78c03 = ΣΥΛΛΟΓΗ
+
+# pt: COLÔMBIA
+# tr: ΚΟΛΟΜΒΙΑ
+t-a94558d3 = ΚΟΛΟΜΒΙΑ
+
+# pt: COREIA DO SUL
+# tr: ΝΟΤΙΑ ΚΟΡΕΑ
+t-8f5bd855 = ΝΟΤΙΑ ΚΟΡΕΑ
+
+# pt: CORO
+# tr: ΧΟΡΩΔΙΑ
+t-d0b02100 = ΧΟΡΩΔΙΑ
+
+# pt: CUBA
+# tr: ΚΟΥΒΑ
+t-ad81dd2c = ΚΟΥΒΑ
+
+# pt: DINAMARCA
+# tr: ΔΑΝΙΑ
+t-a7b8634d = ΔΑΝΙΑ
+
+# pt: DISCO {a0}
+# tr: ΔΙΣΚΟΣ {a0}
+t-260bed6c = ΔΙΣΚΟΣ { $a0 }
+
+# pt: Da faixa
+# tr: Από το κομμάτι
+t-75556c65 = Από το κομμάτι
+
+# pt: Diga onde está a sua música e ela aparece aqui, já organizada.
+# tr: Πείτε μας πού είναι η μουσική σας και θα εμφανιστεί εδώ, ήδη οργανωμένη.
+t-9699ec26 = Πείτε μας πού είναι η μουσική σας και θα εμφανιστεί εδώ, ήδη οργανωμένη.
+
+# pt: Do álbum
+# tr: Από το άλμπουμ
+t-ed9ac624 = Από το άλμπουμ
+
+# pt: ESPANHA
+# tr: ΙΣΠΑΝΙΑ
+t-fb79a55b = ΙΣΠΑΝΙΑ
+
+# pt: ESTADOS UNIDOS
+# tr: ΗΝΩΜΕΝΕΣ ΠΟΛΙΤΕΙΕΣ
+t-593e42d4 = ΗΝΩΜΕΝΕΣ ΠΟΛΙΤΕΙΕΣ
+
+# pt: Escolher pastas
+# tr: Επιλογή φακέλων
+t-62fa6500 = Επιλογή φακέλων
+
+# pt: FAIXAS SEM ÁLBUM
+# tr: ΚΟΜΜΑΤΙΑ ΧΩΡΙΣ ΑΛΜΠΟΥΜ
+t-3c6e2e62 = ΚΟΜΜΑΤΙΑ ΧΩΡΙΣ ΑΛΜΠΟΥΜ
+
+# pt: FINLÂNDIA
+# tr: ΦΙΝΛΑΝΔΙΑ
+t-48d75cd3 = ΦΙΝΛΑΝΔΙΑ
+
+# pt: FRANÇA
+# tr: ΓΑΛΛΙΑ
+t-f0fa5bef = ΓΑΛΛΙΑ
+
+# pt: Foto: Wikimedia Commons
+# tr: Φωτογραφία: Wikimedia Commons
+t-7f67032d = Φωτογραφία: Wikimedia Commons
+
+# pt: GRUPO
+# tr: ΜΠΑΝΤΑ
+t-bcda7f6a = ΜΠΑΝΤΑ
+
+# pt: GÊNERO
+# tr: ΕΙΔΟΣ
+t-6d5c52ed = ΕΙΔΟΣ
+
+# pt: Hi-Res
+# tr: Hi-Res
+t-04c69049 = Hi-Res
+
+# pt: IRLANDA
+# tr: ΙΡΛΑΝΔΙΑ
+t-63c4dcde = ΙΡΛΑΝΔΙΑ
+
+# pt: ISLÂNDIA
+# tr: ΙΣΛΑΝΔΙΑ
+t-2a4e3fea = ΙΣΛΑΝΔΙΑ
+
+# pt: ITÁLIA
+# tr: ΙΤΑΛΙΑ
+t-209358ca = ΙΤΑΛΙΑ
+
+# pt: JAMAICA
+# tr: ΤΖΑΜΑΪΚΑ
+t-a5ef1b69 = ΤΖΑΜΑΪΚΑ
+
+# pt: JAPÃO
+# tr: ΙΑΠΩΝΙΑ
+t-8a1f712f = ΙΑΠΩΝΙΑ
+
+# pt: Ler mais
+# tr: Διαβάστε περισσότερα
+t-9268ecde = Διαβάστε περισσότερα
+
+# pt: Limpar filtro
+# tr: Εκκαθάριση φίλτρου
+t-bb50dcde = Εκκαθάριση φίλτρου
+
+# pt: Montando a coleção…
+# tr: Δημιουργία της συλλογής…
+t-07004958 = Δημιουργία της συλλογής…
+
+# pt: Mostrar menos
+# tr: Εμφάνιση λιγότερων
+t-c859f1f9 = Εμφάνιση λιγότερων
+
+# pt: MusicBrainz
+# tr: MusicBrainz
+t-3dcd967e = MusicBrainz
+
+# pt: MÉXICO
+# tr: ΜΕΞΙΚΟ
+t-cb2b4e95 = ΜΕΞΙΚΟ
+
+# pt: NIGÉRIA
+# tr: ΝΙΓΗΡΙΑ
+t-e384a19b = ΝΙΓΗΡΙΑ
+
+# pt: NORUEGA
+# tr: ΝΟΡΒΗΓΙΑ
+t-f1a8e3e6 = ΝΟΡΒΗΓΙΑ
+
+# pt: NOVA ZELÂNDIA
+# tr: ΝΕΑ ΖΗΛΑΝΔΙΑ
+t-97041d39 = ΝΕΑ ΖΗΛΑΝΔΙΑ
+
+# pt: Nada com “{q}”
+# tr: Τίποτα με «{q}»
+t-9333177c = Τίποτα με «{ $q }»
+
+# pt: Nenhuma faixa com esse filtro
+# tr: Κανένα κομμάτι με αυτό το φίλτρο
+t-0ca18893 = Κανένα κομμάτι με αυτό το φίλτρο
+
+# pt: O filtro olha título, artista e álbum, sem acento.
+# tr: Το φίλτρο κοιτάζει τίτλο, καλλιτέχνη και άλμπουμ, αγνοώντας τους τόνους.
+t-c66a9864 = Το φίλτρο κοιτάζει τίτλο, καλλιτέχνη και άλμπουμ, αγνοώντας τους τόνους.
+
+# pt: ORQUESTRA
+# tr: ΟΡΧΗΣΤΡΑ
+t-ddde7cf7 = ΟΡΧΗΣΤΡΑ
+
+# pt: PAÍSES BAIXOS
+# tr: ΚΑΤΩ ΧΩΡΕΣ
+t-f3e90693 = ΚΑΤΩ ΧΩΡΕΣ
+
+# pt: PERSONAGEM
+# tr: ΧΑΡΑΚΤΗΡΑΣ
+t-0d892b82 = ΧΑΡΑΚΤΗΡΑΣ
+
+# pt: POLÔNIA
+# tr: ΠΟΛΩΝΙΑ
+t-10fbde21 = ΠΟΛΩΝΙΑ
+
+# pt: PORTUGAL
+# tr: ΠΟΡΤΟΓΑΛΙΑ
+t-1a812627 = ΠΟΡΤΟΓΑΛΙΑ
+
+# pt: Qualidade
+# tr: Ποιότητα
+t-34f79211 = Ποιότητα
+
+# pt: REINO UNIDO
+# tr: ΗΝΩΜΕΝΟ ΒΑΣΙΛΕΙΟ
+t-a324bea3 = ΗΝΩΜΕΝΟ ΒΑΣΙΛΕΙΟ
+
+# pt: RÚSSIA
+# tr: ΡΩΣΙΑ
+t-8adcdee4 = ΡΩΣΙΑ
+
+# pt: SINGLE OU EP
+# tr: ΣΙΝΓΚΛ Ή EP
+t-eb391514 = ΣΙΝΓΚΛ Ή EP
+
+# pt: SUÉCIA
+# tr: ΣΟΥΗΔΙΑ
+t-583c5504 = ΣΟΥΗΔΙΑ
+
+# pt: SUÍÇA
+# tr: ΕΛΒΕΤΙΑ
+t-36ba4192 = ΕΛΒΕΤΙΑ
+
+# pt: Seleção
+# tr: Επιλογή
+t-3a32e8c7 = Επιλογή
+
+# pt: Sua coleção está vazia
+# tr: Η συλλογή σας είναι κενή
+t-81545e8d = Η συλλογή σας είναι κενή
+
+# pt: Tocadas
+# tr: Αναπαραγωγές
+t-71065778 = Αναπαραγωγές
+
+# pt: Tocar pasta
+# tr: Αναπαραγωγή φακέλου
+t-851585e5 = Αναπαραγωγή φακέλου
+
+# pt: Wikipédia
+# tr: Wikipedia
+t-61ef8907 = Wikipedia
+
+# pt: Wikipédia (em inglês)
+# tr: Wikipedia (στα αγγλικά)
+t-23d6e942 = Wikipedia (στα αγγλικά)
+
+# pt: faixa
+# tr: κομμάτι
+t-d14c07b0 = κομμάτι
+
+# pt: faixas
+# tr: κομμάτια
+t-3db037f9 = κομμάτια
+
+# pt: gênero
+# tr: είδος
+t-6baf24ed = είδος
+
+# pt: gêneros
+# tr: είδη
+t-22b6a4ba = είδη
+
+# pt: pasta
+# tr: φάκελος
+t-e2d51d34 = φάκελος
+
+# pt: pasta vigiada
+# tr: παρακολουθούμενος φάκελος
+t-12c378f3 = παρακολουθούμενος φάκελος
+
+# pt: pastas
+# tr: φάκελοι
+t-5c7d16c5 = φάκελοι
+
+# pt: pastas vigiadas
+# tr: παρακολουθούμενοι φάκελοι
+t-e568a447 = παρακολουθούμενοι φάκελοι
+
+# pt: {a0} de {a1} · {a2}
+# tr: {a0} από {a1} · {a2}
+t-78af9ff5 = { $a0 } από { $a1 } · { $a2 }
+
+# pt: {a0} h {a1} min
+# tr: {a0} ω {a1} λ
+t-8636f6e8 = { $a0 } ω { $a1 } λ
+
+# pt: {a0} selecionadas · botão direito age em todas · Esc limpa
+# tr: {a0} επιλεγμένα · δεξί κλικ ενεργεί σε όλα · Esc καθαρίζει
+t-1f0b541f = { $a0 } επιλεγμένα · δεξί κλικ ενεργεί σε όλα · Esc καθαρίζει
+
+# pt: {a0} · {a1} repetidas escondidas · {a2}
+# tr: {a0} · {a1} διπλά κρυμμένα · {a2}
+t-87bebab3 = { $a0 } · { $a1 } διπλά κρυμμένα · { $a2 }
+
+# pt: ÁFRICA DO SUL
+# tr: ΝΟΤΙΑ ΑΦΡΙΚΗ
+t-96a1bc2d = ΝΟΤΙΑ ΑΦΡΙΚΗ
+
+# pt: ÁLBUM
+# tr: ΑΛΜΠΟΥΜ
+t-4259f721 = ΑΛΜΠΟΥΜ
+
+# pt: ÁUSTRIA
+# tr: ΑΥΣΤΡΙΑ
+t-21eb0c2d = ΑΥΣΤΡΙΑ
+
+# pt: ÍNDIA
+# tr: ΙΝΔΙΑ
+t-f865cbb1 = ΙΝΔΙΑ
+
+# pt:  (unidade desconectada)
+# tr:  (αποσυνδεδεμένη μονάδα)
+t-759e7b26 = {""} (αποσυνδεδεμένη μονάδα)
+
+# pt:  · sem SHA-256 publicado: baixe pela página
+# tr:  · χωρίς δημοσιευμένο SHA-256: κατεβάστε από τη σελίδα
+t-a3cc9906 = {""} · χωρίς δημοσιευμένο SHA-256: κατεβάστε από τη σελίδα
+
+# pt:  · sem pacote para Windows
+# tr:  · χωρίς πακέτο για Windows
+t-3aed599a = {""} · χωρίς πακέτο για Windows
+
+# pt: 12 h
+# tr: 12 ω
+t-479e33a2 = 12 ω
+
+# pt: 24 h
+# tr: 24 ω
+t-bebabd13 = 24 ω
+
+# pt: 3 h
+# tr: 3 ω
+t-fd28706a = 3 ω
+
+# pt: 6 h
+# tr: 6 ω
+t-b07506d9 = 6 ω
+
+# pt: A capa grande; os controles aparecem com o mouse em cima
+# tr: Μεγάλο εξώφυλλο· τα χειριστήρια εμφανίζονται όταν το ποντίκι είναι από πάνω
+t-b2415983 = Μεγάλο εξώφυλλο· τα χειριστήρια εμφανίζονται όταν το ποντίκι είναι από πάνω
+
+# pt: A coleção como está no disco, pasta por pasta
+# tr: Η συλλογή όπως είναι στον δίσκο, φάκελο προς φάκελο
+t-2f5ef26a = Η συλλογή όπως είναι στον δίσκο, φάκελο προς φάκελο
+
+# pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
+# tr: Το τυπικό πλαίσιο των Windows αντί για τη γραμμή που σχεδιάζει η εφαρμογή
+t-66b6ba3b = Το τυπικό πλαίσιο των Windows αντί για τη γραμμή που σχεδιάζει η εφαρμογή
+
+# pt: A música continua; “Sair” no ícone encerra
+# tr: Η μουσική συνεχίζεται· το «Έξοδος» στο εικονίδιο την κλείνει
+t-989e27ce = Η μουσική συνεχίζεται· το «Έξοδος» στο εικονίδιο την κλείνει
+
+# pt: A parte já tocada ondula enquanto a música toca e fica reta na pausa
+# tr: Το μέρος που έχει ήδη παιχτεί κυματίζει όσο παίζει η μουσική και μένει ίσιο στην παύση
+t-d7c65cc7 = Το μέρος που έχει ήδη παιχτεί κυματίζει όσο παίζει η μουσική και μένει ίσιο στην παύση
+
+# pt: Aa
+# tr: Aa
+t-4bd55257 = Aa
+
+# pt: Abaixo de 80% de certeza, espera você aprovar
+# tr: Κάτω από 80% βεβαιότητα, περιμένει την έγκρισή σας
+t-4bec38e2 = Κάτω από 80% βεβαιότητα, περιμένει την έγκρισή σας
+
+# pt: Abre minimizado ao entrar no Windows
+# tr: Ανοίγει ελαχιστοποιημένο όταν συνδέεστε στα Windows
+t-592b2dd0 = Ανοίγει ελαχιστοποιημένο όταν συνδέεστε στα Windows
+
+# pt: Abrir
+# tr: Άνοιγμα
+t-5a216c13 = Άνοιγμα
+
+# pt: Abrir a pasta de temas
+# tr: Άνοιγμα του φακέλου θεμάτων
+t-c2eef1d4 = Άνοιγμα του φακέλου θεμάτων
+
+# pt: Abrir site
+# tr: Άνοιγμα ιστοτόπου
+t-962f3552 = Άνοιγμα ιστοτόπου
+
+# pt: Aceitar pareamento
+# tr: Αποδοχή σύζευξης
+t-cc394204 = Αποδοχή σύζευξης
+
+# pt: Acender palavra por palavra
+# tr: Φωτισμός λέξη προς λέξη
+t-1894f084 = Φωτισμός λέξη προς λέξη
+
+# pt: Acompanhar as pastas
+# tr: Παρακολούθηση των φακέλων
+t-b64083fb = Παρακολούθηση των φακέλων
+
+# pt: Adicionar
+# tr: Προσθήκη
+t-b04d86b5 = Προσθήκη
+
+# pt: Adicionar pasta
+# tr: Προσθήκη φακέλου
+t-e7dfc536 = Προσθήκη φακέλου
+
+# pt: Adicionar pasta…
+# tr: Προσθήκη φακέλου…
+t-d71d9096 = Προσθήκη φακέλου…
+
+# pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
+# tr: Προσθέστε τον φάκελο όπου βρίσκεται η μουσική σας· η εφαρμογή διαβάζει τις ετικέτες και δημιουργεί τη συλλογή
+t-a3775fe0 = Προσθέστε τον φάκελο όπου βρίσκεται η μουσική σας· η εφαρμογή διαβάζει τις ετικέτες και δημιουργεί τη συλλογή
+
+# pt: Agora: {nome_atual}
+# tr: Τώρα: {nome_atual}
+t-85585288 = Τώρα: { $nome_atual }
+
+# pt: Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada
+# tr: Τώρα: {nome_atual} · ισχύει όταν το εξώφυλλο δεν έχει χρώμα ή το χρώμα εξώφυλλου είναι απενεργοποιημένο
+t-68170255 = Τώρα: { $nome_atual } · ισχύει όταν το εξώφυλλο δεν έχει χρώμα ή το χρώμα εξώφυλλου είναι απενεργοποιημένο
+
+# pt: Ainda não procurou nesta sessão
+# tr: Δεν έχει γίνει έλεγχος σε αυτή τη συνεδρία
+t-2c9de66c = Δεν έχει γίνει έλεγχος σε αυτή τη συνεδρία
+
+# pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
+# tr: Όταν ανοίγετε τη λίστα κομματιών, κυλά μέχρι αυτό που παίζει. Το Ctrl+J το κάνει οποιαδήποτε στιγμή
+t-bde69777 = Όταν ανοίγετε τη λίστα κομματιών, κυλά μέχρι αυτό που παίζει. Το Ctrl+J το κάνει οποιαδήποτε στιγμή
+
+# pt: Ao abrir, a fila e a posição de quando fechou
+# tr: Κατά το άνοιγμα, η ουρά και η θέση από το κλείσιμο
+t-89891c5d = Κατά το άνοιγμα, η ουρά και η θέση από το κλείσιμο
+
+# pt: Ao lado do álbum
+# tr: Δίπλα στο άλμπουμ
+t-61d9f29e = Δίπλα στο άλμπουμ
+
+# pt: Apagou da coleção, sai do celular (lixeira por 30 dias)
+# tr: Αν διαγραφεί από τη συλλογή, φεύγει από το κινητό (κάδος για 30 ημέρες)
+t-9fcab3a7 = Αν διαγραφεί από τη συλλογή, φεύγει από το κινητό (κάδος για 30 ημέρες)
+
+# pt: Aparelhos pareados
+# tr: Συζευγμένες συσκευές
+t-e379cd2d = Συζευγμένες συσκευές
+
+# pt: Aperte as teclas novas agora
+# tr: Πατήστε τώρα τα νέα πλήκτρα
+t-43a5828f = Πατήστε τώρα τα νέα πλήκτρα
+
+# pt: Apps antigos neste PC
+# tr: Παλιές εφαρμογές σε αυτό το PC
+t-c013b720 = Παλιές εφαρμογές σε αυτό το PC
+
+# pt: Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar
+# tr: Τα αρχεία που μπαίνουν, αλλάζουν ή φεύγουν εμφανίζονται μόνα τους, χωρίς ανανέωση
+t-4b504dcd = Τα αρχεία που μπαίνουν, αλλάζουν ή φεύγουν εμφανίζονται μόνα τους, χωρίς ανανέωση
+
+# pt: Artista / (ano) Álbum / 01 - Faixa
+# tr: Καλλιτέχνης / (έτος) Άλμπουμ / 01 - Κομμάτι
+t-ff9a8b47 = Καλλιτέχνης / (έτος) Άλμπουμ / 01 - Κομμάτι
+
+# pt: As do app vão ao celular; as do celular voltam
+# tr: Αυτές της εφαρμογής πηγαίνουν στο κινητό· αυτές του κινητού επιστρέφουν
+t-de3792ff = Αυτές της εφαρμογής πηγαίνουν στο κινητό· αυτές του κινητού επιστρέφουν
+
+# pt: As versões para o celular (o Syncthing leva)
+# tr: Οι εκδόσεις για το κινητό (τις μεταφέρει το Syncthing)
+t-f84ba297 = Οι εκδόσεις για το κινητό (τις μεταφέρει το Syncthing)
+
+# pt: Atalho para “{a0}”
+# tr: Συντόμευση για «{a0}»
+t-f1ef7db4 = Συντόμευση για «{ $a0 }»
+
+# pt: Atalhos
+# tr: Συντομεύσεις
+t-b7b6dd81 = Συντομεύσεις
+
+# pt: Atalhos globais
+# tr: Καθολικές συντομεύσεις
+t-6c3de61c = Καθολικές συντομεύσεις
+
+# pt: Atualizando a coleção…
+# tr: Ενημέρωση της συλλογής…
+t-86e68eda = Ενημέρωση της συλλογής…
+
+# pt: Atualizar
+# tr: Ενημέρωση
+t-a67ef19e = Ενημέρωση
+
+# pt: Atualizar agora
+# tr: Ενημέρωση τώρα
+t-d78a3faa = Ενημέρωση τώρα
+
+# pt: Atualização
+# tr: Ενημέρωση
+t-4bfe345d = Ενημέρωση
+
+# pt: AutoEQ
+# tr: AutoEQ
+t-3f85b508 = AutoEQ
+
+# pt: Avaliação
+# tr: Βαθμολογία
+t-69317266 = Βαθμολογία
+
+# pt: Avisos
+# tr: Ειδοποιήσεις
+t-455c3a0c = Ειδοποιήσεις
+
+# pt: Baixando e conferindo o pacote… o app recomeça sozinho
+# tr: Λήψη και έλεγχος του πακέτου… η εφαρμογή επανεκκινείται μόνη της
+t-b9f44cea = Λήψη και έλεγχος του πακέτου… η εφαρμογή επανεκκινείται μόνη της
+
+# pt: Baixar e instalar
+# tr: Λήψη και εγκατάσταση
+t-ef9b3c99 = Λήψη και εγκατάσταση
+
+# pt: Barra
+# tr: Γραμμή
+t-80d0b63b = Γραμμή
+
+# pt: Barra de reprodução
+# tr: Γραμμή αναπαραγωγής
+t-34d6ff82 = Γραμμή αναπαραγωγής
+
+# pt: Barra de título do Windows
+# tr: Γραμμή τίτλου των Windows
+t-094018dc = Γραμμή τίτλου των Windows
+
+# pt: Barras grossas
+# tr: Χοντρές γραμμές
+t-a2ed1644 = Χοντρές γραμμές
+
+# pt: Botão parar
+# tr: Κουμπί διακοπής
+t-61347135 = Κουμπί διακοπής
+
+# pt: Busca que perdoa erros
+# tr: Αναζήτηση που συγχωρεί λάθη
+t-c7626720 = Αναζήτηση που συγχωρεί λάθη
+
+# pt: Busca, baixa, confere, organiza e converte sozinha
+# tr: Αναζητά, κατεβάζει, ελέγχει, οργανώνει και μετατρέπει μόνη της
+t-4039cd54 = Αναζητά, κατεβάζει, ελέγχει, οργανώνει και μετατρέπει μόνη της
+
+# pt: Buscar letras na internet
+# tr: Αναζήτηση στίχων στο διαδίκτυο
+t-0a3fc820 = Αναζήτηση στίχων στο διαδίκτυο
+
+# pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
+# tr: Κάθε φάκελος είναι ένα άλμπουμ: καλό για συλλογές με ανάκατες ετικέτες
+t-afe49416 = Κάθε φάκελος είναι ένα άλμπουμ: καλό για συλλογές με ανάκατες ετικέτες
+
+# pt: Canal
+# tr: Κανάλι
+t-8914e000 = Κανάλι
+
+# pt: Canal dos aparelhos
+# tr: Κανάλι συσκευών
+t-fb137c71 = Κανάλι συσκευών
+
+# pt: Capa
+# tr: Εξώφυλλο
+t-374f724e = Εξώφυλλο
+
+# pt: Capa das playlists
+# tr: Εξώφυλλο λιστών
+t-8e36cd95 = Εξώφυλλο λιστών
+
+# pt: Capa embutida
+# tr: Ενσωματωμένο εξώφυλλο
+t-ebb7aac1 = Ενσωματωμένο εξώφυλλο
+
+# pt: Capa pequena, nome e controles lado a lado
+# tr: Μικρό εξώφυλλο, όνομα και χειριστήρια δίπλα-δίπλα
+t-f6739841 = Μικρό εξώφυλλο, όνομα και χειριστήρια δίπλα-δίπλα
+
+# pt: Capas nas grades
+# tr: Εξώφυλλα στα πλέγματα
+t-583e15df = Εξώφυλλα στα πλέγματα
+
+# pt: Capas que faltam
+# tr: Εξώφυλλα που λείπουν
+t-e3ebb811 = Εξώφυλλα που λείπουν
+
+# pt: Chamas espelhadas, um contorno suave ou barras
+# tr: Καθρεφτισμένες φλόγες, ένα απαλό περίγραμμα ή μπάρες
+t-265b1ac9 = Καθρεφτισμένες φλόγες, ένα απαλό περίγραμμα ή μπάρες
+
+# pt: Claro, escuro, preto ou o do Windows
+# tr: Ανοιχτό, σκούρο, μαύρο ή αυτό των Windows
+t-989ec2e8 = Ανοιχτό, σκούρο, μαύρο ή αυτό των Windows
+
+# pt: Clique mostra ou esconde; botão direito, os controles
+# tr: Το κλικ εμφανίζει ή κρύβει· το δεξί κλικ, τα χειριστήρια
+t-54e0044f = Το κλικ εμφανίζει ή κρύβει· το δεξί κλικ, τα χειριστήρια
+
+# pt: Clique para trocar
+# tr: Κάντε κλικ για αλλαγή
+t-93d79a3b = Κάντε κλικ για αλλαγή
+
+# pt: Colunas da lista de faixas
+# tr: Στήλες της λίστας κομματιών
+t-e25f6a17 = Στήλες της λίστας κομματιών
+
+# pt: Como o aparelho mostra este computador · {nome}
+# tr: Πώς εμφανίζει η συσκευή αυτόν τον υπολογιστή · {nome}
+t-03cd6f83 = Πώς εμφανίζει η συσκευή αυτόν τον υπολογιστή · { $nome }
+
+# pt: Completar metadados
+# tr: Συμπλήρωση μεταδεδομένων
+t-efb46554 = Συμπλήρωση μεταδεδομένων
+
+# pt: Conferir
+# tr: Έλεγχος
+t-ec4c4717 = Έλεγχος
+
+# pt: Conferir integridade
+# tr: Έλεγχος ακεραιότητας
+t-65f747df = Έλεγχος ακεραιότητας
+
+# pt: Contas
+# tr: Λογαριασμοί
+t-f6d5f795 = Λογαριασμοί
+
+# pt: Controles de mídia do Windows
+# tr: Χειριστήρια πολυμέσων των Windows
+t-ded95ef4 = Χειριστήρια πολυμέσων των Windows
+
+# pt: Controles sempre à vista na capa cheia
+# tr: Τα χειριστήρια είναι πάντα ορατά στο πλήρες εξώφυλλο
+t-9a1e9984 = Τα χειριστήρια είναι πάντα ορατά στο πλήρες εξώφυλλο
+
+# pt: Copia o app para a sua pasta de programas, põe no Menu Iniciar e em Aplicativos instalados. Não pede administrador
+# tr: Αντιγράφει την εφαρμογή στον φάκελο προγραμμάτων σας, την προσθέτει στο μενού Έναρξη και στις Εγκατεστημένες εφαρμογές. Δεν απαιτεί διαχειριστή
+t-51a065fd = Αντιγράφει την εφαρμογή στον φάκελο προγραμμάτων σας, την προσθέτει στο μενού Έναρξη και στις Εγκατεστημένες εφαρμογές. Δεν απαιτεί διαχειριστή
+
+# pt: Copiando o perfil e lendo os apps antigos
+# tr: Αντιγραφή του προφίλ και ανάγνωση των παλιών εφαρμογών
+t-78dd6ce3 = Αντιγραφή του προφίλ και ανάγνωση των παλιών εφαρμογών
+
+# pt: Cor da capa
+# tr: Χρώμα εξώφυλλου
+t-4ff1af71 = Χρώμα εξώφυλλου
+
+# pt: Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir
+# tr: Χρώματα, γραμματοσειρές και εικονίδια από φάκελο στο temas/. Αλλάζει αμέσως, χωρίς επανεκκίνηση
+t-aade2445 = Χρώματα, γραμματοσειρές και εικονίδια από φάκελο στο temas/. Αλλάζει αμέσως, χωρίς επανεκκίνηση
+
+# pt: Cover Art Archive baixar capas
+# tr: Cover Art Archive λήψη εξώφυλλων
+t-86dab78a = Cover Art Archive λήψη εξώφυλλων
+
+# pt: Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora
+# tr: Δημιουργεί ένα tokens.toml (χρώματα, γραμματοσειρές) και ένα layout.toml (θέση των στοιχείων) με σχόλια· αποθηκεύστε και η εφαρμογή το εφαρμόζει αμέσως
+t-9aba0d82 = Δημιουργεί ένα tokens.toml (χρώματα, γραμματοσειρές) και ένα layout.toml (θέση των στοιχείων) με σχόλια· αποθηκεύστε και η εφαρμογή το εφαρμόζει αμέσως
+
+# pt: Criar um pacote
+# tr: Δημιουργία πακέτου
+t-a2a49da0 = Δημιουργία πακέτου
+
+# pt: Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME
+# tr: Δημιουργήστε με: audiophile converter ΠΗΓΗ ΠΡΟΟΡΙΣΜΟΣ --to mp3 --save-profile ΟΝΟΜΑ
+t-2d1933a7 = Δημιουργήστε με: audiophile converter ΠΗΓΗ ΠΡΟΟΡΙΣΜΟΣ --to mp3 --save-profile ΟΝΟΜΑ
+
+# pt: Crossfade
+# tr: Crossfade
+t-10d15b45 = Crossfade
+
+# pt: Curadoria
+# tr: Επιμέλεια
+t-1870e5cf = Επιμέλεια
+
+# pt: Da interface; nomes de músicas, artistas e álbuns ficam como estão
+# tr: Για τη διεπαφή· τα ονόματα τραγουδιών, καλλιτεχνών και άλμπουμ μένουν όπως είναι
+t-0df25d85 = Για τη διεπαφή· τα ονόματα τραγουδιών, καλλιτεχνών και άλμπουμ μένουν όπως είναι
+
+# pt: Dados de país
+# tr: Δεδομένα χωρών
+t-24a84387 = Δεδομένα χωρών
+
+# pt: Dados dos álbuns
+# tr: Δεδομένα άλμπουμ
+t-2f62a59c = Δεδομένα άλμπουμ
+
+# pt: De onde vêm as versões novas · {e}
+# tr: Από πού έρχονται οι νέες εκδόσεις · {e}
+t-9b8bcd35 = Από πού έρχονται οι νέες εκδόσεις · { $e }
+
+# pt: De quanto em quanto tempo busca de novo
+# tr: Κάθε πότε αναζητά ξανά
+t-f7bd6d0c = Κάθε πότε αναζητά ξανά
+
+# pt: Decodifica cada arquivo antes de organizar
+# tr: Αποκωδικοποιεί κάθε αρχείο πριν το οργανώσει
+t-4e967ac3 = Αποκωδικοποιεί κάθε αρχείο πριν το οργανώσει
+
+# pt: Desempenho
+# tr: Απόδοση
+t-910686cd = Απόδοση
+
+# pt: Desfazer o último
+# tr: Αναίρεση του τελευταίου
+t-8b59f4ba = Αναίρεση του τελευταίου
+
+# pt: Desligado, só os aparelhos já pareados conectam
+# tr: Όταν είναι ανενεργό, συνδέονται μόνο οι ήδη συζευγμένες συσκευές
+t-1744711a = Όταν είναι ανενεργό, συνδέονται μόνο οι ήδη συζευγμένες συσκευές
+
+# pt: Destaque
+# tr: Έμφαση
+t-ba5ed679 = Έμφαση
+
+# pt: Detalhado
+# tr: Αναλυτικό
+t-92f23bd5 = Αναλυτικό
+
+# pt: Detectar FLAC falso
+# tr: Ανίχνευση ψεύτικου FLAC
+t-73d9ff24 = Ανίχνευση ψεύτικου FLAC
+
+# pt: Dez bandas; escolha um predefinido ou mexa à mão
+# tr: Δέκα μπάντες· επιλέξτε προκαθορισμένο ή ρυθμίστε με το χέρι
+t-f8c5b2b4 = Δέκα μπάντες· επιλέξτε προκαθορισμένο ή ρυθμίστε με το χέρι
+
+# pt: Diagnóstico
+# tr: Διαγνωστικά
+t-aa72f032 = Διαγνωστικά
+
+# pt: Do Windows
+# tr: Από τα Windows
+t-3b3e2469 = Από τα Windows
+
+# pt: Do tema
+# tr: Από το θέμα
+t-998869ed = Από το θέμα
+
+# pt: Downloads do Soulseek e o que chega de fora
+# tr: Λήψεις του Soulseek και ό,τι έρχεται απ' έξω
+t-f8af9e9c = Λήψεις του Soulseek και ό,τι έρχεται απ' έξω
+
+# pt: Em segundo plano · só no computador
+# tr: Στο παρασκήνιο · μόνο στον υπολογιστή
+t-fb446247 = Στο παρασκήνιο · μόνο στον υπολογιστή
+
+# pt: Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora
+# tr: Σε ολόκληρη την εφαρμογή· οι στίχοι των τραγουδιών έχουν δικό τους μέγεθος στο Παίζει τώρα
+t-39ee33ff = Σε ολόκληρη την εφαρμογή· οι στίχοι των τραγουδιών έχουν δικό τους μέγεθος στο Παίζει τώρα
+
+# pt: Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam
+# tr: Στο {pasta} · απεγκαταστήστε από τα Windows, στις Εγκατεστημένες εφαρμογές· τα δεδομένα σας μένουν
+t-3191ad89 = Στο { $pasta } · απεγκαταστήστε από τα Windows, στις Εγκατεστημένες εφαρμογές· τα δεδομένα σας μένουν
+
+# pt: Embaixo do artista
+# tr: Κάτω από τον καλλιτέχνη
+t-d8a4330b = Κάτω από τον καλλιτέχνη
+
+# pt: Enquanto a esteira trabalha, o Windows não suspende
+# tr: Όσο εργάζεται η γραμμή επεξεργασίας, τα Windows δεν κάνουν αναστολή
+t-02b501eb = Όσο εργάζεται η γραμμή επεξεργασίας, τα Windows δεν κάνουν αναστολή
+
+# pt: Entre as faixas
+# tr: Ανάμεσα στα κομμάτια
+t-403a53cb = Ανάμεσα στα κομμάτια
+
+# pt: Equalizador
+# tr: Ισοσταθμιστής
+t-cfd3613c = Ισοσταθμιστής
+
+# pt: Erros
+# tr: Σφάλματα
+t-f28d9b5e = Σφάλματα
+
+# pt: Escolher
+# tr: Επιλογή
+t-26bb8824 = Επιλογή
+
+# pt: Esconder faixas repetidas
+# tr: Απόκρυψη διπλών κομματιών
+t-4dd33749 = Απόκρυψη διπλών κομματιών
+
+# pt: Estatísticas do PC
+# tr: Στατιστικά του PC
+t-04187dbb = Στατιστικά του PC
+
+# pt: Este pacote tem um problema
+# tr: Αυτό το πακέτο έχει πρόβλημα
+t-c5fb2ea2 = Αυτό το πακέτο έχει πρόβλημα
+
+# pt: Esteira ligada
+# tr: Γραμμή επεξεργασίας ενεργή
+t-21cdeab0 = Γραμμή επεξεργασίας ενεργή
+
+# pt: Estilo do visualizador
+# tr: Στυλ οπτικοποίησης
+t-9e1f63fb = Στυλ οπτικοποίησης
+
+# pt: Evitar distorção
+# tr: Αποφυγή παραμόρφωσης
+t-3b2bf16e = Αποφυγή παραμόρφωσης
+
+# pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
+# tr: Τα κομμάτια με το ίδιο όνομα άλμπουμ μένουν μαζί, ακόμα και από διαφορετικούς καλλιτέχνες
+t-51367e4b = Τα κομμάτια με το ίδιο όνομα άλμπουμ μένουν μαζί, ακόμα και από διαφορετικούς καλλιτέχνες
+
+# pt: Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som
+# tr: Μιλά απευθείας με την κάρτα ήχου: bit-perfect όταν η ένταση είναι στο 100% και τίποτα δεν αγγίζει τον ήχο
+t-039b036d = Μιλά απευθείας με την κάρτα ήχου: bit-perfect όταν η ένταση είναι στο 100% και τίποτα δεν αγγίζει τον ήχο
+
+# pt: Fazer o seu
+# tr: Φτιάξτε το δικό σας
+t-1140ff87 = Φτιάξτε το δικό σας
+
+# pt: Fechar para a área de notificação
+# tr: Κλείσιμο στην περιοχή ειδοποιήσεων
+t-3b91c2d6 = Κλείσιμο στην περιοχή ειδοποιήσεων
+
+# pt: Fotos e resumos dos artistas
+# tr: Φωτογραφίες και βιογραφικά καλλιτεχνών
+t-13d826c2 = Φωτογραφίες και βιογραφικά καλλιτεχνών
+
+# pt: Funciona mesmo com o app em segundo plano
+# tr: Λειτουργεί ακόμα και με την εφαρμογή στο παρασκήνιο
+t-8d95d6df = Λειτουργεί ακόμα και με την εφαρμογή στο παρασκήνιο
+
+# pt: Funcionam mesmo com o app em segundo plano
+# tr: Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο
+t-9fca3fb2 = Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο
+
+# pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
+# tr: Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο · μερικές χρησιμοποιούνται ήδη από άλλο πρόγραμμα
+t-403a87a9 = Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο · μερικές χρησιμοποιούνται ήδη από άλλο πρόγραμμα
+
+# pt: Grandes
+# tr: Μεγάλα
+t-23aca2c1 = Μεγάλα
+
+# pt: Gravar as estrelas nos arquivos
+# tr: Εγγραφή των αστεριών στα αρχεία
+t-c2822f81 = Εγγραφή των αστεριών στα αρχεία
+
+# pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
+# tr: Αποθηκεύει ένα σημείο επαναφοράς και φέρνει χρήση, λίστες, αιτήματα και ρυθμίσεις. Η εφαρμογή επανεκκινείται
+t-c94ca8f9 = Αποθηκεύει ένα σημείο επαναφοράς και φέρνει χρήση, λίστες, αιτήματα και ρυθμίσεις. Η εφαρμογή επανεκκινείται
+
+# pt: Idioma
+# tr: Γλώσσα
+t-012fad36 = Γλώσσα
+
+# pt: Ignorar ao ordenar
+# tr: Αγνόηση στην ταξινόμηση
+t-c084d5de = Αγνόηση στην ταξινόμηση
+
+# pt: Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.
+# tr: Περιλαμβάνει δεδομένα IP2Location LITE διαθέσιμα από το https://lite.ip2location.com (CC BY-SA 4.0). Χρησιμοποιούνται για τη σημαία στα αποτελέσματα και τον αποκλεισμό χωρών του Soulseek.
+t-dd64b46a = Περιλαμβάνει δεδομένα IP2Location LITE διαθέσιμα από το https://lite.ip2location.com (CC BY-SA 4.0). Χρησιμοποιούνται για τη σημαία στα αποτελέσματα και τον αποκλεισμό χωρών του Soulseek.
+
+# pt: Incluir pré-lançamentos
+# tr: Συμπερίληψη προδημοσιεύσεων
+t-2fae8c10 = Συμπερίληψη προδημοσιεύσεων
+
+# pt: Instalado neste PC
+# tr: Εγκατεστημένο σε αυτό το PC
+t-9ef6b534 = Εγκατεστημένο σε αυτό το PC
+
+# pt: Instalar
+# tr: Εγκατάσταση
+t-3f2e391f = Εγκατάσταση
+
+# pt: Instalar neste PC
+# tr: Εγκατάσταση σε αυτό το PC
+t-11ecdb83 = Εγκατάσταση σε αυτό το PC
+
+# pt: Instalação e atualizações
+# tr: Εγκατάσταση και ενημερώσεις
+t-7f7a310a = Εγκατάσταση και ενημερώσεις
+
+# pt: Ir até a faixa tocando
+# tr: Μετάβαση στο κομμάτι που παίζει
+t-0ae3c0d7 = Μετάβαση στο κομμάτι που παίζει
+
+# pt: LRCLIB baixar letras online
+# tr: LRCLIB λήψη στίχων από το διαδίκτυο
+t-bc07dede = LRCLIB λήψη στίχων από το διαδίκτυο
+
+# pt: LRCLIB, quando o arquivo não tem
+# tr: LRCLIB, όταν το αρχείο δεν έχει
+t-475babc8 = LRCLIB, όταν το αρχείο δεν έχει
+
+# pt: Lado máximo em pixels
+# tr: Μέγιστη πλευρά σε pixel
+t-e38330e8 = Μέγιστη πλευρά σε pixel
+
+# pt: Lembrar onde cada lista estava
+# tr: Θυμάται πού ήταν κάθε λίστα
+t-8bc61d66 = Θυμάται πού ήταν κάθε λίστα
+
+# pt: Letras
+# tr: Στίχοι
+t-9fba25b8 = Στίχοι
+
+# pt: Letras em .lrc
+# tr: Στίχοι σε .lrc
+t-6fbba5ef = Στίχοι σε .lrc
+
+# pt: Letras que faltam
+# tr: Στίχοι που λείπουν
+t-ae0b1fd0 = Στίχοι που λείπουν
+
+# pt: Ligada, mas falta a coleção
+# tr: Ενεργό, αλλά λείπει η συλλογή
+t-c6530741 = Ενεργό, αλλά λείπει η συλλογή
+
+# pt: Ligado, mas não subiu (veja o registro)
+# tr: Ενεργό, αλλά δεν ξεκίνησε (δείτε το αρχείο καταγραφής)
+t-051d5c16 = Ενεργό, αλλά δεν ξεκίνησε (δείτε το αρχείο καταγραφής)
+
+# pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
+# tr: Ψηλότερη γραμμή χρόνου και έντασης, πιο εύκολη στο πιάσιμο με το ποντίκι
+t-94160f94 = Ψηλότερη γραμμή χρόνου και έντασης, πιο εύκολη στο πιάσιμο με το ποντίκι
+
+# pt: Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela
+# tr: Πιο χαμηλές γραμμές και χωρίς μικρογραφία εξώφυλλου· χωράνε διπλάσια στην οθόνη
+t-7225d30a = Πιο χαμηλές γραμμές και χωρίς μικρογραφία εξώφυλλου· χωράνε διπλάσια στην οθόνη
+
+# pt: Lista de faixas compacta
+# tr: Συμπαγής λίστα κομματιών
+t-44273a93 = Συμπαγής λίστα κομματιών
+
+# pt: Listas
+# tr: Λίστες
+t-6cf94949 = Λίστες
+
+# pt: Lixeira
+# tr: Κάδος
+t-51e0bdc1 = Κάδος
+
+# pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
+# tr: Περισσότερα καρέ κάνουν την κίνηση πιο ομαλή και καταναλώνουν λίγο περισσότερη μπαταρία
+t-b5ea4add = Περισσότερα καρέ κάνουν την κίνηση πιο ομαλή και καταναλώνουν λίγο περισσότερη μπαταρία
+
+# pt: Manter o PC acordado
+# tr: Διατήρηση του PC ξύπνιου
+t-95a55a8b = Διατήρηση του PC ξύπνιου
+
+# pt: Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade
+# tr: Το ίδιο τραγούδι σε πολλά άλμπουμ εμφανίζεται μία φορά στη λίστα κομματιών, αυτό με την καλύτερη ποιότητα
+t-9781423a = Το ίδιο τραγούδι σε πολλά άλμπουμ εμφανίζεται μία φορά στη λίστα κομματιών, αυτό με την καλύτερη ποιότητα
+
+# pt: Mesmo nome de álbum e mesmo artista do álbum (o jeito do Dopamine)
+# tr: Ίδιο όνομα άλμπουμ και ίδιος καλλιτέχνης άλμπουμ (ο τρόπος του Dopamine)
+t-e4d30d9c = Ίδιο όνομα άλμπουμ και ίδιος καλλιτέχνης άλμπουμ (ο τρόπος του Dopamine)
+
+# pt: Metadados
+# tr: Μεταδεδομένα
+t-f0295e8b = Μεταδεδομένα
+
+# pt: Mexa em algo para medir os quadros.
+# tr: Μετακινήστε κάτι για να μετρηθούν τα καρέ.
+t-c4722a63 = Μετακινήστε κάτι για να μετρηθούν τα καρέ.
+
+# pt: Minimizar para a área de notificação
+# tr: Ελαχιστοποίηση στην περιοχή ειδοποιήσεων
+t-c7ef7b9f = Ελαχιστοποίηση στην περιοχή ειδοποιήσεων
+
+# pt: Modo exclusivo
+# tr: Αποκλειστική λειτουργία
+t-33eb18e2 = Αποκλειστική λειτουργία
+
+# pt: Mostra tudo o que viria, item por item, sem mudar nada
+# tr: Δείχνει ό,τι θα μεταφερόταν, στοιχείο προς στοιχείο, χωρίς να αλλάζει τίποτα
+t-ff954e35 = Δείχνει ό,τι θα μεταφερόταν, στοιχείο προς στοιχείο, χωρίς να αλλάζει τίποτα
+
+# pt: Mostrar as estrelas
+# tr: Εμφάνιση των αστεριών
+t-47872eb4 = Εμφάνιση των αστεριών
+
+# pt: Mostrar o ano
+# tr: Εμφάνιση του έτους
+t-374e2a0a = Εμφάνιση του έτους
+
+# pt: Mostrar o álbum
+# tr: Εμφάνιση του άλμπουμ
+t-d7aa66b6 = Εμφάνιση του άλμπουμ
+
+# pt: Mostrar o “amei”
+# tr: Εμφάνιση των αγαπημένων
+t-8723fa51 = Εμφάνιση των αγαπημένων
+
+# pt: Muda ao reabrir o Audiophile
+# tr: Αλλάζει όταν ανοίξει ξανά το Audiophile
+t-e2d72128 = Αλλάζει όταν ανοίξει ξανά το Audiophile
+
+# pt: Mudos agora: no modo exclusivo nada se mistura à música
+# tr: Σε σίγαση τώρα: στην αποκλειστική λειτουργία τίποτα δεν αναμειγνύεται με τη μουσική
+t-24ae64d3 = Σε σίγαση τώρα: στην αποκλειστική λειτουργία τίποτα δεν αναμειγνύεται με τη μουσική
+
+# pt: MusicBrainz e AcoustID preenchem o que falta
+# tr: Το MusicBrainz και το AcoustID συμπληρώνουν ό,τι λείπει
+t-47f1caca = Το MusicBrainz και το AcoustID συμπληρώνουν ό,τι λείπει
+
+# pt: MusicBrainz metadados
+# tr: Μεταδεδομένα MusicBrainz
+t-37c44b96 = Μεταδεδομένα MusicBrainz
+
+# pt: Médias
+# tr: Μεσαία
+t-7c91f033 = Μεσαία
+
+# pt: Na barra de reprodução, ao lado de tocar
+# tr: Στη γραμμή αναπαραγωγής, δίπλα στην αναπαραγωγή
+t-422bb975 = Στη γραμμή αναπαραγωγής, δίπλα στην αναπαραγωγή
+
+# pt: Nada foi gravado
+# tr: Δεν αποθηκεύτηκε τίποτα
+t-145e36a5 = Δεν αποθηκεύτηκε τίποτα
+
+# pt: Nada tocando agora
+# tr: Δεν παίζει τίποτα αυτή τη στιγμή
+t-8960192f = Δεν παίζει τίποτα αυτή τη στιγμή
+
+# pt: Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez
+# tr: Σε στίχους με χρονισμό ανά λέξη. Ανενεργό: ολόκληρη η γραμμή μαζί
+t-0cf017a8 = Σε στίχους με χρονισμό ανά λέξη. Ανενεργό: ολόκληρη η γραμμή μαζί
+
+# pt: Nas listas, no tocando agora e no menu
+# tr: Στις λίστες, στο παίζει τώρα και στο μενού
+t-dd269761 = Στις λίστες, στο παίζει τώρα και στο μενού
+
+# pt: Navegar pelas pastas
+# tr: Περιήγηση ανά φακέλους
+t-202f2098 = Περιήγηση ανά φακέλους
+
+# pt: Nenhum app antigo encontrado neste PC
+# tr: Δεν βρέθηκε παλιά εφαρμογή σε αυτό το PC
+t-97205a9c = Δεν βρέθηκε παλιά εφαρμογή σε αυτό το PC
+
+# pt: Nenhum perfil salvo
+# tr: Κανένα αποθηκευμένο προφίλ
+t-b9c1dd95 = Κανένα αποθηκευμένο προφίλ
+
+# pt: Nenhum: nada é procurado
+# tr: Κανένα: δεν ελέγχεται τίποτα
+t-d86884e7 = Κανένα: δεν ελέγχεται τίποτα
+
+# pt: Nenhuma configuração com isso
+# tr: Καμία ρύθμιση δεν ταιριάζει
+t-378c0171 = Καμία ρύθμιση δεν ταιριάζει
+
+# pt: Nenhuma pasta ainda
+# tr: Κανένας φάκελος ακόμα
+t-102365bf = Κανένας φάκελος ακόμα
+
+# pt: No formato capa, o título e o artista não somem quando o mouse sai
+# tr: Στη μορφή εξώφυλλου, ο τίτλος και ο καλλιτέχνης δεν εξαφανίζονται όταν το ποντίκι φεύγει
+t-96981dc3 = Στη μορφή εξώφυλλου, ο τίτλος και ο καλλιτέχνης δεν εξαφανίζονται όταν το ποντίκι φεύγει
+
+# pt: No modo exclusivo com tudo plano, o som continua bit-perfect
+# tr: Στην αποκλειστική λειτουργία με όλα επίπεδα, ο ήχος παραμένει bit-perfect
+t-39526f6c = Στην αποκλειστική λειτουργία με όλα επίπεδα, ο ήχος παραμένει bit-perfect
+
+# pt: No tocando agora e na capa cheia
+# tr: Στο παίζει τώρα και στο πλήρες εξώφυλλο
+t-6ccba731 = Στο παίζει τώρα και στο πλήρες εξώφυλλο
+
+# pt: Nome da música sempre à vista
+# tr: Ο τίτλος του τραγουδιού πάντα ορατός
+t-fe8cec1b = Ο τίτλος του τραγουδιού πάντα ορατός
+
+# pt: Nome do PC
+# tr: Όνομα του PC
+t-f6ea0326 = Όνομα του PC
+
+# pt: Nomes que têm um separador mas são um artista só (Simon & Garfunkel)
+# tr: Ονόματα που έχουν διαχωριστικό αλλά είναι ένας μόνο καλλιτέχνης (Simon & Garfunkel)
+t-c286c4a1 = Ονόματα που έχουν διαχωριστικό αλλά είναι ένας μόνο καλλιτέχνης (Simon & Garfunkel)
+
+# pt: Notas
+# tr: Βαθμολογίες
+t-f7e6fb46 = Βαθμολογίες
+
+# pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
+# tr: Δεν αφήνει ποτέ την κορυφή να ξεπεράσει το μέγιστο, ακόμα και με προενίσχυση
+t-027fee1d = Δεν αφήνει ποτέ την κορυφή να ξεπεράσει το μέγιστο, ακόμα και με προενίσχυση
+
+# pt: Nunca separar
+# tr: Να μη διαχωρίζεται ποτέ
+t-e74ff826 = Να μη διαχωρίζεται ποτέ
+
+# pt: Não deu
+# tr: Απέτυχε
+t-7281c89a = Απέτυχε
+
+# pt: Não deu para atualizar: {e}
+# tr: Δεν ήταν δυνατή η ενημέρωση: {e}
+t-d9e742b6 = Δεν ήταν δυνατή η ενημέρωση: { $e }
+
+# pt: Não deu para procurar: {e}
+# tr: Δεν ήταν δυνατός ο έλεγχος: {e}
+t-e067294d = Δεν ήταν δυνατός ο έλεγχος: { $e }
+
+# pt: O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no "Abrir com". O app recomeça
+# tr: Το Nicotine+ σταματά να συνδέεται μόνο του, αυτή η εφαρμογή ξεκινά με τα Windows στη θέση της παλιάς και μπαίνει στο «Άνοιγμα με». Η εφαρμογή επανεκκινείται
+t-7a2c4a4f = Το Nicotine+ σταματά να συνδέεται μόνο του, αυτή η εφαρμογή ξεκινά με τα Windows στη θέση της παλιάς και μπαίνει στο «Άνοιγμα με». Η εφαρμογή επανεκκινείται
+
+# pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
+# tr: Το κινητό κάνει σύζευξη, ζητά άλμπουμ, ελέγχει το πρόγραμμα αναπαραγωγής και λαμβάνει τα έτοιμα
+t-7b0954da = Το κινητό κάνει σύζευξη, ζητά άλμπουμ, ελέγχει το πρόγραμμα αναπαραγωγής και λαμβάνει τα έτοιμα
+
+# pt: O coração no tocando agora, na barra e no menu
+# tr: Η καρδιά στο παίζει τώρα, στη γραμμή και στο μενού
+t-1807c4ed = Η καρδιά στο παίζει τώρα, στη γραμμή και στο μενού
+
+# pt: O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo
+# tr: Η έμφαση προέρχεται από το εξώφυλλο που παίζει· τα εξώφυλλα χωρίς χρώμα χρησιμοποιούν την έμφαση παρακάτω
+t-d80a26a2 = Η έμφαση προέρχεται από το εξώφυλλο που παίζει· τα εξώφυλλα χωρίς χρώμα χρησιμοποιούν την έμφαση παρακάτω
+
+# pt: O mini fica translúcido parado e inteiro com o mouse em cima
+# tr: Το μίνι γίνεται ημιδιαφανές όταν μένει ακίνητο και συμπαγές με το ποντίκι από πάνω
+t-9aa21bef = Το μίνι γίνεται ημιδιαφανές όταν μένει ακίνητο και συμπαγές με το ποντίκι από πάνω
+
+# pt: O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca
+# tr: Το μίνι πρόγραμμα αναπαραγωγής μένει μπροστά από τα άλλα παράθυρα. Η καρφίτσα στο ίδιο το μίνι το αλλάζει επίσης
+t-3cbfcf57 = Το μίνι πρόγραμμα αναπαραγωγής μένει μπροστά από τα άλλα παράθυρα. Η καρφίτσα στο ίδιο το μίνι το αλλάζει επίσης
+
+# pt: O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer
+# tr: Το μίνι πρόγραμμα αναπαραγωγής δεν μετακινείται όταν σύρετε το εξώφυλλο· καλό για να μην το μετακινείτε κατά λάθος
+t-69bd397c = Το μίνι πρόγραμμα αναπαραγωγής δεν μετακινείται όταν σύρετε το εξώφυλλο· καλό για να μην το μετακινείτε κατά λάθος
+
+# pt: O mosaico no alto de cada playlist aberta
+# tr: Το μωσαϊκό στην κορυφή κάθε ανοιχτής λίστας
+t-50ecc3cd = Το μωσαϊκό στην κορυφή κάθε ανοιχτής λίστας
+
+# pt: O nome do computador
+# tr: Το όνομα του υπολογιστή
+t-ae30b322 = Το όνομα του υπολογιστή
+
+# pt: O que forma um álbum
+# tr: Τι σχηματίζει ένα άλμπουμ
+t-8642aa40 = Τι σχηματίζει ένα άλμπουμ
+
+# pt: O que você ouve aqui, para o celular somar
+# tr: Ό,τι ακούτε εδώ, για να το προσθέσει το κινητό
+t-01bea01a = Ό,τι ακούτε εδώ, για να το προσθέσει το κινητό
+
+# pt: O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo
+# tr: Ο ήχος σχεδιασμένος δίπλα στον τίτλο, στο χρώμα έμφασης. Με κλικ αλλάζει το στυλ
+t-649c2b17 = Ο ήχος σχεδιασμένος δίπλα στον τίτλο, στο χρώμα έμφασης. Με κλικ αλλάζει το στυλ
+
+# pt: O tema do Audiophile
+# tr: Το θέμα του Audiophile
+t-baa3e97e = Το θέμα του Audiophile
+
+# pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
+# tr: Ο τίτλος μένει πάντα. Μπορείτε επίσης να το αλλάξετε με δεξί κλικ στην κεφαλίδα της λίστας
+t-ca4f0ea3 = Ο τίτλος μένει πάντα. Μπορείτε επίσης να το αλλάξετε με δεξί κλικ στην κεφαλίδα της λίστας
+
+# pt: Olha o espectro atrás de corte de MP3
+# tr: Κοιτάζει το φάσμα για αποκοπές MP3
+t-317dbf72 = Κοιτάζει το φάσμα για αποκοπές MP3
+
+# pt: Onda na linha do tempo
+# tr: Κύμα στη γραμμή χρόνου
+t-4611039e = Κύμα στη γραμμή χρόνου
+
+# pt: Onde ficam os álbuns organizados
+# tr: Πού μπαίνουν τα οργανωμένα άλμπουμ
+t-e857d8d0 = Πού μπαίνουν τα οργανωμένα άλμπουμ
+
+# pt: Onde o som toca
+# tr: Πού παίζει ο ήχος
+t-e804dfe4 = Πού παίζει ο ήχος
+
+# pt: Opacidade
+# tr: Αδιαφάνεια
+t-2f40c651 = Αδιαφάνεια
+
+# pt: Opus para o celular
+# tr: Opus για το κινητό
+t-374c65af = Opus για το κινητό
+
+# pt: Organizar arquivos
+# tr: Οργάνωση αρχείων
+t-080848de = Οργάνωση αρχείων
+
+# pt: Organizar e converter
+# tr: Οργάνωση και μετατροπή
+t-361b9cad = Οργάνωση και μετατροπή
+
+# pt: Ouvir os sons
+# tr: Ακρόαση των ήχων
+t-c5860abd = Ακρόαση των ήχων
+
+# pt: Pacote
+# tr: Πακέτο
+t-fac4d437 = Πακέτο
+
+# pt: Pacote de tema
+# tr: Πακέτο θέματος
+t-cb67a4e7 = Πακέτο θέματος
+
+# pt: Pacotes instalados
+# tr: Εγκατεστημένα πακέτα
+t-fd527376 = Εγκατεστημένα πακέτα
+
+# pt: Padrão
+# tr: Προεπιλογή
+t-17aae17b = Προεπιλογή
+
+# pt: Para barras de tarefas claras
+# tr: Για ανοιχτές γραμμές εργασιών
+t-a4cb64ed = Για ανοιχτές γραμμές εργασιών
+
+# pt: Passos
+# tr: Βήματα
+t-363c4ff2 = Βήματα
+
+# pt: Pasta
+# tr: Φάκελος
+t-b74a08d4 = Φάκελος
+
+# pt: Pasta de dados
+# tr: Φάκελος δεδομένων
+t-af19b668 = Φάκελος δεδομένων
+
+# pt: Pastas da coleção
+# tr: Φάκελοι της συλλογής
+t-362621d6 = Φάκελοι της συλλογής
+
+# pt: Pastas dos prontos que nunca vão para os aparelhos, mesmo com "tudo"
+# tr: Φάκελοι των έτοιμων που δεν πηγαίνουν ποτέ στις συσκευές, ακόμα και με «όλα»
+t-5271a57a = Φάκελοι των έτοιμων που δεν πηγαίνουν ποτέ στις συσκευές, ακόμα και με «όλα»
+
+# pt: Pastas por gênero
+# tr: Φάκελοι ανά είδος
+t-11fe9d9a = Φάκελοι ανά είδος
+
+# pt: Pastas que não vão
+# tr: Φάκελοι που δεν πηγαίνουν
+t-722401e2 = Φάκελοι που δεν πηγαίνουν
+
+# pt: Pequenas
+# tr: Μικρά
+t-42125457 = Μικρά
+
+# pt: Perfis de conversão
+# tr: Προφίλ μετατροπής
+t-0cb78546 = Προφίλ μετατροπής
+
+# pt: Permitir, permissões e o que vai para cada um (Ctrl D)
+# tr: Επιτρέπεται, δικαιώματα και τι πηγαίνει σε καθεμία (Ctrl D)
+t-cc1ae24c = Επιτρέπεται, δικαιώματα και τι πηγαίνει σε καθεμία (Ctrl D)
+
+# pt: Personalizado
+# tr: Προσαρμοσμένο
+t-e6399c78 = Προσαρμοσμένο
+
+# pt: Playlists nos dois sentidos
+# tr: Λίστες προς τις δύο κατευθύνσεις
+t-06f83d76 = Λίστες προς τις δύο κατευθύνσεις
+
+# pt: Pontos de volta
+# tr: Σημεία επαναφοράς
+t-783042e1 = Σημεία επαναφοράς
+
+# pt: Por faixa
+# tr: Ανά κομμάτι
+t-18f89005 = Ανά κομμάτι
+
+# pt: Por álbum
+# tr: Ανά άλμπουμ
+t-7a99a96a = Ανά άλμπουμ
+
+# pt: Procurando arquivos nas pastas
+# tr: Αναζήτηση αρχείων στους φακέλους
+t-95af3ab6 = Αναζήτηση αρχείων στους φακέλους
+
+# pt: Procurando…
+# tr: Αναζήτηση…
+t-b8057ba8 = Αναζήτηση…
+
+# pt: Procurar agora
+# tr: Έλεγχος τώρα
+t-2fe06f61 = Έλεγχος τώρα
+
+# pt: Procurar versões novas ao abrir
+# tr: Έλεγχος για νέες εκδόσεις κατά την εκκίνηση
+t-a4657252 = Έλεγχος για νέες εκδόσεις κατά την εκκίνηση
+
+# pt: Pré-amplificação
+# tr: Προενίσχυση
+t-f8ead167 = Προενίσχυση
+
+# pt: Pré-lançamento {v} disponível
+# tr: Διαθέσιμη προδημοσίευση {v}
+t-1ebec997 = Διαθέσιμη προδημοσίευση { $v }
+
+# pt: Quadros por segundo
+# tr: Καρέ ανά δευτερόλεπτο
+t-05da61e8 = Καρέ ανά δευτερόλεπτο
+
+# pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
+# tr: Πόσα καταγράφει η εφαρμογή για να βρίσκει σφάλματα. Ισχύει την επόμενη φορά που θα ανοίξει
+t-d88da3e8 = Πόσα καταγράφει η εφαρμογή για να βρίσκει σφάλματα. Ισχύει την επόμενη φορά που θα ανοίξει
+
+# pt: Quarentena de FLAC falso
+# tr: Καραντίνα ψεύτικου FLAC
+t-6a0ea76f = Καραντίνα ψεύτικου FLAC
+
+# pt: RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre
+# tr: RATING στα FLAC και Ogg, POPM στα MP3 και WAV. Ο ήχος δεν αλλάζει· η βάση δεδομένων τα κρατά πάντα
+t-170f5a98 = RATING στα FLAC και Ogg, POPM στα MP3 και WAV. Ο ήχος δεν αλλάζει· η βάση δεδομένων τα κρατά πάντα
+
+# pt: Recebidos
+# tr: Ληφθέντα
+t-f26f4d79 = Ληφθέντα
+
+# pt: Registro
+# tr: Αρχείο καταγραφής
+t-24559ba4 = Αρχείο καταγραφής
+
+# pt: Relê as pastas: o que entrou, mudou ou saiu
+# tr: Ξαναδιαβάζει τους φακέλους: ό,τι μπήκε, άλλαξε ή έφυγε
+t-e8224e82 = Ξαναδιαβάζει τους φακέλους: ό,τι μπήκε, άλλαξε ή έφυγε
+
+# pt: Remoção propagada
+# tr: Διάδοση αφαίρεσης
+t-50881d32 = Διάδοση αφαίρεσης
+
+# pt: Revisar as incertas
+# tr: Έλεγχος των αβέβαιων
+t-b0347f3c = Έλεγχος των αβέβαιων
+
+# pt: Rodando…
+# tr: Εκτελείται…
+t-44f9d264 = Εκτελείται…
+
+# pt: Rodar
+# tr: Εκτέλεση
+t-aeb721ad = Εκτέλεση
+
+# pt: Rodar agora
+# tr: Εκτέλεση τώρα
+t-35877025 = Εκτέλεση τώρα
+
+# pt: Saída
+# tr: Έξοδος
+t-8ec98612 = Έξοδος
+
+# pt: Saída agora
+# tr: Έξοδος τώρα
+t-c68b6abe = Έξοδος τώρα
+
+# pt: Saída escolhida (desligada agora)
+# tr: Επιλεγμένη έξοδος (ανενεργή τώρα)
+t-356e2f5f = Επιλεγμένη έξοδος (ανενεργή τώρα)
+
+# pt: Segura o álbum suspeito até você decidir
+# tr: Κρατά το ύποπτο άλμπουμ μέχρι να αποφασίσετε
+t-e5f070e5 = Κρατά το ύποπτο άλμπουμ μέχρι να αποφασίσετε
+
+# pt: Sem endereço de atualizações
+# tr: Χωρίς διεύθυνση ενημερώσεων
+t-4f3047f2 = Χωρίς διεύθυνση ενημερώσεων
+
+# pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
+# tr: Χωρίς κενό όταν αλλάζει ο ρυθμός δειγματοληψίας· αυτά τα κομμάτια παύουν να είναι bit-perfect
+t-bcf5fdfa = Χωρίς κενό όταν αλλάζει ο ρυθμός δειγματοληψίας· αυτά τα κομμάτια παύουν να είναι bit-perfect
+
+# pt: Sempre por cima
+# tr: Πάντα μπροστά
+t-83f7d062 = Πάντα μπροστά
+
+# pt: Senão, somem quando o mouse para e voltam quando ele mexe
+# tr: Διαφορετικά, εξαφανίζονται όταν το ποντίκι σταματά και επιστρέφουν όταν κινείται
+t-7c680110 = Διαφορετικά, εξαφανίζονται όταν το ποντίκι σταματά και επιστρέφουν όταν κινείται
+
+# pt: Separar artistas em
+# tr: Διαχωρισμός καλλιτεχνών με
+t-6c6f9df8 = Διαχωρισμός καλλιτεχνών με
+
+# pt: Simulando…
+# tr: Προσομοίωση…
+t-bca61bed = Προσομοίωση…
+
+# pt: Simular
+# tr: Προσομοίωση
+t-90b472e2 = Προσομοίωση
+
+# pt: Simulação
+# tr: Προσομοίωση
+t-9b7c6c61 = Προσομοίωση
+
+# pt: Sincronização
+# tr: Συγχρονισμός
+t-921efe2e = Συγχρονισμός
+
+# pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
+# tr: Διακριτικοί ήχοι καμπάνας στο Soulseek και στην Κοινότητα, μόνο όταν η μουσική είναι σταματημένη
+t-03de2592 = Διακριτικοί ήχοι καμπάνας στο Soulseek και στην Κοινότητα, μόνο όταν η μουσική είναι σταματημένη
+
+# pt: Somada às faixas que têm ReplayGain
+# tr: Προστίθεται στα κομμάτια που έχουν ReplayGain
+t-ecf2458f = Προστίθεται στα κομμάτια που έχουν ReplayGain
+
+# pt: Some da barra de tarefas e fica só o ícone
+# tr: Φεύγει από τη γραμμή εργασιών και μένει μόνο το εικονίδιο
+t-2e8a5eae = Φεύγει από τη γραμμή εργασιών και μένει μόνο το εικονίδιο
+
+# pt: Só avisa; baixar e instalar é sempre você quem pede
+# tr: Απλώς ειδοποιεί· τη λήψη και την εγκατάσταση τις ζητάτε πάντα εσείς
+t-93610bcc = Απλώς ειδοποιεί· τη λήψη και την εγκατάσταση τις ζητάτε πάντα εσείς
+
+# pt: Só cores
+# tr: Μόνο χρώματα
+t-50503df4 = Μόνο χρώματα
+
+# pt: Só o título
+# tr: Μόνο ο τίτλος
+t-5b997173 = Μόνο ο τίτλος
+
+# pt: Só vale no formato capa
+# tr: Ισχύει μόνο στη μορφή εξώφυλλου
+t-e962fbb8 = Ισχύει μόνο στη μορφή εξώφυλλου
+
+# pt: Tamanho da letra
+# tr: Μέγεθος στίχων
+t-881ba71a = Μέγεθος στίχων
+
+# pt: Tamanho do texto
+# tr: Μέγεθος κειμένου
+t-54d49e38 = Μέγεθος κειμένου
+
+# pt: Teclas de mídia, painel de volume e tela de bloqueio
+# tr: Πλήκτρα πολυμέσων, πάνελ έντασης και οθόνη κλειδώματος
+t-43f992eb = Πλήκτρα πολυμέσων, πάνελ έντασης και οθόνη κλειδώματος
+
+# pt: Telas da lateral
+# tr: Οθόνες της πλευρικής γραμμής
+t-bd7667c2 = Οθόνες της πλευρικής γραμμής
+
+# pt: Tema
+# tr: Θέμα
+t-2f47f124 = Θέμα
+
+# pt: Tente outra palavra: tema, pasta, equalizador, atalho…
+# tr: Δοκιμάστε άλλη λέξη: θέμα, φάκελος, ισοσταθμιστής, συντόμευση…
+t-c54be087 = Δοκιμάστε άλλη λέξη: θέμα, φάκελος, ισοσταθμιστής, συντόμευση…
+
+# pt: Tirar da coleção
+# tr: Αφαίρεση από τη συλλογή
+t-a9869760 = Αφαίρεση από τη συλλογή
+
+# pt: Travar a posição
+# tr: Κλείδωμα θέσης
+t-eda01912 = Κλείδωμα θέσης
+
+# pt: Trazer
+# tr: Μεταφορά
+t-49cfe3c3 = Μεταφορά
+
+# pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
+# tr: Αντικαθιστά τις μετατοπίσεις με σύντομες μεταβάσεις. Ακολουθεί τα Windows μέχρι να το αλλάξετε εδώ
+t-955dffb5 = Αντικαθιστά τις μετατοπίσεις με σύντομες μεταβάσεις. Ακολουθεί τα Windows μέχρι να το αλλάξετε εδώ
+
+# pt: Trocar
+# tr: Αλλαγή
+t-028d417a = Αλλαγή
+
+# pt: Trocar os apps
+# tr: Αλλαγή των εφαρμογών
+t-cfb96a48 = Αλλαγή των εφαρμογών
+
+# pt: Tudo aqui vale na hora e fica salvo.
+# tr: Ό,τι αλλάζει εδώ ισχύει αμέσως και αποθηκεύεται.
+t-8ae0ba69 = Ό,τι αλλάζει εδώ ισχύει αμέσως και αποθηκεύεται.
+
+# pt: Título e artista
+# tr: Τίτλος και καλλιτέχνης
+t-29653634 = Τίτλος και καλλιτέχνης
+
+# pt: Uma ao lado de cada faixa
+# tr: Μία δίπλα σε κάθε κομμάτι
+t-e791dd9d = Μία δίπλα σε κάθε κομμάτι
+
+# pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
+# tr: Ένα κομμάτι σβήνει ενώ μπαίνει το επόμενο. Ανενεργό: χωρίς κανένα κενό
+t-b8a34cfe = Ένα κομμάτι σβήνει ενώ μπαίνει το επόμενο. Ανενεργό: χωρίς κανένα κενό
+
+# pt: Uma pasta de gênero antes do artista
+# tr: Ένας φάκελος είδους πριν από τον καλλιτέχνη
+t-6f3d6a0a = Ένας φάκελος είδους πριν από τον καλλιτέχνη
+
+# pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
+# tr: Χρησιμοποιεί τις ετικέτες ReplayGain για να παίζουν όλα στην ίδια ένταση. Το «ανά άλμπουμ» διατηρεί τη δυναμική του δίσκου
+t-dac4143e = Χρησιμοποιεί τις ετικέτες ReplayGain για να παίζουν όλα στην ίδια ένταση. Το «ανά άλμπουμ» διατηρεί τη δυναμική του δίσκου
+
+# pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
+# tr: Χρησιμοποιήστε Ctrl, Alt ή Win μαζί με ένα πλήκτρο. Το Esc ακυρώνει.
+t-53995d09 = Χρησιμοποιήστε Ctrl, Alt ή Win μαζί με ένα πλήκτρο. Το Esc ακυρώνει.
+
+# pt: Versão {a0} · reconstrução em Rust
+# tr: Έκδοση {a0} · επανασχεδιασμός σε Rust
+t-43ac7f0e = Έκδοση { $a0 } · επανασχεδιασμός σε Rust
+
+# pt: Versão {v}
+# tr: Έκδοση {v}
+t-a007f07a = Έκδοση { $v }
+
+# pt: Versão {v} disponível
+# tr: Διαθέσιμη η έκδοση {v}
+t-e0a69c4e = Διαθέσιμη η έκδοση { $v }
+
+# pt: Versões de teste, que chegam antes e podem ter defeitos
+# tr: Δοκιμαστικές εκδόσεις, που φτάνουν νωρίτερα και μπορεί να έχουν σφάλματα
+t-13900e3c = Δοκιμαστικές εκδόσεις, που φτάνουν νωρίτερα και μπορεί να έχουν σφάλματα
+
+# pt: Visualizador
+# tr: Οπτικοποίηση
+t-f10d095a = Οπτικοποίηση
+
+# pt: Você já tem a versão mais nova
+# tr: Έχετε ήδη τη νεότερη έκδοση
+t-ec2e9f44 = Έχετε ήδη τη νεότερη έκδοση
+
+# pt: Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça
+# tr: Επαναφέρει το προφίλ και τα Windows στο πιο πρόσφατο σημείο επαναφοράς. Η εφαρμογή επανεκκινείται
+t-a0054826 = Επαναφέρει το προφίλ και τα Windows στο πιο πρόσφατο σημείο επαναφοράς. Η εφαρμογή επανεκκινείται
+
+# pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
+# tr: Η επιστροφή σε μια οθόνη ή το άνοιγμα της εφαρμογής ξανά αφήνει τη λίστα εκεί που σταματήσατε
+t-7547e2ff = Η επιστροφή σε μια οθόνη ή το άνοιγμα της εφαρμογής ξανά αφήνει τη λίστα εκεί που σταματήσατε
+
+# pt: Voltar aos padrões
+# tr: Επαναφορά προεπιλογών
+t-8810f8d9 = Επαναφορά προεπιλογών
+
+# pt: Voltar de onde parou
+# tr: Συνέχεια από εκεί που σταματήσατε
+t-9d756b49 = Συνέχεια από εκεί που σταματήσατε
+
+# pt: Volume igual
+# tr: Ίση ένταση
+t-8f2b0351 = Ίση ένταση
+
+# pt: Volume igual (ReplayGain)
+# tr: Ίση ένταση (ReplayGain)
+t-eb2c20c8 = Ίση ένταση (ReplayGain)
+
+# pt: Wikipédia imagens artistas
+# tr: Εικόνες καλλιτεχνών από τη Wikipedia
+t-7703c1e0 = Εικόνες καλλιτεχνών από τη Wikipedia
+
+# pt: Windows
+# tr: Windows
+t-0640028a = Windows
+
+# pt: Wishlist
+# tr: Wishlist
+t-058fc7e2 = Wishlist
+
+# pt: Zerar
+# tr: Μηδενισμός
+t-50087c6d = Μηδενισμός
+
+# pt: autostart inicializar login entrar
+# tr: αυτόματη εκκίνηση εκκίνηση σύνδεση είσοδος
+t-955cf0de = αυτόματη εκκίνηση εκκίνηση σύνδεση είσοδος
+
+# pt: bandeja inverter cor
+# tr: περιοχή ειδοποιήσεων αντιστροφή χρώματος
+t-b47f2b6b = περιοχή ειδοποιήσεων αντιστροφή χρώματος
+
+# pt: bandeja tray
+# tr: περιοχή ειδοποιήσεων δίσκος συστήματος
+t-522c83b0 = περιοχή ειδοποιήσεων δίσκος συστήματος
+
+# pt: biblioteca.json: o celular sabe o que existe no PC
+# tr: biblioteca.json: το κινητό ξέρει τι υπάρχει στο PC
+t-9a9355fd = biblioteca.json: το κινητό ξέρει τι υπάρχει στο PC
+
+# pt: coleção música
+# tr: συλλογή μουσική
+t-a20201e3 = συλλογή μουσική
+
+# pt: desfeito
+# tr: αναιρέθηκε
+t-98c35f64 = αναιρέθηκε
+
+# pt: escutas scrobbling conta
+# tr: ακροάσεις scrobbling λογαριασμός
+t-7633d1c3 = ακροάσεις scrobbling λογαριασμός
+
+# pt: galeria amostra pré-visualização
+# tr: γκαλερί δείγμα προεπισκόπηση
+t-e4a57ad5 = γκαλερί δείγμα προεπισκόπηση
+
+# pt: kbps por canal par; 160 é transparente para quase todos
+# tr: kbps ανά ζεύγος καναλιών· τα 160 είναι διάφανα για σχεδόν όλους
+t-877c7115 = kbps ανά ζεύγος καναλιών· τα 160 είναι διάφανα για σχεδόν όλους
+
+# pt: na lateral
+# tr: στην πλευρική γραμμή
+t-b897a917 = στην πλευρική γραμμή
+
+# pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
+# tr: δεν είναι προσβάσιμος αυτή τη στιγμή (δίσκος σβηστός;)· τα κομμάτια μένουν όπως ήταν
+t-d83aded0 = δεν είναι προσβάσιμος αυτή τη στιγμή (δίσκος σβηστός;)· τα κομμάτια μένουν όπως ήταν
+
+# pt: outro programa usa
+# tr: το χρησιμοποιεί άλλο πρόγραμμα
+t-d0e150a0 = το χρησιμοποιεί άλλο πρόγραμμα
+
+# pt: ouvindo perfil rich presence
+# tr: ακρόαση προφίλ rich presence
+t-0976818c = ακρόαση προφίλ rich presence
+
+# pt: scrobbling amei perfil conta
+# tr: scrobbling αγαπημένα προφίλ λογαριασμός
+t-04298155 = scrobbling αγαπημένα προφίλ λογαριασμός
+
+# pt: {a0} cor acento windows violeta azul verde rosa
+# tr: {a0} χρώμα έμφαση windows βιολετί μπλε πράσινο ροζ
+t-5a8b8e48 = { $a0 } χρώμα έμφαση windows βιολετί μπλε πράσινο ροζ
+
+# pt: {a0} fontes
+# tr: {a0} γραμματοσειρές
+t-4d86e3b7 = { $a0 } γραμματοσειρές
+
+# pt: {a0} quadros animados · p50 {a1_f} ms · p99 {a2_f} ms · pior {a3_f} ms
+# tr: {a0} κινούμενα καρέ · p50 {a1_f} ms · p99 {a2_f} ms · χειρότερο {a3_f} ms
+t-0e0dac3d = { $a0 } κινούμενα καρέ · p50 { $a1_f } ms · p99 { $a2_f } ms · χειρότερο { $a3_f } ms
+
+# pt: {a0} · abrir
+# tr: {a0} · άνοιγμα
+t-5d70a229 = { $a0 } · άνοιγμα
+
+# pt: {a0} · precisa do ícone na área de notificação
+# tr: {a0} · χρειάζεται το εικονίδιο στην περιοχή ειδοποιήσεων
+t-0ccb5b02 = { $a0 } · χρειάζεται το εικονίδιο στην περιοχή ειδοποιήσεων
+
+# pt: {a0} ícones
+# tr: {a0} εικονίδια
+t-ed3e8ed2 = { $a0 } εικονίδια
+
+# pt: {e}. O app está usando o tema padrão até você corrigir
+# tr: {e}. Η εφαρμογή χρησιμοποιεί το προεπιλεγμένο θέμα μέχρι να το διορθώσετε
+t-27e9e1a9 = { $e }. Η εφαρμογή χρησιμοποιεί το προεπιλεγμένο θέμα μέχρι να το διορθώσετε
+
+# pt: {sub} · não escolhida
+# tr: {sub} · δεν επιλέχθηκε
+t-eb6d7f61 = { $sub } · δεν επιλέχθηκε
+
+# pt: Álbuns, artistas e gêneros: menores cabem mais por linha
+# tr: Άλμπουμ, καλλιτέχνες και είδη: τα μικρότερα χωράνε περισσότερα ανά σειρά
+t-90cb5322 = Άλμπουμ, καλλιτέχνες και είδη: τα μικρότερα χωράνε περισσότερα ανά σειρά
+
+# pt: Álbuns, artistas e ordem
+# tr: Άλμπουμ, καλλιτέχνες και σειρά
+t-ad228398 = Άλμπουμ, καλλιτέχνες και σειρά
+
+# pt: Ícone escuro
+# tr: Σκούρο εικονίδιο
+t-34602f29 = Σκούρο εικονίδιο
+
+# pt: Ícone na área de notificação
+# tr: Εικονίδιο περιοχής ειδοποιήσεων
+t-e44dbc88 = Εικονίδιο περιοχής ειδοποιήσεων
+
+# pt: Índice da coleção no celular
+# tr: Ευρετήριο της συλλογής στο κινητό
+t-256e19d4 = Ευρετήριο της συλλογής στο κινητό
+
+# pt: Último passo feito
+# tr: Το τελευταίο βήμα έγινε
+t-cc1cb850 = Το τελευταίο βήμα έγινε
+
+# pt: “Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)
+# tr: Το «Beethovn» βρίσκει το Beethoven: ένα λάθος, περιττό ή αντεστραμμένο γράμμα (λέξεις με 4 γράμματα ή περισσότερα)
+t-6e57df3b = Το «Beethovn» βρίσκει το Beethoven: ένα λάθος, περιττό ή αντεστραμμένο γράμμα (λέξεις με 4 γράμματα ή περισσότερα)
+
+# pt: “Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda
+# tr: Το «Κάποιος feat. Κάποιος άλλος» γίνεται δύο καλλιτέχνες. Ισχύει αμέσως για ολόκληρη τη συλλογή
+t-6f95c2b2 = Το «Κάποιος feat. Κάποιος άλλος» γίνεται δύο καλλιτέχνες. Ισχύει αμέσως για ολόκληρη τη συλλογή
+
+# pt: “The Beatles” entra no B. O nome continua igual na tela
+# tr: Το «The Beatles» μπαίνει στο B. Το όνομα μένει ίδιο στην οθόνη
+t-6605eeea = Το «The Beatles» μπαίνει στο B. Το όνομα μένει ίδιο στην οθόνη
+
+# pt: +{a0} cópias
+# tr: +{a0} αντίγραφα
+t-147349dd = +{ $a0 } αντίγραφα
+
+# pt: 0–{a0_f} kHz
+# tr: 0–{a0_f} kHz
+t-090a85d5 = 0–{ $a0_f } kHz
+
+# pt: A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo.
+# tr: Η αντιστοίχιση ήταν κάτω από 80%: δεν αποθηκεύτηκε τίποτα. Επιλέξτε ό,τι είναι σωστό.
+t-3e3bcc39 = Η αντιστοίχιση ήταν κάτω από 80%: δεν αποθηκεύτηκε τίποτα. Επιλέξτε ό,τι είναι σωστό.
+
+# pt: A esteira ainda não tem coleção
+# tr: Η γραμμή επεξεργασίας δεν έχει ακόμα συλλογή
+t-27029ad1 = Η γραμμή επεξεργασίας δεν έχει ακόμα συλλογή
+
+# pt: Abrir pasta
+# tr: Άνοιγμα φακέλου
+t-0847c118 = Άνοιγμα φακέλου
+
+# pt: Aceitar mesmo assim
+# tr: Αποδοχή παρ' όλα αυτά
+t-5cbc1aca = Αποδοχή παρ' όλα αυτά
+
+# pt: Baixando
+# tr: Λήψη
+t-4811f10b = Λήψη
+
+# pt: Baixar
+# tr: Λήψη
+t-21840a9a = Λήψη
+
+# pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
+# tr: Κατεβάστε ένα άλμπουμ στην οθόνη Soulseek ή ζητήστε το από το κινητό.
+t-656fbf8e = Κατεβάστε ένα άλμπουμ στην οθόνη Soulseek ή ζητήστε το από το κινητό.
+
+# pt: Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.
+# tr: Κατεβάστε ένα άλμπουμ στην οθόνη Soulseek: μπαίνει εδώ όταν τελειώσει.
+t-b750572a = Κατεβάστε ένα άλμπουμ στην οθόνη Soulseek: μπαίνει εδώ όταν τελειώσει.
+
+# pt: Busca: {c}
+# tr: Αναζήτηση: {c}
+t-ce573740 = Αναζήτηση: { $c }
+
+# pt: Conversão: {a0}
+# tr: Μετατροπή: {a0}
+t-534eeab1 = Μετατροπή: { $a0 }
+
+# pt: Convertido para o celular
+# tr: Μετατράπηκε για το κινητό
+t-284540c3 = Μετατράπηκε για το κινητό
+
+# pt: Descartar todas
+# tr: Απόρριψη όλων
+t-8fb5489d = Απόρριψη όλων
+
+# pt: Desligada: nada anda até ligar.
+# tr: Ανενεργή: τίποτα δεν κινείται μέχρι να ενεργοποιηθεί.
+t-f3d3b745 = Ανενεργή: τίποτα δεν κινείται μέχρι να ενεργοποιηθεί.
+
+# pt: Do que foi baixado ao celular: conferir, organizar, converter e enviar.
+# tr: Από τη λήψη μέχρι το κινητό: έλεγχος, οργάνωση, μετατροπή και αποστολή.
+t-16855164 = Από τη λήψη μέχρι το κινητό: έλεγχος, οργάνωση, μετατροπή και αποστολή.
+
+# pt: Download
+# tr: Λήψη
+t-6964bb19 = Λήψη
+
+# pt: Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.
+# tr: Παίρνει ό,τι κατεβάσατε στο Soulseek, το ελέγχει (ακεραιότητα και ψεύτικο FLAC), το οργανώνει στη συλλογή, συμπληρώνει τα μεταδεδομένα, το μετατρέπει και το στέλνει στο κινητό. Επιλέξτε τον φάκελο της συλλογής για να ξεκινήσετε.
+t-5dda39c6 = Παίρνει ό,τι κατεβάσατε στο Soulseek, το ελέγχει (ακεραιότητα και ψεύτικο FLAC), το οργανώνει στη συλλογή, συμπληρώνει τα μεταδεδομένα, το μετατρέπει και το στέλνει στο κινητό. Επιλέξτε τον φάκελο της συλλογής για να ξεκινήσετε.
+
+# pt: Escolha um pedido
+# tr: Επιλέξτε ένα αίτημα
+t-9bae48ed = Επιλέξτε ένα αίτημα
+
+# pt: Escolha uma fonte · {a0}
+# tr: Επιλέξτε πηγή · {a0}
+t-d5e9b3d5 = Επιλέξτε πηγή · { $a0 }
+
+# pt: Escolhas, quarentenas e erros aparecem aqui.
+# tr: Επιλογές, καραντίνες και σφάλματα εμφανίζονται εδώ.
+t-233ada8c = Επιλογές, καραντίνες και σφάλματα εμφανίζονται εδώ.
+
+# pt: Escolher a pasta da coleção
+# tr: Επιλογή του φακέλου της συλλογής
+t-77696d25 = Επιλογή του φακέλου της συλλογής
+
+# pt: Escolher coleção
+# tr: Επιλογή συλλογής
+t-2cb3e982 = Επιλογή συλλογής
+
+# pt: Espectro: sem sinais de FLAC falso
+# tr: Φάσμα: χωρίς ενδείξεις ψεύτικου FLAC
+t-7a4d7112 = Φάσμα: χωρίς ενδείξεις ψεύτικου FLAC
+
+# pt: Espectro: {rotulo}
+# tr: Φάσμα: {rotulo}
+t-a59ca59f = Φάσμα: { $rotulo }
+
+# pt: Fontes · {a0}
+# tr: Πηγές · {a0}
+t-8be48a8a = Πηγές · { $a0 }
+
+# pt: Gravar marcadas ({n})
+# tr: Αποθήκευση επιλεγμένων ({n})
+t-bff5013b = Αποθήκευση επιλεγμένων ({ $n })
+
+# pt: Integridade: {a0} com defeito
+# tr: Ακεραιότητα: {a0} κατεστραμμένα
+t-82cfb06b = Ακεραιότητα: { $a0 } κατεστραμμένα
+
+# pt: Integridade: {a0} conferidos, nenhum defeito
+# tr: Ακεραιότητα: {a0} ελέγχθηκαν, καμία βλάβη
+t-26070ddd = Ακεραιότητα: { $a0 } ελέγχθηκαν, καμία βλάβη
+
+# pt: Laudo
+# tr: Έκθεση
+t-5f4f0480 = Έκθεση
+
+# pt: Lendo…
+# tr: Ανάγνωση…
+t-f0fc384b = Ανάγνωση…
+
+# pt: Letras: {a0}
+# tr: Στίχοι: {a0}
+t-15d2b795 = Στίχοι: { $a0 }
+
+# pt: Ligada
+# tr: Ενεργή
+t-72888115 = Ενεργή
+
+# pt: Ligar a esteira
+# tr: Ενεργοποίηση της γραμμής επεξεργασίας
+t-96da75dc = Ενεργοποίηση της γραμμής επεξεργασίας
+
+# pt: Linha do tempo
+# tr: Χρονολόγιο
+t-d30b8173 = Χρονολόγιο
+
+# pt: Marque ao menos uma
+# tr: Επιλέξτε τουλάχιστον ένα
+t-4b766b07 = Επιλέξτε τουλάχιστον ένα
+
+# pt: Nada ainda
+# tr: Τίποτα ακόμα
+t-9d86944c = Τίποτα ακόμα
+
+# pt: Nada andando
+# tr: Τίποτα σε εξέλιξη
+t-e20b2540 = Τίποτα σε εξέλιξη
+
+# pt: Nada esperando você
+# tr: Τίποτα δεν περιμένει εσάς
+t-8e3bc82b = Τίποτα δεν περιμένει εσάς
+
+# pt: Nada pronto ainda
+# tr: Τίποτα έτοιμο ακόμα
+t-b1e830bc = Τίποτα έτοιμο ακόμα
+
+# pt: Não li os pedidos: {err}
+# tr: Δεν ήταν δυνατή η ανάγνωση των αιτημάτων: {err}
+t-1321ef8a = Δεν ήταν δυνατή η ανάγνωση των αιτημάτων: { $err }
+
+# pt: O detalhe mostra os candidatos, o download, o laudo e a linha do tempo.
+# tr: Η λεπτομέρεια δείχνει τους υποψήφιους, τη λήψη, την έκθεση και το χρονολόγιο.
+t-ad06b84e = Η λεπτομέρεια δείχνει τους υποψήφιους, τη λήψη, την έκθεση και το χρονολόγιο.
+
+# pt: O que passa por toda a esteira aparece aqui.
+# tr: Ό,τι περνά από ολόκληρη τη γραμμή επεξεργασίας εμφανίζεται εδώ.
+t-1334175f = Ό,τι περνά από ολόκληρη τη γραμμή επεξεργασίας εμφανίζεται εδώ.
+
+# pt: Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.
+# tr: Τα αιτήματα διατηρούνται. Όταν είναι ενεργή, συνεχίζει από εκεί που σταμάτησε και προχωρά μόνη της.
+t-bb79837a = Τα αιτήματα διατηρούνται. Όταν είναι ενεργή, συνεχίζει από εκεί που σταμάτησε και προχωρά μόνη της.
+
+# pt: Para a wishlist
+# tr: Στη wishlist
+t-8c9b88cf = Στη wishlist
+
+# pt: Revisão de metadados · {a0}
+# tr: Αναθεώρηση μεταδεδομένων · {a0}
+t-8e538a2e = Αναθεώρηση μεταδεδομένων · { $a0 }
+
+# pt: Sem eventos ainda.
+# tr: Κανένα γεγονός ακόμα.
+t-0dc98b81 = Κανένα γεγονός ακόμα.
+
+# pt: Tentar de novo
+# tr: Νέα προσπάθεια
+t-3e4ea7be = Νέα προσπάθεια
+
+# pt: Tirar do celular
+# tr: Αφαίρεση από το κινητό
+t-e19ac28a = Αφαίρεση από το κινητό
+
+# pt: Trabalhando
+# tr: Σε εξέλιξη
+t-bb763529 = Σε εξέλιξη
+
+# pt: Trocar fonte
+# tr: Αλλαγή πηγής
+t-8b09a21e = Αλλαγή πηγής
+
+# pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
+# tr: Όλα ενημερωμένα. Ό,τι κατεβάζετε στο Soulseek μπαίνει εδώ μόνο του.
+t-fce2acf5 = Όλα ενημερωμένα. Ό,τι κατεβάζετε στο Soulseek μπαίνει εδώ μόνο του.
+
+# pt: corte em {a0_f} kHz
+# tr: αποκοπή στα {a0_f} kHz
+t-76c7e569 = αποκοπή στα { $a0_f } kHz
+
+# pt: já tenho
+# tr: το έχω ήδη
+t-757549ab = το έχω ήδη
+
+# pt: média
+# tr: μέσο
+t-fc3c9332 = μέσο
+
+# pt: pedido
+# tr: αίτημα
+t-141d6094 = αίτημα
+
+# pt: pedidos
+# tr: αιτήματα
+t-913f8ba5 = αιτήματα
+
+# pt: tentativa
+# tr: προσπάθεια
+t-291a4b55 = προσπάθεια
+
+# pt: tentativas
+# tr: προσπάθειες
+t-da644cd2 = προσπάθειες
+
+# pt: {a0_f}% de certeza
+# tr: {a0_f}% βεβαιότητα
+t-0835d413 = { $a0_f }% βεβαιότητα
+
+# pt: {a0} andando
+# tr: {a0} σε εξέλιξη
+t-d2032dfd = { $a0 } σε εξέλιξη
+
+# pt: {a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular (vão para a lixeira por 30 dias).
+# tr: {a0} από τη συλλογή χάθηκαν μονομιάς. Επιβεβαιώστε για να αφαιρεθούν οι εκδόσεις από το κινητό (πηγαίνουν στον κάδο για 30 ημέρες).
+t-781d49de = { $a0 } από τη συλλογή χάθηκαν μονομιάς. Επιβεβαιώστε για να αφαιρεθούν οι εκδόσεις από το κινητό (πηγαίνουν στον κάδο για 30 ημέρες).
+
+# pt: {a0}/{a1} faixas
+# tr: {a0}/{a1} κομμάτια
+t-eed181eb = { $a0 }/{ $a1 } κομμάτια
+
+# pt: {esperando} esperando você
+# tr: {esperando} περιμένουν εσάς
+t-bd94470e = { $esperando } περιμένουν εσάς
+
+# pt: Adicionar da biblioteca
+# tr: Προσθήκη από τη βιβλιοθήκη
+t-c7515538 = Προσθήκη από τη βιβλιοθήκη
+
+# pt: Artistas da sua coleção
+# tr: Καλλιτέχνες της συλλογής σας
+t-75072678 = Καλλιτέχνες της συλλογής σας
+
+# pt: Artistas que você mais ouve
+# tr: Οι καλλιτέχνες που ακούτε περισσότερο
+t-6363c589 = Οι καλλιτέχνες που ακούτε περισσότερο
+
+# pt: Avançar
+# tr: Μπροστά
+t-75739e54 = Μπροστά
+
+# pt: Boa noite
+# tr: Καλησπέρα
+t-dc7d396c = Καλησπέρα
+
+# pt: Boa tarde
+# tr: Καλό απόγευμα
+t-e9caca61 = Καλό απόγευμα
+
+# pt: Bom dia
+# tr: Καλημέρα
+t-77973a27 = Καλημέρα
+
+# pt: Chegaram há pouco
+# tr: Έφτασαν πριν από λίγο
+t-56a4ce51 = Έφτασαν πριν από λίγο
+
+# pt: Continue de onde parou
+# tr: Συνεχίστε από εκεί που σταματήσατε
+t-a873fe54 = Συνεχίστε από εκεί που σταματήσατε
+
+# pt: Continue de onde parou, ou escolha outra coisa.
+# tr: Συνεχίστε από εκεί που σταματήσατε ή επιλέξτε κάτι άλλο.
+t-70ab2a55 = Συνεχίστε από εκεί που σταματήσατε ή επιλέξτε κάτι άλλο.
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Da sua playlist
+# tr: Από τη λίστα σας
+t-992f235d = Από τη λίστα σας
+
+# pt: Descer
+# tr: Μετακίνηση κάτω
+t-a441b637 = Μετακίνηση κάτω
+
+# pt: Do seu gênero favorito, os que menos tocaram
+# tr: Από το αγαπημένο σας είδος, τα λιγότερο παιγμένα
+t-a2c93627 = Από το αγαπημένο σας είδος, τα λιγότερο παιγμένα
+
+# pt: Mostrar no Início
+# tr: Εμφάνιση στην Αρχική
+t-dc0629e2 = Εμφάνιση στην Αρχική
+
+# pt: Mude a ordem com as setas, esconda o que não quer ver e adicione da sua biblioteca.
+# tr: Αλλάξτε τη σειρά με τα βέλη, κρύψτε ό,τι δεν θέλετε να βλέπετε και προσθέστε από τη βιβλιοθήκη σας.
+t-c2f34332 = Αλλάξτε τη σειρά με τα βέλη, κρύψτε ό,τι δεν θέλετε να βλέπετε και προσθέστε από τη βιβλιοθήκη σας.
+
+# pt: Na coleção, mas quase nunca tocados · muda a cada dia
+# tr: Στη συλλογή, αλλά σχεδόν ποτέ παιγμένα · αλλάζει κάθε μέρα
+t-a250a9a4 = Στη συλλογή, αλλά σχεδόν ποτέ παιγμένα · αλλάζει κάθε μέρα
+
+# pt: O que tocou há pouco, o que você mais ouve e o que está esquecido.
+# tr: Ό,τι παίχτηκε πρόσφατα, ό,τι ακούτε περισσότερο και ό,τι έχει ξεχαστεί.
+t-3c1fb5e2 = Ό,τι παίχτηκε πρόσφατα, ό,τι ακούτε περισσότερο και ό,τι έχει ξεχαστεί.
+
+# pt: Opções da seção
+# tr: Επιλογές ενότητας
+t-6ae7e5ca = Επιλογές ενότητας
+
+# pt: Para redescobrir
+# tr: Για να ξαναανακαλύψετε
+t-2d64cef9 = Για να ξαναανακαλύψετε
+
+# pt: Personalizar
+# tr: Προσαρμογή
+t-d1918071 = Προσαρμογή
+
+# pt: Playlist inteligente
+# tr: Έξυπνη λίστα
+t-39798a1f = Έξυπνη λίστα
+
+# pt: Playlist · {a0}
+# tr: Λίστα · {a0}
+t-4fff03c9 = Λίστα · { $a0 }
+
+# pt: Porque você ouve {nome}
+# tr: Επειδή ακούτε {nome}
+t-8228709a = Επειδή ακούτε { $nome }
+
+# pt: Pronto
+# tr: Τέλος
+t-250df077 = Τέλος
+
+# pt: Seus mais tocados
+# tr: Τα πιο παιγμένα σας
+t-b26c6ec4 = Τα πιο παιγμένα σας
+
+# pt: Sua coleção
+# tr: Η συλλογή σας
+t-4e5dba2a = Η συλλογή σας
+
+# pt: Suas playlists
+# tr: Οι λίστες σας
+t-f60eaaa6 = Οι λίστες σας
+
+# pt: Subir
+# tr: Μετακίνηση πάνω
+t-362e39d2 = Μετακίνηση πάνω
+
+# pt: Tocadas há pouco
+# tr: Παίχτηκαν πρόσφατα
+t-74d88b42 = Παίχτηκαν πρόσφατα
+
+# pt: Tocar tudo no aleatório
+# tr: Τυχαία αναπαραγωγή όλων
+t-a01e6266 = Τυχαία αναπαραγωγή όλων
+
+# pt: busca qualquer coisa
+# tr: αναζήτηση για οτιδήποτε
+t-c7cfc270 = αναζήτηση για οτιδήποτε
+
+# pt: horas de música
+# tr: ώρες μουσικής
+t-a7b2b9cb = ώρες μουσικής
+
+# pt: no disco
+# tr: στον δίσκο
+t-715dfa84 = στον δίσκο
+
+# pt: Álbuns que você ouviu
+# tr: Άλμπουμ που ακούσατε
+t-52847bad = Άλμπουμ που ακούσατε
+
+# pt: Abrir a Biblioteca em tela cheia
+# tr: Άνοιγμα της Βιβλιοθήκης σε πλήρη οθόνη
+t-076a6432 = Άνοιγμα της Βιβλιοθήκης σε πλήρη οθόνη
+
+# pt: Abrir em nova aba
+# tr: Άνοιγμα σε νέα καρτέλα
+t-14f5f2ed = Άνοιγμα σε νέα καρτέλα
+
+# pt: Arraste para cá para fixar
+# tr: Σύρετε εδώ για καρφίτσωμα
+t-7b7bb400 = Σύρετε εδώ για καρφίτσωμα
+
+# pt: As faixas que você amou
+# tr: Τα κομμάτια που αγαπήσατε
+t-3f2a313b = Τα κομμάτια που αγαπήσατε
+
+# pt: Desafixar
+# tr: Αφαίρεση καρφίτσας
+t-a483e83e = Αφαίρεση καρφίτσας
+
+# pt: Fixados
+# tr: Καρφιτσωμένα
+t-925e392f = Καρφιτσωμένα
+
+# pt: Fixar na Biblioteca
+# tr: Καρφίτσωμα στη Βιβλιοθήκη
+t-12e9fe14 = Καρφίτσωμα στη Βιβλιοθήκη
+
+# pt: Gênero · {a0}
+# tr: Είδος · {a0}
+t-eebede2f = Είδος · { $a0 }
+
+# pt: Lista inteligente
+# tr: Έξυπνη λίστα
+t-56ed3f34 = Έξυπνη λίστα
+
+# pt: Nada aqui ainda
+# tr: Τίποτα εδώ ακόμα
+t-558fc5de = Τίποτα εδώ ακόμα
+
+# pt: Nenhuma playlist ainda
+# tr: Καμία λίστα ακόμα
+t-f666105c = Καμία λίστα ακόμα
+
+# pt: Pasta {nome}
+# tr: Φάκελος {nome}
+t-2d046757 = Φάκελος { $nome }
+
+# pt: Playlist
+# tr: Λίστα
+t-26eb1f8b = Λίστα
+
+# pt: Sua biblioteca
+# tr: Η βιβλιοθήκη σας
+t-8810413c = Η βιβλιοθήκη σας
+
+# pt: Álbum · {a0}
+# tr: Άλμπουμ · {a0}
+t-99707263 = Άλμπουμ · { $a0 }
+
+# pt: Formato barra
+# tr: Μορφή γραμμής
+t-54bf035b = Μορφή γραμμής
+
+# pt: Formato capa
+# tr: Μορφή εξώφυλλου
+t-5b47efee = Μορφή εξώφυλλου
+
+# pt: Posição travada
+# tr: Η θέση κλειδώθηκε
+t-b6f4c6da = Η θέση κλειδώθηκε
+
+# pt: Sempre por cima (desligado)
+# tr: Πάντα μπροστά (ανενεργό)
+t-b6b8c213 = Πάντα μπροστά (ανενεργό)
+
+# pt: Sempre por cima (ligado)
+# tr: Πάντα μπροστά (ενεργό)
+t-f16b4ab3 = Πάντα μπροστά (ενεργό)
+
+# pt: Voltar à janela completa
+# tr: Επιστροφή στο πλήρες παράθυρο
+t-cd8f4932 = Επιστροφή στο πλήρες παράθυρο
+
+# pt: Arquivo
+# tr: Αρχείο
+t-e7d400cc = Αρχείο
+
+# pt: CHEGOU POR ÚLTIMO
+# tr: ΤΕΛΕΥΤΑΙΑ ΑΦΙΞΗ
+t-70b7bbe3 = ΤΕΛΕΥΤΑΙΑ ΑΦΙΞΗ
+
+# pt: Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo.
+# tr: Ο συνθέτης, ο παραγωγός και οι υπόλοιποι συντελεστές εμφανίζονται όταν υπάρχουν στις ετικέτες του αρχείου.
+t-f916b2ae = Ο συνθέτης, ο παραγωγός και οι υπόλοιποι συντελεστές εμφανίζονται όταν υπάρχουν στις ετικέτες του αρχείου.
+
+# pt: De onde veio
+# tr: Από πού ήρθε
+t-b1e967dd = Από πού ήρθε
+
+# pt: Esc limpa
+# tr: Το Esc καθαρίζει
+t-b3ea6077 = Το Esc καθαρίζει
+
+# pt: Escondida
+# tr: Κρυμμένο
+t-380078b7 = Κρυμμένο
+
+# pt: FAIXA
+# tr: ΚΟΜΜΑΤΙ
+t-b22610d0 = ΚΟΜΜΑΤΙ
+
+# pt: Faixa
+# tr: Κομμάτι
+t-5dbc5750 = Κομμάτι
+
+# pt: Intérpretes
+# tr: Ερμηνευτές
+t-537ae227 = Ερμηνευτές
+
+# pt: Letra: LRCLIB
+# tr: Στίχοι: LRCLIB
+t-e5b0c99b = Στίχοι: LRCLIB
+
+# pt: Letra: do arquivo
+# tr: Στίχοι: από το αρχείο
+t-198f49df = Στίχοι: από το αρχείο
+
+# pt: Limpar
+# tr: Εκκαθάριση
+t-d06c222c = Εκκαθάριση
+
+# pt: Nada aqui.
+# tr: Τίποτα εδώ.
+t-b58c8c99 = Τίποτα εδώ.
+
+# pt: Nada de {nome} com “{busca}”.
+# tr: Τίποτα από {nome} με «{busca}».
+t-3840a93f = Τίποτα από { $nome } με «{ $busca }».
+
+# pt: Nada parecido na coleção.
+# tr: Τίποτα παρόμοιο στη συλλογή.
+t-672c6e99 = Τίποτα παρόμοιο στη συλλογή.
+
+# pt: O QUE VOCÊ MAIS TOCA
+# tr: ΑΥΤΑ ΠΟΥ ΠΑΙΖΕΤΕ ΠΕΡΙΣΣΟΤΕΡΟ
+t-83ff95b5 = ΑΥΤΑ ΠΟΥ ΠΑΙΖΕΤΕ ΠΕΡΙΣΣΟΤΕΡΟ
+
+# pt: Ocultar
+# tr: Απόκρυψη
+t-9831da1d = Απόκρυψη
+
+# pt: Playlist e mais…
+# tr: Λίστα και άλλα…
+t-2e164bf2 = Λίστα και άλλα…
+
+# pt: Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar.
+# tr: Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε την εφαρμογή να κατεβάσει από το LRCLIB όταν παίξει το κομμάτι.
+t-b703bb50 = Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε την εφαρμογή να κατεβάσει από το LRCLIB όταν παίξει το κομμάτι.
+
+# pt: Pôr na fila
+# tr: Προσθήκη στην ουρά
+t-0c8ec247 = Προσθήκη στην ουρά
+
+# pt: Rádio
+# tr: Ραδιόφωνο
+t-8932b71f = Ραδιόφωνο
+
+# pt: Sem biografia ainda. Ligue os serviços em Configurações › Serviços para baixar.
+# tr: Δεν υπάρχει ακόμα βιογραφικό. Ενεργοποιήστε τις υπηρεσίες στις Ρυθμίσεις › Υπηρεσίες για λήψη.
+t-a1266fd8 = Δεν υπάρχει ακόμα βιογραφικό. Ενεργοποιήστε τις υπηρεσίες στις Ρυθμίσεις › Υπηρεσίες για λήψη.
+
+# pt: Sem letra
+# tr: Χωρίς στίχους
+t-692a0964 = Χωρίς στίχους
+
+# pt: Suas mais tocadas
+# tr: Τα πιο παιγμένα σας
+t-baccc7d2 = Τα πιο παιγμένα σας
+
+# pt: Tocar em seguida
+# tr: Αναπαραγωγή στη συνέχεια
+t-9e3f58ac = Αναπαραγωγή στη συνέχεια
+
+# pt: vez
+# tr: φορά
+t-8a30751a = φορά
+
+# pt: vezes
+# tr: φορές
+t-3bdc3aba = φορές
+
+# pt: {a0} (disco {a1})
+# tr: {a0} (δίσκος {a1})
+t-9c8f9639 = { $a0 } (δίσκος { $a1 })
+
+# pt: {a0} selecionadas
+# tr: {a0} επιλεγμένα
+t-0e1d6d65 = { $a0 } επιλεγμένα
+
+# pt: 1 estrela (clique nela de novo para tirar)
+# tr: 1 αστέρι (κάντε κλικ ξανά για αφαίρεση)
+t-95c071d1 = 1 αστέρι (κάντε κλικ ξανά για αφαίρεση)
+
+# pt: 4 faixas
+# tr: 4 κομμάτια
+t-303330a5 = 4 κομμάτια
+
+# pt: A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).
+# tr: Η συλλογή έχει ήδη όλα τα στούντιο άλμπουμ του/της {artista} (σύμφωνα με το MusicBrainz).
+t-b8b5b716 = Η συλλογή έχει ήδη όλα τα στούντιο άλμπουμ του/της { $artista } (σύμφωνα με το MusicBrainz).
+
+# pt: A esteira está desligada ou o Soulseek desconectado: Buscar abre a busca do Soulseek.
+# tr: Η γραμμή επεξεργασίας είναι απενεργοποιημένη ή το Soulseek αποσυνδεδεμένο: το Αναζήτηση ανοίγει την αναζήτηση του Soulseek.
+t-33eacca2 = Η γραμμή επεξεργασίας είναι απενεργοποιημένη ή το Soulseek αποσυνδεδεμένο: το Αναζήτηση ανοίγει την αναζήτηση του Soulseek.
+
+# pt: Adicionar regra
+# tr: Προσθήκη κανόνα
+t-b85a9bb6 = Προσθήκη κανόνα
+
+# pt: Afrouxe uma regra ou troque “todas” por “qualquer uma”.
+# tr: Χαλαρώστε έναν κανόνα ή αλλάξτε το «όλα» σε «οποιοδήποτε».
+t-ec58f11e = Χαλαρώστε έναν κανόνα ή αλλάξτε το «όλα» σε «οποιοδήποτε».
+
+# pt: Agora: {a0} · {a1}
+# tr: Τώρα: {a0} · {a1}
+t-5e6d867d = Τώρα: { $a0 } · { $a1 }
+
+# pt: Apagar pasta…
+# tr: Διαγραφή φακέλου…
+t-4091d78c = Διαγραφή φακέλου…
+
+# pt: Apagar…
+# tr: Διαγραφή…
+t-168a3a55 = Διαγραφή…
+
+# pt: Arquivos que saíram da coleção (movidos ou apagados)
+# tr: Αρχεία που έφυγαν από τη συλλογή (μετακινήθηκαν ή διαγράφηκαν)
+t-d033a00b = Αρχεία που έφυγαν από τη συλλογή (μετακινήθηκαν ή διαγράφηκαν)
+
+# pt: COMEÇAR DE UM MODELO
+# tr: ΕΝΑΡΞΗ ΑΠΟ ΠΡΟΤΥΠΟ
+t-8f8de377 = ΕΝΑΡΞΗ ΑΠΟ ΠΡΟΤΥΠΟ
+
+# pt: Clique com o botão direito numa faixa ou num álbum e escolha “Adicionar à playlist”.
+# tr: Κάντε δεξί κλικ σε ένα κομμάτι ή άλμπουμ και επιλέξτε «Προσθήκη σε λίστα».
+t-444f9082 = Κάντε δεξί κλικ σε ένα κομμάτι ή άλμπουμ και επιλέξτε «Προσθήκη σε λίστα».
+
+# pt: Complete as regras para ver a prévia
+# tr: Συμπληρώστε τους κανόνες για να δείτε την προεπισκόπηση
+t-93a476e4 = Συμπληρώστε τους κανόνες για να δείτε την προεπισκόπηση
+
+# pt: Consultando o MusicBrainz…
+# tr: Έλεγχος στο MusicBrainz…
+t-c614afff = Έλεγχος στο MusicBrainz…
+
+# pt: Crescente
+# tr: Αύξουσα
+t-0cfd666d = Αύξουσα
+
+# pt: Criar ou importar
+# tr: Δημιουργία ή εισαγωγή
+t-67aa06d6 = Δημιουργία ή εισαγωγή
+
+# pt: Criar playlist
+# tr: Δημιουργία λίστας
+t-72fea9e2 = Δημιουργία λίστας
+
+# pt: DURAÇÃO
+# tr: ΔΙΑΡΚΕΙΑ
+t-e904a454 = ΔΙΑΡΚΕΙΑ
+
+# pt: Decrescente
+# tr: Φθίνουσα
+t-41c2e990 = Φθίνουσα
+
+# pt: Dummy
+# tr: Dummy
+t-5e27297b = Dummy
+
+# pt: Duplicar
+# tr: Αντίγραφο
+t-60a546b1 = Αντίγραφο
+
+# pt: ESTRELAS
+# tr: ΑΣΤΕΡΙΑ
+t-8d2f3372 = ΑΣΤΕΡΙΑ
+
+# pt: Editar lista inteligente
+# tr: Επεξεργασία έξυπνης λίστας
+t-99a1bf05 = Επεξεργασία έξυπνης λίστας
+
+# pt: Editar regras
+# tr: Επεξεργασία κανόνων
+t-fae3fd8a = Επεξεργασία κανόνων
+
+# pt: Editar regras…
+# tr: Επεξεργασία κανόνων…
+t-2b2e618a = Επεξεργασία κανόνων…
+
+# pt: Entendi
+# tr: Κατάλαβα
+t-e077616a = Κατάλαβα
+
+# pt: Escolha uma playlist à esquerda.
+# tr: Επιλέξτε μια λίστα στα αριστερά.
+t-de603032 = Επιλέξτε μια λίστα στα αριστερά.
+
+# pt: Esta playlist está vazia
+# tr: Αυτή η λίστα είναι κενή
+t-53f578eb = Αυτή η λίστα είναι κενή
+
+# pt: Exportar
+# tr: Εξαγωγή
+t-af3c240c = Εξαγωγή
+
+# pt: Exportar {a0}
+# tr: Εξαγωγή {a0}
+t-fb75d413 = Εξαγωγή { $a0 }
+
+# pt: Faixas que casam com
+# tr: Κομμάτια που ταιριάζουν με
+t-b3271972 = Κομμάτια που ταιριάζουν με
+
+# pt: Fechar
+# tr: Κλείσιμο
+t-7a900460 = Κλείσιμο
+
+# pt: Importar playlist…
+# tr: Εισαγωγή λίστας…
+t-82ccadd5 = Εισαγωγή λίστας…
+
+# pt: Inteligente · {a0}
+# tr: Έξυπνη · {a0}
+t-d59d5371 = Έξυπνη · { $a0 }
+
+# pt: Ir para Faixas
+# tr: Μετάβαση στα Κομμάτια
+t-1fb04158 = Μετάβαση στα Κομμάτια
+
+# pt: LISTA INTELIGENTE
+# tr: ΕΞΥΠΝΗ ΛΙΣΤΑ
+t-8d64ef94 = ΕΞΥΠΝΗ ΛΙΣΤΑ
+
+# pt: Legião Urbana - Tempo Perdido
+# tr: Legião Urbana - Tempo Perdido
+t-3352a3a5 = Legião Urbana - Tempo Perdido
+
+# pt: Limitar a
+# tr: Περιορισμός σε
+t-3e455b6c = Περιορισμός σε
+
+# pt: MODELOS DE LISTA INTELIGENTE
+# tr: ΠΡΟΤΥΠΑ ΕΞΥΠΝΩΝ ΛΙΣΤΩΝ
+t-2483f684 = ΠΡΟΤΥΠΑ ΕΞΥΠΝΩΝ ΛΙΣΤΩΝ
+
+# pt: Mais de um minuto
+# tr: Πάνω από ένα λεπτό
+t-c05f1c5a = Πάνω από ένα λεπτό
+
+# pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
+# tr: Φτιάξτε μία με το χέρι, αφήστε μια έξυπνη λίστα να φτιαχτεί μόνη της από κανόνες ή φέρτε όσες έχετε ήδη σε M3U8, XSPF, CSV, JSON ή κείμενο.
+t-6fa67e10 = Φτιάξτε μία με το χέρι, αφήστε μια έξυπνη λίστα να φτιαχτεί μόνη της από κανόνες ή φέρτε όσες έχετε ήδη σε M3U8, XSPF, CSV, JSON ή κείμενο.
+
+# pt: Mover para a raiz
+# tr: Μετακίνηση στη ρίζα
+t-323ff023 = Μετακίνηση στη ρίζα
+
+# pt: Mover para “{a0}”
+# tr: Μετακίνηση στο «{a0}»
+t-59e45dae = Μετακίνηση στο «{ $a0 }»
+
+# pt: Nada para tocar nesta playlist ainda
+# tr: Δεν υπάρχει ακόμα τίποτα για αναπαραγωγή σε αυτή τη λίστα
+t-780ff338 = Δεν υπάρχει ακόμα τίποτα για αναπαραγωγή σε αυτή τη λίστα
+
+# pt: Nenhuma faixa casa com as regras
+# tr: Κανένα κομμάτι δεν ταιριάζει με τους κανόνες
+t-bc34f3ed = Κανένα κομμάτι δεν ταιριάζει με τους κανόνες
+
+# pt: Nova lista inteligente aqui
+# tr: Νέα έξυπνη λίστα εδώ
+t-b4b397dc = Νέα έξυπνη λίστα εδώ
+
+# pt: Nova pasta dentro
+# tr: Νέος φάκελος μέσα
+t-c75209be = Νέος φάκελος μέσα
+
+# pt: Nova playlist aqui
+# tr: Νέα λίστα εδώ
+t-15180d89 = Νέα λίστα εδώ
+
+# pt: Não encontrada na coleção
+# tr: Δεν βρέθηκε στη συλλογή
+t-d3d58444 = Δεν βρέθηκε στη συλλογή
+
+# pt: O MusicBrainz não respondeu: {e}
+# tr: Το MusicBrainz δεν απάντησε: {e}
+t-3063fbd8 = Το MusicBrainz δεν απάντησε: { $e }
+
+# pt: Ordenar por
+# tr: Ταξινόμηση κατά
+t-26578e31 = Ταξινόμηση κατά
+
+# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
+# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
+t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
+
+# pt: PLAYLIST
+# tr: ΛΙΣΤΑ
+t-5351826b = ΛΙΣΤΑ
+
+# pt: Para a estrada
+# tr: Για τον δρόμο
+t-fa45ff46 = Για τον δρόμο
+
+# pt: Pedido
+# tr: Ζητήθηκε
+t-017a30b4 = Ζητήθηκε
+
+# pt: Pedir
+# tr: Ζήτηση
+t-619b6f35 = Ζήτηση
+
+# pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
+# tr: Η Ζήτηση το στέλνει στη γραμμή επεξεργασίας: ψάχνει, κατεβάζει και το φέρνει μέχρι το κινητό.
+t-a55a6d49 = Η Ζήτηση το στέλνει στη γραμμή επεξεργασίας: ψάχνει, κατεβάζει και το φέρνει μέχρι το κινητό.
+
+# pt: Playlist dinâmica
+# tr: Δυναμική λίστα
+t-2d5a9c23 = Δυναμική λίστα
+
+# pt: Renomear…
+# tr: Μετονομασία…
+t-ed7efd3e = Μετονομασία…
+
+# pt: Rock nacional
+# tr: Βραζιλιάνικο ροκ
+t-57d1e131 = Βραζιλιάνικο ροκ
+
+# pt: Sem estrelas: clique para dar
+# tr: Χωρίς αστέρια: κάντε κλικ για βαθμολογία
+t-32fc7887 = Χωρίς αστέρια: κάντε κλικ για βαθμολογία
+
+# pt: Sim
+# tr: Ναι
+t-3fbc5034 = Ναι
+
+# pt: Sortear outra ordem
+# tr: Νέα τυχαία σειρά
+t-2a389da7 = Νέα τυχαία σειρά
+
+# pt: Third
+# tr: Third
+t-1230b6de = Third
+
+# pt: Tirar da playlist
+# tr: Αφαίρεση από τη λίστα
+t-cbb57864 = Αφαίρεση από τη λίστα
+
+# pt: Tirar desta playlist
+# tr: Αφαίρεση από αυτή τη λίστα
+t-41b2c31a = Αφαίρεση από αυτή τη λίστα
+
+# pt: Tirar do “amei”
+# tr: Αφαίρεση από τα αγαπημένα
+t-ab436f0f = Αφαίρεση από τα αγαπημένα
+
+# pt: Tirar esta regra
+# tr: Αφαίρεση αυτού του κανόνα
+t-c91dff29 = Αφαίρεση αυτού του κανόνα
+
+# pt: Tirar todas as não encontradas…
+# tr: Αφαίρεση όλων των μη βρεθέντων…
+t-65979fb9 = Αφαίρεση όλων των μη βρεθέντων…
+
+# pt: Titãs - Epitáfio
+# tr: Titãs - Epitáfio
+t-1c969a74 = Titãs - Epitáfio
+
+# pt: Todas
+# tr: Όλα
+t-ddc067a0 = Όλα
+
+# pt: Todas as faixas
+# tr: Όλα τα κομμάτια
+t-52df57c8 = Όλα τα κομμάτια
+
+# pt: TÍTULO
+# tr: ΤΙΤΛΟΣ
+t-99446055 = ΤΙΤΛΟΣ
+
+# pt: Uma lista inteligente nova: estas regras mais o filtro
+# tr: Μια νέα έξυπνη λίστα: αυτοί οι κανόνες συν το φίλτρο
+t-be6a79b8 = Μια νέα έξυπνη λίστα: αυτοί οι κανόνες συν το φίλτρο
+
+# pt: achei aquela prensagem japonesa que você procurava
+# tr: βρήκα εκείνη την ιαπωνική έκδοση που έψαχνες
+t-07ce1c1e = βρήκα εκείνη την ιαπωνική έκδοση που έψαχνες
+
+# pt: até {a0} {a1}
+# tr: έως {a0} {a1}
+t-7c09810f = έως { $a0 } { $a1 }
+
+# pt: das regras:
+# tr: από τους κανόνες:
+t-a417e6bd = από τους κανόνες:
+
+# pt: decrescente
+# tr: φθίνουσα
+t-5ec59cf0 = φθίνουσα
+
+# pt: e
+# tr: και
+t-e00c22e0 = και
+
+# pt: não
+# tr: όχι
+t-7c7572e0 = όχι
+
+# pt: ordem: {ordem}{desc}
+# tr: σειρά: {ordem}{desc}
+t-073c76b6 = σειρά: { $ordem }{ $desc }
+
+# pt: ou
+# tr: ή
+t-5c3427f1 = ή
+
+# pt: qualquer uma
+# tr: οποιοδήποτε
+t-0a9113d2 = οποιοδήποτε
+
+# pt: sem {campo}
+# tr: χωρίς {campo}
+t-0384a310 = χωρίς { $campo }
+
+# pt: {a0} não {a1} · tirar
+# tr: {a0} όχι {a1} · αφαίρεση
+t-a290fee2 = { $a0 } όχι { $a1 } · αφαίρεση
+
+# pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
+# tr: {a0} {a1} στη συλλογή. {a2} όχι: η λίστα δημιουργήθηκε χωρίς αυτά.
+t-4ec52d2c = { $a0 } { $a1 } στη συλλογή. { $a2 } όχι: η λίστα δημιουργήθηκε χωρίς αυτά.
+
+# pt: {n} estrelas (clique na última de novo para tirar)
+# tr: {n} αστέρια (κάντε κλικ ξανά στο τελευταίο για αφαίρεση)
+t-b443da18 = { $n } αστέρια (κάντε κλικ ξανά στο τελευταίο για αφαίρεση)
+
+# pt: Álbuns que faltam de {artista}
+# tr: Άλμπουμ που λείπουν από {artista}
+t-cb3d1cb6 = Άλμπουμ που λείπουν από { $artista }
+
+# pt: “{nome}” importada
+# tr: Η «{nome}» εισήχθη
+t-f40cab2c = Η «{ $nome }» εισήχθη
+
+# pt:  · {a0} na fila
+# tr:  · {a0} στην ουρά
+t-eb31c332 = {""} · { $a0 } στην ουρά
+
+# pt: Abrir a página de novo
+# tr: Άνοιγμα της σελίδας ξανά
+t-0cc369e8 = Άνοιγμα της σελίδας ξανά
+
+# pt: Autorize o Audiophile no navegador. A sua senha fica só no Last.fm.
+# tr: Εξουσιοδοτήστε το Audiophile στο πρόγραμμα περιήγησης. Ο κωδικός σας μένει μόνο στο Last.fm.
+t-4329fcae = Εξουσιοδοτήστε το Audiophile στο πρόγραμμα περιήγησης. Ο κωδικός σας μένει μόνο στο Last.fm.
+
+# pt: CONTAS
+# tr: ΛΟΓΑΡΙΑΣΜΟΙ
+t-4f0bb9f5 = ΛΟΓΑΡΙΑΣΜΟΙ
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
+t-52bffc7a = Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
+
+# pt: Chave da API
+# tr: Κλειδί API
+t-3d8f5573 = Κλειδί API
+
+# pt: Cole aqui a chave e o segredo que aparecem na página.
+# tr: Επικολλήστε εδώ το κλειδί και το μυστικό που εμφανίζονται στη σελίδα.
+t-d8316440 = Επικολλήστε εδώ το κλειδί και το μυστικό που εμφανίζονται στη σελίδα.
+
+# pt: Conectado como {a0}{fila}
+# tr: Συνδεδεμένος ως {a0}{fila}
+t-e5fecfb6 = Συνδεδεμένος ως { $a0 }{ $fila }
+
+# pt: Conectar
+# tr: Σύνδεση
+t-b3212762 = Σύνδεση
+
+# pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
+# tr: Αντιγράψτε το «Application ID» και επικολλήστε το εδώ. Το Discord πρέπει να είναι ανοιχτό σε αυτόν τον υπολογιστή.
+t-c92e617b = Αντιγράψτε το «Application ID» και επικολλήστε το εδώ. Το Discord πρέπει να είναι ανοιχτό σε αυτόν τον υπολογιστή.
+
+# pt: Copie o “User token” e cole aqui.
+# tr: Αντιγράψτε το «User token» και επικολλήστε το εδώ.
+t-b06a6757 = Αντιγράψτε το «User token» και επικολλήστε το εδώ.
+
+# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
+# tr: Cover Art Archive · μόνο άλμπουμ με ID του MusicBrainz
+t-a1c2b5c1 = Cover Art Archive · μόνο άλμπουμ με ID του MusicBrainz
+
+# pt: Criar chave
+# tr: Δημιουργία κλειδιού
+t-e2c66f83 = Δημιουργία κλειδιού
+
+# pt: Crie um aplicativo no Discord Developer Portal com o nome Audiophile (é o nome que aparece em “Ouvindo”).
+# tr: Δημιουργήστε μια εφαρμογή στο Discord Developer Portal με το όνομα Audiophile (είναι το όνομα που εμφανίζεται στο «Ακούει»).
+t-1d0b693e = Δημιουργήστε μια εφαρμογή στο Discord Developer Portal με το όνομα Audiophile (είναι το όνομα που εμφανίζεται στο «Ακούει»).
+
+# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
+# tr: Δημιουργήστε ένα κλειδί API στο Last.fm (δωρεάν· στο «Application name» βάλτε Audiophile).
+t-dff23fea = Δημιουργήστε ένα κλειδί API στο Last.fm (δωρεάν· στο «Application name» βάλτε Audiophile).
+
+# pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
+# tr: ΣΤΟ ΠΑΡΑΣΚΗΝΙΟ · ΜΟΝΟ ΣΤΟΝ ΥΠΟΛΟΓΙΣΤΗ
+t-8591d767 = ΣΤΟ ΠΑΡΑΣΚΗΝΙΟ · ΜΟΝΟ ΣΤΟΝ ΥΠΟΛΟΓΙΣΤΗ
+
+# pt: Entre no ListenBrainz e abra as configurações.
+# tr: Συνδεθείτε στο ListenBrainz και ανοίξτε τις ρυθμίσεις.
+t-29a0fc82 = Συνδεθείτε στο ListenBrainz και ανοίξτε τις ρυθμίσεις.
+
+# pt: Escutas num serviço aberto, da MetaBrainz
+# tr: Ακροάσεις σε μια ανοιχτή υπηρεσία, από τη MetaBrainz
+t-52fb443a = Ακροάσεις σε μια ανοιχτή υπηρεσία, από τη MetaBrainz
+
+# pt: Esperando você autorizar
+# tr: Αναμονή για την εξουσιοδότησή σας
+t-878e4c54 = Αναμονή για την εξουσιοδότησή σας
+
+# pt: Falta entrar de novo
+# tr: Απαιτείται νέα σύνδεση
+t-c66d685a = Απαιτείται νέα σύνδεση
+
+# pt: ID do aplicativo
+# tr: ID εφαρμογής
+t-612d0825 = ID εφαρμογής
+
+# pt: LRCLIB · só para as faixas sem letra
+# tr: LRCLIB · μόνο για κομμάτια χωρίς στίχους
+t-1f555242 = LRCLIB · μόνο για κομμάτια χωρίς στίχους
+
+# pt: LRCLIB · {a0} baixadas até agora
+# tr: LRCLIB · {a0} έχουν κατέβει μέχρι τώρα
+t-048e6917 = LRCLIB · { $a0 } έχουν κατέβει μέχρι τώρα
+
+# pt: Ligado; aparece quando algo tocar
+# tr: Ενεργό· εμφανίζεται όταν παίξει κάτι
+t-3437d17f = Ενεργό· εμφανίζεται όταν παίξει κάτι
+
+# pt: Mostrando o que está tocando
+# tr: Εμφάνιση του τι παίζει
+t-5c34212e = Εμφάνιση του τι παίζει
+
+# pt: Mostrar no Discord
+# tr: Εμφάνιση στο Discord
+t-057a745e = Εμφάνιση στο Discord
+
+# pt: MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)
+# tr: MusicBrainz · ημερομηνία, δισκογραφική και τύπος, από το ID στις ετικέτες (Picard)
+t-acbcf635 = MusicBrainz · ημερομηνία, δισκογραφική και τύπος, από το ID στις ετικέτες (Picard)
+
+# pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
+# tr: Στη σελίδα του Last.fm που άνοιξε στο πρόγραμμα περιήγησης, κάντε κλικ στο «Yes, allow access». Αυτό το παράθυρο συνεχίζει μόνο του.
+t-6a385032 = Στη σελίδα του Last.fm που άνοιξε στο πρόγραμμα περιήγησης, κάντε κλικ στο «Yes, allow access». Αυτό το παράθυρο συνεχίζει μόνο του.
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
+t-16afe436 = Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
+
+# pt: Scrobbling e “amei” no seu perfil
+# tr: Scrobbling και αγαπημένα στο προφίλ σας
+t-06a431c4 = Scrobbling και αγαπημένα στο προφίλ σας
+
+# pt: Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.
+# tr: Όλα είναι προαιρετικά. Ό,τι έρχεται από το διαδίκτυο μένει στη βάση δεδομένων του προγράμματος· τίποτα δεν γράφεται στα αρχεία σας.
+t-eb5b563e = Όλα είναι προαιρετικά. Ό,τι έρχεται από το διαδίκτυο μένει στη βάση δεδομένων του προγράμματος· τίποτα δεν γράφεται στα αρχεία σας.
+
+# pt: WINDOWS
+# tr: WINDOWS
+t-e2d8628a = WINDOWS
+
+# pt: Wikipédia e Commons · {a0} e {a1}
+# tr: Wikipedia και Commons · {a0} και {a1}
+t-9aa3f07f = Wikipedia και Commons · { $a0 } και { $a1 }
+
+# pt: Wikipédia e Wikimedia Commons, pelo MusicBrainz
+# tr: Wikipedia και Wikimedia Commons, μέσω του MusicBrainz
+t-55715f69 = Wikipedia και Wikimedia Commons, μέσω του MusicBrainz
+
+# pt: escutas num serviço aberto
+# tr: ακροάσεις σε μια ανοιχτή υπηρεσία
+t-6286190c = ακροάσεις σε μια ανοιχτή υπηρεσία
+
+# pt: foto
+# tr: φωτογραφία
+t-2267a297 = φωτογραφία
+
+# pt: fotos
+# tr: φωτογραφίες
+t-0d256cec = φωτογραφίες
+
+# pt: resumo
+# tr: περίληψη
+t-f53993ac = περίληψη
+
+# pt: resumos
+# tr: περιλήψεις
+t-e8a3c80d = περιλήψεις
+
+# pt: scrobbling e “amei” no seu perfil
+# tr: scrobbling και αγαπημένα στο προφίλ σας
+t-3ae8b5a4 = scrobbling και αγαπημένα στο προφίλ σας
+
+# pt: {a0} tocar · {a1} próxima · {a2} anterior · {a3} amei · {a4} mostrar
+# tr: {a0} αναπαραγωγή · {a1} επόμενο · {a2} προηγούμενο · {a3} αγαπημένο · {a4} εμφάνιση
+t-80914c84 = { $a0 } αναπαραγωγή · { $a1 } επόμενο · { $a2 } προηγούμενο · { $a3 } αγαπημένο · { $a4 } εμφάνιση
+
+# pt: {atalhos_sub} · já usados por outro programa: {a0}
+# tr: {atalhos_sub} · χρησιμοποιούνται ήδη από άλλο πρόγραμμα: {a0}
+t-b6a43dbc = { $atalhos_sub } · χρησιμοποιούνται ήδη από άλλο πρόγραμμα: { $a0 }
+
+# pt: “Ouvindo” no seu perfil
+# tr: «Ακούει» στο προφίλ σας
+t-6c457ed6 = «Ακούει» στο προφίλ σας
+
+# pt: “Ouvindo” no seu perfil, pelo Discord aberto
+# tr: «Ακούει» στο προφίλ σας, με ανοιχτό το Discord
+t-fbbb3aa1 = «Ακούει» στο προφίλ σας, με ανοιχτό το Discord
+
+# pt: "lado b"
+# tr: "όψη Β"
+t-bb9bcfa9 = "όψη Β"
+
+# pt: -ao vivo
+# tr: -ζωντανά
+t-cdc19cfa = -ζωντανά
+
+# pt: A busca não saiu
+# tr: Η αναζήτηση δεν στάλθηκε
+t-342f267f = Η αναζήτηση δεν στάλθηκε
+
+# pt: A busca vai para a rede inteira; as respostas chegam aos poucos, por até um minuto.
+# tr: Η αναζήτηση πηγαίνει σε ολόκληρο το δίκτυο· οι απαντήσεις έρχονται σταδιακά, για έως ένα λεπτό.
+t-2068386b = Η αναζήτηση πηγαίνει σε ολόκληρο το δίκτυο· οι απαντήσεις έρχονται σταδιακά, για έως ένα λεπτό.
+
+# pt: A rede de troca de música, dentro do player.
+# tr: Το δίκτυο ανταλλαγής μουσικής, μέσα στο πρόγραμμα αναπαραγωγής.
+t-9ceae5df = Το δίκτυο ανταλλαγής μουσικής, μέσα στο πρόγραμμα αναπαραγωγής.
+
+# pt: A senha fica neste computador
+# tr: Ο κωδικός μένει σε αυτόν τον υπολογιστή
+t-87c6d10b = Ο κωδικός μένει σε αυτόν τον υπολογιστή
+
+# pt: ARQUIVO
+# tr: ΑΡΧΕΙΟ
+t-834a3c0c = ΑΡΧΕΙΟ
+
+# pt: Abrindo as pastas
+# tr: Άνοιγμα των φακέλων
+t-6810553a = Άνοιγμα των φακέλων
+
+# pt: Abrir a pasta
+# tr: Άνοιγμα του φακέλου
+t-d37a11cf = Άνοιγμα του φακέλου
+
+# pt: Abrir a porta no roteador
+# tr: Άνοιγμα της θύρας στον δρομολογητή
+t-b2754037 = Άνοιγμα της θύρας στον δρομολογητή
+
+# pt: Adicionar aos amigos
+# tr: Προσθήκη στους φίλους
+t-2c9d1a28 = Προσθήκη στους φίλους
+
+# pt: Ainda não buscado nesta sessão
+# tr: Δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
+t-e9c6cc42 = Δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
+
+# pt: Amigos furam a fila
+# tr: Οι φίλοι προσπερνούν την ουρά
+t-3aac92f5 = Οι φίλοι προσπερνούν την ουρά
+
+# pt: Arquivos
+# tr: Αρχεία
+t-b1bd2cad = Αρχεία
+
+# pt: Arquivos compartilhados
+# tr: Κοινόχρηστα αρχεία
+t-c72906fb = Κοινόχρηστα αρχεία
+
+# pt: Ausente
+# tr: Απών
+t-cb238758 = Απών
+
+# pt: BUSCAS RECENTES
+# tr: ΠΡΟΣΦΑΤΕΣ ΑΝΑΖΗΤΗΣΕΙΣ
+t-bbd80d09 = ΠΡΟΣΦΑΤΕΣ ΑΝΑΖΗΤΗΣΕΙΣ
+
+# pt: Baixar a pasta
+# tr: Λήψη του φακέλου
+t-0619635e = Λήψη του φακέλου
+
+# pt: Baixar a pasta inteira
+# tr: Λήψη ολόκληρου του φακέλου
+t-5120ca98 = Λήψη ολόκληρου του φακέλου
+
+# pt: Baixar o álbum (a pasta inteira)
+# tr: Λήψη του άλμπουμ (ολόκληρος ο φάκελος)
+t-b0ac0168 = Λήψη του άλμπουμ (ολόκληρος ο φάκελος)
+
+# pt: Baixar “{nome}”
+# tr: Λήψη του «{nome}»
+t-735447ac = Λήψη του «{ $nome }»
+
+# pt: Baixe arquivos ou pastas inteiras na busca ou nos arquivos de um usuário.
+# tr: Κατεβάστε αρχεία ή ολόκληρους φακέλους από την αναζήτηση ή από τα αρχεία ενός χρήστη.
+t-13f97c22 = Κατεβάστε αρχεία ή ολόκληρους φακέλους από την αναζήτηση ή από τα αρχεία ενός χρήστη.
+
+# pt: Banido
+# tr: Αποκλεισμένος
+t-3c00a53c = Αποκλεισμένος
+
+# pt: Banir: não baixa mais de você
+# tr: Αποκλεισμός: δεν μπορεί πια να κατεβάζει από εσάς
+t-8e84e8a1 = Αποκλεισμός: δεν μπορεί πια να κατεβάζει από εσάς
+
+# pt: Buscar agora
+# tr: Αναζήτηση τώρα
+t-d1063635 = Αναζήτηση τώρα
+
+# pt: Buscar de novo
+# tr: Αναζήτηση ξανά
+t-76075e88 = Αναζήτηση ξανά
+
+# pt: Buscar música
+# tr: Αναζήτηση μουσικής
+t-0b52327f = Αναζήτηση μουσικής
+
+# pt: Buscar nos arquivos
+# tr: Αναζήτηση στα αρχεία
+t-5f0954c7 = Αναζήτηση στα αρχεία
+
+# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
+# tr: Κάθε στοιχείο αναζητείται μόνο του, ένα κάθε {m} λεπτά, εναλλάξ. Τα νέα ευρήματα ανοίγουν καρτέλα και σας ειδοποιούν.
+t-d4f9b4cc = Κάθε στοιχείο αναζητείται μόνο του, ένα κάθε { $m } λεπτά, εναλλάξ. Τα νέα ευρήματα ανοίγουν καρτέλα και σας ειδοποιούν.
+
+# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.
+# tr: Κάθε στοιχείο αναζητείται μόνο του, ένα τη φορά, όσο το Soulseek είναι συνδεδεμένο. Τα νέα ευρήματα ανοίγουν καρτέλα και σας ειδοποιούν.
+t-bb6c1d6e = Κάθε στοιχείο αναζητείται μόνο του, ένα τη φορά, όσο το Soulseek είναι συνδεδεμένο. Τα νέα ευρήματα ανοίγουν καρτέλα και σας ειδοποιούν.
+
+# pt: Cada usuário responde quando pode; os primeiros resultados costumam chegar em segundos.
+# tr: Κάθε χρήστης απαντά όταν μπορεί· τα πρώτα αποτελέσματα συνήθως φτάνουν σε δευτερόλεπτα.
+t-09d6ad05 = Κάθε χρήστης απαντά όταν μπορεί· τα πρώτα αποτελέσματα συνήθως φτάνουν σε δευτερόλεπτα.
+
+# pt: Cancelar o envio
+# tr: Ακύρωση της αποστολής
+t-ade5397e = Ακύρωση της αποστολής
+
+# pt: Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video.
+# tr: Με και Χωρίς: λέξεις ή κανονική έκφραση. Αριθμοί: >, >=, <, <=, = και !, πολλά μαζί. Μέγεθος σε k, m, g (χωρίς μονάδα: MiB). Διάρκεια σε m:ss. Χώρα: κωδικοί, το !XX αφαιρεί. Τύπος: επεκτάσεις ή audio, image, video.
+t-902552be = Με και Χωρίς: λέξεις ή κανονική έκφραση. Αριθμοί: >, >=, <, <=, = και !, πολλά μαζί. Μέγεθος σε k, m, g (χωρίς μονάδα: MiB). Διάρκεια σε m:ss. Χώρα: κωδικοί, το !XX αφαιρεί. Τύπος: επεκτάσεις ή audio, image, video.
+
+# pt: Compartilhando {a0} em {a1}
+# tr: Κοινή χρήση {a0} στο {a1}
+t-c679416f = Κοινή χρήση { $a0 } στο { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Κοινή χρήση φακέλου
+t-ae8e47e7 = Κοινή χρήση φακέλου
+
+# pt: Compartilhar é o combinado
+# tr: Η κοινή χρήση είναι η συμφωνία
+t-b7a21af6 = Η κοινή χρήση είναι η συμφωνία
+
+# pt: Concluídos saem sozinhos
+# tr: Τα ολοκληρωμένα αφαιρούνται μόνα τους
+t-8d6eb2de = Τα ολοκληρωμένα αφαιρούνται μόνα τους
+
+# pt: Conectado
+# tr: Συνδεδεμένο
+t-09fa5f7d = Συνδεδεμένο
+
+# pt: Conectado · privilegiado
+# tr: Συνδεδεμένο · προνομιούχο
+t-9f045b3f = Συνδεδεμένο · προνομιούχο
+
+# pt: Conectar ao abrir o app
+# tr: Σύνδεση όταν ανοίγει η εφαρμογή
+t-1fdc89c4 = Σύνδεση όταν ανοίγει η εφαρμογή
+
+# pt: Conecte ao Soulseek para ver usuários
+# tr: Συνδεθείτε στο Soulseek για να δείτε χρήστες
+t-445fcb5e = Συνδεθείτε στο Soulseek για να δείτε χρήστες
+
+# pt: Confiáveis
+# tr: Αξιόπιστοι
+t-a2372d8b = Αξιόπιστοι
+
+# pt: Conta
+# tr: Λογαριασμός
+t-011c7b44 = Λογαριασμός
+
+# pt: Conversar em particular
+# tr: Ιδιωτική συνομιλία
+t-641ce4a3 = Ιδιωτική συνομιλία
+
+# pt: Deixar de ignorar
+# tr: Κατάργηση αγνόησης
+t-f55dea07 = Κατάργηση αγνόησης
+
+# pt: Desbanir
+# tr: Άρση αποκλεισμού
+t-dab86653 = Άρση αποκλεισμού
+
+# pt: Desconectar
+# tr: Αποσύνδεση
+t-880d013c = Αποσύνδεση
+
+# pt: Entra no Soulseek sozinho quando o Audiophile abre
+# tr: Συνδέεται μόνο του στο Soulseek όταν ανοίγει το Audiophile
+t-028b1858 = Συνδέεται μόνο του στο Soulseek όταν ανοίγει το Audiophile
+
+# pt: Entrar
+# tr: Σύνδεση
+t-135d2dab = Σύνδεση
+
+# pt: Entrar no Soulseek
+# tr: Σύνδεση στο Soulseek
+t-605bc389 = Σύνδεση στο Soulseek
+
+# pt: Entre no Soulseek
+# tr: Συνδεθείτε στο Soulseek
+t-61dd763d = Συνδεθείτε στο Soulseek
+
+# pt: Envios ao mesmo tempo
+# tr: Ταυτόχρονες αποστολές
+t-948ac3d3 = Ταυτόχρονες αποστολές
+
+# pt: Escolha um nome livre e uma senha: o Soulseek cria a conta no primeiro login.
+# tr: Επιλέξτε ένα ελεύθερο όνομα και έναν κωδικό: το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση.
+t-d9d5367a = Επιλέξτε ένα ελεύθερο όνομα και έναν κωδικό: το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση.
+
+# pt: Escolha uma pasta
+# tr: Επιλέξτε έναν φάκελο
+t-7693467c = Επιλέξτε έναν φάκελο
+
+# pt: Escreva o nome de um usuário, ou toque na pasta de um resultado de busca para abrir os arquivos de quem tem.
+# tr: Γράψτε το όνομα ενός χρήστη ή πατήστε τον φάκελο ενός αποτελέσματος αναζήτησης για να ανοίξετε τα αρχεία αυτού που το έχει.
+t-51846bbe = Γράψτε το όνομα ενός χρήστη ή πατήστε τον φάκελο ενός αποτελέσματος αναζήτησης για να ανοίξετε τα αρχεία αυτού που το έχει.
+
+# pt: Esta pasta não tem arquivos
+# tr: Αυτός ο φάκελος δεν έχει αρχεία
+t-db1fe100 = Αυτός ο φάκελος δεν έχει αρχεία
+
+# pt: Este usuário não compartilha nenhum arquivo.
+# tr: Αυτός ο χρήστης δεν μοιράζεται κανένα αρχείο.
+t-0e098774 = Αυτός ο χρήστης δεν μοιράζεται κανένα αρχείο.
+
+# pt: Falhou; veja em Downloads
+# tr: Απέτυχε· δείτε στις Λήψεις
+t-7a752972 = Απέτυχε· δείτε στις Λήψεις
+
+# pt: Fechar esta busca
+# tr: Κλείσιμο αυτής της αναζήτησης
+t-7f2e1b61 = Κλείσιμο αυτής της αναζήτησης
+
+# pt: Ficar ausente
+# tr: Ένδειξη απουσίας
+t-5a11d7b5 = Ένδειξη απουσίας
+
+# pt: Filtros
+# tr: Φίλτρα
+t-9b249e18 = Φίλτρα
+
+# pt: Filtros · {n_av}
+# tr: Φίλτρα · {n_av}
+t-258248e1 = Φίλτρα · { $n_av }
+
+# pt: Guardado {a0} · ainda não buscado nesta sessão
+# tr: Αποθηκεύτηκε {a0} · δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
+t-47af71ad = Αποθηκεύτηκε { $a0 } · δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
+
+# pt: Guardado {a0} · {a1} na última busca
+# tr: Αποθηκεύτηκε {a0} · {a1} στην τελευταία αναζήτηση
+t-d883979d = Αποθηκεύτηκε { $a0 } · { $a1 } στην τελευταία αναζήτηση
+
+# pt: Guardar
+# tr: Αποθήκευση
+t-291705dd = Αποθήκευση
+
+# pt: Guardar na wishlist: buscada sozinha de tempos em tempos
+# tr: Αποθήκευση στη wishlist: αναζητείται αυτόματα κάθε τόσο
+t-effff663 = Αποθήκευση στη wishlist: αναζητείται αυτόματα κάθε τόσο
+
+# pt: Guarde o que você procura e não acha: o app busca sozinho e avisa quando aparecer. A estrela numa busca aberta também guarda.
+# tr: Αποθηκεύστε ό,τι ψάχνετε και δεν βρίσκετε: η εφαρμογή αναζητά μόνη της και σας ειδοποιεί όταν εμφανιστεί. Το αστέρι σε μια ανοιχτή αναζήτηση την αποθηκεύει επίσης.
+t-6cf9cfdf = Αποθηκεύστε ό,τι ψάχνετε και δεν βρίσκετε: η εφαρμογή αναζητά μόνη της και σας ειδοποιεί όταν εμφανιστεί. Το αστέρι σε μια ανοιχτή αναζήτηση την αποθηκεύει επίσης.
+
+# pt: Ignorado
+# tr: Αγνοείται
+t-2dfb5fda = Αγνοείται
+
+# pt: Ignorado e banido
+# tr: Αγνοείται και αποκλείεται
+t-1d83efce = Αγνοείται και αποκλείεται
+
+# pt: Ignorar: mensagens e buscas dele somem
+# tr: Αγνόηση: τα μηνύματα και οι αναζητήσεις του εξαφανίζονται
+t-a3c77409 = Αγνόηση: τα μηνύματα και οι αναζητήσεις του εξαφανίζονται
+
+# pt: Já baixado
+# tr: Έχει ήδη κατέβει
+t-7231e56f = Έχει ήδη κατέβει
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Ανάγνωση των κοινόχρηστων φακέλων…
+t-b031d77b = Ανάγνωση των κοινόχρηστων φακέλων…
+
+# pt: Lendo as pastas…
+# tr: Ανάγνωση των φακέλων…
+t-8ad66f5f = Ανάγνωση των φακέλων…
+
+# pt: Ler de novo
+# tr: Ανάγνωση ξανά
+t-2e9317c5 = Ανάγνωση ξανά
+
+# pt: Limite total
+# tr: Συνολικό όριο
+t-a9d95519 = Συνολικό όριο
+
+# pt: Limpar terminados
+# tr: Εκκαθάριση ολοκληρωμένων
+t-2891d53e = Εκκαθάριση ολοκληρωμένων
+
+# pt: Listas grandes demoram; a conexão continua aberta.
+# tr: Οι μεγάλες λίστες αργούν· η σύνδεση μένει ανοιχτή.
+t-7c4324b2 = Οι μεγάλες λίστες αργούν· η σύνδεση μένει ανοιχτή.
+
+# pt: Mostrar pastas restritas trancadas
+# tr: Εμφάνιση κλειδωμένων περιορισμένων φακέλων
+t-433eb87b = Εμφάνιση κλειδωμένων περιορισμένων φακέλων
+
+# pt: NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta
+# tr: NAT-PMP ή UPnP· χωρίς ανοιχτή θύρα, μιλάτε μόνο με όσους έχουν ανοιχτή τη δική τους
+t-2ea6ae06 = NAT-PMP ή UPnP· χωρίς ανοιχτή θύρα, μιλάτε μόνο με όσους έχουν ανοιχτή τη δική τους
+
+# pt: Nada com esse filtro
+# tr: Τίποτα με αυτό το φίλτρο
+t-5b25e48c = Τίποτα με αυτό το φίλτρο
+
+# pt: Nada compartilhado
+# tr: Τίποτα κοινόχρηστο
+t-209a372c = Τίποτα κοινόχρηστο
+
+# pt: Nada compartilhado ainda
+# tr: Τίποτα κοινόχρηστο ακόμα
+t-5e58d253 = Τίποτα κοινόχρηστο ακόμα
+
+# pt: Nada compartilhado ainda; quem compartilha costuma ser atendido primeiro
+# tr: Τίποτα κοινόχρηστο ακόμα· όσοι μοιράζονται συνήθως εξυπηρετούνται πρώτοι
+t-04f1f5ff = Τίποτα κοινόχρηστο ακόμα· όσοι μοιράζονται συνήθως εξυπηρετούνται πρώτοι
+
+# pt: Nada na wishlist ainda
+# tr: Τίποτα στη wishlist ακόμα
+t-2bfead34 = Τίποτα στη wishlist ακόμα
+
+# pt: Nada terminado para limpar
+# tr: Δεν υπάρχει τίποτα ολοκληρωμένο για εκκαθάριση
+t-633cbe39 = Δεν υπάρχει τίποτα ολοκληρωμένο για εκκαθάριση
+
+# pt: Nenhum download
+# tr: Καμία λήψη
+t-94a8f440 = Καμία λήψη
+
+# pt: Nenhuma conta. Um nome livre e uma senha criam a conta no primeiro login.
+# tr: Κανένας λογαριασμός. Ένα ελεύθερο όνομα και ένας κωδικός δημιουργούν τον λογαριασμό στην πρώτη σύνδεση.
+t-633a86c7 = Κανένας λογαριασμός. Ένα ελεύθερο όνομα και ένας κωδικός δημιουργούν τον λογαριασμό στην πρώτη σύνδεση.
+
+# pt: Ninguém baixando de você agora
+# tr: Κανείς δεν κατεβάζει από εσάς αυτή τη στιγμή
+t-30bd8e25 = Κανείς δεν κατεβάζει από εσάς αυτή τη στιγμή
+
+# pt: Ninguém respondeu
+# tr: Κανείς δεν απάντησε
+t-2c3099a2 = Κανείς δεν απάντησε
+
+# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
+# tr: Νέο όνομα; Το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση. Χρησιμοποιήστε έναν κωδικό μόνο για εδώ: μένει αποθηκευμένος σε αυτόν τον υπολογιστή.
+t-45cf6b5e = Νέο όνομα; Το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση. Χρησιμοποιήστε έναν κωδικό μόνο για εδώ: μένει αποθηκευμένος σε αυτόν τον υπολογιστή.
+
+# pt: Num arquivo à parte, fora da configuração e dos registros.
+# tr: Σε ξεχωριστό αρχείο, εκτός των ρυθμίσεων και των αρχείων καταγραφής.
+t-4a07c634 = Σε ξεχωριστό αρχείο, εκτός των ρυθμίσεων και των αρχείων καταγραφής.
+
+# pt: Não deu para ver os arquivos
+# tr: Δεν ήταν δυνατή η προβολή των αρχείων
+t-edf33b7b = Δεν ήταν δυνατή η προβολή των αρχείων
+
+# pt: Os arquivos dela aparecem aqui.
+# tr: Τα αρχεία του εμφανίζονται εδώ.
+t-21f6017b = Τα αρχεία του εμφανίζονται εδώ.
+
+# pt: Os arquivos ficam na pasta; só a lista fica mais curta
+# tr: Τα αρχεία μένουν στον φάκελο· μικραίνει μόνο η λίστα
+t-6a9184f1 = Τα αρχεία μένουν στον φάκελο· μικραίνει μόνο η λίστα
+
+# pt: Os números aparecem quando o Soulseek liga
+# tr: Οι αριθμοί εμφανίζονται όταν συνδεθεί το Soulseek
+t-2f1d40cd = Οι αριθμοί εμφανίζονται όταν συνδεθεί το Soulseek
+
+# pt: Os resultados continuam aqui; afrouxe o filtro ou desligue as fichas.
+# tr: Τα αποτελέσματα είναι ακόμα εδώ· χαλαρώστε το φίλτρο ή απενεργοποιήστε τις καρτέλες.
+t-c5db5b8b = Τα αποτελέσματα είναι ακόμα εδώ· χαλαρώστε το φίλτρο ή απενεργοποιήστε τις καρτέλες.
+
+# pt: Outra pasta para todos verem
+# tr: Άλλος ένας φάκελος για να τον βλέπουν όλοι
+t-04583827 = Άλλος ένας φάκελος για να τον βλέπουν όλοι
+
+# pt: Outros encontram seus arquivos quando buscam
+# tr: Οι άλλοι βρίσκουν τα αρχεία σας όταν αναζητούν
+t-3b05b741 = Οι άλλοι βρίσκουν τα αρχεία σας όταν αναζητούν
+
+# pt: Parar de compartilhar
+# tr: Διακοπή κοινής χρήσης
+t-d0cc202e = Διακοπή κοινής χρήσης
+
+# pt: Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado.
+# tr: Περιορισμένος φάκελος: ο χρήστης τον μοιράζεται μόνο με φίλους· το αίτημα μπορεί να απορριφθεί.
+t-d645488f = Περιορισμένος φάκελος: ο χρήστης τον μοιράζεται μόνο με φίλους· το αίτημα μπορεί να απορριφθεί.
+
+# pt: Pasta sem arquivos
+# tr: Φάκελος χωρίς αρχεία
+t-338941d5 = Φάκελος χωρίς αρχεία
+
+# pt: Pausar tudo
+# tr: Παύση όλων
+t-d52a6991 = Παύση όλων
+
+# pt: Pedidos de amigos são atendidos antes
+# tr: Τα αιτήματα των φίλων εξυπηρετούνται πρώτα
+t-7c2d3c88 = Τα αιτήματα των φίλων εξυπηρετούνται πρώτα
+
+# pt: Pedindo a lista de arquivos…
+# tr: Αίτημα για τη λίστα αρχείων…
+t-c3eaaafb = Αίτημα για τη λίστα αρχείων…
+
+# pt: Pedindo o perfil…
+# tr: Αίτημα για το προφίλ…
+t-d89ef59b = Αίτημα για το προφίλ…
+
+# pt: Pedir lista e perfil de novo
+# tr: Νέο αίτημα για λίστα και προφίλ
+t-2fc6573c = Νέο αίτημα για λίστα και προφίλ
+
+# pt: Perguntando à rede…
+# tr: Ερώτηση στο δίκτυο…
+t-72954b01 = Ερώτηση στο δίκτυο…
+
+# pt: Porta de escuta
+# tr: Θύρα ακρόασης
+t-3749a5e3 = Θύρα ακρόασης
+
+# pt: Privado: o dono só libera para amigos dele
+# tr: Ιδιωτικό: ο κάτοχος το μοιράζεται μόνο με τους φίλους του
+t-f5504821 = Ιδιωτικό: ο κάτοχος το μοιράζεται μόνο με τους φίλους του
+
+# pt: QUALIDADE
+# tr: ΠΟΙΟΤΗΤΑ
+t-13f2e7d1 = ΠΟΙΟΤΗΤΑ
+
+# pt: Quando alguém pedir um arquivo das suas pastas compartilhadas, o envio aparece aqui.
+# tr: Όταν κάποιος ζητήσει ένα αρχείο από τους κοινόχρηστους φακέλους σας, η αποστολή εμφανίζεται εδώ.
+t-f21ff1b7 = Όταν κάποιος ζητήσει ένα αρχείο από τους κοινόχρηστους φακέλους σας, η αποστολή εμφανίζεται εδώ.
+
+# pt: Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek.
+# tr: Όσοι μοιράζονται λαμβάνουν περισσότερα. Οι φάκελοι βρίσκονται στις ρυθμίσεις του Soulseek.
+t-2a2a3d09 = Όσοι μοιράζονται λαμβάνουν περισσότερα. Οι φάκελοι βρίσκονται στις ρυθμίσεις του Soulseek.
+
+# pt: Quem não é amigo vê que existem, mas não consegue baixar
+# tr: Όσοι δεν είναι φίλοι βλέπουν ότι υπάρχουν, αλλά δεν μπορούν να κατεβάσουν
+t-7cde291c = Όσοι δεν είναι φίλοι βλέπουν ότι υπάρχουν, αλλά δεν μπορούν να κατεβάσουν
+
+# pt: Rede
+# tr: Δίκτυο
+t-7a12ef5b = Δίκτυο
+
+# pt: Responder a buscas
+# tr: Απάντηση σε αναζητήσεις
+t-9ebbd88d = Απάντηση σε αναζητήσεις
+
+# pt: Retomar
+# tr: Συνέχιση
+t-872e8f6f = Συνέχιση
+
+# pt: Sem descrição.
+# tr: Χωρίς περιγραφή.
+t-c5839c79 = Χωρίς περιγραφή.
+
+# pt: Sem perda
+# tr: Χωρίς απώλειες
+t-6091a100 = Χωρίς απώλειες
+
+# pt: Sem perfil: {m}
+# tr: Χωρίς προφίλ: {m}
+t-1714cd97 = Χωρίς προφίλ: { $m }
+
+# pt: Separa o que veio de cada pessoa
+# tr: Κρατά ξεχωριστά όσα ήρθαν από κάθε άτομο
+t-c01d6e23 = Κρατά ξεχωριστά όσα ήρθαν από κάθε άτομο
+
+# pt: Status chegando…
+# tr: Η κατάσταση φτάνει…
+t-f21769a8 = Η κατάσταση φτάνει…
+
+# pt: Só tem subpastas; escolha uma na lista.
+# tr: Έχει μόνο υποφακέλους· επιλέξτε έναν από τη λίστα.
+t-c8df4b11 = Έχει μόνο υποφακέλους· επιλέξτε έναν από τη λίστα.
+
+# pt: TAMANHO
+# tr: ΜΕΓΕΘΟΣ
+t-ff7293fb = ΜΕΓΕΘΟΣ
+
+# pt: TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador
+# tr: TCP {porta} · {estado_porta}. Η δοκιμή ανοίγει τη σελίδα του Soulseek στο πρόγραμμα περιήγησης
+t-8338f7b6 = TCP { $porta } · { $estado_porta }. Η δοκιμή ανοίγει τη σελίδα του Soulseek στο πρόγραμμα περιήγησης
+
+# pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
+# tr: Δοκιμάστε λιγότερες λέξεις, άλλη ορθογραφία ή χωρίς το έτος. Μπορεί να φτάσουν ακόμα καθυστερημένες απαντήσεις.
+t-18b6b74c = Δοκιμάστε λιγότερες λέξεις, άλλη ορθογραφία ή χωρίς το έτος. Μπορεί να φτάσουν ακόμα καθυστερημένες απαντήσεις.
+
+# pt: Tente outro nome de arquivo ou usuário.
+# tr: Δοκιμάστε άλλο όνομα αρχείου ή χρήστη.
+t-2c7a0662 = Δοκιμάστε άλλο όνομα αρχείου ή χρήστη.
+
+# pt: Testar
+# tr: Δοκιμή
+t-282d443a = Δοκιμή
+
+# pt: Tirar da lista
+# tr: Αφαίρεση από τη λίστα
+t-fef79ebd = Αφαίρεση από τη λίστα
+
+# pt: Tirar da lista ao concluir
+# tr: Αφαίρεση από τη λίστα όταν ολοκληρωθεί
+t-c8547b7c = Αφαίρεση από τη λίστα όταν ολοκληρωθεί
+
+# pt: Tirar da wishlist
+# tr: Αφαίρεση από τη wishlist
+t-8e21801d = Αφαίρεση από τη wishlist
+
+# pt: Tirar envios terminados da lista
+# tr: Αφαίρεση των ολοκληρωμένων αποστολών από τη λίστα
+t-9b32d477 = Αφαίρεση των ολοκληρωμένων αποστολών από τη λίστα
+
+# pt: USUÁRIO
+# tr: ΧΡΗΣΤΗΣ
+t-d06b6812 = ΧΡΗΣΤΗΣ
+
+# pt: Um por pessoa; o resto espera na fila
+# tr: Μία ανά άτομο· οι υπόλοιπες περιμένουν στην ουρά
+t-3c8520ad = Μία ανά άτομο· οι υπόλοιπες περιμένουν στην ουρά
+
+# pt: Uma conta, sem cadastro
+# tr: Ένας λογαριασμός, χωρίς εγγραφή
+t-13851f13 = Ένας λογαριασμός, χωρίς εγγραφή
+
+# pt: Uma pasta por usuário
+# tr: Ένας φάκελος ανά χρήστη
+t-4a9a0cd7 = Ένας φάκελος ανά χρήστη
+
+# pt: Usar em toda busca
+# tr: Χρήση σε κάθε αναζήτηση
+t-88d7f350 = Χρήση σε κάθε αναζήτηση
+
+# pt: Usuário
+# tr: Χρήστης
+t-dfc329d2 = Χρήστης
+
+# pt: Vaga livre
+# tr: Ελεύθερη θέση
+t-176e271e = Ελεύθερη θέση
+
+# pt: Vagas · livre agora
+# tr: Θέσεις · ελεύθερες τώρα
+t-402405ee = Θέσεις · ελεύθερες τώρα
+
+# pt: Vagas · {a0} na fila
+# tr: Θέσεις · {a0} στην ουρά
+t-80ad7522 = Θέσεις · { $a0 } στην ουρά
+
+# pt: Veja o que alguém compartilha
+# tr: Δείτε τι μοιράζεται κάποιος
+t-b5f828bb = Δείτε τι μοιράζεται κάποιος
+
+# pt: Velocidade
+# tr: Ταχύτητα
+t-ec4bf97d = Ταχύτητα
+
+# pt: Velocidade dos downloads
+# tr: Ταχύτητα λήψεων
+t-9ba17aa2 = Ταχύτητα λήψεων
+
+# pt: Velocidade dos envios
+# tr: Ταχύτητα αποστολών
+t-011e2925 = Ταχύτητα αποστολών
+
+# pt: Ver os arquivos de {menu_usuario}
+# tr: Δείτε τα αρχεία του/της {menu_usuario}
+t-1261cbc1 = Δείτε τα αρχεία του/της { $menu_usuario }
+
+# pt: Ver os arquivos deste usuário
+# tr: Δείτε τα αρχεία αυτού του χρήστη
+t-444863f2 = Δείτε τα αρχεία αυτού του χρήστη
+
+# pt: Voltar a ficar disponível
+# tr: Να είμαι ξανά διαθέσιμος
+t-165edfef = Να είμαι ξανά διαθέσιμος
+
+# pt: Wishlist · {n_desejos}
+# tr: Wishlist · {n_desejos}
+t-f8fcd237 = Wishlist · { $n_desejos }
+
+# pt: aberta no roteador ({m})
+# tr: ανοιχτή στον router ({m})
+t-c24ec3d9 = ανοιχτή στον router ({ $m })
+
+# pt: abertura automática desligada
+# tr: αυτόματο άνοιγμα απενεργοποιημένο
+t-a87d4f92 = αυτόματο άνοιγμα απενεργοποιημένο
+
+# pt: abre no roteador ao conectar
+# tr: ανοίγει στον router κατά τη σύνδεση
+t-26504d65 = ανοίγει στον router κατά τη σύνδεση
+
+# pt: busque, baixe e compartilhe música com quem gosta do mesmo
+# tr: αναζητήστε, κατεβάστε και μοιραστείτε μουσική με όσους αγαπούν το ίδιο
+t-b045bc25 = αναζητήστε, κατεβάστε και μοιραστείτε μουσική με όσους αγαπούν το ίδιο
+
+# pt: casa o fim da palavra
+# tr: ταιριάζει με το τέλος της λέξης
+t-eaf44410 = ταιριάζει με το τέλος της λέξης
+
+# pt: fila {fila} · {a0}
+# tr: ουρά {fila} · {a0}
+t-ddd11c0d = ουρά { $fila } · { $a0 }
+
+# pt: frase exata
+# tr: ακριβής φράση
+t-116ed90f = ακριβής φράση
+
+# pt: o roteador não abriu: {e}
+# tr: ο router δεν το άνοιξε: {e}
+t-1a486383 = ο router δεν το άνοιξε: { $e }
+
+# pt: resultado
+# tr: αποτέλεσμα
+t-93d429ca = αποτέλεσμα
+
+# pt: resultados
+# tr: αποτελέσματα
+t-6ffdae3b = αποτελέσματα
+
+# pt: só amigos de confiança veem
+# tr: το βλέπουν μόνο οι έμπιστοι φίλοι
+t-0e2f3519 = το βλέπουν μόνο οι έμπιστοι φίλοι
+
+# pt: só amigos veem
+# tr: το βλέπουν μόνο οι φίλοι
+t-915212c3 = το βλέπουν μόνο οι φίλοι
+
+# pt: tira o que tem a palavra
+# tr: αφαιρεί ό,τι έχει τη λέξη
+t-1d8bad2d = αφαιρεί ό,τι έχει τη λέξη
+
+# pt: todos veem
+# tr: το βλέπουν όλοι
+t-3d1d6a91 = το βλέπουν όλοι
+
+# pt: uma conta para buscar e compartilhar
+# tr: ένας λογαριασμός για αναζήτηση και κοινοποίηση
+t-1c170fb4 = ένας λογαριασμός για αναζήτηση και κοινοποίηση
+
+# pt: usuário
+# tr: χρήστης
+t-cc7f8b72 = χρήστης
+
+# pt: usuários
+# tr: χρήστες
+t-edc7d293 = χρήστες
+
+# pt: {a0} compartilhada, {quem}
+# tr: {a0} κοινοποιήθηκε, {quem}
+t-30d88ccb = { $a0 } κοινοποιήθηκε, { $quem }
+
+# pt: {a0} na última busca
+# tr: {a0} στην τελευταία αναζήτηση
+t-fab7eb4f = { $a0 } στην τελευταία αναζήτηση
+
+# pt: {a0} · senha guardada neste computador
+# tr: {a0} · ο κωδικός φυλάσσεται σε αυτόν τον υπολογιστή
+t-cd9b5cec = { $a0 } · ο κωδικός φυλάσσεται σε αυτόν τον υπολογιστή
+
+# pt: {arquivos} de {usuarios} em {pastas}
+# tr: {arquivos} από {usuarios} σε {pastas}
+t-a55af1c9 = { $arquivos } από { $usuarios } σε { $pastas }
+
+# pt: {feitos} terminados
+# tr: {feitos} ολοκληρωμένα
+t-e8d45733 = { $feitos } ολοκληρωμένα
+
+# pt: {fila} na fila
+# tr: {fila} στην ουρά
+t-d19e3902 = { $fila } στην ουρά
+
+# pt: {texto} · ausente
+# tr: {texto} · μακριά
+t-c123bd1f = { $texto } · μακριά
+
+# pt: 0 h
+# tr: 0 h
+t-ada3d32f = 0 h
+
+# pt: 1 h
+# tr: 1 h
+t-3f5aa514 = 1 h
+
+# pt: 10 GB
+# tr: 10 GB
+t-85c0aa89 = 10 GB
+
+# pt: 15 min
+# tr: 15 min
+t-f7ce4dcb = 15 min
+
+# pt: 150 KiB/s
+# tr: 150 KiB/s
+t-7a765bb5 = 150 KiB/s
+
+# pt: 18 h
+# tr: 18 h
+t-e29b4be4 = 18 h
+
+# pt: 2 GB
+# tr: 2 GB
+t-899e590e = 2 GB
+
+# pt: 2 MiB/s
+# tr: 2 MiB/s
+t-79a593cf = 2 MiB/s
+
+# pt: 25 KiB/s
+# tr: 25 KiB/s
+t-45f15bf0 = 25 KiB/s
+
+# pt: 30 min
+# tr: 30 min
+t-e1cd9076 = 30 min
+
+# pt: 5 min
+# tr: 5 min
+t-af91da8c = 5 min
+
+# pt: 50 GB
+# tr: 50 GB
+t-62c6f705 = 50 GB
+
+# pt: 50 KiB/s
+# tr: 50 KiB/s
+t-bdf292f0 = 50 KiB/s
+
+# pt: 500 KiB/s
+# tr: 500 KiB/s
+t-328f6ee0 = 500 KiB/s
+
+# pt: 500 MB
+# tr: 500 MB
+t-9980b9df = 500 MB
+
+# pt: Aceitar arquivos mandados
+# tr: Αποδοχή αρχείων που σας στέλνουν
+t-538fa569 = Αποδοχή αρχείων που σας στέλνουν
+
+# pt: Aceitar convites para salas privadas
+# tr: Αποδοχή προσκλήσεων σε ιδιωτικά δωμάτια
+t-b84ef7f7 = Αποδοχή προσκλήσεων σε ιδιωτικά δωμάτια
+
+# pt: Agora sairia: {a0}
+# tr: Θα έστελνε τώρα: {a0}
+t-6ebe4c6d = Θα έστελνε τώρα: { $a0 }
+
+# pt: Alguém pediu um arquivo seu
+# tr: Κάποιος ζήτησε ένα από τα αρχεία σας
+t-c2790066 = Κάποιος ζήτησε ένα από τα αρχεία σας
+
+# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
+# tr: Εκτός από το όνομά σας, αυτές οι λέξεις τονίζουν το μήνυμα και σας ειδοποιούν
+t-720e0f58 = Εκτός από το όνομά σας, αυτές οι λέξεις τονίζουν το μήνυμα και σας ειδοποιούν
+
+# pt: Amigos sem limite de velocidade
+# tr: Φίλοι χωρίς όριο ταχύτητας
+t-f30cbda1 = Φίλοι χωρίς όριο ταχύτητας
+
+# pt: Ao terminar um arquivo
+# tr: Όταν ολοκληρωθεί ένα αρχείο
+t-fbe13036 = Όταν ολοκληρωθεί ένα αρχείο
+
+# pt: Ao terminar uma pasta
+# tr: Όταν ολοκληρωθεί ένας φάκελος
+t-51a283cb = Όταν ολοκληρωθεί ένας φάκελος
+
+# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
+# tr: Εμφανίζεται σε όποιον ανοίγει το προφίλ σας. Το Enter ή η έξοδος από το πεδίο το αποθηκεύει
+t-f4fff26d = Εμφανίζεται σε όποιον ανοίγει το προφίλ σας. Το Enter ή η έξοδος από το πεδίο το αποθηκεύει
+
+# pt: Aparecem quando a busca está vazia
+# tr: Εμφανίζονται όταν η αναζήτηση είναι κενή
+t-3f3e7c79 = Εμφανίζονται όταν η αναζήτηση είναι κενή
+
+# pt: Arquivo baixado
+# tr: Αρχείο κατέβηκε
+t-18035256 = Αρχείο κατέβηκε
+
+# pt: Arquivos de fora dessa turma são recusados
+# tr: Τα αρχεία από εκτός αυτής της ομάδας απορρίπτονται
+t-5cf60df8 = Τα αρχεία από εκτός αυτής της ομάδας απορρίπτονται
+
+# pt: Arquivos novos aparecem para os outros sem você pedir
+# tr: Τα νέα αρχεία εμφανίζονται στους άλλους χωρίς να το ζητήσετε
+t-76c2a1b0 = Τα νέα αρχεία εμφανίζονται στους άλλους χωρίς να το ζητήσετε
+
+# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
+# tr: Τα αρχεία που ο κάτοχος μοιράζεται μόνο με τους φίλους του εμφανίζονται με λουκέτο
+t-b1744393 = Τα αρχεία που ο κάτοχος μοιράζεται μόνο με τους φίλους του εμφανίζονται με λουκέτο
+
+# pt: Arquivos que outras pessoas mandam para você
+# tr: Αρχεία που σας στέλνουν άλλοι
+t-5471f7cd = Αρχεία που σας στέλνουν άλλοι
+
+# pt: As que estavam abertas voltam no próximo login
+# tr: Όσα ήταν ανοιχτά επιστρέφουν στην επόμενη σύνδεση
+t-e4a51c95 = Όσα ήταν ανοιχτά επιστρέφουν στην επόμενη σύνδεση
+
+# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
+# tr: Μακριά επειδή έμεινε αδρανές· επανέρχεται μόνο του όταν αγγίξετε την εφαρμογή
+t-c7cd717c = Μακριά επειδή έμεινε αδρανές· επανέρχεται μόνο του όταν αγγίξετε την εφαρμογή
+
+# pt: Banda para novas vagas
+# tr: Εύρος ζώνης για νέες θέσεις
+t-f45fad58 = Εύρος ζώνης για νέες θέσεις
+
+# pt: Banido: não baixa de você
+# tr: Αποκλεισμένος: δεν κατεβάζει από εσάς
+t-5d3e47c2 = Αποκλεισμένος: δεν κατεβάζει από εσάς
+
+# pt: Banir
+# tr: Αποκλεισμός
+t-92d7eb7d = Αποκλεισμός
+
+# pt: Bloquear alguém
+# tr: Αποκλεισμός χρήστη
+t-2b065b3e = Αποκλεισμός χρήστη
+
+# pt: Bloquear países
+# tr: Αποκλεισμός χωρών
+t-132bde82 = Αποκλεισμός χωρών
+
+# pt: Busca
+# tr: Αναζήτηση
+t-316f413d = Αναζήτηση
+
+# pt: Buscas curtas demais
+# tr: Αναζητήσεις που είναι πολύ σύντομες
+t-5e701d21 = Αναζητήσεις που είναι πολύ σύντομες
+
+# pt: Buscas dos outros com menos letras que isto são ignoradas
+# tr: Οι αναζητήσεις άλλων με λιγότερα γράμματα από αυτό αγνοούνται
+t-82ea86ec = Οι αναζητήσεις άλλων με λιγότερα γράμματα από αυτό αγνοούνται
+
+# pt: Cada arquivo que termina
+# tr: Κάθε αρχείο που ολοκληρώνεται
+t-13e6c824 = Κάθε αρχείο που ολοκληρώνεται
+
+# pt: Cada download e envio terminado vira uma linha em transferencias.log
+# tr: Κάθε ολοκληρωμένη λήψη και αποστολή γίνεται γραμμή στο transferencias.log
+t-ed650a36 = Κάθε ολοκληρωμένη λήψη και αποστολή γίνεται γραμμή στο transferencias.log
+
+# pt: Contagem
+# tr: Πλήθος
+t-30d91d1b = Πλήθος
+
+# pt: Contando desde que o Soulseek foi ligado aqui
+# tr: Μετράει από τότε που ενεργοποιήθηκε το Soulseek εδώ
+t-bd77ea8f = Μετράει από τότε που ενεργοποιήθηκε το Soulseek εδώ
+
+# pt: Códigos ISO de duas letras, separados por vírgula
+# tr: Κωδικοί ISO δύο γραμμάτων, χωρισμένοι με κόμμα
+t-db2a844e = Κωδικοί ISO δύο γραμμάτων, χωρισμένοι με κόμμα
+
+# pt: De quantos começaram, e o tamanho
+# tr: Από πόσα ξεκίνησαν, και το μέγεθος
+t-b24322e0 = Από πόσα ξεκίνησαν, και το μέγεθος
+
+# pt: Depois de um tempo sem mexer no Audiophile
+# tr: Μετά από λίγη ώρα χωρίς αγγίγμα στο Audiophile
+t-ab2e7392 = Μετά από λίγη ώρα χωρίς αγγίγμα στο Audiophile
+
+# pt: Depois disso, os que chegam são descartados
+# tr: Μετά από αυτό, τα νέα απορρίπτονται
+t-71988370 = Μετά από αυτό, τα νέα απορρίπτονται
+
+# pt: Descrição
+# tr: Περιγραφή
+t-caf53706 = Περιγραφή
+
+# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
+# tr: Όταν είναι κλειστό, κάθε άτομο παίρνει ένα αρχείο τη φορά, εκ περιτροπής (δικαιότερο)
+t-4ea8a2e3 = Όταν είναι κλειστό, κάθε άτομο παίρνει ένα αρχείο τη φορά, εκ περιτροπής (δικαιότερο)
+
+# pt: Desligado, convites são recusados sem aviso
+# tr: Όταν είναι κλειστό, οι προσκλήσεις απορρίπτονται χωρίς ειδοποίηση
+t-d023da14 = Όταν είναι κλειστό, οι προσκλήσεις απορρίπτονται χωρίς ειδοποίηση
+
+# pt: Dizer o motivo a quem está banido
+# tr: Να λέγεται στους αποκλεισμένους ο λόγος
+t-18169970 = Να λέγεται στους αποκλεισμένους ο λόγος
+
+# pt: Downloads concluídos
+# tr: Ολοκληρωμένες λήψεις
+t-4df69c76 = Ολοκληρωμένες λήψεις
+
+# pt: Downloads no limite alternativo
+# tr: Λήψεις στο εναλλακτικό όριο
+t-abd817a8 = Λήψεις στο εναλλακτικό όριο
+
+# pt: Em inglês chega a mais gente
+# tr: Στα αγγλικά φτάνει σε περισσότερους
+t-468a7fd3 = Στα αγγλικά φτάνει σε περισσότερους
+
+# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
+# tr: Αντί για σταθερό αριθμό, ανοίγει θέσεις όσο η συνολική αποστολή είναι κάτω από την τιμή
+t-cf71fd43 = Αντί για σταθερό αριθμό, ανοίγει θέσεις όσο η συνολική αποστολή είναι κάτω από την τιμή
+
+# pt: Endereço e porta. Vale na próxima conexão
+# tr: Διεύθυνση και θύρα. Ισχύει στην επόμενη σύνδεση
+t-3f73580c = Διεύθυνση και θύρα. Ισχύει στην επόμενη σύνδεση
+
+# pt: Envio total abaixo disto abre mais uma vaga
+# tr: Συνολική αποστολή κάτω από αυτό ανοίγει μία ακόμη θέση
+t-1a5bddd3 = Συνολική αποστολή κάτω από αυτό ανοίγει μία ακόμη θέση
+
+# pt: Envios concluídos
+# tr: Ολοκληρωμένες αποστολές
+t-cf9ba9b1 = Ολοκληρωμένες αποστολές
+
+# pt: Envios no limite alternativo
+# tr: Αποστολές στο εναλλακτικό όριο
+t-409b4773 = Αποστολές στο εναλλακτικό όριο
+
+# pt: Esconder
+# tr: Απόκρυψη
+t-90fbea62 = Απόκρυψη
+
+# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
+# tr: Γράψτε /np σε μια συνομιλία. $t τίτλος, $a καλλιτέχνης, $b άλμπουμ, $y έτος, $l διάρκεια
+t-cb31a5d2 = Γράψτε /np σε μια συνομιλία. $t τίτλος, $a καλλιτέχνης, $b άλμπουμ, $y έτος, $l διάρκεια
+
+# pt: Estatísticas
+# tr: Στατιστικά
+t-3ddc1dd5 = Στατιστικά
+
+# pt: Explicar o bloqueio por país
+# tr: Εξήγηση του αποκλεισμού χώρας
+t-5144e4bf = Εξήγηση του αποκλεισμού χώρας
+
+# pt: Ficar ausente sozinho
+# tr: Αυτόματη αποχώρηση
+t-1960b5e3 = Αυτόματη αποχώρηση
+
+# pt: Fila em ordem de chegada
+# tr: Ουρά με σειρά άφιξης
+t-b9b046c0 = Ουρά με σειρά άφιξης
+
+# pt: Fila por pessoa: arquivos
+# tr: Ουρά ανά άτομο: αρχεία
+t-e0404bd1 = Ουρά ανά άτομο: αρχεία
+
+# pt: Fila por pessoa: tamanho
+# tr: Ουρά ανά άτομο: μέγεθος
+t-9194478f = Ουρά ανά άτομο: μέγεθος
+
+# pt: Fora dessa turma, os pedidos são recusados com um aviso
+# tr: Εκτός αυτής της ομάδας, τα αιτήματα απορρίπτονται με ειδοποίηση
+t-5270c870 = Εκτός αυτής της ομάδας, τα αιτήματα απορρίπτονται με ειδοποίηση
+
+# pt: Gravar (Enter)
+# tr: Αποθήκευση (Enter)
+t-64da1301 = Αποθήκευση (Enter)
+
+# pt: Guardar as buscas recentes
+# tr: Διατήρηση πρόσφατων αναζητήσεων
+t-03f16e45 = Διατήρηση πρόσφατων αναζητήσεων
+
+# pt: Guardar as conversas privadas
+# tr: Διατήρηση ιδιωτικών συνομιλιών
+t-7404324b = Διατήρηση ιδιωτικών συνομιλιών
+
+# pt: Guardar as salas
+# tr: Διατήρηση δωματίων
+t-4e3bc08f = Διατήρηση δωματίων
+
+# pt: Histórico ao abrir uma conversa
+# tr: Ιστορικό κατά το άνοιγμα συνομιλίας
+t-9a43d676 = Ιστορικό κατά το άνοιγμα συνομιλίας
+
+# pt: Histórico ao abrir uma sala
+# tr: Ιστορικό κατά το άνοιγμα δωματίου
+t-095d8890 = Ιστορικό κατά το άνοιγμα δωματίου
+
+# pt: Hora da leitura
+# tr: Χρόνος ανάγνωσης
+t-37fd1b20 = Χρόνος ανάγνωσης
+
+# pt: IP local
+# tr: Τοπική IP
+t-59f1621f = Τοπική IP
+
+# pt: IPs bloqueados
+# tr: Αποκλεισμένες IP
+t-766af978 = Αποκλεισμένες IP
+
+# pt: IPs ignorados
+# tr: Αγνοούμενες IP
+t-fe484529 = Αγνοούμενες IP
+
+# pt: Ignorado: mensagens e buscas somem
+# tr: Αγνοημένος: τα μηνύματα και οι αναζητήσεις εξαφανίζονται
+t-116b2d1c = Αγνοημένος: τα μηνύματα και οι αναζητήσεις εξαφανίζονται
+
+# pt: Ignorar
+# tr: Αγνόηση
+t-39810ce7 = Αγνόηση
+
+# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
+# tr: Η αγνόηση κρύβει τα μηνύματα και τις αναζητήσεις του χρήστη· ο αποκλεισμός τον εμποδίζει να κατεβάζει από εσάς
+t-7ea04914 = Η αγνόηση κρύβει τα μηνύματα και τις αναζητήσεις του χρήστη· ο αποκλεισμός τον εμποδίζει να κατεβάζει από εσάς
+
+# pt: Imagem
+# tr: Εικόνα
+t-25ec69d5 = Εικόνα
+
+# pt: KiB/s, somando todos os downloads
+# tr: KiB/s, άθροισμα όλων των λήψεων
+t-71a10e7a = KiB/s, άθροισμα όλων των λήψεων
+
+# pt: KiB/s, somando todos os envios
+# tr: KiB/s, άθροισμα όλων των αποστολών
+t-7424dadd = KiB/s, άθροισμα όλων των αποστολών
+
+# pt: Ler as pastas todo dia
+# tr: Διάβασμα των φακέλων κάθε μέρα
+t-2329f1e6 = Διάβασμα των φακέλων κάθε μέρα
+
+# pt: Limite por envio
+# tr: Όριο ανά αποστολή
+t-17756815 = Όριο ανά αποστολή
+
+# pt: Linhas lidas do arquivo
+# tr: Γραμμές που διαβάστηκαν από το αρχείο
+t-81d2a6f1 = Γραμμές που διαβάστηκαν από το αρχείο
+
+# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
+# tr: Αποστέλλεται μία φορά σε κάθε άτομο που γράφει όσο είστε μακριά (κενό: καμία)
+t-8bf8535c = Αποστέλλεται μία φορά σε κάθε άτομο που γράφει όσο είστε μακριά (κενό: καμία)
+
+# pt: Mandado a quem tenta baixar
+# tr: Αποστέλλεται σε όποιον προσπαθεί να κατεβάσει
+t-4bed3671 = Αποστέλλεται σε όποιον προσπαθεί να κατεβάσει
+
+# pt: Mensagem privada
+# tr: Ιδιωτικό μήνυμα
+t-33b0d6d1 = Ιδιωτικό μήνυμα
+
+# pt: Mensagens e buscas destes IPs não chegam
+# tr: Μηνύματα και αναζητήσεις από αυτές τις IP δεν φτάνουν
+t-9842d302 = Μηνύματα και αναζητήσεις από αυτές τις IP δεν φτάνουν
+
+# pt: Mesmo com o aviso de mensagem desligado
+# tr: Ακόμη και με τις ειδοποιήσεις μηνυμάτων κλειστές
+t-8fe87518 = Ακόμη και με τις ειδοποιήσεις μηνυμάτων κλειστές
+
+# pt: Mostrar resultados privados
+# tr: Εμφάνιση ιδιωτικών αποτελεσμάτων
+t-fd3e6e93 = Εμφάνιση ιδιωτικών αποτελεσμάτων
+
+# pt: Motivo
+# tr: Αιτία
+t-8a089ae5 = Αιτία
+
+# pt: Motivo do bloqueio por país
+# tr: Αιτία του αποκλεισμού χώρας
+t-93e49f1b = Αιτία του αποκλεισμού χώρας
+
+# pt: Máximo de arquivos por resposta a uma busca dos outros
+# tr: Μέγιστος αριθμός αρχείων ανά απάντηση σε αναζητήσεις άλλων
+t-6342f190 = Μέγιστος αριθμός αρχείων ανά απάντηση σε αναζητήσεις άλλων
+
+# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
+# tr: Δεν υπάρχουν μοτίβα ακόμη: ενεργοποιήστε τα φίλτρα στις Λήψεις και γράψτε τα μοτίβα
+t-9d321dec = Δεν υπάρχουν μοτίβα ακόμη: ενεργοποιήστε τα φίλτρα στις Λήψεις και γράψτε τα μοτίβα
+
+# pt: Nenhuma conexão com estes IPs
+# tr: Καμία σύνδεση με αυτές τις IP
+t-d29cd4e6 = Καμία σύνδεση με αυτές τις IP
+
+# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
+# tr: Καμία. PNG, JPG, GIF ή WebP έως 4 MB
+t-b3b4e3e0 = Καμία. PNG, JPG, GIF ή WebP έως 4 MB
+
+# pt: Ninguém
+# tr: Κανείς
+t-5f16dcb5 = Κανείς
+
+# pt: No horário do computador
+# tr: Στην ώρα του υπολογιστή
+t-7e3129d6 = Στην ώρα του υπολογιστή
+
+# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Ονόματα που αφήνονται έξω· τα * και ? ταιριάζουν με οτιδήποτε, το τέλος σε \\ είναι φάκελος. Ισχύει στην επόμενη ανάγνωση φακέλων
+t-809ab41e = Ονόματα που αφήνονται έξω· τα * και ? ταιριάζουν με οτιδήποτε, το τέλος σε \ είναι φάκελος. Ισχύει στην επόμενη ανάγνωση φακέλων
+
+# pt: Notificações
+# tr: Ειδοποιήσεις
+t-48b74a06 = Ειδοποιήσεις
+
+# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
+# tr: Σε ένα αρχείο ανά άτομο, στον φάκελο δεδομένων (η μορφή του Nicotine+)
+t-bff69567 = Σε ένα αρχείο ανά άτομο, στον φάκελο δεδομένων (η μορφή του Nicotine+)
+
+# pt: Num arquivo por sala
+# tr: Σε ένα αρχείο ανά δωμάτιο
+t-03001780 = Σε ένα αρχείο ανά δωμάτιο
+
+# pt: Nunca
+# tr: Ποτέ
+t-d8464a9a = Ποτέ
+
+# pt: Não baixar certos arquivos
+# tr: Να μην κατεβάζονται ορισμένα αρχεία
+t-7e7358ff = Να μην κατεβάζονται ορισμένα αρχεία
+
+# pt: Não compartilhar
+# tr: Να μην κοινοποιούνται
+t-169febec = Να μην κοινοποιούνται
+
+# pt: O limite de envio não vale para eles
+# tr: Το όριο αποστολής δεν ισχύει γι' αυτούς
+t-645b84d6 = Το όριο αποστολής δεν ισχύει γι' αυτούς
+
+# pt: O limite vale para cada envio, não para a soma deles
+# tr: Το όριο ισχύει για κάθε αποστολή, όχι για το άθροισμά τους
+t-13888167 = Το όριο ισχύει για κάθε αποστολή, όχι για το άθροισμά τους
+
+# pt: O mesmo, com $ sendo a pasta
+# tr: Το ίδιο, με $ τον φάκελο
+t-edb64a21 = Το ίδιο, με $ τον φάκελο
+
+# pt: O total que uma pessoa pode deixar esperando
+# tr: Το σύνολο που μπορεί να αφήσει σε αναμονή ένα άτομο
+t-4d60094b = Το σύνολο που μπορεί να αφήσει σε αναμονή ένα άτομο
+
+# pt: Onde os downloads ficam enquanto não terminam
+# tr: Πού μένουν οι λήψεις μέχρι να ολοκληρωθούν
+t-66fd9d6d = Πού μένουν οι λήψεις μέχρι να ολοκληρωθούν
+
+# pt: Opções avançadas
+# tr: Προχωρημένες επιλογές
+t-6cec3dc3 = Προχωρημένες επιλογές
+
+# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
+# tr: Οι ειδοποιήσεις παρακάτω χτυπούν ένα κουδούνι όταν το Soulseek ή η Κοινότητα είναι μπροστά και η μουσική σταματημένη
+t-36b08b4a = Οι ειδοποιήσεις παρακάτω χτυπούν ένα κουδούνι όταν το Soulseek ή η Κοινότητα είναι μπροστά και η μουσική σταματημένη
+
+# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
+# tr: Οι άλλοι βλέπουν ότι λείπετε· τα μηνύματα παίρνουν την αυτόματη απάντηση
+t-2951e1aa = Οι άλλοι βλέπουν ότι λείπετε· τα μηνύματα παίρνουν την αυτόματη απάντηση
+
+# pt: Ou uma palavra vigiada
+# tr: Ή μια παρακολουθούμενη λέξη
+t-c169e4cc = Ή μια παρακολουθούμενη λέξη
+
+# pt: Outros podem mandar arquivos direto para a pasta de recebidos
+# tr: Άλλοι μπορούν να στέλνουν αρχεία απευθείας στον φάκελο εισερχομένων
+t-523ea5d3 = Άλλοι μπορούν να στέλνουν αρχεία απευθείας στον φάκελο εισερχομένων
+
+# pt: Padrões
+# tr: Μοτίβα
+t-55542a28 = Μοτίβα
+
+# pt: Padrões do filtro de download
+# tr: Μοτίβα φίλτρου λήψεων
+t-8f1f7d8c = Μοτίβα φίλτρου λήψεων
+
+# pt: Palavras vigiadas
+# tr: Παρακολουθούμενες λέξεις
+t-c02b26d7 = Παρακολουθούμενες λέξεις
+
+# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
+# tr: Για όσους έχουν περισσότερα από ένα δίκτυα (VPN, καλώδιο και Wi-Fi). Κενό: τα Windows επιλέγουν
+t-48487750 = Για όσους έχουν περισσότερα από ένα δίκτυα (VPN, καλώδιο και Wi-Fi). Κενό: τα Windows επιλέγουν
+
+# pt: Pasta dos incompletos
+# tr: Φάκελος ημιτελών
+t-e8b6d1a1 = Φάκελος ημιτελών
+
+# pt: Pasta dos recebidos
+# tr: Φάκελος εισερχομένων
+t-cf91974c = Φάκελος εισερχομένων
+
+# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
+# tr: Ολόκληροι φάκελοι φτάνουν χωρίς όσα ταιριάζουν με τα μοτίβα παρακάτω
+t-dc5f17b6 = Ολόκληροι φάκελοι φτάνουν χωρίς όσα ταιριάζουν με τα μοτίβα παρακάτω
+
+# pt: Países
+# tr: Χώρες
+t-fee89a43 = Χώρες
+
+# pt: Pedidos acima disto são recusados (amigos não têm limite)
+# tr: Αιτήματα πάνω από αυτό απορρίπτονται (οι φίλοι δεν έχουν όριο)
+t-bbddcabc = Αιτήματα πάνω από αυτό απορρίπτονται (οι φίλοι δεν έχουν όριο)
+
+# pt: Perfil
+# tr: Προφίλ
+t-f48bbe83 = Προφίλ
+
+# pt: Pessoas bloqueadas
+# tr: Αποκλεισμένα άτομα
+t-70f98b86 = Αποκλεισμένα άτομα
+
+# pt: Pode ser muita coisa em salas cheias
+# tr: Μπορεί να είναι πολλά σε γεμάτα δωμάτια
+t-3f3e07a1 = Μπορεί να είναι πολλά σε γεμάτα δωμάτια
+
+# pt: Portas de escuta
+# tr: Θύρες ακρόασης
+t-1af63008 = Θύρες ακρόασης
+
+# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
+# tr: Όταν το παράθυρο δεν είναι μπροστά· το κλικ στην ειδοποίηση ανοίγει τη συνομιλία
+t-da9f8dab = Όταν το παράθυρο δεν είναι μπροστά· το κλικ στην ειδοποίηση ανοίγει τη συνομιλία
+
+# pt: Quando a pasta inteira termina
+# tr: Όταν ολοκληρωθεί όλος ο φάκελος
+t-5c38e567 = Όταν ολοκληρωθεί όλος ο φάκελος
+
+# pt: Quando você não está olhando a conversa
+# tr: Όταν δεν βλέπετε τη συνομιλία
+t-6a711b46 = Όταν δεν βλέπετε τη συνομιλία
+
+# pt: Quem está num país bloqueado recebe o motivo abaixo
+# tr: Όσοι βρίσκονται σε αποκλεισμένη χώρα παίρνουν τον λόγο παρακάτω
+t-766b079c = Όσοι βρίσκονται σε αποκλεισμένη χώρα παίρνουν τον λόγο παρακάτω
+
+# pt: Quem pode baixar de você
+# tr: Ποιος μπορεί να κατεβάζει από εσάς
+t-27429782 = Ποιος μπορεί να κατεβάζει από εσάς
+
+# pt: Quem pode mandar
+# tr: Ποιος μπορεί να στέλνει
+t-4f3cc06c = Ποιος μπορεί να στέλνει
+
+# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
+# tr: Όποιος συνδέεται από χώρα της λίστας αντιμετωπίζεται ως αποκλεισμένος (με IP)
+t-364e9665 = Όποιος συνδέεται από χώρα της λίστας αντιμετωπίζεται ως αποκλεισμένος (με IP)
+
+# pt: Reabrir as conversas privadas
+# tr: Επαναφορά ιδιωτικών συνομιλιών
+t-54e90602 = Επαναφορά ιδιωτικών συνομιλιών
+
+# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
+# tr: Δίκτυο, εσωτερικοί φάκελοι, λίστες IP και εναλλακτικά όρια. Σχεδόν κανείς δεν χρειάζεται να αγγίξει αυτά
+t-aba9c9df = Δίκτυο, εσωτερικοί φάκελοι, λίστες IP και εναλλακτικά όρια. Σχεδόν κανείς δεν χρειάζεται να αγγίξει αυτά
+
+# pt: Registrar transferências
+# tr: Καταγραφή μεταφορών
+t-3e81d474 = Καταγραφή μεταφορών
+
+# pt: Resposta automática
+# tr: Αυτόματη απάντηση
+t-a46cca7f = Αυτόματη απάντηση
+
+# pt: Resultados guardados por busca
+# tr: Αποτελέσματα που κρατούνται ανά αναζήτηση
+t-266285ba = Αποτελέσματα που κρατούνται ανά αναζήτηση
+
+# pt: Resultados novos para um item guardado
+# tr: Νέα αποτελέσματα για αποθηκευμένο στοιχείο
+t-1d9c300e = Νέα αποτελέσματα για αποθηκευμένο στοιχείο
+
+# pt: Resultados que você manda
+# tr: Αποτελέσματα που στέλνετε
+t-e809f478 = Αποτελέσματα που στέλνετε
+
+# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
+# tr: Εκτελεί αυτό το πρόγραμμα· το $ γίνεται η διαδρομή του αρχείου. Χωρίς shell: μόνο το πρόγραμμα και τα ορίσματα
+t-a6d4c5e2 = Εκτελεί αυτό το πρόγραμμα· το $ γίνεται η διαδρομή του αρχείου. Χωρίς shell: μόνο το πρόγραμμα και τα ορίσματα
+
+# pt: Senão, o pedido só é recusado
+# tr: Αλλιώς, το αίτημα απλώς απορρίπτεται
+t-7d2e9f91 = Αλλιώς, το αίτημα απλώς απορρίπτεται
+
+# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
+# tr: Χωρισμένα με κόμμα· ολόκληρη λέξη, χωρίς διάκριση πεζών/κεφαλαίων
+t-a693d298 = Χωρισμένα με κόμμα· ολόκληρη λέξη, χωρίς διάκριση πεζών/κεφαλαίων
+
+# pt: Separados por vírgula; * casa qualquer coisa
+# tr: Χωρισμένα με κόμμα· το * ταιριάζει με οτιδήποτε
+t-d7f55ee7 = Χωρισμένα με κόμμα· το * ταιριάζει με οτιδήποτε
+
+# pt: Servidor
+# tr: Διακομιστής
+t-d97bf521 = Διακομιστής
+
+# pt: Seu nome numa mensagem privada
+# tr: Το όνομά σας σε ιδιωτικό μήνυμα
+t-e88739d8 = Το όνομά σας σε ιδιωτικό μήνυμα
+
+# pt: Seu nome numa sala
+# tr: Το όνομά σας σε δωμάτιο
+t-6bae180f = Το όνομά σας σε δωμάτιο
+
+# pt: Som nos avisos
+# tr: Ήχος στις ειδοποιήσεις
+t-0ee51557 = Ήχος στις ειδοποιήσεις
+
+# pt: Também no Windows
+# tr: Και στα Windows
+t-cf692d1a = Και στα Windows
+
+# pt: Tirar a imagem
+# tr: Αφαίρεση εικόνας
+t-0249de84 = Αφαίρεση εικόνας
+
+# pt: Tocando agora (/np)
+# tr: Παίζει τώρα (/np)
+t-2e565f85 = Παίζει τώρα (/np)
+
+# pt: Toda mensagem de sala
+# tr: Κάθε μήνυμα δωματίου
+t-2a78b290 = Κάθε μήνυμα δωματίου
+
+# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
+# tr: Αλλάζει τα όρια ταχύτητας με τα παρακάτω, για παράδειγμα όταν παίζετε παιχνίδια
+t-6c13be5d = Αλλάζει τα όρια ταχύτητας με τα παρακάτω, για παράδειγμα όταν παίζετε παιχνίδια
+
+# pt: Um envio novo entrou na fila
+# tr: Μια νέα αποστολή μπήκε στην ουρά
+t-34026df8 = Μια νέα αποστολή μπήκε στην ουρά
+
+# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
+# tr: Μία θύρα ή ένα εύρος· χρησιμοποιείται η πρώτη ελεύθερη. Ισχύει στην επόμενη σύνδεση
+t-32aa4c0b = Μία θύρα ή ένα εύρος· χρησιμοποιείται η πρώτη ελεύθερη. Ισχύει στην επόμενη σύνδεση
+
+# pt: Usar o limite alternativo
+# tr: Χρήση του εναλλακτικού ορίου
+t-5f0f85f2 = Χρήση του εναλλακτικού ορίου
+
+# pt: Vagas pela banda
+# tr: Θέσεις ανά εύρος ζώνης
+t-e2633ac5 = Θέσεις ανά εύρος ζώνης
+
+# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
+# tr: Κενό. Αποθηκεύστε μια αναζήτηση με το αστέρι για να εκτελείται μόνη της
+t-2416e2c3 = Κενό. Αποθηκεύστε μια αναζήτηση με το αστέρι για να εκτελείται μόνη της
+
+# pt: Vigiar palavras
+# tr: Παρακολούθηση λέξεων
+t-d41753a5 = Παρακολούθηση λέξεων
+
+# pt: Zeradas {a0}
+# tr: Επαναφορά {a0}
+t-dd91910a = Επαναφορά { $a0 }
+
+# pt: de {a0} · {a1}
+# tr: από {a0} · {a1}
+t-b05f42e6 = από { $a0 } · { $a1 }
+
+# pt: ignorar banir
+# tr: αγνόηση αποκλεισμός
+t-774603bd = αγνόηση αποκλεισμός
+
+# pt: item
+# tr: στοιχείο
+t-9f3833e6 = στοιχείο
+
+# pt: itens
+# tr: στοιχεία
+t-3276e860 = στοιχεία
+
+# pt: {a0}, um buscado a cada {intervalo} min
+# tr: {a0}, ένα αναζητείται κάθε {intervalo} λεπτά
+t-fd3014bf = { $a0 }, ένα αναζητείται κάθε { $intervalo } λεπτά
+
+# pt: {a0}; o intervalo chega do servidor ao conectar
+# tr: {a0}· το διάστημα έρχεται από τον διακομιστή κατά τη σύνδεση
+t-c95c6b26 = { $a0 }· το διάστημα έρχεται από τον διακομιστή κατά τη σύνδεση
+
+# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
+# tr: {ligados} από {a0} ενεργά· κλικ για ενεργοποίηση ή απενεργοποίηση χωρίς διαγραφή
+t-c207ea4e = { $ligados } από { $a0 } ενεργά· κλικ για ενεργοποίηση ή απενεργοποίηση χωρίς διαγραφή
+
+# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
+# tr: Το {nome} εξαφανίστηκε από τον δίσκο· κανείς δεν βλέπει εικόνα μέχρι να επιλέξετε άλλη
+t-c8ce2986 = Το { $nome } εξαφανίστηκε από τον δίσκο· κανείς δεν βλέπει εικόνα μέχρι να επιλέξετε άλλη
+
+# pt: {nome} · mandada a quem abre o seu perfil
+# tr: {nome} · στέλνεται σε όποιον ανοίγει το προφίλ σας
+t-e4e34df8 = { $nome } · στέλνεται σε όποιον ανοίγει το προφίλ σας
+
+# pt: Aberta
+# tr: Ανοιχτή
+t-33514fbe = Ανοιχτή
+
+# pt: Abrir conversa
+# tr: Άνοιγμα συνομιλίας
+t-b9cf77a8 = Άνοιγμα συνομιλίας
+
+# pt: Adicione do que gosta para receber recomendações.
+# tr: Προσθέστε όσα σας αρέσουν για να λαμβάνετε προτάσεις.
+t-a783a391 = Προσθέστε όσα σας αρέσουν για να λαμβάνετε προτάσεις.
+
+# pt: Amigos passam na frente da fila, podem ver as pastas de confiança e avisam quando entram.
+# tr: Οι φίλοι προσπερνούν την ουρά, βλέπουν τους έμπιστους φακέλους και ειδοποιούν όταν μπαίνουν online.
+t-e5f4c8f1 = Οι φίλοι προσπερνούν την ουρά, βλέπουν τους έμπιστους φακέλους και ειδοποιούν όταν μπαίνουν online.
+
+# pt: As mensagens desta sala aparecem aqui. Diga oi!
+# tr: Τα μηνύματα αυτού του δωματίου εμφανίζονται εδώ. Πείτε γεια!
+t-9f4a53c6 = Τα μηνύματα αυτού του δωματίου εμφανίζονται εδώ. Πείτε γεια!
+
+# pt: Avisa quando entra e sai
+# tr: Ειδοποιεί όταν μπαίνουν και βγαίνουν
+t-1bd2cad7 = Ειδοποιεί όταν μπαίνουν και βγαίνουν
+
+# pt: Avisar
+# tr: Ειδοποίηση
+t-4e42b051 = Ειδοποίηση
+
+# pt: Combina com
+# tr: Ταιριάζει με
+t-192ea183 = Ταιριάζει με
+
+# pt: Começo da conversa
+# tr: Αρχή της συνομιλίας
+t-0acb7430 = Αρχή της συνομιλίας
+
+# pt: Conecte ao Soulseek para ver e entrar nas salas.
+# tr: Συνδεθείτε στο Soulseek για να δείτε και να μπείτε σε δωμάτια.
+t-d3aec437 = Συνδεθείτε στο Soulseek για να δείτε και να μπείτε σε δωμάτια.
+
+# pt: Conecte ao Soulseek para ver recomendações.
+# tr: Συνδεθείτε στο Soulseek για να δείτε προτάσεις.
+t-f38a0bb0 = Συνδεθείτε στο Soulseek για να δείτε προτάσεις.
+
+# pt: Conecte para entrar nas salas.
+# tr: Συνδεθείτε για να μπείτε σε δωμάτια.
+t-5242bd74 = Συνδεθείτε για να μπείτε σε δωμάτια.
+
+# pt: Confiável
+# tr: Έμπιστος
+t-64357aa1 = Έμπιστος
+
+# pt: Conversar
+# tr: Συνομιλία
+t-d1f7cc32 = Συνομιλία
+
+# pt: Converse com quem ouve o mesmo
+# tr: Συνομιλήστε με όσους ακούν το ίδιο
+t-34e6a2d2 = Συνομιλήστε με όσους ακούν το ίδιο
+
+# pt: Criar como privada
+# tr: Δημιουργία ως ιδιωτικό
+t-4f814c01 = Δημιουργία ως ιδιωτικό
+
+# pt: Dar acesso à sala
+# tr: Παροχή πρόσβασης στο δωμάτιο
+t-f14cf9e0 = Παροχή πρόσβασης στο δωμάτιο
+
+# pt: Diga do que gosta e receba recomendações e pessoas parecidas.
+# tr: Πείτε τι σας αρέσει και πάρτε προτάσεις και παρόμοιους ανθρώπους.
+t-8cf4d2aa = Πείτε τι σας αρέσει και πάρτε προτάσεις και παρόμοιους ανθρώπους.
+
+# pt: Do que gosto
+# tr: Τι μου αρέσει
+t-3d22bf2b = Τι μου αρέσει
+
+# pt: Do que não gosto
+# tr: Τι δεν μου αρέσει
+t-7420b010 = Τι δεν μου αρέσει
+
+# pt: Editar a nota
+# tr: Επεξεργασία σημειώματος
+t-57e95577 = Επεξεργασία σημειώματος
+
+# pt: Em que estou
+# tr: Τι με ενδιαφέρει
+t-8ebcd24a = Τι με ενδιαφέρει
+
+# pt: Entrar na sala (Enter)
+# tr: Είσοδος στο δωμάτιο (Enter)
+t-94540ee2 = Είσοδος στο δωμάτιο (Enter)
+
+# pt: Entre mesmo assim: a sala é criada quando alguém entra nela.
+# tr: Μπείτε παρ' όλα αυτά: το δωμάτιο δημιουργείται όταν μπει κάποιος.
+t-06a606e1 = Μπείτε παρ' όλα αυτά: το δωμάτιο δημιουργείται όταν μπει κάποιος.
+
+# pt: Escreva acima e toque em Gosto: artistas, gêneros, cenas.
+# tr: Γράψτε παραπάνω και πατήστε Μου αρέσει: καλλιτέχνες, είδη, σκηνές.
+t-56e2406c = Γράψτε παραπάνω και πατήστε Μου αρέσει: καλλιτέχνες, είδη, σκηνές.
+
+# pt: Escreva o nome de alguém ao lado, ou abra pela lista de pessoas de uma sala.
+# tr: Γράψτε το όνομα κάποιου δίπλα ή ανοίξτε το από τη λίστα ατόμων ενός δωματίου.
+t-049f2f3e = Γράψτε το όνομα κάποιου δίπλα ή ανοίξτε το από τη λίστα ατόμων ενός δωματίου.
+
+# pt: Explorar salas
+# tr: Εξερεύνηση δωματίων
+t-9b8706ca = Εξερεύνηση δωματίων
+
+# pt: Fechar conversa
+# tr: Κλείσιμο συνομιλίας
+t-d8a5df75 = Κλείσιμο συνομιλίας
+
+# pt: Gosto
+# tr: Μου αρέσει
+t-046b3d01 = Μου αρέσει
+
+# pt: Mandar (Enter)
+# tr: Αποστολή (Enter)
+t-233c16e3 = Αποστολή (Enter)
+
+# pt: Mande a primeira mensagem.
+# tr: Στείλτε το πρώτο μήνυμα.
+t-a1e934d9 = Στείλτε το πρώτο μήνυμα.
+
+# pt: Nenhum amigo ainda
+# tr: Δεν υπάρχουν φίλοι ακόμη
+t-3725a2b4 = Δεν υπάρχουν φίλοι ακόμη
+
+# pt: Nenhuma ainda. Explore ou entre pelo nome.
+# tr: Κανένα ακόμη. Εξερευνήστε ή μπείτε με το όνομα.
+t-283fc1c2 = Κανένα ακόμη. Εξερευνήστε ή μπείτε με το όνομα.
+
+# pt: Nenhuma conversa aberta
+# tr: Καμία ανοιχτή συνομιλία
+t-8887be0f = Καμία ανοιχτή συνομιλία
+
+# pt: Nenhuma sala com esse nome
+# tr: Κανένα δωμάτιο με αυτό το όνομα
+t-ed57c8b2 = Κανένα δωμάτιο με αυτό το όνομα
+
+# pt: Ninguém conectado gosta disso agora.
+# tr: Κανείς online δεν το συμπαθεί αυτή τη στιγμή.
+t-309a9a7d = Κανείς online δεν το συμπαθεί αυτή τη στιγμή.
+
+# pt: Ninguém parecido conectado agora.
+# tr: Κανείς παρόμοιος online αυτή τη στιγμή.
+t-27c4cec0 = Κανείς παρόμοιος online αυτή τη στιγμή.
+
+# pt: Não gosto
+# tr: Δεν μου αρέσει
+t-3de58182 = Δεν μου αρέσει
+
+# pt: O que você prefere não ver nas recomendações.
+# tr: Ό,τι προτιμάτε να μην βλέπετε στις προτάσεις.
+t-995d403b = Ό,τι προτιμάτε να μην βλέπετε στις προτάσεις.
+
+# pt: Os pedidos dele passam na frente
+# tr: Τα αιτήματά τους πάνε πρώτα
+t-3b8d39a5 = Τα αιτήματά τους πάνε πρώτα
+
+# pt: Para mim
+# tr: Για μένα
+t-3f143d9e = Για μένα
+
+# pt: Passam na frente da fila e podem ver as pastas de confiança.
+# tr: Προσπερνούν την ουρά και βλέπουν τους έμπιστους φακέλους.
+t-94ae7447 = Προσπερνούν την ουρά και βλέπουν τους έμπιστους φακέλους.
+
+# pt: Pedindo a lista de salas
+# tr: Ζήτηση της λίστας δωματίων
+t-21562593 = Ζήτηση της λίστας δωματίων
+
+# pt: Pedir a lista de novo
+# tr: Νέο αίτημα για τη λίστα
+t-f4cf0f0c = Νέο αίτημα για τη λίστα
+
+# pt: Pessoas
+# tr: Άτομα
+t-dcac8b61 = Άτομα
+
+# pt: Pessoas com gostos parecidos aparecem aqui.
+# tr: Εδώ εμφανίζονται άτομα με παρόμοιο γούστο.
+t-b37d7fcf = Εδώ εμφανίζονται άτομα με παρόμοιο γούστο.
+
+# pt: Pessoas parecidas
+# tr: Παρόμοια άτομα
+t-1da03697 = Παρόμοια άτομα
+
+# pt: Prioridade
+# tr: Προτεραιότητα
+t-e63f1dce = Προτεραιότητα
+
+# pt: Procurar de novo
+# tr: Νέα αναζήτηση
+t-c67f3224 = Νέα αναζήτηση
+
+# pt: Quem gosta
+# tr: Ποιος το συμπαθεί
+t-f8a2d859 = Ποιος το συμπαθεί
+
+# pt: Recomendações
+# tr: Προτάσεις
+t-aeb44c0f = Προτάσεις
+
+# pt: Rede toda
+# tr: Όλο το δίκτυο
+t-0cd23dd7 = Όλο το δίκτυο
+
+# pt: Rodas de conversa por gênero, cena ou assunto; crie a sua.
+# tr: Κύκλοι συνομιλίας ανά είδος, σκηνή ή θέμα· δημιουργήστε τον δικό σας.
+t-f85d730b = Κύκλοι συνομιλίας ανά είδος, σκηνή ή θέμα· δημιουργήστε τον δικό σας.
+
+# pt: Sair da sala
+# tr: Αποχώρηση από το δωμάτιο
+t-bcf2d29c = Αποχώρηση από το δωμάτιο
+
+# pt: Salas aparecem ao conectar
+# tr: Τα δωμάτια εμφανίζονται κατά τη σύνδεση
+t-e80b2d52 = Τα δωμάτια εμφανίζονται κατά τη σύνδεση
+
+# pt: Sem nota
+# tr: Χωρίς σημείωμα
+t-3e2baf78 = Χωρίς σημείωμα
+
+# pt: Sem recomendações ainda: adicione mais do que gosta.
+# tr: Ακόμη καμία πρόταση: προσθέστε περισσότερα που σας αρέσουν.
+t-4b69049b = Ακόμη καμία πρόταση: προσθέστε περισσότερα που σας αρέσουν.
+
+# pt: Também gosto
+# tr: Κι εμένα μου αρέσει
+t-76a46bca = Κι εμένα μου αρέσει
+
+# pt: Tirar dos amigos
+# tr: Αφαίρεση από φίλους
+t-31dcd583 = Αφαίρεση από φίλους
+
+# pt: Ver arquivos
+# tr: Δείτε αρχεία
+t-6c02088a = Δείτε αρχεία
+
+# pt: Ver arquivos e perfil
+# tr: Δείτε αρχεία και προφίλ
+t-1f245ad9 = Δείτε αρχεία και προφίλ
+
+# pt: Ver perfil de {quem}
+# tr: Δείτε το προφίλ του/της {quem}
+t-bec9b9bd = Δείτε το προφίλ του/της { $quem }
+
+# pt: Você: {a0}
+# tr: Εσείς: {a0}
+t-1ee13d33 = Εσείς: { $a0 }
+
+# pt: Voltar às recomendações
+# tr: Πίσω στις προτάσεις
+t-45a3f741 = Πίσω στις προτάσεις
+
+# pt: Vê as pastas de confiança
+# tr: Βλέπει τους έμπιστους φακέλους
+t-8a09c716 = Βλέπει τους έμπιστους φακέλους
+
+# pt: amigo
+# tr: φίλος
+t-403f14ec = φίλος
+
+# pt: amigos
+# tr: φίλοι
+t-c24d764d = φίλοι
+
+# pt: conversa
+# tr: συνομιλία
+t-c1eaff14 = συνομιλία
+
+# pt: conversas
+# tr: συνομιλίες
+t-abf00f25 = συνομιλίες
+
+# pt: pessoa
+# tr: άτομο
+t-883eeaa8 = άτομο
+
+# pt: pessoas
+# tr: άτομα
+t-560bb6c1 = άτομα
+
+# pt: sala
+# tr: δωμάτιο
+t-b50e630a = δωμάτιο
+
+# pt: sala aberta
+# tr: ανοιχτό δωμάτιο
+t-4e75f81d = ανοιχτό δωμάτιο
+
+# pt: salas
+# tr: δωμάτια
+t-7ea6977b = δωμάτια
+
+# pt: salas abertas
+# tr: ανοιχτά δωμάτια
+t-0f2295ab = ανοιχτά δωμάτια
+
+# pt: salas, mensagens e amigos usam a sua conta do Soulseek
+# tr: τα δωμάτια, τα μηνύματα και οι φίλοι χρησιμοποιούν τον λογαριασμό σας στο Soulseek
+t-a8fdf470 = τα δωμάτια, τα μηνύματα και οι φίλοι χρησιμοποιούν τον λογαριασμό σας στο Soulseek
+
+# pt: {a0} de {a1}
+# tr: {a0} από {a1}
+t-b399c9d9 = { $a0 } από { $a1 }
+
+# pt: {a0} · sala privada de {dono}
+# tr: {a0} · ιδιωτικό δωμάτιο του/της {dono}
+t-f8638628 = { $a0 } · ιδιωτικό δωμάτιο του/της { $dono }
+
+# pt: {online} de {a0} conectados
+# tr: {online} από {a0} online
+t-35f2f839 = { $online } από { $a0 } online
+
+# pt: {salas} · {conversas} · {online} de {amigos} conectados
+# tr: {salas} · {conversas} · {online} από {amigos} online
+t-9837bebc = { $salas } · { $conversas } · { $online } από { $amigos } online
+
+# pt: A fila está vazia
+# tr: Η ουρά είναι άδεια
+t-dd7d8f01 = Η ουρά είναι άδεια
+
+# pt: Achar versão melhor
+# tr: Βρείτε καλύτερη έκδοση
+t-7864ef04 = Βρείτε καλύτερη έκδοση
+
+# pt: Achar versão melhor dos {a0} álbuns
+# tr: Βρείτε καλύτερη έκδοση για τα {a0} άλμπουμ
+t-fa507163 = Βρείτε καλύτερη έκδοση για τα { $a0 } άλμπουμ
+
+# pt: CONTINUA
+# tr: ΣΥΝΕΧΙΖΕΤΑΙ
+t-6d394eb8 = ΣΥΝΕΧΙΖΕΤΑΙ
+
+# pt: Capa cheia (F11)
+# tr: Πλήρης κάλυψη (F11)
+t-40d7c4b9 = Πλήρης κάλυψη (F11)
+
+# pt: Clique com o botão direito numa faixa ou álbum para pôr aqui.
+# tr: Κάντε δεξί κλικ σε κομμάτι ή άλμπουμ για να το βάλετε εδώ.
+t-ff75b175 = Κάντε δεξί κλικ σε κομμάτι ή άλμπουμ για να το βάλετε εδώ.
+
+# pt: Com processamento
+# tr: Με επεξεργασία
+t-ea5ee7b7 = Με επεξεργασία
+
+# pt: EM PAUSA
+# tr: ΣΕ ΠΑΥΣΗ
+t-13b1f591 = ΣΕ ΠΑΥΣΗ
+
+# pt: Embaralhar este bloco
+# tr: Ανακάτεμα αυτού του μπλοκ
+t-ef85bdde = Ανακάτεμα αυτού του μπλοκ
+
+# pt: Escolha algo na coleção, na busca (Ctrl K) ou deixe o app escolher.
+# tr: Επιλέξτε κάτι στη συλλογή, στην αναζήτηση (Ctrl K) ή αφήστε την εφαρμογή να επιλέξει.
+t-ab759434 = Επιλέξτε κάτι στη συλλογή, στην αναζήτηση (Ctrl K) ή αφήστε την εφαρμογή να επιλέξει.
+
+# pt: Esta faixa não tem letra.
+# tr: Αυτό το κομμάτι δεν έχει στίχους.
+t-bce221d6 = Αυτό το κομμάτι δεν έχει στίχους.
+
+# pt: Fila
+# tr: Ουρά
+t-2f183caf = Ουρά
+
+# pt: Fila · {a0}
+# tr: Ουρά · {a0}
+t-a54af4ad = Ουρά · { $a0 }
+
+# pt: Instrumental
+# tr: Ορχηστρικό
+t-19bad85d = Ορχηστρικό
+
+# pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: Το LRCLIB δεν έχει αυτό. Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
+t-3caeccc2 = Το LRCLIB δεν έχει αυτό. Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
+
+# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
+# tr: Ερώτηση στο LRCLIB, μια ανοιχτή συλλογή συγχρονισμένων στίχων.
+t-13b9406d = Ερώτηση στο LRCLIB, μια ανοιχτή συλλογή συγχρονισμένων στίχων.
+
+# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
+t-db1e05a1 = Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
+
+# pt: Procurando a letra…
+# tr: Αναζήτηση στίχων…
+t-47deaabd = Αναζήτηση στίχων…
+
+# pt: Repetir só este bloco
+# tr: Επανάληψη μόνο αυτού του μπλοκ
+t-ef752c2d = Επανάληψη μόνο αυτού του μπλοκ
+
+# pt: Sair da capa cheia (Esc)
+# tr: Έξοδος από πλήρη κάλυψη (Esc)
+t-338049cc = Έξοδος από πλήρη κάλυψη (Esc)
+
+# pt: TOCANDO AGORA
+# tr: ΠΑΙΖΕΙ ΤΩΡΑ
+t-d9c99acf = ΠΑΙΖΕΙ ΤΩΡΑ
+
+# pt: Tirar da fila
+# tr: Αφαίρεση από την ουρά
+t-500b0e08 = Αφαίρεση από την ουρά
+
+# pt: Tirar o bloco da fila
+# tr: Αφαίρεση μπλοκ από την ουρά
+t-87570bdc = Αφαίρεση μπλοκ από την ουρά
+
+# pt: Voltar à linha atual
+# tr: Επιστροφή στην τρέχουσα γραμμή
+t-667efd8d = Επιστροφή στην τρέχουσα γραμμή
+
+# pt: palavra por palavra
+# tr: λέξη προς λέξη
+t-8c5e106e = λέξη προς λέξη
+
+# pt: sem tempos
+# tr: χωρίς χρονισμό
+t-8851f3c0 = χωρίς χρονισμό
+
+# pt: {a0} · {a1} faixas
+# tr: {a0} · {a1} κομμάτια
+t-16d0da4f = { $a0 } · { $a1 } κομμάτια
+
+# pt: {a0} · {bits}{khz} kHz
+# tr: {a0} · {bits}{khz} kHz
+t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
+
+# pt: Álbuns que faltam de {a}
+# tr: Άλμπουμ που λείπουν από {a}
+t-73b4dd29 = Άλμπουμ που λείπουν από { $a }
+
+# pt: Amigos e conversas do Soulseek (Ctrl 0)
+# tr: Φίλοι και συνομιλίες του Soulseek (Ctrl 0)
+t-e317e658 = Φίλοι και συνομιλίες του Soulseek (Ctrl 0)
+
+# pt: Atividade: downloads e Esteira (Ctrl E)
+# tr: Δραστηριότητα: λήψεις και γραμμή επεξεργασίας (Ctrl E)
+t-f17653a2 = Δραστηριότητα: λήψεις και γραμμή επεξεργασίας (Ctrl E)
+
+# pt: Configurações (Ctrl ,)
+# tr: Ρυθμίσεις (Ctrl ,)
+t-b895928b = Ρυθμίσεις (Ctrl ,)
+
+# pt: Fechar (Ctrl W)
+# tr: Κλείσιμο (Ctrl W)
+t-b360458f = Κλείσιμο (Ctrl W)
+
+# pt: Você
+# tr: Εσείς
+t-24fc469e = Εσείς
+
+# pt: Voltar (Alt ←)
+# tr: Πίσω (Alt ←)
+t-8a7aa373 = Πίσω (Alt ←)
+
+# pt: {rotulo} (Ctrl {a0})
+# tr: {rotulo} (Ctrl {a0})
+t-f6193259 = { $rotulo } (Ctrl { $a0 })
+
+# pt: Barras
+# tr: Μπάρες
+t-108ef358 = Μπάρες
+
+# pt: Chamas
+# tr: Φλόγες
+t-53e30470 = Φλόγες
+
+# pt: Linhas
+# tr: Γραμμές
+t-761ac970 = Γραμμές
+
+# pt: Visualizador · {a0} (clique troca)
+# tr: Οπτικοποίηση · {a0} (κλικ για αλλαγή)
+t-db6a89b7 = Οπτικοποίηση · { $a0 } (κλικ για αλλαγή)
+
+# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
+# tr: Το κλειδί και το μυστικό έχουν 32 γράμματα και αριθμούς το καθένα. Αντιγράψτε και τα δύο από τη σελίδα του API.
+t-6b1e62a9 = Το κλειδί και το μυστικό έχουν 32 γράμματα και αριθμούς το καθένα. Αντιγράψτε και τα δύο από τη σελίδα του API.
+
+# pt: Chave da API (32 letras e números)
+# tr: Κλειδί API (32 γράμματα και αριθμοί)
+t-d46d8182 = Κλειδί API (32 γράμματα και αριθμοί)
+
+# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
+# tr: Επικολλήστε ολόκληρο το token (βρίσκεται στο listenbrainz.org/settings).
+t-94e9ede1 = Επικολλήστε ολόκληρο το token (βρίσκεται στο listenbrainz.org/settings).
+
+# pt: Conectado ao Last.fm como {u}
+# tr: Συνδεδεμένο στο Last.fm ως {u}
+t-a53d6861 = Συνδεδεμένο στο Last.fm ως { $u }
+
+# pt: Conectado ao ListenBrainz como {u}
+# tr: Συνδεδεμένο στο ListenBrainz ως {u}
+t-8dab037d = Συνδεδεμένο στο ListenBrainz ως { $u }
+
+# pt: Conferindo o token…
+# tr: Έλεγχος του token…
+t-4b3109ca = Έλεγχος του token…
+
+# pt: Discord ligado: aparece no perfil quando algo tocar
+# tr: Discord ενεργό: εμφανίζεται στο προφίλ σας όταν παίζει κάτι
+t-79422e3b = Discord ενεργό: εμφανίζεται στο προφίλ σας όταν παίζει κάτι
+
+# pt: Falando com o Last.fm…
+# tr: Επικοινωνία με το Last.fm…
+t-0624c577 = Επικοινωνία με το Last.fm…
+
+# pt: ID do aplicativo (só números)
+# tr: Αναγνωριστικό εφαρμογής (μόνο αριθμοί)
+t-f2761a92 = Αναγνωριστικό εφαρμογής (μόνο αριθμοί)
+
+# pt: Nome de usuário
+# tr: Όνομα χρήστη
+t-7b53efa6 = Όνομα χρήστη
+
+# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
+# tr: Το αναγνωριστικό εφαρμογής έχει 17 έως 20 ψηφία (Developer Portal → General Information).
+t-c99d61dc = Το αναγνωριστικό εφαρμογής έχει 17 έως 20 ψηφία (Developer Portal → General Information).
+
+# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
+# tr: Έληξε ο χρόνος για την εξουσιοδότηση. Πατήστε Συνέχεια για να δοκιμάσετε ξανά.
+t-315dc12c = Έληξε ο χρόνος για την εξουσιοδότηση. Πατήστε Συνέχεια για να δοκιμάσετε ξανά.
+
+# pt: Saiu do Last.fm. As escutas não vão mais para lá.
+# tr: Αποσυνδεθήκατε από το Last.fm. Οι ακροάσεις δεν στέλνονται πια εκεί.
+t-bb952003 = Αποσυνδεθήκατε από το Last.fm. Οι ακροάσεις δεν στέλνονται πια εκεί.
+
+# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
+# tr: Αποσυνδεθήκατε από το ListenBrainz. Οι ακροάσεις δεν στέλνονται πια εκεί.
+t-951b1011 = Αποσυνδεθήκατε από το ListenBrainz. Οι ακροάσεις δεν στέλνονται πια εκεί.
+
+# pt: Segredo compartilhado
+# tr: Κοινό μυστικό
+t-3c7ff569 = Κοινό μυστικό
+
+# pt: Senha
+# tr: Κωδικός
+t-9bb5410e = Κωδικός
+
+# pt: Token do usuário
+# tr: Token χρήστη
+t-a58687e6 = Token χρήστη
+
+# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
+
+# pt: Mostrar o Audiophile
+# tr: Εμφάνιση του Audiophile
+t-302e4028 = Εμφάνιση του Audiophile
+
+# pt: Sair
+# tr: Έξοδος
+t-2a2f64e6 = Έξοδος
+
+# pt: não vale no modo portátil
+# tr: μη διαθέσιμο σε φορητή λειτουργία
+t-faaf3b86 = μη διαθέσιμο σε φορητή λειτουργία
+
+# pt: {texto} (não entendi)
+# tr: {texto} (δεν κατάλαβα)
+t-4282dd30 = { $texto } (δεν κατάλαβα)
+
+# pt: $a - $t
+# tr: $a - $t
+t-d96972f7 = $a - $t
+
+# pt: *.exe, *.msi, desktop.ini
+# tr: *.exe, *.msi, desktop.ini
+t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
+
+# pt: A imagem passa de 4 MB; escolha uma menor.
+# tr: Η εικόνα ξεπερνά τα 4 MB· επιλέξτε μικρότερη.
+t-286143e0 = Η εικόνα ξεπερνά τα 4 MB· επιλέξτε μικρότερη.
+
+# pt: A pasta não pode ficar vazia
+# tr: Ο φάκελος δεν μπορεί να είναι κενός
+t-9c3b57e4 = Ο φάκελος δεν μπορεί να είναι κενός
+
+# pt: A porta do servidor vai de 1 a 65535
+# tr: Η θύρα του διακομιστή κυμαίνεται από 1 έως 65535
+t-299cd028 = Η θύρα του διακομιστή κυμαίνεται από 1 έως 65535
+
+# pt: Comando ($ é a pasta)
+# tr: Εντολή ($ είναι ο φάκελος)
+t-1cdd5777 = Εντολή ($ είναι ο φάκελος)
+
+# pt: Comando ($ é o arquivo)
+# tr: Εντολή ($ είναι το αρχείο)
+t-ff2482f1 = Εντολή ($ είναι το αρχείο)
+
+# pt: Códigos de duas letras: XX, YY
+# tr: Κωδικοί δύο γραμμάτων: XX, YY
+t-e20e7d8d = Κωδικοί δύο γραμμάτων: XX, YY
+
+# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
+# tr: Γράψτε IP (IPv4), χωρισμένες με κόμμα· το * ταιριάζει με οποιονδήποτε αριθμό
+t-d89411d7 = Γράψτε IP (IPv4), χωρισμένες με κόμμα· το * ταιριάζει με οποιονδήποτε αριθμό
+
+# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
+# tr: Γράψτε τη διεύθυνση του διακομιστή, π.χ. server.slsknet.org:2242
+t-01a1177e = Γράψτε τη διεύθυνση του διακομιστή, π.χ. server.slsknet.org:2242
+
+# pt: Escreva um IP deste computador (ou deixe vazio)
+# tr: Γράψτε μια IP αυτού του υπολογιστή (ή αφήστε κενό)
+t-8e64c273 = Γράψτε μια IP αυτού του υπολογιστή (ή αφήστε κενό)
+
+# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
+# tr: Γράψτε μια θύρα ή ένα εύρος από 1024 έως 65535, π.χ. 2234-2239
+t-c34212e2 = Γράψτε μια θύρα ή ένα εύρος από 1024 έως 65535, π.χ. 2234-2239
+
+# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
+# tr: Π.χ.: *.cue, Thumbs.db, Drafts\\
+t-35e47e68 = Π.χ.: *.cue, Thumbs.db, Drafts\
+
+# pt: Ex.: 198.51.100.*
+# tr: Π.χ.: 198.51.100.*
+t-9c12bebf = Π.χ.: 198.51.100.*
+
+# pt: Ex.: 203.0.113.7
+# tr: Π.χ.: 203.0.113.7
+t-d3a291af = Π.χ.: 203.0.113.7
+
+# pt: Ex.: 2234-2239
+# tr: Π.χ.: 2234-2239
+t-4d5f0b1a = Π.χ.: 2234-2239
+
+# pt: Ex.: Estou longe, respondo depois
+# tr: Π.χ.: Είμαι μακριά, θα απαντήσω αργότερα
+t-c4d1c703 = Π.χ.: Είμαι μακριά, θα απαντήσω αργότερα
+
+# pt: Imagem do perfil
+# tr: Εικόνα προφίλ
+t-23e7102c = Εικόνα προφίλ
+
+# pt: Motivo mostrado a quem está banido
+# tr: Αιτία που εμφανίζεται στους αποκλεισμένους
+t-32f356de = Αιτία που εμφανίζεται στους αποκλεισμένους
+
+# pt: Motivo mostrado a quem está num país bloqueado
+# tr: Αιτία που εμφανίζεται σε όσους είναι σε αποκλεισμένη χώρα
+t-53e5e3f3 = Αιτία που εμφανίζεται σε όσους είναι σε αποκλεισμένη χώρα
+
+# pt: Não deu para ler a imagem: {e}
+# tr: Δεν μπόρεσε να διαβαστεί η εικόνα: {e}
+t-bb5c8fcd = Δεν μπόρεσε να διαβαστεί η εικόνα: { $e }
+
+# pt: Pasta do que mandam para você
+# tr: Φάκελος για ό,τι σας στέλνουν
+t-5e9a6045 = Φάκελος για ό,τι σας στέλνουν
+
+# pt: Pasta dos arquivos pela metade
+# tr: Φάκελος για αρχεία στη μέση της λήψης
+t-fc8f8b2c = Φάκελος για αρχεία στη μέση της λήψης
+
+# pt: Quem é você, o que coleciona…
+# tr: Ποιος είστε, τι συλλέγετε…
+t-8df10133 = Ποιος είστε, τι συλλέγετε…
+
+# pt: Vazio: automático
+# tr: Κενό: αυτόματο
+t-c3a91c4f = Κενό: αυτόματο
+
+# pt: jazz, coltrane, vinil
+# tr: jazz, coltrane, βινύλιο
+t-ab4a9092 = jazz, coltrane, βινύλιο
+
+# pt: {nome} está ignorado: mensagens e buscas dele somem
+# tr: Το {nome} είναι αγνοημένο: τα μηνύματα και οι αναζητήσεις του εξαφανίζονται
+t-fe846a23 = Το { $nome } είναι αγνοημένο: τα μηνύματα και οι αναζητήσεις του εξαφανίζονται
+
+# pt: {nome} não baixa mais de você
+# tr: Το {nome} δεν κατεβάζει πια από εσάς
+t-8119ec50 = Το { $nome } δεν κατεβάζει πια από εσάς
+
+# pt: {nome} não está mais ignorado
+# tr: Το {nome} δεν είναι πια αγνοημένο
+t-86476e36 = Το { $nome } δεν είναι πια αγνοημένο
+
+# pt: {nome} pode baixar de novo
+# tr: Το {nome} μπορεί ξανά να κατεβάζει
+t-a42de8ee = Το { $nome } μπορεί ξανά να κατεβάζει
+
+# pt:  · faltam {a0}
+# tr:  · απομένουν {a0}
+t-1dc2fe6a = {""} · απομένουν { $a0 }
+
+# pt: 01 Abertura.flac
+# tr: 01 Opening.flac
+t-172ab6e0 = 01 Opening.flac
+
+# pt: 02 Céu de Inverno.flac
+# tr: 02 Winter Sky.flac
+t-4b7e8ad9 = 02 Winter Sky.flac
+
+# pt: 03 Ruas Molhadas.flac
+# tr: 03 Wet Streets.flac
+t-85465486 = 03 Wet Streets.flac
+
+# pt: 04 Distância.flac
+# tr: 04 Distance.flac
+t-a2112d3d = 04 Distance.flac
+
+# pt: 05 Farol.flac
+# tr: 05 Lighthouse.flac
+t-8d5d7ab4 = 05 Lighthouse.flac
+
+# pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
+# tr: Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
+t-05c8406e = Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
+
+# pt: BR
+# tr: BR
+t-2edd7375 = BR
+
+# pt: Baixado: {nome}
+# tr: Κατέβηκε: {nome}
+t-600a42b0 = Κατέβηκε: { $nome }
+
+# pt: Baixando {nome} de {usuario}
+# tr: Λήψη του {nome} από {usuario}
+t-1b5a71f3 = Λήψη του { $nome } από { $usuario }
+
+# pt: Baixando {nome} de {u}
+# tr: Λήψη του {nome} από {u}
+t-173dc0d2 = Λήψη του { $nome } από { $u }
+
+# pt: Bitrate
+# tr: Bitrate
+t-478b4312 = Bitrate
+
+# pt: Buscas novas começam sem filtros
+# tr: Οι νέες αναζητήσεις ξεκινούν χωρίς φίλτρα
+t-dc3efa23 = Οι νέες αναζητήσεις ξεκινούν χωρίς φίλτρα
+
+# pt: Caiu ({motivo}); tenta de novo em {segundos} s
+# tr: Αποσύνδεση ({motivo})· νέα προσπάθεια σε {segundos} s
+t-86c8b1e9 = Αποσύνδεση ({ $motivo })· νέα προσπάθεια σε { $segundos } s
+
+# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
+# tr: Συλλογή σε FLAC, σχεδόν όλα δικά μου rip από CD. Ζητήστε ήρεμα· έχω 3 θέσεις.
+t-dd774180 = Συλλογή σε FLAC, σχεδόν όλα δικά μου rip από CD. Ζητήστε ήρεμα· έχω 3 θέσεις.
+
+# pt: Com
+# tr: Με
+t-54186a7e = Με
+
+# pt: Compartilhada
+# tr: Κοινοποιημένη
+t-7e44145e = Κοινοποιημένη
+
+# pt: Compartilhar no Soulseek
+# tr: Κοινοποίηση στο Soulseek
+t-339d5883 = Κοινοποίηση στο Soulseek
+
+# pt: Concluído · {a0}
+# tr: Ολοκληρώθηκε · {a0}
+t-79854d1c = Ολοκληρώθηκε · { $a0 }
+
+# pt: Concluído · {a0} · média {a1}
+# tr: Ολοκληρώθηκε · {a0} · μέσος όρος {a1}
+t-24e79194 = Ολοκληρώθηκε · { $a0 } · μέσος όρος { $a1 }
+
+# pt: Conectado ao Soulseek como {usuario}
+# tr: Συνδεδεμένο στο Soulseek ως {usuario}
+t-556dff8e = Συνδεδεμένο στο Soulseek ως { $usuario }
+
+# pt: Conectado como {usuario}
+# tr: Συνδεδεμένο ως {usuario}
+t-a6fa3047 = Συνδεδεμένο ως { $usuario }
+
+# pt: Conectando…
+# tr: Σύνδεση…
+t-c432606d = Σύνδεση…
+
+# pt: Conecte ao Soulseek para buscar.
+# tr: Συνδεθείτε στο Soulseek για αναζήτηση.
+t-73b4d741 = Συνδεθείτε στο Soulseek για αναζήτηση.
+
+# pt: Desconectado
+# tr: Αποσυνδεδεμένο
+t-5f4bc3ab = Αποσυνδεδεμένο
+
+# pt: Digite um pouco mais para buscar.
+# tr: Γράψτε λίγο ακόμα για αναζήτηση.
+t-c0b93589 = Γράψτε λίγο ακόμα για αναζήτηση.
+
+# pt: Download concluído
+# tr: Η λήψη ολοκληρώθηκε
+t-cf1d1440 = Η λήψη ολοκληρώθηκε
+
+# pt: Downloads
+# tr: Λήψεις
+t-539307de = Λήψεις
+
+# pt: Envios
+# tr: Αποστολές
+t-54073c91 = Αποστολές
+
+# pt: Escreva o nome do usuário no campo ao lado.
+# tr: Γράψτε το όνομα χρήστη στο πεδίο δίπλα.
+t-37bdea2f = Γράψτε το όνομα χρήστη στο πεδίο δίπλα.
+
+# pt: Estes filtros valem para toda busca nova
+# tr: Αυτά τα φίλτρα ισχύουν για κάθε νέα αναζήτηση
+t-68c5d5fb = Αυτά τα φίλτρα ισχύουν για κάθε νέα αναζήτηση
+
+# pt: GB
+# tr: GB
+t-5cd0efec = GB
+
+# pt: MB
+# tr: MB
+t-44dfd4ae = MB
+
+# pt: Música
+# tr: Μουσική
+t-1cbe5f71 = Μουσική
+
+# pt: Música\\Banda Exemplo
+# tr: Music\\Example Band
+t-e48efbd3 = Music\Example Band
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
+# tr: Music\\Example Band\\2019 - Example Record
+t-5d7ad198 = Music\Example Band\2019 - Example Record
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
+# tr: Music\\Example Band\\2019 - Example Record\\
+t-ec58378c = Music\Example Band\2019 - Example Record\
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
+# tr: Music\\Example Band\\2019 - Example Record\\{f}
+t-e58fb75c = Music\Example Band\2019 - Example Record\{ $f }
+
+# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
+# tr: Music\\Example Band\\2021 - Second Record
+t-e350e9c8 = Music\Example Band\2021 - Second Record
+
+# pt: Música\\Outra Banda\\Single
+# tr: Music\\Another Band\\Single
+t-e9f0341a = Music\Another Band\Single
+
+# pt: Na fila do outro lado
+# tr: Στην ουρά από την άλλη πλευρά
+t-39b95506 = Στην ουρά από την άλλη πλευρά
+
+# pt: Na fila · {l}º lugar
+# tr: Στην ουρά · θέση {l}
+t-3c3de0bc = Στην ουρά · θέση { $l }
+
+# pt: Na fila: {a0}
+# tr: Στην ουρά: {a0}
+t-5932965f = Στην ουρά: { $a0 }
+
+# pt: Nenhuma porta livre para o Soulseek: {erro}
+# tr: Καμία ελεύθερη θύρα για το Soulseek: {erro}
+t-689321f7 = Καμία ελεύθερη θύρα για το Soulseek: { $erro }
+
+# pt: Nome do usuário
+# tr: Όνομα χρήστη
+t-a7c25718 = Όνομα χρήστη
+
+# pt: Não deu para baixar {nome}: {motivo}
+# tr: Δεν ήταν δυνατή η λήψη του {nome}: {motivo}
+t-9dac836c = Δεν ήταν δυνατή η λήψη του { $nome }: { $motivo }
+
+# pt: Não deu para gravar a configuração do Soulseek: {e}
+# tr: Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων του Soulseek: {e}
+t-f581205c = Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων του Soulseek: { $e }
+
+# pt: Não deu para ligar o Soulseek: {e}
+# tr: Δεν ήταν δυνατή η εκκίνηση του Soulseek: {e}
+t-45f3acd2 = Δεν ήταν δυνατή η εκκίνηση του Soulseek: { $e }
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Το Soulseek απέρριψε τη σύνδεση: {m}
+t-63bb9cac = Το Soulseek απέρριψε τη σύνδεση: { $m }
+
+# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
+# tr: Το όνομα χρήστη έχει έως 30 χαρακτήρες, χωρίς κενά στις άκρες.
+t-444024d0 = Το όνομα χρήστη έχει έως 30 χαρακτήρες, χωρίς κενά στις άκρες.
+
+# pt: O que procurar sempre (ex.: miles davis kind of blue)
+# tr: Τι να αναζητείται πάντα (π.χ. miles davis kind of blue)
+t-6d21d0a7 = Τι να αναζητείται πάντα (π.χ. miles davis kind of blue)
+
+# pt: Pasta baixada
+# tr: Ο φάκελος κατέβηκε
+t-eb585d1c = Ο φάκελος κατέβηκε
+
+# pt: Pasta baixada: {nome}
+# tr: Ο φάκελος κατέβηκε: {nome}
+t-dc30dd5d = Ο φάκελος κατέβηκε: { $nome }
+
+# pt: Pasta dos downloads
+# tr: Φάκελος λήψεων
+t-d3ee09e7 = Φάκελος λήψεων
+
+# pt: Pausado
+# tr: Σε παύση
+t-a865c690 = Σε παύση
+
+# pt: País
+# tr: Χώρα
+t-ed0bd6b3 = Χώρα
+
+# pt: Pedindo a pasta {nome} a {u}…
+# tr: Ζήτηση του φακέλου {nome} από τον/την {u}…
+t-e958656d = Ζήτηση του φακέλου { $nome } από τον/την { $u }…
+
+# pt: Pedindo…
+# tr: Ζήτηση…
+t-15bb44fc = Ζήτηση…
+
+# pt: Preencha o usuário e a senha.
+# tr: Συμπληρώστε το όνομα χρήστη και τον κωδικό.
+t-fdbab0f8 = Συμπληρώστε το όνομα χρήστη και τον κωδικό.
+
+# pt: Raridades
+# tr: Σπάνια
+t-ebe80162 = Σπάνια
+
+# pt: Recusado: {a0}
+# tr: Απορρίφθηκε: {a0}
+t-5dada1f0 = Απορρίφθηκε: { $a0 }
+
+# pt: Saiu do Soulseek. A senha foi apagada deste computador.
+# tr: Αποσυνδεθήκατε από το Soulseek. Ο κωδικός διαγράφηκε από αυτόν τον υπολογιστή.
+t-53738e0f = Αποσυνδεθήκατε από το Soulseek. Ο κωδικός διαγράφηκε από αυτόν τον υπολογιστή.
+
+# pt: Sem
+# tr: Χωρίς
+t-1fb19078 = Χωρίς
+
+# pt: Sem porta livre: {erro}
+# tr: Καμία ελεύθερη θύρα: {erro}
+t-7858b89a = Καμία ελεύθερη θύρα: { $erro }
+
+# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
+# tr: Ο λογαριασμός σας στο Soulseek συνδέθηκε αλλού· αυτή η συνεδρία τερματίστηκε.
+t-321aa523 = Ο λογαριασμός σας στο Soulseek συνδέθηκε αλλού· αυτή η συνεδρία τερματίστηκε.
+
+# pt: Sua conta entrou em outro lugar
+# tr: Ο λογαριασμός σας συνδέθηκε αλλού
+t-d249a57a = Ο λογαριασμός σας συνδέθηκε αλλού
+
+# pt: Tamanho
+# tr: Μέγεθος
+t-5c6c5bbb = Μέγεθος
+
+# pt: Tipo
+# tr: Τύπος
+t-d9d80e9f = Τύπος
+
+# pt: Usuários
+# tr: Χρήστες
+t-e13a8873 = Χρήστες
+
+# pt: Wishlist encontrou algo
+# tr: Το Wishlist βρήκε κάτι
+t-2ddd5114 = Το Wishlist βρήκε κάτι
+
+# pt: Wishlist: {quanto} para “{termo}”
+# tr: Wishlist: {quanto} για “{termo}”
+t-0d426660 = Wishlist: { $quanto } για “{ $termo }”
+
+# pt: arquivo
+# tr: αρχείο
+t-0fe3622c = αρχείο
+
+# pt: arquivos
+# tr: αρχεία
+t-61f3db8d = αρχεία
+
+# pt: banda exemplo disco exemplo
+# tr: example band example record
+t-e8e022ff = example band example record
+
+# pt: ex.: >20m <=50m
+# tr: π.χ. >20m <=50m
+t-e9e81876 = π.χ. >20m <=50m
+
+# pt: ex.: >2:00
+# tr: π.χ. >2:00
+t-cbcef7ae = π.χ. >2:00
+
+# pt: ex.: >=320
+# tr: π.χ. >=320
+t-bed095f8 = π.χ. >=320
+
+# pt: ex.: XX !YY
+# tr: π.χ. XX !YY
+t-bb9393dd = π.χ. XX !YY
+
+# pt: ex.: flac !mp3
+# tr: π.χ. flac !mp3
+t-bad26ebd = π.χ. flac !mp3
+
+# pt: ex.: live|karaoke
+# tr: π.χ. live|karaoke
+t-2a72fd8c = π.χ. live|karaoke
+
+# pt: ex.: remaster|deluxe
+# tr: π.χ. remaster|deluxe
+t-38ab3882 = π.χ. remaster|deluxe
+
+# pt: miles davis kind of blue flac
+# tr: miles davis kind of blue flac
+t-b6e59ae3 = miles davis kind of blue flac
+
+# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
+# tr: mp3\\Example Band\\Example Record\\{a0}
+t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
+
+# pt: nara leão 1964
+# tr: nara leão 1964
+t-bdb3d34d = nara leão 1964
+
+# pt: nome de usuário inválido
+# tr: μη έγκυρο όνομα χρήστη
+t-7e7fc37b = μη έγκυρο όνομα χρήστη
+
+# pt: resultado novo
+# tr: νέο αποτέλεσμα
+t-e42bb1aa = νέο αποτέλεσμα
+
+# pt: resultados novos
+# tr: νέα αποτελέσματα
+t-fd576a6a = νέα αποτελέσματα
+
+# pt: senha errada
+# tr: λάθος κωδικός
+t-99c676e3 = λάθος κωδικός
+
+# pt: servidor cheio
+# tr: διακομιστής γεμάτος
+t-4d50ceef = διακομιστής γεμάτος
+
+# pt: servidor só para contas registradas
+# tr: ο διακομιστής είναι μόνο για εγγεγραμμένους λογαριασμούς
+t-8325bced = ο διακομιστής είναι μόνο για εγγεγραμμένους λογαριασμούς
+
+# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
+# tr: share\\Example Band - Example Record (2019) [FLAC]\\{f}
+t-12a0b530 = share\Example Band - Example Record (2019) [FLAC]\{ $f }
+
+# pt: trilha sonora
+# tr: soundtrack
+t-816f2df3 = soundtrack
+
+# pt: trilha sonora exemplo
+# tr: soundtrack exemplo
+t-0a7b4f4b = soundtrack exemplo
+
+# pt: versão do cliente recusada
+# tr: η έκδοση του πελάτη απορρίφθηκε
+t-5b7c05d1 = η έκδοση του πελάτη απορρίφθηκε
+
+# pt: {a0} de {a1} · {a2}{eta}
+# tr: {a0} από {a1} · {a2}{eta}
+t-befdda79 = { $a0 } από { $a1 } · { $a2 }{ $eta }
+
+# pt: {a0} pediu um arquivo seu
+# tr: Ο/Η {a0} ζήτησε ένα από τα αρχεία σας
+t-bf7e4685 = Ο/Η { $a0 } ζήτησε ένα από τα αρχεία σας
+
+# pt: {base}01 Abertura.flac
+# tr: {base}01 Opening.flac
+t-93e4769f = { $base }01 Opening.flac
+
+# pt: {base}02 Céu de Inverno.flac
+# tr: {base}02 Winter Sky.flac
+t-098c2fe0 = { $base }02 Winter Sky.flac
+
+# pt: {base}03 Ruas Molhadas.flac
+# tr: {base}03 Wet Streets.flac
+t-b4775f0f = { $base }03 Wet Streets.flac
+
+# pt: {nome}: {a0} na fila
+# tr: {nome}: {a0} στην ουρά
+t-4a118f0a = { $nome }: { $a0 } στην ουρά
+
+# pt: {quanto} para “{termo}”
+# tr: {quanto} για “{termo}”
+t-33cf890b = { $quanto } για “{ $termo }”
+
+# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
+# tr: Το “{termo}” μπήκε στο wishlist: αναζητείται μόνο του από καιρού σε καιρό
+t-a4f8b54e = Το “{ $termo }” μπήκε στο wishlist: αναζητείται μόνο του από καιρού σε καιρό
+
+# pt: “{termo}” já está na wishlist
+# tr: Το “{termo}” υπάρχει ήδη στο wishlist
+t-de0c7d63 = Το “{ $termo }” υπάρχει ήδη στο wishlist
+
+# pt: “{t}” saiu da wishlist
+# tr: Το “{t}” αφαιρέθηκε από το wishlist
+t-18cfbf06 = Το “{ $t }” αφαιρέθηκε από το wishlist
+
+# pt: A sala {sala} é privada de outra pessoa
+# tr: Το δωμάτιο {sala} είναι ιδιωτικό δωμάτιο άλλου ατόμου
+t-331301e0 = Το δωμάτιο { $sala } είναι ιδιωτικό δωμάτιο άλλου ατόμου
+
+# pt: Amigos
+# tr: Φίλοι
+t-0862836d = Φίλοι
+
+# pt: Artista, gênero, assunto…
+# tr: Καλλιτέχνης, είδος, θέμα…
+t-5177378c = Καλλιτέχνης, είδος, θέμα…
+
+# pt: Conecte ao Soulseek para entrar numa sala
+# tr: Συνδεθείτε στο Soulseek για να μπείτε σε δωμάτιο
+t-1594a8d9 = Συνδεθείτε στο Soulseek για να μπείτε σε δωμάτιο
+
+# pt: Conecte ao Soulseek para mandar mensagens
+# tr: Συνδεθείτε στο Soulseek για αποστολή μηνυμάτων
+t-2d6a277d = Συνδεθείτε στο Soulseek για αποστολή μηνυμάτων
+
+# pt: Conversar com…
+# tr: Συνομιλία με…
+t-53194bc1 = Συνομιλία με…
+
+# pt: Conversas
+# tr: Συνομιλίες
+t-d2f7cdc5 = Συνομιλίες
+
+# pt: Convidar alguém
+# tr: Πρόσκληση κάποιου
+t-4babac89 = Πρόσκληση κάποιου
+
+# pt: Interesses
+# tr: Ενδιαφέροντα
+t-71481092 = Ενδιαφέροντα
+
+# pt: Mensagem  (/me age, /np anuncia a faixa)
+# tr: Μήνυμα (/me ενεργεί, /np ανακοινώνει το κομμάτι)
+t-0da0bbed = Μήνυμα (/me ενεργεί, /np ανακοινώνει το κομμάτι)
+
+# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
+# tr: Μήνυμα στο δωμάτιο (/me ενεργεί, /np ανακοινώνει το κομμάτι, /ticker αφήνει σημείωμα)
+t-f59b9eab = Μήνυμα στο δωμάτιο (/me ενεργεί, /np ανακοινώνει το κομμάτι, /ticker αφήνει σημείωμα)
+
+# pt: Nada tocando agora para anunciar
+# tr: Τίποτα δεν παίζει τώρα για ανακοίνωση
+t-dacfb542 = Τίποτα δεν παίζει τώρα για ανακοίνωση
+
+# pt: Nome da sala
+# tr: Όνομα δωματίου
+t-c636396a = Όνομα δωματίου
+
+# pt: Nome de quem adicionar
+# tr: Όνομα ατόμου για προσθήκη
+t-4de48f8f = Όνομα ατόμου για προσθήκη
+
+# pt: Nota sobre o amigo
+# tr: Σημείωμα για τον φίλο
+t-91c22922 = Σημείωμα για τον φίλο
+
+# pt: O modelo do /np ficou vazio para esta faixa
+# tr: Το πρότυπο /np βγήκε κενό για αυτό το κομμάτι
+t-c76e5a87 = Το πρότυπο /np βγήκε κενό για αυτό το κομμάτι
+
+# pt: Procurar sala
+# tr: Εύρεση δωματίου
+t-afb128bc = Εύρεση δωματίου
+
+# pt: Recado deixado na sala
+# tr: Σημείωμα που αφέθηκε στο δωμάτιο
+t-10cecd29 = Σημείωμα που αφέθηκε στο δωμάτιο
+
+# pt: Recado tirado
+# tr: Σημείωμα αφαιρέθηκε
+t-2b7b8a38 = Σημείωμα αφαιρέθηκε
+
+# pt: Salas
+# tr: Δωμάτια
+t-26dc721b = Δωμάτια
+
+# pt: Você foi aceito na sala privada {sala}
+# tr: Γίνατε δεκτός/ή στο ιδιωτικό δωμάτιο {sala}
+t-dde4dde1 = Γίνατε δεκτός/ή στο ιδιωτικό δωμάτιο { $sala }
+
+# pt: Você perdeu o acesso a esta sala
+# tr: Χάσατε την πρόσβαση σε αυτό το δωμάτιο
+t-e10fcdcf = Χάσατε την πρόσβαση σε αυτό το δωμάτιο
+
+# pt: agora há pouco
+# tr: μόλις τώρα
+t-8e86ff7d = μόλις τώρα
+
+# pt: alguém tem a remasterização de 2020 do Kind of Blue?
+# tr: έχει κανείς το remaster του 2020 του Kind of Blue;
+t-24bfdf52 = έχει κανείς το remaster του 2020 του Kind of Blue;
+
+# pt: bossa nova
+# tr: bossa nova
+t-2b18510f = bossa nova
+
+# pt: cool jazz
+# tr: cool jazz
+t-5aa56721 = cool jazz
+
+# pt: entrou no Soulseek
+# tr: συνδέθηκε στο Soulseek
+t-ccc97bde = συνδέθηκε στο Soulseek
+
+# pt: eu tenho a de 2020, pode pegar na pasta Jazz
+# tr: Έχω αυτό του 2020, πάρτε το από τον φάκελο Jazz
+t-84d7a3cd = Έχω αυτό του 2020, πάρτε το από τον φάκελο Jazz
+
+# pt: free jazz
+# tr: free jazz
+t-a394ca6c = free jazz
+
+# pt: hard bop
+# tr: hard bop
+t-1fbc9a85 = hard bop
+
+# pt: há {a0} dias
+# tr: πριν από {a0} ημέρες
+t-5f2ff6fd = πριν από { $a0 } ημέρες
+
+# pt: há {a0} h
+# tr: πριν {a0} h
+t-91d41252 = πριν { $a0 } h
+
+# pt: há {a0} min
+# tr: πριν {a0} λεπτά
+t-4d7dfb1a = πριν { $a0 } λεπτά
+
+# pt: john coltrane
+# tr: john coltrane
+t-6909cdda = john coltrane
+
+# pt: modal jazz
+# tr: modal jazz
+t-15a36eb3 = modal jazz
+
+# pt: ouvindo A Love Supreme
+# tr: ακούει τον A Love Supreme
+t-f8df35d7 = ακούει τον A Love Supreme
+
+# pt: saiu do Soulseek
+# tr: αποσυνδέθηκε από το Soulseek
+t-1ee79713 = αποσυνδέθηκε από το Soulseek
+
+# pt: samba de raiz
+# tr: samba de raiz
+t-622e9aba = samba de raiz
+
+# pt: soul jazz
+# tr: soul jazz
+t-094cc733 = soul jazz
+
+# pt: tenho a de 1997, em FLAC 24/96
+# tr: Έχω αυτό του 1997, σε FLAC 24/96
+t-624dcc2b = Έχω αυτό του 1997, σε FLAC 24/96
+
+# pt: toca na banda do bairro
+# tr: παίζει στη μπάντα της γειτονιάς
+t-1934a67d = παίζει στη μπάντα της γειτονιάς
+
+# pt: trilhas sonoras
+# tr: soundtracks
+t-228ffc2f = soundtracks
+
+# pt: troca discos de jazz; tem o box do Coltrane
+# tr: ανταλλάσσει δίσκους jazz· έχει το box του Coltrane
+t-f8711bd3 = ανταλλάσσει δίσκους jazz· έχει το box του Coltrane
+
+# pt: valeu, ouvinte_exemplo! já está na fila
+# tr: ευχαριστώ, example_listener! είναι ήδη στην ουρά
+t-718d4edd = ευχαριστώ, example_listener! είναι ήδη στην ουρά
+
+# pt: {nome} entrou
+# tr: Το {nome} συνδέθηκε
+t-47ccfc73 = Το { $nome } συνδέθηκε
+
+# pt: {nome} entrou nos amigos
+# tr: Το {nome} έγινε φίλος σας
+t-99bc89bd = Το { $nome } έγινε φίλος σας
+
+# pt: {nome} já é amigo
+# tr: Το {nome} είναι ήδη φίλος
+t-f866668b = Το { $nome } είναι ήδη φίλος
+
+# pt: {nome} saiu dos amigos
+# tr: Το {nome} αφαιρέθηκε από τους φίλους σας
+t-eb444e4e = Το { $nome } αφαιρέθηκε από τους φίλους σας
+
+# pt: {usuario} citou você em {sala}
+# tr: Ο/Η {usuario} σας ανέφερε στο {sala}
+t-69a42ca3 = Ο/Η { $usuario } σας ανέφερε στο { $sala }
+
+# pt: {usuario} saiu
+# tr: Ο/Η {usuario} αποχώρησε
+t-ea45d0b5 = Ο/Η { $usuario } αποχώρησε
+
+# pt: {u} foi convidado para {sala}
+# tr: Ο/Η {u} προσκλήθηκε στο {sala}
+t-20d10d42 = Ο/Η { $u } προσκλήθηκε στο { $sala }
+
+# pt: {u} ganhou acesso à sala
+# tr: Ο/Η {u} πήρε πρόσβαση στο δωμάτιο
+t-cf10bf66 = Ο/Η { $u } πήρε πρόσβαση στο δωμάτιο
+
+# pt: {u} perdeu o acesso à sala
+# tr: Ο/Η {u} έχασε την πρόσβαση στο δωμάτιο
+t-8724036a = Ο/Η { $u } έχασε την πρόσβαση στο δωμάτιο
+
+# pt: atenção
+# tr: προσοχή
+t-abed719c = προσοχή
+
+# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
+# tr: Το tokens.toml του πακέτου θέματος δεν φορτώθηκε ({e})· χρησιμοποιείται το προεπιλεγμένο.
+t-f936d01c = Το tokens.toml του πακέτου θέματος δεν φορτώθηκε ({ $e })· χρησιμοποιείται το προεπιλεγμένο.

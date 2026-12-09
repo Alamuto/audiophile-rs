@@ -77,6 +77,8 @@ fn tem(nome: &str) -> bool {
 }
 
 fn main() {
+    // R8.10: árabe, persa e hebraico ainda saem com as letras invertidas no GPUI (questionário R8, item 11)
+    i18n::sem_escrita_da_direita();
     // `--portatil PASTA`: banco, config e sessão numa pasta só (capturas e testes sem tocar nos dados reais)
     let locais = arg("--portatil")
         .map(|d| engine::Locais::em(std::path::Path::new(&d)))

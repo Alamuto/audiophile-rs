@@ -26,9 +26,15 @@ object Idioma {
         atual = novo
     }
 
+    private val lista: List<List<String>> by lazy {
+        runCatching { uniffi.audiophile_nucleo.idiomas() }.getOrDefault(emptyList()).map { it.split('\t') }
+    }
+
     /** Código e nome no próprio idioma. */
-    fun oferecidos(): List<Pair<String, String>> =
-        runCatching { uniffi.audiophile_nucleo.idiomas() }.getOrDefault(emptyList()).map { it.substringBefore('\t') to it.substringAfter('\t') }
+    fun oferecidos(): List<Pair<String, String>> = lista.map { it[0] to it.getOrElse(1) { it[0] } }
+
+    /** R8.10: tradução de máquina que ninguém revisou ainda. */
+    fun aRevisar(codigo: String): Boolean = lista.any { it[0] == codigo && it.getOrNull(2) == "1" }
 
     fun traduzir(pt: String): String =
         if (atual == "pt-BR") pt else cache.getOrPut(pt) { runCatching { uniffi.audiophile_nucleo.traduzir(pt) }.getOrDefault(pt) }
@@ -41,7 +47,8 @@ fun nomeIdioma(codigo: String): String {
         val doAparelho = nomes.entries.firstOrNull { Locale.getDefault().language == it.key.substringBefore('-') }?.value ?: nomes["pt-BR"] ?: "Português"
         return trf("Do sistema ({a0})", "a0" to doAparelho)
     }
-    return nomes[codigo] ?: codigo
+    val nome = nomes[codigo] ?: codigo
+    return if (Idioma.aRevisar(codigo)) trf("{a0} · a revisar", "a0" to nome) else nome
 }
 
 fun tr(pt: String): String = Idioma.traduzir(pt)

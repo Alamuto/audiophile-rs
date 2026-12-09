@@ -48,9 +48,9 @@ gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
 
 pub fn atalhos(cx: &mut gpui_kit::App) {
     cx.bind_keys([
-        gpui_kit::KeyBinding::new("up", PaletaAcima, Some(tr!("Paleta > Input"))),
-        gpui_kit::KeyBinding::new("down", PaletaAbaixo, Some(tr!("Paleta > Input"))),
-        gpui_kit::KeyBinding::new("escape", PaletaFechar, Some(tr!("Paleta > Input"))),
+        gpui_kit::KeyBinding::new("up", PaletaAcima, Some("Paleta > Input")),
+        gpui_kit::KeyBinding::new("down", PaletaAbaixo, Some("Paleta > Input")),
+        gpui_kit::KeyBinding::new("escape", PaletaFechar, Some("Paleta > Input")),
     ]);
 }
 
@@ -1383,7 +1383,7 @@ impl Casca {
             );
         }
         let painel = div()
-            .key_context(tr!("Paleta"))
+            .key_context("Paleta")
             .on_action(cx.listener(|me, _: &PaletaAcima, _, cx| {
                 me.mover_sel(-1);
                 cx.notify();

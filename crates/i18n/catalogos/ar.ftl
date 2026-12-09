@@ -1,0 +1,10566 @@
+# Audiófilo — ar. Gerado por tools/i18n/extrair.py a partir do português no código.
+# Para traduzir: python -X utf8 tools/i18n/extrair.py --faltando ar
+# A REVISAR: traduzido por máquina a partir do português e do inglês (R8.10); ninguém revisou
+# ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
+# REVISADOS no extrair.py.
+
+# pt: Não deu: {message}
+# tr: تعذّر ذلك: {message}
+t-bc1a1d3f = تعذّر ذلك: { $message }
+
+# pt: Pedido ao PC: {consulta}
+# tr: طلب إلى الكمبيوتر: {consulta}
+t-403f7572 = طلب إلى الكمبيوتر: { $consulta }
+
+# pt: Anterior volta ao começo
+# tr: «السابق» يعود إلى البداية
+t-686f5d5a = «السابق» يعود إلى البداية
+
+# pt: Ao tocar de um álbum ou artista
+# tr: عند التشغيل من ألبوم أو فنان
+t-815f2fb5 = عند التشغيل من ألبوم أو فنان
+
+# pt: Ao tocar uma faixa de uma lista
+# tr: عند تشغيل أغنية من قائمة
+t-c90adddf = عند تشغيل أغنية من قائمة
+
+# pt: Botão do mini-player
+# tr: زر المشغّل المصغّر
+t-a9b57945 = زر المشغّل المصغّر
+
+# pt: Cantos arredondados
+# tr: زوايا مستديرة
+t-5fc7d709 = زوايا مستديرة
+
+# pt: Capas
+# tr: الأغلفة
+t-4f10d607 = الأغلفة
+
+# pt: Capas quadradas
+# tr: أغلفة مربعة
+t-fdd8d499 = أغلفة مربعة
+
+# pt: Esconder colaboradores
+# tr: إخفاء المشاركين
+t-7fdf8c8a = إخفاء المشاركين
+
+# pt: Filtros na busca
+# tr: عوامل تصفية البحث
+t-1fb2867b = عوامل تصفية البحث
+
+# pt: Incluir ocultos
+# tr: تضمين المخفية
+t-141a4d70 = تضمين المخفية
+
+# pt: Lembrar a pausa
+# tr: تذكّر الإيقاف المؤقت
+t-c3c1d77b = تذكّر الإيقاف المؤقت
+
+# pt: Manter o embaralhado
+# tr: إبقاء التشغيل العشوائي
+t-0305b7db = إبقاء التشغيل العشوائي
+
+# pt: Observar mudanças
+# tr: مراقبة التغييرات
+t-72644d20 = مراقبة التغييرات
+
+# pt: Ordenar sem artigos
+# tr: الترتيب دون أدوات التعريف
+t-2ab7e2c4 = الترتيب دون أدوات التعريف
+
+# pt: Parar ao fechar o app
+# tr: الإيقاف عند إغلاق التطبيق
+t-1d145d7c = الإيقاف عند إغلاق التطبيق
+
+# pt: Pausar ao repetir
+# tr: إيقاف مؤقت عند التكرار
+t-5ada2662 = إيقاف مؤقت عند التكرار
+
+# pt: Pré-amplificação com ReplayGain
+# tr: التضخيم المسبق مع ReplayGain
+t-931ff54e = التضخيم المسبق مع ReplayGain
+
+# pt: Pré-amplificação sem ReplayGain
+# tr: التضخيم المسبق دون ReplayGain
+t-de885fa0 = التضخيم المسبق دون ReplayGain
+
+# pt: ReplayGain
+# tr: ReplayGain
+t-7066c995 = ReplayGain
+
+# pt: Separadores de artistas
+# tr: فواصل الفنانين
+t-6726151e = فواصل الفنانين
+
+# pt: Só música
+# tr: الموسيقى فقط
+t-53c23ce2 = الموسيقى فقط
+
+# pt: Tocar ao conectar o fone
+# tr: التشغيل عند توصيل سماعات الرأس
+t-2e8f98ea = التشغيل عند توصيل سماعات الرأس
+
+# pt: a paleta do Auxio não existe aqui; o destaque vem da capa ou das cores daqui
+# tr: لوحة ألوان Auxio غير موجودة هنا؛ يأتي لون التمييز من الغلاف أو من الألوان الموجودة هنا
+t-3b9fc101 = لوحة ألوان Auxio غير موجودة هنا؛ يأتي لون التمييز من الغلاف أو من الألوان الموجودة هنا
+
+# pt: aqui é sempre ligado
+# tr: مفعّل دائمًا هنا
+t-4fb5bbb1 = مفعّل دائمًا هنا
+
+# pt: as fichas da biblioteca daqui são outras
+# tr: علامات تبويب المكتبة هنا مختلفة
+t-f0440ae2 = علامات تبويب المكتبة هنا مختلفة
+
+# pt: as ordenações daqui são outras e ficam lembradas por tela
+# tr: خيارات الترتيب هنا مختلفة ويتم تذكّرها لكل شاشة
+t-947628ff = خيارات الترتيب هنا مختلفة ويتم تذكّرها لكل شاشة
+
+# pt: este app lê a música de outro jeito
+# tr: هذا التطبيق يقرأ الموسيقى بطريقة مختلفة
+t-59f28772 = هذا التطبيق يقرأ الموسيقى بطريقة مختلفة
+
+# pt: o celular não tem equalizador; ele fica no PC
+# tr: لا يحتوي الهاتف على معادل صوتي؛ فهو موجود على الكمبيوتر
+t-019e11c6 = لا يحتوي الهاتف على معادل صوتي؛ فهو موجود على الكمبيوتر
+
+# pt: o pareamento com o PC é refeito pelo QR
+# tr: تتم إعادة الإقران مع الكمبيوتر عبر رمز QR
+t-756cc620 = تتم إعادة الإقران مع الكمبيوتر عبر رمز QR
+
+# pt: o tocador daqui decide sozinho
+# tr: المشغّل هنا يقرر بنفسه
+t-40441392 = المشغّل هنا يقرر بنفسه
+
+# pt: sem equivalente aqui
+# tr: لا يوجد ما يقابله هنا
+t-70584eed = لا يوجد ما يقابله هنا
+
+# pt: valor que este app não reconhece
+# tr: قيمة لا يتعرف عليها هذا التطبيق
+t-89b66849 = قيمة لا يتعرف عليها هذا التطبيق
+
+# pt: velocidade, tom e pular silêncio não existem aqui
+# tr: السرعة والنغمة وتخطي الصمت غير متوفرة هنا
+t-af39f9f0 = السرعة والنغمة وتخطي الصمت غير متوفرة هنا
+
+# pt: {r}: fica a escolha feita aqui
+# tr: {r}: يبقى اختيارك هنا
+t-28cac137 = { $r }: يبقى اختيارك هنا
+
+# pt: Celular
+# tr: الهاتف
+t-9a05b141 = الهاتف
+
+# pt: Chegou no PC: {x}
+# tr: وصل إلى الكمبيوتر: {x}
+t-1c5ae5c6 = وصل إلى الكمبيوتر: { $x }
+
+# pt: Escolha mandada ao PC
+# tr: أُرسل الاختيار إلى الكمبيوتر
+t-5d8a0787 = أُرسل الاختيار إلى الكمبيوتر
+
+# pt: Esperando o PC permitir
+# tr: في انتظار سماح الكمبيوتر
+t-3eb7c55c = في انتظار سماح الكمبيوتر
+
+# pt: Nenhum PC pareado
+# tr: لا يوجد كمبيوتر مقترن
+t-c749f471 = لا يوجد كمبيوتر مقترن
+
+# pt: Não deu para parear
+# tr: تعذّر الإقران
+t-48d330c9 = تعذّر الإقران
+
+# pt: O PC não respondeu
+# tr: لم يستجب الكمبيوتر
+t-6609c6df = لم يستجب الكمبيوتر
+
+# pt: O PC tirou o acesso
+# tr: سحب الكمبيوتر الوصول
+t-bd0e5c89 = سحب الكمبيوتر الوصول
+
+# pt: PC fora do ar
+# tr: الكمبيوتر غير متصل
+t-159c17aa = الكمبيوتر غير متصل
+
+# pt: Pedido ao PC: completar {album}
+# tr: طلب إلى الكمبيوتر: استكمال {album}
+t-ec8f9d91 = طلب إلى الكمبيوتر: استكمال { $album }
+
+# pt: Pedido ao PC: versão melhor de {album}
+# tr: طلب إلى الكمبيوتر: نسخة أفضل من {album}
+t-154732d5 = طلب إلى الكمبيوتر: نسخة أفضل من { $album }
+
+# pt: Pedido ao PC: {rotulo}
+# tr: طلب إلى الكمبيوتر: {rotulo}
+t-548d1ef4 = طلب إلى الكمبيوتر: { $rotulo }
+
+# pt: Sem conexão: vai quando o PC voltar
+# tr: لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
+t-02016940 = لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
+
+# pt: {size} pedido(s) da fila entregue(s) ao PC
+# tr: تم تسليم {size} من الطلبات المنتظرة إلى الكمبيوتر
+t-d388057a = تم تسليم { $size } من الطلبات المنتظرة إلى الكمبيوتر
+
+# pt: Alta qualidade
+# tr: جودة عالية
+t-734a8ab1 = جودة عالية
+
+# pt: Da capa que toca
+# tr: من غلاف الأغنية الحالية
+t-ec930951 = من غلاف الأغنية الحالية
+
+# pt: Dinâmico (álbum quando toca o álbum em ordem)
+# tr: ديناميكي (الألبوم عند تشغيله بالترتيب)
+t-7dacc469 = ديناميكي (الألبوم عند تشغيله بالترتيب)
+
+# pt: Do sistema
+# tr: من النظام
+t-ee2db60c = من النظام
+
+# pt: Embaralhar
+# tr: تشغيل عشوائي
+t-d2a6f690 = تشغيل عشوائي
+
+# pt: O artista da faixa
+# tr: فنان الأغنية
+t-6496f8fc = فنان الأغنية
+
+# pt: O gênero da faixa
+# tr: نوع الأغنية
+t-231a0a2c = نوع الأغنية
+
+# pt: O que está na tela
+# tr: ما على الشاشة
+t-6a981930 = ما على الشاشة
+
+# pt: O álbum da faixa
+# tr: ألبوم الأغنية
+t-12e7e3b2 = ألبوم الأغنية
+
+# pt: Preto puro (OLED)
+# tr: أسود خالص (OLED)
+t-08b70902 = أسود خالص (OLED)
+
+# pt: Repetir
+# tr: تكرار
+t-2f63872e = تكرار
+
+# pt: Rápidas (miniaturas)
+# tr: سريعة (صور مصغّرة)
+t-e5d457e6 = سريعة (صور مصغّرة)
+
+# pt: Sem capas
+# tr: بدون أغلفة
+t-863cd580 = بدون أغلفة
+
+# pt: Só a faixa
+# tr: الأغنية فقط
+t-52c8c4a4 = الأغنية فقط
+
+# pt: Embaralhando
+# tr: تشغيل عشوائي قيد العمل
+t-a0273d9d = تشغيل عشوائي قيد العمل
+
+# pt: Faixas amadas
+# tr: الأغاني المفضلة
+t-ca618224 = الأغاني المفضلة
+
+# pt: Pareado. Agora permita este celular no PC.
+# tr: تم الإقران. اسمح الآن لهذا الهاتف على الكمبيوتر.
+t-d098505c = تم الإقران. اسمح الآن لهذا الهاتف على الكمبيوتر.
+
+# pt: Tocando
+# tr: قيد التشغيل
+t-d16db10b = قيد التشغيل
+
+# pt: Não deu para tocar esta faixa ({e})
+# tr: تعذّر تشغيل هذه الأغنية ({e})
+t-5ff0ff05 = تعذّر تشغيل هذه الأغنية ({ $e })
+
+# pt: Rádio de {v}
+# tr: راديو {v}
+t-6e80cf62 = راديو { $v }
+
+# pt: Sua seleção
+# tr: اختيارك
+t-7fc77db4 = اختيارك
+
+# pt: Tocando da rádio
+# tr: التشغيل من الراديو
+t-bfab0184 = التشغيل من الراديو
+
+# pt: Uma faixa
+# tr: أغنية واحدة
+t-764aff69 = أغنية واحدة
+
+# pt: Aceita variáveis do Tasker, como %avcomm.
+# tr: يقبل متغيرات Tasker، مثل %avcomm.
+t-4305a558 = يقبل متغيرات Tasker، مثل %avcomm.
+
+# pt: Consulta vazia
+# tr: استعلام فارغ
+t-5e8097ed = استعلام فارغ
+
+# pt: O player não respondeu
+# tr: لم يستجب المشغّل
+t-f8ae5723 = لم يستجب المشغّل
+
+# pt: Pede ao PC: {c} ({t})
+# tr: يطلب من الكمبيوتر: {c} ({t})
+t-e0c71b4a = يطلب من الكمبيوتر: { $c } ({ $t })
+
+# pt: Pedir ao PC
+# tr: اطلب من الكمبيوتر
+t-9dafd74c = اطلب من الكمبيوتر
+
+# pt: Toca a fila do Audiophile
+# tr: يشغّل قائمة انتظار Audiophile
+t-d8cbcc8a = يشغّل قائمة انتظار Audiophile
+
+# pt: Toque para abrir o Audiophile
+# tr: اضغط لفتح Audiophile
+t-116e5f6e = اضغط لفتح Audiophile
+
+# pt: {k} kHz · {b} bits em {u}
+# tr: {k} kHz · {b} bit على {u}
+t-5e5d8a09 = { $k } kHz · { $b } bit على { $u }
+
+# pt: Amadas
+# tr: المفضلة
+t-cda68072 = المفضلة
+
+# pt: Tocadas recentemente
+# tr: شُغّلت مؤخرًا
+t-7edc2865 = شُغّلت مؤخرًا
+
+# pt:  · disco {n}
+# tr:  · القرص {n}
+t-4e21a69e = {""} · القرص { $n }
+
+# pt: Adicionada a “{nome}”
+# tr: تمت الإضافة إلى «{nome}»
+t-e7d25a6d = تمت الإضافة إلى «{ $nome }»
+
+# pt: Amar todas
+# tr: إضافة الكل إلى المفضلة
+t-961ed317 = إضافة الكل إلى المفضلة
+
+# pt: Apagar playlist
+# tr: حذف قائمة التشغيل
+t-9966ca2f = حذف قائمة التشغيل
+
+# pt: Apagar “{nome}”?
+# tr: حذف «{nome}»؟
+t-a30bbff8 = حذف «{ $nome }»؟
+
+# pt: As faixas continuam na biblioteca; só a playlist some.
+# tr: تبقى الأغاني في المكتبة؛ وتُحذف قائمة التشغيل فقط.
+t-dba5aa4b = تبقى الأغاني في المكتبة؛ وتُحذف قائمة التشغيل فقط.
+
+# pt: Baixar versão melhor
+# tr: تنزيل نسخة أفضل
+t-0697826a = تنزيل نسخة أفضل
+
+# pt: Completar a discografia de {art}
+# tr: استكمال أعمال {art} الكاملة
+t-a0787559 = استكمال أعمال { $art } الكاملة
+
+# pt: Completar os {size} álbuns
+# tr: استكمال الألبومات الـ{size}
+t-f474d76f = استكمال الألبومات الـ{ $size }
+
+# pt: Confirmar
+# tr: تأكيد
+t-22380468 = تأكيد
+
+# pt: Desafixar da biblioteca
+# tr: إلغاء التثبيت من المكتبة
+t-7f856b0f = إلغاء التثبيت من المكتبة
+
+# pt: Detalhes
+# tr: التفاصيل
+t-de51d1a9 = التفاصيل
+
+# pt: Esteira do PC
+# tr: خط معالجة الكمبيوتر
+t-b2313b7a = خط معالجة الكمبيوتر
+
+# pt: Fixar na biblioteca
+# tr: تثبيت في المكتبة
+t-dfaba4f4 = تثبيت في المكتبة
+
+# pt: Nome da playlist
+# tr: اسم قائمة التشغيل
+t-bfa7b1cb = اسم قائمة التشغيل
+
+# pt: O álbum toca a seguir
+# tr: يُشغَّل الألبوم تاليًا
+t-ff060e0f = يُشغَّل الألبوم تاليًا
+
+# pt: Parear com o PC
+# tr: الإقران مع الكمبيوتر
+t-d2202261 = الإقران مع الكمبيوتر
+
+# pt: Pedir ao PC o que falta dele
+# tr: اطلب من الكمبيوتر ما ينقصه
+t-7071b1f4 = اطلب من الكمبيوتر ما ينقصه
+
+# pt: Pedir as faixas que faltam
+# tr: اطلب الأغاني الناقصة
+t-fbe70f47 = اطلب الأغاني الناقصة
+
+# pt: Pedir versão melhor ao PC
+# tr: اطلب من الكمبيوتر نسخة أفضل
+t-5bf0b3ce = اطلب من الكمبيوتر نسخة أفضل
+
+# pt: Playlist apagada
+# tr: تم حذف قائمة التشغيل
+t-d1701e08 = تم حذف قائمة التشغيل
+
+# pt: Renomeada
+# tr: تمت إعادة التسمية
+t-9318d79f = تمت إعادة التسمية
+
+# pt: Renomear
+# tr: إعادة تسمية
+t-0734df2e = إعادة تسمية
+
+# pt: ReplayGain faixa
+# tr: ReplayGain للأغنية
+t-94cf66e2 = ReplayGain للأغنية
+
+# pt: ReplayGain álbum
+# tr: ReplayGain للألبوم
+t-97463b53 = ReplayGain للألبوم
+
+# pt: Rádio de {titulo}
+# tr: راديو {titulo}
+t-2c7258a1 = راديو { $titulo }
+
+# pt: Tirar todas das amadas
+# tr: إزالة الكل من المفضلة
+t-97e7ea1f = إزالة الكل من المفضلة
+
+# pt: Toca a seguir
+# tr: يُشغَّل تاليًا
+t-388933ae = يُشغَّل تاليًا
+
+# pt: Tocando da playlist
+# tr: التشغيل من قائمة التشغيل
+t-5ad86358 = التشغيل من قائمة التشغيل
+
+# pt: Tocando do artista
+# tr: التشغيل من الفنان
+t-a1079b76 = التشغيل من الفنان
+
+# pt: Tocando do álbum
+# tr: التشغيل من الألبوم
+t-7c315e40 = التشغيل من الألبوم
+
+# pt: Tocar embaralhado
+# tr: تشغيل عشوائي
+t-7fd024fa = تشغيل عشوائي
+
+# pt: a esteira roda lá
+# tr: يعمل خط المعالجة هناك
+t-7791f975 = يعمل خط المعالجة هناك
+
+# pt: o PC procura e manda
+# tr: يبحث الكمبيوتر ويرسلها
+t-dcbb41b1 = يبحث الكمبيوتر ويرسلها
+
+# pt: Álbum na fila
+# tr: أُضيف الألبوم إلى قائمة الانتظار
+t-25fba45c = أُضيف الألبوم إلى قائمة الانتظار
+
+# pt: Abrir o player
+# tr: فتح المشغّل
+t-7e07241f = فتح المشغّل
+
+# pt: Adicionar a uma playlist
+# tr: إضافة إلى قائمة تشغيل
+t-c7991823 = إضافة إلى قائمة تشغيل
+
+# pt: Tirar das amadas
+# tr: إزالة من المفضلة
+t-780974fa = إزالة من المفضلة
+
+# pt: Adicionados
+# tr: المضافة
+t-6f996cc5 = المضافة
+
+# pt: Alfabética
+# tr: أبجدي
+t-6e933dea = أبجدي
+
+# pt: Crie e adicione faixas pela folha de ações
+# tr: أنشئ واحدة وأضف أغاني من ورقة الإجراءات
+t-1be1501d = أنشئ واحدة وأضف أغاني من ورقة الإجراءات
+
+# pt: Ordenar
+# tr: ترتيب
+t-bdf6bc5c = ترتيب
+
+# pt: Organizar
+# tr: تنظيم
+t-75dd0d96 = تنظيم
+
+# pt: Procurar música nova
+# tr: البحث عن موسيقى جديدة
+t-7073b0ab = البحث عن موسيقى جديدة
+
+# pt: Recentes
+# tr: الأحدث
+t-84b09776 = الأحدث
+
+# pt: Tocando da biblioteca
+# tr: التشغيل من المكتبة
+t-682999de = التشغيل من المكتبة
+
+# pt: Ver em grade
+# tr: عرض شبكي
+t-263f2d2b = عرض شبكي
+
+# pt: Ver em lista
+# tr: عرض قائمة
+t-ee014527 = عرض قائمة
+
+# pt: Álbum · {artista}
+# tr: ألبوم · {artista}
+t-cb9087a8 = ألبوم · { $artista }
+
+# pt: Acesso liberado
+# tr: تم السماح بالوصول
+t-3af782af = تم السماح بالوصول
+
+# pt: Acesso liberado · {n} faixas
+# tr: تم السماح بالوصول · {n} أغنية
+t-3ced99fa = تم السماح بالوصول · { $n } أغنية
+
+# pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
+# tr: يشغّل Audiophile الملفات الموجودة على جهازك بجودتها الأصلية، بلا إعلانات وبلا إنترنت. دعه يقرأ مجلد الموسيقى.
+t-874d80ea = يشغّل Audiophile الملفات الموجودة على جهازك بجودتها الأصلية، بلا إعلانات وبلا إنترنت. دعه يقرأ مجلد الموسيقى.
+
+# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
+# tr: اقرن عبر رمز QR لجلب مجموعتك وطلب الألبومات والتحكم في أحدهما من الآخر. يمكنك فعل ذلك لاحقًا من أنت › الكمبيوتر.
+t-e4344b75 = اقرن عبر رمز QR لجلب مجموعتك وطلب الألبومات والتحكم في أحدهما من الآخر. يمكنك فعل ذلك لاحقًا من أنت › الكمبيوتر.
+
+# pt: Permitir acesso
+# tr: السماح بالوصول
+t-7c285f4d = السماح بالوصول
+
+# pt: Seguir
+# tr: التالي
+t-50e20016 = التالي
+
+# pt: Sua música
+# tr: موسيقاك
+t-c9c4b5b6 = موسيقاك
+
+# pt: Tem o Audiophile no PC?
+# tr: هل لديك Audiophile على الكمبيوتر؟
+t-0957f34b = هل لديك Audiophile على الكمبيوتر؟
+
+# pt: Trazer do Auxio Plus
+# tr: الجلب من Auxio Plus
+t-8bad3af6 = الجلب من Auxio Plus
+
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
+# tr: مشغّل لموسيقاك: يصدر الصوت كما هو في الملف وتمنحه الأغلفة لونه. ثلاث خطوات سريعة.
+t-9603b8ac = مشغّل لموسيقاك: يصدر الصوت كما هو في الملف وتمنحه الأغلفة لونه. ثلاث خطوات سريعة.
+
+# pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
+# tr: قادم من Auxio Plus؟ اجلب إحصاءاتك وقوائم التشغيل والإعدادات عبر نسخته الاحتياطية.
+t-1d419b3c = قادم من Auxio Plus؟ اجلب إحصاءاتك وقوائم التشغيل والإعدادات عبر نسخته الاحتياطية.
+
+# pt: Buscar na biblioteca
+# tr: البحث في المكتبة
+t-208673fa = البحث في المكتبة
+
+# pt: Confira a grafia, ou peça ao PC.
+# tr: تحقق من الإملاء، أو اطلب من الكمبيوتر.
+t-831756f1 = تحقق من الإملاء، أو اطلب من الكمبيوتر.
+
+# pt: Melhor resultado
+# tr: أفضل نتيجة
+t-85114dc7 = أفضل نتيجة
+
+# pt: Nada no aparelho com “{termo}”
+# tr: لا شيء على الجهاز بخصوص «{termo}»
+t-8b8ddef7 = لا شيء على الجهاز بخصوص «{ $termo }»
+
+# pt: Nenhuma playlist
+# tr: لا توجد قوائم تشغيل
+t-3b79d8d7 = لا توجد قوائم تشغيل
+
+# pt: Nenhuma playlist com “{termo}” no nome.
+# tr: لا توجد قائمة تشغيل تحتوي اسمها على «{termo}».
+t-4bb8721a = لا توجد قائمة تشغيل تحتوي اسمها على «{ $termo }».
+
+# pt: Álbum · {v}
+# tr: ألبوم · {v}
+t-bda1e2a4 = ألبوم · { $v }
+
+# pt: Amada
+# tr: مفضلة
+t-9d660d75 = مفضلة
+
+# pt: HI-RES
+# tr: HI-RES
+t-03d1fca9 = HI-RES
+
+# pt: Mais ações
+# tr: المزيد من الإجراءات
+t-ca566016 = المزيد من الإجراءات
+
+# pt: Selecionada
+# tr: محدد
+t-ba7471e1 = محدد
+
+# pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
+# tr: Android 14+: يتلقى DAC الأغنية بمعدلها وعمق بتاتها الأصليين، دون مزج أو تضخيم. يسري عند فتح التطبيق في المرة القادمة.
+t-14bdcd12 = Android 14+: يتلقى DAC الأغنية بمعدلها وعمق بتاتها الأصليين، دون مزج أو تضخيم. يسري عند فتح التطبيق في المرة القادمة.
+
+# pt: Ao tocar de um álbum ou artista, tocar…
+# tr: عند التشغيل من ألبوم أو فنان، شغّل…
+t-f379e0de = عند التشغيل من ألبوم أو فنان، شغّل…
+
+# pt: Ao tocar de uma lista, tocar…
+# tr: عند التشغيل من قائمة، شغّل…
+t-cd2e825e = عند التشغيل من قائمة، شغّل…
+
+# pt: Arquivos e pastas que começam com ponto
+# tr: الملفات والمجلدات التي تبدأ بنقطة
+t-80a5b8fc = الملفات والمجلدات التي تبدأ بنقطة
+
+# pt: Artistas que só participam de faixas ficam fora da lista de artistas
+# tr: الفنانون الذين يشاركون في الأغاني فقط لا يظهرون في قائمة الفنانين
+t-c41aa71b = الفنانون الذين يشاركون في الأغاني فقط لا يظهرون في قائمة الفنانين
+
+# pt: As playlists daqui aparecem no PC
+# tr: تظهر قوائم التشغيل من هنا على الكمبيوتر
+t-3d092e92 = تظهر قوائم التشغيل من هنا على الكمبيوتر
+
+# pt: Biblioteca
+# tr: المكتبة
+t-cb03a019 = المكتبة
+
+# pt: Bit-perfect no DAC USB
+# tr: Bit-perfect على DAC عبر USB
+t-90e679c1 = Bit-perfect على DAC عبر USB
+
+# pt: Cliques discretos (−26 dB); mudos no bit-perfect
+# tr: نقرات خفيفة (−26 dB)؛ صامتة في وضع bit-perfect
+t-52060d99 = نقرات خفيفة (−26 dB)؛ صامتة في وضع bit-perfect
+
+# pt: Com fio, Bluetooth ou USB
+# tr: سلكي أو Bluetooth أو USB
+t-08c010d0 = سلكي أو Bluetooth أو USB
+
+# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
+# tr: تُرسل أعداد التشغيل والمفضلة مع المزامنة (يدمجها الكمبيوتر مع بياناته)
+t-8d9af6c4 = تُرسل أعداد التشغيل والمفضلة مع المزامنة (يدمجها الكمبيوتر مع بياناته)
+
+# pt: Cor de destaque
+# tr: لون التمييز
+t-fb9c5a0a = لون التمييز
+
+# pt: Corta as capas que não são quadradas, em vez de mostrar inteiras
+# tr: يقصّ الأغلفة غير المربعة بدل عرضها كاملة
+t-7e8cbdf9 = يقصّ الأغلفة غير المربعة بدل عرضها كاملة
+
+# pt: Deixa de fora toques, alarmes, gravações e audiolivros
+# tr: يستبعد النغمات والمنبهات والتسجيلات والكتب الصوتية
+t-bef3eebc = يستبعد النغمات والمنبهات والتسجيلات والكتب الصوتية
+
+# pt: Depois de 3 segundos, “anterior” reinicia a faixa
+# tr: بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
+t-7778783a = بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
+
+# pt: Estatísticas, playlists e configurações do backup dele
+# tr: الإحصاءات وقوائم التشغيل والإعدادات من نسخته الاحتياطية
+t-4f4300ec = الإحصاءات وقوائم التشغيل والإعدادات من نسخته الاحتياطية
+
+# pt: Excluir uma pasta
+# tr: استبعاد مجلد
+t-720f5f67 = استبعاد مجلد
+
+# pt: Faixas do artista (tocar tudo)
+# tr: أغاني الفنان (تشغيل الكل)
+t-812673d8 = أغاني الفنان (تشغيل الكل)
+
+# pt: Faixas do gênero (tocar tudo)
+# tr: أغاني النوع (تشغيل الكل)
+t-d7451088 = أغاني النوع (تشغيل الكل)
+
+# pt: Faixas no álbum
+# tr: الأغاني في الألبوم
+t-d2591340 = الأغاني في الألبوم
+
+# pt: Fichas da biblioteca
+# tr: علامات تبويب المكتبة
+t-cd5cce9a = علامات تبويب المكتبة
+
+# pt: Fichas de Faixas, Álbuns e Artistas nos resultados
+# tr: علامات الأغاني والألبومات والفنانين في النتائج
+t-6052ebb0 = علامات الأغاني والألبومات والفنانين في النتائج
+
+# pt: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+# tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
+
+# pt: Há uma falha registrada
+# tr: هناك عطل مسجّل
+t-43cf4006 = هناك عطل مسجّل
+
+# pt: Interface
+# tr: الواجهة
+t-7d000dd0 = الواجهة
+
+# pt: Ler tudo de novo
+# tr: إعادة المسح بالكامل
+t-ecc68ba3 = إعادة المسح بالكامل
+
+# pt: Ler tudo de novo?
+# tr: إعادة المسح بالكامل؟
+t-588dc694 = إعادة المسح بالكامل؟
+
+# pt: Licenças
+# tr: التراخيص
+t-52bb8c96 = التراخيص
+
+# pt: Mais tocadas primeiro
+# tr: الأكثر تشغيلًا أولًا
+t-416ca59d = الأكثر تشغيلًا أولًا
+
+# pt: Mandar estatísticas ao PC
+# tr: إرسال الإحصاءات إلى الكمبيوتر
+t-710d36c1 = إرسال الإحصاءات إلى الكمبيوتر
+
+# pt: Mandar o relatório
+# tr: إرسال التقرير
+t-f3809fff = إرسال التقرير
+
+# pt: Mandar playlists ao PC
+# tr: إرسال قوائم التشغيل إلى الكمبيوتر
+t-e803212c = إرسال قوائم التشغيل إلى الكمبيوتر
+
+# pt: Menos movimento
+# tr: تقليل الحركة
+t-c98a7387 = تقليل الحركة
+
+# pt: Música nova ou apagada entra na coleção sozinha
+# tr: تدخل الموسيقى الجديدة أو المحذوفة إلى المجموعة تلقائيًا
+t-ca8780e3 = تدخل الموسيقى الجديدة أو المحذوفة إلى المجموعة تلقائيًا
+
+# pt: Na ordem do disco
+# tr: بترتيب القرص
+t-f395e454 = بترتيب القرص
+
+# pt: Nas capas e nos cartões
+# tr: على الأغلفة والبطاقات
+t-09f2179c = على الأغلفة والبطاقات
+
+# pt: Nenhum PC
+# tr: لا يوجد كمبيوتر
+t-374d87f9 = لا يوجد كمبيوتر
+
+# pt: Nenhuma falha registrada
+# tr: لا يوجد عطل مسجّل
+t-58416a69 = لا يوجد عطل مسجّل
+
+# pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
+# tr: عند «تكرار الأغنية»، يتوقف مؤقتًا في النهاية بدل أن يبدأ من جديد
+t-60e1669f = عند «تكرار الأغنية»، يتوقف مؤقتًا في النهاية بدل أن يبدأ من جديد
+
+# pt: O que está nelas fica fora da coleção
+# tr: ما بداخلها يبقى خارج المجموعة
+t-964caa46 = ما بداخلها يبقى خارج المجموعة
+
+# pt: Os padrões ( ; / feat. & )
+# tr: الافتراضية ( ; / feat. & )
+t-88479987 = الافتراضية ( ; / feat. & )
+
+# pt: PC
+# tr: الكمبيوتر
+t-2e000424 = الكمبيوتر
+
+# pt: Para a direita
+# tr: إلى اليمين
+t-0c443c7e = إلى اليمين
+
+# pt: Para a esquerda
+# tr: إلى اليسار
+t-bd7e9662 = إلى اليسار
+
+# pt: Pareamento e sincronização
+# tr: الإقران والمزامنة
+t-9bbecc99 = الإقران والمزامنة
+
+# pt: Pastas com música
+# tr: مجلدات الموسيقى
+t-cc00670e = مجلدات الموسيقى
+
+# pt: Pastas excluídas
+# tr: المجلدات المستبعدة
+t-007d6e30 = المجلدات المستبعدة
+
+# pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
+# tr: قد يستغرق بضع دقائق في المجموعات الكبيرة. تبقى أعداد التشغيل والمفضلة.
+t-96ef1290 = قد يستغرق بضع دقائق في المجموعات الكبيرة. تبقى أعداد التشغيل والمفضلة.
+
+# pt: Por ano
+# tr: حسب السنة
+t-4da6b58e = حسب السنة
+
+# pt: Procurando música nova
+# tr: جارٍ البحث عن موسيقى جديدة
+t-665c8a5c = جارٍ البحث عن موسيقى جديدة
+
+# pt: Procurar música agora
+# tr: البحث عن موسيقى الآن
+t-80d77b97 = البحث عن موسيقى الآن
+
+# pt: Pular de faixa pausado continua pausado
+# tr: تخطي الأغاني أثناء الإيقاف المؤقت يبقي التشغيل متوقفًا
+t-c2d5a4ee = تخطي الأغاني أثناء الإيقاف المؤقت يبقي التشغيل متوقفًا
+
+# pt: Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app
+# tr: عندما لا تحتوي الأغنية على كلمات، يبحث عنها في LRCLIB (يُرسل الفنان والعنوان والألبوم والمدة فقط) ويحفظها في التطبيق
+t-6835052f = عندما لا تحتوي الأغنية على كلمات، يبحث عنها في LRCLIB (يُرسل الفنان والعنوان والألبوم والمدة فقط) ويحفظها في التطبيق
+
+# pt: Relatório de diagnóstico
+# tr: تقرير التشخيص
+t-b4214a89 = تقرير التشخيص
+
+# pt: Relê as etiquetas de todos os arquivos
+# tr: يعيد قراءة علامات كل الملفات
+t-926cfa08 = يعيد قراءة علامات كل الملفات
+
+# pt: Sem desfoque nem animações longas
+# tr: بدون تمويه ولا حركات طويلة
+t-0672ac14 = بدون تمويه ولا حركات طويلة
+
+# pt: Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.
+# tr: إن لم يوجد أي مجلد، فمجلد الموسيقى في الجهاز. ويُضاف مجلد الكمبيوتر دائمًا.
+t-1b0d508f = إن لم يوجد أي مجلد، فمجلد الموسيقى في الجهاز. ويُضاف مجلد الكمبيوتر دائمًا.
+
+# pt: Separadores (um espaço entre eles)
+# tr: الفواصل (مسافة واحدة بينها)
+t-32f0ffc4 = الفواصل (مسافة واحدة بينها)
+
+# pt: Tirar o app dos recentes para a música
+# tr: إزالة التطبيق من الأحدث توقف الموسيقى
+t-27c7e1a1 = إزالة التطبيق من الأحدث توقف الموسيقى
+
+# pt: Tirar {caminho}
+# tr: إزالة {caminho}
+t-effc6602 = إزالة { $caminho }
+
+# pt: Tocadas há pouco primeiro
+# tr: الأحدث تشغيلًا أولًا
+t-3d5b33d7 = الأحدث تشغيلًا أولًا
+
+# pt: Tocar outra lista continua embaralhando se já estava
+# tr: تشغيل قائمة أخرى يبقي التشغيل العشوائي إن كان مفعّلًا
+t-c3f4028b = تشغيل قائمة أخرى يبقي التشغيل العشوائي إن كان مفعّلًا
+
+# pt: Toque para mostrar ou esconder; as setas mudam a ordem
+# tr: اضغط للإظهار أو الإخفاء؛ وتغيّر الأسهم الترتيب
+t-1030d89f = اضغط للإظهار أو الإخفاء؛ وتغيّر الأسهم الترتيب
+
+# pt: Toques curtos ao confirmar, arrastar e soltar
+# tr: نقرات قصيرة عند التأكيد والسحب والإفلات
+t-9405dfed = نقرات قصيرة عند التأكيد والسحب والإفلات
+
+# pt: Vibração ao tocar
+# tr: الاهتزاز عند اللمس
+t-a2a96e11 = الاهتزاز عند اللمس
+
+# pt: “The Beatles” fica no B
+# tr: «The Beatles» تُصنَّف تحت B
+t-4ca670c3 = «The Beatles» تُصنَّف تحت B
+
+# pt: Escolha outro gênero ou traga mais música do PC.
+# tr: اختر نوعًا آخر أو اجلب المزيد من الموسيقى من الكمبيوتر.
+t-4cbeec84 = اختر نوعًا آخر أو اجلب المزيد من الموسيقى من الكمبيوتر.
+
+# pt: Inteira
+# tr: كاملة
+t-d3a8bd4d = كاملة
+
+# pt: Nada para descobrir aqui
+# tr: لا شيء لاكتشافه هنا
+t-d27f34aa = لا شيء لاكتشافه هنا
+
+# pt: Salva em {p}
+# tr: تم الحفظ في {p}
+t-f51479ca = تم الحفظ في { $p }
+
+# pt: Tirada de {p}
+# tr: تمت الإزالة من {p}
+t-a48a17f5 = تمت الإزالة من { $p }
+
+# pt: Amar tudo
+# tr: إضافة الكل إلى المفضلة
+t-64522fca = إضافة الكل إلى المفضلة
+
+# pt: Disco {d}
+# tr: القرص {d}
+t-ba09aae3 = القرص { $d }
+
+# pt: Editar
+# tr: تعديل
+t-39461426 = تعديل
+
+# pt: Playlist vazia
+# tr: قائمة تشغيل فارغة
+t-90b47090 = قائمة تشغيل فارغة
+
+# pt: Segure uma faixa, um álbum ou um artista e escolha “Adicionar a uma playlist”.
+# tr: اضغط مطولًا على أغنية أو ألبوم أو فنان واختر «إضافة إلى قائمة تشغيل».
+t-d31d4863 = اضغط مطولًا على أغنية أو ألبوم أو فنان واختر «إضافة إلى قائمة تشغيل».
+
+# pt: Álbum{ano}
+# tr: ألبوم{ano}
+t-1b59a9fd = ألبوم{ $ano }
+
+# pt:  e vai para o PC na sincronização.
+# tr:  وتنتقل إلى الكمبيوتر عند المزامنة.
+t-412ff0dc = {""} وتنتقل إلى الكمبيوتر عند المزامنة.
+
+# pt: 4 semanas
+# tr: 4 أسابيع
+t-af03f56f = 4 أسابيع
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+t-bd5cb77e = تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+
+# pt: Desde sempre
+# tr: منذ البداية
+t-794457a4 = منذ البداية
+
+# pt: Dias da semana
+# tr: أيام الأسبوع
+t-523d119c = أيام الأسبوع
+
+# pt: Este ano
+# tr: هذا العام
+t-1405eabe = هذا العام
+
+# pt: Nada tocado neste período
+# tr: لا شيء شُغّل في هذه الفترة
+t-893b429d = لا شيء شُغّل في هذه الفترة
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
+t-36f0c907 = استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
+
+# pt: Quando você ouve
+# tr: متى تستمع
+t-f2ab4849 = متى تستمع
+
+# pt: Seus artistas
+# tr: فنانوك
+t-b7297f34 = فنانوك
+
+# pt: Seus álbuns
+# tr: ألبوماتك
+t-2c27e5ab = ألبوماتك
+
+# pt: Suas estatísticas
+# tr: إحصاءاتك
+t-e438e6b7 = إحصاءاتك
+
+# pt: Suas faixas
+# tr: أغانيك
+t-9a95bf1b = أغانيك
+
+# pt: dia seguido
+# tr: يوم متتالٍ
+t-e765f343 = يوم متتالٍ
+
+# pt: dias seguidos
+# tr: أيام متتالية
+t-1fd9e649 = أيام متتالية
+
+# pt: faixas únicas
+# tr: أغنية فريدة
+t-13415010 = أغنية فريدة
+
+# pt: minutos ouvidos
+# tr: دقيقة استماع
+t-6aca9979 = دقيقة استماع
+
+# pt: reproduções
+# tr: مرة تشغيل
+t-a9ad9532 = مرة تشغيل
+
+# pt: Anos {d}
+# tr: عقد {d}
+t-59c5910e = عقد { $d }
+
+# pt: Nada aqui por enquanto
+# tr: لا شيء هنا حتى الآن
+t-cd6f8243 = لا شيء هنا حتى الآن
+
+# pt: O PC procura no Soulseek, baixa, converte e manda para cá.
+# tr: يبحث الكمبيوتر في Soulseek وينزّل ويحوّل ويرسل إلى هنا.
+t-d1f75d37 = يبحث الكمبيوتر في Soulseek وينزّل ويحوّل ويرسل إلى هنا.
+
+# pt: Os álbuns que entraram por último
+# tr: الألبومات التي دخلت مؤخرًا
+t-1b5306a9 = الألبومات التي دخلت مؤخرًا
+
+# pt: Pareie com o PC na aba PC para pedir músicas que não estão aqui.
+# tr: اقرن مع الكمبيوتر من تبويب الكمبيوتر لطلب موسيقى غير موجودة هنا.
+t-f9fe6b02 = اقرن مع الكمبيوتر من تبويب الكمبيوتر لطلب موسيقى غير موجودة هنا.
+
+# pt: Pedir “{termo}” ao PC
+# tr: اطلب «{termo}» من الكمبيوتر
+t-7bfd61ca = اطلب «{ $termo }» من الكمبيوتر
+
+# pt: Arrastar para reordenar
+# tr: اسحب لإعادة الترتيب
+t-e98da86b = اسحب لإعادة الترتيب
+
+# pt: Limpar o que vem a seguir
+# tr: مسح ما سيُشغَّل لاحقًا
+t-2f037046 = مسح ما سيُشغَّل لاحقًا
+
+# pt: Parar de repetir o bloco
+# tr: إيقاف تكرار المجموعة
+t-11898313 = إيقاف تكرار المجموعة
+
+# pt: Desafixado
+# tr: أُلغي التثبيت
+t-4cd3d721 = أُلغي التثبيت
+
+# pt: Desafixar {titulo}
+# tr: إلغاء تثبيت {titulo}
+t-472dbd3d = إلغاء تثبيت { $titulo }
+
+# pt: Descer {titulo}
+# tr: نقل {titulo} للأسفل
+t-ba99a5ea = نقل { $titulo } للأسفل
+
+# pt: FIXADOS
+# tr: المثبّتة
+t-dd9b48ef = المثبّتة
+
+# pt: Fixado
+# tr: مثبّت
+t-39e11b06 = مثبّت
+
+# pt: Fixado na biblioteca
+# tr: مثبّت في المكتبة
+t-43c314b1 = مثبّت في المكتبة
+
+# pt: Fixar {titulo}
+# tr: تثبيت {titulo}
+t-3bd01376 = تثبيت { $titulo }
+
+# pt: Subir {titulo}
+# tr: نقل {titulo} للأعلى
+t-810036e9 = نقل { $titulo } للأعلى
+
+# pt: As estatísticas já foram trazidas antes: não somam de novo.
+# tr: سبق جلب الإحصاءات: لن تُجمع مرة أخرى.
+t-e2def2a6 = سبق جلب الإحصاءات: لن تُجمع مرة أخرى.
+
+# pt: Backup
+# tr: النسخ الاحتياطي
+t-06bfc1ff = النسخ الاحتياطي
+
+# pt: Backup do Auxio Plus {v}
+# tr: نسخة Auxio Plus الاحتياطية {v}
+t-8c33597a = نسخة Auxio Plus الاحتياطية { $v }
+
+# pt: Backup do Auxio importado
+# tr: تم استيراد نسخة Auxio الاحتياطية
+t-3af983db = تم استيراد نسخة Auxio الاحتياطية
+
+# pt: Desfazer a importação
+# tr: التراجع عن الاستيراد
+t-2249926d = التراجع عن الاستيراد
+
+# pt: Desfazer a importação do Auxio?
+# tr: التراجع عن استيراد Auxio؟
+t-3fd50c11 = التراجع عن استيراد Auxio؟
+
+# pt: Escolher o arquivo do backup
+# tr: اختيار ملف النسخة الاحتياطية
+t-27d3dcd3 = اختيار ملف النسخة الاحتياطية
+
+# pt: Estatísticas, playlists e configurações voltam a ser como antes. O app recomeça.
+# tr: تعود الإحصاءات وقوائم التشغيل والإعدادات كما كانت. يُعاد تشغيل التطبيق.
+t-dd53f642 = تعود الإحصاءات وقوائم التشغيل والإعدادات كما كانت. يُعاد تشغيل التطبيق.
+
+# pt: Importado. O que veio e o que ficou:
+# tr: تم الاستيراد. ما جاء وما بقي:
+t-2db2e7ce = تم الاستيراد. ما جاء وما بقي:
+
+# pt: Lendo as músicas e casando com o backup…
+# tr: جارٍ قراءة موسيقاك ومطابقتها مع النسخة الاحتياطية…
+t-163a4628 = جارٍ قراءة موسيقاك ومطابقتها مع النسخة الاحتياطية…
+
+# pt: No Auxio Plus, abra Configurações › Backup › Exportar backup. Depois escolha o arquivo aqui: primeiro você vê o que vai acontecer, e nada muda até tocar em Importar.
+# tr: في Auxio Plus، افتح الإعدادات › النسخ الاحتياطي › تصدير نسخة احتياطية. ثم اختر الملف هنا: ترى أولًا ما سيحدث، ولا يتغير شيء حتى تضغط على استيراد.
+t-af0a2865 = في Auxio Plus، افتح الإعدادات › النسخ الاحتياطي › تصدير نسخة احتياطية. ثم اختر الملف هنا: ترى أولًا ما سيحدث، ولا يتغير شيء حتى تضغط على استيراد.
+
+# pt: Não deu para ler o arquivo
+# tr: تعذّرت قراءة الملف
+t-7fbb71e5 = تعذّرت قراءة الملف
+
+# pt: não vem
+# tr: لن يُجلب
+t-91016058 = لن يُجلب
+
+# pt: {area} ({n})
+# tr: {area} ({n})
+t-2b1b5cb9 = { $area } ({ $n })
+
+# pt: {a} músicas com estatísticas achadas, {n} que não estão aqui; {p} playlists novas; {c} configurações
+# tr: تم العثور على {a} أغنية بإحصاءات، و{n} غير موجودة على هذا الهاتف؛ {p} قوائم تشغيل جديدة؛ {c} إعدادات
+t-badc08d9 = تم العثور على { $a } أغنية بإحصاءات، و{ $n } غير موجودة على هذا الهاتف؛ { $p } قوائم تشغيل جديدة؛ { $c } إعدادات
+
+# pt: + Adicionar da biblioteca
+# tr: + إضافة من المكتبة
+t-75145d75 = + إضافة من المكتبة
+
+# pt: Abrir suas estatísticas
+# tr: فتح إحصاءاتك
+t-c5e546cb = فتح إحصاءاتك
+
+# pt: Adicionados recentemente
+# tr: أضيفت مؤخرًا
+t-b5ef4c5e = أضيفت مؤخرًا
+
+# pt: Adicionar ao Início
+# tr: إضافة إلى الرئيسية
+t-91de32e7 = إضافة إلى الرئيسية
+
+# pt: Chegou do PC
+# tr: وصل من الكمبيوتر
+t-6ce94594 = وصل من الكمبيوتر
+
+# pt: Copie músicas para a pasta Música do aparelho, ou pareie com o PC para trazer a sua coleção.
+# tr: انسخ الموسيقى إلى مجلد الموسيقى في الجهاز، أو اقرن مع الكمبيوتر لجلب مجموعتك.
+t-d435ad6e = انسخ الموسيقى إلى مجلد الموسيقى في الجهاز، أو اقرن مع الكمبيوتر لجلب مجموعتك.
+
+# pt: Em alta resolução
+# tr: بدقة عالية
+t-98b3b3b6 = بدقة عالية
+
+# pt: Lendo a sua música · {feitos} de {total}
+# tr: جارٍ قراءة موسيقاك · {feitos} من {total}
+t-8c2cf6d7 = جارٍ قراءة موسيقاك · { $feitos } من { $total }
+
+# pt: Mais de {nome}
+# tr: المزيد من {nome}
+t-73160615 = المزيد من { $nome }
+
+# pt: Mais dos seus gêneros
+# tr: المزيد من أنواعك
+t-4fb1b266 = المزيد من أنواعك
+
+# pt: Nenhuma música por aqui ainda
+# tr: لا توجد موسيقى هنا بعد
+t-308ee313 = لا توجد موسيقى هنا بعد
+
+# pt: Números da coleção
+# tr: أرقام المجموعة
+t-c7aeb9ab = أرقام المجموعة
+
+# pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original. Deixe ele ler a pasta Música.
+# tr: يشغّل Audiophile الملفات الموجودة على هذا الجهاز بجودتها الأصلية. دعه يقرأ مجلد الموسيقى.
+t-ca9a2bc8 = يشغّل Audiophile الملفات الموجودة على هذا الجهاز بجودتها الأصلية. دعه يقرأ مجلد الموسيقى.
+
+# pt: O que, quanto e quando você ouviu
+# tr: ماذا استمعت وكم ومتى
+t-bac54d29 = ماذا استمعت وكم ومتى
+
+# pt: PC: {rotulo}
+# tr: الكمبيوتر: {rotulo}
+t-a63b0bb1 = الكمبيوتر: { $rotulo }
+
+# pt: Procurando música no aparelho…
+# tr: جارٍ البحث عن موسيقى على الجهاز…
+t-6e3c590b = جارٍ البحث عن موسيقى على الجهاز…
+
+# pt: Seu ano em música
+# tr: عامك في الموسيقى
+t-5f2cfa20 = عامك في الموسيقى
+
+# pt: Seu {ano} em música
+# tr: عامك {ano} في الموسيقى
+t-65a3390a = عامك { $ano } في الموسيقى
+
+# pt: Sua música, sem anúncios e sem internet
+# tr: موسيقاك، بلا إعلانات وبلا إنترنت
+t-764d48b0 = موسيقاك، بلا إعلانات وبلا إنترنت
+
+# pt: Tocados recentemente
+# tr: شُغّلت مؤخرًا
+t-3e67844b = شُغّلت مؤخرًا
+
+# pt: Toque para mostrar ou esconder; as setas mudam a ordem.
+# tr: اضغط للإظهار أو الإخفاء؛ وتغيّر الأسهم الترتيب.
+t-2de51ea3 = اضغط للإظهار أو الإخفاء؛ وتغيّر الأسهم الترتيب.
+
+# pt: Tudo da biblioteca já está no Início.
+# tr: كل ما في المكتبة موجود بالفعل في الرئيسية.
+t-be8e23df = كل ما في المكتبة موجود بالفعل في الرئيسية.
+
+# pt: {hiRes} em alta resolução · tudo no aparelho, sem internet
+# tr: {hiRes} بدقة عالية · كله على الجهاز، بلا إنترنت
+t-ec3e3205 = { $hiRes } بدقة عالية · كله على الجهاز، بلا إنترنت
+
+# pt: Aponte para o QR na tela Aparelhos do PC
+# tr: وجّه الكاميرا نحو رمز QR في شاشة الأجهزة على الكمبيوتر
+t-2996bde2 = وجّه الكاميرا نحو رمز QR في شاشة الأجهزة على الكمبيوتر
+
+# pt: Sem a câmera não dá para ler o QR
+# tr: بدون الكاميرا لا يمكن قراءة رمز QR
+t-f16ab502 = بدون الكاميرا لا يمكن قراءة رمز QR
+
+# pt: Use “Colar o link” na aba PC, ou permita a câmera nas configurações do Android.
+# tr: استخدم «لصق الرابط» في تبويب الكمبيوتر، أو اسمح بالكاميرا من إعدادات Android.
+t-514178fd = استخدم «لصق الرابط» في تبويب الكمبيوتر، أو اسمح بالكاميرا من إعدادات Android.
+
+# pt: A seguir
+# tr: التالي
+t-1477df1b = التالي
+
+# pt: Este artista não tem lançamentos deste tipo na coleção.
+# tr: ليس لهذا الفنان إصدارات من هذا النوع في المجموعة.
+t-aea94d11 = ليس لهذا الفنان إصدارات من هذا النوع في المجموعة.
+
+# pt: FAIXA · ESCONDIDA
+# tr: أغنية · مخفية
+t-e1ad8b7b = أغنية · مخفية
+
+# pt: Faixa escondida: some do Descobrir e a fila pula ela
+# tr: أغنية مخفية: تختفي من «اكتشف» وتتخطاها قائمة الانتظار
+t-a5afe25c = أغنية مخفية: تختفي من «اكتشف» وتتخطاها قائمة الانتظار
+
+# pt: Letra: {origem}
+# tr: الكلمات: {origem}
+t-65eaa800 = الكلمات: { $origem }
+
+# pt: Limpar seleção
+# tr: مسح التحديد
+t-1f799884 = مسح التحديد
+
+# pt: Nada aqui
+# tr: لا شيء هنا
+t-9badc48d = لا شيء هنا
+
+# pt: Ponha um .lrc ao lado do arquivo, ou deixe as letras online ligadas.
+# tr: ضع ملف .lrc بجانب الملف، أو أبقِ الكلمات عبر الإنترنت مفعّلة.
+t-d63f84de = ضع ملف .lrc بجانب الملف، أو أبقِ الكلمات عبر الإنترنت مفعّلة.
+
+# pt: {n} selecionadas
+# tr: تم تحديد {n}
+t-281990ba = تم تحديد { $n }
+
+# pt: Abrir a letra
+# tr: فتح الكلمات
+t-f8009fe4 = فتح الكلمات
+
+# pt: Abrir o artista
+# tr: فتح صفحة الفنان
+t-e664c808 = فتح صفحة الفنان
+
+# pt: Desembaralhar
+# tr: إلغاء التشغيل العشوائي
+t-a4dd430a = إلغاء التشغيل العشوائي
+
+# pt: Enviar
+# tr: إرسال
+t-4302a4a0 = إرسال
+
+# pt: Esta faixa não tem letra
+# tr: لا توجد كلمات لهذه الأغنية
+t-5a4f54bc = لا توجد كلمات لهذه الأغنية
+
+# pt: Fechar a letra
+# tr: إغلاق الكلمات
+t-72b9bfcf = إغلاق الكلمات
+
+# pt: Fechar o player
+# tr: إغلاق المشغّل
+t-831972c6 = إغلاق المشغّل
+
+# pt: Não repetir
+# tr: بلا تكرار
+t-d3604bf1 = بلا تكرار
+
+# pt: Pular para esta linha
+# tr: الانتقال إلى هذا السطر
+t-42272a9c = الانتقال إلى هذا السطر
+
+# pt: Repetir a faixa
+# tr: تكرار الأغنية
+t-b60aa246 = تكرار الأغنية
+
+# pt: Repetir a fila
+# tr: تكرار قائمة الانتظار
+t-002be3b1 = تكرار قائمة الانتظار
+
+# pt: Sua fila
+# tr: قائمة انتظارك
+t-e013fe96 = قائمة انتظارك
+
+# pt: sincronizada · {origem}
+# tr: متزامنة · {origem}
+t-b7fb14c6 = متزامنة · { $origem }
+
+# pt:  · direto
+# tr:  · مباشر
+t-d38f89fb = {""} · مباشر
+
+# pt:  · pelo relay
+# tr:  · عبر relay
+t-de8228ef = {""} · عبر relay
+
+# pt: Aceita MP3
+# tr: قبول MP3
+t-f32984b6 = قبول MP3
+
+# pt: Anterior no PC
+# tr: السابق على الكمبيوتر
+t-e1a91355 = السابق على الكمبيوتر
+
+# pt: Artista e álbum (ou faixa)
+# tr: الفنان والألبوم (أو الأغنية)
+t-29162074 = الفنان والألبوم (أو الأغنية)
+
+# pt: Baixar o volume do PC
+# tr: خفض صوت الكمبيوتر
+t-04d71df1 = خفض صوت الكمبيوتر
+
+# pt: Colar o link
+# tr: لصق الرابط
+t-28f62509 = لصق الرابط
+
+# pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
+# tr: مع Audiophile على الكمبيوتر، يمكنك طلب الألبومات من هنا (يبحث ويحمّل ويتحقق من الجودة)، وتصلك الموسيقى على هاتفك تلقائيًا، وتتحكم في ما يُشغَّل هناك. بلا حساب وبلا سحابة: كمبيوترك فقط.
+t-3153308c = مع Audiophile على الكمبيوتر، يمكنك طلب الألبومات من هنا (يبحث ويحمّل ويتحقق من الجودة)، وتصلك الموسيقى على هاتفك تلقائيًا، وتتحكم في ما يُشغَّل هناك. بلا حساب وبلا سحابة: كمبيوترك فقط.
+
+# pt: Discografia
+# tr: الأعمال الكاملة
+t-539b4ff1 = الأعمال الكاملة
+
+# pt: Escolher fonte
+# tr: اختيار المصدر
+t-1a7896d4 = اختيار المصدر
+
+# pt: Esquecer este PC
+# tr: نسيان هذا الكمبيوتر
+t-ec65ea08 = نسيان هذا الكمبيوتر
+
+# pt: Ler o QR do PC
+# tr: مسح رمز QR الخاص بالكمبيوتر
+t-0cce3bfe = مسح رمز QR الخاص بالكمبيوتر
+
+# pt: Ligue o celular ao seu PC
+# tr: اربط هاتفك بالكمبيوتر
+t-ef5dd88e = اربط هاتفك بالكمبيوتر
+
+# pt: Link do PC
+# tr: رابط الكمبيوتر
+t-82f0b24f = رابط الكمبيوتر
+
+# pt: Nada tocando no PC agora
+# tr: لا شيء قيد التشغيل على الكمبيوتر الآن
+t-efea0123 = لا شيء قيد التشغيل على الكمبيوتر الآن
+
+# pt: No PC, abra Aparelhos e permita “{v}”. Esta tela atualiza sozinha.
+# tr: على الكمبيوتر، افتح الأجهزة واسمح بـ«{v}». تتحدّث هذه الشاشة تلقائيًا.
+t-f9fa6292 = على الكمبيوتر، افتح الأجهزة واسمح بـ«{ $v }». تتحدّث هذه الشاشة تلقائيًا.
+
+# pt: No PC: Aparelhos → Parear um celular. Depois:
+# tr: على الكمبيوتر: الأجهزة ← إقران هاتف. ثم:
+t-0031a245 = على الكمبيوتر: الأجهزة ← إقران هاتف. ثم:
+
+# pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
+# tr: الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
+t-2db648dd = الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
+t-1f74c3f0 = سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
+
+# pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
+# tr: يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
+t-40d983ac = يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
+
+# pt: Os álbuns que você escolher no PC chegam sozinhos
+# tr: الألبومات التي تختارها على الكمبيوتر تصلك تلقائيًا
+t-b9f22cc2 = الألبومات التي تختارها على الكمبيوتر تصلك تلقائيًا
+
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
+# tr: أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
+t-b817045a = أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
+
+# pt: Pareando…
+# tr: جارٍ الإقران…
+t-b840be23 = جارٍ الإقران…
+
+# pt: Parear
+# tr: إقران
+t-a9500c90 = إقران
+
+# pt: Pedidos
+# tr: الطلبات
+t-1a5ac945 = الطلبات
+
+# pt: Pedir música
+# tr: طلب موسيقى
+t-915ea927 = طلب موسيقى
+
+# pt: Próxima no PC
+# tr: التالي على الكمبيوتر
+t-759bb7d0 = التالي على الكمبيوتر
+
+# pt: Recebendo {arquivosFeitos} de {arquivos}
+# tr: جارٍ استلام {arquivosFeitos} من {arquivos}
+t-d17eef67 = جارٍ استلام { $arquivosFeitos } من { $arquivos }
+
+# pt: Receber a música do PC
+# tr: استلام الموسيقى من الكمبيوتر
+t-9e9dbcea = استلام الموسيقى من الكمبيوتر
+
+# pt: Sincronizar agora
+# tr: مزامنة الآن
+t-6f06ac6d = مزامنة الآن
+
+# pt: Subir o volume do PC
+# tr: رفع صوت الكمبيوتر
+t-9512fc49 = رفع صوت الكمبيوتر
+
+# pt: Só carregando
+# tr: أثناء الشحن فقط
+t-6709e7e6 = أثناء الشحن فقط
+
+# pt: Só no Wi-Fi
+# tr: عبر Wi-Fi فقط
+t-05a79849 = عبر Wi-Fi فقط
+
+# pt: Só sem perdas
+# tr: بدون فقدان فقط
+t-777900bc = بدون فقدان فقط
+
+# pt: Tocando no PC
+# tr: قيد التشغيل على الكمبيوتر
+t-bdf59c3f = قيد التشغيل على الكمبيوتر
+
+# pt: arquivo novo
+# tr: ملف جديد
+t-e1e4c340 = ملف جديد
+
+# pt: arquivos novos
+# tr: ملفات جديدة
+t-86dce790 = ملفات جديدة
+
+# pt: erro
+# tr: خطأ
+t-356a7279 = خطأ
+
+# pt: erros
+# tr: أخطاء
+t-209185be = أخطاء
+
+# pt: tudo em dia
+# tr: كل شيء محدّث
+t-e4cfeb2d = كل شيء محدّث
+
+# pt: {naFila} pedido(s) esperando o PC voltar
+# tr: {naFila} من الطلبات في انتظار عودة الكمبيوتر
+t-c2142074 = { $naFila } من الطلبات في انتظار عودة الكمبيوتر
+
+# pt: Última sincronização: {novo}
+# tr: آخر مزامنة: {novo}
+t-5fea5f4e = آخر مزامنة: { $novo }
+
+# pt: álbum novo
+# tr: ألبوم جديد
+t-b1050c1f = ألبوم جديد
+
+# pt: álbuns novos
+# tr: ألبومات جديدة
+t-daea4664 = ألبومات جديدة
+
+# pt: “Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma.
+# tr: «طلب» يترك للكمبيوتر اختيار أفضل مصدر؛ و«اختيار المصدر» يعرض الخيارات مع تقييم كل منها.
+t-ce8c17c9 = «طلب» يترك للكمبيوتر اختيار أفضل مصدر؛ و«اختيار المصدر» يعرض الخيارات مع تقييم كل منها.
+
+# pt:  · procurando no Soulseek
+# tr:  · جارٍ البحث في Soulseek
+t-3bcc479b = {""} · جارٍ البحث في Soulseek
+
+# pt: Aceitar assim mesmo
+# tr: قبول على أي حال
+t-f7b36f0e = قبول على أي حال
+
+# pt: Aceito
+# tr: مقبول
+t-920b38de = مقبول
+
+# pt: Escolha a fonte
+# tr: اختر المصدر
+t-05e2a821 = اختر المصدر
+
+# pt: Escolher esta fonte
+# tr: اختيار هذا المصدر
+t-c78e3317 = اختيار هذا المصدر
+
+# pt: Fontes encontradas
+# tr: المصادر التي وُجدت
+t-16afc08a = المصادر التي وُجدت
+
+# pt: Lendo o pedido no PC…
+# tr: جارٍ قراءة الطلب على الكمبيوتر…
+t-a63daac7 = جارٍ قراءة الطلب على الكمبيوتر…
+
+# pt: Lista de desejos
+# tr: قائمة الأمنيات
+t-ef8eb6d6 = قائمة الأمنيات
+
+# pt: Na lista de desejos: o PC tenta de tempos em tempos
+# tr: في قائمة الأمنيات: يحاول الكمبيوتر من وقت لآخر
+t-5b06cbcc = في قائمة الأمنيات: يحاول الكمبيوتر من وقت لآخر
+
+# pt: Nenhum álbum de estúdio de {artista} falta na coleção do PC.
+# tr: لا ينقص مجموعة الكمبيوتر أي ألبوم استوديو لـ{artista}.
+t-adbeddc8 = لا ينقص مجموعة الكمبيوتر أي ألبوم استوديو لـ{ $artista }.
+
+# pt: O PC está consultando o MusicBrainz…
+# tr: يستعلم الكمبيوتر من MusicBrainz…
+t-6bf3bc6f = يستعلم الكمبيوتر من MusicBrainz…
+
+# pt: O que falta de {artista}
+# tr: ما ينقص من {artista}
+t-b7a7c8da = ما ينقص من { $artista }
+
+# pt: Os resultados aparecem aqui conforme chegam.
+# tr: تظهر النتائج هنا فور وصولها.
+t-af7453d5 = تظهر النتائج هنا فور وصولها.
+
+# pt: Pedido cancelado
+# tr: أُلغي الطلب
+t-692e5e4c = أُلغي الطلب
+
+# pt: Procurando outra fonte
+# tr: جارٍ البحث عن مصدر آخر
+t-efbe5cb1 = جارٍ البحث عن مصدر آخر
+
+# pt: Qualidade suspeita no espectro
+# tr: جودة مشكوك فيها في الطيف
+t-a8187143 = جودة مشكوك فيها في الطيف
+
+# pt: Tentando de novo
+# tr: إعادة المحاولة
+t-08520617 = إعادة المحاولة
+
+# pt: Trocar a fonte
+# tr: تغيير المصدر
+t-38695ef1 = تغيير المصدر
+
+# pt: Você tem a discografia toda
+# tr: لديك الأعمال الكاملة
+t-aa024b79 = لديك الأعمال الكاملة
+
+# pt: confiança {conf}
+# tr: الثقة {conf}
+t-8a87aa8c = الثقة { $conf }
+
+# pt: fila {n}
+# tr: الطابور {n}
+t-67a0584b = الطابور { $n }
+
+# pt: já tem
+# tr: موجود لديك
+t-e0b44397 = موجود لديك
+
+# pt: vaga livre
+# tr: مكان شاغر
+t-2449dcfe = مكان شاغر
+
+# pt: {a} de {b} arquivos
+# tr: {a} من {b} ملفات
+t-5d48d175 = { $a } من { $b } ملفات
+
+# pt: {f} de {esp} faixas
+# tr: {f} من {esp} أغنية
+t-63f97ba4 = { $f } من { $esp } أغنية
+
+# pt:  · {n} na fila
+# tr:  · {n} في الطابور
+t-1a8b0741 = {""} · { $n } في الطابور
+
+# pt: A aba PC virou o cartão do PC dentro de Você
+# tr: أصبح تبويب الكمبيوتر بطاقة الكمبيوتر داخل «أنت»
+t-56a0afb0 = أصبح تبويب الكمبيوتر بطاقة الكمبيوتر داخل «أنت»
+
+# pt: Abas de resultado e categorias para explorar
+# tr: تبويبات النتائج وفئات للاستكشاف
+t-90172170 = تبويبات النتائج وفئات للاستكشاف
+
+# pt: Abrir o PC
+# tr: فتح الكمبيوتر
+t-38bfb2c3 = فتح الكمبيوتر
+
+# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
+# tr: أصدقاء Soulseek والسجل حسب اليوم وهذه المستجدات
+t-c878e54b = أصدقاء Soulseek والسجل حسب اليوم وهذه المستجدات
+
+# pt: Amigos no Soulseek
+# tr: الأصدقاء على Soulseek
+t-b8035fc3 = الأصدقاء على Soulseek
+
+# pt: Cinco atalhos embaixo do player
+# tr: خمسة اختصارات أسفل المشغّل
+t-b80831e8 = خمسة اختصارات أسفل المشغّل
+
+# pt: Configurações e privacidade
+# tr: الإعدادات والخصوصية
+t-a8c06086 = الإعدادات والخصوصية
+
+# pt: Copiar ID
+# tr: نسخ المعرّف
+t-42b919e0 = نسخ المعرّف
+
+# pt: De confiança
+# tr: موثوق
+t-4aef7c35 = موثوق
+
+# pt: Este celular
+# tr: هذا الهاتف
+t-46cdabbc = هذا الهاتف
+
+# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
+# tr: قائمة انتظار بكتل: اخلط كتلة أو كررها أو أزلها كاملة
+t-2fcbcd2c = قائمة انتظار بكتل: اخلط كتلة أو كررها أو أزلها كاملة
+
+# pt: Fixe álbuns, artistas, playlists e gêneros no topo
+# tr: ثبّت الألبومات والفنانين وقوائم التشغيل والأنواع في الأعلى
+t-8e4d20fc = ثبّت الألبومات والفنانين وقوائم التشغيل والأنواع في الأعلى
+
+# pt: Histórico
+# tr: السجل
+t-c8fb2150 = السجل
+
+# pt: Hoje
+# tr: اليوم
+t-22ee0759 = اليوم
+
+# pt: ID copiado
+# tr: تم نسخ المعرّف
+t-60450e5d = تم نسخ المعرّف
+
+# pt: ID {v}…
+# tr: المعرّف {v}…
+t-557c9a04 = المعرّف { $v }…
+
+# pt: Início personalizável: escolha e ordene as seções
+# tr: رئيسية قابلة للتخصيص: اختر الأقسام ورتّبها
+t-0e62e948 = رئيسية قابلة للتخصيص: اختر الأقسام ورتّبها
+
+# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
+# tr: قائمة ⋯ مثل التي في الكمبيوتر، وقائمة تشغيل جديدة دون مغادرة النافذة
+t-6055ab48 = قائمة ⋯ مثل التي في الكمبيوتر، وقائمة تشغيل جديدة دون مغادرة النافذة
+
+# pt: Modo Organizar: subir, descer, fixar e desafixar
+# tr: وضع التنظيم: نقل للأعلى والأسفل وتثبيت وإلغاء تثبيت
+t-c45808dc = وضع التنظيم: نقل للأعلى والأسفل وتثبيت وإلغاء تثبيت
+
+# pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
+# tr: لم يُشغَّل شيء بعد. ما تستمع إليه يظهر هنا، حسب اليوم.
+t-f638141c = لم يُشغَّل شيء بعد. ما تستمع إليه يظهر هنا، حسب اليوم.
+
+# pt: Nome deste aparelho
+# tr: اسم هذا الجهاز
+t-c2416d13 = اسم هذا الجهاز
+
+# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
+# tr: خط جديد (Figtree) وزوايا أكثر استدارة وأيقونات تعبّر عن وظيفتها
+t-76dd6dca = خط جديد (Figtree) وزوايا أكثر استدارة وأيقونات تعبّر عن وظيفتها
+
+# pt: Novidades
+# tr: المستجدات
+t-8a6e2b70 = المستجدات
+
+# pt: O que mudou em cada versão
+# tr: ما تغيّر في كل إصدار
+t-bd15e145 = ما تغيّر في كل إصدار
+
+# pt: O que você ouviu, por dia
+# tr: ما استمعت إليه، حسب اليوم
+t-470f1941 = ما استمعت إليه، حسب اليوم
+
+# pt: Ocultar faixas
+# tr: إخفاء الأغاني
+t-ceceb71b = إخفاء الأغاني
+
+# pt: Ontem
+# tr: أمس
+t-0bf5e492 = أمس
+
+# pt: Pedidos, sincronia e controle do PC
+# tr: الطلبات والمزامنة والتحكم في الكمبيوتر
+t-dbe96c86 = الطلبات والمزامنة والتحكم في الكمبيوتر
+
+# pt: Perfil com nome e ID de pareamento
+# tr: ملف شخصي بالاسم ومعرّف الإقران
+t-615ff4ae = ملف شخصي بالاسم ومعرّف الإقران
+
+# pt: Por último: {titulo} · {v}
+# tr: الأخير: {titulo} · {v}
+t-ec152cc2 = الأخير: { $titulo } · { $v }
+
+# pt: Página da faixa com letra, créditos e parecidas
+# tr: صفحة الأغنية بالكلمات والمساهمين وأغانٍ مشابهة
+t-35efc804 = صفحة الأغنية بالكلمات والمساهمين وأغانٍ مشابهة
+
+# pt: Página do artista com abas
+# tr: صفحة الفنان بتبويبات
+t-40bbcb8f = صفحة الفنان بتبويبات
+
+# pt: R7.1 · Design
+# tr: R7.1 · التصميم
+t-534ab010 = R7.1 · التصميم
+
+# pt: R7.10 · Você
+# tr: R7.10 · أنت
+t-c905f091 = R7.10 · أنت
+
+# pt: R7.4 · Início
+# tr: R7.4 · الرئيسية
+t-ed048c1f = R7.4 · الرئيسية
+
+# pt: R7.5 · Descobrir
+# tr: R7.5 · اكتشف
+t-8d75e44b = R7.5 · اكتشف
+
+# pt: R7.6 · Buscar e Explorar
+# tr: R7.6 · البحث والاستكشاف
+t-2bf6954f = R7.6 · البحث والاستكشاف
+
+# pt: R7.7 · Páginas
+# tr: R7.7 · الصفحات
+t-3e747cca = R7.7 · الصفحات
+
+# pt: R7.8 · Tocando e fila
+# tr: R7.8 · قيد التشغيل وقائمة الانتظار
+t-7b75f51a = R7.8 · قيد التشغيل وقائمة الانتظار
+
+# pt: R7.9 · Biblioteca
+# tr: R7.9 · المكتبة
+t-6e2a47f6 = R7.9 · المكتبة
+
+# pt: Segure o mini-player para as ações da faixa
+# tr: اضغط مطولًا على المشغّل المصغّر لإجراءات الأغنية
+t-60cbfcaf = اضغط مطولًا على المشغّل المصغّر لإجراءات الأغنية
+
+# pt: Seu ano em música, artistas e horários
+# tr: عامك في الموسيقى والفنانون وأوقات اليوم
+t-13d27cae = عامك في الموسيقى والفنانون وأوقات اليوم
+
+# pt: Tocando do histórico
+# tr: التشغيل من السجل
+t-5b5ff66d = التشغيل من السجل
+
+# pt: Um feed da sua coleção com prévias que começam no clímax
+# tr: موجز من مجموعتك بمعاينات تبدأ من الذروة
+t-8d0abcbe = موجز من مجموعتك بمعاينات تبدأ من الذروة
+
+# pt: agora
+# tr: الآن
+t-a89a0bdb = الآن
+
+# pt: ainda não visto
+# tr: لم يُشاهد بعد
+t-f4ca06a6 = لم يُشاهد بعد
+
+# pt: e mais {v} no PC
+# tr: و{v} أخرى على الكمبيوتر
+t-10c3b516 = و{ $v } أخرى على الكمبيوتر
+
+# pt: hoje {h}
+# tr: اليوم {h}
+t-89e7e37f = اليوم { $h }
+
+# pt: há {n} min
+# tr: منذ {n} د
+t-8786ad03 = منذ { $n } د
+
+# pt: ontem
+# tr: أمس
+t-6638dff2 = أمس
+
+# pt: visto {q}
+# tr: شوهد {q}
+t-fab2e06f = شوهد { $q }
+
+# pt: você é {u}
+# tr: أنت {u}
+t-d1662fd5 = أنت { $u }
+
+# pt: 32 bits flutuante
+# tr: 32 bit عائم
+t-88a851e2 = 32 bit عائم
+
+# pt: arquivo {b}{k} kHz, {canais} canais
+# tr: ملف {b}{k} kHz، {canais} قنوات
+t-7db78776 = ملف { $b }{ $k } kHz، { $canais } قنوات
+
+# pt: canais {de} → {para}
+# tr: القنوات {de} → {para}
+t-c5dd256f = القنوات { $de } → { $para }
+
+# pt: compartilhado
+# tr: مشترك
+t-c7e80b4c = مشترك
+
+# pt: dither TPDF para {bits} bits
+# tr: تشويش TPDF إلى {bits} bit
+t-5cc9c785 = تشويش TPDF إلى { $bits } bit
+
+# pt: equalizador
+# tr: المعادل الصوتي
+t-60ba719c = المعادل الصوتي
+
+# pt: exclusivo
+# tr: حصري
+t-020f3869 = حصري
+
+# pt: reamostragem {de} → {para} kHz
+# tr: إعادة أخذ العينات {de} → {para} kHz
+t-2b413994 = إعادة أخذ العينات { $de } → { $para } kHz
+
+# pt: saída {modo} {k} kHz {a}
+# tr: الخرج {modo} {k} kHz {a}
+t-787172f4 = الخرج { $modo } { $k } kHz { $a }
+
+# pt: volume {porcento}%
+# tr: مستوى الصوت {porcento}%
+t-883f873c = مستوى الصوت { $porcento }%
+
+# pt: {b} bits
+# tr: {b} bit
+t-c2d56e21 = { $b } bit
+
+# pt: A a Z
+# tr: من A إلى Z
+t-863a9075 = من A إلى Z
+
+# pt: Adicionados há pouco
+# tr: أضيفت مؤخرًا
+t-996ba78f = أضيفت مؤخرًا
+
+# pt: Artista
+# tr: الفنان
+t-56156f4d = الفنان
+
+# pt: Artista desconhecido
+# tr: فنان غير معروف
+t-ed2b235d = فنان غير معروف
+
+# pt: Gênero desconhecido
+# tr: نوع غير معروف
+t-4ea437dd = نوع غير معروف
+
+# pt: Mais antigos
+# tr: الأقدم
+t-c3232078 = الأقدم
+
+# pt: Mais novos
+# tr: الأحدث
+t-db1c2cce = الأحدث
+
+# pt: Mais tocados
+# tr: الأكثر تشغيلًا
+t-e56c08ea = الأكثر تشغيلًا
+
+# pt: Tocados há pouco
+# tr: شُغّلت مؤخرًا
+t-ca891da4 = شُغّلت مؤخرًا
+
+# pt: Vários artistas
+# tr: فنانون متنوعون
+t-f0a14125 = فنانون متنوعون
+
+# pt: Z a A
+# tr: من Z إلى A
+t-73af7e05 = من Z إلى A
+
+# pt: Álbum desconhecido
+# tr: ألبوم غير معروف
+t-a6b1bad1 = ألبوم غير معروف
+
+# pt: Adicionada
+# tr: تاريخ الإضافة
+t-59d51f76 = تاريخ الإضافة
+
+# pt: Aleatória
+# tr: عشوائي
+t-100ec4ec = عشوائي
+
+# pt: Amei
+# tr: أعجبني
+t-b9b39c91 = أعجبني
+
+# pt: Ano
+# tr: السنة
+t-78b5f84b = السنة
+
+# pt: Artista do álbum
+# tr: فنان الألبوم
+t-6148c616 = فنان الألبوم
+
+# pt: Bits
+# tr: Bit
+t-0bbc2f99 = Bit
+
+# pt: Caminho
+# tr: المسار
+t-34be7cba = المسار
+
+# pt: Duração
+# tr: المدة
+t-68e6da54 = المدة
+
+# pt: Estrelas
+# tr: النجوم
+t-d2ae1b52 = النجوم
+
+# pt: Formato
+# tr: الصيغة
+t-a0a19aa7 = الصيغة
+
+# pt: Gênero
+# tr: النوع
+t-d89890cd = النوع
+
+# pt: Kbps
+# tr: Kbps
+t-5df19db1 = Kbps
+
+# pt: Taxa (kHz)
+# tr: المعدل (kHz)
+t-6d627953 = المعدل (kHz)
+
+# pt: Tocada pela última vez
+# tr: آخر تشغيل
+t-c5e65176 = آخر تشغيل
+
+# pt: Título
+# tr: العنوان
+t-f0dabef5 = العنوان
+
+# pt: Vezes tocada
+# tr: عدد مرات التشغيل
+t-b03495cc = عدد مرات التشغيل
+
+# pt: começa com
+# tr: يبدأ بـ
+t-3ca1e87b = يبدأ بـ
+
+# pt: contém
+# tr: يحتوي على
+t-420ce1bc = يحتوي على
+
+# pt: maior que
+# tr: أكبر من
+t-bd6713fe = أكبر من
+
+# pt: menor que
+# tr: أصغر من
+t-7f130c97 = أصغر من
+
+# pt: nos últimos (dias)
+# tr: في آخر (أيام)
+t-c9e7866e = في آخر (أيام)
+
+# pt: não contém
+# tr: لا يحتوي على
+t-84c65717 = لا يحتوي على
+
+# pt: não nos últimos (dias)
+# tr: ليس في آخر (أيام)
+t-a17b44c9 = ليس في آخر (أيام)
+
+# pt: não é
+# tr: ليس
+t-77cb70b0 = ليس
+
+# pt: termina com
+# tr: ينتهي بـ
+t-2284c6be = ينتهي بـ
+
+# pt: Álbum
+# tr: الألبوم
+t-589fe421 = الألبوم
+
+# pt: é
+# tr: هو
+t-1e9de8c1 = هو
+
+# pt: CSV (planilha)
+# tr: CSV (جدول بيانات)
+t-2a748119 = CSV (جدول بيانات)
+
+# pt: JSON
+# tr: JSON
+t-dfbd7fc3 = JSON
+
+# pt: M3U8 (players e celular)
+# tr: M3U8 (المشغّلات والهاتف)
+t-f43456ca = M3U8 (المشغّلات والهاتف)
+
+# pt: Texto (artista - título)
+# tr: نص (الفنان - العنوان)
+t-4e4f080d = نص (الفنان - العنوان)
+
+# pt: XSPF (VLC, padrão aberto)
+# tr: XSPF (VLC، معيار مفتوح)
+t-4e0ddd6f = XSPF (VLC، معيار مفتوح)
+
+# pt: arquivo .lrc
+# tr: ملف .lrc
+t-70eb465d = ملف .lrc
+
+# pt: tags do arquivo
+# tr: وسوم الملف
+t-df019b42 = وسوم الملف
+
+# pt: nenhum lançamento publicado nesse endereço
+# tr: لا يوجد إصدار منشور على هذا العنوان
+t-7dcaf552 = لا يوجد إصدار منشور على هذا العنوان
+
+# pt: o endereço das atualizações precisa ser https://
+# tr: يجب أن يكون عنوان التحديثات https://
+t-43acd195 = يجب أن يكون عنوان التحديثات https://
+
+# pt: o endereço do pacote precisa ser https://
+# tr: يجب أن يكون عنوان الحزمة https://
+t-b3bc48e7 = يجب أن يكون عنوان الحزمة https://
+
+# pt: o lançamento não publicou o SHA-256 do pacote; baixe pela página
+# tr: لم ينشر الإصدار SHA-256 للحزمة؛ نزّلها من الصفحة
+t-9f4a2e8c = لم ينشر الإصدار SHA-256 للحزمة؛ نزّلها من الصفحة
+
+# pt: o pacote baixado não confere (SHA-256 diferente); nada foi instalado
+# tr: الحزمة المنزّلة لا تطابق (SHA-256 مختلف)؛ لم يُثبَّت شيء
+t-1f0293f4 = الحزمة المنزّلة لا تطابق (SHA-256 مختلف)؛ لم يُثبَّت شيء
+
+# pt: o pacote não tem o audiophile-desktop.exe
+# tr: الحزمة لا تحتوي على audiophile-desktop.exe
+t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
+
+# pt: Abrir com
+# tr: فتح باستخدام
+t-1e7a308a = فتح باستخدام
+
+# pt: Iniciar com o Windows
+# tr: التشغيل مع Windows
+t-199162d3 = التشغيل مع Windows
+
+# pt: não achei {nome} em {pasta}
+# tr: لم أجد {nome} في {pasta}
+t-1d02b1de = لم أجد { $nome } في { $pasta }
+
+# pt: Playlist importada
+# tr: تم استيراد قائمة التشغيل
+t-ca104ab4 = تم استيراد قائمة التشغيل
+
+# pt: a curadoria agora é da esteira (remoção propagada, playlists e estatísticas para o celular)
+# tr: أصبح التنظيم الآن من مهام خط المعالجة (الإزالة المنتشرة وقوائم التشغيل والإحصاءات إلى الهاتف)
+t-b758dd2d = أصبح التنظيم الآن من مهام خط المعالجة (الإزالة المنتشرة وقوائم التشغيل والإحصاءات إلى الهاتف)
+
+# pt: a saída padrão do sistema
+# tr: خرج النظام الافتراضي
+t-38668570 = خرج النظام الافتراضي
+
+# pt: a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços
+# tr: جلسة Last.fm مرتبطة بمفتاح API الخاص بـ Dopamine؛ سجّل الدخول مجددًا في الإعدادات › الخدمات
+t-fe18fe1b = جلسة Last.fm مرتبطة بمفتاح API الخاص بـ Dopamine؛ سجّل الدخول مجددًا في الإعدادات › الخدمات
+
+# pt: arquivo ausente ou ilegível
+# tr: الملف مفقود أو غير قابل للقراءة
+t-813459b1 = الملف مفقود أو غير قابل للقراءة
+
+# pt: as bandas vieram em audioEqualizerGains
+# tr: جاءت النطاقات في audioEqualizerGains
+t-fbf97690 = جاءت النطاقات في audioEqualizerGains
+
+# pt: banco ilegível
+# tr: قاعدة بيانات غير قابلة للقراءة
+t-17d72730 = قاعدة بيانات غير قابلة للقراءة
+
+# pt: configuração que o app novo não conhece
+# tr: إعداد لا يعرفه التطبيق الجديد
+t-15f02d29 = إعداد لا يعرفه التطبيق الجديد
+
+# pt: data em que cada faixa entrou
+# tr: تاريخ دخول كل أغنية
+t-fc74951d = تاريخ دخول كل أغنية
+
+# pt: entra na próxima leitura da coleção
+# tr: يسري في المسح التالي للمجموعة
+t-3d3e0f86 = يسري في المسح التالي للمجموعة
+
+# pt: estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele
+# tr: حالة شاشة Dopamine (ما كان مفتوحًا والعروض والموضع)؛ التطبيق الجديد يتذكر حالته الخاصة
+t-d37b3054 = حالة شاشة Dopamine (ما كان مفتوحًا والعروض والموضع)؛ التطبيق الجديد يتذكر حالته الخاصة
+
+# pt: estava escondida da coleção no Dopamine
+# tr: كانت مخفية من المجموعة في Dopamine
+t-8b2a4774 = كانت مخفية من المجموعة في Dopamine
+
+# pt: faixa fora da coleção (apagada ou movida)
+# tr: أغنية خارج المجموعة (محذوفة أو منقولة)
+t-fc0616f3 = أغنية خارج المجموعة (محذوفة أو منقولة)
+
+# pt: fica a mais antiga (o "Chegou agora" não muda de uma vez)
+# tr: تبقى الأقدم («وصل للتو» لا يتغير دفعة واحدة)
+t-2666e33f = تبقى الأقدم («وصل للتو» لا يتغير دفعة واحدة)
+
+# pt: ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}
+# tr: بقي اختيار التطبيق الجديد ({atual})؛ وكان في Dopamine {dop}
+t-813cf2cf = بقي اختيار التطبيق الجديد ({ $atual })؛ وكان في Dopamine { $dop }
+
+# pt: formato desconhecido
+# tr: صيغة غير معروفة
+t-9b28ec83 = صيغة غير معروفة
+
+# pt: guardado nas credenciais (não aparece aqui)
+# tr: محفوظ في بيانات الاعتماد (لا يظهر هنا)
+t-e5f5bca7 = محفوظ في بيانات الاعتماد (لا يظهر هنا)
+
+# pt: nenhuma
+# tr: لا شيء
+t-7acbb303 = لا شيء
+
+# pt: notas, amei, tocadas e puladas
+# tr: التقييمات والمفضلة ومرات التشغيل ومرات التخطي
+t-1506cf6a = التقييمات والمفضلة ومرات التشغيل ومرات التخطي
+
+# pt: não deu para abrir o banco
+# tr: تعذّر فتح قاعدة البيانات
+t-a19b47fa = تعذّر فتح قاعدة البيانات
+
+# pt: não tem as 10 bandas
+# tr: لا يحتوي على النطاقات العشرة
+t-583dd3ba = لا يحتوي على النطاقات العشرة
+
+# pt: o ID de saída do Dopamine (navegador) não vale no WASAPI; escolha em Configurações › Áudio
+# tr: معرّف الخرج في Dopamine (المتصفح) لا يصلح مع WASAPI؛ اختر واحدًا في الإعدادات › الصوت
+t-793a8341 = معرّف الخرج في Dopamine (المتصفح) لا يصلح مع WASAPI؛ اختر واحدًا في الإعدادات › الصوت
+
+# pt: o app novo guarda a própria fila; a do Dopamine não substitui a dele
+# tr: التطبيق الجديد يحتفظ بقائمة انتظاره الخاصة؛ وقائمة Dopamine لا تحل محلها
+t-bce38460 = التطبيق الجديد يحتفظ بقائمة انتظاره الخاصة؛ وقائمة Dopamine لا تحل محلها
+
+# pt: o app novo já tem um token
+# tr: التطبيق الجديد لديه رمز بالفعل
+t-69bbb2a2 = التطبيق الجديد لديه رمز بالفعل
+
+# pt: o app novo já tem uma playlist com este nome
+# tr: التطبيق الجديد لديه قائمة تشغيل بهذا الاسم بالفعل
+t-a1d6f03d = التطبيق الجديد لديه قائمة تشغيل بهذا الاسم بالفعل
+
+# pt: o app novo não guarda a senha do Last.fm, só a sessão
+# tr: التطبيق الجديد لا يخزّن كلمة مرور Last.fm، بل الجلسة فقط
+t-6beef039 = التطبيق الجديد لا يخزّن كلمة مرور Last.fm، بل الجلسة فقط
+
+# pt: o app novo precisa do ID do seu aplicativo do Discord (Configurações › Serviços)
+# tr: يحتاج التطبيق الجديد إلى معرّف تطبيق Discord الخاص بك (الإعدادات › الخدمات)
+t-6a0f48a1 = يحتاج التطبيق الجديد إلى معرّف تطبيق Discord الخاص بك (الإعدادات › الخدمات)
+
+# pt: o número da faixa já aparece em toda lista de álbum
+# tr: رقم الأغنية يظهر بالفعل في كل قائمة ألبوم
+t-6435be6d = رقم الأغنية يظهر بالفعل في كل قائمة ألبوم
+
+# pt: são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem
+# tr: هي ترتيب الألبوم نفسه (من استخراج القرص)، وليست من قوائم تشغيلك؛ والألبوم يُشغَّل بهذا الترتيب أصلًا
+t-878ab33b = هي ترتيب الألبوم نفسه (من استخراج القرص)، وليست من قوائم تشغيلك؛ والألبوم يُشغَّل بهذا الترتيب أصلًا
+
+# pt: tabela Track ilegível
+# tr: جدول Track غير قابل للقراءة
+t-1a241373 = جدول Track غير قابل للقراءة
+
+# pt: tracksPageVisibleColumns: {c}
+# tr: tracksPageVisibleColumns: {c}
+t-6e0ee6d6 = tracksPageVisibleColumns: { $c }
+
+# pt: vazio
+# tr: فارغ
+t-b1a855b6 = فارغ
+
+# pt: {faixas} faixas, {uso} com uso
+# tr: {faixas} أغنية، {uso} منها لها استخدام
+t-ca510e00 = { $faixas } أغنية، { $uso } منها لها استخدام
+
+# pt: {n} faixas
+# tr: {n} أغنية
+t-dd788d15 = { $n } أغنية
+
+# pt: {n} faixas com uso: {m} juntadas, {i} já iguais, {f} fora da coleção
+# tr: {n} أغنية لها استخدام: {m} دُمجت، {i} متطابقة أصلًا، {f} خارج المجموعة
+t-6a0db238 = { $n } أغنية لها استخدام: { $m } دُمجت، { $i } متطابقة أصلًا، { $f } خارج المجموعة
+
+# pt: {n} faixas na fila
+# tr: {n} أغنية في قائمة الانتظار
+t-6f234058 = { $n } أغنية في قائمة الانتظار
+
+# pt: {n} faixas; {f} fora da coleção: {quais}
+# tr: {n} أغنية؛ {f} خارج المجموعة: {quais}
+t-8fb797c0 = { $n } أغنية؛ { $f } خارج المجموعة: { $quais }
+
+# pt: {n} listas dentro das pastas de álbum
+# tr: {n} قوائم داخل مجلدات الألبومات
+t-720d60b6 = { $n } قوائم داخل مجلدات الألبومات
+
+# pt: {n} notas que só o backup tinha
+# tr: {n} تقييمات كانت في النسخة الاحتياطية فقط
+t-83d8dfd5 = { $n } تقييمات كانت في النسخة الاحتياطية فقط
+
+# pt: {n} tiradas daqui também (os arquivos ficam)
+# tr: أُزيلت {n} من هنا أيضًا (تبقى الملفات)
+t-d64458c3 = أُزيلت { $n } من هنا أيضًا (تبقى الملفات)
+
+# pt: Arquivos do hub
+# tr: ملفات المحور
+t-92ce8d4d = ملفات المحور
+
+# pt: a bandeja é do app novo (Configurações › Sistema)
+# tr: الأيقونة في شريط النظام تتبع التطبيق الجديد (الإعدادات › النظام)
+t-12e5ab62 = الأيقونة في شريط النظام تتبع التطبيق الجديد (الإعدادات › النظام)
+
+# pt: a capa da pasta vem junto quando existe
+# tr: يأتي غلاف المجلد معها إن وُجد
+t-c1099f8f = يأتي غلاف المجلد معها إن وُجد
+
+# pt: a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis
+# tr: يحوّل خط المعالجة إلى Opus؛ وللصيغ الأخرى عبر `audiophile converter` أو الملفات الشخصية
+t-59a85d3c = يحوّل خط المعالجة إلى Opus؛ وللصيغ الأخرى عبر `audiophile converter` أو الملفات الشخصية
+
+# pt: a esteira organiza pelos nomes da coleção
+# tr: ينظّم خط المعالجة حسب أسماء المجموعة
+t-fd302de6 = ينظّم خط المعالجة حسب أسماء المجموعة
+
+# pt: a esteira sempre calcula o ReplayGain
+# tr: يحسب خط المعالجة ReplayGain دائمًا
+t-aa1492a5 = يحسب خط المعالجة ReplayGain دائمًا
+
+# pt: a esteira sempre copia as tags
+# tr: ينسخ خط المعالجة الوسوم دائمًا
+t-a9001928 = ينسخ خط المعالجة الوسوم دائمًا
+
+# pt: a esteira sempre embute a capa (tamanho em hub.max_cover)
+# tr: يضمّن خط المعالجة الغلاف دائمًا (الحجم في hub.max_cover)
+t-24ab236d = يضمّن خط المعالجة الغلاف دائمًا (الحجم في hub.max_cover)
+
+# pt: a esteira sempre lê as subpastas
+# tr: يقرأ خط المعالجة المجلدات الفرعية دائمًا
+t-b4dd785e = يقرأ خط المعالجة المجلدات الفرعية دائمًا
+
+# pt: a esteira só reconverte o que mudou
+# tr: لا يعيد خط المعالجة تحويل سوى ما تغيّر
+t-aaee7025 = لا يعيد خط المعالجة تحويل سوى ما تغيّر
+
+# pt: a esteira usa a taxa (bitrate); outros ajustes pelos perfis
+# tr: يستخدم خط المعالجة معدل البت (bitrate)؛ والإعدادات الأخرى عبر الملفات الشخصية
+t-9cd65eeb = يستخدم خط المعالجة معدل البت (bitrate)؛ والإعدادات الأخرى عبر الملفات الشخصية
+
+# pt: a esteira vigia as pastas sempre que está ligada
+# tr: يراقب خط المعالجة المجلدات كلما كان قيد التشغيل
+t-07a193e0 = يراقب خط المعالجة المجلدات كلما كان قيد التشغيل
+
+# pt: a extensão segue o formato
+# tr: الامتداد يتبع الصيغة
+t-d3833076 = الامتداد يتبع الصيغة
+
+# pt: a mesma (não mostrada)
+# tr: نفسه (غير معروض)
+t-0e811c44 = نفسه (غير معروض)
+
+# pt: a ponte com o Dopamine não existe mais (o player é o próprio app)
+# tr: لم يعد جسر Dopamine موجودًا (المشغّل هو التطبيق نفسه)
+t-a7355f27 = لم يعد جسر Dopamine موجودًا (المشغّل هو التطبيق نفسه)
+
+# pt: a saída é a pasta dos prontos
+# tr: الخرج هو مجلد الجاهزة
+t-9815d444 = الخرج هو مجلد الجاهزة
+
+# pt: arquivo ilegível
+# tr: ملف غير قابل للقراءة
+t-bbef36d4 = ملف غير قابل للقراءة
+
+# pt: as letras são buscadas de novo quando faltarem (LRCLIB)
+# tr: تُجلب الكلمات مجددًا عند غيابها (LRCLIB)
+t-5b62dafe = تُجلب الكلمات مجددًا عند غيابها (LRCLIB)
+
+# pt: buscas antigas e seus candidatos vencem; uma busca nova traz os de agora
+# tr: تنتهي صلاحية عمليات البحث القديمة ومرشحيها؛ والبحث الجديد يجلب الحاليين
+t-d19f5acc = تنتهي صلاحية عمليات البحث القديمة ومرشحيها؛ والبحث الجديد يجلب الحاليين
+
+# pt: com {n} eventos da linha do tempo
+# tr: مع {n} من أحداث الخط الزمني
+t-294645fb = مع { $n } من أحداث الخط الزمني
+
+# pt: configuração do conversor
+# tr: إعدادات المحوّل
+t-0cb10436 = إعدادات المحوّل
+
+# pt: controle interno do canal antigo
+# tr: سجل داخلي للقناة القديمة
+t-605ea000 = سجل داخلي للقناة القديمة
+
+# pt: entregas e falhas por usuário
+# tr: عمليات التسليم والإخفاقات لكل مستخدم
+t-61217da8 = عمليات التسليم والإخفاقات لكل مستخدم
+
+# pt: estado da janela do conversor antigo
+# tr: حالة نافذة المحوّل القديم
+t-1f71fe69 = حالة نافذة المحوّل القديم
+
+# pt: ficou a escolha do app novo ({atual}); o antigo tinha {velho}
+# tr: بقي اختيار التطبيق الجديد ({atual})؛ وكان في القديم {velho}
+t-e7370443 = بقي اختيار التطبيق الجديد ({ $atual })؛ وكان في القديم { $velho }
+
+# pt: guardada nas credenciais (não aparece aqui)
+# tr: محفوظة في بيانات الاعتماد (لا تظهر هنا)
+t-1498c205 = محفوظة في بيانات الاعتماد (لا تظهر هنا)
+
+# pt: o ReplayGain vai nas tags; o player normaliza
+# tr: يوضع ReplayGain في الوسوم؛ والمشغّل يضبط مستوى الصوت
+t-04bcb01f = يوضع ReplayGain في الوسوم؛ والمشغّل يضبط مستوى الصوت
+
+# pt: o app novo escolhe pelo número de núcleos
+# tr: التطبيق الجديد يختار حسب عدد الأنوية
+t-71bf8f76 = التطبيق الجديد يختار حسب عدد الأنوية
+
+# pt: o app novo já tem este pedido
+# tr: التطبيق الجديد لديه هذا الطلب بالفعل
+t-424ff8ef = التطبيق الجديد لديه هذا الطلب بالفعل
+
+# pt: o app novo já tem outra chave; ficou a dele
+# tr: التطبيق الجديد لديه مفتاح آخر بالفعل؛ وبقي مفتاحه
+t-c38110cd = التطبيق الجديد لديه مفتاح آخر بالفعل؛ وبقي مفتاحه
+
+# pt: o app novo lê os mesmos perfis (Configurações › Esteira › Perfis)
+# tr: التطبيق الجديد يقرأ الملفات الشخصية نفسها (الإعدادات › خط المعالجة › الملفات الشخصية)
+t-35804646 = التطبيق الجديد يقرأ الملفات الشخصية نفسها (الإعدادات › خط المعالجة › الملفات الشخصية)
+
+# pt: o cache de buscas do MusicBrainz é refeito pelo app novo
+# tr: يعيد التطبيق الجديد بناء ذاكرة البحث المؤقتة لـ MusicBrainz
+t-afe8242b = يعيد التطبيق الجديد بناء ذاكرة البحث المؤقتة لـ MusicBrainz
+
+# pt: o estado da ponte de playlists é refeito pela curadoria do app novo
+# tr: تُعاد بناء حالة جسر قوائم التشغيل عبر تنظيم التطبيق الجديد
+t-d0ce862b = تُعاد بناء حالة جسر قوائم التشغيل عبر تنظيم التطبيق الجديد
+
+# pt: o pareamento novo é pelo QR do app novo (canal iroh)
+# tr: الإقران الجديد يتم عبر رمز QR الخاص بالتطبيق الجديد (قناة iroh)
+t-26722575 = الإقران الجديد يتم عبر رمز QR الخاص بالتطبيق الجديد (قناة iroh)
+
+# pt: o tema é o do app novo
+# tr: السمة هي سمة التطبيق الجديد
+t-05892576 = السمة هي سمة التطبيق الجديد
+
+# pt: o índice "já tenho" é a própria biblioteca do app novo
+# tr: فهرس «لديّ بالفعل» هو مكتبة التطبيق الجديد نفسها
+t-61d05d6c = فهرس «لديّ بالفعل» هو مكتبة التطبيق الجديد نفسها
+
+# pt: opção que o app novo não tem
+# tr: خيار لا يوجد في التطبيق الجديد
+t-6e20d747 = خيار لا يوجد في التطبيق الجديد
+
+# pt: os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)
+# tr: تُقرن الأجهزة مجددًا عبر رمز QR الخاص بالتطبيق الجديد (قناة أخرى ومفتاح آخر)
+t-9012b1de = تُقرن الأجهزة مجددًا عبر رمز QR الخاص بالتطبيق الجديد (قناة أخرى ومفتاح آخر)
+
+# pt: os avisos são do app novo
+# tr: الإشعارات من التطبيق الجديد
+t-30adb1fa = الإشعارات من التطبيق الجديد
+
+# pt: os logs do app novo têm nível em Configurações › Avançado
+# tr: مستوى سجلات التطبيق الجديد في الإعدادات › متقدم
+t-9a670d0b = مستوى سجلات التطبيق الجديد في الإعدادات › متقدم
+
+# pt: tabela ilegível
+# tr: جدول غير قابل للقراءة
+t-e715acf4 = جدول غير قابل للقراءة
+
+# pt: vazia
+# tr: فارغة
+t-bba86574 = فارغة
+
+# pt: vem de hub.max_cover
+# tr: يأتي من hub.max_cover
+t-a819eb49 = يأتي من hub.max_cover
+
+# pt: vem de hub.playlists_sync
+# tr: يأتي من hub.playlists_sync
+t-8c3c7eb2 = يأتي من hub.playlists_sync
+
+# pt: {n} pedidos
+# tr: {n} طلبات
+t-eb0e7dc1 = { $n } طلبات
+
+# pt: {n} usuários somados
+# tr: تم جمع {n} من المستخدمين
+t-9b048abd = تم جمع { $n } من المستخدمين
+
+# pt: {t} ({q})
+# tr: {t} ({q})
+t-0a436217 = { $t } ({ $q })
+
+# pt: já trazido em {quando} ({resumo})
+# tr: سبق جلبه في {quando} ({resumo})
+t-654da4ac = سبق جلبه في { $quando } ({ $resumo })
+
+# pt: (não mostrado)
+# tr: (غير معروض)
+t-eff3c534 = (غير معروض)
+
+# pt: Compartilhamento
+# tr: المشاركة
+t-fca86fee = المشاركة
+
+# pt: Transferências
+# tr: عمليات النقل
+t-50a505c7 = عمليات النقل
+
+# pt: aparência da janela do Nicotine+ (o app novo tem o próprio tema)
+# tr: مظهر نافذة Nicotine+ (للتطبيق الجديد سمته الخاصة)
+t-ca1a62b5 = مظهر نافذة Nicotine+ (للتطبيق الجديد سمته الخاصة)
+
+# pt: as abas do app novo mostram o não lido de outro jeito
+# tr: تبويبات التطبيق الجديد تعرض غير المقروء بطريقة مختلفة
+t-ca633b38 = تبويبات التطبيق الجديد تعرض غير المقروء بطريقة مختلفة
+
+# pt: calculado a partir dos filtros de download
+# tr: محسوب من عوامل تصفية التنزيل
+t-12ab2d40 = محسوب من عوامل تصفية التنزيل
+
+# pt: censura e troca de palavras não existem no app novo
+# tr: حجب الكلمات واستبدالها غير موجودين في التطبيق الجديد
+t-d21973ff = حجب الكلمات واستبدالها غير موجودين في التطبيق الجديد
+
+# pt: comportamento da janela do Nicotine+
+# tr: سلوك نافذة Nicotine+
+t-931c5fa2 = سلوك نافذة Nicotine+
+
+# pt: comportamento de clique e árvore da janela do Nicotine+
+# tr: سلوك النقر والشجرة في نافذة Nicotine+
+t-9d062981 = سلوك النقر والشجرة في نافذة Nicotine+
+
+# pt: configuração ilegível
+# tr: إعدادات غير قابلة للقراءة
+t-33099410 = إعدادات غير قابلة للقراءة
+
+# pt: envios em andamento recomeçam quando quem pediu pedir de novo
+# tr: تعاد عمليات الرفع الجارية عندما يطلبها الطالب مرة أخرى
+t-e2c79d89 = تعاد عمليات الرفع الجارية عندما يطلبها الطالب مرة أخرى
+
+# pt: ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}
+# tr: بقي اختيار التطبيق الجديد ({atual})؛ وكان في Nicotine+ {nic}
+t-8cb22b9d = بقي اختيار التطبيق الجديد ({ $atual })؛ وكان في Nicotine+ { $nic }
+
+# pt: já estavam na fila do app novo
+# tr: كانت موجودة بالفعل في قائمة انتظار التطبيق الجديد
+t-cbb058e7 = كانت موجودة بالفعل في قائمة انتظار التطبيق الجديد
+
+# pt: o "tocando agora" do app novo é o próprio player (formato em Conversas)
+# tr: «قيد التشغيل الآن» في التطبيق الجديد هو مشغّله نفسه (الصيغة في المحادثات)
+t-aca9bc61 = «قيد التشغيل الآن» في التطبيق الجديد هو مشغّله نفسه (الصيغة في المحادثات)
+
+# pt: o app novo abre links no navegador do sistema
+# tr: التطبيق الجديد يفتح الروابط في متصفح النظام
+t-611cbe99 = التطبيق الجديد يفتح الروابط في متصفح النظام
+
+# pt: o app novo guarda os históricos e logs na pasta de dados dele
+# tr: التطبيق الجديد يحتفظ بالسجلات والملفات التاريخية في مجلد بياناته
+t-c82cc3eb = التطبيق الجديد يحتفظ بالسجلات والملفات التاريخية في مجلد بياناته
+
+# pt: o app novo já tem outra senha; ficou a dele (não mostrada)
+# tr: التطبيق الجديد لديه كلمة مرور أخرى بالفعل؛ وبقيت كلمته (غير معروضة)
+t-bf9b90c6 = التطبيق الجديد لديه كلمة مرور أخرى بالفعل؛ وبقيت كلمته (غير معروضة)
+
+# pt: o app novo não responde CTCP
+# tr: التطبيق الجديد لا يستجيب لـ CTCP
+t-ff3fd3b4 = التطبيق الجديد لا يستجيب لـ CTCP
+
+# pt: o app novo refaz o índice dele lendo as mesmas pastas
+# tr: التطبيق الجديد يعيد بناء فهرسه بقراءة المجلدات نفسها
+t-8a17f775 = التطبيق الجديد يعيد بناء فهرسه بقراءة المجلدات نفسها
+
+# pt: o índice é refeito na próxima leitura
+# tr: يُعاد بناء الفهرس في المسح التالي
+t-460fbef5 = يُعاد بناء الفهرس في المسح التالي
+
+# pt: os arquivos já estão nas pastas; a lista de concluídos do Nicotine+ não vem
+# tr: الملفات موجودة بالفعل في المجلدات؛ وقائمة المكتمل في Nicotine+ لا تُنقل
+t-677c87e8 = الملفات موجودة بالفعل في المجلدات؛ وقائمة المكتمل في Nicotine+ لا تُنقل
+
+# pt: os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app
+# tr: إضافات Nicotine+ لا تُنقل؛ والجسر إلى Audiophile القديم أصبح التطبيق نفسه
+t-b00bf47b = إضافات Nicotine+ لا تُنقل؛ والجسر إلى Audiophile القديم أصبح التطبيق نفسه
+
+# pt: server.autosearch (wishlist)
+# tr: server.autosearch (wishlist)
+t-1620ae07 = server.autosearch (wishlist)
+
+# pt: server.userlist (amigos)
+# tr: server.userlist (الأصدقاء)
+t-24d0a30e = server.userlist (الأصدقاء)
+
+# pt: volta para a fila de downloads
+# tr: يعود إلى قائمة انتظار التنزيل
+t-a3766056 = يعود إلى قائمة انتظار التنزيل
+
+# pt: {c} pastas compartilhadas, {a} amigos, {d} downloads na lista
+# tr: {c} مجلدات مشاركة، {a} أصدقاء، {d} تنزيلات في القائمة
+t-e592b64e = { $c } مجلدات مشاركة، { $a } أصدقاء، { $d } تنزيلات في القائمة
+
+# pt: {d} downloads e {e} envios somados
+# tr: تم جمع {d} تنزيلات و{e} عمليات رفع
+t-abe54706 = تم جمع { $d } تنزيلات و{ $e } عمليات رفع
+
+# pt: {n} downloads
+# tr: {n} تنزيلات
+t-18d36512 = { $n } تنزيلات
+
+# pt: {n} downloads concluídos
+# tr: {n} تنزيلات مكتملة
+t-cdbeb992 = { $n } تنزيلات مكتملة
+
+# pt: {n} históricos copiados, {j} já existiam
+# tr: نُسخت {n} من السجلات، و{j} كانت موجودة
+t-bed973eb = نُسخت { $n } من السجلات، و{ $j } كانت موجودة
+
+# pt: {n} novos
+# tr: {n} جديدة
+t-3f380db2 = { $n } جديدة
+
+# pt: {n} termos novos
+# tr: {n} مصطلحات جديدة
+t-f865dc08 = { $n } مصطلحات جديدة
+
+# pt: índice das pastas compartilhadas (*.dbn)
+# tr: فهرس المجلدات المشاركة (*.dbn)
+t-0ae0788f = فهرس المجلدات المشاركة (*.dbn)
+
+# pt: Migração aplicada
+# tr: تم تطبيق الترحيل
+t-7d6350ff = تم تطبيق الترحيل
+
+# pt: Ponto de volta: {pasta}
+# tr: نقطة الاسترجاع: {pasta}
+t-a9becdf1 = نقطة الاسترجاع: { $pasta }
+
+# pt: Simulação da migração (nada foi gravado)
+# tr: محاكاة الترحيل (لم يُحفظ شيء)
+t-b18ac382 = محاكاة الترحيل (لم يُحفظ شيء)
+
+# pt: absorvido
+# tr: مُستوعب
+t-0a62c1a2 = مُستوعب
+
+# pt: descartado
+# tr: مُهمَل
+t-a30da455 = مُهمَل
+
+# pt: falhou
+# tr: فشل
+t-0c03e764 = فشل
+
+# pt: importado
+# tr: مستورد
+t-b74d051a = مستورد
+
+# pt: juntado
+# tr: مدموج
+t-b108b338 = مدموج
+
+# pt: já tinha
+# tr: موجود مسبقًا
+t-114c28b9 = موجود مسبقًا
+
+# pt: Conta do Soulseek
+# tr: حساب Soulseek
+t-a3e64678 = حساب Soulseek
+
+# pt: Música (Audiophile)
+# tr: الموسيقى (Audiophile)
+t-f1fd315a = الموسيقى (Audiophile)
+
+# pt: entra no "Abrir com" de {n} tipos de arquivo; o padrão fica para você escolher no Windows
+# tr: أُضيف إلى «فتح باستخدام» لـ{n} من أنواع الملفات؛ والافتراضي تختاره أنت في Windows
+t-fc15a086 = أُضيف إلى «فتح باستخدام» لـ{ $n } من أنواع الملفات؛ والافتراضي تختاره أنت في Windows
+
+# pt: já entra sozinho ao abrir
+# tr: يسجّل الدخول تلقائيًا عند الفتح
+t-fc7660e5 = يسجّل الدخول تلقائيًا عند الفتح
+
+# pt: já não entrava sozinho
+# tr: لم يكن يسجّل الدخول تلقائيًا
+t-2be3c089 = لم يكن يسجّل الدخول تلقائيًا
+
+# pt: não entra mais sozinho ao abrir; feche-o antes de abrir o app novo
+# tr: لم يعد يسجّل الدخول تلقائيًا عند الفتح؛ أغلقه قبل فتح التطبيق الجديد
+t-c8e77ce6 = لم يعد يسجّل الدخول تلقائيًا عند الفتح؛ أغلقه قبل فتح التطبيق الجديد
+
+# pt: o app antigo não iniciava com o Windows; nada muda
+# tr: التطبيق القديم لم يكن يبدأ مع Windows؛ لا شيء يتغير
+t-007004bf = التطبيق القديم لم يكن يبدأ مع Windows؛ لا شيء يتغير
+
+# pt: o app já está no "Abrir com" dos arquivos de música
+# tr: التطبيق موجود بالفعل في «فتح باستخدام» لملفات الموسيقى
+t-003ba6fe = التطبيق موجود بالفعل في «فتح باستخدام» لملفات الموسيقى
+
+# pt: o app novo inicia no lugar do antigo
+# tr: يبدأ التطبيق الجديد بدل القديم
+t-e92134ed = يبدأ التطبيق الجديد بدل القديم
+
+# pt: o app novo já iniciava com o Windows
+# tr: كان التطبيق الجديد يبدأ مع Windows بالفعل
+t-0d0a915e = كان التطبيق الجديد يبدأ مع Windows بالفعل
+
+# pt: passa a entrar sozinho ao abrir
+# tr: سيسجّل الدخول تلقائيًا عند الفتح
+t-a644312c = سيسجّل الدخول تلقائيًا عند الفتح
+
+# pt: sem conta configurada; entre em Soulseek › Conta
+# tr: لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
+t-dcf833a7 = لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
+
+# pt: Nada para desfazer
+# tr: لا شيء للتراجع عنه
+t-014be083 = لا شيء للتراجع عنه
+
+# pt: Não é um backup do Auxio Plus
+# tr: ليست نسخة Auxio Plus احتياطية
+t-3d9d41f5 = ليست نسخة Auxio Plus احتياطية
+
+# pt: já existe uma com esse nome
+# tr: توجد واحدة بهذا الاسم بالفعل
+t-22c925bc = توجد واحدة بهذا الاسم بالفعل
+
+# pt: já trazidas antes; não somam de novo
+# tr: سبق جلبها؛ ولا تُجمع مرة أخرى
+t-33507972 = سبق جلبها؛ ولا تُجمع مرة أخرى
+
+# pt: tocadas somadas às daqui, última vez a mais recente
+# tr: تُضاف مرات التشغيل إلى الموجودة هنا، وآخر تشغيل هو الأحدث
+t-f15d8b90 = تُضاف مرات التشغيل إلى الموجودة هنا، وآخر تشغيل هو الأحدث
+
+# pt: versão mais nova que a conhecida; o que for reconhecido entra
+# tr: إصدار أحدث من المعروف؛ وما يُتعرَّف عليه يُجلب
+t-26000e0f = إصدار أحدث من المعروف؛ وما يُتعرَّف عليه يُجلب
+
+# pt: {n} de {total} músicas; {f} não estão neste celular
+# tr: {n} من {total} أغنية؛ {f} غير موجودة على هذا الهاتف
+t-4e1aa651 = { $n } من { $total } أغنية؛ { $f } غير موجودة على هذا الهاتف
+
+# pt: {n} mudaram
+# tr: تغيّر {n}
+t-d4b8519c = تغيّر { $n }
+
+# pt: {n} músicas
+# tr: {n} أغنية
+t-f1fd9bb2 = { $n } أغنية
+
+# pt: {n} tocadas; a música não está neste celular
+# tr: {n} مرة تشغيل؛ الأغنية غير موجودة على هذا الهاتف
+t-e56faaea = { $n } مرة تشغيل؛ الأغنية غير موجودة على هذا الهاتف
+
+# pt: Não deu para criar a lista Amei: {e}
+# tr: تعذّر إنشاء قائمة المفضلة: {e}
+t-17cdc99a = تعذّر إنشاء قائمة المفضلة: { $e }
+
+# pt:  · até {a0}
+# tr:  · حتى {a0}
+t-777806b4 = {""} · حتى { $a0 }
+
+# pt:  · tira o que não toca há {a0} meses
+# tr:  · يزيل ما لم يُشغَّل منذ {a0} أشهر
+t-48bbdc74 = {""} · يزيل ما لم يُشغَّل منذ { $a0 } أشهر
+
+# pt: Arctic Monkeys
+# tr: Arctic Monkeys
+t-b4eb7757 = Arctic Monkeys
+
+# pt: Björk
+# tr: Björk
+t-e23e0d0b = Björk
+
+# pt: Canal desligado: os aparelhos não falam mais com o PC
+# tr: القناة متوقفة: لم تعد الأجهزة تتواصل مع الكمبيوتر
+t-0dcfce74 = القناة متوقفة: لم تعد الأجهزة تتواصل مع الكمبيوتر
+
+# pt: Canal dos aparelhos ligado: leia o QR no celular
+# tr: قناة الأجهزة تعمل: امسح رمز QR على هاتفك
+t-bc00912f = قناة الأجهزة تعمل: امسح رمز QR على هاتفك
+
+# pt: Código novo: o QR anterior parou de valer
+# tr: رمز جديد: لم يعد رمز QR السابق صالحًا
+t-bd594bdf = رمز جديد: لم يعد رمز QR السابق صالحًا
+
+# pt: Domingo
+# tr: الأحد
+t-1a02da56 = الأحد
+
+# pt: Favoritas
+# tr: المفضلة
+t-64233396 = المفضلة
+
+# pt: Legião Urbana
+# tr: Legião Urbana
+t-e41a4a8c = Legião Urbana
+
+# pt: Link do convite copiado
+# tr: تم نسخ رابط الدعوة
+t-78a9edfd = تم نسخ رابط الدعوة
+
+# pt: Massive Attack
+# tr: Massive Attack
+t-b9e763ff = Massive Attack
+
+# pt: Nada
+# tr: لا شيء
+t-3fcaf847 = لا شيء
+
+# pt: Não deu: {e}
+# tr: تعذّر ذلك: {e}
+t-adf02ca3 = تعذّر ذلك: { $e }
+
+# pt: Não gravei a configuração: {e}
+# tr: تعذّر حفظ الإعدادات: {e}
+t-b229f889 = تعذّر حفظ الإعدادات: { $e }
+
+# pt: Não gravei: {e}
+# tr: تعذّر الحفظ: {e}
+t-c5bd4075 = تعذّر الحفظ: { $e }
+
+# pt: O canal não ligou: {e}
+# tr: لم تعمل القناة: {e}
+t-4862fb5b = لم تعمل القناة: { $e }
+
+# pt: Para correr
+# tr: للجري
+t-bc4e0e38 = للجري
+
+# pt: Portishead
+# tr: Portishead
+t-5b8dc864 = Portishead
+
+# pt: Radiohead
+# tr: Radiohead
+t-7ef2c446 = Radiohead
+
+# pt: Titãs
+# tr: Titãs
+t-784caf2d = Titãs
+
+# pt: Tudo dos prontos
+# tr: كل الجاهزة
+t-6ed54dd6 = كل الجاهزة
+
+# pt: artista
+# tr: فنان
+t-7e24d0ad = فنان
+
+# pt: artistas
+# tr: فنانون
+t-71f4cd7a = فنانون
+
+# pt: as {a0} mais tocadas
+# tr: الـ{a0} الأكثر تشغيلًا
+t-0c0f81d1 = الـ{ $a0 } الأكثر تشغيلًا
+
+# pt: o aparelho
+# tr: الجهاز
+t-ec723b58 = الجهاز
+
+# pt: playlist
+# tr: قائمة تشغيل
+t-ab7dbb6b = قائمة تشغيل
+
+# pt: playlists
+# tr: قوائم التشغيل
+t-0eed86c8 = قوائم التشغيل
+
+# pt: {a0} e {ultimo}
+# tr: {a0} و{ultimo}
+t-2c047b51 = { $a0 } و{ $ultimo }
+
+# pt: {a0} permitido
+# tr: تم السماح لـ{a0}
+t-21ef7855 = تم السماح لـ{ $a0 }
+
+# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
+# tr: {a0} يريد الإقران: افتح الأجهزة (Ctrl D) للسماح
+t-585182ff = { $a0 } يريد الإقران: افتح الأجهزة (Ctrl D) للسماح
+
+# pt: {a0} recusado
+# tr: تم رفض {a0}
+t-96b458fa = تم رفض { $a0 }
+
+# pt: {a0} revogado: a conexão caiu e nada mais passa
+# tr: تم إلغاء {a0}: انقطع الاتصال ولا يمر شيء بعد الآن
+t-e2dcff5b = تم إلغاء { $a0 }: انقطع الاتصال ولا يمر شيء بعد الآن
+
+# pt: {a0} saiu da lista
+# tr: خرج {a0} من القائمة
+t-f968f0ec = خرج { $a0 } من القائمة
+
+# pt: álbum
+# tr: ألبوم
+t-e50ea0c1 = ألبوم
+
+# pt: álbuns
+# tr: ألبومات
+t-580055a1 = ألبومات
+
+# pt: A coleção está vazia. Adicione uma pasta em Configurações.
+# tr: المجموعة فارغة. أضف مجلدًا من الإعدادات.
+t-90d6347f = المجموعة فارغة. أضف مجلدًا من الإعدادات.
+
+# pt: Aparelhos
+# tr: الأجهزة
+t-f7b280ec = الأجهزة
+
+# pt: Aparência
+# tr: المظهر
+t-76aa042f = المظهر
+
+# pt: Artistas
+# tr: الفنانون
+t-c1be1e9a = الفنانون
+
+# pt: Buscar
+# tr: بحث
+t-2123cf5d = بحث
+
+# pt: Buscar ações, telas e faixas…
+# tr: ابحث عن إجراءات وشاشات وأغانٍ…
+t-7e966ed2 = ابحث عن إجراءات وشاشات وأغانٍ…
+
+# pt: Buscar neste artista
+# tr: البحث في هذا الفنان
+t-237f7e8e = البحث في هذا الفنان
+
+# pt: Claro
+# tr: فاتح
+t-44fba952 = فاتح
+
+# pt: Comunidade
+# tr: المجتمع
+t-a649e898 = المجتمع
+
+# pt: Conectar ao Last.fm
+# tr: الاتصال بـ Last.fm
+t-5c9acc5d = الاتصال بـ Last.fm
+
+# pt: Conectar ao ListenBrainz
+# tr: الاتصال بـ ListenBrainz
+t-a1b10c4b = الاتصال بـ ListenBrainz
+
+# pt: Configurações
+# tr: الإعدادات
+t-049df215 = الإعدادات
+
+# pt: Copiado: cole onde quiser compartilhar
+# tr: تم النسخ: الصقه حيث تريد المشاركة
+t-93ec326e = تم النسخ: الصقه حيث تريد المشاركة
+
+# pt: Cor da capa no app
+# tr: لون الغلاف في التطبيق
+t-34886ab3 = لون الغلاف في التطبيق
+
+# pt: Ctrl ,
+# tr: Ctrl ,
+t-01abd100 = Ctrl ,
+
+# pt: Ctrl 0
+# tr: Ctrl 0
+t-1dabfd14 = Ctrl 0
+
+# pt: Ctrl 1
+# tr: Ctrl 1
+t-1eabfea7 = Ctrl 1
+
+# pt: Ctrl 2
+# tr: Ctrl 2
+t-1fac003a = Ctrl 2
+
+# pt: Ctrl 3
+# tr: Ctrl 3
+t-20ac01cd = Ctrl 3
+
+# pt: Ctrl 4
+# tr: Ctrl 4
+t-19abf6c8 = Ctrl 4
+
+# pt: Ctrl 5
+# tr: Ctrl 5
+t-1aabf85b = Ctrl 5
+
+# pt: Ctrl 6
+# tr: Ctrl 6
+t-1babf9ee = Ctrl 6
+
+# pt: Ctrl 7
+# tr: Ctrl 7
+t-1cabfb81 = Ctrl 7
+
+# pt: Ctrl 8
+# tr: Ctrl 8
+t-15abf07c = Ctrl 8
+
+# pt: Ctrl 9
+# tr: Ctrl 9
+t-16abf20f = Ctrl 9
+
+# pt: Ctrl D
+# tr: Ctrl D
+t-69ac74b8 = Ctrl D
+
+# pt: Ctrl E
+# tr: Ctrl E
+t-6aac764b = Ctrl E
+
+# pt: Ctrl J
+# tr: Ctrl J
+t-67ac7192 = Ctrl J
+
+# pt: Ctrl R
+# tr: Ctrl R
+t-7fac975a = Ctrl R
+
+# pt: Ctrl S
+# tr: Ctrl S
+t-80ac98ed = Ctrl S
+
+# pt: Ctrl ←
+# tr: Ctrl ←
+t-adfa0b5c = Ctrl ←
+
+# pt: Ctrl →
+# tr: Ctrl →
+t-affa0e82 = Ctrl →
+
+# pt: Descobrir
+# tr: اكتشف
+t-748cee5a = اكتشف
+
+# pt: Desligar
+# tr: إيقاف
+t-864f1af6 = إيقاف
+
+# pt: Desligar o aleatório
+# tr: إيقاف التشغيل العشوائي
+t-1ae7ecce = إيقاف التشغيل العشوائي
+
+# pt: Discord: mostrar o que está tocando
+# tr: Discord: عرض ما يُشغَّل
+t-d952f29b = Discord: عرض ما يُشغَّل
+
+# pt: Discord: parar de mostrar
+# tr: Discord: إيقاف العرض
+t-f6d1dbfe = Discord: إيقاف العرض
+
+# pt: Embaralhando a coleção
+# tr: تشغيل المجموعة عشوائيًا
+t-d1207594 = تشغيل المجموعة عشوائيًا
+
+# pt: Escuro
+# tr: داكن
+t-5b6b1b22 = داكن
+
+# pt: Espaço
+# tr: Space
+t-2f737ead = Space
+
+# pt: Esteira
+# tr: خط المعالجة
+t-4afa2974 = خط المعالجة
+
+# pt: Faixa anterior
+# tr: الأغنية السابقة
+t-ca8f6ea8 = الأغنية السابقة
+
+# pt: Faixas
+# tr: الأغاني
+t-b27d2c19 = الأغاني
+
+# pt: Fazer backup das estrelas e do “amei”
+# tr: نسخ احتياطي للنجوم و«أعجبني»
+t-711fd66f = نسخ احتياطي للنجوم و«أعجبني»
+
+# pt: Filtrar
+# tr: تصفية
+t-942015e5 = تصفية
+
+# pt: Filtrar artistas
+# tr: تصفية الفنانين
+t-cbf37c48 = تصفية الفنانين
+
+# pt: Filtrar faixas
+# tr: تصفية الأغاني
+t-158cb773 = تصفية الأغاني
+
+# pt: Filtrar gêneros
+# tr: تصفية الأنواع
+t-5bbaa3c0 = تصفية الأنواع
+
+# pt: Filtrar álbuns
+# tr: تصفية الألبومات
+t-d03bed5f = تصفية الألبومات
+
+# pt: Gêneros
+# tr: الأنواع
+t-b62bdb1a = الأنواع
+
+# pt: Importar playlist
+# tr: استيراد قائمة تشغيل
+t-37c4b2cb = استيراد قائمة تشغيل
+
+# pt: Início
+# tr: الرئيسية
+t-22a5c71f = الرئيسية
+
+# pt: Ir para
+# tr: الانتقال إلى
+t-a3eabd50 = الانتقال إلى
+
+# pt: LRCLIB
+# tr: LRCLIB
+t-58173947 = LRCLIB
+
+# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
+# tr: Last.fm وListenBrainz وDiscord والتنزيلات وWindows
+t-e9a26c25 = Last.fm وListenBrainz وDiscord والتنزيلات وWindows
+
+# pt: Ligar
+# tr: تشغيل
+t-8ebba5cc = تشغيل
+
+# pt: Ligar o aleatório
+# tr: تفعيل التشغيل العشوائي
+t-9d1f4b44 = تفعيل التشغيل العشوائي
+
+# pt: M3U8, XSPF, CSV, JSON, TXT
+# tr: M3U8, XSPF, CSV, JSON, TXT
+t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
+
+# pt: Manter a taxa entre faixas
+# tr: الحفاظ على معدل العينات بين الأغاني
+t-e77d5b55 = الحفاظ على معدل العينات بين الأغاني
+
+# pt: Modo compartilhado: o Windows mistura o som dos apps.
+# tr: الوضع المشترك: يمزج Windows صوت التطبيقات.
+t-e9783ae6 = الوضع المشترك: يمزج Windows صوت التطبيقات.
+
+# pt: Modo exclusivo (bit-perfect)
+# tr: الوضع الحصري (bit-perfect)
+t-bb099b5c = الوضع الحصري (bit-perfect)
+
+# pt: Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos.
+# tr: الوضع الحصري: يتحدث التطبيق مباشرة إلى بطاقة الصوت. تُكتم أصوات الواجهة.
+t-1f0a0c7d = الوضع الحصري: يتحدث التطبيق مباشرة إلى بطاقة الصوت. تُكتم أصوات الواجهة.
+
+# pt: Mudar a repetição
+# tr: تغيير التكرار
+t-366bff27 = تغيير التكرار
+
+# pt: Nada tocando agora.
+# tr: لا شيء قيد التشغيل الآن.
+t-43475c93 = لا شيء قيد التشغيل الآن.
+
+# pt: Nome
+# tr: الاسم
+t-20569a90 = الاسم
+
+# pt: Nova lista inteligente
+# tr: قائمة ذكية جديدة
+t-d27d80fc = قائمة ذكية جديدة
+
+# pt: Nova pasta de playlists
+# tr: مجلد قوائم تشغيل جديد
+t-40c4b200 = مجلد قوائم تشغيل جديد
+
+# pt: Nova playlist
+# tr: قائمة تشغيل جديدة
+t-338a3033 = قائمة تشغيل جديدة
+
+# pt: Não consegui montar a coleção: {e}
+# tr: تعذّر بناء المجموعة: {e}
+t-fcefcf96 = تعذّر بناء المجموعة: { $e }
+
+# pt: O que você quer ouvir?
+# tr: ماذا تريد أن تسمع؟
+t-ffd0e2a7 = ماذا تريد أن تسمع؟
+
+# pt: Ouvir o som “{a0}”
+# tr: سماع الصوت «{a0}»
+t-a250a1b8 = سماع الصوت «{ $a0 }»
+
+# pt: Pastas
+# tr: المجلدات
+t-308b9ee5 = المجلدات
+
+# pt: Pausar
+# tr: إيقاف مؤقت
+t-dc1d8f69 = إيقاف مؤقت
+
+# pt: Playlists
+# tr: قوائم التشغيل
+t-3c235368 = قوائم التشغيل
+
+# pt: Postas na fila
+# tr: أُضيفت إلى قائمة الانتظار
+t-6220a706 = أُضيفت إلى قائمة الانتظار
+
+# pt: Preto
+# tr: أسود
+t-da699cdb = أسود
+
+# pt: Procurar uma configuração
+# tr: البحث عن إعداد
+t-9c80a869 = البحث عن إعداد
+
+# pt: Próxima faixa
+# tr: الأغنية التالية
+t-48ec29c7 = الأغنية التالية
+
+# pt: Reduzir movimento
+# tr: تقليل الحركة
+t-dc7ce27e = تقليل الحركة
+
+# pt: Restaurar backup das estrelas e do “amei”
+# tr: استعادة النسخة الاحتياطية للنجوم و«أعجبني»
+t-86c96e2c = استعادة النسخة الاحتياطية للنجوم و«أعجبني»
+
+# pt: Sair do Last.fm
+# tr: تسجيل الخروج من Last.fm
+t-9a0ac19c = تسجيل الخروج من Last.fm
+
+# pt: Sair do ListenBrainz
+# tr: تسجيل الخروج من ListenBrainz
+t-e2a67d98 = تسجيل الخروج من ListenBrainz
+
+# pt: Saída de áudio
+# tr: خرج الصوت
+t-e0b92ea2 = خرج الصوت
+
+# pt: Serviços
+# tr: الخدمات
+t-d2f263e4 = الخدمات
+
+# pt: Serviços e integração
+# tr: الخدمات والتكامل
+t-39622b10 = الخدمات والتكامل
+
+# pt: Sistema
+# tr: النظام
+t-af21b997 = النظام
+
+# pt: Sons
+# tr: الأصوات
+t-7d8b39b8 = الأصوات
+
+# pt: Sons da interface
+# tr: أصوات الواجهة
+t-6d702168 = أصوات الواجهة
+
+# pt: Soulseek
+# tr: Soulseek
+t-31bf1546 = Soulseek
+
+# pt: Tema: {a0}
+# tr: السمة: {a0}
+t-e5bce5e9 = السمة: { $a0 }
+
+# pt: Tocando agora
+# tr: قيد التشغيل
+t-2c924b6f = قيد التشغيل
+
+# pt: Tocar
+# tr: تشغيل
+t-ef09ca9a = تشغيل
+
+# pt: Tocar a coleção no aleatório
+# tr: تشغيل المجموعة عشوائيًا
+t-5a237e65 = تشغيل المجموعة عشوائيًا
+
+# pt: Tocar a seguir
+# tr: تشغيل التالي
+t-02a263b4 = تشغيل التالي
+
+# pt: Wikipédia e Wikimedia Commons
+# tr: ويكيبيديا وويكيميديا كومنز
+t-25b0411e = ويكيبيديا وويكيميديا كومنز
+
+# pt: agora: a fila toda
+# tr: الآن: قائمة الانتظار كلها
+t-bc2d4f6c = الآن: قائمة الانتظار كلها
+
+# pt: agora: desligada
+# tr: الآن: متوقف
+t-c08f315b = الآن: متوقف
+
+# pt: agora: uma faixa
+# tr: الآن: أغنية واحدة
+t-f34f409d = الآن: أغنية واحدة
+
+# pt: em uso
+# tr: قيد الاستخدام
+t-c9f42892 = قيد الاستخدام
+
+# pt: faixa toca
+# tr: أغنية تُشغَّل
+t-bc818afd = أغنية تُشغَّل
+
+# pt: faixas tocam
+# tr: أغانٍ تُشغَّل
+t-bec38de5 = أغانٍ تُشغَّل
+
+# pt: regras que se atualizam sozinhas
+# tr: قواعد تتحدّث تلقائيًا
+t-471b85a5 = قواعد تتحدّث تلقائيًا
+
+# pt: salva um JSON
+# tr: يحفظ ملف JSON
+t-75315cf2 = يحفظ ملف JSON
+
+# pt: scrobbling aberto
+# tr: scrobbling المفتوح
+t-c159071d = scrobbling المفتوح
+
+# pt: scrobbling e “amei”
+# tr: scrobbling و«أعجبني»
+t-0a49dee2 = scrobbling و«أعجبني»
+
+# pt: {a0} faixas
+# tr: {a0} أغنية
+t-5c4caf66 = { $a0 } أغنية
+
+# pt: {a0} fotos e resumos de artistas
+# tr: {a0} صور الفنانين ونبذاتهم
+t-93f32872 = { $a0 } صور الفنانين ونبذاتهم
+
+# pt: {a0} o download de letras
+# tr: {a0} تنزيل الكلمات
+t-3e7047f9 = { $a0 } تنزيل الكلمات
+
+# pt: {a0} o ícone na área de notificação
+# tr: {a0} أيقونة منطقة الإشعارات
+t-0ac3c4fc = { $a0 } أيقونة منطقة الإشعارات
+
+# pt: {n} {a0} no fim da fila
+# tr: {n} {a0} في نهاية قائمة الانتظار
+t-26175fea = { $n } { $a0 } في نهاية قائمة الانتظار
+
+# pt: Álbuns
+# tr: الألبومات
+t-e5ac3781 = الألبومات
+
+# pt: Adicionar à fila
+# tr: إضافة إلى قائمة الانتظار
+t-aab47f86 = إضافة إلى قائمة الانتظار
+
+# pt: Adicionar à playlist
+# tr: إضافة إلى قائمة تشغيل
+t-4a204bfa = إضافة إلى قائمة تشغيل
+
+# pt: Amar
+# tr: إضافة إلى المفضلة
+t-c6a923ac = إضافة إلى المفضلة
+
+# pt: Certo, menos disso nesta rádio
+# tr: حسنًا، أقل من هذا في هذا الراديو
+t-543a58c5 = حسنًا، أقل من هذا في هذا الراديو
+
+# pt: Começar rádio
+# tr: بدء راديو
+t-bc684766 = بدء راديو
+
+# pt: Compartilhar
+# tr: مشاركة
+t-7de96f2d = مشاركة
+
+# pt: Créditos
+# tr: المساهمون
+t-cc59aabb = المساهمون
+
+# pt: Desligar a rádio
+# tr: إيقاف الراديو
+t-cc8c99f9 = إيقاف الراديو
+
+# pt: Ir para o artista
+# tr: الانتقال إلى الفنان
+t-4e35cdc3 = الانتقال إلى الفنان
+
+# pt: Ir para o álbum
+# tr: الانتقال إلى الألبوم
+t-3c3e3b3b = الانتقال إلى الألبوم
+
+# pt: Mandar para o celular
+# tr: إرسال إلى الهاتف
+t-f33f360b = إرسال إلى الهاتف
+
+# pt: Miniplayer
+# tr: المشغّل المصغّر
+t-a89a1cd3 = المشغّل المصغّر
+
+# pt: Mostrar a faixa de novo
+# tr: إظهار الأغنية مجددًا
+t-640619ee = إظهار الأغنية مجددًا
+
+# pt: Mostrar na pasta
+# tr: إظهار في المجلد
+t-bc2c2bfb = إظهار في المجلد
+
+# pt: Não achei faixas parecidas na biblioteca
+# tr: لم أجد أغاني مشابهة في المكتبة
+t-e67ef9c3 = لم أجد أغاني مشابهة في المكتبة
+
+# pt: Não curti (pular e evitar)
+# tr: لم تعجبني (تخطّ وتجنّب)
+t-afcf874e = لم تعجبني (تخطّ وتجنّب)
+
+# pt: Ocultar faixa
+# tr: إخفاء الأغنية
+t-4b40092a = إخفاء الأغنية
+
+# pt: Rádio de {a0}
+# tr: راديو {a0}
+t-01d1b0f9 = راديو { $a0 }
+
+# pt: Rádio desligada; a fila fica como está
+# tr: توقف الراديو؛ وتبقى قائمة الانتظار كما هي
+t-2bfac52e = توقف الراديو؛ وتبقى قائمة الانتظار كما هي
+
+# pt: Salva em Salvos
+# tr: حُفظت في المحفوظات
+t-a4f78c40 = حُفظت في المحفوظات
+
+# pt: Salvar
+# tr: حفظ
+t-488bf894 = حفظ
+
+# pt: Tirar do Amei
+# tr: إزالة من المفضلة
+t-296a9208 = إزالة من المفضلة
+
+# pt: Toque uma faixa da biblioteca para começar uma rádio
+# tr: شغّل أغنية من المكتبة لبدء راديو
+t-9adf481e = شغّل أغنية من المكتبة لبدء راديو
+
+# pt: {a0}: {n} faixas a seguir
+# tr: {a0}: {n} أغنية تالية
+t-1cab335a = { $a0 }: { $n } أغنية تالية
+
+# pt: Fixado na Biblioteca
+# tr: مثبّت في المكتبة
+t-2d069d91 = مثبّت في المكتبة
+
+# pt: Anos {a0}
+# tr: عقد {a0}
+t-9f3d16ef = عقد { $a0 }
+
+# pt: Chegou agora
+# tr: وصل للتو
+t-ab1087c2 = وصل للتو
+
+# pt: Esquecidas
+# tr: المنسية
+t-ea41f20e = المنسية
+
+# pt: Na coleção e nunca tocados
+# tr: في المجموعة ولم تُشغَّل أبدًا
+t-6fc00579 = في المجموعة ولم تُشغَّل أبدًا
+
+# pt: Nunca tocadas
+# tr: لم تُشغَّل أبدًا
+t-09ebbf6d = لم تُشغَّل أبدًا
+
+# pt: Os álbuns que entraram por último na coleção
+# tr: الألبومات التي دخلت المجموعة مؤخرًا
+t-05d97ecc = الألبومات التي دخلت المجموعة مؤخرًا
+
+# pt: Pelo ano do álbum, os mais ouvidos primeiro
+# tr: حسب سنة الألبوم، الأكثر استماعًا أولًا
+t-7cae010e = حسب سنة الألبوم، الأكثر استماعًا أولًا
+
+# pt: Tudo
+# tr: الكل
+t-14da8447 = الكل
+
+# pt: Você ouvia, mas faz mais de seis meses que não toca
+# tr: كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
+t-e36ee1d7 = كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
+
+# pt: ; 1 filtro que não cabe em bandas ficou de fora
+# tr: ؛ استُبعد مرشح واحد لا يتسع في النطاقات
+t-6c62153e = ؛ استُبعد مرشح واحد لا يتسع في النطاقات
+
+# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
+# tr: ؛ تبقى النطاقات العشرة ضمن ±{a0_f} dB من الملف الشخصي
+t-974a7e45 = ؛ تبقى النطاقات العشرة ضمن ±{ $a0_f } dB من الملف الشخصي
+
+# pt: ; {n} filtros que não cabem em bandas ficaram de fora
+# tr: ؛ استُبعدت {n} مرشحات لا تتسع في النطاقات
+t-069676e8 = ؛ استُبعدت { $n } مرشحات لا تتسع في النطاقات
+
+# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
+# tr: الحافظة فارغة. انسخ نص ParametricEQ أو GraphicEQ من AutoEQ.
+t-18e91240 = الحافظة فارغة. انسخ نص ParametricEQ أو GraphicEQ من AutoEQ.
+
+# pt: Abrir arquivo do AutoEQ…
+# tr: فتح ملف AutoEQ…
+t-e19e01ea = فتح ملف AutoEQ…
+
+# pt: Acústico
+# tr: أكوستيك
+t-1a71ebec = أكوستيك
+
+# pt: Adicionar à coleção
+# tr: إضافة إلى المجموعة
+t-e069843a = إضافة إلى المجموعة
+
+# pt: Alt+
+# tr: Alt+
+t-b2f68f75 = Alt+
+
+# pt: Anterior
+# tr: السابق
+t-7f5df705 = السابق
+
+# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
+# tr: النجوم الجديدة تُكتب في الملفات أيضًا (FLAC وOgg وMP3 وWAV). أما القديمة فتبقى في قاعدة البيانات فقط.
+t-c921754a = النجوم الجديدة تُكتب في الملفات أيضًا (FLAC وOgg وMP3 وWAV). أما القديمة فتبقى في قاعدة البيانات فقط.
+
+# pt: Aumentar o volume
+# tr: رفع الصوت
+t-b0b4dcf9 = رفع الصوت
+
+# pt: AutoEQ de “{nome}” aplicado
+# tr: تم تطبيق AutoEQ لـ«{nome}»
+t-40367b46 = تم تطبيق AutoEQ لـ«{ $nome }»
+
+# pt: AutoEQ · {nome}
+# tr: AutoEQ · {nome}
+t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Avançado
+# tr: متقدم
+t-1fd4f743 = متقدم
+
+# pt: Azul
+# tr: أزرق
+t-cba84f3b = أزرق
+
+# pt: Baixo
+# tr: أسفل
+t-bb9b5cbe = أسفل
+
+# pt: Canal, pareamento, nome do PC e o que não vai
+# tr: القناة والإقران واسم الكمبيوتر وما لا تتم مزامنته
+t-1728c903 = القناة والإقران واسم الكمبيوتر وما لا تتم مزامنته
+
+# pt: Ciano
+# tr: سماوي
+t-76eb05bf = سماوي
+
+# pt: Cima
+# tr: أعلى
+t-745543ff = أعلى
+
+# pt: Clássica
+# tr: كلاسيكية
+t-29b7e0ff = كلاسيكية
+
+# pt: Colar perfil do AutoEQ
+# tr: لصق ملف AutoEQ الشخصي
+t-db5bf952 = لصق ملف AutoEQ الشخصي
+
+# pt: Coleção
+# tr: المجموعة
+t-c27d48d9 = المجموعة
+
+# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
+# tr: تم تحديث المجموعة: {n} جديدة، {m} معدّلة، {x} أُزيلت.
+t-59db8794 = تم تحديث المجموعة: { $n } جديدة، { $m } معدّلة، { $x } أُزيلت.
+
+# pt: Coleção em dia: nada mudou nas pastas.
+# tr: المجموعة محدّثة: لم يتغير شيء في المجلدات.
+t-0bce394d = المجموعة محدّثة: لم يتغير شيء في المجلدات.
+
+# pt: Conta, rede, pastas, transferências, conversas e avisos
+# tr: الحساب والشبكة والمجلدات وعمليات النقل والمحادثات والتنبيهات
+t-80035e58 = الحساب والشبكة والمجلدات وعمليات النقل والمحادثات والتنبيهات
+
+# pt: Contas e downloads em segundo plano
+# tr: الحسابات والتنزيلات في الخلفية
+t-5c493904 = الحسابات والتنزيلات في الخلفية
+
+# pt: Ctrl+
+# tr: Ctrl+
+t-0d8b9c7d = Ctrl+
+
+# pt: Delete
+# tr: Delete
+t-5797ea6a = Delete
+
+# pt: Diminuir o volume
+# tr: خفض الصوت
+t-09dfa333 = خفض الصوت
+
+# pt: Direita
+# tr: يمين
+t-4e4a67ed = يمين
+
+# pt: Do sistema ({a0})
+# tr: من النظام ({a0})
+t-56912e0e = من النظام ({ $a0 })
+
+# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
+# tr: Dopamine وNicotine+ وAudiophile القديم: محاكاة وجلب وتراجع
+t-a56762b2 = Dopamine وNicotine+ وAudiophile القديم: محاكاة وجلب وتراجع
+
+# pt: Eletrônica
+# tr: إلكترونية
+t-8e203127 = إلكترونية
+
+# pt: End
+# tr: End
+t-cf93764a = End
+
+# pt: Endereço das atualizações
+# tr: عنوان التحديثات
+t-7c23cdea = عنوان التحديثات
+
+# pt: Escreva alguma coisa.
+# tr: اكتب شيئًا.
+t-2fdeb596 = اكتب شيئًا.
+
+# pt: Esquerda
+# tr: يسار
+t-000d480b = يسار
+
+# pt: Essa pasta já está na coleção (ou dentro de uma que está).
+# tr: هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
+t-7ffb25c1 = هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
+
+# pt: Grande
+# tr: كبير
+t-975dcea8 = كبير
+
+# pt: Home
+# tr: Home
+t-52f50eae = Home
+
+# pt: Importar
+# tr: استيراد
+t-faa80647 = استيراد
+
+# pt: Insert
+# tr: Insert
+t-0f317948 = Insert
+
+# pt: Já está na lista.
+# tr: موجود بالفعل في القائمة.
+t-a96d12ed = موجود بالفعل في القائمة.
+
+# pt: Laranja
+# tr: برتقالي
+t-4f91b7be = برتقالي
+
+# pt: Maior
+# tr: أكبر
+t-90114a6b = أكبر
+
+# pt: Mais agudos
+# tr: مزيد من الحدة
+t-e84354ea = مزيد من الحدة
+
+# pt: Mais graves
+# tr: مزيد من الباس
+t-b12e543b = مزيد من الباس
+
+# pt: Menor
+# tr: أصغر
+t-677ca93a = أصغر
+
+# pt: Menos agudos
+# tr: حدة أقل
+t-c508ada0 = حدة أقل
+
+# pt: Menos graves
+# tr: باس أقل
+t-3fbd3c75 = باس أقل
+
+# pt: Migração
+# tr: الترحيل
+t-f90fe392 = الترحيل
+
+# pt: Nome do PC nos aparelhos
+# tr: اسم الكمبيوتر على الأجهزة
+t-d5ff3539 = اسم الكمبيوتر على الأجهزة
+
+# pt: Nome que nunca se separa
+# tr: اسم لا يُفصل أبدًا
+t-65ae70ca = اسم لا يُفصل أبدًا
+
+# pt: Normal
+# tr: عادي
+t-58de2772 = عادي
+
+# pt: Novo separador de artistas
+# tr: فاصل فنانين جديد
+t-17e36570 = فاصل فنانين جديد
+
+# pt: Não consegui abrir o arquivo: {e}
+# tr: تعذّر فتح الملف: {e}
+t-c490d0fe = تعذّر فتح الملف: { $e }
+
+# pt: Não deu para atualizar a coleção: {e}
+# tr: تعذّر تحديث المجموعة: {e}
+t-b95474a5 = تعذّر تحديث المجموعة: { $e }
+
+# pt: Não deu para criar o pacote: {e}
+# tr: تعذّر إنشاء الحزمة: {e}
+t-3317e9dd = تعذّر إنشاء الحزمة: { $e }
+
+# pt: Não deu para gravar: {e}
+# tr: تعذّر الحفظ: {e}
+t-7dc8589a = تعذّر الحفظ: { $e }
+
+# pt: Não deu para ler o perfil: {e}.
+# tr: تعذّرت قراءة الملف الشخصي: {e}.
+t-697d9acd = تعذّرت قراءة الملف الشخصي: { $e }.
+
+# pt: Não deu para recomeçar o app: {e}
+# tr: تعذّرت إعادة تشغيل التطبيق: {e}
+t-861a66a3 = تعذّرت إعادة تشغيل التطبيق: { $e }
+
+# pt: O endereço precisa começar com https://
+# tr: يجب أن يبدأ العنوان بـ https://
+t-482c0ec8 = يجب أن يبدأ العنوان بـ https://
+
+# pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
+# tr: اسم المجلد في الجاهزة (Podcasts) أو المسار (Rock/Antigos)
+t-05575906 = اسم المجلد في الجاهزة (Podcasts) أو المسار (Rock/Antigos)
+
+# pt: O nome inteiro, como aparece: Simon & Garfunkel
+# tr: الاسم كاملًا كما يظهر: Simon & Garfunkel
+t-ed5d4e4b = الاسم كاملًا كما يظهر: Simon & Garfunkel
+
+# pt: O nome novo vale quando o canal religar
+# tr: يسري الاسم الجديد عند إعادة تشغيل القناة
+t-6e7eb9ed = يسري الاسم الجديد عند إعادة تشغيل القناة
+
+# pt: O que aparece enquanto toca, letras e estrelas
+# tr: ما يظهر أثناء التشغيل، والكلمات والنجوم
+t-dc763a07 = ما يظهر أثناء التشغيل، والكلمات والنجوم
+
+# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
+# tr: تم إنشاء الحزمة. عدّل tokens.toml واحفظ: يطبّق التطبيق التغيير فورًا.
+t-dbd8d1e0 = تم إنشاء الحزمة. عدّل tokens.toml واحفظ: يطبّق التطبيق التغيير فورًا.
+
+# pt: Padrão do Audiophile
+# tr: افتراضي Audiophile
+t-ec391d36 = افتراضي Audiophile
+
+# pt: Padrão do Windows
+# tr: افتراضي Windows
+t-64235f8d = افتراضي Windows
+
+# pt: PageDown
+# tr: PageDown
+t-c13511be = PageDown
+
+# pt: PageUp
+# tr: PageUp
+t-3e3d06ab = PageUp
+
+# pt: Palavra ignorada ao ordenar
+# tr: كلمة تُتجاهل عند الترتيب
+t-800dd4f0 = كلمة تُتجاهل عند الترتيب
+
+# pt: Pasta que não vai aos aparelhos
+# tr: مجلد لا يُرسل إلى الأجهزة
+t-43e3e89c = مجلد لا يُرسل إلى الأجهزة
+
+# pt: Pastas, artistas e telas
+# tr: المجلدات والفنانون والشاشات
+t-463e9480 = المجلدات والفنانون والشاشات
+
+# pt: Pastas, conferência, conversão, metadados e curadoria
+# tr: المجلدات والفحص والتحويل والبيانات الوصفية والتنظيم
+t-fec31eac = المجلدات والفحص والتحويل والبيانات الوصفية والتنظيم
+
+# pt: Plano
+# tr: مسطّح
+t-a4c58c67 = مسطّح
+
+# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
+# tr: مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
+t-a38598b2 = مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
+
+# pt: Próxima
+# tr: التالي
+t-15b7d664 = التالي
+
+# pt: Registros, dados e desempenho
+# tr: السجلات والبيانات والأداء
+t-49f3af11 = السجلات والبيانات والأداء
+
+# pt: Reprodução
+# tr: التشغيل
+t-240131ad = التشغيل
+
+# pt: Rosa
+# tr: وردي
+t-946e6a72 = وردي
+
+# pt: Saída, transições, volume igual e equalizador
+# tr: الخرج والانتقالات وتسوية الصوت والمعادل
+t-4a19dac9 = الخرج والانتقالات وتسوية الصوت والمعادل
+
+# pt: Shift+
+# tr: Shift+
+t-f08e8d24 = Shift+
+
+# pt: Tema, cor e movimento
+# tr: السمة واللون والحركة
+t-0516de21 = السمة واللون والحركة
+
+# pt: Tocar ou pausar
+# tr: تشغيل أو إيقاف مؤقت
+t-7ccc577a = تشغيل أو إيقاف مؤقت
+
+# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
+# tr: تعذّر تحميل خط من حزمة السمة؛ يُستخدم Figtree.
+t-b5a4f7e6 = تعذّر تحميل خط من حزمة السمة؛ يُستخدم Figtree.
+
+# pt: Uma palavra: The, Los, Os…
+# tr: كلمة واحدة: The وLos وOs…
+t-00793552 = كلمة واحدة: The وLos وOs…
+
+# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
+# tr: استخدم Ctrl أو Alt أو Win مع حرف أو رقم أو سهم أو F1–F24 أو Space.
+t-60300397 = استخدم Ctrl أو Alt أو Win مع حرف أو رقم أو سهم أو F1–F24 أو Space.
+
+# pt: Vazio usa o nome do computador
+# tr: إن تُرك فارغًا يُستخدم اسم الحاسوب
+t-e53dafd0 = إن تُرك فارغًا يُستخدم اسم الحاسوب
+
+# pt: Verde
+# tr: أخضر
+t-7860b2f5 = أخضر
+
+# pt: Vermelho
+# tr: أحمر
+t-d7c012b9 = أحمر
+
+# pt: Violeta
+# tr: بنفسجي
+t-a140c209 = بنفسجي
+
+# pt: Voz
+# tr: صوت غنائي
+t-e4abf598 = صوت غنائي
+
+# pt: Win+
+# tr: Win+
+t-c9419096 = Win+
+
+# pt: Windows, bandeja, atalhos, instalação e atualizações
+# tr: Windows وشريط النظام والاختصارات والتثبيت والتحديثات
+t-8e4fbfc6 = Windows وشريط النظام والاختصارات والتثبيت والتحديثات
+
+# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
+# tr: https://api.github.com/repos/DONO/REPO/releases · الفارغ يعطّله
+t-2097353e = https://api.github.com/repos/DONO/REPO/releases · الفارغ يعطّله
+
+# pt: perfil colado
+# tr: ملف شخصي ملصوق
+t-93a9d3bd = ملف شخصي ملصوق
+
+# pt: {a0} (com erro)
+# tr: {a0} (مع خطأ)
+t-a541ada4 = { $a0 } (مع خطأ)
+
+# pt: {a0} (padrão agora)
+# tr: {a0} (الافتراضي الآن)
+t-50f07135 = { $a0 } (الافتراضي الآن)
+
+# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
+# tr: خرج {a0} من المجموعة. تبقى الملفات على القرص.
+t-1b128116 = خرج { $a0 } من المجموعة. تبقى الملفات على القرص.
+
+# pt: {a0} · a revisar
+# tr: {a0} · بحاجة إلى مراجعة
+t-06c28170 = { $a0 } · بحاجة إلى مراجعة
+
+# pt: {s} já é “{a0}”.
+# tr: {s} هو بالفعل «{a0}».
+t-072ce554 = { $s } هو بالفعل «{ $a0 }».
+
+# pt: Fim do feed: escolha outro gênero para continuar
+# tr: نهاية الموجز: اختر نوعًا آخر للمتابعة
+t-37d7b70d = نهاية الموجز: اختر نوعًا آخر للمتابعة
+
+# pt: Não deu para criar a lista Salvos: {e}
+# tr: تعذّر إنشاء قائمة المحفوظات: {e}
+t-65a603f6 = تعذّر إنشاء قائمة المحفوظات: { $e }
+
+# pt: Salvos
+# tr: المحفوظات
+t-497cef9d = المحفوظات
+
+# pt: Tirada dos Salvos
+# tr: أُزيلت من المحفوظات
+t-f049878a = أُزيلت من المحفوظات
+
+# pt: Boa noite: pausado pelo timer
+# tr: تصبح على خير: أُوقف مؤقتًا بواسطة المؤقّت
+t-c8cff4a0 = تصبح على خير: أُوقف مؤقتًا بواسطة المؤقّت
+
+# pt: Desligar o timer
+# tr: إيقاف المؤقّت
+t-0d78d972 = إيقاف المؤقّت
+
+# pt: Nada tocando
+# tr: لا شيء قيد التشغيل
+t-c781f24b = لا شيء قيد التشغيل
+
+# pt: No fim da faixa
+# tr: في نهاية الأغنية
+t-df722f2a = في نهاية الأغنية
+
+# pt: Pausa em {m} minutos
+# tr: إيقاف مؤقت بعد {m} دقيقة
+t-6fe34ae5 = إيقاف مؤقت بعد { $m } دقيقة
+
+# pt: Pausa no fim da faixa
+# tr: إيقاف مؤقت في نهاية الأغنية
+t-a6de34d4 = إيقاف مؤقت في نهاية الأغنية
+
+# pt: Timer desligado
+# tr: المؤقّت متوقف
+t-ba497d8c = المؤقّت متوقف
+
+# pt: Timer para dormir
+# tr: مؤقّت النوم
+t-a30ecdff = مؤقّت النوم
+
+# pt: Timer para dormir · {r}
+# tr: مؤقّت النوم · {r}
+t-c69baeaa = مؤقّت النوم · { $r }
+
+# pt: no fim da faixa
+# tr: في نهاية الأغنية
+t-07a0dc8a = في نهاية الأغنية
+
+# pt: {m} minutos
+# tr: {m} دقيقة
+t-98d6cd07 = { $m } دقيقة
+
+# pt: A busca falhou: {e}
+# tr: فشل البحث: {e}
+t-04a15f7c = فشل البحث: { $e }
+
+# pt: A esteira está desligada
+# tr: خط المعالجة متوقف
+t-aec9aa37 = خط المعالجة متوقف
+
+# pt: A esteira não ligou: {e}
+# tr: لم يعمل خط المعالجة: {e}
+t-bfc9e9f5 = لم يعمل خط المعالجة: { $e }
+
+# pt: Andando
+# tr: قيد التنفيذ
+t-90c43e00 = قيد التنفيذ
+
+# pt: Coleção da esteira
+# tr: مجموعة خط المعالجة
+t-47d407bf = مجموعة خط المعالجة
+
+# pt: Completar a discografia
+# tr: استكمال الأعمال الكاملة
+t-634b1eb9 = استكمال الأعمال الكاملة
+
+# pt: Completar a discografia de {a}
+# tr: استكمال أعمال {a} الكاملة
+t-79aedfff = استكمال أعمال { $a } الكاملة
+
+# pt: Completar o álbum
+# tr: استكمال الألبوم
+t-f1bc6a0f = استكمال الألبوم
+
+# pt: Completar os {a0} álbuns
+# tr: استكمال الألبومات الـ{a0}
+t-f4302faf = استكمال الألبومات الـ{ $a0 }
+
+# pt: Conecte ao Soulseek para buscar
+# tr: اتصل بـ Soulseek للبحث
+t-b8479875 = اتصل بـ Soulseek للبحث
+
+# pt: Curadoria rodando
+# tr: التنظيم قيد العمل
+t-29bd7910 = التنظيم قيد العمل
+
+# pt: Escolha a pasta da coleção para ligar a esteira
+# tr: اختر مجلد المجموعة لتشغيل خط المعالجة
+t-407d1880 = اختر مجلد المجموعة لتشغيل خط المعالجة
+
+# pt: Esperando você
+# tr: في انتظارك
+t-a7f6b7eb = في انتظارك
+
+# pt: Gravando {n} revisão(ões) de metadados
+# tr: جارٍ حفظ {n} من مراجعات البيانات الوصفية
+t-36d7861b = جارٍ حفظ { $n } من مراجعات البيانات الوصفية
+
+# pt: Ligue a esteira para buscar
+# tr: شغّل خط المعالجة للبحث
+t-962a33cb = شغّل خط المعالجة للبحث
+
+# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
+# tr: لم أجد audiophile.exe بجانب التطبيق لتشغيل الملف الشخصي
+t-64f5b4f2 = لم أجد audiophile.exe بجانب التطبيق لتشغيل الملف الشخصي
+
+# pt: Não gravou a configuração: {e}
+# tr: لم تُحفظ الإعدادات: {e}
+t-c467f777 = لم تُحفظ الإعدادات: { $e }
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek غير متصل
+t-b5f3f334 = Soulseek غير متصل
+
+# pt: O perfil “{nome}” não rodou: {e}
+# tr: لم يعمل الملف الشخصي «{nome}»: {e}
+t-0212dc0f = لم يعمل الملف الشخصي «{ $nome }»: { $e }
+
+# pt: Pasta de recebidos
+# tr: مجلد الواردات
+t-541e1169 = مجلد الواردات
+
+# pt: Pasta dos prontos (vai ao celular)
+# tr: مجلد الجاهزة (يُرسل إلى الهاتف)
+t-4d840a66 = مجلد الجاهزة (يُرسل إلى الهاتف)
+
+# pt: Perfil “{nome}” concluído
+# tr: اكتمل الملف الشخصي «{nome}»
+t-68166102 = اكتمل الملف الشخصي «{ $nome }»
+
+# pt: Perfil “{nome}” rodando
+# tr: الملف الشخصي «{nome}» قيد التشغيل
+t-604ce550 = الملف الشخصي «{ $nome }» قيد التشغيل
+
+# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
+# tr: انتهى الملف الشخصي «{nome}» بمشكلات (الرمز {a0})؛ التفاصيل: audiophile converter --profile
+t-ae07f08a = انتهى الملف الشخصي «{ $nome }» بمشكلات (الرمز { $a0 })؛ التفاصيل: audiophile converter --profile
+
+# pt: Procurar versão melhor
+# tr: البحث عن نسخة أفضل
+t-e4c99093 = البحث عن نسخة أفضل
+
+# pt: Procurar versão melhor de tudo
+# tr: البحث عن نسخة أفضل لكل شيء
+t-8b816a84 = البحث عن نسخة أفضل لكل شيء
+
+# pt: Prontos
+# tr: الجاهزة
+t-58f0d64c = الجاهزة
+
+# pt: Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)
+# tr: تم تأكيد الإزالة: تغادر ملفات Opus مجلد الجاهزة (تذهب إلى سلة المهملات)
+t-0a5e2bfa = تم تأكيد الإزالة: تغادر ملفات Opus مجلد الجاهزة (تذهب إلى سلة المهملات)
+
+# pt: Revisões descartadas: os arquivos ficam como estão
+# tr: أُهملت المراجعات: تبقى الملفات كما هي
+t-6750deae = أُهملت المراجعات: تبقى الملفات كما هي
+
+# pt: Todos
+# tr: الكل
+t-f5e31faa = الكل
+
+# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
+# tr: تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
+t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
+
+# pt: a esteira não respondeu
+# tr: لم يستجب خط المعالجة
+t-6dfa93ef = لم يستجب خط المعالجة
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: جارٍ فتح بحث Soulseek لتختار
+t-038cef45 = { $falta }: جارٍ فتح بحث Soulseek لتختار
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
+t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل
+t-017d1198 = تم طلب «{ $titulo }»: يبحث خط المعالجة وينزّل
+
+# pt: A SEGUIR
+# tr: التالي
+t-b2c11b9b = التالي
+
+# pt: JÁ TOCOU
+# tr: سبق تشغيله
+t-332cbfb7 = سبق تشغيله
+
+# pt: Na fila
+# tr: في قائمة الانتظار
+t-2afae2f2 = في قائمة الانتظار
+
+# pt: TOCANDO DE
+# tr: التشغيل من
+t-b4c0421e = التشغيل من
+
+# pt: {n} {a0} de "{nome}" fora da fila
+# tr: أُزيل {n} {a0} من "{nome}" من قائمة الانتظار
+t-60b6190f = أُزيل { $n } { $a0 } من "{ $nome }" من قائمة الانتظار
+
+# pt: Esconder do Início
+# tr: إخفاء من الرئيسية
+t-4c56ab2b = إخفاء من الرئيسية
+
+# pt: Mostrar
+# tr: إظهار
+t-9b6f5f33 = إظهار
+
+# pt: Personalizar o Início
+# tr: تخصيص الرئيسية
+t-387cc700 = تخصيص الرئيسية
+
+# pt: Pôr no topo
+# tr: نقل إلى الأعلى
+t-884d8abf = نقل إلى الأعلى
+
+# pt: Seção adicionada ao Início
+# tr: أُضيف القسم إلى الرئيسية
+t-e1bb8d03 = أُضيف القسم إلى الرئيسية
+
+# pt: Tirar do Início
+# tr: إزالة من الرئيسية
+t-65d59840 = إزالة من الرئيسية
+
+# pt: Tudo da biblioteca já está no Início
+# tr: كل ما في المكتبة موجود بالفعل في الرئيسية
+t-287af42b = كل ما في المكتبة موجود بالفعل في الرئيسية
+
+# pt: Desinstalado, com pendências (feche o app e tente de novo):\n{f}
+# tr: تم إلغاء التثبيت مع بقايا (أغلق التطبيق وأعد المحاولة):\n{f}
+t-7cd84ae9 = 
+    تم إلغاء التثبيت مع بقايا (أغلق التطبيق وأعد المحاولة):
+    { $f }
+
+# pt: Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá.
+# tr: إلغاء تثبيت Audiophile من هذا الكمبيوتر؟\n\nتبقى مجموعتك وقوائم التشغيل والسجل والإعدادات محفوظة؛ وإذا ثبّتّه مجددًا فكل شيء سيكون هناك.
+t-9377595a = 
+    إلغاء تثبيت Audiophile من هذا الكمبيوتر؟
+    {""}
+    تبقى مجموعتك وقوائم التشغيل والسجل والإعدادات محفوظة؛ وإذا ثبّتّه مجددًا فكل شيء سيكون هناك.
+
+# pt: Esse lançamento não tem pacote para Windows; veja a página
+# tr: ليس لهذا الإصدار حزمة لـ Windows؛ راجع صفحته
+t-32e93cdb = ليس لهذا الإصدار حزمة لـ Windows؛ راجع صفحته
+
+# pt: Instalado em {pasta}, mas não deu para abrir: {e}
+# tr: تم التثبيت في {pasta}، لكن تعذّر فتحه: {e}
+t-41d5ed7a = تم التثبيت في { $pasta }، لكن تعذّر فتحه: { $e }
+
+# pt: Não deu para desinstalar (a pasta temporária não aceitou a cópia).
+# tr: تعذّر إلغاء التثبيت (رفض المجلد المؤقت النسخ).
+t-781399a7 = تعذّر إلغاء التثبيت (رفض المجلد المؤقت النسخ).
+
+# pt: Não deu para instalar: {e}
+# tr: تعذّر التثبيت: {e}
+t-817582b3 = تعذّر التثبيت: { $e }
+
+# pt: Não vale no modo portátil
+# tr: غير متاح في الوضع المحمول
+t-8b513726 = غير متاح في الوضع المحمول
+
+# pt: O Audiophile foi desinstalado. Seus dados continuam guardados.
+# tr: تم إلغاء تثبيت Audiophile. بياناتك ما زالت محفوظة.
+t-a6a52442 = تم إلغاء تثبيت Audiophile. بياناتك ما زالت محفوظة.
+
+# pt: Ouvir, organizar e baixar a sua música
+# tr: استمع إلى موسيقاك ونظّمها ونزّلها
+t-8e101085 = استمع إلى موسيقاك ونظّمها ونزّلها
+
+# pt: Versão {v} disponível: Configurações › Sistema
+# tr: الإصدار {v} متاح: الإعدادات › النظام
+t-168edfce = الإصدار { $v } متاح: الإعدادات › النظام
+
+# pt: Discord
+# tr: Discord
+t-c839636f = Discord
+
+# pt: Estes atalhos já são de outro programa: {a0}
+# tr: هذه الاختصارات مستخدمة بالفعل في برنامج آخر: {a0}
+t-8f45b74b = هذه الاختصارات مستخدمة بالفعل في برنامج آخر: { $a0 }
+
+# pt: Last.fm
+# tr: Last.fm
+t-41552a8c = Last.fm
+
+# pt: ListenBrainz
+# tr: ListenBrainz
+t-dc38fb68 = ListenBrainz
+
+# pt: Serviço
+# tr: الخدمة
+t-2e3b0b7f = الخدمة
+
+# pt: “{a0}” em Amei
+# tr: «{a0}» في المفضلة
+t-045a2d05 = «{ $a0 }» في المفضلة
+
+# pt: “{a0}” saiu de Amei
+# tr: أُزيلت «{a0}» من المفضلة
+t-d8971ee6 = أُزيلت «{ $a0 }» من المفضلة
+
+# pt: No layout.toml, o valor de {n} não serve; ficou o padrão.
+# tr: في layout.toml، قيمة {n} غير صالحة؛ أُبقي على الافتراضي.
+t-5d14f93e = في layout.toml، قيمة { $n } غير صالحة؛ أُبقي على الافتراضي.
+
+# pt: No layout.toml, {n} não existe; foi ignorado.
+# tr: في layout.toml، {n} غير موجود؛ تم تجاهله.
+t-402a8d79 = في layout.toml، { $n } غير موجود؛ تم تجاهله.
+
+# pt: No layout.toml, {n} tem a peça “{p}”, que não existe (as que existem: {k}).
+# tr: في layout.toml، يحتوي {n} على القطعة «{p}» وهي غير موجودة (الموجودة: {k}).
+t-ffe3838a = في layout.toml، يحتوي { $n } على القطعة «{ $p }» وهي غير موجودة (الموجودة: { $k }).
+
+# pt: No layout.toml, {s} deveria ser uma seção [{s}].
+# tr: في layout.toml، يجب أن يكون {s} قسمًا [{s}].
+t-ecc4b370 = في layout.toml، يجب أن يكون { $s } قسمًا [{ $s }].
+
+# pt: Não deu para ler o layout.toml: {e}
+# tr: تعذّرت قراءة layout.toml: {e}
+t-75463837 = تعذّرت قراءة layout.toml: { $e }
+
+# pt: O layout.toml tem um erro na linha {n}; usando o layout padrão.
+# tr: في layout.toml خطأ في السطر {n}؛ يُستخدم التخطيط الافتراضي.
+t-3676beff = في layout.toml خطأ في السطر { $n }؛ يُستخدم التخطيط الافتراضي.
+
+# pt: O layout.toml tem um erro; usando o layout padrão.
+# tr: في layout.toml خطأ؛ يُستخدم التخطيط الافتراضي.
+t-685116b6 = في layout.toml خطأ؛ يُستخدم التخطيط الافتراضي.
+
+# pt:  (e mais {a0})
+# tr:  (و{a0} أخرى)
+t-c66410a4 = {""} (و{ $a0 } أخرى)
+
+# pt:  ({repetidas} já estavam)
+# tr:  ({repetidas} كانت موجودة)
+t-d96d9a8e = {""} ({ $repetidas } كانت موجودة)
+
+# pt: 1 faixa
+# tr: أغنية واحدة
+t-ab3e429f = أغنية واحدة
+
+# pt: A pasta está vazia.
+# tr: المجلد فارغ.
+t-455934da = المجلد فارغ.
+
+# pt: A playlist
+# tr: قائمة التشغيل
+t-b2e6f27a = قائمة التشغيل
+
+# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
+# tr: تختفي قائمة التشغيل وترتيب {a0} فيها. تبقى الأغاني في المجموعة.
+t-74e2ac44 = تختفي قائمة التشغيل وترتيب { $a0 } فيها. تبقى الأغاني في المجموعة.
+
+# pt: A regra {a0} está sem valor.
+# tr: القاعدة {a0} بلا قيمة.
+t-c564eaa3 = القاعدة { $a0 } بلا قيمة.
+
+# pt: A regra {a0} precisa de um número.
+# tr: القاعدة {a0} تحتاج إلى رقم.
+t-65ef327c = القاعدة { $a0 } تحتاج إلى رقم.
+
+# pt: Apagar
+# tr: حذف
+t-554a454b = حذف
+
+# pt: Apagar a pasta “{a0}”?
+# tr: حذف المجلد «{a0}»؟
+t-9ac0dbbc = حذف المجلد «{ $a0 }»؟
+
+# pt: Apagar “{a0}”?
+# tr: حذف «{a0}»؟
+t-5adb03d0 = حذف «{ $a0 }»؟
+
+# pt: As regras somem. As faixas continuam na coleção.
+# tr: تختفي القواعد. تبقى الأغاني في المجموعة.
+t-e3f4d449 = تختفي القواعد. تبقى الأغاني في المجموعة.
+
+# pt: As {dentro} playlists
+# tr: قوائم التشغيل الـ{dentro}
+t-d69356ca = قوائم التشغيل الـ{ $dentro }
+
+# pt: Avaliações restauradas em {a0}
+# tr: تمت استعادة التقييمات في {a0}
+t-6c089819 = تمت استعادة التقييمات في { $a0 }
+
+# pt: Backup de {a0} salvo
+# tr: تم حفظ نسخة {a0} الاحتياطية
+t-6b6826a2 = تم حفظ نسخة { $a0 } الاحتياطية
+
+# pt: Criar
+# tr: إنشاء
+t-2f804e84 = إنشاء
+
+# pt: Dê um nome à lista.
+# tr: أعطِ القائمة اسمًا.
+t-c4421b87 = أعطِ القائمة اسمًا.
+
+# pt: Dê um nome.
+# tr: أعطه اسمًا.
+t-72293425 = أعطه اسمًا.
+
+# pt: Espere a coleção carregar para importar.
+# tr: انتظر تحميل المجموعة للاستيراد.
+t-d4114f19 = انتظر تحميل المجموعة للاستيراد.
+
+# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
+# tr: تطابق هذه القائمة «أيًّا» من القواعد؛ ولا يمكن إضافة المرشح. بدّلها إلى «الكل».
+t-090dbcc9 = تطابق هذه القائمة «أيًّا» من القواعد؛ ولا يمكن إضافة المرشح. بدّلها إلى «الكل».
+
+# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
+# tr: حُفظت النجوم في التطبيق لكن ليس في الملف {nome}{mais}: {motivo}
+t-96f806af = حُفظت النجوم في التطبيق لكن ليس في الملف { $nome }{ $mais }: { $motivo }
+
+# pt: Já estava em “{nome}”
+# tr: كانت موجودة في «{nome}»
+t-0837e035 = كانت موجودة في «{ $nome }»
+
+# pt: Lista inteligente “{nome}” criada
+# tr: تم إنشاء القائمة الذكية «{nome}»
+t-cb066016 = تم إنشاء القائمة الذكية «{ $nome }»
+
+# pt: Lista “{nome}” atualizada
+# tr: تم تحديث القائمة «{nome}»
+t-757f1dbc = تم تحديث القائمة «{ $nome }»
+
+# pt: Movida para {onde}
+# tr: نُقلت إلى {onde}
+t-d9fa09fb = نُقلت إلى { $onde }
+
+# pt: Nada para tocar: a playlist está vazia.
+# tr: لا شيء للتشغيل: قائمة التشغيل فارغة.
+t-c99a7c12 = لا شيء للتشغيل: قائمة التشغيل فارغة.
+
+# pt: Nome trocado
+# tr: تم تغيير الاسم
+t-19ffb6ea = تم تغيير الاسم
+
+# pt: Nova pasta
+# tr: مجلد جديد
+t-cb35bfec = مجلد جديد
+
+# pt: Nova playlist com {a0}
+# tr: قائمة تشغيل جديدة مع {a0}
+t-14c4b419 = قائمة تشغيل جديدة مع { $a0 }
+
+# pt: Não consegui exportar: {e}
+# tr: تعذّر التصدير: {e}
+t-b9ca261d = تعذّر التصدير: { $e }
+
+# pt: Não consegui ler as playlists: {e}
+# tr: تعذّرت قراءة قوائم التشغيل: {e}
+t-9afd1ad4 = تعذّرت قراءة قوائم التشغيل: { $e }
+
+# pt: Não consegui restaurar: {e}
+# tr: تعذّرت الاستعادة: {e}
+t-52dcbe17 = تعذّرت الاستعادة: { $e }
+
+# pt: Não consegui salvar as estrelas: {e}
+# tr: تعذّر حفظ النجوم: {e}
+t-ef302bbc = تعذّر حفظ النجوم: { $e }
+
+# pt: Não consegui salvar o backup: {e}
+# tr: تعذّر حفظ النسخة الاحتياطية: {e}
+t-6cce1902 = تعذّر حفظ النسخة الاحتياطية: { $e }
+
+# pt: Não deu para apagar: {e}
+# tr: تعذّر الحذف: {e}
+t-7e82dac3 = تعذّر الحذف: { $e }
+
+# pt: O limite precisa ser maior que zero.
+# tr: يجب أن يكون الحد أكبر من صفر.
+t-b9917fb6 = يجب أن يكون الحد أكبر من صفر.
+
+# pt: Pasta “{nome}” apagada
+# tr: تم حذف المجلد «{nome}»
+t-1680de95 = تم حذف المجلد «{ $nome }»
+
+# pt: Pasta “{nome}” criada
+# tr: تم إنشاء المجلد «{nome}»
+t-ba0a1136 = تم إنشاء المجلد «{ $nome }»
+
+# pt: Playlist “{nome}” apagada
+# tr: تم حذف قائمة التشغيل «{nome}»
+t-67203e14 = تم حذف قائمة التشغيل «{ $nome }»
+
+# pt: Playlist “{nome}” criada
+# tr: تم إنشاء قائمة التشغيل «{nome}»
+t-063be54d = تم إنشاء قائمة التشغيل «{ $nome }»
+
+# pt: Playlist “{nome}” criada com {a0}
+# tr: تم إنشاء قائمة التشغيل «{nome}» مع {a0}
+t-b4e28473 = تم إنشاء قائمة التشغيل «{ $nome }» مع { $a0 }
+
+# pt: Renomear pasta
+# tr: إعادة تسمية المجلد
+t-ed718521 = إعادة تسمية المجلد
+
+# pt: Renomear playlist
+# tr: إعادة تسمية قائمة التشغيل
+t-001f803c = إعادة تسمية قائمة التشغيل
+
+# pt: Restaurar
+# tr: استعادة
+t-dea9007a = استعادة
+
+# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
+# tr: تُزال من قائمة التشغيل الأغاني التي لم تعد ملفاتها في المجموعة.
+t-17637725 = تُزال من قائمة التشغيل الأغاني التي لم تعد ملفاتها في المجموعة.
+
+# pt: Tirar
+# tr: إزالة
+t-02fe62f7 = إزالة
+
+# pt: Tirar {a0} não encontradas?
+# tr: إزالة {a0} غير الموجودة؟
+t-90839286 = إزالة { $a0 } غير الموجودة؟
+
+# pt: a raiz
+# tr: الجذر
+t-54b7717e = الجذر
+
+# pt: {a0} (cópia)
+# tr: {a0} (نسخة)
+t-6d56d814 = { $a0 } (نسخة)
+
+# pt: {a0} em “{nome}”{extra}
+# tr: {a0} في «{nome}»{extra}
+t-b93d84fa = { $a0 } في «{ $nome }»{ $extra }
+
+# pt: {a0} fora da playlist
+# tr: أُزيل {a0} من قائمة التشغيل
+t-16b26f47 = أُزيل { $a0 } من قائمة التشغيل
+
+# pt: “{a0}” importada: {a1}
+# tr: تم استيراد «{a0}»: {a1}
+t-005c9c44 = تم استيراد «{ $a0 }»: { $a1 }
+
+# pt: “{nome}” criada
+# tr: تم إنشاء «{nome}»
+t-95cd5809 = تم إنشاء «{ $nome }»
+
+# pt: Atualizado da {de} para a {v}
+# tr: تم التحديث من {de} إلى {v}
+t-1bfb50c6 = تم التحديث من { $de } إلى { $v }
+
+# pt: Audiophile
+# tr: Audiophile
+t-1c449763 = Audiophile
+
+# pt: Instalado em {onde}
+# tr: تم التثبيت في {onde}
+t-93cd5ffa = تم التثبيت في { $onde }
+
+# pt: Perfil devolvido ao ponto de volta ({p}).
+# tr: أُعيد الملف الشخصي إلى نقطة الاسترجاع ({p}).
+t-6d08036f = أُعيد الملف الشخصي إلى نقطة الاسترجاع ({ $p }).
+
+# pt: Não consegui abrir o miniplayer: {e}
+# tr: تعذّر فتح المشغّل المصغّر: {e}
+t-45ac1a2d = تعذّر فتح المشغّل المصغّر: { $e }
+
+# pt: Erro de escrita no tokens.toml
+# tr: خطأ في الكتابة إلى tokens.toml
+t-4970880a = خطأ في الكتابة إلى tokens.toml
+
+# pt: Erro de escrita no tokens.toml: {a0}
+# tr: خطأ في الكتابة إلى tokens.toml: {a0}
+t-558e0bc7 = خطأ في الكتابة إلى tokens.toml: { $a0 }
+
+# pt: O pacote de tema {a0} não foi encontrado; usando o padrão.
+# tr: لم يُعثر على حزمة السمة {a0}؛ يُستخدم الافتراضي.
+t-18594b81 = لم يُعثر على حزمة السمة { $a0 }؛ يُستخدم الافتراضي.
+
+# pt: Pasta vazia: falta o tokens.toml ou o layout.toml
+# tr: مجلد فارغ: ينقص tokens.toml أو layout.toml
+t-ba9db337 = مجلد فارغ: ينقص tokens.toml أو layout.toml
+
+# pt: Só layout
+# tr: التخطيط فقط
+t-dd958f26 = التخطيط فقط
+
+# pt: Texto sem contraste no tema {nome}
+# tr: نص بلا تباين في سمة {nome}
+t-6ec32c04 = نص بلا تباين في سمة { $nome }
+
+# pt: Valor errado em {c}
+# tr: قيمة خاطئة في {c}
+t-fc58ed83 = قيمة خاطئة في { $c }
+
+# pt: A faixa voltou a aparecer
+# tr: عادت الأغنية إلى الظهور
+t-e24b8106 = عادت الأغنية إلى الظهور
+
+# pt: Coletâneas
+# tr: المجموعات المختارة
+t-f6b31750 = المجموعات المختارة
+
+# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
+# tr: أغنية مخفية: تختفي من الراديو و«اكتشف»، وتتخطاها قائمة الانتظار
+t-4ece94d0 = أغنية مخفية: تختفي من الراديو و«اكتشف»، وتتخطاها قائمة الانتظار
+
+# pt: Já estavam em {a0}
+# tr: موجودة بالفعل في {a0}
+t-16f87e65 = موجودة بالفعل في { $a0 }
+
+# pt: Letra
+# tr: الكلمات
+t-3bd9b61b = الكلمات
+
+# pt: Não deu para criar a lista: {e}
+# tr: تعذّر إنشاء القائمة: {e}
+t-f4d070f4 = تعذّر إنشاء القائمة: { $e }
+
+# pt: Parecidas
+# tr: مشابهة
+t-80f2ed19 = مشابهة
+
+# pt: Participações
+# tr: يظهر في
+t-48b9c806 = يظهر في
+
+# pt: Singles e EPs
+# tr: الأغاني المنفردة وEP
+t-628fc2e3 = الأغاني المنفردة وEP
+
+# pt: Sobre
+# tr: نبذة
+t-9ea631c6 = نبذة
+
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ir para o celular
+# tr: {a0} في "{PARA_CELULAR}": حدّد قائمة التشغيل تلك في خيارات الجهاز لإرسالها إلى الهاتف
+t-ea473c47 = { $a0 } في "{ $PARA_CELULAR }": حدّد قائمة التشغيل تلك في خيارات الجهاز لإرسالها إلى الهاتف
+
+# pt: {a0} em {a1}
+# tr: {a0} في {a1}
+t-e3c3560e = { $a0 } في { $a1 }
+
+# pt: Abrir Tocando agora
+# tr: فتح «قيد التشغيل»
+t-4739c4e3 = فتح «قيد التشغيل»
+
+# pt: Aleatório (Ctrl S)
+# tr: تشغيل عشوائي (Ctrl S)
+t-50f226a9 = تشغيل عشوائي (Ctrl S)
+
+# pt: Anterior (Ctrl ←)
+# tr: السابق (Ctrl ←)
+t-f3e832df = السابق (Ctrl ←)
+
+# pt: Bit-perfect
+# tr: Bit-perfect
+t-b59d2a40 = Bit-perfect
+
+# pt: Começar rádio desta faixa
+# tr: بدء راديو من هذه الأغنية
+t-c97fd3ae = بدء راديو من هذه الأغنية
+
+# pt: Compartilhado
+# tr: مشترك
+t-78440aec = مشترك
+
+# pt: Ctrl K para buscar
+# tr: Ctrl K للبحث
+t-3295ca8b = Ctrl K للبحث
+
+# pt: Dispositivos
+# tr: الأجهزة
+t-619d37ef = الأجهزة
+
+# pt: Enter
+# tr: Enter
+t-aff863ad = Enter
+
+# pt: Esc
+# tr: Esc
+t-caa03a5e = Esc
+
+# pt: Exclusivo
+# tr: حصري
+t-31bf6e09 = حصري
+
+# pt: Fila (Ctrl Q)
+# tr: قائمة الانتظار (Ctrl Q)
+t-d7c51d28 = قائمة الانتظار (Ctrl Q)
+
+# pt: Letra (Ctrl L)
+# tr: الكلمات (Ctrl L)
+t-09eca86d = الكلمات (Ctrl L)
+
+# pt: Letra sem tempos
+# tr: كلمات بلا توقيت
+t-d6e0b92c = كلمات بلا توقيت
+
+# pt: Mais
+# tr: المزيد
+t-3e705b3f = المزيد
+
+# pt: Nada encontrado para “{q}”
+# tr: لم يُعثر على شيء لـ«{q}»
+t-8d781cc2 = لم يُعثر على شيء لـ«{ $q }»
+
+# pt: Parar
+# tr: إيقاف
+t-35833fbb = إيقاف
+
+# pt: Pausar (Espaço)
+# tr: إيقاف مؤقت (Space)
+t-355a7a68 = إيقاف مؤقت (Space)
+
+# pt: Próxima (Ctrl →)
+# tr: التالي (Ctrl →)
+t-646426fe = التالي (Ctrl →)
+
+# pt: Repetir (Ctrl R)
+# tr: تكرار (Ctrl R)
+t-7fa43e7c = تكرار (Ctrl R)
+
+# pt: Rádio ligada: clique para desligar
+# tr: الراديو يعمل: انقر للإيقاف
+t-722fab9d = الراديو يعمل: انقر للإيقاف
+
+# pt: Sem letra para esta faixa
+# tr: لا توجد كلمات لهذه الأغنية
+t-72cd83ea = لا توجد كلمات لهذه الأغنية
+
+# pt: Sem som
+# tr: مكتوم
+t-e98215e5 = مكتوم
+
+# pt: Tente parte do título, do artista ou do álbum.
+# tr: جرّب جزءًا من العنوان أو الفنان أو الألبوم.
+t-bd08d8ce = جرّب جزءًا من العنوان أو الفنان أو الألبوم.
+
+# pt: Tocar (Espaço)
+# tr: تشغيل (Space)
+t-0e16276b = تشغيل (Space)
+
+# pt: Voltar
+# tr: رجوع
+t-f730f279 = رجوع
+
+# pt: abrir
+# tr: فتح
+t-b465fa73 = فتح
+
+# pt: fechar
+# tr: إغلاق
+t-4dc93f40 = إغلاق
+
+# pt: navegar
+# tr: تنقّل
+t-1bfc58e5 = تنقّل
+
+# pt: 12 meses
+# tr: 12 شهرًا
+t-e5e3db39 = 12 شهرًا
+
+# pt: 128 GB
+# tr: 128 GB
+t-545a04e7 = 128 GB
+
+# pt: 16 GB
+# tr: 16 GB
+t-faae7abf = 16 GB
+
+# pt: 3 meses
+# tr: 3 أشهر
+t-b76c42c1 = 3 أشهر
+
+# pt: 32 GB
+# tr: 32 GB
+t-a8527155 = 32 GB
+
+# pt: 6 meses
+# tr: 6 أشهر
+t-b98e4012 = 6 أشهر
+
+# pt: 64 GB
+# tr: 64 GB
+t-354d460c = 64 GB
+
+# pt: 8 GB
+# tr: 8 GB
+t-7eb0ed4c = 8 GB
+
+# pt: ARTISTAS
+# tr: الفنانون
+t-03e9deba = الفنانون
+
+# pt: ARTISTAS PRIMEIRO
+# tr: الفنانون أولًا
+t-ae3f303f = الفنانون أولًا
+
+# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
+# tr: الأكثر تشغيلًا (وألبوماتهم)
+t-eeb4adf0 = الأكثر تشغيلًا (وألبوماتهم)
+
+# pt: Ainda não conectou
+# tr: لم يتصل بعد
+t-d0f67a4b = لم يتصل بعد
+
+# pt: Cancelar
+# tr: إلغاء
+t-ea3d2b54 = إلغاء
+
+# pt: Conectado agora · {c}
+# tr: متصل الآن · {c}
+t-c2955ec1 = متصل الآن · { $c }
+
+# pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
+# tr: تأكد من أن الاسم هو اسم جهازك قبل السماح. عند السماح، يمكنه طلب الألبومات والتحكم في المشغّل واستلام الموسيقى؛ ويمكنك سحب كل إذن لاحقًا.
+t-7356044c = تأكد من أن الاسم هو اسم جهازك قبل السماح. عند السماح، يمكنه طلب الألبومات والتحكم في المشغّل واستلام الموسيقى؛ ويمكنك سحب كل إذن لاحقًا.
+
+# pt: Controlar o player
+# tr: التحكم في المشغّل
+t-d91b964d = التحكم في المشغّل
+
+# pt: Copiar link
+# tr: نسخ الرابط
+t-596718e9 = نسخ الرابط
+
+# pt: Desligada
+# tr: متوقفة
+t-f16429f7 = متوقفة
+
+# pt: Desligado
+# tr: متوقف
+t-e7641a39 = متوقف
+
+# pt: Esquecer
+# tr: نسيان
+t-b824faf4 = نسيان
+
+# pt: Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.
+# tr: ثبّت التطبيق على هاتفك وامسح رمز QR المجاور. سيظهر الجهاز هنا طالبًا الإذن.
+t-9abec1fd = ثبّت التطبيق على هاتفك وامسح رمز QR المجاور. سيظهر الجهاز هنا طالبًا الإذن.
+
+# pt: LIMITE DE ESPAÇO NO APARELHO
+# tr: حد المساحة على الجهاز
+t-49011e2f = حد المساحة على الجهاز
+
+# pt: LIMPEZA
+# tr: التنظيف
+t-5d38f64b = التنظيف
+
+# pt: Ligado
+# tr: مفعّل
+t-7488843b = مفعّل
+
+# pt: Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
+# tr: عند التفعيل، يُقرن الهاتف عبر رمز QR ويطلب الألبومات ويتحكم في المشغّل ويستلم ما في الجاهزة. لا يدخل أي جهاز دون إذنك، ولكل جهاز أذوناته الخاصة.
+t-adabe808 = عند التفعيل، يُقرن الهاتف عبر رمز QR ويطلب الألبومات ويتحكم في المشغّل ويستلم ما في الجاهزة. لا يدخل أي جهاز دون إذنك، ولكل جهاز أذوناته الخاصة.
+
+# pt: Ligar o canal
+# tr: تشغيل القناة
+t-465a42da = تشغيل القناة
+
+# pt: Mudar
+# tr: تغيير
+t-a2b99f7e = تغيير
+
+# pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
+# tr: لم يُختر شيء: لن يُرسل شيء جديد إلى الجهاز (ما هو موجود يبقى).
+t-cbb18a0a = لم يُختر شيء: لن يُرسل شيء جديد إلى الجهاز (ما هو موجود يبقى).
+
+# pt: Nenhum aparelho ainda: leia o QR no app do celular.
+# tr: لا توجد أجهزة بعد: امسح رمز QR في تطبيق الهاتف.
+t-883c80f1 = لا توجد أجهزة بعد: امسح رمز QR في تطبيق الهاتف.
+
+# pt: Nenhum aparelho pareado
+# tr: لا يوجد جهاز مقترن
+t-6185ad3e = لا يوجد جهاز مقترن
+
+# pt: No app do celular, toque em Parear e leia o código. Depois é só permitir aqui.
+# tr: في تطبيق الهاتف، اضغط على «إقران» وامسح الرمز. ثم اسمح هنا فحسب.
+t-670e87d7 = في تطبيق الهاتف، اضغط على «إقران» وامسح الرمز. ثم اسمح هنا فحسب.
+
+# pt: Novo código
+# tr: رمز جديد
+t-bd89126b = رمز جديد
+
+# pt: Não
+# tr: لا
+t-dffa0840 = لا
+
+# pt: O QUE VAI
+# tr: ما يُرسل
+t-ce83c8ff = ما يُرسل
+
+# pt: O canal dos aparelhos está desligado
+# tr: قناة الأجهزة متوقفة
+t-04ee9f7e = قناة الأجهزة متوقفة
+
+# pt: O que vai para {nome}
+# tr: ما يُرسل إلى {nome}
+t-553277ce = ما يُرسل إلى { $nome }
+
+# pt: Ou digite o código · {a0}
+# tr: أو اكتب الرمز · {a0}
+t-7e2947ba = أو اكتب الرمز · { $a0 }
+
+# pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
+# tr: الإقران مرفوض في الإعدادات (الشبكة): فعّل «قبول الإقران» لإظهار رمز QR.
+t-39343d3f = الإقران مرفوض في الإعدادات (الشبكة): فعّل «قبول الإقران» لإظهار رمز QR.
+
+# pt: Parear o celular, permitir, escolher o que vai e acompanhar o envio.
+# tr: أقرن الهاتف واسمح له واختر ما يُرسل وتابع الإرسال.
+t-3b2986cb = أقرن الهاتف واسمح له واختر ما يُرسل وتابع الإرسال.
+
+# pt: Parear um aparelho
+# tr: إقران جهاز
+t-1b8438b0 = إقران جهاز
+
+# pt: Pedir álbuns
+# tr: طلب ألبومات
+t-0fd450ef = طلب ألبومات
+
+# pt: Permitir
+# tr: سماح
+t-d4f2636d = سماح
+
+# pt: Permitir de novo
+# tr: سماح مرة أخرى
+t-dc465e38 = سماح مرة أخرى
+
+# pt: Quer parear · pediu {a0}
+# tr: يريد الإقران · طلب {a0}
+t-db6d63f6 = يريد الإقران · طلب { $a0 }
+
+# pt: Receber músicas
+# tr: استلام الموسيقى
+t-6f54810c = استلام الموسيقى
+
+# pt: Recusar
+# tr: رفض
+t-24ea8bda = رفض
+
+# pt: Revogado: não conecta mais
+# tr: أُلغي: لم يعد يتصل
+t-28f23b34 = أُلغي: لم يعد يتصل
+
+# pt: Revogar
+# tr: إلغاء الإذن
+t-b42a4313 = إلغاء الإذن
+
+# pt: Sem a permissão de receber músicas: nada vai para este aparelho.
+# tr: بدون إذن استلام الموسيقى: لا يُرسل شيء إلى هذا الجهاز.
+t-5cfbd926 = بدون إذن استلام الموسيقى: لا يُرسل شيء إلى هذا الجهاز.
+
+# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
+# tr: ألبومات كاملة دائمًا. مع وجود حد، يُرسل أولًا ما اخترته يدويًا، ثم الأكثر تشغيلًا، ثم الباقي.
+t-1fc29a33 = ألبومات كاملة دائمًا. مع وجود حد، يُرسل أولًا ما اخترته يدويًا، ثم الأكثر تشغيلًا، ثم الباقي.
+
+# pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
+# tr: يزيل من الجهاز ما جاء عبر «الكل» ولم يُشغَّل هناك خلال تلك المدة. ما اخترته يدويًا يبقى.
+t-1b498dec = يزيل من الجهاز ما جاء عبر «الكل» ولم يُشغَّل هناك خلال تلك المدة. ما اخترته يدويًا يبقى.
+
+# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
+# tr: كل ما في مجلد الجاهزة (opus وm3u)، كما كان يفعل Syncthing.
+t-3c690ba7 = كل ما في مجلد الجاهزة (opus وm3u)، كما كان يفعل Syncthing.
+
+# pt: Visto {a0}
+# tr: شوهد {a0}
+t-9baf927f = شوهد { $a0 }
+
+# pt: aparelho permitido
+# tr: تم السماح للجهاز
+t-f30337fc = تم السماح للجهاز
+
+# pt: aparelho revogado
+# tr: جهاز ملغى الإذن
+t-17f1017e = جهاز ملغى الإذن
+
+# pt: aparelhos permitidos
+# tr: أجهزة مسموح لها
+t-6c79420c = أجهزة مسموح لها
+
+# pt: aparelhos revogados
+# tr: أجهزة ملغى إذنها
+t-ac165424 = أجهزة ملغى إذنها
+
+# pt: conectado
+# tr: متصل
+t-3e2546dd = متصل
+
+# pt: conectados
+# tr: متصلون
+t-82ae43ea = متصلون
+
+# pt: vale mais {a0} min
+# tr: صالح لـ{a0} دقيقة أخرى
+t-ca2d0456 = صالح لـ{ $a0 } دقيقة أخرى
+
+# pt: vale menos de 1 min
+# tr: صالح لأقل من دقيقة
+t-ee96b5b3 = صالح لأقل من دقيقة
+
+# pt: {a0} não couberam no limite
+# tr: {a0} لم تتسع في الحد
+t-9deaa196 = { $a0 } لم تتسع في الحد
+
+# pt: {a0} saíram pela limpeza
+# tr: {a0} خرجت بالتنظيف
+t-3012a6b6 = { $a0 } خرجت بالتنظيف
+
+# pt: {pendentes} esperando você
+# tr: {pendentes} في انتظارك
+t-32bbccef = { $pendentes } في انتظارك
+
+# pt: ÁLBUNS DAS PLAYLISTS
+# tr: ألبومات قوائم التشغيل
+t-58590746 = ألبومات قوائم التشغيل
+
+# pt: Faixas repetidas não entram duas vezes
+# tr: الأغاني المكررة لا تدخل مرتين
+t-bf2cbd00 = الأغاني المكررة لا تدخل مرتين
+
+# pt: Soltar numa playlist
+# tr: أفلت على قائمة تشغيل
+t-eb21abcf = أفلت على قائمة تشغيل
+
+# pt: Adicionar outra pasta
+# tr: إضافة مجلد آخر
+t-9bda48ef = إضافة مجلد آخر
+
+# pt: Boas-vindas ao Audiophile
+# tr: مرحبًا بك في Audiophile
+t-350315b8 = مرحبًا بك في Audiophile
+
+# pt: Começar
+# tr: ابدأ
+t-4fbc898c = ابدأ
+
+# pt: Começar a ouvir
+# tr: ابدأ الاستماع
+t-a18b779a = ابدأ الاستماع
+
+# pt: Continuar
+# tr: متابعة
+t-b9c116de = متابعة
+
+# pt: DESTAQUE · {a0}
+# tr: التمييز · {a0}
+t-89f5f1fb = التمييز · { $a0 }
+
+# pt: Do seu jeito
+# tr: على طريقتك
+t-d5bf689e = على طريقتك
+
+# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
+# tr: اختر مجلدًا أو أكثر. يقرأ Audiophile الوسوم والأغلفة ويتابع ما يتغير فيها. يمكنك تغيير ذلك لاحقًا من الإعدادات → المجموعة.
+t-d772df1d = اختر مجلدًا أو أكثر. يقرأ Audiophile الوسوم والأغلفة ويتابع ما يتغير فيها. يمكنك تغيير ذلك لاحقًا من الإعدادات → المجموعة.
+
+# pt: IDIOMA
+# tr: اللغة
+t-f14391d6 = اللغة
+
+# pt: Nenhuma pasta ainda. Clique para escolher
+# tr: لا توجد مجلدات بعد. انقر للاختيار
+t-ed41ea8d = لا توجد مجلدات بعد. انقر للاختيار
+
+# pt: Onde está a sua música?
+# tr: أين موسيقاك؟
+t-b7fa1132 = أين موسيقاك؟
+
+# pt: Pular
+# tr: تخطّي
+t-10973eb5 = تخطّي
+
+# pt: Pular por agora
+# tr: تخطّي الآن
+t-8872148c = تخطّي الآن
+
+# pt: TEMA
+# tr: السمة
+t-b2226d04 = السمة
+
+# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
+# tr: السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
+t-dd0422d1 = السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
+
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
+# tr: مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
+t-156c40e0 = مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
+
+# pt: pula as boas-vindas
+# tr: يتخطى الترحيب
+t-523a04b2 = يتخطى الترحيب
+
+# pt: A seguir: {a0} · {a1}
+# tr: التالي: {a0} · {a1}
+t-3930addd = التالي: { $a0 } · { $a1 }
+
+# pt: Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira.
+# tr: يفتح شاشة Soulseek بهذا البحث؛ وما تنزّله يدخل خط المعالجة.
+t-f36a7279 = يفتح شاشة Soulseek بهذا البحث؛ وما تنزّله يدخل خط المعالجة.
+
+# pt: Buscar no Soulseek
+# tr: البحث في Soulseek
+t-1c30ecd3 = البحث في Soulseek
+
+# pt: Buscar “{q}” no Soulseek
+# tr: البحث عن «{q}» في Soulseek
+t-f88f320d = البحث عن «{ $q }» في Soulseek
+
+# pt: Da sua coleção
+# tr: من مجموعتك
+t-e70b75e7 = من مجموعتك
+
+# pt: Digite lá em cima, na aba, ou explore a sua coleção.
+# tr: اكتب في الأعلى، في التبويب، أو استكشف مجموعتك.
+t-c1f12013 = اكتب في الأعلى، في التبويب، أو استكشف مجموعتك.
+
+# pt: Décadas
+# tr: العقود
+t-5fc4f505 = العقود
+
+# pt: Explorar
+# tr: استكشاف
+t-c6ca27c6 = استكشاف
+
+# pt: Nada aqui por enquanto.
+# tr: لا شيء هنا حتى الآن.
+t-d38a5197 = لا شيء هنا حتى الآن.
+
+# pt: Nada na sua coleção com “{q}”.
+# tr: لا شيء في مجموعتك بخصوص «{q}».
+t-da11e784 = لا شيء في مجموعتك بخصوص «{ $q }».
+
+# pt: Nada para descobrir aqui: escolha outro gênero.
+# tr: لا شيء لاكتشافه هنا: اختر نوعًا آخر.
+t-283221fe = لا شيء لاكتشافه هنا: اختر نوعًا آخر.
+
+# pt: Nenhum artista.
+# tr: لا يوجد فنانون.
+t-c114a818 = لا يوجد فنانون.
+
+# pt: Nenhum álbum.
+# tr: لا توجد ألبومات.
+t-b35d36fa = لا توجد ألبومات.
+
+# pt: Nenhuma faixa.
+# tr: لا توجد أغانٍ.
+t-2355c00e = لا توجد أغانٍ.
+
+# pt: Nenhuma playlist com esse nome.
+# tr: لا توجد قائمة تشغيل بهذا الاسم.
+t-f05da493 = لا توجد قائمة تشغيل بهذا الاسم.
+
+# pt: Não achou? Procure no Soulseek
+# tr: لم تجده؟ ابحث في Soulseek
+t-8bd66cc9 = لم تجده؟ ابحث في Soulseek
+
+# pt: O Soulseek está desconectado: a tela dele abre para você entrar e buscar.
+# tr: Soulseek غير متصل: ستفتح شاشته لتسجّل الدخول وتبحث.
+t-e579ddc6 = Soulseek غير متصل: ستفتح شاشته لتسجّل الدخول وتبحث.
+
+# pt: Para você
+# tr: لك
+t-133cce52 = لك
+
+# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
+# tr: معاينات من مجموعتك تبدأ من أفضل مقطع. ما استمعت إليه أقل يأتي أولًا.
+t-eb5598af = معاينات من مجموعتك تبدأ من أفضل مقطع. ما استمعت إليه أقل يأتي أولًا.
+
+# pt: Prévias do que você quase não ouve
+# tr: معاينات لما تكاد لا تستمع إليه
+t-19fb7948 = معاينات لما تكاد لا تستمع إليه
+
+# pt: Salva
+# tr: محفوظة
+t-38f6d1ee = محفوظة
+
+# pt: Salve no Descobrir
+# tr: احفظ في «اكتشف»
+t-78007018 = احفظ في «اكتشف»
+
+# pt: Tocar inteira
+# tr: تشغيل الأغنية كاملة
+t-e50d879c = تشغيل الأغنية كاملة
+
+# pt: Ver tudo
+# tr: عرض الكل
+t-90798938 = عرض الكل
+
+# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
+# tr: ↑ ↓ أو عجلة الفأرة للتبديل · S للحفظ · Enter لتشغيلها كاملة · Space للإيقاف المؤقت
+t-f0b0b60a = ↑ ↓ أو عجلة الفأرة للتبديل · S للحفظ · Enter لتشغيلها كاملة · Space للإيقاف المؤقت
+
+# pt: ALEMANHA
+# tr: ألمانيا
+t-7cbcd1fe = ألمانيا
+
+# pt: ARGENTINA
+# tr: الأرجنتين
+t-38a284ce = الأرجنتين
+
+# pt: ARTISTA
+# tr: فنان
+t-b91b42cd = فنان
+
+# pt: AUSTRÁLIA
+# tr: أستراليا
+t-f1ffdfac = أستراليا
+
+# pt: Aleatório
+# tr: عشوائي
+t-160ece5e = عشوائي
+
+# pt: BRASIL
+# tr: البرازيل
+t-1c232350 = البرازيل
+
+# pt: Buscar em tudo
+# tr: البحث في كل شيء
+t-3c0ac599 = البحث في كل شيء
+
+# pt: BÉLGICA
+# tr: بلجيكا
+t-cf2fa5cb = بلجيكا
+
+# pt: CANADÁ
+# tr: كندا
+t-fd007400 = كندا
+
+# pt: CHILE
+# tr: تشيلي
+t-8ee4c56a = تشيلي
+
+# pt: COLETÂNEA
+# tr: مجموعة مختارة
+t-37e78c03 = مجموعة مختارة
+
+# pt: COLÔMBIA
+# tr: كولومبيا
+t-a94558d3 = كولومبيا
+
+# pt: COREIA DO SUL
+# tr: كوريا الجنوبية
+t-8f5bd855 = كوريا الجنوبية
+
+# pt: CORO
+# tr: جوقة
+t-d0b02100 = جوقة
+
+# pt: CUBA
+# tr: كوبا
+t-ad81dd2c = كوبا
+
+# pt: DINAMARCA
+# tr: الدنمارك
+t-a7b8634d = الدنمارك
+
+# pt: DISCO {a0}
+# tr: القرص {a0}
+t-260bed6c = القرص { $a0 }
+
+# pt: Da faixa
+# tr: من الأغنية
+t-75556c65 = من الأغنية
+
+# pt: Diga onde está a sua música e ela aparece aqui, já organizada.
+# tr: أخبرنا أين موسيقاك وستظهر هنا منظّمة مسبقًا.
+t-9699ec26 = أخبرنا أين موسيقاك وستظهر هنا منظّمة مسبقًا.
+
+# pt: Do álbum
+# tr: من الألبوم
+t-ed9ac624 = من الألبوم
+
+# pt: ESPANHA
+# tr: إسبانيا
+t-fb79a55b = إسبانيا
+
+# pt: ESTADOS UNIDOS
+# tr: الولايات المتحدة
+t-593e42d4 = الولايات المتحدة
+
+# pt: Escolher pastas
+# tr: اختيار المجلدات
+t-62fa6500 = اختيار المجلدات
+
+# pt: FAIXAS SEM ÁLBUM
+# tr: أغانٍ بلا ألبوم
+t-3c6e2e62 = أغانٍ بلا ألبوم
+
+# pt: FINLÂNDIA
+# tr: فنلندا
+t-48d75cd3 = فنلندا
+
+# pt: FRANÇA
+# tr: فرنسا
+t-f0fa5bef = فرنسا
+
+# pt: Foto: Wikimedia Commons
+# tr: الصورة: ويكيميديا كومنز
+t-7f67032d = الصورة: ويكيميديا كومنز
+
+# pt: GRUPO
+# tr: فرقة
+t-bcda7f6a = فرقة
+
+# pt: GÊNERO
+# tr: نوع
+t-6d5c52ed = نوع
+
+# pt: Hi-Res
+# tr: Hi-Res
+t-04c69049 = Hi-Res
+
+# pt: IRLANDA
+# tr: أيرلندا
+t-63c4dcde = أيرلندا
+
+# pt: ISLÂNDIA
+# tr: أيسلندا
+t-2a4e3fea = أيسلندا
+
+# pt: ITÁLIA
+# tr: إيطاليا
+t-209358ca = إيطاليا
+
+# pt: JAMAICA
+# tr: جامايكا
+t-a5ef1b69 = جامايكا
+
+# pt: JAPÃO
+# tr: اليابان
+t-8a1f712f = اليابان
+
+# pt: Ler mais
+# tr: قراءة المزيد
+t-9268ecde = قراءة المزيد
+
+# pt: Limpar filtro
+# tr: مسح التصفية
+t-bb50dcde = مسح التصفية
+
+# pt: Montando a coleção…
+# tr: جارٍ بناء المجموعة…
+t-07004958 = جارٍ بناء المجموعة…
+
+# pt: Mostrar menos
+# tr: عرض أقل
+t-c859f1f9 = عرض أقل
+
+# pt: MusicBrainz
+# tr: MusicBrainz
+t-3dcd967e = MusicBrainz
+
+# pt: MÉXICO
+# tr: المكسيك
+t-cb2b4e95 = المكسيك
+
+# pt: NIGÉRIA
+# tr: نيجيريا
+t-e384a19b = نيجيريا
+
+# pt: NORUEGA
+# tr: النرويج
+t-f1a8e3e6 = النرويج
+
+# pt: NOVA ZELÂNDIA
+# tr: نيوزيلندا
+t-97041d39 = نيوزيلندا
+
+# pt: Nada com “{q}”
+# tr: لا شيء بخصوص «{q}»
+t-9333177c = لا شيء بخصوص «{ $q }»
+
+# pt: Nenhuma faixa com esse filtro
+# tr: لا توجد أغانٍ بهذه التصفية
+t-0ca18893 = لا توجد أغانٍ بهذه التصفية
+
+# pt: O filtro olha título, artista e álbum, sem acento.
+# tr: تفحص التصفية العنوان والفنان والألبوم دون مراعاة التشكيل.
+t-c66a9864 = تفحص التصفية العنوان والفنان والألبوم دون مراعاة التشكيل.
+
+# pt: ORQUESTRA
+# tr: أوركسترا
+t-ddde7cf7 = أوركسترا
+
+# pt: PAÍSES BAIXOS
+# tr: هولندا
+t-f3e90693 = هولندا
+
+# pt: PERSONAGEM
+# tr: شخصية
+t-0d892b82 = شخصية
+
+# pt: POLÔNIA
+# tr: بولندا
+t-10fbde21 = بولندا
+
+# pt: PORTUGAL
+# tr: البرتغال
+t-1a812627 = البرتغال
+
+# pt: Qualidade
+# tr: الجودة
+t-34f79211 = الجودة
+
+# pt: REINO UNIDO
+# tr: المملكة المتحدة
+t-a324bea3 = المملكة المتحدة
+
+# pt: RÚSSIA
+# tr: روسيا
+t-8adcdee4 = روسيا
+
+# pt: SINGLE OU EP
+# tr: أغنية منفردة أو EP
+t-eb391514 = أغنية منفردة أو EP
+
+# pt: SUÉCIA
+# tr: السويد
+t-583c5504 = السويد
+
+# pt: SUÍÇA
+# tr: سويسرا
+t-36ba4192 = سويسرا
+
+# pt: Seleção
+# tr: التحديد
+t-3a32e8c7 = التحديد
+
+# pt: Sua coleção está vazia
+# tr: مجموعتك فارغة
+t-81545e8d = مجموعتك فارغة
+
+# pt: Tocadas
+# tr: مرات التشغيل
+t-71065778 = مرات التشغيل
+
+# pt: Tocar pasta
+# tr: تشغيل المجلد
+t-851585e5 = تشغيل المجلد
+
+# pt: Wikipédia
+# tr: ويكيبيديا
+t-61ef8907 = ويكيبيديا
+
+# pt: Wikipédia (em inglês)
+# tr: ويكيبيديا (بالإنجليزية)
+t-23d6e942 = ويكيبيديا (بالإنجليزية)
+
+# pt: faixa
+# tr: أغنية
+t-d14c07b0 = أغنية
+
+# pt: faixas
+# tr: أغانٍ
+t-3db037f9 = أغانٍ
+
+# pt: gênero
+# tr: نوع
+t-6baf24ed = نوع
+
+# pt: gêneros
+# tr: أنواع
+t-22b6a4ba = أنواع
+
+# pt: pasta
+# tr: مجلد
+t-e2d51d34 = مجلد
+
+# pt: pasta vigiada
+# tr: مجلد مراقَب
+t-12c378f3 = مجلد مراقَب
+
+# pt: pastas
+# tr: مجلدات
+t-5c7d16c5 = مجلدات
+
+# pt: pastas vigiadas
+# tr: مجلدات مراقَبة
+t-e568a447 = مجلدات مراقَبة
+
+# pt: {a0} de {a1} · {a2}
+# tr: {a0} من {a1} · {a2}
+t-78af9ff5 = { $a0 } من { $a1 } · { $a2 }
+
+# pt: {a0} h {a1} min
+# tr: {a0} س {a1} د
+t-8636f6e8 = { $a0 } س { $a1 } د
+
+# pt: {a0} selecionadas · botão direito age em todas · Esc limpa
+# tr: تم تحديد {a0} · النقر بزر الفأرة الأيمن يطبّق على الكل · Esc للمسح
+t-1f0b541f = تم تحديد { $a0 } · النقر بزر الفأرة الأيمن يطبّق على الكل · Esc للمسح
+
+# pt: {a0} · {a1} repetidas escondidas · {a2}
+# tr: {a0} · {a1} مكررة مخفية · {a2}
+t-87bebab3 = { $a0 } · { $a1 } مكررة مخفية · { $a2 }
+
+# pt: ÁFRICA DO SUL
+# tr: جنوب أفريقيا
+t-96a1bc2d = جنوب أفريقيا
+
+# pt: ÁLBUM
+# tr: ألبوم
+t-4259f721 = ألبوم
+
+# pt: ÁUSTRIA
+# tr: النمسا
+t-21eb0c2d = النمسا
+
+# pt: ÍNDIA
+# tr: الهند
+t-f865cbb1 = الهند
+
+# pt:  (unidade desconectada)
+# tr:  (القرص غير متصل)
+t-759e7b26 = {""} (القرص غير متصل)
+
+# pt:  · sem SHA-256 publicado: baixe pela página
+# tr:  · بلا SHA-256 منشور: نزّل من الصفحة
+t-a3cc9906 = {""} · بلا SHA-256 منشور: نزّل من الصفحة
+
+# pt:  · sem pacote para Windows
+# tr:  · بلا حزمة لـ Windows
+t-3aed599a = {""} · بلا حزمة لـ Windows
+
+# pt: 12 h
+# tr: 12 س
+t-479e33a2 = 12 س
+
+# pt: 24 h
+# tr: 24 س
+t-bebabd13 = 24 س
+
+# pt: 3 h
+# tr: 3 س
+t-fd28706a = 3 س
+
+# pt: 6 h
+# tr: 6 س
+t-b07506d9 = 6 س
+
+# pt: A capa grande; os controles aparecem com o mouse em cima
+# tr: الغلاف الكبير؛ وتظهر عناصر التحكم عند تمرير الفأرة فوقه
+t-b2415983 = الغلاف الكبير؛ وتظهر عناصر التحكم عند تمرير الفأرة فوقه
+
+# pt: A coleção como está no disco, pasta por pasta
+# tr: المجموعة كما هي على القرص، مجلدًا مجلدًا
+t-2f5ef26a = المجموعة كما هي على القرص، مجلدًا مجلدًا
+
+# pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
+# tr: إطار Windows القياسي بدل الشريط الذي يرسمه التطبيق
+t-66b6ba3b = إطار Windows القياسي بدل الشريط الذي يرسمه التطبيق
+
+# pt: A música continua; “Sair” no ícone encerra
+# tr: تستمر الموسيقى؛ و«خروج» من الأيقونة يغلق التطبيق
+t-989e27ce = تستمر الموسيقى؛ و«خروج» من الأيقونة يغلق التطبيق
+
+# pt: A parte já tocada ondula enquanto a música toca e fica reta na pausa
+# tr: الجزء الذي تم تشغيله يتموّج أثناء التشغيل ويصبح مستقيمًا عند الإيقاف المؤقت
+t-d7c65cc7 = الجزء الذي تم تشغيله يتموّج أثناء التشغيل ويصبح مستقيمًا عند الإيقاف المؤقت
+
+# pt: Aa
+# tr: Aa
+t-4bd55257 = Aa
+
+# pt: Abaixo de 80% de certeza, espera você aprovar
+# tr: أقل من 80% يقينًا، ينتظر موافقتك
+t-4bec38e2 = أقل من 80% يقينًا، ينتظر موافقتك
+
+# pt: Abre minimizado ao entrar no Windows
+# tr: يُفتح مصغّرًا عند الدخول إلى Windows
+t-592b2dd0 = يُفتح مصغّرًا عند الدخول إلى Windows
+
+# pt: Abrir
+# tr: فتح
+t-5a216c13 = فتح
+
+# pt: Abrir a pasta de temas
+# tr: فتح مجلد السمات
+t-c2eef1d4 = فتح مجلد السمات
+
+# pt: Abrir site
+# tr: فتح الموقع
+t-962f3552 = فتح الموقع
+
+# pt: Aceitar pareamento
+# tr: قبول الإقران
+t-cc394204 = قبول الإقران
+
+# pt: Acender palavra por palavra
+# tr: إضاءة كلمة بكلمة
+t-1894f084 = إضاءة كلمة بكلمة
+
+# pt: Acompanhar as pastas
+# tr: مراقبة المجلدات
+t-b64083fb = مراقبة المجلدات
+
+# pt: Adicionar
+# tr: إضافة
+t-b04d86b5 = إضافة
+
+# pt: Adicionar pasta
+# tr: إضافة مجلد
+t-e7dfc536 = إضافة مجلد
+
+# pt: Adicionar pasta…
+# tr: إضافة مجلد…
+t-d71d9096 = إضافة مجلد…
+
+# pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
+# tr: أضف المجلد الذي توجد فيه موسيقاك؛ يقرأ التطبيق الوسوم ويبني المجموعة
+t-a3775fe0 = أضف المجلد الذي توجد فيه موسيقاك؛ يقرأ التطبيق الوسوم ويبني المجموعة
+
+# pt: Agora: {nome_atual}
+# tr: الآن: {nome_atual}
+t-85585288 = الآن: { $nome_atual }
+
+# pt: Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada
+# tr: الآن: {nome_atual} · يُستخدم عندما لا يكون للغلاف لون أو عندما يكون لون الغلاف معطّلًا
+t-68170255 = الآن: { $nome_atual } · يُستخدم عندما لا يكون للغلاف لون أو عندما يكون لون الغلاف معطّلًا
+
+# pt: Ainda não procurou nesta sessão
+# tr: لم يُبحث بعد في هذه الجلسة
+t-2c9de66c = لم يُبحث بعد في هذه الجلسة
+
+# pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
+# tr: عند فتح قائمة الأغاني تنتقل إلى الأغنية التي تُشغَّل. Ctrl+J يفعل ذلك في أي وقت
+t-bde69777 = عند فتح قائمة الأغاني تنتقل إلى الأغنية التي تُشغَّل. Ctrl+J يفعل ذلك في أي وقت
+
+# pt: Ao abrir, a fila e a posição de quando fechou
+# tr: عند الفتح، قائمة الانتظار والموضع كما كانا عند الإغلاق
+t-89891c5d = عند الفتح، قائمة الانتظار والموضع كما كانا عند الإغلاق
+
+# pt: Ao lado do álbum
+# tr: بجانب الألبوم
+t-61d9f29e = بجانب الألبوم
+
+# pt: Apagou da coleção, sai do celular (lixeira por 30 dias)
+# tr: إذا حُذفت من المجموعة تغادر الهاتف (سلة المهملات لمدة 30 يومًا)
+t-9fcab3a7 = إذا حُذفت من المجموعة تغادر الهاتف (سلة المهملات لمدة 30 يومًا)
+
+# pt: Aparelhos pareados
+# tr: الأجهزة المقترنة
+t-e379cd2d = الأجهزة المقترنة
+
+# pt: Aperte as teclas novas agora
+# tr: اضغط المفاتيح الجديدة الآن
+t-43a5828f = اضغط المفاتيح الجديدة الآن
+
+# pt: Apps antigos neste PC
+# tr: تطبيقات قديمة على هذا الكمبيوتر
+t-c013b720 = تطبيقات قديمة على هذا الكمبيوتر
+
+# pt: Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar
+# tr: الملفات التي تدخل أو تتغير أو تغادر تظهر تلقائيًا دون حاجة إلى التحديث
+t-4b504dcd = الملفات التي تدخل أو تتغير أو تغادر تظهر تلقائيًا دون حاجة إلى التحديث
+
+# pt: Artista / (ano) Álbum / 01 - Faixa
+# tr: الفنان / (السنة) الألبوم / 01 - الأغنية
+t-ff9a8b47 = الفنان / (السنة) الألبوم / 01 - الأغنية
+
+# pt: As do app vão ao celular; as do celular voltam
+# tr: قوائم التطبيق تذهب إلى الهاتف؛ وقوائم الهاتف تعود
+t-de3792ff = قوائم التطبيق تذهب إلى الهاتف؛ وقوائم الهاتف تعود
+
+# pt: As versões para o celular (o Syncthing leva)
+# tr: نسخ الهاتف (ينقلها Syncthing)
+t-f84ba297 = نسخ الهاتف (ينقلها Syncthing)
+
+# pt: Atalho para “{a0}”
+# tr: اختصار «{a0}»
+t-f1ef7db4 = اختصار «{ $a0 }»
+
+# pt: Atalhos
+# tr: الاختصارات
+t-b7b6dd81 = الاختصارات
+
+# pt: Atalhos globais
+# tr: الاختصارات العامة
+t-6c3de61c = الاختصارات العامة
+
+# pt: Atualizando a coleção…
+# tr: جارٍ تحديث المجموعة…
+t-86e68eda = جارٍ تحديث المجموعة…
+
+# pt: Atualizar
+# tr: تحديث
+t-a67ef19e = تحديث
+
+# pt: Atualizar agora
+# tr: التحديث الآن
+t-d78a3faa = التحديث الآن
+
+# pt: Atualização
+# tr: التحديث
+t-4bfe345d = التحديث
+
+# pt: AutoEQ
+# tr: AutoEQ
+t-3f85b508 = AutoEQ
+
+# pt: Avaliação
+# tr: التقييم
+t-69317266 = التقييم
+
+# pt: Avisos
+# tr: التنبيهات
+t-455c3a0c = التنبيهات
+
+# pt: Baixando e conferindo o pacote… o app recomeça sozinho
+# tr: جارٍ تنزيل الحزمة وفحصها… يعيد التطبيق التشغيل تلقائيًا
+t-b9f44cea = جارٍ تنزيل الحزمة وفحصها… يعيد التطبيق التشغيل تلقائيًا
+
+# pt: Baixar e instalar
+# tr: تنزيل وتثبيت
+t-ef9b3c99 = تنزيل وتثبيت
+
+# pt: Barra
+# tr: شريط
+t-80d0b63b = شريط
+
+# pt: Barra de reprodução
+# tr: شريط التشغيل
+t-34d6ff82 = شريط التشغيل
+
+# pt: Barra de título do Windows
+# tr: شريط عنوان Windows
+t-094018dc = شريط عنوان Windows
+
+# pt: Barras grossas
+# tr: أشرطة سميكة
+t-a2ed1644 = أشرطة سميكة
+
+# pt: Botão parar
+# tr: زر الإيقاف
+t-61347135 = زر الإيقاف
+
+# pt: Busca que perdoa erros
+# tr: بحث يتسامح مع الأخطاء الإملائية
+t-c7626720 = بحث يتسامح مع الأخطاء الإملائية
+
+# pt: Busca, baixa, confere, organiza e converte sozinha
+# tr: يبحث وينزّل ويفحص وينظّم ويحوّل تلقائيًا
+t-4039cd54 = يبحث وينزّل ويفحص وينظّم ويحوّل تلقائيًا
+
+# pt: Buscar letras na internet
+# tr: البحث عن الكلمات على الإنترنت
+t-0a3fc820 = البحث عن الكلمات على الإنترنت
+
+# pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
+# tr: كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
+t-afe49416 = كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
+
+# pt: Canal
+# tr: القناة
+t-8914e000 = القناة
+
+# pt: Canal dos aparelhos
+# tr: قناة الأجهزة
+t-fb137c71 = قناة الأجهزة
+
+# pt: Capa
+# tr: الغلاف
+t-374f724e = الغلاف
+
+# pt: Capa das playlists
+# tr: غلاف قوائم التشغيل
+t-8e36cd95 = غلاف قوائم التشغيل
+
+# pt: Capa embutida
+# tr: غلاف مضمّن
+t-ebb7aac1 = غلاف مضمّن
+
+# pt: Capa pequena, nome e controles lado a lado
+# tr: غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
+t-f6739841 = غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
+
+# pt: Capas nas grades
+# tr: الأغلفة في الشبكات
+t-583e15df = الأغلفة في الشبكات
+
+# pt: Capas que faltam
+# tr: الأغلفة الناقصة
+t-e3ebb811 = الأغلفة الناقصة
+
+# pt: Chamas espelhadas, um contorno suave ou barras
+# tr: ألسنة لهب معكوسة أو إطار ناعم أو أشرطة
+t-265b1ac9 = ألسنة لهب معكوسة أو إطار ناعم أو أشرطة
+
+# pt: Claro, escuro, preto ou o do Windows
+# tr: فاتح أو داكن أو أسود أو سمة Windows
+t-989ec2e8 = فاتح أو داكن أو أسود أو سمة Windows
+
+# pt: Clique mostra ou esconde; botão direito, os controles
+# tr: النقر يُظهر أو يُخفي؛ والنقر بالزر الأيمن لعناصر التحكم
+t-54e0044f = النقر يُظهر أو يُخفي؛ والنقر بالزر الأيمن لعناصر التحكم
+
+# pt: Clique para trocar
+# tr: انقر للتغيير
+t-93d79a3b = انقر للتغيير
+
+# pt: Colunas da lista de faixas
+# tr: أعمدة قائمة الأغاني
+t-e25f6a17 = أعمدة قائمة الأغاني
+
+# pt: Como o aparelho mostra este computador · {nome}
+# tr: كيف يعرض الجهاز هذا الكمبيوتر · {nome}
+t-03cd6f83 = كيف يعرض الجهاز هذا الكمبيوتر · { $nome }
+
+# pt: Completar metadados
+# tr: استكمال البيانات الوصفية
+t-efb46554 = استكمال البيانات الوصفية
+
+# pt: Conferir
+# tr: فحص
+t-ec4c4717 = فحص
+
+# pt: Conferir integridade
+# tr: فحص السلامة
+t-65f747df = فحص السلامة
+
+# pt: Contas
+# tr: الحسابات
+t-f6d5f795 = الحسابات
+
+# pt: Controles de mídia do Windows
+# tr: عناصر التحكم في وسائط Windows
+t-ded95ef4 = عناصر التحكم في وسائط Windows
+
+# pt: Controles sempre à vista na capa cheia
+# tr: عناصر التحكم ظاهرة دائمًا على الغلاف الكامل
+t-9a1e9984 = عناصر التحكم ظاهرة دائمًا على الغلاف الكامل
+
+# pt: Copia o app para a sua pasta de programas, põe no Menu Iniciar e em Aplicativos instalados. Não pede administrador
+# tr: ينسخ التطبيق إلى مجلد برامجك ويضيفه إلى قائمة ابدأ وإلى التطبيقات المثبّتة. لا يحتاج إلى مسؤول
+t-51a065fd = ينسخ التطبيق إلى مجلد برامجك ويضيفه إلى قائمة ابدأ وإلى التطبيقات المثبّتة. لا يحتاج إلى مسؤول
+
+# pt: Copiando o perfil e lendo os apps antigos
+# tr: جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
+t-78dd6ce3 = جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
+
+# pt: Cor da capa
+# tr: لون الغلاف
+t-4ff1af71 = لون الغلاف
+
+# pt: Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir
+# tr: ألوان وخطوط وأيقونات من مجلد في themes/. يتبدّل فورًا دون إعادة تشغيل
+t-aade2445 = ألوان وخطوط وأيقونات من مجلد في themes/. يتبدّل فورًا دون إعادة تشغيل
+
+# pt: Cover Art Archive baixar capas
+# tr: Cover Art Archive تنزيل الأغلفة
+t-86dab78a = Cover Art Archive تنزيل الأغلفة
+
+# pt: Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora
+# tr: ينشئ ملفين معلّقين: tokens.toml (الألوان والخطوط) وlayout.toml (مواضع القطع)؛ احفظ ويطبّق التطبيق ذلك فورًا
+t-9aba0d82 = ينشئ ملفين معلّقين: tokens.toml (الألوان والخطوط) وlayout.toml (مواضع القطع)؛ احفظ ويطبّق التطبيق ذلك فورًا
+
+# pt: Criar um pacote
+# tr: إنشاء حزمة
+t-a2a49da0 = إنشاء حزمة
+
+# pt: Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME
+# tr: أنشئها بـ: audiophile converter المصدر الوجهة --to mp3 --save-profile الاسم
+t-2d1933a7 = أنشئها بـ: audiophile converter المصدر الوجهة --to mp3 --save-profile الاسم
+
+# pt: Crossfade
+# tr: التلاشي المتداخل
+t-10d15b45 = التلاشي المتداخل
+
+# pt: Curadoria
+# tr: التنظيم
+t-1870e5cf = التنظيم
+
+# pt: Da interface; nomes de músicas, artistas e álbuns ficam como estão
+# tr: للواجهة؛ وتبقى أسماء الأغاني والفنانين والألبومات كما هي
+t-0df25d85 = للواجهة؛ وتبقى أسماء الأغاني والفنانين والألبومات كما هي
+
+# pt: Dados de país
+# tr: بيانات البلدان
+t-24a84387 = بيانات البلدان
+
+# pt: Dados dos álbuns
+# tr: بيانات الألبومات
+t-2f62a59c = بيانات الألبومات
+
+# pt: De onde vêm as versões novas · {e}
+# tr: من أين تأتي الإصدارات الجديدة · {e}
+t-9b8bcd35 = من أين تأتي الإصدارات الجديدة · { $e }
+
+# pt: De quanto em quanto tempo busca de novo
+# tr: كل كم من الوقت يبحث مجددًا
+t-f7bd6d0c = كل كم من الوقت يبحث مجددًا
+
+# pt: Decodifica cada arquivo antes de organizar
+# tr: يفك ترميز كل ملف قبل التنظيم
+t-4e967ac3 = يفك ترميز كل ملف قبل التنظيم
+
+# pt: Desempenho
+# tr: الأداء
+t-910686cd = الأداء
+
+# pt: Desfazer o último
+# tr: التراجع عن الأخير
+t-8b59f4ba = التراجع عن الأخير
+
+# pt: Desligado, só os aparelhos já pareados conectam
+# tr: عند الإيقاف، لا يتصل إلا الأجهزة المقترنة بالفعل
+t-1744711a = عند الإيقاف، لا يتصل إلا الأجهزة المقترنة بالفعل
+
+# pt: Destaque
+# tr: التمييز
+t-ba5ed679 = التمييز
+
+# pt: Detalhado
+# tr: مفصّل
+t-92f23bd5 = مفصّل
+
+# pt: Detectar FLAC falso
+# tr: اكتشاف FLAC المزيف
+t-73d9ff24 = اكتشاف FLAC المزيف
+
+# pt: Dez bandas; escolha um predefinido ou mexa à mão
+# tr: عشرة نطاقات؛ اختر إعدادًا مسبقًا أو اضبط يدويًا
+t-f8c5b2b4 = عشرة نطاقات؛ اختر إعدادًا مسبقًا أو اضبط يدويًا
+
+# pt: Diagnóstico
+# tr: التشخيص
+t-aa72f032 = التشخيص
+
+# pt: Do Windows
+# tr: من Windows
+t-3b3e2469 = من Windows
+
+# pt: Do tema
+# tr: من السمة
+t-998869ed = من السمة
+
+# pt: Downloads do Soulseek e o que chega de fora
+# tr: تنزيلات Soulseek وما يأتي من الخارج
+t-f8af9e9c = تنزيلات Soulseek وما يأتي من الخارج
+
+# pt: Em segundo plano · só no computador
+# tr: في الخلفية · على الكمبيوتر فقط
+t-fb446247 = في الخلفية · على الكمبيوتر فقط
+
+# pt: Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora
+# tr: في التطبيق كله؛ أما كلمات الأغاني فلها حجمها الخاص في «قيد التشغيل»
+t-39ee33ff = في التطبيق كله؛ أما كلمات الأغاني فلها حجمها الخاص في «قيد التشغيل»
+
+# pt: Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam
+# tr: في {pasta} · ألغِ التثبيت من Windows، في التطبيقات المثبّتة؛ وتبقى بياناتك
+t-3191ad89 = في { $pasta } · ألغِ التثبيت من Windows، في التطبيقات المثبّتة؛ وتبقى بياناتك
+
+# pt: Embaixo do artista
+# tr: أسفل الفنان
+t-d8a4330b = أسفل الفنان
+
+# pt: Enquanto a esteira trabalha, o Windows não suspende
+# tr: أثناء عمل خط المعالجة، لا يدخل Windows في السكون
+t-02b501eb = أثناء عمل خط المعالجة، لا يدخل Windows في السكون
+
+# pt: Entre as faixas
+# tr: بين الأغاني
+t-403a53cb = بين الأغاني
+
+# pt: Equalizador
+# tr: المعادل الصوتي
+t-cfd3613c = المعادل الصوتي
+
+# pt: Erros
+# tr: الأخطاء
+t-f28d9b5e = الأخطاء
+
+# pt: Escolher
+# tr: اختيار
+t-26bb8824 = اختيار
+
+# pt: Esconder faixas repetidas
+# tr: إخفاء الأغاني المكررة
+t-4dd33749 = إخفاء الأغاني المكررة
+
+# pt: Estatísticas do PC
+# tr: إحصاءات الكمبيوتر
+t-04187dbb = إحصاءات الكمبيوتر
+
+# pt: Este pacote tem um problema
+# tr: في هذه الحزمة مشكلة
+t-c5fb2ea2 = في هذه الحزمة مشكلة
+
+# pt: Esteira ligada
+# tr: خط المعالجة قيد التشغيل
+t-21cdeab0 = خط المعالجة قيد التشغيل
+
+# pt: Estilo do visualizador
+# tr: نمط المصوّر المرئي
+t-9e1f63fb = نمط المصوّر المرئي
+
+# pt: Evitar distorção
+# tr: تجنّب التشويه
+t-3b2bf16e = تجنّب التشويه
+
+# pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
+# tr: الأغاني التي لها اسم الألبوم نفسه تبقى معًا، حتى لو كانت لفنانين مختلفين
+t-51367e4b = الأغاني التي لها اسم الألبوم نفسه تبقى معًا، حتى لو كانت لفنانين مختلفين
+
+# pt: Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som
+# tr: يتحدث مباشرة إلى بطاقة الصوت: bit-perfect عندما يكون مستوى الصوت 100% ولا شيء يعدّل الصوت
+t-039b036d = يتحدث مباشرة إلى بطاقة الصوت: bit-perfect عندما يكون مستوى الصوت 100% ولا شيء يعدّل الصوت
+
+# pt: Fazer o seu
+# tr: اصنع سمتك
+t-1140ff87 = اصنع سمتك
+
+# pt: Fechar para a área de notificação
+# tr: الإغلاق إلى منطقة الإشعارات
+t-3b91c2d6 = الإغلاق إلى منطقة الإشعارات
+
+# pt: Fotos e resumos dos artistas
+# tr: صور الفنانين ونبذاتهم
+t-13d826c2 = صور الفنانين ونبذاتهم
+
+# pt: Funciona mesmo com o app em segundo plano
+# tr: يعمل حتى والتطبيق في الخلفية
+t-8d95d6df = يعمل حتى والتطبيق في الخلفية
+
+# pt: Funcionam mesmo com o app em segundo plano
+# tr: تعمل حتى والتطبيق في الخلفية
+t-9fca3fb2 = تعمل حتى والتطبيق في الخلفية
+
+# pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
+# tr: تعمل حتى والتطبيق في الخلفية · بعضها مستخدم بالفعل في برنامج آخر
+t-403a87a9 = تعمل حتى والتطبيق في الخلفية · بعضها مستخدم بالفعل في برنامج آخر
+
+# pt: Grandes
+# tr: كبيرة
+t-23aca2c1 = كبيرة
+
+# pt: Gravar as estrelas nos arquivos
+# tr: كتابة النجوم في الملفات
+t-c2822f81 = كتابة النجوم في الملفات
+
+# pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
+# tr: يحفظ نقطة استرجاع ويجلب الاستخدام وقوائم التشغيل والطلبات والإعدادات. يعيد التطبيق التشغيل
+t-c94ca8f9 = يحفظ نقطة استرجاع ويجلب الاستخدام وقوائم التشغيل والطلبات والإعدادات. يعيد التطبيق التشغيل
+
+# pt: Idioma
+# tr: اللغة
+t-012fad36 = اللغة
+
+# pt: Ignorar ao ordenar
+# tr: تجاهل عند الترتيب
+t-c084d5de = تجاهل عند الترتيب
+
+# pt: Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.
+# tr: يتضمن بيانات IP2Location LITE المتاحة على https://lite.ip2location.com (CC BY-SA 4.0). تُستخدم في علم الدولة بالنتائج وفي الحظر حسب الدولة في Soulseek.
+t-dd64b46a = يتضمن بيانات IP2Location LITE المتاحة على https://lite.ip2location.com (CC BY-SA 4.0). تُستخدم في علم الدولة بالنتائج وفي الحظر حسب الدولة في Soulseek.
+
+# pt: Incluir pré-lançamentos
+# tr: تضمين الإصدارات التجريبية
+t-2fae8c10 = تضمين الإصدارات التجريبية
+
+# pt: Instalado neste PC
+# tr: مثبّت على هذا الكمبيوتر
+t-9ef6b534 = مثبّت على هذا الكمبيوتر
+
+# pt: Instalar
+# tr: تثبيت
+t-3f2e391f = تثبيت
+
+# pt: Instalar neste PC
+# tr: التثبيت على هذا الكمبيوتر
+t-11ecdb83 = التثبيت على هذا الكمبيوتر
+
+# pt: Instalação e atualizações
+# tr: التثبيت والتحديثات
+t-7f7a310a = التثبيت والتحديثات
+
+# pt: Ir até a faixa tocando
+# tr: الانتقال إلى الأغنية الحالية
+t-0ae3c0d7 = الانتقال إلى الأغنية الحالية
+
+# pt: LRCLIB baixar letras online
+# tr: LRCLIB تنزيل الكلمات عبر الإنترنت
+t-bc07dede = LRCLIB تنزيل الكلمات عبر الإنترنت
+
+# pt: LRCLIB, quando o arquivo não tem
+# tr: LRCLIB، عندما لا يحتوي الملف عليها
+t-475babc8 = LRCLIB، عندما لا يحتوي الملف عليها
+
+# pt: Lado máximo em pixels
+# tr: أقصى طول للضلع بالبكسل
+t-e38330e8 = أقصى طول للضلع بالبكسل
+
+# pt: Lembrar onde cada lista estava
+# tr: تذكّر موضع كل قائمة
+t-8bc61d66 = تذكّر موضع كل قائمة
+
+# pt: Letras
+# tr: الكلمات
+t-9fba25b8 = الكلمات
+
+# pt: Letras em .lrc
+# tr: الكلمات بصيغة .lrc
+t-6fbba5ef = الكلمات بصيغة .lrc
+
+# pt: Letras que faltam
+# tr: الكلمات الناقصة
+t-ae0b1fd0 = الكلمات الناقصة
+
+# pt: Ligada, mas falta a coleção
+# tr: مفعّل، لكن المجموعة ناقصة
+t-c6530741 = مفعّل، لكن المجموعة ناقصة
+
+# pt: Ligado, mas não subiu (veja o registro)
+# tr: مفعّل، لكنه لم يعمل (راجع السجل)
+t-051d5c16 = مفعّل، لكنه لم يعمل (راجع السجل)
+
+# pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
+# tr: شريط زمني ومستوى صوت أعلى، أسهل في الإمساك بالفأرة
+t-94160f94 = شريط زمني ومستوى صوت أعلى، أسهل في الإمساك بالفأرة
+
+# pt: Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela
+# tr: صفوف أقصر دون صورة مصغّرة للغلاف؛ يتسع ضعف العدد على الشاشة
+t-7225d30a = صفوف أقصر دون صورة مصغّرة للغلاف؛ يتسع ضعف العدد على الشاشة
+
+# pt: Lista de faixas compacta
+# tr: قائمة أغانٍ مضغوطة
+t-44273a93 = قائمة أغانٍ مضغوطة
+
+# pt: Listas
+# tr: القوائم
+t-6cf94949 = القوائم
+
+# pt: Lixeira
+# tr: سلة المهملات
+t-51e0bdc1 = سلة المهملات
+
+# pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
+# tr: المزيد من الإطارات يجعل الحركة أنعم ويستهلك قدرًا أكبر قليلًا من البطارية
+t-b5ea4add = المزيد من الإطارات يجعل الحركة أنعم ويستهلك قدرًا أكبر قليلًا من البطارية
+
+# pt: Manter o PC acordado
+# tr: إبقاء الكمبيوتر مستيقظًا
+t-95a55a8b = إبقاء الكمبيوتر مستيقظًا
+
+# pt: Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade
+# tr: الأغنية نفسها في عدة ألبومات تظهر مرة واحدة في قائمة الأغاني، بأفضل جودة
+t-9781423a = الأغنية نفسها في عدة ألبومات تظهر مرة واحدة في قائمة الأغاني، بأفضل جودة
+
+# pt: Mesmo nome de álbum e mesmo artista do álbum (o jeito do Dopamine)
+# tr: اسم الألبوم نفسه وفنان الألبوم نفسه (طريقة Dopamine)
+t-e4d30d9c = اسم الألبوم نفسه وفنان الألبوم نفسه (طريقة Dopamine)
+
+# pt: Metadados
+# tr: البيانات الوصفية
+t-f0295e8b = البيانات الوصفية
+
+# pt: Mexa em algo para medir os quadros.
+# tr: حرّك شيئًا لقياس الإطارات.
+t-c4722a63 = حرّك شيئًا لقياس الإطارات.
+
+# pt: Minimizar para a área de notificação
+# tr: التصغير إلى منطقة الإشعارات
+t-c7ef7b9f = التصغير إلى منطقة الإشعارات
+
+# pt: Modo exclusivo
+# tr: الوضع الحصري
+t-33eb18e2 = الوضع الحصري
+
+# pt: Mostra tudo o que viria, item por item, sem mudar nada
+# tr: يعرض كل ما سيُنقل، عنصرًا عنصرًا، دون تغيير أي شيء
+t-ff954e35 = يعرض كل ما سيُنقل، عنصرًا عنصرًا، دون تغيير أي شيء
+
+# pt: Mostrar as estrelas
+# tr: إظهار النجوم
+t-47872eb4 = إظهار النجوم
+
+# pt: Mostrar o ano
+# tr: إظهار السنة
+t-374e2a0a = إظهار السنة
+
+# pt: Mostrar o álbum
+# tr: إظهار الألبوم
+t-d7aa66b6 = إظهار الألبوم
+
+# pt: Mostrar o “amei”
+# tr: إظهار «أعجبني»
+t-8723fa51 = إظهار «أعجبني»
+
+# pt: Muda ao reabrir o Audiophile
+# tr: يتغير عند إعادة فتح Audiophile
+t-e2d72128 = يتغير عند إعادة فتح Audiophile
+
+# pt: Mudos agora: no modo exclusivo nada se mistura à música
+# tr: صامتة الآن: في الوضع الحصري لا شيء يمتزج بالموسيقى
+t-24ae64d3 = صامتة الآن: في الوضع الحصري لا شيء يمتزج بالموسيقى
+
+# pt: MusicBrainz e AcoustID preenchem o que falta
+# tr: يملأ MusicBrainz وAcoustID ما ينقص
+t-47f1caca = يملأ MusicBrainz وAcoustID ما ينقص
+
+# pt: MusicBrainz metadados
+# tr: البيانات الوصفية من MusicBrainz
+t-37c44b96 = البيانات الوصفية من MusicBrainz
+
+# pt: Médias
+# tr: متوسطة
+t-7c91f033 = متوسطة
+
+# pt: Na barra de reprodução, ao lado de tocar
+# tr: في شريط التشغيل، بجانب زر التشغيل
+t-422bb975 = في شريط التشغيل، بجانب زر التشغيل
+
+# pt: Nada foi gravado
+# tr: لم يُحفظ شيء
+t-145e36a5 = لم يُحفظ شيء
+
+# pt: Nada tocando agora
+# tr: لا شيء قيد التشغيل الآن
+t-8960192f = لا شيء قيد التشغيل الآن
+
+# pt: Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez
+# tr: في الكلمات ذات التوقيت لكل كلمة. عند الإيقاف: السطر كاملًا دفعة واحدة
+t-0cf017a8 = في الكلمات ذات التوقيت لكل كلمة. عند الإيقاف: السطر كاملًا دفعة واحدة
+
+# pt: Nas listas, no tocando agora e no menu
+# tr: في القوائم وفي «قيد التشغيل» وفي القائمة
+t-dd269761 = في القوائم وفي «قيد التشغيل» وفي القائمة
+
+# pt: Navegar pelas pastas
+# tr: التصفح حسب المجلدات
+t-202f2098 = التصفح حسب المجلدات
+
+# pt: Nenhum app antigo encontrado neste PC
+# tr: لم يُعثر على تطبيق قديم على هذا الكمبيوتر
+t-97205a9c = لم يُعثر على تطبيق قديم على هذا الكمبيوتر
+
+# pt: Nenhum perfil salvo
+# tr: لا يوجد ملف شخصي محفوظ
+t-b9c1dd95 = لا يوجد ملف شخصي محفوظ
+
+# pt: Nenhum: nada é procurado
+# tr: بلا: لا يُفحص شيء
+t-d86884e7 = بلا: لا يُفحص شيء
+
+# pt: Nenhuma configuração com isso
+# tr: لا يوجد إعداد مطابق
+t-378c0171 = لا يوجد إعداد مطابق
+
+# pt: Nenhuma pasta ainda
+# tr: لا توجد مجلدات بعد
+t-102365bf = لا توجد مجلدات بعد
+
+# pt: No formato capa, o título e o artista não somem quando o mouse sai
+# tr: في نمط الغلاف، لا يختفي العنوان والفنان عند ابتعاد الفأرة
+t-96981dc3 = في نمط الغلاف، لا يختفي العنوان والفنان عند ابتعاد الفأرة
+
+# pt: No modo exclusivo com tudo plano, o som continua bit-perfect
+# tr: في الوضع الحصري مع كل شيء مسطّح، يبقى الصوت bit-perfect
+t-39526f6c = في الوضع الحصري مع كل شيء مسطّح، يبقى الصوت bit-perfect
+
+# pt: No tocando agora e na capa cheia
+# tr: في «قيد التشغيل» وعلى الغلاف الكامل
+t-6ccba731 = في «قيد التشغيل» وعلى الغلاف الكامل
+
+# pt: Nome da música sempre à vista
+# tr: اسم الأغنية ظاهر دائمًا
+t-fe8cec1b = اسم الأغنية ظاهر دائمًا
+
+# pt: Nome do PC
+# tr: اسم الكمبيوتر
+t-f6ea0326 = اسم الكمبيوتر
+
+# pt: Nomes que têm um separador mas são um artista só (Simon & Garfunkel)
+# tr: أسماء فيها فاصل لكنها فنان واحد (Simon & Garfunkel)
+t-c286c4a1 = أسماء فيها فاصل لكنها فنان واحد (Simon & Garfunkel)
+
+# pt: Notas
+# tr: الملاحظات
+t-f7e6fb46 = الملاحظات
+
+# pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
+# tr: لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
+t-027fee1d = لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
+
+# pt: Nunca separar
+# tr: عدم الفصل أبدًا
+t-e74ff826 = عدم الفصل أبدًا
+
+# pt: Não deu
+# tr: فشل
+t-7281c89a = فشل
+
+# pt: Não deu para atualizar: {e}
+# tr: تعذّر التحديث: {e}
+t-d9e742b6 = تعذّر التحديث: { $e }
+
+# pt: Não deu para procurar: {e}
+# tr: تعذّر البحث: {e}
+t-e067294d = تعذّر البحث: { $e }
+
+# pt: O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no "Abrir com". O app recomeça
+# tr: يتوقف Nicotine+ عن تسجيل الدخول تلقائيًا، ويبدأ هذا التطبيق مع Windows بدل القديم ويُضاف إلى «فتح باستخدام». يعيد التطبيق التشغيل
+t-7a2c4a4f = يتوقف Nicotine+ عن تسجيل الدخول تلقائيًا، ويبدأ هذا التطبيق مع Windows بدل القديم ويُضاف إلى «فتح باستخدام». يعيد التطبيق التشغيل
+
+# pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
+# tr: يُقرن الهاتف ويطلب الألبومات ويتحكم في المشغّل ويستلم الجاهزة
+t-7b0954da = يُقرن الهاتف ويطلب الألبومات ويتحكم في المشغّل ويستلم الجاهزة
+
+# pt: O coração no tocando agora, na barra e no menu
+# tr: القلب في «قيد التشغيل» وفي الشريط وفي القائمة
+t-1807c4ed = القلب في «قيد التشغيل» وفي الشريط وفي القائمة
+
+# pt: O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo
+# tr: يأتي التمييز من الغلاف الذي يُشغَّل؛ والأغلفة بلا لون تستخدم التمييز أدناه
+t-d80a26a2 = يأتي التمييز من الغلاف الذي يُشغَّل؛ والأغلفة بلا لون تستخدم التمييز أدناه
+
+# pt: O mini fica translúcido parado e inteiro com o mouse em cima
+# tr: يصبح المصغّر شفافًا عند عدم الاستخدام وكاملًا عند تمرير الفأرة فوقه
+t-9aa21bef = يصبح المصغّر شفافًا عند عدم الاستخدام وكاملًا عند تمرير الفأرة فوقه
+
+# pt: O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca
+# tr: يبقى المشغّل المصغّر أمام النوافذ الأخرى. والدبوس على المصغّر نفسه يبدّل ذلك أيضًا
+t-3cbfcf57 = يبقى المشغّل المصغّر أمام النوافذ الأخرى. والدبوس على المصغّر نفسه يبدّل ذلك أيضًا
+
+# pt: O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer
+# tr: لا يتحرك المشغّل المصغّر عند سحب الغلاف؛ مفيد لتجنب تحريكه عن غير قصد
+t-69bd397c = لا يتحرك المشغّل المصغّر عند سحب الغلاف؛ مفيد لتجنب تحريكه عن غير قصد
+
+# pt: O mosaico no alto de cada playlist aberta
+# tr: الفسيفساء أعلى كل قائمة تشغيل مفتوحة
+t-50ecc3cd = الفسيفساء أعلى كل قائمة تشغيل مفتوحة
+
+# pt: O nome do computador
+# tr: اسم الكمبيوتر
+t-ae30b322 = اسم الكمبيوتر
+
+# pt: O que forma um álbum
+# tr: ما يكوّن الألبوم
+t-8642aa40 = ما يكوّن الألبوم
+
+# pt: O que você ouve aqui, para o celular somar
+# tr: ما تستمع إليه هنا، ليجمعه الهاتف
+t-01bea01a = ما تستمع إليه هنا، ليجمعه الهاتف
+
+# pt: O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo
+# tr: الصوت مرسومًا بجانب العنوان، بلون التمييز. النقر عليه يغيّر النمط
+t-649c2b17 = الصوت مرسومًا بجانب العنوان، بلون التمييز. النقر عليه يغيّر النمط
+
+# pt: O tema do Audiophile
+# tr: سمة Audiophile
+t-baa3e97e = سمة Audiophile
+
+# pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
+# tr: يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
+t-ca4f0ea3 = يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
+
+# pt: Olha o espectro atrás de corte de MP3
+# tr: ينظر في الطيف بحثًا عن قطع MP3
+t-317dbf72 = ينظر في الطيف بحثًا عن قطع MP3
+
+# pt: Onda na linha do tempo
+# tr: موجة على الشريط الزمني
+t-4611039e = موجة على الشريط الزمني
+
+# pt: Onde ficam os álbuns organizados
+# tr: أين تذهب الألبومات المنظّمة
+t-e857d8d0 = أين تذهب الألبومات المنظّمة
+
+# pt: Onde o som toca
+# tr: أين يُشغَّل الصوت
+t-e804dfe4 = أين يُشغَّل الصوت
+
+# pt: Opacidade
+# tr: الشفافية
+t-2f40c651 = الشفافية
+
+# pt: Opus para o celular
+# tr: Opus للهاتف
+t-374c65af = Opus للهاتف
+
+# pt: Organizar arquivos
+# tr: تنظيم الملفات
+t-080848de = تنظيم الملفات
+
+# pt: Organizar e converter
+# tr: التنظيم والتحويل
+t-361b9cad = التنظيم والتحويل
+
+# pt: Ouvir os sons
+# tr: سماع الأصوات
+t-c5860abd = سماع الأصوات
+
+# pt: Pacote
+# tr: الحزمة
+t-fac4d437 = الحزمة
+
+# pt: Pacote de tema
+# tr: حزمة السمة
+t-cb67a4e7 = حزمة السمة
+
+# pt: Pacotes instalados
+# tr: الحزم المثبّتة
+t-fd527376 = الحزم المثبّتة
+
+# pt: Padrão
+# tr: الافتراضي
+t-17aae17b = الافتراضي
+
+# pt: Para barras de tarefas claras
+# tr: لأشرطة المهام الفاتحة
+t-a4cb64ed = لأشرطة المهام الفاتحة
+
+# pt: Passos
+# tr: الخطوات
+t-363c4ff2 = الخطوات
+
+# pt: Pasta
+# tr: المجلد
+t-b74a08d4 = المجلد
+
+# pt: Pasta de dados
+# tr: مجلد البيانات
+t-af19b668 = مجلد البيانات
+
+# pt: Pastas da coleção
+# tr: مجلدات المجموعة
+t-362621d6 = مجلدات المجموعة
+
+# pt: Pastas dos prontos que nunca vão para os aparelhos, mesmo com "tudo"
+# tr: مجلدات من الجاهزة لا تذهب إلى الأجهزة أبدًا، حتى مع «الكل»
+t-5271a57a = مجلدات من الجاهزة لا تذهب إلى الأجهزة أبدًا، حتى مع «الكل»
+
+# pt: Pastas por gênero
+# tr: مجلدات حسب النوع
+t-11fe9d9a = مجلدات حسب النوع
+
+# pt: Pastas que não vão
+# tr: المجلدات التي لا تُرسل
+t-722401e2 = المجلدات التي لا تُرسل
+
+# pt: Pequenas
+# tr: صغيرة
+t-42125457 = صغيرة
+
+# pt: Perfis de conversão
+# tr: ملفات التحويل الشخصية
+t-0cb78546 = ملفات التحويل الشخصية
+
+# pt: Permitir, permissões e o que vai para cada um (Ctrl D)
+# tr: السماح والأذونات وما يُرسل إلى كل جهاز (Ctrl D)
+t-cc1ae24c = السماح والأذونات وما يُرسل إلى كل جهاز (Ctrl D)
+
+# pt: Personalizado
+# tr: مخصّص
+t-e6399c78 = مخصّص
+
+# pt: Playlists nos dois sentidos
+# tr: قوائم التشغيل في الاتجاهين
+t-06f83d76 = قوائم التشغيل في الاتجاهين
+
+# pt: Pontos de volta
+# tr: نقاط الاسترجاع
+t-783042e1 = نقاط الاسترجاع
+
+# pt: Por faixa
+# tr: حسب الأغنية
+t-18f89005 = حسب الأغنية
+
+# pt: Por álbum
+# tr: حسب الألبوم
+t-7a99a96a = حسب الألبوم
+
+# pt: Procurando arquivos nas pastas
+# tr: جارٍ البحث عن ملفات في المجلدات
+t-95af3ab6 = جارٍ البحث عن ملفات في المجلدات
+
+# pt: Procurando…
+# tr: جارٍ البحث…
+t-b8057ba8 = جارٍ البحث…
+
+# pt: Procurar agora
+# tr: البحث الآن
+t-2fe06f61 = البحث الآن
+
+# pt: Procurar versões novas ao abrir
+# tr: البحث عن إصدارات جديدة عند البدء
+t-a4657252 = البحث عن إصدارات جديدة عند البدء
+
+# pt: Pré-amplificação
+# tr: التضخيم المسبق
+t-f8ead167 = التضخيم المسبق
+
+# pt: Pré-lançamento {v} disponível
+# tr: إصدار تجريبي {v} متاح
+t-1ebec997 = إصدار تجريبي { $v } متاح
+
+# pt: Quadros por segundo
+# tr: إطارات في الثانية
+t-05da61e8 = إطارات في الثانية
+
+# pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
+# tr: مقدار ما يسجّله التطبيق لاكتشاف الأعطال. يسري عند الفتح في المرة القادمة
+t-d88da3e8 = مقدار ما يسجّله التطبيق لاكتشاف الأعطال. يسري عند الفتح في المرة القادمة
+
+# pt: Quarentena de FLAC falso
+# tr: حجر FLAC المزيف الصحي
+t-6a0ea76f = حجر FLAC المزيف الصحي
+
+# pt: RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre
+# tr: RATING في FLAC وOgg، وPOPM في MP3 وWAV. لا يتغير الصوت؛ وقاعدة البيانات تحتفظ بها دائمًا
+t-170f5a98 = RATING في FLAC وOgg، وPOPM في MP3 وWAV. لا يتغير الصوت؛ وقاعدة البيانات تحتفظ بها دائمًا
+
+# pt: Recebidos
+# tr: الواردة
+t-f26f4d79 = الواردة
+
+# pt: Registro
+# tr: السجل
+t-24559ba4 = السجل
+
+# pt: Relê as pastas: o que entrou, mudou ou saiu
+# tr: يعيد قراءة المجلدات: ما دخل أو تغيّر أو خرج
+t-e8224e82 = يعيد قراءة المجلدات: ما دخل أو تغيّر أو خرج
+
+# pt: Remoção propagada
+# tr: الإزالة المنتشرة
+t-50881d32 = الإزالة المنتشرة
+
+# pt: Revisar as incertas
+# tr: مراجعة غير المؤكدة
+t-b0347f3c = مراجعة غير المؤكدة
+
+# pt: Rodando…
+# tr: قيد التشغيل…
+t-44f9d264 = قيد التشغيل…
+
+# pt: Rodar
+# tr: تشغيل
+t-aeb721ad = تشغيل
+
+# pt: Rodar agora
+# tr: التشغيل الآن
+t-35877025 = التشغيل الآن
+
+# pt: Saída
+# tr: الخرج
+t-8ec98612 = الخرج
+
+# pt: Saída agora
+# tr: الخرج الآن
+t-c68b6abe = الخرج الآن
+
+# pt: Saída escolhida (desligada agora)
+# tr: الخرج المختار (متوقف الآن)
+t-356e2f5f = الخرج المختار (متوقف الآن)
+
+# pt: Segura o álbum suspeito até você decidir
+# tr: يحتجز الألبوم المشبوه حتى تقرر
+t-e5f070e5 = يحتجز الألبوم المشبوه حتى تقرر
+
+# pt: Sem endereço de atualizações
+# tr: لا يوجد عنوان للتحديثات
+t-4f3047f2 = لا يوجد عنوان للتحديثات
+
+# pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
+# tr: بلا فجوة عند تغيّر معدل العينات؛ وتتوقف هذه الأغاني عن كونها bit-perfect
+t-bcf5fdfa = بلا فجوة عند تغيّر معدل العينات؛ وتتوقف هذه الأغاني عن كونها bit-perfect
+
+# pt: Sempre por cima
+# tr: دائمًا في الأعلى
+t-83f7d062 = دائمًا في الأعلى
+
+# pt: Senão, somem quando o mouse para e voltam quando ele mexe
+# tr: وإلا فإنها تختفي عندما تتوقف الفأرة وتعود عندما تتحرك
+t-7c680110 = وإلا فإنها تختفي عندما تتوقف الفأرة وتعود عندما تتحرك
+
+# pt: Separar artistas em
+# tr: فصل الفنانين عند
+t-6c6f9df8 = فصل الفنانين عند
+
+# pt: Simulando…
+# tr: جارٍ المحاكاة…
+t-bca61bed = جارٍ المحاكاة…
+
+# pt: Simular
+# tr: محاكاة
+t-90b472e2 = محاكاة
+
+# pt: Simulação
+# tr: المحاكاة
+t-9b7c6c61 = المحاكاة
+
+# pt: Sincronização
+# tr: المزامنة
+t-921efe2e = المزامنة
+
+# pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
+# tr: رنّات خفيفة في Soulseek والمجتمع، فقط عندما تكون الموسيقى متوقفة
+t-03de2592 = رنّات خفيفة في Soulseek والمجتمع، فقط عندما تكون الموسيقى متوقفة
+
+# pt: Somada às faixas que têm ReplayGain
+# tr: يُضاف إلى الأغاني التي لها ReplayGain
+t-ecf2458f = يُضاف إلى الأغاني التي لها ReplayGain
+
+# pt: Some da barra de tarefas e fica só o ícone
+# tr: يختفي من شريط المهام وتبقى الأيقونة فقط
+t-2e8a5eae = يختفي من شريط المهام وتبقى الأيقونة فقط
+
+# pt: Só avisa; baixar e instalar é sempre você quem pede
+# tr: يخبرك فقط؛ والتنزيل والتثبيت دائمًا بطلب منك
+t-93610bcc = يخبرك فقط؛ والتنزيل والتثبيت دائمًا بطلب منك
+
+# pt: Só cores
+# tr: الألوان فقط
+t-50503df4 = الألوان فقط
+
+# pt: Só o título
+# tr: العنوان فقط
+t-5b997173 = العنوان فقط
+
+# pt: Só vale no formato capa
+# tr: يسري في نمط الغلاف فقط
+t-e962fbb8 = يسري في نمط الغلاف فقط
+
+# pt: Tamanho da letra
+# tr: حجم الكلمات
+t-881ba71a = حجم الكلمات
+
+# pt: Tamanho do texto
+# tr: حجم النص
+t-54d49e38 = حجم النص
+
+# pt: Teclas de mídia, painel de volume e tela de bloqueio
+# tr: مفاتيح الوسائط ولوحة الصوت وشاشة القفل
+t-43f992eb = مفاتيح الوسائط ولوحة الصوت وشاشة القفل
+
+# pt: Telas da lateral
+# tr: شاشات الشريط الجانبي
+t-bd7667c2 = شاشات الشريط الجانبي
+
+# pt: Tema
+# tr: السمة
+t-2f47f124 = السمة
+
+# pt: Tente outra palavra: tema, pasta, equalizador, atalho…
+# tr: جرّب كلمة أخرى: سمة، مجلد، معادل، اختصار…
+t-c54be087 = جرّب كلمة أخرى: سمة، مجلد، معادل، اختصار…
+
+# pt: Tirar da coleção
+# tr: إزالة من المجموعة
+t-a9869760 = إزالة من المجموعة
+
+# pt: Travar a posição
+# tr: تثبيت الموضع
+t-eda01912 = تثبيت الموضع
+
+# pt: Trazer
+# tr: جلب
+t-49cfe3c3 = جلب
+
+# pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
+# tr: يستبدل الحركات بانتقالات قصيرة. يتبع Windows إلى أن تغيّره هنا
+t-955dffb5 = يستبدل الحركات بانتقالات قصيرة. يتبع Windows إلى أن تغيّره هنا
+
+# pt: Trocar
+# tr: تبديل
+t-028d417a = تبديل
+
+# pt: Trocar os apps
+# tr: تبديل التطبيقات
+t-cfb96a48 = تبديل التطبيقات
+
+# pt: Tudo aqui vale na hora e fica salvo.
+# tr: كل شيء هنا يسري فورًا ويُحفظ.
+t-8ae0ba69 = كل شيء هنا يسري فورًا ويُحفظ.
+
+# pt: Título e artista
+# tr: العنوان والفنان
+t-29653634 = العنوان والفنان
+
+# pt: Uma ao lado de cada faixa
+# tr: واحد بجانب كل أغنية
+t-e791dd9d = واحد بجانب كل أغنية
+
+# pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
+# tr: تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
+t-b8a34cfe = تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
+
+# pt: Uma pasta de gênero antes do artista
+# tr: مجلد للنوع قبل الفنان
+t-6f3d6a0a = مجلد للنوع قبل الفنان
+
+# pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
+# tr: يستخدم وسوم ReplayGain لتشغيل كل شيء بمستوى الصوت نفسه. «حسب الألبوم» يحافظ على ديناميكية الأسطوانة
+t-dac4143e = يستخدم وسوم ReplayGain لتشغيل كل شيء بمستوى الصوت نفسه. «حسب الألبوم» يحافظ على ديناميكية الأسطوانة
+
+# pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
+# tr: استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
+t-53995d09 = استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
+
+# pt: Versão {a0} · reconstrução em Rust
+# tr: الإصدار {a0} · إعادة بناء بلغة Rust
+t-43ac7f0e = الإصدار { $a0 } · إعادة بناء بلغة Rust
+
+# pt: Versão {v}
+# tr: الإصدار {v}
+t-a007f07a = الإصدار { $v }
+
+# pt: Versão {v} disponível
+# tr: الإصدار {v} متاح
+t-e0a69c4e = الإصدار { $v } متاح
+
+# pt: Versões de teste, que chegam antes e podem ter defeitos
+# tr: إصدارات تجريبية، تصل أبكر وقد تحتوي على أخطاء
+t-13900e3c = إصدارات تجريبية، تصل أبكر وقد تحتوي على أخطاء
+
+# pt: Visualizador
+# tr: المصوّر المرئي
+t-f10d095a = المصوّر المرئي
+
+# pt: Você já tem a versão mais nova
+# tr: لديك بالفعل أحدث إصدار
+t-ec2e9f44 = لديك بالفعل أحدث إصدار
+
+# pt: Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça
+# tr: يعيد الملف الشخصي وWindows إلى أحدث نقطة استرجاع. يعيد التطبيق التشغيل
+t-a0054826 = يعيد الملف الشخصي وWindows إلى أحدث نقطة استرجاع. يعيد التطبيق التشغيل
+
+# pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
+# tr: العودة إلى شاشة، أو إعادة فتح التطبيق، تترك القائمة حيث توقفت
+t-7547e2ff = العودة إلى شاشة، أو إعادة فتح التطبيق، تترك القائمة حيث توقفت
+
+# pt: Voltar aos padrões
+# tr: استعادة الإعدادات الافتراضية
+t-8810f8d9 = استعادة الإعدادات الافتراضية
+
+# pt: Voltar de onde parou
+# tr: المتابعة من حيث توقفت
+t-9d756b49 = المتابعة من حيث توقفت
+
+# pt: Volume igual
+# tr: تسوية الصوت
+t-8f2b0351 = تسوية الصوت
+
+# pt: Volume igual (ReplayGain)
+# tr: تسوية الصوت (ReplayGain)
+t-eb2c20c8 = تسوية الصوت (ReplayGain)
+
+# pt: Wikipédia imagens artistas
+# tr: ويكيبيديا صور الفنانين
+t-7703c1e0 = ويكيبيديا صور الفنانين
+
+# pt: Windows
+# tr: Windows
+t-0640028a = Windows
+
+# pt: Wishlist
+# tr: Wishlist
+t-058fc7e2 = Wishlist
+
+# pt: Zerar
+# tr: تصفير
+t-50087c6d = تصفير
+
+# pt: autostart inicializar login entrar
+# tr: autostart startup login تسجيل الدخول بدء التشغيل
+t-955cf0de = autostart startup login تسجيل الدخول بدء التشغيل
+
+# pt: bandeja inverter cor
+# tr: شريط النظام عكس اللون
+t-b47f2b6b = شريط النظام عكس اللون
+
+# pt: bandeja tray
+# tr: tray شريط النظام
+t-522c83b0 = tray شريط النظام
+
+# pt: biblioteca.json: o celular sabe o que existe no PC
+# tr: biblioteca.json: يعرف الهاتف ما هو موجود على الكمبيوتر
+t-9a9355fd = biblioteca.json: يعرف الهاتف ما هو موجود على الكمبيوتر
+
+# pt: coleção música
+# tr: مجموعة موسيقى
+t-a20201e3 = مجموعة موسيقى
+
+# pt: desfeito
+# tr: تم التراجع
+t-98c35f64 = تم التراجع
+
+# pt: escutas scrobbling conta
+# tr: استماع scrobbling حساب
+t-7633d1c3 = استماع scrobbling حساب
+
+# pt: galeria amostra pré-visualização
+# tr: معرض عينة معاينة
+t-e4a57ad5 = معرض عينة معاينة
+
+# pt: kbps por canal par; 160 é transparente para quase todos
+# tr: kbps لكل زوج قنوات؛ و160 شفاف لدى الجميع تقريبًا
+t-877c7115 = kbps لكل زوج قنوات؛ و160 شفاف لدى الجميع تقريبًا
+
+# pt: na lateral
+# tr: في الشريط الجانبي
+t-b897a917 = في الشريط الجانبي
+
+# pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
+# tr: لا يمكن الوصول إليه الآن (القرص مفصول؟)؛ وتبقى الأغاني كما كانت
+t-d83aded0 = لا يمكن الوصول إليه الآن (القرص مفصول؟)؛ وتبقى الأغاني كما كانت
+
+# pt: outro programa usa
+# tr: برنامج آخر يستخدمه
+t-d0e150a0 = برنامج آخر يستخدمه
+
+# pt: ouvindo perfil rich presence
+# tr: استماع ملف شخصي rich presence
+t-0976818c = استماع ملف شخصي rich presence
+
+# pt: scrobbling amei perfil conta
+# tr: scrobbling أعجبني ملف شخصي حساب
+t-04298155 = scrobbling أعجبني ملف شخصي حساب
+
+# pt: {a0} cor acento windows violeta azul verde rosa
+# tr: {a0} لون تمييز windows بنفسجي أزرق أخضر وردي
+t-5a8b8e48 = { $a0 } لون تمييز windows بنفسجي أزرق أخضر وردي
+
+# pt: {a0} fontes
+# tr: {a0} خطوط
+t-4d86e3b7 = { $a0 } خطوط
+
+# pt: {a0} quadros animados · p50 {a1_f} ms · p99 {a2_f} ms · pior {a3_f} ms
+# tr: {a0} إطار متحرك · p50 {a1_f} ms · p99 {a2_f} ms · الأسوأ {a3_f} ms
+t-0e0dac3d = { $a0 } إطار متحرك · p50 { $a1_f } ms · p99 { $a2_f } ms · الأسوأ { $a3_f } ms
+
+# pt: {a0} · abrir
+# tr: {a0} · فتح
+t-5d70a229 = { $a0 } · فتح
+
+# pt: {a0} · precisa do ícone na área de notificação
+# tr: {a0} · يحتاج إلى أيقونة منطقة الإشعارات
+t-0ccb5b02 = { $a0 } · يحتاج إلى أيقونة منطقة الإشعارات
+
+# pt: {a0} ícones
+# tr: {a0} أيقونات
+t-ed3e8ed2 = { $a0 } أيقونات
+
+# pt: {e}. O app está usando o tema padrão até você corrigir
+# tr: {e}. يستخدم التطبيق السمة الافتراضية حتى تصلح ذلك
+t-27e9e1a9 = { $e }. يستخدم التطبيق السمة الافتراضية حتى تصلح ذلك
+
+# pt: {sub} · não escolhida
+# tr: {sub} · غير مختار
+t-eb6d7f61 = { $sub } · غير مختار
+
+# pt: Álbuns, artistas e gêneros: menores cabem mais por linha
+# tr: الألبومات والفنانون والأنواع: الأصغر يتسع منها أكثر في كل صف
+t-90cb5322 = الألبومات والفنانون والأنواع: الأصغر يتسع منها أكثر في كل صف
+
+# pt: Álbuns, artistas e ordem
+# tr: الألبومات والفنانون والترتيب
+t-ad228398 = الألبومات والفنانون والترتيب
+
+# pt: Ícone escuro
+# tr: أيقونة داكنة
+t-34602f29 = أيقونة داكنة
+
+# pt: Ícone na área de notificação
+# tr: أيقونة منطقة الإشعارات
+t-e44dbc88 = أيقونة منطقة الإشعارات
+
+# pt: Índice da coleção no celular
+# tr: فهرس المجموعة على الهاتف
+t-256e19d4 = فهرس المجموعة على الهاتف
+
+# pt: Último passo feito
+# tr: آخر خطوة تمت
+t-cc1cb850 = آخر خطوة تمت
+
+# pt: “Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)
+# tr: «Beethovn» يجد Beethoven: حرف واحد خاطئ أو زائد أو مبدّل (كلمات من 4 أحرف فأكثر)
+t-6e57df3b = «Beethovn» يجد Beethoven: حرف واحد خاطئ أو زائد أو مبدّل (كلمات من 4 أحرف فأكثر)
+
+# pt: “Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda
+# tr: «فلان feat. علان» يصبح فنانين اثنين. يسري فورًا على المجموعة كلها
+t-6f95c2b2 = «فلان feat. علان» يصبح فنانين اثنين. يسري فورًا على المجموعة كلها
+
+# pt: “The Beatles” entra no B. O nome continua igual na tela
+# tr: «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
+t-6605eeea = «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
+
+# pt: +{a0} cópias
+# tr: +{a0} نسخ
+t-147349dd = +{ $a0 } نسخ
+
+# pt: 0–{a0_f} kHz
+# tr: 0–{a0_f} kHz
+t-090a85d5 = 0–{ $a0_f } kHz
+
+# pt: A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo.
+# tr: كانت المطابقة أقل من 80%: لم يُحفظ شيء. حدّد الصحيح.
+t-3e3bcc39 = كانت المطابقة أقل من 80%: لم يُحفظ شيء. حدّد الصحيح.
+
+# pt: A esteira ainda não tem coleção
+# tr: ليس لدى خط المعالجة مجموعة بعد
+t-27029ad1 = ليس لدى خط المعالجة مجموعة بعد
+
+# pt: Abrir pasta
+# tr: فتح المجلد
+t-0847c118 = فتح المجلد
+
+# pt: Aceitar mesmo assim
+# tr: قبول على أي حال
+t-5cbc1aca = قبول على أي حال
+
+# pt: Baixando
+# tr: جارٍ التنزيل
+t-4811f10b = جارٍ التنزيل
+
+# pt: Baixar
+# tr: تنزيل
+t-21840a9a = تنزيل
+
+# pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
+# tr: نزّل ألبومًا من شاشة Soulseek، أو اطلبه من الهاتف.
+t-656fbf8e = نزّل ألبومًا من شاشة Soulseek، أو اطلبه من الهاتف.
+
+# pt: Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.
+# tr: نزّل ألبومًا من شاشة Soulseek: يدخل هنا عند انتهائه.
+t-b750572a = نزّل ألبومًا من شاشة Soulseek: يدخل هنا عند انتهائه.
+
+# pt: Busca: {c}
+# tr: البحث: {c}
+t-ce573740 = البحث: { $c }
+
+# pt: Conversão: {a0}
+# tr: التحويل: {a0}
+t-534eeab1 = التحويل: { $a0 }
+
+# pt: Convertido para o celular
+# tr: حُوّل للهاتف
+t-284540c3 = حُوّل للهاتف
+
+# pt: Descartar todas
+# tr: إهمال الكل
+t-8fb5489d = إهمال الكل
+
+# pt: Desligada: nada anda até ligar.
+# tr: متوقف: لا شيء يتحرك حتى يُشغَّل.
+t-f3d3b745 = متوقف: لا شيء يتحرك حتى يُشغَّل.
+
+# pt: Do que foi baixado ao celular: conferir, organizar, converter e enviar.
+# tr: من التنزيل إلى الهاتف: فحص وتنظيم وتحويل وإرسال.
+t-16855164 = من التنزيل إلى الهاتف: فحص وتنظيم وتحويل وإرسال.
+
+# pt: Download
+# tr: التنزيل
+t-6964bb19 = التنزيل
+
+# pt: Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.
+# tr: يأخذ ما نزّلته من Soulseek ويفحصه (السلامة وFLAC المزيف) وينظّمه في المجموعة ويكمل البيانات الوصفية ويحوّله ويرسله إلى الهاتف. اختر مجلد المجموعة للبدء.
+t-5dda39c6 = يأخذ ما نزّلته من Soulseek ويفحصه (السلامة وFLAC المزيف) وينظّمه في المجموعة ويكمل البيانات الوصفية ويحوّله ويرسله إلى الهاتف. اختر مجلد المجموعة للبدء.
+
+# pt: Escolha um pedido
+# tr: اختر طلبًا
+t-9bae48ed = اختر طلبًا
+
+# pt: Escolha uma fonte · {a0}
+# tr: اختر مصدرًا · {a0}
+t-d5e9b3d5 = اختر مصدرًا · { $a0 }
+
+# pt: Escolhas, quarentenas e erros aparecem aqui.
+# tr: تظهر هنا الاختيارات والحجر الصحي والأخطاء.
+t-233ada8c = تظهر هنا الاختيارات والحجر الصحي والأخطاء.
+
+# pt: Escolher a pasta da coleção
+# tr: اختيار مجلد المجموعة
+t-77696d25 = اختيار مجلد المجموعة
+
+# pt: Escolher coleção
+# tr: اختيار المجموعة
+t-2cb3e982 = اختيار المجموعة
+
+# pt: Espectro: sem sinais de FLAC falso
+# tr: الطيف: لا علامات على FLAC مزيف
+t-7a4d7112 = الطيف: لا علامات على FLAC مزيف
+
+# pt: Espectro: {rotulo}
+# tr: الطيف: {rotulo}
+t-a59ca59f = الطيف: { $rotulo }
+
+# pt: Fontes · {a0}
+# tr: المصادر · {a0}
+t-8be48a8a = المصادر · { $a0 }
+
+# pt: Gravar marcadas ({n})
+# tr: حفظ المحدد ({n})
+t-bff5013b = حفظ المحدد ({ $n })
+
+# pt: Integridade: {a0} com defeito
+# tr: السلامة: {a0} تالفة
+t-82cfb06b = السلامة: { $a0 } تالفة
+
+# pt: Integridade: {a0} conferidos, nenhum defeito
+# tr: السلامة: تم فحص {a0}، بلا تلف
+t-26070ddd = السلامة: تم فحص { $a0 }، بلا تلف
+
+# pt: Laudo
+# tr: التقرير
+t-5f4f0480 = التقرير
+
+# pt: Lendo…
+# tr: جارٍ القراءة…
+t-f0fc384b = جارٍ القراءة…
+
+# pt: Letras: {a0}
+# tr: الكلمات: {a0}
+t-15d2b795 = الكلمات: { $a0 }
+
+# pt: Ligada
+# tr: قيد التشغيل
+t-72888115 = قيد التشغيل
+
+# pt: Ligar a esteira
+# tr: تشغيل خط المعالجة
+t-96da75dc = تشغيل خط المعالجة
+
+# pt: Linha do tempo
+# tr: الخط الزمني
+t-d30b8173 = الخط الزمني
+
+# pt: Marque ao menos uma
+# tr: حدّد واحدًا على الأقل
+t-4b766b07 = حدّد واحدًا على الأقل
+
+# pt: Nada ainda
+# tr: لا شيء بعد
+t-9d86944c = لا شيء بعد
+
+# pt: Nada andando
+# tr: لا شيء قيد التنفيذ
+t-e20b2540 = لا شيء قيد التنفيذ
+
+# pt: Nada esperando você
+# tr: لا شيء في انتظارك
+t-8e3bc82b = لا شيء في انتظارك
+
+# pt: Nada pronto ainda
+# tr: لا شيء جاهز بعد
+t-b1e830bc = لا شيء جاهز بعد
+
+# pt: Não li os pedidos: {err}
+# tr: تعذّرت قراءة الطلبات: {err}
+t-1321ef8a = تعذّرت قراءة الطلبات: { $err }
+
+# pt: O detalhe mostra os candidatos, o download, o laudo e a linha do tempo.
+# tr: تعرض التفاصيل المرشحين والتنزيل والتقرير والخط الزمني.
+t-ad06b84e = تعرض التفاصيل المرشحين والتنزيل والتقرير والخط الزمني.
+
+# pt: O que passa por toda a esteira aparece aqui.
+# tr: ما يمر عبر خط المعالجة كله يظهر هنا.
+t-1334175f = ما يمر عبر خط المعالجة كله يظهر هنا.
+
+# pt: Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.
+# tr: الطلبات محفوظة. عند التشغيل، يستأنف ما توقف ويتابع تلقائيًا.
+t-bb79837a = الطلبات محفوظة. عند التشغيل، يستأنف ما توقف ويتابع تلقائيًا.
+
+# pt: Para a wishlist
+# tr: إلى wishlist
+t-8c9b88cf = إلى wishlist
+
+# pt: Revisão de metadados · {a0}
+# tr: مراجعة البيانات الوصفية · {a0}
+t-8e538a2e = مراجعة البيانات الوصفية · { $a0 }
+
+# pt: Sem eventos ainda.
+# tr: لا أحداث بعد.
+t-0dc98b81 = لا أحداث بعد.
+
+# pt: Tentar de novo
+# tr: إعادة المحاولة
+t-3e4ea7be = إعادة المحاولة
+
+# pt: Tirar do celular
+# tr: إزالة من الهاتف
+t-e19ac28a = إزالة من الهاتف
+
+# pt: Trabalhando
+# tr: قيد العمل
+t-bb763529 = قيد العمل
+
+# pt: Trocar fonte
+# tr: تغيير المصدر
+t-8b09a21e = تغيير المصدر
+
+# pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
+# tr: كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
+t-fce2acf5 = كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
+
+# pt: corte em {a0_f} kHz
+# tr: قطع عند {a0_f} kHz
+t-76c7e569 = قطع عند { $a0_f } kHz
+
+# pt: já tenho
+# tr: لديّ بالفعل
+t-757549ab = لديّ بالفعل
+
+# pt: média
+# tr: متوسط
+t-fc3c9332 = متوسط
+
+# pt: pedido
+# tr: طلب
+t-141d6094 = طلب
+
+# pt: pedidos
+# tr: طلبات
+t-913f8ba5 = طلبات
+
+# pt: tentativa
+# tr: محاولة
+t-291a4b55 = محاولة
+
+# pt: tentativas
+# tr: محاولات
+t-da644cd2 = محاولات
+
+# pt: {a0_f}% de certeza
+# tr: يقين {a0_f}%
+t-0835d413 = يقين { $a0_f }%
+
+# pt: {a0} andando
+# tr: {a0} قيد التنفيذ
+t-d2032dfd = { $a0 } قيد التنفيذ
+
+# pt: {a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular (vão para a lixeira por 30 dias).
+# tr: اختفى {a0} من المجموعة دفعة واحدة. أكّد لإزالة النسخ من الهاتف (تذهب إلى سلة المهملات لمدة 30 يومًا).
+t-781d49de = اختفى { $a0 } من المجموعة دفعة واحدة. أكّد لإزالة النسخ من الهاتف (تذهب إلى سلة المهملات لمدة 30 يومًا).
+
+# pt: {a0}/{a1} faixas
+# tr: {a0}/{a1} أغنية
+t-eed181eb = { $a0 }/{ $a1 } أغنية
+
+# pt: {esperando} esperando você
+# tr: {esperando} في انتظارك
+t-bd94470e = { $esperando } في انتظارك
+
+# pt: Adicionar da biblioteca
+# tr: إضافة من المكتبة
+t-c7515538 = إضافة من المكتبة
+
+# pt: Artistas da sua coleção
+# tr: فنانو مجموعتك
+t-75072678 = فنانو مجموعتك
+
+# pt: Artistas que você mais ouve
+# tr: الفنانون الذين تستمع إليهم أكثر
+t-6363c589 = الفنانون الذين تستمع إليهم أكثر
+
+# pt: Avançar
+# tr: تقديم
+t-75739e54 = تقديم
+
+# pt: Boa noite
+# tr: مساء الخير
+t-dc7d396c = مساء الخير
+
+# pt: Boa tarde
+# tr: طاب يومك
+t-e9caca61 = طاب يومك
+
+# pt: Bom dia
+# tr: صباح الخير
+t-77973a27 = صباح الخير
+
+# pt: Chegaram há pouco
+# tr: وصلت للتو
+t-56a4ce51 = وصلت للتو
+
+# pt: Continue de onde parou
+# tr: تابع من حيث توقفت
+t-a873fe54 = تابع من حيث توقفت
+
+# pt: Continue de onde parou, ou escolha outra coisa.
+# tr: تابع من حيث توقفت، أو اختر شيئًا آخر.
+t-70ab2a55 = تابع من حيث توقفت، أو اختر شيئًا آخر.
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Da sua playlist
+# tr: من قائمة تشغيلك
+t-992f235d = من قائمة تشغيلك
+
+# pt: Descer
+# tr: نقل للأسفل
+t-a441b637 = نقل للأسفل
+
+# pt: Do seu gênero favorito, os que menos tocaram
+# tr: من نوعك المفضل، الأقل تشغيلًا
+t-a2c93627 = من نوعك المفضل، الأقل تشغيلًا
+
+# pt: Mostrar no Início
+# tr: إظهار في الرئيسية
+t-dc0629e2 = إظهار في الرئيسية
+
+# pt: Mude a ordem com as setas, esconda o que não quer ver e adicione da sua biblioteca.
+# tr: غيّر الترتيب بالأسهم، وأخفِ ما لا تريد رؤيته، وأضف من مكتبتك.
+t-c2f34332 = غيّر الترتيب بالأسهم، وأخفِ ما لا تريد رؤيته، وأضف من مكتبتك.
+
+# pt: Na coleção, mas quase nunca tocados · muda a cada dia
+# tr: في المجموعة، لكن نادرًا ما شُغّلت · يتغير كل يوم
+t-a250a9a4 = في المجموعة، لكن نادرًا ما شُغّلت · يتغير كل يوم
+
+# pt: O que tocou há pouco, o que você mais ouve e o que está esquecido.
+# tr: ما شُغّل مؤخرًا، وما تستمع إليه أكثر، وما نُسي.
+t-3c1fb5e2 = ما شُغّل مؤخرًا، وما تستمع إليه أكثر، وما نُسي.
+
+# pt: Opções da seção
+# tr: خيارات القسم
+t-6ae7e5ca = خيارات القسم
+
+# pt: Para redescobrir
+# tr: لإعادة اكتشافه
+t-2d64cef9 = لإعادة اكتشافه
+
+# pt: Personalizar
+# tr: تخصيص
+t-d1918071 = تخصيص
+
+# pt: Playlist inteligente
+# tr: قائمة تشغيل ذكية
+t-39798a1f = قائمة تشغيل ذكية
+
+# pt: Playlist · {a0}
+# tr: قائمة تشغيل · {a0}
+t-4fff03c9 = قائمة تشغيل · { $a0 }
+
+# pt: Porque você ouve {nome}
+# tr: لأنك تستمع إلى {nome}
+t-8228709a = لأنك تستمع إلى { $nome }
+
+# pt: Pronto
+# tr: تم
+t-250df077 = تم
+
+# pt: Seus mais tocados
+# tr: الأكثر تشغيلًا لديك
+t-b26c6ec4 = الأكثر تشغيلًا لديك
+
+# pt: Sua coleção
+# tr: مجموعتك
+t-4e5dba2a = مجموعتك
+
+# pt: Suas playlists
+# tr: قوائم تشغيلك
+t-f60eaaa6 = قوائم تشغيلك
+
+# pt: Subir
+# tr: نقل للأعلى
+t-362e39d2 = نقل للأعلى
+
+# pt: Tocadas há pouco
+# tr: شُغّلت مؤخرًا
+t-74d88b42 = شُغّلت مؤخرًا
+
+# pt: Tocar tudo no aleatório
+# tr: تشغيل كل شيء عشوائيًا
+t-a01e6266 = تشغيل كل شيء عشوائيًا
+
+# pt: busca qualquer coisa
+# tr: ابحث عن أي شيء
+t-c7cfc270 = ابحث عن أي شيء
+
+# pt: horas de música
+# tr: ساعات من الموسيقى
+t-a7b2b9cb = ساعات من الموسيقى
+
+# pt: no disco
+# tr: على القرص
+t-715dfa84 = على القرص
+
+# pt: Álbuns que você ouviu
+# tr: ألبومات استمعت إليها
+t-52847bad = ألبومات استمعت إليها
+
+# pt: Abrir a Biblioteca em tela cheia
+# tr: فتح المكتبة بملء الشاشة
+t-076a6432 = فتح المكتبة بملء الشاشة
+
+# pt: Abrir em nova aba
+# tr: فتح في علامة تبويب جديدة
+t-14f5f2ed = فتح في علامة تبويب جديدة
+
+# pt: Arraste para cá para fixar
+# tr: اسحب إلى هنا للتثبيت
+t-7b7bb400 = اسحب إلى هنا للتثبيت
+
+# pt: As faixas que você amou
+# tr: الأغاني التي أحببتها
+t-3f2a313b = الأغاني التي أحببتها
+
+# pt: Desafixar
+# tr: إلغاء التثبيت
+t-a483e83e = إلغاء التثبيت
+
+# pt: Fixados
+# tr: المثبّتة
+t-925e392f = المثبّتة
+
+# pt: Fixar na Biblioteca
+# tr: تثبيت في المكتبة
+t-12e9fe14 = تثبيت في المكتبة
+
+# pt: Gênero · {a0}
+# tr: نوع · {a0}
+t-eebede2f = نوع · { $a0 }
+
+# pt: Lista inteligente
+# tr: قائمة ذكية
+t-56ed3f34 = قائمة ذكية
+
+# pt: Nada aqui ainda
+# tr: لا شيء هنا بعد
+t-558fc5de = لا شيء هنا بعد
+
+# pt: Nenhuma playlist ainda
+# tr: لا توجد قوائم تشغيل بعد
+t-f666105c = لا توجد قوائم تشغيل بعد
+
+# pt: Pasta {nome}
+# tr: المجلد {nome}
+t-2d046757 = المجلد { $nome }
+
+# pt: Playlist
+# tr: قائمة تشغيل
+t-26eb1f8b = قائمة تشغيل
+
+# pt: Sua biblioteca
+# tr: مكتبتك
+t-8810413c = مكتبتك
+
+# pt: Álbum · {a0}
+# tr: ألبوم · {a0}
+t-99707263 = ألبوم · { $a0 }
+
+# pt: Formato barra
+# tr: نمط الشريط
+t-54bf035b = نمط الشريط
+
+# pt: Formato capa
+# tr: نمط الغلاف
+t-5b47efee = نمط الغلاف
+
+# pt: Posição travada
+# tr: الموضع مثبّت
+t-b6f4c6da = الموضع مثبّت
+
+# pt: Sempre por cima (desligado)
+# tr: دائمًا في الأعلى (متوقف)
+t-b6b8c213 = دائمًا في الأعلى (متوقف)
+
+# pt: Sempre por cima (ligado)
+# tr: دائمًا في الأعلى (مفعّل)
+t-f16b4ab3 = دائمًا في الأعلى (مفعّل)
+
+# pt: Voltar à janela completa
+# tr: العودة إلى النافذة الكاملة
+t-cd8f4932 = العودة إلى النافذة الكاملة
+
+# pt: Arquivo
+# tr: الملف
+t-e7d400cc = الملف
+
+# pt: CHEGOU POR ÚLTIMO
+# tr: آخر ما وصل
+t-70b7bbe3 = آخر ما وصل
+
+# pt: Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo.
+# tr: يظهر المؤلف والمنتج وسائر المساهمين عندما يكونون في وسوم الملف.
+t-f916b2ae = يظهر المؤلف والمنتج وسائر المساهمين عندما يكونون في وسوم الملف.
+
+# pt: De onde veio
+# tr: من أين جاء
+t-b1e967dd = من أين جاء
+
+# pt: Esc limpa
+# tr: Esc للمسح
+t-b3ea6077 = Esc للمسح
+
+# pt: Escondida
+# tr: مخفية
+t-380078b7 = مخفية
+
+# pt: FAIXA
+# tr: أغنية
+t-b22610d0 = أغنية
+
+# pt: Faixa
+# tr: الأغنية
+t-5dbc5750 = الأغنية
+
+# pt: Intérpretes
+# tr: المؤدّون
+t-537ae227 = المؤدّون
+
+# pt: Letra: LRCLIB
+# tr: الكلمات: LRCLIB
+t-e5b0c99b = الكلمات: LRCLIB
+
+# pt: Letra: do arquivo
+# tr: الكلمات: من الملف
+t-198f49df = الكلمات: من الملف
+
+# pt: Limpar
+# tr: مسح
+t-d06c222c = مسح
+
+# pt: Nada aqui.
+# tr: لا شيء هنا.
+t-b58c8c99 = لا شيء هنا.
+
+# pt: Nada de {nome} com “{busca}”.
+# tr: لا شيء من {nome} بخصوص «{busca}».
+t-3840a93f = لا شيء من { $nome } بخصوص «{ $busca }».
+
+# pt: Nada parecido na coleção.
+# tr: لا شيء مشابه في المجموعة.
+t-672c6e99 = لا شيء مشابه في المجموعة.
+
+# pt: O QUE VOCÊ MAIS TOCA
+# tr: ما تشغّله أكثر
+t-83ff95b5 = ما تشغّله أكثر
+
+# pt: Ocultar
+# tr: إخفاء
+t-9831da1d = إخفاء
+
+# pt: Playlist e mais…
+# tr: قائمة تشغيل والمزيد…
+t-2e164bf2 = قائمة تشغيل والمزيد…
+
+# pt: Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar.
+# tr: ضع ملف .lrc بجانب الملف، أو دع التطبيق ينزّل من LRCLIB عند تشغيل الأغنية.
+t-b703bb50 = ضع ملف .lrc بجانب الملف، أو دع التطبيق ينزّل من LRCLIB عند تشغيل الأغنية.
+
+# pt: Pôr na fila
+# tr: إضافة إلى قائمة الانتظار
+t-0c8ec247 = إضافة إلى قائمة الانتظار
+
+# pt: Rádio
+# tr: راديو
+t-8932b71f = راديو
+
+# pt: Sem biografia ainda. Ligue os serviços em Configurações › Serviços para baixar.
+# tr: لا توجد سيرة ذاتية بعد. فعّل الخدمات من الإعدادات › الخدمات للتنزيل.
+t-a1266fd8 = لا توجد سيرة ذاتية بعد. فعّل الخدمات من الإعدادات › الخدمات للتنزيل.
+
+# pt: Sem letra
+# tr: بلا كلمات
+t-692a0964 = بلا كلمات
+
+# pt: Suas mais tocadas
+# tr: الأكثر تشغيلًا لديك
+t-baccc7d2 = الأكثر تشغيلًا لديك
+
+# pt: Tocar em seguida
+# tr: تشغيل تاليًا
+t-9e3f58ac = تشغيل تاليًا
+
+# pt: vez
+# tr: مرة
+t-8a30751a = مرة
+
+# pt: vezes
+# tr: مرات
+t-3bdc3aba = مرات
+
+# pt: {a0} (disco {a1})
+# tr: {a0} (القرص {a1})
+t-9c8f9639 = { $a0 } (القرص { $a1 })
+
+# pt: {a0} selecionadas
+# tr: تم تحديد {a0}
+t-0e1d6d65 = تم تحديد { $a0 }
+
+# pt: 1 estrela (clique nela de novo para tirar)
+# tr: نجمة واحدة (انقر عليها مجددًا للإزالة)
+t-95c071d1 = نجمة واحدة (انقر عليها مجددًا للإزالة)
+
+# pt: 4 faixas
+# tr: 4 أغانٍ
+t-303330a5 = 4 أغانٍ
+
+# pt: A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).
+# tr: تحتوي المجموعة بالفعل على كل ألبومات الاستوديو لـ{artista} (حسب MusicBrainz).
+t-b8b5b716 = تحتوي المجموعة بالفعل على كل ألبومات الاستوديو لـ{ $artista } (حسب MusicBrainz).
+
+# pt: A esteira está desligada ou o Soulseek desconectado: Buscar abre a busca do Soulseek.
+# tr: خط المعالجة متوقف أو Soulseek غير متصل: «بحث» يفتح بحث Soulseek.
+t-33eacca2 = خط المعالجة متوقف أو Soulseek غير متصل: «بحث» يفتح بحث Soulseek.
+
+# pt: Adicionar regra
+# tr: إضافة قاعدة
+t-b85a9bb6 = إضافة قاعدة
+
+# pt: Afrouxe uma regra ou troque “todas” por “qualquer uma”.
+# tr: خفّف قاعدة أو بدّل «الكل» بـ«أيٍّ منها».
+t-ec58f11e = خفّف قاعدة أو بدّل «الكل» بـ«أيٍّ منها».
+
+# pt: Agora: {a0} · {a1}
+# tr: الآن: {a0} · {a1}
+t-5e6d867d = الآن: { $a0 } · { $a1 }
+
+# pt: Apagar pasta…
+# tr: حذف المجلد…
+t-4091d78c = حذف المجلد…
+
+# pt: Apagar…
+# tr: حذف…
+t-168a3a55 = حذف…
+
+# pt: Arquivos que saíram da coleção (movidos ou apagados)
+# tr: ملفات غادرت المجموعة (نُقلت أو حُذفت)
+t-d033a00b = ملفات غادرت المجموعة (نُقلت أو حُذفت)
+
+# pt: COMEÇAR DE UM MODELO
+# tr: ابدأ من قالب
+t-8f8de377 = ابدأ من قالب
+
+# pt: Clique com o botão direito numa faixa ou num álbum e escolha “Adicionar à playlist”.
+# tr: انقر بالزر الأيمن على أغنية أو ألبوم واختر «إضافة إلى قائمة تشغيل».
+t-444f9082 = انقر بالزر الأيمن على أغنية أو ألبوم واختر «إضافة إلى قائمة تشغيل».
+
+# pt: Complete as regras para ver a prévia
+# tr: أكمل القواعد لرؤية المعاينة
+t-93a476e4 = أكمل القواعد لرؤية المعاينة
+
+# pt: Consultando o MusicBrainz…
+# tr: جارٍ الاستعلام من MusicBrainz…
+t-c614afff = جارٍ الاستعلام من MusicBrainz…
+
+# pt: Crescente
+# tr: تصاعدي
+t-0cfd666d = تصاعدي
+
+# pt: Criar ou importar
+# tr: إنشاء أو استيراد
+t-67aa06d6 = إنشاء أو استيراد
+
+# pt: Criar playlist
+# tr: إنشاء قائمة تشغيل
+t-72fea9e2 = إنشاء قائمة تشغيل
+
+# pt: DURAÇÃO
+# tr: المدة
+t-e904a454 = المدة
+
+# pt: Decrescente
+# tr: تنازلي
+t-41c2e990 = تنازلي
+
+# pt: Dummy
+# tr: Dummy
+t-5e27297b = Dummy
+
+# pt: Duplicar
+# tr: تكرار
+t-60a546b1 = تكرار
+
+# pt: ESTRELAS
+# tr: النجوم
+t-8d2f3372 = النجوم
+
+# pt: Editar lista inteligente
+# tr: تعديل القائمة الذكية
+t-99a1bf05 = تعديل القائمة الذكية
+
+# pt: Editar regras
+# tr: تعديل القواعد
+t-fae3fd8a = تعديل القواعد
+
+# pt: Editar regras…
+# tr: تعديل القواعد…
+t-2b2e618a = تعديل القواعد…
+
+# pt: Entendi
+# tr: فهمت
+t-e077616a = فهمت
+
+# pt: Escolha uma playlist à esquerda.
+# tr: اختر قائمة تشغيل من اليسار.
+t-de603032 = اختر قائمة تشغيل من اليسار.
+
+# pt: Esta playlist está vazia
+# tr: قائمة التشغيل هذه فارغة
+t-53f578eb = قائمة التشغيل هذه فارغة
+
+# pt: Exportar
+# tr: تصدير
+t-af3c240c = تصدير
+
+# pt: Exportar {a0}
+# tr: تصدير {a0}
+t-fb75d413 = تصدير { $a0 }
+
+# pt: Faixas que casam com
+# tr: الأغاني التي تطابق
+t-b3271972 = الأغاني التي تطابق
+
+# pt: Fechar
+# tr: إغلاق
+t-7a900460 = إغلاق
+
+# pt: Importar playlist…
+# tr: استيراد قائمة تشغيل…
+t-82ccadd5 = استيراد قائمة تشغيل…
+
+# pt: Inteligente · {a0}
+# tr: ذكية · {a0}
+t-d59d5371 = ذكية · { $a0 }
+
+# pt: Ir para Faixas
+# tr: الانتقال إلى الأغاني
+t-1fb04158 = الانتقال إلى الأغاني
+
+# pt: LISTA INTELIGENTE
+# tr: قائمة ذكية
+t-8d64ef94 = قائمة ذكية
+
+# pt: Legião Urbana - Tempo Perdido
+# tr: Legião Urbana - Tempo Perdido
+t-3352a3a5 = Legião Urbana - Tempo Perdido
+
+# pt: Limitar a
+# tr: الحد بـ
+t-3e455b6c = الحد بـ
+
+# pt: MODELOS DE LISTA INTELIGENTE
+# tr: قوالب القوائم الذكية
+t-2483f684 = قوالب القوائم الذكية
+
+# pt: Mais de um minuto
+# tr: أكثر من دقيقة
+t-c05f1c5a = أكثر من دقيقة
+
+# pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
+# tr: ابنِ قائمة يدويًا، أو دع قائمة ذكية تُبنى تلقائيًا من القواعد، أو أحضر ما لديك بصيغة M3U8 أو XSPF أو CSV أو JSON أو نص.
+t-6fa67e10 = ابنِ قائمة يدويًا، أو دع قائمة ذكية تُبنى تلقائيًا من القواعد، أو أحضر ما لديك بصيغة M3U8 أو XSPF أو CSV أو JSON أو نص.
+
+# pt: Mover para a raiz
+# tr: نقل إلى الجذر
+t-323ff023 = نقل إلى الجذر
+
+# pt: Mover para “{a0}”
+# tr: نقل إلى «{a0}»
+t-59e45dae = نقل إلى «{ $a0 }»
+
+# pt: Nada para tocar nesta playlist ainda
+# tr: لا شيء لتشغيله في قائمة التشغيل هذه بعد
+t-780ff338 = لا شيء لتشغيله في قائمة التشغيل هذه بعد
+
+# pt: Nenhuma faixa casa com as regras
+# tr: لا توجد أغانٍ تطابق القواعد
+t-bc34f3ed = لا توجد أغانٍ تطابق القواعد
+
+# pt: Nova lista inteligente aqui
+# tr: قائمة ذكية جديدة هنا
+t-b4b397dc = قائمة ذكية جديدة هنا
+
+# pt: Nova pasta dentro
+# tr: مجلد جديد بداخله
+t-c75209be = مجلد جديد بداخله
+
+# pt: Nova playlist aqui
+# tr: قائمة تشغيل جديدة هنا
+t-15180d89 = قائمة تشغيل جديدة هنا
+
+# pt: Não encontrada na coleção
+# tr: غير موجودة في المجموعة
+t-d3d58444 = غير موجودة في المجموعة
+
+# pt: O MusicBrainz não respondeu: {e}
+# tr: لم يستجب MusicBrainz: {e}
+t-3063fbd8 = لم يستجب MusicBrainz: { $e }
+
+# pt: Ordenar por
+# tr: الترتيب حسب
+t-26578e31 = الترتيب حسب
+
+# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
+# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
+t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
+
+# pt: PLAYLIST
+# tr: قائمة تشغيل
+t-5351826b = قائمة تشغيل
+
+# pt: Para a estrada
+# tr: للطريق
+t-fa45ff46 = للطريق
+
+# pt: Pedido
+# tr: تم الطلب
+t-017a30b4 = تم الطلب
+
+# pt: Pedir
+# tr: طلب
+t-619b6f35 = طلب
+
+# pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
+# tr: «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
+t-a55a6d49 = «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
+
+# pt: Playlist dinâmica
+# tr: قائمة تشغيل ديناميكية
+t-2d5a9c23 = قائمة تشغيل ديناميكية
+
+# pt: Renomear…
+# tr: إعادة تسمية…
+t-ed7efd3e = إعادة تسمية…
+
+# pt: Rock nacional
+# tr: روك برازيلي
+t-57d1e131 = روك برازيلي
+
+# pt: Sem estrelas: clique para dar
+# tr: بلا نجوم: انقر للتقييم
+t-32fc7887 = بلا نجوم: انقر للتقييم
+
+# pt: Sim
+# tr: نعم
+t-3fbc5034 = نعم
+
+# pt: Sortear outra ordem
+# tr: ترتيب عشوائي آخر
+t-2a389da7 = ترتيب عشوائي آخر
+
+# pt: Third
+# tr: Third
+t-1230b6de = Third
+
+# pt: Tirar da playlist
+# tr: إزالة من قائمة التشغيل
+t-cbb57864 = إزالة من قائمة التشغيل
+
+# pt: Tirar desta playlist
+# tr: إزالة من قائمة التشغيل هذه
+t-41b2c31a = إزالة من قائمة التشغيل هذه
+
+# pt: Tirar do “amei”
+# tr: إزالة من المفضلة
+t-ab436f0f = إزالة من المفضلة
+
+# pt: Tirar esta regra
+# tr: إزالة هذه القاعدة
+t-c91dff29 = إزالة هذه القاعدة
+
+# pt: Tirar todas as não encontradas…
+# tr: إزالة كل غير الموجودة…
+t-65979fb9 = إزالة كل غير الموجودة…
+
+# pt: Titãs - Epitáfio
+# tr: Titãs - Epitáfio
+t-1c969a74 = Titãs - Epitáfio
+
+# pt: Todas
+# tr: الكل
+t-ddc067a0 = الكل
+
+# pt: Todas as faixas
+# tr: كل الأغاني
+t-52df57c8 = كل الأغاني
+
+# pt: TÍTULO
+# tr: العنوان
+t-99446055 = العنوان
+
+# pt: Uma lista inteligente nova: estas regras mais o filtro
+# tr: قائمة ذكية جديدة: هذه القواعد مع التصفية
+t-be6a79b8 = قائمة ذكية جديدة: هذه القواعد مع التصفية
+
+# pt: achei aquela prensagem japonesa que você procurava
+# tr: وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
+t-07ce1c1e = وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
+
+# pt: até {a0} {a1}
+# tr: حتى {a0} {a1}
+t-7c09810f = حتى { $a0 } { $a1 }
+
+# pt: das regras:
+# tr: من القواعد:
+t-a417e6bd = من القواعد:
+
+# pt: decrescente
+# tr: تنازلي
+t-5ec59cf0 = تنازلي
+
+# pt: e
+# tr: و
+t-e00c22e0 = و
+
+# pt: não
+# tr: لا
+t-7c7572e0 = لا
+
+# pt: ordem: {ordem}{desc}
+# tr: الترتيب: {ordem}{desc}
+t-073c76b6 = الترتيب: { $ordem }{ $desc }
+
+# pt: ou
+# tr: أو
+t-5c3427f1 = أو
+
+# pt: qualquer uma
+# tr: أيٌّ منها
+t-0a9113d2 = أيٌّ منها
+
+# pt: sem {campo}
+# tr: بدون {campo}
+t-0384a310 = بدون { $campo }
+
+# pt: {a0} não {a1} · tirar
+# tr: {a0} لا {a1} · إزالة
+t-a290fee2 = { $a0 } لا { $a1 } · إزالة
+
+# pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
+# tr: {a0} {a1} في المجموعة. {a2} لا: أُنشئت قائمة التشغيل بدونها.
+t-4ec52d2c = { $a0 } { $a1 } في المجموعة. { $a2 } لا: أُنشئت قائمة التشغيل بدونها.
+
+# pt: {n} estrelas (clique na última de novo para tirar)
+# tr: {n} نجوم (انقر على الأخيرة مجددًا للإزالة)
+t-b443da18 = { $n } نجوم (انقر على الأخيرة مجددًا للإزالة)
+
+# pt: Álbuns que faltam de {artista}
+# tr: ألبومات {artista} الناقصة
+t-cb3d1cb6 = ألبومات { $artista } الناقصة
+
+# pt: “{nome}” importada
+# tr: تم استيراد «{nome}»
+t-f40cab2c = تم استيراد «{ $nome }»
+
+# pt:  · {a0} na fila
+# tr:  · {a0} في قائمة الانتظار
+t-eb31c332 = {""} · { $a0 } في قائمة الانتظار
+
+# pt: Abrir a página de novo
+# tr: فتح الصفحة مجددًا
+t-0cc369e8 = فتح الصفحة مجددًا
+
+# pt: Autorize o Audiophile no navegador. A sua senha fica só no Last.fm.
+# tr: امنح Audiophile الإذن في المتصفح. تبقى كلمة مرورك لدى Last.fm فقط.
+t-4329fcae = امنح Audiophile الإذن في المتصفح. تبقى كلمة مرورك لدى Last.fm فقط.
+
+# pt: CONTAS
+# tr: الحسابات
+t-4f0bb9f5 = الحسابات
+
+# pt: Capa no ícone da barra de tarefas
+# tr: الغلاف على أيقونة شريط المهام
+t-52bffc7a = الغلاف على أيقونة شريط المهام
+
+# pt: Chave da API
+# tr: مفتاح API
+t-3d8f5573 = مفتاح API
+
+# pt: Cole aqui a chave e o segredo que aparecem na página.
+# tr: الصق هنا المفتاح والسر الظاهرين في الصفحة.
+t-d8316440 = الصق هنا المفتاح والسر الظاهرين في الصفحة.
+
+# pt: Conectado como {a0}{fila}
+# tr: متصل باسم {a0}{fila}
+t-e5fecfb6 = متصل باسم { $a0 }{ $fila }
+
+# pt: Conectar
+# tr: اتصال
+t-b3212762 = اتصال
+
+# pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
+# tr: انسخ «Application ID» والصقه هنا. يجب أن يكون Discord مفتوحًا على هذا الكمبيوتر.
+t-c92e617b = انسخ «Application ID» والصقه هنا. يجب أن يكون Discord مفتوحًا على هذا الكمبيوتر.
+
+# pt: Copie o “User token” e cole aqui.
+# tr: انسخ «User token» والصقه هنا.
+t-b06a6757 = انسخ «User token» والصقه هنا.
+
+# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
+# tr: Cover Art Archive · الألبومات التي لها معرّف MusicBrainz فقط
+t-a1c2b5c1 = Cover Art Archive · الألبومات التي لها معرّف MusicBrainz فقط
+
+# pt: Criar chave
+# tr: إنشاء مفتاح
+t-e2c66f83 = إنشاء مفتاح
+
+# pt: Crie um aplicativo no Discord Developer Portal com o nome Audiophile (é o nome que aparece em “Ouvindo”).
+# tr: أنشئ تطبيقًا في Discord Developer Portal باسم Audiophile (وهو الاسم الذي يظهر في «يستمع إلى»).
+t-1d0b693e = أنشئ تطبيقًا في Discord Developer Portal باسم Audiophile (وهو الاسم الذي يظهر في «يستمع إلى»).
+
+# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
+# tr: أنشئ مفتاح API في Last.fm (مجانًا؛ في «Application name» ضع Audiophile).
+t-dff23fea = أنشئ مفتاح API في Last.fm (مجانًا؛ في «Application name» ضع Audiophile).
+
+# pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
+# tr: في الخلفية · على الكمبيوتر فقط
+t-8591d767 = في الخلفية · على الكمبيوتر فقط
+
+# pt: Entre no ListenBrainz e abra as configurações.
+# tr: سجّل الدخول إلى ListenBrainz وافتح الإعدادات.
+t-29a0fc82 = سجّل الدخول إلى ListenBrainz وافتح الإعدادات.
+
+# pt: Escutas num serviço aberto, da MetaBrainz
+# tr: سجل الاستماع على خدمة مفتوحة، من MetaBrainz
+t-52fb443a = سجل الاستماع على خدمة مفتوحة، من MetaBrainz
+
+# pt: Esperando você autorizar
+# tr: في انتظار موافقتك
+t-878e4c54 = في انتظار موافقتك
+
+# pt: Falta entrar de novo
+# tr: يلزم تسجيل الدخول مجددًا
+t-c66d685a = يلزم تسجيل الدخول مجددًا
+
+# pt: ID do aplicativo
+# tr: معرّف التطبيق
+t-612d0825 = معرّف التطبيق
+
+# pt: LRCLIB · só para as faixas sem letra
+# tr: LRCLIB · للأغاني بلا كلمات فقط
+t-1f555242 = LRCLIB · للأغاني بلا كلمات فقط
+
+# pt: LRCLIB · {a0} baixadas até agora
+# tr: LRCLIB · تم تنزيل {a0} حتى الآن
+t-048e6917 = LRCLIB · تم تنزيل { $a0 } حتى الآن
+
+# pt: Ligado; aparece quando algo tocar
+# tr: مفعّل؛ يظهر عند تشغيل شيء
+t-3437d17f = مفعّل؛ يظهر عند تشغيل شيء
+
+# pt: Mostrando o que está tocando
+# tr: يعرض ما يُشغَّل
+t-5c34212e = يعرض ما يُشغَّل
+
+# pt: Mostrar no Discord
+# tr: العرض على Discord
+t-057a745e = العرض على Discord
+
+# pt: MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)
+# tr: MusicBrainz · التاريخ وشركة الإنتاج والنوع، من المعرّف في الوسوم (Picard)
+t-acbcf635 = MusicBrainz · التاريخ وشركة الإنتاج والنوع، من المعرّف في الوسوم (Picard)
+
+# pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
+# tr: في صفحة Last.fm التي فُتحت في المتصفح، انقر «Yes, allow access». تتابع هذه النافذة تلقائيًا.
+t-6a385032 = في صفحة Last.fm التي فُتحت في المتصفح، انقر «Yes, allow access». تتابع هذه النافذة تلقائيًا.
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
+t-16afe436 = تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
+
+# pt: Scrobbling e “amei” no seu perfil
+# tr: Scrobbling و«أعجبني» في ملفك الشخصي
+t-06a431c4 = Scrobbling و«أعجبني» في ملفك الشخصي
+
+# pt: Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.
+# tr: كل شيء اختياري. ما يأتي من الإنترنت يبقى في قاعدة بيانات البرنامج؛ ولا يُكتب شيء في ملفاتك.
+t-eb5b563e = كل شيء اختياري. ما يأتي من الإنترنت يبقى في قاعدة بيانات البرنامج؛ ولا يُكتب شيء في ملفاتك.
+
+# pt: WINDOWS
+# tr: Windows
+t-e2d8628a = Windows
+
+# pt: Wikipédia e Commons · {a0} e {a1}
+# tr: ويكيبيديا وCommons · {a0} و{a1}
+t-9aa3f07f = ويكيبيديا وCommons · { $a0 } و{ $a1 }
+
+# pt: Wikipédia e Wikimedia Commons, pelo MusicBrainz
+# tr: ويكيبيديا وويكيميديا كومنز، عبر MusicBrainz
+t-55715f69 = ويكيبيديا وويكيميديا كومنز، عبر MusicBrainz
+
+# pt: escutas num serviço aberto
+# tr: سجل الاستماع على خدمة مفتوحة
+t-6286190c = سجل الاستماع على خدمة مفتوحة
+
+# pt: foto
+# tr: صورة
+t-2267a297 = صورة
+
+# pt: fotos
+# tr: صور
+t-0d256cec = صور
+
+# pt: resumo
+# tr: نبذة
+t-f53993ac = نبذة
+
+# pt: resumos
+# tr: نبذات
+t-e8a3c80d = نبذات
+
+# pt: scrobbling e “amei” no seu perfil
+# tr: scrobbling و«أعجبني» في ملفك الشخصي
+t-3ae8b5a4 = scrobbling و«أعجبني» في ملفك الشخصي
+
+# pt: {a0} tocar · {a1} próxima · {a2} anterior · {a3} amei · {a4} mostrar
+# tr: {a0} تشغيل · {a1} التالي · {a2} السابق · {a3} أعجبني · {a4} إظهار
+t-80914c84 = { $a0 } تشغيل · { $a1 } التالي · { $a2 } السابق · { $a3 } أعجبني · { $a4 } إظهار
+
+# pt: {atalhos_sub} · já usados por outro programa: {a0}
+# tr: {atalhos_sub} · مستخدمة بالفعل في برنامج آخر: {a0}
+t-b6a43dbc = { $atalhos_sub } · مستخدمة بالفعل في برنامج آخر: { $a0 }
+
+# pt: “Ouvindo” no seu perfil
+# tr: «يستمع إلى» في ملفك الشخصي
+t-6c457ed6 = «يستمع إلى» في ملفك الشخصي
+
+# pt: “Ouvindo” no seu perfil, pelo Discord aberto
+# tr: «يستمع إلى» في ملفك الشخصي، عبر Discord المفتوح
+t-fbbb3aa1 = «يستمع إلى» في ملفك الشخصي، عبر Discord المفتوح
+
+# pt: "lado b"
+# tr: "الوجه الثاني"
+t-bb9bcfa9 = "الوجه الثاني"
+
+# pt: -ao vivo
+# tr: -حي
+t-cdc19cfa = -حي
+
+# pt: A busca não saiu
+# tr: لم يُرسل البحث
+t-342f267f = لم يُرسل البحث
+
+# pt: A busca vai para a rede inteira; as respostas chegam aos poucos, por até um minuto.
+# tr: يذهب البحث إلى الشبكة كلها؛ وتصل الردود تدريجيًا، حتى دقيقة.
+t-2068386b = يذهب البحث إلى الشبكة كلها؛ وتصل الردود تدريجيًا، حتى دقيقة.
+
+# pt: A rede de troca de música, dentro do player.
+# tr: شبكة تبادل الموسيقى، داخل المشغّل.
+t-9ceae5df = شبكة تبادل الموسيقى، داخل المشغّل.
+
+# pt: A senha fica neste computador
+# tr: تبقى كلمة المرور على هذا الكمبيوتر
+t-87c6d10b = تبقى كلمة المرور على هذا الكمبيوتر
+
+# pt: ARQUIVO
+# tr: الملف
+t-834a3c0c = الملف
+
+# pt: Abrindo as pastas
+# tr: جارٍ فتح المجلدات
+t-6810553a = جارٍ فتح المجلدات
+
+# pt: Abrir a pasta
+# tr: فتح المجلد
+t-d37a11cf = فتح المجلد
+
+# pt: Abrir a porta no roteador
+# tr: فتح المنفذ في الموجّه
+t-b2754037 = فتح المنفذ في الموجّه
+
+# pt: Adicionar aos amigos
+# tr: إضافة إلى الأصدقاء
+t-2c9d1a28 = إضافة إلى الأصدقاء
+
+# pt: Ainda não buscado nesta sessão
+# tr: لم يُبحث بعد في هذه الجلسة
+t-e9c6cc42 = لم يُبحث بعد في هذه الجلسة
+
+# pt: Amigos furam a fila
+# tr: الأصدقاء يتجاوزون الطابور
+t-3aac92f5 = الأصدقاء يتجاوزون الطابور
+
+# pt: Arquivos
+# tr: الملفات
+t-b1bd2cad = الملفات
+
+# pt: Arquivos compartilhados
+# tr: الملفات المشاركة
+t-c72906fb = الملفات المشاركة
+
+# pt: Ausente
+# tr: غائب
+t-cb238758 = غائب
+
+# pt: BUSCAS RECENTES
+# tr: عمليات البحث الأخيرة
+t-bbd80d09 = عمليات البحث الأخيرة
+
+# pt: Baixar a pasta
+# tr: تنزيل المجلد
+t-0619635e = تنزيل المجلد
+
+# pt: Baixar a pasta inteira
+# tr: تنزيل المجلد كاملًا
+t-5120ca98 = تنزيل المجلد كاملًا
+
+# pt: Baixar o álbum (a pasta inteira)
+# tr: تنزيل الألبوم (المجلد كاملًا)
+t-b0ac0168 = تنزيل الألبوم (المجلد كاملًا)
+
+# pt: Baixar “{nome}”
+# tr: تنزيل «{nome}»
+t-735447ac = تنزيل «{ $nome }»
+
+# pt: Baixe arquivos ou pastas inteiras na busca ou nos arquivos de um usuário.
+# tr: نزّل ملفات أو مجلدات كاملة من البحث أو من ملفات مستخدم.
+t-13f97c22 = نزّل ملفات أو مجلدات كاملة من البحث أو من ملفات مستخدم.
+
+# pt: Banido
+# tr: محظور
+t-3c00a53c = محظور
+
+# pt: Banir: não baixa mais de você
+# tr: حظر: لا يستطيع التنزيل منك بعد الآن
+t-8e84e8a1 = حظر: لا يستطيع التنزيل منك بعد الآن
+
+# pt: Buscar agora
+# tr: البحث الآن
+t-d1063635 = البحث الآن
+
+# pt: Buscar de novo
+# tr: البحث مجددًا
+t-76075e88 = البحث مجددًا
+
+# pt: Buscar música
+# tr: البحث عن موسيقى
+t-0b52327f = البحث عن موسيقى
+
+# pt: Buscar nos arquivos
+# tr: البحث في الملفات
+t-5f0954c7 = البحث في الملفات
+
+# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
+# tr: يُبحث عن كل عنصر على حدة، عنصر كل {m} دقيقة بالتناوب. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+t-d4f9b4cc = يُبحث عن كل عنصر على حدة، عنصر كل { $m } دقيقة بالتناوب. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+
+# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.
+# tr: يُبحث عن كل عنصر على حدة، عنصرًا في كل مرة، أثناء اتصال Soulseek. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+t-bb6c1d6e = يُبحث عن كل عنصر على حدة، عنصرًا في كل مرة، أثناء اتصال Soulseek. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+
+# pt: Cada usuário responde quando pode; os primeiros resultados costumam chegar em segundos.
+# tr: يرد كل مستخدم عندما يستطيع؛ وتصل أولى النتائج عادةً خلال ثوانٍ.
+t-09d6ad05 = يرد كل مستخدم عندما يستطيع؛ وتصل أولى النتائج عادةً خلال ثوانٍ.
+
+# pt: Cancelar o envio
+# tr: إلغاء الإرسال
+t-ade5397e = إلغاء الإرسال
+
+# pt: Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video.
+# tr: «يحتوي» و«لا يحتوي»: كلمات أو تعبير نمطي. الأرقام: >، >=، <، <=، = و!، عدة منها معًا. الحجم بـ k وm وg (بدون وحدة: MiB). المدة بصيغة m:ss. الدولة: رموز، و!XX تستبعد. النوع: امتدادات أو audio وimage وvideo.
+t-902552be = «يحتوي» و«لا يحتوي»: كلمات أو تعبير نمطي. الأرقام: >، >=، <، <=، = و!، عدة منها معًا. الحجم بـ k وm وg (بدون وحدة: MiB). المدة بصيغة m:ss. الدولة: رموز، و!XX تستبعد. النوع: امتدادات أو audio وimage وvideo.
+
+# pt: Compartilhando {a0} em {a1}
+# tr: مشاركة {a0} في {a1}
+t-c679416f = مشاركة { $a0 } في { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: مشاركة مجلد
+t-ae8e47e7 = مشاركة مجلد
+
+# pt: Compartilhar é o combinado
+# tr: المشاركة هي الاتفاق
+t-b7a21af6 = المشاركة هي الاتفاق
+
+# pt: Concluídos saem sozinhos
+# tr: تُزال المكتملة تلقائيًا
+t-8d6eb2de = تُزال المكتملة تلقائيًا
+
+# pt: Conectado
+# tr: متصل
+t-09fa5f7d = متصل
+
+# pt: Conectado · privilegiado
+# tr: متصل · ذو امتياز
+t-9f045b3f = متصل · ذو امتياز
+
+# pt: Conectar ao abrir o app
+# tr: الاتصال عند فتح التطبيق
+t-1fdc89c4 = الاتصال عند فتح التطبيق
+
+# pt: Conecte ao Soulseek para ver usuários
+# tr: اتصل بـ Soulseek لرؤية المستخدمين
+t-445fcb5e = اتصل بـ Soulseek لرؤية المستخدمين
+
+# pt: Confiáveis
+# tr: الموثوقون
+t-a2372d8b = الموثوقون
+
+# pt: Conta
+# tr: الحساب
+t-011c7b44 = الحساب
+
+# pt: Conversar em particular
+# tr: محادثة خاصة
+t-641ce4a3 = محادثة خاصة
+
+# pt: Deixar de ignorar
+# tr: إلغاء التجاهل
+t-f55dea07 = إلغاء التجاهل
+
+# pt: Desbanir
+# tr: إلغاء الحظر
+t-dab86653 = إلغاء الحظر
+
+# pt: Desconectar
+# tr: قطع الاتصال
+t-880d013c = قطع الاتصال
+
+# pt: Entra no Soulseek sozinho quando o Audiophile abre
+# tr: يسجّل الدخول إلى Soulseek تلقائيًا عند فتح Audiophile
+t-028b1858 = يسجّل الدخول إلى Soulseek تلقائيًا عند فتح Audiophile
+
+# pt: Entrar
+# tr: تسجيل الدخول
+t-135d2dab = تسجيل الدخول
+
+# pt: Entrar no Soulseek
+# tr: تسجيل الدخول إلى Soulseek
+t-605bc389 = تسجيل الدخول إلى Soulseek
+
+# pt: Entre no Soulseek
+# tr: سجّل الدخول إلى Soulseek
+t-61dd763d = سجّل الدخول إلى Soulseek
+
+# pt: Envios ao mesmo tempo
+# tr: عمليات الرفع المتزامنة
+t-948ac3d3 = عمليات الرفع المتزامنة
+
+# pt: Escolha um nome livre e uma senha: o Soulseek cria a conta no primeiro login.
+# tr: اختر اسمًا متاحًا وكلمة مرور: ينشئ Soulseek الحساب عند أول تسجيل دخول.
+t-d9d5367a = اختر اسمًا متاحًا وكلمة مرور: ينشئ Soulseek الحساب عند أول تسجيل دخول.
+
+# pt: Escolha uma pasta
+# tr: اختر مجلدًا
+t-7693467c = اختر مجلدًا
+
+# pt: Escreva o nome de um usuário, ou toque na pasta de um resultado de busca para abrir os arquivos de quem tem.
+# tr: اكتب اسم مستخدم، أو اضغط على مجلد نتيجة بحث لفتح ملفات من يملكه.
+t-51846bbe = اكتب اسم مستخدم، أو اضغط على مجلد نتيجة بحث لفتح ملفات من يملكه.
+
+# pt: Esta pasta não tem arquivos
+# tr: هذا المجلد لا يحتوي على ملفات
+t-db1fe100 = هذا المجلد لا يحتوي على ملفات
+
+# pt: Este usuário não compartilha nenhum arquivo.
+# tr: هذا المستخدم لا يشارك أي ملفات.
+t-0e098774 = هذا المستخدم لا يشارك أي ملفات.
+
+# pt: Falhou; veja em Downloads
+# tr: فشل؛ راجع التنزيلات
+t-7a752972 = فشل؛ راجع التنزيلات
+
+# pt: Fechar esta busca
+# tr: إغلاق هذا البحث
+t-7f2e1b61 = إغلاق هذا البحث
+
+# pt: Ficar ausente
+# tr: التعيين كغائب
+t-5a11d7b5 = التعيين كغائب
+
+# pt: Filtros
+# tr: عوامل التصفية
+t-9b249e18 = عوامل التصفية
+
+# pt: Filtros · {n_av}
+# tr: عوامل التصفية · {n_av}
+t-258248e1 = عوامل التصفية · { $n_av }
+
+# pt: Guardado {a0} · ainda não buscado nesta sessão
+# tr: محفوظ {a0} · لم يُبحث بعد في هذه الجلسة
+t-47af71ad = محفوظ { $a0 } · لم يُبحث بعد في هذه الجلسة
+
+# pt: Guardado {a0} · {a1} na última busca
+# tr: محفوظ {a0} · {a1} في آخر بحث
+t-d883979d = محفوظ { $a0 } · { $a1 } في آخر بحث
+
+# pt: Guardar
+# tr: حفظ
+t-291705dd = حفظ
+
+# pt: Guardar na wishlist: buscada sozinha de tempos em tempos
+# tr: الحفظ في wishlist: يُبحث عنه تلقائيًا من وقت لآخر
+t-effff663 = الحفظ في wishlist: يُبحث عنه تلقائيًا من وقت لآخر
+
+# pt: Guarde o que você procura e não acha: o app busca sozinho e avisa quando aparecer. A estrela numa busca aberta também guarda.
+# tr: احفظ ما تبحث عنه ولا تجده: يبحث التطبيق تلقائيًا وينبّهك عند ظهوره. والنجمة في بحث مفتوح تحفظه أيضًا.
+t-6cf9cfdf = احفظ ما تبحث عنه ولا تجده: يبحث التطبيق تلقائيًا وينبّهك عند ظهوره. والنجمة في بحث مفتوح تحفظه أيضًا.
+
+# pt: Ignorado
+# tr: متجاهَل
+t-2dfb5fda = متجاهَل
+
+# pt: Ignorado e banido
+# tr: متجاهَل ومحظور
+t-1d83efce = متجاهَل ومحظور
+
+# pt: Ignorar: mensagens e buscas dele somem
+# tr: تجاهل: تختفي رسائله وعمليات بحثه
+t-a3c77409 = تجاهل: تختفي رسائله وعمليات بحثه
+
+# pt: Já baixado
+# tr: نُزّل مسبقًا
+t-7231e56f = نُزّل مسبقًا
+
+# pt: Lendo as pastas compartilhadas…
+# tr: جارٍ قراءة المجلدات المشاركة…
+t-b031d77b = جارٍ قراءة المجلدات المشاركة…
+
+# pt: Lendo as pastas…
+# tr: جارٍ قراءة المجلدات…
+t-8ad66f5f = جارٍ قراءة المجلدات…
+
+# pt: Ler de novo
+# tr: القراءة مجددًا
+t-2e9317c5 = القراءة مجددًا
+
+# pt: Limite total
+# tr: الحد الإجمالي
+t-a9d95519 = الحد الإجمالي
+
+# pt: Limpar terminados
+# tr: مسح المنتهية
+t-2891d53e = مسح المنتهية
+
+# pt: Listas grandes demoram; a conexão continua aberta.
+# tr: القوائم الكبيرة تستغرق وقتًا؛ ويبقى الاتصال مفتوحًا.
+t-7c4324b2 = القوائم الكبيرة تستغرق وقتًا؛ ويبقى الاتصال مفتوحًا.
+
+# pt: Mostrar pastas restritas trancadas
+# tr: إظهار المجلدات المقيّدة المقفلة
+t-433eb87b = إظهار المجلدات المقيّدة المقفلة
+
+# pt: NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta
+# tr: NAT-PMP أو UPnP؛ وبدون منفذ مفتوح، لا تتحدث إلا مع من منفذه مفتوح
+t-2ea6ae06 = NAT-PMP أو UPnP؛ وبدون منفذ مفتوح، لا تتحدث إلا مع من منفذه مفتوح
+
+# pt: Nada com esse filtro
+# tr: لا شيء بهذه التصفية
+t-5b25e48c = لا شيء بهذه التصفية
+
+# pt: Nada compartilhado
+# tr: لا شيء مشارَك
+t-209a372c = لا شيء مشارَك
+
+# pt: Nada compartilhado ainda
+# tr: لا شيء مشارَك بعد
+t-5e58d253 = لا شيء مشارَك بعد
+
+# pt: Nada compartilhado ainda; quem compartilha costuma ser atendido primeiro
+# tr: لا شيء مشارَك بعد؛ ومن يشارك يُخدم عادةً أولًا
+t-04f1f5ff = لا شيء مشارَك بعد؛ ومن يشارك يُخدم عادةً أولًا
+
+# pt: Nada na wishlist ainda
+# tr: لا شيء في wishlist بعد
+t-2bfead34 = لا شيء في wishlist بعد
+
+# pt: Nada terminado para limpar
+# tr: لا شيء منتهٍ لمسحه
+t-633cbe39 = لا شيء منتهٍ لمسحه
+
+# pt: Nenhum download
+# tr: لا توجد تنزيلات
+t-94a8f440 = لا توجد تنزيلات
+
+# pt: Nenhuma conta. Um nome livre e uma senha criam a conta no primeiro login.
+# tr: لا يوجد حساب. اسم متاح وكلمة مرور ينشئان الحساب عند أول تسجيل دخول.
+t-633a86c7 = لا يوجد حساب. اسم متاح وكلمة مرور ينشئان الحساب عند أول تسجيل دخول.
+
+# pt: Ninguém baixando de você agora
+# tr: لا أحد ينزّل منك الآن
+t-30bd8e25 = لا أحد ينزّل منك الآن
+
+# pt: Ninguém respondeu
+# tr: لم يرد أحد
+t-2c3099a2 = لم يرد أحد
+
+# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
+# tr: اسم جديد؟ ينشئ Soulseek الحساب عند أول تسجيل دخول. استخدم كلمة مرور خاصة بهذا فقط: تُحفظ على هذا الكمبيوتر.
+t-45cf6b5e = اسم جديد؟ ينشئ Soulseek الحساب عند أول تسجيل دخول. استخدم كلمة مرور خاصة بهذا فقط: تُحفظ على هذا الكمبيوتر.
+
+# pt: Num arquivo à parte, fora da configuração e dos registros.
+# tr: في ملف منفصل، خارج الإعدادات والسجلات.
+t-4a07c634 = في ملف منفصل، خارج الإعدادات والسجلات.
+
+# pt: Não deu para ver os arquivos
+# tr: تعذّر عرض الملفات
+t-edf33b7b = تعذّر عرض الملفات
+
+# pt: Os arquivos dela aparecem aqui.
+# tr: تظهر ملفاتها هنا.
+t-21f6017b = تظهر ملفاتها هنا.
+
+# pt: Os arquivos ficam na pasta; só a lista fica mais curta
+# tr: تبقى الملفات في المجلد؛ وتقصر القائمة فقط
+t-6a9184f1 = تبقى الملفات في المجلد؛ وتقصر القائمة فقط
+
+# pt: Os números aparecem quando o Soulseek liga
+# tr: تظهر الأرقام عند اتصال Soulseek
+t-2f1d40cd = تظهر الأرقام عند اتصال Soulseek
+
+# pt: Os resultados continuam aqui; afrouxe o filtro ou desligue as fichas.
+# tr: النتائج ما زالت هنا؛ خفّف التصفية أو أوقف العلامات.
+t-c5db5b8b = النتائج ما زالت هنا؛ خفّف التصفية أو أوقف العلامات.
+
+# pt: Outra pasta para todos verem
+# tr: مجلد آخر ليراه الجميع
+t-04583827 = مجلد آخر ليراه الجميع
+
+# pt: Outros encontram seus arquivos quando buscam
+# tr: يجد الآخرون ملفاتك عندما يبحثون
+t-3b05b741 = يجد الآخرون ملفاتك عندما يبحثون
+
+# pt: Parar de compartilhar
+# tr: إيقاف المشاركة
+t-d0cc202e = إيقاف المشاركة
+
+# pt: Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado.
+# tr: مجلد مقيّد: لا يشاركه المستخدم إلا مع الأصدقاء؛ وقد يُرفض الطلب.
+t-d645488f = مجلد مقيّد: لا يشاركه المستخدم إلا مع الأصدقاء؛ وقد يُرفض الطلب.
+
+# pt: Pasta sem arquivos
+# tr: مجلد بلا ملفات
+t-338941d5 = مجلد بلا ملفات
+
+# pt: Pausar tudo
+# tr: إيقاف الكل مؤقتًا
+t-d52a6991 = إيقاف الكل مؤقتًا
+
+# pt: Pedidos de amigos são atendidos antes
+# tr: تُخدم طلبات الأصدقاء أولًا
+t-7c2d3c88 = تُخدم طلبات الأصدقاء أولًا
+
+# pt: Pedindo a lista de arquivos…
+# tr: جارٍ طلب قائمة الملفات…
+t-c3eaaafb = جارٍ طلب قائمة الملفات…
+
+# pt: Pedindo o perfil…
+# tr: جارٍ طلب الملف الشخصي…
+t-d89ef59b = جارٍ طلب الملف الشخصي…
+
+# pt: Pedir lista e perfil de novo
+# tr: طلب القائمة والملف الشخصي مجددًا
+t-2fc6573c = طلب القائمة والملف الشخصي مجددًا
+
+# pt: Perguntando à rede…
+# tr: جارٍ سؤال الشبكة…
+t-72954b01 = جارٍ سؤال الشبكة…
+
+# pt: Porta de escuta
+# tr: منفذ الاستماع
+t-3749a5e3 = منفذ الاستماع
+
+# pt: Privado: o dono só libera para amigos dele
+# tr: خاص: لا يشاركه المالك إلا مع أصدقائه
+t-f5504821 = خاص: لا يشاركه المالك إلا مع أصدقائه
+
+# pt: QUALIDADE
+# tr: الجودة
+t-13f2e7d1 = الجودة
+
+# pt: Quando alguém pedir um arquivo das suas pastas compartilhadas, o envio aparece aqui.
+# tr: عندما يطلب أحد ملفًا من مجلداتك المشاركة، يظهر الإرسال هنا.
+t-f21ff1b7 = عندما يطلب أحد ملفًا من مجلداتك المشاركة، يظهر الإرسال هنا.
+
+# pt: Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek.
+# tr: من يشارك يحصل على المزيد. توجد المجلدات في إعدادات Soulseek.
+t-2a2a3d09 = من يشارك يحصل على المزيد. توجد المجلدات في إعدادات Soulseek.
+
+# pt: Quem não é amigo vê que existem, mas não consegue baixar
+# tr: غير الأصدقاء يرون أنها موجودة لكن لا يستطيعون التنزيل
+t-7cde291c = غير الأصدقاء يرون أنها موجودة لكن لا يستطيعون التنزيل
+
+# pt: Rede
+# tr: الشبكة
+t-7a12ef5b = الشبكة
+
+# pt: Responder a buscas
+# tr: الرد على عمليات البحث
+t-9ebbd88d = الرد على عمليات البحث
+
+# pt: Retomar
+# tr: استئناف
+t-872e8f6f = استئناف
+
+# pt: Sem descrição.
+# tr: بلا وصف.
+t-c5839c79 = بلا وصف.
+
+# pt: Sem perda
+# tr: بدون فقدان
+t-6091a100 = بدون فقدان
+
+# pt: Sem perfil: {m}
+# tr: بلا ملف شخصي: {m}
+t-1714cd97 = بلا ملف شخصي: { $m }
+
+# pt: Separa o que veio de cada pessoa
+# tr: يفصل ما جاء من كل شخص
+t-c01d6e23 = يفصل ما جاء من كل شخص
+
+# pt: Status chegando…
+# tr: جارٍ وصول الحالة…
+t-f21769a8 = جارٍ وصول الحالة…
+
+# pt: Só tem subpastas; escolha uma na lista.
+# tr: يحتوي على مجلدات فرعية فقط؛ اختر واحدًا من القائمة.
+t-c8df4b11 = يحتوي على مجلدات فرعية فقط؛ اختر واحدًا من القائمة.
+
+# pt: TAMANHO
+# tr: الحجم
+t-ff7293fb = الحجم
+
+# pt: TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador
+# tr: TCP {porta} · {estado_porta}. يفتح الاختبار صفحة Soulseek في المتصفح
+t-8338f7b6 = TCP { $porta } · { $estado_porta }. يفتح الاختبار صفحة Soulseek في المتصفح
+
+# pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
+# tr: جرّب كلمات أقل أو تهجئة أخرى أو بدون السنة. قد تصل ردود متأخرة.
+t-18b6b74c = جرّب كلمات أقل أو تهجئة أخرى أو بدون السنة. قد تصل ردود متأخرة.
+
+# pt: Tente outro nome de arquivo ou usuário.
+# tr: جرّب اسم ملف أو مستخدم آخر.
+t-2c7a0662 = جرّب اسم ملف أو مستخدم آخر.
+
+# pt: Testar
+# tr: اختبار
+t-282d443a = اختبار
+
+# pt: Tirar da lista
+# tr: إزالة من القائمة
+t-fef79ebd = إزالة من القائمة
+
+# pt: Tirar da lista ao concluir
+# tr: الإزالة من القائمة عند الاكتمال
+t-c8547b7c = الإزالة من القائمة عند الاكتمال
+
+# pt: Tirar da wishlist
+# tr: إزالة من wishlist
+t-8e21801d = إزالة من wishlist
+
+# pt: Tirar envios terminados da lista
+# tr: إزالة عمليات الرفع المنتهية من القائمة
+t-9b32d477 = إزالة عمليات الرفع المنتهية من القائمة
+
+# pt: USUÁRIO
+# tr: المستخدم
+t-d06b6812 = المستخدم
+
+# pt: Um por pessoa; o resto espera na fila
+# tr: واحد لكل شخص؛ والباقي ينتظر في الطابور
+t-3c8520ad = واحد لكل شخص؛ والباقي ينتظر في الطابور
+
+# pt: Uma conta, sem cadastro
+# tr: حساب واحد، بلا تسجيل
+t-13851f13 = حساب واحد، بلا تسجيل
+
+# pt: Uma pasta por usuário
+# tr: مجلد لكل مستخدم
+t-4a9a0cd7 = مجلد لكل مستخدم
+
+# pt: Usar em toda busca
+# tr: الاستخدام في كل بحث
+t-88d7f350 = الاستخدام في كل بحث
+
+# pt: Usuário
+# tr: المستخدم
+t-dfc329d2 = المستخدم
+
+# pt: Vaga livre
+# tr: مكان شاغر
+t-176e271e = مكان شاغر
+
+# pt: Vagas · livre agora
+# tr: الأماكن · شاغرة الآن
+t-402405ee = الأماكن · شاغرة الآن
+
+# pt: Vagas · {a0} na fila
+# tr: الأماكن · {a0} في الطابور
+t-80ad7522 = الأماكن · { $a0 } في الطابور
+
+# pt: Veja o que alguém compartilha
+# tr: اطّلع على ما يشاركه أحدهم
+t-b5f828bb = اطّلع على ما يشاركه أحدهم
+
+# pt: Velocidade
+# tr: السرعة
+t-ec4bf97d = السرعة
+
+# pt: Velocidade dos downloads
+# tr: سرعة التنزيل
+t-9ba17aa2 = سرعة التنزيل
+
+# pt: Velocidade dos envios
+# tr: سرعة الرفع
+t-011e2925 = سرعة الرفع
+
+# pt: Ver os arquivos de {menu_usuario}
+# tr: عرض ملفات {menu_usuario}
+t-1261cbc1 = عرض ملفات { $menu_usuario }
+
+# pt: Ver os arquivos deste usuário
+# tr: عرض ملفات هذا المستخدم
+t-444863f2 = عرض ملفات هذا المستخدم
+
+# pt: Voltar a ficar disponível
+# tr: العودة إلى التوفر
+t-165edfef = العودة إلى التوفر
+
+# pt: Wishlist · {n_desejos}
+# tr: Wishlist · {n_desejos}
+t-f8fcd237 = Wishlist · { $n_desejos }
+
+# pt: aberta no roteador ({m})
+# tr: مفتوح في الموجّه ({m})
+t-c24ec3d9 = مفتوح في الموجّه ({ $m })
+
+# pt: abertura automática desligada
+# tr: الفتح التلقائي متوقف
+t-a87d4f92 = الفتح التلقائي متوقف
+
+# pt: abre no roteador ao conectar
+# tr: يفتح في الموجّه عند الاتصال
+t-26504d65 = يفتح في الموجّه عند الاتصال
+
+# pt: busque, baixe e compartilhe música com quem gosta do mesmo
+# tr: ابحث وحمّل وشارك الموسيقى مع من يحبون الشيء نفسه
+t-b045bc25 = ابحث وحمّل وشارك الموسيقى مع من يحبون الشيء نفسه
+
+# pt: casa o fim da palavra
+# tr: يطابق نهاية الكلمة
+t-eaf44410 = يطابق نهاية الكلمة
+
+# pt: fila {fila} · {a0}
+# tr: الطابور {fila} · {a0}
+t-ddd11c0d = الطابور { $fila } · { $a0 }
+
+# pt: frase exata
+# tr: عبارة حرفية
+t-116ed90f = عبارة حرفية
+
+# pt: o roteador não abriu: {e}
+# tr: لم يفتحه الموجّه: {e}
+t-1a486383 = لم يفتحه الموجّه: { $e }
+
+# pt: resultado
+# tr: نتيجة
+t-93d429ca = نتيجة
+
+# pt: resultados
+# tr: نتائج
+t-6ffdae3b = نتائج
+
+# pt: só amigos de confiança veem
+# tr: لا يراه إلا الأصدقاء الموثوقون
+t-0e2f3519 = لا يراه إلا الأصدقاء الموثوقون
+
+# pt: só amigos veem
+# tr: لا يراه إلا الأصدقاء
+t-915212c3 = لا يراه إلا الأصدقاء
+
+# pt: tira o que tem a palavra
+# tr: يزيل ما فيه الكلمة
+t-1d8bad2d = يزيل ما فيه الكلمة
+
+# pt: todos veem
+# tr: يراه الجميع
+t-3d1d6a91 = يراه الجميع
+
+# pt: uma conta para buscar e compartilhar
+# tr: حساب واحد للبحث والمشاركة
+t-1c170fb4 = حساب واحد للبحث والمشاركة
+
+# pt: usuário
+# tr: مستخدم
+t-cc7f8b72 = مستخدم
+
+# pt: usuários
+# tr: مستخدمون
+t-edc7d293 = مستخدمون
+
+# pt: {a0} compartilhada, {quem}
+# tr: {a0} مشارَكة، {quem}
+t-30d88ccb = { $a0 } مشارَكة، { $quem }
+
+# pt: {a0} na última busca
+# tr: {a0} في آخر بحث
+t-fab7eb4f = { $a0 } في آخر بحث
+
+# pt: {a0} · senha guardada neste computador
+# tr: {a0} · كلمة المرور محفوظة على هذا الكمبيوتر
+t-cd9b5cec = { $a0 } · كلمة المرور محفوظة على هذا الكمبيوتر
+
+# pt: {arquivos} de {usuarios} em {pastas}
+# tr: {arquivos} من {usuarios} في {pastas}
+t-a55af1c9 = { $arquivos } من { $usuarios } في { $pastas }
+
+# pt: {feitos} terminados
+# tr: انتهى {feitos}
+t-e8d45733 = انتهى { $feitos }
+
+# pt: {fila} na fila
+# tr: {fila} في الطابور
+t-d19e3902 = { $fila } في الطابور
+
+# pt: {texto} · ausente
+# tr: {texto} · غائب
+t-c123bd1f = { $texto } · غائب
+
+# pt: 0 h
+# tr: 0 س
+t-ada3d32f = 0 س
+
+# pt: 1 h
+# tr: 1 س
+t-3f5aa514 = 1 س
+
+# pt: 10 GB
+# tr: 10 GB
+t-85c0aa89 = 10 GB
+
+# pt: 15 min
+# tr: 15 د
+t-f7ce4dcb = 15 د
+
+# pt: 150 KiB/s
+# tr: 150 KiB/s
+t-7a765bb5 = 150 KiB/s
+
+# pt: 18 h
+# tr: 18 س
+t-e29b4be4 = 18 س
+
+# pt: 2 GB
+# tr: 2 GB
+t-899e590e = 2 GB
+
+# pt: 2 MiB/s
+# tr: 2 MiB/s
+t-79a593cf = 2 MiB/s
+
+# pt: 25 KiB/s
+# tr: 25 KiB/s
+t-45f15bf0 = 25 KiB/s
+
+# pt: 30 min
+# tr: 30 د
+t-e1cd9076 = 30 د
+
+# pt: 5 min
+# tr: 5 د
+t-af91da8c = 5 د
+
+# pt: 50 GB
+# tr: 50 GB
+t-62c6f705 = 50 GB
+
+# pt: 50 KiB/s
+# tr: 50 KiB/s
+t-bdf292f0 = 50 KiB/s
+
+# pt: 500 KiB/s
+# tr: 500 KiB/s
+t-328f6ee0 = 500 KiB/s
+
+# pt: 500 MB
+# tr: 500 MB
+t-9980b9df = 500 MB
+
+# pt: Aceitar arquivos mandados
+# tr: قبول الملفات المرسلة إليك
+t-538fa569 = قبول الملفات المرسلة إليك
+
+# pt: Aceitar convites para salas privadas
+# tr: قبول الدعوات إلى الغرف الخاصة
+t-b84ef7f7 = قبول الدعوات إلى الغرف الخاصة
+
+# pt: Agora sairia: {a0}
+# tr: سيُرسل الآن: {a0}
+t-6ebe4c6d = سيُرسل الآن: { $a0 }
+
+# pt: Alguém pediu um arquivo seu
+# tr: طلب أحدهم ملفًا منك
+t-c2790066 = طلب أحدهم ملفًا منك
+
+# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
+# tr: إضافة إلى اسمك، تُبرز هذه الكلمات الرسالة وتنبّهك
+t-720e0f58 = إضافة إلى اسمك، تُبرز هذه الكلمات الرسالة وتنبّهك
+
+# pt: Amigos sem limite de velocidade
+# tr: أصدقاء بلا حد للسرعة
+t-f30cbda1 = أصدقاء بلا حد للسرعة
+
+# pt: Ao terminar um arquivo
+# tr: عند انتهاء ملف
+t-fbe13036 = عند انتهاء ملف
+
+# pt: Ao terminar uma pasta
+# tr: عند انتهاء مجلد
+t-51a283cb = عند انتهاء مجلد
+
+# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
+# tr: يظهر لمن يفتح ملفك الشخصي. Enter أو مغادرة الحقل يحفظه
+t-f4fff26d = يظهر لمن يفتح ملفك الشخصي. Enter أو مغادرة الحقل يحفظه
+
+# pt: Aparecem quando a busca está vazia
+# tr: تظهر عندما يكون البحث فارغًا
+t-3f3e7c79 = تظهر عندما يكون البحث فارغًا
+
+# pt: Arquivo baixado
+# tr: تم تنزيل الملف
+t-18035256 = تم تنزيل الملف
+
+# pt: Arquivos de fora dessa turma são recusados
+# tr: تُرفض الملفات من خارج تلك المجموعة
+t-5cf60df8 = تُرفض الملفات من خارج تلك المجموعة
+
+# pt: Arquivos novos aparecem para os outros sem você pedir
+# tr: تظهر الملفات الجديدة للآخرين دون أن تطلب
+t-76c2a1b0 = تظهر الملفات الجديدة للآخرين دون أن تطلب
+
+# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
+# tr: الملفات التي لا يشاركها مالكها إلا مع أصدقائه تظهر بقفل
+t-b1744393 = الملفات التي لا يشاركها مالكها إلا مع أصدقائه تظهر بقفل
+
+# pt: Arquivos que outras pessoas mandam para você
+# tr: ملفات يرسلها إليك آخرون
+t-5471f7cd = ملفات يرسلها إليك آخرون
+
+# pt: As que estavam abertas voltam no próximo login
+# tr: المفتوحة منها تعود عند تسجيل الدخول التالي
+t-e4a51c95 = المفتوحة منها تعود عند تسجيل الدخول التالي
+
+# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
+# tr: غائب لأنه ظل خاملًا؛ ويعود تلقائيًا عندما تستخدم التطبيق
+t-c7cd717c = غائب لأنه ظل خاملًا؛ ويعود تلقائيًا عندما تستخدم التطبيق
+
+# pt: Banda para novas vagas
+# tr: النطاق الترددي للأماكن الجديدة
+t-f45fad58 = النطاق الترددي للأماكن الجديدة
+
+# pt: Banido: não baixa de você
+# tr: محظور: لا يستطيع التنزيل منك
+t-5d3e47c2 = محظور: لا يستطيع التنزيل منك
+
+# pt: Banir
+# tr: حظر
+t-92d7eb7d = حظر
+
+# pt: Bloquear alguém
+# tr: حظر شخص
+t-2b065b3e = حظر شخص
+
+# pt: Bloquear países
+# tr: حظر البلدان
+t-132bde82 = حظر البلدان
+
+# pt: Busca
+# tr: البحث
+t-316f413d = البحث
+
+# pt: Buscas curtas demais
+# tr: عمليات بحث قصيرة جدًا
+t-5e701d21 = عمليات بحث قصيرة جدًا
+
+# pt: Buscas dos outros com menos letras que isto são ignoradas
+# tr: تُتجاهل عمليات بحث الآخرين التي تقل حروفها عن هذا العدد
+t-82ea86ec = تُتجاهل عمليات بحث الآخرين التي تقل حروفها عن هذا العدد
+
+# pt: Cada arquivo que termina
+# tr: كل ملف ينتهي
+t-13e6c824 = كل ملف ينتهي
+
+# pt: Cada download e envio terminado vira uma linha em transferencias.log
+# tr: كل تنزيل ورفع منتهٍ يصبح سطرًا في transferencias.log
+t-ed650a36 = كل تنزيل ورفع منتهٍ يصبح سطرًا في transferencias.log
+
+# pt: Contagem
+# tr: العدد
+t-30d91d1b = العدد
+
+# pt: Contando desde que o Soulseek foi ligado aqui
+# tr: العدّ منذ تشغيل Soulseek هنا
+t-bd77ea8f = العدّ منذ تشغيل Soulseek هنا
+
+# pt: Códigos ISO de duas letras, separados por vírgula
+# tr: رموز ISO من حرفين، مفصولة بفواصل
+t-db2a844e = رموز ISO من حرفين، مفصولة بفواصل
+
+# pt: De quantos começaram, e o tamanho
+# tr: من كم بدأ، والحجم
+t-b24322e0 = من كم بدأ، والحجم
+
+# pt: Depois de um tempo sem mexer no Audiophile
+# tr: بعد فترة دون استخدام Audiophile
+t-ab2e7392 = بعد فترة دون استخدام Audiophile
+
+# pt: Depois disso, os que chegam são descartados
+# tr: بعد ذلك، يُهمل ما يصل جديدًا
+t-71988370 = بعد ذلك، يُهمل ما يصل جديدًا
+
+# pt: Descrição
+# tr: الوصف
+t-caf53706 = الوصف
+
+# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
+# tr: عند الإيقاف، يحصل كل شخص على ملف واحد في كل مرة بالتناوب (أكثر عدلًا)
+t-4ea8a2e3 = عند الإيقاف، يحصل كل شخص على ملف واحد في كل مرة بالتناوب (أكثر عدلًا)
+
+# pt: Desligado, convites são recusados sem aviso
+# tr: عند الإيقاف، تُرفض الدعوات دون إشعار
+t-d023da14 = عند الإيقاف، تُرفض الدعوات دون إشعار
+
+# pt: Dizer o motivo a quem está banido
+# tr: إخبار المحظورين بالسبب
+t-18169970 = إخبار المحظورين بالسبب
+
+# pt: Downloads concluídos
+# tr: التنزيلات المكتملة
+t-4df69c76 = التنزيلات المكتملة
+
+# pt: Downloads no limite alternativo
+# tr: التنزيلات بالحد البديل
+t-abd817a8 = التنزيلات بالحد البديل
+
+# pt: Em inglês chega a mais gente
+# tr: بالإنجليزية يصل إلى أشخاص أكثر
+t-468a7fd3 = بالإنجليزية يصل إلى أشخاص أكثر
+
+# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
+# tr: بدل رقم ثابت، يفتح أماكن ما دام إجمالي الرفع أقل من القيمة
+t-cf71fd43 = بدل رقم ثابت، يفتح أماكن ما دام إجمالي الرفع أقل من القيمة
+
+# pt: Endereço e porta. Vale na próxima conexão
+# tr: العنوان والمنفذ. يسري عند الاتصال التالي
+t-3f73580c = العنوان والمنفذ. يسري عند الاتصال التالي
+
+# pt: Envio total abaixo disto abre mais uma vaga
+# tr: إجمالي رفع أقل من هذا يفتح مكانًا إضافيًا
+t-1a5bddd3 = إجمالي رفع أقل من هذا يفتح مكانًا إضافيًا
+
+# pt: Envios concluídos
+# tr: عمليات الرفع المكتملة
+t-cf9ba9b1 = عمليات الرفع المكتملة
+
+# pt: Envios no limite alternativo
+# tr: عمليات الرفع بالحد البديل
+t-409b4773 = عمليات الرفع بالحد البديل
+
+# pt: Esconder
+# tr: إخفاء
+t-90fbea62 = إخفاء
+
+# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
+# tr: اكتب /np في محادثة. $t العنوان، $a الفنان، $b الألبوم، $y السنة، $l المدة
+t-cb31a5d2 = اكتب /np في محادثة. $t العنوان، $a الفنان، $b الألبوم، $y السنة، $l المدة
+
+# pt: Estatísticas
+# tr: الإحصاءات
+t-3ddc1dd5 = الإحصاءات
+
+# pt: Explicar o bloqueio por país
+# tr: شرح الحظر حسب البلد
+t-5144e4bf = شرح الحظر حسب البلد
+
+# pt: Ficar ausente sozinho
+# tr: الغياب تلقائيًا
+t-1960b5e3 = الغياب تلقائيًا
+
+# pt: Fila em ordem de chegada
+# tr: طابور بترتيب الوصول
+t-b9b046c0 = طابور بترتيب الوصول
+
+# pt: Fila por pessoa: arquivos
+# tr: الطابور لكل شخص: الملفات
+t-e0404bd1 = الطابور لكل شخص: الملفات
+
+# pt: Fila por pessoa: tamanho
+# tr: الطابور لكل شخص: الحجم
+t-9194478f = الطابور لكل شخص: الحجم
+
+# pt: Fora dessa turma, os pedidos são recusados com um aviso
+# tr: خارج تلك المجموعة، تُرفض الطلبات مع إشعار
+t-5270c870 = خارج تلك المجموعة، تُرفض الطلبات مع إشعار
+
+# pt: Gravar (Enter)
+# tr: حفظ (Enter)
+t-64da1301 = حفظ (Enter)
+
+# pt: Guardar as buscas recentes
+# tr: الاحتفاظ بعمليات البحث الأخيرة
+t-03f16e45 = الاحتفاظ بعمليات البحث الأخيرة
+
+# pt: Guardar as conversas privadas
+# tr: الاحتفاظ بالمحادثات الخاصة
+t-7404324b = الاحتفاظ بالمحادثات الخاصة
+
+# pt: Guardar as salas
+# tr: الاحتفاظ بالغرف
+t-4e3bc08f = الاحتفاظ بالغرف
+
+# pt: Histórico ao abrir uma conversa
+# tr: السجل عند فتح محادثة
+t-9a43d676 = السجل عند فتح محادثة
+
+# pt: Histórico ao abrir uma sala
+# tr: السجل عند فتح غرفة
+t-095d8890 = السجل عند فتح غرفة
+
+# pt: Hora da leitura
+# tr: وقت القراءة
+t-37fd1b20 = وقت القراءة
+
+# pt: IP local
+# tr: IP المحلي
+t-59f1621f = IP المحلي
+
+# pt: IPs bloqueados
+# tr: عناوين IP المحظورة
+t-766af978 = عناوين IP المحظورة
+
+# pt: IPs ignorados
+# tr: عناوين IP المتجاهلة
+t-fe484529 = عناوين IP المتجاهلة
+
+# pt: Ignorado: mensagens e buscas somem
+# tr: متجاهَل: تختفي الرسائل وعمليات البحث
+t-116b2d1c = متجاهَل: تختفي الرسائل وعمليات البحث
+
+# pt: Ignorar
+# tr: تجاهل
+t-39810ce7 = تجاهل
+
+# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
+# tr: التجاهل يخفي رسائل الشخص وعمليات بحثه؛ والحظر يمنعه من التنزيل منك
+t-7ea04914 = التجاهل يخفي رسائل الشخص وعمليات بحثه؛ والحظر يمنعه من التنزيل منك
+
+# pt: Imagem
+# tr: الصورة
+t-25ec69d5 = الصورة
+
+# pt: KiB/s, somando todos os downloads
+# tr: KiB/s، بجمع كل التنزيلات
+t-71a10e7a = KiB/s، بجمع كل التنزيلات
+
+# pt: KiB/s, somando todos os envios
+# tr: KiB/s، بجمع كل عمليات الرفع
+t-7424dadd = KiB/s، بجمع كل عمليات الرفع
+
+# pt: Ler as pastas todo dia
+# tr: قراءة المجلدات كل يوم
+t-2329f1e6 = قراءة المجلدات كل يوم
+
+# pt: Limite por envio
+# tr: الحد لكل عملية رفع
+t-17756815 = الحد لكل عملية رفع
+
+# pt: Linhas lidas do arquivo
+# tr: الأسطر المقروءة من الملف
+t-81d2a6f1 = الأسطر المقروءة من الملف
+
+# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
+# tr: تُرسل مرة واحدة إلى كل شخص يكتب أثناء غيابك (فارغ: لا شيء)
+t-8bf8535c = تُرسل مرة واحدة إلى كل شخص يكتب أثناء غيابك (فارغ: لا شيء)
+
+# pt: Mandado a quem tenta baixar
+# tr: يُرسل إلى من يحاول التنزيل
+t-4bed3671 = يُرسل إلى من يحاول التنزيل
+
+# pt: Mensagem privada
+# tr: رسالة خاصة
+t-33b0d6d1 = رسالة خاصة
+
+# pt: Mensagens e buscas destes IPs não chegam
+# tr: الرسائل وعمليات البحث من عناوين IP هذه لا تصل
+t-9842d302 = الرسائل وعمليات البحث من عناوين IP هذه لا تصل
+
+# pt: Mesmo com o aviso de mensagem desligado
+# tr: حتى مع إيقاف تنبيه الرسائل
+t-8fe87518 = حتى مع إيقاف تنبيه الرسائل
+
+# pt: Mostrar resultados privados
+# tr: إظهار النتائج الخاصة
+t-fd3e6e93 = إظهار النتائج الخاصة
+
+# pt: Motivo
+# tr: السبب
+t-8a089ae5 = السبب
+
+# pt: Motivo do bloqueio por país
+# tr: سبب الحظر حسب البلد
+t-93e49f1b = سبب الحظر حسب البلد
+
+# pt: Máximo de arquivos por resposta a uma busca dos outros
+# tr: أقصى عدد من الملفات في الرد على بحث الآخرين
+t-6342f190 = أقصى عدد من الملفات في الرد على بحث الآخرين
+
+# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
+# tr: لا توجد أنماط بعد: فعّل المرشحات في التنزيلات واكتب الأنماط
+t-9d321dec = لا توجد أنماط بعد: فعّل المرشحات في التنزيلات واكتب الأنماط
+
+# pt: Nenhuma conexão com estes IPs
+# tr: لا اتصال مع عناوين IP هذه
+t-d29cd4e6 = لا اتصال مع عناوين IP هذه
+
+# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
+# tr: لا شيء. PNG أو JPG أو GIF أو WebP حتى 4 MB
+t-b3b4e3e0 = لا شيء. PNG أو JPG أو GIF أو WebP حتى 4 MB
+
+# pt: Ninguém
+# tr: لا أحد
+t-5f16dcb5 = لا أحد
+
+# pt: No horário do computador
+# tr: بتوقيت الكمبيوتر
+t-7e3129d6 = بتوقيت الكمبيوتر
+
+# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \\ يعني مجلدًا. يسري عند قراءة المجلدات التالية
+t-809ab41e = أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \ يعني مجلدًا. يسري عند قراءة المجلدات التالية
+
+# pt: Notificações
+# tr: التنبيهات
+t-48b74a06 = التنبيهات
+
+# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
+# tr: في ملف لكل شخص، في مجلد البيانات (صيغة Nicotine+)
+t-bff69567 = في ملف لكل شخص، في مجلد البيانات (صيغة Nicotine+)
+
+# pt: Num arquivo por sala
+# tr: في ملف لكل غرفة
+t-03001780 = في ملف لكل غرفة
+
+# pt: Nunca
+# tr: أبدًا
+t-d8464a9a = أبدًا
+
+# pt: Não baixar certos arquivos
+# tr: عدم تنزيل ملفات معينة
+t-7e7358ff = عدم تنزيل ملفات معينة
+
+# pt: Não compartilhar
+# tr: عدم المشاركة
+t-169febec = عدم المشاركة
+
+# pt: O limite de envio não vale para eles
+# tr: لا ينطبق عليهم حد الرفع
+t-645b84d6 = لا ينطبق عليهم حد الرفع
+
+# pt: O limite vale para cada envio, não para a soma deles
+# tr: ينطبق الحد على كل عملية رفع، لا على مجموعها
+t-13888167 = ينطبق الحد على كل عملية رفع، لا على مجموعها
+
+# pt: O mesmo, com $ sendo a pasta
+# tr: المثل، مع $ بمعنى المجلد
+t-edb64a21 = المثل، مع $ بمعنى المجلد
+
+# pt: O total que uma pessoa pode deixar esperando
+# tr: الإجمالي الذي يمكن لشخص تركه في الانتظار
+t-4d60094b = الإجمالي الذي يمكن لشخص تركه في الانتظار
+
+# pt: Onde os downloads ficam enquanto não terminam
+# tr: أين تبقى التنزيلات حتى تنتهي
+t-66fd9d6d = أين تبقى التنزيلات حتى تنتهي
+
+# pt: Opções avançadas
+# tr: خيارات متقدمة
+t-6cec3dc3 = خيارات متقدمة
+
+# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
+# tr: تُصدر التنبيهات أدناه جرسًا عندما يكون Soulseek أو المجتمع في المقدمة والموسيقى متوقفة
+t-36b08b4a = تُصدر التنبيهات أدناه جرسًا عندما يكون Soulseek أو المجتمع في المقدمة والموسيقى متوقفة
+
+# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
+# tr: يرى الآخرون أنك غائب؛ وتتلقى الرسائل الرد التلقائي
+t-2951e1aa = يرى الآخرون أنك غائب؛ وتتلقى الرسائل الرد التلقائي
+
+# pt: Ou uma palavra vigiada
+# tr: أو كلمة مراقَبة
+t-c169e4cc = أو كلمة مراقَبة
+
+# pt: Outros podem mandar arquivos direto para a pasta de recebidos
+# tr: يمكن للآخرين إرسال الملفات مباشرة إلى مجلد الواردات
+t-523ea5d3 = يمكن للآخرين إرسال الملفات مباشرة إلى مجلد الواردات
+
+# pt: Padrões
+# tr: الأنماط
+t-55542a28 = الأنماط
+
+# pt: Padrões do filtro de download
+# tr: أنماط مرشح التنزيل
+t-8f1f7d8c = أنماط مرشح التنزيل
+
+# pt: Palavras vigiadas
+# tr: الكلمات المراقَبة
+t-c02b26d7 = الكلمات المراقَبة
+
+# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
+# tr: لمن لديه أكثر من شبكة (VPN وكابل وWi-Fi). فارغ: يختار Windows
+t-48487750 = لمن لديه أكثر من شبكة (VPN وكابل وWi-Fi). فارغ: يختار Windows
+
+# pt: Pasta dos incompletos
+# tr: مجلد غير المكتملة
+t-e8b6d1a1 = مجلد غير المكتملة
+
+# pt: Pasta dos recebidos
+# tr: مجلد الواردات
+t-cf91974c = مجلد الواردات
+
+# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
+# tr: تصل المجلدات كاملة دون ما يطابق الأنماط أدناه
+t-dc5f17b6 = تصل المجلدات كاملة دون ما يطابق الأنماط أدناه
+
+# pt: Países
+# tr: البلدان
+t-fee89a43 = البلدان
+
+# pt: Pedidos acima disto são recusados (amigos não têm limite)
+# tr: تُرفض الطلبات فوق هذا (الأصدقاء بلا حد)
+t-bbddcabc = تُرفض الطلبات فوق هذا (الأصدقاء بلا حد)
+
+# pt: Perfil
+# tr: الملف الشخصي
+t-f48bbe83 = الملف الشخصي
+
+# pt: Pessoas bloqueadas
+# tr: الأشخاص المحظورون
+t-70f98b86 = الأشخاص المحظورون
+
+# pt: Pode ser muita coisa em salas cheias
+# tr: قد يكون كثيرًا في الغرف المزدحمة
+t-3f3e07a1 = قد يكون كثيرًا في الغرف المزدحمة
+
+# pt: Portas de escuta
+# tr: منافذ الاستماع
+t-1af63008 = منافذ الاستماع
+
+# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
+# tr: عندما لا تكون النافذة في المقدمة؛ والنقر على الإشعار يفتح المحادثة
+t-da9f8dab = عندما لا تكون النافذة في المقدمة؛ والنقر على الإشعار يفتح المحادثة
+
+# pt: Quando a pasta inteira termina
+# tr: عند انتهاء المجلد كاملًا
+t-5c38e567 = عند انتهاء المجلد كاملًا
+
+# pt: Quando você não está olhando a conversa
+# tr: عندما لا تكون تنظر إلى المحادثة
+t-6a711b46 = عندما لا تكون تنظر إلى المحادثة
+
+# pt: Quem está num país bloqueado recebe o motivo abaixo
+# tr: من كان في بلد محظور يتلقى السبب أدناه
+t-766b079c = من كان في بلد محظور يتلقى السبب أدناه
+
+# pt: Quem pode baixar de você
+# tr: من يمكنه التنزيل منك
+t-27429782 = من يمكنه التنزيل منك
+
+# pt: Quem pode mandar
+# tr: من يمكنه الإرسال
+t-4f3cc06c = من يمكنه الإرسال
+
+# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
+# tr: من يتصل من بلد في القائمة يُعامل كمحظور (حسب IP)
+t-364e9665 = من يتصل من بلد في القائمة يُعامل كمحظور (حسب IP)
+
+# pt: Reabrir as conversas privadas
+# tr: إعادة فتح المحادثات الخاصة
+t-54e90602 = إعادة فتح المحادثات الخاصة
+
+# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
+# tr: الشبكة والمجلدات الداخلية وقوائم IP والحدود البديلة. لا يحتاج أحد تقريبًا إلى تعديلها.
+t-aba9c9df = الشبكة والمجلدات الداخلية وقوائم IP والحدود البديلة. لا يحتاج أحد تقريبًا إلى تعديلها.
+
+# pt: Registrar transferências
+# tr: تسجيل عمليات النقل
+t-3e81d474 = تسجيل عمليات النقل
+
+# pt: Resposta automática
+# tr: الرد التلقائي
+t-a46cca7f = الرد التلقائي
+
+# pt: Resultados guardados por busca
+# tr: النتائج المحفوظة لكل بحث
+t-266285ba = النتائج المحفوظة لكل بحث
+
+# pt: Resultados novos para um item guardado
+# tr: نتائج جديدة لعنصر محفوظ
+t-1d9c300e = نتائج جديدة لعنصر محفوظ
+
+# pt: Resultados que você manda
+# tr: النتائج التي ترسلها
+t-e809f478 = النتائج التي ترسلها
+
+# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
+# tr: يشغّل هذا البرنامج؛ و$ يصبح مسار الملف. بلا shell: البرنامج ومعاملاته فقط
+t-a6d4c5e2 = يشغّل هذا البرنامج؛ و$ يصبح مسار الملف. بلا shell: البرنامج ومعاملاته فقط
+
+# pt: Senão, o pedido só é recusado
+# tr: وإلا فيُرفض الطلب فقط
+t-7d2e9f91 = وإلا فيُرفض الطلب فقط
+
+# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
+# tr: مفصولة بفواصل؛ كلمة كاملة، دون تمييز بين الأحرف الكبيرة والصغيرة
+t-a693d298 = مفصولة بفواصل؛ كلمة كاملة، دون تمييز بين الأحرف الكبيرة والصغيرة
+
+# pt: Separados por vírgula; * casa qualquer coisa
+# tr: مفصولة بفواصل؛ * تطابق أي شيء
+t-d7f55ee7 = مفصولة بفواصل؛ * تطابق أي شيء
+
+# pt: Servidor
+# tr: الخادم
+t-d97bf521 = الخادم
+
+# pt: Seu nome numa mensagem privada
+# tr: اسمك في رسالة خاصة
+t-e88739d8 = اسمك في رسالة خاصة
+
+# pt: Seu nome numa sala
+# tr: اسمك في غرفة
+t-6bae180f = اسمك في غرفة
+
+# pt: Som nos avisos
+# tr: صوت التنبيهات
+t-0ee51557 = صوت التنبيهات
+
+# pt: Também no Windows
+# tr: في Windows أيضًا
+t-cf692d1a = في Windows أيضًا
+
+# pt: Tirar a imagem
+# tr: إزالة الصورة
+t-0249de84 = إزالة الصورة
+
+# pt: Tocando agora (/np)
+# tr: قيد التشغيل الآن (/np)
+t-2e565f85 = قيد التشغيل الآن (/np)
+
+# pt: Toda mensagem de sala
+# tr: كل رسالة في الغرفة
+t-2a78b290 = كل رسالة في الغرفة
+
+# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
+# tr: يبدّل حدود السرعة بالحدود أدناه، مثلًا أثناء ممارستك الألعاب
+t-6c13be5d = يبدّل حدود السرعة بالحدود أدناه، مثلًا أثناء ممارستك الألعاب
+
+# pt: Um envio novo entrou na fila
+# tr: دخلت عملية رفع جديدة إلى الطابور
+t-34026df8 = دخلت عملية رفع جديدة إلى الطابور
+
+# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
+# tr: منفذ أو نطاق؛ يُستخدم أول منفذ متاح. يسري عند الاتصال التالي
+t-32aa4c0b = منفذ أو نطاق؛ يُستخدم أول منفذ متاح. يسري عند الاتصال التالي
+
+# pt: Usar o limite alternativo
+# tr: استخدام الحد البديل
+t-5f0f85f2 = استخدام الحد البديل
+
+# pt: Vagas pela banda
+# tr: الأماكن حسب النطاق الترددي
+t-e2633ac5 = الأماكن حسب النطاق الترددي
+
+# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
+# tr: فارغة. احفظ بحثًا بالنجمة ليعمل تلقائيًا
+t-2416e2c3 = فارغة. احفظ بحثًا بالنجمة ليعمل تلقائيًا
+
+# pt: Vigiar palavras
+# tr: مراقبة الكلمات
+t-d41753a5 = مراقبة الكلمات
+
+# pt: Zeradas {a0}
+# tr: صُفّرت {a0}
+t-dd91910a = صُفّرت { $a0 }
+
+# pt: de {a0} · {a1}
+# tr: من {a0} · {a1}
+t-b05f42e6 = من { $a0 } · { $a1 }
+
+# pt: ignorar banir
+# tr: تجاهل حظر
+t-774603bd = تجاهل حظر
+
+# pt: item
+# tr: عنصر
+t-9f3833e6 = عنصر
+
+# pt: itens
+# tr: عناصر
+t-3276e860 = عناصر
+
+# pt: {a0}, um buscado a cada {intervalo} min
+# tr: {a0}، يُبحث عن واحد كل {intervalo} دقيقة
+t-fd3014bf = { $a0 }، يُبحث عن واحد كل { $intervalo } دقيقة
+
+# pt: {a0}; o intervalo chega do servidor ao conectar
+# tr: {a0}؛ يأتي الفاصل من الخادم عند الاتصال
+t-c95c6b26 = { $a0 }؛ يأتي الفاصل من الخادم عند الاتصال
+
+# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
+# tr: {ligados} من {a0} مفعّلة؛ انقر للتشغيل أو الإيقاف دون حذف
+t-c207ea4e = { $ligados } من { $a0 } مفعّلة؛ انقر للتشغيل أو الإيقاف دون حذف
+
+# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
+# tr: اختفى {nome} من القرص؛ لا أحد يرى صورة حتى تختار أخرى
+t-c8ce2986 = اختفى { $nome } من القرص؛ لا أحد يرى صورة حتى تختار أخرى
+
+# pt: {nome} · mandada a quem abre o seu perfil
+# tr: {nome} · تُرسل إلى من يفتح ملفك الشخصي
+t-e4e34df8 = { $nome } · تُرسل إلى من يفتح ملفك الشخصي
+
+# pt: Aberta
+# tr: مفتوحة
+t-33514fbe = مفتوحة
+
+# pt: Abrir conversa
+# tr: فتح المحادثة
+t-b9cf77a8 = فتح المحادثة
+
+# pt: Adicione do que gosta para receber recomendações.
+# tr: أضف ما تحبه لتحصل على توصيات.
+t-a783a391 = أضف ما تحبه لتحصل على توصيات.
+
+# pt: Amigos passam na frente da fila, podem ver as pastas de confiança e avisam quando entram.
+# tr: يتقدم الأصدقاء في الطابور، ويمكنهم رؤية المجلدات الموثوقة، وينبّهونك عند اتصالهم.
+t-e5f4c8f1 = يتقدم الأصدقاء في الطابور، ويمكنهم رؤية المجلدات الموثوقة، وينبّهونك عند اتصالهم.
+
+# pt: As mensagens desta sala aparecem aqui. Diga oi!
+# tr: تظهر رسائل هذه الغرفة هنا. قل مرحبًا!
+t-9f4a53c6 = تظهر رسائل هذه الغرفة هنا. قل مرحبًا!
+
+# pt: Avisa quando entra e sai
+# tr: ينبّه عند الدخول والخروج
+t-1bd2cad7 = ينبّه عند الدخول والخروج
+
+# pt: Avisar
+# tr: تنبيه
+t-4e42b051 = تنبيه
+
+# pt: Combina com
+# tr: يتوافق مع
+t-192ea183 = يتوافق مع
+
+# pt: Começo da conversa
+# tr: بداية المحادثة
+t-0acb7430 = بداية المحادثة
+
+# pt: Conecte ao Soulseek para ver e entrar nas salas.
+# tr: اتصل بـ Soulseek لرؤية الغرف والانضمام إليها.
+t-d3aec437 = اتصل بـ Soulseek لرؤية الغرف والانضمام إليها.
+
+# pt: Conecte ao Soulseek para ver recomendações.
+# tr: اتصل بـ Soulseek لرؤية التوصيات.
+t-f38a0bb0 = اتصل بـ Soulseek لرؤية التوصيات.
+
+# pt: Conecte para entrar nas salas.
+# tr: اتصل للانضمام إلى الغرف.
+t-5242bd74 = اتصل للانضمام إلى الغرف.
+
+# pt: Confiável
+# tr: موثوق
+t-64357aa1 = موثوق
+
+# pt: Conversar
+# tr: محادثة
+t-d1f7cc32 = محادثة
+
+# pt: Converse com quem ouve o mesmo
+# tr: تحدّث مع من يستمع إلى الشيء نفسه
+t-34e6a2d2 = تحدّث مع من يستمع إلى الشيء نفسه
+
+# pt: Criar como privada
+# tr: إنشاء كغرفة خاصة
+t-4f814c01 = إنشاء كغرفة خاصة
+
+# pt: Dar acesso à sala
+# tr: منح الوصول إلى الغرفة
+t-f14cf9e0 = منح الوصول إلى الغرفة
+
+# pt: Diga do que gosta e receba recomendações e pessoas parecidas.
+# tr: قل ما تحبه واحصل على توصيات وأشخاص مشابهين.
+t-8cf4d2aa = قل ما تحبه واحصل على توصيات وأشخاص مشابهين.
+
+# pt: Do que gosto
+# tr: ما أحبه
+t-3d22bf2b = ما أحبه
+
+# pt: Do que não gosto
+# tr: ما لا أحبه
+t-7420b010 = ما لا أحبه
+
+# pt: Editar a nota
+# tr: تعديل الملاحظة
+t-57e95577 = تعديل الملاحظة
+
+# pt: Em que estou
+# tr: ما أهتم به
+t-8ebcd24a = ما أهتم به
+
+# pt: Entrar na sala (Enter)
+# tr: دخول الغرفة (Enter)
+t-94540ee2 = دخول الغرفة (Enter)
+
+# pt: Entre mesmo assim: a sala é criada quando alguém entra nela.
+# tr: ادخل على أي حال: تُنشأ الغرفة عندما يدخلها أحد.
+t-06a606e1 = ادخل على أي حال: تُنشأ الغرفة عندما يدخلها أحد.
+
+# pt: Escreva acima e toque em Gosto: artistas, gêneros, cenas.
+# tr: اكتب أعلاه واضغط «أحب»: فنانون وأنواع وأجواء.
+t-56e2406c = اكتب أعلاه واضغط «أحب»: فنانون وأنواع وأجواء.
+
+# pt: Escreva o nome de alguém ao lado, ou abra pela lista de pessoas de uma sala.
+# tr: اكتب اسم شخص بجانب هذا، أو افتحه من قائمة أشخاص غرفة.
+t-049f2f3e = اكتب اسم شخص بجانب هذا، أو افتحه من قائمة أشخاص غرفة.
+
+# pt: Explorar salas
+# tr: استكشاف الغرف
+t-9b8706ca = استكشاف الغرف
+
+# pt: Fechar conversa
+# tr: إغلاق المحادثة
+t-d8a5df75 = إغلاق المحادثة
+
+# pt: Gosto
+# tr: أحب
+t-046b3d01 = أحب
+
+# pt: Mandar (Enter)
+# tr: إرسال (Enter)
+t-233c16e3 = إرسال (Enter)
+
+# pt: Mande a primeira mensagem.
+# tr: أرسل الرسالة الأولى.
+t-a1e934d9 = أرسل الرسالة الأولى.
+
+# pt: Nenhum amigo ainda
+# tr: لا أصدقاء بعد
+t-3725a2b4 = لا أصدقاء بعد
+
+# pt: Nenhuma ainda. Explore ou entre pelo nome.
+# tr: لا شيء بعد. استكشف أو ادخل بالاسم.
+t-283fc1c2 = لا شيء بعد. استكشف أو ادخل بالاسم.
+
+# pt: Nenhuma conversa aberta
+# tr: لا توجد محادثة مفتوحة
+t-8887be0f = لا توجد محادثة مفتوحة
+
+# pt: Nenhuma sala com esse nome
+# tr: لا توجد غرفة بهذا الاسم
+t-ed57c8b2 = لا توجد غرفة بهذا الاسم
+
+# pt: Ninguém conectado gosta disso agora.
+# tr: لا أحد متصل يحب هذا الآن.
+t-309a9a7d = لا أحد متصل يحب هذا الآن.
+
+# pt: Ninguém parecido conectado agora.
+# tr: لا أحد مشابه متصل الآن.
+t-27c4cec0 = لا أحد مشابه متصل الآن.
+
+# pt: Não gosto
+# tr: لا أحب
+t-3de58182 = لا أحب
+
+# pt: O que você prefere não ver nas recomendações.
+# tr: ما تفضّل ألا تراه في التوصيات.
+t-995d403b = ما تفضّل ألا تراه في التوصيات.
+
+# pt: Os pedidos dele passam na frente
+# tr: طلباته تتقدم
+t-3b8d39a5 = طلباته تتقدم
+
+# pt: Para mim
+# tr: لي
+t-3f143d9e = لي
+
+# pt: Passam na frente da fila e podem ver as pastas de confiança.
+# tr: يتقدمون في الطابور ويمكنهم رؤية المجلدات الموثوقة.
+t-94ae7447 = يتقدمون في الطابور ويمكنهم رؤية المجلدات الموثوقة.
+
+# pt: Pedindo a lista de salas
+# tr: جارٍ طلب قائمة الغرف
+t-21562593 = جارٍ طلب قائمة الغرف
+
+# pt: Pedir a lista de novo
+# tr: طلب القائمة مجددًا
+t-f4cf0f0c = طلب القائمة مجددًا
+
+# pt: Pessoas
+# tr: الأشخاص
+t-dcac8b61 = الأشخاص
+
+# pt: Pessoas com gostos parecidos aparecem aqui.
+# tr: يظهر هنا أشخاص بأذواق مشابهة.
+t-b37d7fcf = يظهر هنا أشخاص بأذواق مشابهة.
+
+# pt: Pessoas parecidas
+# tr: أشخاص مشابهون
+t-1da03697 = أشخاص مشابهون
+
+# pt: Prioridade
+# tr: الأولوية
+t-e63f1dce = الأولوية
+
+# pt: Procurar de novo
+# tr: البحث مجددًا
+t-c67f3224 = البحث مجددًا
+
+# pt: Quem gosta
+# tr: من يحبه
+t-f8a2d859 = من يحبه
+
+# pt: Recomendações
+# tr: التوصيات
+t-aeb44c0f = التوصيات
+
+# pt: Rede toda
+# tr: الشبكة كلها
+t-0cd23dd7 = الشبكة كلها
+
+# pt: Rodas de conversa por gênero, cena ou assunto; crie a sua.
+# tr: حلقات نقاش حسب النوع أو الأجواء أو الموضوع؛ أنشئ حلقتك.
+t-f85d730b = حلقات نقاش حسب النوع أو الأجواء أو الموضوع؛ أنشئ حلقتك.
+
+# pt: Sair da sala
+# tr: مغادرة الغرفة
+t-bcf2d29c = مغادرة الغرفة
+
+# pt: Salas aparecem ao conectar
+# tr: تظهر الغرف عند الاتصال
+t-e80b2d52 = تظهر الغرف عند الاتصال
+
+# pt: Sem nota
+# tr: بلا ملاحظة
+t-3e2baf78 = بلا ملاحظة
+
+# pt: Sem recomendações ainda: adicione mais do que gosta.
+# tr: لا توصيات بعد: أضف المزيد مما تحبه.
+t-4b69049b = لا توصيات بعد: أضف المزيد مما تحبه.
+
+# pt: Também gosto
+# tr: أحبه أنا أيضًا
+t-76a46bca = أحبه أنا أيضًا
+
+# pt: Tirar dos amigos
+# tr: إزالة من الأصدقاء
+t-31dcd583 = إزالة من الأصدقاء
+
+# pt: Ver arquivos
+# tr: عرض الملفات
+t-6c02088a = عرض الملفات
+
+# pt: Ver arquivos e perfil
+# tr: عرض الملفات والملف الشخصي
+t-1f245ad9 = عرض الملفات والملف الشخصي
+
+# pt: Ver perfil de {quem}
+# tr: عرض الملف الشخصي لـ{quem}
+t-bec9b9bd = عرض الملف الشخصي لـ{ $quem }
+
+# pt: Você: {a0}
+# tr: أنت: {a0}
+t-1ee13d33 = أنت: { $a0 }
+
+# pt: Voltar às recomendações
+# tr: العودة إلى التوصيات
+t-45a3f741 = العودة إلى التوصيات
+
+# pt: Vê as pastas de confiança
+# tr: يرى المجلدات الموثوقة
+t-8a09c716 = يرى المجلدات الموثوقة
+
+# pt: amigo
+# tr: صديق
+t-403f14ec = صديق
+
+# pt: amigos
+# tr: أصدقاء
+t-c24d764d = أصدقاء
+
+# pt: conversa
+# tr: محادثة
+t-c1eaff14 = محادثة
+
+# pt: conversas
+# tr: محادثات
+t-abf00f25 = محادثات
+
+# pt: pessoa
+# tr: شخص
+t-883eeaa8 = شخص
+
+# pt: pessoas
+# tr: أشخاص
+t-560bb6c1 = أشخاص
+
+# pt: sala
+# tr: غرفة
+t-b50e630a = غرفة
+
+# pt: sala aberta
+# tr: غرفة مفتوحة
+t-4e75f81d = غرفة مفتوحة
+
+# pt: salas
+# tr: غرف
+t-7ea6977b = غرف
+
+# pt: salas abertas
+# tr: غرف مفتوحة
+t-0f2295ab = غرف مفتوحة
+
+# pt: salas, mensagens e amigos usam a sua conta do Soulseek
+# tr: الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
+t-a8fdf470 = الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
+
+# pt: {a0} de {a1}
+# tr: {a0} من {a1}
+t-b399c9d9 = { $a0 } من { $a1 }
+
+# pt: {a0} · sala privada de {dono}
+# tr: {a0} · غرفة {dono} الخاصة
+t-f8638628 = { $a0 } · غرفة { $dono } الخاصة
+
+# pt: {online} de {a0} conectados
+# tr: {online} من {a0} متصلون
+t-35f2f839 = { $online } من { $a0 } متصلون
+
+# pt: {salas} · {conversas} · {online} de {amigos} conectados
+# tr: {salas} · {conversas} · {online} من {amigos} متصلون
+t-9837bebc = { $salas } · { $conversas } · { $online } من { $amigos } متصلون
+
+# pt: A fila está vazia
+# tr: قائمة الانتظار فارغة
+t-dd7d8f01 = قائمة الانتظار فارغة
+
+# pt: Achar versão melhor
+# tr: إيجاد نسخة أفضل
+t-7864ef04 = إيجاد نسخة أفضل
+
+# pt: Achar versão melhor dos {a0} álbuns
+# tr: إيجاد نسخة أفضل للألبومات الـ{a0}
+t-fa507163 = إيجاد نسخة أفضل للألبومات الـ{ $a0 }
+
+# pt: CONTINUA
+# tr: يتابع
+t-6d394eb8 = يتابع
+
+# pt: Capa cheia (F11)
+# tr: الغلاف الكامل (F11)
+t-40d7c4b9 = الغلاف الكامل (F11)
+
+# pt: Clique com o botão direito numa faixa ou álbum para pôr aqui.
+# tr: انقر بالزر الأيمن على أغنية أو ألبوم لوضعه هنا.
+t-ff75b175 = انقر بالزر الأيمن على أغنية أو ألبوم لوضعه هنا.
+
+# pt: Com processamento
+# tr: مع المعالجة
+t-ea5ee7b7 = مع المعالجة
+
+# pt: EM PAUSA
+# tr: متوقف مؤقتًا
+t-13b1f591 = متوقف مؤقتًا
+
+# pt: Embaralhar este bloco
+# tr: خلط هذه الكتلة
+t-ef85bdde = خلط هذه الكتلة
+
+# pt: Escolha algo na coleção, na busca (Ctrl K) ou deixe o app escolher.
+# tr: اختر شيئًا من المجموعة، أو من البحث (Ctrl K)، أو دع التطبيق يختار.
+t-ab759434 = اختر شيئًا من المجموعة، أو من البحث (Ctrl K)، أو دع التطبيق يختار.
+
+# pt: Esta faixa não tem letra.
+# tr: لا توجد كلمات لهذه الأغنية.
+t-bce221d6 = لا توجد كلمات لهذه الأغنية.
+
+# pt: Fila
+# tr: قائمة الانتظار
+t-2f183caf = قائمة الانتظار
+
+# pt: Fila · {a0}
+# tr: قائمة الانتظار · {a0}
+t-a54af4ad = قائمة الانتظار · { $a0 }
+
+# pt: Instrumental
+# tr: بدون غناء
+t-19bad85d = بدون غناء
+
+# pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+t-3caeccc2 = لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+
+# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
+# tr: نسأل LRCLIB، وهو مجموعة مفتوحة من الكلمات المتزامنة.
+t-13b9406d = نسأل LRCLIB، وهو مجموعة مفتوحة من الكلمات المتزامنة.
+
+# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+t-db1e05a1 = ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+
+# pt: Procurando a letra…
+# tr: جارٍ البحث عن الكلمات…
+t-47deaabd = جارٍ البحث عن الكلمات…
+
+# pt: Repetir só este bloco
+# tr: كرّر هذا المقطع فقط
+t-ef752c2d = كرّر هذا المقطع فقط
+
+# pt: Sair da capa cheia (Esc)
+# tr: الخروج من الغلاف الكامل (Esc)
+t-338049cc = الخروج من الغلاف الكامل (Esc)
+
+# pt: TOCANDO AGORA
+# tr: يُشغَّل الآن
+t-d9c99acf = يُشغَّل الآن
+
+# pt: Tirar da fila
+# tr: إزالة من قائمة الانتظار
+t-500b0e08 = إزالة من قائمة الانتظار
+
+# pt: Tirar o bloco da fila
+# tr: إزالة المقطع من قائمة الانتظار
+t-87570bdc = إزالة المقطع من قائمة الانتظار
+
+# pt: Voltar à linha atual
+# tr: العودة إلى السطر الحالي
+t-667efd8d = العودة إلى السطر الحالي
+
+# pt: palavra por palavra
+# tr: كلمة بكلمة
+t-8c5e106e = كلمة بكلمة
+
+# pt: sem tempos
+# tr: بلا توقيت
+t-8851f3c0 = بلا توقيت
+
+# pt: {a0} · {a1} faixas
+# tr: {a0} · {a1} مقطعًا
+t-16d0da4f = { $a0 } · { $a1 } مقطعًا
+
+# pt: {a0} · {bits}{khz} kHz
+# tr: {a0} · {bits}{khz} kHz
+t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
+
+# pt: Álbuns que faltam de {a}
+# tr: ألبومات مفقودة لـ {a}
+t-73b4dd29 = ألبومات مفقودة لـ { $a }
+
+# pt: Amigos e conversas do Soulseek (Ctrl 0)
+# tr: أصدقاء Soulseek والمحادثات (Ctrl 0)
+t-e317e658 = أصدقاء Soulseek والمحادثات (Ctrl 0)
+
+# pt: Atividade: downloads e Esteira (Ctrl E)
+# tr: النشاط: التنزيلات وPipeline (Ctrl E)
+t-f17653a2 = النشاط: التنزيلات وPipeline (Ctrl E)
+
+# pt: Configurações (Ctrl ,)
+# tr: الإعدادات (Ctrl ,)
+t-b895928b = الإعدادات (Ctrl ,)
+
+# pt: Fechar (Ctrl W)
+# tr: إغلاق (Ctrl W)
+t-b360458f = إغلاق (Ctrl W)
+
+# pt: Você
+# tr: أنت
+t-24fc469e = أنت
+
+# pt: Voltar (Alt ←)
+# tr: رجوع (Alt ←)
+t-8a7aa373 = رجوع (Alt ←)
+
+# pt: {rotulo} (Ctrl {a0})
+# tr: {rotulo} (Ctrl {a0})
+t-f6193259 = { $rotulo } (Ctrl { $a0 })
+
+# pt: Barras
+# tr: أعمدة
+t-108ef358 = أعمدة
+
+# pt: Chamas
+# tr: لهب
+t-53e30470 = لهب
+
+# pt: Linhas
+# tr: خطوط
+t-761ac970 = خطوط
+
+# pt: Visualizador · {a0} (clique troca)
+# tr: المرئي · {a0} (انقر للتبديل)
+t-db6a89b7 = المرئي · { $a0 } (انقر للتبديل)
+
+# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
+# tr: المفتاح والسر مكوّنان من 32 حرفًا ورقمًا لكلٍّ منهما. انسخهما من صفحة الـ API.
+t-6b1e62a9 = المفتاح والسر مكوّنان من 32 حرفًا ورقمًا لكلٍّ منهما. انسخهما من صفحة الـ API.
+
+# pt: Chave da API (32 letras e números)
+# tr: مفتاح API (32 حرفًا ورقمًا)
+t-d46d8182 = مفتاح API (32 حرفًا ورقمًا)
+
+# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
+# tr: الصق الرمز كاملًا (يوجد في listenbrainz.org/settings).
+t-94e9ede1 = الصق الرمز كاملًا (يوجد في listenbrainz.org/settings).
+
+# pt: Conectado ao Last.fm como {u}
+# tr: متصل بـ Last.fm باسم {u}
+t-a53d6861 = متصل بـ Last.fm باسم { $u }
+
+# pt: Conectado ao ListenBrainz como {u}
+# tr: متصل بـ ListenBrainz باسم {u}
+t-8dab037d = متصل بـ ListenBrainz باسم { $u }
+
+# pt: Conferindo o token…
+# tr: جارٍ التحقق من الرمز…
+t-4b3109ca = جارٍ التحقق من الرمز…
+
+# pt: Discord ligado: aparece no perfil quando algo tocar
+# tr: Discord مفعّل: يظهر في ملفك الشخصي عند تشغيل أي شيء
+t-79422e3b = Discord مفعّل: يظهر في ملفك الشخصي عند تشغيل أي شيء
+
+# pt: Falando com o Last.fm…
+# tr: جارٍ الاتصال بـ Last.fm…
+t-0624c577 = جارٍ الاتصال بـ Last.fm…
+
+# pt: ID do aplicativo (só números)
+# tr: معرّف التطبيق (أرقام فقط)
+t-f2761a92 = معرّف التطبيق (أرقام فقط)
+
+# pt: Nome de usuário
+# tr: اسم المستخدم
+t-7b53efa6 = اسم المستخدم
+
+# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
+# tr: معرّف التطبيق يتكون من 17 إلى 20 رقمًا (Developer Portal → General Information).
+t-c99d61dc = معرّف التطبيق يتكون من 17 إلى 20 رقمًا (Developer Portal → General Information).
+
+# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
+# tr: انتهت مهلة التفويض. انقر على متابعة للمحاولة مرة أخرى.
+t-315dc12c = انتهت مهلة التفويض. انقر على متابعة للمحاولة مرة أخرى.
+
+# pt: Saiu do Last.fm. As escutas não vão mais para lá.
+# tr: تم تسجيل الخروج من Last.fm. لم تعد الاستماعات تُرسل إليه.
+t-bb952003 = تم تسجيل الخروج من Last.fm. لم تعد الاستماعات تُرسل إليه.
+
+# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
+# tr: تم تسجيل الخروج من ListenBrainz. لم تعد الاستماعات تُرسل إليه.
+t-951b1011 = تم تسجيل الخروج من ListenBrainz. لم تعد الاستماعات تُرسل إليه.
+
+# pt: Segredo compartilhado
+# tr: السر المشترك
+t-3c7ff569 = السر المشترك
+
+# pt: Senha
+# tr: كلمة المرور
+t-9bb5410e = كلمة المرور
+
+# pt: Token do usuário
+# tr: رمز المستخدم
+t-a58687e6 = رمز المستخدم
+
+# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
+
+# pt: Mostrar o Audiophile
+# tr: إظهار Audiophile
+t-302e4028 = إظهار Audiophile
+
+# pt: Sair
+# tr: إنهاء
+t-2a2f64e6 = إنهاء
+
+# pt: não vale no modo portátil
+# tr: غير متاح في الوضع المحمول
+t-faaf3b86 = غير متاح في الوضع المحمول
+
+# pt: {texto} (não entendi)
+# tr: {texto} (لم يُفهم)
+t-4282dd30 = { $texto } (لم يُفهم)
+
+# pt: $a - $t
+# tr: $a - $t
+t-d96972f7 = $a - $t
+
+# pt: *.exe, *.msi, desktop.ini
+# tr: *.exe, *.msi, desktop.ini
+t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
+
+# pt: A imagem passa de 4 MB; escolha uma menor.
+# tr: الصورة تتجاوز 4 MB؛ اختر صورة أصغر.
+t-286143e0 = الصورة تتجاوز 4 MB؛ اختر صورة أصغر.
+
+# pt: A pasta não pode ficar vazia
+# tr: لا يمكن ترك المجلد فارغًا
+t-9c3b57e4 = لا يمكن ترك المجلد فارغًا
+
+# pt: A porta do servidor vai de 1 a 65535
+# tr: يتراوح منفذ الخادم من 1 إلى 65535
+t-299cd028 = يتراوح منفذ الخادم من 1 إلى 65535
+
+# pt: Comando ($ é a pasta)
+# tr: الأمر ($ هو المجلد)
+t-1cdd5777 = الأمر ($ هو المجلد)
+
+# pt: Comando ($ é o arquivo)
+# tr: الأمر ($ هو الملف)
+t-ff2482f1 = الأمر ($ هو الملف)
+
+# pt: Códigos de duas letras: XX, YY
+# tr: رموز من حرفين: XX، YY
+t-e20e7d8d = رموز من حرفين: XX، YY
+
+# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
+# tr: اكتب عناوين IP (IPv4) مفصولة بفواصل؛ * يطابق أي رقم
+t-d89411d7 = اكتب عناوين IP (IPv4) مفصولة بفواصل؛ * يطابق أي رقم
+
+# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
+# tr: اكتب عنوان الخادم، مثلًا server.slsknet.org:2242
+t-01a1177e = اكتب عنوان الخادم، مثلًا server.slsknet.org:2242
+
+# pt: Escreva um IP deste computador (ou deixe vazio)
+# tr: اكتب عنوان IP لهذا الكمبيوتر (أو اتركه فارغًا)
+t-8e64c273 = اكتب عنوان IP لهذا الكمبيوتر (أو اتركه فارغًا)
+
+# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
+# tr: اكتب منفذًا أو نطاقًا بين 1024 و65535، مثلًا 2234-2239
+t-c34212e2 = اكتب منفذًا أو نطاقًا بين 1024 و65535، مثلًا 2234-2239
+
+# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
+# tr: مثال: *.cue، Thumbs.db، مسودات\\
+t-35e47e68 = مثال: *.cue، Thumbs.db، مسودات\
+
+# pt: Ex.: 198.51.100.*
+# tr: مثال: 198.51.100.*
+t-9c12bebf = مثال: 198.51.100.*
+
+# pt: Ex.: 203.0.113.7
+# tr: مثال: 203.0.113.7
+t-d3a291af = مثال: 203.0.113.7
+
+# pt: Ex.: 2234-2239
+# tr: مثال: 2234-2239
+t-4d5f0b1a = مثال: 2234-2239
+
+# pt: Ex.: Estou longe, respondo depois
+# tr: مثال: أنا بعيد، سأرد لاحقًا
+t-c4d1c703 = مثال: أنا بعيد، سأرد لاحقًا
+
+# pt: Imagem do perfil
+# tr: صورة الملف الشخصي
+t-23e7102c = صورة الملف الشخصي
+
+# pt: Motivo mostrado a quem está banido
+# tr: السبب الذي يُعرض على من تم حظرهم
+t-32f356de = السبب الذي يُعرض على من تم حظرهم
+
+# pt: Motivo mostrado a quem está num país bloqueado
+# tr: السبب الذي يُعرض على من يقيم في دولة محجوبة
+t-53e5e3f3 = السبب الذي يُعرض على من يقيم في دولة محجوبة
+
+# pt: Não deu para ler a imagem: {e}
+# tr: تعذّرت قراءة الصورة: {e}
+t-bb5c8fcd = تعذّرت قراءة الصورة: { $e }
+
+# pt: Pasta do que mandam para você
+# tr: مجلد ما يرسله إليك الآخرون
+t-5e9a6045 = مجلد ما يرسله إليك الآخرون
+
+# pt: Pasta dos arquivos pela metade
+# tr: مجلد الملفات غير المكتملة
+t-fc8f8b2c = مجلد الملفات غير المكتملة
+
+# pt: Quem é você, o que coleciona…
+# tr: من أنت، وما الذي تجمعه…
+t-8df10133 = من أنت، وما الذي تجمعه…
+
+# pt: Vazio: automático
+# tr: فارغ: تلقائي
+t-c3a91c4f = فارغ: تلقائي
+
+# pt: jazz, coltrane, vinil
+# tr: jazz، coltrane، فينيل
+t-ab4a9092 = jazz، coltrane، فينيل
+
+# pt: {nome} está ignorado: mensagens e buscas dele somem
+# tr: {nome} متجاهَل: تختفي رسائله وعمليات بحثه
+t-fe846a23 = { $nome } متجاهَل: تختفي رسائله وعمليات بحثه
+
+# pt: {nome} não baixa mais de você
+# tr: لم يعد {nome} قادرًا على التنزيل منك
+t-8119ec50 = لم يعد { $nome } قادرًا على التنزيل منك
+
+# pt: {nome} não está mais ignorado
+# tr: لم يعد {nome} متجاهَلًا
+t-86476e36 = لم يعد { $nome } متجاهَلًا
+
+# pt: {nome} pode baixar de novo
+# tr: يمكن لـ {nome} التنزيل مجددًا
+t-a42de8ee = يمكن لـ { $nome } التنزيل مجددًا
+
+# pt:  · faltam {a0}
+# tr:  · متبقي {a0}
+t-1dc2fe6a = {""} · متبقي { $a0 }
+
+# pt: 01 Abertura.flac
+# tr: 01 Opening.flac
+t-172ab6e0 = 01 Opening.flac
+
+# pt: 02 Céu de Inverno.flac
+# tr: 02 Winter Sky.flac
+t-4b7e8ad9 = 02 Winter Sky.flac
+
+# pt: 03 Ruas Molhadas.flac
+# tr: 03 Wet Streets.flac
+t-85465486 = 03 Wet Streets.flac
+
+# pt: 04 Distância.flac
+# tr: 04 Distance.flac
+t-a2112d3d = 04 Distance.flac
+
+# pt: 05 Farol.flac
+# tr: 05 Lighthouse.flac
+t-8d5d7ab4 = 05 Lighthouse.flac
+
+# pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
+# tr: الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
+t-05c8406e = الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
+
+# pt: BR
+# tr: BR
+t-2edd7375 = BR
+
+# pt: Baixado: {nome}
+# tr: تم التنزيل: {nome}
+t-600a42b0 = تم التنزيل: { $nome }
+
+# pt: Baixando {nome} de {usuario}
+# tr: جارٍ تنزيل {nome} من {usuario}
+t-1b5a71f3 = جارٍ تنزيل { $nome } من { $usuario }
+
+# pt: Baixando {nome} de {u}
+# tr: جارٍ تنزيل {nome} من {u}
+t-173dc0d2 = جارٍ تنزيل { $nome } من { $u }
+
+# pt: Bitrate
+# tr: معدل البت
+t-478b4312 = معدل البت
+
+# pt: Buscas novas começam sem filtros
+# tr: تبدأ عمليات البحث الجديدة بلا فلاتر
+t-dc3efa23 = تبدأ عمليات البحث الجديدة بلا فلاتر
+
+# pt: Caiu ({motivo}); tenta de novo em {segundos} s
+# tr: انقطع الاتصال ({motivo})؛ محاولة أخرى بعد {segundos} ث
+t-86c8b1e9 = انقطع الاتصال ({ $motivo })؛ محاولة أخرى بعد { $segundos } ث
+
+# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
+# tr: مجموعة FLAC، معظمها نسخ CD من مكتبتي. اطلب بهدوء؛ لدي 3 أماكن.
+t-dd774180 = مجموعة FLAC، معظمها نسخ CD من مكتبتي. اطلب بهدوء؛ لدي 3 أماكن.
+
+# pt: Com
+# tr: مع
+t-54186a7e = مع
+
+# pt: Compartilhada
+# tr: مشترك
+t-7e44145e = مشترك
+
+# pt: Compartilhar no Soulseek
+# tr: المشاركة على Soulseek
+t-339d5883 = المشاركة على Soulseek
+
+# pt: Concluído · {a0}
+# tr: اكتمل · {a0}
+t-79854d1c = اكتمل · { $a0 }
+
+# pt: Concluído · {a0} · média {a1}
+# tr: اكتمل · {a0} · المتوسط {a1}
+t-24e79194 = اكتمل · { $a0 } · المتوسط { $a1 }
+
+# pt: Conectado ao Soulseek como {usuario}
+# tr: متصل بـ Soulseek باسم {usuario}
+t-556dff8e = متصل بـ Soulseek باسم { $usuario }
+
+# pt: Conectado como {usuario}
+# tr: متصل باسم {usuario}
+t-a6fa3047 = متصل باسم { $usuario }
+
+# pt: Conectando…
+# tr: جارٍ الاتصال…
+t-c432606d = جارٍ الاتصال…
+
+# pt: Conecte ao Soulseek para buscar.
+# tr: اتصل بـ Soulseek للبحث.
+t-73b4d741 = اتصل بـ Soulseek للبحث.
+
+# pt: Desconectado
+# tr: غير متصل
+t-5f4bc3ab = غير متصل
+
+# pt: Digite um pouco mais para buscar.
+# tr: اكتب أكثر قليلًا للبحث.
+t-c0b93589 = اكتب أكثر قليلًا للبحث.
+
+# pt: Download concluído
+# tr: اكتمل التنزيل
+t-cf1d1440 = اكتمل التنزيل
+
+# pt: Downloads
+# tr: التنزيلات
+t-539307de = التنزيلات
+
+# pt: Envios
+# tr: عمليات الرفع
+t-54073c91 = عمليات الرفع
+
+# pt: Escreva o nome do usuário no campo ao lado.
+# tr: اكتب اسم المستخدم في الحقل المجاور.
+t-37bdea2f = اكتب اسم المستخدم في الحقل المجاور.
+
+# pt: Estes filtros valem para toda busca nova
+# tr: تنطبق هذه الفلاتر على كل بحث جديد
+t-68c5d5fb = تنطبق هذه الفلاتر على كل بحث جديد
+
+# pt: GB
+# tr: GB
+t-5cd0efec = GB
+
+# pt: MB
+# tr: MB
+t-44dfd4ae = MB
+
+# pt: Música
+# tr: الموسيقى
+t-1cbe5f71 = الموسيقى
+
+# pt: Música\\Banda Exemplo
+# tr: الموسيقى\\فرقة مثال
+t-e48efbd3 = الموسيقى\فرقة مثال
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
+# tr: الموسيقى\\فرقة مثال\\2019 - ألبوم مثال
+t-5d7ad198 = الموسيقى\فرقة مثال\2019 - ألبوم مثال
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
+# tr: الموسيقى\\فرقة مثال\\2019 - ألبوم مثال\\
+t-ec58378c = الموسيقى\فرقة مثال\2019 - ألبوم مثال\
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
+# tr: الموسيقى\\فرقة مثال\\2019 - ألبوم مثال\\{f}
+t-e58fb75c = الموسيقى\فرقة مثال\2019 - ألبوم مثال\{ $f }
+
+# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
+# tr: الموسيقى\\فرقة مثال\\2021 - ألبوم ثانٍ
+t-e350e9c8 = الموسيقى\فرقة مثال\2021 - ألبوم ثانٍ
+
+# pt: Música\\Outra Banda\\Single
+# tr: الموسيقى\\فرقة أخرى\\Single
+t-e9f0341a = الموسيقى\فرقة أخرى\Single
+
+# pt: Na fila do outro lado
+# tr: في قائمة الانتظار على الطرف الآخر
+t-39b95506 = في قائمة الانتظار على الطرف الآخر
+
+# pt: Na fila · {l}º lugar
+# tr: في قائمة الانتظار · المركز {l}
+t-3c3de0bc = في قائمة الانتظار · المركز { $l }
+
+# pt: Na fila: {a0}
+# tr: في قائمة الانتظار: {a0}
+t-5932965f = في قائمة الانتظار: { $a0 }
+
+# pt: Nenhuma porta livre para o Soulseek: {erro}
+# tr: لا يوجد منفذ حر لـ Soulseek: {erro}
+t-689321f7 = لا يوجد منفذ حر لـ Soulseek: { $erro }
+
+# pt: Nome do usuário
+# tr: اسم المستخدم
+t-a7c25718 = اسم المستخدم
+
+# pt: Não deu para baixar {nome}: {motivo}
+# tr: تعذّر تنزيل {nome}: {motivo}
+t-9dac836c = تعذّر تنزيل { $nome }: { $motivo }
+
+# pt: Não deu para gravar a configuração do Soulseek: {e}
+# tr: تعذّر حفظ إعدادات Soulseek: {e}
+t-f581205c = تعذّر حفظ إعدادات Soulseek: { $e }
+
+# pt: Não deu para ligar o Soulseek: {e}
+# tr: تعذّر تشغيل Soulseek: {e}
+t-45f3acd2 = تعذّر تشغيل Soulseek: { $e }
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: رفض Soulseek تسجيل الدخول: {m}
+t-63bb9cac = رفض Soulseek تسجيل الدخول: { $m }
+
+# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
+# tr: اسم المستخدم يصل إلى 30 حرفًا، دون مسافات في الطرفين.
+t-444024d0 = اسم المستخدم يصل إلى 30 حرفًا، دون مسافات في الطرفين.
+
+# pt: O que procurar sempre (ex.: miles davis kind of blue)
+# tr: ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
+t-6d21d0a7 = ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
+
+# pt: Pasta baixada
+# tr: تم تنزيل المجلد
+t-eb585d1c = تم تنزيل المجلد
+
+# pt: Pasta baixada: {nome}
+# tr: تم تنزيل المجلد: {nome}
+t-dc30dd5d = تم تنزيل المجلد: { $nome }
+
+# pt: Pasta dos downloads
+# tr: مجلد التنزيلات
+t-d3ee09e7 = مجلد التنزيلات
+
+# pt: Pausado
+# tr: متوقف مؤقتًا
+t-a865c690 = متوقف مؤقتًا
+
+# pt: País
+# tr: البلد
+t-ed0bd6b3 = البلد
+
+# pt: Pedindo a pasta {nome} a {u}…
+# tr: جارٍ طلب المجلد {nome} من {u}…
+t-e958656d = جارٍ طلب المجلد { $nome } من { $u }…
+
+# pt: Pedindo…
+# tr: جارٍ الطلب…
+t-15bb44fc = جارٍ الطلب…
+
+# pt: Preencha o usuário e a senha.
+# tr: املأ اسم المستخدم وكلمة المرور.
+t-fdbab0f8 = املأ اسم المستخدم وكلمة المرور.
+
+# pt: Raridades
+# tr: النوادر
+t-ebe80162 = النوادر
+
+# pt: Recusado: {a0}
+# tr: مرفوض: {a0}
+t-5dada1f0 = مرفوض: { $a0 }
+
+# pt: Saiu do Soulseek. A senha foi apagada deste computador.
+# tr: تم تسجيل الخروج من Soulseek. حُذفت كلمة المرور من هذا الكمبيوتر.
+t-53738e0f = تم تسجيل الخروج من Soulseek. حُذفت كلمة المرور من هذا الكمبيوتر.
+
+# pt: Sem
+# tr: بدون
+t-1fb19078 = بدون
+
+# pt: Sem porta livre: {erro}
+# tr: لا يوجد منفذ حر: {erro}
+t-7858b89a = لا يوجد منفذ حر: { $erro }
+
+# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
+# tr: سجّل حساب Soulseek الخاص بك الدخول من مكان آخر، وانتهت هذه الجلسة.
+t-321aa523 = سجّل حساب Soulseek الخاص بك الدخول من مكان آخر، وانتهت هذه الجلسة.
+
+# pt: Sua conta entrou em outro lugar
+# tr: سجّل حسابك الدخول من مكان آخر
+t-d249a57a = سجّل حسابك الدخول من مكان آخر
+
+# pt: Tamanho
+# tr: الحجم
+t-5c6c5bbb = الحجم
+
+# pt: Tipo
+# tr: النوع
+t-d9d80e9f = النوع
+
+# pt: Usuários
+# tr: المستخدمون
+t-e13a8873 = المستخدمون
+
+# pt: Wishlist encontrou algo
+# tr: وجدت قائمة الأمنيات شيئًا
+t-2ddd5114 = وجدت قائمة الأمنيات شيئًا
+
+# pt: Wishlist: {quanto} para “{termo}”
+# tr: قائمة الأمنيات: {quanto} لـ “{termo}”
+t-0d426660 = قائمة الأمنيات: { $quanto } لـ “{ $termo }”
+
+# pt: arquivo
+# tr: ملف
+t-0fe3622c = ملف
+
+# pt: arquivos
+# tr: ملفات
+t-61f3db8d = ملفات
+
+# pt: banda exemplo disco exemplo
+# tr: فرقة مثال ألبوم مثال
+t-e8e022ff = فرقة مثال ألبوم مثال
+
+# pt: ex.: >20m <=50m
+# tr: مثال: >20m <=50m
+t-e9e81876 = مثال: >20m <=50m
+
+# pt: ex.: >2:00
+# tr: مثال: >2:00
+t-cbcef7ae = مثال: >2:00
+
+# pt: ex.: >=320
+# tr: مثال: >=320
+t-bed095f8 = مثال: >=320
+
+# pt: ex.: XX !YY
+# tr: مثال: XX !YY
+t-bb9393dd = مثال: XX !YY
+
+# pt: ex.: flac !mp3
+# tr: مثال: flac !mp3
+t-bad26ebd = مثال: flac !mp3
+
+# pt: ex.: live|karaoke
+# tr: مثال: live|karaoke
+t-2a72fd8c = مثال: live|karaoke
+
+# pt: ex.: remaster|deluxe
+# tr: مثال: remaster|deluxe
+t-38ab3882 = مثال: remaster|deluxe
+
+# pt: miles davis kind of blue flac
+# tr: miles davis kind of blue flac
+t-b6e59ae3 = miles davis kind of blue flac
+
+# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
+# tr: mp3\\فرقة مثال\\ألبوم مثال\\{a0}
+t-eefbe684 = mp3\فرقة مثال\ألبوم مثال\{ $a0 }
+
+# pt: nara leão 1964
+# tr: nara leão 1964
+t-bdb3d34d = nara leão 1964
+
+# pt: nome de usuário inválido
+# tr: اسم مستخدم غير صالح
+t-7e7fc37b = اسم مستخدم غير صالح
+
+# pt: resultado novo
+# tr: نتيجة جديدة
+t-e42bb1aa = نتيجة جديدة
+
+# pt: resultados novos
+# tr: نتائج جديدة
+t-fd576a6a = نتائج جديدة
+
+# pt: senha errada
+# tr: كلمة مرور خاطئة
+t-99c676e3 = كلمة مرور خاطئة
+
+# pt: servidor cheio
+# tr: الخادم ممتلئ
+t-4d50ceef = الخادم ممتلئ
+
+# pt: servidor só para contas registradas
+# tr: الخادم للحسابات المسجلة فقط
+t-8325bced = الخادم للحسابات المسجلة فقط
+
+# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
+# tr: share\\فرقة مثال - ألبوم مثال (2019) [FLAC]\\{f}
+t-12a0b530 = share\فرقة مثال - ألبوم مثال (2019) [FLAC]\{ $f }
+
+# pt: trilha sonora
+# tr: موسيقى تصويرية
+t-816f2df3 = موسيقى تصويرية
+
+# pt: trilha sonora exemplo
+# tr: موسيقى تصويرية مثال
+t-0a7b4f4b = موسيقى تصويرية مثال
+
+# pt: versão do cliente recusada
+# tr: رُفضت نسخة العميل
+t-5b7c05d1 = رُفضت نسخة العميل
+
+# pt: {a0} de {a1} · {a2}{eta}
+# tr: {a0} من {a1} · {a2}{eta}
+t-befdda79 = { $a0 } من { $a1 } · { $a2 }{ $eta }
+
+# pt: {a0} pediu um arquivo seu
+# tr: طلب {a0} أحد ملفاتك
+t-bf7e4685 = طلب { $a0 } أحد ملفاتك
+
+# pt: {base}01 Abertura.flac
+# tr: {base}01 Opening.flac
+t-93e4769f = { $base }01 Opening.flac
+
+# pt: {base}02 Céu de Inverno.flac
+# tr: {base}02 Winter Sky.flac
+t-098c2fe0 = { $base }02 Winter Sky.flac
+
+# pt: {base}03 Ruas Molhadas.flac
+# tr: {base}03 Wet Streets.flac
+t-b4775f0f = { $base }03 Wet Streets.flac
+
+# pt: {nome}: {a0} na fila
+# tr: {nome}: {a0} في قائمة الانتظار
+t-4a118f0a = { $nome }: { $a0 } في قائمة الانتظار
+
+# pt: {quanto} para “{termo}”
+# tr: {quanto} لـ “{termo}”
+t-33cf890b = { $quanto } لـ “{ $termo }”
+
+# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
+# tr: أُضيفت “{termo}” إلى قائمة الأمنيات: تُبحث وحدها من وقت لآخر
+t-a4f8b54e = أُضيفت “{ $termo }” إلى قائمة الأمنيات: تُبحث وحدها من وقت لآخر
+
+# pt: “{termo}” já está na wishlist
+# tr: “{termo}” موجودة بالفعل في قائمة الأمنيات
+t-de0c7d63 = “{ $termo }” موجودة بالفعل في قائمة الأمنيات
+
+# pt: “{t}” saiu da wishlist
+# tr: أُزيلت “{t}” من قائمة الأمنيات
+t-18cfbf06 = أُزيلت “{ $t }” من قائمة الأمنيات
+
+# pt: A sala {sala} é privada de outra pessoa
+# tr: الغرفة {sala} خاصة بشخص آخر
+t-331301e0 = الغرفة { $sala } خاصة بشخص آخر
+
+# pt: Amigos
+# tr: الأصدقاء
+t-0862836d = الأصدقاء
+
+# pt: Artista, gênero, assunto…
+# tr: الفنان، النوع، الموضوع…
+t-5177378c = الفنان، النوع، الموضوع…
+
+# pt: Conecte ao Soulseek para entrar numa sala
+# tr: اتصل بـ Soulseek للانضمام إلى غرفة
+t-1594a8d9 = اتصل بـ Soulseek للانضمام إلى غرفة
+
+# pt: Conecte ao Soulseek para mandar mensagens
+# tr: اتصل بـ Soulseek لإرسال الرسائل
+t-2d6a277d = اتصل بـ Soulseek لإرسال الرسائل
+
+# pt: Conversar com…
+# tr: محادثة مع…
+t-53194bc1 = محادثة مع…
+
+# pt: Conversas
+# tr: المحادثات
+t-d2f7cdc5 = المحادثات
+
+# pt: Convidar alguém
+# tr: ادعُ شخصًا
+t-4babac89 = ادعُ شخصًا
+
+# pt: Interesses
+# tr: الاهتمامات
+t-71481092 = الاهتمامات
+
+# pt: Mensagem  (/me age, /np anuncia a faixa)
+# tr: الرسالة  (/me يصف فعلًا، /np يعلن المقطع)
+t-0da0bbed = الرسالة  (/me يصف فعلًا، /np يعلن المقطع)
+
+# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
+# tr: رسالة إلى الغرفة  (/me يصف فعلًا، /np يعلن المقطع، /ticker يترك ملاحظة)
+t-f59b9eab = رسالة إلى الغرفة  (/me يصف فعلًا، /np يعلن المقطع، /ticker يترك ملاحظة)
+
+# pt: Nada tocando agora para anunciar
+# tr: لا يوجد ما يُشغَّل الآن للإعلان عنه
+t-dacfb542 = لا يوجد ما يُشغَّل الآن للإعلان عنه
+
+# pt: Nome da sala
+# tr: اسم الغرفة
+t-c636396a = اسم الغرفة
+
+# pt: Nome de quem adicionar
+# tr: اسم من تريد إضافته
+t-4de48f8f = اسم من تريد إضافته
+
+# pt: Nota sobre o amigo
+# tr: ملاحظة عن الصديق
+t-91c22922 = ملاحظة عن الصديق
+
+# pt: O modelo do /np ficou vazio para esta faixa
+# tr: قالب /np فارغ لهذا المقطع
+t-c76e5a87 = قالب /np فارغ لهذا المقطع
+
+# pt: Procurar sala
+# tr: ابحث عن غرفة
+t-afb128bc = ابحث عن غرفة
+
+# pt: Recado deixado na sala
+# tr: تُركت ملاحظة في الغرفة
+t-10cecd29 = تُركت ملاحظة في الغرفة
+
+# pt: Recado tirado
+# tr: أُزيلت الملاحظة
+t-2b7b8a38 = أُزيلت الملاحظة
+
+# pt: Salas
+# tr: الغرف
+t-26dc721b = الغرف
+
+# pt: Você foi aceito na sala privada {sala}
+# tr: تم قبولك في الغرفة الخاصة {sala}
+t-dde4dde1 = تم قبولك في الغرفة الخاصة { $sala }
+
+# pt: Você perdeu o acesso a esta sala
+# tr: فقدت الوصول إلى هذه الغرفة
+t-e10fcdcf = فقدت الوصول إلى هذه الغرفة
+
+# pt: agora há pouco
+# tr: قبل قليل
+t-8e86ff7d = قبل قليل
+
+# pt: alguém tem a remasterização de 2020 do Kind of Blue?
+# tr: هل لدى أحد نسخة Kind of Blue المُعاد إصدارها عام 2020؟
+t-24bfdf52 = هل لدى أحد نسخة Kind of Blue المُعاد إصدارها عام 2020؟
+
+# pt: bossa nova
+# tr: bossa nova
+t-2b18510f = bossa nova
+
+# pt: cool jazz
+# tr: cool jazz
+t-5aa56721 = cool jazz
+
+# pt: entrou no Soulseek
+# tr: انضم إلى Soulseek
+t-ccc97bde = انضم إلى Soulseek
+
+# pt: eu tenho a de 2020, pode pegar na pasta Jazz
+# tr: عندي نسخة 2020، خذها من مجلد Jazz
+t-84d7a3cd = عندي نسخة 2020، خذها من مجلد Jazz
+
+# pt: free jazz
+# tr: free jazz
+t-a394ca6c = free jazz
+
+# pt: hard bop
+# tr: hard bop
+t-1fbc9a85 = hard bop
+
+# pt: há {a0} dias
+# tr: قبل {a0} يوم
+t-5f2ff6fd = قبل { $a0 } يوم
+
+# pt: há {a0} h
+# tr: قبل {a0} س
+t-91d41252 = قبل { $a0 } س
+
+# pt: há {a0} min
+# tr: قبل {a0} د
+t-4d7dfb1a = قبل { $a0 } د
+
+# pt: john coltrane
+# tr: john coltrane
+t-6909cdda = john coltrane
+
+# pt: modal jazz
+# tr: modal jazz
+t-15a36eb3 = modal jazz
+
+# pt: ouvindo A Love Supreme
+# tr: يستمع إلى A Love Supreme
+t-f8df35d7 = يستمع إلى A Love Supreme
+
+# pt: saiu do Soulseek
+# tr: غادر Soulseek
+t-1ee79713 = غادر Soulseek
+
+# pt: samba de raiz
+# tr: samba de raiz
+t-622e9aba = samba de raiz
+
+# pt: soul jazz
+# tr: soul jazz
+t-094cc733 = soul jazz
+
+# pt: tenho a de 1997, em FLAC 24/96
+# tr: عندي نسخة 1997، بصيغة FLAC 24/96
+t-624dcc2b = عندي نسخة 1997، بصيغة FLAC 24/96
+
+# pt: toca na banda do bairro
+# tr: يعزف في فرقة الحي
+t-1934a67d = يعزف في فرقة الحي
+
+# pt: trilhas sonoras
+# tr: موسيقى تصويرية
+t-228ffc2f = موسيقى تصويرية
+
+# pt: troca discos de jazz; tem o box do Coltrane
+# tr: يتبادل أسطوانات الجاز؛ عنده مجموعة Coltrane
+t-f8711bd3 = يتبادل أسطوانات الجاز؛ عنده مجموعة Coltrane
+
+# pt: valeu, ouvinte_exemplo! já está na fila
+# tr: شكرًا، example_listener! هي في قائمة الانتظار بالفعل
+t-718d4edd = شكرًا، example_listener! هي في قائمة الانتظار بالفعل
+
+# pt: {nome} entrou
+# tr: انضم {nome}
+t-47ccfc73 = انضم { $nome }
+
+# pt: {nome} entrou nos amigos
+# tr: أصبح {nome} من أصدقائك
+t-99bc89bd = أصبح { $nome } من أصدقائك
+
+# pt: {nome} já é amigo
+# tr: {nome} صديق بالفعل
+t-f866668b = { $nome } صديق بالفعل
+
+# pt: {nome} saiu dos amigos
+# tr: غادر {nome} قائمة أصدقائك
+t-eb444e4e = غادر { $nome } قائمة أصدقائك
+
+# pt: {usuario} citou você em {sala}
+# tr: ذكرك {usuario} في {sala}
+t-69a42ca3 = ذكرك { $usuario } في { $sala }
+
+# pt: {usuario} saiu
+# tr: غادر {usuario}
+t-ea45d0b5 = غادر { $usuario }
+
+# pt: {u} foi convidado para {sala}
+# tr: تمت دعوة {u} إلى {sala}
+t-20d10d42 = تمت دعوة { $u } إلى { $sala }
+
+# pt: {u} ganhou acesso à sala
+# tr: حصل {u} على الوصول إلى الغرفة
+t-cf10bf66 = حصل { $u } على الوصول إلى الغرفة
+
+# pt: {u} perdeu o acesso à sala
+# tr: فقد {u} الوصول إلى الغرفة
+t-8724036a = فقد { $u } الوصول إلى الغرفة
+
+# pt: atenção
+# tr: تنبيه
+t-abed719c = تنبيه
+
+# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
+# tr: تعذّر تحميل tokens.toml في حزمة السمة ({e})؛ سيُستخدم الإعداد الافتراضي.
+t-f936d01c = تعذّر تحميل tokens.toml في حزمة السمة ({ $e })؛ سيُستخدم الإعداد الافتراضي.

@@ -203,18 +203,15 @@ impl Casca {
     fn bv_ola(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let pe = self.bv_rodape(None, (tr!("Começar"), Acao::BoasVindas(Some(1))), v, cx);
         // R7.12: o idioma logo na primeira tela (o do sistema já vem escolhido)
+        // R8.10: com 25 idiomas, o mesmo menu das configurações (segmentos não cabem)
         let atual = self.motor.config().interface.idioma;
-        let mut opcoes: Vec<(&'static str, &'static str)> = vec![("monitor", tr_chave!("Do sistema"))];
-        let mut acoes = vec![Acao::Config(crate::config_ui::AcaoConfig::Idioma("sistema".into()))];
-        let mut i_idioma = 0;
-        for (i, (k, nome, _)) in i18n::IDIOMAS.iter().enumerate() {
-            opcoes.push(("languages", nome));
-            acoes.push(Acao::Config(crate::config_ui::AcaoConfig::Idioma((*k).into())));
-            if atual == *k {
-                i_idioma = i + 1;
-            }
-        }
-        let idiomas = self.segmentos("bv_idioma", &opcoes, i_idioma, 150.0, acoes, v, cx);
+        let idiomas = div().w(px(320.0)).child(self.seletor(
+            "bv_idioma_sel",
+            crate::config_ui::nome_idioma(&atual),
+            Acao::Config(crate::config_ui::AcaoConfig::MenuIdioma),
+            v,
+            cx,
+        ));
         div()
             .flex()
             .flex_col()

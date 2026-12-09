@@ -213,6 +213,10 @@ t-ec930951 = From the playing cover
 # tr: Dynamic (album when the album plays in order)
 t-7dacc469 = Dynamic (album when the album plays in order)
 
+# pt: Do sistema
+# tr: System
+t-ee2db60c = System
+
 # pt: Embaralhar
 # tr: Shuffle
 t-d2a6f690 = Shuffle
@@ -3805,6 +3809,10 @@ t-50f07135 = { $a0 } (default now)
 # tr: {a0} left the collection. The files stay on disk.
 t-1b128116 = { $a0 } left the collection. The files stay on disk.
 
+# pt: {a0} · a revisar
+# tr: {a0} · not reviewed
+t-06c28170 = { $a0 } · not reviewed
+
 # pt: {s} já é “{a0}”.
 # tr: {s} is already “{a0}”.
 t-072ce554 = { $s } is already “{ $a0 }”.
@@ -4530,14 +4538,6 @@ t-3e705b3f = More
 # tr: Nothing found for “{q}”
 t-8d781cc2 = Nothing found for “{ $q }”
 
-# pt: Paleta
-# tr: Palette
-t-697c97f6 = Palette
-
-# pt: Paleta > Input
-# tr: Palette > Input
-t-38c95d70 = Palette > Input
-
 # pt: Parar
 # tr: Stop
 t-35833fbb = Stop
@@ -4885,10 +4885,6 @@ t-89f5f1fb = ACCENT · { $a0 }
 # pt: Do seu jeito
 # tr: Your way
 t-d5bf689e = Your way
-
-# pt: Do sistema
-# tr: System
-t-ee2db60c = System
 
 # pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
 # tr: Pick one or more folders. Audiophile reads the tags and covers and keeps up with whatever changes in them. You can change this later in Settings → Collection.

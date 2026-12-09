@@ -17,6 +17,8 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CAT = os.path.join(RAIZ, 'crates', 'i18n', 'catalogos')
 B = chr(92)
+# R8.10: só estes foram revisados por gente; os outros saem com o aviso "a revisar" no topo
+REVISADOS = {'en'}
 
 
 def fnv(s):
@@ -108,7 +110,12 @@ def ler_ftl(caminho):
 def escrever(lang, vistos, trad):
     nome = os.path.join(CAT, f'{lang}.ftl')
     linhas = [f'# Audiófilo — {lang}. Gerado por tools/i18n/extrair.py a partir do português no código.',
-              '# Para traduzir: python -X utf8 tools/i18n/extrair.py --faltando ' + lang, '']
+              '# Para traduzir: python -X utf8 tools/i18n/extrair.py --faltando ' + lang]
+    if lang not in REVISADOS:
+        linhas += ['# A REVISAR: traduzido por máquina a partir do português e do inglês (R8.10); ninguém revisou',
+                   '# ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em',
+                   '# REVISADOS no extrair.py.']
+    linhas.append('')
     n = 0
     for k in sorted(vistos, key=lambda k: (vistos[k][1], vistos[k][0])):
         if k not in trad:

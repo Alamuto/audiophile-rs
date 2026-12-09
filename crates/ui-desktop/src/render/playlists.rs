@@ -394,6 +394,12 @@ impl Casca {
             self.menu_esteira(alvo, 520.0, 300.0);
             return;
         }
+        if qual == "menu_idioma" {
+            // R8.10: o menu de idiomas (com a marca "a revisar") aberto no meio da janela
+            self.ponto_menu = (700.0, 120.0);
+            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::MenuIdioma), window, cx);
+            return;
+        }
         if qual == "menu_dormir" {
             self.escolher_dormir(crate::dormir_ui::EscolhaDormir::Minutos(30));
             self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Mais), window, cx);

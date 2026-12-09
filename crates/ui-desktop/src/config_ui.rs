@@ -507,6 +507,9 @@ pub fn nome_idioma(codigo: &str) -> String {
     }
     if codigo.is_empty() || codigo == "sistema" {
         trf!("Do sistema ({a0})", a0 = nome(i18n::do_sistema()))
+    } else if i18n::a_revisar(codigo) {
+        // R8.10: tradução de máquina que ninguém revisou ainda
+        trf!("{a0} · a revisar", a0 = nome(codigo))
     } else {
         nome(codigo)
     }
@@ -874,11 +877,11 @@ impl Casca {
                     )
                     .marcado(atual.is_empty() || atual == "sistema"),
                 ];
-                for (k, nome, _) in i18n::IDIOMAS {
+                for (k, _, _) in i18n::oferecidos() {
                     itens.push(
                         crate::listas::ItemSuspenso::novo(
                             "languages",
-                            *nome,
+                            nome_idioma(k),
                             crate::app::Acao::Config(AcaoConfig::Idioma((*k).into())),
                         )
                         .marcado(atual == *k),

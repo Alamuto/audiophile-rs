@@ -14,10 +14,60 @@ use fluent_bundle::concurrent::FluentBundle;
 use fluent_bundle::{FluentArgs, FluentResource, FluentValue};
 
 /// Os idiomas que o app oferece: código BCP 47, nome no próprio idioma, catálogo.
+/// R8.10: além de português e inglês, os 23 outros idiomas do Dopamine, traduzidos por máquina e marcados
+/// "a revisar" (o topo de cada `.ftl` diz isso; `a_revisar` diz quais são).
 pub const IDIOMAS: &[(&str, &str, &str)] = &[
     ("pt-BR", "Português (Brasil)", ""),
     ("en", "English", include_str!("../catalogos/en.ftl")),
+    ("ar", "العربية", include_str!("../catalogos/ar.ftl")),
+    ("bg", "Български", include_str!("../catalogos/bg.ftl")),
+    ("cs", "Čeština", include_str!("../catalogos/cs.ftl")),
+    ("de", "Deutsch", include_str!("../catalogos/de.ftl")),
+    ("el", "Ελληνικά", include_str!("../catalogos/el.ftl")),
+    ("es", "Español", include_str!("../catalogos/es.ftl")),
+    ("fa", "فارسی", include_str!("../catalogos/fa.ftl")),
+    ("fr", "Français", include_str!("../catalogos/fr.ftl")),
+    ("he", "עברית", include_str!("../catalogos/he.ftl")),
+    ("hr", "Hrvatski", include_str!("../catalogos/hr.ftl")),
+    ("it", "Italiano", include_str!("../catalogos/it.ftl")),
+    ("ja-JP", "日本語", include_str!("../catalogos/ja-JP.ftl")),
+    ("ko", "한국어", include_str!("../catalogos/ko.ftl")),
+    ("ku", "Kurdî", include_str!("../catalogos/ku.ftl")),
+    ("nl", "Nederlands", include_str!("../catalogos/nl.ftl")),
+    ("pl", "Polski", include_str!("../catalogos/pl.ftl")),
+    ("pt-PT", "Português (Portugal)", include_str!("../catalogos/pt-PT.ftl")),
+    ("ru", "Русский", include_str!("../catalogos/ru.ftl")),
+    ("sv", "Svenska", include_str!("../catalogos/sv.ftl")),
+    ("tr", "Türkçe", include_str!("../catalogos/tr.ftl")),
+    ("vi", "Tiếng Việt", include_str!("../catalogos/vi.ftl")),
+    ("zh-CN", "简体中文", include_str!("../catalogos/zh-CN.ftl")),
+    ("zh-TW", "繁體中文", include_str!("../catalogos/zh-TW.ftl")),
 ];
+
+/// Os idiomas cuja tradução ninguém revisou ainda (o seletor mostra isso ao lado do nome).
+pub fn a_revisar(codigo: &str) -> bool {
+    !matches!(codigo, "pt-BR" | "en")
+}
+
+/// Os que se escrevem da direita para a esquerda.
+pub fn da_direita(codigo: &str) -> bool {
+    matches!(codigo, "ar" | "fa" | "he")
+}
+
+static SEM_DIREITA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// R8.10: o GPUI ainda não ordena texto da direita para a esquerda (as letras saem em ordem invertida), então
+/// o PC chama isto no começo e esses idiomas somem do seletor e da escolha automática (questionário da R8,
+/// item 11). O celular mostra os três normalmente.
+pub fn sem_escrita_da_direita() {
+    SEM_DIREITA.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Os idiomas que este app oferece (`IDIOMAS` menos os que ele não consegue mostrar).
+pub fn oferecidos() -> impl Iterator<Item = &'static (&'static str, &'static str, &'static str)> {
+    let sem = SEM_DIREITA.load(std::sync::atomic::Ordering::Relaxed);
+    IDIOMAS.iter().filter(move |(k, ..)| !(sem && da_direita(k)))
+}
 
 /// A chave de uma frase em português.
 pub const fn chave_u32(pt: &str) -> u32 {
@@ -54,9 +104,20 @@ pub fn do_sistema() -> &'static str {
     escolher(&loc)
 }
 
-/// O melhor dos oferecidos para um código qualquer ("en-US" → "en", "pt-PT" → "pt-BR").
+/// O melhor dos oferecidos para um código qualquer ("en-US" → "en", "pt" → "pt-BR"); um idioma que este app
+/// não mostra vira inglês.
 pub fn escolher(codigo: &str) -> &'static str {
+    let k = escolher_entre_todos(codigo);
+    if da_direita(k) && SEM_DIREITA.load(std::sync::atomic::Ordering::Relaxed) { "en" } else { k }
+}
+
+fn escolher_entre_todos(codigo: &str) -> &'static str {
     let c = codigo.replace('_', "-").to_ascii_lowercase();
+    // chinês: tradicional em Taiwan, Hong Kong, Macau e quando o código diz "Hant"; senão simplificado
+    if c == "zh" || c.starts_with("zh-") {
+        let trad = ["-tw", "-hk", "-mo", "-hant"].iter().any(|s| c.contains(s));
+        return if trad { "zh-TW" } else { "zh-CN" };
+    }
     if let Some((k, ..)) = IDIOMAS.iter().find(|(k, ..)| k.to_ascii_lowercase() == c) {
         return k;
     }
@@ -189,7 +250,12 @@ mod testes {
     #[test]
     fn escolhe_o_mais_perto() {
         assert_eq!(escolher("en-US"), "en");
-        assert_eq!(escolher("pt_PT"), "pt-BR");
+        assert_eq!(escolher("pt_PT"), "pt-PT");
+        assert_eq!(escolher("pt"), "pt-BR");
+        assert_eq!(escolher("ja"), "ja-JP");
+        assert_eq!(escolher("zh-Hant-HK"), "zh-TW");
+        assert_eq!(escolher("zh_CN"), "zh-CN");
+        assert_eq!(escolher("de-AT"), "de");
         assert_eq!(escolher("xx"), "pt-BR");
     }
 

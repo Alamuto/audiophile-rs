@@ -739,8 +739,8 @@ pub fn traduzir(pt: String) -> String {
     i18n::traduzir(&pt)
 }
 
-/// Os idiomas oferecidos: código e nome no próprio idioma.
+/// Os idiomas oferecidos: código, nome no próprio idioma e "1" se a tradução ainda está a revisar (R8.10).
 #[uniffi::export]
 pub fn idiomas() -> Vec<String> {
-    i18n::IDIOMAS.iter().map(|(k, n, _)| format!("{k}\t{n}")).collect()
+    i18n::IDIOMAS.iter().map(|(k, n, _)| format!("{k}\t{n}\t{}", u8::from(i18n::a_revisar(k)))).collect()
 }

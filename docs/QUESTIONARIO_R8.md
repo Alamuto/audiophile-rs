@@ -52,3 +52,25 @@ Cada pergunta tem a opção recomendada marcada com ★. Responder "aceito" vale
     instalados"): mexe no seu Windows.
     - a) Eu instalo na R8.11.
     - b) ★ Você instala pelo botão "Instalar neste PC" (Configurações › Sistema) quando fizer a troca na R9.
+
+## E. Idiomas (R8.10)
+
+11. **Árabe, persa e hebraico no PC.** Na captura, o texto desses três sai com as letras e as palavras em ordem
+    invertida: o GPUI desenha tudo da esquerda para a direita (as letras árabes se ligam, mas a frase fica de trás
+    para a frente). Por isso o PC **esconde** os três do seletor e, se o Windows estiver num deles, usa inglês.
+    No celular os três aparecem e o texto sai certo (o Android cuida da ordem); a tela só espelha quando o
+    próprio aparelho está nesse idioma.
+    - a) ★ Deixar assim no PC até alguém pedir.
+    - b) Fazer agora: reordenar cada frase para a ordem visual (crate `unicode-bidi`) e, no árabe e no persa,
+      trocar as letras pelas formas de apresentação já ligadas (como fazem os "reshapers"); a casca continua sem
+      espelhar. Precisa baixar duas crates.
+12. **Os 23 idiomas novos** foram traduzidos por máquina e aparecem como "· a revisar" no seletor.
+    - a) ★ Ficam assim; quem revisar um idioma tira a marca (lista `REVISADOS` no `tools/i18n/extrair.py` e
+      `i18n::a_revisar`).
+    - b) Mostrar só português e inglês até haver revisão.
+13. **Aviso:** o "Iniciar com o Windows" que você ligou no app novo aponta para a pasta de compilação
+    (`target\release\build\ui-desktop\…\out\audiophile_desktop.exe`). Essa pasta muda quando o código muda; numa
+    compilação ela já estava em uso e eu renomeei o exe antigo para `.velho` (o app aberto continuou aberto). O
+    "Instalar neste PC" (item 10) passa a entrada para o lugar fixo.
+    - a) ★ Resolver junto com a instalação na R9.
+    - b) Eu desligo a entrada agora (precisa do seu sim: mexe no seu Windows).
