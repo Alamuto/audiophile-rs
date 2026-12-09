@@ -230,8 +230,22 @@ impl Motor {
         Ok(r)
     }
 
+    /// Faixas que saíram da coleção de propósito (apagadas ou trocadas por versão melhor): os Opus delas
+    /// saem dos prontos já na próxima rodada, que roda agora, sem a carência de quem só sumiu; na próxima
+    /// sincronização saem dos aparelhos.
+    pub(crate) fn tirar_dos_prontos(&self, faixas: &[PathBuf]) {
+        self.0
+            .curadoria
+            .lock()
+            .unwrap()
+            .propagador
+            .get_or_insert_with(remocao::Propagador::new)
+            .autorizar(faixas);
+        self.esteira(crate::esteira::Comando::Curar(false));
+    }
+
     /// Apaga um álbum: as faixas vão para a lixeira (30 dias), nada sai de vez; a remoção propagada tira
-    /// os Opus dos prontos na rodada seguinte. Devolve onde ficou.
+    /// os Opus dos prontos logo em seguida. Devolve onde ficou.
     pub fn apagar_album(&self, faixas: &[PathBuf]) -> Res<PathBuf> {
         if faixas.len() > MAX_APAGAR {
             return Err(crate::Erro::Arquivo(
@@ -245,6 +259,9 @@ impl Motor {
         match curadoria::apagar_para_lixeira(faixas, &c.esteira.colecao, &self.lixeira(), jiff::Timestamp::now())? {
             Some(p) => {
                 info!("curadoria: álbum apagado ({} faixa(s)) → {}", faixas.len(), p.display());
+                // o usuário apagou: os Opus saem dos prontos já nesta rodada (sem a carência de quem só sumiu)
+                // e, na próxima sincronização, dos aparelhos, sem esperar os 10 minutos da curadoria
+                self.tirar_dos_prontos(faixas);
                 Ok(p)
             }
             None => Err(crate::Erro::Arquivo(

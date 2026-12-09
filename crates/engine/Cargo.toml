@@ -47,4 +47,7 @@ ctrlc = "3"
 windows-sys = { version = "0.61", features = ["Win32_System_Power", "Win32_System_Registry", "Win32_Foundation"] }
 
 [dev-dependencies]
+# o ensaio de ponta a ponta (R9): servidor Soulseek falso e ruído para os FLAC de teste
+slsk-net = { path = "../slsk-net" }
+rustfft = "6.4"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }

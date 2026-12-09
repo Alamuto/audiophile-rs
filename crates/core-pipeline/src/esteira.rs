@@ -180,6 +180,10 @@ pub type Analisador = Box<dyn Fn(&[PathBuf], usize, &AtomicBool) -> Result<espec
 /// Aviso para o usuário: título, texto, tom de atenção.
 pub type Aviso = Box<dyn Fn(&str, &str, bool) + Send>;
 
+/// Faixas que saíram da coleção de propósito (versão antiga trocada): quem ouve tira os Opus delas dos
+/// prontos sem esperar a carência da remoção propagada.
+pub type Aposentadas = Box<dyn Fn(&[PathBuf]) + Send>;
+
 pub struct Esteira {
     pub pedidos: Pedidos,
     /// O Soulseek (busca e download); sem ele, pedidos de busca esperam.
@@ -196,6 +200,7 @@ pub struct Esteira {
     pub registro: Vec<String>,
     analisador: Analisador,
     aviso: Option<Aviso>,
+    aposentadas: Option<Aposentadas>,
     /// De onde vem o ffmpeg para organizar (trocável nos testes).
     ffmpeg: fn() -> Option<Ffmpeg>,
 }
@@ -215,6 +220,7 @@ impl Esteira {
             registro: Vec::new(),
             analisador: Box::new(|a, t, c| Ok(espectro::analisar(a, t, c))),
             aviso: None,
+            aposentadas: None,
             ffmpeg: organizar::ffmpeg_do_sistema,
         }
     }
@@ -255,6 +261,11 @@ impl Esteira {
     /// Quem mostra os avisos ao usuário (notificação).
     pub fn ao_avisar(&mut self, f: Aviso) {
         self.aviso = Some(f);
+    }
+
+    /// Quem tira dos prontos os Opus de uma versão trocada.
+    pub fn ao_aposentar(&mut self, f: Aposentadas) {
+        self.aposentadas = Some(f);
     }
 
     fn notificar(&self, titulo: &str, texto: &str) {
@@ -1119,6 +1130,7 @@ impl Esteira {
             .map(|v| v.iter().filter_map(Value::as_str).map(|f| colecao.join(f)).collect())
             .unwrap_or_default();
         let agora = jiff::Timestamp::now();
+        let saindo = if faixas.is_empty() { audio_em(&antigo) } else { faixas.clone() };
         let r = if !faixas.is_empty() && crate::substituir::outro_audio(&antigo, &faixas) {
             let nome = laudo
                 .get("substitui_nome")
@@ -1131,6 +1143,9 @@ impl Esteira {
         };
         match r {
             Ok(Some(para)) => {
+                if let Some(f) = &self.aposentadas {
+                    f(&saindo);
+                }
                 self.juntar_laudo(&p.id, "substituido_em", json!(para.to_string_lossy()))?;
                 self.log(format!("{}: versão antiga em {}", p.titulo, para.display()));
                 Ok(true)

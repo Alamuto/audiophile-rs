@@ -63,6 +63,9 @@ pub struct Rede {
     pub aceitar_pareamento: bool,
     /// Pastas dos prontos que nunca vão para os aparelhos (nome da pasta ou caminho relativo).
     pub ignorar: Vec<String>,
+    /// Segundos sem mexer num álbum dos prontos antes de ele ir para o aparelho (um álbum ainda sendo
+    /// gravado espera a próxima rodada). Avançado; o ensaio da R9 usa 0.
+    pub sossego_s: i64,
 }
 
 impl Default for Rede {
@@ -72,6 +75,7 @@ impl Default for Rede {
             nome: String::new(),
             aceitar_pareamento: true,
             ignorar: Vec::new(),
+            sossego_s: crate::sincronia::QUIETO_S,
         }
     }
 }

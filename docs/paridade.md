@@ -34,10 +34,10 @@ o que foi marcado.
 
 | Origem | Linhas | Pendentes | Feitas | Absorvidas | Descartadas |
 |---|---|---|---|---|---|
-| dopamine | 186 | 3 | 125 | 55 | 3 |
+| dopamine | 186 | 0 | 128 | 55 | 3 |
 | nicotine | 233 | 0 | 119 | 96 | 18 |
 | auxio | 69 | 0 | 53 | 15 | 1 |
-| audiophile | 56 | 2 | 41 | 13 | 0 |
+| audiophile | 56 | 0 | 43 | 13 | 0 |
 | hub | 63 | 0 | 41 | 22 | 0 |
 | syncthing | 6 | 0 | 6 | 0 | 0 |
 | tailscale | 3 | 0 | 3 | 0 | 0 |

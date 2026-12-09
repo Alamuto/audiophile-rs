@@ -1466,6 +1466,23 @@ pub fn cor_do_windows() -> Option<crate::cor::Cor> {
     None
 }
 
+
+/// R8.7: espera um processo sair (até `ms` milissegundos).
+#[cfg(windows)]
+pub fn esperar_processo(pid: u32, ms: u32) {
+    use windows::Win32::Foundation::CloseHandle;
+    use windows::Win32::System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject};
+    unsafe {
+        if let Ok(h) = OpenProcess(PROCESS_SYNCHRONIZE, false, pid) {
+            let _ = WaitForSingleObject(h, ms);
+            let _ = CloseHandle(h);
+        }
+    }
+}
+
+#[cfg(not(windows))]
+pub fn esperar_processo(_: u32, _: u32) {}
+
 #[cfg(test)]
 mod testes {
     use super::*;
@@ -1510,19 +1527,3 @@ mod testes {
         assert!((1..255).contains(&alfa(16, 0)) || alfa(16, 0) == 0, "borda suavizada");
     }
 }
-
-/// R8.7: espera um processo sair (até `ms` milissegundos).
-#[cfg(windows)]
-pub fn esperar_processo(pid: u32, ms: u32) {
-    use windows::Win32::Foundation::CloseHandle;
-    use windows::Win32::System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject};
-    unsafe {
-        if let Ok(h) = OpenProcess(PROCESS_SYNCHRONIZE, false, pid) {
-            let _ = WaitForSingleObject(h, ms);
-            let _ = CloseHandle(h);
-        }
-    }
-}
-
-#[cfg(not(windows))]
-pub fn esperar_processo(_: u32, _: u32) {}

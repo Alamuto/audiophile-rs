@@ -76,6 +76,9 @@ fn tirar_sobras(pasta: &Path) {
 #[derive(Debug, Default)]
 pub struct Propagador {
     visto: HashMap<String, f64>,
+    /// Origens que o próprio usuário apagou: saem já na próxima rodada, sem carência nem a trava de
+    /// quantidade (as outras travas continuam).
+    autorizadas: std::collections::HashSet<String>,
     /// Quantos esperam confirmação (0: nada).
     pub pendentes: usize,
     pub max_automatico: usize,
@@ -89,10 +92,18 @@ impl Propagador {
         }
     }
 
+    /// O usuário apagou estas faixas da coleção (pelo app): os Opus delas não esperam a carência.
+    pub fn autorizar(&mut self, origens: &[PathBuf]) {
+        self.autorizadas.extend(origens.iter().map(|o| chave(o)));
+    }
+
     /// Uma rodada. `agora` em segundos; `confirmar` tira as travas de tempo e quantidade.
     pub fn rodar(&mut self, colecao: &Path, prontos: &Path, lixeira: &Path, confirmar: bool, agora: f64) -> Relatorio {
         let mut r = Relatorio::default();
-        if !acessivel(colecao) {
+        // vazia pode ser um disco desligado (o ponto de montagem fica); mas, se a pasta existe e o próprio
+        // usuário apagou o que havia, as faixas dele ainda podem sair
+        let so_do_usuario = !acessivel(colecao);
+        if so_do_usuario && (self.autorizadas.is_empty() || !colecao.is_dir()) {
             r.bloqueio = "a coleção está inacessível (disco desligado?): nada foi removido".into();
             return r;
         }
@@ -101,20 +112,27 @@ impl Propagador {
             r.bloqueio = m.aviso.clone();
             return r;
         }
-        let achados = orfaos(&m, colecao, prontos);
+        let mut achados = orfaos(&m, colecao, prontos);
+        if so_do_usuario {
+            achados.retain(|(o, _)| self.autorizadas.contains(&chave(o)));
+        }
         let atuais: std::collections::HashSet<String> = achados.iter().map(|(o, _)| chave(o)).collect();
         self.visto.retain(|k, _| atuais.contains(k));
         let mut prontos_para = Vec::new();
+        let mut do_usuario = 0;
         for (o, d) in achados {
             let primeiro = *self.visto.entry(chave(&o)).or_insert(agora);
-            if confirmar || agora - primeiro >= CARENCIA_S {
+            if self.autorizadas.contains(&chave(&o)) {
+                do_usuario += 1;
+                prontos_para.push((o, d));
+            } else if confirmar || agora - primeiro >= CARENCIA_S {
                 prontos_para.push((o, d));
             } else {
                 r.esperando += 1;
             }
         }
         let total = m.entradas().len();
-        let n = prontos_para.len();
+        let n = prontos_para.len() - do_usuario;
         if !confirmar && (n > self.max_automatico || (n > 20 && n as f64 > total as f64 * 0.25)) {
             r.retidos = n;
             self.pendentes = n;
@@ -149,6 +167,7 @@ impl Propagador {
                 pais.push(p.to_path_buf());
             }
             self.visto.remove(&chave(&o));
+            self.autorizadas.remove(&chave(&o));
             r.removidos.push(rel);
         }
         if !r.removidos.is_empty() {
@@ -214,6 +233,27 @@ mod testes {
             self.p
                 .rodar(&self.colecao, &self.prontos, &self.lixeira, confirmar, self.agora)
         }
+    }
+
+    #[test]
+    fn apagado_pelo_usuario_sai_na_hora_e_o_resto_espera() {
+        let mut a = Amb::new("rem-usuario");
+        let faixas: Vec<PathBuf> = (1..=2).map(|n| a.colecao.join("Art").join("Disco").join(format!("0{n}.flac"))).collect();
+        std::fs::remove_dir_all(a.colecao.join("Art")).unwrap();
+        std::fs::remove_dir_all(a.colecao.join("Fica")).unwrap();
+        std::fs::create_dir_all(a.colecao.join("outra")).unwrap(); // a coleção continua acessível
+        std::fs::write(a.colecao.join("outra").join("x.flac"), b"x").unwrap();
+        a.p.autorizar(&faixas);
+        let r = a.rodar(false);
+        assert_eq!(r.removidos.len(), 2, "o que o usuário apagou não espera a carência");
+        assert_eq!(r.esperando, 1, "o que sumiu sozinho espera");
+        assert!(!a.prontos.join("Art").exists());
+        assert!(a.prontos.join("Fica").join("01.opus").exists());
+        // a última coisa da coleção apagada pelo usuário: a pasta vazia não trava as faixas dele
+        std::fs::remove_dir_all(a.colecao.join("outra")).unwrap();
+        assert!(a.rodar(false).removidos.is_empty(), "vazia e sem autorização: parece disco desligado");
+        a.p.autorizar(&[a.colecao.join("Fica").join("01.flac")]);
+        assert_eq!(a.rodar(false).removidos.len(), 1);
     }
 
     #[test]

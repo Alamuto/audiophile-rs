@@ -1709,6 +1709,30 @@ pub fn dobrar_busca(s: &str) -> String {
     crate::app::dobrar(s.trim())
 }
 
+
+/// R7.9: os cinco artistas e os três gêneros que mais aparecem nas faixas `fis` (para as fichas de
+/// filtro da lista inteligente). Só valem os que aparecem em pelo menos duas faixas e não em todas.
+pub fn facetas(c: &Colecao, fis: &[usize]) -> Vec<(Campo, String, usize)> {
+    let mut v = Vec::new();
+    for (campo, quantos) in [(Campo::Artista, 5), (Campo::Genero, 3)] {
+        let mut conta: HashMap<String, (String, usize)> = HashMap::new();
+        for &i in fis {
+            let f = &c.faixas[i];
+            let vs = if campo == Campo::Genero { &f.generos } else { &f.artistas };
+            for s in vs {
+                if s.trim().is_empty() {
+                    continue;
+                }
+                conta.entry(core_store::dobrar(s)).or_insert_with(|| (s.clone(), 0)).1 += 1;
+            }
+        }
+        let mut l: Vec<(String, usize)> = conta.into_values().filter(|(_, n)| *n >= 2 && *n < fis.len()).collect();
+        l.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        v.extend(l.into_iter().take(quantos).map(|(s, n)| (campo, s, n)));
+    }
+    v
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
@@ -1787,27 +1811,4 @@ mod testes {
         );
         assert_eq!(l.pastas_em_ordem().len(), 2);
     }
-}
-
-/// R7.9: os cinco artistas e os três gêneros que mais aparecem nas faixas `fis` (para as fichas de
-/// filtro da lista inteligente). Só valem os que aparecem em pelo menos duas faixas e não em todas.
-pub fn facetas(c: &Colecao, fis: &[usize]) -> Vec<(Campo, String, usize)> {
-    let mut v = Vec::new();
-    for (campo, quantos) in [(Campo::Artista, 5), (Campo::Genero, 3)] {
-        let mut conta: HashMap<String, (String, usize)> = HashMap::new();
-        for &i in fis {
-            let f = &c.faixas[i];
-            let vs = if campo == Campo::Genero { &f.generos } else { &f.artistas };
-            for s in vs {
-                if s.trim().is_empty() {
-                    continue;
-                }
-                conta.entry(core_store::dobrar(s)).or_insert_with(|| (s.clone(), 0)).1 += 1;
-            }
-        }
-        let mut l: Vec<(String, usize)> = conta.into_values().filter(|(_, n)| *n >= 2 && *n < fis.len()).collect();
-        l.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-        v.extend(l.into_iter().take(quantos).map(|(s, n)| (campo, s, n)));
-    }
-    v
 }

@@ -134,6 +134,8 @@ struct Interno {
     tocando: Mutex<Option<serde_json::Value>>,
     /// A interface executa os comandos de reprodução dos aparelhos.
     controle_remoto: std::sync::atomic::AtomicBool,
+    /// Catálogo para completar álbum e álbuns que faltam (o MusicBrainz; trocável no ensaio sem internet).
+    catalogo: Mutex<Option<Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>>>,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -141,6 +143,21 @@ struct Interno {
 pub struct Motor(Arc<Interno>);
 
 impl Motor {
+    /// O catálogo de completar álbum (o MusicBrainz, se ninguém trocou).
+    pub fn catalogo(&self) -> Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync> {
+        self.0
+            .catalogo
+            .lock()
+            .unwrap()
+            .clone()
+            .unwrap_or_else(|| Arc::new(core_pipeline::busca::faltando::MusicBrainz))
+    }
+
+    /// Troca o catálogo (o ensaio usa um falso, sem internet).
+    pub fn usar_catalogo(&self, c: Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>) {
+        *self.0.catalogo.lock().unwrap() = Some(c);
+    }
+
     pub fn abrir(locais: Locais) -> Res<Self> {
         let config = Config::ler(&locais.config)?;
         std::fs::create_dir_all(&locais.dados)?;
@@ -164,6 +181,7 @@ impl Motor {
             remoto: Mutex::new(None),
             tocando: Mutex::new(None),
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
+            catalogo: Mutex::new(None),
         })))
     }
 

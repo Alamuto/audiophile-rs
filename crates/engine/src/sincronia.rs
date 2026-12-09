@@ -213,7 +213,7 @@ impl Motor {
         }
         let regras = Regras {
             ignorar: c.rede.ignorar.clone(),
-            quieto_s: QUIETO_S,
+            quieto_s: c.rede.sossego_s.max(0),
             ocupadas: Vec::new(),
         };
         let (albuns, extras, adiados) = manifesto::listar(&prontos, &regras, agora_s());
@@ -277,7 +277,12 @@ impl Motor {
             let saidas: Vec<(String, PathBuf)> = p
                 .saidas
                 .iter()
-                .filter_map(|s| Some((rel_de(&prontos, s)?, s.clone())))
+                .filter_map(|s| {
+                    // a esteira guarda as saídas relativas aos prontos; as do Audiophile antigo
+                    // (migração) vêm absolutas
+                    let abs = if s.is_absolute() { s.clone() } else { prontos.join(s) };
+                    Some((rel_de(&prontos, &abs)?, abs))
+                })
                 .collect();
             if saidas.is_empty() {
                 continue;

@@ -2213,14 +2213,6 @@ pub(crate) fn separar_atalho(r: &str) -> (String, Option<String>) {
     }
 }
 
-#[cfg(test)]
-mod testes_a11y {
-    #[test]
-    fn atalho_sai_do_nome() {
-        assert_eq!(super::separar_atalho("Tocar (Espaço)"), ("Tocar".into(), Some("Espaço".into())));
-        assert_eq!(super::separar_atalho("Fila"), ("Fila".into(), None));
-    }
-}
 
 /// R7.13: as peças com nome na ordem do layout; as que não estão na lista ficam de fora.
 fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> Vec<AnyElement> {
@@ -2258,5 +2250,14 @@ fn contar_quadro(animando: bool) {
             ANIM.swap(0, Ordering::Relaxed)
         );
         *d = Some(Instant::now());
+    }
+}
+
+#[cfg(test)]
+mod testes_a11y {
+    #[test]
+    fn atalho_sai_do_nome() {
+        assert_eq!(super::separar_atalho("Tocar (Espaço)"), ("Tocar".into(), Some("Espaço".into())));
+        assert_eq!(super::separar_atalho("Fila"), ("Fila".into(), None));
     }
 }

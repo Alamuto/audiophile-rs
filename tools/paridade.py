@@ -4,6 +4,7 @@ Uma linha por configuração ou funcionalidade, com ID estável, origem, fase de
 Rodar de novo atualiza a matriz sem perder o estado já marcado (lido de `docs/paridade.csv`).
 
 uso: python tools/paridade.py [raiz_do_projeto_audiofilo]
+     python tools/paridade.py --conferir   # portão do aceite (R9.3): não grava nada; sai com 1 se algo falhar
 """
 from __future__ import annotations
 
@@ -205,16 +206,33 @@ def build(root: Path):
     return rows
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("root", nargs="?", default=str(DEFAULT_ROOT))
-    root = Path(ap.parse_args().root)
-    out_csv = HERE / "docs/paridade.csv"
-    old = {}
-    if out_csv.exists():
-        with out_csv.open(encoding="utf-8", newline="") as fh:
-            for r in csv.DictReader(fh):
-                old[r["id"]] = r
+CAMPOS = ["id", "origem", "tipo", "item", "fase", "estado", "nota"]
+ESTADOS = ("pendente", "feita", "absorvida", "descartada")
+
+
+def ler_csv(out_csv: Path) -> tuple[dict, list[str]]:
+    """Linhas do CSV por ID, e os problemas de formato (colunas a mais ou a menos, ID repetido)."""
+    old, problemas = {}, []
+    if not out_csv.exists():
+        return old, problemas
+    with out_csv.open(encoding="utf-8", newline="") as fh:
+        leitor = csv.reader(fh)
+        cab = next(leitor, [])
+        if cab != CAMPOS:
+            problemas.append(f"cabeçalho do CSV diferente de {CAMPOS}: {cab}")
+        for n, linha in enumerate(leitor, start=2):
+            if len(linha) != len(CAMPOS):
+                problemas.append(f"linha {n} ({linha[0] if linha else '?'}): {len(linha)} colunas (aspas quebradas?)")
+                continue
+            r = dict(zip(CAMPOS, linha))
+            if r["id"] in old:
+                problemas.append(f"linha {n}: ID repetido {r['id']}")
+            old[r["id"]] = r
+    return old, problemas
+
+
+def gerar(root: Path, old: dict) -> tuple[list[dict], str]:
+    """As linhas (estado marcado à mão preservado) e o texto do `paridade.md`."""
     prefix = {"dopamine": "DOP", "nicotine": "NIC", "auxio": "AUX", "audiophile": "AUD", "hub": "HUB",
               "syncthing": "SYN", "tailscale": "TSC"}
     rows, seen = [], set()
@@ -236,17 +254,13 @@ def main() -> int:
             prev.get("estado") in ("absorvida", "descartada") and prev.get("nota") in ("", None))
         state = prev["estado"] if keep else auto_state
         note = prev.get("nota") if keep and prev.get("nota") else auto_note
-        # pendente com nota foi revisto à mão (adiado para outra fase, com o porquê): fase e nota ficam
+        # pendente com nota foi revisto à mão (adiado para outra fase, com o porquê): a nota fica
         if not keep and prev.get("estado") == "pendente" and prev.get("nota"):
             note = prev["nota"]
-            phase = prev.get("fase") or phase
+        # a fase marcada no CSV (revista à mão) vence a regra, mesmo depois de a linha virar feita
+        phase = prev.get("fase") or phase
         rows.append({"id": rid, "origem": origin, "tipo": kind, "item": item, "fase": phase, "estado": state,
                      "nota": note})
-    out_csv.parent.mkdir(exist_ok=True)
-    with out_csv.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
 
     by_origin, by_phase = {}, {}
     for r in rows:
@@ -279,8 +293,69 @@ def main() -> int:
     for o, rs in by_origin.items():
         md += ["", f"## {o}", "", "| ID | Tipo | Item | Fase | Estado | Nota |", "|---|---|---|---|---|---|"]
         md += [f"| `{r['id']}` | {r['tipo']} | `{r['item']}` | {r['fase']} | {r['estado']} | {r['nota']} |" for r in rs]
-    (HERE / "docs/paridade.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(rows)} linhas;", {e: sum(r['estado'] == e for r in rows) for e in ("pendente", "feita", "absorvida", "descartada")}, ", ".join(f"{k}={v}" for k, v in by_phase.items()))
+    return rows, "\n".join(md) + "\n"
+
+
+def conferir(root: Path) -> int:
+    """Portão do aceite (R9.3). Falha se: o CSV tiver linha quebrada; houver linha pendente; uma linha não
+    tiver nota (a feita diz o que prova, a absorvida e a descartada dizem por quê); o estado não for um dos
+    quatro; os apps antigos tiverem algo que a matriz não conhece (ou a matriz algo que eles não têm mais);
+    o `paridade.md` não for o que o CSV gera (editado à mão sem passar pelo CSV)."""
+    out_csv = HERE / "docs/paridade.csv"
+    old, problemas = ler_csv(out_csv)
+    rows, md = gerar(root, old)
+    problemas += [f"{r['id']}: novo nos apps antigos, fora da matriz (rode o script sem --conferir)"
+                  for r in rows if r["id"] not in old]
+    ids = {r["id"] for r in rows}
+    problemas += [f"{i}: está na matriz mas não existe mais nos apps antigos" for i in old if i not in ids]
+    for r in old.values():
+        if r["estado"] not in ESTADOS:
+            problemas.append(f"{r['id']}: estado desconhecido {r['estado']!r}")
+        elif r["estado"] == "pendente":
+            problemas.append(f"{r['id']}: pendente ({r['fase']}) — {r['nota'] or 'sem nota'}")
+        elif not r["nota"].strip():
+            problemas.append(f"{r['id']}: {r['estado']} sem nota")
+    arq_md = HERE / "docs/paridade.md"
+    atual = arq_md.read_text(encoding="utf-8") if arq_md.exists() else ""
+    if atual.replace("\r\n", "\n") != md:
+        problemas.append("docs/paridade.md diferente do que o CSV gera (edite o CSV e rode o script)")
+    conta = {e: sum(r["estado"] == e for r in old.values()) for e in ESTADOS}
+    if problemas:
+        print(f"matriz NÃO conferida: {len(problemas)} problema(s)")
+        for p in problemas:
+            print("  -", p)
+        return 1
+    print(f"matriz conferida: {len(old)} linhas, nenhuma pendente;", conta)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", nargs="?", default=str(DEFAULT_ROOT))
+    ap.add_argument("--conferir", action="store_true", help="só confere (portão do aceite); não grava nada")
+    args = ap.parse_args()
+    root = Path(args.root)
+    if args.conferir:
+        return conferir(root)
+    out_csv = HERE / "docs/paridade.csv"
+    old, problemas = ler_csv(out_csv)
+    if problemas:
+        print("CSV com problemas; arrume antes de gerar (nada foi gravado):")
+        for p in problemas:
+            print("  -", p)
+        return 1
+    rows, md = gerar(root, old)
+    out_csv.parent.mkdir(exist_ok=True)
+    with out_csv.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=CAMPOS)
+        w.writeheader()
+        w.writerows(rows)
+    (HERE / "docs/paridade.md").write_text(md, encoding="utf-8", newline="\n")
+    by_phase = {}
+    for r in rows:
+        by_phase[r["fase"]] = by_phase.get(r["fase"], 0) + 1
+    print(f"{len(rows)} linhas;", {e: sum(r['estado'] == e for r in rows) for e in ESTADOS},
+          ", ".join(f"{k}={v}" for k, v in by_phase.items()))
     return 0
 
 

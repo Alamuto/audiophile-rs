@@ -77,6 +77,9 @@ pub struct EscritorFlac {
     destino: PathBuf,
     canais: usize,
     cfg: flacenc::error::Verified<flacenc::config::Encoder>,
+    /// Sem predição nem estéreo conjunto: o quadro "cru" (verbatim), para quando a compressão piora.
+    cfg_cru: flacenc::error::Verified<flacenc::config::Encoder>,
+    bits: usize,
     info: StreamInfo,
     contexto: Context,
     pendente: Vec<i32>,
@@ -104,6 +107,13 @@ impl EscritorFlac {
         let cfg = flacenc::config::Encoder::default()
             .into_verified()
             .map_err(|(_, e)| erro(e))?;
+        let mut cru = flacenc::config::Encoder::default();
+        cru.subframe_coding.use_fixed = false;
+        cru.subframe_coding.use_lpc = false;
+        cru.stereo_coding.use_leftside = false;
+        cru.stereo_coding.use_rightside = false;
+        cru.stereo_coding.use_midside = false;
+        let cfg_cru = cru.into_verified().map_err(|(_, e)| erro(e))?;
         let mut info = StreamInfo::new(taxa as usize, canais, bits as usize).map_err(erro)?;
         info.set_block_sizes(BLOCO, BLOCO).map_err(erro)?;
         let parcial = parcial_de(destino);
@@ -144,6 +154,8 @@ impl EscritorFlac {
             destino: destino.to_path_buf(),
             canais,
             cfg,
+            cfg_cru,
+            bits: bits as usize,
             contexto: Context::new(bits as usize, canais),
             info,
             pendente: Vec::with_capacity(LOTE * BLOCO * canais * 2),
@@ -171,14 +183,23 @@ impl EscritorFlac {
         for b in amostras.chunks(por_bloco) {
             self.contexto.fill_interleaved(b).map_err(erro)?;
         }
-        let (cfg, info, canais, base) = (&self.cfg, &self.info, self.canais, self.numero);
+        let (cfg, cru, info, canais, base, bits) =
+            (&self.cfg, &self.cfg_cru, &self.info, self.canais, self.numero, self.bits);
         let quadros: Vec<Result<flacenc::component::Frame, String>> = amostras
             .par_chunks(por_bloco)
             .enumerate()
             .map(|(i, b)| {
                 let mut fb = FrameBuf::with_size(canais, BLOCO).map_err(|e| e.to_string())?;
                 fb.fill_interleaved(b).map_err(|e| e.to_string())?;
-                flacenc::encode_fixed_size_frame(cfg, &fb, base + i, info).map_err(|e| e.to_string())
+                let q = flacenc::encode_fixed_size_frame(cfg, &fb, base + i, info).map_err(|e| e.to_string())?;
+                // O flacenc não conhece os "bits desperdiçados" (16 bits guardados em 24, com os 8 de baixo
+                // sempre zero): aí a predição erra a conta e o quadro sai centenas de vezes maior que o áudio
+                // cru. Nunca gravar um quadro maior que a versão sem compressão.
+                let cru_bits = canais * (b.len() / canais) * bits + 8 * 64;
+                if q.count_bits() > cru_bits {
+                    return flacenc::encode_fixed_size_frame(cru, &fb, base + i, info).map_err(|e| e.to_string());
+                }
+                Ok(q)
             })
             .collect();
         let mut sink = flacenc::bitsink::ByteSink::new();
@@ -322,6 +343,30 @@ mod testes {
         (d, v)
     }
 
+    /// 16 bits guardados em 24 (os 8 de baixo sempre zero): o flacenc fazia 2 s virarem 640 MB.
+    #[test]
+    fn bits_desperdicados_nunca_passam_do_cru() {
+        let t = Tmp::new("flac-desperdicados");
+        let mut s = 0x1234_5678_9abc_u64;
+        let n = BLOCO * 5 + 77;
+        let mut v = Vec::with_capacity(n * 2);
+        for _ in 0..n {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            let x = ((s >> 48) as i16 as i32) / 4 * 256;
+            v.push(x);
+            v.push(-x / 2 / 256 * 256);
+        }
+        let p = t.0.join("a.flac");
+        let mut w = EscritorFlac::novo(&p, 96_000, 2, 24, &[], &[]).unwrap();
+        w.escrever(&v).unwrap();
+        w.terminar().unwrap();
+        let tam = std::fs::metadata(&p).unwrap().len() as usize;
+        assert!(tam < n * 2 * 3 + ENCHIMENTO + 64 * (n / BLOCO + 1) + 1024, "{tam} bytes");
+        assert_eq!(ler_tudo(&p).1, v, "amostras idênticas");
+    }
+
     #[test]
     fn grava_exato_com_ultimo_bloco_curto_e_md5() {
         let t = Tmp::new("flac-grava");
@@ -401,3 +446,4 @@ mod testes {
         assert!(!t.0.join("b.flac").exists() && !parcial_de(&t.0.join("b.flac")).exists());
     }
 }
+

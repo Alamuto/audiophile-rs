@@ -78,7 +78,7 @@ fn erro_acao(e: core_pipeline::esteira::ErroAcao) -> (String, String) {
     (codigo.into(), e.to_string())
 }
 
-fn executar_remota(e: &mut Esteira, a: AcaoRemota) -> Result<Vec<String>, (String, String)> {
+fn executar_remota(e: &mut Esteira, a: AcaoRemota, motor: &Motor) -> Result<Vec<String>, (String, String)> {
     let um = |r: Result<Pedido, core_pipeline::esteira::ErroAcao>| r.map(|p| vec![p.id]).map_err(erro_acao);
     match a {
         AcaoRemota::Pedir(b) => e
@@ -103,8 +103,8 @@ fn executar_remota(e: &mut Esteira, a: AcaoRemota) -> Result<Vec<String>, (Strin
         },
         AcaoRemota::CompletarAlbum(pasta, album) => match album_da_pasta(&pasta, album.as_deref()) {
             Some(a) => {
-                let mb = core_pipeline::busca::faltando::MusicBrainz;
-                e.completar_album(&a, "celular", &mb)
+                let mb = motor.catalogo();
+                e.completar_album(&a, "celular", mb.as_ref())
                     .map(|c| c.pedidos)
                     .map_err(|x| ("not_found".into(), x.to_string()))
             }
@@ -326,7 +326,7 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                 None
             }
             Some(Comando::Remoto(acao, resposta)) => {
-                let r = executar_remota(&mut e, acao);
+                let r = executar_remota(&mut e, acao, &motor);
                 let andar = r.as_ref().ok().and_then(|v| v.first().cloned());
                 let _ = resposta.send(r);
                 andar
@@ -334,8 +334,8 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
             Some(Comando::CompletarAlbum(pasta, album)) => {
                 match album_da_pasta(&pasta, album.as_deref()) {
                     Some(a) => {
-                        let mb = core_pipeline::busca::faltando::MusicBrainz;
-                        if let Err(err) = e.completar_album(&a, "manual", &mb) {
+                        let mb = motor.catalogo();
+                        if let Err(err) = e.completar_album(&a, "manual", mb.as_ref()) {
                             warn!("esteira: completar álbum: {err}");
                         }
                     }
@@ -400,6 +400,12 @@ impl Motor {
                 message: texto.into(),
                 warn: atencao,
             });
+        }));
+        let eu = self.clone();
+        e.ao_aposentar(Box::new(move |faixas| {
+            // a versão antiga saiu de propósito: o Opus dela sai dos prontos (e do celular) já na
+            // próxima rodada, sem a carência de quem só sumiu
+            eu.tirar_dos_prontos(faixas);
         }));
         let controle = e.controle();
         let (tx, rx) = std::sync::mpsc::channel();
