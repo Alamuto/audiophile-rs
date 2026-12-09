@@ -90,3 +90,10 @@ maior retorno no uso diário:
 
 Como a licença é MIT, as regras deles (ranqueamento de qualidade, árvore de gêneros, tarefas de manutenção)
 podem ser portadas para Rust levando junto o aviso de copyright deles (num arquivo de terceiros novo, ainda não existe).
+
+## 6. Decisão (09/12/2026)
+
+O usuário decidiu: **depois da R9, trazer tudo do SoulSync, menos a parte de vídeo**, incluindo "melhorar até
+o corte". Plano da fase em `R10.md`, que começa por um questionário de abertura (A1–A9) para os pontos que
+esbarram em decisões anteriores (baixar de serviços de streaming, a regra da esteira, servidor central dos
+rankings, chaves de terceiros).
