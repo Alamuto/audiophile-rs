@@ -3644,6 +3644,10 @@ t-b95474a5 = לא ניתן לעדכן את האוסף: { $e }
 # tr: לא ניתן ליצור את החבילה: {e}
 t-3317e9dd = לא ניתן ליצור את החבילה: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: לא ניתן ליצור את החבילה: {e}
+t-361abe6b = לא ניתן ליצור את החבילה: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: לא ניתן לשמור: {e}
 t-7dc8589a = לא ניתן לשמור: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = מה שמופיע בזמן ההשמעה, מילים וכוכבים
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: החבילה נוצרה. ערכו את tokens.toml ושמרו: האפליקציה מחילה מיד.
 t-dbd8d1e0 = החבילה נוצרה. ערכו את tokens.toml ושמרו: האפליקציה מחילה מיד.
+
+# pt: Pacote de diagnóstico pronto
+# tr: חבילת האבחון מוכנה
+t-31f96f95 = חבילת האבחון מוכנה
 
 # pt: Padrão do Audiophile
 # tr: ברירת המחדל של Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = סגנון הוויזואליזציה
 # tr: מניעת עיוות
 t-3b2bf16e = מניעת עיוות
 
+# pt: Exportar
+# tr: ייצוא
+t-af3c240c = ייצוא
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: רצועות עם אותו שם אלבום נשארות יחד, גם מאמנים שונים
 t-51367e4b = רצועות עם אותו שם אלבום נשארות יחד, גם מאמנים שונים
@@ -6077,10 +6089,6 @@ t-97205a9c = לא נמצאה אפליקציה ישנה במחשב הזה
 # tr: אין פרופיל שמור
 t-b9c1dd95 = אין פרופיל שמור
 
-# pt: Nenhum: nada é procurado
-# tr: אין: דבר לא נבדק
-t-d86884e7 = אין: דבר לא נבדק
-
 # pt: Nenhuma configuração com isso
 # tr: אין הגדרה שמתאימה לזה
 t-378c0171 = אין הגדרה שמתאימה לזה
@@ -6232,6 +6240,10 @@ t-c5860abd = השמעת הצלילים
 # pt: Pacote
 # tr: חבילה
 t-fac4d437 = חבילה
+
+# pt: Pacote de diagnóstico
+# tr: חבילת אבחון
+t-f786fe61 = חבילת אבחון
 
 # pt: Pacote de tema
 # tr: חבילת ערכת נושא
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = כל מה שכאן חל מיד ונשמר.
 # tr: שם ואמן
 t-29653634 = שם ואמן
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: קובץ ‎.zip‎ עם יומנים, הגדרות וספירות לשליחה למי שעוזר. בלי סיסמאות, מפתחות ודוא״ל
+t-d0b976a3 = קובץ ‎.zip‎ עם יומנים, הגדרות וספירות לשליחה למי שעוזר. בלי סיסמאות, מפתחות ודוא״ל
+
 # pt: Uma ao lado de cada faixa
 # tr: אחת ליד כל רצועה
 t-e791dd9d = אחת ליד כל רצועה
@@ -6644,6 +6660,10 @@ t-b897a917 = בצד
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: לא נגיש כרגע (הדיסק כבוי?); הרצועות נשארות כפי שהיו
 t-d83aded0 = לא נגיש כרגע (הדיסק כבוי?); הרצועות נשארות כפי שהיו
+
+# pt: o oficial (audiophile-releases)
+# tr: הרשמי (audiophile-releases)
+t-c1838fd5 = הרשמי (audiophile-releases)
 
 # pt: outro programa usa
 # tr: תוכנה אחרת משתמשת בו
@@ -7432,10 +7452,6 @@ t-de603032 = בחרו פלייליסט מימין.
 # pt: Esta playlist está vazia
 # tr: הפלייליסט הזה ריק
 t-53f578eb = הפלייליסט הזה ריק
-
-# pt: Exportar
-# tr: ייצוא
-t-af3c240c = ייצוא
 
 # pt: Exportar {a0}
 # tr: ייצוא {a0}

@@ -3644,6 +3644,10 @@ t-b95474a5 = تعذّر تحديث المجموعة: { $e }
 # tr: تعذّر إنشاء الحزمة: {e}
 t-3317e9dd = تعذّر إنشاء الحزمة: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: تعذّر إنشاء الحزمة: {e}
+t-361abe6b = تعذّر إنشاء الحزمة: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: تعذّر الحفظ: {e}
 t-7dc8589a = تعذّر الحفظ: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = ما يظهر أثناء التشغيل، والكلمات والن
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: تم إنشاء الحزمة. عدّل tokens.toml واحفظ: يطبّق التطبيق التغيير فورًا.
 t-dbd8d1e0 = تم إنشاء الحزمة. عدّل tokens.toml واحفظ: يطبّق التطبيق التغيير فورًا.
+
+# pt: Pacote de diagnóstico pronto
+# tr: حزمة التشخيص جاهزة
+t-31f96f95 = حزمة التشخيص جاهزة
 
 # pt: Padrão do Audiophile
 # tr: افتراضي Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = نمط المصوّر المرئي
 # tr: تجنّب التشويه
 t-3b2bf16e = تجنّب التشويه
 
+# pt: Exportar
+# tr: تصدير
+t-af3c240c = تصدير
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: الأغاني التي لها اسم الألبوم نفسه تبقى معًا، حتى لو كانت لفنانين مختلفين
 t-51367e4b = الأغاني التي لها اسم الألبوم نفسه تبقى معًا، حتى لو كانت لفنانين مختلفين
@@ -6077,10 +6089,6 @@ t-97205a9c = لم يُعثر على تطبيق قديم على هذا الكمب
 # tr: لا يوجد ملف شخصي محفوظ
 t-b9c1dd95 = لا يوجد ملف شخصي محفوظ
 
-# pt: Nenhum: nada é procurado
-# tr: بلا: لا يُفحص شيء
-t-d86884e7 = بلا: لا يُفحص شيء
-
 # pt: Nenhuma configuração com isso
 # tr: لا يوجد إعداد مطابق
 t-378c0171 = لا يوجد إعداد مطابق
@@ -6232,6 +6240,10 @@ t-c5860abd = سماع الأصوات
 # pt: Pacote
 # tr: الحزمة
 t-fac4d437 = الحزمة
+
+# pt: Pacote de diagnóstico
+# tr: حزمة التشخيص
+t-f786fe61 = حزمة التشخيص
 
 # pt: Pacote de tema
 # tr: حزمة السمة
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = كل شيء هنا يسري فورًا ويُحفظ.
 # tr: العنوان والفنان
 t-29653634 = العنوان والفنان
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: ملف ‎.zip‎ فيه السجلات والإعدادات والأعداد لإرساله إلى من يساعدك. لا يتضمن كلمات المرور والمفاتيح والبريد
+t-d0b976a3 = ملف ‎.zip‎ فيه السجلات والإعدادات والأعداد لإرساله إلى من يساعدك. لا يتضمن كلمات المرور والمفاتيح والبريد
+
 # pt: Uma ao lado de cada faixa
 # tr: واحد بجانب كل أغنية
 t-e791dd9d = واحد بجانب كل أغنية
@@ -6644,6 +6660,10 @@ t-b897a917 = في الشريط الجانبي
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: لا يمكن الوصول إليه الآن (القرص مفصول؟)؛ وتبقى الأغاني كما كانت
 t-d83aded0 = لا يمكن الوصول إليه الآن (القرص مفصول؟)؛ وتبقى الأغاني كما كانت
+
+# pt: o oficial (audiophile-releases)
+# tr: الرسمي (audiophile-releases)
+t-c1838fd5 = الرسمي (audiophile-releases)
 
 # pt: outro programa usa
 # tr: برنامج آخر يستخدمه
@@ -7432,10 +7452,6 @@ t-de603032 = اختر قائمة تشغيل من اليسار.
 # pt: Esta playlist está vazia
 # tr: قائمة التشغيل هذه فارغة
 t-53f578eb = قائمة التشغيل هذه فارغة
-
-# pt: Exportar
-# tr: تصدير
-t-af3c240c = تصدير
 
 # pt: Exportar {a0}
 # tr: تصدير {a0}

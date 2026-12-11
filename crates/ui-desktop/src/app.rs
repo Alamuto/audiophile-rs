@@ -567,6 +567,8 @@ pub struct Casca {
     pub tique_agendado: bool,
     /// Passo das boas-vindas abertas (0 a 2), ou fechadas.
     pub boas_vindas: Option<usize>,
+    /// R9: arquivos que outras cópias mandaram ("Abrir com"), juntados por um instante (vários de uma vez).
+    pub abrir_pendentes: Vec<PathBuf>,
     pub boas_vindas_fechando: bool,
     /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
     pub mini_topo: Option<bool>,
@@ -983,6 +985,7 @@ impl Casca {
             tique_agendado: false,
             // só para quem chega de mãos vazias: sem pastas e sem nada no banco
             boas_vindas: abrir_boas_vindas.then_some(0),
+            abrir_pendentes: Vec::new(),
             boas_vindas_fechando: false,
             mini_topo: None,
             mini_formato: None,
@@ -2021,6 +2024,34 @@ impl Casca {
         let itens: Vec<Item> = v.iter().map(|p| item_de(&self.meta_de(p))).collect();
         self.player.preparar(itens, inicio, segundos);
         self.pos_ref = (segundos, Instant::now());
+    }
+
+    /// R9 (questionário R9, item 4): "Abrir com" com o app aberto. Os arquivos que chegam juntos (vários
+    /// selecionados no Explorer abrem várias cópias) esperam 0,6 s: um só toca com a pasta na fila; vários
+    /// viram a fila, em ordem de nome, começando pelo primeiro.
+    pub fn abrir_de_fora(&mut self, arquivo: PathBuf, cx: &mut Context<Self>) {
+        self.abrir_pendentes.push(arquivo);
+        if self.abrir_pendentes.len() > 1 {
+            return;
+        }
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(Duration::from_millis(600)).await;
+            let _ = this.update(cx, |me, cx| {
+                let mut v = std::mem::take(&mut me.abrir_pendentes);
+                v.sort();
+                v.dedup();
+                if v.len() == 1 {
+                    me.preparar_arquivo(&v[0], 0.0);
+                } else {
+                    let itens: Vec<Item> = v.iter().map(|p| item_de(&me.meta_de(p))).collect();
+                    me.player.preparar(itens, 0, 0.0);
+                    me.pos_ref = (0.0, Instant::now());
+                }
+                me.player.tocar();
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
     /// Ids → itens da fila, na ordem pedida.

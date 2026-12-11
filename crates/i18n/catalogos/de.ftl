@@ -3644,6 +3644,10 @@ t-b95474a5 = Die Sammlung konnte nicht aktualisiert werden: { $e }
 # tr: Das Paket konnte nicht erstellt werden: {e}
 t-3317e9dd = Das Paket konnte nicht erstellt werden: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Paket konnte nicht erstellt werden: {e}
+t-361abe6b = Paket konnte nicht erstellt werden: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Konnte nicht gespeichert werden: {e}
 t-7dc8589a = Konnte nicht gespeichert werden: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Was während der Wiedergabe angezeigt wird, Songtexte und Sterne
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket erstellt. Bearbeite die tokens.toml und speichere: Die App übernimmt es sofort.
 t-dbd8d1e0 = Paket erstellt. Bearbeite die tokens.toml und speichere: Die App übernimmt es sofort.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnosepaket fertig
+t-31f96f95 = Diagnosepaket fertig
 
 # pt: Padrão do Audiophile
 # tr: Audiophile-Standard
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Visualizer-Stil
 # tr: Übersteuern vermeiden
 t-3b2bf16e = Übersteuern vermeiden
 
+# pt: Exportar
+# tr: Exportieren
+t-af3c240c = Exportieren
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Titel mit demselben Albumnamen bleiben zusammen, auch von verschiedenen Künstlern
 t-51367e4b = Titel mit demselben Albumnamen bleiben zusammen, auch von verschiedenen Künstlern
@@ -6077,10 +6089,6 @@ t-97205a9c = Keine alte App auf diesem PC gefunden
 # tr: Kein gespeichertes Profil
 t-b9c1dd95 = Kein gespeichertes Profil
 
-# pt: Nenhum: nada é procurado
-# tr: Keine: Es wird nichts geprüft
-t-d86884e7 = Keine: Es wird nichts geprüft
-
 # pt: Nenhuma configuração com isso
 # tr: Keine Einstellung dazu gefunden
 t-378c0171 = Keine Einstellung dazu gefunden
@@ -6232,6 +6240,10 @@ t-c5860abd = Töne anhören
 # pt: Pacote
 # tr: Paket
 t-fac4d437 = Paket
+
+# pt: Pacote de diagnóstico
+# tr: Diagnosepaket
+t-f786fe61 = Diagnosepaket
 
 # pt: Pacote de tema
 # tr: Design-Paket
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Alles hier gilt sofort und wird gespeichert.
 # tr: Titel und Künstler
 t-29653634 = Titel und Künstler
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Ein .zip mit Protokollen, Einstellungen und Zählungen für die Person, die hilft. Passwörter, Schlüssel und E-Mails sind nicht enthalten
+t-d0b976a3 = Ein .zip mit Protokollen, Einstellungen und Zählungen für die Person, die hilft. Passwörter, Schlüssel und E-Mails sind nicht enthalten
+
 # pt: Uma ao lado de cada faixa
 # tr: Eines neben jedem Titel
 t-e791dd9d = Eines neben jedem Titel
@@ -6644,6 +6660,10 @@ t-b897a917 = in der Seitenleiste
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: ist gerade nicht erreichbar (Laufwerk aus?); die Titel bleiben, wie sie waren
 t-d83aded0 = ist gerade nicht erreichbar (Laufwerk aus?); die Titel bleiben, wie sie waren
+
+# pt: o oficial (audiophile-releases)
+# tr: das offizielle (audiophile-releases)
+t-c1838fd5 = das offizielle (audiophile-releases)
 
 # pt: outro programa usa
 # tr: von einem anderen Programm verwendet
@@ -7432,10 +7452,6 @@ t-de603032 = Wähle links eine Playlist.
 # pt: Esta playlist está vazia
 # tr: Diese Playlist ist leer
 t-53f578eb = Diese Playlist ist leer
-
-# pt: Exportar
-# tr: Exportieren
-t-af3c240c = Exportieren
 
 # pt: Exportar {a0}
 # tr: {a0} exportieren

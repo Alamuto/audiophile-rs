@@ -413,7 +413,22 @@ impl Nucleo {
             recusar(self, motivo);
             return;
         }
+        // pediu de novo um arquivo que já está mandando dados: quem baixa perdeu esse envio (fechou o app, caiu a
+        // conexão) e o lado de cá ainda não percebeu. O envio velho sai e o pedido entra na fila de novo; sem
+        // isso o pedido novo era ignorado e, quando o velho caía, ninguém recomeçava (achado no ensaio R9).
+        // Ainda no aperto de mão (`Pedindo`) não: o pedido repetido pode ter cruzado com o nosso no caminho, e
+        // um `Pedindo` velho expira sozinho e volta para a fila.
+        if let Some(id) = self.envios.achar(usuario, caminho)
+            && self.envios.itens.get(&id).is_some_and(|t| t.estado == EstadoTransf::Transferindo)
+        {
+            self.encerrar_envio(id, EstadoTransf::Falhou(Falha::ConexaoFechada));
+        }
         if self.envios.pendente(usuario, caminho) {
+            if let Some(id) = self.envios.achar(usuario, caminho)
+                && self.envios.itens.get(&id).is_some_and(|t| t.estado == EstadoTransf::Pedindo)
+            {
+                self.repedidos.insert(id);
+            }
             // já está na fila: o QueueUpload repetido não recebe nada; o pedido antigo ouve "Queued"
             if token.is_some() {
                 recusar(self, recusa::NA_FILA.to_owned());
@@ -599,6 +614,9 @@ impl Nucleo {
 
     pub(super) fn encerrar_envio(&mut self, id: IdTransf, estado: EstadoTransf) {
         self.prazos.remove(&id);
+        if estado != EstadoTransf::Falhou(Falha::TempoEsgotado) {
+            self.repedidos.remove(&id);
+        }
         self.inicio_envio.remove(&id);
         if let Some(h) = self.tarefas.remove(&id) {
             h.abort();

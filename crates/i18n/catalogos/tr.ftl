@@ -3644,6 +3644,10 @@ t-b95474a5 = Koleksiyon güncellenemedi: { $e }
 # tr: Paket oluşturulamadı: {e}
 t-3317e9dd = Paket oluşturulamadı: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Paket oluşturulamadı: {e}
+t-361abe6b = Paket oluşturulamadı: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Kaydedilemedi: {e}
 t-7dc8589a = Kaydedilemedi: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Çalarken görünenler, sözler ve puanlar
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket oluşturuldu. tokens.toml dosyasını düzenleyip kaydedin: uygulama hemen uygular.
 t-dbd8d1e0 = Paket oluşturuldu. tokens.toml dosyasını düzenleyip kaydedin: uygulama hemen uygular.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Tanılama paketi hazır
+t-31f96f95 = Tanılama paketi hazır
 
 # pt: Padrão do Audiophile
 # tr: Audiophile varsayılanı
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Görselleştirici stili
 # tr: Bozulmayı önle
 t-3b2bf16e = Bozulmayı önle
 
+# pt: Exportar
+# tr: Dışa aktar
+t-af3c240c = Dışa aktar
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Aynı albüm adlı parçalar, farklı sanatçılardan olsa bile birlikte kalır
 t-51367e4b = Aynı albüm adlı parçalar, farklı sanatçılardan olsa bile birlikte kalır
@@ -6077,10 +6089,6 @@ t-97205a9c = Bu PC'de eski uygulama bulunamadı
 # tr: Kayıtlı profil yok
 t-b9c1dd95 = Kayıtlı profil yok
 
-# pt: Nenhum: nada é procurado
-# tr: Hiçbiri: hiçbir şey denetlenmez
-t-d86884e7 = Hiçbiri: hiçbir şey denetlenmez
-
 # pt: Nenhuma configuração com isso
 # tr: Buna uyan ayar yok
 t-378c0171 = Buna uyan ayar yok
@@ -6232,6 +6240,10 @@ t-c5860abd = Sesleri dinle
 # pt: Pacote
 # tr: Paket
 t-fac4d437 = Paket
+
+# pt: Pacote de diagnóstico
+# tr: Tanılama paketi
+t-f786fe61 = Tanılama paketi
 
 # pt: Pacote de tema
 # tr: Tema paketi
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Buradaki her şey hemen uygulanır ve kaydedilir.
 # tr: Başlık ve sanatçı
 t-29653634 = Başlık ve sanatçı
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Yardım eden kişiye gönderilecek; günlükler, ayarlar ve sayımlar içeren bir .zip. Parolalar, anahtarlar ve e-postalar dahil değil
+t-d0b976a3 = Yardım eden kişiye gönderilecek; günlükler, ayarlar ve sayımlar içeren bir .zip. Parolalar, anahtarlar ve e-postalar dahil değil
+
 # pt: Uma ao lado de cada faixa
 # tr: Her parçanın yanında bir tane
 t-e791dd9d = Her parçanın yanında bir tane
@@ -6644,6 +6660,10 @@ t-b897a917 = kenar çubuğunda
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: şu an erişilemiyor (disk kapalı mı?); parçalar olduğu gibi kalır
 t-d83aded0 = şu an erişilemiyor (disk kapalı mı?); parçalar olduğu gibi kalır
+
+# pt: o oficial (audiophile-releases)
+# tr: resmi olan (audiophile-releases)
+t-c1838fd5 = resmi olan (audiophile-releases)
 
 # pt: outro programa usa
 # tr: başka bir program kullanıyor
@@ -7432,10 +7452,6 @@ t-de603032 = Soldan bir çalma listesi seçin.
 # pt: Esta playlist está vazia
 # tr: Bu çalma listesi boş
 t-53f578eb = Bu çalma listesi boş
-
-# pt: Exportar
-# tr: Dışa aktar
-t-af3c240c = Dışa aktar
 
 # pt: Exportar {a0}
 # tr: {a0} dışa aktar

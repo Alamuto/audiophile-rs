@@ -389,6 +389,9 @@ pub(crate) struct Nucleo {
     limite_envio: Limite,
     tarefas: HashMap<IdTransf, AbortHandle>,
     prazos: HashMap<IdTransf, Instant>,
+    /// Envios em `Pedindo` que quem baixa pediu de novo: se o pedido vencer, voltam à fila na hora, sem
+    /// esperar a reposição de 3 min (quem baixa provavelmente fechou e abriu de novo no meio).
+    repedidos: std::collections::HashSet<IdTransf>,
     /// início do envio atual (para a velocidade média mandada ao servidor)
     inicio_envio: HashMap<IdTransf, (Instant, u64)>,
     privilegiados: HashSet<String>,
@@ -462,6 +465,7 @@ impl Nucleo {
             limite_envio: Limite::default(),
             tarefas: HashMap::new(),
             prazos: HashMap::new(),
+            repedidos: Default::default(),
             inicio_envio: HashMap::new(),
             privilegiados: HashSet::new(),
             velocidade_envio: 0,
@@ -1115,6 +1119,9 @@ impl Nucleo {
             .collect();
         for id in &vencidos {
             self.encerrar_envio(*id, EstadoTransf::Falhou(Falha::TempoEsgotado));
+            if self.repedidos.remove(id) {
+                self.repetir_envio(*id);
+            }
         }
         if !vencidos.is_empty() || agora >= self.proxima_fila {
             self.proxima_fila = agora + Duration::from_secs(10);

@@ -42,7 +42,8 @@ pub struct Atualizacoes {
     pub verificar: bool,
     /// Contar também os pré-lançamentos (`checkForUpdatesIncludesPreReleases`).
     pub pre_lancamentos: bool,
-    /// De onde ler os lançamentos: a API de releases do GitHub ou um JSON simples. Vazio = desligado.
+    /// De onde ler os lançamentos: a API de releases do GitHub ou um JSON simples. Vazio = o repositório oficial
+    /// (`atualizacoes::OFICIAL`).
     pub endereco: String,
 }
 

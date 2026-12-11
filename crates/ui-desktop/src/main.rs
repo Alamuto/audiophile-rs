@@ -170,7 +170,9 @@ fn main() {
     let demo = tem("--demo");
     let estresse = tem("--estresse");
     // R8.6: "Abrir com" passa o arquivo como argumento solto (`solto`, acima): põe a pasta na fila e toca
-    let tocar = tem("--tocar") || solto.is_some();
+    // só o arquivo ("Abrir com"): entra no mesmo lote dos que outras cópias mandarem logo em seguida
+    let de_fora = solto.clone().filter(|_| arg("--arquivo").is_none() && !tem("--tocar"));
+    let tocar = tem("--tocar") || (solto.is_some() && de_fora.is_none());
     let album = arg("--album").and_then(|v| v.parse::<usize>().ok());
     let filtro = arg("--filtro");
     let menu_ordem = tem("--menu-ordem");
@@ -181,7 +183,7 @@ fn main() {
         .or_else(|| {
             instalado.then(|| config_ui::Secao::TODAS.iter().position(|s| *s == config_ui::Secao::Sistema).map(|i| format!("config:{i}")))?
         });
-    let arquivo = arg("--arquivo").or(solto);
+    let arquivo = arg("--arquivo").or(solto.filter(|_| de_fora.is_none()));
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
     let capa_cheia = tem("--capa-cheia");
@@ -252,6 +254,9 @@ fn main() {
                     }
                     if let Some(a) = &arquivo {
                         me.preparar_arquivo(std::path::Path::new(a), em);
+                    }
+                    if let Some(a) = &de_fora {
+                        me.abrir_de_fora(std::path::absolute(a).unwrap_or_else(|_| a.into()), cx);
                     }
                     if let Some(p) = &painel {
                         me.painel = app::Painel::de_chave(p);

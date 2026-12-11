@@ -3644,6 +3644,10 @@ t-b95474a5 = مجموعه به‌روز نشد: { $e }
 # tr: بسته ساخته نشد: {e}
 t-3317e9dd = بسته ساخته نشد: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: ساخت بسته ممکن نشد: {e}
+t-361abe6b = ساخت بسته ممکن نشد: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: ذخیره نشد: {e}
 t-7dc8589a = ذخیره نشد: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = آنچه هنگام پخش نمایش داده می‌شود، مت
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: بسته ساخته شد. tokens.toml را ویرایش و ذخیره کنید: برنامه بلافاصله اعمال می‌کند.
 t-dbd8d1e0 = بسته ساخته شد. tokens.toml را ویرایش و ذخیره کنید: برنامه بلافاصله اعمال می‌کند.
+
+# pt: Pacote de diagnóstico pronto
+# tr: بستهٔ عیب‌یابی آماده است
+t-31f96f95 = بستهٔ عیب‌یابی آماده است
 
 # pt: Padrão do Audiophile
 # tr: پیش‌فرض Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = سبک ویژوالایزر
 # tr: جلوگیری از اعوجاج
 t-3b2bf16e = جلوگیری از اعوجاج
 
+# pt: Exportar
+# tr: خروجی گرفتن
+t-af3c240c = خروجی گرفتن
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: آهنگ‌هایی با نام آلبوم یکسان کنار هم می‌مانند، حتی از هنرمندان مختلف
 t-51367e4b = آهنگ‌هایی با نام آلبوم یکسان کنار هم می‌مانند، حتی از هنرمندان مختلف
@@ -6077,10 +6089,6 @@ t-97205a9c = برنامه قدیمی‌ای روی این کامپیوتر پی�
 # tr: پروفایلی ذخیره نشده
 t-b9c1dd95 = پروفایلی ذخیره نشده
 
-# pt: Nenhum: nada é procurado
-# tr: هیچ: چیزی بررسی نمی‌شود
-t-d86884e7 = هیچ: چیزی بررسی نمی‌شود
-
 # pt: Nenhuma configuração com isso
 # tr: تنظیمی با این عبارت نیست
 t-378c0171 = تنظیمی با این عبارت نیست
@@ -6232,6 +6240,10 @@ t-c5860abd = شنیدن صداها
 # pt: Pacote
 # tr: بسته
 t-fac4d437 = بسته
+
+# pt: Pacote de diagnóstico
+# tr: بستهٔ عیب‌یابی
+t-f786fe61 = بستهٔ عیب‌یابی
 
 # pt: Pacote de tema
 # tr: بسته پوسته
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = هر چیز اینجا فوراً اعمال و ذخیره می‌�
 # tr: عنوان و هنرمند
 t-29653634 = عنوان و هنرمند
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: یک ‎.zip‎ با گزارش‌ها، تنظیمات و شمارش‌ها برای کسی که کمک می‌کند. گذرواژه‌ها، کلیدها و ایمیل‌ها در آن نیست
+t-d0b976a3 = یک ‎.zip‎ با گزارش‌ها، تنظیمات و شمارش‌ها برای کسی که کمک می‌کند. گذرواژه‌ها، کلیدها و ایمیل‌ها در آن نیست
+
 # pt: Uma ao lado de cada faixa
 # tr: یکی کنار هر آهنگ
 t-e791dd9d = یکی کنار هر آهنگ
@@ -6644,6 +6660,10 @@ t-b897a917 = در کناره
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: اکنون در دسترس نیست (دیسک خاموش است؟)؛ آهنگ‌ها همان‌طور که بودند می‌مانند
 t-d83aded0 = اکنون در دسترس نیست (دیسک خاموش است؟)؛ آهنگ‌ها همان‌طور که بودند می‌مانند
+
+# pt: o oficial (audiophile-releases)
+# tr: رسمی (audiophile-releases)
+t-c1838fd5 = رسمی (audiophile-releases)
 
 # pt: outro programa usa
 # tr: برنامه دیگری استفاده می‌کند
@@ -7432,10 +7452,6 @@ t-de603032 = یک لیست پخش را از سمت چپ انتخاب کنید.
 # pt: Esta playlist está vazia
 # tr: این لیست پخش خالی است
 t-53f578eb = این لیست پخش خالی است
-
-# pt: Exportar
-# tr: خروجی گرفتن
-t-af3c240c = خروجی گرفتن
 
 # pt: Exportar {a0}
 # tr: خروجی گرفتن از {a0}

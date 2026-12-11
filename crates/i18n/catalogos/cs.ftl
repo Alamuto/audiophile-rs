@@ -3644,6 +3644,10 @@ t-b95474a5 = Sbírku se nepodařilo aktualizovat: { $e }
 # tr: Balíček se nepodařilo vytvořit: {e}
 t-3317e9dd = Balíček se nepodařilo vytvořit: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Balíček se nepodařilo vytvořit: {e}
+t-361abe6b = Balíček se nepodařilo vytvořit: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nepodařilo se uložit: {e}
 t-7dc8589a = Nepodařilo se uložit: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Co se zobrazuje při přehrávání, texty a hvězdičky
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Balíček vytvořen. Upravte tokens.toml a uložte: aplikace to použije hned.
 t-dbd8d1e0 = Balíček vytvořen. Upravte tokens.toml a uložte: aplikace to použije hned.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnostický balíček je připraven
+t-31f96f95 = Diagnostický balíček je připraven
 
 # pt: Padrão do Audiophile
 # tr: Výchozí z Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Styl vizualizéru
 # tr: Zabránit zkreslení
 t-3b2bf16e = Zabránit zkreslení
 
+# pt: Exportar
+# tr: Exportovat
+t-af3c240c = Exportovat
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Skladby se stejným názvem alba zůstávají pohromadě, i od různých interpretů
 t-51367e4b = Skladby se stejným názvem alba zůstávají pohromadě, i od různých interpretů
@@ -6077,10 +6089,6 @@ t-97205a9c = V tomto PC se nenašla žádná stará aplikace
 # tr: Žádný uložený profil
 t-b9c1dd95 = Žádný uložený profil
 
-# pt: Nenhum: nada é procurado
-# tr: Žádná: nic se nehledá
-t-d86884e7 = Žádná: nic se nehledá
-
 # pt: Nenhuma configuração com isso
 # tr: Žádné odpovídající nastavení
 t-378c0171 = Žádné odpovídající nastavení
@@ -6232,6 +6240,10 @@ t-c5860abd = Poslechnout zvuky
 # pt: Pacote
 # tr: Balíček
 t-fac4d437 = Balíček
+
+# pt: Pacote de diagnóstico
+# tr: Diagnostický balíček
+t-f786fe61 = Diagnostický balíček
 
 # pt: Pacote de tema
 # tr: Balíček motivu
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Vše tady platí hned a ukládá se.
 # tr: Název a interpret
 t-29653634 = Název a interpret
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Soubor .zip s protokoly, nastavením a počty pro toho, kdo pomáhá. Hesla, klíče a e-maily neobsahuje
+t-d0b976a3 = Soubor .zip s protokoly, nastavením a počty pro toho, kdo pomáhá. Hesla, klíče a e-maily neobsahuje
+
 # pt: Uma ao lado de cada faixa
 # tr: Jedna vedle každé skladby
 t-e791dd9d = Jedna vedle každé skladby
@@ -6644,6 +6660,10 @@ t-b897a917 = v postranním panelu
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: teď není dostupné (odpojený disk?); skladby zůstávají, jak byly
 t-d83aded0 = teď není dostupné (odpojený disk?); skladby zůstávají, jak byly
+
+# pt: o oficial (audiophile-releases)
+# tr: oficiální (audiophile-releases)
+t-c1838fd5 = oficiální (audiophile-releases)
 
 # pt: outro programa usa
 # tr: používá jiný program
@@ -7432,10 +7452,6 @@ t-de603032 = Vyberte playlist vlevo.
 # pt: Esta playlist está vazia
 # tr: Tento playlist je prázdný
 t-53f578eb = Tento playlist je prázdný
-
-# pt: Exportar
-# tr: Exportovat
-t-af3c240c = Exportovat
 
 # pt: Exportar {a0}
 # tr: Exportovat {a0}

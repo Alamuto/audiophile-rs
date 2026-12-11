@@ -3644,6 +3644,10 @@ t-b95474a5 = Não foi possível atualizar a coleção: { $e }
 # tr: Não foi possível criar o pacote: {e}
 t-3317e9dd = Não foi possível criar o pacote: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Não foi possível gerar o pacote: {e}
+t-361abe6b = Não foi possível gerar o pacote: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Não foi possível guardar: {e}
 t-7dc8589a = Não foi possível guardar: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = O que aparece durante a reprodução, letras e estrelas
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pacote criado. Edite o tokens.toml e guarde: a app aplica de imediato.
 t-dbd8d1e0 = Pacote criado. Edite o tokens.toml e guarde: a app aplica de imediato.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Pacote de diagnóstico pronto
+t-31f96f95 = Pacote de diagnóstico pronto
 
 # pt: Padrão do Audiophile
 # tr: Predefinição do Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Estilo do visualizador
 # tr: Evitar distorção
 t-3b2bf16e = Evitar distorção
 
+# pt: Exportar
+# tr: Exportar
+t-af3c240c = Exportar
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: As faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 t-51367e4b = As faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
@@ -6077,10 +6089,6 @@ t-97205a9c = Nenhuma app antiga encontrada neste PC
 # tr: Nenhum perfil guardado
 t-b9c1dd95 = Nenhum perfil guardado
 
-# pt: Nenhum: nada é procurado
-# tr: Nenhum: nada é verificado
-t-d86884e7 = Nenhum: nada é verificado
-
 # pt: Nenhuma configuração com isso
 # tr: Nenhuma definição corresponde
 t-378c0171 = Nenhuma definição corresponde
@@ -6232,6 +6240,10 @@ t-c5860abd = Ouvir os sons
 # pt: Pacote
 # tr: Pacote
 t-fac4d437 = Pacote
+
+# pt: Pacote de diagnóstico
+# tr: Pacote de diagnóstico
+t-f786fe61 = Pacote de diagnóstico
 
 # pt: Pacote de tema
 # tr: Pacote de tema
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Tudo aqui se aplica de imediato e fica guardado.
 # tr: Título e artista
 t-29653634 = Título e artista
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Um .zip com registos, definições e contagens, para enviar a quem for ajudar. Palavras-passe, chaves e e-mails não vão
+t-d0b976a3 = Um .zip com registos, definições e contagens, para enviar a quem for ajudar. Palavras-passe, chaves e e-mails não vão
+
 # pt: Uma ao lado de cada faixa
 # tr: Uma junto a cada faixa
 t-e791dd9d = Uma junto a cada faixa
@@ -6644,6 +6660,10 @@ t-b897a917 = na barra lateral
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: não está acessível neste momento (disco desligado?); as faixas ficam como estavam
 t-d83aded0 = não está acessível neste momento (disco desligado?); as faixas ficam como estavam
+
+# pt: o oficial (audiophile-releases)
+# tr: o oficial (audiophile-releases)
+t-c1838fd5 = o oficial (audiophile-releases)
 
 # pt: outro programa usa
 # tr: outro programa utiliza
@@ -7432,10 +7452,6 @@ t-de603032 = Escolha uma playlist à esquerda.
 # pt: Esta playlist está vazia
 # tr: Esta playlist está vazia
 t-53f578eb = Esta playlist está vazia
-
-# pt: Exportar
-# tr: Exportar
-t-af3c240c = Exportar
 
 # pt: Exportar {a0}
 # tr: Exportar {a0}

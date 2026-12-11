@@ -3644,6 +3644,10 @@ t-b95474a5 = Det gick inte att uppdatera samlingen: { $e }
 # tr: Det gick inte att skapa paketet: {e}
 t-3317e9dd = Det gick inte att skapa paketet: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Kunde inte skapa paketet: {e}
+t-361abe6b = Kunde inte skapa paketet: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Det gick inte att spara: {e}
 t-7dc8589a = Det gick inte att spara: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Vad som visas medan det spelas, texter och betyg
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
 t-dbd8d1e0 = Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnostikpaketet är klart
+t-31f96f95 = Diagnostikpaketet är klart
 
 # pt: Padrão do Audiophile
 # tr: Audiophiles standard
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Visualiserarens stil
 # tr: Undvik distorsion
 t-3b2bf16e = Undvik distorsion
 
+# pt: Exportar
+# tr: Exportera
+t-af3c240c = Exportera
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Låtar med samma albumnamn hålls ihop, även från olika artister
 t-51367e4b = Låtar med samma albumnamn hålls ihop, även från olika artister
@@ -6077,10 +6089,6 @@ t-97205a9c = Ingen gammal app hittades på den här PC:n
 # tr: Ingen sparad profil
 t-b9c1dd95 = Ingen sparad profil
 
-# pt: Nenhum: nada é procurado
-# tr: Ingen: inget kontrolleras
-t-d86884e7 = Ingen: inget kontrolleras
-
 # pt: Nenhuma configuração com isso
 # tr: Ingen inställning matchar det
 t-378c0171 = Ingen inställning matchar det
@@ -6232,6 +6240,10 @@ t-c5860abd = Lyssna på ljuden
 # pt: Pacote
 # tr: Paket
 t-fac4d437 = Paket
+
+# pt: Pacote de diagnóstico
+# tr: Diagnostikpaket
+t-f786fe61 = Diagnostikpaket
 
 # pt: Pacote de tema
 # tr: Temapaket
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Allt här gäller direkt och sparas.
 # tr: Titel och artist
 t-29653634 = Titel och artist
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: En .zip med loggar, inställningar och antal att skicka till den som hjälper. Lösenord, nycklar och e-post följer inte med
+t-d0b976a3 = En .zip med loggar, inställningar och antal att skicka till den som hjälper. Lösenord, nycklar och e-post följer inte med
+
 # pt: Uma ao lado de cada faixa
 # tr: En bredvid varje låt
 t-e791dd9d = En bredvid varje låt
@@ -6644,6 +6660,10 @@ t-b897a917 = i sidofältet
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: går inte att nå just nu (disken av?); låtarna förblir som de var
 t-d83aded0 = går inte att nå just nu (disken av?); låtarna förblir som de var
+
+# pt: o oficial (audiophile-releases)
+# tr: den officiella (audiophile-releases)
+t-c1838fd5 = den officiella (audiophile-releases)
 
 # pt: outro programa usa
 # tr: ett annat program använder det
@@ -7432,10 +7452,6 @@ t-de603032 = Välj en spellista till vänster.
 # pt: Esta playlist está vazia
 # tr: Den här spellistan är tom
 t-53f578eb = Den här spellistan är tom
-
-# pt: Exportar
-# tr: Exportera
-t-af3c240c = Exportera
 
 # pt: Exportar {a0}
 # tr: Exportera {a0}

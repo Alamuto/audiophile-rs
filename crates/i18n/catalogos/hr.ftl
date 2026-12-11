@@ -3644,6 +3644,10 @@ t-b95474a5 = Zbirka se nije mogla ažurirati: { $e }
 # tr: Paket se nije mogao stvoriti: {e}
 t-3317e9dd = Paket se nije mogao stvoriti: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Paket nije moguće izraditi: {e}
+t-361abe6b = Paket nije moguće izraditi: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nije se moglo spremiti: {e}
 t-7dc8589a = Nije se moglo spremiti: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Što se prikazuje dok svira, tekstovi i ocjene
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket stvoren. Uredite tokens.toml i spremite: aplikacija ga odmah primjenjuje.
 t-dbd8d1e0 = Paket stvoren. Uredite tokens.toml i spremite: aplikacija ga odmah primjenjuje.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Dijagnostički paket je spreman
+t-31f96f95 = Dijagnostički paket je spreman
 
 # pt: Padrão do Audiophile
 # tr: Zadano u Audiophileu
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Stil vizualizatora
 # tr: Izbjegavaj izobličenje
 t-3b2bf16e = Izbjegavaj izobličenje
 
+# pt: Exportar
+# tr: Izvezi
+t-af3c240c = Izvezi
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Pjesme s istim nazivom albuma ostaju zajedno, čak i od različitih izvođača
 t-51367e4b = Pjesme s istim nazivom albuma ostaju zajedno, čak i od različitih izvođača
@@ -6077,10 +6089,6 @@ t-97205a9c = Na ovom PC-ju nije pronađena nijedna stara aplikacija
 # tr: Nema spremljenog profila
 t-b9c1dd95 = Nema spremljenog profila
 
-# pt: Nenhum: nada é procurado
-# tr: Nijedno: ništa se ne provjerava
-t-d86884e7 = Nijedno: ništa se ne provjerava
-
 # pt: Nenhuma configuração com isso
 # tr: Nijedna postavka ne odgovara
 t-378c0171 = Nijedna postavka ne odgovara
@@ -6232,6 +6240,10 @@ t-c5860abd = Poslušaj zvukove
 # pt: Pacote
 # tr: Paket
 t-fac4d437 = Paket
+
+# pt: Pacote de diagnóstico
+# tr: Dijagnostički paket
+t-f786fe61 = Dijagnostički paket
 
 # pt: Pacote de tema
 # tr: Paket teme
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Sve ovdje vrijedi odmah i sprema se.
 # tr: Naslov i izvođač
 t-29653634 = Naslov i izvođač
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Datoteka .zip sa zapisima, postavkama i brojevima za onoga tko pomaže. Lozinke, ključevi i e-pošta nisu uključeni
+t-d0b976a3 = Datoteka .zip sa zapisima, postavkama i brojevima za onoga tko pomaže. Lozinke, ključevi i e-pošta nisu uključeni
+
 # pt: Uma ao lado de cada faixa
 # tr: Jedna pokraj svake pjesme
 t-e791dd9d = Jedna pokraj svake pjesme
@@ -6644,6 +6660,10 @@ t-b897a917 = na bočnoj traci
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: trenutačno nije dostupno (disk isključen?); pjesme ostaju kakve su bile
 t-d83aded0 = trenutačno nije dostupno (disk isključen?); pjesme ostaju kakve su bile
+
+# pt: o oficial (audiophile-releases)
+# tr: službeni (audiophile-releases)
+t-c1838fd5 = službeni (audiophile-releases)
 
 # pt: outro programa usa
 # tr: koristi ga drugi program
@@ -7432,10 +7452,6 @@ t-de603032 = Odaberite playlistu s lijeve strane.
 # pt: Esta playlist está vazia
 # tr: Ova playlista je prazna
 t-53f578eb = Ova playlista je prazna
-
-# pt: Exportar
-# tr: Izvezi
-t-af3c240c = Izvezi
 
 # pt: Exportar {a0}
 # tr: Izvezi {a0}

@@ -2,6 +2,12 @@
 
 Cada pergunta tem a opção recomendada marcada com ★. Responder "aceito" vale as ★.
 
+**Respostas (11/12/2026):** "Aceito essas 5 coisas" = as ★. Feito: 1a repositório `Alamuto/audiophile-releases`
+criado (público, só um README; o app já procura nele); 2a fica com você no vídeo; 3a botão em Configurações ›
+Sistema (a parte do celular, "Mandar diagnóstico ao PC", vai para o começo da R10: precisa de uma operação nova no
+canal e de um build do celular, que não deu para conferir aqui); 4a feito; 5a feito já (a aura respira 12 s e
+para).
+
 ## A. O que ainda pede o seu "sim"
 
 1. **Onde publicar as versões** (questionário R8, item 9, aceito com a ★, mas criar um repositório público

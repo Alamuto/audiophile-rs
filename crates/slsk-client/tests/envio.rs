@@ -288,6 +288,49 @@ async fn envio_inteiro_e_retomado() {
     let _ = std::fs::remove_dir_all(pasta);
 }
 
+/// Quem baixa some no meio do envio (fechou o app) sem a conexão cair de vez e pede o arquivo de novo: o
+/// envio velho sai e o novo começa (achado no ensaio da R9: o pedido repetido era ignorado e a faixa ficava
+/// "na fila" para sempre).
+#[tokio::test]
+async fn pedido_repetido_durante_o_envio_recomeca() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let pasta = pasta_temp("ana");
+    let mut cfg = config_com(&fs, &pasta);
+    cfg.transferencias.limite_envio = Limite::Principal;
+    cfg.transferencias.envio_kib = 20; // 200 kB levam ~10 s: dá para largar no meio
+    let a = pronto(cfg, &pasta).await;
+    let mut b = Cru::entrar(&fs, "bia").await;
+    let original = std::fs::read(pasta.join("musica").join(DISCO).join("01 Primeira Faixa.flac")).unwrap();
+    let pedir = |b: &Cru| {
+        b.rede.par(
+            "ana",
+            pares::QueueUpload {
+                caminho: caminho("01 Primeira Faixa.flac"),
+            },
+        )
+    };
+    pedir(&b);
+    let Par::TransferRequest(t) = msg_de(&mut b, |m| matches!(m, Par::TransferRequest(_))).await else {
+        unreachable!()
+    };
+    b.rede.par("ana", TransferResponse::Aceita { token: t.token, tamanho: None });
+    let slsk_net::Evento::Arquivo(mut f) = b.esperar(|e| matches!(e, slsk_net::Evento::Arquivo(_))).await else {
+        unreachable!()
+    };
+    f.conexao.write_all(&arquivo::file_offset(0)).await.unwrap();
+    let mut pedaco = vec![0u8; 10_000];
+    f.conexao.read_exact(&mut pedaco).await.unwrap();
+    envio_ate(&a, |t| t.estado.ativa()).await;
+    // a conexão velha fica aberta e parada (o outro lado ainda não sabe), e o pedido vem de novo
+    pedir(&b);
+    let (token, dados, _) = baixar(&mut b, 0).await;
+    assert_ne!(token, t.token, "um envio novo");
+    assert_eq!(dados, original);
+    envio_ate(&a, |t| t.estado == EstadoTransf::Concluida).await;
+    drop(f);
+    let _ = std::fs::remove_dir_all(pasta);
+}
+
 #[tokio::test]
 async fn limite_de_velocidade() {
     let fs = ServidorFalso::iniciar().await.unwrap();

@@ -183,8 +183,7 @@ impl Casca {
                 }
             }
             ComandoSistema::Abrir(p) => {
-                self.preparar_arquivo(&p, 0.0);
-                self.player.tocar();
+                self.abrir_de_fora(p, cx);
                 if self.hwnd != 0 {
                     sistema::mostrar(self.hwnd);
                 }

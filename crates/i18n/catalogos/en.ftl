@@ -3641,6 +3641,10 @@ t-b95474a5 = Couldn't update the collection: { $e }
 # tr: Couldn't create the pack: {e}
 t-3317e9dd = Couldn't create the pack: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Couldn't create the package: {e}
+t-361abe6b = Couldn't create the package: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Couldn't save: {e}
 t-7dc8589a = Couldn't save: { $e }
@@ -3676,6 +3680,10 @@ t-dc763a07 = What shows while playing, lyrics and ratings
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pack created. Edit tokens.toml and save: the app applies it right away.
 t-dbd8d1e0 = Pack created. Edit tokens.toml and save: the app applies it right away.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnostic package ready
+t-31f96f95 = Diagnostic package ready
 
 # pt: Padrão do Audiophile
 # tr: Audiophile default
@@ -5834,6 +5842,10 @@ t-9e1f63fb = Visualizer style
 # tr: Avoid clipping
 t-3b2bf16e = Avoid clipping
 
+# pt: Exportar
+# tr: Export
+t-af3c240c = Export
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Tracks with the same album name stay together, even from different artists
 t-51367e4b = Tracks with the same album name stay together, even from different artists
@@ -6074,10 +6086,6 @@ t-97205a9c = No old app found on this PC
 # tr: No saved profile
 t-b9c1dd95 = No saved profile
 
-# pt: Nenhum: nada é procurado
-# tr: None: nothing is checked
-t-d86884e7 = None: nothing is checked
-
 # pt: Nenhuma configuração com isso
 # tr: No setting matches that
 t-378c0171 = No setting matches that
@@ -6229,6 +6237,10 @@ t-c5860abd = Hear the sounds
 # pt: Pacote
 # tr: Pack
 t-fac4d437 = Pack
+
+# pt: Pacote de diagnóstico
+# tr: Diagnostic package
+t-f786fe61 = Diagnostic package
 
 # pt: Pacote de tema
 # tr: Theme pack
@@ -6514,6 +6526,10 @@ t-8ae0ba69 = Everything here applies right away and is saved.
 # tr: Title and artist
 t-29653634 = Title and artist
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: A .zip with logs, settings and counts to send to whoever is helping. Passwords, keys and e-mails are left out
+t-d0b976a3 = A .zip with logs, settings and counts to send to whoever is helping. Passwords, keys and e-mails are left out
+
 # pt: Uma ao lado de cada faixa
 # tr: One next to each track
 t-e791dd9d = One next to each track
@@ -6641,6 +6657,10 @@ t-b897a917 = in the sidebar
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: isn't reachable right now (drive off?); the tracks stay as they were
 t-d83aded0 = isn't reachable right now (drive off?); the tracks stay as they were
+
+# pt: o oficial (audiophile-releases)
+# tr: the official one (audiophile-releases)
+t-c1838fd5 = the official one (audiophile-releases)
 
 # pt: outro programa usa
 # tr: another program uses it
@@ -7429,10 +7449,6 @@ t-de603032 = Choose a playlist on the left.
 # pt: Esta playlist está vazia
 # tr: This playlist is empty
 t-53f578eb = This playlist is empty
-
-# pt: Exportar
-# tr: Export
-t-af3c240c = Export
 
 # pt: Exportar {a0}
 # tr: Export {a0}

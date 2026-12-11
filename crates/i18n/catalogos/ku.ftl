@@ -3644,6 +3644,10 @@ t-b95474a5 = Koleksiyon nehat nûkirin: { $e }
 # tr: Pakêt nehat çêkirin: {e}
 t-3317e9dd = Pakêt nehat çêkirin: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Pakêt nehat çêkirin: {e}
+t-361abe6b = Pakêt nehat çêkirin: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nehat tomarkirin: {e}
 t-7dc8589a = Nehat tomarkirin: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Ya ku dema lê tê dan xuya dibe, şiir û stêrk
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pakêt hat çêkirin. tokens.toml biguherîne û tomar bike: sepan di cih de dişopîne.
 t-dbd8d1e0 = Pakêt hat çêkirin. tokens.toml biguherîne û tomar bike: sepan di cih de dişopîne.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Pakêta teşhîsê amade ye
+t-31f96f95 = Pakêta teşhîsê amade ye
 
 # pt: Padrão do Audiophile
 # tr: Bingehîna Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Şêwaza dîmenderê
 # tr: Ji bo dûrketina ji tewandinê
 t-3b2bf16e = Ji bo dûrketina ji tewandinê
 
+# pt: Exportar
+# tr: Derxe
+t-af3c240c = Derxe
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Stranên bi heman navê albûmê bi hev re dimînin, tevî hunermendên cuda
 t-51367e4b = Stranên bi heman navê albûmê bi hev re dimînin, tevî hunermendên cuda
@@ -6077,10 +6089,6 @@ t-97205a9c = Li ser vî PC tu sepana kevn nehat dîtin
 # tr: Tu profîl nehatiye tomarkirin
 t-b9c1dd95 = Tu profîl nehatiye tomarkirin
 
-# pt: Nenhum: nada é procurado
-# tr: Tu yek: tiştek nayê kontrolkirin
-t-d86884e7 = Tu yek: tiştek nayê kontrolkirin
-
 # pt: Nenhuma configuração com isso
 # tr: Tu mîheng bi wê nayê
 t-378c0171 = Tu mîheng bi wê nayê
@@ -6232,6 +6240,10 @@ t-c5860abd = Dengan bibihîze
 # pt: Pacote
 # tr: Pakêt
 t-fac4d437 = Pakêt
+
+# pt: Pacote de diagnóstico
+# tr: Pakêta teşhîsê
+t-f786fe61 = Pakêta teşhîsê
 
 # pt: Pacote de tema
 # tr: Pakêta temayê
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Her tişt li vir di cih de derbas dibe û tê tomarkirin.
 # tr: Sernav û hunermend
 t-29653634 = Sernav û hunermend
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Pelek .zip bi tomar, mîheng û hejmaran ji bo kesê ku alîkarî dike. Şîfre, mifte û e-name tê de nînin
+t-d0b976a3 = Pelek .zip bi tomar, mîheng û hejmaran ji bo kesê ku alîkarî dike. Şîfre, mifte û e-name tê de nînin
+
 # pt: Uma ao lado de cada faixa
 # tr: Yek li kêleka her stranê
 t-e791dd9d = Yek li kêleka her stranê
@@ -6644,6 +6660,10 @@ t-b897a917 = li kêlekê
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: niha nayê gihîştin (dîsk girtî ye?); stran wekî berê dimînin
 t-d83aded0 = niha nayê gihîştin (dîsk girtî ye?); stran wekî berê dimînin
+
+# pt: o oficial (audiophile-releases)
+# tr: ya fermî (audiophile-releases)
+t-c1838fd5 = ya fermî (audiophile-releases)
 
 # pt: outro programa usa
 # tr: bernameyeke din bikar tîne
@@ -7432,10 +7452,6 @@ t-de603032 = Lîsteyekê li çepê hilbijêre.
 # pt: Esta playlist está vazia
 # tr: Ev lîste vala ye
 t-53f578eb = Ev lîste vala ye
-
-# pt: Exportar
-# tr: Derxe
-t-af3c240c = Derxe
 
 # pt: Exportar {a0}
 # tr: {a0} derxe

@@ -3644,6 +3644,10 @@ t-b95474a5 = Không cập nhật được bộ sưu tập: { $e }
 # tr: Không tạo được gói: {e}
 t-3317e9dd = Không tạo được gói: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Không tạo được gói: {e}
+t-361abe6b = Không tạo được gói: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Không lưu được: {e}
 t-7dc8589a = Không lưu được: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Những gì hiển thị khi phát, lời bài hát và số sao
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Đã tạo gói. Chỉnh sửa tokens.toml và lưu: ứng dụng áp dụng ngay.
 t-dbd8d1e0 = Đã tạo gói. Chỉnh sửa tokens.toml và lưu: ứng dụng áp dụng ngay.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Gói chẩn đoán đã sẵn sàng
+t-31f96f95 = Gói chẩn đoán đã sẵn sàng
 
 # pt: Padrão do Audiophile
 # tr: Mặc định của Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Kiểu trình hiển thị
 # tr: Tránh méo tiếng
 t-3b2bf16e = Tránh méo tiếng
 
+# pt: Exportar
+# tr: Xuất
+t-af3c240c = Xuất
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Các bài hát cùng tên album được gom lại, kể cả của nghệ sĩ khác nhau
 t-51367e4b = Các bài hát cùng tên album được gom lại, kể cả của nghệ sĩ khác nhau
@@ -6077,10 +6089,6 @@ t-97205a9c = Không tìm thấy ứng dụng cũ nào trên PC này
 # tr: Chưa có hồ sơ nào được lưu
 t-b9c1dd95 = Chưa có hồ sơ nào được lưu
 
-# pt: Nenhum: nada é procurado
-# tr: Không: không kiểm tra gì cả
-t-d86884e7 = Không: không kiểm tra gì cả
-
 # pt: Nenhuma configuração com isso
 # tr: Không có cài đặt nào khớp
 t-378c0171 = Không có cài đặt nào khớp
@@ -6232,6 +6240,10 @@ t-c5860abd = Nghe thử âm thanh
 # pt: Pacote
 # tr: Gói
 t-fac4d437 = Gói
+
+# pt: Pacote de diagnóstico
+# tr: Gói chẩn đoán
+t-f786fe61 = Gói chẩn đoán
 
 # pt: Pacote de tema
 # tr: Gói giao diện
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Mọi thứ ở đây có hiệu lực ngay và được lưu lại
 # tr: Tiêu đề và nghệ sĩ
 t-29653634 = Tiêu đề và nghệ sĩ
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Tệp .zip gồm nhật ký, cài đặt và số liệu để gửi cho người hỗ trợ. Không kèm mật khẩu, khóa và e-mail
+t-d0b976a3 = Tệp .zip gồm nhật ký, cài đặt và số liệu để gửi cho người hỗ trợ. Không kèm mật khẩu, khóa và e-mail
+
 # pt: Uma ao lado de cada faixa
 # tr: Một mục cạnh mỗi bài hát
 t-e791dd9d = Một mục cạnh mỗi bài hát
@@ -6644,6 +6660,10 @@ t-b897a917 = ở thanh bên
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: hiện không truy cập được (ổ đĩa đang tắt?); các bài hát giữ nguyên như cũ
 t-d83aded0 = hiện không truy cập được (ổ đĩa đang tắt?); các bài hát giữ nguyên như cũ
+
+# pt: o oficial (audiophile-releases)
+# tr: nguồn chính thức (audiophile-releases)
+t-c1838fd5 = nguồn chính thức (audiophile-releases)
 
 # pt: outro programa usa
 # tr: chương trình khác đang dùng
@@ -7432,10 +7452,6 @@ t-de603032 = Hãy chọn một playlist ở bên trái.
 # pt: Esta playlist está vazia
 # tr: Playlist này đang trống
 t-53f578eb = Playlist này đang trống
-
-# pt: Exportar
-# tr: Xuất
-t-af3c240c = Xuất
 
 # pt: Exportar {a0}
 # tr: Xuất {a0}

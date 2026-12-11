@@ -483,6 +483,8 @@ pub enum AcaoConfig {
     AtualizacoesBaixar,
     AtualizacoesPagina,
     InstalarAqui,
+    /// R9: gera o pacote de diagnóstico e mostra no Explorer.
+    Diagnostico,
 }
 
 /// Cores fixas para o acento (as do Dopamine são parecidas: um arco do espectro).
@@ -848,6 +850,29 @@ impl Casca {
                 }
             }
             AcaoConfig::InstalarAqui => self.instalar_aqui(cx),
+            AcaoConfig::Diagnostico => {
+                let motor = self.motor.clone();
+                let s = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+                let nome = format!("diagnostico-{s}.zip");
+                let saida = motor.locais().dados.join(nome);
+                cx.spawn(async move |this, cx| {
+                    let r = cx
+                        .background_executor()
+                        .spawn(async move { engine::diagnostico::gerar(&motor, &saida) })
+                        .await;
+                    let _ = this.update(cx, |me, cx| {
+                        match r {
+                            Ok(p) => {
+                                crate::app::mostrar_na_pasta(&p.to_string_lossy());
+                                me.avisar(tr!("Pacote de diagnóstico pronto"), false);
+                            }
+                            Err(e) => me.avisar(trf!("Não deu para gerar o pacote: {e}", e = e.to_string()), true),
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
             AcaoConfig::AtalhosPadrao => {
                 let _ = self
                     .motor

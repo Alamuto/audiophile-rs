@@ -3644,6 +3644,10 @@ t-b95474a5 = Impossible de mettre à jour la collection : { $e }
 # tr: Impossible de créer le pack : {e}
 t-3317e9dd = Impossible de créer le pack : { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Impossible de créer le paquet : {e}
+t-361abe6b = Impossible de créer le paquet : { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Impossible d'enregistrer : {e}
 t-7dc8589a = Impossible d'enregistrer : { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Ce qui s'affiche pendant la lecture, paroles et étoiles
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pack créé. Modifiez tokens.toml et enregistrez : l'app l'applique aussitôt.
 t-dbd8d1e0 = Pack créé. Modifiez tokens.toml et enregistrez : l'app l'applique aussitôt.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Paquet de diagnostic prêt
+t-31f96f95 = Paquet de diagnostic prêt
 
 # pt: Padrão do Audiophile
 # tr: Par défaut d'Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Style du visualiseur
 # tr: Éviter la saturation
 t-3b2bf16e = Éviter la saturation
 
+# pt: Exportar
+# tr: Exporter
+t-af3c240c = Exporter
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Les titres ayant le même nom d'album restent ensemble, même d'artistes différents
 t-51367e4b = Les titres ayant le même nom d'album restent ensemble, même d'artistes différents
@@ -6077,10 +6089,6 @@ t-97205a9c = Aucune ancienne app trouvée sur ce PC
 # tr: Aucun profil enregistré
 t-b9c1dd95 = Aucun profil enregistré
 
-# pt: Nenhum: nada é procurado
-# tr: Aucun : rien n'est vérifié
-t-d86884e7 = Aucun : rien n'est vérifié
-
 # pt: Nenhuma configuração com isso
 # tr: Aucun réglage ne correspond
 t-378c0171 = Aucun réglage ne correspond
@@ -6232,6 +6240,10 @@ t-c5860abd = Écouter les sons
 # pt: Pacote
 # tr: Pack
 t-fac4d437 = Pack
+
+# pt: Pacote de diagnóstico
+# tr: Paquet de diagnostic
+t-f786fe61 = Paquet de diagnostic
 
 # pt: Pacote de tema
 # tr: Pack de thème
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Tout ici s'applique aussitôt et est enregistré.
 # tr: Titre et artiste
 t-29653634 = Titre et artiste
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Un .zip avec journaux, réglages et décomptes à envoyer à qui vous aide. Sans mots de passe, clés ni e-mails
+t-d0b976a3 = Un .zip avec journaux, réglages et décomptes à envoyer à qui vous aide. Sans mots de passe, clés ni e-mails
+
 # pt: Uma ao lado de cada faixa
 # tr: Une à côté de chaque titre
 t-e791dd9d = Une à côté de chaque titre
@@ -6644,6 +6660,10 @@ t-b897a917 = dans la barre latérale
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: n'est pas accessible pour l'instant (disque éteint ?) ; les titres restent comme ils étaient
 t-d83aded0 = n'est pas accessible pour l'instant (disque éteint ?) ; les titres restent comme ils étaient
+
+# pt: o oficial (audiophile-releases)
+# tr: l'officiel (audiophile-releases)
+t-c1838fd5 = l'officiel (audiophile-releases)
 
 # pt: outro programa usa
 # tr: un autre programme l'utilise
@@ -7432,10 +7452,6 @@ t-de603032 = Choisissez une playlist à gauche.
 # pt: Esta playlist está vazia
 # tr: Cette playlist est vide
 t-53f578eb = Cette playlist est vide
-
-# pt: Exportar
-# tr: Exporter
-t-af3c240c = Exporter
 
 # pt: Exportar {a0}
 # tr: Exporter {a0}

@@ -9,9 +9,9 @@ abaixo. Cada passo diz o que fazer e o que deve acontecer.
 
 - Durante a gravação, fale **"problema"** e diga o que esperava. Não precisa parar o vídeo.
 - Depois, passe para a tabela do fim deste arquivo: o minuto do vídeo, a tela, o que esperava e o que
-  aconteceu. Se der, anexe o **pacote de diagnóstico** (`audiophile diagnostico` num terminal, na pasta do
-  app): logs, configuração e contagens do banco, com senhas, tokens, chaves e e-mails trocados por `***`. Confira antes
-  de mandar a alguém.
+  aconteceu. Se der, anexe o **pacote de diagnóstico** (Configurações › Sistema › Pacote de
+  diagnóstico › **Exportar**; abre o Explorer com o `.zip`): logs, configuração e contagens do banco, sem senhas,
+  tokens, chaves e e-mails. Confira antes de mandar a alguém.
 - Algo deu muito errado no meio? **Configurações › Migração › Desfazer o último** devolve o perfil e o Windows
   ao ponto de volta (os apps antigos voltam a funcionar como antes).
 
@@ -39,13 +39,12 @@ abaixo. Cada passo diz o que fazer e o que deve acontecer.
 | 12 | Completar | Num álbum com faixa faltando: "Completar o álbum" | A faixa que falta é pedida e entra na pasta do álbum (passo 10) |
 | 13 | Apagar | No celular, apague um álbum que não quer (com confirmação) | Some do PC (vai para a lixeira, 30 dias) e do celular na sincronização seguinte (passo 9) |
 | 14 | No carro | Conecte ao Android Auto | Navegar, tocar, capas aparecendo (questionário R7, 44a) |
-| 15 | Abrir com | Com o app aberto, dê dois cliques num FLAC no Explorer | O arquivo toca na janela aberta; não abre uma segunda janela (questionário R8, 8a) |
+| 15 | Abrir com | Com o app aberto, dê dois cliques num FLAC no Explorer | O arquivo toca na janela aberta; não abre uma segunda janela (questionário R8, 8a). Com 3 faixas selecionadas e "Abrir": as 3 viram a fila, a primeira tocando (R9, item 4) |
 | 16 | Revogar | Aparelhos: revogue o celular | A próxima ação do celular é recusada (passo 13); pareie de novo para continuar |
 | 17 | Uso normal | Use como no dia a dia por alguns dias: tocar, playlists, letras, rádio, Soulseek | O que incomodar, anote |
 
-**Atualizações:** "Procurar versões novas ao abrir" só funciona depois de decidir onde publicar as versões
-(questionário R8, item 9; a recomendação é um repositório público `audiophile-releases` só com os pacotes). Até
-lá o app não procura nada; isso não é defeito.
+**Atualizações:** o app procura em `github.com/Alamuto/audiophile-releases` (público, só os pacotes). Enquanto
+nenhuma versão for publicada lá, "Procurar agora" diz que não há nada; isso não é defeito.
 
 ## Problemas anotados
 

@@ -3644,6 +3644,10 @@ t-b95474a5 = 无法更新收藏：{ $e }
 # tr: 无法创建包：{e}
 t-3317e9dd = 无法创建包：{ $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: 无法生成软件包：{e}
+t-361abe6b = 无法生成软件包：{ $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 无法保存：{e}
 t-7dc8589a = 无法保存：{ $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = 播放时显示的内容、歌词和星级
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 包已创建。编辑 tokens.toml 并保存：应用会立即应用。
 t-dbd8d1e0 = 包已创建。编辑 tokens.toml 并保存：应用会立即应用。
+
+# pt: Pacote de diagnóstico pronto
+# tr: 诊断包已就绪
+t-31f96f95 = 诊断包已就绪
 
 # pt: Padrão do Audiophile
 # tr: Audiophile 默认
@@ -5837,6 +5845,10 @@ t-9e1f63fb = 可视化样式
 # tr: 避免削波失真
 t-3b2bf16e = 避免削波失真
 
+# pt: Exportar
+# tr: 导出
+t-af3c240c = 导出
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: 专辑名相同的歌曲会归在一起，即使艺人不同
 t-51367e4b = 专辑名相同的歌曲会归在一起，即使艺人不同
@@ -6077,10 +6089,6 @@ t-97205a9c = 在这台电脑上没有找到旧应用
 # tr: 没有已保存的配置
 t-b9c1dd95 = 没有已保存的配置
 
-# pt: Nenhum: nada é procurado
-# tr: 无：不检查任何内容
-t-d86884e7 = 无：不检查任何内容
-
 # pt: Nenhuma configuração com isso
 # tr: 没有匹配的设置
 t-378c0171 = 没有匹配的设置
@@ -6232,6 +6240,10 @@ t-c5860abd = 试听音效
 # pt: Pacote
 # tr: 包
 t-fac4d437 = 包
+
+# pt: Pacote de diagnóstico
+# tr: 诊断包
+t-f786fe61 = 诊断包
 
 # pt: Pacote de tema
 # tr: 主题包
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = 这里的所有设置都会立即生效并保存。
 # tr: 标题和艺人
 t-29653634 = 标题和艺人
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: 包含日志、设置和统计的 .zip，可发给帮助你的人。不含密码、密钥和邮箱
+t-d0b976a3 = 包含日志、设置和统计的 .zip，可发给帮助你的人。不含密码、密钥和邮箱
+
 # pt: Uma ao lado de cada faixa
 # tr: 每首歌曲旁边一个
 t-e791dd9d = 每首歌曲旁边一个
@@ -6644,6 +6660,10 @@ t-b897a917 = 在侧边栏中
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 当前无法访问（磁盘已断开？）；歌曲保持原样
 t-d83aded0 = 当前无法访问（磁盘已断开？）；歌曲保持原样
+
+# pt: o oficial (audiophile-releases)
+# tr: 官方 (audiophile-releases)
+t-c1838fd5 = 官方 (audiophile-releases)
 
 # pt: outro programa usa
 # tr: 被其他程序占用
@@ -7432,10 +7452,6 @@ t-de603032 = 请在左侧选择一个歌单。
 # pt: Esta playlist está vazia
 # tr: 此歌单是空的
 t-53f578eb = 此歌单是空的
-
-# pt: Exportar
-# tr: 导出
-t-af3c240c = 导出
 
 # pt: Exportar {a0}
 # tr: 导出 {a0}

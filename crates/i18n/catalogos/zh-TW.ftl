@@ -3644,6 +3644,10 @@ t-b95474a5 = 無法更新收藏：{ $e }
 # tr: 無法建立套件：{e}
 t-3317e9dd = 無法建立套件：{ $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: 無法產生套件：{e}
+t-361abe6b = 無法產生套件：{ $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 無法儲存：{e}
 t-7dc8589a = 無法儲存：{ $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = 播放時顯示的內容、歌詞與星等
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 套件已建立。編輯 tokens.toml 並儲存：App 會立即套用。
 t-dbd8d1e0 = 套件已建立。編輯 tokens.toml 並儲存：App 會立即套用。
+
+# pt: Pacote de diagnóstico pronto
+# tr: 診斷套件已就緒
+t-31f96f95 = 診斷套件已就緒
 
 # pt: Padrão do Audiophile
 # tr: Audiophile 預設
@@ -5837,6 +5845,10 @@ t-9e1f63fb = 視覺化效果樣式
 # tr: 避免破音
 t-3b2bf16e = 避免破音
 
+# pt: Exportar
+# tr: 匯出
+t-af3c240c = 匯出
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: 專輯名稱相同的曲目會歸在一起，即使藝人不同
 t-51367e4b = 專輯名稱相同的曲目會歸在一起，即使藝人不同
@@ -6077,10 +6089,6 @@ t-97205a9c = 這台電腦上找不到舊版 App
 # tr: 沒有已儲存的設定檔
 t-b9c1dd95 = 沒有已儲存的設定檔
 
-# pt: Nenhum: nada é procurado
-# tr: 無：不檢查任何項目
-t-d86884e7 = 無：不檢查任何項目
-
 # pt: Nenhuma configuração com isso
 # tr: 沒有符合的設定
 t-378c0171 = 沒有符合的設定
@@ -6232,6 +6240,10 @@ t-c5860abd = 試聽音效
 # pt: Pacote
 # tr: 套件
 t-fac4d437 = 套件
+
+# pt: Pacote de diagnóstico
+# tr: 診斷套件
+t-f786fe61 = 診斷套件
 
 # pt: Pacote de tema
 # tr: 主題套件
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = 這裡的所有設定都會立即生效並儲存。
 # tr: 標題與藝人
 t-29653634 = 標題與藝人
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: 包含記錄、設定和統計的 .zip，可傳給協助你的人。不含密碼、金鑰和電子郵件
+t-d0b976a3 = 包含記錄、設定和統計的 .zip，可傳給協助你的人。不含密碼、金鑰和電子郵件
+
 # pt: Uma ao lado de cada faixa
 # tr: 每首曲目旁各一個
 t-e791dd9d = 每首曲目旁各一個
@@ -6644,6 +6660,10 @@ t-b897a917 = 在側邊欄
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 目前無法存取（磁碟已關閉？）；曲目維持原狀
 t-d83aded0 = 目前無法存取（磁碟已關閉？）；曲目維持原狀
+
+# pt: o oficial (audiophile-releases)
+# tr: 官方 (audiophile-releases)
+t-c1838fd5 = 官方 (audiophile-releases)
 
 # pt: outro programa usa
 # tr: 其他程式正在使用
@@ -7432,10 +7452,6 @@ t-de603032 = 請從左側選擇一個播放清單。
 # pt: Esta playlist está vazia
 # tr: 此播放清單是空的
 t-53f578eb = 此播放清單是空的
-
-# pt: Exportar
-# tr: 匯出
-t-af3c240c = 匯出
 
 # pt: Exportar {a0}
 # tr: 匯出 {a0}

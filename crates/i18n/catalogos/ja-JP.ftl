@@ -3644,6 +3644,10 @@ t-b95474a5 = コレクションを更新できませんでした: { $e }
 # tr: パックを作成できませんでした: {e}
 t-3317e9dd = パックを作成できませんでした: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: パッケージを作成できませんでした: {e}
+t-361abe6b = パッケージを作成できませんでした: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 保存できませんでした: {e}
 t-7dc8589a = 保存できませんでした: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = 再生中の表示、歌詞、星評価
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: パックを作成しました。tokens.tomlを編集して保存すると、アプリがすぐに反映します。
 t-dbd8d1e0 = パックを作成しました。tokens.tomlを編集して保存すると、アプリがすぐに反映します。
+
+# pt: Pacote de diagnóstico pronto
+# tr: 診断パッケージができました
+t-31f96f95 = 診断パッケージができました
 
 # pt: Padrão do Audiophile
 # tr: Audiophileの既定
@@ -5837,6 +5845,10 @@ t-9e1f63fb = ビジュアライザーのスタイル
 # tr: 歪みを防ぐ
 t-3b2bf16e = 歪みを防ぐ
 
+# pt: Exportar
+# tr: エクスポート
+t-af3c240c = エクスポート
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: アルバム名が同じ曲は、アーティストが違ってもまとめて表示します
 t-51367e4b = アルバム名が同じ曲は、アーティストが違ってもまとめて表示します
@@ -6077,10 +6089,6 @@ t-97205a9c = このPCに旧アプリは見つかりませんでした
 # tr: 保存されたプロファイルはありません
 t-b9c1dd95 = 保存されたプロファイルはありません
 
-# pt: Nenhum: nada é procurado
-# tr: なし: 何も確認しません
-t-d86884e7 = なし: 何も確認しません
-
 # pt: Nenhuma configuração com isso
 # tr: 該当する設定はありません
 t-378c0171 = 該当する設定はありません
@@ -6232,6 +6240,10 @@ t-c5860abd = サウンドを試聴
 # pt: Pacote
 # tr: パック
 t-fac4d437 = パック
+
+# pt: Pacote de diagnóstico
+# tr: 診断パッケージ
+t-f786fe61 = 診断パッケージ
 
 # pt: Pacote de tema
 # tr: テーマパック
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = ここでの変更はすぐに反映され、保存されます。
 # tr: タイトルとアーティスト
 t-29653634 = タイトルとアーティスト
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: 手伝ってくれる人に送る、ログ・設定・件数入りの .zip。パスワード、キー、メールアドレスは含まれません
+t-d0b976a3 = 手伝ってくれる人に送る、ログ・設定・件数入りの .zip。パスワード、キー、メールアドレスは含まれません
+
 # pt: Uma ao lado de cada faixa
 # tr: 各曲の横に1つ
 t-e791dd9d = 各曲の横に1つ
@@ -6644,6 +6660,10 @@ t-b897a917 = サイドバーに表示
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: は現在アクセスできません(ディスクがオフ?)。曲はそのままです
 t-d83aded0 = は現在アクセスできません(ディスクがオフ?)。曲はそのままです
+
+# pt: o oficial (audiophile-releases)
+# tr: 公式 (audiophile-releases)
+t-c1838fd5 = 公式 (audiophile-releases)
 
 # pt: outro programa usa
 # tr: 別のプログラムが使用中
@@ -7432,10 +7452,6 @@ t-de603032 = 左のプレイリストを選んでください。
 # pt: Esta playlist está vazia
 # tr: このプレイリストは空です
 t-53f578eb = このプレイリストは空です
-
-# pt: Exportar
-# tr: エクスポート
-t-af3c240c = エクスポート
 
 # pt: Exportar {a0}
 # tr: {a0}をエクスポート

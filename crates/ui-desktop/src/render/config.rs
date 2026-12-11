@@ -2674,8 +2674,8 @@ impl Casca {
             cx,
         ));
         let tamp = tipo(div(), t().tipo.callout).text_color(v.ac()).child(tr!("Mudar")).into_any_element();
-        let endereco = if cfg.endereco.is_empty() {
-            tr!("Nenhum: nada é procurado").to_owned()
+        let endereco = if cfg.endereco.trim().is_empty() {
+            tr!("o oficial (audiophile-releases)").to_owned()
         } else {
             cfg.endereco.clone()
         };
@@ -2691,7 +2691,6 @@ impl Casca {
         ));
 
         let sub = match &self.atualizacao {
-            Atualizacao::Nada if cfg.endereco.is_empty() => tr!("Sem endereço de atualizações").to_owned(),
             Atualizacao::Nada => tr!("Ainda não procurou nesta sessão").to_owned(),
             Atualizacao::Procurando => tr!("Procurando…").to_owned(),
             Atualizacao::Achou(Ok(Estado::Desligado)) => tr!("Sem endereço de atualizações").to_owned(),
@@ -2728,7 +2727,7 @@ impl Casca {
                 botoes = botoes.child(self.botao("cfg_atu_baixar", Some("download"), tr!("Baixar e instalar"), true, v, cx, c(AcaoConfig::AtualizacoesBaixar)));
             }
         }
-        if !ocupado && !cfg.endereco.is_empty() {
+        if !ocupado {
             botoes = botoes.child(self.botao("cfg_atu_procurar", Some("refresh-cw"), tr!("Procurar agora"), nova.is_none(), v, cx, c(AcaoConfig::AtualizacoesProcurar)));
         }
         linhas.push(self.linha_cfg(
@@ -2737,6 +2736,18 @@ impl Casca {
             &trf!("Versão {v}", v = VERSAO),
             &sub,
             Some(botoes.into_any_element()),
+            None,
+            v,
+            cx,
+        ));
+        // R9 (questionário R9, item 3): o pacote para mandar a quem for ajudar
+        let b = self.botao("cfg_diagnostico", Some("upload"), tr!("Exportar"), true, v, cx, c(AcaoConfig::Diagnostico));
+        linhas.push(self.linha_cfg(
+            "cfg_diagnostico",
+            "file-text",
+            tr!("Pacote de diagnóstico"),
+            tr!("Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão"),
+            Some(b.into_any_element()),
             None,
             v,
             cx,

@@ -2,7 +2,9 @@
 //!
 //! O endereço (`[atualizacoes] endereco`) pode ser a API de releases do GitHub
 //! (`https://api.github.com/repos/DONO/REPO/releases`) ou um JSON simples
-//! `{"version", "url", "sha256", "size", "notes", "prerelease"}`. Vazio = desligado, sem acessar nada.
+//! `{"version", "url", "sha256", "size", "notes", "prerelease"}`. Vazio = o repositório oficial de lançamentos
+//! ([`OFICIAL`], público, só pacotes; questionário R9, item 1). Nada é procurado sem "Procurar versões novas ao
+//! abrir" ligado ou o botão "Procurar agora".
 //! Só `https://` (ou `http://` para o próprio computador, nos testes). O pacote é um `.zip` com
 //! `audiophile-desktop.exe` e `audiophile.exe`; sem SHA-256 publicado ele não é baixado.
 
@@ -216,9 +218,20 @@ fn agente() -> ureq::Agent {
         .new_agent()
 }
 
-/// Procura (bloqueia; chame fora da linha da interface).
+/// O repositório público só de lançamentos (sem código).
+pub const OFICIAL: &str = "https://api.github.com/repos/Alamuto/audiophile-releases/releases";
+
+/// O endereço que vale: o configurado ou, vazio, o [`OFICIAL`].
+pub fn efetivo(configurado: &str) -> &str {
+    match configurado.trim() {
+        "" => OFICIAL,
+        e => e,
+    }
+}
+
+/// Procura (bloqueia; chame fora da linha da interface). Vazio = o [`OFICIAL`].
 pub fn verificar(endereco: &str, pre: bool) -> Result<Estado, String> {
-    verificar_contra(endereco, VERSAO, pre)
+    verificar_contra(efetivo(endereco), VERSAO, pre)
 }
 
 pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado, String> {
@@ -370,6 +383,9 @@ mod testes {
         assert!(endereco_valido("http://127.0.0.1:8000/feed.json"));
         assert!(!endereco_valido("http://exemplo.com/feed.json"));
         assert_eq!(verificar_contra("", "0.0.1", false), Ok(Estado::Desligado));
+        assert_eq!(efetivo("  "), OFICIAL);
+        assert!(endereco_valido(OFICIAL));
+        assert_eq!(efetivo("https://x.io/a.json"), "https://x.io/a.json");
         assert!(verificar_contra("http://exemplo.com", "0.0.1", false).is_err());
     }
 

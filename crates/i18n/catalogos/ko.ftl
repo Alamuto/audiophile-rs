@@ -3644,6 +3644,10 @@ t-b95474a5 = 컬렉션을 업데이트하지 못했어요: { $e }
 # tr: 패키지를 만들지 못했어요: {e}
 t-3317e9dd = 패키지를 만들지 못했어요: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: 패키지를 만들 수 없습니다: {e}
+t-361abe6b = 패키지를 만들 수 없습니다: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 저장하지 못했어요: {e}
 t-7dc8589a = 저장하지 못했어요: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = 재생 중 표시되는 항목, 가사, 별점
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 패키지를 만들었어요. tokens.toml을 편집하고 저장하면 앱에 바로 적용돼요.
 t-dbd8d1e0 = 패키지를 만들었어요. tokens.toml을 편집하고 저장하면 앱에 바로 적용돼요.
+
+# pt: Pacote de diagnóstico pronto
+# tr: 진단 패키지 준비됨
+t-31f96f95 = 진단 패키지 준비됨
 
 # pt: Padrão do Audiophile
 # tr: Audiophile 기본값
@@ -5837,6 +5845,10 @@ t-9e1f63fb = 비주얼라이저 스타일
 # tr: 클리핑 방지
 t-3b2bf16e = 클리핑 방지
 
+# pt: Exportar
+# tr: 내보내기
+t-af3c240c = 내보내기
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: 앨범 이름이 같은 곡은 아티스트가 달라도 함께 묶여요
 t-51367e4b = 앨범 이름이 같은 곡은 아티스트가 달라도 함께 묶여요
@@ -6077,10 +6089,6 @@ t-97205a9c = 이 PC에서 이전 앱을 찾지 못했어요
 # tr: 저장된 프로필 없음
 t-b9c1dd95 = 저장된 프로필 없음
 
-# pt: Nenhum: nada é procurado
-# tr: 없음: 아무것도 확인하지 않아요
-t-d86884e7 = 없음: 아무것도 확인하지 않아요
-
 # pt: Nenhuma configuração com isso
 # tr: 일치하는 설정이 없어요
 t-378c0171 = 일치하는 설정이 없어요
@@ -6232,6 +6240,10 @@ t-c5860abd = 소리 들어 보기
 # pt: Pacote
 # tr: 패키지
 t-fac4d437 = 패키지
+
+# pt: Pacote de diagnóstico
+# tr: 진단 패키지
+t-f786fe61 = 진단 패키지
 
 # pt: Pacote de tema
 # tr: 테마 팩
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = 여기의 모든 설정은 바로 적용되고 저장돼요.
 # tr: 제목과 아티스트
 t-29653634 = 제목과 아티스트
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: 도와주는 사람에게 보낼 로그, 설정, 개수가 담긴 .zip입니다. 비밀번호, 키, 이메일은 포함되지 않습니다
+t-d0b976a3 = 도와주는 사람에게 보낼 로그, 설정, 개수가 담긴 .zip입니다. 비밀번호, 키, 이메일은 포함되지 않습니다
+
 # pt: Uma ao lado de cada faixa
 # tr: 각 곡 옆에 하나씩
 t-e791dd9d = 각 곡 옆에 하나씩
@@ -6644,6 +6660,10 @@ t-b897a917 = 사이드바에
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 지금 접근할 수 없어요 (디스크가 꺼져 있나요?). 곡은 그대로 유지돼요
 t-d83aded0 = 지금 접근할 수 없어요 (디스크가 꺼져 있나요?). 곡은 그대로 유지돼요
+
+# pt: o oficial (audiophile-releases)
+# tr: 공식 저장소 (audiophile-releases)
+t-c1838fd5 = 공식 저장소 (audiophile-releases)
 
 # pt: outro programa usa
 # tr: 다른 프로그램이 사용 중
@@ -7432,10 +7452,6 @@ t-de603032 = 왼쪽에서 재생목록을 선택하세요.
 # pt: Esta playlist está vazia
 # tr: 이 재생목록은 비어 있어요
 t-53f578eb = 이 재생목록은 비어 있어요
-
-# pt: Exportar
-# tr: 내보내기
-t-af3c240c = 내보내기
 
 # pt: Exportar {a0}
 # tr: {a0} 내보내기

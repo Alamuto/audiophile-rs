@@ -124,6 +124,15 @@ struct Palco {
 }
 
 fn base(nome: &str) -> PathBuf {
+    // sobras de rodadas anteriores (o banco do motor fica aberto até o fim do teste); as de agora, não
+    if let Ok(l) = std::fs::read_dir(std::env::temp_dir()) {
+        for e in l.flatten() {
+            let velha = e.metadata().and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().unwrap_or_default() > Duration::from_secs(600));
+            if velha && e.file_name().to_string_lossy().starts_with("audiophile-ensaio-") {
+                let _ = std::fs::remove_dir_all(e.path());
+            }
+        }
+    }
     let d = std::env::temp_dir().join(format!("audiophile-ensaio-{nome}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
@@ -401,6 +410,8 @@ impl Drop for Palco {
         self.motor.esteira_desligar();
         self.motor.soulseek_desligar();
         if !std::thread::panicking() {
+            // o banco ainda está aberto aqui (os campos só são soltos depois): o que sobrar, a próxima rodada
+            // apaga (ver `base`)
             let _ = std::fs::remove_dir_all(&self.dir);
         } else {
             eprintln!("pasta do ensaio guardada: {}", self.dir.display());

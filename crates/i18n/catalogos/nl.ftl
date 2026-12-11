@@ -3644,6 +3644,10 @@ t-b95474a5 = De collectie kon niet worden bijgewerkt: { $e }
 # tr: Het pakket kon niet worden gemaakt: {e}
 t-3317e9dd = Het pakket kon niet worden gemaakt: { $e }
 
+# pt: Não deu para gerar o pacote: {e}
+# tr: Kon het pakket niet maken: {e}
+t-361abe6b = Kon het pakket niet maken: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Opslaan mislukt: {e}
 t-7dc8589a = Opslaan mislukt: { $e }
@@ -3679,6 +3683,10 @@ t-dc763a07 = Wat er tijdens het afspelen te zien is, songteksten en sterren
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pakket gemaakt. Bewerk tokens.toml en sla op: de app past het meteen toe.
 t-dbd8d1e0 = Pakket gemaakt. Bewerk tokens.toml en sla op: de app past het meteen toe.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnosepakket klaar
+t-31f96f95 = Diagnosepakket klaar
 
 # pt: Padrão do Audiophile
 # tr: Standaard van Audiophile
@@ -5837,6 +5845,10 @@ t-9e1f63fb = Stijl van de visualizer
 # tr: Clipping voorkomen
 t-3b2bf16e = Clipping voorkomen
 
+# pt: Exportar
+# tr: Exporteren
+t-af3c240c = Exporteren
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Nummers met dezelfde albumnaam blijven bij elkaar, ook van verschillende artiesten
 t-51367e4b = Nummers met dezelfde albumnaam blijven bij elkaar, ook van verschillende artiesten
@@ -6077,10 +6089,6 @@ t-97205a9c = Geen oude app gevonden op deze pc
 # tr: Geen opgeslagen profiel
 t-b9c1dd95 = Geen opgeslagen profiel
 
-# pt: Nenhum: nada é procurado
-# tr: Geen: er wordt niets gecontroleerd
-t-d86884e7 = Geen: er wordt niets gecontroleerd
-
 # pt: Nenhuma configuração com isso
 # tr: Geen instelling die daarbij past
 t-378c0171 = Geen instelling die daarbij past
@@ -6232,6 +6240,10 @@ t-c5860abd = De geluiden beluisteren
 # pt: Pacote
 # tr: Pakket
 t-fac4d437 = Pakket
+
+# pt: Pacote de diagnóstico
+# tr: Diagnosepakket
+t-f786fe61 = Diagnosepakket
 
 # pt: Pacote de tema
 # tr: Themapakket
@@ -6517,6 +6529,10 @@ t-8ae0ba69 = Alles hier geldt meteen en wordt opgeslagen.
 # tr: Titel en artiest
 t-29653634 = Titel en artiest
 
+# pt: Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+# tr: Een .zip met logs, instellingen en tellingen om te sturen naar wie helpt. Wachtwoorden, sleutels en e-mails gaan niet mee
+t-d0b976a3 = Een .zip met logs, instellingen en tellingen om te sturen naar wie helpt. Wachtwoorden, sleutels en e-mails gaan niet mee
+
 # pt: Uma ao lado de cada faixa
 # tr: Eén naast elk nummer
 t-e791dd9d = Eén naast elk nummer
@@ -6644,6 +6660,10 @@ t-b897a917 = in de zijbalk
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: is nu niet bereikbaar (schijf uit?); de nummers blijven zoals ze waren
 t-d83aded0 = is nu niet bereikbaar (schijf uit?); de nummers blijven zoals ze waren
+
+# pt: o oficial (audiophile-releases)
+# tr: de officiële (audiophile-releases)
+t-c1838fd5 = de officiële (audiophile-releases)
 
 # pt: outro programa usa
 # tr: een ander programma gebruikt het
@@ -7432,10 +7452,6 @@ t-de603032 = Kies links een afspeellijst.
 # pt: Esta playlist está vazia
 # tr: Deze afspeellijst is leeg
 t-53f578eb = Deze afspeellijst is leeg
-
-# pt: Exportar
-# tr: Exporteren
-t-af3c240c = Exporteren
 
 # pt: Exportar {a0}
 # tr: {a0} exporteren
