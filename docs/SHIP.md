@@ -67,7 +67,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   citados nos documentos de antes deste dia não valem mais. Cópia completa do histórico antigo, só local:
   `projeto audiofilo\backup-audiophile-rs-historico-2026-12-12.git`. As capturas continuam no disco, ignoradas
   pelo `.gitignore`, e este repositório local já commita com o `noreply`.
-- **1.0.1 — retorno do celular (12/12, código pronto; não publicado):**
+- **1.0.1 — retorno do celular (12/12, publicada em `audiophile-releases`):**
   - *Duplicatas:* o manifesto leva a `chave` de cada álbum (artista + álbum aproximados, lidos da 1ª faixa sem a
     capa, com cache por hash). O celular manda os álbuns que já tem por conta própria (`albuns_alheios`, fora do
     índice da sincronia) e a recepção pula o álbum do PC quando o aparelho já tem pelo menos as mesmas faixas; a
@@ -91,5 +91,14 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     instala por cima). Procura ao abrir, uma vez por dia (desligável); cartão no Início quando há versão nova.
   - Testes novos: 4 de sincronia, importação do histórico (mobile-ffi), `receber_album` + `historico_pc` (engine).
     Conferido no emulador: Início com o botão, Descobrir, biblioteca rolando, álbum rolando, configurações e
-    "Procurar agora" (responde "em dia" contra a 1.0.0). O download/instalação de verdade só dá para provar com
-    a 1.0.1 publicada. **O PC também precisa da 1.0.1** (as ops novas e a chave do manifesto são do PC).
+    "Procurar agora" (responde "em dia" contra a 1.0.0). **O PC também precisa da 1.0.1** (as ops novas e
+    a chave do manifesto são do PC).
+  - *Prova do atualizador (depois de publicar):* uma cópia rotulada 1.0.0, com a mesma chave, achou a 1.0.1,
+    baixou, conferiu e se instalou por cima. A prova achou dois defeitos, corrigidos antes de trocar o APK da
+    release: (1) o cartão do Início saía da tela ao começar o download e levava a corrotina junto (parava em 0%);
+    agora o download roda no escopo do app e o cartão mostra o progresso e a falha; (2) a API do GitHub responde
+    403 depois de 60 consultas/hora por IP; recusada a API, o app segue o redirecionamento de `releases/latest`
+    e lê o `Audiophile-X.apk.sha256` ao lado (nome fixo dos arquivos). O APK da release foi trocado pelo
+    corrigido (mesma 1.0.1, mesma chave; conferido instalando por cima da publicada).
+  - Arquivos publicados (SHA-256): `Audiophile-1.0.1-windows-x64.zip` `a63116a2…c49899`;
+    `Audiophile-1.0.1.apk` `a2c3eb58…69e8ca`.

@@ -109,7 +109,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     BotaoIcone(Icones.settings, tr("Configurações")) { nav.abrir(Tela.Configuracoes) }
                 }
             }
-            if (app.audiophile.Atualizador.situacao is app.audiophile.Atualizador.Situacao.Disponivel) item(key = "atualizacao") { AvisoAtualizacao() }
+            if (mostrarAvisoAtualizacao()) item(key = "atualizacao") { AvisoAtualizacao() }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
             if (c.vazia) {
                 item(key = "vazio") { SemMusica() }

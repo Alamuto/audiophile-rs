@@ -528,6 +528,10 @@ t-c7991823 = Thêm vào playlist
 # tr: Bỏ khỏi mục yêu thích
 t-780974fa = Bỏ khỏi mục yêu thích
 
+# pt: Atualizações
+# tr: Cập nhật
+t-1a47f822 = Cập nhật
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Tải từ GitHub của Audiophile, kiểm tra và cài đè lên
 t-0a4d2b2d = Tải từ GitHub của Audiophile, kiểm tra và cài đè lên
@@ -719,10 +723,6 @@ t-c41aa71b = Nghệ sĩ chỉ tham gia các bài hát sẽ không nằm trong da
 # pt: As playlists daqui aparecem no PC
 # tr: Playlist ở đây sẽ xuất hiện trên PC
 t-3d092e92 = Playlist ở đây sẽ xuất hiện trên PC
-
-# pt: Atualizações
-# tr: Cập nhật
-t-1a47f822 = Cập nhật
 
 # pt: Biblioteca
 # tr: Thư viện

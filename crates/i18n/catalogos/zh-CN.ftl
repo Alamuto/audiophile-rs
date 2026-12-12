@@ -528,6 +528,10 @@ t-c7991823 = 添加到歌单
 # tr: 取消喜欢
 t-780974fa = 取消喜欢
 
+# pt: Atualizações
+# tr: 更新
+t-1a47f822 = 更新
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: 从 Audiophile 的 GitHub 下载，校验后覆盖安装
 t-0a4d2b2d = 从 Audiophile 的 GitHub 下载，校验后覆盖安装
@@ -719,10 +723,6 @@ t-c41aa71b = 仅参与部分歌曲的艺人不会出现在艺人列表中
 # pt: As playlists daqui aparecem no PC
 # tr: 这里的歌单会显示在电脑上
 t-3d092e92 = 这里的歌单会显示在电脑上
-
-# pt: Atualizações
-# tr: 更新
-t-1a47f822 = 更新
 
 # pt: Biblioteca
 # tr: 音乐库

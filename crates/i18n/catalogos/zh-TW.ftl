@@ -528,6 +528,10 @@ t-c7991823 = 加入播放清單
 # tr: 從喜愛中移除
 t-780974fa = 從喜愛中移除
 
+# pt: Atualizações
+# tr: 更新
+t-1a47f822 = 更新
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: 從 Audiophile 的 GitHub 下載，驗證後覆蓋安裝
 t-0a4d2b2d = 從 Audiophile 的 GitHub 下載，驗證後覆蓋安裝
@@ -719,10 +723,6 @@ t-c41aa71b = 僅參與曲目演出的藝人不會列入藝人清單
 # pt: As playlists daqui aparecem no PC
 # tr: 這裡的播放清單會顯示在電腦上
 t-3d092e92 = 這裡的播放清單會顯示在電腦上
-
-# pt: Atualizações
-# tr: 更新
-t-1a47f822 = 更新
 
 # pt: Biblioteca
 # tr: 媒體庫

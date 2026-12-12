@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,14 +28,27 @@ import app.audiophile.tema.acento
 import app.audiophile.tema.cores
 import app.audiophile.tr
 import app.audiophile.trf
-import kotlinx.coroutines.launch
+
+/** O cartão do Início aparece com versão nova, enquanto ela baixa e se der errado. */
+fun mostrarAvisoAtualizacao(): Boolean =
+    when (Atualizador.situacao) {
+        is Situacao.Disponivel, is Situacao.Baixando, is Situacao.Instalando, is Situacao.Falhou -> true
+        else -> false
+    }
 
 /** 1.0.1: o cartão do Início quando há versão nova (e enquanto ela baixa). */
 @Composable
 fun AvisoAtualizacao() {
-    val v = (Atualizador.situacao as? Situacao.Disponivel)?.v ?: return
+    val s = Atualizador.situacao
+    val v =
+        when (s) {
+            is Situacao.Disponivel -> s.v
+            is Situacao.Baixando -> s.v
+            is Situacao.Instalando -> s.v
+            is Situacao.Falhou -> null
+            else -> return
+        }
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
     Row(
         Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium))
             .background(cores.surfaceOverlay).padding(Tokens.x4),
@@ -45,11 +57,28 @@ fun AvisoAtualizacao() {
         Icon(Icones.download, null, Modifier.size(24.dp), tint = acento)
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
-            Texto(trf("Versão {v} disponível", "v" to v.nome), Tokens.tipoBody, peso = 600)
-            Texto(tr("Baixa do GitHub do Audiophile, confere e instala por cima"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
+            Texto(if (v != null) trf("Versão {v} disponível", "v" to v.nome) else tr("Atualizações"), Tokens.tipoBody, peso = 600)
+            val sub =
+                when (s) {
+                    is Situacao.Baixando -> trf("Baixando {v}… {p}%", "v" to s.v.nome, "p" to (s.frac * 100).toInt())
+                    is Situacao.Instalando -> tr("Conferido. O Android vai pedir para instalar.")
+                    is Situacao.Falhou -> trf("Não deu: {m}", "m" to s.motivo)
+                    else -> tr("Baixa do GitHub do Audiophile, confere e instala por cima")
+                }
+            Texto(sub, Tokens.tipoCaption, cores.textMuted, linhas = 2, numeros = true)
+            if (s is Situacao.Baixando) {
+                Spacer(Modifier.height(Tokens.x2))
+                Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(cores.surfaceRaised)) {
+                    Box(Modifier.fillMaxWidth(s.frac).height(3.dp).background(acento))
+                }
+            }
         }
         Spacer(Modifier.width(Tokens.x2))
-        BotaoPequeno(tr("Atualizar")) { escopo.launch { Atualizador.instalar(ctx, v) } }
+        when (s) {
+            is Situacao.Disponivel -> BotaoPequeno(tr("Atualizar")) { Atualizador.iniciar(ctx, s.v) }
+            is Situacao.Falhou -> BotaoPequeno(tr("Procurar agora")) { Atualizador.iniciarProcura(ctx) }
+            else -> {}
+        }
     }
 }
 
@@ -57,7 +86,6 @@ fun AvisoAtualizacao() {
 @Composable
 fun EstadoAtualizacao() {
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
     val s = Atualizador.situacao
     val instalada = Atualizador.versaoInstalada(ctx)
     Column(Modifier.fillMaxWidth().padding(Tokens.x4), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
@@ -81,9 +109,9 @@ fun EstadoAtualizacao() {
         if (s is Situacao.Disponivel && s.v.notas.isNotBlank()) Texto(s.v.notas.take(600), Tokens.tipoCaption, cores.textFaint, linhas = 8)
         Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
             when (s) {
-                is Situacao.Disponivel -> BotaoPequeno(tr("Baixar e instalar")) { escopo.launch { Atualizador.instalar(ctx, s.v) } }
+                is Situacao.Disponivel -> BotaoPequeno(tr("Baixar e instalar")) { Atualizador.iniciar(ctx, s.v) }
                 is Situacao.Baixando, is Situacao.Instalando, Situacao.Procurando -> {}
-                else -> BotaoPequeno(tr("Procurar agora")) { escopo.launch { Atualizador.procurar(ctx) } }
+                else -> BotaoPequeno(tr("Procurar agora")) { Atualizador.iniciarProcura(ctx) }
             }
         }
     }

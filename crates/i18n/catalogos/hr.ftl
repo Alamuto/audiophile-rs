@@ -528,6 +528,10 @@ t-c7991823 = Dodaj u playlistu
 # tr: Ukloni iz voljenih
 t-780974fa = Ukloni iz voljenih
 
+# pt: Atualizações
+# tr: Ažuriranja
+t-1a47f822 = Ažuriranja
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Preuzima s Audiophileova GitHuba, provjerava i instalira preko
 t-0a4d2b2d = Preuzima s Audiophileova GitHuba, provjerava i instalira preko
@@ -719,10 +723,6 @@ t-c41aa71b = Izvođači koji samo sudjeluju u pjesmama ne ulaze u popis izvođa�
 # pt: As playlists daqui aparecem no PC
 # tr: Ovdašnje playliste pojavljuju se na PC-ju
 t-3d092e92 = Ovdašnje playliste pojavljuju se na PC-ju
-
-# pt: Atualizações
-# tr: Ažuriranja
-t-1a47f822 = Ažuriranja
 
 # pt: Biblioteca
 # tr: Biblioteka

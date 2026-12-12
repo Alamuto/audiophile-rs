@@ -528,6 +528,10 @@ t-c7991823 = Toevoegen aan een afspeellijst
 # tr: Uit favorieten halen
 t-780974fa = Uit favorieten halen
 
+# pt: Atualizações
+# tr: Updates
+t-1a47f822 = Updates
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Downloadt van Audiophiles GitHub, controleert en installeert eroverheen
 t-0a4d2b2d = Downloadt van Audiophiles GitHub, controleert en installeert eroverheen
@@ -719,10 +723,6 @@ t-c41aa71b = Artiesten die alleen op nummers meedoen, staan niet in de artiesten
 # pt: As playlists daqui aparecem no PC
 # tr: Afspeellijsten van hier verschijnen op de pc
 t-3d092e92 = Afspeellijsten van hier verschijnen op de pc
-
-# pt: Atualizações
-# tr: Updates
-t-1a47f822 = Updates
 
 # pt: Biblioteca
 # tr: Bibliotheek

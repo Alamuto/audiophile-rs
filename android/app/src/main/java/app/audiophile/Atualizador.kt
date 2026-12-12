@@ -13,7 +13,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
@@ -24,6 +26,9 @@ import org.json.JSONObject
  */
 object Atualizador {
     private const val API = "https://api.github.com/repos/Alamuto/audiophile-releases/releases/latest"
+
+    /** Sem a API (limite de 60 consultas por hora por IP): a página redireciona para a tag mais nova. */
+    private const val PAGINA = "https://github.com/Alamuto/audiophile-releases/releases"
 
     data class Versao(val nome: String, val url: String, val sha256: String, val tamanho: Long, val notas: String)
 
@@ -68,30 +73,58 @@ object Atualizador {
         }
     }
 
+    /** A versão pela API do GitHub (com o "digest" e as notas). */
+    private fun pelaApi(): Versao? {
+        val j = JSONObject(ler(API))
+        val tag = j.optString("tag_name")
+        val ativos = j.optJSONArray("assets") ?: return null
+        var apk: JSONObject? = null
+        var soma: JSONObject? = null
+        for (i in 0 until ativos.length()) {
+            val a = ativos.getJSONObject(i)
+            val n = a.optString("name")
+            if (n.endsWith(".apk")) apk = a
+            if (n.endsWith(".apk.sha256")) soma = a
+        }
+        val a = apk ?: return null
+        // o GitHub publica o "digest" de cada arquivo; sem ele, o .sha256 ao lado
+        var sha = a.optString("digest").removePrefix("sha256:").lowercase()
+        if (sha.length != 64 && soma != null) sha = ler(soma.getString("browser_download_url")).trim().take(64).lowercase()
+        if (sha.length != 64) error(tr("o lançamento não traz o SHA-256"))
+        return Versao(tag.trimStart('v', 'V'), a.getString("browser_download_url"), sha, a.optLong("size"), j.optString("body"))
+    }
+
+    /**
+     * A versão sem a API: `releases/latest` redireciona para `releases/tag/vX`, e os arquivos têm nome fixo
+     * (`Audiophile-X.apk` e o `.sha256` ao lado, que não contam no limite da API).
+     */
+    private fun pelaPagina(): Versao {
+        val c = URL("$PAGINA/latest").openConnection() as HttpURLConnection
+        c.instanceFollowRedirects = false
+        c.setRequestProperty("User-Agent", "Audiophile-Android")
+        c.connectTimeout = 15_000
+        c.readTimeout = 20_000
+        val destino = try {
+            c.responseCode
+            c.getHeaderField("Location") ?: error("HTTP ${c.responseCode}")
+        } finally {
+            c.disconnect()
+        }
+        val tag = destino.substringAfterLast("/tag/", "").ifEmpty { error(tr("sem conexão")) }
+        val nome = tag.trimStart('v', 'V')
+        val url = "$PAGINA/download/$tag/Audiophile-$nome.apk"
+        val sha = ler("$url.sha256").trim().take(64).lowercase()
+        if (sha.length != 64) error(tr("o lançamento não traz o SHA-256"))
+        return Versao(nome, url, sha, 0L, "")
+    }
+
     /** Procura. `silencioso` (ao abrir): não mostra "em dia" nem falha de rede. */
     suspend fun procurar(ctx: Context, silencioso: Boolean = false): Versao? {
         if (situacao is Situacao.Baixando || situacao is Situacao.Instalando) return null
         if (!silencioso) situacao = Situacao.Procurando
         val r = withContext(Dispatchers.IO) {
-            runCatching {
-                val j = JSONObject(ler(API))
-                val tag = j.optString("tag_name")
-                val ativos = j.optJSONArray("assets") ?: return@runCatching null
-                var apk: JSONObject? = null
-                var soma: JSONObject? = null
-                for (i in 0 until ativos.length()) {
-                    val a = ativos.getJSONObject(i)
-                    val n = a.optString("name")
-                    if (n.endsWith(".apk")) apk = a
-                    if (n.endsWith(".apk.sha256")) soma = a
-                }
-                val a = apk ?: return@runCatching null
-                // o GitHub publica o "digest" de cada arquivo; sem ele, o .sha256 ao lado
-                var sha = a.optString("digest").removePrefix("sha256:").lowercase()
-                if (sha.length != 64 && soma != null) sha = ler(soma.getString("browser_download_url")).trim().take(64).lowercase()
-                if (sha.length != 64) error(tr("o lançamento não traz o SHA-256"))
-                Versao(tag.trimStart('v', 'V'), a.getString("browser_download_url"), sha, a.optLong("size"), j.optString("body"))
-            }
+            // a API primeiro (traz as notas); recusada ou fora do ar, a página
+            runCatching { pelaApi() ?: pelaPagina() }.recoverCatching { pelaPagina() }
         }
         val v = r.getOrNull()
         situacao =
@@ -101,6 +134,19 @@ object Atualizador {
                 else -> if (silencioso) Situacao.Parado else Situacao.EmDia
             }
         return (situacao as? Situacao.Disponivel)?.v
+    }
+
+    /**
+     * Começa a baixar no escopo do app: o download não pode depender da tela que o pediu (o cartão do Início saía
+     * da tela ao começar e levava o download junto, parado em 0%).
+     */
+    fun iniciar(ctx: Context, v: Versao) {
+        estado.escopo.launch { instalar(ctx.applicationContext, v) }
+    }
+
+    /** Procura no escopo do app (o botão "Procurar agora"). */
+    fun iniciarProcura(ctx: Context) {
+        estado.escopo.launch { procurar(ctx.applicationContext) }
     }
 
     /** Baixa, confere e pede ao Android para instalar. */
@@ -150,7 +196,7 @@ object Atualizador {
             }
         }
         val f = arquivo.getOrElse {
-            situacao = Situacao.Falhou(it.message ?: tr("falhou o download"))
+            situacao = if (it is CancellationException) Situacao.Disponivel(v) else Situacao.Falhou(it.message ?: tr("falhou o download"))
             return
         }
         situacao = Situacao.Instalando(v)

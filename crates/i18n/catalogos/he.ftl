@@ -528,6 +528,10 @@ t-c7991823 = הוספה לפלייליסט
 # tr: הסרה מהאהובות
 t-780974fa = הסרה מהאהובות
 
+# pt: Atualizações
+# tr: עדכונים
+t-1a47f822 = עדכונים
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: מוריד מה-GitHub של Audiophile, בודק ומתקין מעל
 t-0a4d2b2d = מוריד מה-GitHub של Audiophile, בודק ומתקין מעל
@@ -719,10 +723,6 @@ t-c41aa71b = אמנים שמופיעים רק ברצועות לא ייכללו �
 # pt: As playlists daqui aparecem no PC
 # tr: הפלייליסטים מכאן מופיעים במחשב
 t-3d092e92 = הפלייליסטים מכאן מופיעים במחשב
-
-# pt: Atualizações
-# tr: עדכונים
-t-1a47f822 = עדכונים
 
 # pt: Biblioteca
 # tr: ספרייה

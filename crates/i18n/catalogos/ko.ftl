@@ -528,6 +528,10 @@ t-c7991823 = 재생목록에 추가
 # tr: 좋아요에서 제거
 t-780974fa = 좋아요에서 제거
 
+# pt: Atualizações
+# tr: 업데이트
+t-1a47f822 = 업데이트
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Audiophile GitHub에서 받아 확인한 뒤 덮어 설치
 t-0a4d2b2d = Audiophile GitHub에서 받아 확인한 뒤 덮어 설치
@@ -719,10 +723,6 @@ t-c41aa71b = 곡에만 참여한 아티스트는 아티스트 목록에서 제�
 # pt: As playlists daqui aparecem no PC
 # tr: 여기의 재생목록이 PC에도 표시돼요
 t-3d092e92 = 여기의 재생목록이 PC에도 표시돼요
-
-# pt: Atualizações
-# tr: 업데이트
-t-1a47f822 = 업데이트
 
 # pt: Biblioteca
 # tr: 라이브러리

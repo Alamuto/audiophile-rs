@@ -528,6 +528,10 @@ t-c7991823 = Çalma listesine ekle
 # tr: Beğenilenlerden çıkar
 t-780974fa = Beğenilenlerden çıkar
 
+# pt: Atualizações
+# tr: Güncellemeler
+t-1a47f822 = Güncellemeler
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Audiophile'ın GitHub'ından indirir, doğrular ve üzerine kurar
 t-0a4d2b2d = Audiophile'ın GitHub'ından indirir, doğrular ve üzerine kurar
@@ -719,10 +723,6 @@ t-c41aa71b = Yalnızca parçalarda yer alan sanatçılar sanatçı listesinde g�
 # pt: As playlists daqui aparecem no PC
 # tr: Buradaki çalma listeleri PC'de görünür
 t-3d092e92 = Buradaki çalma listeleri PC'de görünür
-
-# pt: Atualizações
-# tr: Güncellemeler
-t-1a47f822 = Güncellemeler
 
 # pt: Biblioteca
 # tr: Kitaplık

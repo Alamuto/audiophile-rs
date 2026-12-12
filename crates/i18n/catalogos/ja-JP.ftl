@@ -528,6 +528,10 @@ t-c7991823 = プレイリストに追加
 # tr: お気に入りから外す
 t-780974fa = お気に入りから外す
 
+# pt: Atualizações
+# tr: アップデート
+t-1a47f822 = アップデート
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Audiophile の GitHub からダウンロードし、確認して上書きインストール
 t-0a4d2b2d = Audiophile の GitHub からダウンロードし、確認して上書きインストール
@@ -719,10 +723,6 @@ t-c41aa71b = 曲にだけ参加しているアーティストはアーティス�
 # pt: As playlists daqui aparecem no PC
 # tr: ここのプレイリストをPCに表示します
 t-3d092e92 = ここのプレイリストをPCに表示します
-
-# pt: Atualizações
-# tr: アップデート
-t-1a47f822 = アップデート
 
 # pt: Biblioteca
 # tr: ライブラリ

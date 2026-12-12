@@ -528,6 +528,10 @@ t-c7991823 = إضافة إلى قائمة تشغيل
 # tr: إزالة من المفضلة
 t-780974fa = إزالة من المفضلة
 
+# pt: Atualizações
+# tr: التحديثات
+t-1a47f822 = التحديثات
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: يُنزّل من GitHub الخاص بـAudiophile ويتحقق ثم يثبّت فوق الحالي
 t-0a4d2b2d = يُنزّل من GitHub الخاص بـAudiophile ويتحقق ثم يثبّت فوق الحالي
@@ -719,10 +723,6 @@ t-c41aa71b = الفنانون الذين يشاركون في الأغاني فق
 # pt: As playlists daqui aparecem no PC
 # tr: تظهر قوائم التشغيل من هنا على الكمبيوتر
 t-3d092e92 = تظهر قوائم التشغيل من هنا على الكمبيوتر
-
-# pt: Atualizações
-# tr: التحديثات
-t-1a47f822 = التحديثات
 
 # pt: Biblioteca
 # tr: المكتبة

@@ -528,6 +528,10 @@ t-c7991823 = Προσθήκη σε λίστα
 # tr: Αφαίρεση από τα αγαπημένα
 t-780974fa = Αφαίρεση από τα αγαπημένα
 
+# pt: Atualizações
+# tr: Ενημερώσεις
+t-1a47f822 = Ενημερώσεις
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Κατεβάζει από το GitHub του Audiophile, ελέγχει και εγκαθιστά από πάνω
 t-0a4d2b2d = Κατεβάζει από το GitHub του Audiophile, ελέγχει και εγκαθιστά από πάνω
@@ -719,10 +723,6 @@ t-c41aa71b = Οι καλλιτέχνες που συμμετέχουν μόνο 
 # pt: As playlists daqui aparecem no PC
 # tr: Οι λίστες από εδώ εμφανίζονται στο PC
 t-3d092e92 = Οι λίστες από εδώ εμφανίζονται στο PC
-
-# pt: Atualizações
-# tr: Ενημερώσεις
-t-1a47f822 = Ενημερώσεις
 
 # pt: Biblioteca
 # tr: Βιβλιοθήκη

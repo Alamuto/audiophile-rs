@@ -528,6 +528,10 @@ t-c7991823 = Lägg till i en spellista
 # tr: Ta bort från älskade
 t-780974fa = Ta bort från älskade
 
+# pt: Atualizações
+# tr: Uppdateringar
+t-1a47f822 = Uppdateringar
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Laddar ner från Audiophiles GitHub, kontrollerar och installerar ovanpå
 t-0a4d2b2d = Laddar ner från Audiophiles GitHub, kontrollerar och installerar ovanpå
@@ -719,10 +723,6 @@ t-c41aa71b = Artister som bara medverkar på låtar hålls utanför artistlistan
 # pt: As playlists daqui aparecem no PC
 # tr: Spellistorna härifrån visas på PC:n
 t-3d092e92 = Spellistorna härifrån visas på PC:n
-
-# pt: Atualizações
-# tr: Uppdateringar
-t-1a47f822 = Uppdateringar
 
 # pt: Biblioteca
 # tr: Bibliotek

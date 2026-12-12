@@ -528,6 +528,10 @@ t-c7991823 = Добави към плейлист
 # tr: Премахни от любими
 t-780974fa = Премахни от любими
 
+# pt: Atualizações
+# tr: Актуализации
+t-1a47f822 = Актуализации
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Изтегля от GitHub на Audiophile, проверява и инсталира отгоре
 t-0a4d2b2d = Изтегля от GitHub на Audiophile, проверява и инсталира отгоре
@@ -719,10 +723,6 @@ t-c41aa71b = Изпълнителите, които само гостуват в
 # pt: As playlists daqui aparecem no PC
 # tr: Плейлистите оттук се показват на PC
 t-3d092e92 = Плейлистите оттук се показват на PC
-
-# pt: Atualizações
-# tr: Актуализации
-t-1a47f822 = Актуализации
 
 # pt: Biblioteca
 # tr: Библиотека

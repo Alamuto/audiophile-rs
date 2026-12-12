@@ -525,6 +525,10 @@ t-c7991823 = Add to a playlist
 # tr: Remove from loved
 t-780974fa = Remove from loved
 
+# pt: Atualizações
+# tr: Updates
+t-1a47f822 = Updates
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Downloads from Audiophile's GitHub, checks it and installs over this one
 t-0a4d2b2d = Downloads from Audiophile's GitHub, checks it and installs over this one
@@ -716,10 +720,6 @@ t-c41aa71b = Artists who only appear on tracks stay out of the artist list
 # pt: As playlists daqui aparecem no PC
 # tr: Playlists from here show up on the PC
 t-3d092e92 = Playlists from here show up on the PC
-
-# pt: Atualizações
-# tr: Updates
-t-1a47f822 = Updates
 
 # pt: Biblioteca
 # tr: Library

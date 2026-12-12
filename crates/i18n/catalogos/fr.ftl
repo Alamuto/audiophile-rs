@@ -528,6 +528,10 @@ t-c7991823 = Ajouter à une playlist
 # tr: Retirer des titres aimés
 t-780974fa = Retirer des titres aimés
 
+# pt: Atualizações
+# tr: Mises à jour
+t-1a47f822 = Mises à jour
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Télécharge depuis le GitHub d'Audiophile, vérifie et installe par-dessus
 t-0a4d2b2d = Télécharge depuis le GitHub d'Audiophile, vérifie et installe par-dessus
@@ -719,10 +723,6 @@ t-c41aa71b = Les artistes qui participent seulement à des titres restent hors d
 # pt: As playlists daqui aparecem no PC
 # tr: Les playlists d'ici apparaissent sur le PC
 t-3d092e92 = Les playlists d'ici apparaissent sur le PC
-
-# pt: Atualizações
-# tr: Mises à jour
-t-1a47f822 = Mises à jour
 
 # pt: Biblioteca
 # tr: Bibliothèque

@@ -528,6 +528,10 @@ t-c7991823 = Přidat do playlistu
 # tr: Odebrat z oblíbených
 t-780974fa = Odebrat z oblíbených
 
+# pt: Atualizações
+# tr: Aktualizace
+t-1a47f822 = Aktualizace
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Stáhne z GitHubu Audiophile, ověří a nainstaluje přes
 t-0a4d2b2d = Stáhne z GitHubu Audiophile, ověří a nainstaluje přes
@@ -719,10 +723,6 @@ t-c41aa71b = Interpreti, kteří jen hostují na skladbách, nejsou v seznamu in
 # pt: As playlists daqui aparecem no PC
 # tr: Playlisty odsud se zobrazí v PC
 t-3d092e92 = Playlisty odsud se zobrazí v PC
-
-# pt: Atualizações
-# tr: Aktualizace
-t-1a47f822 = Aktualizace
 
 # pt: Biblioteca
 # tr: Knihovna

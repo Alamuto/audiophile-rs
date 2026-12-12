@@ -528,6 +528,10 @@ t-c7991823 = Li lîsteyeke lêdanê zêde bike
 # tr: Ji hezkiriyan derxe
 t-780974fa = Ji hezkiriyan derxe
 
+# pt: Atualizações
+# tr: Nûkirin
+t-1a47f822 = Nûkirin
+
 # pt: Baixa do GitHub do Audiophile, confere e instala por cima
 # tr: Ji GitHuba Audiophile dadixe, kontrol dike û li ser saz dike
 t-0a4d2b2d = Ji GitHuba Audiophile dadixe, kontrol dike û li ser saz dike
@@ -719,10 +723,6 @@ t-c41aa71b = Hunermendên tenê di stranan de beşdar in ji lîsteya hunermendan
 # pt: As playlists daqui aparecem no PC
 # tr: Lîsteyên lêdanê yên vir li ser PC xuya dibin
 t-3d092e92 = Lîsteyên lêdanê yên vir li ser PC xuya dibin
-
-# pt: Atualizações
-# tr: Nûkirin
-t-1a47f822 = Nûkirin
 
 # pt: Biblioteca
 # tr: Pirtûkxane
