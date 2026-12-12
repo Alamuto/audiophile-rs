@@ -3516,6 +3516,14 @@ t-14da8447 = الكل
 # tr: كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 t-e36ee1d7 = كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 
+# pt: A esteira está desligada
+# tr: خط المعالجة متوقف
+t-aec9aa37 = خط المعالجة متوقف
+
+# pt: A esteira não respondeu; tente de novo
+# tr: لم يستجب خط المعالجة؛ حاول مرة أخرى
+t-a057f85d = لم يستجب خط المعالجة؛ حاول مرة أخرى
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: تم فحص {a0}: كلها بلا فقد فعلاً
 t-581998d4 = تم فحص { $a0 }: كلها بلا فقد فعلاً
@@ -3524,9 +3532,41 @@ t-581998d4 = تم فحص { $a0 }: كلها بلا فقد فعلاً
 # tr: تم فحص {a0}: FLAC مزيفة {a1} ومشبوهة {a2}
 t-1caa78dd = تم فحص { $a0 }: FLAC مزيفة { $a1 } ومشبوهة { $a2 }
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: طُلب بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
+t-5f7d0da0 = طُلب بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
+
+# pt: Lista copiada: {a0}
+# tr: نُسخت القائمة: {a0}
+t-fa9d666e = نُسخت القائمة: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: لا توجد موسيقى بلا فقد في المجموعة لفحصها
 t-fd5ae2ef = لا توجد موسيقى بلا فقد في المجموعة لفحصها
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek غير متصل
+t-b5f3f334 = Soulseek غير متصل
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: جارٍ البحث عن نسخة بلا فقد حقيقية من {a0}: لا تُزال القديمة إلا عندما تصل الجديدة وتجتاز التحقق (تابع من شاشة خط المعالجة)
+t-213d6c56 = جارٍ البحث عن نسخة بلا فقد حقيقية من { $a0 }: لا تُزال القديمة إلا عندما تصل الجديدة وتجتاز التحقق (تابع من شاشة خط المعالجة)
+
+# pt: arquivo
+# tr: ملف
+t-0fe3622c = ملف
+
+# pt: arquivos
+# tr: ملفات
+t-61f3db8d = ملفات
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: جارٍ فتح بحث Soulseek لتختار
+t-038cef45 = { $falta }: جارٍ فتح بحث Soulseek لتختار
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
+t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ؛ استُبعد مرشح واحد لا يتسع في النطاقات
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } دقيقة
 # tr: فشل البحث: {e}
 t-04a15f7c = فشل البحث: { $e }
 
-# pt: A esteira está desligada
-# tr: خط المعالجة متوقف
-t-aec9aa37 = خط المعالجة متوقف
-
 # pt: A esteira não ligou: {e}
 # tr: لم يعمل خط المعالجة: {e}
 t-bfc9e9f5 = لم يعمل خط المعالجة: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = لم أجد audiophile.exe بجانب التطبيق لتشغيل �
 # tr: لم تُحفظ الإعدادات: {e}
 t-c467f777 = لم تُحفظ الإعدادات: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek غير متصل
-t-b5f3f334 = Soulseek غير متصل
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: لم يعمل الملف الشخصي «{nome}»: {e}
 t-0212dc0f = لم يعمل الملف الشخصي «{ $nome }»: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحا
 # pt: a esteira não respondeu
 # tr: لم يستجب خط المعالجة
 t-6dfa93ef = لم يستجب خط المعالجة
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: جارٍ فتح بحث Soulseek لتختار
-t-038cef45 = { $falta }: جارٍ فتح بحث Soulseek لتختار
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
-t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل
@@ -5553,6 +5577,10 @@ t-b2415983 = الغلاف الكبير؛ وتظهر عناصر التحكم عن
 # tr: المجموعة كما هي على القرص، مجلدًا مجلدًا
 t-2f5ef26a = المجموعة كما هي على القرص، مجلدًا مجلدًا
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: يبحث خط المعالجة في Soulseek عن نسخة بلا فقد حقيقية ويستبدلها عندما تصل وتجتاز التحقق؛ وتذهب القديمة إلى _substituidos
+t-26af83b6 = يبحث خط المعالجة في Soulseek عن نسخة بلا فقد حقيقية ويستبدلها عندما تصل وتجتاز التحقق؛ وتذهب القديمة إلى _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: إطار Windows القياسي بدل الشريط الذي يرسمه التطبيق
 t-66b6ba3b = إطار Windows القياسي بدل الشريط الذي يرسمه التطبيق
@@ -5753,6 +5781,10 @@ t-4039cd54 = يبحث وينزّل ويفحص وينظّم ويحوّل تلقا
 # tr: البحث عن الكلمات على الإنترنت
 t-0a3fc820 = البحث عن الكلمات على الإنترنت
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: ابحث في Soulseek واختر يدويًا
+t-264e017e = ابحث في Soulseek واختر يدويًا
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
 t-afe49416 = كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
@@ -5856,6 +5888,10 @@ t-51a065fd = ينسخ التطبيق إلى مجلد برامجك ويضيفه �
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
 t-78dd6ce3 = جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
+
+# pt: Copiar a lista
+# tr: نسخ القائمة
+t-1e0d9697 = نسخ القائمة
 
 # pt: Cor da capa
 # tr: لون الغلاف
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = إظهار الألبوم
 # tr: إظهار «أعجبني»
 t-8723fa51 = إظهار «أعجبني»
 
+# pt: Mostrar todos ({a0})
+# tr: عرض الكل ({a0})
+t-4c8ffd50 = عرض الكل ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: يتغير عند إعادة فتح Audiophile
 t-e2d72128 = يتغير عند إعادة فتح Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = الفسيفساء أعلى كل قائمة تشغيل مفتوحة
 # tr: اسم الكمبيوتر
 t-ae30b322 = اسم الكمبيوتر
 
+# pt: O que fazer com eles
+# tr: ماذا تفعل بها
+t-2d5a2469 = ماذا تفعل بها
+
 # pt: O que forma um álbum
 # tr: ما يكوّن الألبوم
 t-8642aa40 = ما يكوّن الألبوم
@@ -6464,6 +6508,14 @@ t-11fe9d9a = مجلدات حسب النوع
 # pt: Pastas que não vão
 # tr: المجلدات التي لا تُرسل
 t-722401e2 = المجلدات التي لا تُرسل
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: طُلب من خط المعالجة: انظر شاشة خط المعالجة
+t-fe67f70d = طُلب من خط المعالجة: انظر شاشة خط المعالجة
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: اطلب من خط المعالجة نسخة بلا فقد حقيقية
+t-6d332ca9 = اطلب من خط المعالجة نسخة بلا فقد حقيقية
 
 # pt: Pequenas
 # tr: صغيرة
@@ -6661,6 +6713,10 @@ t-881ba71a = حجم الكلمات
 # tr: حجم النص
 t-54d49e38 = حجم النص
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: والمشبوهة أيضًا ({a0} إجمالًا)
+t-27ad5b9f = والمشبوهة أيضًا ({ $a0 } إجمالًا)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: مفاتيح الوسائط ولوحة الصوت وشاشة القفل
 t-43f992eb = مفاتيح الوسائط ولوحة الصوت وشاشة القفل
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = كل شيء هنا يسري فورًا ويُحفظ.
 # tr: يكبر كل شيء معاً، فوق تحجيم Windows · الآن {a0}%
 t-0319af46 = يكبر كل شيء معاً، فوق تحجيم Windows · الآن { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: طُلب كل شيء بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
+t-b7efc892 = طُلب كل شيء بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
+
 # pt: Título e artista
 # tr: العنوان والفنان
 t-29653634 = العنوان والفنان
@@ -6736,6 +6796,10 @@ t-dac4143e = يستخدم وسوم ReplayGain لتشغيل كل شيء بمست�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
 t-53995d09 = استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: نسخة بلا فقد من ملفات FLAC المزيفة ({a0})
+t-ae8bc49e = نسخة بلا فقد من ملفات FLAC المزيفة ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: الإصدار {a0} · إعادة بناء بلغة Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = وجدت قائمة الأمنيات شيئًا
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: قائمة الأمنيات: {quanto} لـ “{termo}”
 t-0d426660 = قائمة الأمنيات: { $quanto } لـ “{ $termo }”
-
-# pt: arquivo
-# tr: ملف
-t-0fe3622c = ملف
-
-# pt: arquivos
-# tr: ملفات
-t-61f3db8d = ملفات
 
 # pt: banda exemplo disco exemplo
 # tr: فرقة مثال ألبوم مثال

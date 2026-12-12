@@ -3516,6 +3516,14 @@ t-14da8447 = همه
 # tr: قبلاً گوش می‌دادید اما بیش از شش ماه است پخش نشده
 t-e36ee1d7 = قبلاً گوش می‌دادید اما بیش از شش ماه است پخش نشده
 
+# pt: A esteira está desligada
+# tr: خط پردازش خاموش است
+t-aec9aa37 = خط پردازش خاموش است
+
+# pt: A esteira não respondeu; tente de novo
+# tr: خط پردازش پاسخ نداد؛ دوباره امتحان کنید
+t-a057f85d = خط پردازش پاسخ نداد؛ دوباره امتحان کنید
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} بررسی شد: همه واقعاً بدون افت
 t-581998d4 = { $a0 } بررسی شد: همه واقعاً بدون افت
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } بررسی شد: همه واقعاً بدون افت
 # tr: {a0} بررسی شد: {a1} FLAC جعلی و {a2} مشکوک
 t-1caa78dd = { $a0 } بررسی شد: { $a1 } FLAC جعلی و { $a2 } مشکوک
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
+t-5f7d0da0 = قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
+
+# pt: Lista copiada: {a0}
+# tr: فهرست کپی شد: {a0}
+t-fa9d666e = فهرست کپی شد: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: در مجموعه موسیقی بدون افتی برای بررسی نیست
 t-fd5ae2ef = در مجموعه موسیقی بدون افتی برای بررسی نیست
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek وصل نیست
+t-b5f3f334 = Soulseek وصل نیست
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: در جست‌وجوی نسخهٔ واقعاً بی‌اتلاف {a0}: نسخهٔ قدیمی فقط وقتی برداشته می‌شود که نسخهٔ جدید برسد و از بررسی بگذرد (در صفحهٔ خط پردازش دنبال کنید)
+t-213d6c56 = در جست‌وجوی نسخهٔ واقعاً بی‌اتلاف { $a0 }: نسخهٔ قدیمی فقط وقتی برداشته می‌شود که نسخهٔ جدید برسد و از بررسی بگذرد (در صفحهٔ خط پردازش دنبال کنید)
+
+# pt: arquivo
+# tr: فایل
+t-0fe3622c = فایل
+
+# pt: arquivos
+# tr: فایل‌ها
+t-61f3db8d = فایل‌ها
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: جستجوی Soulseek برای انتخاب شما باز می‌شود
+t-038cef45 = { $falta }: جستجوی Soulseek برای انتخاب شما باز می‌شود
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: خط پردازش را روشن و به Soulseek وصل شوید
+t-10adb368 = { $falta }: خط پردازش را روشن و به Soulseek وصل شوید
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ؛ ۱ فیلتر که در باندها نمی‌گنجد کنار گذاشته شد
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } دقیقه
 # tr: جستجو ناموفق بود: {e}
 t-04a15f7c = جستجو ناموفق بود: { $e }
 
-# pt: A esteira está desligada
-# tr: خط پردازش خاموش است
-t-aec9aa37 = خط پردازش خاموش است
-
 # pt: A esteira não ligou: {e}
 # tr: خط پردازش روشن نشد: {e}
 t-bfc9e9f5 = خط پردازش روشن نشد: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = audiophile.exe کنار برنامه پیدا نشد تا پروف�
 # tr: تنظیمات ذخیره نشد: {e}
 t-c467f777 = تنظیمات ذخیره نشد: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek وصل نیست
-t-b5f3f334 = Soulseek وصل نیست
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: پروفایل «{nome}» اجرا نشد: {e}
 t-0212dc0f = پروفایل «{ $nome }» اجرا نشد: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = به wishlist می‌رود: خط پردازش هر از گاهی �
 # pt: a esteira não respondeu
 # tr: خط پردازش پاسخ نداد
 t-6dfa93ef = خط پردازش پاسخ نداد
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: جستجوی Soulseek برای انتخاب شما باز می‌شود
-t-038cef45 = { $falta }: جستجوی Soulseek برای انتخاب شما باز می‌شود
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: خط پردازش را روشن و به Soulseek وصل شوید
-t-10adb368 = { $falta }: خط پردازش را روشن و به Soulseek وصل شوید
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: «{titulo}» درخواست شد: خط پردازش جستجو و دانلود می‌کند
@@ -5553,6 +5577,10 @@ t-b2415983 = کاور بزرگ؛ با قرار گرفتن ماوس روی آن،
 # tr: مجموعه همان‌طور که روی دیسک است، پوشه به پوشه
 t-2f5ef26a = مجموعه همان‌طور که روی دیسک است، پوشه به پوشه
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: خط پردازش در Soulseek نسخه‌ای واقعاً بی‌اتلاف می‌جوید و وقتی رسید و از بررسی گذشت جایگزین می‌کند؛ نسخهٔ قدیمی به _substituidos می‌رود
+t-26af83b6 = خط پردازش در Soulseek نسخه‌ای واقعاً بی‌اتلاف می‌جوید و وقتی رسید و از بررسی گذشت جایگزین می‌کند؛ نسخهٔ قدیمی به _substituidos می‌رود
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: قاب استاندارد Windows به‌جای نواری که برنامه می‌کشد
 t-66b6ba3b = قاب استاندارد Windows به‌جای نواری که برنامه می‌کشد
@@ -5753,6 +5781,10 @@ t-4039cd54 = خودش جستجو، دانلود، بررسی، سازمان‌د
 # tr: جستجوی متن ترانه در اینترنت
 t-0a3fc820 = جستجوی متن ترانه در اینترنت
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: جست‌وجو در Soulseek و انتخاب دستی
+t-264e017e = جست‌وجو در Soulseek و انتخاب دستی
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
 t-afe49416 = هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
@@ -5856,6 +5888,10 @@ t-51a065fd = برنامه را در پوشه برنامه‌های شما کپی
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: در حال کپی پروفایل و خواندن برنامه‌های قدیمی
 t-78dd6ce3 = در حال کپی پروفایل و خواندن برنامه‌های قدیمی
+
+# pt: Copiar a lista
+# tr: کپی فهرست
+t-1e0d9697 = کپی فهرست
 
 # pt: Cor da capa
 # tr: رنگ کاور
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = نمایش آلبوم
 # tr: نمایش علاقه‌مندی‌ها
 t-8723fa51 = نمایش علاقه‌مندی‌ها
 
+# pt: Mostrar todos ({a0})
+# tr: نمایش همه ({a0})
+t-4c8ffd50 = نمایش همه ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: با باز شدن دوباره Audiophile تغییر می‌کند
 t-e2d72128 = با باز شدن دوباره Audiophile تغییر می‌کند
@@ -6353,6 +6393,10 @@ t-50ecc3cd = موزاییک بالای هر لیست پخش باز
 # tr: نام کامپیوتر
 t-ae30b322 = نام کامپیوتر
 
+# pt: O que fazer com eles
+# tr: با آن‌ها چه کنیم
+t-2d5a2469 = با آن‌ها چه کنیم
+
 # pt: O que forma um álbum
 # tr: آنچه یک آلبوم را می‌سازد
 t-8642aa40 = آنچه یک آلبوم را می‌سازد
@@ -6464,6 +6508,14 @@ t-11fe9d9a = پوشه‌ها بر اساس ژانر
 # pt: Pastas que não vão
 # tr: پوشه‌هایی که نمی‌روند
 t-722401e2 = پوشه‌هایی که نمی‌روند
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: از خط پردازش درخواست شد: صفحهٔ خط پردازش را ببینید
+t-fe67f70d = از خط پردازش درخواست شد: صفحهٔ خط پردازش را ببینید
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: درخواست نسخهٔ واقعاً بی‌اتلاف از خط پردازش
+t-6d332ca9 = درخواست نسخهٔ واقعاً بی‌اتلاف از خط پردازش
 
 # pt: Pequenas
 # tr: کوچک
@@ -6661,6 +6713,10 @@ t-881ba71a = اندازه متن ترانه
 # tr: اندازه متن
 t-54d49e38 = اندازه متن
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: مشکوک‌ها هم ({a0} در مجموع)
+t-27ad5b9f = مشکوک‌ها هم ({ $a0 } در مجموع)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: کلیدهای رسانه، پنل صدا و صفحه قفل
 t-43f992eb = کلیدهای رسانه، پنل صدا و صفحه قفل
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = هر چیز اینجا فوراً اعمال و ذخیره می‌�
 # tr: همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون {a0}٪
 t-0319af46 = همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون { $a0 }٪
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
+t-b7efc892 = همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
+
 # pt: Título e artista
 # tr: عنوان و هنرمند
 t-29653634 = عنوان و هنرمند
@@ -6736,6 +6796,10 @@ t-dac4143e = با برچسب‌های ReplayGain همه چیز را با یک ص
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl، Alt یا Win را همراه با یک کلید بزنید. Esc لغو می‌کند.
 t-53995d09 = Ctrl، Alt یا Win را همراه با یک کلید بزنید. Esc لغو می‌کند.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: نسخهٔ بی‌اتلاف FLACهای جعلی ({a0})
+t-ae8bc49e = نسخهٔ بی‌اتلاف FLACهای جعلی ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: نسخه {a0} · بازسازی با Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Wishlist چیزی پیدا کرد
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist: {quanto} برای “{termo}”
 t-0d426660 = Wishlist: { $quanto } برای “{ $termo }”
-
-# pt: arquivo
-# tr: فایل
-t-0fe3622c = فایل
-
-# pt: arquivos
-# tr: فایل‌ها
-t-61f3db8d = فایل‌ها
 
 # pt: banda exemplo disco exemplo
 # tr: example band example record

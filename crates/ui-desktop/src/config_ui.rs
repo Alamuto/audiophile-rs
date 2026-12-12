@@ -459,6 +459,13 @@ pub enum AcaoConfig {
     /// Retorno R9, item 16: conferir (ou parar de conferir) as músicas sem perda da coleção.
     ConferirSemPerda,
     PararConferencia,
+    /// Depois da conferência: pedir à esteira uma versão sem perdas de verdade destes arquivos.
+    MelhorarConferidos(Vec<String>),
+    /// Buscar o arquivo à mão no Soulseek (artista e título).
+    BuscarConferido(String),
+    /// Mostrar a lista inteira (ou só o começo).
+    ConferenciaTodos(bool),
+    CopiarConferidos,
     /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
     MenuIdioma,
     Idioma(String),
@@ -715,6 +722,14 @@ impl Casca {
             AcaoConfig::Atualizar => self.atualizar_colecao(cx),
             AcaoConfig::ConferirSemPerda => self.conferir_sem_perda(cx),
             AcaoConfig::PararConferencia => self.parar_conferencia(),
+            AcaoConfig::MelhorarConferidos(l) => self.melhorar_conferidos(l, window, cx),
+            AcaoConfig::BuscarConferido(c) => self.buscar_conferido_no_slsk(c, window, cx),
+            AcaoConfig::ConferenciaTodos(b) => {
+                if let Some(c) = self.conferencia.as_mut() {
+                    c.todos = *b;
+                }
+            }
+            AcaoConfig::CopiarConferidos => self.copiar_conferidos(cx),
             AcaoConfig::MenuSaida => {
                 let atual = self.motor.config().audio.dispositivo;
                 let mut itens = vec![{

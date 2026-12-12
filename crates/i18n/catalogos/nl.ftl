@@ -3516,6 +3516,14 @@ t-14da8447 = Alles
 # tr: Je luisterde ernaar, maar het is al meer dan zes maanden niet afgespeeld
 t-e36ee1d7 = Je luisterde ernaar, maar het is al meer dan zes maanden niet afgespeeld
 
+# pt: A esteira está desligada
+# tr: De pipeline staat uit
+t-aec9aa37 = De pipeline staat uit
+
+# pt: A esteira não respondeu; tente de novo
+# tr: De pipeline reageerde niet; probeer opnieuw
+t-a057f85d = De pipeline reageerde niet; probeer opnieuw
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} gecontroleerd: allemaal echt lossless
 t-581998d4 = { $a0 } gecontroleerd: allemaal echt lossless
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } gecontroleerd: allemaal echt lossless
 # tr: {a0} gecontroleerd: {a1} nep-FLACs en {a2} verdacht
 t-1caa78dd = { $a0 } gecontroleerd: { $a1 } nep-FLACs en { $a2 } verdacht
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
+t-5f7d0da0 = Al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
+
+# pt: Lista copiada: {a0}
+# tr: Lijst gekopieerd: {a0}
+t-fa9d666e = Lijst gekopieerd: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Er is geen lossless muziek in de collectie om te controleren
 t-fd5ae2ef = Er is geen lossless muziek in de collectie om te controleren
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek is niet verbonden
+t-b5f3f334 = Soulseek is niet verbonden
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Zoeken naar een echt verliesvrije versie van {a0}: de oude gaat pas weg als de nieuwe binnen is en de controle doorstaat (volg het in het Pipeline-scherm)
+t-213d6c56 = Zoeken naar een echt verliesvrije versie van { $a0 }: de oude gaat pas weg als de nieuwe binnen is en de controle doorstaat (volg het in het Pipeline-scherm)
+
+# pt: arquivo
+# tr: bestand
+t-0fe3622c = bestand
+
+# pt: arquivos
+# tr: bestanden
+t-61f3db8d = bestanden
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
+t-038cef45 = { $falta }: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: zet de pipeline aan en verbind met Soulseek
+t-10adb368 = { $falta }: zet de pipeline aan en verbind met Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filter dat niet in banden past is weggelaten
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } minuten
 # tr: Zoeken is mislukt: {e}
 t-04a15f7c = Zoeken is mislukt: { $e }
 
-# pt: A esteira está desligada
-# tr: De pipeline staat uit
-t-aec9aa37 = De pipeline staat uit
-
 # pt: A esteira não ligou: {e}
 # tr: De pipeline is niet gestart: {e}
 t-bfc9e9f5 = De pipeline is niet gestart: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = audiophile.exe naast de app niet gevonden om het profiel uit te voe
 # tr: De instellingen zijn niet opgeslagen: {e}
 t-c467f777 = De instellingen zijn niet opgeslagen: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek is niet verbonden
-t-b5f3f334 = Soulseek is niet verbonden
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Het profiel “{nome}” is niet uitgevoerd: {e}
 t-0212dc0f = Het profiel “{ $nome }” is niet uitgevoerd: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Gaat naar de verlanglijst: de pipeline probeert het af en toe opnie
 # pt: a esteira não respondeu
 # tr: de pipeline reageerde niet
 t-6dfa93ef = de pipeline reageerde niet
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
-t-038cef45 = { $falta }: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: zet de pipeline aan en verbind met Soulseek
-t-10adb368 = { $falta }: zet de pipeline aan en verbind met Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” aangevraagd: de pipeline zoekt en downloadt het
@@ -5553,6 +5577,10 @@ t-b2415983 = De grote cover; de bediening verschijnt als de muis erboven staat
 # tr: De collectie zoals ze op schijf staat, map voor map
 t-2f5ef26a = De collectie zoals ze op schijf staat, map voor map
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: De pipeline zoekt op Soulseek een echt verliesvrije versie en wisselt die om zodra hij binnen is en de controle doorstaat; de oude gaat naar _substituidos
+t-26af83b6 = De pipeline zoekt op Soulseek een echt verliesvrije versie en wisselt die om zodra hij binnen is en de controle doorstaat; de oude gaat naar _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Het standaard Windows-venster in plaats van de door de app getekende balk
 t-66b6ba3b = Het standaard Windows-venster in plaats van de door de app getekende balk
@@ -5753,6 +5781,10 @@ t-4039cd54 = Zoekt, downloadt, controleert, ordent en converteert zelf
 # tr: Songteksten op internet zoeken
 t-0a3fc820 = Songteksten op internet zoeken
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Zoeken op Soulseek en zelf kiezen
+t-264e017e = Zoeken op Soulseek en zelf kiezen
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Elke map is een album: goed voor collecties met rommelige tags
 t-afe49416 = Elke map is een album: goed voor collecties met rommelige tags
@@ -5856,6 +5888,10 @@ t-51a065fd = Kopieert de app naar je programmamap, voegt hem toe aan het Startme
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Het profiel kopiëren en de oude apps lezen
 t-78dd6ce3 = Het profiel kopiëren en de oude apps lezen
+
+# pt: Copiar a lista
+# tr: Lijst kopiëren
+t-1e0d9697 = Lijst kopiëren
 
 # pt: Cor da capa
 # tr: Kleur van de cover
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Het album tonen
 # tr: Favorieten tonen
 t-8723fa51 = Favorieten tonen
 
+# pt: Mostrar todos ({a0})
+# tr: Alles tonen ({a0})
+t-4c8ffd50 = Alles tonen ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Verandert als Audiophile opnieuw wordt geopend
 t-e2d72128 = Verandert als Audiophile opnieuw wordt geopend
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Het mozaïek bovenaan elke geopende afspeellijst
 # tr: De naam van de computer
 t-ae30b322 = De naam van de computer
 
+# pt: O que fazer com eles
+# tr: Wat ermee te doen
+t-2d5a2469 = Wat ermee te doen
+
 # pt: O que forma um álbum
 # tr: Wat een album vormt
 t-8642aa40 = Wat een album vormt
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Mappen per genre
 # pt: Pastas que não vão
 # tr: Mappen die niet meegaan
 t-722401e2 = Mappen die niet meegaan
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Aangevraagd bij de pipeline: zie het Pipeline-scherm
+t-fe67f70d = Aangevraagd bij de pipeline: zie het Pipeline-scherm
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Vraag de pipeline om een echt verliesvrije versie
+t-6d332ca9 = Vraag de pipeline om een echt verliesvrije versie
 
 # pt: Pequenas
 # tr: Klein
@@ -6661,6 +6713,10 @@ t-881ba71a = Grootte van de songtekst
 # tr: Tekstgrootte
 t-54d49e38 = Tekstgrootte
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Ook de verdachte ({a0} in totaal)
+t-27ad5b9f = Ook de verdachte ({ $a0 } in totaal)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Mediatoetsen, volumepaneel en vergrendelscherm
 t-43f992eb = Mediatoetsen, volumepaneel en vergrendelscherm
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Alles hier geldt meteen en wordt opgeslagen.
 # tr: Alles groeit mee, bovenop de schaal van Windows · nu {a0}%
 t-0319af46 = Alles groeit mee, bovenop de schaal van Windows · nu { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
+t-b7efc892 = Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
+
 # pt: Título e artista
 # tr: Titel en artiest
 t-29653634 = Titel en artiest
@@ -6736,6 +6796,10 @@ t-dac4143e = Gebruikt ReplayGain-tags om alles op hetzelfde volume af te spelen.
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Gebruik Ctrl, Alt of Win samen met een toets. Esc annuleert.
 t-53995d09 = Gebruik Ctrl, Alt of Win samen met een toets. Esc annuleert.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Verliesvrije versie van de nep-FLACs ({a0})
+t-ae8bc49e = Verliesvrije versie van de nep-FLACs ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Versie {a0} · herbouw in Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = De verlanglijst heeft iets gevonden
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Verlanglijst: {quanto} voor “{termo}”
 t-0d426660 = Verlanglijst: { $quanto } voor “{ $termo }”
-
-# pt: arquivo
-# tr: bestand
-t-0fe3622c = bestand
-
-# pt: arquivos
-# tr: bestanden
-t-61f3db8d = bestanden
 
 # pt: banda exemplo disco exemplo
 # tr: voorbeeldband voorbeeldplaat

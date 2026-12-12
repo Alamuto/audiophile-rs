@@ -3516,6 +3516,14 @@ t-14da8447 = すべて
 # tr: 以前は聴いていたのに、半年以上再生していない曲
 t-e36ee1d7 = 以前は聴いていたのに、半年以上再生していない曲
 
+# pt: A esteira está desligada
+# tr: パイプラインはオフです
+t-aec9aa37 = パイプラインはオフです
+
+# pt: A esteira não respondeu; tente de novo
+# tr: パイプラインが応答しません。もう一度お試しください
+t-a057f85d = パイプラインが応答しません。もう一度お試しください
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} 件を確認: すべて本物のロスレス
 t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
 # tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
 t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: すでにパイプラインに依頼済み: パイプライン画面で確認
+t-5f7d0da0 = すでにパイプラインに依頼済み: パイプライン画面で確認
+
+# pt: Lista copiada: {a0}
+# tr: リストをコピーしました: {a0}
+t-fa9d666e = リストをコピーしました: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: コレクションに確認できるロスレス音源がありません
 t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
+
+# pt: O Soulseek não está conectado
+# tr: Soulseekに接続されていません
+t-b5f3f334 = Soulseekに接続されていません
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: {a0} の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
+t-213d6c56 = { $a0 } の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
+
+# pt: arquivo
+# tr: ファイル
+t-0fe3622c = ファイル
+
+# pt: arquivos
+# tr: ファイル
+t-61f3db8d = ファイル
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: 選べるようにSoulseekの検索を開きます
+t-038cef45 = { $falta }: 選べるようにSoulseekの検索を開きます
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
+t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: 。バンドに収まらないフィルター1件は除外されました
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m }分
 # tr: 検索に失敗しました: {e}
 t-04a15f7c = 検索に失敗しました: { $e }
 
-# pt: A esteira está desligada
-# tr: パイプラインはオフです
-t-aec9aa37 = パイプラインはオフです
-
 # pt: A esteira não ligou: {e}
 # tr: パイプラインを開始できませんでした: {e}
 t-bfc9e9f5 = パイプラインを開始できませんでした: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = プロファイルを実行するためのaudiophile.exeがアプ�
 # tr: 設定を保存できませんでした: {e}
 t-c467f777 = 設定を保存できませんでした: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseekに接続されていません
-t-b5f3f334 = Soulseekに接続されていません
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: プロファイル「{nome}」を実行できませんでした: {e}
 t-0212dc0f = プロファイル「{ $nome }」を実行できませんでした: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = ウィッシュリストに追加します。パイプラインが�
 # pt: a esteira não respondeu
 # tr: パイプラインから応答がありません
 t-6dfa93ef = パイプラインから応答がありません
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: 選べるようにSoulseekの検索を開きます
-t-038cef45 = { $falta }: 選べるようにSoulseekの検索を開きます
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
-t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします
@@ -5553,6 +5577,10 @@ t-b2415983 = 大きなジャケット。マウスを重ねるとコントロー�
 # tr: ディスク上のとおりに、フォルダーごとに表示するコレクション
 t-2f5ef26a = ディスク上のとおりに、フォルダーごとに表示するコレクション
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: パイプラインが Soulseek で本物のロスレス版を探し、届いて検証を通ったら入れ替えます。古いものは _substituidos へ移ります
+t-26af83b6 = パイプラインが Soulseek で本物のロスレス版を探し、届いて検証を通ったら入れ替えます。古いものは _substituidos へ移ります
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: アプリが描画するバーの代わりに、Windows標準のフレームを使います
 t-66b6ba3b = アプリが描画するバーの代わりに、Windows標準のフレームを使います
@@ -5753,6 +5781,10 @@ t-4039cd54 = 検索、ダウンロード、確認、整理、変換を自動で�
 # tr: インターネットで歌詞を検索
 t-0a3fc820 = インターネットで歌詞を検索
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Soulseek で検索して手動で選ぶ
+t-264e017e = Soulseek で検索して手動で選ぶ
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
 t-afe49416 = 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
@@ -5856,6 +5888,10 @@ t-51a065fd = アプリをプログラムフォルダーにコピーし、スタ�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: プロファイルをコピーして旧アプリを読み取り中
 t-78dd6ce3 = プロファイルをコピーして旧アプリを読み取り中
+
+# pt: Copiar a lista
+# tr: リストをコピー
+t-1e0d9697 = リストをコピー
 
 # pt: Cor da capa
 # tr: ジャケットの色
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = アルバムを表示
 # tr: お気に入りを表示
 t-8723fa51 = お気に入りを表示
 
+# pt: Mostrar todos ({a0})
+# tr: すべて表示 ({a0})
+t-4c8ffd50 = すべて表示 ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophileを開き直すと反映されます
 t-e2d72128 = Audiophileを開き直すと反映されます
@@ -6353,6 +6393,10 @@ t-50ecc3cd = 開いている各プレイリストの上部のモザイク
 # tr: コンピューター名
 t-ae30b322 = コンピューター名
 
+# pt: O que fazer com eles
+# tr: これらをどうするか
+t-2d5a2469 = これらをどうするか
+
 # pt: O que forma um álbum
 # tr: アルバムの判定基準
 t-8642aa40 = アルバムの判定基準
@@ -6464,6 +6508,14 @@ t-11fe9d9a = ジャンル別フォルダー
 # pt: Pastas que não vão
 # tr: 送らないフォルダー
 t-722401e2 = 送らないフォルダー
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: パイプラインに依頼済み: パイプライン画面で確認
+t-fe67f70d = パイプラインに依頼済み: パイプライン画面で確認
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: パイプラインに本物のロスレス版を依頼
+t-6d332ca9 = パイプラインに本物のロスレス版を依頼
 
 # pt: Pequenas
 # tr: 小
@@ -6661,6 +6713,10 @@ t-881ba71a = 歌詞のサイズ
 # tr: 文字サイズ
 t-54d49e38 = 文字サイズ
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: 疑わしいものも (合計 {a0})
+t-27ad5b9f = 疑わしいものも (合計 { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: メディアキー、音量パネル、ロック画面
 t-43f992eb = メディアキー、音量パネル、ロック画面
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = ここでの変更はすぐに反映され、保存されます。
 # tr: Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 {a0}%
 t-0319af46 = Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: すべてパイプラインに依頼済み: パイプライン画面で確認
+t-b7efc892 = すべてパイプラインに依頼済み: パイプライン画面で確認
+
 # pt: Título e artista
 # tr: タイトルとアーティスト
 t-29653634 = タイトルとアーティスト
@@ -6736,6 +6796,10 @@ t-dac4143e = ReplayGainタグを使って、すべてを同じ音量で再生し
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl、Alt、Winのいずれかとキーを組み合わせてください。Escでキャンセルします。
 t-53995d09 = Ctrl、Alt、Winのいずれかとキーを組み合わせてください。Escでキャンセルします。
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: 偽 FLAC のロスレス版 ({a0})
+t-ae8bc49e = 偽 FLAC のロスレス版 ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: バージョン {a0} · Rustによる再構築
@@ -10488,14 +10552,6 @@ t-2ddd5114 = ウィッシュリストで見つかりました
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: ウィッシュリスト: 「{termo}」に{quanto}
 t-0d426660 = ウィッシュリスト: 「{ $termo }」に{ $quanto }
-
-# pt: arquivo
-# tr: ファイル
-t-0fe3622c = ファイル
-
-# pt: arquivos
-# tr: ファイル
-t-61f3db8d = ファイル
 
 # pt: banda exemplo disco exemplo
 # tr: サンプルバンド サンプルアルバム

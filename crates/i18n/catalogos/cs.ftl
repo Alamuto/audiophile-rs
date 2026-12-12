@@ -3516,6 +3516,14 @@ t-14da8447 = Vše
 # tr: Dříve jste to poslouchali, ale už přes šest měsíců se to nepřehrálo
 t-e36ee1d7 = Dříve jste to poslouchali, ale už přes šest měsíců se to nepřehrálo
 
+# pt: A esteira está desligada
+# tr: Pipeline je vypnutá
+t-aec9aa37 = Pipeline je vypnutá
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Pipeline neodpověděla; zkuste to znovu
+t-a057f85d = Pipeline neodpověděla; zkuste to znovu
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
 t-581998d4 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
@@ -3524,9 +3532,41 @@ t-581998d4 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
 # tr: Zkontrolováno {a0}: falešné FLAC {a1}, podezřelé {a2}
 t-1caa78dd = Zkontrolováno { $a0 }: falešné FLAC { $a1 }, podezřelé { $a2 }
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Už požádáno v pipeline: sledujte na obrazovce Pipeline
+t-5f7d0da0 = Už požádáno v pipeline: sledujte na obrazovce Pipeline
+
+# pt: Lista copiada: {a0}
+# tr: Seznam zkopírován: {a0}
+t-fa9d666e = Seznam zkopírován: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Ve sbírce není žádná bezeztrátová hudba ke kontrole
 t-fd5ae2ef = Ve sbírce není žádná bezeztrátová hudba ke kontrole
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek není připojen
+t-b5f3f334 = Soulseek není připojen
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Hledání skutečně bezeztrátové verze {a0}: stará odejde, až nová dorazí a projde kontrolou (sledujte na obrazovce Pipeline)
+t-213d6c56 = Hledání skutečně bezeztrátové verze { $a0 }: stará odejde, až nová dorazí a projde kontrolou (sledujte na obrazovce Pipeline)
+
+# pt: arquivo
+# tr: soubor
+t-0fe3622c = soubor
+
+# pt: arquivos
+# tr: souborů
+t-61f3db8d = souborů
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: otevírá se hledání na Soulseeku, abyste si vybrali
+t-038cef45 = { $falta }: otevírá se hledání na Soulseeku, abyste si vybrali
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: zapněte pipeline a připojte se k Soulseeku
+t-10adb368 = { $falta }: zapněte pipeline a připojte se k Soulseeku
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtr, který se nevejde do pásem, byl vynechán
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } min
 # tr: Hledání selhalo: {e}
 t-04a15f7c = Hledání selhalo: { $e }
 
-# pt: A esteira está desligada
-# tr: Pipeline je vypnutá
-t-aec9aa37 = Pipeline je vypnutá
-
 # pt: A esteira não ligou: {e}
 # tr: Pipeline se nespustila: {e}
 t-bfc9e9f5 = Pipeline se nespustila: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Vedle aplikace se nenašel audiophile.exe pro spuštění profilu
 # tr: Nastavení se neuložilo: {e}
 t-c467f777 = Nastavení se neuložilo: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek není připojen
-t-b5f3f334 = Soulseek není připojen
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil „{nome}“ se nespustil: {e}
 t-0212dc0f = Profil „{ $nome }“ se nespustil: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Jde do wishlistu: pipeline to čas od času zkusí znovu
 # pt: a esteira não respondeu
 # tr: pipeline neodpověděla
 t-6dfa93ef = pipeline neodpověděla
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: otevírá se hledání na Soulseeku, abyste si vybrali
-t-038cef45 = { $falta }: otevírá se hledání na Soulseeku, abyste si vybrali
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: zapněte pipeline a připojte se k Soulseeku
-t-10adb368 = { $falta }: zapněte pipeline a připojte se k Soulseeku
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: „{titulo}“ požadováno: pipeline hledá a stahuje
@@ -5553,6 +5577,10 @@ t-b2415983 = Velký obal; ovládací prvky se zobrazí, když je nad ním myš
 # tr: Sbírka tak, jak je na disku, složku po složce
 t-2f5ef26a = Sbírka tak, jak je na disku, složku po složce
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Pipeline hledá na Soulseeku skutečně bezeztrátovou verzi a vymění ji, až dorazí a projde kontrolou; stará jde do _substituidos
+t-26af83b6 = Pipeline hledá na Soulseeku skutečně bezeztrátovou verzi a vymění ji, až dorazí a projde kontrolou; stará jde do _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Standardní okno Windows místo lišty nakreslené aplikací
 t-66b6ba3b = Standardní okno Windows místo lišty nakreslené aplikací
@@ -5753,6 +5781,10 @@ t-4039cd54 = Sama hledá, stahuje, kontroluje, organizuje a převádí
 # tr: Hledat texty na internetu
 t-0a3fc820 = Hledat texty na internetu
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Hledat na Soulseeku a vybrat ručně
+t-264e017e = Hledat na Soulseeku a vybrat ručně
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Každá složka je album: vhodné pro sbírky s nepořádnými štítky
 t-afe49416 = Každá složka je album: vhodné pro sbírky s nepořádnými štítky
@@ -5856,6 +5888,10 @@ t-51a065fd = Zkopíruje aplikaci do složky programů, přidá ji do nabídky St
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopíruje se profil a čtou se staré aplikace
 t-78dd6ce3 = Kopíruje se profil a čtou se staré aplikace
+
+# pt: Copiar a lista
+# tr: Kopírovat seznam
+t-1e0d9697 = Kopírovat seznam
 
 # pt: Cor da capa
 # tr: Barva obalu
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Zobrazit album
 # tr: Zobrazit „oblíbené“
 t-8723fa51 = Zobrazit „oblíbené“
 
+# pt: Mostrar todos ({a0})
+# tr: Zobrazit vše ({a0})
+t-4c8ffd50 = Zobrazit vše ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Změní se po opětovném otevření Audiophile
 t-e2d72128 = Změní se po opětovném otevření Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Mozaika nahoře v každém otevřeném playlistu
 # tr: Název počítače
 t-ae30b322 = Název počítače
 
+# pt: O que fazer com eles
+# tr: Co s nimi
+t-2d5a2469 = Co s nimi
+
 # pt: O que forma um álbum
 # tr: Co tvoří album
 t-8642aa40 = Co tvoří album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Složky podle žánru
 # pt: Pastas que não vão
 # tr: Složky, které nejdou
 t-722401e2 = Složky, které nejdou
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Požádáno v pipeline: viz obrazovka Pipeline
+t-fe67f70d = Požádáno v pipeline: viz obrazovka Pipeline
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Požádat pipeline o skutečně bezeztrátovou verzi
+t-6d332ca9 = Požádat pipeline o skutečně bezeztrátovou verzi
 
 # pt: Pequenas
 # tr: Malé
@@ -6661,6 +6713,10 @@ t-881ba71a = Velikost textu skladby
 # tr: Velikost textu
 t-54d49e38 = Velikost textu
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: I podezřelé (celkem {a0})
+t-27ad5b9f = I podezřelé (celkem { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Multimediální klávesy, panel hlasitosti a zamykací obrazovka
 t-43f992eb = Multimediální klávesy, panel hlasitosti a zamykací obrazovka
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Vše tady platí hned a ukládá se.
 # tr: Vše roste společně, nad měřítkem Windows · nyní {a0} %
 t-0319af46 = Vše roste společně, nad měřítkem Windows · nyní { $a0 } %
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
+t-b7efc892 = Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
+
 # pt: Título e artista
 # tr: Název a interpret
 t-29653634 = Název a interpret
@@ -6736,6 +6796,10 @@ t-dac4143e = Používá štítky ReplayGain, aby vše hrálo stejně hlasitě. P
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Použijte Ctrl, Alt nebo Win spolu s klávesou. Esc zruší.
 t-53995d09 = Použijte Ctrl, Alt nebo Win spolu s klávesou. Esc zruší.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Bezeztrátová verze falešných FLAC ({a0})
+t-ae8bc49e = Bezeztrátová verze falešných FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verze {a0} · přestavba v Rustu
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Seznam přání něco našel
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Seznam přání: {quanto} pro „{termo}“
 t-0d426660 = Seznam přání: { $quanto } pro „{ $termo }“
-
-# pt: arquivo
-# tr: soubor
-t-0fe3622c = soubor
-
-# pt: arquivos
-# tr: souborů
-t-61f3db8d = souborů
 
 # pt: banda exemplo disco exemplo
 # tr: vzorová kapela vzorové album

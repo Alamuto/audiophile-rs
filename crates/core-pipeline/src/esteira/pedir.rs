@@ -121,7 +121,10 @@ pub struct Completar {
 pub struct FaixaDoAlbum {
     pub caminho: PathBuf,
     pub titulo: String,
+    /// o artista do álbum (o da faixa, sem ele)
     pub artista: String,
+    /// o artista da faixa (o do álbum, sem ele): é quem se busca ao pedir só a faixa
+    pub artista_faixa: String,
     pub album: String,
     pub ext: String,
     pub bits: Option<u32>,
@@ -200,8 +203,72 @@ fn mais_comum(v: impl Iterator<Item = String>) -> Option<String> {
 }
 
 /// Lê o álbum de uma pasta da coleção pelas tags. Numa pasta com vários álbuns, `album` escolhe as faixas.
-pub fn album_da_pasta(pasta: &Path, album: Option<&str>) -> Option<AlbumDaColecao> {
+/// Lê uma faixa pelas tags e pelas propriedades do áudio (sem título, o nome do arquivo).
+pub fn faixa_do_arquivo(f: &Path) -> FaixaDoAlbum {
     use lofty::file::AudioFile;
+    let t = crate::metadados::tags::ler(f);
+    let (bits, taxa) = lofty::read_from_path(f)
+        .map(|a| {
+            let p = a.properties();
+            (p.bit_depth().map(u32::from), p.sample_rate())
+        })
+        .unwrap_or((None, None));
+    let titulo = t.title.clone().filter(|x| !x.trim().is_empty()).unwrap_or_else(|| {
+        f.file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default()
+    });
+    FaixaDoAlbum {
+        ext: arquivos::extensao(f),
+        caminho: f.to_path_buf(),
+        titulo,
+        artista: t.albumartist.clone().or(t.artist.clone()).unwrap_or_default(),
+        artista_faixa: t.artist.or(t.albumartist).unwrap_or_default(),
+        album: t.album.unwrap_or_default(),
+        bits,
+        taxa,
+    }
+}
+
+/// O que pedir para trocar arquivos de qualidade ruim (a conferência de "sem perda de verdade").
+#[derive(Debug, Clone, PartialEq)]
+pub enum AlvoMelhoria {
+    /// todas as faixas do álbum (na pasta dele) estão ruins: pede o álbum inteiro
+    Album(AlbumDaColecao),
+    /// só esta faixa (as outras do álbum estão boas, ou ela está solta numa pasta de avulsas)
+    Faixa(FaixaDoAlbum),
+}
+
+/// Agrupa os arquivos ruins: o álbum inteiro quando todas as faixas dele estão na lista, senão faixa por
+/// faixa. Mantém a ordem em que chegaram.
+pub fn alvos_de_melhoria(arquivos: &[PathBuf]) -> Vec<AlvoMelhoria> {
+    let mut grupos: Vec<((PathBuf, String), Vec<FaixaDoAlbum>)> = Vec::new();
+    for c in arquivos {
+        let f = faixa_do_arquivo(c);
+        let k = (c.parent().map(Path::to_path_buf).unwrap_or_default(), f.album.trim().to_lowercase());
+        match grupos.iter_mut().find(|(g, _)| *g == k) {
+            Some((_, v)) => v.push(f),
+            None => grupos.push((k, vec![f])),
+        }
+    }
+    let mut alvos = Vec::new();
+    for ((pasta, album), faixas) in grupos {
+        let inteiro = (faixas.len() >= 2 && !album.is_empty())
+            .then(|| album_da_pasta(&pasta, Some(&faixas[0].album)))
+            .flatten()
+            .filter(|a| {
+                a.faixas.len() == faixas.len()
+                    && a.faixas.iter().all(|x| faixas.iter().any(|f| mesmo_lugar(&f.caminho, &x.caminho)))
+            });
+        match inteiro {
+            Some(a) => alvos.push(AlvoMelhoria::Album(a)),
+            None => alvos.extend(faixas.into_iter().map(AlvoMelhoria::Faixa)),
+        }
+    }
+    alvos
+}
+
+pub fn album_da_pasta(pasta: &Path, album: Option<&str>) -> Option<AlbumDaColecao> {
     let mut faixas = Vec::new();
     for f in arquivos::audio_em(pasta) {
         if f.parent()
@@ -209,27 +276,7 @@ pub fn album_da_pasta(pasta: &Path, album: Option<&str>) -> Option<AlbumDaColeca
         {
             continue;
         }
-        let t = crate::metadados::tags::ler(&f);
-        let (bits, taxa) = lofty::read_from_path(&f)
-            .map(|a| {
-                let p = a.properties();
-                (p.bit_depth().map(u32::from), p.sample_rate())
-            })
-            .unwrap_or((None, None));
-        let titulo = t.title.clone().unwrap_or_else(|| {
-            f.file_stem()
-                .map(|s| s.to_string_lossy().into_owned())
-                .unwrap_or_default()
-        });
-        faixas.push(FaixaDoAlbum {
-            ext: arquivos::extensao(&f),
-            caminho: f,
-            titulo,
-            artista: t.albumartist.or(t.artist).unwrap_or_default(),
-            album: t.album.unwrap_or_default(),
-            bits,
-            taxa,
-        });
+        faixas.push(faixa_do_arquivo(&f));
     }
     if let Some(a) = album.filter(|a| !a.trim().is_empty())
         && faixas.iter().map(|f| f.album.as_str()).collect::<HashSet<_>>().len() > 1
@@ -1289,7 +1336,40 @@ impl Esteira {
     pub fn melhorar(&mut self, a: &AlbumDaColecao, origem: &str, wishlist: bool) -> Res<Pedido> {
         let faixas: Vec<(String, Option<u32>, Option<u32>)> =
             a.faixas.iter().map(|f| (f.ext.clone(), f.bits, f.taxa)).collect();
-        let atual = qualidade::do_album(&faixas);
+        self.melhorar_album(a, qualidade::do_album(&faixas), origem, wishlist)
+    }
+
+    /// Versão melhor do que a conferência de qualidade achou com perdas (FLAC falso ou suspeito). A qualidade
+    /// que o arquivo diz ter não vale, então qualquer fonte sem perdas serve; a verificação de espectro da
+    /// esteira confere a nova (e a quarentena de FLAC falso segura a que também for falsa). A antiga vai
+    /// para `_substituidos`: só os arquivos pedidos, se a pasta tiver outros.
+    pub fn melhorar_com_perdas(&mut self, alvo: &AlvoMelhoria, origem: &str, wishlist: bool) -> Res<Pedido> {
+        const COM_PERDAS: Qualidade = (false, 0, 0);
+        let f = match alvo {
+            AlvoMelhoria::Album(a) => return self.melhorar_album(a, COM_PERDAS, origem, wishlist),
+            AlvoMelhoria::Faixa(f) => f,
+        };
+        let artista = if f.artista_faixa.trim().is_empty() { &f.artista } else { &f.artista_faixa };
+        let consulta = format!("{artista} {}", titulo_de_busca(&f.titulo)).trim().to_owned();
+        let pasta = f.caminho.parent().unwrap_or(Path::new(""));
+        let mut extra = Map::new();
+        extra.insert("substitui".into(), json!(self.relativo(pasta)));
+        extra.insert("substitui_arquivos".into(), json!([self.relativo(&f.caminho)]));
+        let nome = if artista.trim().is_empty() { f.titulo.clone() } else { format!("{artista} - {}", f.titulo) };
+        extra.insert("substitui_nome".into(), json!(nome));
+        extra.insert("melhorar".into(), json!(true));
+        extra.insert("qualidade_atual".into(), json!(COM_PERDAS));
+        self.pedir(&PedidoDeBusca {
+            consulta: &consulta,
+            tipo: Tipo::Faixa,
+            wishlist,
+            origem,
+            extra,
+            ..Default::default()
+        })
+    }
+
+    fn melhorar_album(&mut self, a: &AlbumDaColecao, atual: Qualidade, origem: &str, wishlist: bool) -> Res<Pedido> {
         let consulta = format!("{} {}", a.artista, titulo_de_busca(&a.album)).trim().to_owned();
         let mut extra = Map::new();
         extra.insert("substitui".into(), json!(self.relativo(&a.pasta)));

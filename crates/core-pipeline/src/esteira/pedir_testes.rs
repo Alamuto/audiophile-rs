@@ -785,3 +785,38 @@ fn completar_album_pede_o_album_e_baixa_so_o_que_falta() {
         .count();
     assert_eq!(flacs, 3, "só a faixa que faltava veio");
 }
+
+/// Conferência de qualidade: o FLAC falso pede uma versão sem perdas (mesmo 16/44,1, que já serve) e troca só o
+/// que está ruim. As duas faixas ruins viram o álbum inteiro; uma só vira a faixa.
+#[test]
+fn flac_falso_pede_versao_sem_perdas_e_troca_so_o_que_esta_ruim() {
+    let mut faixa = resposta("f", r"@@y\Musica\Singles", 1, true, 0, 30_000_000);
+    faixa.arquivos[0].caminho = r"@@y\Musica\Singles\Tower Of Power - Dirty Water.flac".into();
+    let mut a = Amb::new("pedir-falso", vec![r("a"), faixa]);
+    let d = album_na_colecao(&a, 16);
+    let f1 = d.join("01 - Soul With A Capital S.flac");
+    let f2 = d.join("02 - Dirty Water.flac");
+    let alvos = alvos_de_melhoria(&[f1.clone(), f2.clone()]);
+    assert!(matches!(&alvos[..], [AlvoMelhoria::Album(x)] if x.faixas.len() == 2), "{alvos:?}");
+    let alvos = alvos_de_melhoria(std::slice::from_ref(&f2));
+    let [AlvoMelhoria::Faixa(f)] = &alvos[..] else { panic!("{alvos:?}") };
+    assert_eq!((f.titulo.as_str(), f.artista_faixa.as_str()), ("Dirty Water", "Tower Of Power"));
+    let p = a.e.melhorar_com_perdas(&alvos[0], "teste", false).unwrap();
+    assert_eq!(p.consulta.as_deref(), Some("Tower Of Power Dirty Water"));
+    let q = a.p(&p.id);
+    let s = std::path::MAIN_SEPARATOR;
+    assert_eq!(q.laudo["substitui_arquivos"], json!([format!("Tower Of Power{s}(1993) T.O.P{s}02 - Dirty Water.flac")]));
+    assert_eq!(q.laudo["qualidade_atual"], json!([false, 0, 0]));
+    a.fim_da_busca();
+    assert!(
+        a.e.candidatos(&p.id).unwrap().iter().any(|c| c.fonte.usuario == "f"),
+        "o 16/44,1 serve: o que existe só parece sem perdas"
+    );
+    // as duas ruins: o álbum inteiro, e o 16/44,1 do "a" também serve
+    a.passar(10.0);
+    let alvos = alvos_de_melhoria(&[f1, f2]);
+    let p2 = a.e.melhorar_com_perdas(&alvos[0], "teste", false).unwrap();
+    assert_eq!(p2.consulta.as_deref(), Some("Tower Of Power T.O.P"));
+    a.fim_da_busca();
+    assert!(a.e.candidatos(&p2.id).unwrap().iter().any(|c| c.fonte.usuario == "a"));
+}

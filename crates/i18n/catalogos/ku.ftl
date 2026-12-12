@@ -3516,6 +3516,14 @@ t-14da8447 = Hemû
 # tr: Te guhdarî dikir, lê ji şeş mehan zêdetir e nehatiye lêdan
 t-e36ee1d7 = Te guhdarî dikir, lê ji şeş mehan zêdetir e nehatiye lêdan
 
+# pt: A esteira está desligada
+# tr: Boriya PC girtî ye
+t-aec9aa37 = Boriya PC girtî ye
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Boriya PC bersiv neda; dîsa biceribîne
+t-a057f85d = Boriya PC bersiv neda; dîsa biceribîne
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} hatin kontrolkirin: hemû bi rastî bê windakirin
 t-581998d4 = { $a0 } hatin kontrolkirin: hemû bi rastî bê windakirin
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } hatin kontrolkirin: hemû bi rastî bê windakirin
 # tr: {a0} hatin kontrolkirin: {a1} FLAC-ên sexte û {a2} gumanbar
 t-1caa78dd = { $a0 } hatin kontrolkirin: { $a1 } FLAC-ên sexte û { $a2 } gumanbar
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
+t-5f7d0da0 = Jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
+
+# pt: Lista copiada: {a0}
+# tr: Lîste hate kopîkirin: {a0}
+t-fa9d666e = Lîste hate kopîkirin: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
 t-fd5ae2ef = Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek ne girêdayî ye
+t-b5f3f334 = Soulseek ne girêdayî ye
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Guhertoyek bi rastî bê windahî ya {a0} tê lêgerîn: ya kevn tenê dema ya nû bigihîje û ji kontrolê derbas bibe diçe (li ekrana Boriya PC bişopîne)
+t-213d6c56 = Guhertoyek bi rastî bê windahî ya { $a0 } tê lêgerîn: ya kevn tenê dema ya nû bigihîje û ji kontrolê derbas bibe diçe (li ekrana Boriya PC bişopîne)
+
+# pt: arquivo
+# tr: pel
+t-0fe3622c = pel
+
+# pt: arquivos
+# tr: pel
+t-61f3db8d = pel
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
+t-038cef45 = { $falta }: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: boriya PC veke û bi Soulseek ve bigirêde
+t-10adb368 = { $falta }: boriya PC veke û bi Soulseek ve bigirêde
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 parzûn ku di bandan de nayê cih hişt hat derxistin
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } deqe
 # tr: Lêgerîn têk çû: {e}
 t-04a15f7c = Lêgerîn têk çû: { $e }
 
-# pt: A esteira está desligada
-# tr: Boriya PC girtî ye
-t-aec9aa37 = Boriya PC girtî ye
-
 # pt: A esteira não ligou: {e}
 # tr: Boriya PC vênebû: {e}
 t-bfc9e9f5 = Boriya PC vênebû: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = audiophile.exe li kêleka sepanê nehat dîtin da ku profîl bimeş
 # tr: Mîheng nehat tomarkirin: {e}
 t-c467f777 = Mîheng nehat tomarkirin: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek ne girêdayî ye
-t-b5f3f334 = Soulseek ne girêdayî ye
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profîla “{nome}” nemeşiya: {e}
 t-0212dc0f = Profîla “{ $nome }” nemeşiya: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
 # pt: a esteira não respondeu
 # tr: boriya PC bersiv neda
 t-6dfa93ef = boriya PC bersiv neda
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
-t-038cef45 = { $falta }: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: boriya PC veke û bi Soulseek ve bigirêde
-t-10adb368 = { $falta }: boriya PC veke û bi Soulseek ve bigirêde
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” hat xwestin: boriya PC digere û dadixe
@@ -5553,6 +5577,10 @@ t-b2415983 = Berga mezin; kontrol dema mişk li ser e xuya dibin
 # tr: Koleksiyon wekî li ser dîskê ye, peldank bi peldank
 t-2f5ef26a = Koleksiyon wekî li ser dîskê ye, peldank bi peldank
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Boriya PC li Soulseek guhertoyek bi rastî bê windahî digere û dema bigihîje û ji kontrolê derbas bibe diguherîne; ya kevn diçe _substituidos
+t-26af83b6 = Boriya PC li Soulseek guhertoyek bi rastî bê windahî digere û dema bigihîje û ji kontrolê derbas bibe diguherîne; ya kevn diçe _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Çarçoveya Windows ya standard li şûna darika ku sepan xêz kiriye
 t-66b6ba3b = Çarçoveya Windows ya standard li şûna darika ku sepan xêz kiriye
@@ -5753,6 +5781,10 @@ t-4039cd54 = Bi serê xwe digere, dadixe, kontrol dike, birêxistin dike û vedi
 # tr: Şiiran li înternetê bigere
 t-0a3fc820 = Şiiran li înternetê bigere
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Li Soulseek bigere û bi destan hilbijêre
+t-264e017e = Li Soulseek bigere û bi destan hilbijêre
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
 t-afe49416 = Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
@@ -5856,6 +5888,10 @@ t-51a065fd = Sepanê li peldanka bernameyên te kopî dike, li Menûya Destpêk�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Profîl tê kopîkirin û sepanên kevn têne xwendin
 t-78dd6ce3 = Profîl tê kopîkirin û sepanên kevn têne xwendin
+
+# pt: Copiar a lista
+# tr: Lîsteyê kopî bike
+t-1e0d9697 = Lîsteyê kopî bike
 
 # pt: Cor da capa
 # tr: Rengê bergê
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Albûmê nîşan bide
 # tr: “Min hez kir” nîşan bide
 t-8723fa51 = “Min hez kir” nîşan bide
 
+# pt: Mostrar todos ({a0})
+# tr: Hemûyan nîşan bide ({a0})
+t-4c8ffd50 = Hemûyan nîşan bide ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Dema Audiophile dîsa vebe diguhere
 t-e2d72128 = Dema Audiophile dîsa vebe diguhere
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Mozaîka li serê her lîsteya lêdanê ya vekirî
 # tr: Navê komputerê
 t-ae30b322 = Navê komputerê
 
+# pt: O que fazer com eles
+# tr: Bi wan re çi bikin
+t-2d5a2469 = Bi wan re çi bikin
+
 # pt: O que forma um álbum
 # tr: Çi albûmekê pêk tîne
 t-8642aa40 = Çi albûmekê pêk tîne
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Peldank li gorî cureyê
 # pt: Pastas que não vão
 # tr: Peldankên ku naçin
 t-722401e2 = Peldankên ku naçin
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Ji Boriya PC hat xwestin: li ekrana Boriya PC binêre
+t-fe67f70d = Ji Boriya PC hat xwestin: li ekrana Boriya PC binêre
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
+t-6d332ca9 = Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
 
 # pt: Pequenas
 # tr: Biçûk
@@ -6661,6 +6713,10 @@ t-881ba71a = Mezinahiya şiiran
 # tr: Mezinahiya nivîsê
 t-54d49e38 = Mezinahiya nivîsê
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Gumanbar jî (bi tevahî {a0})
+t-27ad5b9f = Gumanbar jî (bi tevahî { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Tuşên medyayê, panela dengê û dîmena qulfê
 t-43f992eb = Tuşên medyayê, panela dengê û dîmena qulfê
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Her tişt li vir di cih de derbas dibe û tê tomarkirin.
 # tr: Her tişt bi hev re mezin dibe, li ser pîvana Windows · niha %{a0}
 t-0319af46 = Her tişt bi hev re mezin dibe, li ser pîvana Windows · niha %{ $a0 }
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Her tişt jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
+t-b7efc892 = Her tişt jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
+
 # pt: Título e artista
 # tr: Sernav û hunermend
 t-29653634 = Sernav û hunermend
@@ -6736,6 +6796,10 @@ t-dac4143e = Etîketên ReplayGain bikar tîne da ku her tişt bi heman dengî l
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt an Win bi tuşekê re bikar bîne. Esc betal dike.
 t-53995d09 = Ctrl, Alt an Win bi tuşekê re bikar bîne. Esc betal dike.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Guhertoya bê windahî ya FLAC-ên sexte ({a0})
+t-ae8bc49e = Guhertoya bê windahî ya FLAC-ên sexte ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Guhertoya {a0} · ji nû ve avakirina bi Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Lîsteya xwestinê tiştek dît
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Lîsteya xwestinê: {quanto} ji bo “{termo}”
 t-0d426660 = Lîsteya xwestinê: { $quanto } ji bo “{ $termo }”
-
-# pt: arquivo
-# tr: pel
-t-0fe3622c = pel
-
-# pt: arquivos
-# tr: pel
-t-61f3db8d = pel
 
 # pt: banda exemplo disco exemplo
 # tr: koma nimûne albûma nimûne

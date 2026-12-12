@@ -3516,6 +3516,14 @@ t-14da8447 = Всички
 # tr: Слушахте го, но не е пускан от повече от шест месеца
 t-e36ee1d7 = Слушахте го, но не е пускан от повече от шест месеца
 
+# pt: A esteira está desligada
+# tr: Конвейерът е изключен
+t-aec9aa37 = Конвейерът е изключен
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Конвейерът не отговори; опитайте отново
+t-a057f85d = Конвейерът не отговори; опитайте отново
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Проверени {a0}: всички наистина без загуби
 t-581998d4 = Проверени { $a0 }: всички наистина без загуби
@@ -3524,9 +3532,41 @@ t-581998d4 = Проверени { $a0 }: всички наистина без з
 # tr: Проверени {a0}: фалшиви FLAC {a1}, съмнителни {a2}
 t-1caa78dd = Проверени { $a0 }: фалшиви FLAC { $a1 }, съмнителни { $a2 }
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Вече е поискано от конвейера: следете на екрана Конвейер
+t-5f7d0da0 = Вече е поискано от конвейера: следете на екрана Конвейер
+
+# pt: Lista copiada: {a0}
+# tr: Списъкът е копиран: {a0}
+t-fa9d666e = Списъкът е копиран: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: В колекцията няма музика без загуби за проверка
 t-fd5ae2ef = В колекцията няма музика без загуби за проверка
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek не е свързан
+t-b5f3f334 = Soulseek не е свързан
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Търсене на наистина безкомпресионна версия на {a0}: старата си отива едва когато новата пристигне и мине проверката (следете на екрана Конвейер)
+t-213d6c56 = Търсене на наистина безкомпресионна версия на { $a0 }: старата си отива едва когато новата пристигне и мине проверката (следете на екрана Конвейер)
+
+# pt: arquivo
+# tr: файл
+t-0fe3622c = файл
+
+# pt: arquivos
+# tr: файла
+t-61f3db8d = файла
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: отваря се търсенето в Soulseek, за да изберете
+t-038cef45 = { $falta }: отваря се търсенето в Soulseek, за да изберете
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: включете конвейера и се свържете със Soulseek
+t-10adb368 = { $falta }: включете конвейера и се свържете със Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 филтър, който не се побира в ленти, е оставен извън
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } минути
 # tr: Търсенето не успя: {e}
 t-04a15f7c = Търсенето не успя: { $e }
 
-# pt: A esteira está desligada
-# tr: Конвейерът е изключен
-t-aec9aa37 = Конвейерът е изключен
-
 # pt: A esteira não ligou: {e}
 # tr: Конвейерът не се включи: {e}
 t-bfc9e9f5 = Конвейерът не се включи: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Не намерих audiophile.exe до приложението, �
 # tr: Настройките не се записаха: {e}
 t-c467f777 = Настройките не се записаха: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek не е свързан
-t-b5f3f334 = Soulseek не е свързан
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Профилът „{nome}“ не се изпълни: {e}
 t-0212dc0f = Профилът „{ $nome }“ не се изпълни: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Отива в wishlist: конвейерът опитва отно�
 # pt: a esteira não respondeu
 # tr: конвейерът не отговори
 t-6dfa93ef = конвейерът не отговори
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: отваря се търсенето в Soulseek, за да изберете
-t-038cef45 = { $falta }: отваря се търсенето в Soulseek, за да изберете
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: включете конвейера и се свържете със Soulseek
-t-10adb368 = { $falta }: включете конвейера и се свържете със Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: „{titulo}“ е заявен: конвейерът търси и изтегля
@@ -5553,6 +5577,10 @@ t-b2415983 = Голямата корица; контролите се появя
 # tr: Колекцията, както е на диска, папка по папка
 t-2f5ef26a = Колекцията, както е на диска, папка по папка
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Конвейерът търси в Soulseek наистина безкомпресионна версия и я сменя, когато пристигне и мине проверката; старата отива в _substituidos
+t-26af83b6 = Конвейерът търси в Soulseek наистина безкомпресионна версия и я сменя, когато пристигне и мине проверката; старата отива в _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Стандартната рамка на Windows вместо лентата, начертана от приложението
 t-66b6ba3b = Стандартната рамка на Windows вместо лентата, начертана от приложението
@@ -5753,6 +5781,10 @@ t-4039cd54 = Търси, изтегля, проверява, подрежда и
 # tr: Търси текстове в интернет
 t-0a3fc820 = Търси текстове в интернет
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Търсене в Soulseek и избор на ръка
+t-264e017e = Търсене в Soulseek и избор на ръка
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Всяка папка е албум: добре за колекции с разбъркани тагове
 t-afe49416 = Всяка папка е албум: добре за колекции с разбъркани тагове
@@ -5856,6 +5888,10 @@ t-51a065fd = Копира приложението в папката ви с п�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Копира се профилът и се четат старите приложения
 t-78dd6ce3 = Копира се профилът и се четат старите приложения
+
+# pt: Copiar a lista
+# tr: Копирай списъка
+t-1e0d9697 = Копирай списъка
 
 # pt: Cor da capa
 # tr: Цвят от корицата
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Показване на албума
 # tr: Показване на любимите
 t-8723fa51 = Показване на любимите
 
+# pt: Mostrar todos ({a0})
+# tr: Покажи всички ({a0})
+t-4c8ffd50 = Покажи всички ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Променя се при повторно отваряне на Audiophile
 t-e2d72128 = Променя се при повторно отваряне на Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Мозайката най-горе във всеки отворен
 # tr: Името на компютъра
 t-ae30b322 = Името на компютъра
 
+# pt: O que fazer com eles
+# tr: Какво да се прави с тях
+t-2d5a2469 = Какво да се прави с тях
+
 # pt: O que forma um álbum
 # tr: Какво образува албум
 t-8642aa40 = Какво образува албум
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Папки по жанр
 # pt: Pastas que não vão
 # tr: Папки, които не отиват
 t-722401e2 = Папки, които не отиват
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Поискано от конвейера: вижте екрана Конвейер
+t-fe67f70d = Поискано от конвейера: вижте екрана Конвейер
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Поискай от конвейера наистина безкомпресионна версия
+t-6d332ca9 = Поискай от конвейера наистина безкомпресионна версия
 
 # pt: Pequenas
 # tr: Малки
@@ -6661,6 +6713,10 @@ t-881ba71a = Размер на текста
 # tr: Размер на текста
 t-54d49e38 = Размер на текста
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: И подозрителните (общо {a0})
+t-27ad5b9f = И подозрителните (общо { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Медийни клавиши, панел за звука и заключен екран
 t-43f992eb = Медийни клавиши, панел за звука и заключен екран
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Всичко тук важи веднага и се запазва.
 # tr: Всичко расте заедно, над мащаба на Windows · сега {a0}%
 t-0319af46 = Всичко расте заедно, над мащаба на Windows · сега { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Всичко вече е поискано от конвейера: следете на екрана Конвейер
+t-b7efc892 = Всичко вече е поискано от конвейера: следете на екрана Конвейер
+
 # pt: Título e artista
 # tr: Заглавие и изпълнител
 t-29653634 = Заглавие и изпълнител
@@ -6736,6 +6796,10 @@ t-dac4143e = Използва таговете на ReplayGain, за да пус
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Използвайте Ctrl, Alt или Win заедно с клавиш. Esc отказва.
 t-53995d09 = Използвайте Ctrl, Alt или Win заедно с клавиш. Esc отказва.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Безкомпресионна версия на фалшивите FLAC ({a0})
+t-ae8bc49e = Безкомпресионна версия на фалшивите FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Версия {a0} · наново изградено на Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Списъкът с желания намери нещо
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Списък с желания: {quanto} за “{termo}”
 t-0d426660 = Списък с желания: { $quanto } за “{ $termo }”
-
-# pt: arquivo
-# tr: файл
-t-0fe3622c = файл
-
-# pt: arquivos
-# tr: файла
-t-61f3db8d = файла
 
 # pt: banda exemplo disco exemplo
 # tr: примерна група примерен диск

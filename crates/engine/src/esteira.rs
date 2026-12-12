@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use core_model::Event;
 use core_pipeline::busca::Tipo;
-use core_pipeline::esteira::{Ajustes, Controle, Esteira, PedidoDeBusca, album_da_pasta};
+use core_pipeline::esteira::{Ajustes, Controle, Esteira, PedidoDeBusca, album_da_pasta, alvos_de_melhoria};
 use core_pipeline::ja_tenho::{self, Entrada, JaTenho};
 use core_pipeline::pedidos::{Evento, Pedido, Pedidos};
 use core_store::Banco;
@@ -40,6 +40,9 @@ pub enum Comando {
     Melhorar(PathBuf, Option<String>, bool),
     /// Pede as faixas que faltam num álbum da coleção (pelo MusicBrainz).
     CompletarAlbum(PathBuf, Option<String>),
+    /// Versão sem perdas de verdade para os arquivos que a conferência de qualidade achou com perdas (FLAC
+    /// falso ou suspeito): o álbum inteiro quando todas as faixas dele estão na lista, senão faixa por faixa.
+    MelhorarComPerdas(Vec<PathBuf>, bool),
     /// Uma rodada da curadoria agora (`true`: o usuário confirmou a remoção retida). R4.7.
     Curar(bool),
     /// Grava as revisões de metadados aprovadas (índices) e descarta as outras (R4.8).
@@ -297,6 +300,14 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                         }
                     }
                     None => warn!("esteira: versão melhor: sem faixas legíveis em {}", pasta.display()),
+                }
+                None
+            }
+            Some(Comando::MelhorarComPerdas(arquivos, wishlist)) => {
+                for alvo in alvos_de_melhoria(&arquivos) {
+                    if let Err(err) = e.melhorar_com_perdas(&alvo, "qualidade", wishlist) {
+                        warn!("esteira: versão sem perdas: {err}");
+                    }
                 }
                 None
             }

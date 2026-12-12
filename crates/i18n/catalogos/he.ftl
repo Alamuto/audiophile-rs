@@ -3516,6 +3516,14 @@ t-14da8447 = הכול
 # tr: הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 t-e36ee1d7 = הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 
+# pt: A esteira está desligada
+# tr: פס הייצור כבוי
+t-aec9aa37 = פס הייצור כבוי
+
+# pt: A esteira não respondeu; tente de novo
+# tr: פס הייצור לא הגיב; נסו שוב
+t-a057f85d = פס הייצור לא הגיב; נסו שוב
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: נבדקו {a0}: כולם באמת ללא אובדן
 t-581998d4 = נבדקו { $a0 }: כולם באמת ללא אובדן
@@ -3524,9 +3532,41 @@ t-581998d4 = נבדקו { $a0 }: כולם באמת ללא אובדן
 # tr: נבדקו {a0}: FLAC מזויפים {a1}, חשודים {a2}
 t-1caa78dd = נבדקו { $a0 }: FLAC מזויפים { $a1 }, חשודים { $a2 }
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
+t-5f7d0da0 = כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
+
+# pt: Lista copiada: {a0}
+# tr: הרשימה הועתקה: {a0}
+t-fa9d666e = הרשימה הועתקה: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: אין באוסף מוזיקה ללא אובדן לבדיקה
 t-fd5ae2ef = אין באוסף מוזיקה ללא אובדן לבדיקה
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek לא מחובר
+t-b5f3f334 = Soulseek לא מחובר
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: מחפש גרסה ללא אובדן אמיתית של {a0}: הישנה יוצאת רק כשהחדשה מגיעה ועוברת את הבדיקה (אפשר לעקוב במסך פס הייצור)
+t-213d6c56 = מחפש גרסה ללא אובדן אמיתית של { $a0 }: הישנה יוצאת רק כשהחדשה מגיעה ועוברת את הבדיקה (אפשר לעקוב במסך פס הייצור)
+
+# pt: arquivo
+# tr: קובץ
+t-0fe3622c = קובץ
+
+# pt: arquivos
+# tr: קבצים
+t-61f3db8d = קבצים
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: פותח את החיפוש ב-Soulseek כדי שתבחרו
+t-038cef45 = { $falta }: פותח את החיפוש ב-Soulseek כדי שתבחרו
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: הפעילו את פס הייצור והתחברו ל-Soulseek
+t-10adb368 = { $falta }: הפעילו את פס הייצור והתחברו ל-Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; מסנן אחד שלא מתאים ללהקות נשאר בחוץ
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } דקות
 # tr: החיפוש נכשל: {e}
 t-04a15f7c = החיפוש נכשל: { $e }
 
-# pt: A esteira está desligada
-# tr: פס הייצור כבוי
-t-aec9aa37 = פס הייצור כבוי
-
 # pt: A esteira não ligou: {e}
 # tr: פס הייצור לא הופעל: {e}
 t-bfc9e9f5 = פס הייצור לא הופעל: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = לא נמצא audiophile.exe ליד האפליקציה להרצת �
 # tr: ההגדרות לא נשמרו: {e}
 t-c467f777 = ההגדרות לא נשמרו: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek לא מחובר
-t-b5f3f334 = Soulseek לא מחובר
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: הפרופיל “{nome}” לא רץ: {e}
 t-0212dc0f = הפרופיל “{ $nome }” לא רץ: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = עובר לרשימת המשאלות: פס הייצור מנסה ש
 # pt: a esteira não respondeu
 # tr: פס הייצור לא הגיב
 t-6dfa93ef = פס הייצור לא הגיב
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: פותח את החיפוש ב-Soulseek כדי שתבחרו
-t-038cef45 = { $falta }: פותח את החיפוש ב-Soulseek כדי שתבחרו
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: הפעילו את פס הייצור והתחברו ל-Soulseek
-t-10adb368 = { $falta }: הפעילו את פס הייצור והתחברו ל-Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” התבקש: פס הייצור מחפש ומוריד
@@ -5553,6 +5577,10 @@ t-b2415983 = העטיפה הגדולה; הפקדים מופיעים כשהעכב
 # tr: האוסף כפי שהוא בדיסק, תיקייה אחר תיקייה
 t-2f5ef26a = האוסף כפי שהוא בדיסק, תיקייה אחר תיקייה
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: פס הייצור מחפש ב-Soulseek גרסה ללא אובדן אמיתית ומחליף כשהיא מגיעה ועוברת את הבדיקה; הישנה עוברת ל-_substituidos
+t-26af83b6 = פס הייצור מחפש ב-Soulseek גרסה ללא אובדן אמיתית ומחליף כשהיא מגיעה ועוברת את הבדיקה; הישנה עוברת ל-_substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: המסגרת הרגילה של Windows במקום הסרגל שהאפליקציה מציירת
 t-66b6ba3b = המסגרת הרגילה של Windows במקום הסרגל שהאפליקציה מציירת
@@ -5753,6 +5781,10 @@ t-4039cd54 = מחפש, מוריד, בודק, מארגן וממיר מעצמו
 # tr: חיפוש מילים באינטרנט
 t-0a3fc820 = חיפוש מילים באינטרנט
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: חיפוש ב-Soulseek ובחירה ידנית
+t-264e017e = חיפוש ב-Soulseek ובחירה ידנית
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
 t-afe49416 = כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
@@ -5856,6 +5888,10 @@ t-51a065fd = מעתיק את האפליקציה לתיקיית התוכנות ש
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: מעתיק את הפרופיל וקורא את האפליקציות הישנות
 t-78dd6ce3 = מעתיק את הפרופיל וקורא את האפליקציות הישנות
+
+# pt: Copiar a lista
+# tr: העתקת הרשימה
+t-1e0d9697 = העתקת הרשימה
 
 # pt: Cor da capa
 # tr: צבע העטיפה
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = הצגת האלבום
 # tr: הצגת ה"אהבתי"
 t-8723fa51 = הצגת ה"אהבתי"
 
+# pt: Mostrar todos ({a0})
+# tr: הצג הכול ({a0})
+t-4c8ffd50 = הצג הכול ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: משתנה בפתיחה מחדש של Audiophile
 t-e2d72128 = משתנה בפתיחה מחדש של Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = הפסיפס בראש כל פלייליסט פתוח
 # tr: שם המחשב
 t-ae30b322 = שם המחשב
 
+# pt: O que fazer com eles
+# tr: מה לעשות איתם
+t-2d5a2469 = מה לעשות איתם
+
 # pt: O que forma um álbum
 # tr: מה יוצר אלבום
 t-8642aa40 = מה יוצר אלבום
@@ -6464,6 +6508,14 @@ t-11fe9d9a = תיקיות לפי ז'אנר
 # pt: Pastas que não vão
 # tr: תיקיות שלא נשלחות
 t-722401e2 = תיקיות שלא נשלחות
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: התבקש מפס הייצור: ראו במסך פס הייצור
+t-fe67f70d = התבקש מפס הייצור: ראו במסך פס הייצור
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: לבקש מפס הייצור גרסה ללא אובדן אמיתית
+t-6d332ca9 = לבקש מפס הייצור גרסה ללא אובדן אמיתית
 
 # pt: Pequenas
 # tr: קטנים
@@ -6661,6 +6713,10 @@ t-881ba71a = גודל המילים
 # tr: גודל הטקסט
 t-54d49e38 = גודל הטקסט
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: גם החשודים ({a0} בסך הכול)
+t-27ad5b9f = גם החשודים ({ $a0 } בסך הכול)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: מקשי מדיה, חלונית עוצמת הקול ומסך הנעילה
 t-43f992eb = מקשי מדיה, חלונית עוצמת הקול ומסך הנעילה
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = כל מה שכאן חל מיד ונשמר.
 # tr: הכול גדל יחד, מעל קנה המידה של Windows · כעת {a0}%
 t-0319af46 = הכול גדל יחד, מעל קנה המידה של Windows · כעת { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
+t-b7efc892 = הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
+
 # pt: Título e artista
 # tr: שם ואמן
 t-29653634 = שם ואמן
@@ -6736,6 +6796,10 @@ t-dac4143e = משתמש בתגיות ReplayGain כדי להשמיע הכול ב�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: השתמשו ב-Ctrl, Alt או Win יחד עם מקש. Esc מבטל.
 t-53995d09 = השתמשו ב-Ctrl, Alt או Win יחד עם מקש. Esc מבטל.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: גרסה ללא אובדן של קובצי ה-FLAC המזויפים ({a0})
+t-ae8bc49e = גרסה ללא אובדן של קובצי ה-FLAC המזויפים ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: גרסה {a0} · בנייה מחדש ב-Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Wishlist מצאה משהו
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist: {quanto} עבור “{termo}”
 t-0d426660 = Wishlist: { $quanto } עבור “{ $termo }”
-
-# pt: arquivo
-# tr: קובץ
-t-0fe3622c = קובץ
-
-# pt: arquivos
-# tr: קבצים
-t-61f3db8d = קבצים
 
 # pt: banda exemplo disco exemplo
 # tr: להקה לדוגמה אלבום לדוגמה

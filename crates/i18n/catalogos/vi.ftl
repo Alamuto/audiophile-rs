@@ -3516,6 +3516,14 @@ t-14da8447 = Tất cả
 # tr: Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 t-e36ee1d7 = Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 
+# pt: A esteira está desligada
+# tr: Pipeline đang tắt
+t-aec9aa37 = Pipeline đang tắt
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Pipeline không phản hồi; hãy thử lại
+t-a057f85d = Pipeline không phản hồi; hãy thử lại
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Đã kiểm tra {a0}: tất cả thật sự lossless
 t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
@@ -3524,9 +3532,41 @@ t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
 # tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
 t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
+t-5f7d0da0 = Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
+
+# pt: Lista copiada: {a0}
+# tr: Đã sao chép danh sách: {a0}
+t-fa9d666e = Đã sao chép danh sách: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Bộ sưu tập không có nhạc lossless để kiểm tra
 t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek chưa được kết nối
+t-b5f3f334 = Soulseek chưa được kết nối
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Đang tìm bản lossless thật của {a0}: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
+t-213d6c56 = Đang tìm bản lossless thật của { $a0 }: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
+
+# pt: arquivo
+# tr: tệp
+t-0fe3622c = tệp
+
+# pt: arquivos
+# tr: tệp
+t-61f3db8d = tệp
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: đang mở tìm kiếm Soulseek để bạn chọn
+t-038cef45 = { $falta }: đang mở tìm kiếm Soulseek để bạn chọn
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
+t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 bộ lọc không phù hợp với các dải tần nên bị bỏ qua
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } phút
 # tr: Tìm kiếm thất bại: {e}
 t-04a15f7c = Tìm kiếm thất bại: { $e }
 
-# pt: A esteira está desligada
-# tr: Pipeline đang tắt
-t-aec9aa37 = Pipeline đang tắt
-
 # pt: A esteira não ligou: {e}
 # tr: Pipeline không bật được: {e}
 t-bfc9e9f5 = Pipeline không bật được: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Không tìm thấy audiophile.exe cạnh ứng dụng để chạy 
 # tr: Không lưu được cài đặt: {e}
 t-c467f777 = Không lưu được cài đặt: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek chưa được kết nối
-t-b5f3f334 = Soulseek chưa được kết nối
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Hồ sơ “{nome}” không chạy được: {e}
 t-0212dc0f = Hồ sơ “{ $nome }” không chạy được: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 # pt: a esteira não respondeu
 # tr: pipeline không phản hồi
 t-6dfa93ef = pipeline không phản hồi
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: đang mở tìm kiếm Soulseek để bạn chọn
-t-038cef45 = { $falta }: đang mở tìm kiếm Soulseek để bạn chọn
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
-t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: Đã yêu cầu “{titulo}”: pipeline tìm và tải về
@@ -5553,6 +5577,10 @@ t-b2415983 = Ảnh bìa lớn; các nút điều khiển hiện ra khi rê chu�
 # tr: Bộ sưu tập đúng như trên ổ đĩa, từng thư mục một
 t-2f5ef26a = Bộ sưu tập đúng như trên ổ đĩa, từng thư mục một
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Pipeline tìm trên Soulseek một bản lossless thật và thay vào khi nó về và qua kiểm tra; bản cũ chuyển vào _substituidos
+t-26af83b6 = Pipeline tìm trên Soulseek một bản lossless thật và thay vào khi nó về và qua kiểm tra; bản cũ chuyển vào _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Khung chuẩn của Windows thay cho thanh do ứng dụng vẽ
 t-66b6ba3b = Khung chuẩn của Windows thay cho thanh do ứng dụng vẽ
@@ -5753,6 +5781,10 @@ t-4039cd54 = Tự tìm, tải, kiểm tra, sắp xếp và chuyển đổi
 # tr: Tìm lời bài hát trên internet
 t-0a3fc820 = Tìm lời bài hát trên internet
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Tìm trên Soulseek và tự chọn
+t-264e017e = Tìm trên Soulseek và tự chọn
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
 t-afe49416 = Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
@@ -5856,6 +5888,10 @@ t-51a065fd = Sao chép ứng dụng vào thư mục chương trình của bạn,
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Đang sao chép hồ sơ và đọc các ứng dụng cũ
 t-78dd6ce3 = Đang sao chép hồ sơ và đọc các ứng dụng cũ
+
+# pt: Copiar a lista
+# tr: Sao chép danh sách
+t-1e0d9697 = Sao chép danh sách
 
 # pt: Cor da capa
 # tr: Màu ảnh bìa
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Hiện album
 # tr: Hiện mục yêu thích
 t-8723fa51 = Hiện mục yêu thích
 
+# pt: Mostrar todos ({a0})
+# tr: Hiện tất cả ({a0})
+t-4c8ffd50 = Hiện tất cả ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Thay đổi khi mở lại Audiophile
 t-e2d72128 = Thay đổi khi mở lại Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Ảnh ghép ở đầu mỗi playlist đang mở
 # tr: Tên của máy tính
 t-ae30b322 = Tên của máy tính
 
+# pt: O que fazer com eles
+# tr: Làm gì với chúng
+t-2d5a2469 = Làm gì với chúng
+
 # pt: O que forma um álbum
 # tr: Điều gì tạo nên một album
 t-8642aa40 = Điều gì tạo nên một album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Thư mục theo thể loại
 # pt: Pastas que não vão
 # tr: Thư mục không được gửi
 t-722401e2 = Thư mục không được gửi
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Đã yêu cầu pipeline: xem ở màn hình Pipeline
+t-fe67f70d = Đã yêu cầu pipeline: xem ở màn hình Pipeline
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Yêu cầu pipeline một bản lossless thật
+t-6d332ca9 = Yêu cầu pipeline một bản lossless thật
 
 # pt: Pequenas
 # tr: Nhỏ
@@ -6661,6 +6713,10 @@ t-881ba71a = Cỡ chữ lời bài hát
 # tr: Cỡ chữ
 t-54d49e38 = Cỡ chữ
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Cả những tệp đáng ngờ (tổng {a0})
+t-27ad5b9f = Cả những tệp đáng ngờ (tổng { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Phím media, bảng âm lượng và màn hình khóa
 t-43f992eb = Phím media, bảng âm lượng và màn hình khóa
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Mọi thứ ở đây có hiệu lực ngay và được lưu lại
 # tr: Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện {a0}%
 t-0319af46 = Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
+t-b7efc892 = Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
+
 # pt: Título e artista
 # tr: Tiêu đề và nghệ sĩ
 t-29653634 = Tiêu đề và nghệ sĩ
@@ -6736,6 +6796,10 @@ t-dac4143e = Dùng thẻ ReplayGain để phát mọi thứ ở cùng âm lượ
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Dùng Ctrl, Alt hoặc Win cùng với một phím. Esc để hủy.
 t-53995d09 = Dùng Ctrl, Alt hoặc Win cùng với một phím. Esc để hủy.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Bản lossless của các FLAC giả ({a0})
+t-ae8bc49e = Bản lossless của các FLAC giả ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Phiên bản {a0} · bản dựng lại bằng Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Danh sách mong muốn tìm được gì đó
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Danh sách mong muốn: {quanto} cho “{termo}”
 t-0d426660 = Danh sách mong muốn: { $quanto } cho “{ $termo }”
-
-# pt: arquivo
-# tr: tệp
-t-0fe3622c = tệp
-
-# pt: arquivos
-# tr: tệp
-t-61f3db8d = tệp
 
 # pt: banda exemplo disco exemplo
 # tr: ban nhạc mẫu album mẫu

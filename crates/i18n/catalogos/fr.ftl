@@ -3516,6 +3516,14 @@ t-14da8447 = Tout
 # tr: Vous l'écoutiez, mais cela fait plus de six mois qu'il n'a pas été lu
 t-e36ee1d7 = Vous l'écoutiez, mais cela fait plus de six mois qu'il n'a pas été lu
 
+# pt: A esteira está desligada
+# tr: Le pipeline est désactivé
+t-aec9aa37 = Le pipeline est désactivé
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Le pipeline n'a pas répondu ; réessayez
+t-a057f85d = Le pipeline n'a pas répondu ; réessayez
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} vérifiés : tous vraiment sans perte
 t-581998d4 = { $a0 } vérifiés : tous vraiment sans perte
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } vérifiés : tous vraiment sans perte
 # tr: {a0} vérifiés : {a1} faux FLAC et {a2} suspects
 t-1caa78dd = { $a0 } vérifiés : { $a1 } faux FLAC et { $a2 } suspects
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Déjà demandé au pipeline : à suivre dans l'écran Pipeline
+t-5f7d0da0 = Déjà demandé au pipeline : à suivre dans l'écran Pipeline
+
+# pt: Lista copiada: {a0}
+# tr: Liste copiée : {a0}
+t-fa9d666e = Liste copiée : { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Il n'y a pas de musique sans perte à vérifier dans la collection
 t-fd5ae2ef = Il n'y a pas de musique sans perte à vérifier dans la collection
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek n'est pas connecté
+t-b5f3f334 = Soulseek n'est pas connecté
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Recherche d'une version vraiment sans perte de {a0} : l'ancienne ne part que quand la nouvelle arrive et passe la vérification (à suivre dans l'écran Pipeline)
+t-213d6c56 = Recherche d'une version vraiment sans perte de { $a0 } : l'ancienne ne part que quand la nouvelle arrive et passe la vérification (à suivre dans l'écran Pipeline)
+
+# pt: arquivo
+# tr: fichier
+t-0fe3622c = fichier
+
+# pt: arquivos
+# tr: fichiers
+t-61f3db8d = fichiers
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta} : ouverture de la recherche Soulseek pour que vous choisissiez
+t-038cef45 = { $falta } : ouverture de la recherche Soulseek pour que vous choisissiez
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta} : activez le pipeline et connectez-vous à Soulseek
+t-10adb368 = { $falta } : activez le pipeline et connectez-vous à Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtre qui ne tient pas dans les bandes a été écarté
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } minutes
 # tr: La recherche a échoué : {e}
 t-04a15f7c = La recherche a échoué : { $e }
 
-# pt: A esteira está desligada
-# tr: Le pipeline est désactivé
-t-aec9aa37 = Le pipeline est désactivé
-
 # pt: A esteira não ligou: {e}
 # tr: Le pipeline n'a pas démarré : {e}
 t-bfc9e9f5 = Le pipeline n'a pas démarré : { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = audiophile.exe introuvable à côté de l'app pour exécuter le pro
 # tr: La configuration n'a pas été enregistrée : {e}
 t-c467f777 = La configuration n'a pas été enregistrée : { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek n'est pas connecté
-t-b5f3f334 = Soulseek n'est pas connecté
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Le profil « {nome} » ne s'est pas exécuté : {e}
 t-0212dc0f = Le profil « { $nome } » ne s'est pas exécuté : { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Va dans la wishlist : le pipeline réessaie de temps en temps
 # pt: a esteira não respondeu
 # tr: le pipeline n'a pas répondu
 t-6dfa93ef = le pipeline n'a pas répondu
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta} : ouverture de la recherche Soulseek pour que vous choisissiez
-t-038cef45 = { $falta } : ouverture de la recherche Soulseek pour que vous choisissiez
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta} : activez le pipeline et connectez-vous à Soulseek
-t-10adb368 = { $falta } : activez le pipeline et connectez-vous à Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: « {titulo} » demandé : le pipeline cherche et télécharge
@@ -5553,6 +5577,10 @@ t-b2415983 = La grande pochette ; les commandes apparaissent quand la souris la 
 # tr: La collection telle qu'elle est sur le disque, dossier par dossier
 t-2f5ef26a = La collection telle qu'elle est sur le disque, dossier par dossier
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Le pipeline cherche sur Soulseek une version vraiment sans perte et la remplace quand elle arrive et passe la vérification ; l'ancienne va dans _substituidos
+t-26af83b6 = Le pipeline cherche sur Soulseek une version vraiment sans perte et la remplace quand elle arrive et passe la vérification ; l'ancienne va dans _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Le cadre standard de Windows à la place de la barre dessinée par l'app
 t-66b6ba3b = Le cadre standard de Windows à la place de la barre dessinée par l'app
@@ -5753,6 +5781,10 @@ t-4039cd54 = Cherche, télécharge, vérifie, organise et convertit tout seul
 # tr: Chercher les paroles sur internet
 t-0a3fc820 = Chercher les paroles sur internet
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Chercher sur Soulseek et choisir à la main
+t-264e017e = Chercher sur Soulseek et choisir à la main
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Chaque dossier est un album : pratique pour les collections aux tags désordonnés
 t-afe49416 = Chaque dossier est un album : pratique pour les collections aux tags désordonnés
@@ -5856,6 +5888,10 @@ t-51a065fd = Copie l'app dans votre dossier de programmes, l'ajoute au menu Dém
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Copie du profil et lecture des anciennes apps
 t-78dd6ce3 = Copie du profil et lecture des anciennes apps
+
+# pt: Copiar a lista
+# tr: Copier la liste
+t-1e0d9697 = Copier la liste
 
 # pt: Cor da capa
 # tr: Couleur de la pochette
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Afficher l'album
 # tr: Afficher les « aimés »
 t-8723fa51 = Afficher les « aimés »
 
+# pt: Mostrar todos ({a0})
+# tr: Tout afficher ({a0})
+t-4c8ffd50 = Tout afficher ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Change à la réouverture d'Audiophile
 t-e2d72128 = Change à la réouverture d'Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = La mosaïque en haut de chaque playlist ouverte
 # tr: Le nom de l'ordinateur
 t-ae30b322 = Le nom de l'ordinateur
 
+# pt: O que fazer com eles
+# tr: Que faire avec eux
+t-2d5a2469 = Que faire avec eux
+
 # pt: O que forma um álbum
 # tr: Ce qui forme un album
 t-8642aa40 = Ce qui forme un album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Dossiers par genre
 # pt: Pastas que não vão
 # tr: Dossiers qui ne partent pas
 t-722401e2 = Dossiers qui ne partent pas
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Demandé au pipeline : voir dans l'écran Pipeline
+t-fe67f70d = Demandé au pipeline : voir dans l'écran Pipeline
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Demander au pipeline une version vraiment sans perte
+t-6d332ca9 = Demander au pipeline une version vraiment sans perte
 
 # pt: Pequenas
 # tr: Petites
@@ -6661,6 +6713,10 @@ t-881ba71a = Taille des paroles
 # tr: Taille du texte
 t-54d49e38 = Taille du texte
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Les suspects aussi ({a0} en tout)
+t-27ad5b9f = Les suspects aussi ({ $a0 } en tout)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Touches multimédia, panneau de volume et écran de verrouillage
 t-43f992eb = Touches multimédia, panneau de volume et écran de verrouillage
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Tout ici s'applique aussitôt et est enregistré.
 # tr: Tout grandit ensemble, en plus de la mise à l'échelle de Windows · actuellement {a0} %
 t-0319af46 = Tout grandit ensemble, en plus de la mise à l'échelle de Windows · actuellement { $a0 } %
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Tout a déjà été demandé au pipeline : à suivre dans l'écran Pipeline
+t-b7efc892 = Tout a déjà été demandé au pipeline : à suivre dans l'écran Pipeline
+
 # pt: Título e artista
 # tr: Titre et artiste
 t-29653634 = Titre et artiste
@@ -6736,6 +6796,10 @@ t-dac4143e = Utilise les tags ReplayGain pour tout lire au même volume. Par alb
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Utilisez Ctrl, Alt ou Win avec une touche. Esc annule.
 t-53995d09 = Utilisez Ctrl, Alt ou Win avec une touche. Esc annule.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Version sans perte des faux FLAC ({a0})
+t-ae8bc49e = Version sans perte des faux FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · reconstruction en Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = La wishlist a trouvé quelque chose
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist : {quanto} pour « {termo} »
 t-0d426660 = Wishlist : { $quanto } pour « { $termo } »
-
-# pt: arquivo
-# tr: fichier
-t-0fe3622c = fichier
-
-# pt: arquivos
-# tr: fichiers
-t-61f3db8d = fichiers
 
 # pt: banda exemplo disco exemplo
 # tr: groupe exemple disque exemple

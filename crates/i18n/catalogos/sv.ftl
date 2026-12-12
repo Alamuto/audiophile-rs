@@ -3516,6 +3516,14 @@ t-14da8447 = Allt
 # tr: Du brukade lyssna, men den har inte spelats på över sex månader
 t-e36ee1d7 = Du brukade lyssna, men den har inte spelats på över sex månader
 
+# pt: A esteira está desligada
+# tr: Pipelinen är av
+t-aec9aa37 = Pipelinen är av
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Pipelinen svarade inte; försök igen
+t-a057f85d = Pipelinen svarade inte; försök igen
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} kontrollerade: alla verkligen förlustfria
 t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
 # tr: {a0} kontrollerade: {a1} falska FLAC och {a2} misstänkta
 t-1caa78dd = { $a0 } kontrollerade: { $a1 } falska FLAC och { $a2 } misstänkta
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Redan begärd från pipelinen: följ det i Pipeline-vyn
+t-5f7d0da0 = Redan begärd från pipelinen: följ det i Pipeline-vyn
+
+# pt: Lista copiada: {a0}
+# tr: Listan kopierad: {a0}
+t-fa9d666e = Listan kopierad: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Det finns ingen förlustfri musik i samlingen att kontrollera
 t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek är inte anslutet
+t-b5f3f334 = Soulseek är inte anslutet
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Letar efter en verkligt förlustfri version av {a0}: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
+t-213d6c56 = Letar efter en verkligt förlustfri version av { $a0 }: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
+
+# pt: arquivo
+# tr: fil
+t-0fe3622c = fil
+
+# pt: arquivos
+# tr: filer
+t-61f3db8d = filer
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: öppnar Soulseek-sökningen så att du kan välja
+t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: slå på pipelinen och anslut till Soulseek
+t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filter som inte ryms i band lämnades utanför
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } minuter
 # tr: Sökningen misslyckades: {e}
 t-04a15f7c = Sökningen misslyckades: { $e }
 
-# pt: A esteira está desligada
-# tr: Pipelinen är av
-t-aec9aa37 = Pipelinen är av
-
 # pt: A esteira não ligou: {e}
 # tr: Pipelinen startade inte: {e}
 t-bfc9e9f5 = Pipelinen startade inte: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Hittade inte audiophile.exe bredvid appen för att köra profilen
 # tr: Det gick inte att spara inställningarna: {e}
 t-c467f777 = Det gick inte att spara inställningarna: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek är inte anslutet
-t-b5f3f334 = Soulseek är inte anslutet
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profilen ”{nome}” kördes inte: {e}
 t-0212dc0f = Profilen ”{ $nome }” kördes inte: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
 # pt: a esteira não respondeu
 # tr: pipelinen svarade inte
 t-6dfa93ef = pipelinen svarade inte
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: öppnar Soulseek-sökningen så att du kan välja
-t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: slå på pipelinen och anslut till Soulseek
-t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: ”{titulo}” begärd: pipelinen söker och hämtar
@@ -5553,6 +5577,10 @@ t-b2415983 = Stort omslag; kontrollerna visas när musen är över det
 # tr: Samlingen som den ligger på disken, mapp för mapp
 t-2f5ef26a = Samlingen som den ligger på disken, mapp för mapp
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Pipelinen söker på Soulseek efter en verkligt förlustfri version och byter när den kommit och klarat kontrollen; den gamla flyttas till _substituidos
+t-26af83b6 = Pipelinen söker på Soulseek efter en verkligt förlustfri version och byter när den kommit och klarat kontrollen; den gamla flyttas till _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Windows standardram i stället för det fält som appen ritar
 t-66b6ba3b = Windows standardram i stället för det fält som appen ritar
@@ -5753,6 +5781,10 @@ t-4039cd54 = Söker, hämtar, kontrollerar, organiserar och konverterar av sig s
 # tr: Sök efter texter på internet
 t-0a3fc820 = Sök efter texter på internet
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Sök på Soulseek och välj själv
+t-264e017e = Sök på Soulseek och välj själv
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Varje mapp är ett album: bra för samlingar med rörig taggning
 t-afe49416 = Varje mapp är ett album: bra för samlingar med rörig taggning
@@ -5856,6 +5888,10 @@ t-51a065fd = Kopierar appen till din programmapp, lägger den i Startmenyn och i
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopierar profilen och läser de gamla apparna
 t-78dd6ce3 = Kopierar profilen och läser de gamla apparna
+
+# pt: Copiar a lista
+# tr: Kopiera listan
+t-1e0d9697 = Kopiera listan
 
 # pt: Cor da capa
 # tr: Omslagets färg
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Visa albumet
 # tr: Visa älskade
 t-8723fa51 = Visa älskade
 
+# pt: Mostrar todos ({a0})
+# tr: Visa alla ({a0})
+t-4c8ffd50 = Visa alla ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Ändras när Audiophile öppnas igen
 t-e2d72128 = Ändras när Audiophile öppnas igen
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Mosaiken överst i varje öppen spellista
 # tr: Datorns namn
 t-ae30b322 = Datorns namn
 
+# pt: O que fazer com eles
+# tr: Vad göra med dem
+t-2d5a2469 = Vad göra med dem
+
 # pt: O que forma um álbum
 # tr: Vad som utgör ett album
 t-8642aa40 = Vad som utgör ett album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Mappar efter genre
 # pt: Pastas que não vão
 # tr: Mappar som inte skickas
 t-722401e2 = Mappar som inte skickas
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Begärd från pipelinen: se Pipeline-vyn
+t-fe67f70d = Begärd från pipelinen: se Pipeline-vyn
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Be pipelinen om en verkligt förlustfri version
+t-6d332ca9 = Be pipelinen om en verkligt förlustfri version
 
 # pt: Pequenas
 # tr: Små
@@ -6661,6 +6713,10 @@ t-881ba71a = Textstorlek för låttext
 # tr: Textstorlek
 t-54d49e38 = Textstorlek
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Även de misstänkta ({a0} totalt)
+t-27ad5b9f = Även de misstänkta ({ $a0 } totalt)
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Mediatangenter, volympanel och låsskärm
 t-43f992eb = Mediatangenter, volympanel och låsskärm
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Allt här gäller direkt och sparas.
 # tr: Allt växer tillsammans, ovanpå Windows skalning · nu {a0} %
 t-0319af46 = Allt växer tillsammans, ovanpå Windows skalning · nu { $a0 } %
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
+t-b7efc892 = Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
+
 # pt: Título e artista
 # tr: Titel och artist
 t-29653634 = Titel och artist
@@ -6736,6 +6796,10 @@ t-dac4143e = Använder ReplayGain-taggar för att spela allt med samma volym. Pe
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Använd Ctrl, Alt eller Win tillsammans med en tangent. Esc avbryter.
 t-53995d09 = Använd Ctrl, Alt eller Win tillsammans med en tangent. Esc avbryter.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Förlustfri version av de falska FLAC-filerna ({a0})
+t-ae8bc49e = Förlustfri version av de falska FLAC-filerna ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · ombyggnad i Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Wishlist hittade något
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist: {quanto} för ”{termo}”
 t-0d426660 = Wishlist: { $quanto } för ”{ $termo }”
-
-# pt: arquivo
-# tr: fil
-t-0fe3622c = fil
-
-# pt: arquivos
-# tr: filer
-t-61f3db8d = filer
 
 # pt: banda exemplo disco exemplo
 # tr: example band example record

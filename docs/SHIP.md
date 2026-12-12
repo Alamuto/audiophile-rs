@@ -114,3 +114,16 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     Custo medido em 30 mil faixas: busca ampla ("a") de ~65 ms para ~95 ms; típica de ~5 ms para ~13 ms.
   - Arquivos publicados (SHA-256): `Audiophile-1.0.2-windows-x64.zip` `3786ba4d…ded78d0`;
     `Audiophile-1.0.2.apk` `f85a2856…0288d1` (mesma chave da 1.0.0/1.0.1). Notas em `docs/NOTAS-1.0.2.md`.
+- **Para a próxima versão (12/12, não publicado):**
+  - *Depois da conferência de qualidade, as ações:* em Configurações › Coleção › Qualidade, acabada a
+    conferência, aparecem "Versão sem perdas dos FLAC falsos (N)", "Também os suspeitos (N ao todo)", "Copiar a
+    lista" e "Mostrar todos" (a lista mostrava só 60). Cada linha ganhou "Pedir à esteira uma versão sem perdas
+    de verdade" (vira ✓ e leva à Esteira depois de pedida) e "Buscar no Soulseek e escolher à mão". A esteira
+    (`melhorar_com_perdas`, comando `MelhorarComPerdas`) pede o álbum inteiro quando todas as faixas dele estão
+    na lista, senão faixa por faixa (`alvos_de_melhoria`). A qualidade atual conta como "com perdas", então
+    um FLAC 16/44,1 de verdade já serve. A antiga só vai para `_substituidos` quando a nova chega e passa na
+    verificação; a quarentena de FLAC falso segura a nova que também for falsa. Com a esteira ou o Soulseek
+    desligados, um arquivo abre a busca do Soulseek e o lote só avisa. 14 frases nos 24 idiomas.
+  - Conferido num perfil de rascunho (dois FLAC falsos de um álbum, um avulso, um verdadeiro): acha os três
+    falsos e desenha as ações. Os cliques não foram feitos na tela (a janela de teste ficou coberta); o caminho
+    do pedido está no teste `flac_falso_pede_versao_sem_perdas_e_troca_so_o_que_esta_ruim`.

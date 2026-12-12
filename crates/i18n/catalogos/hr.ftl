@@ -3516,6 +3516,14 @@ t-14da8447 = Sve
 # tr: Slušali ste to, ali se ne svira već više od šest mjeseci
 t-e36ee1d7 = Slušali ste to, ali se ne svira već više od šest mjeseci
 
+# pt: A esteira está desligada
+# tr: Pipeline je isključen
+t-aec9aa37 = Pipeline je isključen
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Pipeline nije odgovorio; pokušajte ponovno
+t-a057f85d = Pipeline nije odgovorio; pokušajte ponovno
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Provjereno {a0}: sve doista bez gubitaka
 t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
@@ -3524,9 +3532,41 @@ t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
 # tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
 t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Već zatraženo od pipelinea: pratite na zaslonu Pipeline
+t-5f7d0da0 = Već zatraženo od pipelinea: pratite na zaslonu Pipeline
+
+# pt: Lista copiada: {a0}
+# tr: Popis kopiran: {a0}
+t-fa9d666e = Popis kopiran: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: U zbirci nema glazbe bez gubitaka za provjeru
 t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek nije povezan
+t-b5f3f334 = Soulseek nije povezan
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Traženje stvarno bez gubitaka verzije {a0}: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
+t-213d6c56 = Traženje stvarno bez gubitaka verzije { $a0 }: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
+
+# pt: arquivo
+# tr: datoteka
+t-0fe3622c = datoteka
+
+# pt: arquivos
+# tr: datoteke
+t-61f3db8d = datoteke
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: otvaram Soulseek pretragu da odaberete
+t-038cef45 = { $falta }: otvaram Soulseek pretragu da odaberete
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: uključite pipeline i spojite se na Soulseek
+t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtar koji ne stane u pojaseve izostavljen je
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } min
 # tr: Pretraga nije uspjela: {e}
 t-04a15f7c = Pretraga nije uspjela: { $e }
 
-# pt: A esteira está desligada
-# tr: Pipeline je isključen
-t-aec9aa37 = Pipeline je isključen
-
 # pt: A esteira não ligou: {e}
 # tr: Pipeline se nije pokrenuo: {e}
 t-bfc9e9f5 = Pipeline se nije pokrenuo: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Nisam pronašao audiophile.exe pokraj aplikacije za pokretanje prof
 # tr: Postavke nisu spremljene: {e}
 t-c467f777 = Postavke nisu spremljene: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek nije povezan
-t-b5f3f334 = Soulseek nije povezan
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil “{nome}” nije pokrenut: {e}
 t-0212dc0f = Profil “{ $nome }” nije pokrenut: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Ide na wishlist: pipeline povremeno pokušava ponovno
 # pt: a esteira não respondeu
 # tr: pipeline se nije odazvao
 t-6dfa93ef = pipeline se nije odazvao
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: otvaram Soulseek pretragu da odaberete
-t-038cef45 = { $falta }: otvaram Soulseek pretragu da odaberete
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: uključite pipeline i spojite se na Soulseek
-t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” zatraženo: pipeline traži i preuzima
@@ -5553,6 +5577,10 @@ t-b2415983 = Veliki omot; kontrole se pojavljuju kad je miš iznad
 # tr: Zbirka onako kako je na disku, mapu po mapu
 t-2f5ef26a = Zbirka onako kako je na disku, mapu po mapu
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Pipeline traži na Soulseeku stvarno verziju bez gubitaka i zamijeni je kad stigne i prođe provjeru; stara ide u _substituidos
+t-26af83b6 = Pipeline traži na Soulseeku stvarno verziju bez gubitaka i zamijeni je kad stigne i prođe provjeru; stara ide u _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Standardni Windows okvir umjesto trake koju crta aplikacija
 t-66b6ba3b = Standardni Windows okvir umjesto trake koju crta aplikacija
@@ -5753,6 +5781,10 @@ t-4039cd54 = Sama traži, preuzima, provjerava, organizira i pretvara
 # tr: Traži tekstove na internetu
 t-0a3fc820 = Traži tekstove na internetu
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Traži na Soulseeku i odaberi ručno
+t-264e017e = Traži na Soulseeku i odaberi ručno
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Svaka mapa je album: dobro za zbirke s neurednim oznakama
 t-afe49416 = Svaka mapa je album: dobro za zbirke s neurednim oznakama
@@ -5856,6 +5888,10 @@ t-51a065fd = Kopira aplikaciju u vašu mapu programa, dodaje je u izbornik Start
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopiranje profila i čitanje starih aplikacija
 t-78dd6ce3 = Kopiranje profila i čitanje starih aplikacija
+
+# pt: Copiar a lista
+# tr: Kopiraj popis
+t-1e0d9697 = Kopiraj popis
 
 # pt: Cor da capa
 # tr: Boja omota
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Prikaži album
 # tr: Prikaži voljene
 t-8723fa51 = Prikaži voljene
 
+# pt: Mostrar todos ({a0})
+# tr: Prikaži sve ({a0})
+t-4c8ffd50 = Prikaži sve ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Mijenja se pri ponovnom otvaranju aplikacije Audiophile
 t-e2d72128 = Mijenja se pri ponovnom otvaranju aplikacije Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Mozaik na vrhu svake otvorene playliste
 # tr: Naziv računala
 t-ae30b322 = Naziv računala
 
+# pt: O que fazer com eles
+# tr: Što s njima
+t-2d5a2469 = Što s njima
+
 # pt: O que forma um álbum
 # tr: Što čini album
 t-8642aa40 = Što čini album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Mape po žanru
 # pt: Pastas que não vão
 # tr: Mape koje ne idu
 t-722401e2 = Mape koje ne idu
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Zatraženo od pipelinea: vidi zaslon Pipeline
+t-fe67f70d = Zatraženo od pipelinea: vidi zaslon Pipeline
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Zatraži od pipelinea stvarno verziju bez gubitaka
+t-6d332ca9 = Zatraži od pipelinea stvarno verziju bez gubitaka
 
 # pt: Pequenas
 # tr: Male
@@ -6661,6 +6713,10 @@ t-881ba71a = Veličina teksta pjesme
 # tr: Veličina teksta
 t-54d49e38 = Veličina teksta
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: I sumnjive (ukupno {a0})
+t-27ad5b9f = I sumnjive (ukupno { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Medijske tipke, ploča glasnoće i zaključani zaslon
 t-43f992eb = Medijske tipke, ploča glasnoće i zaključani zaslon
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Sve ovdje vrijedi odmah i sprema se.
 # tr: Sve raste zajedno, povrh skaliranja sustava Windows · sada {a0} %
 t-0319af46 = Sve raste zajedno, povrh skaliranja sustava Windows · sada { $a0 } %
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
+t-b7efc892 = Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
+
 # pt: Título e artista
 # tr: Naslov i izvođač
 t-29653634 = Naslov i izvođač
@@ -6736,6 +6796,10 @@ t-dac4143e = Koristi ReplayGain oznake da sve svira na istoj glasnoći. Po album
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Koristite Ctrl, Alt ili Win zajedno s tipkom. Esc otkazuje.
 t-53995d09 = Koristite Ctrl, Alt ili Win zajedno s tipkom. Esc otkazuje.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Verzija bez gubitaka lažnih FLAC-ova ({a0})
+t-ae8bc49e = Verzija bez gubitaka lažnih FLAC-ova ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verzija {a0} · prerada u Rustu
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Wishlist je nešto pronašao
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist: {quanto} za „{termo}“
 t-0d426660 = Wishlist: { $quanto } za „{ $termo }“
-
-# pt: arquivo
-# tr: datoteka
-t-0fe3622c = datoteka
-
-# pt: arquivos
-# tr: datoteke
-t-61f3db8d = datoteke
 
 # pt: banda exemplo disco exemplo
 # tr: example band example record

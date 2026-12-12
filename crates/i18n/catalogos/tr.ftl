@@ -3516,6 +3516,14 @@ t-14da8447 = Tümü
 # tr: Dinlerdiniz ama altı aydan uzun süredir çalmıyor
 t-e36ee1d7 = Dinlerdiniz ama altı aydan uzun süredir çalmıyor
 
+# pt: A esteira está desligada
+# tr: İşlem hattı kapalı
+t-aec9aa37 = İşlem hattı kapalı
+
+# pt: A esteira não respondeu; tente de novo
+# tr: İşlem hattı yanıt vermedi; tekrar deneyin
+t-a057f85d = İşlem hattı yanıt vermedi; tekrar deneyin
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
 t-581998d4 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
 # tr: {a0} kontrol edildi: {a1} sahte FLAC ve {a2} şüpheli
 t-1caa78dd = { $a0 } kontrol edildi: { $a1 } sahte FLAC ve { $a2 } şüpheli
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: İşlem hattından zaten istendi: İşlem hattı ekranından izleyin
+t-5f7d0da0 = İşlem hattından zaten istendi: İşlem hattı ekranından izleyin
+
+# pt: Lista copiada: {a0}
+# tr: Liste kopyalandı: {a0}
+t-fa9d666e = Liste kopyalandı: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: Koleksiyonda kontrol edilecek kayıpsız müzik yok
 t-fd5ae2ef = Koleksiyonda kontrol edilecek kayıpsız müzik yok
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek bağlı değil
+t-b5f3f334 = Soulseek bağlı değil
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: {a0} için gerçekten kayıpsız bir sürüm aranıyor: eskisi ancak yenisi gelip doğrulamayı geçince gider (İşlem hattı ekranından izleyin)
+t-213d6c56 = { $a0 } için gerçekten kayıpsız bir sürüm aranıyor: eskisi ancak yenisi gelip doğrulamayı geçince gider (İşlem hattı ekranından izleyin)
+
+# pt: arquivo
+# tr: dosya
+t-0fe3622c = dosya
+
+# pt: arquivos
+# tr: dosya
+t-61f3db8d = dosya
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: seçebilmeniz için Soulseek araması açılıyor
+t-038cef45 = { $falta }: seçebilmeniz için Soulseek araması açılıyor
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: işlem hattını açın ve Soulseek'e bağlanın
+t-10adb368 = { $falta }: işlem hattını açın ve Soulseek'e bağlanın
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; bantlara sığmayan 1 filtre dışarıda kaldı
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } dakika
 # tr: Arama başarısız oldu: {e}
 t-04a15f7c = Arama başarısız oldu: { $e }
 
-# pt: A esteira está desligada
-# tr: İşlem hattı kapalı
-t-aec9aa37 = İşlem hattı kapalı
-
 # pt: A esteira não ligou: {e}
 # tr: İşlem hattı başlatılamadı: {e}
 t-bfc9e9f5 = İşlem hattı başlatılamadı: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Profili çalıştırmak için uygulamanın yanında audiophile.exe 
 # tr: Ayarlar kaydedilemedi: {e}
 t-c467f777 = Ayarlar kaydedilemedi: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek bağlı değil
-t-b5f3f334 = Soulseek bağlı değil
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: “{nome}” profili çalışmadı: {e}
 t-0212dc0f = “{ $nome }” profili çalışmadı: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = İstek listesine gider: işlem hattı arada bir yeniden dener
 # pt: a esteira não respondeu
 # tr: işlem hattı yanıt vermedi
 t-6dfa93ef = işlem hattı yanıt vermedi
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: seçebilmeniz için Soulseek araması açılıyor
-t-038cef45 = { $falta }: seçebilmeniz için Soulseek araması açılıyor
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: işlem hattını açın ve Soulseek'e bağlanın
-t-10adb368 = { $falta }: işlem hattını açın ve Soulseek'e bağlanın
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” istendi: işlem hattı arar ve indirir
@@ -5553,6 +5577,10 @@ t-b2415983 = Büyük kapak; fare üzerindeyken denetimler görünür
 # tr: Koleksiyon diskteki haliyle, klasör klasör
 t-2f5ef26a = Koleksiyon diskteki haliyle, klasör klasör
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: İşlem hattı Soulseek'te gerçekten kayıpsız bir sürüm arar, gelip doğrulamayı geçince değiştirir; eskisi _substituidos klasörüne gider
+t-26af83b6 = İşlem hattı Soulseek'te gerçekten kayıpsız bir sürüm arar, gelip doğrulamayı geçince değiştirir; eskisi _substituidos klasörüne gider
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Uygulamanın çizdiği çubuk yerine standart Windows çerçevesi
 t-66b6ba3b = Uygulamanın çizdiği çubuk yerine standart Windows çerçevesi
@@ -5753,6 +5781,10 @@ t-4039cd54 = Kendiliğinden arar, indirir, denetler, düzenler ve dönüştürü
 # tr: Sözleri internette ara
 t-0a3fc820 = Sözleri internette ara
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Soulseek'te ara ve elle seç
+t-264e017e = Soulseek'te ara ve elle seç
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
 t-afe49416 = Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
@@ -5856,6 +5888,10 @@ t-51a065fd = Uygulamayı programlar klasörünüze kopyalar, Başlat menüsüne 
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Profil kopyalanıyor ve eski uygulamalar okunuyor
 t-78dd6ce3 = Profil kopyalanıyor ve eski uygulamalar okunuyor
+
+# pt: Copiar a lista
+# tr: Listeyi kopyala
+t-1e0d9697 = Listeyi kopyala
 
 # pt: Cor da capa
 # tr: Kapak rengi
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Albümü göster
 # tr: Beğenileri göster
 t-8723fa51 = Beğenileri göster
 
+# pt: Mostrar todos ({a0})
+# tr: Tümünü göster ({a0})
+t-4c8ffd50 = Tümünü göster ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophile yeniden açılınca değişir
 t-e2d72128 = Audiophile yeniden açılınca değişir
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Açık her çalma listesinin üstündeki mozaik
 # tr: Bilgisayarın adı
 t-ae30b322 = Bilgisayarın adı
 
+# pt: O que fazer com eles
+# tr: Bunlarla ne yapılsın
+t-2d5a2469 = Bunlarla ne yapılsın
+
 # pt: O que forma um álbum
 # tr: Albümü ne oluşturur
 t-8642aa40 = Albümü ne oluşturur
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Türe göre klasörler
 # pt: Pastas que não vão
 # tr: Gitmeyen klasörler
 t-722401e2 = Gitmeyen klasörler
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: İşlem hattından istendi: İşlem hattı ekranında görün
+t-fe67f70d = İşlem hattından istendi: İşlem hattı ekranında görün
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: İşlem hattından gerçekten kayıpsız bir sürüm iste
+t-6d332ca9 = İşlem hattından gerçekten kayıpsız bir sürüm iste
 
 # pt: Pequenas
 # tr: Küçük
@@ -6661,6 +6713,10 @@ t-881ba71a = Söz boyutu
 # tr: Metin boyutu
 t-54d49e38 = Metin boyutu
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Şüpheliler de (toplam {a0})
+t-27ad5b9f = Şüpheliler de (toplam { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Medya tuşları, ses paneli ve kilit ekranı
 t-43f992eb = Medya tuşları, ses paneli ve kilit ekranı
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Buradaki her şey hemen uygulanır ve kaydedilir.
 # tr: Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{a0}
 t-0319af46 = Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{ $a0 }
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
+t-b7efc892 = Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
+
 # pt: Título e artista
 # tr: Başlık ve sanatçı
 t-29653634 = Başlık ve sanatçı
@@ -6736,6 +6796,10 @@ t-dac4143e = Her şeyi aynı ses düzeyinde çalmak için ReplayGain etiketlerin
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal eder.
 t-53995d09 = Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal eder.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Sahte FLAC'ların kayıpsız sürümü ({a0})
+t-ae8bc49e = Sahte FLAC'ların kayıpsız sürümü ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Sürüm {a0} · Rust ile yeniden yazım
@@ -10488,14 +10552,6 @@ t-2ddd5114 = İstek listesi bir şey buldu
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: İstek listesi: “{termo}” için {quanto}
 t-0d426660 = İstek listesi: “{ $termo }” için { $quanto }
-
-# pt: arquivo
-# tr: dosya
-t-0fe3622c = dosya
-
-# pt: arquivos
-# tr: dosya
-t-61f3db8d = dosya
 
 # pt: banda exemplo disco exemplo
 # tr: örnek grup örnek albüm

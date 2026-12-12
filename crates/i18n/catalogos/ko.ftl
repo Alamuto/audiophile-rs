@@ -3516,6 +3516,14 @@ t-14da8447 = 전체
 # tr: 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 t-e36ee1d7 = 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 
+# pt: A esteira está desligada
+# tr: 파이프라인이 꺼져 있어요
+t-aec9aa37 = 파이프라인이 꺼져 있어요
+
+# pt: A esteira não respondeu; tente de novo
+# tr: 파이프라인이 응답하지 않았어요. 다시 시도하세요
+t-a057f85d = 파이프라인이 응답하지 않았어요. 다시 시도하세요
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0}개 확인: 모두 진짜 무손실
 t-581998d4 = { $a0 }개 확인: 모두 진짜 무손실
@@ -3524,9 +3532,41 @@ t-581998d4 = { $a0 }개 확인: 모두 진짜 무손실
 # tr: {a0}개 확인: 가짜 FLAC {a1}개, 의심 {a2}개
 t-1caa78dd = { $a0 }개 확인: 가짜 FLAC { $a1 }개, 의심 { $a2 }개
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
+t-5f7d0da0 = 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
+
+# pt: Lista copiada: {a0}
+# tr: 목록 복사됨: {a0}
+t-fa9d666e = 목록 복사됨: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: 컬렉션에 확인할 무손실 음악이 없습니다
 t-fd5ae2ef = 컬렉션에 확인할 무손실 음악이 없습니다
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek에 연결되어 있지 않아요
+t-b5f3f334 = Soulseek에 연결되어 있지 않아요
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: {a0}의 진짜 무손실 버전을 찾는 중: 새 버전이 도착해 검증을 통과해야 이전 것이 빠져요 (파이프라인 화면에서 확인)
+t-213d6c56 = { $a0 }의 진짜 무손실 버전을 찾는 중: 새 버전이 도착해 검증을 통과해야 이전 것이 빠져요 (파이프라인 화면에서 확인)
+
+# pt: arquivo
+# tr: 파일
+t-0fe3622c = 파일
+
+# pt: arquivos
+# tr: 파일
+t-61f3db8d = 파일
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: 선택할 수 있도록 Soulseek 검색을 여는 중
+t-038cef45 = { $falta }: 선택할 수 있도록 Soulseek 검색을 여는 중
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: 파이프라인을 켜고 Soulseek에 연결하세요
+t-10adb368 = { $falta }: 파이프라인을 켜고 Soulseek에 연결하세요
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 밴드에 맞지 않는 필터 1개는 제외됐어요
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m }분
 # tr: 검색에 실패했어요: {e}
 t-04a15f7c = 검색에 실패했어요: { $e }
 
-# pt: A esteira está desligada
-# tr: 파이프라인이 꺼져 있어요
-t-aec9aa37 = 파이프라인이 꺼져 있어요
-
 # pt: A esteira não ligou: {e}
 # tr: 파이프라인을 켜지 못했어요: {e}
 t-bfc9e9f5 = 파이프라인을 켜지 못했어요: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = 프로필을 실행할 audiophile.exe를 앱 옆에서 찾지 못�
 # tr: 설정을 저장하지 못했어요: {e}
 t-c467f777 = 설정을 저장하지 못했어요: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek에 연결되어 있지 않아요
-t-b5f3f334 = Soulseek에 연결되어 있지 않아요
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: “{nome}” 프로필을 실행하지 못했어요: {e}
 t-0212dc0f = “{ $nome }” 프로필을 실행하지 못했어요: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = 위시리스트에 추가돼요. 파이프라인이 가끔씩 다�
 # pt: a esteira não respondeu
 # tr: 파이프라인이 응답하지 않았어요
 t-6dfa93ef = 파이프라인이 응답하지 않았어요
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: 선택할 수 있도록 Soulseek 검색을 여는 중
-t-038cef45 = { $falta }: 선택할 수 있도록 Soulseek 검색을 여는 중
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: 파이프라인을 켜고 Soulseek에 연결하세요
-t-10adb368 = { $falta }: 파이프라인을 켜고 Soulseek에 연결하세요
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” 요청됨: 파이프라인이 검색하고 다운로드해요
@@ -5553,6 +5577,10 @@ t-b2415983 = 큰 커버. 마우스를 올리면 컨트롤이 나타나요
 # tr: 디스크에 있는 그대로, 폴더별로 보는 컬렉션
 t-2f5ef26a = 디스크에 있는 그대로, 폴더별로 보는 컬렉션
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: 파이프라인이 Soulseek에서 진짜 무손실 버전을 찾아, 도착해 검증을 통과하면 교체해요. 이전 것은 _substituidos로 가요
+t-26af83b6 = 파이프라인이 Soulseek에서 진짜 무손실 버전을 찾아, 도착해 검증을 통과하면 교체해요. 이전 것은 _substituidos로 가요
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: 앱이 그린 바 대신 Windows 기본 창 틀을 사용해요
 t-66b6ba3b = 앱이 그린 바 대신 Windows 기본 창 틀을 사용해요
@@ -5753,6 +5781,10 @@ t-4039cd54 = 검색, 다운로드, 확인, 정리, 변환을 자동으로 해요
 # tr: 온라인에서 가사 찾기
 t-0a3fc820 = 온라인에서 가사 찾기
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Soulseek에서 검색해 직접 고르기
+t-264e017e = Soulseek에서 검색해 직접 고르기
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
 t-afe49416 = 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
@@ -5856,6 +5888,10 @@ t-51a065fd = 앱을 프로그램 폴더에 복사하고 시작 메뉴와 설치�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: 프로필을 복사하고 이전 앱을 읽는 중
 t-78dd6ce3 = 프로필을 복사하고 이전 앱을 읽는 중
+
+# pt: Copiar a lista
+# tr: 목록 복사
+t-1e0d9697 = 목록 복사
 
 # pt: Cor da capa
 # tr: 커버 색상
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = 앨범 표시
 # tr: 좋아요 표시
 t-8723fa51 = 좋아요 표시
 
+# pt: Mostrar todos ({a0})
+# tr: 모두 보기 ({a0})
+t-4c8ffd50 = 모두 보기 ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophile을 다시 열면 바뀌어요
 t-e2d72128 = Audiophile을 다시 열면 바뀌어요
@@ -6353,6 +6393,10 @@ t-50ecc3cd = 열려 있는 각 재생목록 상단의 모자이크
 # tr: 컴퓨터 이름
 t-ae30b322 = 컴퓨터 이름
 
+# pt: O que fazer com eles
+# tr: 이것들을 어떻게 할까요
+t-2d5a2469 = 이것들을 어떻게 할까요
+
 # pt: O que forma um álbum
 # tr: 앨범을 구성하는 기준
 t-8642aa40 = 앨범을 구성하는 기준
@@ -6464,6 +6508,14 @@ t-11fe9d9a = 장르별 폴더
 # pt: Pastas que não vão
 # tr: 보내지 않는 폴더
 t-722401e2 = 보내지 않는 폴더
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: 파이프라인에 요청함: 파이프라인 화면에서 보기
+t-fe67f70d = 파이프라인에 요청함: 파이프라인 화면에서 보기
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: 파이프라인에 진짜 무손실 버전 요청
+t-6d332ca9 = 파이프라인에 진짜 무손실 버전 요청
 
 # pt: Pequenas
 # tr: 작게
@@ -6661,6 +6713,10 @@ t-881ba71a = 가사 크기
 # tr: 텍스트 크기
 t-54d49e38 = 텍스트 크기
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: 의심 파일도 (모두 {a0})
+t-27ad5b9f = 의심 파일도 (모두 { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: 미디어 키, 볼륨 패널, 잠금 화면
 t-43f992eb = 미디어 키, 볼륨 패널, 잠금 화면
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = 여기의 모든 설정은 바로 적용되고 저장돼요.
 # tr: Windows 배율 위에 모든 것이 함께 커집니다 · 현재 {a0}%
 t-0319af46 = Windows 배율 위에 모든 것이 함께 커집니다 · 현재 { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
+t-b7efc892 = 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
+
 # pt: Título e artista
 # tr: 제목과 아티스트
 t-29653634 = 제목과 아티스트
@@ -6736,6 +6796,10 @@ t-dac4143e = ReplayGain 태그로 모든 곡을 같은 음량으로 재생해요
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt 또는 Win과 함께 키를 누르세요. Esc로 취소해요.
 t-53995d09 = Ctrl, Alt 또는 Win과 함께 키를 누르세요. Esc로 취소해요.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: 가짜 FLAC의 무손실 버전 ({a0})
+t-ae8bc49e = 가짜 FLAC의 무손실 버전 ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 버전 {a0} · Rust 재구축
@@ -10488,14 +10552,6 @@ t-2ddd5114 = 위시리스트에서 찾은 항목이 있어요
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: 위시리스트: “{termo}” {quanto}
 t-0d426660 = 위시리스트: “{ $termo }” { $quanto }
-
-# pt: arquivo
-# tr: 파일
-t-0fe3622c = 파일
-
-# pt: arquivos
-# tr: 파일
-t-61f3db8d = 파일
 
 # pt: banda exemplo disco exemplo
 # tr: 예시 밴드 예시 앨범

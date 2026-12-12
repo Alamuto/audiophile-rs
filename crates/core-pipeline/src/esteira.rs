@@ -23,7 +23,7 @@ use crate::verificar;
 
 mod pedir;
 pub use pedir::{
-    AlbumDaColecao, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta, nome_baixado,
+    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado,
     titulo_de_busca,
 };
 

@@ -3516,6 +3516,14 @@ t-14da8447 = 全部
 # tr: 你以前常聽，但已超過六個月沒播放
 t-e36ee1d7 = 你以前常聽，但已超過六個月沒播放
 
+# pt: A esteira está desligada
+# tr: 處理管線已關閉
+t-aec9aa37 = 處理管線已關閉
+
+# pt: A esteira não respondeu; tente de novo
+# tr: 處理管線沒有回應；請再試一次
+t-a057f85d = 處理管線沒有回應；請再試一次
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: 已檢查 {a0} 首：全部是真正的無損
 t-581998d4 = 已檢查 { $a0 } 首：全部是真正的無損
@@ -3524,9 +3532,41 @@ t-581998d4 = 已檢查 { $a0 } 首：全部是真正的無損
 # tr: 已檢查 {a0} 首：{a1} 個假 FLAC，{a2} 個可疑
 t-1caa78dd = 已檢查 { $a0 } 首：{ $a1 } 個假 FLAC，{ $a2 } 個可疑
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: 已向處理管線請求：在處理管線畫面查看
+t-5f7d0da0 = 已向處理管線請求：在處理管線畫面查看
+
+# pt: Lista copiada: {a0}
+# tr: 已複製清單：{a0}
+t-fa9d666e = 已複製清單：{ $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: 收藏中沒有可檢查的無損音樂
 t-fd5ae2ef = 收藏中沒有可檢查的無損音樂
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek 未連線
+t-b5f3f334 = Soulseek 未連線
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: 正在尋找 {a0} 的真正無損版本：新版本到達並通過驗證後才會替換舊版本（在處理管線畫面查看）
+t-213d6c56 = 正在尋找 { $a0 } 的真正無損版本：新版本到達並通過驗證後才會替換舊版本（在處理管線畫面查看）
+
+# pt: arquivo
+# tr: 個檔案
+t-0fe3622c = 個檔案
+
+# pt: arquivos
+# tr: 個檔案
+t-61f3db8d = 個檔案
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}：正在開啟 Soulseek 搜尋，讓你自行選擇
+t-038cef45 = { $falta }：正在開啟 Soulseek 搜尋，讓你自行選擇
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}：請開啟處理管線並連線到 Soulseek
+t-10adb368 = { $falta }：請開啟處理管線並連線到 Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ；有 1 個無法納入頻段的濾波器被略過
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } 分鐘
 # tr: 搜尋失敗：{e}
 t-04a15f7c = 搜尋失敗：{ $e }
 
-# pt: A esteira está desligada
-# tr: 處理管線已關閉
-t-aec9aa37 = 處理管線已關閉
-
 # pt: A esteira não ligou: {e}
 # tr: 處理管線無法啟動：{e}
 t-bfc9e9f5 = 處理管線無法啟動：{ $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = 在 App 旁找不到 audiophile.exe，無法執行設定檔
 # tr: 無法儲存設定：{e}
 t-c467f777 = 無法儲存設定：{ $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek 未連線
-t-b5f3f334 = Soulseek 未連線
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: 設定檔「{nome}」未能執行：{e}
 t-0212dc0f = 設定檔「{ $nome }」未能執行：{ $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = 會加入願望清單：處理管線會不定時重試
 # pt: a esteira não respondeu
 # tr: 處理管線沒有回應
 t-6dfa93ef = 處理管線沒有回應
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}：正在開啟 Soulseek 搜尋，讓你自行選擇
-t-038cef45 = { $falta }：正在開啟 Soulseek 搜尋，讓你自行選擇
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}：請開啟處理管線並連線到 Soulseek
-t-10adb368 = { $falta }：請開啟處理管線並連線到 Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 已請求「{titulo}」：處理管線會搜尋並下載
@@ -5553,6 +5577,10 @@ t-b2415983 = 大封面；滑鼠移上去時會顯示控制項
 # tr: 依磁碟上的樣子逐一資料夾顯示收藏
 t-2f5ef26a = 依磁碟上的樣子逐一資料夾顯示收藏
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: 處理管線會在 Soulseek 上尋找真正的無損版本，到達並通過驗證後替換；舊版本移到 _substituidos
+t-26af83b6 = 處理管線會在 Soulseek 上尋找真正的無損版本，到達並通過驗證後替換；舊版本移到 _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: 使用標準的 Windows 視窗框架，而非 App 自繪的標題列
 t-66b6ba3b = 使用標準的 Windows 視窗框架，而非 App 自繪的標題列
@@ -5753,6 +5781,10 @@ t-4039cd54 = 自動搜尋、下載、檢查、整理與轉換
 # tr: 在網路上尋找歌詞
 t-0a3fc820 = 在網路上尋找歌詞
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: 在 Soulseek 搜尋並手動選擇
+t-264e017e = 在 Soulseek 搜尋並手動選擇
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 每個資料夾視為一張專輯：適合標籤雜亂的收藏
 t-afe49416 = 每個資料夾視為一張專輯：適合標籤雜亂的收藏
@@ -5856,6 +5888,10 @@ t-51a065fd = 將 App 複製到你的程式資料夾，並加入「開始」功�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: 正在複製設定檔並讀取舊版 App
 t-78dd6ce3 = 正在複製設定檔並讀取舊版 App
+
+# pt: Copiar a lista
+# tr: 複製清單
+t-1e0d9697 = 複製清單
 
 # pt: Cor da capa
 # tr: 封面色彩
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = 顯示專輯
 # tr: 顯示「喜愛」
 t-8723fa51 = 顯示「喜愛」
 
+# pt: Mostrar todos ({a0})
+# tr: 全部顯示（{a0}）
+t-4c8ffd50 = 全部顯示（{ $a0 }）
+
 # pt: Muda ao reabrir o Audiophile
 # tr: 重新開啟 Audiophile 後生效
 t-e2d72128 = 重新開啟 Audiophile 後生效
@@ -6353,6 +6393,10 @@ t-50ecc3cd = 每個已開啟播放清單頂端的拼貼
 # tr: 電腦的名稱
 t-ae30b322 = 電腦的名稱
 
+# pt: O que fazer com eles
+# tr: 要如何處理它們
+t-2d5a2469 = 要如何處理它們
+
 # pt: O que forma um álbum
 # tr: 什麼構成一張專輯
 t-8642aa40 = 什麼構成一張專輯
@@ -6464,6 +6508,14 @@ t-11fe9d9a = 依曲風分資料夾
 # pt: Pastas que não vão
 # tr: 不傳送的資料夾
 t-722401e2 = 不傳送的資料夾
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: 已向處理管線請求：在處理管線畫面查看
+t-fe67f70d = 已向處理管線請求：在處理管線畫面查看
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: 向處理管線請求真正的無損版本
+t-6d332ca9 = 向處理管線請求真正的無損版本
 
 # pt: Pequenas
 # tr: 小
@@ -6661,6 +6713,10 @@ t-881ba71a = 歌詞大小
 # tr: 文字大小
 t-54d49e38 = 文字大小
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: 連同可疑檔案（共 {a0}）
+t-27ad5b9f = 連同可疑檔案（共 { $a0 }）
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: 媒體鍵、音量面板與鎖定畫面
 t-43f992eb = 媒體鍵、音量面板與鎖定畫面
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = 這裡的所有設定都會立即生效並儲存。
 # tr: 在 Windows 縮放之上整體放大 · 目前 {a0}%
 t-0319af46 = 在 Windows 縮放之上整體放大 · 目前 { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: 全部已向處理管線請求：在處理管線畫面查看
+t-b7efc892 = 全部已向處理管線請求：在處理管線畫面查看
+
 # pt: Título e artista
 # tr: 標題與藝人
 t-29653634 = 標題與藝人
@@ -6736,6 +6796,10 @@ t-dac4143e = 使用 ReplayGain 標籤，讓所有內容以相同音量播放。�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: 請搭配 Ctrl、Alt 或 Win 與另一個按鍵。按 Esc 取消。
 t-53995d09 = 請搭配 Ctrl、Alt 或 Win 與另一個按鍵。按 Esc 取消。
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: 假 FLAC 的無損版本（{a0}）
+t-ae8bc49e = 假 FLAC 的無損版本（{ $a0 }）
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 版本 {a0} · 以 Rust 重建
@@ -10488,14 +10552,6 @@ t-2ddd5114 = 願望清單有新發現
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: 願望清單：「{termo}」有 {quanto}
 t-0d426660 = 願望清單：「{ $termo }」有 { $quanto }
-
-# pt: arquivo
-# tr: 個檔案
-t-0fe3622c = 個檔案
-
-# pt: arquivos
-# tr: 個檔案
-t-61f3db8d = 個檔案
 
 # pt: banda exemplo disco exemplo
 # tr: 範例樂團 範例專輯

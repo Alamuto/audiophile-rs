@@ -3516,6 +3516,14 @@ t-14da8447 = Wszystko
 # tr: Kiedyś słuchałeś(-aś), ale nie grało od ponad pół roku
 t-e36ee1d7 = Kiedyś słuchałeś(-aś), ale nie grało od ponad pół roku
 
+# pt: A esteira está desligada
+# tr: Potok jest wyłączony
+t-aec9aa37 = Potok jest wyłączony
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Potok nie odpowiedział; spróbuj ponownie
+t-a057f85d = Potok nie odpowiedział; spróbuj ponownie
+
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Sprawdzono {a0}: wszystkie naprawdę bezstratne
 t-581998d4 = Sprawdzono { $a0 }: wszystkie naprawdę bezstratne
@@ -3524,9 +3532,41 @@ t-581998d4 = Sprawdzono { $a0 }: wszystkie naprawdę bezstratne
 # tr: Sprawdzono {a0}: {a1} fałszywych FLAC i {a2} podejrzanych
 t-1caa78dd = Sprawdzono { $a0 }: { $a1 } fałszywych FLAC i { $a2 } podejrzanych
 
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Już zamówione w potoku: śledź na ekranie Potok
+t-5f7d0da0 = Już zamówione w potoku: śledź na ekranie Potok
+
+# pt: Lista copiada: {a0}
+# tr: Skopiowano listę: {a0}
+t-fa9d666e = Skopiowano listę: { $a0 }
+
 # pt: Não há músicas sem perda na coleção para conferir
 # tr: W kolekcji nie ma bezstratnej muzyki do sprawdzenia
 t-fd5ae2ef = W kolekcji nie ma bezstratnej muzyki do sprawdzenia
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek nie jest połączony
+t-b5f3f334 = Soulseek nie jest połączony
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Szukanie naprawdę bezstratnej wersji {a0}: stara zniknie dopiero, gdy nowa dotrze i przejdzie weryfikację (śledź na ekranie Potok)
+t-213d6c56 = Szukanie naprawdę bezstratnej wersji { $a0 }: stara zniknie dopiero, gdy nowa dotrze i przejdzie weryfikację (śledź na ekranie Potok)
+
+# pt: arquivo
+# tr: plik
+t-0fe3622c = plik
+
+# pt: arquivos
+# tr: pliki
+t-61f3db8d = pliki
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: otwieram wyszukiwanie Soulseek, abyś wybrał(a)
+t-038cef45 = { $falta }: otwieram wyszukiwanie Soulseek, abyś wybrał(a)
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: włącz potok i połącz z Soulseek
+t-10adb368 = { $falta }: włącz potok i połącz z Soulseek
 
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtr, który nie mieści się w pasmach, został pominięty
@@ -4012,10 +4052,6 @@ t-98d6cd07 = { $m } min
 # tr: Wyszukiwanie nie powiodło się: {e}
 t-04a15f7c = Wyszukiwanie nie powiodło się: { $e }
 
-# pt: A esteira está desligada
-# tr: Potok jest wyłączony
-t-aec9aa37 = Potok jest wyłączony
-
 # pt: A esteira não ligou: {e}
 # tr: Potok się nie uruchomił: {e}
 t-bfc9e9f5 = Potok się nie uruchomił: { $e }
@@ -4080,10 +4116,6 @@ t-64f5b4f2 = Nie znalazłem audiophile.exe obok aplikacji, aby uruchomić profil
 # tr: Nie zapisano ustawień: {e}
 t-c467f777 = Nie zapisano ustawień: { $e }
 
-# pt: O Soulseek não está conectado
-# tr: Soulseek nie jest połączony
-t-b5f3f334 = Soulseek nie jest połączony
-
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil „{nome}” nie uruchomił się: {e}
 t-0212dc0f = Profil „{ $nome }” nie uruchomił się: { $e }
@@ -4143,14 +4175,6 @@ t-f6679fc1 = Trafia na wishlist: potok próbuje ponownie co jakiś czas
 # pt: a esteira não respondeu
 # tr: potok nie odpowiedział
 t-6dfa93ef = potok nie odpowiedział
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: otwieram wyszukiwanie Soulseek, abyś wybrał(a)
-t-038cef45 = { $falta }: otwieram wyszukiwanie Soulseek, abyś wybrał(a)
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: włącz potok i połącz z Soulseek
-t-10adb368 = { $falta }: włącz potok i połącz z Soulseek
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: Zamówiono „{titulo}”: potok szuka i pobiera
@@ -5553,6 +5577,10 @@ t-b2415983 = Duża okładka; elementy sterujące pojawiają się po najechaniu m
 # tr: Kolekcja tak, jak jest na dysku, folder po folderze
 t-2f5ef26a = Kolekcja tak, jak jest na dysku, folder po folderze
 
+# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Potok szuka w Soulseek naprawdę bezstratnej wersji i podmienia ją, gdy dotrze i przejdzie weryfikację; stara trafia do _substituidos
+t-26af83b6 = Potok szuka w Soulseek naprawdę bezstratnej wersji i podmienia ją, gdy dotrze i przejdzie weryfikację; stara trafia do _substituidos
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Standardowa ramka Windows zamiast paska rysowanego przez aplikację
 t-66b6ba3b = Standardowa ramka Windows zamiast paska rysowanego przez aplikację
@@ -5753,6 +5781,10 @@ t-4039cd54 = Szuka, pobiera, sprawdza, porządkuje i konwertuje samo
 # tr: Szukaj tekstów w internecie
 t-0a3fc820 = Szukaj tekstów w internecie
 
+# pt: Buscar no Soulseek e escolher à mão
+# tr: Szukaj w Soulseek i wybierz ręcznie
+t-264e017e = Szukaj w Soulseek i wybierz ręcznie
+
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Każdy folder to album: dobre dla kolekcji z bałaganem w tagach
 t-afe49416 = Każdy folder to album: dobre dla kolekcji z bałaganem w tagach
@@ -5856,6 +5888,10 @@ t-51a065fd = Kopiuje aplikację do folderu programów, dodaje do menu Start i do
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopiuję profil i czytam stare aplikacje
 t-78dd6ce3 = Kopiuję profil i czytam stare aplikacje
+
+# pt: Copiar a lista
+# tr: Kopiuj listę
+t-1e0d9697 = Kopiuj listę
 
 # pt: Cor da capa
 # tr: Kolor okładki
@@ -6209,6 +6245,10 @@ t-d7aa66b6 = Pokaż album
 # tr: Pokaż polubienia
 t-8723fa51 = Pokaż polubienia
 
+# pt: Mostrar todos ({a0})
+# tr: Pokaż wszystkie ({a0})
+t-4c8ffd50 = Pokaż wszystkie ({ $a0 })
+
 # pt: Muda ao reabrir o Audiophile
 # tr: Zmieni się po ponownym otwarciu Audiophile
 t-e2d72128 = Zmieni się po ponownym otwarciu Audiophile
@@ -6353,6 +6393,10 @@ t-50ecc3cd = Mozaika na górze każdej otwartej playlisty
 # tr: Nazwa komputera
 t-ae30b322 = Nazwa komputera
 
+# pt: O que fazer com eles
+# tr: Co z nimi zrobić
+t-2d5a2469 = Co z nimi zrobić
+
 # pt: O que forma um álbum
 # tr: Co tworzy album
 t-8642aa40 = Co tworzy album
@@ -6464,6 +6508,14 @@ t-11fe9d9a = Foldery według gatunku
 # pt: Pastas que não vão
 # tr: Foldery, które nie trafiają
 t-722401e2 = Foldery, które nie trafiają
+
+# pt: Pedida à esteira: ver na tela Esteira
+# tr: Zamówione w potoku: zobacz na ekranie Potok
+t-fe67f70d = Zamówione w potoku: zobacz na ekranie Potok
+
+# pt: Pedir à esteira uma versão sem perdas de verdade
+# tr: Poproś potok o naprawdę bezstratną wersję
+t-6d332ca9 = Poproś potok o naprawdę bezstratną wersję
 
 # pt: Pequenas
 # tr: Małe
@@ -6661,6 +6713,10 @@ t-881ba71a = Rozmiar tekstu piosenki
 # tr: Rozmiar tekstu
 t-54d49e38 = Rozmiar tekstu
 
+# pt: Também os suspeitos ({a0} ao todo)
+# tr: Także podejrzane (razem {a0})
+t-27ad5b9f = Także podejrzane (razem { $a0 })
+
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Klawisze multimedialne, panel głośności i ekran blokady
 t-43f992eb = Klawisze multimedialne, panel głośności i ekran blokady
@@ -6709,6 +6765,10 @@ t-8ae0ba69 = Wszystko tutaj działa od razu i jest zapisywane.
 # tr: Wszystko rośnie razem, ponad skalowanie Windows · teraz {a0}%
 t-0319af46 = Wszystko rośnie razem, ponad skalowanie Windows · teraz { $a0 }%
 
+# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
+# tr: Wszystko już zamówione w potoku: śledź na ekranie Potok
+t-b7efc892 = Wszystko już zamówione w potoku: śledź na ekranie Potok
+
 # pt: Título e artista
 # tr: Tytuł i wykonawca
 t-29653634 = Tytuł i wykonawca
@@ -6736,6 +6796,10 @@ t-dac4143e = Używa tagów ReplayGain, aby odtwarzać wszystko z tą samą gło�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Użyj Ctrl, Alt lub Win razem z klawiszem. Esc anuluje.
 t-53995d09 = Użyj Ctrl, Alt lub Win razem z klawiszem. Esc anuluje.
+
+# pt: Versão sem perdas dos FLAC falsos ({a0})
+# tr: Bezstratna wersja fałszywych FLAC ({a0})
+t-ae8bc49e = Bezstratna wersja fałszywych FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Wersja {a0} · przebudowa w Rust
@@ -10488,14 +10552,6 @@ t-2ddd5114 = Wishlist znalazła coś
 # pt: Wishlist: {quanto} para “{termo}”
 # tr: Wishlist: {quanto} dla „{termo}”
 t-0d426660 = Wishlist: { $quanto } dla „{ $termo }”
-
-# pt: arquivo
-# tr: plik
-t-0fe3622c = plik
-
-# pt: arquivos
-# tr: pliki
-t-61f3db8d = pliki
 
 # pt: banda exemplo disco exemplo
 # tr: przykładowy zespół przykładowy album
