@@ -6,7 +6,6 @@ use super::colecao::VAO;
 use super::colecao::{cor_do_nome, cor_do_nome_girada};
 use super::*;
 use crate::buscar_ui::{ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
-use core_library::colecao::{ColunaFaixa, OrdemAlbum};
 
 /// O que a busca achou (calculado a cada quadro: a coleção já tem os índices prontos).
 struct Achados {
@@ -220,10 +219,11 @@ impl Casca {
     ) -> Div {
         let nomes: Vec<(i64, String)> = self.listas.playlists.iter().map(|pl| (pl.id, pl.nome.clone())).collect();
         let a = Achados {
-            faixas: c.faixas_em(ColunaFaixa::Tocadas, true, q),
-            albuns: c.albuns_em(OrdemAlbum::MaisTocados, q),
+            // a grafia mais perto primeiro; as mais tocadas desempatam (o fuzzy fica por último)
+            faixas: c.faixas_por_proximidade(q),
+            albuns: c.albuns_por_proximidade(q),
             artistas: c
-                .artistas_em(self.tipo_artista, q)
+                .artistas_por_proximidade(self.tipo_artista, q)
                 .into_iter()
                 .map(|i| c.artistas(self.tipo_artista)[i].nome.clone())
                 .collect(),

@@ -575,12 +575,12 @@ impl Biblioteca {
             });
         }
         let n = limite as usize;
-        let mut faixas =
-            c.faixas_em(core_library::colecao::ColunaFaixa::Tocadas, true, t);
+        // a grafia mais perto primeiro; as mais tocadas desempatam (o fuzzy fica por último)
+        let mut faixas = c.faixas_por_proximidade(t);
         faixas.truncate(n);
-        let mut albuns = c.albuns_em(core_library::colecao::OrdemAlbum::MaisTocados, t);
+        let mut albuns = c.albuns_por_proximidade(t);
         albuns.truncate(n);
-        let mut artistas = c.artistas_em(self.tipo_artista(), t);
+        let mut artistas = c.artistas_por_proximidade(self.tipo_artista(), t);
         artistas.truncate(n);
         Ok(Achados {
             faixas: u(&faixas),

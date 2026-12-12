@@ -583,6 +583,35 @@ impl Colecao {
         v
     }
 
+    /// Para a tela de busca: as faixas que casam com `filtro`, a grafia mais perto primeiro (o título igual,
+    /// depois começando, depois a palavra inteira... e o que só a busca aproximada acha por último). Dentro
+    /// do mesmo grau, as mais tocadas primeiro.
+    pub fn faixas_por_proximidade(&self, filtro: &str) -> Vec<usize> {
+        let mut v = self.faixas_em(ColunaFaixa::Tocadas, true, filtro);
+        let f = &self.faixas;
+        v.sort_by_cached_key(|&i| {
+            let artistas = f[i].artistas_texto();
+            proximidade_item(filtro, f[i].titulo_ou_arquivo(), &[&artistas, &f[i].album])
+        });
+        v
+    }
+
+    /// Os álbuns pela proximidade do título (depois do artista); empate: os mais tocados.
+    pub fn albuns_por_proximidade(&self, filtro: &str) -> Vec<usize> {
+        let mut v = self.albuns_em(OrdemAlbum::MaisTocados, filtro);
+        let a = &self.albuns;
+        v.sort_by_cached_key(|&i| proximidade_item(filtro, &a[i].titulo, &[&a[i].artista]));
+        v
+    }
+
+    /// Os artistas pela proximidade do nome; empate: ordem alfabética.
+    pub fn artistas_por_proximidade(&self, tipo: TipoArtista, filtro: &str) -> Vec<usize> {
+        let mut v = self.artistas_em(tipo, filtro);
+        let l = self.artistas(tipo);
+        v.sort_by_cached_key(|&i| proximidade(filtro, &l[i].nome));
+        v
+    }
+
     /// Tira as repetidas (mesmo título, mesmos artistas, duração a menos de 2 s), ficando com a de
     /// melhor qualidade, na posição da primeira que apareceu.
     pub fn sem_duplicadas(&self, v: &mut Vec<usize>) {
@@ -754,6 +783,55 @@ pub fn sem_prefixo<'a>(nome: &'a str, prefixos: &[String]) -> &'a str {
         }
     }
     nome
+}
+
+/// Quão perto a grafia de `texto` está do que foi buscado; menor é mais perto. 0: igual; 1: começa com;
+/// 2: todas as palavras aparecem inteiras; 3: todas começam palavras; 4: todas aparecem dentro de palavras;
+/// 7: só a busca aproximada acha; 9: não casa. Caixa, acento e pontuação não contam ("Wave" = "wave!").
+pub fn proximidade(filtro: &str, texto: &str) -> u8 {
+    let q = dobrar(filtro);
+    let t = dobrar(texto);
+    let palavras = |s: &str| -> Vec<String> {
+        s.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_owned).collect()
+    };
+    let (qp, tp) = (palavras(&q), palavras(&t));
+    if qp.is_empty() {
+        return 9;
+    }
+    if qp == tp {
+        0
+    } else if tp.len() > qp.len() && tp[..qp.len()] == qp[..] {
+        1
+    } else if qp.iter().all(|p| tp.contains(p)) {
+        2
+    } else if qp.iter().all(|p| tp.iter().any(|w| w.starts_with(p.as_str()))) {
+        3
+    } else if qp.iter().all(|p| t.contains(p.as_str())) {
+        4
+    } else if qp.iter().all(|p| t.contains(p.as_str()) || casa_aproximado(p, &t)) {
+        7
+    } else {
+        9
+    }
+}
+
+/// A proximidade de um item com um texto principal (o título; o nome) e outros (artista, álbum): o que casa
+/// no principal vem antes; depois o que casa nos outros (5 inteiro, 6 pedaço); por fim o aproximado.
+fn proximidade_item(filtro: &str, principal: &str, outros: &[&str]) -> u8 {
+    let p = proximidade(filtro, principal);
+    if p <= 4 {
+        return p;
+    }
+    let o = outros.iter().map(|s| proximidade(filtro, s)).min().unwrap_or(9);
+    if o <= 4 {
+        return 5 + u8::from(o >= 2);
+    }
+    if o <= 7 || p <= 7 {
+        return 7 + u8::from(p > 7);
+    }
+    // as palavras espalhadas entre os campos ("jobim wave")
+    let tudo = format!("{principal} {}", outros.join(" "));
+    6 + 2 * u8::from(proximidade(filtro, &tudo) > 4)
 }
 
 /// Índices cujo texto dobrado contém todas as palavras do filtro (em qualquer ordem).
@@ -988,6 +1066,41 @@ mod testes {
             adicionada_em: id,
             ..LinhaColecao::default()
         }
+    }
+
+    /// "wave" acha "Wave" (Jobim, nunca tocada) primeiro, mesmo com "Water..." muito tocadas que só a
+    /// busca aproximada acha; o que casa só no artista ou no álbum vem depois do que casa no título.
+    #[test]
+    fn busca_poe_a_grafia_mais_perto_primeiro() {
+        let mut linhas = vec![
+            linha(1, "a/1.flac", "Waters of March", &["Antônio Carlos Jobim"], &[], "Stone Flower", 1970, (1, 1)),
+            linha(2, "a/2.flac", "Salt Water", &["Ed Sheeran"], &[], "+", 2011, (1, 2)),
+            linha(3, "b/3.flac", "Wave", &["Antônio Carlos Jobim"], &[], "Wave", 1967, (1, 1)),
+            linha(4, "b/4.flac", "Brazilian Wave", &["Fulano"], &[], "Outro", 1999, (1, 2)),
+            linha(5, "c/5.flac", "Wavelength", &["Van Morrison"], &[], "Wavelength", 1978, (1, 1)),
+            linha(6, "d/6.flac", "Mojave", &["Fulano"], &[], "Wave Days", 2000, (1, 1)),
+            linha(7, "e/7.flac", "Wave!", &["Outro"], &[], "Coisas", 2001, (1, 1)),
+        ];
+        linhas[0].tocada_vezes = 50;
+        linhas[1].tocada_vezes = 40;
+        linhas[6].tocada_vezes = 3;
+        let mut c = Colecao::montar(linhas, &[], &[], &[]);
+        c.busca_aproximada = true;
+        let titulos: Vec<&str> = c.faixas_por_proximidade("wave").iter().map(|&i| c.faixas[i].titulo.as_str()).collect();
+        assert_eq!(
+            titulos,
+            ["Wave!", "Wave", "Brazilian Wave", "Wavelength", "Mojave", "Waters of March", "Salt Water"],
+            "igual (a mais tocada antes), palavra inteira, começo de palavra, só no álbum, aproximadas"
+        );
+        // o fuzzy continua: sem ele as "Water" somem
+        c.busca_aproximada = false;
+        assert_eq!(c.faixas_por_proximidade("wave").len(), 5);
+        let albuns: Vec<&str> = c.albuns_por_proximidade("wave").iter().map(|&i| c.albuns[i].titulo.as_str()).collect();
+        assert_eq!(albuns[0], "Wave");
+        assert_eq!(proximidade("aguas de marco", "Águas de Março"), 0, "sem acento");
+        assert_eq!(proximidade("wave", "Wave (Remastered)"), 1);
+        assert_eq!(proximidade("jobim wave", "Wave"), 9);
+        assert_eq!(proximidade_item("jobim wave", "Wave", &["Antônio Carlos Jobim", "Wave"]), 6, "espalhadas");
     }
 
     /// Caminho de teste escrito no estilo do Windows, com o separador da plataforma onde roda.
