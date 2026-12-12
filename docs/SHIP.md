@@ -56,3 +56,8 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - **L6 ✅ (12/12):** v1.0.0 publicada em `Alamuto/audiophile-releases` (zip 1343bb40…4dda, APK 7e97ea7d…1a16, os
   dois `.sha256` e as notas), já com o acento âmbar (os arquivos foram trocados minutos depois de publicar, antes de
   qualquer instalação). O app 1.0.0 extraído procura atualização e responde "em dia". **Próximo: L7–L10, do usuário.**
+- **Página pública (12/12):** `Alamuto/audiophile-releases` ganhou README em português e inglês (downloads
+  diretos da 1.0.0, recursos, instalação rápida, atualizações) e `docs/GUIA.md` + `docs/GUIDE.md` (requisitos,
+  SmartScreen, primeiros passos, celular, pareamento, migração, atualizar, conferir o SHA-256, onde ficam os
+  dados, desinstalar, o que vai para a internet, problemas comuns). As capturas são de perfis novos, sem a
+  coleção real. Os rótulos citados foram conferidos no código e no `en.ftl`.
