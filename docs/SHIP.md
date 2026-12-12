@@ -114,7 +114,8 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     Custo medido em 30 mil faixas: busca ampla ("a") de ~65 ms para ~95 ms; típica de ~5 ms para ~13 ms.
   - Arquivos publicados (SHA-256): `Audiophile-1.0.2-windows-x64.zip` `3786ba4d…ded78d0`;
     `Audiophile-1.0.2.apk` `f85a2856…0288d1` (mesma chave da 1.0.0/1.0.1). Notas em `docs/NOTAS-1.0.2.md`.
-- **Para a próxima versão (12/12, não publicado):**
+- **1.0.3 (12/12, publicada):** `Audiophile-1.0.3-windows-x64.zip` `ab0b4013…7b72dd8`, `Audiophile-1.0.3.apk`
+  `5c58bf7f…b5af6d9` (mesma chave). Notas em `docs/NOTAS-1.0.3.md`. O que entrou:
   - *Depois da conferência de qualidade, as ações:* em Configurações › Coleção › Qualidade, acabada a
     conferência, aparecem "Versão sem perdas dos FLAC falsos (N)", "Também os suspeitos (N ao todo)", "Copiar a
     lista" e "Mostrar todos" (a lista mostrava só 60). Cada linha ganhou "Pedir à esteira uma versão sem perdas
