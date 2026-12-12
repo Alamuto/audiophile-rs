@@ -102,10 +102,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     corrigido (mesma 1.0.1, mesma chave; conferido instalando por cima da publicada).
   - Arquivos publicados (SHA-256): `Audiophile-1.0.1-windows-x64.zip` `a63116a2…c49899`;
     `Audiophile-1.0.1.apk` `a2c3eb58…69e8ca`.
-- **Para a próxima versão (12/12, não publicado):**
+- **1.0.2 — busca pela grafia (12/12, publicada em `audiophile-releases`):**
   - *Busca pela grafia:* buscando "wave", "Wave" (Jobim, nunca tocada) aparecia só lá embaixo, depois de
     "Waters of March" e "Salt Water" muito tocadas, que só a busca aproximada acha. A tela de Busca do PC e a
     busca do celular ordenavam por "mais tocadas". Agora ordenam pela proximidade da grafia
     (`colecao::proximidade`): igual; começa com; palavras inteiras; começo de palavra; dentro de palavra; só
     no artista ou no álbum; só a aproximada. As mais tocadas desempatam. A busca aproximada continua.
     Custo medido em 30 mil faixas: busca ampla ("a") de ~65 ms para ~95 ms; típica de ~5 ms para ~13 ms.
+  - Arquivos publicados (SHA-256): `Audiophile-1.0.2-windows-x64.zip` `3786ba4d…ded78d0`;
+    `Audiophile-1.0.2.apk` `f85a2856…0288d1` (mesma chave da 1.0.0/1.0.1). Notas em `docs/NOTAS-1.0.2.md`.
