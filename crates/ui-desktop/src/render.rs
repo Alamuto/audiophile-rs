@@ -675,7 +675,7 @@ impl Casca {
             .child(
                 div()
                     .w_full()
-                    .max_w(px(460.0))
+                    .max_w(px((largura * 0.34).clamp(460.0, 760.0)))
                     .min_w_0()
                     .flex()
                     .items_center()
@@ -909,16 +909,18 @@ impl Casca {
                     }
                 }),
             );
+        // retorno R9, item 21: a largura dos tempos segue a duração ("1:02:34" não cabe em 40 px)
+        let w_tempo = if dur.is_some_and(|d| d >= 3600.0) { 56.0 } else { 40.0 };
         let tempo_txt = |s: String| {
             tipo(div(), t().tipo.caption)
-                .w(px(40.0))
+                .w(px(w_tempo))
                 .flex_none()
                 .text_color(v.tenue())
                 .font_features(tnum())
                 .child(s)
         };
         let esquerda = div()
-            .w(px(if apertada { 260.0 } else { 320.0 }))
+            .w(px(lado_barra(largura)))
             .flex_none()
             .flex()
             .flex_col()
@@ -1170,8 +1172,10 @@ impl Casca {
         ));
         pecas_acao.push(("mais", b_mais.into_any_element()));
         pecas_acao.push(("expandir", b_expandir.into_any_element()));
+        // as duas laterais com a mesma largura: o centro fica no meio da janela de verdade
         let direita = div()
             .flex_none()
+            .min_w(px(lado_barra(largura)))
             .flex()
             .items_center()
             .justify_end()
@@ -1808,7 +1812,7 @@ impl Render for Casca {
         // R7.13: o pacote de layout diz de que lado fica a lateral (ou se some) e onde vai a barra
         let lay = crate::layout::atual();
         let com_lateral = lay.lateral != crate::layout::Lado::Oculta;
-        let area_l = largura - if com_lateral { lay.largura_lateral + 24.0 } else { 16.0 };
+        let area_l = largura - if com_lateral { self.lateral_w() + 24.0 } else { 16.0 };
         let area_a = altura - ALTURA_BARRA - 40.0;
 
         // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
@@ -2139,7 +2143,12 @@ impl Render for Casca {
                     me.cursor_visivel = false;
                     cx.notify();
                 }
-                if me.arrastando_busca.is_some() {
+                if let Some((x0, w0)) = me.arrastando_lateral {
+                    let dx = f32::from(ev.position.x) - x0;
+                    let dx = if crate::layout::atual().lateral == crate::layout::Lado::Direita { -dx } else { dx };
+                    me.largura_lateral = Some((w0 + dx).clamp(LATERAL_MIN, LATERAL_MAX));
+                    cx.notify();
+                } else if me.arrastando_busca.is_some() {
                     me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
                     cx.notify();
                 } else if me.arrastando_volume {
@@ -2162,9 +2171,39 @@ impl Render for Casca {
             .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
             .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
             .child(barra_titulo);
+        // retorno R9, item 22: a lateral se arrasta pela beirada (duplo clique volta ao tamanho padrão)
+        let alca = lateral.is_some().then(|| {
+            let ativo = self.arrastando_lateral.is_some();
+            div().w(px(0.0)).h_full().relative().child(
+                div()
+                    .id("alca_lateral")
+                    .absolute()
+                    .top_0()
+                    .h_full()
+                    .w(px(10.0))
+                    .left(px(-9.0))
+                    .cursor(gpui_kit::CursorStyle::ResizeLeftRight)
+                    .flex()
+                    .justify_center()
+                    .child(div().w(px(2.0)).h_full().rounded_full().bg(if ativo { v.ac() } else { v.ac_a(0.0) }))
+                    .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.0))))
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                            cx.stop_propagation();
+                            if ev.click_count >= 2 {
+                                me.largura_lateral = None;
+                            } else {
+                                me.arrastando_lateral = Some((f32::from(ev.position.x), me.lateral_w()));
+                            }
+                            cx.notify();
+                        }),
+                    ),
+            )
+        });
         let meio = match lay.lateral {
-            crate::layout::Lado::Direita => div().flex_1().min_h_0().flex().child(conteudo).children(lateral),
-            _ => div().flex_1().min_h_0().flex().children(lateral).child(conteudo),
+            crate::layout::Lado::Direita => div().flex_1().min_h_0().flex().child(conteudo).children(alca).children(lateral),
+            _ => div().flex_1().min_h_0().flex().children(lateral).children(alca).child(conteudo),
         };
         raiz = if lay.barra_em_cima { raiz.child(barra).child(meio) } else { raiz.child(meio).child(barra) };
         if let Some(c) = self.cartao_letra(&v, cx) {
@@ -2203,7 +2242,17 @@ impl Render for Casca {
 }
 
 impl Casca {
+    /// A largura da lateral: a arrastada pelo usuário ou a do layout.
+    pub(crate) fn lateral_w(&self) -> f32 {
+        self.largura_lateral
+            .unwrap_or_else(|| crate::layout::atual().largura_lateral)
+            .clamp(LATERAL_MIN, LATERAL_MAX)
+    }
+
     fn soltar_arrasto(&mut self, cx: &mut Context<Self>) {
+        if self.arrastando_lateral.take().is_some() {
+            self.salvar();
+        }
         if let Some(f) = self.arrastando_busca.take()
             && let Some(d) = self.duracao()
         {
@@ -2287,6 +2336,14 @@ fn contar_quadro(animando: bool) {
         *d = Some(Instant::now());
     }
 }
+
+/// Retorno R9, item 21: a largura das laterais da barra (controles e ações), crescendo com a janela.
+fn lado_barra(largura: f32) -> f32 {
+    if largura < 980.0 { 260.0 } else { (largura * 0.24).clamp(320.0, 560.0) }
+}
+
+const LATERAL_MIN: f32 = 200.0;
+const LATERAL_MAX: f32 = 520.0;
 
 #[cfg(test)]
 mod testes_a11y {

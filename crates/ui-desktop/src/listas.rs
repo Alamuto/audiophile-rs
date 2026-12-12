@@ -81,6 +81,8 @@ pub enum AcaoLista {
     },
     /// o menu de contexto mostra a lista "Adicionar à playlist"
     PaginaDoMenu(bool),
+    /// retorno R9, item 11: apagar as playlists repetidas, ficando a mais antiga
+    JuntarRepetidas,
     /// retorno R9, item 10: a página "Mais opções" do menu de contexto
     ExtrasDoMenu(bool),
     /// R7.10: "+ Nova playlist" vira um campo dentro do menu (digita e cria, sem sair dele)
@@ -267,6 +269,8 @@ pub struct Listas {
     pub suspenso_fechando: bool,
     /// o menu de contexto está na página "Adicionar à playlist"
     pub pagina_menu: bool,
+    /// retorno R9, item 11: playlists iguais a outra mais antiga (mesmo nome e faixas)
+    pub repetidas: usize,
     /// o menu de contexto está na página "Mais opções"
     pub menu_extras: bool,
     pub por_caminho: HashMap<String, usize>,
@@ -365,6 +369,7 @@ impl Casca {
             Ok((pastas, pls)) => {
                 self.listas.pastas = pastas;
                 self.listas.playlists = pls;
+                self.listas.repetidas = self.motor.playlists_repetidas().unwrap_or(0);
             }
             Err(e) => {
                 self.avisar(trf!("Não consegui ler as playlists: {e}", e = e), true);
@@ -1101,6 +1106,13 @@ impl Casca {
                     Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
+            AcaoLista::JuntarRepetidas => match self.motor.juntar_playlists_repetidas() {
+                Ok(n) => {
+                    self.recarregar_listas();
+                    self.avisar(trf!("{a0} repetidas saíram; ficou a mais antiga de cada", a0 = crate::slsk_ui::plural(n, tr!("playlist"), tr!("playlists"))), false);
+                }
+                Err(e) => self.avisar(trf!("Não deu para juntar as playlists: {e}", e = e), true),
+            },
             AcaoLista::ExtrasDoMenu(p) => {
                 self.listas.menu_extras = *p;
                 self.mola("menu_pagina", || crate::mola::Mola::de("snappy", 0.0))

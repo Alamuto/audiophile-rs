@@ -965,6 +965,16 @@ impl Casca {
             ItemSuspenso::novo("folder-plus", tr!("Nova pasta"), l(AcaoLista::NovaPasta { pai: None })),
             ItemSuspenso::novo("download", tr!("Importar playlist…"), l(AcaoLista::Importar)).separado(),
         ];
+        if self.listas.repetidas > 0 {
+            v.push(
+                ItemSuspenso::novo(
+                    "copy-minus",
+                    trf!("Juntar {a0} repetidas", a0 = plural(self.listas.repetidas, tr!("playlist"), tr!("playlists"))),
+                    l(AcaoLista::JuntarRepetidas),
+                )
+                .separado(),
+            );
+        }
         for (i, (nome, _)) in Regras::modelos().into_iter().enumerate() {
             let mut it = ItemSuspenso::novo(
                 "sparkles",

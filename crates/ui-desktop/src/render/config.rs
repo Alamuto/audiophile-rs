@@ -350,11 +350,13 @@ impl Casca {
     ) -> Linha {
         let h = self.v(&format!("h_{id}"), 0.0);
         let clicavel = acao.is_some();
+        // retorno R9, item 23: linhas mais calmas: ícone sem caixa colorida e a explicação numa linha só,
+        // inteira quando o mouse passa por cima
         let el = div()
             .id(id)
-            .min_h(px(56.0))
+            .min_h(px(50.0))
             .px(px(10.0))
-            .py(px(9.0))
+            .py(px(8.0))
             .rounded(px(t().raio.medium))
             .bg(hsla(com_alfa(v.p.text, if clicavel { 0.045 * h } else { 0.0 })))
             .flex()
@@ -363,14 +365,14 @@ impl Casca {
             .when(clicavel, |d| d.cursor_pointer())
             .child(
                 div()
-                    .size(px(32.0))
+                    .size(px(28.0))
                     .flex_none()
-                    .rounded(px(9.0))
-                    .bg(v.ac_a(0.10 + 0.06 * h))
+                    .rounded(px(8.0))
+                    .bg(v.ac_a(0.08 * h))
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(ico(icone, 16.0, v.ac())),
+                    .child(ico(icone, 16.0, if h > 0.5 { v.ac() } else { v.fraco() })),
             )
             .child(
                 div()
@@ -387,7 +389,8 @@ impl Casca {
                     .when(!sub.is_empty(), |d| {
                         d.child(
                             tipo(div(), t().tipo.caption)
-                                .text_color(v.fraco())
+                                .text_color(v.tenue())
+                                .when(h < 0.5, |d| d.truncate())
                                 .child(sub.to_owned()),
                         )
                     }),

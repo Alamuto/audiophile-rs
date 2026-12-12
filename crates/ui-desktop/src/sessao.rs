@@ -34,6 +34,8 @@ pub struct Sessao {
     pub aba_ativa: usize,
     /// buscas feitas, a mais recente primeiro (retorno R9, item 6)
     pub buscas: Vec<String>,
+    /// retorno R9, item 22: a largura da lateral arrastada pelo usuário (`None`: a do layout)
+    pub largura_lateral: Option<f32>,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -82,6 +84,7 @@ mod testes {
             abas: vec![("soulseek".into(), 0), ("playlists".into(), 7)],
             aba_ativa: 4,
             buscas: vec!["toxicity".into()],
+            largura_lateral: Some(300.0),
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

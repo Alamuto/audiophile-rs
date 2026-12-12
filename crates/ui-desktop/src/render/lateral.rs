@@ -126,6 +126,10 @@ impl Casca {
             if ocultas.iter().any(|o| o == k) {
                 continue;
             }
+            // retorno R9, item 19: na tela Playlists a lista já está no meio; a mesma lista aqui era repetida
+            if *k == "playlists" && self.tela == Tela::Playlists && self.detalhe.is_none() {
+                continue;
+            }
             let itens: Vec<Linha> = match *k {
                 "fixados" => cfg
                     .fixados
@@ -237,7 +241,7 @@ impl Casca {
         let h_rol = self.rolagem("lateral");
         let barra = self.barra_rolagem("lateral", &h_rol.0.borrow().base_handle.clone(), v, cx);
         div()
-            .w(px(crate::layout::atual().largura_lateral))
+            .w(px(self.lateral_w()))
             .flex_none()
             .h_full()
             .when(crate::layout::atual().barra_em_cima, |d| d.mt(px(8.0)))

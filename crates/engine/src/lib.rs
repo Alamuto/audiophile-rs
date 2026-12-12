@@ -632,6 +632,11 @@ impl Motor {
         Ok(self.banco().buscar(consulta, limite)?)
     }
 
+    /// Quantas playlists comuns sobram repetidas (mesmo nome e mesmas faixas que uma mais antiga).
+    pub fn playlists_repetidas(&self) -> Res<usize> {
+        Ok(self.banco().playlists_repetidas()?.iter().map(|(_, s)| s.len()).sum())
+    }
+
     /// Apaga as playlists comuns repetidas (mesmo nome e mesmas faixas), ficando a mais antiga de cada
     /// grupo. Devolve quantas saíram.
     pub fn juntar_playlists_repetidas(&self) -> Res<usize> {

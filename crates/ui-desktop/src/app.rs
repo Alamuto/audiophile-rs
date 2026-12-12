@@ -625,6 +625,9 @@ pub struct Casca {
     pub busca_aba: usize,
     /// histórico da busca, a mais recente primeiro; `buscas_todas` abre a lista inteira
     pub buscas: Vec<String>,
+    /// retorno R9, item 22: a lateral arrastada (largura) e o arrasto em curso (x e largura no começo)
+    pub largura_lateral: Option<f32>,
+    pub arrastando_lateral: Option<(f32, f32)>,
     pub buscas_todas: bool,
     pub busca_categoria: Option<crate::buscar_ui::Categoria>,
     pub rolagem_busca: ScrollHandle,
@@ -1031,6 +1034,8 @@ impl Casca {
             descobrir_salvas: Default::default(),
             busca_aba: 0,
             buscas: sessao.buscas.clone(),
+            largura_lateral: sessao.largura_lateral,
+            arrastando_lateral: None,
             buscas_todas: false,
             busca_categoria: None,
             rolagem_busca: ScrollHandle::new(),
@@ -2652,6 +2657,7 @@ impl Casca {
                 .collect(),
             aba_ativa: self.abas.ativa,
             buscas: self.buscas.clone(),
+            largura_lateral: self.largura_lateral,
             rolagens: if self.motor.config().vista.lembrar_rolagem {
                 self.rolagens
                     .iter()
