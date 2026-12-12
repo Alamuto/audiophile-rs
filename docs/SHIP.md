@@ -61,3 +61,9 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   SmartScreen, primeiros passos, celular, pareamento, migração, atualizar, conferir o SHA-256, onde ficam os
   dados, desinstalar, o que vai para a internet, problemas comuns). As capturas são de perfis novos, sem a
   coleção real. Os rótulos citados foram conferidos no código e no `en.ftl`.
+- **Código aberto (12/12):** `Alamuto/audiophile-rs` ficou público (GPL-3.0, README com estrutura e build). Antes, o
+  histórico foi reescrito com `git filter-repo`: o e-mail dos commits virou o `noreply` do GitHub e as capturas de
+  tela (que mostravam a coleção real) saíram de todos os commits; o código ficou idêntico. Os hashes de commit
+  citados nos documentos de antes deste dia não valem mais. Cópia completa do histórico antigo, só local:
+  `projeto audiofilo\backup-audiophile-rs-historico-2026-12-12.git`. As capturas continuam no disco, ignoradas
+  pelo `.gitignore`, e este repositório local já commita com o `noreply`.
