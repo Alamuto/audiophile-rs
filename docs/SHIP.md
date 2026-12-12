@@ -53,3 +53,6 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   botão do widget em âmbar com traço escuro. A cor da capa que toca continua por cima, como antes. O
   `tools/android/gerar.py` tinha se desencontrado do código (faltavam o ícone `languages` e o "Menos movimento"
   em `Tokens.kt`): agora gera os dois. Conferido no emulador e no PC com perfil novo.
+- **L6 ✅ (12/12):** v1.0.0 publicada em `Alamuto/audiophile-releases` (zip 1343bb40…4dda, APK 7e97ea7d…1a16, os
+  dois `.sha256` e as notas), já com o acento âmbar (os arquivos foram trocados minutos depois de publicar, antes de
+  qualquer instalação). O app 1.0.0 extraído procura atualização e responde "em dia". **Próximo: L7–L10, do usuário.**
