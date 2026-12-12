@@ -9,3 +9,8 @@
 /android/app/src/main/jniLibs/
 /android/app/src/main/java/uniffi/
 /dist/
+
+# capturas de tela: mostram a coleção de quem testa; ficam fora do repositório
+/docs/capturas/
+/android/capturas/
+/proofs/**/capturas/
