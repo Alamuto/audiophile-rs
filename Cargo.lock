@@ -9033,6 +9033,7 @@ dependencies = [
  "core-model",
  "core-pipeline",
  "core-store",
+ "embed-resource",
  "engine",
  "gpui-kit",
  "gpui-pre-windows",

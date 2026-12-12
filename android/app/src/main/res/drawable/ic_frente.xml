@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Frente do ícone: a onda de áudio (Lucide "audio-waveform", ISC), branca, na zona segura de 66 dp. -->
+<!-- Frente do ícone: o "a" do Monograma âmbar (retorno R9, item 25; docs/marca/7-monograma.svg), na zona segura de 66 dp. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="30" android:translateY="30" android:scaleX="2" android:scaleY="2">
+    <group android:translateX="27" android:translateY="27" android:scaleX="2.25" android:scaleY="2.25">
         <path
-            android:pathData="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"
-            android:strokeColor="#FFFFFF" android:strokeWidth="2"
+            android:pathData="M15.3 12.7a4.3 4.3 0 1 1 -8.6 0a4.3 4.3 0 1 1 8.6 0z"
+            android:strokeColor="#17151A" android:strokeWidth="2.4" />
+        <path
+            android:pathData="M15.4 8.3V15.5Q15.4 17.8 17.3 16.9L19.7 15.5"
+            android:strokeColor="#17151A" android:strokeWidth="2.4"
             android:strokeLineCap="round" android:strokeLineJoin="round" />
     </group>
 </vector>

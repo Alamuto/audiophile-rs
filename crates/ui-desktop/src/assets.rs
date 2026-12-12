@@ -156,6 +156,8 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/plug.svg", include_bytes!("../assets/icons/plug.svg")),
     ("icons/globe.svg", include_bytes!("../assets/icons/globe.svg")),
     ("icons/arrow-left.svg", include_bytes!("../assets/icons/arrow-left.svg")),
+    // retorno R9, item 25: o "a" do Monograma âmbar (não é Lucide)
+    ("icons/marca.svg", include_bytes!("../assets/icons/marca.svg")),
     ("icons/arrow-up.svg", include_bytes!("../assets/icons/arrow-up.svg")),
     (
         "icons/arrow-up-down.svg",

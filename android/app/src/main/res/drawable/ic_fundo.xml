@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fundo do ícone: o acento padrão do design system (tokens.toml [accent] default) em degradê. -->
+<!-- Fundo do ícone: o âmbar do Monograma (retorno R9, item 25). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="315" android:startColor="#7C6CF2" android:endColor="#4A3FB8" />
+    <solid android:color="#F2A33A" />
 </shape>

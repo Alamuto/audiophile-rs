@@ -27,7 +27,7 @@ Soulseek, layout, conteúdo e, por último, a identidade visual (feita junto com
 | 19 | Playlists repetidas na tela (lateral + coluna do meio) | F | ✅ na tela Playlists a lateral não repete a lista; "Juntar N repetidas" no menu + |
 | 20 | Tela cheia em 4K: coisas demais, não adapta ao DPI | F | ✅ "Tamanho da interface" (Automático cresce em tela larga: 2560 px → 115%); troca ao vivo |
 | 21 | Player e capas desalinhados, não acompanham a janela; duração com largura fixa | F | ✅ laterais da barra com a mesma largura (centro no meio) e crescendo com a janela; tempos largos para > 1 h |
-| 22 | Painéis redimensionáveis (Sua biblioteca etc.) | F | ✅ a lateral se arrasta pela beirada (200–520 px, lembrada; duplo clique volta ao padrão) — arrasto não testado na tela |
+| 22 | Painéis redimensionáveis (Sua biblioteca etc.) | F | ✅ a lateral se arrasta por uma alça própria no vão (200–520 px, lembrada; duplo clique volta ao padrão). 12/12: a 1ª versão cobria a barra de rolagem da lateral; agora o trilho fica dentro dela e o arrasto vale na janela inteira (testado na tela) |
 | 23 | Configurações "busy" demais | F | ✅ linhas mais calmas: ícone sem caixa e explicação numa linha (inteira ao passar o mouse) |
 | 24 | Álbum vazio por dentro: breve história do álbum, se houver fonte | G | ✅ "Sobre o álbum": MusicBrainz → Wikidata → resumo da Wikipédia no idioma do app (senão inglês/português), guardado em historias/; sem fonte, nada aparece |
-| 25 | Identidade visual (ícone/marca): várias ideias para o usuário escolher | H | 🗳️ 7 ideias em `docs/marca/ideias.html` (grande, 48 px e 20 px); a escolha está no QUESTIONARIO_R9_RETORNO |
+| 25 | Identidade visual (ícone/marca): várias ideias para o usuário escolher | H | ✅ escolhido o 7, Monograma âmbar (12/12): .exe (`recursos/audiophile.ico`, 16–256 px, gerado por `tools/dev/icone_app.py`), barra de título e ícone adaptativo do celular |

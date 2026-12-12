@@ -1,0 +1,2 @@
+// Retorno R9, item 25: o ícone do app (Monograma âmbar). O GPUI carrega o ícone de ID 1 para a janela.
+1 ICON "audiophile.ico"

@@ -245,8 +245,9 @@ impl Casca {
             .flex_none()
             .h_full()
             .when(crate::layout::atual().barra_em_cima, |d| d.mt(px(8.0)))
-            .ml(px(8.0))
-            .mr(px(8.0))
+            // o vão do lado do conteúdo é a alça de arrasto (render.rs), não margem
+            .when(crate::layout::atual().lateral != crate::layout::Lado::Direita, |d| d.ml(px(8.0)))
+            .when(crate::layout::atual().lateral == crate::layout::Lado::Direita, |d| d.mr(px(8.0)))
             .mb(px(8.0))
             .pt(px(12.0))
             .px(px(6.0))
@@ -262,6 +263,9 @@ impl Casca {
                     .relative()
                     .flex_1()
                     .min_h_0()
+                    // o trilho da rolagem (14 px, à direita da lista) fica dentro da lateral: o vão de fora é
+                    // da alça de arrasto (retorno R9, item 22)
+                    .mr(px(10.0))
                     .child(
                         uniform_list(
                             "lateral_bib",

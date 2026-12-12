@@ -2,6 +2,10 @@
 
 Cada pergunta tem a opção recomendada marcada com ★. Responder "aceito" vale as ★.
 
+**Respostas (12/12/2026):** 1 = c (Monograma âmbar), aplicado no .exe, na barra de título e no celular; 5: o
+usuário testou e a alça não pegava (ela e a rolagem da lateral se cobriam), corrigido e testado na tela; 2–4 =
+as ★ (ficam como estão).
+
 ## A. Identidade visual (item 25)
 
 1. **Ícone do app.** As 7 ideias estão em `docs/marca/ideias.html`, cada uma em tamanho grande, 48 px e 20 px

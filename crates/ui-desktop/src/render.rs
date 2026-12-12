@@ -2143,11 +2143,8 @@ impl Render for Casca {
                     me.cursor_visivel = false;
                     cx.notify();
                 }
-                if let Some((x0, w0)) = me.arrastando_lateral {
-                    let dx = f32::from(ev.position.x) - x0;
-                    let dx = if crate::layout::atual().lateral == crate::layout::Lado::Direita { -dx } else { dx };
-                    me.largura_lateral = Some((w0 + dx).clamp(LATERAL_MIN, LATERAL_MAX));
-                    cx.notify();
+                if me.arrastando_lateral.is_some() {
+                    // tratado pelo ouvinte da janela (abaixo, no fim da raiz)
                 } else if me.arrastando_busca.is_some() {
                     me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
                     cx.notify();
@@ -2174,19 +2171,25 @@ impl Render for Casca {
         // retorno R9, item 22: a lateral se arrasta pela beirada (duplo clique volta ao tamanho padrão)
         let alca = lateral.is_some().then(|| {
             let ativo = self.arrastando_lateral.is_some();
-            div().w(px(0.0)).h_full().relative().child(
-                div()
+            // uma faixa de verdade no vão (8 px) entre a lateral e o conteúdo: nada por cima nem por baixo dela
+            div()
                     .id("alca_lateral")
-                    .absolute()
-                    .top_0()
+                    .group("alca_lateral")
+                    .w(px(8.0))
+                    .flex_none()
                     .h_full()
-                    .w(px(10.0))
-                    .left(px(-9.0))
+                    .py(px(12.0))
                     .cursor(gpui_kit::CursorStyle::ResizeLeftRight)
                     .flex()
                     .justify_center()
-                    .child(div().w(px(2.0)).h_full().rounded_full().bg(if ativo { v.ac() } else { v.ac_a(0.0) }))
-                    .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.0))))
+                    .child(
+                        div()
+                            .w(px(2.0))
+                            .h_full()
+                            .rounded_full()
+                            .bg(if ativo { v.ac() } else { v.ac_a(0.0) })
+                            .group_hover("alca_lateral", |s| s.bg(v.ac_a(0.6))),
+                    )
                     .on_mouse_down(
                         MouseButton::Left,
                         cx.listener(|me, ev: &MouseDownEvent, _, cx| {
@@ -2198,14 +2201,47 @@ impl Render for Casca {
                             }
                             cx.notify();
                         }),
-                    ),
-            )
+                    )
         });
         let meio = match lay.lateral {
             crate::layout::Lado::Direita => div().flex_1().min_h_0().flex().child(conteudo).children(alca).children(lateral),
             _ => div().flex_1().min_h_0().flex().children(lateral).children(alca).child(conteudo),
         };
         raiz = if lay.barra_em_cima { raiz.child(barra).child(meio) } else { raiz.child(meio).child(barra) };
+        // retorno R9, item 22: durante o arrasto da lateral, o movimento e a soltura valem na janela inteira
+        // (o on_mouse_move da raiz só ouve onde ela não está coberta)
+        if self.arrastando_lateral.is_some() {
+            let eu = cx.entity().downgrade();
+            raiz = raiz.child(
+                canvas(
+                    |_, _, _| {},
+                    move |_, _, window, _| {
+                        let e1 = eu.clone();
+                        window.on_mouse_event(move |ev: &MouseMoveEvent, fase, _, cx| {
+                            if fase != gpui_kit::DispatchPhase::Capture {
+                                return;
+                            }
+                            let _ = e1.update(cx, |me, cx| {
+                                if let Some((x0, w0)) = me.arrastando_lateral {
+                                    let dx = f32::from(ev.position.x) - x0;
+                                    let dx = if crate::layout::atual().lateral == crate::layout::Lado::Direita { -dx } else { dx };
+                                    me.largura_lateral = Some((w0 + dx).clamp(LATERAL_MIN, LATERAL_MAX));
+                                    cx.notify();
+                                }
+                            });
+                        });
+                        let e2 = eu.clone();
+                        window.on_mouse_event(move |_: &gpui_kit::MouseUpEvent, fase, _, cx| {
+                            if fase == gpui_kit::DispatchPhase::Capture {
+                                let _ = e2.update(cx, |me, cx| me.soltar_arrasto(cx));
+                            }
+                        });
+                    },
+                )
+                .absolute()
+                .size_0(),
+            );
+        }
         if let Some(c) = self.cartao_letra(&v, cx) {
             raiz = raiz.child(c);
         }

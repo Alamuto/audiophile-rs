@@ -78,7 +78,18 @@ impl Casca {
             .gap(px(8.0))
             .pl(px(10.0))
             .pr(px(8.0))
-            .child(ico("audio-waveform", 18.0, v.ac()))
+            // retorno R9, item 25: o Monograma âmbar (fundo no acento, "a" escuro)
+            .child(
+                div()
+                    .size(px(20.0))
+                    .flex_none()
+                    .rounded(px(5.5))
+                    .bg(v.ac())
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(ico("marca", 16.0, hsla([0.09, 0.09, 0.09, 1.0]))),
+            )
             .child(voltar)
             .child(abas)
             // o vão entre as abas e as ações arrasta a janela
