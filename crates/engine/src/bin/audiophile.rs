@@ -1925,6 +1925,7 @@ fn aparelho_de_teste(locais: &Locais, params: &[String]) -> engine::Res<ExitCode
                     tipo: TipoBusca::Album,
                     auto: Some(true),
                     wishlist: false,
+                    permitir_perdas: false,
                     chave: None,
                 };
                 match cel.chamar_ou_enfileirar(op).await.map_err(erro)? {

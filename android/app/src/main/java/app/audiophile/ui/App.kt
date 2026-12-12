@@ -212,7 +212,10 @@ fun App() {
         ) { (aba, n, tela) ->
             guardado.SaveableStateProvider("$aba/$n/$tela") {
                 if (c == null) {
-                    Box(Modifier.fillMaxSize())
+                    // 1.0.3: a coleção ainda vem do núcleo; um sinal de vida em vez da tela preta
+                    Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                        androidx.compose.material3.CircularProgressIndicator(color = app.audiophile.tema.acento, strokeWidth = 3.dp)
+                    }
                 } else {
                     when (tela) {
                         Tela.Raiz ->

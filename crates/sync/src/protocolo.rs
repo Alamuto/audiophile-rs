@@ -119,6 +119,9 @@ pub enum Operacao {
         auto: Option<bool>,
         #[serde(default)]
         wishlist: bool,
+        /// Aceita uma versão com perdas (MP3…) quando não houver sem perdas (1.0.3: o "Aceita MP3" do celular).
+        #[serde(default)]
+        permitir_perdas: bool,
         /// Evita pedir duas vezes o mesmo (8 a 80 caracteres).
         #[serde(default)]
         chave: Option<String>,
@@ -464,6 +467,7 @@ mod testes {
                 tipo: TipoBusca::Artista,
                 auto: Some(true),
                 wishlist: true,
+                permitir_perdas: true,
                 chave: Some("k-12345678".into()),
             },
             Operacao::Volume { volume: 0.5 },

@@ -329,6 +329,7 @@ impl Palco {
             tipo: Default::default(),
             auto: Some(true),
             wishlist: false,
+            permitir_perdas: false,
             chave: None,
         });
         r["id"].as_str().or_else(|| r["request"]["id"].as_str()).map(str::to_owned).unwrap_or_else(|| r["id"].to_string())
@@ -506,6 +507,7 @@ fn pedido_sem_rede_vai_ao_reconectar() {
             tipo: Default::default(),
             auto: Some(true),
             wishlist: false,
+            permitir_perdas: false,
             chave: Some("ensaio-offline-dummy".into()),
         }))
         .unwrap();
@@ -555,6 +557,7 @@ fn cancelar_do_celular() {
         tipo: Default::default(),
         auto: Some(false),
         wishlist: false,
+        permitir_perdas: false,
         chave: None,
     });
     let id = r["id"].as_str().unwrap().to_owned();

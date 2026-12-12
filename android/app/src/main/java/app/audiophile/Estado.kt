@@ -168,7 +168,20 @@ class Estado(private val ctx: Context) {
     fun recarregar() {
         val b = bib ?: return
         escopo.launch {
-            val c = withContext(Dispatchers.IO) { runCatching { Colecao(b.colecao(), b.recentes(40u)) }.getOrNull() }
+            val t0 = System.nanoTime()
+            val c =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        val ti = System.nanoTime()
+                        val info = b.colecao()
+                        val t1 = System.nanoTime()
+                        val rec = b.recentes(40u)
+                        val t2 = System.nanoTime()
+                        Colecao(info, rec).also {
+                            Log.i("audiophile", "coleção: ${info.faixas.size} faixas, fila ${(ti - t0) / 1_000_000} ms, núcleo ${(t1 - ti) / 1_000_000} ms, recentes ${(t2 - t1) / 1_000_000} ms")
+                        }
+                    }.onFailure { Log.e("audiophile", "coleção", it) }.getOrNull()
+                }
             if (c != null) {
                 colecao = c
                 if (!restaurada) {

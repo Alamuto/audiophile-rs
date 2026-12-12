@@ -201,6 +201,7 @@ async fn fila_sem_rede_processa_uma_vez() {
             tipo: Default::default(),
             auto: None,
             wishlist: false,
+            permitir_perdas: false,
             chave: None,
         },
     };

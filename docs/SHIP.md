@@ -127,3 +127,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   - Conferido num perfil de rascunho (dois FLAC falsos de um álbum, um avulso, um verdadeiro): acha os três
     falsos e desenha as ações. Os cliques não foram feitos na tela (a janela de teste ficou coberta); o caminho
     do pedido está no teste `flac_falso_pede_versao_sem_perdas_e_troca_so_o_que_esta_ruim`.
+  - *Celular: abertura presa na tela preta.* A varredura de toda abertura fria segurava o banco do núcleo até
+    acabar, e a coleção (e a tela do PC, que espera por ela) ficava preta o tempo todo. A varredura agora tem
+    uma ligação própria com o banco (WAL) e uma trava só dela; a coleção sai em dezenas de ms com a varredura
+    rodando (teste `colecao_nao_espera_a_varredura`, que falha no código antigo). Enquanto a coleção não chega,
+    um indicador no lugar da tela preta; o log diz quanto a coleção levou.
+  - *Celular: "Pedir" ao PC não baixava.* O pedido saía sem `auto`, e o PC buscava e ficava esperando alguém
+    escolher, ao contrário do que a tela promete. Agora vai com `auto` (baixa sozinho com candidato de
+    confiança alta; sem um, pede a escolha) e com o "Aceita MP3" (campo novo `permitir_perdas` no pedido; um PC
+    antigo ignora).

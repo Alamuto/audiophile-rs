@@ -289,7 +289,7 @@ private fun Pedir(nav: Navegacao) {
                     textStyle = estilo(Tokens.tipoBody, cores.text),
                     cursorBrush = SolidColor(acento),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo); termo = "" } }),
+                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas); termo = "" } }),
                 )
             }
             if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.textMuted, 18.dp) { termo = "" }
@@ -305,7 +305,7 @@ private fun Pedir(nav: Navegacao) {
                 BotaoGrande(Icones.download, tr("Pedir"), true) {
                     if (termo.isBlank()) return@BotaoGrande
                     foco.clearFocus()
-                    pc.pedir(termo.trim(), tipo)
+                    pc.pedir(termo.trim(), tipo, perdas)
                     termo = ""
                 }
             }

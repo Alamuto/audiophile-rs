@@ -279,8 +279,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     // ── pedidos ──
 
-    fun pedir(consulta: String, tipo: String) =
-        enviar(JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("chave", chave(consulta, tipo)), trf("Pedido ao PC: {consulta}", "consulta" to consulta))
+    /** "Pedir": o PC busca e baixa sozinho o melhor candidato de confiança (`auto`); sem um, pede a escolha. */
+    fun pedir(consulta: String, tipo: String, perdas: Boolean = false) =
+        enviar(
+            JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("auto", true).put("permitir_perdas", perdas)
+                .put("chave", chave(consulta + if (perdas) "|perdas" else "", tipo)),
+            trf("Pedido ao PC: {consulta}", "consulta" to consulta),
+        )
 
     fun pedirCandidato(candidato: String, rotulo: String) =
         enviar(JSONObject().put("op", "pedir").put("candidato", candidato).put("chave", chave(candidato, "c")), trf("Pedido ao PC: {rotulo}", "rotulo" to rotulo))

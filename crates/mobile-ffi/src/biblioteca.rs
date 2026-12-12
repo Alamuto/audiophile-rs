@@ -146,6 +146,11 @@ pub struct OndaInfo {
 #[derive(uniffi::Object)]
 pub struct Biblioteca {
     banco: Mutex<Banco>,
+    /// O arquivo do banco: a varredura abre uma ligação só dela (WAL), para a coleção, as playlists e
+    /// o resto não esperarem a varredura inteira (1.0.3: a abertura ficava preta até ela acabar).
+    arquivo_banco: PathBuf,
+    /// Uma varredura por vez.
+    varrendo: Mutex<()>,
     capas: PathBuf,
     colecao: Mutex<Option<Arc<Colecao>>>,
     config: Mutex<ConfigBiblioteca>,
@@ -281,9 +286,12 @@ const ORIGEM_PC: &str = "pc";
 pub fn abrir_biblioteca(dados: String) -> Result<Arc<Biblioteca>, ErroBiblioteca> {
     let dir = PathBuf::from(dados);
     std::fs::create_dir_all(dir.join("capas")).map_err(falhou)?;
-    let banco = Banco::abrir(&dir.join("biblioteca.db")).map_err(falhou)?;
+    let arquivo_banco = dir.join("biblioteca.db");
+    let banco = Banco::abrir(&arquivo_banco).map_err(falhou)?;
     Ok(Arc::new(Biblioteca {
         banco: Mutex::new(banco),
+        arquivo_banco,
+        varrendo: Mutex::new(()),
         capas: dir.join("capas"),
         colecao: Mutex::new(None),
         config: Mutex::new(ConfigBiblioteca::default()),
@@ -370,7 +378,8 @@ impl Biblioteca {
         ouvinte: Arc<dyn OuvinteVarredura>,
     ) -> Result<ResumoVarredura, ErroBiblioteca> {
         let t0 = std::time::Instant::now();
-        let mut b = self.banco.lock().unwrap();
+        let _so_uma = self.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut b = Banco::abrir(&self.arquivo_banco).map_err(falhou)?;
         // acerta a lista de pastas com o banco
         for p in b.pastas().map_err(falhou)? {
             if !pastas.contains(&p.caminho) {
@@ -904,6 +913,51 @@ mod testes {
     struct Mudo;
     impl OuvinteVarredura for Mudo {
         fn andamento(&self, _: FaseVarredura, _: u32, _: u32) {}
+    }
+
+    /// Segura a varredura no meio até o teste soltar.
+    struct Trava(std::sync::Mutex<Option<std::sync::mpsc::Sender<()>>>, std::sync::Mutex<std::sync::mpsc::Receiver<()>>);
+    impl OuvinteVarredura for Trava {
+        fn andamento(&self, fase: FaseVarredura, _: u32, _: u32) {
+            if fase == FaseVarredura::Lendo
+                && let Some(tx) = self.0.lock().unwrap().take()
+            {
+                tx.send(()).unwrap();
+                let _ = self.1.lock().unwrap().recv();
+            }
+        }
+    }
+
+    /// 1.0.3: a coleção (e as playlists) abrem com a varredura rodando, sem esperar por ela.
+    #[test]
+    fn colecao_nao_espera_a_varredura() {
+        let base = std::env::temp_dir().join(format!("ffi-varrendo-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let musica = base.join("Music").join("A - B");
+        std::fs::create_dir_all(&musica).unwrap();
+        std::fs::write(musica.join("01 - Um.wav"), wav(500)).unwrap();
+        let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
+        let pasta = base.join("Music").to_string_lossy().into_owned();
+        bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
+        std::fs::write(musica.join("02 - Dois.wav"), wav(500)).unwrap();
+
+        let (no_meio_tx, no_meio) = std::sync::mpsc::channel();
+        let (soltar, soltar_rx) = std::sync::mpsc::channel();
+        let ouvinte = Arc::new(Trava(std::sync::Mutex::new(Some(no_meio_tx)), std::sync::Mutex::new(soltar_rx)));
+        let b2 = bib.clone();
+        let p2 = pasta.clone();
+        let t = std::thread::spawn(move || b2.varrer(vec![p2], false, ouvinte).unwrap());
+        no_meio.recv().unwrap();
+        // a varredura está parada no meio: a coleção de antes sai já
+        let (tx, rx) = std::sync::mpsc::channel();
+        let b3 = bib.clone();
+        std::thread::spawn(move || tx.send((b3.colecao().unwrap().faixas.len(), b3.playlists().unwrap().len() + b3.recentes(40).unwrap().len())).unwrap());
+        let (n, _) = rx.recv_timeout(std::time::Duration::from_secs(3)).expect("a coleção esperou a varredura");
+        assert_eq!(n, 1);
+        soltar.send(()).unwrap();
+        assert_eq!(t.join().unwrap().novos, 1);
+        assert_eq!(bib.colecao().unwrap().faixas.len(), 2);
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

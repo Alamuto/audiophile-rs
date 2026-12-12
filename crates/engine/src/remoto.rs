@@ -547,7 +547,7 @@ impl Hub for HubMotor {
                 }
                 Err(erro(codigos::NAO_ACHADO, "candidato não encontrado"))
             }
-            Operacao::Pedir { consulta, tipo: t, auto, wishlist, chave, .. } => {
+            Operacao::Pedir { consulta, tipo: t, auto, wishlist, permitir_perdas, chave, .. } => {
                 let consulta = consulta.unwrap_or_default();
                 if consulta.trim().is_empty() {
                     return Err(erro(codigos::PEDIDO_INVALIDO, "falta a consulta ou o candidato"));
@@ -564,7 +564,7 @@ impl Hub for HubMotor {
                     tipo: tipo(t),
                     auto: auto.unwrap_or(false),
                     wishlist,
-                    com_perdas: false,
+                    com_perdas: permitir_perdas,
                     origem: "celular".into(),
                     chave_idem: chave,
                 };
