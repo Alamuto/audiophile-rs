@@ -943,6 +943,7 @@ impl Casca {
             .when(a.hi_res, |d| d.child(Self::selo(tr!("Hi-Res"), true, v)));
         let botoes = div().flex().gap(px(10.0)).child(tocar).child(aleat);
         let painel_sel = self.painel_selecao(ai, v, cx);
+        let sobre = self.sobre_album(&a.artista, &a.titulo, v, cx);
 
         let mut raiz = div().size_full().relative();
         if let Some(f) = fundo {
@@ -979,6 +980,7 @@ impl Casca {
                 .flex_col()
                 .child(div().pb(px(4.0)).child(voltar))
                 .child(faixas.mt(px(10.0)))
+                .children(sobre)
                 .child(div().h(px(24.0)));
             return raiz.child(div().size_full().flex().gap(px(32.0)).child(esquerda).child(direita));
         }
@@ -1014,7 +1016,40 @@ impl Casca {
                 .child(cabeca)
                 .when_some(painel_sel, |d, p| d.child(p.mt(px(18.0))))
                 .child(faixas)
+                .children(sobre)
                 .child(div().h(px(24.0))),
+        )
+    }
+
+    /// Retorno R9, item 24: o cartão "Sobre o álbum" (só quando há história; o link abre a fonte).
+    fn sobre_album(&mut self, artista: &str, album: &str, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+        let h = self.historia_do_album(artista, album, cx)?;
+        if h.texto.trim().is_empty() {
+            return None;
+        }
+        let url = h.url.clone();
+        let fonte = if h.idioma.is_empty() { "Wikipedia".to_owned() } else { format!("Wikipedia ({})", h.idioma) };
+        Some(
+            div()
+                .mt(px(28.0))
+                .max_w(px(760.0))
+                .p(px(18.0))
+                .rounded(px(t().raio.large))
+                .bg(hsla(com_alfa(v.p.text, 0.04)))
+                .flex()
+                .flex_col()
+                .gap(px(8.0))
+                .child(tipo(div(), t().tipo.headline).font_weight(peso(650.0)).child(tr!("Sobre o álbum")))
+                .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(h.texto.clone()))
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .id("alb_sobre_fonte")
+                        .text_color(v.tenue())
+                        .cursor_pointer()
+                        .hover(|s| s.text_color(v.ac()))
+                        .child(trf!("Fonte: {a0} · abrir", a0 = fonte))
+                        .on_click(cx.listener(move |_, _, _, cx| cx.open_url(&url))),
+                ),
         )
     }
 

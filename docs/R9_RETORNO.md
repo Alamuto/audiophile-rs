@@ -29,5 +29,5 @@ Soulseek, layout, conteúdo e, por último, a identidade visual (feita junto com
 | 21 | Player e capas desalinhados, não acompanham a janela; duração com largura fixa | F | ✅ laterais da barra com a mesma largura (centro no meio) e crescendo com a janela; tempos largos para > 1 h |
 | 22 | Painéis redimensionáveis (Sua biblioteca etc.) | F | ✅ a lateral se arrasta pela beirada (200–520 px, lembrada; duplo clique volta ao padrão) — arrasto não testado na tela |
 | 23 | Configurações "busy" demais | F | ✅ linhas mais calmas: ícone sem caixa e explicação numa linha (inteira ao passar o mouse) |
-| 24 | Álbum vazio por dentro: breve história do álbum, se houver fonte | G | ⏳ |
+| 24 | Álbum vazio por dentro: breve história do álbum, se houver fonte | G | ✅ "Sobre o álbum": MusicBrainz → Wikidata → resumo da Wikipédia no idioma do app (senão inglês/português), guardado em historias/; sem fonte, nada aparece |
 | 25 | Identidade visual (ícone/marca): várias ideias para o usuário escolher | H | ⏳ |

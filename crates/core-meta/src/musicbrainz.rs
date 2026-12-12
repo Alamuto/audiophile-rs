@@ -367,6 +367,45 @@ pub fn artista_de(v: &Value) -> Artista {
     }
 }
 
+/// Retorno R9, item 24: o Wikidata (QID) do grupo de lançamentos de um álbum, achado por artista e
+/// título (só um grupo com o mesmo título, sem acento nem caixa, e nota ≥ 90). `Ok(None)`: não achou.
+pub fn wikidata_do_album(artista: &str, album: &str) -> Res<Option<String>> {
+    let q = consulta_lucene(&[("artist", artista), ("releasegroup", album)]);
+    if q.is_empty() {
+        return Ok(None);
+    }
+    let Some(v) = consultar("release-group", &[("query", q.as_str()), ("limit", "5")])? else {
+        return Ok(None);
+    };
+    let alvo = http::dobrar(album);
+    let grupo = v
+        .get("release-groups")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .find(|g| g.get("score").and_then(Value::as_u64).unwrap_or(0) >= 90 && http::dobrar(&s(g, "title")) == alvo)
+        .map(|g| s(g, "id"));
+    let Some(id) = grupo.filter(|i| e_mbid(i)) else {
+        return Ok(None);
+    };
+    let Some(g) = consultar(&format!("release-group/{id}"), &[("inc", "url-rels")])? else {
+        return Ok(None);
+    };
+    Ok(qid_das_relacoes(&g))
+}
+
+fn qid_das_relacoes(v: &Value) -> Option<String> {
+    v.get("relations")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|r| s(r, "type") == "wikidata")
+        .find_map(|r| {
+            let url = r.get("url").map(|u| s(u, "resource")).unwrap_or_default();
+            url.rsplit('/').next().filter(|q| q.starts_with('Q')).map(str::to_owned)
+        })
+}
+
 /// Capa da frente (500 px) do Cover Art Archive. `Ok(None)`: não tem.
 pub fn capa_frente(mbid_lancamento: &str) -> Res<Option<Vec<u8>>> {
     if !e_mbid(mbid_lancamento) {

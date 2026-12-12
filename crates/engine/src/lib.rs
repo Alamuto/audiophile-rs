@@ -9,6 +9,7 @@ pub mod curadoria;
 pub mod diagnostico;
 pub mod esteira;
 pub mod fundo;
+pub mod historia;
 pub mod instalar;
 pub mod logs;
 pub mod migracao;
@@ -93,6 +94,10 @@ impl Locais {
     /// Fotos de artistas baixadas.
     pub fn artistas(&self) -> PathBuf {
         self.dados.join("artistas")
+    }
+    /// Retorno R9, item 24: as histórias dos álbuns (uma por arquivo).
+    pub fn historias(&self) -> PathBuf {
+        self.dados.join("historias")
     }
 }
 
