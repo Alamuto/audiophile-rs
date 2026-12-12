@@ -4,7 +4,10 @@
 # com "apk", monta o app de prova; "app" só remonta o app (Kotlin), sem recompilar o núcleo. Rust, alvo e cache do Gradle ficam em volumes do Docker.
 # Imagem: docker build -t audiophile-android tools/android  (depende da auxio-build do app3).
 R="$(cd "$(dirname "$0")/../.." && pwd -W 2>/dev/null || pwd)"
-MSYS_NO_PATHCONV=1 docker run --rm --cpus=24 -v "$R:/src" \
+# L2: a chave de lançamento (fora do repositório), só leitura; sem a pasta, o release usa a de depuração
+A="${AUDIOPHILE_ASSINATURA:-$HOME/.audiophile-assinatura}"
+ASS=(); [ -d "$A" ] && ASS=(-v "$(cd "$A" && pwd -W 2>/dev/null || pwd):/assinatura:ro")
+MSYS_NO_PATHCONV=1 docker run --rm --cpus=24 -v "$R:/src" "${ASS[@]}" \
   -v audiophile-rustup:/root/.rustup -v audiophile-cargo:/root/.cargo -v audiophile-target:/target \
   -v auxio-gradle:/root/.gradle -v audiophile-android-home:/root/.android -v auxio-sdk:/opt/android-sdk \
   audiophile-android bash /src/tools/android/dentro.sh "$@"

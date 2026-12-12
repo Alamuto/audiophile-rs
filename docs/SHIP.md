@@ -29,3 +29,22 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - Árabe, persa e hebraico ficam escondidos no PC: o GPUI não desenha escrita da direita para a esquerda.
 - Parte das traduções está marcada "a revisar".
 - "Mandar diagnóstico ao PC", do celular, fica para o começo da R10.
+
+## Andamento
+
+- **L1 ✅ (12/12):** workspace `1.0.0`; celular `1.0.0` (`versionCode 100`); notas em `docs/NOTAS-1.0.md`.
+- **L2 ✅ (12/12):** chave `audiophile-lancamento.jks` (RSA 4096, 100 anos, CN=Audiophile) em
+  `%USERPROFILE%\.audiophile-assinatura\`, com a senha em `assinatura.properties` (gerada, nunca mostrada).
+  Criada por `tools/android/criar_chave.sh`; o Docker monta a pasta em `/assinatura` (só leitura) e o
+  `build.gradle.kts` assina o release com ela (sem a pasta, cai na de depuração com aviso). **Guarde uma cópia
+  da pasta.**
+- **L3 ✅ (12/12):** o app não compilava desde a R8.10 (`I18n.kt`: `it` sombreado dentro do `getOrElse`),
+  corrigido. APK release assinado com a chave nova (`apksigner`: CN=Audiophile); no emulador abre na
+  primeira execução (25 idiomas, 1.0.0) e o monkey de 5 000 eventos passou sem queda. As boas-vindas dos dois
+  apps e a barra de título do PC usam o Monograma âmbar com a cor fixa da marca.
+- **L4 ✅ (12/12):** `empacotar.ps1` compila em `target\pacote` com `CARGO_ENCODED_RUSTFLAGS`
+  (`--remap-path-prefix`; a raiz tem espaço) e `CFLAGS=/d1trimfile` (o `__FILE__` do código C das dependências):
+  os caminhos desta máquina não vão para o binário publicado (sobra só o endereço público do repositório de
+  versões). Zip de 50,4 MB, SHA-256 `65643560…d73f`; extraído, `audiophile --version` = 1.0.0 e o app abre num
+  perfil novo. APK em `dist/Audiophile-1.0.0.apk` (+ `.sha256`), sem o nome de usuário nas bibliotecas.
+- **L5 ✅ (12/12):** 658 testes, clippy sem avisos, matriz 616/0 pendentes.

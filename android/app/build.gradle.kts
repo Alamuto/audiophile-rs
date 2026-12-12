@@ -1,7 +1,16 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// L2 (docs/SHIP.md): a chave de lançamento mora fora do repositório. No Docker ela entra em /assinatura
+// (tools/android/docker.sh); fora dele, AUDIOPHILE_ASSINATURA aponta a pasta. Sem ela, o release sai com a
+// chave de depuração (serve para medir, não para distribuir).
+val pastaAssinatura = file(System.getenv("AUDIOPHILE_ASSINATURA") ?: "/assinatura")
+val propsAssinatura = File(pastaAssinatura, "assinatura.properties")
+val assinatura = Properties().apply { if (propsAssinatura.isFile) propsAssinatura.inputStream().use { load(it) } }
 
 android {
     namespace = "app.audiophile"
@@ -11,8 +20,8 @@ android {
         applicationId = "app.audiophile"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.6.1"
+        versionCode = 100
+        versionName = "1.0.0"
     }
 
     compileOptions {
@@ -22,6 +31,17 @@ android {
 
     buildFeatures { compose = true }
 
+    signingConfigs {
+        if (assinatura.isNotEmpty()) {
+            create("lancamento") {
+                storeFile = File(pastaAssinatura, assinatura.getProperty("arquivo"))
+                storePassword = assinatura.getProperty("senha")
+                keyAlias = assinatura.getProperty("alias")
+                keyPassword = assinatura.getProperty("senha")
+            }
+        }
+    }
+
     buildTypes {
         // R6.8: o build de medida (partida a frio, rolagem) assinado com a chave de depuração
         release {
@@ -29,7 +49,12 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (assinatura.isNotEmpty()) {
+                signingConfigs.getByName("lancamento")
+            } else {
+                logger.warn("Audiophile: sem a chave de lançamento; o release sai com a chave de depuração")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

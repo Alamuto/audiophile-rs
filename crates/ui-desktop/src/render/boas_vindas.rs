@@ -156,6 +156,9 @@ impl Casca {
 
     fn bv_cabeca(icone_n: &'static str, titulo: &str, texto: &str, v: &V) -> Div {
         let pulso = pulso_lento();
+        // "marca": o Monograma âmbar (retorno R9, item 25), com a cor fixa da marca, não a do tema
+        let marca = icone_n == "marca";
+        let ambar: crate::cor::Cor = [0xF2 as f32 / 255.0, 0xA3 as f32 / 255.0, 0x3A as f32 / 255.0, 1.0];
         div()
             .flex()
             .flex_col()
@@ -164,13 +167,13 @@ impl Casca {
                 div()
                     .size(px(64.0))
                     .rounded(px(t().raio.large))
-                    .bg(hsla(com_alfa(v.acento, 0.14)))
+                    .bg(if marca { hsla(ambar) } else { hsla(com_alfa(v.acento, 0.14)) })
                     .border_1()
-                    .border_color(hsla(com_alfa(v.acento, 0.25 + 0.2 * pulso)))
+                    .border_color(hsla(com_alfa(if marca { ambar } else { v.acento }, 0.25 + 0.2 * pulso)))
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(ico(icone_n, 28.0, v.ac())),
+                    .child(ico(icone_n, if marca { 44.0 } else { 28.0 }, if marca { hsla([0.09, 0.08, 0.1, 1.0]) } else { v.ac() })),
             )
             .child(tipo(div(), t().tipo.title1).child(titulo.to_owned()))
             .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto.to_owned()))
@@ -220,7 +223,7 @@ impl Casca {
             .flex_col()
             .gap(px(22.0))
             .child(Self::bv_cabeca(
-                "audio-lines",
+                "marca",
                 tr!("Boas-vindas ao Audiophile"),
                 tr!("Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
                  disputa atenção com a música. São dois passos rápidos."),

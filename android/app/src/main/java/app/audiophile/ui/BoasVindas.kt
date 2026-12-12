@@ -103,7 +103,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
                     when (p) {
                         0 -> {
-                            Cabeca(Icones.audioLines, tr("Boas-vindas ao Audiophile"), tr("Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos."))
+                            Cabeca(null, tr("Boas-vindas ao Audiophile"), tr("Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos."))
                             Spacer(Modifier.height(Tokens.x6))
                             Texto(tr("IDIOMA"), Tokens.tipoMicro, cores.textFaint)
                             Spacer(Modifier.height(Tokens.x2))
@@ -163,8 +163,13 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
 }
 
 @Composable
-private fun Cabeca(icone: ImageVector, titulo: String, texto: String) {
-    Icon(icone, null, Modifier.size(40.dp), tint = acento)
+private fun Cabeca(icone: ImageVector?, titulo: String, texto: String) {
+    // sem ícone: a marca (Monograma âmbar), a mesma do PC
+    if (icone == null) {
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.audiophile.R.drawable.marca), null, Modifier.size(40.dp))
+    } else {
+        Icon(icone, null, Modifier.size(40.dp), tint = acento)
+    }
     Spacer(Modifier.height(Tokens.x4))
     Box(Modifier.semantics { heading() }) { Texto(titulo, Tokens.tipoTitle1, linhas = 2) }
     Spacer(Modifier.height(Tokens.x3))

@@ -31,7 +31,7 @@ object Idioma {
     }
 
     /** Código e nome no próprio idioma. */
-    fun oferecidos(): List<Pair<String, String>> = lista.map { it[0] to it.getOrElse(1) { it[0] } }
+    fun oferecidos(): List<Pair<String, String>> = lista.map { l -> l[0] to l.getOrElse(1) { l[0] } }
 
     /** R8.10: tradução de máquina que ninguém revisou ainda. */
     fun aRevisar(codigo: String): Boolean = lista.any { it[0] == codigo && it.getOrNull(2) == "1" }
