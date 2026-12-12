@@ -3412,6 +3412,18 @@ t-14da8447 = Alles
 # tr: Je luisterde ernaar, maar het is al meer dan zes maanden niet afgespeeld
 t-e36ee1d7 = Je luisterde ernaar, maar het is al meer dan zes maanden niet afgespeeld
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} gecontroleerd: allemaal echt lossless
+t-581998d4 = { $a0 } gecontroleerd: allemaal echt lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} gecontroleerd: {a1} nep-FLACs en {a2} verdacht
+t-1caa78dd = { $a0 } gecontroleerd: { $a1 } nep-FLACs en { $a2 } verdacht
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Er is geen lossless muziek in de collectie om te controleren
+t-fd5ae2ef = Er is geen lossless muziek in de collectie om te controleren
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filter dat niet in banden past is weggelaten
 t-6c62153e = ; 1 filter dat niet in banden past is weggelaten
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ van “{ $nome }” toegepast
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automatisch
+t-aabe9118 = Automatisch
 
 # pt: Avançado
 # tr: Geavanceerd
@@ -3908,6 +3924,10 @@ t-90c43e00 = Bezig
 # tr: Pipeline-collectie
 t-47d407bf = Pipeline-collectie
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: {a0} aanvullen: de pipeline zoekt het album en downloadt alleen de ontbrekende nummers (volg het in het Pipeline-scherm)
+t-8a0b088b = { $a0 } aanvullen: de pipeline zoekt het album en downloadt alleen de ontbrekende nummers (volg het in het Pipeline-scherm)
+
 # pt: Completar a discografia
 # tr: De discografie aanvullen
 t-634b1eb9 = De discografie aanvullen
@@ -3983,6 +4003,10 @@ t-604ce550 = Profiel “{ $nome }” wordt uitgevoerd
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Profiel “{nome}” is met problemen geëindigd (code {a0}); details: audiophile converter --profile
 t-ae07f08a = Profiel “{ $nome }” is met problemen geëindigd (code { $a0 }); details: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Zoeken naar een betere versie van {a0}: volg het in het Pipeline-scherm
+t-b3a4e580 = Zoeken naar een betere versie van { $a0 }: volg het in het Pipeline-scherm
 
 # pt: Procurar versão melhor
 # tr: Een betere versie zoeken
@@ -4317,6 +4341,10 @@ t-6cce1902 = De back-up kon niet worden opgeslagen: { $e }
 # tr: Verwijderen is mislukt: {e}
 t-7e82dac3 = Verwijderen is mislukt: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Kon de playlists niet samenvoegen: {e}
+t-d8b561d4 = Kon de playlists niet samenvoegen: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: De limiet moet groter zijn dan nul.
 t-b9917fb6 = De limiet moet groter zijn dan nul.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} uit de afspeellijst gehaald
 t-16b26f47 = { $a0 } uit de afspeellijst gehaald
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} dubbele verwijderd; de oudste van elk is bewaard
+t-a9a76f23 = { $a0 } dubbele verwijderd; de oudste van elk is bewaard
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” geïmporteerd: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Zoeken op Soulseek
 # tr: “{q}” zoeken op Soulseek
 t-f88f320d = “{ $q }” zoeken op Soulseek
 
+# pt: Buscas recentes
+# tr: Recente zoekopdrachten
+t-7114ff29 = Recente zoekopdrachten
+
 # pt: Da sua coleção
 # tr: Uit je collectie
 t-e70b75e7 = Uit je collectie
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Decennia
 # pt: Explorar
 # tr: Verkennen
 t-c6ca27c6 = Verkennen
+
+# pt: Limpar histórico
+# tr: Geschiedenis wissen
+t-8ec690f1 = Geschiedenis wissen
+
+# pt: Mostrar menos
+# tr: Minder tonen
+t-c859f1f9 = Minder tonen
 
 # pt: Nada aqui por enquanto.
 # tr: Nog niets hier.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Opgeslagen
 # tr: Opslaan in Ontdekken
 t-78007018 = Opslaan in Ontdekken
 
+# pt: Tirar do histórico
+# tr: Uit geschiedenis verwijderen
+t-bdbe1f99 = Uit geschiedenis verwijderen
+
 # pt: Tocar inteira
 # tr: Het hele nummer afspelen
 t-e50d879c = Het hele nummer afspelen
+
+# pt: Ver todo o histórico
+# tr: Hele geschiedenis bekijken
+t-5986d150 = Hele geschiedenis bekijken
 
 # pt: Ver tudo
 # tr: Alles bekijken
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FINLAND
 # tr: FRANKRIJK
 t-f0fa5bef = FRANKRIJK
 
+# pt: Fonte: {a0} · abrir
+# tr: Bron: {a0} · openen
+t-36b7bb21 = Bron: { $a0 } · openen
+
 # pt: Foto: Wikimedia Commons
 # tr: Photo: Wikimedia Commons
 t-7f67032d = Photo: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Filter wissen
 # pt: Montando a coleção…
 # tr: De collectie opbouwen…
 t-07004958 = De collectie opbouwen…
-
-# pt: Mostrar menos
-# tr: Minder tonen
-t-c859f1f9 = Minder tonen
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = ZWITSERLAND
 # pt: Seleção
 # tr: Selectie
 t-3a32e8c7 = Selectie
+
+# pt: Sobre o álbum
+# tr: Over het album
+t-8bfdece1 = Over het album
 
 # pt: Sua coleção está vazia
 # tr: Je collectie is leeg
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Hoe het apparaat deze computer toont · { $nome }
 # tr: Metadata aanvullen
 t-efb46554 = Metadata aanvullen
 
+# pt: Conferindo…
+# tr: Controleren…
+t-cfc236ce = Controleren…
+
 # pt: Conferir
 # tr: Controleren
 t-ec4c4717 = Controleren
 
+# pt: Conferir de novo
+# tr: Opnieuw controleren
+t-973a5412 = Opnieuw controleren
+
 # pt: Conferir integridade
 # tr: Integriteit controleren
 t-65f747df = Integriteit controleren
+
+# pt: Conferir se é sem perda de verdade
+# tr: Controleren of het echt lossless is
+t-c06be522 = Controleren of het echt lossless is
 
 # pt: Contas
 # tr: Accounts
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = De titel blijft altijd. Je kunt dit ook wijzigen met een rechtsklik
 # tr: Kijkt in het spectrum naar MP3-afkappingen
 t-317dbf72 = Kijkt in het spectrum naar MP3-afkappingen
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Bekijkt het spectrum van elke FLAC (en WAV, AIFF…) in de collectie op omgezette MP3's. Kan even duren; er wordt niets gewijzigd
+t-0286347f = Bekijkt het spectrum van elke FLAC (en WAV, AIFF…) in de collectie op omgezette MP3's. Kan even duren; er wordt niets gewijzigd
+
 # pt: Onda na linha do tempo
 # tr: Golf op de tijdlijn
 t-4611039e = Golf op de tijdlijn
@@ -6473,6 +6545,10 @@ t-5b997173 = Alleen de titel
 # tr: Geldt alleen in de coverindeling
 t-e962fbb8 = Geldt alleen in de coverindeling
 
+# pt: Tamanho da interface
+# tr: Grootte van de interface
+t-fe568ae5 = Grootte van de interface
+
 # pt: Tamanho da letra
 # tr: Grootte van de songtekst
 t-881ba71a = Grootte van de songtekst
@@ -6524,6 +6600,10 @@ t-cfb96a48 = De apps wisselen
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Alles hier geldt meteen en wordt opgeslagen.
 t-8ae0ba69 = Alles hier geldt meteen en wordt opgeslagen.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Alles groeit mee, bovenop de schaal van Windows · nu {a0}%
+t-0319af46 = Alles groeit mee, bovenop de schaal van Windows · nu { $a0 }%
 
 # pt: Título e artista
 # tr: Titel en artiest
@@ -6677,9 +6757,21 @@ t-0976818c = luisteren profiel rich presence
 # tr: scrobbling favoriet profiel account
 t-04298155 = scrobbling favoriet profiel account
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} gecontroleerd · {a1} met een probleem (hieronder)
+t-59918071 = { $a0 } gecontroleerd · { $a1 } met een probleem (hieronder)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} gecontroleerd: allemaal echt lossless
+t-d25916e6 = { $a0 } gecontroleerd: allemaal echt lossless
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} kleur accent windows violet blauw groen roze
 t-5a8b8e48 = { $a0 } kleur accent windows violet blauw groen roze
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} van {a1} · {a2} met een probleem
+t-53e01cae = { $a0 } van { $a1 } · { $a2 } met een probleem
 
 # pt: {a0} fontes
 # tr: {a0} lettertypen
@@ -7477,6 +7569,10 @@ t-d59d5371 = Slim · { $a0 }
 # tr: Naar Nummers
 t-1fb04158 = Naar Nummers
 
+# pt: Juntar {a0} repetidas
+# tr: {a0} dubbele samenvoegen
+t-8d6d9be7 = { $a0 } dubbele samenvoegen
+
 # pt: LISTA INTELIGENTE
 # tr: SLIMME LIJST
 t-8d64ef94 = SLIMME LIJST
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Verbinden bij het openen van de app
 # tr: Verbind met Soulseek om gebruikers te zien
 t-445fcb5e = Verbind met Soulseek om gebruikers te zien
 
+# pt: Conferindo o espectro…
+# tr: Spectrum controleren…
+t-a20b526e = Spectrum controleren…
+
 # pt: Confiáveis
 # tr: Vertrouwd
 t-a2372d8b = Vertrouwd
@@ -8176,6 +8276,10 @@ t-2891d53e = Voltooide wissen
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Grote lijsten duren even; de verbinding blijft open.
 t-7c4324b2 = Grote lijsten duren even; de verbinding blijft open.
+
+# pt: Melhor qualidade primeiro
+# tr: Beste kwaliteit eerst
+t-70a94bbd = Beste kwaliteit eerst
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Vergrendelde beperkte mappen tonen
@@ -8481,6 +8585,10 @@ t-b045bc25 = zoek, download en deel muziek met mensen die van hetzelfde houden
 # tr: komt overeen met het einde van het woord
 t-eaf44410 = komt overeen met het einde van het woord
 
+# pt: de {usuario}
+# tr: van {usuario}
+t-fdf7072c = van { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: wachtrij {fila} · {a0}
 t-ddd11c0d = wachtrij { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = exacte zin
 # pt: o roteador não abriu: {e}
 # tr: de router heeft het niet geopend: {e}
 t-1a486383 = de router heeft het niet geopend: { $e }
+
+# pt: para {usuario}
+# tr: naar {usuario}
+t-9e7722c9 = naar { $usuario }
 
 # pt: resultado
 # tr: resultaat
@@ -9633,6 +9745,10 @@ t-a54af4ad = Wachtrij · { $a0 }
 # tr: Instrumentaal
 t-19bad85d = Instrumentaal
 
+# pt: Mais opções
+# tr: Meer opties
+t-e0a98dcc = Meer opties
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
 t-3caeccc2 = LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Afstand.flac
 # tr: 05 Vuurtoren.flac
 t-8d5d7ab4 = 05 Vuurtoren.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Iets in het spectrum lijkt niet lossless
+t-b67df90a = Iets in het spectrum lijkt niet lossless
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
 t-05c8406e = Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
@@ -10041,6 +10161,18 @@ t-c432606d = Verbinden…
 # tr: Verbind met Soulseek om te zoeken.
 t-73b4d741 = Verbind met Soulseek om te zoeken.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Afsnijding bij {a0}: kan van een MP3 of AAC komen
+t-dfe6199e = Afsnijding bij { $a0 }: kan van een MP3 of AAC komen
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Afsnijding bij {a0}: een lossy bestand omgezet naar FLAC
+t-7d430469 = Afsnijding bij { $a0 }: een lossy bestand omgezet naar FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Te kort of te stil om te beoordelen
+t-e6edaeb2 = Te kort of te stil om te beoordelen
+
 # pt: Desconectado
 # tr: Verbinding verbroken
 t-5f4bc3ab = Verbinding verbroken
@@ -10068,6 +10200,14 @@ t-37bdea2f = Typ de gebruikersnaam in het veld ernaast.
 # pt: Estes filtros valem para toda busca nova
 # tr: Deze filters gelden voor elke nieuwe zoekopdracht
 t-68c5d5fb = Deze filters gelden voor elke nieuwe zoekopdracht
+
+# pt: FLAC falso
+# tr: Nep-FLAC
+t-57958162 = Nep-FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Nep-FLAC: {nome}. {a0}
+t-5a7aa602 = Nep-FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Soulseek kon niet worden gestart: { $e }
 # tr: Soulseek weigerde de aanmelding: {m}
 t-63bb9cac = Soulseek weigerde de aanmelding: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Het spectrum loopt helemaal door, zoals bij een echte FLAC
+t-0aebd5a9 = Het spectrum loopt helemaal door, zoals bij een echte FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: De gebruikersnaam mag maximaal 30 tekens hebben, zonder spaties aan de uiteinden.
 t-444024d0 = De gebruikersnaam mag maximaal 30 tekens hebben, zonder spaties aan de uiteinden.
@@ -10197,6 +10341,14 @@ t-53738e0f = Afgemeld bij Soulseek. Het wachtwoord is van deze computer gewist.
 # tr: Zonder
 t-1fb19078 = Zonder
 
+# pt: Sem laudo
+# tr: Geen rapport
+t-62b9902b = Geen rapport
+
+# pt: Sem perda real
+# tr: Echt lossless
+t-7d257bfc = Echt lossless
+
 # pt: Sem porta livre: {erro}
 # tr: Geen vrije poort: {erro}
 t-7858b89a = Geen vrije poort: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Je Soulseek-account is elders aangemeld; deze sessie is beëindigd.
 # pt: Sua conta entrou em outro lugar
 # tr: Je account is elders aangemeld
 t-d249a57a = Je account is elders aangemeld
+
+# pt: Suspeito
+# tr: Verdacht
+t-91cd0459 = Verdacht
 
 # pt: Tamanho
 # tr: Grootte
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } in wachtrij
 # pt: {quanto} para “{termo}”
 # tr: {quanto} voor “{termo}”
 t-33cf890b = { $quanto } voor “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Een lossy bestand omgezet naar FLAC
+t-6668391b = Een lossy bestand omgezet naar FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” staat nu op de verlanglijst: wordt af en toe automatisch gezocht

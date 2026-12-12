@@ -3412,6 +3412,18 @@ t-14da8447 = Tutto
 # tr: Lo ascoltavi, ma non viene riprodotto da più di sei mesi
 t-e36ee1d7 = Lo ascoltavi, ma non viene riprodotto da più di sei mesi
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Controllati {a0}: tutti davvero lossless
+t-581998d4 = Controllati { $a0 }: tutti davvero lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Controllati {a0}: {a1} FLAC falsi e {a2} sospetti
+t-1caa78dd = Controllati { $a0 }: { $a1 } FLAC falsi e { $a2 } sospetti
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Nella collezione non c'è musica lossless da controllare
+t-fd5ae2ef = Nella collezione non c'è musica lossless da controllare
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtro che non entra nelle bande è stato escluso
 t-6c62153e = ; 1 filtro che non entra nelle bande è stato escluso
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ di “{ $nome }” applicato
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automatico
+t-aabe9118 = Automatico
 
 # pt: Avançado
 # tr: Avanzate
@@ -3908,6 +3924,10 @@ t-90c43e00 = In corso
 # tr: Raccolta della pipeline
 t-47d407bf = Raccolta della pipeline
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Completamento di {a0}: la pipeline cerca l'album e scarica solo le tracce mancanti (seguilo nella schermata Pipeline)
+t-8a0b088b = Completamento di { $a0 }: la pipeline cerca l'album e scarica solo le tracce mancanti (seguilo nella schermata Pipeline)
+
 # pt: Completar a discografia
 # tr: Completa la discografia
 t-634b1eb9 = Completa la discografia
@@ -3983,6 +4003,10 @@ t-604ce550 = Profilo “{ $nome }” in esecuzione
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Il profilo “{nome}” è terminato con problemi (codice {a0}); dettagli: audiophile converter --profile
 t-ae07f08a = Il profilo “{ $nome }” è terminato con problemi (codice { $a0 }); dettagli: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Ricerca di una versione migliore di {a0}: seguila nella schermata Pipeline
+t-b3a4e580 = Ricerca di una versione migliore di { $a0 }: seguila nella schermata Pipeline
 
 # pt: Procurar versão melhor
 # tr: Cerca una versione migliore
@@ -4317,6 +4341,10 @@ t-6cce1902 = Impossibile salvare il backup: { $e }
 # tr: Impossibile eliminare: {e}
 t-7e82dac3 = Impossibile eliminare: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Impossibile unire le playlist: {e}
+t-d8b561d4 = Impossibile unire le playlist: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Il limite deve essere maggiore di zero.
 t-b9917fb6 = Il limite deve essere maggiore di zero.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} rimossi dalla playlist
 t-16b26f47 = { $a0 } rimossi dalla playlist
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} doppioni rimossi; è rimasta la più vecchia di ognuna
+t-a9a76f23 = { $a0 } doppioni rimossi; è rimasta la più vecchia di ognuna
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” importata: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Cerca su Soulseek
 # tr: Cerca “{q}” su Soulseek
 t-f88f320d = Cerca “{ $q }” su Soulseek
 
+# pt: Buscas recentes
+# tr: Ricerche recenti
+t-7114ff29 = Ricerche recenti
+
 # pt: Da sua coleção
 # tr: Dalla tua raccolta
 t-e70b75e7 = Dalla tua raccolta
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Decenni
 # pt: Explorar
 # tr: Esplora
 t-c6ca27c6 = Esplora
+
+# pt: Limpar histórico
+# tr: Cancella cronologia
+t-8ec690f1 = Cancella cronologia
+
+# pt: Mostrar menos
+# tr: Mostra meno
+t-c859f1f9 = Mostra meno
 
 # pt: Nada aqui por enquanto.
 # tr: Ancora niente qui.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Salvato
 # tr: Salva in Scopri
 t-78007018 = Salva in Scopri
 
+# pt: Tirar do histórico
+# tr: Togli dalla cronologia
+t-bdbe1f99 = Togli dalla cronologia
+
 # pt: Tocar inteira
 # tr: Riproduci per intero
 t-e50d879c = Riproduci per intero
+
+# pt: Ver todo o histórico
+# tr: Vedi tutta la cronologia
+t-5986d150 = Vedi tutta la cronologia
 
 # pt: Ver tudo
 # tr: Vedi tutto
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FINLANDIA
 # tr: FRANCIA
 t-f0fa5bef = FRANCIA
 
+# pt: Fonte: {a0} · abrir
+# tr: Fonte: {a0} · apri
+t-36b7bb21 = Fonte: { $a0 } · apri
+
 # pt: Foto: Wikimedia Commons
 # tr: Photo: Wikimedia Commons
 t-7f67032d = Photo: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Cancella filtro
 # pt: Montando a coleção…
 # tr: Creazione della raccolta…
 t-07004958 = Creazione della raccolta…
-
-# pt: Mostrar menos
-# tr: Mostra meno
-t-c859f1f9 = Mostra meno
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = SVIZZERA
 # pt: Seleção
 # tr: Selezione
 t-3a32e8c7 = Selezione
+
+# pt: Sobre o álbum
+# tr: Informazioni sull'album
+t-8bfdece1 = Informazioni sull'album
 
 # pt: Sua coleção está vazia
 # tr: La tua raccolta è vuota
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Come il dispositivo mostra questo computer · { $nome }
 # tr: Completa i metadati
 t-efb46554 = Completa i metadati
 
+# pt: Conferindo…
+# tr: Controllo…
+t-cfc236ce = Controllo…
+
 # pt: Conferir
 # tr: Controlla
 t-ec4c4717 = Controlla
 
+# pt: Conferir de novo
+# tr: Controlla di nuovo
+t-973a5412 = Controlla di nuovo
+
 # pt: Conferir integridade
 # tr: Controlla l'integrità
 t-65f747df = Controlla l'integrità
+
+# pt: Conferir se é sem perda de verdade
+# tr: Controlla se è davvero lossless
+t-c06be522 = Controlla se è davvero lossless
 
 # pt: Contas
 # tr: Account
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Il titolo resta sempre. Puoi cambiarlo anche con il clic destro sul
 # tr: Guarda lo spettro per i tagli degli MP3
 t-317dbf72 = Guarda lo spettro per i tagli degli MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Esamina lo spettro di ogni FLAC (e WAV, AIFF…) della collezione alla ricerca di MP3 convertiti. Può richiedere tempo; non viene modificato nulla
+t-0286347f = Esamina lo spettro di ogni FLAC (e WAV, AIFF…) della collezione alla ricerca di MP3 convertiti. Può richiedere tempo; non viene modificato nulla
+
 # pt: Onda na linha do tempo
 # tr: Onda sulla timeline
 t-4611039e = Onda sulla timeline
@@ -6473,6 +6545,10 @@ t-5b997173 = Solo il titolo
 # tr: Vale solo nel formato copertina
 t-e962fbb8 = Vale solo nel formato copertina
 
+# pt: Tamanho da interface
+# tr: Dimensione dell'interfaccia
+t-fe568ae5 = Dimensione dell'interfaccia
+
 # pt: Tamanho da letra
 # tr: Dimensione del testo
 t-881ba71a = Dimensione del testo
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Cambia le app
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Tutto qui vale subito e viene salvato.
 t-8ae0ba69 = Tutto qui vale subito e viene salvato.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Tutto cresce insieme, oltre al ridimensionamento di Windows · ora {a0}%
+t-0319af46 = Tutto cresce insieme, oltre al ridimensionamento di Windows · ora { $a0 }%
 
 # pt: Título e artista
 # tr: Titolo e artista
@@ -6677,9 +6757,21 @@ t-0976818c = ascolto profilo rich presence
 # tr: scrobbling preferiti profilo account
 t-04298155 = scrobbling preferiti profilo account
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} controllati · {a1} con problemi (sotto)
+t-59918071 = { $a0 } controllati · { $a1 } con problemi (sotto)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} controllati: tutti davvero lossless
+t-d25916e6 = { $a0 } controllati: tutti davvero lossless
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} colore accento windows viola blu verde rosa
 t-5a8b8e48 = { $a0 } colore accento windows viola blu verde rosa
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} di {a1} · {a2} con problemi
+t-53e01cae = { $a0 } di { $a1 } · { $a2 } con problemi
 
 # pt: {a0} fontes
 # tr: {a0} caratteri
@@ -7477,6 +7569,10 @@ t-d59d5371 = Intelligente · { $a0 }
 # tr: Vai a Brani
 t-1fb04158 = Vai a Brani
 
+# pt: Juntar {a0} repetidas
+# tr: Unisci {a0} doppioni
+t-8d6d9be7 = Unisci { $a0 } doppioni
+
 # pt: LISTA INTELIGENTE
 # tr: LISTA INTELLIGENTE
 t-8d64ef94 = LISTA INTELLIGENTE
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Connetti all'apertura dell'app
 # tr: Connettiti a Soulseek per vedere gli utenti
 t-445fcb5e = Connettiti a Soulseek per vedere gli utenti
 
+# pt: Conferindo o espectro…
+# tr: Controllo dello spettro…
+t-a20b526e = Controllo dello spettro…
+
 # pt: Confiáveis
 # tr: Fidati
 t-a2372d8b = Fidati
@@ -8176,6 +8276,10 @@ t-2891d53e = Cancella i terminati
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Gli elenchi grandi richiedono tempo; la connessione resta aperta.
 t-7c4324b2 = Gli elenchi grandi richiedono tempo; la connessione resta aperta.
+
+# pt: Melhor qualidade primeiro
+# tr: Prima la qualità migliore
+t-70a94bbd = Prima la qualità migliore
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Mostra le cartelle riservate bloccate
@@ -8481,6 +8585,10 @@ t-b045bc25 = cerca, scarica e condividi musica con chi ama le stesse cose
 # tr: corrisponde alla fine della parola
 t-eaf44410 = corrisponde alla fine della parola
 
+# pt: de {usuario}
+# tr: da {usuario}
+t-fdf7072c = da { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: coda {fila} · {a0}
 t-ddd11c0d = coda { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = frase esatta
 # pt: o roteador não abriu: {e}
 # tr: il router non l'ha aperta: {e}
 t-1a486383 = il router non l'ha aperta: { $e }
+
+# pt: para {usuario}
+# tr: a {usuario}
+t-9e7722c9 = a { $usuario }
 
 # pt: resultado
 # tr: risultato
@@ -9633,6 +9745,10 @@ t-a54af4ad = Coda · { $a0 }
 # tr: Strumentale
 t-19bad85d = Strumentale
 
+# pt: Mais opções
+# tr: Altre opzioni
+t-e0a98dcc = Altre opzioni
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB non ha questo testo. Metti un file .lrc con lo stesso nome accanto al brano e comparirà qui, sincronizzato.
 t-3caeccc2 = LRCLIB non ha questo testo. Metti un file .lrc con lo stesso nome accanto al brano e comparirà qui, sincronizzato.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distanza.flac
 # tr: 05 Faro.flac
 t-8d5d7ab4 = 05 Faro.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Qualcosa nello spettro non sembra lossless
+t-b67df90a = Qualcosa nello spettro non sembra lossless
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Artista, album, brano…  (-parola esclude, *parte corrisponde alla fine)
 t-05c8406e = Artista, album, brano…  (-parola esclude, *parte corrisponde alla fine)
@@ -10041,6 +10161,18 @@ t-c432606d = Connessione…
 # tr: Connettiti a Soulseek per cercare.
 t-73b4d741 = Connettiti a Soulseek per cercare.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Taglio a {a0}: potrebbe venire da un MP3 o AAC
+t-dfe6199e = Taglio a { $a0 }: potrebbe venire da un MP3 o AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Taglio a {a0}: è un file lossy convertito in FLAC
+t-7d430469 = Taglio a { $a0 }: è un file lossy convertito in FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Troppo breve o silenzioso per giudicare
+t-e6edaeb2 = Troppo breve o silenzioso per giudicare
+
 # pt: Desconectado
 # tr: Disconnesso
 t-5f4bc3ab = Disconnesso
@@ -10068,6 +10200,14 @@ t-37bdea2f = Scrivi il nome utente nel campo accanto.
 # pt: Estes filtros valem para toda busca nova
 # tr: Questi filtri valgono per ogni nuova ricerca
 t-68c5d5fb = Questi filtri valgono per ogni nuova ricerca
+
+# pt: FLAC falso
+# tr: FLAC falso
+t-57958162 = FLAC falso
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC falso: {nome}. {a0}
+t-5a7aa602 = FLAC falso: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Impossibile avviare Soulseek: { $e }
 # tr: Soulseek ha rifiutato l'accesso: {m}
 t-63bb9cac = Soulseek ha rifiutato l'accesso: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Lo spettro arriva fino in cima, come un vero FLAC
+t-0aebd5a9 = Lo spettro arriva fino in cima, come un vero FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Il nome utente ha fino a 30 caratteri, senza spazi alle estremità.
 t-444024d0 = Il nome utente ha fino a 30 caratteri, senza spazi alle estremità.
@@ -10197,6 +10341,14 @@ t-53738e0f = Disconnesso da Soulseek. La password è stata cancellata da questo 
 # tr: Senza
 t-1fb19078 = Senza
 
+# pt: Sem laudo
+# tr: Nessun referto
+t-62b9902b = Nessun referto
+
+# pt: Sem perda real
+# tr: Davvero lossless
+t-7d257bfc = Davvero lossless
+
 # pt: Sem porta livre: {erro}
 # tr: Nessuna porta libera: {erro}
 t-7858b89a = Nessuna porta libera: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Il tuo account Soulseek ha effettuato l'accesso altrove; questa ses
 # pt: Sua conta entrou em outro lugar
 # tr: Il tuo account ha effettuato l'accesso altrove
 t-d249a57a = Il tuo account ha effettuato l'accesso altrove
+
+# pt: Suspeito
+# tr: Sospetto
+t-91cd0459 = Sospetto
 
 # pt: Tamanho
 # tr: Dimensione
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } in coda
 # pt: {quanto} para “{termo}”
 # tr: {quanto} per “{termo}”
 t-33cf890b = { $quanto } per “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: È un file lossy convertito in FLAC
+t-6668391b = È un file lossy convertito in FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” è entrato nella lista dei desideri: cercato in automatico ogni tanto

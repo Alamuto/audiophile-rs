@@ -3412,6 +3412,18 @@ t-14da8447 = همه
 # tr: قبلاً گوش می‌دادید اما بیش از شش ماه است پخش نشده
 t-e36ee1d7 = قبلاً گوش می‌دادید اما بیش از شش ماه است پخش نشده
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} بررسی شد: همه واقعاً بدون افت
+t-581998d4 = { $a0 } بررسی شد: همه واقعاً بدون افت
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} بررسی شد: {a1} FLAC جعلی و {a2} مشکوک
+t-1caa78dd = { $a0 } بررسی شد: { $a1 } FLAC جعلی و { $a2 } مشکوک
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: در مجموعه موسیقی بدون افتی برای بررسی نیست
+t-fd5ae2ef = در مجموعه موسیقی بدون افتی برای بررسی نیست
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ؛ ۱ فیلتر که در باندها نمی‌گنجد کنار گذاشته شد
 t-6c62153e = ؛ ۱ فیلتر که در باندها نمی‌گنجد کنار گذاشته شد
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ «{ $nome }» اعمال شد
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: خودکار
+t-aabe9118 = خودکار
 
 # pt: Avançado
 # tr: پیشرفته
@@ -3908,6 +3924,10 @@ t-90c43e00 = در حال انجام
 # tr: مجموعه خط پردازش
 t-47d407bf = مجموعه خط پردازش
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: در حال کامل کردن {a0}: خط پردازش آلبوم را می‌جوید و فقط قطعه‌های جاافتاده را دانلود می‌کند (در صفحهٔ خط پردازش دنبال کنید)
+t-8a0b088b = در حال کامل کردن { $a0 }: خط پردازش آلبوم را می‌جوید و فقط قطعه‌های جاافتاده را دانلود می‌کند (در صفحهٔ خط پردازش دنبال کنید)
+
 # pt: Completar a discografia
 # tr: تکمیل دیسکوگرافی
 t-634b1eb9 = تکمیل دیسکوگرافی
@@ -3983,6 +4003,10 @@ t-604ce550 = پروفایل «{ $nome }» در حال اجراست
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: پروفایل «{nome}» با مشکل تمام شد (کد {a0})؛ جزئیات: audiophile converter --profile
 t-ae07f08a = پروفایل «{ $nome }» با مشکل تمام شد (کد { $a0 })؛ جزئیات: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: در جست‌وجوی نسخهٔ بهتر {a0}: در صفحهٔ خط پردازش دنبال کنید
+t-b3a4e580 = در جست‌وجوی نسخهٔ بهتر { $a0 }: در صفحهٔ خط پردازش دنبال کنید
 
 # pt: Procurar versão melhor
 # tr: جستجوی نسخه بهتر
@@ -4317,6 +4341,10 @@ t-6cce1902 = پشتیبان ذخیره نشد: { $e }
 # tr: حذف نشد: {e}
 t-7e82dac3 = حذف نشد: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: ادغام فهرست‌های پخش ممکن نشد: {e}
+t-d8b561d4 = ادغام فهرست‌های پخش ممکن نشد: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: حد باید بزرگ‌تر از صفر باشد.
 t-b9917fb6 = حد باید بزرگ‌تر از صفر باشد.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } در «{ $nome }»{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} از لیست پخش حذف شد
 t-16b26f47 = { $a0 } از لیست پخش حذف شد
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} تکراری حذف شد؛ قدیمی‌ترینِ هر کدام ماند
+t-a9a76f23 = { $a0 } تکراری حذف شد؛ قدیمی‌ترینِ هر کدام ماند
 
 # pt: “{a0}” importada: {a1}
 # tr: «{a0}» وارد شد: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = جستجو در Soulseek
 # tr: جستجوی «{q}» در Soulseek
 t-f88f320d = جستجوی «{ $q }» در Soulseek
 
+# pt: Buscas recentes
+# tr: جست‌وجوهای اخیر
+t-7114ff29 = جست‌وجوهای اخیر
+
 # pt: Da sua coleção
 # tr: از مجموعه شما
 t-e70b75e7 = از مجموعه شما
@@ -4968,6 +5004,14 @@ t-5fc4f505 = دهه‌ها
 # pt: Explorar
 # tr: کاوش
 t-c6ca27c6 = کاوش
+
+# pt: Limpar histórico
+# tr: پاک کردن تاریخچه
+t-8ec690f1 = پاک کردن تاریخچه
+
+# pt: Mostrar menos
+# tr: نمایش کمتر
+t-c859f1f9 = نمایش کمتر
 
 # pt: Nada aqui por enquanto.
 # tr: فعلاً اینجا چیزی نیست.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = ذخیره‌شده
 # tr: ذخیره در کشف
 t-78007018 = ذخیره در کشف
 
+# pt: Tirar do histórico
+# tr: حذف از تاریخچه
+t-bdbe1f99 = حذف از تاریخچه
+
 # pt: Tocar inteira
 # tr: پخش کامل آهنگ
 t-e50d879c = پخش کامل آهنگ
+
+# pt: Ver todo o histórico
+# tr: دیدن کل تاریخچه
+t-5986d150 = دیدن کل تاریخچه
 
 # pt: Ver tudo
 # tr: دیدن همه
@@ -5141,6 +5193,10 @@ t-48d75cd3 = فنلاند
 # tr: فرانسه
 t-f0fa5bef = فرانسه
 
+# pt: Fonte: {a0} · abrir
+# tr: منبع: {a0} · باز کردن
+t-36b7bb21 = منبع: { $a0 } · باز کردن
+
 # pt: Foto: Wikimedia Commons
 # tr: عکس: ویکی‌انبار
 t-7f67032d = عکس: ویکی‌انبار
@@ -5188,10 +5244,6 @@ t-bb50dcde = پاک کردن فیلتر
 # pt: Montando a coleção…
 # tr: در حال ساخت مجموعه…
 t-07004958 = در حال ساخت مجموعه…
-
-# pt: Mostrar menos
-# tr: نمایش کمتر
-t-c859f1f9 = نمایش کمتر
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = سوئیس
 # pt: Seleção
 # tr: انتخاب
 t-3a32e8c7 = انتخاب
+
+# pt: Sobre o álbum
+# tr: دربارهٔ آلبوم
+t-8bfdece1 = دربارهٔ آلبوم
 
 # pt: Sua coleção está vazia
 # tr: مجموعه شما خالی است
@@ -5657,13 +5713,25 @@ t-03cd6f83 = دستگاه این کامپیوتر را چگونه نشان می�
 # tr: تکمیل فراداده
 t-efb46554 = تکمیل فراداده
 
+# pt: Conferindo…
+# tr: در حال بررسی…
+t-cfc236ce = در حال بررسی…
+
 # pt: Conferir
 # tr: بررسی
 t-ec4c4717 = بررسی
 
+# pt: Conferir de novo
+# tr: بررسی دوباره
+t-973a5412 = بررسی دوباره
+
 # pt: Conferir integridade
 # tr: بررسی سلامت فایل‌ها
 t-65f747df = بررسی سلامت فایل‌ها
+
+# pt: Conferir se é sem perda de verdade
+# tr: بررسی اینکه واقعاً بدون افت است
+t-c06be522 = بررسی اینکه واقعاً بدون افت است
 
 # pt: Contas
 # tr: حساب‌ها
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = عنوان همیشه می‌ماند. با کلیک راست رو�
 # tr: طیف را برای برش MP3 بررسی می‌کند
 t-317dbf72 = طیف را برای برش MP3 بررسی می‌کند
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: طیف هر FLAC (و WAV، AIFF…) مجموعه را برای یافتن MP3 تبدیل‌شده نگاه می‌کند. ممکن است طول بکشد؛ چیزی تغییر نمی‌کند
+t-0286347f = طیف هر FLAC (و WAV، AIFF…) مجموعه را برای یافتن MP3 تبدیل‌شده نگاه می‌کند. ممکن است طول بکشد؛ چیزی تغییر نمی‌کند
+
 # pt: Onda na linha do tempo
 # tr: موج روی خط زمان
 t-4611039e = موج روی خط زمان
@@ -6473,6 +6545,10 @@ t-5b997173 = فقط عنوان
 # tr: فقط در چیدمان کاور اعمال می‌شود
 t-e962fbb8 = فقط در چیدمان کاور اعمال می‌شود
 
+# pt: Tamanho da interface
+# tr: اندازهٔ رابط
+t-fe568ae5 = اندازهٔ رابط
+
 # pt: Tamanho da letra
 # tr: اندازه متن ترانه
 t-881ba71a = اندازه متن ترانه
@@ -6524,6 +6600,10 @@ t-cfb96a48 = تعویض برنامه‌ها
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: هر چیز اینجا فوراً اعمال و ذخیره می‌شود.
 t-8ae0ba69 = هر چیز اینجا فوراً اعمال و ذخیره می‌شود.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون {a0}٪
+t-0319af46 = همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون { $a0 }٪
 
 # pt: Título e artista
 # tr: عنوان و هنرمند
@@ -6677,9 +6757,21 @@ t-0976818c = listening profile rich presence شنیدن پروفایل
 # tr: scrobbling love profile account اسکراب‌لینگ علاقه پروفایل حساب
 t-04298155 = scrobbling love profile account اسکراب‌لینگ علاقه پروفایل حساب
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} بررسی شد · {a1} با مشکل (پایین)
+t-59918071 = { $a0 } بررسی شد · { $a1 } با مشکل (پایین)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} بررسی شد: همه واقعاً بدون افت
+t-d25916e6 = { $a0 } بررسی شد: همه واقعاً بدون افت
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} color accent windows violet blue green pink رنگ تأکید
 t-5a8b8e48 = { $a0 } color accent windows violet blue green pink رنگ تأکید
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} از {a1} · {a2} با مشکل
+t-53e01cae = { $a0 } از { $a1 } · { $a2 } با مشکل
 
 # pt: {a0} fontes
 # tr: {a0} فونت
@@ -7477,6 +7569,10 @@ t-d59d5371 = هوشمند · { $a0 }
 # tr: رفتن به آهنگ‌ها
 t-1fb04158 = رفتن به آهنگ‌ها
 
+# pt: Juntar {a0} repetidas
+# tr: ادغام {a0} تکراری
+t-8d6d9be7 = ادغام { $a0 } تکراری
+
 # pt: LISTA INTELIGENTE
 # tr: فهرست هوشمند
 t-8d64ef94 = فهرست هوشمند
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = اتصال هنگام باز شدن برنامه
 # tr: برای دیدن کاربران به Soulseek وصل شوید
 t-445fcb5e = برای دیدن کاربران به Soulseek وصل شوید
 
+# pt: Conferindo o espectro…
+# tr: در حال بررسی طیف…
+t-a20b526e = در حال بررسی طیف…
+
 # pt: Confiáveis
 # tr: مورد اعتماد
 t-a2372d8b = مورد اعتماد
@@ -8176,6 +8276,10 @@ t-2891d53e = پاک کردن تمام‌شده‌ها
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: فهرست‌های بزرگ کمی طول می‌کشند؛ اتصال باز می‌ماند.
 t-7c4324b2 = فهرست‌های بزرگ کمی طول می‌کشند؛ اتصال باز می‌ماند.
+
+# pt: Melhor qualidade primeiro
+# tr: اول بهترین کیفیت
+t-70a94bbd = اول بهترین کیفیت
 
 # pt: Mostrar pastas restritas trancadas
 # tr: نمایش پوشه‌های محدود قفل‌شده
@@ -8481,6 +8585,10 @@ t-b045bc25 = موسیقی جستجو، دانلود و با کسانی که هم
 # tr: با انتهای کلمه مطابقت دارد
 t-eaf44410 = با انتهای کلمه مطابقت دارد
 
+# pt: de {usuario}
+# tr: از {usuario}
+t-fdf7072c = از { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: صف {fila} · {a0}
 t-ddd11c0d = صف { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = عبارت دقیق
 # pt: o roteador não abriu: {e}
 # tr: روتر آن را باز نکرد: {e}
 t-1a486383 = روتر آن را باز نکرد: { $e }
+
+# pt: para {usuario}
+# tr: برای {usuario}
+t-9e7722c9 = برای { $usuario }
 
 # pt: resultado
 # tr: نتیجه
@@ -9633,6 +9745,10 @@ t-a54af4ad = صف · { $a0 }
 # tr: بی‌کلام
 t-19bad85d = بی‌کلام
 
+# pt: Mais opções
+# tr: گزینه‌های بیشتر
+t-e0a98dcc = گزینه‌های بیشتر
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB این را ندارد. یک فایل .lrc با همان نام کنار آهنگ بگذارید تا اینجا، همگام‌شده، نمایش داده شود.
 t-3caeccc2 = LRCLIB این را ندارد. یک فایل .lrc با همان نام کنار آهنگ بگذارید تا اینجا، همگام‌شده، نمایش داده شود.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: چیزی در طیف بدون افت به نظر نمی‌رسد
+t-b67df90a = چیزی در طیف بدون افت به نظر نمی‌رسد
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
 t-05c8406e = هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
@@ -10041,6 +10161,18 @@ t-c432606d = در حال اتصال…
 # tr: برای جستجو به Soulseek وصل شوید.
 t-73b4d741 = برای جستجو به Soulseek وصل شوید.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: برش در {a0}: شاید از MP3 یا AAC آمده
+t-dfe6199e = برش در { $a0 }: شاید از MP3 یا AAC آمده
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: برش در {a0}: فایل بااُفتی است که به FLAC تبدیل شده
+t-7d430469 = برش در { $a0 }: فایل بااُفتی است که به FLAC تبدیل شده
+
+# pt: Curto ou silencioso demais para julgar
+# tr: برای داوری خیلی کوتاه یا بی‌صداست
+t-e6edaeb2 = برای داوری خیلی کوتاه یا بی‌صداست
+
 # pt: Desconectado
 # tr: قطع شده
 t-5f4bc3ab = قطع شده
@@ -10068,6 +10200,14 @@ t-37bdea2f = نام کاربری را در فیلد کنار این بنویسی
 # pt: Estes filtros valem para toda busca nova
 # tr: این فیلترها برای هر جستجوی جدید اعمال می‌شوند
 t-68c5d5fb = این فیلترها برای هر جستجوی جدید اعمال می‌شوند
+
+# pt: FLAC falso
+# tr: FLAC جعلی
+t-57958162 = FLAC جعلی
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC جعلی: {nome}. {a0}
+t-5a7aa602 = FLAC جعلی: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = روشن کردن Soulseek ممکن نشد: { $e }
 # tr: Soulseek ورود را رد کرد: {m}
 t-63bb9cac = Soulseek ورود را رد کرد: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: طیف تا بالا می‌رود، مثل یک FLAC واقعی
+t-0aebd5a9 = طیف تا بالا می‌رود، مثل یک FLAC واقعی
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: نام کاربری تا ۳۰ حرف، بدون فاصله در ابتدا و انتها.
 t-444024d0 = نام کاربری تا ۳۰ حرف، بدون فاصله در ابتدا و انتها.
@@ -10197,6 +10341,14 @@ t-53738e0f = از Soulseek خارج شدید. گذرواژه از این کام�
 # tr: بدون
 t-1fb19078 = بدون
 
+# pt: Sem laudo
+# tr: بدون گزارش
+t-62b9902b = بدون گزارش
+
+# pt: Sem perda real
+# tr: واقعاً بدون افت
+t-7d257bfc = واقعاً بدون افت
+
 # pt: Sem porta livre: {erro}
 # tr: پورت آزاد نیست: {erro}
 t-7858b89a = پورت آزاد نیست: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = حساب Soulseek شما جای دیگری وارد شد؛ این �
 # pt: Sua conta entrou em outro lugar
 # tr: حساب شما جای دیگری وارد شد
 t-d249a57a = حساب شما جای دیگری وارد شد
+
+# pt: Suspeito
+# tr: مشکوک
+t-91cd0459 = مشکوک
 
 # pt: Tamanho
 # tr: اندازه
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } در صف
 # pt: {quanto} para “{termo}”
 # tr: {quanto} برای “{termo}”
 t-33cf890b = { $quanto } برای “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: فایل بااُفتی است که به FLAC تبدیل شده
+t-6668391b = فایل بااُفتی است که به FLAC تبدیل شده
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” به wishlist اضافه شد: گاه‌به‌گاه خودش جستجو می‌شود

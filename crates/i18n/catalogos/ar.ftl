@@ -3412,6 +3412,18 @@ t-14da8447 = الكل
 # tr: كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 t-e36ee1d7 = كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: تم فحص {a0}: كلها بلا فقد فعلاً
+t-581998d4 = تم فحص { $a0 }: كلها بلا فقد فعلاً
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: تم فحص {a0}: FLAC مزيفة {a1} ومشبوهة {a2}
+t-1caa78dd = تم فحص { $a0 }: FLAC مزيفة { $a1 } ومشبوهة { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: لا توجد موسيقى بلا فقد في المجموعة لفحصها
+t-fd5ae2ef = لا توجد موسيقى بلا فقد في المجموعة لفحصها
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ؛ استُبعد مرشح واحد لا يتسع في النطاقات
 t-6c62153e = ؛ استُبعد مرشح واحد لا يتسع في النطاقات
@@ -3463,6 +3475,10 @@ t-40367b46 = تم تطبيق AutoEQ لـ«{ $nome }»
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: تلقائي
+t-aabe9118 = تلقائي
 
 # pt: Avançado
 # tr: متقدم
@@ -3908,6 +3924,10 @@ t-90c43e00 = قيد التنفيذ
 # tr: مجموعة خط المعالجة
 t-47d407bf = مجموعة خط المعالجة
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: جارٍ إكمال {a0}: يبحث خط المعالجة عن الألبوم ويُنزّل المقاطع الناقصة فقط (تابع من شاشة خط المعالجة)
+t-8a0b088b = جارٍ إكمال { $a0 }: يبحث خط المعالجة عن الألبوم ويُنزّل المقاطع الناقصة فقط (تابع من شاشة خط المعالجة)
+
 # pt: Completar a discografia
 # tr: استكمال الأعمال الكاملة
 t-634b1eb9 = استكمال الأعمال الكاملة
@@ -3983,6 +4003,10 @@ t-604ce550 = الملف الشخصي «{ $nome }» قيد التشغيل
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: انتهى الملف الشخصي «{nome}» بمشكلات (الرمز {a0})؛ التفاصيل: audiophile converter --profile
 t-ae07f08a = انتهى الملف الشخصي «{ $nome }» بمشكلات (الرمز { $a0 })؛ التفاصيل: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: جارٍ البحث عن نسخة أفضل من {a0}: تابع من شاشة خط المعالجة
+t-b3a4e580 = جارٍ البحث عن نسخة أفضل من { $a0 }: تابع من شاشة خط المعالجة
 
 # pt: Procurar versão melhor
 # tr: البحث عن نسخة أفضل
@@ -4317,6 +4341,10 @@ t-6cce1902 = تعذّر حفظ النسخة الاحتياطية: { $e }
 # tr: تعذّر الحذف: {e}
 t-7e82dac3 = تعذّر الحذف: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: تعذّر دمج قوائم التشغيل: {e}
+t-d8b561d4 = تعذّر دمج قوائم التشغيل: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: يجب أن يكون الحد أكبر من صفر.
 t-b9917fb6 = يجب أن يكون الحد أكبر من صفر.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } في «{ $nome }»{ $extra }
 # pt: {a0} fora da playlist
 # tr: أُزيل {a0} من قائمة التشغيل
 t-16b26f47 = أُزيل { $a0 } من قائمة التشغيل
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: أُزيلت المكررات: {a0}؛ وبقيت الأقدم من كل منها
+t-a9a76f23 = أُزيلت المكررات: { $a0 }؛ وبقيت الأقدم من كل منها
 
 # pt: “{a0}” importada: {a1}
 # tr: تم استيراد «{a0}»: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = البحث في Soulseek
 # tr: البحث عن «{q}» في Soulseek
 t-f88f320d = البحث عن «{ $q }» في Soulseek
 
+# pt: Buscas recentes
+# tr: عمليات البحث الأخيرة
+t-7114ff29 = عمليات البحث الأخيرة
+
 # pt: Da sua coleção
 # tr: من مجموعتك
 t-e70b75e7 = من مجموعتك
@@ -4968,6 +5004,14 @@ t-5fc4f505 = العقود
 # pt: Explorar
 # tr: استكشاف
 t-c6ca27c6 = استكشاف
+
+# pt: Limpar histórico
+# tr: مسح السجل
+t-8ec690f1 = مسح السجل
+
+# pt: Mostrar menos
+# tr: عرض أقل
+t-c859f1f9 = عرض أقل
 
 # pt: Nada aqui por enquanto.
 # tr: لا شيء هنا حتى الآن.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = محفوظة
 # tr: احفظ في «اكتشف»
 t-78007018 = احفظ في «اكتشف»
 
+# pt: Tirar do histórico
+# tr: إزالة من السجل
+t-bdbe1f99 = إزالة من السجل
+
 # pt: Tocar inteira
 # tr: تشغيل الأغنية كاملة
 t-e50d879c = تشغيل الأغنية كاملة
+
+# pt: Ver todo o histórico
+# tr: عرض السجل كاملاً
+t-5986d150 = عرض السجل كاملاً
 
 # pt: Ver tudo
 # tr: عرض الكل
@@ -5141,6 +5193,10 @@ t-48d75cd3 = فنلندا
 # tr: فرنسا
 t-f0fa5bef = فرنسا
 
+# pt: Fonte: {a0} · abrir
+# tr: المصدر: {a0} · فتح
+t-36b7bb21 = المصدر: { $a0 } · فتح
+
 # pt: Foto: Wikimedia Commons
 # tr: الصورة: ويكيميديا كومنز
 t-7f67032d = الصورة: ويكيميديا كومنز
@@ -5188,10 +5244,6 @@ t-bb50dcde = مسح التصفية
 # pt: Montando a coleção…
 # tr: جارٍ بناء المجموعة…
 t-07004958 = جارٍ بناء المجموعة…
-
-# pt: Mostrar menos
-# tr: عرض أقل
-t-c859f1f9 = عرض أقل
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = سويسرا
 # pt: Seleção
 # tr: التحديد
 t-3a32e8c7 = التحديد
+
+# pt: Sobre o álbum
+# tr: عن الألبوم
+t-8bfdece1 = عن الألبوم
 
 # pt: Sua coleção está vazia
 # tr: مجموعتك فارغة
@@ -5657,13 +5713,25 @@ t-03cd6f83 = كيف يعرض الجهاز هذا الكمبيوتر · { $nome }
 # tr: استكمال البيانات الوصفية
 t-efb46554 = استكمال البيانات الوصفية
 
+# pt: Conferindo…
+# tr: جارٍ الفحص…
+t-cfc236ce = جارٍ الفحص…
+
 # pt: Conferir
 # tr: فحص
 t-ec4c4717 = فحص
 
+# pt: Conferir de novo
+# tr: افحص مجدداً
+t-973a5412 = افحص مجدداً
+
 # pt: Conferir integridade
 # tr: فحص السلامة
 t-65f747df = فحص السلامة
+
+# pt: Conferir se é sem perda de verdade
+# tr: افحص إن كان بلا فقد فعلاً
+t-c06be522 = افحص إن كان بلا فقد فعلاً
 
 # pt: Contas
 # tr: الحسابات
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = يبقى العنوان دائمًا. ويمكن تغييره أي�
 # tr: ينظر في الطيف بحثًا عن قطع MP3
 t-317dbf72 = ينظر في الطيف بحثًا عن قطع MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: يفحص طيف كل ملف FLAC (وWAV وAIFF…) في المجموعة بحثاً عن MP3 محوّل. قد يستغرق وقتاً؛ لا يُغيَّر شيء
+t-0286347f = يفحص طيف كل ملف FLAC (وWAV وAIFF…) في المجموعة بحثاً عن MP3 محوّل. قد يستغرق وقتاً؛ لا يُغيَّر شيء
+
 # pt: Onda na linha do tempo
 # tr: موجة على الشريط الزمني
 t-4611039e = موجة على الشريط الزمني
@@ -6473,6 +6545,10 @@ t-5b997173 = العنوان فقط
 # tr: يسري في نمط الغلاف فقط
 t-e962fbb8 = يسري في نمط الغلاف فقط
 
+# pt: Tamanho da interface
+# tr: حجم الواجهة
+t-fe568ae5 = حجم الواجهة
+
 # pt: Tamanho da letra
 # tr: حجم الكلمات
 t-881ba71a = حجم الكلمات
@@ -6524,6 +6600,10 @@ t-cfb96a48 = تبديل التطبيقات
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: كل شيء هنا يسري فورًا ويُحفظ.
 t-8ae0ba69 = كل شيء هنا يسري فورًا ويُحفظ.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: يكبر كل شيء معاً، فوق تحجيم Windows · الآن {a0}%
+t-0319af46 = يكبر كل شيء معاً، فوق تحجيم Windows · الآن { $a0 }%
 
 # pt: Título e artista
 # tr: العنوان والفنان
@@ -6677,9 +6757,21 @@ t-0976818c = استماع ملف شخصي rich presence
 # tr: scrobbling أعجبني ملف شخصي حساب
 t-04298155 = scrobbling أعجبني ملف شخصي حساب
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: تم فحص {a0} · بها مشكلة: {a1} (أدناه)
+t-59918071 = تم فحص { $a0 } · بها مشكلة: { $a1 } (أدناه)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: تم فحص {a0}: كلها بلا فقد فعلاً
+t-d25916e6 = تم فحص { $a0 }: كلها بلا فقد فعلاً
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} لون تمييز windows بنفسجي أزرق أخضر وردي
 t-5a8b8e48 = { $a0 } لون تمييز windows بنفسجي أزرق أخضر وردي
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} من {a1} · بها مشكلة: {a2}
+t-53e01cae = { $a0 } من { $a1 } · بها مشكلة: { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} خطوط
@@ -7477,6 +7569,10 @@ t-d59d5371 = ذكية · { $a0 }
 # tr: الانتقال إلى الأغاني
 t-1fb04158 = الانتقال إلى الأغاني
 
+# pt: Juntar {a0} repetidas
+# tr: دمج المكررات ({a0})
+t-8d6d9be7 = دمج المكررات ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: قائمة ذكية
 t-8d64ef94 = قائمة ذكية
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = الاتصال عند فتح التطبيق
 # tr: اتصل بـ Soulseek لرؤية المستخدمين
 t-445fcb5e = اتصل بـ Soulseek لرؤية المستخدمين
 
+# pt: Conferindo o espectro…
+# tr: جارٍ فحص الطيف…
+t-a20b526e = جارٍ فحص الطيف…
+
 # pt: Confiáveis
 # tr: الموثوقون
 t-a2372d8b = الموثوقون
@@ -8176,6 +8276,10 @@ t-2891d53e = مسح المنتهية
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: القوائم الكبيرة تستغرق وقتًا؛ ويبقى الاتصال مفتوحًا.
 t-7c4324b2 = القوائم الكبيرة تستغرق وقتًا؛ ويبقى الاتصال مفتوحًا.
+
+# pt: Melhor qualidade primeiro
+# tr: الأفضل جودة أولاً
+t-70a94bbd = الأفضل جودة أولاً
 
 # pt: Mostrar pastas restritas trancadas
 # tr: إظهار المجلدات المقيّدة المقفلة
@@ -8481,6 +8585,10 @@ t-b045bc25 = ابحث وحمّل وشارك الموسيقى مع من يحبو�
 # tr: يطابق نهاية الكلمة
 t-eaf44410 = يطابق نهاية الكلمة
 
+# pt: de {usuario}
+# tr: من {usuario}
+t-fdf7072c = من { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: الطابور {fila} · {a0}
 t-ddd11c0d = الطابور { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = عبارة حرفية
 # pt: o roteador não abriu: {e}
 # tr: لم يفتحه الموجّه: {e}
 t-1a486383 = لم يفتحه الموجّه: { $e }
+
+# pt: para {usuario}
+# tr: إلى {usuario}
+t-9e7722c9 = إلى { $usuario }
 
 # pt: resultado
 # tr: نتيجة
@@ -9633,6 +9745,10 @@ t-a54af4ad = قائمة الانتظار · { $a0 }
 # tr: بدون غناء
 t-19bad85d = بدون غناء
 
+# pt: Mais opções
+# tr: خيارات أخرى
+t-e0a98dcc = خيارات أخرى
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
 t-3caeccc2 = لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: شيء ما في الطيف لا يبدو بلا فقد
+t-b67df90a = شيء ما في الطيف لا يبدو بلا فقد
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
 t-05c8406e = الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
@@ -10041,6 +10161,18 @@ t-c432606d = جارٍ الاتصال…
 # tr: اتصل بـ Soulseek للبحث.
 t-73b4d741 = اتصل بـ Soulseek للبحث.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: قطع عند {a0}: ربما جاء من MP3 أو AAC
+t-dfe6199e = قطع عند { $a0 }: ربما جاء من MP3 أو AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: قطع عند {a0}: ملف بفقد محوّل إلى FLAC
+t-7d430469 = قطع عند { $a0 }: ملف بفقد محوّل إلى FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: قصير أو هادئ جداً للحكم
+t-e6edaeb2 = قصير أو هادئ جداً للحكم
+
 # pt: Desconectado
 # tr: غير متصل
 t-5f4bc3ab = غير متصل
@@ -10068,6 +10200,14 @@ t-37bdea2f = اكتب اسم المستخدم في الحقل المجاور.
 # pt: Estes filtros valem para toda busca nova
 # tr: تنطبق هذه الفلاتر على كل بحث جديد
 t-68c5d5fb = تنطبق هذه الفلاتر على كل بحث جديد
+
+# pt: FLAC falso
+# tr: FLAC مزيف
+t-57958162 = FLAC مزيف
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC مزيف: {nome}. {a0}
+t-5a7aa602 = FLAC مزيف: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = تعذّر تشغيل Soulseek: { $e }
 # tr: رفض Soulseek تسجيل الدخول: {m}
 t-63bb9cac = رفض Soulseek تسجيل الدخول: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: يصل الطيف إلى الأعلى، كما في FLAC حقيقي
+t-0aebd5a9 = يصل الطيف إلى الأعلى، كما في FLAC حقيقي
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: اسم المستخدم يصل إلى 30 حرفًا، دون مسافات في الطرفين.
 t-444024d0 = اسم المستخدم يصل إلى 30 حرفًا، دون مسافات في الطرفين.
@@ -10197,6 +10341,14 @@ t-53738e0f = تم تسجيل الخروج من Soulseek. حُذفت كلمة ا�
 # tr: بدون
 t-1fb19078 = بدون
 
+# pt: Sem laudo
+# tr: بلا تقرير
+t-62b9902b = بلا تقرير
+
+# pt: Sem perda real
+# tr: بلا فقد فعلاً
+t-7d257bfc = بلا فقد فعلاً
+
 # pt: Sem porta livre: {erro}
 # tr: لا يوجد منفذ حر: {erro}
 t-7858b89a = لا يوجد منفذ حر: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = سجّل حساب Soulseek الخاص بك الدخول من مكا
 # pt: Sua conta entrou em outro lugar
 # tr: سجّل حسابك الدخول من مكان آخر
 t-d249a57a = سجّل حسابك الدخول من مكان آخر
+
+# pt: Suspeito
+# tr: مشبوه
+t-91cd0459 = مشبوه
 
 # pt: Tamanho
 # tr: الحجم
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } في قائمة الانتظار
 # pt: {quanto} para “{termo}”
 # tr: {quanto} لـ “{termo}”
 t-33cf890b = { $quanto } لـ “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: ملف بفقد محوّل إلى FLAC
+t-6668391b = ملف بفقد محوّل إلى FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: أُضيفت “{termo}” إلى قائمة الأمنيات: تُبحث وحدها من وقت لآخر

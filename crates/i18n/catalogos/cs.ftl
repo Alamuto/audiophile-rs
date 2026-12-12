@@ -3412,6 +3412,18 @@ t-14da8447 = Vše
 # tr: Dříve jste to poslouchali, ale už přes šest měsíců se to nepřehrálo
 t-e36ee1d7 = Dříve jste to poslouchali, ale už přes šest měsíců se to nepřehrálo
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
+t-581998d4 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Zkontrolováno {a0}: falešné FLAC {a1}, podezřelé {a2}
+t-1caa78dd = Zkontrolováno { $a0 }: falešné FLAC { $a1 }, podezřelé { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Ve sbírce není žádná bezeztrátová hudba ke kontrole
+t-fd5ae2ef = Ve sbírce není žádná bezeztrátová hudba ke kontrole
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtr, který se nevejde do pásem, byl vynechán
 t-6c62153e = ; 1 filtr, který se nevejde do pásem, byl vynechán
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ pro „{ $nome }“ použit
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automaticky
+t-aabe9118 = Automaticky
 
 # pt: Avançado
 # tr: Upřesnit
@@ -3908,6 +3924,10 @@ t-90c43e00 = Probíhá
 # tr: Sbírka pipeline
 t-47d407bf = Sbírka pipeline
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Doplňování {a0}: pipeline hledá album a stáhne jen chybějící skladby (sledujte na obrazovce Pipeline)
+t-8a0b088b = Doplňování { $a0 }: pipeline hledá album a stáhne jen chybějící skladby (sledujte na obrazovce Pipeline)
+
 # pt: Completar a discografia
 # tr: Doplnit diskografii
 t-634b1eb9 = Doplnit diskografii
@@ -3983,6 +4003,10 @@ t-604ce550 = Profil „{ $nome }“ běží
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Profil „{nome}“ skončil s problémy (kód {a0}); podrobnosti: audiophile converter --profile
 t-ae07f08a = Profil „{ $nome }“ skončil s problémy (kód { $a0 }); podrobnosti: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Hledání lepší verze {a0}: sledujte na obrazovce Pipeline
+t-b3a4e580 = Hledání lepší verze { $a0 }: sledujte na obrazovce Pipeline
 
 # pt: Procurar versão melhor
 # tr: Hledat lepší verzi
@@ -4317,6 +4341,10 @@ t-6cce1902 = Zálohu se nepodařilo uložit: { $e }
 # tr: Smazání se nepodařilo: {e}
 t-7e82dac3 = Smazání se nepodařilo: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Playlisty se nepodařilo sloučit: {e}
+t-d8b561d4 = Playlisty se nepodařilo sloučit: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Limit musí být větší než nula.
 t-b9917fb6 = Limit musí být větší než nula.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } v „{ $nome }“{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} odebráno z playlistu
 t-16b26f47 = { $a0 } odebráno z playlistu
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Odstraněné duplicity: {a0}; zůstala nejstarší z každé
+t-a9a76f23 = Odstraněné duplicity: { $a0 }; zůstala nejstarší z každé
 
 # pt: “{a0}” importada: {a1}
 # tr: „{a0}“ importován: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Hledat na Soulseeku
 # tr: Hledat „{q}“ na Soulseeku
 t-f88f320d = Hledat „{ $q }“ na Soulseeku
 
+# pt: Buscas recentes
+# tr: Nedávná hledání
+t-7114ff29 = Nedávná hledání
+
 # pt: Da sua coleção
 # tr: Z vaší sbírky
 t-e70b75e7 = Z vaší sbírky
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Dekády
 # pt: Explorar
 # tr: Procházet
 t-c6ca27c6 = Procházet
+
+# pt: Limpar histórico
+# tr: Vymazat historii
+t-8ec690f1 = Vymazat historii
+
+# pt: Mostrar menos
+# tr: Zobrazit méně
+t-c859f1f9 = Zobrazit méně
 
 # pt: Nada aqui por enquanto.
 # tr: Zatím tu nic není.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Uloženo
 # tr: Uložit v Objevování
 t-78007018 = Uložit v Objevování
 
+# pt: Tirar do histórico
+# tr: Odebrat z historie
+t-bdbe1f99 = Odebrat z historie
+
 # pt: Tocar inteira
 # tr: Přehrát celou
 t-e50d879c = Přehrát celou
+
+# pt: Ver todo o histórico
+# tr: Zobrazit celou historii
+t-5986d150 = Zobrazit celou historii
 
 # pt: Ver tudo
 # tr: Zobrazit vše
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FINSKO
 # tr: FRANCIE
 t-f0fa5bef = FRANCIE
 
+# pt: Fonte: {a0} · abrir
+# tr: Zdroj: {a0} · otevřít
+t-36b7bb21 = Zdroj: { $a0 } · otevřít
+
 # pt: Foto: Wikimedia Commons
 # tr: Photo: Wikimedia Commons
 t-7f67032d = Photo: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Zrušit filtr
 # pt: Montando a coleção…
 # tr: Sestavuje se sbírka…
 t-07004958 = Sestavuje se sbírka…
-
-# pt: Mostrar menos
-# tr: Zobrazit méně
-t-c859f1f9 = Zobrazit méně
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = ŠVÝCARSKO
 # pt: Seleção
 # tr: Výběr
 t-3a32e8c7 = Výběr
+
+# pt: Sobre o álbum
+# tr: O albu
+t-8bfdece1 = O albu
 
 # pt: Sua coleção está vazia
 # tr: Vaše sbírka je prázdná
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Jak zařízení zobrazuje tento počítač · { $nome }
 # tr: Doplnit metadata
 t-efb46554 = Doplnit metadata
 
+# pt: Conferindo…
+# tr: Kontroluje se…
+t-cfc236ce = Kontroluje se…
+
 # pt: Conferir
 # tr: Zkontrolovat
 t-ec4c4717 = Zkontrolovat
 
+# pt: Conferir de novo
+# tr: Zkontrolovat znovu
+t-973a5412 = Zkontrolovat znovu
+
 # pt: Conferir integridade
 # tr: Zkontrolovat integritu
 t-65f747df = Zkontrolovat integritu
+
+# pt: Conferir se é sem perda de verdade
+# tr: Zkontrolovat, zda je opravdu bezeztrátové
+t-c06be522 = Zkontrolovat, zda je opravdu bezeztrátové
 
 # pt: Contas
 # tr: Účty
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Název zůstává vždy. Můžete to také změnit pravým tlačít
 # tr: Hledá ve spektru ořez typický pro MP3
 t-317dbf72 = Hledá ve spektru ořez typický pro MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Prohlédne spektrum každého FLAC (a WAV, AIFF…) ve sbírce a hledá převedené MP3. Může to trvat; nic se nemění
+t-0286347f = Prohlédne spektrum každého FLAC (a WAV, AIFF…) ve sbírce a hledá převedené MP3. Může to trvat; nic se nemění
+
 # pt: Onda na linha do tempo
 # tr: Vlna na časové ose
 t-4611039e = Vlna na časové ose
@@ -6473,6 +6545,10 @@ t-5b997173 = Jen název
 # tr: Platí jen v rozvržení s obalem
 t-e962fbb8 = Platí jen v rozvržení s obalem
 
+# pt: Tamanho da interface
+# tr: Velikost rozhraní
+t-fe568ae5 = Velikost rozhraní
+
 # pt: Tamanho da letra
 # tr: Velikost textu skladby
 t-881ba71a = Velikost textu skladby
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Přepnout aplikace
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Vše tady platí hned a ukládá se.
 t-8ae0ba69 = Vše tady platí hned a ukládá se.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Vše roste společně, nad měřítkem Windows · nyní {a0} %
+t-0319af46 = Vše roste společně, nad měřítkem Windows · nyní { $a0 } %
 
 # pt: Título e artista
 # tr: Název a interpret
@@ -6677,9 +6757,21 @@ t-0976818c = poslech profil rich presence
 # tr: scrobbling oblíbené profil účet
 t-04298155 = scrobbling oblíbené profil účet
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: Zkontrolováno {a0} · s problémem {a1} (níže)
+t-59918071 = Zkontrolováno { $a0 } · s problémem { $a1 } (níže)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
+t-d25916e6 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} barva zvýraznění windows fialová modrá zelená růžová
 t-5a8b8e48 = { $a0 } barva zvýraznění windows fialová modrá zelená růžová
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} z {a1} · s problémem {a2}
+t-53e01cae = { $a0 } z { $a1 } · s problémem { $a2 }
 
 # pt: {a0} fontes
 # tr: písma: {a0}
@@ -7477,6 +7569,10 @@ t-d59d5371 = Chytrý · { $a0 }
 # tr: Přejít na Skladby
 t-1fb04158 = Přejít na Skladby
 
+# pt: Juntar {a0} repetidas
+# tr: Sloučit duplicity ({a0})
+t-8d6d9be7 = Sloučit duplicity ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: CHYTRÝ SEZNAM
 t-8d64ef94 = CHYTRÝ SEZNAM
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Připojit při otevření aplikace
 # tr: Pro zobrazení uživatelů se připojte k Soulseeku
 t-445fcb5e = Pro zobrazení uživatelů se připojte k Soulseeku
 
+# pt: Conferindo o espectro…
+# tr: Kontroluje se spektrum…
+t-a20b526e = Kontroluje se spektrum…
+
 # pt: Confiáveis
 # tr: Důvěryhodní
 t-a2372d8b = Důvěryhodní
@@ -8176,6 +8276,10 @@ t-2891d53e = Vymazat dokončené
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Velké seznamy trvají; spojení zůstává otevřené.
 t-7c4324b2 = Velké seznamy trvají; spojení zůstává otevřené.
+
+# pt: Melhor qualidade primeiro
+# tr: Nejlepší kvalita nejdřív
+t-70a94bbd = Nejlepší kvalita nejdřív
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Zobrazit zamčené omezené složky
@@ -8481,6 +8585,10 @@ t-b045bc25 = hledejte, stahujte a sdílejte hudbu s lidmi, kteří mají rádi t
 # tr: odpovídá konci slova
 t-eaf44410 = odpovídá konci slova
 
+# pt: de {usuario}
+# tr: od {usuario}
+t-fdf7072c = od { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: fronta {fila} · {a0}
 t-ddd11c0d = fronta { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = přesná fráze
 # pt: o roteador não abriu: {e}
 # tr: router to neotevřel: {e}
 t-1a486383 = router to neotevřel: { $e }
+
+# pt: para {usuario}
+# tr: pro {usuario}
+t-9e7722c9 = pro { $usuario }
 
 # pt: resultado
 # tr: výsledek
@@ -9633,6 +9745,10 @@ t-a54af4ad = Fronta · { $a0 }
 # tr: Instrumentální
 t-19bad85d = Instrumentální
 
+# pt: Mais opções
+# tr: Další možnosti
+t-e0a98dcc = Další možnosti
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB tohle nemá. Vedle skladby dejte soubor .lrc se stejným názvem a zobrazí se tu, synchronizovaný.
 t-3caeccc2 = LRCLIB tohle nemá. Vedle skladby dejte soubor .lrc se stejným názvem a zobrazí se tu, synchronizovaný.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Něco ve spektru nevypadá bezeztrátově
+t-b67df90a = Něco ve spektru nevypadá bezeztrátově
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
 t-05c8406e = Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
@@ -10041,6 +10161,18 @@ t-c432606d = Připojuji…
 # tr: Pro hledání se připojte k Soulseeku.
 t-73b4d741 = Pro hledání se připojte k Soulseeku.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Ořez na {a0}: může pocházet z MP3 nebo AAC
+t-dfe6199e = Ořez na { $a0 }: může pocházet z MP3 nebo AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Ořez na {a0}: ztrátový soubor převedený do FLAC
+t-7d430469 = Ořez na { $a0 }: ztrátový soubor převedený do FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Příliš krátké nebo tiché na posouzení
+t-e6edaeb2 = Příliš krátké nebo tiché na posouzení
+
 # pt: Desconectado
 # tr: Odpojeno
 t-5f4bc3ab = Odpojeno
@@ -10068,6 +10200,14 @@ t-37bdea2f = Napište uživatelské jméno do vedlejšího pole.
 # pt: Estes filtros valem para toda busca nova
 # tr: Tyto filtry platí pro každé nové hledání
 t-68c5d5fb = Tyto filtry platí pro každé nové hledání
+
+# pt: FLAC falso
+# tr: Falešný FLAC
+t-57958162 = Falešný FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Falešný FLAC: {nome}. {a0}
+t-5a7aa602 = Falešný FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Soulseek nešel spustit: { $e }
 # tr: Soulseek odmítl přihlášení: {m}
 t-63bb9cac = Soulseek odmítl přihlášení: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Spektrum sahá až nahoru, jako u skutečného FLAC
+t-0aebd5a9 = Spektrum sahá až nahoru, jako u skutečného FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Uživatelské jméno má nejvýše 30 znaků, bez mezer na krajích.
 t-444024d0 = Uživatelské jméno má nejvýše 30 znaků, bez mezer na krajích.
@@ -10197,6 +10341,14 @@ t-53738e0f = Odhlášeno ze Soulseeku. Heslo bylo z tohoto počítače smazáno.
 # tr: Bez
 t-1fb19078 = Bez
 
+# pt: Sem laudo
+# tr: Bez zprávy
+t-62b9902b = Bez zprávy
+
+# pt: Sem perda real
+# tr: Opravdu bezeztrátové
+t-7d257bfc = Opravdu bezeztrátové
+
 # pt: Sem porta livre: {erro}
 # tr: Není volný port: {erro}
 t-7858b89a = Není volný port: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Váš účet Soulseeku se přihlásil jinde; tato relace skončila.
 # pt: Sua conta entrou em outro lugar
 # tr: Váš účet se přihlásil jinde
 t-d249a57a = Váš účet se přihlásil jinde
+
+# pt: Suspeito
+# tr: Podezřelé
+t-91cd0459 = Podezřelé
 
 # pt: Tamanho
 # tr: Velikost
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } ve frontě
 # pt: {quanto} para “{termo}”
 # tr: {quanto} pro „{termo}“
 t-33cf890b = { $quanto } pro „{ $termo }“
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Ztrátový soubor převedený do FLAC
+t-6668391b = Ztrátový soubor převedený do FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: „{termo}“ přidán do seznamu přání: občas hledán sám od sebe

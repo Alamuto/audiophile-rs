@@ -3412,6 +3412,18 @@ t-14da8447 = すべて
 # tr: 以前は聴いていたのに、半年以上再生していない曲
 t-e36ee1d7 = 以前は聴いていたのに、半年以上再生していない曲
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} 件を確認: すべて本物のロスレス
+t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
+t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: コレクションに確認できるロスレス音源がありません
+t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: 。バンドに収まらないフィルター1件は除外されました
 t-6c62153e = 。バンドに収まらないフィルター1件は除外されました
@@ -3463,6 +3475,10 @@ t-40367b46 = 「{ $nome }」のAutoEQを適用しました
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: 自動
+t-aabe9118 = 自動
 
 # pt: Avançado
 # tr: 詳細設定
@@ -3908,6 +3924,10 @@ t-90c43e00 = 処理中
 # tr: パイプラインのコレクション
 t-47d407bf = パイプラインのコレクション
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: {a0} を補完中: パイプラインがアルバムを探し、足りない曲だけをダウンロードします（パイプライン画面で確認）
+t-8a0b088b = { $a0 } を補完中: パイプラインがアルバムを探し、足りない曲だけをダウンロードします（パイプライン画面で確認）
+
 # pt: Completar a discografia
 # tr: ディスコグラフィを補完
 t-634b1eb9 = ディスコグラフィを補完
@@ -3983,6 +4003,10 @@ t-604ce550 = プロファイル「{ $nome }」を実行中
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: プロファイル「{nome}」は問題ありで終了しました(コード {a0})。詳細: audiophile converter --profile
 t-ae07f08a = プロファイル「{ $nome }」は問題ありで終了しました(コード { $a0 })。詳細: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: {a0} のより良い版を検索中: パイプライン画面で確認
+t-b3a4e580 = { $a0 } のより良い版を検索中: パイプライン画面で確認
 
 # pt: Procurar versão melhor
 # tr: より良いバージョンを探す
@@ -4317,6 +4341,10 @@ t-6cce1902 = バックアップを保存できませんでした: { $e }
 # tr: 削除できませんでした: {e}
 t-7e82dac3 = 削除できませんでした: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: プレイリストを統合できませんでした: {e}
+t-d8b561d4 = プレイリストを統合できませんでした: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: 上限は0より大きくする必要があります。
 t-b9917fb6 = 上限は0より大きくする必要があります。
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 }を「{ $nome }」に{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0}をプレイリストから外しました
 t-16b26f47 = { $a0 }をプレイリストから外しました
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: 重複 {a0} 件を削除し、それぞれ最も古いものを残しました
+t-a9a76f23 = 重複 { $a0 } 件を削除し、それぞれ最も古いものを残しました
 
 # pt: “{a0}” importada: {a1}
 # tr: 「{a0}」をインポートしました: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Soulseekで検索
 # tr: Soulseekで「{q}」を検索
 t-f88f320d = Soulseekで「{ $q }」を検索
 
+# pt: Buscas recentes
+# tr: 最近の検索
+t-7114ff29 = 最近の検索
+
 # pt: Da sua coleção
 # tr: あなたのコレクションから
 t-e70b75e7 = あなたのコレクションから
@@ -4968,6 +5004,14 @@ t-5fc4f505 = 年代
 # pt: Explorar
 # tr: 探索
 t-c6ca27c6 = 探索
+
+# pt: Limpar histórico
+# tr: 履歴を消去
+t-8ec690f1 = 履歴を消去
+
+# pt: Mostrar menos
+# tr: 表示を減らす
+t-c859f1f9 = 表示を減らす
 
 # pt: Nada aqui por enquanto.
 # tr: まだ何もありません。
@@ -5025,9 +5069,17 @@ t-38f6d1ee = 保存済み
 # tr: 「見つける」に保存
 t-78007018 = 「見つける」に保存
 
+# pt: Tirar do histórico
+# tr: 履歴から削除
+t-bdbe1f99 = 履歴から削除
+
 # pt: Tocar inteira
 # tr: 全曲を再生
 t-e50d879c = 全曲を再生
+
+# pt: Ver todo o histórico
+# tr: 履歴をすべて表示
+t-5986d150 = 履歴をすべて表示
 
 # pt: Ver tudo
 # tr: すべて表示
@@ -5141,6 +5193,10 @@ t-48d75cd3 = フィンランド
 # tr: フランス
 t-f0fa5bef = フランス
 
+# pt: Fonte: {a0} · abrir
+# tr: 出典: {a0} · 開く
+t-36b7bb21 = 出典: { $a0 } · 開く
+
 # pt: Foto: Wikimedia Commons
 # tr: 写真: Wikimedia Commons
 t-7f67032d = 写真: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = フィルターを解除
 # pt: Montando a coleção…
 # tr: コレクションを構築中…
 t-07004958 = コレクションを構築中…
-
-# pt: Mostrar menos
-# tr: 表示を減らす
-t-c859f1f9 = 表示を減らす
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = スイス
 # pt: Seleção
 # tr: 選択
 t-3a32e8c7 = 選択
+
+# pt: Sobre o álbum
+# tr: アルバムについて
+t-8bfdece1 = アルバムについて
 
 # pt: Sua coleção está vazia
 # tr: コレクションが空です
@@ -5657,13 +5713,25 @@ t-03cd6f83 = デバイスでのこのコンピューターの表示名 · { $nom
 # tr: メタデータを補完
 t-efb46554 = メタデータを補完
 
+# pt: Conferindo…
+# tr: 確認中…
+t-cfc236ce = 確認中…
+
 # pt: Conferir
 # tr: 確認
 t-ec4c4717 = 確認
 
+# pt: Conferir de novo
+# tr: もう一度確認
+t-973a5412 = もう一度確認
+
 # pt: Conferir integridade
 # tr: 整合性を確認
 t-65f747df = 整合性を確認
+
+# pt: Conferir se é sem perda de verdade
+# tr: 本物のロスレスか確認
+t-c06be522 = 本物のロスレスか確認
 
 # pt: Contas
 # tr: アカウント
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = タイトルは常に表示されます。リストのヘッダー�
 # tr: MP3のカットオフをスペクトルで確認します
 t-317dbf72 = MP3のカットオフをスペクトルで確認します
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
+t-0286347f = コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
+
 # pt: Onda na linha do tempo
 # tr: タイムラインに波形を表示
 t-4611039e = タイムラインに波形を表示
@@ -6473,6 +6545,10 @@ t-5b997173 = タイトルのみ
 # tr: ジャケット形式でのみ有効
 t-e962fbb8 = ジャケット形式でのみ有効
 
+# pt: Tamanho da interface
+# tr: インターフェースの大きさ
+t-fe568ae5 = インターフェースの大きさ
+
 # pt: Tamanho da letra
 # tr: 歌詞のサイズ
 t-881ba71a = 歌詞のサイズ
@@ -6524,6 +6600,10 @@ t-cfb96a48 = アプリを切り替える
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: ここでの変更はすぐに反映され、保存されます。
 t-8ae0ba69 = ここでの変更はすぐに反映され、保存されます。
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 {a0}%
+t-0319af46 = Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 { $a0 }%
 
 # pt: Título e artista
 # tr: タイトルとアーティスト
@@ -6677,9 +6757,21 @@ t-0976818c = 聴取中 プロファイル リッチプレゼンス
 # tr: スクロブル お気に入り プロファイル アカウント
 t-04298155 = スクロブル お気に入り プロファイル アカウント
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} 件確認 · 問題あり {a1} 件（下記）
+t-59918071 = { $a0 } 件確認 · 問題あり { $a1 } 件（下記）
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} 件確認: すべて本物のロスレス
+t-d25916e6 = { $a0 } 件確認: すべて本物のロスレス
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 色 アクセント windows バイオレット ブルー グリーン ピンク
 t-5a8b8e48 = { $a0 } 色 アクセント windows バイオレット ブルー グリーン ピンク
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a1} 件中 {a0} 件 · 問題あり {a2} 件
+t-53e01cae = { $a1 } 件中 { $a0 } 件 · 問題あり { $a2 } 件
 
 # pt: {a0} fontes
 # tr: フォント{a0}件
@@ -7477,6 +7569,10 @@ t-d59d5371 = スマート · { $a0 }
 # tr: 曲へ移動
 t-1fb04158 = 曲へ移動
 
+# pt: Juntar {a0} repetidas
+# tr: 重複 {a0} 件を統合
+t-8d6d9be7 = 重複 { $a0 } 件を統合
+
 # pt: LISTA INTELIGENTE
 # tr: スマートリスト
 t-8d64ef94 = スマートリスト
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = アプリ起動時に接続
 # tr: ユーザーを表示するにはSoulseekに接続してください
 t-445fcb5e = ユーザーを表示するにはSoulseekに接続してください
 
+# pt: Conferindo o espectro…
+# tr: スペクトルを確認中…
+t-a20b526e = スペクトルを確認中…
+
 # pt: Confiáveis
 # tr: 信頼済み
 t-a2372d8b = 信頼済み
@@ -8176,6 +8276,10 @@ t-2891d53e = 完了したものをクリア
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: 大きなリストは時間がかかります。接続は開いたままです。
 t-7c4324b2 = 大きなリストは時間がかかります。接続は開いたままです。
+
+# pt: Melhor qualidade primeiro
+# tr: 高音質を先に
+t-70a94bbd = 高音質を先に
 
 # pt: Mostrar pastas restritas trancadas
 # tr: ロックされた制限付きフォルダーを表示
@@ -8481,6 +8585,10 @@ t-b045bc25 = 同じ音楽が好きな人と、音楽を検索、ダウンロー�
 # tr: 単語の末尾に一致
 t-eaf44410 = 単語の末尾に一致
 
+# pt: de {usuario}
+# tr: {usuario} から
+t-fdf7072c = { $usuario } から
+
 # pt: fila {fila} · {a0}
 # tr: キュー {fila} · {a0}
 t-ddd11c0d = キュー { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = 完全一致フレーズ
 # pt: o roteador não abriu: {e}
 # tr: ルーターで開放できませんでした: {e}
 t-1a486383 = ルーターで開放できませんでした: { $e }
+
+# pt: para {usuario}
+# tr: {usuario} へ
+t-9e7722c9 = { $usuario } へ
 
 # pt: resultado
 # tr: 件の結果
@@ -9633,6 +9745,10 @@ t-a54af4ad = キュー · { $a0 }
 # tr: インストゥルメンタル
 t-19bad85d = インストゥルメンタル
 
+# pt: Mais opções
+# tr: その他のオプション
+t-e0a98dcc = その他のオプション
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIBにはこの曲の歌詞がありません。曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 t-3caeccc2 = LRCLIBにはこの曲の歌詞がありません。曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 距離.flac
 # tr: 05 灯台.flac
 t-8d5d7ab4 = 05 灯台.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: スペクトルがロスレスらしくありません
+t-b67df90a = スペクトルがロスレスらしくありません
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
 t-05c8406e = アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
@@ -10041,6 +10161,18 @@ t-c432606d = 接続中…
 # tr: 検索するにはSoulseekに接続してください。
 t-73b4d741 = 検索するにはSoulseekに接続してください。
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: {a0} でカット: MP3 か AAC から来た可能性があります
+t-dfe6199e = { $a0 } でカット: MP3 か AAC から来た可能性があります
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: {a0} でカット: FLAC に変換された非可逆ファイルです
+t-7d430469 = { $a0 } でカット: FLAC に変換された非可逆ファイルです
+
+# pt: Curto ou silencioso demais para julgar
+# tr: 短すぎるか静かすぎて判断できません
+t-e6edaeb2 = 短すぎるか静かすぎて判断できません
+
 # pt: Desconectado
 # tr: 切断
 t-5f4bc3ab = 切断
@@ -10068,6 +10200,14 @@ t-37bdea2f = 横のフィールドにユーザー名を入力してください�
 # pt: Estes filtros valem para toda busca nova
 # tr: これらのフィルターは新しい検索すべてに適用されます
 t-68c5d5fb = これらのフィルターは新しい検索すべてに適用されます
+
+# pt: FLAC falso
+# tr: 偽 FLAC
+t-57958162 = 偽 FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: 偽 FLAC: {nome}。{a0}
+t-5a7aa602 = 偽 FLAC: { $nome }。{ $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Soulseekを開始できませんでした: { $e }
 # tr: Soulseekがサインインを拒否しました: {m}
 t-63bb9cac = Soulseekがサインインを拒否しました: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: 本物の FLAC のように、スペクトルが上まで伸びています
+t-0aebd5a9 = 本物の FLAC のように、スペクトルが上まで伸びています
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: ユーザー名は30文字までで、前後にスペースを入れられません。
 t-444024d0 = ユーザー名は30文字までで、前後にスペースを入れられません。
@@ -10197,6 +10341,14 @@ t-53738e0f = Soulseekからサインアウトしました。パスワードは�
 # tr: 含まない
 t-1fb19078 = 含まない
 
+# pt: Sem laudo
+# tr: 判定なし
+t-62b9902b = 判定なし
+
+# pt: Sem perda real
+# tr: 本物のロスレス
+t-7d257bfc = 本物のロスレス
+
 # pt: Sem porta livre: {erro}
 # tr: 空きポートがありません: {erro}
 t-7858b89a = 空きポートがありません: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Soulseekアカウントが別の場所でサインインしたた�
 # pt: Sua conta entrou em outro lugar
 # tr: アカウントが別の場所でサインインしました
 t-d249a57a = アカウントが別の場所でサインインしました
+
+# pt: Suspeito
+# tr: 疑わしい
+t-91cd0459 = 疑わしい
 
 # pt: Tamanho
 # tr: サイズ
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: キュー{ $a0 }件
 # pt: {quanto} para “{termo}”
 # tr: 「{termo}」に{quanto}
 t-33cf890b = 「{ $termo }」に{ $quanto }
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: FLAC に変換された非可逆ファイルです
+t-6668391b = FLAC に変換された非可逆ファイルです
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: 「{termo}」をウィッシュリストに追加しました。ときどき自動で検索されます

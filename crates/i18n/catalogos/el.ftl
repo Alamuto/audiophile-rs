@@ -3412,6 +3412,18 @@ t-14da8447 = Όλα
 # tr: Τα ακούγατε, αλλά έχουν περάσει πάνω από έξι μήνες από την τελευταία αναπαραγωγή
 t-e36ee1d7 = Τα ακούγατε, αλλά έχουν περάσει πάνω από έξι μήνες από την τελευταία αναπαραγωγή
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Ελέγχθηκαν {a0}: όλα πραγματικά χωρίς απώλειες
+t-581998d4 = Ελέγχθηκαν { $a0 }: όλα πραγματικά χωρίς απώλειες
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Ελέγχθηκαν {a0}: ψεύτικα FLAC {a1}, ύποπτα {a2}
+t-1caa78dd = Ελέγχθηκαν { $a0 }: ψεύτικα FLAC { $a1 }, ύποπτα { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Δεν υπάρχει μουσική χωρίς απώλειες στη συλλογή για έλεγχο
+t-fd5ae2ef = Δεν υπάρχει μουσική χωρίς απώλειες στη συλλογή για έλεγχο
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
 t-6c62153e = · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
@@ -3463,6 +3475,10 @@ t-40367b46 = Το AutoEQ για «{ $nome }» εφαρμόστηκε
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Αυτόματο
+t-aabe9118 = Αυτόματο
 
 # pt: Avançado
 # tr: Για προχωρημένους
@@ -3908,6 +3924,10 @@ t-90c43e00 = Σε εξέλιξη
 # tr: Συλλογή της γραμμής επεξεργασίας
 t-47d407bf = Συλλογή της γραμμής επεξεργασίας
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Συμπλήρωση {a0}: η γραμμή επεξεργασίας ψάχνει το άλμπουμ και κατεβάζει μόνο τα κομμάτια που λείπουν (δείτε στην οθόνη Γραμμή επεξεργασίας)
+t-8a0b088b = Συμπλήρωση { $a0 }: η γραμμή επεξεργασίας ψάχνει το άλμπουμ και κατεβάζει μόνο τα κομμάτια που λείπουν (δείτε στην οθόνη Γραμμή επεξεργασίας)
+
 # pt: Completar a discografia
 # tr: Συμπλήρωση της δισκογραφίας
 t-634b1eb9 = Συμπλήρωση της δισκογραφίας
@@ -3983,6 +4003,10 @@ t-604ce550 = Το προφίλ «{ $nome }» εκτελείται
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Το προφίλ «{nome}» τελείωσε με προβλήματα (κωδικός {a0})· λεπτομέρειες: audiophile converter --profile
 t-ae07f08a = Το προφίλ «{ $nome }» τελείωσε με προβλήματα (κωδικός { $a0 })· λεπτομέρειες: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Αναζήτηση καλύτερης έκδοσης του {a0}: δείτε στην οθόνη Γραμμή επεξεργασίας
+t-b3a4e580 = Αναζήτηση καλύτερης έκδοσης του { $a0 }: δείτε στην οθόνη Γραμμή επεξεργασίας
 
 # pt: Procurar versão melhor
 # tr: Αναζήτηση καλύτερης έκδοσης
@@ -4317,6 +4341,10 @@ t-6cce1902 = Δεν ήταν δυνατή η αποθήκευση του αντ�
 # tr: Δεν ήταν δυνατή η διαγραφή: {e}
 t-7e82dac3 = Δεν ήταν δυνατή η διαγραφή: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Δεν ήταν δυνατή η συγχώνευση των playlist: {e}
+t-d8b561d4 = Δεν ήταν δυνατή η συγχώνευση των playlist: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Το όριο πρέπει να είναι μεγαλύτερο από μηδέν.
 t-b9917fb6 = Το όριο πρέπει να είναι μεγαλύτερο από μηδέν.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } στη λίστα «{ $nome }»{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} αφαιρέθηκαν από τη λίστα
 t-16b26f47 = { $a0 } αφαιρέθηκαν από τη λίστα
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Αφαιρέθηκαν διπλότυπα: {a0}· κρατήθηκε το παλαιότερο από το καθένα
+t-a9a76f23 = Αφαιρέθηκαν διπλότυπα: { $a0 }· κρατήθηκε το παλαιότερο από το καθένα
 
 # pt: “{a0}” importada: {a1}
 # tr: Η «{a0}» εισήχθη: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Αναζήτηση στο Soulseek
 # tr: Αναζήτηση του «{q}» στο Soulseek
 t-f88f320d = Αναζήτηση του «{ $q }» στο Soulseek
 
+# pt: Buscas recentes
+# tr: Πρόσφατες αναζητήσεις
+t-7114ff29 = Πρόσφατες αναζητήσεις
+
 # pt: Da sua coleção
 # tr: Από τη συλλογή σας
 t-e70b75e7 = Από τη συλλογή σας
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Δεκαετίες
 # pt: Explorar
 # tr: Εξερεύνηση
 t-c6ca27c6 = Εξερεύνηση
+
+# pt: Limpar histórico
+# tr: Εκκαθάριση ιστορικού
+t-8ec690f1 = Εκκαθάριση ιστορικού
+
+# pt: Mostrar menos
+# tr: Εμφάνιση λιγότερων
+t-c859f1f9 = Εμφάνιση λιγότερων
 
 # pt: Nada aqui por enquanto.
 # tr: Τίποτα εδώ προς το παρόν.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Αποθηκευμένο
 # tr: Αποθήκευση στο Ανακάλυψη
 t-78007018 = Αποθήκευση στο Ανακάλυψη
 
+# pt: Tirar do histórico
+# tr: Αφαίρεση από το ιστορικό
+t-bdbe1f99 = Αφαίρεση από το ιστορικό
+
 # pt: Tocar inteira
 # tr: Αναπαραγωγή ολόκληρου του κομματιού
 t-e50d879c = Αναπαραγωγή ολόκληρου του κομματιού
+
+# pt: Ver todo o histórico
+# tr: Όλο το ιστορικό
+t-5986d150 = Όλο το ιστορικό
 
 # pt: Ver tudo
 # tr: Προβολή όλων
@@ -5141,6 +5193,10 @@ t-48d75cd3 = ΦΙΝΛΑΝΔΙΑ
 # tr: ΓΑΛΛΙΑ
 t-f0fa5bef = ΓΑΛΛΙΑ
 
+# pt: Fonte: {a0} · abrir
+# tr: Πηγή: {a0} · άνοιγμα
+t-36b7bb21 = Πηγή: { $a0 } · άνοιγμα
+
 # pt: Foto: Wikimedia Commons
 # tr: Φωτογραφία: Wikimedia Commons
 t-7f67032d = Φωτογραφία: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Εκκαθάριση φίλτρου
 # pt: Montando a coleção…
 # tr: Δημιουργία της συλλογής…
 t-07004958 = Δημιουργία της συλλογής…
-
-# pt: Mostrar menos
-# tr: Εμφάνιση λιγότερων
-t-c859f1f9 = Εμφάνιση λιγότερων
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = ΕΛΒΕΤΙΑ
 # pt: Seleção
 # tr: Επιλογή
 t-3a32e8c7 = Επιλογή
+
+# pt: Sobre o álbum
+# tr: Σχετικά με το άλμπουμ
+t-8bfdece1 = Σχετικά με το άλμπουμ
 
 # pt: Sua coleção está vazia
 # tr: Η συλλογή σας είναι κενή
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Πώς εμφανίζει η συσκευή αυτόν τον υπ�
 # tr: Συμπλήρωση μεταδεδομένων
 t-efb46554 = Συμπλήρωση μεταδεδομένων
 
+# pt: Conferindo…
+# tr: Έλεγχος…
+t-cfc236ce = Έλεγχος…
+
 # pt: Conferir
 # tr: Έλεγχος
 t-ec4c4717 = Έλεγχος
 
+# pt: Conferir de novo
+# tr: Νέος έλεγχος
+t-973a5412 = Νέος έλεγχος
+
 # pt: Conferir integridade
 # tr: Έλεγχος ακεραιότητας
 t-65f747df = Έλεγχος ακεραιότητας
+
+# pt: Conferir se é sem perda de verdade
+# tr: Έλεγχος αν είναι πραγματικά χωρίς απώλειες
+t-c06be522 = Έλεγχος αν είναι πραγματικά χωρίς απώλειες
 
 # pt: Contas
 # tr: Λογαριασμοί
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Ο τίτλος μένει πάντα. Μπορείτε επίση�
 # tr: Κοιτάζει το φάσμα για αποκοπές MP3
 t-317dbf72 = Κοιτάζει το φάσμα για αποκοπές MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Εξετάζει το φάσμα κάθε FLAC (και WAV, AIFF…) της συλλογής για μετατρεμμένα MP3. Μπορεί να αργήσει· τίποτα δεν αλλάζει
+t-0286347f = Εξετάζει το φάσμα κάθε FLAC (και WAV, AIFF…) της συλλογής για μετατρεμμένα MP3. Μπορεί να αργήσει· τίποτα δεν αλλάζει
+
 # pt: Onda na linha do tempo
 # tr: Κύμα στη γραμμή χρόνου
 t-4611039e = Κύμα στη γραμμή χρόνου
@@ -6473,6 +6545,10 @@ t-5b997173 = Μόνο ο τίτλος
 # tr: Ισχύει μόνο στη μορφή εξώφυλλου
 t-e962fbb8 = Ισχύει μόνο στη μορφή εξώφυλλου
 
+# pt: Tamanho da interface
+# tr: Μέγεθος διεπαφής
+t-fe568ae5 = Μέγεθος διεπαφής
+
 # pt: Tamanho da letra
 # tr: Μέγεθος στίχων
 t-881ba71a = Μέγεθος στίχων
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Αλλαγή των εφαρμογών
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Ό,τι αλλάζει εδώ ισχύει αμέσως και αποθηκεύεται.
 t-8ae0ba69 = Ό,τι αλλάζει εδώ ισχύει αμέσως και αποθηκεύεται.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Όλα μεγαλώνουν μαζί, πάνω από την κλίμακα των Windows · τώρα {a0}%
+t-0319af46 = Όλα μεγαλώνουν μαζί, πάνω από την κλίμακα των Windows · τώρα { $a0 }%
 
 # pt: Título e artista
 # tr: Τίτλος και καλλιτέχνης
@@ -6677,9 +6757,21 @@ t-0976818c = ακρόαση προφίλ rich presence
 # tr: scrobbling αγαπημένα προφίλ λογαριασμός
 t-04298155 = scrobbling αγαπημένα προφίλ λογαριασμός
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: Ελέγχθηκαν {a0} · με πρόβλημα {a1} (παρακάτω)
+t-59918071 = Ελέγχθηκαν { $a0 } · με πρόβλημα { $a1 } (παρακάτω)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: Ελέγχθηκαν {a0}: όλα πραγματικά χωρίς απώλειες
+t-d25916e6 = Ελέγχθηκαν { $a0 }: όλα πραγματικά χωρίς απώλειες
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} χρώμα έμφαση windows βιολετί μπλε πράσινο ροζ
 t-5a8b8e48 = { $a0 } χρώμα έμφαση windows βιολετί μπλε πράσινο ροζ
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} από {a1} · με πρόβλημα {a2}
+t-53e01cae = { $a0 } από { $a1 } · με πρόβλημα { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} γραμματοσειρές
@@ -7477,6 +7569,10 @@ t-d59d5371 = Έξυπνη · { $a0 }
 # tr: Μετάβαση στα Κομμάτια
 t-1fb04158 = Μετάβαση στα Κομμάτια
 
+# pt: Juntar {a0} repetidas
+# tr: Συγχώνευση διπλότυπων ({a0})
+t-8d6d9be7 = Συγχώνευση διπλότυπων ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: ΕΞΥΠΝΗ ΛΙΣΤΑ
 t-8d64ef94 = ΕΞΥΠΝΗ ΛΙΣΤΑ
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Σύνδεση όταν ανοίγει η εφαρμογή
 # tr: Συνδεθείτε στο Soulseek για να δείτε χρήστες
 t-445fcb5e = Συνδεθείτε στο Soulseek για να δείτε χρήστες
 
+# pt: Conferindo o espectro…
+# tr: Έλεγχος φάσματος…
+t-a20b526e = Έλεγχος φάσματος…
+
 # pt: Confiáveis
 # tr: Αξιόπιστοι
 t-a2372d8b = Αξιόπιστοι
@@ -8176,6 +8276,10 @@ t-2891d53e = Εκκαθάριση ολοκληρωμένων
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Οι μεγάλες λίστες αργούν· η σύνδεση μένει ανοιχτή.
 t-7c4324b2 = Οι μεγάλες λίστες αργούν· η σύνδεση μένει ανοιχτή.
+
+# pt: Melhor qualidade primeiro
+# tr: Πρώτα η καλύτερη ποιότητα
+t-70a94bbd = Πρώτα η καλύτερη ποιότητα
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Εμφάνιση κλειδωμένων περιορισμένων φακέλων
@@ -8481,6 +8585,10 @@ t-b045bc25 = αναζητήστε, κατεβάστε και μοιραστεί�
 # tr: ταιριάζει με το τέλος της λέξης
 t-eaf44410 = ταιριάζει με το τέλος της λέξης
 
+# pt: de {usuario}
+# tr: από {usuario}
+t-fdf7072c = από { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: ουρά {fila} · {a0}
 t-ddd11c0d = ουρά { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = ακριβής φράση
 # pt: o roteador não abriu: {e}
 # tr: ο router δεν το άνοιξε: {e}
 t-1a486383 = ο router δεν το άνοιξε: { $e }
+
+# pt: para {usuario}
+# tr: προς {usuario}
+t-9e7722c9 = προς { $usuario }
 
 # pt: resultado
 # tr: αποτέλεσμα
@@ -9633,6 +9745,10 @@ t-a54af4ad = Ουρά · { $a0 }
 # tr: Ορχηστρικό
 t-19bad85d = Ορχηστρικό
 
+# pt: Mais opções
+# tr: Περισσότερες επιλογές
+t-e0a98dcc = Περισσότερες επιλογές
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: Το LRCLIB δεν έχει αυτό. Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
 t-3caeccc2 = Το LRCLIB δεν έχει αυτό. Βάλτε ένα αρχείο .lrc με το ίδιο όνομα δίπλα στο τραγούδι και θα εμφανιστεί εδώ, συγχρονισμένο.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Κάτι στο φάσμα δεν μοιάζει χωρίς απώλειες
+t-b67df90a = Κάτι στο φάσμα δεν μοιάζει χωρίς απώλειες
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
 t-05c8406e = Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
@@ -10041,6 +10161,18 @@ t-c432606d = Σύνδεση…
 # tr: Συνδεθείτε στο Soulseek για αναζήτηση.
 t-73b4d741 = Συνδεθείτε στο Soulseek για αναζήτηση.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Αποκοπή στα {a0}: ίσως προέρχεται από MP3 ή AAC
+t-dfe6199e = Αποκοπή στα { $a0 }: ίσως προέρχεται από MP3 ή AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Αποκοπή στα {a0}: αρχείο με απώλειες που μετατράπηκε σε FLAC
+t-7d430469 = Αποκοπή στα { $a0 }: αρχείο με απώλειες που μετατράπηκε σε FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Πολύ σύντομο ή ήσυχο για κρίση
+t-e6edaeb2 = Πολύ σύντομο ή ήσυχο για κρίση
+
 # pt: Desconectado
 # tr: Αποσυνδεδεμένο
 t-5f4bc3ab = Αποσυνδεδεμένο
@@ -10068,6 +10200,14 @@ t-37bdea2f = Γράψτε το όνομα χρήστη στο πεδίο δίπ�
 # pt: Estes filtros valem para toda busca nova
 # tr: Αυτά τα φίλτρα ισχύουν για κάθε νέα αναζήτηση
 t-68c5d5fb = Αυτά τα φίλτρα ισχύουν για κάθε νέα αναζήτηση
+
+# pt: FLAC falso
+# tr: Ψεύτικο FLAC
+t-57958162 = Ψεύτικο FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Ψεύτικο FLAC: {nome}. {a0}
+t-5a7aa602 = Ψεύτικο FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Δεν ήταν δυνατή η εκκίνηση του Soulseek: {
 # tr: Το Soulseek απέρριψε τη σύνδεση: {m}
 t-63bb9cac = Το Soulseek απέρριψε τη σύνδεση: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Το φάσμα φτάνει ως πάνω, όπως σε αληθινό FLAC
+t-0aebd5a9 = Το φάσμα φτάνει ως πάνω, όπως σε αληθινό FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Το όνομα χρήστη έχει έως 30 χαρακτήρες, χωρίς κενά στις άκρες.
 t-444024d0 = Το όνομα χρήστη έχει έως 30 χαρακτήρες, χωρίς κενά στις άκρες.
@@ -10197,6 +10341,14 @@ t-53738e0f = Αποσυνδεθήκατε από το Soulseek. Ο κωδικό�
 # tr: Χωρίς
 t-1fb19078 = Χωρίς
 
+# pt: Sem laudo
+# tr: Χωρίς έκθεση
+t-62b9902b = Χωρίς έκθεση
+
+# pt: Sem perda real
+# tr: Πραγματικά χωρίς απώλειες
+t-7d257bfc = Πραγματικά χωρίς απώλειες
+
 # pt: Sem porta livre: {erro}
 # tr: Καμία ελεύθερη θύρα: {erro}
 t-7858b89a = Καμία ελεύθερη θύρα: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Ο λογαριασμός σας στο Soulseek συνδέθηκε
 # pt: Sua conta entrou em outro lugar
 # tr: Ο λογαριασμός σας συνδέθηκε αλλού
 t-d249a57a = Ο λογαριασμός σας συνδέθηκε αλλού
+
+# pt: Suspeito
+# tr: Ύποπτο
+t-91cd0459 = Ύποπτο
 
 # pt: Tamanho
 # tr: Μέγεθος
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } στην ουρά
 # pt: {quanto} para “{termo}”
 # tr: {quanto} για “{termo}”
 t-33cf890b = { $quanto } για “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Αρχείο με απώλειες που μετατράπηκε σε FLAC
+t-6668391b = Αρχείο με απώλειες που μετατράπηκε σε FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: Το “{termo}” μπήκε στο wishlist: αναζητείται μόνο του από καιρού σε καιρό

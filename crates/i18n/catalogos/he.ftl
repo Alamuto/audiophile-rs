@@ -3412,6 +3412,18 @@ t-14da8447 = הכול
 # tr: הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 t-e36ee1d7 = הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: נבדקו {a0}: כולם באמת ללא אובדן
+t-581998d4 = נבדקו { $a0 }: כולם באמת ללא אובדן
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: נבדקו {a0}: FLAC מזויפים {a1}, חשודים {a2}
+t-1caa78dd = נבדקו { $a0 }: FLAC מזויפים { $a1 }, חשודים { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: אין באוסף מוזיקה ללא אובדן לבדיקה
+t-fd5ae2ef = אין באוסף מוזיקה ללא אובדן לבדיקה
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; מסנן אחד שלא מתאים ללהקות נשאר בחוץ
 t-6c62153e = ; מסנן אחד שלא מתאים ללהקות נשאר בחוץ
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ של “{ $nome }” הוחל
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: אוטומטי
+t-aabe9118 = אוטומטי
 
 # pt: Avançado
 # tr: מתקדם
@@ -3908,6 +3924,10 @@ t-90c43e00 = בתהליך
 # tr: אוסף פס הייצור
 t-47d407bf = אוסף פס הייצור
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: משלים את {a0}: פס הייצור מחפש את האלבום ומוריד רק את הרצועות החסרות (אפשר לעקוב במסך פס הייצור)
+t-8a0b088b = משלים את { $a0 }: פס הייצור מחפש את האלבום ומוריד רק את הרצועות החסרות (אפשר לעקוב במסך פס הייצור)
+
 # pt: Completar a discografia
 # tr: השלמת הדיסקוגרפיה
 t-634b1eb9 = השלמת הדיסקוגרפיה
@@ -3983,6 +4003,10 @@ t-604ce550 = הפרופיל “{ $nome }” רץ
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: הפרופיל “{nome}” הסתיים עם בעיות (קוד {a0}); פרטים: audiophile converter --profile
 t-ae07f08a = הפרופיל “{ $nome }” הסתיים עם בעיות (קוד { $a0 }); פרטים: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: מחפש גרסה טובה יותר של {a0}: אפשר לעקוב במסך פס הייצור
+t-b3a4e580 = מחפש גרסה טובה יותר של { $a0 }: אפשר לעקוב במסך פס הייצור
 
 # pt: Procurar versão melhor
 # tr: חיפוש גרסה טובה יותר
@@ -4317,6 +4341,10 @@ t-6cce1902 = לא ניתן לשמור את הגיבוי: { $e }
 # tr: לא ניתן למחוק: {e}
 t-7e82dac3 = לא ניתן למחוק: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: לא ניתן היה למזג את הפלייליסטים: {e}
+t-d8b561d4 = לא ניתן היה למזג את הפלייליסטים: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: המגבלה חייבת להיות גדולה מאפס.
 t-b9917fb6 = המגבלה חייבת להיות גדולה מאפס.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } ב-“{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} הוסרו מהפלייליסט
 t-16b26f47 = { $a0 } הוסרו מהפלייליסט
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: הוסרו כפולים: {a0}; נשאר הוותיק מכל אחד
+t-a9a76f23 = הוסרו כפולים: { $a0 }; נשאר הוותיק מכל אחד
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” יובא: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = חיפוש ב-Soulseek
 # tr: חיפוש “{q}” ב-Soulseek
 t-f88f320d = חיפוש “{ $q }” ב-Soulseek
 
+# pt: Buscas recentes
+# tr: חיפושים אחרונים
+t-7114ff29 = חיפושים אחרונים
+
 # pt: Da sua coleção
 # tr: מהאוסף שלכם
 t-e70b75e7 = מהאוסף שלכם
@@ -4968,6 +5004,14 @@ t-5fc4f505 = עשורים
 # pt: Explorar
 # tr: חקירה
 t-c6ca27c6 = חקירה
+
+# pt: Limpar histórico
+# tr: ניקוי היסטוריה
+t-8ec690f1 = ניקוי היסטוריה
+
+# pt: Mostrar menos
+# tr: הצג פחות
+t-c859f1f9 = הצג פחות
 
 # pt: Nada aqui por enquanto.
 # tr: אין כאן כלום בינתיים.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = שמורה
 # tr: שמירה ב"גילוי"
 t-78007018 = שמירה ב"גילוי"
 
+# pt: Tirar do histórico
+# tr: הסרה מההיסטוריה
+t-bdbe1f99 = הסרה מההיסטוריה
+
 # pt: Tocar inteira
 # tr: השמעת הרצועה במלואה
 t-e50d879c = השמעת הרצועה במלואה
+
+# pt: Ver todo o histórico
+# tr: כל ההיסטוריה
+t-5986d150 = כל ההיסטוריה
 
 # pt: Ver tudo
 # tr: הצג הכול
@@ -5141,6 +5193,10 @@ t-48d75cd3 = פינלנד
 # tr: צרפת
 t-f0fa5bef = צרפת
 
+# pt: Fonte: {a0} · abrir
+# tr: מקור: {a0} · פתיחה
+t-36b7bb21 = מקור: { $a0 } · פתיחה
+
 # pt: Foto: Wikimedia Commons
 # tr: תמונה: ויקישיתוף
 t-7f67032d = תמונה: ויקישיתוף
@@ -5188,10 +5244,6 @@ t-bb50dcde = ניקוי המסנן
 # pt: Montando a coleção…
 # tr: בונה את האוסף…
 t-07004958 = בונה את האוסף…
-
-# pt: Mostrar menos
-# tr: הצג פחות
-t-c859f1f9 = הצג פחות
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = שווייץ
 # pt: Seleção
 # tr: בחירה
 t-3a32e8c7 = בחירה
+
+# pt: Sobre o álbum
+# tr: על האלבום
+t-8bfdece1 = על האלבום
 
 # pt: Sua coleção está vazia
 # tr: האוסף שלכם ריק
@@ -5657,13 +5713,25 @@ t-03cd6f83 = איך המכשיר מציג את המחשב הזה · { $nome }
 # tr: השלמת מטא-נתונים
 t-efb46554 = השלמת מטא-נתונים
 
+# pt: Conferindo…
+# tr: בודק…
+t-cfc236ce = בודק…
+
 # pt: Conferir
 # tr: בדיקה
 t-ec4c4717 = בדיקה
 
+# pt: Conferir de novo
+# tr: בדיקה חוזרת
+t-973a5412 = בדיקה חוזרת
+
 # pt: Conferir integridade
 # tr: בדיקת תקינות
 t-65f747df = בדיקת תקינות
+
+# pt: Conferir se é sem perda de verdade
+# tr: לבדוק אם זה באמת ללא אובדן
+t-c06be522 = לבדוק אם זה באמת ללא אובדן
 
 # pt: Contas
 # tr: חשבונות
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = השם תמיד מוצג. אפשר גם להחליף בלחיצה �
 # tr: בודק את הספקטרום לאיתור חיתוך של MP3
 t-317dbf72 = בודק את הספקטרום לאיתור חיתוך של MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: בודק את הספקטרום של כל FLAC (וגם WAV, AIFF…) באוסף כדי למצוא MP3 שהומר. עשוי לקחת זמן; שום דבר לא משתנה
+t-0286347f = בודק את הספקטרום של כל FLAC (וגם WAV, AIFF…) באוסף כדי למצוא MP3 שהומר. עשוי לקחת זמן; שום דבר לא משתנה
+
 # pt: Onda na linha do tempo
 # tr: גל בציר הזמן
 t-4611039e = גל בציר הזמן
@@ -6473,6 +6545,10 @@ t-5b997173 = שם בלבד
 # tr: תקף רק בפריסת עטיפה
 t-e962fbb8 = תקף רק בפריסת עטיפה
 
+# pt: Tamanho da interface
+# tr: גודל הממשק
+t-fe568ae5 = גודל הממשק
+
 # pt: Tamanho da letra
 # tr: גודל המילים
 t-881ba71a = גודל המילים
@@ -6524,6 +6600,10 @@ t-cfb96a48 = החלפת האפליקציות
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: כל מה שכאן חל מיד ונשמר.
 t-8ae0ba69 = כל מה שכאן חל מיד ונשמר.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: הכול גדל יחד, מעל קנה המידה של Windows · כעת {a0}%
+t-0319af46 = הכול גדל יחד, מעל קנה המידה של Windows · כעת { $a0 }%
 
 # pt: Título e artista
 # tr: שם ואמן
@@ -6677,9 +6757,21 @@ t-0976818c = מאזין פרופיל rich presence
 # tr: סקרובלינג אהבתי פרופיל חשבון
 t-04298155 = סקרובלינג אהבתי פרופיל חשבון
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: נבדקו {a0} · עם בעיה: {a1} (למטה)
+t-59918071 = נבדקו { $a0 } · עם בעיה: { $a1 } (למטה)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: נבדקו {a0}: כולם באמת ללא אובדן
+t-d25916e6 = נבדקו { $a0 }: כולם באמת ללא אובדן
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} צבע בולט windows סגול כחול ירוק ורוד
 t-5a8b8e48 = { $a0 } צבע בולט windows סגול כחול ירוק ורוד
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} מתוך {a1} · עם בעיה: {a2}
+t-53e01cae = { $a0 } מתוך { $a1 } · עם בעיה: { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} גופנים
@@ -7477,6 +7569,10 @@ t-d59d5371 = חכמה · { $a0 }
 # tr: מעבר לרצועות
 t-1fb04158 = מעבר לרצועות
 
+# pt: Juntar {a0} repetidas
+# tr: מיזוג כפולים ({a0})
+t-8d6d9be7 = מיזוג כפולים ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: רשימה חכמה
 t-8d64ef94 = רשימה חכמה
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = התחברות בפתיחת האפליקציה
 # tr: התחברו ל-Soulseek כדי לראות משתמשים
 t-445fcb5e = התחברו ל-Soulseek כדי לראות משתמשים
 
+# pt: Conferindo o espectro…
+# tr: בודק את הספקטרום…
+t-a20b526e = בודק את הספקטרום…
+
 # pt: Confiáveis
 # tr: מהימנים
 t-a2372d8b = מהימנים
@@ -8176,6 +8276,10 @@ t-2891d53e = ניקוי שהסתיימו
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: רשימות גדולות לוקחות זמן; החיבור נשאר פתוח.
 t-7c4324b2 = רשימות גדולות לוקחות זמן; החיבור נשאר פתוח.
+
+# pt: Melhor qualidade primeiro
+# tr: האיכות הטובה ביותר קודם
+t-70a94bbd = האיכות הטובה ביותר קודם
 
 # pt: Mostrar pastas restritas trancadas
 # tr: הצגת תיקיות מוגבלות נעולות
@@ -8481,6 +8585,10 @@ t-b045bc25 = חפשו, הורידו ושתפו מוזיקה עם מי שאוהב
 # tr: מתאים לסוף המילה
 t-eaf44410 = מתאים לסוף המילה
 
+# pt: de {usuario}
+# tr: מאת {usuario}
+t-fdf7072c = מאת { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: תור {fila} · {a0}
 t-ddd11c0d = תור { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = ביטוי מדויק
 # pt: o roteador não abriu: {e}
 # tr: הנתב לא פתח את זה: {e}
 t-1a486383 = הנתב לא פתח את זה: { $e }
+
+# pt: para {usuario}
+# tr: אל {usuario}
+t-9e7722c9 = אל { $usuario }
 
 # pt: resultado
 # tr: תוצאה
@@ -9633,6 +9745,10 @@ t-a54af4ad = תור · { $a0 }
 # tr: אינסטרומנטלי
 t-19bad85d = אינסטרומנטלי
 
+# pt: Mais opções
+# tr: אפשרויות נוספות
+t-e0a98dcc = אפשרויות נוספות
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: ל-LRCLIB אין את השיר הזה. שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
 t-3caeccc2 = ל-LRCLIB אין את השיר הזה. שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: משהו בספקטרום לא נראה ללא אובדן
+t-b67df90a = משהו בספקטרום לא נראה ללא אובדן
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
 t-05c8406e = אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
@@ -10041,6 +10161,18 @@ t-c432606d = מתחבר…
 # tr: התחברו ל-Soulseek כדי לחפש.
 t-73b4d741 = התחברו ל-Soulseek כדי לחפש.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: חיתוך ב־{a0}: ייתכן שהגיע מ־MP3 או AAC
+t-dfe6199e = חיתוך ב־{ $a0 }: ייתכן שהגיע מ־MP3 או AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: חיתוך ב־{a0}: קובץ עם אובדן שהומר ל־FLAC
+t-7d430469 = חיתוך ב־{ $a0 }: קובץ עם אובדן שהומר ל־FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: קצר או שקט מדי כדי לשפוט
+t-e6edaeb2 = קצר או שקט מדי כדי לשפוט
+
 # pt: Desconectado
 # tr: מנותק
 t-5f4bc3ab = מנותק
@@ -10068,6 +10200,14 @@ t-37bdea2f = כתבו את שם המשתמש בשדה שלצד.
 # pt: Estes filtros valem para toda busca nova
 # tr: המסננים האלה חלים על כל חיפוש חדש
 t-68c5d5fb = המסננים האלה חלים על כל חיפוש חדש
+
+# pt: FLAC falso
+# tr: FLAC מזויף
+t-57958162 = FLAC מזויף
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC מזויף: {nome}. {a0}
+t-5a7aa602 = FLAC מזויף: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = לא הצלחנו להפעיל את Soulseek: { $e }
 # tr: Soulseek דחה את הכניסה: {m}
 t-63bb9cac = Soulseek דחה את הכניסה: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: הספקטרום מגיע עד למעלה, כמו ב־FLAC אמיתי
+t-0aebd5a9 = הספקטרום מגיע עד למעלה, כמו ב־FLAC אמיתי
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: שם המשתמש עד 30 אותיות, בלי רווחים בקצוות.
 t-444024d0 = שם המשתמש עד 30 אותיות, בלי רווחים בקצוות.
@@ -10197,6 +10341,14 @@ t-53738e0f = יצאתם מ-Soulseek. הסיסמה נמחקה מהמחשב הזה
 # tr: בלי
 t-1fb19078 = בלי
 
+# pt: Sem laudo
+# tr: אין דוח
+t-62b9902b = אין דוח
+
+# pt: Sem perda real
+# tr: באמת ללא אובדן
+t-7d257bfc = באמת ללא אובדן
+
 # pt: Sem porta livre: {erro}
 # tr: אין פורט פנוי: {erro}
 t-7858b89a = אין פורט פנוי: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = חשבון ה-Soulseek שלכם נכנס במקום אחר; החי�
 # pt: Sua conta entrou em outro lugar
 # tr: החשבון שלכם נכנס במקום אחר
 t-d249a57a = החשבון שלכם נכנס במקום אחר
+
+# pt: Suspeito
+# tr: חשוד
+t-91cd0459 = חשוד
 
 # pt: Tamanho
 # tr: גודל
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } בתור
 # pt: {quanto} para “{termo}”
 # tr: {quanto} עבור “{termo}”
 t-33cf890b = { $quanto } עבור “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: קובץ עם אובדן שהומר ל־FLAC
+t-6668391b = קובץ עם אובדן שהומר ל־FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” נוסף ל-wishlist: מחפש לבד מדי פעם

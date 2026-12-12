@@ -3412,6 +3412,18 @@ t-14da8447 = Tümü
 # tr: Dinlerdiniz ama altı aydan uzun süredir çalmıyor
 t-e36ee1d7 = Dinlerdiniz ama altı aydan uzun süredir çalmıyor
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
+t-581998d4 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} kontrol edildi: {a1} sahte FLAC ve {a2} şüpheli
+t-1caa78dd = { $a0 } kontrol edildi: { $a1 } sahte FLAC ve { $a2 } şüpheli
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Koleksiyonda kontrol edilecek kayıpsız müzik yok
+t-fd5ae2ef = Koleksiyonda kontrol edilecek kayıpsız müzik yok
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; bantlara sığmayan 1 filtre dışarıda kaldı
 t-6c62153e = ; bantlara sığmayan 1 filtre dışarıda kaldı
@@ -3463,6 +3475,10 @@ t-40367b46 = “{ $nome }” için AutoEQ uygulandı
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Otomatik
+t-aabe9118 = Otomatik
 
 # pt: Avançado
 # tr: Gelişmiş
@@ -3908,6 +3924,10 @@ t-90c43e00 = Sürüyor
 # tr: İşlem hattı koleksiyonu
 t-47d407bf = İşlem hattı koleksiyonu
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: {a0} tamamlanıyor: işlem hattı albümü arar ve yalnızca eksik parçaları indirir (İşlem hattı ekranından izleyin)
+t-8a0b088b = { $a0 } tamamlanıyor: işlem hattı albümü arar ve yalnızca eksik parçaları indirir (İşlem hattı ekranından izleyin)
+
 # pt: Completar a discografia
 # tr: Diskografiyi tamamla
 t-634b1eb9 = Diskografiyi tamamla
@@ -3983,6 +4003,10 @@ t-604ce550 = “{ $nome }” profili çalışıyor
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: “{nome}” profili sorunlarla bitti (kod {a0}); ayrıntılar: audiophile converter --profile
 t-ae07f08a = “{ $nome }” profili sorunlarla bitti (kod { $a0 }); ayrıntılar: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: {a0} için daha iyi bir sürüm aranıyor: İşlem hattı ekranından izleyin
+t-b3a4e580 = { $a0 } için daha iyi bir sürüm aranıyor: İşlem hattı ekranından izleyin
 
 # pt: Procurar versão melhor
 # tr: Daha iyi sürüm ara
@@ -4317,6 +4341,10 @@ t-6cce1902 = Yedek kaydedilemedi: { $e }
 # tr: Silinemedi: {e}
 t-7e82dac3 = Silinemedi: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Çalma listeleri birleştirilemedi: {e}
+t-d8b561d4 = Çalma listeleri birleştirilemedi: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Sınır sıfırdan büyük olmalı.
 t-b9917fb6 = Sınır sıfırdan büyük olmalı.
@@ -4380,6 +4408,10 @@ t-b93d84fa = “{ $nome }” içinde { $a0 }{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} çalma listesinden çıkarıldı
 t-16b26f47 = { $a0 } çalma listesinden çıkarıldı
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} tekrar kaldırıldı; her birinin en eskisi kaldı
+t-a9a76f23 = { $a0 } tekrar kaldırıldı; her birinin en eskisi kaldı
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” içe aktarıldı: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Soulseek'te ara
 # tr: Soulseek'te “{q}” ara
 t-f88f320d = Soulseek'te “{ $q }” ara
 
+# pt: Buscas recentes
+# tr: Son aramalar
+t-7114ff29 = Son aramalar
+
 # pt: Da sua coleção
 # tr: Koleksiyonunuzdan
 t-e70b75e7 = Koleksiyonunuzdan
@@ -4968,6 +5004,14 @@ t-5fc4f505 = On yıllar
 # pt: Explorar
 # tr: Göz at
 t-c6ca27c6 = Göz at
+
+# pt: Limpar histórico
+# tr: Geçmişi temizle
+t-8ec690f1 = Geçmişi temizle
+
+# pt: Mostrar menos
+# tr: Daha az göster
+t-c859f1f9 = Daha az göster
 
 # pt: Nada aqui por enquanto.
 # tr: Şimdilik burada bir şey yok.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Kaydedildi
 # tr: Keşfet'e kaydet
 t-78007018 = Keşfet'e kaydet
 
+# pt: Tirar do histórico
+# tr: Geçmişten kaldır
+t-bdbe1f99 = Geçmişten kaldır
+
 # pt: Tocar inteira
 # tr: Parçanın tamamını çal
 t-e50d879c = Parçanın tamamını çal
+
+# pt: Ver todo o histórico
+# tr: Tüm geçmişi gör
+t-5986d150 = Tüm geçmişi gör
 
 # pt: Ver tudo
 # tr: Tümünü gör
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FİNLANDİYA
 # tr: FRANSA
 t-f0fa5bef = FRANSA
 
+# pt: Fonte: {a0} · abrir
+# tr: Kaynak: {a0} · aç
+t-36b7bb21 = Kaynak: { $a0 } · aç
+
 # pt: Foto: Wikimedia Commons
 # tr: Fotoğraf: Wikimedia Commons
 t-7f67032d = Fotoğraf: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Filtreyi temizle
 # pt: Montando a coleção…
 # tr: Koleksiyon oluşturuluyor…
 t-07004958 = Koleksiyon oluşturuluyor…
-
-# pt: Mostrar menos
-# tr: Daha az göster
-t-c859f1f9 = Daha az göster
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = İSVİÇRE
 # pt: Seleção
 # tr: Seçim
 t-3a32e8c7 = Seçim
+
+# pt: Sobre o álbum
+# tr: Albüm hakkında
+t-8bfdece1 = Albüm hakkında
 
 # pt: Sua coleção está vazia
 # tr: Koleksiyonunuz boş
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Cihazın bu bilgisayarı gösterme biçimi · { $nome }
 # tr: Üst verileri tamamla
 t-efb46554 = Üst verileri tamamla
 
+# pt: Conferindo…
+# tr: Kontrol ediliyor…
+t-cfc236ce = Kontrol ediliyor…
+
 # pt: Conferir
 # tr: Denetle
 t-ec4c4717 = Denetle
 
+# pt: Conferir de novo
+# tr: Yeniden kontrol et
+t-973a5412 = Yeniden kontrol et
+
 # pt: Conferir integridade
 # tr: Bütünlüğü denetle
 t-65f747df = Bütünlüğü denetle
+
+# pt: Conferir se é sem perda de verdade
+# tr: Gerçekten kayıpsız mı kontrol et
+t-c06be522 = Gerçekten kayıpsız mı kontrol et
 
 # pt: Contas
 # tr: Hesaplar
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Başlık her zaman kalır. Liste başlığında sağ tıklayarak da
 # tr: MP3 kesimleri için spektruma bakar
 t-317dbf72 = MP3 kesimleri için spektruma bakar
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Koleksiyondaki her FLAC (ve WAV, AIFF…) dosyasının spektrumuna bakıp dönüştürülmüş MP3 arar. Uzun sürebilir; hiçbir şey değiştirilmez
+t-0286347f = Koleksiyondaki her FLAC (ve WAV, AIFF…) dosyasının spektrumuna bakıp dönüştürülmüş MP3 arar. Uzun sürebilir; hiçbir şey değiştirilmez
+
 # pt: Onda na linha do tempo
 # tr: Zaman çizelgesinde dalga
 t-4611039e = Zaman çizelgesinde dalga
@@ -6473,6 +6545,10 @@ t-5b997173 = Yalnızca başlık
 # tr: Yalnızca kapak biçiminde geçerli
 t-e962fbb8 = Yalnızca kapak biçiminde geçerli
 
+# pt: Tamanho da interface
+# tr: Arayüz boyutu
+t-fe568ae5 = Arayüz boyutu
+
 # pt: Tamanho da letra
 # tr: Söz boyutu
 t-881ba71a = Söz boyutu
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Uygulamaları değiştir
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Buradaki her şey hemen uygulanır ve kaydedilir.
 t-8ae0ba69 = Buradaki her şey hemen uygulanır ve kaydedilir.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{a0}
+t-0319af46 = Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{ $a0 }
 
 # pt: Título e artista
 # tr: Başlık ve sanatçı
@@ -6677,9 +6757,21 @@ t-0976818c = dinliyor profil rich presence
 # tr: scrobbling beğen profil hesap
 t-04298155 = scrobbling beğen profil hesap
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} kontrol edildi · {a1} sorunlu (aşağıda)
+t-59918071 = { $a0 } kontrol edildi · { $a1 } sorunlu (aşağıda)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
+t-d25916e6 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} renk vurgu windows mor mavi yeşil pembe
 t-5a8b8e48 = { $a0 } renk vurgu windows mor mavi yeşil pembe
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} / {a1} · {a2} sorunlu
+t-53e01cae = { $a0 } / { $a1 } · { $a2 } sorunlu
 
 # pt: {a0} fontes
 # tr: {a0} yazı tipi
@@ -7477,6 +7569,10 @@ t-d59d5371 = Akıllı · { $a0 }
 # tr: Parçalar'a git
 t-1fb04158 = Parçalar'a git
 
+# pt: Juntar {a0} repetidas
+# tr: {a0} tekrarı birleştir
+t-8d6d9be7 = { $a0 } tekrarı birleştir
+
 # pt: LISTA INTELIGENTE
 # tr: AKILLI LİSTE
 t-8d64ef94 = AKILLI LİSTE
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Uygulama açılınca bağlan
 # tr: Kullanıcıları görmek için Soulseek'e bağlanın
 t-445fcb5e = Kullanıcıları görmek için Soulseek'e bağlanın
 
+# pt: Conferindo o espectro…
+# tr: Spektrum kontrol ediliyor…
+t-a20b526e = Spektrum kontrol ediliyor…
+
 # pt: Confiáveis
 # tr: Güvenilenler
 t-a2372d8b = Güvenilenler
@@ -8176,6 +8276,10 @@ t-2891d53e = Bitenleri temizle
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Büyük listeler zaman alır; bağlantı açık kalır.
 t-7c4324b2 = Büyük listeler zaman alır; bağlantı açık kalır.
+
+# pt: Melhor qualidade primeiro
+# tr: Önce en iyi kalite
+t-70a94bbd = Önce en iyi kalite
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Kilitli kısıtlı klasörleri göster
@@ -8481,6 +8585,10 @@ t-b045bc25 = aynı müziği sevenlerle müzik arayın, indirin ve paylaşın
 # tr: sözcüğün sonuyla eşleşir
 t-eaf44410 = sözcüğün sonuyla eşleşir
 
+# pt: de {usuario}
+# tr: gönderen: {usuario}
+t-fdf7072c = gönderen: { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: sıra {fila} · {a0}
 t-ddd11c0d = sıra { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = tam ifade
 # pt: o roteador não abriu: {e}
 # tr: yönlendirici açmadı: {e}
 t-1a486383 = yönlendirici açmadı: { $e }
+
+# pt: para {usuario}
+# tr: alıcı: {usuario}
+t-9e7722c9 = alıcı: { $usuario }
 
 # pt: resultado
 # tr: sonuç
@@ -9633,6 +9745,10 @@ t-a54af4ad = Sıra · { $a0 }
 # tr: Enstrümantal
 t-19bad85d = Enstrümantal
 
+# pt: Mais opções
+# tr: Diğer seçenekler
+t-e0a98dcc = Diğer seçenekler
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB'de bu yok. Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünsün.
 t-3caeccc2 = LRCLIB'de bu yok. Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünsün.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Uzaklık.flac
 # tr: 05 Deniz Feneri.flac
 t-8d5d7ab4 = 05 Deniz Feneri.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Spektrumda bir şey kayıpsız görünmüyor
+t-b67df90a = Spektrumda bir şey kayıpsız görünmüyor
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
 t-05c8406e = Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
@@ -10041,6 +10161,18 @@ t-c432606d = Bağlanılıyor…
 # tr: Aramak için Soulseek'e bağlan.
 t-73b4d741 = Aramak için Soulseek'e bağlan.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: {a0} kesimi: MP3 veya AAC'den gelmiş olabilir
+t-dfe6199e = { $a0 } kesimi: MP3 veya AAC'den gelmiş olabilir
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: {a0} kesimi: FLAC'a dönüştürülmüş kayıplı bir dosya
+t-7d430469 = { $a0 } kesimi: FLAC'a dönüştürülmüş kayıplı bir dosya
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Karar vermek için çok kısa veya sessiz
+t-e6edaeb2 = Karar vermek için çok kısa veya sessiz
+
 # pt: Desconectado
 # tr: Bağlantı kesildi
 t-5f4bc3ab = Bağlantı kesildi
@@ -10068,6 +10200,14 @@ t-37bdea2f = Yanındaki alana kullanıcı adını yaz.
 # pt: Estes filtros valem para toda busca nova
 # tr: Bu filtreler her yeni arama için geçerli
 t-68c5d5fb = Bu filtreler her yeni arama için geçerli
+
+# pt: FLAC falso
+# tr: Sahte FLAC
+t-57958162 = Sahte FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Sahte FLAC: {nome}. {a0}
+t-5a7aa602 = Sahte FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Soulseek başlatılamadı: { $e }
 # tr: Soulseek girişi reddetti: {m}
 t-63bb9cac = Soulseek girişi reddetti: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Spektrum gerçek bir FLAC gibi en üste kadar çıkıyor
+t-0aebd5a9 = Spektrum gerçek bir FLAC gibi en üste kadar çıkıyor
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Kullanıcı adı en fazla 30 harf olabilir; uçlarında boşluk olmamalı.
 t-444024d0 = Kullanıcı adı en fazla 30 harf olabilir; uçlarında boşluk olmamalı.
@@ -10197,6 +10341,14 @@ t-53738e0f = Soulseek'ten çıkış yapıldı. Parola bu bilgisayardan silindi.
 # tr: Yok
 t-1fb19078 = Yok
 
+# pt: Sem laudo
+# tr: Rapor yok
+t-62b9902b = Rapor yok
+
+# pt: Sem perda real
+# tr: Gerçekten kayıpsız
+t-7d257bfc = Gerçekten kayıpsız
+
 # pt: Sem porta livre: {erro}
 # tr: Boş bağlantı noktası yok: {erro}
 t-7858b89a = Boş bağlantı noktası yok: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Soulseek hesabın başka bir yerde oturum açtı; bu oturum kapand�
 # pt: Sua conta entrou em outro lugar
 # tr: Hesabın başka bir yerde oturum açtı
 t-d249a57a = Hesabın başka bir yerde oturum açtı
+
+# pt: Suspeito
+# tr: Şüpheli
+t-91cd0459 = Şüpheli
 
 # pt: Tamanho
 # tr: Boyut
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } sırada
 # pt: {quanto} para “{termo}”
 # tr: “{termo}” için {quanto}
 t-33cf890b = “{ $termo }” için { $quanto }
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: FLAC'a dönüştürülmüş kayıplı bir dosya
+t-6668391b = FLAC'a dönüştürülmüş kayıplı bir dosya
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” istek listesine eklendi: zaman zaman kendiliğinden aranır

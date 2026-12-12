@@ -3412,6 +3412,18 @@ t-14da8447 = Sve
 # tr: Slušali ste to, ali se ne svira već više od šest mjeseci
 t-e36ee1d7 = Slušali ste to, ali se ne svira već više od šest mjeseci
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Provjereno {a0}: sve doista bez gubitaka
+t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
+t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: U zbirci nema glazbe bez gubitaka za provjeru
+t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filtar koji ne stane u pojaseve izostavljen je
 t-6c62153e = ; 1 filtar koji ne stane u pojaseve izostavljen je
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ za “{ $nome }” primijenjen
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automatski
+t-aabe9118 = Automatski
 
 # pt: Avançado
 # tr: Napredno
@@ -3908,6 +3924,10 @@ t-90c43e00 = U tijeku
 # tr: Zbirka pipelinea
 t-47d407bf = Zbirka pipelinea
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Dopunjavanje {a0}: pipeline traži album i preuzima samo pjesme koje nedostaju (pratite na zaslonu Pipeline)
+t-8a0b088b = Dopunjavanje { $a0 }: pipeline traži album i preuzima samo pjesme koje nedostaju (pratite na zaslonu Pipeline)
+
 # pt: Completar a discografia
 # tr: Dovrši diskografiju
 t-634b1eb9 = Dovrši diskografiju
@@ -3983,6 +4003,10 @@ t-604ce550 = Profil “{ $nome }” radi
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Profil “{nome}” završio je s problemima (kod {a0}); detalji: audiophile converter --profile
 t-ae07f08a = Profil “{ $nome }” završio je s problemima (kod { $a0 }); detalji: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Traženje bolje verzije {a0}: pratite na zaslonu Pipeline
+t-b3a4e580 = Traženje bolje verzije { $a0 }: pratite na zaslonu Pipeline
 
 # pt: Procurar versão melhor
 # tr: Potraži bolju verziju
@@ -4317,6 +4341,10 @@ t-6cce1902 = Sigurnosna kopija nije spremljena: { $e }
 # tr: Brisanje nije uspjelo: {e}
 t-7e82dac3 = Brisanje nije uspjelo: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Popise za reprodukciju nije bilo moguće spojiti: {e}
+t-d8b561d4 = Popise za reprodukciju nije bilo moguće spojiti: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Ograničenje mora biti veće od nule.
 t-b9917fb6 = Ograničenje mora biti veće od nule.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } u “{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} uklonjeno iz playliste
 t-16b26f47 = { $a0 } uklonjeno iz playliste
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Uklonjeni ponovljeni: {a0}; ostala je najstarija od svake
+t-a9a76f23 = Uklonjeni ponovljeni: { $a0 }; ostala je najstarija od svake
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” uvezeno: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Traži na Soulseeku
 # tr: Traži “{q}” na Soulseeku
 t-f88f320d = Traži “{ $q }” na Soulseeku
 
+# pt: Buscas recentes
+# tr: Nedavna pretraživanja
+t-7114ff29 = Nedavna pretraživanja
+
 # pt: Da sua coleção
 # tr: Iz vaše zbirke
 t-e70b75e7 = Iz vaše zbirke
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Desetljeća
 # pt: Explorar
 # tr: Istraži
 t-c6ca27c6 = Istraži
+
+# pt: Limpar histórico
+# tr: Očisti povijest
+t-8ec690f1 = Očisti povijest
+
+# pt: Mostrar menos
+# tr: Prikaži manje
+t-c859f1f9 = Prikaži manje
 
 # pt: Nada aqui por enquanto.
 # tr: Zasad ovdje nema ničega.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Spremljeno
 # tr: Spremi u Otkrivanje
 t-78007018 = Spremi u Otkrivanje
 
+# pt: Tirar do histórico
+# tr: Ukloni iz povijesti
+t-bdbe1f99 = Ukloni iz povijesti
+
 # pt: Tocar inteira
 # tr: Sviraj cijelu
 t-e50d879c = Sviraj cijelu
+
+# pt: Ver todo o histórico
+# tr: Prikaži cijelu povijest
+t-5986d150 = Prikaži cijelu povijest
 
 # pt: Ver tudo
 # tr: Prikaži sve
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FINSKA
 # tr: FRANCUSKA
 t-f0fa5bef = FRANCUSKA
 
+# pt: Fonte: {a0} · abrir
+# tr: Izvor: {a0} · otvori
+t-36b7bb21 = Izvor: { $a0 } · otvori
+
 # pt: Foto: Wikimedia Commons
 # tr: Fotografija: Wikimedia Commons
 t-7f67032d = Fotografija: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Očisti filtar
 # pt: Montando a coleção…
 # tr: Izgradnja zbirke…
 t-07004958 = Izgradnja zbirke…
-
-# pt: Mostrar menos
-# tr: Prikaži manje
-t-c859f1f9 = Prikaži manje
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = ŠVICARSKA
 # pt: Seleção
 # tr: Odabir
 t-3a32e8c7 = Odabir
+
+# pt: Sobre o álbum
+# tr: O albumu
+t-8bfdece1 = O albumu
 
 # pt: Sua coleção está vazia
 # tr: Vaša zbirka je prazna
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Kako uređaj prikazuje ovo računalo · { $nome }
 # tr: Dopuni metapodatke
 t-efb46554 = Dopuni metapodatke
 
+# pt: Conferindo…
+# tr: Provjera…
+t-cfc236ce = Provjera…
+
 # pt: Conferir
 # tr: Provjeri
 t-ec4c4717 = Provjeri
 
+# pt: Conferir de novo
+# tr: Provjeri ponovno
+t-973a5412 = Provjeri ponovno
+
 # pt: Conferir integridade
 # tr: Provjeri cjelovitost
 t-65f747df = Provjeri cjelovitost
+
+# pt: Conferir se é sem perda de verdade
+# tr: Provjeri je li doista bez gubitaka
+t-c06be522 = Provjeri je li doista bez gubitaka
 
 # pt: Contas
 # tr: Računi
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Naslov uvijek ostaje. Možete to promijeniti i desnim klikom na zag
 # tr: Promatra spektar tražeći MP3 odrez
 t-317dbf72 = Promatra spektar tražeći MP3 odrez
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
+t-0286347f = Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
+
 # pt: Onda na linha do tempo
 # tr: Val na vremenskoj crti
 t-4611039e = Val na vremenskoj crti
@@ -6473,6 +6545,10 @@ t-5b997173 = Samo naslov
 # tr: Vrijedi samo u rasporedu s omotom
 t-e962fbb8 = Vrijedi samo u rasporedu s omotom
 
+# pt: Tamanho da interface
+# tr: Veličina sučelja
+t-fe568ae5 = Veličina sučelja
+
 # pt: Tamanho da letra
 # tr: Veličina teksta pjesme
 t-881ba71a = Veličina teksta pjesme
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Zamijeni aplikacije
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Sve ovdje vrijedi odmah i sprema se.
 t-8ae0ba69 = Sve ovdje vrijedi odmah i sprema se.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Sve raste zajedno, povrh skaliranja sustava Windows · sada {a0} %
+t-0319af46 = Sve raste zajedno, povrh skaliranja sustava Windows · sada { $a0 } %
 
 # pt: Título e artista
 # tr: Naslov i izvođač
@@ -6677,9 +6757,21 @@ t-0976818c = slušanje profil rich presence
 # tr: scrobbling voljeno profil račun
 t-04298155 = scrobbling voljeno profil račun
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: Provjereno {a0} · s problemom {a1} (ispod)
+t-59918071 = Provjereno { $a0 } · s problemom { $a1 } (ispod)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: Provjereno {a0}: sve doista bez gubitaka
+t-d25916e6 = Provjereno { $a0 }: sve doista bez gubitaka
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} boja naglasak windows ljubičasta plava zelena ružičasta
 t-5a8b8e48 = { $a0 } boja naglasak windows ljubičasta plava zelena ružičasta
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} od {a1} · s problemom {a2}
+t-53e01cae = { $a0 } od { $a1 } · s problemom { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} fontova
@@ -7477,6 +7569,10 @@ t-d59d5371 = Pametno · { $a0 }
 # tr: Idi na Pjesme
 t-1fb04158 = Idi na Pjesme
 
+# pt: Juntar {a0} repetidas
+# tr: Spoji ponovljene ({a0})
+t-8d6d9be7 = Spoji ponovljene ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: PAMETNI POPIS
 t-8d64ef94 = PAMETNI POPIS
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Poveži pri otvaranju aplikacije
 # tr: Spojite se na Soulseek da vidite korisnike
 t-445fcb5e = Spojite se na Soulseek da vidite korisnike
 
+# pt: Conferindo o espectro…
+# tr: Provjera spektra…
+t-a20b526e = Provjera spektra…
+
 # pt: Confiáveis
 # tr: Pouzdani
 t-a2372d8b = Pouzdani
@@ -8176,6 +8276,10 @@ t-2891d53e = Očisti završeno
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Veliki popisi traju dulje; veza ostaje otvorena.
 t-7c4324b2 = Veliki popisi traju dulje; veza ostaje otvorena.
+
+# pt: Melhor qualidade primeiro
+# tr: Najbolja kvaliteta prva
+t-70a94bbd = Najbolja kvaliteta prva
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Prikaži zaključane ograničene mape
@@ -8481,6 +8585,10 @@ t-b045bc25 = tražite, preuzimajte i dijelite glazbu s onima koji vole isto
 # tr: podudara kraj riječi
 t-eaf44410 = podudara kraj riječi
 
+# pt: de {usuario}
+# tr: od {usuario}
+t-fdf7072c = od { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: red {fila} · {a0}
 t-ddd11c0d = red { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = točna fraza
 # pt: o roteador não abriu: {e}
 # tr: ruter nije otvorio: {e}
 t-1a486383 = ruter nije otvorio: { $e }
+
+# pt: para {usuario}
+# tr: za {usuario}
+t-9e7722c9 = za { $usuario }
 
 # pt: resultado
 # tr: rezultat
@@ -9633,6 +9745,10 @@ t-a54af4ad = Red · { $a0 }
 # tr: Instrumental
 t-19bad85d = Instrumental
 
+# pt: Mais opções
+# tr: Više mogućnosti
+t-e0a98dcc = Više mogućnosti
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB nema ovu. Stavite datoteku .lrc s istim imenom uz pjesmu i pojavit će se ovdje, sinkronizirana.
 t-3caeccc2 = LRCLIB nema ovu. Stavite datoteku .lrc s istim imenom uz pjesmu i pojavit će se ovdje, sinkronizirana.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Nešto u spektru ne izgleda bez gubitaka
+t-b67df90a = Nešto u spektru ne izgleda bez gubitaka
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
 t-05c8406e = Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
@@ -10041,6 +10161,18 @@ t-c432606d = Povezivanje…
 # tr: Za pretragu se povežite na Soulseek.
 t-73b4d741 = Za pretragu se povežite na Soulseek.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Rez na {a0}: možda potječe iz MP3 ili AAC
+t-dfe6199e = Rez na { $a0 }: možda potječe iz MP3 ili AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Rez na {a0}: datoteka s gubicima pretvorena u FLAC
+t-7d430469 = Rez na { $a0 }: datoteka s gubicima pretvorena u FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Prekratko ili pretiho za procjenu
+t-e6edaeb2 = Prekratko ili pretiho za procjenu
+
 # pt: Desconectado
 # tr: Odspojeno
 t-5f4bc3ab = Odspojeno
@@ -10068,6 +10200,14 @@ t-37bdea2f = Upišite korisničko ime u polje pored.
 # pt: Estes filtros valem para toda busca nova
 # tr: Ovi filtri vrijede za svaku novu pretragu
 t-68c5d5fb = Ovi filtri vrijede za svaku novu pretragu
+
+# pt: FLAC falso
+# tr: Lažni FLAC
+t-57958162 = Lažni FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Lažni FLAC: {nome}. {a0}
+t-5a7aa602 = Lažni FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Nije moguće pokrenuti Soulseek: { $e }
 # tr: Soulseek je odbio prijavu: {m}
 t-63bb9cac = Soulseek je odbio prijavu: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Spektar ide skroz do vrha, kao kod pravog FLAC-a
+t-0aebd5a9 = Spektar ide skroz do vrha, kao kod pravog FLAC-a
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Korisničko ime ima do 30 znakova, bez razmaka na krajevima.
 t-444024d0 = Korisničko ime ima do 30 znakova, bez razmaka na krajevima.
@@ -10197,6 +10341,14 @@ t-53738e0f = Odjavljeni ste sa Soulseeka. Zaporka je obrisana s ovog računala.
 # tr: Bez
 t-1fb19078 = Bez
 
+# pt: Sem laudo
+# tr: Bez izvješća
+t-62b9902b = Bez izvješća
+
+# pt: Sem perda real
+# tr: Doista bez gubitaka
+t-7d257bfc = Doista bez gubitaka
+
 # pt: Sem porta livre: {erro}
 # tr: Nema slobodnog porta: {erro}
 t-7858b89a = Nema slobodnog porta: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Vaš Soulseek račun prijavio se negdje drugdje; ova sesija je zavr
 # pt: Sua conta entrou em outro lugar
 # tr: Vaš račun se prijavio negdje drugdje
 t-d249a57a = Vaš račun se prijavio negdje drugdje
+
+# pt: Suspeito
+# tr: Sumnjivo
+t-91cd0459 = Sumnjivo
 
 # pt: Tamanho
 # tr: Veličina
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } u redu
 # pt: {quanto} para “{termo}”
 # tr: {quanto} za „{termo}“
 t-33cf890b = { $quanto } za „{ $termo }“
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Datoteka s gubicima pretvorena u FLAC
+t-6668391b = Datoteka s gubicima pretvorena u FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: „{termo}“ je dodan na wishlist: povremeno se pretražuje sam od sebe

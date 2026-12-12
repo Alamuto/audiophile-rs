@@ -3412,6 +3412,18 @@ t-14da8447 = 全部
 # tr: 你以前常聽，但已超過六個月沒播放
 t-e36ee1d7 = 你以前常聽，但已超過六個月沒播放
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: 已檢查 {a0} 首：全部是真正的無損
+t-581998d4 = 已檢查 { $a0 } 首：全部是真正的無損
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: 已檢查 {a0} 首：{a1} 個假 FLAC，{a2} 個可疑
+t-1caa78dd = 已檢查 { $a0 } 首：{ $a1 } 個假 FLAC，{ $a2 } 個可疑
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 收藏中沒有可檢查的無損音樂
+t-fd5ae2ef = 收藏中沒有可檢查的無損音樂
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ；有 1 個無法納入頻段的濾波器被略過
 t-6c62153e = ；有 1 個無法納入頻段的濾波器被略過
@@ -3463,6 +3475,10 @@ t-40367b46 = 已套用「{ $nome }」的 AutoEQ
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: 自動
+t-aabe9118 = 自動
 
 # pt: Avançado
 # tr: 進階
@@ -3908,6 +3924,10 @@ t-90c43e00 = 進行中
 # tr: 處理管線收藏
 t-47d407bf = 處理管線收藏
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: 正在補齊 {a0}：處理管線搜尋整張專輯，只下載缺少的曲目（在處理管線畫面查看）
+t-8a0b088b = 正在補齊 { $a0 }：處理管線搜尋整張專輯，只下載缺少的曲目（在處理管線畫面查看）
+
 # pt: Completar a discografia
 # tr: 補齊作品集
 t-634b1eb9 = 補齊作品集
@@ -3983,6 +4003,10 @@ t-604ce550 = 設定檔「{ $nome }」執行中
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: 設定檔「{nome}」結束時發生問題（代碼 {a0}）；詳細資訊：audiophile converter --profile
 t-ae07f08a = 設定檔「{ $nome }」結束時發生問題（代碼 { $a0 }）；詳細資訊：audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: 正在尋找 {a0} 的更好版本：在處理管線畫面查看
+t-b3a4e580 = 正在尋找 { $a0 } 的更好版本：在處理管線畫面查看
 
 # pt: Procurar versão melhor
 # tr: 尋找更好的版本
@@ -4317,6 +4341,10 @@ t-6cce1902 = 無法儲存備份：{ $e }
 # tr: 無法刪除：{e}
 t-7e82dac3 = 無法刪除：{ $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: 無法合併播放清單：{e}
+t-d8b561d4 = 無法合併播放清單：{ $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: 上限必須大於零。
 t-b9917fb6 = 上限必須大於零。
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } 在「{ $nome }」{ $extra }
 # pt: {a0} fora da playlist
 # tr: 已從播放清單移除 {a0}
 t-16b26f47 = 已從播放清單移除 { $a0 }
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: 已移除 {a0} 個重複項，每組保留最早的一個
+t-a9a76f23 = 已移除 { $a0 } 個重複項，每組保留最早的一個
 
 # pt: “{a0}” importada: {a1}
 # tr: 已匯入「{a0}」：{a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = 在 Soulseek 搜尋
 # tr: 在 Soulseek 搜尋「{q}」
 t-f88f320d = 在 Soulseek 搜尋「{ $q }」
 
+# pt: Buscas recentes
+# tr: 最近搜尋
+t-7114ff29 = 最近搜尋
+
 # pt: Da sua coleção
 # tr: 來自你的收藏
 t-e70b75e7 = 來自你的收藏
@@ -4968,6 +5004,14 @@ t-5fc4f505 = 年代
 # pt: Explorar
 # tr: 瀏覽
 t-c6ca27c6 = 瀏覽
+
+# pt: Limpar histórico
+# tr: 清除紀錄
+t-8ec690f1 = 清除紀錄
+
+# pt: Mostrar menos
+# tr: 顯示較少
+t-c859f1f9 = 顯示較少
 
 # pt: Nada aqui por enquanto.
 # tr: 目前還沒有內容。
@@ -5025,9 +5069,17 @@ t-38f6d1ee = 已儲存
 # tr: 儲存到「探索」
 t-78007018 = 儲存到「探索」
 
+# pt: Tirar do histórico
+# tr: 從紀錄中移除
+t-bdbe1f99 = 從紀錄中移除
+
 # pt: Tocar inteira
 # tr: 播放完整曲目
 t-e50d879c = 播放完整曲目
+
+# pt: Ver todo o histórico
+# tr: 查看全部紀錄
+t-5986d150 = 查看全部紀錄
 
 # pt: Ver tudo
 # tr: 查看全部
@@ -5141,6 +5193,10 @@ t-48d75cd3 = 芬蘭
 # tr: 法國
 t-f0fa5bef = 法國
 
+# pt: Fonte: {a0} · abrir
+# tr: 來源：{a0} · 開啟
+t-36b7bb21 = 來源：{ $a0 } · 開啟
+
 # pt: Foto: Wikimedia Commons
 # tr: 照片：維基共享資源
 t-7f67032d = 照片：維基共享資源
@@ -5188,10 +5244,6 @@ t-bb50dcde = 清除篩選
 # pt: Montando a coleção…
 # tr: 正在建立收藏…
 t-07004958 = 正在建立收藏…
-
-# pt: Mostrar menos
-# tr: 顯示較少
-t-c859f1f9 = 顯示較少
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = 瑞士
 # pt: Seleção
 # tr: 精選
 t-3a32e8c7 = 精選
+
+# pt: Sobre o álbum
+# tr: 關於專輯
+t-8bfdece1 = 關於專輯
 
 # pt: Sua coleção está vazia
 # tr: 你的收藏是空的
@@ -5657,13 +5713,25 @@ t-03cd6f83 = 裝置顯示這台電腦的方式 · { $nome }
 # tr: 補齊中繼資料
 t-efb46554 = 補齊中繼資料
 
+# pt: Conferindo…
+# tr: 正在檢查…
+t-cfc236ce = 正在檢查…
+
 # pt: Conferir
 # tr: 檢查
 t-ec4c4717 = 檢查
 
+# pt: Conferir de novo
+# tr: 重新檢查
+t-973a5412 = 重新檢查
+
 # pt: Conferir integridade
 # tr: 檢查完整性
 t-65f747df = 檢查完整性
+
+# pt: Conferir se é sem perda de verdade
+# tr: 檢查是否真正無損
+t-c06be522 = 檢查是否真正無損
 
 # pt: Contas
 # tr: 帳號
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = 標題一律顯示。也可以在清單標頭按右鍵來切換
 # tr: 檢查頻譜中是否有 MP3 截止的跡象
 t-317dbf72 = 檢查頻譜中是否有 MP3 截止的跡象
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: 查看收藏中每個 FLAC（以及 WAV、AIFF…）的頻譜，找出轉檔而來的 MP3。可能需要一些時間；不會變更任何檔案
+t-0286347f = 查看收藏中每個 FLAC（以及 WAV、AIFF…）的頻譜，找出轉檔而來的 MP3。可能需要一些時間；不會變更任何檔案
+
 # pt: Onda na linha do tempo
 # tr: 時間軸上的波形
 t-4611039e = 時間軸上的波形
@@ -6473,6 +6545,10 @@ t-5b997173 = 僅標題
 # tr: 僅適用於封面版面
 t-e962fbb8 = 僅適用於封面版面
 
+# pt: Tamanho da interface
+# tr: 介面大小
+t-fe568ae5 = 介面大小
+
 # pt: Tamanho da letra
 # tr: 歌詞大小
 t-881ba71a = 歌詞大小
@@ -6524,6 +6600,10 @@ t-cfb96a48 = 切換 App
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: 這裡的所有設定都會立即生效並儲存。
 t-8ae0ba69 = 這裡的所有設定都會立即生效並儲存。
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: 在 Windows 縮放之上整體放大 · 目前 {a0}%
+t-0319af46 = 在 Windows 縮放之上整體放大 · 目前 { $a0 }%
 
 # pt: Título e artista
 # tr: 標題與藝人
@@ -6677,9 +6757,21 @@ t-0976818c = 正在聽 個人檔案 rich presence
 # tr: scrobbling 喜愛 個人檔案 帳號
 t-04298155 = scrobbling 喜愛 個人檔案 帳號
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: 已檢查 {a0} 首 · {a1} 首有問題（見下方）
+t-59918071 = 已檢查 { $a0 } 首 · { $a1 } 首有問題（見下方）
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: 已檢查 {a0} 首：全部是真正的無損
+t-d25916e6 = 已檢查 { $a0 } 首：全部是真正的無損
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 色彩 強調色 windows 紫羅蘭 藍 綠 粉紅
 t-5a8b8e48 = { $a0 } 色彩 強調色 windows 紫羅蘭 藍 綠 粉紅
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} / {a1} · {a2} 首有問題
+t-53e01cae = { $a0 } / { $a1 } · { $a2 } 首有問題
 
 # pt: {a0} fontes
 # tr: {a0} 種字型
@@ -7477,6 +7569,10 @@ t-d59d5371 = 智慧 · { $a0 }
 # tr: 前往曲目
 t-1fb04158 = 前往曲目
 
+# pt: Juntar {a0} repetidas
+# tr: 合併 {a0} 個重複項
+t-8d6d9be7 = 合併 { $a0 } 個重複項
+
 # pt: LISTA INTELIGENTE
 # tr: 智慧清單
 t-8d64ef94 = 智慧清單
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = 開啟 App 時連線
 # tr: 連線到 Soulseek 才能查看使用者
 t-445fcb5e = 連線到 Soulseek 才能查看使用者
 
+# pt: Conferindo o espectro…
+# tr: 正在檢查頻譜…
+t-a20b526e = 正在檢查頻譜…
+
 # pt: Confiáveis
 # tr: 信任的
 t-a2372d8b = 信任的
@@ -8176,6 +8276,10 @@ t-2891d53e = 清除已完成項目
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: 清單很大時需要一點時間；連線會保持開啟。
 t-7c4324b2 = 清單很大時需要一點時間；連線會保持開啟。
+
+# pt: Melhor qualidade primeiro
+# tr: 最佳音質優先
+t-70a94bbd = 最佳音質優先
 
 # pt: Mostrar pastas restritas trancadas
 # tr: 顯示已鎖定的受限資料夾
@@ -8481,6 +8585,10 @@ t-b045bc25 = 與同好一起搜尋、下載並分享音樂
 # tr: 符合字詞結尾
 t-eaf44410 = 符合字詞結尾
 
+# pt: de {usuario}
+# tr: 來自 {usuario}
+t-fdf7072c = 來自 { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: 佇列 {fila} · {a0}
 t-ddd11c0d = 佇列 { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = 完整詞組
 # pt: o roteador não abriu: {e}
 # tr: 路由器未能開啟：{e}
 t-1a486383 = 路由器未能開啟：{ $e }
+
+# pt: para {usuario}
+# tr: 傳給 {usuario}
+t-9e7722c9 = 傳給 { $usuario }
 
 # pt: resultado
 # tr: 筆結果
@@ -9633,6 +9745,10 @@ t-a54af4ad = 佇列 · { $a0 }
 # tr: 純音樂
 t-19bad85d = 純音樂
 
+# pt: Mais opções
+# tr: 更多選項
+t-e0a98dcc = 更多選項
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB 沒有這首歌的歌詞。請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
 t-3caeccc2 = LRCLIB 沒有這首歌的歌詞。請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: 頻譜看起來不像無損
+t-b67df90a = 頻譜看起來不像無損
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: 藝人、專輯、曲目…  （-字詞 表示排除，*部分字詞 比對結尾）
 t-05c8406e = 藝人、專輯、曲目…  （-字詞 表示排除，*部分字詞 比對結尾）
@@ -10041,6 +10161,18 @@ t-c432606d = 連線中…
 # tr: 連線到 Soulseek 才能搜尋。
 t-73b4d741 = 連線到 Soulseek 才能搜尋。
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: 在 {a0} 處截止：可能來自 MP3 或 AAC
+t-dfe6199e = 在 { $a0 } 處截止：可能來自 MP3 或 AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: 在 {a0} 處截止：這是轉成 FLAC 的有損檔案
+t-7d430469 = 在 { $a0 } 處截止：這是轉成 FLAC 的有損檔案
+
+# pt: Curto ou silencioso demais para julgar
+# tr: 太短或太安靜，無法判斷
+t-e6edaeb2 = 太短或太安靜，無法判斷
+
 # pt: Desconectado
 # tr: 已中斷連線
 t-5f4bc3ab = 已中斷連線
@@ -10068,6 +10200,14 @@ t-37bdea2f = 請在旁邊的欄位輸入使用者名稱。
 # pt: Estes filtros valem para toda busca nova
 # tr: 這些篩選條件會套用於每次新的搜尋
 t-68c5d5fb = 這些篩選條件會套用於每次新的搜尋
+
+# pt: FLAC falso
+# tr: 假 FLAC
+t-57958162 = 假 FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: 假 FLAC：{nome}。{a0}
+t-5a7aa602 = 假 FLAC：{ $nome }。{ $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = 無法啟動 Soulseek：{ $e }
 # tr: Soulseek 拒絕登入：{m}
 t-63bb9cac = Soulseek 拒絕登入：{ $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: 頻譜一路延伸到頂端，和真正的 FLAC 一樣
+t-0aebd5a9 = 頻譜一路延伸到頂端，和真正的 FLAC 一樣
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: 使用者名稱最長 30 個字元，前後不可有空格。
 t-444024d0 = 使用者名稱最長 30 個字元，前後不可有空格。
@@ -10197,6 +10341,14 @@ t-53738e0f = 已登出 Soulseek。密碼已從這台電腦清除。
 # tr: 不含
 t-1fb19078 = 不含
 
+# pt: Sem laudo
+# tr: 無報告
+t-62b9902b = 無報告
+
+# pt: Sem perda real
+# tr: 真正無損
+t-7d257bfc = 真正無損
+
 # pt: Sem porta livre: {erro}
 # tr: 沒有可用的連接埠：{erro}
 t-7858b89a = 沒有可用的連接埠：{ $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = 你的 Soulseek 帳號已在其他地方登入；此工作階段已
 # pt: Sua conta entrou em outro lugar
 # tr: 你的帳號已在其他地方登入
 t-d249a57a = 你的帳號已在其他地方登入
+
+# pt: Suspeito
+# tr: 可疑
+t-91cd0459 = 可疑
 
 # pt: Tamanho
 # tr: 大小
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }：佇列中有 { $a0 } 個
 # pt: {quanto} para “{termo}”
 # tr: 「{termo}」有 {quanto}
 t-33cf890b = 「{ $termo }」有 { $quanto }
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: 這是轉成 FLAC 的有損檔案
+t-6668391b = 這是轉成 FLAC 的有損檔案
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: 「{termo}」已加入願望清單：會不定時自動搜尋

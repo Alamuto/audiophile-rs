@@ -3412,6 +3412,18 @@ t-14da8447 = 全部
 # tr: 你以前听过，但已超过六个月没有播放
 t-e36ee1d7 = 你以前听过，但已超过六个月没有播放
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: 已检查 {a0} 首：全部是真正的无损
+t-581998d4 = 已检查 { $a0 } 首：全部是真正的无损
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: 已检查 {a0} 首：{a1} 个假 FLAC，{a2} 个可疑
+t-1caa78dd = 已检查 { $a0 } 首：{ $a1 } 个假 FLAC，{ $a2 } 个可疑
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 收藏中没有可检查的无损音乐
+t-fd5ae2ef = 收藏中没有可检查的无损音乐
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ；有 1 个无法归入频段的滤波器被略过
 t-6c62153e = ；有 1 个无法归入频段的滤波器被略过
@@ -3463,6 +3475,10 @@ t-40367b46 = 已应用“{ $nome }”的 AutoEQ
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: 自动
+t-aabe9118 = 自动
 
 # pt: Avançado
 # tr: 高级
@@ -3908,6 +3924,10 @@ t-90c43e00 = 进行中
 # tr: 流水线收藏
 t-47d407bf = 流水线收藏
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: 正在补全 {a0}：流水线搜索整张专辑，只下载缺少的曲目（在流水线界面查看）
+t-8a0b088b = 正在补全 { $a0 }：流水线搜索整张专辑，只下载缺少的曲目（在流水线界面查看）
+
 # pt: Completar a discografia
 # tr: 补全全部专辑
 t-634b1eb9 = 补全全部专辑
@@ -3983,6 +4003,10 @@ t-604ce550 = 配置“{ $nome }”正在运行
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: 配置“{nome}”结束时有问题（代码 {a0}）；详情：audiophile converter --profile
 t-ae07f08a = 配置“{ $nome }”结束时有问题（代码 { $a0 }）；详情：audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: 正在寻找 {a0} 的更好版本：在流水线界面查看
+t-b3a4e580 = 正在寻找 { $a0 } 的更好版本：在流水线界面查看
 
 # pt: Procurar versão melhor
 # tr: 查找更好的版本
@@ -4317,6 +4341,10 @@ t-6cce1902 = 无法保存备份：{ $e }
 # tr: 无法删除：{e}
 t-7e82dac3 = 无法删除：{ $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: 无法合并播放列表：{e}
+t-d8b561d4 = 无法合并播放列表：{ $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: 限制必须大于零。
 t-b9917fb6 = 限制必须大于零。
@@ -4380,6 +4408,10 @@ t-b93d84fa = “{ $nome }”中的 { $a0 }{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} 已移出歌单
 t-16b26f47 = { $a0 } 已移出歌单
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: 已移除 {a0} 个重复项，每组保留最早的一个
+t-a9a76f23 = 已移除 { $a0 } 个重复项，每组保留最早的一个
 
 # pt: “{a0}” importada: {a1}
 # tr: 已导入“{a0}”：{a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = 在 Soulseek 中搜索
 # tr: 在 Soulseek 中搜索“{q}”
 t-f88f320d = 在 Soulseek 中搜索“{ $q }”
 
+# pt: Buscas recentes
+# tr: 最近搜索
+t-7114ff29 = 最近搜索
+
 # pt: Da sua coleção
 # tr: 来自你的收藏
 t-e70b75e7 = 来自你的收藏
@@ -4968,6 +5004,14 @@ t-5fc4f505 = 年代
 # pt: Explorar
 # tr: 浏览
 t-c6ca27c6 = 浏览
+
+# pt: Limpar histórico
+# tr: 清除历史
+t-8ec690f1 = 清除历史
+
+# pt: Mostrar menos
+# tr: 收起
+t-c859f1f9 = 收起
 
 # pt: Nada aqui por enquanto.
 # tr: 暂时没有内容。
@@ -5025,9 +5069,17 @@ t-38f6d1ee = 已保存
 # tr: 保存到“发现”
 t-78007018 = 保存到“发现”
 
+# pt: Tirar do histórico
+# tr: 从历史中移除
+t-bdbe1f99 = 从历史中移除
+
 # pt: Tocar inteira
 # tr: 播放完整歌曲
 t-e50d879c = 播放完整歌曲
+
+# pt: Ver todo o histórico
+# tr: 查看全部历史
+t-5986d150 = 查看全部历史
 
 # pt: Ver tudo
 # tr: 查看全部
@@ -5141,6 +5193,10 @@ t-48d75cd3 = 芬兰
 # tr: 法国
 t-f0fa5bef = 法国
 
+# pt: Fonte: {a0} · abrir
+# tr: 来源：{a0} · 打开
+t-36b7bb21 = 来源：{ $a0 } · 打开
+
 # pt: Foto: Wikimedia Commons
 # tr: 照片：Wikimedia Commons
 t-7f67032d = 照片：Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = 清除筛选
 # pt: Montando a coleção…
 # tr: 正在建立收藏…
 t-07004958 = 正在建立收藏…
-
-# pt: Mostrar menos
-# tr: 收起
-t-c859f1f9 = 收起
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = 瑞士
 # pt: Seleção
 # tr: 选择
 t-3a32e8c7 = 选择
+
+# pt: Sobre o álbum
+# tr: 关于专辑
+t-8bfdece1 = 关于专辑
 
 # pt: Sua coleção está vazia
 # tr: 你的收藏是空的
@@ -5657,13 +5713,25 @@ t-03cd6f83 = 设备显示这台电脑的方式 · { $nome }
 # tr: 补全元数据
 t-efb46554 = 补全元数据
 
+# pt: Conferindo…
+# tr: 正在检查…
+t-cfc236ce = 正在检查…
+
 # pt: Conferir
 # tr: 检查
 t-ec4c4717 = 检查
 
+# pt: Conferir de novo
+# tr: 重新检查
+t-973a5412 = 重新检查
+
 # pt: Conferir integridade
 # tr: 检查完整性
 t-65f747df = 检查完整性
+
+# pt: Conferir se é sem perda de verdade
+# tr: 检查是否真正无损
+t-c06be522 = 检查是否真正无损
 
 # pt: Contas
 # tr: 账号
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = 标题始终显示。也可以在列表表头上右键更改
 # tr: 通过频谱查看是否有 MP3 截止
 t-317dbf72 = 通过频谱查看是否有 MP3 截止
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
+t-0286347f = 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
+
 # pt: Onda na linha do tempo
 # tr: 时间线上的波形
 t-4611039e = 时间线上的波形
@@ -6473,6 +6545,10 @@ t-5b997173 = 仅标题
 # tr: 仅在封面布局下生效
 t-e962fbb8 = 仅在封面布局下生效
 
+# pt: Tamanho da interface
+# tr: 界面大小
+t-fe568ae5 = 界面大小
+
 # pt: Tamanho da letra
 # tr: 歌词大小
 t-881ba71a = 歌词大小
@@ -6524,6 +6600,10 @@ t-cfb96a48 = 切换应用
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: 这里的所有设置都会立即生效并保存。
 t-8ae0ba69 = 这里的所有设置都会立即生效并保存。
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: 在 Windows 缩放的基础上整体放大 · 当前 {a0}%
+t-0319af46 = 在 Windows 缩放的基础上整体放大 · 当前 { $a0 }%
 
 # pt: Título e artista
 # tr: 标题和艺人
@@ -6677,9 +6757,21 @@ t-0976818c = 正在收听 个人资料 rich presence
 # tr: scrobbling 喜欢 个人资料 账号
 t-04298155 = scrobbling 喜欢 个人资料 账号
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: 已检查 {a0} 首 · {a1} 首有问题（见下方）
+t-59918071 = 已检查 { $a0 } 首 · { $a1 } 首有问题（见下方）
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: 已检查 {a0} 首：全部是真正的无损
+t-d25916e6 = 已检查 { $a0 } 首：全部是真正的无损
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 颜色 强调色 windows 紫色 蓝色 绿色 粉色
 t-5a8b8e48 = { $a0 } 颜色 强调色 windows 紫色 蓝色 绿色 粉色
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} / {a1} · {a2} 首有问题
+t-53e01cae = { $a0 } / { $a1 } · { $a2 } 首有问题
 
 # pt: {a0} fontes
 # tr: {a0} 个字体
@@ -7477,6 +7569,10 @@ t-d59d5371 = 智能 · { $a0 }
 # tr: 前往歌曲
 t-1fb04158 = 前往歌曲
 
+# pt: Juntar {a0} repetidas
+# tr: 合并 {a0} 个重复项
+t-8d6d9be7 = 合并 { $a0 } 个重复项
+
 # pt: LISTA INTELIGENTE
 # tr: 智能列表
 t-8d64ef94 = 智能列表
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = 打开应用时连接
 # tr: 连接 Soulseek 以查看用户
 t-445fcb5e = 连接 Soulseek 以查看用户
 
+# pt: Conferindo o espectro…
+# tr: 正在检查频谱…
+t-a20b526e = 正在检查频谱…
+
 # pt: Confiáveis
 # tr: 受信任
 t-a2372d8b = 受信任
@@ -8176,6 +8276,10 @@ t-2891d53e = 清除已结束项
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: 较大的列表需要一些时间；连接会保持打开。
 t-7c4324b2 = 较大的列表需要一些时间；连接会保持打开。
+
+# pt: Melhor qualidade primeiro
+# tr: 最佳音质优先
+t-70a94bbd = 最佳音质优先
 
 # pt: Mostrar pastas restritas trancadas
 # tr: 显示已锁定的受限文件夹
@@ -8481,6 +8585,10 @@ t-b045bc25 = 与同好一起搜索、下载和分享音乐
 # tr: 匹配词尾
 t-eaf44410 = 匹配词尾
 
+# pt: de {usuario}
+# tr: 来自 {usuario}
+t-fdf7072c = 来自 { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: 队列 {fila} · {a0}
 t-ddd11c0d = 队列 { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = 精确短语
 # pt: o roteador não abriu: {e}
 # tr: 路由器未能开放：{e}
 t-1a486383 = 路由器未能开放：{ $e }
+
+# pt: para {usuario}
+# tr: 发给 {usuario}
+t-9e7722c9 = 发给 { $usuario }
 
 # pt: resultado
 # tr: 条结果
@@ -9633,6 +9745,10 @@ t-a54af4ad = 队列 · { $a0 }
 # tr: 纯音乐
 t-19bad85d = 纯音乐
 
+# pt: Mais opções
+# tr: 更多选项
+t-e0a98dcc = 更多选项
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB 没有这首的歌词。把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
 t-3caeccc2 = LRCLIB 没有这首的歌词。把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 距离.flac
 # tr: 05 灯塔.flac
 t-8d5d7ab4 = 05 灯塔.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: 频谱看起来不像无损
+t-b67df90a = 频谱看起来不像无损
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: 艺人、专辑、歌曲…  （-词 表示排除，*部分 匹配词尾）
 t-05c8406e = 艺人、专辑、歌曲…  （-词 表示排除，*部分 匹配词尾）
@@ -10041,6 +10161,18 @@ t-c432606d = 正在连接…
 # tr: 请连接 Soulseek 后再搜索。
 t-73b4d741 = 请连接 Soulseek 后再搜索。
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: 在 {a0} 处截止：可能来自 MP3 或 AAC
+t-dfe6199e = 在 { $a0 } 处截止：可能来自 MP3 或 AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: 在 {a0} 处截止：这是转换为 FLAC 的有损文件
+t-7d430469 = 在 { $a0 } 处截止：这是转换为 FLAC 的有损文件
+
+# pt: Curto ou silencioso demais para julgar
+# tr: 太短或太安静，无法判断
+t-e6edaeb2 = 太短或太安静，无法判断
+
 # pt: Desconectado
 # tr: 已断开连接
 t-5f4bc3ab = 已断开连接
@@ -10068,6 +10200,14 @@ t-37bdea2f = 请在旁边的输入框中输入用户名。
 # pt: Estes filtros valem para toda busca nova
 # tr: 这些筛选适用于每次新的搜索
 t-68c5d5fb = 这些筛选适用于每次新的搜索
+
+# pt: FLAC falso
+# tr: 假 FLAC
+t-57958162 = 假 FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: 假 FLAC：{nome}。{a0}
+t-5a7aa602 = 假 FLAC：{ $nome }。{ $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = 无法启动 Soulseek：{ $e }
 # tr: Soulseek 拒绝了登录：{m}
 t-63bb9cac = Soulseek 拒绝了登录：{ $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: 频谱一直延伸到顶端，和真正的 FLAC 一样
+t-0aebd5a9 = 频谱一直延伸到顶端，和真正的 FLAC 一样
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: 用户名最长 30 个字符，首尾不能有空格。
 t-444024d0 = 用户名最长 30 个字符，首尾不能有空格。
@@ -10197,6 +10341,14 @@ t-53738e0f = 已退出 Soulseek。密码已从这台电脑上删除。
 # tr: 不含
 t-1fb19078 = 不含
 
+# pt: Sem laudo
+# tr: 无报告
+t-62b9902b = 无报告
+
+# pt: Sem perda real
+# tr: 真正无损
+t-7d257bfc = 真正无损
+
 # pt: Sem porta livre: {erro}
 # tr: 没有空闲端口：{erro}
 t-7858b89a = 没有空闲端口：{ $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = 你的 Soulseek 账号在别处登录了；此会话已退出。
 # pt: Sua conta entrou em outro lugar
 # tr: 你的账号在别处登录了
 t-d249a57a = 你的账号在别处登录了
+
+# pt: Suspeito
+# tr: 可疑
+t-91cd0459 = 可疑
 
 # pt: Tamanho
 # tr: 大小
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }：队列中有 { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: “{termo}”有 {quanto}
 t-33cf890b = “{ $termo }”有 { $quanto }
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: 这是转换为 FLAC 的有损文件
+t-6668391b = 这是转换为 FLAC 的有损文件
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}”已加入心愿单：会不时自动搜索

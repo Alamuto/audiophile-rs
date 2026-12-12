@@ -3412,6 +3412,18 @@ t-14da8447 = Tất cả
 # tr: Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 t-e36ee1d7 = Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
+t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
+t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Bộ sưu tập không có nhạc lossless để kiểm tra
+t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 bộ lọc không phù hợp với các dải tần nên bị bỏ qua
 t-6c62153e = ; 1 bộ lọc không phù hợp với các dải tần nên bị bỏ qua
@@ -3463,6 +3475,10 @@ t-40367b46 = Đã áp dụng AutoEQ cho “{ $nome }”
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Tự động
+t-aabe9118 = Tự động
 
 # pt: Avançado
 # tr: Nâng cao
@@ -3908,6 +3924,10 @@ t-90c43e00 = Đang xử lý
 # tr: Bộ sưu tập của pipeline
 t-47d407bf = Bộ sưu tập của pipeline
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Đang hoàn thiện {a0}: pipeline tìm album và chỉ tải các bài còn thiếu (theo dõi ở màn hình Pipeline)
+t-8a0b088b = Đang hoàn thiện { $a0 }: pipeline tìm album và chỉ tải các bài còn thiếu (theo dõi ở màn hình Pipeline)
+
 # pt: Completar a discografia
 # tr: Bổ sung danh sách đĩa nhạc
 t-634b1eb9 = Bổ sung danh sách đĩa nhạc
@@ -3983,6 +4003,10 @@ t-604ce550 = Hồ sơ “{ $nome }” đang chạy
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Hồ sơ “{nome}” kết thúc có vấn đề (mã {a0}); chi tiết: audiophile converter --profile
 t-ae07f08a = Hồ sơ “{ $nome }” kết thúc có vấn đề (mã { $a0 }); chi tiết: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Đang tìm bản tốt hơn của {a0}: theo dõi ở màn hình Pipeline
+t-b3a4e580 = Đang tìm bản tốt hơn của { $a0 }: theo dõi ở màn hình Pipeline
 
 # pt: Procurar versão melhor
 # tr: Tìm phiên bản tốt hơn
@@ -4317,6 +4341,10 @@ t-6cce1902 = Không lưu được bản sao lưu: { $e }
 # tr: Không xóa được: {e}
 t-7e82dac3 = Không xóa được: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Không gộp được các playlist: {e}
+t-d8b561d4 = Không gộp được các playlist: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Giới hạn phải lớn hơn không.
 t-b9917fb6 = Giới hạn phải lớn hơn không.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } trong “{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} đã bị bỏ khỏi playlist
 t-16b26f47 = { $a0 } đã bị bỏ khỏi playlist
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Đã bỏ {a0} bản trùng; giữ lại bản cũ nhất của mỗi cái
+t-a9a76f23 = Đã bỏ { $a0 } bản trùng; giữ lại bản cũ nhất của mỗi cái
 
 # pt: “{a0}” importada: {a1}
 # tr: Đã nhập “{a0}”: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Tìm trên Soulseek
 # tr: Tìm “{q}” trên Soulseek
 t-f88f320d = Tìm “{ $q }” trên Soulseek
 
+# pt: Buscas recentes
+# tr: Tìm kiếm gần đây
+t-7114ff29 = Tìm kiếm gần đây
+
 # pt: Da sua coleção
 # tr: Từ bộ sưu tập của bạn
 t-e70b75e7 = Từ bộ sưu tập của bạn
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Thập niên
 # pt: Explorar
 # tr: Khám phá
 t-c6ca27c6 = Khám phá
+
+# pt: Limpar histórico
+# tr: Xóa lịch sử
+t-8ec690f1 = Xóa lịch sử
+
+# pt: Mostrar menos
+# tr: Thu gọn
+t-c859f1f9 = Thu gọn
 
 # pt: Nada aqui por enquanto.
 # tr: Chưa có gì ở đây.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Đã lưu
 # tr: Lưu vào Khám phá
 t-78007018 = Lưu vào Khám phá
 
+# pt: Tirar do histórico
+# tr: Bỏ khỏi lịch sử
+t-bdbe1f99 = Bỏ khỏi lịch sử
+
 # pt: Tocar inteira
 # tr: Phát toàn bộ bài hát
 t-e50d879c = Phát toàn bộ bài hát
+
+# pt: Ver todo o histórico
+# tr: Xem toàn bộ lịch sử
+t-5986d150 = Xem toàn bộ lịch sử
 
 # pt: Ver tudo
 # tr: Xem tất cả
@@ -5141,6 +5193,10 @@ t-48d75cd3 = PHẦN LAN
 # tr: PHÁP
 t-f0fa5bef = PHÁP
 
+# pt: Fonte: {a0} · abrir
+# tr: Nguồn: {a0} · mở
+t-36b7bb21 = Nguồn: { $a0 } · mở
+
 # pt: Foto: Wikimedia Commons
 # tr: Ảnh: Wikimedia Commons
 t-7f67032d = Ảnh: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Xóa bộ lọc
 # pt: Montando a coleção…
 # tr: Đang dựng bộ sưu tập…
 t-07004958 = Đang dựng bộ sưu tập…
-
-# pt: Mostrar menos
-# tr: Thu gọn
-t-c859f1f9 = Thu gọn
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = THỤY SĨ
 # pt: Seleção
 # tr: Lựa chọn
 t-3a32e8c7 = Lựa chọn
+
+# pt: Sobre o álbum
+# tr: Về album
+t-8bfdece1 = Về album
 
 # pt: Sua coleção está vazia
 # tr: Bộ sưu tập của bạn đang trống
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Cách thiết bị hiển thị máy tính này · { $nome }
 # tr: Bổ sung siêu dữ liệu
 t-efb46554 = Bổ sung siêu dữ liệu
 
+# pt: Conferindo…
+# tr: Đang kiểm tra…
+t-cfc236ce = Đang kiểm tra…
+
 # pt: Conferir
 # tr: Kiểm tra
 t-ec4c4717 = Kiểm tra
 
+# pt: Conferir de novo
+# tr: Kiểm tra lại
+t-973a5412 = Kiểm tra lại
+
 # pt: Conferir integridade
 # tr: Kiểm tra tính toàn vẹn
 t-65f747df = Kiểm tra tính toàn vẹn
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kiểm tra có thật sự lossless không
+t-c06be522 = Kiểm tra có thật sự lossless không
 
 # pt: Contas
 # tr: Tài khoản
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Tiêu đề luôn hiện. Bạn cũng có thể đổi bằng cách
 # tr: Xem phổ tần để tìm điểm cắt của MP3
 t-317dbf72 = Xem phổ tần để tìm điểm cắt của MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
+t-0286347f = Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
+
 # pt: Onda na linha do tempo
 # tr: Sóng trên dòng thời gian
 t-4611039e = Sóng trên dòng thời gian
@@ -6473,6 +6545,10 @@ t-5b997173 = Chỉ tiêu đề
 # tr: Chỉ áp dụng ở bố cục ảnh bìa
 t-e962fbb8 = Chỉ áp dụng ở bố cục ảnh bìa
 
+# pt: Tamanho da interface
+# tr: Kích thước giao diện
+t-fe568ae5 = Kích thước giao diện
+
 # pt: Tamanho da letra
 # tr: Cỡ chữ lời bài hát
 t-881ba71a = Cỡ chữ lời bài hát
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Chuyển đổi ứng dụng
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Mọi thứ ở đây có hiệu lực ngay và được lưu lại.
 t-8ae0ba69 = Mọi thứ ở đây có hiệu lực ngay và được lưu lại.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện {a0}%
+t-0319af46 = Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện { $a0 }%
 
 # pt: Título e artista
 # tr: Tiêu đề và nghệ sĩ
@@ -6677,9 +6757,21 @@ t-0976818c = đang nghe hồ sơ rich presence
 # tr: scrobbling yêu thích hồ sơ tài khoản
 t-04298155 = scrobbling yêu thích hồ sơ tài khoản
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: Đã kiểm tra {a0} · {a1} có vấn đề (bên dưới)
+t-59918071 = Đã kiểm tra { $a0 } · { $a1 } có vấn đề (bên dưới)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
+t-d25916e6 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} màu nhấn windows tím xanh dương xanh lá hồng color accent
 t-5a8b8e48 = { $a0 } màu nhấn windows tím xanh dương xanh lá hồng color accent
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} / {a1} · {a2} có vấn đề
+t-53e01cae = { $a0 } / { $a1 } · { $a2 } có vấn đề
 
 # pt: {a0} fontes
 # tr: {a0} phông chữ
@@ -7477,6 +7569,10 @@ t-d59d5371 = Thông minh · { $a0 }
 # tr: Đến Bài hát
 t-1fb04158 = Đến Bài hát
 
+# pt: Juntar {a0} repetidas
+# tr: Gộp {a0} bản trùng
+t-8d6d9be7 = Gộp { $a0 } bản trùng
+
 # pt: LISTA INTELIGENTE
 # tr: DANH SÁCH THÔNG MINH
 t-8d64ef94 = DANH SÁCH THÔNG MINH
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Kết nối khi mở ứng dụng
 # tr: Kết nối với Soulseek để xem người dùng
 t-445fcb5e = Kết nối với Soulseek để xem người dùng
 
+# pt: Conferindo o espectro…
+# tr: Đang kiểm tra phổ…
+t-a20b526e = Đang kiểm tra phổ…
+
 # pt: Confiáveis
 # tr: Đáng tin cậy
 t-a2372d8b = Đáng tin cậy
@@ -8176,6 +8276,10 @@ t-2891d53e = Xóa mục đã xong
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Danh sách lớn cần một lúc; kết nối vẫn mở.
 t-7c4324b2 = Danh sách lớn cần một lúc; kết nối vẫn mở.
+
+# pt: Melhor qualidade primeiro
+# tr: Chất lượng tốt nhất trước
+t-70a94bbd = Chất lượng tốt nhất trước
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Hiện các thư mục hạn chế bị khóa
@@ -8481,6 +8585,10 @@ t-b045bc25 = tìm, tải và chia sẻ nhạc với những người có cùng s
 # tr: khớp phần cuối của từ
 t-eaf44410 = khớp phần cuối của từ
 
+# pt: de {usuario}
+# tr: từ {usuario}
+t-fdf7072c = từ { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: hàng đợi {fila} · {a0}
 t-ddd11c0d = hàng đợi { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = cụm từ chính xác
 # pt: o roteador não abriu: {e}
 # tr: bộ định tuyến không mở được: {e}
 t-1a486383 = bộ định tuyến không mở được: { $e }
+
+# pt: para {usuario}
+# tr: cho {usuario}
+t-9e7722c9 = cho { $usuario }
 
 # pt: resultado
 # tr: kết quả
@@ -9633,6 +9745,10 @@ t-a54af4ad = Hàng đợi · { $a0 }
 # tr: Không lời
 t-19bad85d = Không lời
 
+# pt: Mais opções
+# tr: Tùy chọn khác
+t-e0a98dcc = Tùy chọn khác
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB chưa có bài này. Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
 t-3caeccc2 = LRCLIB chưa có bài này. Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Khoảng cách.flac
 # tr: 05 Ngọn hải đăng.flac
 t-8d5d7ab4 = 05 Ngọn hải đăng.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Có gì đó trong phổ không giống lossless
+t-b67df90a = Có gì đó trong phổ không giống lossless
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
 t-05c8406e = Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
@@ -10041,6 +10161,18 @@ t-c432606d = Đang kết nối…
 # tr: Kết nối Soulseek để tìm kiếm.
 t-73b4d741 = Kết nối Soulseek để tìm kiếm.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Cắt ở {a0}: có thể từ MP3 hoặc AAC
+t-dfe6199e = Cắt ở { $a0 }: có thể từ MP3 hoặc AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Cắt ở {a0}: tệp nén mất dữ liệu đã chuyển sang FLAC
+t-7d430469 = Cắt ở { $a0 }: tệp nén mất dữ liệu đã chuyển sang FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Quá ngắn hoặc quá nhỏ để đánh giá
+t-e6edaeb2 = Quá ngắn hoặc quá nhỏ để đánh giá
+
 # pt: Desconectado
 # tr: Đã ngắt kết nối
 t-5f4bc3ab = Đã ngắt kết nối
@@ -10068,6 +10200,14 @@ t-37bdea2f = Nhập tên người dùng vào ô bên cạnh.
 # pt: Estes filtros valem para toda busca nova
 # tr: Các bộ lọc này áp dụng cho mọi tìm kiếm mới
 t-68c5d5fb = Các bộ lọc này áp dụng cho mọi tìm kiếm mới
+
+# pt: FLAC falso
+# tr: FLAC giả
+t-57958162 = FLAC giả
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC giả: {nome}. {a0}
+t-5a7aa602 = FLAC giả: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Không bật được Soulseek: { $e }
 # tr: Soulseek từ chối đăng nhập: {m}
 t-63bb9cac = Soulseek từ chối đăng nhập: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Phổ lên tới đỉnh, như một FLAC thật
+t-0aebd5a9 = Phổ lên tới đỉnh, như một FLAC thật
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Tên người dùng tối đa 30 ký tự, không có khoảng trắng ở hai đầu.
 t-444024d0 = Tên người dùng tối đa 30 ký tự, không có khoảng trắng ở hai đầu.
@@ -10197,6 +10341,14 @@ t-53738e0f = Đã đăng xuất Soulseek. Mật khẩu đã bị xóa khỏi má
 # tr: Không
 t-1fb19078 = Không
 
+# pt: Sem laudo
+# tr: Không có báo cáo
+t-62b9902b = Không có báo cáo
+
+# pt: Sem perda real
+# tr: Thật sự lossless
+t-7d257bfc = Thật sự lossless
+
 # pt: Sem porta livre: {erro}
 # tr: Không có cổng trống: {erro}
 t-7858b89a = Không có cổng trống: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Tài khoản Soulseek của bạn đã đăng nhập ở nơi khác
 # pt: Sua conta entrou em outro lugar
 # tr: Tài khoản của bạn đã đăng nhập ở nơi khác
 t-d249a57a = Tài khoản của bạn đã đăng nhập ở nơi khác
+
+# pt: Suspeito
+# tr: Đáng ngờ
+t-91cd0459 = Đáng ngờ
 
 # pt: Tamanho
 # tr: Kích thước
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } trong hàng đợi
 # pt: {quanto} para “{termo}”
 # tr: {quanto} cho “{termo}”
 t-33cf890b = { $quanto } cho “{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Tệp nén mất dữ liệu đã chuyển sang FLAC
+t-6668391b = Tệp nén mất dữ liệu đã chuyển sang FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}” đã vào danh sách mong muốn: thỉnh thoảng tự tìm kiếm

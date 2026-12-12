@@ -3412,6 +3412,18 @@ t-14da8447 = Allt
 # tr: Du brukade lyssna, men den har inte spelats på över sex månader
 t-e36ee1d7 = Du brukade lyssna, men den har inte spelats på över sex månader
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} kontrollerade: alla verkligen förlustfria
+t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} kontrollerade: {a1} falska FLAC och {a2} misstänkta
+t-1caa78dd = { $a0 } kontrollerade: { $a1 } falska FLAC och { $a2 } misstänkta
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Det finns ingen förlustfri musik i samlingen att kontrollera
+t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 filter som inte ryms i band lämnades utanför
 t-6c62153e = ; 1 filter som inte ryms i band lämnades utanför
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ för ”{ $nome }” tillämpad
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automatisk
+t-aabe9118 = Automatisk
 
 # pt: Avançado
 # tr: Avancerat
@@ -3908,6 +3924,10 @@ t-90c43e00 = Pågår
 # tr: Pipelinens samling
 t-47d407bf = Pipelinens samling
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Kompletterar {a0}: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
+t-8a0b088b = Kompletterar { $a0 }: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
+
 # pt: Completar a discografia
 # tr: Komplettera diskografin
 t-634b1eb9 = Komplettera diskografin
@@ -3983,6 +4003,10 @@ t-604ce550 = Profilen ”{ $nome }” körs
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Profilen ”{nome}” avslutades med problem (kod {a0}); detaljer: audiophile converter --profile
 t-ae07f08a = Profilen ”{ $nome }” avslutades med problem (kod { $a0 }); detaljer: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Letar efter en bättre version av {a0}: följ det i Pipeline-vyn
+t-b3a4e580 = Letar efter en bättre version av { $a0 }: följ det i Pipeline-vyn
 
 # pt: Procurar versão melhor
 # tr: Sök efter en bättre version
@@ -4317,6 +4341,10 @@ t-6cce1902 = Det gick inte att spara säkerhetskopian: { $e }
 # tr: Det gick inte att ta bort: {e}
 t-7e82dac3 = Det gick inte att ta bort: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Kunde inte slå ihop spellistorna: {e}
+t-d8b561d4 = Kunde inte slå ihop spellistorna: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Gränsen måste vara större än noll.
 t-b9917fb6 = Gränsen måste vara större än noll.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} borttagna från spellistan
 t-16b26f47 = { $a0 } borttagna från spellistan
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} dubbletter togs bort; den äldsta av varje behölls
+t-a9a76f23 = { $a0 } dubbletter togs bort; den äldsta av varje behölls
 
 # pt: “{a0}” importada: {a1}
 # tr: ”{a0}” importerades: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Sök på Soulseek
 # tr: Sök ”{q}” på Soulseek
 t-f88f320d = Sök ”{ $q }” på Soulseek
 
+# pt: Buscas recentes
+# tr: Senaste sökningar
+t-7114ff29 = Senaste sökningar
+
 # pt: Da sua coleção
 # tr: Från din samling
 t-e70b75e7 = Från din samling
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Årtionden
 # pt: Explorar
 # tr: Utforska
 t-c6ca27c6 = Utforska
+
+# pt: Limpar histórico
+# tr: Rensa historik
+t-8ec690f1 = Rensa historik
+
+# pt: Mostrar menos
+# tr: Visa mindre
+t-c859f1f9 = Visa mindre
 
 # pt: Nada aqui por enquanto.
 # tr: Inget här ännu.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Sparad
 # tr: Spara i Upptäck
 t-78007018 = Spara i Upptäck
 
+# pt: Tirar do histórico
+# tr: Ta bort från historiken
+t-bdbe1f99 = Ta bort från historiken
+
 # pt: Tocar inteira
 # tr: Spela hela låten
 t-e50d879c = Spela hela låten
+
+# pt: Ver todo o histórico
+# tr: Visa hela historiken
+t-5986d150 = Visa hela historiken
 
 # pt: Ver tudo
 # tr: Visa alla
@@ -5141,6 +5193,10 @@ t-48d75cd3 = FINLAND
 # tr: FRANKRIKE
 t-f0fa5bef = FRANKRIKE
 
+# pt: Fonte: {a0} · abrir
+# tr: Källa: {a0} · öppna
+t-36b7bb21 = Källa: { $a0 } · öppna
+
 # pt: Foto: Wikimedia Commons
 # tr: Photo: Wikimedia Commons
 t-7f67032d = Photo: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Rensa filter
 # pt: Montando a coleção…
 # tr: Bygger samlingen…
 t-07004958 = Bygger samlingen…
-
-# pt: Mostrar menos
-# tr: Visa mindre
-t-c859f1f9 = Visa mindre
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = SCHWEIZ
 # pt: Seleção
 # tr: Urval
 t-3a32e8c7 = Urval
+
+# pt: Sobre o álbum
+# tr: Om albumet
+t-8bfdece1 = Om albumet
 
 # pt: Sua coleção está vazia
 # tr: Din samling är tom
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Hur enheten visar den här datorn · { $nome }
 # tr: Komplettera metadata
 t-efb46554 = Komplettera metadata
 
+# pt: Conferindo…
+# tr: Kontrollerar…
+t-cfc236ce = Kontrollerar…
+
 # pt: Conferir
 # tr: Kontrollera
 t-ec4c4717 = Kontrollera
 
+# pt: Conferir de novo
+# tr: Kontrollera igen
+t-973a5412 = Kontrollera igen
+
 # pt: Conferir integridade
 # tr: Kontrollera integritet
 t-65f747df = Kontrollera integritet
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kontrollera att det verkligen är förlustfritt
+t-c06be522 = Kontrollera att det verkligen är förlustfritt
 
 # pt: Contas
 # tr: Konton
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Titeln visas alltid. Du kan också ändra det med högerklick på l
 # tr: Tittar på spektrumet efter MP3-avskärning
 t-317dbf72 = Tittar på spektrumet efter MP3-avskärning
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Granskar spektrumet i varje FLAC (och WAV, AIFF…) i samlingen efter konverterade MP3:or. Kan ta tid; inget ändras
+t-0286347f = Granskar spektrumet i varje FLAC (och WAV, AIFF…) i samlingen efter konverterade MP3:or. Kan ta tid; inget ändras
+
 # pt: Onda na linha do tempo
 # tr: Våg på tidslinjen
 t-4611039e = Våg på tidslinjen
@@ -6473,6 +6545,10 @@ t-5b997173 = Bara titeln
 # tr: Gäller bara i omslagsformatet
 t-e962fbb8 = Gäller bara i omslagsformatet
 
+# pt: Tamanho da interface
+# tr: Gränssnittets storlek
+t-fe568ae5 = Gränssnittets storlek
+
 # pt: Tamanho da letra
 # tr: Textstorlek för låttext
 t-881ba71a = Textstorlek för låttext
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Byt apparna
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Allt här gäller direkt och sparas.
 t-8ae0ba69 = Allt här gäller direkt och sparas.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Allt växer tillsammans, ovanpå Windows skalning · nu {a0} %
+t-0319af46 = Allt växer tillsammans, ovanpå Windows skalning · nu { $a0 } %
 
 # pt: Título e artista
 # tr: Titel och artist
@@ -6677,9 +6757,21 @@ t-0976818c = lyssnar profil rich presence
 # tr: scrobbling älskade profil konto
 t-04298155 = scrobbling älskade profil konto
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0} kontrollerade · {a1} med problem (nedan)
+t-59918071 = { $a0 } kontrollerade · { $a1 } med problem (nedan)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0} kontrollerade: alla verkligen förlustfria
+t-d25916e6 = { $a0 } kontrollerade: alla verkligen förlustfria
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} färg accent windows violett blå grön rosa
 t-5a8b8e48 = { $a0 } färg accent windows violett blå grön rosa
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} av {a1} · {a2} med problem
+t-53e01cae = { $a0 } av { $a1 } · { $a2 } med problem
 
 # pt: {a0} fontes
 # tr: {a0} typsnitt
@@ -7477,6 +7569,10 @@ t-d59d5371 = Smart · { $a0 }
 # tr: Gå till Låtar
 t-1fb04158 = Gå till Låtar
 
+# pt: Juntar {a0} repetidas
+# tr: Slå ihop {a0} dubbletter
+t-8d6d9be7 = Slå ihop { $a0 } dubbletter
+
 # pt: LISTA INTELIGENTE
 # tr: SMART LISTA
 t-8d64ef94 = SMART LISTA
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Anslut när appen öppnas
 # tr: Anslut till Soulseek för att se användare
 t-445fcb5e = Anslut till Soulseek för att se användare
 
+# pt: Conferindo o espectro…
+# tr: Kontrollerar spektrumet…
+t-a20b526e = Kontrollerar spektrumet…
+
 # pt: Confiáveis
 # tr: Betrodda
 t-a2372d8b = Betrodda
@@ -8176,6 +8276,10 @@ t-2891d53e = Rensa slutförda
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Stora listor tar tid; anslutningen förblir öppen.
 t-7c4324b2 = Stora listor tar tid; anslutningen förblir öppen.
+
+# pt: Melhor qualidade primeiro
+# tr: Bästa kvalitet först
+t-70a94bbd = Bästa kvalitet först
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Visa låsta begränsade mappar
@@ -8481,6 +8585,10 @@ t-b045bc25 = sök, hämta och dela musik med dem som gillar samma
 # tr: matchar ordets slut
 t-eaf44410 = matchar ordets slut
 
+# pt: de {usuario}
+# tr: från {usuario}
+t-fdf7072c = från { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: kö {fila} · {a0}
 t-ddd11c0d = kö { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = exakt fras
 # pt: o roteador não abriu: {e}
 # tr: routern öppnade den inte: {e}
 t-1a486383 = routern öppnade den inte: { $e }
+
+# pt: para {usuario}
+# tr: till {usuario}
+t-9e7722c9 = till { $usuario }
 
 # pt: resultado
 # tr: resultat
@@ -9633,6 +9745,10 @@ t-a54af4ad = Kö · { $a0 }
 # tr: Instrumental
 t-19bad85d = Instrumental
 
+# pt: Mais opções
+# tr: Fler alternativ
+t-e0a98dcc = Fler alternativ
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB har inte den här. Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
 t-3caeccc2 = LRCLIB har inte den här. Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Något i spektrumet ser inte förlustfritt ut
+t-b67df90a = Något i spektrumet ser inte förlustfritt ut
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Artist, album, låt…  (-ord utesluter, *del matchar slutet)
 t-05c8406e = Artist, album, låt…  (-ord utesluter, *del matchar slutet)
@@ -10041,6 +10161,18 @@ t-c432606d = Ansluter…
 # tr: Anslut till Soulseek för att söka.
 t-73b4d741 = Anslut till Soulseek för att söka.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Avskärning vid {a0}: kan komma från en MP3 eller AAC
+t-dfe6199e = Avskärning vid { $a0 }: kan komma från en MP3 eller AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Avskärning vid {a0}: en fil med förlustkomprimering konverterad till FLAC
+t-7d430469 = Avskärning vid { $a0 }: en fil med förlustkomprimering konverterad till FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: För kort eller för tyst för att bedöma
+t-e6edaeb2 = För kort eller för tyst för att bedöma
+
 # pt: Desconectado
 # tr: Frånkopplad
 t-5f4bc3ab = Frånkopplad
@@ -10068,6 +10200,14 @@ t-37bdea2f = Skriv användarnamnet i fältet bredvid.
 # pt: Estes filtros valem para toda busca nova
 # tr: De här filtren gäller för varje ny sökning
 t-68c5d5fb = De här filtren gäller för varje ny sökning
+
+# pt: FLAC falso
+# tr: Falsk FLAC
+t-57958162 = Falsk FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Falsk FLAC: {nome}. {a0}
+t-5a7aa602 = Falsk FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Det gick inte att starta Soulseek: { $e }
 # tr: Soulseek nekade inloggningen: {m}
 t-63bb9cac = Soulseek nekade inloggningen: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Spektrumet går ända upp, som i en äkta FLAC
+t-0aebd5a9 = Spektrumet går ända upp, som i en äkta FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
 t-444024d0 = Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
@@ -10197,6 +10341,14 @@ t-53738e0f = Utloggad från Soulseek. Lösenordet raderades från den här dator
 # tr: Utan
 t-1fb19078 = Utan
 
+# pt: Sem laudo
+# tr: Ingen rapport
+t-62b9902b = Ingen rapport
+
+# pt: Sem perda real
+# tr: Verkligen förlustfri
+t-7d257bfc = Verkligen förlustfri
+
 # pt: Sem porta livre: {erro}
 # tr: Ingen ledig port: {erro}
 t-7858b89a = Ingen ledig port: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Ditt Soulseek-konto loggade in på ett annat ställe; den här sess
 # pt: Sua conta entrou em outro lugar
 # tr: Ditt konto loggade in på ett annat ställe
 t-d249a57a = Ditt konto loggade in på ett annat ställe
+
+# pt: Suspeito
+# tr: Misstänkt
+t-91cd0459 = Misstänkt
 
 # pt: Tamanho
 # tr: Storlek
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: { $a0 } i kö
 # pt: {quanto} para “{termo}”
 # tr: {quanto} för ”{termo}”
 t-33cf890b = { $quanto } för ”{ $termo }”
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: En fil med förlustkomprimering konverterad till FLAC
+t-6668391b = En fil med förlustkomprimering konverterad till FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: ”{termo}” lades till på wishlist: söks av sig själv då och då

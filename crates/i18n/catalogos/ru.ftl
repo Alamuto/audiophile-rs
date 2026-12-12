@@ -3412,6 +3412,18 @@ t-14da8447 = Всё
 # tr: Вы слушали это, но оно не играло больше шести месяцев
 t-e36ee1d7 = Вы слушали это, но оно не играло больше шести месяцев
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Проверено {a0}: все действительно без потерь
+t-581998d4 = Проверено { $a0 }: все действительно без потерь
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Проверено {a0}: поддельных FLAC {a1}, подозрительных {a2}
+t-1caa78dd = Проверено { $a0 }: поддельных FLAC { $a1 }, подозрительных { $a2 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: В коллекции нет музыки без потерь для проверки
+t-fd5ae2ef = В коллекции нет музыки без потерь для проверки
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 1 фильтр, не умещающийся в полосы, пропущен
 t-6c62153e = ; 1 фильтр, не умещающийся в полосы, пропущен
@@ -3463,6 +3475,10 @@ t-40367b46 = AutoEQ для «{ $nome }» применён
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Автоматически
+t-aabe9118 = Автоматически
 
 # pt: Avançado
 # tr: Дополнительно
@@ -3908,6 +3924,10 @@ t-90c43e00 = В процессе
 # tr: Коллекция конвейера
 t-47d407bf = Коллекция конвейера
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Дополнение {a0}: конвейер ищет альбом и скачивает только недостающие треки (следите на экране «Конвейер»)
+t-8a0b088b = Дополнение { $a0 }: конвейер ищет альбом и скачивает только недостающие треки (следите на экране «Конвейер»)
+
 # pt: Completar a discografia
 # tr: Дополнить дискографию
 t-634b1eb9 = Дополнить дискографию
@@ -3983,6 +4003,10 @@ t-604ce550 = Профиль «{ $nome }» выполняется
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: Профиль «{nome}» завершился с проблемами (код {a0}); подробности: audiophile converter --profile
 t-ae07f08a = Профиль «{ $nome }» завершился с проблемами (код { $a0 }); подробности: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Поиск лучшей версии {a0}: следите на экране «Конвейер»
+t-b3a4e580 = Поиск лучшей версии { $a0 }: следите на экране «Конвейер»
 
 # pt: Procurar versão melhor
 # tr: Искать лучшую версию
@@ -4317,6 +4341,10 @@ t-6cce1902 = Не удалось сохранить резервную копи�
 # tr: Не удалось удалить: {e}
 t-7e82dac3 = Не удалось удалить: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: Не удалось объединить плейлисты: {e}
+t-d8b561d4 = Не удалось объединить плейлисты: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: Лимит должен быть больше нуля.
 t-b9917fb6 = Лимит должен быть больше нуля.
@@ -4380,6 +4408,10 @@ t-b93d84fa = { $a0 } в «{ $nome }»{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0} убрано из плейлиста
 t-16b26f47 = { $a0 } убрано из плейлиста
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Удалено повторов: {a0}; оставлен самый старый из каждого
+t-a9a76f23 = Удалено повторов: { $a0 }; оставлен самый старый из каждого
 
 # pt: “{a0}” importada: {a1}
 # tr: «{a0}» импортирован: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Искать в Soulseek
 # tr: Искать «{q}» в Soulseek
 t-f88f320d = Искать «{ $q }» в Soulseek
 
+# pt: Buscas recentes
+# tr: Недавние поиски
+t-7114ff29 = Недавние поиски
+
 # pt: Da sua coleção
 # tr: Из вашей коллекции
 t-e70b75e7 = Из вашей коллекции
@@ -4968,6 +5004,14 @@ t-5fc4f505 = Десятилетия
 # pt: Explorar
 # tr: Обзор
 t-c6ca27c6 = Обзор
+
+# pt: Limpar histórico
+# tr: Очистить историю
+t-8ec690f1 = Очистить историю
+
+# pt: Mostrar menos
+# tr: Показать меньше
+t-c859f1f9 = Показать меньше
 
 # pt: Nada aqui por enquanto.
 # tr: Пока здесь пусто.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = Сохранено
 # tr: Сохранить в «Обзоре»
 t-78007018 = Сохранить в «Обзоре»
 
+# pt: Tirar do histórico
+# tr: Убрать из истории
+t-bdbe1f99 = Убрать из истории
+
 # pt: Tocar inteira
 # tr: Играть целиком
 t-e50d879c = Играть целиком
+
+# pt: Ver todo o histórico
+# tr: Вся история
+t-5986d150 = Вся история
 
 # pt: Ver tudo
 # tr: Показать все
@@ -5141,6 +5193,10 @@ t-48d75cd3 = ФИНЛЯНДИЯ
 # tr: ФРАНЦИЯ
 t-f0fa5bef = ФРАНЦИЯ
 
+# pt: Fonte: {a0} · abrir
+# tr: Источник: {a0} · открыть
+t-36b7bb21 = Источник: { $a0 } · открыть
+
 # pt: Foto: Wikimedia Commons
 # tr: Фото: Wikimedia Commons
 t-7f67032d = Фото: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = Сбросить фильтр
 # pt: Montando a coleção…
 # tr: Собираем коллекцию…
 t-07004958 = Собираем коллекцию…
-
-# pt: Mostrar menos
-# tr: Показать меньше
-t-c859f1f9 = Показать меньше
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = ШВЕЙЦАРИЯ
 # pt: Seleção
 # tr: Подборка
 t-3a32e8c7 = Подборка
+
+# pt: Sobre o álbum
+# tr: Об альбоме
+t-8bfdece1 = Об альбоме
 
 # pt: Sua coleção está vazia
 # tr: Ваша коллекция пуста
@@ -5657,13 +5713,25 @@ t-03cd6f83 = Как устройство показывает этот комп�
 # tr: Дополнить метаданные
 t-efb46554 = Дополнить метаданные
 
+# pt: Conferindo…
+# tr: Проверка…
+t-cfc236ce = Проверка…
+
 # pt: Conferir
 # tr: Проверить
 t-ec4c4717 = Проверить
 
+# pt: Conferir de novo
+# tr: Проверить снова
+t-973a5412 = Проверить снова
+
 # pt: Conferir integridade
 # tr: Проверить целостность
 t-65f747df = Проверить целостность
+
+# pt: Conferir se é sem perda de verdade
+# tr: Проверить, действительно ли без потерь
+t-c06be522 = Проверить, действительно ли без потерь
 
 # pt: Contas
 # tr: Аккаунты
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = Название всегда остаётся. Это также �
 # tr: Смотрит на спектр в поисках среза MP3
 t-317dbf72 = Смотрит на спектр в поисках среза MP3
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: Смотрит спектр каждого FLAC (и WAV, AIFF…) в коллекции в поисках переконвертированных MP3. Может занять время; ничего не меняется
+t-0286347f = Смотрит спектр каждого FLAC (и WAV, AIFF…) в коллекции в поисках переконвертированных MP3. Может занять время; ничего не меняется
+
 # pt: Onda na linha do tempo
 # tr: Волна на временной шкале
 t-4611039e = Волна на временной шкале
@@ -6473,6 +6545,10 @@ t-5b997173 = Только название
 # tr: Действует только в макете с обложкой
 t-e962fbb8 = Действует только в макете с обложкой
 
+# pt: Tamanho da interface
+# tr: Размер интерфейса
+t-fe568ae5 = Размер интерфейса
+
 # pt: Tamanho da letra
 # tr: Размер текста песен
 t-881ba71a = Размер текста песен
@@ -6524,6 +6600,10 @@ t-cfb96a48 = Переключить приложения
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Всё здесь применяется сразу и сохраняется.
 t-8ae0ba69 = Всё здесь применяется сразу и сохраняется.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Всё растёт вместе, поверх масштаба Windows · сейчас {a0}%
+t-0319af46 = Всё растёт вместе, поверх масштаба Windows · сейчас { $a0 }%
 
 # pt: Título e artista
 # tr: Название и исполнитель
@@ -6677,9 +6757,21 @@ t-0976818c = слушаю профиль rich presence
 # tr: скробблинг любимое профиль аккаунт
 t-04298155 = скробблинг любимое профиль аккаунт
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: Проверено {a0} · с проблемой: {a1} (ниже)
+t-59918071 = Проверено { $a0 } · с проблемой: { $a1 } (ниже)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: Проверено {a0}: все действительно без потерь
+t-d25916e6 = Проверено { $a0 }: все действительно без потерь
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} цвет акцент windows фиолетовый синий зелёный розовый
 t-5a8b8e48 = { $a0 } цвет акцент windows фиолетовый синий зелёный розовый
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a0} из {a1} · с проблемой: {a2}
+t-53e01cae = { $a0 } из { $a1 } · с проблемой: { $a2 }
 
 # pt: {a0} fontes
 # tr: Шрифтов: {a0}
@@ -7477,6 +7569,10 @@ t-d59d5371 = Умный · { $a0 }
 # tr: Перейти к трекам
 t-1fb04158 = Перейти к трекам
 
+# pt: Juntar {a0} repetidas
+# tr: Объединить повторы ({a0})
+t-8d6d9be7 = Объединить повторы ({ $a0 })
+
 # pt: LISTA INTELIGENTE
 # tr: УМНЫЙ СПИСОК
 t-8d64ef94 = УМНЫЙ СПИСОК
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = Подключаться при открытии приложени
 # tr: Подключитесь к Soulseek, чтобы видеть пользователей
 t-445fcb5e = Подключитесь к Soulseek, чтобы видеть пользователей
 
+# pt: Conferindo o espectro…
+# tr: Проверка спектра…
+t-a20b526e = Проверка спектра…
+
 # pt: Confiáveis
 # tr: Доверенные
 t-a2372d8b = Доверенные
@@ -8176,6 +8276,10 @@ t-2891d53e = Очистить завершённые
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: Большие списки загружаются долго; соединение остаётся открытым.
 t-7c4324b2 = Большие списки загружаются долго; соединение остаётся открытым.
+
+# pt: Melhor qualidade primeiro
+# tr: Сначала лучшее качество
+t-70a94bbd = Сначала лучшее качество
 
 # pt: Mostrar pastas restritas trancadas
 # tr: Показывать закрытые ограниченные папки
@@ -8481,6 +8585,10 @@ t-b045bc25 = ищите, скачивайте и делитесь музыкой
 # tr: совпадает с концом слова
 t-eaf44410 = совпадает с концом слова
 
+# pt: de {usuario}
+# tr: от {usuario}
+t-fdf7072c = от { $usuario }
+
 # pt: fila {fila} · {a0}
 # tr: очередь {fila} · {a0}
 t-ddd11c0d = очередь { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = точная фраза
 # pt: o roteador não abriu: {e}
 # tr: роутер не открыл порт: {e}
 t-1a486383 = роутер не открыл порт: { $e }
+
+# pt: para {usuario}
+# tr: для {usuario}
+t-9e7722c9 = для { $usuario }
 
 # pt: resultado
 # tr: результат
@@ -9633,6 +9745,10 @@ t-a54af4ad = Очередь · { $a0 }
 # tr: Инструментал
 t-19bad85d = Инструментал
 
+# pt: Mais opções
+# tr: Ещё
+t-e0a98dcc = Ещё
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: В LRCLIB этого текста нет. Положите файл .lrc с тем же именем рядом с песней, и он появится здесь, синхронизированный.
 t-3caeccc2 = В LRCLIB этого текста нет. Положите файл .lrc с тем же именем рядом с песней, и он появится здесь, синхронизированный.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Расстояние.flac
 # tr: 05 Маяк.flac
 t-8d5d7ab4 = 05 Маяк.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: Что-то в спектре не похоже на звук без потерь
+t-b67df90a = Что-то в спектре не похоже на звук без потерь
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: Исполнитель, альбом, трек…  (-слово исключает, *часть совпадает с концом)
 t-05c8406e = Исполнитель, альбом, трек…  (-слово исключает, *часть совпадает с концом)
@@ -10041,6 +10161,18 @@ t-c432606d = Подключаемся…
 # tr: Подключитесь к Soulseek, чтобы искать.
 t-73b4d741 = Подключитесь к Soulseek, чтобы искать.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Срез на {a0}: возможно, из MP3 или AAC
+t-dfe6199e = Срез на { $a0 }: возможно, из MP3 или AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Срез на {a0}: файл с потерями, переконвертированный во FLAC
+t-7d430469 = Срез на { $a0 }: файл с потерями, переконвертированный во FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Слишком короткий или тихий для оценки
+t-e6edaeb2 = Слишком короткий или тихий для оценки
+
 # pt: Desconectado
 # tr: Отключено
 t-5f4bc3ab = Отключено
@@ -10068,6 +10200,14 @@ t-37bdea2f = Введите имя пользователя в поле рядо
 # pt: Estes filtros valem para toda busca nova
 # tr: Эти фильтры действуют для каждого нового поиска
 t-68c5d5fb = Эти фильтры действуют для каждого нового поиска
+
+# pt: FLAC falso
+# tr: Поддельный FLAC
+t-57958162 = Поддельный FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Поддельный FLAC: {nome}. {a0}
+t-5a7aa602 = Поддельный FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Не удалось включить Soulseek: { $e }
 # tr: Soulseek отклонил вход: {m}
 t-63bb9cac = Soulseek отклонил вход: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Спектр доходит до самого верха, как у настоящего FLAC
+t-0aebd5a9 = Спектр доходит до самого верха, как у настоящего FLAC
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: Имя пользователя — до 30 символов, без пробелов по краям.
 t-444024d0 = Имя пользователя — до 30 символов, без пробелов по краям.
@@ -10197,6 +10341,14 @@ t-53738e0f = Вы вышли из Soulseek. Пароль удалён с это�
 # tr: Исключая
 t-1fb19078 = Исключая
 
+# pt: Sem laudo
+# tr: Нет заключения
+t-62b9902b = Нет заключения
+
+# pt: Sem perda real
+# tr: Действительно без потерь
+t-7d257bfc = Действительно без потерь
+
 # pt: Sem porta livre: {erro}
 # tr: Нет свободного порта: {erro}
 t-7858b89a = Нет свободного порта: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Ваш аккаунт Soulseek вошёл в другом мест�
 # pt: Sua conta entrou em outro lugar
 # tr: Ваш аккаунт вошёл в другом месте
 t-d249a57a = Ваш аккаунт вошёл в другом месте
+
+# pt: Suspeito
+# tr: Подозрительно
+t-91cd0459 = Подозрительно
 
 # pt: Tamanho
 # tr: Размер
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: в очереди { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: {quanto} для «{termo}»
 t-33cf890b = { $quanto } для «{ $termo }»
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Файл с потерями, переконвертированный во FLAC
+t-6668391b = Файл с потерями, переконвертированный во FLAC
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: «{termo}» добавлен в список желаний: ищется сам время от времени

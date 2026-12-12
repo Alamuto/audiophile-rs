@@ -3412,6 +3412,18 @@ t-14da8447 = 전체
 # tr: 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 t-e36ee1d7 = 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0}개 확인: 모두 진짜 무손실
+t-581998d4 = { $a0 }개 확인: 모두 진짜 무손실
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0}개 확인: 가짜 FLAC {a1}개, 의심 {a2}개
+t-1caa78dd = { $a0 }개 확인: 가짜 FLAC { $a1 }개, 의심 { $a2 }개
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 컬렉션에 확인할 무손실 음악이 없습니다
+t-fd5ae2ef = 컬렉션에 확인할 무손실 음악이 없습니다
+
 # pt: ; 1 filtro que não cabe em bandas ficou de fora
 # tr: ; 밴드에 맞지 않는 필터 1개는 제외됐어요
 t-6c62153e = ; 밴드에 맞지 않는 필터 1개는 제외됐어요
@@ -3463,6 +3475,10 @@ t-40367b46 = “{ $nome }”의 AutoEQ를 적용했어요
 # pt: AutoEQ · {nome}
 # tr: AutoEQ · {nome}
 t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: 자동
+t-aabe9118 = 자동
 
 # pt: Avançado
 # tr: 고급
@@ -3908,6 +3924,10 @@ t-90c43e00 = 진행 중
 # tr: 파이프라인 컬렉션
 t-47d407bf = 파이프라인 컬렉션
 
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: {a0} 채우는 중: 파이프라인이 앨범을 찾아 빠진 트랙만 내려받습니다 (파이프라인 화면에서 확인)
+t-8a0b088b = { $a0 } 채우는 중: 파이프라인이 앨범을 찾아 빠진 트랙만 내려받습니다 (파이프라인 화면에서 확인)
+
 # pt: Completar a discografia
 # tr: 디스코그래피 완성하기
 t-634b1eb9 = 디스코그래피 완성하기
@@ -3983,6 +4003,10 @@ t-604ce550 = “{ $nome }” 프로필 실행 중
 # pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
 # tr: “{nome}” 프로필이 문제와 함께 끝났어요 (코드 {a0}). 자세한 내용: audiophile converter --profile
 t-ae07f08a = “{ $nome }” 프로필이 문제와 함께 끝났어요 (코드 { $a0 }). 자세한 내용: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: {a0}의 더 좋은 버전을 찾는 중: 파이프라인 화면에서 확인
+t-b3a4e580 = { $a0 }의 더 좋은 버전을 찾는 중: 파이프라인 화면에서 확인
 
 # pt: Procurar versão melhor
 # tr: 더 나은 버전 찾기
@@ -4317,6 +4341,10 @@ t-6cce1902 = 백업을 저장하지 못했어요: { $e }
 # tr: 삭제하지 못했어요: {e}
 t-7e82dac3 = 삭제하지 못했어요: { $e }
 
+# pt: Não deu para juntar as playlists: {e}
+# tr: 플레이리스트를 합치지 못했습니다: {e}
+t-d8b561d4 = 플레이리스트를 합치지 못했습니다: { $e }
+
 # pt: O limite precisa ser maior que zero.
 # tr: 제한값은 0보다 커야 해요.
 t-b9917fb6 = 제한값은 0보다 커야 해요.
@@ -4380,6 +4408,10 @@ t-b93d84fa = “{ $nome }”에 { $a0 }{ $extra }
 # pt: {a0} fora da playlist
 # tr: {a0}을(를) 재생목록에서 제거했어요
 t-16b26f47 = { $a0 }을(를) 재생목록에서 제거했어요
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: 중복 {a0}개를 지웠습니다. 각각 가장 오래된 것을 남겼습니다
+t-a9a76f23 = 중복 { $a0 }개를 지웠습니다. 각각 가장 오래된 것을 남겼습니다
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}”을(를) 가져왔어요: {a1}
@@ -4953,6 +4985,10 @@ t-1c30ecd3 = Soulseek에서 검색
 # tr: Soulseek에서 “{q}” 검색
 t-f88f320d = Soulseek에서 “{ $q }” 검색
 
+# pt: Buscas recentes
+# tr: 최근 검색
+t-7114ff29 = 최근 검색
+
 # pt: Da sua coleção
 # tr: 내 컬렉션에서
 t-e70b75e7 = 내 컬렉션에서
@@ -4968,6 +5004,14 @@ t-5fc4f505 = 연대별
 # pt: Explorar
 # tr: 탐색
 t-c6ca27c6 = 탐색
+
+# pt: Limpar histórico
+# tr: 기록 지우기
+t-8ec690f1 = 기록 지우기
+
+# pt: Mostrar menos
+# tr: 간략히 보기
+t-c859f1f9 = 간략히 보기
 
 # pt: Nada aqui por enquanto.
 # tr: 아직 아무것도 없어요.
@@ -5025,9 +5069,17 @@ t-38f6d1ee = 저장됨
 # tr: 발견에 저장
 t-78007018 = 발견에 저장
 
+# pt: Tirar do histórico
+# tr: 기록에서 삭제
+t-bdbe1f99 = 기록에서 삭제
+
 # pt: Tocar inteira
 # tr: 전체 재생
 t-e50d879c = 전체 재생
+
+# pt: Ver todo o histórico
+# tr: 전체 기록 보기
+t-5986d150 = 전체 기록 보기
 
 # pt: Ver tudo
 # tr: 모두 보기
@@ -5141,6 +5193,10 @@ t-48d75cd3 = 핀란드
 # tr: 프랑스
 t-f0fa5bef = 프랑스
 
+# pt: Fonte: {a0} · abrir
+# tr: 출처: {a0} · 열기
+t-36b7bb21 = 출처: { $a0 } · 열기
+
 # pt: Foto: Wikimedia Commons
 # tr: 사진: Wikimedia Commons
 t-7f67032d = 사진: Wikimedia Commons
@@ -5188,10 +5244,6 @@ t-bb50dcde = 필터 지우기
 # pt: Montando a coleção…
 # tr: 컬렉션을 구성하는 중…
 t-07004958 = 컬렉션을 구성하는 중…
-
-# pt: Mostrar menos
-# tr: 간략히 보기
-t-c859f1f9 = 간략히 보기
 
 # pt: MusicBrainz
 # tr: MusicBrainz
@@ -5272,6 +5324,10 @@ t-36ba4192 = 스위스
 # pt: Seleção
 # tr: 선택
 t-3a32e8c7 = 선택
+
+# pt: Sobre o álbum
+# tr: 앨범 소개
+t-8bfdece1 = 앨범 소개
 
 # pt: Sua coleção está vazia
 # tr: 컬렉션이 비어 있어요
@@ -5657,13 +5713,25 @@ t-03cd6f83 = 기기에서 이 컴퓨터가 표시되는 방식 · { $nome }
 # tr: 메타데이터 완성
 t-efb46554 = 메타데이터 완성
 
+# pt: Conferindo…
+# tr: 확인 중…
+t-cfc236ce = 확인 중…
+
 # pt: Conferir
 # tr: 확인
 t-ec4c4717 = 확인
 
+# pt: Conferir de novo
+# tr: 다시 확인
+t-973a5412 = 다시 확인
+
 # pt: Conferir integridade
 # tr: 무결성 확인
 t-65f747df = 무결성 확인
+
+# pt: Conferir se é sem perda de verdade
+# tr: 진짜 무손실인지 확인
+t-c06be522 = 진짜 무손실인지 확인
 
 # pt: Contas
 # tr: 계정
@@ -6205,6 +6273,10 @@ t-ca4f0ea3 = 제목은 항상 표시돼요. 목록 헤더에서 오른쪽 클릭
 # tr: 스펙트럼에서 MP3 컷오프를 확인해요
 t-317dbf72 = 스펙트럼에서 MP3 컷오프를 확인해요
 
+# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
+# tr: 컬렉션의 모든 FLAC(및 WAV, AIFF…)의 스펙트럼을 살펴 변환된 MP3를 찾습니다. 시간이 걸릴 수 있으며 아무것도 바꾸지 않습니다
+t-0286347f = 컬렉션의 모든 FLAC(및 WAV, AIFF…)의 스펙트럼을 살펴 변환된 MP3를 찾습니다. 시간이 걸릴 수 있으며 아무것도 바꾸지 않습니다
+
 # pt: Onda na linha do tempo
 # tr: 타임라인의 파형
 t-4611039e = 타임라인의 파형
@@ -6473,6 +6545,10 @@ t-5b997173 = 제목만
 # tr: 커버 형식에서만 적용돼요
 t-e962fbb8 = 커버 형식에서만 적용돼요
 
+# pt: Tamanho da interface
+# tr: 인터페이스 크기
+t-fe568ae5 = 인터페이스 크기
+
 # pt: Tamanho da letra
 # tr: 가사 크기
 t-881ba71a = 가사 크기
@@ -6524,6 +6600,10 @@ t-cfb96a48 = 앱 전환
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: 여기의 모든 설정은 바로 적용되고 저장돼요.
 t-8ae0ba69 = 여기의 모든 설정은 바로 적용되고 저장돼요.
+
+# pt: Tudo cresce junto, por cima da escala do Windows · agora {a0}%
+# tr: Windows 배율 위에 모든 것이 함께 커집니다 · 현재 {a0}%
+t-0319af46 = Windows 배율 위에 모든 것이 함께 커집니다 · 현재 { $a0 }%
 
 # pt: Título e artista
 # tr: 제목과 아티스트
@@ -6677,9 +6757,21 @@ t-0976818c = 듣는 중 프로필 리치 프레즌스
 # tr: 스크로블링 좋아요 프로필 계정
 t-04298155 = 스크로블링 좋아요 프로필 계정
 
+# pt: {a0} conferidas · {a1} com problema (abaixo)
+# tr: {a0}개 확인 · 문제 {a1}개 (아래)
+t-59918071 = { $a0 }개 확인 · 문제 { $a1 }개 (아래)
+
+# pt: {a0} conferidas: todas sem perda de verdade
+# tr: {a0}개 확인: 모두 진짜 무손실
+t-d25916e6 = { $a0 }개 확인: 모두 진짜 무손실
+
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 색상 강조 windows 보라 파랑 초록 분홍
 t-5a8b8e48 = { $a0 } 색상 강조 windows 보라 파랑 초록 분홍
+
+# pt: {a0} de {a1} · {a2} com problema
+# tr: {a1}개 중 {a0}개 · 문제 {a2}개
+t-53e01cae = { $a1 }개 중 { $a0 }개 · 문제 { $a2 }개
 
 # pt: {a0} fontes
 # tr: 글꼴 {a0}개
@@ -7477,6 +7569,10 @@ t-d59d5371 = 스마트 · { $a0 }
 # tr: 곡으로 이동
 t-1fb04158 = 곡으로 이동
 
+# pt: Juntar {a0} repetidas
+# tr: 중복 {a0}개 합치기
+t-8d6d9be7 = 중복 { $a0 }개 합치기
+
 # pt: LISTA INTELIGENTE
 # tr: 스마트 목록
 t-8d64ef94 = 스마트 목록
@@ -8033,6 +8129,10 @@ t-1fdc89c4 = 앱을 열 때 연결
 # tr: 사용자를 보려면 Soulseek에 연결하세요
 t-445fcb5e = 사용자를 보려면 Soulseek에 연결하세요
 
+# pt: Conferindo o espectro…
+# tr: 스펙트럼 확인 중…
+t-a20b526e = 스펙트럼 확인 중…
+
 # pt: Confiáveis
 # tr: 신뢰함
 t-a2372d8b = 신뢰함
@@ -8176,6 +8276,10 @@ t-2891d53e = 완료 항목 지우기
 # pt: Listas grandes demoram; a conexão continua aberta.
 # tr: 큰 목록은 시간이 걸려요. 연결은 계속 유지돼요.
 t-7c4324b2 = 큰 목록은 시간이 걸려요. 연결은 계속 유지돼요.
+
+# pt: Melhor qualidade primeiro
+# tr: 최고 음질 먼저
+t-70a94bbd = 최고 음질 먼저
 
 # pt: Mostrar pastas restritas trancadas
 # tr: 잠긴 제한 폴더 표시
@@ -8481,6 +8585,10 @@ t-b045bc25 = 같은 음악을 좋아하는 사람들과 음악을 검색하고, 
 # tr: 단어의 끝과 일치해요
 t-eaf44410 = 단어의 끝과 일치해요
 
+# pt: de {usuario}
+# tr: {usuario}에게서
+t-fdf7072c = { $usuario }에게서
+
 # pt: fila {fila} · {a0}
 # tr: 대기 {fila} · {a0}
 t-ddd11c0d = 대기 { $fila } · { $a0 }
@@ -8492,6 +8600,10 @@ t-116ed90f = 정확한 구문
 # pt: o roteador não abriu: {e}
 # tr: 라우터가 열지 못했어요: {e}
 t-1a486383 = 라우터가 열지 못했어요: { $e }
+
+# pt: para {usuario}
+# tr: {usuario}에게
+t-9e7722c9 = { $usuario }에게
 
 # pt: resultado
 # tr: 결과
@@ -9633,6 +9745,10 @@ t-a54af4ad = 대기열 · { $a0 }
 # tr: 연주곡
 t-19bad85d = 연주곡
 
+# pt: Mais opções
+# tr: 더 보기
+t-e0a98dcc = 더 보기
+
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB에는 이 곡이 없어요. 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
 t-3caeccc2 = LRCLIB에는 이 곡이 없어요. 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
@@ -9969,6 +10085,10 @@ t-a2112d3d = 04 Distance.flac
 # tr: 05 Lighthouse.flac
 t-8d5d7ab4 = 05 Lighthouse.flac
 
+# pt: Algo no espectro não parece sem perda
+# tr: 스펙트럼이 무손실처럼 보이지 않습니다
+t-b67df90a = 스펙트럼이 무손실처럼 보이지 않습니다
+
 # pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
 # tr: 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
 t-05c8406e = 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
@@ -10041,6 +10161,18 @@ t-c432606d = 연결 중…
 # tr: 검색하려면 Soulseek에 연결하세요.
 t-73b4d741 = 검색하려면 Soulseek에 연결하세요.
 
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: {a0}에서 잘림: MP3나 AAC에서 왔을 수 있습니다
+t-dfe6199e = { $a0 }에서 잘림: MP3나 AAC에서 왔을 수 있습니다
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: {a0}에서 잘림: FLAC으로 변환한 손실 파일입니다
+t-7d430469 = { $a0 }에서 잘림: FLAC으로 변환한 손실 파일입니다
+
+# pt: Curto ou silencioso demais para julgar
+# tr: 판단하기에 너무 짧거나 조용합니다
+t-e6edaeb2 = 판단하기에 너무 짧거나 조용합니다
+
 # pt: Desconectado
 # tr: 연결 안 됨
 t-5f4bc3ab = 연결 안 됨
@@ -10068,6 +10200,14 @@ t-37bdea2f = 옆 칸에 사용자 이름을 입력하세요.
 # pt: Estes filtros valem para toda busca nova
 # tr: 이 필터는 모든 새 검색에 적용돼요
 t-68c5d5fb = 이 필터는 모든 새 검색에 적용돼요
+
+# pt: FLAC falso
+# tr: 가짜 FLAC
+t-57958162 = 가짜 FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: 가짜 FLAC: {nome}. {a0}
+t-5a7aa602 = 가짜 FLAC: { $nome }. { $a0 }
 
 # pt: GB
 # tr: GB
@@ -10141,6 +10281,10 @@ t-45f3acd2 = Soulseek을 시작할 수 없어요: { $e }
 # tr: Soulseek이 로그인을 거부했어요: {m}
 t-63bb9cac = Soulseek이 로그인을 거부했어요: { $m }
 
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: 진짜 FLAC처럼 스펙트럼이 끝까지 올라갑니다
+t-0aebd5a9 = 진짜 FLAC처럼 스펙트럼이 끝까지 올라갑니다
+
 # pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
 # tr: 사용자 이름은 30자 이내, 앞뒤 공백 없이 입력하세요.
 t-444024d0 = 사용자 이름은 30자 이내, 앞뒤 공백 없이 입력하세요.
@@ -10197,6 +10341,14 @@ t-53738e0f = Soulseek에서 로그아웃했어요. 이 컴퓨터에서 비밀번
 # tr: 없음
 t-1fb19078 = 없음
 
+# pt: Sem laudo
+# tr: 판정 없음
+t-62b9902b = 판정 없음
+
+# pt: Sem perda real
+# tr: 진짜 무손실
+t-7d257bfc = 진짜 무손실
+
 # pt: Sem porta livre: {erro}
 # tr: 사용 가능한 포트가 없어요: {erro}
 t-7858b89a = 사용 가능한 포트가 없어요: { $erro }
@@ -10208,6 +10360,10 @@ t-321aa523 = Soulseek 계정이 다른 곳에서 로그인되어 이 세션이 �
 # pt: Sua conta entrou em outro lugar
 # tr: 계정이 다른 곳에서 로그인됨
 t-d249a57a = 계정이 다른 곳에서 로그인됨
+
+# pt: Suspeito
+# tr: 의심
+t-91cd0459 = 의심
 
 # pt: Tamanho
 # tr: 크기
@@ -10348,6 +10504,10 @@ t-4a118f0a = { $nome }: 대기열 { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: “{termo}” {quanto}
 t-33cf890b = “{ $termo }” { $quanto }
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: FLAC으로 변환한 손실 파일입니다
+t-6668391b = FLAC으로 변환한 손실 파일입니다
 
 # pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
 # tr: “{termo}”이(가) 위시리스트에 추가됨: 가끔 자동으로 검색해요
