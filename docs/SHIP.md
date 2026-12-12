@@ -29,6 +29,9 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - Árabe, persa e hebraico ficam escondidos no PC: o GPUI não desenha escrita da direita para a esquerda.
 - Parte das traduções está marcada "a revisar".
 - "Mandar diagnóstico ao PC", do celular, fica para o começo da R10.
+- O atualizador do PC só consulta a API do GitHub (60 consultas/hora por IP sem login): estourado o limite,
+  mostra "http status: 403" até zerar. Falta o caminho alternativo que o celular ganhou na 1.0.1 (o
+  redirecionamento de `releases/latest` e o `.zip.sha256` ao lado). Adiado pelo usuário em 12/12.
 
 ## Andamento
 
