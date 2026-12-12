@@ -1723,6 +1723,10 @@ impl Casca {
                 linhas: vec![atualizar, obs],
             },
             Bloco {
+                titulo: tr!("Qualidade"),
+                linhas: self.linhas_conferencia(v, cx),
+            },
+            Bloco {
                 titulo: tr!("Álbuns, artistas e ordem"),
                 linhas: vec![albuns_por, juntar(sep, sep_f), juntar(nao, nao_f), juntar(pre, pre_f)],
             },
@@ -1735,6 +1739,99 @@ impl Casca {
                 linhas: linhas_telas,
             },
         ]
+    }
+
+    /// Retorno R9, item 16: "Conferir sem perda": o botão, o progresso e os arquivos que não passaram.
+    fn linhas_conferencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let (titulo, sub, rodando, progresso) = match self.conferencia.as_ref() {
+            None => (
+                tr!("Conferir se é sem perda de verdade").to_owned(),
+                tr!("Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido").to_owned(),
+                false,
+                None,
+            ),
+            Some(c) if c.rodando => (
+                tr!("Conferindo…").to_owned(),
+                trf!("{a0} de {a1} · {a2} com problema", a0 = formatar_milhar(c.feitos), a1 = formatar_milhar(c.total), a2 = c.ruins.len()),
+                true,
+                Some(c.feitos as f32 / c.total.max(1) as f32),
+            ),
+            Some(c) => (
+                tr!("Conferir de novo").to_owned(),
+                if c.ruins.is_empty() {
+                    trf!("{a0} conferidas: todas sem perda de verdade", a0 = formatar_milhar(c.feitos))
+                } else {
+                    trf!("{a0} conferidas · {a1} com problema (abaixo)", a0 = formatar_milhar(c.feitos), a1 = c.ruins.len())
+                },
+                false,
+                None,
+            ),
+        };
+        let botao = if rodando {
+            self.botao("cfg_conferir", Some("square"), tr!("Parar"), false, v, cx, c(AcaoConfig::PararConferencia))
+        } else {
+            self.botao("cfg_conferir", Some("scan-search"), tr!("Conferir"), false, v, cx, c(AcaoConfig::ConferirSemPerda))
+        };
+        let mut linha = self.linha_cfg("cfg_conferir_l", "audio-waveform", &titulo, &sub, Some(botao.into_any_element()), None, v, cx);
+        if let Some(f) = progresso {
+            let barra = div()
+                .mx(px(54.0))
+                .mb(px(10.0))
+                .h(px(4.0))
+                .rounded_full()
+                .bg(hsla(com_alfa(v.p.text, 0.10)))
+                .overflow_hidden()
+                .child(div().h_full().w(relative(f.clamp(0.02, 1.0))).rounded_full().bg(v.ac()));
+            linha.el = div().flex().flex_col().child(linha.el).child(barra).into_any_element();
+        }
+        let mut linhas = vec![linha];
+        let ruins: Vec<(String, crate::slsk_ui::Laudinho)> =
+            self.conferencia.as_ref().map(|c| c.ruins.iter().take(60).cloned().collect()).unwrap_or_default();
+        for (i, (caminho, l)) in ruins.into_iter().enumerate() {
+            let (icone, rotulo, porque, tom) = l.selo();
+            let cor = if tom == 2 { hsla(t().tom_erro) } else { hsla(t().tom_aviso) };
+            let p = std::path::Path::new(&caminho);
+            let nome = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            let pasta = p.parent().and_then(|x| x.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            let abrir = self.mini_botao(
+                ("cfg_conf_pasta", i),
+                "folder-open",
+                tr!("Mostrar na pasta"),
+                false,
+                v,
+                cx,
+                Acao::MostrarNaPasta(caminho.clone()),
+            );
+            linhas.push(Linha {
+                titulo: nome.clone(),
+                sub: porque.clone(),
+                el: div()
+                    .id(("cfg_conf", i))
+                    .px(px(16.0))
+                    .py(px(8.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(12.0))
+                    .child(ico(icone, 16.0, cor))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .child(tipo(div(), t().tipo.callout).truncate().child(nome))
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .text_color(v.tenue())
+                                    .truncate()
+                                    .child(format!("{rotulo} · {pasta} · {porque}")),
+                            ),
+                    )
+                    .child(abrir)
+                    .into_any_element(),
+            });
+        }
+        linhas
     }
 
     /// Como as listas aparecem: capas, linhas, colunas, busca, repetidas, rolagem.

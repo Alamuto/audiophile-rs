@@ -1077,6 +1077,15 @@ impl Casca {
             cx,
             s(AcaoSlsk::AlternarVagaLivre),
         );
+        let f_q = self.ficha_slsk(
+            "slsk_f_q",
+            "arrow-down-wide-narrow",
+            tr!("Melhor qualidade primeiro"),
+            rapidos.por_qualidade,
+            v,
+            cx,
+            s(AcaoSlsk::AlternarQualidade),
+        );
         let repetir = self.mini_botao(
             ("slsk_repetir", sel),
             "refresh-cw",
@@ -1110,6 +1119,7 @@ impl Casca {
                     .w(px(240.0))
                     .child(Self::campo_slsk(&self.slsk.filtro, "list-filter", v)),
             )
+            .child(f_q)
             .child(f1)
             .child(f2)
             .child(f3)
@@ -1989,6 +1999,40 @@ impl Casca {
             _ => v.ac(),
         };
         let usuario = t.usuario.clone();
+        // retorno R9, item 15: o selo do detector de FLAC falso (girando enquanto analisa)
+        let selo = (!envio).then(|| self.slsk.laudos.get(&id).copied()).flatten().map(|l| match l {
+            None => div()
+                .flex()
+                .items_center()
+                .gap(px(4.0))
+                .flex_none()
+                .child(Self::girando(12.0, v))
+                .child(tipo(div(), crate::tokens::t().tipo.caption).text_color(v.tenue()).child(tr!("Conferindo o espectro…")))
+                .into_any_element(),
+            Some(l) => {
+                let (icone, texto, porque, tom) = l.selo();
+                let cor = match tom {
+                    0 => hsla(VERDE),
+                    1 => hsla(crate::tokens::t().tom_aviso),
+                    2 => hsla(VERMELHO),
+                    _ => v.tenue(),
+                };
+                div()
+                    .id(("slsk_selo", i))
+                    .flex()
+                    .items_center()
+                    .gap(px(4.0))
+                    .flex_none()
+                    .px(px(6.0))
+                    .py(px(1.0))
+                    .rounded_full()
+                    .bg(cor.opacity(0.12))
+                    .child(ico(icone, 12.0, cor))
+                    .child(tipo(div(), crate::tokens::t().tipo.caption).text_color(cor).child(texto))
+                    .tooltip(move |w, cx| Tooltip::new(porque.clone()).build(w, cx))
+                    .into_any_element()
+            }
+        });
         div()
             .id(("slsk_tr", i))
             .w_full()
@@ -2033,11 +2077,12 @@ impl Casca {
                                     .flex_none()
                                     .text_color(v.tenue())
                                     .child(if envio {
-                                        format!("para {usuario}")
+                                        trf!("para {usuario}", usuario = usuario)
                                     } else {
-                                        format!("de {usuario}")
+                                        trf!("de {usuario}", usuario = usuario)
                                     }),
-                            ),
+                            )
+                            .children(selo),
                     )
                     .child(
                         div()

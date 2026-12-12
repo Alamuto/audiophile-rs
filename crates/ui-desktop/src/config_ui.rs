@@ -456,6 +456,9 @@ pub enum AcaoConfig {
     TamanhoTexto(f32),
     /// Retorno R9, item 20: `auto` ou a porcentagem.
     TamanhoInterface(String),
+    /// Retorno R9, item 16: conferir (ou parar de conferir) as músicas sem perda da coleção.
+    ConferirSemPerda,
+    PararConferencia,
     /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
     MenuIdioma,
     Idioma(String),
@@ -710,6 +713,8 @@ impl Casca {
             }
             AcaoConfig::AbrirPasta(p) => abrir_no_sistema(p),
             AcaoConfig::Atualizar => self.atualizar_colecao(cx),
+            AcaoConfig::ConferirSemPerda => self.conferir_sem_perda(cx),
+            AcaoConfig::PararConferencia => self.parar_conferencia(),
             AcaoConfig::MenuSaida => {
                 let atual = self.motor.config().audio.dispositivo;
                 let mut itens = vec![{

@@ -568,9 +568,9 @@ impl Casca {
             }
         }
         self.avisar(
-            format!(
-                "Completando {}: a esteira busca o que falta e mostra na tela Esteira",
-                plural(n, tr!("álbum"), tr!("álbuns"))
+            trf!(
+                "Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)",
+                a0 = plural(n, tr!("álbum"), tr!("álbuns"))
             ),
             false,
         );
@@ -592,9 +592,9 @@ impl Casca {
             }
         }
         self.avisar(
-            format!(
-                "Procurando versão melhor de {}: acompanhe na tela Esteira",
-                plural(n, tr!("álbum"), tr!("álbuns"))
+            trf!(
+                "Procurando versão melhor de {a0}: acompanhe na tela Esteira",
+                a0 = plural(n, tr!("álbum"), tr!("álbuns"))
             ),
             false,
         );

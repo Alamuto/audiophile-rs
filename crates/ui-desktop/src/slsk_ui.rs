@@ -74,6 +74,8 @@ pub struct Rapidos {
     pub vaga_livre: bool,
     /// esconde os resultados privados (vem da opção da busca, não é ficha)
     pub sem_privados: bool,
+    /// retorno R9, item 17: as pastas com o melhor arquivo em cima (sem perda hi-res > sem perda > kbps)
+    pub por_qualidade: bool,
 }
 
 /// A vista guardada: (versão dos resultados, filtro, rápidos, filtros) e as linhas.
@@ -165,12 +167,16 @@ impl Busca {
             }
         }
         let rs = &self.resultados;
-        grupos.sort_by(|a, b| {
-            let (ra, rb) = (&rs[a.2[0]], &rs[b.2[0]]);
-            rb.vaga_livre
-                .cmp(&ra.vaga_livre)
-                .then(ra.fila.cmp(&rb.fila))
-                .then(rb.velocidade.cmp(&ra.velocidade))
+        let melhor = |g: &(String, String, Vec<usize>)| g.2.iter().map(|&i| qualidade(&rs[i])).max().unwrap_or(0);
+        let por_qualidade = self.rapidos.por_qualidade;
+        grupos.sort_by_cached_key(|g| {
+            let r = &rs[g.2[0]];
+            (
+                std::cmp::Reverse(if por_qualidade { melhor(g) } else { 0 }),
+                !r.vaga_livre,
+                r.fila,
+                std::cmp::Reverse(r.velocidade),
+            )
         });
         let mut linhas = Vec::new();
         for (usuario, pasta, mut idx) in grupos {
@@ -191,6 +197,65 @@ impl Busca {
         let v = Rc::new(linhas);
         self.vista = Some((chave.0, chave.1, chave.2, self.filtros.clone(), v.clone()));
         v
+    }
+}
+
+/// O resumo do espectro de um download (o veredito e a frequência de corte, se houver).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Laudinho {
+    pub veredito: core_pipeline::espectro::Veredito,
+    pub corte_hz: Option<u32>,
+}
+
+impl Laudinho {
+    pub fn de(l: &core_pipeline::espectro::LaudoArquivo) -> Self {
+        Laudinho { veredito: l.veredito, corte_hz: l.corte_hz }
+    }
+
+    /// (ícone, texto curto, explicação, tom: 0 ok, 1 atenção, 2 ruim, 3 neutro)
+    pub fn selo(&self) -> (&'static str, String, String, u8) {
+        use core_pipeline::espectro::Veredito as V;
+        let corte = self.corte_hz.map(|c| format!("{:.1} kHz", c as f32 / 1000.0));
+        match self.veredito {
+            V::Ok => ("shield-check", tr!("Sem perda real").into(), tr!("O espectro vai até o fim, como num FLAC de verdade").into(), 0),
+            V::Suspeito => (
+                "shield-alert",
+                tr!("Suspeito").into(),
+                match corte {
+                    Some(c) => trf!("Corte em {a0}: pode ter vindo de um MP3 ou AAC", a0 = c),
+                    None => tr!("Algo no espectro não parece sem perda").into(),
+                },
+                1,
+            ),
+            V::ComPerdas => (
+                "shield-x",
+                tr!("FLAC falso").into(),
+                match corte {
+                    Some(c) => trf!("Corte em {a0}: é um arquivo com perdas convertido para FLAC", a0 = c),
+                    None => tr!("É um arquivo com perdas convertido para FLAC").into(),
+                },
+                2,
+            ),
+            V::Indeterminado => ("shield", tr!("Sem laudo").into(), tr!("Curto ou silencioso demais para julgar").into(), 3),
+        }
+    }
+}
+
+/// Extensões que o detector de FLAC falso olha.
+pub fn verificavel(caminho: &str) -> bool {
+    let ext = caminho.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
+    matches!(ext.as_str(), "flac" | "wav" | "aiff" | "aif" | "wv" | "ape" | "alac")
+}
+
+/// Nota de qualidade de um resultado, para ordenar: sem perda acima de tudo (mais bits e mais taxa
+/// primeiro; sem bits informados conta como 16/44,1), depois com perdas pelo kbps.
+pub fn qualidade(r: &Resultado) -> u64 {
+    if sem_perda(r) {
+        let bits = if r.bits == 0 { 16 } else { r.bits.min(32) } as u64;
+        let taxa = if r.taxa == 0 { 44_100 } else { r.taxa.min(768_000) } as u64;
+        1_000_000_000 + bits * 1_000_000 + taxa
+    } else {
+        r.kbps.min(10_000) as u64
     }
 }
 
@@ -301,6 +366,8 @@ pub struct Slsk {
     pub porta: Option<Result<String, String>>,
     /// transferências que acabaram de chegar ou terminar (brilham por um instante)
     pub novos: HashMap<IdTransf, Instant>,
+    /// retorno R9, item 15: o laudo do espectro de cada download sem perdas (`None`: analisando)
+    pub laudos: HashMap<IdTransf, Option<Laudinho>>,
     /// conectar assim que o cliente subir (ligado pelo botão)
     pub conectando_desde: Option<Instant>,
     /// modo da próxima busca: rede inteira, amigos ou um usuário
@@ -359,6 +426,7 @@ impl Slsk {
             filtro: campo(tr!("Filtrar"), window, cx),
             porta: None,
             novos: HashMap::new(),
+            laudos: HashMap::new(),
             conectando_desde: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
@@ -488,6 +556,8 @@ pub enum AcaoSlsk {
     FecharBusca(usize),
     RepetirBusca(usize),
     AlternarSemPerda,
+    /// retorno R9, item 17: ordenar as pastas pela qualidade
+    AlternarQualidade,
     AlternarVagaLivre,
     /// mostra ou esconde os filtros avançados
     VerFiltros,
@@ -741,7 +811,7 @@ impl Casca {
         }
     }
 
-    fn slsk_evento(&mut self, e: Evento, _cx: &mut Context<Self>) {
+    fn slsk_evento(&mut self, e: Evento, cx: &mut Context<Self>) {
         let Some(e) = self.social_evento(e) else { return };
         match e {
             Evento::Estado(s) => {
@@ -828,8 +898,9 @@ impl Casca {
             Evento::DownloadRemovido(id) => {
                 self.slsk.downloads.remove(&id);
             }
-            Evento::DownloadConcluido { id, caminho, .. } => {
+            Evento::DownloadConcluido { id, caminho, arquivo, .. } => {
                 self.slsk.novos.insert(id, Instant::now());
+                self.verificar_download(id, arquivo, cx);
                 if self.motor.config().soulseek.notificacoes.arquivo_baixado {
                     let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
                     self.avisar(trf!("Baixado: {nome}", nome = nome), false);
@@ -974,6 +1045,36 @@ impl Casca {
     }
 
     /// Som de aviso do Soulseek, se os sons de aviso estão ligados nas opções dele.
+    /// Retorno R9, item 15: o detector de FLAC falso em cada download sem perdas que termina (o mesmo
+    /// da esteira; desligado junto com "Procurar FLAC falso"). FLAC falso avisa; o resto fica no selo.
+    fn verificar_download(&mut self, id: IdTransf, arquivo: PathBuf, cx: &mut Context<Self>) {
+        if !self.motor.config().esteira.flac_falso || !verificavel(&arquivo.to_string_lossy()) {
+            return;
+        }
+        self.slsk.laudos.insert(id, None);
+        cx.spawn(async move |this, cx| {
+            let alvo = arquivo.clone();
+            let l = cx
+                .background_executor()
+                .spawn(async move {
+                    let nunca = std::sync::atomic::AtomicBool::new(false);
+                    core_pipeline::espectro::analisar_arquivo(&alvo, &nunca)
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                let l = Laudinho::de(&l);
+                me.slsk.laudos.insert(id, Some(l));
+                if l.veredito == core_pipeline::espectro::Veredito::ComPerdas {
+                    let nome = arquivo.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let (_, _, porque, _) = l.selo();
+                    me.avisar(trf!("FLAC falso: {nome}. {a0}", nome = nome, a0 = porque), true);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     pub fn som_slsk(&mut self, s: Som) {
         if self.motor.config().soulseek.notificacoes.som {
             self.tocar_som(s);
@@ -1147,6 +1248,11 @@ impl Casca {
                     b.inicio = Instant::now();
                     self.motor.soulseek_pedir(Pedido::RepetirBusca { token: b.token });
                     self.tocar_som(Som::Enviado);
+                }
+            }
+            AcaoSlsk::AlternarQualidade => {
+                if let Some(b) = self.slsk.buscas.get_mut(self.slsk.busca_sel) {
+                    b.rapidos.por_qualidade = !b.rapidos.por_qualidade;
                 }
             }
             AcaoSlsk::AlternarSemPerda => {
@@ -1881,6 +1987,14 @@ impl Casca {
         .into_iter()
         .map(|t| (t.id, t))
         .collect();
+        // retorno R9, item 15: um laudo bom e um FLAC falso, para as capturas
+        use core_pipeline::espectro::Veredito;
+        self.slsk.laudos = [
+            (1, Some(Laudinho { veredito: Veredito::Ok, corte_hz: None })),
+            (13, Some(Laudinho { veredito: Veredito::ComPerdas, corte_hz: Some(16_000) })),
+        ]
+        .into_iter()
+        .collect();
         let arq = |c: &str, t: u64, s: u32| Arquivo {
             caminho: c.into(),
             tamanho: t,
@@ -2036,6 +2150,32 @@ pub fn plural(n: usize, um: &str, varios: &str) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn qualidade_poe_sem_perda_hires_em_cima() {
+        let r = |c: &str, kbps: u32, bits: u32, taxa: u32| Resultado {
+            usuario: "u".into(),
+            caminho: c.into(),
+            tamanho: 1,
+            kbps,
+            segundos: 1,
+            vbr: false,
+            taxa,
+            bits,
+            vaga_livre: true,
+            velocidade: 1,
+            fila: 0,
+            privado: false,
+            pais: String::new(),
+        };
+        let mp3 = qualidade(&r("a\\x.mp3", 320, 0, 44_100));
+        let cd = qualidade(&r("a\\x.flac", 900, 16, 44_100));
+        let sem_bits = qualidade(&r("a\\x.flac", 900, 0, 0));
+        let hires = qualidade(&r("a\\x.flac", 3000, 24, 96_000));
+        assert!(hires > cd && cd > mp3 && sem_bits == cd);
+        assert!(qualidade(&r("a\\x.mp3", 320, 0, 0)) > qualidade(&r("a\\x.mp3", 128, 0, 0)));
+        assert!(verificavel("C:\\m\\x.FLAC") && !verificavel("x.mp3"));
+    }
 
     #[test]
     fn tamanhos_e_tempos() {

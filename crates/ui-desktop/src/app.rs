@@ -672,6 +672,8 @@ pub struct Casca {
     pub ajuste_bounds: HashMap<crate::config_ui::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
+    /// retorno R9, item 16: a conferência de sem perda da coleção
+    pub conferencia: Option<crate::conferir_ui::Conferencia>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
     pub atualizando: bool,
     pub observador: Option<core_library::observar::Observador>,
@@ -1062,6 +1064,7 @@ impl Casca {
             arrastando_ajuste: None,
             ajuste_bounds: HashMap::new(),
             varredura: None,
+            conferencia: None,
             atualizando: false,
             observador: None,
             avisar_atalhos: false,

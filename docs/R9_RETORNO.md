@@ -20,10 +20,10 @@ Soulseek, layout, conteúdo e, por último, a identidade visual (feita junto com
 | 12 | Atribuições falsas (Thundercat "aparece em" Test Speakers / Silk Sonic) | D | ✅ a capa da coletânea é a da maioria das faixas, não a da primeira |
 | 13 | "Sobre" do artista em português com o app em inglês | D | ✅ resumo no idioma da interface, depois en/pt; cache relido ao trocar de idioma |
 | 14 | Álbuns quebrados na tabela de álbuns | D | ✅ mesma causa do 11 (cópias soltas puxando faixas para o álbum) |
-| 15 | Verificador de FLAC (lossless de verdade) no que chega do Soulseek | E | ⏳ |
-| 16 | Botão para verificar as músicas já baixadas | E | ⏳ |
-| 17 | Ordenar por qualidade na busca do Soulseek | E | ⏳ |
-| 18 | Pedidos pela esteira: buscar O ÁLBUM, não faixa a faixa; UX melhor; download mais esperto | E | ⏳ |
+| 15 | Verificador de FLAC (lossless de verdade) no que chega do Soulseek | E | ✅ cada download sem perda é analisado ao terminar: selo (sem perda real / suspeito / FLAC falso) e aviso |
+| 16 | Botão para verificar as músicas já baixadas | E | ✅ Configurações › Coleção › Qualidade: "Conferir" analisa a coleção em segundo plano e lista os que não passam |
+| 17 | Ordenar por qualidade na busca do Soulseek | E | ✅ ficha "Melhor qualidade primeiro" (hi-res > sem perda > kbps) |
+| 18 | Pedidos pela esteira: buscar O ÁLBUM, não faixa a faixa; UX melhor; download mais esperto | E | ✅ "Completar o álbum" vira UM pedido que busca o álbum e baixa só as faixas que faltam; título claro na Esteira; escolha automática só se a pasta tem todas |
 | 19 | Playlists repetidas na tela (lateral + coluna do meio) | F | ⏳ |
 | 20 | Tela cheia em 4K: coisas demais, não adapta ao DPI | F | ✅ "Tamanho da interface" (Automático cresce em tela larga: 2560 px → 115%); troca ao vivo |
 | 21 | Player e capas desalinhados, não acompanham a janela; duração com largura fixa | F | ⏳ |

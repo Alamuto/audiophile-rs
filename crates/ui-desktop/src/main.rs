@@ -34,6 +34,7 @@ mod assets;
 mod capa;
 mod capas_lru;
 mod config_ui;
+mod conferir_ui;
 mod cor;
 mod buscar_ui;
 mod descobrir_ui;

@@ -731,20 +731,22 @@ impl faltando::Catalogo for Catalogo1 {
 }
 
 #[test]
-fn completar_album_pede_a_faixa_e_ela_entra_na_pasta() {
+fn completar_album_pede_o_album_e_baixa_so_o_que_falta() {
+    // retorno R9, item 18: uma busca do álbum; da pasta, só a faixa que falta
+    let arq = |nome: &str| ArquivoFonte {
+        caminho: format!(r"@@x\Tower Of Power\Tower Of Power - T.O.P\{nome}.flac"),
+        tamanho: 20_000_000,
+        ext: "flac".into(),
+        bits: Some(16),
+        taxa: Some(44100),
+        ..Default::default()
+    };
     let faixa = Resposta {
         usuario: "a".into(),
         vaga_livre: true,
         velocidade: 3_000_000,
         fila: 0,
-        arquivos: vec![ArquivoFonte {
-            caminho: r"@@x\Tower Of Power\Singles\Real Love.flac".into(),
-            tamanho: 20_000_000,
-            ext: "flac".into(),
-            bits: Some(16),
-            taxa: Some(44100),
-            ..Default::default()
-        }],
+        arquivos: vec![arq("Soul With a Capital S"), arq("Dirty Water"), arq("Real Love")],
     };
     let mut a = Amb::new("pedir-completar", vec![faixa]);
     let d = album_na_colecao(&a, 16);
@@ -777,4 +779,9 @@ fn completar_album_pede_a_faixa_e_ela_entra_na_pasta() {
         std::fs::read_dir(&d).unwrap().collect::<Vec<_>>()
     );
     assert_eq!(p.pasta_album.as_deref(), Some(d.as_path()));
+    let flacs = std::fs::read_dir(&d)
+        .unwrap()
+        .filter(|e| e.as_ref().unwrap().path().extension().is_some_and(|x| x == "flac"))
+        .count();
+    assert_eq!(flacs, 3, "só a faixa que faltava veio");
 }

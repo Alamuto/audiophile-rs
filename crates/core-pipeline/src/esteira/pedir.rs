@@ -137,6 +137,56 @@ pub struct AlbumDaColecao {
     pub faixas: Vec<FaixaDoAlbum>,
 }
 
+/// As faixas que faltam de um pedido "completar o álbum": (título, número).
+fn faltam_de(p: &Pedido) -> Vec<(String, String)> {
+    p.laudo
+        .get("faltam")
+        .and_then(Value::as_array)
+        .map(|l| {
+            l.iter()
+                .map(|t| {
+                    (
+                        t.get("titulo").and_then(Value::as_str).unwrap_or("").to_owned(),
+                        t.get("numero").and_then(Value::as_str).unwrap_or("").to_owned(),
+                    )
+                })
+                .filter(|(t, _)| !t.is_empty())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// Qual das faixas que faltam este nome de arquivo é (todas as palavras do título nele; o título mais
+/// longo ganha, para "Love" não roubar "Real Love").
+fn melhor_faltante(faltam: &[(String, String)], nome: &str) -> Option<usize> {
+    let no_nome: HashSet<String> = tokens(nome).into_iter().collect();
+    faltam
+        .iter()
+        .enumerate()
+        .filter_map(|(i, (titulo, _))| {
+            let t = tokens(titulo);
+            (!t.is_empty() && t.iter().all(|x| no_nome.contains(x))).then_some((t.len(), i))
+        })
+        .max()
+        .map(|(_, i)| i)
+}
+
+/// Os arquivos de áudio de uma fonte que são faixas que faltam (um por faixa, o de nome mais curto).
+fn casar_faltantes(faltam: &[(String, String)], arqs: &[ArquivoFonte]) -> Vec<ArquivoFonte> {
+    let mut escolhido: HashMap<usize, &ArquivoFonte> = HashMap::new();
+    for a in arqs.iter().filter(|f| ranqueamento::e_audio(&f.ext)) {
+        if let Some(i) = melhor_faltante(faltam, a.nome()) {
+            let fica = escolhido.get(&i).is_none_or(|b| a.nome().len() < b.nome().len());
+            if fica {
+                escolhido.insert(i, a);
+            }
+        }
+    }
+    let mut v: Vec<(usize, ArquivoFonte)> = escolhido.into_iter().map(|(i, a)| (i, a.clone())).collect();
+    v.sort_by_key(|(i, _)| *i);
+    v.into_iter().map(|(_, a)| a).collect()
+}
+
 fn mais_comum(v: impl Iterator<Item = String>) -> Option<String> {
     let mut conta: Vec<(String, usize)> = Vec::new();
     for x in v.filter(|x| !x.trim().is_empty()) {
@@ -344,7 +394,8 @@ impl Esteira {
         };
         let motivo = format!("pedido ({}){}", b.origem, if b.auto { " automático" } else { "" });
         let p = self.pedidos.criar(&Novo {
-            tipo: if b.tipo == Tipo::Faixa {
+            // completar o álbum busca como álbum, mas o que chega são faixas soltas para a pasta que existe
+            tipo: if b.tipo == Tipo::Faixa || b.extra.contains_key("faltam") {
                 TipoPedido::Faixas
             } else {
                 TipoPedido::Pasta
@@ -537,6 +588,20 @@ impl Esteira {
                 return Ok(());
             }
         }
+        // completar o álbum: só servem as pastas com alguma das faixas que faltam; as que têm todas
+        // primeiro (o ranqueamento decide o empate), e só essas podem ir sozinhas
+        let faltam = faltam_de(p);
+        let mut cobre_tudo = true;
+        if !faltam.is_empty() {
+            let mut com: Vec<(usize, Candidato)> = cands
+                .into_iter()
+                .map(|c| (casar_faltantes(&faltam, &c.fonte.arquivos).len(), c))
+                .filter(|(n, _)| *n > 0)
+                .collect();
+            com.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
+            cobre_tudo = com.first().is_some_and(|(n, _)| *n >= faltam.len());
+            cands = com.into_iter().map(|(_, c)| c).collect();
+        }
         self.guardar_candidatos(&p.id, &cands)?;
         if cands.is_empty() {
             let p = self
@@ -551,7 +616,7 @@ impl Esteira {
             self.notificar("Achei um pedido da wishlist", &p.titulo);
         }
         let n = cands.len();
-        if sim(&b, "auto") && cands[0].confianca == Confianca::Alta {
+        if sim(&b, "auto") && cands[0].confianca == Confianca::Alta && cobre_tudo {
             let p = self.pedidos.mover(
                 &p.id,
                 Estado::Escolhendo,
@@ -766,6 +831,14 @@ impl Esteira {
 
     fn arquivos_para_baixar(p: &Pedido, c: &Candidato) -> Vec<ArquivoFonte> {
         let arqs = c.fonte.arquivos.clone();
+        // completar o álbum (retorno R9, item 18): da pasta do álbum, só as faixas que faltam
+        let faltam = faltam_de(p);
+        if !faltam.is_empty() {
+            let achadas = casar_faltantes(&faltam, &arqs);
+            if !achadas.is_empty() {
+                return achadas;
+            }
+        }
         if p.tipo == TipoPedido::Faixas
             && let Some(q) = &p.consulta
         {
@@ -1266,23 +1339,35 @@ impl Esteira {
         let falta = faltando::faixas_que_faltam(&rel, &tenho);
         let pasta_rel = self.relativo(&a.pasta);
         let mut criados = Vec::new();
-        for t in falta.iter().take(MAX_FAIXAS_COMPLETAR) {
-            let consulta = format!("{} {}", a.artista, t.titulo).trim().to_owned();
-            let idem = format!("completar:{pasta_rel}:{}:{}", t.disco, t.numero);
+        // retorno R9, item 18: UM pedido, buscando o álbum (não uma busca por faixa); da pasta escolhida
+        // vêm só as faixas que faltam, e cada uma entra no álbum com o número dela
+        if !falta.is_empty() {
+            let consulta = format!("{} {}", a.artista, curto).trim().to_owned();
+            let idem = format!("completar:{pasta_rel}");
+            let lista: Vec<Value> = falta
+                .iter()
+                .take(MAX_FAIXAS_COMPLETAR)
+                .map(|t| json!({"titulo": t.titulo, "numero": t.numero, "disco": t.disco}))
+                .collect();
             let mut extra = Map::new();
             extra.insert("no_album".into(), json!(pasta_rel));
-            extra.insert("numero".into(), json!(t.numero));
+            extra.insert("faltam".into(), Value::Array(lista));
             extra.insert("completar_album".into(), json!(true));
             extra.insert("album_de".into(), json!(format!("{} - {}", a.artista, a.album)));
             let p = self.pedir(&PedidoDeBusca {
                 consulta: &consulta,
-                tipo: Tipo::Faixa,
+                tipo: Tipo::Album,
                 auto: true,
                 origem,
                 chave_idem: Some(&idem),
                 extra,
                 ..Default::default()
             })?;
+            // na tela, o pedido diz o que é (não o texto cru da busca)
+            let nomes: Vec<&str> = falta.iter().take(3).map(|t| t.titulo.as_str()).collect();
+            let mais = if falta.len() > 3 { format!(" +{}", falta.len() - 3) } else { String::new() };
+            let titulo = format!("Completar: {} – {} (falta {}{mais})", a.artista, a.album, nomes.join(", "));
+            self.pedidos.alterar(&p.id, &Mudar { titulo: Some(titulo), ..Default::default() })?;
             criados.push(p.id);
         }
         Ok(Completar {
@@ -1307,7 +1392,7 @@ impl Esteira {
                 .falhar(&p.id, &format!("a pasta do álbum sumiu: {}", album.display()))?;
             return Ok(None);
         }
-        let numero = p
+        let numero_unico = p
             .laudo
             .get("numero")
             .and_then(Value::as_str)
@@ -1316,10 +1401,17 @@ impl Esteira {
             .next()
             .unwrap_or("")
             .to_owned();
+        let faltam = faltam_de(p);
         let mut colocadas = Vec::new();
         for f in faixas {
             let mut nome = f.file_name().unwrap_or_default().to_string_lossy().into_owned();
-            if let Ok(n) = numero.parse::<u32>()
+            // pedido do álbum inteiro: o número da faixa que este arquivo é
+            let numero = if faltam.is_empty() {
+                numero_unico.clone()
+            } else {
+                melhor_faltante(&faltam, &nome).map(|i| faltam[i].1.clone()).unwrap_or_default()
+            };
+            if let Ok(n) = numero.split('/').next().unwrap_or("").parse::<u32>()
                 && !nome.starts_with(|c: char| c.is_ascii_digit())
             {
                 nome = format!("{n:02} - {nome}");
