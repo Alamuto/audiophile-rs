@@ -213,6 +213,9 @@ pub struct Interface {
     pub reduzir_movimento: String,
     /// Pacote de tema em `temas/<nome>` ao lado da configuração; vazio: o padrão.
     pub pacote: String,
+    /// Tamanho da interface por cima da escala do Windows: `auto` (cresce em telas grandes) ou a
+    /// porcentagem (`90`, `100`, `110`, `125`, `150`).
+    pub tamanho: String,
     /// Seções da Biblioteca escondidas da lateral (`fixados`, `playlists`, `amei`, `albuns`,
     /// `artistas`, `generos`). Até a R7.2 eram as telas da coleção escondidas da lateral; as chaves
     /// que sobram de antes (`faixas`, `pastas`) não fazem nada.
@@ -360,6 +363,7 @@ impl Default for Interface {
             sons: true,
             reduzir_movimento: "sistema".into(),
             pacote: String::new(),
+            tamanho: "auto".into(),
             telas_ocultas: Vec::new(),
             secoes_recolhidas: vec!["albuns".into(), "artistas".into(), "generos".into()],
             fixados: Vec::new(),

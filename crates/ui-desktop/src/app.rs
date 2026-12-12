@@ -623,6 +623,9 @@ pub struct Casca {
     pub descobrir_salvas: std::collections::HashSet<String>,
     /// R7.6: a aba de resultado aberta e a categoria do Explorar
     pub busca_aba: usize,
+    /// histórico da busca, a mais recente primeiro; `buscas_todas` abre a lista inteira
+    pub buscas: Vec<String>,
+    pub buscas_todas: bool,
     pub busca_categoria: Option<crate::buscar_ui::Categoria>,
     pub rolagem_busca: ScrollHandle,
     /// R7.7: as páginas
@@ -805,8 +808,12 @@ impl Casca {
         let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
         let ocultas_cfg: std::collections::HashSet<String> = motor.config().interface.faixas_ocultas.iter().cloned().collect();
         let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar neste artista")));
-        let assinatura_busca = cx.subscribe_in(&busca, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::Change) {
+        let assinatura_busca = cx.subscribe_in(&busca, window, |this: &mut Self, campo, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::PressEnter { .. }) {
+                let q = campo.read(cx).value().to_string();
+                this.lembrar_busca(&q);
+            }
+            if matches!(ev, InputEvent::Change | InputEvent::PressEnter { .. }) {
                 cx.notify();
             }
         });
@@ -1021,6 +1028,8 @@ impl Casca {
             descobrir: Default::default(),
             descobrir_salvas: Default::default(),
             busca_aba: 0,
+            buscas: sessao.buscas.clone(),
+            buscas_todas: false,
             busca_categoria: None,
             rolagem_busca: ScrollHandle::new(),
             artista_aba: 0,
@@ -1702,7 +1711,9 @@ impl Casca {
                 self.fechar_menu();
                 self.capa_cheia = false;
                 if let Some(c) = self.colecao.clone() {
-                    let achar = |t: TipoArtista| c.artistas(t).iter().position(|a| a.nome.eq_ignore_ascii_case(nome));
+                    // sem caixa nem acento ("Vinicius" acha "Vinícius")
+                    let alvo = crate::listas::dobrar_busca(nome.trim());
+                    let achar = |t: TipoArtista| c.artistas(t).iter().position(|a| crate::listas::dobrar_busca(&a.nome) == alvo);
                     let (tipo, i) = match achar(TipoArtista::Album) {
                         Some(i) => (TipoArtista::Album, Some(i)),
                         None => (TipoArtista::Faixa, achar(TipoArtista::Faixa)),
@@ -2099,6 +2110,7 @@ impl Casca {
             y,
         });
         self.listas.pagina_menu = false;
+        self.listas.menu_extras = false;
         self.alvo("menu_ctx", "snappy", 1.0);
     }
 
@@ -2120,6 +2132,7 @@ impl Casca {
             y,
         });
         self.listas.pagina_menu = false;
+        self.listas.menu_extras = false;
         self.alvo("menu_ctx", "snappy", 1.0);
     }
 
@@ -2140,6 +2153,7 @@ impl Casca {
             y,
         });
         self.listas.pagina_menu = false;
+        self.listas.menu_extras = false;
         self.alvo("menu_ctx", "snappy", 1.0);
     }
 
@@ -2331,6 +2345,7 @@ impl Casca {
 
     fn fechar_menu(&mut self) {
         self.listas.pagina_menu = false;
+        self.listas.menu_extras = false;
         self.listas.nova_no_menu = false;
         if self.menu.is_some() {
             self.menu = None;
@@ -2633,6 +2648,7 @@ impl Casca {
                 .map(|a| (a.lugar.tela.chave().to_owned(), a.lugar.playlist.unwrap_or(0)))
                 .collect(),
             aba_ativa: self.abas.ativa,
+            buscas: self.buscas.clone(),
             rolagens: if self.motor.config().vista.lembrar_rolagem {
                 self.rolagens
                     .iter()

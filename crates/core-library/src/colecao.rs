@@ -62,6 +62,10 @@ pub struct Faixa {
     pub album_idx: usize,
     /// texto dobrado (sem acento, minúsculo) de título, artistas e álbum, para o filtro
     pub busca: String,
+    /// Outro arquivo da mesma gravação no mesmo álbum (cópia numa pasta de playlist, por exemplo):
+    /// o índice da que fica. Cópias não entram no álbum, nos artistas nem na lista de faixas;
+    /// continuam nas pastas e nas playlists (retorno R9, itens 11 e 14).
+    pub copia_de: Option<usize>,
 }
 
 impl Faixa {
@@ -306,6 +310,7 @@ impl Colecao {
                     nota: l.nota,
                     album_idx: 0,
                     busca: String::new(),
+                    copia_de: None,
                 }
                 .com_chave(l.chave_album)
             })
@@ -330,8 +335,14 @@ impl Colecao {
             });
             albuns[a].faixas.push(i);
         }
+        let mut copias: Vec<(usize, usize)> = Vec::new();
         for a in &mut albuns {
             a.faixas.sort_by(|&x, &y| ordem_no_disco(&faixas[x], &faixas[y]));
+            let fora = condensar_copias(&faixas, &a.faixas);
+            if !fora.is_empty() {
+                a.faixas.retain(|i| !fora.iter().any(|(c, _)| c == i));
+                copias.extend(fora);
+            }
             let mut artistas_album: Vec<String> = Vec::new();
             let mut artistas_faixa: Vec<String> = Vec::new();
             let mut melhor: Option<&Faixa> = None;
@@ -343,9 +354,7 @@ impl Colecao {
                 a.adicionado = a.adicionado.max(f.adicionada_em);
                 a.tocado_em = a.tocado_em.max(f.tocada_em);
                 a.tocadas += f.tocada_vezes;
-                if a.capa.is_none() {
-                    a.capa = f.capa.clone();
-                }
+
                 if f.disco > 0 {
                     discos.insert(f.disco);
                 }
@@ -377,6 +386,19 @@ impl Colecao {
                 a.qualidade = m.qualidade();
                 a.hi_res = m.bits > 16 || m.taxa > 48_000;
             }
+            // a capa da maioria: numa coletânea cada faixa traz a do seu disco de origem, e a primeira
+            // que aparecesse virava a da coletânea (retorno R9, item 12: Tom Waits na "Test Speakers")
+            let mut capas: HashMap<&str, usize> = HashMap::new();
+            for &i in &a.faixas {
+                if let Some(c) = faixas[i].capa.as_deref() {
+                    *capas.entry(c).or_default() += 1;
+                }
+            }
+            a.capa = capas
+                .into_iter()
+                .max_by_key(|&(c, n)| (n, std::cmp::Reverse(c)))
+                .filter(|&(_, n)| n * 2 > a.faixas.len() || a.faixas.len() <= 2)
+                .map(|(c, _)| c.to_owned());
             a.discos = discos.len().max(1) as u32;
             a.chave_titulo = dobrar(&a.titulo);
             a.chave_artista = dobrar(&a.artista);
@@ -386,6 +408,10 @@ impl Colecao {
             for &i in &a.faixas {
                 faixas[i].album_idx = ai;
             }
+        }
+        for (c, fica) in copias {
+            faixas[c].copia_de = Some(fica);
+            faixas[c].album_idx = faixas[fica].album_idx;
         }
         for f in &mut faixas {
             f.busca = dobrar(&format!(
@@ -524,6 +550,7 @@ impl Colecao {
             filtro,
             self.busca_aproximada,
         );
+        v.retain(|&i| self.faixas[i].copia_de.is_none());
         let f = &self.faixas;
         let al = &self.albuns;
         let desempate = |x: usize, y: usize| {
@@ -634,10 +661,52 @@ fn desconhecido_por_ultimo(a: &str, b: &str, desconhecido: &str) -> Ordering {
 
 /// Agrupa faixas por nomes (artistas ou gêneros), sem diferenciar maiúsculas. O nome mostrado é a
 /// primeira grafia vista. Faixas sem nome entram no grupo "desconhecido", que fica por último.
+/// Cópias da mesma gravação dentro de um álbum: mesmo título (sem caixa nem acento), mesmo disco e
+/// duração a menos de 2 s. Fica a de melhor qualidade; no empate, a que está na pasta com mais faixas
+/// do álbum (a pasta do disco, não a de uma playlist). Devolve (cópia, a que fica).
+fn condensar_copias(faixas: &[Faixa], do_album: &[usize]) -> Vec<(usize, usize)> {
+    let pasta = |i: usize| {
+        let c = &faixas[i].caminho;
+        c.rfind(['/', '\\']).map_or("", |p| &c[..p]).to_owned()
+    };
+    let mut na_pasta: HashMap<String, usize> = HashMap::new();
+    for &i in do_album {
+        *na_pasta.entry(pasta(i)).or_default() += 1;
+    }
+    let mut grupos: Vec<Vec<usize>> = Vec::new();
+    let mut por_titulo: HashMap<(String, u32), Vec<usize>> = HashMap::new();
+    for &i in do_album {
+        let f = &faixas[i];
+        let gs = por_titulo.entry((dobrar(f.titulo_ou_arquivo()), f.disco)).or_default();
+        match gs.iter().find(|&&g| faixas[grupos[g][0]].duracao_ms.abs_diff(f.duracao_ms) <= 2000) {
+            Some(&g) => grupos[g].push(i),
+            None => {
+                gs.push(grupos.len());
+                grupos.push(vec![i]);
+            }
+        }
+    }
+    let mut fora = Vec::new();
+    for g in grupos.into_iter().filter(|g| g.len() > 1) {
+        let fica = *g
+            .iter()
+            .max_by_key(|&&i| {
+                let f = &faixas[i];
+                (f.bits, f.taxa, f.kbps, na_pasta.get(&pasta(i)).copied().unwrap_or(0), std::cmp::Reverse(i))
+            })
+            .expect("grupo não vazio");
+        fora.extend(g.into_iter().filter(|&i| i != fica).map(|i| (i, fica)));
+    }
+    fora
+}
+
 fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artista> {
     let mut por_nome: HashMap<String, usize> = HashMap::new();
     let mut grupos: Vec<Artista> = Vec::new();
     for (i, f) in faixas.iter().enumerate() {
+        if f.copia_de.is_some() {
+            continue;
+        }
         let mut v = nomes(f);
         if v.is_empty() {
             v.push(String::new());
@@ -924,6 +993,53 @@ mod testes {
     /// Caminho de teste escrito no estilo do Windows, com o separador da plataforma onde roda.
     fn cp(s: &str) -> String {
         s.replace('\\', std::path::MAIN_SEPARATOR_STR)
+    }
+
+    /// Retorno R9, itens 11 e 14: a mesma faixa na pasta do disco e em duas pastas de playlist vira
+    /// uma só no álbum, no artista e na lista; as cópias continuam nas pastas.
+    #[test]
+    fn copias_da_mesma_faixa_viram_uma() {
+        let l = |id, c: &str, t: &str, n| linha(id, &cp(c), t, &["Thundercat"], &[], "Drunk", 2017, (1, n));
+        let mut linhas = vec![
+            l(1, r"D:\m\flacs\All\137 - Them Changes.flac", "Them Changes", 10),
+            l(2, r"D:\m\flacs\Drunk\10 Them Changes.flac", "Them Changes", 10),
+            l(3, r"D:\m\flacs\Drunk\11 Where I'm Going.flac", "Where I'm Going", 11),
+            l(4, r"D:\m\flacs\1 grama\10 - Them Changes.flac", "them changes", 10),
+        ];
+        linhas[3].duracao_ms = 201_500; // outra codificação, quase a mesma duração
+        let c = Colecao::montar(linhas, &[], &[], &[]);
+        assert_eq!(c.albuns.len(), 1);
+        let a = &c.albuns[0];
+        assert_eq!(a.faixas.len(), 2);
+        // fica a da pasta do disco (mesma qualidade; a pasta tem mais faixas do álbum)
+        let fica = a.faixas.iter().copied().find(|&i| c.faixas[i].titulo == "Them Changes").unwrap();
+        assert!(c.faixas[fica].caminho.contains("Drunk"));
+        assert_eq!(c.faixas_em(ColunaFaixa::Titulo, false, "").len(), 2);
+        assert_eq!(c.artistas(TipoArtista::Faixa)[0].faixas.len(), 2);
+        assert_eq!(c.faixas.iter().filter(|f| f.copia_de == Some(fica)).count(), 2);
+    }
+
+    #[test]
+    fn coletanea_sem_capa_de_uma_faixa_so() {
+        let l = |id, t: &str, a: &str, capa: &str| {
+            let mut x = linha(id, &cp(&format!(r"D:\m\VA\{t}.flac")), t, &[a], &[], "Test Speakers", 2007, (1, id as u32));
+            x.capa = (!capa.is_empty()).then(|| capa.to_owned());
+            x
+        };
+        let c = Colecao::montar(
+            vec![l(1, "Uh Uh", "Thundercat", ""), l(2, "Spoon", "Can", ""), l(3, "Hope", "Tom Waits", "waits.jpg")],
+            &[],
+            &[],
+            &[],
+        );
+        assert_eq!(c.albuns[0].capa, None);
+        let c = Colecao::montar(
+            vec![l(1, "A", "X", "d.jpg"), l(2, "B", "X", "d.jpg"), l(3, "C", "X", "")],
+            &[],
+            &[],
+            &[],
+        );
+        assert_eq!(c.albuns[0].capa.as_deref(), Some("d.jpg"));
     }
 
     fn colecao() -> Colecao {

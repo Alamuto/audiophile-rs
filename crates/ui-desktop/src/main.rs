@@ -61,6 +61,7 @@ mod social_ui;
 mod instancia;
 mod sons;
 mod tokens;
+mod zoom;
 
 use std::borrow::Cow;
 use std::time::Instant;
@@ -195,6 +196,7 @@ fn main() {
         .with_assets(assets::Recursos)
         .run(move |cx: &mut App| {
             gpui_kit::init(cx);
+            zoom::aplicar(&motor.config().interface.tamanho);
             let _ = cx
                 .text_system()
                 .add_fonts(assets::FONTE.iter().map(|f| Cow::Borrowed(*f)).collect());

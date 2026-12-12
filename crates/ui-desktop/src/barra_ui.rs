@@ -77,9 +77,10 @@ impl Casca {
             }
             AcaoBarra::Playlist => {
                 let Some(fi) = self.indice_atual() else { return };
-                let (x, y) = self.canto_da_barra(window, 300.0);
-                self.menu_da_faixa(fi, Vec::new(), x, y - 380.0);
+                let (x, y) = self.perto_do_cursor(window, 300.0);
+                self.menu_da_faixa(fi, Vec::new(), x, y);
                 self.listas.pagina_menu = true;
+                self.listas.menu_extras = false;
             }
             AcaoBarra::Letra => self.letra_flutuante = !self.letra_flutuante,
             AcaoBarra::Mais => self.menu_mais(window),
@@ -111,10 +112,14 @@ impl Casca {
     }
 
     /// Um ponto perto do canto direito da barra, para menus que sobem dela.
-    fn canto_da_barra(&self, window: &Window, largura: f32) -> (f32, f32) {
+    /// Onde abrir um menu de um botão: junto do cursor (o botão que acabou de ser clicado), alinhado
+    /// pela direita. Quem desenha o menu o vira para cima quando não cabe embaixo (retorno R9, item 9:
+    /// antes ele abria num canto fixo, longe do botão quando a barra mudava de layout ou na capa cheia).
+    fn perto_do_cursor(&self, window: &Window, largura: f32) -> (f32, f32) {
+        let m = window.mouse_position();
         let tam = window.viewport_size();
-        let x = (f32::from(tam.width) - largura - 24.0).max(8.0);
-        (x, f32::from(tam.height) - 96.0)
+        let x = (f32::from(m.x) - largura + 20.0).clamp(8.0, (f32::from(tam.width) - largura - 8.0).max(8.0));
+        (x, f32::from(m.y) - 14.0)
     }
 
     /// R7.10: o menu ⋯ da faixa atual, na ordem do dicionário (seção 4), a mesma da folha de ações do
@@ -163,18 +168,16 @@ impl Casca {
         itens.push(ItemSuspenso::novo("picture-in-picture-2", tr!("Miniplayer"), Acao::AlternarMini));
         itens.push(ItemSuspenso::novo("folder-open", tr!("Mostrar na pasta"), Acao::MostrarNaPasta(caminho)));
         let largura = 260.0;
-        let (x, y) = self.canto_da_barra(window, largura);
-        let n = itens.len() as f32;
-        self.abrir_suspenso(itens, x, y - 44.0 * n, largura);
+        let (x, y) = self.perto_do_cursor(window, largura);
+        self.abrir_suspenso(itens, x, y, largura);
     }
 
     /// R7.10: o submenu do timer para dormir, no mesmo canto da barra.
     pub fn menu_dormir(&mut self, window: &Window) {
         let itens = self.itens_dormir();
         let largura = 240.0;
-        let (x, y) = self.canto_da_barra(window, largura);
-        let n = itens.len() as f32;
-        self.abrir_suspenso(itens, x, y - 44.0 * n, largura);
+        let (x, y) = self.perto_do_cursor(window, largura);
+        self.abrir_suspenso(itens, x, y, largura);
     }
 
     /// Liga a rádio: o que vem depois da faixa atual dá lugar às parecidas.

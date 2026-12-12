@@ -21,6 +21,8 @@ members = [
     "proofs/slsk-busca",
     "proofs/iroh-transfer",
 ]
+# cópias de terceiros com remendo (vendor/*/ZOOM.md etc.): não são do workspace (nem clippy nem testes)
+exclude = ["vendor"]
 
 [workspace.package]
 version = "0.0.1"
@@ -48,3 +50,8 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+# Retorno R9, item 20: cópia do gpui-pre-windows com um zoom da interface por cima do DPI do Windows
+# (vendor/gpui-pre-windows/ZOOM.md diz o que mudou; o resto é o original, Apache-2.0).
+[patch.crates-io]
+gpui-pre-windows = { path = "vendor/gpui-pre-windows" }

@@ -30,6 +30,12 @@ pub enum Pedido {
 /// Tentativas sem resultado voltam depois de 30 dias.
 const DE_NOVO: i64 = 30 * 24 * 3600;
 
+/// "pt" e "pt-BR" são o mesmo idioma para o resumo da Wikipédia.
+fn mesmo_idioma(a: &str, b: &str) -> bool {
+    let base = |s: &str| s.split(['-', '_']).next().unwrap_or(s).to_ascii_lowercase();
+    base(a) == base(b)
+}
+
 /// Nomes que não são de um artista.
 const NAO_ARTISTAS: &[&str] = &[
     "variousartists",
@@ -403,8 +409,14 @@ impl Fundo {
             return Resultado::Nada;
         }
         self.vistos.insert(format!("artista:{chave}"));
+        let idioma = self.motor.config().interface.idioma;
         if let Ok(Some(a)) = self.motor.com_banco(|b| b.artista_info(&chave))
-            && (a.achou || a.quando > agora_s() - DE_NOVO)
+            && if a.achou {
+                // o resumo noutro idioma (a interface mudou) é buscado de novo, no máximo uma vez por dia
+                a.bio.is_empty() || mesmo_idioma(&a.bio_idioma, &idioma) || a.quando > agora_s() - 24 * 3600
+            } else {
+                a.quando > agora_s() - DE_NOVO
+            }
         {
             return Resultado::Feito;
         }
@@ -442,11 +454,9 @@ impl Fundo {
                     info.imagem_credito = arq.clone();
                 }
             }
-            let tentativas = [("pt", ent.wiki_pt.as_deref()), ("en", ent.wiki_en.as_deref())];
-            for (idioma, titulo) in tentativas {
-                if let Some(t) = titulo
-                    && let Some(r) = core_meta::wikidata::resumo(idioma, t)?
-                {
+            // retorno R9, item 13: o idioma da interface primeiro (antes era sempre o português)
+            for (idioma, t) in ent.ordem_resumo(&self.motor.config().interface.idioma) {
+                if let Some(r) = core_meta::wikidata::resumo(&idioma, &t)? {
                     info.bio = r.texto;
                     info.bio_url = r.url;
                     info.bio_idioma = r.idioma;

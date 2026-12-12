@@ -81,6 +81,8 @@ pub enum AcaoLista {
     },
     /// o menu de contexto mostra a lista "Adicionar à playlist"
     PaginaDoMenu(bool),
+    /// retorno R9, item 10: a página "Mais opções" do menu de contexto
+    ExtrasDoMenu(bool),
     /// R7.10: "+ Nova playlist" vira um campo dentro do menu (digita e cria, sem sair dele)
     NovaNoMenu,
     CriarNoMenu,
@@ -265,6 +267,8 @@ pub struct Listas {
     pub suspenso_fechando: bool,
     /// o menu de contexto está na página "Adicionar à playlist"
     pub pagina_menu: bool,
+    /// o menu de contexto está na página "Mais opções"
+    pub menu_extras: bool,
     pub por_caminho: HashMap<String, usize>,
     /// linha recém-chegada (pisca no acento) e quando
     pub destaque: Option<(i64, Instant)>,
@@ -829,6 +833,7 @@ impl Casca {
     pub(crate) fn fechar_menu_ctx(&mut self) {
         self.menu = None;
         self.listas.pagina_menu = false;
+        self.listas.menu_extras = false;
         self.listas.nova_no_menu = false;
         self.alvo("menu_ctx", "snappy", 0.0);
     }
@@ -1095,6 +1100,12 @@ impl Casca {
                     }
                     Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
+            }
+            AcaoLista::ExtrasDoMenu(p) => {
+                self.listas.menu_extras = *p;
+                self.mola("menu_pagina", || crate::mola::Mola::de("snappy", 0.0))
+                    .saltar_para(0.0);
+                self.alvo("menu_pagina", "snappy", 1.0);
             }
             AcaoLista::PaginaDoMenu(p) => {
                 self.listas.pagina_menu = *p;

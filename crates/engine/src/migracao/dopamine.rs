@@ -380,6 +380,9 @@ fn importar_playlist(
         .map(|s| s.to_string_lossy().into_owned())
         .or(r.nome.clone())
         .unwrap_or_else(|| i18n::tr!("Playlist importada").into());
+    if a.banco.playlist_igual(&nome, &r.caminhos).map_err(|e| e.to_string())?.is_some() {
+        return Ok((r.caminhos.len(), r.faltando));
+    }
     let id = a.banco.criar_playlist(&nome, pasta, "").map_err(|e| e.to_string())?;
     a.banco.definir_faixas_da_playlist(id, &r.caminhos).map_err(|e| e.to_string())?;
     Ok((r.caminhos.len(), r.faltando))

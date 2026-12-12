@@ -454,6 +454,8 @@ pub enum AcaoConfig {
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
     Acento(String),
     TamanhoTexto(f32),
+    /// Retorno R9, item 20: `auto` ou a porcentagem.
+    TamanhoInterface(String),
     /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
     MenuIdioma,
     Idioma(String),
@@ -500,6 +502,16 @@ pub const AMOSTRAS: [(&str, &str); 8] = [
 ];
 
 /// Tamanhos do texto da interface.
+/// Tamanho da interface: o rótulo e o valor gravado (`auto` ou a porcentagem).
+pub const ZOOMS: [(&str, &str); 6] = [
+    (tr_chave!("Automático"), "auto"),
+    ("90%", "90"),
+    ("100%", "100"),
+    ("110%", "110"),
+    ("125%", "125"),
+    ("150%", "150"),
+];
+
 pub const TAMANHOS: [(&str, f32); 4] = [(tr_chave!("Menor"), 0.9), (tr_chave!("Normal"), 1.0), (tr_chave!("Maior"), 1.1), (tr_chave!("Grande"), 1.2)];
 
 /// O nome de um idioma para os menus: no próprio idioma; `sistema` diz qual o sistema escolheu.
@@ -922,6 +934,10 @@ impl Casca {
                 self.tocar_som(Som::Chegou);
                 // tudo o que se desenha relê o idioma; recarregar também refaz o que ficou guardado
                 self.recarregar_visual(window, cx);
+            }
+            AcaoConfig::TamanhoInterface(k) => {
+                let _ = self.motor.mudar_config(|c| c.interface.tamanho = k.clone());
+                crate::zoom::reaplicar(k, self.hwnd);
             }
             AcaoConfig::TamanhoTexto(k) => {
                 let k = *k;

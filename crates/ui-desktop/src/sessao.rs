@@ -32,6 +32,8 @@ pub struct Sessao {
     pub abas: Vec<(String, i64)>,
     /// a aba ativa (índice contando as três fixas)
     pub aba_ativa: usize,
+    /// buscas feitas, a mais recente primeiro (retorno R9, item 6)
+    pub buscas: Vec<String>,
 }
 
 pub fn arquivo(dados: &Path) -> PathBuf {
@@ -79,6 +81,7 @@ mod testes {
             rolagens: [("albuns".to_string(), 1234.5)].into(),
             abas: vec![("soulseek".into(), 0), ("playlists".into(), 7)],
             aba_ativa: 4,
+            buscas: vec!["toxicity".into()],
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

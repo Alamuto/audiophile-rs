@@ -51,6 +51,9 @@ impl Casca {
             0,
             p,
         ));
+        if !self.buscas.is_empty() {
+            corpo = corpo.child(Self::entrar(self.buscas_recentes(v, cx), 0, p));
+        }
         let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
         let gw = (util - 16.0 * (gcols as f32 - 1.0)) / gcols as f32;
         let agora = crate::listas::agora_s();
@@ -332,6 +335,84 @@ impl Casca {
             })
             .collect();
         self.abas_sublinhadas("bus_aba", abas, aba, |i| Acao::Busca(AcaoBusca::Aba(i)), v, cx)
+    }
+
+    /// Retorno R9, item 6: as 3 últimas buscas numa linha discreta; "Ver tudo" abre o histórico inteiro.
+    fn buscas_recentes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let todas = self.buscas_todas;
+        let n = self.buscas.len();
+        let mostrar: Vec<String> = self.buscas.iter().take(if todas { n } else { 3 }).cloned().collect();
+        let link = |me: &mut Self, id: &'static str, rotulo: &'static str, acao: AcaoBusca, cx: &mut Context<Self>| {
+            let hk = format!("h_{id}");
+            let h = me.v(&hk, 0.0);
+            tipo(div(), t().tipo.callout)
+                .id(id)
+                .flex_none()
+                .cursor_pointer()
+                .font_weight(peso(600.0))
+                .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
+                .child(rotulo)
+                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(acao.clone()), w, cx)))
+        };
+        let mut itens = div().flex().flex_wrap().gap(px(8.0)).flex_1().min_w_0();
+        for (i, q) in mostrar.into_iter().enumerate() {
+            let hk = format!("h_bus_rec{i}");
+            let h = self.v(&hk, 0.0);
+            let esquecer = self.mini_botao(
+                ("bus_rec_x", i),
+                "x",
+                tr!("Tirar do histórico"),
+                false,
+                v,
+                cx,
+                Acao::Busca(AcaoBusca::Esquecer(q.clone())),
+            );
+            let alvo = q.clone();
+            itens = itens.child(
+                tipo(div(), t().tipo.callout)
+                    .id(("bus_rec", i))
+                    .h(px(32.0))
+                    .pl(px(12.0))
+                    .pr(px(2.0))
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .cursor_pointer()
+                    .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.06 * h)))
+                    .border_1()
+                    .border_color(v.borda())
+                    .text_color(v.fraco())
+                    .child(ico("history", 13.0, v.tenue()))
+                    .child(div().max_w(px(260.0)).truncate().child(q))
+                    .child(esquecer)
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.executar(&Acao::Busca(AcaoBusca::Recente(alvo.clone())), w, cx)
+                    })),
+            );
+        }
+        let mut fim = div().flex().items_center().gap(px(16.0)).flex_none().h(px(32.0));
+        if todas {
+            fim = fim
+                .child(link(self, "bus_hist_limpar", tr!("Limpar histórico"), AcaoBusca::LimparHistorico, cx))
+                .child(link(self, "bus_hist_menos", tr!("Mostrar menos"), AcaoBusca::HistoricoInteiro(false), cx));
+        } else if n > 3 {
+            fim = fim.child(link(self, "bus_hist_tudo", tr!("Ver todo o histórico"), AcaoBusca::HistoricoInteiro(true), cx));
+        }
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(10.0))
+            .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!("Buscas recentes")))
+            .child(div().flex().items_start().gap(px(16.0)).child(itens).child(fim))
     }
 
     /// Uma seção da aba Tudo, com "Ver tudo" que abre a aba dela.

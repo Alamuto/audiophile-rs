@@ -29,6 +29,8 @@ const ADIANTE_S: f64 = 0.5;
 const PEDACO: usize = 2048;
 /// Rampa de pausa e retomada.
 const RAMPA_MS: u32 = 12;
+/// Pausa mais longa que isto solta a saída e reabre ao voltar.
+const PAUSA_LONGA: Duration = Duration::from_secs(5 * 60);
 /// Antes disto, "anterior" volta para a faixa anterior; depois, reinicia a atual.
 const ANTERIOR_REINICIA_S: f64 = 3.0;
 /// Sons da interface: a música abaixa 9 dB por baixo deles (design system, seção 7).
@@ -1188,6 +1190,11 @@ fn saida(n: &Nucleo) {
     let mut ultimo_aviso = Instant::now();
     let mut saida_avisada: Option<InfoSaida> = None;
     let mut pausado_no_driver = false;
+    // desde quando o driver está parado: pausa longa solta a saída e reabre ao voltar (retorno R9, item 2:
+    // depois de horas, o Windows pode ter trocado ou adormecido o aparelho e a espera estourava)
+    let mut parado_desde = Instant::now();
+    // falhas seguidas da saída: a primeira só reabre, sem aviso
+    let mut falhas_saida = 0u32;
     let mut estava_abaixada = false;
 
     while !n.sair.load(Ordering::SeqCst) {
@@ -1235,6 +1242,7 @@ fn saida(n: &Nucleo) {
             {
                 let _ = d.parar();
                 pausado_no_driver = true;
+                parado_desde = Instant::now();
             }
             let c = n.ctrl.lock().unwrap();
             let _ = n.acordar_saida.wait_timeout(c, Duration::from_millis(50)).unwrap();
@@ -1328,8 +1336,13 @@ fn saida(n: &Nucleo) {
             continue;
         };
         if pausado_no_driver {
-            let _ = d.iniciar();
             pausado_no_driver = false;
+            if parado_desde.elapsed() > PAUSA_LONGA {
+                dev = None;
+                reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+                continue;
+            }
+            let _ = d.iniciar();
         }
         if eqg != eq.ganhos() {
             eq.definir(eqg);
@@ -1351,10 +1364,13 @@ fn saida(n: &Nucleo) {
         let quadros = match d.esperar_espaco() {
             Ok(q) => q,
             Err(e) => {
-                n.avisar(EventoAudio::Erro {
-                    caminho: None,
-                    mensagem: e.to_string(),
-                });
+                falhas_saida += 1;
+                if falhas_saida >= 2 {
+                    n.avisar(EventoAudio::Erro {
+                        caminho: None,
+                        mensagem: e.to_string(),
+                    });
+                }
                 dev = None;
                 reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
                 std::thread::sleep(Duration::from_millis(200));
@@ -1458,13 +1474,18 @@ fn saida(n: &Nucleo) {
         let intacta = faixa.as_ref().is_some_and(|x| x.intacta);
         let bitperfect = f.exclusivo && intacta && !eq.ativo() && rampa.parada_em(1.0);
         if let Err(e) = d.escrever(&bloco, !bitperfect) {
-            n.avisar(EventoAudio::Erro {
-                caminho: None,
-                mensagem: e.to_string(),
-            });
+            falhas_saida += 1;
+            if falhas_saida >= 2 {
+                n.avisar(EventoAudio::Erro {
+                    caminho: None,
+                    mensagem: e.to_string(),
+                });
+            }
             dev = None;
+            reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
             continue;
         }
+        falhas_saida = 0;
 
         // avisos
         if let Some(Tocando { em, inicio, info, .. }) = &faixa {

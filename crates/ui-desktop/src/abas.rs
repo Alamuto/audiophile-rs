@@ -190,6 +190,12 @@ impl Abas {
         }
         self.ativa = i;
         self.sem_historico = true;
+        // retorno R9, item 5: a Busca não guarda onde parou (como num navegador); volta sempre ao começo
+        let a = &mut self.lista[i];
+        if a.fixa == Some(Tela::Buscar) {
+            a.atras.clear();
+            a.lugar = Lugar::de(Tela::Buscar);
+        }
         Efeito::Ir(self.lista[i].lugar)
     }
 
@@ -312,6 +318,15 @@ impl Casca {
     }
 
     pub fn executar_aba(&mut self, a: &AcaoAba, window: &mut Window, cx: &mut Context<Self>) {
+        let antes = self.tela;
+        self.executar_aba_(a, window, cx);
+        // retorno R9, item 5: entrar na Busca é começar uma busca nova (a anterior vai para o histórico)
+        if self.tela == Tela::Buscar && antes != Tela::Buscar {
+            self.busca_nova(window, cx);
+        }
+    }
+
+    fn executar_aba_(&mut self, a: &AcaoAba, window: &mut Window, cx: &mut Context<Self>) {
         let ef = match a {
             AcaoAba::Ativar(i) => self.abas.ativar(*i),
             AcaoAba::Fechar(i) => self.abas.fechar(*i),
@@ -486,6 +501,17 @@ mod testes {
         assert!(a.atual().atras.is_empty());
         assert_eq!(a.fechar(0), Efeito::Nada);
         assert_eq!(a.lista.len(), 3);
+    }
+
+    #[test]
+    fn busca_volta_sempre_ao_comeco() {
+        let mut a = Abas::default();
+        let b = FIXAS.iter().position(|f| *f == Tela::Buscar).unwrap();
+        a.ativar(b);
+        a.seguir(album(7), false);
+        a.ativar(0);
+        assert_eq!(a.ativar(b), Efeito::Ir(Lugar::de(Tela::Buscar)));
+        assert!(a.atual().atras.is_empty());
     }
 
     #[test]

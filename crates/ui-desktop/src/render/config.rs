@@ -1001,6 +1001,28 @@ impl Casca {
             v,
             cx,
         );
+        // retorno R9, item 20: a interface inteira, por cima da escala do Windows
+        let zoom_atual = self.motor.config().interface.tamanho.clone();
+        let i_zoom = crate::config_ui::ZOOMS.iter().position(|(_, k)| *k == zoom_atual).unwrap_or(0);
+        let op_zoom: Vec<(&'static str, &'static str)> =
+            crate::config_ui::ZOOMS.iter().map(|(n, _)| ("", *n)).collect();
+        let ac_zoom = crate::config_ui::ZOOMS
+            .iter()
+            .map(|(_, k)| c(AcaoConfig::TamanhoInterface((*k).to_owned())))
+            .collect();
+        let seg_zoom = self.segmentos("tam_ui", &op_zoom, i_zoom, 80.0, ac_zoom, v, cx).into_any_element();
+        let zoom_agora = (crate::zoom::fator(&zoom_atual, crate::zoom::largura_da_tela()) * 100.0).round();
+        let dica_zoom = trf!("Tudo cresce junto, por cima da escala do Windows · agora {a0}%", a0 = zoom_agora);
+        let tamanho_ui = self.linha_cfg(
+            "cfg_tam_ui",
+            "maximize-2",
+            tr!("Tamanho da interface"),
+            &dica_zoom,
+            Some(seg_zoom),
+            None,
+            v,
+            cx,
+        );
         let sel_idioma = self.seletor(
             "cfg_idioma_sel",
             crate::config_ui::nome_idioma(&self.motor.config().interface.idioma),
@@ -1041,7 +1063,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Tema"),
-                linhas: vec![tema, cor, destaque, tamanho, mov, barra_win],
+                linhas: vec![tema, cor, destaque, tamanho_ui, tamanho, mov, barra_win],
             },
             Bloco {
                 titulo: tr!("Barra de reprodução"),

@@ -289,6 +289,37 @@ impl Casca {
         }
     }
 
+    /// Texto de célula que leva a algum lugar (artista, álbum). Só o texto é clicável (o resto da
+    /// célula continua sendo a linha) e o clique não chega à linha (retorno R9, item 8).
+    pub(super) fn celula_link(
+        &mut self,
+        id: (&'static str, usize),
+        s: String,
+        cor: Hsla,
+        acao: Option<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let caixa = tipo(div(), t().tipo.callout).flex_1().min_w_0().flex().text_color(cor);
+        let Some(acao) = acao else {
+            return caixa.child(div().min_w_0().truncate().child(s));
+        };
+        let realce = v.texto();
+        caixa.child(
+            div()
+                .id(id)
+                .min_w_0()
+                .truncate()
+                .cursor_pointer()
+                .hover(move |st| st.text_color(realce))
+                .child(s)
+                .on_click(cx.listener(move |me, _, w, cx| {
+                    cx.stop_propagation();
+                    me.executar(&acao, w, cx);
+                })),
+        )
+    }
+
     /// Botão de texto. `primario`: fundo no acento.
     #[allow(
         clippy::too_many_arguments,
@@ -1215,6 +1246,7 @@ impl Casca {
             div()
                 .id("letra_flutuante")
                 .absolute()
+                .occlude()
                 .right(px(20.0))
                 .bottom(px(ALTURA_BARRA + 12.0 - 10.0 * (1.0 - a)))
                 .w(px(380.0))
@@ -2009,8 +2041,10 @@ impl Render for Casca {
                     return;
                 }
                 let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
-                if k.key == "escape" || (k.modifiers.alt && k.key == "left") {
-                    if digitando {
+                // qualquer campo de texto (busca, nomes, padrões, mensagens...): o teclado é dele
+                let campo = digitando_agora(me, w, cx);
+                if k.key == "escape" || (k.modifiers.alt && k.key == "left" && !campo) {
+                    if digitando || campo {
                         w.focus(&me.foco, cx);
                     } else {
                         me.voltar_completo(w, cx);
@@ -2031,6 +2065,11 @@ impl Render for Casca {
                         me.mover_cursor("down");
                         cx.notify();
                     }
+                    return;
+                }
+                // retorno R9, item 4: num campo, nenhuma tecla vira atalho do player (Espaço, letras, setas,
+                // Enter, Ctrl ←/→ de pular palavra, Ctrl S/R/L/Q/M...). Só a paleta e as Configurações
+                if campo && !(ctrl && matches!(k.key.as_str(), "k" | ",")) {
                     return;
                 }
                 if !ctrl && !k.modifiers.alt {
@@ -2054,10 +2093,6 @@ impl Render for Casca {
                         cx.notify();
                         return;
                     }
-                }
-                // num campo de texto, as teclas sem Ctrl são do campo (Espaço não toca/pausa)
-                if !ctrl && !k.modifiers.alt && digitando_agora(me, w, cx) {
-                    return;
                 }
                 let acao = match (ctrl, k.key.as_str()) {
                     (true, "k") => {

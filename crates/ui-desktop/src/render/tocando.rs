@@ -116,7 +116,12 @@ impl Casca {
             cx,
             Acao::AlternarMini,
         );
-        let artista_principal = a.artistas.split(['\u{1f}', ';']).next().unwrap_or("").to_owned();
+        // o campo vem delimitado (";Thundercat;"): o primeiro pedaço do split era vazio e o clique não
+        // achava o artista (retorno R9, item 7)
+        let artista_principal = core_library::delimitado::de_delimitado(&a.artistas)
+            .into_iter()
+            .find(|n| !n.trim().is_empty())
+            .unwrap_or_default();
         let h_art = self.v("h_art_toc", 0.0);
         let artista = tipo(div(), t().tipo.headline)
             .id("toc_artista")
@@ -780,6 +785,8 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.callout)
                             .id("seguir_letra")
+                            // o clique não atravessa para a linha de trás (que buscaria o trecho dela)
+                            .occlude()
                             .h(px(34.0))
                             .px(px(14.0))
                             .rounded_full()
@@ -1341,10 +1348,12 @@ impl Casca {
         let k = self.v("menu_ctx", 0.0).clamp(0.0, 1.0);
         let m = self.menu.clone()?;
         const W: f32 = 264.0;
-        const ITEM: f32 = 34.0;
+        const ITEM: f32 = 32.0;
         let caminhos = self.caminhos_de_ids(&m.ids);
         let pagina = self.listas.pagina_menu;
-        let kp = if pagina {
+        // retorno R9, item 10: o menu mostra o que se usa sempre; o resto fica em "Mais opções ›"
+        let extras_aberto = !pagina && self.listas.menu_extras;
+        let kp = if pagina || extras_aberto {
             self.v("menu_pagina", 1.0).clamp(0.0, 1.0)
         } else {
             1.0
@@ -1416,6 +1425,7 @@ impl Casca {
             let fis: Vec<usize> = m.ids.iter().filter_map(|id| self.por_id.get(id).copied()).collect();
             let uma = m.ids.len() == 1;
             let item = |icone: &'static str, rotulo: String, acao: Acao| (icone, rotulo, acao, true, false, false);
+            let mut extras: Vec<(&'static str, String, Acao, bool, bool, bool)> = Vec::new();
             if !caminhos.is_empty() {
                 itens.push((
                     "list-plus",
@@ -1428,7 +1438,7 @@ impl Casca {
             }
             if !fis.is_empty() && fis.len() == m.ids.len() {
                 let salvas = self.id_salvos().is_some() && caminhos.iter().all(|c| self.descobrir_salvas.contains(c));
-                itens.push(item(
+                extras.push(item(
                     if salvas { "bookmark-check" } else { "bookmark" },
                     if salvas { tr!("Salva em Salvos").into() } else { tr!("Salvar").into() },
                     Acao::Pagina(AcaoPagina::Salvar(fis.clone())),
@@ -1437,12 +1447,12 @@ impl Casca {
             itens.push(item("list-start", tr!("Tocar a seguir").into(), Acao::TocarEmSeguida(m.ids.clone())));
             itens.push(item("list-end", tr!("Adicionar à fila").into(), Acao::AdicionarAFila(m.ids.clone())));
             if !caminhos.is_empty() {
-                itens.push(item("smartphone", tr!("Mandar para o celular").into(), Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone()))));
+                extras.push(item("smartphone", tr!("Mandar para o celular").into(), Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone()))));
             }
             if uma && let Some(&fi) = fis.first() {
-                itens.push(item("radio-tower", tr!("Começar rádio").into(), Acao::Pagina(AcaoPagina::Radio(fi))));
+                extras.push(item("radio-tower", tr!("Começar rádio").into(), Acao::Pagina(AcaoPagina::Radio(fi))));
             }
-            itens.push((
+            extras.push((
                 "timer",
                 self.rotulo_dormir(),
                 Acao::MenuDormir,
@@ -1452,7 +1462,7 @@ impl Casca {
             ));
             if uma && let Some(c) = m.caminho.clone() {
                 let oculta = self.oculta(&c);
-                itens.push(item(
+                extras.push(item(
                     if oculta { "eye" } else { "eye-off" },
                     if oculta { tr!("Mostrar a faixa de novo").into() } else { tr!("Ocultar faixa").into() },
                     Acao::Pagina(AcaoPagina::Ocultar(c)),
@@ -1461,29 +1471,48 @@ impl Casca {
                     Some(a) => format!("{} — {a}", m.titulo),
                     None => m.titulo.clone(),
                 };
-                itens.push(item("share-2", tr!("Compartilhar").into(), Acao::Copiar(texto)));
+                extras.push(item("share-2", tr!("Compartilhar").into(), Acao::Copiar(texto)));
             }
+            // "Ir para…" some quando já se está na página (o álbum aberto, o artista aberto)
+            let album_aberto = match (self.detalhe.as_ref(), self.colecao.as_ref()) {
+                (Some(crate::app::Detalhe::Album(ai)), Some(_)) => Some(*ai),
+                _ => None,
+            };
+            let artista_aberto = match (self.detalhe.as_ref(), self.colecao.as_ref()) {
+                (Some(crate::app::Detalhe::Artista(t, i)), Some(c)) => c.artistas(*t).get(*i).map(|a| a.nome.clone()),
+                _ => None,
+            };
             if let Some(id) = m.faixa {
-                itens.push(item("disc-3", tr!("Ir para o álbum").into(), Acao::AbrirAlbumDaFaixa(id)));
+                let mesmo = self
+                    .por_id
+                    .get(&id)
+                    .zip(self.colecao.as_ref())
+                    .is_some_and(|(&fi, c)| Some(c.faixas[fi].album_idx) == album_aberto);
+                if !mesmo {
+                    itens.push(item("disc-3", tr!("Ir para o álbum").into(), Acao::AbrirAlbumDaFaixa(id)));
+                }
             }
-            if let Some(a) = m.artista.clone().filter(|a| !a.is_empty()) {
+            if let Some(a) = m.artista.clone().filter(|a| !a.is_empty())
+                && !artista_aberto.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(&a))
+            {
                 itens.push(item("user-round", tr!("Ir para o artista").into(), Acao::AbrirArtistaDoNome(a)));
             }
             if uma && let Some(&fi) = fis.first() {
-                itens.push(item("file-music", tr!("Créditos").into(), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+                extras.push(item("file-music", tr!("Créditos").into(), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
             }
             // o que é só do computador, num grupo à parte
-            let mut primeiro = true;
-            let mut ir =
-                |icone, rotulo: &str, acao: Acao, itens: &mut Vec<(&'static str, String, Acao, bool, bool, bool)>| {
-                    itens.push((icone, rotulo.to_owned(), acao, true, primeiro, false));
-                    primeiro = false;
-                };
             if !m.posicoes.is_empty() {
-                ir("circle-minus", tr!("Tirar desta playlist"), Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())), &mut itens);
+                itens.push((
+                    "circle-minus",
+                    tr!("Tirar desta playlist").into(),
+                    Acao::Lista(AcaoLista::RemoverPosicoes(m.posicoes.clone())),
+                    true,
+                    true,
+                    false,
+                ));
             }
             if let Some(c) = m.caminho.clone() {
-                ir("folder-search", tr!("Mostrar na pasta"), Acao::MostrarNaPasta(c), &mut itens);
+                extras.push(("folder-search", tr!("Mostrar na pasta").into(), Acao::MostrarNaPasta(c), true, true, false));
             }
             // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
             let mut albuns: Vec<usize> = Vec::new();
@@ -1507,8 +1536,8 @@ impl Casca {
                     )
                 };
                 // um grupo à parte (com separador), como o da playlist
-                itens.push(("download", completar, Acao::CompletarAlbuns(albuns.clone()), true, true, false));
-                itens.push(("sparkles", melhorar, Acao::VersaoMelhor(albuns), true, false, false));
+                extras.push(("download", completar, Acao::CompletarAlbuns(albuns.clone()), true, true, false));
+                extras.push(("sparkles", melhorar, Acao::VersaoMelhor(albuns), true, false, false));
             }
             if let Some(a) = m
                 .artista
@@ -1516,12 +1545,24 @@ impl Casca {
                 .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case(core_library::colecao::varios_artistas()))
             {
                 let rotulo = trf!("Álbuns que faltam de {a}", a = a);
-                ir("disc-3", &rotulo, Acao::AlbunsQueFaltam(a), &mut itens);
+                extras.push(("disc-3", rotulo, Acao::AlbunsQueFaltam(a), true, false, false));
+            }
+            if extras_aberto {
+                itens = extras;
+            } else if !extras.is_empty() {
+                itens.push((
+                    "ellipsis",
+                    tr!("Mais opções").into(),
+                    Acao::Lista(AcaoLista::ExtrasDoMenu(true)),
+                    false,
+                    true,
+                    true,
+                ));
             }
         }
 
         // avaliação: a nota comum (0 se diferem) e "amei" se todas são amadas
-        let avaliacao = (!pagina && !caminhos.is_empty()).then(|| {
+        let avaliacao = (!pagina && !extras_aberto && !caminhos.is_empty()).then(|| {
             let notas: Vec<(u32, bool)> = caminhos.iter().map(|c| self.avaliacao_de(c)).collect();
             let nota = if notas.iter().all(|x| x.0 == notas[0].0) {
                 notas[0].0
@@ -1545,8 +1586,13 @@ impl Casca {
         } else {
             m.y
         };
-        let cabeca: AnyElement = if pagina {
+        let cabeca: AnyElement = if pagina || extras_aberto {
             let h = self.v("hm_voltar", 0.0);
+            let voltar = if pagina {
+                Acao::Lista(AcaoLista::PaginaDoMenu(false))
+            } else {
+                Acao::Lista(AcaoLista::ExtrasDoMenu(false))
+            };
             tipo(div(), t().tipo.callout)
                 .id("menu_voltar")
                 .h(px(32.0))
@@ -1560,13 +1606,13 @@ impl Casca {
                 .cursor_pointer()
                 .font_weight(peso(600.0))
                 .child(ico("chevron-left", 16.0, v.fraco()))
-                .child(tr!("Adicionar à playlist"))
+                .child(if pagina { tr!("Adicionar à playlist") } else { tr!("Mais opções") })
                 .on_hover(cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("hm_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(|me, _, w, cx| {
-                    me.executar(&Acao::Lista(AcaoLista::PaginaDoMenu(false)), w, cx);
+                .on_click(cx.listener(move |me, _, w, cx| {
+                    me.executar(&voltar, w, cx);
                 }))
                 .into_any_element()
         } else {
@@ -1666,7 +1712,7 @@ impl Casca {
             .flex()
             .flex_col()
             .opacity(kp)
-            .ml(px(if pagina { 10.0 * (1.0 - kp) } else { 0.0 }));
+            .ml(px(if pagina || extras_aberto { 10.0 * (1.0 - kp) } else { 0.0 }));
         for (i, (icone, rotulo, acao, fecha, sep, seta)) in itens.into_iter().enumerate() {
             if sep && i > 0 {
                 lista = lista.child(
@@ -1677,11 +1723,11 @@ impl Casca {
                         .bg(hsla(com_alfa(v.p.outline, 0.6))),
                 );
             }
-            let chave = format!("hm{}{i}", if pagina { "p" } else { "" });
+            let chave = format!("hm{}{i}", if pagina { "p" } else if extras_aberto { "x" } else { "" });
             let h = self.v(&chave, 0.0);
             lista = lista.child(
                 tipo(div(), t().tipo.callout)
-                    .id(("menu_item", i + if pagina { 1000 } else { 0 }))
+                    .id(("menu_item", i + if pagina { 1000 } else if extras_aberto { 2000 } else { 0 }))
                     .com_papel(Role::MenuItem, rotulo.clone())
                     .h(px(ITEM))
                     .flex_none()

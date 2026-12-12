@@ -223,6 +223,11 @@ impl Rampa {
 
     /// Vai até `alvo` em `quadros` quadros.
     pub fn ir(&mut self, alvo: f32, quadros: usize) {
+        // o mesmo alvo de novo não recomeça a rampa: chamada a cada bloco, recomeçar fazia a descida
+        // virar uma curva que nunca chegava (a pausa jogava fora ~0,5 s de música; retorno R9, item 1)
+        if alvo == self.alvo && quadros > 0 {
+            return;
+        }
         self.alvo = alvo;
         self.passo = (alvo - self.atual) / quadros.max(1) as f32;
         if quadros == 0 {
@@ -434,6 +439,20 @@ mod testes {
         assert!(v.windows(2).all(|w| w[0] >= w[1] && w[0] - w[1] < 0.011));
         assert_eq!(v[150], 0.0);
         assert!(r.parada_em(0.0));
+    }
+
+    /// O player chama `ir` a cada bloco; a rampa tem de chegar no tempo pedido mesmo assim.
+    #[test]
+    fn rampa_chamada_a_cada_bloco_chega_no_tempo() {
+        let mut r = Rampa::new(1.0);
+        let mut blocos = 0;
+        while !r.parada_em(0.0) && blocos < 100 {
+            r.ir(0.0, 576);
+            let mut v = vec![1.0; 480];
+            r.processar(&mut v, 1);
+            blocos += 1;
+        }
+        assert_eq!(blocos, 2, "12 ms de rampa em blocos de 10 ms");
     }
 
     #[test]

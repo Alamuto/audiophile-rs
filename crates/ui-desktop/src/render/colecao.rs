@@ -1976,14 +1976,6 @@ impl Casca {
                 .child(formatar_num(pos as u64 + 1))
                 .into_any_element()
         };
-        let texto = |s: String, cor: Hsla| {
-            tipo(div(), t().tipo.callout)
-                .flex_1()
-                .min_w_0()
-                .truncate()
-                .text_color(cor)
-                .child(s)
-        };
         div()
             .id(("tf", fi))
             .w_full()
@@ -2053,8 +2045,19 @@ impl Casca {
                             }
                         };
                         match chave {
-                            "artista" => texto(f.artistas_texto(), v.fraco()).into_any_element(),
-                            "album" => texto(al.titulo.clone(), v.fraco()).into_any_element(),
+                            "artista" => self
+                                .celula_link(
+                                    ("tf_art", pos),
+                                    f.artistas_texto(),
+                                    v.fraco(),
+                                    f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())),
+                                    v,
+                                    cx,
+                                )
+                                .into_any_element(),
+                            "album" => self
+                                .celula_link(("tf_alb", pos), al.titulo.clone(), v.fraco(), Some(Acao::AbrirAlbum(f.album_idx)), v, cx)
+                                .into_any_element(),
                             "ano" => fixo(if f.ano > 0 { f.ano.to_string() } else { "–".into() }).into_any_element(),
                             "qualidade" => fixo(f.qualidade()).into_any_element(),
                             "nota" => estrelas

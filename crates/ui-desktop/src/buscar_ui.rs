@@ -115,9 +115,52 @@ pub enum AcaoBusca {
     Categoria(Option<Categoria>),
     /// manda o texto da busca para o Soulseek e abre a tela dele
     Soulseek,
+    /// busca de novo um item do histórico
+    Recente(String),
+    /// tira um item do histórico
+    Esquecer(String),
+    /// mostra (ou esconde) o histórico inteiro
+    HistoricoInteiro(bool),
+    LimparHistorico,
+}
+
+/// Quantas buscas o histórico guarda (a tela vazia mostra só as 3 últimas).
+const HISTORICO_MAX: usize = 50;
+
+/// Põe `q` no topo do histórico, sem repetir (caixa e acento não contam).
+pub fn lembrar(historico: &mut Vec<String>, q: &str) -> bool {
+    let q = q.trim();
+    if q.chars().count() < 2 {
+        return false;
+    }
+    let chave = crate::listas::dobrar_busca(q);
+    historico.retain(|h| crate::listas::dobrar_busca(h) != chave);
+    historico.insert(0, q.to_owned());
+    historico.truncate(HISTORICO_MAX);
+    true
 }
 
 impl Casca {
+    pub fn lembrar_busca(&mut self, q: &str) {
+        if lembrar(&mut self.buscas, q) {
+            self.sessao_mudou = true;
+        }
+    }
+
+    /// Busca limpa e com o cursor no campo; o que estava escrito vai para o histórico.
+    pub fn busca_nova(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let q = self.busca.read(cx).value().to_string();
+        self.lembrar_busca(&q);
+        self.busca.update(cx, |s, cx| {
+            s.set_value("", window, cx);
+            s.focus(window, cx);
+        });
+        self.busca_aba = 0;
+        self.busca_categoria = None;
+        self.buscas_todas = false;
+        self.rolagem_busca.set_offset(Default::default());
+    }
+
     pub fn executar_busca(&mut self, a: &AcaoBusca, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoBusca::Aba(i) => {
@@ -133,8 +176,28 @@ impl Casca {
                 if q.is_empty() {
                     return;
                 }
+                self.lembrar_busca(&q);
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
                 self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(q), window, cx);
+            }
+            AcaoBusca::Recente(q) => {
+                self.lembrar_busca(q);
+                self.busca.update(cx, |s, cx| {
+                    s.set_value(q.clone(), window, cx);
+                    s.focus(window, cx);
+                });
+                self.busca_aba = 0;
+                self.rolagem_busca.set_offset(Default::default());
+            }
+            AcaoBusca::Esquecer(q) => {
+                self.buscas.retain(|h| h != q);
+                self.sessao_mudou = true;
+            }
+            AcaoBusca::HistoricoInteiro(b) => self.buscas_todas = *b,
+            AcaoBusca::LimparHistorico => {
+                self.buscas.clear();
+                self.buscas_todas = false;
+                self.sessao_mudou = true;
             }
         }
         cx.notify();
@@ -156,5 +219,20 @@ mod testes {
         let l = vec![(1, "Músicas de Verão".to_owned()), (2, "Trabalho".to_owned())];
         assert_eq!(playlists_que_casam(&l, "verao"), vec![1]);
         assert_eq!(playlists_que_casam(&l, "TRAB"), vec![2]);
+    }
+
+    #[test]
+    fn historico_sem_repetir_e_o_mais_novo_primeiro() {
+        let mut h = Vec::new();
+        assert!(lembrar(&mut h, "toxicity"));
+        assert!(lembrar(&mut h, "Radiohead"));
+        assert!(lembrar(&mut h, "  Toxicity "));
+        assert!(!lembrar(&mut h, " a "));
+        assert_eq!(h, vec!["Toxicity", "Radiohead"]);
+        for i in 0..60 {
+            lembrar(&mut h, &format!("busca {i}"));
+        }
+        assert_eq!(h.len(), HISTORICO_MAX);
+        assert_eq!(h[0], "busca 59");
     }
 }

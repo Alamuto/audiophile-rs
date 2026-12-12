@@ -821,6 +821,35 @@ impl Banco {
     }
 
     /// Cria uma playlist (com `regras` não vazio, uma lista inteligente) e devolve o id.
+    /// Uma playlist comum com o mesmo nome (sem caixa nem acento) e exatamente estas faixas, na ordem.
+    /// Importar de novo o mesmo arquivo cai nela em vez de criar outra (retorno R9, item 11).
+    pub fn playlist_igual(&self, nome: &str, caminhos: &[String]) -> Res<Option<i64>> {
+        let chave = dobrar(nome.trim());
+        for p in self.playlists()? {
+            if p.regras.is_empty() && dobrar(p.nome.trim()) == chave && self.faixas_da_playlist(p.id)? == caminhos {
+                return Ok(Some(p.id));
+            }
+        }
+        Ok(None)
+    }
+
+    /// Grupos de playlists comuns repetidas (mesmo nome e mesmas faixas): a primeira criada de cada
+    /// grupo e as que sobram.
+    pub fn playlists_repetidas(&self) -> Res<Vec<(i64, Vec<i64>)>> {
+        let mut vistas: Vec<(String, Vec<String>, i64, Vec<i64>)> = Vec::new();
+        let mut ps = self.playlists()?;
+        ps.sort_by_key(|p| (p.criada, p.id));
+        for p in ps.into_iter().filter(|p| p.regras.is_empty()) {
+            let chave = dobrar(p.nome.trim());
+            let faixas = self.faixas_da_playlist(p.id)?;
+            match vistas.iter_mut().find(|(n, f, _, _)| *n == chave && *f == faixas) {
+                Some(v) => v.3.push(p.id),
+                None => vistas.push((chave, faixas, p.id, Vec::new())),
+            }
+        }
+        Ok(vistas.into_iter().filter(|v| !v.3.is_empty()).map(|v| (v.2, v.3)).collect())
+    }
+
     pub fn criar_playlist(&self, nome: &str, pasta: Option<i64>, regras: &str) -> Res<i64> {
         let agora = agora_s();
         self.conn.execute(
@@ -1114,6 +1143,21 @@ mod testes {
         assert_eq!(chave("pasta", "D:\\m\\b\\01.flac"), ";D:\\m\\b;");
         // modo desconhecido cai no padrão
         assert_eq!(chave("??", "D:\\m\\a\\01.flac"), ";OK Computer;;radiohead;");
+    }
+
+    #[test]
+    fn playlists_repetidas_achadas() {
+        let (mut b, _) = banco_com_tres();
+        let c = |s: &str| vec![s.to_owned(), "D:\\m\\b\\01.flac".to_owned()];
+        let a = b.criar_playlist("Rumours 1", None, "").unwrap();
+        b.definir_faixas_da_playlist(a, &c("D:\\m\\a\\01.flac")).unwrap();
+        let x = b.criar_playlist("rumours 1", None, "").unwrap();
+        b.definir_faixas_da_playlist(x, &c("D:\\m\\a\\01.flac")).unwrap();
+        // mesmo nome, faixas diferentes: não é repetida
+        let y = b.criar_playlist("Rumours 1", None, "").unwrap();
+        b.definir_faixas_da_playlist(y, &c("D:\\m\\c\\01.flac")).unwrap();
+        assert_eq!(b.playlist_igual("RUMOURS 1", &c("D:\\m\\a\\01.flac")).unwrap(), Some(a));
+        assert_eq!(b.playlists_repetidas().unwrap(), vec![(a, vec![x])]);
     }
 
     #[test]

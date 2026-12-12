@@ -1767,6 +1767,9 @@ impl Casca {
         let faixa = it.fi.and_then(|fi| c.as_ref().map(|c| (fi, &c.faixas[fi])));
         let esta = faixa.is_some_and(|(_, f)| self.atual.as_ref().is_some_and(|a| a.id == f.id));
         let tocando = esta && self.inst.estado == Estado::Tocando;
+        // aonde levam o artista e o álbum da linha (retorno R9, item 8)
+        let ir_artista = faixa.and_then(|(_, f)| f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())));
+        let ir_album = faixa.map(|(_, f)| Acao::AbrirAlbum(f.album_idx));
         let (titulo, artista, album, capa_h, dur, nota) = match faixa {
             Some((_, f)) => (
                 f.titulo_ou_arquivo().to_owned(),
@@ -1906,20 +1909,20 @@ impl Casca {
                             .child(titulo.clone()),
                     )
                     .child(
-                        tipo(div(), t().tipo.caption)
-                            .truncate()
-                            .text_color(if presente { v.fraco() } else { hsla(t().tom_aviso) })
-                            .child(artista),
+                        self.celula_link(
+                            ("pl_art", pos),
+                            artista,
+                            if presente { v.fraco() } else { hsla(t().tom_aviso) },
+                            ir_artista,
+                            v,
+                            cx,
+                        )
+                        .text_size(px(t().tipo.caption.tamanho)),
                     ),
             )
             .child(
-                tipo(div(), t().tipo.callout)
-                    .flex_1()
-                    .min_w_0()
-                    .truncate()
-                    .text_color(v.fraco())
-                    .opacity(if presente { 1.0 } else { 0.6 })
-                    .child(album),
+                self.celula_link(("pl_alb", pos), album, v.fraco(), ir_album, v, cx)
+                    .opacity(if presente { 1.0 } else { 0.6 }),
             )
             .child(estrelas)
             .child(

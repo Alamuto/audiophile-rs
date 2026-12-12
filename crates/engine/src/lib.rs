@@ -617,6 +617,11 @@ impl Motor {
             .or_else(|| origem.file_stem().map(|s| s.to_string_lossy().into_owned()))
             .unwrap_or_else(|| "Playlist importada".into());
         let mut b = self.banco();
+        // o mesmo arquivo importado de novo não cria outra igual (retorno R9, item 11)
+        if let Some(id) = b.playlist_igual(&nome, &r.caminhos)? {
+            info!(origem = %origem.display(), id, "playlist já importada");
+            return Ok((id, r));
+        }
         let id = b.criar_playlist(&nome, pasta, "")?;
         b.definir_faixas_da_playlist(id, &r.caminhos)?;
         info!(origem = %origem.display(), achadas = r.caminhos.len(), faltando = r.faltando.len(), "playlist importada");
@@ -625,6 +630,21 @@ impl Motor {
 
     pub fn buscar(&self, consulta: &str, limite: usize) -> Res<Vec<core_store::Achado>> {
         Ok(self.banco().buscar(consulta, limite)?)
+    }
+
+    /// Apaga as playlists comuns repetidas (mesmo nome e mesmas faixas), ficando a mais antiga de cada
+    /// grupo. Devolve quantas saíram.
+    pub fn juntar_playlists_repetidas(&self) -> Res<usize> {
+        let b = self.banco();
+        let mut n = 0;
+        for (_, sobra) in b.playlists_repetidas()? {
+            for id in sobra {
+                b.apagar_playlist(id)?;
+                n += 1;
+            }
+        }
+        info!(n, "playlists repetidas juntadas");
+        Ok(n)
     }
 
     pub fn contagens(&self) -> Res<core_store::Contagens> {
