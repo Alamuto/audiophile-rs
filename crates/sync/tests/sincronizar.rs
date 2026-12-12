@@ -36,7 +36,13 @@ impl Hub for PcFalso {
                     },
                     i64::MAX / 2,
                 );
-                let m = manifesto::montar(albuns, extras, adiados, |_, _| true, |a| manifesto::hash_arquivo(&a.abs).ok());
+                let mut m = manifesto::montar(albuns, extras, adiados, |_, _| true, |a| manifesto::hash_arquivo(&a.abs).ok());
+                // o PC de verdade lê artista e álbum das tags; aqui, da pasta "Artista/Álbum"
+                for al in &mut m.albuns {
+                    if let Some((ar, nome)) = al.pasta.split_once('/') {
+                        al.chave = manifesto::chave_aproximada(ar, nome);
+                    }
+                }
                 *self.servidos.lock().unwrap() = m
                     .arquivos()
                     .map(|x| (x.hash.clone(), (self.prontos.join(&x.caminho), x.tamanho)))
@@ -334,4 +340,63 @@ async fn album_sendo_regravado_nao_sai_do_celular() {
     assert_eq!((r.baixados, r.versionados), (1, 1), "{r:?}");
     assert_eq!(std::fs::read(&angel).unwrap(), audio(7, 500_000));
     c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn album_que_o_aparelho_ja_tem_por_outro_caminho_nao_vem() {
+    let c = cena("alheio").await;
+    // o aparelho já tinha o Mezzanine noutra pasta, noutra conversão (veio do app antigo)
+    escrever(&c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/a.mp3"), b"x");
+    escrever(&c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/b.mp3"), b"y");
+    let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine (Remastered)"), 2usize)]);
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!(r.ja_no_aparelho, 1);
+    assert!(!c.celular.join("Massive Attack/Mezzanine/01 Angel.opus").exists());
+    // o resto vem normalmente, e o que já estava fica intocado
+    assert!(c.celular.join("Portishead/Dummy/01 Mysterons.opus").exists());
+    assert!(c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/a.mp3").exists());
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn album_incompleto_no_aparelho_vem_inteiro() {
+    let c = cena("incompleto").await;
+    let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine"), 1usize)]);
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!(r.ja_no_aparelho, 0);
+    assert!(c.celular.join("Massive Attack/Mezzanine/01 Angel.opus").exists());
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn copia_repetida_que_nos_pusemos_sai_para_as_versoes() {
+    let c = cena("repetida").await;
+    c.rodada().await; // a versão de antes da correção mandou o Mezzanine de novo
+    let angel = c.celular.join("Massive Attack/Mezzanine/01 Angel.opus");
+    assert!(angel.exists());
+    let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine"), 2usize)]);
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((r.ja_no_aparelho, r.duplicatas_tiradas), (1, 3));
+    assert!(!angel.exists());
+    assert!(!Indice::ler(&c.celular).arquivos.keys().any(|k| k.starts_with("Massive Attack/")));
+    // guardada nas versões, não apagada
+    let versoes = c.celular.join(TRABALHO).join("versoes");
+    assert!(std::fs::read_dir(&versoes).unwrap().next().is_some());
+    c.fim().await;
+}
+
+#[test]
+fn chave_aproximada_ignora_o_que_nao_identifica_o_disco() {
+    let k = manifesto::chave_aproximada;
+    assert_eq!(k("The Beatles", "Abbey Road (Remastered 2009)"), k("Beatles", "Abbey Road"));
+    assert_eq!(k("AC/DC", "Back in Black"), k("ACDC", "Back In Black [Deluxe]"));
+    assert_eq!(k("Raul Seixas", "Gitâ"), k("raul seixas", "Gita"));
+    assert_ne!(k("Radiohead", "OK Computer"), k("Radiohead", "Kid A"));
+    assert_eq!(k("Qualquer", ""), "");
 }

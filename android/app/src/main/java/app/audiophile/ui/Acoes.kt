@@ -144,8 +144,9 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
+                lista += Acao(Icones.monitor, tr("Receber o álbum completo do PC")) { pc.receberAlbum(al.artista, al.titulo) }
                 lista += Acao(Icones.sparkles, tr("Pedir versão melhor ao PC")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
-                lista += Acao(Icones.download, tr("Pedir as faixas que faltam")) { pc.biblioteca("completar", al.artista, al.titulo) }
+                lista += Acao(Icones.download, tr("Baixar as faixas que faltam (Soulseek)")) { pc.biblioteca("completar", al.artista, al.titulo) }
             }
         }
         is Alvo.Artista -> {

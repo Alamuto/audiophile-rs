@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: インストールが完了しませんでした
+t-e43a5103 = インストールが完了しませんでした
+
+# pt: falhou o download
+# tr: ダウンロードに失敗しました
+t-ae5a2aaf = ダウンロードに失敗しました
+
+# pt: instalação cancelada
+# tr: インストールをキャンセルしました
+t-1abbda4a = インストールをキャンセルしました
+
+# pt: o Android recusou a instalação
+# tr: Android がインストールを拒否しました
+t-668ee399 = Android がインストールを拒否しました
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: ダウンロードしたファイルが一致しません（SHA-256）
+t-4d11de51 = ダウンロードしたファイルが一致しません（SHA-256）
+
+# pt: o lançamento não traz o SHA-256
+# tr: リリースに SHA-256 がありません
+t-0df84d4a = リリースに SHA-256 がありません
+
+# pt: sem conexão
+# tr: 接続なし
+t-c3c74428 = 接続なし
+
 # pt: Não deu: {message}
 # tr: できませんでした: {message}
 t-bc1a1d3f = できませんでした: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = PCにリクエスト: { $album }のより良いバージョン
 # tr: PCにリクエスト: {rotulo}
 t-548d1ef4 = PCにリクエスト: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: {album} を PC からまるごと受信中（{n}）
+t-0b276fe2 = { $album } を PC からまるごと受信中（{ $n }）
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 接続なし: PCが戻ったら送信されます
 t-02016940 = 接続なし: PCが戻ったら送信されます
+
+# pt: {album} não está na coleção do PC
+# tr: {album} は PC のコレクションにありません
+t-ee71234a = { $album } は PC のコレクションにありません
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: 待機中の{size}件のリクエストをPCに送信しました
@@ -360,6 +396,10 @@ t-a30bbff8 = 「{ $nome }」を削除しますか?
 # tr: 曲はライブラリに残ります。プレイリストだけが削除されます。
 t-dba5aa4b = 曲はライブラリに残ります。プレイリストだけが削除されます。
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: 足りないトラックをダウンロード（Soulseek）
+t-6d9ac1ec = 足りないトラックをダウンロード（Soulseek）
+
 # pt: Baixar versão melhor
 # tr: より良いバージョンをダウンロード
 t-0697826a = より良いバージョンをダウンロード
@@ -408,10 +448,6 @@ t-d2202261 = PCとペアリング
 # tr: 足りない分をPCにリクエスト
 t-7071b1f4 = 足りない分をPCにリクエスト
 
-# pt: Pedir as faixas que faltam
-# tr: 足りない曲をリクエスト
-t-fbe70f47 = 足りない曲をリクエスト
-
 # pt: Pedir versão melhor ao PC
 # tr: より良いバージョンをPCにリクエスト
 t-5bf0b3ce = より良いバージョンをPCにリクエスト
@@ -419,6 +455,10 @@ t-5bf0b3ce = より良いバージョンをPCにリクエスト
 # pt: Playlist apagada
 # tr: プレイリストを削除しました
 t-d1701e08 = プレイリストを削除しました
+
+# pt: Receber o álbum completo do PC
+# tr: アルバム全体を PC から受け取る
+t-8758b1db = アルバム全体を PC から受け取る
 
 # pt: Renomeada
 # tr: 名前を変更しました
@@ -487,6 +527,38 @@ t-c7991823 = プレイリストに追加
 # pt: Tirar das amadas
 # tr: お気に入りから外す
 t-780974fa = お気に入りから外す
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Audiophile の GitHub からダウンロードし、確認して上書きインストール
+t-0a4d2b2d = Audiophile の GitHub からダウンロードし、確認して上書きインストール
+
+# pt: Baixando {v}… {p}%
+# tr: {v} をダウンロード中… {p}%
+t-7c4a7216 = { $v } をダウンロード中… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: 確認しました。Android がインストールを確認します。
+t-d0976282 = 確認しました。Android がインストールを確認します。
+
+# pt: Instalada: {v}
+# tr: インストール済み: {v}
+t-7ac7368e = インストール済み: { $v }
+
+# pt: Não deu: {m}
+# tr: できませんでした: {m}
+t-ae03b45b = できませんでした: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Audiophile の GitHub（PC 版と同じ場所）を確認します。
+t-aec4bea9 = Audiophile の GitHub（PC 版と同じ場所）を確認します。
+
+# pt: Versão {v} disponível.
+# tr: バージョン {v} があります。
+t-06482b20 = バージョン { $v } があります。
+
+# pt: Você está na versão mais nova.
+# tr: 最新バージョンです。
+t-4d4d54b8 = 最新バージョンです。
 
 # pt: Adicionados
 # tr: 追加順
@@ -632,6 +704,10 @@ t-f379e0de = アルバムやアーティストから再生するとき、再生�
 # tr: リストから再生するとき、再生するのは…
 t-cd2e825e = リストから再生するとき、再生するのは…
 
+# pt: Aparência e idioma
+# tr: 外観と言語
+t-a9944fef = 外観と言語
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: ドットで始まるファイルとフォルダー
 t-80a5b8fc = ドットで始まるファイルとフォルダー
@@ -643,6 +719,10 @@ t-c41aa71b = 曲にだけ参加しているアーティストはアーティス�
 # pt: As playlists daqui aparecem no PC
 # tr: ここのプレイリストをPCに表示します
 t-3d092e92 = ここのプレイリストをPCに表示します
+
+# pt: Atualizações
+# tr: アップデート
+t-1a47f822 = アップデート
 
 # pt: Biblioteca
 # tr: ライブラリ
@@ -660,10 +740,6 @@ t-52060d99 = 控えめなクリック音(−26 dB)。Bit-perfectではミュー�
 # tr: 有線、Bluetooth、USB
 t-08c010d0 = 有線、Bluetooth、USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: 再生回数とお気に入りは同期で送られます(PC側のデータと統合されます)
-t-8d9af6c4 = 再生回数とお気に入りは同期で送られます(PC側のデータと統合されます)
-
 # pt: Cor de destaque
 # tr: アクセントカラー
 t-fb9c5a0a = アクセントカラー
@@ -679,6 +755,10 @@ t-bef3eebc = 着信音、アラーム、録音、オーディオブックを除�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3秒経過後は「前へ」で曲の先頭に戻ります
 t-7778783a = 3秒経過後は「前へ」で曲の先頭に戻ります
+
+# pt: Estatísticas junto com o PC
+# tr: PC と統計を共有
+t-e88d8dfa = PC と統計を共有
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: バックアップから統計、プレイリスト、設定を取り込みます
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: クラッシュが記録されています
 t-43cf4006 = クラッシュが記録されています
 
-# pt: Interface
-# tr: インターフェース
-t-7d000dd0 = インターフェース
+# pt: Idioma e toque
+# tr: 言語とタッチ
+t-24a71b8b = 言語とタッチ
 
 # pt: Ler tudo de novo
 # tr: すべて再スキャン
@@ -735,10 +815,6 @@ t-52bb8c96 = ライセンス
 # pt: Mais tocadas primeiro
 # tr: 再生回数の多い順
 t-416ca59d = 再生回数の多い順
-
-# pt: Mandar estatísticas ao PC
-# tr: 統計をPCに送信
-t-710d36c1 = 統計をPCに送信
 
 # pt: Mandar o relatório
 # tr: レポートを送信
@@ -759,6 +835,10 @@ t-ca8780e3 = 追加または削除された音楽が自動でコレクション�
 # pt: Na ordem do disco
 # tr: ディスク順
 t-f395e454 = ディスク順
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: 同期時にここの統計を PC へ送り、PC で再生したものをここに加えます
+t-126c5174 = 同期時にここの統計を PC へ送り、PC で再生したものをここに加えます
 
 # pt: Nas capas e nos cartões
 # tr: ジャケットとカード上
@@ -784,9 +864,9 @@ t-964caa46 = 中にあるものはコレクションから除外されます
 # tr: デフォルト( ; / feat. & )
 t-88479987 = デフォルト( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: PC と同期
+t-3343ca0a = PC と同期
 
 # pt: Para a direita
 # tr: 右へ
@@ -799,6 +879,10 @@ t-bd7e9662 = 左へ
 # pt: Pareamento e sincronização
 # tr: ペアリングと同期
 t-9bbecc99 = ペアリングと同期
+
+# pt: Pasta Música do aparelho
+# tr: 端末の「音楽」フォルダ
+t-e5ac3a5f = 端末の「音楽」フォルダ
 
 # pt: Pastas com música
 # tr: 音楽フォルダー
@@ -819,6 +903,10 @@ t-4da6b58e = 年別
 # pt: Procurando música nova
 # tr: 新しい音楽を探しています
 t-665c8a5c = 新しい音楽を探しています
+
+# pt: Procurar ao abrir
+# tr: 起動時に確認
+t-d9a344ef = 起動時に確認
 
 # pt: Procurar música agora
 # tr: 今すぐ音楽を探す
@@ -876,9 +964,21 @@ t-1030d89f = タップで表示/非表示、矢印で順序を変更
 # tr: 確定、ドラッグ、ドロップ時の短い振動
 t-9405dfed = 確定、ドラッグ、ドロップ時の短い振動
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: 1 日 1 回、Audiophile の GitHub で確認。新しいバージョンがあるときだけ通知
+t-36de9add = 1 日 1 回、Audiophile の GitHub で確認。新しいバージョンがあるときだけ通知
+
+# pt: Versão, diagnóstico e licenças
+# tr: バージョン、診断、ライセンス
+t-b6ec68c7 = バージョン、診断、ライセンス
+
 # pt: Vibração ao tocar
 # tr: 触覚フィードバック
 t-a2a96e11 = 触覚フィードバック
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: 「The Beatles」はBの項目に入ります
@@ -928,9 +1028,9 @@ t-d31d4863 = 曲、アルバム、アーティストを長押しして「プレ�
 # tr: アルバム{ano}
 t-1b59a9fd = アルバム{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  。同期時にPCへ送られます。
-t-412ff0dc = {""} 。同期時にPCへ送られます。
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  同期時に PC へ送られ、PC で再生したものもここで数えられます。
+t-816e1874 = {""} 同期時に PC へ送られ、PC で再生したものもここで数えられます。
 
 # pt: 4 semanas
 # tr: 4週間
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = PCで選んだアルバムが自動で届きます
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
 t-b817045a = または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: ペアリング中…

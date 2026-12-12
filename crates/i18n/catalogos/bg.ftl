@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: инсталирането не завърши
+t-e43a5103 = инсталирането не завърши
+
+# pt: falhou o download
+# tr: изтеглянето не успя
+t-ae5a2aaf = изтеглянето не успя
+
+# pt: instalação cancelada
+# tr: инсталирането е отменено
+t-1abbda4a = инсталирането е отменено
+
+# pt: o Android recusou a instalação
+# tr: Android отказа инсталирането
+t-668ee399 = Android отказа инсталирането
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: изтегленият файл не съвпада (SHA-256)
+t-4d11de51 = изтегленият файл не съвпада (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: версията няма SHA-256
+t-0df84d4a = версията няма SHA-256
+
+# pt: sem conexão
+# tr: няма връзка
+t-c3c74428 = няма връзка
+
 # pt: Não deu: {message}
 # tr: Не се получи: {message}
 t-bc1a1d3f = Не се получи: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Заявка към PC: по-добра версия на { $album 
 # tr: Заявка към PC: {rotulo}
 t-548d1ef4 = Заявка към PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Получаване на целия {album} от компютъра ({n})
+t-0b276fe2 = Получаване на целия { $album } от компютъра ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Няма връзка: ще се изпрати, когато PC се появи
 t-02016940 = Няма връзка: ще се изпрати, когато PC се появи
+
+# pt: {album} não está na coleção do PC
+# tr: {album} не е в колекцията на компютъра
+t-ee71234a = { $album } не е в колекцията на компютъра
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} заявки от опашката са доставени до PC
@@ -360,6 +396,10 @@ t-a30bbff8 = Да се изтрие ли „{ $nome }“?
 # tr: Песните остават в библиотеката; изчезва само плейлистът.
 t-dba5aa4b = Песните остават в библиотеката; изчезва само плейлистът.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Изтегли липсващите песни (Soulseek)
+t-6d9ac1ec = Изтегли липсващите песни (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Изтегли по-добра версия
 t-0697826a = Изтегли по-добра версия
@@ -408,10 +448,6 @@ t-d2202261 = Сдвояване с PC
 # tr: Поискай от PC онова, което липсва
 t-7071b1f4 = Поискай от PC онова, което липсва
 
-# pt: Pedir as faixas que faltam
-# tr: Поискай липсващите песни
-t-fbe70f47 = Поискай липсващите песни
-
 # pt: Pedir versão melhor ao PC
 # tr: Поискай по-добра версия от PC
 t-5bf0b3ce = Поискай по-добра версия от PC
@@ -419,6 +455,10 @@ t-5bf0b3ce = Поискай по-добра версия от PC
 # pt: Playlist apagada
 # tr: Плейлистът е изтрит
 t-d1701e08 = Плейлистът е изтрит
+
+# pt: Receber o álbum completo do PC
+# tr: Получи целия албум от компютъра
+t-8758b1db = Получи целия албум от компютъра
 
 # pt: Renomeada
 # tr: Преименувано
@@ -487,6 +527,38 @@ t-c7991823 = Добави към плейлист
 # pt: Tirar das amadas
 # tr: Премахни от любими
 t-780974fa = Премахни от любими
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Изтегля от GitHub на Audiophile, проверява и инсталира отгоре
+t-0a4d2b2d = Изтегля от GitHub на Audiophile, проверява и инсталира отгоре
+
+# pt: Baixando {v}… {p}%
+# tr: Изтегляне на {v}… {p}%
+t-7c4a7216 = Изтегляне на { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Проверено. Android ще поиска инсталиране.
+t-d0976282 = Проверено. Android ще поиска инсталиране.
+
+# pt: Instalada: {v}
+# tr: Инсталирана: {v}
+t-7ac7368e = Инсталирана: { $v }
+
+# pt: Não deu: {m}
+# tr: Не стана: {m}
+t-ae03b45b = Не стана: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Търси в GitHub на Audiophile, където са и версиите за компютър.
+t-aec4bea9 = Търси в GitHub на Audiophile, където са и версиите за компютър.
+
+# pt: Versão {v} disponível.
+# tr: Налична е версия {v}.
+t-06482b20 = Налична е версия { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Имате най-новата версия.
+t-4d4d54b8 = Имате най-новата версия.
 
 # pt: Adicionados
 # tr: Добавени
@@ -632,6 +704,10 @@ t-f379e0de = При пускане от албум или изпълнител, 
 # tr: При пускане от списък, пускай…
 t-cd2e825e = При пускане от списък, пускай…
 
+# pt: Aparência e idioma
+# tr: Облик и език
+t-a9944fef = Облик и език
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Файлове и папки, които започват с точка
 t-80a5b8fc = Файлове и папки, които започват с точка
@@ -643,6 +719,10 @@ t-c41aa71b = Изпълнителите, които само гостуват в
 # pt: As playlists daqui aparecem no PC
 # tr: Плейлистите оттук се показват на PC
 t-3d092e92 = Плейлистите оттук се показват на PC
+
+# pt: Atualizações
+# tr: Актуализации
+t-1a47f822 = Актуализации
 
 # pt: Biblioteca
 # tr: Библиотека
@@ -660,10 +740,6 @@ t-52060d99 = Деликатни щраквания (−26 dB); заглушен�
 # tr: Кабелни, Bluetooth или USB
 t-08c010d0 = Кабелни, Bluetooth или USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Броячите и любимите се изпращат при синхронизиране (PC ги слива със своите)
-t-8d9af6c4 = Броячите и любимите се изпращат при синхронизиране (PC ги слива със своите)
-
 # pt: Cor de destaque
 # tr: Акцентен цвят
 t-fb9c5a0a = Акцентен цвят
@@ -679,6 +755,10 @@ t-bef3eebc = Оставя извън колекцията мелодии на з
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: След 3 секунди „предишна“ започва песента отначало
 t-7778783a = След 3 секунди „предишна“ започва песента отначало
+
+# pt: Estatísticas junto com o PC
+# tr: Статистика заедно с компютъра
+t-e88d8dfa = Статистика заедно с компютъра
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Статистика, плейлисти и настройки от неговото резервно копие
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Има записан срив
 t-43cf4006 = Има записан срив
 
-# pt: Interface
-# tr: Интерфейс
-t-7d000dd0 = Интерфейс
+# pt: Idioma e toque
+# tr: Език и докосване
+t-24a71b8b = Език и докосване
 
 # pt: Ler tudo de novo
 # tr: Сканирай всичко отново
@@ -735,10 +815,6 @@ t-52bb8c96 = Лицензи
 # pt: Mais tocadas primeiro
 # tr: Първо най-слушаните
 t-416ca59d = Първо най-слушаните
-
-# pt: Mandar estatísticas ao PC
-# tr: Изпрати статистиката към PC
-t-710d36c1 = Изпрати статистиката към PC
 
 # pt: Mandar o relatório
 # tr: Изпрати отчета
@@ -759,6 +835,10 @@ t-ca8780e3 = Новата или изтритата музика влиза в �
 # pt: Na ordem do disco
 # tr: По реда на диска
 t-f395e454 = По реда на диска
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: При синхронизация тези оттук отиват в компютъра, а свиреното на компютъра се добавя тук
+t-126c5174 = При синхронизация тези оттук отиват в компютъра, а свиреното на компютъра се добавя тук
 
 # pt: Nas capas e nos cartões
 # tr: По кориците и картите
@@ -784,9 +864,9 @@ t-964caa46 = Каквото е в тях, остава извън колекци
 # tr: Стандартните ( ; / feat. & )
 t-88479987 = Стандартните ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Компютър и синхронизация
+t-3343ca0a = Компютър и синхронизация
 
 # pt: Para a direita
 # tr: Надясно
@@ -799,6 +879,10 @@ t-bd7e9662 = Наляво
 # pt: Pareamento e sincronização
 # tr: Сдвояване и синхронизиране
 t-9bbecc99 = Сдвояване и синхронизиране
+
+# pt: Pasta Música do aparelho
+# tr: Папка „Музика“ на устройството
+t-e5ac3a5f = Папка „Музика“ на устройството
 
 # pt: Pastas com música
 # tr: Папки с музика
@@ -819,6 +903,10 @@ t-4da6b58e = По година
 # pt: Procurando música nova
 # tr: Търси се нова музика
 t-665c8a5c = Търси се нова музика
+
+# pt: Procurar ao abrir
+# tr: Проверка при отваряне
+t-d9a344ef = Проверка при отваряне
 
 # pt: Procurar música agora
 # tr: Търси музика сега
@@ -876,9 +964,21 @@ t-1030d89f = Докоснете, за да покажете или скриет�
 # tr: Кратки докосвания при потвърждаване, влачене и пускане
 t-9405dfed = Кратки докосвания при потвърждаване, влачене и пускане
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Веднъж на ден, в GitHub на Audiophile; съобщава само при нова версия
+t-36de9add = Веднъж на ден, в GitHub на Audiophile; съобщава само при нова версия
+
+# pt: Versão, diagnóstico e licenças
+# tr: Версия, диагностика и лицензи
+t-b6ec68c7 = Версия, диагностика и лицензи
+
 # pt: Vibração ao tocar
 # tr: Вибрация при докосване
 t-a2a96e11 = Вибрация при докосване
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: „The Beatles“ е под B
@@ -928,9 +1028,9 @@ t-d31d4863 = Задръжте песен, албум или изпълнител
 # tr: Албум{ano}
 t-1b59a9fd = Албум{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  и отива на PC при синхронизиране.
-t-412ff0dc = {""} и отива на PC при синхронизиране.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  и отива в компютъра при синхронизация; свиреното на компютъра също се брои тук.
+t-816e1874 = {""} и отива в компютъра при синхронизация; свиреното на компютъра също се брои тук.
 
 # pt: 4 semanas
 # tr: 4 седмици
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Албумите, които изберете на PC, присти
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Или докоснете линка на QR кода със системната камера: приложението се отваря вече в режим на сдвояване.
 t-b817045a = Или докоснете линка на QR кода със системната камера: приложението се отваря вече в режим на сдвояване.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Сдвояване…

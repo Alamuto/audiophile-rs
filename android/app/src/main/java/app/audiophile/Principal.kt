@@ -23,6 +23,7 @@ import app.audiophile.ui.Tela
 import app.audiophile.ui.Ui
 import app.audiophile.ui.coresDaCapa
 import com.google.common.util.concurrent.ListenableFuture
+import kotlinx.coroutines.launch
 
 class Principal : ComponentActivity() {
     private val permissao =
@@ -50,6 +51,12 @@ class Principal : ComponentActivity() {
         // a cada abertura fria, uma varredura incremental (só lê o que mudou)
         if (estado.permissao && !tinha) estado.varrer()
         tratar(intent)
+        // 1.0.1: procura atualização ao abrir, no máximo uma vez por dia (silencioso: só aparece se houver)
+        val p0 = estado.prefs
+        if (p0.atualizarAoAbrir && System.currentTimeMillis() - p0.atualizacaoUltimaProcura > 24 * 3_600_000L) {
+            p0.atualizacaoUltimaProcura = System.currentTimeMillis()
+            estado.escopo.launch { Atualizador.procurar(applicationContext, silencioso = true) }
+        }
         setContent {
             val p = estado.prefs
             val escuroSistema = isSystemInDarkTheme()

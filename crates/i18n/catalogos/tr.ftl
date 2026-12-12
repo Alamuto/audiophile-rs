@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: kurulum tamamlanmadı
+t-e43a5103 = kurulum tamamlanmadı
+
+# pt: falhou o download
+# tr: indirme başarısız
+t-ae5a2aaf = indirme başarısız
+
+# pt: instalação cancelada
+# tr: kurulum iptal edildi
+t-1abbda4a = kurulum iptal edildi
+
+# pt: o Android recusou a instalação
+# tr: Android kurulumu reddetti
+t-668ee399 = Android kurulumu reddetti
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: indirilen dosya uyuşmuyor (SHA-256)
+t-4d11de51 = indirilen dosya uyuşmuyor (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: sürümde SHA-256 yok
+t-0df84d4a = sürümde SHA-256 yok
+
+# pt: sem conexão
+# tr: bağlantı yok
+t-c3c74428 = bağlantı yok
+
 # pt: Não deu: {message}
 # tr: Olmadı: {message}
 t-bc1a1d3f = Olmadı: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = PC'ye istek: { $album } için daha iyi sürüm
 # tr: PC'ye istek: {rotulo}
 t-548d1ef4 = PC'ye istek: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: {album} bilgisayardan tamamen alınıyor ({n})
+t-0b276fe2 = { $album } bilgisayardan tamamen alınıyor ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Bağlantı yok: PC dönünce gönderilir
 t-02016940 = Bağlantı yok: PC dönünce gönderilir
+
+# pt: {album} não está na coleção do PC
+# tr: {album} bilgisayarın koleksiyonunda yok
+t-ee71234a = { $album } bilgisayarın koleksiyonunda yok
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Sıradaki {size} istek PC'ye iletildi
@@ -360,6 +396,10 @@ t-a30bbff8 = “{ $nome }” silinsin mi?
 # tr: Parçalar kitaplıkta kalır; yalnızca çalma listesi silinir.
 t-dba5aa4b = Parçalar kitaplıkta kalır; yalnızca çalma listesi silinir.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Eksik parçaları indir (Soulseek)
+t-6d9ac1ec = Eksik parçaları indir (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Daha iyi sürümü indir
 t-0697826a = Daha iyi sürümü indir
@@ -408,10 +448,6 @@ t-d2202261 = PC ile eşleştir
 # tr: Eksik olanları PC'den iste
 t-7071b1f4 = Eksik olanları PC'den iste
 
-# pt: Pedir as faixas que faltam
-# tr: Eksik parçaları iste
-t-fbe70f47 = Eksik parçaları iste
-
 # pt: Pedir versão melhor ao PC
 # tr: PC'den daha iyi sürüm iste
 t-5bf0b3ce = PC'den daha iyi sürüm iste
@@ -419,6 +455,10 @@ t-5bf0b3ce = PC'den daha iyi sürüm iste
 # pt: Playlist apagada
 # tr: Çalma listesi silindi
 t-d1701e08 = Çalma listesi silindi
+
+# pt: Receber o álbum completo do PC
+# tr: Albümün tamamını bilgisayardan al
+t-8758b1db = Albümün tamamını bilgisayardan al
 
 # pt: Renomeada
 # tr: Yeniden adlandırıldı
@@ -487,6 +527,38 @@ t-c7991823 = Çalma listesine ekle
 # pt: Tirar das amadas
 # tr: Beğenilenlerden çıkar
 t-780974fa = Beğenilenlerden çıkar
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Audiophile'ın GitHub'ından indirir, doğrular ve üzerine kurar
+t-0a4d2b2d = Audiophile'ın GitHub'ından indirir, doğrular ve üzerine kurar
+
+# pt: Baixando {v}… {p}%
+# tr: {v} indiriliyor… %{p}
+t-7c4a7216 = { $v } indiriliyor… %{ $p }
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Doğrulandı. Android kurmak için soracak.
+t-d0976282 = Doğrulandı. Android kurmak için soracak.
+
+# pt: Instalada: {v}
+# tr: Kurulu: {v}
+t-7ac7368e = Kurulu: { $v }
+
+# pt: Não deu: {m}
+# tr: Olmadı: {m}
+t-ae03b45b = Olmadı: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Audiophile'ın GitHub'ında arar; bilgisayar sürümleriyle aynı yer.
+t-aec4bea9 = Audiophile'ın GitHub'ında arar; bilgisayar sürümleriyle aynı yer.
+
+# pt: Versão {v} disponível.
+# tr: {v} sürümü mevcut.
+t-06482b20 = { $v } sürümü mevcut.
+
+# pt: Você está na versão mais nova.
+# tr: En yeni sürümdesiniz.
+t-4d4d54b8 = En yeni sürümdesiniz.
 
 # pt: Adicionados
 # tr: Eklenenler
@@ -632,6 +704,10 @@ t-f379e0de = Bir albümden veya sanatçıdan çalarken şunu çal…
 # tr: Bir listeden çalarken şunu çal…
 t-cd2e825e = Bir listeden çalarken şunu çal…
 
+# pt: Aparência e idioma
+# tr: Görünüm ve dil
+t-a9944fef = Görünüm ve dil
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Nokta ile başlayan dosya ve klasörler
 t-80a5b8fc = Nokta ile başlayan dosya ve klasörler
@@ -643,6 +719,10 @@ t-c41aa71b = Yalnızca parçalarda yer alan sanatçılar sanatçı listesinde g�
 # pt: As playlists daqui aparecem no PC
 # tr: Buradaki çalma listeleri PC'de görünür
 t-3d092e92 = Buradaki çalma listeleri PC'de görünür
+
+# pt: Atualizações
+# tr: Güncellemeler
+t-1a47f822 = Güncellemeler
 
 # pt: Biblioteca
 # tr: Kitaplık
@@ -660,10 +740,6 @@ t-52060d99 = Hafif tıklamalar (−26 dB); bit-perfect'te sessiz
 # tr: Kablolu, Bluetooth veya USB
 t-08c010d0 = Kablolu, Bluetooth veya USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Çalma sayıları ve beğeniler eşitlemeyle gider (PC kendi verileriyle birleştirir)
-t-8d9af6c4 = Çalma sayıları ve beğeniler eşitlemeyle gider (PC kendi verileriyle birleştirir)
-
 # pt: Cor de destaque
 # tr: Vurgu rengi
 t-fb9c5a0a = Vurgu rengi
@@ -679,6 +755,10 @@ t-bef3eebc = Zil sesleri, alarmlar, kayıtlar ve sesli kitapları dışarıda b�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3 saniyeden sonra “önceki” parçayı baştan başlatır
 t-7778783a = 3 saniyeden sonra “önceki” parçayı baştan başlatır
+
+# pt: Estatísticas junto com o PC
+# tr: Bilgisayarla ortak istatistikler
+t-e88d8dfa = Bilgisayarla ortak istatistikler
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Yedeğindeki istatistikler, çalma listeleri ve ayarlar
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Kayıtlı bir çökme var
 t-43cf4006 = Kayıtlı bir çökme var
 
-# pt: Interface
-# tr: Arayüz
-t-7d000dd0 = Arayüz
+# pt: Idioma e toque
+# tr: Dil ve dokunma
+t-24a71b8b = Dil ve dokunma
 
 # pt: Ler tudo de novo
 # tr: Her şeyi yeniden tara
@@ -735,10 +815,6 @@ t-52bb8c96 = Lisanslar
 # pt: Mais tocadas primeiro
 # tr: Önce en çok çalınanlar
 t-416ca59d = Önce en çok çalınanlar
-
-# pt: Mandar estatísticas ao PC
-# tr: İstatistikleri PC'ye gönder
-t-710d36c1 = İstatistikleri PC'ye gönder
 
 # pt: Mandar o relatório
 # tr: Raporu gönder
@@ -759,6 +835,10 @@ t-ca8780e3 = Yeni veya silinen müzik koleksiyona kendiliğinden yansır
 # pt: Na ordem do disco
 # tr: Disk sırasıyla
 t-f395e454 = Disk sırasıyla
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Eşitlemede buradakiler bilgisayara gider, bilgisayarda çalınanlar buraya eklenir
+t-126c5174 = Eşitlemede buradakiler bilgisayara gider, bilgisayarda çalınanlar buraya eklenir
 
 # pt: Nas capas e nos cartões
 # tr: Kapaklarda ve kartlarda
@@ -784,9 +864,9 @@ t-964caa46 = İçlerindekiler koleksiyonun dışında kalır
 # tr: Varsayılanlar ( ; / feat. & )
 t-88479987 = Varsayılanlar ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Bilgisayar ve eşitleme
+t-3343ca0a = Bilgisayar ve eşitleme
 
 # pt: Para a direita
 # tr: Sağa
@@ -799,6 +879,10 @@ t-bd7e9662 = Sola
 # pt: Pareamento e sincronização
 # tr: Eşleştirme ve eşitleme
 t-9bbecc99 = Eşleştirme ve eşitleme
+
+# pt: Pasta Música do aparelho
+# tr: Cihazın Müzik klasörü
+t-e5ac3a5f = Cihazın Müzik klasörü
 
 # pt: Pastas com música
 # tr: Müzik klasörleri
@@ -819,6 +903,10 @@ t-4da6b58e = Yıla göre
 # pt: Procurando música nova
 # tr: Yeni müzik aranıyor
 t-665c8a5c = Yeni müzik aranıyor
+
+# pt: Procurar ao abrir
+# tr: Açılışta denetle
+t-d9a344ef = Açılışta denetle
 
 # pt: Procurar música agora
 # tr: Şimdi müzik ara
@@ -876,9 +964,21 @@ t-1030d89f = Göstermek veya gizlemek için dokunun; oklar sırayı değiştirir
 # tr: Onaylarken, sürüklerken ve bırakırken kısa dokunuşlar
 t-9405dfed = Onaylarken, sürüklerken ve bırakırken kısa dokunuşlar
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Günde bir kez, Audiophile'ın GitHub'ında; yalnızca yeni sürüm varsa haber verir
+t-36de9add = Günde bir kez, Audiophile'ın GitHub'ında; yalnızca yeni sürüm varsa haber verir
+
+# pt: Versão, diagnóstico e licenças
+# tr: Sürüm, tanılama ve lisanslar
+t-b6ec68c7 = Sürüm, tanılama ve lisanslar
+
 # pt: Vibração ao tocar
 # tr: Titreşimli geri bildirim
 t-a2a96e11 = Titreşimli geri bildirim
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” B altında yer alır
@@ -928,9 +1028,9 @@ t-d31d4863 = Bir parçaya, albüme veya sanatçıya basılı tutup “Çalma lis
 # tr: Albüm{ano}
 t-1b59a9fd = Albüm{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  ve eşitlemede PC'ye gider.
-t-412ff0dc = {""} ve eşitlemede PC'ye gider.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  ve eşitlemede bilgisayara gider; bilgisayarda çalınanlar da burada sayılır.
+t-816e1874 = {""} ve eşitlemede bilgisayara gider; bilgisayarda çalınanlar da burada sayılır.
 
 # pt: 4 semanas
 # tr: 4 hafta
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = PC'de seçtiğiniz albümler kendiliğinden gelir
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
 t-b817045a = Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Eşleştiriliyor…

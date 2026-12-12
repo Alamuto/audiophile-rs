@@ -14,6 +14,35 @@ use sync::selecao::{self, Contexto, Escolha, Selecao};
 use tracing::warn;
 
 use crate::esteira::Comando;
+
+/// Artista + álbum de cada álbum do manifesto, lidos da primeira faixa (sem a capa) e guardados pelo
+/// hash do arquivo: a segunda rodada não lê nada (retorno 1.0: duplicatas no celular).
+fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
+    use std::sync::{Mutex, OnceLock};
+    static CACHE: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    for al in &mut m.albuns {
+        let Some(a) = al.arquivos.iter().find(|a| {
+            a.caminho
+                .rsplit_once('.')
+                .is_some_and(|(_, e)| manifesto::AUDIO.contains(&e.to_lowercase().as_str()))
+        }) else {
+            continue;
+        };
+        if let Some(c) = cache.lock().ok().and_then(|g| g.get(&a.hash).cloned()) {
+            al.chave = c;
+            continue;
+        }
+        let p = prontos.join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
+        let c = core_library::tags::album_e_artista(&p)
+            .map(|(ar, al)| manifesto::chave_aproximada(&ar, &al))
+            .unwrap_or_default();
+        if let Ok(mut g) = cache.lock() {
+            g.insert(a.hash.clone(), c.clone());
+        }
+        al.chave = c;
+    }
+}
 use crate::{Erro, Motor, Res};
 
 /// Arquivo mexido há menos que isto adia o álbum (o conversor ainda pode estar escrevendo).
@@ -204,6 +233,43 @@ impl Motor {
         selecao::escolher(&tamanhos, &s, &cx)
     }
 
+    /// Acha nos prontos o álbum de `artista` + `album` (pela [`manifesto::chave_aproximada`]: primeiro pelas
+    /// pastas, depois pelas tags) e garante que ele vai para o aparelho. Devolve a pasta e quantas faixas.
+    pub fn receber_album(&self, a: &Aparelho, artista: &str, album: &str) -> Res<Option<(String, usize)>> {
+        let alvo = manifesto::chave_aproximada(artista, album);
+        if alvo.is_empty() {
+            return Ok(None);
+        }
+        let c = self.config();
+        let prontos = c.esteira.prontos.clone();
+        if prontos.as_os_str().is_empty() || !prontos.is_dir() {
+            return Err(Erro::Arquivo("o PC não tem pasta de prontos".into()));
+        }
+        let regras = Regras { ignorar: c.rede.ignorar.clone(), quieto_s: 0, ocupadas: Vec::new() };
+        let (albuns, _, _) = manifesto::listar(&prontos, &regras, agora_s());
+        let e_audio = |r: &str| r.rsplit_once('.').is_some_and(|(_, e)| manifesto::AUDIO.contains(&e.to_lowercase().as_str()));
+        let pela_pasta = albuns.iter().find(|(pasta, _)| {
+            let mut v = pasta.rsplit('/');
+            let alb = v.next().unwrap_or("");
+            let art = v.next().unwrap_or("");
+            manifesto::chave_aproximada(art, alb) == alvo
+        });
+        let achado = pela_pasta.or_else(|| {
+            albuns.iter().find(|(_, arqs)| {
+                arqs.iter().find(|x| e_audio(&x.rel)).is_some_and(|x| {
+                    core_library::tags::album_e_artista(&x.abs).is_some_and(|(ar, al)| manifesto::chave_aproximada(&ar, &al) == alvo)
+                })
+            })
+        });
+        let Some((pasta, arqs)) = achado else { return Ok(None) };
+        let mut s = Selecao::de(&a.selecao);
+        if !s.tudo && !s.albuns.iter().any(|x| x == pasta) {
+            s.albuns.push(pasta.clone());
+            self.aparelho_escolher(&a.id, s)?;
+        }
+        Ok(Some((pasta.clone(), arqs.iter().filter(|x| e_audio(&x.rel)).count())))
+    }
+
     /// O que o aparelho deve ter agora.
     pub fn manifesto_para(&self, a: &Aparelho) -> Res<Manifesto> {
         let c = self.config();
@@ -223,6 +289,7 @@ impl Motor {
         });
         m.fora_por_espaco = escolha.fora_por_espaco;
         m.fora_por_limpeza = escolha.fora_por_limpeza;
+        preencher_chaves(&mut m, &prontos);
         Ok(m)
     }
 

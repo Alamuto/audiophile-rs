@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: sazkirin temam nebû
+t-e43a5103 = sazkirin temam nebû
+
+# pt: falhou o download
+# tr: daxistin bi ser neket
+t-ae5a2aaf = daxistin bi ser neket
+
+# pt: instalação cancelada
+# tr: sazkirin hate betalkirin
+t-1abbda4a = sazkirin hate betalkirin
+
+# pt: o Android recusou a instalação
+# tr: Android sazkirin red kir
+t-668ee399 = Android sazkirin red kir
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: pelê daxistî li hev nayê (SHA-256)
+t-4d11de51 = pelê daxistî li hev nayê (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: di guhertoyê de SHA-256 tune
+t-0df84d4a = di guhertoyê de SHA-256 tune
+
+# pt: sem conexão
+# tr: girêdan tune
+t-c3c74428 = girêdan tune
+
 # pt: Não deu: {message}
 # tr: Nebû: {message}
 t-bc1a1d3f = Nebû: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Daxwaz ji PC re: guhertoyek çêtir a { $album }
 # tr: Daxwaz ji PC re: {rotulo}
 t-548d1ef4 = Daxwaz ji PC re: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: {album} bi tevahî ji PC tê wergirtin ({n})
+t-0b276fe2 = { $album } bi tevahî ji PC tê wergirtin ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Girêdan tune: dema PC vegere tê şandin
 t-02016940 = Girêdan tune: dema PC vegere tê şandin
+
+# pt: {album} não está na coleção do PC
+# tr: {album} ne di berhevoka PC de ye
+t-ee71234a = { $album } ne di berhevoka PC de ye
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} daxwaza di rêzê de gihîştin PC
@@ -360,6 +396,10 @@ t-a30bbff8 = “{ $nome }” jê bibe?
 # tr: Stran di pirtûkxaneyê de dimînin; tenê lîste diçe.
 t-dba5aa4b = Stran di pirtûkxaneyê de dimînin; tenê lîste diçe.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Stranên kêm daxe (Soulseek)
+t-6d9ac1ec = Stranên kêm daxe (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Guhertoyek çêtir dakêşe
 t-0697826a = Guhertoyek çêtir dakêşe
@@ -408,10 +448,6 @@ t-d2202261 = Bi PC re bigirêde
 # tr: Ji PC re bêje ka çi kêm e
 t-7071b1f4 = Ji PC re bêje ka çi kêm e
 
-# pt: Pedir as faixas que faltam
-# tr: Stranên kêm bixwaze
-t-fbe70f47 = Stranên kêm bixwaze
-
 # pt: Pedir versão melhor ao PC
 # tr: Guhertoyek çêtir ji PC bixwaze
 t-5bf0b3ce = Guhertoyek çêtir ji PC bixwaze
@@ -419,6 +455,10 @@ t-5bf0b3ce = Guhertoyek çêtir ji PC bixwaze
 # pt: Playlist apagada
 # tr: Lîsteya lêdanê hat jêbirin
 t-d1701e08 = Lîsteya lêdanê hat jêbirin
+
+# pt: Receber o álbum completo do PC
+# tr: Albûmê tevahî ji PC wergire
+t-8758b1db = Albûmê tevahî ji PC wergire
 
 # pt: Renomeada
 # tr: Nav hat guhertin
@@ -487,6 +527,38 @@ t-c7991823 = Li lîsteyeke lêdanê zêde bike
 # pt: Tirar das amadas
 # tr: Ji hezkiriyan derxe
 t-780974fa = Ji hezkiriyan derxe
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Ji GitHuba Audiophile dadixe, kontrol dike û li ser saz dike
+t-0a4d2b2d = Ji GitHuba Audiophile dadixe, kontrol dike û li ser saz dike
+
+# pt: Baixando {v}… {p}%
+# tr: {v} tê daxistin… %{p}
+t-7c4a7216 = { $v } tê daxistin… %{ $p }
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Hate kontrolkirin. Android dê ji bo sazkirinê bipirse.
+t-d0976282 = Hate kontrolkirin. Android dê ji bo sazkirinê bipirse.
+
+# pt: Instalada: {v}
+# tr: Sazkirî: {v}
+t-7ac7368e = Sazkirî: { $v }
+
+# pt: Não deu: {m}
+# tr: Nebû: {m}
+t-ae03b45b = Nebû: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Li GitHuba Audiophile digere, li cihê guhertoyên PC.
+t-aec4bea9 = Li GitHuba Audiophile digere, li cihê guhertoyên PC.
+
+# pt: Versão {v} disponível.
+# tr: Guhertoya {v} heye.
+t-06482b20 = Guhertoya { $v } heye.
+
+# pt: Você está na versão mais nova.
+# tr: Guhertoya herî nû li ba te ye.
+t-4d4d54b8 = Guhertoya herî nû li ba te ye.
 
 # pt: Adicionados
 # tr: Zêdekirî
@@ -632,6 +704,10 @@ t-f379e0de = Dema ji albûm an hunermendekî tê lêdan, lê bide…
 # tr: Dema ji lîsteyekê tê lêdan, lê bide…
 t-cd2e825e = Dema ji lîsteyekê tê lêdan, lê bide…
 
+# pt: Aparência e idioma
+# tr: Xuyang û ziman
+t-a9944fef = Xuyang û ziman
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Pel û peldankên bi xalê dest pê dikin
 t-80a5b8fc = Pel û peldankên bi xalê dest pê dikin
@@ -643,6 +719,10 @@ t-c41aa71b = Hunermendên tenê di stranan de beşdar in ji lîsteya hunermendan
 # pt: As playlists daqui aparecem no PC
 # tr: Lîsteyên lêdanê yên vir li ser PC xuya dibin
 t-3d092e92 = Lîsteyên lêdanê yên vir li ser PC xuya dibin
+
+# pt: Atualizações
+# tr: Nûkirin
+t-1a47f822 = Nûkirin
 
 # pt: Biblioteca
 # tr: Pirtûkxane
@@ -660,10 +740,6 @@ t-52060d99 = Tikînên nerm (−26 dB); di bit-perfect de bêdeng
 # tr: Bi têl, Bluetooth an USB
 t-08c010d0 = Bi têl, Bluetooth an USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Jimar û hezkirin bi hevgirtinê diçin (PC bi yên xwe re tevlihev dike)
-t-8d9af6c4 = Jimar û hezkirin bi hevgirtinê diçin (PC bi yên xwe re tevlihev dike)
-
 # pt: Cor de destaque
 # tr: Rengê sereke
 t-fb9c5a0a = Rengê sereke
@@ -679,6 +755,10 @@ t-bef3eebc = Zengil, hişyarker, tomar û pirtûkên bi deng derdixe derve
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Piştî 3 çirkeyan, “ya berê” stranê ji nû ve dide destpêkirin
 t-7778783a = Piştî 3 çirkeyan, “ya berê” stranê ji nû ve dide destpêkirin
+
+# pt: Estatísticas junto com o PC
+# tr: Statîstîk bi PC re
+t-e88d8dfa = Statîstîk bi PC re
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statîstîk, lîsteyên lêdanê û mîhengên ji yedeka wî
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Têkçûnek hatiye tomarkirin
 t-43cf4006 = Têkçûnek hatiye tomarkirin
 
-# pt: Interface
-# tr: Navrû
-t-7d000dd0 = Navrû
+# pt: Idioma e toque
+# tr: Ziman û destdan
+t-24a71b8b = Ziman û destdan
 
 # pt: Ler tudo de novo
 # tr: Hemûyan ji nû ve bixwîne
@@ -735,10 +815,6 @@ t-52bb8c96 = Lîsans
 # pt: Mais tocadas primeiro
 # tr: Yên herî zêde lêdayî pêşî
 t-416ca59d = Yên herî zêde lêdayî pêşî
-
-# pt: Mandar estatísticas ao PC
-# tr: Statîstîkan ji PC re bişîne
-t-710d36c1 = Statîstîkan ji PC re bişîne
 
 # pt: Mandar o relatório
 # tr: Raporê bişîne
@@ -759,6 +835,10 @@ t-ca8780e3 = Muzîka nû an jêbirî bi serê xwe dikeve koleksiyonê
 # pt: Na ordem do disco
 # tr: Bi rêza dîskê
 t-f395e454 = Bi rêza dîskê
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Di hevdemkirinê de yên vir diçin PC û ya li PC lêxistî tê vir
+t-126c5174 = Di hevdemkirinê de yên vir diçin PC û ya li PC lêxistî tê vir
 
 # pt: Nas capas e nos cartões
 # tr: Li ser berg û qertan
@@ -784,9 +864,9 @@ t-964caa46 = Ya tê de ye ji koleksiyonê dernakeve
 # tr: Yên bingehîn ( ; / feat. & )
 t-88479987 = Yên bingehîn ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: PC û hevdemkirin
+t-3343ca0a = PC û hevdemkirin
 
 # pt: Para a direita
 # tr: Ber bi rastê
@@ -799,6 +879,10 @@ t-bd7e9662 = Ber bi çepê
 # pt: Pareamento e sincronização
 # tr: Girêdan û hevgirtin
 t-9bbecc99 = Girêdan û hevgirtin
+
+# pt: Pasta Música do aparelho
+# tr: Peldanka Muzîkê ya amûrê
+t-e5ac3a5f = Peldanka Muzîkê ya amûrê
 
 # pt: Pastas com música
 # tr: Peldankên muzîkê
@@ -819,6 +903,10 @@ t-4da6b58e = Li gorî salê
 # pt: Procurando música nova
 # tr: Li muzîka nû tê gerîn
 t-665c8a5c = Li muzîka nû tê gerîn
+
+# pt: Procurar ao abrir
+# tr: Di vekirinê de lê bigere
+t-d9a344ef = Di vekirinê de lê bigere
 
 # pt: Procurar música agora
 # tr: Niha li muzîkê bigere
@@ -876,9 +964,21 @@ t-1030d89f = Ji bo nîşandan an veşartinê bitikîne; tîr rêzê diguherînin
 # tr: Tikînên kurt dema pejirandin, kişandin û berdanê
 t-9405dfed = Tikînên kurt dema pejirandin, kişandin û berdanê
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Rojê carekê, li GitHuba Audiophile; tenê dema guhertoyeke nû hebe dibêje
+t-36de9add = Rojê carekê, li GitHuba Audiophile; tenê dema guhertoyeke nû hebe dibêje
+
+# pt: Versão, diagnóstico e licenças
+# tr: Guherto, teşhîs û destûr
+t-b6ec68c7 = Guherto, teşhîs û destûr
+
 # pt: Vibração ao tocar
 # tr: Lerzîna dema tikandinê
 t-a2a96e11 = Lerzîna dema tikandinê
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” di bin B de ye
@@ -928,9 +1028,9 @@ t-d31d4863 = Stranek, albûmek an hunermendekî bigire û “Li lîsteyeke lêda
 # tr: Albûm{ano}
 t-1b59a9fd = Albûm{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  û di hevgirtinê de diçe PC.
-t-412ff0dc = {""} û di hevgirtinê de diçe PC.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  û di hevdemkirinê de diçe PC; ya li PC lêxistî jî li vir tê hejmartin.
+t-816e1874 = {""} û di hevdemkirinê de diçe PC; ya li PC lêxistî jî li vir tê hejmartin.
 
 # pt: 4 semanas
 # tr: 4 hefte
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Albûmên ku tu li ser PC hilbijêrî bi serê xwe tên
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: An jî bi kamerayê pergalê li girêdana QR bitikîne: sepan ji berê ve di nav girêdanê de vedibe.
 t-b817045a = An jî bi kamerayê pergalê li girêdana QR bitikîne: sepan ji berê ve di nav girêdanê de vedibe.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Tê girêdan…

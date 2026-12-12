@@ -173,6 +173,17 @@ pub enum Operacao {
     Faltando { artista: String },
     /// `GET /v1/library/pc-stats`.
     EstatisticasPc,
+    /// As reproduções feitas no PC depois de `desde` (segundos Unix), da mais velha para a mais nova,
+    /// até `limite`: o celular junta ao histórico dele e as estatísticas ficam iguais nos dois (1.0.1).
+    /// O álbum inteiro do PC neste aparelho (o "⋯ > Receber o álbum completo" do celular): acha pelo
+    /// artista e título, mesmo em outra pasta ou grafia, e põe na escolha do aparelho se ela não é "tudo".
+    ReceberAlbum { artista: String, album: String },
+    HistoricoPc {
+        #[serde(default)]
+        desde: i64,
+        #[serde(default)]
+        limite: u32,
+    },
     /// O aparelho manda as estatísticas e favoritas dele (o `phone-stats` do Syncthing).
     EstatisticasAparelho { dados: Value },
     /// `GET /v1/library/removal`.
@@ -272,6 +283,8 @@ impl Operacao {
                 Acesso::Exige(Permission::RemoteControl)
             }
             EstatisticasPc
+            | HistoricoPc { .. }
+            | ReceberAlbum { .. }
             | EstatisticasAparelho { .. }
             | Playlists
             | PlaylistsAparelho { .. }

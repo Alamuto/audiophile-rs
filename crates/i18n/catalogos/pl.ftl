@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: instalacja się nie zakończyła
+t-e43a5103 = instalacja się nie zakończyła
+
+# pt: falhou o download
+# tr: pobieranie nie powiodło się
+t-ae5a2aaf = pobieranie nie powiodło się
+
+# pt: instalação cancelada
+# tr: instalacja anulowana
+t-1abbda4a = instalacja anulowana
+
+# pt: o Android recusou a instalação
+# tr: Android odrzucił instalację
+t-668ee399 = Android odrzucił instalację
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: pobrany plik się nie zgadza (SHA-256)
+t-4d11de51 = pobrany plik się nie zgadza (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: wydanie nie ma SHA-256
+t-0df84d4a = wydanie nie ma SHA-256
+
+# pt: sem conexão
+# tr: brak połączenia
+t-c3c74428 = brak połączenia
+
 # pt: Não deu: {message}
 # tr: Nie udało się: {message}
 t-bc1a1d3f = Nie udało się: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Żądanie do PC: lepsza wersja { $album }
 # tr: Żądanie do PC: {rotulo}
 t-548d1ef4 = Żądanie do PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Odbieranie całego {album} z komputera ({n})
+t-0b276fe2 = Odbieranie całego { $album } z komputera ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Brak połączenia: wyślemy, gdy PC wróci
 t-02016940 = Brak połączenia: wyślemy, gdy PC wróci
+
+# pt: {album} não está na coleção do PC
+# tr: {album} nie ma w kolekcji komputera
+t-ee71234a = { $album } nie ma w kolekcji komputera
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Dostarczono do PC żądań z kolejki: {size}
@@ -360,6 +396,10 @@ t-a30bbff8 = Usunąć „{ $nome }”?
 # tr: Utwory zostają w bibliotece; znika tylko playlista.
 t-dba5aa4b = Utwory zostają w bibliotece; znika tylko playlista.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Pobierz brakujące utwory (Soulseek)
+t-6d9ac1ec = Pobierz brakujące utwory (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Pobierz lepszą wersję
 t-0697826a = Pobierz lepszą wersję
@@ -408,10 +448,6 @@ t-d2202261 = Sparuj z PC
 # tr: Poproś PC o to, czego brakuje
 t-7071b1f4 = Poproś PC o to, czego brakuje
 
-# pt: Pedir as faixas que faltam
-# tr: Poproś o brakujące utwory
-t-fbe70f47 = Poproś o brakujące utwory
-
 # pt: Pedir versão melhor ao PC
 # tr: Poproś PC o lepszą wersję
 t-5bf0b3ce = Poproś PC o lepszą wersję
@@ -419,6 +455,10 @@ t-5bf0b3ce = Poproś PC o lepszą wersję
 # pt: Playlist apagada
 # tr: Playlista usunięta
 t-d1701e08 = Playlista usunięta
+
+# pt: Receber o álbum completo do PC
+# tr: Odbierz cały album z komputera
+t-8758b1db = Odbierz cały album z komputera
 
 # pt: Renomeada
 # tr: Zmieniono nazwę
@@ -487,6 +527,38 @@ t-c7991823 = Dodaj do playlisty
 # pt: Tirar das amadas
 # tr: Usuń z ulubionych
 t-780974fa = Usuń z ulubionych
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Pobiera z GitHuba Audiophile, sprawdza i instaluje na wierzchu
+t-0a4d2b2d = Pobiera z GitHuba Audiophile, sprawdza i instaluje na wierzchu
+
+# pt: Baixando {v}… {p}%
+# tr: Pobieranie {v}… {p}%
+t-7c4a7216 = Pobieranie { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Sprawdzone. Android poprosi o instalację.
+t-d0976282 = Sprawdzone. Android poprosi o instalację.
+
+# pt: Instalada: {v}
+# tr: Zainstalowana: {v}
+t-7ac7368e = Zainstalowana: { $v }
+
+# pt: Não deu: {m}
+# tr: Nie udało się: {m}
+t-ae03b45b = Nie udało się: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Szuka na GitHubie Audiophile, tam gdzie wersje na komputer.
+t-aec4bea9 = Szuka na GitHubie Audiophile, tam gdzie wersje na komputer.
+
+# pt: Versão {v} disponível.
+# tr: Dostępna wersja {v}.
+t-06482b20 = Dostępna wersja { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Masz najnowszą wersję.
+t-4d4d54b8 = Masz najnowszą wersję.
 
 # pt: Adicionados
 # tr: Dodane
@@ -632,6 +704,10 @@ t-f379e0de = Podczas odtwarzania z albumu lub wykonawcy, odtwarzaj…
 # tr: Podczas odtwarzania z listy, odtwarzaj…
 t-cd2e825e = Podczas odtwarzania z listy, odtwarzaj…
 
+# pt: Aparência e idioma
+# tr: Wygląd i język
+t-a9944fef = Wygląd i język
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Pliki i foldery zaczynające się od kropki
 t-80a5b8fc = Pliki i foldery zaczynające się od kropki
@@ -643,6 +719,10 @@ t-c41aa71b = Wykonawcy, którzy tylko występują w utworach, nie trafiają na l
 # pt: As playlists daqui aparecem no PC
 # tr: Playlisty stąd pojawiają się na PC
 t-3d092e92 = Playlisty stąd pojawiają się na PC
+
+# pt: Atualizações
+# tr: Aktualizacje
+t-1a47f822 = Aktualizacje
 
 # pt: Biblioteca
 # tr: Biblioteka
@@ -660,10 +740,6 @@ t-52060d99 = Subtelne kliknięcia (−26 dB); wyciszone w bit-perfect
 # tr: Przewodowe, Bluetooth lub USB
 t-08c010d0 = Przewodowe, Bluetooth lub USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Liczniki odtworzeń i ulubione idą z synchronizacją (PC łączy je ze swoimi)
-t-8d9af6c4 = Liczniki odtworzeń i ulubione idą z synchronizacją (PC łączy je ze swoimi)
-
 # pt: Cor de destaque
 # tr: Kolor wiodący
 t-fb9c5a0a = Kolor wiodący
@@ -679,6 +755,10 @@ t-bef3eebc = Pomija dzwonki, alarmy, nagrania i audiobooki
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Po 3 sekundach „poprzedni” zaczyna utwór od nowa
 t-7778783a = Po 3 sekundach „poprzedni” zaczyna utwór od nowa
+
+# pt: Estatísticas junto com o PC
+# tr: Statystyki razem z komputerem
+t-e88d8dfa = Statystyki razem z komputerem
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statystyki, playlisty i ustawienia z jego kopii zapasowej
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Zarejestrowano awarię
 t-43cf4006 = Zarejestrowano awarię
 
-# pt: Interface
-# tr: Interfejs
-t-7d000dd0 = Interfejs
+# pt: Idioma e toque
+# tr: Język i dotyk
+t-24a71b8b = Język i dotyk
 
 # pt: Ler tudo de novo
 # tr: Przeskanuj wszystko ponownie
@@ -735,10 +815,6 @@ t-52bb8c96 = Licencje
 # pt: Mais tocadas primeiro
 # tr: Najpierw najczęściej odtwarzane
 t-416ca59d = Najpierw najczęściej odtwarzane
-
-# pt: Mandar estatísticas ao PC
-# tr: Wyślij statystyki na PC
-t-710d36c1 = Wyślij statystyki na PC
 
 # pt: Mandar o relatório
 # tr: Wyślij raport
@@ -759,6 +835,10 @@ t-ca8780e3 = Nowa lub usunięta muzyka sama trafia do kolekcji
 # pt: Na ordem do disco
 # tr: W kolejności płyty
 t-f395e454 = W kolejności płyty
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Przy synchronizacji te stąd idą do komputera, a to, co grało na komputerze, trafia tutaj
+t-126c5174 = Przy synchronizacji te stąd idą do komputera, a to, co grało na komputerze, trafia tutaj
 
 # pt: Nas capas e nos cartões
 # tr: Na okładkach i kartach
@@ -784,9 +864,9 @@ t-964caa46 = To, co w nich jest, zostaje poza kolekcją
 # tr: Domyślne ( ; / feat. & )
 t-88479987 = Domyślne ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Komputer i synchronizacja
+t-3343ca0a = Komputer i synchronizacja
 
 # pt: Para a direita
 # tr: W prawo
@@ -799,6 +879,10 @@ t-bd7e9662 = W lewo
 # pt: Pareamento e sincronização
 # tr: Parowanie i synchronizacja
 t-9bbecc99 = Parowanie i synchronizacja
+
+# pt: Pasta Música do aparelho
+# tr: Folder Muzyka urządzenia
+t-e5ac3a5f = Folder Muzyka urządzenia
 
 # pt: Pastas com música
 # tr: Foldery z muzyką
@@ -819,6 +903,10 @@ t-4da6b58e = Według roku
 # pt: Procurando música nova
 # tr: Szukam nowej muzyki
 t-665c8a5c = Szukam nowej muzyki
+
+# pt: Procurar ao abrir
+# tr: Sprawdzaj przy otwarciu
+t-d9a344ef = Sprawdzaj przy otwarciu
 
 # pt: Procurar música agora
 # tr: Szukaj muzyki teraz
@@ -876,9 +964,21 @@ t-1030d89f = Dotknij, aby pokazać lub ukryć; strzałki zmieniają kolejność
 # tr: Krótkie stuknięcia przy potwierdzaniu, przeciąganiu i upuszczaniu
 t-9405dfed = Krótkie stuknięcia przy potwierdzaniu, przeciąganiu i upuszczaniu
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Raz dziennie, na GitHubie Audiophile; informuje tylko o nowej wersji
+t-36de9add = Raz dziennie, na GitHubie Audiophile; informuje tylko o nowej wersji
+
+# pt: Versão, diagnóstico e licenças
+# tr: Wersja, diagnostyka i licencje
+t-b6ec68c7 = Wersja, diagnostyka i licencje
+
 # pt: Vibração ao tocar
 # tr: Wibracje przy dotyku
 t-a2a96e11 = Wibracje przy dotyku
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: „The Beatles” trafia pod B
@@ -928,9 +1028,9 @@ t-d31d4863 = Przytrzymaj utwór, album lub wykonawcę i wybierz „Dodaj do play
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  i trafia na PC podczas synchronizacji.
-t-412ff0dc = {""} i trafia na PC podczas synchronizacji.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
+t-816e1874 = {""} i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
 
 # pt: 4 semanas
 # tr: 4 tygodnie
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Albumy wybrane na PC trafiają tu automatycznie
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
 t-b817045a = Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Parowanie…

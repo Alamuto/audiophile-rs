@@ -132,7 +132,7 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         item(key = "rodape") {
             Texto(
                 tr("Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho") +
-                    (if (estado.pc.pareado && estado.prefs.enviarEstatisticas) tr(" e vai para o PC na sincronização.") else "."),
+                    (if (estado.pc.pareado && estado.prefs.enviarEstatisticas) tr(" e vai para o PC na sincronização; o que tocou no PC também entra aqui.") else "."),
                 Tokens.tipoCaption,
                 cores.textFaint,
                 linhas = 3,

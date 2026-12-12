@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: instalace nebyla dokončena
+t-e43a5103 = instalace nebyla dokončena
+
+# pt: falhou o download
+# tr: stahování selhalo
+t-ae5a2aaf = stahování selhalo
+
+# pt: instalação cancelada
+# tr: instalace zrušena
+t-1abbda4a = instalace zrušena
+
+# pt: o Android recusou a instalação
+# tr: Android instalaci odmítl
+t-668ee399 = Android instalaci odmítl
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: stažený soubor nesouhlasí (SHA-256)
+t-4d11de51 = stažený soubor nesouhlasí (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: vydání nemá SHA-256
+t-0df84d4a = vydání nemá SHA-256
+
+# pt: sem conexão
+# tr: bez připojení
+t-c3c74428 = bez připojení
+
 # pt: Não deu: {message}
 # tr: Nepovedlo se: {message}
 t-bc1a1d3f = Nepovedlo se: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Požadavek pro PC: lepší verze alba { $album }
 # tr: Požadavek pro PC: {rotulo}
 t-548d1ef4 = Požadavek pro PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Přijímám celé {album} z PC ({n})
+t-0b276fe2 = Přijímám celé { $album } z PC ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Bez připojení: odešle se, až bude PC zpět
 t-02016940 = Bez připojení: odešle se, až bude PC zpět
+
+# pt: {album} não está na coleção do PC
+# tr: {album} není ve sbírce PC
+t-ee71234a = { $album } není ve sbírce PC
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Požadavků z fronty předaných do PC: {size}
@@ -360,6 +396,10 @@ t-a30bbff8 = Smazat „{ $nome }“?
 # tr: Skladby zůstanou v knihovně; zmizí jen playlist.
 t-dba5aa4b = Skladby zůstanou v knihovně; zmizí jen playlist.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Stáhnout chybějící skladby (Soulseek)
+t-6d9ac1ec = Stáhnout chybějící skladby (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Stáhnout lepší verzi
 t-0697826a = Stáhnout lepší verzi
@@ -408,10 +448,6 @@ t-d2202261 = Spárovat s PC
 # tr: Požádat PC o to, co chybí
 t-7071b1f4 = Požádat PC o to, co chybí
 
-# pt: Pedir as faixas que faltam
-# tr: Požádat o chybějící skladby
-t-fbe70f47 = Požádat o chybějící skladby
-
 # pt: Pedir versão melhor ao PC
 # tr: Požádat PC o lepší verzi
 t-5bf0b3ce = Požádat PC o lepší verzi
@@ -419,6 +455,10 @@ t-5bf0b3ce = Požádat PC o lepší verzi
 # pt: Playlist apagada
 # tr: Playlist smazán
 t-d1701e08 = Playlist smazán
+
+# pt: Receber o álbum completo do PC
+# tr: Přijmout celé album z PC
+t-8758b1db = Přijmout celé album z PC
 
 # pt: Renomeada
 # tr: Přejmenováno
@@ -487,6 +527,38 @@ t-c7991823 = Přidat do playlistu
 # pt: Tirar das amadas
 # tr: Odebrat z oblíbených
 t-780974fa = Odebrat z oblíbených
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Stáhne z GitHubu Audiophile, ověří a nainstaluje přes
+t-0a4d2b2d = Stáhne z GitHubu Audiophile, ověří a nainstaluje přes
+
+# pt: Baixando {v}… {p}%
+# tr: Stahuji {v}… {p} %
+t-7c4a7216 = Stahuji { $v }… { $p } %
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Ověřeno. Android požádá o instalaci.
+t-d0976282 = Ověřeno. Android požádá o instalaci.
+
+# pt: Instalada: {v}
+# tr: Nainstalováno: {v}
+t-7ac7368e = Nainstalováno: { $v }
+
+# pt: Não deu: {m}
+# tr: Nepovedlo se: {m}
+t-ae03b45b = Nepovedlo se: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Hledá na GitHubu Audiophile, tam kde jsou verze pro PC.
+t-aec4bea9 = Hledá na GitHubu Audiophile, tam kde jsou verze pro PC.
+
+# pt: Versão {v} disponível.
+# tr: Je dostupná verze {v}.
+t-06482b20 = Je dostupná verze { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Máte nejnovější verzi.
+t-4d4d54b8 = Máte nejnovější verzi.
 
 # pt: Adicionados
 # tr: Přidané
@@ -632,6 +704,10 @@ t-f379e0de = Při přehrávání z alba nebo od interpreta přehrát…
 # tr: Při přehrávání ze seznamu přehrát…
 t-cd2e825e = Při přehrávání ze seznamu přehrát…
 
+# pt: Aparência e idioma
+# tr: Vzhled a jazyk
+t-a9944fef = Vzhled a jazyk
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Soubory a složky začínající tečkou
 t-80a5b8fc = Soubory a složky začínající tečkou
@@ -643,6 +719,10 @@ t-c41aa71b = Interpreti, kteří jen hostují na skladbách, nejsou v seznamu in
 # pt: As playlists daqui aparecem no PC
 # tr: Playlisty odsud se zobrazí v PC
 t-3d092e92 = Playlisty odsud se zobrazí v PC
+
+# pt: Atualizações
+# tr: Aktualizace
+t-1a47f822 = Aktualizace
 
 # pt: Biblioteca
 # tr: Knihovna
@@ -660,10 +740,6 @@ t-52060d99 = Nenápadná kliknutí (−26 dB); v bit-perfect ztlumena
 # tr: Kabel, Bluetooth nebo USB
 t-08c010d0 = Kabel, Bluetooth nebo USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Počty přehrání a oblíbené se přenášejí při synchronizaci (PC je sloučí se svými)
-t-8d9af6c4 = Počty přehrání a oblíbené se přenášejí při synchronizaci (PC je sloučí se svými)
-
 # pt: Cor de destaque
 # tr: Barva zvýraznění
 t-fb9c5a0a = Barva zvýraznění
@@ -679,6 +755,10 @@ t-bef3eebc = Vynechá vyzvánění, budíky, nahrávky a audioknihy
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Po 3 sekundách „předchozí“ spustí skladbu od začátku
 t-7778783a = Po 3 sekundách „předchozí“ spustí skladbu od začátku
+
+# pt: Estatísticas junto com o PC
+# tr: Statistiky společně s PC
+t-e88d8dfa = Statistiky společně s PC
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statistiky, playlisty a nastavení z jeho zálohy
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Je zaznamenán pád
 t-43cf4006 = Je zaznamenán pád
 
-# pt: Interface
-# tr: Rozhraní
-t-7d000dd0 = Rozhraní
+# pt: Idioma e toque
+# tr: Jazyk a dotyk
+t-24a71b8b = Jazyk a dotyk
 
 # pt: Ler tudo de novo
 # tr: Znovu načíst vše
@@ -735,10 +815,6 @@ t-52bb8c96 = Licence
 # pt: Mais tocadas primeiro
 # tr: Nejpřehrávanější první
 t-416ca59d = Nejpřehrávanější první
-
-# pt: Mandar estatísticas ao PC
-# tr: Odeslat statistiky do PC
-t-710d36c1 = Odeslat statistiky do PC
 
 # pt: Mandar o relatório
 # tr: Odeslat hlášení
@@ -759,6 +835,10 @@ t-ca8780e3 = Nová nebo smazaná hudba se do sbírky promítne sama
 # pt: Na ordem do disco
 # tr: V pořadí na disku
 t-f395e454 = V pořadí na disku
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Při synchronizaci jdou tyto do PC a co hrálo na PC, přibude sem
+t-126c5174 = Při synchronizaci jdou tyto do PC a co hrálo na PC, přibude sem
 
 # pt: Nas capas e nos cartões
 # tr: Na obalech a kartách
@@ -784,9 +864,9 @@ t-964caa46 = Co je v nich, zůstane mimo sbírku
 # tr: Výchozí ( ; / feat. & )
 t-88479987 = Výchozí ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: PC a synchronizace
+t-3343ca0a = PC a synchronizace
 
 # pt: Para a direita
 # tr: Doprava
@@ -799,6 +879,10 @@ t-bd7e9662 = Doleva
 # pt: Pareamento e sincronização
 # tr: Spárování a synchronizace
 t-9bbecc99 = Spárování a synchronizace
+
+# pt: Pasta Música do aparelho
+# tr: Složka Hudba v zařízení
+t-e5ac3a5f = Složka Hudba v zařízení
 
 # pt: Pastas com música
 # tr: Složky s hudbou
@@ -819,6 +903,10 @@ t-4da6b58e = Podle roku
 # pt: Procurando música nova
 # tr: Hledá se nová hudba
 t-665c8a5c = Hledá se nová hudba
+
+# pt: Procurar ao abrir
+# tr: Hledat při otevření
+t-d9a344ef = Hledat při otevření
 
 # pt: Procurar música agora
 # tr: Hledat hudbu hned
@@ -876,9 +964,21 @@ t-1030d89f = Klepnutím zobrazíte nebo skryjete; šipky mění pořadí
 # tr: Krátké klepnutí při potvrzení, tažení a puštění
 t-9405dfed = Krátké klepnutí při potvrzení, tažení a puštění
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Jednou denně, na GitHubu Audiophile; ozve se jen při nové verzi
+t-36de9add = Jednou denně, na GitHubu Audiophile; ozve se jen při nové verzi
+
+# pt: Versão, diagnóstico e licenças
+# tr: Verze, diagnostika a licence
+t-b6ec68c7 = Verze, diagnostika a licence
+
 # pt: Vibração ao tocar
 # tr: Haptická odezva
 t-a2a96e11 = Haptická odezva
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: „The Beatles“ jsou pod B
@@ -928,9 +1028,9 @@ t-d31d4863 = Podržte skladbu, album nebo interpreta a vyberte „Přidat do pla
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  a při synchronizaci se přenese do PC.
-t-412ff0dc = {""} a při synchronizaci se přenese do PC.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  a jde do PC při synchronizaci; co hrálo na PC, se počítá i tady.
+t-816e1874 = {""} a jde do PC při synchronizaci; co hrálo na PC, se počítá i tady.
 
 # pt: 4 semanas
 # tr: 4 týdny
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Alba, která vyberete v PC, dorazí sama
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Nebo klepněte na odkaz z QR kódu systémovým fotoaparátem: aplikace se otevře rovnou se spárováním.
 t-b817045a = Nebo klepněte na odkaz z QR kódu systémovým fotoaparátem: aplikace se otevře rovnou se spárováním.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Páruje se…

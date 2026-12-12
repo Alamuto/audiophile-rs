@@ -2,6 +2,7 @@ package app.audiophile.ui
 
 import app.audiophile.trf
 import app.audiophile.tr
+import app.audiophile.trChave
 import app.audiophile.Idioma
 import app.audiophile.nomeIdioma
 import android.content.Intent
@@ -84,7 +85,7 @@ fun caminhoDaArvore(uri: Uri): String? {
  * sons, movimento reduzido, bit-perfect, diagnóstico). Cada uma diz o que faz numa linha.
  */
 @Composable
-fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
+fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null) {
     val p = estado.prefs
     val ctx = LocalContext.current
     val escolherPasta = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -106,11 +107,15 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
-                Texto(tr("Configurações"), Tokens.tipoHeadline)
+                Texto(grupo?.let { g -> GRUPOS.first { it.chave == g }.titulo.let(::tr) } ?: tr("Configurações"), Tokens.tipoHeadline)
             }
         }
+        // 1.0.1: a primeira tela é só a lista dos grupos; cada grupo abre numa tela dele
+        if (grupo == null) {
+            items(GRUPOS, key = { "g-${it.chave}" }) { g -> Opcao(g.icone, tr(g.titulo), resumoDoGrupo(g.chave)) { nav.abrir(Tela.ConfigGrupo(g.chave)) } }
+        }
 
-        secao(tr("Aparência"))
+        if (grupo == "aparencia") {
         item(key = "tema") { Opcao(Icones.moon, tr("Tema"), p.tema.rotulo) { escolha = Escolha(tr("Tema"), TemaEscolhido.entries, p.tema, { it.rotulo }) { p.tema = it } } }
         item(key = "acento") { Opcao(Icones.palette, tr("Cor de destaque"), p.acento.rotulo) { escolha = Escolha(tr("Cor de destaque"), AcentoEscolhido.entries, p.acento, { it.rotulo }) { p.acento = it } } }
         item(key = "cantos") { Interruptor(Icones.layoutGrid, tr("Cantos arredondados"), tr("Nas capas e nos cartões"), p.cantosRedondos) { p.cantosRedondos = it } }
@@ -127,7 +132,8 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         item(key = "barra") { Opcao(Icones.slidersHorizontal, tr("Botão do mini-player"), p.acaoDaBarra.rotulo) { escolha = Escolha(tr("Botão do mini-player"), AcaoDaBarra.entries, p.acaoDaBarra, { it.rotulo }) { p.acaoDaBarra = it } } }
         item(key = "filtros") { Interruptor(Icones.search, tr("Filtros na busca"), tr("Fichas de Faixas, Álbuns e Artistas nos resultados"), p.filtrosDaBusca) { p.filtrosDaBusca = it } }
 
-        secao(tr("Reprodução"))
+        }
+        if (grupo == "reproducao") {
         item(key = "rg") { Opcao(Icones.audioWaveform, tr("ReplayGain"), p.modoGanho.rotulo) { escolha = Escolha(tr("ReplayGain"), ModoGanho.entries, p.modoGanho, { it.rotulo }) { p.modoGanho = it; estado.tocador.reaplicarGanho() } } }
         if (p.modoGanho != ModoGanho.Desligado) {
             item(key = "preamp-com") { Deslizante(tr("Pré-amplificação com ReplayGain"), p.preAmpCom, -15f, 15f, "dB") { p.preAmpCom = it; estado.tocador.reaplicarGanho() } }
@@ -158,7 +164,8 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         item(key = "pausa") { Interruptor(Icones.pause, tr("Lembrar a pausa"), tr("Pular de faixa pausado continua pausado"), p.lembrarPausa) { p.lembrarPausa = it } }
         item(key = "sair") { Interruptor(Icones.x, tr("Parar ao fechar o app"), tr("Tirar o app dos recentes para a música"), p.pararAoFechar) { p.pararAoFechar = it } }
 
-        secao(tr("Biblioteca"))
+        }
+        if (grupo == "biblioteca") {
         item(key = "pastas-t") { Subtitulo(tr("Pastas com música"), tr("Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.")) }
         items(p.pastas, key = { "pa$it" }) { cm -> LinhaPasta(cm) { p.pastas = p.pastas - cm; estado.varrer() } }
         item(key = "pastas-add") { Opcao(Icones.folderPlus, tr("Adicionar pasta"), null) { escolherPasta.launch(null) } }
@@ -191,12 +198,15 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
 
         item(key = "auxio") { Opcao(Icones.upload, tr("Trazer do Auxio Plus"), tr("Estatísticas, playlists e configurações do backup dele")) { nav.abrir(Tela.ImportarAuxio) } }
 
-        secao(tr("PC"))
-        item(key = "est") { Interruptor(Icones.chartBar, tr("Mandar estatísticas ao PC"), tr("Contagens e amadas vão na sincronização (o PC junta com as dele)"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
+        }
+        if (grupo == "pc") {
+        item(key = "est") { Interruptor(Icones.chartBar, tr("Estatísticas junto com o PC"), tr("Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
         item(key = "pls") { Interruptor(Icones.listMusic, tr("Mandar playlists ao PC"), tr("As playlists daqui aparecem no PC"), p.enviarPlaylists) { p.enviarPlaylists = it } }
         item(key = "pc") { Opcao(Icones.monitor, tr("Pareamento e sincronização"), estado.pc.info?.nome ?: tr("Nenhum PC")) { nav.irPc() } }
 
-        secao(tr("Interface"))
+        }
+        if (grupo == "aparencia") secao(tr("Idioma e toque"))
+        if (grupo == "aparencia") {
         item(key = "idioma") {
             Escolha(tr("Idioma"), listOf("sistema") + Idioma.oferecidos().map { it.first }, p.idioma, ::nomeIdioma) { p.idioma = it; Idioma.definir(it) }
                 .let { e -> Opcao(Icones.languages, e.titulo, nomeIdioma(p.idioma)) { escolha = e } }
@@ -205,7 +215,8 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
         item(key = "sons") { Interruptor(Icones.volume2, tr("Sons da interface"), tr("Cliques discretos (−26 dB); mudos no bit-perfect"), p.sons) { p.sons = it } }
         item(key = "mov") { Interruptor(Icones.sparkles, tr("Menos movimento"), tr("Sem desfoque nem animações longas"), p.movimentoReduzido) { p.movimentoReduzido = it } }
 
-        secao(tr("Sobre"))
+        }
+        if (grupo == "sobre") {
         item(key = "versao") { Opcao(Icones.info, tr("Audiophile"), "Versão ${ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName} · núcleo ${runCatching { versao() }.getOrDefault("?")}") {} }
         item(key = "diag") {
             Opcao(Icones.circleAlert, tr("Relatório de diagnóstico"), if (Diagnostico.temFalha(ctx)) tr("Há uma falha registrada") else tr("Nenhuma falha registrada")) {
@@ -213,8 +224,43 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues) {
             }
         }
         item(key = "licencas") { Opcao(Icones.textQuote, tr("Licenças"), tr("Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)")) {} }
+        }
+        if (grupo == "atualizacoes") {
+            item(key = "atu-estado") { EstadoAtualizacao() }
+            item(key = "atu-abrir") { Interruptor(Icones.refreshCw, tr("Procurar ao abrir"), tr("Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova"), p.atualizarAoAbrir) { p.atualizarAoAbrir = it } }
+        }
     }
     escolha?.let { e -> FolhaEscolha(e) { escolha = null } }
+}
+
+/** Os grupos da primeira tela das configurações (1.0.1: antes era tudo numa lista só). */
+class GrupoConfig(val chave: String, val titulo: String, val icone: ImageVector)
+
+val GRUPOS =
+    listOf(
+        GrupoConfig("aparencia", trChave("Aparência e idioma"), Icones.palette),
+        GrupoConfig("reproducao", trChave("Reprodução"), Icones.audioWaveform),
+        GrupoConfig("biblioteca", trChave("Biblioteca"), Icones.library),
+        GrupoConfig("pc", trChave("PC e sincronização"), Icones.monitor),
+        GrupoConfig("atualizacoes", trChave("Atualizações"), Icones.download),
+        GrupoConfig("sobre", trChave("Sobre"), Icones.info),
+    )
+
+@Composable
+private fun resumoDoGrupo(g: String): String {
+    val p = estado.prefs
+    return when (g) {
+        "aparencia" -> listOf(p.tema.rotulo, p.acento.rotulo, nomeIdioma(p.idioma)).joinToString(" · ")
+        "reproducao" -> listOf(tr("ReplayGain") + ": " + p.modoGanho.rotulo, if (p.bitPerfeito) tr("bit-perfect") else null).filterNotNull().joinToString(" · ")
+        "biblioteca" -> if (p.pastas.isEmpty()) tr("Pasta Música do aparelho") else plural(p.pastas.size, tr("pasta"), tr("pastas"))
+        "pc" -> estado.pc.info?.nome ?: tr("Nenhum PC")
+        "atualizacoes" ->
+            when (val s = app.audiophile.Atualizador.situacao) {
+                is app.audiophile.Atualizador.Situacao.Disponivel -> trf("Versão {v} disponível", "v" to s.v.nome)
+                else -> trf("Versão {v}", "v" to app.audiophile.Atualizador.versaoInstalada(LocalContext.current))
+            }
+        else -> tr("Versão, diagnóstico e licenças")
+    }
 }
 
 private fun rotuloOrdem(o: String) =

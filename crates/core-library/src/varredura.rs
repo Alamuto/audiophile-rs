@@ -119,7 +119,12 @@ fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, 
     let mut audio = Vec::new();
     let mut extras = Vec::new();
     let mut por_pasta: HashMap<PathBuf, Vec<String>> = HashMap::new();
-    for e in WalkDir::new(inicio).follow_links(false) {
+    // pastas ocultas (`.audiophile/versoes` da sincronização, `.stversions`, `.Trash`…) não são coleção:
+    // as versões guardadas apareciam como álbuns repetidos (retorno 1.0)
+    let visivel = |e: &walkdir::DirEntry| {
+        e.depth() == 0 || !e.file_type().is_dir() || !e.file_name().to_string_lossy().starts_with('.')
+    };
+    for e in WalkDir::new(inicio).follow_links(false).into_iter().filter_entry(visivel) {
         let e = match e {
             Ok(e) => e,
             Err(_) => {

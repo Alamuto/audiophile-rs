@@ -134,6 +134,12 @@ pub trait Ouvinte: Send + Sync {
     fn transferencia(&self, t: Transferencia);
 }
 
+/// A chave com que o PC e o celular reconhecem o mesmo disco (1.0.1, ver `sync::manifesto`).
+#[uniffi::export]
+pub fn chave_album(artista: String, album: String) -> String {
+    sync::manifesto::chave_aproximada(&artista, &album)
+}
+
 #[uniffi::export]
 pub fn versao() -> String {
     format!("audiophile-nucleo {}", env!("CARGO_PKG_VERSION"))
@@ -398,6 +404,10 @@ pub struct FimSync {
     pub removidos: u64,
     /// Remoção grande esperando confirmação.
     pub retidos: u64,
+    /// Álbuns que o aparelho já tinha por outro caminho e não vieram de novo.
+    pub ja_no_aparelho: u64,
+    /// Cópias repetidas que nós tínhamos posto e saíram (vão para as versões por 30 dias).
+    pub duplicatas_tiradas: u64,
     pub erros: Vec<String>,
 }
 
@@ -576,16 +586,20 @@ impl Aparelho {
     }
 
     /// Uma rodada de sincronização para a pasta da música.
+    /// `alheios`: [`crate::biblioteca::Biblioteca::albuns_alheios`] (o que o aparelho já tem e não veio
+    /// do PC); vazio, reconhece só pelo caminho.
     pub async fn sincronizar(
         &self,
         pasta: String,
         confirmar_remocao: bool,
+        alheios: std::collections::HashMap<String, u32>,
         ouvinte: Arc<dyn OuvinteSync>,
     ) -> Result<FimSync, ErroAparelho> {
         let cel = self.cel.clone();
+        let alheios: std::collections::HashMap<String, usize> = alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
         RT.spawn(async move {
             let r = cel
-                .sincronizar(std::path::Path::new(&pasta), confirmar_remocao, &mut |p: &sync::recepcao::Progresso| {
+                .sincronizar_reconhecendo(std::path::Path::new(&pasta), confirmar_remocao, &alheios, &mut |p: &sync::recepcao::Progresso| {
                     ouvinte.andamento(AndamentoSync {
                         arquivos_feitos: p.arquivos_feitos,
                         arquivos: p.arquivos,
@@ -604,6 +618,8 @@ impl Aparelho {
                 versionados: r.versionados as u64,
                 removidos: r.removidos as u64,
                 retidos: r.retidos as u64,
+                ja_no_aparelho: r.ja_no_aparelho as u64,
+                duplicatas_tiradas: r.duplicatas_tiradas as u64,
                 erros: r.erros,
             })
         })

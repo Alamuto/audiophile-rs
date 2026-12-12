@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: instalacija nije završila
+t-e43a5103 = instalacija nije završila
+
+# pt: falhou o download
+# tr: preuzimanje nije uspjelo
+t-ae5a2aaf = preuzimanje nije uspjelo
+
+# pt: instalação cancelada
+# tr: instalacija otkazana
+t-1abbda4a = instalacija otkazana
+
+# pt: o Android recusou a instalação
+# tr: Android je odbio instalaciju
+t-668ee399 = Android je odbio instalaciju
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: preuzeta datoteka se ne podudara (SHA-256)
+t-4d11de51 = preuzeta datoteka se ne podudara (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: izdanje nema SHA-256
+t-0df84d4a = izdanje nema SHA-256
+
+# pt: sem conexão
+# tr: nema veze
+t-c3c74428 = nema veze
+
 # pt: Não deu: {message}
 # tr: Nije uspjelo: {message}
 t-bc1a1d3f = Nije uspjelo: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Zahtjev poslan na PC: bolja verzija albuma { $album }
 # tr: Zahtjev poslan na PC: {rotulo}
 t-548d1ef4 = Zahtjev poslan na PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Primam cijeli {album} s računala ({n})
+t-0b276fe2 = Primam cijeli { $album } s računala ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Nema veze: šalje se kad se PC vrati
 t-02016940 = Nema veze: šalje se kad se PC vrati
+
+# pt: {album} não está na coleção do PC
+# tr: {album} nije u zbirci računala
+t-ee71234a = { $album } nije u zbirci računala
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Zahtjeva iz reda poslanih na PC: {size}
@@ -360,6 +396,10 @@ t-a30bbff8 = Izbrisati “{ $nome }”?
 # tr: Pjesme ostaju u biblioteci; nestaje samo playlista.
 t-dba5aa4b = Pjesme ostaju u biblioteci; nestaje samo playlista.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Preuzmi pjesme koje nedostaju (Soulseek)
+t-6d9ac1ec = Preuzmi pjesme koje nedostaju (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Preuzmi bolju verziju
 t-0697826a = Preuzmi bolju verziju
@@ -408,10 +448,6 @@ t-d2202261 = Upari s PC-jem
 # tr: Zatraži od PC-ja ono što nedostaje
 t-7071b1f4 = Zatraži od PC-ja ono što nedostaje
 
-# pt: Pedir as faixas que faltam
-# tr: Zatraži pjesme koje nedostaju
-t-fbe70f47 = Zatraži pjesme koje nedostaju
-
 # pt: Pedir versão melhor ao PC
 # tr: Zatraži bolju verziju od PC-ja
 t-5bf0b3ce = Zatraži bolju verziju od PC-ja
@@ -419,6 +455,10 @@ t-5bf0b3ce = Zatraži bolju verziju od PC-ja
 # pt: Playlist apagada
 # tr: Playlista izbrisana
 t-d1701e08 = Playlista izbrisana
+
+# pt: Receber o álbum completo do PC
+# tr: Primi cijeli album s računala
+t-8758b1db = Primi cijeli album s računala
 
 # pt: Renomeada
 # tr: Preimenovano
@@ -487,6 +527,38 @@ t-c7991823 = Dodaj u playlistu
 # pt: Tirar das amadas
 # tr: Ukloni iz voljenih
 t-780974fa = Ukloni iz voljenih
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Preuzima s Audiophileova GitHuba, provjerava i instalira preko
+t-0a4d2b2d = Preuzima s Audiophileova GitHuba, provjerava i instalira preko
+
+# pt: Baixando {v}… {p}%
+# tr: Preuzimam {v}… {p} %
+t-7c4a7216 = Preuzimam { $v }… { $p } %
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Provjereno. Android će tražiti instalaciju.
+t-d0976282 = Provjereno. Android će tražiti instalaciju.
+
+# pt: Instalada: {v}
+# tr: Instalirano: {v}
+t-7ac7368e = Instalirano: { $v }
+
+# pt: Não deu: {m}
+# tr: Nije uspjelo: {m}
+t-ae03b45b = Nije uspjelo: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Traži na Audiophileovu GitHubu, gdje su i verzije za računalo.
+t-aec4bea9 = Traži na Audiophileovu GitHubu, gdje su i verzije za računalo.
+
+# pt: Versão {v} disponível.
+# tr: Dostupna je verzija {v}.
+t-06482b20 = Dostupna je verzija { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Imate najnoviju verziju.
+t-4d4d54b8 = Imate najnoviju verziju.
 
 # pt: Adicionados
 # tr: Dodano
@@ -632,6 +704,10 @@ t-f379e0de = Pri reprodukciji albuma ili izvođača, sviraj…
 # tr: Pri reprodukciji popisa, sviraj…
 t-cd2e825e = Pri reprodukciji popisa, sviraj…
 
+# pt: Aparência e idioma
+# tr: Izgled i jezik
+t-a9944fef = Izgled i jezik
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Datoteke i mape koje počinju točkom
 t-80a5b8fc = Datoteke i mape koje počinju točkom
@@ -643,6 +719,10 @@ t-c41aa71b = Izvođači koji samo sudjeluju u pjesmama ne ulaze u popis izvođa�
 # pt: As playlists daqui aparecem no PC
 # tr: Ovdašnje playliste pojavljuju se na PC-ju
 t-3d092e92 = Ovdašnje playliste pojavljuju se na PC-ju
+
+# pt: Atualizações
+# tr: Ažuriranja
+t-1a47f822 = Ažuriranja
 
 # pt: Biblioteca
 # tr: Biblioteka
@@ -660,10 +740,6 @@ t-52060d99 = Diskretni klikovi (−26 dB); utišani u bit-perfectu
 # tr: Žično, Bluetooth ili USB
 t-08c010d0 = Žično, Bluetooth ili USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Brojači slušanja i voljene idu sa sinkronizacijom (PC ih spaja sa svojima)
-t-8d9af6c4 = Brojači slušanja i voljene idu sa sinkronizacijom (PC ih spaja sa svojima)
-
 # pt: Cor de destaque
 # tr: Boja naglaska
 t-fb9c5a0a = Boja naglaska
@@ -679,6 +755,10 @@ t-bef3eebc = Izostavlja melodije zvona, alarme, snimke i audioknjige
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Nakon 3 sekunde, “prethodna” ponovno pokreće pjesmu
 t-7778783a = Nakon 3 sekunde, “prethodna” ponovno pokreće pjesmu
+
+# pt: Estatísticas junto com o PC
+# tr: Statistika zajedno s računalom
+t-e88d8dfa = Statistika zajedno s računalom
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statistika, playliste i postavke iz njegove sigurnosne kopije
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Zabilježen je pad aplikacije
 t-43cf4006 = Zabilježen je pad aplikacije
 
-# pt: Interface
-# tr: Sučelje
-t-7d000dd0 = Sučelje
+# pt: Idioma e toque
+# tr: Jezik i dodir
+t-24a71b8b = Jezik i dodir
 
 # pt: Ler tudo de novo
 # tr: Ponovno pročitaj sve
@@ -735,10 +815,6 @@ t-52bb8c96 = Licence
 # pt: Mais tocadas primeiro
 # tr: Najslušanije prvo
 t-416ca59d = Najslušanije prvo
-
-# pt: Mandar estatísticas ao PC
-# tr: Pošalji statistiku na PC
-t-710d36c1 = Pošalji statistiku na PC
 
 # pt: Mandar o relatório
 # tr: Pošalji izvješće
@@ -759,6 +835,10 @@ t-ca8780e3 = Nova ili izbrisana glazba sama ulazi u zbirku
 # pt: Na ordem do disco
 # tr: Redoslijedom diska
 t-f395e454 = Redoslijedom diska
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Pri sinkronizaciji ove odavde idu na računalo, a ono što je sviralo na računalu dodaje se ovdje
+t-126c5174 = Pri sinkronizaciji ove odavde idu na računalo, a ono što je sviralo na računalu dodaje se ovdje
 
 # pt: Nas capas e nos cartões
 # tr: Na omotima i karticama
@@ -784,9 +864,9 @@ t-964caa46 = Ono što je u njima ostaje izvan zbirke
 # tr: Zadano ( ; / feat. & )
 t-88479987 = Zadano ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Računalo i sinkronizacija
+t-3343ca0a = Računalo i sinkronizacija
 
 # pt: Para a direita
 # tr: Udesno
@@ -799,6 +879,10 @@ t-bd7e9662 = Ulijevo
 # pt: Pareamento e sincronização
 # tr: Uparivanje i sinkronizacija
 t-9bbecc99 = Uparivanje i sinkronizacija
+
+# pt: Pasta Música do aparelho
+# tr: Mapa Glazba na uređaju
+t-e5ac3a5f = Mapa Glazba na uređaju
 
 # pt: Pastas com música
 # tr: Mape s glazbom
@@ -819,6 +903,10 @@ t-4da6b58e = Po godini
 # pt: Procurando música nova
 # tr: Traženje nove glazbe
 t-665c8a5c = Traženje nove glazbe
+
+# pt: Procurar ao abrir
+# tr: Provjeri pri otvaranju
+t-d9a344ef = Provjeri pri otvaranju
 
 # pt: Procurar música agora
 # tr: Potraži glazbu sada
@@ -876,9 +964,21 @@ t-1030d89f = Dodirnite za prikaz ili skrivanje; strelice mijenjaju redoslijed
 # tr: Kratki dodiri pri potvrdi, povlačenju i ispuštanju
 t-9405dfed = Kratki dodiri pri potvrdi, povlačenju i ispuštanju
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Jednom dnevno, na Audiophileovu GitHubu; javlja samo novu verziju
+t-36de9add = Jednom dnevno, na Audiophileovu GitHubu; javlja samo novu verziju
+
+# pt: Versão, diagnóstico e licenças
+# tr: Verzija, dijagnostika i licence
+t-b6ec68c7 = Verzija, dijagnostika i licence
+
 # pt: Vibração ao tocar
 # tr: Vibracija pri dodiru
 t-a2a96e11 = Vibracija pri dodiru
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” ide pod B
@@ -928,9 +1028,9 @@ t-d31d4863 = Držite pjesmu, album ili izvođača i odaberite “Dodaj u playlis
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  i ide na PC pri sinkronizaciji.
-t-412ff0dc = {""} i ide na PC pri sinkronizaciji.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  i ide na računalo pri sinkronizaciji; ono što je sviralo na računalu također se broji ovdje.
+t-816e1874 = {""} i ide na računalo pri sinkronizaciji; ono što je sviralo na računalu također se broji ovdje.
 
 # pt: 4 semanas
 # tr: 4 tjedna
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Albumi koje odaberete na PC-ju stižu sami
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
 t-b817045a = Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Uparivanje…

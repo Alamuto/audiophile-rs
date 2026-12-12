@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: η εγκατάσταση δεν ολοκληρώθηκε
+t-e43a5103 = η εγκατάσταση δεν ολοκληρώθηκε
+
+# pt: falhou o download
+# tr: η λήψη απέτυχε
+t-ae5a2aaf = η λήψη απέτυχε
+
+# pt: instalação cancelada
+# tr: η εγκατάσταση ακυρώθηκε
+t-1abbda4a = η εγκατάσταση ακυρώθηκε
+
+# pt: o Android recusou a instalação
+# tr: το Android αρνήθηκε την εγκατάσταση
+t-668ee399 = το Android αρνήθηκε την εγκατάσταση
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: το αρχείο που κατέβηκε δεν ταιριάζει (SHA-256)
+t-4d11de51 = το αρχείο που κατέβηκε δεν ταιριάζει (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: η έκδοση δεν έχει SHA-256
+t-0df84d4a = η έκδοση δεν έχει SHA-256
+
+# pt: sem conexão
+# tr: χωρίς σύνδεση
+t-c3c74428 = χωρίς σύνδεση
+
 # pt: Não deu: {message}
 # tr: Δεν έγινε: {message}
 t-bc1a1d3f = Δεν έγινε: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Αίτημα προς το PC: καλύτερη έκδοση του
 # tr: Αίτημα προς το PC: {rotulo}
 t-548d1ef4 = Αίτημα προς το PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Λήψη ολόκληρου του {album} από τον υπολογιστή ({n})
+t-0b276fe2 = Λήψη ολόκληρου του { $album } από τον υπολογιστή ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
 t-02016940 = Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
+
+# pt: {album} não está na coleção do PC
+# tr: Το {album} δεν είναι στη συλλογή του υπολογιστή
+t-ee71234a = Το { $album } δεν είναι στη συλλογή του υπολογιστή
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} αιτήματα της ουράς παραδόθηκαν στο PC
@@ -360,6 +396,10 @@ t-a30bbff8 = Διαγραφή της λίστας «{ $nome }»;
 # tr: Τα κομμάτια μένουν στη βιβλιοθήκη· διαγράφεται μόνο η λίστα.
 t-dba5aa4b = Τα κομμάτια μένουν στη βιβλιοθήκη· διαγράφεται μόνο η λίστα.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Λήψη των κομματιών που λείπουν (Soulseek)
+t-6d9ac1ec = Λήψη των κομματιών που λείπουν (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Λήψη καλύτερης έκδοσης
 t-0697826a = Λήψη καλύτερης έκδοσης
@@ -408,10 +448,6 @@ t-d2202261 = Σύζευξη με το PC
 # tr: Ζητήστε από το PC ό,τι λείπει
 t-7071b1f4 = Ζητήστε από το PC ό,τι λείπει
 
-# pt: Pedir as faixas que faltam
-# tr: Ζήτηση των κομματιών που λείπουν
-t-fbe70f47 = Ζήτηση των κομματιών που λείπουν
-
 # pt: Pedir versão melhor ao PC
 # tr: Ζήτηση καλύτερης έκδοσης από το PC
 t-5bf0b3ce = Ζήτηση καλύτερης έκδοσης από το PC
@@ -419,6 +455,10 @@ t-5bf0b3ce = Ζήτηση καλύτερης έκδοσης από το PC
 # pt: Playlist apagada
 # tr: Η λίστα διαγράφηκε
 t-d1701e08 = Η λίστα διαγράφηκε
+
+# pt: Receber o álbum completo do PC
+# tr: Λήψη ολόκληρου του άλμπουμ από τον υπολογιστή
+t-8758b1db = Λήψη ολόκληρου του άλμπουμ από τον υπολογιστή
 
 # pt: Renomeada
 # tr: Μετονομάστηκε
@@ -487,6 +527,38 @@ t-c7991823 = Προσθήκη σε λίστα
 # pt: Tirar das amadas
 # tr: Αφαίρεση από τα αγαπημένα
 t-780974fa = Αφαίρεση από τα αγαπημένα
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Κατεβάζει από το GitHub του Audiophile, ελέγχει και εγκαθιστά από πάνω
+t-0a4d2b2d = Κατεβάζει από το GitHub του Audiophile, ελέγχει και εγκαθιστά από πάνω
+
+# pt: Baixando {v}… {p}%
+# tr: Λήψη {v}… {p}%
+t-7c4a7216 = Λήψη { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Ελέγχθηκε. Το Android θα ζητήσει εγκατάσταση.
+t-d0976282 = Ελέγχθηκε. Το Android θα ζητήσει εγκατάσταση.
+
+# pt: Instalada: {v}
+# tr: Εγκατεστημένη: {v}
+t-7ac7368e = Εγκατεστημένη: { $v }
+
+# pt: Não deu: {m}
+# tr: Δεν έγινε: {m}
+t-ae03b45b = Δεν έγινε: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Ψάχνει στο GitHub του Audiophile, εκεί που είναι και οι εκδόσεις για υπολογιστή.
+t-aec4bea9 = Ψάχνει στο GitHub του Audiophile, εκεί που είναι και οι εκδόσεις για υπολογιστή.
+
+# pt: Versão {v} disponível.
+# tr: Διαθέσιμη η έκδοση {v}.
+t-06482b20 = Διαθέσιμη η έκδοση { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Έχετε την πιο νέα έκδοση.
+t-4d4d54b8 = Έχετε την πιο νέα έκδοση.
 
 # pt: Adicionados
 # tr: Προστέθηκαν
@@ -632,6 +704,10 @@ t-f379e0de = Κατά την αναπαραγωγή από άλμπουμ ή κ�
 # tr: Κατά την αναπαραγωγή από λίστα, να παίζει…
 t-cd2e825e = Κατά την αναπαραγωγή από λίστα, να παίζει…
 
+# pt: Aparência e idioma
+# tr: Εμφάνιση και γλώσσα
+t-a9944fef = Εμφάνιση και γλώσσα
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Αρχεία και φάκελοι που ξεκινούν με τελεία
 t-80a5b8fc = Αρχεία και φάκελοι που ξεκινούν με τελεία
@@ -643,6 +719,10 @@ t-c41aa71b = Οι καλλιτέχνες που συμμετέχουν μόνο 
 # pt: As playlists daqui aparecem no PC
 # tr: Οι λίστες από εδώ εμφανίζονται στο PC
 t-3d092e92 = Οι λίστες από εδώ εμφανίζονται στο PC
+
+# pt: Atualizações
+# tr: Ενημερώσεις
+t-1a47f822 = Ενημερώσεις
 
 # pt: Biblioteca
 # tr: Βιβλιοθήκη
@@ -660,10 +740,6 @@ t-52060d99 = Διακριτικά κλικ (−26 dB)· σίγαση στο bit-
 # tr: Ενσύρματα, Bluetooth ή USB
 t-08c010d0 = Ενσύρματα, Bluetooth ή USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Οι μετρήσεις και τα αγαπημένα μεταφέρονται με τον συγχρονισμό (το PC τα συγχωνεύει με τα δικά του)
-t-8d9af6c4 = Οι μετρήσεις και τα αγαπημένα μεταφέρονται με τον συγχρονισμό (το PC τα συγχωνεύει με τα δικά του)
-
 # pt: Cor de destaque
 # tr: Χρώμα έμφασης
 t-fb9c5a0a = Χρώμα έμφασης
@@ -679,6 +755,10 @@ t-bef3eebc = Αφήνει εκτός ήχους κλήσης, ξυπνητήρι
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
 t-7778783a = Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
+
+# pt: Estatísticas junto com o PC
+# tr: Στατιστικά μαζί με τον υπολογιστή
+t-e88d8dfa = Στατιστικά μαζί με τον υπολογιστή
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Στατιστικά, λίστες και ρυθμίσεις από το αντίγραφο ασφαλείας του
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Υπάρχει καταγεγραμμένο σφάλμα
 t-43cf4006 = Υπάρχει καταγεγραμμένο σφάλμα
 
-# pt: Interface
-# tr: Διεπαφή
-t-7d000dd0 = Διεπαφή
+# pt: Idioma e toque
+# tr: Γλώσσα και αφή
+t-24a71b8b = Γλώσσα και αφή
 
 # pt: Ler tudo de novo
 # tr: Νέα ανάγνωση των πάντων
@@ -735,10 +815,6 @@ t-52bb8c96 = Άδειες χρήσης
 # pt: Mais tocadas primeiro
 # tr: Πρώτα τα πιο παιγμένα
 t-416ca59d = Πρώτα τα πιο παιγμένα
-
-# pt: Mandar estatísticas ao PC
-# tr: Αποστολή στατιστικών στο PC
-t-710d36c1 = Αποστολή στατιστικών στο PC
 
 # pt: Mandar o relatório
 # tr: Αποστολή της αναφοράς
@@ -759,6 +835,10 @@ t-ca8780e3 = Η νέα ή διαγραμμένη μουσική μπαίνει �
 # pt: Na ordem do disco
 # tr: Με τη σειρά του δίσκου
 t-f395e454 = Με τη σειρά του δίσκου
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Στον συγχρονισμό, όσα είναι εδώ πάνε στον υπολογιστή και όσα έπαιξαν εκεί προστίθενται εδώ
+t-126c5174 = Στον συγχρονισμό, όσα είναι εδώ πάνε στον υπολογιστή και όσα έπαιξαν εκεί προστίθενται εδώ
 
 # pt: Nas capas e nos cartões
 # tr: Στα εξώφυλλα και στις κάρτες
@@ -784,9 +864,9 @@ t-964caa46 = Ό,τι περιέχουν μένει εκτός της συλλο�
 # tr: Τα προεπιλεγμένα ( ; / feat. & )
 t-88479987 = Τα προεπιλεγμένα ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Υπολογιστής και συγχρονισμός
+t-3343ca0a = Υπολογιστής και συγχρονισμός
 
 # pt: Para a direita
 # tr: Προς τα δεξιά
@@ -799,6 +879,10 @@ t-bd7e9662 = Προς τα αριστερά
 # pt: Pareamento e sincronização
 # tr: Σύζευξη και συγχρονισμός
 t-9bbecc99 = Σύζευξη και συγχρονισμός
+
+# pt: Pasta Música do aparelho
+# tr: Φάκελος Μουσική της συσκευής
+t-e5ac3a5f = Φάκελος Μουσική της συσκευής
 
 # pt: Pastas com música
 # tr: Φάκελοι με μουσική
@@ -819,6 +903,10 @@ t-4da6b58e = Ανά έτος
 # pt: Procurando música nova
 # tr: Αναζήτηση νέας μουσικής
 t-665c8a5c = Αναζήτηση νέας μουσικής
+
+# pt: Procurar ao abrir
+# tr: Έλεγχος στο άνοιγμα
+t-d9a344ef = Έλεγχος στο άνοιγμα
 
 # pt: Procurar música agora
 # tr: Αναζήτηση μουσικής τώρα
@@ -876,9 +964,21 @@ t-1030d89f = Πατήστε για εμφάνιση ή απόκρυψη· τα �
 # tr: Σύντομες δονήσεις στην επιβεβαίωση, στη μεταφορά και στην απόθεση
 t-9405dfed = Σύντομες δονήσεις στην επιβεβαίωση, στη μεταφορά και στην απόθεση
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Μία φορά τη μέρα, στο GitHub του Audiophile· ειδοποιεί μόνο για νέα έκδοση
+t-36de9add = Μία φορά τη μέρα, στο GitHub του Audiophile· ειδοποιεί μόνο για νέα έκδοση
+
+# pt: Versão, diagnóstico e licenças
+# tr: Έκδοση, διαγνωστικά και άδειες
+t-b6ec68c7 = Έκδοση, διαγνωστικά και άδειες
+
 # pt: Vibração ao tocar
 # tr: Απτική ανάδραση
 t-a2a96e11 = Απτική ανάδραση
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: Το «The Beatles» μπαίνει στο B
@@ -928,9 +1028,9 @@ t-d31d4863 = Κρατήστε πατημένο ένα κομμάτι, ένα ά�
 # tr: Άλμπουμ{ano}
 t-1b59a9fd = Άλμπουμ{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  και πηγαίνει στο PC κατά τον συγχρονισμό.
-t-412ff0dc = {""} και πηγαίνει στο PC κατά τον συγχρονισμό.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  και πηγαίνει στον υπολογιστή στον συγχρονισμό· όσα έπαιξαν στον υπολογιστή μετράνε κι εδώ.
+t-816e1874 = {""} και πηγαίνει στον υπολογιστή στον συγχρονισμό· όσα έπαιξαν στον υπολογιστή μετράνε κι εδώ.
 
 # pt: 4 semanas
 # tr: 4 εβδομάδες
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Τα άλμπουμ που επιλέγετε στο PC έρχον�
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
 t-b817045a = Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Σύζευξη…

@@ -310,6 +310,33 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         // agora a mais tocada é o Dummy (9 no celular contra 5 no PC)
         rodada!().await.unwrap();
         assert!(!tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
+
+        // 1.0.1: "receber o álbum completo" acha pela grafia aproximada e põe o álbum na escolha
+        let r = ap.chamar(Operacao::ReceberAlbum { artista: "massive attack".into(), album: "Mezzanine (Deluxe)".into() }).await.unwrap();
+        assert_eq!((r["found"].as_bool(), r["folder"].as_str(), r["tracks"].as_u64()), (Some(true), Some("Massive Attack/Mezzanine"), Some(1)));
+        assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["selecao"]["albuns"], json!(["Massive Attack/Mezzanine"]));
+        rodada!().await.unwrap();
+        assert!(tem("Massive Attack/Mezzanine/01 Angel.opus"));
+        let r = ap.chamar(Operacao::ReceberAlbum { artista: "Ninguém".into(), album: "Nada".into() }).await.unwrap();
+        assert_eq!(r["found"], false);
+
+        // 1.0.1: o histórico do PC, da mais velha para a mais nova, a partir de `desde`
+        m.registrar_ouvida(&core_store::Reproducao {
+            faixa_id: None,
+            caminho: flac(0),
+            titulo: "Angel".into(),
+            artistas: ";Massive Attack;".into(),
+            album: "Mezzanine".into(),
+            duracao_ms: 60_000,
+            quando: 5_000,
+            tocado_ms: 60_000,
+            aparelho: "desktop".into(),
+        })
+        .unwrap();
+        let h = ap.chamar(Operacao::HistoricoPc { desde: 0, limite: 0 }).await.unwrap();
+        assert_eq!(h["plays"][0]["title"], "Angel");
+        assert_eq!(h["more"], false);
+        assert!(ap.chamar(Operacao::HistoricoPc { desde: 5_000, limite: 0 }).await.unwrap()["plays"].as_array().unwrap().is_empty());
         ap.fechar().await;
     });
     m.remoto_desligar();

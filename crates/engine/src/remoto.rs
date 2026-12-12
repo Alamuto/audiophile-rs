@@ -617,6 +617,28 @@ impl Hub for HubMotor {
                     "albums": lista.iter().map(|a| json!({"title": a.titulo, "year": a.ano, "mbid": a.mbid})).collect::<Vec<_>>(),
                 }))
             }
+            Operacao::ReceberAlbum { artista, album } => {
+                let r = m.receber_album(a, &artista, &album).map_err(interno)?;
+                Ok(match r {
+                    Some((pasta, faixas)) => json!({"found": true, "folder": pasta, "tracks": faixas}),
+                    None => json!({"found": false}),
+                })
+            }
+            Operacao::HistoricoPc { desde, limite } => {
+                let limite = if limite == 0 { 5_000 } else { limite.min(20_000) } as usize;
+                let h = m.com_banco(|b| b.historico_desde(desde, limite)).map_err(interno)?;
+                Ok(json!({
+                    "plays": h.iter().map(|r| json!({
+                        "when": r.quando,
+                        "ms": r.tocado_ms,
+                        "duration_ms": r.duracao_ms,
+                        "title": r.titulo,
+                        "artists": r.artistas,
+                        "album": r.album,
+                    })).collect::<Vec<_>>(),
+                    "more": h.len() == limite,
+                }))
+            }
             Operacao::EstatisticasPc => {
                 let prontos = m.config().esteira.prontos;
                 let arq = prontos

@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: نصب کامل نشد
+t-e43a5103 = نصب کامل نشد
+
+# pt: falhou o download
+# tr: دانلود ناموفق بود
+t-ae5a2aaf = دانلود ناموفق بود
+
+# pt: instalação cancelada
+# tr: نصب لغو شد
+t-1abbda4a = نصب لغو شد
+
+# pt: o Android recusou a instalação
+# tr: Android نصب را رد کرد
+t-668ee399 = Android نصب را رد کرد
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: فایل دانلودشده مطابقت ندارد (SHA-256)
+t-4d11de51 = فایل دانلودشده مطابقت ندارد (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: نسخه SHA-256 ندارد
+t-0df84d4a = نسخه SHA-256 ندارد
+
+# pt: sem conexão
+# tr: بدون اتصال
+t-c3c74428 = بدون اتصال
+
 # pt: Não deu: {message}
 # tr: نشد: {message}
 t-bc1a1d3f = نشد: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = درخواست برای کامپیوتر: نسخه بهتر { $albu
 # tr: درخواست برای کامپیوتر: {rotulo}
 t-548d1ef4 = درخواست برای کامپیوتر: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: دریافت کامل {album} از رایانه ({n})
+t-0b276fe2 = دریافت کامل { $album } از رایانه ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: بدون اتصال: وقتی کامپیوتر برگردد ارسال می‌شود
 t-02016940 = بدون اتصال: وقتی کامپیوتر برگردد ارسال می‌شود
+
+# pt: {album} não está na coleção do PC
+# tr: {album} در مجموعهٔ رایانه نیست
+t-ee71234a = { $album } در مجموعهٔ رایانه نیست
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} درخواست صف‌شده به کامپیوتر تحویل داده شد
@@ -360,6 +396,10 @@ t-a30bbff8 = «{ $nome }» حذف شود؟
 # tr: آهنگ‌ها در کتابخانه می‌مانند؛ فقط لیست پخش از بین می‌رود.
 t-dba5aa4b = آهنگ‌ها در کتابخانه می‌مانند؛ فقط لیست پخش از بین می‌رود.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: دانلود قطعه‌های ناقص (Soulseek)
+t-6d9ac1ec = دانلود قطعه‌های ناقص (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: دانلود نسخه بهتر
 t-0697826a = دانلود نسخه بهتر
@@ -408,10 +448,6 @@ t-d2202261 = جفت‌سازی با کامپیوتر
 # tr: درخواست موارد کم‌شده از کامپیوتر
 t-7071b1f4 = درخواست موارد کم‌شده از کامپیوتر
 
-# pt: Pedir as faixas que faltam
-# tr: درخواست آهنگ‌های کم‌شده
-t-fbe70f47 = درخواست آهنگ‌های کم‌شده
-
 # pt: Pedir versão melhor ao PC
 # tr: درخواست نسخه بهتر از کامپیوتر
 t-5bf0b3ce = درخواست نسخه بهتر از کامپیوتر
@@ -419,6 +455,10 @@ t-5bf0b3ce = درخواست نسخه بهتر از کامپیوتر
 # pt: Playlist apagada
 # tr: لیست پخش حذف شد
 t-d1701e08 = لیست پخش حذف شد
+
+# pt: Receber o álbum completo do PC
+# tr: دریافت کامل آلبوم از رایانه
+t-8758b1db = دریافت کامل آلبوم از رایانه
 
 # pt: Renomeada
 # tr: نام تغییر کرد
@@ -487,6 +527,38 @@ t-c7991823 = افزودن به لیست پخش
 # pt: Tirar das amadas
 # tr: حذف از مورد علاقه‌ها
 t-780974fa = حذف از مورد علاقه‌ها
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: از GitHub برنامهٔ Audiophile دانلود می‌کند، بررسی می‌کند و روی همین نصب می‌کند
+t-0a4d2b2d = از GitHub برنامهٔ Audiophile دانلود می‌کند، بررسی می‌کند و روی همین نصب می‌کند
+
+# pt: Baixando {v}… {p}%
+# tr: در حال دانلود {v}… {p}٪
+t-7c4a7216 = در حال دانلود { $v }… { $p }٪
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: بررسی شد. Android برای نصب می‌پرسد.
+t-d0976282 = بررسی شد. Android برای نصب می‌پرسد.
+
+# pt: Instalada: {v}
+# tr: نصب‌شده: {v}
+t-7ac7368e = نصب‌شده: { $v }
+
+# pt: Não deu: {m}
+# tr: نشد: {m}
+t-ae03b45b = نشد: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: در GitHub برنامهٔ Audiophile می‌گردد، همان جای نسخه‌های رایانه.
+t-aec4bea9 = در GitHub برنامهٔ Audiophile می‌گردد، همان جای نسخه‌های رایانه.
+
+# pt: Versão {v} disponível.
+# tr: نسخهٔ {v} موجود است.
+t-06482b20 = نسخهٔ { $v } موجود است.
+
+# pt: Você está na versão mais nova.
+# tr: جدیدترین نسخه را دارید.
+t-4d4d54b8 = جدیدترین نسخه را دارید.
 
 # pt: Adicionados
 # tr: اضافه‌شده‌ها
@@ -632,6 +704,10 @@ t-f379e0de = هنگام پخش از یک آلبوم یا هنرمند، پخش �
 # tr: هنگام پخش از یک فهرست، پخش کن…
 t-cd2e825e = هنگام پخش از یک فهرست، پخش کن…
 
+# pt: Aparência e idioma
+# tr: ظاهر و زبان
+t-a9944fef = ظاهر و زبان
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: فایل‌ها و پوشه‌هایی که با نقطه شروع می‌شوند
 t-80a5b8fc = فایل‌ها و پوشه‌هایی که با نقطه شروع می‌شوند
@@ -643,6 +719,10 @@ t-c41aa71b = هنرمندانی که فقط در آهنگ‌ها همکاری د
 # pt: As playlists daqui aparecem no PC
 # tr: لیست‌های پخش اینجا روی کامپیوتر هم نمایش داده می‌شوند
 t-3d092e92 = لیست‌های پخش اینجا روی کامپیوتر هم نمایش داده می‌شوند
+
+# pt: Atualizações
+# tr: به‌روزرسانی‌ها
+t-1a47f822 = به‌روزرسانی‌ها
 
 # pt: Biblioteca
 # tr: کتابخانه
@@ -660,10 +740,6 @@ t-52060d99 = کلیک‌های ملایم (−26 dB)؛ در bit-perfect بی‌�
 # tr: سیمی، بلوتوث یا یواس‌بی
 t-08c010d0 = سیمی، بلوتوث یا یواس‌بی
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: تعداد پخش و علاقه‌مندی‌ها همراه همگام‌سازی می‌روند (کامپیوتر با داده‌های خودش ادغام می‌کند)
-t-8d9af6c4 = تعداد پخش و علاقه‌مندی‌ها همراه همگام‌سازی می‌روند (کامپیوتر با داده‌های خودش ادغام می‌کند)
-
 # pt: Cor de destaque
 # tr: رنگ تأکید
 t-fb9c5a0a = رنگ تأکید
@@ -679,6 +755,10 @@ t-bef3eebc = زنگ‌ها، هشدارها، ضبط‌ها و کتاب‌های
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: بعد از ۳ ثانیه، «قبلی» آهنگ را از اول پخش می‌کند
 t-7778783a = بعد از ۳ ثانیه، «قبلی» آهنگ را از اول پخش می‌کند
+
+# pt: Estatísticas junto com o PC
+# tr: آمار همراه با رایانه
+t-e88d8dfa = آمار همراه با رایانه
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: آمار، لیست‌های پخش و تنظیمات از پشتیبان آن
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: یک خطای ثبت‌شده وجود دارد
 t-43cf4006 = یک خطای ثبت‌شده وجود دارد
 
-# pt: Interface
-# tr: رابط کاربری
-t-7d000dd0 = رابط کاربری
+# pt: Idioma e toque
+# tr: زبان و لمس
+t-24a71b8b = زبان و لمس
 
 # pt: Ler tudo de novo
 # tr: بررسی دوباره همه چیز
@@ -735,10 +815,6 @@ t-52bb8c96 = مجوزها
 # pt: Mais tocadas primeiro
 # tr: پرپخش‌ترین‌ها اول
 t-416ca59d = پرپخش‌ترین‌ها اول
-
-# pt: Mandar estatísticas ao PC
-# tr: ارسال آمار به کامپیوتر
-t-710d36c1 = ارسال آمار به کامپیوتر
 
 # pt: Mandar o relatório
 # tr: ارسال گزارش
@@ -759,6 +835,10 @@ t-ca8780e3 = موسیقی جدید یا حذف‌شده خودکار به مجم
 # pt: Na ordem do disco
 # tr: به ترتیب دیسک
 t-f395e454 = به ترتیب دیسک
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: در همگام‌سازی، آمار اینجا به رایانه می‌رود و آنچه در رایانه پخش شده به اینجا اضافه می‌شود
+t-126c5174 = در همگام‌سازی، آمار اینجا به رایانه می‌رود و آنچه در رایانه پخش شده به اینجا اضافه می‌شود
 
 # pt: Nas capas e nos cartões
 # tr: روی کاورها و کارت‌ها
@@ -784,9 +864,9 @@ t-964caa46 = آنچه در آن‌هاست خارج از مجموعه می‌م�
 # tr: پیش‌فرض‌ها ( ; / feat. & )
 t-88479987 = پیش‌فرض‌ها ( ; / feat. & )
 
-# pt: PC
-# tr: کامپیوتر
-t-2e000424 = کامپیوتر
+# pt: PC e sincronização
+# tr: رایانه و همگام‌سازی
+t-3343ca0a = رایانه و همگام‌سازی
 
 # pt: Para a direita
 # tr: به راست
@@ -799,6 +879,10 @@ t-bd7e9662 = به چپ
 # pt: Pareamento e sincronização
 # tr: جفت‌سازی و همگام‌سازی
 t-9bbecc99 = جفت‌سازی و همگام‌سازی
+
+# pt: Pasta Música do aparelho
+# tr: پوشهٔ موسیقی دستگاه
+t-e5ac3a5f = پوشهٔ موسیقی دستگاه
 
 # pt: Pastas com música
 # tr: پوشه‌های موسیقی
@@ -819,6 +903,10 @@ t-4da6b58e = بر اساس سال
 # pt: Procurando música nova
 # tr: در حال جستجوی موسیقی جدید
 t-665c8a5c = در حال جستجوی موسیقی جدید
+
+# pt: Procurar ao abrir
+# tr: بررسی هنگام باز کردن
+t-d9a344ef = بررسی هنگام باز کردن
 
 # pt: Procurar música agora
 # tr: همین حالا موسیقی را جستجو کن
@@ -876,9 +964,21 @@ t-1030d89f = برای نمایش یا پنهان کردن ضربه بزنید؛ 
 # tr: لرزش‌های کوتاه هنگام تأیید، کشیدن و رها کردن
 t-9405dfed = لرزش‌های کوتاه هنگام تأیید، کشیدن و رها کردن
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: روزی یک بار، در GitHub برنامهٔ Audiophile؛ فقط اگر نسخهٔ تازه باشد خبر می‌دهد
+t-36de9add = روزی یک بار، در GitHub برنامهٔ Audiophile؛ فقط اگر نسخهٔ تازه باشد خبر می‌دهد
+
+# pt: Versão, diagnóstico e licenças
+# tr: نسخه، عیب‌یابی و مجوزها
+t-b6ec68c7 = نسخه، عیب‌یابی و مجوزها
+
 # pt: Vibração ao tocar
 # tr: بازخورد لرزشی
 t-a2a96e11 = بازخورد لرزشی
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: «The Beatles» زیر B قرار می‌گیرد
@@ -928,9 +1028,9 @@ t-d31d4863 = یک آهنگ، آلبوم یا هنرمند را نگه دارید
 # tr: آلبوم{ano}
 t-1b59a9fd = آلبوم{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  و هنگام همگام‌سازی به کامپیوتر می‌رود.
-t-412ff0dc = {""} و هنگام همگام‌سازی به کامپیوتر می‌رود.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  و هنگام همگام‌سازی به رایانه می‌رود؛ آنچه در رایانه پخش شده هم اینجا شمرده می‌شود.
+t-816e1874 = {""} و هنگام همگام‌سازی به رایانه می‌رود؛ آنچه در رایانه پخش شده هم اینجا شمرده می‌شود.
 
 # pt: 4 semanas
 # tr: ۴ هفته
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = آلبوم‌هایی که روی کامپیوتر انتخاب م�
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و جفت‌سازی شروع می‌شود.
 t-b817045a = یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و جفت‌سازی شروع می‌شود.
+
+# pt: PC
+# tr: کامپیوتر
+t-2e000424 = کامپیوتر
 
 # pt: Pareando…
 # tr: در حال جفت‌سازی…

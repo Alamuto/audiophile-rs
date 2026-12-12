@@ -86,7 +86,9 @@ private fun BarraTopo(lista: LazyListState, titulo: String, cor: Color, nav: Nav
     val rolou by remember { derivedStateOf { lista.firstVisibleItemIndex > 0 || lista.firstVisibleItemScrollOffset > 520 } }
     val alfa by animateFloatAsState(if (rolou) 1f else 0f, Tokens.smooth(), label = "barra")
     Box(Modifier.fillMaxWidth()) {
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = alfa }.background(Brush.verticalGradient(listOf(cor, cor.copy(alpha = 0.92f)))))
+        // 1.0.1: opaca (o fundo sólido por baixo da cor da capa, que tem transparência): o que rola não
+        // aparece através dela
+        Box(Modifier.matchParentSize().graphicsLayer { alpha = alfa }.background(cores.bg).background(cor))
         Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
             BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
             Texto(titulo, Tokens.tipoHeadline, modifier = Modifier.weight(1f).graphicsLayer { alpha = alfa })

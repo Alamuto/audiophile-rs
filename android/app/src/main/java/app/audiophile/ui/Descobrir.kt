@@ -81,7 +81,8 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     var inteira by remember { mutableStateOf(false) }
     var decorrido by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { generos = withContext(Dispatchers.IO) { runCatching { b.generosDescobrir() }.getOrDefault(emptyList()) }.take(12) }
-    LaunchedEffect(genero, c) {
+    // só o gênero refaz o feed: a coleção recarrega a cada "Amar" e o feed trocava debaixo do dedo
+    LaunchedEffect(genero) {
         feed = withContext(Dispatchers.IO) { runCatching { b.descobrir(genero, semente, 60u, estado.prefs.faixasOcultas) }.getOrDefault(emptyList()) }.map { it.toInt() }
     }
     val pager = rememberPagerState { feed.size }

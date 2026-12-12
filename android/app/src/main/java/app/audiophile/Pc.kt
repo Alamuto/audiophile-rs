@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.audiophile.ui.Ui
+import app.audiophile.ui.plural
 import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
@@ -296,6 +297,26 @@ class Pc(private val ctx: Context, private val e: Estado) {
             if (acao == "melhorar") trf("Pedido ao PC: versão melhor de {album}", "album" to album) else trf("Pedido ao PC: completar {album}", "album" to album),
         )
 
+    /** 1.0.1: o álbum inteiro da coleção do PC neste aparelho, já na próxima sincronização (que começa agora). */
+    fun receberAlbum(artista: String, album: String) {
+        e.escopo.launch {
+            val r = runCatching { chamar(JSONObject().put("op", "receber_album").put("artista", artista).put("album", album)) }
+            r.onFailure {
+                tratar(it)
+                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
+            }
+            val j = r.getOrNull() ?: return@launch
+            if (!j.optBoolean("found")) {
+                Ui.avisar(trf("{album} não está na coleção do PC", "album" to album))
+                return@launch
+            }
+            val k = uniffi.audiophile_nucleo.chaveAlbum(artista, album)
+            if (k.isNotEmpty()) e.prefs.albunsInteiros = (e.prefs.albunsInteiros + k).distinct()
+            Ui.avisar(trf("Recebendo {album} inteiro do PC ({n})", "album" to album, "n" to plural(j.optInt("tracks"), tr("faixa"), tr("faixas"))))
+            sincronizarAgora()
+        }
+    }
+
     /** Evita pedir duas vezes o mesmo no mesmo dia (8 a 80 caracteres). */
     private fun chave(a: String, b: String): String {
         val dia = System.currentTimeMillis() / 86_400_000L
@@ -352,6 +373,27 @@ class Pc(private val ctx: Context, private val e: Estado) {
         return runCatching { chamar(JSONObject().put("op", "estatisticas_aparelho").put("dados", dados)) }.isSuccess
     }
 
+    /**
+     * 1.0.1: as reproduções do PC entram no histórico daqui (marcadas como do PC), em lotes, a partir da
+     * última que já veio. As estatísticas do celular passam a contar as duas.
+     */
+    suspend fun receberHistoricoPc(): Int {
+        val b = e.bib ?: return 0
+        var total = 0
+        repeat(20) {
+            val desde = withContext(Dispatchers.IO) { b.historicoPcUltimo() }
+            val r = runCatching { chamar(JSONObject().put("op", "historico_pc").put("desde", desde).put("limite", 5000)) }.getOrNull() ?: return total
+            val n = withContext(Dispatchers.IO) { runCatching { b.importarHistoricoPc(r.toString()).toInt() }.getOrDefault(0) }
+            total += n
+            if (n == 0 || !r.optBoolean("more")) {
+                if (total > 0) withContext(Dispatchers.Main) { e.recarregar() }
+                return total
+            }
+        }
+        if (total > 0) withContext(Dispatchers.Main) { e.recarregar() }
+        return total
+    }
+
     suspend fun enviarPlaylists(): Boolean {
         val b = e.bib ?: return false
         val c = e.colecao
@@ -381,9 +423,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
         var terminou = false
         val fim =
             runCatching {
+                // o que já está na pasta da música por outro caminho não vem de novo (retorno 1.0)
+                val inteiros = e.prefs.albunsInteiros.toSet()
+                val alheios = withContext(Dispatchers.IO) { e.bib?.albunsAlheios(e.pastaSync) ?: emptyMap() }.filterKeys { it !in inteiros }
                 a.sincronizar(
                     e.pastaSync,
                     false,
+                    alheios,
                     object : OuvinteSync {
                         override fun andamento(x: AndamentoSync) {
                             e.escopo.launch { if (!terminou) sync = x }
@@ -399,7 +445,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
         val f = fim.getOrNull() ?: return null
         ultimoSync = f
         if (f.baixados > 0u || f.removidos > 0u) e.varrer()
-        if (e.prefs.enviarEstatisticas) enviarEstatisticas()
+        if (e.prefs.enviarEstatisticas) {
+            enviarEstatisticas()
+            receberHistoricoPc()
+        }
         if (e.prefs.enviarPlaylists) enviarPlaylists()
         return f
     }

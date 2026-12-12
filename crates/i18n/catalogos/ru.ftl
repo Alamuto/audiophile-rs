@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: установка не завершилась
+t-e43a5103 = установка не завершилась
+
+# pt: falhou o download
+# tr: загрузка не удалась
+t-ae5a2aaf = загрузка не удалась
+
+# pt: instalação cancelada
+# tr: установка отменена
+t-1abbda4a = установка отменена
+
+# pt: o Android recusou a instalação
+# tr: Android отклонил установку
+t-668ee399 = Android отклонил установку
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: скачанный файл не совпадает (SHA-256)
+t-4d11de51 = скачанный файл не совпадает (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: в выпуске нет SHA-256
+t-0df84d4a = в выпуске нет SHA-256
+
+# pt: sem conexão
+# tr: нет соединения
+t-c3c74428 = нет соединения
+
 # pt: Não deu: {message}
 # tr: Не получилось: {message}
 t-bc1a1d3f = Не получилось: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Запрос на ПК: лучшая версия { $album }
 # tr: Запрос на ПК: {rotulo}
 t-548d1ef4 = Запрос на ПК: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Получаю весь {album} с ПК ({n})
+t-0b276fe2 = Получаю весь { $album } с ПК ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Нет соединения: отправится, когда ПК вернётся
 t-02016940 = Нет соединения: отправится, когда ПК вернётся
+
+# pt: {album} não está na coleção do PC
+# tr: {album} нет в коллекции ПК
+t-ee71234a = { $album } нет в коллекции ПК
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Запросов из очереди доставлено на ПК: {size}
@@ -360,6 +396,10 @@ t-a30bbff8 = Удалить «{ $nome }»?
 # tr: Треки останутся в медиатеке; исчезнет только плейлист.
 t-dba5aa4b = Треки останутся в медиатеке; исчезнет только плейлист.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Скачать недостающие треки (Soulseek)
+t-6d9ac1ec = Скачать недостающие треки (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Скачать лучшую версию
 t-0697826a = Скачать лучшую версию
@@ -408,10 +448,6 @@ t-d2202261 = Связать с ПК
 # tr: Попросить ПК недостающее
 t-7071b1f4 = Попросить ПК недостающее
 
-# pt: Pedir as faixas que faltam
-# tr: Запросить недостающие треки
-t-fbe70f47 = Запросить недостающие треки
-
 # pt: Pedir versão melhor ao PC
 # tr: Попросить ПК лучшую версию
 t-5bf0b3ce = Попросить ПК лучшую версию
@@ -419,6 +455,10 @@ t-5bf0b3ce = Попросить ПК лучшую версию
 # pt: Playlist apagada
 # tr: Плейлист удалён
 t-d1701e08 = Плейлист удалён
+
+# pt: Receber o álbum completo do PC
+# tr: Получить весь альбом с ПК
+t-8758b1db = Получить весь альбом с ПК
 
 # pt: Renomeada
 # tr: Переименовано
@@ -487,6 +527,38 @@ t-c7991823 = Добавить в плейлист
 # pt: Tirar das amadas
 # tr: Убрать из любимых
 t-780974fa = Убрать из любимых
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Скачивает с GitHub Audiophile, проверяет и устанавливает поверх
+t-0a4d2b2d = Скачивает с GitHub Audiophile, проверяет и устанавливает поверх
+
+# pt: Baixando {v}… {p}%
+# tr: Загрузка {v}… {p}%
+t-7c4a7216 = Загрузка { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Проверено. Android попросит установить.
+t-d0976282 = Проверено. Android попросит установить.
+
+# pt: Instalada: {v}
+# tr: Установлена: {v}
+t-7ac7368e = Установлена: { $v }
+
+# pt: Não deu: {m}
+# tr: Не вышло: {m}
+t-ae03b45b = Не вышло: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Ищет на GitHub Audiophile, там же, где версии для ПК.
+t-aec4bea9 = Ищет на GitHub Audiophile, там же, где версии для ПК.
+
+# pt: Versão {v} disponível.
+# tr: Доступна версия {v}.
+t-06482b20 = Доступна версия { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: У вас самая новая версия.
+t-4d4d54b8 = У вас самая новая версия.
 
 # pt: Adicionados
 # tr: Добавленные
@@ -632,6 +704,10 @@ t-f379e0de = При воспроизведении альбома или исп�
 # tr: При воспроизведении списка играть…
 t-cd2e825e = При воспроизведении списка играть…
 
+# pt: Aparência e idioma
+# tr: Оформление и язык
+t-a9944fef = Оформление и язык
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Файлы и папки, названия которых начинаются с точки
 t-80a5b8fc = Файлы и папки, названия которых начинаются с точки
@@ -643,6 +719,10 @@ t-c41aa71b = Исполнители, которые только участву�
 # pt: As playlists daqui aparecem no PC
 # tr: Плейлисты отсюда появляются на ПК
 t-3d092e92 = Плейлисты отсюда появляются на ПК
+
+# pt: Atualizações
+# tr: Обновления
+t-1a47f822 = Обновления
 
 # pt: Biblioteca
 # tr: Медиатека
@@ -660,10 +740,6 @@ t-52060d99 = Тихие щелчки (−26 dB); отключены в bit-perfe
 # tr: Проводные, Bluetooth или USB
 t-08c010d0 = Проводные, Bluetooth или USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Счётчики и любимые передаются при синхронизации (ПК объединяет их со своими)
-t-8d9af6c4 = Счётчики и любимые передаются при синхронизации (ПК объединяет их со своими)
-
 # pt: Cor de destaque
 # tr: Цвет акцента
 t-fb9c5a0a = Цвет акцента
@@ -679,6 +755,10 @@ t-bef3eebc = Исключает рингтоны, будильники, запи
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Через 3 секунды «назад» перезапускает трек
 t-7778783a = Через 3 секунды «назад» перезапускает трек
+
+# pt: Estatísticas junto com o PC
+# tr: Статистика вместе с ПК
+t-e88d8dfa = Статистика вместе с ПК
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Статистика, плейлисты и настройки из его резервной копии
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Есть записанный сбой
 t-43cf4006 = Есть записанный сбой
 
-# pt: Interface
-# tr: Интерфейс
-t-7d000dd0 = Интерфейс
+# pt: Idioma e toque
+# tr: Язык и отклик
+t-24a71b8b = Язык и отклик
 
 # pt: Ler tudo de novo
 # tr: Перечитать всё заново
@@ -735,10 +815,6 @@ t-52bb8c96 = Лицензии
 # pt: Mais tocadas primeiro
 # tr: Сначала самые прослушиваемые
 t-416ca59d = Сначала самые прослушиваемые
-
-# pt: Mandar estatísticas ao PC
-# tr: Отправлять статистику на ПК
-t-710d36c1 = Отправлять статистику на ПК
 
 # pt: Mandar o relatório
 # tr: Отправить отчёт
@@ -759,6 +835,10 @@ t-ca8780e3 = Новая или удалённая музыка попадает 
 # pt: Na ordem do disco
 # tr: В порядке диска
 t-f395e454 = В порядке диска
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: При синхронизации здешние уходят на ПК, а то, что играло на ПК, добавляется сюда
+t-126c5174 = При синхронизации здешние уходят на ПК, а то, что играло на ПК, добавляется сюда
 
 # pt: Nas capas e nos cartões
 # tr: На обложках и карточках
@@ -784,9 +864,9 @@ t-964caa46 = Содержимое этих папок не попадает в �
 # tr: Стандартные ( ; / feat. & )
 t-88479987 = Стандартные ( ; / feat. & )
 
-# pt: PC
-# tr: ПК
-t-2e000424 = ПК
+# pt: PC e sincronização
+# tr: ПК и синхронизация
+t-3343ca0a = ПК и синхронизация
 
 # pt: Para a direita
 # tr: Вправо
@@ -799,6 +879,10 @@ t-bd7e9662 = Влево
 # pt: Pareamento e sincronização
 # tr: Связь и синхронизация
 t-9bbecc99 = Связь и синхронизация
+
+# pt: Pasta Música do aparelho
+# tr: Папка «Музыка» устройства
+t-e5ac3a5f = Папка «Музыка» устройства
 
 # pt: Pastas com música
 # tr: Папки с музыкой
@@ -819,6 +903,10 @@ t-4da6b58e = По году
 # pt: Procurando música nova
 # tr: Поиск новой музыки
 t-665c8a5c = Поиск новой музыки
+
+# pt: Procurar ao abrir
+# tr: Проверять при открытии
+t-d9a344ef = Проверять при открытии
 
 # pt: Procurar música agora
 # tr: Искать музыку сейчас
@@ -876,9 +964,21 @@ t-1030d89f = Нажмите, чтобы показать или скрыть; с
 # tr: Короткие вибрации при подтверждении, перетаскивании и отпускании
 t-9405dfed = Короткие вибрации при подтверждении, перетаскивании и отпускании
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Раз в день, на GitHub Audiophile; сообщает только о новой версии
+t-36de9add = Раз в день, на GitHub Audiophile; сообщает только о новой версии
+
+# pt: Versão, diagnóstico e licenças
+# tr: Версия, диагностика и лицензии
+t-b6ec68c7 = Версия, диагностика и лицензии
+
 # pt: Vibração ao tocar
 # tr: Виброотклик
 t-a2a96e11 = Виброотклик
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: «The Beatles» идёт на букву B
@@ -928,9 +1028,9 @@ t-d31d4863 = Удерживайте трек, альбом или исполни
 # tr: Альбом{ano}
 t-1b59a9fd = Альбом{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  и попадёт на ПК при синхронизации.
-t-412ff0dc = {""} и попадёт на ПК при синхронизации.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  и уходит на ПК при синхронизации; то, что играло на ПК, тоже считается здесь.
+t-816e1874 = {""} и уходит на ПК при синхронизации; то, что играло на ПК, тоже считается здесь.
 
 # pt: 4 semanas
 # tr: 4 недели
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Альбомы, которые вы выберете на ПК, п�
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
 t-b817045a = Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
+
+# pt: PC
+# tr: ПК
+t-2e000424 = ПК
 
 # pt: Pareando…
 # tr: Связываем…

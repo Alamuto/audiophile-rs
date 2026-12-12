@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: installationen slutfördes inte
+t-e43a5103 = installationen slutfördes inte
+
+# pt: falhou o download
+# tr: nedladdningen misslyckades
+t-ae5a2aaf = nedladdningen misslyckades
+
+# pt: instalação cancelada
+# tr: installationen avbröts
+t-1abbda4a = installationen avbröts
+
+# pt: o Android recusou a instalação
+# tr: Android nekade installationen
+t-668ee399 = Android nekade installationen
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: den nedladdade filen stämmer inte (SHA-256)
+t-4d11de51 = den nedladdade filen stämmer inte (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: versionen saknar SHA-256
+t-0df84d4a = versionen saknar SHA-256
+
+# pt: sem conexão
+# tr: ingen anslutning
+t-c3c74428 = ingen anslutning
+
 # pt: Não deu: {message}
 # tr: Det gick inte: {message}
 t-bc1a1d3f = Det gick inte: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Begäran till PC:n: bättre version av { $album }
 # tr: Begäran till PC:n: {rotulo}
 t-548d1ef4 = Begäran till PC:n: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Tar emot hela {album} från datorn ({n})
+t-0b276fe2 = Tar emot hela { $album } från datorn ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Ingen anslutning: skickas när PC:n är tillbaka
 t-02016940 = Ingen anslutning: skickas när PC:n är tillbaka
+
+# pt: {album} não está na coleção do PC
+# tr: {album} finns inte i datorns samling
+t-ee71234a = { $album } finns inte i datorns samling
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} köad(e) begäran skickades till PC:n
@@ -360,6 +396,10 @@ t-a30bbff8 = Ta bort ”{ $nome }”?
 # tr: Låtarna finns kvar i biblioteket; bara spellistan försvinner.
 t-dba5aa4b = Låtarna finns kvar i biblioteket; bara spellistan försvinner.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Ladda ner spåren som saknas (Soulseek)
+t-6d9ac1ec = Ladda ner spåren som saknas (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Hämta en bättre version
 t-0697826a = Hämta en bättre version
@@ -408,10 +448,6 @@ t-d2202261 = Para ihop med PC:n
 # tr: Be PC:n om det som saknas
 t-7071b1f4 = Be PC:n om det som saknas
 
-# pt: Pedir as faixas que faltam
-# tr: Be om de låtar som saknas
-t-fbe70f47 = Be om de låtar som saknas
-
 # pt: Pedir versão melhor ao PC
 # tr: Be PC:n om en bättre version
 t-5bf0b3ce = Be PC:n om en bättre version
@@ -419,6 +455,10 @@ t-5bf0b3ce = Be PC:n om en bättre version
 # pt: Playlist apagada
 # tr: Spellistan har tagits bort
 t-d1701e08 = Spellistan har tagits bort
+
+# pt: Receber o álbum completo do PC
+# tr: Ta emot hela albumet från datorn
+t-8758b1db = Ta emot hela albumet från datorn
 
 # pt: Renomeada
 # tr: Omdöpt
@@ -487,6 +527,38 @@ t-c7991823 = Lägg till i en spellista
 # pt: Tirar das amadas
 # tr: Ta bort från älskade
 t-780974fa = Ta bort från älskade
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Laddar ner från Audiophiles GitHub, kontrollerar och installerar ovanpå
+t-0a4d2b2d = Laddar ner från Audiophiles GitHub, kontrollerar och installerar ovanpå
+
+# pt: Baixando {v}… {p}%
+# tr: Laddar ner {v}… {p} %
+t-7c4a7216 = Laddar ner { $v }… { $p } %
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Kontrollerad. Android frågar om installation.
+t-d0976282 = Kontrollerad. Android frågar om installation.
+
+# pt: Instalada: {v}
+# tr: Installerad: {v}
+t-7ac7368e = Installerad: { $v }
+
+# pt: Não deu: {m}
+# tr: Gick inte: {m}
+t-ae03b45b = Gick inte: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Söker på Audiophiles GitHub, samma ställe som datorversionerna.
+t-aec4bea9 = Söker på Audiophiles GitHub, samma ställe som datorversionerna.
+
+# pt: Versão {v} disponível.
+# tr: Version {v} finns.
+t-06482b20 = Version { $v } finns.
+
+# pt: Você está na versão mais nova.
+# tr: Du har den senaste versionen.
+t-4d4d54b8 = Du har den senaste versionen.
 
 # pt: Adicionados
 # tr: Tillagda
@@ -632,6 +704,10 @@ t-f379e0de = När du spelar från ett album eller en artist, spela…
 # tr: När du spelar från en lista, spela…
 t-cd2e825e = När du spelar från en lista, spela…
 
+# pt: Aparência e idioma
+# tr: Utseende och språk
+t-a9944fef = Utseende och språk
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Filer och mappar som börjar med punkt
 t-80a5b8fc = Filer och mappar som börjar med punkt
@@ -643,6 +719,10 @@ t-c41aa71b = Artister som bara medverkar på låtar hålls utanför artistlistan
 # pt: As playlists daqui aparecem no PC
 # tr: Spellistorna härifrån visas på PC:n
 t-3d092e92 = Spellistorna härifrån visas på PC:n
+
+# pt: Atualizações
+# tr: Uppdateringar
+t-1a47f822 = Uppdateringar
 
 # pt: Biblioteca
 # tr: Bibliotek
@@ -660,10 +740,6 @@ t-52060d99 = Diskreta klick (−26 dB); avstängda vid bit-perfect
 # tr: Med kabel, Bluetooth eller USB
 t-08c010d0 = Med kabel, Bluetooth eller USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Antal spelningar och älskade följer med synkroniseringen (PC:n slår ihop dem med sina egna)
-t-8d9af6c4 = Antal spelningar och älskade följer med synkroniseringen (PC:n slår ihop dem med sina egna)
-
 # pt: Cor de destaque
 # tr: Accentfärg
 t-fb9c5a0a = Accentfärg
@@ -679,6 +755,10 @@ t-bef3eebc = Utesluter ringsignaler, alarm, inspelningar och ljudböcker
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Efter 3 sekunder startar ”föregående” om låten
 t-7778783a = Efter 3 sekunder startar ”föregående” om låten
+
+# pt: Estatísticas junto com o PC
+# tr: Statistik tillsammans med datorn
+t-e88d8dfa = Statistik tillsammans med datorn
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statistik, spellistor och inställningar från dess säkerhetskopia
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Det finns en registrerad krasch
 t-43cf4006 = Det finns en registrerad krasch
 
-# pt: Interface
-# tr: Gränssnitt
-t-7d000dd0 = Gränssnitt
+# pt: Idioma e toque
+# tr: Språk och känsel
+t-24a71b8b = Språk och känsel
 
 # pt: Ler tudo de novo
 # tr: Läs om allt
@@ -735,10 +815,6 @@ t-52bb8c96 = Licenser
 # pt: Mais tocadas primeiro
 # tr: Mest spelade först
 t-416ca59d = Mest spelade först
-
-# pt: Mandar estatísticas ao PC
-# tr: Skicka statistik till PC:n
-t-710d36c1 = Skicka statistik till PC:n
 
 # pt: Mandar o relatório
 # tr: Skicka rapporten
@@ -759,6 +835,10 @@ t-ca8780e3 = Ny eller borttagen musik hamnar i samlingen automatiskt
 # pt: Na ordem do disco
 # tr: I skivans ordning
 t-f395e454 = I skivans ordning
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Vid synk går dessa till datorn och det som spelats på datorn läggs till här
+t-126c5174 = Vid synk går dessa till datorn och det som spelats på datorn läggs till här
 
 # pt: Nas capas e nos cartões
 # tr: På omslag och kort
@@ -784,9 +864,9 @@ t-964caa46 = Det som finns i dem hålls utanför samlingen
 # tr: Standardvärdena ( ; / feat. & )
 t-88479987 = Standardvärdena ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: Dator och synk
+t-3343ca0a = Dator och synk
 
 # pt: Para a direita
 # tr: Åt höger
@@ -799,6 +879,10 @@ t-bd7e9662 = Åt vänster
 # pt: Pareamento e sincronização
 # tr: Ihopparning och synkronisering
 t-9bbecc99 = Ihopparning och synkronisering
+
+# pt: Pasta Música do aparelho
+# tr: Enhetens musikmapp
+t-e5ac3a5f = Enhetens musikmapp
 
 # pt: Pastas com música
 # tr: Mappar med musik
@@ -819,6 +903,10 @@ t-4da6b58e = Efter år
 # pt: Procurando música nova
 # tr: Söker efter ny musik
 t-665c8a5c = Söker efter ny musik
+
+# pt: Procurar ao abrir
+# tr: Sök vid start
+t-d9a344ef = Sök vid start
 
 # pt: Procurar música agora
 # tr: Sök efter musik nu
@@ -876,9 +964,21 @@ t-1030d89f = Tryck för att visa eller dölja; pilarna ändrar ordningen
 # tr: Korta tryck vid bekräftelse, drag och släpp
 t-9405dfed = Korta tryck vid bekräftelse, drag och släpp
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: En gång om dagen, på Audiophiles GitHub; säger bara till vid ny version
+t-36de9add = En gång om dagen, på Audiophiles GitHub; säger bara till vid ny version
+
+# pt: Versão, diagnóstico e licenças
+# tr: Version, diagnostik och licenser
+t-b6ec68c7 = Version, diagnostik och licenser
+
 # pt: Vibração ao tocar
 # tr: Haptisk respons
 t-a2a96e11 = Haptisk respons
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: ”The Beatles” hamnar under B
@@ -928,9 +1028,9 @@ t-d31d4863 = Håll in en låt, ett album eller en artist och välj ”Lägg till
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  och skickas till PC:n vid synkronisering.
-t-412ff0dc = {""} och skickas till PC:n vid synkronisering.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  och går till datorn vid synk; det som spelats på datorn räknas också här.
+t-816e1874 = {""} och går till datorn vid synk; det som spelats på datorn räknas också här.
 
 # pt: 4 semanas
 # tr: 4 veckor
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Albumen du väljer på PC:n kommer av sig själva
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
 t-b817045a = Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Parar ihop…

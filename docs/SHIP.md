@@ -67,3 +67,29 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   citados nos documentos de antes deste dia não valem mais. Cópia completa do histórico antigo, só local:
   `projeto audiofilo\backup-audiophile-rs-historico-2026-12-12.git`. As capturas continuam no disco, ignoradas
   pelo `.gitignore`, e este repositório local já commita com o `noreply`.
+- **1.0.1 — retorno do celular (12/12, código pronto; não publicado):**
+  - *Duplicatas:* o manifesto leva a `chave` de cada álbum (artista + álbum aproximados, lidos da 1ª faixa sem a
+    capa, com cache por hash). O celular manda os álbuns que já tem por conta própria (`albuns_alheios`, fora do
+    índice da sincronia) e a recepção pula o álbum do PC quando o aparelho já tem pelo menos as mesmas faixas; a
+    cópia repetida que nós mesmos pusemos vai para `.audiophile/versoes/`. A varredura não entra mais em pastas
+    ocultas (o `.audiophile/versoes` aparecia como álbum).
+  - *Vazamento:* a barra que aparece no topo do álbum/artista/playlist ao rolar era translúcida (a cor da capa
+    tem transparência) e o título, o ano e o formato apareciam por baixo; agora é opaca. As outras telas ganharam
+    uma faixa opaca atrás da barra de status (o que rolava passava por baixo do relógio).
+  - *⋯ do álbum:* "Receber o álbum completo do PC" (op `receber_album`: acha pela chave aproximada, põe na escolha
+    do aparelho se ela não é "tudo" e sincroniza; a chave entra em `albunsInteiros` e deixa de ser pulada).
+    "Pedir as faixas que faltam" virou "Baixar as faixas que faltam (Soulseek)", para não confundir.
+  - *Descobrir:* saiu das abas (ficaram 4) e virou o primeiro botão quadrado dos atalhos do Início; o feed não é
+    mais refeito a cada "Amar" (era o que o deixava "bugado").
+  - *Estatísticas do PC:* op `historico_pc` (o histórico do PC a partir de `desde`, em lotes de 5 000); na
+    sincronização o celular junta ao dele como `aparelho = "pc"`, achando a faixa por título + artista (a que não
+    está no celular conta pelo nome). "Recentes" continua só do celular.
+  - *Configurações:* a primeira tela é só a lista de 6 grupos (Aparência e idioma, Reprodução, Biblioteca, PC e
+    sincronização, Atualizações, Sobre), cada um com um resumo; cada grupo abre na tela dele.
+  - *Atualizador do celular:* `Atualizador.kt` lê o último lançamento de `Alamuto/audiophile-releases`, baixa o
+    APK, confere o SHA-256 (o `digest` do GitHub ou o `.sha256`) e entrega ao `PackageInstaller` (mesma chave:
+    instala por cima). Procura ao abrir, uma vez por dia (desligável); cartão no Início quando há versão nova.
+  - Testes novos: 4 de sincronia, importação do histórico (mobile-ffi), `receber_album` + `historico_pc` (engine).
+    Conferido no emulador: Início com o botão, Descobrir, biblioteca rolando, álbum rolando, configurações e
+    "Procurar agora" (responde "em dia" contra a 1.0.0). O download/instalação de verdade só dá para provar com
+    a 1.0.1 publicada. **O PC também precisa da 1.0.1** (as ops novas e a chave do manifesto são do PC).

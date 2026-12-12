@@ -35,6 +35,55 @@ pub struct AlbumNoManifesto {
     /// A pasta, relativa aos prontos, com `/`.
     pub pasta: String,
     pub arquivos: Vec<ArquivoNoManifesto>,
+    /// Artista + álbum normalizados ([`chave_aproximada`]): o aparelho reconhece o álbum que já tem
+    /// em outra pasta ou noutra conversão e não baixa de novo. Vazio: o PC não soube ler as tags.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub chave: String,
+}
+
+/// Artista e álbum reduzidos ao que identifica o disco: minúsculas, sem acento, sem o que está entre
+/// parênteses ou colchetes ("Remastered", "Deluxe", o ano), sem "the" no começo do artista e só letras
+/// e números. Sem título de álbum, vazia.
+pub fn chave_aproximada(artista: &str, album: &str) -> String {
+    fn limpar(s: &str) -> String {
+        let mut fora = 0i32;
+        let mut o = String::new();
+        for c in s.chars() {
+            match c {
+                '(' | '[' | '{' => fora += 1,
+                ')' | ']' | '}' => fora = (fora - 1).max(0),
+                _ if fora > 0 => {}
+                _ => {
+                    for m in c.to_lowercase() {
+                        let b = match m {
+                            'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' => 'a',
+                            'é' | 'è' | 'ê' | 'ë' => 'e',
+                            'í' | 'ì' | 'î' | 'ï' => 'i',
+                            'ó' | 'ò' | 'ô' | 'õ' | 'ö' | 'ø' => 'o',
+                            'ú' | 'ù' | 'û' | 'ü' => 'u',
+                            'ç' => 'c',
+                            'ñ' => 'n',
+                            '&' => ' ',
+                            x => x,
+                        };
+                        if b.is_alphanumeric() {
+                            o.push(b);
+                        } else {
+                            o.push(' ');
+                        }
+                    }
+                }
+            }
+        }
+        o.split_whitespace().collect::<Vec<_>>().join(" ")
+    }
+    let al = limpar(album);
+    if al.is_empty() {
+        return String::new();
+    }
+    let ar = limpar(artista);
+    let ar = ar.strip_prefix("the ").unwrap_or(&ar).replace(' ', "");
+    format!("{ar}|{}", al.replace(' ', ""))
 }
 
 impl AlbumNoManifesto {
@@ -232,7 +281,11 @@ pub fn montar(
                 hash: h,
             });
         }
-        m.albuns.push(AlbumNoManifesto { pasta, arquivos: v });
+        m.albuns.push(AlbumNoManifesto {
+            pasta,
+            arquivos: v,
+            chave: String::new(),
+        });
     }
     for a in &extras {
         if let Some(h) = hash(a) {

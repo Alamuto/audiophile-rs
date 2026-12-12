@@ -181,6 +181,18 @@ impl Celular {
         recepcao::sincronizar(&self.cliente, pasta, confirmar_remocao, progresso).await
     }
 
+    /// Como [`Self::sincronizar`], sem baixar o que o aparelho já tem por outro caminho
+    /// ([`recepcao::sincronizar_reconhecendo`]).
+    pub async fn sincronizar_reconhecendo(
+        &self,
+        pasta: &Path,
+        confirmar_remocao: bool,
+        alheios: &std::collections::HashMap<String, usize>,
+        progresso: &mut (impl FnMut(&Progresso) + ?Sized),
+    ) -> Result<Relatorio, ErroRemoto> {
+        recepcao::sincronizar_reconhecendo(&self.cliente, pasta, confirmar_remocao, alheios, progresso).await
+    }
+
     /// "direto", "relay" ou "".
     pub async fn caminho(&self) -> &'static str {
         self.cliente.caminho().await

@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: لم يكتمل التثبيت
+t-e43a5103 = لم يكتمل التثبيت
+
+# pt: falhou o download
+# tr: فشل التنزيل
+t-ae5a2aaf = فشل التنزيل
+
+# pt: instalação cancelada
+# tr: أُلغي التثبيت
+t-1abbda4a = أُلغي التثبيت
+
+# pt: o Android recusou a instalação
+# tr: رفض Android التثبيت
+t-668ee399 = رفض Android التثبيت
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: الملف المُنزَّل غير مطابق (SHA-256)
+t-4d11de51 = الملف المُنزَّل غير مطابق (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: الإصدار لا يحتوي على SHA-256
+t-0df84d4a = الإصدار لا يحتوي على SHA-256
+
+# pt: sem conexão
+# tr: لا اتصال
+t-c3c74428 = لا اتصال
+
 # pt: Não deu: {message}
 # tr: تعذّر ذلك: {message}
 t-bc1a1d3f = تعذّر ذلك: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = طلب إلى الكمبيوتر: نسخة أفضل من { $album }
 # tr: طلب إلى الكمبيوتر: {rotulo}
 t-548d1ef4 = طلب إلى الكمبيوتر: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: جارٍ استلام {album} كاملًا من الحاسوب ({n})
+t-0b276fe2 = جارٍ استلام { $album } كاملًا من الحاسوب ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
 t-02016940 = لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
+
+# pt: {album} não está na coleção do PC
+# tr: {album} ليس في مجموعة الحاسوب
+t-ee71234a = { $album } ليس في مجموعة الحاسوب
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: تم تسليم {size} من الطلبات المنتظرة إلى الكمبيوتر
@@ -360,6 +396,10 @@ t-a30bbff8 = حذف «{ $nome }»؟
 # tr: تبقى الأغاني في المكتبة؛ وتُحذف قائمة التشغيل فقط.
 t-dba5aa4b = تبقى الأغاني في المكتبة؛ وتُحذف قائمة التشغيل فقط.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: تنزيل المقاطع الناقصة (Soulseek)
+t-6d9ac1ec = تنزيل المقاطع الناقصة (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: تنزيل نسخة أفضل
 t-0697826a = تنزيل نسخة أفضل
@@ -408,10 +448,6 @@ t-d2202261 = الإقران مع الكمبيوتر
 # tr: اطلب من الكمبيوتر ما ينقصه
 t-7071b1f4 = اطلب من الكمبيوتر ما ينقصه
 
-# pt: Pedir as faixas que faltam
-# tr: اطلب الأغاني الناقصة
-t-fbe70f47 = اطلب الأغاني الناقصة
-
 # pt: Pedir versão melhor ao PC
 # tr: اطلب من الكمبيوتر نسخة أفضل
 t-5bf0b3ce = اطلب من الكمبيوتر نسخة أفضل
@@ -419,6 +455,10 @@ t-5bf0b3ce = اطلب من الكمبيوتر نسخة أفضل
 # pt: Playlist apagada
 # tr: تم حذف قائمة التشغيل
 t-d1701e08 = تم حذف قائمة التشغيل
+
+# pt: Receber o álbum completo do PC
+# tr: استلام الألبوم كاملًا من الحاسوب
+t-8758b1db = استلام الألبوم كاملًا من الحاسوب
 
 # pt: Renomeada
 # tr: تمت إعادة التسمية
@@ -487,6 +527,38 @@ t-c7991823 = إضافة إلى قائمة تشغيل
 # pt: Tirar das amadas
 # tr: إزالة من المفضلة
 t-780974fa = إزالة من المفضلة
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: يُنزّل من GitHub الخاص بـAudiophile ويتحقق ثم يثبّت فوق الحالي
+t-0a4d2b2d = يُنزّل من GitHub الخاص بـAudiophile ويتحقق ثم يثبّت فوق الحالي
+
+# pt: Baixando {v}… {p}%
+# tr: جارٍ تنزيل {v}… {p}%
+t-7c4a7216 = جارٍ تنزيل { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: تم التحقق. سيطلب Android التثبيت.
+t-d0976282 = تم التحقق. سيطلب Android التثبيت.
+
+# pt: Instalada: {v}
+# tr: المثبّت: {v}
+t-7ac7368e = المثبّت: { $v }
+
+# pt: Não deu: {m}
+# tr: تعذّر: {m}
+t-ae03b45b = تعذّر: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: يبحث في GitHub الخاص بـAudiophile، حيث إصدارات الحاسوب.
+t-aec4bea9 = يبحث في GitHub الخاص بـAudiophile، حيث إصدارات الحاسوب.
+
+# pt: Versão {v} disponível.
+# tr: الإصدار {v} متاح.
+t-06482b20 = الإصدار { $v } متاح.
+
+# pt: Você está na versão mais nova.
+# tr: لديك أحدث إصدار.
+t-4d4d54b8 = لديك أحدث إصدار.
 
 # pt: Adicionados
 # tr: المضافة
@@ -632,6 +704,10 @@ t-f379e0de = عند التشغيل من ألبوم أو فنان، شغّل…
 # tr: عند التشغيل من قائمة، شغّل…
 t-cd2e825e = عند التشغيل من قائمة، شغّل…
 
+# pt: Aparência e idioma
+# tr: المظهر واللغة
+t-a9944fef = المظهر واللغة
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: الملفات والمجلدات التي تبدأ بنقطة
 t-80a5b8fc = الملفات والمجلدات التي تبدأ بنقطة
@@ -643,6 +719,10 @@ t-c41aa71b = الفنانون الذين يشاركون في الأغاني فق
 # pt: As playlists daqui aparecem no PC
 # tr: تظهر قوائم التشغيل من هنا على الكمبيوتر
 t-3d092e92 = تظهر قوائم التشغيل من هنا على الكمبيوتر
+
+# pt: Atualizações
+# tr: التحديثات
+t-1a47f822 = التحديثات
 
 # pt: Biblioteca
 # tr: المكتبة
@@ -660,10 +740,6 @@ t-52060d99 = نقرات خفيفة (−26 dB)؛ صامتة في وضع bit-perfe
 # tr: سلكي أو Bluetooth أو USB
 t-08c010d0 = سلكي أو Bluetooth أو USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: تُرسل أعداد التشغيل والمفضلة مع المزامنة (يدمجها الكمبيوتر مع بياناته)
-t-8d9af6c4 = تُرسل أعداد التشغيل والمفضلة مع المزامنة (يدمجها الكمبيوتر مع بياناته)
-
 # pt: Cor de destaque
 # tr: لون التمييز
 t-fb9c5a0a = لون التمييز
@@ -679,6 +755,10 @@ t-bef3eebc = يستبعد النغمات والمنبهات والتسجيلات
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
 t-7778783a = بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
+
+# pt: Estatísticas junto com o PC
+# tr: إحصاءات مشتركة مع الحاسوب
+t-e88d8dfa = إحصاءات مشتركة مع الحاسوب
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: الإحصاءات وقوائم التشغيل والإعدادات من نسخته الاحتياطية
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: هناك عطل مسجّل
 t-43cf4006 = هناك عطل مسجّل
 
-# pt: Interface
-# tr: الواجهة
-t-7d000dd0 = الواجهة
+# pt: Idioma e toque
+# tr: اللغة واللمس
+t-24a71b8b = اللغة واللمس
 
 # pt: Ler tudo de novo
 # tr: إعادة المسح بالكامل
@@ -735,10 +815,6 @@ t-52bb8c96 = التراخيص
 # pt: Mais tocadas primeiro
 # tr: الأكثر تشغيلًا أولًا
 t-416ca59d = الأكثر تشغيلًا أولًا
-
-# pt: Mandar estatísticas ao PC
-# tr: إرسال الإحصاءات إلى الكمبيوتر
-t-710d36c1 = إرسال الإحصاءات إلى الكمبيوتر
 
 # pt: Mandar o relatório
 # tr: إرسال التقرير
@@ -759,6 +835,10 @@ t-ca8780e3 = تدخل الموسيقى الجديدة أو المحذوفة إل
 # pt: Na ordem do disco
 # tr: بترتيب القرص
 t-f395e454 = بترتيب القرص
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: عند المزامنة تذهب إحصاءات هذا الجهاز إلى الحاسوب وتُضاف إليها ما شُغّل على الحاسوب
+t-126c5174 = عند المزامنة تذهب إحصاءات هذا الجهاز إلى الحاسوب وتُضاف إليها ما شُغّل على الحاسوب
 
 # pt: Nas capas e nos cartões
 # tr: على الأغلفة والبطاقات
@@ -784,9 +864,9 @@ t-964caa46 = ما بداخلها يبقى خارج المجموعة
 # tr: الافتراضية ( ; / feat. & )
 t-88479987 = الافتراضية ( ; / feat. & )
 
-# pt: PC
-# tr: الكمبيوتر
-t-2e000424 = الكمبيوتر
+# pt: PC e sincronização
+# tr: الحاسوب والمزامنة
+t-3343ca0a = الحاسوب والمزامنة
 
 # pt: Para a direita
 # tr: إلى اليمين
@@ -799,6 +879,10 @@ t-bd7e9662 = إلى اليسار
 # pt: Pareamento e sincronização
 # tr: الإقران والمزامنة
 t-9bbecc99 = الإقران والمزامنة
+
+# pt: Pasta Música do aparelho
+# tr: مجلد الموسيقى في الجهاز
+t-e5ac3a5f = مجلد الموسيقى في الجهاز
 
 # pt: Pastas com música
 # tr: مجلدات الموسيقى
@@ -819,6 +903,10 @@ t-4da6b58e = حسب السنة
 # pt: Procurando música nova
 # tr: جارٍ البحث عن موسيقى جديدة
 t-665c8a5c = جارٍ البحث عن موسيقى جديدة
+
+# pt: Procurar ao abrir
+# tr: البحث عند الفتح
+t-d9a344ef = البحث عند الفتح
 
 # pt: Procurar música agora
 # tr: البحث عن موسيقى الآن
@@ -876,9 +964,21 @@ t-1030d89f = اضغط للإظهار أو الإخفاء؛ وتغيّر الأس
 # tr: نقرات قصيرة عند التأكيد والسحب والإفلات
 t-9405dfed = نقرات قصيرة عند التأكيد والسحب والإفلات
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: مرة يوميًا على GitHub الخاص بـAudiophile؛ ينبّه فقط عند وجود إصدار جديد
+t-36de9add = مرة يوميًا على GitHub الخاص بـAudiophile؛ ينبّه فقط عند وجود إصدار جديد
+
+# pt: Versão, diagnóstico e licenças
+# tr: الإصدار والتشخيص والتراخيص
+t-b6ec68c7 = الإصدار والتشخيص والتراخيص
+
 # pt: Vibração ao tocar
 # tr: الاهتزاز عند اللمس
 t-a2a96e11 = الاهتزاز عند اللمس
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: «The Beatles» تُصنَّف تحت B
@@ -928,9 +1028,9 @@ t-d31d4863 = اضغط مطولًا على أغنية أو ألبوم أو فنا
 # tr: ألبوم{ano}
 t-1b59a9fd = ألبوم{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  وتنتقل إلى الكمبيوتر عند المزامنة.
-t-412ff0dc = {""} وتنتقل إلى الكمبيوتر عند المزامنة.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
+t-816e1874 = {""} وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
 
 # pt: 4 semanas
 # tr: 4 أسابيع
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = الألبومات التي تختارها على الكمبيوت�
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
 t-b817045a = أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
+
+# pt: PC
+# tr: الكمبيوتر
+t-2e000424 = الكمبيوتر
 
 # pt: Pareando…
 # tr: جارٍ الإقران…

@@ -158,6 +158,20 @@ fn capa_de(tag: &Tag) -> Option<CapaEmbutida> {
     })
 }
 
+/// Só o álbum e o artista do álbum (ou o da faixa), sem ler a capa: o que a sincronização usa para
+/// reconhecer um álbum que o aparelho já tem por outro caminho (retorno 1.0, duplicatas no celular).
+pub fn album_e_artista(caminho: &Path) -> Option<(String, String)> {
+    let opcoes = lofty::config::ParseOptions::new().read_cover_art(false);
+    let arquivo = lofty::probe::Probe::open(caminho).ok()?.options(opcoes).read().ok()?;
+    let tag = arquivo.primary_tag().or_else(|| arquivo.first_tag())?;
+    let album = tag.album().map(|s| s.trim().to_owned()).unwrap_or_default();
+    let mut artista = varios(tag, ItemKey::AlbumArtist).into_iter().next().unwrap_or_default();
+    if artista.is_empty() {
+        artista = tag.artist().map(|s| s.trim().to_owned()).unwrap_or_default();
+    }
+    (!album.is_empty()).then_some((artista, album))
+}
+
 /// Lê um arquivo. Nunca falha: um arquivo ilegível volta com `leitura_ok = false` e o motivo,
 /// para aparecer no diagnóstico (Dopamine: `indexingSuccess`/`indexingFailureReason`).
 pub fn ler(caminho: &Path) -> Lido {

@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: de installatie is niet voltooid
+t-e43a5103 = de installatie is niet voltooid
+
+# pt: falhou o download
+# tr: downloaden mislukt
+t-ae5a2aaf = downloaden mislukt
+
+# pt: instalação cancelada
+# tr: installatie geannuleerd
+t-1abbda4a = installatie geannuleerd
+
+# pt: o Android recusou a instalação
+# tr: Android weigerde de installatie
+t-668ee399 = Android weigerde de installatie
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: het gedownloade bestand klopt niet (SHA-256)
+t-4d11de51 = het gedownloade bestand klopt niet (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: de release heeft geen SHA-256
+t-0df84d4a = de release heeft geen SHA-256
+
+# pt: sem conexão
+# tr: geen verbinding
+t-c3c74428 = geen verbinding
+
 # pt: Não deu: {message}
 # tr: Mislukt: {message}
 t-bc1a1d3f = Mislukt: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Verzoek aan de pc: betere versie van { $album }
 # tr: Verzoek aan de pc: {rotulo}
 t-548d1ef4 = Verzoek aan de pc: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: {album} volledig van de pc ontvangen ({n})
+t-0b276fe2 = { $album } volledig van de pc ontvangen ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Geen verbinding: wordt verstuurd zodra de pc weer online is
 t-02016940 = Geen verbinding: wordt verstuurd zodra de pc weer online is
+
+# pt: {album} não está na coleção do PC
+# tr: {album} staat niet in de collectie van de pc
+t-ee71234a = { $album } staat niet in de collectie van de pc
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} verzoek(en) uit de wachtrij aan de pc bezorgd
@@ -360,6 +396,10 @@ t-a30bbff8 = “{ $nome }” verwijderen?
 # tr: De nummers blijven in de bibliotheek; alleen de afspeellijst verdwijnt.
 t-dba5aa4b = De nummers blijven in de bibliotheek; alleen de afspeellijst verdwijnt.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Ontbrekende nummers downloaden (Soulseek)
+t-6d9ac1ec = Ontbrekende nummers downloaden (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Betere versie downloaden
 t-0697826a = Betere versie downloaden
@@ -408,10 +448,6 @@ t-d2202261 = Koppelen met de pc
 # tr: Aan de pc vragen wat ontbreekt
 t-7071b1f4 = Aan de pc vragen wat ontbreekt
 
-# pt: Pedir as faixas que faltam
-# tr: De ontbrekende nummers aanvragen
-t-fbe70f47 = De ontbrekende nummers aanvragen
-
 # pt: Pedir versão melhor ao PC
 # tr: Aan de pc een betere versie vragen
 t-5bf0b3ce = Aan de pc een betere versie vragen
@@ -419,6 +455,10 @@ t-5bf0b3ce = Aan de pc een betere versie vragen
 # pt: Playlist apagada
 # tr: Afspeellijst verwijderd
 t-d1701e08 = Afspeellijst verwijderd
+
+# pt: Receber o álbum completo do PC
+# tr: Het hele album van de pc ontvangen
+t-8758b1db = Het hele album van de pc ontvangen
 
 # pt: Renomeada
 # tr: Hernoemd
@@ -487,6 +527,38 @@ t-c7991823 = Toevoegen aan een afspeellijst
 # pt: Tirar das amadas
 # tr: Uit favorieten halen
 t-780974fa = Uit favorieten halen
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Downloadt van Audiophiles GitHub, controleert en installeert eroverheen
+t-0a4d2b2d = Downloadt van Audiophiles GitHub, controleert en installeert eroverheen
+
+# pt: Baixando {v}… {p}%
+# tr: {v} downloaden… {p}%
+t-7c4a7216 = { $v } downloaden… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Gecontroleerd. Android vraagt om te installeren.
+t-d0976282 = Gecontroleerd. Android vraagt om te installeren.
+
+# pt: Instalada: {v}
+# tr: Geïnstalleerd: {v}
+t-7ac7368e = Geïnstalleerd: { $v }
+
+# pt: Não deu: {m}
+# tr: Mislukt: {m}
+t-ae03b45b = Mislukt: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Zoekt op Audiophiles GitHub, dezelfde plek als de pc-versies.
+t-aec4bea9 = Zoekt op Audiophiles GitHub, dezelfde plek als de pc-versies.
+
+# pt: Versão {v} disponível.
+# tr: Versie {v} beschikbaar.
+t-06482b20 = Versie { $v } beschikbaar.
+
+# pt: Você está na versão mais nova.
+# tr: Je hebt de nieuwste versie.
+t-4d4d54b8 = Je hebt de nieuwste versie.
 
 # pt: Adicionados
 # tr: Toegevoegd
@@ -632,6 +704,10 @@ t-f379e0de = Bij afspelen vanuit een album of artiest, afspelen…
 # tr: Bij afspelen vanuit een lijst, afspelen…
 t-cd2e825e = Bij afspelen vanuit een lijst, afspelen…
 
+# pt: Aparência e idioma
+# tr: Uiterlijk en taal
+t-a9944fef = Uiterlijk en taal
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Bestanden en mappen die met een punt beginnen
 t-80a5b8fc = Bestanden en mappen die met een punt beginnen
@@ -643,6 +719,10 @@ t-c41aa71b = Artiesten die alleen op nummers meedoen, staan niet in de artiesten
 # pt: As playlists daqui aparecem no PC
 # tr: Afspeellijsten van hier verschijnen op de pc
 t-3d092e92 = Afspeellijsten van hier verschijnen op de pc
+
+# pt: Atualizações
+# tr: Updates
+t-1a47f822 = Updates
 
 # pt: Biblioteca
 # tr: Bibliotheek
@@ -660,10 +740,6 @@ t-52060d99 = Subtiele klikjes (−26 dB); gedempt bij bit-perfect
 # tr: Bedraad, Bluetooth of USB
 t-08c010d0 = Bedraad, Bluetooth of USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Afspeeltellers en favorieten gaan mee met de synchronisatie (de pc voegt ze samen met die van hemzelf)
-t-8d9af6c4 = Afspeeltellers en favorieten gaan mee met de synchronisatie (de pc voegt ze samen met die van hemzelf)
-
 # pt: Cor de destaque
 # tr: Accentkleur
 t-fb9c5a0a = Accentkleur
@@ -679,6 +755,10 @@ t-bef3eebc = Laat beltonen, alarmen, opnames en luisterboeken weg
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Na 3 seconden start “vorige” het nummer opnieuw
 t-7778783a = Na 3 seconden start “vorige” het nummer opnieuw
+
+# pt: Estatísticas junto com o PC
+# tr: Statistieken samen met de pc
+t-e88d8dfa = Statistieken samen met de pc
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Statistieken, afspeellijsten en instellingen uit de back-up
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Er is een crash geregistreerd
 t-43cf4006 = Er is een crash geregistreerd
 
-# pt: Interface
-# tr: Interface
-t-7d000dd0 = Interface
+# pt: Idioma e toque
+# tr: Taal en aanraking
+t-24a71b8b = Taal en aanraking
 
 # pt: Ler tudo de novo
 # tr: Alles opnieuw scannen
@@ -735,10 +815,6 @@ t-52bb8c96 = Licenties
 # pt: Mais tocadas primeiro
 # tr: Meest afgespeeld eerst
 t-416ca59d = Meest afgespeeld eerst
-
-# pt: Mandar estatísticas ao PC
-# tr: Statistieken naar de pc sturen
-t-710d36c1 = Statistieken naar de pc sturen
 
 # pt: Mandar o relatório
 # tr: Het rapport versturen
@@ -759,6 +835,10 @@ t-ca8780e3 = Nieuwe of verwijderde muziek komt vanzelf in de collectie
 # pt: Na ordem do disco
 # tr: In schijfvolgorde
 t-f395e454 = In schijfvolgorde
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Bij synchroniseren gaan die van hier naar de pc en wat op de pc speelde komt erbij
+t-126c5174 = Bij synchroniseren gaan die van hier naar de pc en wat op de pc speelde komt erbij
 
 # pt: Nas capas e nos cartões
 # tr: Op covers en kaarten
@@ -784,9 +864,9 @@ t-964caa46 = Wat erin staat, blijft buiten de collectie
 # tr: De standaardwaarden ( ; / feat. & )
 t-88479987 = De standaardwaarden ( ; / feat. & )
 
-# pt: PC
-# tr: Pc
-t-2e000424 = Pc
+# pt: PC e sincronização
+# tr: Pc en synchronisatie
+t-3343ca0a = Pc en synchronisatie
 
 # pt: Para a direita
 # tr: Naar rechts
@@ -799,6 +879,10 @@ t-bd7e9662 = Naar links
 # pt: Pareamento e sincronização
 # tr: Koppelen en synchroniseren
 t-9bbecc99 = Koppelen en synchroniseren
+
+# pt: Pasta Música do aparelho
+# tr: Muziekmap van het apparaat
+t-e5ac3a5f = Muziekmap van het apparaat
 
 # pt: Pastas com música
 # tr: Muziekmappen
@@ -819,6 +903,10 @@ t-4da6b58e = Per jaar
 # pt: Procurando música nova
 # tr: Nieuwe muziek zoeken
 t-665c8a5c = Nieuwe muziek zoeken
+
+# pt: Procurar ao abrir
+# tr: Controleren bij openen
+t-d9a344ef = Controleren bij openen
 
 # pt: Procurar música agora
 # tr: Nu naar muziek zoeken
@@ -876,9 +964,21 @@ t-1030d89f = Tik om te tonen of te verbergen; de pijlen wijzigen de volgorde
 # tr: Korte trillingen bij bevestigen, slepen en loslaten
 t-9405dfed = Korte trillingen bij bevestigen, slepen en loslaten
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Eén keer per dag, op Audiophiles GitHub; meldt alleen een nieuwe versie
+t-36de9add = Eén keer per dag, op Audiophiles GitHub; meldt alleen een nieuwe versie
+
+# pt: Versão, diagnóstico e licenças
+# tr: Versie, diagnose en licenties
+t-b6ec68c7 = Versie, diagnose en licenties
+
 # pt: Vibração ao tocar
 # tr: Trillingsfeedback
 t-a2a96e11 = Trillingsfeedback
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” staat onder B
@@ -928,9 +1028,9 @@ t-d31d4863 = Houd een nummer, album of artiest ingedrukt en kies “Toevoegen aa
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  en gaat bij het synchroniseren naar de pc.
-t-412ff0dc = {""} en gaat bij het synchroniseren naar de pc.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
+t-816e1874 = {""} en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
 
 # pt: 4 semanas
 # tr: 4 weken
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = De albums die je op de pc kiest, komen vanzelf aan
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Of tik met de systeemcamera op de QR-link: de app opent en begint meteen met koppelen.
 t-b817045a = Of tik met de systeemcamera op de QR-link: de app opent en begint meteen met koppelen.
+
+# pt: PC
+# tr: Pc
+t-2e000424 = Pc
 
 # pt: Pareando…
 # tr: Koppelen…

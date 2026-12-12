@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: cài đặt chưa hoàn tất
+t-e43a5103 = cài đặt chưa hoàn tất
+
+# pt: falhou o download
+# tr: tải xuống thất bại
+t-ae5a2aaf = tải xuống thất bại
+
+# pt: instalação cancelada
+# tr: đã hủy cài đặt
+t-1abbda4a = đã hủy cài đặt
+
+# pt: o Android recusou a instalação
+# tr: Android đã từ chối cài đặt
+t-668ee399 = Android đã từ chối cài đặt
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: tệp đã tải không khớp (SHA-256)
+t-4d11de51 = tệp đã tải không khớp (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: bản phát hành không có SHA-256
+t-0df84d4a = bản phát hành không có SHA-256
+
+# pt: sem conexão
+# tr: không có kết nối
+t-c3c74428 = không có kết nối
+
 # pt: Não deu: {message}
 # tr: Không làm được: {message}
 t-bc1a1d3f = Không làm được: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = Yêu cầu gửi tới PC: phiên bản tốt hơn của { $album }
 # tr: Yêu cầu gửi tới PC: {rotulo}
 t-548d1ef4 = Yêu cầu gửi tới PC: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: Đang nhận trọn {album} từ PC ({n})
+t-0b276fe2 = Đang nhận trọn { $album } từ PC ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Không có kết nối: sẽ gửi khi PC trở lại
 t-02016940 = Không có kết nối: sẽ gửi khi PC trở lại
+
+# pt: {album} não está na coleção do PC
+# tr: {album} không có trong bộ sưu tập của PC
+t-ee71234a = { $album } không có trong bộ sưu tập của PC
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: Đã chuyển {size} yêu cầu trong hàng đợi tới PC
@@ -360,6 +396,10 @@ t-a30bbff8 = Xóa “{ $nome }”?
 # tr: Các bài hát vẫn ở trong thư viện; chỉ playlist bị xóa.
 t-dba5aa4b = Các bài hát vẫn ở trong thư viện; chỉ playlist bị xóa.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: Tải các bài còn thiếu (Soulseek)
+t-6d9ac1ec = Tải các bài còn thiếu (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: Tải phiên bản tốt hơn
 t-0697826a = Tải phiên bản tốt hơn
@@ -408,10 +448,6 @@ t-d2202261 = Ghép nối với PC
 # tr: Yêu cầu PC những bài còn thiếu
 t-7071b1f4 = Yêu cầu PC những bài còn thiếu
 
-# pt: Pedir as faixas que faltam
-# tr: Yêu cầu các bài còn thiếu
-t-fbe70f47 = Yêu cầu các bài còn thiếu
-
 # pt: Pedir versão melhor ao PC
 # tr: Yêu cầu PC phiên bản tốt hơn
 t-5bf0b3ce = Yêu cầu PC phiên bản tốt hơn
@@ -419,6 +455,10 @@ t-5bf0b3ce = Yêu cầu PC phiên bản tốt hơn
 # pt: Playlist apagada
 # tr: Đã xóa playlist
 t-d1701e08 = Đã xóa playlist
+
+# pt: Receber o álbum completo do PC
+# tr: Nhận trọn album từ PC
+t-8758b1db = Nhận trọn album từ PC
 
 # pt: Renomeada
 # tr: Đã đổi tên
@@ -487,6 +527,38 @@ t-c7991823 = Thêm vào playlist
 # pt: Tirar das amadas
 # tr: Bỏ khỏi mục yêu thích
 t-780974fa = Bỏ khỏi mục yêu thích
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Tải từ GitHub của Audiophile, kiểm tra và cài đè lên
+t-0a4d2b2d = Tải từ GitHub của Audiophile, kiểm tra và cài đè lên
+
+# pt: Baixando {v}… {p}%
+# tr: Đang tải {v}… {p}%
+t-7c4a7216 = Đang tải { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: Đã kiểm tra. Android sẽ hỏi để cài.
+t-d0976282 = Đã kiểm tra. Android sẽ hỏi để cài.
+
+# pt: Instalada: {v}
+# tr: Đã cài: {v}
+t-7ac7368e = Đã cài: { $v }
+
+# pt: Não deu: {m}
+# tr: Không được: {m}
+t-ae03b45b = Không được: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: Tìm trên GitHub của Audiophile, cùng chỗ với bản cho PC.
+t-aec4bea9 = Tìm trên GitHub của Audiophile, cùng chỗ với bản cho PC.
+
+# pt: Versão {v} disponível.
+# tr: Có phiên bản {v}.
+t-06482b20 = Có phiên bản { $v }.
+
+# pt: Você está na versão mais nova.
+# tr: Bạn đang dùng bản mới nhất.
+t-4d4d54b8 = Bạn đang dùng bản mới nhất.
 
 # pt: Adicionados
 # tr: Đã thêm
@@ -632,6 +704,10 @@ t-f379e0de = Khi phát từ album hoặc nghệ sĩ, phát…
 # tr: Khi phát từ một danh sách, phát…
 t-cd2e825e = Khi phát từ một danh sách, phát…
 
+# pt: Aparência e idioma
+# tr: Giao diện và ngôn ngữ
+t-a9944fef = Giao diện và ngôn ngữ
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: Tệp và thư mục bắt đầu bằng dấu chấm
 t-80a5b8fc = Tệp và thư mục bắt đầu bằng dấu chấm
@@ -643,6 +719,10 @@ t-c41aa71b = Nghệ sĩ chỉ tham gia các bài hát sẽ không nằm trong da
 # pt: As playlists daqui aparecem no PC
 # tr: Playlist ở đây sẽ xuất hiện trên PC
 t-3d092e92 = Playlist ở đây sẽ xuất hiện trên PC
+
+# pt: Atualizações
+# tr: Cập nhật
+t-1a47f822 = Cập nhật
 
 # pt: Biblioteca
 # tr: Thư viện
@@ -660,10 +740,6 @@ t-52060d99 = Tiếng nhấp nhẹ (−26 dB); tắt khi ở bit-perfect
 # tr: Có dây, Bluetooth hoặc USB
 t-08c010d0 = Có dây, Bluetooth hoặc USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: Số lượt phát và mục yêu thích được gửi khi đồng bộ (PC sẽ gộp với dữ liệu của nó)
-t-8d9af6c4 = Số lượt phát và mục yêu thích được gửi khi đồng bộ (PC sẽ gộp với dữ liệu của nó)
-
 # pt: Cor de destaque
 # tr: Màu nhấn
 t-fb9c5a0a = Màu nhấn
@@ -679,6 +755,10 @@ t-bef3eebc = Loại bỏ nhạc chuông, báo thức, bản ghi âm và sách n�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Sau 3 giây, “trước” sẽ phát lại bài từ đầu
 t-7778783a = Sau 3 giây, “trước” sẽ phát lại bài từ đầu
+
+# pt: Estatísticas junto com o PC
+# tr: Thống kê chung với PC
+t-e88d8dfa = Thống kê chung với PC
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: Thống kê, playlist và cài đặt từ bản sao lưu của nó
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: Có một lỗi sập đã được ghi lại
 t-43cf4006 = Có một lỗi sập đã được ghi lại
 
-# pt: Interface
-# tr: Giao diện
-t-7d000dd0 = Giao diện
+# pt: Idioma e toque
+# tr: Ngôn ngữ và chạm
+t-24a71b8b = Ngôn ngữ và chạm
 
 # pt: Ler tudo de novo
 # tr: Quét lại tất cả
@@ -735,10 +815,6 @@ t-52bb8c96 = Giấy phép
 # pt: Mais tocadas primeiro
 # tr: Nghe nhiều nhất trước
 t-416ca59d = Nghe nhiều nhất trước
-
-# pt: Mandar estatísticas ao PC
-# tr: Gửi thống kê tới PC
-t-710d36c1 = Gửi thống kê tới PC
 
 # pt: Mandar o relatório
 # tr: Gửi báo cáo
@@ -759,6 +835,10 @@ t-ca8780e3 = Nhạc mới hoặc đã xóa tự động được cập nhật v�
 # pt: Na ordem do disco
 # tr: Theo thứ tự đĩa
 t-f395e454 = Theo thứ tự đĩa
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: Khi đồng bộ, số liệu ở đây gửi sang PC và những gì phát trên PC được thêm vào đây
+t-126c5174 = Khi đồng bộ, số liệu ở đây gửi sang PC và những gì phát trên PC được thêm vào đây
 
 # pt: Nas capas e nos cartões
 # tr: Trên ảnh bìa và thẻ
@@ -784,9 +864,9 @@ t-964caa46 = Nội dung trong các thư mục này sẽ không nằm trong bộ 
 # tr: Mặc định ( ; / feat. & )
 t-88479987 = Mặc định ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: PC và đồng bộ
+t-3343ca0a = PC và đồng bộ
 
 # pt: Para a direita
 # tr: Sang phải
@@ -799,6 +879,10 @@ t-bd7e9662 = Sang trái
 # pt: Pareamento e sincronização
 # tr: Ghép nối và đồng bộ
 t-9bbecc99 = Ghép nối và đồng bộ
+
+# pt: Pasta Música do aparelho
+# tr: Thư mục Nhạc của thiết bị
+t-e5ac3a5f = Thư mục Nhạc của thiết bị
 
 # pt: Pastas com música
 # tr: Thư mục nhạc
@@ -819,6 +903,10 @@ t-4da6b58e = Theo năm
 # pt: Procurando música nova
 # tr: Đang tìm nhạc mới
 t-665c8a5c = Đang tìm nhạc mới
+
+# pt: Procurar ao abrir
+# tr: Kiểm tra khi mở
+t-d9a344ef = Kiểm tra khi mở
 
 # pt: Procurar música agora
 # tr: Tìm nhạc ngay
@@ -876,9 +964,21 @@ t-1030d89f = Chạm để hiện hoặc ẩn; các mũi tên đổi thứ tự
 # tr: Rung nhẹ khi xác nhận, kéo và thả
 t-9405dfed = Rung nhẹ khi xác nhận, kéo và thả
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: Mỗi ngày một lần, trên GitHub của Audiophile; chỉ báo khi có bản mới
+t-36de9add = Mỗi ngày một lần, trên GitHub của Audiophile; chỉ báo khi có bản mới
+
+# pt: Versão, diagnóstico e licenças
+# tr: Phiên bản, chẩn đoán và giấy phép
+t-b6ec68c7 = Phiên bản, chẩn đoán và giấy phép
+
 # pt: Vibração ao tocar
 # tr: Phản hồi rung
 t-a2a96e11 = Phản hồi rung
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” xếp ở mục B
@@ -928,9 +1028,9 @@ t-d31d4863 = Nhấn giữ một bài hát, album hoặc nghệ sĩ rồi chọn 
 # tr: Album{ano}
 t-1b59a9fd = Album{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  và sẽ được gửi tới PC khi đồng bộ.
-t-412ff0dc = {""} và sẽ được gửi tới PC khi đồng bộ.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  và gửi sang PC khi đồng bộ; những gì phát trên PC cũng được tính ở đây.
+t-816e1874 = {""} và gửi sang PC khi đồng bộ; những gì phát trên PC cũng được tính ở đây.
 
 # pt: 4 semanas
 # tr: 4 tuần
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = Các album bạn chọn trên PC sẽ tự động được gửi s
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
 t-b817045a = Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Đang ghép nối…

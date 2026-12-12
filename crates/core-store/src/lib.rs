@@ -581,6 +581,37 @@ impl Banco {
         Ok(self.conn.last_insert_rowid())
     }
 
+    /// As reproduções depois de `desde` (de qualquer origem), da mais velha para a mais nova, até `limite`.
+    pub fn historico_desde(&self, desde: i64, limite: usize) -> Res<Vec<Reproducao>> {
+        let mut st = self.conn.prepare(
+            "SELECT faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho
+             FROM historico WHERE quando > ?1 ORDER BY quando, id LIMIT ?2",
+        )?;
+        let v = st
+            .query_map(params![desde, limite as i64], |r| {
+                Ok(Reproducao {
+                    faixa_id: r.get(0)?,
+                    caminho: r.get(1)?,
+                    titulo: r.get(2)?,
+                    artistas: r.get(3)?,
+                    album: r.get(4)?,
+                    duracao_ms: r.get::<_, i64>(5)? as u64,
+                    quando: r.get(6)?,
+                    tocado_ms: r.get::<_, i64>(7)? as u64,
+                    aparelho: r.get(8)?,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
+    /// A reprodução mais nova de um aparelho (0 sem nenhuma).
+    pub fn historico_ultimo(&self, aparelho: &str) -> Res<i64> {
+        Ok(self
+            .conn
+            .query_row("SELECT COALESCE(MAX(quando), 0) FROM historico WHERE aparelho = ?1", [aparelho], |r| r.get(0))?)
+    }
+
     /// As últimas reproduções, da mais nova para a mais velha.
     pub fn historico(&self, limite: usize) -> Res<Vec<Reproducao>> {
         let mut st = self.conn.prepare(

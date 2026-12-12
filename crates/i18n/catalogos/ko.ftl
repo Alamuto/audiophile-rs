@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: 설치가 끝나지 않았습니다
+t-e43a5103 = 설치가 끝나지 않았습니다
+
+# pt: falhou o download
+# tr: 다운로드 실패
+t-ae5a2aaf = 다운로드 실패
+
+# pt: instalação cancelada
+# tr: 설치 취소됨
+t-1abbda4a = 설치 취소됨
+
+# pt: o Android recusou a instalação
+# tr: Android가 설치를 거부했습니다
+t-668ee399 = Android가 설치를 거부했습니다
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: 받은 파일이 일치하지 않습니다(SHA-256)
+t-4d11de51 = 받은 파일이 일치하지 않습니다(SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: 릴리스에 SHA-256이 없습니다
+t-0df84d4a = 릴리스에 SHA-256이 없습니다
+
+# pt: sem conexão
+# tr: 연결 없음
+t-c3c74428 = 연결 없음
+
 # pt: Não deu: {message}
 # tr: 실패했어요: {message}
 t-bc1a1d3f = 실패했어요: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = PC에 요청함: { $album }의 더 나은 버전
 # tr: PC에 요청함: {rotulo}
 t-548d1ef4 = PC에 요청함: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: PC에서 {album} 전체를 받는 중({n})
+t-0b276fe2 = PC에서 { $album } 전체를 받는 중({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 연결 안 됨: PC가 다시 켜지면 전송돼요
 t-02016940 = 연결 안 됨: PC가 다시 켜지면 전송돼요
+
+# pt: {album} não está na coleção do PC
+# tr: {album}은(는) PC 컬렉션에 없습니다
+t-ee71234a = { $album }은(는) PC 컬렉션에 없습니다
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: 대기 중이던 요청 {size}건을 PC로 보냈어요
@@ -360,6 +396,10 @@ t-a30bbff8 = “{ $nome }”을(를) 삭제할까요?
 # tr: 곡은 라이브러리에 그대로 남고 재생목록만 삭제돼요.
 t-dba5aa4b = 곡은 라이브러리에 그대로 남고 재생목록만 삭제돼요.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: 빠진 트랙 다운로드(Soulseek)
+t-6d9ac1ec = 빠진 트랙 다운로드(Soulseek)
+
 # pt: Baixar versão melhor
 # tr: 더 나은 버전 다운로드
 t-0697826a = 더 나은 버전 다운로드
@@ -408,10 +448,6 @@ t-d2202261 = PC와 페어링
 # tr: PC에 부족한 부분 요청
 t-7071b1f4 = PC에 부족한 부분 요청
 
-# pt: Pedir as faixas que faltam
-# tr: 빠진 곡 요청
-t-fbe70f47 = 빠진 곡 요청
-
 # pt: Pedir versão melhor ao PC
 # tr: PC에 더 나은 버전 요청
 t-5bf0b3ce = PC에 더 나은 버전 요청
@@ -419,6 +455,10 @@ t-5bf0b3ce = PC에 더 나은 버전 요청
 # pt: Playlist apagada
 # tr: 재생목록을 삭제했어요
 t-d1701e08 = 재생목록을 삭제했어요
+
+# pt: Receber o álbum completo do PC
+# tr: PC에서 앨범 전체 받기
+t-8758b1db = PC에서 앨범 전체 받기
 
 # pt: Renomeada
 # tr: 이름을 바꿨어요
@@ -487,6 +527,38 @@ t-c7991823 = 재생목록에 추가
 # pt: Tirar das amadas
 # tr: 좋아요에서 제거
 t-780974fa = 좋아요에서 제거
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: Audiophile GitHub에서 받아 확인한 뒤 덮어 설치
+t-0a4d2b2d = Audiophile GitHub에서 받아 확인한 뒤 덮어 설치
+
+# pt: Baixando {v}… {p}%
+# tr: {v} 다운로드 중… {p}%
+t-7c4a7216 = { $v } 다운로드 중… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: 확인했습니다. Android가 설치를 묻습니다.
+t-d0976282 = 확인했습니다. Android가 설치를 묻습니다.
+
+# pt: Instalada: {v}
+# tr: 설치됨: {v}
+t-7ac7368e = 설치됨: { $v }
+
+# pt: Não deu: {m}
+# tr: 실패: {m}
+t-ae03b45b = 실패: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: PC 버전과 같은 곳인 Audiophile GitHub에서 찾습니다.
+t-aec4bea9 = PC 버전과 같은 곳인 Audiophile GitHub에서 찾습니다.
+
+# pt: Versão {v} disponível.
+# tr: {v} 버전이 있습니다.
+t-06482b20 = { $v } 버전이 있습니다.
+
+# pt: Você está na versão mais nova.
+# tr: 최신 버전입니다.
+t-4d4d54b8 = 최신 버전입니다.
 
 # pt: Adicionados
 # tr: 추가됨
@@ -632,6 +704,10 @@ t-f379e0de = 앨범이나 아티스트에서 재생할 때 재생할 항목…
 # tr: 목록에서 재생할 때 재생할 항목…
 t-cd2e825e = 목록에서 재생할 때 재생할 항목…
 
+# pt: Aparência e idioma
+# tr: 모양과 언어
+t-a9944fef = 모양과 언어
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: 점으로 시작하는 파일과 폴더
 t-80a5b8fc = 점으로 시작하는 파일과 폴더
@@ -643,6 +719,10 @@ t-c41aa71b = 곡에만 참여한 아티스트는 아티스트 목록에서 제�
 # pt: As playlists daqui aparecem no PC
 # tr: 여기의 재생목록이 PC에도 표시돼요
 t-3d092e92 = 여기의 재생목록이 PC에도 표시돼요
+
+# pt: Atualizações
+# tr: 업데이트
+t-1a47f822 = 업데이트
 
 # pt: Biblioteca
 # tr: 라이브러리
@@ -660,10 +740,6 @@ t-52060d99 = 은은한 클릭음 (−26 dB). 비트 퍼펙트에서는 음소거
 # tr: 유선, 블루투스 또는 USB
 t-08c010d0 = 유선, 블루투스 또는 USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: 재생 횟수와 좋아요는 동기화로 전달돼요 (PC가 자신의 데이터와 병합해요)
-t-8d9af6c4 = 재생 횟수와 좋아요는 동기화로 전달돼요 (PC가 자신의 데이터와 병합해요)
-
 # pt: Cor de destaque
 # tr: 강조 색상
 t-fb9c5a0a = 강조 색상
@@ -679,6 +755,10 @@ t-bef3eebc = 벨소리, 알람, 녹음, 오디오북은 제외해요
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3초 후에는 “이전”이 곡을 처음부터 다시 재생해요
 t-7778783a = 3초 후에는 “이전”이 곡을 처음부터 다시 재생해요
+
+# pt: Estatísticas junto com o PC
+# tr: PC와 통계 함께 쓰기
+t-e88d8dfa = PC와 통계 함께 쓰기
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: 백업에서 통계, 재생목록, 설정을 가져와요
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: 기록된 오류가 있어요
 t-43cf4006 = 기록된 오류가 있어요
 
-# pt: Interface
-# tr: 인터페이스
-t-7d000dd0 = 인터페이스
+# pt: Idioma e toque
+# tr: 언어와 터치
+t-24a71b8b = 언어와 터치
 
 # pt: Ler tudo de novo
 # tr: 전체 다시 스캔
@@ -735,10 +815,6 @@ t-52bb8c96 = 라이선스
 # pt: Mais tocadas primeiro
 # tr: 많이 재생한 순
 t-416ca59d = 많이 재생한 순
-
-# pt: Mandar estatísticas ao PC
-# tr: PC로 통계 보내기
-t-710d36c1 = PC로 통계 보내기
 
 # pt: Mandar o relatório
 # tr: 보고서 보내기
@@ -759,6 +835,10 @@ t-ca8780e3 = 새로 추가되거나 삭제된 음악이 컬렉션에 자동으�
 # pt: Na ordem do disco
 # tr: 디스크 순서대로
 t-f395e454 = 디스크 순서대로
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: 동기화할 때 이곳 통계는 PC로 가고 PC에서 재생한 것은 여기에 더해집니다
+t-126c5174 = 동기화할 때 이곳 통계는 PC로 가고 PC에서 재생한 것은 여기에 더해집니다
 
 # pt: Nas capas e nos cartões
 # tr: 커버와 카드에
@@ -784,9 +864,9 @@ t-964caa46 = 이 폴더에 있는 항목은 컬렉션에서 제외돼요
 # tr: 기본값 ( ; / feat. & )
 t-88479987 = 기본값 ( ; / feat. & )
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
+# pt: PC e sincronização
+# tr: PC와 동기화
+t-3343ca0a = PC와 동기화
 
 # pt: Para a direita
 # tr: 오른쪽으로
@@ -799,6 +879,10 @@ t-bd7e9662 = 왼쪽으로
 # pt: Pareamento e sincronização
 # tr: 페어링 및 동기화
 t-9bbecc99 = 페어링 및 동기화
+
+# pt: Pasta Música do aparelho
+# tr: 기기의 음악 폴더
+t-e5ac3a5f = 기기의 음악 폴더
 
 # pt: Pastas com música
 # tr: 음악 폴더
@@ -819,6 +903,10 @@ t-4da6b58e = 연도별
 # pt: Procurando música nova
 # tr: 새 음악 찾는 중
 t-665c8a5c = 새 음악 찾는 중
+
+# pt: Procurar ao abrir
+# tr: 열 때 확인
+t-d9a344ef = 열 때 확인
 
 # pt: Procurar música agora
 # tr: 지금 음악 찾기
@@ -876,9 +964,21 @@ t-1030d89f = 탭하여 표시하거나 숨기고, 화살표로 순서를 바꿔�
 # tr: 확인, 드래그, 놓기 시 짧은 진동
 t-9405dfed = 확인, 드래그, 놓기 시 짧은 진동
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: 하루 한 번 Audiophile GitHub에서 확인, 새 버전이 있을 때만 알림
+t-36de9add = 하루 한 번 Audiophile GitHub에서 확인, 새 버전이 있을 때만 알림
+
+# pt: Versão, diagnóstico e licenças
+# tr: 버전, 진단, 라이선스
+t-b6ec68c7 = 버전, 진단, 라이선스
+
 # pt: Vibração ao tocar
 # tr: 터치 진동
 t-a2a96e11 = 터치 진동
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles”는 B 아래에 표시돼요
@@ -928,9 +1028,9 @@ t-d31d4863 = 곡, 앨범 또는 아티스트를 길게 누르고 “재생목록
 # tr: 앨범{ano}
 t-1b59a9fd = 앨범{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  동기화할 때 PC로 전달돼요.
-t-412ff0dc = {""} 동기화할 때 PC로 전달돼요.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  동기화 때 PC로 가며, PC에서 재생한 것도 여기서 셉니다.
+t-816e1874 = {""} 동기화 때 PC로 가며, PC에서 재생한 것도 여기서 셉니다.
 
 # pt: 4 semanas
 # tr: 4주
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = PC에서 고른 앨범이 자동으로 도착해요
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 또는 시스템 카메라로 QR 링크를 탭하세요. 앱이 열리면서 바로 페어링돼요.
 t-b817045a = 또는 시스템 카메라로 QR 링크를 탭하세요. 앱이 열리면서 바로 페어링돼요.
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
 
 # pt: Pareando…
 # tr: 페어링 중…

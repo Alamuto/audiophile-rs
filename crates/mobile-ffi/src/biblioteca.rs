@@ -5,6 +5,7 @@
 mod auxio;
 pub use auxio::{ConfigAuxio, ImportacaoAuxio, ItemImportado};
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
@@ -272,6 +273,9 @@ fn ranking(m: std::collections::HashMap<String, (String, u32, u64)>, n: usize) -
     v
 }
 
+/// O `aparelho` das reproduções que vieram do PC.
+const ORIGEM_PC: &str = "pc";
+
 /// Abre (ou cria) a biblioteca na pasta de dados do app.
 #[uniffi::export]
 pub fn abrir_biblioteca(dados: String) -> Result<Arc<Biblioteca>, ErroBiblioteca> {
@@ -408,6 +412,34 @@ impl Biblioteca {
         self.sujar();
         r.ms = t0.elapsed().as_millis() as u64;
         Ok(r)
+    }
+
+    /// Os álbuns que já estão na pasta da música e que a sincronização não pôs lá (do Syncthing, de
+    /// outro app, copiados à mão): chave aproximada (artista + álbum) → quantas faixas. A sincronização
+    /// usa para não mandar de novo o que o aparelho já tem (retorno 1.0).
+    pub fn albuns_alheios(&self, pasta: String) -> HashMap<String, u32> {
+        let base = PathBuf::from(&pasta);
+        let nossos = sync::recepcao::Indice::ler(&base);
+        let faixas = self.banco.lock().ok().and_then(|b| b.faixas_sob(&pasta).ok()).unwrap_or_default();
+        let raiz = pasta.trim_end_matches(['/', '\\']).replace('\\', "/");
+        let mut v: HashMap<String, u32> = HashMap::new();
+        for f in faixas {
+            let c = f.caminho.replace('\\', "/");
+            let rel = c.get(raiz.len()..).unwrap_or("").trim_start_matches('/');
+            if rel.is_empty() || rel.starts_with(sync::recepcao::TRABALHO) || nossos.arquivos.contains_key(rel) {
+                continue;
+            }
+            let artista = core_library::delimitado::de_delimitado(&f.artistas_album)
+                .into_iter()
+                .next()
+                .or_else(|| core_library::delimitado::de_delimitado(&f.artistas).into_iter().next())
+                .unwrap_or_default();
+            let k = sync::manifesto::chave_aproximada(&artista, &f.album);
+            if !k.is_empty() {
+                *v.entry(k).or_default() += 1;
+            }
+        }
+        v
     }
 
     /// A coleção inteira, num lote.
@@ -591,11 +623,64 @@ impl Biblioteca {
         Ok(())
     }
 
-    /// As últimas faixas tocadas (caminhos, da mais recente), sem repetir.
+    /// A reprodução mais nova que veio do PC (0 sem nenhuma): de onde pedir as próximas.
+    pub fn historico_pc_ultimo(&self) -> i64 {
+        self.banco.lock().ok().and_then(|b| b.historico_ultimo(ORIGEM_PC).ok()).unwrap_or(0)
+    }
+
+    /// Junta ao histórico daqui as reproduções do PC (a resposta de `historico_pc`): as estatísticas do
+    /// celular passam a contar as duas (1.0.1). A faixa é achada pelo título e pelo artista; a que não
+    /// está no celular conta assim mesmo, pelo nome. Devolve quantas entraram.
+    pub fn importar_historico_pc(&self, json: String) -> Result<u32, ErroBiblioteca> {
+        let v: serde_json::Value = serde_json::from_str(&json).map_err(falhou)?;
+        let c = self.montar()?;
+        let norma = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
+        let mut por_nome: HashMap<(String, String), usize> = HashMap::new();
+        for (i, f) in c.faixas.iter().enumerate() {
+            let art = f.artistas.first().map(String::as_str).unwrap_or("");
+            por_nome.entry((norma(f.titulo_ou_arquivo()), norma(art))).or_insert(i);
+        }
+        let ultimo = self.historico_pc_ultimo();
+        let b = self.banco.lock().unwrap();
+        let mut n = 0u32;
+        for p in v["plays"].as_array().into_iter().flatten() {
+            let quando = p["when"].as_i64().unwrap_or(0);
+            if quando <= ultimo {
+                continue; // já veio
+            }
+            let titulo = p["title"].as_str().unwrap_or("").to_owned();
+            // o PC guarda os artistas delimitados (";A;B;"); aqui o histórico usa "A, B"
+            let bruto = p["artists"].as_str().unwrap_or("");
+            let artistas: Vec<String> = if bruto.starts_with(';') {
+                core_library::delimitado::de_delimitado(bruto)
+            } else {
+                bruto.split(", ").map(str::to_owned).filter(|s| !s.is_empty()).collect()
+            };
+            let achada = por_nome
+                .get(&(norma(&titulo), norma(artistas.first().map(String::as_str).unwrap_or(""))))
+                .map(|&i| &c.faixas[i]);
+            b.registrar_reproducao(&Reproducao {
+                faixa_id: achada.map(|f| f.id),
+                caminho: achada.map_or_else(|| format!("pc:{titulo}"), |f| f.caminho.clone()),
+                titulo,
+                artistas: artistas.join(", "),
+                album: p["album"].as_str().unwrap_or("").to_owned(),
+                duracao_ms: p["duration_ms"].as_u64().unwrap_or(0),
+                quando,
+                tocado_ms: p["ms"].as_u64().unwrap_or(0),
+                aparelho: ORIGEM_PC.into(),
+            })
+            .map_err(falhou)?;
+            n += 1;
+        }
+        Ok(n)
+    }
+
+    /// As últimas faixas tocadas neste celular (caminhos, da mais recente), sem repetir.
     pub fn recentes(&self, limite: u32) -> Result<Vec<String>, ErroBiblioteca> {
-        let h = self.banco.lock().unwrap().historico(limite as usize * 4).map_err(falhou)?;
+        let h = self.banco.lock().unwrap().historico(limite as usize * 8).map_err(falhou)?;
         let mut v: Vec<String> = Vec::new();
-        for r in h {
+        for r in h.into_iter().filter(|r| r.aparelho != ORIGEM_PC) {
             if !v.contains(&r.caminho) {
                 v.push(r.caminho);
             }
@@ -862,6 +947,23 @@ mod testes {
         assert_eq!(e.dias_seguidos, 1);
         assert_eq!(e.por_hora.iter().sum::<u32>(), 1);
         assert_eq!(bib.estatisticas(i64::MAX, 0, 10).unwrap().reproducoes, 0);
+
+        // 1.0.1: o histórico do PC entra nas estatísticas daqui, achando a faixa pelo nome; a que não está
+        // no celular conta pelo nome; a segunda importação não repete; "recentes" segue só deste aparelho
+        let fx = c.faixas.iter().find(|f| f.caminho == caminho).unwrap();
+        let art = format!(";{};", fx.artistas.first().cloned().unwrap_or_default());
+        let pc = serde_json::json!({"plays": [
+            {"when": 1_000, "ms": 1500, "duration_ms": 1500, "title": fx.titulo, "artists": art, "album": fx.album},
+            {"when": 2_000, "ms": 200_000, "duration_ms": 200_000, "title": "Só no PC", "artists": ";Outro;", "album": "Longe"},
+        ], "more": false});
+        assert_eq!(bib.importar_historico_pc(pc.to_string()).unwrap(), 2);
+        assert_eq!(bib.importar_historico_pc(pc.to_string()).unwrap(), 0);
+        assert_eq!(bib.historico_pc_ultimo(), 2_000);
+        let e = bib.estatisticas(0, 0, 10).unwrap();
+        assert_eq!(e.reproducoes, 3);
+        assert_eq!(e.faixas.iter().find(|f| f.chave == caminho).unwrap().vezes, 2);
+        assert!(e.artistas.iter().any(|a| a.chave == "Outro"));
+        assert_eq!(bib.recentes(5).unwrap(), vec![caminho.clone()]);
 
         // letra: o .lrc ao lado da música
         std::fs::write(f1.with_extension("lrc"), "[00:01.00]primeira linha\n[00:02.50]segunda\n").unwrap();

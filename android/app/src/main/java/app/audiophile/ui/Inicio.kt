@@ -109,6 +109,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     BotaoIcone(Icones.settings, tr("Configurações")) { nav.abrir(Tela.Configuracoes) }
                 }
             }
+            if (app.audiophile.Atualizador.situacao is app.audiophile.Atualizador.Situacao.Disponivel) item(key = "atualizacao") { AvisoAtualizacao() }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
             if (c.vazia) {
                 item(key = "vazio") { SemMusica() }
@@ -263,9 +264,11 @@ fun LinhaMenu(icone: androidx.compose.ui.graphics.vector.ImageVector, texto: Str
 /** A grade de atalhos do topo (2 colunas), como no Spotify: o que você ouviu por último e as amadas. */
 @Composable
 private fun Atalhos(c: Colecao, nav: Navegacao) {
-    val albuns = (c.albunsRecentes + c.albunsNovos).distinct().take(if (c.amadas.isEmpty()) 8 else 7)
-    data class Item(val titulo: String, val capa: String?, val amadas: Boolean, val abrir: () -> Unit)
+    val albuns = (c.albunsRecentes + c.albunsNovos).distinct().take(if (c.amadas.isEmpty()) 7 else 6)
+    data class Item(val titulo: String, val capa: String?, val amadas: Boolean, val descobrir: Boolean = false, val abrir: () -> Unit)
     val itens = buildList {
+        // 1.0.1: o Descobrir mora aqui, num botão quadrado, e não mais numa aba
+        add(Item(tr("Descobrir"), null, false, descobrir = true) { nav.abrir(Tela.Descobrir) })
         if (c.amadas.isNotEmpty()) add(Item(tr("Faixas amadas"), null, true) { nav.abrir(Tela.Amadas) })
         albuns.forEach { i -> add(Item(c.albuns[i].titulo, c.albuns[i].capa, false) { nav.abrir(Tela.Album(i)) }) }
     }
@@ -277,7 +280,11 @@ private fun Atalhos(c: Colecao, nav: Navegacao) {
                         Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).toque(0.97f, it.titulo, acao = it.abrir),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        if (it.amadas) CapaAmadas(Modifier.size(56.dp)) else Capa(it.capa, Modifier.size(56.dp), raio = 0.dp)
+                        when {
+                            it.descobrir -> CapaDescobrir(Modifier.size(56.dp))
+                            it.amadas -> CapaAmadas(Modifier.size(56.dp))
+                            else -> Capa(it.capa, Modifier.size(56.dp), raio = 0.dp)
+                        }
                         Spacer(Modifier.width(Tokens.x2))
                         Texto(it.titulo, Tokens.tipoCaption, peso = 600, linhas = 2, modifier = Modifier.padding(end = Tokens.x2))
                     }
@@ -285,6 +292,17 @@ private fun Atalhos(c: Colecao, nav: Navegacao) {
                 if (par.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+    }
+}
+
+/** O botão do Descobrir: o acento em degradê com a bússola. */
+@Composable
+fun CapaDescobrir(modifier: Modifier) {
+    Box(
+        modifier.background(Brush.linearGradient(listOf(cores.surfaceRaised, acento.copy(alpha = 0.55f), acento))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icones.compass, null, Modifier.fillMaxWidth(0.42f), tint = androidx.compose.ui.graphics.Color.White)
     }
 }
 

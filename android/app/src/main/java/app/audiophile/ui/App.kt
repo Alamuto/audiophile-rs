@@ -39,6 +39,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -74,7 +76,6 @@ import kotlinx.coroutines.launch
 
 enum class Aba(val rotuloPt: String, val icone: ImageVector) {
     Inicio(trChave("Início"), Icones.house),
-    Descobrir(trChave("Descobrir"), Icones.compass),
     Buscar(trChave("Buscar"), Icones.search),
     Biblioteca(trChave("Sua biblioteca"), Icones.library),
     Voce(trChave("Você"), Icones.circleUserRound),;
@@ -121,6 +122,12 @@ sealed interface Tela {
 
     /** R8.5: importar o backup do Auxio Plus. */
     data object ImportarAuxio : Tela
+
+    /** 1.0.1: o Descobrir saiu das abas e abre pelo botão do Início. */
+    data object Descobrir : Tela
+
+    /** 1.0.1: um grupo das configurações ("aparencia", "pc"…). */
+    data class ConfigGrupo(val g: String) : Tela
 }
 
 /** Uma pilha de telas por aba, como no Spotify: trocar de aba não perde onde você estava. */
@@ -211,7 +218,6 @@ fun App() {
                         Tela.Raiz ->
                             when (aba) {
                                 Aba.Inicio -> TelaInicio(c, nav, pad)
-                                Aba.Descobrir -> TelaDescobrir(c, nav, pad)
                                 Aba.Buscar -> TelaBuscar(c, nav, pad)
                                 Aba.Biblioteca -> TelaBiblioteca(c, nav, pad)
                                 Aba.Voce -> TelaVoce(c, nav, pad)
@@ -224,6 +230,8 @@ fun App() {
                         Tela.Amadas -> TelaAmadas(c, nav, pad)
                         is Tela.Playlist -> TelaPlaylist(c, tela.id, nav, pad)
                         Tela.Estatisticas -> TelaEstatisticas(c, nav, pad)
+                        Tela.Descobrir -> TelaDescobrir(c, nav, pad)
+                        is Tela.ConfigGrupo -> TelaConfiguracoes(nav, pad, tela.g)
                         Tela.Configuracoes -> TelaConfiguracoes(nav, pad)
                         is Tela.Pedido -> TelaPedido(tela.id, nav, pad)
                         is Tela.Faltando -> TelaFaltando(tela.artista, nav, pad)
@@ -236,6 +244,22 @@ fun App() {
                 }
             }
         }
+
+        // 1.0.1: o topo da tela: o que rola não passa por baixo do relógio e dos ícones da barra de status
+        // (as capas e os títulos "vazavam" ali). No Descobrir, que é capa de ponta a ponta, só um véu.
+        Box(
+            Modifier.align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .windowInsetsTopHeight(WindowInsets.statusBars)
+                .background(
+                    when (nav.topo) {
+                        Tela.Descobrir -> Color.Black.copy(alpha = 0.25f)
+                        // as páginas com o degradê da capa no topo têm a barra delas, que fica opaca ao rolar
+                        is Tela.Album, is Tela.Artista, is Tela.Playlist, is Tela.Genero, is Tela.Faixa, is Tela.Categoria, Tela.Amadas -> Color.Transparent
+                        else -> cores.bg
+                    }
+                )
+        )
 
         // o pé da tela: o conteúdo some num degradê atrás do mini-player e da barra de abas
         Column(

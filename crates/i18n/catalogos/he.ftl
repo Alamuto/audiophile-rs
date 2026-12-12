@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: ההתקנה לא הסתיימה
+t-e43a5103 = ההתקנה לא הסתיימה
+
+# pt: falhou o download
+# tr: ההורדה נכשלה
+t-ae5a2aaf = ההורדה נכשלה
+
+# pt: instalação cancelada
+# tr: ההתקנה בוטלה
+t-1abbda4a = ההתקנה בוטלה
+
+# pt: o Android recusou a instalação
+# tr: Android דחה את ההתקנה
+t-668ee399 = Android דחה את ההתקנה
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: הקובץ שהורד לא תואם (SHA-256)
+t-4d11de51 = הקובץ שהורד לא תואם (SHA-256)
+
+# pt: o lançamento não traz o SHA-256
+# tr: בגרסה אין SHA-256
+t-0df84d4a = בגרסה אין SHA-256
+
+# pt: sem conexão
+# tr: אין חיבור
+t-c3c74428 = אין חיבור
+
 # pt: Não deu: {message}
 # tr: לא הצלחנו: {message}
 t-bc1a1d3f = לא הצלחנו: { $message }
@@ -196,9 +224,17 @@ t-154732d5 = בקשה נשלחה למחשב: גרסה טובה יותר של { $
 # tr: בקשה נשלחה למחשב: {rotulo}
 t-548d1ef4 = בקשה נשלחה למחשב: { $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: מקבל את {album} במלואו מהמחשב ({n})
+t-0b276fe2 = מקבל את { $album } במלואו מהמחשב ({ $n })
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: אין חיבור: יישלח כשהמחשב יחזור
 t-02016940 = אין חיבור: יישלח כשהמחשב יחזור
+
+# pt: {album} não está na coleção do PC
+# tr: {album} לא נמצא באוסף של המחשב
+t-ee71234a = { $album } לא נמצא באוסף של המחשב
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: {size} בקשות מהתור נמסרו למחשב
@@ -360,6 +396,10 @@ t-a30bbff8 = למחוק את “{ $nome }”?
 # tr: הרצועות נשארות בספרייה; רק הפלייליסט נעלם.
 t-dba5aa4b = הרצועות נשארות בספרייה; רק הפלייליסט נעלם.
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: הורדת הרצועות החסרות (Soulseek)
+t-6d9ac1ec = הורדת הרצועות החסרות (Soulseek)
+
 # pt: Baixar versão melhor
 # tr: הורדת גרסה טובה יותר
 t-0697826a = הורדת גרסה טובה יותר
@@ -408,10 +448,6 @@ t-d2202261 = צימוד עם המחשב
 # tr: לבקש מהמחשב את מה שחסר
 t-7071b1f4 = לבקש מהמחשב את מה שחסר
 
-# pt: Pedir as faixas que faltam
-# tr: לבקש את הרצועות החסרות
-t-fbe70f47 = לבקש את הרצועות החסרות
-
 # pt: Pedir versão melhor ao PC
 # tr: לבקש מהמחשב גרסה טובה יותר
 t-5bf0b3ce = לבקש מהמחשב גרסה טובה יותר
@@ -419,6 +455,10 @@ t-5bf0b3ce = לבקש מהמחשב גרסה טובה יותר
 # pt: Playlist apagada
 # tr: הפלייליסט נמחק
 t-d1701e08 = הפלייליסט נמחק
+
+# pt: Receber o álbum completo do PC
+# tr: קבלת האלבום המלא מהמחשב
+t-8758b1db = קבלת האלבום המלא מהמחשב
 
 # pt: Renomeada
 # tr: השם שונה
@@ -487,6 +527,38 @@ t-c7991823 = הוספה לפלייליסט
 # pt: Tirar das amadas
 # tr: הסרה מהאהובות
 t-780974fa = הסרה מהאהובות
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: מוריד מה-GitHub של Audiophile, בודק ומתקין מעל
+t-0a4d2b2d = מוריד מה-GitHub של Audiophile, בודק ומתקין מעל
+
+# pt: Baixando {v}… {p}%
+# tr: מוריד את {v}… {p}%
+t-7c4a7216 = מוריד את { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: נבדק. Android יבקש להתקין.
+t-d0976282 = נבדק. Android יבקש להתקין.
+
+# pt: Instalada: {v}
+# tr: מותקנת: {v}
+t-7ac7368e = מותקנת: { $v }
+
+# pt: Não deu: {m}
+# tr: לא הצליח: {m}
+t-ae03b45b = לא הצליח: { $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: מחפש ב-GitHub של Audiophile, איפה שגרסאות המחשב.
+t-aec4bea9 = מחפש ב-GitHub של Audiophile, איפה שגרסאות המחשב.
+
+# pt: Versão {v} disponível.
+# tr: גרסה {v} זמינה.
+t-06482b20 = גרסה { $v } זמינה.
+
+# pt: Você está na versão mais nova.
+# tr: יש לך את הגרסה החדשה ביותר.
+t-4d4d54b8 = יש לך את הגרסה החדשה ביותר.
 
 # pt: Adicionados
 # tr: נוספו
@@ -632,6 +704,10 @@ t-f379e0de = בהשמעה מאלבום או מאמן, להשמיע…
 # tr: בהשמעה מרשימה, להשמיע…
 t-cd2e825e = בהשמעה מרשימה, להשמיע…
 
+# pt: Aparência e idioma
+# tr: מראה ושפה
+t-a9944fef = מראה ושפה
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: קבצים ותיקיות שמתחילים בנקודה
 t-80a5b8fc = קבצים ותיקיות שמתחילים בנקודה
@@ -643,6 +719,10 @@ t-c41aa71b = אמנים שמופיעים רק ברצועות לא ייכללו �
 # pt: As playlists daqui aparecem no PC
 # tr: הפלייליסטים מכאן מופיעים במחשב
 t-3d092e92 = הפלייליסטים מכאן מופיעים במחשב
+
+# pt: Atualizações
+# tr: עדכונים
+t-1a47f822 = עדכונים
 
 # pt: Biblioteca
 # tr: ספרייה
@@ -660,10 +740,6 @@ t-52060d99 = צלילי הקשה עדינים (‎−26 dB); מושתקים ב-b
 # tr: קווי, Bluetooth או USB
 t-08c010d0 = קווי, Bluetooth או USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: ספירות ואהובות נשלחות בסנכרון (המחשב ממזג אותן עם שלו)
-t-8d9af6c4 = ספירות ואהובות נשלחות בסנכרון (המחשב ממזג אותן עם שלו)
-
 # pt: Cor de destaque
 # tr: צבע בולט
 t-fb9c5a0a = צבע בולט
@@ -679,6 +755,10 @@ t-bef3eebc = משמיט צלצולים, התראות, הקלטות וספרי ש
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: אחרי 3 שניות, "הקודם" מתחיל את הרצועה מחדש
 t-7778783a = אחרי 3 שניות, "הקודם" מתחיל את הרצועה מחדש
+
+# pt: Estatísticas junto com o PC
+# tr: סטטיסטיקה משותפת עם המחשב
+t-e88d8dfa = סטטיסטיקה משותפת עם המחשב
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: סטטיסטיקות, פלייליסטים והגדרות מהגיבוי שלו
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: נרשמה קריסה
 t-43cf4006 = נרשמה קריסה
 
-# pt: Interface
-# tr: ממשק
-t-7d000dd0 = ממשק
+# pt: Idioma e toque
+# tr: שפה ומגע
+t-24a71b8b = שפה ומגע
 
 # pt: Ler tudo de novo
 # tr: סריקה מחדש של הכול
@@ -735,10 +815,6 @@ t-52bb8c96 = רישיונות
 # pt: Mais tocadas primeiro
 # tr: הכי מושמעים קודם
 t-416ca59d = הכי מושמעים קודם
-
-# pt: Mandar estatísticas ao PC
-# tr: שליחת סטטיסטיקות למחשב
-t-710d36c1 = שליחת סטטיסטיקות למחשב
 
 # pt: Mandar o relatório
 # tr: שליחת הדוח
@@ -759,6 +835,10 @@ t-ca8780e3 = מוזיקה חדשה או שנמחקה מצטרפת לאוסף מ�
 # pt: Na ordem do disco
 # tr: לפי סדר הדיסק
 t-f395e454 = לפי סדר הדיסק
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: בסנכרון, אלה שכאן עוברים למחשב ומה שהתנגן במחשב מצטרף לכאן
+t-126c5174 = בסנכרון, אלה שכאן עוברים למחשב ומה שהתנגן במחשב מצטרף לכאן
 
 # pt: Nas capas e nos cartões
 # tr: על עטיפות וכרטיסים
@@ -784,9 +864,9 @@ t-964caa46 = מה שנמצא בהן נשאר מחוץ לאוסף
 # tr: ברירות המחדל ( ; / feat. & )
 t-88479987 = ברירות המחדל ( ; / feat. & )
 
-# pt: PC
-# tr: מחשב
-t-2e000424 = מחשב
+# pt: PC e sincronização
+# tr: מחשב וסנכרון
+t-3343ca0a = מחשב וסנכרון
 
 # pt: Para a direita
 # tr: ימינה
@@ -799,6 +879,10 @@ t-bd7e9662 = שמאלה
 # pt: Pareamento e sincronização
 # tr: צימוד וסנכרון
 t-9bbecc99 = צימוד וסנכרון
+
+# pt: Pasta Música do aparelho
+# tr: תיקיית המוזיקה של המכשיר
+t-e5ac3a5f = תיקיית המוזיקה של המכשיר
 
 # pt: Pastas com música
 # tr: תיקיות מוזיקה
@@ -819,6 +903,10 @@ t-4da6b58e = לפי שנה
 # pt: Procurando música nova
 # tr: מחפש מוזיקה חדשה
 t-665c8a5c = מחפש מוזיקה חדשה
+
+# pt: Procurar ao abrir
+# tr: בדיקה בפתיחה
+t-d9a344ef = בדיקה בפתיחה
 
 # pt: Procurar música agora
 # tr: חיפוש מוזיקה עכשיו
@@ -876,9 +964,21 @@ t-1030d89f = הקישו להצגה או הסתרה; החיצים משנים את
 # tr: הקשות קצרות באישור, בגרירה ובשחרור
 t-9405dfed = הקשות קצרות באישור, בגרירה ובשחרור
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: פעם ביום, ב-GitHub של Audiophile; מודיע רק כשיש גרסה חדשה
+t-36de9add = פעם ביום, ב-GitHub של Audiophile; מודיע רק כשיש גרסה חדשה
+
+# pt: Versão, diagnóstico e licenças
+# tr: גרסה, אבחון ורישיונות
+t-b6ec68c7 = גרסה, אבחון ורישיונות
+
 # pt: Vibração ao tocar
 # tr: רטט בהקשה
 t-a2a96e11 = רטט בהקשה
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles” תופיע תחת B
@@ -928,9 +1028,9 @@ t-d31d4863 = לחצו לחיצה ארוכה על רצועה, אלבום או א�
 # tr: אלבום{ano}
 t-1b59a9fd = אלבום{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  ויישלח למחשב בסנכרון.
-t-412ff0dc = {""} ויישלח למחשב בסנכרון.
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  ועובר למחשב בסנכרון; מה שהתנגן במחשב נספר גם כאן.
+t-816e1874 = {""} ועובר למחשב בסנכרון; מה שהתנגן במחשב נספר גם כאן.
 
 # pt: 4 semanas
 # tr: 4 שבועות
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = האלבומים שתבחרו במחשב מגיעים מעצמם
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: או הקישו על קישור ה-QR במצלמה של המערכת: האפליקציה תיפתח וכבר תתחיל בצימוד.
 t-b817045a = או הקישו על קישור ה-QR במצלמה של המערכת: האפליקציה תיפתח וכבר תתחיל בצימוד.
+
+# pt: PC
+# tr: מחשב
+t-2e000424 = מחשב
 
 # pt: Pareando…
 # tr: מבצע צימוד…

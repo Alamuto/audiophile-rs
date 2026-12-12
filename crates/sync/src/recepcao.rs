@@ -15,7 +15,7 @@
 //!
 //! No fim (e a cada álbum) o aparelho conta ao PC o que tem, e o pedido passa a "No celular".
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -86,6 +86,10 @@ pub struct Relatorio {
     pub removidos: usize,
     /// Remoção grande esperando confirmação.
     pub retidos: usize,
+    /// Álbuns que o aparelho já tinha por outro caminho (mesmo artista e álbum): não vieram.
+    pub ja_no_aparelho: usize,
+    /// Cópias que nós tínhamos posto de um álbum que o aparelho já tinha: foram para as versões.
+    pub duplicatas_tiradas: usize,
     pub erros: Vec<String>,
 }
 
@@ -106,6 +110,12 @@ fn destino(raiz: &Path, rel: &str) -> Option<PathBuf> {
         p.push(parte);
     }
     Some(p)
+}
+
+fn e_audio(caminho: &str) -> bool {
+    caminho
+        .rsplit_once('.')
+        .is_some_and(|(_, e)| crate::manifesto::AUDIO.contains(&e.to_lowercase().as_str()))
 }
 
 fn io(e: impl std::fmt::Display) -> ErroRemoto {
@@ -275,13 +285,62 @@ pub async fn sincronizar(
     confirmar_remocao: bool,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
+    sincronizar_reconhecendo(cliente, raiz, confirmar_remocao, &HashMap::new(), progresso).await
+}
+
+/// Como [`sincronizar`], reconhecendo os álbuns que o aparelho já tem e que não fomos nós que pusemos:
+/// `alheios` é chave aproximada ([`crate::manifesto::chave_aproximada`]) → quantas faixas dela existem
+/// no aparelho fora do nosso índice. Um álbum do manifesto com a mesma chave e pelo menos tantas faixas
+/// de áudio não é baixado; se nós já tínhamos posto uma cópia dele, ela vai para as versões (30 dias).
+/// Álbum incompleto no aparelho continua vindo inteiro.
+pub async fn sincronizar_reconhecendo(
+    cliente: &Cliente,
+    raiz: &Path,
+    confirmar_remocao: bool,
+    alheios: &HashMap<String, usize>,
+    progresso: &mut (impl FnMut(&Progresso) + ?Sized),
+) -> Result<Relatorio, ErroRemoto> {
     std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
     limpar_versoes(raiz, agora());
     let v: Value = cliente.chamar(Operacao::Manifesto).await?;
-    let m: Manifesto = serde_json::from_value(v).map_err(|e| ErroRemoto::novo(codigos::INTERNO, e.to_string()))?;
+    let mut m: Manifesto = serde_json::from_value(v).map_err(|e| ErroRemoto::novo(codigos::INTERNO, e.to_string()))?;
     let mut indice = Indice::ler(raiz);
     let mut r = Relatorio::default();
     let dia = dia_de_hoje();
+
+    // o que o aparelho já tem por outro caminho: não vem, e a nossa cópia repetida sai
+    if !alheios.is_empty() {
+        let mut ficam = Vec::with_capacity(m.albuns.len());
+        for al in std::mem::take(&mut m.albuns) {
+            let faixas = al.arquivos.iter().filter(|a| e_audio(&a.caminho)).count();
+            let ja_tem = !al.chave.is_empty() && faixas > 0 && alheios.get(&al.chave).is_some_and(|n| *n >= faixas);
+            if !ja_tem {
+                ficam.push(al);
+                continue;
+            }
+            r.ja_no_aparelho += 1;
+            for a in &al.arquivos {
+                if indice.arquivos.remove(&a.caminho).is_none() {
+                    continue;
+                }
+                let Some(p) = destino(raiz, &a.caminho) else { continue };
+                let v = raiz.join(TRABALHO).join("versoes").join(&dia).join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
+                if let Some(d) = v.parent() {
+                    let _ = std::fs::create_dir_all(d);
+                }
+                let _ = std::fs::remove_file(&v);
+                if std::fs::rename(&p, &v).is_ok() {
+                    r.duplicatas_tiradas += 1;
+                    if let Some(d) = p.parent() {
+                        podar_vazias(raiz, d.to_path_buf());
+                    }
+                }
+            }
+            // o pedido não espera por ele
+            m.adiados.retain(|x| x != &al.pasta);
+        }
+        m.albuns = ficam;
+    }
 
     // o que falta
     let mut prog = Progresso::default();

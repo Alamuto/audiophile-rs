@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: 安装未完成
+t-e43a5103 = 安装未完成
+
+# pt: falhou o download
+# tr: 下载失败
+t-ae5a2aaf = 下载失败
+
+# pt: instalação cancelada
+# tr: 安装已取消
+t-1abbda4a = 安装已取消
+
+# pt: o Android recusou a instalação
+# tr: Android 拒绝了安装
+t-668ee399 = Android 拒绝了安装
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: 下载的文件不匹配（SHA-256）
+t-4d11de51 = 下载的文件不匹配（SHA-256）
+
+# pt: o lançamento não traz o SHA-256
+# tr: 该版本没有 SHA-256
+t-0df84d4a = 该版本没有 SHA-256
+
+# pt: sem conexão
+# tr: 无连接
+t-c3c74428 = 无连接
+
 # pt: Não deu: {message}
 # tr: 没成功：{message}
 t-bc1a1d3f = 没成功：{ $message }
@@ -196,9 +224,17 @@ t-154732d5 = 已向电脑发出请求：{ $album } 的更好版本
 # tr: 已向电脑发出请求：{rotulo}
 t-548d1ef4 = 已向电脑发出请求：{ $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: 正在从电脑接收完整的 {album}（{n}）
+t-0b276fe2 = 正在从电脑接收完整的 { $album }（{ $n }）
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 无连接：电脑恢复后会发送
 t-02016940 = 无连接：电脑恢复后会发送
+
+# pt: {album} não está na coleção do PC
+# tr: {album} 不在电脑的收藏中
+t-ee71234a = { $album } 不在电脑的收藏中
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: 已将队列中的 {size} 个请求送达电脑
@@ -360,6 +396,10 @@ t-a30bbff8 = 删除“{ $nome }”？
 # tr: 歌曲仍保留在音乐库中，只会删除歌单。
 t-dba5aa4b = 歌曲仍保留在音乐库中，只会删除歌单。
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: 下载缺少的曲目（Soulseek）
+t-6d9ac1ec = 下载缺少的曲目（Soulseek）
+
 # pt: Baixar versão melhor
 # tr: 下载更好的版本
 t-0697826a = 下载更好的版本
@@ -408,10 +448,6 @@ t-d2202261 = 与电脑配对
 # tr: 向电脑索取缺少的内容
 t-7071b1f4 = 向电脑索取缺少的内容
 
-# pt: Pedir as faixas que faltam
-# tr: 索取缺少的歌曲
-t-fbe70f47 = 索取缺少的歌曲
-
 # pt: Pedir versão melhor ao PC
 # tr: 请电脑提供更好的版本
 t-5bf0b3ce = 请电脑提供更好的版本
@@ -419,6 +455,10 @@ t-5bf0b3ce = 请电脑提供更好的版本
 # pt: Playlist apagada
 # tr: 歌单已删除
 t-d1701e08 = 歌单已删除
+
+# pt: Receber o álbum completo do PC
+# tr: 从电脑接收整张专辑
+t-8758b1db = 从电脑接收整张专辑
 
 # pt: Renomeada
 # tr: 已重命名
@@ -487,6 +527,38 @@ t-c7991823 = 添加到歌单
 # pt: Tirar das amadas
 # tr: 取消喜欢
 t-780974fa = 取消喜欢
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: 从 Audiophile 的 GitHub 下载，校验后覆盖安装
+t-0a4d2b2d = 从 Audiophile 的 GitHub 下载，校验后覆盖安装
+
+# pt: Baixando {v}… {p}%
+# tr: 正在下载 {v}… {p}%
+t-7c4a7216 = 正在下载 { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: 已校验。Android 会请求安装。
+t-d0976282 = 已校验。Android 会请求安装。
+
+# pt: Instalada: {v}
+# tr: 已安装：{v}
+t-7ac7368e = 已安装：{ $v }
+
+# pt: Não deu: {m}
+# tr: 未成功：{m}
+t-ae03b45b = 未成功：{ $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: 在 Audiophile 的 GitHub 查找，与电脑版发布在同一处。
+t-aec4bea9 = 在 Audiophile 的 GitHub 查找，与电脑版发布在同一处。
+
+# pt: Versão {v} disponível.
+# tr: 有新版本 {v}。
+t-06482b20 = 有新版本 { $v }。
+
+# pt: Você está na versão mais nova.
+# tr: 已是最新版本。
+t-4d4d54b8 = 已是最新版本。
 
 # pt: Adicionados
 # tr: 最近添加
@@ -632,6 +704,10 @@ t-f379e0de = 从专辑或艺人播放时，播放…
 # tr: 从列表播放时，播放…
 t-cd2e825e = 从列表播放时，播放…
 
+# pt: Aparência e idioma
+# tr: 外观与语言
+t-a9944fef = 外观与语言
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: 以点开头的文件和文件夹
 t-80a5b8fc = 以点开头的文件和文件夹
@@ -643,6 +719,10 @@ t-c41aa71b = 仅参与部分歌曲的艺人不会出现在艺人列表中
 # pt: As playlists daqui aparecem no PC
 # tr: 这里的歌单会显示在电脑上
 t-3d092e92 = 这里的歌单会显示在电脑上
+
+# pt: Atualizações
+# tr: 更新
+t-1a47f822 = 更新
 
 # pt: Biblioteca
 # tr: 音乐库
@@ -660,10 +740,6 @@ t-52060d99 = 轻柔的点击声（−26 dB）；Bit-perfect 下静音
 # tr: 有线、蓝牙或 USB
 t-08c010d0 = 有线、蓝牙或 USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: 播放次数和喜欢会随同步发送（电脑会与自己的数据合并）
-t-8d9af6c4 = 播放次数和喜欢会随同步发送（电脑会与自己的数据合并）
-
 # pt: Cor de destaque
 # tr: 强调色
 t-fb9c5a0a = 强调色
@@ -679,6 +755,10 @@ t-bef3eebc = 排除铃声、闹钟、录音和有声书
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3 秒后，“上一首”会重新播放当前歌曲
 t-7778783a = 3 秒后，“上一首”会重新播放当前歌曲
+
+# pt: Estatísticas junto com o PC
+# tr: 与电脑共享统计
+t-e88d8dfa = 与电脑共享统计
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: 来自其备份的统计、歌单和设置
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: 有一条崩溃记录
 t-43cf4006 = 有一条崩溃记录
 
-# pt: Interface
-# tr: 界面
-t-7d000dd0 = 界面
+# pt: Idioma e toque
+# tr: 语言与触感
+t-24a71b8b = 语言与触感
 
 # pt: Ler tudo de novo
 # tr: 重新扫描全部
@@ -735,10 +815,6 @@ t-52bb8c96 = 许可证
 # pt: Mais tocadas primeiro
 # tr: 播放最多的优先
 t-416ca59d = 播放最多的优先
-
-# pt: Mandar estatísticas ao PC
-# tr: 向电脑发送统计
-t-710d36c1 = 向电脑发送统计
 
 # pt: Mandar o relatório
 # tr: 发送报告
@@ -759,6 +835,10 @@ t-ca8780e3 = 新增或删除的音乐会自动更新到收藏
 # pt: Na ordem do disco
 # tr: 按碟片顺序
 t-f395e454 = 按碟片顺序
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: 同步时，这里的统计发送到电脑，电脑上播放的也会计入这里
+t-126c5174 = 同步时，这里的统计发送到电脑，电脑上播放的也会计入这里
 
 # pt: Nas capas e nos cartões
 # tr: 在封面和卡片上
@@ -784,9 +864,9 @@ t-964caa46 = 其中的内容不会进入收藏
 # tr: 默认值（ ; / feat. & ）
 t-88479987 = 默认值（ ; / feat. & ）
 
-# pt: PC
-# tr: 电脑
-t-2e000424 = 电脑
+# pt: PC e sincronização
+# tr: 电脑与同步
+t-3343ca0a = 电脑与同步
 
 # pt: Para a direita
 # tr: 向右
@@ -799,6 +879,10 @@ t-bd7e9662 = 向左
 # pt: Pareamento e sincronização
 # tr: 配对与同步
 t-9bbecc99 = 配对与同步
+
+# pt: Pasta Música do aparelho
+# tr: 设备的“音乐”文件夹
+t-e5ac3a5f = 设备的“音乐”文件夹
 
 # pt: Pastas com música
 # tr: 音乐文件夹
@@ -819,6 +903,10 @@ t-4da6b58e = 按年份
 # pt: Procurando música nova
 # tr: 正在查找新音乐
 t-665c8a5c = 正在查找新音乐
+
+# pt: Procurar ao abrir
+# tr: 打开时检查
+t-d9a344ef = 打开时检查
 
 # pt: Procurar música agora
 # tr: 立即查找音乐
@@ -876,9 +964,21 @@ t-1030d89f = 点按以显示或隐藏；箭头可调整顺序
 # tr: 确认、拖动和放下时的短促触感
 t-9405dfed = 确认、拖动和放下时的短促触感
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: 每天一次，在 Audiophile 的 GitHub 检查；只在有新版本时提醒
+t-36de9add = 每天一次，在 Audiophile 的 GitHub 检查；只在有新版本时提醒
+
+# pt: Versão, diagnóstico e licenças
+# tr: 版本、诊断与许可
+t-b6ec68c7 = 版本、诊断与许可
+
 # pt: Vibração ao tocar
 # tr: 触感反馈
 t-a2a96e11 = 触感反馈
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: “The Beatles”归在 B 下
@@ -928,9 +1028,9 @@ t-d31d4863 = 长按歌曲、专辑或艺人，然后选择“添加到歌单”�
 # tr: 专辑{ano}
 t-1b59a9fd = 专辑{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  ，并会在同步时发送到电脑。
-t-412ff0dc = {""} ，并会在同步时发送到电脑。
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  同步时发送到电脑；电脑上播放的也计入这里。
+t-816e1874 = {""} 同步时发送到电脑；电脑上播放的也计入这里。
 
 # pt: 4 semanas
 # tr: 4 周
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = 你在电脑上选择的专辑会自动传来
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
 t-b817045a = 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
+
+# pt: PC
+# tr: 电脑
+t-2e000424 = 电脑
 
 # pt: Pareando…
 # tr: 正在配对…

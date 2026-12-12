@@ -4,6 +4,34 @@
 # ainda. Ao revisar uma frase, troque a linha "# tr:" e o valor; ao terminar, ponha o idioma em
 # REVISADOS no extrair.py.
 
+# pt: a instalação não terminou
+# tr: 安裝未完成
+t-e43a5103 = 安裝未完成
+
+# pt: falhou o download
+# tr: 下載失敗
+t-ae5a2aaf = 下載失敗
+
+# pt: instalação cancelada
+# tr: 已取消安裝
+t-1abbda4a = 已取消安裝
+
+# pt: o Android recusou a instalação
+# tr: Android 拒絕了安裝
+t-668ee399 = Android 拒絕了安裝
+
+# pt: o arquivo baixado não confere (SHA-256)
+# tr: 下載的檔案不符（SHA-256）
+t-4d11de51 = 下載的檔案不符（SHA-256）
+
+# pt: o lançamento não traz o SHA-256
+# tr: 此版本沒有 SHA-256
+t-0df84d4a = 此版本沒有 SHA-256
+
+# pt: sem conexão
+# tr: 沒有連線
+t-c3c74428 = 沒有連線
+
 # pt: Não deu: {message}
 # tr: 失敗了：{message}
 t-bc1a1d3f = 失敗了：{ $message }
@@ -196,9 +224,17 @@ t-154732d5 = 傳給電腦的請求：{ $album } 的更好版本
 # tr: 傳給電腦的請求：{rotulo}
 t-548d1ef4 = 傳給電腦的請求：{ $rotulo }
 
+# pt: Recebendo {album} inteiro do PC ({n})
+# tr: 正在從電腦接收完整的 {album}（{n}）
+t-0b276fe2 = 正在從電腦接收完整的 { $album }（{ $n }）
+
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 沒有連線：電腦恢復連線後會送出
 t-02016940 = 沒有連線：電腦恢復連線後會送出
+
+# pt: {album} não está na coleção do PC
+# tr: {album} 不在電腦的收藏中
+t-ee71234a = { $album } 不在電腦的收藏中
 
 # pt: {size} pedido(s) da fila entregue(s) ao PC
 # tr: 已將 {size} 個佇列中的請求送交電腦
@@ -360,6 +396,10 @@ t-a30bbff8 = 要刪除「{ $nome }」嗎？
 # tr: 曲目仍會保留在媒體庫中，只有播放清單會消失。
 t-dba5aa4b = 曲目仍會保留在媒體庫中，只有播放清單會消失。
 
+# pt: Baixar as faixas que faltam (Soulseek)
+# tr: 下載缺少的曲目（Soulseek）
+t-6d9ac1ec = 下載缺少的曲目（Soulseek）
+
 # pt: Baixar versão melhor
 # tr: 下載更好的版本
 t-0697826a = 下載更好的版本
@@ -408,10 +448,6 @@ t-d2202261 = 與電腦配對
 # tr: 請電腦補上缺少的部分
 t-7071b1f4 = 請電腦補上缺少的部分
 
-# pt: Pedir as faixas que faltam
-# tr: 請求缺少的曲目
-t-fbe70f47 = 請求缺少的曲目
-
 # pt: Pedir versão melhor ao PC
 # tr: 請電腦找更好的版本
 t-5bf0b3ce = 請電腦找更好的版本
@@ -419,6 +455,10 @@ t-5bf0b3ce = 請電腦找更好的版本
 # pt: Playlist apagada
 # tr: 播放清單已刪除
 t-d1701e08 = 播放清單已刪除
+
+# pt: Receber o álbum completo do PC
+# tr: 從電腦接收整張專輯
+t-8758b1db = 從電腦接收整張專輯
 
 # pt: Renomeada
 # tr: 已重新命名
@@ -487,6 +527,38 @@ t-c7991823 = 加入播放清單
 # pt: Tirar das amadas
 # tr: 從喜愛中移除
 t-780974fa = 從喜愛中移除
+
+# pt: Baixa do GitHub do Audiophile, confere e instala por cima
+# tr: 從 Audiophile 的 GitHub 下載，驗證後覆蓋安裝
+t-0a4d2b2d = 從 Audiophile 的 GitHub 下載，驗證後覆蓋安裝
+
+# pt: Baixando {v}… {p}%
+# tr: 正在下載 {v}… {p}%
+t-7c4a7216 = 正在下載 { $v }… { $p }%
+
+# pt: Conferido. O Android vai pedir para instalar.
+# tr: 已驗證。Android 會要求安裝。
+t-d0976282 = 已驗證。Android 會要求安裝。
+
+# pt: Instalada: {v}
+# tr: 已安裝：{v}
+t-7ac7368e = 已安裝：{ $v }
+
+# pt: Não deu: {m}
+# tr: 未成功：{m}
+t-ae03b45b = 未成功：{ $m }
+
+# pt: Procura no GitHub do Audiophile, o mesmo lugar das versões do PC.
+# tr: 在 Audiophile 的 GitHub 尋找，與電腦版發行在同一處。
+t-aec4bea9 = 在 Audiophile 的 GitHub 尋找，與電腦版發行在同一處。
+
+# pt: Versão {v} disponível.
+# tr: 有新版本 {v}。
+t-06482b20 = 有新版本 { $v }。
+
+# pt: Você está na versão mais nova.
+# tr: 已是最新版本。
+t-4d4d54b8 = 已是最新版本。
 
 # pt: Adicionados
 # tr: 已加入
@@ -632,6 +704,10 @@ t-f379e0de = 從專輯或藝人播放時，播放…
 # tr: 從清單播放時，播放…
 t-cd2e825e = 從清單播放時，播放…
 
+# pt: Aparência e idioma
+# tr: 外觀與語言
+t-a9944fef = 外觀與語言
+
 # pt: Arquivos e pastas que começam com ponto
 # tr: 以點開頭的檔案與資料夾
 t-80a5b8fc = 以點開頭的檔案與資料夾
@@ -643,6 +719,10 @@ t-c41aa71b = 僅參與曲目演出的藝人不會列入藝人清單
 # pt: As playlists daqui aparecem no PC
 # tr: 這裡的播放清單會顯示在電腦上
 t-3d092e92 = 這裡的播放清單會顯示在電腦上
+
+# pt: Atualizações
+# tr: 更新
+t-1a47f822 = 更新
 
 # pt: Biblioteca
 # tr: 媒體庫
@@ -660,10 +740,6 @@ t-52060d99 = 輕柔的點擊音（−26 dB）；Bit-perfect 時靜音
 # tr: 有線、藍牙或 USB
 t-08c010d0 = 有線、藍牙或 USB
 
-# pt: Contagens e amadas vão na sincronização (o PC junta com as dele)
-# tr: 播放次數與喜愛會隨同步送出（電腦會與自己的資料合併）
-t-8d9af6c4 = 播放次數與喜愛會隨同步送出（電腦會與自己的資料合併）
-
 # pt: Cor de destaque
 # tr: 強調色
 t-fb9c5a0a = 強調色
@@ -679,6 +755,10 @@ t-bef3eebc = 排除鈴聲、鬧鐘、錄音與有聲書
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3 秒後，「上一首」會讓曲目從頭播放
 t-7778783a = 3 秒後，「上一首」會讓曲目從頭播放
+
+# pt: Estatísticas junto com o PC
+# tr: 與電腦共享統計
+t-e88d8dfa = 與電腦共享統計
 
 # pt: Estatísticas, playlists e configurações do backup dele
 # tr: 來自其備份的統計、播放清單與設定
@@ -716,9 +796,9 @@ t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 # tr: 有一筆當機紀錄
 t-43cf4006 = 有一筆當機紀錄
 
-# pt: Interface
-# tr: 介面
-t-7d000dd0 = 介面
+# pt: Idioma e toque
+# tr: 語言與觸感
+t-24a71b8b = 語言與觸感
 
 # pt: Ler tudo de novo
 # tr: 重新掃描全部
@@ -735,10 +815,6 @@ t-52bb8c96 = 授權
 # pt: Mais tocadas primeiro
 # tr: 播放次數最多的優先
 t-416ca59d = 播放次數最多的優先
-
-# pt: Mandar estatísticas ao PC
-# tr: 傳送統計給電腦
-t-710d36c1 = 傳送統計給電腦
 
 # pt: Mandar o relatório
 # tr: 傳送報告
@@ -759,6 +835,10 @@ t-ca8780e3 = 新增或刪除的音樂會自動加入收藏
 # pt: Na ordem do disco
 # tr: 依光碟順序
 t-f395e454 = 依光碟順序
+
+# pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
+# tr: 同步時，這裡的統計會傳到電腦，電腦上播放的也會計入這裡
+t-126c5174 = 同步時，這裡的統計會傳到電腦，電腦上播放的也會計入這裡
 
 # pt: Nas capas e nos cartões
 # tr: 在封面與卡片上
@@ -784,9 +864,9 @@ t-964caa46 = 其中的內容不會列入收藏
 # tr: 預設值（ ; / feat. & ）
 t-88479987 = 預設值（ ; / feat. & ）
 
-# pt: PC
-# tr: 電腦
-t-2e000424 = 電腦
+# pt: PC e sincronização
+# tr: 電腦與同步
+t-3343ca0a = 電腦與同步
 
 # pt: Para a direita
 # tr: 向右
@@ -799,6 +879,10 @@ t-bd7e9662 = 向左
 # pt: Pareamento e sincronização
 # tr: 配對與同步
 t-9bbecc99 = 配對與同步
+
+# pt: Pasta Música do aparelho
+# tr: 裝置的「音樂」資料夾
+t-e5ac3a5f = 裝置的「音樂」資料夾
 
 # pt: Pastas com música
 # tr: 音樂資料夾
@@ -819,6 +903,10 @@ t-4da6b58e = 依年份
 # pt: Procurando música nova
 # tr: 正在尋找新音樂
 t-665c8a5c = 正在尋找新音樂
+
+# pt: Procurar ao abrir
+# tr: 開啟時檢查
+t-d9a344ef = 開啟時檢查
 
 # pt: Procurar música agora
 # tr: 立即尋找音樂
@@ -876,9 +964,21 @@ t-1030d89f = 點一下以顯示或隱藏；箭頭可變更順序
 # tr: 確認、拖曳與放開時的短暫觸感
 t-9405dfed = 確認、拖曳與放開時的短暫觸感
 
+# pt: Uma vez por dia, no GitHub do Audiophile; só avisa se houver versão nova
+# tr: 每天一次，在 Audiophile 的 GitHub 檢查；只在有新版本時提醒
+t-36de9add = 每天一次，在 Audiophile 的 GitHub 檢查；只在有新版本時提醒
+
+# pt: Versão, diagnóstico e licenças
+# tr: 版本、診斷與授權
+t-b6ec68c7 = 版本、診斷與授權
+
 # pt: Vibração ao tocar
 # tr: 觸覺回饋
 t-a2a96e11 = 觸覺回饋
+
+# pt: bit-perfect
+# tr: bit-perfect
+t-ac554b20 = bit-perfect
 
 # pt: “The Beatles” fica no B
 # tr: 「The Beatles」會排在 B 之下
@@ -928,9 +1028,9 @@ t-d31d4863 = 按住曲目、專輯或藝人，然後選擇「加入播放清單�
 # tr: 專輯{ano}
 t-1b59a9fd = 專輯{ $ano }
 
-# pt:  e vai para o PC na sincronização.
-# tr:  並於同步時傳送到電腦。
-t-412ff0dc = {""} 並於同步時傳送到電腦。
+# pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
+# tr:  同步時會傳到電腦；電腦上播放的也計入這裡。
+t-816e1874 = {""} 同步時會傳到電腦；電腦上播放的也計入這裡。
 
 # pt: 4 semanas
 # tr: 4 週
@@ -1407,6 +1507,10 @@ t-b9f22cc2 = 你在電腦上選的專輯會自動送達
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 或用系統相機點選 QR 碼的連結：App 開啟後會直接開始配對。
 t-b817045a = 或用系統相機點選 QR 碼的連結：App 開啟後會直接開始配對。
+
+# pt: PC
+# tr: 電腦
+t-2e000424 = 電腦
 
 # pt: Pareando…
 # tr: 配對中…

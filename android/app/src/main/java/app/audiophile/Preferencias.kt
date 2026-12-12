@@ -89,6 +89,8 @@ class Preferencias(ctx: Context) {
 
     private fun bool(chave: String, padrao: Boolean) = Pref(chave, padrao, { k, d -> p.getBoolean(k, d) }, { k, v -> putBoolean(k, v) })
 
+    private fun longo(chave: String, padrao: Long) = Pref(chave, padrao, { k, d -> p.getLong(k, d) }, { k, v -> putLong(k, v) })
+
     private fun float(chave: String, padrao: Float) = Pref(chave, padrao, { k, d -> p.getFloat(k, d) }, { k, v -> putFloat(k, v) })
 
     private fun texto(chave: String, padrao: String) = Pref(chave, padrao, { k, d -> p.getString(k, d) ?: d }, { k, v -> putString(k, v) })
@@ -160,6 +162,13 @@ class Preferencias(ctx: Context) {
     var sincronizarCarregando by bool("sync_carregando", false)
     var enviarEstatisticas by bool("enviar_estatisticas", true)
     var enviarPlaylists by bool("enviar_playlists", true)
+
+    /** 1.0.1: discos pedidos inteiros ao PC (chave_album): vêm mesmo que o aparelho já tenha parte deles. */
+    var albunsInteiros by lista("albuns_inteiros", emptyList())
+
+    // ── 1.0.1: atualizador ──
+    var atualizarAoAbrir by bool("atualizar_ao_abrir", true)
+    var atualizacaoUltimaProcura by longo("atualizacao_ultima", 0L)
 
     // ── Início (R7.4): ordem das seções e as escondidas ──
     var inicioOrdem by lista("inicio_ordem", emptyList())

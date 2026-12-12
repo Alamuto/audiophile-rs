@@ -105,11 +105,11 @@ fun LazyListScope.explorar(c: Colecao, nav: Navegacao) {
     item(key = "ex-desc") {
         val salvos = estado.playlists.firstOrNull { it.nome == SALVOS }
         ParDeCartoes(
-            { m -> CartaoExplorar(tr("Descobrir"), tr("Prévias do que você quase não ouve"), Icones.compass, m) { nav.ir(Aba.Descobrir) } },
+            { m -> CartaoExplorar(tr("Descobrir"), tr("Prévias do que você quase não ouve"), Icones.compass, m) { nav.abrir(Tela.Descobrir) } },
             { m ->
                 val n = salvos?.faixas?.size ?: 0
                 CartaoExplorar(tr(SALVOS), if (n > 0) plural(n, tr("faixa"), tr("faixas")) else tr("Salve no Descobrir"), Icones.bookmark, m) {
-                    if (salvos != null) nav.abrir(Tela.Playlist(salvos.id)) else nav.ir(Aba.Descobrir)
+                    if (salvos != null) nav.abrir(Tela.Playlist(salvos.id)) else nav.abrir(Tela.Descobrir)
                 }
             },
         )
