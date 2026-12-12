@@ -48,3 +48,8 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   versões). Zip de 50,4 MB, SHA-256 `65643560…d73f`; extraído, `audiophile --version` = 1.0.0 e o app abre num
   perfil novo. APK em `dist/Audiophile-1.0.0.apk` (+ `.sha256`), sem o nome de usuário nas bibliotecas.
 - **L5 ✅ (12/12):** 658 testes, clippy sem avisos, matriz 616/0 pendentes.
+- **Adendo (12/12): acento padrão âmbar.** `design/tokens.toml` `accent.default = "#F2A33A"` (a cor da marca; era
+  violeta); a amostra "Âmbar" do PC passa a ser a mesma cor e o celular ganha a opção "Âmbar". Atalhos do ícone e
+  botão do widget em âmbar com traço escuro. A cor da capa que toca continua por cima, como antes. O
+  `tools/android/gerar.py` tinha se desencontrado do código (faltavam o ícone `languages` e o "Menos movimento"
+  em `Tokens.kt`): agora gera os dois. Conferido no emulador e no PC com perfil novo.

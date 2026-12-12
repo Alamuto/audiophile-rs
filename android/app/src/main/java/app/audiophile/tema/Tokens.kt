@@ -30,7 +30,7 @@ object Tokens {
     val tomOk = Color(0xFF2E9E5B)
     val tomWarn = Color(0xFFD08A1C)
     val tomError = Color(0xFFD9534F)
-    val acentoPadrao = Color(0xFF7C6CF2)
+    val acentoPadrao = Color(0xFFF2A33A)
     const val acentoDaCapa = true
     const val contrasteTexto = 4.5f
     const val contrasteUi = 3.0f

@@ -23,7 +23,7 @@ ICONES = RAIZ / "crates/ui-desktop/assets/icons"
 
 # Os ícones que o app usa (o mesmo conjunto Lucide do desktop). Os de `CHEIOS` são preenchidos.
 USADOS = [
-    "house", "search", "library", "pin-off", "circle-user-round", "copy", "megaphone", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
+    "house", "languages", "search", "library", "pin-off", "circle-user-round", "copy", "megaphone", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
     "repeat-1", "heart", "heart-fill", "ellipsis", "chevron-down", "chevron-right", "chevron-left",
     "arrow-left", "x", "list-music", "disc-3", "user-round", "users", "music", "settings", "clock",
     "history", "sparkles", "folder-open", "refresh-cw", "monitor", "smartphone", "laptop",
@@ -117,7 +117,14 @@ def tokens() -> str:
         o.append(f"    val curva{pascal(k)} = CubicBezierEasing({a1}f, {b1}f, {c1}f, {d1}f)")
     o.append("")
     o.append("    /** Mola do design system: (resposta s, fração) → rigidez (2π/resp)², massa 1. */")
+    o.append("    /**")
+    o.append('     * R7.11: "Menos movimento" (Configurações) ou animações desligadas no sistema: as molas de espaço')
+    o.append("     * chegam quase na hora e sem quicar (a cor do acento continua suave, como no PC).")
+    o.append("     */")
+    o.append("    @Volatile var reduzido = false")
+    o.append("")
     o.append("    private fun <V> mola(resposta: Float, fracao: Float): SpringSpec<V> {")
+    o.append("        if (reduzido) return spring(dampingRatio = 1f, stiffness = 20_000f)")
     o.append("        val w = 2f * PI.toFloat() / resposta")
     o.append("        return spring(dampingRatio = fracao, stiffness = w * w)")
     o.append("    }")
@@ -219,12 +226,13 @@ def icones() -> str:
 RES = RAIZ / "android/app/src/main/res/drawable"
 DRAWABLES = {
     # nome: (ícone, fundo redondo no acento?, cor do traço)
-    "atalho_embaralhar": ("shuffle", True, "#FFFFFF"),
-    "atalho_amadas": ("heart-fill", True, "#FFFFFF"),
-    "atalho_pedir": ("download", True, "#FFFFFF"),
+    # sobre o âmbar, o traço escuro é o que contrasta (o branco fica abaixo de 2:1)
+    "atalho_embaralhar": ("shuffle", True, "#17151A"),
+    "atalho_amadas": ("heart-fill", True, "#17151A"),
+    "atalho_pedir": ("download", True, "#17151A"),
     "media3_notification_small_icon": ("audio-waveform", False, "#FFFFFF"),
-    "w_tocar": ("play", False, "#FFFFFF"),
-    "w_pausar": ("pause", False, "#FFFFFF"),
+    "w_tocar": ("play", False, "#17151A"),
+    "w_pausar": ("pause", False, "#17151A"),
     "w_proxima": ("skip-forward", False, "#FFFFFF"),
     "w_anterior": ("skip-back", False, "#FFFFFF"),
     "w_disco": ("disc-3", False, "#A3A8B3"),

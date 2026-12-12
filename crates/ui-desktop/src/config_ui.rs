@@ -498,7 +498,7 @@ pub const AMOSTRAS: [(&str, &str); 8] = [
     (tr_chave!("Azul"), "#3E8BF5"),
     (tr_chave!("Ciano"), "#14B3C7"),
     (tr_chave!("Verde"), "#2FB36A"),
-    ("Âmbar", "#E8A33A"),
+    ("Âmbar", "#F2A33A"),
     (tr_chave!("Laranja"), "#F07032"),
     (tr_chave!("Rosa"), "#E8508C"),
     (tr_chave!("Vermelho"), "#E5484D"),

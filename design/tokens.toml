@@ -49,7 +49,7 @@ scrim         = "#000000CC"
 
 # ── Acento ─────────────────────────────────────────────────────────────────────────────────────
 [accent]
-default             = "#7C6CF2"
+default             = "#F2A33A"     # âmbar, a cor da marca (era violeta até a 1.0.0)
 from-cover          = true     # nasce da capa que está tocando
 min-contrast-text   = 4.5      # WCAG AA para texto sobre a superfície
 min-contrast-ui     = 3.0      # WCAG 1.4.11 para ícones, bordas, anéis de foco

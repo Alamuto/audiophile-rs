@@ -16,7 +16,8 @@ enum class TemaEscolhido(val rotuloPt: String) { Sistema(trChave("Do sistema")),
 
 /** De onde vem o acento. Auxio: `accent` (lá, uma paleta fixa; aqui a capa é o padrão). */
 enum class AcentoEscolhido(val rotuloPt: String, val cor: Long) {
-    DaCapa(trChave("Da capa que toca"), 0xFF7C6CF2),
+    DaCapa(trChave("Da capa que toca"), 0xFFF2A33A),
+    Ambar("Âmbar", 0xFFF2A33A),
     Violeta(trChave("Violeta"), 0xFF7C6CF2),
     Azul(trChave("Azul"), 0xFF3D8BF2),
     Verde(trChave("Verde"), 0xFF2E9E5B),
