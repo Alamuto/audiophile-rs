@@ -637,6 +637,12 @@ impl Aparelho {
         .map_err(invalido)?
     }
 
+    /// O Android avisa que a rede mudou (o iroh não percebe sozinho lá): refaz os endereços e tenta o direto.
+    pub async fn rede_mudou(&self) {
+        let cel = self.cel.clone();
+        let _ = RT.spawn(async move { cel.rede_mudou().await }).await;
+    }
+
     /// "direto", "relay" ou "" (sem conexão).
     pub async fn caminho(&self) -> String {
         let cel = self.cel.clone();

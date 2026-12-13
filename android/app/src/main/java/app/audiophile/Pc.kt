@@ -13,6 +13,8 @@ import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.delay
@@ -130,14 +132,48 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         if (eu(a)) {
                             esvaziarFila(a)
                             recarregarPedidos()
-                            caminho = runCatching { a.caminho() }.getOrDefault("")
+                            vigiarCaminho(a)
                             runCatching { a.seguirEventos(Ouvinte()) }.onFailure { tratar(it) }
                             espera = 2_000L
                         }
                     }
                     if (ligacao == Ligacao.Revogado) break
-                    delay(espera)
-                    espera = (espera * 2).coerceAtMost(60_000L)
+                    // a rede mudou (redeMudou): tenta já, sem esperar o resto da espera
+                    if (withTimeoutOrNull(espera) { acordar.receive() } != null) espera = 2_000L
+                    else espera = (espera * 2).coerceAtMost(60_000L)
+                }
+            }
+    }
+
+    private val acordar = Channel<Unit>(Channel.CONFLATED)
+    private var vigia: Job? = null
+
+    /**
+     * O Android avisou que a rede mudou (entrou no Wi-Fi, caiu para o 4G). O iroh não percebe sozinho no
+     * Android: sem o aviso ficava minutos no relay ao chegar em casa. Avisa o núcleo e acorda a reconexão.
+     */
+    fun redeMudou() {
+        if (info == null) return
+        e.escopo.launch {
+            Log.i("audiophile", "rede mudou")
+            ap?.let { runCatching { it.redeMudou() } }
+            acordar.trySend(Unit)
+            conectar()
+        }
+    }
+
+    /** "direto" ou "relay" na tela acompanha a conexão (o iroh troca de caminho sozinho no meio dela). */
+    private fun vigiarCaminho(a: Aparelho) {
+        if (vigia?.isActive == true) return
+        vigia =
+            e.escopo.launch {
+                while (isActive && info != null) {
+                    val c = runCatching { a.caminho() }.getOrDefault("")
+                    if (c != caminho) {
+                        Log.i("audiophile", "caminho: '$caminho' -> '$c'")
+                        caminho = c
+                    }
+                    delay(3_000)
                 }
             }
     }

@@ -14,6 +14,7 @@ class Aplicacao : Application() {
         Diagnostico.instalar(this)
         estado.observar()
         estado.pc.conectar()
+        Rede.seguir(this) { estado.pc.redeMudou() }
         Sincronizacao.agendar(this, estado.prefs, agora = false)
     }
 }

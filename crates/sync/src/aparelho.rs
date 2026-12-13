@@ -219,6 +219,13 @@ impl Cliente {
         }
     }
 
+    /// A rede do aparelho mudou (entrou no Wi-Fi, caiu para o 4G). No Android o iroh não percebe sozinho
+    /// (o monitor de rede dele é vazio lá): sem este aviso, só nas sondagens periódicas — minutos presos no
+    /// relay ao chegar em casa. Com ele, refaz os endereços e tenta o caminho direto já.
+    pub async fn rede_mudou(&self) {
+        self.ep.network_change().await;
+    }
+
     /// "direto", "relay" ou "" (sem conexão).
     pub async fn caminho(&self) -> &'static str {
         match self.conn.lock().await.as_ref() {

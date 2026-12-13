@@ -165,6 +165,16 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     e a linha diz o porquê ("1 pedido na fila: o PC não está conectado ao Soulseek"); (4) o texto do pedido
     sumia mesmo quando o pedido falhava; agora só some quando o PC aceita ou entra na fila; (5) o app do PC
     não gravava log nenhum (só a CLI ligava): o Diagnóstico ia sem o que o app fez.
+  - *Relay → direto ao entrar no Wi-Fi (relato do usuário: "demorou"):* no Android o iroh não vê a rede
+    mudar (o monitor de rede do `netwatch` é vazio lá; a documentação do `Endpoint::network_change` pede que o
+    app avise). O app nunca avisava: a troca só vinha nas sondagens do iroh (furo de NAT a cada 60 s,
+    relatório de rede a cada 5 min), e a tela lia "direto/relay" uma vez só, ao conectar. Agora o app segue a
+    rede padrão do Android (`Rede.kt`) e chama `rede_mudou` → `network_change`, acorda a reconexão (que podia
+    estar numa espera de 60 s) e a tela acompanha o caminho a cada 3 s. Medido no emulador (root, UDP bloqueado por iptables lá dentro =
+    "4G sem furo"): com a conexão aberta, relay → direto ao liberar levou 2 s com e sem o aviso (o iroh tenta o
+    direto a cada 5 s enquanto a conexão vive) — o "demorou" visto era sobretudo a etiqueta parada no "relay";
+    depois de 3 min sem rede, voltar ao PC levou 19 s (ainda relay) sem o aviso e 11 s (direto em 13 s) com ele;
+    sem o trabalho de sincronia, que acorda com a rede, a espera da reconexão chegaria a 60 s.
   - *Instalação no emulador travando:* não era o APK; o emulador estava sem memória (144 MB livres). Com
     4 GB, instala em 7 s.
 - **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**

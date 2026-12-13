@@ -193,6 +193,11 @@ impl Celular {
         recepcao::sincronizar_reconhecendo(&self.cliente, pasta, confirmar_remocao, alheios, progresso).await
     }
 
+    /// A rede do aparelho mudou: veja [`Cliente::rede_mudou`].
+    pub async fn rede_mudou(&self) {
+        self.cliente.rede_mudou().await;
+    }
+
     /// "direto", "relay" ou "".
     pub async fn caminho(&self) -> &'static str {
         self.cliente.caminho().await
