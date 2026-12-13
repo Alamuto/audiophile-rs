@@ -60,6 +60,8 @@ impl Indice {
     }
 }
 
+static UMA_RODADA: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 /// Andamento da rodada.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Progresso {
@@ -67,6 +69,9 @@ pub struct Progresso {
     pub arquivos: u64,
     pub bytes_feitos: u64,
     pub bytes: u64,
+    /// Álbuns que faltam nesta rodada (e quantos já foram postos no lugar).
+    pub albuns: u64,
+    pub albuns_feitos: u64,
     /// O arquivo sendo baixado.
     pub atual: String,
 }
@@ -318,6 +323,9 @@ pub async fn sincronizar_reconhecendo(
     alheios: &HashMap<String, usize>,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
+    // uma rodada por vez: duas juntas gravavam na mesma parte (`<hash>.part`), o hash não conferia e nada
+    // chegava (1.0.4 no celular: botão, periódica, "agora" e aviso do PC abriam rodadas ao mesmo tempo)
+    let _uma = UMA_RODADA.lock().await;
     std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
     limpar_versoes(raiz, agora());
     let v: Value = cliente.chamar(Operacao::Manifesto).await?;
@@ -379,6 +387,7 @@ pub async fn sincronizar_reconhecendo(
             faltam_por_album.push((i, faltam));
         }
     }
+    prog.albuns = faltam_por_album.len() as u64;
     let extras_faltam: Vec<&ArquivoNoManifesto> = m
         .extras
         .iter()
@@ -394,6 +403,7 @@ pub async fn sincronizar_reconhecendo(
         let al = &m.albuns[i];
         let mut partes = Vec::new();
         let mut falhou = false;
+        let (arquivos_antes, bytes_antes) = (prog.arquivos_feitos, prog.bytes_feitos);
         for a in &faltam {
             prog.atual = a.caminho.clone();
             let antes = prog.bytes_feitos;
@@ -418,6 +428,10 @@ pub async fn sincronizar_reconhecendo(
             }
         }
         if falhou {
+            // o álbum fica para a próxima rodada; o andamento conta como passado (senão nunca chega ao fim)
+            prog.arquivos_feitos = arquivos_antes + faltam.len() as u64;
+            prog.bytes_feitos = bytes_antes + faltam.iter().map(|a| a.tamanho).sum::<u64>();
+            progresso(&prog);
             continue;
         }
         for (parte, a) in &partes {
@@ -431,6 +445,8 @@ pub async fn sincronizar_reconhecendo(
         }
         indice.gravar(raiz).map_err(io)?;
         r.albuns_novos += 1;
+        prog.albuns_feitos += 1;
+        progresso(&prog);
         // conta ao PC já (o pedido passa a "No celular" sem esperar o resto)
         let recebidos: Vec<RecebidoArquivo> = al
             .arquivos
@@ -462,8 +478,10 @@ pub async fn sincronizar_reconhecendo(
                 std::fs::rename(&parte, &alvo).map_err(io)?;
                 indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
                 prog.arquivos_feitos += 1;
+                prog.bytes_feitos = antes + a.tamanho;
                 r.baixados += 1;
                 r.bytes += veio;
+                progresso(&prog);
             }
             Err(e) if e.codigo == codigos::INDISPONIVEL => {
                 indice.gravar(raiz).map_err(io)?;

@@ -156,6 +156,7 @@ impl Cena {
             .unwrap();
         assert_eq!(ultimo.arquivos_feitos, ultimo.arquivos, "{ultimo:?}");
         assert_eq!(ultimo.bytes_feitos, ultimo.bytes, "{ultimo:?}");
+        assert_eq!(ultimo.albuns_feitos, ultimo.albuns, "{ultimo:?}");
         r
     }
 
@@ -198,6 +199,32 @@ async fn primeira_rodada_traz_tudo_e_a_segunda_nada() {
     // segunda rodada: nada a baixar
     let r = c.rodada().await;
     assert_eq!((r.baixados, r.iguais, r.bytes), (0, 6, 0));
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn rodadas_ao_mesmo_tempo_nao_se_atrapalham() {
+    // 1.0.4 no celular: o botão, a periódica, o "agora" e o aviso do PC abriam rodadas juntas; todas
+    // gravavam na mesma parte, o hash não conferia e nada chegava
+    let c = cena("juntas").await;
+    let rodada = || async {
+        recepcao::sincronizar(&c.ap, &c.celular, false, &mut |_: &Progresso| {})
+            .await
+            .unwrap()
+    };
+    let (a, b, d) = tokio::join!(rodada(), rodada(), rodada());
+    for r in [&a, &b, &d] {
+        assert!(r.erros.is_empty(), "{:?}", r.erros);
+    }
+    assert_eq!(a.baixados + b.baixados + d.baixados, 6, "{a:?} {b:?} {d:?}");
+    let p = &c.hub.prontos;
+    for rel in [
+        "Massive Attack/Mezzanine/01 Angel.opus",
+        "Massive Attack/Mezzanine/02 Risingson.opus",
+        "Portishead/Dummy/01 Mysterons.opus",
+    ] {
+        assert!(mesmo(&p.join(rel), &c.celular.join(rel)), "{rel}");
+    }
     c.fim().await;
 }
 

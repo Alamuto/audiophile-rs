@@ -232,6 +232,10 @@ t-0b276fe2 = 正在從電腦接收完整的 { $album }（{ $n }）
 # tr: 沒有連線：電腦恢復連線後會送出
 t-02016940 = 沒有連線：電腦恢復連線後會送出
 
+# pt: o PC não respondeu
+# tr: 電腦沒有回應
+t-6275f37f = 電腦沒有回應
+
 # pt: {album} não está na coleção do PC
 # tr: {album} 不在電腦的收藏中
 t-ee71234a = { $album } 不在電腦的收藏中
@@ -311,6 +315,42 @@ t-d098505c = 已配對。現在請在電腦上允許這支手機。
 # pt: Tocando
 # tr: 播放中
 t-d16db10b = 播放中
+
+# pt: O PC está montando a lista…
+# tr: 電腦正在建立清單…
+t-49ad99a7 = 電腦正在建立清單…
+
+# pt: Recebendo música do PC
+# tr: 正在從電腦接收音樂
+t-d30f9840 = 正在從電腦接收音樂
+
+# pt: Receber do PC
+# tr: 從電腦接收
+t-271e974b = 從電腦接收
+
+# pt: falta menos de 1 min
+# tr: 剩不到 1 分鐘
+t-a54ee4a3 = 剩不到 1 分鐘
+
+# pt: faltam ~{h} h {m} min
+# tr: 剩約 {h} 小時 {m} 分鐘
+t-119d6d3d = 剩約 { $h } 小時 { $m } 分鐘
+
+# pt: faltam ~{n} min
+# tr: 剩約 {n} 分鐘
+t-46b02404 = 剩約 { $n } 分鐘
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} / {total} 個檔案
+t-e2ea0ffe = { $feitos } / { $total } 個檔案
+
+# pt: {feito} de {total}
+# tr: {feito} / {total}
+t-338273ed = { $feito } / { $total }
+
+# pt: álbum {n} de {total}
+# tr: 第 {n} / {total} 張專輯
+t-7f7c2630 = 第 { $n } / { $total } 張專輯
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: 無法播放此曲目（{e}）
@@ -1492,6 +1532,10 @@ t-f9fa6292 = 請在電腦上開啟「裝置」並允許「{ $v }」。此畫面�
 # tr: 在電腦上：裝置 → 配對手機。然後：
 t-0031a245 = 在電腦上：裝置 → 配對手機。然後：
 
+# pt: Não deu para receber: {motivo}
+# tr: 無法接收：{motivo}
+t-75d21cec = 無法接收：{ $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: 電腦已關機或沒有網路。現在發出的請求會進入佇列，並在電腦恢復後送出。
 t-2db648dd = 電腦已關機或沒有網路。現在發出的請求會進入佇列，並在電腦恢復後送出。
@@ -1536,9 +1580,9 @@ t-915ea927 = 請求音樂
 # tr: 電腦上的下一首
 t-759bb7d0 = 電腦上的下一首
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: 正在接收 {arquivosFeitos} / {arquivos}
-t-d17eef67 = 正在接收 { $arquivosFeitos } / { $arquivos }
+# pt: Recebendo
+# tr: 正在接收
+t-c6ac91f0 = 正在接收
 
 # pt: Receber a música do PC
 # tr: 從電腦接收音樂
@@ -1564,6 +1608,10 @@ t-05a79849 = 僅限 Wi-Fi
 # tr: 僅限無損
 t-777900bc = 僅限無損
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: 稍後會自動重試。
+t-c6c17d6d = 稍後會自動重試。
+
 # pt: Tocando no PC
 # tr: 正在電腦上播放
 t-bdf59c3f = 正在電腦上播放
@@ -1576,6 +1624,10 @@ t-e1e4c340 = 個新檔案
 # tr: 個新檔案
 t-86dce790 = 個新檔案
 
+# pt: e mais {n}
+# tr: 還有 {n} 個
+t-c82df446 = 還有 { $n } 個
+
 # pt: erro
 # tr: 個錯誤
 t-356a7279 = 個錯誤
@@ -1584,6 +1636,18 @@ t-356a7279 = 個錯誤
 # tr: 個錯誤
 t-209185be = 個錯誤
 
+# pt: há {n} dias
+# tr: {n} 天前
+t-0fa6a336 = { $n } 天前
+
+# pt: há {n} h
+# tr: {n} 小時前
+t-eb5cef13 = { $n } 小時前
+
+# pt: há {n} min
+# tr: {n} 分鐘前
+t-8786ad03 = { $n } 分鐘前
+
 # pt: tudo em dia
 # tr: 已是最新
 t-e4cfeb2d = 已是最新
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = 已是最新
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} 個請求等待電腦恢復連線
 t-c2142074 = { $naFila } 個請求等待電腦恢復連線
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: 佇列中有 {naFila} 個請求：{motivo}。會自動重試。
+t-b9254fb1 = 佇列中有 { $naFila } 個請求：{ $motivo }。會自動重試。
 
 # pt: Última sincronização: {novo}
 # tr: 上次同步：{novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = 電腦上還有 { $v } 項
 # pt: hoje {h}
 # tr: 今天 {h}
 t-89e7e37f = 今天 { $h }
-
-# pt: há {n} min
-# tr: {n} 分鐘前
-t-8786ad03 = { $n } 分鐘前
 
 # pt: ontem
 # tr: 昨天
@@ -2752,6 +2816,82 @@ t-a644312c = 啟動時將自動登入
 # tr: 尚未設定帳號；請在「Soulseek › 帳號」中登入
 t-dcf833a7 = 尚未設定帳號；請在「Soulseek › 帳號」中登入
 
+# pt: a esteira está desligada no PC
+# tr: 電腦上的流水線已關閉
+t-fa25152b = 電腦上的流水線已關閉
+
+# pt: a esteira não respondeu
+# tr: 處理管線沒有回應
+t-6dfa93ef = 處理管線沒有回應
+
+# pt: a esteira não tem coleção escolhida
+# tr: 流水線沒有選定的收藏
+t-b83167b6 = 流水線沒有選定的收藏
+
+# pt: apagar exige confirmar
+# tr: 刪除需要確認
+t-d00f1718 = 刪除需要確認
+
+# pt: busca vazia
+# tr: 搜尋為空
+t-408bfe12 = 搜尋為空
+
+# pt: buscas demais nesta hora
+# tr: 這一小時內搜尋太多
+t-0c7366f2 = 這一小時內搜尋太多
+
+# pt: caminho inválido
+# tr: 路徑無效
+t-31b8bde7 = 路徑無效
+
+# pt: candidato não encontrado
+# tr: 找不到候選
+t-509afa68 = 找不到候選
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: 冪等鍵須為 8 到 80 個字元
+t-c888a78a = 冪等鍵須為 8 到 80 個字元
+
+# pt: escolha
+# tr: 選擇
+t-83bc6c6a = 選擇
+
+# pt: estatísticas: só a versão 1
+# tr: 統計：僅支援版本 1
+t-7567023b = 統計：僅支援版本 1
+
+# pt: falta a consulta ou o candidato
+# tr: 缺少查詢或候選
+t-972bf71f = 缺少查詢或候選
+
+# pt: faltam as playlists
+# tr: 缺少播放清單
+t-70b28579 = 缺少播放清單
+
+# pt: não por aqui
+# tr: 不能這樣做
+t-d8f6db27 = 不能這樣做
+
+# pt: o PC está sem janela: nada para controlar
+# tr: 電腦沒有視窗：沒有可控制的
+t-5cc3a975 = 電腦沒有視窗：沒有可控制的
+
+# pt: o PC não está conectado ao Soulseek
+# tr: 電腦未連線 Soulseek
+t-3691cb99 = 電腦未連線 Soulseek
+
+# pt: pedido não encontrado
+# tr: 找不到請求
+t-11904fa0 = 找不到請求
+
+# pt: sem faixas legíveis
+# tr: 沒有可讀取的曲目
+t-8feeabc5 = 沒有可讀取的曲目
+
+# pt: álbum fora da coleção
+# tr: 專輯不在收藏中
+t-1a1bc7a6 = 專輯不在收藏中
+
 # pt: Nada para desfazer
 # tr: 沒有可復原的內容
 t-014be083 = 沒有可復原的內容
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } 首曲目
 # pt: {n} tocadas; a música não está neste celular
 # tr: 播放 {n} 次；這首曲目不在這支手機上
 t-e56faaea = 播放 { $n } 次；這首曲目不在這支手機上
+
+# pt: chave do PC inválida
+# tr: 電腦金鑰無效
+t-8ed9ff21 = 電腦金鑰無效
+
+# pt: sem contato com o PC
+# tr: 無法聯絡電腦
+t-7c54a3cb = 無法聯絡電腦
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: 此裝置尚未與電腦配對
+t-1f8def68 = 此裝置尚未與電腦配對
+
+# pt: link de pareamento inválido
+# tr: 配對連結無效
+t-eb74a75f = 配對連結無效
+
+# pt: disco do aparelho
+# tr: 裝置儲存空間
+t-bbd42480 = 裝置儲存空間
+
+# pt: o arquivo mudou no PC
+# tr: 電腦上的檔案已變更
+t-a24e2bbf = 電腦上的檔案已變更
+
+# pt: o hash não confere
+# tr: 雜湊不符
+t-550d0873 = 雜湊不符
+
+# pt: transferência caiu
+# tr: 傳輸中斷
+t-1cb2f3e0 = 傳輸中斷
+
+# pt: transferência incompleta
+# tr: 傳輸未完成
+t-e18b8486 = 傳輸未完成
+
+# pt: ID da fila inválido
+# tr: 佇列 ID 無效
+t-2f9a9a3a = 佇列 ID 無效
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: 未知裝置：請用電腦上的 QR 碼配對
+t-b3495956 = 未知裝置：請用電腦上的 QR 碼配對
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: 檔案不在送往此裝置的範圍內
+t-3f376ee3 = 檔案不在送往此裝置的範圍內
+
+# pt: chamadas demais; espere um pouco
+# tr: 呼叫太多；請稍候
+t-b7119195 = 呼叫太多；請稍候
+
+# pt: código de pareamento errado ou vencido
+# tr: 配對碼錯誤或已過期
+t-15a4a3af = 配對碼錯誤或已過期
+
+# pt: esta operação não entra na fila sem rede
+# tr: 此操作無法在沒有網路時排入佇列
+t-a6d353fd = 此操作無法在沒有網路時排入佇列
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: 此裝置已在電腦上被撤銷；請重新配對
+t-3414131b = 此裝置已在電腦上被撤銷；請重新配對
+
+# pt: falta permitir este aparelho no PC
+# tr: 還需要在電腦上允許此裝置
+t-799b680e = 還需要在電腦上允許此裝置
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: 電腦沒有給此裝置這項權限
+t-03226301 = 電腦沒有給此裝置這項權限
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: 電腦上的檔案已變更；請重新請求清單
+t-71fc7bae = 電腦上的檔案已變更；請重新請求清單
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: 電腦上的裝置配對已關閉
+t-64a130ae = 電腦上的裝置配對已關閉
+
+# pt: pareamento desligado
+# tr: 配對已關閉
+t-a5c6c019 = 配對已關閉
+
+# pt: pedido da fila com mais de 14 dias
+# tr: 佇列中的請求已超過 14 天
+t-129e17df = 佇列中的請求已超過 14 天
+
+# pt: só no próprio PC
+# tr: 僅限電腦本機
+t-bdd09d5c = 僅限電腦本機
+
+# pt: tentativas demais; espere alguns minutos
+# tr: 嘗試次數太多；請等幾分鐘
+t-3596dbcb = 嘗試次數太多；請等幾分鐘
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 無法建立「已喜愛」清單：{e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 會加入願望清單：處理管線會不定時重試
 t-f6679fc1 = 會加入願望清單：處理管線會不定時重試
-
-# pt: a esteira não respondeu
-# tr: 處理管線沒有回應
-t-6dfa93ef = 處理管線沒有回應
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 已請求「{titulo}」：處理管線會搜尋並下載

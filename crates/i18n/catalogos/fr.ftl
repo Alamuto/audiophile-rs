@@ -232,6 +232,10 @@ t-0b276fe2 = Réception de { $album } en entier depuis le PC ({ $n })
 # tr: Pas de connexion : envoyé quand le PC sera de retour
 t-02016940 = Pas de connexion : envoyé quand le PC sera de retour
 
+# pt: o PC não respondeu
+# tr: le PC n’a pas répondu
+t-6275f37f = le PC n’a pas répondu
+
 # pt: {album} não está na coleção do PC
 # tr: {album} n'est pas dans la collection du PC
 t-ee71234a = { $album } n'est pas dans la collection du PC
@@ -311,6 +315,42 @@ t-d098505c = Associé. Autorisez maintenant ce téléphone sur le PC.
 # pt: Tocando
 # tr: En lecture
 t-d16db10b = En lecture
+
+# pt: O PC está montando a lista…
+# tr: Le PC prépare la liste…
+t-49ad99a7 = Le PC prépare la liste…
+
+# pt: Recebendo música do PC
+# tr: Réception de la musique du PC
+t-d30f9840 = Réception de la musique du PC
+
+# pt: Receber do PC
+# tr: Recevoir du PC
+t-271e974b = Recevoir du PC
+
+# pt: falta menos de 1 min
+# tr: moins d’1 min restante
+t-a54ee4a3 = moins d’1 min restante
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} h {m} min restantes
+t-119d6d3d = ~{ $h } h { $m } min restantes
+
+# pt: faltam ~{n} min
+# tr: ~{n} min restantes
+t-46b02404 = ~{ $n } min restantes
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} fichiers sur {total}
+t-e2ea0ffe = { $feitos } fichiers sur { $total }
+
+# pt: {feito} de {total}
+# tr: {feito} sur {total}
+t-338273ed = { $feito } sur { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} sur {total}
+t-7f7c2630 = album { $n } sur { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Impossible de lire ce titre ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Sur le PC, ouvrez Appareils et autorisez « { $v } ». Cet écran s
 # tr: Sur le PC : Appareils → Associer un téléphone. Ensuite :
 t-0031a245 = Sur le PC : Appareils → Associer un téléphone. Ensuite :
 
+# pt: Não deu para receber: {motivo}
+# tr: Réception impossible : {motivo}
+t-75d21cec = Réception impossible : { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Le PC est éteint ou hors ligne. Les demandes faites maintenant sont mises en file et envoyées à son retour.
 t-2db648dd = Le PC est éteint ou hors ligne. Les demandes faites maintenant sont mises en file et envoyées à son retour.
@@ -1536,9 +1580,9 @@ t-915ea927 = Demander de la musique
 # tr: Suivant sur le PC
 t-759bb7d0 = Suivant sur le PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Réception de {arquivosFeitos} sur {arquivos}
-t-d17eef67 = Réception de { $arquivosFeitos } sur { $arquivos }
+# pt: Recebendo
+# tr: Réception
+t-c6ac91f0 = Réception
 
 # pt: Receber a música do PC
 # tr: Recevoir la musique du PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Wi-Fi uniquement
 # tr: Sans perte uniquement
 t-777900bc = Sans perte uniquement
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Nouvel essai automatique sous peu.
+t-c6c17d6d = Nouvel essai automatique sous peu.
+
 # pt: Tocando no PC
 # tr: En lecture sur le PC
 t-bdf59c3f = En lecture sur le PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = nouveau fichier
 # tr: nouveaux fichiers
 t-86dce790 = nouveaux fichiers
 
+# pt: e mais {n}
+# tr: et {n} de plus
+t-c82df446 = et { $n } de plus
+
 # pt: erro
 # tr: erreur
 t-356a7279 = erreur
@@ -1584,6 +1636,18 @@ t-356a7279 = erreur
 # tr: erreurs
 t-209185be = erreurs
 
+# pt: há {n} dias
+# tr: il y a {n} jours
+t-0fa6a336 = il y a { $n } jours
+
+# pt: há {n} h
+# tr: il y a {n} h
+t-eb5cef13 = il y a { $n } h
+
+# pt: há {n} min
+# tr: il y a {n} min
+t-8786ad03 = il y a { $n } min
+
 # pt: tudo em dia
 # tr: tout est à jour
 t-e4cfeb2d = tout est à jour
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = tout est à jour
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} demande(s) en attente du retour du PC
 t-c2142074 = { $naFila } demande(s) en attente du retour du PC
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} demande(s) en file : {motivo}. Nouvel essai automatique.
+t-b9254fb1 = { $naFila } demande(s) en file : { $motivo }. Nouvel essai automatique.
 
 # pt: Última sincronização: {novo}
 # tr: Dernière synchronisation : {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = et { $v } de plus sur le PC
 # pt: hoje {h}
 # tr: aujourd'hui {h}
 t-89e7e37f = aujourd'hui { $h }
-
-# pt: há {n} min
-# tr: il y a {n} min
-t-8786ad03 = il y a { $n } min
 
 # pt: ontem
 # tr: hier
@@ -2752,6 +2816,82 @@ t-a644312c = se connecte désormais tout seul au démarrage
 # tr: aucun compte configuré ; connectez-vous dans Soulseek › Compte
 t-dcf833a7 = aucun compte configuré ; connectez-vous dans Soulseek › Compte
 
+# pt: a esteira está desligada no PC
+# tr: la chaîne est désactivée sur le PC
+t-fa25152b = la chaîne est désactivée sur le PC
+
+# pt: a esteira não respondeu
+# tr: le pipeline n'a pas répondu
+t-6dfa93ef = le pipeline n'a pas répondu
+
+# pt: a esteira não tem coleção escolhida
+# tr: la chaîne n'a pas de collection choisie
+t-b83167b6 = la chaîne n'a pas de collection choisie
+
+# pt: apagar exige confirmar
+# tr: la suppression doit être confirmée
+t-d00f1718 = la suppression doit être confirmée
+
+# pt: busca vazia
+# tr: recherche vide
+t-408bfe12 = recherche vide
+
+# pt: buscas demais nesta hora
+# tr: trop de recherches cette heure-ci
+t-0c7366f2 = trop de recherches cette heure-ci
+
+# pt: caminho inválido
+# tr: chemin invalide
+t-31b8bde7 = chemin invalide
+
+# pt: candidato não encontrado
+# tr: candidat introuvable
+t-509afa68 = candidat introuvable
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: la clé d'idempotence doit faire 8 à 80 caractères
+t-c888a78a = la clé d'idempotence doit faire 8 à 80 caractères
+
+# pt: escolha
+# tr: choix
+t-83bc6c6a = choix
+
+# pt: estatísticas: só a versão 1
+# tr: statistiques : seulement la version 1
+t-7567023b = statistiques : seulement la version 1
+
+# pt: falta a consulta ou o candidato
+# tr: il manque la requête ou le candidat
+t-972bf71f = il manque la requête ou le candidat
+
+# pt: faltam as playlists
+# tr: il manque les playlists
+t-70b28579 = il manque les playlists
+
+# pt: não por aqui
+# tr: pas par ici
+t-d8f6db27 = pas par ici
+
+# pt: o PC está sem janela: nada para controlar
+# tr: le PC n'a pas de fenêtre : rien à contrôler
+t-5cc3a975 = le PC n'a pas de fenêtre : rien à contrôler
+
+# pt: o PC não está conectado ao Soulseek
+# tr: le PC n'est pas connecté à Soulseek
+t-3691cb99 = le PC n'est pas connecté à Soulseek
+
+# pt: pedido não encontrado
+# tr: demande introuvable
+t-11904fa0 = demande introuvable
+
+# pt: sem faixas legíveis
+# tr: aucune piste lisible
+t-8feeabc5 = aucune piste lisible
+
+# pt: álbum fora da coleção
+# tr: album hors de la collection
+t-1a1bc7a6 = album hors de la collection
+
 # pt: Nada para desfazer
 # tr: Rien à annuler
 t-014be083 = Rien à annuler
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } titres
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} lectures ; le titre n'est pas sur ce téléphone
 t-e56faaea = { $n } lectures ; le titre n'est pas sur ce téléphone
+
+# pt: chave do PC inválida
+# tr: clé du PC invalide
+t-8ed9ff21 = clé du PC invalide
+
+# pt: sem contato com o PC
+# tr: pas de contact avec le PC
+t-7c54a3cb = pas de contact avec le PC
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: cet appareil n'est pas encore associé à un PC
+t-1f8def68 = cet appareil n'est pas encore associé à un PC
+
+# pt: link de pareamento inválido
+# tr: lien d'association invalide
+t-eb74a75f = lien d'association invalide
+
+# pt: disco do aparelho
+# tr: stockage de l'appareil
+t-bbd42480 = stockage de l'appareil
+
+# pt: o arquivo mudou no PC
+# tr: le fichier a changé sur le PC
+t-a24e2bbf = le fichier a changé sur le PC
+
+# pt: o hash não confere
+# tr: le hash ne correspond pas
+t-550d0873 = le hash ne correspond pas
+
+# pt: transferência caiu
+# tr: le transfert a été coupé
+t-1cb2f3e0 = le transfert a été coupé
+
+# pt: transferência incompleta
+# tr: transfert incomplet
+t-e18b8486 = transfert incomplet
+
+# pt: ID da fila inválido
+# tr: ID de file invalide
+t-2f9a9a3a = ID de file invalide
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: appareil inconnu : associez-le avec le QR du PC
+t-b3495956 = appareil inconnu : associez-le avec le QR du PC
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: fichier hors de ce qui va sur cet appareil
+t-3f376ee3 = fichier hors de ce qui va sur cet appareil
+
+# pt: chamadas demais; espere um pouco
+# tr: trop d'appels ; patientez un peu
+t-b7119195 = trop d'appels ; patientez un peu
+
+# pt: código de pareamento errado ou vencido
+# tr: code d'association erroné ou expiré
+t-15a4a3af = code d'association erroné ou expiré
+
+# pt: esta operação não entra na fila sem rede
+# tr: cette opération ne peut pas attendre sans réseau
+t-a6d353fd = cette opération ne peut pas attendre sans réseau
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: cet appareil a été révoqué sur le PC ; associez-le à nouveau
+t-3414131b = cet appareil a été révoqué sur le PC ; associez-le à nouveau
+
+# pt: falta permitir este aparelho no PC
+# tr: il faut encore autoriser cet appareil sur le PC
+t-799b680e = il faut encore autoriser cet appareil sur le PC
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: le PC n'a pas donné cette autorisation à cet appareil
+t-03226301 = le PC n'a pas donné cette autorisation à cet appareil
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: le fichier a changé sur le PC ; redemandez le manifeste
+t-71fc7bae = le fichier a changé sur le PC ; redemandez le manifeste
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: l'association d'appareils est désactivée sur le PC
+t-64a130ae = l'association d'appareils est désactivée sur le PC
+
+# pt: pareamento desligado
+# tr: association désactivée
+t-a5c6c019 = association désactivée
+
+# pt: pedido da fila com mais de 14 dias
+# tr: demande en file depuis plus de 14 jours
+t-129e17df = demande en file depuis plus de 14 jours
+
+# pt: só no próprio PC
+# tr: seulement sur le PC lui-même
+t-bdd09d5c = seulement sur le PC lui-même
+
+# pt: tentativas demais; espere alguns minutos
+# tr: trop de tentatives ; patientez quelques minutes
+t-3596dbcb = trop de tentatives ; patientez quelques minutes
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Impossible de créer la liste Aimés : {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Tous
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Va dans la wishlist : le pipeline réessaie de temps en temps
 t-f6679fc1 = Va dans la wishlist : le pipeline réessaie de temps en temps
-
-# pt: a esteira não respondeu
-# tr: le pipeline n'a pas répondu
-t-6dfa93ef = le pipeline n'a pas répondu
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: « {titulo} » demandé : le pipeline cherche et télécharge

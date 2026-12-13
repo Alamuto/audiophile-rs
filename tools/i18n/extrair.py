@@ -61,6 +61,9 @@ LIT = r'"((?:[^"' + B * 2 + r']|' + B * 2 + r'.)*)"'
 # re.S: o `\` de continuação de linha do Rust escapa a própria quebra
 PADROES_RS = [re.compile(r'\b(?:tr|trf|tr_chave)!\(\s*' + LIT, re.S)]
 PADROES_KT = [re.compile(r'(?<![\w.])(?:tr|trf|trChave)\(\s*' + LIT, re.S)]
+# Mensagens de erro do protocolo PC↔celular: o PC manda o texto em português e o celular traduz ao
+# mostrar (Pc.kt, mensagemRemota). Num `format!`, valem os trechos fixos entre ": " (sem `{}`).
+PADROES_ERRO = [re.compile(r'(?:ErroRemoto::novo|\berro)\(\s*codigos::\w+\s*,\s*(format!\(\s*)?' + LIT, re.S)]
 
 
 def coletar():
@@ -73,6 +76,14 @@ def coletar():
             for m in p.finditer(s):
                 t = desescapar(m.group(1))
                 vistos.setdefault(fnv(t), (t, os.path.relpath(f, RAIZ)))
+        # sem os testes (o módulo `#[cfg(test)]` no fim do arquivo e a pasta tests/)
+        sem_testes = '' if os.sep + 'tests' + os.sep in f else s.split('#[cfg(test)]')[0]
+        for p in PADROES_ERRO:
+            for m in p.finditer(sem_testes):
+                t = desescapar(m.group(2))
+                partes = [x for x in t.split(': ') if x and '{' not in x] if m.group(1) else [t]
+                for x in partes:
+                    vistos.setdefault(fnv(x), (x, os.path.relpath(f, RAIZ)))
     for f in glob.glob(os.path.join(RAIZ, 'android', 'app', 'src', 'main', 'java', '**', '*.kt'), recursive=True):
         s = open(f, encoding='utf8').read()
         for p in PADROES_KT:

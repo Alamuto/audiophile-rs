@@ -162,6 +162,13 @@ fn main() {
             std::process::exit(1);
         }
     };
+    // os logs do app em logs/ (a CLI liga os dela): sem isto o Diagnóstico ia sem o que o app fez.
+    // A guarda vive até o fim do `main`; soltá-la descarrega o que falta.
+    let _logs = {
+        let c = motor.config();
+        engine::logs::ligar(&motor.locais().logs(), c.filtro_de_log(), c.logs.dias, false).ok()
+    };
+    tracing::info!("audiophile-desktop {}", env!("CARGO_PKG_VERSION"));
     // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
     // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)

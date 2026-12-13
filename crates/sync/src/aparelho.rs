@@ -34,6 +34,7 @@ fn agora() -> i64 {
         .unwrap_or(0)
 }
 
+/// O celular reconhece este começo ("sem contato com o PC") para mostrar o PC fora do ar (Pc.kt, `SEM_CONTATO`).
 fn sem_rede(e: impl std::fmt::Display) -> ErroRemoto {
     ErroRemoto::novo(codigos::INDISPONIVEL, format!("sem contato com o PC: {e}")).repetivel(None)
 }

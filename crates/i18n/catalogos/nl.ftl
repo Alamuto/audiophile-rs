@@ -232,6 +232,10 @@ t-0b276fe2 = { $album } volledig van de pc ontvangen ({ $n })
 # tr: Geen verbinding: wordt verstuurd zodra de pc weer online is
 t-02016940 = Geen verbinding: wordt verstuurd zodra de pc weer online is
 
+# pt: o PC não respondeu
+# tr: de pc reageerde niet
+t-6275f37f = de pc reageerde niet
+
 # pt: {album} não está na coleção do PC
 # tr: {album} staat niet in de collectie van de pc
 t-ee71234a = { $album } staat niet in de collectie van de pc
@@ -311,6 +315,42 @@ t-d098505c = Gekoppeld. Geef deze telefoon nu toestemming op de pc.
 # pt: Tocando
 # tr: Speelt nu
 t-d16db10b = Speelt nu
+
+# pt: O PC está montando a lista…
+# tr: De pc stelt de lijst samen…
+t-49ad99a7 = De pc stelt de lijst samen…
+
+# pt: Recebendo música do PC
+# tr: Muziek van de pc ontvangen
+t-d30f9840 = Muziek van de pc ontvangen
+
+# pt: Receber do PC
+# tr: Ontvangen van pc
+t-271e974b = Ontvangen van pc
+
+# pt: falta menos de 1 min
+# tr: minder dan 1 min over
+t-a54ee4a3 = minder dan 1 min over
+
+# pt: faltam ~{h} h {m} min
+# tr: nog ~{h} u {m} min
+t-119d6d3d = nog ~{ $h } u { $m } min
+
+# pt: faltam ~{n} min
+# tr: nog ~{n} min
+t-46b02404 = nog ~{ $n } min
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} van {total} bestanden
+t-e2ea0ffe = { $feitos } van { $total } bestanden
+
+# pt: {feito} de {total}
+# tr: {feito} van {total}
+t-338273ed = { $feito } van { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} van {total}
+t-7f7c2630 = album { $n } van { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Dit nummer kan niet worden afgespeeld ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Open op de pc Apparaten en sta “{ $v }” toe. Dit scherm wordt v
 # tr: Op de pc: Apparaten → Een telefoon koppelen. Daarna:
 t-0031a245 = Op de pc: Apparaten → Een telefoon koppelen. Daarna:
 
+# pt: Não deu para receber: {motivo}
+# tr: Ontvangen lukte niet: {motivo}
+t-75d21cec = Ontvangen lukte niet: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
 t-2db648dd = De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
@@ -1536,9 +1580,9 @@ t-915ea927 = Muziek aanvragen
 # tr: Volgende op de pc
 t-759bb7d0 = Volgende op de pc
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: {arquivosFeitos} van {arquivos} ontvangen
-t-d17eef67 = { $arquivosFeitos } van { $arquivos } ontvangen
+# pt: Recebendo
+# tr: Ontvangen
+t-c6ac91f0 = Ontvangen
 
 # pt: Receber a música do PC
 # tr: Muziek van de pc ontvangen
@@ -1564,6 +1608,10 @@ t-05a79849 = Alleen via wifi
 # tr: Alleen lossless
 t-777900bc = Alleen lossless
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Probeert het zo vanzelf opnieuw.
+t-c6c17d6d = Probeert het zo vanzelf opnieuw.
+
 # pt: Tocando no PC
 # tr: Speelt op de pc
 t-bdf59c3f = Speelt op de pc
@@ -1576,6 +1624,10 @@ t-e1e4c340 = nieuw bestand
 # tr: nieuwe bestanden
 t-86dce790 = nieuwe bestanden
 
+# pt: e mais {n}
+# tr: en nog {n}
+t-c82df446 = en nog { $n }
+
 # pt: erro
 # tr: fout
 t-356a7279 = fout
@@ -1584,6 +1636,18 @@ t-356a7279 = fout
 # tr: fouten
 t-209185be = fouten
 
+# pt: há {n} dias
+# tr: {n} dagen geleden
+t-0fa6a336 = { $n } dagen geleden
+
+# pt: há {n} h
+# tr: {n} u geleden
+t-eb5cef13 = { $n } u geleden
+
+# pt: há {n} min
+# tr: {n} min geleden
+t-8786ad03 = { $n } min geleden
+
 # pt: tudo em dia
 # tr: alles up-to-date
 t-e4cfeb2d = alles up-to-date
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = alles up-to-date
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} verzoek(en) wachten tot de pc weer online is
 t-c2142074 = { $naFila } verzoek(en) wachten tot de pc weer online is
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} verzoek(en) in de wachtrij: {motivo}. Wordt vanzelf opnieuw geprobeerd.
+t-b9254fb1 = { $naFila } verzoek(en) in de wachtrij: { $motivo }. Wordt vanzelf opnieuw geprobeerd.
 
 # pt: Última sincronização: {novo}
 # tr: Laatste synchronisatie: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = en nog { $v } op de pc
 # pt: hoje {h}
 # tr: vandaag {h}
 t-89e7e37f = vandaag { $h }
-
-# pt: há {n} min
-# tr: {n} min geleden
-t-8786ad03 = { $n } min geleden
 
 # pt: ontem
 # tr: gisteren
@@ -2752,6 +2816,82 @@ t-a644312c = meldt zich voortaan vanzelf aan bij het openen
 # tr: geen account ingesteld; meld je aan bij Soulseek › Account
 t-dcf833a7 = geen account ingesteld; meld je aan bij Soulseek › Account
 
+# pt: a esteira está desligada no PC
+# tr: de pijplijn staat uit op de pc
+t-fa25152b = de pijplijn staat uit op de pc
+
+# pt: a esteira não respondeu
+# tr: de pipeline reageerde niet
+t-6dfa93ef = de pipeline reageerde niet
+
+# pt: a esteira não tem coleção escolhida
+# tr: de pijplijn heeft geen collectie gekozen
+t-b83167b6 = de pijplijn heeft geen collectie gekozen
+
+# pt: apagar exige confirmar
+# tr: verwijderen moet bevestigd worden
+t-d00f1718 = verwijderen moet bevestigd worden
+
+# pt: busca vazia
+# tr: lege zoekopdracht
+t-408bfe12 = lege zoekopdracht
+
+# pt: buscas demais nesta hora
+# tr: te veel zoekopdrachten dit uur
+t-0c7366f2 = te veel zoekopdrachten dit uur
+
+# pt: caminho inválido
+# tr: ongeldig pad
+t-31b8bde7 = ongeldig pad
+
+# pt: candidato não encontrado
+# tr: kandidaat niet gevonden
+t-509afa68 = kandidaat niet gevonden
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: de idempotentiesleutel moet 8 tot 80 tekens zijn
+t-c888a78a = de idempotentiesleutel moet 8 tot 80 tekens zijn
+
+# pt: escolha
+# tr: keuze
+t-83bc6c6a = keuze
+
+# pt: estatísticas: só a versão 1
+# tr: statistieken: alleen versie 1
+t-7567023b = statistieken: alleen versie 1
+
+# pt: falta a consulta ou o candidato
+# tr: zoekopdracht of kandidaat ontbreekt
+t-972bf71f = zoekopdracht of kandidaat ontbreekt
+
+# pt: faltam as playlists
+# tr: de afspeellijsten ontbreken
+t-70b28579 = de afspeellijsten ontbreken
+
+# pt: não por aqui
+# tr: niet via deze weg
+t-d8f6db27 = niet via deze weg
+
+# pt: o PC está sem janela: nada para controlar
+# tr: de pc heeft geen venster: niets te bedienen
+t-5cc3a975 = de pc heeft geen venster: niets te bedienen
+
+# pt: o PC não está conectado ao Soulseek
+# tr: de pc is niet verbonden met Soulseek
+t-3691cb99 = de pc is niet verbonden met Soulseek
+
+# pt: pedido não encontrado
+# tr: verzoek niet gevonden
+t-11904fa0 = verzoek niet gevonden
+
+# pt: sem faixas legíveis
+# tr: geen leesbare nummers
+t-8feeabc5 = geen leesbare nummers
+
+# pt: álbum fora da coleção
+# tr: album niet in de collectie
+t-1a1bc7a6 = album niet in de collectie
+
 # pt: Nada para desfazer
 # tr: Niets om ongedaan te maken
 t-014be083 = Niets om ongedaan te maken
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } nummers
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} keer afgespeeld; het nummer staat niet op deze telefoon
 t-e56faaea = { $n } keer afgespeeld; het nummer staat niet op deze telefoon
+
+# pt: chave do PC inválida
+# tr: ongeldige pc-sleutel
+t-8ed9ff21 = ongeldige pc-sleutel
+
+# pt: sem contato com o PC
+# tr: geen contact met de pc
+t-7c54a3cb = geen contact met de pc
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: dit apparaat is nog niet gekoppeld aan een pc
+t-1f8def68 = dit apparaat is nog niet gekoppeld aan een pc
+
+# pt: link de pareamento inválido
+# tr: ongeldige koppellink
+t-eb74a75f = ongeldige koppellink
+
+# pt: disco do aparelho
+# tr: opslag van het apparaat
+t-bbd42480 = opslag van het apparaat
+
+# pt: o arquivo mudou no PC
+# tr: het bestand is gewijzigd op de pc
+t-a24e2bbf = het bestand is gewijzigd op de pc
+
+# pt: o hash não confere
+# tr: de hash klopt niet
+t-550d0873 = de hash klopt niet
+
+# pt: transferência caiu
+# tr: overdracht onderbroken
+t-1cb2f3e0 = overdracht onderbroken
+
+# pt: transferência incompleta
+# tr: overdracht onvolledig
+t-e18b8486 = overdracht onvolledig
+
+# pt: ID da fila inválido
+# tr: ongeldige wachtrij-ID
+t-2f9a9a3a = ongeldige wachtrij-ID
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: onbekend apparaat: koppel met de QR-code van de pc
+t-b3495956 = onbekend apparaat: koppel met de QR-code van de pc
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: bestand valt buiten wat naar dit apparaat gaat
+t-3f376ee3 = bestand valt buiten wat naar dit apparaat gaat
+
+# pt: chamadas demais; espere um pouco
+# tr: te veel aanroepen; wacht even
+t-b7119195 = te veel aanroepen; wacht even
+
+# pt: código de pareamento errado ou vencido
+# tr: verkeerde of verlopen koppelcode
+t-15a4a3af = verkeerde of verlopen koppelcode
+
+# pt: esta operação não entra na fila sem rede
+# tr: deze bewerking kan zonder netwerk niet in de wachtrij
+t-a6d353fd = deze bewerking kan zonder netwerk niet in de wachtrij
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: dit apparaat is ingetrokken op de pc; koppel opnieuw
+t-3414131b = dit apparaat is ingetrokken op de pc; koppel opnieuw
+
+# pt: falta permitir este aparelho no PC
+# tr: dit apparaat moet nog toegestaan worden op de pc
+t-799b680e = dit apparaat moet nog toegestaan worden op de pc
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: de pc heeft dit apparaat die toestemming niet gegeven
+t-03226301 = de pc heeft dit apparaat die toestemming niet gegeven
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: het bestand is gewijzigd op de pc; vraag het manifest opnieuw op
+t-71fc7bae = het bestand is gewijzigd op de pc; vraag het manifest opnieuw op
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: apparaten koppelen staat uit op de pc
+t-64a130ae = apparaten koppelen staat uit op de pc
+
+# pt: pareamento desligado
+# tr: koppelen uit
+t-a5c6c019 = koppelen uit
+
+# pt: pedido da fila com mais de 14 dias
+# tr: verzoek in de wachtrij ouder dan 14 dagen
+t-129e17df = verzoek in de wachtrij ouder dan 14 dagen
+
+# pt: só no próprio PC
+# tr: alleen op de pc zelf
+t-bdd09d5c = alleen op de pc zelf
+
+# pt: tentativas demais; espere alguns minutos
+# tr: te veel pogingen; wacht een paar minuten
+t-3596dbcb = te veel pogingen; wacht een paar minuten
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: De lijst Favorieten kon niet worden gemaakt: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Alle
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Gaat naar de verlanglijst: de pipeline probeert het af en toe opnieuw
 t-f6679fc1 = Gaat naar de verlanglijst: de pipeline probeert het af en toe opnieuw
-
-# pt: a esteira não respondeu
-# tr: de pipeline reageerde niet
-t-6dfa93ef = de pipeline reageerde niet
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” aangevraagd: de pipeline zoekt en downloadt het

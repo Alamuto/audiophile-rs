@@ -232,6 +232,10 @@ t-0b276fe2 = Đang nhận trọn { $album } từ PC ({ $n })
 # tr: Không có kết nối: sẽ gửi khi PC trở lại
 t-02016940 = Không có kết nối: sẽ gửi khi PC trở lại
 
+# pt: o PC não respondeu
+# tr: máy tính không phản hồi
+t-6275f37f = máy tính không phản hồi
+
 # pt: {album} não está na coleção do PC
 # tr: {album} không có trong bộ sưu tập của PC
 t-ee71234a = { $album } không có trong bộ sưu tập của PC
@@ -311,6 +315,42 @@ t-d098505c = Đã ghép nối. Giờ hãy cho phép điện thoại này trên P
 # pt: Tocando
 # tr: Đang phát
 t-d16db10b = Đang phát
+
+# pt: O PC está montando a lista…
+# tr: Máy tính đang lập danh sách…
+t-49ad99a7 = Máy tính đang lập danh sách…
+
+# pt: Recebendo música do PC
+# tr: Đang nhận nhạc từ máy tính
+t-d30f9840 = Đang nhận nhạc từ máy tính
+
+# pt: Receber do PC
+# tr: Nhận từ máy tính
+t-271e974b = Nhận từ máy tính
+
+# pt: falta menos de 1 min
+# tr: còn dưới 1 phút
+t-a54ee4a3 = còn dưới 1 phút
+
+# pt: faltam ~{h} h {m} min
+# tr: còn ~{h} giờ {m} phút
+t-119d6d3d = còn ~{ $h } giờ { $m } phút
+
+# pt: faltam ~{n} min
+# tr: còn ~{n} phút
+t-46b02404 = còn ~{ $n } phút
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos}/{total} tệp
+t-e2ea0ffe = { $feitos }/{ $total } tệp
+
+# pt: {feito} de {total}
+# tr: {feito}/{total}
+t-338273ed = { $feito }/{ $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n}/{total}
+t-7f7c2630 = album { $n }/{ $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Không phát được bài hát này ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Trên PC, mở Thiết bị và cho phép “{ $v }”. Màn hình 
 # tr: Trên PC: Thiết bị → Ghép nối điện thoại. Sau đó:
 t-0031a245 = Trên PC: Thiết bị → Ghép nối điện thoại. Sau đó:
 
+# pt: Não deu para receber: {motivo}
+# tr: Không nhận được: {motivo}
+t-75d21cec = Không nhận được: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC đang tắt hoặc không có internet. Các yêu cầu gửi bây giờ sẽ vào hàng đợi và được gửi khi PC trở lại.
 t-2db648dd = PC đang tắt hoặc không có internet. Các yêu cầu gửi bây giờ sẽ vào hàng đợi và được gửi khi PC trở lại.
@@ -1536,9 +1580,9 @@ t-915ea927 = Yêu cầu nhạc
 # tr: Bài tiếp theo trên PC
 t-759bb7d0 = Bài tiếp theo trên PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Đang nhận {arquivosFeitos}/{arquivos}
-t-d17eef67 = Đang nhận { $arquivosFeitos }/{ $arquivos }
+# pt: Recebendo
+# tr: Đang nhận
+t-c6ac91f0 = Đang nhận
 
 # pt: Receber a música do PC
 # tr: Nhận nhạc từ PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Chỉ qua Wi-Fi
 # tr: Chỉ nhạc lossless
 t-777900bc = Chỉ nhạc lossless
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Sẽ tự thử lại sau ít phút.
+t-c6c17d6d = Sẽ tự thử lại sau ít phút.
+
 # pt: Tocando no PC
 # tr: Đang phát trên PC
 t-bdf59c3f = Đang phát trên PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = tệp mới
 # tr: tệp mới
 t-86dce790 = tệp mới
 
+# pt: e mais {n}
+# tr: và {n} mục khác
+t-c82df446 = và { $n } mục khác
+
 # pt: erro
 # tr: lỗi
 t-356a7279 = lỗi
@@ -1584,6 +1636,18 @@ t-356a7279 = lỗi
 # tr: lỗi
 t-209185be = lỗi
 
+# pt: há {n} dias
+# tr: {n} ngày trước
+t-0fa6a336 = { $n } ngày trước
+
+# pt: há {n} h
+# tr: {n} giờ trước
+t-eb5cef13 = { $n } giờ trước
+
+# pt: há {n} min
+# tr: {n} phút trước
+t-8786ad03 = { $n } phút trước
+
 # pt: tudo em dia
 # tr: đã cập nhật mọi thứ
 t-e4cfeb2d = đã cập nhật mọi thứ
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = đã cập nhật mọi thứ
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} yêu cầu đang chờ PC trở lại
 t-c2142074 = { $naFila } yêu cầu đang chờ PC trở lại
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} yêu cầu trong hàng đợi: {motivo}. Sẽ tự thử lại.
+t-b9254fb1 = { $naFila } yêu cầu trong hàng đợi: { $motivo }. Sẽ tự thử lại.
 
 # pt: Última sincronização: {novo}
 # tr: Lần đồng bộ gần nhất: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = và { $v } bài nữa trên PC
 # pt: hoje {h}
 # tr: hôm nay {h}
 t-89e7e37f = hôm nay { $h }
-
-# pt: há {n} min
-# tr: {n} phút trước
-t-8786ad03 = { $n } phút trước
 
 # pt: ontem
 # tr: hôm qua
@@ -2752,6 +2816,82 @@ t-a644312c = từ giờ sẽ tự đăng nhập khi mở
 # tr: chưa thiết lập tài khoản; hãy đăng nhập trong Soulseek › Tài khoản
 t-dcf833a7 = chưa thiết lập tài khoản; hãy đăng nhập trong Soulseek › Tài khoản
 
+# pt: a esteira está desligada no PC
+# tr: dây chuyền đang tắt trên máy tính
+t-fa25152b = dây chuyền đang tắt trên máy tính
+
+# pt: a esteira não respondeu
+# tr: pipeline không phản hồi
+t-6dfa93ef = pipeline không phản hồi
+
+# pt: a esteira não tem coleção escolhida
+# tr: dây chuyền chưa chọn bộ sưu tập
+t-b83167b6 = dây chuyền chưa chọn bộ sưu tập
+
+# pt: apagar exige confirmar
+# tr: xóa cần xác nhận
+t-d00f1718 = xóa cần xác nhận
+
+# pt: busca vazia
+# tr: tìm kiếm trống
+t-408bfe12 = tìm kiếm trống
+
+# pt: buscas demais nesta hora
+# tr: quá nhiều lượt tìm trong giờ này
+t-0c7366f2 = quá nhiều lượt tìm trong giờ này
+
+# pt: caminho inválido
+# tr: đường dẫn không hợp lệ
+t-31b8bde7 = đường dẫn không hợp lệ
+
+# pt: candidato não encontrado
+# tr: không tìm thấy ứng viên
+t-509afa68 = không tìm thấy ứng viên
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: khóa idempotency phải có từ 8 đến 80 ký tự
+t-c888a78a = khóa idempotency phải có từ 8 đến 80 ký tự
+
+# pt: escolha
+# tr: lựa chọn
+t-83bc6c6a = lựa chọn
+
+# pt: estatísticas: só a versão 1
+# tr: thống kê: chỉ phiên bản 1
+t-7567023b = thống kê: chỉ phiên bản 1
+
+# pt: falta a consulta ou o candidato
+# tr: thiếu truy vấn hoặc ứng viên
+t-972bf71f = thiếu truy vấn hoặc ứng viên
+
+# pt: faltam as playlists
+# tr: thiếu danh sách phát
+t-70b28579 = thiếu danh sách phát
+
+# pt: não por aqui
+# tr: không qua đường này
+t-d8f6db27 = không qua đường này
+
+# pt: o PC está sem janela: nada para controlar
+# tr: máy tính không có cửa sổ: không có gì để điều khiển
+t-5cc3a975 = máy tính không có cửa sổ: không có gì để điều khiển
+
+# pt: o PC não está conectado ao Soulseek
+# tr: máy tính chưa kết nối Soulseek
+t-3691cb99 = máy tính chưa kết nối Soulseek
+
+# pt: pedido não encontrado
+# tr: không tìm thấy yêu cầu
+t-11904fa0 = không tìm thấy yêu cầu
+
+# pt: sem faixas legíveis
+# tr: không có bài đọc được
+t-8feeabc5 = không có bài đọc được
+
+# pt: álbum fora da coleção
+# tr: album ngoài bộ sưu tập
+t-1a1bc7a6 = album ngoài bộ sưu tập
+
 # pt: Nada para desfazer
 # tr: Không có gì để hoàn tác
 t-014be083 = Không có gì để hoàn tác
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } bài hát
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} lượt phát; bài hát không có trên điện thoại này
 t-e56faaea = { $n } lượt phát; bài hát không có trên điện thoại này
+
+# pt: chave do PC inválida
+# tr: khóa máy tính không hợp lệ
+t-8ed9ff21 = khóa máy tính không hợp lệ
+
+# pt: sem contato com o PC
+# tr: không liên lạc được với máy tính
+t-7c54a3cb = không liên lạc được với máy tính
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: thiết bị này chưa ghép đôi với máy tính nào
+t-1f8def68 = thiết bị này chưa ghép đôi với máy tính nào
+
+# pt: link de pareamento inválido
+# tr: liên kết ghép đôi không hợp lệ
+t-eb74a75f = liên kết ghép đôi không hợp lệ
+
+# pt: disco do aparelho
+# tr: bộ nhớ thiết bị
+t-bbd42480 = bộ nhớ thiết bị
+
+# pt: o arquivo mudou no PC
+# tr: tệp đã thay đổi trên máy tính
+t-a24e2bbf = tệp đã thay đổi trên máy tính
+
+# pt: o hash não confere
+# tr: hash không khớp
+t-550d0873 = hash không khớp
+
+# pt: transferência caiu
+# tr: truyền bị ngắt
+t-1cb2f3e0 = truyền bị ngắt
+
+# pt: transferência incompleta
+# tr: truyền chưa xong
+t-e18b8486 = truyền chưa xong
+
+# pt: ID da fila inválido
+# tr: ID hàng đợi không hợp lệ
+t-2f9a9a3a = ID hàng đợi không hợp lệ
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: thiết bị lạ: hãy ghép đôi bằng mã QR của máy tính
+t-b3495956 = thiết bị lạ: hãy ghép đôi bằng mã QR của máy tính
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: tệp nằm ngoài những gì gửi tới thiết bị này
+t-3f376ee3 = tệp nằm ngoài những gì gửi tới thiết bị này
+
+# pt: chamadas demais; espere um pouco
+# tr: quá nhiều lệnh gọi; chờ một chút
+t-b7119195 = quá nhiều lệnh gọi; chờ một chút
+
+# pt: código de pareamento errado ou vencido
+# tr: mã ghép đôi sai hoặc đã hết hạn
+t-15a4a3af = mã ghép đôi sai hoặc đã hết hạn
+
+# pt: esta operação não entra na fila sem rede
+# tr: thao tác này không thể xếp hàng khi không có mạng
+t-a6d353fd = thao tác này không thể xếp hàng khi không có mạng
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: thiết bị này đã bị thu hồi trên máy tính; hãy ghép đôi lại
+t-3414131b = thiết bị này đã bị thu hồi trên máy tính; hãy ghép đôi lại
+
+# pt: falta permitir este aparelho no PC
+# tr: vẫn cần cho phép thiết bị này trên máy tính
+t-799b680e = vẫn cần cho phép thiết bị này trên máy tính
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: máy tính chưa cấp quyền này cho thiết bị này
+t-03226301 = máy tính chưa cấp quyền này cho thiết bị này
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: tệp đã thay đổi trên máy tính; hãy yêu cầu lại manifest
+t-71fc7bae = tệp đã thay đổi trên máy tính; hãy yêu cầu lại manifest
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: ghép đôi thiết bị đang tắt trên máy tính
+t-64a130ae = ghép đôi thiết bị đang tắt trên máy tính
+
+# pt: pareamento desligado
+# tr: ghép đôi đang tắt
+t-a5c6c019 = ghép đôi đang tắt
+
+# pt: pedido da fila com mais de 14 dias
+# tr: yêu cầu trong hàng đợi đã quá 14 ngày
+t-129e17df = yêu cầu trong hàng đợi đã quá 14 ngày
+
+# pt: só no próprio PC
+# tr: chỉ trên chính máy tính
+t-bdd09d5c = chỉ trên chính máy tính
+
+# pt: tentativas demais; espere alguns minutos
+# tr: quá nhiều lần thử; chờ vài phút
+t-3596dbcb = quá nhiều lần thử; chờ vài phút
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Không tạo được danh sách Yêu thích: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Tất cả
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
-
-# pt: a esteira não respondeu
-# tr: pipeline không phản hồi
-t-6dfa93ef = pipeline không phản hồi
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: Đã yêu cầu “{titulo}”: pipeline tìm và tải về

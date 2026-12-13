@@ -229,6 +229,10 @@ t-0b276fe2 = Receiving all of { $album } from the PC ({ $n })
 # tr: No connection: it goes when the PC is back
 t-02016940 = No connection: it goes when the PC is back
 
+# pt: o PC não respondeu
+# tr: the PC didn't answer
+t-6275f37f = the PC didn't answer
+
 # pt: {album} não está na coleção do PC
 # tr: {album} is not in the PC's collection
 t-ee71234a = { $album } is not in the PC's collection
@@ -308,6 +312,42 @@ t-d098505c = Paired. Now allow this phone on the PC.
 # pt: Tocando
 # tr: Playing
 t-d16db10b = Playing
+
+# pt: O PC está montando a lista…
+# tr: The PC is building the list…
+t-49ad99a7 = The PC is building the list…
+
+# pt: Recebendo música do PC
+# tr: Receiving music from the PC
+t-d30f9840 = Receiving music from the PC
+
+# pt: Receber do PC
+# tr: Receive from PC
+t-271e974b = Receive from PC
+
+# pt: falta menos de 1 min
+# tr: less than 1 min left
+t-a54ee4a3 = less than 1 min left
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} h {m} min left
+t-119d6d3d = ~{ $h } h { $m } min left
+
+# pt: faltam ~{n} min
+# tr: ~{n} min left
+t-46b02404 = ~{ $n } min left
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} of {total} files
+t-e2ea0ffe = { $feitos } of { $total } files
+
+# pt: {feito} de {total}
+# tr: {feito} of {total}
+t-338273ed = { $feito } of { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} of {total}
+t-7f7c2630 = album { $n } of { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Couldn't play this track ({e})
@@ -1489,6 +1529,10 @@ t-f9fa6292 = On the PC, open Devices and allow “{ $v }”. This screen updates
 # tr: On the PC: Devices → Pair a phone. Then:
 t-0031a245 = On the PC: Devices → Pair a phone. Then:
 
+# pt: Não deu para receber: {motivo}
+# tr: Couldn't receive: {motivo}
+t-75d21cec = Couldn't receive: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: The PC is off or offline. Requests made now go into the queue and are sent when it's back.
 t-2db648dd = The PC is off or offline. Requests made now go into the queue and are sent when it's back.
@@ -1533,9 +1577,9 @@ t-915ea927 = Request music
 # tr: Next on the PC
 t-759bb7d0 = Next on the PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Receiving {arquivosFeitos} of {arquivos}
-t-d17eef67 = Receiving { $arquivosFeitos } of { $arquivos }
+# pt: Recebendo
+# tr: Receiving
+t-c6ac91f0 = Receiving
 
 # pt: Receber a música do PC
 # tr: Receive music from the PC
@@ -1561,6 +1605,10 @@ t-05a79849 = Wi-Fi only
 # tr: Lossless only
 t-777900bc = Lossless only
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: It tries again on its own shortly.
+t-c6c17d6d = It tries again on its own shortly.
+
 # pt: Tocando no PC
 # tr: Playing on the PC
 t-bdf59c3f = Playing on the PC
@@ -1573,6 +1621,10 @@ t-e1e4c340 = new file
 # tr: new files
 t-86dce790 = new files
 
+# pt: e mais {n}
+# tr: and {n} more
+t-c82df446 = and { $n } more
+
 # pt: erro
 # tr: error
 t-356a7279 = error
@@ -1581,6 +1633,18 @@ t-356a7279 = error
 # tr: errors
 t-209185be = errors
 
+# pt: há {n} dias
+# tr: {n} days ago
+t-0fa6a336 = { $n } days ago
+
+# pt: há {n} h
+# tr: {n} h ago
+t-eb5cef13 = { $n } h ago
+
+# pt: há {n} min
+# tr: {n} min ago
+t-8786ad03 = { $n } min ago
+
 # pt: tudo em dia
 # tr: all up to date
 t-e4cfeb2d = all up to date
@@ -1588,6 +1652,10 @@ t-e4cfeb2d = all up to date
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} request(s) waiting for the PC to come back
 t-c2142074 = { $naFila } request(s) waiting for the PC to come back
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} request(s) queued: {motivo}. It will retry on its own.
+t-b9254fb1 = { $naFila } request(s) queued: { $motivo }. It will retry on its own.
 
 # pt: Última sincronização: {novo}
 # tr: Last sync: {novo}
@@ -1900,10 +1968,6 @@ t-10c3b516 = and { $v } more on the PC
 # pt: hoje {h}
 # tr: today {h}
 t-89e7e37f = today { $h }
-
-# pt: há {n} min
-# tr: {n} min ago
-t-8786ad03 = { $n } min ago
 
 # pt: ontem
 # tr: yesterday
@@ -2749,6 +2813,82 @@ t-a644312c = now signs in on its own at startup
 # tr: no account set up; sign in under Soulseek › Account
 t-dcf833a7 = no account set up; sign in under Soulseek › Account
 
+# pt: a esteira está desligada no PC
+# tr: the pipeline is off on the PC
+t-fa25152b = the pipeline is off on the PC
+
+# pt: a esteira não respondeu
+# tr: the pipeline didn't respond
+t-6dfa93ef = the pipeline didn't respond
+
+# pt: a esteira não tem coleção escolhida
+# tr: the pipeline has no collection chosen
+t-b83167b6 = the pipeline has no collection chosen
+
+# pt: apagar exige confirmar
+# tr: deleting needs confirmation
+t-d00f1718 = deleting needs confirmation
+
+# pt: busca vazia
+# tr: empty search
+t-408bfe12 = empty search
+
+# pt: buscas demais nesta hora
+# tr: too many searches this hour
+t-0c7366f2 = too many searches this hour
+
+# pt: caminho inválido
+# tr: invalid path
+t-31b8bde7 = invalid path
+
+# pt: candidato não encontrado
+# tr: candidate not found
+t-509afa68 = candidate not found
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: idempotency key must be 8 to 80 characters
+t-c888a78a = idempotency key must be 8 to 80 characters
+
+# pt: escolha
+# tr: choice
+t-83bc6c6a = choice
+
+# pt: estatísticas: só a versão 1
+# tr: stats: only version 1
+t-7567023b = stats: only version 1
+
+# pt: falta a consulta ou o candidato
+# tr: missing the query or the candidate
+t-972bf71f = missing the query or the candidate
+
+# pt: faltam as playlists
+# tr: the playlists are missing
+t-70b28579 = the playlists are missing
+
+# pt: não por aqui
+# tr: not this way
+t-d8f6db27 = not this way
+
+# pt: o PC está sem janela: nada para controlar
+# tr: the PC has no window: nothing to control
+t-5cc3a975 = the PC has no window: nothing to control
+
+# pt: o PC não está conectado ao Soulseek
+# tr: the PC is not connected to Soulseek
+t-3691cb99 = the PC is not connected to Soulseek
+
+# pt: pedido não encontrado
+# tr: request not found
+t-11904fa0 = request not found
+
+# pt: sem faixas legíveis
+# tr: no readable tracks
+t-8feeabc5 = no readable tracks
+
+# pt: álbum fora da coleção
+# tr: album not in the collection
+t-1a1bc7a6 = album not in the collection
+
 # pt: Nada para desfazer
 # tr: Nothing to undo
 t-014be083 = Nothing to undo
@@ -2788,6 +2928,102 @@ t-f1fd9bb2 = { $n } tracks
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} plays; the track isn't on this phone
 t-e56faaea = { $n } plays; the track isn't on this phone
+
+# pt: chave do PC inválida
+# tr: invalid PC key
+t-8ed9ff21 = invalid PC key
+
+# pt: sem contato com o PC
+# tr: no contact with the PC
+t-7c54a3cb = no contact with the PC
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: this device hasn't paired with a PC yet
+t-1f8def68 = this device hasn't paired with a PC yet
+
+# pt: link de pareamento inválido
+# tr: invalid pairing link
+t-eb74a75f = invalid pairing link
+
+# pt: disco do aparelho
+# tr: device storage
+t-bbd42480 = device storage
+
+# pt: o arquivo mudou no PC
+# tr: the file changed on the PC
+t-a24e2bbf = the file changed on the PC
+
+# pt: o hash não confere
+# tr: the hash doesn't match
+t-550d0873 = the hash doesn't match
+
+# pt: transferência caiu
+# tr: transfer dropped
+t-1cb2f3e0 = transfer dropped
+
+# pt: transferência incompleta
+# tr: transfer incomplete
+t-e18b8486 = transfer incomplete
+
+# pt: ID da fila inválido
+# tr: invalid queue ID
+t-2f9a9a3a = invalid queue ID
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: unknown device: pair using the PC's QR code
+t-b3495956 = unknown device: pair using the PC's QR code
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: file outside what goes to this device
+t-3f376ee3 = file outside what goes to this device
+
+# pt: chamadas demais; espere um pouco
+# tr: too many calls; wait a moment
+t-b7119195 = too many calls; wait a moment
+
+# pt: código de pareamento errado ou vencido
+# tr: wrong or expired pairing code
+t-15a4a3af = wrong or expired pairing code
+
+# pt: esta operação não entra na fila sem rede
+# tr: this operation can't be queued without a network
+t-a6d353fd = this operation can't be queued without a network
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: this device was revoked on the PC; pair again
+t-3414131b = this device was revoked on the PC; pair again
+
+# pt: falta permitir este aparelho no PC
+# tr: this device still needs to be allowed on the PC
+t-799b680e = this device still needs to be allowed on the PC
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: the PC hasn't given this device that permission
+t-03226301 = the PC hasn't given this device that permission
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: the file changed on the PC; ask for the manifest again
+t-71fc7bae = the file changed on the PC; ask for the manifest again
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: device pairing is off on the PC
+t-64a130ae = device pairing is off on the PC
+
+# pt: pareamento desligado
+# tr: pairing off
+t-a5c6c019 = pairing off
+
+# pt: pedido da fila com mais de 14 dias
+# tr: queued request older than 14 days
+t-129e17df = queued request older than 14 days
+
+# pt: só no próprio PC
+# tr: only on the PC itself
+t-bdd09d5c = only on the PC itself
+
+# pt: tentativas demais; espere alguns minutos
+# tr: too many attempts; wait a few minutes
+t-3596dbcb = too many attempts; wait a few minutes
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Couldn't create the Loved list: {e}
@@ -4172,10 +4408,6 @@ t-f5e31faa = All
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Goes to the wishlist: the pipeline tries again every now and then
 t-f6679fc1 = Goes to the wishlist: the pipeline tries again every now and then
-
-# pt: a esteira não respondeu
-# tr: the pipeline didn't respond
-t-6dfa93ef = the pipeline didn't respond
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” requested: the pipeline searches and downloads it

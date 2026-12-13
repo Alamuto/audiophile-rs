@@ -232,6 +232,10 @@ t-0b276fe2 = Přijímám celé { $album } z PC ({ $n })
 # tr: Bez připojení: odešle se, až bude PC zpět
 t-02016940 = Bez připojení: odešle se, až bude PC zpět
 
+# pt: o PC não respondeu
+# tr: počítač neodpověděl
+t-6275f37f = počítač neodpověděl
+
 # pt: {album} não está na coleção do PC
 # tr: {album} není ve sbírce PC
 t-ee71234a = { $album } není ve sbírce PC
@@ -311,6 +315,42 @@ t-d098505c = Spárováno. Nyní povolte tento telefon v PC.
 # pt: Tocando
 # tr: Hraje
 t-d16db10b = Hraje
+
+# pt: O PC está montando a lista…
+# tr: Počítač sestavuje seznam…
+t-49ad99a7 = Počítač sestavuje seznam…
+
+# pt: Recebendo música do PC
+# tr: Přijímání hudby z počítače
+t-d30f9840 = Přijímání hudby z počítače
+
+# pt: Receber do PC
+# tr: Přijímat z počítače
+t-271e974b = Přijímat z počítače
+
+# pt: falta menos de 1 min
+# tr: zbývá méně než 1 min
+t-a54ee4a3 = zbývá méně než 1 min
+
+# pt: faltam ~{h} h {m} min
+# tr: zbývá ~{h} h {m} min
+t-119d6d3d = zbývá ~{ $h } h { $m } min
+
+# pt: faltam ~{n} min
+# tr: zbývá ~{n} min
+t-46b02404 = zbývá ~{ $n } min
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} z {total} souborů
+t-e2ea0ffe = { $feitos } z { $total } souborů
+
+# pt: {feito} de {total}
+# tr: {feito} z {total}
+t-338273ed = { $feito } z { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} z {total}
+t-7f7c2630 = album { $n } z { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Tuto skladbu se nepodařilo přehrát ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = V PC otevřete Zařízení a povolte „{ $v }“. Tato obrazovka s
 # tr: V PC: Zařízení → Spárovat telefon. Potom:
 t-0031a245 = V PC: Zařízení → Spárovat telefon. Potom:
 
+# pt: Não deu para receber: {motivo}
+# tr: Nepodařilo se přijmout: {motivo}
+t-75d21cec = Nepodařilo se přijmout: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC je vypnuté nebo offline. Požadavky odeslané teď se zařadí do fronty a odešlou se, až bude PC zpět.
 t-2db648dd = PC je vypnuté nebo offline. Požadavky odeslané teď se zařadí do fronty a odešlou se, až bude PC zpět.
@@ -1536,9 +1580,9 @@ t-915ea927 = Požádat o hudbu
 # tr: Další v PC
 t-759bb7d0 = Další v PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Přijímá se {arquivosFeitos} z {arquivos}
-t-d17eef67 = Přijímá se { $arquivosFeitos } z { $arquivos }
+# pt: Recebendo
+# tr: Přijímání
+t-c6ac91f0 = Přijímání
 
 # pt: Receber a música do PC
 # tr: Přijímat hudbu z PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Jen přes Wi-Fi
 # tr: Jen bezztrátové
 t-777900bc = Jen bezztrátové
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Brzy to zkusí znovu sám.
+t-c6c17d6d = Brzy to zkusí znovu sám.
+
 # pt: Tocando no PC
 # tr: Hraje v PC
 t-bdf59c3f = Hraje v PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = nový soubor
 # tr: nových souborů
 t-86dce790 = nových souborů
 
+# pt: e mais {n}
+# tr: a {n} dalších
+t-c82df446 = a { $n } dalších
+
 # pt: erro
 # tr: chyba
 t-356a7279 = chyba
@@ -1584,6 +1636,18 @@ t-356a7279 = chyba
 # tr: chyb
 t-209185be = chyb
 
+# pt: há {n} dias
+# tr: před {n} dny
+t-0fa6a336 = před { $n } dny
+
+# pt: há {n} h
+# tr: před {n} h
+t-eb5cef13 = před { $n } h
+
+# pt: há {n} min
+# tr: před {n} min
+t-8786ad03 = před { $n } min
+
 # pt: tudo em dia
 # tr: vše aktuální
 t-e4cfeb2d = vše aktuální
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = vše aktuální
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: Požadavků čekajících na návrat PC: {naFila}
 t-c2142074 = Požadavků čekajících na návrat PC: { $naFila }
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} požadavků ve frontě: {motivo}. Zkusí to znovu samo.
+t-b9254fb1 = { $naFila } požadavků ve frontě: { $motivo }. Zkusí to znovu samo.
 
 # pt: Última sincronização: {novo}
 # tr: Poslední synchronizace: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = a dalších { $v } v PC
 # pt: hoje {h}
 # tr: dnes {h}
 t-89e7e37f = dnes { $h }
-
-# pt: há {n} min
-# tr: před {n} min
-t-8786ad03 = před { $n } min
 
 # pt: ontem
 # tr: včera
@@ -2752,6 +2816,82 @@ t-a644312c = nově se při spuštění přihlašuje sám
 # tr: není nastaven žádný účet; přihlaste se v Soulseek › Účet
 t-dcf833a7 = není nastaven žádný účet; přihlaste se v Soulseek › Účet
 
+# pt: a esteira está desligada no PC
+# tr: pipeline je na PC vypnutá
+t-fa25152b = pipeline je na PC vypnutá
+
+# pt: a esteira não respondeu
+# tr: pipeline neodpověděla
+t-6dfa93ef = pipeline neodpověděla
+
+# pt: a esteira não tem coleção escolhida
+# tr: pipeline nemá vybranou sbírku
+t-b83167b6 = pipeline nemá vybranou sbírku
+
+# pt: apagar exige confirmar
+# tr: smazání vyžaduje potvrzení
+t-d00f1718 = smazání vyžaduje potvrzení
+
+# pt: busca vazia
+# tr: prázdné hledání
+t-408bfe12 = prázdné hledání
+
+# pt: buscas demais nesta hora
+# tr: příliš mnoho hledání za tuto hodinu
+t-0c7366f2 = příliš mnoho hledání za tuto hodinu
+
+# pt: caminho inválido
+# tr: neplatná cesta
+t-31b8bde7 = neplatná cesta
+
+# pt: candidato não encontrado
+# tr: kandidát nenalezen
+t-509afa68 = kandidát nenalezen
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: klíč idempotence musí mít 8 až 80 znaků
+t-c888a78a = klíč idempotence musí mít 8 až 80 znaků
+
+# pt: escolha
+# tr: volba
+t-83bc6c6a = volba
+
+# pt: estatísticas: só a versão 1
+# tr: statistiky: jen verze 1
+t-7567023b = statistiky: jen verze 1
+
+# pt: falta a consulta ou o candidato
+# tr: chybí dotaz nebo kandidát
+t-972bf71f = chybí dotaz nebo kandidát
+
+# pt: faltam as playlists
+# tr: chybí playlisty
+t-70b28579 = chybí playlisty
+
+# pt: não por aqui
+# tr: tudy ne
+t-d8f6db27 = tudy ne
+
+# pt: o PC está sem janela: nada para controlar
+# tr: PC nemá okno: není co ovládat
+t-5cc3a975 = PC nemá okno: není co ovládat
+
+# pt: o PC não está conectado ao Soulseek
+# tr: PC není připojen k Soulseeku
+t-3691cb99 = PC není připojen k Soulseeku
+
+# pt: pedido não encontrado
+# tr: požadavek nenalezen
+t-11904fa0 = požadavek nenalezen
+
+# pt: sem faixas legíveis
+# tr: žádné čitelné skladby
+t-8feeabc5 = žádné čitelné skladby
+
+# pt: álbum fora da coleção
+# tr: album mimo sbírku
+t-1a1bc7a6 = album mimo sbírku
+
 # pt: Nada para desfazer
 # tr: Není co vracet
 t-014be083 = Není co vracet
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = skladeb: { $n }
 # pt: {n} tocadas; a música não está neste celular
 # tr: přehrání: {n}; skladba není v tomto telefonu
 t-e56faaea = přehrání: { $n }; skladba není v tomto telefonu
+
+# pt: chave do PC inválida
+# tr: neplatný klíč PC
+t-8ed9ff21 = neplatný klíč PC
+
+# pt: sem contato com o PC
+# tr: žádné spojení s PC
+t-7c54a3cb = žádné spojení s PC
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: toto zařízení ještě není spárované s PC
+t-1f8def68 = toto zařízení ještě není spárované s PC
+
+# pt: link de pareamento inválido
+# tr: neplatný odkaz pro párování
+t-eb74a75f = neplatný odkaz pro párování
+
+# pt: disco do aparelho
+# tr: úložiště zařízení
+t-bbd42480 = úložiště zařízení
+
+# pt: o arquivo mudou no PC
+# tr: soubor se na PC změnil
+t-a24e2bbf = soubor se na PC změnil
+
+# pt: o hash não confere
+# tr: hash nesouhlasí
+t-550d0873 = hash nesouhlasí
+
+# pt: transferência caiu
+# tr: přenos se přerušil
+t-1cb2f3e0 = přenos se přerušil
+
+# pt: transferência incompleta
+# tr: přenos je neúplný
+t-e18b8486 = přenos je neúplný
+
+# pt: ID da fila inválido
+# tr: neplatné ID fronty
+t-2f9a9a3a = neplatné ID fronty
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: neznámé zařízení: spárujte přes QR kód z PC
+t-b3495956 = neznámé zařízení: spárujte přes QR kód z PC
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: soubor mimo to, co jde do tohoto zařízení
+t-3f376ee3 = soubor mimo to, co jde do tohoto zařízení
+
+# pt: chamadas demais; espere um pouco
+# tr: příliš mnoho volání; chvíli počkejte
+t-b7119195 = příliš mnoho volání; chvíli počkejte
+
+# pt: código de pareamento errado ou vencido
+# tr: špatný nebo prošlý párovací kód
+t-15a4a3af = špatný nebo prošlý párovací kód
+
+# pt: esta operação não entra na fila sem rede
+# tr: tuto operaci nelze bez sítě zařadit do fronty
+t-a6d353fd = tuto operaci nelze bez sítě zařadit do fronty
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: toto zařízení bylo na PC odvoláno; spárujte znovu
+t-3414131b = toto zařízení bylo na PC odvoláno; spárujte znovu
+
+# pt: falta permitir este aparelho no PC
+# tr: toto zařízení je ještě potřeba na PC povolit
+t-799b680e = toto zařízení je ještě potřeba na PC povolit
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: PC tomuto zařízení toto oprávnění nedal
+t-03226301 = PC tomuto zařízení toto oprávnění nedal
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: soubor se na PC změnil; vyžádejte si manifest znovu
+t-71fc7bae = soubor se na PC změnil; vyžádejte si manifest znovu
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: párování zařízení je na PC vypnuté
+t-64a130ae = párování zařízení je na PC vypnuté
+
+# pt: pareamento desligado
+# tr: párování vypnuto
+t-a5c6c019 = párování vypnuto
+
+# pt: pedido da fila com mais de 14 dias
+# tr: požadavek ve frontě starší než 14 dní
+t-129e17df = požadavek ve frontě starší než 14 dní
+
+# pt: só no próprio PC
+# tr: jen přímo na PC
+t-bdd09d5c = jen přímo na PC
+
+# pt: tentativas demais; espere alguns minutos
+# tr: příliš mnoho pokusů; počkejte pár minut
+t-3596dbcb = příliš mnoho pokusů; počkejte pár minut
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Seznam Oblíbené se nepodařilo vytvořit: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Vše
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Jde do wishlistu: pipeline to čas od času zkusí znovu
 t-f6679fc1 = Jde do wishlistu: pipeline to čas od času zkusí znovu
-
-# pt: a esteira não respondeu
-# tr: pipeline neodpověděla
-t-6dfa93ef = pipeline neodpověděla
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: „{titulo}“ požadováno: pipeline hledá a stahuje

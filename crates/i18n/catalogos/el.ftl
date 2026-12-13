@@ -232,6 +232,10 @@ t-0b276fe2 = Λήψη ολόκληρου του { $album } από τον υπο�
 # tr: Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
 t-02016940 = Χωρίς σύνδεση: θα σταλεί όταν επανέλθει το PC
 
+# pt: o PC não respondeu
+# tr: ο υπολογιστής δεν απάντησε
+t-6275f37f = ο υπολογιστής δεν απάντησε
+
 # pt: {album} não está na coleção do PC
 # tr: Το {album} δεν είναι στη συλλογή του υπολογιστή
 t-ee71234a = Το { $album } δεν είναι στη συλλογή του υπολογιστή
@@ -311,6 +315,42 @@ t-d098505c = Η σύζευξη έγινε. Τώρα επιτρέψτε αυτό 
 # pt: Tocando
 # tr: Παίζει
 t-d16db10b = Παίζει
+
+# pt: O PC está montando a lista…
+# tr: Ο υπολογιστής ετοιμάζει τη λίστα…
+t-49ad99a7 = Ο υπολογιστής ετοιμάζει τη λίστα…
+
+# pt: Recebendo música do PC
+# tr: Λήψη μουσικής από τον υπολογιστή
+t-d30f9840 = Λήψη μουσικής από τον υπολογιστή
+
+# pt: Receber do PC
+# tr: Λήψη από τον υπολογιστή
+t-271e974b = Λήψη από τον υπολογιστή
+
+# pt: falta menos de 1 min
+# tr: απομένει λιγότερο από 1 λεπτό
+t-a54ee4a3 = απομένει λιγότερο από 1 λεπτό
+
+# pt: faltam ~{h} h {m} min
+# tr: απομένουν ~{h} ώ {m} λεπ.
+t-119d6d3d = απομένουν ~{ $h } ώ { $m } λεπ.
+
+# pt: faltam ~{n} min
+# tr: απομένουν ~{n} λεπ.
+t-46b02404 = απομένουν ~{ $n } λεπ.
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} από {total} αρχεία
+t-e2ea0ffe = { $feitos } από { $total } αρχεία
+
+# pt: {feito} de {total}
+# tr: {feito} από {total}
+t-338273ed = { $feito } από { $total }
+
+# pt: álbum {n} de {total}
+# tr: άλμπουμ {n} από {total}
+t-7f7c2630 = άλμπουμ { $n } από { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Στο PC, ανοίξτε το Συσκευές και επιτρέ
 # tr: Στο PC: Συσκευές → Σύζευξη κινητού. Μετά:
 t-0031a245 = Στο PC: Συσκευές → Σύζευξη κινητού. Μετά:
 
+# pt: Não deu para receber: {motivo}
+# tr: Δεν ήταν δυνατή η λήψη: {motivo}
+t-75d21cec = Δεν ήταν δυνατή η λήψη: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Το PC είναι απενεργοποιημένο ή εκτός σύνδεσης. Τα αιτήματα που κάνετε τώρα μπαίνουν στην ουρά και στέλνονται όταν επανέλθει.
 t-2db648dd = Το PC είναι απενεργοποιημένο ή εκτός σύνδεσης. Τα αιτήματα που κάνετε τώρα μπαίνουν στην ουρά και στέλνονται όταν επανέλθει.
@@ -1536,9 +1580,9 @@ t-915ea927 = Ζήτηση μουσικής
 # tr: Επόμενο στο PC
 t-759bb7d0 = Επόμενο στο PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Λήψη {arquivosFeitos} από {arquivos}
-t-d17eef67 = Λήψη { $arquivosFeitos } από { $arquivos }
+# pt: Recebendo
+# tr: Λήψη
+t-c6ac91f0 = Λήψη
 
 # pt: Receber a música do PC
 # tr: Λήψη μουσικής από το PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Μόνο σε Wi-Fi
 # tr: Μόνο χωρίς απώλειες
 t-777900bc = Μόνο χωρίς απώλειες
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Θα ξαναδοκιμάσει μόνο του σε λίγο.
+t-c6c17d6d = Θα ξαναδοκιμάσει μόνο του σε λίγο.
+
 # pt: Tocando no PC
 # tr: Παίζει στο PC
 t-bdf59c3f = Παίζει στο PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = νέο αρχείο
 # tr: νέα αρχεία
 t-86dce790 = νέα αρχεία
 
+# pt: e mais {n}
+# tr: και {n} ακόμη
+t-c82df446 = και { $n } ακόμη
+
 # pt: erro
 # tr: σφάλμα
 t-356a7279 = σφάλμα
@@ -1584,6 +1636,18 @@ t-356a7279 = σφάλμα
 # tr: σφάλματα
 t-209185be = σφάλματα
 
+# pt: há {n} dias
+# tr: πριν από {n} ημέρες
+t-0fa6a336 = πριν από { $n } ημέρες
+
+# pt: há {n} h
+# tr: πριν από {n} ώ
+t-eb5cef13 = πριν από { $n } ώ
+
+# pt: há {n} min
+# tr: πριν από {n} λεπτά
+t-8786ad03 = πριν από { $n } λεπτά
+
 # pt: tudo em dia
 # tr: όλα ενημερωμένα
 t-e4cfeb2d = όλα ενημερωμένα
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = όλα ενημερωμένα
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} αίτημα(τα) περιμένουν να επανέλθει το PC
 t-c2142074 = { $naFila } αίτημα(τα) περιμένουν να επανέλθει το PC
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} αίτημα(τα) στην ουρά: {motivo}. Θα ξαναδοκιμάσει μόνο του.
+t-b9254fb1 = { $naFila } αίτημα(τα) στην ουρά: { $motivo }. Θα ξαναδοκιμάσει μόνο του.
 
 # pt: Última sincronização: {novo}
 # tr: Τελευταίος συγχρονισμός: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = και { $v } ακόμα στο PC
 # pt: hoje {h}
 # tr: σήμερα {h}
 t-89e7e37f = σήμερα { $h }
-
-# pt: há {n} min
-# tr: πριν από {n} λεπτά
-t-8786ad03 = πριν από { $n } λεπτά
 
 # pt: ontem
 # tr: χθες
@@ -2752,6 +2816,82 @@ t-a644312c = θα συνδέεται πλέον αυτόματα κατά την
 # tr: δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
 t-dcf833a7 = δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
 
+# pt: a esteira está desligada no PC
+# tr: η γραμμή είναι κλειστή στον υπολογιστή
+t-fa25152b = η γραμμή είναι κλειστή στον υπολογιστή
+
+# pt: a esteira não respondeu
+# tr: η γραμμή επεξεργασίας δεν απάντησε
+t-6dfa93ef = η γραμμή επεξεργασίας δεν απάντησε
+
+# pt: a esteira não tem coleção escolhida
+# tr: η γραμμή δεν έχει επιλεγμένη συλλογή
+t-b83167b6 = η γραμμή δεν έχει επιλεγμένη συλλογή
+
+# pt: apagar exige confirmar
+# tr: η διαγραφή θέλει επιβεβαίωση
+t-d00f1718 = η διαγραφή θέλει επιβεβαίωση
+
+# pt: busca vazia
+# tr: κενή αναζήτηση
+t-408bfe12 = κενή αναζήτηση
+
+# pt: buscas demais nesta hora
+# tr: πάρα πολλές αναζητήσεις αυτή την ώρα
+t-0c7366f2 = πάρα πολλές αναζητήσεις αυτή την ώρα
+
+# pt: caminho inválido
+# tr: μη έγκυρη διαδρομή
+t-31b8bde7 = μη έγκυρη διαδρομή
+
+# pt: candidato não encontrado
+# tr: ο υποψήφιος δεν βρέθηκε
+t-509afa68 = ο υποψήφιος δεν βρέθηκε
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: το κλειδί ταυτοδυναμίας πρέπει να έχει 8 έως 80 χαρακτήρες
+t-c888a78a = το κλειδί ταυτοδυναμίας πρέπει να έχει 8 έως 80 χαρακτήρες
+
+# pt: escolha
+# tr: επιλογή
+t-83bc6c6a = επιλογή
+
+# pt: estatísticas: só a versão 1
+# tr: στατιστικά: μόνο η έκδοση 1
+t-7567023b = στατιστικά: μόνο η έκδοση 1
+
+# pt: falta a consulta ou o candidato
+# tr: λείπει το ερώτημα ή ο υποψήφιος
+t-972bf71f = λείπει το ερώτημα ή ο υποψήφιος
+
+# pt: faltam as playlists
+# tr: λείπουν οι λίστες
+t-70b28579 = λείπουν οι λίστες
+
+# pt: não por aqui
+# tr: όχι από εδώ
+t-d8f6db27 = όχι από εδώ
+
+# pt: o PC está sem janela: nada para controlar
+# tr: ο υπολογιστής δεν έχει παράθυρο: τίποτα για έλεγχο
+t-5cc3a975 = ο υπολογιστής δεν έχει παράθυρο: τίποτα για έλεγχο
+
+# pt: o PC não está conectado ao Soulseek
+# tr: ο υπολογιστής δεν είναι συνδεδεμένος στο Soulseek
+t-3691cb99 = ο υπολογιστής δεν είναι συνδεδεμένος στο Soulseek
+
+# pt: pedido não encontrado
+# tr: το αίτημα δεν βρέθηκε
+t-11904fa0 = το αίτημα δεν βρέθηκε
+
+# pt: sem faixas legíveis
+# tr: κανένα αναγνώσιμο κομμάτι
+t-8feeabc5 = κανένα αναγνώσιμο κομμάτι
+
+# pt: álbum fora da coleção
+# tr: άλμπουμ εκτός συλλογής
+t-1a1bc7a6 = άλμπουμ εκτός συλλογής
+
 # pt: Nada para desfazer
 # tr: Δεν υπάρχει τίποτα για αναίρεση
 t-014be083 = Δεν υπάρχει τίποτα για αναίρεση
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } κομμάτια
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} αναπαραγωγές· το κομμάτι δεν είναι σε αυτό το κινητό
 t-e56faaea = { $n } αναπαραγωγές· το κομμάτι δεν είναι σε αυτό το κινητό
+
+# pt: chave do PC inválida
+# tr: μη έγκυρο κλειδί υπολογιστή
+t-8ed9ff21 = μη έγκυρο κλειδί υπολογιστή
+
+# pt: sem contato com o PC
+# tr: καμία επαφή με τον υπολογιστή
+t-7c54a3cb = καμία επαφή με τον υπολογιστή
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: αυτή η συσκευή δεν έχει συζευχθεί ακόμη με υπολογιστή
+t-1f8def68 = αυτή η συσκευή δεν έχει συζευχθεί ακόμη με υπολογιστή
+
+# pt: link de pareamento inválido
+# tr: μη έγκυρος σύνδεσμος σύζευξης
+t-eb74a75f = μη έγκυρος σύνδεσμος σύζευξης
+
+# pt: disco do aparelho
+# tr: χώρος της συσκευής
+t-bbd42480 = χώρος της συσκευής
+
+# pt: o arquivo mudou no PC
+# tr: το αρχείο άλλαξε στον υπολογιστή
+t-a24e2bbf = το αρχείο άλλαξε στον υπολογιστή
+
+# pt: o hash não confere
+# tr: το hash δεν ταιριάζει
+t-550d0873 = το hash δεν ταιριάζει
+
+# pt: transferência caiu
+# tr: η μεταφορά διακόπηκε
+t-1cb2f3e0 = η μεταφορά διακόπηκε
+
+# pt: transferência incompleta
+# tr: η μεταφορά δεν ολοκληρώθηκε
+t-e18b8486 = η μεταφορά δεν ολοκληρώθηκε
+
+# pt: ID da fila inválido
+# tr: μη έγκυρο ID ουράς
+t-2f9a9a3a = μη έγκυρο ID ουράς
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: άγνωστη συσκευή: κάντε σύζευξη με το QR του υπολογιστή
+t-b3495956 = άγνωστη συσκευή: κάντε σύζευξη με το QR του υπολογιστή
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: αρχείο εκτός αυτών που πάνε σε αυτή τη συσκευή
+t-3f376ee3 = αρχείο εκτός αυτών που πάνε σε αυτή τη συσκευή
+
+# pt: chamadas demais; espere um pouco
+# tr: πάρα πολλές κλήσεις· περιμένετε λίγο
+t-b7119195 = πάρα πολλές κλήσεις· περιμένετε λίγο
+
+# pt: código de pareamento errado ou vencido
+# tr: λάθος ή ληγμένος κωδικός σύζευξης
+t-15a4a3af = λάθος ή ληγμένος κωδικός σύζευξης
+
+# pt: esta operação não entra na fila sem rede
+# tr: αυτή η ενέργεια δεν μπαίνει σε ουρά χωρίς δίκτυο
+t-a6d353fd = αυτή η ενέργεια δεν μπαίνει σε ουρά χωρίς δίκτυο
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: αυτή η συσκευή ανακλήθηκε στον υπολογιστή· κάντε ξανά σύζευξη
+t-3414131b = αυτή η συσκευή ανακλήθηκε στον υπολογιστή· κάντε ξανά σύζευξη
+
+# pt: falta permitir este aparelho no PC
+# tr: αυτή η συσκευή πρέπει ακόμη να επιτραπεί στον υπολογιστή
+t-799b680e = αυτή η συσκευή πρέπει ακόμη να επιτραπεί στον υπολογιστή
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: ο υπολογιστής δεν έδωσε αυτή την άδεια σε αυτή τη συσκευή
+t-03226301 = ο υπολογιστής δεν έδωσε αυτή την άδεια σε αυτή τη συσκευή
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: το αρχείο άλλαξε στον υπολογιστή· ζητήστε ξανά το manifest
+t-71fc7bae = το αρχείο άλλαξε στον υπολογιστή· ζητήστε ξανά το manifest
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: η σύζευξη συσκευών είναι κλειστή στον υπολογιστή
+t-64a130ae = η σύζευξη συσκευών είναι κλειστή στον υπολογιστή
+
+# pt: pareamento desligado
+# tr: σύζευξη κλειστή
+t-a5c6c019 = σύζευξη κλειστή
+
+# pt: pedido da fila com mais de 14 dias
+# tr: αίτημα στην ουρά παλαιότερο από 14 ημέρες
+t-129e17df = αίτημα στην ουρά παλαιότερο από 14 ημέρες
+
+# pt: só no próprio PC
+# tr: μόνο στον ίδιο τον υπολογιστή
+t-bdd09d5c = μόνο στον ίδιο τον υπολογιστή
+
+# pt: tentativas demais; espere alguns minutos
+# tr: πάρα πολλές προσπάθειες· περιμένετε λίγα λεπτά
+t-3596dbcb = πάρα πολλές προσπάθειες· περιμένετε λίγα λεπτά
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Δεν ήταν δυνατή η δημιουργία της λίστας Αγαπημένα: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Όλα
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Πηγαίνει στη wishlist: η γραμμή επεξεργασίας ξαναδοκιμάζει κάθε τόσο
 t-f6679fc1 = Πηγαίνει στη wishlist: η γραμμή επεξεργασίας ξαναδοκιμάζει κάθε τόσο
-
-# pt: a esteira não respondeu
-# tr: η γραμμή επεξεργασίας δεν απάντησε
-t-6dfa93ef = η γραμμή επεξεργασίας δεν απάντησε
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: Ζητήθηκε το «{titulo}»: η γραμμή επεξεργασίας ψάχνει και κατεβάζει

@@ -232,6 +232,10 @@ t-0b276fe2 = دریافت کامل { $album } از رایانه ({ $n })
 # tr: بدون اتصال: وقتی کامپیوتر برگردد ارسال می‌شود
 t-02016940 = بدون اتصال: وقتی کامپیوتر برگردد ارسال می‌شود
 
+# pt: o PC não respondeu
+# tr: رایانه پاسخ نداد
+t-6275f37f = رایانه پاسخ نداد
+
 # pt: {album} não está na coleção do PC
 # tr: {album} در مجموعهٔ رایانه نیست
 t-ee71234a = { $album } در مجموعهٔ رایانه نیست
@@ -311,6 +315,42 @@ t-d098505c = جفت شد. حالا این گوشی را روی کامپیوتر 
 # pt: Tocando
 # tr: در حال پخش
 t-d16db10b = در حال پخش
+
+# pt: O PC está montando a lista…
+# tr: رایانه در حال آماده‌کردن فهرست است…
+t-49ad99a7 = رایانه در حال آماده‌کردن فهرست است…
+
+# pt: Recebendo música do PC
+# tr: دریافت موسیقی از رایانه
+t-d30f9840 = دریافت موسیقی از رایانه
+
+# pt: Receber do PC
+# tr: دریافت از رایانه
+t-271e974b = دریافت از رایانه
+
+# pt: falta menos de 1 min
+# tr: کمتر از ۱ دقیقه مانده
+t-a54ee4a3 = کمتر از ۱ دقیقه مانده
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} ساعت و {m} دقیقه مانده
+t-119d6d3d = ~{ $h } ساعت و { $m } دقیقه مانده
+
+# pt: faltam ~{n} min
+# tr: ~{n} دقیقه مانده
+t-46b02404 = ~{ $n } دقیقه مانده
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} از {total} فایل
+t-e2ea0ffe = { $feitos } از { $total } فایل
+
+# pt: {feito} de {total}
+# tr: {feito} از {total}
+t-338273ed = { $feito } از { $total }
+
+# pt: álbum {n} de {total}
+# tr: آلبوم {n} از {total}
+t-7f7c2630 = آلبوم { $n } از { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: این آهنگ پخش نشد ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = روی کامپیوتر، دستگاه‌ها را باز کنید 
 # tr: روی کامپیوتر: دستگاه‌ها ← جفت کردن یک گوشی. سپس:
 t-0031a245 = روی کامپیوتر: دستگاه‌ها ← جفت کردن یک گوشی. سپس:
 
+# pt: Não deu para receber: {motivo}
+# tr: دریافت نشد: {motivo}
+t-75d21cec = دریافت نشد: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: کامپیوتر خاموش یا آفلاین است. درخواست‌های حالا در صف می‌روند و وقتی برگردد ارسال می‌شوند.
 t-2db648dd = کامپیوتر خاموش یا آفلاین است. درخواست‌های حالا در صف می‌روند و وقتی برگردد ارسال می‌شوند.
@@ -1536,9 +1580,9 @@ t-915ea927 = درخواست موسیقی
 # tr: بعدی روی کامپیوتر
 t-759bb7d0 = بعدی روی کامپیوتر
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: در حال دریافت {arquivosFeitos} از {arquivos}
-t-d17eef67 = در حال دریافت { $arquivosFeitos } از { $arquivos }
+# pt: Recebendo
+# tr: در حال دریافت
+t-c6ac91f0 = در حال دریافت
 
 # pt: Receber a música do PC
 # tr: دریافت موسیقی از کامپیوتر
@@ -1564,6 +1608,10 @@ t-05a79849 = فقط با Wi-Fi
 # tr: فقط بدون افت کیفیت
 t-777900bc = فقط بدون افت کیفیت
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: کمی بعد خودش دوباره تلاش می‌کند.
+t-c6c17d6d = کمی بعد خودش دوباره تلاش می‌کند.
+
 # pt: Tocando no PC
 # tr: در حال پخش روی کامپیوتر
 t-bdf59c3f = در حال پخش روی کامپیوتر
@@ -1576,6 +1624,10 @@ t-e1e4c340 = فایل جدید
 # tr: فایل جدید
 t-86dce790 = فایل جدید
 
+# pt: e mais {n}
+# tr: و {n} مورد دیگر
+t-c82df446 = و { $n } مورد دیگر
+
 # pt: erro
 # tr: خطا
 t-356a7279 = خطا
@@ -1584,6 +1636,18 @@ t-356a7279 = خطا
 # tr: خطا
 t-209185be = خطا
 
+# pt: há {n} dias
+# tr: {n} روز پیش
+t-0fa6a336 = { $n } روز پیش
+
+# pt: há {n} h
+# tr: {n} ساعت پیش
+t-eb5cef13 = { $n } ساعت پیش
+
+# pt: há {n} min
+# tr: {n} دقیقه پیش
+t-8786ad03 = { $n } دقیقه پیش
+
 # pt: tudo em dia
 # tr: همه چیز به‌روز است
 t-e4cfeb2d = همه چیز به‌روز است
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = همه چیز به‌روز است
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} درخواست در انتظار بازگشت کامپیوتر
 t-c2142074 = { $naFila } درخواست در انتظار بازگشت کامپیوتر
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} درخواست در صف: {motivo}. خودش دوباره تلاش می‌کند.
+t-b9254fb1 = { $naFila } درخواست در صف: { $motivo }. خودش دوباره تلاش می‌کند.
 
 # pt: Última sincronização: {novo}
 # tr: آخرین همگام‌سازی: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = و { $v } مورد دیگر روی کامپیوتر
 # pt: hoje {h}
 # tr: امروز {h}
 t-89e7e37f = امروز { $h }
-
-# pt: há {n} min
-# tr: {n} دقیقه پیش
-t-8786ad03 = { $n } دقیقه پیش
 
 # pt: ontem
 # tr: دیروز
@@ -2752,6 +2816,82 @@ t-a644312c = از این پس هنگام باز شدن خودکار وارد م�
 # tr: حسابی تنظیم نشده؛ در Soulseek › حساب وارد شوید
 t-dcf833a7 = حسابی تنظیم نشده؛ در Soulseek › حساب وارد شوید
 
+# pt: a esteira está desligada no PC
+# tr: خط پردازش روی رایانه خاموش است
+t-fa25152b = خط پردازش روی رایانه خاموش است
+
+# pt: a esteira não respondeu
+# tr: خط پردازش پاسخ نداد
+t-6dfa93ef = خط پردازش پاسخ نداد
+
+# pt: a esteira não tem coleção escolhida
+# tr: خط پردازش مجموعه‌ای انتخاب نکرده است
+t-b83167b6 = خط پردازش مجموعه‌ای انتخاب نکرده است
+
+# pt: apagar exige confirmar
+# tr: حذف نیاز به تأیید دارد
+t-d00f1718 = حذف نیاز به تأیید دارد
+
+# pt: busca vazia
+# tr: جستجوی خالی
+t-408bfe12 = جستجوی خالی
+
+# pt: buscas demais nesta hora
+# tr: جستجوهای زیادی در این ساعت
+t-0c7366f2 = جستجوهای زیادی در این ساعت
+
+# pt: caminho inválido
+# tr: مسیر نامعتبر
+t-31b8bde7 = مسیر نامعتبر
+
+# pt: candidato não encontrado
+# tr: نامزد پیدا نشد
+t-509afa68 = نامزد پیدا نشد
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: کلید یکتایی باید ۸ تا ۸۰ نویسه باشد
+t-c888a78a = کلید یکتایی باید ۸ تا ۸۰ نویسه باشد
+
+# pt: escolha
+# tr: انتخاب
+t-83bc6c6a = انتخاب
+
+# pt: estatísticas: só a versão 1
+# tr: آمار: فقط نسخهٔ ۱
+t-7567023b = آمار: فقط نسخهٔ ۱
+
+# pt: falta a consulta ou o candidato
+# tr: پرس‌وجو یا نامزد کم است
+t-972bf71f = پرس‌وجو یا نامزد کم است
+
+# pt: faltam as playlists
+# tr: فهرست‌های پخش کم است
+t-70b28579 = فهرست‌های پخش کم است
+
+# pt: não por aqui
+# tr: نه از این راه
+t-d8f6db27 = نه از این راه
+
+# pt: o PC está sem janela: nada para controlar
+# tr: رایانه پنجره ندارد: چیزی برای کنترل نیست
+t-5cc3a975 = رایانه پنجره ندارد: چیزی برای کنترل نیست
+
+# pt: o PC não está conectado ao Soulseek
+# tr: رایانه به Soulseek وصل نیست
+t-3691cb99 = رایانه به Soulseek وصل نیست
+
+# pt: pedido não encontrado
+# tr: درخواست پیدا نشد
+t-11904fa0 = درخواست پیدا نشد
+
+# pt: sem faixas legíveis
+# tr: هیچ قطعهٔ خوانایی نیست
+t-8feeabc5 = هیچ قطعهٔ خوانایی نیست
+
+# pt: álbum fora da coleção
+# tr: آلبوم بیرون از مجموعه است
+t-1a1bc7a6 = آلبوم بیرون از مجموعه است
+
 # pt: Nada para desfazer
 # tr: چیزی برای واگرد نیست
 t-014be083 = چیزی برای واگرد نیست
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } آهنگ
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} پخش؛ آهنگ روی این گوشی نیست
 t-e56faaea = { $n } پخش؛ آهنگ روی این گوشی نیست
+
+# pt: chave do PC inválida
+# tr: کلید رایانه نامعتبر است
+t-8ed9ff21 = کلید رایانه نامعتبر است
+
+# pt: sem contato com o PC
+# tr: ارتباطی با رایانه نیست
+t-7c54a3cb = ارتباطی با رایانه نیست
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: این دستگاه هنوز با رایانه‌ای جفت نشده است
+t-1f8def68 = این دستگاه هنوز با رایانه‌ای جفت نشده است
+
+# pt: link de pareamento inválido
+# tr: پیوند جفت‌سازی نامعتبر است
+t-eb74a75f = پیوند جفت‌سازی نامعتبر است
+
+# pt: disco do aparelho
+# tr: حافظهٔ دستگاه
+t-bbd42480 = حافظهٔ دستگاه
+
+# pt: o arquivo mudou no PC
+# tr: پرونده روی رایانه تغییر کرد
+t-a24e2bbf = پرونده روی رایانه تغییر کرد
+
+# pt: o hash não confere
+# tr: hash مطابقت ندارد
+t-550d0873 = hash مطابقت ندارد
+
+# pt: transferência caiu
+# tr: انتقال قطع شد
+t-1cb2f3e0 = انتقال قطع شد
+
+# pt: transferência incompleta
+# tr: انتقال ناقص است
+t-e18b8486 = انتقال ناقص است
+
+# pt: ID da fila inválido
+# tr: شناسهٔ صف نامعتبر است
+t-2f9a9a3a = شناسهٔ صف نامعتبر است
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: دستگاه ناشناس: با QR رایانه جفت کنید
+t-b3495956 = دستگاه ناشناس: با QR رایانه جفت کنید
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: پرونده بیرون از چیزی است که به این دستگاه می‌رود
+t-3f376ee3 = پرونده بیرون از چیزی است که به این دستگاه می‌رود
+
+# pt: chamadas demais; espere um pouco
+# tr: درخواست‌های زیاد؛ کمی صبر کنید
+t-b7119195 = درخواست‌های زیاد؛ کمی صبر کنید
+
+# pt: código de pareamento errado ou vencido
+# tr: کد جفت‌سازی اشتباه یا منقضی است
+t-15a4a3af = کد جفت‌سازی اشتباه یا منقضی است
+
+# pt: esta operação não entra na fila sem rede
+# tr: این کار بدون شبکه وارد صف نمی‌شود
+t-a6d353fd = این کار بدون شبکه وارد صف نمی‌شود
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: این دستگاه روی رایانه لغو شد؛ دوباره جفت کنید
+t-3414131b = این دستگاه روی رایانه لغو شد؛ دوباره جفت کنید
+
+# pt: falta permitir este aparelho no PC
+# tr: هنوز باید این دستگاه را روی رایانه مجاز کنید
+t-799b680e = هنوز باید این دستگاه را روی رایانه مجاز کنید
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: رایانه این اجازه را به این دستگاه نداده است
+t-03226301 = رایانه این اجازه را به این دستگاه نداده است
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: پرونده روی رایانه تغییر کرد؛ دوباره مانیفست را بخواهید
+t-71fc7bae = پرونده روی رایانه تغییر کرد؛ دوباره مانیفست را بخواهید
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: جفت‌سازی دستگاه‌ها روی رایانه خاموش است
+t-64a130ae = جفت‌سازی دستگاه‌ها روی رایانه خاموش است
+
+# pt: pareamento desligado
+# tr: جفت‌سازی خاموش
+t-a5c6c019 = جفت‌سازی خاموش
+
+# pt: pedido da fila com mais de 14 dias
+# tr: درخواست در صف قدیمی‌تر از ۱۴ روز
+t-129e17df = درخواست در صف قدیمی‌تر از ۱۴ روز
+
+# pt: só no próprio PC
+# tr: فقط روی خود رایانه
+t-bdd09d5c = فقط روی خود رایانه
+
+# pt: tentativas demais; espere alguns minutos
+# tr: تلاش‌های زیاد؛ چند دقیقه صبر کنید
+t-3596dbcb = تلاش‌های زیاد؛ چند دقیقه صبر کنید
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: فهرست مورد علاقه‌ها ساخته نشد: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = همه
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: به wishlist می‌رود: خط پردازش هر از گاهی دوباره تلاش می‌کند
 t-f6679fc1 = به wishlist می‌رود: خط پردازش هر از گاهی دوباره تلاش می‌کند
-
-# pt: a esteira não respondeu
-# tr: خط پردازش پاسخ نداد
-t-6dfa93ef = خط پردازش پاسخ نداد
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: «{titulo}» درخواست شد: خط پردازش جستجو و دانلود می‌کند

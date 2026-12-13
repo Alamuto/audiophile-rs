@@ -232,6 +232,10 @@ t-0b276fe2 = جارٍ استلام { $album } كاملًا من الحاسوب (
 # tr: لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
 t-02016940 = لا يوجد اتصال: سيُرسل عند عودة الكمبيوتر
 
+# pt: o PC não respondeu
+# tr: لم يستجب الحاسوب
+t-6275f37f = لم يستجب الحاسوب
+
 # pt: {album} não está na coleção do PC
 # tr: {album} ليس في مجموعة الحاسوب
 t-ee71234a = { $album } ليس في مجموعة الحاسوب
@@ -311,6 +315,42 @@ t-d098505c = تم الإقران. اسمح الآن لهذا الهاتف على
 # pt: Tocando
 # tr: قيد التشغيل
 t-d16db10b = قيد التشغيل
+
+# pt: O PC está montando a lista…
+# tr: الحاسوب يُعدّ القائمة…
+t-49ad99a7 = الحاسوب يُعدّ القائمة…
+
+# pt: Recebendo música do PC
+# tr: جارٍ استلام الموسيقى من الحاسوب
+t-d30f9840 = جارٍ استلام الموسيقى من الحاسوب
+
+# pt: Receber do PC
+# tr: الاستلام من الحاسوب
+t-271e974b = الاستلام من الحاسوب
+
+# pt: falta menos de 1 min
+# tr: بقي أقل من دقيقة
+t-a54ee4a3 = بقي أقل من دقيقة
+
+# pt: faltam ~{h} h {m} min
+# tr: بقي ~{h} س {m} د
+t-119d6d3d = بقي ~{ $h } س { $m } د
+
+# pt: faltam ~{n} min
+# tr: بقي ~{n} د
+t-46b02404 = بقي ~{ $n } د
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} من {total} ملفات
+t-e2ea0ffe = { $feitos } من { $total } ملفات
+
+# pt: {feito} de {total}
+# tr: {feito} من {total}
+t-338273ed = { $feito } من { $total }
+
+# pt: álbum {n} de {total}
+# tr: الألبوم {n} من {total}
+t-7f7c2630 = الألبوم { $n } من { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: تعذّر تشغيل هذه الأغنية ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = على الكمبيوتر، افتح الأجهزة واسمح بـ
 # tr: على الكمبيوتر: الأجهزة ← إقران هاتف. ثم:
 t-0031a245 = على الكمبيوتر: الأجهزة ← إقران هاتف. ثم:
 
+# pt: Não deu para receber: {motivo}
+# tr: تعذّر الاستلام: {motivo}
+t-75d21cec = تعذّر الاستلام: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
 t-2db648dd = الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
@@ -1536,9 +1580,9 @@ t-915ea927 = طلب موسيقى
 # tr: التالي على الكمبيوتر
 t-759bb7d0 = التالي على الكمبيوتر
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: جارٍ استلام {arquivosFeitos} من {arquivos}
-t-d17eef67 = جارٍ استلام { $arquivosFeitos } من { $arquivos }
+# pt: Recebendo
+# tr: جارٍ الاستلام
+t-c6ac91f0 = جارٍ الاستلام
 
 # pt: Receber a música do PC
 # tr: استلام الموسيقى من الكمبيوتر
@@ -1564,6 +1608,10 @@ t-05a79849 = عبر Wi-Fi فقط
 # tr: بدون فقدان فقط
 t-777900bc = بدون فقدان فقط
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: سيعيد المحاولة تلقائيًا بعد قليل.
+t-c6c17d6d = سيعيد المحاولة تلقائيًا بعد قليل.
+
 # pt: Tocando no PC
 # tr: قيد التشغيل على الكمبيوتر
 t-bdf59c3f = قيد التشغيل على الكمبيوتر
@@ -1576,6 +1624,10 @@ t-e1e4c340 = ملف جديد
 # tr: ملفات جديدة
 t-86dce790 = ملفات جديدة
 
+# pt: e mais {n}
+# tr: و{n} أخرى
+t-c82df446 = و{ $n } أخرى
+
 # pt: erro
 # tr: خطأ
 t-356a7279 = خطأ
@@ -1584,6 +1636,18 @@ t-356a7279 = خطأ
 # tr: أخطاء
 t-209185be = أخطاء
 
+# pt: há {n} dias
+# tr: قبل {n} أيام
+t-0fa6a336 = قبل { $n } أيام
+
+# pt: há {n} h
+# tr: قبل {n} س
+t-eb5cef13 = قبل { $n } س
+
+# pt: há {n} min
+# tr: منذ {n} د
+t-8786ad03 = منذ { $n } د
+
 # pt: tudo em dia
 # tr: كل شيء محدّث
 t-e4cfeb2d = كل شيء محدّث
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = كل شيء محدّث
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} من الطلبات في انتظار عودة الكمبيوتر
 t-c2142074 = { $naFila } من الطلبات في انتظار عودة الكمبيوتر
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} طلب في الطابور: {motivo}. ستُعاد المحاولة تلقائيًا.
+t-b9254fb1 = { $naFila } طلب في الطابور: { $motivo }. ستُعاد المحاولة تلقائيًا.
 
 # pt: Última sincronização: {novo}
 # tr: آخر مزامنة: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = و{ $v } أخرى على الكمبيوتر
 # pt: hoje {h}
 # tr: اليوم {h}
 t-89e7e37f = اليوم { $h }
-
-# pt: há {n} min
-# tr: منذ {n} د
-t-8786ad03 = منذ { $n } د
 
 # pt: ontem
 # tr: أمس
@@ -2752,6 +2816,82 @@ t-a644312c = سيسجّل الدخول تلقائيًا عند الفتح
 # tr: لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 t-dcf833a7 = لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 
+# pt: a esteira está desligada no PC
+# tr: خط المعالجة متوقف على الحاسوب
+t-fa25152b = خط المعالجة متوقف على الحاسوب
+
+# pt: a esteira não respondeu
+# tr: لم يستجب خط المعالجة
+t-6dfa93ef = لم يستجب خط المعالجة
+
+# pt: a esteira não tem coleção escolhida
+# tr: خط المعالجة ليس له مجموعة مختارة
+t-b83167b6 = خط المعالجة ليس له مجموعة مختارة
+
+# pt: apagar exige confirmar
+# tr: الحذف يتطلب تأكيدًا
+t-d00f1718 = الحذف يتطلب تأكيدًا
+
+# pt: busca vazia
+# tr: بحث فارغ
+t-408bfe12 = بحث فارغ
+
+# pt: buscas demais nesta hora
+# tr: عمليات بحث كثيرة جدًا في هذه الساعة
+t-0c7366f2 = عمليات بحث كثيرة جدًا في هذه الساعة
+
+# pt: caminho inválido
+# tr: مسار غير صالح
+t-31b8bde7 = مسار غير صالح
+
+# pt: candidato não encontrado
+# tr: لم يُعثر على المرشح
+t-509afa68 = لم يُعثر على المرشح
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: يجب أن يكون مفتاح عدم التكرار من 8 إلى 80 حرفًا
+t-c888a78a = يجب أن يكون مفتاح عدم التكرار من 8 إلى 80 حرفًا
+
+# pt: escolha
+# tr: اختيار
+t-83bc6c6a = اختيار
+
+# pt: estatísticas: só a versão 1
+# tr: الإحصاءات: الإصدار 1 فقط
+t-7567023b = الإحصاءات: الإصدار 1 فقط
+
+# pt: falta a consulta ou o candidato
+# tr: ينقص الاستعلام أو المرشح
+t-972bf71f = ينقص الاستعلام أو المرشح
+
+# pt: faltam as playlists
+# tr: قوائم التشغيل ناقصة
+t-70b28579 = قوائم التشغيل ناقصة
+
+# pt: não por aqui
+# tr: ليس من هنا
+t-d8f6db27 = ليس من هنا
+
+# pt: o PC está sem janela: nada para controlar
+# tr: الحاسوب بلا نافذة: لا شيء للتحكم فيه
+t-5cc3a975 = الحاسوب بلا نافذة: لا شيء للتحكم فيه
+
+# pt: o PC não está conectado ao Soulseek
+# tr: الحاسوب غير متصل بـ Soulseek
+t-3691cb99 = الحاسوب غير متصل بـ Soulseek
+
+# pt: pedido não encontrado
+# tr: لم يُعثر على الطلب
+t-11904fa0 = لم يُعثر على الطلب
+
+# pt: sem faixas legíveis
+# tr: لا توجد مقاطع قابلة للقراءة
+t-8feeabc5 = لا توجد مقاطع قابلة للقراءة
+
+# pt: álbum fora da coleção
+# tr: الألبوم خارج المجموعة
+t-1a1bc7a6 = الألبوم خارج المجموعة
+
 # pt: Nada para desfazer
 # tr: لا شيء للتراجع عنه
 t-014be083 = لا شيء للتراجع عنه
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } أغنية
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} مرة تشغيل؛ الأغنية غير موجودة على هذا الهاتف
 t-e56faaea = { $n } مرة تشغيل؛ الأغنية غير موجودة على هذا الهاتف
+
+# pt: chave do PC inválida
+# tr: مفتاح الحاسوب غير صالح
+t-8ed9ff21 = مفتاح الحاسوب غير صالح
+
+# pt: sem contato com o PC
+# tr: لا اتصال بالحاسوب
+t-7c54a3cb = لا اتصال بالحاسوب
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: هذا الجهاز لم يقترن بحاسوب بعد
+t-1f8def68 = هذا الجهاز لم يقترن بحاسوب بعد
+
+# pt: link de pareamento inválido
+# tr: رابط اقتران غير صالح
+t-eb74a75f = رابط اقتران غير صالح
+
+# pt: disco do aparelho
+# tr: تخزين الجهاز
+t-bbd42480 = تخزين الجهاز
+
+# pt: o arquivo mudou no PC
+# tr: تغيّر الملف على الحاسوب
+t-a24e2bbf = تغيّر الملف على الحاسوب
+
+# pt: o hash não confere
+# tr: الـ hash غير مطابق
+t-550d0873 = الـ hash غير مطابق
+
+# pt: transferência caiu
+# tr: انقطع النقل
+t-1cb2f3e0 = انقطع النقل
+
+# pt: transferência incompleta
+# tr: النقل غير مكتمل
+t-e18b8486 = النقل غير مكتمل
+
+# pt: ID da fila inválido
+# tr: معرّف الطابور غير صالح
+t-2f9a9a3a = معرّف الطابور غير صالح
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: جهاز غير معروف: اقترن عبر رمز QR في الحاسوب
+t-b3495956 = جهاز غير معروف: اقترن عبر رمز QR في الحاسوب
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: ملف خارج ما يذهب إلى هذا الجهاز
+t-3f376ee3 = ملف خارج ما يذهب إلى هذا الجهاز
+
+# pt: chamadas demais; espere um pouco
+# tr: طلبات كثيرة جدًا؛ انتظر قليلًا
+t-b7119195 = طلبات كثيرة جدًا؛ انتظر قليلًا
+
+# pt: código de pareamento errado ou vencido
+# tr: رمز اقتران خاطئ أو منتهي الصلاحية
+t-15a4a3af = رمز اقتران خاطئ أو منتهي الصلاحية
+
+# pt: esta operação não entra na fila sem rede
+# tr: لا يمكن وضع هذه العملية في الطابور دون شبكة
+t-a6d353fd = لا يمكن وضع هذه العملية في الطابور دون شبكة
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: أُلغي هذا الجهاز على الحاسوب؛ اقترن من جديد
+t-3414131b = أُلغي هذا الجهاز على الحاسوب؛ اقترن من جديد
+
+# pt: falta permitir este aparelho no PC
+# tr: ما زال يجب السماح لهذا الجهاز على الحاسوب
+t-799b680e = ما زال يجب السماح لهذا الجهاز على الحاسوب
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: لم يمنح الحاسوب هذا الجهاز هذا الإذن
+t-03226301 = لم يمنح الحاسوب هذا الجهاز هذا الإذن
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: تغيّر الملف على الحاسوب؛ اطلب البيان من جديد
+t-71fc7bae = تغيّر الملف على الحاسوب؛ اطلب البيان من جديد
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: اقتران الأجهزة متوقف على الحاسوب
+t-64a130ae = اقتران الأجهزة متوقف على الحاسوب
+
+# pt: pareamento desligado
+# tr: الاقتران متوقف
+t-a5c6c019 = الاقتران متوقف
+
+# pt: pedido da fila com mais de 14 dias
+# tr: طلب في الطابور أقدم من 14 يومًا
+t-129e17df = طلب في الطابور أقدم من 14 يومًا
+
+# pt: só no próprio PC
+# tr: على الحاسوب نفسه فقط
+t-bdd09d5c = على الحاسوب نفسه فقط
+
+# pt: tentativas demais; espere alguns minutos
+# tr: محاولات كثيرة جدًا؛ انتظر بضع دقائق
+t-3596dbcb = محاولات كثيرة جدًا؛ انتظر بضع دقائق
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: تعذّر إنشاء قائمة المفضلة: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = الكل
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
 t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
-
-# pt: a esteira não respondeu
-# tr: لم يستجب خط المعالجة
-t-6dfa93ef = لم يستجب خط المعالجة
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل

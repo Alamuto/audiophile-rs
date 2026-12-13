@@ -232,6 +232,10 @@ t-0b276fe2 = Получаване на целия { $album } от компютъ
 # tr: Няма връзка: ще се изпрати, когато PC се появи
 t-02016940 = Няма връзка: ще се изпрати, когато PC се появи
 
+# pt: o PC não respondeu
+# tr: компютърът не отговори
+t-6275f37f = компютърът не отговори
+
 # pt: {album} não está na coleção do PC
 # tr: {album} не е в колекцията на компютъра
 t-ee71234a = { $album } не е в колекцията на компютъра
@@ -311,6 +315,42 @@ t-d098505c = Сдвоено. Сега разрешете този телефон
 # pt: Tocando
 # tr: Свири
 t-d16db10b = Свири
+
+# pt: O PC está montando a lista…
+# tr: Компютърът подготвя списъка…
+t-49ad99a7 = Компютърът подготвя списъка…
+
+# pt: Recebendo música do PC
+# tr: Получаване на музика от компютъра
+t-d30f9840 = Получаване на музика от компютъра
+
+# pt: Receber do PC
+# tr: Получаване от компютъра
+t-271e974b = Получаване от компютъра
+
+# pt: falta menos de 1 min
+# tr: остава по-малко от 1 мин
+t-a54ee4a3 = остава по-малко от 1 мин
+
+# pt: faltam ~{h} h {m} min
+# tr: остават ~{h} ч {m} мин
+t-119d6d3d = остават ~{ $h } ч { $m } мин
+
+# pt: faltam ~{n} min
+# tr: остават ~{n} мин
+t-46b02404 = остават ~{ $n } мин
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} от {total} файла
+t-e2ea0ffe = { $feitos } от { $total } файла
+
+# pt: {feito} de {total}
+# tr: {feito} от {total}
+t-338273ed = { $feito } от { $total }
+
+# pt: álbum {n} de {total}
+# tr: албум {n} от {total}
+t-7f7c2630 = албум { $n } от { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Тази песен не може да се пусне ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = На PC отворете „Устройства“ и разреш
 # tr: На PC: Устройства → Сдвояване на телефон. След това:
 t-0031a245 = На PC: Устройства → Сдвояване на телефон. След това:
 
+# pt: Não deu para receber: {motivo}
+# tr: Не можа да се получи: {motivo}
+t-75d21cec = Не можа да се получи: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC е изключен или без интернет. Заявките, направени сега, влизат в опашката и се изпращат, когато се върне.
 t-2db648dd = PC е изключен или без интернет. Заявките, направени сега, влизат в опашката и се изпращат, когато се върне.
@@ -1536,9 +1580,9 @@ t-915ea927 = Поръчай музика
 # tr: Следваща на PC
 t-759bb7d0 = Следваща на PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Получават се {arquivosFeitos} от {arquivos}
-t-d17eef67 = Получават се { $arquivosFeitos } от { $arquivos }
+# pt: Recebendo
+# tr: Получаване
+t-c6ac91f0 = Получаване
 
 # pt: Receber a música do PC
 # tr: Получаване на музика от PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Само по Wi-Fi
 # tr: Само без загуби
 t-777900bc = Само без загуби
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Скоро ще опита отново сам.
+t-c6c17d6d = Скоро ще опита отново сам.
+
 # pt: Tocando no PC
 # tr: Свири на PC
 t-bdf59c3f = Свири на PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = нов файл
 # tr: нови файла
 t-86dce790 = нови файла
 
+# pt: e mais {n}
+# tr: и още {n}
+t-c82df446 = и още { $n }
+
 # pt: erro
 # tr: грешка
 t-356a7279 = грешка
@@ -1584,6 +1636,18 @@ t-356a7279 = грешка
 # tr: грешки
 t-209185be = грешки
 
+# pt: há {n} dias
+# tr: преди {n} дни
+t-0fa6a336 = преди { $n } дни
+
+# pt: há {n} h
+# tr: преди {n} ч
+t-eb5cef13 = преди { $n } ч
+
+# pt: há {n} min
+# tr: преди {n} мин
+t-8786ad03 = преди { $n } мин
+
 # pt: tudo em dia
 # tr: всичко е актуално
 t-e4cfeb2d = всичко е актуално
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = всичко е актуално
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} заявки чакат PC да се върне
 t-c2142074 = { $naFila } заявки чакат PC да се върне
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} заявки в опашката: {motivo}. Ще опита отново само.
+t-b9254fb1 = { $naFila } заявки в опашката: { $motivo }. Ще опита отново само.
 
 # pt: Última sincronização: {novo}
 # tr: Последна синхронизация: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = и още { $v } на PC
 # pt: hoje {h}
 # tr: днес {h}
 t-89e7e37f = днес { $h }
-
-# pt: há {n} min
-# tr: преди {n} мин
-t-8786ad03 = преди { $n } мин
 
 # pt: ontem
 # tr: вчера
@@ -2752,6 +2816,82 @@ t-a644312c = отсега влиза само при стартиране
 # tr: няма настроен акаунт; влезте в Soulseek › Акаунт
 t-dcf833a7 = няма настроен акаунт; влезте в Soulseek › Акаунт
 
+# pt: a esteira está desligada no PC
+# tr: конвейерът е изключен на компютъра
+t-fa25152b = конвейерът е изключен на компютъра
+
+# pt: a esteira não respondeu
+# tr: конвейерът не отговори
+t-6dfa93ef = конвейерът не отговори
+
+# pt: a esteira não tem coleção escolhida
+# tr: конвейерът няма избрана колекция
+t-b83167b6 = конвейерът няма избрана колекция
+
+# pt: apagar exige confirmar
+# tr: изтриването изисква потвърждение
+t-d00f1718 = изтриването изисква потвърждение
+
+# pt: busca vazia
+# tr: празно търсене
+t-408bfe12 = празно търсене
+
+# pt: buscas demais nesta hora
+# tr: твърде много търсения за този час
+t-0c7366f2 = твърде много търсения за този час
+
+# pt: caminho inválido
+# tr: невалиден път
+t-31b8bde7 = невалиден път
+
+# pt: candidato não encontrado
+# tr: кандидатът не е намерен
+t-509afa68 = кандидатът не е намерен
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: ключът за идемпотентност трябва да е от 8 до 80 знака
+t-c888a78a = ключът за идемпотентност трябва да е от 8 до 80 знака
+
+# pt: escolha
+# tr: избор
+t-83bc6c6a = избор
+
+# pt: estatísticas: só a versão 1
+# tr: статистика: само версия 1
+t-7567023b = статистика: само версия 1
+
+# pt: falta a consulta ou o candidato
+# tr: липсва заявката или кандидатът
+t-972bf71f = липсва заявката или кандидатът
+
+# pt: faltam as playlists
+# tr: липсват плейлистите
+t-70b28579 = липсват плейлистите
+
+# pt: não por aqui
+# tr: не оттук
+t-d8f6db27 = не оттук
+
+# pt: o PC está sem janela: nada para controlar
+# tr: компютърът няма прозорец: няма какво да се управлява
+t-5cc3a975 = компютърът няма прозорец: няма какво да се управлява
+
+# pt: o PC não está conectado ao Soulseek
+# tr: компютърът не е свързан със Soulseek
+t-3691cb99 = компютърът не е свързан със Soulseek
+
+# pt: pedido não encontrado
+# tr: заявката не е намерена
+t-11904fa0 = заявката не е намерена
+
+# pt: sem faixas legíveis
+# tr: няма четими песни
+t-8feeabc5 = няма четими песни
+
+# pt: álbum fora da coleção
+# tr: албумът не е в колекцията
+t-1a1bc7a6 = албумът не е в колекцията
+
 # pt: Nada para desfazer
 # tr: Няма какво да се отмени
 t-014be083 = Няма какво да се отмени
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } песни
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} слушания; песента не е на този телефон
 t-e56faaea = { $n } слушания; песента не е на този телефон
+
+# pt: chave do PC inválida
+# tr: невалиден ключ на компютъра
+t-8ed9ff21 = невалиден ключ на компютъра
+
+# pt: sem contato com o PC
+# tr: няма връзка с компютъра
+t-7c54a3cb = няма връзка с компютъра
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: това устройство още не е сдвоено с компютър
+t-1f8def68 = това устройство още не е сдвоено с компютър
+
+# pt: link de pareamento inválido
+# tr: невалидна връзка за сдвояване
+t-eb74a75f = невалидна връзка за сдвояване
+
+# pt: disco do aparelho
+# tr: хранилище на устройството
+t-bbd42480 = хранилище на устройството
+
+# pt: o arquivo mudou no PC
+# tr: файлът се промени на компютъра
+t-a24e2bbf = файлът се промени на компютъра
+
+# pt: o hash não confere
+# tr: хешът не съвпада
+t-550d0873 = хешът не съвпада
+
+# pt: transferência caiu
+# tr: прехвърлянето прекъсна
+t-1cb2f3e0 = прехвърлянето прекъсна
+
+# pt: transferência incompleta
+# tr: прехвърлянето е непълно
+t-e18b8486 = прехвърлянето е непълно
+
+# pt: ID da fila inválido
+# tr: невалиден ID на опашката
+t-2f9a9a3a = невалиден ID на опашката
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: непознато устройство: сдвоете с QR кода на компютъра
+t-b3495956 = непознато устройство: сдвоете с QR кода на компютъра
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: файл извън това, което отива на това устройство
+t-3f376ee3 = файл извън това, което отива на това устройство
+
+# pt: chamadas demais; espere um pouco
+# tr: твърде много заявки; изчакайте малко
+t-b7119195 = твърде много заявки; изчакайте малко
+
+# pt: código de pareamento errado ou vencido
+# tr: грешен или изтекъл код за сдвояване
+t-15a4a3af = грешен или изтекъл код за сдвояване
+
+# pt: esta operação não entra na fila sem rede
+# tr: тази операция не може да чака в опашка без мрежа
+t-a6d353fd = тази операция не може да чака в опашка без мрежа
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: това устройство е отменено на компютъра; сдвоете отново
+t-3414131b = това устройство е отменено на компютъра; сдвоете отново
+
+# pt: falta permitir este aparelho no PC
+# tr: това устройство още трябва да бъде разрешено на компютъра
+t-799b680e = това устройство още трябва да бъде разрешено на компютъра
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: компютърът не е дал това разрешение на това устройство
+t-03226301 = компютърът не е дал това разрешение на това устройство
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: файлът се промени на компютъра; поискайте манифеста отново
+t-71fc7bae = файлът се промени на компютъра; поискайте манифеста отново
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: сдвояването на устройства е изключено на компютъра
+t-64a130ae = сдвояването на устройства е изключено на компютъра
+
+# pt: pareamento desligado
+# tr: сдвояването е изключено
+t-a5c6c019 = сдвояването е изключено
+
+# pt: pedido da fila com mais de 14 dias
+# tr: заявка в опашката, по-стара от 14 дни
+t-129e17df = заявка в опашката, по-стара от 14 дни
+
+# pt: só no próprio PC
+# tr: само на самия компютър
+t-bdd09d5c = само на самия компютър
+
+# pt: tentativas demais; espere alguns minutos
+# tr: твърде много опити; изчакайте няколко минути
+t-3596dbcb = твърде много опити; изчакайте няколко минути
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Списъкът „Любими“ не можа да се създаде: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Всички
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Отива в wishlist: конвейерът опитва отново от време на време
 t-f6679fc1 = Отива в wishlist: конвейерът опитва отново от време на време
-
-# pt: a esteira não respondeu
-# tr: конвейерът не отговори
-t-6dfa93ef = конвейерът не отговори
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: „{titulo}“ е заявен: конвейерът търси и изтегля

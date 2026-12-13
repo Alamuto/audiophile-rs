@@ -232,6 +232,10 @@ t-0b276fe2 = Получаю весь { $album } с ПК ({ $n })
 # tr: Нет соединения: отправится, когда ПК вернётся
 t-02016940 = Нет соединения: отправится, когда ПК вернётся
 
+# pt: o PC não respondeu
+# tr: компьютер не ответил
+t-6275f37f = компьютер не ответил
+
 # pt: {album} não está na coleção do PC
 # tr: {album} нет в коллекции ПК
 t-ee71234a = { $album } нет в коллекции ПК
@@ -311,6 +315,42 @@ t-d098505c = Связано. Теперь разрешите этот телеф
 # pt: Tocando
 # tr: Играет
 t-d16db10b = Играет
+
+# pt: O PC está montando a lista…
+# tr: Компьютер составляет список…
+t-49ad99a7 = Компьютер составляет список…
+
+# pt: Recebendo música do PC
+# tr: Получение музыки с компьютера
+t-d30f9840 = Получение музыки с компьютера
+
+# pt: Receber do PC
+# tr: Получать с компьютера
+t-271e974b = Получать с компьютера
+
+# pt: falta menos de 1 min
+# tr: осталось меньше 1 мин
+t-a54ee4a3 = осталось меньше 1 мин
+
+# pt: faltam ~{h} h {m} min
+# tr: осталось ~{h} ч {m} мин
+t-119d6d3d = осталось ~{ $h } ч { $m } мин
+
+# pt: faltam ~{n} min
+# tr: осталось ~{n} мин
+t-46b02404 = осталось ~{ $n } мин
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} из {total} файлов
+t-e2ea0ffe = { $feitos } из { $total } файлов
+
+# pt: {feito} de {total}
+# tr: {feito} из {total}
+t-338273ed = { $feito } из { $total }
+
+# pt: álbum {n} de {total}
+# tr: альбом {n} из {total}
+t-7f7c2630 = альбом { $n } из { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Не удалось воспроизвести этот трек ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = На ПК откройте «Устройства» и разреш
 # tr: На ПК: Устройства → Связать телефон. Затем:
 t-0031a245 = На ПК: Устройства → Связать телефон. Затем:
 
+# pt: Não deu para receber: {motivo}
+# tr: Не удалось получить: {motivo}
+t-75d21cec = Не удалось получить: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: ПК выключен или не в сети. Запросы, сделанные сейчас, встают в очередь и отправятся, когда он вернётся.
 t-2db648dd = ПК выключен или не в сети. Запросы, сделанные сейчас, встают в очередь и отправятся, когда он вернётся.
@@ -1536,9 +1580,9 @@ t-915ea927 = Заказать музыку
 # tr: Следующий на ПК
 t-759bb7d0 = Следующий на ПК
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Получаем {arquivosFeitos} из {arquivos}
-t-d17eef67 = Получаем { $arquivosFeitos } из { $arquivos }
+# pt: Recebendo
+# tr: Получение
+t-c6ac91f0 = Получение
 
 # pt: Receber a música do PC
 # tr: Получать музыку с ПК
@@ -1564,6 +1608,10 @@ t-05a79849 = Только по Wi-Fi
 # tr: Только без потерь
 t-777900bc = Только без потерь
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Скоро попробует снова сам.
+t-c6c17d6d = Скоро попробует снова сам.
+
 # pt: Tocando no PC
 # tr: Играет на ПК
 t-bdf59c3f = Играет на ПК
@@ -1576,6 +1624,10 @@ t-e1e4c340 = новый файл
 # tr: новых файлов
 t-86dce790 = новых файлов
 
+# pt: e mais {n}
+# tr: и ещё {n}
+t-c82df446 = и ещё { $n }
+
 # pt: erro
 # tr: ошибка
 t-356a7279 = ошибка
@@ -1584,6 +1636,18 @@ t-356a7279 = ошибка
 # tr: ошибок
 t-209185be = ошибок
 
+# pt: há {n} dias
+# tr: {n} дн. назад
+t-0fa6a336 = { $n } дн. назад
+
+# pt: há {n} h
+# tr: {n} ч назад
+t-eb5cef13 = { $n } ч назад
+
+# pt: há {n} min
+# tr: {n} мин назад
+t-8786ad03 = { $n } мин назад
+
 # pt: tudo em dia
 # tr: всё актуально
 t-e4cfeb2d = всё актуально
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = всё актуально
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: Запросов ждут возвращения ПК: {naFila}
 t-c2142074 = Запросов ждут возвращения ПК: { $naFila }
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: Запросов в очереди: {naFila}. {motivo}. Повторится автоматически.
+t-b9254fb1 = Запросов в очереди: { $naFila }. { $motivo }. Повторится автоматически.
 
 # pt: Última sincronização: {novo}
 # tr: Последняя синхронизация: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = и ещё { $v } на ПК
 # pt: hoje {h}
 # tr: сегодня {h}
 t-89e7e37f = сегодня { $h }
-
-# pt: há {n} min
-# tr: {n} мин назад
-t-8786ad03 = { $n } мин назад
 
 # pt: ontem
 # tr: вчера
@@ -2752,6 +2816,82 @@ t-a644312c = теперь входит сам при запуске
 # tr: аккаунт не настроен; войдите в Soulseek › Аккаунт
 t-dcf833a7 = аккаунт не настроен; войдите в Soulseek › Аккаунт
 
+# pt: a esteira está desligada no PC
+# tr: конвейер выключен на ПК
+t-fa25152b = конвейер выключен на ПК
+
+# pt: a esteira não respondeu
+# tr: конвейер не ответил
+t-6dfa93ef = конвейер не ответил
+
+# pt: a esteira não tem coleção escolhida
+# tr: у конвейера не выбрана коллекция
+t-b83167b6 = у конвейера не выбрана коллекция
+
+# pt: apagar exige confirmar
+# tr: удаление требует подтверждения
+t-d00f1718 = удаление требует подтверждения
+
+# pt: busca vazia
+# tr: пустой поиск
+t-408bfe12 = пустой поиск
+
+# pt: buscas demais nesta hora
+# tr: слишком много поисков за этот час
+t-0c7366f2 = слишком много поисков за этот час
+
+# pt: caminho inválido
+# tr: неверный путь
+t-31b8bde7 = неверный путь
+
+# pt: candidato não encontrado
+# tr: кандидат не найден
+t-509afa68 = кандидат не найден
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: ключ идемпотентности должен быть от 8 до 80 символов
+t-c888a78a = ключ идемпотентности должен быть от 8 до 80 символов
+
+# pt: escolha
+# tr: выбор
+t-83bc6c6a = выбор
+
+# pt: estatísticas: só a versão 1
+# tr: статистика: только версия 1
+t-7567023b = статистика: только версия 1
+
+# pt: falta a consulta ou o candidato
+# tr: нет запроса или кандидата
+t-972bf71f = нет запроса или кандидата
+
+# pt: faltam as playlists
+# tr: нет плейлистов
+t-70b28579 = нет плейлистов
+
+# pt: não por aqui
+# tr: не так
+t-d8f6db27 = не так
+
+# pt: o PC está sem janela: nada para controlar
+# tr: у ПК нет окна: нечем управлять
+t-5cc3a975 = у ПК нет окна: нечем управлять
+
+# pt: o PC não está conectado ao Soulseek
+# tr: ПК не подключён к Soulseek
+t-3691cb99 = ПК не подключён к Soulseek
+
+# pt: pedido não encontrado
+# tr: запрос не найден
+t-11904fa0 = запрос не найден
+
+# pt: sem faixas legíveis
+# tr: нет читаемых треков
+t-8feeabc5 = нет читаемых треков
+
+# pt: álbum fora da coleção
+# tr: альбома нет в коллекции
+t-1a1bc7a6 = альбома нет в коллекции
+
 # pt: Nada para desfazer
 # tr: Нечего отменять
 t-014be083 = Нечего отменять
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = Треков: { $n }
 # pt: {n} tocadas; a música não está neste celular
 # tr: Прослушиваний: {n}; трека нет на этом телефоне
 t-e56faaea = Прослушиваний: { $n }; трека нет на этом телефоне
+
+# pt: chave do PC inválida
+# tr: неверный ключ ПК
+t-8ed9ff21 = неверный ключ ПК
+
+# pt: sem contato com o PC
+# tr: нет связи с ПК
+t-7c54a3cb = нет связи с ПК
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: это устройство ещё не сопряжено с ПК
+t-1f8def68 = это устройство ещё не сопряжено с ПК
+
+# pt: link de pareamento inválido
+# tr: неверная ссылка сопряжения
+t-eb74a75f = неверная ссылка сопряжения
+
+# pt: disco do aparelho
+# tr: память устройства
+t-bbd42480 = память устройства
+
+# pt: o arquivo mudou no PC
+# tr: файл изменился на ПК
+t-a24e2bbf = файл изменился на ПК
+
+# pt: o hash não confere
+# tr: хеш не совпадает
+t-550d0873 = хеш не совпадает
+
+# pt: transferência caiu
+# tr: передача прервалась
+t-1cb2f3e0 = передача прервалась
+
+# pt: transferência incompleta
+# tr: передача не завершена
+t-e18b8486 = передача не завершена
+
+# pt: ID da fila inválido
+# tr: неверный ID очереди
+t-2f9a9a3a = неверный ID очереди
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: неизвестное устройство: выполните сопряжение по QR-коду ПК
+t-b3495956 = неизвестное устройство: выполните сопряжение по QR-коду ПК
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: файл вне того, что идёт на это устройство
+t-3f376ee3 = файл вне того, что идёт на это устройство
+
+# pt: chamadas demais; espere um pouco
+# tr: слишком много вызовов; подождите немного
+t-b7119195 = слишком много вызовов; подождите немного
+
+# pt: código de pareamento errado ou vencido
+# tr: неверный или просроченный код сопряжения
+t-15a4a3af = неверный или просроченный код сопряжения
+
+# pt: esta operação não entra na fila sem rede
+# tr: эту операцию нельзя поставить в очередь без сети
+t-a6d353fd = эту операцию нельзя поставить в очередь без сети
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: это устройство отозвано на ПК; выполните сопряжение заново
+t-3414131b = это устройство отозвано на ПК; выполните сопряжение заново
+
+# pt: falta permitir este aparelho no PC
+# tr: это устройство ещё нужно разрешить на ПК
+t-799b680e = это устройство ещё нужно разрешить на ПК
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: ПК не дал этому устройству такое разрешение
+t-03226301 = ПК не дал этому устройству такое разрешение
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: файл изменился на ПК; запросите манифест снова
+t-71fc7bae = файл изменился на ПК; запросите манифест снова
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: сопряжение устройств выключено на ПК
+t-64a130ae = сопряжение устройств выключено на ПК
+
+# pt: pareamento desligado
+# tr: сопряжение выключено
+t-a5c6c019 = сопряжение выключено
+
+# pt: pedido da fila com mais de 14 dias
+# tr: запрос в очереди старше 14 дней
+t-129e17df = запрос в очереди старше 14 дней
+
+# pt: só no próprio PC
+# tr: только на самом ПК
+t-bdd09d5c = только на самом ПК
+
+# pt: tentativas demais; espere alguns minutos
+# tr: слишком много попыток; подождите несколько минут
+t-3596dbcb = слишком много попыток; подождите несколько минут
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Не удалось создать список «Любимое»: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Все
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Попадает в список желаний: конвейер пробует снова время от времени
 t-f6679fc1 = Попадает в список желаний: конвейер пробует снова время от времени
-
-# pt: a esteira não respondeu
-# tr: конвейер не ответил
-t-6dfa93ef = конвейер не ответил
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: «{titulo}» заказан: конвейер ищет и скачивает

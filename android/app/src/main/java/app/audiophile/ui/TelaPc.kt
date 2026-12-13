@@ -1,10 +1,15 @@
 package app.audiophile.ui
 
 import app.audiophile.trf
+import app.audiophile.mensagemRemota
 import app.audiophile.tr
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.material3.LinearProgressIndicator
+import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -101,7 +106,10 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Texto(tr("PC"), Tokens.tipoTitle1, modifier = Modifier.weight(1f))
                 if (pc.pareado) {
                     BotaoIcone(Icones.refreshCw, tr("Atualizar")) {
-                        estado.escopo.launch { pc.recarregarPedidos() }
+                        estado.escopo.launch {
+                            pc.tentarFila()
+                            pc.recarregarPedidos()
+                        }
                         pc.conectar()
                     }
                 }
@@ -250,7 +258,14 @@ private fun Status() {
                 )
             else -> {}
         }
-        if (pc.naFila > 0) Texto(trf("{naFila} pedido(s) esperando o PC voltar", "naFila" to pc.naFila), Tokens.tipoCaption, Tokens.tomWarn, modifier = Modifier.padding(top = Tokens.x2))
+        if (pc.naFila > 0) {
+            // o PC já respondeu e pediu para tentar depois (sem Soulseek, por exemplo): diz o porquê
+            val motivo = pc.motivoFila
+            val linha =
+                if (motivo != null && pc.ligacao == Ligacao.Ok) trf("{naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.", "naFila" to pc.naFila, "motivo" to motivo)
+                else trf("{naFila} pedido(s) esperando o PC voltar", "naFila" to pc.naFila)
+            Texto(linha, Tokens.tipoCaption, Tokens.tomWarn, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
+        }
     }
 }
 
@@ -289,7 +304,7 @@ private fun Pedir(nav: Navegacao) {
                     textStyle = estilo(Tokens.tipoBody, cores.text),
                     cursorBrush = SolidColor(acento),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas); termo = "" } }),
+                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas) { termo = "" } } }),
                 )
             }
             if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.textMuted, 18.dp) { termo = "" }
@@ -305,8 +320,7 @@ private fun Pedir(nav: Navegacao) {
                 BotaoGrande(Icones.download, tr("Pedir"), true) {
                     if (termo.isBlank()) return@BotaoGrande
                     foco.clearFocus()
-                    pc.pedir(termo.trim(), tipo, perdas)
-                    termo = ""
+                    pc.pedir(termo.trim(), tipo, perdas) { termo = "" }
                 }
             }
             Box(Modifier.weight(1f)) {
@@ -318,7 +332,7 @@ private fun Pedir(nav: Navegacao) {
                         val id = runCatching { pc.buscar(termo.trim(), tipo, perdas) }
                         buscando = false
                         id.onSuccess { if (it.isNotBlank()) nav.abrir(Tela.Pedido(it)) }
-                        id.onFailure { Ui.avisar((it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu")) }
+                        id.onFailure { Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu")) }
                     }
                 }
             }
@@ -378,7 +392,6 @@ private fun Sincronia() {
     val pc = estado.pc
     val p = estado.prefs
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
     val ligarSync = { v: Boolean ->
         p.sincronizar = v
         Sincronizacao.agendar(ctx, p, agora = v)
@@ -396,24 +409,41 @@ private fun Sincronia() {
                 LinhaChave(tr("Só no Wi-Fi"), p.sincronizarSoWifi) { p.sincronizarSoWifi = it; Sincronizacao.agendar(ctx, p, false) }
                 LinhaChave(tr("Só carregando"), p.sincronizarCarregando) { p.sincronizarCarregando = it; Sincronizacao.agendar(ctx, p, false) }
                 val s = pc.sync
-                if (s != null) {
+                if (pc.sincronizando || s != null) {
                     Spacer(Modifier.height(Tokens.x2))
-                    Texto(trf("Recebendo {arquivosFeitos} de {arquivos}", "arquivosFeitos" to s.arquivosFeitos, "arquivos" to s.arquivos) + (if (s.atual.isNotBlank()) " · ${s.atual}" else ""), Tokens.tipoCaption, cores.textMuted, numeros = true)
-                    val f = if (s.bytes > 0u) s.bytesFeitos.toFloat() / s.bytes.toFloat() else 0f
-                    Box(Modifier.padding(top = Tokens.x1).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
-                        Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(acento))
+                    if (s == null || s.arquivos == 0uL) {
+                        // antes do primeiro andamento: o PC lendo a coleção e montando a lista
+                        Texto(tr("O PC está montando a lista…"), Tokens.tipoCallout, numeros = true)
+                        LinearProgressIndicator(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape), color = acento, trackColor = cores.surfaceOverlay)
+                    } else {
+                        Texto(tr("Recebendo") + " · " + Sincronizacao.linhaArquivos(s), Tokens.tipoCallout, numeros = true)
+                        Texto(Sincronizacao.linhaBytes(ctx, s, pc.velocidadeSync), Tokens.tipoCaption, cores.textMuted, numeros = true, modifier = Modifier.padding(top = Tokens.x1))
+                        val alvo = if (s.bytes > 0u) (s.bytesFeitos.toDouble() / s.bytes.toDouble()).toFloat().coerceIn(0f, 1f) else 0f
+                        val f by animateFloatAsState(alvo, tween(600), label = "sync")
+                        Box(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
+                            Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(acento))
+                        }
+                        if (s.atual.isNotBlank()) Texto(s.atual.substringAfterLast('/'), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(top = Tokens.x1))
                     }
                 } else {
+                    pc.erroSync?.let {
+                        // a rodada parou no meio: dizer por quê (antes ficava calado e parecia que nada acontecia)
+                        Texto(trf("Não deu para receber: {motivo}", "motivo" to it), Tokens.tipoCaption, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
+                        Texto(tr("Tenta de novo sozinho daqui a pouco."), Tokens.tipoCaption, cores.textFaint)
+                    }
                     pc.ultimoSync?.let { u ->
                         Texto(
-                            resumoSync(u.baixados.toInt(), u.albunsNovos.toInt(), u.erros.size),
+                            resumoSync(u.baixados.toInt(), u.albunsNovos.toInt(), u.erros.size) + (if (u.bytes > 0uL) " · " + Formatter.formatShortFileSize(ctx, u.bytes.toLong()) else "") + quando(pc.quandoSync),
                             Tokens.tipoCaption,
                             cores.textMuted,
                             modifier = Modifier.padding(top = Tokens.x2),
                         )
+                        // o que não veio, com o motivo (fica para a próxima rodada)
+                        u.erros.take(3).forEach { Texto(it, Tokens.tipoCaption, cores.textFaint, linhas = 2, modifier = Modifier.padding(top = Tokens.x1)) }
+                        if (u.erros.size > 3) Texto(trf("e mais {n}", "n" to u.erros.size - 3), Tokens.tipoCaption, cores.textFaint)
                     }
                     Spacer(Modifier.height(Tokens.x3))
-                    BotaoGrande(Icones.refreshCw, tr("Sincronizar agora"), false) { escopo.launch { pc.sincronizarAgora() } }
+                    BotaoGrande(Icones.refreshCw, tr("Sincronizar agora"), false) { Sincronizacao.agoraPeloUsuario(ctx) }
                 }
             }
         }
@@ -468,6 +498,18 @@ fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
             }
         }
         Icon(Icones.chevronRight, null, Modifier.size(18.dp), tint = cores.textFaint)
+    }
+}
+
+/** " · há 5 min" (vazio se não houve rodada nesta abertura). */
+private fun quando(ms: Long): String {
+    if (ms <= 0L) return ""
+    val min = (System.currentTimeMillis() - ms) / 60_000
+    return " · " + when {
+        min < 1 -> tr("agora há pouco")
+        min < 60 -> trf("há {n} min", "n" to min)
+        min < 48 * 60 -> trf("há {n} h", "n" to min / 60)
+        else -> trf("há {n} dias", "n" to min / (24 * 60))
     }
 }
 

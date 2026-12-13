@@ -232,6 +232,10 @@ t-0b276fe2 = { $album } bilgisayardan tamamen alınıyor ({ $n })
 # tr: Bağlantı yok: PC dönünce gönderilir
 t-02016940 = Bağlantı yok: PC dönünce gönderilir
 
+# pt: o PC não respondeu
+# tr: bilgisayar yanıt vermedi
+t-6275f37f = bilgisayar yanıt vermedi
+
 # pt: {album} não está na coleção do PC
 # tr: {album} bilgisayarın koleksiyonunda yok
 t-ee71234a = { $album } bilgisayarın koleksiyonunda yok
@@ -311,6 +315,42 @@ t-d098505c = Eşleşti. Şimdi bu telefona PC'den izin verin.
 # pt: Tocando
 # tr: Çalıyor
 t-d16db10b = Çalıyor
+
+# pt: O PC está montando a lista…
+# tr: Bilgisayar listeyi hazırlıyor…
+t-49ad99a7 = Bilgisayar listeyi hazırlıyor…
+
+# pt: Recebendo música do PC
+# tr: Bilgisayardan müzik alınıyor
+t-d30f9840 = Bilgisayardan müzik alınıyor
+
+# pt: Receber do PC
+# tr: Bilgisayardan al
+t-271e974b = Bilgisayardan al
+
+# pt: falta menos de 1 min
+# tr: 1 dk’dan az kaldı
+t-a54ee4a3 = 1 dk’dan az kaldı
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} sa {m} dk kaldı
+t-119d6d3d = ~{ $h } sa { $m } dk kaldı
+
+# pt: faltam ~{n} min
+# tr: ~{n} dk kaldı
+t-46b02404 = ~{ $n } dk kaldı
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos}/{total} dosya
+t-e2ea0ffe = { $feitos }/{ $total } dosya
+
+# pt: {feito} de {total}
+# tr: {feito}/{total}
+t-338273ed = { $feito }/{ $total }
+
+# pt: álbum {n} de {total}
+# tr: albüm {n}/{total}
+t-7f7c2630 = albüm { $n }/{ $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Bu parça çalınamadı ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = PC'de Cihazlar'ı açıp “{ $v }” cihazına izin verin. Bu ekra
 # tr: PC'de: Cihazlar → Telefon eşleştir. Sonra:
 t-0031a245 = PC'de: Cihazlar → Telefon eşleştir. Sonra:
 
+# pt: Não deu para receber: {motivo}
+# tr: Alınamadı: {motivo}
+t-75d21cec = Alınamadı: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
 t-2db648dd = PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
@@ -1536,9 +1580,9 @@ t-915ea927 = Müzik iste
 # tr: PC'de sonraki
 t-759bb7d0 = PC'de sonraki
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: {arquivos} dosyadan {arquivosFeitos} tanesi alınıyor
-t-d17eef67 = { $arquivos } dosyadan { $arquivosFeitos } tanesi alınıyor
+# pt: Recebendo
+# tr: Alınıyor
+t-c6ac91f0 = Alınıyor
 
 # pt: Receber a música do PC
 # tr: Müziği PC'den al
@@ -1564,6 +1608,10 @@ t-05a79849 = Yalnızca Wi-Fi
 # tr: Yalnızca kayıpsız
 t-777900bc = Yalnızca kayıpsız
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Birazdan kendiliğinden yeniden dener.
+t-c6c17d6d = Birazdan kendiliğinden yeniden dener.
+
 # pt: Tocando no PC
 # tr: PC'de çalıyor
 t-bdf59c3f = PC'de çalıyor
@@ -1576,6 +1624,10 @@ t-e1e4c340 = yeni dosya
 # tr: yeni dosya
 t-86dce790 = yeni dosya
 
+# pt: e mais {n}
+# tr: ve {n} tane daha
+t-c82df446 = ve { $n } tane daha
+
 # pt: erro
 # tr: hata
 t-356a7279 = hata
@@ -1584,6 +1636,18 @@ t-356a7279 = hata
 # tr: hata
 t-209185be = hata
 
+# pt: há {n} dias
+# tr: {n} gün önce
+t-0fa6a336 = { $n } gün önce
+
+# pt: há {n} h
+# tr: {n} sa önce
+t-eb5cef13 = { $n } sa önce
+
+# pt: há {n} min
+# tr: {n} dk önce
+t-8786ad03 = { $n } dk önce
+
 # pt: tudo em dia
 # tr: her şey güncel
 t-e4cfeb2d = her şey güncel
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = her şey güncel
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: PC'nin dönmesini bekleyen {naFila} istek
 t-c2142074 = PC'nin dönmesini bekleyen { $naFila } istek
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: Kuyrukta {naFila} istek: {motivo}. Kendiliğinden yeniden denenecek.
+t-b9254fb1 = Kuyrukta { $naFila } istek: { $motivo }. Kendiliğinden yeniden denenecek.
 
 # pt: Última sincronização: {novo}
 # tr: Son eşitleme: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = ve PC'de { $v } tane daha
 # pt: hoje {h}
 # tr: bugün {h}
 t-89e7e37f = bugün { $h }
-
-# pt: há {n} min
-# tr: {n} dk önce
-t-8786ad03 = { $n } dk önce
 
 # pt: ontem
 # tr: dün
@@ -2752,6 +2816,82 @@ t-a644312c = açılışta kendiliğinden giriş yapacak
 # tr: hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
 t-dcf833a7 = hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
 
+# pt: a esteira está desligada no PC
+# tr: bilgisayarda hat kapalı
+t-fa25152b = bilgisayarda hat kapalı
+
+# pt: a esteira não respondeu
+# tr: işlem hattı yanıt vermedi
+t-6dfa93ef = işlem hattı yanıt vermedi
+
+# pt: a esteira não tem coleção escolhida
+# tr: hattın seçili bir koleksiyonu yok
+t-b83167b6 = hattın seçili bir koleksiyonu yok
+
+# pt: apagar exige confirmar
+# tr: silmek onay gerektirir
+t-d00f1718 = silmek onay gerektirir
+
+# pt: busca vazia
+# tr: boş arama
+t-408bfe12 = boş arama
+
+# pt: buscas demais nesta hora
+# tr: bu saat içinde çok fazla arama
+t-0c7366f2 = bu saat içinde çok fazla arama
+
+# pt: caminho inválido
+# tr: geçersiz yol
+t-31b8bde7 = geçersiz yol
+
+# pt: candidato não encontrado
+# tr: aday bulunamadı
+t-509afa68 = aday bulunamadı
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: eşgüçlülük anahtarı 8 ile 80 karakter olmalı
+t-c888a78a = eşgüçlülük anahtarı 8 ile 80 karakter olmalı
+
+# pt: escolha
+# tr: seçim
+t-83bc6c6a = seçim
+
+# pt: estatísticas: só a versão 1
+# tr: istatistikler: yalnızca sürüm 1
+t-7567023b = istatistikler: yalnızca sürüm 1
+
+# pt: falta a consulta ou o candidato
+# tr: sorgu veya aday eksik
+t-972bf71f = sorgu veya aday eksik
+
+# pt: faltam as playlists
+# tr: çalma listeleri eksik
+t-70b28579 = çalma listeleri eksik
+
+# pt: não por aqui
+# tr: bu yoldan değil
+t-d8f6db27 = bu yoldan değil
+
+# pt: o PC está sem janela: nada para controlar
+# tr: bilgisayarın penceresi yok: kontrol edilecek bir şey yok
+t-5cc3a975 = bilgisayarın penceresi yok: kontrol edilecek bir şey yok
+
+# pt: o PC não está conectado ao Soulseek
+# tr: bilgisayar Soulseek'e bağlı değil
+t-3691cb99 = bilgisayar Soulseek'e bağlı değil
+
+# pt: pedido não encontrado
+# tr: istek bulunamadı
+t-11904fa0 = istek bulunamadı
+
+# pt: sem faixas legíveis
+# tr: okunabilir parça yok
+t-8feeabc5 = okunabilir parça yok
+
+# pt: álbum fora da coleção
+# tr: albüm koleksiyonda değil
+t-1a1bc7a6 = albüm koleksiyonda değil
+
 # pt: Nada para desfazer
 # tr: Geri alınacak bir şey yok
 t-014be083 = Geri alınacak bir şey yok
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } parça
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} çalma; parça bu telefonda yok
 t-e56faaea = { $n } çalma; parça bu telefonda yok
+
+# pt: chave do PC inválida
+# tr: geçersiz bilgisayar anahtarı
+t-8ed9ff21 = geçersiz bilgisayar anahtarı
+
+# pt: sem contato com o PC
+# tr: bilgisayarla bağlantı yok
+t-7c54a3cb = bilgisayarla bağlantı yok
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: bu cihaz henüz bir bilgisayarla eşleşmedi
+t-1f8def68 = bu cihaz henüz bir bilgisayarla eşleşmedi
+
+# pt: link de pareamento inválido
+# tr: geçersiz eşleme bağlantısı
+t-eb74a75f = geçersiz eşleme bağlantısı
+
+# pt: disco do aparelho
+# tr: cihaz depolaması
+t-bbd42480 = cihaz depolaması
+
+# pt: o arquivo mudou no PC
+# tr: dosya bilgisayarda değişti
+t-a24e2bbf = dosya bilgisayarda değişti
+
+# pt: o hash não confere
+# tr: hash eşleşmiyor
+t-550d0873 = hash eşleşmiyor
+
+# pt: transferência caiu
+# tr: aktarım koptu
+t-1cb2f3e0 = aktarım koptu
+
+# pt: transferência incompleta
+# tr: aktarım tamamlanmadı
+t-e18b8486 = aktarım tamamlanmadı
+
+# pt: ID da fila inválido
+# tr: geçersiz kuyruk kimliği
+t-2f9a9a3a = geçersiz kuyruk kimliği
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: bilinmeyen cihaz: bilgisayarın QR koduyla eşleyin
+t-b3495956 = bilinmeyen cihaz: bilgisayarın QR koduyla eşleyin
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: dosya bu cihaza gidenlerin dışında
+t-3f376ee3 = dosya bu cihaza gidenlerin dışında
+
+# pt: chamadas demais; espere um pouco
+# tr: çok fazla çağrı; biraz bekleyin
+t-b7119195 = çok fazla çağrı; biraz bekleyin
+
+# pt: código de pareamento errado ou vencido
+# tr: yanlış veya süresi dolmuş eşleme kodu
+t-15a4a3af = yanlış veya süresi dolmuş eşleme kodu
+
+# pt: esta operação não entra na fila sem rede
+# tr: bu işlem ağ olmadan kuyruğa alınamaz
+t-a6d353fd = bu işlem ağ olmadan kuyruğa alınamaz
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: bu cihaz bilgisayarda iptal edildi; yeniden eşleyin
+t-3414131b = bu cihaz bilgisayarda iptal edildi; yeniden eşleyin
+
+# pt: falta permitir este aparelho no PC
+# tr: bu cihaza bilgisayarda hâlâ izin verilmesi gerekiyor
+t-799b680e = bu cihaza bilgisayarda hâlâ izin verilmesi gerekiyor
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: bilgisayar bu cihaza bu izni vermedi
+t-03226301 = bilgisayar bu cihaza bu izni vermedi
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: dosya bilgisayarda değişti; manifesti yeniden isteyin
+t-71fc7bae = dosya bilgisayarda değişti; manifesti yeniden isteyin
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: cihaz eşleme bilgisayarda kapalı
+t-64a130ae = cihaz eşleme bilgisayarda kapalı
+
+# pt: pareamento desligado
+# tr: eşleme kapalı
+t-a5c6c019 = eşleme kapalı
+
+# pt: pedido da fila com mais de 14 dias
+# tr: kuyruktaki istek 14 günden eski
+t-129e17df = kuyruktaki istek 14 günden eski
+
+# pt: só no próprio PC
+# tr: yalnızca bilgisayarın kendisinde
+t-bdd09d5c = yalnızca bilgisayarın kendisinde
+
+# pt: tentativas demais; espere alguns minutos
+# tr: çok fazla deneme; birkaç dakika bekleyin
+t-3596dbcb = çok fazla deneme; birkaç dakika bekleyin
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Beğenilenler listesi oluşturulamadı: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Tümü
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: İstek listesine gider: işlem hattı arada bir yeniden dener
 t-f6679fc1 = İstek listesine gider: işlem hattı arada bir yeniden dener
-
-# pt: a esteira não respondeu
-# tr: işlem hattı yanıt vermedi
-t-6dfa93ef = işlem hattı yanıt vermedi
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” istendi: işlem hattı arar ve indirir

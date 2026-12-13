@@ -232,6 +232,10 @@ t-0b276fe2 = A receber { $album } inteiro do PC ({ $n })
 # tr: Sem ligação: é enviado quando o PC voltar
 t-02016940 = Sem ligação: é enviado quando o PC voltar
 
+# pt: o PC não respondeu
+# tr: o PC não respondeu
+t-6275f37f = o PC não respondeu
+
 # pt: {album} não está na coleção do PC
 # tr: {album} não está na coleção do PC
 t-ee71234a = { $album } não está na coleção do PC
@@ -311,6 +315,42 @@ t-d098505c = Emparelhado. Agora permita este telemóvel no PC.
 # pt: Tocando
 # tr: A reproduzir
 t-d16db10b = A reproduzir
+
+# pt: O PC está montando a lista…
+# tr: O PC está a montar a lista…
+t-49ad99a7 = O PC está a montar a lista…
+
+# pt: Recebendo música do PC
+# tr: A receber música do PC
+t-d30f9840 = A receber música do PC
+
+# pt: Receber do PC
+# tr: Receber do PC
+t-271e974b = Receber do PC
+
+# pt: falta menos de 1 min
+# tr: falta menos de 1 min
+t-a54ee4a3 = falta menos de 1 min
+
+# pt: faltam ~{h} h {m} min
+# tr: faltam ~{h} h {m} min
+t-119d6d3d = faltam ~{ $h } h { $m } min
+
+# pt: faltam ~{n} min
+# tr: faltam ~{n} min
+t-46b02404 = faltam ~{ $n } min
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} de {total} ficheiros
+t-e2ea0ffe = { $feitos } de { $total } ficheiros
+
+# pt: {feito} de {total}
+# tr: {feito} de {total}
+t-338273ed = { $feito } de { $total }
+
+# pt: álbum {n} de {total}
+# tr: álbum {n} de {total}
+t-7f7c2630 = álbum { $n } de { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Não foi possível reproduzir esta faixa ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = No PC, abra Dispositivos e permita “{ $v }”. Este ecrã atualiz
 # tr: No PC: Dispositivos → Emparelhar um telemóvel. Depois:
 t-0031a245 = No PC: Dispositivos → Emparelhar um telemóvel. Depois:
 
+# pt: Não deu para receber: {motivo}
+# tr: Não foi possível receber: {motivo}
+t-75d21cec = Não foi possível receber: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: O PC está desligado ou sem internet. Os pedidos feitos agora entram na fila e são enviados quando ele voltar.
 t-2db648dd = O PC está desligado ou sem internet. Os pedidos feitos agora entram na fila e são enviados quando ele voltar.
@@ -1536,9 +1580,9 @@ t-915ea927 = Pedir música
 # tr: Seguinte no PC
 t-759bb7d0 = Seguinte no PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: A receber {arquivosFeitos} de {arquivos}
-t-d17eef67 = A receber { $arquivosFeitos } de { $arquivos }
+# pt: Recebendo
+# tr: A receber
+t-c6ac91f0 = A receber
 
 # pt: Receber a música do PC
 # tr: Receber a música do PC
@@ -1564,6 +1608,10 @@ t-05a79849 = Só em Wi-Fi
 # tr: Só sem perdas
 t-777900bc = Só sem perdas
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Volta a tentar sozinho daqui a pouco.
+t-c6c17d6d = Volta a tentar sozinho daqui a pouco.
+
 # pt: Tocando no PC
 # tr: A reproduzir no PC
 t-bdf59c3f = A reproduzir no PC
@@ -1576,6 +1624,10 @@ t-e1e4c340 = ficheiro novo
 # tr: ficheiros novos
 t-86dce790 = ficheiros novos
 
+# pt: e mais {n}
+# tr: e mais {n}
+t-c82df446 = e mais { $n }
+
 # pt: erro
 # tr: erro
 t-356a7279 = erro
@@ -1584,6 +1636,18 @@ t-356a7279 = erro
 # tr: erros
 t-209185be = erros
 
+# pt: há {n} dias
+# tr: há {n} dias
+t-0fa6a336 = há { $n } dias
+
+# pt: há {n} h
+# tr: há {n} h
+t-eb5cef13 = há { $n } h
+
+# pt: há {n} min
+# tr: há {n} min
+t-8786ad03 = há { $n } min
+
 # pt: tudo em dia
 # tr: tudo em dia
 t-e4cfeb2d = tudo em dia
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = tudo em dia
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} pedido(s) a aguardar que o PC volte
 t-c2142074 = { $naFila } pedido(s) a aguardar que o PC volte
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} pedido(s) na fila: {motivo}. Volta a tentar sozinho.
+t-b9254fb1 = { $naFila } pedido(s) na fila: { $motivo }. Volta a tentar sozinho.
 
 # pt: Última sincronização: {novo}
 # tr: Última sincronização: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = e mais { $v } no PC
 # pt: hoje {h}
 # tr: hoje {h}
 t-89e7e37f = hoje { $h }
-
-# pt: há {n} min
-# tr: há {n} min
-t-8786ad03 = há { $n } min
 
 # pt: ontem
 # tr: ontem
@@ -2752,6 +2816,82 @@ t-a644312c = passa a iniciar sessão sozinho ao abrir
 # tr: sem conta configurada; inicie sessão em Soulseek › Conta
 t-dcf833a7 = sem conta configurada; inicie sessão em Soulseek › Conta
 
+# pt: a esteira está desligada no PC
+# tr: a esteira está desligada no PC
+t-fa25152b = a esteira está desligada no PC
+
+# pt: a esteira não respondeu
+# tr: a pipeline não respondeu
+t-6dfa93ef = a pipeline não respondeu
+
+# pt: a esteira não tem coleção escolhida
+# tr: a esteira não tem coleção escolhida
+t-b83167b6 = a esteira não tem coleção escolhida
+
+# pt: apagar exige confirmar
+# tr: apagar exige confirmação
+t-d00f1718 = apagar exige confirmação
+
+# pt: busca vazia
+# tr: pesquisa vazia
+t-408bfe12 = pesquisa vazia
+
+# pt: buscas demais nesta hora
+# tr: pesquisas a mais nesta hora
+t-0c7366f2 = pesquisas a mais nesta hora
+
+# pt: caminho inválido
+# tr: caminho inválido
+t-31b8bde7 = caminho inválido
+
+# pt: candidato não encontrado
+# tr: candidato não encontrado
+t-509afa68 = candidato não encontrado
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: chave de idempotência com 8 a 80 caracteres
+t-c888a78a = chave de idempotência com 8 a 80 caracteres
+
+# pt: escolha
+# tr: escolha
+t-83bc6c6a = escolha
+
+# pt: estatísticas: só a versão 1
+# tr: estatísticas: só a versão 1
+t-7567023b = estatísticas: só a versão 1
+
+# pt: falta a consulta ou o candidato
+# tr: falta a consulta ou o candidato
+t-972bf71f = falta a consulta ou o candidato
+
+# pt: faltam as playlists
+# tr: faltam as playlists
+t-70b28579 = faltam as playlists
+
+# pt: não por aqui
+# tr: não por aqui
+t-d8f6db27 = não por aqui
+
+# pt: o PC está sem janela: nada para controlar
+# tr: o PC está sem janela: nada para controlar
+t-5cc3a975 = o PC está sem janela: nada para controlar
+
+# pt: o PC não está conectado ao Soulseek
+# tr: o PC não está ligado ao Soulseek
+t-3691cb99 = o PC não está ligado ao Soulseek
+
+# pt: pedido não encontrado
+# tr: pedido não encontrado
+t-11904fa0 = pedido não encontrado
+
+# pt: sem faixas legíveis
+# tr: sem faixas legíveis
+t-8feeabc5 = sem faixas legíveis
+
+# pt: álbum fora da coleção
+# tr: álbum fora da coleção
+t-1a1bc7a6 = álbum fora da coleção
+
 # pt: Nada para desfazer
 # tr: Nada para anular
 t-014be083 = Nada para anular
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } músicas
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} reproduções; a música não está neste telemóvel
 t-e56faaea = { $n } reproduções; a música não está neste telemóvel
+
+# pt: chave do PC inválida
+# tr: chave do PC inválida
+t-8ed9ff21 = chave do PC inválida
+
+# pt: sem contato com o PC
+# tr: sem contacto com o PC
+t-7c54a3cb = sem contacto com o PC
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: este aparelho ainda não emparelhou com um PC
+t-1f8def68 = este aparelho ainda não emparelhou com um PC
+
+# pt: link de pareamento inválido
+# tr: ligação de emparelhamento inválida
+t-eb74a75f = ligação de emparelhamento inválida
+
+# pt: disco do aparelho
+# tr: disco do aparelho
+t-bbd42480 = disco do aparelho
+
+# pt: o arquivo mudou no PC
+# tr: o ficheiro mudou no PC
+t-a24e2bbf = o ficheiro mudou no PC
+
+# pt: o hash não confere
+# tr: o hash não confere
+t-550d0873 = o hash não confere
+
+# pt: transferência caiu
+# tr: a transferência caiu
+t-1cb2f3e0 = a transferência caiu
+
+# pt: transferência incompleta
+# tr: transferência incompleta
+t-e18b8486 = transferência incompleta
+
+# pt: ID da fila inválido
+# tr: ID da fila inválido
+t-2f9a9a3a = ID da fila inválido
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: aparelho desconhecido: emparelhe pelo QR do PC
+t-b3495956 = aparelho desconhecido: emparelhe pelo QR do PC
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: ficheiro fora do que vai para este aparelho
+t-3f376ee3 = ficheiro fora do que vai para este aparelho
+
+# pt: chamadas demais; espere um pouco
+# tr: chamadas a mais; espere um pouco
+t-b7119195 = chamadas a mais; espere um pouco
+
+# pt: código de pareamento errado ou vencido
+# tr: código de emparelhamento errado ou expirado
+t-15a4a3af = código de emparelhamento errado ou expirado
+
+# pt: esta operação não entra na fila sem rede
+# tr: esta operação não entra na fila sem rede
+t-a6d353fd = esta operação não entra na fila sem rede
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: este aparelho foi revogado no PC; emparelhe de novo
+t-3414131b = este aparelho foi revogado no PC; emparelhe de novo
+
+# pt: falta permitir este aparelho no PC
+# tr: falta permitir este aparelho no PC
+t-799b680e = falta permitir este aparelho no PC
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: o PC não deu esta permissão a este aparelho
+t-03226301 = o PC não deu esta permissão a este aparelho
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: o ficheiro mudou no PC; peça o manifesto de novo
+t-71fc7bae = o ficheiro mudou no PC; peça o manifesto de novo
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: o emparelhamento de aparelhos está desligado no PC
+t-64a130ae = o emparelhamento de aparelhos está desligado no PC
+
+# pt: pareamento desligado
+# tr: emparelhamento desligado
+t-a5c6c019 = emparelhamento desligado
+
+# pt: pedido da fila com mais de 14 dias
+# tr: pedido da fila com mais de 14 dias
+t-129e17df = pedido da fila com mais de 14 dias
+
+# pt: só no próprio PC
+# tr: só no próprio PC
+t-bdd09d5c = só no próprio PC
+
+# pt: tentativas demais; espere alguns minutos
+# tr: tentativas a mais; espere alguns minutos
+t-3596dbcb = tentativas a mais; espere alguns minutos
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Não foi possível criar a lista Favoritas: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Todos
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Vai para a wishlist: a pipeline tenta de novo de vez em quando
 t-f6679fc1 = Vai para a wishlist: a pipeline tenta de novo de vez em quando
-
-# pt: a esteira não respondeu
-# tr: a pipeline não respondeu
-t-6dfa93ef = a pipeline não respondeu
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” pedido: a pipeline pesquisa e transfere

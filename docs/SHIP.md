@@ -143,6 +143,30 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   como a mais nova. A consulta da 1.0.3 do PC deu 403 (limite de 60/h do IP estourado na hora; ver pendência
   do atualizador do PC acima).
 - **CI verde de novo (13/12):** o `ci` do GitHub falhava desde a R0 (114 de 122 execuções) e mandava e-mail a cada push: `cargo fmt` nunca rodado; o app do PC não compilava fora do Windows (stubs faltando); testes com caminhos do Windows rodando no Linux/macOS (agora só no Windows); teste de disco exigindo HD/SSD numa máquina virtual. O macOS achou um defeito real: o limite de envio do Soulseek só valia depois do "EnvioComecou" (corrida; o começo saía sem freio); agora vale desde o primeiro byte. Commits 5888b6d, d3e6c6c, eda1c20.
+- **Sincronização do celular + teste PC↔celular (13/12; ainda não publicado):**
+  - *Defeito relatado:* o celular "ficava mandando várias coisas de uma vez e não recebia nada", com o
+    contador piscando 1/2/3/4/5. Causa: várias rodadas ao mesmo tempo (botão, trabalho periódico, evento do
+    PC, "receber álbum") escrevendo na mesma `.part` → "o hash não confere". Agora uma rodada por vez
+    (trava no `sync::recepcao` e, no app, um pedido durante a rodada só marca "mais uma ao fim"); tudo passa
+    pelo WorkManager, em primeiro plano (sem o limite de 10 min), com notificação de andamento. Teste novo
+    `rodadas_ao_mesmo_tempo_nao_se_atrapalham` (falhava antes da trava).
+  - *Andamento:* o cartão e a notificação mostram arquivos, álbum N de M, MB recebidos de quantos,
+    velocidade e tempo restante, a faixa atual; depois, o resumo com "há N min"; o erro da última tentativa
+    aparece no cartão. Emulador, 14 álbuns / 168 arquivos / 827 MB: uma rodada só com 3 toques seguidos, ~60 s.
+  - *Teste de tudo que liga o PC e o celular* (app do PC num perfil de rascunho + emulador): pareamento,
+    "tocando no PC", tocar/pausar/próxima/volume, pedir (erro claro sem Soulseek), "receber o álbum inteiro",
+    "versão melhor", playlist do celular → `do-celular/playlists`, estatísticas e amadas → PC, histórico do PC
+    → celular, fila sem rede. A remoção, as permissões e a fila têm testes no `sync`.
+  - *Achados e corrigidos:* (1) os erros do PC chegavam em português num celular em inglês: as 42 mensagens
+    do protocolo entram nos catálogos (o `extrair.py` agora acha `erro(codigos::…, "…")`) e o celular traduz
+    ao mostrar; (2) com o PC fora, o celular seguia dizendo "Conectado": "sem contato com o PC" agora marca
+    fora do ar; (3) pedido na fila que o PC devolvia com "tente depois" (sem Soulseek) só ia de novo ao
+    reconectar — podia esperar horas com o PC ligado; agora vai também no "Atualizar" e a cada sincronização,
+    e a linha diz o porquê ("1 pedido na fila: o PC não está conectado ao Soulseek"); (4) o texto do pedido
+    sumia mesmo quando o pedido falhava; agora só some quando o PC aceita ou entra na fila; (5) o app do PC
+    não gravava log nenhum (só a CLI ligava): o Diagnóstico ia sem o que o app fez.
+  - *Instalação no emulador travando:* não era o APK; o emulador estava sem memória (144 MB livres). Com
+    4 GB, instala em 7 s.
 - **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**
   - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
     segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos

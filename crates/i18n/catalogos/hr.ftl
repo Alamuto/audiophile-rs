@@ -232,6 +232,10 @@ t-0b276fe2 = Primam cijeli { $album } s računala ({ $n })
 # tr: Nema veze: šalje se kad se PC vrati
 t-02016940 = Nema veze: šalje se kad se PC vrati
 
+# pt: o PC não respondeu
+# tr: računalo nije odgovorilo
+t-6275f37f = računalo nije odgovorilo
+
 # pt: {album} não está na coleção do PC
 # tr: {album} nije u zbirci računala
 t-ee71234a = { $album } nije u zbirci računala
@@ -311,6 +315,42 @@ t-d098505c = Upareno. Sada dopustite ovaj telefon na PC-ju.
 # pt: Tocando
 # tr: Svira
 t-d16db10b = Svira
+
+# pt: O PC está montando a lista…
+# tr: Računalo slaže popis…
+t-49ad99a7 = Računalo slaže popis…
+
+# pt: Recebendo música do PC
+# tr: Primanje glazbe s računala
+t-d30f9840 = Primanje glazbe s računala
+
+# pt: Receber do PC
+# tr: Primaj s računala
+t-271e974b = Primaj s računala
+
+# pt: falta menos de 1 min
+# tr: preostalo manje od 1 min
+t-a54ee4a3 = preostalo manje od 1 min
+
+# pt: faltam ~{h} h {m} min
+# tr: preostalo ~{h} h {m} min
+t-119d6d3d = preostalo ~{ $h } h { $m } min
+
+# pt: faltam ~{n} min
+# tr: preostalo ~{n} min
+t-46b02404 = preostalo ~{ $n } min
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} od {total} datoteka
+t-e2ea0ffe = { $feitos } od { $total } datoteka
+
+# pt: {feito} de {total}
+# tr: {feito} od {total}
+t-338273ed = { $feito } od { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} od {total}
+t-7f7c2630 = album { $n } od { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Ova se pjesma ne može reproducirati ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Na PC-ju otvorite Uređaji i dopustite “{ $v }”. Ovaj se zaslon
 # tr: Na PC-ju: Uređaji → Upari telefon. Zatim:
 t-0031a245 = Na PC-ju: Uređaji → Upari telefon. Zatim:
 
+# pt: Não deu para receber: {motivo}
+# tr: Primanje nije uspjelo: {motivo}
+t-75d21cec = Primanje nije uspjelo: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC je isključen ili nema interneta. Zahtjevi koje sada napravite idu u red čekanja i šalju se kad se vrati.
 t-2db648dd = PC je isključen ili nema interneta. Zahtjevi koje sada napravite idu u red čekanja i šalju se kad se vrati.
@@ -1536,9 +1580,9 @@ t-915ea927 = Zatraži glazbu
 # tr: Sljedeća na PC-ju
 t-759bb7d0 = Sljedeća na PC-ju
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Primanje {arquivosFeitos} od {arquivos}
-t-d17eef67 = Primanje { $arquivosFeitos } od { $arquivos }
+# pt: Recebendo
+# tr: Primanje
+t-c6ac91f0 = Primanje
 
 # pt: Receber a música do PC
 # tr: Primaj glazbu s PC-ja
@@ -1564,6 +1608,10 @@ t-05a79849 = Samo na Wi-Fi-ju
 # tr: Samo bez gubitaka
 t-777900bc = Samo bez gubitaka
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Uskoro će sam pokušati ponovno.
+t-c6c17d6d = Uskoro će sam pokušati ponovno.
+
 # pt: Tocando no PC
 # tr: Svira na PC-ju
 t-bdf59c3f = Svira na PC-ju
@@ -1576,6 +1624,10 @@ t-e1e4c340 = nova datoteka
 # tr: novih datoteka
 t-86dce790 = novih datoteka
 
+# pt: e mais {n}
+# tr: i još {n}
+t-c82df446 = i još { $n }
+
 # pt: erro
 # tr: pogreška
 t-356a7279 = pogreška
@@ -1584,6 +1636,18 @@ t-356a7279 = pogreška
 # tr: pogrešaka
 t-209185be = pogrešaka
 
+# pt: há {n} dias
+# tr: prije {n} dana
+t-0fa6a336 = prije { $n } dana
+
+# pt: há {n} h
+# tr: prije {n} h
+t-eb5cef13 = prije { $n } h
+
+# pt: há {n} min
+# tr: prije {n} min
+t-8786ad03 = prije { $n } min
+
 # pt: tudo em dia
 # tr: sve je ažurno
 t-e4cfeb2d = sve je ažurno
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = sve je ažurno
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: Zahtjeva koji čekaju povratak PC-ja: {naFila}
 t-c2142074 = Zahtjeva koji čekaju povratak PC-ja: { $naFila }
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} zahtjev(a) u redu: {motivo}. Pokušat će ponovno samo.
+t-b9254fb1 = { $naFila } zahtjev(a) u redu: { $motivo }. Pokušat će ponovno samo.
 
 # pt: Última sincronização: {novo}
 # tr: Zadnja sinkronizacija: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = i još { $v } na PC-ju
 # pt: hoje {h}
 # tr: danas {h}
 t-89e7e37f = danas { $h }
-
-# pt: há {n} min
-# tr: prije {n} min
-t-8786ad03 = prije { $n } min
 
 # pt: ontem
 # tr: jučer
@@ -2752,6 +2816,82 @@ t-a644312c = od sada se sama prijavljuje pri pokretanju
 # tr: račun nije postavljen; prijavite se u Soulseek › Račun
 t-dcf833a7 = račun nije postavljen; prijavite se u Soulseek › Račun
 
+# pt: a esteira está desligada no PC
+# tr: cjevovod je isključen na računalu
+t-fa25152b = cjevovod je isključen na računalu
+
+# pt: a esteira não respondeu
+# tr: pipeline se nije odazvao
+t-6dfa93ef = pipeline se nije odazvao
+
+# pt: a esteira não tem coleção escolhida
+# tr: cjevovod nema odabranu kolekciju
+t-b83167b6 = cjevovod nema odabranu kolekciju
+
+# pt: apagar exige confirmar
+# tr: brisanje traži potvrdu
+t-d00f1718 = brisanje traži potvrdu
+
+# pt: busca vazia
+# tr: prazna pretraga
+t-408bfe12 = prazna pretraga
+
+# pt: buscas demais nesta hora
+# tr: previše pretraga ovaj sat
+t-0c7366f2 = previše pretraga ovaj sat
+
+# pt: caminho inválido
+# tr: neispravna putanja
+t-31b8bde7 = neispravna putanja
+
+# pt: candidato não encontrado
+# tr: kandidat nije pronađen
+t-509afa68 = kandidat nije pronađen
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: ključ idempotencije mora imati 8 do 80 znakova
+t-c888a78a = ključ idempotencije mora imati 8 do 80 znakova
+
+# pt: escolha
+# tr: izbor
+t-83bc6c6a = izbor
+
+# pt: estatísticas: só a versão 1
+# tr: statistika: samo verzija 1
+t-7567023b = statistika: samo verzija 1
+
+# pt: falta a consulta ou o candidato
+# tr: nedostaje upit ili kandidat
+t-972bf71f = nedostaje upit ili kandidat
+
+# pt: faltam as playlists
+# tr: nedostaju popisi pjesama
+t-70b28579 = nedostaju popisi pjesama
+
+# pt: não por aqui
+# tr: ne ovim putem
+t-d8f6db27 = ne ovim putem
+
+# pt: o PC está sem janela: nada para controlar
+# tr: računalo nema prozor: nema se čime upravljati
+t-5cc3a975 = računalo nema prozor: nema se čime upravljati
+
+# pt: o PC não está conectado ao Soulseek
+# tr: računalo nije spojeno na Soulseek
+t-3691cb99 = računalo nije spojeno na Soulseek
+
+# pt: pedido não encontrado
+# tr: zahtjev nije pronađen
+t-11904fa0 = zahtjev nije pronađen
+
+# pt: sem faixas legíveis
+# tr: nema čitljivih pjesama
+t-8feeabc5 = nema čitljivih pjesama
+
+# pt: álbum fora da coleção
+# tr: album izvan kolekcije
+t-1a1bc7a6 = album izvan kolekcije
+
 # pt: Nada para desfazer
 # tr: Nema što poništiti
 t-014be083 = Nema što poništiti
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = pjesama: { $n }
 # pt: {n} tocadas; a música não está neste celular
 # tr: slušanja: {n}; pjesma nije na ovom telefonu
 t-e56faaea = slušanja: { $n }; pjesma nije na ovom telefonu
+
+# pt: chave do PC inválida
+# tr: neispravan ključ računala
+t-8ed9ff21 = neispravan ključ računala
+
+# pt: sem contato com o PC
+# tr: nema veze s računalom
+t-7c54a3cb = nema veze s računalom
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: ovaj uređaj još nije uparen s računalom
+t-1f8def68 = ovaj uređaj još nije uparen s računalom
+
+# pt: link de pareamento inválido
+# tr: neispravna poveznica za uparivanje
+t-eb74a75f = neispravna poveznica za uparivanje
+
+# pt: disco do aparelho
+# tr: pohrana uređaja
+t-bbd42480 = pohrana uređaja
+
+# pt: o arquivo mudou no PC
+# tr: datoteka se promijenila na računalu
+t-a24e2bbf = datoteka se promijenila na računalu
+
+# pt: o hash não confere
+# tr: hash se ne podudara
+t-550d0873 = hash se ne podudara
+
+# pt: transferência caiu
+# tr: prijenos je prekinut
+t-1cb2f3e0 = prijenos je prekinut
+
+# pt: transferência incompleta
+# tr: prijenos je nepotpun
+t-e18b8486 = prijenos je nepotpun
+
+# pt: ID da fila inválido
+# tr: neispravan ID reda
+t-2f9a9a3a = neispravan ID reda
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: nepoznat uređaj: uparite QR kodom s računala
+t-b3495956 = nepoznat uređaj: uparite QR kodom s računala
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: datoteka izvan onoga što ide na ovaj uređaj
+t-3f376ee3 = datoteka izvan onoga što ide na ovaj uređaj
+
+# pt: chamadas demais; espere um pouco
+# tr: previše poziva; pričekajte trenutak
+t-b7119195 = previše poziva; pričekajte trenutak
+
+# pt: código de pareamento errado ou vencido
+# tr: pogrešan ili istekao kod za uparivanje
+t-15a4a3af = pogrešan ili istekao kod za uparivanje
+
+# pt: esta operação não entra na fila sem rede
+# tr: ova radnja ne može u red bez mreže
+t-a6d353fd = ova radnja ne može u red bez mreže
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: ovaj je uređaj opozvan na računalu; uparite ponovno
+t-3414131b = ovaj je uređaj opozvan na računalu; uparite ponovno
+
+# pt: falta permitir este aparelho no PC
+# tr: ovaj uređaj još treba dopustiti na računalu
+t-799b680e = ovaj uređaj još treba dopustiti na računalu
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: računalo ovom uređaju nije dalo to dopuštenje
+t-03226301 = računalo ovom uređaju nije dalo to dopuštenje
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: datoteka se promijenila na računalu; ponovno zatražite manifest
+t-71fc7bae = datoteka se promijenila na računalu; ponovno zatražite manifest
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: uparivanje uređaja isključeno je na računalu
+t-64a130ae = uparivanje uređaja isključeno je na računalu
+
+# pt: pareamento desligado
+# tr: uparivanje isključeno
+t-a5c6c019 = uparivanje isključeno
+
+# pt: pedido da fila com mais de 14 dias
+# tr: zahtjev u redu stariji od 14 dana
+t-129e17df = zahtjev u redu stariji od 14 dana
+
+# pt: só no próprio PC
+# tr: samo na samom računalu
+t-bdd09d5c = samo na samom računalu
+
+# pt: tentativas demais; espere alguns minutos
+# tr: previše pokušaja; pričekajte nekoliko minuta
+t-3596dbcb = previše pokušaja; pričekajte nekoliko minuta
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Popis Voljene nije se mogao stvoriti: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Sve
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Ide na wishlist: pipeline povremeno pokušava ponovno
 t-f6679fc1 = Ide na wishlist: pipeline povremeno pokušava ponovno
-
-# pt: a esteira não respondeu
-# tr: pipeline se nije odazvao
-t-6dfa93ef = pipeline se nije odazvao
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” zatraženo: pipeline traži i preuzima

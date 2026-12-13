@@ -13,6 +13,8 @@ import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -64,12 +66,43 @@ class Pc(private val ctx: Context, private val e: Estado) {
         private set
     var naFila by mutableIntStateOf(0)
         private set
+
+    /** Por que a fila ainda espera, quando o PC já respondeu ("o PC não está conectado ao Soulseek"). */
+    var motivoFila by mutableStateOf<String?>(null)
+        private set
     var tocandoNoPc by mutableStateOf<JSONObject?>(null)
         private set
     var sync by mutableStateOf<AndamentoSync?>(null)
         private set
     var ultimoSync by mutableStateOf<FimSync?>(null)
         private set
+
+    /** Uma rodada em andamento (antes do primeiro andamento: o PC montando a lista). */
+    var sincronizando by mutableStateOf(false)
+        private set
+
+    /** Bytes por segundo, suavizado (para o "faltam ~N min"). */
+    var velocidadeSync by mutableStateOf(0L)
+        private set
+
+    /** Por que a última rodada não foi até o fim (some quando uma vai). */
+    var erroSync by mutableStateOf<String?>(null)
+        private set
+
+    /** Quando acabou a última rodada (ms). */
+    var quandoSync by mutableStateOf(0L)
+        private set
+
+    // uma rodada por vez; um pedido no meio de uma vira mais uma rodada no fim dela (antes eram rodadas
+    // juntas, que gravavam na mesma parte e nenhuma recebia nada)
+    private val travaSync = Mutex()
+
+    @Volatile private var outraRodada = false
+
+    /** Chegou coisa nova durante a rodada: mais uma no fim dela. */
+    fun pedirOutraRodada() {
+        outraRodada = true
+    }
     var erro by mutableStateOf<String?>(null)
         private set
 
@@ -154,12 +187,16 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private fun tratar(x: Throwable) {
         Log.w("audiophile", "pc", x)
         if (x is ErroAparelho.Remoto) {
-            // o PC respondeu: só "revogado" e "pendente" mudam a ligação. O resto é sobre o pedido
-            // ("o PC não está conectado ao Soulseek") e vai no aviso de quem chamou, sem dizer que o PC caiu.
-            when (x.codigo) {
-                "revoked" -> { ligacao = Ligacao.Revogado; erro = x.mensagem }
-                "pending_approval" -> { ligacao = Ligacao.Pendente; erro = x.mensagem }
-                else -> naFila = ap?.fila()?.size ?: naFila
+            // só "revogado", "pendente" e "sem contato" (o núcleo daqui não alcançou o PC) mudam a ligação.
+            // O resto o PC respondeu e é sobre o pedido ("o PC não está conectado ao Soulseek"): vai no aviso
+            // de quem chamou, sem dizer que o PC caiu.
+            when {
+                x.codigo == "revoked" -> { ligacao = Ligacao.Revogado; erro = mensagemRemota(x) }
+                x.codigo == "pending_approval" -> { ligacao = Ligacao.Pendente; erro = mensagemRemota(x) }
+                else -> {
+                    if (x.codigo == "unavailable" && x.mensagem.startsWith(SEM_CONTATO)) ligacao = Ligacao.Fora
+                    lerFila()
+                }
             }
         } else {
             ligacao = Ligacao.Fora
@@ -204,21 +241,23 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
 
     /** Operações que mudam algo: sem rede, entram na fila do aparelho e vão quando o PC voltar. */
-    fun enviar(op: JSONObject, ok: String) {
+    fun enviar(op: JSONObject, ok: String, aoAceitar: () -> Unit = {}) {
         e.escopo.launch {
             val r = runCatching { aparelho().chamarOuEnfileirar(op.toString()) }
             r.onSuccess {
                 if (it.naFila != null) {
-                    naFila = ap?.fila()?.size ?: (naFila + 1)
+                    if (ap != null) lerFila() else naFila += 1
+                    aoAceitar()
                     Ui.avisar(tr("Sem conexão: vai quando o PC voltar"))
                 } else {
+                    aoAceitar()
                     Ui.avisar(ok)
                     recarregarPedidos()
                 }
             }
             r.onFailure {
                 tratar(it)
-                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
+                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
         }
     }
@@ -226,7 +265,26 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private suspend fun esvaziarFila(a: Aparelho) {
         val entregues = runCatching { a.esvaziarFila() }.getOrDefault(emptyList())
         if (entregues.isNotEmpty()) Ui.avisar(trf("{size} pedido(s) da fila entregue(s) ao PC", "size" to entregues.size))
-        naFila = a.fila().size
+        lerFila()
+    }
+
+    /**
+     * Manda de novo o que ficou na fila com o PC ligado (o PC respondeu "tente depois", como sem Soulseek).
+     * Antes, só ia ao reconectar: com o PC sempre ligado, o pedido podia esperar horas.
+     */
+    suspend fun tentarFila() {
+        val a = ap ?: return
+        if (ligacao != Ligacao.Ok || a.fila().isEmpty()) return
+        esvaziarFila(a)
+    }
+
+    /** Quantos esperam e o porquê (o erro da última tentativa, quando o PC respondeu). */
+    private fun lerFila() {
+        val itens = ap?.fila() ?: return
+        naFila = itens.size
+        motivoFila =
+            itens.firstNotNullOfOrNull { runCatching { JSONObject(it).optString("erro") }.getOrNull()?.takeIf { s -> s.isNotBlank() && !s.startsWith(SEM_CONTATO) } }
+                ?.let { traduzirMensagem(it, maiuscula = false) }
     }
 
     suspend fun recarregarPedidos() {
@@ -255,7 +313,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 conectar()
                 aoTerminar(null)
             }
-            r.onFailure { aoTerminar((it as? ErroAparelho.Remoto)?.mensagem ?: it.message ?: tr("Não deu para parear")) }
+            r.onFailure { aoTerminar(mensagemRemota(it) ?: it.message ?: tr("Não deu para parear")) }
         }
     }
 
@@ -280,11 +338,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
     // ── pedidos ──
 
     /** "Pedir": o PC busca e baixa sozinho o melhor candidato de confiança (`auto`); sem um, pede a escolha. */
-    fun pedir(consulta: String, tipo: String, perdas: Boolean = false) =
+    /** [aoAceitar]: só quando o PC aceitou (ou o pedido entrou na fila) — a tela limpa o campo aí, não antes. */
+    fun pedir(consulta: String, tipo: String, perdas: Boolean = false, aoAceitar: () -> Unit = {}) =
         enviar(
             JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("auto", true).put("permitir_perdas", perdas)
                 .put("chave", chave(consulta + if (perdas) "|perdas" else "", tipo)),
             trf("Pedido ao PC: {consulta}", "consulta" to consulta),
+            aoAceitar,
         )
 
     fun pedirCandidato(candidato: String, rotulo: String) =
@@ -308,7 +368,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             val r = runCatching { chamar(JSONObject().put("op", "receber_album").put("artista", artista).put("album", album)) }
             r.onFailure {
                 tratar(it)
-                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
+                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
             val j = r.getOrNull() ?: return@launch
             if (!j.optBoolean("found")) {
@@ -318,7 +378,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             val k = uniffi.audiophile_nucleo.chaveAlbum(artista, album)
             if (k.isNotEmpty()) e.prefs.albunsInteiros = (e.prefs.albunsInteiros + k).distinct()
             Ui.avisar(trf("Recebendo {album} inteiro do PC ({n})", "album" to album, "n" to plural(j.optInt("tracks"), tr("faixa"), tr("faixas"))))
-            sincronizarAgora()
+            Sincronizacao.agoraPeloUsuario(ctx)
         }
     }
 
@@ -339,7 +399,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun controlar(op: String, extra: JSONObject.() -> Unit = {}) {
         e.escopo.launch {
             runCatching { chamar(JSONObject().put("op", op).apply(extra)) }.onFailure {
-                Ui.avisar((it as? ErroAparelho.Remoto)?.mensagem?.replaceFirstChar { c -> c.uppercase() } ?: tr("O PC não respondeu"))
+                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
             lerTocando()
         }
@@ -421,8 +481,35 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     // ── sincronizar (no WorkManager; aqui o trabalho em si) ──
 
+    /** Uma rodada (ou, se já há uma, mais uma no fim dela). `null`: não deu (sem PC ou erro). */
     suspend fun sincronizarAgora(): FimSync? {
+        if (!travaSync.tryLock()) {
+            outraRodada = true
+            return ultimoSync
+        }
+        try {
+            withContext(Dispatchers.Main) { sincronizando = true }
+            var f: FimSync?
+            do {
+                outraRodada = false
+                f = rodadaSync()
+            } while (f != null && outraRodada)
+            return f
+        } finally {
+            withContext(NonCancellable + Dispatchers.Main) {
+                sincronizando = false
+                velocidadeSync = 0L
+            }
+            travaSync.unlock()
+        }
+    }
+
+    private suspend fun rodadaSync(): FimSync? {
         val a = runCatching { aparelho() }.getOrNull() ?: return null
+        // a rodada é a hora de mandar de novo o que esperava (o estado da tela muda na linha principal)
+        withContext(Dispatchers.Main) { tentarFila() }
+        var medidaEm = 0L
+        var medidaBytes = 0uL
         // o andamento chega de outra linha e entra na fila da principal: um que chegue depois do fim não
         // pode trazer de volta o "Recebendo"
         var terminou = false
@@ -437,7 +524,21 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     alheios,
                     object : OuvinteSync {
                         override fun andamento(x: AndamentoSync) {
-                            e.escopo.launch { if (!terminou) sync = x }
+                            e.escopo.launch {
+                                if (terminou) return@launch
+                                // velocidade a cada ~2 s, suavizada (o "faltam" não pula)
+                                val agora = android.os.SystemClock.elapsedRealtime()
+                                if (medidaEm == 0L || x.bytesFeitos < medidaBytes) {
+                                    medidaEm = agora
+                                    medidaBytes = x.bytesFeitos
+                                } else if (agora - medidaEm >= 2000) {
+                                    val v = (x.bytesFeitos - medidaBytes).toLong() * 1000 / (agora - medidaEm)
+                                    velocidadeSync = if (velocidadeSync == 0L) v else (velocidadeSync * 2 + v) / 3
+                                    medidaEm = agora
+                                    medidaBytes = x.bytesFeitos
+                                }
+                                sync = x
+                            }
                         }
                     },
                 )
@@ -446,9 +547,17 @@ class Pc(private val ctx: Context, private val e: Estado) {
             terminou = true
             sync = null
         }
-        fim.onFailure { tratar(it) }
+        fim.onFailure {
+            tratar(it)
+            val msg = mensagemRemota(it) ?: tr("o PC não respondeu")
+            withContext(Dispatchers.Main) { erroSync = msg.replaceFirstChar { c -> c.uppercase() } }
+        }
         val f = fim.getOrNull() ?: return null
-        ultimoSync = f
+        withContext(Dispatchers.Main) {
+            ultimoSync = f
+            erroSync = null
+            quandoSync = System.currentTimeMillis()
+        }
         if (f.baixados > 0u || f.removidos > 0u) e.varrer()
         if (e.prefs.enviarEstatisticas) {
             enviarEstatisticas()
@@ -457,4 +566,19 @@ class Pc(private val ctx: Context, private val e: Estado) {
         if (e.prefs.enviarPlaylists) enviarPlaylists()
         return f
     }
+}
+
+/**
+ * A mensagem de erro do PC no idioma daqui. O protocolo manda em português (as frases estão nos catálogos,
+ * tools/i18n/extrair.py as acha); o detalhe técnico depois de ": " fica como veio quando não tem tradução.
+ */
+/** O começo da mensagem do núcleo quando não alcança o PC (sync/src/aparelho.rs, `sem_rede`). */
+private const val SEM_CONTATO = "sem contato com o PC"
+
+fun mensagemRemota(t: Throwable): String? = (t as? ErroAparelho.Remoto)?.mensagem?.let { traduzirMensagem(it) }
+
+fun traduzirMensagem(m: String, maiuscula: Boolean = true): String {
+    val inteira = tr(m)
+    val r = if (inteira != m) inteira else m.split(": ").joinToString(": ") { tr(it) }
+    return if (maiuscula) r.replaceFirstChar { it.uppercase() } else r
 }

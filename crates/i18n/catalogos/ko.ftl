@@ -232,6 +232,10 @@ t-0b276fe2 = PC에서 { $album } 전체를 받는 중({ $n })
 # tr: 연결 안 됨: PC가 다시 켜지면 전송돼요
 t-02016940 = 연결 안 됨: PC가 다시 켜지면 전송돼요
 
+# pt: o PC não respondeu
+# tr: PC가 응답하지 않음
+t-6275f37f = PC가 응답하지 않음
+
 # pt: {album} não está na coleção do PC
 # tr: {album}은(는) PC 컬렉션에 없습니다
 t-ee71234a = { $album }은(는) PC 컬렉션에 없습니다
@@ -311,6 +315,42 @@ t-d098505c = 페어링했어요. 이제 PC에서 이 휴대폰을 허용해 주�
 # pt: Tocando
 # tr: 재생 중
 t-d16db10b = 재생 중
+
+# pt: O PC está montando a lista…
+# tr: PC가 목록을 만드는 중…
+t-49ad99a7 = PC가 목록을 만드는 중…
+
+# pt: Recebendo música do PC
+# tr: PC에서 음악 받는 중
+t-d30f9840 = PC에서 음악 받는 중
+
+# pt: Receber do PC
+# tr: PC에서 받기
+t-271e974b = PC에서 받기
+
+# pt: falta menos de 1 min
+# tr: 1분 미만 남음
+t-a54ee4a3 = 1분 미만 남음
+
+# pt: faltam ~{h} h {m} min
+# tr: 약 {h}시간 {m}분 남음
+t-119d6d3d = 약 { $h }시간 { $m }분 남음
+
+# pt: faltam ~{n} min
+# tr: 약 {n}분 남음
+t-46b02404 = 약 { $n }분 남음
+
+# pt: {feitos} de {total} arquivos
+# tr: 파일 {feitos}/{total}
+t-e2ea0ffe = 파일 { $feitos }/{ $total }
+
+# pt: {feito} de {total}
+# tr: {feito}/{total}
+t-338273ed = { $feito }/{ $total }
+
+# pt: álbum {n} de {total}
+# tr: 앨범 {n}/{total}
+t-7f7c2630 = 앨범 { $n }/{ $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: 이 곡을 재생하지 못했어요 ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = PC에서 기기를 열고 “{ $v }”을(를) 허용해 주세요.
 # tr: PC에서: 기기 → 휴대폰 페어링. 그다음:
 t-0031a245 = PC에서: 기기 → 휴대폰 페어링. 그다음:
 
+# pt: Não deu para receber: {motivo}
+# tr: 받지 못했습니다: {motivo}
+t-75d21cec = 받지 못했습니다: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC가 꺼져 있거나 오프라인이에요. 지금 한 요청은 대기열에 들어가고 PC가 다시 켜지면 전송돼요.
 t-2db648dd = PC가 꺼져 있거나 오프라인이에요. 지금 한 요청은 대기열에 들어가고 PC가 다시 켜지면 전송돼요.
@@ -1536,9 +1580,9 @@ t-915ea927 = 음악 요청
 # tr: PC에서 다음 곡
 t-759bb7d0 = PC에서 다음 곡
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: {arquivos}개 중 {arquivosFeitos}개 받는 중
-t-d17eef67 = { $arquivos }개 중 { $arquivosFeitos }개 받는 중
+# pt: Recebendo
+# tr: 받는 중
+t-c6ac91f0 = 받는 중
 
 # pt: Receber a música do PC
 # tr: PC에서 음악 받기
@@ -1564,6 +1608,10 @@ t-05a79849 = Wi-Fi에서만
 # tr: 무손실만
 t-777900bc = 무손실만
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: 잠시 후 자동으로 다시 시도합니다.
+t-c6c17d6d = 잠시 후 자동으로 다시 시도합니다.
+
 # pt: Tocando no PC
 # tr: PC에서 재생 중
 t-bdf59c3f = PC에서 재생 중
@@ -1576,6 +1624,10 @@ t-e1e4c340 = 새 파일
 # tr: 새 파일
 t-86dce790 = 새 파일
 
+# pt: e mais {n}
+# tr: 외 {n}개
+t-c82df446 = 외 { $n }개
+
 # pt: erro
 # tr: 오류
 t-356a7279 = 오류
@@ -1584,6 +1636,18 @@ t-356a7279 = 오류
 # tr: 오류
 t-209185be = 오류
 
+# pt: há {n} dias
+# tr: {n}일 전
+t-0fa6a336 = { $n }일 전
+
+# pt: há {n} h
+# tr: {n}시간 전
+t-eb5cef13 = { $n }시간 전
+
+# pt: há {n} min
+# tr: {n}분 전
+t-8786ad03 = { $n }분 전
+
 # pt: tudo em dia
 # tr: 모두 최신 상태
 t-e4cfeb2d = 모두 최신 상태
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = 모두 최신 상태
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: PC가 돌아오길 기다리는 요청 {naFila}건
 t-c2142074 = PC가 돌아오길 기다리는 요청 { $naFila }건
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: 대기열에 {naFila}건: {motivo}. 자동으로 다시 시도합니다.
+t-b9254fb1 = 대기열에 { $naFila }건: { $motivo }. 자동으로 다시 시도합니다.
 
 # pt: Última sincronização: {novo}
 # tr: 마지막 동기화: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = PC에 { $v }개 더 있어요
 # pt: hoje {h}
 # tr: 오늘 {h}
 t-89e7e37f = 오늘 { $h }
-
-# pt: há {n} min
-# tr: {n}분 전
-t-8786ad03 = { $n }분 전
 
 # pt: ontem
 # tr: 어제
@@ -2752,6 +2816,82 @@ t-a644312c = 이제 시작 시 자동으로 로그인돼요
 # tr: 설정된 계정이 없어요. Soulseek › 계정에서 로그인하세요
 t-dcf833a7 = 설정된 계정이 없어요. Soulseek › 계정에서 로그인하세요
 
+# pt: a esteira está desligada no PC
+# tr: PC에서 파이프라인이 꺼져 있습니다
+t-fa25152b = PC에서 파이프라인이 꺼져 있습니다
+
+# pt: a esteira não respondeu
+# tr: 파이프라인이 응답하지 않았어요
+t-6dfa93ef = 파이프라인이 응답하지 않았어요
+
+# pt: a esteira não tem coleção escolhida
+# tr: 파이프라인에 선택된 컬렉션이 없습니다
+t-b83167b6 = 파이프라인에 선택된 컬렉션이 없습니다
+
+# pt: apagar exige confirmar
+# tr: 삭제하려면 확인이 필요합니다
+t-d00f1718 = 삭제하려면 확인이 필요합니다
+
+# pt: busca vazia
+# tr: 빈 검색
+t-408bfe12 = 빈 검색
+
+# pt: buscas demais nesta hora
+# tr: 이번 시간에 검색이 너무 많습니다
+t-0c7366f2 = 이번 시간에 검색이 너무 많습니다
+
+# pt: caminho inválido
+# tr: 잘못된 경로
+t-31b8bde7 = 잘못된 경로
+
+# pt: candidato não encontrado
+# tr: 후보를 찾을 수 없습니다
+t-509afa68 = 후보를 찾을 수 없습니다
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: 멱등 키는 8~80자여야 합니다
+t-c888a78a = 멱등 키는 8~80자여야 합니다
+
+# pt: escolha
+# tr: 선택
+t-83bc6c6a = 선택
+
+# pt: estatísticas: só a versão 1
+# tr: 통계: 버전 1만
+t-7567023b = 통계: 버전 1만
+
+# pt: falta a consulta ou o candidato
+# tr: 검색어나 후보가 없습니다
+t-972bf71f = 검색어나 후보가 없습니다
+
+# pt: faltam as playlists
+# tr: 플레이리스트가 없습니다
+t-70b28579 = 플레이리스트가 없습니다
+
+# pt: não por aqui
+# tr: 이 방법으로는 안 됩니다
+t-d8f6db27 = 이 방법으로는 안 됩니다
+
+# pt: o PC está sem janela: nada para controlar
+# tr: PC에 창이 없습니다: 제어할 것이 없습니다
+t-5cc3a975 = PC에 창이 없습니다: 제어할 것이 없습니다
+
+# pt: o PC não está conectado ao Soulseek
+# tr: PC가 Soulseek에 연결되어 있지 않습니다
+t-3691cb99 = PC가 Soulseek에 연결되어 있지 않습니다
+
+# pt: pedido não encontrado
+# tr: 요청을 찾을 수 없습니다
+t-11904fa0 = 요청을 찾을 수 없습니다
+
+# pt: sem faixas legíveis
+# tr: 읽을 수 있는 트랙이 없습니다
+t-8feeabc5 = 읽을 수 있는 트랙이 없습니다
+
+# pt: álbum fora da coleção
+# tr: 컬렉션에 없는 앨범
+t-1a1bc7a6 = 컬렉션에 없는 앨범
+
 # pt: Nada para desfazer
 # tr: 취소할 항목이 없어요
 t-014be083 = 취소할 항목이 없어요
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n }곡
 # pt: {n} tocadas; a música não está neste celular
 # tr: 재생 {n}회. 이 곡은 이 휴대폰에 없어요
 t-e56faaea = 재생 { $n }회. 이 곡은 이 휴대폰에 없어요
+
+# pt: chave do PC inválida
+# tr: 잘못된 PC 키
+t-8ed9ff21 = 잘못된 PC 키
+
+# pt: sem contato com o PC
+# tr: PC와 연결되지 않습니다
+t-7c54a3cb = PC와 연결되지 않습니다
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: 이 기기는 아직 PC와 페어링되지 않았습니다
+t-1f8def68 = 이 기기는 아직 PC와 페어링되지 않았습니다
+
+# pt: link de pareamento inválido
+# tr: 잘못된 페어링 링크
+t-eb74a75f = 잘못된 페어링 링크
+
+# pt: disco do aparelho
+# tr: 기기 저장공간
+t-bbd42480 = 기기 저장공간
+
+# pt: o arquivo mudou no PC
+# tr: PC에서 파일이 바뀌었습니다
+t-a24e2bbf = PC에서 파일이 바뀌었습니다
+
+# pt: o hash não confere
+# tr: 해시가 맞지 않습니다
+t-550d0873 = 해시가 맞지 않습니다
+
+# pt: transferência caiu
+# tr: 전송이 끊겼습니다
+t-1cb2f3e0 = 전송이 끊겼습니다
+
+# pt: transferência incompleta
+# tr: 전송이 완료되지 않았습니다
+t-e18b8486 = 전송이 완료되지 않았습니다
+
+# pt: ID da fila inválido
+# tr: 잘못된 대기열 ID
+t-2f9a9a3a = 잘못된 대기열 ID
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: 알 수 없는 기기: PC의 QR 코드로 페어링하세요
+t-b3495956 = 알 수 없는 기기: PC의 QR 코드로 페어링하세요
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: 이 기기로 가는 대상이 아닌 파일
+t-3f376ee3 = 이 기기로 가는 대상이 아닌 파일
+
+# pt: chamadas demais; espere um pouco
+# tr: 호출이 너무 많습니다. 잠시 기다리세요
+t-b7119195 = 호출이 너무 많습니다. 잠시 기다리세요
+
+# pt: código de pareamento errado ou vencido
+# tr: 잘못되었거나 만료된 페어링 코드
+t-15a4a3af = 잘못되었거나 만료된 페어링 코드
+
+# pt: esta operação não entra na fila sem rede
+# tr: 이 작업은 네트워크 없이 대기열에 넣을 수 없습니다
+t-a6d353fd = 이 작업은 네트워크 없이 대기열에 넣을 수 없습니다
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: 이 기기는 PC에서 취소되었습니다. 다시 페어링하세요
+t-3414131b = 이 기기는 PC에서 취소되었습니다. 다시 페어링하세요
+
+# pt: falta permitir este aparelho no PC
+# tr: 이 기기를 아직 PC에서 허용해야 합니다
+t-799b680e = 이 기기를 아직 PC에서 허용해야 합니다
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: PC가 이 기기에 그 권한을 주지 않았습니다
+t-03226301 = PC가 이 기기에 그 권한을 주지 않았습니다
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: PC에서 파일이 바뀌었습니다. 매니페스트를 다시 요청하세요
+t-71fc7bae = PC에서 파일이 바뀌었습니다. 매니페스트를 다시 요청하세요
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: PC에서 기기 페어링이 꺼져 있습니다
+t-64a130ae = PC에서 기기 페어링이 꺼져 있습니다
+
+# pt: pareamento desligado
+# tr: 페어링 꺼짐
+t-a5c6c019 = 페어링 꺼짐
+
+# pt: pedido da fila com mais de 14 dias
+# tr: 14일이 지난 대기열 요청
+t-129e17df = 14일이 지난 대기열 요청
+
+# pt: só no próprio PC
+# tr: PC 자체에서만
+t-bdd09d5c = PC 자체에서만
+
+# pt: tentativas demais; espere alguns minutos
+# tr: 시도가 너무 많습니다. 몇 분 기다리세요
+t-3596dbcb = 시도가 너무 많습니다. 몇 분 기다리세요
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 좋아요 목록을 만들지 못했어요: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = 전체
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
 t-f6679fc1 = 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
-
-# pt: a esteira não respondeu
-# tr: 파이프라인이 응답하지 않았어요
-t-6dfa93ef = 파이프라인이 응답하지 않았어요
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” 요청됨: 파이프라인이 검색하고 다운로드해요

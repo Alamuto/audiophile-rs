@@ -232,6 +232,10 @@ t-0b276fe2 = Tar emot hela { $album } från datorn ({ $n })
 # tr: Ingen anslutning: skickas när PC:n är tillbaka
 t-02016940 = Ingen anslutning: skickas när PC:n är tillbaka
 
+# pt: o PC não respondeu
+# tr: datorn svarade inte
+t-6275f37f = datorn svarade inte
+
 # pt: {album} não está na coleção do PC
 # tr: {album} finns inte i datorns samling
 t-ee71234a = { $album } finns inte i datorns samling
@@ -311,6 +315,42 @@ t-d098505c = Ihopparad. Tillåt nu den här mobilen på PC:n.
 # pt: Tocando
 # tr: Spelas nu
 t-d16db10b = Spelas nu
+
+# pt: O PC está montando a lista…
+# tr: Datorn bygger listan…
+t-49ad99a7 = Datorn bygger listan…
+
+# pt: Recebendo música do PC
+# tr: Tar emot musik från datorn
+t-d30f9840 = Tar emot musik från datorn
+
+# pt: Receber do PC
+# tr: Ta emot från datorn
+t-271e974b = Ta emot från datorn
+
+# pt: falta menos de 1 min
+# tr: mindre än 1 min kvar
+t-a54ee4a3 = mindre än 1 min kvar
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} h {m} min kvar
+t-119d6d3d = ~{ $h } h { $m } min kvar
+
+# pt: faltam ~{n} min
+# tr: ~{n} min kvar
+t-46b02404 = ~{ $n } min kvar
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} av {total} filer
+t-e2ea0ffe = { $feitos } av { $total } filer
+
+# pt: {feito} de {total}
+# tr: {feito} av {total}
+t-338273ed = { $feito } av { $total }
+
+# pt: álbum {n} de {total}
+# tr: album {n} av {total}
+t-7f7c2630 = album { $n } av { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Det gick inte att spela den här låten ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Öppna Enheter på PC:n och tillåt ”{ $v }”. Den här skärmen
 # tr: På PC:n: Enheter → Para ihop en mobil. Sedan:
 t-0031a245 = På PC:n: Enheter → Para ihop en mobil. Sedan:
 
+# pt: Não deu para receber: {motivo}
+# tr: Kunde inte ta emot: {motivo}
+t-75d21cec = Kunde inte ta emot: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
 t-2db648dd = PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
@@ -1536,9 +1580,9 @@ t-915ea927 = Be om musik
 # tr: Nästa på PC:n
 t-759bb7d0 = Nästa på PC:n
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: Tar emot {arquivosFeitos} av {arquivos}
-t-d17eef67 = Tar emot { $arquivosFeitos } av { $arquivos }
+# pt: Recebendo
+# tr: Tar emot
+t-c6ac91f0 = Tar emot
 
 # pt: Receber a música do PC
 # tr: Ta emot musik från PC:n
@@ -1564,6 +1608,10 @@ t-05a79849 = Bara på Wi-Fi
 # tr: Bara förlustfritt
 t-777900bc = Bara förlustfritt
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Försöker igen av sig själv snart.
+t-c6c17d6d = Försöker igen av sig själv snart.
+
 # pt: Tocando no PC
 # tr: Spelas på PC:n
 t-bdf59c3f = Spelas på PC:n
@@ -1576,6 +1624,10 @@ t-e1e4c340 = ny fil
 # tr: nya filer
 t-86dce790 = nya filer
 
+# pt: e mais {n}
+# tr: och {n} till
+t-c82df446 = och { $n } till
+
 # pt: erro
 # tr: fel
 t-356a7279 = fel
@@ -1584,6 +1636,18 @@ t-356a7279 = fel
 # tr: fel
 t-209185be = fel
 
+# pt: há {n} dias
+# tr: för {n} dagar sedan
+t-0fa6a336 = för { $n } dagar sedan
+
+# pt: há {n} h
+# tr: för {n} h sedan
+t-eb5cef13 = för { $n } h sedan
+
+# pt: há {n} min
+# tr: för {n} min sedan
+t-8786ad03 = för { $n } min sedan
+
 # pt: tudo em dia
 # tr: allt är uppdaterat
 t-e4cfeb2d = allt är uppdaterat
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = allt är uppdaterat
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} begäran väntar på att PC:n ska komma tillbaka
 t-c2142074 = { $naFila } begäran väntar på att PC:n ska komma tillbaka
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} begäran/begäranden i kö: {motivo}. Försöker igen av sig själv.
+t-b9254fb1 = { $naFila } begäran/begäranden i kö: { $motivo }. Försöker igen av sig själv.
 
 # pt: Última sincronização: {novo}
 # tr: Senaste synkronisering: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = och { $v } till på PC:n
 # pt: hoje {h}
 # tr: idag {h}
 t-89e7e37f = idag { $h }
-
-# pt: há {n} min
-# tr: för {n} min sedan
-t-8786ad03 = för { $n } min sedan
 
 # pt: ontem
 # tr: igår
@@ -2752,6 +2816,82 @@ t-a644312c = loggar nu in av sig själv vid start
 # tr: inget konto har ställts in; logga in under Soulseek › Konto
 t-dcf833a7 = inget konto har ställts in; logga in under Soulseek › Konto
 
+# pt: a esteira está desligada no PC
+# tr: pipelinen är avstängd på datorn
+t-fa25152b = pipelinen är avstängd på datorn
+
+# pt: a esteira não respondeu
+# tr: pipelinen svarade inte
+t-6dfa93ef = pipelinen svarade inte
+
+# pt: a esteira não tem coleção escolhida
+# tr: pipelinen har ingen vald samling
+t-b83167b6 = pipelinen har ingen vald samling
+
+# pt: apagar exige confirmar
+# tr: radering måste bekräftas
+t-d00f1718 = radering måste bekräftas
+
+# pt: busca vazia
+# tr: tom sökning
+t-408bfe12 = tom sökning
+
+# pt: buscas demais nesta hora
+# tr: för många sökningar den här timmen
+t-0c7366f2 = för många sökningar den här timmen
+
+# pt: caminho inválido
+# tr: ogiltig sökväg
+t-31b8bde7 = ogiltig sökväg
+
+# pt: candidato não encontrado
+# tr: kandidaten hittades inte
+t-509afa68 = kandidaten hittades inte
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: idempotensnyckeln måste vara 8 till 80 tecken
+t-c888a78a = idempotensnyckeln måste vara 8 till 80 tecken
+
+# pt: escolha
+# tr: val
+t-83bc6c6a = val
+
+# pt: estatísticas: só a versão 1
+# tr: statistik: bara version 1
+t-7567023b = statistik: bara version 1
+
+# pt: falta a consulta ou o candidato
+# tr: sökfrågan eller kandidaten saknas
+t-972bf71f = sökfrågan eller kandidaten saknas
+
+# pt: faltam as playlists
+# tr: spellistorna saknas
+t-70b28579 = spellistorna saknas
+
+# pt: não por aqui
+# tr: inte den här vägen
+t-d8f6db27 = inte den här vägen
+
+# pt: o PC está sem janela: nada para controlar
+# tr: datorn har inget fönster: inget att styra
+t-5cc3a975 = datorn har inget fönster: inget att styra
+
+# pt: o PC não está conectado ao Soulseek
+# tr: datorn är inte ansluten till Soulseek
+t-3691cb99 = datorn är inte ansluten till Soulseek
+
+# pt: pedido não encontrado
+# tr: begäran hittades inte
+t-11904fa0 = begäran hittades inte
+
+# pt: sem faixas legíveis
+# tr: inga läsbara spår
+t-8feeabc5 = inga läsbara spår
+
+# pt: álbum fora da coleção
+# tr: albumet finns inte i samlingen
+t-1a1bc7a6 = albumet finns inte i samlingen
+
 # pt: Nada para desfazer
 # tr: Inget att ångra
 t-014be083 = Inget att ångra
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } låtar
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} spelningar; låten finns inte på den här mobilen
 t-e56faaea = { $n } spelningar; låten finns inte på den här mobilen
+
+# pt: chave do PC inválida
+# tr: ogiltig datornyckel
+t-8ed9ff21 = ogiltig datornyckel
+
+# pt: sem contato com o PC
+# tr: ingen kontakt med datorn
+t-7c54a3cb = ingen kontakt med datorn
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: den här enheten har inte parkopplats med en dator än
+t-1f8def68 = den här enheten har inte parkopplats med en dator än
+
+# pt: link de pareamento inválido
+# tr: ogiltig parkopplingslänk
+t-eb74a75f = ogiltig parkopplingslänk
+
+# pt: disco do aparelho
+# tr: enhetens lagring
+t-bbd42480 = enhetens lagring
+
+# pt: o arquivo mudou no PC
+# tr: filen ändrades på datorn
+t-a24e2bbf = filen ändrades på datorn
+
+# pt: o hash não confere
+# tr: hashen stämmer inte
+t-550d0873 = hashen stämmer inte
+
+# pt: transferência caiu
+# tr: överföringen bröts
+t-1cb2f3e0 = överföringen bröts
+
+# pt: transferência incompleta
+# tr: överföringen är ofullständig
+t-e18b8486 = överföringen är ofullständig
+
+# pt: ID da fila inválido
+# tr: ogiltigt kö-ID
+t-2f9a9a3a = ogiltigt kö-ID
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: okänd enhet: parkoppla med datorns QR-kod
+t-b3495956 = okänd enhet: parkoppla med datorns QR-kod
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: filen hör inte till det som går till den här enheten
+t-3f376ee3 = filen hör inte till det som går till den här enheten
+
+# pt: chamadas demais; espere um pouco
+# tr: för många anrop; vänta en stund
+t-b7119195 = för många anrop; vänta en stund
+
+# pt: código de pareamento errado ou vencido
+# tr: fel eller utgången parkopplingskod
+t-15a4a3af = fel eller utgången parkopplingskod
+
+# pt: esta operação não entra na fila sem rede
+# tr: den här åtgärden kan inte köas utan nätverk
+t-a6d353fd = den här åtgärden kan inte köas utan nätverk
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: den här enheten har återkallats på datorn; parkoppla igen
+t-3414131b = den här enheten har återkallats på datorn; parkoppla igen
+
+# pt: falta permitir este aparelho no PC
+# tr: den här enheten måste fortfarande tillåtas på datorn
+t-799b680e = den här enheten måste fortfarande tillåtas på datorn
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: datorn har inte gett den här enheten den behörigheten
+t-03226301 = datorn har inte gett den här enheten den behörigheten
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: filen ändrades på datorn; begär manifestet igen
+t-71fc7bae = filen ändrades på datorn; begär manifestet igen
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: parkoppling av enheter är avstängd på datorn
+t-64a130ae = parkoppling av enheter är avstängd på datorn
+
+# pt: pareamento desligado
+# tr: parkoppling avstängd
+t-a5c6c019 = parkoppling avstängd
+
+# pt: pedido da fila com mais de 14 dias
+# tr: köad begäran äldre än 14 dagar
+t-129e17df = köad begäran äldre än 14 dagar
+
+# pt: só no próprio PC
+# tr: bara på själva datorn
+t-bdd09d5c = bara på själva datorn
+
+# pt: tentativas demais; espere alguns minutos
+# tr: för många försök; vänta några minuter
+t-3596dbcb = för många försök; vänta några minuter
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Det gick inte att skapa listan Älskade: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Alla
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Går till wishlist: pipelinen försöker igen då och då
 t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
-
-# pt: a esteira não respondeu
-# tr: pipelinen svarade inte
-t-6dfa93ef = pipelinen svarade inte
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: ”{titulo}” begärd: pipelinen söker och hämtar

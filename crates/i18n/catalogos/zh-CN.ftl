@@ -232,6 +232,10 @@ t-0b276fe2 = 正在从电脑接收完整的 { $album }（{ $n }）
 # tr: 无连接：电脑恢复后会发送
 t-02016940 = 无连接：电脑恢复后会发送
 
+# pt: o PC não respondeu
+# tr: 电脑没有响应
+t-6275f37f = 电脑没有响应
+
 # pt: {album} não está na coleção do PC
 # tr: {album} 不在电脑的收藏中
 t-ee71234a = { $album } 不在电脑的收藏中
@@ -311,6 +315,42 @@ t-d098505c = 已配对。现在请在电脑上允许这部手机。
 # pt: Tocando
 # tr: 正在播放
 t-d16db10b = 正在播放
+
+# pt: O PC está montando a lista…
+# tr: 电脑正在生成列表…
+t-49ad99a7 = 电脑正在生成列表…
+
+# pt: Recebendo música do PC
+# tr: 正在从电脑接收音乐
+t-d30f9840 = 正在从电脑接收音乐
+
+# pt: Receber do PC
+# tr: 从电脑接收
+t-271e974b = 从电脑接收
+
+# pt: falta menos de 1 min
+# tr: 剩余不到 1 分钟
+t-a54ee4a3 = 剩余不到 1 分钟
+
+# pt: faltam ~{h} h {m} min
+# tr: 剩余约 {h} 小时 {m} 分钟
+t-119d6d3d = 剩余约 { $h } 小时 { $m } 分钟
+
+# pt: faltam ~{n} min
+# tr: 剩余约 {n} 分钟
+t-46b02404 = 剩余约 { $n } 分钟
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} / {total} 个文件
+t-e2ea0ffe = { $feitos } / { $total } 个文件
+
+# pt: {feito} de {total}
+# tr: {feito} / {total}
+t-338273ed = { $feito } / { $total }
+
+# pt: álbum {n} de {total}
+# tr: 第 {n} / {total} 张专辑
+t-7f7c2630 = 第 { $n } / { $total } 张专辑
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: 无法播放这首歌曲（{e}）
@@ -1492,6 +1532,10 @@ t-f9fa6292 = 请在电脑上打开“设备”并允许“{ $v }”。此页面�
 # tr: 在电脑上：设备 → 配对手机。然后：
 t-0031a245 = 在电脑上：设备 → 配对手机。然后：
 
+# pt: Não deu para receber: {motivo}
+# tr: 无法接收：{motivo}
+t-75d21cec = 无法接收：{ $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 t-2db648dd = 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
@@ -1536,9 +1580,9 @@ t-915ea927 = 索取音乐
 # tr: 电脑上的下一首
 t-759bb7d0 = 电脑上的下一首
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: 正在接收 {arquivosFeitos} / {arquivos}
-t-d17eef67 = 正在接收 { $arquivosFeitos } / { $arquivos }
+# pt: Recebendo
+# tr: 正在接收
+t-c6ac91f0 = 正在接收
 
 # pt: Receber a música do PC
 # tr: 从电脑接收音乐
@@ -1564,6 +1608,10 @@ t-05a79849 = 仅限 Wi-Fi
 # tr: 仅无损
 t-777900bc = 仅无损
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: 稍后会自动重试。
+t-c6c17d6d = 稍后会自动重试。
+
 # pt: Tocando no PC
 # tr: 正在电脑上播放
 t-bdf59c3f = 正在电脑上播放
@@ -1576,6 +1624,10 @@ t-e1e4c340 = 个新文件
 # tr: 个新文件
 t-86dce790 = 个新文件
 
+# pt: e mais {n}
+# tr: 还有 {n} 个
+t-c82df446 = 还有 { $n } 个
+
 # pt: erro
 # tr: 个错误
 t-356a7279 = 个错误
@@ -1584,6 +1636,18 @@ t-356a7279 = 个错误
 # tr: 个错误
 t-209185be = 个错误
 
+# pt: há {n} dias
+# tr: {n} 天前
+t-0fa6a336 = { $n } 天前
+
+# pt: há {n} h
+# tr: {n} 小时前
+t-eb5cef13 = { $n } 小时前
+
+# pt: há {n} min
+# tr: {n} 分钟前
+t-8786ad03 = { $n } 分钟前
+
 # pt: tudo em dia
 # tr: 全部已是最新
 t-e4cfeb2d = 全部已是最新
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = 全部已是最新
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} 个请求正在等电脑恢复
 t-c2142074 = { $naFila } 个请求正在等电脑恢复
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: 队列中有 {naFila} 个请求：{motivo}。会自动重试。
+t-b9254fb1 = 队列中有 { $naFila } 个请求：{ $motivo }。会自动重试。
 
 # pt: Última sincronização: {novo}
 # tr: 上次同步：{novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = 电脑上还有 { $v } 项
 # pt: hoje {h}
 # tr: 今天 {h}
 t-89e7e37f = 今天 { $h }
-
-# pt: há {n} min
-# tr: {n} 分钟前
-t-8786ad03 = { $n } 分钟前
 
 # pt: ontem
 # tr: 昨天
@@ -2752,6 +2816,82 @@ t-a644312c = 今后启动时会自动登录
 # tr: 尚未设置账号；请在 Soulseek › 账号 中登录
 t-dcf833a7 = 尚未设置账号；请在 Soulseek › 账号 中登录
 
+# pt: a esteira está desligada no PC
+# tr: 电脑上的流水线已关闭
+t-fa25152b = 电脑上的流水线已关闭
+
+# pt: a esteira não respondeu
+# tr: 流水线没有响应
+t-6dfa93ef = 流水线没有响应
+
+# pt: a esteira não tem coleção escolhida
+# tr: 流水线没有选定的收藏
+t-b83167b6 = 流水线没有选定的收藏
+
+# pt: apagar exige confirmar
+# tr: 删除需要确认
+t-d00f1718 = 删除需要确认
+
+# pt: busca vazia
+# tr: 搜索为空
+t-408bfe12 = 搜索为空
+
+# pt: buscas demais nesta hora
+# tr: 这一小时内搜索太多
+t-0c7366f2 = 这一小时内搜索太多
+
+# pt: caminho inválido
+# tr: 路径无效
+t-31b8bde7 = 路径无效
+
+# pt: candidato não encontrado
+# tr: 找不到候选
+t-509afa68 = 找不到候选
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: 幂等键须为 8 到 80 个字符
+t-c888a78a = 幂等键须为 8 到 80 个字符
+
+# pt: escolha
+# tr: 选择
+t-83bc6c6a = 选择
+
+# pt: estatísticas: só a versão 1
+# tr: 统计：仅支持版本 1
+t-7567023b = 统计：仅支持版本 1
+
+# pt: falta a consulta ou o candidato
+# tr: 缺少查询或候选
+t-972bf71f = 缺少查询或候选
+
+# pt: faltam as playlists
+# tr: 缺少播放列表
+t-70b28579 = 缺少播放列表
+
+# pt: não por aqui
+# tr: 不能这样做
+t-d8f6db27 = 不能这样做
+
+# pt: o PC está sem janela: nada para controlar
+# tr: 电脑没有窗口：没有可控制的
+t-5cc3a975 = 电脑没有窗口：没有可控制的
+
+# pt: o PC não está conectado ao Soulseek
+# tr: 电脑未连接 Soulseek
+t-3691cb99 = 电脑未连接 Soulseek
+
+# pt: pedido não encontrado
+# tr: 找不到请求
+t-11904fa0 = 找不到请求
+
+# pt: sem faixas legíveis
+# tr: 没有可读取的曲目
+t-8feeabc5 = 没有可读取的曲目
+
+# pt: álbum fora da coleção
+# tr: 专辑不在收藏中
+t-1a1bc7a6 = 专辑不在收藏中
+
 # pt: Nada para desfazer
 # tr: 没有可撤销的内容
 t-014be083 = 没有可撤销的内容
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } 首歌曲
 # pt: {n} tocadas; a música não está neste celular
 # tr: 播放 {n} 次；这首歌曲不在这部手机上
 t-e56faaea = 播放 { $n } 次；这首歌曲不在这部手机上
+
+# pt: chave do PC inválida
+# tr: 电脑密钥无效
+t-8ed9ff21 = 电脑密钥无效
+
+# pt: sem contato com o PC
+# tr: 无法联系电脑
+t-7c54a3cb = 无法联系电脑
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: 此设备尚未与电脑配对
+t-1f8def68 = 此设备尚未与电脑配对
+
+# pt: link de pareamento inválido
+# tr: 配对链接无效
+t-eb74a75f = 配对链接无效
+
+# pt: disco do aparelho
+# tr: 设备存储
+t-bbd42480 = 设备存储
+
+# pt: o arquivo mudou no PC
+# tr: 电脑上的文件已更改
+t-a24e2bbf = 电脑上的文件已更改
+
+# pt: o hash não confere
+# tr: 哈希不匹配
+t-550d0873 = 哈希不匹配
+
+# pt: transferência caiu
+# tr: 传输中断
+t-1cb2f3e0 = 传输中断
+
+# pt: transferência incompleta
+# tr: 传输未完成
+t-e18b8486 = 传输未完成
+
+# pt: ID da fila inválido
+# tr: 队列 ID 无效
+t-2f9a9a3a = 队列 ID 无效
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: 未知设备：请用电脑上的二维码配对
+t-b3495956 = 未知设备：请用电脑上的二维码配对
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: 文件不在发往此设备的范围内
+t-3f376ee3 = 文件不在发往此设备的范围内
+
+# pt: chamadas demais; espere um pouco
+# tr: 调用太多；请稍等
+t-b7119195 = 调用太多；请稍等
+
+# pt: código de pareamento errado ou vencido
+# tr: 配对码错误或已过期
+t-15a4a3af = 配对码错误或已过期
+
+# pt: esta operação não entra na fila sem rede
+# tr: 此操作无法在无网络时排队
+t-a6d353fd = 此操作无法在无网络时排队
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: 此设备已在电脑上被撤销；请重新配对
+t-3414131b = 此设备已在电脑上被撤销；请重新配对
+
+# pt: falta permitir este aparelho no PC
+# tr: 还需要在电脑上允许此设备
+t-799b680e = 还需要在电脑上允许此设备
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: 电脑没有给此设备这项权限
+t-03226301 = 电脑没有给此设备这项权限
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: 电脑上的文件已更改；请重新请求清单
+t-71fc7bae = 电脑上的文件已更改；请重新请求清单
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: 电脑上的设备配对已关闭
+t-64a130ae = 电脑上的设备配对已关闭
+
+# pt: pareamento desligado
+# tr: 配对已关闭
+t-a5c6c019 = 配对已关闭
+
+# pt: pedido da fila com mais de 14 dias
+# tr: 队列中的请求已超过 14 天
+t-129e17df = 队列中的请求已超过 14 天
+
+# pt: só no próprio PC
+# tr: 仅限电脑本机
+t-bdd09d5c = 仅限电脑本机
+
+# pt: tentativas demais; espere alguns minutos
+# tr: 尝试次数太多；请等几分钟
+t-3596dbcb = 尝试次数太多；请等几分钟
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 无法创建“喜欢”列表：{e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 加入心愿单：流水线会不时重试
 t-f6679fc1 = 加入心愿单：流水线会不时重试
-
-# pt: a esteira não respondeu
-# tr: 流水线没有响应
-t-6dfa93ef = 流水线没有响应
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 已请求“{titulo}”：流水线会搜索并下载

@@ -389,6 +389,8 @@ pub struct AndamentoSync {
     pub arquivos: u64,
     pub bytes_feitos: u64,
     pub bytes: u64,
+    pub albuns_feitos: u64,
+    pub albuns: u64,
     pub atual: String,
 }
 
@@ -610,6 +612,8 @@ impl Aparelho {
                             arquivos: p.arquivos,
                             bytes_feitos: p.bytes_feitos,
                             bytes: p.bytes,
+                            albuns_feitos: p.albuns_feitos,
+                            albuns: p.albuns,
                             atual: p.atual.clone(),
                         });
                     },

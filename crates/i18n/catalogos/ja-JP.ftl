@@ -232,6 +232,10 @@ t-0b276fe2 = { $album } を PC からまるごと受信中（{ $n }）
 # tr: 接続なし: PCが戻ったら送信されます
 t-02016940 = 接続なし: PCが戻ったら送信されます
 
+# pt: o PC não respondeu
+# tr: PCが応答しません
+t-6275f37f = PCが応答しません
+
 # pt: {album} não está na coleção do PC
 # tr: {album} は PC のコレクションにありません
 t-ee71234a = { $album } は PC のコレクションにありません
@@ -311,6 +315,42 @@ t-d098505c = ペアリングしました。次にPCでこのスマホを許可�
 # pt: Tocando
 # tr: 再生中
 t-d16db10b = 再生中
+
+# pt: O PC está montando a lista…
+# tr: PCがリストを作成中…
+t-49ad99a7 = PCがリストを作成中…
+
+# pt: Recebendo música do PC
+# tr: PCから音楽を受信中
+t-d30f9840 = PCから音楽を受信中
+
+# pt: Receber do PC
+# tr: PCから受信
+t-271e974b = PCから受信
+
+# pt: falta menos de 1 min
+# tr: 残り1分未満
+t-a54ee4a3 = 残り1分未満
+
+# pt: faltam ~{h} h {m} min
+# tr: 残り約{h}時間{m}分
+t-119d6d3d = 残り約{ $h }時間{ $m }分
+
+# pt: faltam ~{n} min
+# tr: 残り約{n}分
+t-46b02404 = 残り約{ $n }分
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} / {total} ファイル
+t-e2ea0ffe = { $feitos } / { $total } ファイル
+
+# pt: {feito} de {total}
+# tr: {feito} / {total}
+t-338273ed = { $feito } / { $total }
+
+# pt: álbum {n} de {total}
+# tr: アルバム {n} / {total}
+t-7f7c2630 = アルバム { $n } / { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: この曲を再生できませんでした({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = PCで「デバイス」を開き、「{ $v }」を許可してく�
 # tr: PCで: デバイス → スマホをペアリング。そのあと:
 t-0031a245 = PCで: デバイス → スマホをペアリング。そのあと:
 
+# pt: Não deu para receber: {motivo}
+# tr: 受信できませんでした: {motivo}
+t-75d21cec = 受信できませんでした: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PCがオフ、またはオフラインです。今行ったリクエストはキューに入り、PCが戻ったら送信されます。
 t-2db648dd = PCがオフ、またはオフラインです。今行ったリクエストはキューに入り、PCが戻ったら送信されます。
@@ -1536,9 +1580,9 @@ t-915ea927 = 音楽をリクエスト
 # tr: PCで次の曲へ
 t-759bb7d0 = PCで次の曲へ
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: {arquivos}件中{arquivosFeitos}件を受信中
-t-d17eef67 = { $arquivos }件中{ $arquivosFeitos }件を受信中
+# pt: Recebendo
+# tr: 受信中
+t-c6ac91f0 = 受信中
 
 # pt: Receber a música do PC
 # tr: PCから音楽を受信
@@ -1564,6 +1608,10 @@ t-05a79849 = Wi-Fiのみ
 # tr: ロスレスのみ
 t-777900bc = ロスレスのみ
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: まもなく自動で再試行します。
+t-c6c17d6d = まもなく自動で再試行します。
+
 # pt: Tocando no PC
 # tr: PCで再生中
 t-bdf59c3f = PCで再生中
@@ -1576,6 +1624,10 @@ t-e1e4c340 = 新しいファイル
 # tr: 新しいファイル
 t-86dce790 = 新しいファイル
 
+# pt: e mais {n}
+# tr: 他{n}件
+t-c82df446 = 他{ $n }件
+
 # pt: erro
 # tr: エラー
 t-356a7279 = エラー
@@ -1584,6 +1636,18 @@ t-356a7279 = エラー
 # tr: エラー
 t-209185be = エラー
 
+# pt: há {n} dias
+# tr: {n}日前
+t-0fa6a336 = { $n }日前
+
+# pt: há {n} h
+# tr: {n}時間前
+t-eb5cef13 = { $n }時間前
+
+# pt: há {n} min
+# tr: {n}分前
+t-8786ad03 = { $n }分前
+
 # pt: tudo em dia
 # tr: すべて最新です
 t-e4cfeb2d = すべて最新です
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = すべて最新です
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: PCの復帰を待っているリクエスト: {naFila}件
 t-c2142074 = PCの復帰を待っているリクエスト: { $naFila }件
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: キューに {naFila} 件：{motivo}。自動でもう一度試します。
+t-b9254fb1 = キューに { $naFila } 件：{ $motivo }。自動でもう一度試します。
 
 # pt: Última sincronização: {novo}
 # tr: 最終同期: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = ほかにPCに{ $v }件
 # pt: hoje {h}
 # tr: 今日 {h}
 t-89e7e37f = 今日 { $h }
-
-# pt: há {n} min
-# tr: {n}分前
-t-8786ad03 = { $n }分前
 
 # pt: ontem
 # tr: 昨日
@@ -2752,6 +2816,82 @@ t-a644312c = 起動時に自動でサインインするようになります
 # tr: アカウントが未設定です。Soulseek › アカウントでサインインしてください
 t-dcf833a7 = アカウントが未設定です。Soulseek › アカウントでサインインしてください
 
+# pt: a esteira está desligada no PC
+# tr: PC でパイプラインがオフです
+t-fa25152b = PC でパイプラインがオフです
+
+# pt: a esteira não respondeu
+# tr: パイプラインから応答がありません
+t-6dfa93ef = パイプラインから応答がありません
+
+# pt: a esteira não tem coleção escolhida
+# tr: パイプラインでコレクションが選ばれていません
+t-b83167b6 = パイプラインでコレクションが選ばれていません
+
+# pt: apagar exige confirmar
+# tr: 削除には確認が必要です
+t-d00f1718 = 削除には確認が必要です
+
+# pt: busca vazia
+# tr: 検索が空です
+t-408bfe12 = 検索が空です
+
+# pt: buscas demais nesta hora
+# tr: この 1 時間の検索が多すぎます
+t-0c7366f2 = この 1 時間の検索が多すぎます
+
+# pt: caminho inválido
+# tr: 無効なパス
+t-31b8bde7 = 無効なパス
+
+# pt: candidato não encontrado
+# tr: 候補が見つかりません
+t-509afa68 = 候補が見つかりません
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: 冪等キーは 8～80 文字にしてください
+t-c888a78a = 冪等キーは 8～80 文字にしてください
+
+# pt: escolha
+# tr: 選択
+t-83bc6c6a = 選択
+
+# pt: estatísticas: só a versão 1
+# tr: 統計：バージョン 1 のみ
+t-7567023b = 統計：バージョン 1 のみ
+
+# pt: falta a consulta ou o candidato
+# tr: 検索語か候補がありません
+t-972bf71f = 検索語か候補がありません
+
+# pt: faltam as playlists
+# tr: プレイリストがありません
+t-70b28579 = プレイリストがありません
+
+# pt: não por aqui
+# tr: この方法ではできません
+t-d8f6db27 = この方法ではできません
+
+# pt: o PC está sem janela: nada para controlar
+# tr: PC にウィンドウがありません：操作できるものがありません
+t-5cc3a975 = PC にウィンドウがありません：操作できるものがありません
+
+# pt: o PC não está conectado ao Soulseek
+# tr: PC が Soulseek に接続されていません
+t-3691cb99 = PC が Soulseek に接続されていません
+
+# pt: pedido não encontrado
+# tr: リクエストが見つかりません
+t-11904fa0 = リクエストが見つかりません
+
+# pt: sem faixas legíveis
+# tr: 読めるトラックがありません
+t-8feeabc5 = 読めるトラックがありません
+
+# pt: álbum fora da coleção
+# tr: アルバムがコレクションにありません
+t-1a1bc7a6 = アルバムがコレクションにありません
+
 # pt: Nada para desfazer
 # tr: 元に戻すものはありません
 t-014be083 = 元に戻すものはありません
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n }曲
 # pt: {n} tocadas; a música não está neste celular
 # tr: 再生{n}回。この曲はこのスマホにありません
 t-e56faaea = 再生{ $n }回。この曲はこのスマホにありません
+
+# pt: chave do PC inválida
+# tr: PC のキーが無効です
+t-8ed9ff21 = PC のキーが無効です
+
+# pt: sem contato com o PC
+# tr: PC と連絡がとれません
+t-7c54a3cb = PC と連絡がとれません
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: このデバイスはまだ PC とペアリングしていません
+t-1f8def68 = このデバイスはまだ PC とペアリングしていません
+
+# pt: link de pareamento inválido
+# tr: 無効なペアリングリンク
+t-eb74a75f = 無効なペアリングリンク
+
+# pt: disco do aparelho
+# tr: デバイスのストレージ
+t-bbd42480 = デバイスのストレージ
+
+# pt: o arquivo mudou no PC
+# tr: PC 上でファイルが変わりました
+t-a24e2bbf = PC 上でファイルが変わりました
+
+# pt: o hash não confere
+# tr: ハッシュが一致しません
+t-550d0873 = ハッシュが一致しません
+
+# pt: transferência caiu
+# tr: 転送が切れました
+t-1cb2f3e0 = 転送が切れました
+
+# pt: transferência incompleta
+# tr: 転送が完了していません
+t-e18b8486 = 転送が完了していません
+
+# pt: ID da fila inválido
+# tr: 無効なキュー ID
+t-2f9a9a3a = 無効なキュー ID
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: 不明なデバイス：PC の QR コードでペアリングしてください
+t-b3495956 = 不明なデバイス：PC の QR コードでペアリングしてください
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: このデバイスに送る対象外のファイルです
+t-3f376ee3 = このデバイスに送る対象外のファイルです
+
+# pt: chamadas demais; espere um pouco
+# tr: 呼び出しが多すぎます。少し待ってください
+t-b7119195 = 呼び出しが多すぎます。少し待ってください
+
+# pt: código de pareamento errado ou vencido
+# tr: ペアリングコードが違うか期限切れです
+t-15a4a3af = ペアリングコードが違うか期限切れです
+
+# pt: esta operação não entra na fila sem rede
+# tr: この操作はネットワークなしではキューに入れられません
+t-a6d353fd = この操作はネットワークなしではキューに入れられません
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: このデバイスは PC で取り消されました。もう一度ペアリングしてください
+t-3414131b = このデバイスは PC で取り消されました。もう一度ペアリングしてください
+
+# pt: falta permitir este aparelho no PC
+# tr: このデバイスをまだ PC で許可する必要があります
+t-799b680e = このデバイスをまだ PC で許可する必要があります
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: PC はこのデバイスにこの権限を与えていません
+t-03226301 = PC はこのデバイスにこの権限を与えていません
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: PC 上でファイルが変わりました。マニフェストをもう一度要求してください
+t-71fc7bae = PC 上でファイルが変わりました。マニフェストをもう一度要求してください
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: PC でデバイスのペアリングがオフです
+t-64a130ae = PC でデバイスのペアリングがオフです
+
+# pt: pareamento desligado
+# tr: ペアリングはオフです
+t-a5c6c019 = ペアリングはオフです
+
+# pt: pedido da fila com mais de 14 dias
+# tr: 14 日より古いキューのリクエスト
+t-129e17df = 14 日より古いキューのリクエスト
+
+# pt: só no próprio PC
+# tr: PC 本体でのみ
+t-bdd09d5c = PC 本体でのみ
+
+# pt: tentativas demais; espere alguns minutos
+# tr: 試行が多すぎます。数分待ってください
+t-3596dbcb = 試行が多すぎます。数分待ってください
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: お気に入りリストを作成できませんでした: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = すべて
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: ウィッシュリストに追加します。パイプラインが時々再試行します
 t-f6679fc1 = ウィッシュリストに追加します。パイプラインが時々再試行します
-
-# pt: a esteira não respondeu
-# tr: パイプラインから応答がありません
-t-6dfa93ef = パイプラインから応答がありません
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします

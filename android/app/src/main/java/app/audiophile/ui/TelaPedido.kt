@@ -1,6 +1,7 @@
 package app.audiophile.ui
 
 import app.audiophile.trf
+import app.audiophile.mensagemRemota
 import app.audiophile.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +64,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                 p = it
                 erro = null
             }
-            r.onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu") }
+            r.onFailure { erro = mensagemRemota(it) ?: tr("O PC não respondeu") }
             val est = p?.optString("state")
             delay(if (est == "buscando" || est == "baixando") 1500 else 4000)
         }
@@ -197,7 +198,7 @@ fun TelaFaltando(artista: String, nav: Navegacao, pad: PaddingValues) {
     LaunchedEffect(artista) {
         runCatching { pc.chamar(JSONObject().put("op", "faltando").put("artista", artista)) }
             .onSuccess { r = it }
-            .onFailure { erro = (it as? uniffi.audiophile_nucleo.ErroAparelho.Remoto)?.mensagem ?: tr("O PC não respondeu") }
+            .onFailure { erro = mensagemRemota(it) ?: tr("O PC não respondeu") }
     }
     val albuns = r?.optJSONArray("albums")?.let { a -> List(a.length()) { a.getJSONObject(it) } }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {

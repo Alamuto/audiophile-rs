@@ -232,6 +232,10 @@ t-0b276fe2 = { $album } bi tevahî ji PC tê wergirtin ({ $n })
 # tr: Girêdan tune: dema PC vegere tê şandin
 t-02016940 = Girêdan tune: dema PC vegere tê şandin
 
+# pt: o PC não respondeu
+# tr: PC bersiv neda
+t-6275f37f = PC bersiv neda
+
 # pt: {album} não está na coleção do PC
 # tr: {album} ne di berhevoka PC de ye
 t-ee71234a = { $album } ne di berhevoka PC de ye
@@ -311,6 +315,42 @@ t-d098505c = Hat girêdan. Niha vê telefonê li ser PC destûr bide.
 # pt: Tocando
 # tr: Lê tê dan
 t-d16db10b = Lê tê dan
+
+# pt: O PC está montando a lista…
+# tr: PC lîsteyê amade dike…
+t-49ad99a7 = PC lîsteyê amade dike…
+
+# pt: Recebendo música do PC
+# tr: Muzîk ji PC tê wergirtin
+t-d30f9840 = Muzîk ji PC tê wergirtin
+
+# pt: Receber do PC
+# tr: Ji PC wergire
+t-271e974b = Ji PC wergire
+
+# pt: falta menos de 1 min
+# tr: kêmtir ji 1 deq maye
+t-a54ee4a3 = kêmtir ji 1 deq maye
+
+# pt: faltam ~{h} h {m} min
+# tr: ~{h} st {m} deq maye
+t-119d6d3d = ~{ $h } st { $m } deq maye
+
+# pt: faltam ~{n} min
+# tr: ~{n} deq maye
+t-46b02404 = ~{ $n } deq maye
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} ji {total} pelan
+t-e2ea0ffe = { $feitos } ji { $total } pelan
+
+# pt: {feito} de {total}
+# tr: {feito} ji {total}
+t-338273ed = { $feito } ji { $total }
+
+# pt: álbum {n} de {total}
+# tr: albûm {n} ji {total}
+t-7f7c2630 = albûm { $n } ji { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: Ev stran nehat lêdan ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = Li ser PC, Cîhazan veke û “{ $v }” destûr bide. Ev dîmen bi
 # tr: Li ser PC: Cîhaz → Telefonekê bigirêde. Paşê:
 t-0031a245 = Li ser PC: Cîhaz → Telefonekê bigirêde. Paşê:
 
+# pt: Não deu para receber: {motivo}
+# tr: Nehat wergirtin: {motivo}
+t-75d21cec = Nehat wergirtin: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC girtî ye an bê înternet e. Daxwazên niha tên kirin dikevin rêzê û dema ew vegere tên şandin.
 t-2db648dd = PC girtî ye an bê înternet e. Daxwazên niha tên kirin dikevin rêzê û dema ew vegere tên şandin.
@@ -1536,9 +1580,9 @@ t-915ea927 = Muzîkê bixwaze
 # tr: Ya piştre li ser PC
 t-759bb7d0 = Ya piştre li ser PC
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: {arquivosFeitos} ji {arquivos} tê wergirtin
-t-d17eef67 = { $arquivosFeitos } ji { $arquivos } tê wergirtin
+# pt: Recebendo
+# tr: Tê wergirtin
+t-c6ac91f0 = Tê wergirtin
 
 # pt: Receber a música do PC
 # tr: Muzîkê ji PC werbigire
@@ -1564,6 +1608,10 @@ t-05a79849 = Tenê bi Wi-Fi
 # tr: Tenê bê windabûn
 t-777900bc = Tenê bê windabûn
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: Di demek nêzîk de bi xwe dîsa diceribîne.
+t-c6c17d6d = Di demek nêzîk de bi xwe dîsa diceribîne.
+
 # pt: Tocando no PC
 # tr: Li ser PC lê tê dan
 t-bdf59c3f = Li ser PC lê tê dan
@@ -1576,6 +1624,10 @@ t-e1e4c340 = pelê nû
 # tr: pelên nû
 t-86dce790 = pelên nû
 
+# pt: e mais {n}
+# tr: û {n} yên din
+t-c82df446 = û { $n } yên din
+
 # pt: erro
 # tr: çewtî
 t-356a7279 = çewtî
@@ -1584,6 +1636,18 @@ t-356a7279 = çewtî
 # tr: çewtî
 t-209185be = çewtî
 
+# pt: há {n} dias
+# tr: {n} roj berê
+t-0fa6a336 = { $n } roj berê
+
+# pt: há {n} h
+# tr: {n} st berê
+t-eb5cef13 = { $n } st berê
+
+# pt: há {n} min
+# tr: {n} deq berê
+t-8786ad03 = { $n } deq berê
+
 # pt: tudo em dia
 # tr: her tişt nûjen e
 t-e4cfeb2d = her tişt nûjen e
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = her tişt nûjen e
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} daxwaz li benda vegera PC ne
 t-c2142074 = { $naFila } daxwaz li benda vegera PC ne
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} daxwaz di rêzê de: {motivo}. Dê bixwe dîsa biceribîne.
+t-b9254fb1 = { $naFila } daxwaz di rêzê de: { $motivo }. Dê bixwe dîsa biceribîne.
 
 # pt: Última sincronização: {novo}
 # tr: Hevgirtina dawî: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = û { $v } din li ser PC
 # pt: hoje {h}
 # tr: îro {h}
 t-89e7e37f = îro { $h }
-
-# pt: há {n} min
-# tr: {n} deq berê
-t-8786ad03 = { $n } deq berê
 
 # pt: ontem
 # tr: duh
@@ -2752,6 +2816,82 @@ t-a644312c = êdî dema vedibe bi serê xwe dikeve
 # tr: tu hesab nehatiye sazkirin; di Soulseek › Hesab de têkeve
 t-dcf833a7 = tu hesab nehatiye sazkirin; di Soulseek › Hesab de têkeve
 
+# pt: a esteira está desligada no PC
+# tr: xeta pêvajoyê li ser komputerê girtî ye
+t-fa25152b = xeta pêvajoyê li ser komputerê girtî ye
+
+# pt: a esteira não respondeu
+# tr: boriya PC bersiv neda
+t-6dfa93ef = boriya PC bersiv neda
+
+# pt: a esteira não tem coleção escolhida
+# tr: xeta pêvajoyê komeke hilbijartî tune
+t-b83167b6 = xeta pêvajoyê komeke hilbijartî tune
+
+# pt: apagar exige confirmar
+# tr: jêbirin pejirandinê dixwaze
+t-d00f1718 = jêbirin pejirandinê dixwaze
+
+# pt: busca vazia
+# tr: lêgerîna vala
+t-408bfe12 = lêgerîna vala
+
+# pt: buscas demais nesta hora
+# tr: di vê saetê de gelek lêgerîn
+t-0c7366f2 = di vê saetê de gelek lêgerîn
+
+# pt: caminho inválido
+# tr: rêya nederbasdar
+t-31b8bde7 = rêya nederbasdar
+
+# pt: candidato não encontrado
+# tr: namzed nehat dîtin
+t-509afa68 = namzed nehat dîtin
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: mifteya idempotentiyê divê 8 heta 80 tîp be
+t-c888a78a = mifteya idempotentiyê divê 8 heta 80 tîp be
+
+# pt: escolha
+# tr: hilbijartin
+t-83bc6c6a = hilbijartin
+
+# pt: estatísticas: só a versão 1
+# tr: statîstîk: tenê guhertoya 1
+t-7567023b = statîstîk: tenê guhertoya 1
+
+# pt: falta a consulta ou o candidato
+# tr: pirs an namzed kêm e
+t-972bf71f = pirs an namzed kêm e
+
+# pt: faltam as playlists
+# tr: lîsteyên lêdanê kêm in
+t-70b28579 = lîsteyên lêdanê kêm in
+
+# pt: não por aqui
+# tr: ne bi vî awayî
+t-d8f6db27 = ne bi vî awayî
+
+# pt: o PC está sem janela: nada para controlar
+# tr: komputer pencere tune: tiştek ji bo kontrolkirinê tune
+t-5cc3a975 = komputer pencere tune: tiştek ji bo kontrolkirinê tune
+
+# pt: o PC não está conectado ao Soulseek
+# tr: komputer bi Soulseek ve ne girêdayî ye
+t-3691cb99 = komputer bi Soulseek ve ne girêdayî ye
+
+# pt: pedido não encontrado
+# tr: daxwaz nehat dîtin
+t-11904fa0 = daxwaz nehat dîtin
+
+# pt: sem faixas legíveis
+# tr: tu stranên xwendinbar tune
+t-8feeabc5 = tu stranên xwendinbar tune
+
+# pt: álbum fora da coleção
+# tr: albûm li derveyî komê ye
+t-1a1bc7a6 = albûm li derveyî komê ye
+
 # pt: Nada para desfazer
 # tr: Tiştek ji bo betalkirinê tune
 t-014be083 = Tiştek ji bo betalkirinê tune
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } stran
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} lêdan; stran li vê telefonê tune ye
 t-e56faaea = { $n } lêdan; stran li vê telefonê tune ye
+
+# pt: chave do PC inválida
+# tr: mifteya komputerê nederbasdar e
+t-8ed9ff21 = mifteya komputerê nederbasdar e
+
+# pt: sem contato com o PC
+# tr: têkilî bi komputerê re tune
+t-7c54a3cb = têkilî bi komputerê re tune
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: ev amûr hîn bi komputerekê re nehatiye cotkirin
+t-1f8def68 = ev amûr hîn bi komputerekê re nehatiye cotkirin
+
+# pt: link de pareamento inválido
+# tr: lînka cotkirinê nederbasdar e
+t-eb74a75f = lînka cotkirinê nederbasdar e
+
+# pt: disco do aparelho
+# tr: bîra amûrê
+t-bbd42480 = bîra amûrê
+
+# pt: o arquivo mudou no PC
+# tr: pel li ser komputerê guherî
+t-a24e2bbf = pel li ser komputerê guherî
+
+# pt: o hash não confere
+# tr: hash li hev nayê
+t-550d0873 = hash li hev nayê
+
+# pt: transferência caiu
+# tr: veguhastin qut bû
+t-1cb2f3e0 = veguhastin qut bû
+
+# pt: transferência incompleta
+# tr: veguhastin ne temam e
+t-e18b8486 = veguhastin ne temam e
+
+# pt: ID da fila inválido
+# tr: nasnameya rêzê nederbasdar e
+t-2f9a9a3a = nasnameya rêzê nederbasdar e
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: amûra nenas: bi QR-ya komputerê cot bike
+t-b3495956 = amûra nenas: bi QR-ya komputerê cot bike
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: pel li derveyî tiştên ku diçin vê amûrê ye
+t-3f376ee3 = pel li derveyî tiştên ku diçin vê amûrê ye
+
+# pt: chamadas demais; espere um pouco
+# tr: gelek bang; hinekî bisekine
+t-b7119195 = gelek bang; hinekî bisekine
+
+# pt: código de pareamento errado ou vencido
+# tr: koda cotkirinê şaş an qedandî ye
+t-15a4a3af = koda cotkirinê şaş an qedandî ye
+
+# pt: esta operação não entra na fila sem rede
+# tr: ev kar bê tor nikare bikeve rêzê
+t-a6d353fd = ev kar bê tor nikare bikeve rêzê
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: ev amûr li ser komputerê hate betalkirin; dîsa cot bike
+t-3414131b = ev amûr li ser komputerê hate betalkirin; dîsa cot bike
+
+# pt: falta permitir este aparelho no PC
+# tr: hîn divê destûr ji vê amûrê re li ser komputerê were dayîn
+t-799b680e = hîn divê destûr ji vê amûrê re li ser komputerê were dayîn
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: komputerê ev destûr nedaye vê amûrê
+t-03226301 = komputerê ev destûr nedaye vê amûrê
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: pel li ser komputerê guherî; manîfestê dîsa bixwaze
+t-71fc7bae = pel li ser komputerê guherî; manîfestê dîsa bixwaze
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: cotkirina amûran li ser komputerê girtî ye
+t-64a130ae = cotkirina amûran li ser komputerê girtî ye
+
+# pt: pareamento desligado
+# tr: cotkirin girtî ye
+t-a5c6c019 = cotkirin girtî ye
+
+# pt: pedido da fila com mais de 14 dias
+# tr: daxwaza di rêzê de ji 14 rojan kevntir e
+t-129e17df = daxwaza di rêzê de ji 14 rojan kevntir e
+
+# pt: só no próprio PC
+# tr: tenê li ser komputerê bixwe
+t-bdd09d5c = tenê li ser komputerê bixwe
+
+# pt: tentativas demais; espere alguns minutos
+# tr: gelek hewldan; çend deqeyan bisekine
+t-3596dbcb = gelek hewldan; çend deqeyan bisekine
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Lîsteya Hezkirî nehat çêkirin: {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = Hemû
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
 t-f6679fc1 = Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
-
-# pt: a esteira não respondeu
-# tr: boriya PC bersiv neda
-t-6dfa93ef = boriya PC bersiv neda
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” hat xwestin: boriya PC digere û dadixe

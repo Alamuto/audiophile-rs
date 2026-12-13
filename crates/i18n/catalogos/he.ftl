@@ -232,6 +232,10 @@ t-0b276fe2 = מקבל את { $album } במלואו מהמחשב ({ $n })
 # tr: אין חיבור: יישלח כשהמחשב יחזור
 t-02016940 = אין חיבור: יישלח כשהמחשב יחזור
 
+# pt: o PC não respondeu
+# tr: המחשב לא ענה
+t-6275f37f = המחשב לא ענה
+
 # pt: {album} não está na coleção do PC
 # tr: {album} לא נמצא באוסף של המחשב
 t-ee71234a = { $album } לא נמצא באוסף של המחשב
@@ -311,6 +315,42 @@ t-d098505c = הצימוד הושלם. עכשיו אשרו את הטלפון הז
 # pt: Tocando
 # tr: מתנגן
 t-d16db10b = מתנגן
+
+# pt: O PC está montando a lista…
+# tr: המחשב מכין את הרשימה…
+t-49ad99a7 = המחשב מכין את הרשימה…
+
+# pt: Recebendo música do PC
+# tr: מקבל מוזיקה מהמחשב
+t-d30f9840 = מקבל מוזיקה מהמחשב
+
+# pt: Receber do PC
+# tr: קבלה מהמחשב
+t-271e974b = קבלה מהמחשב
+
+# pt: falta menos de 1 min
+# tr: נותרה פחות מדקה
+t-a54ee4a3 = נותרה פחות מדקה
+
+# pt: faltam ~{h} h {m} min
+# tr: נותרו ~{h} שע׳ {m} דק׳
+t-119d6d3d = נותרו ~{ $h } שע׳ { $m } דק׳
+
+# pt: faltam ~{n} min
+# tr: נותרו ~{n} דק׳
+t-46b02404 = נותרו ~{ $n } דק׳
+
+# pt: {feitos} de {total} arquivos
+# tr: {feitos} מתוך {total} קבצים
+t-e2ea0ffe = { $feitos } מתוך { $total } קבצים
+
+# pt: {feito} de {total}
+# tr: {feito} מתוך {total}
+t-338273ed = { $feito } מתוך { $total }
+
+# pt: álbum {n} de {total}
+# tr: אלבום {n} מתוך {total}
+t-7f7c2630 = אלבום { $n } מתוך { $total }
 
 # pt: Não deu para tocar esta faixa ({e})
 # tr: לא ניתן להשמיע את הרצועה הזו ({e})
@@ -1492,6 +1532,10 @@ t-f9fa6292 = במחשב, פתחו "מכשירים" ואשרו את “{ $v }”.
 # tr: במחשב: מכשירים ← צימוד טלפון. אחר כך:
 t-0031a245 = במחשב: מכשירים ← צימוד טלפון. אחר כך:
 
+# pt: Não deu para receber: {motivo}
+# tr: לא ניתן לקבל: {motivo}
+t-75d21cec = לא ניתן לקבל: { $motivo }
+
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
 t-2db648dd = המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
@@ -1536,9 +1580,9 @@ t-915ea927 = בקשת מוזיקה
 # tr: הבא במחשב
 t-759bb7d0 = הבא במחשב
 
-# pt: Recebendo {arquivosFeitos} de {arquivos}
-# tr: מקבל {arquivosFeitos} מתוך {arquivos}
-t-d17eef67 = מקבל { $arquivosFeitos } מתוך { $arquivos }
+# pt: Recebendo
+# tr: מקבל
+t-c6ac91f0 = מקבל
 
 # pt: Receber a música do PC
 # tr: קבלת מוזיקה מהמחשב
@@ -1564,6 +1608,10 @@ t-05a79849 = רק ב-Wi-Fi
 # tr: רק ללא אובדן
 t-777900bc = רק ללא אובדן
 
+# pt: Tenta de novo sozinho daqui a pouco.
+# tr: ינסה שוב בעצמו בעוד רגע.
+t-c6c17d6d = ינסה שוב בעצמו בעוד רגע.
+
 # pt: Tocando no PC
 # tr: מתנגן במחשב
 t-bdf59c3f = מתנגן במחשב
@@ -1576,6 +1624,10 @@ t-e1e4c340 = קובץ חדש
 # tr: קבצים חדשים
 t-86dce790 = קבצים חדשים
 
+# pt: e mais {n}
+# tr: ועוד {n}
+t-c82df446 = ועוד { $n }
+
 # pt: erro
 # tr: שגיאה
 t-356a7279 = שגיאה
@@ -1584,6 +1636,18 @@ t-356a7279 = שגיאה
 # tr: שגיאות
 t-209185be = שגיאות
 
+# pt: há {n} dias
+# tr: לפני {n} ימים
+t-0fa6a336 = לפני { $n } ימים
+
+# pt: há {n} h
+# tr: לפני {n} שע׳
+t-eb5cef13 = לפני { $n } שע׳
+
+# pt: há {n} min
+# tr: לפני {n} דק׳
+t-8786ad03 = לפני { $n } דק׳
+
 # pt: tudo em dia
 # tr: הכול מעודכן
 t-e4cfeb2d = הכול מעודכן
@@ -1591,6 +1655,10 @@ t-e4cfeb2d = הכול מעודכן
 # pt: {naFila} pedido(s) esperando o PC voltar
 # tr: {naFila} בקשות ממתינות שהמחשב יחזור
 t-c2142074 = { $naFila } בקשות ממתינות שהמחשב יחזור
+
+# pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+# tr: {naFila} בקשות בתור: {motivo}. ינסה שוב לבד.
+t-b9254fb1 = { $naFila } בקשות בתור: { $motivo }. ינסה שוב לבד.
 
 # pt: Última sincronização: {novo}
 # tr: סנכרון אחרון: {novo}
@@ -1903,10 +1971,6 @@ t-10c3b516 = ועוד { $v } במחשב
 # pt: hoje {h}
 # tr: היום {h}
 t-89e7e37f = היום { $h }
-
-# pt: há {n} min
-# tr: לפני {n} דק׳
-t-8786ad03 = לפני { $n } דק׳
 
 # pt: ontem
 # tr: אתמול
@@ -2752,6 +2816,82 @@ t-a644312c = מעכשיו מתחבר מעצמו בפתיחה
 # tr: לא הוגדר חשבון; התחברו ב-Soulseek › חשבון
 t-dcf833a7 = לא הוגדר חשבון; התחברו ב-Soulseek › חשבון
 
+# pt: a esteira está desligada no PC
+# tr: צינור העיבוד כבוי במחשב
+t-fa25152b = צינור העיבוד כבוי במחשב
+
+# pt: a esteira não respondeu
+# tr: פס הייצור לא הגיב
+t-6dfa93ef = פס הייצור לא הגיב
+
+# pt: a esteira não tem coleção escolhida
+# tr: לצינור העיבוד אין אוסף נבחר
+t-b83167b6 = לצינור העיבוד אין אוסף נבחר
+
+# pt: apagar exige confirmar
+# tr: מחיקה דורשת אישור
+t-d00f1718 = מחיקה דורשת אישור
+
+# pt: busca vazia
+# tr: חיפוש ריק
+t-408bfe12 = חיפוש ריק
+
+# pt: buscas demais nesta hora
+# tr: יותר מדי חיפושים בשעה הזו
+t-0c7366f2 = יותר מדי חיפושים בשעה הזו
+
+# pt: caminho inválido
+# tr: נתיב לא תקין
+t-31b8bde7 = נתיב לא תקין
+
+# pt: candidato não encontrado
+# tr: המועמד לא נמצא
+t-509afa68 = המועמד לא נמצא
+
+# pt: chave de idempotência com 8 a 80 caracteres
+# tr: מפתח האידמפוטנטיות חייב להיות בן 8 עד 80 תווים
+t-c888a78a = מפתח האידמפוטנטיות חייב להיות בן 8 עד 80 תווים
+
+# pt: escolha
+# tr: בחירה
+t-83bc6c6a = בחירה
+
+# pt: estatísticas: só a versão 1
+# tr: סטטיסטיקה: רק גרסה 1
+t-7567023b = סטטיסטיקה: רק גרסה 1
+
+# pt: falta a consulta ou o candidato
+# tr: חסרים השאילתה או המועמד
+t-972bf71f = חסרים השאילתה או המועמד
+
+# pt: faltam as playlists
+# tr: חסרות רשימות ההשמעה
+t-70b28579 = חסרות רשימות ההשמעה
+
+# pt: não por aqui
+# tr: לא בדרך הזו
+t-d8f6db27 = לא בדרך הזו
+
+# pt: o PC está sem janela: nada para controlar
+# tr: למחשב אין חלון: אין מה לשלוט
+t-5cc3a975 = למחשב אין חלון: אין מה לשלוט
+
+# pt: o PC não está conectado ao Soulseek
+# tr: המחשב לא מחובר ל-Soulseek
+t-3691cb99 = המחשב לא מחובר ל-Soulseek
+
+# pt: pedido não encontrado
+# tr: הבקשה לא נמצאה
+t-11904fa0 = הבקשה לא נמצאה
+
+# pt: sem faixas legíveis
+# tr: אין רצועות קריאות
+t-8feeabc5 = אין רצועות קריאות
+
+# pt: álbum fora da coleção
+# tr: האלבום מחוץ לאוסף
+t-1a1bc7a6 = האלבום מחוץ לאוסף
+
 # pt: Nada para desfazer
 # tr: אין מה לבטל
 t-014be083 = אין מה לבטל
@@ -2791,6 +2931,102 @@ t-f1fd9bb2 = { $n } רצועות
 # pt: {n} tocadas; a música não está neste celular
 # tr: {n} השמעות; הרצועה לא נמצאת בטלפון הזה
 t-e56faaea = { $n } השמעות; הרצועה לא נמצאת בטלפון הזה
+
+# pt: chave do PC inválida
+# tr: מפתח המחשב לא תקין
+t-8ed9ff21 = מפתח המחשב לא תקין
+
+# pt: sem contato com o PC
+# tr: אין קשר עם המחשב
+t-7c54a3cb = אין קשר עם המחשב
+
+# pt: este aparelho ainda não pareou com um PC
+# tr: המכשיר הזה עוד לא הוצמד למחשב
+t-1f8def68 = המכשיר הזה עוד לא הוצמד למחשב
+
+# pt: link de pareamento inválido
+# tr: קישור הצמדה לא תקין
+t-eb74a75f = קישור הצמדה לא תקין
+
+# pt: disco do aparelho
+# tr: אחסון המכשיר
+t-bbd42480 = אחסון המכשיר
+
+# pt: o arquivo mudou no PC
+# tr: הקובץ השתנה במחשב
+t-a24e2bbf = הקובץ השתנה במחשב
+
+# pt: o hash não confere
+# tr: ה-hash לא תואם
+t-550d0873 = ה-hash לא תואם
+
+# pt: transferência caiu
+# tr: ההעברה נקטעה
+t-1cb2f3e0 = ההעברה נקטעה
+
+# pt: transferência incompleta
+# tr: ההעברה לא הושלמה
+t-e18b8486 = ההעברה לא הושלמה
+
+# pt: ID da fila inválido
+# tr: מזהה תור לא תקין
+t-2f9a9a3a = מזהה תור לא תקין
+
+# pt: aparelho desconhecido: pareie pelo QR do PC
+# tr: מכשיר לא מוכר: הצמידו דרך ה-QR של המחשב
+t-b3495956 = מכשיר לא מוכר: הצמידו דרך ה-QR של המחשב
+
+# pt: arquivo fora do que vai para este aparelho
+# tr: קובץ מחוץ למה שנשלח למכשיר הזה
+t-3f376ee3 = קובץ מחוץ למה שנשלח למכשיר הזה
+
+# pt: chamadas demais; espere um pouco
+# tr: יותר מדי קריאות; המתינו רגע
+t-b7119195 = יותר מדי קריאות; המתינו רגע
+
+# pt: código de pareamento errado ou vencido
+# tr: קוד הצמדה שגוי או שפג תוקפו
+t-15a4a3af = קוד הצמדה שגוי או שפג תוקפו
+
+# pt: esta operação não entra na fila sem rede
+# tr: אי אפשר להכניס פעולה זו לתור בלי רשת
+t-a6d353fd = אי אפשר להכניס פעולה זו לתור בלי רשת
+
+# pt: este aparelho foi revogado no PC; pareie de novo
+# tr: המכשיר הזה בוטל במחשב; הצמידו מחדש
+t-3414131b = המכשיר הזה בוטל במחשב; הצמידו מחדש
+
+# pt: falta permitir este aparelho no PC
+# tr: עדיין צריך לאשר את המכשיר הזה במחשב
+t-799b680e = עדיין צריך לאשר את המכשיר הזה במחשב
+
+# pt: o PC não deu esta permissão a este aparelho
+# tr: המחשב לא נתן למכשיר הזה את ההרשאה הזו
+t-03226301 = המחשב לא נתן למכשיר הזה את ההרשאה הזו
+
+# pt: o arquivo mudou no PC; peça o manifesto de novo
+# tr: הקובץ השתנה במחשב; בקשו שוב את המניפסט
+t-71fc7bae = הקובץ השתנה במחשב; בקשו שוב את המניפסט
+
+# pt: o pareamento de aparelhos está desligado no PC
+# tr: הצמדת מכשירים כבויה במחשב
+t-64a130ae = הצמדת מכשירים כבויה במחשב
+
+# pt: pareamento desligado
+# tr: הצמדה כבויה
+t-a5c6c019 = הצמדה כבויה
+
+# pt: pedido da fila com mais de 14 dias
+# tr: בקשה בתור ישנה מ-14 ימים
+t-129e17df = בקשה בתור ישנה מ-14 ימים
+
+# pt: só no próprio PC
+# tr: רק במחשב עצמו
+t-bdd09d5c = רק במחשב עצמו
+
+# pt: tentativas demais; espere alguns minutos
+# tr: יותר מדי ניסיונות; המתינו כמה דקות
+t-3596dbcb = יותר מדי ניסיונות; המתינו כמה דקות
 
 # pt: Não deu para criar a lista Amei: {e}
 # tr: לא ניתן ליצור את רשימת "אהבתי": {e}
@@ -4175,10 +4411,6 @@ t-f5e31faa = הכול
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
 t-f6679fc1 = עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
-
-# pt: a esteira não respondeu
-# tr: פס הייצור לא הגיב
-t-6dfa93ef = פס הייצור לא הגיב
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: “{titulo}” התבקש: פס הייצור מחפש ומוריד
