@@ -137,3 +137,14 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     escolher, ao contrário do que a tela promete. Agora vai com `auto` (baixa sozinho com candidato de
     confiança alta; sem um, pede a escolha) e com o "Aceita MP3" (campo novo `permitir_perdas` no pedido; um PC
     antigo ignora).
+- **Depois da 1.0.3 (12/12, commit 8138f90, ainda não publicado):**
+  - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
+    segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos
+    aparelhos esperavam. Na coleção real (5.089 faixas) uma varredura sem mudanças leva ~6,7 s. Agora a
+    varredura usa uma conexão só dela (uma por vez); teste `motor_indexa_avisa_e_acerta_pastas` prende o banco
+    das telas e a varredura termina mesmo assim.
+  - *Fio no meio das páginas de álbum/artista/faixa.* A foto do fundo (modo cobrir) passava do próprio quadro
+    e aparecia na fileira de pixel meio transparente da borda do degradê. Foto cortada num quadro menor e o
+    degradê passa da borda; conferido nos pixels.
+  - *Celular sem as músicas novas:* não é defeito: a escolha do celular no PC está "Nada" (Tudo desligado e
+    nenhum artista/álbum/playlist). Quem muda é o usuário, em Aparelhos.
