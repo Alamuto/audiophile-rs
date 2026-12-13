@@ -2240,6 +2240,10 @@ t-1f0293f4 = gói đã tải về không khớp (SHA-256 khác); chưa cài đ�
 # tr: gói không có audiophile-desktop.exe
 t-daf1ff5f = gói không có audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
+t-0ed47a2c = gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
+
 # pt: Abrir com
 # tr: Mở bằng
 t-1e7a308a = Mở bằng
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: đang mở tìm kiếm Soulseek để bạn chọn
 # tr: {falta}: hãy bật pipeline và kết nối với Soulseek
 t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 bộ lọc không phù hợp với các dải tần nên bị bỏ qua
-t-6c62153e = ; 1 bộ lọc không phù hợp với các dải tần nên bị bỏ qua
+# pt: : 1 filtro, exato
+# tr: : 1 bộ lọc, chính xác
+t-e20f4b8d = : 1 bộ lọc, chính xác
+
+# pt: : {n} filtros, exatos
+# tr: : {n} bộ lọc, chính xác
+t-babec5f8 = : { $n } bộ lọc, chính xác
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; đã bỏ qua 1 bộ lọc không phải đỉnh hay kệ
+t-aa33be30 = ; đã bỏ qua 1 bộ lọc không phải đỉnh hay kệ
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 dải tần nằm trong khoảng ±{a0_f} dB so với hồ sơ
 t-974a7e45 = ; 10 dải tần nằm trong khoảng ±{ $a0_f } dB so với hồ sơ
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} bộ lọc không phù hợp với các dải tần nên bị bỏ qua
-t-069676e8 = ; { $n } bộ lọc không phù hợp với các dải tần nên bị bỏ qua
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; đã bỏ qua {n} bộ lọc không phải đỉnh hay kệ
+t-61da73fd = ; đã bỏ qua { $n } bộ lọc không phải đỉnh hay kệ
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Bộ nhớ tạm đang trống. Hãy sao chép văn bản ParametricEQ hoặc GraphicEQ từ AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Yêu cầu pipeline một bản lossless thật
 # pt: Pequenas
 # tr: Nhỏ
 t-42125457 = Nhỏ
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Hồ sơ tham số phát chính xác; các thanh chỉ là gần đúng, và kéo chúng sẽ quay về mười dải
+t-6b5badcf = Hồ sơ tham số phát chính xác; các thanh chỉ là gần đúng, và kéo chúng sẽ quay về mười dải
 
 # pt: Perfis de conversão
 # tr: Hồ sơ chuyển đổi

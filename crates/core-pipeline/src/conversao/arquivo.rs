@@ -804,6 +804,7 @@ fn gerar_por_dentro(
         }
         Saida::Flac(e, _) => {
             e.terminar().map_err(|e| format!("FLAC: {e}"))?;
+            conferir_flac_gravado(tmp, ctx.cancelar)?;
         }
         Saida::Wav(w) => w.terminar().map_err(|e| format!("WAV: {e}"))?,
     }
@@ -811,6 +812,24 @@ fn gerar_por_dentro(
         aplicar_rg(tmp, m.resultado(), &mut res);
     }
     Ok(res)
+}
+
+/// O FLAC que o gravador (`flacenc`, em Rust puro) acabou de escrever é lido de volta inteiro e o
+/// MD5 dele conferido com o do áudio que entrou: um erro do gravador vira falha da conversão, e não
+/// um arquivo estragado na coleção. FLAC decodifica a centenas de vezes o tempo real.
+fn conferir_flac_gravado(tmp: &Path, cancelar: &AtomicBool) -> Result<(), String> {
+    let c = core_audio::decodificar::conferir(tmp, cancelar).map_err(|e| format!("FLAC gravado não abre: {e}"))?;
+    if cancelar.load(Ordering::Relaxed) {
+        return Ok(());
+    }
+    if !c.integro() || c.md5_ok != Some(true) {
+        let p = c.problema();
+        return Err(format!(
+            "FLAC gravado não confere: {}",
+            if p.is_empty() { "sem MD5".to_owned() } else { p }
+        ));
+    }
+    Ok(())
 }
 
 fn aplicar_rg(tmp: &Path, medida: Result<Option<Sonoridade>, String>, res: &mut Resultado) {
@@ -1355,6 +1374,22 @@ pub(crate) mod testes {
         assert!(sobras(&t.0).is_empty());
         // de novo: pula
         assert_eq!(rodar(&o, &d, &op, Some(&m), None).status, Status::Pulado);
+    }
+
+    #[test]
+    fn flac_gravado_estragado_reprova() {
+        let t = Tmp::new("conv-flac-ruim");
+        let p = t.0.join("a.flac");
+        flac_com(&p, 3.0, &[("TITLE", "x")], None);
+        let nao = AtomicBool::new(false);
+        assert_eq!(conferir_flac_gravado(&p, &nao), Ok(()));
+        // um byte trocado no meio do áudio: o MD5 (ou o CRC do quadro) acusa
+        let mut b = std::fs::read(&p).unwrap();
+        let meio = b.len() / 2;
+        b[meio] ^= 0x5a;
+        std::fs::write(&p, &b).unwrap();
+        let e = conferir_flac_gravado(&p, &nao).unwrap_err();
+        assert!(e.starts_with("FLAC gravado não confere"), "{e}");
     }
 
     #[test]

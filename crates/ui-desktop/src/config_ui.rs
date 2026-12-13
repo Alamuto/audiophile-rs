@@ -290,6 +290,8 @@ impl Ajuste {
             Ajuste::Banda(i) => {
                 c.audio.equalizador.resize(10, 0.0);
                 c.audio.equalizador[i] = v;
+                // mexer numa banda sai do perfil paramétrico (as barras mostravam a aproximação dele)
+                c.audio.eq_parametrico.clear();
                 c.audio.eq_predefinido = PREDEFINIDOS
                     .iter()
                     .find(|(_, g)| g.iter().zip(&c.audio.equalizador).all(|(a, b)| (a - b).abs() < 0.01))
@@ -327,11 +329,46 @@ impl Ajuste {
     }
 }
 
+fn filtro_cfg(f: &core_audio::dsp::FiltroEq) -> engine::config::FiltroEqCfg {
+    use core_audio::dsp::TipoFiltro;
+    engine::config::FiltroEqCfg {
+        tipo: match f.tipo {
+            TipoFiltro::Pico => "PK",
+            TipoFiltro::PrateleiraGraves => "LSC",
+            TipoFiltro::PrateleiraAgudos => "HSC",
+        }
+        .into(),
+        fc: f.fc,
+        ganho: f.ganho,
+        q: f.q,
+    }
+}
+
+fn filtro_eq(f: &engine::config::FiltroEqCfg) -> Option<core_audio::dsp::FiltroEq> {
+    use core_audio::dsp::TipoFiltro;
+    let tipo = match f.tipo.to_ascii_uppercase().as_str() {
+        "PK" => TipoFiltro::Pico,
+        "LSC" => TipoFiltro::PrateleiraGraves,
+        "HSC" => TipoFiltro::PrateleiraAgudos,
+        _ => return None,
+    };
+    Some(core_audio::dsp::FiltroEq {
+        tipo,
+        fc: f.fc,
+        ganho: f.ganho,
+        q: f.q,
+    })
+}
+
 /// O aviso depois de importar: o nome, e quando for o caso, o quanto as bandas ficam longe do
 /// perfil e os filtros deixados de fora.
 pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
     let mut t = trf!("AutoEQ de “{nome}” aplicado", nome = nome);
-    if p.erro_db >= 0.75 {
+    if p.filtros.len() == 1 {
+        t.push_str(tr!(": 1 filtro, exato"));
+    } else if !p.filtros.is_empty() {
+        t.push_str(&trf!(": {n} filtros, exatos", n = p.filtros.len()));
+    } else if p.erro_db >= 0.75 {
         t.push_str(
             &trf!(
                 "; as 10 bandas ficam a ±{a0_f} dB do perfil",
@@ -342,8 +379,11 @@ pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
     }
     match p.ignorados {
         0 => {}
-        1 => t.push_str(tr!("; 1 filtro que não cabe em bandas ficou de fora")),
-        n => t.push_str(&trf!("; {n} filtros que não cabem em bandas ficaram de fora", n = n)),
+        1 => t.push_str(tr!("; 1 filtro que não é pico nem prateleira ficou de fora")),
+        n => t.push_str(&trf!(
+            "; {n} filtros que não são pico nem prateleira ficaram de fora",
+            n = n
+        )),
     }
     t
 }
@@ -658,11 +698,15 @@ pub fn atalho_da_tecla(k: &gpui_kit::Keystroke) -> Option<String> {
 /// Põe no player tudo o que é de áudio na configuração (ao abrir e a cada mudança).
 pub fn aplicar_audio(player: &Player, a: &Audio) {
     player.definir_crossfade(a.crossfade_s.max(0.0));
-    let mut g = [0.0; 10];
-    if a.eq_ligado && a.equalizador.len() == 10 {
-        g.copy_from_slice(&a.equalizador);
+    if a.eq_ligado && !a.eq_parametrico.is_empty() {
+        player.definir_equalizador_parametrico(a.eq_parametrico.iter().filter_map(filtro_eq).collect());
+    } else {
+        let mut g = [0.0; 10];
+        if a.eq_ligado && a.equalizador.len() == 10 {
+            g.copy_from_slice(&a.equalizador);
+        }
+        player.definir_equalizador(g);
     }
-    player.definir_equalizador(g);
     player.definir_replaygain(AjusteRg {
         modo: match a.replaygain.as_str() {
             "faixa" => ModoRg::Faixa,
@@ -835,6 +879,7 @@ impl Casca {
                 if let Some((n, g)) = PREDEFINIDOS.get(*i) {
                     let _ = self.motor.mudar_config(|c| {
                         c.audio.equalizador = g.to_vec();
+                        c.audio.eq_parametrico.clear();
                         c.audio.eq_predefinido = (*n).to_owned();
                         c.audio.eq_ligado = true;
                     });
@@ -891,6 +936,7 @@ impl Casca {
             AcaoConfig::ZerarEq => {
                 let _ = self.motor.mudar_config(|c| {
                     c.audio.equalizador = vec![0.0; 10];
+                    c.audio.eq_parametrico.clear();
                     c.audio.eq_predefinido = "Plano".into();
                 });
                 self.animar_bandas();
@@ -1232,6 +1278,8 @@ impl Casca {
         };
         let r = self.motor.mudar_config(|c| {
             c.audio.equalizador = p.ganhos.to_vec();
+            // paramétrico toca exato; as barras ficam com a aproximação, só para mostrar
+            c.audio.eq_parametrico = p.filtros.iter().map(filtro_cfg).collect();
             c.audio.eq_predefinido = trf!("AutoEQ · {nome}", nome = nome);
             c.audio.eq_ligado = true;
         });
@@ -1579,13 +1627,23 @@ mod testes {
 
     #[test]
     fn aviso_do_autoeq_conta_o_que_importa() {
+        // paramétrico: toca exato, o aviso diz quantos filtros e o que ficou de fora
         let mut p = core_audio::autoeq::ler("Filter 1: ON PK Fc 1000 Hz Gain 3 dB Q 1.41").unwrap();
-        assert_eq!(texto_autoeq(&p, "HD 600"), "AutoEQ de “HD 600” aplicado");
-        p.erro_db = 1.14;
+        assert_eq!(
+            texto_autoeq(&p, "HD 600"),
+            "AutoEQ de “HD 600” aplicado: 1 filtro, exato"
+        );
         p.ignorados = 2;
         assert_eq!(
             texto_autoeq(&p, "HD 600"),
-            "AutoEQ de “HD 600” aplicado; as 10 bandas ficam a ±1,1 dB do perfil; 2 filtros que não cabem em bandas ficaram de fora"
+            "AutoEQ de “HD 600” aplicado: 1 filtro, exato; 2 filtros que não são pico nem prateleira ficaram de fora"
+        );
+        // GraphicEQ: fica nas 10 bandas e o aviso diz o quanto se afastam do perfil
+        let mut g = core_audio::autoeq::ler("GraphicEQ: 20 -3; 1000 0; 20000 2").unwrap();
+        g.erro_db = 1.14;
+        assert_eq!(
+            texto_autoeq(&g, "HD 600"),
+            "AutoEQ de “HD 600” aplicado; as 10 bandas ficam a ±1,1 dB do perfil"
         );
     }
 }

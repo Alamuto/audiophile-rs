@@ -39,6 +39,22 @@ pub fn reduzir(mut pastas: Vec<PathBuf>) -> Vec<PathBuf> {
     res
 }
 
+/// As pastas a rever por causa de um lote de avisos. Se o sistema perdeu avisos (no Windows, o
+/// buffer do `ReadDirectoryChangesW` encheu numa cópia grande), não dá para saber o que mudou: revê
+/// as raízes inteiras.
+fn pastas_do_lote(eventos: &[notify_debouncer_full::DebouncedEvent], raizes: &[PathBuf]) -> Vec<PathBuf> {
+    if eventos.iter().any(|e| e.need_rescan()) {
+        return reduzir(raizes.to_vec());
+    }
+    reduzir(
+        eventos
+            .iter()
+            .filter(|e| !e.kind.is_access())
+            .flat_map(|e| e.paths.iter().map(|p| pasta_afetada(p)))
+            .collect(),
+    )
+}
+
 /// Começa a observar `raizes`. `ao_mudar` recebe as pastas a rever, já reduzidas, numa thread do
 /// observador; erros do sistema de arquivos vão para `ao_falhar`.
 pub fn observar(
@@ -47,14 +63,10 @@ pub fn observar(
     mut ao_mudar: impl FnMut(Vec<PathBuf>) + Send + 'static,
     mut ao_falhar: impl FnMut(String) + Send + 'static,
 ) -> Result<Observador, ErroObservar> {
+    let todas = raizes.to_vec();
     let mut debouncer = new_debouncer(calma, None, move |r: DebounceEventResult| match r {
         Ok(eventos) => {
-            let pastas: Vec<PathBuf> = eventos
-                .iter()
-                .filter(|e| !e.kind.is_access())
-                .flat_map(|e| e.paths.iter().map(|p| pasta_afetada(p)))
-                .collect();
-            let pastas = reduzir(pastas);
+            let pastas = pastas_do_lote(&eventos, &todas);
             if !pastas.is_empty() {
                 ao_mudar(pastas);
             }
@@ -94,6 +106,22 @@ mod testes {
                 PathBuf::from("D:/m/b")
             ]
         );
+    }
+
+    #[test]
+    fn aviso_perdido_reve_as_raizes_inteiras() {
+        use notify::event::{EventKind, Flag};
+        use notify_debouncer_full::DebouncedEvent;
+        let raizes = [PathBuf::from("D:/m"), PathBuf::from("E:/n")];
+        let ev = |e: notify::Event| DebouncedEvent::new(e, std::time::Instant::now());
+        let normal = ev(notify::Event::new(EventKind::Create(notify::event::CreateKind::File))
+            .add_path(PathBuf::from("D:/m/a/1.flac")));
+        assert_eq!(
+            pastas_do_lote(std::slice::from_ref(&normal), &raizes),
+            [PathBuf::from("D:/m/a")]
+        );
+        let perdido = ev(notify::Event::new(EventKind::Other).set_flag(Flag::Rescan));
+        assert_eq!(pastas_do_lote(&[normal, perdido], &raizes), raizes);
     }
 
     #[test]

@@ -194,12 +194,25 @@ pub struct Audio {
     pub eq_ligado: bool,
     /// Nome do predefinido escolhido; vazio quando o usuário mexeu nas bandas.
     pub eq_predefinido: String,
+    /// Perfil paramétrico (AutoEQ) tocado exato; vazio = as 10 bandas. Mexer numa banda, escolher um
+    /// predefinido ou zerar volta às bandas.
+    pub eq_parametrico: Vec<FiltroEqCfg>,
     /// Somado ao ganho do ReplayGain, em dB (-15 a +15).
     pub preamp_db: f32,
     /// O ReplayGain nunca deixa o pico passar de 0 dBFS.
     pub evitar_corte: bool,
     /// Ao abrir, volta a fila e a posição de quando fechou.
     pub lembrar_sessao: bool,
+}
+
+/// Um filtro do equalizador paramétrico no `config.toml`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FiltroEqCfg {
+    /// `PK` (pico), `LSC` (prateleira de graves) ou `HSC` (prateleira de agudos), como no AutoEQ.
+    pub tipo: String,
+    pub fc: f64,
+    pub ganho: f64,
+    pub q: f64,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -351,6 +364,7 @@ impl Default for Audio {
             equalizador: vec![0.0; 10],
             eq_ligado: false,
             eq_predefinido: "Plano".into(),
+            eq_parametrico: Vec::new(),
             preamp_db: 0.0,
             evitar_corte: true,
             lembrar_sessao: true,

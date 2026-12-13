@@ -2240,6 +2240,10 @@ t-1f0293f4 = preuzeti paket ne odgovara (drukčiji SHA-256); ništa nije instali
 # tr: paket ne sadrži audiophile-desktop.exe
 t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: paket nema valjan potpis izdavača; ništa nije instalirano
+t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
+
 # pt: Abrir com
 # tr: Otvori pomoću
 t-1e7a308a = Otvori pomoću
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: otvaram Soulseek pretragu da odaberete
 # tr: {falta}: uključite pipeline i spojite se na Soulseek
 t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filtar koji ne stane u pojaseve izostavljen je
-t-6c62153e = ; 1 filtar koji ne stane u pojaseve izostavljen je
+# pt: : 1 filtro, exato
+# tr: : 1 filtar, točno
+t-e20f4b8d = : 1 filtar, točno
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filtara, točno
+t-babec5f8 = : { $n } filtara, točno
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; izostavljen je 1 filtar koji nije vršni ni policni
+t-aa33be30 = ; izostavljen je 1 filtar koji nije vršni ni policni
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 pojaseva ostaje unutar ±{a0_f} dB od profila
 t-974a7e45 = ; 10 pojaseva ostaje unutar ±{ $a0_f } dB od profila
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; filtara koji ne staju u pojaseve izostavljeno je: {n}
-t-069676e8 = ; filtara koji ne staju u pojaseve izostavljeno je: { $n }
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; izostavljeni filtri koji nisu vršni ni policni: {n}
+t-61da73fd = ; izostavljeni filtri koji nisu vršni ni policni: { $n }
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Međuspremnik je prazan. Kopirajte tekst ParametricEQ ili GraphicEQ iz AutoEQ-a.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Zatraži od pipelinea stvarno verziju bez gubitaka
 # pt: Pequenas
 # tr: Male
 t-42125457 = Male
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametarski profil svira točno; trake prikazuju približno, a pomicanje vraća na deset pojaseva
+t-6b5badcf = Parametarski profil svira točno; trake prikazuju približno, a pomicanje vraća na deset pojaseva
 
 # pt: Perfis de conversão
 # tr: Profili pretvorbe

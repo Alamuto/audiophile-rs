@@ -5,13 +5,13 @@
 //!   com filtros PK, LSC e HSC;
 //! - `GraphicEQ.txt`: `GraphicEQ: 20 -6.4; 21 -6.4; …` (frequência e ganho).
 //!
-//! O alvo é a resposta desses filtros. As 10 bandas daqui (picos de uma oitava, os mesmos
-//! filtros do `dsp`) são ajustadas a esse alvo por mínimos quadrados numa grade logarítmica de
-//! 20 Hz a 20 kHz. O pré-amplificador do arquivo é ignorado: o equalizador daqui já desce o
-//! tanto do maior reforço.
+//! Um perfil paramétrico toca **exato**: os filtros vão como vieram para o equalizador paramétrico
+//! (`Equalizador::definir_parametrico`). Para mostrar nas 10 barras (e para o GraphicEQ, que não
+//! tem filtros), as 10 bandas são ajustadas à resposta por mínimos quadrados numa grade logarítmica
+//! de 20 Hz a 20 kHz. O pré-amplificador do arquivo é ignorado: o equalizador daqui já desce o tanto
+//! do maior reforço da curva.
 
-use crate::dsp::{BANDAS, LIMITE_DB};
-use std::f64::consts::PI;
+use crate::dsp::{self, BANDAS, FiltroEq, LIMITE_DB, TipoFiltro as Tipo};
 
 const TAXA: f64 = 48_000.0;
 const PONTOS: usize = 120;
@@ -32,73 +32,18 @@ pub struct Perfil {
     /// Filtros que não dá para reproduzir (passa-alta, passa-baixa…), deixados de fora.
     pub ignorados: usize,
     pub formato: Formato,
+    /// Os filtros do perfil paramétrico, como vieram (vazio no GraphicEQ): é o que toca.
+    pub filtros: Vec<FiltroEq>,
 }
 
-#[derive(Clone, Copy)]
-enum Tipo {
-    Pico,
-    PrateleiraGraves,
-    PrateleiraAgudos,
-}
+type Filtro = FiltroEq;
 
-#[derive(Clone, Copy)]
-struct Filtro {
-    tipo: Tipo,
-    fc: f64,
-    ganho: f64,
-    q: f64,
-}
-
-/// Coeficientes RBJ normalizados (b0, b1, b2, a1, a2).
 fn coeficientes(f: Filtro) -> [f64; 5] {
-    let fc = f.fc.clamp(10.0, TAXA * 0.45);
-    let a = 10f64.powf(f.ganho / 40.0);
-    let w = 2.0 * PI * fc / TAXA;
-    let (s, c) = w.sin_cos();
-    let alfa = s / (2.0 * f.q.max(0.05));
-    let (b0, b1, b2, a0, a1, a2) = match f.tipo {
-        Tipo::Pico => (
-            1.0 + alfa * a,
-            -2.0 * c,
-            1.0 - alfa * a,
-            1.0 + alfa / a,
-            -2.0 * c,
-            1.0 - alfa / a,
-        ),
-        Tipo::PrateleiraGraves => {
-            let r = 2.0 * a.sqrt() * alfa;
-            (
-                a * ((a + 1.0) - (a - 1.0) * c + r),
-                2.0 * a * ((a - 1.0) - (a + 1.0) * c),
-                a * ((a + 1.0) - (a - 1.0) * c - r),
-                (a + 1.0) + (a - 1.0) * c + r,
-                -2.0 * ((a - 1.0) + (a + 1.0) * c),
-                (a + 1.0) + (a - 1.0) * c - r,
-            )
-        }
-        Tipo::PrateleiraAgudos => {
-            let r = 2.0 * a.sqrt() * alfa;
-            (
-                a * ((a + 1.0) + (a - 1.0) * c + r),
-                -2.0 * a * ((a - 1.0) + (a + 1.0) * c),
-                a * ((a + 1.0) + (a - 1.0) * c - r),
-                (a + 1.0) - (a - 1.0) * c + r,
-                2.0 * ((a - 1.0) - (a + 1.0) * c),
-                (a + 1.0) - (a - 1.0) * c - r,
-            )
-        }
-    };
-    [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0]
+    dsp::coeficientes(f, TAXA)
 }
 
-/// Resposta em dB de um filtro na frequência `f`.
 fn resposta_db(k: [f64; 5], f: f64) -> f64 {
-    let w = 2.0 * PI * f / TAXA;
-    let (c1, s1) = (w.cos(), -w.sin());
-    let (c2, s2) = ((2.0 * w).cos(), -(2.0 * w).sin());
-    let (nr, ni) = (k[0] + k[1] * c1 + k[2] * c2, k[1] * s1 + k[2] * s2);
-    let (dr, di) = (1.0 + k[3] * c1 + k[4] * c2, k[3] * s1 + k[4] * s2);
-    10.0 * ((nr * nr + ni * ni) / (dr * dr + di * di)).max(1e-30).log10()
+    dsp::resposta_db(k, f, TAXA)
 }
 
 fn grade() -> Vec<f64> {
@@ -154,6 +99,7 @@ pub fn ler(texto: &str) -> Result<Perfil, String> {
     let fs = grade();
     let mut alvo = vec![0.0; PONTOS];
     let mut ignorados = 0;
+    let mut parametricos = Vec::new();
     let formato;
     if let Some(dados) = texto.lines().find_map(|l| {
         l.trim()
@@ -203,6 +149,7 @@ pub fn ler(texto: &str) -> Result<Perfil, String> {
                 "não achei filtros do AutoEQ nem um GraphicEQ no texto".into()
             });
         }
+        parametricos = filtros.clone();
         for f in filtros {
             let k = coeficientes(f);
             for (a, &x) in alvo.iter_mut().zip(&fs) {
@@ -216,6 +163,7 @@ pub fn ler(texto: &str) -> Result<Perfil, String> {
         erro_db: erro as f32,
         ignorados,
         formato,
+        filtros: parametricos,
     })
 }
 
@@ -379,6 +327,18 @@ mod testes {
         assert_eq!(p.formato, Formato::Grafico);
         assert!(p.ganhos[0] > 3.0, "{:?}", p.ganhos);
         assert!(p.ganhos[5].abs() < 1.0, "o meio fica perto de zero: {:?}", p.ganhos);
+    }
+
+    #[test]
+    fn parametrico_guarda_os_filtros_para_tocar_exato() {
+        let t = "Preamp: -6.2 dB\nFilter 1: ON LSC Fc 105 Hz Gain 6.0 dB Q 0.70\nFilter 2: ON PK Fc 3200 Hz Gain -4.5 dB Q 4.00\nFilter 3: ON HSC Fc 10000 Hz Gain 2.0 dB Q 0.70\nFilter 4: ON LP Fc 18000 Hz Q 0.7";
+        let p = ler(t).unwrap();
+        assert_eq!(p.filtros.len(), 3);
+        assert_eq!(p.ignorados, 1);
+        assert_eq!(p.filtros[1].tipo, Tipo::Pico);
+        assert!((p.filtros[1].q - 4.0).abs() < 1e-9);
+        // GraphicEQ não tem filtros: fica nas 10 bandas
+        assert!(ler("GraphicEQ: 20 -3; 1000 0; 20000 2").unwrap().filtros.is_empty());
     }
 
     #[test]

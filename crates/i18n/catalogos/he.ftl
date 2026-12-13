@@ -2240,6 +2240,10 @@ t-1f0293f4 = החבילה שהורדה לא תואמת (SHA-256 שונה); דב�
 # tr: בחבילה אין את audiophile-desktop.exe
 t-daf1ff5f = בחבילה אין את audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
+t-0ed47a2c = לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
+
 # pt: Abrir com
 # tr: פתיחה באמצעות
 t-1e7a308a = פתיחה באמצעות
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: פותח את החיפוש ב-Soulseek כדי שתבח�
 # tr: {falta}: הפעילו את פס הייצור והתחברו ל-Soulseek
 t-10adb368 = { $falta }: הפעילו את פס הייצור והתחברו ל-Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; מסנן אחד שלא מתאים ללהקות נשאר בחוץ
-t-6c62153e = ; מסנן אחד שלא מתאים ללהקות נשאר בחוץ
+# pt: : 1 filtro, exato
+# tr: : מסנן אחד, במדויק
+t-e20f4b8d = : מסנן אחד, במדויק
+
+# pt: : {n} filtros, exatos
+# tr: : {n} מסננים, במדויק
+t-babec5f8 = : { $n } מסננים, במדויק
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; מסנן אחד שאינו שיא או מדף הושמט
+t-aa33be30 = ; מסנן אחד שאינו שיא או מדף הושמט
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 הלהקות נשארות בטווח של ±{a0_f} dB מהפרופיל
 t-974a7e45 = ; 10 הלהקות נשארות בטווח של ±{ $a0_f } dB מהפרופיל
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} מסננים שלא מתאימים ללהקות נשארו בחוץ
-t-069676e8 = ; { $n } מסננים שלא מתאימים ללהקות נשארו בחוץ
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; הושמטו {n} מסננים שאינם שיא או מדף
+t-61da73fd = ; הושמטו { $n } מסננים שאינם שיא או מדף
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: הלוח ריק. העתיקו את הטקסט של ParametricEQ או GraphicEQ מ-AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = לבקש מפס הייצור גרסה ללא אובדן אמיתי�
 # pt: Pequenas
 # tr: קטנים
 t-42125457 = קטנים
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: פרופיל פרמטרי מתנגן במדויק; הפסים מציגים קירוב, והזזתם מחזירה לעשרה פסים
+t-6b5badcf = פרופיל פרמטרי מתנגן במדויק; הפסים מציגים קירוב, והזזתם מחזירה לעשרה פסים
 
 # pt: Perfis de conversão
 # tr: פרופילי המרה

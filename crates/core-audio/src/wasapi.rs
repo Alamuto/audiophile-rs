@@ -20,6 +20,19 @@ fn iniciar_com() {
     let _ = initialize_mta();
 }
 
+/// Põe a linha de execução atual no agendador multimídia do Windows (MMCSS, tarefa "Pro Audio"):
+/// prioridade de áudio, para a placa não ficar sem dados quando o PC está ocupado. Devolve se deu
+/// certo; sem o serviço (raro), segue com a prioridade normal.
+pub fn prioridade_de_audio() -> bool {
+    use windows_sys::Win32::System::Threading::AvSetMmThreadCharacteristicsW;
+    let nome: Vec<u16> = "Pro Audio".encode_utf16().chain(Some(0)).collect();
+    let mut indice = 0u32;
+    // SAFETY: `nome` termina em zero e vive durante a chamada; `indice` é um u32 válido. O handle
+    // devolvido não é revertido: vale enquanto a linha existir.
+    let h = unsafe { AvSetMmThreadCharacteristicsW(nome.as_ptr(), &mut indice) };
+    !h.is_null()
+}
+
 fn err(ctx: &str) -> impl Fn(wasapi::WasapiError) -> ErroSaida + '_ {
     move |e| ErroSaida::Abrir(format!("{ctx}: {e}"))
 }

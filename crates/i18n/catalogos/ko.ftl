@@ -2240,6 +2240,10 @@ t-1f0293f4 = 다운로드한 패키지가 일치하지 않아요 (SHA-256이 달
 # tr: 패키지에 audiophile-desktop.exe가 없어요
 t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
+t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
+
 # pt: Abrir com
 # tr: 연결 프로그램
 t-1e7a308a = 연결 프로그램
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: 선택할 수 있도록 Soulseek 검색을 여는 중
 # tr: {falta}: 파이프라인을 켜고 Soulseek에 연결하세요
 t-10adb368 = { $falta }: 파이프라인을 켜고 Soulseek에 연결하세요
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 밴드에 맞지 않는 필터 1개는 제외됐어요
-t-6c62153e = ; 밴드에 맞지 않는 필터 1개는 제외됐어요
+# pt: : 1 filtro, exato
+# tr: : 필터 1개, 정확하게
+t-e20f4b8d = : 필터 1개, 정확하게
+
+# pt: : {n} filtros, exatos
+# tr: : 필터 {n}개, 정확하게
+t-babec5f8 = : 필터 { $n }개, 정확하게
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 피크나 셸프가 아닌 필터 1개를 제외했습니다
+t-aa33be30 = ; 피크나 셸프가 아닌 필터 1개를 제외했습니다
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10개 밴드는 프로필에서 ±{a0_f} dB 이내로 유지돼요
 t-974a7e45 = ; 10개 밴드는 프로필에서 ±{ $a0_f } dB 이내로 유지돼요
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; 밴드에 맞지 않는 필터 {n}개는 제외됐어요
-t-069676e8 = ; 밴드에 맞지 않는 필터 { $n }개는 제외됐어요
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; 피크나 셸프가 아닌 필터 {n}개를 제외했습니다
+t-61da73fd = ; 피크나 셸프가 아닌 필터 { $n }개를 제외했습니다
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: 클립보드가 비어 있어요. AutoEQ의 ParametricEQ 또는 GraphicEQ 텍스트를 복사하세요.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = 파이프라인에 진짜 무손실 버전 요청
 # pt: Pequenas
 # tr: 작게
 t-42125457 = 작게
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: 파라메트릭 프로필을 정확하게 재생 중입니다. 막대는 근사치이며, 움직이면 10밴드로 돌아갑니다
+t-6b5badcf = 파라메트릭 프로필을 정확하게 재생 중입니다. 막대는 근사치이며, 움직이면 10밴드로 돌아갑니다
 
 # pt: Perfis de conversão
 # tr: 변환 프로필

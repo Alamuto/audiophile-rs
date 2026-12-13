@@ -2395,7 +2395,9 @@ impl Casca {
             "cfg_eq",
             "sliders-horizontal",
             tr!("Equalizador"),
-            if excl {
+            if !cfg.audio.eq_parametrico.is_empty() {
+                tr!("Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas")
+            } else if excl {
                 tr!("No modo exclusivo com tudo plano, o som continua bit-perfect")
             } else {
                 tr!("Dez bandas; escolha um predefinido ou mexa à mão")

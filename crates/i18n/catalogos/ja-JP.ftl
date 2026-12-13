@@ -2240,6 +2240,10 @@ t-1f0293f4 = ダウンロードしたパッケージが一致しません(SHA-25
 # tr: パッケージにaudiophile-desktop.exeが含まれていません
 t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
+t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
+
 # pt: Abrir com
 # tr: このアプリで開く
 t-1e7a308a = このアプリで開く
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: 選べるようにSoulseekの検索を開きます
 # tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
 t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: 。バンドに収まらないフィルター1件は除外されました
-t-6c62153e = 。バンドに収まらないフィルター1件は除外されました
+# pt: : 1 filtro, exato
+# tr: ：フィルター 1 個（正確）
+t-e20f4b8d = ：フィルター 1 個（正確）
+
+# pt: : {n} filtros, exatos
+# tr: ：{n} 個のフィルター（正確）
+t-babec5f8 = ：{ $n } 個のフィルター（正確）
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: 。ピークでもシェルフでもないフィルター 1 個を除外しました
+t-aa33be30 = 。ピークでもシェルフでもないフィルター 1 個を除外しました
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: 。10バンドはプロファイルから±{a0_f} dB以内に収まります
 t-974a7e45 = 。10バンドはプロファイルから±{ $a0_f } dB以内に収まります
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: 。バンドに収まらないフィルター{n}件は除外されました
-t-069676e8 = 。バンドに収まらないフィルター{ $n }件は除外されました
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: 。ピークでもシェルフでもないフィルター {n} 個を除外しました
+t-61da73fd = 。ピークでもシェルフでもないフィルター { $n } 個を除外しました
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: クリップボードが空です。AutoEQのParametricEQまたはGraphicEQのテキストをコピーしてください。
@@ -6760,6 +6772,10 @@ t-6d332ca9 = パイプラインに本物のロスレス版を依頼
 # pt: Pequenas
 # tr: 小
 t-42125457 = 小
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: パラメトリックプロファイルを正確に再生中。バーは近似表示で、動かすと 10 バンドに戻ります
+t-6b5badcf = パラメトリックプロファイルを正確に再生中。バーは近似表示で、動かすと 10 バンドに戻ります
 
 # pt: Perfis de conversão
 # tr: 変換プロファイル

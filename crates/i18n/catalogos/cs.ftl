@@ -2240,6 +2240,10 @@ t-1f0293f4 = stažený balíček nesouhlasí (jiný SHA-256); nic se nenainstalo
 # tr: balíček neobsahuje audiophile-desktop.exe
 t-daf1ff5f = balíček neobsahuje audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
+t-0ed47a2c = balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
+
 # pt: Abrir com
 # tr: Otevřít v aplikaci
 t-1e7a308a = Otevřít v aplikaci
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: otevírá se hledání na Soulseeku, abyste si vybrali
 # tr: {falta}: zapněte pipeline a připojte se k Soulseeku
 t-10adb368 = { $falta }: zapněte pipeline a připojte se k Soulseeku
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filtr, který se nevejde do pásem, byl vynechán
-t-6c62153e = ; 1 filtr, který se nevejde do pásem, byl vynechán
+# pt: : 1 filtro, exato
+# tr: : 1 filtr, přesně
+t-e20f4b8d = : 1 filtr, přesně
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filtrů, přesně
+t-babec5f8 = : { $n } filtrů, přesně
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filtr, který není špička ani šelf, byl vynechán
+t-aa33be30 = ; 1 filtr, který není špička ani šelf, byl vynechán
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 pásem zůstává v rozmezí ±{a0_f} dB od profilu
 t-974a7e45 = ; 10 pásem zůstává v rozmezí ±{ $a0_f } dB od profilu
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; filtrů, které se nevejdou do pásem, bylo vynecháno: {n}
-t-069676e8 = ; filtrů, které se nevejdou do pásem, bylo vynecháno: { $n }
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; vynechané filtry, které nejsou špička ani šelf: {n}
+t-61da73fd = ; vynechané filtry, které nejsou špička ani šelf: { $n }
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Schránka je prázdná. Zkopírujte text ParametricEQ nebo GraphicEQ z AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Požádat pipeline o skutečně bezeztrátovou verzi
 # pt: Pequenas
 # tr: Malé
 t-42125457 = Malé
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametrický profil hraje přesně; pruhy ukazují přiblížení a jejich posunutí vrátí deset pásem
+t-6b5badcf = Parametrický profil hraje přesně; pruhy ukazují přiblížení a jejich posunutí vrátí deset pásem
 
 # pt: Perfis de conversão
 # tr: Profily převodu

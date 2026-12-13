@@ -18,7 +18,7 @@ use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use crate::decodificar::{Decodificador, ErroDecodificar};
-use crate::dsp::{AjusteRg, Equalizador, Espectro, Rampa, ganho_rg};
+use crate::dsp::{AjusteRg, Equalizador, Espectro, FiltroEq, Rampa, ganho_rg};
 use crate::fila::{Fila, Item, Repetir};
 use crate::reamostrar::Reamostrador;
 use crate::saida::{Abridor, Dispositivo, FormatoSaida, Pedido, Saida, TipoAmostra};
@@ -278,6 +278,8 @@ struct Ctrl {
     volume: f32,
     mudo: bool,
     eq: [f32; 10],
+    /// perfil paramétrico (AutoEQ exato); com ele, as 10 bandas não valem
+    eq_parametrico: Option<Arc<Vec<FiltroEq>>>,
     rg: AjusteRg,
     crossfade_s: f32,
     exclusivo: bool,
@@ -346,6 +348,7 @@ impl Player {
                 volume: 1.0,
                 mudo: false,
                 eq: [0.0; 10],
+                eq_parametrico: None,
                 rg: AjusteRg::default(),
                 crossfade_s: 0.0,
                 exclusivo: false,
@@ -518,8 +521,20 @@ impl Player {
         self.com(|_, c| c.mudo = m);
     }
 
+    /// As 10 bandas (sai do perfil paramétrico).
     pub fn definir_equalizador(&self, ganhos: [f32; 10]) {
-        self.com(|_, c| c.eq = ganhos);
+        self.com(|_, c| {
+            c.eq = ganhos;
+            c.eq_parametrico = None;
+        });
+    }
+
+    /// Um perfil paramétrico tocado como veio (filtros vazios = equalizador neutro).
+    pub fn definir_equalizador_parametrico(&self, filtros: Vec<FiltroEq>) {
+        self.com(|_, c| {
+            c.eq = [0.0; 10];
+            c.eq_parametrico = Some(Arc::new(filtros));
+        });
     }
 
     pub fn definir_replaygain(&self, a: AjusteRg) {
@@ -1185,6 +1200,9 @@ struct Tocando {
 }
 
 fn saida(n: &Nucleo) {
+    // sem o MMCSS (raro) a saída segue com a prioridade normal
+    #[cfg(windows)]
+    let _ = crate::wasapi::prioridade_de_audio();
     let mut dev: Option<Box<dyn Saida>> = None;
     let mut formato: Option<FormatoSaida> = None;
     let mut eq = Equalizador::novo(48_000, 2);
@@ -1205,10 +1223,16 @@ fn saida(n: &Nucleo) {
     let mut estava_abaixada = false;
 
     while !n.sair.load(Ordering::SeqCst) {
-        let (estado, vol, eqg, abaixada) = {
+        let (estado, vol, eqg, eqp, abaixada) = {
             let c = n.ctrl.lock().unwrap();
             let abaixada = c.abaixar_ate.is_some_and(|t| Instant::now() < t);
-            (c.estado, if c.mudo { 0.0 } else { c.volume }, c.eq, abaixada)
+            (
+                c.estado,
+                if c.mudo { 0.0 } else { c.volume },
+                c.eq,
+                c.eq_parametrico.clone(),
+                abaixada,
+            )
         };
 
         if estado != Estado::Tocando {
@@ -1351,8 +1375,11 @@ fn saida(n: &Nucleo) {
             }
             let _ = d.iniciar();
         }
-        if eqg != eq.ganhos() {
-            eq.definir(eqg);
+        match eqp {
+            Some(p) if !eq.parametrico().is_some_and(|a| Arc::ptr_eq(a, &p)) => eq.definir_parametrico(p),
+            Some(_) => {}
+            None if eq.parametrico().is_some() || eqg != eq.ganhos() => eq.definir(eqg),
+            None => {}
         }
         // som da interface por cima: abaixa rápido, volta devagar
         let (alvo_vol, ms) = if abaixada {

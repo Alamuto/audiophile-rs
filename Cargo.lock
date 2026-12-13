@@ -1266,6 +1266,7 @@ dependencies = [
  "symphonia-opus",
  "thiserror 2.0.21",
  "wasapi",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2015,6 +2016,7 @@ dependencies = [
  "core-store",
  "ctrlc",
  "dirs 7.0.0",
+ "ed25519-dalek",
  "i18n",
  "jiff",
  "rusqlite",

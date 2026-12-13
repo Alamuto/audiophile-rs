@@ -2240,6 +2240,10 @@ t-1f0293f4 = 下载的安装包校验不符（SHA-256 不同）；未安装任�
 # tr: 安装包中没有 audiophile-desktop.exe
 t-daf1ff5f = 安装包中没有 audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: 安装包没有发布者的有效签名；未安装任何内容
+t-0ed47a2c = 安装包没有发布者的有效签名；未安装任何内容
+
 # pt: Abrir com
 # tr: 打开方式
 t-1e7a308a = 打开方式
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }：正在打开 Soulseek 搜索，供你选择
 # tr: {falta}：请开启流水线并连接 Soulseek
 t-10adb368 = { $falta }：请开启流水线并连接 Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ；有 1 个无法归入频段的滤波器被略过
-t-6c62153e = ；有 1 个无法归入频段的滤波器被略过
+# pt: : 1 filtro, exato
+# tr: ：1 个滤波器，精确
+t-e20f4b8d = ：1 个滤波器，精确
+
+# pt: : {n} filtros, exatos
+# tr: ：{n} 个滤波器，精确
+t-babec5f8 = ：{ $n } 个滤波器，精确
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ；已略过 1 个既非峰值也非搁架的滤波器
+t-aa33be30 = ；已略过 1 个既非峰值也非搁架的滤波器
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ；10 个频段与配置相差不超过 ±{a0_f} dB
 t-974a7e45 = ；10 个频段与配置相差不超过 ±{ $a0_f } dB
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ；有 {n} 个无法归入频段的滤波器被略过
-t-069676e8 = ；有 { $n } 个无法归入频段的滤波器被略过
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ；已略过 {n} 个既非峰值也非搁架的滤波器
+t-61da73fd = ；已略过 { $n } 个既非峰值也非搁架的滤波器
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: 剪贴板为空。请复制 AutoEQ 的 ParametricEQ 或 GraphicEQ 文本。
@@ -6760,6 +6772,10 @@ t-6d332ca9 = 向流水线请求真正的无损版本
 # pt: Pequenas
 # tr: 小
 t-42125457 = 小
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: 参数化配置正在精确播放；滑块只显示近似值，拖动它们会切回十段
+t-6b5badcf = 参数化配置正在精确播放；滑块只显示近似值，拖动它们会切回十段
 
 # pt: Perfis de conversão
 # tr: 转换配置

@@ -2240,6 +2240,10 @@ t-1f0293f4 = het gedownloade pakket klopt niet (andere SHA-256); er is niets ge�
 # tr: het pakket bevat audiophile-desktop.exe niet
 t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
+t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
+
 # pt: Abrir com
 # tr: Openen met
 t-1e7a308a = Openen met
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: de zoekopdracht van Soulseek wordt geopend zodat je kun
 # tr: {falta}: zet de pipeline aan en verbind met Soulseek
 t-10adb368 = { $falta }: zet de pipeline aan en verbind met Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filter dat niet in banden past is weggelaten
-t-6c62153e = ; 1 filter dat niet in banden past is weggelaten
+# pt: : 1 filtro, exato
+# tr: : 1 filter, exact
+t-e20f4b8d = : 1 filter, exact
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filters, exact
+t-babec5f8 = : { $n } filters, exact
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filter dat geen piek of shelf is, is weggelaten
+t-aa33be30 = ; 1 filter dat geen piek of shelf is, is weggelaten
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; de 10 banden blijven binnen ±{a0_f} dB van het profiel
 t-974a7e45 = ; de 10 banden blijven binnen ±{ $a0_f } dB van het profiel
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} filters die niet in banden passen zijn weggelaten
-t-069676e8 = ; { $n } filters die niet in banden passen zijn weggelaten
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} filters die geen piek of shelf zijn, zijn weggelaten
+t-61da73fd = ; { $n } filters die geen piek of shelf zijn, zijn weggelaten
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Het klembord is leeg. Kopieer de tekst van ParametricEQ of GraphicEQ uit AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Vraag de pipeline om een echt verliesvrije versie
 # pt: Pequenas
 # tr: Klein
 t-42125457 = Klein
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametrisch profiel speelt exact; de balken tonen een benadering, en ze verschuiven schakelt terug naar tien banden
+t-6b5badcf = Parametrisch profiel speelt exact; de balken tonen een benadering, en ze verschuiven schakelt terug naar tien banden
 
 # pt: Perfis de conversão
 # tr: Conversieprofielen

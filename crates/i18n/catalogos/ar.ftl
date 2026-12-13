@@ -2240,6 +2240,10 @@ t-1f0293f4 = الحزمة المنزّلة لا تطابق (SHA-256 مختلف)�
 # tr: الحزمة لا تحتوي على audiophile-desktop.exe
 t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
+t-0ed47a2c = الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
+
 # pt: Abrir com
 # tr: فتح باستخدام
 t-1e7a308a = فتح باستخدام
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: جارٍ فتح بحث Soulseek لتختار
 # tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
 t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ؛ استُبعد مرشح واحد لا يتسع في النطاقات
-t-6c62153e = ؛ استُبعد مرشح واحد لا يتسع في النطاقات
+# pt: : 1 filtro, exato
+# tr: : مرشح واحد، بدقة
+t-e20f4b8d = : مرشح واحد، بدقة
+
+# pt: : {n} filtros, exatos
+# tr: : {n} مرشحات، بدقة
+t-babec5f8 = : { $n } مرشحات، بدقة
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ؛ استُبعد مرشح واحد ليس قمة ولا رفًّا
+t-aa33be30 = ؛ استُبعد مرشح واحد ليس قمة ولا رفًّا
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ؛ تبقى النطاقات العشرة ضمن ±{a0_f} dB من الملف الشخصي
 t-974a7e45 = ؛ تبقى النطاقات العشرة ضمن ±{ $a0_f } dB من الملف الشخصي
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ؛ استُبعدت {n} مرشحات لا تتسع في النطاقات
-t-069676e8 = ؛ استُبعدت { $n } مرشحات لا تتسع في النطاقات
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ؛ استُبعدت {n} مرشحات ليست قممًا ولا رفوفًا
+t-61da73fd = ؛ استُبعدت { $n } مرشحات ليست قممًا ولا رفوفًا
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: الحافظة فارغة. انسخ نص ParametricEQ أو GraphicEQ من AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = اطلب من خط المعالجة نسخة بلا فقد حقيق
 # pt: Pequenas
 # tr: صغيرة
 t-42125457 = صغيرة
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: الملف البارامتري يعمل بدقة؛ الأشرطة تعرض تقريبًا، وتحريكها يعيد إلى النطاقات العشرة
+t-6b5badcf = الملف البارامتري يعمل بدقة؛ الأشرطة تعرض تقريبًا، وتحريكها يعيد إلى النطاقات العشرة
 
 # pt: Perfis de conversão
 # tr: ملفات التحويل الشخصية

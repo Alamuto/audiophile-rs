@@ -275,7 +275,11 @@ pub async fn enviar_arquivo(
         if n == 0 {
             return Err(Falha::ErroLocal("o arquivo diminuiu durante o envio".into()));
         }
-        conexao.write_all(&buf[..n]).await.map_err(|_| Falha::ConexaoFechada)?;
+        // quem baixa parou de ler (conexão viva, buffer cheio): não prende o envio para sempre
+        match tokio::time::timeout(SEM_BYTES, conexao.write_all(&buf[..n])).await {
+            Ok(r) => r.map_err(|_| Falha::ConexaoFechada)?,
+            Err(_) => return Err(Falha::TempoEsgotado),
+        }
         pos += n as u64;
         if medidor.somar(n as u64) {
             progresso(pos, medidor.velocidade);
@@ -300,6 +304,26 @@ pub async fn enviar_arquivo(
 /// Recebe o arquivo pela conexão F no incompleto: continua de onde parou (ou do zero, com
 /// `truncar`), diz a posição a quem envia e lê até o fim. `inicio` recebe a posição de partida.
 pub async fn receber_arquivo(
+    conexao: TcpStream,
+    incompleto: PathBuf,
+    tamanho: u64,
+    truncar: bool,
+    limite: Limite,
+    inicio: impl FnOnce(u64),
+    progresso: impl FnMut(u64, u64),
+) -> Result<(), Falha> {
+    receber_com_espera(
+        conexao, incompleto, tamanho, truncar, limite, inicio, progresso, SEM_BYTES,
+    )
+    .await
+}
+
+/// Quanto tempo sem um byte, com a conexão aberta, até desistir (o incompleto fica e a próxima
+/// tentativa continua de onde parou). Antes, quem enviava e parava sem fechar prendia o download.
+pub const SEM_BYTES: Duration = Duration::from_secs(60);
+
+#[allow(clippy::too_many_arguments)]
+async fn receber_com_espera(
     mut conexao: TcpStream,
     incompleto: PathBuf,
     tamanho: u64,
@@ -307,6 +331,7 @@ pub async fn receber_arquivo(
     limite: Limite,
     inicio: impl FnOnce(u64),
     mut progresso: impl FnMut(u64, u64),
+    espera: Duration,
 ) -> Result<(), Falha> {
     use tokio::io::AsyncWriteExt as _;
     if let Some(d) = incompleto.parent() {
@@ -343,10 +368,13 @@ pub async fn receber_arquivo(
     while pos < tamanho {
         let lim = limite.valor();
         let quer = bloco(lim).min((tamanho - pos) as usize);
-        let n = conexao
-            .read(&mut buf[..quer])
-            .await
-            .map_err(|_| Falha::ConexaoFechada)?;
+        let n = match tokio::time::timeout(espera, conexao.read(&mut buf[..quer])).await {
+            Ok(r) => r.map_err(|_| Falha::ConexaoFechada)?,
+            Err(_) => {
+                let _ = f.flush().await;
+                return Err(Falha::TempoEsgotado);
+            }
+        };
         if n == 0 {
             let _ = f.flush().await;
             return Err(Falha::ConexaoFechada);
@@ -383,6 +411,44 @@ mod testes {
         assert_eq!(limite_por_transferencia(300, 3, false), 100 * 1024);
         assert_eq!(limite_por_transferencia(300, 3, true), 300 * 1024);
         assert_eq!(limite_por_transferencia(2, 10, false), 1024);
+    }
+
+    #[tokio::test]
+    async fn quem_envia_parado_no_meio_nao_prende_o_download() {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let end = l.local_addr().unwrap();
+        // quem envia: lê a posição, manda 100 KB de 1 MB e fica calado com a conexão aberta
+        let par = tokio::spawn(async move {
+            let (mut s, _) = l.accept().await.unwrap();
+            let mut pos = [0u8; 8];
+            s.read_exact(&mut pos).await.unwrap();
+            s.write_all(&vec![7u8; 100_000]).await.unwrap();
+            tokio::time::sleep(Duration::from_secs(30)).await;
+            drop(s);
+        });
+        let dir = std::env::temp_dir().join(format!("slsk-parado-{}", std::process::id()));
+        let inc = dir.join("f.incompleto");
+        let _ = std::fs::remove_file(&inc);
+        let c = TcpStream::connect(end).await.unwrap();
+        let t = Instant::now();
+        let r = receber_com_espera(
+            c,
+            inc.clone(),
+            1_000_000,
+            false,
+            Limite::default(),
+            |_| {},
+            |_, _| {},
+            Duration::from_millis(500),
+        )
+        .await;
+        assert_eq!(r, Err(Falha::TempoEsgotado));
+        assert!(t.elapsed() < Duration::from_secs(5), "{:?}", t.elapsed());
+        // o que chegou fica para a próxima tentativa continuar
+        assert_eq!(std::fs::metadata(&inc).unwrap().len(), 100_000);
+        par.abort();
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     #[tokio::test]

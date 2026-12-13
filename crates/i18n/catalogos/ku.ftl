@@ -2240,6 +2240,10 @@ t-1f0293f4 = pakêta daxistî li hev nayê (SHA-256 cuda ye); tu tişt nehat saz
 # tr: di pakêtê de audiophile-desktop.exe tune ye
 t-daf1ff5f = di pakêtê de audiophile-desktop.exe tune ye
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
+t-0ed47a2c = pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
+
 # pt: Abrir com
 # tr: Bi vê veke
 t-1e7a308a = Bi vê veke
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
 # tr: {falta}: boriya PC veke û bi Soulseek ve bigirêde
 t-10adb368 = { $falta }: boriya PC veke û bi Soulseek ve bigirêde
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 parzûn ku di bandan de nayê cih hişt hat derxistin
-t-6c62153e = ; 1 parzûn ku di bandan de nayê cih hişt hat derxistin
+# pt: : 1 filtro, exato
+# tr: : 1 parzûn, tam
+t-e20f4b8d = : 1 parzûn, tam
+
+# pt: : {n} filtros, exatos
+# tr: : {n} parzûn, tam
+t-babec5f8 = : { $n } parzûn, tam
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 parzûna ku ne lûtke ne jî ref e hat derxistin
+t-aa33be30 = ; 1 parzûna ku ne lûtke ne jî ref e hat derxistin
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 band di ±{a0_f} dB ya profîlê de dimînin
 t-974a7e45 = ; 10 band di ±{ $a0_f } dB ya profîlê de dimînin
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} parzûn ku di bandan de nayên cih hatin derxistin
-t-069676e8 = ; { $n } parzûn ku di bandan de nayên cih hatin derxistin
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} parzûnên ku ne lûtke ne jî ref in hatin derxistin
+t-61da73fd = ; { $n } parzûnên ku ne lûtke ne jî ref in hatin derxistin
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Panoya kopîkirinê vala ye. Nivîsa ParametricEQ an GraphicEQ ji AutoEQ kopî bike.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
 # pt: Pequenas
 # tr: Biçûk
 t-42125457 = Biçûk
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Profîla parametrîk tam lê dixe; bar nêzîkatiyekê nîşan didin, û livandina wan vedigere deh bandan
+t-6b5badcf = Profîla parametrîk tam lê dixe; bar nêzîkatiyekê nîşan didin, û livandina wan vedigere deh bandan
 
 # pt: Perfis de conversão
 # tr: Profîlên vegerandinê

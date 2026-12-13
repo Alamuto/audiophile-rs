@@ -1,10 +1,12 @@
 //! Reamostragem por sinc com janela de Kaiser, polifásica com interpolação entre fases.
 //! Só entra quando a saída não aceita a taxa da fonte (modo compartilhado, ou modo exclusivo recusado).
-//! Passa-banda até 0,95 do Nyquist menor, rejeição acima de ~100 dB.
+//! Passa-banda até 0,95 do Nyquist menor (fiel até 20 kHz em 44,1 kHz: erro < −100 dB) e rejeição de
+//! ~140 dB acima (Kaiser β 14, 96 cruzamentos de zero de cada lado; medido em `zz_medir`). Era β 10 e
+//! 32 cruzamentos: ~100 dB, e 19–20 kHz já caíam na transição.
 
-const ZEROS: usize = 32; // cruzamentos de zero de cada lado
+const ZEROS: usize = 96; // cruzamentos de zero de cada lado
 const FASES: usize = 512; // resolução da tabela por amostra de entrada
-const BETA: f64 = 10.0;
+const BETA: f64 = 14.0;
 const CORTE: f64 = 0.95;
 
 fn bessel_i0(x: f64) -> f64 {
@@ -242,19 +244,44 @@ mod testes {
 
     #[test]
     fn de_44_1_para_48_fiel() {
-        assert!(erro_db(1000.0, 44_100, 48_000) < -90.0);
-        assert!(erro_db(15_000.0, 44_100, 48_000) < -80.0);
+        assert!(erro_db(1000.0, 44_100, 48_000) < -125.0);
+        assert!(erro_db(15_000.0, 44_100, 48_000) < -105.0);
+        // o topo do audível também passa inteiro (antes 20 kHz já caía na transição)
+        assert!(erro_db(20_000.0, 44_100, 48_000) < -100.0);
     }
 
     #[test]
     fn de_96_para_44_1_fiel_e_sem_dobra() {
-        assert!(erro_db(5000.0, 96_000, 44_100) < -90.0);
+        assert!(erro_db(5000.0, 96_000, 44_100) < -120.0);
         // 30 kHz não cabe em 44,1 kHz: tem de sumir, não dobrar para 14,1 kHz
         let mut r = Reamostrador::novo(96_000, 44_100, 1);
         let mut s = Vec::new();
         r.processar(&seno(30_000.0, 96_000, 96_000), &mut s);
         let rms = (s[4410..39690].iter().map(|x| x * x).sum::<f32>() / 35280.0).sqrt();
-        assert!(20.0 * (rms / 0.3536).log10() < -90.0, "{rms}");
+        assert!(20.0 * (rms / 0.3536).log10() < -130.0, "{rms}");
+    }
+
+    #[test]
+    #[ignore]
+    fn zz_medir() {
+        for (hz, de, para) in [
+            (1000.0, 44_100, 48_000),
+            (15_000.0, 44_100, 48_000),
+            (19_000.0, 44_100, 48_000),
+            (20_000.0, 44_100, 48_000),
+            (5000.0, 96_000, 44_100),
+            (1000.0, 48_000, 44_100),
+            (1000.0, 44_100, 96_000),
+        ] {
+            eprintln!("{hz} {de}->{para}: {:.1} dB", erro_db(hz, de, para));
+        }
+        for hz in [22_300.0, 22_600.0, 23_000.0, 24_000.0, 30_000.0] {
+            let mut r = Reamostrador::novo(96_000, 44_100, 1);
+            let mut s = Vec::new();
+            r.processar(&seno(hz, 96_000, 96_000), &mut s);
+            let rms = (s[4410..39690].iter().map(|x| x * x).sum::<f32>() / 35280.0).sqrt();
+            eprintln!("rejeição {hz}: {:.1} dB", 20.0 * (rms / 0.3536).log10());
+        }
     }
 
     #[test]

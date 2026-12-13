@@ -1,0 +1,15 @@
+[package]
+name = "assinar"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Assina os pacotes do Audiophile para o atualizador (Ed25519). Não vai no pacote."
+
+# fora do workspace: ferramenta de quem publica
+[workspace]
+
+[dependencies]
+ed25519-dalek = "3"
+getrandom = "0.3"
+sha2 = "0.10"

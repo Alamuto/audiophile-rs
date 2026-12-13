@@ -2240,6 +2240,10 @@ t-1f0293f4 = indirilen paket eşleşmiyor (farklı SHA-256); hiçbir şey kurulm
 # tr: pakette audiophile-desktop.exe yok
 t-daf1ff5f = pakette audiophile-desktop.exe yok
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
+t-0ed47a2c = paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
+
 # pt: Abrir com
 # tr: Birlikte aç
 t-1e7a308a = Birlikte aç
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: seçebilmeniz için Soulseek araması açılıyor
 # tr: {falta}: işlem hattını açın ve Soulseek'e bağlanın
 t-10adb368 = { $falta }: işlem hattını açın ve Soulseek'e bağlanın
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; bantlara sığmayan 1 filtre dışarıda kaldı
-t-6c62153e = ; bantlara sığmayan 1 filtre dışarıda kaldı
+# pt: : 1 filtro, exato
+# tr: : 1 filtre, birebir
+t-e20f4b8d = : 1 filtre, birebir
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filtre, birebir
+t-babec5f8 = : { $n } filtre, birebir
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; tepe ya da raf olmayan 1 filtre dışarıda bırakıldı
+t-aa33be30 = ; tepe ya da raf olmayan 1 filtre dışarıda bırakıldı
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10 bant profilin ±{a0_f} dB çevresinde kalır
 t-974a7e45 = ; 10 bant profilin ±{ $a0_f } dB çevresinde kalır
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; bantlara sığmayan {n} filtre dışarıda kaldı
-t-069676e8 = ; bantlara sığmayan { $n } filtre dışarıda kaldı
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; tepe ya da raf olmayan {n} filtre dışarıda bırakıldı
+t-61da73fd = ; tepe ya da raf olmayan { $n } filtre dışarıda bırakıldı
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Pano boş. AutoEQ'daki ParametricEQ veya GraphicEQ metnini kopyalayın.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = İşlem hattından gerçekten kayıpsız bir sürüm iste
 # pt: Pequenas
 # tr: Küçük
 t-42125457 = Küçük
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametrik profil birebir çalıyor; çubuklar yaklaşık bir görünüm verir, onları oynatmak on banda döner
+t-6b5badcf = Parametrik profil birebir çalıyor; çubuklar yaklaşık bir görünüm verir, onları oynatmak on banda döner
 
 # pt: Perfis de conversão
 # tr: Dönüştürme profilleri

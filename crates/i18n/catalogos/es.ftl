@@ -2240,6 +2240,10 @@ t-1f0293f4 = el paquete descargado no coincide (SHA-256 distinto); no se instal�
 # tr: el paquete no contiene audiophile-desktop.exe
 t-daf1ff5f = el paquete no contiene audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: el paquete no tiene una firma válida de quien lo publica; no se instaló nada
+t-0ed47a2c = el paquete no tiene una firma válida de quien lo publica; no se instaló nada
+
 # pt: Abrir com
 # tr: Abrir con
 t-1e7a308a = Abrir con
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: abriendo la búsqueda de Soulseek para que elijas
 # tr: {falta}: activa el pipeline y conéctate a Soulseek
 t-10adb368 = { $falta }: activa el pipeline y conéctate a Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filtro que no cabe en bandas quedó fuera
-t-6c62153e = ; 1 filtro que no cabe en bandas quedó fuera
+# pt: : 1 filtro, exato
+# tr: : 1 filtro, exacto
+t-e20f4b8d = : 1 filtro, exacto
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filtros, exactos
+t-babec5f8 = : { $n } filtros, exactos
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; se omitió 1 filtro que no es pico ni estante
+t-aa33be30 = ; se omitió 1 filtro que no es pico ni estante
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; las 10 bandas quedan a ±{a0_f} dB del perfil
 t-974a7e45 = ; las 10 bandas quedan a ±{ $a0_f } dB del perfil
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} filtros que no caben en bandas quedaron fuera
-t-069676e8 = ; { $n } filtros que no caben en bandas quedaron fuera
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; se omitieron {n} filtros que no son picos ni estantes
+t-61da73fd = ; se omitieron { $n } filtros que no son picos ni estantes
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: El portapapeles está vacío. Copia el texto de ParametricEQ o de GraphicEQ de AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Pedir al pipeline una versión realmente sin pérdida
 # pt: Pequenas
 # tr: Pequeñas
 t-42125457 = Pequeñas
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Perfil paramétrico sonando exacto; las barras muestran una aproximación, y moverlas vuelve a las diez bandas
+t-6b5badcf = Perfil paramétrico sonando exacto; las barras muestran una aproximación, y moverlas vuelve a las diez bandas
 
 # pt: Perfis de conversão
 # tr: Perfiles de conversión

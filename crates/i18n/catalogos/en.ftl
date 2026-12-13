@@ -2237,6 +2237,10 @@ t-1f0293f4 = the downloaded package does not match (different SHA-256); nothing 
 # tr: the package does not contain audiophile-desktop.exe
 t-daf1ff5f = the package does not contain audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: the package has no valid signature from the publisher; nothing was installed
+t-0ed47a2c = the package has no valid signature from the publisher; nothing was installed
+
 # pt: Abrir com
 # tr: Open with
 t-1e7a308a = Open with
@@ -3809,17 +3813,25 @@ t-038cef45 = { $falta }: opening the Soulseek search for you to choose
 # tr: {falta}: turn on the pipeline and connect to Soulseek
 t-10adb368 = { $falta }: turn on the pipeline and connect to Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filter that doesn't fit into bands was left out
-t-6c62153e = ; 1 filter that doesn't fit into bands was left out
+# pt: : 1 filtro, exato
+# tr: : 1 filter, exact
+t-e20f4b8d = : 1 filter, exact
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filters, exact
+t-babec5f8 = : { $n } filters, exact
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filter that is not a peak or shelf was left out
+t-aa33be30 = ; 1 filter that is not a peak or shelf was left out
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; the 10 bands stay within ±{a0_f} dB of the profile
 t-974a7e45 = ; the 10 bands stay within ±{ $a0_f } dB of the profile
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} filters that don't fit into bands were left out
-t-069676e8 = ; { $n } filters that don't fit into bands were left out
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} filters that are not peaks or shelves were left out
+t-61da73fd = ; { $n } filters that are not peaks or shelves were left out
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: The clipboard is empty. Copy the ParametricEQ or GraphicEQ text from AutoEQ.
@@ -6757,6 +6769,10 @@ t-6d332ca9 = Ask the pipeline for a truly lossless version
 # pt: Pequenas
 # tr: Small
 t-42125457 = Small
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametric profile playing exactly; the bars show an approximation, and moving them switches back to ten bands
+t-6b5badcf = Parametric profile playing exactly; the bars show an approximation, and moving them switches back to ten bands
 
 # pt: Perfis de conversão
 # tr: Conversion profiles

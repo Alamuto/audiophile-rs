@@ -2240,6 +2240,10 @@ t-1f0293f4 = das heruntergeladene Paket stimmt nicht überein (anderer SHA-256);
 # tr: das Paket enthält die Datei audiophile-desktop.exe nicht
 t-daf1ff5f = das Paket enthält die Datei audiophile-desktop.exe nicht
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
+t-0ed47a2c = Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
+
 # pt: Abrir com
 # tr: Öffnen mit
 t-1e7a308a = Öffnen mit
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: Die Soulseek-Suche wird zur Auswahl für dich geöffnet
 # tr: {falta}: Schalte die Pipeline ein und verbinde dich mit Soulseek
 t-10adb368 = { $falta }: Schalte die Pipeline ein und verbinde dich mit Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 Filter, der nicht in Bänder passt, wurde ausgelassen
-t-6c62153e = ; 1 Filter, der nicht in Bänder passt, wurde ausgelassen
+# pt: : 1 filtro, exato
+# tr: : 1 Filter, exakt
+t-e20f4b8d = : 1 Filter, exakt
+
+# pt: : {n} filtros, exatos
+# tr: : {n} Filter, exakt
+t-babec5f8 = : { $n } Filter, exakt
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 Filter, der weder Peak noch Shelf ist, wurde ausgelassen
+t-aa33be30 = ; 1 Filter, der weder Peak noch Shelf ist, wurde ausgelassen
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; die 10 Bänder bleiben innerhalb von ±{a0_f} dB des Profils
 t-974a7e45 = ; die 10 Bänder bleiben innerhalb von ±{ $a0_f } dB des Profils
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} Filter, die nicht in Bänder passen, wurden ausgelassen
-t-069676e8 = ; { $n } Filter, die nicht in Bänder passen, wurden ausgelassen
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} Filter, die weder Peak noch Shelf sind, wurden ausgelassen
+t-61da73fd = ; { $n } Filter, die weder Peak noch Shelf sind, wurden ausgelassen
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Die Zwischenablage ist leer. Kopiere den ParametricEQ- oder GraphicEQ-Text von AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Bei der Pipeline eine echt verlustfreie Version anfragen
 # pt: Pequenas
 # tr: Klein
 t-42125457 = Klein
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametrisches Profil wird exakt wiedergegeben; die Regler zeigen eine Annäherung, und sie zu bewegen wechselt zurück zu zehn Bändern
+t-6b5badcf = Parametrisches Profil wird exakt wiedergegeben; die Regler zeigen eine Annäherung, und sie zu bewegen wechselt zurück zu zehn Bändern
 
 # pt: Perfis de conversão
 # tr: Konvertierungsprofile

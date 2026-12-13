@@ -230,6 +230,38 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   - *Reprodução parada mas serviço de música ainda em primeiro plano* (estado NONE com `isForeground=true`):
     visto de passagem, não mexido aqui.
   - Não coberto: celular de verdade (IP de Wi-Fi que muda de fato, economia de bateria do fabricante).
+- **Depois da pesquisa de estado da arte (13/12; ainda não publicado):** relatório em
+  `projeto audiofilo/reports/Estado da arte do Audiophile.md` (fora do repositório), cada pesquisa auditada contra o código.
+  Corrigido e acrescentado:
+  - *Soulseek:* download de quem parava de mandar sem fechar a conexão ficava preso para sempre (o mesmo
+    defeito da sincronia do celular). Agora 60 s sem bytes = `TempoEsgotado`: o incompleto fica e a
+    tentativa automática (a cada 180 s) continua de onde parou; envio para quem parou de ler também
+    desiste. Teste `quem_envia_parado_no_meio_nao_prende_o_download`.
+  - *Equalizador paramétrico:* perfil `ParametricEQ` do AutoEQ toca **exato** (todos os filtros PK/LSC/HSC
+    com Q e frequência como vieram), não mais aproximado por 10 bandas; as barras mostram a aproximação e
+    mexer nelas, escolher predefinido ou zerar volta às bandas. `config.toml`: `[audio] eq_parametrico`.
+    A pré-amplificação agora desce o pico da **curva somada** (antes, o maior ganho: duas bandas vizinhas
+    a +12 passavam de 0 dBFS). GraphicEQ continua nas 10 bandas.
+  - *Reamostragem:* Kaiser β 10 / 32 cruzamentos → β 14 / 96 (`zz_medir`): fiel até 20 kHz em 44,1→48
+    (erro −108 dB; antes −23 dB em 20 kHz e −76 em 19 kHz), rejeição ≥ 139 dB logo acima do Nyquist (antes
+    ~95–120). Custo ~4× de um processo que já era desprezível.
+  - *MMCSS:* a linha que alimenta a placa entra na tarefa "Pro Audio" do Windows.
+  - *FLAC convertido* (`flacenc`) é lido de volta inteiro e o MD5 conferido antes de entrar; estragado vira
+    falha da conversão (teste `flac_gravado_estragado_reprova`).
+  - *Observador de pastas:* quando o Windows perde avisos (buffer do `ReadDirectoryChangesW` cheio numa
+    cópia grande), revê as pastas inteiras em vez de ficar sem saber.
+  - *Entrada hostil:* `slsk-proto/tests/aleatorio.rs` (todas as mensagens do servidor e dos pares com
+    corpos aleatórios, tamanhos 0xFFFFFFFF, quadros de 4 GB, zlib aleatório) e
+    `core-pipeline/tests/arquivos_hostis.rs` (300 FLAC estragados de 4 jeitos + lixo em 8 extensões, pelo
+    decodificador, pela conferência e pelo lofty). Nada derrubou; os limites que já existiam seguraram.
+  - *Atualizador do PC assinado:* `tools/assinar` (fora do workspace e do pacote) gera a chave Ed25519
+    (`~/.audiophile-assinatura/atualizacao-ed25519.chave`; **guardar cópia**, como o `.jks`) e grava
+    `<pacote>.sig` sobre nome + versão + SHA-256; `empacotar.ps1` já assina. Do repositório oficial, sem
+    assinatura válida não instala (a partir do app 1.0.6; versões até a 1.0.5 não têm `.sig` e não precisam,
+    porque só versão maior é oferecida). E a API do GitHub recusando (403/429, limite por IP) agora segue o
+    `releases/latest` da página, como o celular (era a pendência do atualizador do PC).
+  - Não feito aqui (decisão ou trabalho maior): agrupar por MBID, recomendação por áudio (licença dos
+    modelos), relay própria, UIDT no Android, Authenticode.
 - **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**
   - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
     segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos

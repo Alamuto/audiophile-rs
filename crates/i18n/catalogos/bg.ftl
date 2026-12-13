@@ -2240,6 +2240,10 @@ t-1f0293f4 = изтегленият пакет не съвпада (различ
 # tr: пакетът не съдържа audiophile-desktop.exe
 t-daf1ff5f = пакетът не съдържа audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: пакетът няма валиден подпис от издателя; нищо не е инсталирано
+t-0ed47a2c = пакетът няма валиден подпис от издателя; нищо не е инсталирано
+
 # pt: Abrir com
 # tr: Отваряне с
 t-1e7a308a = Отваряне с
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: отваря се търсенето в Soulseek, за 
 # tr: {falta}: включете конвейера и се свържете със Soulseek
 t-10adb368 = { $falta }: включете конвейера и се свържете със Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 филтър, който не се побира в ленти, е оставен извън
-t-6c62153e = ; 1 филтър, който не се побира в ленти, е оставен извън
+# pt: : 1 filtro, exato
+# tr: : 1 филтър, точно
+t-e20f4b8d = : 1 филтър, точно
+
+# pt: : {n} filtros, exatos
+# tr: : {n} филтъра, точно
+t-babec5f8 = : { $n } филтъра, точно
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; пропуснат е 1 филтър, който не е пик или рафт
+t-aa33be30 = ; пропуснат е 1 филтър, който не е пик или рафт
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; 10-те ленти остават в рамките на ±{a0_f} dB от профила
 t-974a7e45 = ; 10-те ленти остават в рамките на ±{ $a0_f } dB от профила
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} филтъра, които не се побират в ленти, са оставени извън
-t-069676e8 = ; { $n } филтъра, които не се побират в ленти, са оставени извън
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; пропуснати филтри, които не са пик или рафт: {n}
+t-61da73fd = ; пропуснати филтри, които не са пик или рафт: { $n }
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Клипбордът е празен. Копирайте текста на ParametricEQ или GraphicEQ от AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Поискай от конвейера наистина безко�
 # pt: Pequenas
 # tr: Малки
 t-42125457 = Малки
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Параметричният профил звучи точно; лентите показват приближение, а преместването им връща десетте ленти
+t-6b5badcf = Параметричният профил звучи точно; лентите показват приближение, а преместването им връща десетте ленти
 
 # pt: Perfis de conversão
 # tr: Профили за конвертиране

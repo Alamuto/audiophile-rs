@@ -2240,6 +2240,10 @@ t-1f0293f4 = le paquet téléchargé ne correspond pas (SHA-256 différent) ; ri
 # tr: le paquet ne contient pas audiophile-desktop.exe
 t-daf1ff5f = le paquet ne contient pas audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
+t-0ed47a2c = le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
+
 # pt: Abrir com
 # tr: Ouvrir avec
 t-1e7a308a = Ouvrir avec
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta } : ouverture de la recherche Soulseek pour que vous chois
 # tr: {falta} : activez le pipeline et connectez-vous à Soulseek
 t-10adb368 = { $falta } : activez le pipeline et connectez-vous à Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filtre qui ne tient pas dans les bandes a été écarté
-t-6c62153e = ; 1 filtre qui ne tient pas dans les bandes a été écarté
+# pt: : 1 filtro, exato
+# tr:  : 1 filtre, exact
+t-e20f4b8d = {""} : 1 filtre, exact
+
+# pt: : {n} filtros, exatos
+# tr:  : {n} filtres, exacts
+t-babec5f8 = {""} : { $n } filtres, exacts
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filtre qui n'est ni un pic ni un plateau a été ignoré
+t-aa33be30 = ; 1 filtre qui n'est ni un pic ni un plateau a été ignoré
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; les 10 bandes restent à ±{a0_f} dB du profil
 t-974a7e45 = ; les 10 bandes restent à ±{ $a0_f } dB du profil
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} filtres qui ne tiennent pas dans les bandes ont été écartés
-t-069676e8 = ; { $n } filtres qui ne tiennent pas dans les bandes ont été écartés
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} filtres qui ne sont ni des pics ni des plateaux ont été ignorés
+t-61da73fd = ; { $n } filtres qui ne sont ni des pics ni des plateaux ont été ignorés
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Le presse-papiers est vide. Copiez le texte ParametricEQ ou GraphicEQ d'AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Demander au pipeline une version vraiment sans perte
 # pt: Pequenas
 # tr: Petites
 t-42125457 = Petites
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Profil paramétrique joué à l'identique ; les barres montrent une approximation, et les bouger revient aux dix bandes
+t-6b5badcf = Profil paramétrique joué à l'identique ; les barres montrent une approximation, et les bouger revient aux dix bandes
 
 # pt: Perfis de conversão
 # tr: Profils de conversion

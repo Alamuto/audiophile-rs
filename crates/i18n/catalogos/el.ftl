@@ -2240,6 +2240,10 @@ t-1f0293f4 = το πακέτο που κατέβηκε δεν ταιριάζει
 # tr: το πακέτο δεν περιέχει το audiophile-desktop.exe
 t-daf1ff5f = το πακέτο δεν περιέχει το audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: το πακέτο δεν έχει έγκυρη υπογραφή του εκδότη· δεν εγκαταστάθηκε τίποτα
+t-0ed47a2c = το πακέτο δεν έχει έγκυρη υπογραφή του εκδότη· δεν εγκαταστάθηκε τίποτα
+
 # pt: Abrir com
 # tr: Άνοιγμα με
 t-1e7a308a = Άνοιγμα με
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: άνοιγμα της αναζήτησης Soulseek γ�
 # tr: {falta}: ενεργοποιήστε τη γραμμή επεξεργασίας και συνδεθείτε στο Soulseek
 t-10adb368 = { $falta }: ενεργοποιήστε τη γραμμή επεξεργασίας και συνδεθείτε στο Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
-t-6c62153e = · 1 φίλτρο που δεν χωράει σε μπάντες έμεινε εκτός
+# pt: : 1 filtro, exato
+# tr: : 1 φίλτρο, ακριβώς
+t-e20f4b8d = : 1 φίλτρο, ακριβώς
+
+# pt: : {n} filtros, exatos
+# tr: : {n} φίλτρα, ακριβώς
+t-babec5f8 = : { $n } φίλτρα, ακριβώς
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: · παραλείφθηκε 1 φίλτρο που δεν είναι κορυφής ή ραφιού
+t-aa33be30 = · παραλείφθηκε 1 φίλτρο που δεν είναι κορυφής ή ραφιού
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: · οι 10 μπάντες μένουν εντός ±{a0_f} dB από το προφίλ
 t-974a7e45 = · οι 10 μπάντες μένουν εντός ±{ $a0_f } dB από το προφίλ
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: · {n} φίλτρα που δεν χωράνε σε μπάντες έμειναν εκτός
-t-069676e8 = · { $n } φίλτρα που δεν χωράνε σε μπάντες έμειναν εκτός
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: · παραλείφθηκαν {n} φίλτρα που δεν είναι κορυφής ή ραφιού
+t-61da73fd = · παραλείφθηκαν { $n } φίλτρα που δεν είναι κορυφής ή ραφιού
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Το πρόχειρο είναι κενό. Αντιγράψτε το κείμενο ParametricEQ ή GraphicEQ από το AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Ζητήστε από τη γραμμή επεξεργασίας μ
 # pt: Pequenas
 # tr: Μικρά
 t-42125457 = Μικρά
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Το παραμετρικό προφίλ παίζει ακριβώς· οι μπάρες δείχνουν προσέγγιση και η μετακίνησή τους επιστρέφει στις δέκα ζώνες
+t-6b5badcf = Το παραμετρικό προφίλ παίζει ακριβώς· οι μπάρες δείχνουν προσέγγιση και η μετακίνησή τους επιστρέφει στις δέκα ζώνες
 
 # pt: Perfis de conversão
 # tr: Προφίλ μετατροπής

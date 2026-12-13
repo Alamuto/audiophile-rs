@@ -2240,6 +2240,10 @@ t-1f0293f4 = بسته دانلودشده مطابقت ندارد (SHA-256 متف
 # tr: بسته audiophile-desktop.exe را ندارد
 t-daf1ff5f = بسته audiophile-desktop.exe را ندارد
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
+t-0ed47a2c = بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
+
 # pt: Abrir com
 # tr: باز کردن با
 t-1e7a308a = باز کردن با
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: جستجوی Soulseek برای انتخاب شما با
 # tr: {falta}: خط پردازش را روشن و به Soulseek وصل شوید
 t-10adb368 = { $falta }: خط پردازش را روشن و به Soulseek وصل شوید
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ؛ ۱ فیلتر که در باندها نمی‌گنجد کنار گذاشته شد
-t-6c62153e = ؛ ۱ فیلتر که در باندها نمی‌گنجد کنار گذاشته شد
+# pt: : 1 filtro, exato
+# tr: : ۱ فیلتر، دقیق
+t-e20f4b8d = : ۱ فیلتر، دقیق
+
+# pt: : {n} filtros, exatos
+# tr: : {n} فیلتر، دقیق
+t-babec5f8 = : { $n } فیلتر، دقیق
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ؛ ۱ فیلتر که نه قله است نه قفسه کنار گذاشته شد
+t-aa33be30 = ؛ ۱ فیلتر که نه قله است نه قفسه کنار گذاشته شد
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ؛ ۱۰ باند در ±{a0_f} dB پروفایل می‌مانند
 t-974a7e45 = ؛ ۱۰ باند در ±{ $a0_f } dB پروفایل می‌مانند
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ؛ {n} فیلتر که در باندها نمی‌گنجند کنار گذاشته شدند
-t-069676e8 = ؛ { $n } فیلتر که در باندها نمی‌گنجند کنار گذاشته شدند
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ؛ {n} فیلتر که نه قله‌اند نه قفسه کنار گذاشته شدند
+t-61da73fd = ؛ { $n } فیلتر که نه قله‌اند نه قفسه کنار گذاشته شدند
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: کلیپ‌بورد خالی است. متن ParametricEQ یا GraphicEQ را از AutoEQ کپی کنید.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = درخواست نسخهٔ واقعاً بی‌اتلاف از خط 
 # pt: Pequenas
 # tr: کوچک
 t-42125457 = کوچک
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: پروفایل پارامتری دقیق پخش می‌شود؛ نوارها تقریبی را نشان می‌دهند و جابه‌جا کردنشان به ده باند برمی‌گردد
+t-6b5badcf = پروفایل پارامتری دقیق پخش می‌شود؛ نوارها تقریبی را نشان می‌دهند و جابه‌جا کردنشان به ده باند برمی‌گردد
 
 # pt: Perfis de conversão
 # tr: پروفایل‌های تبدیل

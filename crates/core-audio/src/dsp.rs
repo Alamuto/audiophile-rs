@@ -92,6 +92,90 @@ pub const PREDEFINICOES: &[(&str, [f32; 10])] = &[
     ("Agudos", [0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 3.0, 4.0, 5.0, 5.5]),
 ];
 
+/// Tipo de um filtro do equalizador paramétrico (os do AutoEQ / Equalizer APO).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TipoFiltro {
+    Pico,
+    PrateleiraGraves,
+    PrateleiraAgudos,
+}
+
+/// Um filtro do equalizador paramétrico: frequência (Hz), ganho (dB) e Q.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FiltroEq {
+    pub tipo: TipoFiltro,
+    pub fc: f64,
+    pub ganho: f64,
+    pub q: f64,
+}
+
+/// Coeficientes do *Audio EQ Cookbook* (RBJ), normalizados: (b0, b1, b2, a1, a2).
+pub fn coeficientes(f: FiltroEq, taxa: f64) -> [f64; 5] {
+    let fc = f.fc.clamp(10.0, taxa * 0.45);
+    let a = 10f64.powf(f.ganho / 40.0);
+    let w = 2.0 * PI * fc / taxa;
+    let (sn, c) = w.sin_cos();
+    let alfa = sn / (2.0 * f.q.max(0.05));
+    let (b0, b1, b2, a0, a1, a2) = match f.tipo {
+        TipoFiltro::Pico => (
+            1.0 + alfa * a,
+            -2.0 * c,
+            1.0 - alfa * a,
+            1.0 + alfa / a,
+            -2.0 * c,
+            1.0 - alfa / a,
+        ),
+        TipoFiltro::PrateleiraGraves => {
+            let r = 2.0 * a.sqrt() * alfa;
+            (
+                a * ((a + 1.0) - (a - 1.0) * c + r),
+                2.0 * a * ((a - 1.0) - (a + 1.0) * c),
+                a * ((a + 1.0) - (a - 1.0) * c - r),
+                (a + 1.0) + (a - 1.0) * c + r,
+                -2.0 * ((a - 1.0) + (a + 1.0) * c),
+                (a + 1.0) + (a - 1.0) * c - r,
+            )
+        }
+        TipoFiltro::PrateleiraAgudos => {
+            let r = 2.0 * a.sqrt() * alfa;
+            (
+                a * ((a + 1.0) + (a - 1.0) * c + r),
+                -2.0 * a * ((a - 1.0) + (a + 1.0) * c),
+                a * ((a + 1.0) + (a - 1.0) * c - r),
+                (a + 1.0) - (a - 1.0) * c + r,
+                2.0 * ((a - 1.0) - (a + 1.0) * c),
+                (a + 1.0) - (a - 1.0) * c - r,
+            )
+        }
+    };
+    [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0]
+}
+
+/// Resposta em dB de um filtro na frequência `f`.
+pub fn resposta_db(k: [f64; 5], f: f64, taxa: f64) -> f64 {
+    let w = 2.0 * PI * f / taxa;
+    let (c1, s1) = (w.cos(), -w.sin());
+    let (c2, s2) = ((2.0 * w).cos(), -(2.0 * w).sin());
+    let (nr, ni) = (k[0] + k[1] * c1 + k[2] * c2, k[1] * s1 + k[2] * s2);
+    let (dr, di) = (1.0 + k[3] * c1 + k[4] * c2, k[3] * s1 + k[4] * s2);
+    10.0 * ((nr * nr + ni * ni) / (dr * dr + di * di)).max(1e-30).log10()
+}
+
+/// O maior reforço da soma dos filtros (dB, nunca negativo), numa grade fina de 10 Hz até perto do
+/// Nyquist. É o quanto a pré-amplificação desce: filtros vizinhos somam mais que o maior ganho
+/// sozinho, e só olhar o maior ganho deixava o sinal passar de 0 dBFS.
+pub fn maior_reforco_db(ks: &[[f64; 5]], taxa: f64) -> f64 {
+    if ks.is_empty() {
+        return 0.0;
+    }
+    let (a, b) = (10f64.ln(), (taxa * 0.49).min(24_000.0).ln());
+    const PONTOS: usize = 600;
+    (0..PONTOS)
+        .map(|i| (a + (b - a) * i as f64 / (PONTOS - 1) as f64).exp())
+        .map(|f| ks.iter().map(|&k| resposta_db(k, f, taxa)).sum::<f64>())
+        .fold(0.0, f64::max)
+}
+
 #[derive(Clone, Copy, Default)]
 struct Biquad {
     b0: f32,
@@ -102,29 +186,41 @@ struct Biquad {
 }
 
 impl Biquad {
-    /// Filtro de pico do *Audio EQ Cookbook* (RBJ), Q ≈ 1,41 (uma oitava).
-    fn pico(taxa: f64, centro: f64, ganho_db: f64) -> Self {
-        let centro = centro.min(taxa * 0.45);
-        let a = 10f64.powf(ganho_db / 40.0);
-        let w = 2.0 * PI * centro / taxa;
-        let alfa = w.sin() / (2.0 * std::f64::consts::SQRT_2);
-        let a0 = 1.0 + alfa / a;
+    fn de(k: [f64; 5]) -> Self {
         Self {
-            b0: ((1.0 + alfa * a) / a0) as f32,
-            b1: ((-2.0 * w.cos()) / a0) as f32,
-            b2: ((1.0 - alfa * a) / a0) as f32,
-            a1: ((-2.0 * w.cos()) / a0) as f32,
-            a2: ((1.0 - alfa / a) / a0) as f32,
+            b0: k[0] as f32,
+            b1: k[1] as f32,
+            b2: k[2] as f32,
+            a1: k[3] as f32,
+            a2: k[4] as f32,
         }
     }
 }
 
+/// Filtros das 10 bandas: picos de uma oitava (Q ≈ 1,41).
+fn filtros_das_bandas(ganhos: &[f32; 10]) -> Vec<FiltroEq> {
+    BANDAS
+        .iter()
+        .zip(ganhos)
+        .filter(|(_, g)| g.abs() > 1e-3)
+        .map(|(&fc, &g)| FiltroEq {
+            tipo: TipoFiltro::Pico,
+            fc,
+            ganho: f64::from(g),
+            q: std::f64::consts::SQRT_2,
+        })
+        .collect()
+}
+
+/// O equalizador: 10 bandas, ou um perfil paramétrico (os filtros do AutoEQ como vieram, sem
+/// aproximar por bandas).
 pub struct Equalizador {
     taxa: u32,
     canais: usize,
     ganhos: [f32; 10],
+    parametrico: Option<Arc<Vec<FiltroEq>>>,
     filtros: Vec<Biquad>,
-    /// estado por banda × canal: (x1, x2, y1, y2)
+    /// estado por filtro × canal: (x1, x2, y1, y2)
     estado: Vec<[f32; 4]>,
     preamp: f32,
 }
@@ -135,6 +231,7 @@ impl Equalizador {
             taxa,
             canais,
             ganhos: [0.0; 10],
+            parametrico: None,
             filtros: Vec::new(),
             estado: Vec::new(),
             preamp: 1.0,
@@ -147,24 +244,45 @@ impl Equalizador {
         self.ganhos
     }
 
-    pub fn ativo(&self) -> bool {
-        self.ganhos.iter().any(|g| g.abs() > 1e-3)
+    /// O perfil paramétrico em uso (o mesmo `Arc` que foi passado).
+    pub fn parametrico(&self) -> Option<&Arc<Vec<FiltroEq>>> {
+        self.parametrico.as_ref()
     }
 
-    /// Troca os ganhos (limitados a ±12 dB). A pré-amplificação desce o tanto do maior reforço,
-    /// para o equalizador nunca empurrar o sinal acima de 0 dBFS.
+    pub fn ativo(&self) -> bool {
+        !self.filtros.is_empty()
+    }
+
+    /// Troca os ganhos das 10 bandas (limitados a ±12 dB) e sai do modo paramétrico.
     pub fn definir(&mut self, ganhos: [f32; 10]) {
         self.ganhos = ganhos.map(|g| g.clamp(-LIMITE_DB, LIMITE_DB));
-        self.filtros = BANDAS
+        self.parametrico = None;
+        let fs = filtros_das_bandas(&self.ganhos);
+        self.montar(&fs);
+    }
+
+    /// Usa os filtros de um perfil paramétrico como vieram (ganhos limitados a ±20 dB).
+    pub fn definir_parametrico(&mut self, filtros: Arc<Vec<FiltroEq>>) {
+        let fs: Vec<FiltroEq> = filtros
             .iter()
-            .zip(self.ganhos)
-            .map(|(&c, g)| Biquad::pico(f64::from(self.taxa), c, f64::from(g)))
+            .filter(|f| f.ganho.abs() > 1e-3 && f.fc.is_finite() && f.q.is_finite())
+            .map(|f| FiltroEq {
+                ganho: f.ganho.clamp(-20.0, 20.0),
+                ..*f
+            })
             .collect();
-        if self.estado.len() != 10 * self.canais {
-            self.estado = vec![[0.0; 4]; 10 * self.canais];
-        }
-        let reforco = self.ganhos.iter().copied().fold(0.0f32, f32::max);
-        self.preamp = db_para_linear(-f64::from(reforco)) as f32;
+        self.parametrico = Some(filtros);
+        self.montar(&fs);
+    }
+
+    /// Coeficientes, memória e pré-amplificação: desce o tanto do maior reforço da curva inteira,
+    /// para o equalizador nunca empurrar o sinal acima de 0 dBFS.
+    fn montar(&mut self, fs: &[FiltroEq]) {
+        let taxa = f64::from(self.taxa);
+        let ks: Vec<[f64; 5]> = fs.iter().map(|&f| coeficientes(f, taxa)).collect();
+        self.filtros = ks.iter().map(|&k| Biquad::de(k)).collect();
+        self.estado = vec![[0.0; 4]; self.filtros.len() * self.canais];
+        self.preamp = db_para_linear(-maior_reforco_db(&ks, taxa)) as f32;
     }
 
     /// Zera a memória dos filtros (troca de faixa por busca, troca de formato).
@@ -180,11 +298,8 @@ impl Equalizador {
         if self.preamp != 1.0 {
             amostras.iter_mut().for_each(|s| *s *= self.preamp);
         }
-        // banda a banda, canal a canal: o estado fica em registradores durante o bloco
+        // filtro a filtro, canal a canal: o estado fica em registradores durante o bloco
         for (b, f) in self.filtros.iter().enumerate() {
-            if self.ganhos[b].abs() <= 1e-3 {
-                continue;
-            }
             for ch in 0..c {
                 let st = &mut self.estado[b * c + ch];
                 let (mut x1, mut x2, mut y1, mut y2) = (st[0], st[1], st[2], st[3]);
@@ -403,6 +518,58 @@ mod testes {
         (0..n)
             .map(|i| (2.0 * std::f32::consts::PI * hz * i as f32 / taxa as f32).sin() * 0.25)
             .collect()
+    }
+
+    /// Ganho medido (dB) de um seno mono depois do equalizador, já descontado o regime transitório.
+    fn ganho_medido(eq: &mut Equalizador, hz: f32) -> f32 {
+        let x = seno(hz, 48_000, 48_000);
+        let mut y = x.clone();
+        eq.processar(&mut y);
+        20.0 * (rms(&y[24_000..]) / rms(&x[24_000..])).log10()
+    }
+
+    #[test]
+    fn parametrico_toca_o_filtro_estreito_como_veio() {
+        // um pico estreito (Q 5) entre duas bandas: as 10 bandas não fazem isso, o paramétrico sim
+        let f = FiltroEq {
+            tipo: TipoFiltro::Pico,
+            fc: 3_000.0,
+            ganho: 8.0,
+            q: 5.0,
+        };
+        let mut eq = Equalizador::novo(48_000, 1);
+        eq.definir_parametrico(Arc::new(vec![f]));
+        assert!(eq.ativo());
+        let pre = 20.0 * eq.preamp.log10();
+        assert!((pre + 8.0).abs() < 0.2, "pré {pre}");
+        // no centro: +8 dB do filtro − 8 da pré; uma oitava acima, quase só a pré
+        assert!(ganho_medido(&mut eq, 3_000.0).abs() < 0.3);
+        eq.limpar();
+        assert!((ganho_medido(&mut eq, 6_000.0) + 7.6).abs() < 0.5);
+        // voltar às bandas sai do paramétrico
+        eq.definir([0.0; 10]);
+        assert!(!eq.ativo() && eq.parametrico().is_none());
+    }
+
+    #[test]
+    fn bandas_vizinhas_nao_passam_de_0_dbfs() {
+        // duas bandas vizinhas a +12 somam mais que 12 entre elas; a pré desce o pico da soma
+        let mut g = [0.0; 10];
+        g[5] = 12.0;
+        g[6] = 12.0;
+        let mut eq = Equalizador::novo(48_000, 1);
+        eq.definir(g);
+        assert!(20.0 * eq.preamp.log10() < -12.5);
+        let taxa = 48_000.0;
+        let ks: Vec<[f64; 5]> = filtros_das_bandas(&eq.ganhos())
+            .iter()
+            .map(|&f| coeficientes(f, taxa))
+            .collect();
+        for hz in [700.0, 1_000.0, 1_400.0, 2_000.0, 2_800.0] {
+            let total: f64 =
+                ks.iter().map(|&k| resposta_db(k, hz, taxa)).sum::<f64>() + 20.0 * f64::from(eq.preamp).log10();
+            assert!(total <= 0.05, "{hz} Hz: {total}");
+        }
     }
 
     #[test]

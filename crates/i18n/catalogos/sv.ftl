@@ -2240,6 +2240,10 @@ t-1f0293f4 = det hämtade paketet stämmer inte (annan SHA-256); inget installer
 # tr: paketet innehåller inte audiophile-desktop.exe
 t-daf1ff5f = paketet innehåller inte audiophile-desktop.exe
 
+# pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+# tr: paketet saknar giltig signatur från utgivaren; inget installerades
+t-0ed47a2c = paketet saknar giltig signatur från utgivaren; inget installerades
+
 # pt: Abrir com
 # tr: Öppna med
 t-1e7a308a = Öppna med
@@ -3812,17 +3816,25 @@ t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
 # tr: {falta}: slå på pipelinen och anslut till Soulseek
 t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
 
-# pt: ; 1 filtro que não cabe em bandas ficou de fora
-# tr: ; 1 filter som inte ryms i band lämnades utanför
-t-6c62153e = ; 1 filter som inte ryms i band lämnades utanför
+# pt: : 1 filtro, exato
+# tr: : 1 filter, exakt
+t-e20f4b8d = : 1 filter, exakt
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filter, exakta
+t-babec5f8 = : { $n } filter, exakta
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filter som varken är topp eller hylla utelämnades
+t-aa33be30 = ; 1 filter som varken är topp eller hylla utelämnades
 
 # pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
 # tr: ; de 10 banden håller sig inom ±{a0_f} dB från profilen
 t-974a7e45 = ; de 10 banden håller sig inom ±{ $a0_f } dB från profilen
 
-# pt: ; {n} filtros que não cabem em bandas ficaram de fora
-# tr: ; {n} filter som inte ryms i band lämnades utanför
-t-069676e8 = ; { $n } filter som inte ryms i band lämnades utanför
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} filter som varken är toppar eller hyllor utelämnades
+t-61da73fd = ; { $n } filter som varken är toppar eller hyllor utelämnades
 
 # pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
 # tr: Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicEQ från AutoEQ.
@@ -6760,6 +6772,10 @@ t-6d332ca9 = Be pipelinen om en verkligt förlustfri version
 # pt: Pequenas
 # tr: Små
 t-42125457 = Små
+
+# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
+# tr: Parametrisk profil spelas exakt; staplarna visar en uppskattning, och att flytta dem växlar tillbaka till tio band
+t-6b5badcf = Parametrisk profil spelas exakt; staplarna visar en uppskattning, och att flytta dem växlar tillbaka till tio band
 
 # pt: Perfis de conversão
 # tr: Konverteringsprofiler
