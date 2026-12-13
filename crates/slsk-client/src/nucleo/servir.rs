@@ -579,6 +579,9 @@ impl Nucleo {
                     resposta: tx,
                 });
                 let interno = self.interno.clone();
+                // o limite já vale desde o primeiro byte (o "EnvioComecou" chega depois que a tarefa
+                // começa a mandar; até lá o limite era 0, sem freio)
+                self.atualizar_limite();
                 let limite = self.limite_envio.clone();
                 let h = tokio::spawn(async move {
                     let resultado = match rx.await {
