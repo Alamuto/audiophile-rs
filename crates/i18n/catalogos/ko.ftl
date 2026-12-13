@@ -1604,6 +1604,10 @@ t-6709e7e6 = 충전 중일 때만
 # tr: Wi-Fi에서만
 t-05a79849 = Wi-Fi에서만
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: 지금은 릴레이로만 연결됨(느림, 약 0.1 MB/s): 동기화는 직접 연결을 기다립니다. "지금 동기화"는 그래도 진행합니다.
+t-8e336fa9 = 지금은 릴레이로만 연결됨(느림, 약 0.1 MB/s): 동기화는 직접 연결을 기다립니다. "지금 동기화"는 그래도 진행합니다.
+
 # pt: Só sem perdas
 # tr: 무손실만
 t-777900bc = 무손실만

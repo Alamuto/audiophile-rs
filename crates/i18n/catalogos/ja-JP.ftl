@@ -1604,6 +1604,10 @@ t-6709e7e6 = 充電中のみ
 # tr: Wi-Fiのみ
 t-05a79849 = Wi-Fiのみ
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: 現在はリレー経由のみ（低速、約0.1 MB/s）：同期は直接接続を待ちます。「今すぐ同期」ならそのまま実行します。
+t-8e336fa9 = 現在はリレー経由のみ（低速、約0.1 MB/s）：同期は直接接続を待ちます。「今すぐ同期」ならそのまま実行します。
+
 # pt: Só sem perdas
 # tr: ロスレスのみ
 t-777900bc = ロスレスのみ

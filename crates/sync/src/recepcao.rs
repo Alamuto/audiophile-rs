@@ -60,7 +60,19 @@ impl Indice {
     }
 }
 
-static UMA_RODADA: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+/// Uma rodada por pasta de destino ao mesmo tempo (aparelhos diferentes no mesmo processo não se esperam).
+static RODADAS: std::sync::Mutex<Vec<(PathBuf, std::sync::Arc<tokio::sync::Mutex<()>>)>> =
+    std::sync::Mutex::new(Vec::new());
+
+fn trava_da_pasta(raiz: &Path) -> std::sync::Arc<tokio::sync::Mutex<()>> {
+    let mut v = RODADAS.lock().unwrap();
+    if let Some((_, t)) = v.iter().find(|(p, _)| p == raiz) {
+        return t.clone();
+    }
+    let t = std::sync::Arc::new(tokio::sync::Mutex::new(()));
+    v.push((raiz.to_path_buf(), t.clone()));
+    t
+}
 
 /// Andamento da rodada.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -186,7 +198,21 @@ async fn baixar(
             let mut buf = vec![0u8; 256 * 1024];
             let mut tenho = desde;
             loop {
-                match fluxo.read(&mut buf).await {
+                // o PC vivo mas parado não derruba a conexão (ela segue respondendo): sem o prazo a rodada
+                // ficava presa para sempre, segurando a trava, e nenhuma outra começava
+                let lido = match tokio::time::timeout(cliente.espera_bytes(), fluxo.read(&mut buf)).await {
+                    Ok(l) => l,
+                    Err(_) => {
+                        f.flush().await.map_err(io)?;
+                        let _ = fluxo.stop(0u32.into());
+                        return Err(ErroRemoto::novo(
+                            codigos::INDISPONIVEL,
+                            format!("o PC parou de mandar por {} s", cliente.espera_bytes().as_secs()),
+                        )
+                        .repetivel(None));
+                    }
+                };
+                match lido {
                     Ok(Some(n)) => {
                         f.write_all(&buf[..n]).await.map_err(io)?;
                         tenho += n as u64;
@@ -325,7 +351,8 @@ pub async fn sincronizar_reconhecendo(
 ) -> Result<Relatorio, ErroRemoto> {
     // uma rodada por vez: duas juntas gravavam na mesma parte (`<hash>.part`), o hash não conferia e nada
     // chegava (1.0.4 no celular: botão, periódica, "agora" e aviso do PC abriam rodadas ao mesmo tempo)
-    let _uma = UMA_RODADA.lock().await;
+    let trava = trava_da_pasta(raiz);
+    let _uma = trava.lock().await;
     std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
     limpar_versoes(raiz, agora());
     let v: Value = cliente.chamar(Operacao::Manifesto).await?;

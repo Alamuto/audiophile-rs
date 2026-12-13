@@ -26,6 +26,13 @@ use crate::servidor::FILA_VALIDADE_S;
 pub const ESPERA_CONEXAO: Duration = Duration::from_secs(30);
 /// Tempo para uma resposta (a busca no Soulseek responde na hora; o resto é rápido).
 pub const ESPERA_RESPOSTA: Duration = Duration::from_secs(60);
+/// Tempo para abrir um fluxo numa conexão aberta (sem crédito do PC = conexão morta que ainda não caiu).
+pub const ESPERA_FLUXO: Duration = Duration::from_secs(10);
+/// Tempo sem chegar um byte de um arquivo antes de desistir dele (o PC vivo mas parado: disco
+/// dormindo, unidade de rede caída). A próxima rodada retoma da parte.
+pub const ESPERA_BYTES: Duration = Duration::from_secs(60);
+/// Sem nada nos eventos por este tempo (o PC manda um pulso a cada 15 s): a conexão morreu.
+pub const ESPERA_EVENTOS: Duration = Duration::from_secs(45);
 
 fn agora() -> i64 {
     std::time::SystemTime::now()
@@ -143,9 +150,18 @@ impl Fila {
 pub struct Cliente {
     ep: Endpoint,
     pc: EndpointAddr,
-    conn: AMutex<Option<Connection>>,
+    /// A conexão de agora. Trava curta (nunca atravessa um `await`): ler o caminho ou reaproveitar a
+    /// conexão não espera uma tentativa de 30 s em andamento.
+    conn: Mutex<Option<Connection>>,
+    /// Uma tentativa de conectar por vez; quem chegou durante ela recebe o mesmo resultado.
+    ligando: AMutex<()>,
+    /// A última tentativa que falhou (quando, erro); some quando a rede muda.
+    falha: Mutex<Option<(std::time::Instant, ErroRemoto)>>,
+    /// A rede mudou: a tentativa em andamento recomeça (a que começou com a rede cortada não ia achar).
+    mudou: tokio::sync::Notify,
     fila: Mutex<Fila>,
     espera: Duration,
+    espera_bytes: Duration,
 }
 
 impl std::fmt::Debug for Cliente {
@@ -171,9 +187,13 @@ impl Cliente {
         Ok(Self {
             ep,
             pc,
-            conn: AMutex::new(None),
+            conn: Mutex::new(None),
+            ligando: AMutex::new(()),
+            falha: Mutex::new(None),
+            mudou: tokio::sync::Notify::new(),
             fila: Mutex::new(Fila::abrir(fila)),
             espera: ESPERA_CONEXAO,
+            espera_bytes: ESPERA_BYTES,
         })
     }
 
@@ -183,6 +203,26 @@ impl Cliente {
         self
     }
 
+    /// Outro tempo sem bytes de um arquivo (testes).
+    pub fn com_espera_bytes(mut self, espera: Duration) -> Self {
+        self.espera_bytes = espera;
+        self
+    }
+
+    /// Tempo sem chegar um byte de um arquivo antes de desistir dele.
+    pub fn espera_bytes(&self) -> Duration {
+        self.espera_bytes
+    }
+
+    fn viva(&self) -> Option<Connection> {
+        self.conn
+            .lock()
+            .unwrap()
+            .as_ref()
+            .filter(|c| c.close_reason().is_none())
+            .cloned()
+    }
+
     /// A chave pública deste aparelho.
     pub fn id(&self) -> String {
         self.ep.id().to_string()
@@ -190,30 +230,64 @@ impl Cliente {
 
     /// A conexão aberta (`true` se foi reaproveitada) ou uma nova.
     async fn conexao_de(&self, nova: bool) -> Result<(Connection, bool), ErroRemoto> {
-        let mut g = self.conn.lock().await;
-        if !nova
-            && let Some(c) = g.as_ref()
-            && c.close_reason().is_none()
-        {
-            return Ok((c.clone(), true));
+        let antes = self.conn.lock().unwrap().clone();
+        if !nova && let Some(c) = self.viva() {
+            return Ok((c, true));
         }
-        let c = tokio::time::timeout(self.espera, self.ep.connect(self.pc.clone(), ALPN))
-            .await
-            .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))?
-            .map_err(sem_rede)?;
-        *g = Some(c.clone());
-        Ok((c, false))
+        let pedi = std::time::Instant::now();
+        let _g = self.ligando.lock().await;
+        // outra tarefa conectou enquanto esta esperava a vez
+        if let Some(c) = self.viva()
+            && antes.as_ref().is_none_or(|a| a.stable_id() != c.stable_id())
+        {
+            return Ok((c, false));
+        }
+        // outra tarefa acabou de falhar: o mesmo erro, sem mais 30 s de tentativa
+        if let Some((quando, e)) = self.falha.lock().unwrap().as_ref()
+            && *quando >= pedi
+        {
+            return Err(e.clone());
+        }
+        let r = loop {
+            let mudou = self.mudou.notified();
+            tokio::select! {
+                r = tokio::time::timeout(self.espera, self.ep.connect(self.pc.clone(), ALPN)) => break r
+                    .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
+                    .and_then(|r| r.map_err(sem_rede)),
+                // a rede mudou no meio: recomeça já, com o prazo inteiro
+                _ = mudou => continue,
+            }
+        };
+        match r {
+            Ok(c) => {
+                *self.falha.lock().unwrap() = None;
+                *self.conn.lock().unwrap() = Some(c.clone());
+                Ok((c, false))
+            }
+            Err(e) => {
+                *self.falha.lock().unwrap() = Some((std::time::Instant::now(), e.clone()));
+                Err(e)
+            }
+        }
+    }
+
+    async fn abrir_bi(c: &Connection) -> Result<(iroh::endpoint::SendStream, iroh::endpoint::RecvStream), String> {
+        match tokio::time::timeout(ESPERA_FLUXO, c.open_bi()).await {
+            Ok(r) => r.map_err(|e| e.to_string()),
+            Err(_) => Err("a conexão com o PC parou de responder".into()),
+        }
     }
 
     /// Abre um fluxo; se a conexão reaproveitada tinha caído (o PC fechou, a rede trocou de Wi-Fi
     /// para 4G), reconecta uma vez.
     async fn fluxo(&self) -> Result<(iroh::endpoint::SendStream, iroh::endpoint::RecvStream), ErroRemoto> {
         let (c, reaproveitada) = self.conexao_de(false).await?;
-        match c.open_bi().await {
+        match Self::abrir_bi(&c).await {
             Ok(f) => Ok(f),
             Err(_) if reaproveitada => {
+                c.close(0u32.into(), b"parada");
                 let (c, _) = self.conexao_de(true).await?;
-                c.open_bi().await.map_err(sem_rede)
+                Self::abrir_bi(&c).await.map_err(sem_rede)
             }
             Err(e) => Err(sem_rede(e)),
         }
@@ -223,31 +297,32 @@ impl Cliente {
     /// (o monitor de rede dele é vazio lá): sem este aviso, só nas sondagens periódicas — minutos presos no
     /// relay ao chegar em casa. Com ele, refaz os endereços e tenta o caminho direto já.
     pub async fn rede_mudou(&self) {
+        self.falha.lock().unwrap().take();
         self.ep.network_change().await;
+        self.mudou.notify_waiters();
     }
 
     /// "direto", "relay" ou "" (sem conexão).
     pub async fn caminho(&self) -> &'static str {
-        match self.conn.lock().await.as_ref() {
-            Some(c) if c.close_reason().is_none() => ponto::caminho(c),
-            _ => "",
+        match self.viva() {
+            Some(c) => ponto::caminho(&c),
+            None => "",
         }
     }
 
     /// Manda uma chamada e espera a resposta.
     pub async fn chamar_inteira(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
-        let tinha = self
-            .conn
-            .lock()
-            .await
-            .as_ref()
-            .is_some_and(|c| c.close_reason().is_none());
+        let tinha = self.viva().is_some();
         match self.uma_vez(c).await {
             // a conexão guardada morreu no meio (o fluxo abriu, mas a resposta não veio): de novo,
             // numa conexão nova. O PC não processa duas vezes o que tem `fila`; o resto é leitura
             // ou ação que o motor confere (cancelar um cancelado é conflito, não duplicata).
-            Err(e) if tinha && e.codigo == codigos::INDISPONIVEL => {
-                self.conn.lock().await.take();
+            // ...mas se ela morreu por silêncio (a rede sumiu), outra tentativa só gastaria mais 30 s:
+            // falha já (o que muda algo vai para a fila; o aviso de rede do Android reconecta)
+            Err(e) if tinha && e.codigo == codigos::INDISPONIVEL && !self.morreu_calada() => {
+                if let Some(c) = self.conn.lock().unwrap().take() {
+                    c.close(0u32.into(), b"parada");
+                }
                 self.uma_vez(c).await
             }
             r => r,
@@ -350,8 +425,9 @@ impl Cliente {
             .map_err(sem_rede)?;
         s.finish().map_err(sem_rede)?;
         // o primeiro quadro é o início, ou um erro (sem permissão)
-        let primeiro: Value = quadro::ler(&mut r)
+        let primeiro: Value = tokio::time::timeout(ESPERA_RESPOSTA, quadro::ler(&mut r))
             .await
+            .map_err(|_| sem_rede("o PC não respondeu"))?
             .map_err(sem_rede)?
             .ok_or_else(|| sem_rede("o PC fechou"))?;
         if primeiro.get("r").is_some() {
@@ -364,7 +440,10 @@ impl Cliente {
         inicio(&ini);
         let mut ultimo = if ini.recarregar { ini.ultimo } else { desde.max(0) };
         loop {
-            match quadro::ler::<EventoRemoto>(&mut r).await {
+            let lido = tokio::time::timeout(ESPERA_EVENTOS, quadro::ler::<EventoRemoto>(&mut r))
+                .await
+                .map_err(|_| sem_rede("o PC parou de mandar eventos"))?;
+            match lido {
                 Ok(Some(e)) => {
                     ultimo = e.seq;
                     if e.dados.get("tipo").and_then(Value::as_str) == Some("pulso") {
@@ -393,13 +472,31 @@ impl Cliente {
         .await
         .map_err(sem_rede)?;
         s.finish().map_err(sem_rede)?;
-        let resp: Resposta = quadro::ler(&mut r)
+        // o mesmo prazo dos bytes: o PC abrindo o arquivo num disco que dorme
+        let resp: Resposta = tokio::time::timeout(self.espera_bytes, quadro::ler(&mut r))
             .await
+            .map_err(|_| sem_rede(format!("o PC parou de mandar por {} s", self.espera_bytes.as_secs())))?
             .map_err(sem_rede)?
             .ok_or_else(|| sem_rede("o PC fechou"))?;
         let v: Value = Result::<Value, ErroRemoto>::from(resp)?;
         let tamanho = v.get("tamanho").and_then(Value::as_u64).unwrap_or(0);
         Ok((tamanho, r))
+    }
+
+    fn morreu_calada(&self) -> bool {
+        self.conn
+            .lock()
+            .unwrap()
+            .as_ref()
+            .and_then(|c| c.close_reason())
+            .is_some_and(|r| matches!(r, iroh::endpoint::ConnectionError::TimedOut))
+    }
+
+    /// Fecha a conexão de agora (a próxima chamada conecta de novo).
+    pub fn soltar(&self) {
+        if let Some(c) = self.conn.lock().unwrap().take() {
+            c.close(0u32.into(), b"solta");
+        }
     }
 
     pub async fn fechar(self) {
@@ -408,7 +505,8 @@ impl Cliente {
 
     /// Fecha a conexão e o ponto sem consumir o cliente (quem divide o cliente entre tarefas).
     pub async fn encerrar(&self) {
-        if let Some(c) = self.conn.lock().await.take() {
+        let c = self.conn.lock().unwrap().take();
+        if let Some(c) = c {
             c.close(0u32.into(), b"tchau");
         }
         self.ep.close().await;

@@ -89,6 +89,7 @@ class Principal : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         controle = MediaController.Builder(this, SessionToken(this, ComponentName(this, ServicoTocador::class.java))).buildAsync()
+        estado.pc.voltouAFrente()
     }
 
     override fun onStop() {

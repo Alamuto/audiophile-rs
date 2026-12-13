@@ -1604,6 +1604,10 @@ t-6709e7e6 = Alleen tijdens het opladen
 # tr: Alleen via wifi
 t-05a79849 = Alleen via wifi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Nu alleen via de relay (traag, ongeveer 0,1 MB/s): synchroniseren wacht op een directe verbinding. "Nu synchroniseren" gaat toch door.
+t-8e336fa9 = Nu alleen via de relay (traag, ongeveer 0,1 MB/s): synchroniseren wacht op een directe verbinding. "Nu synchroniseren" gaat toch door.
+
 # pt: Só sem perdas
 # tr: Alleen lossless
 t-777900bc = Alleen lossless

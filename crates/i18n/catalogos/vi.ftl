@@ -1604,6 +1604,10 @@ t-6709e7e6 = Chỉ khi đang sạc
 # tr: Chỉ qua Wi-Fi
 t-05a79849 = Chỉ qua Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Hiện chỉ qua relay (chậm, khoảng 0,1 MB/s): đồng bộ chờ kết nối trực tiếp. "Đồng bộ ngay" vẫn chạy.
+t-8e336fa9 = Hiện chỉ qua relay (chậm, khoảng 0,1 MB/s): đồng bộ chờ kết nối trực tiếp. "Đồng bộ ngay" vẫn chạy.
+
 # pt: Só sem perdas
 # tr: Chỉ nhạc lossless
 t-777900bc = Chỉ nhạc lossless

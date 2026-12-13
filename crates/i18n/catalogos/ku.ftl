@@ -1604,6 +1604,10 @@ t-6709e7e6 = Tenê dema tê şarjkirin
 # tr: Tenê bi Wi-Fi
 t-05a79849 = Tenê bi Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Niha tenê bi rêya relay (hêdî, nêzîkî 0,1 MB/s): hevgirtin li benda girêdana rasterast e. "Niha hevgirtin bike" dîsa jî dimeşe.
+t-8e336fa9 = Niha tenê bi rêya relay (hêdî, nêzîkî 0,1 MB/s): hevgirtin li benda girêdana rasterast e. "Niha hevgirtin bike" dîsa jî dimeşe.
+
 # pt: Só sem perdas
 # tr: Tenê bê windabûn
 t-777900bc = Tenê bê windabûn

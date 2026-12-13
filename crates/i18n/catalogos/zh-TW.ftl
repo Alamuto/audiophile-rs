@@ -1604,6 +1604,10 @@ t-6709e7e6 = 僅在充電時
 # tr: 僅限 Wi-Fi
 t-05a79849 = 僅限 Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: 目前只能透過中繼（較慢，約 0.1 MB/s）：同步會等待直接連線。「立即同步」仍會執行。
+t-8e336fa9 = 目前只能透過中繼（較慢，約 0.1 MB/s）：同步會等待直接連線。「立即同步」仍會執行。
+
 # pt: Só sem perdas
 # tr: 僅限無損
 t-777900bc = 僅限無損

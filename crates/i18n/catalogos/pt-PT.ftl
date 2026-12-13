@@ -1604,6 +1604,10 @@ t-6709e7e6 = Só a carregar
 # tr: Só em Wi-Fi
 t-05a79849 = Só em Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronização espera a ligação direta. "Sincronizar agora" avança na mesma.
+t-8e336fa9 = Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronização espera a ligação direta. "Sincronizar agora" avança na mesma.
+
 # pt: Só sem perdas
 # tr: Só sem perdas
 t-777900bc = Só sem perdas

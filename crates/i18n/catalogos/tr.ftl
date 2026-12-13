@@ -1604,6 +1604,10 @@ t-6709e7e6 = Yalnızca şarjdayken
 # tr: Yalnızca Wi-Fi
 t-05a79849 = Yalnızca Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Şu an yalnızca aktarıcı üzerinden (yavaş, yaklaşık 0,1 MB/sn): eşitleme doğrudan bağlantıyı bekliyor. "Şimdi eşitle" yine de çalışır.
+t-8e336fa9 = Şu an yalnızca aktarıcı üzerinden (yavaş, yaklaşık 0,1 MB/sn): eşitleme doğrudan bağlantıyı bekliyor. "Şimdi eşitle" yine de çalışır.
+
 # pt: Só sem perdas
 # tr: Yalnızca kayıpsız
 t-777900bc = Yalnızca kayıpsız

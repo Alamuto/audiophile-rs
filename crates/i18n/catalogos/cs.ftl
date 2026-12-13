@@ -1604,6 +1604,10 @@ t-6709e7e6 = Jen při nabíjení
 # tr: Jen přes Wi-Fi
 t-05a79849 = Jen přes Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Teď jen přes relay (pomalé, kolem 0,1 MB/s): synchronizace čeká na přímé spojení. „Synchronizovat teď“ proběhne i tak.
+t-8e336fa9 = Teď jen přes relay (pomalé, kolem 0,1 MB/s): synchronizace čeká na přímé spojení. „Synchronizovat teď“ proběhne i tak.
+
 # pt: Só sem perdas
 # tr: Jen bezztrátové
 t-777900bc = Jen bezztrátové

@@ -96,6 +96,7 @@ fun corDoTom(t: Tom?): Color =
 fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     val pc = estado.pc
     LaunchedEffect(Unit) { pc.conectar() }
+    LaunchedEffect(Unit) { pc.acompanharCaminho() }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
             Row(
@@ -426,7 +427,10 @@ private fun Sincronia() {
                         if (s.atual.isNotBlank()) Texto(s.atual.substringAfterLast('/'), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(top = Tokens.x1))
                     }
                 } else {
-                    pc.erroSync?.let {
+                    if (pc.adiadaPeloRelay) {
+                        // não é erro: espera o caminho direto (Pc.adiadaPeloRelay)
+                        Texto(tr("Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. \"Sincronizar agora\" vai assim mesmo."), Tokens.tipoCaption, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
+                    } else pc.erroSync?.let {
                         // a rodada parou no meio: dizer por quê (antes ficava calado e parecia que nada acontecia)
                         Texto(trf("Não deu para receber: {motivo}", "motivo" to it), Tokens.tipoCaption, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
                         Texto(tr("Tenta de novo sozinho daqui a pouco."), Tokens.tipoCaption, cores.textFaint)

@@ -1601,6 +1601,10 @@ t-6709e7e6 = Only while charging
 # tr: Wi-Fi only
 t-05a79849 = Wi-Fi only
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Relay only right now (slow, about 0.1 MB/s): sync waits for a direct connection. "Sync now" goes ahead anyway.
+t-8e336fa9 = Relay only right now (slow, about 0.1 MB/s): sync waits for a direct connection. "Sync now" goes ahead anyway.
+
 # pt: Só sem perdas
 # tr: Lossless only
 t-777900bc = Lossless only

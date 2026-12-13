@@ -1604,6 +1604,10 @@ t-6709e7e6 = Tylko podczas ładowania
 # tr: Tylko przez Wi-Fi
 t-05a79849 = Tylko przez Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Teraz tylko przez przekaźnik (wolno, około 0,1 MB/s): synchronizacja czeka na połączenie bezpośrednie. „Synchronizuj teraz” i tak ruszy.
+t-8e336fa9 = Teraz tylko przez przekaźnik (wolno, około 0,1 MB/s): synchronizacja czeka na połączenie bezpośrednie. „Synchronizuj teraz” i tak ruszy.
+
 # pt: Só sem perdas
 # tr: Tylko bezstratne
 t-777900bc = Tylko bezstratne

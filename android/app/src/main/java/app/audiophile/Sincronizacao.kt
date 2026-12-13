@@ -18,6 +18,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -33,6 +34,7 @@ import uniffi.audiophile_nucleo.AndamentoSync
 object Sincronizacao {
     private const val PERIODICA = "sync-periodica"
     private const val AGORA = "sync-agora"
+    const val PELA_PESSOA = "pela-pessoa"
     private const val PELO_USUARIO = "sync-usuario"
 
     private fun restricoes(p: Preferencias) =
@@ -62,7 +64,8 @@ object Sincronizacao {
     fun agoraPeloUsuario(ctx: Context) {
         if (estado.pc.sincronizando) return estado.pc.pedirOutraRodada()
         val r = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-        WorkManager.getInstance(ctx).enqueueUniqueWork(PELO_USUARIO, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<TrabalhoSync>().setConstraints(r).build())
+        val w = OneTimeWorkRequestBuilder<TrabalhoSync>().setConstraints(r).setInputData(workDataOf(PELA_PESSOA to true)).build()
+        WorkManager.getInstance(ctx).enqueueUniqueWork(PELO_USUARIO, ExistingWorkPolicy.KEEP, w)
     }
 
     fun cancelar(ctx: Context) {
@@ -156,10 +159,11 @@ class TrabalhoSync(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
                         runCatching { setForeground(info(pc.sync, pc.velocidadeSync)) }
                     }
                 }
-            val f = pc.sincronizarAgora()
+            val f = pc.sincronizarAgora(inputData.getBoolean(Sincronizacao.PELA_PESSOA, false))
             nota?.cancel()
             f
         }
-        return if (fim != null) Result.success() else Result.retry()
+        // adiada pelo relay: volta sozinha quando o caminho ficar direto (Pc.redeMudou / acompanharCaminho)
+        return if (fim != null || pc.adiadaPeloRelay) Result.success() else Result.retry()
     }
 }

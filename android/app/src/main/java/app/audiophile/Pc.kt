@@ -132,7 +132,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         if (eu(a)) {
                             esvaziarFila(a)
                             recarregarPedidos()
-                            vigiarCaminho(a)
+                            lerCaminho(a)
                             runCatching { a.seguirEventos(Ouvinte()) }.onFailure { tratar(it) }
                             espera = 2_000L
                         }
@@ -146,7 +146,6 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
 
     private val acordar = Channel<Unit>(Channel.CONFLATED)
-    private var vigia: Job? = null
 
     /**
      * O Android avisou que a rede mudou (entrou no Wi-Fi, caiu para o 4G). O iroh não percebe sozinho no
@@ -159,23 +158,43 @@ class Pc(private val ctx: Context, private val e: Estado) {
             ap?.let { runCatching { it.redeMudou() } }
             acordar.trySend(Unit)
             conectar()
+            retomarSeAdiada()
         }
     }
 
-    /** "direto" ou "relay" na tela acompanha a conexão (o iroh troca de caminho sozinho no meio dela). */
-    private fun vigiarCaminho(a: Aparelho) {
-        if (vigia?.isActive == true) return
-        vigia =
-            e.escopo.launch {
-                while (isActive && info != null) {
-                    val c = runCatching { a.caminho() }.getOrDefault("")
-                    if (c != caminho) {
-                        Log.i("audiophile", "caminho: '$caminho' -> '$c'")
-                        caminho = c
-                    }
-                    delay(3_000)
-                }
-            }
+    /**
+     * O app voltou para a frente. No Android 15 a rede do app em segundo plano é cortada
+     * (`blocked=APP_BACKGROUND` no netpolicy): a conexão cai e as tentativas de fundo falham. Ao voltar, a
+     * reconexão podia estar numa espera de até 60 s; agora tenta já (e o iroh refaz os caminhos).
+     */
+    fun voltouAFrente() {
+        if (info == null || ligacao == Ligacao.Ok) return
+        redeMudou()
+    }
+
+    /** A rodada esperava o caminho direto: tenta de novo (a rede mudou, ou o caminho virou direto). */
+    private fun retomarSeAdiada() {
+        if (adiadaPeloRelay && e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
+    }
+
+    private suspend fun lerCaminho(a: Aparelho) {
+        val c = runCatching { a.caminho() }.getOrDefault("")
+        if (c != caminho) {
+            Log.i("audiophile", "caminho: '$caminho' -> '$c'")
+            caminho = c
+            if (c == "direto") retomarSeAdiada()
+        }
+    }
+
+    /**
+     * "direto" ou "relay" acompanha a conexão (o iroh troca de caminho sozinho no meio dela). Só enquanto
+     * a tela do PC está aberta: é o único lugar que mostra, e assim o app não acorda a cada 3 s o dia todo.
+     */
+    suspend fun acompanharCaminho() {
+        while (true) {
+            ap?.let { lerCaminho(it) }
+            delay(3_000)
+        }
     }
 
     private suspend fun aparelho(): Aparelho {
@@ -518,7 +537,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     // ── sincronizar (no WorkManager; aqui o trabalho em si) ──
 
     /** Uma rodada (ou, se já há uma, mais uma no fim dela). `null`: não deu (sem PC ou erro). */
-    suspend fun sincronizarAgora(): FimSync? {
+    suspend fun sincronizarAgora(pelaPessoa: Boolean = false): FimSync? {
         if (!travaSync.tryLock()) {
             outraRodada = true
             return ultimoSync
@@ -528,7 +547,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             var f: FimSync?
             do {
                 outraRodada = false
-                f = rodadaSync()
+                f = rodadaSync(pelaPessoa)
             } while (f != null && outraRodada)
             return f
         } finally {
@@ -540,8 +559,33 @@ class Pc(private val ctx: Context, private val e: Estado) {
         }
     }
 
-    private suspend fun rodadaSync(): FimSync? {
+    /**
+     * A rodada automática não vai pelo relay: medido, o relay público rende perto de 0,1 MB/s (20 MB em
+     * 3 min; uma primeira sincronia de 20 GB levaria mais de 2 dias, gastando a cota de 6 h/dia do Android
+     * para trabalho em primeiro plano). Espera o caminho direto; "Sincronizar agora" vai assim mesmo.
+     */
+    var adiadaPeloRelay by mutableStateOf(false)
+        private set
+
+    private suspend fun soPeloRelay(a: Aparelho): Boolean {
+        if (runCatching { a.caminho() }.getOrDefault("") == "") eu(a)
+        // logo depois de conectar o iroh costuma estar no relay e passar ao direto em 1–3 s
+        repeat(10) {
+            val c = runCatching { a.caminho() }.getOrDefault("")
+            if (c != "relay") return false
+            delay(1_000)
+        }
+        return true
+    }
+
+    private suspend fun rodadaSync(pelaPessoa: Boolean): FimSync? {
         val a = runCatching { aparelho() }.getOrNull() ?: return null
+        val relay = !pelaPessoa && soPeloRelay(a)
+        withContext(Dispatchers.Main) { adiadaPeloRelay = relay }
+        if (relay) {
+            Log.i("audiophile", "sincronia adiada: só pelo relay")
+            return null
+        }
         // a rodada é a hora de mandar de novo o que esperava (o estado da tela muda na linha principal)
         withContext(Dispatchers.Main) { tentarFila() }
         var medidaEm = 0L

@@ -19,6 +19,9 @@ pub enum Rede {
     SoRelay,
     /// Sem descoberta nem relay: só endereços IP dados (testes locais, sem internet).
     Local,
+    /// Como `Local`, mas preso a um endereço só (testes de estresse: aparelho só IPv6 e PC só IPv4,
+    /// para que o único caminho entre os dois seja o "cabo" do teste).
+    Fixo(std::net::SocketAddr),
 }
 
 /// Lê a chave guardada ou cria uma (e guarda).
@@ -46,12 +49,30 @@ pub async fn abrir(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>) -> Result<
             .clear_ip_transports()
             .addr_filter(iroh::address_lookup::AddrFilter::relay_only()),
         Rede::Local => Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Disabled),
+        Rede::Fixo(a) => Endpoint::builder(presets::Minimal)
+            .relay_mode(iroh::RelayMode::Disabled)
+            .clear_ip_transports()
+            .bind_addr(a)
+            .map_err(|e| format!("endereço {a}: {e}"))?,
     };
     b.secret_key(chave)
+        .transport_config(transporte())
         .alpns(alpns)
         .bind()
         .await
         .map_err(|e| format!("abrir o ponto iroh: {e}"))
+}
+
+/// O QUIC do iroh com a conexão morrendo em 15 s sem resposta (o padrão era 30 s; o keep-alive é a
+/// cada 5 s): uma rede que sumiu calada (Wi-Fi sem internet, elevador) aparece em metade do tempo.
+/// O controle de congestionamento fica o Cubic: o BBR3 do noq 1.6 foi medido no teste de estresse e
+/// rendeu menos em tudo (1,1 MB/s sem limite nenhum; 0,08 MB/s com 40 ms de atraso).
+fn transporte() -> iroh::endpoint::QuicTransportConfig {
+    iroh::endpoint::QuicTransportConfig::builder()
+        .max_idle_timeout(Some(
+            iroh::endpoint::IdleTimeout::try_from(std::time::Duration::from_secs(15)).expect("15 s cabe"),
+        ))
+        .build()
 }
 
 /// "direto" ou "relay": o caminho em uso numa conexão.

@@ -1604,6 +1604,10 @@ t-6709e7e6 = רק בטעינה
 # tr: רק ב-Wi-Fi
 t-05a79849 = רק ב-Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: כרגע רק דרך הממסר (איטי, כ־0.1 MB/s): הסנכרון ממתין לחיבור ישיר. "סנכרון עכשיו" יפעל בכל זאת.
+t-8e336fa9 = כרגע רק דרך הממסר (איטי, כ־0.1 MB/s): הסנכרון ממתין לחיבור ישיר. "סנכרון עכשיו" יפעל בכל זאת.
+
 # pt: Só sem perdas
 # tr: רק ללא אובדן
 t-777900bc = רק ללא אובדן

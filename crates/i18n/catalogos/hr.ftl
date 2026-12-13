@@ -1604,6 +1604,10 @@ t-6709e7e6 = Samo dok se puni
 # tr: Samo na Wi-Fi-ju
 t-05a79849 = Samo na Wi-Fi-ju
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Trenutno samo preko relaya (sporo, oko 0,1 MB/s): sinkronizacija čeka izravnu vezu. „Sinkroniziraj sada” ide svejedno.
+t-8e336fa9 = Trenutno samo preko relaya (sporo, oko 0,1 MB/s): sinkronizacija čeka izravnu vezu. „Sinkroniziraj sada” ide svejedno.
+
 # pt: Só sem perdas
 # tr: Samo bez gubitaka
 t-777900bc = Samo bez gubitaka

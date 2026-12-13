@@ -177,6 +177,55 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     sem o trabalho de sincronia, que acorda com a rede, a espera da reconexão chegaria a 60 s.
   - *Instalação no emulador travando:* não era o APK; o emulador estava sem memória (144 MB livres). Com
     4 GB, instala em 7 s.
+- **Estresse da ligação celular ↔ PC (13/12; ainda não publicado):** `crates/sync/tests/estresse.rs` põe um
+  "cabo" (proxy UDP: cortar, banda, atraso, perda) entre aparelho e PC — aparelho só IPv6 e PC só IPv4
+  (`Rede::Fixo`), senão o iroh acha o endereço do PC dentro da conexão e passa por fora — e um PC falso que
+  para no meio de um arquivo. No emulador: root + iptables, `deviceidle force-idle`, `device_config` do limite
+  de serviço em primeiro plano, `emu network speed`. O que achou e o que mudou:
+  - *PC vivo mas parado no meio de um arquivo* (disco dormindo, unidade de rede caída): a leitura não tinha
+    prazo e a conexão seguia viva (keep-alive) → rodada presa para sempre, segurando a trava, nenhuma outra
+    começava. Agora 60 s sem bytes (e no cabeçalho do arquivo) = erro "repetível"; a parte fica e a próxima
+    retoma. Teste: 3 rodadas seguidas, 2 s cada (prazo de teste), +100 KB guardados por rodada.
+  - *Trava da conexão atravessando a tentativa de 30 s:* com o PC fora, 8 chamadas juntas iam uma atrás da
+    outra (8 × 30 s) e até ler "direto/relay" esperava. Agora uma tentativa por vez, quem chega junto recebe o
+    mesmo resultado, e o caminho é lido sem esperar: 8 chamadas falham juntas em 3 s (prazo de teste), caminho
+    em 0 ms. Uma tentativa que começou com a rede cortada recomeça quando a rede muda (antes, "Sincronizar
+    agora" falhava na hora herdando a falha velha): as duas chamadas passam assim que o cabo volta.
+  - *Conexão que morre calada* (Wi-Fi sem internet): a chamada levava 35 s para falhar (30 s de silêncio + nova
+    tentativa). Agora a conexão morre com 15 s sem resposta (padrão do noq era 30; keep-alive a cada 5 s) e, se
+    morreu por silêncio, não tenta de novo na hora: 15 s. Abrir fluxo e o primeiro quadro dos eventos ganharam
+    prazo (10 s / 60 s; eventos: 45 s sem nada, o PC manda pulso a cada 15 s).
+  - *Relay público da n0* (4G sem furo de NAT): medido de verdade, **0,10 MB/s** (20 MB em 196 s). Uma
+    primeira sincronia de 20 GB levaria mais de 2 dias. A rodada automática agora não vai pelo relay: espera até
+    10 s pelo direto e, se não vier, adia (texto em cinza no cartão, não é erro) e volta sozinha quando o
+    caminho fica direto ou a rede muda — no emulador: UDP liberado 17:46:16, direto 17:46:20, rodada na mesma
+    hora. "Sincronizar agora" vai assim mesmo.
+  - *Perda de pacotes:* com 2 MB/s e 40 ms, 1,35 MB/s sem perda; 0,24 com 0,5 %, 0,12 com 1 %, ~0,1 com 3 %
+    (o Cubic confunde perda com congestionamento). O BBR3 do noq 1.6 foi testado e rendeu menos em tudo
+    (1,1 MB/s sem limite nenhum), ficou o Cubic. Os números absolutos com atraso valem pouco (o timer do
+    Windows tem ~15 ms), a queda com perda é real.
+  - *Android 15 corta a rede do app em segundo plano* (`blocked=APP_BACKGROUND`, 6 s depois do HOME; o PC vê a
+    queda 26 s depois). Não é o Doze. Ao voltar para a frente o app ficava "PC fora" até 60 s (a reconexão
+    estava na espera maior); agora `voltouAFrente()` reconecta na hora. Enquanto toca música o app é serviço em
+    primeiro plano e não perde a rede. Consequência que fica: com o app fechado e sem tocar, os avisos do PC
+    ("chegou no PC") não chegam; a sincronia periódica (trabalho do sistema, que tem rede) segue.
+  - *Sincronia começada em segundo plano* não pode virar serviço em primeiro plano (o Android 12+ recusa:
+    "Background started FGS: Disallowed"): roda como trabalho comum, sem notificação e com o limite de ~10 min
+    do sistema por vez; a próxima retoma das partes. Só a começada com o app aberto tem a notificação.
+  - *Dois aparelhos ao mesmo tempo:* a trava de "uma rodada por vez" era global no processo; agora é por pasta.
+    Teste: 20 + 20 arquivos certos em 0,9 s, chamadas no meio da transferência em até 33 ms.
+  - *PC dorme no meio:* um corte de 10 s (abaixo dos 15 s) passa sem erro; um sono longo derruba a rodada e a
+    próxima retoma da parte (trouxe 10,1 MB dos 16; 5,9 já estavam).
+  - *Fila de 10 pedidos com o PC a 1 s cada:* 10 s, na ordem, uma vez só. Fica em série (a ordem importa).
+  - *"Direto/relay" na tela* agora só é lido a cada 3 s enquanto a tela do PC está aberta (antes, o dia todo).
+  - *Limite de 6 h/dia do serviço em primeiro plano* (reduzido para 60 s no emulador com `device_config`):
+    o Android parou o serviço em 62 s e o WorkManager 2.10 cancelou o trabalho sem quebrar o app. Mas a rodada
+    em Rust rodava numa tarefa à parte (`RT.spawn`) e ficava **órfã**: seguia baixando sem ninguém ver e
+    segurando a trava da pasta até o prazo de 60 s sem bytes. Agora `ate_o_fim` para a tarefa quando o Kotlin
+    desiste (teste em `mobile-ffi`). O trabalho volta sozinho (sem notificação, ver acima) e retoma das partes.
+  - *Reprodução parada mas serviço de música ainda em primeiro plano* (estado NONE com `isForeground=true`):
+    visto de passagem, não mexido aqui.
+  - Não coberto: celular de verdade (IP de Wi-Fi que muda de fato, economia de bateria do fabricante).
 - **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**
   - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
     segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos

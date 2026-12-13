@@ -600,7 +600,7 @@ impl Aparelho {
         let cel = self.cel.clone();
         let alheios: std::collections::HashMap<String, usize> =
             alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
-        RT.spawn(async move {
+        ate_o_fim(RT.spawn(async move {
             let r = cel
                 .sincronizar_reconhecendo(
                     std::path::Path::new(&pasta),
@@ -632,7 +632,7 @@ impl Aparelho {
                 duplicatas_tiradas: r.duplicatas_tiradas as u64,
                 erros: r.erros,
             })
-        })
+        }))
         .await
         .map_err(invalido)?
     }
@@ -780,4 +780,44 @@ pub fn idiomas() -> Vec<String> {
         .iter()
         .map(|(k, n, _)| format!("{k}\t{n}\t{}", u8::from(i18n::a_revisar(k))))
         .collect()
+}
+
+/// Espera a tarefa; se quem espera desistir (o Kotlin cancelou: o Android parou o trabalho no limite de
+/// tempo), ela para junto. Antes a rodada ficava órfã: seguia baixando sem ninguém ver e segurando a trava
+/// da pasta até o prazo de 60 s sem bytes.
+async fn ate_o_fim<T>(h: tokio::task::JoinHandle<T>) -> Result<T, tokio::task::JoinError> {
+    struct Aborta(tokio::task::AbortHandle);
+    impl Drop for Aborta {
+        fn drop(&mut self) {
+            self.0.abort();
+        }
+    }
+    let _a = Aborta(h.abort_handle());
+    h.await
+}
+
+#[cfg(test)]
+mod testes_ate_o_fim {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::Duration;
+
+    #[test]
+    fn desistir_para_a_tarefa() {
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let chegou = Arc::new(AtomicBool::new(false));
+        let c = chegou.clone();
+        rt.block_on(async {
+            let h = tokio::spawn(async move {
+                tokio::time::sleep(Duration::from_millis(300)).await;
+                c.store(true, Ordering::SeqCst);
+            });
+            // quem espera desiste antes (o Kotlin cancelou)
+            let _ = tokio::time::timeout(Duration::from_millis(50), super::ate_o_fim(h)).await;
+            tokio::time::sleep(Duration::from_millis(500)).await;
+        });
+        assert!(!chegou.load(Ordering::SeqCst), "a tarefa seguiu órfã");
+        // e quem espera até o fim recebe o resultado
+        assert_eq!(rt.block_on(super::ate_o_fim(rt.spawn(async { 7 }))).unwrap(), 7);
+    }
 }

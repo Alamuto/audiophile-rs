@@ -1604,6 +1604,10 @@ t-6709e7e6 = Bara vid laddning
 # tr: Bara på Wi-Fi
 t-05a79849 = Bara på Wi-Fi
 
+# pt: Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+# tr: Bara via relä just nu (långsamt, runt 0,1 MB/s): synkroniseringen väntar på direktanslutning. ”Synkronisera nu” körs ändå.
+t-8e336fa9 = Bara via relä just nu (långsamt, runt 0,1 MB/s): synkroniseringen väntar på direktanslutning. ”Synkronisera nu” körs ändå.
+
 # pt: Só sem perdas
 # tr: Bara förlustfritt
 t-777900bc = Bara förlustfritt
