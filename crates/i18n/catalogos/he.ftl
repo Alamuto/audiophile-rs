@@ -1288,6 +1288,10 @@ t-bac54d29 = מה, כמה ומתי האזנתם
 # tr: מחשב: {rotulo}
 t-a63b0bb1 = מחשב: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: מחפש מוזיקה במכשיר · {n} קבצים עד כה
+t-6d014ee5 = מחפש מוזיקה במכשיר · { $n } קבצים עד כה
+
 # pt: Procurando música no aparelho…
 # tr: מחפש מוזיקה במכשיר…
 t-6e3c590b = מחפש מוזיקה במכשיר…
@@ -7317,6 +7321,10 @@ t-a441b637 = הזזה למטה
 # tr: מהז'אנר האהוב עליכם, המושמעים הכי פחות
 t-a2c93627 = מהז'אנר האהוב עליכם, המושמעים הכי פחות
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: קורא את האוסף: {feitos} מתוך {total} קבצים
+t-19a564a9 = קורא את האוסף: { $feitos } מתוך { $total } קבצים
+
 # pt: Mostrar no Início
 # tr: הצגה בדף הבית
 t-dc0629e2 = הצגה בדף הבית
@@ -7356,6 +7364,10 @@ t-4fff03c9 = פלייליסט · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: כי אתם שומעים את {nome}
 t-8228709a = כי אתם שומעים את { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: מחפש מוזיקה בתיקיות: {n} קבצים עד כה
+t-6145b563 = מחפש מוזיקה בתיקיות: { $n } קבצים עד כה
 
 # pt: Pronto
 # tr: סיום

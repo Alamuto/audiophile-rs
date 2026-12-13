@@ -1288,6 +1288,10 @@ t-bac54d29 = 무엇을, 얼마나, 언제 들었는지
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: 기기에서 음악을 찾는 중 · 지금까지 {n}개 파일
+t-6d014ee5 = 기기에서 음악을 찾는 중 · 지금까지 { $n }개 파일
+
 # pt: Procurando música no aparelho…
 # tr: 기기에서 음악 찾는 중…
 t-6e3c590b = 기기에서 음악 찾는 중…
@@ -7317,6 +7321,10 @@ t-a441b637 = 아래로
 # tr: 좋아하는 장르에서 가장 적게 재생한 곡
 t-a2c93627 = 좋아하는 장르에서 가장 적게 재생한 곡
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: 컬렉션 읽는 중: {total}개 중 {feitos}개 파일
+t-19a564a9 = 컬렉션 읽는 중: { $total }개 중 { $feitos }개 파일
+
 # pt: Mostrar no Início
 # tr: 홈에 표시
 t-dc0629e2 = 홈에 표시
@@ -7356,6 +7364,10 @@ t-4fff03c9 = 재생목록 · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: {nome}을(를) 들으시니까
 t-8228709a = { $nome }을(를) 들으시니까
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: 폴더에서 음악을 찾는 중: 지금까지 {n}개 파일
+t-6145b563 = 폴더에서 음악을 찾는 중: 지금까지 { $n }개 파일
 
 # pt: Pronto
 # tr: 완료

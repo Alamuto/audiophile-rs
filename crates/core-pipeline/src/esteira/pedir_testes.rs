@@ -631,6 +631,32 @@ fn limites_de_busca_e_idempotencia() {
     assert_eq!(a.rede.m().buscas.len(), 2);
 }
 
+/// Muitos pedidos de uma vez: cada busca que esperava começa assim que o intervalo deixa (no tique de
+/// segundo em segundo), do mais antigo para o mais novo, sem esperar a conferência de 20 em 20 s.
+#[test]
+fn buscas_esperando_comecam_logo() {
+    let mut a = Amb::new("pedir-fila-buscas", vec![r("a")]);
+    let ids: Vec<String> = (0..4)
+        .map(|i| {
+            a.e.pedir(&PedidoDeBusca {
+                consulta: &format!("album {i}"),
+                origem: "teste",
+                ..Default::default()
+            })
+            .unwrap()
+            .id
+        })
+        .collect();
+    assert_eq!(a.rede.m().buscas, ["album 0"]);
+    for n in 2..=4 {
+        a.passar(INTERVALO_MIN_S + 0.5);
+        a.e.tique();
+        assert_eq!(a.rede.m().buscas.len(), n, "a {n}ª busca começou {INTERVALO_MIN_S} s depois");
+    }
+    assert_eq!(a.rede.m().buscas, ["album 0", "album 1", "album 2", "album 3"], "na ordem dos pedidos");
+    assert_eq!(ids.len(), 4);
+}
+
 #[test]
 fn ja_tenho_marca_o_candidato() {
     let mut a = Amb::new("pedir-tenho", vec![r("a")]);

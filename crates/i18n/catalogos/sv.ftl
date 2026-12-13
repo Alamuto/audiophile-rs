@@ -1288,6 +1288,10 @@ t-bac54d29 = Vad, hur mycket och när du lyssnade
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Letar efter musik på enheten · {n} filer hittills
+t-6d014ee5 = Letar efter musik på enheten · { $n } filer hittills
+
 # pt: Procurando música no aparelho…
 # tr: Söker efter musik på enheten…
 t-6e3c590b = Söker efter musik på enheten…
@@ -7317,6 +7321,10 @@ t-a441b637 = Flytta ned
 # tr: Från din favoritgenre, de som spelats minst
 t-a2c93627 = Från din favoritgenre, de som spelats minst
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Läser samlingen: {feitos} av {total} filer
+t-19a564a9 = Läser samlingen: { $feitos } av { $total } filer
+
 # pt: Mostrar no Início
 # tr: Visa på Hem
 t-dc0629e2 = Visa på Hem
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Spellista · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: För att du lyssnar på {nome}
 t-8228709a = För att du lyssnar på { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Letar efter musik i mapparna: {n} filer hittills
+t-6145b563 = Letar efter musik i mapparna: { $n } filer hittills
 
 # pt: Pronto
 # tr: Klar

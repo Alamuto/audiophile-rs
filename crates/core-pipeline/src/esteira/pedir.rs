@@ -55,6 +55,9 @@ pub(super) struct Coleta {
 pub(super) struct Buscas {
     ativas: HashMap<u32, Coleta>,
     recentes: VecDeque<f64>,
+    /// Algum pedido ficou esperando a vez de buscar (limite de buscas): o relógio tenta assim que der,
+    /// não só na conferência de 20 em 20 s (com 8 pedidos de uma vez o último esperava minutos).
+    esperando: bool,
 }
 
 impl Buscas {
@@ -439,6 +442,29 @@ impl Esteira {
         } else {
             curto
         };
+        // a mesma busca já andando (toque duplo, o celular e o PC pedindo juntos): é o mesmo pedido. Dois
+        // baixavam para a mesma pasta, e o segundo achava a pasta vazia depois que o primeiro importava.
+        if b.extra.is_empty() {
+            let andando = [
+                Estado::Novo,
+                Estado::Buscando,
+                Estado::Escolhendo,
+                Estado::NaFila,
+                Estado::Baixando,
+                Estado::Verificando,
+                Estado::Importando,
+                Estado::Convertendo,
+            ];
+            let igual = self.pedidos.listar(&andando, 500)?.into_iter().find(|p| {
+                p.laudo.get("faltam").is_none()
+                    && p.laudo.pointer("/busca/tipo").and_then(Value::as_str) == Some(b.tipo.chave())
+                    && p.consulta.as_deref().is_some_and(|c| c.eq_ignore_ascii_case(&consulta))
+            });
+            if let Some(p) = igual {
+                self.log(format!("{}: pedido repetido, fica o que já anda", p.titulo));
+                return Ok(p);
+            }
+        }
         let motivo = format!("pedido ({}){}", b.origem, if b.auto { " automático" } else { "" });
         let p = self.pedidos.criar(&Novo {
             // completar o álbum busca como álbum, mas o que chega são faixas soltas para a pasta que existe
@@ -483,6 +509,7 @@ impl Esteira {
         });
         match tentativa {
             Err(e) => {
+                self.buscas.esperando = true;
                 if p.estado != Estado::Buscando {
                     self.pedidos
                         .mover(&p.id, Estado::Buscando, &format!("esperando para buscar ({e})"))?;
@@ -529,6 +556,12 @@ impl Esteira {
         if let Err(e) = self.coletar(agora, false) {
             tracing::warn!("esteira: buscas: {e}");
         }
+        if self.buscas.esperando && self.buscas.pode(agora).is_ok() {
+            self.buscas.esperando = false;
+            if let Err(e) = self.retomar_buscas_esperando() {
+                tracing::warn!("esteira: buscas esperando: {e}");
+            }
+        }
         if agora - self.ultima_conferida >= CONFERIR_S {
             self.ultima_conferida = agora;
             if let Err(e) = self.conferir_downloads() {
@@ -538,6 +571,28 @@ impl Esteira {
                 tracing::warn!("esteira: wishlist: {e}");
             }
         }
+    }
+
+    /// Começa as buscas que esperavam a vez, do pedido mais antigo para o mais novo (as que ainda não
+    /// couberem voltam a esperar).
+    fn retomar_buscas_esperando(&mut self) -> Res<()> {
+        let mut esperando: Vec<Pedido> = self
+            .pedidos
+            .listar(&[Estado::Buscando], 500)?
+            .into_iter()
+            .filter(|p| self.buscas.de(&p.id).is_none() && p.laudo.get("busca").is_some())
+            .collect();
+        // o banco devolve do mais recente para o mais antigo; no mesmo milissegundo, vale essa ordem
+        esperando.reverse();
+        esperando.sort_by_key(|p| p.criado);
+        for p in esperando {
+            if self.buscas.pode(self.agora()).is_err() {
+                self.buscas.esperando = true;
+                break;
+            }
+            self.iniciar_busca(&p)?;
+        }
+        Ok(())
     }
 
     /// Junta as respostas novas e fecha as buscas que deram o tempo (ou todas, com `fechar`).

@@ -1288,6 +1288,10 @@ t-bac54d29 = Što, koliko i kada ste slušali
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Traženje glazbe na uređaju · zasad {n} datoteka
+t-6d014ee5 = Traženje glazbe na uređaju · zasad { $n } datoteka
+
 # pt: Procurando música no aparelho…
 # tr: Traženje glazbe na uređaju…
 t-6e3c590b = Traženje glazbe na uređaju…
@@ -7317,6 +7321,10 @@ t-a441b637 = Dolje
 # tr: Iz vašeg omiljenog žanra, najmanje slušano
 t-a2c93627 = Iz vašeg omiljenog žanra, najmanje slušano
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Čitanje zbirke: {feitos} od {total} datoteka
+t-19a564a9 = Čitanje zbirke: { $feitos } od { $total } datoteka
+
 # pt: Mostrar no Início
 # tr: Prikaži na Početnoj
 t-dc0629e2 = Prikaži na Početnoj
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Playlista · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Jer slušate {nome}
 t-8228709a = Jer slušate { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Traženje glazbe u mapama: zasad {n} datoteka
+t-6145b563 = Traženje glazbe u mapama: zasad { $n } datoteka
 
 # pt: Pronto
 # tr: Gotovo

@@ -74,9 +74,14 @@ struct Album<'a> {
     marca: &'a str,
 }
 
+/// O que o Windows não aceita em nome de arquivo vira `_` (as tags ficam com o original).
+fn nome_de_arquivo(s: &str) -> String {
+    s.chars().map(|c| if r#"<>:"/\|?*"#.contains(c) { '_' } else { c }).collect()
+}
+
 /// Grava o álbum em `raiz/Artista - Álbum (ano)/NN Título.flac`, com as tags.
 fn gravar_album(raiz: &Path, a: &Album) -> PathBuf {
-    let pasta = raiz.join(format!("{} - {} ({}){}", a.artista, a.album, a.ano, a.marca));
+    let pasta = raiz.join(nome_de_arquivo(&format!("{} - {} ({}){}", a.artista, a.album, a.ano, a.marca)));
     std::fs::create_dir_all(&pasta).unwrap();
     let total = a.faixas.len().to_string();
     for (i, titulo) in a.faixas.iter().enumerate() {
@@ -96,7 +101,7 @@ fn gravar_album(raiz: &Path, a: &Album) -> PathBuf {
         .iter()
         .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
         .collect();
-        let destino = pasta.join(format!("{n:02} {titulo}.flac"));
+        let destino = pasta.join(nome_de_arquivo(&format!("{n:02} {titulo}.flac")));
         let (taxa, bits) = if a.hires { (96_000, 24) } else { (44_100, 16) };
         let mut w = core_pipeline::flac::EscritorFlac::novo(&destino, taxa, 2, bits, &tags, &[]).unwrap();
         let semente = 0x9e37_79b9 ^ (n as u64) << 8 ^ a.album.len() as u64;
@@ -792,4 +797,179 @@ fn walk(p: &Path) -> Vec<String> {
         }
     }
     v
+}
+
+// ---------------------------------------------------------------- estresse da esteira
+
+/// Muitos pedidos do celular de uma vez (como quem pede uma lista inteira): todos chegam ao celular,
+/// cada um uma vez, sem nenhum parado no meio.
+#[test]
+fn muitos_pedidos_de_uma_vez() {
+    let nomes: Vec<(String, String)> = (0..8).map(|i| (format!("Banda {i}"), format!("Disco {i}"))).collect();
+    let faixas: &[&str] = &["Um", "Dois"];
+    let albuns: Vec<Album> = nomes
+        .iter()
+        .map(|(ar, al)| Album { artista: ar, album: al, ano: "2001", faixas, sem: &[], corte_hz: None, hires: false, marca: "" })
+        .collect();
+    let p = Palco::montar("muitos", &albuns);
+    let t0 = Instant::now();
+    let ids: Vec<String> = nomes.iter().map(|(ar, al)| p.pedir_album(&format!("{ar} {al}"))).collect();
+    let unicos: std::collections::HashSet<_> = ids.iter().collect();
+    assert_eq!(unicos.len(), ids.len(), "um pedido para cada álbum: {ids:?}");
+    for id in &ids {
+        p.esperar_estado(id, Estado::Pronto);
+    }
+    eprintln!("8 álbuns prontos em {:.1} s", t0.elapsed().as_secs_f64());
+    let r = p.sincronizar();
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    assert_eq!(p.opus_no_celular(), 16, "{:?}", p.no_celular());
+    for id in &ids {
+        p.esperar_estado(id, Estado::NoCelular);
+    }
+    let colecao = p.motor.config().esteira.colecao;
+    let flacs = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac")).count();
+    assert_eq!(flacs, 16, "nada duplicado na coleção: {:#?}", walk(&colecao));
+}
+
+/// O mesmo álbum pedido duas vezes seguidas (toque duplo, ou o celular e o PC): a coleção fica com uma
+/// cópia só e os dois pedidos terminam.
+#[test]
+fn mesmo_album_pedido_duas_vezes() {
+    let p = Palco::montar("duas-vezes", &[DUMMY]);
+    let a = p.pedir_album("Portishead Dummy");
+    let b = p.pedir_album("Portishead Dummy");
+    assert_eq!(a, b, "o pedido repetido é o mesmo que já anda");
+    let finais = [Estado::Pronto, Estado::Sincronizando, Estado::NoCelular, Estado::Cancelado, Estado::Erro, Estado::SemResultado];
+    for id in [&a, &b] {
+        ate(&format!("pedido {id} terminar"), || finais.contains(&p.estado(id)).then_some(()));
+    }
+    eprintln!("estados: {:?} {:?}", p.estado(&a), p.estado(&b));
+    for id in [&a, &b] {
+        for e in p.motor.linha_do_tempo(id).unwrap() {
+            eprintln!("  {id}: {:?} -> {:?}: {}", e.de, e.para, e.motivo);
+        }
+    }
+    let colecao = p.motor.config().esteira.colecao;
+    let flacs: Vec<String> = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac") && !f.contains("_substituidos")).collect();
+    assert_eq!(flacs.len(), 4, "uma cópia só na coleção: {flacs:#?}");
+    p.sincronizar();
+    assert_eq!(p.opus_no_celular(), 4, "{:?}", p.no_celular());
+    assert!(!a.is_empty() && finais.contains(&p.estado(&a)));
+}
+
+/// Nomes com o que o Windows não aceita e escritas não latinas, de ponta a ponta até o celular.
+#[test]
+fn nomes_dificeis_chegam_ao_celular() {
+    let dificil = Album {
+        artista: "Sigur Rós",
+        album: "Ágætis byrjun: Edição/Remaster? «Ao Vivo»",
+        ano: "1999",
+        faixas: &["Svefn-g-englar", "Starálfur / Versão \"Longa\"", "アーティスト・トラック"],
+        sem: &[],
+        corte_hz: None,
+        hires: false,
+        marca: "",
+    };
+    let p = Palco::montar("nomes", &[dificil]);
+    let id = p.pedir_album("Sigur Rós Ágætis byrjun");
+    p.esperar_estado(&id, Estado::Pronto);
+    let r = p.sincronizar();
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    let no_celular = p.no_celular();
+    eprintln!("no celular: {no_celular:#?}");
+    assert_eq!(p.opus_no_celular(), 3, "{no_celular:?}");
+    p.esperar_estado(&id, Estado::NoCelular);
+}
+
+/// Uma faixa corrompida no álbum do par: o pedido termina (com o problema no laudo), não fica parado.
+#[test]
+fn faixa_corrompida_nao_trava_o_pedido() {
+    let p = Palco::montar("corrompida", &[]);
+    // grava o álbum no compartilhamento dos pares e estraga a 2ª faixa antes deles varrerem de novo
+    let musica = p.dir.join("Musica");
+    let pasta = gravar_album(&musica, &MEZZANINE);
+    let alvo = std::fs::read_dir(&pasta).unwrap().flatten().map(|e| e.path()).find(|x| x.to_string_lossy().contains("02")).unwrap();
+    let bytes = std::fs::read(&alvo).unwrap();
+    let mut estragado = bytes[..bytes.len() / 2].to_vec();
+    estragado.extend(std::iter::repeat_n(0xAB, 4096));
+    std::fs::write(&alvo, estragado).unwrap();
+    for c in &p._pares {
+        c.pedir(Pedido::Reescanear);
+    }
+    std::thread::sleep(Duration::from_secs(3));
+    let id = p.pedir_album("Massive Attack Mezzanine");
+    let finais = [Estado::Pronto, Estado::NoCelular, Estado::Sincronizando, Estado::Quarentena, Estado::Erro, Estado::SemResultado];
+    let mut escolhido = false;
+    ate("o pedido terminar", || {
+        let e = p.estado(&id);
+        if e == Estado::Escolhendo && !escolhido {
+            let ped = p.motor.pedido(&id).unwrap()?;
+            let c = ped.laudo["candidatos"][0]["id"].as_str()?.to_owned();
+            p.chamar(Operacao::Escolher { id: id.clone(), candidato: c });
+            escolhido = true;
+        }
+        finais.contains(&e).then_some(())
+    });
+    let ped = p.motor.pedido(&id).unwrap().unwrap();
+    for e in p.motor.linha_do_tempo(&id).unwrap() {
+        eprintln!("  {:?} -> {:?}: {}", e.de, e.para, e.motivo);
+    }
+    // nunca entra na coleção (nem vai ao celular) um álbum com faixa estragada sem avisar
+    let r = p.sincronizar();
+    eprintln!("estado {:?}; no celular {:?}; {r:?}", ped.estado, p.no_celular());
+    if matches!(ped.estado, Estado::Pronto | Estado::Sincronizando | Estado::NoCelular) {
+        assert!(ped.laudo.to_string().contains("02"), "pronto sem dizer da faixa estragada: {:#}", ped.laudo);
+    }
+}
+
+/// O PC fecha com vários pedidos andando ao mesmo tempo (baixando devagar) e abre de novo: todos chegam.
+#[test]
+fn fechar_com_varios_pedidos_andando() {
+    let mut p = Palco::montar_com("varios-retomar", &[DUMMY, MEZZANINE], Some(96));
+    let a = p.pedir_album("Portishead Dummy");
+    let b = p.pedir_album("Massive Attack Mezzanine");
+    p.esperar_estado(&a, Estado::Baixando);
+    p.reabrir_motor();
+    for id in [&a, &b] {
+        p.esperar_estado(id, Estado::Pronto);
+    }
+    let r = p.sincronizar();
+    assert!(r.erros.is_empty(), "{r:?}");
+    assert_eq!(p.opus_no_celular(), 7, "{:?}", p.no_celular());
+}
+
+/// Muitos prontos de uma vez para o celular (a primeira sincronia de uma coleção grande), depois o PC
+/// tira mais que o limite: o celular não apaga sem confirmar, e apaga quando confirmado.
+#[test]
+fn sincronia_grande_e_remocao_retida() {
+    let p = Palco::montar("sincronia-grande", &[]);
+    let prontos = p.prontos();
+    let total = 600;
+    for i in 0..total {
+        let pasta = prontos.join(format!("({}) Álbum {}", 1980 + i / 10 % 40, i / 10));
+        std::fs::create_dir_all(&pasta).unwrap();
+        let mut bytes = vec![0u8; 20_000];
+        bytes[..8].copy_from_slice(&(i as u64).to_le_bytes());
+        std::fs::write(pasta.join(format!("{:02} Faixa.opus", i % 10 + 1)), bytes).unwrap();
+    }
+    let t0 = Instant::now();
+    let r = p.sincronizar();
+    eprintln!("primeira sincronia: {r:?} em {:.1} s", t0.elapsed().as_secs_f64());
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    assert_eq!(p.opus_no_celular(), total);
+    let r = p.sincronizar();
+    // só os arquivinhos de estado do PC (.audiofilo/*.json) podem vir de novo
+    assert!(r.bytes < 10_000 && r.iguais >= total, "nada de novo: {r:?}");
+    // o PC tira 30 álbuns (300 arquivos): passa do limite, fica retido
+    for i in 0..30 {
+        std::fs::remove_dir_all(prontos.join(format!("({}) Álbum {}", 1980 + i % 40, i))).unwrap();
+    }
+    let r = p.sincronizar();
+    eprintln!("remoção grande: {r:?}");
+    assert_eq!(r.removidos, 0, "{r:?}");
+    assert!(r.retidos >= 300, "{r:?}");
+    assert_eq!(p.opus_no_celular(), total);
+    let r = p.rt.block_on(sync::recepcao::sincronizar(&p.celular, &p.pasta_celular, true, &mut |_| {})).unwrap();
+    assert_eq!(r.removidos, 300, "{r:?}");
+    assert_eq!(p.opus_no_celular(), total - 300);
 }

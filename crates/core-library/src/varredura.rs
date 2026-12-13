@@ -10,9 +10,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use core_store::diretorios::DiretorioLembrado;
 use core_store::{Assinatura, Banco, Capa, Extra, Faixa};
 use rayon::prelude::*;
-use walkdir::WalkDir;
 
 use crate::agrupar::{SEPARADORES_PADRAO, chave_album, chave_album2, chave_album3, chave_artistas};
 use crate::capas;
@@ -37,6 +37,10 @@ pub struct Opcoes {
     pub lote: usize,
     /// Relê as etiquetas de todos os arquivos, mesmo os que não mudaram (Auxio: "rescan").
     pub reler_tudo: bool,
+    /// Não lista de novo as pastas cuja data não mudou desde a última varredura (usa o que o banco lembra).
+    /// Só o celular liga: lá cada listagem passa pelo FUSE do Android. Os arquivos continuam todos
+    /// conferidos (tamanho e data), então etiqueta editada no lugar ainda aparece.
+    pub reusar_pastas: bool,
 }
 
 impl Opcoes {
@@ -47,6 +51,7 @@ impl Opcoes {
             excecoes: Vec::new(),
             lote: 256,
             reler_tudo: false,
+            reusar_pastas: false,
         }
     }
 }
@@ -115,61 +120,196 @@ fn ns(t: std::io::Result<SystemTime>) -> i64 {
 
 /// Lista a árvore: arquivos de áudio com a assinatura, e o nome de todos os arquivos de cada
 /// pasta (para achar a capa externa sem listar a pasta de novo).
-fn listar(inicio: &Path, rel: &mut Relatorio) -> (Vec<Achado>, HashMap<PathBuf, Vec<String>>, Vec<Extra>) {
+/// `ao_achar` recebe, de 500 em 500, quantos arquivos de áudio já apareceram: numa coleção grande (ou
+/// num celular lento) a listagem leva um tempo e a tela mostra que está andando.
+fn listar(
+    inicio: &Path,
+    rel: &mut Relatorio,
+    lembradas: Option<&HashMap<String, DiretorioLembrado>>,
+    ao_achar: &mut dyn FnMut(usize),
+) -> Listagem {
     let mut audio = Vec::new();
     let mut extras = Vec::new();
     let mut por_pasta: HashMap<PathBuf, Vec<String>> = HashMap::new();
-    // pastas ocultas (`.audiophile/versoes` da sincronização, `.stversions`, `.Trash`…) não são coleção:
-    // as versões guardadas apareciam como álbuns repetidos (retorno 1.0)
-    let visivel = |e: &walkdir::DirEntry| {
-        e.depth() == 0 || !e.file_type().is_dir() || !e.file_name().to_string_lossy().starts_with('.')
-    };
-    for e in WalkDir::new(inicio).follow_links(false).into_iter().filter_entry(visivel) {
-        let e = match e {
-            Ok(e) => e,
-            Err(_) => {
-                // a raiz do escopo pode não existir mais (pasta apagada): isso não é erro
-                if inicio.exists() {
-                    rel.inacessiveis += 1;
-                }
-                continue;
+    let mut caminhos_audio: Vec<PathBuf> = Vec::new();
+    let mut caminhos_extras: Vec<(PathBuf, &'static str)> = Vec::new();
+    let (lista, vistas) = arvore(inicio, lembradas);
+    for (p, erro) in lista {
+        let Some(p) = p else {
+            // a raiz do escopo pode não existir mais (pasta apagada): isso não é erro
+            if erro && inicio.exists() {
+                rel.inacessiveis += 1;
             }
-        };
-        if !e.file_type().is_file() {
             continue;
-        }
-        let p = e.path();
-        if let Some(pai) = p.parent() {
+        };
+        if let (Some(pai), Some(nome)) = (p.parent(), p.file_name()) {
             por_pasta
                 .entry(pai.to_path_buf())
                 .or_default()
-                .push(e.file_name().to_string_lossy().into_owned());
+                .push(nome.to_string_lossy().into_owned());
         }
-        if !e_audio(p) {
-            if let (Some(tipo), Ok(m)) = (tipo_extra(p), e.metadata()) {
-                extras.push(Extra {
-                    caminho: p.to_string_lossy().into_owned(),
-                    diretorio: p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default(),
-                    tipo: tipo.to_owned(),
-                    tamanho: m.len(),
-                    modificado_ns: ns(m.modified()),
-                });
+        if e_audio(&p) {
+            caminhos_audio.push(p);
+            if caminhos_audio.len().is_multiple_of(500) {
+                ao_achar(caminhos_audio.len());
             }
-            continue;
+        } else if let Some(tipo) = tipo_extra(&p) {
+            caminhos_extras.push((p, tipo));
         }
-        match e.metadata() {
-            Ok(m) => audio.push(Achado {
-                caminho: p.to_path_buf(),
+    }
+    // o tamanho e a data de cada arquivo, em paralelo: no Android cada consulta passa pelo FUSE do
+    // sistema (que confere a permissão arquivo por arquivo, alguns milissegundos cada); em sequência,
+    // 20 mil faixas levavam minutos a cada abertura do app. No PC ajuda em discos de rede.
+    let metas_audio = metadados_em_paralelo(&caminhos_audio);
+    for (p, m) in caminhos_audio.into_iter().zip(metas_audio) {
+        match m {
+            Some(m) => audio.push(Achado {
+                caminho: p,
                 assinatura: Assinatura {
                     tamanho: m.len(),
                     modificado_ns: ns(m.modified()),
                 },
                 criado_ns: ns(m.created()),
             }),
-            Err(_) => rel.inacessiveis += 1,
+            None => rel.inacessiveis += 1,
         }
     }
-    (audio, por_pasta, extras)
+    let so_caminhos: Vec<PathBuf> = caminhos_extras.iter().map(|(p, _)| p.clone()).collect();
+    for ((p, tipo), m) in caminhos_extras.into_iter().zip(metadados_em_paralelo(&so_caminhos)) {
+        if let Some(m) = m {
+            extras.push(Extra {
+                caminho: p.to_string_lossy().into_owned(),
+                diretorio: p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default(),
+                tipo: tipo.to_owned(),
+                tamanho: m.len(),
+                modificado_ns: ns(m.modified()),
+            });
+        }
+    }
+    (audio, por_pasta, extras, vistas)
+}
+
+/// Os arquivos comuns sob `inicio` (sem seguir atalhos; `inicio` pode ser um arquivo só). Pastas ocultas
+/// (`.audiophile/versoes` da sincronização, `.stversions`, `.Trash`…) não são coleção: as versões guardadas
+/// apareciam como álbuns repetidos (retorno 1.0). Lê as pastas nível a nível, até 8 ao mesmo tempo: no
+/// Android cada listagem passa pelo FUSE do sistema, que confere cada pasta no banco de mídia (dezenas de
+/// milissegundos); uma de cada vez, 20 mil faixas em 2.500 pastas levavam ~95 s a cada abertura do app.
+/// O que cada pasta tem agora, para o banco lembrar (caminho da pasta).
+type Lembrar = Vec<(String, DiretorioLembrado)>;
+/// Uma pasta lida: arquivos, subpastas e o que lembrar dela (ou erro).
+type Lido = Result<(Vec<PathBuf>, Vec<PathBuf>, Option<DiretorioLembrado>), ()>;
+/// Áudio, nomes por pasta, extras e as pastas para lembrar.
+type Listagem = (Vec<Achado>, HashMap<PathBuf, Vec<String>>, Vec<Extra>, Lembrar);
+
+/// Pastas mexidas há menos que isso são sempre listadas de novo (ver `arvore`).
+const RELER_PASTAS_RECENTES_NS: i64 = 24 * 3600 * 1_000_000_000;
+
+/// `(None, true)`: uma pasta que não deu para ler. Com `lembradas`, uma pasta cuja data é a mesma da última
+/// vez não é listada (vale o que o banco lembra); devolve também o que vale agora para cada pasta, para o
+/// banco lembrar.
+fn arvore(
+    inicio: &Path,
+    lembradas: Option<&HashMap<String, DiretorioLembrado>>,
+) -> (Vec<(Option<PathBuf>, bool)>, Lembrar) {
+    const THREADS: usize = 8;
+    let mut saida = Vec::new();
+    let mut vistas = Vec::new();
+    match std::fs::symlink_metadata(inicio) {
+        Ok(m) if m.is_file() => return (vec![(Some(inicio.to_path_buf()), false)], vistas),
+        Ok(m) if m.is_dir() => {}
+        Ok(_) => return (saida, vistas),
+        Err(_) => return (vec![(None, true)], vistas),
+    }
+    let agora_ns = ns(Ok(std::time::SystemTime::now()));
+    // uma pasta: os arquivos (na ordem do disco) e as subpastas visíveis, ou erro
+    let ler = |d: &Path| -> Lido {
+        let chave = d.to_string_lossy();
+        let data = lembradas.map(|_| std::fs::symlink_metadata(d).map(|m| ns(m.modified())).unwrap_or(0));
+        if let (Some(l), Some(data)) = (lembradas.and_then(|l| l.get(chave.as_ref())), data)
+            && data != 0
+            && l.modificado_ns == data
+        {
+            return Ok((
+                l.arquivos.iter().map(|n| d.join(n)).collect(),
+                l.subpastas.iter().map(|n| d.join(n)).collect(),
+                Some(l.clone()),
+            ));
+        }
+        let mut arquivos = Vec::new();
+        let mut pastas = Vec::new();
+        for e in std::fs::read_dir(d).map_err(|_| ())? {
+            let Ok(e) = e else { continue };
+            let Ok(t) = e.file_type() else { continue };
+            if t.is_file() {
+                arquivos.push(e.path());
+            } else if t.is_dir() && !e.file_name().to_string_lossy().starts_with('.') {
+                pastas.push(e.path());
+            }
+        }
+        let lembrar = data.map(|data| DiretorioLembrado {
+            // mexida nas últimas 24 h (ou sem data): lista de novo na próxima. No Android um arquivo que
+            // o sistema ainda não indexou não aparece para o app, e a data da pasta não muda quando ele passa a
+            // aparecer; um dia depois não sobra nada por indexar. Também cobre o FAT (hora de 2 em 2 s).
+            modificado_ns: if data == 0 || agora_ns - data < RELER_PASTAS_RECENTES_NS { 0 } else { data },
+            arquivos: arquivos.iter().filter_map(|a| a.file_name()).map(|n| n.to_string_lossy().into_owned()).collect(),
+            subpastas: pastas.iter().filter_map(|a| a.file_name()).map(|n| n.to_string_lossy().into_owned()).collect(),
+        });
+        Ok((arquivos, pastas, lembrar))
+    };
+    let ler = &ler;
+    let mut nivel = vec![inicio.to_path_buf()];
+    while !nivel.is_empty() {
+        let lidos: Vec<Lido> = if nivel.len() < 4 {
+            nivel.iter().map(|d| ler(d)).collect()
+        } else {
+            let pedaco = nivel.len().div_ceil(THREADS);
+            std::thread::scope(|s| {
+                let tarefas: Vec<_> = nivel
+                    .chunks(pedaco)
+                    .map(|c| s.spawn(move || c.iter().map(|d| ler(d)).collect::<Vec<_>>()))
+                    .collect();
+                tarefas
+                    .into_iter()
+                    .flat_map(|t| t.join().unwrap_or_default())
+                    .collect()
+            })
+        };
+        let mut proximo = Vec::new();
+        for (d, r) in nivel.iter().zip(lidos) {
+            match r {
+                Ok((arquivos, pastas, lembrar)) => {
+                    saida.extend(arquivos.into_iter().map(|a| (Some(a), false)));
+                    proximo.extend(pastas);
+                    if let Some(l) = lembrar {
+                        vistas.push((d.to_string_lossy().into_owned(), l));
+                    }
+                }
+                Err(()) => saida.push((None, true)),
+            }
+        }
+        nivel = proximo;
+    }
+    (saida, vistas)
+}
+
+/// `symlink_metadata` de cada caminho (o mesmo que o `DirEntry::metadata` do walkdir), em até 8 threads,
+/// na ordem dada.
+fn metadados_em_paralelo(caminhos: &[PathBuf]) -> Vec<Option<std::fs::Metadata>> {
+    const THREADS: usize = 8;
+    if caminhos.len() < 64 {
+        return caminhos.iter().map(|p| std::fs::symlink_metadata(p).ok()).collect();
+    }
+    let pedaco = caminhos.len().div_ceil(THREADS);
+    std::thread::scope(|s| {
+        let tarefas: Vec<_> = caminhos
+            .chunks(pedaco)
+            .map(|c| s.spawn(move || c.iter().map(|p| std::fs::symlink_metadata(p).ok()).collect::<Vec<_>>()))
+            .collect();
+        tarefas
+            .into_iter()
+            .flat_map(|t| t.join().unwrap_or_default())
+            .collect()
+    })
 }
 
 #[derive(Default)]
@@ -246,10 +386,24 @@ pub fn varrer(
         feitos: 0,
         total: 0,
     });
-    let (achados, por_pasta, extras) = listar(inicio, &mut rel);
+    let lembradas = if op.reusar_pastas && !op.reler_tudo {
+        Some(banco.diretorios(pasta_id)?)
+    } else {
+        None
+    };
+    let (achados, por_pasta, extras, vistas) = listar(inicio, &mut rel, lembradas.as_ref(), &mut |n| {
+        ao_progredir(Progresso {
+            fase: Fase::Listando,
+            feitos: n,
+            total: 0,
+        })
+    });
     rel.encontrados = achados.len();
     rel.extras = extras.len();
     banco.gravar_extras(pasta_id, &inicio.to_string_lossy(), &extras)?;
+    if op.reusar_pastas {
+        banco.gravar_diretorios(pasta_id, &inicio.to_string_lossy(), &vistas)?;
+    }
 
     let mut conhecidas = banco.assinaturas(pasta_id)?;
     conhecidas.retain(|c, _| Path::new(c).starts_with(inicio));
@@ -434,6 +588,57 @@ mod testes {
         let r = varrer(&mut banco, pid, &raiz, Some(&a), &op, |_| {}).unwrap();
         assert_eq!((r.encontrados, r.removidos, r.inacessiveis), (0, 2, 0));
         assert_eq!(banco.contagens().unwrap().faixas, 0);
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// Põe a data de uma pasta no passado (as mexidas nas últimas 24 h nunca são lembradas).
+    fn envelhecer(d: &Path) {
+        let mut o = std::fs::OpenOptions::new();
+        o.read(true);
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            o.write(true).custom_flags(0x0200_0000); // FILE_FLAG_BACKUP_SEMANTICS: abrir uma pasta
+        }
+        let f = o.open(d).unwrap();
+        f.set_modified(UNIX_EPOCH + Duration::from_secs(1_700_000_000)).unwrap();
+    }
+
+    #[test]
+    fn pastas_sem_mudanca_nao_sao_listadas_de_novo() {
+        let base = std::env::temp_dir().join(format!("audiophile-pastas-lembradas-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let raiz = base.join("musica");
+        let (a, b) = (raiz.join("A"), raiz.join("B"));
+        std::fs::create_dir_all(&a).unwrap();
+        std::fs::create_dir_all(&b).unwrap();
+        std::fs::write(a.join("1.wav"), wav(50)).unwrap();
+        std::fs::write(b.join("2.wav"), wav(50)).unwrap();
+        for d in [&a, &b, &raiz] {
+            envelhecer(d);
+        }
+        let mut banco = Banco::em_memoria().unwrap();
+        let pid = banco.adicionar_pasta(&raiz.to_string_lossy()).unwrap();
+        let mut op = Opcoes::new(base.join("capas"));
+        op.reusar_pastas = true;
+        assert_eq!(varrer(&mut banco, pid, &raiz, None, &op, |_| {}).unwrap().novos, 2);
+        assert_eq!(banco.diretorios(pid).unwrap().len(), 3);
+        // um arquivo posto em A sem a data de A mudar não é visto (prova de que A não foi listada)...
+        std::fs::write(a.join("3.wav"), wav(50)).unwrap();
+        envelhecer(&a);
+        let r = varrer(&mut banco, pid, &raiz, None, &op, |_| {}).unwrap();
+        assert_eq!((r.encontrados, r.novos), (2, 0));
+        // ... mas uma faixa trocada no lugar é (os arquivos continuam conferidos)
+        std::fs::write(b.join("2.wav"), wav(80)).unwrap();
+        assert_eq!(varrer(&mut banco, pid, &raiz, None, &op, |_| {}).unwrap().alterados, 1);
+        // uma pasta que muda de data é listada de novo
+        std::fs::write(b.join("4.wav"), wav(50)).unwrap();
+        let r = varrer(&mut banco, pid, &raiz, None, &op, |_| {}).unwrap();
+        assert_eq!(r.novos, 1);
+        // "ler tudo de novo" não usa o que o banco lembra
+        op.reler_tudo = true;
+        let r = varrer(&mut banco, pid, &raiz, None, &op, |_| {}).unwrap();
+        assert_eq!(r.encontrados, 4);
         let _ = std::fs::remove_dir_all(&base);
     }
 

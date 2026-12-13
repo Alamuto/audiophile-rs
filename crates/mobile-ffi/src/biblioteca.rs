@@ -388,6 +388,9 @@ impl Biblioteca {
         }
         let mut op = varredura::Opcoes::new(&self.capas);
         op.reler_tudo = tudo;
+        // no Android cada listagem de pasta passa pelo FUSE do sistema (~30 ms): 5 mil faixas em 600 pastas
+        // levavam 19 s a cada abertura sem nada mudar; pastas com a mesma data não são listadas de novo
+        op.reusar_pastas = true;
         let mut r = ResumoVarredura {
             encontrados: 0,
             novos: 0,
@@ -958,6 +961,62 @@ mod testes {
         assert_eq!(t.join().unwrap().novos, 1);
         assert_eq!(bib.colecao().unwrap().faixas.len(), 2);
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// Estresse: uma coleção dez vezes a do dono no celular. Fora da bateria normal:
+    /// `cargo test --release -p mobile-ffi estresse -- --ignored --nocapture`
+    #[test]
+    #[ignore = "estresse: pesado, rode à parte em release"]
+    fn estresse_colecao_grande_no_celular() {
+        let n: usize = std::env::var("AUDIOPHILE_ESTRESSE_FAIXAS").ok().and_then(|v| v.parse().ok()).unwrap_or(50_000);
+        let base = std::env::temp_dir().join("ffi-estresse");
+        let musica = base.join("Music");
+        let marca = musica.join(format!(".gerada-{n}"));
+        if !marca.exists() {
+            let _ = std::fs::remove_dir_all(&base);
+            let um = wav(1);
+            for i in 0..n {
+                let pasta = musica.join(format!("Artista {} - Álbum {}", i / 40, i / 10));
+                std::fs::create_dir_all(&pasta).unwrap();
+                std::fs::write(pasta.join(format!("{:02} - Faixa {i}.wav", i % 10 + 1)), &um).unwrap();
+            }
+            std::fs::write(&marca, b"").unwrap();
+        }
+        let dados = base.join("dados");
+        let _ = std::fs::remove_dir_all(&dados);
+        let bib = abrir_biblioteca(dados.to_string_lossy().into_owned()).unwrap();
+        let pasta = musica.to_string_lossy().into_owned();
+        let t = std::time::Instant::now();
+        let r = bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
+        eprintln!("varredura inicial: {} faixas em {:.2} s", r.encontrados, t.elapsed().as_secs_f64());
+        assert_eq!(r.encontrados as usize, n);
+        let t = std::time::Instant::now();
+        let r = bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
+        eprintln!("varredura ao abrir (nada mudou): {:.2} s", t.elapsed().as_secs_f64());
+        assert_eq!(r.novos + r.alterados + r.removidos, 0);
+        for k in 0..2 {
+            let t = std::time::Instant::now();
+            let c = bib.colecao().unwrap();
+            eprintln!(
+                "colecao() {k}: {} faixas, {} álbuns, {} artistas em {:.2} s",
+                c.faixas.len(),
+                c.albuns.len(),
+                c.artistas.len(),
+                t.elapsed().as_secs_f64()
+            );
+            assert_eq!(c.faixas.len(), n);
+        }
+        let t = std::time::Instant::now();
+        let a = bib.buscar("Faixa 4242".into(), 50).unwrap();
+        eprintln!("busca: {} em {:.1} ms", a.faixas.len(), t.elapsed().as_secs_f64() * 1000.0);
+        let t = std::time::Instant::now();
+        let _ = bib.recentes(40).unwrap();
+        let _ = bib.playlists().unwrap();
+        eprintln!("recentes + playlists: {:.1} ms", t.elapsed().as_secs_f64() * 1000.0);
+        let t = std::time::Instant::now();
+        let alheios = bib.albuns_alheios(pasta);
+        eprintln!("albuns_alheios: {} em {:.2} s", alheios.len(), t.elapsed().as_secs_f64());
+        let _ = std::fs::remove_dir_all(&dados);
     }
 
     #[test]

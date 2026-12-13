@@ -1288,6 +1288,10 @@ t-bac54d29 = Çi, çiqas û kengê te guhdarî kir
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Li muzîkê di cîhazê de tê gerîn · heta niha {n} pel
+t-6d014ee5 = Li muzîkê di cîhazê de tê gerîn · heta niha { $n } pel
+
 # pt: Procurando música no aparelho…
 # tr: Li muzîkê li ser cîhazê tê gerîn…
 t-6e3c590b = Li muzîkê li ser cîhazê tê gerîn…
@@ -7317,6 +7321,10 @@ t-a441b637 = Daxe jêr
 # tr: Ji cureyê te yê bijare, yên herî kêm lêdayî
 t-a2c93627 = Ji cureyê te yê bijare, yên herî kêm lêdayî
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Komkirin tê xwendin: {feitos} ji {total} pelan
+t-19a564a9 = Komkirin tê xwendin: { $feitos } ji { $total } pelan
+
 # pt: Mostrar no Início
 # tr: Li Destpêkê nîşan bide
 t-dc0629e2 = Li Destpêkê nîşan bide
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Lîsteya lêdanê · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Ji ber ku tu guhdarî {nome} dikî
 t-8228709a = Ji ber ku tu guhdarî { $nome } dikî
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Li muzîkê di peldankan de tê gerîn · heta niha {n} pel
+t-6145b563 = Li muzîkê di peldankan de tê gerîn · heta niha { $n } pel
 
 # pt: Pronto
 # tr: Temam

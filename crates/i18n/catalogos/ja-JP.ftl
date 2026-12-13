@@ -1288,6 +1288,10 @@ t-bac54d29 = 何を、どれだけ、いつ聴いたか
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: 端末の音楽を探しています · これまでに {n} ファイル
+t-6d014ee5 = 端末の音楽を探しています · これまでに { $n } ファイル
+
 # pt: Procurando música no aparelho…
 # tr: 端末内の音楽を探しています…
 t-6e3c590b = 端末内の音楽を探しています…
@@ -7317,6 +7321,10 @@ t-a441b637 = 下へ
 # tr: お気に入りのジャンルから、あまり再生されていない曲
 t-a2c93627 = お気に入りのジャンルから、あまり再生されていない曲
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: コレクションを読み込み中: {total} ファイル中 {feitos}
+t-19a564a9 = コレクションを読み込み中: { $total } ファイル中 { $feitos }
+
 # pt: Mostrar no Início
 # tr: ホームに表示
 t-dc0629e2 = ホームに表示
@@ -7356,6 +7364,10 @@ t-4fff03c9 = プレイリスト · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: {nome}をよく聴いているあなたへ
 t-8228709a = { $nome }をよく聴いているあなたへ
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: フォルダの音楽を探しています: これまでに {n} ファイル
+t-6145b563 = フォルダの音楽を探しています: これまでに { $n } ファイル
 
 # pt: Pronto
 # tr: 完了

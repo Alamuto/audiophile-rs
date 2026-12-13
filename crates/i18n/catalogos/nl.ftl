@@ -1288,6 +1288,10 @@ t-bac54d29 = Wat, hoeveel en wanneer je hebt geluisterd
 # tr: Pc: {rotulo}
 t-a63b0bb1 = Pc: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Muziek zoeken op het apparaat · tot nu toe {n} bestanden
+t-6d014ee5 = Muziek zoeken op het apparaat · tot nu toe { $n } bestanden
+
 # pt: Procurando música no aparelho…
 # tr: Op het apparaat naar muziek zoeken…
 t-6e3c590b = Op het apparaat naar muziek zoeken…
@@ -7317,6 +7321,10 @@ t-a441b637 = Omlaag
 # tr: Uit je favoriete genre, de minst afgespeelde
 t-a2c93627 = Uit je favoriete genre, de minst afgespeelde
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Collectie lezen: {feitos} van {total} bestanden
+t-19a564a9 = Collectie lezen: { $feitos } van { $total } bestanden
+
 # pt: Mostrar no Início
 # tr: Tonen op Start
 t-dc0629e2 = Tonen op Start
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Afspeellijst · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Omdat je naar {nome} luistert
 t-8228709a = Omdat je naar { $nome } luistert
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Muziek zoeken in de mappen: tot nu toe {n} bestanden
+t-6145b563 = Muziek zoeken in de mappen: tot nu toe { $n } bestanden
 
 # pt: Pronto
 # tr: Klaar

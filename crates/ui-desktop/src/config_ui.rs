@@ -1208,6 +1208,19 @@ impl Casca {
 
     /// Revê as pastas da coleção numa thread de trabalho; o progresso chega pelos eventos do motor.
     pub fn atualizar_colecao(&mut self, cx: &mut Context<Self>) {
+        self.atualizar_colecao_com(true, cx);
+    }
+
+    /// Ao abrir o app: revê a coleção em silêncio (só avisa se algo mudou com o app fechado). Antes o app
+    /// só via o que mudava com ele aberto; o que entrava ou saía das pastas com ele fechado ficava de fora
+    /// até alguém clicar em "Atualizar".
+    pub fn atualizar_colecao_ao_abrir(&mut self, cx: &mut Context<Self>) {
+        if !self.motor.config().biblioteca.pastas.is_empty() {
+            self.atualizar_colecao_com(false, cx);
+        }
+    }
+
+    fn atualizar_colecao_com(&mut self, avisar_sem_mudanca: bool, cx: &mut Context<Self>) {
         if self.atualizando {
             return;
         }
@@ -1224,15 +1237,19 @@ impl Casca {
                         let (n, m, x): (u64, u64, u64) = rel.iter().fold((0, 0, 0), |a, (_, r)| {
                             (a.0 + r.novos as u64, a.1 + r.alterados as u64, a.2 + r.removidos as u64)
                         });
-                        me.avisar(
-                            if n + m + x == 0 {
-                                tr!("Coleção em dia: nada mudou nas pastas.").to_owned()
-                            } else {
-                                trf!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.", n = n, m = m, x = x)
-                            },
-                            false,
-                        );
-                        me.tocar_som(Som::Chegou);
+                        if n + m + x > 0 || avisar_sem_mudanca {
+                            me.avisar(
+                                if n + m + x == 0 {
+                                    tr!("Coleção em dia: nada mudou nas pastas.").to_owned()
+                                } else {
+                                    trf!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.", n = n, m = m, x = x)
+                                },
+                                false,
+                            );
+                        }
+                        if avisar_sem_mudanca {
+                            me.tocar_som(Som::Chegou);
+                        }
                     }
                     Err(e) => me.avisar(trf!("Não deu para atualizar a coleção: {e}", e = e), true),
                 }

@@ -37,6 +37,30 @@ impl Banco {
         Ok(())
     }
 
+    /// Todo o cache de hashes: caminho → (tamanho, data, hash). Uma consulta só (o manifesto de uma
+    /// coleção grande fazia uma por arquivo).
+    pub fn sync_hashes(&self) -> Res<HashMap<String, (u64, i64, String)>> {
+        let mut st = self.conn.prepare("SELECT caminho, tamanho, modificado, hash FROM sync_hashes")?;
+        let v = st
+            .query_map([], |r| Ok((r.get::<_, String>(0)?, (r.get::<_, i64>(1)? as u64, r.get(2)?, r.get(3)?))))?
+            .collect::<Result<HashMap<_, _>, _>>()?;
+        Ok(v)
+    }
+
+    /// Guarda vários hashes numa transação só.
+    pub fn sync_guardar_hashes(&mut self, v: &[(String, u64, i64, String)]) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        {
+            let mut st =
+                tx.prepare("INSERT OR REPLACE INTO sync_hashes (caminho, tamanho, modificado, hash) VALUES (?1, ?2, ?3, ?4)")?;
+            for (c, t, m, h) in v {
+                st.execute(params![c, *t as i64, m, h])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
     /// Esquece os hashes de arquivos que não existem mais (os caminhos que continuam ficam).
     pub fn sync_podar_hashes(&mut self, existentes: &[String]) -> Res<usize> {
         let tx = self.conn.transaction()?;

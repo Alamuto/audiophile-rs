@@ -66,16 +66,58 @@ pub fn rel_de(prontos: &Path, p: &Path) -> Option<String> {
 impl Motor {
     /// O BLAKE3 de um arquivo dos prontos, pelo cache (recalculado se o tamanho ou a data mudaram).
     pub fn hash_de(&self, a: &manifesto::Achado) -> Option<String> {
-        let chave = a.abs.to_string_lossy().into_owned();
-        if let Ok(Some(h)) = self.com_banco(|b| b.sync_hash(&chave, a.tamanho, a.modificado)) {
-            return Some(h);
-        }
-        let h = manifesto::hash_arquivo(&a.abs).ok()?;
-        let _ = self.com_banco(|b| b.sync_guardar_hash(&chave, a.tamanho, a.modificado, &h));
-        Some(h)
+        self.hashes_de(std::slice::from_ref(a)).remove(&a.abs)
     }
 
-    fn hash_do_caminho(&self, p: &Path, prontos: &Path) -> Option<String> {
+    /// Os BLAKE3 de vários arquivos dos prontos: o cache lido de uma vez, os que faltam calculados em
+    /// paralelo sem segurar o banco e guardados numa transação só. Antes era uma consulta e um commit
+    /// por arquivo: o primeiro manifesto de 50 mil faixas levava 13 minutos e prendia as telas.
+    pub fn hashes_de(&self, achados: &[manifesto::Achado]) -> HashMap<PathBuf, String> {
+        let cache = self.com_banco(|b| b.sync_hashes()).unwrap_or_default();
+        let mut feitos = HashMap::with_capacity(achados.len());
+        let mut faltam: Vec<&manifesto::Achado> = Vec::new();
+        for a in achados {
+            match cache.get(a.abs.to_string_lossy().as_ref()) {
+                Some((t, m, h)) if *t == a.tamanho && *m == a.modificado => {
+                    feitos.insert(a.abs.clone(), h.clone());
+                }
+                _ => faltam.push(a),
+            }
+        }
+        drop(cache);
+        if faltam.is_empty() {
+            return feitos;
+        }
+        // poucas linhas: o disco da coleção costuma ser um HD, onde ler muitos de uma vez piora
+        let linhas = std::thread::available_parallelism().map_or(2, |n| n.get()).clamp(1, 4);
+        let lote = faltam.len().div_ceil(linhas);
+        let novos: Vec<(String, u64, i64, String)> = std::thread::scope(|sc| {
+            let tarefas: Vec<_> = faltam
+                .chunks(lote)
+                .map(|parte| {
+                    sc.spawn(move || {
+                        parte
+                            .iter()
+                            .filter_map(|a| {
+                                let h = manifesto::hash_arquivo(&a.abs).ok()?;
+                                Some((a.abs.to_string_lossy().into_owned(), a.tamanho, a.modificado, h))
+                            })
+                            .collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            tarefas.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
+        });
+        for parte in novos.chunks(2000) {
+            if let Err(e) = self.com_banco(|b| b.sync_guardar_hashes(parte)) {
+                warn!(erro = %e, "cache de hashes");
+            }
+        }
+        feitos.extend(novos.into_iter().map(|(c, _, _, h)| (PathBuf::from(c), h)));
+        feitos
+    }
+
+    fn achado_de(p: &Path, prontos: &Path) -> Option<manifesto::Achado> {
         let md = std::fs::metadata(p).ok()?;
         let modificado = md
             .modified()
@@ -83,7 +125,7 @@ impl Motor {
             .duration_since(std::time::UNIX_EPOCH)
             .ok()?
             .as_secs() as i64;
-        self.hash_de(&manifesto::Achado {
+        Some(manifesto::Achado {
             rel: rel_de(prontos, p)?,
             abs: p.to_path_buf(),
             tamanho: md.len(),
@@ -284,8 +326,16 @@ impl Motor {
         };
         let (albuns, extras, adiados) = manifesto::listar(&prontos, &regras, agora_s());
         let escolha = self.escolha_de(a, &albuns);
+        let precisa: Vec<manifesto::Achado> = albuns
+            .iter()
+            .filter(|(pasta, _)| escolha.vao.contains(pasta))
+            .flat_map(|(_, arqs)| arqs.iter().cloned())
+            .chain(extras.iter().cloned())
+            .collect();
+        let hashes = self.hashes_de(&precisa);
+        drop(precisa);
         let mut m = manifesto::montar(albuns, extras, adiados, |pasta, _| escolha.vao.contains(pasta), |x| {
-            self.hash_de(x)
+            hashes.get(&x.abs).cloned()
         });
         m.fora_por_espaco = escolha.fora_por_espaco;
         m.fora_por_limpeza = escolha.fora_por_limpeza;
@@ -336,6 +386,15 @@ impl Motor {
             .iter()
             .map(|a| (a.id.clone(), self.escolha_de(a, &albuns)))
             .collect();
+        // os hashes de todas as saídas de uma vez (o cache numa consulta só)
+        let achados: Vec<manifesto::Achado> = pedidos
+            .iter()
+            .filter(|p| matches!(p.estado, Estado::Pronto | Estado::Sincronizando))
+            .flat_map(|p| p.saidas.iter())
+            .filter_map(|s| Self::achado_de(&if s.is_absolute() { s.clone() } else { prontos.join(s) }, &prontos))
+            .collect();
+        let todos_hashes = self.hashes_de(&achados);
+        drop(achados);
         let mut moves: Vec<(String, Vec<Estado>, String)> = Vec::new();
         for p in pedidos
             .iter()
@@ -365,7 +424,7 @@ impl Motor {
                 }
                 continue;
             }
-            let hashes: Vec<Option<String>> = saidas.iter().map(|(_, abs)| self.hash_do_caminho(abs, &prontos)).collect();
+            let hashes: Vec<Option<String>> = saidas.iter().map(|(_, abs)| todos_hashes.get(abs).cloned()).collect();
             let quem_tem = querem.iter().find(|a| {
                 let e = &entregues[&a.id];
                 saidas

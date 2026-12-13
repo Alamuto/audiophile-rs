@@ -1288,6 +1288,10 @@ t-bac54d29 = ماذا استمعت وكم ومتى
 # tr: الكمبيوتر: {rotulo}
 t-a63b0bb1 = الكمبيوتر: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: جارٍ البحث عن الموسيقى في الجهاز · {n} ملفًا حتى الآن
+t-6d014ee5 = جارٍ البحث عن الموسيقى في الجهاز · { $n } ملفًا حتى الآن
+
 # pt: Procurando música no aparelho…
 # tr: جارٍ البحث عن موسيقى على الجهاز…
 t-6e3c590b = جارٍ البحث عن موسيقى على الجهاز…
@@ -7317,6 +7321,10 @@ t-a441b637 = نقل للأسفل
 # tr: من نوعك المفضل، الأقل تشغيلًا
 t-a2c93627 = من نوعك المفضل، الأقل تشغيلًا
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: قراءة المجموعة: {feitos} من {total} ملفًا
+t-19a564a9 = قراءة المجموعة: { $feitos } من { $total } ملفًا
+
 # pt: Mostrar no Início
 # tr: إظهار في الرئيسية
 t-dc0629e2 = إظهار في الرئيسية
@@ -7356,6 +7364,10 @@ t-4fff03c9 = قائمة تشغيل · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: لأنك تستمع إلى {nome}
 t-8228709a = لأنك تستمع إلى { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: جارٍ البحث عن الموسيقى في المجلدات: {n} ملفًا حتى الآن
+t-6145b563 = جارٍ البحث عن الموسيقى في المجلدات: { $n } ملفًا حتى الآن
 
 # pt: Pronto
 # tr: تم

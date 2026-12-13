@@ -1288,6 +1288,10 @@ t-bac54d29 = 你聽了什麼、聽了多少、何時聽的
 # tr: 電腦：{rotulo}
 t-a63b0bb1 = 電腦：{ $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: 正在裝置上尋找音樂 · 目前 {n} 個檔案
+t-6d014ee5 = 正在裝置上尋找音樂 · 目前 { $n } 個檔案
+
 # pt: Procurando música no aparelho…
 # tr: 正在尋找裝置上的音樂…
 t-6e3c590b = 正在尋找裝置上的音樂…
@@ -7317,6 +7321,10 @@ t-a441b637 = 下移
 # tr: 你最愛的曲風中，播放次數最少的
 t-a2c93627 = 你最愛的曲風中，播放次數最少的
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: 正在讀取收藏：{feitos} / {total} 個檔案
+t-19a564a9 = 正在讀取收藏：{ $feitos } / { $total } 個檔案
+
 # pt: Mostrar no Início
 # tr: 顯示在首頁
 t-dc0629e2 = 顯示在首頁
@@ -7356,6 +7364,10 @@ t-4fff03c9 = 播放清單 · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: 因為你常聽 {nome}
 t-8228709a = 因為你常聽 { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: 正在資料夾中尋找音樂：目前 {n} 個檔案
+t-6145b563 = 正在資料夾中尋找音樂：目前 { $n } 個檔案
 
 # pt: Pronto
 # tr: 完成

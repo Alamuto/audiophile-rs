@@ -2440,7 +2440,7 @@ impl Casca {
                 cx.background_executor().timer(Duration::from_millis(1000)).await;
                 let vivo = this.update(cx, |me, cx| {
                     if me.sessao_mudou && me.salvo_em.elapsed() > Duration::from_secs(5) {
-                        me.salvar();
+                        me.salvar_em_fundo();
                     }
                     // pacote de tema editado com o app aberto: relê no próximo quadro
                     if crate::pacote::dir().is_some() {
@@ -2625,7 +2625,19 @@ impl Casca {
         self.refazer_linhas_fila();
     }
 
+    /// Grava a sessão agora (ao fechar o app).
     pub fn salvar(&mut self) {
+        let s = self.sessao_atual();
+        let _ = s.gravar(&self.motor.locais().dados);
+    }
+
+    /// A gravação periódica, com o app tocando: fora da linha da interface.
+    fn salvar_em_fundo(&mut self) {
+        let s = self.sessao_atual();
+        s.gravar_em_fundo(self.motor.locais().dados.clone());
+    }
+
+    fn sessao_atual(&mut self) -> Sessao {
         let (itens, pos) = self.player.fila();
         let i = self.player.instantaneo();
         let s = Sessao {
@@ -2672,11 +2684,14 @@ impl Casca {
                 HashMap::new()
             },
         };
-        let _ = s.gravar(&self.motor.locais().dados);
+        // o volume vai na configuração, só quando mudou (antes a configuração era regravada a cada 5 s)
         let vol = (i.volume * 100.0).round() as u8;
-        let _ = self.motor.mudar_config(|c| c.audio.volume = vol);
+        if self.motor.config().audio.volume != vol {
+            let _ = self.motor.mudar_config(|c| c.audio.volume = vol);
+        }
         self.salvo_em = Instant::now();
         self.sessao_mudou = false;
+        s
     }
 
     // ------------------------------------------------------------------ paleta

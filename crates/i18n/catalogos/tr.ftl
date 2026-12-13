@@ -1288,6 +1288,10 @@ t-bac54d29 = Ne, ne kadar ve ne zaman dinlediniz
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Cihazda müzik aranıyor · şimdiye kadar {n} dosya
+t-6d014ee5 = Cihazda müzik aranıyor · şimdiye kadar { $n } dosya
+
 # pt: Procurando música no aparelho…
 # tr: Cihazda müzik aranıyor…
 t-6e3c590b = Cihazda müzik aranıyor…
@@ -7317,6 +7321,10 @@ t-a441b637 = Aşağı taşı
 # tr: Favori türünüzden, en az çalınanlar
 t-a2c93627 = Favori türünüzden, en az çalınanlar
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Koleksiyon okunuyor: {total} dosyadan {feitos}
+t-19a564a9 = Koleksiyon okunuyor: { $total } dosyadan { $feitos }
+
 # pt: Mostrar no Início
 # tr: Ana sayfada göster
 t-dc0629e2 = Ana sayfada göster
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Çalma listesi · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: {nome} dinlediğiniz için
 t-8228709a = { $nome } dinlediğiniz için
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Klasörlerde müzik aranıyor: şimdiye kadar {n} dosya
+t-6145b563 = Klasörlerde müzik aranıyor: şimdiye kadar { $n } dosya
 
 # pt: Pronto
 # tr: Bitti

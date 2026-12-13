@@ -1288,6 +1288,10 @@ t-bac54d29 = Какво, колко и кога сте слушали
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Търсене на музика в устройството · досега {n} файла
+t-6d014ee5 = Търсене на музика в устройството · досега { $n } файла
+
 # pt: Procurando música no aparelho…
 # tr: Търси се музика на устройството…
 t-6e3c590b = Търси се музика на устройството…
@@ -7317,6 +7321,10 @@ t-a441b637 = Надолу
 # tr: От любимия ви жанр, най-малко слушаните
 t-a2c93627 = От любимия ви жанр, най-малко слушаните
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Четене на колекцията: {feitos} от {total} файла
+t-19a564a9 = Четене на колекцията: { $feitos } от { $total } файла
+
 # pt: Mostrar no Início
 # tr: Покажи в Начало
 t-dc0629e2 = Покажи в Начало
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Плейлист · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Защото слушате {nome}
 t-8228709a = Защото слушате { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Търсене на музика в папките: досега {n} файла
+t-6145b563 = Търсене на музика в папките: досега { $n } файла
 
 # pt: Pronto
 # tr: Готово

@@ -1285,6 +1285,10 @@ t-bac54d29 = What, how much and when you listened
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Looking for music on the device · {n} files so far
+t-6d014ee5 = Looking for music on the device · { $n } files so far
+
 # pt: Procurando música no aparelho…
 # tr: Looking for music on the device…
 t-6e3c590b = Looking for music on the device…
@@ -7314,6 +7318,10 @@ t-a441b637 = Move down
 # tr: From your favorite genre, the least played
 t-a2c93627 = From your favorite genre, the least played
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Reading the collection: {feitos} of {total} files
+t-19a564a9 = Reading the collection: { $feitos } of { $total } files
+
 # pt: Mostrar no Início
 # tr: Show on Home
 t-dc0629e2 = Show on Home
@@ -7353,6 +7361,10 @@ t-4fff03c9 = Playlist · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Because you listen to {nome}
 t-8228709a = Because you listen to { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Looking for music in the folders: {n} files so far
+t-6145b563 = Looking for music in the folders: { $n } files so far
 
 # pt: Pronto
 # tr: Done

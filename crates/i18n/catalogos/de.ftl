@@ -1288,6 +1288,10 @@ t-bac54d29 = Was, wie viel und wann du gehört hast
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Suche Musik auf dem Gerät · bisher {n} Dateien
+t-6d014ee5 = Suche Musik auf dem Gerät · bisher { $n } Dateien
+
 # pt: Procurando música no aparelho…
 # tr: Suche nach Musik auf dem Gerät…
 t-6e3c590b = Suche nach Musik auf dem Gerät…
@@ -7317,6 +7321,10 @@ t-a441b637 = Nach unten
 # tr: Aus deinem Lieblingsgenre, die am wenigsten gespielten
 t-a2c93627 = Aus deinem Lieblingsgenre, die am wenigsten gespielten
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Sammlung wird gelesen: {feitos} von {total} Dateien
+t-19a564a9 = Sammlung wird gelesen: { $feitos } von { $total } Dateien
+
 # pt: Mostrar no Início
 # tr: Auf der Startseite anzeigen
 t-dc0629e2 = Auf der Startseite anzeigen
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Playlist · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Weil du {nome} hörst
 t-8228709a = Weil du { $nome } hörst
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Suche Musik in den Ordnern: bisher {n} Dateien
+t-6145b563 = Suche Musik in den Ordnern: bisher { $n } Dateien
 
 # pt: Pronto
 # tr: Fertig

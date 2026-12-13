@@ -1288,6 +1288,10 @@ t-bac54d29 = چه چیزی، چقدر و چه وقت گوش داده‌اید
 # tr: کامپیوتر: {rotulo}
 t-a63b0bb1 = کامپیوتر: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: در حال جست‌وجوی موسیقی در دستگاه · تا الان {n} فایل
+t-6d014ee5 = در حال جست‌وجوی موسیقی در دستگاه · تا الان { $n } فایل
+
 # pt: Procurando música no aparelho…
 # tr: در حال جستجوی موسیقی روی دستگاه…
 t-6e3c590b = در حال جستجوی موسیقی روی دستگاه…
@@ -7317,6 +7321,10 @@ t-a441b637 = پایین بردن
 # tr: از ژانر مورد علاقه شما، کمتر پخش‌شده‌ها
 t-a2c93627 = از ژانر مورد علاقه شما، کمتر پخش‌شده‌ها
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: خواندن مجموعه: {feitos} از {total} فایل
+t-19a564a9 = خواندن مجموعه: { $feitos } از { $total } فایل
+
 # pt: Mostrar no Início
 # tr: نمایش در خانه
 t-dc0629e2 = نمایش در خانه
@@ -7356,6 +7364,10 @@ t-4fff03c9 = لیست پخش · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: چون به {nome} گوش می‌دهید
 t-8228709a = چون به { $nome } گوش می‌دهید
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: در حال جست‌وجوی موسیقی در پوشه‌ها: تا الان {n} فایل
+t-6145b563 = در حال جست‌وجوی موسیقی در پوشه‌ها: تا الان { $n } فایل
 
 # pt: Pronto
 # tr: انجام شد

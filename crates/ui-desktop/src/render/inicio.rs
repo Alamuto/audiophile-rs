@@ -809,6 +809,26 @@ impl Casca {
             .gap(px(12.0))
             .child(tipo(div(), t().tipo.title2).child(tr!("Sua coleção")))
             .child(linha)
+            // a varredura andando (a primeira, de uma coleção grande, leva um tempo): diz que está lendo
+            .when_some(self.varredura.as_ref().filter(|(_, feitos, total)| *total > 0 || *feitos > 0), |d, (_, feitos, total)| {
+                d.child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(8.0))
+                        .text_color(v.fraco())
+                        .child(ico("loader", 14.0, v.ac()))
+                        .child(tipo(div(), t().tipo.caption).font_features(tnum()).child(if *total > 0 {
+                            trf!(
+                                "Lendo a coleção: {feitos} de {total} arquivos",
+                                feitos = formatar_num(*feitos),
+                                total = formatar_num(*total)
+                            )
+                        } else {
+                            trf!("Procurando música nas pastas: {n} arquivos até agora", n = formatar_num(*feitos))
+                        })),
+                )
+            })
             .child(
                 div()
                     .flex()

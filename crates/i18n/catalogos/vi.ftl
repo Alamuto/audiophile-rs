@@ -1288,6 +1288,10 @@ t-bac54d29 = Bạn đã nghe gì, bao nhiêu và khi nào
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Đang tìm nhạc trên thiết bị · đến giờ {n} tệp
+t-6d014ee5 = Đang tìm nhạc trên thiết bị · đến giờ { $n } tệp
+
 # pt: Procurando música no aparelho…
 # tr: Đang tìm nhạc trên thiết bị…
 t-6e3c590b = Đang tìm nhạc trên thiết bị…
@@ -7317,6 +7321,10 @@ t-a441b637 = Chuyển xuống
 # tr: Từ thể loại yêu thích của bạn, những bài ít phát nhất
 t-a2c93627 = Từ thể loại yêu thích của bạn, những bài ít phát nhất
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Đang đọc bộ sưu tập: {feitos} / {total} tệp
+t-19a564a9 = Đang đọc bộ sưu tập: { $feitos } / { $total } tệp
+
 # pt: Mostrar no Início
 # tr: Hiện trên Trang chủ
 t-dc0629e2 = Hiện trên Trang chủ
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Playlist · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Vì bạn nghe {nome}
 t-8228709a = Vì bạn nghe { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Đang tìm nhạc trong các thư mục: đến giờ {n} tệp
+t-6145b563 = Đang tìm nhạc trong các thư mục: đến giờ { $n } tệp
 
 # pt: Pronto
 # tr: Xong

@@ -194,10 +194,8 @@ fn evento_para_aparelho(m: &Motor, ev: &Event) -> Option<Value> {
     }
 }
 
-/// Limites de busca por aparelho (os da API v1): uma a cada 5 s, 60 por hora, 4 abertas ao mesmo tempo.
-pub const BUSCA_INTERVALO: Duration = Duration::from_secs(5);
-pub const BUSCAS_POR_HORA: usize = 60;
-pub const BUSCAS_ABERTAS: usize = 4;
+/// Teto de buscas por aparelho por hora (contra abuso; o ritmo fino é da esteira).
+pub const BUSCAS_POR_HORA: usize = 120;
 
 /// O que um aparelho pode pedir: hash → (arquivo, tamanho).
 type Servidos = std::collections::HashMap<String, (PathBuf, u64)>;
@@ -325,29 +323,15 @@ impl HubMotor {
         Ok(vista_pedido(&self.m, &self.pedido(id)?, false))
     }
 
-    /// Os limites de busca do aparelho (chamado antes de cada busca nova).
+    /// O limite de busca do aparelho (chamado antes de cada busca nova): só o teto por hora, contra
+    /// abuso. O ritmo fino (uma busca por vez, intervalo mínimo) é da esteira, que guarda o pedido em
+    /// "buscando" e tenta de novo; recusar aqui fazia o pedido feito em sequência se perder no celular.
     fn limite_de_busca(&self, aparelho: &str) -> Result<(), ErroRemoto> {
-        let abertas = self
-            .m
-            .pedidos(300)
-            .map_err(interno)?
-            .iter()
-            .filter(|p| p.estado == Estado::Buscando && p.origem == "celular")
-            .count();
-        if abertas >= BUSCAS_ABERTAS {
-            return Err(erro(codigos::RITMO, "buscas demais abertas; espere uma terminar").repetivel(Some(15)));
-        }
         let agora = std::time::Instant::now();
         let mut g = self.buscas.lock().unwrap();
         let q = g.entry(aparelho.to_owned()).or_default();
         while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(3600)) {
             q.pop_front();
-        }
-        if let Some(ultima) = q.back()
-            && agora.duration_since(*ultima) < BUSCA_INTERVALO
-        {
-            let falta = (BUSCA_INTERVALO - agora.duration_since(*ultima)).as_secs().max(1) as i64;
-            return Err(erro(codigos::RITMO, "uma busca a cada 5 segundos").repetivel(Some(falta)));
         }
         if q.len() >= BUSCAS_POR_HORA {
             let falta = 3600 - q.front().map_or(0, |t| agora.duration_since(*t).as_secs()) as i64;

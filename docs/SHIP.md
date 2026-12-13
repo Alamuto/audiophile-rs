@@ -148,3 +148,29 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     degradê passa da borda; conferido nos pixels.
   - *Celular sem as músicas novas:* não é defeito: a escolha do celular no PC está "Nada" (Tudo desligado e
     nenhum artista/álbum/playlist). Quem muda é o usuário, em Aparelhos.
+- **Estresse da esteira e da biblioteca grande (12/12, ainda não publicado):**
+  - *Esteira (ensaio de ponta a ponta, servidor Soulseek falso + celular simulado):* 8 pedidos de uma vez
+    (prontos em ~49 s), o mesmo álbum pedido duas vezes (fica um pedido só: o segundo pedido apagava os
+    arquivos do primeiro e acabava em erro), nomes difíceis (acentos, `<>:"/\|?*`, japonês) até o celular, faixa
+    corrompida (vai para a quarentena, nada chega ao celular), fechar o app com pedidos andando (retomam),
+    sincronia de 600 álbuns (2ª vez não baixa nada; remover 30 álbuns retém até confirmar).
+  - *Celular pedindo várias buscas seguidas:* o limite "uma busca a cada 5 s / 4 abertas" do servidor dos
+    aparelhos recusava pedidos; agora só um teto de 120 por hora (o ritmo é da esteira). Buscas que esperavam
+    vez só tentavam a cada 20 s, uma por vez; agora começam assim que o ritmo deixa, as mais velhas primeiro.
+  - *50 mil faixas no PC* (`cargo test --release -p engine --test estresse -- --ignored --nocapture`):
+    primeira varredura 26,6 s, sem mudanças 0,38 s, coleção 0,36 s, busca ≤31 ms; montar o pacote do
+    celular caiu de 791 s para 18,6 s (1,1 s com cache) e avaliar a sincronia de 5,8 s para 1,1 s (hashes
+    em lote, fora do banco); a tela nunca esperou o banco mais de 0,18 s.
+  - *Tela do PC com 50 mil faixas:* Faixas, Álbuns (5.000), filtro e aleatório na hora, ~180 MB de RAM. O
+    app agora revê a coleção ao abrir (antes o que mudava com ele fechado só entrava no "Atualizar") e o
+    Início mostra "Lendo a coleção: N de M". A sessão (fila de 50 mil = 8,8 MB) era gravada a cada 5 s na
+    linha da tela, junto com a configuração; agora vai compacta numa thread à parte e o volume só grava
+    quando muda.
+  - *Celular:* núcleo com 50 mil faixas: varredura 2,6 s, sem mudanças 0,25 s, coleção 0,5 s. No emulador
+    com 20 mil faixas o app abre em ~1 s e mostra a coleção em 0,3–0,5 s, mas a revisão em segundo plano
+    levava 95 s sem nada mudar (com 5 mil, 19 s). O custo é listar cada pasta pelo FUSE do Android (~30 ms
+    por pasta; 5 mil faixas numa pasta só: 1,3 s). Agora as pastas são lidas 8 por vez e o banco lembra o
+    que havia em cada uma: pasta com a mesma data não é listada de novo (os arquivos seguem conferidos; pasta
+    mexida nas últimas 24 h sempre é relida, porque arquivo ainda não indexado pelo Android não aparece; "Ler
+    tudo de novo" ignora o lembrado). 20 mil faixas: primeira varredura 122 s → 30 s, abrir sem mudança
+    96 s → 0,2–1 s; álbum novo e álbum apagado conferidos. A listagem mostra "N arquivos até agora".

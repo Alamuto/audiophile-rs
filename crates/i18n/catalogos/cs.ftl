@@ -1288,6 +1288,10 @@ t-bac54d29 = Co, kolik a kdy jste poslouchali
 # tr: PC: {rotulo}
 t-a63b0bb1 = PC: { $rotulo }
 
+# pt: Procurando música no aparelho · {n} arquivos até agora
+# tr: Hledání hudby v zařízení · zatím {n} souborů
+t-6d014ee5 = Hledání hudby v zařízení · zatím { $n } souborů
+
 # pt: Procurando música no aparelho…
 # tr: Hledá se hudba v zařízení…
 t-6e3c590b = Hledá se hudba v zařízení…
@@ -7317,6 +7321,10 @@ t-a441b637 = Posunout dolů
 # tr: Z vašeho oblíbeného žánru ty nejméně přehrávané
 t-a2c93627 = Z vašeho oblíbeného žánru ty nejméně přehrávané
 
+# pt: Lendo a coleção: {feitos} de {total} arquivos
+# tr: Čtení sbírky: {feitos} z {total} souborů
+t-19a564a9 = Čtení sbírky: { $feitos } z { $total } souborů
+
 # pt: Mostrar no Início
 # tr: Zobrazit na Domů
 t-dc0629e2 = Zobrazit na Domů
@@ -7356,6 +7364,10 @@ t-4fff03c9 = Playlist · { $a0 }
 # pt: Porque você ouve {nome}
 # tr: Protože posloucháte {nome}
 t-8228709a = Protože posloucháte { $nome }
+
+# pt: Procurando música nas pastas: {n} arquivos até agora
+# tr: Hledání hudby ve složkách: zatím {n} souborů
+t-6145b563 = Hledání hudby ve složkách: zatím { $n } souborů
 
 # pt: Pronto
 # tr: Hotovo

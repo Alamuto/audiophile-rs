@@ -1,6 +1,8 @@
 //! A fila e a posição sobrevivem ao fechar o app (`sessao.json` na pasta de dados).
 
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::{Deserialize, Serialize};
 
@@ -38,6 +40,9 @@ pub struct Sessao {
     pub largura_lateral: Option<f32>,
 }
 
+/// A ordem das gravações pedidas (a mais nova vence).
+static ORDEM: AtomicU64 = AtomicU64::new(0);
+
 pub fn arquivo(dados: &Path) -> PathBuf {
     dados.join("sessao.json")
 }
@@ -50,13 +55,38 @@ impl Sessao {
             .unwrap_or_default()
     }
 
-    /// Por arquivo temporário + troca: nunca fica pela metade.
+    /// Por arquivo temporário + troca: nunca fica pela metade. Compacto: com uma fila de dezenas de
+    /// milhares de faixas o formato "bonito" passava de 8 MB.
     pub fn gravar(&self, dados: &Path) -> std::io::Result<()> {
+        let n = ORDEM.fetch_add(1, Ordering::SeqCst) + 1;
+        self.gravar_na_ordem(dados, n)
+    }
+
+    /// Grava numa thread à parte (a gravação periódica, com o app tocando, não para a interface). Uma
+    /// gravação mais nova (a do fechar, por exemplo) nunca é coberta por uma mais velha que termine depois.
+    pub fn gravar_em_fundo(self, dados: PathBuf) {
+        let n = ORDEM.fetch_add(1, Ordering::SeqCst) + 1;
+        std::thread::spawn(move || {
+            if let Err(e) = self.gravar_na_ordem(&dados, n) {
+                tracing::warn!(erro = %e, "sessão");
+            }
+        });
+    }
+
+    fn gravar_na_ordem(&self, dados: &Path, n: u64) -> std::io::Result<()> {
+        static GRAVADA: Mutex<u64> = Mutex::new(0);
+        let corpo = serde_json::to_vec(self).expect("sessão sempre serializa");
+        let mut g = GRAVADA.lock().unwrap_or_else(|e| e.into_inner());
+        if n < *g {
+            return Ok(());
+        }
         std::fs::create_dir_all(dados)?;
         let destino = arquivo(dados);
         let tmp = destino.with_extension("json.tmp");
-        std::fs::write(&tmp, serde_json::to_vec_pretty(self).expect("sessão sempre serializa"))?;
-        std::fs::rename(tmp, destino)
+        std::fs::write(&tmp, corpo)?;
+        std::fs::rename(tmp, destino)?;
+        *g = n;
+        Ok(())
     }
 }
 

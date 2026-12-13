@@ -43,8 +43,10 @@ impl Casca {
             tracing::warn!("esteira: {e}");
         }
         self.hwnd = hwnd_de(window);
-        // pastas mudando no disco: a coleção se revê sozinha
+        // pastas mudando no disco: a coleção se revê sozinha (e, ao abrir, revê o que mudou com o app
+        // fechado; o observador liga de novo no fim)
         self.reiniciar_observador();
+        self.atualizar_colecao_ao_abrir(cx);
         let cfg = self.motor.config();
         // comandos do sistema (teclas de mídia, ícone, atalhos, botões da miniatura)
         let (tx, rx) = async_channel::unbounded();

@@ -11,6 +11,7 @@ use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
 pub mod aparelhos;
 pub mod consultas;
+pub mod diretorios;
 pub mod esteira;
 pub mod migracao;
 pub mod servicos;
@@ -343,7 +344,7 @@ impl Banco {
         )?;
         tx.execute("DELETE FROM pastas WHERE id = ?1", [id])?;
         tx.commit()?;
-        Ok(())
+        self.esquecer_diretorios(id)
     }
 
     /// Assinatura de cada faixa já indexada da pasta, para a varredura incremental.

@@ -335,7 +335,11 @@ private fun Resumo(c: Colecao) {
 fun Varrendo() {
     val v = estado.varredura ?: return
     val texto =
-        if (v.total > 0) trf("Lendo a sua música · {feitos} de {total}", "feitos" to v.feitos, "total" to v.total) else tr("Procurando música no aparelho…")
+        when {
+            v.total > 0 -> trf("Lendo a sua música · {feitos} de {total}", "feitos" to v.feitos, "total" to v.total)
+            v.feitos > 0 -> trf("Procurando música no aparelho · {n} arquivos até agora", "n" to v.feitos)
+            else -> tr("Procurando música no aparelho…")
+        }
     Column(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x3)) {
         Texto(texto, Tokens.tipoCaption, cores.textMuted, numeros = true)
         Spacer(Modifier.height(Tokens.x2))
