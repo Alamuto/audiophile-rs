@@ -123,6 +123,9 @@ struct Interno {
     locais: Locais,
     config: Mutex<Config>,
     banco: Mutex<Banco>,
+    /// Uma varredura de cada vez; ela usa uma conexão só dela, para a tela, a esteira e os aparelhos
+    /// não esperarem a coleção inteira ser lida (o PC travava a cada varredura).
+    varrendo: Mutex<()>,
     eventos: broadcast::Sender<Event>,
     credenciais: Mutex<credenciais::Credenciais>,
     painel: Mutex<servicos::PainelServicos>,
@@ -173,6 +176,7 @@ impl Motor {
             locais,
             config: Mutex::new(config),
             banco: Mutex::new(banco),
+            varrendo: Mutex::new(()),
             eventos,
             credenciais: Mutex::new(cred),
             painel: Mutex::new(servicos::PainelServicos::default()),
@@ -253,9 +257,8 @@ impl Motor {
 
     /// Acerta as pastas do banco com as da configuração: pasta nova entra, pasta tirada sai
     /// (com as faixas). Devolve (id, caminho) das pastas da coleção.
-    fn acertar_pastas(&self) -> Res<Vec<(i64, PathBuf)>> {
+    fn acertar_pastas(&self, b: &mut Banco) -> Res<Vec<(i64, PathBuf)>> {
         let pastas = self.config().biblioteca.pastas;
-        let mut b = self.banco();
         let chaves: Vec<String> = pastas.iter().map(|p| p.to_string_lossy().into_owned()).collect();
         for velha in b.pastas()? {
             if !chaves.contains(&velha.caminho) {
@@ -270,7 +273,12 @@ impl Motor {
         Ok(v)
     }
 
-    fn varrer_uma(&self, id: i64, raiz: &Path, escopo: Option<&Path>, op: &Opcoes) -> Res<Relatorio> {
+    /// A conexão das varreduras (só uma por vez; quem chama segura `varrendo`).
+    fn banco_da_varredura(&self) -> Res<Banco> {
+        Ok(Banco::abrir(&self.0.locais.banco())?)
+    }
+
+    fn varrer_uma(&self, b: &mut Banco, id: i64, raiz: &Path, escopo: Option<&Path>, op: &Opcoes) -> Res<Relatorio> {
         let nome = raiz.to_string_lossy().into_owned();
         if !raiz.is_dir() {
             let m = format!("a pasta {nome} não está acessível; as faixas dela ficam como estavam");
@@ -278,8 +286,7 @@ impl Motor {
             self.avisar(Event::Problem { message: m });
             return Ok(Relatorio::default());
         }
-        let mut b = self.banco();
-        let rel = varredura::varrer(&mut b, id, raiz, escopo, op, |p| {
+        let rel = varredura::varrer(b, id, raiz, escopo, op, |p| {
             if p.fase != Fase::Concluida {
                 self.avisar(Event::LibraryScanProgress {
                     folder: nome.clone(),
@@ -288,7 +295,6 @@ impl Motor {
                 });
             }
         })?;
-        drop(b);
         info!(
             pasta = %nome,
             escopo = ?escopo,
@@ -314,9 +320,11 @@ impl Motor {
     /// Revê todas as pastas da coleção. Bloqueia; chame de uma thread de trabalho.
     pub fn indexar(&self) -> Res<Vec<(PathBuf, Relatorio)>> {
         let op = self.opcoes();
+        let _so_uma = self.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut b = self.banco_da_varredura()?;
         let mut res = Vec::new();
-        for (id, raiz) in self.acertar_pastas()? {
-            let r = self.varrer_uma(id, &raiz, None, &op)?;
+        for (id, raiz) in self.acertar_pastas(&mut b)? {
+            let r = self.varrer_uma(&mut b, id, &raiz, None, &op)?;
             res.push((raiz, r));
         }
         Ok(res)
@@ -325,7 +333,10 @@ impl Motor {
     /// Começa a observar as pastas; cada mudança revê só o pedaço afetado. Pare soltando o
     /// retorno.
     pub fn observar(&self) -> Res<Observador> {
-        let raizes = self.acertar_pastas()?;
+        let raizes = {
+            let _so_uma = self.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            self.acertar_pastas(&mut self.banco_da_varredura()?)?
+        };
         let caminhos: Vec<PathBuf> = raizes.iter().map(|(_, p)| p.clone()).filter(|p| p.is_dir()).collect();
         let calma = Duration::from_millis(self.config().biblioteca.calma_ms.max(100));
         let (eu, eu2) = (self.clone(), self.clone());
@@ -334,11 +345,20 @@ impl Motor {
             calma,
             move |pastas| {
                 let op = eu.opcoes();
+                let _so_uma = eu.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                let mut b = match eu.banco_da_varredura() {
+                    Ok(b) => b,
+                    Err(e) => {
+                        warn!(erro = %e, "observador: banco");
+                        eu.avisar(Event::Problem { message: e.to_string() });
+                        return;
+                    }
+                };
                 for p in pastas {
                     let Some((id, raiz)) = raizes.iter().find(|(_, r)| p.starts_with(r)) else {
                         continue;
                     };
-                    if let Err(e) = eu.varrer_uma(*id, raiz, Some(&p), &op) {
+                    if let Err(e) = eu.varrer_uma(&mut b, *id, raiz, Some(&p), &op) {
                         warn!(erro = %e, pasta = %p.display(), "falha ao rever pasta");
                         eu.avisar(Event::Problem {
                             message: format!("não consegui rever {}: {e}", p.display()),
@@ -713,6 +733,21 @@ mod tests {
         m.mudar_config(|c| c.biblioteca.pastas.clear()).unwrap();
         m.indexar().unwrap();
         assert_eq!(m.contagens().unwrap().faixas, 0);
+
+        // a varredura não espera o banco das telas: com ele preso, ela termina mesmo assim
+        m.mudar_config(|c| c.biblioteca.pastas = vec![musica.clone()]).unwrap();
+        let (tx, rx) = std::sync::mpsc::channel();
+        m.com_banco(|_| {
+            let m2 = m.clone();
+            std::thread::spawn(move || {
+                let _ = tx.send(m2.indexar().map(|r| r[0].1.encontrados));
+            });
+            let r = rx.recv_timeout(Duration::from_secs(20));
+            assert!(matches!(r, Ok(Ok(1))), "a varredura esperou o banco das telas: {r:?}");
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(m.contagens().unwrap().faixas, 1);
 
         let zip = diagnostico::gerar(&m, &base.join("diag.zip")).unwrap();
         assert!(std::fs::metadata(zip).unwrap().len() > 100);

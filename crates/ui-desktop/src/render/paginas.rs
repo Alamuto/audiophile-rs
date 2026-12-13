@@ -337,12 +337,21 @@ impl Casca {
             .right(px(-36.0))
             .h(px(380.0))
             .overflow_hidden()
-            .child(img(f).w_full().h(px(380.0)).object_fit(ObjectFit::Cover).opacity(0.45))
+            // a foto (que no modo "cobrir" é desenhada além do próprio quadro) fica cortada num quadro
+            // menor, e o degradê, opaco antes dela acabar, passa da borda: sem isso a última fileira
+            // de pixels deixava um fio da foto no meio da página
             .child(
-                div().absolute().top_0().left_0().size_full().bg(gpui_kit::linear_gradient(
+                div()
+                    .w_full()
+                    .h(px(360.0))
+                    .overflow_hidden()
+                    .child(img(f).w_full().h(px(360.0)).object_fit(ObjectFit::Cover).opacity(0.45)),
+            )
+            .child(
+                div().absolute().top_0().left_0().right_0().bottom(px(-4.0)).bg(gpui_kit::linear_gradient(
                     180.0,
                     gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface, 0.25)), 0.0),
-                    gpui_kit::linear_color_stop(hsla(v.p.surface), 1.0),
+                    gpui_kit::linear_color_stop(hsla(v.p.surface), 0.85),
                 )),
             )
     }
