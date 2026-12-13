@@ -112,6 +112,7 @@ pub fn mensagem(texto: &str, erro: bool, pergunta: bool) -> bool {
     }
     #[cfg(not(windows))]
     {
+        let _ = erro;
         eprintln!("{texto}");
         !pergunta
     }

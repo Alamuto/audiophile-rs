@@ -198,6 +198,7 @@ mod testes {
     }
 
     #[test]
+    #[cfg(windows)] // caminhos do Windows (barra invertida, letra de unidade)
     fn salvar_substitui_a_mesma_saida_e_le_o_formato_do_python() {
         let t = Tmp::new("perfis");
         let c = t.0.join("p.json");

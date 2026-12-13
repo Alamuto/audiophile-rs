@@ -1,7 +1,13 @@
 //! Repro do item 1 do retorno da R9: pausa, espera, retoma; imprime a posição.
-use core_audio::{fila::Item, player::Player, wasapi::AbridorWasapi};
-use std::time::Duration;
+#[cfg(not(windows))]
 fn main() {
+    eprintln!("só no Windows (WASAPI)");
+}
+
+#[cfg(windows)]
+fn main() {
+    use core_audio::{fila::Item, player::Player, wasapi::AbridorWasapi};
+    use std::time::Duration;
     let arq = std::env::args().nth(1).expect("arquivo");
     let espera: u64 = std::env::args().nth(2).map(|s| s.parse().unwrap()).unwrap_or(5);
     let p = Player::novo(Box::new(AbridorWasapi), |_| {});

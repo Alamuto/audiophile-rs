@@ -1,3 +1,5 @@
+// fora do Windows a bandeja e os ícones dela não existem; o resto do módulo fica
+#![cfg_attr(not(windows), allow(dead_code))]
 //! Integração com o sistema (R2.6): controles de mídia do Windows (SMTC: teclas de mídia, painel de
 //! volume, tela de bloqueio), ícone na área de notificação e atalhos globais.
 //!
@@ -191,6 +193,7 @@ pub fn registrar_identidade(_: Option<&std::path::Path>) {}
 
 // R8.6: o nome final do valor na chave Run é "Audiophile", o mesmo do app antigo; enquanto o antigo
 // ainda estiver lá (antes da troca da migração), o novo usa o provisório "AudiophileDesktop".
+#[cfg(windows)]
 use engine::migracao::troca::{CHAVE_RUN, Registro, RegistroWindows, VALOR_RUN, VALOR_RUN_PROVISORIO, e_do_app_novo};
 /// Cache do estado lido do registro (lido uma vez; muda só por `iniciar_com_windows`).
 static INICIA: std::sync::OnceLock<std::sync::atomic::AtomicBool> = std::sync::OnceLock::new();
@@ -545,6 +548,7 @@ impl Sistema {
     pub fn estado(&self, _: EstadoMidia, _: f64) {}
     pub fn reconfigurar(&mut self, _: &OpcoesSistema) {}
     pub fn notificar(&self, _: &str, _: &str, _: &str) {}
+    pub fn tocando(&self, _: bool, _: String) {}
 }
 
 #[cfg(not(windows))]

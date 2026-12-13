@@ -159,6 +159,7 @@ fn uso(locais: &Locais, faixa: &str) -> (u32, i64, u32, u32, i64, i64) {
 }
 
 #[test]
+#[cfg(windows)] // a instalação antiga de exemplo é a do Windows (caminhos com barra invertida)
 fn simular_aplicar_e_desfazer() {
     let raiz = raiz_teste("tudo");
     let (locais, faixa) = perfil(&raiz);

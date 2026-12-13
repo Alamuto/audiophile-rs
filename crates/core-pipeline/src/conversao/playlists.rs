@@ -239,6 +239,7 @@ mod testes {
     use crate::testes_comuns::Tmp;
 
     #[test]
+    #[cfg(windows)] // caminhos do Windows (barra invertida, letra de unidade)
     fn troca_os_caminhos_e_tira_o_que_falta() {
         let t = Tmp::new("playlists");
         let (o, s) = (t.0.join("o"), t.0.join("s"));
