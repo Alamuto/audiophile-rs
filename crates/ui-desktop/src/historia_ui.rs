@@ -27,7 +27,10 @@ impl Casca {
         let motor = self.motor.clone();
         let (ar, al) = (artista.to_owned(), album.to_owned());
         cx.spawn(async move |this, cx| {
-            let r = cx.background_executor().spawn(async move { engine::historia::buscar(&motor, &ar, &al) }).await;
+            let r = cx
+                .background_executor()
+                .spawn(async move { engine::historia::buscar(&motor, &ar, &al) })
+                .await;
             let _ = this.update(cx, |me, cx| {
                 match r {
                     Ok(h) => {

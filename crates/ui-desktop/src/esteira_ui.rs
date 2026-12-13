@@ -434,7 +434,10 @@ impl Casca {
         });
         let Some(exe) = exe.filter(|e| e.is_file()) else {
             self.esteira.perfis_rodando.remove(&nome);
-            self.avisar(tr!("Não achei o audiophile.exe ao lado do app para rodar o perfil"), true);
+            self.avisar(
+                tr!("Não achei o audiophile.exe ao lado do app para rodar o perfil"),
+                true,
+            );
             return;
         };
         self.avisar(trf!("Perfil “{nome}” rodando", nome = nome), false);
@@ -520,7 +523,9 @@ impl Casca {
     fn album_para_esteira(&self, ai: usize) -> Option<(PathBuf, String, String)> {
         let c = self.colecao.as_ref()?;
         let a = c.albuns.get(ai)?;
-        let pasta = PathBuf::from(&c.faixas[*a.faixas.first()?].caminho).parent()?.to_path_buf();
+        let pasta = PathBuf::from(&c.faixas[*a.faixas.first()?].caminho)
+            .parent()?
+            .to_path_buf();
         let artista = if a.artista.eq_ignore_ascii_case(core_library::colecao::varios_artistas()) {
             ""
         } else {
@@ -544,12 +549,18 @@ impl Casca {
         match ais {
             [ai] => {
                 if let Some((_, _, consulta)) = self.album_para_esteira(*ai) {
-                    self.avisar(trf!("{falta}: abrindo a busca do Soulseek para você escolher", falta = falta), false);
+                    self.avisar(
+                        trf!("{falta}: abrindo a busca do Soulseek para você escolher", falta = falta),
+                        false,
+                    );
                     self.ir(Tela::Soulseek);
                     self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
                 }
             }
-            _ => self.avisar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta), true),
+            _ => self.avisar(
+                trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta),
+                true,
+            ),
         }
         false
     }
@@ -664,7 +675,10 @@ impl Casca {
             if let Some(Dialogo::Faltam { pedidos, .. }) = self.listas.dialogo.as_mut() {
                 pedidos.insert(i);
             }
-            self.avisar(trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo), false);
+            self.avisar(
+                trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo),
+                false,
+            );
         }
     }
 }
@@ -772,11 +786,22 @@ impl Casca {
         match alvo {
             AlvoEsteira::Faixa(id) => {
                 let Some(ai) = album_da_faixa(id) else { return };
-                itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor"), Acao::VersaoMelhor(vec![ai])).com_secao(tr!("Esteira")));
-                itens.push(ItemSuspenso::novo("download", tr!("Completar o álbum"), Acao::CompletarAlbuns(vec![ai])));
+                itens.push(
+                    ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor"), Acao::VersaoMelhor(vec![ai]))
+                        .com_secao(tr!("Esteira")),
+                );
+                itens.push(ItemSuspenso::novo(
+                    "download",
+                    tr!("Completar o álbum"),
+                    Acao::CompletarAlbuns(vec![ai]),
+                ));
                 let a = c.albuns[ai].artista.clone();
                 if valido(&a) {
-                    itens.push(ItemSuspenso::novo("disc-3", trf!("Completar a discografia de {a}", a = a), Acao::AlbunsQueFaltam(a)));
+                    itens.push(ItemSuspenso::novo(
+                        "disc-3",
+                        trf!("Completar a discografia de {a}", a = a),
+                        Acao::AlbunsQueFaltam(a),
+                    ));
                 }
             }
             AlvoEsteira::AlbumDaFaixa(id) => {
@@ -789,11 +814,22 @@ impl Casca {
                 if ai >= c.albuns.len() {
                     return;
                 }
-                itens.push(ItemSuspenso::novo("download", tr!("Completar o álbum"), Acao::CompletarAlbuns(vec![ai])).com_secao(tr!("Esteira")));
-                itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor"), Acao::VersaoMelhor(vec![ai])));
+                itens.push(
+                    ItemSuspenso::novo("download", tr!("Completar o álbum"), Acao::CompletarAlbuns(vec![ai]))
+                        .com_secao(tr!("Esteira")),
+                );
+                itens.push(ItemSuspenso::novo(
+                    "sparkles",
+                    tr!("Procurar versão melhor"),
+                    Acao::VersaoMelhor(vec![ai]),
+                ));
                 let a = c.albuns[ai].artista.clone();
                 if valido(&a) {
-                    itens.push(ItemSuspenso::novo("disc-3", trf!("Completar a discografia de {a}", a = a), Acao::AlbunsQueFaltam(a)));
+                    itens.push(ItemSuspenso::novo(
+                        "disc-3",
+                        trf!("Completar a discografia de {a}", a = a),
+                        Acao::AlbunsQueFaltam(a),
+                    ));
                 }
             }
             AlvoEsteira::Artista(nome) => {
@@ -801,14 +837,25 @@ impl Casca {
                     return;
                 }
                 let ais = self.albuns_do_artista(&nome);
-                itens.push(ItemSuspenso::novo("disc-3", tr!("Completar a discografia"), Acao::AlbunsQueFaltam(nome)).com_secao(tr!("Esteira")));
+                itens.push(
+                    ItemSuspenso::novo("disc-3", tr!("Completar a discografia"), Acao::AlbunsQueFaltam(nome))
+                        .com_secao(tr!("Esteira")),
+                );
                 if !ais.is_empty() {
                     itens.push(ItemSuspenso::novo(
                         "download",
-                        if ais.len() == 1 { tr!("Completar o álbum").to_owned() } else { trf!("Completar os {a0} álbuns", a0 = ais.len()) },
+                        if ais.len() == 1 {
+                            tr!("Completar o álbum").to_owned()
+                        } else {
+                            trf!("Completar os {a0} álbuns", a0 = ais.len())
+                        },
                         Acao::CompletarAlbuns(ais.clone()),
                     ));
-                    itens.push(ItemSuspenso::novo("sparkles", tr!("Procurar versão melhor de tudo"), Acao::VersaoMelhor(ais)));
+                    itens.push(ItemSuspenso::novo(
+                        "sparkles",
+                        tr!("Procurar versão melhor de tudo"),
+                        Acao::VersaoMelhor(ais),
+                    ));
                 }
             }
         }

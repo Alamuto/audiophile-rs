@@ -16,9 +16,9 @@ use core_pipeline::estados::Estado;
 use engine::{Locais, Motor};
 use serde_json::{Value, json};
 use slsk_client::config::ConfigSoulseek;
+use slsk_client::config::Pasta;
 use slsk_client::{Cliente as ClienteSlsk, Evento, Pedido};
 use slsk_net::falso::ServidorFalso;
-use slsk_client::config::Pasta;
 use sync::aparelho::Cliente;
 use sync::ponto::Rede;
 use sync::protocolo::Operacao;
@@ -76,12 +76,17 @@ struct Album<'a> {
 
 /// O que o Windows não aceita em nome de arquivo vira `_` (as tags ficam com o original).
 fn nome_de_arquivo(s: &str) -> String {
-    s.chars().map(|c| if r#"<>:"/\|?*"#.contains(c) { '_' } else { c }).collect()
+    s.chars()
+        .map(|c| if r#"<>:"/\|?*"#.contains(c) { '_' } else { c })
+        .collect()
 }
 
 /// Grava o álbum em `raiz/Artista - Álbum (ano)/NN Título.flac`, com as tags.
 fn gravar_album(raiz: &Path, a: &Album) -> PathBuf {
-    let pasta = raiz.join(nome_de_arquivo(&format!("{} - {} ({}){}", a.artista, a.album, a.ano, a.marca)));
+    let pasta = raiz.join(nome_de_arquivo(&format!(
+        "{} - {} ({}){}",
+        a.artista, a.album, a.ano, a.marca
+    )));
     std::fs::create_dir_all(&pasta).unwrap();
     let total = a.faixas.len().to_string();
     for (i, titulo) in a.faixas.iter().enumerate() {
@@ -132,7 +137,10 @@ fn base(nome: &str) -> PathBuf {
     // sobras de rodadas anteriores (o banco do motor fica aberto até o fim do teste); as de agora, não
     if let Ok(l) = std::fs::read_dir(std::env::temp_dir()) {
         for e in l.flatten() {
-            let velha = e.metadata().and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().unwrap_or_default() > Duration::from_secs(600));
+            let velha = e
+                .metadata()
+                .and_then(|m| m.modified())
+                .is_ok_and(|t| t.elapsed().unwrap_or_default() > Duration::from_secs(600));
             if velha && e.file_name().to_string_lossy().starts_with("audiophile-ensaio-") {
                 let _ = std::fs::remove_dir_all(e.path());
             }
@@ -194,7 +202,10 @@ impl Palco {
         for nome in ["bia", "caio"] {
             let pasta = dir.join(nome);
             let mut cfg = config_slsk(&servidor, nome, &pasta);
-            cfg.transferencias.compartilhadas = vec![Pasta { nome: "Musica".into(), caminho: musica.clone() }];
+            cfg.transferencias.compartilhadas = vec![Pasta {
+                nome: "Musica".into(),
+                caminho: musica.clone(),
+            }];
             if let Some(kib) = envio_kib {
                 cfg.transferencias.limite_envio = slsk_client::config::Limite::Principal;
                 cfg.transferencias.envio_kib = kib;
@@ -246,15 +257,29 @@ impl Palco {
         let pasta_celular = dir.join("celular");
         let chave_celular = sync::SecretKey::generate();
         let celular = rt.block_on(async {
-            let ap = Cliente::abrir(chave_celular.clone(), Rede::Local, pc, Some(&dir.join("fila_celular.json")))
-                .await
-                .unwrap();
+            let ap = Cliente::abrir(
+                chave_celular.clone(),
+                Rede::Local,
+                pc,
+                Some(&dir.join("fila_celular.json")),
+            )
+            .await
+            .unwrap();
             let conv = motor.remoto().unwrap().servidor().convite();
             ap.parear(&conv, "Celular do ensaio", "celular").await.unwrap();
             assert!(motor.remoto().unwrap().servidor().permitir(&ap.id()));
             ap
         });
-        Self { dir, rt, _servidor: servidor, _pares: pares, motor, celular, chave_celular, pasta_celular }
+        Self {
+            dir,
+            rt,
+            _servidor: servidor,
+            _pares: pares,
+            motor,
+            celular,
+            chave_celular,
+            pasta_celular,
+        }
     }
 
     /// Soulseek conectado, esteira e canal ligados (a configuração já está no perfil).
@@ -296,7 +321,12 @@ impl Palco {
         let pc = self.motor.remoto().expect("canal desligado").servidor().endereco();
         let novo = self
             .rt
-            .block_on(Cliente::abrir(self.chave_celular.clone(), Rede::Local, pc, Some(&self.dir.join("fila_celular.json"))))
+            .block_on(Cliente::abrir(
+                self.chave_celular.clone(),
+                Rede::Local,
+                pc,
+                Some(&self.dir.join("fila_celular.json")),
+            ))
             .unwrap();
         let velho = std::mem::replace(&mut self.celular, novo);
         self.rt.block_on(velho.fechar());
@@ -306,7 +336,10 @@ impl Palco {
     fn semear(&self, a: &Album) -> String {
         let recebidos = self.motor.config().soulseek.transferencias.pasta_downloads;
         let pasta = gravar_album(&recebidos, a);
-        assert!(self.motor.esteira(engine::esteira::Comando::Avisar(pasta.clone(), "manual".into())));
+        assert!(
+            self.motor
+                .esteira(engine::esteira::Comando::Avisar(pasta.clone(), "manual".into()))
+        );
         let id = ate("pedido da semente", || {
             self.motor
                 .pedidos(100)
@@ -324,7 +357,9 @@ impl Palco {
     }
 
     fn chamar(&self, op: Operacao) -> Value {
-        self.rt.block_on(self.celular.chamar(op)).unwrap_or_else(|e| panic!("chamada recusada: {e:?}"))
+        self.rt
+            .block_on(self.celular.chamar(op))
+            .unwrap_or_else(|e| panic!("chamada recusada: {e:?}"))
     }
 
     fn pedir_album(&self, consulta: &str) -> String {
@@ -337,7 +372,11 @@ impl Palco {
             permitir_perdas: false,
             chave: None,
         });
-        r["id"].as_str().or_else(|| r["request"]["id"].as_str()).map(str::to_owned).unwrap_or_else(|| r["id"].to_string())
+        r["id"]
+            .as_str()
+            .or_else(|| r["request"]["id"].as_str())
+            .map(str::to_owned)
+            .unwrap_or_else(|| r["id"].to_string())
     }
 
     fn estado(&self, id: &str) -> Estado {
@@ -366,9 +405,18 @@ impl Palco {
             }
             if t0.elapsed() > ESPERA - Duration::from_secs(1) {
                 let p = self.motor.pedido(id).unwrap().unwrap();
-                panic!("pedido em {e:?}; laudo: {:#}; linha do tempo: {:#?}", p.laudo, self.motor.linha_do_tempo(id).unwrap());
+                panic!(
+                    "pedido em {e:?}; laudo: {:#}; linha do tempo: {:#?}",
+                    p.laudo,
+                    self.motor.linha_do_tempo(id).unwrap()
+                );
             }
-            let finais = [Estado::Erro, Estado::Cancelado, Estado::SemResultado, Estado::Quarentena];
+            let finais = [
+                Estado::Erro,
+                Estado::Cancelado,
+                Estado::SemResultado,
+                Estado::Quarentena,
+            ];
             assert!(
                 !finais.contains(&e) || finais.contains(&alvo),
                 "pedido parou em {e:?}; linha do tempo: {:#?}",
@@ -382,7 +430,12 @@ impl Palco {
     fn sincronizar(&self) -> sync::recepcao::Relatorio {
         self.motor.sincronia_avaliar();
         self.rt
-            .block_on(sync::recepcao::sincronizar(&self.celular, &self.pasta_celular, false, &mut |_| {}))
+            .block_on(sync::recepcao::sincronizar(
+                &self.celular,
+                &self.pasta_celular,
+                false,
+                &mut |_| {},
+            ))
             .unwrap()
     }
 
@@ -474,7 +527,11 @@ fn pedido_do_celular_chega_ao_celular() {
     assert!(r.erros.is_empty(), "{:?}", r.erros);
     let arquivos = p.no_celular();
     eprintln!("no celular: {arquivos:#?}");
-    assert_eq!(arquivos.iter().filter(|a| a.ends_with(".opus")).count(), 3, "{arquivos:?}");
+    assert_eq!(
+        arquivos.iter().filter(|a| a.ends_with(".opus")).count(),
+        3,
+        "{arquivos:?}"
+    );
     p.esperar_estado(&id, Estado::NoCelular);
     // o celular vê o pedido no estado final
     let v = p.chamar(Operacao::Pedido { id: id.clone() });
@@ -492,7 +549,10 @@ fn chegou_fica_sem_rede() {
     p.motor.remoto_desligar();
     let tocar = p.pasta_celular.join("(1998) Mezzanine/01 Angel.opus");
     assert!(tocar.is_file(), "o arquivo fica no celular com o PC fora");
-    assert!(p.rt.block_on(p.celular.chamar(Operacao::Estado)).is_err(), "PC fora: a chamada falha");
+    assert!(
+        p.rt.block_on(p.celular.chamar(Operacao::Estado)).is_err(),
+        "PC fora: a chamada falha"
+    );
     assert!(p.motor.remoto_ligar_com(Rede::Local).unwrap());
     p.reconectar();
     let r = p.sincronizar();
@@ -504,9 +564,8 @@ fn chegou_fica_sem_rede() {
 fn pedido_sem_rede_vai_ao_reconectar() {
     let mut p = Palco::montar("offline", &[DUMMY]);
     p.motor.remoto_desligar();
-    let r = p
-        .rt
-        .block_on(p.celular.chamar_ou_enfileirar(Operacao::Pedir {
+    let r =
+        p.rt.block_on(p.celular.chamar_ou_enfileirar(Operacao::Pedir {
             candidato: None,
             consulta: Some("Portishead Dummy".into()),
             tipo: Default::default(),
@@ -525,7 +584,12 @@ fn pedido_sem_rede_vai_ao_reconectar() {
     assert_eq!(entregues.len(), 1, "{entregues:?}");
     assert!(p.celular.fila().is_empty());
     let id = ate("pedido da fila", || {
-        p.motor.pedidos(10).unwrap().into_iter().find(|x| x.titulo.contains("Dummy")).map(|x| x.id)
+        p.motor
+            .pedidos(10)
+            .unwrap()
+            .into_iter()
+            .find(|x| x.titulo.contains("Dummy"))
+            .map(|x| x.id)
     });
     p.esperar_estado(&id, Estado::Pronto);
     p.sincronizar();
@@ -544,7 +608,12 @@ fn download_manual_vai_ao_celular() {
         conhecidos: Vec::new(),
     });
     let id = ate("pedido do download manual", || {
-        p.motor.pedidos(10).unwrap().into_iter().find(|x| x.titulo.contains("Dummy")).map(|x| x.id)
+        p.motor
+            .pedidos(10)
+            .unwrap()
+            .into_iter()
+            .find(|x| x.titulo.contains("Dummy"))
+            .map(|x| x.id)
     });
     p.esperar_estado(&id, Estado::Pronto);
     p.sincronizar();
@@ -577,13 +646,21 @@ fn cancelar_do_celular() {
 /// celular recebe o novo.
 #[test]
 fn melhorar_a_qualidade() {
-    let hires = Album { hires: true, marca: " [24-96]", ..MEZZANINE };
+    let hires = Album {
+        hires: true,
+        marca: " [24-96]",
+        ..MEZZANINE
+    };
     let p = Palco::montar("melhorar", &[hires]);
     let semente = p.semear(&MEZZANINE);
     p.sincronizar();
     assert_eq!(p.opus_no_celular(), 3);
     p.esperar_estado(&semente, Estado::NoCelular);
-    let angel = p.no_celular().into_iter().find(|a| a.ends_with("01 Angel.opus")).expect("Angel no celular");
+    let angel = p
+        .no_celular()
+        .into_iter()
+        .find(|a| a.ends_with("01 Angel.opus"))
+        .expect("Angel no celular");
     let antes = std::fs::read(p.pasta_celular.join(&angel)).unwrap();
     let r = p.chamar(Operacao::Biblioteca {
         acao: sync::protocolo::AcaoBiblioteca::Melhorar,
@@ -592,7 +669,10 @@ fn melhorar_a_qualidade() {
         album: String::new(),
         confirmar: false,
     });
-    let id = r["requests"][0]["id"].as_str().unwrap_or_else(|| panic!("{r:#}")).to_owned();
+    let id = r["requests"][0]["id"]
+        .as_str()
+        .unwrap_or_else(|| panic!("{r:#}"))
+        .to_owned();
     // versão melhor não baixa sozinha (como no Audiophile antigo): o celular mostra os candidatos e o
     // usuário escolhe
     p.esperar_estado(&id, Estado::Escolhendo);
@@ -601,16 +681,33 @@ fn melhorar_a_qualidade() {
         ped.laudo["candidatos"][0]["id"].as_str().map(str::to_owned)
     });
     let c = p.motor.pedido(&id).unwrap().unwrap();
-    assert_eq!(c.laudo["candidatos"][0]["bits"], 24, "só ficam os melhores que a versão atual");
-    p.chamar(Operacao::Escolher { id: id.clone(), candidato });
+    assert_eq!(
+        c.laudo["candidatos"][0]["bits"], 24,
+        "só ficam os melhores que a versão atual"
+    );
+    p.chamar(Operacao::Escolher {
+        id: id.clone(),
+        candidato,
+    });
     p.esperar_estado(&id, Estado::Pronto);
     let colecao = p.motor.config().esteira.colecao;
-    let substituidos: Vec<_> = walk(&colecao).into_iter().filter(|x| x.contains("_substituidos")).collect();
+    let substituidos: Vec<_> = walk(&colecao)
+        .into_iter()
+        .filter(|x| x.contains("_substituidos"))
+        .collect();
     eprintln!("substituídos: {substituidos:#?}");
-    assert!(!substituidos.is_empty(), "a versão antiga vai para _substituidos: {:#?}", walk(&colecao));
+    assert!(
+        !substituidos.is_empty(),
+        "a versão antiga vai para _substituidos: {:#?}",
+        walk(&colecao)
+    );
     let r = p.sincronizar();
     assert!(r.erros.is_empty(), "{r:?}");
-    let angel2 = p.no_celular().into_iter().find(|a| a.ends_with("01 Angel.opus")).expect("Angel no celular");
+    let angel2 = p
+        .no_celular()
+        .into_iter()
+        .find(|a| a.ends_with("01 Angel.opus"))
+        .expect("Angel no celular");
     eprintln!("antes {angel}, depois {angel2}");
     let depois = std::fs::read(p.pasta_celular.join(&angel2)).unwrap();
     assert_ne!(antes, depois, "o celular ficou com o Opus refeito");
@@ -619,7 +716,11 @@ fn melhorar_a_qualidade() {
     let velho = p.prontos().join(&angel);
     ate("o Opus antigo sair dos prontos", || (!velho.exists()).then_some(()));
     p.sincronizar();
-    let angels: Vec<String> = p.no_celular().into_iter().filter(|a| a.ends_with("Angel.opus")).collect();
+    let angels: Vec<String> = p
+        .no_celular()
+        .into_iter()
+        .filter(|a| a.ends_with("Angel.opus"))
+        .collect();
     assert_eq!(angels, [angel2], "só a versão nova no celular");
 }
 
@@ -639,7 +740,9 @@ fn apagar_album_sai_do_celular() {
         confirmar: true,
     });
     assert_eq!(r["status"], "deleted", "{r:#}");
-    ate("o Opus sair dos prontos", || (!p.prontos().join("(1994) Dummy").exists()).then_some(()));
+    ate("o Opus sair dos prontos", || {
+        (!p.prontos().join("(1994) Dummy").exists()).then_some(())
+    });
     p.sincronizar();
     assert!(
         !p.no_celular().iter().any(|a| a.contains("Dummy")),
@@ -668,7 +771,15 @@ fn fechar_no_meio_do_download_e_retomar() {
     eprintln!("fechando com {parcial} bytes baixados");
     p.reabrir_motor();
     assert!(
-        matches!(p.estado(&id), Estado::Baixando | Estado::NaFila | Estado::Verificando | Estado::Importando | Estado::Convertendo | Estado::Pronto),
+        matches!(
+            p.estado(&id),
+            Estado::Baixando
+                | Estado::NaFila
+                | Estado::Verificando
+                | Estado::Importando
+                | Estado::Convertendo
+                | Estado::Pronto
+        ),
         "reaberto, o pedido continua: {:?}",
         p.estado(&id)
     );
@@ -687,7 +798,11 @@ fn completar_album_pelo_celular() {
     p.semear(&Album { sem: &[4], ..DUMMY });
     p.sincronizar();
     assert_eq!(p.opus_no_celular(), 3);
-    let mysterons = p.no_celular().into_iter().find(|a| a.ends_with("01 Mysterons.opus")).unwrap();
+    let mysterons = p
+        .no_celular()
+        .into_iter()
+        .find(|a| a.ends_with("01 Mysterons.opus"))
+        .unwrap();
     let r = p.chamar(Operacao::Biblioteca {
         acao: sync::protocolo::AcaoBiblioteca::Completar,
         arquivos: vec![mysterons],
@@ -704,7 +819,10 @@ fn completar_album_pelo_celular() {
         Estado::Escolhendo => {
             let ped = p.motor.pedido(&id).unwrap()?;
             let c = ped.laudo["candidatos"][0]["id"].as_str()?.to_owned();
-            p.chamar(Operacao::Escolher { id: id.clone(), candidato: c });
+            p.chamar(Operacao::Escolher {
+                id: id.clone(),
+                candidato: c,
+            });
             Some(())
         }
         Estado::Buscando | Estado::Novo => None,
@@ -712,11 +830,16 @@ fn completar_album_pelo_celular() {
     });
     p.esperar_estado(&id, Estado::Pronto);
     let colecao = p.motor.config().esteira.colecao;
-    let faixas: Vec<String> = walk(&colecao).into_iter().filter(|f| f.contains("Dummy") && f.ends_with(".flac")).collect();
+    let faixas: Vec<String> = walk(&colecao)
+        .into_iter()
+        .filter(|f| f.contains("Dummy") && f.ends_with(".flac"))
+        .collect();
     assert_eq!(faixas.len(), 4, "a faixa entra na pasta do álbum: {faixas:#?}");
     assert!(faixas.iter().any(|f| f.contains("Glory Box")), "{faixas:#?}");
-    let pastas: std::collections::BTreeSet<_> =
-        faixas.iter().map(|f| Path::new(f).parent().unwrap().to_path_buf()).collect();
+    let pastas: std::collections::BTreeSet<_> = faixas
+        .iter()
+        .map(|f| Path::new(f).parent().unwrap().to_path_buf())
+        .collect();
     assert_eq!(pastas.len(), 1, "uma pasta só: {faixas:#?}");
     p.sincronizar();
     assert_eq!(p.opus_no_celular(), 4, "{:?}", p.no_celular());
@@ -745,7 +868,11 @@ impl core_pipeline::busca::faltando::Catalogo for CatalogoDummy {
         Ok((mbid == "dummy-1994").then(Self::lancamento))
     }
     fn buscar_lancamentos(&self, _artista: &str, album: &str) -> Result<Value, String> {
-        let achados = if album.eq_ignore_ascii_case("dummy") { vec![Self::lancamento()] } else { vec![] };
+        let achados = if album.eq_ignore_ascii_case("dummy") {
+            vec![Self::lancamento()]
+        } else {
+            vec![]
+        };
         Ok(json!({ "releases": achados }))
     }
     fn buscar_artistas(&self, _nome: &str) -> Result<Value, String> {
@@ -761,7 +888,9 @@ impl core_pipeline::busca::faltando::Catalogo for CatalogoDummy {
 fn flac_falso_vai_para_a_quarentena() {
     let p = Palco::montar("falso", &[FALSO]);
     // de fábrica o FLAC falso só ganha um aviso (como no Audiophile antigo); o 16.8 pede a quarentena
-    p.motor.mudar_config(|c| c.esteira.quarentena_flac_falso = true).unwrap();
+    p.motor
+        .mudar_config(|c| c.esteira.quarentena_flac_falso = true)
+        .unwrap();
     p.motor.esteira_ligar().unwrap();
     let id = p.pedir_album("Daft Punk Discovery");
     p.esperar_estado(&id, Estado::Quarentena);
@@ -809,11 +938,23 @@ fn muitos_pedidos_de_uma_vez() {
     let faixas: &[&str] = &["Um", "Dois"];
     let albuns: Vec<Album> = nomes
         .iter()
-        .map(|(ar, al)| Album { artista: ar, album: al, ano: "2001", faixas, sem: &[], corte_hz: None, hires: false, marca: "" })
+        .map(|(ar, al)| Album {
+            artista: ar,
+            album: al,
+            ano: "2001",
+            faixas,
+            sem: &[],
+            corte_hz: None,
+            hires: false,
+            marca: "",
+        })
         .collect();
     let p = Palco::montar("muitos", &albuns);
     let t0 = Instant::now();
-    let ids: Vec<String> = nomes.iter().map(|(ar, al)| p.pedir_album(&format!("{ar} {al}"))).collect();
+    let ids: Vec<String> = nomes
+        .iter()
+        .map(|(ar, al)| p.pedir_album(&format!("{ar} {al}")))
+        .collect();
     let unicos: std::collections::HashSet<_> = ids.iter().collect();
     assert_eq!(unicos.len(), ids.len(), "um pedido para cada álbum: {ids:?}");
     for id in &ids {
@@ -839,9 +980,18 @@ fn mesmo_album_pedido_duas_vezes() {
     let a = p.pedir_album("Portishead Dummy");
     let b = p.pedir_album("Portishead Dummy");
     assert_eq!(a, b, "o pedido repetido é o mesmo que já anda");
-    let finais = [Estado::Pronto, Estado::Sincronizando, Estado::NoCelular, Estado::Cancelado, Estado::Erro, Estado::SemResultado];
+    let finais = [
+        Estado::Pronto,
+        Estado::Sincronizando,
+        Estado::NoCelular,
+        Estado::Cancelado,
+        Estado::Erro,
+        Estado::SemResultado,
+    ];
     for id in [&a, &b] {
-        ate(&format!("pedido {id} terminar"), || finais.contains(&p.estado(id)).then_some(()));
+        ate(&format!("pedido {id} terminar"), || {
+            finais.contains(&p.estado(id)).then_some(())
+        });
     }
     eprintln!("estados: {:?} {:?}", p.estado(&a), p.estado(&b));
     for id in [&a, &b] {
@@ -850,7 +1000,10 @@ fn mesmo_album_pedido_duas_vezes() {
         }
     }
     let colecao = p.motor.config().esteira.colecao;
-    let flacs: Vec<String> = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac") && !f.contains("_substituidos")).collect();
+    let flacs: Vec<String> = walk(&colecao)
+        .into_iter()
+        .filter(|f| f.ends_with(".flac") && !f.contains("_substituidos"))
+        .collect();
     assert_eq!(flacs.len(), 4, "uma cópia só na coleção: {flacs:#?}");
     p.sincronizar();
     assert_eq!(p.opus_no_celular(), 4, "{:?}", p.no_celular());
@@ -864,7 +1017,11 @@ fn nomes_dificeis_chegam_ao_celular() {
         artista: "Sigur Rós",
         album: "Ágætis byrjun: Edição/Remaster? «Ao Vivo»",
         ano: "1999",
-        faixas: &["Svefn-g-englar", "Starálfur / Versão \"Longa\"", "アーティスト・トラック"],
+        faixas: &[
+            "Svefn-g-englar",
+            "Starálfur / Versão \"Longa\"",
+            "アーティスト・トラック",
+        ],
         sem: &[],
         corte_hz: None,
         hires: false,
@@ -888,7 +1045,12 @@ fn faixa_corrompida_nao_trava_o_pedido() {
     // grava o álbum no compartilhamento dos pares e estraga a 2ª faixa antes deles varrerem de novo
     let musica = p.dir.join("Musica");
     let pasta = gravar_album(&musica, &MEZZANINE);
-    let alvo = std::fs::read_dir(&pasta).unwrap().flatten().map(|e| e.path()).find(|x| x.to_string_lossy().contains("02")).unwrap();
+    let alvo = std::fs::read_dir(&pasta)
+        .unwrap()
+        .flatten()
+        .map(|e| e.path())
+        .find(|x| x.to_string_lossy().contains("02"))
+        .unwrap();
     let bytes = std::fs::read(&alvo).unwrap();
     let mut estragado = bytes[..bytes.len() / 2].to_vec();
     estragado.extend(std::iter::repeat_n(0xAB, 4096));
@@ -898,14 +1060,24 @@ fn faixa_corrompida_nao_trava_o_pedido() {
     }
     std::thread::sleep(Duration::from_secs(3));
     let id = p.pedir_album("Massive Attack Mezzanine");
-    let finais = [Estado::Pronto, Estado::NoCelular, Estado::Sincronizando, Estado::Quarentena, Estado::Erro, Estado::SemResultado];
+    let finais = [
+        Estado::Pronto,
+        Estado::NoCelular,
+        Estado::Sincronizando,
+        Estado::Quarentena,
+        Estado::Erro,
+        Estado::SemResultado,
+    ];
     let mut escolhido = false;
     ate("o pedido terminar", || {
         let e = p.estado(&id);
         if e == Estado::Escolhendo && !escolhido {
             let ped = p.motor.pedido(&id).unwrap()?;
             let c = ped.laudo["candidatos"][0]["id"].as_str()?.to_owned();
-            p.chamar(Operacao::Escolher { id: id.clone(), candidato: c });
+            p.chamar(Operacao::Escolher {
+                id: id.clone(),
+                candidato: c,
+            });
             escolhido = true;
         }
         finais.contains(&e).then_some(())
@@ -918,7 +1090,11 @@ fn faixa_corrompida_nao_trava_o_pedido() {
     let r = p.sincronizar();
     eprintln!("estado {:?}; no celular {:?}; {r:?}", ped.estado, p.no_celular());
     if matches!(ped.estado, Estado::Pronto | Estado::Sincronizando | Estado::NoCelular) {
-        assert!(ped.laudo.to_string().contains("02"), "pronto sem dizer da faixa estragada: {:#}", ped.laudo);
+        assert!(
+            ped.laudo.to_string().contains("02"),
+            "pronto sem dizer da faixa estragada: {:#}",
+            ped.laudo
+        );
     }
 }
 
@@ -969,7 +1145,14 @@ fn sincronia_grande_e_remocao_retida() {
     assert_eq!(r.removidos, 0, "{r:?}");
     assert!(r.retidos >= 300, "{r:?}");
     assert_eq!(p.opus_no_celular(), total);
-    let r = p.rt.block_on(sync::recepcao::sincronizar(&p.celular, &p.pasta_celular, true, &mut |_| {})).unwrap();
+    let r =
+        p.rt.block_on(sync::recepcao::sincronizar(
+            &p.celular,
+            &p.pasta_celular,
+            true,
+            &mut |_| {},
+        ))
+        .unwrap();
     assert_eq!(r.removidos, 300, "{r:?}");
     assert_eq!(p.opus_no_celular(), total - 300);
 }

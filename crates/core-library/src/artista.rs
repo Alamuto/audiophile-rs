@@ -33,7 +33,12 @@ const COLETANEA: [&str; 12] = [
 pub fn lancamento(c: &Colecao, album: usize) -> Lancamento {
     let a = &c.albuns[album];
     // o título só com letras e números, entre espaços, para achar palavras inteiras
-    let t: String = a.titulo.to_lowercase().chars().map(|ch| if ch.is_alphanumeric() { ch } else { ' ' }).collect();
+    let t: String = a
+        .titulo
+        .to_lowercase()
+        .chars()
+        .map(|ch| if ch.is_alphanumeric() { ch } else { ' ' })
+        .collect();
     let t = format!(" {} ", t.split_whitespace().collect::<Vec<_>>().join(" "));
     let palavra = |p: &str| t.contains(&format!(" {p} "));
     if a.artista == varios_artistas() || COLETANEA.iter().any(|p| palavra(p)) {
@@ -71,19 +76,25 @@ pub fn pagina(c: &Colecao, nome: &str, n_tocadas: usize) -> PaginaArtista {
     let do_artista = |ai: usize| {
         let a = &c.albuns[ai];
         mesmo(&a.artista, nome)
-            || a.faixas.iter().any(|&f| c.faixas[f].artistas_album.iter().any(|x| mesmo(x, nome)))
+            || a.faixas
+                .iter()
+                .any(|&f| c.faixas[f].artistas_album.iter().any(|x| mesmo(x, nome)))
     };
     let mut seus = Vec::new();
     let mut outros = Vec::new();
     for (ai, a) in c.albuns.iter().enumerate() {
-        let aparece = a.faixas.iter().any(|&f| c.faixas[f].artistas.iter().any(|x| mesmo(x, nome)));
+        let aparece = a
+            .faixas
+            .iter()
+            .any(|&f| c.faixas[f].artistas.iter().any(|x| mesmo(x, nome)));
         if do_artista(ai) {
             seus.push(ai);
         } else if aparece {
             outros.push(ai);
         }
     }
-    let novo = |v: &mut Vec<usize>| v.sort_by_key(|&a| (std::cmp::Reverse(c.albuns[a].ano), c.albuns[a].titulo.clone()));
+    let novo =
+        |v: &mut Vec<usize>| v.sort_by_key(|&a| (std::cmp::Reverse(c.albuns[a].ano), c.albuns[a].titulo.clone()));
     for ai in seus {
         match lancamento(c, ai) {
             Lancamento::Album => p.albuns.push(ai),
@@ -100,11 +111,22 @@ pub fn pagina(c: &Colecao, nome: &str, n_tocadas: usize) -> PaginaArtista {
     let mut fx: Vec<usize> = (0..c.faixas.len())
         .filter(|&i| c.faixas[i].tocada_vezes > 0 && c.faixas[i].artistas.iter().any(|x| mesmo(x, nome)))
         .collect();
-    fx.sort_by_key(|&i| (std::cmp::Reverse(c.faixas[i].tocada_vezes), std::cmp::Reverse(c.faixas[i].tocada_em)));
+    fx.sort_by_key(|&i| {
+        (
+            std::cmp::Reverse(c.faixas[i].tocada_vezes),
+            std::cmp::Reverse(c.faixas[i].tocada_em),
+        )
+    });
     fx.truncate(n_tocadas);
     p.mais_tocadas = fx;
 
-    let todos: Vec<usize> = p.albuns.iter().chain(&p.singles).chain(&p.coletaneas).copied().collect();
+    let todos: Vec<usize> = p
+        .albuns
+        .iter()
+        .chain(&p.singles)
+        .chain(&p.coletaneas)
+        .copied()
+        .collect();
     p.destaque = todos
         .iter()
         .copied()
@@ -124,7 +146,13 @@ pub fn ordem_de_tocar(c: &Colecao, p: &PaginaArtista, nome: &str) -> Vec<usize> 
             l.push(f);
         }
     }
-    for &a in p.albuns.iter().chain(&p.singles).chain(&p.coletaneas).chain(&p.participacoes) {
+    for &a in p
+        .albuns
+        .iter()
+        .chain(&p.singles)
+        .chain(&p.coletaneas)
+        .chain(&p.participacoes)
+    {
         for &f in &c.albuns[a].faixas {
             let dele = c.faixas[f].artistas.iter().any(|x| mesmo(x, nome)) || !p.participacoes.contains(&a);
             if dele && vistos.insert(f) {
@@ -170,7 +198,14 @@ mod testes {
             v.push(l(i, &["Ana"], "Compacto", "Ana", 2015, 0));
         }
         for i in 10..18 {
-            v.push(l(i, &["Ana"], "Greatest Hits", "Ana", 2020, if i == 10 { 2 } else { 0 }));
+            v.push(l(
+                i,
+                &["Ana"],
+                "Greatest Hits",
+                "Ana",
+                2020,
+                if i == 10 { 2 } else { 0 },
+            ));
         }
         for i in 18..26 {
             let a: &[&str] = if i == 20 { &["Beto", "Ana"] } else { &["Beto"] };
@@ -184,12 +219,24 @@ mod testes {
         let c = colecao();
         let p = pagina(&c, "Ana", 5);
         let titulo = |a: usize| c.albuns[a].titulo.as_str();
-        assert_eq!(p.albuns.iter().map(|&a| titulo(a)).collect::<Vec<_>>(), ["Disco Grande"]);
+        assert_eq!(
+            p.albuns.iter().map(|&a| titulo(a)).collect::<Vec<_>>(),
+            ["Disco Grande"]
+        );
         assert_eq!(p.singles.iter().map(|&a| titulo(a)).collect::<Vec<_>>(), ["Compacto"]);
-        assert_eq!(p.coletaneas.iter().map(|&a| titulo(a)).collect::<Vec<_>>(), ["Greatest Hits"]);
-        assert_eq!(p.participacoes.iter().map(|&a| titulo(a)).collect::<Vec<_>>(), ["Do Beto"]);
+        assert_eq!(
+            p.coletaneas.iter().map(|&a| titulo(a)).collect::<Vec<_>>(),
+            ["Greatest Hits"]
+        );
+        assert_eq!(
+            p.participacoes.iter().map(|&a| titulo(a)).collect::<Vec<_>>(),
+            ["Do Beto"]
+        );
         // as mais tocadas: a de 9 vezes antes da de 2
-        assert_eq!(p.mais_tocadas.iter().map(|&f| c.faixas[f].id).collect::<Vec<_>>(), [3, 10]);
+        assert_eq!(
+            p.mais_tocadas.iter().map(|&f| c.faixas[f].id).collect::<Vec<_>>(),
+            [3, 10]
+        );
         assert_eq!(p.destaque.map(titulo), Some("Disco Grande"));
     }
 

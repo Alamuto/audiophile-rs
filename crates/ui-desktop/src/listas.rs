@@ -456,7 +456,11 @@ impl Casca {
                                 .into_iter()
                                 .filter(|&i| {
                                     let f = &c.faixas[i];
-                                    let vs = if *campo == Campo::Genero { &f.generos } else { &f.artistas };
+                                    let vs = if *campo == Campo::Genero {
+                                        &f.generos
+                                    } else {
+                                        &f.artistas
+                                    };
                                     vs.iter().any(|v| core_store::dobrar(v) == alvo)
                                 })
                                 .collect()
@@ -464,11 +468,11 @@ impl Casca {
                         None => todas,
                     };
                     fis.into_iter()
-                    .map(|i| ItemLista {
-                        caminho: c.faixas[i].caminho.clone(),
-                        fi: Some(i),
-                    })
-                    .collect()
+                        .map(|i| ItemLista {
+                            caminho: c.faixas[i].caminho.clone(),
+                            fi: Some(i),
+                        })
+                        .collect()
                 }
                 None => Vec::new(),
             }
@@ -929,7 +933,14 @@ impl Casca {
             }
             AcaoLista::RenomearPasta(id) => {
                 let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
-                self.abrir_nome(tr!("Renomear pasta"), tr!("Salvar"), DestinoNome::Pasta(*id), &nome, window, cx);
+                self.abrir_nome(
+                    tr!("Renomear pasta"),
+                    tr!("Salvar"),
+                    DestinoNome::Pasta(*id),
+                    &nome,
+                    window,
+                    cx,
+                );
             }
             AcaoLista::Apagar(id) => {
                 let Some(p) = self.listas.playlist(*id).cloned() else {
@@ -937,7 +948,10 @@ impl Casca {
                 };
                 let n = self.listas.total(&p);
                 let texto = if p.regras.is_empty() {
-                    trf!("A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.", a0 = plural_faixas(n))
+                    trf!(
+                        "A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.",
+                        a0 = plural_faixas(n)
+                    )
                 } else {
                     tr!("As regras somem. As faixas continuam na coleção.").to_owned()
                 };
@@ -961,7 +975,12 @@ impl Casca {
                         if dentro == 1 { "some" } else { "somem" }
                     )
                 };
-                self.abrir_confirmacao(trf!("Apagar a pasta “{a0}”?", a0 = p.nome), texto, tr!("Apagar"), a.clone());
+                self.abrir_confirmacao(
+                    trf!("Apagar a pasta “{a0}”?", a0 = p.nome),
+                    texto,
+                    tr!("Apagar"),
+                    a.clone(),
+                );
             }
             AcaoLista::Duplicar(id) => {
                 let Some(p) = self.listas.playlist(*id).cloned() else {
@@ -1035,7 +1054,15 @@ impl Casca {
                         } else {
                             String::new()
                         };
-                        self.avisar(trf!("{a0} em “{nome}”{extra}", a0 = plural_faixas(n), nome = nome, extra = extra), false);
+                        self.avisar(
+                            trf!(
+                                "{a0} em “{nome}”{extra}",
+                                a0 = plural_faixas(n),
+                                nome = nome,
+                                extra = extra
+                            ),
+                            false,
+                        );
                         self.tocar_som(Som::Enviado);
                         self.marcar_destaque(*id);
                         self.recarregar_listas();
@@ -1109,7 +1136,13 @@ impl Casca {
             AcaoLista::JuntarRepetidas => match self.motor.juntar_playlists_repetidas() {
                 Ok(n) => {
                     self.recarregar_listas();
-                    self.avisar(trf!("{a0} repetidas saíram; ficou a mais antiga de cada", a0 = crate::slsk_ui::plural(n, tr!("playlist"), tr!("playlists"))), false);
+                    self.avisar(
+                        trf!(
+                            "{a0} repetidas saíram; ficou a mais antiga de cada",
+                            a0 = crate::slsk_ui::plural(n, tr!("playlist"), tr!("playlists"))
+                        ),
+                        false,
+                    );
                 }
                 Err(e) => self.avisar(trf!("Não deu para juntar as playlists: {e}", e = e), true),
             },
@@ -1150,7 +1183,14 @@ impl Casca {
                     Ok(id) => {
                         self.marcar_destaque(id);
                         self.recarregar_listas();
-                        self.avisar(trf!("Playlist “{nome}” criada com {a0}", nome = nome, a0 = plural_faixas(caminhos.len())), false);
+                        self.avisar(
+                            trf!(
+                                "Playlist “{nome}” criada com {a0}",
+                                nome = nome,
+                                a0 = plural_faixas(caminhos.len())
+                            ),
+                            false,
+                        );
                         self.tocar_som(Som::Chegou);
                     }
                     Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
@@ -1169,7 +1209,9 @@ impl Casca {
                 }
             }
             AcaoLista::Dinamica => {
-                let Some(p) = self.listas.selecionada().cloned() else { return };
+                let Some(p) = self.listas.selecionada().cloned() else {
+                    return;
+                };
                 let (Some(r), Some((campo, valor))) = (Regras::de_json(&p.regras), self.listas.filtro.clone()) else {
                     return;
                 };
@@ -1179,7 +1221,9 @@ impl Casca {
                         self.abrir_regras(None, p.pasta, &nome, nova, window, cx);
                     }
                     None => self.avisar(
-                        tr!("Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”."),
+                        tr!(
+                            "Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”."
+                        ),
                         true,
                     ),
                 }
@@ -1417,7 +1461,12 @@ impl Casca {
                             String::new()
                         };
                         me.avisar(
-                            trf!("Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}", nome = nome, mais = mais, motivo = motivo),
+                            trf!(
+                                "Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}",
+                                nome = nome,
+                                mais = mais,
+                                motivo = motivo
+                            ),
                             true,
                         );
                     }
@@ -1556,7 +1605,11 @@ impl Casca {
                     }
                     if faltando_tudo.is_empty() {
                         me.avisar(
-                            trf!("“{a0}” importada: {a1}", a0 = nomes.join("”, “"), a1 = plural_faixas(achadas)),
+                            trf!(
+                                "“{a0}” importada: {a1}",
+                                a0 = nomes.join("”, “"),
+                                a1 = plural_faixas(achadas)
+                            ),
                             false,
                         );
                         me.tocar_som(Som::Chegou);
@@ -1732,7 +1785,6 @@ pub fn dobrar_busca(s: &str) -> String {
     crate::app::dobrar(s.trim())
 }
 
-
 /// R7.9: os cinco artistas e os três gêneros que mais aparecem nas faixas `fis` (para as fichas de
 /// filtro da lista inteligente). Só valem os que aparecem em pelo menos duas faixas e não em todas.
 pub fn facetas(c: &Colecao, fis: &[usize]) -> Vec<(Campo, String, usize)> {
@@ -1741,7 +1793,11 @@ pub fn facetas(c: &Colecao, fis: &[usize]) -> Vec<(Campo, String, usize)> {
         let mut conta: HashMap<String, (String, usize)> = HashMap::new();
         for &i in fis {
             let f = &c.faixas[i];
-            let vs = if campo == Campo::Genero { &f.generos } else { &f.artistas };
+            let vs = if campo == Campo::Genero {
+                &f.generos
+            } else {
+                &f.artistas
+            };
             for s in vs {
                 if s.trim().is_empty() {
                     continue;

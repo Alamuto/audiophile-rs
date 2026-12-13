@@ -297,7 +297,10 @@ impl Casca {
         }
         // R7.7: `artista:NOME[:ABA]`, `album_sel:N` (álbum N com três faixas selecionadas), `faixa:N[:ABA]`
         if let Some(r) = qual.strip_prefix("artista:") {
-            let (nome, aba) = r.rsplit_once(':').filter(|(_, a)| a.parse::<usize>().is_ok()).unwrap_or((r, "0"));
+            let (nome, aba) = r
+                .rsplit_once(':')
+                .filter(|(_, a)| a.parse::<usize>().is_ok())
+                .unwrap_or((r, "0"));
             self.artista_aba = aba.parse().unwrap_or(0);
             self.executar(&Acao::AbrirArtistaDoNome(nome.to_owned()), window, cx);
             return;
@@ -334,12 +337,19 @@ impl Casca {
         if qual == "fila_blocos" {
             let Some(c) = self.colecao.clone() else { return };
             let ids_do = |a: usize| -> Vec<i64> {
-                c.albuns.get(a).map(|al| al.faixas.iter().map(|&i| c.faixas[i].id).collect()).unwrap_or_default()
+                c.albuns
+                    .get(a)
+                    .map(|al| al.faixas.iter().map(|&i| c.faixas[i].id).collect())
+                    .unwrap_or_default()
             };
             self.detalhe = Some(crate::app::Detalhe::Album(0));
             self.tocar_ids(&ids_do(0), 1, false);
             self.player.pausar();
-            self.executar(&Acao::TocarEmSeguida(ids_do(1).into_iter().take(3).collect()), window, cx);
+            self.executar(
+                &Acao::TocarEmSeguida(ids_do(1).into_iter().take(3).collect()),
+                window,
+                cx,
+            );
             self.executar(&Acao::AdicionarAFila(ids_do(2)), window, cx);
             self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx);
             return;
@@ -353,12 +363,18 @@ impl Casca {
                 None => {
                     let r = Regras {
                         todas: true,
-                        regras: vec![Regra { campo: Campo::Duracao, op: Op::Maior, valor: "60".into() }],
+                        regras: vec![Regra {
+                            campo: Campo::Duracao,
+                            op: Op::Maior,
+                            valor: "60".into(),
+                        }],
                         limite: None,
                         ordem: Ordem::Artista,
                         decrescente: false,
                     };
-                    let Ok(id) = self.motor.com_banco(|b| b.criar_playlist(nome, None, &r.para_json())) else { return };
+                    let Ok(id) = self.motor.com_banco(|b| b.criar_playlist(nome, None, &r.para_json())) else {
+                        return;
+                    };
                     self.recarregar_listas();
                     id
                 }
@@ -379,7 +395,8 @@ impl Casca {
             if qual == "menu_nova" {
                 self.executar(&l(AcaoLista::PaginaDoMenu(true)), window, cx);
                 self.executar(&l(AcaoLista::NovaNoMenu), window, cx);
-                self.nome_lista.update(cx, |s, cx| s.set_value(tr!("Para a estrada"), window, cx));
+                self.nome_lista
+                    .update(cx, |s, cx| s.set_value(tr!("Para a estrada"), window, cx));
             }
             return;
         }
@@ -388,7 +405,11 @@ impl Casca {
             let alvo = if qual == "menu_esteira" {
                 AlvoEsteira::Album(0)
             } else {
-                let a = self.colecao.as_ref().map(|c| c.albuns[0].artista.clone()).unwrap_or_default();
+                let a = self
+                    .colecao
+                    .as_ref()
+                    .map(|c| c.albuns[0].artista.clone())
+                    .unwrap_or_default();
                 AlvoEsteira::Artista(a)
             };
             self.menu_esteira(alvo, 520.0, 300.0);
@@ -434,7 +455,10 @@ impl Casca {
                 );
                 self.executar(&Acao::Fixar(format!("pl:{id}")), window, cx);
             }
-            let chave = self.colecao.as_ref().and_then(|c| c.albuns.get(1).map(|a| a.chave.clone()));
+            let chave = self
+                .colecao
+                .as_ref()
+                .and_then(|c| c.albuns.get(1).map(|a| a.chave.clone()));
             if let Some(k) = chave {
                 self.executar(&Acao::Fixar(format!("al:{k}")), window, cx);
             }
@@ -481,18 +505,28 @@ impl Casca {
         // R8.8: Sistema procurando versão nova (`atualizar`) e já baixando e instalando (`atualizar_baixar`)
         if qual == "atualizar" || qual == "atualizar_baixar" {
             self.ir(Tela::Config);
-            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Sistema)), window, cx);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Sistema)),
+                window,
+                cx,
+            );
             self.atualizacoes_procurar(false, qual == "atualizar_baixar", cx);
-            self.config_rolagem.set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-5000.0)));
+            self.config_rolagem
+                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-5000.0)));
             return;
         }
         // R8.7: a seção Migração já simulando (capturas)
         if qual == "migracao_simular" || qual == "migracao_simular_meio" {
             self.ir(Tela::Config);
-            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Migracao)), window, cx);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Migracao)),
+                window,
+                cx,
+            );
             self.executar(&Acao::Config(crate::config_ui::AcaoConfig::MigrarSimular), window, cx);
             if qual == "migracao_simular_meio" {
-                self.config_rolagem.set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1150.0)));
+                self.config_rolagem
+                    .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1150.0)));
             }
             return;
         }
@@ -798,7 +832,11 @@ impl Casca {
                 };
                 self.listas.dialogo = Some(Dialogo::Faltam {
                     artista: tr!("Portishead").into(),
-                    lista: Some(Ok(vec![a(tr!("Dummy"), 1994), a(tr!("Portishead"), 1997), a(tr!("Third"), 2008)])),
+                    lista: Some(Ok(vec![
+                        a(tr!("Dummy"), 1994),
+                        a(tr!("Portishead"), 1997),
+                        a(tr!("Third"), 2008),
+                    ])),
                     pedidos: [1].into_iter().collect(),
                 });
                 self.alvo("dialogo", "smooth", 1.0);
@@ -910,10 +948,10 @@ impl Casca {
                             .text_color(v.fraco())
                             .max_w(px(460.0))
                             .text_center()
-                            .child(
-                                tr!("Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, \
-                                 ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto."),
-                            ),
+                            .child(tr!(
+                                "Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, \
+                                 ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto."
+                            )),
                     )
                     .child(
                         div()
@@ -969,7 +1007,10 @@ impl Casca {
             v.push(
                 ItemSuspenso::novo(
                     "copy-minus",
-                    trf!("Juntar {a0} repetidas", a0 = plural(self.listas.repetidas, tr!("playlist"), tr!("playlists"))),
+                    trf!(
+                        "Juntar {a0} repetidas",
+                        a0 = plural(self.listas.repetidas, tr!("playlist"), tr!("playlists"))
+                    ),
                     l(AcaoLista::JuntarRepetidas),
                 )
                 .separado(),
@@ -1318,13 +1359,13 @@ impl Casca {
                 d = d.on_drag(arrasto, |a, _, _, cx| cx.new(|_| a.clone()));
             }
             NoArvore::Pasta(pasta) => {
-                d = d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(
-                    move |me, a: &ArrastoBib, w, cx| {
+                d = d
+                    .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
+                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(id) = a.playlist {
                             me.executar(&l(AcaoLista::MoverPara { id, pasta: Some(pasta) }), w, cx);
                         }
-                    },
-                ));
+                    }));
             }
         }
         div().child(d)
@@ -1455,8 +1496,14 @@ impl Casca {
                     .text_color(hsla(t().tom_aviso))
                     .cursor_pointer()
                     .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
-                    .child(trf!("{a0} não {a1} · tirar", a0 = formatar_num(faltando as u64), a1 = if faltando == 1 { "encontrada" } else { "encontradas" }))
-                    .tooltip(|w, cx| Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx))
+                    .child(trf!(
+                        "{a0} não {a1} · tirar",
+                        a0 = formatar_num(faltando as u64),
+                        a1 = if faltando == 1 { "encontrada" } else { "encontradas" }
+                    ))
+                    .tooltip(|w, cx| {
+                        Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx)
+                    })
                     .botao_a11y(tr!("Arquivos que saíram da coleção (movidos ou apagados)"))
                     .on_hover(cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
@@ -2103,7 +2150,14 @@ impl Casca {
             caixa = caixa.child(
                 tipo(div(), t().tipo.callout)
                     .id(("suspenso_item", i))
-                    .com_papel(if it.marcado { Role::MenuItemCheckBox } else { Role::MenuItem }, it.rotulo.clone())
+                    .com_papel(
+                        if it.marcado {
+                            Role::MenuItemCheckBox
+                        } else {
+                            Role::MenuItem
+                        },
+                        it.rotulo.clone(),
+                    )
                     .when(it.marcado, |d| d.aria_toggled(Toggled::True))
                     .h(px(ITEM_SUSPENSO))
                     .flex_none()
@@ -2318,9 +2372,19 @@ impl Casca {
         }
         if atual.is_some() {
             linha = linha.child(div().w(px(6.0))).child(
-                self.botao("pl_dinamica", Some("list-plus"), tr!("Playlist dinâmica"), false, v, cx, l(AcaoLista::Dinamica))
-                    .tooltip(|w, cx| Tooltip::new(tr!("Uma lista inteligente nova: estas regras mais o filtro")).build(w, cx))
-                    .botao_a11y(tr!("Uma lista inteligente nova: estas regras mais o filtro")),
+                self.botao(
+                    "pl_dinamica",
+                    Some("list-plus"),
+                    tr!("Playlist dinâmica"),
+                    false,
+                    v,
+                    cx,
+                    l(AcaoLista::Dinamica),
+                )
+                .tooltip(|w, cx| {
+                    Tooltip::new(tr!("Uma lista inteligente nova: estas regras mais o filtro")).build(w, cx)
+                })
+                .botao_a11y(tr!("Uma lista inteligente nova: estas regras mais o filtro")),
             );
         }
         Some(linha)
@@ -2560,7 +2624,14 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        let ok = self.botao_dialogo("dlg_ok", tr!("Entendi"), Estilo::Primario, v, cx, l(AcaoLista::Confirmar));
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            tr!("Entendi"),
+            Estilo::Primario,
+            v,
+            cx,
+            l(AcaoLista::Confirmar),
+        );
         let mut lista = div()
             .id("faltando_lista")
             .max_h(px(260.0))
@@ -2591,12 +2662,12 @@ impl Casca {
             .flex()
             .flex_col()
             .child(tipo(div(), t().tipo.headline).child(trf!("“{nome}” importada", nome = nome)))
-            .child(
-                tipo(div(), t().tipo.body)
-                    .pt(px(6.0))
-                    .text_color(v.fraco())
-                    .child(trf!("{a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.", a0 = plural(achadas, tr!("faixa"), tr!("faixas")), a1 = if achadas == 1 { "achada" } else { "achadas" }, a2 = plural(faltando.len(), tr!("faixa"), tr!("faixas")))),
-            )
+            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(trf!(
+                "{a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.",
+                a0 = plural(achadas, tr!("faixa"), tr!("faixas")),
+                a1 = if achadas == 1 { "achada" } else { "achadas" },
+                a2 = plural(faltando.len(), tr!("faixa"), tr!("faixas"))
+            )))
             .child(lista)
             .child(div().mt(px(20.0)).flex().justify_end().child(ok))
     }
@@ -2613,7 +2684,14 @@ impl Casca {
             return div();
         };
         let (artista, lista, pedidos) = (artista.clone(), lista.clone(), pedidos.clone());
-        let fechar = self.botao_dialogo("dlg_ok", tr!("Fechar"), Estilo::Secundario, v, cx, l(AcaoLista::Confirmar));
+        let fechar = self.botao_dialogo(
+            "dlg_ok",
+            tr!("Fechar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            l(AcaoLista::Confirmar),
+        );
         let pronta = self.motor.esteira_ligada() && self.slsk.conectado();
         let (texto, corpo): (String, AnyElement) = match lista {
             None => (
@@ -2627,9 +2705,15 @@ impl Casca {
                     .child(ico("disc-3", 28.0, v.tenue()))
                     .into_any_element(),
             ),
-            Some(Err(e)) => (trf!("O MusicBrainz não respondeu: {e}", e = e), div().into_any_element()),
+            Some(Err(e)) => (
+                trf!("O MusicBrainz não respondeu: {e}", e = e),
+                div().into_any_element(),
+            ),
             Some(Ok(albuns)) if albuns.is_empty() => (
-                trf!("A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).", artista = artista),
+                trf!(
+                    "A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).",
+                    artista = artista
+                ),
                 div().into_any_element(),
             ),
             Some(Ok(albuns)) => {
@@ -2716,7 +2800,12 @@ impl Casca {
             .flex()
             .flex_col()
             .child(tipo(div(), t().tipo.headline).child(trf!("Álbuns que faltam de {artista}", artista = artista)))
-            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(texto))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .pt(px(6.0))
+                    .text_color(v.fraco())
+                    .child(texto),
+            )
             .child(corpo)
             .child(div().mt(px(20.0)).flex().justify_end().child(fechar))
     }
@@ -3059,10 +3148,20 @@ impl Casca {
             .child(if problema.is_some() {
                 tr!("Complete as regras para ver a prévia").to_owned()
             } else {
-                trf!("Agora: {a0} · {a1}", a0 = plural(previa.0, tr!("faixa"), tr!("faixas")), a1 = duracao_longa(previa.1))
+                trf!(
+                    "Agora: {a0} · {a1}",
+                    a0 = plural(previa.0, tr!("faixa"), tr!("faixas")),
+                    a1 = duracao_longa(previa.1)
+                )
             });
 
-        let rodape = self.rodape(if editando { tr!("Salvar") } else { tr!("Criar") }, Estilo::Primario, true, v, cx);
+        let rodape = self.rodape(
+            if editando { tr!("Salvar") } else { tr!("Criar") },
+            Estilo::Primario,
+            true,
+            v,
+            cx,
+        );
         let mut corpo = div()
             .id("rg_corpo")
             .max_h(px((altura - 260.0).max(220.0)))

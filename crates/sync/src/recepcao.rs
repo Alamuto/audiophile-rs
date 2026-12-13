@@ -124,12 +124,18 @@ fn io(e: impl std::fmt::Display) -> ErroRemoto {
 
 /// Já temos este arquivo no lugar? (índice com o mesmo hash, ou arquivo igual adotado.)
 fn ja_tem(raiz: &Path, indice: &mut Indice, a: &ArquivoNoManifesto, r: &mut Relatorio) -> bool {
-    let Some(p) = destino(raiz, &a.caminho) else { return false };
+    let Some(p) = destino(raiz, &a.caminho) else {
+        return false;
+    };
     let Ok(md) = std::fs::metadata(&p) else { return false };
     if md.len() != a.tamanho {
         return false;
     }
-    if indice.arquivos.get(&a.caminho).is_some_and(|(t, h)| *t == a.tamanho && h == &a.hash) {
+    if indice
+        .arquivos
+        .get(&a.caminho)
+        .is_some_and(|(t, h)| *t == a.tamanho && h == &a.hash)
+    {
         r.iguais += 1;
         return true;
     }
@@ -186,17 +192,16 @@ async fn baixar(
                     Ok(None) => break,
                     Err(e) => {
                         f.flush().await.map_err(io)?;
-                        return Err(ErroRemoto::novo(codigos::INDISPONIVEL, format!("transferência caiu: {e}"))
-                            .repetivel(None));
+                        return Err(
+                            ErroRemoto::novo(codigos::INDISPONIVEL, format!("transferência caiu: {e}")).repetivel(None),
+                        );
                     }
                 }
             }
             f.flush().await.map_err(io)?;
             f.sync_all().await.map_err(io)?;
             if tenho < a.tamanho {
-                return Err(
-                    ErroRemoto::novo(codigos::INDISPONIVEL, "transferência incompleta").repetivel(None)
-                );
+                return Err(ErroRemoto::novo(codigos::INDISPONIVEL, "transferência incompleta").repetivel(None));
             }
         }
         let p2 = parte.clone();
@@ -213,7 +218,10 @@ async fn baixar(
             break;
         }
     }
-    Err(ErroRemoto::novo(codigos::CONFLITO, format!("{}: o hash não confere", a.caminho)))
+    Err(ErroRemoto::novo(
+        codigos::CONFLITO,
+        format!("{}: o hash não confere", a.caminho),
+    ))
 }
 
 /// Põe a parte no lugar; o que já estava lá (outra versão) vai para as versões.
@@ -223,7 +231,11 @@ fn colocar(raiz: &Path, parte: &Path, a: &ArquivoNoManifesto, dia: &str, r: &mut
         std::fs::create_dir_all(d)?;
     }
     if alvo.exists() {
-        let v = raiz.join(TRABALHO).join("versoes").join(dia).join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
+        let v = raiz
+            .join(TRABALHO)
+            .join("versoes")
+            .join(dia)
+            .join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
         if let Some(d) = v.parent() {
             std::fs::create_dir_all(d)?;
         }
@@ -236,7 +248,9 @@ fn colocar(raiz: &Path, parte: &Path, a: &ArquivoNoManifesto, dia: &str, r: &mut
 
 /// Apaga as versões com mais de 30 dias (pastas com nome `AAAA-MM-DD`).
 fn limpar_versoes(raiz: &Path, hoje: i64) {
-    let Ok(rd) = std::fs::read_dir(raiz.join(TRABALHO).join("versoes")) else { return };
+    let Ok(rd) = std::fs::read_dir(raiz.join(TRABALHO).join("versoes")) else {
+        return;
+    };
     for e in rd.flatten() {
         let nome = e.file_name().to_string_lossy().into_owned();
         let velho = dia_em_segundos(&nome).is_some_and(|d| hoje - d > DIAS_VERSOES * 86_400);
@@ -249,7 +263,11 @@ fn limpar_versoes(raiz: &Path, hoje: i64) {
 /// "AAAA-MM-DD" → segundos Unix da meia-noite UTC (dias desde 1970 pelo calendário civil).
 fn dia_em_segundos(s: &str) -> Option<i64> {
     let mut it = s.split('-');
-    let (y, m, d): (i64, i64, i64) = (it.next()?.parse().ok()?, it.next()?.parse().ok()?, it.next()?.parse().ok()?);
+    let (y, m, d): (i64, i64, i64) = (
+        it.next()?.parse().ok()?,
+        it.next()?.parse().ok()?,
+        it.next()?.parse().ok()?,
+    );
     if it.next().is_some() || !(1..=12).contains(&m) || !(1..=31).contains(&d) {
         return None;
     }
@@ -324,7 +342,11 @@ pub async fn sincronizar_reconhecendo(
                     continue;
                 }
                 let Some(p) = destino(raiz, &a.caminho) else { continue };
-                let v = raiz.join(TRABALHO).join("versoes").join(&dia).join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
+                let v = raiz
+                    .join(TRABALHO)
+                    .join("versoes")
+                    .join(&dia)
+                    .join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
                 if let Some(d) = v.parent() {
                     let _ = std::fs::create_dir_all(d);
                 }
@@ -530,7 +552,10 @@ mod testes {
     #[test]
     fn destino_nunca_sai_da_raiz() {
         let raiz = Path::new("/musica");
-        assert_eq!(destino(raiz, "A/B/1.opus"), Some(raiz.join("A").join("B").join("1.opus")));
+        assert_eq!(
+            destino(raiz, "A/B/1.opus"),
+            Some(raiz.join("A").join("B").join("1.opus"))
+        );
         assert_eq!(destino(raiz, "../x"), None);
         assert_eq!(destino(raiz, "A//x"), None);
         assert_eq!(destino(raiz, "C:/x"), None);

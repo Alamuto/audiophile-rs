@@ -126,7 +126,9 @@ impl Nucleo {
         let base = destino.clone().unwrap_or_else(|| self.pasta_padrao(usuario));
         let mut adiantados = 0;
         for (caminho, tamanho, atributos) in conhecidos {
-            let Some((dir, _)) = caminho.rsplit_once('\\') else { continue };
+            let Some((dir, _)) = caminho.rsplit_once('\\') else {
+                continue;
+            };
             let alvo = download::pasta_destino(&base, dir, pasta);
             if self.baixar(usuario, &caminho, tamanho, atributos, Some(alvo)).is_some() {
                 adiantados += 1;

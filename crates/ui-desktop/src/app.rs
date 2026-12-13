@@ -302,7 +302,10 @@ pub enum Acao {
     /// Fixa ou desafixa no topo da Biblioteca (`pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`).
     Fixar(String),
     /// R7.9: fixa (ou muda de lugar entre os fixados) antes de outro fixado, ou no fim
-    FixarEm { chave: String, antes: Option<String> },
+    FixarEm {
+        chave: String,
+        antes: Option<String>,
+    },
     /// Recolhe ou abre uma seção da Biblioteca na lateral.
     Secao(&'static str),
     /// A lista "Amei" (a inteligente com as faixas amadas; criada na primeira vez).
@@ -749,7 +752,10 @@ pub(crate) fn mostrar_na_pasta(caminho: &str) {
                 .spawn()
         } else {
             // o arquivo sumiu: abre ao menos a pasta, se ela existir
-            let pai = std::path::Path::new(&c).parent().map(|p| p.to_path_buf()).unwrap_or_default();
+            let pai = std::path::Path::new(&c)
+                .parent()
+                .map(|p| p.to_path_buf())
+                .unwrap_or_default();
             std::process::Command::new("explorer").arg(pai).spawn()
         }
     };
@@ -813,7 +819,8 @@ impl Casca {
 
         let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
         let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
-        let ocultas_cfg: std::collections::HashSet<String> = motor.config().interface.faixas_ocultas.iter().cloned().collect();
+        let ocultas_cfg: std::collections::HashSet<String> =
+            motor.config().interface.faixas_ocultas.iter().cloned().collect();
         let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar neste artista")));
         let assinatura_busca = cx.subscribe_in(&busca, window, |this: &mut Self, campo, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::PressEnter { .. }) {
@@ -834,12 +841,16 @@ impl Casca {
         let capas_lru = cx.new(|_| CapasLru::novo(320));
         let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome")));
         // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
-        let assinatura_nome = cx.subscribe_in(&nome_lista, window, |this: &mut Self, _, ev: &InputEvent, window, cx| {
-            if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
-                this.executar_lista(&crate::listas::AcaoLista::CriarNoMenu, window, cx);
-                cx.notify();
-            }
-        });
+        let assinatura_nome = cx.subscribe_in(
+            &nome_lista,
+            window,
+            |this: &mut Self, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
+                    this.executar_lista(&crate::listas::AcaoLista::CriarNoMenu, window, cx);
+                    cx.notify();
+                }
+            },
+        );
 
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
@@ -1362,7 +1373,8 @@ impl Casca {
         // a escondida que você escolheu tocar não é pulada
         self.tocar_explicito = Some(v[inicio].caminho.clone());
         let bloco = self.bloco_daqui();
-        self.player.tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), inicio);
+        self.player
+            .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), inicio);
         if aleatorio != self.inst.aleatorio {
             self.player.definir_aleatorio(aleatorio);
         }
@@ -1670,7 +1682,10 @@ impl Casca {
                 }
                 self.fechar_menu();
                 self.avisar(
-                    format!("{n} {} a seguir", if n == 1 { tr!("faixa toca") } else { tr!("faixas tocam") }),
+                    format!(
+                        "{n} {} a seguir",
+                        if n == 1 { tr!("faixa toca") } else { tr!("faixas tocam") }
+                    ),
                     false,
                 );
                 self.tocar_som(Som::Enviado);
@@ -1686,7 +1701,11 @@ impl Casca {
                 }
                 self.fechar_menu();
                 self.avisar(
-                    trf!("{n} {a0} no fim da fila", n = n, a0 = if n == 1 { "faixa" } else { "faixas" }),
+                    trf!(
+                        "{n} {a0} no fim da fila",
+                        n = n,
+                        a0 = if n == 1 { "faixa" } else { "faixas" }
+                    ),
                     false,
                 );
                 self.tocar_som(Som::Enviado);
@@ -1724,7 +1743,11 @@ impl Casca {
                 if let Some(c) = self.colecao.clone() {
                     // sem caixa nem acento ("Vinicius" acha "Vinícius")
                     let alvo = crate::listas::dobrar_busca(nome.trim());
-                    let achar = |t: TipoArtista| c.artistas(t).iter().position(|a| crate::listas::dobrar_busca(&a.nome) == alvo);
+                    let achar = |t: TipoArtista| {
+                        c.artistas(t)
+                            .iter()
+                            .position(|a| crate::listas::dobrar_busca(&a.nome) == alvo)
+                    };
                     let (tipo, i) = match achar(TipoArtista::Album) {
                         Some(i) => (TipoArtista::Album, Some(i)),
                         None => (TipoArtista::Faixa, achar(TipoArtista::Faixa)),
@@ -1897,7 +1920,8 @@ impl Casca {
             return;
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
-        self.player.tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
+        self.player
+            .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
     }
 
     pub fn definir_volume(&mut self, v: f32) {
@@ -2720,7 +2744,11 @@ impl Casca {
         v.push(ItemPaleta {
             secao: tr!("Tocar"),
             icone: if tocando { "pause" } else { "play" },
-            titulo: if tocando { tr!("Pausar").into() } else { tr!("Tocar").into() },
+            titulo: if tocando {
+                tr!("Pausar").into()
+            } else {
+                tr!("Tocar").into()
+            },
             detalhe: String::new(),
             atalho: Some(tr!("Espaço")),
             acao: Acao::TocarPausar,
@@ -2913,13 +2941,19 @@ impl Casca {
             );
             p(
                 "image",
-                trf!("{a0} fotos e resumos de artistas", a0 = liga(c.servicos.imagens_de_artistas)),
+                trf!(
+                    "{a0} fotos e resumos de artistas",
+                    a0 = liga(c.servicos.imagens_de_artistas)
+                ),
                 tr!("Wikipédia e Wikimedia Commons").into(),
                 S::Alternar(Opcao::Artistas),
             );
             p(
                 "app-window",
-                trf!("{a0} o ícone na área de notificação", a0 = liga(c.sistema.icone_na_bandeja)),
+                trf!(
+                    "{a0} o ícone na área de notificação",
+                    a0 = liga(c.sistema.icone_na_bandeja)
+                ),
                 String::new(),
                 S::Alternar(Opcao::Icone),
             );

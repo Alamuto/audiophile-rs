@@ -707,7 +707,10 @@ fn condensar_copias(faixas: &[Faixa], do_album: &[usize]) -> Vec<(usize, usize)>
     for &i in do_album {
         let f = &faixas[i];
         let gs = por_titulo.entry((dobrar(f.titulo_ou_arquivo()), f.disco)).or_default();
-        match gs.iter().find(|&&g| faixas[grupos[g][0]].duracao_ms.abs_diff(f.duracao_ms) <= 2000) {
+        match gs
+            .iter()
+            .find(|&&g| faixas[grupos[g][0]].duracao_ms.abs_diff(f.duracao_ms) <= 2000)
+        {
             Some(&g) => grupos[g].push(i),
             None => {
                 gs.push(grupos.len());
@@ -721,7 +724,13 @@ fn condensar_copias(faixas: &[Faixa], do_album: &[usize]) -> Vec<(usize, usize)>
             .iter()
             .max_by_key(|&&i| {
                 let f = &faixas[i];
-                (f.bits, f.taxa, f.kbps, na_pasta.get(&pasta(i)).copied().unwrap_or(0), std::cmp::Reverse(i))
+                (
+                    f.bits,
+                    f.taxa,
+                    f.kbps,
+                    na_pasta.get(&pasta(i)).copied().unwrap_or(0),
+                    std::cmp::Reverse(i),
+                )
             })
             .expect("grupo não vazio");
         fora.extend(g.into_iter().filter(|&i| i != fica).map(|i| (i, fica)));
@@ -792,7 +801,10 @@ pub fn proximidade(filtro: &str, texto: &str) -> u8 {
     let q = dobrar(filtro);
     let t = dobrar(texto);
     let palavras = |s: &str| -> Vec<String> {
-        s.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_owned).collect()
+        s.split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_owned)
+            .collect()
     };
     let (qp, tp) = (palavras(&q), palavras(&t));
     if qp.is_empty() {
@@ -1073,11 +1085,38 @@ mod testes {
     #[test]
     fn busca_poe_a_grafia_mais_perto_primeiro() {
         let mut linhas = vec![
-            linha(1, "a/1.flac", "Waters of March", &["Antônio Carlos Jobim"], &[], "Stone Flower", 1970, (1, 1)),
+            linha(
+                1,
+                "a/1.flac",
+                "Waters of March",
+                &["Antônio Carlos Jobim"],
+                &[],
+                "Stone Flower",
+                1970,
+                (1, 1),
+            ),
             linha(2, "a/2.flac", "Salt Water", &["Ed Sheeran"], &[], "+", 2011, (1, 2)),
-            linha(3, "b/3.flac", "Wave", &["Antônio Carlos Jobim"], &[], "Wave", 1967, (1, 1)),
+            linha(
+                3,
+                "b/3.flac",
+                "Wave",
+                &["Antônio Carlos Jobim"],
+                &[],
+                "Wave",
+                1967,
+                (1, 1),
+            ),
             linha(4, "b/4.flac", "Brazilian Wave", &["Fulano"], &[], "Outro", 1999, (1, 2)),
-            linha(5, "c/5.flac", "Wavelength", &["Van Morrison"], &[], "Wavelength", 1978, (1, 1)),
+            linha(
+                5,
+                "c/5.flac",
+                "Wavelength",
+                &["Van Morrison"],
+                &[],
+                "Wavelength",
+                1978,
+                (1, 1),
+            ),
             linha(6, "d/6.flac", "Mojave", &["Fulano"], &[], "Wave Days", 2000, (1, 1)),
             linha(7, "e/7.flac", "Wave!", &["Outro"], &[], "Coisas", 2001, (1, 1)),
         ];
@@ -1086,21 +1125,41 @@ mod testes {
         linhas[6].tocada_vezes = 3;
         let mut c = Colecao::montar(linhas, &[], &[], &[]);
         c.busca_aproximada = true;
-        let titulos: Vec<&str> = c.faixas_por_proximidade("wave").iter().map(|&i| c.faixas[i].titulo.as_str()).collect();
+        let titulos: Vec<&str> = c
+            .faixas_por_proximidade("wave")
+            .iter()
+            .map(|&i| c.faixas[i].titulo.as_str())
+            .collect();
         assert_eq!(
             titulos,
-            ["Wave!", "Wave", "Brazilian Wave", "Wavelength", "Mojave", "Waters of March", "Salt Water"],
+            [
+                "Wave!",
+                "Wave",
+                "Brazilian Wave",
+                "Wavelength",
+                "Mojave",
+                "Waters of March",
+                "Salt Water"
+            ],
             "igual (a mais tocada antes), palavra inteira, começo de palavra, só no álbum, aproximadas"
         );
         // o fuzzy continua: sem ele as "Water" somem
         c.busca_aproximada = false;
         assert_eq!(c.faixas_por_proximidade("wave").len(), 5);
-        let albuns: Vec<&str> = c.albuns_por_proximidade("wave").iter().map(|&i| c.albuns[i].titulo.as_str()).collect();
+        let albuns: Vec<&str> = c
+            .albuns_por_proximidade("wave")
+            .iter()
+            .map(|&i| c.albuns[i].titulo.as_str())
+            .collect();
         assert_eq!(albuns[0], "Wave");
         assert_eq!(proximidade("aguas de marco", "Águas de Março"), 0, "sem acento");
         assert_eq!(proximidade("wave", "Wave (Remastered)"), 1);
         assert_eq!(proximidade("jobim wave", "Wave"), 9);
-        assert_eq!(proximidade_item("jobim wave", "Wave", &["Antônio Carlos Jobim", "Wave"]), 6, "espalhadas");
+        assert_eq!(
+            proximidade_item("jobim wave", "Wave", &["Antônio Carlos Jobim", "Wave"]),
+            6,
+            "espalhadas"
+        );
     }
 
     /// Caminho de teste escrito no estilo do Windows, com o separador da plataforma onde roda.
@@ -1125,7 +1184,12 @@ mod testes {
         let a = &c.albuns[0];
         assert_eq!(a.faixas.len(), 2);
         // fica a da pasta do disco (mesma qualidade; a pasta tem mais faixas do álbum)
-        let fica = a.faixas.iter().copied().find(|&i| c.faixas[i].titulo == "Them Changes").unwrap();
+        let fica = a
+            .faixas
+            .iter()
+            .copied()
+            .find(|&i| c.faixas[i].titulo == "Them Changes")
+            .unwrap();
         assert!(c.faixas[fica].caminho.contains("Drunk"));
         assert_eq!(c.faixas_em(ColunaFaixa::Titulo, false, "").len(), 2);
         assert_eq!(c.artistas(TipoArtista::Faixa)[0].faixas.len(), 2);
@@ -1135,12 +1199,25 @@ mod testes {
     #[test]
     fn coletanea_sem_capa_de_uma_faixa_so() {
         let l = |id, t: &str, a: &str, capa: &str| {
-            let mut x = linha(id, &cp(&format!(r"D:\m\VA\{t}.flac")), t, &[a], &[], "Test Speakers", 2007, (1, id as u32));
+            let mut x = linha(
+                id,
+                &cp(&format!(r"D:\m\VA\{t}.flac")),
+                t,
+                &[a],
+                &[],
+                "Test Speakers",
+                2007,
+                (1, id as u32),
+            );
             x.capa = (!capa.is_empty()).then(|| capa.to_owned());
             x
         };
         let c = Colecao::montar(
-            vec![l(1, "Uh Uh", "Thundercat", ""), l(2, "Spoon", "Can", ""), l(3, "Hope", "Tom Waits", "waits.jpg")],
+            vec![
+                l(1, "Uh Uh", "Thundercat", ""),
+                l(2, "Spoon", "Can", ""),
+                l(3, "Hope", "Tom Waits", "waits.jpg"),
+            ],
             &[],
             &[],
             &[],

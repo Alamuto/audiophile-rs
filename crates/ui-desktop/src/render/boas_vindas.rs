@@ -167,13 +167,21 @@ impl Casca {
                 div()
                     .size(px(64.0))
                     .rounded(px(t().raio.large))
-                    .bg(if marca { hsla(ambar) } else { hsla(com_alfa(v.acento, 0.14)) })
+                    .bg(if marca {
+                        hsla(ambar)
+                    } else {
+                        hsla(com_alfa(v.acento, 0.14))
+                    })
                     .border_1()
                     .border_color(hsla(com_alfa(if marca { ambar } else { v.acento }, 0.25 + 0.2 * pulso)))
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(ico(icone_n, if marca { 44.0 } else { 28.0 }, if marca { hsla([0.09, 0.08, 0.1, 1.0]) } else { v.ac() })),
+                    .child(ico(
+                        icone_n,
+                        if marca { 44.0 } else { 28.0 },
+                        if marca { hsla([0.09, 0.08, 0.1, 1.0]) } else { v.ac() },
+                    )),
             )
             .child(tipo(div(), t().tipo.title1).child(titulo.to_owned()))
             .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto.to_owned()))
@@ -225,8 +233,10 @@ impl Casca {
             .child(Self::bv_cabeca(
                 "marca",
                 tr!("Boas-vindas ao Audiophile"),
-                tr!("Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
-                 disputa atenção com a música. São dois passos rápidos."),
+                tr!(
+                    "Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
+                 disputa atenção com a música. São dois passos rápidos."
+                ),
                 v,
             ))
             .child(
@@ -324,8 +334,10 @@ impl Casca {
             .child(Self::bv_cabeca(
                 "folder-open",
                 tr!("Onde está a sua música?"),
-                tr!("Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar \
-                 nelas. Dá para trocar depois em Configurações → Coleção."),
+                tr!(
+                    "Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar \
+                 nelas. Dá para trocar depois em Configurações → Coleção."
+                ),
                 v,
             ))
             .child(lista)
@@ -360,8 +372,10 @@ impl Casca {
             .child(Self::bv_cabeca(
                 "palette",
                 tr!("Do seu jeito"),
-                tr!("Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a \
-                 capa não tem cor. Tudo fica em Configurações → Aparência."),
+                tr!(
+                    "Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a \
+                 capa não tem cor. Tudo fica em Configurações → Aparência."
+                ),
                 v,
             ))
             .child(

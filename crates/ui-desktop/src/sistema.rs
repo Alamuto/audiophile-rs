@@ -54,7 +54,12 @@ pub fn escapar_xml(s: &str) -> String {
 
 /// O XML de uma notificação simples (título e texto), muda: o app já toca o próprio som.
 pub fn xml_aviso(titulo: &str, corpo: &str, alvo: &str) -> String {
-    trf!("<toast launch=\"{a0}\"><visual><binding template=\"ToastGeneric\"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent=\"true\"/></toast>", a0 = escapar_xml(alvo), a1 = escapar_xml(titulo), a2 = escapar_xml(corpo))
+    trf!(
+        "<toast launch=\"{a0}\"><visual><binding template=\"ToastGeneric\"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent=\"true\"/></toast>",
+        a0 = escapar_xml(alvo),
+        a1 = escapar_xml(titulo),
+        a2 = escapar_xml(corpo)
+    )
 }
 
 /// A faixa e o estado, para o sistema mostrar.
@@ -854,9 +859,19 @@ mod win {
             let tocar = largo(if b.tocando { tr!("Pausar") } else { tr!("Tocar") });
             let _ = AppendMenuW(m, MF_STRING, CMD_TOCAR, PCWSTR(tocar.as_ptr()));
             let _ = AppendMenuW(m, MF_STRING, CMD_PROXIMA, &windows::core::HSTRING::from(tr!("Próxima")));
-            let _ = AppendMenuW(m, MF_STRING, CMD_ANTERIOR, &windows::core::HSTRING::from(tr!("Anterior")));
+            let _ = AppendMenuW(
+                m,
+                MF_STRING,
+                CMD_ANTERIOR,
+                &windows::core::HSTRING::from(tr!("Anterior")),
+            );
             let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
-            let _ = AppendMenuW(m, MF_STRING, CMD_MOSTRAR, &windows::core::HSTRING::from(tr!("Mostrar o Audiophile")));
+            let _ = AppendMenuW(
+                m,
+                MF_STRING,
+                CMD_MOSTRAR,
+                &windows::core::HSTRING::from(tr!("Mostrar o Audiophile")),
+            );
             let _ = AppendMenuW(m, MF_STRING, CMD_SAIR, &windows::core::HSTRING::from(tr!("Sair")));
             let mut p = POINT::default();
             let _ = GetCursorPos(&mut p);
@@ -1467,7 +1482,6 @@ pub fn cor_do_windows() -> Option<crate::cor::Cor> {
 pub fn cor_do_windows() -> Option<crate::cor::Cor> {
     None
 }
-
 
 /// R8.7: espera um processo sair (até `ms` milissegundos).
 #[cfg(windows)]

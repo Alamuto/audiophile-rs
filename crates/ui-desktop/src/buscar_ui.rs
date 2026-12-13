@@ -8,7 +8,14 @@ use gpui_kit::{Context, Window};
 use crate::app::{Casca, Tela};
 
 /// As abas de resultado, na ordem em que aparecem.
-pub const ABAS: [&str; 6] = [tr_chave!("Tudo"), tr_chave!("Faixas"), tr_chave!("Álbuns"), tr_chave!("Artistas"), tr_chave!("Playlists"), "Soulseek"];
+pub const ABAS: [&str; 6] = [
+    tr_chave!("Tudo"),
+    tr_chave!("Faixas"),
+    tr_chave!("Álbuns"),
+    tr_chave!("Artistas"),
+    tr_chave!("Playlists"),
+    "Soulseek",
+];
 pub const ABA_SOULSEEK: usize = 5;
 
 /// Quantos meses sem tocar fazem um álbum "esquecido".
@@ -63,8 +70,9 @@ impl Categoria {
                 l
             }
             Categoria::Esquecidas => {
-                let mut l: Vec<usize> =
-                    (0..a.len()).filter(|&i| a[i].tocadas > 0 && agora - a[i].tocado_em > ESQUECIDO_S).collect();
+                let mut l: Vec<usize> = (0..a.len())
+                    .filter(|&i| a[i].tocadas > 0 && agora - a[i].tocado_em > ESQUECIDO_S)
+                    .collect();
                 // os que você mais ouvia antes
                 l.sort_by_key(|&i| (std::cmp::Reverse(a[i].tocadas), a[i].tocado_em));
                 l
@@ -87,7 +95,11 @@ impl Categoria {
 
 /// "70", "80", "2000", "2010": como se fala.
 pub fn nome_decada(d: u32) -> String {
-    if (1900..2000).contains(&d) { format!("{}", d % 100) } else { d.to_string() }
+    if (1900..2000).contains(&d) {
+        format!("{}", d % 100)
+    } else {
+        d.to_string()
+    }
 }
 
 /// As décadas que têm álbuns na coleção (com quantos), da mais antiga para a mais nova. Anos
@@ -105,7 +117,11 @@ pub fn decadas(c: &Colecao) -> Vec<(u32, usize)> {
 /// As playlists cujo nome casa com o texto (sem diferenciar maiúsculas e acentos).
 pub fn playlists_que_casam(nomes: &[(i64, String)], q: &str) -> Vec<i64> {
     let q = core_store::dobrar(q);
-    nomes.iter().filter(|(_, n)| core_store::dobrar(n).contains(&q)).map(|(id, _)| *id).collect()
+    nomes
+        .iter()
+        .filter(|(_, n)| core_store::dobrar(n).contains(&q))
+        .map(|(id, _)| *id)
+        .collect()
 }
 
 #[derive(Debug, Clone, PartialEq)]

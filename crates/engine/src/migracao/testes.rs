@@ -44,7 +44,11 @@ fn dopamine(raiz: &Path, faixa: &str) {
         [],
     )
     .unwrap();
-    c.execute("INSERT INTO Folder (Path, ShowInCollection) VALUES ('Z:\\outra', 1)", []).unwrap();
+    c.execute(
+        "INSERT INTO Folder (Path, ShowInCollection) VALUES ('Z:\\outra', 1)",
+        [],
+    )
+    .unwrap();
     c.execute("INSERT INTO QueuedTrack (Path) VALUES ('x')", []).unwrap();
     std::fs::write(
         d.join("config.json"),
@@ -102,7 +106,11 @@ fn hub(raiz: &Path) {
          INSERT INTO devices VALUES ('celular');",
     )
     .unwrap();
-    std::fs::write(d.join("config.json"), r#"{"bitrate": "192k", "flacs_dir": "D:\\flacs", "api_port": 1, "enabled": true}"#).unwrap();
+    std::fs::write(
+        d.join("config.json"),
+        r#"{"bitrate": "192k", "flacs_dir": "D:\\flacs", "api_port": 1, "enabled": true}"#,
+    )
+    .unwrap();
     let casa = raiz.join("casa");
     std::fs::create_dir_all(&casa).unwrap();
     std::fs::write(
@@ -170,7 +178,12 @@ fn simular_aplicar_e_desfazer() {
     // cada coisa aparece uma vez só no relatório (o "enabled" do hub saía como "já tinha" e "descartado")
     let mut vistos = std::collections::HashSet::new();
     for i in &s.itens {
-        assert!(vistos.insert((i.origem.clone(), i.area.clone(), i.nome.clone())), "repetido: {} {}", i.area, i.nome);
+        assert!(
+            vistos.insert((i.origem.clone(), i.area.clone(), i.nome.clone())),
+            "repetido: {} {}",
+            i.area,
+            i.nome
+        );
     }
     assert_eq!(std::fs::read(&locais.config).unwrap(), antes_cfg);
     assert_eq!(uso(&locais, &faixa), antes);
@@ -185,11 +198,21 @@ fn simular_aplicar_e_desfazer() {
         assert!(!texto.contains(segredo), "segredo no relatório: {segredo}");
     }
     let (nota, amada, tocadas, puladas, tocada_em, entrou) = uso(&locais, &faixa);
-    assert_eq!((nota, amada, tocadas, puladas), (4, 1, 6, 2), "nota maior, amei, tocadas e puladas somadas");
+    assert_eq!(
+        (nota, amada, tocadas, puladas),
+        (4, 1, 6, 2),
+        "nota maior, amei, tocadas e puladas somadas"
+    );
     assert_eq!(tocada_em, 1_577_836_800);
     assert_eq!(entrou, 1_577_836_800, "a data de entrada fica com a mais antiga");
-    assert!(texto.contains("Z:\\sumiu.flac"), "a faixa fora da coleção aparece no relatório");
-    assert!(texto.contains("chaveInventada"), "configuração desconhecida aparece no relatório");
+    assert!(
+        texto.contains("Z:\\sumiu.flac"),
+        "a faixa fora da coleção aparece no relatório"
+    );
+    assert!(
+        texto.contains("chaveInventada"),
+        "configuração desconhecida aparece no relatório"
+    );
 
     let cfg = Config::ler(&locais.config).unwrap();
     assert_eq!(cfg.audio.volume, 40, "a escolha do app novo fica");
@@ -220,7 +243,10 @@ fn simular_aplicar_e_desfazer() {
     assert_eq!(cred.soulseek.senha, SENHA);
     assert_eq!(cred.listenbrainz.token, TOKEN);
     assert_eq!(cred.acoustid.chave, CHAVE);
-    assert!(cred.lastfm.sessao.is_empty(), "a sessão do Last.fm do Dopamine não serve aqui");
+    assert!(
+        cred.lastfm.sessao.is_empty(),
+        "a sessão do Last.fm do Dopamine não serve aqui"
+    );
 
     let b = Banco::abrir(&locais.banco()).unwrap();
     let p = b.pedido("p1").unwrap().unwrap();
@@ -235,7 +261,11 @@ fn simular_aplicar_e_desfazer() {
     assert_eq!(b.pastas_playlist().unwrap()[0].nome, "Festa");
     drop(b);
     let fila = slsk_client::download::ler_lista(&locais.dados.join("soulseek").join("transferencias.json"));
-    assert_eq!(fila.downloads.len(), 1, "só o download que não terminou volta para a fila");
+    assert_eq!(
+        fila.downloads.len(),
+        1,
+        "só o download que não terminou volta para a fila"
+    );
 
     // de novo: nada soma duas vezes
     let r2 = aplicar(&locais, &o).unwrap();
@@ -245,7 +275,14 @@ fn simular_aplicar_e_desfazer() {
     assert_eq!(b.reputacao("bia").unwrap().entregas, 3);
     assert_eq!(b.playlists().unwrap().len(), 1);
     drop(b);
-    assert_eq!(Config::ler(&locais.config).unwrap().soulseek.estatisticas.downloads_concluidos, 7);
+    assert_eq!(
+        Config::ler(&locais.config)
+            .unwrap()
+            .soulseek
+            .estatisticas
+            .downloads_concluidos,
+        7
+    );
     assert_eq!(
         slsk_client::download::ler_lista(&locais.dados.join("soulseek").join("transferencias.json"))
             .downloads

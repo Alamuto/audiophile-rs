@@ -33,8 +33,10 @@ pub const FILTROS: [(&str, &str, &str); 4] = [
 pub fn filtro_aceita(filtro: &str, chave: &str) -> bool {
     match filtro {
         "albuns" => {
-            matches!(chave, "albuns_ouvidos" | "genero" | "chegaram" | "mais_tocados" | "redescobrir")
-                || chave.starts_with("ge:")
+            matches!(
+                chave,
+                "albuns_ouvidos" | "genero" | "chegaram" | "mais_tocados" | "redescobrir"
+            ) || chave.starts_with("ge:")
                 || chave.starts_with("ar:")
         }
         "artistas" => chave == "artistas" || chave.starts_with("ar:"),
@@ -58,7 +60,9 @@ pub fn ordem_completa(guardada: &[String]) -> Vec<String> {
 
 /// Move `chave` `passo` posições (negativo sobe).
 pub fn mover(ordem: &mut Vec<String>, chave: &str, passo: i32) {
-    let Some(i) = ordem.iter().position(|x| x == chave) else { return };
+    let Some(i) = ordem.iter().position(|x| x == chave) else {
+        return;
+    };
     let j = (i as i64 + i64::from(passo)).clamp(0, ordem.len() as i64 - 1) as usize;
     let k = ordem.remove(i);
     ordem.insert(j, k);
@@ -127,7 +131,9 @@ impl Casca {
                 let k2 = k.clone();
                 self.mudar_ordem(|o| o.retain(|x| *x != k2));
                 let k = k.clone();
-                let _ = self.motor.mudar_config(|c| c.interface.inicio_ocultas.retain(|x| *x != k));
+                let _ = self
+                    .motor
+                    .mudar_config(|c| c.interface.inicio_ocultas.retain(|x| *x != k));
             }
             AcaoInicio::Adicionar(k) => {
                 let k = k.clone();
@@ -152,13 +158,25 @@ impl Casca {
                     ItemSuspenso::novo("pin", tr!("Pôr no topo"), Acao::Inicio(AcaoInicio::Fixar(k.clone()))),
                     ItemSuspenso::novo(
                         if oculta { "eye" } else { "eye-off" },
-                        if oculta { tr!("Mostrar") } else { tr!("Esconder do Início") },
+                        if oculta {
+                            tr!("Mostrar")
+                        } else {
+                            tr!("Esconder do Início")
+                        },
                         Acao::Inicio(AcaoInicio::Alternar(k.clone())),
                     ),
-                    ItemSuspenso::novo("sliders-horizontal", tr!("Personalizar o Início"), Acao::Inicio(AcaoInicio::Editar)),
+                    ItemSuspenso::novo(
+                        "sliders-horizontal",
+                        tr!("Personalizar o Início"),
+                        Acao::Inicio(AcaoInicio::Editar),
+                    ),
                 ];
                 if k.contains(':') {
-                    itens.push(ItemSuspenso::novo("x", tr!("Tirar do Início"), Acao::Inicio(AcaoInicio::Tirar(k.clone()))));
+                    itens.push(ItemSuspenso::novo(
+                        "x",
+                        tr!("Tirar do Início"),
+                        Acao::Inicio(AcaoInicio::Tirar(k.clone())),
+                    ));
                 }
                 let (x, y) = self.ultimo_mouse();
                 self.abrir_suspenso(itens, x - 220.0, y + 12.0, 230.0);
@@ -169,7 +187,8 @@ impl Casca {
                 for p in self.listas.playlists.iter().take(12) {
                     let k = format!("pl:{}", p.id);
                     if !ordem.contains(&k) {
-                        let mut it = ItemSuspenso::novo("list-music", p.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
+                        let mut it =
+                            ItemSuspenso::novo("list-music", p.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
                         if itens.is_empty() {
                             it.secao = Some(tr!("Playlists"));
                         }
@@ -183,7 +202,8 @@ impl Casca {
                     for g in generos.into_iter().take(10) {
                         let k = format!("ge:{}", g.nome);
                         if !ordem.contains(&k) {
-                            let mut it = ItemSuspenso::novo("tag", g.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
+                            let mut it =
+                                ItemSuspenso::novo("tag", g.nome.clone(), Acao::Inicio(AcaoInicio::Adicionar(k)));
                             if std::mem::take(&mut primeiro) {
                                 it.secao = Some(tr!("Gêneros"));
                             }
@@ -202,7 +222,11 @@ impl Casca {
                     for (nome, _) in ar.into_iter().take(10) {
                         let k = format!("ar:{nome}");
                         if !ordem.contains(&k) {
-                            let mut it = ItemSuspenso::novo("user-round", nome.to_owned(), Acao::Inicio(AcaoInicio::Adicionar(k)));
+                            let mut it = ItemSuspenso::novo(
+                                "user-round",
+                                nome.to_owned(),
+                                Acao::Inicio(AcaoInicio::Adicionar(k)),
+                            );
                             if std::mem::take(&mut primeiro) {
                                 it.secao = Some(tr!("Artistas"));
                             }

@@ -191,9 +191,15 @@ impl Casca {
                     .gap(px(6.0))
                     .cursor_pointer()
                     .font_weight(peso(if ativa { 600.0 } else { 500.0 }))
-                    .bg(if ativa { v.ac() } else { hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.05 * h)) })
+                    .bg(if ativa {
+                        v.ac()
+                    } else {
+                        hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.05 * h))
+                    })
                     .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
-                    .when(!icone.is_empty(), |d| d.child(ico(icone, 14.0, if ativa { V::h(v.sobre) } else { v.fraco() })))
+                    .when(!icone.is_empty(), |d| {
+                        d.child(ico(icone, 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
+                    })
                     .child(i18n::tr(nome))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
@@ -206,7 +212,11 @@ impl Casca {
         }
 
         let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
-        corpo = corpo.child(Self::entrar(div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas), 0, p));
+        corpo = corpo.child(Self::entrar(
+            div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas),
+            0,
+            p,
+        ));
         let mut n = 1;
 
         let pr = self.prateleiras();
@@ -221,7 +231,8 @@ impl Casca {
             if (oculta && !editando) || !filtro_aceita(filtro, &chave) {
                 continue;
             }
-            let Some((titulo, sub, el, rola)) = self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, v, cx)
+            let Some((titulo, sub, el, rola)) =
+                self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, v, cx)
             else {
                 continue;
             };
@@ -229,7 +240,19 @@ impl Casca {
             let s = if chave == "continuar" && !editando {
                 el
             } else {
-                self.prateleira_inicio(&chave, &titulo, sub.as_deref(), el, rola, oculta, editando, pos, total, v, cx)
+                self.prateleira_inicio(
+                    &chave,
+                    &titulo,
+                    sub.as_deref(),
+                    el,
+                    rola,
+                    oculta,
+                    editando,
+                    pos,
+                    total,
+                    v,
+                    cx,
+                )
             };
             corpo = corpo.child(Self::entrar(s, n, p));
             n += 1;
@@ -271,7 +294,11 @@ impl Casca {
     ) -> Option<(String, Option<String>, Div, bool)> {
         const NO_CARROSSEL: usize = 18;
         let mut tirar = |l: &[usize]| -> Vec<usize> {
-            l.iter().copied().filter(|a| usados.insert(*a)).take(NO_CARROSSEL).collect()
+            l.iter()
+                .copied()
+                .filter(|a| usados.insert(*a))
+                .take(NO_CARROSSEL)
+                .collect()
         };
         let album_linha = |me: &mut Self, l: Vec<usize>, cx: &mut Context<Self>| -> Option<Div> {
             (!l.is_empty()).then(|| me.linha_albuns(&l, w, v, cx))
@@ -287,7 +314,12 @@ impl Casca {
                 let pr = pr?;
                 (!pr.faixas_recentes.is_empty()).then(|| {
                     let l = pr.faixas_recentes.clone();
-                    (s(tr!("Tocadas há pouco")), None, self.faixas_recentes(&l, util, v, cx), false)
+                    (
+                        s(tr!("Tocadas há pouco")),
+                        None,
+                        self.faixas_recentes(&l, util, v, cx),
+                        false,
+                    )
                 })
             }
             "albuns_ouvidos" => {
@@ -297,21 +329,39 @@ impl Casca {
             "artistas" => {
                 let pr = pr?;
                 (!pr.artistas.is_empty()).then(|| {
-                    let titulo = if self.colecao.as_ref().is_some_and(|c| c.faixas.iter().any(|f| f.tocada_vezes > 0)) {
+                    let titulo = if self
+                        .colecao
+                        .as_ref()
+                        .is_some_and(|c| c.faixas.iter().any(|f| f.tocada_vezes > 0))
+                    {
                         tr!("Artistas que você mais ouve")
                     } else {
                         tr!("Artistas da sua coleção")
                     };
                     let nomes = pr.artistas.clone();
-                    (s(titulo), None, self.linha_artistas(&nomes, NO_CARROSSEL, w, v, cx), true)
+                    (
+                        s(titulo),
+                        None,
+                        self.linha_artistas(&nomes, NO_CARROSSEL, w, v, cx),
+                        true,
+                    )
                 })
             }
             "genero" => {
                 let (g, l) = pr?.genero.clone()?;
                 let l = tirar(&l);
-                let nome = self.colecao.as_ref().map(|c| c.generos[g].nome.clone()).unwrap_or_default();
+                let nome = self
+                    .colecao
+                    .as_ref()
+                    .map(|c| c.generos[g].nome.clone())
+                    .unwrap_or_default();
                 album_linha(self, l, cx).map(|e| {
-                    (trf!("Porque você ouve {nome}", nome = nome), Some(s(tr!("Do seu gênero favorito, os que menos tocaram"))), e, true)
+                    (
+                        trf!("Porque você ouve {nome}", nome = nome),
+                        Some(s(tr!("Do seu gênero favorito, os que menos tocaram"))),
+                        e,
+                        true,
+                    )
                 })
             }
             "chegaram" => {
@@ -325,12 +375,24 @@ impl Casca {
             "redescobrir" => {
                 let l = tirar(&pr?.redescobrir);
                 album_linha(self, l, cx).map(|e| {
-                    (s(tr!("Para redescobrir")), Some(s(tr!("Na coleção, mas quase nunca tocados · muda a cada dia"))), e, true)
+                    (
+                        s(tr!("Para redescobrir")),
+                        Some(s(tr!("Na coleção, mas quase nunca tocados · muda a cada dia"))),
+                        e,
+                        true,
+                    )
                 })
             }
             "playlists" => {
                 let ids: Vec<i64> = self.listas.playlists.iter().map(|p| p.id).take(NO_CARROSSEL).collect();
-                (!ids.is_empty()).then(|| (s(tr!("Suas playlists")), None, self.linha_playlists(&ids, w, v, cx), true))
+                (!ids.is_empty()).then(|| {
+                    (
+                        s(tr!("Suas playlists")),
+                        None,
+                        self.linha_playlists(&ids, w, v, cx),
+                        true,
+                    )
+                })
             }
             k if k.starts_with("pl:") => {
                 let id: i64 = k[3..].parse().ok()?;
@@ -373,7 +435,9 @@ impl Casca {
     pub(super) fn linha_playlists(&mut self, ids: &[i64], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &id in ids {
-            let Some(pl) = self.listas.playlist(id).cloned() else { continue };
+            let Some(pl) = self.listas.playlist(id).cloned() else {
+                continue;
+            };
             let capas = self.listas.capas.get(&id).cloned().unwrap_or_default();
             let inteligente = !pl.regras.trim().is_empty();
             let chave = format!("h_ini_pl{id}");
@@ -401,13 +465,22 @@ impl Casca {
                             .text_color(hsla(cor::misturar(v.p.text, v.acento, 0.6 * h)))
                             .child(pl.nome.clone()),
                     )
-                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).truncate().child(sub))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .text_color(v.fraco())
+                            .truncate()
+                            .child(sub),
+                    )
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(cx.listener(move |me, _, w, cx| {
-                        let lugar = crate::abas::Lugar { tela: Tela::Playlists, detalhe: None, playlist: Some(id) };
+                        let lugar = crate::abas::Lugar {
+                            tela: Tela::Playlists,
+                            detalhe: None,
+                            playlist: Some(id),
+                        };
                         me.executar(&Acao::AbrirLugar(lugar), w, cx);
                     })),
             );
@@ -435,7 +508,12 @@ impl Casca {
         use crate::inicio_ui::AcaoInicio;
         let k = chave.to_owned();
         let mut acoes = div().flex().items_center().gap(px(4.0));
-        let botao = |me: &mut Self, id: String, icone: &'static str, dica: &'static str, a: AcaoInicio, cx: &mut Context<Self>| {
+        let botao = |me: &mut Self,
+                     id: String,
+                     icone: &'static str,
+                     dica: &'static str,
+                     a: AcaoInicio,
+                     cx: &mut Context<Self>| {
             let hk = format!("h_{id}");
             let h = me.v(&hk, 0.0);
             div()
@@ -458,29 +536,75 @@ impl Casca {
         };
         if editando {
             if pos > 0 {
-                acoes = acoes.child(botao(self, format!("ini_sobe_{k}"), "chevron-up", tr!("Subir"), AcaoInicio::Mover(k.clone(), -1), cx));
+                acoes = acoes.child(botao(
+                    self,
+                    format!("ini_sobe_{k}"),
+                    "chevron-up",
+                    tr!("Subir"),
+                    AcaoInicio::Mover(k.clone(), -1),
+                    cx,
+                ));
             }
             if pos + 1 < total {
-                acoes = acoes.child(botao(self, format!("ini_desce_{k}"), "chevron-down", tr!("Descer"), AcaoInicio::Mover(k.clone(), 1), cx));
+                acoes = acoes.child(botao(
+                    self,
+                    format!("ini_desce_{k}"),
+                    "chevron-down",
+                    tr!("Descer"),
+                    AcaoInicio::Mover(k.clone(), 1),
+                    cx,
+                ));
             }
             acoes = acoes.child(botao(
                 self,
                 format!("ini_olho_{k}"),
                 if oculta { "eye" } else { "eye-off" },
-                if oculta { tr!("Mostrar no Início") } else { tr!("Esconder do Início") },
+                if oculta {
+                    tr!("Mostrar no Início")
+                } else {
+                    tr!("Esconder do Início")
+                },
                 AcaoInicio::Alternar(k.clone()),
                 cx,
             ));
             if k.contains(':') {
-                acoes = acoes.child(botao(self, format!("ini_tirar_{k}"), "x", tr!("Tirar do Início"), AcaoInicio::Tirar(k.clone()), cx));
+                acoes = acoes.child(botao(
+                    self,
+                    format!("ini_tirar_{k}"),
+                    "x",
+                    tr!("Tirar do Início"),
+                    AcaoInicio::Tirar(k.clone()),
+                    cx,
+                ));
             }
         } else {
             if rola {
                 acoes = acoes
-                    .child(botao(self, format!("ini_esq_{k}"), "chevron-left", tr!("Voltar"), AcaoInicio::Rolar(k.clone(), -1), cx))
-                    .child(botao(self, format!("ini_dir_{k}"), "chevron-right", tr!("Avançar"), AcaoInicio::Rolar(k.clone(), 1), cx));
+                    .child(botao(
+                        self,
+                        format!("ini_esq_{k}"),
+                        "chevron-left",
+                        tr!("Voltar"),
+                        AcaoInicio::Rolar(k.clone(), -1),
+                        cx,
+                    ))
+                    .child(botao(
+                        self,
+                        format!("ini_dir_{k}"),
+                        "chevron-right",
+                        tr!("Avançar"),
+                        AcaoInicio::Rolar(k.clone(), 1),
+                        cx,
+                    ));
             }
-            acoes = acoes.child(botao(self, format!("ini_mais_{k}"), "ellipsis", tr!("Opções da seção"), AcaoInicio::MenuSecao(k.clone()), cx));
+            acoes = acoes.child(botao(
+                self,
+                format!("ini_mais_{k}"),
+                "ellipsis",
+                tr!("Opções da seção"),
+                AcaoInicio::MenuSecao(k.clone()),
+                cx,
+            ));
         }
         let corpo: AnyElement = if rola && !editando {
             let alca = self.rolagem_inicio(&k);
@@ -492,7 +616,13 @@ impl Casca {
                 .child(conteudo)
                 .into_any_element()
         } else if editando {
-            div().w_full().overflow_hidden().h(px(96.0)).opacity(if oculta { 0.35 } else { 0.8 }).child(conteudo).into_any_element()
+            div()
+                .w_full()
+                .overflow_hidden()
+                .h(px(96.0))
+                .opacity(if oculta { 0.35 } else { 0.8 })
+                .child(conteudo)
+                .into_any_element()
         } else {
             div().w_full().overflow_hidden().child(conteudo).into_any_element()
         };
@@ -526,7 +656,9 @@ impl Casca {
                             .when_some(sub, |d, s| {
                                 d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s.to_owned()))
                             })
-                            .when(oculta, |d| d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("escondida"))),
+                            .when(oculta, |d| {
+                                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("escondida"))
+                            }),
                     )
                     .child(acoes),
             )
@@ -559,12 +691,27 @@ impl Casca {
         d
     }
 
-    pub(super) fn linha_artistas(&mut self, nomes: &[String], cols: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn linha_artistas(
+        &mut self,
+        nomes: &[String],
+        cols: usize,
+        w: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
         self.linha_artistas_de(nomes, 0, cols, w, v, cx)
     }
 
     /// Como `linha_artistas`, com os ids começando em `base` (para empilhar várias linhas numa grade).
-    pub(super) fn linha_artistas_de(&mut self, nomes: &[String], base: usize, cols: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn linha_artistas_de(
+        &mut self,
+        nomes: &[String],
+        base: usize,
+        cols: usize,
+        w: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
         let lado = (w - 24.0).clamp(72.0, 148.0);
         let mut d = div().flex().gap(px(VAO));
         for (i, nome) in nomes.iter().take(cols).enumerate() {
@@ -619,7 +766,14 @@ impl Casca {
     }
 
     /// As faixas em colunas de linhas compactas, até `linhas` linhas (a aba Faixas da busca usa muitas).
-    pub(super) fn faixas_grade(&mut self, fis: &[usize], util: f32, linhas: usize, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn faixas_grade(
+        &mut self,
+        fis: &[usize],
+        util: f32,
+        linhas: usize,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
         let Some(c) = self.colecao.clone() else { return div() };
         let colunas = if util > 1100.0 { 3 } else { 2 };
         let fis: Vec<usize> = fis.iter().copied().take(colunas * linhas).collect();
@@ -652,23 +806,20 @@ impl Casca {
                     .gap(px(12.0))
                     .cursor_pointer()
                     .child(
-                        div()
-                            .relative()
-                            .child(capa)
-                            .child(
-                                div()
-                                    .absolute()
-                                    .top_0()
-                                    .left_0()
-                                    .size(px(48.0))
-                                    .rounded(px(t().raio.small))
-                                    .bg(gpui_kit::black().opacity(0.45 * h))
-                                    .flex()
-                                    .items_center()
-                                    .justify_center()
-                                    .opacity(h)
-                                    .child(ico("play", 18.0, gpui_kit::white())),
-                            ),
+                        div().relative().child(capa).child(
+                            div()
+                                .absolute()
+                                .top_0()
+                                .left_0()
+                                .size(px(48.0))
+                                .rounded(px(t().raio.small))
+                                .bg(gpui_kit::black().opacity(0.45 * h))
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .opacity(h)
+                                .child(ico("play", 18.0, gpui_kit::white())),
+                        ),
                     )
                     .child(
                         div()
@@ -777,7 +928,11 @@ impl Casca {
             ("list-music", formatar_num(c.faixas), "faixas"),
             ("disc-3", formatar_num(c.albuns), tr!("álbuns")),
             ("mic-vocal", formatar_num(c.artistas), "artistas"),
-            ("audio-waveform", formatar_num(horas.round() as u64), tr!("horas de música")),
+            (
+                "audio-waveform",
+                formatar_num(horas.round() as u64),
+                tr!("horas de música"),
+            ),
             ("library", format!("{gb:.0} GB").replace('.', ","), tr!("no disco")),
         ];
         let mut linha = div().flex().flex_wrap().gap(px(10.0));
@@ -810,25 +965,37 @@ impl Casca {
             .child(tipo(div(), t().tipo.title2).child(tr!("Sua coleção")))
             .child(linha)
             // a varredura andando (a primeira, de uma coleção grande, leva um tempo): diz que está lendo
-            .when_some(self.varredura.as_ref().filter(|(_, feitos, total)| *total > 0 || *feitos > 0), |d, (_, feitos, total)| {
-                d.child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .gap(px(8.0))
-                        .text_color(v.fraco())
-                        .child(ico("loader", 14.0, v.ac()))
-                        .child(tipo(div(), t().tipo.caption).font_features(tnum()).child(if *total > 0 {
-                            trf!(
-                                "Lendo a coleção: {feitos} de {total} arquivos",
-                                feitos = formatar_num(*feitos),
-                                total = formatar_num(*total)
-                            )
-                        } else {
-                            trf!("Procurando música nas pastas: {n} arquivos até agora", n = formatar_num(*feitos))
-                        })),
-                )
-            })
+            .when_some(
+                self.varredura
+                    .as_ref()
+                    .filter(|(_, feitos, total)| *total > 0 || *feitos > 0),
+                |d, (_, feitos, total)| {
+                    d.child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(8.0))
+                            .text_color(v.fraco())
+                            .child(ico("loader", 14.0, v.ac()))
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .font_features(tnum())
+                                    .child(if *total > 0 {
+                                        trf!(
+                                            "Lendo a coleção: {feitos} de {total} arquivos",
+                                            feitos = formatar_num(*feitos),
+                                            total = formatar_num(*total)
+                                        )
+                                    } else {
+                                        trf!(
+                                            "Procurando música nas pastas: {n} arquivos até agora",
+                                            n = formatar_num(*feitos)
+                                        )
+                                    }),
+                            ),
+                    )
+                },
+            )
             .child(
                 div()
                     .flex()

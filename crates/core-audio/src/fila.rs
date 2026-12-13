@@ -316,7 +316,9 @@ impl Fila {
     /// ficam as mesmas; só trocam entre si).
     pub fn embaralhar_bloco(&mut self, bloco: u32) {
         let de = self.pos.map_or(0, |p| p + 1);
-        let posicoes: Vec<usize> = (de..self.ordem.len()).filter(|&p| self.itens[self.ordem[p]].bloco == bloco).collect();
+        let posicoes: Vec<usize> = (de..self.ordem.len())
+            .filter(|&p| self.itens[self.ordem[p]].bloco == bloco)
+            .collect();
         for k in (1..posicoes.len()).rev() {
             let j = self.sorteio.proximo(k + 1);
             self.ordem.swap(posicoes[k], posicoes[j]);
@@ -379,7 +381,13 @@ mod testes {
         let mut f = Fila::com_semente(7);
         let mut v = itens(10);
         for (k, it) in v.iter_mut().enumerate() {
-            it.bloco = if k < 4 { 1 } else if k < 7 { 2 } else { 3 };
+            it.bloco = if k < 4 {
+                1
+            } else if k < 7 {
+                2
+            } else {
+                3
+            };
         }
         f.definir(v, 1);
         // repetir o bloco 1: do fim dele (pos 3) volta ao começo (pos 0)

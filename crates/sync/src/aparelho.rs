@@ -18,9 +18,7 @@ use tokio::sync::Mutex as AMutex;
 
 use crate::pareamento::Convite;
 use crate::ponto::{self, Rede};
-use crate::protocolo::{
-    ALPN, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, codigos,
-};
+use crate::protocolo::{ALPN, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, codigos};
 use crate::quadro;
 use crate::servidor::FILA_VALIDADE_S;
 
@@ -151,7 +149,9 @@ pub struct Cliente {
 
 impl std::fmt::Debug for Cliente {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Cliente").field("pc", &self.pc.id).finish_non_exhaustive()
+        f.debug_struct("Cliente")
+            .field("pc", &self.pc.id)
+            .finish_non_exhaustive()
     }
 }
 
@@ -228,7 +228,12 @@ impl Cliente {
 
     /// Manda uma chamada e espera a resposta.
     pub async fn chamar_inteira(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
-        let tinha = self.conn.lock().await.as_ref().is_some_and(|c| c.close_reason().is_none());
+        let tinha = self
+            .conn
+            .lock()
+            .await
+            .as_ref()
+            .is_some_and(|c| c.close_reason().is_none());
         match self.uma_vez(c).await {
             // a conexão guardada morreu no meio (o fluxo abriu, mas a resposta não veio): de novo,
             // numa conexão nova. O PC não processa duas vezes o que tem `fila`; o resto é leitura

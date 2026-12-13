@@ -6,8 +6,8 @@
 //! o que o app do celular já sabe ler.
 
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use core_model::{Command, Event};
@@ -108,42 +108,48 @@ impl Motor {
             buscas: Default::default(),
             servidos: Default::default(),
         });
-        let servidor = rt
-            .block_on(Servidor::iniciar(cfg, hub))
-            .map_err(crate::Erro::Arquivo)?;
+        let servidor = rt.block_on(Servidor::iniciar(cfg, hub)).map_err(crate::Erro::Arquivo)?;
         servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
         info!("aparelhos: PC {} esperando", servidor.id());
         let parar = Arc::new(AtomicBool::new(false));
-        let remoto = Arc::new(Remoto { rt, servidor, parar: parar.clone() });
+        let remoto = Arc::new(Remoto {
+            rt,
+            servidor,
+            parar: parar.clone(),
+        });
         // os eventos do motor viram eventos para os aparelhos
         let mut rx = self.assinar();
         let fraco = Arc::downgrade(&remoto);
         let motor = self.clone();
-        std::thread::Builder::new().name("aparelhos-eventos".into()).spawn(move || {
-            use tokio::sync::broadcast::error::TryRecvError;
-            while !parar.load(Ordering::Relaxed) {
-                match rx.try_recv() {
-                    Ok(ev) => {
-                        let Some(r) = fraco.upgrade() else { break };
-                        if let Some(dados) = evento_para_aparelho(&motor, &ev) {
-                            r.servidor.publicar(&dados);
+        std::thread::Builder::new()
+            .name("aparelhos-eventos".into())
+            .spawn(move || {
+                use tokio::sync::broadcast::error::TryRecvError;
+                while !parar.load(Ordering::Relaxed) {
+                    match rx.try_recv() {
+                        Ok(ev) => {
+                            let Some(r) = fraco.upgrade() else { break };
+                            if let Some(dados) = evento_para_aparelho(&motor, &ev) {
+                                r.servidor.publicar(&dados);
+                            }
+                            // pedido convertido, ou aparelhos mudaram: quem deve receber?
+                            // (Pronto chega como `SemCelular` no contrato)
+                            if matches!(
+                                ev,
+                                Event::RequestChanged {
+                                    state: core_model::RequestState::SemCelular,
+                                    ..
+                                } | Event::DevicesChanged
+                            ) {
+                                motor.sincronia_avaliar();
+                            }
                         }
-                        // pedido convertido, ou aparelhos mudaram: quem deve receber?
-                        // (Pronto chega como `SemCelular` no contrato)
-                        if matches!(
-                            ev,
-                            Event::RequestChanged { state: core_model::RequestState::SemCelular, .. }
-                                | Event::DevicesChanged
-                        ) {
-                            motor.sincronia_avaliar();
-                        }
+                        Err(TryRecvError::Lagged(_)) => {}
+                        Err(TryRecvError::Closed) => break,
+                        Err(TryRecvError::Empty) => std::thread::sleep(Duration::from_millis(100)),
                     }
-                    Err(TryRecvError::Lagged(_)) => {}
-                    Err(TryRecvError::Closed) => break,
-                    Err(TryRecvError::Empty) => std::thread::sleep(Duration::from_millis(100)),
                 }
-            }
-        })?;
+            })?;
         *self.0.remoto.lock().unwrap() = Some(remoto);
         self.avisar(Event::DevicesChanged);
         Ok(true)
@@ -184,7 +190,12 @@ fn evento_para_aparelho(m: &Motor, ev: &Event) -> Option<Value> {
                 "title": p.titulo, "origin": p.origem,
             }))
         }
-        Event::LibraryScanFinished { added, changed, removed, .. } if added + changed + removed > 0 => {
+        Event::LibraryScanFinished {
+            added,
+            changed,
+            removed,
+            ..
+        } if added + changed + removed > 0 => {
             Some(json!({"type": "library.changed", "files": added + changed, "removed": removed}))
         }
         Event::Notice { title, message, warn } => {
@@ -267,7 +278,12 @@ fn progresso(m: &Motor, p: &Pedido) -> Option<Value> {
     use core_pipeline::busca::{Rede, Situacao};
     let dl = p.laudo.get("download")?;
     let usuario = dl.get("usuario")?.as_str()?;
-    let caminhos: Vec<&str> = dl.get("caminhos")?.as_array()?.iter().filter_map(Value::as_str).collect();
+    let caminhos: Vec<&str> = dl
+        .get("caminhos")?
+        .as_array()?
+        .iter()
+        .filter_map(Value::as_str)
+        .collect();
     let rede = crate::rede::RedeMotor(m.clone());
     let minhas: Vec<_> = rede
         .transferencias(usuario)
@@ -330,7 +346,10 @@ impl HubMotor {
         let agora = std::time::Instant::now();
         let mut g = self.buscas.lock().unwrap();
         let q = g.entry(aparelho.to_owned()).or_default();
-        while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(3600)) {
+        while q
+            .front()
+            .is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(3600))
+        {
             q.pop_front();
         }
         if q.len() >= BUSCAS_POR_HORA {
@@ -343,7 +362,10 @@ impl HubMotor {
 
     /// O manifesto do aparelho (o que ele deve ter) e a lista do que ele pode pedir.
     fn manifesto(&self, a: &Aparelho) -> Result<sync::manifesto::Manifesto, ErroRemoto> {
-        let man = self.m.manifesto_para(a).map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()))?;
+        let man = self
+            .m
+            .manifesto_para(a)
+            .map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()))?;
         let prontos = self.m.config().esteira.prontos;
         let mapa: std::collections::HashMap<String, (PathBuf, u64)> = man
             .arquivos()
@@ -382,7 +404,12 @@ impl HubMotor {
 
     /// O álbum que o aparelho apontou: pelos arquivos dos prontos (como o celular os vê) ou por artista
     /// e álbum na coleção. Devolve a pasta da coleção e o nome do álbum.
-    fn album_da_colecao(&self, arquivos: &[String], artista: &str, album: &str) -> Result<(PathBuf, String), ErroRemoto> {
+    fn album_da_colecao(
+        &self,
+        arquivos: &[String],
+        artista: &str,
+        album: &str,
+    ) -> Result<(PathBuf, String), ErroRemoto> {
         let c = self.m.config().esteira;
         if c.colecao.as_os_str().is_empty() {
             return Err(erro(codigos::INDISPONIVEL, "a esteira não tem coleção escolhida"));
@@ -438,7 +465,10 @@ impl HubMotor {
                 let a = core_pipeline::esteira::album_da_pasta(&pasta, album_opt.as_deref())
                     .ok_or_else(|| erro(codigos::NAO_ACHADO, "sem faixas legíveis"))?;
                 let faixas: Vec<PathBuf> = a.faixas.iter().map(|f| f.caminho.clone()).collect();
-                let lixeira = self.m.apagar_album(&faixas).map_err(|e| erro(codigos::CONFLITO, e.to_string()))?;
+                let lixeira = self
+                    .m
+                    .apagar_album(&faixas)
+                    .map_err(|e| erro(codigos::CONFLITO, e.to_string()))?;
                 Ok(json!({"status": "deleted", "tracks": faixas.len(), "trash": lixeira}))
             }
         }
@@ -474,7 +504,11 @@ impl Hub for HubMotor {
         let m = &self.m;
         match op {
             Operacao::Estado => self.estado(),
-            Operacao::Buscar { consulta, tipo: t, permitir_perdas } => {
+            Operacao::Buscar {
+                consulta,
+                tipo: t,
+                permitir_perdas,
+            } => {
                 if consulta.trim().is_empty() {
                     return Err(erro(codigos::PEDIDO_INVALIDO, "busca vazia"));
                 }
@@ -531,7 +565,15 @@ impl Hub for HubMotor {
                 }
                 Err(erro(codigos::NAO_ACHADO, "candidato não encontrado"))
             }
-            Operacao::Pedir { consulta, tipo: t, auto, wishlist, permitir_perdas, chave, .. } => {
+            Operacao::Pedir {
+                consulta,
+                tipo: t,
+                auto,
+                wishlist,
+                permitir_perdas,
+                chave,
+                ..
+            } => {
                 let consulta = consulta.unwrap_or_default();
                 if consulta.trim().is_empty() {
                     return Err(erro(codigos::PEDIDO_INVALIDO, "falta a consulta ou o candidato"));
@@ -539,7 +581,10 @@ impl Hub for HubMotor {
                 if let Some(k) = &chave
                     && !(8..=80).contains(&k.len())
                 {
-                    return Err(erro(codigos::PEDIDO_INVALIDO, "chave de idempotência com 8 a 80 caracteres"));
+                    return Err(erro(
+                        codigos::PEDIDO_INVALIDO,
+                        "chave de idempotência com 8 a 80 caracteres",
+                    ));
                 }
                 self.exigir_soulseek()?;
                 self.limite_de_busca(&a.id)?;
@@ -587,9 +632,13 @@ impl Hub for HubMotor {
                     "path_rel": j.pasta, "tracks": j.faixas, "index_ready": true,
                 }))
             }
-            Operacao::Biblioteca { acao, arquivos, artista, album, confirmar } => {
-                self.biblioteca(acao, &arquivos, &artista, &album, confirmar)
-            }
+            Operacao::Biblioteca {
+                acao,
+                arquivos,
+                artista,
+                album,
+                confirmar,
+            } => self.biblioteca(acao, &arquivos, &artista, &album, confirmar),
             Operacao::Faltando { artista } => {
                 use core_pipeline::busca::faltando::{MusicBrainz, albuns_que_faltam};
                 core_meta::musicbrainz::definir_contato(&m.config().esteira.contato_musicbrainz);
@@ -708,7 +757,8 @@ impl Hub for HubMotor {
             Operacao::Recebidos { arquivos, tudo } => {
                 let lista: Vec<(String, String)> = arquivos.into_iter().map(|r| (r.caminho, r.hash)).collect();
                 let n = lista.len();
-                m.com_banco(|b| b.sync_entregues_marcar(&a.id, &lista, tudo)).map_err(interno)?;
+                m.com_banco(|b| b.sync_entregues_marcar(&a.id, &lista, tudo))
+                    .map_err(interno)?;
                 let movidos = m.sincronia_avaliar();
                 m.avisar(Event::DevicesChanged);
                 Ok(json!({"ok": true, "files": n, "moved": movidos}))
@@ -747,7 +797,8 @@ impl Hub for HubMotor {
                     warn: true,
                 });
                 if let Some(r) = self.m.remoto() {
-                    r.servidor().publicar(&json!({"type": "device.pending", "id": ap.id, "name": ap.nome}));
+                    r.servidor()
+                        .publicar(&json!({"type": "device.pending", "id": ap.id, "name": ap.nome}));
                 }
             }
             Aviso::Conectou { nome, caminho, .. } => info!("aparelhos: {nome} conectou ({caminho})"),

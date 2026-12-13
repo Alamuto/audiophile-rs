@@ -172,7 +172,10 @@ impl Motor {
         if let Ok(rd) = std::fs::read_dir(prontos.join("Playlists")) {
             for e in rd.flatten() {
                 let p = e.path();
-                let ext = p.extension().map(|x| x.to_string_lossy().to_lowercase()).unwrap_or_default();
+                let ext = p
+                    .extension()
+                    .map(|x| x.to_string_lossy().to_lowercase())
+                    .unwrap_or_default();
                 if (ext == "m3u8" || ext == "m3u")
                     && let (Some(nome), Ok(texto)) = (p.file_stem(), std::fs::read_to_string(&p))
                 {
@@ -208,7 +211,13 @@ impl Motor {
         if colecao.as_os_str().is_empty() {
             return Ok((0, 0));
         }
-        let primeiro = |s: &str| s.split(';').map(str::trim).find(|x| !x.is_empty()).unwrap_or("").to_owned();
+        let primeiro = |s: &str| {
+            s.split(';')
+                .map(str::trim)
+                .find(|x| !x.is_empty())
+                .unwrap_or("")
+                .to_owned()
+        };
         let faixas: Vec<FaixaColecao> = self
             .com_banco(|b| b.linhas_colecao())?
             .into_iter()
@@ -267,7 +276,8 @@ impl Motor {
             .iter()
             .map(|(p, arqs)| (p.clone(), arqs.iter().map(|x| x.tamanho).sum()))
             .collect();
-        let cx = if s.tudo && s.mais_tocadas == 0 && s.limite_mb == 0 && s.limpeza_meses == 0 && s.playlists.is_empty() {
+        let cx = if s.tudo && s.mais_tocadas == 0 && s.limite_mb == 0 && s.limpeza_meses == 0 && s.playlists.is_empty()
+        {
             Contexto::default() // tudo, sem mais nada: não precisa ler estatísticas
         } else {
             self.contexto_da_escolha(a, &prontos)
@@ -287,9 +297,16 @@ impl Motor {
         if prontos.as_os_str().is_empty() || !prontos.is_dir() {
             return Err(Erro::Arquivo("o PC não tem pasta de prontos".into()));
         }
-        let regras = Regras { ignorar: c.rede.ignorar.clone(), quieto_s: 0, ocupadas: Vec::new() };
+        let regras = Regras {
+            ignorar: c.rede.ignorar.clone(),
+            quieto_s: 0,
+            ocupadas: Vec::new(),
+        };
         let (albuns, _, _) = manifesto::listar(&prontos, &regras, agora_s());
-        let e_audio = |r: &str| r.rsplit_once('.').is_some_and(|(_, e)| manifesto::AUDIO.contains(&e.to_lowercase().as_str()));
+        let e_audio = |r: &str| {
+            r.rsplit_once('.')
+                .is_some_and(|(_, e)| manifesto::AUDIO.contains(&e.to_lowercase().as_str()))
+        };
         let pela_pasta = albuns.iter().find(|(pasta, _)| {
             let mut v = pasta.rsplit('/');
             let alb = v.next().unwrap_or("");
@@ -299,7 +316,8 @@ impl Motor {
         let achado = pela_pasta.or_else(|| {
             albuns.iter().find(|(_, arqs)| {
                 arqs.iter().find(|x| e_audio(&x.rel)).is_some_and(|x| {
-                    core_library::tags::album_e_artista(&x.abs).is_some_and(|(ar, al)| manifesto::chave_aproximada(&ar, &al) == alvo)
+                    core_library::tags::album_e_artista(&x.abs)
+                        .is_some_and(|(ar, al)| manifesto::chave_aproximada(&ar, &al) == alvo)
                 })
             })
         });
@@ -334,9 +352,13 @@ impl Motor {
             .collect();
         let hashes = self.hashes_de(&precisa);
         drop(precisa);
-        let mut m = manifesto::montar(albuns, extras, adiados, |pasta, _| escolha.vao.contains(pasta), |x| {
-            hashes.get(&x.abs).cloned()
-        });
+        let mut m = manifesto::montar(
+            albuns,
+            extras,
+            adiados,
+            |pasta, _| escolha.vao.contains(pasta),
+            |x| hashes.get(&x.abs).cloned(),
+        );
         m.fora_por_espaco = escolha.fora_por_espaco;
         m.fora_por_limpeza = escolha.fora_por_limpeza;
         preencher_chaves(&mut m, &prontos);
@@ -370,7 +392,12 @@ impl Motor {
         let aparelhos = self.aparelhos_que_recebem();
         let entregues: HashMap<String, HashMap<String, String>> = aparelhos
             .iter()
-            .map(|a| (a.id.clone(), self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default()))
+            .map(|a| {
+                (
+                    a.id.clone(),
+                    self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default(),
+                )
+            })
             .collect();
         let Ok(pedidos) = self.pedidos(1000) else { return 0 };
         // a escolha de cada aparelho sobre os álbuns de agora (sem a espera do "sendo escrito")
@@ -443,7 +470,11 @@ impl Motor {
                 }
                 (Estado::Pronto, None) => {
                     let nomes: Vec<&str> = querem.iter().map(|a| a.nome.as_str()).collect();
-                    moves.push((p.id.clone(), vec![Estado::Sincronizando], format!("para {}", nomes.join(", "))))
+                    moves.push((
+                        p.id.clone(),
+                        vec![Estado::Sincronizando],
+                        format!("para {}", nomes.join(", ")),
+                    ))
                 }
                 _ => {}
             }
@@ -548,7 +579,10 @@ impl Motor {
             return Err(Erro::Arquivo(format!("aparelho {id} não existe")));
         }
         self.avisar(Event::DevicesChanged);
-        if matches!(m, MudarAparelho::Permitir | MudarAparelho::Revogar | MudarAparelho::Esquecer | MudarAparelho::Permissoes(_)) {
+        if matches!(
+            m,
+            MudarAparelho::Permitir | MudarAparelho::Revogar | MudarAparelho::Esquecer | MudarAparelho::Permissoes(_)
+        ) {
             self.sincronia_avaliar();
         }
         Ok(())

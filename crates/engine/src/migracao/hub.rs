@@ -26,7 +26,9 @@ fn abrir(hub: &Path) -> Option<rusqlite::Connection> {
 pub fn resumo(o: &Origens) -> String {
     let mut partes = Vec::new();
     if let Some(c) = o.hub.as_deref().and_then(abrir) {
-        let n: i64 = c.query_row("SELECT COUNT(*) FROM requests", [], |r| r.get(0)).unwrap_or(0);
+        let n: i64 = c
+            .query_row("SELECT COUNT(*) FROM requests", [], |r| r.get(0))
+            .unwrap_or(0);
         partes.push(i18n::trf!("{n} pedidos", n = n));
     }
     if o.conversor.is_some() {
@@ -54,24 +56,52 @@ pub fn importar(o: &Origens, a: &mut Alvo<'_>) {
                 reputacao(&c, a);
                 resto_do_banco(&c, a);
             }
-            None => a.rel.item(O, "Pedidos", "hub.sqlite3", Estado::Falhou, i18n::tr!("não deu para abrir o banco")),
+            None => a.rel.item(
+                O,
+                "Pedidos",
+                "hub.sqlite3",
+                Estado::Falhou,
+                i18n::tr!("não deu para abrir o banco"),
+            ),
         }
         match std::fs::read(h.join("config.json"))
             .ok()
             .and_then(|b| serde_json::from_slice::<serde_json::Map<String, Value>>(&b).ok())
         {
             Some(cfg) => config_hub(&cfg, a),
-            None => a.rel.item(O, AREA, "config.json", Estado::Falhou, i18n::tr!("arquivo ausente ou ilegível")),
+            None => a.rel.item(
+                O,
+                AREA,
+                "config.json",
+                Estado::Falhou,
+                i18n::tr!("arquivo ausente ou ilegível"),
+            ),
         }
         for (arq, porque) in [
-            ("playlists.json", i18n::tr!("o estado da ponte de playlists é refeito pela curadoria do app novo")),
-            ("library.json", i18n::tr!("o índice \"já tenho\" é a própria biblioteca do app novo")),
-            ("lyrics-cache.sqlite", i18n::tr!("as letras são buscadas de novo quando faltarem (LRCLIB)")),
-            ("pairing.json", i18n::tr!("o pareamento novo é pelo QR do app novo (canal iroh)")),
-            ("local-client.json", i18n::tr!("a ponte com o Dopamine não existe mais (o player é o próprio app)")),
+            (
+                "playlists.json",
+                i18n::tr!("o estado da ponte de playlists é refeito pela curadoria do app novo"),
+            ),
+            (
+                "library.json",
+                i18n::tr!("o índice \"já tenho\" é a própria biblioteca do app novo"),
+            ),
+            (
+                "lyrics-cache.sqlite",
+                i18n::tr!("as letras são buscadas de novo quando faltarem (LRCLIB)"),
+            ),
+            (
+                "pairing.json",
+                i18n::tr!("o pareamento novo é pelo QR do app novo (canal iroh)"),
+            ),
+            (
+                "local-client.json",
+                i18n::tr!("a ponte com o Dopamine não existe mais (o player é o próprio app)"),
+            ),
         ] {
             if h.join(arq).is_file() {
-                a.rel.item(O, i18n::tr!("Arquivos do hub"), arq, Estado::Absorvido, porque);
+                a.rel
+                    .item(O, i18n::tr!("Arquivos do hub"), arq, Estado::Absorvido, porque);
             }
         }
     }
@@ -87,7 +117,8 @@ fn pedidos(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
                 created, updated, query, candidate, idem_key FROM requests ORDER BY created",
     );
     let Ok(mut st) = r else {
-        a.rel.item(O, AREA_P, "requests", Estado::Falhou, i18n::tr!("tabela ilegível"));
+        a.rel
+            .item(O, AREA_P, "requests", Estado::Falhou, i18n::tr!("tabela ilegível"));
         return;
     };
     let v: Vec<PedidoSalvo> = st
@@ -144,7 +175,13 @@ fn pedidos(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
                 Estado::Importado,
                 i18n::trf!("com {n} eventos da linha do tempo", n = eventos.len()),
             ),
-            Ok(false) => a.rel.item(O, AREA_P, nome, Estado::JaTinha, i18n::tr!("o app novo já tem este pedido")),
+            Ok(false) => a.rel.item(
+                O,
+                AREA_P,
+                nome,
+                Estado::JaTinha,
+                i18n::tr!("o app novo já tem este pedido"),
+            ),
             Err(e) => a.rel.item(O, AREA_P, nome, Estado::Falhou, e.to_string()),
         }
     }
@@ -164,26 +201,52 @@ fn reputacao(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
         .unwrap_or_default();
     let mut n = 0;
     for (u, ok, falhas, quando) in &v {
-        match a.banco.juntar_reputacao(u, (*ok).max(0) as u32, (*falhas).max(0) as u32, ms(*quando)) {
+        match a
+            .banco
+            .juntar_reputacao(u, (*ok).max(0) as u32, (*falhas).max(0) as u32, ms(*quando))
+        {
             Ok(()) => n += 1,
             Err(e) => a.rel.item(O, AREA_R, u.clone(), Estado::Falhou, e.to_string()),
         }
     }
     let resumo = i18n::trf!("{n} usuários somados", n = n);
-    a.rel.item(O, AREA_R, i18n::tr!("entregas e falhas por usuário"), Estado::Juntado, resumo.clone());
+    a.rel.item(
+        O,
+        AREA_R,
+        i18n::tr!("entregas e falhas por usuário"),
+        Estado::Juntado,
+        resumo.clone(),
+    );
     a.marcar(O, "reputacao", &resumo);
 }
 
 fn resto_do_banco(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
-    let n = |t: &str| -> i64 { c.query_row(&format!("SELECT COUNT(*) FROM {t}"), [], |r| r.get(0)).unwrap_or(0) };
+    let n = |t: &str| -> i64 {
+        c.query_row(&format!("SELECT COUNT(*) FROM {t}"), [], |r| r.get(0))
+            .unwrap_or(0)
+    };
     for (t, area, porque) in [
-        ("searches", "Pedidos", i18n::tr!("buscas antigas e seus candidatos vencem; uma busca nova traz os de agora")),
-        ("devices", "Aparelhos", i18n::tr!("os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)")),
+        (
+            "searches",
+            "Pedidos",
+            i18n::tr!("buscas antigas e seus candidatos vencem; uma busca nova traz os de agora"),
+        ),
+        (
+            "devices",
+            "Aparelhos",
+            i18n::tr!("os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)"),
+        ),
         ("nonces", "Aparelhos", i18n::tr!("controle interno do canal antigo")),
     ] {
         let q = n(t);
         if q > 0 {
-            a.rel.item(O, area, i18n::trf!("{t} ({q})", t = t, q = q), Estado::Descartado, porque);
+            a.rel.item(
+                O,
+                area,
+                i18n::trf!("{t} ({q})", t = t, q = q),
+                Estado::Descartado,
+                porque,
+            );
         }
     }
 }
@@ -205,7 +268,11 @@ fn por<T: PartialEq + Debug>(rel: &mut Relatorio, chave: &str, atual: &mut T, pa
             AREA,
             chave,
             Estado::JaTinha,
-            i18n::trf!("ficou a escolha do app novo ({atual}); o antigo tinha {velho}", atual = format!("{atual:?}"), velho = format!("{novo:?}")),
+            i18n::trf!(
+                "ficou a escolha do app novo ({atual}); o antigo tinha {velho}",
+                atual = format!("{atual:?}"),
+                velho = format!("{novo:?}")
+            ),
         );
     }
 }
@@ -219,10 +286,22 @@ macro_rules! campo {
 }
 
 const ABSORVIDAS_HUB: &[(&str, &str)] = &[
-    ("nicotine_data_dir", "o Soulseek é do próprio app novo (a migração do Nicotine+ traz o resto)"),
-    ("syncthing_config", "a sincronia com o celular é a do app novo (R5), sem Syncthing"),
-    ("syncthing_folder_id", "a sincronia com o celular é a do app novo (R5), sem Syncthing"),
-    ("sync_poll_seconds", "a sincronia nova avisa na hora, sem consultar de tempos em tempos"),
+    (
+        "nicotine_data_dir",
+        "o Soulseek é do próprio app novo (a migração do Nicotine+ traz o resto)",
+    ),
+    (
+        "syncthing_config",
+        "a sincronia com o celular é a do app novo (R5), sem Syncthing",
+    ),
+    (
+        "syncthing_folder_id",
+        "a sincronia com o celular é a do app novo (R5), sem Syncthing",
+    ),
+    (
+        "sync_poll_seconds",
+        "a sincronia nova avisa na hora, sem consultar de tempos em tempos",
+    ),
     ("api_enabled", "o celular fala com o PC pelo canal iroh do app novo"),
     ("api_port", "o celular fala com o PC pelo canal iroh do app novo"),
     ("api_hosts", "o celular fala com o PC pelo canal iroh do app novo"),
@@ -259,7 +338,8 @@ fn config_hub(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
     }
     tratadas.extend(["flacs_dir", "prontos_dir", "staging_dir", "do_celular_dir"]);
     if let Some(v) = b("enabled") {
-        let pronta = !a.config.esteira.colecao.as_os_str().is_empty() && !a.config.esteira.prontos.as_os_str().is_empty();
+        let pronta =
+            !a.config.esteira.colecao.as_os_str().is_empty() && !a.config.esteira.prontos.as_os_str().is_empty();
         campo!(a, "hub.enabled", esteira.ligada, v && pronta);
         tratadas.push("enabled");
     }
@@ -308,11 +388,22 @@ fn config_hub(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         tratadas.push("wishlist_hours");
     }
     if let Some(v) = f("loose_quiet_seconds") {
-        campo!(a, "hub.loose_quiet_seconds", esteira.silencio_soltos_s, v.max(0.0) as u64);
+        campo!(
+            a,
+            "hub.loose_quiet_seconds",
+            esteira.silencio_soltos_s,
+            v.max(0.0) as u64
+        );
         tratadas.push("loose_quiet_seconds");
     }
     for k in cfg.keys().filter(|k| !tratadas.contains(&k.as_str())) {
-        a.rel.item(O, AREA, format!("hub.{k}"), Estado::Descartado, i18n::tr!("opção que o app novo não tem"));
+        a.rel.item(
+            O,
+            AREA,
+            format!("hub.{k}"),
+            Estado::Descartado,
+            i18n::tr!("opção que o app novo não tem"),
+        );
     }
 }
 
@@ -321,11 +412,22 @@ fn conversor(casa: &Path, a: &mut Alvo<'_>) {
         .ok()
         .and_then(|b| serde_json::from_slice::<serde_json::Map<String, Value>>(&b).ok())
     else {
-        a.rel.item(O, AREA, ".audio_converter_gui_settings.json", Estado::Falhou, i18n::tr!("arquivo ilegível"));
+        a.rel.item(
+            O,
+            AREA,
+            ".audio_converter_gui_settings.json",
+            Estado::Falhou,
+            i18n::tr!("arquivo ilegível"),
+        );
         return;
     };
     let b = |k: &str| cfg.get(k).and_then(Value::as_bool);
-    let s = |k: &str| cfg.get(k).and_then(Value::as_str).map(str::to_string).filter(|x| !x.is_empty());
+    let s = |k: &str| {
+        cfg.get(k)
+            .and_then(Value::as_str)
+            .map(str::to_string)
+            .filter(|x| !x.is_empty())
+    };
     let mut tratadas: Vec<&str> = Vec::new();
     if let Some(p) = s("input_dir") {
         campo!(a, "conversor.input_dir", esteira.colecao, PathBuf::from(p));
@@ -341,14 +443,38 @@ fn conversor(casa: &Path, a: &mut Alvo<'_>) {
     if cfg.contains_key("acoustid_api_key") {
         let k = s("acoustid_api_key").unwrap_or_default();
         if k.is_empty() {
-            a.rel.item(O, AREA, "conversor.acoustid_api_key", Estado::JaTinha, i18n::tr!("vazia"));
+            a.rel.item(
+                O,
+                AREA,
+                "conversor.acoustid_api_key",
+                Estado::JaTinha,
+                i18n::tr!("vazia"),
+            );
         } else if a.cred.acoustid.chave.is_empty() {
             a.cred.acoustid.chave = k;
-            a.rel.item(O, AREA, "conversor.acoustid_api_key", Estado::Importado, i18n::tr!("guardada nas credenciais (não aparece aqui)"));
+            a.rel.item(
+                O,
+                AREA,
+                "conversor.acoustid_api_key",
+                Estado::Importado,
+                i18n::tr!("guardada nas credenciais (não aparece aqui)"),
+            );
         } else if a.cred.acoustid.chave == k {
-            a.rel.item(O, AREA, "conversor.acoustid_api_key", Estado::JaTinha, i18n::tr!("a mesma (não mostrada)"));
+            a.rel.item(
+                O,
+                AREA,
+                "conversor.acoustid_api_key",
+                Estado::JaTinha,
+                i18n::tr!("a mesma (não mostrada)"),
+            );
         } else {
-            a.rel.item(O, AREA, "conversor.acoustid_api_key", Estado::JaTinha, i18n::tr!("o app novo já tem outra chave; ficou a dele"));
+            a.rel.item(
+                O,
+                AREA,
+                "conversor.acoustid_api_key",
+                Estado::JaTinha,
+                i18n::tr!("o app novo já tem outra chave; ficou a dele"),
+            );
         }
         tratadas.push("acoustid_api_key");
     }
@@ -365,8 +491,14 @@ fn conversor(casa: &Path, a: &mut Alvo<'_>) {
     }
     tratadas.push("bitrate");
     for (k, porque) in [
-        ("format", i18n::tr!("a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis")),
-        ("quality", i18n::tr!("a esteira usa a taxa (bitrate); outros ajustes pelos perfis")),
+        (
+            "format",
+            i18n::tr!("a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis"),
+        ),
+        (
+            "quality",
+            i18n::tr!("a esteira usa a taxa (bitrate); outros ajustes pelos perfis"),
+        ),
         ("workers", i18n::tr!("o app novo escolhe pelo número de núcleos")),
         ("threads", i18n::tr!("o app novo escolhe pelo número de núcleos")),
         ("ext", i18n::tr!("a extensão segue o formato")),
@@ -374,10 +506,19 @@ fn conversor(casa: &Path, a: &mut Alvo<'_>) {
         ("recursive", i18n::tr!("a esteira sempre lê as subpastas")),
         ("overwrite", i18n::tr!("a esteira só reconverte o que mudou")),
         ("tags", i18n::tr!("a esteira sempre copia as tags")),
-        ("art", i18n::tr!("a esteira sempre embute a capa (tamanho em hub.max_cover)")),
-        ("verbose", i18n::tr!("os logs do app novo têm nível em Configurações › Avançado")),
+        (
+            "art",
+            i18n::tr!("a esteira sempre embute a capa (tamanho em hub.max_cover)"),
+        ),
+        (
+            "verbose",
+            i18n::tr!("os logs do app novo têm nível em Configurações › Avançado"),
+        ),
         ("normalize", i18n::tr!("o ReplayGain vai nas tags; o player normaliza")),
-        ("target_lufs", i18n::tr!("o ReplayGain vai nas tags; o player normaliza")),
+        (
+            "target_lufs",
+            i18n::tr!("o ReplayGain vai nas tags; o player normaliza"),
+        ),
         ("update", i18n::tr!("a esteira só reconverte o que mudou")),
         ("folder_cover", i18n::tr!("a capa da pasta vem junto quando existe")),
         ("always_reencode", i18n::tr!("a esteira só reconverte o que mudou")),
@@ -397,7 +538,13 @@ fn conversor(casa: &Path, a: &mut Alvo<'_>) {
         }
     }
     for k in cfg.keys().filter(|k| !tratadas.contains(&k.as_str())) {
-        a.rel.item(O, AREA, format!("conversor.{k}"), Estado::Descartado, i18n::tr!("opção que o app novo não tem"));
+        a.rel.item(
+            O,
+            AREA,
+            format!("conversor.{k}"),
+            Estado::Descartado,
+            i18n::tr!("opção que o app novo não tem"),
+        );
     }
     if casa.join(".audio_converter_profiles.json").is_file() {
         a.rel.item(

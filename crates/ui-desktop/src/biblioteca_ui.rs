@@ -10,14 +10,18 @@ pub fn fixar_em(fixados: &mut Vec<String>, chave: &str, antes: Option<&str>) {
         return;
     }
     fixados.retain(|x| x != chave);
-    let onde = antes.and_then(|a| fixados.iter().position(|x| x == a)).unwrap_or(fixados.len());
+    let onde = antes
+        .and_then(|a| fixados.iter().position(|x| x == a))
+        .unwrap_or(fixados.len());
     fixados.insert(onde, chave.to_owned());
 }
 
 impl Casca {
     pub fn fixar_em(&mut self, chave: &str, antes: Option<&str>) {
         let novo = !self.motor.config().interface.fixados.iter().any(|x| x == chave);
-        let _ = self.motor.mudar_config(|c| fixar_em(&mut c.interface.fixados, chave, antes));
+        let _ = self
+            .motor
+            .mudar_config(|c| fixar_em(&mut c.interface.fixados, chave, antes));
         if novo {
             self.avisar(tr!("Fixado na Biblioteca"), false);
         }

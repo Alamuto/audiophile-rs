@@ -316,7 +316,10 @@ fn carregar() -> (Tokens, Option<String>) {
             Ok(t) => (t, None),
             Err(e) => (
                 padrao(),
-                Some(trf!("O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.", e = e)),
+                Some(trf!(
+                    "O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.",
+                    e = e
+                )),
             ),
         },
     };

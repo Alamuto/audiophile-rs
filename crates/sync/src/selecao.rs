@@ -83,7 +83,11 @@ impl Selecao {
 
     /// Nada escolhido: o aparelho não recebe nada.
     pub fn vazia(&self) -> bool {
-        !self.tudo && self.artistas.is_empty() && self.albuns.is_empty() && self.playlists.is_empty() && self.mais_tocadas == 0
+        !self.tudo
+            && self.artistas.is_empty()
+            && self.albuns.is_empty()
+            && self.playlists.is_empty()
+            && self.mais_tocadas == 0
     }
 }
 
@@ -140,25 +144,26 @@ pub fn escolher(albuns: &[(String, u64)], s: &Selecao, cx: &Contexto) -> Escolha
     let mut fora_por_limpeza = 0;
     for (pasta, bytes) in albuns {
         let p = pasta.to_lowercase();
-        let prioridade = if albuns_sel.contains(&p) || artistas.contains(&artista_de(pasta)) || de_playlists.contains(&p) {
-            0
-        } else if mais.contains(pasta.as_str()) {
-            1
-        } else if s.tudo {
-            // a limpeza só tira o que veio por "tudo", está no aparelho há mais que o prazo e não tocou
-            // nele desde então
-            if let Some(lim) = limite_limpeza {
-                let chegou = cx.chegou.get(pasta).copied();
-                let tocou = cx.ultima_no_aparelho.get(pasta).copied().unwrap_or(0);
-                if chegou.is_some_and(|c| c < lim) && tocou < lim {
-                    fora_por_limpeza += 1;
-                    continue;
+        let prioridade =
+            if albuns_sel.contains(&p) || artistas.contains(&artista_de(pasta)) || de_playlists.contains(&p) {
+                0
+            } else if mais.contains(pasta.as_str()) {
+                1
+            } else if s.tudo {
+                // a limpeza só tira o que veio por "tudo", está no aparelho há mais que o prazo e não tocou
+                // nele desde então
+                if let Some(lim) = limite_limpeza {
+                    let chegou = cx.chegou.get(pasta).copied();
+                    let tocou = cx.ultima_no_aparelho.get(pasta).copied().unwrap_or(0);
+                    if chegou.is_some_and(|c| c < lim) && tocou < lim {
+                        fora_por_limpeza += 1;
+                        continue;
+                    }
                 }
-            }
-            2
-        } else {
-            continue;
-        };
+                2
+            } else {
+                continue;
+            };
         candidatos.push((prioridade, pasta, *bytes));
     }
     candidatos.sort_by(|a, b| a.0.cmp(&b.0).then(vezes(b.1).cmp(&vezes(a.1))).then(a.1.cmp(b.1)));
@@ -247,7 +252,12 @@ mod testes {
         let e = escolher(&albuns(), &s, &cx);
         assert_eq!(
             vao(&e),
-            ["Massive Attack/Blue Lines", "Massive Attack/Mezzanine", "Portishead/Dummy", "Tim Maia/Racional"]
+            [
+                "Massive Attack/Blue Lines",
+                "Massive Attack/Mezzanine",
+                "Portishead/Dummy",
+                "Tim Maia/Racional"
+            ]
         );
         let s = Selecao {
             tudo: false,
@@ -278,7 +288,11 @@ mod testes {
         let e = escolher(&albuns(), &s, &cx);
         assert_eq!(
             vao(&e),
-            ["Clube da Esquina/Clube da Esquina 2", "Massive Attack/Blue Lines", "Tim Maia/Racional"]
+            [
+                "Clube da Esquina/Clube da Esquina 2",
+                "Massive Attack/Blue Lines",
+                "Tim Maia/Racional"
+            ]
         );
         assert_eq!(e.fora_por_espaco, 2);
     }
@@ -301,7 +315,10 @@ mod testes {
             ..Default::default()
         };
         let e = escolher(&albuns(), &s, &cx);
-        assert_eq!(vao(&e), ["Massive Attack/Mezzanine", "Portishead/Dummy", "Tim Maia/Racional"]);
+        assert_eq!(
+            vao(&e),
+            ["Massive Attack/Mezzanine", "Portishead/Dummy", "Tim Maia/Racional"]
+        );
         assert_eq!(e.fora_por_limpeza, 2);
         // desligada: nada sai
         let e = escolher(&albuns(), &Selecao::default(), &cx);

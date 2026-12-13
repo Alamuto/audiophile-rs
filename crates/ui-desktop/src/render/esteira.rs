@@ -87,8 +87,10 @@ impl Casca {
             let (titulo, texto) = if sem_colecao {
                 (
                     tr!("A esteira ainda não tem coleção"),
-                    tr!("Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
-                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar."),
+                    tr!(
+                        "Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
+                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar."
+                    ),
                 )
             } else {
                 (
@@ -150,7 +152,10 @@ impl Casca {
         } else {
             let mut partes = Vec::new();
             if andando > 0 {
-                partes.push(trf!("{a0} andando", a0 = plural(andando, tr!("pedido"), tr!("pedidos"))));
+                partes.push(trf!(
+                    "{a0} andando",
+                    a0 = plural(andando, tr!("pedido"), tr!("pedidos"))
+                ));
             }
             if esperando > 0 {
                 partes.push(trf!("{esperando} esperando você", esperando = esperando));
@@ -250,8 +255,11 @@ impl Casca {
                 .items_center()
                 .gap(px(12.0))
                 .child(ico("circle-alert", 18.0, hsla(AMBAR)))
-                .child(tipo(div(), t().tipo.callout).flex_1().child(trf!("{a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular \
-                             (vão para a lixeira por 30 dias).", a0 = plural(r.retidos, tr!("arquivo"), tr!("arquivos")))))
+                .child(tipo(div(), t().tipo.callout).flex_1().child(trf!(
+                    "{a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular \
+                             (vão para a lixeira por 30 dias).",
+                    a0 = plural(r.retidos, tr!("arquivo"), tr!("arquivos"))
+                )))
                 .child(confirmar),
         )
     }
@@ -365,9 +373,18 @@ impl Casca {
                     tr!("Nada andando"),
                     tr!("Baixe um álbum na tela Soulseek: ele entra aqui ao terminar."),
                 ),
-                Filtro::Esperando => (tr!("Nada esperando você"), tr!("Escolhas, quarentenas e erros aparecem aqui.")),
-                Filtro::Prontos => (tr!("Nada pronto ainda"), tr!("O que passa por toda a esteira aparece aqui.")),
-                Filtro::Todos => (tr!("Nada ainda"), tr!("Baixe um álbum na tela Soulseek, ou peça pelo celular.")),
+                Filtro::Esperando => (
+                    tr!("Nada esperando você"),
+                    tr!("Escolhas, quarentenas e erros aparecem aqui."),
+                ),
+                Filtro::Prontos => (
+                    tr!("Nada pronto ainda"),
+                    tr!("O que passa por toda a esteira aparece aqui."),
+                ),
+                Filtro::Todos => (
+                    tr!("Nada ainda"),
+                    tr!("Baixe um álbum na tela Soulseek, ou peça pelo celular."),
+                ),
             };
             return lista.child(
                 div()
@@ -909,7 +926,10 @@ impl Casca {
                 linhas.push((
                     "circle-x",
                     hsla(VERMELHO),
-                    trf!("Integridade: {a0} com defeito", a0 = plural(ruins, tr!("arquivo"), tr!("arquivos"))),
+                    trf!(
+                        "Integridade: {a0} com defeito",
+                        a0 = plural(ruins, tr!("arquivo"), tr!("arquivos"))
+                    ),
                 ));
             } else {
                 linhas.push((
@@ -1025,7 +1045,11 @@ impl Casca {
                 );
             }
         }
-        Some(div().child(Self::secao_esteira(tr!("Laudo"), "shield", v)).child(cartao))
+        Some(
+            div()
+                .child(Self::secao_esteira(tr!("Laudo"), "shield", v))
+                .child(cartao),
+        )
     }
 
     fn revisao_pedido(
@@ -1049,67 +1073,65 @@ impl Casca {
             for l in r.descrever() {
                 linhas = linhas.child(tipo(div(), t().tipo.caption).text_color(v.fraco()).truncate().child(l));
             }
-            lista = lista.child(
-                div()
-                    .id(("est_r", i))
-                    .p(px(10.0))
-                    .rounded(px(t().raio.medium))
-                    .cursor_pointer()
-                    .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.05 * h)))
-                    .border_1()
-                    .border_color(hsla(com_alfa(v.p.outline, 0.6)))
-                    .flex()
-                    .items_start()
-                    .gap(px(10.0))
-                    .child(
-                        div()
-                            .mt(px(2.0))
-                            .size(px(18.0))
-                            .flex_none()
-                            .rounded(px(5.0))
-                            .border_1()
-                            .border_color(if marcada { v.ac() } else { v.borda() })
-                            .bg(if marcada { v.ac() } else { hsla(v.p.surface) })
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .when(marcada, |d| d.child(ico("check", 12.0, hsla(v.sobre_ui)))),
-                    )
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .flex()
-                            .flex_col()
-                            .gap(px(4.0))
-                            .child(
-                                div()
-                                    .flex()
-                                    .justify_between()
-                                    .gap(px(8.0))
-                                    .child(
-                                        tipo(div(), t().tipo.callout)
-                                            .truncate()
-                                            .font_weight(peso(600.0))
-                                            .child(nome),
-                                    )
-                                    .child(
-                                        tipo(div(), t().tipo.micro)
-                                            .flex_none()
-                                            .text_color(v.tenue())
-                                            .child(trf!("{a0_f}% de certeza", a0_f = format!("{:.0}", r.confianca * 100.0))),
-                                    ),
-                            )
-                            .child(linhas),
-                    )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
-                        me.executar(&Acao::Esteira(AcaoEsteira::MarcarRevisao(i)), w, cx)
-                    })),
-            );
+            lista =
+                lista.child(
+                    div()
+                        .id(("est_r", i))
+                        .p(px(10.0))
+                        .rounded(px(t().raio.medium))
+                        .cursor_pointer()
+                        .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.05 * h)))
+                        .border_1()
+                        .border_color(hsla(com_alfa(v.p.outline, 0.6)))
+                        .flex()
+                        .items_start()
+                        .gap(px(10.0))
+                        .child(
+                            div()
+                                .mt(px(2.0))
+                                .size(px(18.0))
+                                .flex_none()
+                                .rounded(px(5.0))
+                                .border_1()
+                                .border_color(if marcada { v.ac() } else { v.borda() })
+                                .bg(if marcada { v.ac() } else { hsla(v.p.surface) })
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .when(marcada, |d| d.child(ico("check", 12.0, hsla(v.sobre_ui)))),
+                        )
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .flex()
+                                .flex_col()
+                                .gap(px(4.0))
+                                .child(
+                                    div()
+                                        .flex()
+                                        .justify_between()
+                                        .gap(px(8.0))
+                                        .child(
+                                            tipo(div(), t().tipo.callout)
+                                                .truncate()
+                                                .font_weight(peso(600.0))
+                                                .child(nome),
+                                        )
+                                        .child(tipo(div(), t().tipo.micro).flex_none().text_color(v.tenue()).child(
+                                            trf!("{a0_f}% de certeza", a0_f = format!("{:.0}", r.confianca * 100.0)),
+                                        )),
+                                )
+                                .child(linhas),
+                        )
+                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                            me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                            cx.notify();
+                        }))
+                        .on_click(cx.listener(move |me, _, w, cx| {
+                            me.executar(&Acao::Esteira(AcaoEsteira::MarcarRevisao(i)), w, cx)
+                        })),
+                );
         }
         let n = self.esteira.marcadas.len();
         let gravar = self.botao(
@@ -1145,7 +1167,9 @@ impl Casca {
                 tipo(div(), t().tipo.caption)
                     .pb(px(8.0))
                     .text_color(v.fraco())
-                    .child(tr!("A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo.")),
+                    .child(tr!(
+                        "A correspondência ficou abaixo de 80%: nada foi gravado. Marque o que está certo."
+                    )),
             )
             .child(lista)
             .child(div().pt(px(10.0)).flex().gap(px(8.0)).child(gravar).child(descartar))

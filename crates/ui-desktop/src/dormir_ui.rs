@@ -54,11 +54,25 @@ impl Casca {
     pub fn itens_dormir(&self) -> Vec<ItemSuspenso> {
         let mut v: Vec<ItemSuspenso> = MINUTOS
             .iter()
-            .map(|&m| ItemSuspenso::novo("timer", trf!("{m} minutos", m = m), Acao::Dormir(EscolhaDormir::Minutos(m))))
+            .map(|&m| {
+                ItemSuspenso::novo(
+                    "timer",
+                    trf!("{m} minutos", m = m),
+                    Acao::Dormir(EscolhaDormir::Minutos(m)),
+                )
+            })
             .collect();
-        v.push(ItemSuspenso::novo("music", tr!("No fim da faixa"), Acao::Dormir(EscolhaDormir::FimDaFaixa)));
+        v.push(ItemSuspenso::novo(
+            "music",
+            tr!("No fim da faixa"),
+            Acao::Dormir(EscolhaDormir::FimDaFaixa),
+        ));
         if self.dormir.is_some() {
-            v.push(ItemSuspenso::novo("x", tr!("Desligar o timer"), Acao::Dormir(EscolhaDormir::Desligar)));
+            v.push(ItemSuspenso::novo(
+                "x",
+                tr!("Desligar o timer"),
+                Acao::Dormir(EscolhaDormir::Desligar),
+            ));
         }
         v
     }
@@ -111,14 +125,23 @@ mod testes {
         let t0 = Instant::now();
         let d = Dormir::Em(t0 + Duration::from_secs(60));
         assert!(!hora_de_pausar(d, t0, Some(1), 0.0, Some(200.0)));
-        assert!(hora_de_pausar(d, t0 + Duration::from_secs(61), Some(1), 0.0, Some(200.0)));
+        assert!(hora_de_pausar(
+            d,
+            t0 + Duration::from_secs(61),
+            Some(1),
+            0.0,
+            Some(200.0)
+        ));
         let f = Dormir::FimDaFaixa(7);
         assert!(!hora_de_pausar(f, t0, Some(7), 100.0, Some(200.0)));
         assert!(hora_de_pausar(f, t0, Some(7), 199.5, Some(200.0)));
         // pulou para outra faixa: pausa
         assert!(hora_de_pausar(f, t0, Some(8), 1.0, Some(200.0)));
         assert_eq!(rotulo(Some(f), t0).as_deref(), Some("no fim da faixa"));
-        assert_eq!(rotulo(Some(Dormir::Em(t0 + Duration::from_secs(90))), t0).as_deref(), Some("2 min"));
+        assert_eq!(
+            rotulo(Some(Dormir::Em(t0 + Duration::from_secs(90))), t0).as_deref(),
+            Some("2 min")
+        );
         assert_eq!(rotulo(None, t0), None);
     }
 }

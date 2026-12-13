@@ -27,32 +27,33 @@
 extern crate i18n;
 
 mod abas;
-mod app;
 mod aparelhos_ui;
-mod barra_ui;
+mod app;
 mod assets;
+mod barra_ui;
+mod biblioteca_ui;
+mod buscar_ui;
 mod capa;
 mod capas_lru;
-mod config_ui;
 mod conferir_ui;
-mod historia_ui;
+mod config_ui;
 mod cor;
-mod buscar_ui;
 mod descobrir_ui;
-mod paginas_ui;
+mod dormir_ui;
 mod esteira_ui;
 mod fila_ui;
-mod dormir_ui;
-mod biblioteca_ui;
-mod inicio_ui;
+mod historia_ui;
 mod ilhas;
+mod inicio_ui;
 mod instalar_ui;
+mod instancia;
 mod integracao;
 mod layout;
 mod listas;
 mod mini;
 mod mola;
 mod pacote;
+mod paginas_ui;
 mod render;
 mod servicos_ui;
 mod sessao;
@@ -60,7 +61,6 @@ mod sistema;
 mod slsk_cfg;
 mod slsk_ui;
 mod social_ui;
-mod instancia;
 mod sons;
 mod tokens;
 mod zoom;
@@ -99,7 +99,12 @@ fn main() {
         atalho: arg("--atalho").map(Into::into),
     });
     if tem("--instalar") || tem("--desinstalar") || arg("--desinstalar-fim").is_some() {
-        i18n::definir(&engine::config::Config::ler(&locais.config).unwrap_or_default().interface.idioma);
+        i18n::definir(
+            &engine::config::Config::ler(&locais.config)
+                .unwrap_or_default()
+                .interface
+                .idioma,
+        );
         let pid = arg("--esperar").and_then(|p| p.parse::<u32>().ok());
         if let Some(d) = arg("--desinstalar-fim") {
             instalar_ui::rodar_desinstalar_fim(std::path::Path::new(&d), pid);
@@ -107,7 +112,9 @@ fn main() {
         if tem("--desinstalar") {
             instalar_ui::rodar_desinstalar();
         }
-        let repassar: Vec<String> = arg("--portatil").map(|p| vec!["--portatil".into(), p]).unwrap_or_default();
+        let repassar: Vec<String> = arg("--portatil")
+            .map(|p| vec!["--portatil".into(), p])
+            .unwrap_or_default();
         instalar_ui::rodar_instalar(pid, &repassar);
     }
     let instalado = tem("--instalado");
@@ -134,7 +141,10 @@ fn main() {
     // para ela e abrir o app de novo traz a janela; esta cópia fecha. Quem espera a outra fechar (migração,
     // atualização) não entra nisso.
     let solto = std::env::args().skip(1).find(|x| {
-        !x.starts_with("--") && { let p = std::path::Path::new(x); p.is_file() && core_library::tags::e_audio(p) }
+        !x.starts_with("--") && {
+            let p = std::path::Path::new(x);
+            p.is_file() && core_library::tags::e_audio(p)
+        }
     });
     if migrou.is_none() && !instalado && arg("--esperar").is_none() {
         let pedido = match &solto {
@@ -182,9 +192,18 @@ fn main() {
     let menu_ctx = tem("--menu-ctx");
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
     let abrir = arg("--abrir")
-        .or_else(|| migrou.as_ref().map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1)))
         .or_else(|| {
-            instalado.then(|| config_ui::Secao::TODAS.iter().position(|s| *s == config_ui::Secao::Sistema).map(|i| format!("config:{i}")))?
+            migrou
+                .as_ref()
+                .map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1))
+        })
+        .or_else(|| {
+            instalado.then(|| {
+                config_ui::Secao::TODAS
+                    .iter()
+                    .position(|s| *s == config_ui::Secao::Sistema)
+                    .map(|i| format!("config:{i}"))
+            })?
         });
     let arquivo = arg("--arquivo").or(solto.filter(|_| de_fora.is_none()));
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
@@ -287,10 +306,17 @@ fn main() {
                     }
                     // R8.8: o aviso depois de instalar ou atualizar; senão, procura versão nova ao abrir
                     if instalado {
-                        let onde = std::env::current_exe().ok().and_then(|e| e.parent().map(|p| p.display().to_string())).unwrap_or_default();
+                        let onde = std::env::current_exe()
+                            .ok()
+                            .and_then(|e| e.parent().map(|p| p.display().to_string()))
+                            .unwrap_or_default();
                         me.avisar(
                             match &instalado_de {
-                                Some(de) if de != engine::atualizacoes::VERSAO => trf!("Atualizado da {de} para a {v}", de = de, v = engine::atualizacoes::VERSAO),
+                                Some(de) if de != engine::atualizacoes::VERSAO => trf!(
+                                    "Atualizado da {de} para a {v}",
+                                    de = de,
+                                    v = engine::atualizacoes::VERSAO
+                                ),
                                 _ => trf!("Instalado em {onde}", onde = onde),
                             },
                             false,
@@ -345,7 +371,8 @@ fn migrar(locais: &engine::Locais, cmd: &str) -> String {
             let exe = std::env::current_exe().unwrap_or_default();
             migracao::trocar(locais, &o, &exe, &mut migracao::troca::RegistroWindows, false).map(|r| r.texto())
         }
-        "desfazer" => migracao::desfazer(locais, None).map(|p| i18n::trf!("Perfil devolvido ao ponto de volta ({p}).", p = p.display())),
+        "desfazer" => migracao::desfazer(locais, None)
+            .map(|p| i18n::trf!("Perfil devolvido ao ponto de volta ({p}).", p = p.display())),
         _ => Ok(String::new()),
     };
     let texto = r.unwrap_or_else(|e| i18n::trf!("Não deu: {e}", e = e));

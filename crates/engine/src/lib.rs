@@ -320,7 +320,11 @@ impl Motor {
     /// Revê todas as pastas da coleção. Bloqueia; chame de uma thread de trabalho.
     pub fn indexar(&self) -> Res<Vec<(PathBuf, Relatorio)>> {
         let op = self.opcoes();
-        let _so_uma = self.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self
+            .0
+            .varrendo
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let mut b = self.banco_da_varredura()?;
         let mut res = Vec::new();
         for (id, raiz) in self.acertar_pastas(&mut b)? {
@@ -334,7 +338,11 @@ impl Motor {
     /// retorno.
     pub fn observar(&self) -> Res<Observador> {
         let raizes = {
-            let _so_uma = self.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            let _so_uma = self
+                .0
+                .varrendo
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             self.acertar_pastas(&mut self.banco_da_varredura()?)?
         };
         let caminhos: Vec<PathBuf> = raizes.iter().map(|(_, p)| p.clone()).filter(|p| p.is_dir()).collect();

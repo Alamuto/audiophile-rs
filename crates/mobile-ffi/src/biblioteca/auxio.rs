@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use core_store::migracao::UsoImportado;
 use serde_json::Value;
 
-use super::{agora_s, falhou, Biblioteca, ErroBiblioteca};
+use super::{Biblioteca, ErroBiblioteca, agora_s, falhou};
 
 const ORIGEM: &str = "auxio";
 
@@ -47,7 +47,12 @@ pub struct ImportacaoAuxio {
 }
 
 fn item(estado: &str, area: &str, nome: impl Into<String>, detalhe: impl Into<String>) -> ItemImportado {
-    ItemImportado { estado: estado.into(), area: area.into(), nome: nome.into(), detalhe: detalhe.into() }
+    ItemImportado {
+        estado: estado.into(),
+        area: area.into(),
+        nome: nome.into(),
+        detalhe: detalhe.into(),
+    }
 }
 
 fn ponto(dados: &Path) -> PathBuf {
@@ -80,14 +85,20 @@ impl Biblioteca {
     /// Lê o backup e, se `simular` for falso, junta as estatísticas (uma vez só) e cria as playlists que
     /// ainda não existem. Antes de gravar, guarda uma cópia do banco para `desfazer_importacao_auxio`.
     pub fn importar_backup_auxio(&self, texto: String, simular: bool) -> Result<ImportacaoAuxio, ErroBiblioteca> {
-        let raiz: Value = serde_json::from_str(&texto).map_err(|_| falhou(i18n::tr!("Não é um backup do Auxio Plus")))?;
+        let raiz: Value =
+            serde_json::from_str(&texto).map_err(|_| falhou(i18n::tr!("Não é um backup do Auxio Plus")))?;
         if raiz.get("format").and_then(Value::as_str) != Some("auxio-plus-backup") {
             return Err(falhou(i18n::tr!("Não é um backup do Auxio Plus")));
         }
         let mut itens = Vec::new();
         let versao_backup = raiz.get("version").and_then(Value::as_i64).unwrap_or(0);
         if versao_backup > 1 {
-            itens.push(item("falhou", "backup", format!("v{versao_backup}"), i18n::tr!("versão mais nova que a conhecida; o que for reconhecido entra")));
+            itens.push(item(
+                "falhou",
+                "backup",
+                format!("v{versao_backup}"),
+                i18n::tr!("versão mais nova que a conhecida; o que for reconhecido entra"),
+            ));
         }
 
         let configuracoes: Vec<ConfigAuxio> = raiz
@@ -115,18 +126,35 @@ impl Biblioteca {
         let achar = |u: &str| uids.get(u).cloned();
 
         // Estatísticas
-        let ja = self.banco.lock().unwrap().migracao_feita(ORIGEM, "uso").map_err(falhou)?;
+        let ja = self
+            .banco
+            .lock()
+            .unwrap()
+            .migracao_feita(ORIGEM, "uso")
+            .map_err(falhou)?;
         let mut usos = Vec::new();
         let mut nao_achadas = 0u32;
         for s in raiz.get("stats").and_then(Value::as_array).into_iter().flatten() {
-            let Some(uid) = s.get("uid").and_then(Value::as_str) else { continue };
+            let Some(uid) = s.get("uid").and_then(Value::as_str) else {
+                continue;
+            };
             let tocadas = s.get("playCount").and_then(Value::as_u64).unwrap_or(0) as u32;
             let ultima = s.get("lastPlayedMs").and_then(Value::as_i64).unwrap_or(0) / 1000;
             match achar(uid) {
-                Some(caminho) => usos.push(UsoImportado { caminho, tocadas, tocada_em: ultima, ..Default::default() }),
+                Some(caminho) => usos.push(UsoImportado {
+                    caminho,
+                    tocadas,
+                    tocada_em: ultima,
+                    ..Default::default()
+                }),
                 None => {
                     nao_achadas += 1;
-                    itens.push(item("descartado", "estatisticas", uid, i18n::trf!("{n} tocadas; a música não está neste celular", n = tocadas)));
+                    itens.push(item(
+                        "descartado",
+                        "estatisticas",
+                        uid,
+                        i18n::trf!("{n} tocadas; a música não está neste celular", n = tocadas),
+                    ));
                 }
             }
         }
@@ -134,37 +162,77 @@ impl Biblioteca {
         let mut ja_importado_em = None;
         if let Some(f) = &ja {
             ja_importado_em = Some(f.quando);
-            itens.push(item("ja_tinha", "estatisticas", i18n::trf!("{n} faixas", n = achadas), i18n::tr!("já trazidas antes; não somam de novo")));
+            itens.push(item(
+                "ja_tinha",
+                "estatisticas",
+                i18n::trf!("{n} faixas", n = achadas),
+                i18n::tr!("já trazidas antes; não somam de novo"),
+            ));
         } else if !usos.is_empty() {
             let nome = i18n::trf!("{n} faixas", n = achadas);
             if simular {
-                itens.push(item("juntado", "estatisticas", nome, i18n::tr!("tocadas somadas às daqui, última vez a mais recente")));
+                itens.push(item(
+                    "juntado",
+                    "estatisticas",
+                    nome,
+                    i18n::tr!("tocadas somadas às daqui, última vez a mais recente"),
+                ));
             } else {
                 self.guardar_ponto()?;
                 let mut b = self.banco.lock().unwrap();
                 let r = b.juntar_uso(&usos).map_err(falhou)?;
-                b.marcar_migracao(ORIGEM, "uso", agora_s(), &format!("{} faixas", r.com_uso)).map_err(falhou)?;
-                itens.push(item("juntado", "estatisticas", nome, i18n::trf!("{n} mudaram", n = r.mudaram)));
+                b.marcar_migracao(ORIGEM, "uso", agora_s(), &format!("{} faixas", r.com_uso))
+                    .map_err(falhou)?;
+                itens.push(item(
+                    "juntado",
+                    "estatisticas",
+                    nome,
+                    i18n::trf!("{n} mudaram", n = r.mudaram),
+                ));
             }
         }
 
         // Playlists
-        let existentes: HashSet<String> = self.banco.lock().unwrap().playlists().map_err(falhou)?.into_iter().map(|p| p.nome.to_lowercase()).collect();
+        let existentes: HashSet<String> = self
+            .banco
+            .lock()
+            .unwrap()
+            .playlists()
+            .map_err(falhou)?
+            .into_iter()
+            .map(|p| p.nome.to_lowercase())
+            .collect();
         let mut playlists_novas = 0;
         for p in raiz.get("playlists").and_then(Value::as_array).into_iter().flatten() {
             let nome = p.get("name").and_then(Value::as_str).unwrap_or("").trim().to_string();
             if nome.is_empty() {
                 continue;
             }
-            let musicas: Vec<&str> = p.get("songs").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).collect();
+            let musicas: Vec<&str> = p
+                .get("songs")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .collect();
             let caminhos: Vec<String> = musicas.iter().filter_map(|u| achar(u)).collect();
             let faltam = musicas.len() - caminhos.len();
             if existentes.contains(&nome.to_lowercase()) {
-                itens.push(item("ja_tinha", "playlists", &nome, i18n::tr!("já existe uma com esse nome")));
+                itens.push(item(
+                    "ja_tinha",
+                    "playlists",
+                    &nome,
+                    i18n::tr!("já existe uma com esse nome"),
+                ));
                 continue;
             }
             let detalhe = if faltam > 0 {
-                i18n::trf!("{n} de {total} músicas; {f} não estão neste celular", n = caminhos.len(), total = musicas.len(), f = faltam)
+                i18n::trf!(
+                    "{n} de {total} músicas; {f} não estão neste celular",
+                    n = caminhos.len(),
+                    total = musicas.len(),
+                    f = faltam
+                )
             } else {
                 i18n::trf!("{n} músicas", n = caminhos.len())
             };
@@ -243,7 +311,7 @@ impl Biblioteca {
 mod testes {
     use std::sync::Arc;
 
-    use super::super::{abrir_biblioteca, FaseVarredura, OuvinteVarredura};
+    use super::super::{FaseVarredura, OuvinteVarredura, abrir_biblioteca};
     use super::*;
 
     struct Mudo;
@@ -290,7 +358,12 @@ mod testes {
         std::fs::write(&a, wav()).unwrap();
         std::fs::write(&b, wav()).unwrap();
         let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
-        bib.varrer(vec![base.join("Music").to_string_lossy().into_owned()], false, Arc::new(Mudo)).unwrap();
+        bib.varrer(
+            vec![base.join("Music").to_string_lossy().into_owned()],
+            false,
+            Arc::new(Mudo),
+        )
+        .unwrap();
         let ca = a.to_string_lossy().into_owned();
         bib.tocou(ca.clone(), 1000).unwrap();
 
@@ -316,7 +389,15 @@ mod testes {
 
         let r = bib.importar_backup_auxio(backup.clone(), false).unwrap();
         assert!(r.ja_importado_em.is_none());
-        let tocadas = |bib: &Biblioteca| bib.colecao().unwrap().faixas.iter().find(|f| f.caminho == ca).unwrap().tocadas;
+        let tocadas = |bib: &Biblioteca| {
+            bib.colecao()
+                .unwrap()
+                .faixas
+                .iter()
+                .find(|f| f.caminho == ca)
+                .unwrap()
+                .tocadas
+        };
         assert_eq!(tocadas(&bib), 6, "1 daqui + 5 do Auxio");
         let pl = bib.playlists().unwrap();
         assert_eq!(pl.len(), 1);

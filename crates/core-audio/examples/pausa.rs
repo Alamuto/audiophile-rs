@@ -12,8 +12,14 @@ fn main() {
     std::thread::sleep(Duration::from_secs(3));
     println!("{:5.2}s tocando  pos {:.2}", t0.elapsed().as_secs_f64(), pos(&p));
     p.pausar();
-    for _ in 0..espera * 2 { std::thread::sleep(Duration::from_millis(500)); println!("{:5.2}s pausado  pos {:.2}", t0.elapsed().as_secs_f64(), pos(&p)); }
+    for _ in 0..espera * 2 {
+        std::thread::sleep(Duration::from_millis(500));
+        println!("{:5.2}s pausado  pos {:.2}", t0.elapsed().as_secs_f64(), pos(&p));
+    }
     p.tocar();
-    for _ in 0..12 { std::thread::sleep(Duration::from_millis(50)); println!("{:5.2}s retomado pos {:.2}", t0.elapsed().as_secs_f64(), pos(&p)); }
+    for _ in 0..12 {
+        std::thread::sleep(Duration::from_millis(50));
+        println!("{:5.2}s retomado pos {:.2}", t0.elapsed().as_secs_f64(), pos(&p));
+    }
     p.parar();
 }

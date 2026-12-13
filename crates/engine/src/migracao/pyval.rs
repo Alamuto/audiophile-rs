@@ -7,7 +7,10 @@ use serde_json::{Map, Number, Value};
 
 /// O valor como o Nicotine+ entenderia.
 pub fn ler(s: &str) -> Value {
-    let mut p = Leitor { c: s.trim().chars().collect(), i: 0 };
+    let mut p = Leitor {
+        c: s.trim().chars().collect(),
+        i: 0,
+    };
     match p.valor() {
         Some(v) if p.fim() => v,
         _ => Value::String(s.trim().to_string()),
@@ -194,9 +197,18 @@ mod testes {
     #[test]
     fn literais_do_python() {
         assert_eq!(ler("('server.slsknet.org', 2242)"), json!(["server.slsknet.org", 2242]));
-        assert_eq!(ler("[('complete', 'D:\\\\music\\\\complete')]"), json!([["complete", "D:\\music\\complete"]]));
-        assert_eq!(ler("{'teh ': 'the ', \"youre\": \"you're\"}"), json!({"teh ": "the ", "youre": "you're"}));
-        assert_eq!(ler("[['*.exe', True], ['x', False]]"), json!([["*.exe", true], ["x", false]]));
+        assert_eq!(
+            ler("[('complete', 'D:\\\\music\\\\complete')]"),
+            json!([["complete", "D:\\music\\complete"]])
+        );
+        assert_eq!(
+            ler("{'teh ': 'the ', \"youre\": \"you're\"}"),
+            json!({"teh ": "the ", "youre": "you're"})
+        );
+        assert_eq!(
+            ler("[['*.exe', True], ['x', False]]"),
+            json!([["*.exe", true], ["x", false]])
+        );
         assert_eq!(ler("''"), json!(""));
         assert_eq!(ler("None"), json!(null));
         assert_eq!(ler("-1"), json!(-1));
@@ -204,9 +216,15 @@ mod testes {
         assert_eq!(ler("{}"), json!({}));
         assert_eq!(ler("'caf\\xe9 \\u2665'"), json!("café ♥"));
         // o que não é literal fica cru
-        assert_eq!(ler("${NICOTINE_DATA_HOME}\\incomplete"), json!("${NICOTINE_DATA_HOME}\\incomplete"));
+        assert_eq!(
+            ler("${NICOTINE_DATA_HOME}\\incomplete"),
+            json!("${NICOTINE_DATA_HOME}\\incomplete")
+        );
         assert_eq!(ler("D:\\music\\complete\\flacs"), json!("D:\\music\\complete\\flacs"));
-        assert_eq!(ler("Banned, don't bother retrying"), json!("Banned, don't bother retrying"));
+        assert_eq!(
+            ler("Banned, don't bother retrying"),
+            json!("Banned, don't bother retrying")
+        );
         assert_eq!(ler("%X"), json!("%X"));
         assert_eq!(ler(""), json!(""));
     }

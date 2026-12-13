@@ -36,7 +36,13 @@ impl Hub for PcFalso {
                     },
                     i64::MAX / 2,
                 );
-                let mut m = manifesto::montar(albuns, extras, adiados, |_, _| true, |a| manifesto::hash_arquivo(&a.abs).ok());
+                let mut m = manifesto::montar(
+                    albuns,
+                    extras,
+                    adiados,
+                    |_, _| true,
+                    |a| manifesto::hash_arquivo(&a.abs).ok(),
+                );
                 // o PC de verdade lê artista e álbum das tags; aqui, da pasta "Artista/Álbum"
                 for al in &mut m.albuns {
                     if let Some((ar, nome)) = al.pasta.split_once('/') {
@@ -76,7 +82,9 @@ fn escrever(p: &Path, b: &[u8]) {
 
 /// Bytes de áudio falsos, grandes o bastante para vários pedaços.
 fn audio(semente: u8, n: usize) -> Vec<u8> {
-    (0..n).map(|i| (i as u8).wrapping_mul(31).wrapping_add(semente)).collect()
+    (0..n)
+        .map(|i| (i as u8).wrapping_mul(31).wrapping_add(semente))
+        .collect()
 }
 
 struct Cena {
@@ -91,12 +99,21 @@ async fn cena(nome: &str) -> Cena {
     let dir = std::env::temp_dir().join(format!("sincronizar-{nome}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let prontos = dir.join("prontos");
-    escrever(&prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(1, 700_000));
-    escrever(&prontos.join("Massive Attack/Mezzanine/02 Risingson.opus"), &audio(2, 300_000));
+    escrever(
+        &prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &audio(1, 700_000),
+    );
+    escrever(
+        &prontos.join("Massive Attack/Mezzanine/02 Risingson.opus"),
+        &audio(2, 300_000),
+    );
     escrever(&prontos.join("Massive Attack/Mezzanine/cover.jpg"), b"jpg");
     escrever(&prontos.join("Portishead/Dummy/01 Mysterons.opus"), &audio(3, 200_000));
     escrever(&prontos.join(".audiofilo/biblioteca.json"), b"{\"v\":1}");
-    escrever(&prontos.join("Playlists/Estrada.m3u8"), b"#EXTM3U\nPortishead/Dummy/01 Mysterons.opus\n");
+    escrever(
+        &prontos.join("Playlists/Estrada.m3u8"),
+        b"#EXTM3U\nPortishead/Dummy/01 Mysterons.opus\n",
+    );
     let hub = Arc::new(PcFalso {
         prontos,
         servidos: Default::default(),
@@ -122,7 +139,13 @@ async fn cena(nome: &str) -> Cena {
     ap.parear(&pc.convite(), "Pixel", "celular").await.unwrap();
     pc.permitir(&ap.id());
     let celular = dir.join("celular").join("Music");
-    Cena { dir, pc, hub, ap, celular }
+    Cena {
+        dir,
+        pc,
+        hub,
+        ap,
+        celular,
+    }
 }
 
 impl Cena {
@@ -187,7 +210,10 @@ async fn retoma_a_parte_e_adota_o_que_ja_estava_la() {
     // meio Angel já baixado de uma rodada que caiu
     let angel = std::fs::read(c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap();
     let h = blake3::hash(&angel).to_hex().to_string();
-    escrever(&c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")), &angel[..400_000]);
+    escrever(
+        &c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")),
+        &angel[..400_000],
+    );
     let r = c.rodada().await;
     assert_eq!(r.adotados, 1, "{r:?}");
     assert_eq!(r.baixados, 5);
@@ -208,7 +234,10 @@ async fn parte_estragada_e_baixada_de_novo() {
     let h = blake3::hash(&angel).to_hex().to_string();
     let mut ruim = angel[..400_000].to_vec();
     ruim[1000] ^= 0xFF;
-    escrever(&c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")), &ruim);
+    escrever(
+        &c.celular.join(TRABALHO).join("parcial").join(format!("{h}.part")),
+        &ruim,
+    );
     let r = c.rodada().await;
     assert!(r.erros.is_empty(), "{:?}", r.erros);
     assert!(mesmo(
@@ -223,7 +252,10 @@ async fn versao_melhor_guarda_a_antiga_e_removido_sai() {
     let c = cena("versao").await;
     c.rodada().await;
     // versão melhor do Mezzanine (E2E 8): o Angel muda
-    escrever(&c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(9, 650_000));
+    escrever(
+        &c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &audio(9, 650_000),
+    );
     // o Dummy foi apagado no PC (E2E 9)
     std::fs::remove_dir_all(c.hub.prontos.join("Portishead")).unwrap();
     let r = c.rodada().await;
@@ -239,7 +271,11 @@ async fn versao_melhor_guarda_a_antiga_e_removido_sai() {
     let dia = std::fs::read_dir(&versoes).unwrap().next().unwrap().unwrap().path();
     let antiga = dia.join("Massive Attack").join("Mezzanine").join("01 Angel.opus");
     assert_eq!(std::fs::read(antiga).unwrap(), audio(1, 700_000));
-    assert!(!Indice::ler(&c.celular).arquivos.contains_key("Portishead/Dummy/01 Mysterons.opus"));
+    assert!(
+        !Indice::ler(&c.celular)
+            .arquivos
+            .contains_key("Portishead/Dummy/01 Mysterons.opus")
+    );
     c.fim().await;
 }
 
@@ -293,18 +329,27 @@ async fn vai_tudo_dos_prontos_como_o_syncthing() {
     let c = cena("syncthing").await;
     let p = &c.hub.prontos;
     // o que o Syncthing mandava e o manifesto antigo deixava de fora
-    escrever(&p.join("Favoritas.m3u"), b"#EXTM3U
+    escrever(
+        &p.join("Favoritas.m3u"),
+        b"#EXTM3U
 Portishead/Dummy/01 Mysterons.opus
-");
+",
+    );
     escrever(&p.join("solto.opus"), &audio(5, 1000));
-    escrever(&p.join("Massive Attack/Mezzanine/Mezzanine.m3u"), b"01 Angel.opus
-");
+    escrever(
+        &p.join("Massive Attack/Mezzanine/Mezzanine.m3u"),
+        b"01 Angel.opus
+",
+    );
     escrever(&p.join(".audiofilo/estatisticas-pc.json"), b"{}");
     // e o que ele não mandava
     escrever(&p.join("Massive Attack/Mezzanine/03 Teardrop.part.opus"), b"meio");
     escrever(&p.join(".audiofilo/tmp/x.json"), b"{}");
-    escrever(&p.join(".stignore"), b"*.part.*
-");
+    escrever(
+        &p.join(".stignore"),
+        b"*.part.*
+",
+    );
     let r = c.rodada().await;
     assert!(r.erros.is_empty(), "{:?}", r.erros);
     for rel in [
@@ -315,7 +360,11 @@ Portishead/Dummy/01 Mysterons.opus
     ] {
         assert!(mesmo(&p.join(rel), &c.celular.join(rel)), "{rel}");
     }
-    for rel in ["Massive Attack/Mezzanine/03 Teardrop.part.opus", ".audiofilo/tmp/x.json", ".stignore"] {
+    for rel in [
+        "Massive Attack/Mezzanine/03 Teardrop.part.opus",
+        ".audiofilo/tmp/x.json",
+        ".stignore",
+    ] {
         assert!(!c.celular.join(rel).exists(), "{rel}");
     }
     c.fim().await;
@@ -328,14 +377,25 @@ async fn album_sendo_regravado_nao_sai_do_celular() {
     let angel = c.celular.join("Massive Attack/Mezzanine/01 Angel.opus");
     assert!(angel.is_file());
     // o PC está convertendo a versão melhor: o álbum fica fora desta rodada
-    c.hub.ocupadas.lock().unwrap().push(c.hub.prontos.join("Massive Attack/Mezzanine"));
+    c.hub
+        .ocupadas
+        .lock()
+        .unwrap()
+        .push(c.hub.prontos.join("Massive Attack/Mezzanine"));
     let r = c.rodada().await;
     assert_eq!(r.removidos, 0, "{r:?}");
     assert!(angel.is_file());
-    assert!(Indice::ler(&c.celular).arquivos.contains_key("Massive Attack/Mezzanine/01 Angel.opus"));
+    assert!(
+        Indice::ler(&c.celular)
+            .arquivos
+            .contains_key("Massive Attack/Mezzanine/01 Angel.opus")
+    );
     // terminou: vem a versão nova
     c.hub.ocupadas.lock().unwrap().clear();
-    escrever(&c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"), &audio(7, 500_000));
+    escrever(
+        &c.hub.prontos.join("Massive Attack/Mezzanine/01 Angel.opus"),
+        &audio(7, 500_000),
+    );
     let r = c.rodada().await;
     assert_eq!((r.baixados, r.versionados), (1, 1), "{r:?}");
     assert_eq!(std::fs::read(&angel).unwrap(), audio(7, 500_000));
@@ -348,7 +408,10 @@ async fn album_que_o_aparelho_ja_tem_por_outro_caminho_nao_vem() {
     // o aparelho já tinha o Mezzanine noutra pasta, noutra conversão (veio do app antigo)
     escrever(&c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/a.mp3"), b"x");
     escrever(&c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/b.mp3"), b"y");
-    let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine (Remastered)"), 2usize)]);
+    let alheios = HashMap::from([(
+        manifesto::chave_aproximada("Massive Attack", "Mezzanine (Remastered)"),
+        2usize,
+    )]);
     let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
         .await
         .unwrap();
@@ -356,7 +419,11 @@ async fn album_que_o_aparelho_ja_tem_por_outro_caminho_nao_vem() {
     assert!(!c.celular.join("Massive Attack/Mezzanine/01 Angel.opus").exists());
     // o resto vem normalmente, e o que já estava fica intocado
     assert!(c.celular.join("Portishead/Dummy/01 Mysterons.opus").exists());
-    assert!(c.celular.join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/a.mp3").exists());
+    assert!(
+        c.celular
+            .join("Antigo/MASSIVE ATTACK - Mezzanine [1998]/a.mp3")
+            .exists()
+    );
     c.fim().await;
 }
 
@@ -384,7 +451,12 @@ async fn copia_repetida_que_nos_pusemos_sai_para_as_versoes() {
         .unwrap();
     assert_eq!((r.ja_no_aparelho, r.duplicatas_tiradas), (1, 3));
     assert!(!angel.exists());
-    assert!(!Indice::ler(&c.celular).arquivos.keys().any(|k| k.starts_with("Massive Attack/")));
+    assert!(
+        !Indice::ler(&c.celular)
+            .arquivos
+            .keys()
+            .any(|k| k.starts_with("Massive Attack/"))
+    );
     // guardada nas versões, não apagada
     let versoes = c.celular.join(TRABALHO).join("versoes");
     assert!(std::fs::read_dir(&versoes).unwrap().next().is_some());
@@ -394,7 +466,10 @@ async fn copia_repetida_que_nos_pusemos_sai_para_as_versoes() {
 #[test]
 fn chave_aproximada_ignora_o_que_nao_identifica_o_disco() {
     let k = manifesto::chave_aproximada;
-    assert_eq!(k("The Beatles", "Abbey Road (Remastered 2009)"), k("Beatles", "Abbey Road"));
+    assert_eq!(
+        k("The Beatles", "Abbey Road (Remastered 2009)"),
+        k("Beatles", "Abbey Road")
+    );
     assert_eq!(k("AC/DC", "Back in Black"), k("ACDC", "Back In Black [Deluxe]"));
     assert_eq!(k("Raul Seixas", "Gitâ"), k("raul seixas", "Gita"));
     assert_ne!(k("Radiohead", "OK Computer"), k("Radiohead", "Kid A"));

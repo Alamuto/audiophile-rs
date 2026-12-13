@@ -14,7 +14,10 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/wifi.svg", include_bytes!("../assets/icons/wifi.svg")),
     ("icons/wifi-off.svg", include_bytes!("../assets/icons/wifi-off.svg")),
     ("icons/unplug.svg", include_bytes!("../assets/icons/unplug.svg")),
-    ("icons/circle-check.svg", include_bytes!("../assets/icons/circle-check.svg")),
+    (
+        "icons/circle-check.svg",
+        include_bytes!("../assets/icons/circle-check.svg"),
+    ),
     (
         "icons/message-square.svg",
         include_bytes!("../assets/icons/message-square.svg"),
@@ -310,21 +313,48 @@ const ICONES: &[(&str, &[u8])] = &[
     ("icons/circle.svg", include_bytes!("../assets/icons/circle.svg")),
     ("icons/pen-line.svg", include_bytes!("../assets/icons/pen-line.svg")),
     ("icons/bookmark.svg", include_bytes!("../assets/icons/bookmark.svg")),
-    ("icons/bookmark-check.svg", include_bytes!("../assets/icons/bookmark-check.svg")),
+    (
+        "icons/bookmark-check.svg",
+        include_bytes!("../assets/icons/bookmark-check.svg"),
+    ),
     ("icons/share-2.svg", include_bytes!("../assets/icons/share-2.svg")),
-    ("icons/circle-user-round.svg", include_bytes!("../assets/icons/circle-user-round.svg")),
+    (
+        "icons/circle-user-round.svg",
+        include_bytes!("../assets/icons/circle-user-round.svg"),
+    ),
     ("icons/layers-2.svg", include_bytes!("../assets/icons/layers-2.svg")),
     ("icons/panel-left.svg", include_bytes!("../assets/icons/panel-left.svg")),
     ("icons/tag.svg", include_bytes!("../assets/icons/tag.svg")),
-    ("icons/radio-tower.svg", include_bytes!("../assets/icons/radio-tower.svg")),
-    ("icons/monitor-speaker.svg", include_bytes!("../assets/icons/monitor-speaker.svg")),
+    (
+        "icons/radio-tower.svg",
+        include_bytes!("../assets/icons/radio-tower.svg"),
+    ),
+    (
+        "icons/monitor-speaker.svg",
+        include_bytes!("../assets/icons/monitor-speaker.svg"),
+    ),
     ("icons/file-music.svg", include_bytes!("../assets/icons/file-music.svg")),
-    ("icons/check-check.svg", include_bytes!("../assets/icons/check-check.svg")),
-    ("icons/circle-plus.svg", include_bytes!("../assets/icons/circle-plus.svg")),
-    ("icons/arrow-down-wide-narrow.svg", include_bytes!("../assets/icons/arrow-down-wide-narrow.svg")),
-    ("icons/shield-alert.svg", include_bytes!("../assets/icons/shield-alert.svg")),
+    (
+        "icons/check-check.svg",
+        include_bytes!("../assets/icons/check-check.svg"),
+    ),
+    (
+        "icons/circle-plus.svg",
+        include_bytes!("../assets/icons/circle-plus.svg"),
+    ),
+    (
+        "icons/arrow-down-wide-narrow.svg",
+        include_bytes!("../assets/icons/arrow-down-wide-narrow.svg"),
+    ),
+    (
+        "icons/shield-alert.svg",
+        include_bytes!("../assets/icons/shield-alert.svg"),
+    ),
     ("icons/shield-x.svg", include_bytes!("../assets/icons/shield-x.svg")),
-    ("icons/scan-search.svg", include_bytes!("../assets/icons/scan-search.svg")),
+    (
+        "icons/scan-search.svg",
+        include_bytes!("../assets/icons/scan-search.svg"),
+    ),
 ];
 
 /// Figtree estática em quatro pesos (R7.1: a fonte geométrica do dicionário de design), tirada da

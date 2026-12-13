@@ -608,9 +608,11 @@ impl Banco {
 
     /// A reprodução mais nova de um aparelho (0 sem nenhuma).
     pub fn historico_ultimo(&self, aparelho: &str) -> Res<i64> {
-        Ok(self
-            .conn
-            .query_row("SELECT COALESCE(MAX(quando), 0) FROM historico WHERE aparelho = ?1", [aparelho], |r| r.get(0))?)
+        Ok(self.conn.query_row(
+            "SELECT COALESCE(MAX(quando), 0) FROM historico WHERE aparelho = ?1",
+            [aparelho],
+            |r| r.get(0),
+        )?)
     }
 
     /// As últimas reproduções, da mais nova para a mais velha.
@@ -879,7 +881,11 @@ impl Banco {
                 None => vistas.push((chave, faixas, p.id, Vec::new())),
             }
         }
-        Ok(vistas.into_iter().filter(|v| !v.3.is_empty()).map(|v| (v.2, v.3)).collect())
+        Ok(vistas
+            .into_iter()
+            .filter(|v| !v.3.is_empty())
+            .map(|v| (v.2, v.3))
+            .collect())
     }
 
     pub fn criar_playlist(&self, nome: &str, pasta: Option<i64>, regras: &str) -> Res<i64> {

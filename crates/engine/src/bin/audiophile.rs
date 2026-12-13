@@ -624,7 +624,9 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
 
 fn atualizacoes(locais: &Locais) -> ExitCode {
     use engine::atualizacoes::{self as at, Estado};
-    let cfg = engine::config::Config::ler(&locais.config).unwrap_or_default().atualizacoes;
+    let cfg = engine::config::Config::ler(&locais.config)
+        .unwrap_or_default()
+        .atualizacoes;
     println!("versão atual: {}", at::VERSAO);
     match at::verificar(&cfg.endereco, cfg.pre_lancamentos) {
         Ok(Estado::Desligado) => {
@@ -636,7 +638,11 @@ fn atualizacoes(locais: &Locais) -> ExitCode {
             ExitCode::SUCCESS
         }
         Ok(Estado::Nova(l)) => {
-            println!("versão nova: {}{}", l.versao, if l.pre { " (pré-lançamento)" } else { "" });
+            println!(
+                "versão nova: {}{}",
+                l.versao,
+                if l.pre { " (pré-lançamento)" } else { "" }
+            );
             if !l.pagina.is_empty() {
                 println!("  {}", l.pagina);
             }
@@ -695,7 +701,13 @@ fn migrar(locais: &Locais, params: &[String]) -> ExitCode {
                 .map(|e| e.with_file_name("audiophile-desktop.exe"))
                 .unwrap_or_else(|_| PathBuf::from("audiophile-desktop.exe"));
             let confirmar = resto.get(1) == Some(&"confirmar");
-            migracao::trocar(locais, &origens, &exe, &mut migracao::troca::RegistroWindows, !confirmar)
+            migracao::trocar(
+                locais,
+                &origens,
+                &exe,
+                &mut migracao::troca::RegistroWindows,
+                !confirmar,
+            )
         }
         "desfazer" => {
             return match migracao::desfazer(locais, resto.get(1).map(std::path::Path::new)) {
@@ -717,7 +729,11 @@ fn migrar(locais: &Locais, params: &[String]) -> ExitCode {
     match r {
         Ok(r) => {
             print!("{}", r.texto());
-            if r.falhas() > 0 { ExitCode::from(1) } else { ExitCode::SUCCESS }
+            if r.falhas() > 0 {
+                ExitCode::from(1)
+            } else {
+                ExitCode::SUCCESS
+            }
         }
         Err(e) => {
             eprintln!("erro: {e}");
@@ -1543,7 +1559,6 @@ Gravar: audiophile esteira revisar {id} 1 3 ...  (ou todas; descartar joga fora)
     Ok(rc)
 }
 
-
 /// Um aparelho pelo começo do ID.
 fn achar_aparelho(m: &Motor, prefixo: &str) -> engine::Res<Option<core_store::aparelhos::AparelhoSalvo>> {
     let todos = m.com_banco(|b| b.aparelhos())?;
@@ -1580,8 +1595,16 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
             let c = m.config().rede;
             println!(
                 "canal dos aparelhos: {}{}",
-                if c.ligada { "ligado" } else { "desligado (audiophile aparelhos ligar)" },
-                if c.ligada && !c.aceitar_pareamento { ", sem pareamentos novos" } else { "" }
+                if c.ligada {
+                    "ligado"
+                } else {
+                    "desligado (audiophile aparelhos ligar)"
+                },
+                if c.ligada && !c.aceitar_pareamento {
+                    ", sem pareamentos novos"
+                } else {
+                    ""
+                }
             );
             let lista = m.com_banco(|b| b.aparelhos())?;
             if lista.is_empty() {
@@ -1595,7 +1618,11 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                     a.nome,
                     a.tipo,
                     visto(a.visto),
-                    if a.caminho.is_empty() { String::new() } else { format!(" ({})", a.caminho) },
+                    if a.caminho.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" ({})", a.caminho)
+                    },
                     a.permissoes
                 );
             }
@@ -1647,11 +1674,15 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                     m.com_banco(|b| b.aparelho_esquecer(&a.id))?;
                 }
             }
-            println!("{}: {}", a.nome, match sub {
-                "permitir" => "permitido",
-                "revogar" => "revogado (a próxima chamada dele é recusada)",
-                _ => "esquecido",
-            });
+            println!(
+                "{}: {}",
+                a.nome,
+                match sub {
+                    "permitir" => "permitido",
+                    "revogar" => "revogado (a próxima chamada dele é recusada)",
+                    _ => "esquecido",
+                }
+            );
         }
         "escolher" if !alvo.is_empty() => {
             let Some(a) = achar_aparelho(m, alvo)? else {
@@ -1660,7 +1691,11 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
             let atual = sync::selecao::Selecao::de(&serde_json::from_str(&a.selecao).unwrap_or_default());
             let args = &params[2..];
             if args.is_empty() {
-                println!("{}: {}", a.nome, serde_json::to_string_pretty(&atual.para_json()).unwrap_or_default());
+                println!(
+                    "{}: {}",
+                    a.nome,
+                    serde_json::to_string_pretty(&atual.para_json()).unwrap_or_default()
+                );
                 return Ok(ExitCode::SUCCESS);
             }
             let mut s = atual;
@@ -1688,7 +1723,11 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                 }
             }
             let s = m.aparelho_escolher(&a.id, s)?;
-            println!("{}: {}", a.nome, serde_json::to_string_pretty(&s.para_json()).unwrap_or_default());
+            println!(
+                "{}: {}",
+                a.nome,
+                serde_json::to_string_pretty(&s.para_json()).unwrap_or_default()
+            );
         }
         "servir" => return servir(m),
         _ => {
@@ -1714,7 +1753,9 @@ fn servir(m: &Motor) -> engine::Res<ExitCode> {
         }
     }
     m.remoto_ligar()?;
-    let r = m.remoto().ok_or_else(|| engine::Erro::Arquivo("o canal não ligou".into()))?;
+    let r = m
+        .remoto()
+        .ok_or_else(|| engine::Erro::Arquivo("o canal não ligou".into()))?;
     println!("PC: {}", r.servidor().id());
     for a in r.servidor().endereco().ip_addrs() {
         println!("endereço: {a}");
@@ -1739,7 +1780,10 @@ fn servir(m: &Motor) -> engine::Res<ExitCode> {
                 if agora != conectados {
                     let nomes = r.servidor().aparelhos();
                     for (id, caminho) in &agora {
-                        let nome = nomes.iter().find(|a| &a.id == id).map_or(id.as_str(), |a| a.nome.as_str());
+                        let nome = nomes
+                            .iter()
+                            .find(|a| &a.id == id)
+                            .map_or(id.as_str(), |a| a.nome.as_str());
                         println!("  conectado: {nome} ({caminho})");
                     }
                     if agora.is_empty() {
@@ -1845,7 +1889,11 @@ fn aparelho_de_teste(locais: &Locais, params: &[String]) -> engine::Res<ExitCode
         "esquecer" => {
             println!(
                 "{}",
-                if Celular::esquecer(&pasta) { "PC esquecido" } else { "não havia PC pareado" }
+                if Celular::esquecer(&pasta) {
+                    "PC esquecido"
+                } else {
+                    "não havia PC pareado"
+                }
             );
             return Ok(ExitCode::SUCCESS);
         }

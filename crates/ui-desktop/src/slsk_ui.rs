@@ -209,7 +209,10 @@ pub struct Laudinho {
 
 impl Laudinho {
     pub fn de(l: &core_pipeline::espectro::LaudoArquivo) -> Self {
-        Laudinho { veredito: l.veredito, corte_hz: l.corte_hz }
+        Laudinho {
+            veredito: l.veredito,
+            corte_hz: l.corte_hz,
+        }
     }
 
     /// (ícone, texto curto, explicação, tom: 0 ok, 1 atenção, 2 ruim, 3 neutro)
@@ -217,7 +220,12 @@ impl Laudinho {
         use core_pipeline::espectro::Veredito as V;
         let corte = self.corte_hz.map(|c| format!("{:.1} kHz", c as f32 / 1000.0));
         match self.veredito {
-            V::Ok => ("shield-check", tr!("Sem perda real").into(), tr!("O espectro vai até o fim, como num FLAC de verdade").into(), 0),
+            V::Ok => (
+                "shield-check",
+                tr!("Sem perda real").into(),
+                tr!("O espectro vai até o fim, como num FLAC de verdade").into(),
+                0,
+            ),
             V::Suspeito => (
                 "shield-alert",
                 tr!("Suspeito").into(),
@@ -236,7 +244,12 @@ impl Laudinho {
                 },
                 2,
             ),
-            V::Indeterminado => ("shield", tr!("Sem laudo").into(), tr!("Curto ou silencioso demais para julgar").into(), 3),
+            V::Indeterminado => (
+                "shield",
+                tr!("Sem laudo").into(),
+                tr!("Curto ou silencioso demais para julgar").into(),
+                3,
+            ),
         }
     }
 }
@@ -421,7 +434,11 @@ impl Slsk {
             usuarios: Vec::new(),
             usuario_sel: 0,
             registro: VecDeque::new(),
-            campo_busca: campo(tr!("Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)"), window, cx),
+            campo_busca: campo(
+                tr!("Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)"),
+                window,
+                cx,
+            ),
             campo_usuario: campo(tr!("Nome do usuário"), window, cx),
             filtro: campo(tr!("Filtrar"), window, cx),
             porta: None,
@@ -695,13 +712,23 @@ pub fn texto_estado(t: &Transferencia, envio: bool) -> String {
             } else {
                 String::new()
             };
-            trf!("{a0} de {a1} · {a2}{eta}", a0 = bytes(t.feito), a1 = bytes(t.tamanho), a2 = velocidade(t.velocidade), eta = eta)
+            trf!(
+                "{a0} de {a1} · {a2}{eta}",
+                a0 = bytes(t.feito),
+                a1 = bytes(t.tamanho),
+                a2 = velocidade(t.velocidade),
+                eta = eta
+            )
         }
         EstadoTransf::Pausada => tr!("Pausado").into(),
         EstadoTransf::Concluida => {
             let media = t.tamanho.checked_div(t.segundos).unwrap_or(0);
             if media > 0 {
-                trf!("Concluído · {a0} · média {a1}", a0 = bytes(t.tamanho), a1 = velocidade(media))
+                trf!(
+                    "Concluído · {a0} · média {a1}",
+                    a0 = bytes(t.tamanho),
+                    a1 = velocidade(media)
+                )
             } else {
                 trf!("Concluído · {a0}", a0 = bytes(t.tamanho))
             }
@@ -716,9 +743,14 @@ pub fn texto_conexao(e: &Estado) -> (String, Tom) {
         Estado::Desconectado => (tr!("Desconectado").into(), Tom::Neutro),
         Estado::Conectando => (tr!("Conectando…").into(), Tom::Andando),
         Estado::Conectado { usuario, .. } => (trf!("Conectado como {usuario}", usuario = usuario), Tom::Bom),
-        Estado::Esperando { segundos, motivo } => {
-            (trf!("Caiu ({motivo}); tenta de novo em {segundos} s", motivo = motivo, segundos = segundos), Tom::Andando)
-        }
+        Estado::Esperando { segundos, motivo } => (
+            trf!(
+                "Caiu ({motivo}); tenta de novo em {segundos} s",
+                motivo = motivo,
+                segundos = segundos
+            ),
+            Tom::Andando,
+        ),
         Estado::Recusado { motivo } => (trf!("Recusado: {a0}", a0 = motivo_login(motivo)), Tom::Ruim),
         Estado::Substituido => (tr!("Sua conta entrou em outro lugar").into(), Tom::Ruim),
         Estado::SemPorta { erro } => (trf!("Sem porta livre: {erro}", erro = erro), Tom::Ruim),
@@ -829,7 +861,10 @@ impl Casca {
                         self.slsk.conectando_desde = None;
                     }
                     Estado::Substituido => {
-                        self.avisar(tr!("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu."), true);
+                        self.avisar(
+                            tr!("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu."),
+                            true,
+                        );
                         self.tocar_som(Som::Atencao);
                     }
                     Estado::SemPorta { erro } => {
@@ -898,7 +933,9 @@ impl Casca {
             Evento::DownloadRemovido(id) => {
                 self.slsk.downloads.remove(&id);
             }
-            Evento::DownloadConcluido { id, caminho, arquivo, .. } => {
+            Evento::DownloadConcluido {
+                id, caminho, arquivo, ..
+            } => {
                 self.slsk.novos.insert(id, Instant::now());
                 self.verificar_download(id, arquivo, cx);
                 if self.motor.config().soulseek.notificacoes.arquivo_baixado {
@@ -922,13 +959,20 @@ impl Casca {
             Evento::PastaRecebida { pasta, arquivos, .. } => {
                 let nome = pasta.rsplit('\\').next().unwrap_or(&pasta).to_owned();
                 self.avisar(
-                    trf!("{nome}: {a0} na fila", nome = nome, a0 = plural(arquivos, tr!("arquivo"), tr!("arquivos"))),
+                    trf!(
+                        "{nome}: {a0} na fila",
+                        nome = nome,
+                        a0 = plural(arquivos, tr!("arquivo"), tr!("arquivos"))
+                    ),
                     false,
                 );
             }
             Evento::PastaFalhou { pasta, motivo, .. } => {
                 let nome = pasta.rsplit('\\').next().unwrap_or(&pasta).to_owned();
-                self.avisar(trf!("Não deu para baixar {nome}: {motivo}", nome = nome, motivo = motivo), true);
+                self.avisar(
+                    trf!("Não deu para baixar {nome}: {motivo}", nome = nome, motivo = motivo),
+                    true,
+                );
                 self.tocar_som(Som::Erro);
             }
             Evento::Lista {
@@ -1026,7 +1070,10 @@ impl Casca {
                 if quantos > 0 && self.motor.config().soulseek.notificacoes.desejo_encontrado =>
             {
                 let quanto = plural(quantos, tr!("resultado novo"), tr!("resultados novos"));
-                self.avisar(trf!("Wishlist: {quanto} para “{termo}”", quanto = quanto, termo = termo), false);
+                self.avisar(
+                    trf!("Wishlist: {quanto} para “{termo}”", quanto = quanto, termo = termo),
+                    false,
+                );
                 self.notificar_windows(
                     tr!("Wishlist encontrou algo"),
                     &trf!("{quanto} para “{termo}”", quanto = quanto, termo = termo),
@@ -1065,7 +1112,10 @@ impl Casca {
                 let l = Laudinho::de(&l);
                 me.slsk.laudos.insert(id, Some(l));
                 if l.veredito == core_pipeline::espectro::Veredito::ComPerdas {
-                    let nome = arquivo.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let nome = arquivo
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default();
                     let (_, _, porque, _) = l.selo();
                     me.avisar(trf!("FLAC falso: {nome}. {a0}", nome = nome, a0 = porque), true);
                 }
@@ -1388,7 +1438,13 @@ impl Casca {
                 let conhecidos: Vec<_> = pasta
                     .arquivos
                     .iter()
-                    .map(|a| (format!("{}\\{}", pasta.caminho, a.caminho), a.tamanho, a.atributos.clone()))
+                    .map(|a| {
+                        (
+                            format!("{}\\{}", pasta.caminho, a.caminho),
+                            a.tamanho,
+                            a.atributos.clone(),
+                        )
+                    })
                     .collect();
                 let (usuario, caminho) = (u.nome.clone(), pasta.caminho.clone());
                 self.motor.soulseek_pedir(Pedido::BaixarPasta {
@@ -1398,7 +1454,10 @@ impl Casca {
                     conhecidos,
                 });
                 let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
-                self.avisar(trf!("Baixando {nome} de {usuario}", nome = nome, usuario = usuario), false);
+                self.avisar(
+                    trf!("Baixando {nome} de {usuario}", nome = nome, usuario = usuario),
+                    false,
+                );
                 self.tocar_som(Som::Enviado);
             }
             AcaoSlsk::PausarDownload(id) => self.motor.soulseek_pedir(Pedido::PausarDownloads(vec![*id])),
@@ -1660,7 +1719,10 @@ impl Casca {
         self.motor
             .soulseek_pedir(Pedido::AdicionarDesejo { termo: termo.clone() });
         self.avisar(
-            trf!("“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos", termo = termo),
+            trf!(
+                "“{termo}” entrou na wishlist: buscado sozinho de tempos em tempos",
+                termo = termo
+            ),
             false,
         );
         self.tocar_som(Som::Pareado);
@@ -1855,7 +1917,10 @@ impl Casca {
         for (i, f) in faixas.iter().enumerate() {
             rs.push(r(
                 "mp3_do_bairro",
-                &trf!("mp3\\Banda Exemplo\\Disco Exemplo\\{a0}", a0 = f.replace(".flac", ".mp3")),
+                &trf!(
+                    "mp3\\Banda Exemplo\\Disco Exemplo\\{a0}",
+                    a0 = f.replace(".flac", ".mp3")
+                ),
                 9_000_000 + i as u64 * 800_000,
                 320,
                 240 + i as u32 * 31,
@@ -1990,8 +2055,20 @@ impl Casca {
         // retorno R9, item 15: um laudo bom e um FLAC falso, para as capturas
         use core_pipeline::espectro::Veredito;
         self.slsk.laudos = [
-            (1, Some(Laudinho { veredito: Veredito::Ok, corte_hz: None })),
-            (13, Some(Laudinho { veredito: Veredito::ComPerdas, corte_hz: Some(16_000) })),
+            (
+                1,
+                Some(Laudinho {
+                    veredito: Veredito::Ok,
+                    corte_hz: None,
+                }),
+            ),
+            (
+                13,
+                Some(Laudinho {
+                    veredito: Veredito::ComPerdas,
+                    corte_hz: Some(16_000),
+                }),
+            ),
         ]
         .into_iter()
         .collect();

@@ -25,7 +25,11 @@ impl Casca {
                 .child(ico(
                     "chevron-left",
                     18.0,
-                    if pode_voltar { v.texto() } else { hsla(com_alfa(v.p.text_faint, 0.5)) },
+                    if pode_voltar {
+                        v.texto()
+                    } else {
+                        hsla(com_alfa(v.p.text_faint, 0.5))
+                    },
                 ))
                 .tooltip(|w, cx| Tooltip::new(tr!("Voltar (Alt ←)")).build(w, cx))
                 .botao_a11y(tr!("Voltar (Alt ←)"))
@@ -50,9 +54,15 @@ impl Casca {
             .items_center()
             .gap(px(2.0))
             .occlude()
-            .child(self.acao_topo("topo_atividade", "bell", tr!("Atividade: downloads e Esteira (Ctrl E)"), self.atividade_pendente(), v, cx, |me, w, cx| {
-                me.ir_pela_aba(Tela::Esteira, w, cx)
-            }))
+            .child(self.acao_topo(
+                "topo_atividade",
+                "bell",
+                tr!("Atividade: downloads e Esteira (Ctrl E)"),
+                self.atividade_pendente(),
+                v,
+                cx,
+                |me, w, cx| me.ir_pela_aba(Tela::Esteira, w, cx),
+            ))
             .child(self.acao_topo(
                 "topo_amigos",
                 "users",
@@ -62,12 +72,20 @@ impl Casca {
                 cx,
                 |me, w, cx| me.ir_pela_aba(Tela::Comunidade, w, cx),
             ))
-            .child(self.acao_topo("topo_config", "settings", tr!("Configurações (Ctrl ,)"), 0, v, cx, |me, w, cx| {
-                me.ir_pela_aba(Tela::Config, w, cx)
-            }))
-            .child(self.acao_topo("topo_voce", "circle-user-round", tr!("Você"), 0, v, cx, |me, w, _| {
-                me.menu_voce(w)
-            }));
+            .child(self.acao_topo(
+                "topo_config",
+                "settings",
+                tr!("Configurações (Ctrl ,)"),
+                0,
+                v,
+                cx,
+                |me, w, cx| me.ir_pela_aba(Tela::Config, w, cx),
+            ))
+            .child(
+                self.acao_topo("topo_voce", "circle-user-round", tr!("Você"), 0, v, cx, |me, w, _| {
+                    me.menu_voce(w)
+                }),
+            );
 
         div()
             .flex_1()
@@ -85,7 +103,12 @@ impl Casca {
                     .flex_none()
                     .rounded(px(5.5))
                     // a cor da marca é fixa (não segue o tema nem a capa)
-                    .bg(hsla([0xF2 as f32 / 255.0, 0xA3 as f32 / 255.0, 0x3A as f32 / 255.0, 1.0]))
+                    .bg(hsla([
+                        0xF2 as f32 / 255.0,
+                        0xA3 as f32 / 255.0,
+                        0x3A as f32 / 255.0,
+                        1.0,
+                    ]))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -137,11 +160,10 @@ impl Casca {
                 .w(px(300.0))
                 .child(ico("search", 15.0, v.ac()))
                 .child(
-                    div().flex_1().min_w_0().child(
-                        Input::new(&self.busca)
-                            .appearance(false)
-                            .cleanable(true),
-                    ),
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .child(Input::new(&self.busca).appearance(false).cleanable(true)),
                 )
                 .on_click(cx.listener(|me, _, w, cx| {
                     me.busca.update(cx, |s, cx| s.focus(w, cx));
@@ -235,7 +257,11 @@ impl Casca {
                         .bg(v.ac())
                         .text_color(V::h(v.sobre))
                         .font_features(tnum())
-                        .child(if contador > 99 { "99+".to_owned() } else { contador.to_string() }),
+                        .child(if contador > 99 {
+                            "99+".to_owned()
+                        } else {
+                            contador.to_string()
+                        }),
                 )
             })
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))

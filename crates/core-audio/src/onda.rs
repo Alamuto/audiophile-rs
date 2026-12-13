@@ -38,7 +38,11 @@ impl Onda {
         }
         let climax = f64::from_le_bytes(b[1..9].try_into().ok()?);
         let duracao = f64::from_le_bytes(b[9..17].try_into().ok()?);
-        Some(Self { picos: b[17..].to_vec(), climax, duracao })
+        Some(Self {
+            picos: b[17..].to_vec(),
+            climax,
+            duracao,
+        })
     }
 
     /// Os picos reamostrados para `n` barras (pega o maior de cada grupo).
@@ -89,7 +93,11 @@ pub fn analisar(caminho: &Path, cancelar: &AtomicBool) -> Result<Onda, ErroDecod
         energias.push(soma / n as f64);
     }
     let duracao = picos.len() as f64 / 10.0;
-    Ok(Onda { picos: resumir(&picos), climax: climax(&energias), duracao })
+    Ok(Onda {
+        picos: resumir(&picos),
+        climax: climax(&energias),
+        duracao,
+    })
 }
 
 fn resumir(blocos: &[f32]) -> Vec<u8> {
@@ -108,7 +116,10 @@ fn resumir(blocos: &[f32]) -> Vec<u8> {
     if maior <= 0.0 {
         return vec![0; n];
     }
-    grupos.iter().map(|&p| ((p / maior).sqrt() * 255.0).round() as u8).collect()
+    grupos
+        .iter()
+        .map(|&p| ((p / maior).sqrt() * 255.0).round() as u8)
+        .collect()
 }
 
 /// O começo da janela de [`TRECHO`] s com mais energia; o primeiro décimo da faixa só entra se ela for

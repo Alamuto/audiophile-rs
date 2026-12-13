@@ -332,7 +332,13 @@ impl Ajuste {
 pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
     let mut t = trf!("AutoEQ de “{nome}” aplicado", nome = nome);
     if p.erro_db >= 0.75 {
-        t.push_str(&trf!("; as 10 bandas ficam a ±{a0_f} dB do perfil", a0_f = format!("{:.1}", p.erro_db)).replace('.', ","));
+        t.push_str(
+            &trf!(
+                "; as 10 bandas ficam a ±{a0_f} dB do perfil",
+                a0_f = format!("{:.1}", p.erro_db)
+            )
+            .replace('.', ","),
+        );
     }
     match p.ignorados {
         0 => {}
@@ -348,18 +354,39 @@ pub const BANDAS: [&str; 10] = ["31", "62", "125", "250", "500", "1k", "2k", "4k
 /// Predefinidos do equalizador (os mesmos do Dopamine, em dB).
 pub const PREDEFINIDOS: [(&str, [f32; 10]); 14] = [
     (tr_chave!("Plano"), [0.0; 10]),
-    (tr_chave!("Acústico"), [5.0, 5.0, 4.0, 1.0, 2.0, 2.0, 4.0, 4.0, 3.0, 2.0]),
-    (tr_chave!("Mais graves"), [7.0, 6.0, 5.0, 3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-    (tr_chave!("Menos graves"), [-7.0, -6.0, -5.0, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
-    (tr_chave!("Clássica"), [5.0, 4.0, 3.0, 2.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0]),
+    (
+        tr_chave!("Acústico"),
+        [5.0, 5.0, 4.0, 1.0, 2.0, 2.0, 4.0, 4.0, 3.0, 2.0],
+    ),
+    (
+        tr_chave!("Mais graves"),
+        [7.0, 6.0, 5.0, 3.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    ),
+    (
+        tr_chave!("Menos graves"),
+        [-7.0, -6.0, -5.0, -3.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    ),
+    (
+        tr_chave!("Clássica"),
+        [5.0, 4.0, 3.0, 2.0, -1.0, -1.0, 0.0, 2.0, 3.0, 4.0],
+    ),
     ("Dance", [4.0, 7.0, 5.0, 0.0, 2.0, 3.0, 5.0, 4.0, 3.0, 0.0]),
-    (tr_chave!("Eletrônica"), [5.0, 4.0, 1.0, 0.0, -2.0, 2.0, 1.0, 1.0, 4.0, 5.0]),
+    (
+        tr_chave!("Eletrônica"),
+        [5.0, 4.0, 1.0, 0.0, -2.0, 2.0, 1.0, 1.0, 4.0, 5.0],
+    ),
     ("Hip-hop", [6.0, 5.0, 2.0, 3.0, -1.0, -1.0, 1.0, 0.0, 2.0, 3.0]),
     ("Jazz", [4.0, 3.0, 1.0, 2.0, -1.0, -1.0, 0.0, 1.0, 3.0, 4.0]),
     ("Pop", [-1.0, 0.0, 2.0, 4.0, 5.0, 4.0, 2.0, 0.0, -1.0, -1.0]),
     ("Rock", [6.0, 5.0, 3.0, 1.0, -1.0, -1.0, 1.0, 3.0, 4.0, 5.0]),
-    (tr_chave!("Mais agudos"), [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0, 7.0]),
-    (tr_chave!("Menos agudos"), [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.0, -5.0, -6.0, -7.0]),
+    (
+        tr_chave!("Mais agudos"),
+        [0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 3.0, 5.0, 6.0, 7.0],
+    ),
+    (
+        tr_chave!("Menos agudos"),
+        [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, -3.0, -5.0, -6.0, -7.0],
+    ),
     (tr_chave!("Voz"), [-2.0, -3.0, -2.0, 2.0, 5.0, 5.0, 4.0, 3.0, 0.0, -2.0]),
 ];
 
@@ -385,7 +412,10 @@ impl Lista {
             Lista::Prefixos => c.biblioteca.prefixos_ordem.clone(),
             Lista::IgnorarRede => c.rede.ignorar.clone(),
             Lista::NomePc => [c.rede.nome.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
-            Lista::EnderecoAtualizacoes => [c.atualizacoes.endereco.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
+            Lista::EnderecoAtualizacoes => [c.atualizacoes.endereco.clone()]
+                .into_iter()
+                .filter(|x| !x.is_empty())
+                .collect(),
         }
     }
 
@@ -522,12 +552,20 @@ pub const ZOOMS: [(&str, &str); 6] = [
     ("150%", "150"),
 ];
 
-pub const TAMANHOS: [(&str, f32); 4] = [(tr_chave!("Menor"), 0.9), (tr_chave!("Normal"), 1.0), (tr_chave!("Maior"), 1.1), (tr_chave!("Grande"), 1.2)];
+pub const TAMANHOS: [(&str, f32); 4] = [
+    (tr_chave!("Menor"), 0.9),
+    (tr_chave!("Normal"), 1.0),
+    (tr_chave!("Maior"), 1.1),
+    (tr_chave!("Grande"), 1.2),
+];
 
 /// O nome de um idioma para os menus: no próprio idioma; `sistema` diz qual o sistema escolheu.
 pub fn nome_idioma(codigo: &str) -> String {
     fn nome(k: &str) -> String {
-        i18n::IDIOMAS.iter().find(|(c, ..)| *c == k).map_or_else(|| k.to_owned(), |(_, n, _)| (*n).to_owned())
+        i18n::IDIOMAS
+            .iter()
+            .find(|(c, ..)| *c == k)
+            .map_or_else(|| k.to_owned(), |(_, n, _)| (*n).to_owned())
     }
     if codigo.is_empty() || codigo == "sistema" {
         trf!("Do sistema ({a0})", a0 = nome(i18n::do_sistema()))
@@ -692,7 +730,9 @@ impl Casca {
                                 me.tocar_som(Som::Chegou);
                                 me.atualizar_colecao(cx);
                             }
-                            Ok(()) => me.avisar(tr!("Essa pasta já está na coleção (ou dentro de uma que está)."), false),
+                            Ok(()) => {
+                                me.avisar(tr!("Essa pasta já está na coleção (ou dentro de uma que está)."), false)
+                            }
                             Err(e) => me.avisar(trf!("Não deu para gravar: {e}", e = e), true),
                         }
                         cx.notify();
@@ -712,7 +752,10 @@ impl Casca {
                     self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
                 } else if let Some(p) = tirada {
                     self.avisar(
-                        trf!("{a0} saiu da coleção. Os arquivos continuam no disco.", a0 = p.display()),
+                        trf!(
+                            "{a0} saiu da coleção. Os arquivos continuam no disco.",
+                            a0 = p.display()
+                        ),
                         false,
                     );
                     self.atualizar_colecao(cx);
@@ -875,7 +918,8 @@ impl Casca {
             AcaoConfig::AtualizacoesProcurar => self.atualizacoes_procurar(false, false, cx),
             AcaoConfig::AtualizacoesBaixar => self.atualizacoes_baixar(cx),
             AcaoConfig::AtualizacoesPagina => {
-                if let crate::instalar_ui::Atualizacao::Achou(Ok(engine::atualizacoes::Estado::Nova(l))) = &self.atualizacao
+                if let crate::instalar_ui::Atualizacao::Achou(Ok(engine::atualizacoes::Estado::Nova(l))) =
+                    &self.atualizacao
                     && !l.pagina.is_empty()
                 {
                     cx.open_url(&l.pagina);
@@ -884,7 +928,10 @@ impl Casca {
             AcaoConfig::InstalarAqui => self.instalar_aqui(cx),
             AcaoConfig::Diagnostico => {
                 let motor = self.motor.clone();
-                let s = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+                let s = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs())
+                    .unwrap_or(0);
                 let nome = format!("diagnostico-{s}.zip");
                 let saida = motor.locais().dados.join(nome);
                 cx.spawn(async move |this, cx| {
@@ -1242,7 +1289,12 @@ impl Casca {
                                 if n + m + x == 0 {
                                     tr!("Coleção em dia: nada mudou nas pastas.").to_owned()
                                 } else {
-                                    trf!("Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.", n = n, m = m, x = x)
+                                    trf!(
+                                        "Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.",
+                                        n = n,
+                                        m = m,
+                                        x = x
+                                    )
                                 },
                                 false,
                             );
@@ -1434,7 +1486,10 @@ impl Casca {
         }
         let Ok(exe) = std::env::current_exe() else { return };
         let pid = std::process::id().to_string();
-        match std::process::Command::new(exe).args(["--migrar", cmd, "--esperar", &pid]).spawn() {
+        match std::process::Command::new(exe)
+            .args(["--migrar", cmd, "--esperar", &pid])
+            .spawn()
+        {
             Ok(_) => cx.quit(),
             Err(e) => self.avisar(trf!("Não deu para recomeçar o app: {e}", e = e), true),
         }
@@ -1534,4 +1589,3 @@ mod testes {
         );
     }
 }
-

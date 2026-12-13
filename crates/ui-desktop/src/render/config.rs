@@ -1006,16 +1006,24 @@ impl Casca {
         );
         // retorno R9, item 20: a interface inteira, por cima da escala do Windows
         let zoom_atual = self.motor.config().interface.tamanho.clone();
-        let i_zoom = crate::config_ui::ZOOMS.iter().position(|(_, k)| *k == zoom_atual).unwrap_or(0);
+        let i_zoom = crate::config_ui::ZOOMS
+            .iter()
+            .position(|(_, k)| *k == zoom_atual)
+            .unwrap_or(0);
         let op_zoom: Vec<(&'static str, &'static str)> =
             crate::config_ui::ZOOMS.iter().map(|(n, _)| ("", *n)).collect();
         let ac_zoom = crate::config_ui::ZOOMS
             .iter()
             .map(|(_, k)| c(AcaoConfig::TamanhoInterface((*k).to_owned())))
             .collect();
-        let seg_zoom = self.segmentos("tam_ui", &op_zoom, i_zoom, 80.0, ac_zoom, v, cx).into_any_element();
+        let seg_zoom = self
+            .segmentos("tam_ui", &op_zoom, i_zoom, 80.0, ac_zoom, v, cx)
+            .into_any_element();
         let zoom_agora = (crate::zoom::fator(&zoom_atual, crate::zoom::largura_da_tela()) * 100.0).round();
-        let dica_zoom = trf!("Tudo cresce junto, por cima da escala do Windows · agora {a0}%", a0 = zoom_agora);
+        let dica_zoom = trf!(
+            "Tudo cresce junto, por cima da escala do Windows · agora {a0}%",
+            a0 = zoom_agora
+        );
         let tamanho_ui = self.linha_cfg(
             "cfg_tam_ui",
             "maximize-2",
@@ -1166,7 +1174,10 @@ impl Casca {
         let (fila, nome_atual) = self.bolinhas_destaque(v, cx);
         let capa_manda = self.cor_da_capa && self.atual.is_some();
         let sub = if capa_manda {
-            trf!("Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada", nome_atual = nome_atual)
+            trf!(
+                "Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada",
+                nome_atual = nome_atual
+            )
         } else {
             trf!("Agora: {nome_atual}", nome_atual = nome_atual)
         };
@@ -1515,10 +1526,15 @@ impl Casca {
         let (titulo_at, sub_at, progresso) = match &self.varredura {
             Some((pasta, feitos, total)) if *total > 0 => (
                 tr!("Atualizando a coleção…").to_owned(),
-                trf!("{a0} de {a1} · {a2}", a0 = formatar_milhar(*feitos as usize), a1 = formatar_milhar(*total as usize), a2 = std::path::Path::new(pasta)
+                trf!(
+                    "{a0} de {a1} · {a2}",
+                    a0 = formatar_milhar(*feitos as usize),
+                    a1 = formatar_milhar(*total as usize),
+                    a2 = std::path::Path::new(pasta)
                         .file_name()
                         .map(|n| n.to_string_lossy().into_owned())
-                        .unwrap_or_default()),
+                        .unwrap_or_default()
+                ),
                 Some(*feitos as f32 / *total as f32),
             ),
             Some(_) => (
@@ -1771,11 +1787,36 @@ impl Casca {
             ),
         };
         let botao = if rodando {
-            self.botao("cfg_conferir", Some("square"), tr!("Parar"), false, v, cx, c(AcaoConfig::PararConferencia))
+            self.botao(
+                "cfg_conferir",
+                Some("square"),
+                tr!("Parar"),
+                false,
+                v,
+                cx,
+                c(AcaoConfig::PararConferencia),
+            )
         } else {
-            self.botao("cfg_conferir", Some("scan-search"), tr!("Conferir"), false, v, cx, c(AcaoConfig::ConferirSemPerda))
+            self.botao(
+                "cfg_conferir",
+                Some("scan-search"),
+                tr!("Conferir"),
+                false,
+                v,
+                cx,
+                c(AcaoConfig::ConferirSemPerda),
+            )
         };
-        let mut linha = self.linha_cfg("cfg_conferir_l", "audio-waveform", &titulo, &sub, Some(botao.into_any_element()), None, v, cx);
+        let mut linha = self.linha_cfg(
+            "cfg_conferir_l",
+            "audio-waveform",
+            &titulo,
+            &sub,
+            Some(botao.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         if let Some(f) = progresso {
             let barra = div()
                 .mx(px(54.0))
@@ -1820,14 +1861,30 @@ impl Casca {
                     Acao::Config(AcaoConfig::MelhorarConferidos(todos)),
                 ));
             }
-            botoes = botoes.child(self.botao("cfg_conf_copiar", Some("copy"), tr!("Copiar a lista"), false, v, cx, Acao::Config(AcaoConfig::CopiarConferidos)));
+            botoes = botoes.child(self.botao(
+                "cfg_conf_copiar",
+                Some("copy"),
+                tr!("Copiar a lista"),
+                false,
+                v,
+                cx,
+                Acao::Config(AcaoConfig::CopiarConferidos),
+            ));
             if total > crate::conferir_ui::MOSTRAR {
                 let (rotulo, icone) = if ver_todos {
                     (tr!("Mostrar menos").to_owned(), "chevron-up")
                 } else {
                     (trf!("Mostrar todos ({a0})", a0 = total), "chevron-down")
                 };
-                botoes = botoes.child(self.botao("cfg_conf_ver", Some(icone), rotulo, false, v, cx, Acao::Config(AcaoConfig::ConferenciaTodos(!ver_todos))));
+                botoes = botoes.child(self.botao(
+                    "cfg_conf_ver",
+                    Some(icone),
+                    rotulo,
+                    false,
+                    v,
+                    cx,
+                    Acao::Config(AcaoConfig::ConferenciaTodos(!ver_todos)),
+                ));
             }
             linhas.push(Linha {
                 titulo: tr!("O que fazer com eles").to_owned(),
@@ -1844,21 +1901,39 @@ impl Casca {
                     .into_any_element(),
             });
         }
-        let (ruins, pedidos): (Vec<(String, crate::slsk_ui::Laudinho)>, std::collections::HashSet<String>) = self
+        let (ruins, pedidos): (
+            Vec<(String, crate::slsk_ui::Laudinho)>,
+            std::collections::HashSet<String>,
+        ) = self
             .conferencia
             .as_ref()
             .map(|c| {
-                let n = if c.todos { c.ruins.len() } else { crate::conferir_ui::MOSTRAR };
+                let n = if c.todos {
+                    c.ruins.len()
+                } else {
+                    crate::conferir_ui::MOSTRAR
+                };
                 (c.ruins.iter().take(n).cloned().collect(), c.pedidos.clone())
             })
             .unwrap_or_default();
         for (i, (caminho, l)) in ruins.into_iter().enumerate() {
             let pedido = pedidos.contains(&caminho);
             let (icone, rotulo, porque, tom) = l.selo();
-            let cor = if tom == 2 { hsla(t().tom_erro) } else { hsla(t().tom_aviso) };
+            let cor = if tom == 2 {
+                hsla(t().tom_erro)
+            } else {
+                hsla(t().tom_aviso)
+            };
             let p = std::path::Path::new(&caminho);
-            let nome = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            let pasta = p.parent().and_then(|x| x.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            let nome = p
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            let pasta = p
+                .parent()
+                .and_then(|x| x.file_name())
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
             let abrir = self.mini_botao(
                 ("cfg_conf_pasta", i),
                 "folder-open",
@@ -1878,7 +1953,15 @@ impl Casca {
                 Acao::Config(AcaoConfig::BuscarConferido(caminho.clone())),
             );
             let melhorar = if pedido {
-                self.mini_botao(("cfg_conf_mel", i), "check", tr!("Pedida à esteira: ver na tela Esteira"), true, v, cx, Acao::Ir(Tela::Esteira))
+                self.mini_botao(
+                    ("cfg_conf_mel", i),
+                    "check",
+                    tr!("Pedida à esteira: ver na tela Esteira"),
+                    true,
+                    v,
+                    cx,
+                    Acao::Ir(Tela::Esteira),
+                )
             } else {
                 self.mini_botao(
                     ("cfg_conf_mel", i),
@@ -2007,7 +2090,11 @@ impl Casca {
 
     fn linhas_listas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let cfg = self.motor.config();
-        const CAPAS: [(&str, &str); 3] = [("pequena", tr_chave!("Pequenas")), ("media", tr_chave!("Médias")), ("grande", tr_chave!("Grandes"))];
+        const CAPAS: [(&str, &str); 3] = [
+            ("pequena", tr_chave!("Pequenas")),
+            ("media", tr_chave!("Médias")),
+            ("grande", tr_chave!("Grandes")),
+        ];
         let i_capa = CAPAS.iter().position(|(k, _)| *k == cfg.vista.capa).unwrap_or(1);
         let op: Vec<(&'static str, &'static str)> = CAPAS.iter().map(|(_, n)| ("image", *n)).collect();
         let ac = CAPAS.iter().map(|(k, _)| c(AcaoConfig::Capa(k))).collect();
@@ -2551,7 +2638,8 @@ impl Casca {
         } else {
             0
         };
-        let op: Vec<(&'static str, &'static str)> = vec![("picture-in-picture-2", tr!("Barra")), ("square", tr!("Capa"))];
+        let op: Vec<(&'static str, &'static str)> =
+            vec![("picture-in-picture-2", tr!("Barra")), ("square", tr!("Capa"))];
         let ac = vec![c(AcaoConfig::MiniEstilo("barra")), c(AcaoConfig::MiniEstilo("capa"))];
         let seg = self
             .segmentos("mini_estilo", &op, i_est, 92.0, ac, v, cx)
@@ -2837,14 +2925,28 @@ impl Casca {
                 "cfg_instalado",
                 "hard-drive",
                 tr!("Instalado neste PC"),
-                &trf!("Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam", pasta = p.display().to_string()),
+                &trf!(
+                    "Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam",
+                    pasta = p.display().to_string()
+                ),
                 None,
                 None,
                 v,
                 cx,
             ),
             None => {
-                let b = (!portatil).then(|| self.botao("cfg_instalar", Some("download"), tr!("Instalar"), true, v, cx, c(AcaoConfig::InstalarAqui)).into_any_element());
+                let b = (!portatil).then(|| {
+                    self.botao(
+                        "cfg_instalar",
+                        Some("download"),
+                        tr!("Instalar"),
+                        true,
+                        v,
+                        cx,
+                        c(AcaoConfig::InstalarAqui),
+                    )
+                    .into_any_element()
+                });
                 self.linha_cfg(
                     "cfg_instalar",
                     "hard-drive",
@@ -2880,7 +2982,10 @@ impl Casca {
             v,
             cx,
         ));
-        let tamp = tipo(div(), t().tipo.callout).text_color(v.ac()).child(tr!("Mudar")).into_any_element();
+        let tamp = tipo(div(), t().tipo.callout)
+            .text_color(v.ac())
+            .child(tr!("Mudar"))
+            .into_any_element();
         let endereco = if cfg.endereco.trim().is_empty() {
             tr!("o oficial (audiophile-releases)").to_owned()
         } else {
@@ -2921,21 +3026,48 @@ impl Casca {
             Atualizacao::Falhou(e) => trf!("Não deu para atualizar: {e}", e = e),
         };
         let nova = match &self.atualizacao {
-            Atualizacao::Achou(Ok(Estado::Nova(l))) => Some((l.pacote.as_ref().is_some_and(|p| p.sha256.is_some()), !l.pagina.is_empty())),
+            Atualizacao::Achou(Ok(Estado::Nova(l))) => Some((
+                l.pacote.as_ref().is_some_and(|p| p.sha256.is_some()),
+                !l.pagina.is_empty(),
+            )),
             _ => None,
         };
         let ocupado = matches!(self.atualizacao, Atualizacao::Procurando | Atualizacao::Baixando);
         let mut botoes = div().flex().items_center().gap(px(8.0));
         if let Some((baixavel, pagina)) = nova {
             if pagina {
-                botoes = botoes.child(self.botao("cfg_atu_notas", Some("file-text"), tr!("Notas"), false, v, cx, c(AcaoConfig::AtualizacoesPagina)));
+                botoes = botoes.child(self.botao(
+                    "cfg_atu_notas",
+                    Some("file-text"),
+                    tr!("Notas"),
+                    false,
+                    v,
+                    cx,
+                    c(AcaoConfig::AtualizacoesPagina),
+                ));
             }
             if baixavel && !portatil && !ocupado {
-                botoes = botoes.child(self.botao("cfg_atu_baixar", Some("download"), tr!("Baixar e instalar"), true, v, cx, c(AcaoConfig::AtualizacoesBaixar)));
+                botoes = botoes.child(self.botao(
+                    "cfg_atu_baixar",
+                    Some("download"),
+                    tr!("Baixar e instalar"),
+                    true,
+                    v,
+                    cx,
+                    c(AcaoConfig::AtualizacoesBaixar),
+                ));
             }
         }
         if !ocupado {
-            botoes = botoes.child(self.botao("cfg_atu_procurar", Some("refresh-cw"), tr!("Procurar agora"), nova.is_none(), v, cx, c(AcaoConfig::AtualizacoesProcurar)));
+            botoes = botoes.child(self.botao(
+                "cfg_atu_procurar",
+                Some("refresh-cw"),
+                tr!("Procurar agora"),
+                nova.is_none(),
+                v,
+                cx,
+                c(AcaoConfig::AtualizacoesProcurar),
+            ));
         }
         linhas.push(self.linha_cfg(
             "cfg_atu_estado",
@@ -2948,7 +3080,15 @@ impl Casca {
             cx,
         ));
         // R9 (questionário R9, item 3): o pacote para mandar a quem for ajudar
-        let b = self.botao("cfg_diagnostico", Some("upload"), tr!("Exportar"), true, v, cx, c(AcaoConfig::Diagnostico));
+        let b = self.botao(
+            "cfg_diagnostico",
+            Some("upload"),
+            tr!("Exportar"),
+            true,
+            v,
+            cx,
+            c(AcaoConfig::Diagnostico),
+        );
         linhas.push(self.linha_cfg(
             "cfg_diagnostico",
             "file-text",
@@ -2967,7 +3107,9 @@ impl Casca {
         use crate::aparelhos_ui::AcaoAparelhos;
         let cfg = self.motor.config().rede;
         let ligado = self.motor.remoto().is_some();
-        let sw = self.chave_liga("cfg_rede_ligada", cfg.ligada, true, v).into_any_element();
+        let sw = self
+            .chave_liga("cfg_rede_ligada", cfg.ligada, true, v)
+            .into_any_element();
         let canal = self.linha_cfg(
             "cfg_rede_ligada",
             "wifi",
@@ -2996,7 +3138,10 @@ impl Casca {
         } else {
             cfg.nome.clone()
         };
-        let tamp = tipo(div(), t().tipo.callout).text_color(v.ac()).child(tr!("Mudar")).into_any_element();
+        let tamp = tipo(div(), t().tipo.callout)
+            .text_color(v.ac())
+            .child(tr!("Mudar"))
+            .into_any_element();
         let nome = self.linha_cfg(
             "cfg_rede_nome",
             "laptop",
@@ -3375,7 +3520,11 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .child(Self::girando(14.0, v))
-                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(tr!("Rodando…")))
+                    .child(
+                        tipo(div(), t().tipo.callout)
+                            .text_color(v.fraco())
+                            .child(tr!("Rodando…")),
+                    )
                     .into_any_element()
             } else {
                 tipo(div(), t().tipo.callout)
@@ -3447,26 +3596,73 @@ impl Casca {
                 .flex_col()
                 .gap(px(2.0))
                 .child(tipo(div(), t().tipo.callout).text_color(hsla(v.p.text)).child(titulo))
-                .when(!sub.is_empty(), |d| d.child(tipo(div(), t().tipo.caption).text_color(hsla(v.p.text_muted)).child(sub)))
+                .when(!sub.is_empty(), |d| {
+                    d.child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(hsla(v.p.text_muted))
+                            .child(sub),
+                    )
+                })
                 .into_any_element(),
         };
         let locais = self.motor.locais().clone();
-        let origens = self.migracao_origens.get_or_insert_with(|| migracao::descrever(&migracao::Origens::achar())).clone();
-        let mut achados: Vec<Linha> = origens.iter().map(|o| texto(format!("{} — {}", o.origem, o.resumo), o.onde.clone(), v)).collect();
+        let origens = self
+            .migracao_origens
+            .get_or_insert_with(|| migracao::descrever(&migracao::Origens::achar()))
+            .clone();
+        let mut achados: Vec<Linha> = origens
+            .iter()
+            .map(|o| texto(format!("{} — {}", o.origem, o.resumo), o.onde.clone(), v))
+            .collect();
         if achados.is_empty() {
-            achados.push(texto(tr!("Nenhum app antigo encontrado neste PC").into(), String::new(), v));
+            achados.push(texto(
+                tr!("Nenhum app antigo encontrado neste PC").into(),
+                String::new(),
+                v,
+            ));
         }
 
         let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed);
         let mut passos = Vec::new();
         let defs: [(&'static str, &'static str, &str, &str, Acao); 4] = [
-            ("mig_simular", "search", tr!("Simular"), tr!("Mostra tudo o que viria, item por item, sem mudar nada"), c(AcaoConfig::MigrarSimular)),
-            ("mig_aplicar", "download", tr!("Trazer"), tr!("Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça"), c(AcaoConfig::MigrarRodar("aplicar"))),
-            ("mig_trocar", "split", tr!("Trocar os apps"), tr!("O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no \"Abrir com\". O app recomeça"), c(AcaoConfig::MigrarRodar("trocar"))),
-            ("mig_desfazer", "rotate-ccw", tr!("Desfazer o último"), tr!("Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça"), c(AcaoConfig::MigrarRodar("desfazer"))),
+            (
+                "mig_simular",
+                "search",
+                tr!("Simular"),
+                tr!("Mostra tudo o que viria, item por item, sem mudar nada"),
+                c(AcaoConfig::MigrarSimular),
+            ),
+            (
+                "mig_aplicar",
+                "download",
+                tr!("Trazer"),
+                tr!("Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça"),
+                c(AcaoConfig::MigrarRodar("aplicar")),
+            ),
+            (
+                "mig_trocar",
+                "split",
+                tr!("Trocar os apps"),
+                tr!(
+                    "O Nicotine+ para de entrar sozinho, este app inicia com o Windows no lugar do antigo e entra no \"Abrir com\". O app recomeça"
+                ),
+                c(AcaoConfig::MigrarRodar("trocar")),
+            ),
+            (
+                "mig_desfazer",
+                "rotate-ccw",
+                tr!("Desfazer o último"),
+                tr!("Volta o perfil e o Windows ao ponto de volta mais recente. O app recomeça"),
+                c(AcaoConfig::MigrarRodar("desfazer")),
+            ),
         ];
         for (id, ic, titulo, sub, acao) in defs {
-            let hab = (id == "mig_simular" || !portatil) && (id != "mig_simular" || !self.migracao_rodando) && (id != "mig_desfazer" || migracao::pontos(&locais).iter().any(|p| !p.to_string_lossy().ends_with("-desfeito")));
+            let hab = (id == "mig_simular" || !portatil)
+                && (id != "mig_simular" || !self.migracao_rodando)
+                && (id != "mig_desfazer"
+                    || migracao::pontos(&locais)
+                        .iter()
+                        .any(|p| !p.to_string_lossy().ends_with("-desfeito")));
             let b = self.botao(id, Some(ic), titulo, id == "mig_simular", v, cx, acao);
             let mut l = self.linha_cfg(id, ic, titulo, sub, Some(b.into_any_element()), None, v, cx);
             if !hab {
@@ -3478,32 +3674,88 @@ impl Casca {
             passos.push(texto(tr!("Não vale no modo portátil").into(), String::new(), v));
         }
 
-        let mut blocos = vec![Bloco { titulo: tr!("Apps antigos neste PC"), linhas: achados }, Bloco { titulo: tr!("Passos"), linhas: passos }];
+        let mut blocos = vec![
+            Bloco {
+                titulo: tr!("Apps antigos neste PC"),
+                linhas: achados,
+            },
+            Bloco {
+                titulo: tr!("Passos"),
+                linhas: passos,
+            },
+        ];
 
-        if let Some(u) = self.migracao_ultimo.get_or_insert_with(|| std::fs::read_to_string(migracao::pasta_pontos(&locais).join("ultimo.txt")).unwrap_or_default()).clone().lines().next().map(str::to_string)
-            && !u.is_empty() {
-                let resumo = self.migracao_ultimo.as_deref().unwrap_or("").lines().find(|l| l.contains(" · ")).unwrap_or("").to_string();
-                blocos.push(Bloco { titulo: tr!("Último passo feito"), linhas: vec![texto(u, resumo, v)] });
-            }
+        if let Some(u) = self
+            .migracao_ultimo
+            .get_or_insert_with(|| {
+                std::fs::read_to_string(migracao::pasta_pontos(&locais).join("ultimo.txt")).unwrap_or_default()
+            })
+            .clone()
+            .lines()
+            .next()
+            .map(str::to_string)
+            && !u.is_empty()
+        {
+            let resumo = self
+                .migracao_ultimo
+                .as_deref()
+                .unwrap_or("")
+                .lines()
+                .find(|l| l.contains(" · "))
+                .unwrap_or("")
+                .to_string();
+            blocos.push(Bloco {
+                titulo: tr!("Último passo feito"),
+                linhas: vec![texto(u, resumo, v)],
+            });
+        }
         if !migracao::pontos(&locais).is_empty() {
             let linhas = migracao::pontos(&locais)
                 .iter()
                 .take(8)
                 .map(|p| {
-                    let nome = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let nome = p
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default();
                     let desfeito = nome.ends_with("-desfeito");
-                    texto(nome, if desfeito { tr!("desfeito").into() } else { p.display().to_string() }, v)
+                    texto(
+                        nome,
+                        if desfeito {
+                            tr!("desfeito").into()
+                        } else {
+                            p.display().to_string()
+                        },
+                        v,
+                    )
                 })
                 .collect();
-            blocos.push(Bloco { titulo: tr!("Pontos de volta"), linhas });
+            blocos.push(Bloco {
+                titulo: tr!("Pontos de volta"),
+                linhas,
+            });
         }
 
         match &self.migracao_rel {
-            _ if self.migracao_rodando => blocos.push(Bloco { titulo: tr!("Simulação"), linhas: vec![texto(tr!("Simulando…").into(), tr!("Copiando o perfil e lendo os apps antigos").into(), v)] }),
-            Some(Err(e)) => blocos.push(Bloco { titulo: tr!("Simulação"), linhas: vec![texto(tr!("Não deu").into(), e.clone(), v)] }),
+            _ if self.migracao_rodando => blocos.push(Bloco {
+                titulo: tr!("Simulação"),
+                linhas: vec![texto(
+                    tr!("Simulando…").into(),
+                    tr!("Copiando o perfil e lendo os apps antigos").into(),
+                    v,
+                )],
+            }),
+            Some(Err(e)) => blocos.push(Bloco {
+                titulo: tr!("Simulação"),
+                linhas: vec![texto(tr!("Não deu").into(), e.clone(), v)],
+            }),
             Some(Ok(r)) => {
                 let cont = r.contagem();
-                let resumo = cont.iter().map(|(e, n)| format!("{n} {}", e.rotulo())).collect::<Vec<_>>().join(" · ");
+                let resumo = cont
+                    .iter()
+                    .map(|(e, n)| format!("{n} {}", e.rotulo()))
+                    .collect::<Vec<_>>()
+                    .join(" · ");
                 let mut linhas = vec![texto(tr!("Nada foi gravado").into(), resumo, v)];
                 let mut itens: Vec<&migracao::Item> = r.itens.iter().collect();
                 // o que muda primeiro, depois o que fica de fora
@@ -3521,7 +3773,10 @@ impl Casca {
                     };
                     linhas.push(texto(i.nome.clone(), sub, v));
                 }
-                blocos.push(Bloco { titulo: tr!("Simulação"), linhas });
+                blocos.push(Bloco {
+                    titulo: tr!("Simulação"),
+                    linhas,
+                });
             }
             None => {}
         }
@@ -3530,7 +3785,12 @@ impl Casca {
 
     fn blocos_avancado(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         let cfg = self.motor.config();
-        let niveis = [("", tr!("Erros")), ("", tr!("Avisos")), ("", tr!("Normal")), ("", tr!("Detalhado"))];
+        let niveis = [
+            ("", tr!("Erros")),
+            ("", tr!("Avisos")),
+            ("", tr!("Normal")),
+            ("", tr!("Detalhado")),
+        ];
         let chaves = ["erro", "aviso", "info", "depuracao"];
         let i_nivel = match cfg.filtro_de_log() {
             "error" => 0,
@@ -3575,11 +3835,26 @@ impl Casca {
         let quadros = medidas.map_or_else(
             || tr!("Mexa em algo para medir os quadros.").to_owned(),
             |m| {
-                trf!("{a0} quadros animados · p50 {a1_f} ms · p99 {a2_f} ms · pior {a3_f} ms", a0 = m.0, a1_f = format!("{:.1}", m.1), a2_f = format!("{:.1}", m.2), a3_f = format!("{:.1}", m.3))
+                trf!(
+                    "{a0} quadros animados · p50 {a1_f} ms · p99 {a2_f} ms · pior {a3_f} ms",
+                    a0 = m.0,
+                    a1_f = format!("{:.1}", m.1),
+                    a2_f = format!("{:.1}", m.2),
+                    a3_f = format!("{:.1}", m.3)
+                )
                 .replace('.', ",")
             },
         );
-        let desempenho = self.linha_cfg("cfg_quadros", "activity", tr!("Desempenho"), &quadros, None, None, v, cx);
+        let desempenho = self.linha_cfg(
+            "cfg_quadros",
+            "activity",
+            tr!("Desempenho"),
+            &quadros,
+            None,
+            None,
+            v,
+            cx,
+        );
         let versao = self.linha_cfg(
             "cfg_versao",
             "info",

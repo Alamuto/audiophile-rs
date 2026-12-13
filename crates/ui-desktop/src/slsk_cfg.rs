@@ -157,7 +157,9 @@ impl Texto {
             Texto::Servidor => {
                 let (host, porta) = v.rsplit_once(':').map_or((v, None), |(h, p)| (h, Some(p)));
                 if host.trim().is_empty() || host.contains(char::is_whitespace) {
-                    return Err(tr!("Escreva o endereço do servidor, por exemplo server.slsknet.org:2242"));
+                    return Err(tr!(
+                        "Escreva o endereço do servidor, por exemplo server.slsknet.org:2242"
+                    ));
                 }
                 match porta.map(|p| p.trim().parse::<u16>()) {
                     Some(Ok(0) | Err(_)) => Err(tr!("A porta do servidor vai de 1 a 65535")),
@@ -169,7 +171,9 @@ impl Texto {
             }
             Texto::Portas => match faixa_portas(v) {
                 Some(_) => Ok(()),
-                None => Err(tr!("Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239")),
+                None => Err(tr!(
+                    "Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239"
+                )),
             },
             Texto::PastaIncompletos | Texto::PastaRecebidos if v.is_empty() => Err(tr!("A pasta não pode ficar vazia")),
             Texto::IpsIgnorados | Texto::IpsBloqueados => {
@@ -273,7 +277,11 @@ impl Texto {
             Texto::AoTerminar => c.transferencias.ao_terminar = texto,
             Texto::AoTerminarPasta => c.transferencias.ao_terminar_pasta = texto,
             Texto::FormatoNp => {
-                let f = if texto.is_empty() { tr!("$a - $t").to_owned() } else { texto };
+                let f = if texto.is_empty() {
+                    tr!("$a - $t").to_owned()
+                } else {
+                    texto
+                };
                 let r = &mut c.tocando_agora.formatos_recentes;
                 r.retain(|x| *x != f);
                 r.insert(0, f.clone());

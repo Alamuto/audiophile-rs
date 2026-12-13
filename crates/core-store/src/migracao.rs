@@ -76,9 +76,7 @@ impl Banco {
         let mut r = ResumoUso::default();
         let tx = self.conn.transaction()?;
         {
-            let mut ler = tx.prepare_cached(
-                "SELECT nota, amada, adicionada_em FROM faixas WHERE caminho = ?1",
-            )?;
+            let mut ler = tx.prepare_cached("SELECT nota, amada, adicionada_em FROM faixas WHERE caminho = ?1")?;
             let mut gravar = tx.prepare_cached(
                 "UPDATE faixas SET
                     nota = MAX(nota, ?2),
@@ -322,7 +320,10 @@ mod testes {
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?)),
             )
             .unwrap();
-        assert_eq!((nota, amada, tocadas, puladas, quando, entrou), (4, 1, 3, 1, 500, 1_000));
+        assert_eq!(
+            (nota, amada, tocadas, puladas, quando, entrou),
+            (4, 1, 3, 1, 500, 1_000)
+        );
     }
 
     #[test]

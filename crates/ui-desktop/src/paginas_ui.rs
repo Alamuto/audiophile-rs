@@ -13,7 +13,14 @@ use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca, Detalhe};
 
-pub const ABAS_ARTISTA: [&str; 6] = [tr_chave!("Início"), tr_chave!("Álbuns"), tr_chave!("Singles e EPs"), tr_chave!("Coletâneas"), tr_chave!("Participações"), tr_chave!("Sobre")];
+pub const ABAS_ARTISTA: [&str; 6] = [
+    tr_chave!("Início"),
+    tr_chave!("Álbuns"),
+    tr_chave!("Singles e EPs"),
+    tr_chave!("Coletâneas"),
+    tr_chave!("Participações"),
+    tr_chave!("Sobre"),
+];
 pub const ABAS_FAIXA: [&str; 3] = [tr_chave!("Letra"), tr_chave!("Créditos"), tr_chave!("Parecidas")];
 /// A playlist que junta o que você manda para o celular.
 pub const PARA_CELULAR: &str = "Para o celular";
@@ -30,7 +37,11 @@ pub enum AcaoPagina {
     /// começa uma rádio a partir da faixa
     Radio(usize),
     /// seleção do álbum aberto: soma/tira (Ctrl), estende (Shift) ou limpa
-    Selecionar { fi: usize, ctrl: bool, shift: bool },
+    Selecionar {
+        fi: usize,
+        ctrl: bool,
+        shift: bool,
+    },
     LimparSelecao,
     SelecionarAlbum(usize),
     /// põe as faixas na playlist Salvos
@@ -67,7 +78,11 @@ impl Casca {
             return Some(p.pagina.clone());
         }
         let p = Rc::new(core_library::artista::pagina(&c, nome, MAIS_TOCADAS));
-        self.cache_artista = Some(CachePagina { colecao: chave, nome: nome.to_owned(), pagina: p.clone() });
+        self.cache_artista = Some(CachePagina {
+            colecao: chave,
+            nome: nome.to_owned(),
+            pagina: p.clone(),
+        });
         Some(p)
     }
 
@@ -93,7 +108,10 @@ impl Casca {
             .into_iter()
             .map(|c| (c.papel, c.nome))
             .collect();
-        let evitar = core_library::parecidas::Evitar { ids: self.ids_ocultos(&c), artistas: Default::default() };
+        let evitar = core_library::parecidas::Evitar {
+            ids: self.ids_ocultos(&c),
+            artistas: Default::default(),
+        };
         let parecidas = core_library::parecidas::parecidas(&c, fi, 20, 7, &evitar);
         let letra = core_meta::letras::ler(std::path::Path::new(&caminho)).or_else(|| {
             let g = self.motor.letra_online(&caminho)?;
@@ -103,9 +121,15 @@ impl Casca {
             if let Some(l) = g.sincronizada.as_deref().and_then(core_meta::letras::interpretar) {
                 return Some((l, Origem::Lrclib));
             }
-            g.simples.map(|t| (Letra::Simples(t.lines().map(str::to_owned).collect()), Origem::Lrclib))
+            g.simples
+                .map(|t| (Letra::Simples(t.lines().map(str::to_owned).collect()), Origem::Lrclib))
         });
-        let i = Rc::new(InfoFaixa { fi, letra, creditos, parecidas });
+        let i = Rc::new(InfoFaixa {
+            fi,
+            letra,
+            creditos,
+            parecidas,
+        });
         self.info_faixa = Some(i.clone());
         cx.notify();
         Some(i)
@@ -116,7 +140,11 @@ impl Casca {
         if self.ocultas.is_empty() {
             return Default::default();
         }
-        c.faixas.iter().filter(|f| self.ocultas.contains(&f.caminho)).map(|f| f.id).collect()
+        c.faixas
+            .iter()
+            .filter(|f| self.ocultas.contains(&f.caminho))
+            .map(|f| f.id)
+            .collect()
     }
 
     /// Tira as escondidas de uma lista de faixas (índices da coleção).
@@ -124,7 +152,9 @@ impl Casca {
         if self.ocultas.is_empty() {
             return l;
         }
-        l.into_iter().filter(|&i| !self.ocultas.contains(&c.faixas[i].caminho)).collect()
+        l.into_iter()
+            .filter(|&i| !self.ocultas.contains(&c.faixas[i].caminho))
+            .collect()
     }
 
     pub fn executar_pagina(&mut self, a: &AcaoPagina, window: &mut Window, cx: &mut Context<Self>) {
@@ -135,10 +165,20 @@ impl Casca {
             }
             AcaoPagina::AbaFaixa(i) => self.faixa_aba = (*i).min(ABAS_FAIXA.len() - 1),
             AcaoPagina::TocarArtista(nome) => {
-                let (Some(c), Some(p)) = (self.colecao.clone(), self.pagina_do_artista(nome)) else { return };
+                let (Some(c), Some(p)) = (self.colecao.clone(), self.pagina_do_artista(nome)) else {
+                    return;
+                };
                 let l = self.sem_ocultas(&c, core_library::artista::ordem_de_tocar(&c, &p, nome));
                 let ids = l.iter().map(|&i| c.faixas[i].id).collect();
-                self.executar(&Acao::TocarIds { ids, inicio: 0, aleatorio: false }, window, cx);
+                self.executar(
+                    &Acao::TocarIds {
+                        ids,
+                        inicio: 0,
+                        aleatorio: false,
+                    },
+                    window,
+                    cx,
+                );
             }
             AcaoPagina::Radio(fi) => self.radio_da_faixa(*fi),
             AcaoPagina::AbrirFaixa(fi) => {
@@ -178,13 +218,25 @@ impl Casca {
                 let caminhos: Vec<String> = l.iter().map(|&i| c.faixas[i].caminho.clone()).collect();
                 let n = self.salvar_caminhos(&caminhos);
                 if n > 0 {
-                    self.avisar(trf!("{a0} em {a1}", a0 = crate::listas::plural_faixas(n), a1 = crate::descobrir_ui::SALVOS), false);
+                    self.avisar(
+                        trf!(
+                            "{a0} em {a1}",
+                            a0 = crate::listas::plural_faixas(n),
+                            a1 = crate::descobrir_ui::SALVOS
+                        ),
+                        false,
+                    );
                 } else {
                     self.avisar(trf!("Já estavam em {a0}", a0 = crate::descobrir_ui::SALVOS), false);
                 }
             }
             AcaoPagina::ParaCelular(caminhos) => {
-                let id = match self.listas.playlists.iter().find(|p| p.nome == PARA_CELULAR && p.regras.trim().is_empty()) {
+                let id = match self
+                    .listas
+                    .playlists
+                    .iter()
+                    .find(|p| p.nome == PARA_CELULAR && p.regras.trim().is_empty())
+                {
                     Some(p) => p.id,
                     None => match self.motor.com_banco(|b| b.criar_playlist(PARA_CELULAR, None, "")) {
                         Ok(id) => id,
@@ -227,7 +279,12 @@ impl Casca {
     /// As faixas selecionadas do álbum da faixa `fi`, na ordem do disco.
     pub fn selecao_do_album(&self, fi: usize) -> Vec<usize> {
         let Some(c) = &self.colecao else { return Vec::new() };
-        c.albuns[c.faixas[fi].album_idx].faixas.iter().copied().filter(|i| self.sel_faixas.contains(i)).collect()
+        c.albuns[c.faixas[fi].album_idx]
+            .faixas
+            .iter()
+            .copied()
+            .filter(|i| self.sel_faixas.contains(i))
+            .collect()
     }
 
     /// Se a faixa que começou agora está escondida e a fila chegou nela sozinha, pula.

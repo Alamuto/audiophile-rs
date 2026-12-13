@@ -282,7 +282,8 @@ impl Casca {
             Some(Dialogo::ListenBrainz) => {
                 let token = campo(self, 0, cx);
                 if token.len() < 20 {
-                    self.listas.erro_dialogo = Some(tr!("Cole o token inteiro (fica em listenbrainz.org/settings).").into());
+                    self.listas.erro_dialogo =
+                        Some(tr!("Cole o token inteiro (fica em listenbrainz.org/settings).").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -315,7 +316,8 @@ impl Casca {
                 let id = campo(self, 0, cx);
                 if !(17..=20).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_digit()) {
                     self.listas.erro_dialogo = Some(
-                        tr!("O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).").into(),
+                        tr!("O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).")
+                            .into(),
                     );
                     self.tocar_som(Som::Atencao);
                     return;

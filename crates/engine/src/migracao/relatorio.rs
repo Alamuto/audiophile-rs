@@ -67,7 +67,14 @@ pub struct Relatorio {
 }
 
 impl Relatorio {
-    pub fn item(&mut self, origem: &str, area: &str, nome: impl Into<String>, estado: Estado, detalhe: impl Into<String>) {
+    pub fn item(
+        &mut self,
+        origem: &str,
+        area: &str,
+        nome: impl Into<String>,
+        estado: Estado,
+        detalhe: impl Into<String>,
+    ) {
         self.itens.push(Item {
             origem: origem.into(),
             area: area.into(),

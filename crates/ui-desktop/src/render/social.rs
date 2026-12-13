@@ -840,7 +840,11 @@ impl Casca {
                     .child(if filtro.is_empty() {
                         plural(total, tr!("sala"), tr!("salas"))
                     } else {
-                        trf!("{a0} de {a1}", a0 = salas.len(), a1 = plural(total, tr!("sala"), tr!("salas")))
+                        trf!(
+                            "{a0} de {a1}",
+                            a0 = salas.len(),
+                            a1 = plural(total, tr!("sala"), tr!("salas"))
+                        )
                     }),
             )
             .child(recarregar);
@@ -1004,7 +1008,11 @@ impl Casca {
             so(AcaoSocial::SairSala(i)),
         );
         let sub = match &privada {
-            Some((dono, _)) => trf!("{a0} · sala privada de {dono}", a0 = plural(pessoas, tr!("pessoa"), tr!("pessoas")), dono = dono),
+            Some((dono, _)) => trf!(
+                "{a0} · sala privada de {dono}",
+                a0 = plural(pessoas, tr!("pessoa"), tr!("pessoas")),
+                dono = dono
+            ),
             None => plural(pessoas, tr!("pessoa"), tr!("pessoas")),
         };
         let cab = div()

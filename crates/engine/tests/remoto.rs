@@ -46,11 +46,19 @@ fn motor_atende_o_aparelho() {
 
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, Some(&dir.join("fila.json")))
-            .await
-            .unwrap();
+        let ap = Cliente::abrir(
+            sync::SecretKey::generate(),
+            Rede::Local,
+            pc,
+            Some(&dir.join("fila.json")),
+        )
+        .await
+        .unwrap();
         let conv = m.remoto().unwrap().servidor().convite();
-        assert_eq!(ap.parear(&conv, "Pixel", "celular").await.unwrap()["estado"], "pendente");
+        assert_eq!(
+            ap.parear(&conv, "Pixel", "celular").await.unwrap()["estado"],
+            "pendente"
+        );
         assert!(m.remoto().unwrap().servidor().permitir(&ap.id()));
 
         let e = ap.chamar(Operacao::Estado).await.unwrap();
@@ -58,21 +66,39 @@ fn motor_atende_o_aparelho() {
         assert_eq!(e["soulseek"]["ok"], false);
         assert_eq!(e["library"]["files"], 0);
 
-        let p = ap.chamar(Operacao::Pedidos { estados: vec![], limite: None, desde: None }).await.unwrap();
+        let p = ap
+            .chamar(Operacao::Pedidos {
+                estados: vec![],
+                limite: None,
+                desde: None,
+            })
+            .await
+            .unwrap();
         assert_eq!(p["requests"], json!([]));
-        assert_eq!(codigo(ap.chamar(Operacao::Pedido { id: "abc".into() }).await), codigos::NAO_ACHADO);
+        assert_eq!(
+            codigo(ap.chamar(Operacao::Pedido { id: "abc".into() }).await),
+            codigos::NAO_ACHADO
+        );
         // a esteira está desligada: ações voltam "indisponível" (vale repetir)
         let e = ap.chamar(Operacao::Cancelar { id: "abc".into() }).await.unwrap_err();
         assert!(e.codigo == codigos::INDISPONIVEL && e.repetir);
         // buscar sem Soulseek
         let e = ap
-            .chamar(Operacao::Buscar { consulta: "x".into(), tipo: Default::default(), permitir_perdas: false })
+            .chamar(Operacao::Buscar {
+                consulta: "x".into(),
+                tipo: Default::default(),
+                permitir_perdas: false,
+            })
             .await
             .unwrap_err();
         assert_eq!(e.codigo, codigos::SOULSEEK);
         // já tenho, sem coleção
         let j = ap
-            .chamar(Operacao::JaTenho { artista: "a".into(), album: "b".into(), faixa: String::new() })
+            .chamar(Operacao::JaTenho {
+                artista: "a".into(),
+                album: "b".into(),
+                faixa: String::new(),
+            })
             .await
             .unwrap();
         assert_eq!(j["in_flacs"], false);
@@ -95,7 +121,13 @@ fn motor_atende_o_aparelho() {
         assert_eq!(codigo(ap.chamar(Operacao::Pausar).await), "ok");
         let mut achou = false;
         while let Ok(x) = ev.try_recv() {
-            if matches!(x, core_model::Event::RemoteCommand { command: core_model::Command::Pause, .. }) {
+            if matches!(
+                x,
+                core_model::Event::RemoteCommand {
+                    command: core_model::Command::Pause,
+                    ..
+                }
+            ) {
                 achou = true;
             }
         }
@@ -104,10 +136,17 @@ fn motor_atende_o_aparelho() {
         assert_eq!(ap.chamar(Operacao::Tocando).await.unwrap()["title"], "Teardrop");
         // estatísticas do aparelho vão para do-celular
         assert_eq!(
-            codigo(ap.chamar(Operacao::EstatisticasAparelho { dados: json!({"v": 2}) }).await),
+            codigo(
+                ap.chamar(Operacao::EstatisticasAparelho { dados: json!({"v": 2}) })
+                    .await
+            ),
             codigos::PEDIDO_INVALIDO
         );
-        ap.chamar(Operacao::EstatisticasAparelho { dados: json!({"v": 1, "plays": []}) }).await.unwrap();
+        ap.chamar(Operacao::EstatisticasAparelho {
+            dados: json!({"v": 1, "plays": []}),
+        })
+        .await
+        .unwrap();
         let arq = m.do_celular().unwrap().join("estatisticas.json");
         assert!(arq.is_file());
         // playlists do aparelho
@@ -132,7 +171,8 @@ fn escrever_velho(p: &std::path::Path, b: &[u8]) {
     std::fs::write(p, b).unwrap();
     // mais velho que QUIETO_S: senão o álbum fica para a próxima rodada
     let f = std::fs::File::options().write(true).open(p).unwrap();
-    f.set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(600)).unwrap();
+    f.set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(600))
+        .unwrap();
 }
 
 #[test]
@@ -161,7 +201,14 @@ fn pedido_pronto_vai_ao_celular() {
         let mut n = Novo::pasta("teste", "Mezzanine", &album);
         n.estado = Estado::Pronto;
         let p = ps.criar(&n).unwrap();
-        ps.alterar(&p.id, &Mudar { saidas: Some(faixas.to_vec()), ..Default::default() }).unwrap();
+        ps.alterar(
+            &p.id,
+            &Mudar {
+                saidas: Some(faixas.to_vec()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
         p.id
     };
     let estado = |m: &Motor| m.pedidos(10).unwrap().into_iter().find(|p| p.id == id).unwrap().estado;
@@ -173,18 +220,25 @@ fn pedido_pronto_vai_ao_celular() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let celular = dir.join("celular");
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None).await.unwrap();
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+            .await
+            .unwrap();
         let conv = m.remoto().unwrap().servidor().convite();
         ap.parear(&conv, "Pixel", "celular").await.unwrap();
         m.remoto().unwrap().servidor().permitir(&ap.id());
         // agora há quem receba: Sincronizando
         assert_eq!(m.sincronia_avaliar(), 1);
         assert_eq!(estado(&m), Estado::Sincronizando);
-        let r = recepcao::sincronizar(&ap, &celular, false, &mut |_: &Progresso| {}).await.unwrap();
+        let r = recepcao::sincronizar(&ap, &celular, false, &mut |_: &Progresso| {})
+            .await
+            .unwrap();
         assert_eq!(r.baixados, 2, "{r:?}");
         assert!(r.erros.is_empty(), "{:?}", r.erros);
         assert!(!celular.join("Portishead").exists(), "pasta ignorada não vai");
-        assert_eq!(std::fs::read(celular.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap(), vec![1u8; 5000]);
+        assert_eq!(
+            std::fs::read(celular.join("Massive Attack/Mezzanine/01 Angel.opus")).unwrap(),
+            vec![1u8; 5000]
+        );
         ap.fechar().await;
     });
     assert_eq!(estado(&m), Estado::NoCelular);
@@ -198,12 +252,18 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
 
     let dir = base("escolha");
     let (colecao, prontos) = (dir.join("flacs"), dir.join("prontos"));
-    let albuns = [("Massive Attack", "Mezzanine", "Angel"), ("Portishead", "Dummy", "Mysterons")];
+    let albuns = [
+        ("Massive Attack", "Mezzanine", "Angel"),
+        ("Portishead", "Dummy", "Mysterons"),
+    ];
     for (art, alb, tit) in albuns {
         let flac = colecao.join(art).join(alb).join(format!("01 {tit}.flac"));
         std::fs::create_dir_all(flac.parent().unwrap()).unwrap();
         std::fs::write(&flac, b"flac").unwrap();
-        escrever_velho(&prontos.join(art).join(alb).join(format!("01 {tit}.opus")), tit.as_bytes());
+        escrever_velho(
+            &prontos.join(art).join(alb).join(format!("01 {tit}.opus")),
+            tit.as_bytes(),
+        );
     }
     let m = Motor::abrir(Locais::em(&dir.join("dados"))).unwrap();
     m.mudar_config(|c| {
@@ -215,7 +275,12 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
     // a coleção no banco do app, com o Mezzanine tocado 5 vezes no PC
     let flac = |i: usize| {
         let (a, b, t) = albuns[i];
-        colecao.join(a).join(b).join(format!("01 {t}.flac")).to_string_lossy().into_owned()
+        colecao
+            .join(a)
+            .join(b)
+            .join(format!("01 {t}.flac"))
+            .to_string_lossy()
+            .into_owned()
     };
     m.com_banco(|b| {
         let id = b.adicionar_pasta(&colecao.to_string_lossy())?;
@@ -250,8 +315,12 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
     let tem = |rel: &str| celular.join(rel).is_file();
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None).await.unwrap();
-        ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular").await.unwrap();
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+            .await
+            .unwrap();
+        ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular")
+            .await
+            .unwrap();
         m.remoto().unwrap().servidor().permitir(&ap.id());
         macro_rules! rodada {
             () => {
@@ -266,7 +335,9 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
 
         // o aparelho escolhe só um artista: o outro sai
         let r = ap
-            .chamar(Operacao::Selecao { selecao: json!({"tudo": false, "artistas": ["portishead", "portishead"]}) })
+            .chamar(Operacao::Selecao {
+                selecao: json!({"tudo": false, "artistas": ["portishead", "portishead"]}),
+            })
             .await
             .unwrap();
         assert_eq!(r["selecao"]["artistas"], json!(["portishead"]));
@@ -275,11 +346,20 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         assert!(!tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
 
         // escolha inválida
-        let e = ap.chamar(Operacao::Selecao { selecao: json!({"limpeza_meses": 999}) }).await.unwrap_err();
+        let e = ap
+            .chamar(Operacao::Selecao {
+                selecao: json!({"limpeza_meses": 999}),
+            })
+            .await
+            .unwrap_err();
         assert_eq!(e.codigo, codigos::PEDIDO_INVALIDO);
 
         // só a mais tocada: a do PC (Mezzanine, 5 vezes)
-        ap.chamar(Operacao::Selecao { selecao: json!({"tudo": false, "mais_tocadas": 1}) }).await.unwrap();
+        ap.chamar(Operacao::Selecao {
+            selecao: json!({"tudo": false, "mais_tocadas": 1}),
+        })
+        .await
+        .unwrap();
         rodada!().await.unwrap();
         assert!(tem("Massive Attack/Mezzanine/01 Angel.opus") && !tem("Portishead/Dummy/01 Mysterons.opus"));
 
@@ -312,12 +392,30 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         assert!(!tem("Massive Attack/Mezzanine/01 Angel.opus") && tem("Portishead/Dummy/01 Mysterons.opus"));
 
         // 1.0.1: "receber o álbum completo" acha pela grafia aproximada e põe o álbum na escolha
-        let r = ap.chamar(Operacao::ReceberAlbum { artista: "massive attack".into(), album: "Mezzanine (Deluxe)".into() }).await.unwrap();
-        assert_eq!((r["found"].as_bool(), r["folder"].as_str(), r["tracks"].as_u64()), (Some(true), Some("Massive Attack/Mezzanine"), Some(1)));
-        assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["selecao"]["albuns"], json!(["Massive Attack/Mezzanine"]));
+        let r = ap
+            .chamar(Operacao::ReceberAlbum {
+                artista: "massive attack".into(),
+                album: "Mezzanine (Deluxe)".into(),
+            })
+            .await
+            .unwrap();
+        assert_eq!(
+            (r["found"].as_bool(), r["folder"].as_str(), r["tracks"].as_u64()),
+            (Some(true), Some("Massive Attack/Mezzanine"), Some(1))
+        );
+        assert_eq!(
+            ap.chamar(Operacao::Eu).await.unwrap()["selecao"]["albuns"],
+            json!(["Massive Attack/Mezzanine"])
+        );
         rodada!().await.unwrap();
         assert!(tem("Massive Attack/Mezzanine/01 Angel.opus"));
-        let r = ap.chamar(Operacao::ReceberAlbum { artista: "Ninguém".into(), album: "Nada".into() }).await.unwrap();
+        let r = ap
+            .chamar(Operacao::ReceberAlbum {
+                artista: "Ninguém".into(),
+                album: "Nada".into(),
+            })
+            .await
+            .unwrap();
         assert_eq!(r["found"], false);
 
         // 1.0.1: o histórico do PC, da mais velha para a mais nova, a partir de `desde`
@@ -336,7 +434,17 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         let h = ap.chamar(Operacao::HistoricoPc { desde: 0, limite: 0 }).await.unwrap();
         assert_eq!(h["plays"][0]["title"], "Angel");
         assert_eq!(h["more"], false);
-        assert!(ap.chamar(Operacao::HistoricoPc { desde: 5_000, limite: 0 }).await.unwrap()["plays"].as_array().unwrap().is_empty());
+        assert!(
+            ap.chamar(Operacao::HistoricoPc {
+                desde: 5_000,
+                limite: 0
+            })
+            .await
+            .unwrap()["plays"]
+                .as_array()
+                .unwrap()
+                .is_empty()
+        );
         ap.fechar().await;
     });
     m.remoto_desligar();

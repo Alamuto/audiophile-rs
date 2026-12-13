@@ -27,7 +27,10 @@ pub fn definir(dir: Option<PathBuf>) {
     let dir = dir.filter(|d| {
         let ok = d.is_dir();
         if !ok {
-            avisar(trf!("O pacote de tema {a0} não foi encontrado; usando o padrão.", a0 = d.display()));
+            avisar(trf!(
+                "O pacote de tema {a0} não foi encontrado; usando o padrão.",
+                a0 = d.display()
+            ));
         }
         ok
     });

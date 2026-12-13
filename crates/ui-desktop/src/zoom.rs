@@ -20,7 +20,12 @@ pub fn fator(cfg: &str, largura: f32) -> f32 {
 pub fn largura_da_tela() -> f32 {
     use windows::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXSCREEN};
     // SAFETY: consultas simples, sem ponteiros
-    let (px, dpi) = unsafe { (GetSystemMetrics(SM_CXSCREEN), windows::Win32::UI::HiDpi::GetDpiForSystem()) };
+    let (px, dpi) = unsafe {
+        (
+            GetSystemMetrics(SM_CXSCREEN),
+            windows::Win32::UI::HiDpi::GetDpiForSystem(),
+        )
+    };
     if px <= 0 || dpi == 0 {
         return 1920.0;
     }
@@ -49,7 +54,14 @@ pub fn reaplicar(cfg: &str, hwnd: isize) {
     aplicar(cfg);
     if hwnd != 0 {
         // SAFETY: a janela é do próprio programa; a mensagem não leva ponteiros
-        let _ = unsafe { PostMessageW(Some(HWND(hwnd as *mut _)), gpui_windows::WM_GPUI_ZOOM, WPARAM(0), LPARAM(0)) };
+        let _ = unsafe {
+            PostMessageW(
+                Some(HWND(hwnd as *mut _)),
+                gpui_windows::WM_GPUI_ZOOM,
+                WPARAM(0),
+                LPARAM(0),
+            )
+        };
     }
 }
 

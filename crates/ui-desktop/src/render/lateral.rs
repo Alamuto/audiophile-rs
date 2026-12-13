@@ -37,7 +37,11 @@ impl Render for ArrastoBib {
             .text_color(self.texto)
             .font_weight(peso(600.0))
             .shadow(sombra(4, true))
-            .child(ico(if self.playlist.is_some() { "list-music" } else { "pin" }, 14.0, self.texto))
+            .child(ico(
+                if self.playlist.is_some() { "list-music" } else { "pin" },
+                14.0,
+                self.texto,
+            ))
             .child(self.titulo.clone())
     }
 }
@@ -141,9 +145,20 @@ impl Casca {
                                 let id = resto.parse().ok()?;
                                 self.listas.playlist(id).map(|_| Linha::Playlist(id, 0, true))
                             }
-                            "al" => c.albuns.iter().position(|a| a.chave == resto).map(|i| Linha::Album(i, true)),
-                            "ar" => artistas.iter().position(|a| a.nome == resto).map(|i| Linha::Artista(i, true)),
-                            "ge" => c.generos.iter().position(|g| g.nome == resto).map(|i| Linha::Genero(i, true)),
+                            "al" => c
+                                .albuns
+                                .iter()
+                                .position(|a| a.chave == resto)
+                                .map(|i| Linha::Album(i, true)),
+                            "ar" => artistas
+                                .iter()
+                                .position(|a| a.nome == resto)
+                                .map(|i| Linha::Artista(i, true)),
+                            "ge" => c
+                                .generos
+                                .iter()
+                                .position(|g| g.nome == resto)
+                                .map(|i| Linha::Genero(i, true)),
                             _ => None,
                         }
                     })
@@ -246,8 +261,12 @@ impl Casca {
             .h_full()
             .when(crate::layout::atual().barra_em_cima, |d| d.mt(px(8.0)))
             // o vão do lado do conteúdo é a alça de arrasto (render.rs), não margem
-            .when(crate::layout::atual().lateral != crate::layout::Lado::Direita, |d| d.ml(px(8.0)))
-            .when(crate::layout::atual().lateral == crate::layout::Lado::Direita, |d| d.mr(px(8.0)))
+            .when(crate::layout::atual().lateral != crate::layout::Lado::Direita, |d| {
+                d.ml(px(8.0))
+            })
+            .when(crate::layout::atual().lateral == crate::layout::Lado::Direita, |d| {
+                d.mr(px(8.0))
+            })
             .mb(px(8.0))
             .pt(px(12.0))
             .px(px(6.0))
@@ -271,7 +290,8 @@ impl Casca {
                             "lateral_bib",
                             n,
                             cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                                r.map(|i| me.linha_lateral(i, &l2[i], &vv, cx).into_any_element()).collect()
+                                r.map(|i| me.linha_lateral(i, &l2[i], &vv, cx).into_any_element())
+                                    .collect()
                             }),
                         )
                         .track_scroll(&h_rol)
@@ -312,7 +332,12 @@ impl Casca {
                         .text_color(if sel { v.ac() } else { v.texto() })
                         .child(titulo),
                 )
-                .child(tipo(div(), t().tipo.caption).truncate().text_color(v.tenue()).child(sub))
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .truncate()
+                        .text_color(v.tenue())
+                        .child(sub),
+                )
         };
         let pino = |fixado: bool| {
             div()
@@ -323,8 +348,11 @@ impl Casca {
         let marcada = |lugar: Option<Lugar>| lugar.is_some_and(|l| l == lugar_agora);
         match l {
             Linha::Amei => {
-                let sel = self.tela == Tela::Playlists && self.listas.sel.is_some() && self.listas.sel == self.id_amei();
-                let n = self.id_amei().map(|id| self.listas.contagens.get(&id).copied().unwrap_or(0));
+                let sel =
+                    self.tela == Tela::Playlists && self.listas.sel.is_some() && self.listas.sel == self.id_amei();
+                let n = self
+                    .id_amei()
+                    .map(|id| self.listas.contagens.get(&id).copied().unwrap_or(0));
                 base.cursor_pointer()
                     .com_papel(Role::TreeItem, tr!("Amei"))
                     .aria_selected(sel)
@@ -333,7 +361,10 @@ impl Casca {
                     .child(texto(
                         tr!("Amei").into(),
                         match n {
-                            Some(n) => trf!("Playlist · {a0}", a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))),
+                            Some(n) => trf!(
+                                "Playlist · {a0}",
+                                a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                            ),
                             None => tr!("As faixas que você amou").into(),
                         },
                         sel,
@@ -353,14 +384,11 @@ impl Casca {
                     .com_papel(Role::TreeItem, titulo)
                     .aria_expanded(aberta)
                     .bg(v.ac_a(0.05 * h))
-                    .child(
-                        div()
-                            .size(px(16.0))
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .child(ico(if giro > 0.5 { "chevron-down" } else { "chevron-right" }, 14.0, v.fraco())),
-                    )
+                    .child(div().size(px(16.0)).flex().items_center().justify_center().child(ico(
+                        if giro > 0.5 { "chevron-down" } else { "chevron-right" },
+                        14.0,
+                        v.fraco(),
+                    )))
                     .child(
                         tipo(div(), t().tipo.caption)
                             .flex_1()
@@ -368,7 +396,12 @@ impl Casca {
                             .text_color(v.fraco())
                             .child(titulo),
                     )
-                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).font_features(tnum()).child(total.to_string()))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .font_features(tnum())
+                            .child(total.to_string()),
+                    )
                     .on_click(cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Secao(k), w, cx);
                         cx.notify();
@@ -376,8 +409,8 @@ impl Casca {
                     // soltar em "Fixados" fixa; em "Playlists", leva a playlist para a raiz
                     .when(k == "fixados" || k == "playlists", |d| {
                         let realce = v.ac_a(0.18);
-                        d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(
-                            move |me, a: &ArrastoBib, w, cx| {
+                        d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
+                            .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
                                 if k == "fixados" {
                                     if let Some(c) = a.fixar.clone() {
                                         me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
@@ -386,8 +419,7 @@ impl Casca {
                                     me.executar(&Acao::Lista(AcaoLista::MoverPara { id, pasta: None }), w, cx);
                                 }
                                 cx.notify();
-                            },
-                        ))
+                            }))
                     })
             }
             Linha::SoltarFixados => {
@@ -397,7 +429,11 @@ impl Casca {
                     .border_dashed()
                     .border_color(hsla(com_alfa(v.p.outline, 0.8)))
                     .child(ico("pin", 12.0, v.tenue()))
-                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!("Arraste para cá para fixar")))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .child(tr!("Arraste para cá para fixar")),
+                    )
                     .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
                     .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(c) = a.fixar.clone() {
@@ -430,7 +466,14 @@ impl Casca {
                     })
                     .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(pl) = a.playlist {
-                            me.executar(&Acao::Lista(AcaoLista::MoverPara { id: pl, pasta: Some(id) }), w, cx);
+                            me.executar(
+                                &Acao::Lista(AcaoLista::MoverPara {
+                                    id: pl,
+                                    pasta: Some(id),
+                                }),
+                                w,
+                                cx,
+                            );
                         }
                         cx.notify();
                     }))
@@ -443,7 +486,12 @@ impl Casca {
                 let capa = self.listas.capas.get(id).and_then(|v| v.first().cloned());
                 let n = self.listas.total(&p);
                 let inteligente = !p.regras.is_empty();
-                let capa_el = self.capa_pilha(capa.as_deref(), 36.0, if inteligente { "list-filter" } else { "list-music" }, v);
+                let capa_el = self.capa_pilha(
+                    capa.as_deref(),
+                    36.0,
+                    if inteligente { "list-filter" } else { "list-music" },
+                    v,
+                );
                 self.linha_navegavel(base, l.clone(), i, sel, h, cx)
                     .pl(px(8.0 + 14.0 * *nivel as f32))
                     .child(capa_el)
@@ -451,7 +499,11 @@ impl Casca {
                         p.nome.clone(),
                         format!(
                             "{} · {}",
-                            if inteligente { tr!("Lista inteligente") } else { tr!("Playlist") },
+                            if inteligente {
+                                tr!("Lista inteligente")
+                            } else {
+                                tr!("Playlist")
+                            },
                             super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
                         ),
                         sel,
@@ -489,33 +541,73 @@ impl Casca {
                 let n = g.faixas.len();
                 self.linha_navegavel(base, l.clone(), i, sel, h, cx)
                     .child(capa_genero(&g.nome, 36.0, v))
-                    .child(texto(g.nome.clone(), trf!("Gênero · {a0}", a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))), sel))
+                    .child(texto(
+                        g.nome.clone(),
+                        trf!(
+                            "Gênero · {a0}",
+                            a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                        ),
+                        sel,
+                    ))
                     .child(pino(*fixado))
             }
         }
     }
 
     /// Clique leva para lá (com Ctrl, numa aba nova); botão direito: nova aba e fixar.
-    fn linha_navegavel(&mut self, base: Stateful<Div>, l: Linha, _i: usize, sel: bool, h: f32, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn linha_navegavel(
+        &mut self,
+        base: Stateful<Div>,
+        l: Linha,
+        _i: usize,
+        sel: bool,
+        h: f32,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         // R7.9: arrastar a linha (para uma pasta, para os Fixados, ou entre os fixados)
         let chave = l.chave_fixar(self);
         let playlist = match l {
             Linha::Playlist(id, ..) => Some(id),
             _ => None,
         };
-        let fixado = matches!(l, Linha::Playlist(_, _, true) | Linha::Album(_, true) | Linha::Artista(_, true) | Linha::Genero(_, true));
-        let titulo = self.rotulo_da_aba(&crate::abas::Aba { lugar: l.lugar(self).unwrap_or_else(|| self.lugar_atual()), fixa: None, atras: Vec::new() }).0;
+        let fixado = matches!(
+            l,
+            Linha::Playlist(_, _, true) | Linha::Album(_, true) | Linha::Artista(_, true) | Linha::Genero(_, true)
+        );
+        let titulo = self
+            .rotulo_da_aba(&crate::abas::Aba {
+                lugar: l.lugar(self).unwrap_or_else(|| self.lugar_atual()),
+                fixa: None,
+                atras: Vec::new(),
+            })
+            .0;
         let titulo_a11y = titulo.clone();
-        let arrasto = ArrastoBib { playlist, fixar: chave.clone(), titulo, fundo: hsla(self.acento()), texto: V::h(cor::sobre_ui(self.acento())) };
+        let arrasto = ArrastoBib {
+            playlist,
+            fixar: chave.clone(),
+            titulo,
+            fundo: hsla(self.acento()),
+            texto: V::h(cor::sobre_ui(self.acento())),
+        };
         let realce = hsla(com_alfa(self.acento(), 0.18));
-        let base = base.on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone())).when(fixado, |d| {
-            d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce)).on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
-                if let Some(c) = a.fixar.clone() {
-                    me.executar(&Acao::FixarEm { chave: c, antes: chave.clone() }, w, cx);
-                }
-                cx.notify();
-            }))
-        });
+        let base = base
+            .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
+            .when(fixado, |d| {
+                d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
+                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                        if let Some(c) = a.fixar.clone() {
+                            me.executar(
+                                &Acao::FixarEm {
+                                    chave: c,
+                                    antes: chave.clone(),
+                                },
+                                w,
+                                cx,
+                            );
+                        }
+                        cx.notify();
+                    }))
+            });
         let (l1, l2) = (l.clone(), l);
         base.cursor_pointer()
             .com_papel(Role::TreeItem, titulo_a11y)
@@ -538,12 +630,20 @@ impl Casca {
                     let Some(lugar) = l2.lugar(me) else {
                         return;
                     };
-                    let mut itens = vec![ItemSuspenso::novo("app-window", tr!("Abrir em nova aba"), Acao::Aba(AcaoAba::Nova(lugar)))];
+                    let mut itens = vec![ItemSuspenso::novo(
+                        "app-window",
+                        tr!("Abrir em nova aba"),
+                        Acao::Aba(AcaoAba::Nova(lugar)),
+                    )];
                     if let Some(k) = l2.chave_fixar(me) {
                         let fixado = me.motor.config().interface.fixados.contains(&k);
                         itens.push(ItemSuspenso::novo(
                             if fixado { "pin-off" } else { "pin" },
-                            if fixado { tr!("Desafixar") } else { tr!("Fixar na Biblioteca") },
+                            if fixado {
+                                tr!("Desafixar")
+                            } else {
+                                tr!("Fixar na Biblioteca")
+                            },
                             Acao::Fixar(k),
                         ));
                     }
@@ -563,7 +663,13 @@ impl Casca {
                 .text_color(v.fraco())
                 .child(tr!("Sua biblioteca")),
         );
-        for tl in [Tela::Playlists, Tela::Albuns, Tela::Artistas, Tela::Faixas, Tela::Generos] {
+        for tl in [
+            Tela::Playlists,
+            Tela::Albuns,
+            Tela::Artistas,
+            Tela::Faixas,
+            Tela::Generos,
+        ] {
             let ativa = tl == atual;
             let chave = format!("h_ficha_{}", tl.chave());
             let h = self.v(&chave, 0.0);

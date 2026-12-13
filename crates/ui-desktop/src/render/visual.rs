@@ -9,7 +9,11 @@ use gpui_kit::{Bounds, PathBuilder, Pixels, Point, fill, linear_color_stop, line
 use super::*;
 
 /// Estilos do visualizador, na ordem em que o clique alterna.
-pub const ESTILOS_VIS: [(&str, &str); 3] = [("chamas", tr_chave!("Chamas")), ("linhas", tr_chave!("Linhas")), ("barras", tr_chave!("Barras"))];
+pub const ESTILOS_VIS: [(&str, &str); 3] = [
+    ("chamas", tr_chave!("Chamas")),
+    ("linhas", tr_chave!("Linhas")),
+    ("barras", tr_chave!("Barras")),
+];
 
 /// Comprimento de uma ondulação da linha do tempo, em px.
 const ONDA_PASSO: f32 = 22.0;
@@ -31,7 +35,10 @@ impl Casca {
             let mut e = self.vis_estado.borrow_mut();
             // a caixa vem do desenho; quem a grava é o canvas abaixo
             let caixa = e.caixa;
-            let novo = crate::ilhas::EstadoVis { caixa: if novo.aberto < 0.01 { None } else { caixa }, ..novo };
+            let novo = crate::ilhas::EstadoVis {
+                caixa: if novo.aberto < 0.01 { None } else { caixa },
+                ..novo
+            };
             let m = *e != novo;
             *e = novo;
             m
@@ -209,7 +216,10 @@ pub fn pintar_picos(
         let cor = if x + bw / 2.0 <= corte {
             feito
         } else if x <= ate_hover {
-            Hsla { a: (resto.a * 2.2).min(1.0), ..resto }
+            Hsla {
+                a: (resto.a * 2.2).min(1.0),
+                ..resto
+            }
         } else {
             resto
         };
@@ -225,7 +235,15 @@ pub fn fase_onda() -> f32 {
 }
 
 /// `opac`: a caixa aparecendo ou sumindo (0 a 1).
-pub(crate) fn pintar_visualizador(b: Bounds<Pixels>, bandas: &[f32], estilo: &str, acento: Cor, fundo: Cor, opac: f32, w: &mut Window) {
+pub(crate) fn pintar_visualizador(
+    b: Bounds<Pixels>,
+    bandas: &[f32],
+    estilo: &str,
+    acento: Cor,
+    fundo: Cor,
+    opac: f32,
+    w: &mut Window,
+) {
     let (lx, ly) = (x0(&b), y0(&b));
     let (larg, alt) = (f32::from(b.size.width), f32::from(b.size.height));
     let pe = 3.0; // respiro em cima e embaixo

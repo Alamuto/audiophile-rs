@@ -46,7 +46,9 @@ static ESCUTA: Mutex<Option<(TcpListener, String)>> = Mutex::new(None);
 
 /// FNV-1a de 64 bits: estável entre versões (o nome do mutex não pode mudar de uma compilação para outra).
 fn fnv(s: &str) -> u64 {
-    s.bytes().fold(0xcbf2_9ce4_8422_2325, |h, b| (h ^ b as u64).wrapping_mul(0x0100_0000_01b3))
+    s.bytes().fold(0xcbf2_9ce4_8422_2325, |h, b| {
+        (h ^ b as u64).wrapping_mul(0x0100_0000_01b3)
+    })
 }
 
 fn chave_do_perfil(dados: &Path) -> String {
@@ -61,7 +63,12 @@ fn codigo_novo() -> String {
     for i in 0..2u64 {
         let mut h = std::collections::hash_map::RandomState::new().build_hasher();
         h.write_u64(i);
-        h.write_u128(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos());
+        h.write_u128(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos(),
+        );
         h.write_u32(std::process::id());
         s.push_str(&format!("{:016x}", h.finish()));
     }
@@ -70,12 +77,21 @@ fn codigo_novo() -> String {
 
 /// Tenta entregar o pedido a uma cópia já aberta. `true`: entregue (esta cópia fecha).
 fn entregar(dados: &Path, pedido: &Pedido) -> bool {
-    let Ok(texto) = std::fs::read_to_string(dados.join(ARQUIVO)) else { return false };
-    let Ok(end) = serde_json::from_str::<Endereco>(&texto) else { return false };
+    let Ok(texto) = std::fs::read_to_string(dados.join(ARQUIVO)) else {
+        return false;
+    };
+    let Ok(end) = serde_json::from_str::<Endereco>(&texto) else {
+        return false;
+    };
     let alvo = SocketAddr::from(([127, 0, 0, 1], end.porta));
-    let Ok(mut s) = TcpStream::connect_timeout(&alvo, Duration::from_millis(800)) else { return false };
+    let Ok(mut s) = TcpStream::connect_timeout(&alvo, Duration::from_millis(800)) else {
+        return false;
+    };
     let _ = s.set_read_timeout(Some(Duration::from_secs(3)));
-    let Ok(mut linha) = serde_json::to_string(&Mensagem { codigo: end.codigo, pedido: pedido.clone() }) else {
+    let Ok(mut linha) = serde_json::to_string(&Mensagem {
+        codigo: end.codigo,
+        pedido: pedido.clone(),
+    }) else {
         return false;
     };
     linha.push('\n');
@@ -90,7 +106,10 @@ fn entregar(dados: &Path, pedido: &Pedido) -> bool {
 fn assumir(dados: &Path) -> std::io::Result<()> {
     let l = TcpListener::bind(("127.0.0.1", 0))?;
     let codigo = codigo_novo();
-    let end = Endereco { porta: l.local_addr()?.port(), codigo: codigo.clone() };
+    let end = Endereco {
+        porta: l.local_addr()?.port(),
+        codigo: codigo.clone(),
+    };
     std::fs::create_dir_all(dados)?;
     let tmp = dados.join(format!("{ARQUIVO}.tmp"));
     std::fs::write(&tmp, serde_json::to_vec(&end).map_err(std::io::Error::other)?)?;
@@ -158,7 +177,9 @@ fn atender(s: TcpStream, codigo: &str, tx: &async_channel::Sender<ComandoSistema
     if leitor.by_ref().take(64 * 1024).read_line(&mut linha).is_err() {
         return;
     }
-    let Ok(m) = serde_json::from_str::<Mensagem>(&linha) else { return };
+    let Ok(m) = serde_json::from_str::<Mensagem>(&linha) else {
+        return;
+    };
     if m.codigo != codigo {
         return;
     }
@@ -173,7 +194,9 @@ fn atender(s: TcpStream, codigo: &str, tx: &async_channel::Sender<ComandoSistema
 
 /// Passa a atender as outras cópias (uma linha por conexão), mandando os pedidos para a interface.
 pub fn ouvir(tx: async_channel::Sender<ComandoSistema>) {
-    let Some((l, codigo)) = ESCUTA.lock().unwrap().take() else { return };
+    let Some((l, codigo)) = ESCUTA.lock().unwrap().take() else {
+        return;
+    };
     let _ = std::thread::Builder::new().name("instancia".into()).spawn(move || {
         for s in l.incoming().flatten() {
             atender(s, &codigo, &tx);
@@ -240,7 +263,10 @@ mod testes {
     #[test]
     fn perfis_diferentes_chaves_diferentes() {
         assert_ne!(chave_do_perfil(Path::new("C:/a")), chave_do_perfil(Path::new("C:/b")));
-        assert_eq!(chave_do_perfil(Path::new("C:/A/x")), chave_do_perfil(Path::new("c:/a/X")));
+        assert_eq!(
+            chave_do_perfil(Path::new("C:/A/x")),
+            chave_do_perfil(Path::new("c:/a/X"))
+        );
         assert_ne!(codigo_novo(), codigo_novo());
     }
 }

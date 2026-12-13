@@ -266,7 +266,11 @@ impl Regras {
         }
         let mut r = self.clone();
         r.todas = true;
-        let nova = Regra { campo, op: Op::E, valor: valor.to_owned() };
+        let nova = Regra {
+            campo,
+            op: Op::E,
+            valor: valor.to_owned(),
+        };
         if !r.regras.contains(&nova) {
             r.regras.push(nova);
         }
@@ -523,7 +527,11 @@ mod testes {
     fn filtro_soma_regra_so_quando_cabe() {
         let amei = Regras {
             todas: false,
-            regras: vec![Regra { campo: Campo::Amada, op: Op::E, valor: "sim".into() }],
+            regras: vec![Regra {
+                campo: Campo::Amada,
+                op: Op::E,
+                valor: "sim".into(),
+            }],
             ..Regras::default()
         };
         let r = amei.com_filtro(Campo::Artista, "Angra").unwrap();
@@ -532,7 +540,11 @@ mod testes {
         assert_eq!(r.regras[1].op, Op::E);
         // repetir o mesmo filtro não duplica
         assert_eq!(r.com_filtro(Campo::Artista, "Angra").unwrap().regras.len(), 2);
-        let ou = Regras { todas: false, regras: vec![r.regras[0].clone(), r.regras[1].clone()], ..Regras::default() };
+        let ou = Regras {
+            todas: false,
+            regras: vec![r.regras[0].clone(), r.regras[1].clone()],
+            ..Regras::default()
+        };
         assert!(ou.com_filtro(Campo::Genero, "Metal").is_none());
     }
 

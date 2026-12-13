@@ -173,7 +173,13 @@ pub struct ConfigBiblioteca {
 
 impl Default for ConfigBiblioteca {
     fn default() -> Self {
-        Self { separadores: vec![], excluidas: vec![], ocultos: false, so_musica: true, colaboradores: false }
+        Self {
+            separadores: vec![],
+            excluidas: vec![],
+            ocultos: false,
+            so_musica: true,
+            colaboradores: false,
+        }
     }
 }
 
@@ -264,15 +270,23 @@ fn caminho_excluido(caminho: &str, c: &ConfigBiblioteca) -> bool {
     if !c.ocultos && p.split('/').any(|s| s.len() > 1 && s.starts_with('.')) {
         return true;
     }
-    const NAO_MUSICA: [&str; 6] =
-        ["/Ringtones/", "/Notifications/", "/Alarms/", "/Recordings/", "/Call recordings/", "/Audiobooks/"];
+    const NAO_MUSICA: [&str; 6] = [
+        "/Ringtones/",
+        "/Notifications/",
+        "/Alarms/",
+        "/Recordings/",
+        "/Call recordings/",
+        "/Audiobooks/",
+    ];
     c.so_musica && NAO_MUSICA.iter().any(|f| p.contains(f))
 }
 
 /// Ranking por chave, do mais tocado; empate pelo tempo ouvido.
 fn ranking(m: std::collections::HashMap<String, (String, u32, u64)>, n: usize) -> Vec<Contagem> {
-    let mut v: Vec<Contagem> =
-        m.into_iter().map(|(chave, (nome, vezes, ms))| Contagem { nome, chave, vezes, ms }).collect();
+    let mut v: Vec<Contagem> = m
+        .into_iter()
+        .map(|(chave, (nome, vezes, ms))| Contagem { nome, chave, vezes, ms })
+        .collect();
     v.sort_by(|a, b| b.vezes.cmp(&a.vezes).then(b.ms.cmp(&a.ms)).then(a.nome.cmp(&b.nome)));
     v.truncate(n);
     v
@@ -311,12 +325,25 @@ fn agora_s() -> i64 {
 fn letra_info(l: core_meta::letras::Letra, origem: &str) -> LetraInfo {
     use core_meta::letras::Letra;
     let (sincronizada, linhas) = match l {
-        Letra::Sincronizada(v) => {
-            (true, v.into_iter().map(|x| LinhaLetra { inicio_ms: x.inicio_ms, texto: x.texto }).collect())
-        }
-        Letra::Simples(v) => (false, v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect()),
+        Letra::Sincronizada(v) => (
+            true,
+            v.into_iter()
+                .map(|x| LinhaLetra {
+                    inicio_ms: x.inicio_ms,
+                    texto: x.texto,
+                })
+                .collect(),
+        ),
+        Letra::Simples(v) => (
+            false,
+            v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect(),
+        ),
     };
-    LetraInfo { sincronizada, linhas, origem: origem.to_owned() }
+    LetraInfo {
+        sincronizada,
+        linhas,
+        origem: origem.to_owned(),
+    }
 }
 
 /// A letra do LRCLIB guardada no banco (a sincronizada vence). `None`: o serviço não tinha.
@@ -326,12 +353,19 @@ fn guardada_em_info(g: &core_store::servicos::LetraGuardada) -> Option<LetraInfo
         return Some(letra_info(l, origem));
     }
     let s = g.simples.as_deref()?;
-    Some(letra_info(core_meta::letras::Letra::Simples(s.lines().map(str::to_owned).collect()), origem))
+    Some(letra_info(
+        core_meta::letras::Letra::Simples(s.lines().map(str::to_owned).collect()),
+        origem,
+    ))
 }
 
 impl Biblioteca {
     fn tipo_artista(&self) -> TipoArtista {
-        if self.config.lock().map(|c| c.colaboradores).unwrap_or(false) { TipoArtista::Todos } else { TipoArtista::Album }
+        if self.config.lock().map(|c| c.colaboradores).unwrap_or(false) {
+            TipoArtista::Todos
+        } else {
+            TipoArtista::Album
+        }
     }
 
     fn montar(&self) -> Result<Arc<Colecao>, ErroBiblioteca> {
@@ -351,7 +385,10 @@ impl Biblioteca {
             (linhas, raizes)
         };
         let cfg = self.config.lock().unwrap().clone();
-        let linhas: Vec<_> = linhas.into_iter().filter(|l| !caminho_excluido(&l.caminho, &cfg)).collect();
+        let linhas: Vec<_> = linhas
+            .into_iter()
+            .filter(|l| !caminho_excluido(&l.caminho, &cfg))
+            .collect();
         let seps: Vec<&str> = if cfg.separadores.is_empty() {
             core_library::agrupar::SEPARADORES_PADRAO.to_vec()
         } else {
@@ -432,7 +469,12 @@ impl Biblioteca {
     pub fn albuns_alheios(&self, pasta: String) -> HashMap<String, u32> {
         let base = PathBuf::from(&pasta);
         let nossos = sync::recepcao::Indice::ler(&base);
-        let faixas = self.banco.lock().ok().and_then(|b| b.faixas_sob(&pasta).ok()).unwrap_or_default();
+        let faixas = self
+            .banco
+            .lock()
+            .ok()
+            .and_then(|b| b.faixas_sob(&pasta).ok())
+            .unwrap_or_default();
         let raiz = pasta.trim_end_matches(['/', '\\']).replace('\\', "/");
         let mut v: HashMap<String, u32> = HashMap::new();
         for f in faixas {
@@ -517,12 +559,28 @@ impl Biblioteca {
     }
 
     /// R7.5: o feed do Descobrir (índices em `colecao().faixas`), uma faixa por álbum, as menos ouvidas antes.
-    pub fn descobrir(&self, genero: Option<String>, semente: u64, n: u32, pular: Vec<String>) -> Result<Vec<u32>, ErroBiblioteca> {
+    pub fn descobrir(
+        &self,
+        genero: Option<String>,
+        semente: u64,
+        n: u32,
+        pular: Vec<String>,
+    ) -> Result<Vec<u32>, ErroBiblioteca> {
         let c = self.montar()?;
         let pular: std::collections::HashSet<&str> = pular.iter().map(String::as_str).collect();
-        let ids: std::collections::HashSet<i64> =
-            c.faixas.iter().filter(|f| pular.contains(f.caminho.as_str())).map(|f| f.id).collect();
-        Ok(u(&core_library::descobrir::feed(&c, genero.as_deref(), semente, n as usize, &ids)))
+        let ids: std::collections::HashSet<i64> = c
+            .faixas
+            .iter()
+            .filter(|f| pular.contains(f.caminho.as_str()))
+            .map(|f| f.id)
+            .collect();
+        Ok(u(&core_library::descobrir::feed(
+            &c,
+            genero.as_deref(),
+            semente,
+            n as usize,
+            &ids,
+        )))
     }
 
     /// Os gêneros com faixas bastantes para um feed.
@@ -531,13 +589,25 @@ impl Biblioteca {
     }
 
     /// Faixas parecidas com a do índice `base` (mesmo artista, gênero, época): a Rádio e "Parecidas".
-    pub fn parecidas(&self, base: u32, n: u32, semente: u64, evitar_artistas: Vec<String>) -> Result<Vec<u32>, ErroBiblioteca> {
+    pub fn parecidas(
+        &self,
+        base: u32,
+        n: u32,
+        semente: u64,
+        evitar_artistas: Vec<String>,
+    ) -> Result<Vec<u32>, ErroBiblioteca> {
         let c = self.montar()?;
         let ev = core_library::parecidas::Evitar {
             artistas: evitar_artistas.into_iter().map(|a| a.to_lowercase()).collect(),
             ..Default::default()
         };
-        Ok(u(&core_library::parecidas::parecidas(&c, base as usize, n as usize, semente, &ev)))
+        Ok(u(&core_library::parecidas::parecidas(
+            &c,
+            base as usize,
+            n as usize,
+            semente,
+            &ev,
+        )))
     }
 
     /// A página de um artista: lançamentos separados, participações, as suas mais tocadas e o destaque.
@@ -564,15 +634,27 @@ impl Biblioteca {
             .creditos(&caminho)
             .unwrap_or_default()
             .into_iter()
-            .map(|c| CreditoInfo { papel: c.papel, nome: c.nome })
+            .map(|c| CreditoInfo {
+                papel: c.papel,
+                nome: c.nome,
+            })
             .collect()
     }
 
     /// A forma de onda e o clímax de uma faixa (analisa uma vez; fica em `ondas/` ao lado das capas).
     pub fn onda(&self, caminho: String) -> Option<OndaInfo> {
         let cache = self.capas.parent()?.join("ondas");
-        let o = core_audio::onda::obter(&cache, std::path::Path::new(&caminho), &std::sync::atomic::AtomicBool::new(false)).ok()?;
-        Some(OndaInfo { picos: o.picos, climax_s: o.climax, duracao_s: o.duracao })
+        let o = core_audio::onda::obter(
+            &cache,
+            std::path::Path::new(&caminho),
+            &std::sync::atomic::AtomicBool::new(false),
+        )
+        .ok()?;
+        Some(OndaInfo {
+            picos: o.picos,
+            climax_s: o.climax,
+            duracao_s: o.duracao,
+        })
     }
 
     /// Busca na coleção (sem acento, aproximada), a cada tecla.
@@ -637,7 +719,11 @@ impl Biblioteca {
 
     /// A reprodução mais nova que veio do PC (0 sem nenhuma): de onde pedir as próximas.
     pub fn historico_pc_ultimo(&self) -> i64 {
-        self.banco.lock().ok().and_then(|b| b.historico_ultimo(ORIGEM_PC).ok()).unwrap_or(0)
+        self.banco
+            .lock()
+            .ok()
+            .and_then(|b| b.historico_ultimo(ORIGEM_PC).ok())
+            .unwrap_or(0)
     }
 
     /// Junta ao histórico daqui as reproduções do PC (a resposta de `historico_pc`): as estatísticas do
@@ -646,7 +732,12 @@ impl Biblioteca {
     pub fn importar_historico_pc(&self, json: String) -> Result<u32, ErroBiblioteca> {
         let v: serde_json::Value = serde_json::from_str(&json).map_err(falhou)?;
         let c = self.montar()?;
-        let norma = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
+        let norma = |s: &str| {
+            s.chars()
+                .filter(|c| c.is_alphanumeric())
+                .flat_map(char::to_lowercase)
+                .collect::<String>()
+        };
         let mut por_nome: HashMap<(String, String), usize> = HashMap::new();
         for (i, f) in c.faixas.iter().enumerate() {
             let art = f.artistas.first().map(String::as_str).unwrap_or("");
@@ -669,7 +760,10 @@ impl Biblioteca {
                 bruto.split(", ").map(str::to_owned).filter(|s| !s.is_empty()).collect()
             };
             let achada = por_nome
-                .get(&(norma(&titulo), norma(artistas.first().map(String::as_str).unwrap_or(""))))
+                .get(&(
+                    norma(&titulo),
+                    norma(artistas.first().map(String::as_str).unwrap_or("")),
+                ))
                 .map(|&i| &c.faixas[i]);
             b.registrar_reproducao(&Reproducao {
                 faixa_id: achada.map(|f| f.id),
@@ -690,7 +784,12 @@ impl Biblioteca {
 
     /// As últimas faixas tocadas neste celular (caminhos, da mais recente), sem repetir.
     pub fn recentes(&self, limite: u32) -> Result<Vec<String>, ErroBiblioteca> {
-        let h = self.banco.lock().unwrap().historico(limite as usize * 8).map_err(falhou)?;
+        let h = self
+            .banco
+            .lock()
+            .unwrap()
+            .historico(limite as usize * 8)
+            .map_err(falhou)?;
         let mut v: Vec<String> = Vec::new();
         for r in h.into_iter().filter(|r| r.aparelho != ORIGEM_PC) {
             if !v.contains(&r.caminho) {
@@ -707,7 +806,13 @@ impl Biblioteca {
     pub fn historico(&self, limite: u32) -> Result<Vec<Ouvida>, ErroBiblioteca> {
         let h = self.banco.lock().unwrap().historico(limite as usize).map_err(falhou)?;
         Ok(h.into_iter()
-            .map(|r| Ouvida { caminho: r.caminho, titulo: r.titulo, artistas: r.artistas, quando: r.quando, tocado_ms: r.tocado_ms })
+            .map(|r| Ouvida {
+                caminho: r.caminho,
+                titulo: r.titulo,
+                artistas: r.artistas,
+                quando: r.quando,
+                tocado_ms: r.tocado_ms,
+            })
             .collect())
     }
 
@@ -794,7 +899,12 @@ impl Biblioteca {
                 continue;
             }
             let faixas = b.faixas_da_playlist(p.id).map_err(falhou)?;
-            v.push(PlaylistInfo { id: p.id, nome: p.nome, faixas, modificada: p.modificada });
+            v.push(PlaylistInfo {
+                id: p.id,
+                nome: p.nome,
+                faixas,
+                modificada: p.modificada,
+            });
         }
         v.sort_by_key(|a| std::cmp::Reverse(a.modificada));
         Ok(v)
@@ -818,14 +928,28 @@ impl Biblioteca {
     }
 
     /// Acrescenta no fim; com `sem_repetir`, o que já está fica de fora. Devolve quantas entraram.
-    pub fn adicionar_a_playlist(&self, id: i64, caminhos: Vec<String>, sem_repetir: bool) -> Result<u32, ErroBiblioteca> {
-        let n = self.banco.lock().unwrap().adicionar_a_playlist(id, &caminhos, sem_repetir).map_err(falhou)?;
+    pub fn adicionar_a_playlist(
+        &self,
+        id: i64,
+        caminhos: Vec<String>,
+        sem_repetir: bool,
+    ) -> Result<u32, ErroBiblioteca> {
+        let n = self
+            .banco
+            .lock()
+            .unwrap()
+            .adicionar_a_playlist(id, &caminhos, sem_repetir)
+            .map_err(falhou)?;
         Ok(n as u32)
     }
 
     /// Reordenar ou tirar faixas: a lista nova inteira.
     pub fn definir_faixas_da_playlist(&self, id: i64, caminhos: Vec<String>) -> Result<(), ErroBiblioteca> {
-        self.banco.lock().unwrap().definir_faixas_da_playlist(id, &caminhos).map_err(falhou)
+        self.banco
+            .lock()
+            .unwrap()
+            .definir_faixas_da_playlist(id, &caminhos)
+            .map_err(falhou)
     }
 
     /// Estatísticas do que tocou desde `desde` (segundos Unix; 0 = sempre). `fuso_s` é o deslocamento
@@ -843,7 +967,11 @@ impl Biblioteca {
         for r in h.iter().filter(|r| r.quando >= desde) {
             total += 1;
             ms += r.tocado_ms;
-            primeira = if primeira == 0 { r.quando } else { primeira.min(r.quando) };
+            primeira = if primeira == 0 {
+                r.quando
+            } else {
+                primeira.min(r.quando)
+            };
             distintas.insert(r.caminho.as_str());
             let local = r.quando + fuso_s;
             let dia = local.div_euclid(86_400);
@@ -919,7 +1047,10 @@ mod testes {
     }
 
     /// Segura a varredura no meio até o teste soltar.
-    struct Trava(std::sync::Mutex<Option<std::sync::mpsc::Sender<()>>>, std::sync::Mutex<std::sync::mpsc::Receiver<()>>);
+    struct Trava(
+        std::sync::Mutex<Option<std::sync::mpsc::Sender<()>>>,
+        std::sync::Mutex<std::sync::mpsc::Receiver<()>>,
+    );
     impl OuvinteVarredura for Trava {
         fn andamento(&self, fase: FaseVarredura, _: u32, _: u32) {
             if fase == FaseVarredura::Lendo
@@ -946,7 +1077,10 @@ mod testes {
 
         let (no_meio_tx, no_meio) = std::sync::mpsc::channel();
         let (soltar, soltar_rx) = std::sync::mpsc::channel();
-        let ouvinte = Arc::new(Trava(std::sync::Mutex::new(Some(no_meio_tx)), std::sync::Mutex::new(soltar_rx)));
+        let ouvinte = Arc::new(Trava(
+            std::sync::Mutex::new(Some(no_meio_tx)),
+            std::sync::Mutex::new(soltar_rx),
+        ));
         let b2 = bib.clone();
         let p2 = pasta.clone();
         let t = std::thread::spawn(move || b2.varrer(vec![p2], false, ouvinte).unwrap());
@@ -954,8 +1088,16 @@ mod testes {
         // a varredura está parada no meio: a coleção de antes sai já
         let (tx, rx) = std::sync::mpsc::channel();
         let b3 = bib.clone();
-        std::thread::spawn(move || tx.send((b3.colecao().unwrap().faixas.len(), b3.playlists().unwrap().len() + b3.recentes(40).unwrap().len())).unwrap());
-        let (n, _) = rx.recv_timeout(std::time::Duration::from_secs(3)).expect("a coleção esperou a varredura");
+        std::thread::spawn(move || {
+            tx.send((
+                b3.colecao().unwrap().faixas.len(),
+                b3.playlists().unwrap().len() + b3.recentes(40).unwrap().len(),
+            ))
+            .unwrap()
+        });
+        let (n, _) = rx
+            .recv_timeout(std::time::Duration::from_secs(3))
+            .expect("a coleção esperou a varredura");
         assert_eq!(n, 1);
         soltar.send(()).unwrap();
         assert_eq!(t.join().unwrap().novos, 1);
@@ -968,7 +1110,10 @@ mod testes {
     #[test]
     #[ignore = "estresse: pesado, rode à parte em release"]
     fn estresse_colecao_grande_no_celular() {
-        let n: usize = std::env::var("AUDIOPHILE_ESTRESSE_FAIXAS").ok().and_then(|v| v.parse().ok()).unwrap_or(50_000);
+        let n: usize = std::env::var("AUDIOPHILE_ESTRESSE_FAIXAS")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(50_000);
         let base = std::env::temp_dir().join("ffi-estresse");
         let musica = base.join("Music");
         let marca = musica.join(format!(".gerada-{n}"));
@@ -988,7 +1133,11 @@ mod testes {
         let pasta = musica.to_string_lossy().into_owned();
         let t = std::time::Instant::now();
         let r = bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
-        eprintln!("varredura inicial: {} faixas em {:.2} s", r.encontrados, t.elapsed().as_secs_f64());
+        eprintln!(
+            "varredura inicial: {} faixas em {:.2} s",
+            r.encontrados,
+            t.elapsed().as_secs_f64()
+        );
         assert_eq!(r.encontrados as usize, n);
         let t = std::time::Instant::now();
         let r = bib.varrer(vec![pasta.clone()], false, Arc::new(Mudo)).unwrap();
@@ -1008,14 +1157,22 @@ mod testes {
         }
         let t = std::time::Instant::now();
         let a = bib.buscar("Faixa 4242".into(), 50).unwrap();
-        eprintln!("busca: {} em {:.1} ms", a.faixas.len(), t.elapsed().as_secs_f64() * 1000.0);
+        eprintln!(
+            "busca: {} em {:.1} ms",
+            a.faixas.len(),
+            t.elapsed().as_secs_f64() * 1000.0
+        );
         let t = std::time::Instant::now();
         let _ = bib.recentes(40).unwrap();
         let _ = bib.playlists().unwrap();
         eprintln!("recentes + playlists: {:.1} ms", t.elapsed().as_secs_f64() * 1000.0);
         let t = std::time::Instant::now();
         let alheios = bib.albuns_alheios(pasta);
-        eprintln!("albuns_alheios: {} em {:.2} s", alheios.len(), t.elapsed().as_secs_f64());
+        eprintln!(
+            "albuns_alheios: {} em {:.2} s",
+            alheios.len(),
+            t.elapsed().as_secs_f64()
+        );
         let _ = std::fs::remove_dir_all(&dados);
     }
 
@@ -1044,7 +1201,13 @@ mod testes {
         let a = bib.buscar("primeira".into(), 10).unwrap();
         assert_eq!(a.faixas.len(), 1);
 
-        let caminho = c.faixas.iter().find(|f| f.titulo.contains("Primeira")).unwrap().caminho.clone();
+        let caminho = c
+            .faixas
+            .iter()
+            .find(|f| f.titulo.contains("Primeira"))
+            .unwrap()
+            .caminho
+            .clone();
         bib.tocou(caminho.clone(), 1500).unwrap();
         assert_eq!(bib.recentes(5).unwrap(), vec![caminho.clone()]);
         let c = bib.colecao().unwrap();
@@ -1079,7 +1242,11 @@ mod testes {
         assert_eq!(bib.recentes(5).unwrap(), vec![caminho.clone()]);
 
         // letra: o .lrc ao lado da música
-        std::fs::write(f1.with_extension("lrc"), "[00:01.00]primeira linha\n[00:02.50]segunda\n").unwrap();
+        std::fs::write(
+            f1.with_extension("lrc"),
+            "[00:01.00]primeira linha\n[00:02.50]segunda\n",
+        )
+        .unwrap();
         let l = bib.letra(caminho.clone()).unwrap();
         assert!(l.sincronizada);
         assert_eq!(l.linhas[1].inicio_ms, 2500);
@@ -1088,7 +1255,13 @@ mod testes {
         assert!(bib.buscar_letra_online(caminho.clone()).is_none());
 
         // letra do LRCLIB guardada no banco: sai sem rede, por `letra` e por `buscar_letra_online`
-        let outra = c.faixas.iter().find(|f| f.titulo.contains("Segunda")).unwrap().caminho.clone();
+        let outra = c
+            .faixas
+            .iter()
+            .find(|f| f.titulo.contains("Segunda"))
+            .unwrap()
+            .caminho
+            .clone();
         assert!(bib.letra(outra.clone()).is_none());
         let g = LetraGuardada {
             sincronizada: Some("[00:00.50]do LRCLIB\n".into()),
@@ -1104,7 +1277,11 @@ mod testes {
         assert_eq!(l.linhas[0].texto, "do LRCLIB");
         assert_eq!(bib.buscar_letra_online(outra.clone()).unwrap().linhas[0].inicio_ms, 500);
         // "não tem" há pouco: não pergunta de novo (e não precisa de rede para responder)
-        let nada = LetraGuardada { achou: false, quando: agora_s(), ..Default::default() };
+        let nada = LetraGuardada {
+            achou: false,
+            quando: agora_s(),
+            ..Default::default()
+        };
         bib.banco.lock().unwrap().gravar_letra_online(&outra, &nada).unwrap();
         assert!(bib.buscar_letra_online(outra.clone()).is_none());
         assert!(bib.letra(outra).is_none());
@@ -1112,18 +1289,29 @@ mod testes {
         // playlists: criar, acrescentar sem repetir, reordenar, apagar
         let outra = c.faixas.iter().find(|f| f.caminho != caminho).unwrap().caminho.clone();
         let id = bib.criar_playlist("Minha".into(), vec![caminho.clone()]).unwrap();
-        assert_eq!(bib.adicionar_a_playlist(id, vec![caminho.clone(), outra.clone()], true).unwrap(), 1);
-        bib.definir_faixas_da_playlist(id, vec![outra.clone(), caminho.clone()]).unwrap();
+        assert_eq!(
+            bib.adicionar_a_playlist(id, vec![caminho.clone(), outra.clone()], true)
+                .unwrap(),
+            1
+        );
+        bib.definir_faixas_da_playlist(id, vec![outra.clone(), caminho.clone()])
+            .unwrap();
         assert_eq!(bib.playlists().unwrap()[0].faixas, vec![outra.clone(), caminho.clone()]);
         bib.apagar_playlist(id).unwrap();
         assert!(bib.playlists().unwrap().is_empty());
 
         // pasta excluída some da coleção sem varrer de novo
-        bib.configurar(ConfigBiblioteca { excluidas: vec![musica.to_string_lossy().into_owned()], ..Default::default() });
+        bib.configurar(ConfigBiblioteca {
+            excluidas: vec![musica.to_string_lossy().into_owned()],
+            ..Default::default()
+        });
         assert!(bib.colecao().unwrap().faixas.is_empty());
         bib.configurar(ConfigBiblioteca::default());
         assert_eq!(bib.colecao().unwrap().faixas.len(), 2);
-        assert!(caminho_excluido("/sdcard/Ringtones/x.ogg", &ConfigBiblioteca::default()));
+        assert!(caminho_excluido(
+            "/sdcard/Ringtones/x.ogg",
+            &ConfigBiblioteca::default()
+        ));
         assert!(caminho_excluido("/sdcard/.oculta/x.ogg", &ConfigBiblioteca::default()));
         assert!(!caminho_excluido("/sdcard/Music/x.ogg", &ConfigBiblioteca::default()));
 

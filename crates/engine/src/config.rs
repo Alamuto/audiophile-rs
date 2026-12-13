@@ -49,7 +49,11 @@ pub struct Atualizacoes {
 
 impl Default for Atualizacoes {
     fn default() -> Self {
-        Self { verificar: true, pre_lancamentos: false, endereco: String::new() }
+        Self {
+            verificar: true,
+            pre_lancamentos: false,
+            endereco: String::new(),
+        }
     }
 }
 

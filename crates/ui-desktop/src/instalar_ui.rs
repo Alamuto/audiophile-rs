@@ -42,7 +42,11 @@ fn teste() -> Teste {
 fn args_teste() -> Vec<String> {
     let t = teste();
     let mut a = Vec::new();
-    for (k, v) in [("--registro-falso", t.registro), ("--pasta-instalar", t.pasta), ("--atalho", t.atalho)] {
+    for (k, v) in [
+        ("--registro-falso", t.registro),
+        ("--pasta-instalar", t.pasta),
+        ("--atalho", t.atalho),
+    ] {
         if let Some(v) = v {
             a.push(k.to_string());
             a.push(v.display().to_string());
@@ -65,7 +69,10 @@ pub fn registro() -> Box<dyn Registro> {
 
 /// Para onde instalar: o desvio de teste, onde já está instalado, ou o padrão.
 pub fn pasta_alvo(reg: &dyn Registro) -> PathBuf {
-    teste().pasta.or_else(|| inst::instalado_em(reg)).unwrap_or_else(inst::pasta_padrao)
+    teste()
+        .pasta
+        .or_else(|| inst::instalado_em(reg))
+        .unwrap_or_else(inst::pasta_padrao)
 }
 
 fn atalho_alvo() -> Option<PathBuf> {
@@ -126,12 +133,16 @@ fn criar_atalho(lnk: &Path, alvo: &Path) -> Result<(), String> {
         let l: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).map_err(|e| e.to_string())?;
         l.SetPath(&HSTRING::from(alvo.as_os_str())).map_err(|e| e.to_string())?;
         if let Some(p) = alvo.parent() {
-            l.SetWorkingDirectory(&HSTRING::from(p.as_os_str())).map_err(|e| e.to_string())?;
+            l.SetWorkingDirectory(&HSTRING::from(p.as_os_str()))
+                .map_err(|e| e.to_string())?;
         }
-        l.SetDescription(&HSTRING::from(tr!("Ouvir, organizar e baixar a sua música"))).map_err(|e| e.to_string())?;
-        l.SetIconLocation(&HSTRING::from(alvo.as_os_str()), 0).map_err(|e| e.to_string())?;
+        l.SetDescription(&HSTRING::from(tr!("Ouvir, organizar e baixar a sua música")))
+            .map_err(|e| e.to_string())?;
+        l.SetIconLocation(&HSTRING::from(alvo.as_os_str()), 0)
+            .map_err(|e| e.to_string())?;
         let f: IPersistFile = l.cast().map_err(|e| e.to_string())?;
-        f.Save(&HSTRING::from(lnk.as_os_str()), true).map_err(|e| e.to_string())?;
+        f.Save(&HSTRING::from(lnk.as_os_str()), true)
+            .map_err(|e| e.to_string())?;
     }
     Ok(())
 }
@@ -150,7 +161,10 @@ fn esperar(pid: Option<u32>) {
 /// `--instalar`: instala os executáveis ao lado deste e abre o instalado. Nunca volta.
 pub fn rodar_instalar(pid: Option<u32>, repassar: &[String]) -> ! {
     esperar(pid);
-    let origem = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)).unwrap_or_default();
+    let origem = std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(Path::to_path_buf))
+        .unwrap_or_default();
     let mut reg = registro();
     let pasta = pasta_alvo(reg.as_ref());
     match inst::instalar(&origem, &pasta, reg.as_mut()) {
@@ -168,7 +182,15 @@ pub fn rodar_instalar(pid: Option<u32>, repassar: &[String]) -> ! {
                 args.push(a.clone());
             }
             if let Err(e) = std::process::Command::new(&f.exe).args(&args).spawn() {
-                mensagem(&trf!("Instalado em {pasta}, mas não deu para abrir: {e}", pasta = pasta.display().to_string(), e = e), true, false);
+                mensagem(
+                    &trf!(
+                        "Instalado em {pasta}, mas não deu para abrir: {e}",
+                        pasta = pasta.display().to_string(),
+                        e = e
+                    ),
+                    true,
+                    false,
+                );
             }
             std::process::exit(0)
         }
@@ -183,20 +205,39 @@ pub fn rodar_instalar(pid: Option<u32>, repassar: &[String]) -> ! {
 pub fn rodar_desinstalar() -> ! {
     let reg = registro();
     let pasta = inst::instalado_em(reg.as_ref())
-        .or_else(|| std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)))
+        .or_else(|| {
+            std::env::current_exe()
+                .ok()
+                .and_then(|e| e.parent().map(Path::to_path_buf))
+        })
         .unwrap_or_default();
-    if !mensagem(tr!("Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá."), false, true) {
+    if !mensagem(
+        tr!(
+            "Desinstalar o Audiophile deste computador?\n\nSua coleção, playlists, histórico e configurações ficam guardados; se instalar de novo, está tudo lá."
+        ),
+        false,
+        true,
+    ) {
         std::process::exit(0)
     }
     let temp = std::env::temp_dir().join(format!("audiophile-desinstalar-{}.exe", std::process::id()));
     let ok = std::env::current_exe().and_then(|e| std::fs::copy(e, &temp)).is_ok();
-    let mut args = vec!["--desinstalar-fim".to_string(), pasta.display().to_string(), "--esperar".into(), std::process::id().to_string()];
+    let mut args = vec![
+        "--desinstalar-fim".to_string(),
+        pasta.display().to_string(),
+        "--esperar".into(),
+        std::process::id().to_string(),
+    ];
     args.extend(args_teste());
     if std::env::args().any(|a| a == "--sem-perguntar") {
         args.push("--sem-perguntar".into());
     }
     if !ok || std::process::Command::new(&temp).args(&args).spawn().is_err() {
-        mensagem(tr!("Não deu para desinstalar (a pasta temporária não aceitou a cópia)."), true, false);
+        mensagem(
+            tr!("Não deu para desinstalar (a pasta temporária não aceitou a cópia)."),
+            true,
+            false,
+        );
         std::process::exit(1)
     }
     std::process::exit(0)
@@ -215,21 +256,36 @@ pub fn rodar_desinstalar_fim(pasta: &Path, pid: Option<u32>) -> ! {
     }
     apagar_a_si_mesmo();
     if falhas.is_empty() {
-        mensagem(tr!("O Audiophile foi desinstalado. Seus dados continuam guardados."), false, false);
+        mensagem(
+            tr!("O Audiophile foi desinstalado. Seus dados continuam guardados."),
+            false,
+            false,
+        );
         std::process::exit(0)
     }
-    mensagem(&trf!("Desinstalado, com pendências (feche o app e tente de novo):\n{f}", f = falhas.join("\n")), true, false);
+    mensagem(
+        &trf!(
+            "Desinstalado, com pendências (feche o app e tente de novo):\n{f}",
+            f = falhas.join("\n")
+        ),
+        true,
+        false,
+    );
     std::process::exit(1)
 }
 
 /// A cópia temporária do desinstalador sai sozinha: um `cmd` escondido espera ela fechar e apaga.
 fn apagar_a_si_mesmo() {
     let Ok(exe) = std::env::current_exe() else { return };
-    if !exe.file_name().is_some_and(|n| n.to_string_lossy().starts_with("audiophile-desinstalar-")) {
+    if !exe
+        .file_name()
+        .is_some_and(|n| n.to_string_lossy().starts_with("audiophile-desinstalar-"))
+    {
         return;
     }
     let mut c = std::process::Command::new("cmd");
-    c.args(["/c", "ping", "-n", "4", "127.0.0.1", ">nul", "&", "del", "/f", "/q"]).arg(&exe);
+    c.args(["/c", "ping", "-n", "4", "127.0.0.1", ">nul", "&", "del", "/f", "/q"])
+        .arg(&exe);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
@@ -263,10 +319,16 @@ impl Casca {
         self.atualizacao = Atualizacao::Procurando;
         cx.notify();
         cx.spawn(async move |this, cx| {
-            let r = cx.background_executor().spawn(async move { at::verificar(&cfg.endereco, cfg.pre_lancamentos) }).await;
+            let r = cx
+                .background_executor()
+                .spawn(async move { at::verificar(&cfg.endereco, cfg.pre_lancamentos) })
+                .await;
             let _ = this.update(cx, |me, cx| {
                 if let Ok(Estado::Nova(l)) = &r {
-                    me.avisar(trf!("Versão {v} disponível: Configurações › Sistema", v = l.versao), false);
+                    me.avisar(
+                        trf!("Versão {v} disponível: Configurações › Sistema", v = l.versao),
+                        false,
+                    );
                 } else if ao_abrir {
                     // ao abrir, só a versão nova interessa; erro de rede fica no registro
                     if let Err(e) = &r {
@@ -286,7 +348,9 @@ impl Casca {
 
     /// Baixa, confere, extrai e passa para o exe novo instalar (este fecha).
     pub fn atualizacoes_baixar(&mut self, cx: &mut Context<Self>) {
-        let Atualizacao::Achou(Ok(Estado::Nova(l))) = &self.atualizacao else { return };
+        let Atualizacao::Achou(Ok(Estado::Nova(l))) = &self.atualizacao else {
+            return;
+        };
         let Some(p) = l.pacote.clone() else {
             self.avisar(tr!("Esse lançamento não tem pacote para Windows; veja a página"), true);
             return;
@@ -295,7 +359,12 @@ impl Casca {
             self.avisar(tr!("Não vale no modo portátil"), true);
             return;
         }
-        let pasta = self.motor.locais().dados.join("atualizacoes").join(l.versao.replace(['/', '\\', ':'], "_"));
+        let pasta = self
+            .motor
+            .locais()
+            .dados
+            .join("atualizacoes")
+            .join(l.versao.replace(['/', '\\', ':'], "_"));
         self.atualizacao = Atualizacao::Baixando;
         cx.notify();
         cx.spawn(async move |this, cx| {
@@ -329,7 +398,11 @@ impl Casca {
     }
 
     fn passar_para(&mut self, exe: &Path, cx: &mut Context<Self>) {
-        let mut args = vec!["--instalar".to_string(), "--esperar".into(), std::process::id().to_string()];
+        let mut args = vec![
+            "--instalar".to_string(),
+            "--esperar".into(),
+            std::process::id().to_string(),
+        ];
         if let Some(p) = crate::sistema::PASTA_PORTATIL.get() {
             args.push("--portatil".into());
             args.push(p.display().to_string());

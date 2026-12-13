@@ -20,7 +20,13 @@ const O: &str = "nicotine";
 const AREA: &str = "Configurações";
 
 fn por<T: PartialEq + Debug>(rel: &mut Relatorio, chave: &str, atual: &mut T, padrao: T, novo: T, mostrar: bool) {
-    let ver = |v: &T| if mostrar { format!("{v:?}") } else { i18n::tr!("(não mostrado)").to_string() };
+    let ver = |v: &T| {
+        if mostrar {
+            format!("{v:?}")
+        } else {
+            i18n::tr!("(não mostrado)").to_string()
+        }
+    };
     if *atual == novo {
         rel.item(O, AREA, chave, Estado::JaTinha, ver(&novo));
     } else if *atual == padrao {
@@ -33,7 +39,11 @@ fn por<T: PartialEq + Debug>(rel: &mut Relatorio, chave: &str, atual: &mut T, pa
             AREA,
             chave,
             Estado::JaTinha,
-            i18n::trf!("ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}", atual = ver(atual), nic = ver(&novo)),
+            i18n::trf!(
+                "ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}",
+                atual = ver(atual),
+                nic = ver(&novo)
+            ),
         );
     }
 }
@@ -93,7 +103,12 @@ fn pasta(v: &Value, dados: &Path) -> Option<PathBuf> {
 
 fn textos(v: &Value) -> Vec<String> {
     v.as_array()
-        .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).filter(|s| !s.is_empty()).collect())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(String::from))
+                .filter(|s| !s.is_empty())
+                .collect()
+        })
         .unwrap_or_default()
 }
 
@@ -151,15 +166,21 @@ fn filtros(v: &Value) -> Filtros {
 fn descartada(k: &str) -> Option<&'static str> {
     let (secao, chave) = k.split_once('.')?;
     Some(match secao {
-        "ui" | "columns" | "userbrowse" => i18n::tr!("aparência da janela do Nicotine+ (o app novo tem o próprio tema)"),
+        "ui" | "columns" | "userbrowse" => {
+            i18n::tr!("aparência da janela do Nicotine+ (o app novo tem o próprio tema)")
+        }
         "urls" => i18n::tr!("o app novo abre links no navegador do sistema"),
         "players" => i18n::tr!("o \"tocando agora\" do app novo é o próprio player (formato em Conversas)"),
-        "plugins" => i18n::tr!("os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app"),
+        "plugins" => {
+            i18n::tr!("os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app")
+        }
         "words" => i18n::tr!("censura e troca de palavras não existem no app novo"),
         "logging" if chave.ends_with("dir") || chave.ends_with("timestamp") || chave.starts_with("debug") => {
             i18n::tr!("o app novo guarda os históricos e logs na pasta de dados dele")
         }
-        "logging" if chave == "logcollapsed" => i18n::tr!("o app novo guarda os históricos e logs na pasta de dados dele"),
+        "logging" if chave == "logcollapsed" => {
+            i18n::tr!("o app novo guarda os históricos e logs na pasta de dados dele")
+        }
         "transfers" if chave.ends_with("doubleclick") || chave.ends_with("expanded") => {
             i18n::tr!("comportamento de clique e árvore da janela do Nicotine+")
         }
@@ -168,7 +189,9 @@ fn descartada(k: &str) -> Option<&'static str> {
             i18n::tr!("comportamento da janela do Nicotine+")
         }
         "server" if chave == "ctcpmsgs" => i18n::tr!("o app novo não responde CTCP"),
-        "notifications" if chave == "notification_tab_colors" => i18n::tr!("as abas do app novo mostram o não lido de outro jeito"),
+        "notifications" if chave == "notification_tab_colors" => {
+            i18n::tr!("as abas do app novo mostram o não lido de outro jeito")
+        }
         "userinfo" if chave == "pic" => return None,
         _ => return None,
     })
@@ -176,7 +199,13 @@ fn descartada(k: &str) -> Option<&'static str> {
 
 pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
     let Some(c) = ler_config(dir) else {
-        a.rel.item(O, AREA, "config", Estado::Falhou, i18n::tr!("arquivo ausente ou ilegível"));
+        a.rel.item(
+            O,
+            AREA,
+            "config",
+            Estado::Falhou,
+            i18n::tr!("arquivo ausente ou ilegível"),
+        );
         return;
     };
     let mut tratadas: HashSet<String> = HashSet::new();
@@ -187,14 +216,15 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
 
     // conta
     if let Some(v) = tem("server.server")
-        && let Some(arr) = v.as_array() {
-            if let Some(h) = arr.first().and_then(Value::as_str) {
-                campo!(a, "server.server", servidor, h.to_string());
-            }
-            if let Some(p) = arr.get(1).and_then(Value::as_u64) {
-                campo!(a, "server.server (porta)", porta_servidor, p as u16);
-            }
+        && let Some(arr) = v.as_array()
+    {
+        if let Some(h) = arr.first().and_then(Value::as_str) {
+            campo!(a, "server.server", servidor, h.to_string());
         }
+        if let Some(p) = arr.get(1).and_then(Value::as_u64) {
+            campo!(a, "server.server (porta)", porta_servidor, p as u16);
+        }
+    }
     if let Some(v) = tem("server.login") {
         let u = v.as_str().unwrap_or_default().to_string();
         if !u.is_empty() {
@@ -206,10 +236,22 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         if s.is_empty() {
             a.rel.item(O, AREA, "server.passw", Estado::JaTinha, i18n::tr!("vazia"));
         } else if a.cred.soulseek.senha == s {
-            a.rel.item(O, AREA, "server.passw", Estado::JaTinha, i18n::tr!("a mesma (não mostrada)"));
+            a.rel.item(
+                O,
+                AREA,
+                "server.passw",
+                Estado::JaTinha,
+                i18n::tr!("a mesma (não mostrada)"),
+            );
         } else if a.cred.soulseek.senha.is_empty() {
             a.cred.soulseek.senha = s;
-            a.rel.item(O, AREA, "server.passw", Estado::Importado, i18n::tr!("guardada nas credenciais (não aparece aqui)"));
+            a.rel.item(
+                O,
+                AREA,
+                "server.passw",
+                Estado::Importado,
+                i18n::tr!("guardada nas credenciais (não aparece aqui)"),
+            );
         } else {
             a.rel.item(
                 O,
@@ -221,14 +263,20 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         }
     }
     if let Some(v) = tem("server.interface") {
-        campo!(a, "server.interface", interface, v.as_str().unwrap_or_default().to_string());
+        campo!(
+            a,
+            "server.interface",
+            interface,
+            v.as_str().unwrap_or_default().to_string()
+        );
     }
     if let Some(v) = tem("server.portrange")
         && let Some(arr) = v.as_array()
-            && let (Some(de), Some(ate)) = (arr.first().and_then(Value::as_u64), arr.get(1).and_then(Value::as_u64)) {
-                campo!(a, "server.portrange", porta_de, de as u16);
-                campo!(a, "server.portrange (fim)", porta_ate, ate as u16);
-            }
+        && let (Some(de), Some(ate)) = (arr.first().and_then(Value::as_u64), arr.get(1).and_then(Value::as_u64))
+    {
+        campo!(a, "server.portrange", porta_de, de as u16);
+        campo!(a, "server.portrange (fim)", porta_ate, ate as u16);
+    }
     if let Some(v) = tem("server.upnp").and_then(|v| v.as_bool()) {
         campo!(a, "server.upnp", mapear_porta, v);
     }
@@ -236,7 +284,12 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         campo!(a, "server.auto_connect_startup", conectar_ao_iniciar, v);
     }
     if let Some(v) = tem("server.autoreply") {
-        campo!(a, "server.autoreply", resposta_automatica, v.as_str().unwrap_or_default().to_string());
+        campo!(
+            a,
+            "server.autoreply",
+            resposta_automatica,
+            v.as_str().unwrap_or_default().to_string()
+        );
     }
     if let Some(v) = tem("server.autoaway").and_then(|v| v.as_u64()) {
         campo!(a, "server.autoaway", ausente_apos, v as u32);
@@ -248,13 +301,23 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         campo!(a, "server.private_chatrooms", salas_privadas, v);
     }
     if let Some(v) = tem("server.autojoin") {
-        juntar_lista(&mut a.rel, "server.autojoin", &mut a.config.soulseek.salas_ao_entrar, textos(&v));
+        juntar_lista(
+            &mut a.rel,
+            "server.autojoin",
+            &mut a.config.soulseek.salas_ao_entrar,
+            textos(&v),
+        );
     }
     if let Some(v) = tem("server.banlist") {
         juntar_lista(&mut a.rel, "server.banlist", &mut a.config.soulseek.banidos, textos(&v));
     }
     if let Some(v) = tem("server.ignorelist") {
-        juntar_lista(&mut a.rel, "server.ignorelist", &mut a.config.soulseek.ignorados, textos(&v));
+        juntar_lista(
+            &mut a.rel,
+            "server.ignorelist",
+            &mut a.config.soulseek.ignorados,
+            textos(&v),
+        );
     }
     for (k, alvo) in [("server.ipignorelist", 0), ("server.ipblocklist", 1)] {
         if let Some(Value::Object(m)) = tem(k) {
@@ -280,7 +343,14 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
     if let Some(v) = tem("server.autosearch") {
         let mut novos = 0;
         for t in textos(&v) {
-            if !a.config.soulseek.busca.desejos.iter().any(|d| d.termo.eq_ignore_ascii_case(&t)) {
+            if !a
+                .config
+                .soulseek
+                .busca
+                .desejos
+                .iter()
+                .any(|d| d.termo.eq_ignore_ascii_case(&t))
+            {
                 a.config.soulseek.busca.desejos.push(Desejo {
                     termo: t,
                     automatico: false,
@@ -292,7 +362,13 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
             }
         }
         let e = if novos > 0 { Estado::Importado } else { Estado::JaTinha };
-        a.rel.item(O, AREA, i18n::tr!("server.autosearch (wishlist)"), e, i18n::trf!("{n} termos novos", n = novos));
+        a.rel.item(
+            O,
+            AREA,
+            i18n::tr!("server.autosearch (wishlist)"),
+            e,
+            i18n::trf!("{n} termos novos", n = novos),
+        );
     }
 
     // transferências
@@ -322,7 +398,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("transfers.enablefilters", 13),
     ];
     for (k, n) in bools {
-        let Some(v) = tem(k).and_then(|v| v.as_bool()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_bool()) else {
+            continue;
+        };
         match n {
             0 => campo!(a, k, transferencias.subpasta_por_usuario, v),
             1 => campo!(a, k, transferencias.amigos_primeiro, v),
@@ -352,7 +430,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("transfers.uploadallowed", 8),
     ];
     for (k, n) in numeros {
-        let Some(v) = tem(k).and_then(|v| v.as_u64()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_u64()) else {
+            continue;
+        };
         let v = v as u32;
         match n {
             0 => campo!(a, k, transferencias.banda_envio, v),
@@ -373,10 +453,20 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         campo!(a, "transfers.limitby", transferencias.limite_por_transferencia, !v);
     }
     if let Some(v) = tem("transfers.use_upload_speed_limit") {
-        campo!(a, "transfers.use_upload_speed_limit", transferencias.limite_envio, limite(&v));
+        campo!(
+            a,
+            "transfers.use_upload_speed_limit",
+            transferencias.limite_envio,
+            limite(&v)
+        );
     }
     if let Some(v) = tem("transfers.use_download_speed_limit") {
-        campo!(a, "transfers.use_download_speed_limit", transferencias.limite_download, limite(&v));
+        campo!(
+            a,
+            "transfers.use_download_speed_limit",
+            transferencias.limite_download,
+            limite(&v)
+        );
     }
     for (k, n) in [
         ("transfers.customban", 0),
@@ -397,7 +487,12 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         campo!(a, "transfers.geoblockcc", transferencias.paises_bloqueados, textos(&v));
     }
     if let Some(v) = tem("transfers.groupdownloads") {
-        campo!(a, "transfers.groupdownloads", transferencias.agrupar_downloads, agrupar(&v));
+        campo!(
+            a,
+            "transfers.groupdownloads",
+            transferencias.agrupar_downloads,
+            agrupar(&v)
+        );
     }
     if let Some(v) = tem("transfers.groupuploads") {
         campo!(a, "transfers.groupuploads", transferencias.agrupar_envios, agrupar(&v));
@@ -409,14 +504,21 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
                 a.iter()
                     .filter_map(|x| {
                         let x = x.as_array()?;
-                        Some((x.first()?.as_str()?.to_string(), x.get(1).and_then(Value::as_bool).unwrap_or(true)))
+                        Some((
+                            x.first()?.as_str()?.to_string(),
+                            x.get(1).and_then(Value::as_bool).unwrap_or(true),
+                        ))
                     })
                     .collect()
             })
             .unwrap_or_default();
         campo!(a, "transfers.downloadfilters", transferencias.filtros_download, f);
     }
-    for (k, n) in [("transfers.shared", 0), ("transfers.buddyshared", 1), ("transfers.trustedshared", 2)] {
+    for (k, n) in [
+        ("transfers.shared", 0),
+        ("transfers.buddyshared", 1),
+        ("transfers.trustedshared", 2),
+    ] {
         let Some(v) = tem(k) else { continue };
         let destino = match n {
             0 => &mut a.config.soulseek.transferencias.compartilhadas,
@@ -433,7 +535,13 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
                 a.rel.item(O, AREA, format!("{k}: {nome}"), Estado::JaTinha, "");
             } else {
                 destino.push(p);
-                a.rel.item(O, AREA, format!("{k}: {nome}"), Estado::Importado, i18n::tr!("o índice é refeito na próxima leitura"));
+                a.rel.item(
+                    O,
+                    AREA,
+                    format!("{k}: {nome}"),
+                    Estado::Importado,
+                    i18n::tr!("o índice é refeito na próxima leitura"),
+                );
             }
         }
     }
@@ -444,7 +552,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("searches.max_displayed_results", 1),
         ("searches.min_search_chars", 2),
     ] {
-        let Some(v) = tem(k).and_then(|v| v.as_u64()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_u64()) else {
+            continue;
+        };
         let v = v as u32;
         match n {
             0 => campo!(a, k, busca.max_resultados, v),
@@ -458,7 +568,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("searches.private_search_results", 2),
         ("searches.search_results", 3),
     ] {
-        let Some(v) = tem(k).and_then(|v| v.as_bool()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_bool()) else {
+            continue;
+        };
         match n {
             0 => campo!(a, k, busca.historico_ligado, v),
             1 => campo!(a, k, busca.filtros_ligados, v),
@@ -473,11 +585,17 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         if v.as_array().is_some_and(|x| !x.is_empty()) {
             campo!(a, "searches.defilter", busca.filtros_padrao, filtros(&v));
         } else {
-            a.rel.item(O, AREA, "searches.defilter", Estado::JaTinha, i18n::tr!("vazio"));
+            a.rel
+                .item(O, AREA, "searches.defilter", Estado::JaTinha, i18n::tr!("vazio"));
         }
     }
     if let Some(v) = tem("searches.history") {
-        juntar_lista(&mut a.rel, "searches.history", &mut a.config.soulseek.busca.historico, textos(&v));
+        juntar_lista(
+            &mut a.rel,
+            "searches.history",
+            &mut a.config.soulseek.busca.historico,
+            textos(&v),
+        );
     }
     for (k, campo_n) in [
         ("searches.filterin", "incluir"),
@@ -489,7 +607,13 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("searches.filterlength", "duracao"),
     ] {
         let Some(v) = tem(k) else { continue };
-        let dest = a.config.soulseek.busca.historico_filtros.entry(campo_n.to_string()).or_default();
+        let dest = a
+            .config
+            .soulseek
+            .busca
+            .historico_filtros
+            .entry(campo_n.to_string())
+            .or_default();
         let mut l = dest.clone();
         juntar_lista(&mut a.rel, k, &mut l, textos(&v));
         *dest = l;
@@ -497,7 +621,12 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
 
     // perfil e interesses
     if let Some(v) = tem("userinfo.descr") {
-        campo!(a, "userinfo.descr", perfil.descricao, v.as_str().unwrap_or_default().to_string());
+        campo!(
+            a,
+            "userinfo.descr",
+            perfil.descricao,
+            v.as_str().unwrap_or_default().to_string()
+        );
     }
     if let Some(v) = tem("userinfo.pic") {
         if let Some(p) = pasta(&v, dir) {
@@ -507,10 +636,20 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         }
     }
     if let Some(v) = tem("interests.likes") {
-        juntar_lista(&mut a.rel, "interests.likes", &mut a.config.soulseek.interesses.gosta, textos(&v));
+        juntar_lista(
+            &mut a.rel,
+            "interests.likes",
+            &mut a.config.soulseek.interesses.gosta,
+            textos(&v),
+        );
     }
     if let Some(v) = tem("interests.dislikes") {
-        juntar_lista(&mut a.rel, "interests.dislikes", &mut a.config.soulseek.interesses.nao_gosta, textos(&v));
+        juntar_lista(
+            &mut a.rel,
+            "interests.dislikes",
+            &mut a.config.soulseek.interesses.nao_gosta,
+            textos(&v),
+        );
     }
 
     // conversas
@@ -521,7 +660,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("logging.transfers", 3),
         ("words.tab", 4),
     ] {
-        let Some(v) = tem(k).and_then(|v| v.as_bool()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_bool()) else {
+            continue;
+        };
         match n {
             0 => campo!(a, k, conversas.reabrir_privadas, v),
             1 => campo!(a, k, conversas.guardar_privadas, v),
@@ -530,8 +671,14 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
             _ => campo!(a, k, conversas.completar, v),
         }
     }
-    for (k, n) in [("logging.readroomlines", 0), ("logging.readprivatelines", 1), ("words.characters", 2)] {
-        let Some(v) = tem(k).and_then(|v| v.as_u64()) else { continue };
+    for (k, n) in [
+        ("logging.readroomlines", 0),
+        ("logging.readprivatelines", 1),
+        ("words.characters", 2),
+    ] {
+        let Some(v) = tem(k).and_then(|v| v.as_u64()) else {
+            continue;
+        };
         let v = v as u32;
         match n {
             0 => campo!(a, k, conversas.linhas_salas, v),
@@ -543,7 +690,12 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
     abertas.extend(textos(&tem("logging.private_chats").unwrap_or_default()));
     abertas.sort();
     abertas.dedup();
-    juntar_lista(&mut a.rel, "privatechat.users", &mut a.config.soulseek.conversas.abertas, abertas);
+    juntar_lista(
+        &mut a.rel,
+        "privatechat.users",
+        &mut a.config.soulseek.conversas.abertas,
+        abertas,
+    );
     tem("logging.rooms");
 
     // notificações
@@ -557,7 +709,9 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
         ("notifications.notification_popup_chatroom_mention", 6),
         ("notifications.notification_popup_wish", 7),
     ] {
-        let Some(v) = tem(k).and_then(|v| v.as_bool()) else { continue };
+        let Some(v) = tem(k).and_then(|v| v.as_bool()) else {
+            continue;
+        };
         match n {
             0 => campo!(a, k, notificacoes.titulo_da_janela, v),
             1 => campo!(a, k, notificacoes.som, v),
@@ -583,32 +737,33 @@ pub fn importar(dir: &Path, a: &mut Alvo<'_>) {
     .iter()
     .map(|k| tem(k).and_then(|v| v.as_u64()).unwrap_or(0))
     .collect();
-    if st.iter().skip(1).any(|&x| x > 0)
-        && !a.ja_trouxe(O, "estatisticas", "statistics") {
-            let e = &mut a.config.soulseek.estatisticas;
-            if st[0] > 0 && (e.desde == 0 || st[0] < e.desde) {
-                e.desde = st[0];
-            }
-            e.downloads_iniciados += st[1];
-            e.downloads_concluidos += st[2];
-            e.baixado += st[3];
-            e.envios_iniciados += st[4];
-            e.envios_concluidos += st[5];
-            e.enviado += st[6];
-            let resumo = i18n::trf!(
-                "{d} downloads e {e} envios somados",
-                d = st[2],
-                e = st[5]
-            );
-            a.rel.item(O, AREA, "statistics", Estado::Juntado, resumo.clone());
-            a.marcar(O, "estatisticas", &resumo);
+    if st.iter().skip(1).any(|&x| x > 0) && !a.ja_trouxe(O, "estatisticas", "statistics") {
+        let e = &mut a.config.soulseek.estatisticas;
+        if st[0] > 0 && (e.desde == 0 || st[0] < e.desde) {
+            e.desde = st[0];
         }
+        e.downloads_iniciados += st[1];
+        e.downloads_concluidos += st[2];
+        e.baixado += st[3];
+        e.envios_iniciados += st[4];
+        e.envios_concluidos += st[5];
+        e.enviado += st[6];
+        let resumo = i18n::trf!("{d} downloads e {e} envios somados", d = st[2], e = st[5]);
+        a.rel.item(O, AREA, "statistics", Estado::Juntado, resumo.clone());
+        a.marcar(O, "estatisticas", &resumo);
+    }
 
     // o resto: da janela do Nicotine+ ou desconhecido (nada some calado)
     for k in c.keys().filter(|k| !tratadas.contains(*k)) {
         match descartada(k) {
             Some(porque) => a.rel.item(O, AREA, k.clone(), Estado::Descartado, porque),
-            None => a.rel.item(O, AREA, k.clone(), Estado::Descartado, i18n::tr!("opção que o app novo não tem")),
+            None => a.rel.item(
+                O,
+                AREA,
+                k.clone(),
+                Estado::Descartado,
+                i18n::tr!("opção que o app novo não tem"),
+            ),
         }
     }
 
@@ -651,8 +806,15 @@ fn amigos(v: &Value, a: &mut Alvo<'_>) {
     let mut novos = 0;
     for linha in v.as_array().into_iter().flatten() {
         let Some(l) = linha.as_array() else { continue };
-        let Some(nome) = l.first().and_then(Value::as_str) else { continue };
-        if a.config.soulseek.amigos.iter().any(|x| x.nome.eq_ignore_ascii_case(nome)) {
+        let Some(nome) = l.first().and_then(Value::as_str) else {
+            continue;
+        };
+        if a.config
+            .soulseek
+            .amigos
+            .iter()
+            .any(|x| x.nome.eq_ignore_ascii_case(nome))
+        {
             continue;
         }
         let b = |i: usize| l.get(i).and_then(Value::as_bool).unwrap_or(false);
@@ -673,7 +835,13 @@ fn amigos(v: &Value, a: &mut Alvo<'_>) {
         novos += 1;
     }
     let e = if novos > 0 { Estado::Importado } else { Estado::JaTinha };
-    a.rel.item(O, AREA, i18n::tr!("server.userlist (amigos)"), e, i18n::trf!("{n} novos", n = novos));
+    a.rel.item(
+        O,
+        AREA,
+        i18n::tr!("server.userlist (amigos)"),
+        e,
+        i18n::trf!("{n} novos", n = novos),
+    );
 }
 
 /// `downloads.json`: `[usuário, arquivo, pasta, estado, tamanho, feito, atributos]`. O que não terminou
@@ -709,7 +877,13 @@ fn fila_de_downloads(dir: &Path, a: &mut Alvo<'_>) {
         }
         let tamanho = x.get(4).and_then(Value::as_u64).unwrap_or(0);
         l.adicionar(usuario, caminho, PathBuf::from(s(2)), tamanho, Vec::new());
-        a.rel.item(O, AREA_T, format!("{usuario}: {caminho}"), Estado::Importado, i18n::tr!("volta para a fila de downloads"));
+        a.rel.item(
+            O,
+            AREA_T,
+            format!("{usuario}: {caminho}"),
+            Estado::Importado,
+            i18n::tr!("volta para a fila de downloads"),
+        );
         novos += 1;
     }
     if terminados > 0 {
@@ -722,12 +896,19 @@ fn fila_de_downloads(dir: &Path, a: &mut Alvo<'_>) {
         );
     }
     if ja > 0 {
-        a.rel.item(O, AREA_T, i18n::trf!("{n} downloads", n = ja), Estado::JaTinha, i18n::tr!("já estavam na fila do app novo"));
+        a.rel.item(
+            O,
+            AREA_T,
+            i18n::trf!("{n} downloads", n = ja),
+            Estado::JaTinha,
+            i18n::tr!("já estavam na fila do app novo"),
+        );
     }
     if novos > 0 {
         g.downloads = l.itens.into_values().collect();
         if let Err(e) = slsk_client::download::gravar_lista(&lista, &g) {
-            a.rel.item(O, AREA_T, "transferencias.json", Estado::Falhou, e.to_string());
+            a.rel
+                .item(O, AREA_T, "transferencias.json", Estado::Falhou, e.to_string());
         }
     }
 }
@@ -754,12 +935,20 @@ fn historicos(dir: &Path, a: &mut Alvo<'_>) {
             let _ = std::fs::create_dir_all(alvo.parent().unwrap_or(&destino));
             match std::fs::copy(&p, &alvo) {
                 Ok(_) => novos += 1,
-                Err(err) => a.rel.item(O, AREA_C, p.display().to_string(), Estado::Falhou, err.to_string()),
+                Err(err) => a
+                    .rel
+                    .item(O, AREA_C, p.display().to_string(), Estado::Falhou, err.to_string()),
             }
         }
         if novos + ja > 0 {
             let e = if novos > 0 { Estado::Importado } else { Estado::JaTinha };
-            a.rel.item(O, AREA_C, sub, e, i18n::trf!("{n} históricos copiados, {j} já existiam", n = novos, j = ja));
+            a.rel.item(
+                O,
+                AREA_C,
+                sub,
+                e,
+                i18n::trf!("{n} históricos copiados, {j} já existiam", n = novos, j = ja),
+            );
         }
     }
 }

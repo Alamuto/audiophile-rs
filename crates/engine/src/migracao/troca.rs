@@ -28,9 +28,18 @@ pub const EXTENSOES: &[&str] = &[
 #[serde(tag = "tipo", rename_all = "snake_case")]
 pub enum Externo {
     /// Uma linha de um arquivo de texto (só a linha: o config do Nicotine+ guarda a senha).
-    Linha { arquivo: PathBuf, secao: String, antes: String, depois: String },
+    Linha {
+        arquivo: PathBuf,
+        secao: String,
+        antes: String,
+        depois: String,
+    },
     /// Um valor no registro do usuário (HKCU); `antes = None`: não existia.
-    Registro { chave: String, nome: String, antes: Option<String> },
+    Registro {
+        chave: String,
+        nome: String,
+        antes: Option<String>,
+    },
     /// Uma chave do registro que não existia e foi criada (desfazer apaga a árvore).
     ChaveCriada { chave: String },
 }
@@ -68,15 +77,18 @@ fn desligar_nicotine(texto: &str) -> Option<(String, String, String)> {
         if limpa.starts_with('[') && limpa.ends_with(']') {
             secao = limpa;
         }
-        if troca.is_none() && secao == "[server]"
+        if troca.is_none()
+            && secao == "[server]"
             && let Some((k, v)) = limpa.split_once('=')
-                && k.trim() == "auto_connect_startup" && v.trim() == "True" {
-                    let antes = l.trim_end_matches(['\r', '\n']).to_string();
-                    let depois = antes.replacen("True", "False", 1);
-                    saida.push(l.replacen("True", "False", 1));
-                    troca = Some((antes, depois));
-                    continue;
-                }
+            && k.trim() == "auto_connect_startup"
+            && v.trim() == "True"
+        {
+            let antes = l.trim_end_matches(['\r', '\n']).to_string();
+            let depois = antes.replacen("True", "False", 1);
+            saida.push(l.replacen("True", "False", 1));
+            troca = Some((antes, depois));
+            continue;
+        }
         saida.push(l.to_string());
     }
     troca.map(|(a, d)| (saida.concat(), a, d))
@@ -122,32 +134,70 @@ pub fn trocar(
     // Soulseek
     let area = i18n::tr!("Conta do Soulseek");
     match nicotine.map(|d| d.join("config").join("config")) {
-        Some(arq) if arq.is_file() => match std::fs::read_to_string(&arq).ok().and_then(|t| desligar_nicotine(&t).map(|x| (t, x))) {
+        Some(arq) if arq.is_file() => match std::fs::read_to_string(&arq)
+            .ok()
+            .and_then(|t| desligar_nicotine(&t).map(|x| (t, x)))
+        {
             Some((_, (novo, antes, depois))) => {
                 if !simular {
                     if let Err(e) = std::fs::write(&arq, novo) {
                         r.item(O, area, "Nicotine+", Estado::Falhou, e.to_string());
                     } else {
-                        ext.push(Externo::Linha { arquivo: arq.clone(), secao: "[server]".into(), antes, depois });
+                        ext.push(Externo::Linha {
+                            arquivo: arq.clone(),
+                            secao: "[server]".into(),
+                            antes,
+                            depois,
+                        });
                     }
                 }
                 if !matches!(r.itens.last(), Some(i) if i.estado == Estado::Falhou) {
-                    r.item(O, area, "Nicotine+", Estado::Importado, i18n::tr!("não entra mais sozinho ao abrir; feche-o antes de abrir o app novo"));
+                    r.item(
+                        O,
+                        area,
+                        "Nicotine+",
+                        Estado::Importado,
+                        i18n::tr!("não entra mais sozinho ao abrir; feche-o antes de abrir o app novo"),
+                    );
                 }
             }
-            None => r.item(O, area, "Nicotine+", Estado::JaTinha, i18n::tr!("já não entrava sozinho")),
+            None => r.item(
+                O,
+                area,
+                "Nicotine+",
+                Estado::JaTinha,
+                i18n::tr!("já não entrava sozinho"),
+            ),
         },
         _ => {}
     }
     if tem_usuario {
         if *conectar_ao_iniciar {
-            r.item(O, area, "Audiophile", Estado::JaTinha, i18n::tr!("já entra sozinho ao abrir"));
+            r.item(
+                O,
+                area,
+                "Audiophile",
+                Estado::JaTinha,
+                i18n::tr!("já entra sozinho ao abrir"),
+            );
         } else {
             *conectar_ao_iniciar = true;
-            r.item(O, area, "Audiophile", Estado::Importado, i18n::tr!("passa a entrar sozinho ao abrir"));
+            r.item(
+                O,
+                area,
+                "Audiophile",
+                Estado::Importado,
+                i18n::tr!("passa a entrar sozinho ao abrir"),
+            );
         }
     } else {
-        r.item(O, area, "Audiophile", Estado::Descartado, i18n::tr!("sem conta configurada; entre em Soulseek › Conta"));
+        r.item(
+            O,
+            area,
+            "Audiophile",
+            Estado::Descartado,
+            i18n::tr!("sem conta configurada; entre em Soulseek › Conta"),
+        );
     }
 
     // Iniciar com o Windows
@@ -156,28 +206,52 @@ pub fn trocar(
     let provisorio = reg.ler(CHAVE_RUN, VALOR_RUN_PROVISORIO);
     let antigo_iniciava = atual.as_deref().is_some_and(|c| !e_do_app_novo(c));
     let novo_iniciava = atual.as_deref().is_some_and(e_do_app_novo) || provisorio.is_some();
-    let gravar = |reg: &mut dyn Registro, nome: &str, valor: Option<&str>, ext: &mut Vec<Externo>| -> std::io::Result<()> {
-        let antes = reg.ler(CHAVE_RUN, nome);
-        if simular || antes.as_deref() == valor {
-            return Ok(());
-        }
-        match valor {
-            Some(v) => reg.gravar(CHAVE_RUN, nome, v)?,
-            None => reg.apagar(CHAVE_RUN, nome)?,
-        }
-        ext.push(Externo::Registro { chave: CHAVE_RUN.into(), nome: nome.into(), antes });
-        Ok(())
-    };
+    let gravar =
+        |reg: &mut dyn Registro, nome: &str, valor: Option<&str>, ext: &mut Vec<Externo>| -> std::io::Result<()> {
+            let antes = reg.ler(CHAVE_RUN, nome);
+            if simular || antes.as_deref() == valor {
+                return Ok(());
+            }
+            match valor {
+                Some(v) => reg.gravar(CHAVE_RUN, nome, v)?,
+                None => reg.apagar(CHAVE_RUN, nome)?,
+            }
+            ext.push(Externo::Registro {
+                chave: CHAVE_RUN.into(),
+                nome: nome.into(),
+                antes,
+            });
+            Ok(())
+        };
     if antigo_iniciava || novo_iniciava {
         let cmd = comando_run(exe);
-        let res = gravar(reg, VALOR_RUN, Some(&cmd), &mut ext).and_then(|_| gravar(reg, VALOR_RUN_PROVISORIO, None, &mut ext));
+        let res = gravar(reg, VALOR_RUN, Some(&cmd), &mut ext)
+            .and_then(|_| gravar(reg, VALOR_RUN_PROVISORIO, None, &mut ext));
         match res {
             Err(e) => r.item(O, area, "Audiophile", Estado::Falhou, e.to_string()),
-            Ok(()) if antigo_iniciava => r.item(O, area, "Audiophile", Estado::Importado, i18n::tr!("o app novo inicia no lugar do antigo")),
-            Ok(()) => r.item(O, area, "Audiophile", Estado::JaTinha, i18n::tr!("o app novo já iniciava com o Windows")),
+            Ok(()) if antigo_iniciava => r.item(
+                O,
+                area,
+                "Audiophile",
+                Estado::Importado,
+                i18n::tr!("o app novo inicia no lugar do antigo"),
+            ),
+            Ok(()) => r.item(
+                O,
+                area,
+                "Audiophile",
+                Estado::JaTinha,
+                i18n::tr!("o app novo já iniciava com o Windows"),
+            ),
         }
     } else {
-        r.item(O, area, "Audiophile", Estado::Descartado, i18n::tr!("o app antigo não iniciava com o Windows; nada muda"));
+        r.item(
+            O,
+            area,
+            "Audiophile",
+            Estado::Descartado,
+            i18n::tr!("o app antigo não iniciava com o Windows; nada muda"),
+        );
     }
 
     // Abrir com
@@ -186,9 +260,24 @@ pub fn trocar(
     let comando = format!("\"{}\" \"%1\"", exe.display());
     let ja = reg.ler(&format!(r"{classe}\shell\open\command"), "").as_deref() == Some(comando.as_str());
     if ja {
-        r.item(O, area, PROGID, Estado::JaTinha, i18n::tr!("o app já está no \"Abrir com\" dos arquivos de música"));
+        r.item(
+            O,
+            area,
+            PROGID,
+            Estado::JaTinha,
+            i18n::tr!("o app já está no \"Abrir com\" dos arquivos de música"),
+        );
     } else if simular {
-        r.item(O, area, PROGID, Estado::Importado, i18n::trf!("entra no \"Abrir com\" de {n} tipos de arquivo; o padrão fica para você escolher no Windows", n = EXTENSOES.len()));
+        r.item(
+            O,
+            area,
+            PROGID,
+            Estado::Importado,
+            i18n::trf!(
+                "entra no \"Abrir com\" de {n} tipos de arquivo; o padrão fica para você escolher no Windows",
+                n = EXTENSOES.len()
+            ),
+        );
     } else {
         let mut feito = || -> std::io::Result<()> {
             if !reg.existe(&classe) {
@@ -201,19 +290,36 @@ pub fn trocar(
             ] {
                 let antes = reg.ler(&chave, nome);
                 reg.gravar(&chave, nome, &valor)?;
-                ext.push(Externo::Registro { chave, nome: nome.into(), antes });
+                ext.push(Externo::Registro {
+                    chave,
+                    nome: nome.into(),
+                    antes,
+                });
             }
             for e in EXTENSOES {
                 let chave = format!(r"Software\Classes\.{e}\OpenWithProgids");
                 if reg.ler(&chave, PROGID).is_none() {
                     reg.gravar(&chave, PROGID, "")?;
-                    ext.push(Externo::Registro { chave, nome: PROGID.into(), antes: None });
+                    ext.push(Externo::Registro {
+                        chave,
+                        nome: PROGID.into(),
+                        antes: None,
+                    });
                 }
             }
             Ok(())
         };
         match feito() {
-            Ok(()) => r.item(O, area, PROGID, Estado::Importado, i18n::trf!("entra no \"Abrir com\" de {n} tipos de arquivo; o padrão fica para você escolher no Windows", n = EXTENSOES.len())),
+            Ok(()) => r.item(
+                O,
+                area,
+                PROGID,
+                Estado::Importado,
+                i18n::trf!(
+                    "entra no \"Abrir com\" de {n} tipos de arquivo; o padrão fica para você escolher no Windows",
+                    n = EXTENSOES.len()
+                ),
+            ),
             Err(e) => r.item(O, area, PROGID, Estado::Falhou, e.to_string()),
         }
     }
@@ -225,9 +331,22 @@ pub fn desfazer_externos(ext: &[Externo], reg: &mut dyn Registro) -> Vec<String>
     let mut falhas = Vec::new();
     for e in ext.iter().rev() {
         let r = match e {
-            Externo::Linha { arquivo, secao, antes, depois } => trocar_linha(arquivo, secao, depois, antes).map(|_| ()),
-            Externo::Registro { chave, nome, antes: Some(v) } => reg.gravar(chave, nome, v),
-            Externo::Registro { chave, nome, antes: None } => reg.apagar(chave, nome),
+            Externo::Linha {
+                arquivo,
+                secao,
+                antes,
+                depois,
+            } => trocar_linha(arquivo, secao, depois, antes).map(|_| ()),
+            Externo::Registro {
+                chave,
+                nome,
+                antes: Some(v),
+            } => reg.gravar(chave, nome, v),
+            Externo::Registro {
+                chave,
+                nome,
+                antes: None,
+            } => reg.apagar(chave, nome),
             Externo::ChaveCriada { chave } => reg.apagar_chave(chave),
         };
         if let Err(x) = r {
@@ -265,12 +384,30 @@ mod win {
             let (k, n) = (w(chave), w(nome));
             let mut tam: u32 = 0;
             unsafe {
-                if RegGetValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), std::ptr::null_mut(), &mut tam) != ERROR_SUCCESS {
+                if RegGetValueW(
+                    HKEY_CURRENT_USER,
+                    k.as_ptr(),
+                    n.as_ptr(),
+                    RRF_RT_REG_SZ,
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                    &mut tam,
+                ) != ERROR_SUCCESS
+                {
                     return None;
                 }
                 let mut buf = vec![0u16; (tam as usize).div_ceil(2) + 1];
                 let mut tam2 = (buf.len() * 2) as u32;
-                if RegGetValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), buf.as_mut_ptr().cast(), &mut tam2) != ERROR_SUCCESS {
+                if RegGetValueW(
+                    HKEY_CURRENT_USER,
+                    k.as_ptr(),
+                    n.as_ptr(),
+                    RRF_RT_REG_SZ,
+                    std::ptr::null_mut(),
+                    buf.as_mut_ptr().cast(),
+                    &mut tam2,
+                ) != ERROR_SUCCESS
+                {
                     return None;
                 }
                 let fim = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
@@ -292,15 +429,41 @@ mod win {
 
         fn gravar(&mut self, chave: &str, nome: &str, valor: &str) -> std::io::Result<()> {
             let (k, n, v) = (w(chave), w(nome), w(valor));
-            let r = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), REG_SZ, v.as_ptr().cast(), (v.len() * 2) as u32) };
-            if r == ERROR_SUCCESS { Ok(()) } else { Err(std::io::Error::from_raw_os_error(r as i32)) }
+            let r = unsafe {
+                RegSetKeyValueW(
+                    HKEY_CURRENT_USER,
+                    k.as_ptr(),
+                    n.as_ptr(),
+                    REG_SZ,
+                    v.as_ptr().cast(),
+                    (v.len() * 2) as u32,
+                )
+            };
+            if r == ERROR_SUCCESS {
+                Ok(())
+            } else {
+                Err(std::io::Error::from_raw_os_error(r as i32))
+            }
         }
 
         fn gravar_dword(&mut self, chave: &str, nome: &str, valor: u32) -> std::io::Result<()> {
             use windows_sys::Win32::System::Registry::REG_DWORD;
             let (k, n) = (w(chave), w(nome));
-            let r = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, k.as_ptr(), n.as_ptr(), REG_DWORD, (&valor as *const u32).cast(), 4) };
-            if r == ERROR_SUCCESS { Ok(()) } else { Err(std::io::Error::from_raw_os_error(r as i32)) }
+            let r = unsafe {
+                RegSetKeyValueW(
+                    HKEY_CURRENT_USER,
+                    k.as_ptr(),
+                    n.as_ptr(),
+                    REG_DWORD,
+                    (&valor as *const u32).cast(),
+                    4,
+                )
+            };
+            if r == ERROR_SUCCESS {
+                Ok(())
+            } else {
+                Err(std::io::Error::from_raw_os_error(r as i32))
+            }
         }
 
         fn apagar(&mut self, chave: &str, nome: &str) -> std::io::Result<()> {
@@ -383,8 +546,14 @@ mod testes {
     fn nicotine_so_a_linha() {
         let t = "[server]\r\nlogin = x\r\nauto_connect_startup = True\r\n[ui]\r\nauto_connect_startup = True\r\n";
         let (novo, antes, depois) = desligar_nicotine(t).unwrap();
-        assert_eq!(novo, "[server]\r\nlogin = x\r\nauto_connect_startup = False\r\n[ui]\r\nauto_connect_startup = True\r\n");
-        assert_eq!((antes.as_str(), depois.as_str()), ("auto_connect_startup = True", "auto_connect_startup = False"));
+        assert_eq!(
+            novo,
+            "[server]\r\nlogin = x\r\nauto_connect_startup = False\r\n[ui]\r\nauto_connect_startup = True\r\n"
+        );
+        assert_eq!(
+            (antes.as_str(), depois.as_str()),
+            ("auto_connect_startup = True", "auto_connect_startup = False")
+        );
         assert!(desligar_nicotine(&novo).is_none());
     }
 
@@ -397,9 +566,15 @@ mod testes {
         let original = "[server]\nlogin = x\npassw = segredo\nauto_connect_startup = True\n";
         std::fs::write(nic.join("config").join("config"), original).unwrap();
         let mut reg = RegistroMemoria::default();
-        reg.gravar(CHAVE_RUN, VALOR_RUN, r#""D:\music\app3\dist\Audiophile.exe" --minimized"#).unwrap();
+        reg.gravar(
+            CHAVE_RUN,
+            VALOR_RUN,
+            r#""D:\music\app3\dist\Audiophile.exe" --minimized"#,
+        )
+        .unwrap();
         reg.gravar(CHAVE_RUN, VALOR_RUN_PROVISORIO, "x").unwrap();
-        reg.gravar(r"Software\Classes\.mp3\OpenWithProgids", "Outro.App", "").unwrap();
+        reg.gravar(r"Software\Classes\.mp3\OpenWithProgids", "Outro.App", "")
+            .unwrap();
         let antes = reg.clone();
         let exe = Path::new(r"C:\Apps\Audiophile\audiophile-desktop.exe");
 
@@ -409,7 +584,10 @@ mod testes {
         let e = trocar(Some(&nic), exe, &mut reg, &mut conectar, true, true, &mut r);
         assert!(e.is_empty());
         assert_eq!(reg, antes);
-        assert_eq!(std::fs::read_to_string(nic.join("config").join("config")).unwrap(), original);
+        assert_eq!(
+            std::fs::read_to_string(nic.join("config").join("config")).unwrap(),
+            original
+        );
         assert!(r.texto().contains("Nicotine+"));
 
         let mut conectar = false;
@@ -421,8 +599,15 @@ mod testes {
         assert!(cfg.contains("auto_connect_startup = False") && cfg.contains("passw = segredo"));
         assert!(e_do_app_novo(&reg.ler(CHAVE_RUN, VALOR_RUN).unwrap()));
         assert!(reg.ler(CHAVE_RUN, VALOR_RUN_PROVISORIO).is_none());
-        assert_eq!(reg.ler(r"Software\Classes\.flac\OpenWithProgids", PROGID).as_deref(), Some(""));
-        assert!(reg.ler(&format!(r"Software\Classes\{PROGID}\shell\open\command"), "").unwrap().contains("%1"));
+        assert_eq!(
+            reg.ler(r"Software\Classes\.flac\OpenWithProgids", PROGID).as_deref(),
+            Some("")
+        );
+        assert!(
+            reg.ler(&format!(r"Software\Classes\{PROGID}\shell\open\command"), "")
+                .unwrap()
+                .contains("%1")
+        );
         let json = serde_json::to_string(&e).unwrap();
         assert!(!json.contains("segredo"), "a senha do Nicotine+ não vai para o ponto");
 
@@ -433,7 +618,10 @@ mod testes {
         let falhas = desfazer_externos(&serde_json::from_str::<Vec<Externo>>(&json).unwrap(), &mut reg);
         assert!(falhas.is_empty(), "{falhas:?}");
         assert_eq!(reg, antes);
-        assert_eq!(std::fs::read_to_string(nic.join("config").join("config")).unwrap(), original);
+        assert_eq!(
+            std::fs::read_to_string(nic.join("config").join("config")).unwrap(),
+            original
+        );
         let _ = std::fs::remove_dir_all(&raiz);
     }
 
@@ -442,8 +630,19 @@ mod testes {
         let mut reg = RegistroMemoria::default();
         let mut c = true;
         let mut r = Relatorio::default();
-        let e = trocar(None, Path::new("audiophile-desktop.exe"), &mut reg, &mut c, true, false, &mut r);
+        let e = trocar(
+            None,
+            Path::new("audiophile-desktop.exe"),
+            &mut reg,
+            &mut c,
+            true,
+            false,
+            &mut r,
+        );
         assert!(reg.ler(CHAVE_RUN, VALOR_RUN).is_none());
-        assert!(e.iter().all(|x| !matches!(x, Externo::Registro { chave, .. } if chave == CHAVE_RUN)));
+        assert!(
+            e.iter()
+                .all(|x| !matches!(x, Externo::Registro { chave, .. } if chave == CHAVE_RUN))
+        );
     }
 }

@@ -166,7 +166,11 @@ impl Casca {
             } else if arquivos == 0 {
                 tr!("Nada compartilhado ainda").to_owned()
             } else {
-                trf!("Compartilhando {a0} em {a1}", a0 = plural(arquivos as usize, tr!("arquivo"), tr!("arquivos")), a1 = plural(pastas as usize, tr!("pasta"), tr!("pastas")))
+                trf!(
+                    "Compartilhando {a0} em {a1}",
+                    a0 = plural(arquivos as usize, tr!("arquivo"), tr!("arquivos")),
+                    a1 = plural(pastas as usize, tr!("pasta"), tr!("pastas"))
+                )
             };
             let (dl, up) = (sl.velocidade(false), sl.velocidade(true));
             if dl + up > 0 {
@@ -208,7 +212,11 @@ impl Casca {
         } else {
             ponto
         };
-        let texto = if ausente { trf!("{texto} · ausente", texto = texto) } else { texto };
+        let texto = if ausente {
+            trf!("{texto} · ausente", texto = texto)
+        } else {
+            texto
+        };
         let h_pil = self.v("h_slsk_pilula", 0.0);
         let pilula = tipo(div(), t().tipo.callout)
             .id("slsk_pilula")
@@ -834,10 +842,20 @@ impl Casca {
                 .find(|b| b.termo == d.termo && b.modo == engine::soulseek::Modo::Desejo)
                 .map(|b| b.resultados.len());
             let sub = match (d.adicionado, achados) {
-                (0, Some(n)) => trf!("{a0} na última busca", a0 = plural(n, tr!("resultado"), tr!("resultados"))),
-                (a, Some(n)) => trf!("Guardado {a0} · {a1} na última busca", a0 = crate::social_ui::ha_quanto(a), a1 = plural(n, tr!("resultado"), tr!("resultados"))),
+                (0, Some(n)) => trf!(
+                    "{a0} na última busca",
+                    a0 = plural(n, tr!("resultado"), tr!("resultados"))
+                ),
+                (a, Some(n)) => trf!(
+                    "Guardado {a0} · {a1} na última busca",
+                    a0 = crate::social_ui::ha_quanto(a),
+                    a1 = plural(n, tr!("resultado"), tr!("resultados"))
+                ),
                 (0, None) => tr!("Ainda não buscado nesta sessão").to_owned(),
-                (a, None) => trf!("Guardado {a0} · ainda não buscado nesta sessão", a0 = crate::social_ui::ha_quanto(a)),
+                (a, None) => trf!(
+                    "Guardado {a0} · ainda não buscado nesta sessão",
+                    a0 = crate::social_ui::ha_quanto(a)
+                ),
             };
             let chave = format!("h_slsk_wish{i}");
             let h = self.v(&chave, 0.0);
@@ -1057,7 +1075,12 @@ impl Casca {
                 pastas = plural(n_pastas, tr!("pasta"), tr!("pastas"))
             )
         } else {
-            trf!("{a0} de {a1} · {a2}", a0 = formatar_num(n_arq as u64), a1 = formatar_num(total as u64), a2 = plural(n_pastas, tr!("pasta"), tr!("pastas")))
+            trf!(
+                "{a0} de {a1} · {a2}",
+                a0 = formatar_num(n_arq as u64),
+                a1 = formatar_num(total as u64),
+                a2 = plural(n_pastas, tr!("pasta"), tr!("pastas"))
+            )
         };
         let f1 = self.ficha_slsk(
             "slsk_f_sp",
@@ -1258,7 +1281,9 @@ impl Casca {
             cx,
             s(AcaoSlsk::FiltrosPadrao),
         );
-        let ajuda = tr!("Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video.");
+        let ajuda = tr!(
+            "Com e Sem: palavras ou expressão regular. Números: >, >=, <, <=, = e !, vários de uma vez. Tamanho em k, m, g (sem unidade: MiB). Duração em m:ss. País: códigos, !XX tira. Tipo: extensões ou audio, imagem, video."
+        );
         div()
             .p(px(14.0))
             .rounded(px(t().raio.large))
@@ -1380,7 +1405,11 @@ impl Casca {
             LinhaRes::Pasta { usuario, pasta, .. } => (usuario.clone(), pasta.clone(), None),
             LinhaRes::Arquivo(ri) => {
                 let r: &Resultado = &b.resultados[*ri];
-                (r.usuario.clone(), r.pasta().to_owned(), Some((*ri, r.nome().to_owned())))
+                (
+                    r.usuario.clone(),
+                    r.pasta().to_owned(),
+                    Some((*ri, r.nome().to_owned())),
+                )
             }
         };
         let base = base.on_mouse_down(
@@ -2000,39 +2029,50 @@ impl Casca {
         };
         let usuario = t.usuario.clone();
         // retorno R9, item 15: o selo do detector de FLAC falso (girando enquanto analisa)
-        let selo = (!envio).then(|| self.slsk.laudos.get(&id).copied()).flatten().map(|l| match l {
-            None => div()
-                .flex()
-                .items_center()
-                .gap(px(4.0))
-                .flex_none()
-                .child(Self::girando(12.0, v))
-                .child(tipo(div(), crate::tokens::t().tipo.caption).text_color(v.tenue()).child(tr!("Conferindo o espectro…")))
-                .into_any_element(),
-            Some(l) => {
-                let (icone, texto, porque, tom) = l.selo();
-                let cor = match tom {
-                    0 => hsla(VERDE),
-                    1 => hsla(crate::tokens::t().tom_aviso),
-                    2 => hsla(VERMELHO),
-                    _ => v.tenue(),
-                };
-                div()
-                    .id(("slsk_selo", i))
+        let selo = (!envio)
+            .then(|| self.slsk.laudos.get(&id).copied())
+            .flatten()
+            .map(|l| match l {
+                None => div()
                     .flex()
                     .items_center()
                     .gap(px(4.0))
                     .flex_none()
-                    .px(px(6.0))
-                    .py(px(1.0))
-                    .rounded_full()
-                    .bg(cor.opacity(0.12))
-                    .child(ico(icone, 12.0, cor))
-                    .child(tipo(div(), crate::tokens::t().tipo.caption).text_color(cor).child(texto))
-                    .tooltip(move |w, cx| Tooltip::new(porque.clone()).build(w, cx))
-                    .into_any_element()
-            }
-        });
+                    .child(Self::girando(12.0, v))
+                    .child(
+                        tipo(div(), crate::tokens::t().tipo.caption)
+                            .text_color(v.tenue())
+                            .child(tr!("Conferindo o espectro…")),
+                    )
+                    .into_any_element(),
+                Some(l) => {
+                    let (icone, texto, porque, tom) = l.selo();
+                    let cor = match tom {
+                        0 => hsla(VERDE),
+                        1 => hsla(crate::tokens::t().tom_aviso),
+                        2 => hsla(VERMELHO),
+                        _ => v.tenue(),
+                    };
+                    div()
+                        .id(("slsk_selo", i))
+                        .flex()
+                        .items_center()
+                        .gap(px(4.0))
+                        .flex_none()
+                        .px(px(6.0))
+                        .py(px(1.0))
+                        .rounded_full()
+                        .bg(cor.opacity(0.12))
+                        .child(ico(icone, 12.0, cor))
+                        .child(
+                            tipo(div(), crate::tokens::t().tipo.caption)
+                                .text_color(cor)
+                                .child(texto),
+                        )
+                        .tooltip(move |w, cx| Tooltip::new(porque.clone()).build(w, cx))
+                        .into_any_element()
+                }
+            });
         div()
             .id(("slsk_tr", i))
             .w_full()
@@ -2142,7 +2182,12 @@ impl Casca {
         let abrir = if self.slsk.conectado() {
             abrir.into_any_element()
         } else {
-            Self::desligado("slsk_abrir_usuario_off", abrir, tr!("Conecte ao Soulseek para ver usuários")).into_any_element()
+            Self::desligado(
+                "slsk_abrir_usuario_off",
+                abrir,
+                tr!("Conecte ao Soulseek para ver usuários"),
+            )
+            .into_any_element()
         };
         let mut chips = div().flex().flex_wrap().items_center().gap(px(8.0)).flex_1();
         for i in 0..self.slsk.usuarios.len() {
@@ -2248,7 +2293,14 @@ impl Casca {
         let u = &self.slsk.usuarios[sel];
         let nome = u.nome.clone();
         let (status_txt, status_cor) = match u.status {
-            Some((2, p)) => (if p { tr!("Conectado · privilegiado") } else { tr!("Conectado") }, hsla(VERDE)),
+            Some((2, p)) => (
+                if p {
+                    tr!("Conectado · privilegiado")
+                } else {
+                    tr!("Conectado")
+                },
+                hsla(VERDE),
+            ),
             Some((1, _)) => (tr!("Ausente"), hsla(AMBAR)),
             Some(_) => (tr!("Desconectado"), v.tenue()),
             None => (tr!("Status chegando…"), v.tenue()),
@@ -2511,7 +2563,14 @@ impl Casca {
                         s(AcaoSlsk::RecarregarUsuario(sel)),
                     )
                     .into_any_element();
-                return Self::vazio_slsk("folder-x", tr!("Não deu para ver os arquivos"), &m, false, Some(tentar), v);
+                return Self::vazio_slsk(
+                    "folder-x",
+                    tr!("Não deu para ver os arquivos"),
+                    &m,
+                    false,
+                    Some(tentar),
+                    v,
+                );
             }
             Some(Ok(l)) => l.clone(),
         };
@@ -2723,11 +2782,9 @@ impl Casca {
                             )),
                     )
                     .when(trancada, |d| {
-                        d.child(
-                            tipo(div(), t().tipo.caption)
-                                .text_color(hsla(AMBAR))
-                                .child(tr!("Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado.")),
-                        )
+                        d.child(tipo(div(), t().tipo.caption).text_color(hsla(AMBAR)).child(tr!(
+                            "Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado."
+                        )))
                     }),
             )
             .child(baixar);
@@ -3048,7 +3105,11 @@ impl Casca {
             "cfg_slsk_porta",
             "plug",
             tr!("Porta de escuta"),
-            &trf!("TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador", porta = porta, estado_porta = estado_porta),
+            &trf!(
+                "TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador",
+                porta = porta,
+                estado_porta = estado_porta
+            ),
             Some(testar.into_any_element()),
             None,
             v,
@@ -3083,8 +3144,11 @@ impl Casca {
                 cx,
                 s(AcaoSlsk::RemoverCompartilhada(nivel, i)),
             );
-            let niveis: [(&'static str, &'static str); 3] =
-                [("globe", tr!("Todos")), ("users", tr!("Amigos")), ("shield-check", tr!("Confiáveis"))];
+            let niveis: [(&'static str, &'static str); 3] = [
+                ("globe", tr!("Todos")),
+                ("users", tr!("Amigos")),
+                ("shield-check", tr!("Confiáveis")),
+            ];
             let acoes = (0..3u8)
                 .map(|para| s(AcaoSlsk::Cfg(crate::slsk_cfg::AcaoCfg::NivelPasta(nivel, i, para))))
                 .collect();
@@ -3102,7 +3166,11 @@ impl Casca {
             .copied()
             .unwrap_or("cfg_slsk_nivel_x");
             let seg = self.segmentos(id_seg, &niveis, nivel as usize, 96.0, acoes, v, cx);
-            let quem = [tr!("todos veem"), tr!("só amigos veem"), tr!("só amigos de confiança veem")][nivel as usize];
+            let quem = [
+                tr!("todos veem"),
+                tr!("só amigos veem"),
+                tr!("só amigos de confiança veem"),
+            ][nivel as usize];
             let el = div()
                 .id(("cfg_slsk_pasta", k))
                 .min_h(px(52.0))

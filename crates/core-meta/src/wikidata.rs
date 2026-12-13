@@ -88,7 +88,10 @@ pub fn entidade_de(e: &Value) -> Entidade {
                 .filter_map(|(site, l)| {
                     let lang = site.strip_suffix("wiki")?;
                     let ok = !lang.is_empty()
-                        && !matches!(lang, "commons" | "species" | "meta" | "simple" | "wikidata" | "outreach")
+                        && !matches!(
+                            lang,
+                            "commons" | "species" | "meta" | "simple" | "wikidata" | "outreach"
+                        )
                         && lang.bytes().all(|b| b.is_ascii_lowercase() || b == b'_');
                     let t = s(l, "title");
                     (ok && !t.is_empty()).then(|| (lang.replace('_', "-"), t))

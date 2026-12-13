@@ -91,7 +91,9 @@ fn iso(s: &str) -> Option<Vec<i32>> {
     let b = s.as_bytes();
     let dig = |i: usize, n: usize| -> Option<i32> {
         let p = b.get(i..i + n)?;
-        p.iter().all(u8::is_ascii_digit).then(|| std::str::from_utf8(p).ok()?.parse().ok())?
+        p.iter()
+            .all(u8::is_ascii_digit)
+            .then(|| std::str::from_utf8(p).ok()?.parse().ok())?
     };
     let mut v = vec![dig(0, 4)?];
     let mut i = 4;
@@ -153,16 +155,37 @@ pub fn de_xiph(x: &HashMap<String, Vec<String>>) -> TagsAuxio {
         .or_else(|| primeiro(x, &["COMPOSERS", "COMPOSER"]))
         .cloned()
         .unwrap_or_default();
-    let artistas_album = primeiro(x, &["ALBUMARTISTS", "ALBUM_ARTISTS", "ALBUM ARTISTS", "ALBUMARTIST", "ALBUM ARTIST"])
-        .cloned()
-        .unwrap_or_else(|| if compilacao { vec!["Various Artists".into()] } else { vec![] });
+    let artistas_album = primeiro(
+        x,
+        &[
+            "ALBUMARTISTS",
+            "ALBUM_ARTISTS",
+            "ALBUM ARTISTS",
+            "ALBUMARTIST",
+            "ALBUM ARTIST",
+        ],
+    )
+    .cloned()
+    .unwrap_or_else(|| {
+        if compilacao {
+            vec!["Various Artists".into()]
+        } else {
+            vec![]
+        }
+    });
     TagsAuxio {
         mbid: um(&["MUSICBRAINZ_RELEASETRACKID", "MUSICBRAINZ RELEASE TRACK ID"]).map(str::to_string),
         nome: x.get("TITLE").map(|v| v.concat()),
         album: x.get("ALBUM").map(|v| v.concat()),
         data: um(&["ORIGINALDATE", "DATE", "YEAR"]).and_then(Data::ler),
-        faixa: posicao_xiph(x.get("TRACKNUMBER").and_then(|v| v.first().map(String::as_str)), um(&["TOTALTRACKS", "TRACKTOTAL", "TRACKC"])),
-        disco: posicao_xiph(x.get("DISCNUMBER").and_then(|v| v.first().map(String::as_str)), um(&["TOTALDISCS", "DISCTOTAL", "DISCC"])),
+        faixa: posicao_xiph(
+            x.get("TRACKNUMBER").and_then(|v| v.first().map(String::as_str)),
+            um(&["TOTALTRACKS", "TRACKTOTAL", "TRACKC"]),
+        ),
+        disco: posicao_xiph(
+            x.get("DISCNUMBER").and_then(|v| v.first().map(String::as_str)),
+            um(&["TOTALDISCS", "DISCTOTAL", "DISCC"]),
+        ),
         artistas,
         artistas_album,
     }
@@ -172,9 +195,13 @@ fn de_id3(t: &lofty::id3::v2::Id3v2Tag) -> TagsAuxio {
     use lofty::id3::v2::FrameId;
     use std::borrow::Cow;
     let textos = |id: &'static str| -> Option<Vec<String>> {
-        t.get_texts(&FrameId::Valid(Cow::Borrowed(id))).map(|i| i.map(str::to_string).collect())
+        t.get_texts(&FrameId::Valid(Cow::Borrowed(id)))
+            .map(|i| i.map(str::to_string).collect())
     };
-    let usuario = |d: &str| t.get_user_text(d).map(|s| s.split('\0').map(str::to_string).collect::<Vec<_>>());
+    let usuario = |d: &str| {
+        t.get_user_text(d)
+            .map(|s| s.split('\0').map(str::to_string).collect::<Vec<_>>())
+    };
     let um = |v: Option<Vec<String>>| v.and_then(|v| v.into_iter().next());
     let compilacao = textos("TCMP")
         .or_else(|| usuario("COMPILATION"))
@@ -183,7 +210,11 @@ fn de_id3(t: &lofty::id3::v2::Id3v2Tag) -> TagsAuxio {
     let artistas = usuario("ARTISTS")
         .or_else(|| textos("TPE1"))
         .or_else(|| usuario("ARTIST"))
-        .or_else(|| usuario("COMPOSERS").or_else(|| textos("TCOM")).or_else(|| usuario("COMPOSER")))
+        .or_else(|| {
+            usuario("COMPOSERS")
+                .or_else(|| textos("TCOM"))
+                .or_else(|| usuario("COMPOSER"))
+        })
         .unwrap_or_default();
     let artistas_album = ["ALBUMARTISTS", "ALBUM_ARTISTS", "ALBUM ARTISTS"]
         .iter()
@@ -191,15 +222,25 @@ fn de_id3(t: &lofty::id3::v2::Id3v2Tag) -> TagsAuxio {
         .or_else(|| textos("TPE2"))
         .or_else(|| usuario("ALBUMARTIST"))
         .or_else(|| usuario("ALBUM ARTIST"))
-        .unwrap_or_else(|| if compilacao { vec!["Various Artists".into()] } else { vec![] });
+        .unwrap_or_else(|| {
+            if compilacao {
+                vec!["Various Artists".into()]
+            } else {
+                vec![]
+            }
+        });
     let data = um(textos("TDOR").or_else(|| textos("TDRC")).or_else(|| textos("TDRL")))
         .map(|s| Data::ler(&s))
         .unwrap_or_else(|| {
-            let ano = um(textos("TORY")).or_else(|| um(textos("TYER"))).and_then(|s| kotlin_int(&s))?;
+            let ano = um(textos("TORY"))
+                .or_else(|| um(textos("TYER")))
+                .and_then(|s| kotlin_int(&s))?;
             Data::do_ano(ano)
         });
     TagsAuxio {
-        mbid: usuario("MUSICBRAINZ RELEASE TRACK ID").or_else(|| usuario("MUSICBRAINZ_RELEASETRACKID")).and_then(|v| v.into_iter().next()),
+        mbid: usuario("MUSICBRAINZ RELEASE TRACK ID")
+            .or_else(|| usuario("MUSICBRAINZ_RELEASETRACKID"))
+            .and_then(|v| v.into_iter().next()),
         nome: textos("TIT2").map(|v| v.concat()),
         album: textos("TALB").map(|v| v.concat()),
         data,
@@ -232,8 +273,13 @@ fn de_generico(t: &lofty::tag::Tag) -> TagsAuxio {
             .or_else(|| todos(K::TrackArtist))
             .or_else(|| todos(K::Composer))
             .unwrap_or_default(),
-        artistas_album: todos(K::AlbumArtist)
-            .unwrap_or_else(|| if compilacao { vec!["Various Artists".into()] } else { vec![] }),
+        artistas_album: todos(K::AlbumArtist).unwrap_or_else(|| {
+            if compilacao {
+                vec!["Various Artists".into()]
+            } else {
+                vec![]
+            }
+        }),
     }
 }
 
@@ -247,7 +293,11 @@ fn vorbis_em_mapa(v: &lofty::ogg::tag::VorbisComments) -> HashMap<String, Vec<St
 
 /// Lê as tags do arquivo como o Auxio as interpretaria. `None` se não der para ler.
 pub fn ler_tags(caminho: &Path) -> Option<TagsAuxio> {
-    let tipo = lofty::probe::Probe::open(caminho).ok()?.guess_file_type().ok()?.file_type()?;
+    let tipo = lofty::probe::Probe::open(caminho)
+        .ok()?
+        .guess_file_type()
+        .ok()?
+        .file_type()?;
     let opcoes = ParseOptions::new().read_properties(false).read_cover_art(false);
     let mut f = File::open(caminho).ok()?;
     match tipo {
@@ -273,7 +323,12 @@ pub fn ler_tags(caminho: &Path) -> Option<TagsAuxio> {
         }
         _ => {
             let a = lofty::read_from_path(caminho).ok()?;
-            Some(a.primary_tag().or_else(|| a.first_tag()).map(de_generico).unwrap_or_default())
+            Some(
+                a.primary_tag()
+                    .or_else(|| a.first_tag())
+                    .map(de_generico)
+                    .unwrap_or_default(),
+            )
         }
     }
 }
@@ -310,7 +365,14 @@ impl Hash {
     fn uid(self) -> String {
         let d = self.0.finalize();
         let h: String = d[..16].iter().map(|b| format!("{b:02x}")).collect();
-        format!("uas{}-{}-{}-{}-{}", &h[0..8], &h[8..12], &h[12..16], &h[16..20], &h[20..32])
+        format!(
+            "uas{}-{}-{}-{}-{}",
+            &h[0..8],
+            &h[8..12],
+            &h[12..16],
+            &h[16..20],
+            &h[20..32]
+        )
     }
 }
 
@@ -344,17 +406,28 @@ fn dividir(v: &[String], seps: &str) -> Vec<String> {
     if !atual.is_empty() {
         partes.push(atual);
     }
-    partes.into_iter().filter_map(|p| Some(p.trim().to_string()).filter(|p| !p.is_empty())).collect()
+    partes
+        .into_iter()
+        .filter_map(|p| Some(p.trim().to_string()).filter(|p| !p.is_empty()))
+        .collect()
 }
 
 /// Um UUID do Java (`UUID.fromString`, que aceita grupos curtos) no formato canônico.
 fn uuid_java(s: &str) -> Option<String> {
     let g: Vec<&str> = s.split('-').collect();
     let tam = [8usize, 4, 4, 4, 12];
-    if g.len() != 5 || g.iter().zip(tam).any(|(p, t)| p.is_empty() || p.len() > t || !p.bytes().all(|c| c.is_ascii_hexdigit())) {
+    if g.len() != 5
+        || g.iter()
+            .zip(tam)
+            .any(|(p, t)| p.is_empty() || p.len() > t || !p.bytes().all(|c| c.is_ascii_hexdigit()))
+    {
         return None;
     }
-    let p: Vec<String> = g.iter().zip(tam).map(|(p, t)| format!("{:0>t$}", p.to_lowercase())).collect();
+    let p: Vec<String> = g
+        .iter()
+        .zip(tam)
+        .map(|(p, t)| format!("{:0>t$}", p.to_lowercase()))
+        .collect();
     Some(p.join("-"))
 }
 
@@ -364,13 +437,22 @@ pub fn uids(t: &TagsAuxio, caminho: &Path, separadores: &str) -> Vec<String> {
     if let Some(m) = t.mbid.as_deref().and_then(uuid_java) {
         return vec![format!("ums{m}")];
     }
-    let arquivo = caminho.file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    let pasta = caminho.parent().and_then(|p| p.file_name()).map(|s| s.to_string_lossy().into_owned());
+    let arquivo = caminho
+        .file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let pasta = caminho
+        .parent()
+        .and_then(|p| p.file_name())
+        .map(|s| s.to_string_lossy().into_owned());
     let sem_ext_certo = t.nome.clone().unwrap_or_else(|| match arquivo.rfind('.') {
         Some(i) => arquivo[..i].to_string(),
         None => arquivo.clone(),
     });
-    let sem_ext = t.nome.clone().unwrap_or_else(|| arquivo.split('.').next().unwrap_or("").to_string());
+    let sem_ext = t
+        .nome
+        .clone()
+        .unwrap_or_else(|| arquivo.split('.').next().unwrap_or("").to_string());
     let com_ext = t.nome.clone().unwrap_or_else(|| arquivo.clone());
     let album_ou_pasta = t.album.clone().or(pasta);
     let artistas: Vec<Option<&String>> = t.artistas.iter().map(Some).collect();
@@ -397,7 +479,11 @@ pub fn uids(t: &TagsAuxio, caminho: &Path, separadores: &str) -> Vec<String> {
         comum(&mut h);
         let a = dividir(&t.artistas, separadores);
         let aa = dividir(&t.artistas_album, separadores);
-        let a_opt: Vec<Option<&String>> = if a.is_empty() { vec![None] } else { a.iter().map(Some).collect() };
+        let a_opt: Vec<Option<&String>> = if a.is_empty() {
+            vec![None]
+        } else {
+            a.iter().map(Some).collect()
+        };
         h.textos(&a_opt);
         let aa_opt: Vec<Option<&String>> = if !aa.is_empty() {
             aa.iter().map(Some).collect()
@@ -435,7 +521,10 @@ mod testes {
         assert_eq!(Data::ler("2020-05-03").unwrap().texto(), "2020-05-03");
         assert_eq!(Data::ler("2020.05").unwrap().texto(), "2020-05");
         assert_eq!(Data::ler("2020-05-03 10").unwrap().texto(), "2020-05-03T10Z");
-        assert_eq!(Data::ler("2020-05-03T10:11:12Z").unwrap().texto(), "2020-05-03T10:11:12Z");
+        assert_eq!(
+            Data::ler("2020-05-03T10:11:12Z").unwrap().texto(),
+            "2020-05-03T10:11:12Z"
+        );
         assert_eq!(Data::ler("20200503").unwrap().texto(), "2020-05-03");
         assert_eq!(Data::ler("2020-13-03").unwrap().texto(), "2020");
         assert_eq!(Data::ler("0"), None);
@@ -461,8 +550,14 @@ mod testes {
 
     #[test]
     fn mbid() {
-        let t = TagsAuxio { mbid: Some("ABCDEF01-2-3-4-5".into()), ..Default::default() };
-        assert_eq!(uids(&t, Path::new("x.opus"), ""), ["umsabcdef01-0002-0003-0004-000000000005"]);
+        let t = TagsAuxio {
+            mbid: Some("ABCDEF01-2-3-4-5".into()),
+            ..Default::default()
+        };
+        assert_eq!(
+            uids(&t, Path::new("x.opus"), ""),
+            ["umsabcdef01-0002-0003-0004-000000000005"]
+        );
     }
 
     /// UIDs gerados pelo Auxio Plus no emulador (backup real) para arquivos de teste conhecidos

@@ -39,7 +39,9 @@ impl Conferencia {
         use core_pipeline::espectro::Veredito as V;
         self.ruins
             .iter()
-            .filter(|(c, l)| !self.pedidos.contains(c) && (l.veredito == V::ComPerdas || (suspeitos && l.veredito == V::Suspeito)))
+            .filter(|(c, l)| {
+                !self.pedidos.contains(c) && (l.veredito == V::ComPerdas || (suspeitos && l.veredito == V::Suspeito))
+            })
             .map(|(c, _)| c.clone())
             .collect()
     }
@@ -97,7 +99,9 @@ impl Casca {
                             let l = Laudinho::de(a);
                             use core_pipeline::espectro::Veredito as V;
                             match l.veredito {
-                                V::ComPerdas | V::Suspeito => c.ruins.push((a.caminho.to_string_lossy().into_owned(), l)),
+                                V::ComPerdas | V::Suspeito => {
+                                    c.ruins.push((a.caminho.to_string_lossy().into_owned(), l))
+                                }
                                 V::Ok => c.ok += 1,
                                 V::Indeterminado => {}
                             }
@@ -114,14 +118,24 @@ impl Casca {
                 if let Some(c) = me.conferencia.as_mut() {
                     c.rodando = false;
                     // FLAC falso antes de suspeito
-                    c.ruins.sort_by_key(|(_, l)| l.veredito != core_pipeline::espectro::Veredito::ComPerdas);
+                    c.ruins
+                        .sort_by_key(|(_, l)| l.veredito != core_pipeline::espectro::Veredito::ComPerdas);
                     let (falsos, suspeitos) = c.ruins.iter().fold((0, 0), |a, (_, l)| {
-                        if l.veredito == core_pipeline::espectro::Veredito::ComPerdas { (a.0 + 1, a.1) } else { (a.0, a.1 + 1) }
+                        if l.veredito == core_pipeline::espectro::Veredito::ComPerdas {
+                            (a.0 + 1, a.1)
+                        } else {
+                            (a.0, a.1 + 1)
+                        }
                     });
                     let msg = if falsos + suspeitos == 0 {
                         trf!("Conferidas {a0}: todas sem perda de verdade", a0 = c.feitos)
                     } else {
-                        trf!("Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos", a0 = c.feitos, a1 = falsos, a2 = suspeitos)
+                        trf!(
+                            "Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos",
+                            a0 = c.feitos,
+                            a1 = falsos,
+                            a2 = suspeitos
+                        )
                     };
                     me.avisar(msg, falsos > 0);
                 }
@@ -153,10 +167,16 @@ impl Casca {
         }
         if let Some(falta) = self.falta_para_pedir() {
             if let [um] = &novos[..] {
-                self.avisar(trf!("{falta}: abrindo a busca do Soulseek para você escolher", falta = falta), false);
+                self.avisar(
+                    trf!("{falta}: abrindo a busca do Soulseek para você escolher", falta = falta),
+                    false,
+                );
                 self.buscar_conferido_no_slsk(um, window, cx);
             } else {
-                self.avisar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta), true);
+                self.avisar(
+                    trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta),
+                    true,
+                );
             }
             return;
         }
@@ -182,8 +202,14 @@ impl Casca {
     /// Abre a busca do Soulseek com o artista e o título do arquivo, para escolher a fonte à mão.
     pub fn buscar_conferido_no_slsk(&mut self, caminho: &str, window: &mut Window, cx: &mut Context<Self>) {
         let f = core_pipeline::esteira::faixa_do_arquivo(std::path::Path::new(caminho));
-        let artista = if f.artista_faixa.trim().is_empty() { &f.artista } else { &f.artista_faixa };
-        let consulta = format!("{artista} {}", core_pipeline::esteira::titulo_de_busca(&f.titulo)).trim().to_owned();
+        let artista = if f.artista_faixa.trim().is_empty() {
+            &f.artista
+        } else {
+            &f.artista_faixa
+        };
+        let consulta = format!("{artista} {}", core_pipeline::esteira::titulo_de_busca(&f.titulo))
+            .trim()
+            .to_owned();
         self.ir(Tela::Soulseek);
         self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
     }
@@ -204,7 +230,13 @@ impl Casca {
             .join("\n");
         let n = c.ruins.len();
         cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto));
-        self.avisar(trf!("Lista copiada: {a0}", a0 = crate::slsk_ui::plural(n, tr!("arquivo"), tr!("arquivos"))), false);
+        self.avisar(
+            trf!(
+                "Lista copiada: {a0}",
+                a0 = crate::slsk_ui::plural(n, tr!("arquivo"), tr!("arquivos"))
+            ),
+            false,
+        );
     }
 
     pub fn parar_conferencia(&mut self) {

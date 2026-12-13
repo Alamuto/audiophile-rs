@@ -248,7 +248,10 @@ pub fn alvos_de_melhoria(arquivos: &[PathBuf]) -> Vec<AlvoMelhoria> {
     let mut grupos: Vec<((PathBuf, String), Vec<FaixaDoAlbum>)> = Vec::new();
     for c in arquivos {
         let f = faixa_do_arquivo(c);
-        let k = (c.parent().map(Path::to_path_buf).unwrap_or_default(), f.album.trim().to_lowercase());
+        let k = (
+            c.parent().map(Path::to_path_buf).unwrap_or_default(),
+            f.album.trim().to_lowercase(),
+        );
         match grupos.iter_mut().find(|(g, _)| *g == k) {
             Some((_, v)) => v.push(f),
             None => grupos.push((k, vec![f])),
@@ -261,7 +264,9 @@ pub fn alvos_de_melhoria(arquivos: &[PathBuf]) -> Vec<AlvoMelhoria> {
             .flatten()
             .filter(|a| {
                 a.faixas.len() == faixas.len()
-                    && a.faixas.iter().all(|x| faixas.iter().any(|f| mesmo_lugar(&f.caminho, &x.caminho)))
+                    && a.faixas
+                        .iter()
+                        .all(|x| faixas.iter().any(|f| mesmo_lugar(&f.caminho, &x.caminho)))
             });
         match inteiro {
             Some(a) => alvos.push(AlvoMelhoria::Album(a)),
@@ -1404,13 +1409,21 @@ impl Esteira {
             AlvoMelhoria::Album(a) => return self.melhorar_album(a, COM_PERDAS, origem, wishlist),
             AlvoMelhoria::Faixa(f) => f,
         };
-        let artista = if f.artista_faixa.trim().is_empty() { &f.artista } else { &f.artista_faixa };
+        let artista = if f.artista_faixa.trim().is_empty() {
+            &f.artista
+        } else {
+            &f.artista_faixa
+        };
         let consulta = format!("{artista} {}", titulo_de_busca(&f.titulo)).trim().to_owned();
         let pasta = f.caminho.parent().unwrap_or(Path::new(""));
         let mut extra = Map::new();
         extra.insert("substitui".into(), json!(self.relativo(pasta)));
         extra.insert("substitui_arquivos".into(), json!([self.relativo(&f.caminho)]));
-        let nome = if artista.trim().is_empty() { f.titulo.clone() } else { format!("{artista} - {}", f.titulo) };
+        let nome = if artista.trim().is_empty() {
+            f.titulo.clone()
+        } else {
+            format!("{artista} - {}", f.titulo)
+        };
         extra.insert("substitui_nome".into(), json!(nome));
         extra.insert("melhorar".into(), json!(true));
         extra.insert("qualidade_atual".into(), json!(COM_PERDAS));
@@ -1500,9 +1513,24 @@ impl Esteira {
             })?;
             // na tela, o pedido diz o que é (não o texto cru da busca)
             let nomes: Vec<&str> = falta.iter().take(3).map(|t| t.titulo.as_str()).collect();
-            let mais = if falta.len() > 3 { format!(" +{}", falta.len() - 3) } else { String::new() };
-            let titulo = format!("Completar: {} – {} (falta {}{mais})", a.artista, a.album, nomes.join(", "));
-            self.pedidos.alterar(&p.id, &Mudar { titulo: Some(titulo), ..Default::default() })?;
+            let mais = if falta.len() > 3 {
+                format!(" +{}", falta.len() - 3)
+            } else {
+                String::new()
+            };
+            let titulo = format!(
+                "Completar: {} – {} (falta {}{mais})",
+                a.artista,
+                a.album,
+                nomes.join(", ")
+            );
+            self.pedidos.alterar(
+                &p.id,
+                &Mudar {
+                    titulo: Some(titulo),
+                    ..Default::default()
+                },
+            )?;
             criados.push(p.id);
         }
         Ok(Completar {
@@ -1544,7 +1572,9 @@ impl Esteira {
             let numero = if faltam.is_empty() {
                 numero_unico.clone()
             } else {
-                melhor_faltante(&faltam, &nome).map(|i| faltam[i].1.clone()).unwrap_or_default()
+                melhor_faltante(&faltam, &nome)
+                    .map(|i| faltam[i].1.clone())
+                    .unwrap_or_default()
             };
             if let Ok(n) = numero.split('/').next().unwrap_or("").parse::<u32>()
                 && !nome.starts_with(|c: char| c.is_ascii_digit())

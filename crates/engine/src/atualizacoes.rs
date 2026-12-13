@@ -76,7 +76,11 @@ impl Versao {
             .map(|p| {
                 p.split('.')
                     .filter(|x| !x.is_empty())
-                    .map(|x| x.parse().map(Parte::Num).unwrap_or_else(|_| Parte::Txt(x.to_lowercase())))
+                    .map(|x| {
+                        x.parse()
+                            .map(Parte::Num)
+                            .unwrap_or_else(|_| Parte::Txt(x.to_lowercase()))
+                    })
                     .collect()
             })
             .unwrap_or_default();
@@ -90,12 +94,14 @@ impl Versao {
 
 impl Ord for Versao {
     fn cmp(&self, o: &Self) -> Ordering {
-        self.nums.cmp(&o.nums).then_with(|| match (self.pre.is_empty(), o.pre.is_empty()) {
-            (true, true) => Ordering::Equal,
-            (true, false) => Ordering::Greater,
-            (false, true) => Ordering::Less,
-            (false, false) => self.pre.cmp(&o.pre),
-        })
+        self.nums
+            .cmp(&o.nums)
+            .then_with(|| match (self.pre.is_empty(), o.pre.is_empty()) {
+                (true, true) => Ordering::Equal,
+                (true, false) => Ordering::Greater,
+                (false, true) => Ordering::Less,
+                (false, false) => self.pre.cmp(&o.pre),
+            })
     }
 }
 
@@ -160,17 +166,25 @@ fn ler_um(v: &Value) -> Option<Lancamento> {
     // GitHub
     if let Some(tag) = v.get("tag_name").and_then(Value::as_str) {
         let pacote = v.get("assets").and_then(Value::as_array).and_then(|a| {
-            a.iter().find(|x| s(x, "name").to_lowercase().ends_with(SUFIXO_PACOTE)).map(|x| Pacote {
-                nome: s(x, "name"),
-                url: s(x, "browser_download_url"),
-                tamanho: x.get("size").and_then(Value::as_u64).unwrap_or(0),
-                sha256: x.get("digest").and_then(Value::as_str).and_then(sha_de),
-            })
+            a.iter()
+                .find(|x| s(x, "name").to_lowercase().ends_with(SUFIXO_PACOTE))
+                .map(|x| Pacote {
+                    nome: s(x, "name"),
+                    url: s(x, "browser_download_url"),
+                    tamanho: x.get("size").and_then(Value::as_u64).unwrap_or(0),
+                    sha256: x.get("digest").and_then(Value::as_str).and_then(sha_de),
+                })
         });
         let pre = v.get("prerelease").and_then(Value::as_bool).unwrap_or(false);
         let versao = tag.trim_start_matches(['v', 'V']).to_string();
         Versao::ler(&versao)?;
-        return Some(Lancamento { pre: pre || Versao::ler(&versao).is_some_and(|x| x.e_pre()), versao, pagina: s(v, "html_url"), notas: s(v, "body"), pacote });
+        return Some(Lancamento {
+            pre: pre || Versao::ler(&versao).is_some_and(|x| x.e_pre()),
+            versao,
+            pagina: s(v, "html_url"),
+            notas: s(v, "body"),
+            pacote,
+        });
     }
     // JSON simples
     let versao = s(v, "version").trim_start_matches(['v', 'V']).to_string();
@@ -206,7 +220,10 @@ pub fn escolher(lista: Vec<Lancamento>, atual: &str, pre: bool) -> Option<Lancam
 /// `https://` sempre; `http://` só para este computador (testes).
 pub fn endereco_valido(url: &str) -> bool {
     let u = url.trim().to_lowercase();
-    u.starts_with("https://") || u.starts_with("http://127.0.0.1") || u.starts_with("http://localhost") || u.starts_with("http://[::1]")
+    u.starts_with("https://")
+        || u.starts_with("http://127.0.0.1")
+        || u.starts_with("http://localhost")
+        || u.starts_with("http://[::1]")
 }
 
 fn agente() -> ureq::Agent {
@@ -250,7 +267,12 @@ pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado
             ureq::Error::StatusCode(404) => i18n::tr!("nenhum lançamento publicado nesse endereço").to_string(),
             outro => outro.to_string(),
         })?;
-    let corpo = r.body_mut().with_config().limit(4 * 1024 * 1024).read_to_vec().map_err(|e| e.to_string())?;
+    let corpo = r
+        .body_mut()
+        .with_config()
+        .limit(4 * 1024 * 1024)
+        .read_to_vec()
+        .map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_slice(&corpo).map_err(|e| e.to_string())?;
     Ok(match escolher(ler_feed(&v), atual, pre) {
         Some(l) => Estado::Nova(l),
@@ -266,8 +288,16 @@ pub fn baixar(p: &Pacote, pasta: &Path, mut progresso: impl FnMut(u64, u64)) -> 
     if !endereco_valido(&p.url) {
         return Err(i18n::tr!("o endereço do pacote precisa ser https://").to_string());
     }
-    let nome: String = p.nome.chars().filter(|c| c.is_ascii_alphanumeric() || "-_.".contains(*c)).collect();
-    let nome = if nome.to_lowercase().ends_with(".zip") { nome } else { format!("Audiophile{SUFIXO_PACOTE}") };
+    let nome: String = p
+        .nome
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || "-_.".contains(*c))
+        .collect();
+    let nome = if nome.to_lowercase().ends_with(".zip") {
+        nome
+    } else {
+        format!("Audiophile{SUFIXO_PACOTE}")
+    };
     std::fs::create_dir_all(pasta).map_err(|e| e.to_string())?;
     let destino = pasta.join(&nome);
     let parte = pasta.join(format!("{nome}.parte"));
@@ -311,7 +341,13 @@ pub fn extrair(zip: &Path, pasta: &Path) -> Result<PathBuf, String> {
         if e.is_dir() {
             continue;
         }
-        let nome = e.name().map_err(|e| e.to_string())?.rsplit(['/', '\\']).next().unwrap_or_default().to_lowercase();
+        let nome = e
+            .name()
+            .map_err(|e| e.to_string())?
+            .rsplit(['/', '\\'])
+            .next()
+            .unwrap_or_default()
+            .to_lowercase();
         if !ARQUIVOS.contains(&nome.as_str()) {
             continue;
         }
@@ -391,7 +427,12 @@ mod testes {
 
     #[test]
     fn sem_sha_nao_baixa() {
-        let p = Pacote { nome: "a.zip".into(), url: "https://x/a.zip".into(), tamanho: 1, sha256: None };
+        let p = Pacote {
+            nome: "a.zip".into(),
+            url: "https://x/a.zip".into(),
+            tamanho: 1,
+            sha256: None,
+        };
         assert!(baixar(&p, &std::env::temp_dir(), |_, _| {}).is_err());
     }
 
@@ -404,7 +445,12 @@ mod testes {
         {
             let mut w = zip::ZipWriter::new(std::fs::File::create(&z).unwrap());
             let o = zip::write::SimpleFileOptions::default();
-            for (n, c) in [("Audiophile/audiophile-desktop.exe", "app"), ("Audiophile/audiophile.exe", "cli"), ("../../mal.exe", "x"), ("leia.txt", "t")] {
+            for (n, c) in [
+                ("Audiophile/audiophile-desktop.exe", "app"),
+                ("Audiophile/audiophile.exe", "cli"),
+                ("../../mal.exe", "x"),
+                ("leia.txt", "t"),
+            ] {
                 w.start_file(n, o).unwrap();
                 w.write_all(c.as_bytes()).unwrap();
             }

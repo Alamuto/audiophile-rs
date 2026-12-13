@@ -62,7 +62,11 @@ impl Banco {
     pub fn aparelho(&self, id: &str) -> Res<Option<AparelhoSalvo>> {
         Ok(self
             .conn
-            .query_row(&format!("SELECT {COLUNAS} FROM aparelhos WHERE id = ?1"), [id], aparelho)
+            .query_row(
+                &format!("SELECT {COLUNAS} FROM aparelhos WHERE id = ?1"),
+                [id],
+                aparelho,
+            )
             .optional()?)
     }
 
@@ -84,10 +88,10 @@ impl Banco {
     }
 
     pub fn aparelho_permissoes(&mut self, id: &str, permissoes: &str) -> Res<bool> {
-        Ok(self
-            .conn
-            .execute("UPDATE aparelhos SET permissoes = ?2 WHERE id = ?1", params![id, permissoes])?
-            > 0)
+        Ok(self.conn.execute(
+            "UPDATE aparelhos SET permissoes = ?2 WHERE id = ?1",
+            params![id, permissoes],
+        )? > 0)
     }
 
     pub fn aparelho_renomear(&mut self, id: &str, nome: &str) -> Res<bool> {
@@ -165,10 +169,7 @@ impl Banco {
             params![agora_s(), dados],
         )?;
         let seq = tx.last_insert_rowid();
-        tx.execute(
-            "DELETE FROM remoto_eventos WHERE seq <= ?1",
-            [seq - EVENTOS_GUARDADOS],
-        )?;
+        tx.execute("DELETE FROM remoto_eventos WHERE seq <= ?1", [seq - EVENTOS_GUARDADOS])?;
         tx.commit()?;
         Ok(seq)
     }
@@ -209,16 +210,21 @@ mod testes {
     #[test]
     fn parear_permitir_revogar_e_parear_de_novo() {
         let mut b = Banco::em_memoria().unwrap();
-        b.aparelho_parear("k1", "Pixel", "celular", "pendente", "pedir,receber").unwrap();
+        b.aparelho_parear("k1", "Pixel", "celular", "pendente", "pedir,receber")
+            .unwrap();
         let a = b.aparelho("k1").unwrap().unwrap();
         assert_eq!((a.estado.as_str(), a.nome.as_str()), ("pendente", "Pixel"));
         assert!(a.visto.is_some());
         assert!(b.aparelho_estado("k1", "permitido").unwrap());
         assert!(!b.aparelho_estado("zz", "permitido").unwrap());
         b.aparelho_estado("k1", "revogado").unwrap();
-        b.aparelho_parear("k1", "Pixel 9", "celular", "pendente", "pedir").unwrap();
+        b.aparelho_parear("k1", "Pixel 9", "celular", "pendente", "pedir")
+            .unwrap();
         let a = b.aparelho("k1").unwrap().unwrap();
-        assert_eq!((a.estado.as_str(), a.nome.as_str(), a.permissoes.as_str()), ("pendente", "Pixel 9", "pedir"));
+        assert_eq!(
+            (a.estado.as_str(), a.nome.as_str(), a.permissoes.as_str()),
+            ("pendente", "Pixel 9", "pedir")
+        );
         assert_eq!(b.aparelhos().unwrap().len(), 1);
         b.aparelho_visto("k1", "relay").unwrap();
         assert_eq!(b.aparelho("k1").unwrap().unwrap().caminho, "relay");

@@ -41,8 +41,18 @@ impl Lado {
 
 pub const ZONAS: [&str; 3] = ["controles", "faixa", "acoes"];
 pub const CONTROLES: [&str; 6] = ["aleatorio", "anterior", "tocar", "parar", "proxima", "repetir"];
-pub const ACOES: [&str; 10] =
-    ["selo", "amei", "playlist", "radio", "letra", "fila", "dispositivos", "volume", "mais", "expandir"];
+pub const ACOES: [&str; 10] = [
+    "selo",
+    "amei",
+    "playlist",
+    "radio",
+    "letra",
+    "fila",
+    "dispositivos",
+    "volume",
+    "mais",
+    "expandir",
+];
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Layout {
@@ -86,7 +96,10 @@ pub fn recarregar() -> Vec<String> {
         None => (Layout::default(), Vec::new()),
         Some(p) => match std::fs::read_to_string(&p) {
             Ok(t) => ler(&t),
-            Err(e) => (Layout::default(), vec![trf!("Não deu para ler o layout.toml: {e}", e = e)]),
+            Err(e) => (
+                Layout::default(),
+                vec![trf!("Não deu para ler o layout.toml: {e}", e = e)],
+            ),
         },
     };
     if let Ok(mut g) = ATUAL.write() {
@@ -102,7 +115,9 @@ pub fn ler(texto: &str) -> (Layout, Vec<String>) {
     let t: toml::Table = match toml::from_str(texto) {
         Ok(t) => t,
         Err(e) => {
-            let linha = e.span().map(|s| texto[..s.start.min(texto.len())].lines().count().max(1));
+            let linha = e
+                .span()
+                .map(|s| texto[..s.start.min(texto.len())].lines().count().max(1));
             avisos.push(match linha {
                 Some(n) => trf!("O layout.toml tem um erro na linha {n}; usando o layout padrão.", n = n),
                 None => tr!("O layout.toml tem um erro; usando o layout padrão.").to_owned(),
@@ -138,13 +153,14 @@ pub fn ler(texto: &str) -> (Layout, Vec<String>) {
                     _ => false,
                 },
                 ("barra", "zonas") => lista(valor, &ZONAS, &nome, &mut avisos).map(|x| l.zonas = x).is_some(),
-                ("barra", "controles") => {
-                    lista(valor, &CONTROLES, &nome, &mut avisos).map(|x| l.controles = x).is_some()
-                }
+                ("barra", "controles") => lista(valor, &CONTROLES, &nome, &mut avisos)
+                    .map(|x| l.controles = x)
+                    .is_some(),
                 ("barra", "acoes") => lista(valor, &ACOES, &nome, &mut avisos).map(|x| l.acoes = x).is_some(),
-                ("tocando", "painel") => {
-                    texto_de(valor).and_then(Lado::de).map(|x| l.painel_tocando = x).is_some()
-                }
+                ("tocando", "painel") => texto_de(valor)
+                    .and_then(Lado::de)
+                    .map(|x| l.painel_tocando = x)
+                    .is_some(),
                 ("meta", _) => true,
                 _ => {
                     avisos.push(trf!("No layout.toml, {n} não existe; foi ignorado.", n = nome));
@@ -152,7 +168,10 @@ pub fn ler(texto: &str) -> (Layout, Vec<String>) {
                 }
             };
             if !ok {
-                avisos.push(trf!("No layout.toml, o valor de {n} não serve; ficou o padrão.", n = nome));
+                avisos.push(trf!(
+                    "No layout.toml, o valor de {n} não serve; ficou o padrão.",
+                    n = nome
+                ));
             }
         }
     }
@@ -219,8 +238,7 @@ mod testes {
 
     #[test]
     fn le_o_que_serve_e_avisa_o_resto() {
-        let (l, a) = ler(
-            r#"
+        let (l, a) = ler(r#"
 [casca]
 lateral = "direita"
 largura_lateral = 900
@@ -231,8 +249,7 @@ acoes = ["fila", "volume", "foguete", "fila"]
 [tocando]
 painel = "oculta"
 cor = "azul"
-"#,
-        );
+"#);
         assert_eq!(l.lateral, Lado::Direita);
         assert_eq!(l.largura_lateral, 272.0);
         assert!(l.barra_em_cima);

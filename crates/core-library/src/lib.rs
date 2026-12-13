@@ -1,8 +1,8 @@
 //! Varredura, tags, capas, gêneros e organização da biblioteca.
 
-pub mod auxio;
 pub mod agrupar;
 pub mod artista;
+pub mod auxio;
 pub mod avaliacao;
 pub mod capas;
 pub mod colecao;

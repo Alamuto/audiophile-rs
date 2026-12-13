@@ -276,7 +276,11 @@ impl Casca {
         Lugar {
             tela: self.tela,
             detalhe: self.detalhe,
-            playlist: if self.tela == Tela::Playlists { self.listas.sel } else { None },
+            playlist: if self.tela == Tela::Playlists {
+                self.listas.sel
+            } else {
+                None
+            },
         }
     }
 
@@ -300,9 +304,15 @@ impl Casca {
     /// A cada quadro: a aba ativa acompanha o lugar; um Ctrl+clique que navegou abre aba nova.
     pub fn seguir_abas(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let agora = self.lugar_atual();
-        let ctrl = self.ctrl_clique.is_some_and(|t| t.elapsed() < Duration::from_millis(1500));
+        let ctrl = self
+            .ctrl_clique
+            .is_some_and(|t| t.elapsed() < Duration::from_millis(1500));
         let mudou = self.abas.atual().lugar != agora;
-        if mudou || self.ctrl_clique.is_some_and(|t| t.elapsed() >= Duration::from_millis(1500)) {
+        if mudou
+            || self
+                .ctrl_clique
+                .is_some_and(|t| t.elapsed() >= Duration::from_millis(1500))
+        {
             self.ctrl_clique = None;
         }
         if !mudou {
@@ -381,17 +391,18 @@ impl Casca {
     /// A lista "Amei" da lateral: a inteligente que só pede "amada"; criada do modelo na primeira vez.
     pub fn abrir_amei(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         use core_library::inteligente::{Campo, Regras};
-        let e_amei = |r: &str| {
-            Regras::de_json(r).is_some_and(|g| g.regras.len() == 1 && g.regras[0].campo == Campo::Amada)
-        };
+        let e_amei =
+            |r: &str| Regras::de_json(r).is_some_and(|g| g.regras.len() == 1 && g.regras[0].campo == Campo::Amada);
         let id = match self.id_amei() {
             Some(id) => id,
             None => {
-                let Some((nome, regras)) = Regras::modelos().into_iter().find(|(_, r)| e_amei(&r.para_json()))
-                else {
+                let Some((nome, regras)) = Regras::modelos().into_iter().find(|(_, r)| e_amei(&r.para_json())) else {
                     return;
                 };
-                match self.motor.com_banco(|b| b.criar_playlist(nome, None, &regras.para_json())) {
+                match self
+                    .motor
+                    .com_banco(|b| b.criar_playlist(nome, None, &regras.para_json()))
+                {
                     Ok(id) => {
                         self.recarregar_listas();
                         id

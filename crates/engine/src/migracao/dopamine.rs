@@ -56,7 +56,13 @@ fn estrelas(nova: i64, antiga: i64) -> u32 {
 
 pub fn importar(dir: &Path, musica: Option<&Path>, a: &mut Alvo<'_>) {
     let Some(c) = abrir(dir) else {
-        a.rel.item(O, "Banco", "Dopamine.db", Estado::Falhou, i18n::tr!("não deu para abrir o banco"));
+        a.rel.item(
+            O,
+            "Banco",
+            "Dopamine.db",
+            Estado::Falhou,
+            i18n::tr!("não deu para abrir o banco"),
+        );
         return;
     };
     uso(&c, musica, a);
@@ -69,7 +75,13 @@ pub fn importar(dir: &Path, musica: Option<&Path>, a: &mut Alvo<'_>) {
         .and_then(|b| serde_json::from_slice::<serde_json::Map<String, Value>>(&b).ok())
     {
         Some(cfg) => configuracoes(&cfg, a),
-        None => a.rel.item(O, "Configurações", "config.json", Estado::Falhou, i18n::tr!("arquivo ausente ou ilegível")),
+        None => a.rel.item(
+            O,
+            "Configurações",
+            "config.json",
+            Estado::Falhou,
+            i18n::tr!("arquivo ausente ou ilegível"),
+        ),
     }
     if dir.join("Curation").join("curation-rules.json").is_file() {
         a.rel.item(
@@ -93,7 +105,8 @@ fn uso(c: &rusqlite::Connection, musica: Option<&Path>, a: &mut Alvo<'_>) {
                 COALESCE(SkipCount,0), COALESCE(DateLastPlayed,0), COALESCE(DateAdded,0) FROM Track",
     );
     let Ok(mut st) = r else {
-        a.rel.item(O, AREA, "Track", Estado::Falhou, i18n::tr!("tabela Track ilegível"));
+        a.rel
+            .item(O, AREA, "Track", Estado::Falhou, i18n::tr!("tabela Track ilegível"));
         return;
     };
     let linhas = st.query_map([], |r| {
@@ -116,15 +129,22 @@ fn uso(c: &rusqlite::Connection, musica: Option<&Path>, a: &mut Alvo<'_>) {
     let mut do_backup = 0;
     if let Some(m) = musica {
         let arq = m.join("Ratings").join("ratings-backup.json");
-        if let Some(v) = std::fs::read(&arq).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) {
+        if let Some(v) = std::fs::read(&arq)
+            .ok()
+            .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        {
             for x in v["ratings"].as_array().into_iter().flatten() {
-                let Some(caminho) = x["trackPath"].as_str() else { continue };
+                let Some(caminho) = x["trackPath"].as_str() else {
+                    continue;
+                };
                 let nota = estrelas(x["rating"].as_i64().unwrap_or(0), 0);
                 let amada = x["love"].as_i64().unwrap_or(0) > 0;
-                let e = por.entry(core_store::migracao::chave_caminho(caminho)).or_insert_with(|| UsoImportado {
-                    caminho: caminho.to_string(),
-                    ..Default::default()
-                });
+                let e = por
+                    .entry(core_store::migracao::chave_caminho(caminho))
+                    .or_insert_with(|| UsoImportado {
+                        caminho: caminho.to_string(),
+                        ..Default::default()
+                    });
                 if nota > e.nota || (amada && !e.amada) {
                     do_backup += 1;
                 }
@@ -143,7 +163,13 @@ fn uso(c: &rusqlite::Connection, musica: Option<&Path>, a: &mut Alvo<'_>) {
                 i = r.iguais,
                 f = r.nao_achadas.len()
             );
-            a.rel.item(O, AREA, i18n::tr!("notas, amei, tocadas e puladas"), Estado::Juntado, resumo.clone());
+            a.rel.item(
+                O,
+                AREA,
+                i18n::tr!("notas, amei, tocadas e puladas"),
+                Estado::Juntado,
+                resumo.clone(),
+            );
             if do_backup > 0 {
                 a.rel.item(
                     O,
@@ -161,11 +187,23 @@ fn uso(c: &rusqlite::Connection, musica: Option<&Path>, a: &mut Alvo<'_>) {
                 i18n::tr!("fica a mais antiga (o \"Chegou agora\" não muda de uma vez)"),
             );
             for c in &r.nao_achadas {
-                a.rel.item(O, AREA, c.clone(), Estado::Descartado, i18n::tr!("faixa fora da coleção (apagada ou movida)"));
+                a.rel.item(
+                    O,
+                    AREA,
+                    c.clone(),
+                    Estado::Descartado,
+                    i18n::tr!("faixa fora da coleção (apagada ou movida)"),
+                );
             }
             a.marcar(O, "uso", &resumo);
         }
-        Err(e) => a.rel.item(O, AREA, i18n::tr!("notas, amei, tocadas e puladas"), Estado::Falhou, e.to_string()),
+        Err(e) => a.rel.item(
+            O,
+            AREA,
+            i18n::tr!("notas, amei, tocadas e puladas"),
+            Estado::Falhou,
+            e.to_string(),
+        ),
     }
 }
 
@@ -179,20 +217,29 @@ fn pastas(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
         .map(|l| l.flatten().collect())
         .unwrap_or_default();
     for (p, mostrar) in v {
-        let ja = a
-            .config
-            .biblioteca
-            .pastas
-            .iter()
-            .any(|x| core_store::migracao::chave_caminho(&x.to_string_lossy()) == core_store::migracao::chave_caminho(&p));
+        let ja = a.config.biblioteca.pastas.iter().any(|x| {
+            core_store::migracao::chave_caminho(&x.to_string_lossy()) == core_store::migracao::chave_caminho(&p)
+        });
         if ja {
             a.rel.item(O, AREA, p, Estado::JaTinha, "");
         } else if mostrar == 0 {
-            a.rel.item(O, AREA, p, Estado::Descartado, i18n::tr!("estava escondida da coleção no Dopamine"));
+            a.rel.item(
+                O,
+                AREA,
+                p,
+                Estado::Descartado,
+                i18n::tr!("estava escondida da coleção no Dopamine"),
+            );
         } else {
             a.config.biblioteca.pastas.push(PathBuf::from(&p));
             let _ = a.banco.adicionar_pasta(&p);
-            a.rel.item(O, AREA, p, Estado::Importado, i18n::tr!("entra na próxima leitura da coleção"));
+            a.rel.item(
+                O,
+                AREA,
+                p,
+                Estado::Importado,
+                i18n::tr!("entra na próxima leitura da coleção"),
+            );
         }
     }
 }
@@ -224,12 +271,20 @@ fn removidas(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
             Estado::Importado,
             i18n::trf!("{n} tiradas daqui também (os arquivos ficam)", n = n),
         ),
-        Err(e) => a.rel.item(O, AREA, i18n::trf!("{n} faixas", n = v.len()), Estado::Falhou, e.to_string()),
+        Err(e) => a.rel.item(
+            O,
+            AREA,
+            i18n::trf!("{n} faixas", n = v.len()),
+            Estado::Falhou,
+            e.to_string(),
+        ),
     }
 }
 
 fn fila(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
-    let n: i64 = c.query_row("SELECT COUNT(*) FROM QueuedTrack", [], |r| r.get(0)).unwrap_or(0);
+    let n: i64 = c
+        .query_row("SELECT COUNT(*) FROM QueuedTrack", [], |r| r.get(0))
+        .unwrap_or(0);
     if n > 0 {
         a.rel.item(
             O,
@@ -243,7 +298,11 @@ fn fila(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
 
 /// Nome de playlist para comparar: minúsculas, só letras e números.
 fn chave_nome(s: &str) -> String {
-    let k: String = s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect();
+    let k: String = s
+        .chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect();
     if k.is_empty() { s.trim().to_lowercase() } else { k }
 }
 
@@ -251,7 +310,10 @@ fn chave_nome(s: &str) -> String {
 /// escondidos.
 fn e_playlist(p: &Path) -> bool {
     let escondido = p.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.'));
-    let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let ext = p
+        .extension()
+        .map(|e| e.to_string_lossy().to_lowercase())
+        .unwrap_or_default();
     !escondido && matches!(ext.as_str(), "m3u" | "m3u8" | "xspf")
 }
 
@@ -297,7 +359,9 @@ fn playlists(musica: Option<&Path>, a: &mut Alvo<'_>) {
             AREA,
             i18n::trf!("{n} listas dentro das pastas de álbum", n = de_album),
             Estado::Descartado,
-            i18n::tr!("são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem"),
+            i18n::tr!(
+                "são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem"
+            ),
         );
     }
     if achadas.is_empty() {
@@ -316,10 +380,19 @@ fn playlists(musica: Option<&Path>, a: &mut Alvo<'_>) {
         .unwrap_or_default();
     let mut vistas: HashSet<String> = HashSet::new();
     for (arq, pasta) in achadas {
-        let nome_arq = arq.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+        let nome_arq = arq
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
         let chave = chave_nome(&nome_arq);
         if existentes.contains(&chave) || !vistas.insert(chave) {
-            a.rel.item(O, AREA, nome_arq, Estado::JaTinha, i18n::tr!("o app novo já tem uma playlist com este nome"));
+            a.rel.item(
+                O,
+                AREA,
+                nome_arq,
+                Estado::JaTinha,
+                i18n::tr!("o app novo já tem uma playlist com este nome"),
+            );
             continue;
         }
         let pasta_id = pasta.as_ref().map(|n| {
@@ -332,7 +405,12 @@ fn playlists(musica: Option<&Path>, a: &mut Alvo<'_>) {
                 let det = if faltando.is_empty() {
                     i18n::trf!("{n} faixas", n = achadas)
                 } else {
-                    i18n::trf!("{n} faixas; {f} fora da coleção: {quais}", n = achadas, f = faltando.len(), quais = faltando.join(", "))
+                    i18n::trf!(
+                        "{n} faixas; {f} fora da coleção: {quais}",
+                        n = achadas,
+                        f = faltando.len(),
+                        quais = faltando.join(", ")
+                    )
                 };
                 a.rel.item(O, AREA, nome_arq, Estado::Importado, det);
             }
@@ -380,11 +458,17 @@ fn importar_playlist(
         .map(|s| s.to_string_lossy().into_owned())
         .or(r.nome.clone())
         .unwrap_or_else(|| i18n::tr!("Playlist importada").into());
-    if a.banco.playlist_igual(&nome, &r.caminhos).map_err(|e| e.to_string())?.is_some() {
+    if a.banco
+        .playlist_igual(&nome, &r.caminhos)
+        .map_err(|e| e.to_string())?
+        .is_some()
+    {
         return Ok((r.caminhos.len(), r.faltando));
     }
     let id = a.banco.criar_playlist(&nome, pasta, "").map_err(|e| e.to_string())?;
-    a.banco.definir_faixas_da_playlist(id, &r.caminhos).map_err(|e| e.to_string())?;
+    a.banco
+        .definir_faixas_da_playlist(id, &r.caminhos)
+        .map_err(|e| e.to_string())?;
     Ok((r.caminhos.len(), r.faltando))
 }
 
@@ -406,7 +490,11 @@ fn por<T: PartialEq + Debug>(rel: &mut Relatorio, chave: &str, atual: &mut T, pa
             AREA_CFG,
             chave,
             Estado::JaTinha,
-            i18n::trf!("ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}", atual = format!("{atual:?}"), dop = format!("{novo:?}")),
+            i18n::trf!(
+                "ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}",
+                atual = format!("{atual:?}"),
+                dop = format!("{novo:?}")
+            ),
         );
     }
 }
@@ -420,7 +508,11 @@ macro_rules! campo {
 }
 
 fn lista_colchetes(s: &str) -> Vec<String> {
-    s.split(['[', ']']).map(str::trim).filter(|x| !x.is_empty()).map(String::from).collect()
+    s.split(['[', ']'])
+        .map(str::trim)
+        .filter(|x| !x.is_empty())
+        .map(String::from)
+        .collect()
 }
 
 fn tamanho_capa(px: i64) -> String {
@@ -436,32 +528,80 @@ fn tamanho_capa(px: i64) -> String {
 const ABSORVIDAS: &[(&str, &str)] = &[
     ("theme", "os temas e pacotes do app novo (Aparência)"),
     ("showWelcome", "o app novo tem as próprias boas-vindas"),
-    ("skipRemovedFilesDuringRefresh", "faixas tiradas da coleção nunca voltam sozinhas"),
-    ("showArtistImagesAsBackground", "a página do artista do app novo já usa a foto"),
-    ("showAllFoldersInCollection", "as pastas da coleção estão em Configurações › Biblioteca"),
-    ("showArtistsPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("showGenresPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("showAlbumsPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("showTracksPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("showPlaylistsPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("showFoldersPage", "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)"),
-    ("downloadArtistInformationFromLastFm", "junto com showArtistImages (MusicBrainz e Wikidata, sem chave)"),
+    (
+        "skipRemovedFilesDuringRefresh",
+        "faixas tiradas da coleção nunca voltam sozinhas",
+    ),
+    (
+        "showArtistImagesAsBackground",
+        "a página do artista do app novo já usa a foto",
+    ),
+    (
+        "showAllFoldersInCollection",
+        "as pastas da coleção estão em Configurações › Biblioteca",
+    ),
+    (
+        "showArtistsPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "showGenresPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "showAlbumsPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "showTracksPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "showPlaylistsPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "showFoldersPage",
+        "a lateral da R7 tem seções próprias (esconda em Configurações › Interface)",
+    ),
+    (
+        "downloadArtistInformationFromLastFm",
+        "junto com showArtistImages (MusicBrainz e Wikidata, sem chave)",
+    ),
     ("playbackControlsLoop", "o app novo guarda repetir na sessão"),
     ("playbackControlsShuffle", "o app novo guarda o aleatório na sessão"),
     ("playerType", "o app novo abre na janela cheia e lembra o miniplayer"),
     ("useGaplessPlayback", "o motor novo toca sempre sem intervalo"),
-    ("logReplayGainAtTrackStart", "o ganho aplicado aparece na cadeia de áudio do Tocando"),
-    ("showSquareImages", "capas por tipo da R7 (artista redondo, álbum quadrado)"),
+    (
+        "logReplayGainAtTrackStart",
+        "o ganho aplicado aparece na cadeia de áudio do Tocando",
+    ),
+    (
+        "showSquareImages",
+        "capas por tipo da R7 (artista redondo, álbum quadrado)",
+    ),
     ("useCompactYearView", "a grade nova mostra o ano sempre"),
     ("useCompactTotalDuration", "a duração total segue o formato do idioma"),
     ("showRichLyrics", "a letra sincronizada do app novo é sempre a rica"),
-    ("richLyricsLineCount", "a letra do app novo mostra as linhas que couberem"),
+    (
+        "richLyricsLineCount",
+        "a letra do app novo mostra as linhas que couberem",
+    ),
     ("richLyricsFontSize", "tamanho da letra em Configurações › Tocando"),
-    ("showRefreshNotificationAtStartup", "o app novo avisa da leitura da coleção na própria barra"),
-    ("normalizeGenresAutomatically", "a esteira organiza os gêneros ao importar"),
+    (
+        "showRefreshNotificationAtStartup",
+        "o app novo avisa da leitura da coleção na própria barra",
+    ),
+    (
+        "normalizeGenresAutomatically",
+        "a esteira organiza os gêneros ao importar",
+    ),
     ("curateCollectionAutomatically", "a curadoria é da esteira"),
     ("enableAudiofiloIntegration", "a integração agora é o próprio app"),
-    ("enableLastFmScrobbling", "liga sozinho quando você entrar no Last.fm em Serviços"),
+    (
+        "enableLastFmScrobbling",
+        "liga sozinho quando você entrar no Last.fm em Serviços",
+    ),
 ];
 
 /// Estado de tela do Dopamine (o que estava selecionado, larguras de painéis, posições de janela).
@@ -507,8 +647,19 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         usar("fontSize");
     }
     if let (Some(sis), Some(claro)) = (b("followSystemTheme"), b("useLightBackgroundTheme")) {
-        let tema = if sis { "sistema" } else if claro { "claro" } else { "escuro" };
-        campo!(a, "followSystemTheme + useLightBackgroundTheme", interface.tema, tema.to_string());
+        let tema = if sis {
+            "sistema"
+        } else if claro {
+            "claro"
+        } else {
+            "escuro"
+        };
+        campo!(
+            a,
+            "followSystemTheme + useLightBackgroundTheme",
+            interface.tema,
+            tema.to_string()
+        );
         usar("followSystemTheme");
         usar("useLightBackgroundTheme");
     }
@@ -577,24 +728,45 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
             AREA_CFG,
             "lastFmSessionKey",
             Estado::Descartado,
-            i18n::tr!("a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços"),
+            i18n::tr!(
+                "a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços"
+            ),
         );
         usar("lastFmSessionKey");
     }
     if cfg.contains_key("lastFmPassword") {
-        a.rel.item(O, AREA_CFG, "lastFmPassword", Estado::Descartado, i18n::tr!("o app novo não guarda a senha do Last.fm, só a sessão"));
+        a.rel.item(
+            O,
+            AREA_CFG,
+            "lastFmPassword",
+            Estado::Descartado,
+            i18n::tr!("o app novo não guarda a senha do Last.fm, só a sessão"),
+        );
         usar("lastFmPassword");
     }
     // ListenBrainz: o token é da conta, vale em qualquer app
     let token = s("listenbrainzToken").unwrap_or_default();
     if cfg.contains_key("listenbrainzToken") {
         if token.is_empty() {
-            a.rel.item(O, AREA_CFG, "listenbrainzToken", Estado::JaTinha, i18n::tr!("vazio"));
+            a.rel
+                .item(O, AREA_CFG, "listenbrainzToken", Estado::JaTinha, i18n::tr!("vazio"));
         } else if a.cred.listenbrainz.token.is_empty() {
             a.cred.listenbrainz.token = token.clone();
-            a.rel.item(O, AREA_CFG, "listenbrainzToken", Estado::Importado, i18n::tr!("guardado nas credenciais (não aparece aqui)"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                "listenbrainzToken",
+                Estado::Importado,
+                i18n::tr!("guardado nas credenciais (não aparece aqui)"),
+            );
         } else {
-            a.rel.item(O, AREA_CFG, "listenbrainzToken", Estado::JaTinha, i18n::tr!("o app novo já tem um token"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                "listenbrainzToken",
+                Estado::JaTinha,
+                i18n::tr!("o app novo já tem um token"),
+            );
         }
         usar("listenbrainzToken");
     }
@@ -602,7 +774,8 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         if !u.is_empty() {
             campo!(a, "listenbrainzUsername", listenbrainz.usuario, u);
         } else {
-            a.rel.item(O, AREA_CFG, "listenbrainzUsername", Estado::JaTinha, i18n::tr!("vazio"));
+            a.rel
+                .item(O, AREA_CFG, "listenbrainzUsername", Estado::JaTinha, i18n::tr!("vazio"));
         }
         usar("listenbrainzUsername");
     }
@@ -711,7 +884,12 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         usar("audioVisualizerFrameRate");
     }
     if let Some(v) = b("keepPlaybackControlsVisibleOnNowPlayingPage") {
-        campo!(a, "keepPlaybackControlsVisibleOnNowPlayingPage", tocando.controles_sempre, v);
+        campo!(
+            a,
+            "keepPlaybackControlsVisibleOnNowPlayingPage",
+            tocando.controles_sempre,
+            v
+        );
         usar("keepPlaybackControlsVisibleOnNowPlayingPage");
     }
     if let Some(v) = b("showStopButton") {
@@ -740,7 +918,12 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         usar("rememberPlaybackStateAfterRestart");
     }
     if let Some(v) = s("artistSplitSeparators") {
-        campo!(a, "artistSplitSeparators", biblioteca.separadores_artista, lista_colchetes(&v));
+        campo!(
+            a,
+            "artistSplitSeparators",
+            biblioteca.separadores_artista,
+            lista_colchetes(&v)
+        );
         usar("artistSplitSeparators");
     }
     if let Some(v) = s("artistSplitExceptions") {
@@ -752,13 +935,24 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         usar("sortPrefixes");
     }
     if let (Some(usa), Some(seg)) = (b("useCrossfade"), f("crossfadeDuration")) {
-        campo!(a, "useCrossfade + crossfadeDuration", audio.crossfade_s, if usa { seg as f32 } else { 0.0 });
+        campo!(
+            a,
+            "useCrossfade + crossfadeDuration",
+            audio.crossfade_s,
+            if usa { seg as f32 } else { 0.0 }
+        );
         usar("useCrossfade");
         usar("crossfadeDuration");
     }
     if let Some(v) = s("preferredAudioOutputDeviceId") {
         if v.is_empty() {
-            a.rel.item(O, AREA_CFG, "preferredAudioOutputDeviceId", Estado::JaTinha, i18n::tr!("a saída padrão do sistema"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                "preferredAudioOutputDeviceId",
+                Estado::JaTinha,
+                i18n::tr!("a saída padrão do sistema"),
+            );
         } else {
             a.rel.item(
                 O,
@@ -779,15 +973,28 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         if ganhos.len() == 10 {
             campo!(a, "audioEqualizerGains", audio.equalizador, ganhos);
         } else {
-            a.rel.item(O, AREA_CFG, "audioEqualizerGains", Estado::Descartado, i18n::tr!("não tem as 10 bandas"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                "audioEqualizerGains",
+                Estado::Descartado,
+                i18n::tr!("não tem as 10 bandas"),
+            );
         }
         usar("audioEqualizerGains");
     }
     if let Some(v) = s("audioEqualizerPreset") {
         if v == "flat" || v.is_empty() {
-            a.rel.item(O, AREA_CFG, "audioEqualizerPreset", Estado::JaTinha, "Plano");
+            a.rel
+                .item(O, AREA_CFG, "audioEqualizerPreset", Estado::JaTinha, "Plano");
         } else {
-            a.rel.item(O, AREA_CFG, "audioEqualizerPreset", Estado::Absorvido, i18n::tr!("as bandas vieram em audioEqualizerGains"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                "audioEqualizerPreset",
+                Estado::Absorvido,
+                i18n::tr!("as bandas vieram em audioEqualizerGains"),
+            );
         }
         usar("audioEqualizerPreset");
     }
@@ -799,7 +1006,12 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
         } else {
             "faixa"
         };
-        campo!(a, "useReplayGainNormalization + replayGainMode", audio.replaygain, rg.to_string());
+        campo!(
+            a,
+            "useReplayGainNormalization + replayGainMode",
+            audio.replaygain,
+            rg.to_string()
+        );
         usar("useReplayGainNormalization");
         usar("replayGainMode");
     }
@@ -862,10 +1074,18 @@ fn configuracoes(cfg: &serde_json::Map<String, Value>, a: &mut Alvo<'_>) {
                 AREA_CFG,
                 k.clone(),
                 Estado::Descartado,
-                i18n::tr!("estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele"),
+                i18n::tr!(
+                    "estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele"
+                ),
             );
         } else {
-            a.rel.item(O, AREA_CFG, k.clone(), Estado::Descartado, i18n::tr!("configuração que o app novo não conhece"));
+            a.rel.item(
+                O,
+                AREA_CFG,
+                k.clone(),
+                Estado::Descartado,
+                i18n::tr!("configuração que o app novo não conhece"),
+            );
         }
     }
 }

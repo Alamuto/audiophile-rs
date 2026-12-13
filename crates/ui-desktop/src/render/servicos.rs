@@ -250,7 +250,10 @@ impl Casca {
             if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() && painel.lastfm.mensagem != "conectado" {
                 (painel.lastfm.mensagem.clone(), Tom::Erro)
             } else {
-                (trf!("Conectado como {a0}{fila}", a0 = c.lastfm.usuario, fila = fila), Tom::Ok)
+                (
+                    trf!("Conectado como {a0}{fila}", a0 = c.lastfm.usuario, fila = fila),
+                    Tom::Ok,
+                )
             }
         } else if c.lastfm.ligado {
             (tr!("Falta entrar de novo").into(), Tom::Erro)
@@ -272,7 +275,16 @@ impl Casca {
                 s(AcaoServico::Conectar("lastfm")),
             )
         };
-        let lfm = self.linha_conta("conta_lfm", "radio", tr!("Last.fm"), lfm_estado, lfm_tom, lfm_botao, v, cx);
+        let lfm = self.linha_conta(
+            "conta_lfm",
+            "radio",
+            tr!("Last.fm"),
+            lfm_estado,
+            lfm_tom,
+            lfm_botao,
+            v,
+            cx,
+        );
 
         // ListenBrainz
         let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
@@ -288,7 +300,10 @@ impl Casca {
                 } else {
                     String::new()
                 };
-                (trf!("Conectado como {a0}{fila}", a0 = c.listenbrainz.usuario, fila = fila), Tom::Ok)
+                (
+                    trf!("Conectado como {a0}{fila}", a0 = c.listenbrainz.usuario, fila = fila),
+                    Tom::Ok,
+                )
             }
         } else {
             (tr!("Escutas num serviço aberto, da MetaBrainz").into(), Tom::Neutro)
@@ -339,7 +354,12 @@ impl Casca {
                 s(AcaoServico::Desconectar("discord")),
             )
         } else {
-            ("srv_dc", tr!("Ligar"), Estilo::Primario, s(AcaoServico::Conectar("discord")))
+            (
+                "srv_dc",
+                tr!("Ligar"),
+                Estilo::Primario,
+                s(AcaoServico::Conectar("discord")),
+            )
         };
         let dc = self.linha_conta(
             "conta_dc",
@@ -365,7 +385,11 @@ impl Casca {
             tr!("LRCLIB · só para as faixas sem letra").into()
         };
         let artistas_sub = if fotos + resumos > 0 {
-            trf!("Wikipédia e Commons · {a0} e {a1}", a0 = plural_n(fotos, tr!("foto"), tr!("fotos")), a1 = plural_n(resumos, tr!("resumo"), tr!("resumos")))
+            trf!(
+                "Wikipédia e Commons · {a0} e {a1}",
+                a0 = plural_n(fotos, tr!("foto"), tr!("fotos")),
+                a1 = plural_n(resumos, tr!("resumo"), tr!("resumos"))
+            )
         } else {
             tr!("Wikipédia e Wikimedia Commons, pelo MusicBrainz").into()
         };
@@ -412,11 +436,22 @@ impl Casca {
 
         let icone = c.sistema.icone_na_bandeja;
         let at = &c.sistema.atalhos;
-        let atalhos_sub = trf!("{a0} tocar · {a1} próxima · {a2} anterior · {a3} amei · {a4} mostrar", a0 = at.tocar_pausar, a1 = at.proxima, a2 = at.anterior, a3 = at.amei, a4 = at.mostrar);
+        let atalhos_sub = trf!(
+            "{a0} tocar · {a1} próxima · {a2} anterior · {a3} amei · {a4} mostrar",
+            a0 = at.tocar_pausar,
+            a1 = at.proxima,
+            a2 = at.anterior,
+            a3 = at.amei,
+            a4 = at.mostrar
+        );
         let atalhos_sub = if self.atalhos_ocupados.is_empty() || !c.sistema.atalhos_globais {
             atalhos_sub
         } else {
-            trf!("{atalhos_sub} · já usados por outro programa: {a0}", atalhos_sub = atalhos_sub, a0 = self.atalhos_ocupados.join(", "))
+            trf!(
+                "{atalhos_sub} · já usados por outro programa: {a0}",
+                atalhos_sub = atalhos_sub,
+                a0 = self.atalhos_ocupados.join(", ")
+            )
         };
         let o_midia = self.linha_opcao(
             "op_midia",

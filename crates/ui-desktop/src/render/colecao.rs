@@ -5,9 +5,7 @@
 use std::rc::Rc;
 use std::time::Instant;
 
-use core_library::colecao::{
-    ColunaFaixa, OrdemAlbum, TipoArtista, nome_da_pasta,
-};
+use core_library::colecao::{ColunaFaixa, OrdemAlbum, TipoArtista, nome_da_pasta};
 use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 
 use super::*;
@@ -20,10 +18,22 @@ pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
     ("artista", ColunaFaixa::Artista, tr_chave!("Artista"), None, false),
     ("album", ColunaFaixa::Album, tr_chave!("Álbum"), None, false),
     ("ano", ColunaFaixa::Ano, tr_chave!("Ano"), Some(44.0), false),
-    ("qualidade", ColunaFaixa::Qualidade, tr_chave!("Qualidade"), Some(104.0), false),
+    (
+        "qualidade",
+        ColunaFaixa::Qualidade,
+        tr_chave!("Qualidade"),
+        Some(104.0),
+        false,
+    ),
     ("nota", ColunaFaixa::Nota, tr_chave!("Estrelas"), Some(98.0), false),
     ("tocadas", ColunaFaixa::Tocadas, tr_chave!("Tocadas"), Some(62.0), true),
-    ("adicionada", ColunaFaixa::Adicionada, tr_chave!("Adicionada"), Some(84.0), false),
+    (
+        "adicionada",
+        ColunaFaixa::Adicionada,
+        tr_chave!("Adicionada"),
+        Some(84.0),
+        false,
+    ),
     ("duracao", ColunaFaixa::Duracao, tr_chave!("Duração"), Some(64.0), true),
 ];
 const LINHA_COMPACTA: f32 = 32.0;
@@ -408,7 +418,11 @@ impl Casca {
             .flex()
             .flex_col()
             .gap(px(20.0))
-            .child(Self::entrar(Self::cabecalho(tl.nome(), tr!("Montando a coleção…"), v), 0, p))
+            .child(Self::entrar(
+                Self::cabecalho(tl.nome(), tr!("Montando a coleção…"), v),
+                0,
+                p,
+            ))
             .child(grade)
     }
 
@@ -842,7 +856,11 @@ impl Casca {
                     me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
                 }
             }));
-        let artista = Self::com_esteira(artista, Some(crate::esteira_ui::AlvoEsteira::Artista(a.artista.clone())), cx);
+        let artista = Self::com_esteira(
+            artista,
+            Some(crate::esteira_ui::AlvoEsteira::Artista(a.artista.clone())),
+            cx,
+        );
         let mut meta = vec![];
         if a.ano > 0 {
             meta.push(a.ano.to_string());
@@ -938,8 +956,15 @@ impl Casca {
             .flex_wrap()
             .items_center()
             .gap(px(8.0))
-            .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).font_features(tnum()).child(meta.join(" · ")))
-            .when(!a.qualidade.is_empty(), |d| d.child(Self::selo(a.qualidade.clone(), false, v)))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .text_color(v.fraco())
+                    .font_features(tnum())
+                    .child(meta.join(" · ")),
+            )
+            .when(!a.qualidade.is_empty(), |d| {
+                d.child(Self::selo(a.qualidade.clone(), false, v))
+            })
             .when(a.hi_res, |d| d.child(Self::selo(tr!("Hi-Res"), true, v)));
         let botoes = div().flex().gap(px(10.0)).child(tocar).child(aleat);
         let painel_sel = self.painel_selecao(ai, v, cx);
@@ -961,9 +986,25 @@ impl Casca {
                 .flex_col()
                 .gap(px(12.0))
                 .pt(px(50.0))
-                .child(Self::com_esteira(div().id("alb_capa").rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
+                .child(Self::com_esteira(
+                    div()
+                        .id("alb_capa")
+                        .rounded(px(t().raio.large))
+                        .shadow(sombra(4, self.escuro()))
+                        .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)),
+                    Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                    cx,
+                ))
                 .child(tipo(div(), t().tipo.micro).mt(px(8.0)).text_color(v.ac()).child(rotulo))
-                .child(Self::com_esteira(tipo(div(), t().tipo.title1).id("alb_titulo").w_full().flex_none().child(a.titulo.clone()), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
+                .child(Self::com_esteira(
+                    tipo(div(), t().tipo.title1)
+                        .id("alb_titulo")
+                        .w_full()
+                        .flex_none()
+                        .child(a.titulo.clone()),
+                    Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                    cx,
+                ))
                 .child(artista)
                 .child(info_meta)
                 .when(!generos.is_empty(), |d| d.child(fichas))
@@ -989,7 +1030,15 @@ impl Casca {
             .flex()
             .items_end()
             .gap(px(28.0))
-            .child(Self::com_esteira(div().id("alb_capa2").rounded(px(t().raio.large)).shadow(sombra(4, self.escuro())).child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
+            .child(Self::com_esteira(
+                div()
+                    .id("alb_capa2")
+                    .rounded(px(t().raio.large))
+                    .shadow(sombra(4, self.escuro()))
+                    .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
+                Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                cx,
+            ))
             .child(
                 div()
                     .flex_1()
@@ -998,7 +1047,14 @@ impl Casca {
                     .flex_col()
                     .gap(px(6.0))
                     .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(rotulo))
-                    .child(Self::com_esteira(tipo(div(), t().tipo.display).id("alb_titulo2").line_clamp(3).child(a.titulo.clone()), Some(crate::esteira_ui::AlvoEsteira::Album(ai)), cx))
+                    .child(Self::com_esteira(
+                        tipo(div(), t().tipo.display)
+                            .id("alb_titulo2")
+                            .line_clamp(3)
+                            .child(a.titulo.clone()),
+                        Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                        cx,
+                    ))
                     .child(artista)
                     .child(info_meta.mt(px(4.0)))
                     .when(!generos.is_empty(), |d| d.child(fichas))
@@ -1028,7 +1084,11 @@ impl Casca {
             return None;
         }
         let url = h.url.clone();
-        let fonte = if h.idioma.is_empty() { "Wikipedia".to_owned() } else { format!("Wikipedia ({})", h.idioma) };
+        let fonte = if h.idioma.is_empty() {
+            "Wikipedia".to_owned()
+        } else {
+            format!("Wikipedia ({})", h.idioma)
+        };
         Some(
             div()
                 .mt(px(28.0))
@@ -1039,7 +1099,11 @@ impl Casca {
                 .flex()
                 .flex_col()
                 .gap(px(8.0))
-                .child(tipo(div(), t().tipo.headline).font_weight(peso(650.0)).child(tr!("Sobre o álbum")))
+                .child(
+                    tipo(div(), t().tipo.headline)
+                        .font_weight(peso(650.0))
+                        .child(tr!("Sobre o álbum")),
+                )
                 .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(h.texto.clone()))
                 .child(
                     tipo(div(), t().tipo.caption)
@@ -1135,7 +1199,15 @@ impl Casca {
                     .child(num)
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
-                        me.executar(&Acao::TocarIds { ids: ids_num.to_vec(), inicio: pos, aleatorio: false }, w, cx);
+                        me.executar(
+                            &Acao::TocarIds {
+                                ids: ids_num.to_vec(),
+                                inicio: pos,
+                                aleatorio: false,
+                            },
+                            w,
+                            cx,
+                        );
                     })),
             )
             .child(
@@ -1197,11 +1269,23 @@ impl Casca {
                 // um clique seleciona (Ctrl soma, Shift estende); dois cliques tocam
                 let m = e.modifiers();
                 if e.click_count() >= 2 && !m.control && !m.shift {
-                    me.executar(&Acao::TocarIds { ids: ids.to_vec(), inicio: pos, aleatorio: false }, w, cx);
+                    me.executar(
+                        &Acao::TocarIds {
+                            ids: ids.to_vec(),
+                            inicio: pos,
+                            aleatorio: false,
+                        },
+                        w,
+                        cx,
+                    );
                     return;
                 }
                 me.executar(
-                    &Acao::Pagina(crate::paginas_ui::AcaoPagina::Selecionar { fi, ctrl: m.control || m.platform, shift: m.shift }),
+                    &Acao::Pagina(crate::paginas_ui::AcaoPagina::Selecionar {
+                        fi,
+                        ctrl: m.control || m.platform,
+                        shift: m.shift,
+                    }),
                     w,
                     cx,
                 );
@@ -1768,7 +1852,12 @@ impl Casca {
                         )))
                         .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
                 )
-                .child(tipo(div(), t().tipo.title2).mt(px(32.0)).mb(px(16.0)).child(tr!("Álbuns")))
+                .child(
+                    tipo(div(), t().tipo.title2)
+                        .mt(px(32.0))
+                        .mb(px(16.0))
+                        .child(tr!("Álbuns")),
+                )
                 .child(grade)
                 .child(div().h(px(24.0))),
         )
@@ -1825,15 +1914,32 @@ impl Casca {
             .as_ref()
             .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
         let sub = if q.is_empty() && lista.len() == total {
-            format!("{} · {}", plural(total, tr!("faixa"), tr!("faixas")), duracao_longa(dur))
+            format!(
+                "{} · {}",
+                plural(total, tr!("faixa"), tr!("faixas")),
+                duracao_longa(dur)
+            )
         } else if q.is_empty() {
-            trf!("{a0} · {a1} repetidas escondidas · {a2}", a0 = plural(lista.len(), tr!("faixa"), tr!("faixas")), a1 = formatar_num((total - lista.len()) as u64), a2 = duracao_longa(dur))
+            trf!(
+                "{a0} · {a1} repetidas escondidas · {a2}",
+                a0 = plural(lista.len(), tr!("faixa"), tr!("faixas")),
+                a1 = formatar_num((total - lista.len()) as u64),
+                a2 = duracao_longa(dur)
+            )
         } else {
-            trf!("{a0} de {a1} · {a2}", a0 = formatar_num(lista.len() as u64), a1 = plural(total, tr!("faixa"), tr!("faixas")), a2 = duracao_longa(dur))
+            trf!(
+                "{a0} de {a1} · {a2}",
+                a0 = formatar_num(lista.len() as u64),
+                a1 = plural(total, tr!("faixa"), tr!("faixas")),
+                a2 = duracao_longa(dur)
+            )
         };
         let n_sel = self.sel_faixas.len();
         let sub = if n_sel > 1 {
-            trf!("{a0} selecionadas · botão direito age em todas · Esc limpa", a0 = formatar_num(n_sel as u64))
+            trf!(
+                "{a0} selecionadas · botão direito age em todas · Esc limpa",
+                a0 = formatar_num(n_sel as u64)
+            )
         } else {
             sub
         };
@@ -2091,7 +2197,14 @@ impl Casca {
                                 )
                                 .into_any_element(),
                             "album" => self
-                                .celula_link(("tf_alb", pos), al.titulo.clone(), v.fraco(), Some(Acao::AbrirAlbum(f.album_idx)), v, cx)
+                                .celula_link(
+                                    ("tf_alb", pos),
+                                    al.titulo.clone(),
+                                    v.fraco(),
+                                    Some(Acao::AbrirAlbum(f.album_idx)),
+                                    v,
+                                    cx,
+                                )
                                 .into_any_element(),
                             "ano" => fixo(if f.ano > 0 { f.ano.to_string() } else { "–".into() }).into_any_element(),
                             "qualidade" => fixo(f.qualidade()).into_any_element(),

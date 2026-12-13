@@ -55,7 +55,11 @@ pub fn buscar(motor: &Motor, artista: &str, album: &str) -> Result<Historia, cor
         return Ok(h);
     }
     let idioma = motor.config().interface.idioma;
-    let mut h = Historia { pedido_em: idioma.clone(), quando: agora(), ..Default::default() };
+    let mut h = Historia {
+        pedido_em: idioma.clone(),
+        quando: agora(),
+        ..Default::default()
+    };
     if let Some(q) = core_meta::musicbrainz::wikidata_do_album(artista, album)?
         && let Some(ent) = core_meta::wikidata::entidade(&q)?
     {

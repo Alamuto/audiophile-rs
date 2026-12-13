@@ -17,7 +17,9 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 /// Extensões de áudio (o que faz uma pasta ser um álbum).
-pub const AUDIO: &[&str] = &["opus", "ogg", "oga", "mp3", "m4a", "aac", "flac", "wav", "aif", "aiff", "wv", "ape"];
+pub const AUDIO: &[&str] = &[
+    "opus", "ogg", "oga", "mp3", "m4a", "aac", "flac", "wav", "aif", "aiff", "wv", "ape",
+];
 /// A pasta do app dentro dos prontos (a única com ponto que vai), e a temporária dela, que não vai.
 pub const AUDIOFILO: &str = ".audiofilo";
 pub const AUDIOFILO_TMP: &str = ".audiofilo/tmp";
@@ -110,11 +112,15 @@ pub struct Manifesto {
 
 impl Manifesto {
     pub fn bytes(&self) -> u64 {
-        self.albuns.iter().map(AlbumNoManifesto::bytes).sum::<u64>() + self.extras.iter().map(|e| e.tamanho).sum::<u64>()
+        self.albuns.iter().map(AlbumNoManifesto::bytes).sum::<u64>()
+            + self.extras.iter().map(|e| e.tamanho).sum::<u64>()
     }
 
     pub fn arquivos(&self) -> impl Iterator<Item = &ArquivoNoManifesto> {
-        self.albuns.iter().flat_map(|a| a.arquivos.iter()).chain(self.extras.iter())
+        self.albuns
+            .iter()
+            .flat_map(|a| a.arquivos.iter())
+            .chain(self.extras.iter())
     }
 }
 
@@ -144,7 +150,9 @@ fn temporario(nome: &str) -> bool {
     n.starts_with('.')
         || n.starts_with('~')
         || n.contains(".part.")
-        || [".tmp", ".part", ".partial", ".crdownload", ".!qb"].iter().any(|e| n.ends_with(e))
+        || [".tmp", ".part", ".partial", ".crdownload", ".!qb"]
+            .iter()
+            .any(|e| n.ends_with(e))
 }
 
 fn audio(nome: &str) -> bool {
@@ -154,7 +162,10 @@ fn audio(nome: &str) -> bool {
 
 fn rel_de(base: &Path, p: &Path) -> Option<String> {
     let r = p.strip_prefix(base).ok()?;
-    let partes: Vec<String> = r.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+    let partes: Vec<String> = r
+        .components()
+        .map(|c| c.as_os_str().to_string_lossy().into_owned())
+        .collect();
     Some(partes.join("/"))
 }
 
@@ -228,10 +239,7 @@ pub fn listar(prontos: &Path, regras: &Regras, agora: i64) -> (Albuns, Vec<Achad
             extras.extend(arquivos);
             continue;
         }
-        let sendo_escrito = regras
-            .ocupadas
-            .iter()
-            .any(|o| mesmo_lugar(o, &dir))
+        let sendo_escrito = regras.ocupadas.iter().any(|o| mesmo_lugar(o, &dir))
             || arquivos.iter().any(|a| agora - a.modificado < regras.quieto_s);
         if sendo_escrito {
             adiados.push(rel_dir);
@@ -248,7 +256,12 @@ pub fn listar(prontos: &Path, regras: &Regras, agora: i64) -> (Albuns, Vec<Achad
 
 /// Compara pastas sem diferença de maiúsculas e de separador (Windows).
 pub fn mesmo_lugar(a: &Path, b: &Path) -> bool {
-    let n = |p: &Path| p.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase();
+    let n = |p: &Path| {
+        p.to_string_lossy()
+            .replace('\\', "/")
+            .trim_end_matches('/')
+            .to_lowercase()
+    };
     n(a) == n(b)
 }
 
@@ -430,7 +443,13 @@ mod testes {
         assert_eq!(m.bytes(), 3 + 8 + 5 + 9 + (2 + 2 + 7 + 7 + 14 + 7));
         // arquivo que some no meio derruba o álbum (vai inteiro na próxima)
         let (albuns, extras, _) = listar(&d, &Regras::default(), i64::MAX / 2);
-        let m = montar(albuns, extras, vec![], |_, _| true, |a| (!a.rel.ends_with("cover.jpg")).then(|| "h".into()));
+        let m = montar(
+            albuns,
+            extras,
+            vec![],
+            |_, _| true,
+            |a| (!a.rel.ends_with("cover.jpg")).then(|| "h".into()),
+        );
         assert_eq!(m.albuns.len(), 2, "Dummy e o podcast; o Mezzanine fica");
         assert!(!m.albuns.iter().any(|a| a.pasta.contains("Mezzanine")));
         assert_eq!(m.adiados, ["Massive Attack/Mezzanine"]);

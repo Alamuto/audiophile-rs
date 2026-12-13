@@ -20,14 +20,28 @@ fn minusculo(s: &str) -> String {
 }
 
 fn pontos(base: &Faixa, f: &Faixa, evitar: &Evitar) -> f32 {
-    let artistas_base: HashSet<String> = base.artistas.iter().chain(&base.artistas_album).map(|a| minusculo(a)).collect();
-    let artistas_f: HashSet<String> = f.artistas.iter().chain(&f.artistas_album).map(|a| minusculo(a)).collect();
+    let artistas_base: HashSet<String> = base
+        .artistas
+        .iter()
+        .chain(&base.artistas_album)
+        .map(|a| minusculo(a))
+        .collect();
+    let artistas_f: HashSet<String> = f
+        .artistas
+        .iter()
+        .chain(&f.artistas_album)
+        .map(|a| minusculo(a))
+        .collect();
     let mut p = 0.0;
     if artistas_base.intersection(&artistas_f).next().is_some() {
         p += 3.0;
     }
     let generos_base: HashSet<String> = base.generos.iter().map(|g| minusculo(g)).collect();
-    let comuns = f.generos.iter().filter(|g| generos_base.contains(&minusculo(g))).count();
+    let comuns = f
+        .generos
+        .iter()
+        .filter(|g| generos_base.contains(&minusculo(g)))
+        .count();
     p += 2.0 * comuns.min(2) as f32;
     if base.ano > 0 && f.ano > 0 {
         let d = base.ano.abs_diff(f.ano);
@@ -148,11 +162,22 @@ mod tests {
         assert!(!ids.contains(&1) && !ids.contains(&5) && !ids.contains(&6), "{ids:?}");
         assert!(ids.contains(&4));
         // no máximo 2 do mesmo artista (10/5) e 2 do mesmo álbum
-        assert_eq!(ids.iter().filter(|&&i| c.faixas.iter().find(|f| f.id == i).unwrap().artistas[0] == "A").count(), 2);
+        assert_eq!(
+            ids.iter()
+                .filter(|&&i| c.faixas.iter().find(|f| f.id == i).unwrap().artistas[0] == "A")
+                .count(),
+            2
+        );
         assert_eq!(r, parecidas(&c, base, 10, 7, &Evitar::default()));
         // "Não curti" empurra o artista para fora
-        let ev = Evitar { artistas: ["b".to_owned()].into(), ..Evitar::default() };
-        let ids2: Vec<i64> = parecidas(&c, base, 10, 7, &ev).iter().map(|&i| c.faixas[i].id).collect();
+        let ev = Evitar {
+            artistas: ["b".to_owned()].into(),
+            ..Evitar::default()
+        };
+        let ids2: Vec<i64> = parecidas(&c, base, 10, 7, &ev)
+            .iter()
+            .map(|&i| c.faixas[i].id)
+            .collect();
         assert!(!ids2.contains(&4));
     }
 }

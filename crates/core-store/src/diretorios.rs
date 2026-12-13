@@ -25,7 +25,11 @@ fn juntar(v: &[String]) -> String {
 }
 
 fn separar(s: String) -> Vec<String> {
-    if s.is_empty() { Vec::new() } else { s.split('\n').map(str::to_owned).collect() }
+    if s.is_empty() {
+        Vec::new()
+    } else {
+        s.split('\n').map(str::to_owned).collect()
+    }
 }
 
 impl Banco {
@@ -49,12 +53,7 @@ impl Banco {
     }
 
     /// Troca as lembradas que ficam em `escopo` (ou abaixo dele) pelas `novas`.
-    pub fn gravar_diretorios(
-        &mut self,
-        pasta_id: i64,
-        escopo: &str,
-        novas: &[(String, DiretorioLembrado)],
-    ) -> Res<()> {
+    pub fn gravar_diretorios(&mut self, pasta_id: i64, escopo: &str, novas: &[(String, DiretorioLembrado)]) -> Res<()> {
         self.conn.execute_batch(TABELA)?;
         let tx = self.conn.transaction()?;
         let sep = if escopo.contains('\\') { '\\' } else { '/' };
@@ -70,7 +69,13 @@ impl Banco {
                  VALUES (?1, ?2, ?3, ?4, ?5)",
             )?;
             for (c, d) in novas {
-                st.execute(params![pasta_id, c, d.modificado_ns, juntar(&d.arquivos), juntar(&d.subpastas)])?;
+                st.execute(params![
+                    pasta_id,
+                    c,
+                    d.modificado_ns,
+                    juntar(&d.arquivos),
+                    juntar(&d.subpastas)
+                ])?;
             }
         }
         tx.commit()?;
@@ -80,7 +85,8 @@ impl Banco {
     /// Esquece as pastas lembradas de `pasta_id` (a pasta saiu da coleção).
     pub fn esquecer_diretorios(&mut self, pasta_id: i64) -> Res<()> {
         self.conn.execute_batch(TABELA)?;
-        self.conn.execute("DELETE FROM diretorio WHERE pasta_id = ?1", params![pasta_id])?;
+        self.conn
+            .execute("DELETE FROM diretorio WHERE pasta_id = ?1", params![pasta_id])?;
         Ok(())
     }
 }
@@ -97,11 +103,20 @@ mod testes {
             arquivos: a.iter().map(|s| (*s).to_owned()).collect(),
             subpastas: Vec::new(),
         };
-        b.gravar_diretorios(1, "/m", &[("/m".into(), d(1, &[])), ("/m/a".into(), d(2, &["x.flac", "y.flac"])), ("/m/ab".into(), d(3, &["z.flac"]))])
-            .unwrap();
+        b.gravar_diretorios(
+            1,
+            "/m",
+            &[
+                ("/m".into(), d(1, &[])),
+                ("/m/a".into(), d(2, &["x.flac", "y.flac"])),
+                ("/m/ab".into(), d(3, &["z.flac"])),
+            ],
+        )
+        .unwrap();
         assert_eq!(b.diretorios(1).unwrap()["/m/a"], d(2, &["x.flac", "y.flac"]));
         // rever só /m/a não mexe em /m/ab
-        b.gravar_diretorios(1, "/m/a", &[("/m/a".into(), d(5, &["x.flac"]))]).unwrap();
+        b.gravar_diretorios(1, "/m/a", &[("/m/a".into(), d(5, &["x.flac"]))])
+            .unwrap();
         let t = b.diretorios(1).unwrap();
         assert_eq!((t.len(), t["/m/a"].modificado_ns, t["/m/ab"].modificado_ns), (3, 5, 3));
         b.esquecer_diretorios(1).unwrap();

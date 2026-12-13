@@ -419,13 +419,21 @@ impl Nucleo {
         // Ainda no aperto de mão (`Pedindo`) não: o pedido repetido pode ter cruzado com o nosso no caminho, e
         // um `Pedindo` velho expira sozinho e volta para a fila.
         if let Some(id) = self.envios.achar(usuario, caminho)
-            && self.envios.itens.get(&id).is_some_and(|t| t.estado == EstadoTransf::Transferindo)
+            && self
+                .envios
+                .itens
+                .get(&id)
+                .is_some_and(|t| t.estado == EstadoTransf::Transferindo)
         {
             self.encerrar_envio(id, EstadoTransf::Falhou(Falha::ConexaoFechada));
         }
         if self.envios.pendente(usuario, caminho) {
             if let Some(id) = self.envios.achar(usuario, caminho)
-                && self.envios.itens.get(&id).is_some_and(|t| t.estado == EstadoTransf::Pedindo)
+                && self
+                    .envios
+                    .itens
+                    .get(&id)
+                    .is_some_and(|t| t.estado == EstadoTransf::Pedindo)
             {
                 self.repedidos.insert(id);
             }

@@ -131,7 +131,11 @@ impl Casca {
             "mini_formato",
             if formato_capa { "picture-in-picture-2" } else { "square" },
             false,
-            if formato_capa { tr!("Formato barra") } else { tr!("Formato capa") },
+            if formato_capa {
+                tr!("Formato barra")
+            } else {
+                tr!("Formato capa")
+            },
         )
         .on_click(cx.listener(move |me, _, _, cx| {
             let novo = if formato_capa { "barra" } else { "capa" };
@@ -325,10 +329,16 @@ impl Casca {
             .child(b_topo)
             .child(b_trava)
             .child(
-                botao("mini_expandir", "maximize-2", 13.0, 26.0, tr!("Voltar à janela completa"))
-                    .opacity(0.0)
-                    .group_hover("mini", |s| s.opacity(1.0))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx))),
+                botao(
+                    "mini_expandir",
+                    "maximize-2",
+                    13.0,
+                    26.0,
+                    tr!("Voltar à janela completa"),
+                )
+                .opacity(0.0)
+                .group_hover("mini", |s| s.opacity(1.0))
+                .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx))),
             );
         let textos = div()
             .flex()

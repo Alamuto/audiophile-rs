@@ -313,7 +313,13 @@ async fn pedido_repetido_durante_o_envio_recomeca() {
     let Par::TransferRequest(t) = msg_de(&mut b, |m| matches!(m, Par::TransferRequest(_))).await else {
         unreachable!()
     };
-    b.rede.par("ana", TransferResponse::Aceita { token: t.token, tamanho: None });
+    b.rede.par(
+        "ana",
+        TransferResponse::Aceita {
+            token: t.token,
+            tamanho: None,
+        },
+    );
     let slsk_net::Evento::Arquivo(mut f) = b.esperar(|e| matches!(e, slsk_net::Evento::Arquivo(_))).await else {
         unreachable!()
     };

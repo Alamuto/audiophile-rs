@@ -48,17 +48,30 @@ pub struct Visualizador {
 
 impl Visualizador {
     pub fn new(estado: VisCompartilhado, leitor: LeitorEspectro) -> Self {
-        Self { estado, leitor, espectro: vec![0.0; BANDAS_VIS], t: None, agendado: false }
+        Self {
+            estado,
+            leitor,
+            espectro: vec![0.0; BANDAS_VIS],
+            t: None,
+            agendado: false,
+        }
     }
 
     /// Mede o que está saindo e suaviza (sobe em ~30 ms, desce em ~180 ms). Devolve se ainda há movimento.
     fn atualizar(&mut self, tocando: bool) -> bool {
         let agora = Instant::now();
-        let dt = self.t.map_or(1.0 / 30.0, |t| agora.duration_since(t).as_secs_f32()).min(0.25);
+        let dt = self
+            .t
+            .map_or(1.0 / 30.0, |t| agora.duration_since(t).as_secs_f32())
+            .min(0.25);
         self.t = Some(agora);
         let novo: Vec<f32> = if tocando {
             // o motor dá de −70 a 0 dB; música vive entre −60 e −6, então esse trecho ocupa a altura
-            self.leitor.bandas(BANDAS_VIS).into_iter().map(|b| ((b * 70.0 - 10.0) / 54.0).clamp(0.0, 1.0)).collect()
+            self.leitor
+                .bandas(BANDAS_VIS)
+                .into_iter()
+                .map(|b| ((b * 70.0 - 10.0) / 54.0).clamp(0.0, 1.0))
+                .collect()
         } else {
             vec![0.0; BANDAS_VIS]
         };
@@ -174,7 +187,10 @@ pub struct Progresso {
 
 impl Progresso {
     pub fn new(estado: ProgCompartilhado) -> Self {
-        Self { estado, origem: Default::default() }
+        Self {
+            estado,
+            origem: Default::default(),
+        }
     }
 }
 
@@ -192,7 +208,11 @@ impl Render for Progresso {
         let (larg, alt) = (f32::from(b.size.width), f32::from(b.size.height));
         let meio = f32::from(by) + alt / 2.0;
         let com_picos = e.picos.is_some();
-        let mut raiz = raiz.child(canvas(move |b, _, _| origem.set(b.origin), |_, _, _, _| {}).absolute().size_full());
+        let mut raiz = raiz.child(
+            canvas(move |b, _, _| origem.set(b.origin), |_, _, _, _| {})
+                .absolute()
+                .size_full(),
+        );
         if let Some(onda) = e.picos.clone() {
             let (frac, cresce, feito) = (e.frac, e.cresce, e.feito);
             raiz = raiz.child(
@@ -222,7 +242,11 @@ impl Render for Progresso {
         }
         if e.hb > 0.01 {
             let hb = e.hb;
-            let (w, h, ml) = if com_picos { (3.0 * hb, 18.0 * hb, -1.5 * hb) } else { (12.0 * hb, 12.0 * hb, -6.0 * hb) };
+            let (w, h, ml) = if com_picos {
+                (3.0 * hb, 18.0 * hb, -1.5 * hb)
+            } else {
+                (12.0 * hb, 12.0 * hb, -6.0 * hb)
+            };
             raiz = raiz.child(
                 div()
                     .absolute()

@@ -183,8 +183,14 @@ impl EscritorFlac {
         for b in amostras.chunks(por_bloco) {
             self.contexto.fill_interleaved(b).map_err(erro)?;
         }
-        let (cfg, cru, info, canais, base, bits) =
-            (&self.cfg, &self.cfg_cru, &self.info, self.canais, self.numero, self.bits);
+        let (cfg, cru, info, canais, base, bits) = (
+            &self.cfg,
+            &self.cfg_cru,
+            &self.info,
+            self.canais,
+            self.numero,
+            self.bits,
+        );
         let quadros: Vec<Result<flacenc::component::Frame, String>> = amostras
             .par_chunks(por_bloco)
             .enumerate()
@@ -363,7 +369,10 @@ mod testes {
         w.escrever(&v).unwrap();
         w.terminar().unwrap();
         let tam = std::fs::metadata(&p).unwrap().len() as usize;
-        assert!(tam < n * 2 * 3 + ENCHIMENTO + 64 * (n / BLOCO + 1) + 1024, "{tam} bytes");
+        assert!(
+            tam < n * 2 * 3 + ENCHIMENTO + 64 * (n / BLOCO + 1) + 1024,
+            "{tam} bytes"
+        );
         assert_eq!(ler_tudo(&p).1, v, "amostras idênticas");
     }
 
@@ -446,4 +455,3 @@ mod testes {
         assert!(!t.0.join("b.flac").exists() && !parcial_de(&t.0.join("b.flac")).exists());
     }
 }
-

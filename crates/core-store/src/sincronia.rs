@@ -40,9 +40,16 @@ impl Banco {
     /// Todo o cache de hashes: caminho → (tamanho, data, hash). Uma consulta só (o manifesto de uma
     /// coleção grande fazia uma por arquivo).
     pub fn sync_hashes(&self) -> Res<HashMap<String, (u64, i64, String)>> {
-        let mut st = self.conn.prepare("SELECT caminho, tamanho, modificado, hash FROM sync_hashes")?;
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, tamanho, modificado, hash FROM sync_hashes")?;
         let v = st
-            .query_map([], |r| Ok((r.get::<_, String>(0)?, (r.get::<_, i64>(1)? as u64, r.get(2)?, r.get(3)?))))?
+            .query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    (r.get::<_, i64>(1)? as u64, r.get(2)?, r.get(3)?),
+                ))
+            })?
             .collect::<Result<HashMap<_, _>, _>>()?;
         Ok(v)
     }
@@ -51,8 +58,9 @@ impl Banco {
     pub fn sync_guardar_hashes(&mut self, v: &[(String, u64, i64, String)]) -> Res<()> {
         let tx = self.conn.transaction()?;
         {
-            let mut st =
-                tx.prepare("INSERT OR REPLACE INTO sync_hashes (caminho, tamanho, modificado, hash) VALUES (?1, ?2, ?3, ?4)")?;
+            let mut st = tx.prepare(
+                "INSERT OR REPLACE INTO sync_hashes (caminho, tamanho, modificado, hash) VALUES (?1, ?2, ?3, ?4)",
+            )?;
             for (c, t, m, h) in v {
                 st.execute(params![c, *t as i64, m, h])?;
             }
@@ -133,7 +141,13 @@ impl Banco {
                    ultima = MAX(ultima, excluded.ultima), favorita = MAX(favorita, excluded.favorita)",
             )?;
             for l in linhas {
-                st.execute(params![aparelho, l.caminho, l.vezes as i64, l.ultima, l.favorita as i64])?;
+                st.execute(params![
+                    aparelho,
+                    l.caminho,
+                    l.vezes as i64,
+                    l.ultima,
+                    l.favorita as i64
+                ])?;
             }
         }
         tx.commit()?;
@@ -142,9 +156,9 @@ impl Banco {
 
     /// O que o aparelho tocou (vazio se ele nunca mandou).
     pub fn aparelho_tocadas(&self, aparelho: &str) -> Res<Vec<TocadaNoAparelho>> {
-        let mut st = self.conn.prepare(
-            "SELECT caminho, vezes, ultima, favorita FROM aparelho_tocadas WHERE aparelho = ?1",
-        )?;
+        let mut st = self
+            .conn
+            .prepare("SELECT caminho, vezes, ultima, favorita FROM aparelho_tocadas WHERE aparelho = ?1")?;
         let v = st
             .query_map([aparelho], |r| {
                 Ok(TocadaNoAparelho {
@@ -189,10 +203,13 @@ mod testes {
     #[test]
     fn entregues_somam_ou_trocam_tudo() {
         let mut b = Banco::em_memoria().unwrap();
-        b.sync_entregues_marcar("k", &[("A/1.opus".into(), "h1".into())], false).unwrap();
-        b.sync_entregues_marcar("k", &[("A/2.opus".into(), "h2".into())], false).unwrap();
+        b.sync_entregues_marcar("k", &[("A/1.opus".into(), "h1".into())], false)
+            .unwrap();
+        b.sync_entregues_marcar("k", &[("A/2.opus".into(), "h2".into())], false)
+            .unwrap();
         assert_eq!(b.sync_entregues("k").unwrap().len(), 2);
-        b.sync_entregues_marcar("k", &[("B/1.opus".into(), "h3".into())], true).unwrap();
+        b.sync_entregues_marcar("k", &[("B/1.opus".into(), "h3".into())], true)
+            .unwrap();
         let e = b.sync_entregues("k").unwrap();
         assert_eq!(e.len(), 1);
         assert_eq!(e["B/1.opus"], "h3");
@@ -210,8 +227,10 @@ mod testes {
             ultima: u,
             favorita: f,
         };
-        b.aparelho_tocadas_trocar("k", &[t("a", 3, 10, false), t("b", 0, 0, true)]).unwrap();
-        b.aparelho_tocadas_trocar("k", &[t("a", 5, 20, true), t("a", 1, 30, false)]).unwrap();
+        b.aparelho_tocadas_trocar("k", &[t("a", 3, 10, false), t("b", 0, 0, true)])
+            .unwrap();
+        b.aparelho_tocadas_trocar("k", &[t("a", 5, 20, true), t("a", 1, 30, false)])
+            .unwrap();
         b.aparelho_tocadas_trocar("outro", &[t("c", 1, 1, false)]).unwrap();
         let v = b.aparelho_tocadas("k").unwrap();
         assert_eq!(v, vec![t("a", 6, 30, true)]);

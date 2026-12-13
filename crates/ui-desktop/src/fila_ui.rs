@@ -40,7 +40,11 @@ pub fn montar_linhas(itens: &[Item]) -> Vec<LinhaFila> {
         while fim < itens.len() && itens[fim].bloco == b {
             fim += 1;
         }
-        l.push(LinhaFila::Cabeca { bloco: b, inicio: i, n: fim - i });
+        l.push(LinhaFila::Cabeca {
+            bloco: b,
+            inicio: i,
+            n: fim - i,
+        });
         l.extend((i..fim).map(LinhaFila::Item));
         i = fim;
     }
@@ -65,13 +69,23 @@ impl Casca {
     /// Abre um bloco novo com um nome e devolve o número dele.
     pub fn novo_bloco(&mut self, nome: impl Into<String>, icone: &'static str) -> u32 {
         self.bloco_seq += 1;
-        self.blocos.insert(self.bloco_seq, Bloco { nome: nome.into(), icone });
+        self.blocos.insert(
+            self.bloco_seq,
+            Bloco {
+                nome: nome.into(),
+                icone,
+            },
+        );
         self.bloco_seq
     }
 
     /// Um bloco com o nome de onde a tela está (o álbum, o artista, a playlist, a tela).
     pub fn bloco_daqui(&mut self) -> u32 {
-        let aba = Aba { lugar: self.lugar_atual(), fixa: None, atras: Vec::new() };
+        let aba = Aba {
+            lugar: self.lugar_atual(),
+            fixa: None,
+            atras: Vec::new(),
+        };
         let (nome, icone) = self.rotulo_da_aba(&aba);
         self.novo_bloco(nome, icone)
     }
@@ -83,9 +97,10 @@ impl Casca {
 
     /// O nome e o ícone de um bloco (o 0 e os perdidos, como os da sessão restaurada, são "Na fila").
     pub fn bloco(&self, b: u32) -> (String, &'static str) {
-        self.blocos
-            .get(&b)
-            .map_or_else(|| (tr!("Na fila").to_owned(), "list-music"), |x| (x.nome.clone(), x.icone))
+        self.blocos.get(&b).map_or_else(
+            || (tr!("Na fila").to_owned(), "list-music"),
+            |x| (x.nome.clone(), x.icone),
+        )
     }
 
     /// Refaz as linhas do painel depois que a fila mudou (e esquece os blocos que saíram).
@@ -101,12 +116,24 @@ impl Casca {
                 let n = self.player.remover_bloco(*b);
                 let (nome, _) = self.bloco(*b);
                 if n > 0 {
-                    self.avisar(trf!("{n} {a0} de \"{nome}\" fora da fila", n = n, a0 = if n == 1 { "faixa" } else { "faixas" }, nome = nome), false);
+                    self.avisar(
+                        trf!(
+                            "{n} {a0} de \"{nome}\" fora da fila",
+                            n = n,
+                            a0 = if n == 1 { "faixa" } else { "faixas" },
+                            nome = nome
+                        ),
+                        false,
+                    );
                 }
             }
             AcaoFila::Embaralhar(b) => self.player.embaralhar_bloco(*b),
             AcaoFila::Repetir(b) => {
-                let novo = if self.inst.repetir_bloco == Some(*b) { None } else { Some(*b) };
+                let novo = if self.inst.repetir_bloco == Some(*b) {
+                    None
+                } else {
+                    Some(*b)
+                };
                 self.player.repetir_bloco(novo);
             }
         }
@@ -118,7 +145,10 @@ mod testes {
     use super::*;
 
     fn it(bloco: u32) -> Item {
-        Item { bloco, ..Item::arquivo("x.flac") }
+        Item {
+            bloco,
+            ..Item::arquivo("x.flac")
+        }
     }
 
     #[test]
@@ -128,12 +158,24 @@ mod testes {
         assert_eq!(
             l,
             [
-                LinhaFila::Cabeca { bloco: 1, inicio: 0, n: 2 },
+                LinhaFila::Cabeca {
+                    bloco: 1,
+                    inicio: 0,
+                    n: 2
+                },
                 LinhaFila::Item(0),
                 LinhaFila::Item(1),
-                LinhaFila::Cabeca { bloco: 2, inicio: 2, n: 1 },
+                LinhaFila::Cabeca {
+                    bloco: 2,
+                    inicio: 2,
+                    n: 1
+                },
                 LinhaFila::Item(2),
-                LinhaFila::Cabeca { bloco: 1, inicio: 3, n: 1 },
+                LinhaFila::Cabeca {
+                    bloco: 1,
+                    inicio: 3,
+                    n: 1
+                },
                 LinhaFila::Item(3),
             ]
         );

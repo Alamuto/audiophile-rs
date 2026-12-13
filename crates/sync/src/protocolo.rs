@@ -106,7 +106,9 @@ pub enum Operacao {
         limite: Option<usize>,
     },
     /// `GET /v1/candidates/{id}`.
-    Candidato { id: String },
+    Candidato {
+        id: String,
+    },
     /// `POST /v1/requests`: por candidato ou por consulta.
     Pedir {
         #[serde(default)]
@@ -137,12 +139,25 @@ pub enum Operacao {
         desde: Option<i64>,
     },
     /// `GET /v1/requests/{id}`.
-    Pedido { id: String },
-    Cancelar { id: String },
-    TentarDeNovo { id: String },
-    AceitarQuarentena { id: String },
-    Escolher { id: String, candidato: String },
-    ParaWishlist { id: String },
+    Pedido {
+        id: String,
+    },
+    Cancelar {
+        id: String,
+    },
+    TentarDeNovo {
+        id: String,
+    },
+    AceitarQuarentena {
+        id: String,
+    },
+    Escolher {
+        id: String,
+        candidato: String,
+    },
+    ParaWishlist {
+        id: String,
+    },
     TrocarFonte {
         id: String,
         #[serde(default)]
@@ -173,14 +188,19 @@ pub enum Operacao {
         confirmar: bool,
     },
     /// `GET /v1/library/missing`.
-    Faltando { artista: String },
+    Faltando {
+        artista: String,
+    },
     /// `GET /v1/library/pc-stats`.
     EstatisticasPc,
     /// As reproduções feitas no PC depois de `desde` (segundos Unix), da mais velha para a mais nova,
     /// até `limite`: o celular junta ao histórico dele e as estatísticas ficam iguais nos dois (1.0.1).
     /// O álbum inteiro do PC neste aparelho (o "⋯ > Receber o álbum completo" do celular): acha pelo
     /// artista e título, mesmo em outra pasta ou grafia, e põe na escolha do aparelho se ela não é "tudo".
-    ReceberAlbum { artista: String, album: String },
+    ReceberAlbum {
+        artista: String,
+        album: String,
+    },
     HistoricoPc {
         #[serde(default)]
         desde: i64,
@@ -188,7 +208,9 @@ pub enum Operacao {
         limite: u32,
     },
     /// O aparelho manda as estatísticas e favoritas dele (o `phone-stats` do Syncthing).
-    EstatisticasAparelho { dados: Value },
+    EstatisticasAparelho {
+        dados: Value,
+    },
     /// `GET /v1/library/removal`.
     Remocao,
     /// `POST /v1/library/removal/confirm`: só o próprio PC.
@@ -196,7 +218,9 @@ pub enum Operacao {
     /// `GET /v1/playlists`.
     Playlists,
     /// O aparelho manda as playlists dele (a ponte de playlists).
-    PlaylistsAparelho { dados: Value },
+    PlaylistsAparelho {
+        dados: Value,
+    },
     /// R7.10: os amigos do Soulseek do PC (só leitura, para a aba Você do celular).
     Amigos,
 
@@ -209,7 +233,9 @@ pub enum Operacao {
     Pausar,
     Proxima,
     Anterior,
-    Volume { volume: f32 },
+    Volume {
+        volume: f32,
+    },
     /// O que está tocando no PC.
     Tocando,
 
@@ -230,7 +256,9 @@ pub enum Operacao {
         tudo: bool,
     },
     /// Muda o que vai para este aparelho.
-    Selecao { selecao: Value },
+    Selecao {
+        selecao: Value,
+    },
 }
 
 /// Um arquivo que o aparelho tem.
@@ -282,9 +310,7 @@ impl Operacao {
             | Faltando { .. }
             | Amigos
             | Remocao => Acesso::Exige(Permission::Request),
-            Tocar | Pausar | Proxima | Anterior | Volume { .. } | Tocando => {
-                Acesso::Exige(Permission::RemoteControl)
-            }
+            Tocar | Pausar | Proxima | Anterior | Volume { .. } | Tocando => Acesso::Exige(Permission::RemoteControl),
             EstatisticasPc
             | HistoricoPc { .. }
             | ReceberAlbum { .. }
@@ -443,7 +469,10 @@ mod testes {
             op: Operacao::Cancelar { id: "p1".into() },
         };
         let j = serde_json::to_value(&c).unwrap();
-        assert_eq!(j, serde_json::json!({"fila": "abcdefabcdef", "feita": 5, "op": "cancelar", "id": "p1"}));
+        assert_eq!(
+            j,
+            serde_json::json!({"fila": "abcdefabcdef", "feita": 5, "op": "cancelar", "id": "p1"})
+        );
         assert_eq!(serde_json::from_value::<Chamada>(j).unwrap(), c);
     }
 
@@ -498,7 +527,10 @@ mod testes {
         assert_eq!(Operacao::Saude.acesso(), Acesso::Livre);
         assert_eq!(Operacao::Eu.acesso(), Acesso::Conhecido);
         assert_eq!(Operacao::Amigos.acesso(), Acesso::Exige(Permission::Request));
-        assert_eq!(serde_json::to_value(Operacao::Amigos).unwrap(), serde_json::json!({"op": "amigos"}));
+        assert_eq!(
+            serde_json::to_value(Operacao::Amigos).unwrap(),
+            serde_json::json!({"op": "amigos"})
+        );
         assert!(!Operacao::Amigos.muda_algo());
         assert_eq!(Operacao::Estado.acesso(), Acesso::Exige(Permission::Request));
         assert_eq!(Operacao::Tocar.acesso(), Acesso::Exige(Permission::RemoteControl));
@@ -507,18 +539,23 @@ mod testes {
         assert_eq!(Operacao::Aparelhos.acesso(), Acesso::SoPc);
         assert!(Operacao::Cancelar { id: "x".into() }.muda_algo());
         assert!(!Operacao::Estado.muda_algo());
-        assert!(!Operacao::Parear {
-            codigo: String::new(),
-            nome: String::new(),
-            tipo: String::new()
-        }
-        .muda_algo());
+        assert!(
+            !Operacao::Parear {
+                codigo: String::new(),
+                nome: String::new(),
+                tipo: String::new()
+            }
+            .muda_algo()
+        );
     }
 
     #[test]
     fn resposta_no_fio() {
         let r: Resposta = Ok(serde_json::json!({"a": 1})).into();
-        assert_eq!(serde_json::to_value(&r).unwrap(), serde_json::json!({"r": "ok", "dados": {"a": 1}}));
+        assert_eq!(
+            serde_json::to_value(&r).unwrap(),
+            serde_json::json!({"r": "ok", "dados": {"a": 1}})
+        );
         let r: Resposta = Err(ErroRemoto::novo(codigos::RITMO, "espere").repetivel(Some(3))).into();
         let j = serde_json::to_value(&r).unwrap();
         assert_eq!(j["r"], "erro");

@@ -455,8 +455,15 @@ impl Casca {
                     let previa: String = texto.chars().take(80).collect();
                     let alvo = format!("sala:{sala}");
                     if mencao && n.mencao_sala {
-                        self.avisar(trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala), false);
-                        self.notificar_windows(&trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala), &previa, &alvo);
+                        self.avisar(
+                            trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala),
+                            false,
+                        );
+                        self.notificar_windows(
+                            &trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala),
+                            &previa,
+                            &alvo,
+                        );
                         self.som_slsk(Som::Atencao);
                     } else if n.sala {
                         self.avisar(
@@ -481,7 +488,10 @@ impl Casca {
                 if let Some(s) = self.social.sala(&sala) {
                     s.membros.retain(|m| m.nome != usuario);
                     s.tickers.retain(|(u, _)| *u != usuario);
-                    empurrar(&mut s.mensagens, Mensagem::sistema(trf!("{usuario} saiu", usuario = usuario)));
+                    empurrar(
+                        &mut s.mensagens,
+                        Mensagem::sistema(trf!("{usuario} saiu", usuario = usuario)),
+                    );
                 }
             }
             Evento::SalaTickers { sala, tickers } => {
@@ -660,7 +670,10 @@ impl Casca {
                 if !s.com_acesso.contains(&u) {
                     s.com_acesso.push(u.clone());
                 }
-                empurrar(&mut s.mensagens, Mensagem::sistema(trf!("{u} ganhou acesso à sala", u = u)));
+                empurrar(
+                    &mut s.mensagens,
+                    Mensagem::sistema(trf!("{u} ganhou acesso à sala", u = u)),
+                );
             }
             MudancaSala::MembroSaiu(u) => {
                 s.com_acesso.retain(|x| *x != u);
@@ -1124,7 +1137,10 @@ impl Casca {
         };
         let mut jazz = VecDeque::new();
         for (i, (a, t)) in [
-            ("discoteca_azul", tr!("alguém tem a remasterização de 2020 do Kind of Blue?")),
+            (
+                "discoteca_azul",
+                tr!("alguém tem a remasterização de 2020 do Kind of Blue?"),
+            ),
             ("vinil_e_cafe", tr!("tenho a de 1997, em FLAC 24/96")),
             ("ouvinte_exemplo", tr!("eu tenho a de 2020, pode pegar na pasta Jazz")),
             ("discoteca_azul", tr!("valeu, ouvinte_exemplo! já está na fila")),

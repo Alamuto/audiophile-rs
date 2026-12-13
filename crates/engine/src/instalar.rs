@@ -18,7 +18,10 @@ pub const CHAVE_DESINSTALAR: &str = r"Software\Microsoft\Windows\CurrentVersion\
 
 /// `%LOCALAPPDATA%\Programs\Audiophile`
 pub fn pasta_padrao() -> PathBuf {
-    dirs::data_local_dir().unwrap_or_else(std::env::temp_dir).join("Programs").join("Audiophile")
+    dirs::data_local_dir()
+        .unwrap_or_else(std::env::temp_dir)
+        .join("Programs")
+        .join("Audiophile")
 }
 
 /// `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Audiophile.lnk`
@@ -28,7 +31,9 @@ pub fn atalho_padrao() -> Option<PathBuf> {
 
 /// Onde está instalado (pela entrada do desinstalar), se estiver.
 pub fn instalado_em(reg: &dyn Registro) -> Option<PathBuf> {
-    reg.ler(CHAVE_DESINSTALAR, "InstallLocation").filter(|s| !s.is_empty()).map(PathBuf::from)
+    reg.ler(CHAVE_DESINSTALAR, "InstallLocation")
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from)
 }
 
 /// Versão instalada, segundo a entrada do desinstalar.
@@ -56,7 +61,12 @@ fn copiar(origem: &Path, pasta: &Path) -> Result<(), String> {
         let de = origem.join(nome);
         if !de.is_file() {
             if i == 0 {
-                return Err(i18n::trf!("não achei {nome} em {pasta}", nome = *nome, pasta = origem.display().to_string()).to_string());
+                return Err(i18n::trf!(
+                    "não achei {nome} em {pasta}",
+                    nome = *nome,
+                    pasta = origem.display().to_string()
+                )
+                .to_string());
             }
             continue;
         }
@@ -79,7 +89,13 @@ fn copiar(origem: &Path, pasta: &Path) -> Result<(), String> {
 }
 
 fn tamanho_kb(pasta: &Path) -> u32 {
-    ARQUIVOS.iter().filter_map(|n| std::fs::metadata(pasta.join(n)).ok()).map(|m| m.len()).sum::<u64>().div_ceil(1024).min(u32::MAX as u64) as u32
+    ARQUIVOS
+        .iter()
+        .filter_map(|n| std::fs::metadata(pasta.join(n)).ok())
+        .map(|m| m.len())
+        .sum::<u64>()
+        .div_ceil(1024)
+        .min(u32::MAX as u64) as u32
 }
 
 /// O que a instalação fez.
@@ -102,9 +118,12 @@ pub fn instalar(origem: &Path, pasta: &Path, reg: &mut dyn Registro) -> Result<F
     reg.gravar(k, "DisplayName", "Audiophile").map_err(e)?;
     reg.gravar(k, "DisplayVersion", VERSAO).map_err(e)?;
     reg.gravar(k, "Publisher", "Audiophile").map_err(e)?;
-    reg.gravar(k, "InstallLocation", &pasta.display().to_string()).map_err(e)?;
-    reg.gravar(k, "DisplayIcon", &format!("\"{}\",0", exe.display())).map_err(e)?;
-    reg.gravar(k, "UninstallString", &format!("\"{}\" --desinstalar", exe.display())).map_err(e)?;
+    reg.gravar(k, "InstallLocation", &pasta.display().to_string())
+        .map_err(e)?;
+    reg.gravar(k, "DisplayIcon", &format!("\"{}\",0", exe.display()))
+        .map_err(e)?;
+    reg.gravar(k, "UninstallString", &format!("\"{}\" --desinstalar", exe.display()))
+        .map_err(e)?;
     reg.gravar_dword(k, "NoModify", 1).map_err(e)?;
     reg.gravar_dword(k, "NoRepair", 1).map_err(e)?;
     reg.gravar_dword(k, "EstimatedSize", tamanho_kb(pasta)).map_err(e)?;
@@ -116,7 +135,8 @@ pub fn instalar(origem: &Path, pasta: &Path, reg: &mut dyn Registro) -> Result<F
             && troca::e_do_app_novo(&cmd)
             && !cmd.contains(&exe.display().to_string())
         {
-            reg.gravar(troca::CHAVE_RUN, nome, &format!("\"{}\" --minimizado", exe.display())).map_err(e)?;
+            reg.gravar(troca::CHAVE_RUN, nome, &format!("\"{}\" --minimizado", exe.display()))
+                .map_err(e)?;
             repontados.push(i18n::tr!("Iniciar com o Windows").to_string());
         }
     }
@@ -126,8 +146,14 @@ pub fn instalar(origem: &Path, pasta: &Path, reg: &mut dyn Registro) -> Result<F
         && troca::e_do_app_novo(&cmd)
         && !cmd.contains(&exe.display().to_string())
     {
-        reg.gravar(&cmd_abrir, "", &format!("\"{}\" \"%1\"", exe.display())).map_err(e)?;
-        reg.gravar(&format!(r"{classe}\DefaultIcon"), "", &format!("\"{}\",0", exe.display())).map_err(e)?;
+        reg.gravar(&cmd_abrir, "", &format!("\"{}\" \"%1\"", exe.display()))
+            .map_err(e)?;
+        reg.gravar(
+            &format!(r"{classe}\DefaultIcon"),
+            "",
+            &format!("\"{}\",0", exe.display()),
+        )
+        .map_err(e)?;
         repontados.push(i18n::tr!("Abrir com").to_string());
     }
     Ok(Feito { exe, antes, repontados })
@@ -143,7 +169,11 @@ pub fn desinstalar(pasta: &Path, reg: &mut dyn Registro, atalho: Option<&Path>) 
         }
     };
     for nome in [troca::VALOR_RUN, troca::VALOR_RUN_PROVISORIO] {
-        if reg.ler(troca::CHAVE_RUN, nome).as_deref().is_some_and(troca::e_do_app_novo) {
+        if reg
+            .ler(troca::CHAVE_RUN, nome)
+            .as_deref()
+            .is_some_and(troca::e_do_app_novo)
+        {
             f(reg.apagar(troca::CHAVE_RUN, nome), "Run");
         }
     }
@@ -162,7 +192,10 @@ pub fn desinstalar(pasta: &Path, reg: &mut dyn Registro, atalho: Option<&Path>) 
         f(std::fs::remove_file(a), &a.display().to_string());
     }
     // o app pode estar fechando: tenta por alguns segundos
-    let nomes: Vec<String> = ARQUIVOS.iter().flat_map(|n| [n.to_string(), format!("{n}.novo"), format!("{n}.velho")]).collect();
+    let nomes: Vec<String> = ARQUIVOS
+        .iter()
+        .flat_map(|n| [n.to_string(), format!("{n}.novo"), format!("{n}.velho")])
+        .collect();
     for nome in nomes {
         let p = pasta.join(&nome);
         let mut ultimo = Ok(());
@@ -197,7 +230,10 @@ impl RegistroArquivo {
                 mem.0.insert((k, n), x);
             }
         }
-        Self { arq: arq.to_path_buf(), mem }
+        Self {
+            arq: arq.to_path_buf(),
+            mem,
+        }
     }
 
     fn salvar(&self) -> std::io::Result<()> {
@@ -242,16 +278,29 @@ mod testes {
         std::fs::write(baixado.join(ARQUIVOS[1]), "cli v1").unwrap();
         let mut reg = RegistroMemoria::default();
         // o app rodava de outro lugar e já iniciava com o Windows
-        reg.gravar(troca::CHAVE_RUN, troca::VALOR_RUN, r#""D:\x\audiophile-desktop.exe" --minimizado"#).unwrap();
+        reg.gravar(
+            troca::CHAVE_RUN,
+            troca::VALOR_RUN,
+            r#""D:\x\audiophile-desktop.exe" --minimizado"#,
+        )
+        .unwrap();
         reg.gravar(troca::CHAVE_RUN, "OutroApp", "outro.exe").unwrap();
 
         let f = instalar(&baixado, &pasta, &mut reg).unwrap();
         assert_eq!(f.antes, None);
         assert_eq!(std::fs::read_to_string(&f.exe).unwrap(), "app v1");
         assert_eq!(instalado_em(&reg).as_deref(), Some(pasta.as_path()));
-        assert!(reg.ler(CHAVE_DESINSTALAR, "UninstallString").unwrap().ends_with("--desinstalar"));
+        assert!(
+            reg.ler(CHAVE_DESINSTALAR, "UninstallString")
+                .unwrap()
+                .ends_with("--desinstalar")
+        );
         assert_eq!(reg.ler(CHAVE_DESINSTALAR, "NoModify").as_deref(), Some("dword:1"));
-        assert!(reg.ler(troca::CHAVE_RUN, troca::VALOR_RUN).unwrap().contains(&pasta.display().to_string()));
+        assert!(
+            reg.ler(troca::CHAVE_RUN, troca::VALOR_RUN)
+                .unwrap()
+                .contains(&pasta.display().to_string())
+        );
         assert_eq!(f.repontados.len(), 1);
 
         // atualizar por cima (o exe instalado "em uso" vira .velho e sai)

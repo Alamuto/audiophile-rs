@@ -95,7 +95,11 @@ struct Estado {
 }
 
 static ESTADO: LazyLock<RwLock<Estado>> = LazyLock::new(|| {
-    RwLock::new(Estado { codigo: "pt-BR", bundle: None, cache: HashMap::new() })
+    RwLock::new(Estado {
+        codigo: "pt-BR",
+        bundle: None,
+        cache: HashMap::new(),
+    })
 });
 
 /// O idioma do sistema, entre os oferecidos (senão português).
@@ -108,7 +112,11 @@ pub fn do_sistema() -> &'static str {
 /// não mostra vira inglês.
 pub fn escolher(codigo: &str) -> &'static str {
     let k = escolher_entre_todos(codigo);
-    if da_direita(k) && SEM_DIREITA.load(std::sync::atomic::Ordering::Relaxed) { "en" } else { k }
+    if da_direita(k) && SEM_DIREITA.load(std::sync::atomic::Ordering::Relaxed) {
+        "en"
+    } else {
+        k
+    }
 }
 
 fn escolher_entre_todos(codigo: &str) -> &'static str {
@@ -130,7 +138,11 @@ fn escolher_entre_todos(codigo: &str) -> &'static str {
 
 /// Troca o idioma ("sistema" segue o do aparelho). Devolve o código em uso.
 pub fn definir(codigo: &str) -> &'static str {
-    let alvo = if codigo.is_empty() || codigo == "sistema" { do_sistema() } else { escolher(codigo) };
+    let alvo = if codigo.is_empty() || codigo == "sistema" {
+        do_sistema()
+    } else {
+        escolher(codigo)
+    };
     let mut e = ESTADO.write().unwrap_or_else(|p| p.into_inner());
     if e.codigo == alvo && (alvo == "pt-BR" || e.bundle.is_some()) {
         return alvo;
@@ -266,7 +278,11 @@ mod testes {
             let n = ftl.lines().filter(|l| l.starts_with("t-")).count();
             let mut b = FluentBundle::new_concurrent(vec![k.parse::<unic_langid::LanguageIdentifier>().unwrap()]);
             b.add_resource(res).unwrap_or_else(|e| panic!("{k}: {e:?}"));
-            let lidas = ftl.lines().filter_map(|l| l.split_once(" = ")).filter(|(id, _)| b.has_message(id)).count();
+            let lidas = ftl
+                .lines()
+                .filter_map(|l| l.split_once(" = "))
+                .filter(|(id, _)| b.has_message(id))
+                .count();
             assert_eq!(n, lidas, "{k}");
         }
     }

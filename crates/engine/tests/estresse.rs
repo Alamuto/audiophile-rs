@@ -13,7 +13,10 @@ use std::time::{Duration, Instant};
 use engine::{Locais, Motor};
 
 fn faixas_alvo() -> usize {
-    std::env::var("AUDIOPHILE_ESTRESSE_FAIXAS").ok().and_then(|v| v.parse().ok()).unwrap_or(50_000)
+    std::env::var("AUDIOPHILE_ESTRESSE_FAIXAS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(50_000)
 }
 
 fn base(nome: &str) -> PathBuf {
@@ -39,7 +42,9 @@ fn nome_artista(i: usize) -> String {
 }
 
 fn limpar(s: &str) -> String {
-    s.chars().map(|c| if r#"<>:"/\|?*"#.contains(c) { '_' } else { c }).collect()
+    s.chars()
+        .map(|c| if r#"<>:"/\|?*"#.contains(c) { '_' } else { c })
+        .collect()
 }
 
 /// Gera a coleção (artista/álbum/faixa.flac, silêncio curto com tags completas). Reaproveita se já
@@ -60,7 +65,9 @@ fn gerar_colecao(raiz: &Path, faixas: usize) -> usize {
         let artista = nome_artista(a);
         for b in 0..albuns_por_artista {
             let album = format!("Álbum {b} de {}", a % 97);
-            let pasta = raiz.join(limpar(&artista)).join(format!("({}) {}", 1960 + (a + b) % 60, limpar(&album)));
+            let pasta = raiz
+                .join(limpar(&artista))
+                .join(format!("({}) {}", 1960 + (a + b) % 60, limpar(&album)));
             std::fs::create_dir_all(&pasta).unwrap();
             for f in 1..=por_album {
                 let tags: Vec<(String, String)> = [
@@ -100,7 +107,12 @@ fn gerar_prontos(raiz: &Path, faixas: usize) {
     let _ = std::fs::remove_dir_all(raiz);
     let mut n = 0;
     'fim: for a in 0.. {
-        let pasta = raiz.join(format!("({}) {} - Álbum {}", 1960 + a % 60, limpar(&nome_artista(a / 4)), a % 4));
+        let pasta = raiz.join(format!(
+            "({}) {} - Álbum {}",
+            1960 + a % 60,
+            limpar(&nome_artista(a / 4)),
+            a % 4
+        ));
         std::fs::create_dir_all(&pasta).unwrap();
         for f in 1..=10 {
             let mut bytes = vec![0u8; 3000];
@@ -164,14 +176,26 @@ fn biblioteca_grande() {
     let fria = t.elapsed();
     assert_eq!(r[0].1.encontrados, total);
     assert_eq!(r[0].1.erros_leitura, 0, "faixas com erro de leitura");
-    eprintln!("varredura inicial: {total} faixas em {} · pior espera do banco {}", s(fria), s(pior));
-    assert!(pior < Duration::from_secs(1), "a tela esperou o banco {} na varredura inicial", s(pior));
+    eprintln!(
+        "varredura inicial: {total} faixas em {} · pior espera do banco {}",
+        s(fria),
+        s(pior)
+    );
+    assert!(
+        pior < Duration::from_secs(1),
+        "a tela esperou o banco {} na varredura inicial",
+        s(pior)
+    );
 
     let t = Instant::now();
     let (r, pior) = pior_espera_do_banco(&m, || m.indexar().unwrap());
     let morna = t.elapsed();
     assert_eq!(r[0].1.novos + r[0].1.alterados + r[0].1.removidos, 0);
-    eprintln!("varredura sem mudanças: {} · pior espera do banco {}", s(morna), s(pior));
+    eprintln!(
+        "varredura sem mudanças: {} · pior espera do banco {}",
+        s(morna),
+        s(pior)
+    );
     assert!(pior < Duration::from_secs(1));
 
     // 2. a coleção montada para as telas e a busca
@@ -188,7 +212,11 @@ fn biblioteca_grande() {
     for q in ["Faixa 7", "ção", "アーティスト", "Группа 12", "zzzz-nada"] {
         let t = Instant::now();
         let achados = m.buscar(q, 50).unwrap();
-        eprintln!("busca {q:?}: {} em {:.1} ms", achados.len(), t.elapsed().as_secs_f64() * 1000.0);
+        eprintln!(
+            "busca {q:?}: {} em {:.1} ms",
+            achados.len(),
+            t.elapsed().as_secs_f64() * 1000.0
+        );
         assert!(t.elapsed() < Duration::from_secs(1), "busca {q:?} lenta");
     }
 
@@ -204,14 +232,19 @@ fn biblioteca_grande() {
             ("ALBUM".to_owned(), "Novo Álbum".to_owned()),
             ("TITLE".to_owned(), format!("Nova {f}")),
         ];
-        let mut w = core_pipeline::flac::EscritorFlac::novo(&novo.join(format!("0{f}.flac")), 44_100, 2, 16, &tags, &[]).unwrap();
+        let mut w =
+            core_pipeline::flac::EscritorFlac::novo(&novo.join(format!("0{f}.flac")), 44_100, 2, 16, &tags, &[])
+                .unwrap();
         w.escrever(&silencio).unwrap();
         w.terminar().unwrap();
     }
     let t = Instant::now();
     let mut rx = rx;
     loop {
-        assert!(t.elapsed() < Duration::from_secs(30), "o observador não viu o álbum novo");
+        assert!(
+            t.elapsed() < Duration::from_secs(30),
+            "o observador não viu o álbum novo"
+        );
         if m.contagens().unwrap().faixas as usize == total + 3 {
             break;
         }
@@ -224,12 +257,17 @@ fn biblioteca_grande() {
     m.indexar().unwrap();
 
     // 4. o manifesto de um celular que recebe tudo (hash de cada pronto na primeira vez, depois do cache)
-    m.com_banco(|b| b.aparelho_parear("estresse", "Celular", "celular", "permitido", "receber")).unwrap();
+    m.com_banco(|b| b.aparelho_parear("estresse", "Celular", "celular", "permitido", "receber"))
+        .unwrap();
     let a: sync::aparelhos::Aparelho = m.com_banco(|b| b.aparelho("estresse")).unwrap().unwrap().into();
     let t = Instant::now();
     let (man, pior) = pior_espera_do_banco(&m, || m.manifesto_para(&a).unwrap());
     let arquivos: usize = man.albuns.iter().map(|x| x.arquivos.len()).sum();
-    eprintln!("manifesto (frio): {arquivos} arquivos em {} · pior espera do banco {}", s(t.elapsed()), s(pior));
+    eprintln!(
+        "manifesto (frio): {arquivos} arquivos em {} · pior espera do banco {}",
+        s(t.elapsed()),
+        s(pior)
+    );
     assert!(arquivos >= total, "manifesto incompleto: {arquivos}");
     let t = Instant::now();
     let _ = m.manifesto_para(&a).unwrap();
@@ -240,7 +278,11 @@ fn biblioteca_grande() {
     eprintln!("sincronia_avaliar: {}", s(t.elapsed()));
     let t = Instant::now();
     let json = serde_json::to_vec(&man).unwrap();
-    eprintln!("manifesto em JSON: {:.1} MB ({})", json.len() as f64 / 1e6, s(t.elapsed()));
+    eprintln!(
+        "manifesto em JSON: {:.1} MB ({})",
+        json.len() as f64 / 1e6,
+        s(t.elapsed())
+    );
 
     drop(m);
     let _ = std::fs::remove_dir_all(&dados);

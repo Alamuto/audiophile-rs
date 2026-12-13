@@ -82,7 +82,15 @@ impl Casca {
         let chave = format!("sujo_{id}");
         self.alvo(&chave, "snappy", if sujo { 1.0 } else { 0.0 });
         let k = self.v(&chave, 0.0).clamp(0.0, 1.0);
-        let gravar = self.mini_botao((id, 1), "check", tr!("Gravar (Enter)"), true, v, cx, cf(AcaoCfg::Gravar(t)));
+        let gravar = self.mini_botao(
+            (id, 1),
+            "check",
+            tr!("Gravar (Enter)"),
+            true,
+            v,
+            cx,
+            cf(AcaoCfg::Gravar(t)),
+        );
         div()
             .flex()
             .items_center()
@@ -151,7 +159,13 @@ impl Casca {
             tr!("Ficar ausente sozinho"),
             tr!("Depois de um tempo sem mexer no Audiophile"),
             Num::AusenteApos,
-            &[(0, tr!("Nunca")), (5, tr!("5 min")), (15, tr!("15 min")), (30, tr!("30 min")), (60, tr!("1 h"))],
+            &[
+                (0, tr!("Nunca")),
+                (5, tr!("5 min")),
+                (15, tr!("15 min")),
+                (30, tr!("30 min")),
+                (60, tr!("1 h")),
+            ],
             62.0,
             c,
             v,
@@ -209,7 +223,13 @@ impl Casca {
                 tr!("Hora da leitura"),
                 tr!("No horário do computador"),
                 Num::ReescanearHora,
-                &[(0, tr!("0 h")), (3, tr!("3 h")), (6, tr!("6 h")), (12, tr!("12 h")), (18, tr!("18 h"))],
+                &[
+                    (0, tr!("0 h")),
+                    (3, tr!("3 h")),
+                    (6, tr!("6 h")),
+                    (12, tr!("12 h")),
+                    (18, tr!("18 h")),
+                ],
                 52.0,
                 c,
                 v,
@@ -343,7 +363,12 @@ impl Casca {
             tr!("Fila por pessoa: tamanho"),
             tr!("O total que uma pessoa pode deixar esperando"),
             Num::FilaMb,
-            &[(500, tr!("500 MB")), (2000, tr!("2 GB")), (10_000, tr!("10 GB")), (50_000, tr!("50 GB"))],
+            &[
+                (500, tr!("500 MB")),
+                (2000, tr!("2 GB")),
+                (10_000, tr!("10 GB")),
+                (50_000, tr!("50 GB")),
+            ],
             66.0,
             c,
             v,
@@ -423,7 +448,11 @@ impl Casca {
         let aberto = self.slsk.ver_avancado || buscando;
         self.alvo("slsk_avancado", "smooth", if aberto { 1.0 } else { 0.0 });
         let k = self.v("slsk_avancado", 0.0).clamp(0.0, 1.0);
-        let rotulo = if self.slsk.ver_avancado { tr!("Esconder") } else { tr!("Mostrar") };
+        let rotulo = if self.slsk.ver_avancado {
+            tr!("Esconder")
+        } else {
+            tr!("Mostrar")
+        };
         let icone = if self.slsk.ver_avancado {
             "chevron-up"
         } else {
@@ -656,7 +685,11 @@ impl Casca {
             tr!("Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões").to_owned()
         } else {
             let ligados = filtros.iter().filter(|(_, l)| *l).count();
-            trf!("{ligados} de {a0} valendo; clique para ligar ou desligar sem apagar", ligados = ligados, a0 = filtros.len())
+            trf!(
+                "{ligados} de {a0} valendo; clique para ligar ou desligar sem apagar",
+                ligados = ligados,
+                a0 = filtros.len()
+            )
         };
         let topo = self.linha_cfg("cfg_slsk_av_fd", "list-filter", titulo, &sub, None, None, v, cx);
         let mut fichas = div().flex().flex_wrap().gap(px(6.0));
@@ -701,7 +734,10 @@ impl Casca {
             if c.perfil.imagem.exists() {
                 trf!("{nome} · mandada a quem abre o seu perfil", nome = nome)
             } else {
-                trf!("{nome} sumiu do disco; ninguém vê imagem até você escolher outra", nome = nome)
+                trf!(
+                    "{nome} sumiu do disco; ninguém vê imagem até você escolher outra",
+                    nome = nome
+                )
             }
         } else {
             tr!("Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB").to_owned()
@@ -744,8 +780,15 @@ impl Casca {
         let intervalo = self.slsk.intervalo_desejos;
         let sub_w = match (n, intervalo) {
             (0, _) => tr!("Vazia. Guarde uma busca com a estrela para ela rodar sozinha").to_owned(),
-            (_, 0) => trf!("{a0}; o intervalo chega do servidor ao conectar", a0 = plural(n, tr!("item"), tr!("itens"))),
-            _ => trf!("{a0}, um buscado a cada {intervalo} min", a0 = plural(n, tr!("item"), tr!("itens")), intervalo = intervalo),
+            (_, 0) => trf!(
+                "{a0}; o intervalo chega do servidor ao conectar",
+                a0 = plural(n, tr!("item"), tr!("itens"))
+            ),
+            _ => trf!(
+                "{a0}, um buscado a cada {intervalo} min",
+                a0 = plural(n, tr!("item"), tr!("itens")),
+                intervalo = intervalo
+            ),
         };
         let abrir = self.botao(
             "cfg_slsk_wish",
@@ -1073,7 +1116,11 @@ impl Casca {
             let tirar = self.mini_botao(
                 ("cfg_slsk_desbloq", i),
                 "x",
-                if banido { tr!("Desbanir") } else { tr!("Deixar de ignorar") },
+                if banido {
+                    tr!("Desbanir")
+                } else {
+                    tr!("Deixar de ignorar")
+                },
                 false,
                 v,
                 cx,

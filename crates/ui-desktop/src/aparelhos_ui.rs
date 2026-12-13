@@ -170,7 +170,10 @@ impl Casca {
                 // um aparelho novo pedindo para parear: avisa onde quer que esteja (a primeira leitura
                 // só conta, não avisa)
                 let pendentes = |l: &[Aparelho]| -> Vec<String> {
-                    l.iter().filter(|x| x.estado == EstadoAparelho::Pendente).map(|x| x.id.clone()).collect()
+                    l.iter()
+                        .filter(|x| x.estado == EstadoAparelho::Pendente)
+                        .map(|x| x.id.clone())
+                        .collect()
                 };
                 if me.aparelhos.lido.is_some() && me.tela != Tela::Aparelhos {
                     let antes = pendentes(&me.aparelhos.lista);
@@ -178,7 +181,13 @@ impl Casca {
                         .iter()
                         .find(|x| x.estado == EstadoAparelho::Pendente && !antes.contains(&x.id))
                     {
-                        me.avisar(trf!("{a0} quer parear: abra Aparelhos (Ctrl D) para permitir", a0 = novo.nome), false);
+                        me.avisar(
+                            trf!(
+                                "{a0} quer parear: abra Aparelhos (Ctrl D) para permitir",
+                                a0 = novo.nome
+                            ),
+                            false,
+                        );
                     }
                 }
                 let a = &mut me.aparelhos;
@@ -187,7 +196,12 @@ impl Casca {
                 a.lista = lista;
                 a.andamento = andamento;
                 a.conectados = conectados;
-                a.convite = convite.map(|(link, codigo, vence, qr)| Convite { link, codigo, vence, qr });
+                a.convite = convite.map(|(link, codigo, vence, qr)| Convite {
+                    link,
+                    codigo,
+                    vence,
+                    qr,
+                });
                 a.opcoes = opcoes;
                 if me.aparelhos.sujo && me.tela == Tela::Aparelhos {
                     me.aparelhos_recarregar(cx);
@@ -257,18 +271,19 @@ impl Casca {
         let agora = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.as_secs() as i64);
-        let ap = |id: &str, nome: &str, tipo: &str, estado, perms: &[&str], visto: Option<i64>, sel: Selecao| Aparelho {
-            id: id.into(),
-            nome: nome.into(),
-            tipo: tipo.into(),
-            estado,
-            permissoes: perms.iter().map(|s| (*s).to_owned()).collect(),
-            criado: agora - 300,
-            visto,
-            caminho: "direto".into(),
-            selecao: sel.para_json(),
-            cursor: 0,
-        };
+        let ap =
+            |id: &str, nome: &str, tipo: &str, estado, perms: &[&str], visto: Option<i64>, sel: Selecao| Aparelho {
+                id: id.into(),
+                nome: nome.into(),
+                tipo: tipo.into(),
+                estado,
+                permissoes: perms.iter().map(|s| (*s).to_owned()).collect(),
+                criado: agora - 300,
+                visto,
+                caminho: "direto".into(),
+                selecao: sel.para_json(),
+                cursor: 0,
+            };
         let escolha = Selecao {
             tudo: false,
             artistas: vec![tr!("Portishead").into(), tr!("Massive Attack").into()],
@@ -280,20 +295,64 @@ impl Casca {
         let a = &mut self.aparelhos;
         a.demo = true;
         a.lista = vec![
-            ap("a", "Pixel 8 da sala", "android", EstadoAparelho::Pendente, &[], None, Selecao::default()),
-            ap("b", "Meu celular", "android", EstadoAparelho::Permitido, &["pedir", "controlar", "receber"], Some(agora - 20), escolha),
-            ap("c", "Notebook", "pc", EstadoAparelho::Permitido, &["receber"], Some(agora - 3 * 86_400), Selecao::default()),
-            ap("d", "Celular antigo", "android", EstadoAparelho::Revogado, &[], Some(agora - 40 * 86_400), Selecao::default()),
+            ap(
+                "a",
+                "Pixel 8 da sala",
+                "android",
+                EstadoAparelho::Pendente,
+                &[],
+                None,
+                Selecao::default(),
+            ),
+            ap(
+                "b",
+                "Meu celular",
+                "android",
+                EstadoAparelho::Permitido,
+                &["pedir", "controlar", "receber"],
+                Some(agora - 20),
+                escolha,
+            ),
+            ap(
+                "c",
+                "Notebook",
+                "pc",
+                EstadoAparelho::Permitido,
+                &["receber"],
+                Some(agora - 3 * 86_400),
+                Selecao::default(),
+            ),
+            ap(
+                "d",
+                "Celular antigo",
+                "android",
+                EstadoAparelho::Revogado,
+                &[],
+                Some(agora - 40 * 86_400),
+                Selecao::default(),
+            ),
         ];
         a.conectados = [("b".to_owned(), "direto")].into_iter().collect();
         a.andamento = [
             (
                 "b".to_owned(),
-                Andamento { escolhidos: 64, no_aparelho: 41, bytes_escolhidos: 9_800 * 1024 * 1024, fora_por_espaco: 3, fora_por_limpeza: 0 },
+                Andamento {
+                    escolhidos: 64,
+                    no_aparelho: 41,
+                    bytes_escolhidos: 9_800 * 1024 * 1024,
+                    fora_por_espaco: 3,
+                    fora_por_limpeza: 0,
+                },
             ),
             (
                 "c".to_owned(),
-                Andamento { escolhidos: 212, no_aparelho: 212, bytes_escolhidos: 31_200 * 1024 * 1024, fora_por_espaco: 0, fora_por_limpeza: 0 },
+                Andamento {
+                    escolhidos: 212,
+                    no_aparelho: 212,
+                    bytes_escolhidos: 31_200 * 1024 * 1024,
+                    fora_por_espaco: 0,
+                    fora_por_limpeza: 0,
+                },
             ),
         ]
         .into_iter()
@@ -306,11 +365,22 @@ impl Casca {
             vence: agora + 540,
         });
         a.opcoes = (
-            [tr!("Arctic Monkeys"), tr!("Björk"), tr!("Massive Attack"), tr!("Portishead"), tr!("Radiohead"), tr!("Legião Urbana"), tr!("Titãs")]
+            [
+                tr!("Arctic Monkeys"),
+                tr!("Björk"),
+                tr!("Massive Attack"),
+                tr!("Portishead"),
+                tr!("Radiohead"),
+                tr!("Legião Urbana"),
+                tr!("Titãs"),
+            ]
+            .iter()
+            .map(|s| (*s).to_owned())
+            .collect(),
+            [tr!("Domingo"), tr!("Para correr"), tr!("Favoritas")]
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect(),
-            [tr!("Domingo"), tr!("Para correr"), tr!("Favoritas")].iter().map(|s| (*s).to_owned()).collect(),
         );
         a.lido = Some(Instant::now());
     }
@@ -358,7 +428,10 @@ impl Casca {
                 self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
             }
             AcaoAparelhos::Revogar(id) => {
-                let aviso = trf!("{a0} revogado: a conexão caiu e nada mais passa", a0 = self.nome_do_aparelho(id));
+                let aviso = trf!(
+                    "{a0} revogado: a conexão caiu e nada mais passa",
+                    a0 = self.nome_do_aparelho(id)
+                );
                 self.mudar_aparelho(id, MudarAparelho::Revogar, Some(aviso), cx);
             }
             AcaoAparelhos::Esquecer(id) => {
@@ -366,7 +439,9 @@ impl Casca {
                 self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
             }
             AcaoAparelhos::Permissao(id, p, sim) => {
-                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else { return };
+                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
+                    return;
+                };
                 let mut ps: Vec<Permission> = sync::aparelhos::ler_permissoes(&ap.permissoes.join(","));
                 ps.retain(|x| x != p);
                 if *sim {
@@ -376,7 +451,9 @@ impl Casca {
             }
             AcaoAparelhos::VerRevogados => self.aparelhos.ver_revogados = !self.aparelhos.ver_revogados,
             AcaoAparelhos::Escolher(id) => {
-                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else { return };
+                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
+                    return;
+                };
                 self.listas.dialogo = Some(Dialogo::Escolha(EditorEscolha {
                     id: id.clone(),
                     nome: ap.nome.clone(),
@@ -399,7 +476,9 @@ impl Casca {
                 self.aparelhos_recarregar(cx);
             }
             outra => {
-                let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_mut() else { return };
+                let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_mut() else {
+                    return;
+                };
                 let s = &mut ed.s;
                 let alternar = |v: &mut Vec<String>, x: &str| {
                     if let Some(i) = v.iter().position(|y| y.eq_ignore_ascii_case(x)) {

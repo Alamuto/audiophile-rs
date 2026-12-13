@@ -45,7 +45,8 @@ mod testes {
 
     #[test]
     fn qr_do_convite() {
-        let link = "audiophile:parear?pc=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&c=123456&n=PC";
+        let link =
+            "audiophile:parear?pc=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&c=123456&n=PC";
         let m = matriz(link).unwrap();
         assert!(m.len() >= 21 && m.len() % 4 == 1, "lado de QR válido: {}", m.len());
         assert!(m.iter().all(|l| l.len() == m.len()));

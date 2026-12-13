@@ -596,18 +596,24 @@ impl Aparelho {
         ouvinte: Arc<dyn OuvinteSync>,
     ) -> Result<FimSync, ErroAparelho> {
         let cel = self.cel.clone();
-        let alheios: std::collections::HashMap<String, usize> = alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
+        let alheios: std::collections::HashMap<String, usize> =
+            alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
         RT.spawn(async move {
             let r = cel
-                .sincronizar_reconhecendo(std::path::Path::new(&pasta), confirmar_remocao, &alheios, &mut |p: &sync::recepcao::Progresso| {
-                    ouvinte.andamento(AndamentoSync {
-                        arquivos_feitos: p.arquivos_feitos,
-                        arquivos: p.arquivos,
-                        bytes_feitos: p.bytes_feitos,
-                        bytes: p.bytes,
-                        atual: p.atual.clone(),
-                    });
-                })
+                .sincronizar_reconhecendo(
+                    std::path::Path::new(&pasta),
+                    confirmar_remocao,
+                    &alheios,
+                    &mut |p: &sync::recepcao::Progresso| {
+                        ouvinte.andamento(AndamentoSync {
+                            arquivos_feitos: p.arquivos_feitos,
+                            arquivos: p.arquivos,
+                            bytes_feitos: p.bytes_feitos,
+                            bytes: p.bytes,
+                            atual: p.atual.clone(),
+                        });
+                    },
+                )
                 .await?;
             Ok(FimSync {
                 baixados: r.baixados as u64,
@@ -630,7 +636,9 @@ impl Aparelho {
     /// "direto", "relay" ou "" (sem conexão).
     pub async fn caminho(&self) -> String {
         let cel = self.cel.clone();
-        RT.spawn(async move { cel.caminho().await.to_owned() }).await.unwrap_or_default()
+        RT.spawn(async move { cel.caminho().await.to_owned() })
+            .await
+            .unwrap_or_default()
     }
 
     pub async fn fechar(&self) {
@@ -758,5 +766,8 @@ pub fn traduzir(pt: String) -> String {
 /// Os idiomas oferecidos: código, nome no próprio idioma e "1" se a tradução ainda está a revisar (R8.10).
 #[uniffi::export]
 pub fn idiomas() -> Vec<String> {
-    i18n::IDIOMAS.iter().map(|(k, n, _)| format!("{k}\t{n}\t{}", u8::from(i18n::a_revisar(k)))).collect()
+    i18n::IDIOMAS
+        .iter()
+        .map(|(k, n, _)| format!("{k}\t{n}\t{}", u8::from(i18n::a_revisar(k))))
+        .collect()
 }

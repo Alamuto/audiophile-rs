@@ -94,7 +94,11 @@ impl Alvo<'_> {
         match self.banco.migracao_feita(origem, area) {
             Ok(Some(m)) => {
                 let quando = jiff::Timestamp::from_second(m.quando)
-                    .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::system()).strftime("%d/%m/%Y %H:%M").to_string())
+                    .map(|t| {
+                        t.to_zoned_datetime(jiff::tz::TimeZone::system())
+                            .strftime("%d/%m/%Y %H:%M")
+                            .to_string()
+                    })
                     .unwrap_or_default();
                 self.rel.item(
                     origem,
@@ -320,7 +324,10 @@ fn gravar_ponto(dir: &Path, p: &Ponto) -> Res<()> {
 }
 
 fn gravar_relatorio(dir: &Path, r: &Relatorio) -> Res<()> {
-    std::fs::write(dir.join("relatorio.json"), serde_json::to_vec_pretty(r).unwrap_or_default())?;
+    std::fs::write(
+        dir.join("relatorio.json"),
+        serde_json::to_vec_pretty(r).unwrap_or_default(),
+    )?;
     std::fs::write(dir.join("relatorio.txt"), r.texto())?;
     Ok(())
 }
@@ -333,7 +340,14 @@ pub fn aplicar(locais: &Locais, o: &Origens) -> Res<Relatorio> {
     }
     let dir = novo_ponto(locais);
     let arquivos = copiar_perfil(locais, &dir)?;
-    gravar_ponto(&dir, &Ponto { quando: agora_s(), arquivos, externos: Vec::new() })?;
+    gravar_ponto(
+        &dir,
+        &Ponto {
+            quando: agora_s(),
+            arquivos,
+            externos: Vec::new(),
+        },
+    )?;
     let mut r = aplicar_em(locais, o, false)?;
     r.ponto = dir.display().to_string();
     gravar_relatorio(&dir, &r)?;
@@ -342,11 +356,22 @@ pub fn aplicar(locais: &Locais, o: &Origens) -> Res<Relatorio> {
 
 /// R8.6: a troca fora do perfil (conta do Soulseek, iniciar com o Windows, "Abrir com"), com ponto de
 /// volta próprio. `exe` é o `audiophile-desktop.exe` que fica no lugar dos antigos.
-pub fn trocar(locais: &Locais, o: &Origens, exe: &Path, reg: &mut dyn troca::Registro, simular: bool) -> Res<Relatorio> {
+pub fn trocar(
+    locais: &Locais,
+    o: &Origens,
+    exe: &Path,
+    reg: &mut dyn troca::Registro,
+    simular: bool,
+) -> Res<Relatorio> {
     let mut cfg = Config::ler(&locais.config).unwrap_or_default();
     let cred = Credenciais::ler(&locais.credenciais());
     let tem_usuario = !cfg.soulseek.usuario.is_empty() && !cred.soulseek.senha.is_empty();
-    let mut r = Relatorio { quando: agora_s(), simulacao: simular, origens: descrever(o), ..Default::default() };
+    let mut r = Relatorio {
+        quando: agora_s(),
+        simulacao: simular,
+        origens: descrever(o),
+        ..Default::default()
+    };
     if simular {
         let mut c = cfg.soulseek.conectar_ao_iniciar;
         troca::trocar(o.nicotine.as_deref(), exe, reg, &mut c, tem_usuario, true, &mut r);
@@ -354,10 +379,22 @@ pub fn trocar(locais: &Locais, o: &Origens, exe: &Path, reg: &mut dyn troca::Reg
     }
     let dir = novo_ponto(locais);
     let arquivos = copiar_perfil(locais, &dir)?;
-    let mut ponto = Ponto { quando: agora_s(), arquivos, externos: Vec::new() };
+    let mut ponto = Ponto {
+        quando: agora_s(),
+        arquivos,
+        externos: Vec::new(),
+    };
     gravar_ponto(&dir, &ponto)?;
     let antes = cfg.soulseek.conectar_ao_iniciar;
-    let ext = troca::trocar(o.nicotine.as_deref(), exe, reg, &mut cfg.soulseek.conectar_ao_iniciar, tem_usuario, false, &mut r);
+    let ext = troca::trocar(
+        o.nicotine.as_deref(),
+        exe,
+        reg,
+        &mut cfg.soulseek.conectar_ao_iniciar,
+        tem_usuario,
+        false,
+        &mut r,
+    );
     if cfg.soulseek.conectar_ao_iniciar != antes {
         cfg.gravar(&locais.config)?;
     }
@@ -387,7 +424,11 @@ pub fn desfazer_com(locais: &Locais, ponto: Option<&Path>, reg: &mut dyn troca::
         .ok()
         .and_then(|b| serde_json::from_slice(&b).ok())
         .ok_or_else(|| ErroMigracao::SemPonto(dir.display().to_string()))?;
-    let ext: Vec<troca::Externo> = p.externos.iter().filter_map(|v| serde_json::from_value(v.clone()).ok()).collect();
+    let ext: Vec<troca::Externo> = p
+        .externos
+        .iter()
+        .filter_map(|v| serde_json::from_value(v.clone()).ok())
+        .collect();
     let falhas = troca::desfazer_externos(&ext, reg);
     for a in &p.arquivos {
         let original = PathBuf::from(&a.original);

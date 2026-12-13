@@ -138,9 +138,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     z.start_file("esteira/pedidos.json", op)?;
     z.write_all(sem_emails(&serde_json::to_string_pretty(&pedidos).unwrap_or_default()).as_bytes())?;
     z.start_file("esteira/curadoria.json", op)?;
-    z.write_all(
-        sem_emails(&serde_json::to_string_pretty(&motor.curadoria_ultima()).unwrap_or_default()).as_bytes(),
-    )?;
+    z.write_all(sem_emails(&serde_json::to_string_pretty(&motor.curadoria_ultima()).unwrap_or_default()).as_bytes())?;
     z.start_file("esteira/pc-acordado.json", op)?;
     let acordado = serde_json::json!({
         "manter_acordado": motor.config().esteira.manter_acordado,
@@ -189,8 +187,10 @@ mod testes {
     #[test]
     fn emails_nao_saem() {
         assert_eq!(
-            sem_emails("contato_musicbrainz = \"ana.b+x@exemplo.com.br\"
-fim."),
+            sem_emails(
+                "contato_musicbrainz = \"ana.b+x@exemplo.com.br\"
+fim."
+            ),
             "contato_musicbrainz = \"***@***\"
 fim."
         );

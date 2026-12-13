@@ -72,9 +72,14 @@ async fn cena(nome: &str) -> Cena {
 impl Cena {
     async fn aparelho(&self, nome: &str) -> Cliente {
         let chave = sync::ponto::chave(&self.dir.join(format!("{nome}.chave"))).unwrap();
-        Cliente::abrir(chave, Rede::Local, self.pc.endereco(), Some(&self.dir.join(format!("{nome}.fila.json"))))
-            .await
-            .unwrap()
+        Cliente::abrir(
+            chave,
+            Rede::Local,
+            self.pc.endereco(),
+            Some(&self.dir.join(format!("{nome}.fila.json"))),
+        )
+        .await
+        .unwrap()
     }
 
     async fn pareado(&self, nome: &str) -> Cliente {
@@ -105,8 +110,15 @@ async fn pareamento_pendente_permitir_e_eu() {
     assert_eq!(codigo(ap.chamar(Operacao::Eu).await), codigos::DESCONHECIDO);
     // código errado
     let mut errado = c.pc.convite();
-    errado.codigo = if errado.codigo == "000000" { "111111".into() } else { "000000".into() };
-    assert_eq!(codigo(ap.parear(&errado, "Pixel", "celular").await), codigos::CODIGO_ERRADO);
+    errado.codigo = if errado.codigo == "000000" {
+        "111111".into()
+    } else {
+        "000000".into()
+    };
+    assert_eq!(
+        codigo(ap.parear(&errado, "Pixel", "celular").await),
+        codigos::CODIGO_ERRADO
+    );
     // certo: pendente e o PC é avisado
     let convite = c.pc.convite();
     let r = ap.parear(&convite, "  Pixel   9 ", "celular").await.unwrap();
@@ -115,7 +127,10 @@ async fn pareamento_pendente_permitir_e_eu() {
     assert!(matches!(&c.hub.avisos.lock().unwrap()[..], [Aviso::Pareou(a), ..] if a.nome == "Pixel 9"));
     // o código foi usado: outro aparelho com o mesmo código não entra
     let outro = c.aparelho("intruso").await;
-    assert_eq!(codigo(outro.parear(&convite, "x", "celular").await), codigos::CODIGO_ERRADO);
+    assert_eq!(
+        codigo(outro.parear(&convite, "x", "celular").await),
+        codigos::CODIGO_ERRADO
+    );
     // pendente só pode "eu"
     assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::NAO_APROVADO);
     let eu = ap.chamar(Operacao::Eu).await.unwrap();
@@ -123,7 +138,10 @@ async fn pareamento_pendente_permitir_e_eu() {
     // permitir vale na próxima chamada, sem reconectar
     assert!(c.pc.permitir(&ap.id()));
     assert_eq!(ap.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel 9");
-    assert_eq!(ap.chamar(Operacao::Eu).await.unwrap()["permissoes"], json!(["pedir", "controlar", "receber"]));
+    assert_eq!(
+        ap.chamar(Operacao::Eu).await.unwrap()["permissoes"],
+        json!(["pedir", "controlar", "receber"])
+    );
     let lista = c.pc.aparelhos();
     assert_eq!(lista.len(), 1);
     assert_eq!(lista[0].estado, EstadoAparelho::Permitido);
@@ -194,7 +212,12 @@ async fn fila_sem_rede_processa_uma_vez() {
     let ap = c.pareado("pixel").await;
     let ch = Chamada {
         fila: Some("fila-000000000001".into()),
-        feita: Some(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() as i64),
+        feita: Some(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs() as i64,
+        ),
         op: Operacao::Pedir {
             candidato: None,
             consulta: Some("Mezzanine".into()),
@@ -213,7 +236,9 @@ async fn fila_sem_rede_processa_uma_vez() {
     let cancelar = Chamada {
         fila: Some("fila-000000000002".into()),
         feita: ch.feita,
-        op: Operacao::Cancelar { id: "nao-existe".into() },
+        op: Operacao::Cancelar {
+            id: "nao-existe".into(),
+        },
     };
     assert_eq!(codigo(ap.chamar_inteira(&cancelar).await), codigos::NAO_ACHADO);
     assert_eq!(codigo(ap.chamar_inteira(&cancelar).await), codigos::NAO_ACHADO);
@@ -266,7 +291,10 @@ async fn fila_do_aparelho_sai_quando_o_canal_volta() {
     assert_eq!(entregues.len(), 2);
     assert!(entregues.iter().all(|e| e.resultado.is_ok()));
     assert!(ap.fila().is_empty());
-    assert!(Fila::abrir(Some(&arquivo)).itens().is_empty(), "o arquivo também esvaziou");
+    assert!(
+        Fila::abrir(Some(&arquivo)).itens().is_empty(),
+        "o arquivo também esvaziou"
+    );
     ap.fechar().await;
     c.fim().await;
 }
@@ -278,11 +306,19 @@ async fn fila_guarda_quando_o_pc_nao_responde() {
     // um PC que não existe (porta fechada)
     let pc = sync::SecretKey::generate().public();
     let endereco = sync::EndpointAddr::new(pc).with_ip_addr("127.0.0.1:9".parse().unwrap());
-    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, endereco, Some(&dir.join("fila.json")))
+    let ap = Cliente::abrir(
+        sync::SecretKey::generate(),
+        Rede::Local,
+        endereco,
+        Some(&dir.join("fila.json")),
+    )
+    .await
+    .unwrap()
+    .com_espera(std::time::Duration::from_secs(2));
+    let r = ap
+        .chamar_ou_enfileirar(Operacao::Cancelar { id: "p1".into() })
         .await
-        .unwrap()
-        .com_espera(std::time::Duration::from_secs(2));
-    let r = ap.chamar_ou_enfileirar(Operacao::Cancelar { id: "p1".into() }).await.unwrap();
+        .unwrap();
     assert!(r.is_err(), "ficou na fila");
     let e = ap.chamar_ou_enfileirar(Operacao::Estado).await.unwrap_err();
     assert_eq!(e.codigo, codigos::INDISPONIVEL);
@@ -295,8 +331,10 @@ async fn fila_guarda_quando_o_pc_nao_responde() {
 async fn eventos_com_retomada() {
     let c = cena("eventos").await;
     let ap = c.pareado("pixel").await;
-    let s1 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "baixando"}));
-    let s2 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "verificando"}));
+    let s1 =
+        c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "baixando"}));
+    let s2 =
+        c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "verificando"}));
     // retoma depois de s1: recebe só s2, e depois um novo publicado com o fluxo aberto
     let pc = &c.pc;
     let mut vistos = Vec::new();
@@ -356,9 +394,16 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     let enderecos: Vec<std::net::SocketAddr> = c.pc.endereco().ip_addrs().copied().collect();
     assert!(Celular::pareado(&dir).is_none());
     // link estragado
-    let e = Celular::parear(&dir, Rede::Local, "audiophile:parear?x=1", "Pixel", "celular", enderecos.clone())
-        .await
-        .unwrap_err();
+    let e = Celular::parear(
+        &dir,
+        Rede::Local,
+        "audiophile:parear?x=1",
+        "Pixel",
+        "celular",
+        enderecos.clone(),
+    )
+    .await
+    .unwrap_err();
     assert_eq!(e.codigo, codigos::PEDIDO_INVALIDO);
     let (cel, r) = Celular::parear(&dir, Rede::Local, &c.pc.convite().link(), "Pixel", "celular", enderecos)
         .await
@@ -380,10 +425,13 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     };
     let mut vistos = Vec::new();
     let (ultimo, s1) = tokio::join!(
-        cel.eventos(|_| {}, |e| {
-            vistos.push(e.seq);
-            false
-        }),
+        cel.eventos(
+            |_| {},
+            |e| {
+                vistos.push(e.seq);
+                false
+            }
+        ),
         publicador
     );
     let ultimo = ultimo.unwrap();
@@ -392,13 +440,17 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     assert_eq!(Celular::pareado(&dir).unwrap().cursor, s1);
     cel.fechar().await;
     // na volta, só o que veio depois
-    let s2 = c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "pronto"}));
+    let s2 =
+        c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "pronto"}));
     let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
     let mut vistos = Vec::new();
-    cel.eventos(|_| {}, |e| {
-        vistos.push(e.seq);
-        false
-    })
+    cel.eventos(
+        |_| {},
+        |e| {
+            vistos.push(e.seq);
+            false
+        },
+    )
     .await
     .unwrap();
     assert_eq!(vistos, vec![s2]);

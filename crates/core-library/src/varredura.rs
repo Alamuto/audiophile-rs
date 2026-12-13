@@ -250,9 +250,21 @@ fn arvore(
             // mexida nas últimas 24 h (ou sem data): lista de novo na próxima. No Android um arquivo que
             // o sistema ainda não indexou não aparece para o app, e a data da pasta não muda quando ele passa a
             // aparecer; um dia depois não sobra nada por indexar. Também cobre o FAT (hora de 2 em 2 s).
-            modificado_ns: if data == 0 || agora_ns - data < RELER_PASTAS_RECENTES_NS { 0 } else { data },
-            arquivos: arquivos.iter().filter_map(|a| a.file_name()).map(|n| n.to_string_lossy().into_owned()).collect(),
-            subpastas: pastas.iter().filter_map(|a| a.file_name()).map(|n| n.to_string_lossy().into_owned()).collect(),
+            modificado_ns: if data == 0 || agora_ns - data < RELER_PASTAS_RECENTES_NS {
+                0
+            } else {
+                data
+            },
+            arquivos: arquivos
+                .iter()
+                .filter_map(|a| a.file_name())
+                .map(|n| n.to_string_lossy().into_owned())
+                .collect(),
+            subpastas: pastas
+                .iter()
+                .filter_map(|a| a.file_name())
+                .map(|n| n.to_string_lossy().into_owned())
+                .collect(),
         });
         Ok((arquivos, pastas, lembrar))
     };
@@ -268,10 +280,7 @@ fn arvore(
                     .chunks(pedaco)
                     .map(|c| s.spawn(move || c.iter().map(|d| ler(d)).collect::<Vec<_>>()))
                     .collect();
-                tarefas
-                    .into_iter()
-                    .flat_map(|t| t.join().unwrap_or_default())
-                    .collect()
+                tarefas.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
             })
         };
         let mut proximo = Vec::new();
@@ -305,10 +314,7 @@ fn metadados_em_paralelo(caminhos: &[PathBuf]) -> Vec<Option<std::fs::Metadata>>
             .chunks(pedaco)
             .map(|c| s.spawn(move || c.iter().map(|p| std::fs::symlink_metadata(p).ok()).collect::<Vec<_>>()))
             .collect();
-        tarefas
-            .into_iter()
-            .flat_map(|t| t.join().unwrap_or_default())
-            .collect()
+        tarefas.into_iter().flat_map(|t| t.join().unwrap_or_default()).collect()
     })
 }
 

@@ -238,7 +238,9 @@ mod testes {
     #[test]
     fn apagado_pelo_usuario_sai_na_hora_e_o_resto_espera() {
         let mut a = Amb::new("rem-usuario");
-        let faixas: Vec<PathBuf> = (1..=2).map(|n| a.colecao.join("Art").join("Disco").join(format!("0{n}.flac"))).collect();
+        let faixas: Vec<PathBuf> = (1..=2)
+            .map(|n| a.colecao.join("Art").join("Disco").join(format!("0{n}.flac")))
+            .collect();
         std::fs::remove_dir_all(a.colecao.join("Art")).unwrap();
         std::fs::remove_dir_all(a.colecao.join("Fica")).unwrap();
         std::fs::create_dir_all(a.colecao.join("outra")).unwrap(); // a coleção continua acessível
@@ -251,7 +253,10 @@ mod testes {
         assert!(a.prontos.join("Fica").join("01.opus").exists());
         // a última coisa da coleção apagada pelo usuário: a pasta vazia não trava as faixas dele
         std::fs::remove_dir_all(a.colecao.join("outra")).unwrap();
-        assert!(a.rodar(false).removidos.is_empty(), "vazia e sem autorização: parece disco desligado");
+        assert!(
+            a.rodar(false).removidos.is_empty(),
+            "vazia e sem autorização: parece disco desligado"
+        );
         a.p.autorizar(&[a.colecao.join("Fica").join("01.flac")]);
         assert_eq!(a.rodar(false).removidos.len(), 1);
     }

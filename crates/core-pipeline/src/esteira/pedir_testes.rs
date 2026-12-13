@@ -651,9 +651,17 @@ fn buscas_esperando_comecam_logo() {
     for n in 2..=4 {
         a.passar(INTERVALO_MIN_S + 0.5);
         a.e.tique();
-        assert_eq!(a.rede.m().buscas.len(), n, "a {n}ª busca começou {INTERVALO_MIN_S} s depois");
+        assert_eq!(
+            a.rede.m().buscas.len(),
+            n,
+            "a {n}ª busca começou {INTERVALO_MIN_S} s depois"
+        );
     }
-    assert_eq!(a.rede.m().buscas, ["album 0", "album 1", "album 2", "album 3"], "na ordem dos pedidos");
+    assert_eq!(
+        a.rede.m().buscas,
+        ["album 0", "album 1", "album 2", "album 3"],
+        "na ordem dos pedidos"
+    );
     assert_eq!(ids.len(), 4);
 }
 
@@ -823,15 +831,26 @@ fn flac_falso_pede_versao_sem_perdas_e_troca_so_o_que_esta_ruim() {
     let f1 = d.join("01 - Soul With A Capital S.flac");
     let f2 = d.join("02 - Dirty Water.flac");
     let alvos = alvos_de_melhoria(&[f1.clone(), f2.clone()]);
-    assert!(matches!(&alvos[..], [AlvoMelhoria::Album(x)] if x.faixas.len() == 2), "{alvos:?}");
+    assert!(
+        matches!(&alvos[..], [AlvoMelhoria::Album(x)] if x.faixas.len() == 2),
+        "{alvos:?}"
+    );
     let alvos = alvos_de_melhoria(std::slice::from_ref(&f2));
-    let [AlvoMelhoria::Faixa(f)] = &alvos[..] else { panic!("{alvos:?}") };
-    assert_eq!((f.titulo.as_str(), f.artista_faixa.as_str()), ("Dirty Water", "Tower Of Power"));
+    let [AlvoMelhoria::Faixa(f)] = &alvos[..] else {
+        panic!("{alvos:?}")
+    };
+    assert_eq!(
+        (f.titulo.as_str(), f.artista_faixa.as_str()),
+        ("Dirty Water", "Tower Of Power")
+    );
     let p = a.e.melhorar_com_perdas(&alvos[0], "teste", false).unwrap();
     assert_eq!(p.consulta.as_deref(), Some("Tower Of Power Dirty Water"));
     let q = a.p(&p.id);
     let s = std::path::MAIN_SEPARATOR;
-    assert_eq!(q.laudo["substitui_arquivos"], json!([format!("Tower Of Power{s}(1993) T.O.P{s}02 - Dirty Water.flac")]));
+    assert_eq!(
+        q.laudo["substitui_arquivos"],
+        json!([format!("Tower Of Power{s}(1993) T.O.P{s}02 - Dirty Water.flac")])
+    );
     assert_eq!(q.laudo["qualidade_atual"], json!([false, 0, 0]));
     a.fim_da_busca();
     assert!(

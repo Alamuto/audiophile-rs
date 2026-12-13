@@ -23,8 +23,8 @@ use crate::verificar;
 
 mod pedir;
 pub use pedir::{
-    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado,
-    titulo_de_busca,
+    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta,
+    alvos_de_melhoria, faixa_do_arquivo, nome_baixado, titulo_de_busca,
 };
 
 /// O relógio da esteira, em segundos Unix (os testes trocam).
@@ -1130,7 +1130,11 @@ impl Esteira {
             .map(|v| v.iter().filter_map(Value::as_str).map(|f| colecao.join(f)).collect())
             .unwrap_or_default();
         let agora = jiff::Timestamp::now();
-        let saindo = if faixas.is_empty() { audio_em(&antigo) } else { faixas.clone() };
+        let saindo = if faixas.is_empty() {
+            audio_em(&antigo)
+        } else {
+            faixas.clone()
+        };
         let r = if !faixas.is_empty() && crate::substituir::outro_audio(&antigo, &faixas) {
             let nome = laudo
                 .get("substitui_nome")

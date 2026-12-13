@@ -15,7 +15,10 @@ pub fn feed(c: &Colecao, genero: Option<&str>, semente: u64, n: usize, pular: &H
         .iter()
         .enumerate()
         .filter(|(_, f)| !pular.contains(&f.id) && f.duracao_ms >= 45_000)
-        .filter(|(_, f)| g.as_ref().is_none_or(|g| f.generos.iter().any(|x| x.to_lowercase() == *g)))
+        .filter(|(_, f)| {
+            g.as_ref()
+                .is_none_or(|g| f.generos.iter().any(|x| x.to_lowercase() == *g))
+        })
         .map(|(i, f)| {
             // menos tocadas antes: o peso cresce com as vezes; o sorteio desempata dentro da mesma faixa de peso
             let peso = u64::from(f.tocada_vezes.min(20)) << 40;
@@ -78,7 +81,12 @@ mod tests {
     #[test]
     fn um_por_album_menos_ouvidas_antes_e_filtra_genero() {
         let c = Colecao::montar(
-            vec![l(1, "X", "Rock", 9), l(2, "X", "Rock", 0), l(3, "Y", "Jazz", 0), l(4, "Z", "Rock", 5)],
+            vec![
+                l(1, "X", "Rock", 9),
+                l(2, "X", "Rock", 0),
+                l(3, "Y", "Jazz", 0),
+                l(4, "Z", "Rock", 5),
+            ],
             SEPARADORES_PADRAO,
             &[],
             &[],

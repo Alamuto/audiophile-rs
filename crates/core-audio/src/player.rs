@@ -104,11 +104,18 @@ impl Etapa {
         match self {
             Etapa::Fonte { taxa, bits, canais } => {
                 let b = bits.map(|b| i18n::trf!("{b} bits", b = b) + " ").unwrap_or_default();
-                i18n::trf!("arquivo {b}{k} kHz, {canais} canais", b = b, k = khz(*taxa), canais = canais)
+                i18n::trf!(
+                    "arquivo {b}{k} kHz, {canais} canais",
+                    b = b,
+                    k = khz(*taxa),
+                    canais = canais
+                )
             }
             Etapa::ReplayGain { db } => format!("ReplayGain {db:+.1} dB").replace('.', ","),
             Etapa::Canais { de, para } => i18n::trf!("canais {de} → {para}", de = de, para = para),
-            Etapa::Reamostragem { de, para } => i18n::trf!("reamostragem {de} → {para} kHz", de = khz(*de), para = khz(*para)),
+            Etapa::Reamostragem { de, para } => {
+                i18n::trf!("reamostragem {de} → {para} kHz", de = khz(*de), para = khz(*para))
+            }
             Etapa::Crossfade { segundos } => format!("crossfade {segundos:.1} s").replace('.', ","),
             Etapa::Equalizador => i18n::tr!("equalizador").into(),
             Etapa::Volume { porcento } => i18n::trf!("volume {porcento}%", porcento = porcento),

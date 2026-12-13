@@ -28,8 +28,7 @@ use crate::aparelhos::{Aparelho, EstadoAparelho, PERMISSOES_PADRAO, escrever_per
 use crate::pareamento::{Convite, Pareamento, Recusa, limpar_nome};
 use crate::ponto::{self, Rede};
 use crate::protocolo::{
-    ALPN, Acesso, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, VERSAO, codigos,
-    id_valido,
+    ALPN, Acesso, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, VERSAO, codigos, id_valido,
 };
 use crate::quadro;
 
@@ -64,8 +63,14 @@ pub trait Hub: Send + Sync + 'static {
 pub enum Aviso {
     /// Um aparelho pareou e espera "Permitir".
     Pareou(Aparelho),
-    Conectou { id: String, nome: String, caminho: String },
-    Desconectou { id: String },
+    Conectou {
+        id: String,
+        nome: String,
+        caminho: String,
+    },
+    Desconectou {
+        id: String,
+    },
 }
 
 /// Onde o servidor guarda as coisas dele.
@@ -106,14 +111,23 @@ fn interno(e: impl std::fmt::Display) -> ErroRemoto {
 
 impl Nucleo {
     fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
-        Ok(self.banco.lock().unwrap().aparelho(id).map_err(interno)?.map(Aparelho::from))
+        Ok(self
+            .banco
+            .lock()
+            .unwrap()
+            .aparelho(id)
+            .map_err(interno)?
+            .map(Aparelho::from))
     }
 
     fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
         let agora = Instant::now();
         let mut m = self.ritmo.lock().unwrap();
         let q = m.entry(id.to_string()).or_default();
-        while q.front().is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(60)) {
+        while q
+            .front()
+            .is_some_and(|t| agora.duration_since(*t) > Duration::from_secs(60))
+        {
             q.pop_front();
         }
         if q.len() >= RITMO_POR_MINUTO {
@@ -168,9 +182,7 @@ impl Nucleo {
             .unwrap()
             .aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes)
             .map_err(interno)?;
-        let a = self
-            .aparelho(id)?
-            .ok_or_else(|| interno("o aparelho sumiu do banco"))?;
+        let a = self.aparelho(id)?.ok_or_else(|| interno("o aparelho sumiu do banco"))?;
         if estado == EstadoAparelho::Pendente {
             self.hub.aviso(Aviso::Pareou(a.clone()));
         }
@@ -220,9 +232,11 @@ impl Nucleo {
         let a = self.conferir(id, &c.op)?;
         if let Operacao::Eu = c.op {
             let a = a.ok_or_else(|| interno("eu sem aparelho"))?;
-            return Ok(json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
+            return Ok(
+                json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
                               "nome_pc": self.nome,
-                              "selecao": crate::selecao::Selecao::de(&a.selecao).para_json() }));
+                              "selecao": crate::selecao::Selecao::de(&a.selecao).para_json() }),
+            );
         }
         let a = a.ok_or_else(|| interno("sem aparelho"))?;
         if !matches!(c.op, Operacao::Manifesto | Operacao::Recebidos { .. }) {
@@ -309,7 +323,14 @@ impl Nucleo {
                 Ok(Ok(())) => {}
                 Ok(Err(_)) => return Ok(()),
                 Err(_) => {
-                    quadro::escrever(s, &EventoRemoto { seq: cursor, dados: json!({"tipo": "pulso"}) }).await?;
+                    quadro::escrever(
+                        s,
+                        &EventoRemoto {
+                            seq: cursor,
+                            dados: json!({"tipo": "pulso"}),
+                        },
+                    )
+                    .await?;
                 }
             }
         }
@@ -324,22 +345,31 @@ impl Nucleo {
             .await
             .map_err(|e| e.to_string())?;
         let Some((caminho, tamanho)) = achado else {
-            let r: Resposta = Err(ErroRemoto::novo(codigos::NAO_ACHADO, "arquivo fora do que vai para este aparelho")).into();
+            let r: Resposta = Err(ErroRemoto::novo(
+                codigos::NAO_ACHADO,
+                "arquivo fora do que vai para este aparelho",
+            ))
+            .into();
             quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
             return Ok(());
         };
         let mut f = tokio::fs::File::open(&caminho).await.map_err(|e| e.to_string())?;
         let real = f.metadata().await.map_err(|e| e.to_string())?.len();
         if real != tamanho || desde > real {
-            let r: Resposta =
-                Err(ErroRemoto::novo(codigos::CONFLITO, "o arquivo mudou no PC; peça o manifesto de novo")).into();
+            let r: Resposta = Err(ErroRemoto::novo(
+                codigos::CONFLITO,
+                "o arquivo mudou no PC; peça o manifesto de novo",
+            ))
+            .into();
             quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
             return Ok(());
         }
         let r: Resposta = Ok(json!({ "tamanho": real })).into();
         quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
         use tokio::io::AsyncSeekExt;
-        f.seek(std::io::SeekFrom::Start(desde)).await.map_err(|e| e.to_string())?;
+        f.seek(std::io::SeekFrom::Start(desde))
+            .await
+            .map_err(|e| e.to_string())?;
         let mut buf = vec![0u8; BLOCO];
         loop {
             let n = f.read(&mut buf).await.map_err(|e| e.to_string())?;
@@ -413,13 +443,18 @@ impl ProtocolHandler for Protocolo {
             // revogado: a conexão fica, mas toda chamada recebe `revoked` (o aparelho mostra o motivo)
             if a.estado != EstadoAparelho::Revogado {
                 n.hub.aviso(Aviso::Conectou {
-                id: id.clone(),
-                nome: a.nome.clone(),
-                caminho: caminho.into(),
+                    id: id.clone(),
+                    nome: a.nome.clone(),
+                    caminho: caminho.into(),
                 });
             }
         }
-        n.conexoes.lock().unwrap().entry(id.clone()).or_default().push(conn.clone());
+        n.conexoes
+            .lock()
+            .unwrap()
+            .entry(id.clone())
+            .or_default()
+            .push(conn.clone());
         while let Ok((s, r)) = conn.accept_bi().await {
             tokio::spawn(n.clone().fluxo(id.clone(), s, r));
         }
@@ -536,12 +571,23 @@ impl Servidor {
     }
 
     pub fn permitir(&self, id: &str) -> bool {
-        self.n.banco.lock().unwrap().aparelho_estado(id, "permitido").unwrap_or(false)
+        self.n
+            .banco
+            .lock()
+            .unwrap()
+            .aparelho_estado(id, "permitido")
+            .unwrap_or(false)
     }
 
     /// Revoga e derruba as conexões abertas dele.
     pub fn revogar(&self, id: &str) -> bool {
-        let ok = self.n.banco.lock().unwrap().aparelho_estado(id, "revogado").unwrap_or(false);
+        let ok = self
+            .n
+            .banco
+            .lock()
+            .unwrap()
+            .aparelho_estado(id, "revogado")
+            .unwrap_or(false);
         if let Some(v) = self.n.conexoes.lock().unwrap().remove(id) {
             for c in v {
                 c.close(1u32.into(), b"revogado");

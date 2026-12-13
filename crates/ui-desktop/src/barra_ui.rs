@@ -86,7 +86,11 @@ impl Casca {
             AcaoBarra::Mais => self.menu_mais(window),
             AcaoBarra::Compartilhar => {
                 let Some(a) = self.atual.clone() else { return };
-                let texto = if a.artistas.is_empty() { a.titulo.clone() } else { format!("{} — {}", a.titulo, a.artistas) };
+                let texto = if a.artistas.is_empty() {
+                    a.titulo.clone()
+                } else {
+                    format!("{} — {}", a.titulo, a.artistas)
+                };
                 cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(texto));
                 self.avisar(tr!("Copiado: cole onde quiser compartilhar"), false);
             }
@@ -132,41 +136,106 @@ impl Casca {
         let fi = self.indice_atual();
         let caminho = a.caminho.clone();
         let (_, amada) = self.avaliacao_de(&caminho);
-        let salva = self.id_salvos().is_some_and(|_| self.descobrir_salvas.contains(&caminho));
+        let salva = self
+            .id_salvos()
+            .is_some_and(|_| self.descobrir_salvas.contains(&caminho));
         let oculta = self.oculta(&caminho);
-        let texto = if a.artistas.is_empty() { a.titulo.clone() } else { format!("{} — {}", a.titulo, a.artistas) };
+        let texto = if a.artistas.is_empty() {
+            a.titulo.clone()
+        } else {
+            format!("{} — {}", a.titulo, a.artistas)
+        };
         let mut itens = vec![
             ItemSuspenso::novo(
                 if amada { "heart-fill" } else { "heart" },
                 if amada { tr!("Tirar do Amei") } else { tr!("Amar") },
-                Acao::Lista(crate::listas::AcaoLista::Amar { caminhos: vec![caminho.clone()], amada: !amada }),
+                Acao::Lista(crate::listas::AcaoLista::Amar {
+                    caminhos: vec![caminho.clone()],
+                    amada: !amada,
+                }),
             ),
-            ItemSuspenso::novo("list-plus", tr!("Adicionar à playlist"), Acao::Barra(AcaoBarra::Playlist)),
+            ItemSuspenso::novo(
+                "list-plus",
+                tr!("Adicionar à playlist"),
+                Acao::Barra(AcaoBarra::Playlist),
+            ),
         ];
         if let Some(fi) = fi {
-            itens.push(ItemSuspenso::novo(if salva { "bookmark-check" } else { "bookmark" }, if salva { tr!("Salva em Salvos") } else { tr!("Salvar") }, Acao::Pagina(AcaoPagina::Salvar(vec![fi]))));
+            itens.push(ItemSuspenso::novo(
+                if salva { "bookmark-check" } else { "bookmark" },
+                if salva { tr!("Salva em Salvos") } else { tr!("Salvar") },
+                Acao::Pagina(AcaoPagina::Salvar(vec![fi])),
+            ));
         }
-        itens.push(ItemSuspenso::novo("list-start", tr!("Tocar a seguir"), Acao::TocarEmSeguida(vec![a.id])));
-        itens.push(ItemSuspenso::novo("list-end", tr!("Adicionar à fila"), Acao::AdicionarAFila(vec![a.id])));
-        itens.push(ItemSuspenso::novo("smartphone", tr!("Mandar para o celular"), Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()]))));
-        itens.push(ItemSuspenso::novo("radio-tower", if radio { tr!("Desligar a rádio") } else { tr!("Começar rádio") }, Acao::Barra(AcaoBarra::Radio)));
+        itens.push(ItemSuspenso::novo(
+            "list-start",
+            tr!("Tocar a seguir"),
+            Acao::TocarEmSeguida(vec![a.id]),
+        ));
+        itens.push(ItemSuspenso::novo(
+            "list-end",
+            tr!("Adicionar à fila"),
+            Acao::AdicionarAFila(vec![a.id]),
+        ));
+        itens.push(ItemSuspenso::novo(
+            "smartphone",
+            tr!("Mandar para o celular"),
+            Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()])),
+        ));
+        itens.push(ItemSuspenso::novo(
+            "radio-tower",
+            if radio {
+                tr!("Desligar a rádio")
+            } else {
+                tr!("Começar rádio")
+            },
+            Acao::Barra(AcaoBarra::Radio),
+        ));
         if radio {
-            itens.push(ItemSuspenso::novo("thumbs-down", tr!("Não curti (pular e evitar)"), Acao::Barra(AcaoBarra::NaoCurti)));
+            itens.push(ItemSuspenso::novo(
+                "thumbs-down",
+                tr!("Não curti (pular e evitar)"),
+                Acao::Barra(AcaoBarra::NaoCurti),
+            ));
         }
         itens.push(ItemSuspenso::novo("timer", self.rotulo_dormir(), Acao::MenuDormir));
-        itens.push(ItemSuspenso::novo(if oculta { "eye" } else { "eye-off" }, if oculta { tr!("Mostrar a faixa de novo") } else { tr!("Ocultar faixa") }, Acao::Pagina(AcaoPagina::Ocultar(caminho.clone()))));
+        itens.push(ItemSuspenso::novo(
+            if oculta { "eye" } else { "eye-off" },
+            if oculta {
+                tr!("Mostrar a faixa de novo")
+            } else {
+                tr!("Ocultar faixa")
+            },
+            Acao::Pagina(AcaoPagina::Ocultar(caminho.clone())),
+        ));
         itens.push(ItemSuspenso::novo("share-2", tr!("Compartilhar"), Acao::Copiar(texto)));
-        itens.push(ItemSuspenso::novo("disc-3", tr!("Ir para o álbum"), Acao::AbrirAlbumDaFaixa(a.id)));
+        itens.push(ItemSuspenso::novo(
+            "disc-3",
+            tr!("Ir para o álbum"),
+            Acao::AbrirAlbumDaFaixa(a.id),
+        ));
         itens.push(ItemSuspenso::novo(
             "user-round",
             tr!("Ir para o artista"),
             Acao::AbrirArtistaDoNome(de_delimitado(&a.artistas).into_iter().next().unwrap_or_default()),
         ));
         if let Some(fi) = fi {
-            itens.push(ItemSuspenso::novo("file-music", tr!("Créditos"), Acao::Pagina(AcaoPagina::AbrirFaixa(fi))));
+            itens.push(ItemSuspenso::novo(
+                "file-music",
+                tr!("Créditos"),
+                Acao::Pagina(AcaoPagina::AbrirFaixa(fi)),
+            ));
         }
-        itens.push(ItemSuspenso::novo("picture-in-picture-2", tr!("Miniplayer"), Acao::AlternarMini));
-        itens.push(ItemSuspenso::novo("folder-open", tr!("Mostrar na pasta"), Acao::MostrarNaPasta(caminho)));
+        itens.push(ItemSuspenso::novo(
+            "picture-in-picture-2",
+            tr!("Miniplayer"),
+            Acao::AlternarMini,
+        ));
+        itens.push(ItemSuspenso::novo(
+            "folder-open",
+            tr!("Mostrar na pasta"),
+            Acao::MostrarNaPasta(caminho),
+        ));
         let largura = 260.0;
         let (x, y) = self.perto_do_cursor(window, largura);
         self.abrir_suspenso(itens, x, y, largura);
@@ -191,7 +260,12 @@ impl Casca {
             .map_or(1, |d| d.as_nanos() as u64);
         let nome = trf!("Rádio de {a0}", a0 = a.titulo);
         let bloco = self.novo_bloco(nome.clone(), "radio");
-        let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };
+        let mut radio = Radio {
+            nome,
+            evitar: Evitar::default(),
+            semente,
+            bloco,
+        };
         radio.evitar.ids.insert(a.id);
         // tira o que vinha depois da atual (de trás para a frente, para os índices não mudarem)
         if let Some(p) = self.fila_pos {
@@ -232,7 +306,12 @@ impl Casca {
         let nome = trf!("Rádio de {a0}", a0 = f.titulo_ou_arquivo());
         self.tocar_ids(&[f.id], 0, false);
         let bloco = self.novo_bloco(nome.clone(), "radio");
-        let mut radio = Radio { nome, evitar: Evitar::default(), semente, bloco };
+        let mut radio = Radio {
+            nome,
+            evitar: Evitar::default(),
+            semente,
+            bloco,
+        };
         radio.evitar.ids.insert(f.id);
         self.radio = Some(radio);
     }
@@ -270,9 +349,7 @@ impl Casca {
             let c2 = caminho.clone();
             let o = cx
                 .background_executor()
-                .spawn(async move {
-                    core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok()
-                })
+                .spawn(async move { core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok() })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
