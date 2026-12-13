@@ -230,7 +230,15 @@ async fn privadas_confirmadas_guardadas_e_ignoradas() {
     )
     .await;
     assert!(matches!(e, Evento::Config(c) if c.conversas.abertas == ["ana"]));
-    assert!(fs.recebidas("bia").iter().any(|m| m == "MessageAcked"));
+    // a confirmação vai ao servidor em paralelo ao evento: espera ela chegar
+    let t = std::time::Instant::now();
+    while !fs.recebidas("bia").iter().any(|m| m == "MessageAcked") {
+        assert!(
+            t.elapsed() < std::time::Duration::from_secs(10),
+            "MessageAcked não chegou ao servidor"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
     // nos dois históricos
     let l = slsk_client::conversa::ler(&Conversa::Privada("bia".into()).arquivo(&pasta_ana), 5);
     assert_eq!((l.len(), l[0].autor.as_str()), (1, "ana"));

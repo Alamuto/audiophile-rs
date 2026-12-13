@@ -157,7 +157,10 @@ impl Motor {
 
     pub fn remoto_desligar(&self) {
         let r = self.0.remoto.lock().unwrap().take();
-        if r.is_some() {
+        if let Some(r) = r {
+            // fecha já, mesmo que outra parte ainda segure uma cópia (o `Drop` só viria depois dela)
+            r.parar.store(true, Ordering::Relaxed);
+            r.rt.block_on(r.servidor.fechar());
             drop(r);
             self.avisar(Event::DevicesChanged);
         }

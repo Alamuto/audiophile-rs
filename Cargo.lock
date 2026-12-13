@@ -540,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "audio-bitperfect"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "symphonia",
  "symphonia-opus",
@@ -1257,7 +1257,7 @@ dependencies = [
 
 [[package]]
 name = "core-audio"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "core-model",
  "i18n",
@@ -1358,7 +1358,7 @@ dependencies = [
 
 [[package]]
 name = "core-library"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "blake3",
  "core-model",
@@ -1378,7 +1378,7 @@ dependencies = [
 
 [[package]]
 name = "core-meta"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "core-model",
  "i18n",
@@ -1393,11 +1393,11 @@ dependencies = [
 
 [[package]]
 name = "core-model"
-version = "1.0.5"
+version = "1.0.6"
 
 [[package]]
 name = "core-pipeline"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "base64 0.23.1",
  "core-audio",
@@ -1429,7 +1429,7 @@ dependencies = [
 
 [[package]]
 name = "core-store"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "rusqlite",
  "serde",
@@ -2005,7 +2005,7 @@ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
 
 [[package]]
 name = "engine"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "async-channel",
  "core-audio",
@@ -2940,7 +2940,7 @@ dependencies = [
 
 [[package]]
 name = "gpui-nowplaying"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "gpui-pre",
  "gpui-pre-platform",
@@ -3737,7 +3737,7 @@ dependencies = [
 
 [[package]]
 name = "i18n"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "fluent-bundle",
  "sys-locale",
@@ -4285,7 +4285,7 @@ dependencies = [
 
 [[package]]
 name = "iroh-transfer"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "blake3",
  "iroh",
@@ -4943,7 +4943,7 @@ dependencies = [
 
 [[package]]
 name = "mobile-ffi"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "blake3",
  "core-audio",
@@ -7849,7 +7849,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-busca"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "rpassword",
  "slsk-proto",
@@ -7857,7 +7857,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-client"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "async-channel",
  "core-model",
@@ -7876,7 +7876,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-login"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "rpassword",
  "slsk-proto",
@@ -7884,7 +7884,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-net"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "fastrand",
  "igd-next",
@@ -7896,7 +7896,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-proto"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "flate2",
  "md-5",
@@ -8328,7 +8328,7 @@ dependencies = [
 
 [[package]]
 name = "sync"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "blake3",
  "core-model",
@@ -9026,7 +9026,7 @@ dependencies = [
 
 [[package]]
 name = "ui-desktop"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "async-channel",
  "core-audio",
