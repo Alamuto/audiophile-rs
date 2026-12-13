@@ -142,6 +142,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   entradas abaixo. Zip sem caminhos desta máquina, abre num perfil de rascunho; a API do GitHub dá a v1.0.4
   como a mais nova. A consulta da 1.0.3 do PC deu 403 (limite de 60/h do IP estourado na hora; ver pendência
   do atualizador do PC acima).
+- **CI verde de novo (13/12):** o `ci` do GitHub falhava desde a R0 (114 de 122 execuções) e mandava e-mail a cada push: `cargo fmt` nunca rodado; o app do PC não compilava fora do Windows (stubs faltando); testes com caminhos do Windows rodando no Linux/macOS (agora só no Windows); teste de disco exigindo HD/SSD numa máquina virtual. O macOS achou um defeito real: o limite de envio do Soulseek só valia depois do "EnvioComecou" (corrida; o começo saía sem freio); agora vale desde o primeiro byte. Commits 5888b6d, d3e6c6c, eda1c20.
 - **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**
   - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
     segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos
