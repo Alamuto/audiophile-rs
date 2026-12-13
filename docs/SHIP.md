@@ -137,7 +137,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     escolher, ao contrário do que a tela promete. Agora vai com `auto` (baixa sozinho com candidato de
     confiança alta; sem um, pede a escolha) e com o "Aceita MP3" (campo novo `permitir_perdas` no pedido; um PC
     antigo ignora).
-- **Depois da 1.0.3 (12/12, commit 8138f90, ainda não publicado):**
+- **1.0.4 (13/12, publicada):** `Audiophile-1.0.4-windows-x64.zip` `e420d8f9…bd628f2`, `Audiophile-1.0.4.apk`
+  `07ffd0d7…ec9c3dd` (mesma chave, conferido com `apksigner`). Notas em `docs/NOTAS-1.0.4.md`. Entram as duas
+  entradas abaixo. Zip sem caminhos desta máquina, abre num perfil de rascunho; a API do GitHub dá a v1.0.4
+  como a mais nova. A consulta da 1.0.3 do PC deu 403 (limite de 60/h do IP estourado na hora; ver pendência
+  do atualizador do PC acima).
+- **Depois da 1.0.3 (12/12, commit 8138f90; publicado na 1.0.4):**
   - *PC travava com a esteira.* A varredura da coleção (ao abrir e a cada álbum que a esteira põe na coleção)
     segurava a conexão única do banco do motor até acabar; a tela (tocar, playlists), a esteira e o servidor dos
     aparelhos esperavam. Na coleção real (5.089 faixas) uma varredura sem mudanças leva ~6,7 s. Agora a
@@ -148,7 +153,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     degradê passa da borda; conferido nos pixels.
   - *Celular sem as músicas novas:* não é defeito: a escolha do celular no PC está "Nada" (Tudo desligado e
     nenhum artista/álbum/playlist). Quem muda é o usuário, em Aparelhos.
-- **Estresse da esteira e da biblioteca grande (12/12, ainda não publicado):**
+- **Estresse da esteira e da biblioteca grande (12/12; publicado na 1.0.4):**
   - *Esteira (ensaio de ponta a ponta, servidor Soulseek falso + celular simulado):* 8 pedidos de uma vez
     (prontos em ~49 s), o mesmo álbum pedido duas vezes (fica um pedido só: o segundo pedido apagava os
     arquivos do primeiro e acabava em erro), nomes difíceis (acentos, `<>:"/\|?*`, japonês) até o celular, faixa
