@@ -5,11 +5,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # o macOS fica em macos.yml, só à mão: a fila do GitHub às vezes não acha máquina, o job sai
+        # "cancelado" e reprova o CI (com e-mail) sem nada errado no código
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    # a fila do macOS do GitHub às vezes nem pega o job ("not acquired", falta de máquina): isso não é
-    # erro do código e não deve reprovar o CI nem mandar e-mail; o macOS segue rodando e aparecendo
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Linux libs
