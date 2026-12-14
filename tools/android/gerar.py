@@ -230,7 +230,7 @@ DRAWABLES = {
     "atalho_embaralhar": ("shuffle", True, "#17151A"),
     "atalho_amadas": ("heart-fill", True, "#17151A"),
     "atalho_pedir": ("download", True, "#17151A"),
-    "media3_notification_small_icon": ("audio-waveform", False, "#FFFFFF"),
+    # media3_notification_small_icon: o "a" do Monograma, feito à mão (não é um ícone Lucide)
     "w_tocar": ("play", False, "#17151A"),
     "w_pausar": ("pause", False, "#17151A"),
     "w_proxima": ("skip-forward", False, "#FFFFFF"),

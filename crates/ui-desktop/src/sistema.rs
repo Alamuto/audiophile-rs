@@ -146,11 +146,14 @@ pub fn registrar_identidade(icone_em: Option<&std::path::Path>) {
         let _ = SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(AUMID));
     }
     let Some(pasta) = icone_em else { return };
-    let icone = pasta.join("audiophile.png");
+    // o Monograma âmbar (o mesmo do .exe). Até a 1.0.8 era o disco violeta antigo em "audiophile.png",
+    // gravado uma vez e nunca trocado: nome novo, para o Windows não ficar com o antigo do cache
+    let _ = std::fs::remove_file(pasta.join("audiophile.png"));
+    let icone = pasta.join("audiophile-monograma.png");
     if !icone.exists() {
-        let lado = 256;
-        let px = desenhar_icone_cor(lado, [124, 92, 255]);
-        if let Some(img) = image::RgbaImage::from_raw(lado, lado, px) {
+        let img =
+            simbolo_do_app().map(|i| image::imageops::resize(&i, 256, 256, image::imageops::FilterType::Lanczos3));
+        if let Some(img) = img {
             let _ = std::fs::create_dir_all(pasta);
             if let Err(e) = img.save(&icone) {
                 tracing::warn!("ícone do app: {e}");

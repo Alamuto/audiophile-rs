@@ -96,6 +96,36 @@ struct Nucleo {
     conexoes: Mutex<HashMap<String, Vec<Connection>>>,
     eventos: watch::Sender<i64>,
     ritmo: Mutex<HashMap<String, VecDeque<Instant>>>,
+    /// O ponto iroh (para dizer ao aparelho os endereços diretos do PC).
+    ep: iroh::Endpoint,
+}
+
+/// Os endereços IP em que o PC atende agora, sem o de loopback. Vão no `eu`: a descoberta pública só
+/// publica o relay, e os diretos eram trocados pelo próprio relay; com ele limitando o PC, um celular na
+/// mesma rede ficava no relay o dia todo (14/12). Com estes, o celular disca direto.
+fn enderecos_diretos(ep: &iroh::Endpoint) -> Vec<String> {
+    let mut v: Vec<std::net::SocketAddr> = ep.addr().ip_addrs().copied().collect();
+    let porta = ep.bound_sockets().first().map(|s| s.port());
+    if let Some(p) = porta {
+        // as interfaces locais com a porta do iroh (o addr() pode ainda não ter as da rede local)
+        if let Ok(ifs) = local_ips() {
+            for ip in ifs {
+                v.push(std::net::SocketAddr::new(ip, p));
+            }
+        }
+    }
+    v.retain(|a| !a.ip().is_loopback() && !a.ip().is_unspecified());
+    v.sort();
+    v.dedup();
+    v.into_iter().map(|a| a.to_string()).collect()
+}
+
+/// Os IPs das interfaces desta máquina: um "connect" UDP (não manda nada) revela o IP de saída para a
+/// rede local; é o que importa para o celular na mesma rede.
+fn local_ips() -> std::io::Result<Vec<std::net::IpAddr>> {
+    let s = std::net::UdpSocket::bind("0.0.0.0:0")?;
+    s.connect("192.0.2.1:9")?;
+    Ok(vec![s.local_addr()?.ip()])
 }
 
 fn agora() -> i64 {
@@ -234,7 +264,7 @@ impl Nucleo {
             let a = a.ok_or_else(|| interno("eu sem aparelho"))?;
             return Ok(
                 json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
-                              "nome_pc": self.nome,
+                              "nome_pc": self.nome, "enderecos": enderecos_diretos(&self.ep),
                               "selecao": crate::selecao::Selecao::de(&a.selecao).para_json() }),
             );
         }
@@ -440,6 +470,24 @@ impl ProtocolHandler for Protocolo {
         if let Some(a) = &conhecido {
             let caminho = ponto::caminho(&conn);
             let _ = n.banco.lock().unwrap().aparelho_visto(&id, caminho);
+            // o diagnóstico do "ficou no relay": os caminhos agora e depois que o iroh tentou os diretos
+            tracing::info!(
+                "aparelhos: {} caminhos ao conectar: {}",
+                a.nome,
+                ponto::caminhos_texto(&conn)
+            );
+            {
+                let (c, nome) = (conn.clone(), a.nome.clone());
+                tokio::spawn(async move {
+                    tokio::time::sleep(std::time::Duration::from_secs(20)).await;
+                    if c.close_reason().is_none() {
+                        tracing::info!(
+                            "aparelhos: {nome} caminhos depois de 20 s: {}",
+                            ponto::caminhos_texto(&c)
+                        );
+                    }
+                });
+            }
             // revogado: a conexão fica, mas toda chamada recebe `revoked` (o aparelho mostra o motivo)
             if a.estado != EstadoAparelho::Revogado {
                 n.hub.aviso(Aviso::Conectou {
@@ -495,6 +543,7 @@ impl Servidor {
         let ultimo = banco.remoto_ultimo_evento().unwrap_or(0);
         let ep = ponto::abrir(chave, cfg.rede, vec![ALPN.to_vec()]).await?;
         let n = Arc::new(Nucleo {
+            ep: ep.clone(),
             banco: Mutex::new(banco),
             pareamento: Mutex::new(Pareamento::abrir(Some(&cfg.pareamento), agora())),
             hub,

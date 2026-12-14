@@ -398,3 +398,13 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - **Pedido parado em "Enviando ao celular".** Fora do caminho direto (outro roteador da casa, 4G), a rodada automática
   esperava o direto sem dizer nada. Agora um pedido feito pelo celular vai mesmo pelo relay (é um álbum), e a linha
   diz "Esperando a rede do PC" quando a rodada foi adiada.
+- **Celular no relay mesmo na mesma rede (14/12, roteadores em modo AP).** O PC pinga o celular (192.168.0.x), o
+  firewall libera o app, mas desde a reabertura das 12:20 nenhuma conexão foi direta. A descoberta do iroh publica
+  só o relay; os endereços diretos eram trocados pelo próprio relay, que estava limitando o PC ("rate-limiting this
+  endpoint"). Agora o PC manda os endereços diretos no `eu`, o celular guarda no `pc.json` e, se a conexão está no
+  relay, abre outra discando direto (no máximo uma tentativa por minuto). O PC também registra no log os caminhos de
+  cada conexão, ao conectar e 20 s depois. Sem isso, "O PC está montando a lista…" levava minutos (o manifesto
+  inteiro pelo relay).
+- **Ícone antigo.** A barra de status do celular (notificações do player e da sincronia) usava a onda sonora; agora
+  é o "a" do Monograma. As notificações do Windows usavam o disco violeta antigo, gravado uma vez em
+  `nucleo/audiophile.png`; agora `audiophile-monograma.png`, tirado do ícone do .exe.

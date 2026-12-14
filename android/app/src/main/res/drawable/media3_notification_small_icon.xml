@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- GERADO por tools/android/gerar.py (Lucide audio-waveform, ISC). Não edite à mão. -->
+<!-- Ícone pequeno das notificações e da barra de status (o media3 usa este nome; a sincronia também): o "a"
+     do Monograma âmbar (docs/marca/7-monograma.svg) em branco, que o Android pinta. Feito à mão, fora do
+     tools/android/gerar.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-        <path android:pathData="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:translateX="-6.5" android:translateY="-5.4" android:scaleX="1.4" android:scaleY="1.4">
+        <path android:pathData="M15.3 12.7a4.3 4.3 0 1 1 -8.6 0a4.3 4.3 0 1 1 8.6 0z"
+            android:strokeColor="#FFFFFF" android:strokeWidth="2.4" />
+        <path android:pathData="M15.4 8.3V15.5Q15.4 17.8 17.3 16.9L19.7 15.5"
+            android:strokeColor="#FFFFFF" android:strokeWidth="2.4"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
 </vector>

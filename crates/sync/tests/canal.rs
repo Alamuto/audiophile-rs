@@ -417,6 +417,19 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     assert!(c.pc.permitir(&id));
     let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
     assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");
+    // o "eu" traz os endereços diretos do PC; o celular guarda (a porta muda a cada vez que o PC abre)
+    let eu = cel.chamar(Operacao::Eu).await.unwrap();
+    let porta = c.pc.endereco().ip_addrs().next().unwrap().port();
+    let mandados: Vec<std::net::SocketAddr> = eu["enderecos"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e.as_str().unwrap().parse().unwrap())
+        .collect();
+    assert!(!mandados.is_empty() && mandados.iter().all(|a| a.port() == porta && !a.ip().is_loopback()));
+    assert_eq!(Celular::pareado(&dir).unwrap().enderecos, mandados);
+    // e a conexão segue (os endereços novos não derrubam nada)
+    assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");
     // sem cursor ainda: só os novos (publicado com o fluxo aberto)
     let pc = &c.pc;
     let publicador = async {

@@ -149,7 +149,7 @@ impl Fila {
 /// O aparelho conectado (ou tentando) a um PC.
 pub struct Cliente {
     ep: Endpoint,
-    pc: EndpointAddr,
+    pc: Mutex<EndpointAddr>,
     /// A conexão de agora. Trava curta (nunca atravessa um `await`): ler o caminho ou reaproveitar a
     /// conexão não espera uma tentativa de 30 s em andamento.
     conn: Mutex<Option<Connection>>,
@@ -160,6 +160,8 @@ pub struct Cliente {
     /// A rede mudou: a tentativa em andamento recomeça (a que começou com a rede cortada não ia achar).
     mudou: tokio::sync::Notify,
     fila: Mutex<Fila>,
+    /// A última tentativa de trocar uma conexão no relay por uma direta (no máximo uma por minuto).
+    tentou_direto: Mutex<Option<std::time::Instant>>,
     espera: Duration,
     espera_bytes: Duration,
 }
@@ -167,7 +169,7 @@ pub struct Cliente {
 impl std::fmt::Debug for Cliente {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Cliente")
-            .field("pc", &self.pc.id)
+            .field("pc", &self.pc.lock().unwrap().id)
             .finish_non_exhaustive()
     }
 }
@@ -186,12 +188,13 @@ impl Cliente {
         let ep = ponto::abrir(chave, rede, vec![]).await?;
         Ok(Self {
             ep,
-            pc,
+            pc: Mutex::new(pc),
             conn: Mutex::new(None),
             ligando: AMutex::new(()),
             falha: Mutex::new(None),
             mudou: tokio::sync::Notify::new(),
             fila: Mutex::new(Fila::abrir(fila)),
+            tentou_direto: Mutex::new(None),
             espera: ESPERA_CONEXAO,
             espera_bytes: ESPERA_BYTES,
         })
@@ -228,6 +231,55 @@ impl Cliente {
         self.ep.id().to_string()
     }
 
+    /// Os endereços diretos do PC (do `eu`): entram no endereço discado. Se a conexão de agora está no
+    /// relay e algum é novo, abre outra já com eles (a de agora fica para o que corre nela; as próximas
+    /// chamadas vão na nova). Devolve se mudou algo.
+    pub async fn usar_enderecos(&self, enderecos: &[std::net::SocketAddr]) -> bool {
+        let novo = {
+            let mut pc = self.pc.lock().unwrap();
+            let antes: std::collections::BTreeSet<_> = pc.ip_addrs().copied().collect();
+            let mut a = EndpointAddr::new(pc.id);
+            for u in pc.relay_urls() {
+                a = a.with_relay_url(u.clone());
+            }
+            for e in enderecos {
+                a = a.with_ip_addr(*e);
+            }
+            let depois: std::collections::BTreeSet<_> = a.ip_addrs().copied().collect();
+            if antes != depois {
+                *pc = a;
+            }
+            (antes != depois, pc.clone())
+        };
+        let (mudou, novo) = novo;
+        if let Some(c) = self.viva()
+            && ponto::caminho(&c) == "relay"
+            && novo.ip_addrs().next().is_some()
+        {
+            {
+                let mut t = self.tentou_direto.lock().unwrap();
+                if !mudou && t.is_some_and(|t| t.elapsed() < Duration::from_secs(60)) {
+                    return false;
+                }
+                *t = Some(std::time::Instant::now());
+            }
+            let _g = self.ligando.lock().await;
+            if let Ok(Ok(n)) = tokio::time::timeout(Duration::from_secs(8), self.ep.connect(novo, ALPN)).await {
+                // espera o iroh escolher o caminho; só troca se a nova saiu do relay
+                for _ in 0..10 {
+                    if ponto::caminho(&n) == "direto" {
+                        tracing::info!("caminho direto pelos endereços do PC");
+                        *self.conn.lock().unwrap() = Some(n);
+                        return true;
+                    }
+                    tokio::time::sleep(Duration::from_millis(300)).await;
+                }
+                n.close(0u32.into(), b"sem caminho direto");
+            }
+        }
+        mudou
+    }
+
     /// A conexão aberta (`true` se foi reaproveitada) ou uma nova.
     async fn conexao_de(&self, nova: bool) -> Result<(Connection, bool), ErroRemoto> {
         let antes = self.conn.lock().unwrap().clone();
@@ -251,7 +303,7 @@ impl Cliente {
         let r = loop {
             let mudou = self.mudou.notified();
             tokio::select! {
-                r = tokio::time::timeout(self.espera, self.ep.connect(self.pc.clone(), ALPN)) => break r
+                r = tokio::time::timeout(self.espera, self.ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
                     .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
                     .and_then(|r| r.map_err(sem_rede)),
                 // a rede mudou no meio: recomeça já, com o prazo inteiro

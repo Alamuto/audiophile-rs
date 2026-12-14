@@ -98,6 +98,25 @@ pub fn caminho(conn: &iroh::endpoint::Connection) -> &'static str {
     }
 }
 
+/// Os caminhos que o iroh conhece numa conexão, para o log: `*` o escolhido, e o RTT de cada. Serve para
+/// entender por que um aparelho na mesma rede ficou no relay (o endereço local nem apareceu, ou apareceu
+/// e não respondeu).
+pub fn caminhos_texto(conn: &iroh::endpoint::Connection) -> String {
+    let v: Vec<String> = conn
+        .paths()
+        .iter()
+        .map(|p| {
+            format!(
+                "{}{:?} {}ms",
+                if p.is_selected() { "*" } else { "" },
+                p.remote_addr(),
+                p.rtt().as_millis()
+            )
+        })
+        .collect();
+    if v.is_empty() { "nenhum".into() } else { v.join(", ") }
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;

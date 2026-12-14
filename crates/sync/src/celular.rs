@@ -129,7 +129,37 @@ impl Celular {
     }
 
     pub async fn chamar(&self, op: Operacao) -> Result<Value, ErroRemoto> {
-        self.cliente.chamar(op).await
+        let eu = matches!(op, Operacao::Eu);
+        let v = self.cliente.chamar(op).await?;
+        if eu {
+            self.guardar_enderecos(&v).await;
+        }
+        Ok(v)
+    }
+
+    /// Os endereços diretos que o PC mandou no `eu`: no cliente (disca direto) e no `pc.json` (vale na
+    /// próxima abertura, antes da primeira resposta).
+    async fn guardar_enderecos(&self, v: &Value) {
+        let Some(l) = v.get("enderecos").and_then(Value::as_array) else {
+            return;
+        };
+        let enderecos: Vec<SocketAddr> = l.iter().filter_map(|e| e.as_str()?.parse().ok()).collect();
+        if enderecos.is_empty() {
+            return;
+        }
+        let mudou_aqui = {
+            let mut pc = self.pc.lock().unwrap();
+            if pc.enderecos != enderecos {
+                pc.enderecos = enderecos.clone();
+                true
+            } else {
+                false
+            }
+        };
+        if mudou_aqui {
+            let _ = gravar_json(&self.dir.join(PC), &self.pc());
+        }
+        self.cliente.usar_enderecos(&enderecos).await;
     }
 
     /// Chama; sem rede, o que muda algo fica na fila (`Ok(Err(id))`).
