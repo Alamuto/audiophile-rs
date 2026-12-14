@@ -285,13 +285,35 @@ pub struct Janela {
 }
 
 impl Render for Janela {
-    fn render(&mut self, _w: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // cada uma em cache: o quadro do visualizador não refaz a casca nem o progresso
         let cheia = || StyleRefinement::default().size_full();
         let por_cima = || StyleRefinement::default().absolute().inset_0();
+        // As áreas da barra de título (arrastar, minimizar, maximizar, fechar) de novo aqui, embaixo da
+        // casca: o GPUI não copia as áreas de controle de uma vista reaproveitada do cache, e com a música
+        // tocando o visualizador redesenha a janela 60 vezes por segundo com a casca em cache. Sem isto o
+        // Windows não achava a barra de título nesses quadros e a janela não arrastava.
+        let barra_sistema = self.casca.read(cx).barra_sistema;
+        let controles = (!barra_sistema && !w.is_fullscreen()).then(|| {
+            use gpui_kit::WindowControlArea as A;
+            let alt = gpui_kit::component::TITLE_BAR_HEIGHT;
+            let botao = |id: &'static str, area: A| div().id(id).w(alt).h_full().flex_none().window_control_area(area);
+            div()
+                .absolute()
+                .top_0()
+                .left_0()
+                .right_0()
+                .h(alt)
+                .flex()
+                .child(div().flex_1().h_full().window_control_area(A::Drag))
+                .child(botao("jan_min", A::Min))
+                .child(botao("jan_max", A::Max))
+                .child(botao("jan_fechar", A::Close))
+        });
         div()
             .size_full()
             .relative()
+            .children(controles)
             .child(self.casca.clone().cached(cheia()))
             .child(self.prog.clone().cached(por_cima()))
             .child(self.vis.clone().cached(por_cima()))

@@ -2900,6 +2900,22 @@ t-8feeabc5 = لا توجد مقاطع قابلة للقراءة
 # tr: الألبوم خارج المجموعة
 t-1a1bc7a6 = الألبوم خارج المجموعة
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: مفتاح API غير صالح: تحقق منه في last.fm/api/accounts
+t-52a2e9b4 = مفتاح API غير صالح: تحقق منه في last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: أكّد البريد الإلكتروني لحسابك في MetaBrainz؛ حتى ذلك الحين تُحفظ الاستماعات هنا
+t-d4206e6c = أكّد البريد الإلكتروني لحسابك في MetaBrainz؛ حتى ذلك الحين تُحفظ الاستماعات هنا
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: أُلغي الوصول في Last.fm: سجّل الدخول مجددًا
+t-28c1e3da = أُلغي الوصول في Last.fm: سجّل الدخول مجددًا
+
+# pt: o token não vale mais: cole um novo
+# tr: لم يعد الرمز صالحًا: الصق رمزًا جديدًا
+t-bf1cda3d = لم يعد الرمز صالحًا: الصق رمزًا جديدًا
+
 # pt: Nada para desfazer
 # tr: لا شيء للتراجع عنه
 t-014be083 = لا شيء للتراجع عنه
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = باس أقل
 # pt: Migração
 # tr: الترحيل
 t-f90fe392 = الترحيل
+
+# pt: No máximo {n} filtros
+# tr: {n} مرشحات كحد أقصى
+t-cf514d49 = { $n } مرشحات كحد أقصى
 
 # pt: Nome do PC nos aparelhos
 # tr: اسم الكمبيوتر على الأجهزة
@@ -5905,6 +5925,10 @@ t-85585288 = الآن: { $nome_atual }
 # tr: الآن: {nome_atual} · يُستخدم عندما لا يكون للغلاف لون أو عندما يكون لون الغلاف معطّلًا
 t-68170255 = الآن: { $nome_atual } · يُستخدم عندما لا يكون للغلاف لون أو عندما يكون لون الغلاف معطّلًا
 
+# pt: Agudos
+# tr: الحادّ
+t-0b909272 = الحادّ
+
 # pt: Ainda não procurou nesta sessão
 # tr: لم يُبحث بعد في هذه الجلسة
 t-2c9de66c = لم يُبحث بعد في هذه الجلسة
@@ -6225,10 +6249,6 @@ t-92f23bd5 = مفصّل
 # tr: اكتشاف FLAC المزيف
 t-73d9ff24 = اكتشاف FLAC المزيف
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: عشرة نطاقات؛ اختر إعدادًا مسبقًا أو اضبط يدويًا
-t-f8c5b2b4 = عشرة نطاقات؛ اختر إعدادًا مسبقًا أو اضبط يدويًا
-
 # pt: Diagnóstico
 # tr: التشخيص
 t-aa72f032 = التشخيص
@@ -6325,9 +6345,21 @@ t-1140ff87 = اصنع سمتك
 # tr: الإغلاق إلى منطقة الإشعارات
 t-3b91c2d6 = الإغلاق إلى منطقة الإشعارات
 
+# pt: Filtro
+# tr: مرشح
+t-f7ca18fb = مرشح
+
+# pt: Filtro {n}
+# tr: مرشح {n}
+t-166c3c27 = مرشح { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: صور الفنانين ونبذاتهم
 t-13d826c2 = صور الفنانين ونبذاتهم
+
+# pt: Frequência
+# tr: التردد
+t-e2b67eee = التردد
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: يعمل حتى والتطبيق في الخلفية
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = تعمل حتى والتطبيق في الخلفية
 # tr: تعمل حتى والتطبيق في الخلفية · بعضها مستخدم بالفعل في برنامج آخر
 t-403a87a9 = تعمل حتى والتطبيق في الخلفية · بعضها مستخدم بالفعل في برنامج آخر
 
+# pt: Ganho
+# tr: الكسب
+t-cff2a01c = الكسب
+
 # pt: Grandes
 # tr: كبيرة
 t-23aca2c1 = كبيرة
@@ -6348,6 +6384,10 @@ t-23aca2c1 = كبيرة
 # pt: Gravar as estrelas nos arquivos
 # tr: كتابة النجوم في الملفات
 t-c2822f81 = كتابة النجوم في الملفات
+
+# pt: Graves
+# tr: الجهير
+t-dbf24173 = الجهير
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: يحفظ نقطة استرجاع ويجلب الاستخدام وقوائم التشغيل والطلبات والإعدادات. يعيد التطبيق التشغيل
@@ -6733,6 +6773,14 @@ t-17aae17b = الافتراضي
 # tr: لأشرطة المهام الفاتحة
 t-a4cb64ed = لأشرطة المهام الفاتحة
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: بارامتري: اسحب النقاط (التردد والكسب)؛ عجلة الفأرة على نقطة تغيّر قيمة Q لها؛ النقر المزدوج ينشئ مرشحًا
+t-43e01339 = بارامتري: اسحب النقاط (التردد والكسب)؛ عجلة الفأرة على نقطة تغيّر قيمة Q لها؛ النقر المزدوج ينشئ مرشحًا
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: بارامتري: اختر إعدادًا مسبقًا أو استورد من AutoEQ أو اسحب النقاط
+t-2efefd9c = بارامتري: اختر إعدادًا مسبقًا أو استورد من AutoEQ أو اسحب النقاط
+
 # pt: Passos
 # tr: الخطوات
 t-363c4ff2 = الخطوات
@@ -6773,10 +6821,6 @@ t-6d332ca9 = اطلب من خط المعالجة نسخة بلا فقد حقيق
 # tr: صغيرة
 t-42125457 = صغيرة
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: الملف البارامتري يعمل بدقة؛ الأشرطة تعرض تقريبًا، وتحريكها يعيد إلى النطاقات العشرة
-t-6b5badcf = الملف البارامتري يعمل بدقة؛ الأشرطة تعرض تقريبًا، وتحريكها يعيد إلى النطاقات العشرة
-
 # pt: Perfis de conversão
 # tr: ملفات التحويل الشخصية
 t-0cb78546 = ملفات التحويل الشخصية
@@ -6788,6 +6832,10 @@ t-cc1ae24c = السماح والأذونات وما يُرسل إلى كل جه�
 # pt: Personalizado
 # tr: مخصّص
 t-e6399c78 = مخصّص
+
+# pt: Pico
+# tr: ذروة
+t-679bf464 = ذروة
 
 # pt: Playlists nos dois sentidos
 # tr: قوائم التشغيل في الاتجاهين
@@ -6828,6 +6876,10 @@ t-f8ead167 = التضخيم المسبق
 # pt: Pré-lançamento {v} disponível
 # tr: إصدار تجريبي {v} متاح
 t-1ebec997 = إصدار تجريبي { $v } متاح
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: إطارات في الثانية
@@ -8277,9 +8329,9 @@ t-e2c66f83 = إنشاء مفتاح
 # tr: أنشئ تطبيقًا في Discord Developer Portal باسم Audiophile (وهو الاسم الذي يظهر في «يستمع إلى»).
 t-1d0b693e = أنشئ تطبيقًا في Discord Developer Portal باسم Audiophile (وهو الاسم الذي يظهر في «يستمع إلى»).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: أنشئ مفتاح API في Last.fm (مجانًا؛ في «Application name» ضع Audiophile).
-t-dff23fea = أنشئ مفتاح API في Last.fm (مجانًا؛ في «Application name» ضع Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: أنشئ مفتاح API في Last.fm (ضع Audiophile في “Application name”). منذ 01/12/2026 يتطلب المفتاح الجديد Last.fm Pro؛ أما المفتاح الذي لديك فيواصل تسجيل الاستماعات مجانًا. بدون Pro، يبقى ListenBrainz الخيار المجاني.
+t-ac455487 = أنشئ مفتاح API في Last.fm (ضع Audiophile في “Application name”). منذ 01/12/2026 يتطلب المفتاح الجديد Last.fm Pro؛ أما المفتاح الذي لديك فيواصل تسجيل الاستماعات مجانًا. بدون Pro، يبقى ListenBrainz الخيار المجاني.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: في الخلفية · على الكمبيوتر فقط

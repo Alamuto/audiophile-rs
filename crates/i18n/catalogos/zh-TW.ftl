@@ -2900,6 +2900,22 @@ t-8feeabc5 = 沒有可讀取的曲目
 # tr: 專輯不在收藏中
 t-1a1bc7a6 = 專輯不在收藏中
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API 金鑰無效：請到 last.fm/api/accounts 確認
+t-52a2e9b4 = API 金鑰無效：請到 last.fm/api/accounts 確認
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: 請驗證你的 MetaBrainz 帳號電子郵件；在那之前收聽紀錄會保存在這裡
+t-d4206e6c = 請驗證你的 MetaBrainz 帳號電子郵件；在那之前收聽紀錄會保存在這裡
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: Last.fm 上的存取已被撤銷：請重新登入
+t-28c1e3da = Last.fm 上的存取已被撤銷：請重新登入
+
+# pt: o token não vale mais: cole um novo
+# tr: 權杖已失效：請貼上新的權杖
+t-bf1cda3d = 權杖已失效：請貼上新的權杖
+
 # pt: Nada para desfazer
 # tr: 沒有可復原的內容
 t-014be083 = 沒有可復原的內容
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = 減弱低音
 # pt: Migração
 # tr: 移轉
 t-f90fe392 = 移轉
+
+# pt: No máximo {n} filtros
+# tr: 最多 {n} 個濾波器
+t-cf514d49 = 最多 { $n } 個濾波器
 
 # pt: Nome do PC nos aparelhos
 # tr: 裝置上顯示的電腦名稱
@@ -5905,6 +5925,10 @@ t-85585288 = 目前：{ $nome_atual }
 # tr: 目前：{nome_atual} · 在封面沒有色彩或已關閉封面色彩時使用
 t-68170255 = 目前：{ $nome_atual } · 在封面沒有色彩或已關閉封面色彩時使用
 
+# pt: Agudos
+# tr: 高音
+t-0b909272 = 高音
+
 # pt: Ainda não procurou nesta sessão
 # tr: 本次工作階段尚未檢查
 t-2c9de66c = 本次工作階段尚未檢查
@@ -6225,10 +6249,6 @@ t-92f23bd5 = 詳細
 # tr: 偵測偽造的 FLAC
 t-73d9ff24 = 偵測偽造的 FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: 十個頻段；可選擇預設或手動調整
-t-f8c5b2b4 = 十個頻段；可選擇預設或手動調整
-
 # pt: Diagnóstico
 # tr: 診斷
 t-aa72f032 = 診斷
@@ -6325,9 +6345,21 @@ t-1140ff87 = 自行製作
 # tr: 關閉時縮到通知區域
 t-3b91c2d6 = 關閉時縮到通知區域
 
+# pt: Filtro
+# tr: 濾波器
+t-f7ca18fb = 濾波器
+
+# pt: Filtro {n}
+# tr: 濾波器 {n}
+t-166c3c27 = 濾波器 { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: 藝人照片與簡介
 t-13d826c2 = 藝人照片與簡介
+
+# pt: Frequência
+# tr: 頻率
+t-e2b67eee = 頻率
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: 即使 App 在背景執行也能運作
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = 即使 App 在背景執行也能運作
 # tr: 即使 App 在背景執行也能運作 · 有些已被其他程式使用
 t-403a87a9 = 即使 App 在背景執行也能運作 · 有些已被其他程式使用
 
+# pt: Ganho
+# tr: 增益
+t-cff2a01c = 增益
+
 # pt: Grandes
 # tr: 大
 t-23aca2c1 = 大
@@ -6348,6 +6384,10 @@ t-23aca2c1 = 大
 # pt: Gravar as estrelas nos arquivos
 # tr: 將星等寫入檔案
 t-c2822f81 = 將星等寫入檔案
+
+# pt: Graves
+# tr: 低音
+t-dbf24173 = 低音
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: 儲存一個還原點，並帶入使用紀錄、播放清單、請求與設定。App 會重新啟動
@@ -6733,6 +6773,14 @@ t-17aae17b = 預設
 # tr: 適用於淺色工作列
 t-a4cb64ed = 適用於淺色工作列
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: 參數等化：拖曳各點（頻率與增益）；在點上捲動滑鼠滾輪可改變 Q；按兩下新增濾波器
+t-43e01339 = 參數等化：拖曳各點（頻率與增益）；在點上捲動滑鼠滾輪可改變 Q；按兩下新增濾波器
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: 參數等化：選擇預設、從 AutoEQ 匯入或拖曳各點
+t-2efefd9c = 參數等化：選擇預設、從 AutoEQ 匯入或拖曳各點
+
 # pt: Passos
 # tr: 步驟
 t-363c4ff2 = 步驟
@@ -6773,10 +6821,6 @@ t-6d332ca9 = 向處理管線請求真正的無損版本
 # tr: 小
 t-42125457 = 小
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: 參數化設定正在精確播放；滑桿只顯示近似值，拖動它們會切回十段
-t-6b5badcf = 參數化設定正在精確播放；滑桿只顯示近似值，拖動它們會切回十段
-
 # pt: Perfis de conversão
 # tr: 轉換設定檔
 t-0cb78546 = 轉換設定檔
@@ -6788,6 +6832,10 @@ t-cc1ae24c = 允許、權限，以及傳送給各裝置的內容（Ctrl D）
 # pt: Personalizado
 # tr: 自訂
 t-e6399c78 = 自訂
+
+# pt: Pico
+# tr: 峰值
+t-679bf464 = 峰值
 
 # pt: Playlists nos dois sentidos
 # tr: 雙向播放清單
@@ -6828,6 +6876,10 @@ t-f8ead167 = 前置放大
 # pt: Pré-lançamento {v} disponível
 # tr: 有可用的預先發行版 {v}
 t-1ebec997 = 有可用的預先發行版 { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: 每秒影格數
@@ -8277,9 +8329,9 @@ t-e2c66f83 = 建立金鑰
 # tr: 在 Discord Developer Portal 建立一個名為 Audiophile 的應用程式（這是顯示在「正在聆聽」下的名稱）。
 t-1d0b693e = 在 Discord Developer Portal 建立一個名為 Audiophile 的應用程式（這是顯示在「正在聆聽」下的名稱）。
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: 在 Last.fm 建立 API 金鑰（免費；「Application name」請填 Audiophile）。
-t-dff23fea = 在 Last.fm 建立 API 金鑰（免費；「Application name」請填 Audiophile）。
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: 在 Last.fm 建立 API 金鑰（“Application name”填 Audiophile）。自 2026/12/01 起，新金鑰需要 Last.fm Pro；你現有的金鑰仍可免費 scrobble。沒有 Pro 的話，ListenBrainz 是免費選擇。
+t-ac455487 = 在 Last.fm 建立 API 金鑰（“Application name”填 Audiophile）。自 2026/12/01 起，新金鑰需要 Last.fm Pro；你現有的金鑰仍可免費 scrobble。沒有 Pro 的話，ListenBrainz 是免費選擇。
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: 背景執行 · 僅限電腦

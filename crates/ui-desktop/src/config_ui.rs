@@ -491,6 +491,113 @@ impl Lista {
     }
 }
 
+/// Um campo de um filtro do equalizador paramétrico.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum CampoEq {
+    Freq,
+    Ganho,
+    Q,
+}
+
+/// O editor paramétrico do equalizador.
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoEq {
+    /// `PK`, `LSC` ou `HSC`.
+    Tipo(usize, &'static str),
+    /// Um passo num campo: frequência em sextos de oitava, ganho em 0,5 dB, Q em 10%.
+    Passo(usize, CampoEq, i32),
+    /// Um filtro novo (pico de 0 dB) no meio do maior vão entre os que existem.
+    Adicionar,
+    Remover(usize),
+}
+
+/// Frequências do gráfico do equalizador (Hz).
+pub const EQ_MIN_HZ: f64 = 20.0;
+pub const EQ_MAX_HZ: f64 = 20_000.0;
+/// Mais filtros que isso não cabem na tela (o AutoEQ usa até 10; o Equalizer APO, uns 20).
+pub const EQ_MAX_FILTROS: usize = 24;
+
+/// Os filtros como o editor os mostra: o perfil salvo, ou as 10 bandas como picos de uma oitava (os
+/// predefinidos e as configurações antigas).
+pub fn filtros_editor(a: &Audio) -> Vec<engine::config::FiltroEqCfg> {
+    if !a.eq_parametrico.is_empty() {
+        return a.eq_parametrico.clone();
+    }
+    core_audio::dsp::BANDAS
+        .iter()
+        .enumerate()
+        .map(|(i, &fc)| engine::config::FiltroEqCfg {
+            tipo: "PK".into(),
+            fc,
+            ganho: f64::from(a.equalizador.get(i).copied().unwrap_or(0.0)),
+            q: std::f64::consts::SQRT_2,
+        })
+        .collect()
+}
+
+/// Fração horizontal (0 a 1) de uma frequência no gráfico (escala logarítmica).
+pub fn eq_x(fc: f64) -> f32 {
+    ((fc.max(1.0).ln() - EQ_MIN_HZ.ln()) / (EQ_MAX_HZ.ln() - EQ_MIN_HZ.ln())) as f32
+}
+
+/// A frequência numa fração horizontal, arredondada a 3 algarismos ("1,23 kHz").
+pub fn eq_fc(x: f32) -> f64 {
+    let f = (EQ_MIN_HZ.ln() + f64::from(x.clamp(0.0, 1.0)) * (EQ_MAX_HZ.ln() - EQ_MIN_HZ.ln())).exp();
+    let casa = 10f64.powf(f.log10().floor() - 2.0);
+    (f / casa).round() * casa
+}
+
+/// Fração vertical (0 em cima) de um ganho, com o gráfico indo de -r a +r dB.
+pub fn eq_y(g: f64, r: f64) -> f32 {
+    (0.5 - g / (2.0 * r)).clamp(0.0, 1.0) as f32
+}
+
+/// O ganho numa fração vertical, em décimos de dB.
+pub fn eq_g(y: f32, r: f64) -> f64 {
+    ((0.5 - f64::from(y.clamp(0.0, 1.0))) * 2.0 * r * 10.0).round() / 10.0
+}
+
+/// A altura do gráfico em dB (±12, ou mais quando a curva passa disso).
+pub fn eq_faixa(curva_max: f64) -> f64 {
+    if curva_max <= 11.0 {
+        12.0
+    } else {
+        ((curva_max + 1.0) / 6.0).ceil() * 6.0
+    }
+    .min(24.0)
+}
+
+/// A resposta somada dos filtros em `n` pontos de 20 Hz a 20 kHz (dB), a 48 kHz.
+pub fn eq_curva(filtros: &[engine::config::FiltroEqCfg], n: usize) -> Vec<f64> {
+    let ks: Vec<[f64; 5]> = filtros
+        .iter()
+        .filter_map(filtro_eq)
+        .filter(|f| f.ganho.abs() > 1e-3)
+        .map(|f| core_audio::dsp::coeficientes(f, 48_000.0))
+        .collect();
+    (0..n)
+        .map(|i| {
+            let f = (EQ_MIN_HZ.ln() + (EQ_MAX_HZ.ln() - EQ_MIN_HZ.ln()) * i as f64 / (n - 1) as f64).exp();
+            ks.iter().map(|&k| core_audio::dsp::resposta_db(k, f, 48_000.0)).sum()
+        })
+        .collect()
+}
+
+/// "1,2 kHz", "125 Hz".
+pub fn texto_hz(f: f64) -> String {
+    if f >= 1000.0 {
+        let s = if f >= 10_000.0 {
+            format!("{:.1}", f / 1000.0)
+        } else {
+            format!("{:.2}", f / 1000.0)
+        };
+        let s = s.trim_end_matches('0').trim_end_matches('.').replace('.', ",");
+        format!("{s} kHz")
+    } else {
+        format!("{f:.0} Hz")
+    }
+}
+
 /// Ações da tela de configurações.
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoConfig {
@@ -508,6 +615,7 @@ pub enum AcaoConfig {
     MenuPredefinido,
     Predefinido(usize),
     ZerarEq,
+    Eq(AcaoEq),
     /// Menu do AutoEQ: abrir um arquivo ou colar o texto.
     MenuAutoEq,
     AutoEqArquivo,
@@ -933,6 +1041,7 @@ impl Casca {
                 }
             }
             AcaoConfig::AutoEqDe(arq) => self.importar_autoeq_de(&arq.clone()),
+            AcaoConfig::Eq(e) => self.acao_eq(e.clone()),
             AcaoConfig::ZerarEq => {
                 let _ = self.motor.mudar_config(|c| {
                     c.audio.equalizador = vec![0.0; 10];
@@ -1291,6 +1400,193 @@ impl Casca {
         aplicar_audio(&self.player, &self.motor.config().audio);
         self.tocar_som(Som::Chegou);
         self.avisar(texto_autoeq(&p, nome), false);
+    }
+
+    /// Muda a lista de filtros (o editor paramétrico). `gravar`: vai para o arquivo agora; senão fica em
+    /// edição (o arrasto grava ao soltar). Ganhos de ±20 dB, Q de 0,1 a 10, 20 Hz a 20 kHz.
+    pub fn mudar_eq(&mut self, gravar: bool, f: impl FnOnce(&mut Vec<engine::config::FiltroEqCfg>)) {
+        let mut c = self.config_em_edicao.clone().unwrap_or_else(|| self.motor.config());
+        let mut l = filtros_editor(&c.audio);
+        f(&mut l);
+        for x in &mut l {
+            x.fc = x.fc.clamp(EQ_MIN_HZ, EQ_MAX_HZ);
+            x.ganho = x.ganho.clamp(-20.0, 20.0);
+            x.q = x.q.clamp(0.1, 10.0);
+        }
+        c.audio.eq_parametrico = l;
+        c.audio.eq_predefinido = String::new();
+        c.audio.eq_ligado = true;
+        aplicar_audio(&self.player, &c.audio);
+        if gravar {
+            self.config_em_edicao = None;
+            let _ = self.motor.mudar_config(|x| *x = c);
+        } else {
+            self.config_em_edicao = Some(c);
+        }
+    }
+
+    /// Os filtros que a tela mostra agora (o arrasto em curso ganha do arquivo).
+    pub fn filtros_na_tela(&self) -> Vec<engine::config::FiltroEqCfg> {
+        match &self.config_em_edicao {
+            Some(c) => filtros_editor(&c.audio),
+            None => filtros_editor(&self.motor.config().audio),
+        }
+    }
+
+    fn acao_eq(&mut self, a: AcaoEq) {
+        let n = self.filtros_na_tela().len();
+        match a {
+            AcaoEq::Tipo(i, t) => self.mudar_eq(true, |l| {
+                if let Some(x) = l.get_mut(i) {
+                    x.tipo = t.into();
+                    // prateleiras com o Q de uma rampa suave (0,71), como no AutoEQ
+                    if t != "PK" && x.q > 1.0 {
+                        x.q = std::f64::consts::FRAC_1_SQRT_2;
+                    }
+                }
+            }),
+            AcaoEq::Passo(i, campo, s) => self.mudar_eq(true, |l| {
+                if let Some(x) = l.get_mut(i) {
+                    let s = f64::from(s);
+                    match campo {
+                        CampoEq::Freq => x.fc = eq_fc(eq_x(x.fc * 2f64.powf(s / 6.0))),
+                        CampoEq::Ganho => x.ganho = ((x.ganho + 0.5 * s) * 2.0).round() / 2.0,
+                        CampoEq::Q => x.q = (x.q * 1.1f64.powf(s) * 100.0).round() / 100.0,
+                    }
+                }
+            }),
+            AcaoEq::Adicionar if n < EQ_MAX_FILTROS => {
+                let l = self.filtros_na_tela();
+                let mut xs: Vec<f32> = l.iter().map(|f| eq_x(f.fc)).collect();
+                xs.push(0.0);
+                xs.push(1.0);
+                xs.sort_by(f32::total_cmp);
+                let meio = xs
+                    .windows(2)
+                    .max_by(|a, b| (a[1] - a[0]).total_cmp(&(b[1] - b[0])))
+                    .map_or(0.5, |w| (w[0] + w[1]) / 2.0);
+                self.mudar_eq(true, |l| {
+                    l.push(engine::config::FiltroEqCfg {
+                        tipo: "PK".into(),
+                        fc: eq_fc(meio),
+                        ganho: 0.0,
+                        q: std::f64::consts::SQRT_2,
+                    });
+                });
+                self.eq_sel = n;
+            }
+            AcaoEq::Adicionar => self.avisar(trf!("No máximo {n} filtros", n = EQ_MAX_FILTROS), true),
+            AcaoEq::Remover(i) if i < n => {
+                self.mudar_eq(true, |l| {
+                    l.remove(i);
+                });
+                self.eq_sel = self.eq_sel.min(n.saturating_sub(2));
+            }
+            AcaoEq::Remover(_) => {}
+        }
+    }
+
+    /// Clique no gráfico: pega o ponto mais perto (até 16 px) e começa a arrastar; dois cliques no vazio
+    /// criam um filtro ali; o botão direito num ponto o tira.
+    pub fn clique_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>, direito: bool, cliques: usize) {
+        let b = self.eq_caixa.get();
+        let (w, h) = (f32::from(b.size.width), f32::from(b.size.height));
+        if w < 1.0 || h < 1.0 {
+            return;
+        }
+        let (px_, py_) = (
+            f32::from(pos.x) - f32::from(b.origin.x),
+            f32::from(pos.y) - f32::from(b.origin.y),
+        );
+        let l = self.filtros_na_tela();
+        let r = eq_faixa(
+            eq_curva(&l, 200)
+                .iter()
+                .chain(l.iter().map(|f| &f.ganho))
+                .fold(0.0, |m, g| m.max(g.abs())),
+        );
+        let perto = l
+            .iter()
+            .enumerate()
+            .map(|(i, f)| {
+                let (x, y) = (eq_x(f.fc) * w, eq_y(f.ganho, r) * h);
+                (i, (x - px_).hypot(y - py_))
+            })
+            .filter(|&(_, d)| d <= 16.0)
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(i, _)| i);
+        match (perto, direito) {
+            (Some(i), true) => self.acao_eq(AcaoEq::Remover(i)),
+            (Some(i), false) => {
+                self.eq_sel = i;
+                self.eq_arrasto = Some((i, r));
+            }
+            (None, false) if cliques >= 2 && l.len() < EQ_MAX_FILTROS => {
+                let (fc, g) = (eq_fc(px_ / w), eq_g(py_ / h, r));
+                self.mudar_eq(true, |l| {
+                    l.push(engine::config::FiltroEqCfg {
+                        tipo: "PK".into(),
+                        fc,
+                        ganho: g,
+                        q: std::f64::consts::SQRT_2,
+                    });
+                });
+                self.eq_sel = l.len();
+            }
+            _ => {}
+        }
+    }
+
+    /// Arrastando um ponto: frequência e ganho seguem o mouse (grava ao soltar).
+    pub fn arrastar_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>) {
+        let Some((i, r)) = self.eq_arrasto else { return };
+        let b = self.eq_caixa.get();
+        let (w, h) = (f32::from(b.size.width).max(1.0), f32::from(b.size.height).max(1.0));
+        let fc = eq_fc((f32::from(pos.x) - f32::from(b.origin.x)) / w);
+        let g = eq_g((f32::from(pos.y) - f32::from(b.origin.y)) / h, r);
+        self.mudar_eq(false, |l| {
+            if let Some(x) = l.get_mut(i) {
+                x.fc = fc;
+                x.ganho = g;
+            }
+        });
+    }
+
+    /// Soltou o ponto: grava.
+    pub fn soltar_eq(&mut self) {
+        self.eq_arrasto = None;
+        if let Some(c) = self.config_em_edicao.take() {
+            let _ = self.motor.mudar_config(|x| *x = c);
+        }
+    }
+
+    /// Roda do mouse num ponto (ou no escolhido): o Q (mais estreito para cima).
+    /// A roda em cima de um ponto muda o Q dele; fora dos pontos devolve `false` e a página rola.
+    pub fn roda_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>, sobe: bool) -> bool {
+        let b = self.eq_caixa.get();
+        let (w, h) = (f32::from(b.size.width).max(1.0), f32::from(b.size.height).max(1.0));
+        let l = self.filtros_na_tela();
+        let r = eq_faixa(
+            eq_curva(&l, 200)
+                .iter()
+                .chain(l.iter().map(|f| &f.ganho))
+                .fold(0.0, |m, g| m.max(g.abs())),
+        );
+        let (px_, py_) = (
+            f32::from(pos.x) - f32::from(b.origin.x),
+            f32::from(pos.y) - f32::from(b.origin.y),
+        );
+        let alvo = l
+            .iter()
+            .enumerate()
+            .map(|(i, f)| (i, (eq_x(f.fc) * w - px_).hypot(eq_y(f.ganho, r) * h - py_)))
+            .filter(|&(_, d)| d <= 24.0)
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(i, _)| i);
+        let Some(alvo) = alvo else { return false };
+        self.eq_sel = alvo;
+        self.acao_eq(AcaoEq::Passo(alvo, CampoEq::Q, if sobe { 1 } else { -1 }));
+        true
     }
 
     fn animar_bandas(&mut self) {

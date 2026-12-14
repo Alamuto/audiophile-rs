@@ -2900,6 +2900,22 @@ t-8feeabc5 = няма четими песни
 # tr: албумът не е в колекцията
 t-1a1bc7a6 = албумът не е в колекцията
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API ключът е невалиден: проверете го на last.fm/api/accounts
+t-52a2e9b4 = API ключът е невалиден: проверете го на last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: потвърдете имейла на акаунта си в MetaBrainz; дотогава слушанията се пазят тук
+t-d4206e6c = потвърдете имейла на акаунта си в MetaBrainz; дотогава слушанията се пазят тук
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: достъпът е отнет в Last.fm: влезте отново
+t-28c1e3da = достъпът е отнет в Last.fm: влезте отново
+
+# pt: o token não vale mais: cole um novo
+# tr: токенът вече не е валиден: поставете нов
+t-bf1cda3d = токенът вече не е валиден: поставете нов
+
 # pt: Nada para desfazer
 # tr: Няма какво да се отмени
 t-014be083 = Няма какво да се отмени
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = По-малко басове
 # pt: Migração
 # tr: Миграция
 t-f90fe392 = Миграция
+
+# pt: No máximo {n} filtros
+# tr: Най-много {n} филтъра
+t-cf514d49 = Най-много { $n } филтъра
 
 # pt: Nome do PC nos aparelhos
 # tr: Име на PC в устройствата
@@ -5905,6 +5925,10 @@ t-85585288 = Сега: { $nome_atual }
 # tr: Сега: {nome_atual} · важи, когато корицата няма цвят или цветът от корицата е изключен
 t-68170255 = Сега: { $nome_atual } · важи, когато корицата няма цвят или цветът от корицата е изключен
 
+# pt: Agudos
+# tr: Високи
+t-0b909272 = Високи
+
 # pt: Ainda não procurou nesta sessão
 # tr: Още не е търсено в тази сесия
 t-2c9de66c = Още не е търсено в тази сесия
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Подробно
 # tr: Откриване на фалшив FLAC
 t-73d9ff24 = Откриване на фалшив FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Десет ленти; изберете предварителна настройка или регулирайте на ръка
-t-f8c5b2b4 = Десет ленти; изберете предварителна настройка или регулирайте на ръка
-
 # pt: Diagnóstico
 # tr: Диагностика
 t-aa72f032 = Диагностика
@@ -6325,9 +6345,21 @@ t-1140ff87 = Направете своя
 # tr: Затваряне в областта за известия
 t-3b91c2d6 = Затваряне в областта за известия
 
+# pt: Filtro
+# tr: Филтър
+t-f7ca18fb = Филтър
+
+# pt: Filtro {n}
+# tr: Филтър {n}
+t-166c3c27 = Филтър { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Снимки и биографии на изпълнители
 t-13d826c2 = Снимки и биографии на изпълнители
+
+# pt: Frequência
+# tr: Честота
+t-e2b67eee = Честота
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Работи дори когато приложението е на заден план
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Работят дори когато приложението е н
 # tr: Работят дори когато приложението е на заден план · някои вече се ползват от друга програма
 t-403a87a9 = Работят дори когато приложението е на заден план · някои вече се ползват от друга програма
 
+# pt: Ganho
+# tr: Усилване
+t-cff2a01c = Усилване
+
 # pt: Grandes
 # tr: Големи
 t-23aca2c1 = Големи
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Големи
 # pt: Gravar as estrelas nos arquivos
 # tr: Записване на звездите във файловете
 t-c2822f81 = Записване на звездите във файловете
+
+# pt: Graves
+# tr: Ниски
+t-dbf24173 = Ниски
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Запазва точка за връщане и пренася слушания, плейлисти, заявки и настройки. Приложението се рестартира
@@ -6733,6 +6773,14 @@ t-17aae17b = По подразбиране
 # tr: За светли ленти на задачите
 t-a4cb64ed = За светли ленти на задачите
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Параметричен: влачете точките (честота и усилване); колелото на мишката върху точка променя нейния Q; двойно щракване добавя филтър
+t-43e01339 = Параметричен: влачете точките (честота и усилване); колелото на мишката върху точка променя нейния Q; двойно щракване добавя филтър
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Параметричен: изберете предварителна настройка, импортирайте от AutoEQ или влачете точките
+t-2efefd9c = Параметричен: изберете предварителна настройка, импортирайте от AutoEQ или влачете точките
+
 # pt: Passos
 # tr: Стъпки
 t-363c4ff2 = Стъпки
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Поискай от конвейера наистина безко�
 # tr: Малки
 t-42125457 = Малки
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Параметричният профил звучи точно; лентите показват приближение, а преместването им връща десетте ленти
-t-6b5badcf = Параметричният профил звучи точно; лентите показват приближение, а преместването им връща десетте ленти
-
 # pt: Perfis de conversão
 # tr: Профили за конвертиране
 t-0cb78546 = Профили за конвертиране
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Разрешаване, права и какво отива към 
 # pt: Personalizado
 # tr: Персонализиран
 t-e6399c78 = Персонализиран
+
+# pt: Pico
+# tr: Пик
+t-679bf464 = Пик
 
 # pt: Playlists nos dois sentidos
 # tr: Плейлисти в двете посоки
@@ -6828,6 +6876,10 @@ t-f8ead167 = Предусилване
 # pt: Pré-lançamento {v} disponível
 # tr: Налично е предварително издание {v}
 t-1ebec997 = Налично е предварително издание { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Кадри в секунда
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Създай ключ
 # tr: Създайте приложение в Discord Developer Portal с име Audiophile (това е името, което се показва в „Слуша“).
 t-1d0b693e = Създайте приложение в Discord Developer Portal с име Audiophile (това е името, което се показва в „Слуша“).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Създайте API ключ в Last.fm (безплатно; в „Application name“ сложете Audiophile).
-t-dff23fea = Създайте API ключ в Last.fm (безплатно; в „Application name“ сложете Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Създайте API ключ в Last.fm (в „Application name“ напишете Audiophile). От 01.12.2026 нов ключ изисква Last.fm Pro; ключът, който вече имате, продължава да скробълва безплатно. Без Pro свободният вариант е ListenBrainz.
+t-ac455487 = Създайте API ключ в Last.fm (в „Application name“ напишете Audiophile). От 01.12.2026 нов ключ изисква Last.fm Pro; ключът, който вече имате, продължава да скробълва безплатно. Без Pro свободният вариант е ListenBrainz.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: НА ЗАДЕН ПЛАН · САМО НА КОМПЮТЪРА

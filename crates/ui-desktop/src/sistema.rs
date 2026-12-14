@@ -266,31 +266,33 @@ fn gravar_run(_: bool) -> Result<(), String> {
 
 /// Tira a moldura fina e os cantos arredondados que o Windows 11 põe nas janelas sem borda.
 #[cfg(windows)]
-pub fn sem_moldura(hwnd: isize) {
+pub fn moldura_mini(hwnd: isize, borda: crate::cor::Cor) {
     use windows::Win32::Foundation::HWND;
     use windows::Win32::Graphics::Dwm::{
-        DWMWA_BORDER_COLOR, DWMWA_COLOR_NONE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND, DwmSetWindowAttribute,
+        DWMWA_BORDER_COLOR, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
     };
     if hwnd == 0 {
         return;
     }
     let h = HWND(hwnd as *mut _);
+    // COLORREF é 0x00BBGGRR
+    let [r, g, b] = [0, 1, 2].map(|i| (borda[i].clamp(0.0, 1.0) * 255.0).round() as u8);
+    let cor: u32 = u32::from(r) | (u32::from(g) << 8) | (u32::from(b) << 16);
     // SAFETY: atributos de aparência da janela do próprio programa; ponteiros para valores locais
     unsafe {
-        let canto = DWMWCP_DONOTROUND;
+        let canto = DWMWCP_ROUND;
         let _ = DwmSetWindowAttribute(
             h,
             DWMWA_WINDOW_CORNER_PREFERENCE,
             (&raw const canto).cast(),
             size_of_val(&canto) as u32,
         );
-        let cor = DWMWA_COLOR_NONE;
         let _ = DwmSetWindowAttribute(h, DWMWA_BORDER_COLOR, (&raw const cor).cast(), size_of_val(&cor) as u32);
     }
 }
 
 #[cfg(not(windows))]
-pub fn sem_moldura(_: isize) {}
+pub fn moldura_mini(_: isize, _: crate::cor::Cor) {}
 
 /// Põe (ou tira) a janela por cima das outras, sem mexer no tamanho nem no foco.
 #[cfg(windows)]
@@ -320,10 +322,28 @@ pub fn por_cima(hwnd: isize, sim: bool) {
 pub fn por_cima(_: isize, _: bool) {}
 
 /// A capa recortada num quadrado de cantos arredondados, em PNG (o formato que o Windows aceita
-/// direto como ícone desde o Vista).
-fn icone_png(capa: &std::path::Path, lado: u32) -> Option<Vec<u8>> {
-    let img = image::open(capa).ok()?.to_rgba8();
-    let mut q = image::imageops::resize(&img, lado, lado, image::imageops::FilterType::Lanczos3);
+/// direto como ícone desde o Vista): uma capa inteira, ou quatro num mosaico 2×2 (a de uma playlist).
+fn icone_png(capas: &[std::path::PathBuf], lado: u32) -> Option<Vec<u8>> {
+    use image::imageops::{FilterType, resize};
+    let quadrada = |p: &std::path::Path, l: u32| -> Option<image::RgbaImage> {
+        let i = image::open(p).ok()?.to_rgba8();
+        // o miolo quadrado (capas de DVD e fotos não são quadradas)
+        let m = i.width().min(i.height());
+        let q = image::imageops::crop_imm(&i, (i.width() - m) / 2, (i.height() - m) / 2, m, m).to_image();
+        Some(resize(&q, l, l, FilterType::Lanczos3))
+    };
+    let mut q = if capas.len() >= 4 {
+        let meio = lado / 2;
+        let mut m = image::RgbaImage::new(lado, lado);
+        for (n, p) in capas.iter().take(4).enumerate() {
+            let parte = quadrada(p, meio)?;
+            let (x, y) = ((n as u32 % 2) * meio, (n as u32 / 2) * meio);
+            image::imageops::overlay(&mut m, &parte, i64::from(x), i64::from(y));
+        }
+        m
+    } else {
+        quadrada(capas.first()?, lado)?
+    };
     // cantos com 18% de raio e borda suavizada (o mesmo jeito das capas na interface)
     let r = lado as f32 * 0.18;
     let n = lado as f32;
@@ -402,7 +422,7 @@ static ICONES_NOSSOS: std::sync::Mutex<Vec<isize>> = std::sync::Mutex::new(Vec::
 /// Põe a capa como ícone da janela (barra de tarefas e Alt+Tab); `None` devolve o ícone do app.
 /// O equivalente no Windows ao `showAlbumArtOnDockIcon` do Dopamine.
 #[cfg(windows)]
-pub fn icone_da_janela(hwnd: isize, capa: Option<&std::path::Path>) {
+pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf]) {
     use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
     use windows::Win32::UI::WindowsAndMessaging::{
         CreateIconFromResourceEx, DestroyIcon, HICON, ICON_BIG, ICON_SMALL, LR_DEFAULTCOLOR, SendMessageW, WM_SETICON,
@@ -412,7 +432,7 @@ pub fn icone_da_janela(hwnd: isize, capa: Option<&std::path::Path>) {
     }
     let h = HWND(hwnd as *mut _);
     let criar = |lado: u32| -> Option<HICON> {
-        let png = icone_png(capa?, lado)?;
+        let png = icone_png(capas, lado)?;
         unsafe { CreateIconFromResourceEx(&png, true, 0x0003_0000, lado as i32, lado as i32, LR_DEFAULTCOLOR).ok() }
     };
     let (grande, pequeno) = (criar(64), criar(32));
@@ -434,7 +454,7 @@ pub fn icone_da_janela(hwnd: isize, capa: Option<&std::path::Path>) {
 }
 
 #[cfg(not(windows))]
-pub fn icone_da_janela(_: isize, _: Option<&std::path::Path>) {}
+pub fn icone_da_janela(_: isize, _: &[std::path::PathBuf]) {}
 
 pub fn interpretar_atalho(s: &str) -> Option<(u32, u32)> {
     let mut mods = 0;
@@ -747,7 +767,30 @@ mod win {
         s.encode_utf16().chain(std::iter::once(0)).collect()
     }
 
+    /// O ícone da bandeja: o do próprio app (recurso 1 do executável, o monograma), no tamanho pequeno do
+    /// sistema (16 px a 100%, 32 a 200%). Só sem o recurso (build sem ícone) volta ao disco desenhado.
     fn criar_icone(claro: bool) -> Option<HICON> {
+        use windows::Win32::UI::WindowsAndMessaging::{
+            GetSystemMetrics, IMAGE_ICON, LR_DEFAULTCOLOR, LoadImageW, SM_CXSMICON, SM_CYSMICON,
+        };
+        // SAFETY: o ícone vem dos recursos deste executável; MAKEINTRESOURCE(1) é um ponteiro-inteiro
+        let do_app = unsafe {
+            let inst = GetModuleHandleW(None).ok()?;
+            LoadImageW(
+                Some(inst.into()),
+                PCWSTR(std::ptr::without_provenance::<u16>(1)),
+                IMAGE_ICON,
+                GetSystemMetrics(SM_CXSMICON),
+                GetSystemMetrics(SM_CYSMICON),
+                LR_DEFAULTCOLOR,
+            )
+            .ok()
+            .map(|h| HICON(h.0))
+        };
+        do_app.or_else(|| criar_disco(claro))
+    }
+
+    fn criar_disco(claro: bool) -> Option<HICON> {
         let lado = 32u32;
         let rgba = desenhar_icone(lado, claro);
         // SAFETY: bitmaps e ícone criados e soltos aqui; o buffer do DIB tem lado×lado×4 bytes

@@ -2900,6 +2900,22 @@ t-8feeabc5 = nema čitljivih pjesama
 # tr: album izvan kolekcije
 t-1a1bc7a6 = album izvan kolekcije
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API ključ nije valjan: provjerite ga na last.fm/api/accounts
+t-52a2e9b4 = API ključ nije valjan: provjerite ga na last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: potvrdite e-poštu svog MetaBrainz računa; do tada se slušanja čuvaju ovdje
+t-d4206e6c = potvrdite e-poštu svog MetaBrainz računa; do tada se slušanja čuvaju ovdje
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: pristup je opozvan na Last.fm-u: prijavite se ponovno
+t-28c1e3da = pristup je opozvan na Last.fm-u: prijavite se ponovno
+
+# pt: o token não vale mais: cole um novo
+# tr: token više ne vrijedi: zalijepite novi
+t-bf1cda3d = token više ne vrijedi: zalijepite novi
+
 # pt: Nada para desfazer
 # tr: Nema što poništiti
 t-014be083 = Nema što poništiti
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Manje dubokih
 # pt: Migração
 # tr: Migracija
 t-f90fe392 = Migracija
+
+# pt: No máximo {n} filtros
+# tr: Najviše {n} filtara
+t-cf514d49 = Najviše { $n } filtara
 
 # pt: Nome do PC nos aparelhos
 # tr: Naziv PC-ja na uređajima
@@ -5905,6 +5925,10 @@ t-85585288 = Sada: { $nome_atual }
 # tr: Sada: {nome_atual} · vrijedi kad omot nema boju ili je boja omota isključena
 t-68170255 = Sada: { $nome_atual } · vrijedi kad omot nema boju ili je boja omota isključena
 
+# pt: Agudos
+# tr: Visoki
+t-0b909272 = Visoki
+
 # pt: Ainda não procurou nesta sessão
 # tr: U ovoj sesiji još nije provjereno
 t-2c9de66c = U ovoj sesiji još nije provjereno
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Detaljno
 # tr: Otkrij lažni FLAC
 t-73d9ff24 = Otkrij lažni FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Deset pojaseva; odaberite predložak ili podesite ručno
-t-f8c5b2b4 = Deset pojaseva; odaberite predložak ili podesite ručno
-
 # pt: Diagnóstico
 # tr: Dijagnostika
 t-aa72f032 = Dijagnostika
@@ -6325,9 +6345,21 @@ t-1140ff87 = Napravi svoj
 # tr: Zatvori u područje obavijesti
 t-3b91c2d6 = Zatvori u područje obavijesti
 
+# pt: Filtro
+# tr: Filtar
+t-f7ca18fb = Filtar
+
+# pt: Filtro {n}
+# tr: Filtar {n}
+t-166c3c27 = Filtar { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Fotografije i sažeci izvođača
 t-13d826c2 = Fotografije i sažeci izvođača
+
+# pt: Frequência
+# tr: Frekvencija
+t-e2b67eee = Frekvencija
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Radi čak i kad je aplikacija u pozadini
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Rade čak i kad je aplikacija u pozadini
 # tr: Rade čak i kad je aplikacija u pozadini · neke već koristi drugi program
 t-403a87a9 = Rade čak i kad je aplikacija u pozadini · neke već koristi drugi program
 
+# pt: Ganho
+# tr: Pojačanje
+t-cff2a01c = Pojačanje
+
 # pt: Grandes
 # tr: Velike
 t-23aca2c1 = Velike
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Velike
 # pt: Gravar as estrelas nos arquivos
 # tr: Upiši ocjene u datoteke
 t-c2822f81 = Upiši ocjene u datoteke
+
+# pt: Graves
+# tr: Niski
+t-dbf24173 = Niski
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Sprema točku povratka i prenosi korištenje, playliste, zahtjeve i postavke. Aplikacija se ponovno pokreće
@@ -6733,6 +6773,14 @@ t-17aae17b = Zadano
 # tr: Za svijetle trake zadataka
 t-a4cb64ed = Za svijetle trake zadataka
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametarski: povucite točke (frekvencija i pojačanje); kotačić miša na točki mijenja njezin Q; dvostruki klik stvara filtar
+t-43e01339 = Parametarski: povucite točke (frekvencija i pojačanje); kotačić miša na točki mijenja njezin Q; dvostruki klik stvara filtar
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametarski: odaberite predložak, uvezite iz AutoEQ-a ili povucite točke
+t-2efefd9c = Parametarski: odaberite predložak, uvezite iz AutoEQ-a ili povucite točke
+
 # pt: Passos
 # tr: Koraci
 t-363c4ff2 = Koraci
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Zatraži od pipelinea stvarno verziju bez gubitaka
 # tr: Male
 t-42125457 = Male
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametarski profil svira točno; trake prikazuju približno, a pomicanje vraća na deset pojaseva
-t-6b5badcf = Parametarski profil svira točno; trake prikazuju približno, a pomicanje vraća na deset pojaseva
-
 # pt: Perfis de conversão
 # tr: Profili pretvorbe
 t-0cb78546 = Profili pretvorbe
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Dopusti, dopuštenja i što ide na koji uređaj (Ctrl D)
 # pt: Personalizado
 # tr: Prilagođeno
 t-e6399c78 = Prilagođeno
+
+# pt: Pico
+# tr: Vrh
+t-679bf464 = Vrh
 
 # pt: Playlists nos dois sentidos
 # tr: Playliste u oba smjera
@@ -6828,6 +6876,10 @@ t-f8ead167 = Pretpojačanje
 # pt: Pré-lançamento {v} disponível
 # tr: Dostupno predizdanje {v}
 t-1ebec997 = Dostupno predizdanje { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Sličica u sekundi
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Stvori ključ
 # tr: Stvorite aplikaciju u Discord Developer Portalu s nazivom Audiophile (taj se naziv prikazuje pod “Sluša”).
 t-1d0b693e = Stvorite aplikaciju u Discord Developer Portalu s nazivom Audiophile (taj se naziv prikazuje pod “Sluša”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Stvorite API ključ na Last.fm-u (besplatno; kao “Application name” stavite Audiophile).
-t-dff23fea = Stvorite API ključ na Last.fm-u (besplatno; kao “Application name” stavite Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Izradite API ključ na Last.fm-u (u „Application name” upišite Audiophile). Od 1. 12. 2026. novi ključ traži Last.fm Pro; ključ koji već imate i dalje besplatno scrobbla. Bez Pro-a slobodna je opcija ListenBrainz.
+t-ac455487 = Izradite API ključ na Last.fm-u (u „Application name” upišite Audiophile). Od 1. 12. 2026. novi ključ traži Last.fm Pro; ključ koji već imate i dalje besplatno scrobbla. Bez Pro-a slobodna je opcija ListenBrainz.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: U POZADINI · SAMO NA RAČUNALU

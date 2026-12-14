@@ -2311,11 +2311,12 @@ impl Casca {
             .and_then(|p| p.as_ref().ok())
             .and_then(|p| p.imagem.clone());
         let avatar = match imagem {
-            Some(i) => img(i)
+            Some(i) => div()
                 .size(px(64.0))
                 .flex_none()
                 .rounded_full()
-                .object_fit(ObjectFit::Cover)
+                .overflow_hidden()
+                .child(img(i).size_full().rounded_full().object_fit(ObjectFit::Cover))
                 .into_any_element(),
             None => Self::avatar(&nome, 64.0).into_any_element(),
         };

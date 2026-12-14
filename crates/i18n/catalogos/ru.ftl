@@ -2900,6 +2900,22 @@ t-8feeabc5 = нет читаемых треков
 # tr: альбома нет в коллекции
 t-1a1bc7a6 = альбома нет в коллекции
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: ключ API недействителен: проверьте его на last.fm/api/accounts
+t-52a2e9b4 = ключ API недействителен: проверьте его на last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: подтвердите e-mail аккаунта MetaBrainz; до тех пор прослушивания хранятся здесь
+t-d4206e6c = подтвердите e-mail аккаунта MetaBrainz; до тех пор прослушивания хранятся здесь
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: доступ отозван в Last.fm: войдите снова
+t-28c1e3da = доступ отозван в Last.fm: войдите снова
+
+# pt: o token não vale mais: cole um novo
+# tr: токен больше не действует: вставьте новый
+t-bf1cda3d = токен больше не действует: вставьте новый
+
 # pt: Nada para desfazer
 # tr: Нечего отменять
 t-014be083 = Нечего отменять
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Меньше низких
 # pt: Migração
 # tr: Миграция
 t-f90fe392 = Миграция
+
+# pt: No máximo {n} filtros
+# tr: Не больше {n} фильтров
+t-cf514d49 = Не больше { $n } фильтров
 
 # pt: Nome do PC nos aparelhos
 # tr: Имя ПК на устройствах
@@ -5905,6 +5925,10 @@ t-85585288 = Сейчас: { $nome_atual }
 # tr: Сейчас: {nome_atual} · применяется, когда у обложки нет цвета или цвет обложки выключен
 t-68170255 = Сейчас: { $nome_atual } · применяется, когда у обложки нет цвета или цвет обложки выключен
 
+# pt: Agudos
+# tr: Высокие
+t-0b909272 = Высокие
+
 # pt: Ainda não procurou nesta sessão
 # tr: В этом сеансе ещё не искали
 t-2c9de66c = В этом сеансе ещё не искали
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Подробный
 # tr: Обнаруживать поддельный FLAC
 t-73d9ff24 = Обнаруживать поддельный FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Десять полос; выберите пресет или настройте вручную
-t-f8c5b2b4 = Десять полос; выберите пресет или настройте вручную
-
 # pt: Diagnóstico
 # tr: Диагностика
 t-aa72f032 = Диагностика
@@ -6325,9 +6345,21 @@ t-1140ff87 = Создать свою
 # tr: Закрывать в область уведомлений
 t-3b91c2d6 = Закрывать в область уведомлений
 
+# pt: Filtro
+# tr: Фильтр
+t-f7ca18fb = Фильтр
+
+# pt: Filtro {n}
+# tr: Фильтр {n}
+t-166c3c27 = Фильтр { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Фото и описания исполнителей
 t-13d826c2 = Фото и описания исполнителей
+
+# pt: Frequência
+# tr: Частота
+t-e2b67eee = Частота
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Работает даже при приложении в фоне
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Работают даже при приложении в фоне
 # tr: Работают даже при приложении в фоне · некоторые уже используются другой программой
 t-403a87a9 = Работают даже при приложении в фоне · некоторые уже используются другой программой
 
+# pt: Ganho
+# tr: Усиление
+t-cff2a01c = Усиление
+
 # pt: Grandes
 # tr: Крупные
 t-23aca2c1 = Крупные
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Крупные
 # pt: Gravar as estrelas nos arquivos
 # tr: Записывать оценки в файлы
 t-c2822f81 = Записывать оценки в файлы
+
+# pt: Graves
+# tr: Низкие
+t-dbf24173 = Низкие
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Сохраняет точку восстановления и переносит статистику, плейлисты, заказы и настройки. Приложение перезапустится
@@ -6733,6 +6773,14 @@ t-17aae17b = По умолчанию
 # tr: Для светлых панелей задач
 t-a4cb64ed = Для светлых панелей задач
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Параметрический: перетаскивайте точки (частота и усиление); колесо мыши на точке меняет её Q; двойной щелчок создаёт фильтр
+t-43e01339 = Параметрический: перетаскивайте точки (частота и усиление); колесо мыши на точке меняет её Q; двойной щелчок создаёт фильтр
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Параметрический: выберите пресет, импортируйте из AutoEQ или перетаскивайте точки
+t-2efefd9c = Параметрический: выберите пресет, импортируйте из AutoEQ или перетаскивайте точки
+
 # pt: Passos
 # tr: Шаги
 t-363c4ff2 = Шаги
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Запросить у конвейера по-настоящему 
 # tr: Мелкие
 t-42125457 = Мелкие
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Параметрический профиль звучит точно; полосы показывают приближение, а их перемещение возвращает десять полос
-t-6b5badcf = Параметрический профиль звучит точно; полосы показывают приближение, а их перемещение возвращает десять полос
-
 # pt: Perfis de conversão
 # tr: Профили конвертации
 t-0cb78546 = Профили конвертации
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Разрешения, права и что передаётся к�
 # pt: Personalizado
 # tr: Свой
 t-e6399c78 = Свой
+
+# pt: Pico
+# tr: Пик
+t-679bf464 = Пик
 
 # pt: Playlists nos dois sentidos
 # tr: Плейлисты в обе стороны
@@ -6828,6 +6876,10 @@ t-f8ead167 = Предусиление
 # pt: Pré-lançamento {v} disponível
 # tr: Доступен предрелиз {v}
 t-1ebec997 = Доступен предрелиз { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Кадров в секунду
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Создать ключ
 # tr: Создайте приложение в Discord Developer Portal с названием Audiophile (это название показывается в «Слушает»).
 t-1d0b693e = Создайте приложение в Discord Developer Portal с названием Audiophile (это название показывается в «Слушает»).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Создайте ключ API на Last.fm (бесплатно; в поле «Application name» укажите Audiophile).
-t-dff23fea = Создайте ключ API на Last.fm (бесплатно; в поле «Application name» укажите Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Создайте ключ API в Last.fm (в «Application name» укажите Audiophile). С 01.12.2026 новый ключ требует Last.fm Pro; уже имеющийся ключ продолжает скробблить бесплатно. Без Pro свободный вариант — ListenBrainz.
+t-ac455487 = Создайте ключ API в Last.fm (в «Application name» укажите Audiophile). С 01.12.2026 новый ключ требует Last.fm Pro; уже имеющийся ключ продолжает скробблить бесплатно. Без Pro свободный вариант — ListenBrainz.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: В ФОНЕ · ТОЛЬКО НА КОМПЬЮТЕРЕ

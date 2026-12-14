@@ -2900,6 +2900,22 @@ t-8feeabc5 = κανένα αναγνώσιμο κομμάτι
 # tr: άλμπουμ εκτός συλλογής
 t-1a1bc7a6 = άλμπουμ εκτός συλλογής
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: το κλειδί API δεν είναι έγκυρο: ελέγξτε το στο last.fm/api/accounts
+t-52a2e9b4 = το κλειδί API δεν είναι έγκυρο: ελέγξτε το στο last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: επιβεβαιώστε το e-mail του λογαριασμού σας MetaBrainz· μέχρι τότε οι ακροάσεις φυλάσσονται εδώ
+t-d4206e6c = επιβεβαιώστε το e-mail του λογαριασμού σας MetaBrainz· μέχρι τότε οι ακροάσεις φυλάσσονται εδώ
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: η πρόσβαση ανακλήθηκε στο Last.fm: συνδεθείτε ξανά
+t-28c1e3da = η πρόσβαση ανακλήθηκε στο Last.fm: συνδεθείτε ξανά
+
+# pt: o token não vale mais: cole um novo
+# tr: το token δεν ισχύει πια: επικολλήστε ένα νέο
+t-bf1cda3d = το token δεν ισχύει πια: επικολλήστε ένα νέο
+
 # pt: Nada para desfazer
 # tr: Δεν υπάρχει τίποτα για αναίρεση
 t-014be083 = Δεν υπάρχει τίποτα για αναίρεση
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Λιγότερα μπάσα
 # pt: Migração
 # tr: Μεταφορά
 t-f90fe392 = Μεταφορά
+
+# pt: No máximo {n} filtros
+# tr: Το πολύ {n} φίλτρα
+t-cf514d49 = Το πολύ { $n } φίλτρα
 
 # pt: Nome do PC nos aparelhos
 # tr: Όνομα του PC στις συσκευές
@@ -5905,6 +5925,10 @@ t-85585288 = Τώρα: { $nome_atual }
 # tr: Τώρα: {nome_atual} · ισχύει όταν το εξώφυλλο δεν έχει χρώμα ή το χρώμα εξώφυλλου είναι απενεργοποιημένο
 t-68170255 = Τώρα: { $nome_atual } · ισχύει όταν το εξώφυλλο δεν έχει χρώμα ή το χρώμα εξώφυλλου είναι απενεργοποιημένο
 
+# pt: Agudos
+# tr: Πρίμα
+t-0b909272 = Πρίμα
+
 # pt: Ainda não procurou nesta sessão
 # tr: Δεν έχει γίνει έλεγχος σε αυτή τη συνεδρία
 t-2c9de66c = Δεν έχει γίνει έλεγχος σε αυτή τη συνεδρία
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Αναλυτικό
 # tr: Ανίχνευση ψεύτικου FLAC
 t-73d9ff24 = Ανίχνευση ψεύτικου FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Δέκα μπάντες· επιλέξτε προκαθορισμένο ή ρυθμίστε με το χέρι
-t-f8c5b2b4 = Δέκα μπάντες· επιλέξτε προκαθορισμένο ή ρυθμίστε με το χέρι
-
 # pt: Diagnóstico
 # tr: Διαγνωστικά
 t-aa72f032 = Διαγνωστικά
@@ -6325,9 +6345,21 @@ t-1140ff87 = Φτιάξτε το δικό σας
 # tr: Κλείσιμο στην περιοχή ειδοποιήσεων
 t-3b91c2d6 = Κλείσιμο στην περιοχή ειδοποιήσεων
 
+# pt: Filtro
+# tr: Φίλτρο
+t-f7ca18fb = Φίλτρο
+
+# pt: Filtro {n}
+# tr: Φίλτρο {n}
+t-166c3c27 = Φίλτρο { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Φωτογραφίες και βιογραφικά καλλιτεχνών
 t-13d826c2 = Φωτογραφίες και βιογραφικά καλλιτεχνών
+
+# pt: Frequência
+# tr: Συχνότητα
+t-e2b67eee = Συχνότητα
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Λειτουργεί ακόμα και με την εφαρμογή στο παρασκήνιο
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Λειτουργούν ακόμα και με την εφαρμογ
 # tr: Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο · μερικές χρησιμοποιούνται ήδη από άλλο πρόγραμμα
 t-403a87a9 = Λειτουργούν ακόμα και με την εφαρμογή στο παρασκήνιο · μερικές χρησιμοποιούνται ήδη από άλλο πρόγραμμα
 
+# pt: Ganho
+# tr: Ενίσχυση
+t-cff2a01c = Ενίσχυση
+
 # pt: Grandes
 # tr: Μεγάλα
 t-23aca2c1 = Μεγάλα
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Μεγάλα
 # pt: Gravar as estrelas nos arquivos
 # tr: Εγγραφή των αστεριών στα αρχεία
 t-c2822f81 = Εγγραφή των αστεριών στα αρχεία
+
+# pt: Graves
+# tr: Μπάσα
+t-dbf24173 = Μπάσα
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Αποθηκεύει ένα σημείο επαναφοράς και φέρνει χρήση, λίστες, αιτήματα και ρυθμίσεις. Η εφαρμογή επανεκκινείται
@@ -6733,6 +6773,14 @@ t-17aae17b = Προεπιλογή
 # tr: Για ανοιχτές γραμμές εργασιών
 t-a4cb64ed = Για ανοιχτές γραμμές εργασιών
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Παραμετρικός: σύρετε τα σημεία (συχνότητα και ενίσχυση)· η ροδέλα πάνω σε σημείο αλλάζει το Q του· διπλό κλικ δημιουργεί φίλτρο
+t-43e01339 = Παραμετρικός: σύρετε τα σημεία (συχνότητα και ενίσχυση)· η ροδέλα πάνω σε σημείο αλλάζει το Q του· διπλό κλικ δημιουργεί φίλτρο
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Παραμετρικός: επιλέξτε προρύθμιση, εισαγάγετε από το AutoEQ ή σύρετε τα σημεία
+t-2efefd9c = Παραμετρικός: επιλέξτε προρύθμιση, εισαγάγετε από το AutoEQ ή σύρετε τα σημεία
+
 # pt: Passos
 # tr: Βήματα
 t-363c4ff2 = Βήματα
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Ζητήστε από τη γραμμή επεξεργασίας μ
 # tr: Μικρά
 t-42125457 = Μικρά
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Το παραμετρικό προφίλ παίζει ακριβώς· οι μπάρες δείχνουν προσέγγιση και η μετακίνησή τους επιστρέφει στις δέκα ζώνες
-t-6b5badcf = Το παραμετρικό προφίλ παίζει ακριβώς· οι μπάρες δείχνουν προσέγγιση και η μετακίνησή τους επιστρέφει στις δέκα ζώνες
-
 # pt: Perfis de conversão
 # tr: Προφίλ μετατροπής
 t-0cb78546 = Προφίλ μετατροπής
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Επιτρέπεται, δικαιώματα και τι πηγαί
 # pt: Personalizado
 # tr: Προσαρμοσμένο
 t-e6399c78 = Προσαρμοσμένο
+
+# pt: Pico
+# tr: Κορυφή
+t-679bf464 = Κορυφή
 
 # pt: Playlists nos dois sentidos
 # tr: Λίστες προς τις δύο κατευθύνσεις
@@ -6828,6 +6876,10 @@ t-f8ead167 = Προενίσχυση
 # pt: Pré-lançamento {v} disponível
 # tr: Διαθέσιμη προδημοσίευση {v}
 t-1ebec997 = Διαθέσιμη προδημοσίευση { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Καρέ ανά δευτερόλεπτο
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Δημιουργία κλειδιού
 # tr: Δημιουργήστε μια εφαρμογή στο Discord Developer Portal με το όνομα Audiophile (είναι το όνομα που εμφανίζεται στο «Ακούει»).
 t-1d0b693e = Δημιουργήστε μια εφαρμογή στο Discord Developer Portal με το όνομα Audiophile (είναι το όνομα που εμφανίζεται στο «Ακούει»).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Δημιουργήστε ένα κλειδί API στο Last.fm (δωρεάν· στο «Application name» βάλτε Audiophile).
-t-dff23fea = Δημιουργήστε ένα κλειδί API στο Last.fm (δωρεάν· στο «Application name» βάλτε Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Δημιουργήστε κλειδί API στο Last.fm (στο «Application name» βάλτε Audiophile). Από 01/12/2026 ένα νέο κλειδί απαιτεί Last.fm Pro· το κλειδί που ήδη έχετε συνεχίζει το scrobble δωρεάν. Χωρίς Pro, η ελεύθερη επιλογή είναι το ListenBrainz.
+t-ac455487 = Δημιουργήστε κλειδί API στο Last.fm (στο «Application name» βάλτε Audiophile). Από 01/12/2026 ένα νέο κλειδί απαιτεί Last.fm Pro· το κλειδί που ήδη έχετε συνεχίζει το scrobble δωρεάν. Χωρίς Pro, η ελεύθερη επιλογή είναι το ListenBrainz.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: ΣΤΟ ΠΑΡΑΣΚΗΝΙΟ · ΜΟΝΟ ΣΤΟΝ ΥΠΟΛΟΓΙΣΤΗ

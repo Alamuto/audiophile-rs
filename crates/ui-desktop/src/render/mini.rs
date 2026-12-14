@@ -51,8 +51,8 @@ impl Casca {
         };
         if self.mini_topo != Some(no_topo) {
             let hwnd = crate::integracao::hwnd_de(window);
-            // sem a moldura e os cantos do Windows: o mini desenha os próprios cantos
-            crate::sistema::sem_moldura(hwnd);
+            // cantos redondos do Windows 11 e uma borda fina do tema (a janela é opaca, do tamanho do mini)
+            crate::sistema::moldura_mini(hwnd, v.p.outline);
             crate::sistema::por_cima(hwnd, no_topo);
             self.mini_topo = Some(no_topo);
         }
@@ -72,6 +72,7 @@ impl Casca {
             }
         }
         let ativo = v.ac();
+        let pisca = self.mini_pisca_trava;
         let alternar = |id: &'static str, icone: &'static str, ligado: bool, dica: &'static str| {
             div()
                 .id(id)
@@ -82,6 +83,7 @@ impl Casca {
                 .justify_center()
                 .cursor_pointer()
                 .when(ligado, |d| d.bg(hsla(com_alfa(v.acento, 0.16))))
+                .when(id == "mini_trava" && pisca, |d| d.bg(hsla(com_alfa(v.acento, 0.55))))
                 .hover(move |s| s.bg(hover))
                 // só aparecem com o mouse em cima do mini (ligados, ficam à vista)
                 .opacity(if ligado { 1.0 } else { 0.0 })
@@ -122,11 +124,7 @@ impl Casca {
                 .mudar_config(|c| c.tocando.mini_travado = !c.tocando.mini_travado);
             cx.notify();
         }));
-        let mover = move |me: &mut Casca, w: &mut Window| {
-            if !me.motor.config().tocando.mini_travado {
-                w.start_window_move();
-            }
-        };
+        let mover = move |me: &mut Casca, w: &mut Window, cx: &mut Context<Casca>| me.mover_mini(w, cx);
         let b_formato = alternar(
             "mini_formato",
             if formato_capa { "picture-in-picture-2" } else { "square" },
@@ -165,18 +163,14 @@ impl Casca {
             .size_full()
             .opacity(self.motor.config().tocando.mini_opacidade.clamp(0.3, 1.0))
             .hover(|s| s.opacity(1.0))
-            .p(px(4.0))
+            .bg(v.sup())
             .font_family(t().tipo.familia.clone())
             .text_color(v.texto())
             .child(
                 div()
                     .size_full()
-                    .p(px(10.0))
-                    .rounded(px(t().raio.large))
+                    .p(px(12.0))
                     .bg(v.sup())
-                    .border_1()
-                    .border_color(hsla(com_alfa(v.p.outline, 0.8)))
-                    .shadow(sombra(3, self.escuro()))
                     .overflow_hidden()
                     .flex()
                     .gap(px(12.0))
@@ -187,7 +181,7 @@ impl Casca {
                             .flex_none()
                             .when(!travado, |d| d.cursor_grab())
                             .child(self.capa(hash_capa.as_deref(), 88.0, t().raio.medium, &v))
-                            .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, _| mover(me, w))),
+                            .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, cx| mover(me, w, cx))),
                     )
                     .child(
                         div()
@@ -222,7 +216,7 @@ impl Casca {
                                             )
                                             .on_mouse_down(
                                                 MouseButton::Left,
-                                                cx.listener(move |me, _, w, _| mover(me, w)),
+                                                cx.listener(move |me, _, w, cx| mover(me, w, cx)),
                                             ),
                                     )
                                     .child(b_formato)
@@ -273,15 +267,12 @@ impl Casca {
     /// O mini no formato capa (o "coverplayer" do Dopamine): a capa ocupa a janela; com o mouse em
     /// cima, um degradê escuro sobe de baixo com o nome, os controles e o progresso.
     fn mini_capa(&mut self, m: MiniCapa, botoes: [Stateful<Div>; 3], v: &V, cx: &mut Context<Self>) -> AnyElement {
-        let lado = crate::mini::LADO_CAPA - 8.0;
+        // a janela inteira é a capa: quadrada, sem margem
+        let lado = crate::mini::LADO_CAPA;
         let branco = gpui_kit::white();
         let fraco = gpui_kit::hsla(0.0, 0.0, 1.0, 0.72);
         let travado = m.travado;
-        let mover = move |me: &mut Casca, w: &mut Window| {
-            if !me.motor.config().tocando.mini_travado {
-                w.start_window_move();
-            }
-        };
+        let mover = move |me: &mut Casca, w: &mut Window, cx: &mut Context<Casca>| me.mover_mini(w, cx);
         let botao = |id: &'static str, icone: &'static str, tam: f32, d: f32, dica: &'static str| {
             div()
                 .id(id)
@@ -420,22 +411,18 @@ impl Casca {
             .size_full()
             .opacity(self.motor.config().tocando.mini_opacidade.clamp(0.3, 1.0))
             .hover(|s| s.opacity(1.0))
-            .p(px(4.0))
+            .bg(v.sup())
             .font_family(t().tipo.familia.clone())
             .child(
                 div()
                     .id("mini_capa")
                     .relative()
                     .size(px(lado))
-                    .rounded(px(t().raio.large))
                     .overflow_hidden()
                     .bg(v.sup())
-                    .border_1()
-                    .border_color(hsla(com_alfa(v.p.outline, 0.8)))
-                    .shadow(sombra(3, self.escuro()))
                     .when(!travado, |d| d.cursor_grab())
-                    .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, _| mover(me, w)))
-                    .child(self.capa(m.hash.as_deref(), lado, t().raio.large, v))
+                    .on_mouse_down(MouseButton::Left, cx.listener(move |me, _, w, cx| mover(me, w, cx)))
+                    .child(self.capa(m.hash.as_deref(), lado, 0.0, v))
                     .child(controles)
                     .child(painel)
                     .child(topo),
@@ -454,4 +441,27 @@ pub(crate) struct MiniCapa {
     tocando: bool,
     travado: bool,
     sempre_musica: bool,
+}
+
+impl Casca {
+    /// Arrasta o mini pela tela. Travado (o cadeado), ele fica onde está e o cadeado acende um instante,
+    /// para ficar claro por que não andou.
+    fn mover_mini(&mut self, w: &mut Window, cx: &mut Context<Self>) {
+        if !self.motor.config().tocando.mini_travado {
+            w.start_window_move();
+            return;
+        }
+        self.mini_pisca_trava = true;
+        cx.notify();
+        cx.spawn(async move |me, cx| {
+            cx.background_executor()
+                .timer(std::time::Duration::from_millis(900))
+                .await;
+            let _ = me.update(cx, |me, cx| {
+                me.mini_pisca_trava = false;
+                cx.notify();
+            });
+        })
+        .detach();
+    }
 }

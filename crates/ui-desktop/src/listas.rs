@@ -1038,6 +1038,21 @@ impl Casca {
                     return;
                 }
                 self.tocar_ids(&ids, comeco, *aleatorio);
+                // o ícone da janela mostra o mosaico da playlist (as mesmas até 4 capas da tela dela)
+                let mut capas: Vec<String> = Vec::new();
+                for it in self.listas.itens.iter() {
+                    if let Some(h) = it.fi.and_then(|fi| c.faixas[fi].capa.clone())
+                        && !capas.contains(&h)
+                    {
+                        capas.push(h);
+                        if capas.len() == 4 {
+                            break;
+                        }
+                    }
+                }
+                let caminhos = self.listas.itens.iter().map(|it| it.caminho.clone()).collect();
+                self.icone_playlist = Some((capas, caminhos));
+                self.atualizar_icone_da_janela();
             }
             AcaoLista::Exportar(id, formato) => self.exportar(*id, *formato, cx),
             AcaoLista::Importar => self.importar(cx),

@@ -314,6 +314,8 @@ impl Casca {
                     "discord" => tr!("Discord"),
                     _ => tr!("Serviço"),
                 };
+                // as mensagens do motor vêm em português, marcadas para o catálogo
+                let message = i18n::traduzir(&message);
                 if ok {
                     if service != "discord" {
                         self.avisar(format!("{nome}: {message}"), false);
@@ -333,21 +335,31 @@ impl Casca {
 
     /// A capa no ícone da barra de tarefas, quando a opção está ligada (senão, o ícone do app).
     pub fn atualizar_icone_da_janela(&mut self) {
-        let capa = self
-            .motor
-            .config()
-            .sistema
-            .capa_no_icone
-            .then(|| self.atual.as_ref().and_then(|a| a.capa.clone()))
-            .flatten();
+        // tocando de uma playlist: o mosaico dela (4 capas; menos que isso, a primeira, como na tela)
+        let capas: Vec<String> = if !self.motor.config().sistema.capa_no_icone {
+            Vec::new()
+        } else if let Some((capas, caminhos)) = self.icone_playlist.as_ref()
+            && !capas.is_empty()
+            && self.atual.as_ref().is_some_and(|a| caminhos.contains(&a.caminho))
+        {
+            if capas.len() == 4 {
+                capas.clone()
+            } else {
+                capas[..1].to_vec()
+            }
+        } else {
+            self.atual.as_ref().and_then(|a| a.capa.clone()).into_iter().collect()
+        };
+        let capa = (!capas.is_empty()).then(|| capas.join("+"));
         if capa == self.icone_capa {
             return;
         }
-        let caminho = capa
-            .as_ref()
+        let caminhos: Vec<std::path::PathBuf> = capas
+            .iter()
             .map(|h| core_library::capas::miniatura(&self.dir_capas, h))
-            .filter(|p| p.exists());
-        crate::sistema::icone_da_janela(self.hwnd, caminho.as_deref());
+            .filter(|p| p.exists())
+            .collect();
+        crate::sistema::icone_da_janela(self.hwnd, &caminhos);
         self.icone_capa = capa;
     }
 

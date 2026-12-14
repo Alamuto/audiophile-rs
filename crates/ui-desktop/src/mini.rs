@@ -91,7 +91,9 @@ fn abrir(me: &Casca, canto: gpui_kit::Point<gpui_kit::Pixels>, minimizar: bool, 
         is_movable: true,
         focus: true,
         show: true,
-        window_background: WindowBackgroundAppearance::Transparent,
+        // opaca: a transparência do Windows (SetWindowCompositionAttribute) cortava a sombra num retângulo e
+        // deixava restos da tela de trás nos cantos; os cantos redondos vêm do próprio DWM (`sistema::moldura_mini`)
+        window_background: WindowBackgroundAppearance::Opaque,
         window_bounds: Some(WindowBounds::Windowed(Bounds {
             origin: origem,
             size: size(px(larg), px(alt)),

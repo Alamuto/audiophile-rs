@@ -2900,6 +2900,22 @@ t-8feeabc5 = inga läsbara spår
 # tr: albumet finns inte i samlingen
 t-1a1bc7a6 = albumet finns inte i samlingen
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API-nyckeln är ogiltig: kontrollera den på last.fm/api/accounts
+t-52a2e9b4 = API-nyckeln är ogiltig: kontrollera den på last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: bekräfta e-postadressen för ditt MetaBrainz-konto; tills dess sparas lyssningarna här
+t-d4206e6c = bekräfta e-postadressen för ditt MetaBrainz-konto; tills dess sparas lyssningarna här
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: åtkomsten återkallades på Last.fm: logga in igen
+t-28c1e3da = åtkomsten återkallades på Last.fm: logga in igen
+
+# pt: o token não vale mais: cole um novo
+# tr: token gäller inte längre: klistra in en ny
+t-bf1cda3d = token gäller inte längre: klistra in en ny
+
 # pt: Nada para desfazer
 # tr: Inget att ångra
 t-014be083 = Inget att ångra
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Mindre bas
 # pt: Migração
 # tr: Migrering
 t-f90fe392 = Migrering
+
+# pt: No máximo {n} filtros
+# tr: Högst {n} filter
+t-cf514d49 = Högst { $n } filter
 
 # pt: Nome do PC nos aparelhos
 # tr: PC:ns namn på enheterna
@@ -5905,6 +5925,10 @@ t-85585288 = Nu: { $nome_atual }
 # tr: Nu: {nome_atual} · gäller när omslaget saknar färg eller omslagsfärgen är av
 t-68170255 = Nu: { $nome_atual } · gäller när omslaget saknar färg eller omslagsfärgen är av
 
+# pt: Agudos
+# tr: Diskant
+t-0b909272 = Diskant
+
 # pt: Ainda não procurou nesta sessão
 # tr: Inte sökt ännu under den här sessionen
 t-2c9de66c = Inte sökt ännu under den här sessionen
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Detaljerad
 # tr: Upptäck falsk FLAC
 t-73d9ff24 = Upptäck falsk FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Tio band; välj en förinställning eller justera för hand
-t-f8c5b2b4 = Tio band; välj en förinställning eller justera för hand
-
 # pt: Diagnóstico
 # tr: Diagnostik
 t-aa72f032 = Diagnostik
@@ -6325,9 +6345,21 @@ t-1140ff87 = Gör ett eget
 # tr: Stäng till aviseringsfältet
 t-3b91c2d6 = Stäng till aviseringsfältet
 
+# pt: Filtro
+# tr: Filter
+t-f7ca18fb = Filter
+
+# pt: Filtro {n}
+# tr: Filter {n}
+t-166c3c27 = Filter { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Artistfoton och biografier
 t-13d826c2 = Artistfoton och biografier
+
+# pt: Frequência
+# tr: Frekvens
+t-e2b67eee = Frekvens
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Fungerar även när appen är i bakgrunden
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Fungerar även när appen är i bakgrunden
 # tr: Fungerar även när appen är i bakgrunden · vissa används redan av ett annat program
 t-403a87a9 = Fungerar även när appen är i bakgrunden · vissa används redan av ett annat program
 
+# pt: Ganho
+# tr: Förstärkning
+t-cff2a01c = Förstärkning
+
 # pt: Grandes
 # tr: Stora
 t-23aca2c1 = Stora
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Stora
 # pt: Gravar as estrelas nos arquivos
 # tr: Skriv betygen i filerna
 t-c2822f81 = Skriv betygen i filerna
+
+# pt: Graves
+# tr: Bas
+t-dbf24173 = Bas
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Sparar en återställningspunkt och hämtar användning, spellistor, begäranden och inställningar. Appen startar om
@@ -6733,6 +6773,14 @@ t-17aae17b = Standard
 # tr: För ljusa aktivitetsfält
 t-a4cb64ed = För ljusa aktivitetsfält
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrisk: dra punkterna (frekvens och förstärkning); mushjulet på en punkt ändrar dess Q; dubbelklick skapar ett filter
+t-43e01339 = Parametrisk: dra punkterna (frekvens och förstärkning); mushjulet på en punkt ändrar dess Q; dubbelklick skapar ett filter
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrisk: välj en förinställning, importera från AutoEQ eller dra punkterna
+t-2efefd9c = Parametrisk: välj en förinställning, importera från AutoEQ eller dra punkterna
+
 # pt: Passos
 # tr: Steg
 t-363c4ff2 = Steg
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Be pipelinen om en verkligt förlustfri version
 # tr: Små
 t-42125457 = Små
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametrisk profil spelas exakt; staplarna visar en uppskattning, och att flytta dem växlar tillbaka till tio band
-t-6b5badcf = Parametrisk profil spelas exakt; staplarna visar en uppskattning, och att flytta dem växlar tillbaka till tio band
-
 # pt: Perfis de conversão
 # tr: Konverteringsprofiler
 t-0cb78546 = Konverteringsprofiler
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Tillåt, behörigheter och vad som skickas till var och en (Ctrl D)
 # pt: Personalizado
 # tr: Anpassad
 t-e6399c78 = Anpassad
+
+# pt: Pico
+# tr: Topp
+t-679bf464 = Topp
 
 # pt: Playlists nos dois sentidos
 # tr: Spellistor åt båda hållen
@@ -6828,6 +6876,10 @@ t-f8ead167 = Förstärkning
 # pt: Pré-lançamento {v} disponível
 # tr: Förhandsutgåva {v} finns
 t-1ebec997 = Förhandsutgåva { $v } finns
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Bildrutor per sekund
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Skapa nyckel
 # tr: Skapa ett program i Discord Developer Portal med namnet Audiophile (det är namnet som visas under ”Lyssnar på”).
 t-1d0b693e = Skapa ett program i Discord Developer Portal med namnet Audiophile (det är namnet som visas under ”Lyssnar på”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Skapa en API-nyckel på Last.fm (gratis; skriv Audiophile som ”Application name”).
-t-dff23fea = Skapa en API-nyckel på Last.fm (gratis; skriv Audiophile som ”Application name”).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Skapa en API-nyckel på Last.fm (skriv Audiophile i ”Application name”). Sedan 2026-12-01 kräver en ny nyckel Last.fm Pro; nyckeln du redan har fortsätter scrobbla gratis. Utan Pro är ListenBrainz det fria alternativet.
+t-ac455487 = Skapa en API-nyckel på Last.fm (skriv Audiophile i ”Application name”). Sedan 2026-12-01 kräver en ny nyckel Last.fm Pro; nyckeln du redan har fortsätter scrobbla gratis. Utan Pro är ListenBrainz det fria alternativet.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: I BAKGRUNDEN · BARA PÅ DATORN

@@ -1169,7 +1169,12 @@ impl Casca {
             return None;
         }
         let a = self.atual.clone()?;
-        let lado = (altura * 0.50).min(largura * 0.42).max(200.0);
+        // com os controles à vista, a capa divide a altura com eles; parado o mouse, eles somem e a capa
+        // cresce para o espaço que sobrou (mola suave, a mesma que esconde os controles)
+        let ui_agora = self.v("cc_ui", 1.0).clamp(0.0, 1.0);
+        let base = (altura * 0.50).min(largura * 0.42).max(200.0);
+        let grande = (altura * 0.70).min(largura * 0.56).max(base);
+        let lado = base + (grande - base) * (1.0 - ui_agora);
         let escala = 0.94 + 0.06 * k;
         let tocando = self.inst.estado == Estado::Tocando;
         // a linha da letra que está sendo cantada, se houver
@@ -1269,17 +1274,16 @@ impl Casca {
         .map(|(id, icone, rotulo, acao)| {
             div()
                 .id(id)
-                .w(px(76.0))
-                .py(px(6.0))
-                .rounded(px(t().raio.medium))
+                .size(px(36.0))
+                .rounded_full()
                 .flex()
-                .flex_col()
                 .items_center()
-                .gap(px(4.0))
-                .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.08))))
+                .justify_center()
+                .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
                 .cursor_pointer()
-                .child(ico(icone, 18.0, v.texto()))
-                .child(tipo(div(), t().tipo.micro).text_color(v.fraco()).child(rotulo))
+                .child(ico(icone, 17.0, v.fraco()))
+                .tooltip(move |w, cx| Tooltip::new(rotulo).build(w, cx))
+                .botao_a11y(rotulo)
                 .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)))
                 .into_any_element()
         })
@@ -1322,12 +1326,24 @@ impl Casca {
                     }
                 }))
                 .child(fundo)
+                // os atalhos (Dispositivos, Compartilhar, Letra, Fila, Mais) ficam no canto, como ícones
                 .child(
                     div()
                         .absolute()
                         .top(px(14.0))
                         .right(px(18.0))
+                        .flex()
+                        .items_center()
+                        .gap(px(4.0))
                         .opacity(ui)
+                        .children(atalhos)
+                        .child(
+                            div()
+                                .w(px(1.0))
+                                .h(px(20.0))
+                                .mx(px(6.0))
+                                .bg(hsla(com_alfa(v.p.text, 0.15))),
+                        )
                         .child(b_fechar),
                 )
                 .child(
@@ -1364,69 +1380,73 @@ impl Casca {
                                         .text_color(v.fraco())
                                         .text_center()
                                         .child(artistas(&a.artistas)),
-                                )
-                                // R7.8: Amei e "+" separados, como no celular
+                                ),
+                        )
+                        // a linha cantada, só quando há letra sincronizada
+                        .when_some(linha_atual, |d, linha| {
+                            d.child(
+                                div()
+                                    .h(px(30.0))
+                                    .max_w(px(760.0))
+                                    .px(px(24.0))
+                                    .text_size(px(20.0))
+                                    .line_height(px(30.0))
+                                    .font_weight(peso(600.0))
+                                    .text_color(hsla(com_alfa(v.p.text, 0.85)))
+                                    .truncate()
+                                    .child(linha),
+                            )
+                        })
+                        // progresso e controles: somem juntos e devolvem o espaço à capa
+                        .child(
+                            div()
+                                .h(px(118.0 * ui))
+                                .overflow_hidden()
+                                .flex()
+                                .flex_col()
+                                .items_center()
+                                .gap(px(18.0))
+                                .opacity(ui)
                                 .child(
                                     div()
-                                        .mt(px(6.0))
+                                        .w(px(lado.max(420.0)))
                                         .flex()
-                                        .gap(px(10.0))
-                                        .opacity(ui)
+                                        .items_center()
+                                        .gap(px(12.0))
+                                        .child(
+                                            tipo(div(), t().tipo.caption)
+                                                .font_features(tnum())
+                                                .text_color(v.fraco())
+                                                .child(tempo(pos)),
+                                        )
+                                        .child(
+                                            div()
+                                                .flex_1()
+                                                .h(px(4.0))
+                                                .rounded_full()
+                                                .bg(hsla(com_alfa(v.p.text, 0.15)))
+                                                .child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac())),
+                                        )
+                                        .child(
+                                            tipo(div(), t().tipo.caption)
+                                                .font_features(tnum())
+                                                .text_color(v.fraco())
+                                                .child(dur.map_or("–:––".into(), tempo)),
+                                        ),
+                                )
+                                // "+" e Amei nas pontas dos controles, como no celular
+                                .child(
+                                    div()
+                                        .flex()
+                                        .items_center()
+                                        .gap(px(28.0))
                                         .child(b_mais)
+                                        .child(b_ant)
+                                        .child(b_play)
+                                        .child(b_prox)
                                         .children(b_amei),
                                 ),
-                        )
-                        .child(
-                            div()
-                                .h(px(30.0))
-                                .max_w(px(760.0))
-                                .px(px(24.0))
-                                .text_size(px(20.0))
-                                .line_height(px(30.0))
-                                .font_weight(peso(600.0))
-                                .text_color(hsla(com_alfa(v.p.text, 0.85)))
-                                .truncate()
-                                .child(linha_atual.unwrap_or_default()),
-                        )
-                        .child(
-                            div()
-                                .w(px(lado.max(420.0)))
-                                .flex()
-                                .items_center()
-                                .gap(px(12.0))
-                                .opacity(ui)
-                                .child(
-                                    tipo(div(), t().tipo.caption)
-                                        .font_features(tnum())
-                                        .text_color(v.fraco())
-                                        .child(tempo(pos)),
-                                )
-                                .child(
-                                    div()
-                                        .flex_1()
-                                        .h(px(4.0))
-                                        .rounded_full()
-                                        .bg(hsla(com_alfa(v.p.text, 0.15)))
-                                        .child(div().h_full().w(relative(frac)).rounded_full().bg(v.ac())),
-                                )
-                                .child(
-                                    tipo(div(), t().tipo.caption)
-                                        .font_features(tnum())
-                                        .text_color(v.fraco())
-                                        .child(dur.map_or("–:––".into(), tempo)),
-                                ),
-                        )
-                        .child(
-                            div()
-                                .flex()
-                                .items_center()
-                                .gap(px(28.0))
-                                .opacity(ui)
-                                .child(b_ant)
-                                .child(b_play)
-                                .child(b_prox),
-                        )
-                        .child(div().flex().gap(px(18.0)).opacity(ui).children(atalhos)),
+                        ),
                 )
                 .into_any_element(),
         )

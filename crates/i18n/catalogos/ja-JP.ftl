@@ -2900,6 +2900,22 @@ t-8feeabc5 = 読めるトラックがありません
 # tr: アルバムがコレクションにありません
 t-1a1bc7a6 = アルバムがコレクションにありません
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API キーが無効です：last.fm/api/accounts で確認してください
+t-52a2e9b4 = API キーが無効です：last.fm/api/accounts で確認してください
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: MetaBrainz アカウントのメールアドレスを確認してください。それまで再生記録はここに保存されます
+t-d4206e6c = MetaBrainz アカウントのメールアドレスを確認してください。それまで再生記録はここに保存されます
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: Last.fm でアクセスが取り消されました：もう一度ログインしてください
+t-28c1e3da = Last.fm でアクセスが取り消されました：もう一度ログインしてください
+
+# pt: o token não vale mais: cole um novo
+# tr: トークンが無効になりました：新しいものを貼り付けてください
+t-bf1cda3d = トークンが無効になりました：新しいものを貼り付けてください
+
 # pt: Nada para desfazer
 # tr: 元に戻すものはありません
 t-014be083 = 元に戻すものはありません
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = 低音を弱く
 # pt: Migração
 # tr: 移行
 t-f90fe392 = 移行
+
+# pt: No máximo {n} filtros
+# tr: フィルターは最大 {n} 個まで
+t-cf514d49 = フィルターは最大 { $n } 個まで
 
 # pt: Nome do PC nos aparelhos
 # tr: デバイスに表示するPC名
@@ -5905,6 +5925,10 @@ t-85585288 = 現在: { $nome_atual }
 # tr: 現在: {nome_atual} · ジャケットに色がない場合、またはジャケットの色がオフの場合に使われます
 t-68170255 = 現在: { $nome_atual } · ジャケットに色がない場合、またはジャケットの色がオフの場合に使われます
 
+# pt: Agudos
+# tr: 高音
+t-0b909272 = 高音
+
 # pt: Ainda não procurou nesta sessão
 # tr: このセッションではまだ確認していません
 t-2c9de66c = このセッションではまだ確認していません
@@ -6225,10 +6249,6 @@ t-92f23bd5 = 詳細
 # tr: 偽のFLACを検出
 t-73d9ff24 = 偽のFLACを検出
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: 10バンド。プリセットを選ぶか、手動で調整します
-t-f8c5b2b4 = 10バンド。プリセットを選ぶか、手動で調整します
-
 # pt: Diagnóstico
 # tr: 診断
 t-aa72f032 = 診断
@@ -6325,9 +6345,21 @@ t-1140ff87 = 自分で作る
 # tr: 閉じると通知領域に移動
 t-3b91c2d6 = 閉じると通知領域に移動
 
+# pt: Filtro
+# tr: フィルター
+t-f7ca18fb = フィルター
+
+# pt: Filtro {n}
+# tr: フィルター {n}
+t-166c3c27 = フィルター { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: アーティストの写真と紹介文
 t-13d826c2 = アーティストの写真と紹介文
+
+# pt: Frequência
+# tr: 周波数
+t-e2b67eee = 周波数
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: アプリがバックグラウンドでも動作します
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = アプリがバックグラウンドでも動作します
 # tr: アプリがバックグラウンドでも動作します · 一部はすでに別のプログラムで使われています
 t-403a87a9 = アプリがバックグラウンドでも動作します · 一部はすでに別のプログラムで使われています
 
+# pt: Ganho
+# tr: ゲイン
+t-cff2a01c = ゲイン
+
 # pt: Grandes
 # tr: 大
 t-23aca2c1 = 大
@@ -6348,6 +6384,10 @@ t-23aca2c1 = 大
 # pt: Gravar as estrelas nos arquivos
 # tr: 星評価をファイルに書き込む
 t-c2822f81 = 星評価をファイルに書き込む
+
+# pt: Graves
+# tr: 低音
+t-dbf24173 = 低音
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: 復元ポイントを保存し、使用履歴、プレイリスト、リクエスト、設定を取り込みます。アプリは再起動します
@@ -6733,6 +6773,14 @@ t-17aae17b = 既定
 # tr: 明るいタスクバー向け
 t-a4cb64ed = 明るいタスクバー向け
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: パラメトリック：点をドラッグ（周波数とゲイン）。点の上でホイールを回すと Q が変わり、ダブルクリックでフィルターを追加します
+t-43e01339 = パラメトリック：点をドラッグ（周波数とゲイン）。点の上でホイールを回すと Q が変わり、ダブルクリックでフィルターを追加します
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: パラメトリック：プリセットを選ぶ、AutoEQ から読み込む、または点をドラッグ
+t-2efefd9c = パラメトリック：プリセットを選ぶ、AutoEQ から読み込む、または点をドラッグ
+
 # pt: Passos
 # tr: ステップ
 t-363c4ff2 = ステップ
@@ -6773,10 +6821,6 @@ t-6d332ca9 = パイプラインに本物のロスレス版を依頼
 # tr: 小
 t-42125457 = 小
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: パラメトリックプロファイルを正確に再生中。バーは近似表示で、動かすと 10 バンドに戻ります
-t-6b5badcf = パラメトリックプロファイルを正確に再生中。バーは近似表示で、動かすと 10 バンドに戻ります
-
 # pt: Perfis de conversão
 # tr: 変換プロファイル
 t-0cb78546 = 変換プロファイル
@@ -6788,6 +6832,10 @@ t-cc1ae24c = 許可、権限、それぞれに送る内容(Ctrl D)
 # pt: Personalizado
 # tr: カスタム
 t-e6399c78 = カスタム
+
+# pt: Pico
+# tr: ピーク
+t-679bf464 = ピーク
 
 # pt: Playlists nos dois sentidos
 # tr: 双方向のプレイリスト
@@ -6828,6 +6876,10 @@ t-f8ead167 = プリアンプ
 # pt: Pré-lançamento {v} disponível
 # tr: プレリリース{v}が利用可能です
 t-1ebec997 = プレリリース{ $v }が利用可能です
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: フレームレート
@@ -8277,9 +8329,9 @@ t-e2c66f83 = キーを作成
 # tr: Discord Developer PortalでAudiophileという名前のアプリケーションを作成してください(「Listening to」に表示される名前です)。
 t-1d0b693e = Discord Developer PortalでAudiophileという名前のアプリケーションを作成してください(「Listening to」に表示される名前です)。
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Last.fmでAPIキーを作成してください(無料。「Application name」にはAudiophileと入力)。
-t-dff23fea = Last.fmでAPIキーを作成してください(無料。「Application name」にはAudiophileと入力)。
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Last.fm で API キーを作成してください（“Application name” には Audiophile と入力）。2026/12/01 以降、新しいキーには Last.fm Pro が必要です。既存のキーは引き続き無料で scrobble できます。Pro なしなら ListenBrainz が無料の選択肢です。
+t-ac455487 = Last.fm で API キーを作成してください（“Application name” には Audiophile と入力）。2026/12/01 以降、新しいキーには Last.fm Pro が必要です。既存のキーは引き続き無料で scrobble できます。Pro なしなら ListenBrainz が無料の選択肢です。
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: バックグラウンド · コンピューターのみ

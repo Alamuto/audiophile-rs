@@ -2900,6 +2900,22 @@ t-8feeabc5 = okunabilir parça yok
 # tr: albüm koleksiyonda değil
 t-1a1bc7a6 = albüm koleksiyonda değil
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API anahtarı geçersiz: last.fm/api/accounts adresinden kontrol edin
+t-52a2e9b4 = API anahtarı geçersiz: last.fm/api/accounts adresinden kontrol edin
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: MetaBrainz hesabınızın e-postasını doğrulayın; o zamana kadar dinlemeler burada saklanır
+t-d4206e6c = MetaBrainz hesabınızın e-postasını doğrulayın; o zamana kadar dinlemeler burada saklanır
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: Last.fm'de erişim iptal edildi: yeniden giriş yapın
+t-28c1e3da = Last.fm'de erişim iptal edildi: yeniden giriş yapın
+
+# pt: o token não vale mais: cole um novo
+# tr: belirteç artık geçerli değil: yenisini yapıştırın
+t-bf1cda3d = belirteç artık geçerli değil: yenisini yapıştırın
+
 # pt: Nada para desfazer
 # tr: Geri alınacak bir şey yok
 t-014be083 = Geri alınacak bir şey yok
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Daha az bas
 # pt: Migração
 # tr: Taşıma
 t-f90fe392 = Taşıma
+
+# pt: No máximo {n} filtros
+# tr: En fazla {n} filtre
+t-cf514d49 = En fazla { $n } filtre
 
 # pt: Nome do PC nos aparelhos
 # tr: Cihazlarda PC adı
@@ -5905,6 +5925,10 @@ t-85585288 = Şu an: { $nome_atual }
 # tr: Şu an: {nome_atual} · kapakta renk olmadığında veya kapak rengi kapalıyken geçerli olur
 t-68170255 = Şu an: { $nome_atual } · kapakta renk olmadığında veya kapak rengi kapalıyken geçerli olur
 
+# pt: Agudos
+# tr: Tiz
+t-0b909272 = Tiz
+
 # pt: Ainda não procurou nesta sessão
 # tr: Bu oturumda henüz aranmadı
 t-2c9de66c = Bu oturumda henüz aranmadı
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Ayrıntılı
 # tr: Sahte FLAC'i algıla
 t-73d9ff24 = Sahte FLAC'i algıla
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: On bant; hazır ayar seçin veya elle ayarlayın
-t-f8c5b2b4 = On bant; hazır ayar seçin veya elle ayarlayın
-
 # pt: Diagnóstico
 # tr: Tanılama
 t-aa72f032 = Tanılama
@@ -6325,9 +6345,21 @@ t-1140ff87 = Kendinizinkini yapın
 # tr: Bildirim alanına kapat
 t-3b91c2d6 = Bildirim alanına kapat
 
+# pt: Filtro
+# tr: Filtre
+t-f7ca18fb = Filtre
+
+# pt: Filtro {n}
+# tr: Filtre {n}
+t-166c3c27 = Filtre { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Sanatçı fotoğrafları ve özetleri
 t-13d826c2 = Sanatçı fotoğrafları ve özetleri
+
+# pt: Frequência
+# tr: Frekans
+t-e2b67eee = Frekans
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Uygulama arka plandayken de çalışır
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Uygulama arka plandayken de çalışırlar
 # tr: Uygulama arka plandayken de çalışırlar · bazıları zaten başka bir program tarafından kullanılıyor
 t-403a87a9 = Uygulama arka plandayken de çalışırlar · bazıları zaten başka bir program tarafından kullanılıyor
 
+# pt: Ganho
+# tr: Kazanç
+t-cff2a01c = Kazanç
+
 # pt: Grandes
 # tr: Büyük
 t-23aca2c1 = Büyük
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Büyük
 # pt: Gravar as estrelas nos arquivos
 # tr: Puanları dosyalara yaz
 t-c2822f81 = Puanları dosyalara yaz
+
+# pt: Graves
+# tr: Bas
+t-dbf24173 = Bas
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Bir geri dönüş noktası kaydeder ve kullanımı, çalma listelerini, istekleri ve ayarları getirir. Uygulama yeniden başlar
@@ -6733,6 +6773,14 @@ t-17aae17b = Varsayılan
 # tr: Açık görev çubukları için
 t-a4cb64ed = Açık görev çubukları için
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrik: noktaları sürükleyin (frekans ve kazanç); bir nokta üzerinde fare tekerleği Q'yu değiştirir; çift tıklama filtre ekler
+t-43e01339 = Parametrik: noktaları sürükleyin (frekans ve kazanç); bir nokta üzerinde fare tekerleği Q'yu değiştirir; çift tıklama filtre ekler
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrik: bir hazır ayar seçin, AutoEQ'dan içe aktarın veya noktaları sürükleyin
+t-2efefd9c = Parametrik: bir hazır ayar seçin, AutoEQ'dan içe aktarın veya noktaları sürükleyin
+
 # pt: Passos
 # tr: Adımlar
 t-363c4ff2 = Adımlar
@@ -6773,10 +6821,6 @@ t-6d332ca9 = İşlem hattından gerçekten kayıpsız bir sürüm iste
 # tr: Küçük
 t-42125457 = Küçük
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametrik profil birebir çalıyor; çubuklar yaklaşık bir görünüm verir, onları oynatmak on banda döner
-t-6b5badcf = Parametrik profil birebir çalıyor; çubuklar yaklaşık bir görünüm verir, onları oynatmak on banda döner
-
 # pt: Perfis de conversão
 # tr: Dönüştürme profilleri
 t-0cb78546 = Dönüştürme profilleri
@@ -6788,6 +6832,10 @@ t-cc1ae24c = İzin verin, izinleri ve her birine nelerin gideceğini ayarlayın 
 # pt: Personalizado
 # tr: Özel
 t-e6399c78 = Özel
+
+# pt: Pico
+# tr: Tepe
+t-679bf464 = Tepe
 
 # pt: Playlists nos dois sentidos
 # tr: Çalma listeleri iki yönlü
@@ -6828,6 +6876,10 @@ t-f8ead167 = Ön yükseltme
 # pt: Pré-lançamento {v} disponível
 # tr: {v} ön sürümü hazır
 t-1ebec997 = { $v } ön sürümü hazır
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Saniyedeki kare
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Anahtar oluştur
 # tr: Discord Developer Portal'da Audiophile adıyla bir uygulama oluşturun (“Dinliyor” altında görünen ad budur).
 t-1d0b693e = Discord Developer Portal'da Audiophile adıyla bir uygulama oluşturun (“Dinliyor” altında görünen ad budur).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Last.fm'de bir API anahtarı oluşturun (ücretsiz; “Application name” alanına Audiophile yazın).
-t-dff23fea = Last.fm'de bir API anahtarı oluşturun (ücretsiz; “Application name” alanına Audiophile yazın).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Last.fm'de bir API anahtarı oluşturun (“Application name” alanına Audiophile yazın). 01.12.2026'dan beri yeni anahtar Last.fm Pro gerektiriyor; mevcut anahtarınız ücretsiz scrobble yapmaya devam eder. Pro olmadan ücretsiz seçenek ListenBrainz'dir.
+t-ac455487 = Last.fm'de bir API anahtarı oluşturun (“Application name” alanına Audiophile yazın). 01.12.2026'dan beri yeni anahtar Last.fm Pro gerektiriyor; mevcut anahtarınız ücretsiz scrobble yapmaya devam eder. Pro olmadan ücretsiz seçenek ListenBrainz'dir.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: ARKA PLANDA · YALNIZCA BİLGİSAYARDA

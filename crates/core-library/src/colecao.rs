@@ -829,7 +829,7 @@ pub fn proximidade(filtro: &str, texto: &str) -> u8 {
 
 /// A proximidade de um item com um texto principal (o título; o nome) e outros (artista, álbum): o que casa
 /// no principal vem antes; depois o que casa nos outros (5 inteiro, 6 pedaço); por fim o aproximado.
-fn proximidade_item(filtro: &str, principal: &str, outros: &[&str]) -> u8 {
+pub fn proximidade_item(filtro: &str, principal: &str, outros: &[&str]) -> u8 {
     let p = proximidade(filtro, principal);
     if p <= 4 {
         return p;

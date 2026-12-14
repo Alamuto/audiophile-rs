@@ -2900,6 +2900,22 @@ t-8feeabc5 = 읽을 수 있는 트랙이 없습니다
 # tr: 컬렉션에 없는 앨범
 t-1a1bc7a6 = 컬렉션에 없는 앨범
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
+t-52a2e9b4 = API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: MetaBrainz 계정 이메일을 인증하세요. 그때까지 감상 기록은 여기에 보관됩니다
+t-d4206e6c = MetaBrainz 계정 이메일을 인증하세요. 그때까지 감상 기록은 여기에 보관됩니다
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: Last.fm에서 접근이 취소되었습니다: 다시 로그인하세요
+t-28c1e3da = Last.fm에서 접근이 취소되었습니다: 다시 로그인하세요
+
+# pt: o token não vale mais: cole um novo
+# tr: 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
+t-bf1cda3d = 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
+
 # pt: Nada para desfazer
 # tr: 취소할 항목이 없어요
 t-014be083 = 취소할 항목이 없어요
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = 저음 줄이기
 # pt: Migração
 # tr: 마이그레이션
 t-f90fe392 = 마이그레이션
+
+# pt: No máximo {n} filtros
+# tr: 필터는 최대 {n}개
+t-cf514d49 = 필터는 최대 { $n }개
 
 # pt: Nome do PC nos aparelhos
 # tr: 기기에 표시되는 PC 이름
@@ -5905,6 +5925,10 @@ t-85585288 = 현재: { $nome_atual }
 # tr: 현재: {nome_atual} · 커버에 색이 없거나 커버 색상이 꺼져 있을 때 적용돼요
 t-68170255 = 현재: { $nome_atual } · 커버에 색이 없거나 커버 색상이 꺼져 있을 때 적용돼요
 
+# pt: Agudos
+# tr: 고음
+t-0b909272 = 고음
+
 # pt: Ainda não procurou nesta sessão
 # tr: 이번 세션에서는 아직 확인하지 않았어요
 t-2c9de66c = 이번 세션에서는 아직 확인하지 않았어요
@@ -6225,10 +6249,6 @@ t-92f23bd5 = 상세
 # tr: 가짜 FLAC 감지
 t-73d9ff24 = 가짜 FLAC 감지
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: 10밴드. 프리셋을 고르거나 직접 조정하세요
-t-f8c5b2b4 = 10밴드. 프리셋을 고르거나 직접 조정하세요
-
 # pt: Diagnóstico
 # tr: 진단
 t-aa72f032 = 진단
@@ -6325,9 +6345,21 @@ t-1140ff87 = 직접 만들기
 # tr: 알림 영역으로 닫기
 t-3b91c2d6 = 알림 영역으로 닫기
 
+# pt: Filtro
+# tr: 필터
+t-f7ca18fb = 필터
+
+# pt: Filtro {n}
+# tr: 필터 {n}
+t-166c3c27 = 필터 { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: 아티스트 사진 및 소개
 t-13d826c2 = 아티스트 사진 및 소개
+
+# pt: Frequência
+# tr: 주파수
+t-e2b67eee = 주파수
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: 앱이 백그라운드에 있어도 작동해요
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = 앱이 백그라운드에 있어도 작동해요
 # tr: 앱이 백그라운드에 있어도 작동해요 · 일부는 이미 다른 프로그램에서 사용 중이에요
 t-403a87a9 = 앱이 백그라운드에 있어도 작동해요 · 일부는 이미 다른 프로그램에서 사용 중이에요
 
+# pt: Ganho
+# tr: 게인
+t-cff2a01c = 게인
+
 # pt: Grandes
 # tr: 크게
 t-23aca2c1 = 크게
@@ -6348,6 +6384,10 @@ t-23aca2c1 = 크게
 # pt: Gravar as estrelas nos arquivos
 # tr: 파일에 별점 기록
 t-c2822f81 = 파일에 별점 기록
+
+# pt: Graves
+# tr: 저음
+t-dbf24173 = 저음
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: 복원 지점을 저장하고 사용 기록, 재생목록, 요청, 설정을 가져와요. 앱이 다시 시작돼요
@@ -6733,6 +6773,14 @@ t-17aae17b = 기본값
 # tr: 밝은 작업 표시줄용
 t-a4cb64ed = 밝은 작업 표시줄용
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: 파라메트릭: 점을 끌어 주파수와 게인을 조정하고, 점 위에서 마우스 휠로 Q를 바꾸며, 두 번 클릭하면 필터가 추가됩니다
+t-43e01339 = 파라메트릭: 점을 끌어 주파수와 게인을 조정하고, 점 위에서 마우스 휠로 Q를 바꾸며, 두 번 클릭하면 필터가 추가됩니다
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: 파라메트릭: 프리셋을 고르거나 AutoEQ에서 가져오거나 점을 끌어 보세요
+t-2efefd9c = 파라메트릭: 프리셋을 고르거나 AutoEQ에서 가져오거나 점을 끌어 보세요
+
 # pt: Passos
 # tr: 단계
 t-363c4ff2 = 단계
@@ -6773,10 +6821,6 @@ t-6d332ca9 = 파이프라인에 진짜 무손실 버전 요청
 # tr: 작게
 t-42125457 = 작게
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: 파라메트릭 프로필을 정확하게 재생 중입니다. 막대는 근사치이며, 움직이면 10밴드로 돌아갑니다
-t-6b5badcf = 파라메트릭 프로필을 정확하게 재생 중입니다. 막대는 근사치이며, 움직이면 10밴드로 돌아갑니다
-
 # pt: Perfis de conversão
 # tr: 변환 프로필
 t-0cb78546 = 변환 프로필
@@ -6788,6 +6832,10 @@ t-cc1ae24c = 허용, 권한, 각 기기로 보낼 항목 (Ctrl D)
 # pt: Personalizado
 # tr: 사용자 지정
 t-e6399c78 = 사용자 지정
+
+# pt: Pico
+# tr: 피크
+t-679bf464 = 피크
 
 # pt: Playlists nos dois sentidos
 # tr: 재생목록 양방향 동기화
@@ -6828,6 +6876,10 @@ t-f8ead167 = 프리앰프
 # pt: Pré-lançamento {v} disponível
 # tr: 사전 릴리스 {v}을(를) 사용할 수 있어요
 t-1ebec997 = 사전 릴리스 { $v }을(를) 사용할 수 있어요
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: 초당 프레임 수
@@ -8277,9 +8329,9 @@ t-e2c66f83 = 키 만들기
 # tr: Discord Developer Portal에서 이름이 Audiophile인 애플리케이션을 만드세요 (“듣는 중”에 표시되는 이름이에요).
 t-1d0b693e = Discord Developer Portal에서 이름이 Audiophile인 애플리케이션을 만드세요 (“듣는 중”에 표시되는 이름이에요).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Last.fm에서 API 키를 만드세요 (무료. “Application name”에는 Audiophile을 입력하세요).
-t-dff23fea = Last.fm에서 API 키를 만드세요 (무료. “Application name”에는 Audiophile을 입력하세요).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Last.fm에서 API 키를 만드세요(“Application name”에 Audiophile 입력). 2026/12/01부터 새 키는 Last.fm Pro가 필요하며, 이미 있는 키는 계속 무료로 스크로블합니다. Pro가 없다면 ListenBrainz가 무료 대안입니다.
+t-ac455487 = Last.fm에서 API 키를 만드세요(“Application name”에 Audiophile 입력). 2026/12/01부터 새 키는 Last.fm Pro가 필요하며, 이미 있는 키는 계속 무료로 스크로블합니다. Pro가 없다면 ListenBrainz가 무료 대안입니다.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: 백그라운드 · 컴퓨터에서만

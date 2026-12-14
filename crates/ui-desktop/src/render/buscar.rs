@@ -301,39 +301,65 @@ impl Casca {
                 if nada {
                     corpo = corpo.child(vazio(trf!("Nada na sua coleção com “{q}”.", q = q)));
                 }
-                if !a.faixas.is_empty() {
-                    let el = self.faixas_grade(&a.faixas, util, 2, v, cx);
-                    corpo = corpo.child(Self::entrar(
-                        self.secao_resultado(tr!("Faixas"), 1, a.faixas.len(), el, v, cx),
-                        1,
-                        p,
-                    ));
-                }
-                if !a.albuns.is_empty() {
-                    let l: Vec<usize> = a.albuns.iter().copied().take(cols).collect();
-                    let el = self.linha_albuns(&l, w, v, cx);
-                    corpo = corpo.child(Self::entrar(
-                        self.secao_resultado(tr!("Álbuns"), 2, a.albuns.len(), el, v, cx),
-                        2,
-                        p,
-                    ));
-                }
-                if !a.artistas.is_empty() {
-                    let el = self.linha_artistas(&a.artistas, cols, w, v, cx);
-                    corpo = corpo.child(Self::entrar(
-                        self.secao_resultado(tr!("Artistas"), 3, a.artistas.len(), el, v, cx),
+                // as seções na ordem do quanto o melhor item de cada uma casa com a busca: "eagles" põe o
+                // artista Eagles (nome igual) antes das faixas que só têm Eagles no artista
+                let mut ordem: Vec<(u8, usize)> = vec![
+                    (ordem_faixas(c, &a.faixas, q), 1),
+                    (ordem_albuns(c, &a.albuns, q), 2),
+                    (
+                        a.artistas
+                            .first()
+                            .map_or(u8::MAX, |n| core_library::colecao::proximidade(q, n)),
                         3,
-                        p,
-                    ));
-                }
-                if !a.playlists.is_empty() {
-                    let l: Vec<i64> = a.playlists.iter().copied().take(cols).collect();
-                    let el = self.linha_playlists(&l, w, v, cx);
-                    corpo = corpo.child(Self::entrar(
-                        self.secao_resultado(tr!("Playlists"), 4, a.playlists.len(), el, v, cx),
+                    ),
+                    (
+                        a.playlists
+                            .first()
+                            .and_then(|id| nomes.iter().find(|(i, _)| i == id))
+                            .map_or(u8::MAX, |(_, n)| core_library::colecao::proximidade(q, n)),
                         4,
-                        p,
-                    ));
+                    ),
+                ];
+                ordem.sort_by_key(|&(nota, secao)| (nota, secao));
+                for (pos, &(_, secao)) in ordem.iter().enumerate() {
+                    let atraso = pos + 1;
+                    match secao {
+                        1 if !a.faixas.is_empty() => {
+                            let el = self.faixas_grade(&a.faixas, util, 2, v, cx);
+                            corpo = corpo.child(Self::entrar(
+                                self.secao_resultado(tr!("Faixas"), 1, a.faixas.len(), el, v, cx),
+                                atraso,
+                                p,
+                            ));
+                        }
+                        2 if !a.albuns.is_empty() => {
+                            let l: Vec<usize> = a.albuns.iter().copied().take(cols).collect();
+                            let el = self.linha_albuns(&l, w, v, cx);
+                            corpo = corpo.child(Self::entrar(
+                                self.secao_resultado(tr!("Álbuns"), 2, a.albuns.len(), el, v, cx),
+                                atraso,
+                                p,
+                            ));
+                        }
+                        3 if !a.artistas.is_empty() => {
+                            let el = self.linha_artistas(&a.artistas, cols, w, v, cx);
+                            corpo = corpo.child(Self::entrar(
+                                self.secao_resultado(tr!("Artistas"), 3, a.artistas.len(), el, v, cx),
+                                atraso,
+                                p,
+                            ));
+                        }
+                        4 if !a.playlists.is_empty() => {
+                            let l: Vec<i64> = a.playlists.iter().copied().take(cols).collect();
+                            let el = self.linha_playlists(&l, w, v, cx);
+                            corpo = corpo.child(Self::entrar(
+                                self.secao_resultado(tr!("Playlists"), 4, a.playlists.len(), el, v, cx),
+                                atraso,
+                                p,
+                            ));
+                        }
+                        _ => {}
+                    }
                 }
                 corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, nada, v, cx), 5, p));
             }
@@ -1082,4 +1108,20 @@ pub(super) fn cartao_categoria(nome: &str, sub: Option<&str>, icone: &'static st
                     .child(s.to_owned()),
             )
         })
+}
+
+/// A nota da melhor faixa (a primeira, já ordenada pela proximidade): menor casa mais.
+fn ordem_faixas(c: &core_library::colecao::Colecao, faixas: &[usize], q: &str) -> u8 {
+    faixas.first().map_or(u8::MAX, |&i| {
+        let f = &c.faixas[i];
+        core_library::colecao::proximidade_item(q, f.titulo_ou_arquivo(), &[&f.artistas_texto(), &f.album])
+    })
+}
+
+/// A nota do melhor álbum.
+fn ordem_albuns(c: &core_library::colecao::Colecao, albuns: &[usize], q: &str) -> u8 {
+    albuns.first().map_or(u8::MAX, |&i| {
+        let a = &c.albuns[i];
+        core_library::colecao::proximidade_item(q, &a.titulo, &[&a.artista])
+    })
 }

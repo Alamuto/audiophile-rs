@@ -2900,6 +2900,22 @@ t-8feeabc5 = tu stranên xwendinbar tune
 # tr: albûm li derveyî komê ye
 t-1a1bc7a6 = albûm li derveyî komê ye
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
+t-52a2e9b4 = mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: e-nameya hesabê xwe yê MetaBrainz piştrast bike; heta wê demê guhdarî li vir têne parastin
+t-d4206e6c = e-nameya hesabê xwe yê MetaBrainz piştrast bike; heta wê demê guhdarî li vir têne parastin
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: gihîştin li Last.fm hate betalkirin: dîsa têkeve
+t-28c1e3da = gihîştin li Last.fm hate betalkirin: dîsa têkeve
+
+# pt: o token não vale mais: cole um novo
+# tr: token êdî ne derbasdar e: yekî nû bizeliqîne
+t-bf1cda3d = token êdî ne derbasdar e: yekî nû bizeliqîne
+
 # pt: Nada para desfazer
 # tr: Tiştek ji bo betalkirinê tune
 t-014be083 = Tiştek ji bo betalkirinê tune
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Bas kêmtir
 # pt: Migração
 # tr: Koç
 t-f90fe392 = Koç
+
+# pt: No máximo {n} filtros
+# tr: Herî zêde {n} parzûn
+t-cf514d49 = Herî zêde { $n } parzûn
 
 # pt: Nome do PC nos aparelhos
 # tr: Navê PC li ser cîhazan
@@ -5905,6 +5925,10 @@ t-85585288 = Niha: { $nome_atual }
 # tr: Niha: {nome_atual} · dema berg reng tune be an rengê bergê girtî be derbas dibe
 t-68170255 = Niha: { $nome_atual } · dema berg reng tune be an rengê bergê girtî be derbas dibe
 
+# pt: Agudos
+# tr: Tîz
+t-0b909272 = Tîz
+
 # pt: Ainda não procurou nesta sessão
 # tr: Di vê danişînê de hêj nehatiye lêgerîn
 t-2c9de66c = Di vê danişînê de hêj nehatiye lêgerîn
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Bi hûrgulî
 # tr: FLAC-a sexte nas bike
 t-73d9ff24 = FLAC-a sexte nas bike
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Deh band; yek ji pêşsazkirinan hilbijêre an bi dest biguherîne
-t-f8c5b2b4 = Deh band; yek ji pêşsazkirinan hilbijêre an bi dest biguherîne
-
 # pt: Diagnóstico
 # tr: Teşhîs
 t-aa72f032 = Teşhîs
@@ -6325,9 +6345,21 @@ t-1140ff87 = Ya xwe çêke
 # tr: Ber bi deverê agahdariyan ve bigire
 t-3b91c2d6 = Ber bi deverê agahdariyan ve bigire
 
+# pt: Filtro
+# tr: Parzûn
+t-f7ca18fb = Parzûn
+
+# pt: Filtro {n}
+# tr: Parzûn {n}
+t-166c3c27 = Parzûn { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Wêne û kurtenivîsên hunermendan
 t-13d826c2 = Wêne û kurtenivîsên hunermendan
+
+# pt: Frequência
+# tr: Frekans
+t-e2b67eee = Frekans
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Tevî sepan di paşperdeyê de jî dixebite
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Tevî sepan di paşperdeyê de jî dixebitin
 # tr: Tevî sepan di paşperdeyê de jî dixebitin · hin ji wan berê ji bernameyeke din re ne
 t-403a87a9 = Tevî sepan di paşperdeyê de jî dixebitin · hin ji wan berê ji bernameyeke din re ne
 
+# pt: Ganho
+# tr: Zêdekirin
+t-cff2a01c = Zêdekirin
+
 # pt: Grandes
 # tr: Mezin
 t-23aca2c1 = Mezin
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Mezin
 # pt: Gravar as estrelas nos arquivos
 # tr: Stêrkan di nav pelan de binivîse
 t-c2822f81 = Stêrkan di nav pelan de binivîse
+
+# pt: Graves
+# tr: Bas
+t-dbf24173 = Bas
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Xalek vegerê tomar dike û bikaranîn, lîsteyên lêdanê, daxwaz û mîhengan tîne. Sepan ji nû ve dest pê dike
@@ -6733,6 +6773,14 @@ t-17aae17b = Bingehîn
 # tr: Ji bo darikên karan ên ronî
 t-a4cb64ed = Ji bo darikên karan ên ronî
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrîk: xalan bikişîne (frekans û zêdekirin); çerxa mişkê li ser xalekê Q-ya wê diguherîne; du klîk parzûnek çêdikin
+t-43e01339 = Parametrîk: xalan bikişîne (frekans û zêdekirin); çerxa mişkê li ser xalekê Q-ya wê diguherîne; du klîk parzûnek çêdikin
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrîk: amadekirinek hilbijêre, ji AutoEQ îthal bike an xalan bikişîne
+t-2efefd9c = Parametrîk: amadekirinek hilbijêre, ji AutoEQ îthal bike an xalan bikişîne
+
 # pt: Passos
 # tr: Gav
 t-363c4ff2 = Gav
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
 # tr: Biçûk
 t-42125457 = Biçûk
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Profîla parametrîk tam lê dixe; bar nêzîkatiyekê nîşan didin, û livandina wan vedigere deh bandan
-t-6b5badcf = Profîla parametrîk tam lê dixe; bar nêzîkatiyekê nîşan didin, û livandina wan vedigere deh bandan
-
 # pt: Perfis de conversão
 # tr: Profîlên vegerandinê
 t-0cb78546 = Profîlên vegerandinê
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Destûr bide, destûr û ya diçe her yekê (Ctrl D)
 # pt: Personalizado
 # tr: Taybet
 t-e6399c78 = Taybet
+
+# pt: Pico
+# tr: Lûtke
+t-679bf464 = Lûtke
 
 # pt: Playlists nos dois sentidos
 # tr: Lîsteyên lêdanê di her du alî de
@@ -6828,6 +6876,10 @@ t-f8ead167 = Pêşzêdekirin
 # pt: Pré-lançamento {v} disponível
 # tr: Pêşweşana {v} heye
 t-1ebec997 = Pêşweşana { $v } heye
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Çarçove di çirkeyê de
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Mifte çêke
 # tr: Di Discord Developer Portal de sepanekê bi navê Audiophile çêke (ev navê ye ku di “Guhdarî dike” de xuya dibe).
 t-1d0b693e = Di Discord Developer Portal de sepanekê bi navê Audiophile çêke (ev navê ye ku di “Guhdarî dike” de xuya dibe).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Li Last.fm mifteyek API çêke (belaş e; di “Application name” de Audiophile bike).
-t-dff23fea = Li Last.fm mifteyek API çêke (belaş e; di “Application name” de Audiophile bike).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Li Last.fm mifteyek API çêbike (li “Application name” Audiophile binivîse). Ji 01/12/2026 ve mifteya nû Last.fm Pro dixwaze; mifteya ku te heye belaş scrobble dike. Bê Pro, ListenBrainz vebijarka azad e.
+t-ac455487 = Li Last.fm mifteyek API çêbike (li “Application name” Audiophile binivîse). Ji 01/12/2026 ve mifteya nû Last.fm Pro dixwaze; mifteya ku te heye belaş scrobble dike. Bê Pro, ListenBrainz vebijarka azad e.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: LI PAŞ·ZEMÎNÊ · TENÊ LI KOMPUTERÊ

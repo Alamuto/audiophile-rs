@@ -35,8 +35,10 @@ impl Casca {
             let mut e = self.vis_estado.borrow_mut();
             // a caixa vem do desenho; quem a grava é o canvas abaixo
             let caixa = e.caixa;
+            // as ilhas pintam por cima da janela inteira: com a capa cheia ou um diálogo na frente, somem
+            let coberta = self.ilhas_cobertas();
             let novo = crate::ilhas::EstadoVis {
-                caixa: if novo.aberto < 0.01 { None } else { caixa },
+                caixa: if novo.aberto < 0.01 || coberta { None } else { caixa },
                 ..novo
             };
             let m = *e != novo;
@@ -81,6 +83,7 @@ impl Casca {
         let dica: SharedString = trf!("Visualizador · {a0} (clique troca)", a0 = rotulo_estilo(&estilo)).into();
         let compartilhado = self.vis_estado.clone();
         let vis = self.vis.clone();
+        let coberta = self.ilhas_cobertas();
         Some(
             div()
                 .id("visualizador")
@@ -97,8 +100,10 @@ impl Casca {
                     canvas(
                         move |b, _, cx| {
                             let mut e = compartilhado.borrow_mut();
-                            if e.caixa != Some(b) {
-                                e.caixa = Some(b);
+                            // coberta (capa cheia, diálogo): a ilha não pinta por cima
+                            let nova = (!coberta).then_some(b);
+                            if e.caixa != nova {
+                                e.caixa = nova;
                                 if let Some(vis) = vis.clone() {
                                     cx.defer(move |cx| {
                                         let _ = vis.update(cx, |_, cx| cx.notify());

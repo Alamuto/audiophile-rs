@@ -2900,6 +2900,22 @@ t-8feeabc5 = geen leesbare nummers
 # tr: album niet in de collectie
 t-1a1bc7a6 = album niet in de collectie
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
+t-52a2e9b4 = de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: bevestig het e-mailadres van je MetaBrainz-account; tot dan blijven de luisterbeurten hier bewaard
+t-d4206e6c = bevestig het e-mailadres van je MetaBrainz-account; tot dan blijven de luisterbeurten hier bewaard
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: de toegang is ingetrokken op Last.fm: log opnieuw in
+t-28c1e3da = de toegang is ingetrokken op Last.fm: log opnieuw in
+
+# pt: o token não vale mais: cole um novo
+# tr: het token werkt niet meer: plak een nieuw
+t-bf1cda3d = het token werkt niet meer: plak een nieuw
+
 # pt: Nada para desfazer
 # tr: Niets om ongedaan te maken
 t-014be083 = Niets om ongedaan te maken
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Minder bas
 # pt: Migração
 # tr: Migratie
 t-f90fe392 = Migratie
+
+# pt: No máximo {n} filtros
+# tr: Hoogstens {n} filters
+t-cf514d49 = Hoogstens { $n } filters
 
 # pt: Nome do PC nos aparelhos
 # tr: Pc-naam op apparaten
@@ -5905,6 +5925,10 @@ t-85585288 = Nu: { $nome_atual }
 # tr: Nu: {nome_atual} · geldt als de cover geen kleur heeft of covers kleur uit staat
 t-68170255 = Nu: { $nome_atual } · geldt als de cover geen kleur heeft of covers kleur uit staat
 
+# pt: Agudos
+# tr: Hoog
+t-0b909272 = Hoog
+
 # pt: Ainda não procurou nesta sessão
 # tr: In deze sessie nog niet gezocht
 t-2c9de66c = In deze sessie nog niet gezocht
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Gedetailleerd
 # tr: Nep-FLAC detecteren
 t-73d9ff24 = Nep-FLAC detecteren
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Tien banden; kies een preset of pas het met de hand aan
-t-f8c5b2b4 = Tien banden; kies een preset of pas het met de hand aan
-
 # pt: Diagnóstico
 # tr: Diagnose
 t-aa72f032 = Diagnose
@@ -6325,9 +6345,21 @@ t-1140ff87 = Je eigen maken
 # tr: Sluiten naar het systeemvak
 t-3b91c2d6 = Sluiten naar het systeemvak
 
+# pt: Filtro
+# tr: Filter
+t-f7ca18fb = Filter
+
+# pt: Filtro {n}
+# tr: Filter {n}
+t-166c3c27 = Filter { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Artiestenfoto's en -bio's
 t-13d826c2 = Artiestenfoto's en -bio's
+
+# pt: Frequência
+# tr: Frequentie
+t-e2b67eee = Frequentie
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Werkt ook als de app op de achtergrond draait
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Werken ook als de app op de achtergrond draait
 # tr: Werken ook als de app op de achtergrond draait · sommige worden al door een ander programma gebruikt
 t-403a87a9 = Werken ook als de app op de achtergrond draait · sommige worden al door een ander programma gebruikt
 
+# pt: Ganho
+# tr: Versterking
+t-cff2a01c = Versterking
+
 # pt: Grandes
 # tr: Groot
 t-23aca2c1 = Groot
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Groot
 # pt: Gravar as estrelas nos arquivos
 # tr: Sterren in de bestanden schrijven
 t-c2822f81 = Sterren in de bestanden schrijven
+
+# pt: Graves
+# tr: Laag
+t-dbf24173 = Laag
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Bewaart een herstelpunt en haalt gebruik, afspeellijsten, verzoeken en instellingen op. De app start opnieuw
@@ -6733,6 +6773,14 @@ t-17aae17b = Standaard
 # tr: Voor lichte taakbalken
 t-a4cb64ed = Voor lichte taakbalken
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrisch: sleep de punten (frequentie en versterking); het muiswiel op een punt verandert de Q; dubbelklikken maakt een filter
+t-43e01339 = Parametrisch: sleep de punten (frequentie en versterking); het muiswiel op een punt verandert de Q; dubbelklikken maakt een filter
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrisch: kies een voorinstelling, importeer uit AutoEQ of sleep de punten
+t-2efefd9c = Parametrisch: kies een voorinstelling, importeer uit AutoEQ of sleep de punten
+
 # pt: Passos
 # tr: Stappen
 t-363c4ff2 = Stappen
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Vraag de pipeline om een echt verliesvrije versie
 # tr: Klein
 t-42125457 = Klein
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametrisch profiel speelt exact; de balken tonen een benadering, en ze verschuiven schakelt terug naar tien banden
-t-6b5badcf = Parametrisch profiel speelt exact; de balken tonen een benadering, en ze verschuiven schakelt terug naar tien banden
-
 # pt: Perfis de conversão
 # tr: Conversieprofielen
 t-0cb78546 = Conversieprofielen
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Toestaan, rechten en wat er naar elk apparaat gaat (Ctrl D)
 # pt: Personalizado
 # tr: Aangepast
 t-e6399c78 = Aangepast
+
+# pt: Pico
+# tr: Piek
+t-679bf464 = Piek
 
 # pt: Playlists nos dois sentidos
 # tr: Afspeellijsten in beide richtingen
@@ -6828,6 +6876,10 @@ t-f8ead167 = Voorversterking
 # pt: Pré-lançamento {v} disponível
 # tr: Pre-release {v} beschikbaar
 t-1ebec997 = Pre-release { $v } beschikbaar
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Frames per seconde
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Sleutel maken
 # tr: Maak een applicatie aan in het Discord Developer Portal met de naam Audiophile (dat is de naam die onder “Luistert naar” staat).
 t-1d0b693e = Maak een applicatie aan in het Discord Developer Portal met de naam Audiophile (dat is de naam die onder “Luistert naar” staat).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Maak een API-sleutel aan op Last.fm (gratis; vul bij “Application name” Audiophile in).
-t-dff23fea = Maak een API-sleutel aan op Last.fm (gratis; vul bij “Application name” Audiophile in).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Maak een API-sleutel aan op Last.fm (zet Audiophile bij “Application name”). Sinds 01-12-2026 vereist een nieuwe sleutel Last.fm Pro; je bestaande sleutel blijft gratis scrobbelen. Zonder Pro is ListenBrainz de vrije optie.
+t-ac455487 = Maak een API-sleutel aan op Last.fm (zet Audiophile bij “Application name”). Sinds 01-12-2026 vereist een nieuwe sleutel Last.fm Pro; je bestaande sleutel blijft gratis scrobbelen. Zonder Pro is ListenBrainz de vrije optie.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: OP DE ACHTERGROND · ALLEEN OP DE COMPUTER

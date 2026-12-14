@@ -248,7 +248,7 @@ impl Casca {
                 String::new()
             };
             if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() && painel.lastfm.mensagem != "conectado" {
-                (painel.lastfm.mensagem.clone(), Tom::Erro)
+                (i18n::traduzir(&painel.lastfm.mensagem), Tom::Erro)
             } else {
                 (
                     trf!("Conectado como {a0}{fila}", a0 = c.lastfm.usuario, fila = fila),
@@ -293,7 +293,7 @@ impl Casca {
                 && !painel.listenbrainz.mensagem.is_empty()
                 && painel.listenbrainz.mensagem != "conectado"
             {
-                (painel.listenbrainz.mensagem.clone(), Tom::Erro)
+                (i18n::traduzir(&painel.listenbrainz.mensagem), Tom::Erro)
             } else {
                 let fila = if painel.listenbrainz.pendentes > 0 {
                     trf!(" · {a0} na fila", a0 = painel.listenbrainz.pendentes)
@@ -764,7 +764,7 @@ impl Casca {
         let passos = self.passos(
             &[
                 (
-                    tr!("Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile)."),
+                    tr!("Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre."),
                     Some((
                         "lk_lfm_api",
                         tr!("Criar chave"),

@@ -523,6 +523,12 @@ impl Casca {
 
     // ------------------------------------------------------------------ barra de reprodução
 
+    /// As ilhas (visualizador e progresso) são pintadas por cima de tudo; o que cobre a janela inteira
+    /// (a capa cheia, um diálogo) as esconde, senão a barra de baixo vaza através dele.
+    pub(crate) fn ilhas_cobertas(&self) -> bool {
+        self.capa_cheia || self.listas.dialogo.is_some()
+    }
+
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
     #[allow(clippy::too_many_arguments)]
     fn publicar_prog(
@@ -537,6 +543,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) {
+        let ativo = ativo && !self.ilhas_cobertas();
         let novo = {
             let e = self.prog_estado.borrow();
             crate::ilhas::EstadoProg {
@@ -2281,6 +2288,9 @@ impl Render for Casca {
                     let f = fracao(&me.volume_bounds.get(), ev.position.x);
                     me.definir_volume(f);
                     cx.notify();
+                } else if me.eq_arrasto.is_some() {
+                    me.arrastar_eq(ev.position);
+                    cx.notify();
                 } else if let Some(aj) = me.arrastando_ajuste
                     && let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get())
                 {
@@ -2446,6 +2456,9 @@ impl Casca {
         }
         if self.arrastando_ajuste.is_some() {
             self.soltar_ajuste();
+        }
+        if self.eq_arrasto.is_some() {
+            self.soltar_eq();
         }
         if self.arrastando_volume {
             self.arrastando_volume = false;

@@ -2900,6 +2900,22 @@ t-8feeabc5 = žádné čitelné skladby
 # tr: album mimo sbírku
 t-1a1bc7a6 = album mimo sbírku
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: klíč API není platný: zkontrolujte ho na last.fm/api/accounts
+t-52a2e9b4 = klíč API není platný: zkontrolujte ho na last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: potvrďte e-mail svého účtu MetaBrainz; do té doby se poslechy ukládají tady
+t-d4206e6c = potvrďte e-mail svého účtu MetaBrainz; do té doby se poslechy ukládají tady
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: přístup byl na Last.fm odvolán: přihlaste se znovu
+t-28c1e3da = přístup byl na Last.fm odvolán: přihlaste se znovu
+
+# pt: o token não vale mais: cole um novo
+# tr: token už neplatí: vložte nový
+t-bf1cda3d = token už neplatí: vložte nový
+
 # pt: Nada para desfazer
 # tr: Není co vracet
 t-014be083 = Není co vracet
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Méně basů
 # pt: Migração
 # tr: Migrace
 t-f90fe392 = Migrace
+
+# pt: No máximo {n} filtros
+# tr: Nejvýše {n} filtrů
+t-cf514d49 = Nejvýše { $n } filtrů
 
 # pt: Nome do PC nos aparelhos
 # tr: Název PC v zařízeních
@@ -5905,6 +5925,10 @@ t-85585288 = Nyní: { $nome_atual }
 # tr: Nyní: {nome_atual} · platí, když obal nemá barvu nebo je barva obalu vypnutá
 t-68170255 = Nyní: { $nome_atual } · platí, když obal nemá barvu nebo je barva obalu vypnutá
 
+# pt: Agudos
+# tr: Výšky
+t-0b909272 = Výšky
+
 # pt: Ainda não procurou nesta sessão
 # tr: V této relaci se ještě nehledalo
 t-2c9de66c = V této relaci se ještě nehledalo
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Podrobný
 # tr: Rozpoznat falešné FLAC
 t-73d9ff24 = Rozpoznat falešné FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Deset pásem; vyberte předvolbu nebo upravte ručně
-t-f8c5b2b4 = Deset pásem; vyberte předvolbu nebo upravte ručně
-
 # pt: Diagnóstico
 # tr: Diagnostika
 t-aa72f032 = Diagnostika
@@ -6325,9 +6345,21 @@ t-1140ff87 = Vytvořit vlastní
 # tr: Zavřít do oznamovací oblasti
 t-3b91c2d6 = Zavřít do oznamovací oblasti
 
+# pt: Filtro
+# tr: Filtr
+t-f7ca18fb = Filtr
+
+# pt: Filtro {n}
+# tr: Filtr {n}
+t-166c3c27 = Filtr { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Fotky a medailonky interpretů
 t-13d826c2 = Fotky a medailonky interpretů
+
+# pt: Frequência
+# tr: Frekvence
+t-e2b67eee = Frekvence
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Funguje i s aplikací na pozadí
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Fungují i s aplikací na pozadí
 # tr: Fungují i s aplikací na pozadí · některé už používá jiný program
 t-403a87a9 = Fungují i s aplikací na pozadí · některé už používá jiný program
 
+# pt: Ganho
+# tr: Zisk
+t-cff2a01c = Zisk
+
 # pt: Grandes
 # tr: Velké
 t-23aca2c1 = Velké
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Velké
 # pt: Gravar as estrelas nos arquivos
 # tr: Zapisovat hvězdičky do souborů
 t-c2822f81 = Zapisovat hvězdičky do souborů
+
+# pt: Graves
+# tr: Basy
+t-dbf24173 = Basy
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Uloží bod obnovení a přenese využití, playlisty, požadavky a nastavení. Aplikace se restartuje
@@ -6733,6 +6773,14 @@ t-17aae17b = Výchozí
 # tr: Pro světlé hlavní panely
 t-a4cb64ed = Pro světlé hlavní panely
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrický: táhněte body (frekvence a zisk); kolečko myši na bodě mění jeho Q; dvojklik vytvoří filtr
+t-43e01339 = Parametrický: táhněte body (frekvence a zisk); kolečko myši na bodě mění jeho Q; dvojklik vytvoří filtr
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrický: vyberte předvolbu, importujte z AutoEQ nebo táhněte body
+t-2efefd9c = Parametrický: vyberte předvolbu, importujte z AutoEQ nebo táhněte body
+
 # pt: Passos
 # tr: Kroky
 t-363c4ff2 = Kroky
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Požádat pipeline o skutečně bezeztrátovou verzi
 # tr: Malé
 t-42125457 = Malé
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametrický profil hraje přesně; pruhy ukazují přiblížení a jejich posunutí vrátí deset pásem
-t-6b5badcf = Parametrický profil hraje přesně; pruhy ukazují přiblížení a jejich posunutí vrátí deset pásem
-
 # pt: Perfis de conversão
 # tr: Profily převodu
 t-0cb78546 = Profily převodu
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Povolit, oprávnění a co jde do kterého zařízení (Ctrl D)
 # pt: Personalizado
 # tr: Vlastní
 t-e6399c78 = Vlastní
+
+# pt: Pico
+# tr: Špička
+t-679bf464 = Špička
 
 # pt: Playlists nos dois sentidos
 # tr: Playlisty oběma směry
@@ -6828,6 +6876,10 @@ t-f8ead167 = Předzesílení
 # pt: Pré-lançamento {v} disponível
 # tr: Dostupné předběžné vydání {v}
 t-1ebec997 = Dostupné předběžné vydání { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Snímků za sekundu
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Vytvořit klíč
 # tr: Vytvořte aplikaci v Discord Developer Portal s názvem Audiophile (tento název se zobrazuje pod „Poslouchá“).
 t-1d0b693e = Vytvořte aplikaci v Discord Developer Portal s názvem Audiophile (tento název se zobrazuje pod „Poslouchá“).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Vytvořte klíč API na Last.fm (zdarma; jako „Application name“ zadejte Audiophile).
-t-dff23fea = Vytvořte klíč API na Last.fm (zdarma; jako „Application name“ zadejte Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Vytvořte klíč API na Last.fm (do „Application name“ napište Audiophile). Od 1. 12. 2026 vyžaduje nový klíč Last.fm Pro; klíč, který už máte, dál scrobbluje zdarma. Bez Pro je svobodnou možností ListenBrainz.
+t-ac455487 = Vytvořte klíč API na Last.fm (do „Application name“ napište Audiophile). Od 1. 12. 2026 vyžaduje nový klíč Last.fm Pro; klíč, který už máte, dál scrobbluje zdarma. Bez Pro je svobodnou možností ListenBrainz.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: NA POZADÍ · JEN V POČÍTAČI

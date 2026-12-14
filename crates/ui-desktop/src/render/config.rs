@@ -2,80 +2,11 @@
 
 use super::playlists::Estilo;
 use super::*;
-use crate::config_ui::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, BANDAS, Chave, Lista, Secao, TAMANHOS, atalho};
+use crate::config_ui::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, Chave, Lista, Secao, TAMANHOS, atalho};
 use crate::listas::AcaoLista;
 
 fn c(a: AcaoConfig) -> Acao {
     Acao::Config(a)
-}
-
-/// Valor de uma banda acima do trilho: inteiro quando é inteiro, senão uma casa ("+6,5",
-/// "-0,3"); zero sem sinal.
-fn rotulo_banda(v: f32) -> String {
-    let d = (v * 10.0).round() / 10.0;
-    if d == 0.0 {
-        "0".into()
-    } else if d.fract() == 0.0 {
-        format!("{d:+.0}")
-    } else {
-        format!("{d:+.1}").replace('.', ",")
-    }
-}
-
-/// Curva do equalizador: Catmull-Rom pelos centros dos botões (passa exatamente por eles),
-/// traço fino e preenchimento em degradê do traço até o zero.
-fn pintar_curva_eq(pontos: &[(gpui_kit::Bounds<gpui_kit::Pixels>, f32)], cor: Cor, w: &mut Window) {
-    if pontos.len() < 2 || pontos.iter().any(|(b, _)| f32::from(b.size.height) < 1.0) {
-        return; // primeiro quadro: os limites ainda não foram medidos
-    }
-    let p: Vec<(f32, f32)> = pontos
-        .iter()
-        .map(|(b, f)| {
-            let x = f32::from(b.origin.x) + f32::from(b.size.width) / 2.0;
-            let y = f32::from(b.origin.y) + (1.0 - f) * f32::from(b.size.height);
-            (x, y)
-        })
-        .collect();
-    let zero = f32::from(pontos[0].0.origin.y) + f32::from(pontos[0].0.size.height) / 2.0;
-    let n = p.len();
-    let mut amostras = Vec::with_capacity(n * 12);
-    for i in 0..n - 1usize {
-        let p0 = p[i.saturating_sub(1)];
-        let (p1, p2) = (p[i], p[i + 1]);
-        let p3 = p[(i + 2).min(n - 1)];
-        for k in 0..12 {
-            let t = k as f32 / 12.0;
-            let (t2, t3) = (t * t, t * t * t);
-            let cr = |a: f32, b: f32, c: f32, d: f32| {
-                0.5 * (2.0 * b
-                    + (c - a) * t
-                    + (2.0 * a - 5.0 * b + 4.0 * c - d) * t2
-                    + (3.0 * b - a - 3.0 * c + d) * t3)
-            };
-            amostras.push((cr(p0.0, p1.0, p2.0, p3.0), cr(p0.1, p1.1, p2.1, p3.1)));
-        }
-    }
-    amostras.push(p[n - 1]);
-    let pt = |x: f32, y: f32| gpui_kit::point(px(x), px(y));
-    // preenchimento: da curva até a linha do zero
-    let mut fill = gpui_kit::PathBuilder::fill();
-    fill.move_to(pt(amostras[0].0, zero));
-    for &(x, y) in &amostras {
-        fill.line_to(pt(x, y));
-    }
-    fill.line_to(pt(amostras[amostras.len() - 1].0, zero));
-    fill.close();
-    if let Ok(path) = fill.build() {
-        w.paint_path(path, hsla(com_alfa(cor, 0.16)));
-    }
-    let mut traco = gpui_kit::PathBuilder::stroke(px(2.0));
-    traco.move_to(pt(amostras[0].0, amostras[0].1));
-    for &(x, y) in &amostras[1..] {
-        traco.line_to(pt(x, y));
-    }
-    if let Ok(path) = traco.build() {
-        w.paint_path(path, hsla(com_alfa(cor, 0.55)));
-    }
 }
 
 /// Uma opção da tela: título e explicação (a busca procura nos dois) e o elemento desenhado.
@@ -554,128 +485,298 @@ impl Casca {
             )
     }
 
-    /// Uma banda do equalizador: deslizador vertical com o zero no meio.
-    fn banda(&mut self, i: usize, ligado: bool, v: &V, cx: &mut Context<Self>) -> Div {
-        const IDS: [&str; 10] = ["eq0", "eq1", "eq2", "eq3", "eq4", "eq5", "eq6", "eq7", "eq8", "eq9"];
-        const ALTURA: f32 = 148.0;
-        let aj = Ajuste::Banda(i);
-        let valor = self.valor_ajuste(aj);
-        let alvo = aj.fracao(valor);
-        let chave = format!("aj_{aj:?}");
-        let arrastando = self.arrastando_ajuste == Some(aj);
-        if !arrastando {
-            self.alvo(&chave, "snappy", alvo);
-        }
-        let f = if arrastando {
-            alvo
-        } else {
-            self.v(&chave, alvo).clamp(0.0, 1.0)
+    /// O equalizador paramétrico: o gráfico (20 Hz a 20 kHz, escala log) com a curva somada e um ponto
+    /// por filtro, e embaixo os números do filtro escolhido.
+    fn editor_eq(&mut self, ligado: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        use crate::config_ui::{AcaoEq, CampoEq, eq_curva, eq_faixa, eq_x, eq_y, texto_hz};
+        const ALTURA: f32 = 210.0;
+        let l = self.filtros_na_tela();
+        let n = l.len();
+        let sel = self.eq_sel.min(n.saturating_sub(1));
+        let curva = eq_curva(&l, 240);
+        let r = match self.eq_arrasto {
+            Some((_, r)) => r,
+            None => eq_faixa(
+                curva
+                    .iter()
+                    .chain(l.iter().map(|f| &f.ganho))
+                    .fold(0.0, |m, g| m.max(g.abs())),
+            ),
         };
-        let id = IDS[i];
-        let h = self.v(&format!("h_{id}"), 0.0).max(if arrastando { 1.0 } else { 0.0 });
-        let b = self.ajuste_bounds.entry(aj).or_default().clone();
         let cor = if ligado { v.acento } else { v.p.text_muted };
-        // preenchimento do zero (meio) até o valor
-        let (topo, altura_fill) = if f >= 0.5 {
-            ((1.0 - f) * ALTURA, (f - 0.5) * ALTURA)
-        } else {
-            (0.5 * ALTURA, (0.5 - f) * ALTURA)
-        };
-        div()
-            .flex()
-            .flex_col()
-            .items_center()
-            .gap(px(6.0))
-            .w(px(44.0))
-            .child(
-                tipo(div(), t().tipo.caption)
-                    .font_features(tnum())
-                    .text_color(if valor.abs() > 0.01 { v.texto() } else { v.tenue() })
-                    .child(rotulo_banda(valor)),
+        let linha = hsla(com_alfa(v.p.text, 0.07));
+        let linha_zero = hsla(com_alfa(v.p.text, 0.22));
+        let mut grafico = div()
+            .id("eq_grafico")
+            .relative()
+            .h(px(ALTURA))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.03)))
+            .border_1()
+            .border_color(v.borda())
+            .cursor_crosshair();
+        // grade: oitavas e dB
+        for (i, rot) in crate::config_ui::BANDAS.iter().enumerate() {
+            let x = eq_x(core_audio::dsp::BANDAS[i]);
+            grafico = grafico
+                .child(
+                    div()
+                        .absolute()
+                        .top_0()
+                        .bottom_0()
+                        .left(relative(x))
+                        .w(px(1.0))
+                        .bg(linha),
+                )
+                .child(
+                    tipo(div(), t().tipo.micro)
+                        .absolute()
+                        .bottom(px(4.0))
+                        .left(relative(x))
+                        .ml(px(4.0))
+                        .text_color(v.tenue())
+                        .child(*rot),
+                );
+        }
+        let passo_db = if r > 12.0 { 6.0 } else { 3.0 };
+        let mut d = -r + passo_db;
+        while d < r - 0.1 {
+            let y = eq_y(d, r);
+            grafico = grafico.child(
+                div()
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .top(relative(y))
+                    .h(px(1.0))
+                    .bg(if d.abs() < 0.01 { linha_zero } else { linha }),
+            );
+            if d.abs() > 0.01 && (d / 6.0).fract().abs() < 0.01 {
+                grafico = grafico.child(
+                    tipo(div(), t().tipo.micro)
+                        .absolute()
+                        .top(relative(y))
+                        .mt(px(-14.0))
+                        .left(px(6.0))
+                        .text_color(v.tenue())
+                        .child(format!("{d:+.0}")),
+                );
+            }
+            d += passo_db;
+        }
+        // a curva somada, com o preenchimento até o zero
+        let caixa = self.eq_caixa.clone();
+        let pontos: Vec<(f32, f32)> = curva
+            .iter()
+            .enumerate()
+            .map(|(i, &g)| (i as f32 / (curva.len() - 1) as f32, eq_y(g, r)))
+            .collect();
+        let zero = eq_y(0.0, r);
+        grafico = grafico.child(
+            canvas(
+                move |b, _, _| caixa.set(b),
+                move |b, _, w, _| {
+                    let (x0, y0) = (f32::from(b.origin.x), f32::from(b.origin.y));
+                    let (bw, bh) = (f32::from(b.size.width), f32::from(b.size.height));
+                    if bw < 2.0 || pontos.len() < 2 {
+                        return;
+                    }
+                    let pt = |x: f32, y: f32| gpui_kit::point(px(x0 + x * bw), px(y0 + y * bh));
+                    let mut fill = gpui_kit::PathBuilder::fill();
+                    fill.move_to(pt(0.0, zero));
+                    for &(x, y) in &pontos {
+                        fill.line_to(pt(x, y));
+                    }
+                    fill.line_to(pt(1.0, zero));
+                    fill.close();
+                    if let Ok(p) = fill.build() {
+                        w.paint_path(p, hsla(com_alfa(cor, 0.16)));
+                    }
+                    let mut traco = gpui_kit::PathBuilder::stroke(px(2.0));
+                    traco.move_to(pt(pontos[0].0, pontos[0].1));
+                    for &(x, y) in &pontos[1..] {
+                        traco.line_to(pt(x, y));
+                    }
+                    if let Ok(p) = traco.build() {
+                        w.paint_path(p, hsla(com_alfa(cor, 0.9)));
+                    }
+                },
             )
-            .child(
+            .absolute()
+            .size_full(),
+        );
+        // um ponto por filtro (o escolhido maior, com anel)
+        for (i, f) in l.iter().enumerate() {
+            let escolhido = i == sel;
+            let lado = if escolhido { 20.0 } else { 16.0 };
+            let fundo = if escolhido {
+                cor
+            } else {
+                cor::misturar(v.p.surface_raised, cor, 0.35)
+            };
+            grafico = grafico.child(
+                div()
+                    .absolute()
+                    .left(relative(eq_x(f.fc)))
+                    .top(relative(eq_y(f.ganho, r)))
+                    .ml(px(-lado / 2.0))
+                    .mt(px(-lado / 2.0))
+                    .size(px(lado))
+                    .rounded_full()
+                    .bg(hsla(fundo))
+                    .border_2()
+                    .border_color(if escolhido {
+                        hsla(v.p.text)
+                    } else {
+                        hsla(com_alfa(cor, 0.9))
+                    })
+                    .shadow(sombra(1, self.escuro()))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(
+                        tipo(div(), t().tipo.micro)
+                            .font_weight(peso(700.0))
+                            .text_color(if escolhido { V::h(v.sobre_ui) } else { v.texto() })
+                            .child((i + 1).to_string()),
+                    ),
+            );
+        }
+        let grafico = grafico
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    me.clique_eq(e.position, false, e.click_count);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    me.clique_eq(e.position, true, 1);
+                    cx.notify();
+                }),
+            )
+            .on_scroll(cx.listener(|me, e: &gpui_kit::ScrollEvent, _, cx| {
+                let d = f32::from(e.delta.pixel_delta(px(20.0)).y);
+                if d != 0.0 && me.roda_eq(e.position, d > 0.0) {
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            }));
+
+        // os números do filtro escolhido
+        let c = |a: AcaoEq| Acao::Config(AcaoConfig::Eq(a));
+        let mut editor = div().flex().flex_wrap().items_center().gap(px(10.0));
+        if let Some(f) = l.get(sel) {
+            let tipos: [(&'static str, &'static str); 3] =
+                [("PK", tr!("Pico")), ("LSC", tr!("Graves")), ("HSC", tr!("Agudos"))];
+            let atual = tipos
+                .iter()
+                .position(|(k, _)| f.tipo.eq_ignore_ascii_case(k))
+                .unwrap_or(0);
+            let op: Vec<(&'static str, &'static str)> = tipos.iter().map(|(_, n)| ("audio-lines", *n)).collect();
+            let acoes = tipos.iter().map(|(k, _)| c(AcaoEq::Tipo(sel, k))).collect();
+            let seg = self.segmentos("eq_tipo", &op, atual, 84.0, acoes, v, cx);
+            let campo = |me: &mut Self,
+                         id: &'static str,
+                         rotulo: &'static str,
+                         valor: String,
+                         cp: CampoEq,
+                         cx: &mut Context<Self>| {
+                let passo = |id2: (&'static str, usize), icone: &'static str, s: i32, cx: &mut Context<Self>| {
+                    div()
+                        .id(id2)
+                        .size(px(26.0))
+                        .rounded_full()
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .cursor_pointer()
+                        .hover(|st| st.bg(hsla(com_alfa(v.p.text, 0.10))))
+                        .child(ico(icone, 13.0, v.fraco()))
+                        .on_click(cx.listener(move |me, _, w, cx| {
+                            me.executar(&Acao::Config(AcaoConfig::Eq(AcaoEq::Passo(sel, cp, s))), w, cx);
+                        }))
+                };
+                let _ = me;
                 div()
                     .id(id)
-                    .relative()
-                    .w(px(28.0))
-                    .h(px(ALTURA))
-                    .cursor_pointer()
+                    .flex()
+                    .items_center()
+                    .gap(px(2.0))
+                    .px(px(6.0))
+                    .h(px(34.0))
+                    .rounded(px(t().raio.medium))
+                    .border_1()
+                    .border_color(v.borda())
                     .child(
-                        canvas(move |bb, _, _| b.set(bb), |_, _, _, _| {})
-                            .absolute()
-                            .size_full(),
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .mr(px(4.0))
+                            .child(rotulo),
                     )
-                    // trilho
+                    .child(passo((id, 0), "minus", -1, cx))
                     .child(
-                        div()
-                            .absolute()
-                            .top_0()
-                            .bottom_0()
-                            .left(px(14.0 - (2.0 + h)))
-                            .w(px(4.0 + 2.0 * h))
-                            .rounded_full()
-                            .bg(hsla(com_alfa(v.p.text, 0.12))),
+                        tipo(div(), t().tipo.callout)
+                            .min_w(px(68.0))
+                            .text_center()
+                            .font_features(tnum())
+                            .child(valor),
                     )
-                    // marca do zero
-                    .child(
-                        div()
-                            .absolute()
-                            .top(px(ALTURA / 2.0))
-                            .left(px(6.0))
-                            .w(px(16.0))
-                            .h(px(1.0))
-                            .bg(hsla(com_alfa(v.p.text, 0.25))),
-                    )
-                    .child(
-                        div()
-                            .absolute()
-                            .top(px(topo))
-                            .h(px(altura_fill))
-                            .left(px(14.0 - (2.0 + h)))
-                            .w(px(4.0 + 2.0 * h))
-                            .rounded_full()
-                            .bg(hsla(cor)),
-                    )
-                    .child(
-                        div()
-                            .absolute()
-                            .top(px((1.0 - f) * ALTURA - 8.0 - 1.5 * h))
-                            .left(px(14.0 - 8.0 - 1.5 * h))
-                            .size(px(16.0 + 3.0 * h))
-                            .rounded_full()
-                            .bg(hsla(v.p.text))
-                            .shadow(sombra(2, self.escuro())),
-                    )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_mouse_down(
-                        MouseButton::Left,
-                        cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
-                            cx.stop_propagation();
-                            me.arrastando_ajuste = Some(aj);
-                            if let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get()) {
-                                let f = crate::render::fracao_ajuste(aj, &b, ev.position);
-                                me.ajustar(aj, f);
-                            }
-                            cx.notify();
-                        }),
-                    )
-                    .on_scroll(cx.listener(move |me, ev: &gpui_kit::ScrollEvent, w, cx| {
-                        let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
+                    .child(passo((id, 1), "plus", 1, cx))
+                    // a roda do mouse em cima do campo também muda
+                    .on_scroll(cx.listener(move |me, e: &gpui_kit::ScrollEvent, w, cx| {
+                        let d = f32::from(e.delta.pixel_delta(px(20.0)).y);
                         if d != 0.0 {
                             cx.stop_propagation();
-                            me.executar(&c(AcaoConfig::Passo(aj, if d > 0.0 { 1 } else { -1 })), w, cx);
+                            let s = if d > 0.0 { 1 } else { -1 };
+                            me.executar(&Acao::Config(AcaoConfig::Eq(AcaoEq::Passo(sel, cp, s))), w, cx);
                         }
-                    })),
-            )
-            .child(
-                tipo(div(), t().tipo.caption)
-                    .font_features(tnum())
-                    .text_color(v.fraco())
-                    .child(BANDAS[i]),
-            )
+                    }))
+            };
+            let ganho = format!("{:+.1} dB", f.ganho)
+                .replace('.', ",")
+                .replace("+0,0", "0")
+                .replace("-0,0", "0");
+            let q = format!("{:.2}", f.q).replace('.', ",");
+            let freq = campo(self, "eq_freq", tr!("Frequência"), texto_hz(f.fc), CampoEq::Freq, cx);
+            let gan = campo(self, "eq_ganho", tr!("Ganho"), ganho, CampoEq::Ganho, cx);
+            let qq = campo(self, "eq_q", tr!("Q"), q, CampoEq::Q, cx);
+            let remover = self.botao(
+                "eq_remover",
+                Some("trash-2"),
+                tr!("Tirar"),
+                false,
+                v,
+                cx,
+                c(AcaoEq::Remover(sel)),
+            );
+            editor = editor
+                .child(
+                    tipo(div(), t().tipo.callout)
+                        .font_weight(peso(600.0))
+                        .child(trf!("Filtro {n}", n = sel + 1)),
+                )
+                .child(seg)
+                .child(freq)
+                .child(gan)
+                .child(qq)
+                .child(remover);
+        }
+        let novo = self.botao(
+            "eq_novo",
+            Some("plus"),
+            tr!("Filtro"),
+            false,
+            v,
+            cx,
+            c(AcaoEq::Adicionar),
+        );
+        editor = editor.child(div().flex_1()).child(novo);
+        div().flex().flex_col().gap(px(12.0)).child(grafico).child(editor)
     }
 
     /// Escolha entre poucas opções, com o indicador deslizando em mola.
@@ -2396,11 +2497,11 @@ impl Casca {
             "sliders-horizontal",
             tr!("Equalizador"),
             if !cfg.audio.eq_parametrico.is_empty() {
-                tr!("Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas")
+                tr!("Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro")
             } else if excl {
                 tr!("No modo exclusivo com tudo plano, o som continua bit-perfect")
             } else {
-                tr!("Dez bandas; escolha um predefinido ou mexa à mão")
+                tr!("Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos")
             },
             Chave::EqLigado,
             v,
@@ -2438,32 +2539,7 @@ impl Casca {
                     me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
                 }),
             );
-        let mut colunas = Vec::with_capacity(10);
-        for i in 0..10 {
-            colunas.push(self.banda(i, eq_ligado, v, cx));
-        }
-        // a curva passa pelo centro de cada botão (as mesmas molas que movem os botões), com
-        // preenchimento em degradê até o zero: a forma do som, como no Dopamine
-        let pontos: Vec<(gpui_kit::Bounds<gpui_kit::Pixels>, f32)> = (0..10)
-            .map(|i| {
-                let aj = Ajuste::Banda(i);
-                let alvo = aj.fracao(self.valor_ajuste(aj));
-                let f = if self.arrastando_ajuste == Some(aj) {
-                    alvo
-                } else {
-                    self.v(&format!("aj_{aj:?}"), alvo).clamp(0.0, 1.0)
-                };
-                (self.ajuste_bounds.entry(aj).or_default().get(), f)
-            })
-            .collect();
-        let cor_curva = if eq_ligado { v.acento } else { v.p.text_muted };
-        let curva = canvas(|_, _, _| {}, move |_, _, w, _| pintar_curva_eq(&pontos, cor_curva, w))
-            .absolute()
-            .size_full();
-        let mut bandas = div().relative().flex().justify_between().px(px(8.0)).child(curva);
-        for col in colunas {
-            bandas = bandas.child(col);
-        }
+        let bandas = self.editor_eq(eq_ligado, v, cx);
         eq.el = div()
             .flex()
             .flex_col()

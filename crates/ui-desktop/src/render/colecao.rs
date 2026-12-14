@@ -460,11 +460,20 @@ impl Casca {
         match self.capa_grade(h, cx) {
             Some(caminho) => {
                 let vv = *v;
-                img(caminho)
+                // o quadro recorta: com `Cover` o GPUI pinta a imagem inteira, e uma capa que não é
+                // quadrada (DVD, foto) vazava por cima do título
+                div()
                     .size(px(lado))
+                    .flex_none()
                     .rounded(px(raio))
-                    .object_fit(ObjectFit::Cover)
-                    .with_loading(move || Self::capa_pulsando(lado, raio, &vv))
+                    .overflow_hidden()
+                    .child(
+                        img(caminho)
+                            .size_full()
+                            .rounded(px(raio))
+                            .object_fit(ObjectFit::Cover)
+                            .with_loading(move || Self::capa_pulsando(lado, raio, &vv)),
+                    )
                     .into_any_element()
             }
             None => Self::capa_pulsando(lado, raio, v),
@@ -1356,12 +1365,18 @@ impl Casca {
         match mini {
             Some(f) => {
                 let n = nome.to_owned();
-                img(f)
+                div()
                     .size(px(lado))
                     .flex_none()
                     .rounded_full()
-                    .object_fit(ObjectFit::Cover)
-                    .with_loading(move || Self::avatar(&n, lado).into_any_element())
+                    .overflow_hidden()
+                    .child(
+                        img(f)
+                            .size_full()
+                            .rounded_full()
+                            .object_fit(ObjectFit::Cover)
+                            .with_loading(move || Self::avatar(&n, lado).into_any_element()),
+                    )
                     .into_any_element()
             }
             None => Self::avatar(nome, lado).into_any_element(),
@@ -1379,12 +1394,18 @@ impl Casca {
         match quadrada {
             Some(f) => {
                 let n = nome.to_owned();
-                img(f)
+                div()
                     .size(px(lado))
                     .flex_none()
                     .rounded_full()
-                    .object_fit(ObjectFit::Cover)
-                    .with_loading(move || Self::avatar(&n, lado).into_any_element())
+                    .overflow_hidden()
+                    .child(
+                        img(f)
+                            .size_full()
+                            .rounded_full()
+                            .object_fit(ObjectFit::Cover)
+                            .with_loading(move || Self::avatar(&n, lado).into_any_element()),
+                    )
                     .into_any_element()
             }
             None => Self::avatar(nome, lado).into_any_element(),

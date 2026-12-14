@@ -2897,6 +2897,22 @@ t-8feeabc5 = no readable tracks
 # tr: album not in the collection
 t-1a1bc7a6 = album not in the collection
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: the API key isn't valid: check it at last.fm/api/accounts
+t-52a2e9b4 = the API key isn't valid: check it at last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: confirm the email on your MetaBrainz account; until then your listens are kept here
+t-d4206e6c = confirm the email on your MetaBrainz account; until then your listens are kept here
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: access was revoked on Last.fm: sign in again
+t-28c1e3da = access was revoked on Last.fm: sign in again
+
+# pt: o token não vale mais: cole um novo
+# tr: the token no longer works: paste a new one
+t-bf1cda3d = the token no longer works: paste a new one
+
 # pt: Nada para desfazer
 # tr: Nothing to undo
 t-014be083 = Nothing to undo
@@ -4028,6 +4044,10 @@ t-3fbd3c75 = Less bass
 # pt: Migração
 # tr: Migration
 t-f90fe392 = Migration
+
+# pt: No máximo {n} filtros
+# tr: At most {n} filters
+t-cf514d49 = At most { $n } filters
 
 # pt: Nome do PC nos aparelhos
 # tr: PC name on devices
@@ -5902,6 +5922,10 @@ t-85585288 = Now: { $nome_atual }
 # tr: Now: {nome_atual} · applies when the cover has no color or cover color is off
 t-68170255 = Now: { $nome_atual } · applies when the cover has no color or cover color is off
 
+# pt: Agudos
+# tr: Treble
+t-0b909272 = Treble
+
 # pt: Ainda não procurou nesta sessão
 # tr: Not checked yet in this session
 t-2c9de66c = Not checked yet in this session
@@ -6222,10 +6246,6 @@ t-92f23bd5 = Detailed
 # tr: Detect fake FLAC
 t-73d9ff24 = Detect fake FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Ten bands; pick a preset or adjust by hand
-t-f8c5b2b4 = Ten bands; pick a preset or adjust by hand
-
 # pt: Diagnóstico
 # tr: Diagnostics
 t-aa72f032 = Diagnostics
@@ -6322,9 +6342,21 @@ t-1140ff87 = Make your own
 # tr: Close to the notification area
 t-3b91c2d6 = Close to the notification area
 
+# pt: Filtro
+# tr: Filter
+t-f7ca18fb = Filter
+
+# pt: Filtro {n}
+# tr: Filter {n}
+t-166c3c27 = Filter { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Artist photos and bios
 t-13d826c2 = Artist photos and bios
+
+# pt: Frequência
+# tr: Frequency
+t-e2b67eee = Frequency
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Works even with the app in the background
@@ -6338,6 +6370,10 @@ t-9fca3fb2 = Work even with the app in the background
 # tr: Work even with the app in the background · some are already used by another program
 t-403a87a9 = Work even with the app in the background · some are already used by another program
 
+# pt: Ganho
+# tr: Gain
+t-cff2a01c = Gain
+
 # pt: Grandes
 # tr: Large
 t-23aca2c1 = Large
@@ -6345,6 +6381,10 @@ t-23aca2c1 = Large
 # pt: Gravar as estrelas nos arquivos
 # tr: Write ratings into the files
 t-c2822f81 = Write ratings into the files
+
+# pt: Graves
+# tr: Bass
+t-dbf24173 = Bass
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Saves a restore point and brings over usage, playlists, requests and settings. The app restarts
@@ -6730,6 +6770,14 @@ t-17aae17b = Default
 # tr: For light taskbars
 t-a4cb64ed = For light taskbars
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametric: drag the points (frequency and gain); the mouse wheel on a point changes its Q; double-click adds a filter
+t-43e01339 = Parametric: drag the points (frequency and gain); the mouse wheel on a point changes its Q; double-click adds a filter
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametric: pick a preset, import from AutoEQ or drag the points
+t-2efefd9c = Parametric: pick a preset, import from AutoEQ or drag the points
+
 # pt: Passos
 # tr: Steps
 t-363c4ff2 = Steps
@@ -6770,10 +6818,6 @@ t-6d332ca9 = Ask the pipeline for a truly lossless version
 # tr: Small
 t-42125457 = Small
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Parametric profile playing exactly; the bars show an approximation, and moving them switches back to ten bands
-t-6b5badcf = Parametric profile playing exactly; the bars show an approximation, and moving them switches back to ten bands
-
 # pt: Perfis de conversão
 # tr: Conversion profiles
 t-0cb78546 = Conversion profiles
@@ -6785,6 +6829,10 @@ t-cc1ae24c = Allow, permissions and what goes to each one (Ctrl D)
 # pt: Personalizado
 # tr: Custom
 t-e6399c78 = Custom
+
+# pt: Pico
+# tr: Peak
+t-679bf464 = Peak
 
 # pt: Playlists nos dois sentidos
 # tr: Playlists both ways
@@ -6825,6 +6873,10 @@ t-f8ead167 = Pre-amp
 # pt: Pré-lançamento {v} disponível
 # tr: Pre-release {v} available
 t-1ebec997 = Pre-release { $v } available
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Frames per second
@@ -8274,9 +8326,9 @@ t-e2c66f83 = Create key
 # tr: Create an application in the Discord Developer Portal named Audiophile (that's the name shown under “Listening to”).
 t-1d0b693e = Create an application in the Discord Developer Portal named Audiophile (that's the name shown under “Listening to”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Create an API key on Last.fm (free; put Audiophile as the “Application name”).
-t-dff23fea = Create an API key on Last.fm (free; put Audiophile as the “Application name”).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Create an API key on Last.fm (put Audiophile in “Application name”). Since 01/12/2026 a new key requires Last.fm Pro; the key you already have keeps scrobbling for free. Without Pro, ListenBrainz is the free option.
+t-ac455487 = Create an API key on Last.fm (put Audiophile in “Application name”). Since 01/12/2026 a new key requires Last.fm Pro; the key you already have keeps scrobbling for free. Without Pro, ListenBrainz is the free option.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: IN THE BACKGROUND · COMPUTER ONLY

@@ -2900,6 +2900,22 @@ t-8feeabc5 = هیچ قطعهٔ خوانایی نیست
 # tr: آلبوم بیرون از مجموعه است
 t-1a1bc7a6 = آلبوم بیرون از مجموعه است
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: کلید API معتبر نیست: آن را در last.fm/api/accounts بررسی کنید
+t-52a2e9b4 = کلید API معتبر نیست: آن را در last.fm/api/accounts بررسی کنید
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: ایمیل حساب MetaBrainz خود را تأیید کنید؛ تا آن موقع شنیده‌ها اینجا نگه داشته می‌شوند
+t-d4206e6c = ایمیل حساب MetaBrainz خود را تأیید کنید؛ تا آن موقع شنیده‌ها اینجا نگه داشته می‌شوند
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: دسترسی در Last.fm لغو شد: دوباره وارد شوید
+t-28c1e3da = دسترسی در Last.fm لغو شد: دوباره وارد شوید
+
+# pt: o token não vale mais: cole um novo
+# tr: توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
+t-bf1cda3d = توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
+
 # pt: Nada para desfazer
 # tr: چیزی برای واگرد نیست
 t-014be083 = چیزی برای واگرد نیست
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = بم کمتر
 # pt: Migração
 # tr: مهاجرت
 t-f90fe392 = مهاجرت
+
+# pt: No máximo {n} filtros
+# tr: حداکثر {n} فیلتر
+t-cf514d49 = حداکثر { $n } فیلتر
 
 # pt: Nome do PC nos aparelhos
 # tr: نام کامپیوتر در دستگاه‌ها
@@ -5905,6 +5925,10 @@ t-85585288 = اکنون: { $nome_atual }
 # tr: اکنون: {nome_atual} · وقتی کاور رنگی ندارد یا رنگ کاور خاموش است اعمال می‌شود
 t-68170255 = اکنون: { $nome_atual } · وقتی کاور رنگی ندارد یا رنگ کاور خاموش است اعمال می‌شود
 
+# pt: Agudos
+# tr: زیر
+t-0b909272 = زیر
+
 # pt: Ainda não procurou nesta sessão
 # tr: در این نشست هنوز بررسی نشده
 t-2c9de66c = در این نشست هنوز بررسی نشده
@@ -6225,10 +6249,6 @@ t-92f23bd5 = با جزئیات
 # tr: تشخیص FLAC جعلی
 t-73d9ff24 = تشخیص FLAC جعلی
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: ده باند؛ یک پیش‌تنظیم انتخاب کنید یا دستی تنظیم کنید
-t-f8c5b2b4 = ده باند؛ یک پیش‌تنظیم انتخاب کنید یا دستی تنظیم کنید
-
 # pt: Diagnóstico
 # tr: عیب‌یابی
 t-aa72f032 = عیب‌یابی
@@ -6325,9 +6345,21 @@ t-1140ff87 = خودتان بسازید
 # tr: بستن به ناحیه اعلان
 t-3b91c2d6 = بستن به ناحیه اعلان
 
+# pt: Filtro
+# tr: فیلتر
+t-f7ca18fb = فیلتر
+
+# pt: Filtro {n}
+# tr: فیلتر {n}
+t-166c3c27 = فیلتر { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: عکس‌ها و زندگی‌نامه هنرمندان
 t-13d826c2 = عکس‌ها و زندگی‌نامه هنرمندان
+
+# pt: Frequência
+# tr: فرکانس
+t-e2b67eee = فرکانس
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: حتی وقتی برنامه در پس‌زمینه است کار می‌کند
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = حتی وقتی برنامه در پس‌زمینه است کار �
 # tr: حتی وقتی برنامه در پس‌زمینه است کار می‌کنند · بعضی‌ها از قبل توسط برنامه دیگری استفاده می‌شوند
 t-403a87a9 = حتی وقتی برنامه در پس‌زمینه است کار می‌کنند · بعضی‌ها از قبل توسط برنامه دیگری استفاده می‌شوند
 
+# pt: Ganho
+# tr: بهره
+t-cff2a01c = بهره
+
 # pt: Grandes
 # tr: بزرگ
 t-23aca2c1 = بزرگ
@@ -6348,6 +6384,10 @@ t-23aca2c1 = بزرگ
 # pt: Gravar as estrelas nos arquivos
 # tr: نوشتن ستاره‌ها در فایل‌ها
 t-c2822f81 = نوشتن ستاره‌ها در فایل‌ها
+
+# pt: Graves
+# tr: بم
+t-dbf24173 = بم
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: یک نقطه بازگشت ذخیره می‌کند و استفاده، لیست‌های پخش، درخواست‌ها و تنظیمات را می‌آورد. برنامه دوباره راه‌اندازی می‌شود
@@ -6733,6 +6773,14 @@ t-17aae17b = پیش‌فرض
 # tr: برای نوار وظیفه روشن
 t-a4cb64ed = برای نوار وظیفه روشن
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: پارامتریک: نقطه‌ها را بکشید (فرکانس و بهره)؛ چرخ ماوس روی یک نقطه Q آن را تغییر می‌دهد؛ دوبار کلیک یک فیلتر می‌سازد
+t-43e01339 = پارامتریک: نقطه‌ها را بکشید (فرکانس و بهره)؛ چرخ ماوس روی یک نقطه Q آن را تغییر می‌دهد؛ دوبار کلیک یک فیلتر می‌سازد
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: پارامتریک: یک پیش‌تنظیم انتخاب کنید، از AutoEQ وارد کنید یا نقطه‌ها را بکشید
+t-2efefd9c = پارامتریک: یک پیش‌تنظیم انتخاب کنید، از AutoEQ وارد کنید یا نقطه‌ها را بکشید
+
 # pt: Passos
 # tr: مراحل
 t-363c4ff2 = مراحل
@@ -6773,10 +6821,6 @@ t-6d332ca9 = درخواست نسخهٔ واقعاً بی‌اتلاف از خط 
 # tr: کوچک
 t-42125457 = کوچک
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: پروفایل پارامتری دقیق پخش می‌شود؛ نوارها تقریبی را نشان می‌دهند و جابه‌جا کردنشان به ده باند برمی‌گردد
-t-6b5badcf = پروفایل پارامتری دقیق پخش می‌شود؛ نوارها تقریبی را نشان می‌دهند و جابه‌جا کردنشان به ده باند برمی‌گردد
-
 # pt: Perfis de conversão
 # tr: پروفایل‌های تبدیل
 t-0cb78546 = پروفایل‌های تبدیل
@@ -6788,6 +6832,10 @@ t-cc1ae24c = مجاز کردن، دسترسی‌ها و آنچه به هر کد�
 # pt: Personalizado
 # tr: سفارشی
 t-e6399c78 = سفارشی
+
+# pt: Pico
+# tr: قله
+t-679bf464 = قله
 
 # pt: Playlists nos dois sentidos
 # tr: لیست‌های پخش در هر دو جهت
@@ -6828,6 +6876,10 @@ t-f8ead167 = پیش‌تقویت
 # pt: Pré-lançamento {v} disponível
 # tr: پیش‌انتشار {v} در دسترس است
 t-1ebec997 = پیش‌انتشار { $v } در دسترس است
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: فریم بر ثانیه
@@ -8277,9 +8329,9 @@ t-e2c66f83 = ساخت کلید
 # tr: در Discord Developer Portal یک برنامه با نام Audiophile بسازید (همان نامی است که زیر «Listening to» نمایش داده می‌شود).
 t-1d0b693e = در Discord Developer Portal یک برنامه با نام Audiophile بسازید (همان نامی است که زیر «Listening to» نمایش داده می‌شود).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: در Last.fm یک کلید API بسازید (رایگان؛ در «Application name» عبارت Audiophile را بگذارید).
-t-dff23fea = در Last.fm یک کلید API بسازید (رایگان؛ در «Application name» عبارت Audiophile را بگذارید).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: در Last.fm یک کلید API بسازید (در “Application name” بنویسید Audiophile). از 01/12/2026 کلید جدید به Last.fm Pro نیاز دارد؛ کلیدی که دارید همچنان رایگان scrobble می‌کند. بدون Pro، ListenBrainz گزینهٔ رایگان است.
+t-ac455487 = در Last.fm یک کلید API بسازید (در “Application name” بنویسید Audiophile). از 01/12/2026 کلید جدید به Last.fm Pro نیاز دارد؛ کلیدی که دارید همچنان رایگان scrobble می‌کند. بدون Pro، ListenBrainz گزینهٔ رایگان است.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: در پس‌زمینه · فقط روی کامپیوتر

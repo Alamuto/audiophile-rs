@@ -632,6 +632,15 @@ impl Drop for WindowsWindow {
 }
 
 impl PlatformWindow for WindowsWindow {
+    // Audiophile: o trait deixa vazio no Windows; arrastar uma janela sem moldura (o miniplayer) pede o
+    // SC_MOVE | HTCAPTION do sistema, postado para rodar depois do evento atual (o clique segue preso)
+    fn start_window_move(&self) {
+        unsafe {
+            ReleaseCapture().log_err();
+            PostMessageW(Some(self.0.hwnd), WM_SYSCOMMAND, WPARAM((SC_MOVE | HTCAPTION) as usize), LPARAM(0)).log_err();
+        }
+    }
+
     fn bounds(&self) -> Bounds<Pixels> {
         self.state.bounds()
     }

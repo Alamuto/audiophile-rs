@@ -2900,6 +2900,22 @@ t-8feeabc5 = אין רצועות קריאות
 # tr: האלבום מחוץ לאוסף
 t-1a1bc7a6 = האלבום מחוץ לאוסף
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: מפתח ה-API אינו תקף: בדקו אותו ב-last.fm/api/accounts
+t-52a2e9b4 = מפתח ה-API אינו תקף: בדקו אותו ב-last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: אשרו את כתובת הדוא״ל של חשבון MetaBrainz; עד אז ההאזנות נשמרות כאן
+t-d4206e6c = אשרו את כתובת הדוא״ל של חשבון MetaBrainz; עד אז ההאזנות נשמרות כאן
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: הגישה בוטלה ב-Last.fm: התחברו מחדש
+t-28c1e3da = הגישה בוטלה ב-Last.fm: התחברו מחדש
+
+# pt: o token não vale mais: cole um novo
+# tr: האסימון כבר לא תקף: הדביקו חדש
+t-bf1cda3d = האסימון כבר לא תקף: הדביקו חדש
+
 # pt: Nada para desfazer
 # tr: אין מה לבטל
 t-014be083 = אין מה לבטל
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = פחות בס
 # pt: Migração
 # tr: העברה
 t-f90fe392 = העברה
+
+# pt: No máximo {n} filtros
+# tr: לכל היותר {n} מסננים
+t-cf514d49 = לכל היותר { $n } מסננים
 
 # pt: Nome do PC nos aparelhos
 # tr: שם המחשב במכשירים
@@ -5905,6 +5925,10 @@ t-85585288 = כעת: { $nome_atual }
 # tr: כעת: {nome_atual} · תקף כשלעטיפה אין צבע או כשצבע העטיפה כבוי
 t-68170255 = כעת: { $nome_atual } · תקף כשלעטיפה אין צבע או כשצבע העטיפה כבוי
 
+# pt: Agudos
+# tr: גבוהים
+t-0b909272 = גבוהים
+
 # pt: Ainda não procurou nesta sessão
 # tr: עדיין לא נבדק בהפעלה הזו
 t-2c9de66c = עדיין לא נבדק בהפעלה הזו
@@ -6225,10 +6249,6 @@ t-92f23bd5 = מפורט
 # tr: זיהוי FLAC מזויף
 t-73d9ff24 = זיהוי FLAC מזויף
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: עשר להקות; בחרו הגדרה מוכנה או כווננו ידנית
-t-f8c5b2b4 = עשר להקות; בחרו הגדרה מוכנה או כווננו ידנית
-
 # pt: Diagnóstico
 # tr: אבחון
 t-aa72f032 = אבחון
@@ -6325,9 +6345,21 @@ t-1140ff87 = יצירה בעצמכם
 # tr: סגירה לאזור ההודעות
 t-3b91c2d6 = סגירה לאזור ההודעות
 
+# pt: Filtro
+# tr: מסנן
+t-f7ca18fb = מסנן
+
+# pt: Filtro {n}
+# tr: מסנן {n}
+t-166c3c27 = מסנן { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: תמונות ותקצירים של אמנים
 t-13d826c2 = תמונות ותקצירים של אמנים
+
+# pt: Frequência
+# tr: תדר
+t-e2b67eee = תדר
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: פועל גם כשהאפליקציה ברקע
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = פועלים גם כשהאפליקציה ברקע
 # tr: פועלים גם כשהאפליקציה ברקע · חלקם כבר בשימוש של תוכנה אחרת
 t-403a87a9 = פועלים גם כשהאפליקציה ברקע · חלקם כבר בשימוש של תוכנה אחרת
 
+# pt: Ganho
+# tr: הגבר
+t-cff2a01c = הגבר
+
 # pt: Grandes
 # tr: גדולים
 t-23aca2c1 = גדולים
@@ -6348,6 +6384,10 @@ t-23aca2c1 = גדולים
 # pt: Gravar as estrelas nos arquivos
 # tr: כתיבת הכוכבים לקבצים
 t-c2822f81 = כתיבת הכוכבים לקבצים
+
+# pt: Graves
+# tr: נמוכים
+t-dbf24173 = נמוכים
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: שומר נקודת שחזור ומביא שימוש, פלייליסטים, בקשות והגדרות. האפליקציה מופעלת מחדש
@@ -6733,6 +6773,14 @@ t-17aae17b = ברירת מחדל
 # tr: לשורות משימות בהירות
 t-a4cb64ed = לשורות משימות בהירות
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: פרמטרי: גררו את הנקודות (תדר והגבר); גלגלת העכבר על נקודה משנה את ה-Q שלה; לחיצה כפולה יוצרת מסנן
+t-43e01339 = פרמטרי: גררו את הנקודות (תדר והגבר); גלגלת העכבר על נקודה משנה את ה-Q שלה; לחיצה כפולה יוצרת מסנן
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: פרמטרי: בחרו הגדרה מוכנה, ייבאו מ-AutoEQ או גררו את הנקודות
+t-2efefd9c = פרמטרי: בחרו הגדרה מוכנה, ייבאו מ-AutoEQ או גררו את הנקודות
+
 # pt: Passos
 # tr: שלבים
 t-363c4ff2 = שלבים
@@ -6773,10 +6821,6 @@ t-6d332ca9 = לבקש מפס הייצור גרסה ללא אובדן אמיתי�
 # tr: קטנים
 t-42125457 = קטנים
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: פרופיל פרמטרי מתנגן במדויק; הפסים מציגים קירוב, והזזתם מחזירה לעשרה פסים
-t-6b5badcf = פרופיל פרמטרי מתנגן במדויק; הפסים מציגים קירוב, והזזתם מחזירה לעשרה פסים
-
 # pt: Perfis de conversão
 # tr: פרופילי המרה
 t-0cb78546 = פרופילי המרה
@@ -6788,6 +6832,10 @@ t-cc1ae24c = אישור, הרשאות ומה שנשלח לכל אחד (Ctrl D)
 # pt: Personalizado
 # tr: מותאם אישית
 t-e6399c78 = מותאם אישית
+
+# pt: Pico
+# tr: שיא
+t-679bf464 = שיא
 
 # pt: Playlists nos dois sentidos
 # tr: פלייליסטים בשני הכיוונים
@@ -6828,6 +6876,10 @@ t-f8ead167 = הגברה מוקדמת
 # pt: Pré-lançamento {v} disponível
 # tr: גרסה מקדימה {v} זמינה
 t-1ebec997 = גרסה מקדימה { $v } זמינה
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: פריימים לשנייה
@@ -8277,9 +8329,9 @@ t-e2c66f83 = יצירת מפתח
 # tr: צרו אפליקציה ב-Discord Developer Portal בשם Audiophile (זה השם שמופיע תחת “Listening to”).
 t-1d0b693e = צרו אפליקציה ב-Discord Developer Portal בשם Audiophile (זה השם שמופיע תחת “Listening to”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: צרו מפתח API ב-Last.fm (חינם; ב-“Application name” כתבו Audiophile).
-t-dff23fea = צרו מפתח API ב-Last.fm (חינם; ב-“Application name” כתבו Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: צרו מפתח API ב-Last.fm (ב-“Application name” כתבו Audiophile). מאז 01/12/2026 מפתח חדש דורש Last.fm Pro; המפתח שכבר יש לכם ממשיך לבצע scrobble בחינם. בלי Pro, ListenBrainz היא האפשרות החופשית.
+t-ac455487 = צרו מפתח API ב-Last.fm (ב-“Application name” כתבו Audiophile). מאז 01/12/2026 מפתח חדש דורש Last.fm Pro; המפתח שכבר יש לכם ממשיך לבצע scrobble בחינם. בלי Pro, ListenBrainz היא האפשרות החופשית.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: ברקע · במחשב בלבד

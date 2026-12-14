@@ -344,8 +344,8 @@ impl Default for Tocando {
             letra_palavra: true,
             letra_tamanho: 1.0,
             mini_no_topo: true,
-            mini_travado: false,
-            mini_estilo: "barra".into(),
+            mini_travado: true,
+            mini_estilo: "capa".into(),
             mini_sempre_musica: false,
             mini_opacidade: 1.0,
         }
@@ -359,7 +359,7 @@ impl Default for Audio {
             manter_taxa: false,
             dispositivo: String::new(),
             volume: 100,
-            replaygain: "desligado".into(),
+            replaygain: "faixa".into(),
             crossfade_s: 0.0,
             equalizador: vec![0.0; 10],
             eq_ligado: false,
@@ -376,26 +376,31 @@ impl Default for Interface {
     fn default() -> Self {
         Self {
             idioma: "sistema".into(),
-            tema: "sistema".into(),
+            tema: "preto".into(),
             cor_da_capa: true,
             sons: true,
             reduzir_movimento: "sistema".into(),
             pacote: String::new(),
             tamanho: "auto".into(),
             telas_ocultas: Vec::new(),
-            secoes_recolhidas: vec!["albuns".into(), "artistas".into(), "generos".into()],
+            secoes_recolhidas: vec![
+                "generos".into(),
+                "fixados".into(),
+                "playlists".into(),
+                "artistas".into(),
+            ],
             fixados: Vec::new(),
             inicio_ordem: Vec::new(),
             inicio_ocultas: Vec::new(),
             faixas_ocultas: Vec::new(),
             botao_parar: false,
-            acento: String::new(),
-            tamanho_texto: 1.0,
+            acento: "#E8508C".into(),
+            tamanho_texto: 1.1,
             barra_onda: false,
-            barras_grossas: false,
+            barras_grossas: true,
             visualizador: true,
-            visualizador_estilo: "chamas".into(),
-            visualizador_fps: 30,
+            visualizador_estilo: "barras".into(),
+            visualizador_fps: 60,
             boas_vindas: false,
             barra_do_sistema: false,
         }
@@ -466,7 +471,7 @@ pub struct Servicos {
 impl Default for Servicos {
     fn default() -> Self {
         Self {
-            baixar_letras: true,
+            baixar_letras: false,
             metadados_musicbrainz: true,
             baixar_capas: true,
             imagens_de_artistas: true,
@@ -528,10 +533,10 @@ impl Default for Sistema {
         Self {
             midia_do_sistema: true,
             icone_na_bandeja: true,
-            minimizar_para_bandeja: false,
-            fechar_para_bandeja: false,
+            minimizar_para_bandeja: true,
+            fechar_para_bandeja: true,
             inverter_icone: false,
-            capa_no_icone: false,
+            capa_no_icone: true,
             atalhos_globais: true,
             atalhos: Atalhos::default(),
         }
@@ -602,7 +607,9 @@ impl Default for Biblioteca {
     fn default() -> Self {
         Self {
             pastas: Vec::new(),
-            separadores_artista: core_library::agrupar::SEPARADORES_PADRAO
+            // os do Dopamine mais vírgula e ponto e vírgula (a escolha do usuário em 14/12/2026); nomes com
+            // vírgula ("Black Country, New Road") ficam inteiros pelo `nao_separar` e pelos artistas conhecidos
+            separadores_artista: ["feat.", "ft.", ", ", ";", ","]
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect(),
@@ -611,7 +618,7 @@ impl Default for Biblioteca {
             calma_ms: 2000,
             prefixos_ordem: vec!["The".into()],
             busca_aproximada: true,
-            esconder_duplicadas: false,
+            esconder_duplicadas: true,
             albuns_por: "titulo_artista".into(),
         }
     }

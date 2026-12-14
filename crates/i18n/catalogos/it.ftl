@@ -2900,6 +2900,22 @@ t-8feeabc5 = nessuna traccia leggibile
 # tr: album fuori dalla collezione
 t-1a1bc7a6 = album fuori dalla collezione
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: la chiave API non è valida: controllala su last.fm/api/accounts
+t-52a2e9b4 = la chiave API non è valida: controllala su last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: conferma l’e-mail del tuo account MetaBrainz; fino ad allora gli ascolti restano salvati qui
+t-d4206e6c = conferma l’e-mail del tuo account MetaBrainz; fino ad allora gli ascolti restano salvati qui
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: l’accesso è stato revocato su Last.fm: accedi di nuovo
+t-28c1e3da = l’accesso è stato revocato su Last.fm: accedi di nuovo
+
+# pt: o token não vale mais: cole um novo
+# tr: il token non è più valido: incollane uno nuovo
+t-bf1cda3d = il token non è più valido: incollane uno nuovo
+
 # pt: Nada para desfazer
 # tr: Niente da annullare
 t-014be083 = Niente da annullare
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Meno bassi
 # pt: Migração
 # tr: Migrazione
 t-f90fe392 = Migrazione
+
+# pt: No máximo {n} filtros
+# tr: Al massimo {n} filtri
+t-cf514d49 = Al massimo { $n } filtri
 
 # pt: Nome do PC nos aparelhos
 # tr: Nome del PC sui dispositivi
@@ -5905,6 +5925,10 @@ t-85585288 = Ora: { $nome_atual }
 # tr: Ora: {nome_atual} · vale quando la copertina non ha colore o il colore della copertina è disattivato
 t-68170255 = Ora: { $nome_atual } · vale quando la copertina non ha colore o il colore della copertina è disattivato
 
+# pt: Agudos
+# tr: Alti
+t-0b909272 = Alti
+
 # pt: Ainda não procurou nesta sessão
 # tr: Non ancora controllato in questa sessione
 t-2c9de66c = Non ancora controllato in questa sessione
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Dettagliato
 # tr: Rileva FLAC falsi
 t-73d9ff24 = Rileva FLAC falsi
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Dieci bande; scegli un preset o regola a mano
-t-f8c5b2b4 = Dieci bande; scegli un preset o regola a mano
-
 # pt: Diagnóstico
 # tr: Diagnostica
 t-aa72f032 = Diagnostica
@@ -6325,9 +6345,21 @@ t-1140ff87 = Crea il tuo
 # tr: Chiudi nell'area di notifica
 t-3b91c2d6 = Chiudi nell'area di notifica
 
+# pt: Filtro
+# tr: Filtro
+t-f7ca18fb = Filtro
+
+# pt: Filtro {n}
+# tr: Filtro {n}
+t-166c3c27 = Filtro { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Foto e biografie degli artisti
 t-13d826c2 = Foto e biografie degli artisti
+
+# pt: Frequência
+# tr: Frequenza
+t-e2b67eee = Frequenza
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Funziona anche con l'app in background
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Funzionano anche con l'app in background
 # tr: Funzionano anche con l'app in background · alcune sono già usate da un altro programma
 t-403a87a9 = Funzionano anche con l'app in background · alcune sono già usate da un altro programma
 
+# pt: Ganho
+# tr: Guadagno
+t-cff2a01c = Guadagno
+
 # pt: Grandes
 # tr: Grandi
 t-23aca2c1 = Grandi
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Grandi
 # pt: Gravar as estrelas nos arquivos
 # tr: Scrivi le stelle nei file
 t-c2822f81 = Scrivi le stelle nei file
+
+# pt: Graves
+# tr: Bassi
+t-dbf24173 = Bassi
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Salva un punto di ripristino e importa utilizzo, playlist, richieste e impostazioni. L'app si riavvia
@@ -6733,6 +6773,14 @@ t-17aae17b = Predefinito
 # tr: Per barre delle applicazioni chiare
 t-a4cb64ed = Per barre delle applicazioni chiare
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Parametrico: trascina i punti (frequenza e guadagno); la rotella su un punto cambia il suo Q; il doppio clic crea un filtro
+t-43e01339 = Parametrico: trascina i punti (frequenza e guadagno); la rotella su un punto cambia il suo Q; il doppio clic crea un filtro
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Parametrico: scegli un preset, importa da AutoEQ o trascina i punti
+t-2efefd9c = Parametrico: scegli un preset, importa da AutoEQ o trascina i punti
+
 # pt: Passos
 # tr: Passaggi
 t-363c4ff2 = Passaggi
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Chiedi alla pipeline una versione davvero lossless
 # tr: Piccole
 t-42125457 = Piccole
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Profilo parametrico riprodotto esatto; le barre mostrano un'approssimazione, e muoverle torna alle dieci bande
-t-6b5badcf = Profilo parametrico riprodotto esatto; le barre mostrano un'approssimazione, e muoverle torna alle dieci bande
-
 # pt: Perfis de conversão
 # tr: Profili di conversione
 t-0cb78546 = Profili di conversione
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Consenti, permessi e cosa va a ciascuno (Ctrl D)
 # pt: Personalizado
 # tr: Personalizzato
 t-e6399c78 = Personalizzato
+
+# pt: Pico
+# tr: Picco
+t-679bf464 = Picco
 
 # pt: Playlists nos dois sentidos
 # tr: Playlist in entrambe le direzioni
@@ -6828,6 +6876,10 @@ t-f8ead167 = Pre-amplificazione
 # pt: Pré-lançamento {v} disponível
 # tr: Pre-release {v} disponibile
 t-1ebec997 = Pre-release { $v } disponibile
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Fotogrammi al secondo
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Crea chiave
 # tr: Crea un'applicazione nel Discord Developer Portal con il nome Audiophile (è il nome che compare in “In ascolto”).
 t-1d0b693e = Crea un'applicazione nel Discord Developer Portal con il nome Audiophile (è il nome che compare in “In ascolto”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Crea una chiave API su Last.fm (gratis; in “Application name” metti Audiophile).
-t-dff23fea = Crea una chiave API su Last.fm (gratis; in “Application name” metti Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Crea una chiave API su Last.fm (in “Application name” metti Audiophile). Dal 01/12/2026 una chiave nuova richiede Last.fm Pro; quella che hai già continua a fare scrobble gratis. Senza Pro, ListenBrainz è l’opzione libera.
+t-ac455487 = Crea una chiave API su Last.fm (in “Application name” metti Audiophile). Dal 01/12/2026 una chiave nuova richiede Last.fm Pro; quella che hai già continua a fare scrobble gratis. Senza Pro, ListenBrainz è l’opzione libera.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: IN BACKGROUND · SOLO SUL COMPUTER

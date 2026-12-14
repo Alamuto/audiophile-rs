@@ -58,7 +58,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   em `Tokens.kt`): agora gera os dois. Conferido no emulador e no PC com perfil novo.
 - **L6 ✅ (12/12):** v1.0.0 publicada em `Alamuto/audiophile-releases` (zip 1343bb40…4dda, APK 7e97ea7d…1a16, os
   dois `.sha256` e as notas), já com o acento âmbar (os arquivos foram trocados minutos depois de publicar, antes de
-  qualquer instalação). O app 1.0.0 extraído procura atualização e responde "em dia". **Próximo: L7–L10, do usuário.**
+  qualquer instalação). O app 1.0.0 extraído procura atualização e responde "em dia". **Próximo: L7–L10, do usuário** (feitos; ver abaixo).
 - **Página pública (12/12):** `Alamuto/audiophile-releases` ganhou README em português e inglês (downloads
   diretos da 1.0.0, recursos, instalação rápida, atualizações) e `docs/GUIA.md` + `docs/GUIDE.md` (requisitos,
   SmartScreen, primeiros passos, celular, pareamento, migração, atualizar, conferir o SHA-256, onde ficam os
@@ -146,6 +146,38 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   `84865420…71acb819` (mesma chave da 1.0.4, conferido com `apksigner`; versionCode 105). Notas em
   `docs/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
   estresse da ligação (entradas abaixo). `releases/latest` aponta para a v1.0.5.
+- **L7–L10 ✅ (dito pelo usuário em 14/12):** usa o app todo dia desde a 1.0.0, fez a migração e aposentou o
+  setup antigo (Dopamine, Nicotine+, Audiophile em Python, Auxio). A 1.0 está lançada; o retorno do uso real
+  vira as próximas 1.0.x.
+- **Retorno do uso diário (14/12, ainda não publicado):**
+  - *EQ paramétrico de verdade na tela:* o motor já era paramétrico (1.0.6), mas a tela seguia com 10
+    deslizadores. Agora é um gráfico: pontos numerados arrastáveis (frequência e ganho), roda do mouse em cima
+    de um ponto muda o Q (fora dos pontos a página rola), dois cliques criam um filtro (até 24), botão direito
+    tira; embaixo, tipo (pico, graves, agudos), frequência, ganho e Q com −/+. Os 10 de antes viram 10 picos.
+  - *Busca:* em "Tudo", as seções seguem a melhor nota de cada uma; nome de artista exato põe Artistas no topo.
+  - *Capas fora do quadrado* (capa de DVD) eram esticadas por cima do texto: agora cortadas no quadro.
+  - *Capa cheia:* atalhos viraram ícones no topo, a capa cresce quando os controles somem, e as "ilhas" (o
+    visualizador e a linha do tempo, pintados por cima de tudo) não vazam mais através dela nem de diálogos.
+  - *Barra de título:* as áreas de arrastar/minimizar/maximizar/fechar também são registradas na raiz da
+    janela; o GPUI não as copia de uma vista em cache, e com música o visualizador redesenha a janela com a
+    casca em cache. No teste o arrasto funcionou antes e depois; fica a correção pela causa provável.
+  - *Miniplayer:* o `start_window_move` do GPUI no Windows não fazia nada (consertado no `vendor/`, ver
+    `ZOOM.md`); janela opaca com canto arredondado do sistema (sem as bordas fantasmas); o formato capa é
+    quadrado de verdade. Travado (o cadeado, que veio do "travar posição" do Dopamine), ele não anda: o cadeado
+    acende quando se tenta arrastar.
+  - *Ícone:* tocando de uma playlist, o ícone da janela usa a capa dela (mosaico 2×2 com 4 capas). O ícone da
+    bandeja passa a ser o do app (era um disco desenhado).
+  - *Padrões = a configuração do usuário:* tema preto, destaque #E8508C, texto 110 %, barras grossas,
+    visualizador "barras" a 60 qps, mini capa travado, ReplayGain por faixa, bandeja ao minimizar e fechar,
+    capa no ícone, esconder duplicadas, seções recolhidas, separadores de artista, letras não baixadas, e no
+    Soulseek amigos primeiro/sem limite, filtros ligados e envio na fila. Ficaram de fora o idioma (segue o
+    sistema), o envio remoto (segurança), volume, caminhos e contas.
+  - *ListenBrainz:* "o token não vale mais" era um 401 do `submit-listens` porque a conta MetaBrainz não tem
+    e-mail confirmado (o `validate-token` diz que o token vale). Agora a mensagem diz isso, as escutas ficam
+    guardadas e o envio espera mais entre tentativas.
+  - *Last.fm:* desde 01/12/2026 chave nova exige Last.fm Pro; chave antiga segue com scrobble e "tocando
+    agora" de graça, mas `track.love` passou a exigir Pro: o "Amei" falho agora só vai ao log, sem aviso.
+    O passo a passo da conexão diz isso. Mensagens dos serviços traduzidas (24 idiomas).
 - **1.0.7 (14/12, publicada):** `Audiophile-1.0.7-windows-x64.zip` `b38cb38e…44f72a1a` + `.sha256` + `.sig`
   (conferida baixando do GitHub), `Audiophile-1.0.7.apk` `18b3ca38…438f16be` (versionCode 107, mesmo certificado
   `5132e8c5…89e5`, núcleo recompilado no build do APK; instalou por cima da 1.0.6 no emulador e abriu sem

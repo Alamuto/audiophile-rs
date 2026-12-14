@@ -318,9 +318,9 @@ impl Trabalhador {
 
     fn lfm_erro(&mut self, e: &core_meta::lastfm::ErroLastfm) {
         let msg = if e.sessao_invalida() {
-            "o acesso foi revogado no Last.fm: entre de novo".to_owned()
+            i18n::tr_chave!("o acesso foi revogado no Last.fm: entre de novo").to_owned()
         } else if e.chave_invalida() {
-            "a chave da API não vale: confira em last.fm/api/accounts".to_owned()
+            i18n::tr_chave!("a chave da API não vale: confira em last.fm/api/accounts").to_owned()
         } else {
             e.to_string()
         };
@@ -340,18 +340,31 @@ impl Trabalhador {
 
     fn lb_erro(&mut self, e: &core_meta::http::ErroRede) {
         warn!(erro = %e, "ListenBrainz");
+        // 401 com o token válido: a conta MetaBrainz sem o e-mail confirmado (o ListenBrainz recusa as
+        // escutas, mas aceita o token). As escutas ficam guardadas e vão quando o e-mail for confirmado.
+        let email = matches!(e, core_meta::http::ErroRede::Status(401, t) if t.contains("email"));
         let msg = match e {
-            core_meta::http::ErroRede::Status(401, _) => "o token não vale mais: cole um novo".to_owned(),
+            core_meta::http::ErroRede::Status(401, _) if email => {
+                i18n::tr_chave!("confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui")
+                    .to_owned()
+            }
+            core_meta::http::ErroRede::Status(401, _) => {
+                i18n::tr_chave!("o token não vale mais: cole um novo").to_owned()
+            }
             outro => outro.to_string(),
         };
-        if e.passageiro() {
+        let repetida = self.motor.painel().listenbrainz.mensagem == msg;
+        if e.passageiro() || email {
             self.espera_lb.falhou();
         }
         self.estado(|p| {
             p.listenbrainz.ok = false;
             p.listenbrainz.mensagem = msg.clone();
         });
-        self.avisar("listenbrainz", false, msg);
+        // o mesmo aviso uma vez só (o painel continua mostrando)
+        if !repetida {
+            self.avisar("listenbrainz", false, msg);
+        }
     }
 
     fn enviar_pendentes(&mut self) {
@@ -447,9 +460,12 @@ impl Trabalhador {
         let cred = self.motor.credenciais();
         let artista = core_meta::http::primeiro_artista(&f.artistas);
         if c.lastfm.ligado && !cred.lastfm.sessao.is_empty() && !artista.is_empty() {
+            // desde 01/12/2026 o Last.fm só deixa as chaves sem Pro fazerem scrobble e "tocando agora";
+            // "amei" (track.love) pode ser recusado: fica no log, sem derrubar o scrobble
             match core_meta::lastfm::amar(&cred.chaves_lastfm(), &cred.lastfm.sessao, &artista, &f.titulo, amada) {
                 Ok(()) => self.lfm_ok(),
-                Err(e) => self.lfm_erro(&e),
+                Err(e) if e.passageiro() || e.sessao_invalida() => self.lfm_erro(&e),
+                Err(e) => warn!(erro = %e, "Last.fm recusou o \"amei\" (a chave precisa de Pro)"),
             }
         }
         if c.listenbrainz.ligado

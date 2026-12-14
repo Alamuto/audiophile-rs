@@ -2900,6 +2900,22 @@ t-8feeabc5 = không có bài đọc được
 # tr: album ngoài bộ sưu tập
 t-1a1bc7a6 = album ngoài bộ sưu tập
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
+t-52a2e9b4 = khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: hãy xác minh email tài khoản MetaBrainz; trong lúc đó lượt nghe được giữ tại đây
+t-d4206e6c = hãy xác minh email tài khoản MetaBrainz; trong lúc đó lượt nghe được giữ tại đây
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: quyền truy cập trên Last.fm đã bị thu hồi: hãy đăng nhập lại
+t-28c1e3da = quyền truy cập trên Last.fm đã bị thu hồi: hãy đăng nhập lại
+
+# pt: o token não vale mais: cole um novo
+# tr: token không còn hiệu lực: dán token mới
+t-bf1cda3d = token không còn hiệu lực: dán token mới
+
 # pt: Nada para desfazer
 # tr: Không có gì để hoàn tác
 t-014be083 = Không có gì để hoàn tác
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = Ít âm trầm hơn
 # pt: Migração
 # tr: Di chuyển dữ liệu
 t-f90fe392 = Di chuyển dữ liệu
+
+# pt: No máximo {n} filtros
+# tr: Tối đa {n} bộ lọc
+t-cf514d49 = Tối đa { $n } bộ lọc
 
 # pt: Nome do PC nos aparelhos
 # tr: Tên PC trên các thiết bị
@@ -5905,6 +5925,10 @@ t-85585288 = Hiện tại: { $nome_atual }
 # tr: Hiện tại: {nome_atual} · áp dụng khi ảnh bìa không có màu hoặc màu ảnh bìa đang tắt
 t-68170255 = Hiện tại: { $nome_atual } · áp dụng khi ảnh bìa không có màu hoặc màu ảnh bìa đang tắt
 
+# pt: Agudos
+# tr: Âm cao
+t-0b909272 = Âm cao
+
 # pt: Ainda não procurou nesta sessão
 # tr: Chưa kiểm tra trong phiên này
 t-2c9de66c = Chưa kiểm tra trong phiên này
@@ -6225,10 +6249,6 @@ t-92f23bd5 = Chi tiết
 # tr: Phát hiện FLAC giả
 t-73d9ff24 = Phát hiện FLAC giả
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: Mười dải tần; chọn một cài đặt sẵn hoặc chỉnh tay
-t-f8c5b2b4 = Mười dải tần; chọn một cài đặt sẵn hoặc chỉnh tay
-
 # pt: Diagnóstico
 # tr: Chẩn đoán
 t-aa72f032 = Chẩn đoán
@@ -6325,9 +6345,21 @@ t-1140ff87 = Tự tạo
 # tr: Đóng xuống khu vực thông báo
 t-3b91c2d6 = Đóng xuống khu vực thông báo
 
+# pt: Filtro
+# tr: Bộ lọc
+t-f7ca18fb = Bộ lọc
+
+# pt: Filtro {n}
+# tr: Bộ lọc {n}
+t-166c3c27 = Bộ lọc { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: Ảnh và tiểu sử nghệ sĩ
 t-13d826c2 = Ảnh và tiểu sử nghệ sĩ
+
+# pt: Frequência
+# tr: Tần số
+t-e2b67eee = Tần số
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: Hoạt động cả khi ứng dụng chạy nền
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = Hoạt động cả khi ứng dụng chạy nền
 # tr: Hoạt động cả khi ứng dụng chạy nền · một số đã được chương trình khác sử dụng
 t-403a87a9 = Hoạt động cả khi ứng dụng chạy nền · một số đã được chương trình khác sử dụng
 
+# pt: Ganho
+# tr: Độ lợi
+t-cff2a01c = Độ lợi
+
 # pt: Grandes
 # tr: Lớn
 t-23aca2c1 = Lớn
@@ -6348,6 +6384,10 @@ t-23aca2c1 = Lớn
 # pt: Gravar as estrelas nos arquivos
 # tr: Ghi số sao vào các tệp
 t-c2822f81 = Ghi số sao vào các tệp
+
+# pt: Graves
+# tr: Âm trầm
+t-dbf24173 = Âm trầm
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: Lưu một điểm khôi phục và chuyển sang dữ liệu sử dụng, playlist, yêu cầu và cài đặt. Ứng dụng sẽ khởi động lại
@@ -6733,6 +6773,14 @@ t-17aae17b = Mặc định
 # tr: Dành cho thanh tác vụ sáng
 t-a4cb64ed = Dành cho thanh tác vụ sáng
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: Tham số: kéo các điểm (tần số và độ lợi); lăn chuột trên một điểm để đổi Q; nhấp đúp để thêm bộ lọc
+t-43e01339 = Tham số: kéo các điểm (tần số và độ lợi); lăn chuột trên một điểm để đổi Q; nhấp đúp để thêm bộ lọc
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: Tham số: chọn cài đặt sẵn, nhập từ AutoEQ hoặc kéo các điểm
+t-2efefd9c = Tham số: chọn cài đặt sẵn, nhập từ AutoEQ hoặc kéo các điểm
+
 # pt: Passos
 # tr: Các bước
 t-363c4ff2 = Các bước
@@ -6773,10 +6821,6 @@ t-6d332ca9 = Yêu cầu pipeline một bản lossless thật
 # tr: Nhỏ
 t-42125457 = Nhỏ
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: Hồ sơ tham số phát chính xác; các thanh chỉ là gần đúng, và kéo chúng sẽ quay về mười dải
-t-6b5badcf = Hồ sơ tham số phát chính xác; các thanh chỉ là gần đúng, và kéo chúng sẽ quay về mười dải
-
 # pt: Perfis de conversão
 # tr: Hồ sơ chuyển đổi
 t-0cb78546 = Hồ sơ chuyển đổi
@@ -6788,6 +6832,10 @@ t-cc1ae24c = Cho phép, quyền và những gì được gửi tới từng thi�
 # pt: Personalizado
 # tr: Tùy chỉnh
 t-e6399c78 = Tùy chỉnh
+
+# pt: Pico
+# tr: Đỉnh
+t-679bf464 = Đỉnh
 
 # pt: Playlists nos dois sentidos
 # tr: Playlist hai chiều
@@ -6828,6 +6876,10 @@ t-f8ead167 = Tiền khuếch đại
 # pt: Pré-lançamento {v} disponível
 # tr: Đã có bản phát hành trước {v}
 t-1ebec997 = Đã có bản phát hành trước { $v }
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: Khung hình mỗi giây
@@ -8277,9 +8329,9 @@ t-e2c66f83 = Tạo khóa
 # tr: Tạo một ứng dụng trong Discord Developer Portal với tên Audiophile (đó là tên hiển thị dưới “Đang nghe”).
 t-1d0b693e = Tạo một ứng dụng trong Discord Developer Portal với tên Audiophile (đó là tên hiển thị dưới “Đang nghe”).
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: Tạo một khóa API trên Last.fm (miễn phí; ở “Application name” hãy điền Audiophile).
-t-dff23fea = Tạo một khóa API trên Last.fm (miễn phí; ở “Application name” hãy điền Audiophile).
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: Tạo khóa API trên Last.fm (ở “Application name” nhập Audiophile). Từ 01/12/2026 khóa mới yêu cầu Last.fm Pro; khóa bạn đang có vẫn scrobble miễn phí. Không có Pro, ListenBrainz là lựa chọn miễn phí.
+t-ac455487 = Tạo khóa API trên Last.fm (ở “Application name” nhập Audiophile). Từ 01/12/2026 khóa mới yêu cầu Last.fm Pro; khóa bạn đang có vẫn scrobble miễn phí. Không có Pro, ListenBrainz là lựa chọn miễn phí.
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: CHẠY NỀN · CHỈ TRÊN MÁY TÍNH

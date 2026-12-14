@@ -11,3 +11,6 @@ postado por fora não chega à janela).
 
 Para atualizar: copiar a versão nova do registro do cargo e reaplicar as mudanças (procure `zoom` e
 `WM_GPUI_ZOOM`).
+
+Também `start_window_move` (`src/window.rs`, no `impl PlatformWindow`): o original não faz nada no
+Windows, e o miniplayer sem moldura não arrastava. Posta `WM_SYSCOMMAND` com `SC_MOVE | HTCAPTION`.

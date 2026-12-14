@@ -601,8 +601,11 @@ pub struct Casca {
     pub arrasto_faixas: Rc<std::cell::Cell<bool>>,
     /// A janela abriu com a barra de título do Windows (a opção só vale ao reabrir).
     pub barra_sistema: bool,
-    /// A capa posta no ícone da janela agora (hash), para não refazer à toa.
+    /// A capa posta no ícone da janela agora (hash; os hashes do mosaico juntos), para não refazer à toa.
     pub icone_capa: Option<String>,
+    /// A fila nasceu de uma playlist: as capas do mosaico dela e os caminhos das faixas. Enquanto toca uma
+    /// faixa dela, o ícone da janela é o mosaico da playlist; qualquer outra fila apaga.
+    pub icone_playlist: Option<(Vec<String>, HashSet<String>)>,
     /// foto e resumo dos artistas, pela chave (nome dobrado)
     pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
     /// letra pedida ao LRCLIB para esta faixa (a tela diz "procurando")
@@ -675,6 +678,13 @@ pub struct Casca {
     /// configuração mudando enquanto um deslizador é arrastado (grava ao soltar)
     pub config_em_edicao: Option<engine::config::Config>,
     pub arrastando_ajuste: Option<crate::config_ui::Ajuste>,
+    /// Equalizador paramétrico: o filtro escolhido, o que está sendo arrastado (com a escala em dB do
+    /// gráfico no começo do arrasto) e a caixa do gráfico na tela.
+    pub eq_sel: usize,
+    /// o mini travado foi puxado: o cadeado acende por um instante, mostrando por que não andou
+    pub mini_pisca_trava: bool,
+    pub eq_arrasto: Option<(usize, f64)>,
+    pub eq_caixa: Rc<Cell<Bounds<Pixels>>>,
     pub ajuste_bounds: HashMap<crate::config_ui::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
@@ -1031,6 +1041,7 @@ impl Casca {
             arrasto_faixas: Rc::default(),
             barra_sistema: motor_barra_sistema,
             icone_capa: None,
+            icone_playlist: None,
             artistas_info: HashMap::new(),
             letra_pedida: None,
             letra_instrumental: None,
@@ -1080,6 +1091,10 @@ impl Casca {
             ponto_menu: (0.0, 0.0),
             config_em_edicao: None,
             arrastando_ajuste: None,
+            eq_sel: 0,
+            mini_pisca_trava: false,
+            eq_arrasto: None,
+            eq_caixa: Rc::default(),
             ajuste_bounds: HashMap::new(),
             varredura: None,
             conferencia: None,
@@ -1372,6 +1387,7 @@ impl Casca {
         };
         // a escondida que você escolheu tocar não é pulada
         self.tocar_explicito = Some(v[inicio].caminho.clone());
+        self.icone_playlist = None;
         let bloco = self.bloco_daqui();
         self.player
             .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), inicio);
@@ -1676,6 +1692,7 @@ impl Casca {
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
+                    self.icone_playlist = None;
                     self.player.tocar_fila(it, 0);
                 } else {
                     self.player.tocar_em_seguida(it);
@@ -1695,6 +1712,7 @@ impl Casca {
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
+                    self.icone_playlist = None;
                     self.player.tocar_fila(it, 0);
                 } else {
                     self.player.adicionar(it);
@@ -1877,6 +1895,7 @@ impl Casca {
                 if let Ok(v) = self.motor.com_banco(|b| b.para_tocar(&[*id])) {
                     let itens: Vec<Item> = v.iter().map(item_de).collect();
                     if !itens.is_empty() {
+                        self.icone_playlist = None;
                         self.player.tocar_fila(itens, 0);
                     }
                 }
@@ -1920,6 +1939,7 @@ impl Casca {
             return;
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
+        self.icone_playlist = None;
         self.player
             .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
     }

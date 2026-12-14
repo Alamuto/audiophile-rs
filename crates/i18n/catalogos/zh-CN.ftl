@@ -2900,6 +2900,22 @@ t-8feeabc5 = 没有可读取的曲目
 # tr: 专辑不在收藏中
 t-1a1bc7a6 = 专辑不在收藏中
 
+# pt: a chave da API não vale: confira em last.fm/api/accounts
+# tr: API 密钥无效：请在 last.fm/api/accounts 检查
+t-52a2e9b4 = API 密钥无效：请在 last.fm/api/accounts 检查
+
+# pt: confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+# tr: 请验证你的 MetaBrainz 账户邮箱；在此之前收听记录会保存在这里
+t-d4206e6c = 请验证你的 MetaBrainz 账户邮箱；在此之前收听记录会保存在这里
+
+# pt: o acesso foi revogado no Last.fm: entre de novo
+# tr: Last.fm 上的访问已被撤销：请重新登录
+t-28c1e3da = Last.fm 上的访问已被撤销：请重新登录
+
+# pt: o token não vale mais: cole um novo
+# tr: 令牌已失效：请粘贴新的令牌
+t-bf1cda3d = 令牌已失效：请粘贴新的令牌
+
 # pt: Nada para desfazer
 # tr: 没有可撤销的内容
 t-014be083 = 没有可撤销的内容
@@ -4031,6 +4047,10 @@ t-3fbd3c75 = 低音更少
 # pt: Migração
 # tr: 迁移
 t-f90fe392 = 迁移
+
+# pt: No máximo {n} filtros
+# tr: 最多 {n} 个滤波器
+t-cf514d49 = 最多 { $n } 个滤波器
 
 # pt: Nome do PC nos aparelhos
 # tr: 设备上显示的电脑名称
@@ -5905,6 +5925,10 @@ t-85585288 = 当前：{ $nome_atual }
 # tr: 当前：{nome_atual} · 在封面没有颜色或已关闭封面取色时使用
 t-68170255 = 当前：{ $nome_atual } · 在封面没有颜色或已关闭封面取色时使用
 
+# pt: Agudos
+# tr: 高音
+t-0b909272 = 高音
+
 # pt: Ainda não procurou nesta sessão
 # tr: 本次会话尚未检查
 t-2c9de66c = 本次会话尚未检查
@@ -6225,10 +6249,6 @@ t-92f23bd5 = 详细
 # tr: 检测伪 FLAC
 t-73d9ff24 = 检测伪 FLAC
 
-# pt: Dez bandas; escolha um predefinido ou mexa à mão
-# tr: 十个频段；可选择预设或手动调整
-t-f8c5b2b4 = 十个频段；可选择预设或手动调整
-
 # pt: Diagnóstico
 # tr: 诊断
 t-aa72f032 = 诊断
@@ -6325,9 +6345,21 @@ t-1140ff87 = 自己制作
 # tr: 关闭时收到通知区域
 t-3b91c2d6 = 关闭时收到通知区域
 
+# pt: Filtro
+# tr: 滤波器
+t-f7ca18fb = 滤波器
+
+# pt: Filtro {n}
+# tr: 滤波器 {n}
+t-166c3c27 = 滤波器 { $n }
+
 # pt: Fotos e resumos dos artistas
 # tr: 艺人照片和简介
 t-13d826c2 = 艺人照片和简介
+
+# pt: Frequência
+# tr: 频率
+t-e2b67eee = 频率
 
 # pt: Funciona mesmo com o app em segundo plano
 # tr: 应用在后台时也能使用
@@ -6341,6 +6373,10 @@ t-9fca3fb2 = 应用在后台时也能使用
 # tr: 应用在后台时也能使用 · 有些已被其他程序占用
 t-403a87a9 = 应用在后台时也能使用 · 有些已被其他程序占用
 
+# pt: Ganho
+# tr: 增益
+t-cff2a01c = 增益
+
 # pt: Grandes
 # tr: 大
 t-23aca2c1 = 大
@@ -6348,6 +6384,10 @@ t-23aca2c1 = 大
 # pt: Gravar as estrelas nos arquivos
 # tr: 把星级写入文件
 t-c2822f81 = 把星级写入文件
+
+# pt: Graves
+# tr: 低音
+t-dbf24173 = 低音
 
 # pt: Guarda um ponto de volta e traz uso, playlists, pedidos e configurações. O app recomeça
 # tr: 保存一个还原点，并导入使用记录、歌单、请求和设置。应用将重新启动
@@ -6733,6 +6773,14 @@ t-17aae17b = 默认
 # tr: 适用于浅色任务栏
 t-a4cb64ed = 适用于浅色任务栏
 
+# pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
+# tr: 参数均衡：拖动各点（频率和增益）；在点上滚动鼠标滚轮改变其 Q；双击新增滤波器
+t-43e01339 = 参数均衡：拖动各点（频率和增益）；在点上滚动鼠标滚轮改变其 Q；双击新增滤波器
+
+# pt: Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos
+# tr: 参数均衡：选择预设、从 AutoEQ 导入或拖动各点
+t-2efefd9c = 参数均衡：选择预设、从 AutoEQ 导入或拖动各点
+
 # pt: Passos
 # tr: 步骤
 t-363c4ff2 = 步骤
@@ -6773,10 +6821,6 @@ t-6d332ca9 = 向流水线请求真正的无损版本
 # tr: 小
 t-42125457 = 小
 
-# pt: Perfil paramétrico tocando exato; as barras mostram uma aproximação, e mexer nelas volta às dez bandas
-# tr: 参数化配置正在精确播放；滑块只显示近似值，拖动它们会切回十段
-t-6b5badcf = 参数化配置正在精确播放；滑块只显示近似值，拖动它们会切回十段
-
 # pt: Perfis de conversão
 # tr: 转换配置
 t-0cb78546 = 转换配置
@@ -6788,6 +6832,10 @@ t-cc1ae24c = 允许、权限，以及发送给每台设备的内容 (Ctrl D)
 # pt: Personalizado
 # tr: 自定义
 t-e6399c78 = 自定义
+
+# pt: Pico
+# tr: 峰值
+t-679bf464 = 峰值
 
 # pt: Playlists nos dois sentidos
 # tr: 歌单双向同步
@@ -6828,6 +6876,10 @@ t-f8ead167 = 前置放大
 # pt: Pré-lançamento {v} disponível
 # tr: 预发布版 {v} 可用
 t-1ebec997 = 预发布版 { $v } 可用
+
+# pt: Q
+# tr: Q
+t-d40c0ffc = Q
 
 # pt: Quadros por segundo
 # tr: 每秒帧数
@@ -8277,9 +8329,9 @@ t-e2c66f83 = 创建密钥
 # tr: 在 Discord Developer Portal 中创建一个名为 Audiophile 的应用（这是“正在收听”下显示的名称）。
 t-1d0b693e = 在 Discord Developer Portal 中创建一个名为 Audiophile 的应用（这是“正在收听”下显示的名称）。
 
-# pt: Crie uma chave da API no Last.fm (grátis; em “Application name” ponha Audiophile).
-# tr: 在 Last.fm 创建一个 API 密钥（免费；“Application name”填 Audiophile）。
-t-dff23fea = 在 Last.fm 创建一个 API 密钥（免费；“Application name”填 Audiophile）。
+# pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
+# tr: 在 Last.fm 创建 API 密钥（“Application name”填 Audiophile）。自 2026/12/01 起，新密钥需要 Last.fm Pro；你已有的密钥仍可免费 scrobble。没有 Pro 的话，ListenBrainz 是免费选择。
+t-ac455487 = 在 Last.fm 创建 API 密钥（“Application name”填 Audiophile）。自 2026/12/01 起，新密钥需要 Last.fm Pro；你已有的密钥仍可免费 scrobble。没有 Pro 的话，ListenBrainz 是免费选择。
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: 后台运行 · 仅限电脑
