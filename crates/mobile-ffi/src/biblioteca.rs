@@ -471,6 +471,87 @@ impl Biblioteca {
         Ok(n as u32)
     }
 
+    /// As playlists do PC: a sincronização traz `<pasta>/Playlists/*.m3u8` (caminhos relativos, com `/`), e
+    /// até a 1.0.8 nada no celular lia esses arquivos (o Auxio lia; o backup dele trouxe as playlists, mas
+    /// vazias). Cada arquivo vira (ou atualiza) a playlist de mesmo nome com as faixas que já estão no
+    /// celular. Uma playlist que você mexeu no celular desde a última importação não é sobrescrita (a
+    /// edição vai para o PC, que devolve a lista atualizada). Devolve quantas playlists mudaram.
+    pub fn importar_playlists_do_pc(&self, pasta: String) -> Result<u32, ErroBiblioteca> {
+        let dir = PathBuf::from(&pasta).join("Playlists");
+        let Ok(ler) = std::fs::read_dir(&dir) else { return Ok(0) };
+        let mut arquivos: Vec<PathBuf> = ler
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| {
+                p.extension()
+                    .and_then(|e| e.to_str())
+                    .is_some_and(|e| e.eq_ignore_ascii_case("m3u8") || e.eq_ignore_ascii_case("m3u"))
+            })
+            .collect();
+        arquivos.sort();
+        let estado_arq = self.arquivo_banco.with_file_name("playlists-do-pc.json");
+        let mut estado: HashMap<String, Vec<String>> = std::fs::read(&estado_arq)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default();
+        let troncos: std::collections::HashSet<String> = arquivos
+            .iter()
+            .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().to_lowercase()))
+            .collect();
+        let mut mudaram = 0u32;
+        for arq in &arquivos {
+            let Some(tronco) = arq.file_stem().map(|s| s.to_string_lossy().into_owned()) else {
+                continue;
+            };
+            let nome = nome_da_playlist_do_pc(&tronco, &troncos);
+            let Ok(texto) = std::fs::read_to_string(arq) else {
+                continue;
+            };
+            let base = arq.parent().unwrap_or(&dir);
+            let faixas: Vec<String> = texto
+                .lines()
+                .map(|l| l.trim_start_matches('\u{feff}').trim())
+                .filter(|l| !l.is_empty() && !l.starts_with('#'))
+                .map(|l| juntar_relativo(base, l))
+                .filter(|p| p.is_file())
+                .map(|p| p.to_string_lossy().into_owned())
+                .collect();
+            let chave = nome.to_lowercase();
+            let mut b = self.banco.lock().unwrap();
+            let existente = b
+                .playlists()
+                .map_err(falhou)?
+                .into_iter()
+                .find(|p| p.regras.is_empty() && p.nome.to_lowercase() == chave);
+            match existente {
+                None => {
+                    if faixas.is_empty() {
+                        continue;
+                    }
+                    let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
+                    b.definir_faixas_da_playlist(id, &faixas).map_err(falhou)?;
+                }
+                Some(p) => {
+                    let atuais = b.faixas_da_playlist(p.id).map_err(falhou)?;
+                    let nossa = atuais.is_empty() || estado.get(&chave).is_some_and(|e| *e == atuais);
+                    if !nossa || atuais == faixas {
+                        if atuais == faixas {
+                            estado.insert(chave, faixas);
+                        }
+                        continue;
+                    }
+                    b.definir_faixas_da_playlist(p.id, &faixas).map_err(falhou)?;
+                }
+            }
+            estado.insert(chave, faixas);
+            mudaram += 1;
+        }
+        if let Ok(b) = serde_json::to_vec(&estado) {
+            let _ = std::fs::write(&estado_arq, b);
+        }
+        Ok(mudaram)
+    }
+
     /// Os álbuns que já estão na pasta da música e que a sincronização não pôs lá (do Syncthing, de
     /// outro app, copiados à mão): chave aproximada (artista + álbum) → quantas faixas. A sincronização
     /// usa para não mandar de novo o que o aparelho já tem (retorno 1.0).
@@ -1361,6 +1442,110 @@ mod testes {
         bib.varrer(vec![], false, Arc::new(Mudo)).unwrap();
         assert!(bib.colecao().unwrap().faixas.is_empty());
         drop(bib);
+        let _ = std::fs::remove_dir_all(&base);
+    }
+}
+
+/// O nome da playlist do PC no celular: sem o " (Audiophile)" que o PC põe nas que vêm do app, a não ser
+/// que exista também um arquivo com o nome sem ele (as duas ficam).
+fn nome_da_playlist_do_pc(tronco: &str, troncos: &std::collections::HashSet<String>) -> String {
+    const SUFIXO: &str = " (Audiophile)";
+    match tronco.strip_suffix(SUFIXO) {
+        Some(n) if !n.trim().is_empty() && !troncos.contains(&n.to_lowercase()) => n.to_owned(),
+        _ => tronco.to_owned(),
+    }
+}
+
+/// `base` + um caminho da playlist (relativo com `/` ou absoluto), sem `.` e `..`.
+fn juntar_relativo(base: &Path, linha: &str) -> PathBuf {
+    let l = linha.replace('\\', "/");
+    let inicio = if l.starts_with('/') {
+        PathBuf::from("/")
+    } else {
+        base.to_path_buf()
+    };
+    let mut partes: Vec<std::ffi::OsString> = inicio.components().map(|c| c.as_os_str().to_owned()).collect();
+    for p in l.split('/') {
+        match p {
+            "" | "." => {}
+            ".." => {
+                if partes.len() > 1 {
+                    partes.pop();
+                }
+            }
+            x => partes.push(x.into()),
+        }
+    }
+    partes.iter().collect()
+}
+
+#[cfg(test)]
+mod testes_playlists_do_pc {
+    use super::*;
+
+    #[test]
+    fn nome_e_caminho() {
+        let t: std::collections::HashSet<String> =
+            ["all (audiophile)", "cl", "cl (audiophile)"].map(String::from).into();
+        assert_eq!(nome_da_playlist_do_pc("All (Audiophile)", &t), "All");
+        assert_eq!(nome_da_playlist_do_pc("Cl (Audiophile)", &t), "Cl (Audiophile)");
+        assert_eq!(nome_da_playlist_do_pc("Pagode", &t), "Pagode");
+        let b = Path::new("/sd/Music/Audiophile/Playlists");
+        assert_eq!(
+            juntar_relativo(b, "../Disco/01 - A.opus"),
+            PathBuf::from("/sd/Music/Audiophile/Disco/01 - A.opus")
+        );
+        assert_eq!(
+            juntar_relativo(b, "./x/../y.opus"),
+            PathBuf::from("/sd/Music/Audiophile/Playlists/y.opus")
+        );
+    }
+
+    #[test]
+    fn m3u8_do_pc_enche_a_vazia_e_respeita_a_editada() {
+        let base = std::env::temp_dir().join(format!("ffi-pl-pc-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let musica = base.join("Music").join("Audiophile");
+        let disco = musica.join("Disco");
+        std::fs::create_dir_all(&disco).unwrap();
+        std::fs::create_dir_all(musica.join("Playlists")).unwrap();
+        for f in ["01.opus", "02.opus"] {
+            std::fs::write(disco.join(f), b"x").unwrap();
+        }
+        // a terceira ainda não chegou ao celular
+        std::fs::write(
+            musica.join("Playlists").join("All (Audiophile).m3u8"),
+            "\u{feff}#EXTM3U\n#EXTINF:1,A - B\n../Disco/01.opus\n../Disco/02.opus\n../Outro/03.opus\n",
+        )
+        .unwrap();
+        let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
+        // a que veio vazia do backup do Auxio
+        let vazia = bib.criar_playlist("All".into(), vec![]).unwrap();
+        let pasta = musica.to_string_lossy().into_owned();
+        assert_eq!(bib.importar_playlists_do_pc(pasta.clone()).unwrap(), 1);
+        let faixas = |id| {
+            bib.playlists()
+                .unwrap()
+                .into_iter()
+                .find(|p| p.id == id)
+                .unwrap()
+                .faixas
+        };
+        assert_eq!(faixas(vazia).len(), 2);
+        assert!(faixas(vazia)[0].ends_with("01.opus"));
+        assert_eq!(bib.playlists().unwrap().len(), 1, "não cria outra \"All (Audiophile)\"");
+        // a terceira chega: a playlist cresce
+        std::fs::create_dir_all(musica.join("Outro")).unwrap();
+        std::fs::write(musica.join("Outro").join("03.opus"), b"x").unwrap();
+        assert_eq!(bib.importar_playlists_do_pc(pasta.clone()).unwrap(), 1);
+        assert_eq!(faixas(vazia).len(), 3);
+        // sem mudança: nada
+        assert_eq!(bib.importar_playlists_do_pc(pasta.clone()).unwrap(), 0);
+        // editada no celular: não é sobrescrita
+        let editada = vec![faixas(vazia)[2].clone()];
+        bib.definir_faixas_da_playlist(vazia, editada.clone()).unwrap();
+        assert_eq!(bib.importar_playlists_do_pc(pasta).unwrap(), 0);
+        assert_eq!(faixas(vazia), editada);
         let _ = std::fs::remove_dir_all(&base);
     }
 }

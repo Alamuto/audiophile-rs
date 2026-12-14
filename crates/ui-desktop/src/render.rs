@@ -2036,7 +2036,15 @@ impl Render for Casca {
         }
         conteudo = conteudo.child(camada.child(pag));
 
-        let conteudo_titulo = self.barra_topo(&v, window, cx);
+        // a barra do TitleBar não encolhe abaixo do conteúdo (flex_shrink_0): com muitas abas ela empurrava
+        // minimizar/maximizar/fechar para fora da janela. Numa camada absoluta o conteúdo não impõe largura
+        // mínima: as abas encolhem e o que sobrar é cortado, e os botões da janela ficam sempre.
+        let conteudo_titulo = div()
+            .flex_1()
+            .h_full()
+            .min_w_0()
+            .relative()
+            .child(self.barra_topo(&v, window, cx).absolute().top_0().left_0().size_full());
         // com a barra do Windows (opção), a faixa de cima fica só com o nome e a busca, sem
         // arrastar a janela nem botões de janela
         let barra_titulo = if self.barra_sistema {

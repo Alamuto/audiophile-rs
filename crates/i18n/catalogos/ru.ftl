@@ -1524,6 +1524,10 @@ t-a777dfd6 = В процессе
 # tr: Выбрать источник
 t-1a7896d4 = Выбрать источник
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Ожидание сети ПК («Синхронизировать сейчас» отправит через relay)
+t-bc2e474a = Ожидание сети ПК («Синхронизировать сейчас» отправит через relay)
+
 # pt: Esquecer este PC
 # tr: Забыть этот ПК
 t-ec65ea08 = Забыть этот ПК

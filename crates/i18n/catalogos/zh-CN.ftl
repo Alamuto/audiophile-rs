@@ -1524,6 +1524,10 @@ t-a777dfd6 = 进行中
 # tr: 选择来源
 t-1a7896d4 = 选择来源
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: 等待电脑网络（“立即同步”会通过 relay 发送）
+t-bc2e474a = 等待电脑网络（“立即同步”会通过 relay 发送）
+
 # pt: Esquecer este PC
 # tr: 忘记这台电脑
 t-ec65ea08 = 忘记这台电脑

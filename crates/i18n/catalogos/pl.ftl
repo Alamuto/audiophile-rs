@@ -1524,6 +1524,10 @@ t-a777dfd6 = W toku
 # tr: Wybierz źródło
 t-1a7896d4 = Wybierz źródło
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Oczekiwanie na sieć komputera („Synchronizuj teraz” wysyła przez relay)
+t-bc2e474a = Oczekiwanie na sieć komputera („Synchronizuj teraz” wysyła przez relay)
+
 # pt: Esquecer este PC
 # tr: Zapomnij ten PC
 t-ec65ea08 = Zapomnij ten PC

@@ -1524,6 +1524,10 @@ t-a777dfd6 = In corso
 # tr: Scegli la fonte
 t-1a7896d4 = Scegli la fonte
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: In attesa della rete del PC («Sincronizza ora» invia tramite relay)
+t-bc2e474a = In attesa della rete del PC («Sincronizza ora» invia tramite relay)
+
 # pt: Esquecer este PC
 # tr: Dimentica questo PC
 t-ec65ea08 = Dimentica questo PC

@@ -284,6 +284,10 @@ class Estado(private val ctx: Context) {
             val r = withContext(Dispatchers.IO) { runCatching { b.varrer(pastas(), tudo, ouvinte) } }
             r.onFailure { Log.e("audiophile", "varredura", it) }
             r.onSuccess { Log.i("audiophile", "varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
+            // as playlists que o PC mandou (Playlists/*.m3u8 na pasta da sincronia)
+            val pasta = pastaSync
+            withContext(Dispatchers.IO) { runCatching { b.importarPlaylistsDoPc(pasta) } }
+                .onFailure { Log.w("audiophile", "playlists do PC", it) }
             varredura = null
             recarregar()
         }

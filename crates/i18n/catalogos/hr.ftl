@@ -1524,6 +1524,10 @@ t-a777dfd6 = U tijeku
 # tr: Odaberi izvor
 t-1a7896d4 = Odaberi izvor
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Čeka se mreža računala („Sinkroniziraj sada” šalje putem relaya)
+t-bc2e474a = Čeka se mreža računala („Sinkroniziraj sada” šalje putem relaya)
+
 # pt: Esquecer este PC
 # tr: Zaboravi ovaj PC
 t-ec65ea08 = Zaboravi ovaj PC

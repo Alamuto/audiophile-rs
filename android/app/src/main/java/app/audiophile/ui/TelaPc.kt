@@ -521,7 +521,11 @@ fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
             Texto(p.optString("title").ifBlank { p.optString("query") }, Tokens.tipoBody)
-            Texto(p.optString("label"), Tokens.tipoCaption, cor)
+            // a sincronia automática espera o caminho direto: diz por que ainda não chegou
+            val rotulo =
+                if (estadoP == "sincronizando" && estado.pc.adiadaPeloRelay) tr("Esperando a rede do PC (Sincronizar agora manda pelo relay)")
+                else p.optString("label")
+            Texto(rotulo, Tokens.tipoCaption, cor)
             p.optJSONObject("progress")?.let { g ->
                 val total = g.optLong("total")
                 if (total > 0) {

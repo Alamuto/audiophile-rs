@@ -385,3 +385,16 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     mexida nas últimas 24 h sempre é relida, porque arquivo ainda não indexado pelo Android não aparece; "Ler
     tudo de novo" ignora o lembrado). 20 mil faixas: primeira varredura 122 s → 30 s, abrir sem mudança
     96 s → 0,2–1 s; álbum novo e álbum apagado conferidos. A listagem mostra "N arquivos até agora".
+
+### Depois da 1.0.8 (14/12, ainda sem versão)
+
+- **Playlists do PC chegavam vazias no celular.** O PC manda `Playlists/*.m3u8`, mas só o Auxio lia esses arquivos; o app
+  do celular não (as do backup do Auxio vieram com 0 faixas). Agora o núcleo do celular (`importar_playlists_do_pc`)
+  lê os m3u8 depois de cada varredura e de cada sincronia: cria ou enche a playlist de mesmo nome (sem o sufixo
+  " (Audiophile)"), cresce quando chegam mais faixas e não sobrescreve uma que você editou no celular.
+- **Botões da janela sumiam com muitas abas.** O `TitleBar` do gpui-component não encolhe abaixo do conteúdo; a barra
+  de cima agora fica numa camada absoluta, as abas abertas encolhem até o ícone e o X, e minimizar, maximizar e
+  fechar ficam sempre. Conferido no app de teste.
+- **Pedido parado em "Enviando ao celular".** Fora do caminho direto (outro roteador da casa, 4G), a rodada automática
+  esperava o direto sem dizer nada. Agora um pedido feito pelo celular vai mesmo pelo relay (é um álbum), e a linha
+  diz "Esperando a rede do PC" quando a rodada foi adiada.

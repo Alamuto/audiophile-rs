@@ -1524,6 +1524,10 @@ t-a777dfd6 = Di pêvajoyê de
 # tr: Çavkaniyê hilbijêre
 t-1a7896d4 = Çavkaniyê hilbijêre
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Li benda tora PC'yê ("Niha hevgirtin bike" bi relay dişîne)
+t-bc2e474a = Li benda tora PC'yê ("Niha hevgirtin bike" bi relay dişîne)
+
 # pt: Esquecer este PC
 # tr: Vî PC ji bîr bike
 t-ec65ea08 = Vî PC ji bîr bike

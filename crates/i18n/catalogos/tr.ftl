@@ -1524,6 +1524,10 @@ t-a777dfd6 = Devam eden
 # tr: Kaynak seç
 t-1a7896d4 = Kaynak seç
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: PC'nin ağı bekleniyor ("Şimdi eşitle" relay üzerinden gönderir)
+t-bc2e474a = PC'nin ağı bekleniyor ("Şimdi eşitle" relay üzerinden gönderir)
+
 # pt: Esquecer este PC
 # tr: Bu PC'yi unut
 t-ec65ea08 = Bu PC'yi unut

@@ -1524,6 +1524,10 @@ t-a777dfd6 = Σε εξέλιξη
 # tr: Επιλογή πηγής
 t-1a7896d4 = Επιλογή πηγής
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Αναμονή για το δίκτυο του PC («Συγχρονισμός τώρα» στέλνει μέσω relay)
+t-bc2e474a = Αναμονή για το δίκτυο του PC («Συγχρονισμός τώρα» στέλνει μέσω relay)
+
 # pt: Esquecer este PC
 # tr: Ξεχάστε αυτό το PC
 t-ec65ea08 = Ξεχάστε αυτό το PC

@@ -1524,6 +1524,10 @@ t-a777dfd6 = בתהליך
 # tr: בחירת מקור
 t-1a7896d4 = בחירת מקור
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: ממתין לרשת של המחשב („סנכרון עכשיו” שולח דרך relay)
+t-bc2e474a = ממתין לרשת של המחשב („סנכרון עכשיו” שולח דרך relay)
+
 # pt: Esquecer este PC
 # tr: שכחו את המחשב הזה
 t-ec65ea08 = שכחו את המחשב הזה

@@ -1524,6 +1524,10 @@ t-a777dfd6 = Pågår
 # tr: Välj källa
 t-1a7896d4 = Välj källa
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Väntar på datorns nätverk (”Synkronisera nu” skickar via relay)
+t-bc2e474a = Väntar på datorns nätverk (”Synkronisera nu” skickar via relay)
+
 # pt: Esquecer este PC
 # tr: Glöm den här PC:n
 t-ec65ea08 = Glöm den här PC:n

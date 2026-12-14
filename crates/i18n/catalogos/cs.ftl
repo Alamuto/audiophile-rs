@@ -1524,6 +1524,10 @@ t-a777dfd6 = Probíhá
 # tr: Vybrat zdroj
 t-1a7896d4 = Vybrat zdroj
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Čeká se na síť PC („Synchronizovat teď“ odešle přes relay)
+t-bc2e474a = Čeká se na síť PC („Synchronizovat teď“ odešle přes relay)
+
 # pt: Esquecer este PC
 # tr: Zapomenout toto PC
 t-ec65ea08 = Zapomenout toto PC

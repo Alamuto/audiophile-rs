@@ -1524,6 +1524,10 @@ t-a777dfd6 = Bezig
 # tr: Bron kiezen
 t-1a7896d4 = Bron kiezen
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Wachten op het netwerk van de pc ("Nu synchroniseren" verstuurt via relay)
+t-bc2e474a = Wachten op het netwerk van de pc ("Nu synchroniseren" verstuurt via relay)
+
 # pt: Esquecer este PC
 # tr: Deze pc vergeten
 t-ec65ea08 = Deze pc vergeten

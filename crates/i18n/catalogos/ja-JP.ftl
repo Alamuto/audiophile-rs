@@ -1524,6 +1524,10 @@ t-a777dfd6 = 進行中
 # tr: ソースを選ぶ
 t-1a7896d4 = ソースを選ぶ
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: PCのネットワークを待機中（「今すぐ同期」で relay 経由で送信）
+t-bc2e474a = PCのネットワークを待機中（「今すぐ同期」で relay 経由で送信）
+
 # pt: Esquecer este PC
 # tr: このPCを削除
 t-ec65ea08 = このPCを削除

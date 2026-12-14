@@ -1524,6 +1524,10 @@ t-a777dfd6 = قيد التقدم
 # tr: اختيار المصدر
 t-1a7896d4 = اختيار المصدر
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: في انتظار شبكة الكمبيوتر («مزامنة الآن» ترسل عبر relay)
+t-bc2e474a = في انتظار شبكة الكمبيوتر («مزامنة الآن» ترسل عبر relay)
+
 # pt: Esquecer este PC
 # tr: نسيان هذا الكمبيوتر
 t-ec65ea08 = نسيان هذا الكمبيوتر

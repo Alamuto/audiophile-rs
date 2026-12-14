@@ -1524,6 +1524,10 @@ t-a777dfd6 = 진행 중
 # tr: 소스 선택
 t-1a7896d4 = 소스 선택
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: PC 네트워크 대기 중 ('지금 동기화'를 누르면 relay로 전송)
+t-bc2e474a = PC 네트워크 대기 중 ('지금 동기화'를 누르면 relay로 전송)
+
 # pt: Esquecer este PC
 # tr: 이 PC 삭제
 t-ec65ea08 = 이 PC 삭제

@@ -1524,6 +1524,10 @@ t-a777dfd6 = Đang thực hiện
 # tr: Chọn nguồn
 t-1a7896d4 = Chọn nguồn
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Đang chờ mạng của PC ("Đồng bộ ngay" sẽ gửi qua relay)
+t-bc2e474a = Đang chờ mạng của PC ("Đồng bộ ngay" sẽ gửi qua relay)
+
 # pt: Esquecer este PC
 # tr: Quên PC này
 t-ec65ea08 = Quên PC này

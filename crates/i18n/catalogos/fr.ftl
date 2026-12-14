@@ -1524,6 +1524,10 @@ t-a777dfd6 = En cours
 # tr: Choisir la source
 t-1a7896d4 = Choisir la source
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: En attente du réseau du PC (« Synchroniser maintenant » envoie via le relais)
+t-bc2e474a = En attente du réseau du PC (« Synchroniser maintenant » envoie via le relais)
+
 # pt: Esquecer este PC
 # tr: Oublier ce PC
 t-ec65ea08 = Oublier ce PC

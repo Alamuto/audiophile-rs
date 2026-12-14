@@ -43,7 +43,15 @@ impl Casca {
                 }))
         };
 
-        let mut abas = div().flex().items_center().gap(px(4.0)).min_w_0().flex_shrink(1.0);
+        // muitas abas: as abertas encolhem (rótulo com "…") até um mínimo, como num navegador; o que ainda
+        // sobrar é cortado aqui dentro, e nunca empurra as ações nem os botões da janela para fora
+        let mut abas = div()
+            .flex()
+            .items_center()
+            .gap(px(4.0))
+            .min_w_0()
+            .flex_shrink(1.0)
+            .overflow_hidden();
         for i in 0..self.abas.lista.len() {
             abas = abas.child(self.aba_vista(i, v, window, cx));
         }
@@ -173,6 +181,10 @@ impl Casca {
         let h_x = self.v(&format!("h_aba_x{i}"), 0.0);
         let _ = window;
         base.max_w(px(if fechavel { 200.0 } else { 140.0 }))
+            // a aba aberta encolhe até mostrar o ícone, um pedaço do nome e o X; a ativa um pouco mais
+            .when(fechavel, |d| {
+                d.flex_shrink(1.0).min_w(px(if ativa { 96.0 } else { 64.0 }))
+            })
             .child(ico(icone, 15.0, if ativa { v.ac() } else { cor_t }))
             .child(div().min_w_0().truncate().child(rotulo.clone()))
             .when(fechavel, |d| {

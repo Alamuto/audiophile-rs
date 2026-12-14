@@ -1521,6 +1521,10 @@ t-a777dfd6 = In progress
 # tr: Choose a source
 t-1a7896d4 = Choose a source
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Waiting for the PC's network ("Sync now" sends via relay)
+t-bc2e474a = Waiting for the PC's network ("Sync now" sends via relay)
+
 # pt: Esquecer este PC
 # tr: Forget this PC
 t-ec65ea08 = Forget this PC

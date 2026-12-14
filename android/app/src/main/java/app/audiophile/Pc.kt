@@ -580,7 +580,12 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     private suspend fun rodadaSync(pelaPessoa: Boolean): FimSync? {
         val a = runCatching { aparelho() }.getOrNull() ?: return null
-        val relay = !pelaPessoa && soPeloRelay(a)
+        // um pedido feito aqui e já pronto no PC vai mesmo pelo relay: é um álbum (minutos), e esperar o
+        // caminho direto deixava o pedido parado em "Enviando ao celular" o dia todo fora do Wi-Fi do PC
+        // (outro roteador da casa, 4G)
+        runCatching { recarregarPedidos() }
+        val pedidoEsperando = pedidos.any { it.optString("state") == "sincronizando" && it.optString("origin") == "celular" }
+        val relay = !pelaPessoa && !pedidoEsperando && soPeloRelay(a)
         withContext(Dispatchers.Main) { adiadaPeloRelay = relay }
         if (relay) {
             Log.i("audiophile", "sincronia adiada: só pelo relay")
@@ -641,6 +646,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
             quandoSync = System.currentTimeMillis()
         }
         if (f.baixados > 0u || f.removidos > 0u) e.varrer()
+        // as playlists do PC chegam como Playlists/*.m3u8: viram playlists aqui (confere os arquivos no disco)
+        val pls = withContext(Dispatchers.IO) { runCatching { e.bib?.importarPlaylistsDoPc(e.pastaSync)?.toInt() ?: 0 }.getOrDefault(0) }
+        if (pls > 0) withContext(Dispatchers.Main) { e.recarregar() }
         if (e.prefs.enviarEstatisticas) {
             enviarEstatisticas()
             receberHistoricoPc()

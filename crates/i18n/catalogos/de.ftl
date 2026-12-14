@@ -1524,6 +1524,10 @@ t-a777dfd6 = In Arbeit
 # tr: Quelle auswählen
 t-1a7896d4 = Quelle auswählen
 
+# pt: Esperando a rede do PC (Sincronizar agora manda pelo relay)
+# tr: Warte auf das Netzwerk des PCs („Jetzt synchronisieren“ sendet über Relay)
+t-bc2e474a = Warte auf das Netzwerk des PCs („Jetzt synchronisieren“ sendet über Relay)
+
 # pt: Esquecer este PC
 # tr: Diesen PC vergessen
 t-ec65ea08 = Diesen PC vergessen
