@@ -408,3 +408,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - **Ícone antigo.** A barra de status do celular (notificações do player e da sincronia) usava a onda sonora; agora
   é o "a" do Monograma. As notificações do Windows usavam o disco violeta antigo, gravado uma vez em
   `nucleo/audiophile.png`; agora `audiophile-monograma.png`, tirado do ícone do .exe.
+
+### 1.0.9 publicada (14/12)
+
+Conexão direta pelos endereços que o PC manda no `eu`, playlists do PC no celular, pedido do celular pelo relay,
+botões da janela com muitas abas, ícone novo na barra de status e nas notificações. Notas em `docs/NOTAS-1.0.9.md`.
+CI verde (ubuntu, windows, android). Downloads reconferidos: zip `db39cab6…9866` (assinatura confere, `--version`
+1.0.9, sem caminhos locais), apk `46ee238c…5336`, certificado `5132e8c5…89e5`, versionCode 109; `latest` = v1.0.9.
+A troca relay → direto ainda não foi vista num celular de verdade: o log do PC agora mostra os caminhos de cada
+conexão.
