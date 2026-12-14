@@ -149,7 +149,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 - **L7–L10 ✅ (dito pelo usuário em 14/12):** usa o app todo dia desde a 1.0.0, fez a migração e aposentou o
   setup antigo (Dopamine, Nicotine+, Audiophile em Python, Auxio). A 1.0 está lançada; o retorno do uso real
   vira as próximas 1.0.x.
-- **Retorno do uso diário (14/12, ainda não publicado):**
+- **1.0.8 (14/12, publicada):** `Audiophile-1.0.8-windows-x64.zip` `93821c80…916728da` + `.sha256` + `.sig`,
+  `Audiophile-1.0.8.apk` `20cc7add…655cb7fe0` (versionCode 108, mesmo certificado `5132e8c5…89e5`); os dois
+  conferidos baixando do GitHub. CI verde (Windows, Linux, Android); o macOS saiu do CI de cada envio
+  (`.github/workflows/macos.yml`, só à mão), porque a fila sem máquina reprovava o envio. Notas em
+  `docs/NOTAS-1.0.8.md`. Cache de compilação: `tools/dev/limpar-target.ps1` (105 → 9 GB).
+- **Retorno do uso diário (14/12; publicado na 1.0.8):**
   - *EQ paramétrico de verdade na tela:* o motor já era paramétrico (1.0.6), mas a tela seguia com 10
     deslizadores. Agora é um gráfico: pontos numerados arrastáveis (frequência e ganho), roda do mouse em cima
     de um ponto muda o Q (fora dos pontos a página rola), dois cliques criam um filtro (até 24), botão direito
@@ -176,7 +181,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   - *Last.fm:* desde 01/12/2026 chave nova exige Last.fm Pro; chave antiga segue com scrobble e "tocando
     agora" de graça, mas `track.love` passou a exigir Pro: o "Amei" falho agora só vai ao log, sem aviso.
     O passo a passo da conexão diz isso. Mensagens dos serviços traduzidas (24 idiomas).
-- **Segundo retorno (14/12, ainda não publicado):**
+- **Segundo retorno (14/12; publicado na 1.0.8):**
   - *CI:* o e-mail de falha do `126fbac` foi o GitHub sem máquina macOS ("job was not acquired"); Windows,
     Linux e Android passaram. O job do macOS agora tem `continue-on-error` (falha de lá não reprova o CI).
   - *Estatísticas:* "Black Country, New Road" virava dois artistas. Separador de pontuação (vírgula, `&`,
