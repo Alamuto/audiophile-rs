@@ -146,6 +146,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   `84865420…71acb819` (mesma chave da 1.0.4, conferido com `apksigner`; versionCode 105). Notas em
   `docs/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
   estresse da ligação (entradas abaixo). `releases/latest` aponta para a v1.0.5.
+- **1.0.6 (13/12, publicada):** `Audiophile-1.0.6-windows-x64.zip` `ae320236…d55ece27f` + `.sha256` + `.sig`
+  (primeira assinada; conferida baixando do GitHub com a chave embutida), `Audiophile-1.0.6.apk` `e81170bf…69d2722f`
+  (versionCode 106, mesmo certificado `5132e8c5…89e5`; instalou por cima no emulador e abriu). Notas em
+  `docs/NOTAS-1.0.6.md`. Antes, CI estável de novo (`4015088`, verde nos 3 sistemas + Android): `remoto_desligar`
+  fecha o servidor na hora (com outra cópia viva ele seguia respondendo; o macOS do CI pegou), `social.rs` espera o
+  `MessageAcked`, e o passo do apt tira a fonte da Microsoft que dava 403.
 - **CI verde de novo (13/12):** o `ci` do GitHub falhava desde a R0 (114 de 122 execuções) e mandava e-mail a cada push: `cargo fmt` nunca rodado; o app do PC não compilava fora do Windows (stubs faltando); testes com caminhos do Windows rodando no Linux/macOS (agora só no Windows); teste de disco exigindo HD/SSD numa máquina virtual. O macOS achou um defeito real: o limite de envio do Soulseek só valia depois do "EnvioComecou" (corrida; o começo saía sem freio); agora vale desde o primeiro byte. Commits 5888b6d, d3e6c6c, eda1c20.
 - **Sincronização do celular + teste PC↔celular (13/12; ainda não publicado):**
   - *Defeito relatado:* o celular "ficava mandando várias coisas de uma vez e não recebia nada", com o
@@ -230,7 +236,7 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   - *Reprodução parada mas serviço de música ainda em primeiro plano* (estado NONE com `isForeground=true`):
     visto de passagem, não mexido aqui.
   - Não coberto: celular de verdade (IP de Wi-Fi que muda de fato, economia de bateria do fabricante).
-- **Depois da pesquisa de estado da arte (13/12; ainda não publicado):** relatório em
+- **Depois da pesquisa de estado da arte (13/12; publicado na 1.0.6):** relatório em
   `projeto audiofilo/reports/Estado da arte do Audiophile.md` (fora do repositório), cada pesquisa auditada contra o código.
   Corrigido e acrescentado:
   - *Soulseek:* download de quem parava de mandar sem fechar a conexão ficava preso para sempre (o mesmo
