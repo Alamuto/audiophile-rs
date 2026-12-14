@@ -138,15 +138,19 @@ fn sentido(
             }
         });
     }
-    // saída, na ordem e na hora
-    tokio::spawn(async move {
-        while let Some((sai, p, para)) = rx2.recv().await {
-            // 1 ms de folga: dormir por menos que isso custa um tique inteiro do timer (15 ms no Windows)
-            if sai > Instant::now() + Duration::from_millis(1) {
-                tokio::time::sleep_until(sai.into()).await;
+    // saída, na ordem e na hora: uma linha própria esperando com o relógio fino (o timer do tokio no
+    // Windows tem ~15 ms e soltava os pacotes em rajadas, o que enchia o buffer do UDP e falseava a medida)
+    std::thread::spawn(move || {
+        while let Some((sai, p, para)) = rx2.blocking_recv() {
+            while Instant::now() < sai {
+                if sai - Instant::now() > Duration::from_millis(2) {
+                    std::thread::sleep(Duration::from_micros(500));
+                } else {
+                    std::hint::spin_loop();
+                }
             }
             na_fila.fetch_sub(p.len() as u64, Ordering::Relaxed);
-            let _ = sock.send_to(&p, para).await;
+            let _ = sock.try_send_to(&p, para);
         }
     });
     tx
@@ -807,4 +811,75 @@ async fn zz_relay_de_verdade() {
     assert_eq!(iguais(&p.hub.prontos, &cel), 20);
     ap.fechar().await;
     p.fim().await;
+}
+
+/// Velocidade da transferência direta: álbuns grandes e muitos arquivos pequenos, sem cabo (o mesmo
+/// computador) e pelo cabo com o atraso de um Wi-Fi de casa. `cargo test --release -p sync --test
+/// estresse zz_velocidade -- --ignored --nocapture`.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore]
+async fn zz_velocidade() {
+    async fn medir(rotulo: &str, p: &Pc, ap: &Cliente, nome: &str) {
+        let t = Instant::now();
+        let _ = ap.chamar(Operacao::Manifesto).await.unwrap();
+        let tm = t.elapsed().as_secs_f64();
+        let cel = p.dir.join(nome);
+        let (r, d, _) = rodada(ap, &cel).await;
+        let r = r.unwrap();
+        let mb = r.bytes as f64 / 1e6;
+        let s = d.as_secs_f64();
+        println!(
+            "{rotulo}: {} arquivos, {mb:.0} MB em {s:.2} s = {:.1} MB/s (manifesto {tm:.2} s)",
+            r.baixados,
+            mb / s
+        );
+        assert_eq!(iguais(&p.hub.prontos, &cel), r.baixados);
+    }
+    let grandes = pc("vel-grandes", 3, 12, 5_000_000).await; // 180 MB
+    let ap = grandes.aparelho(None, Duration::from_secs(10)).await;
+    medir("grandes, direto", &grandes, &ap, "c1").await;
+    let cabo = Cabo::ligar(grandes.addr_udp()).await;
+    let apc = grandes.aparelho(Some(&cabo), Duration::from_secs(10)).await;
+    medir("grandes, cabo sem atraso", &grandes, &apc, "c2").await;
+    cabo.atraso.store(3, Ordering::SeqCst);
+    medir("grandes, cabo 3 ms", &grandes, &apc, "c3").await;
+    cabo.atraso.store(10, Ordering::SeqCst);
+    medir("grandes, cabo 10 ms", &grandes, &apc, "c4").await;
+    grandes.fim().await;
+
+    let pequenos = pc("vel-pequenos", 20, 10, 200_000).await; // 40 MB em 200 arquivos
+    let ap = pequenos.aparelho(None, Duration::from_secs(10)).await;
+    medir("pequenos, direto", &pequenos, &ap, "c1").await;
+    let cabo = Cabo::ligar(pequenos.addr_udp()).await;
+    let apc = pequenos.aparelho(Some(&cabo), Duration::from_secs(10)).await;
+    cabo.atraso.store(3, Ordering::SeqCst);
+    medir("pequenos, cabo 3 ms", &pequenos, &apc, "c3").await;
+    pequenos.fim().await;
+}
+
+/// Só o caminho direto (sem o cabo), para medir com o atraso do próprio sistema (`tc netem` no Linux).
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore]
+async fn zz_velocidade_direta() {
+    let rotulo = std::env::var("ROTULO").unwrap_or_default();
+    let n = |k: &str, d: usize| std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d);
+    for (nome, albuns, faixas, tamanho) in [
+        ("grandes", n("ALBUNS", 3), 12, 5_000_000),
+        ("pequenos", n("PEQUENOS", 20), 10, 200_000),
+    ] {
+        let p = pc(&format!("vd-{nome}"), albuns, faixas, tamanho).await;
+        let ap = p.aparelho(None, Duration::from_secs(30)).await;
+        let cel = p.dir.join("cel");
+        let (r, d, _) = rodada(&ap, &cel).await;
+        let r = r.unwrap();
+        let mb = r.bytes as f64 / 1e6;
+        println!(
+            "[{rotulo}] {nome}: {} arquivos, {mb:.0} MB em {:.2} s = {:.1} MB/s",
+            r.baixados,
+            d.as_secs_f64(),
+            mb / d.as_secs_f64()
+        );
+        assert_eq!(iguais(&p.hub.prontos, &cel), r.baixados);
+        p.fim().await;
+    }
 }

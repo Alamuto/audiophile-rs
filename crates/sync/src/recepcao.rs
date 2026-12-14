@@ -20,6 +20,9 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use futures_util::StreamExt;
 use tokio::io::AsyncWriteExt;
 
 use crate::aparelho::Cliente;
@@ -32,6 +35,8 @@ pub const TRABALHO: &str = ".audiophile";
 pub const MAX_REMOVER: usize = 200;
 /// Dias que uma versão substituída fica guardada.
 pub const DIAS_VERSOES: i64 = 30;
+/// Arquivos baixando ao mesmo tempo numa rodada.
+pub const ARQUIVOS_JUNTOS: usize = 4;
 
 /// O que nós pusemos no aparelho: caminho → (tamanho, hash).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -166,24 +171,49 @@ fn ja_tem(raiz: &Path, indice: &mut Indice, a: &ArquivoNoManifesto, r: &mut Rela
 }
 
 /// Baixa um arquivo para a parte (retomando) e confere. Devolve o caminho da parte pronta.
+/// A parte de um arquivo: hash do conteúdo + do caminho. Com vários baixando juntos, dois caminhos com o
+/// mesmo conteúdo (a mesma capa em dois álbuns) gravariam na mesma parte.
+fn nome_da_parte(a: &ArquivoNoManifesto) -> String {
+    let c = blake3::hash(a.caminho.as_bytes()).to_hex();
+    format!("{}-{}.part", a.hash, &c.as_str()[..12])
+}
+
 async fn baixar(
     cliente: &Cliente,
     raiz: &Path,
     a: &ArquivoNoManifesto,
-    feito_antes: u64,
-    progresso: &mut (impl FnMut(&Progresso) + ?Sized),
-    prog: &mut Progresso,
+    feito: &AtomicU64,
 ) -> Result<(PathBuf, u64), ErroRemoto> {
     let dir = raiz.join(TRABALHO).join("parcial");
     let mut veio = 0u64;
     tokio::fs::create_dir_all(&dir).await.map_err(io)?;
-    let parte = dir.join(format!("{}.part", a.hash));
+    let parte = dir.join(nome_da_parte(a));
+    // a parte de antes da 1.0.7 (só o hash) continua valendo: quem chegar primeiro fica com ela
+    let antiga = dir.join(format!("{}.part", a.hash));
+    if tokio::fs::metadata(&parte).await.is_err() {
+        let _ = tokio::fs::rename(&antiga, &parte).await;
+    }
     for tentativa in 0..2 {
         let mut desde = tokio::fs::metadata(&parte).await.map(|m| m.len()).unwrap_or(0);
         if desde > a.tamanho {
             let _ = tokio::fs::remove_file(&parte).await;
             desde = 0;
         }
+        // o hash vai sendo feito enquanto os bytes chegam (antes o arquivo inteiro era lido de novo no
+        // fim); o que já estava na parte entra primeiro
+        let mut h = blake3::Hasher::new();
+        if desde > 0 {
+            let p2 = parte.clone();
+            h = tokio::task::spawn_blocking(move || -> std::io::Result<blake3::Hasher> {
+                let mut h = blake3::Hasher::new();
+                h.update_reader(std::fs::File::open(&p2)?)?;
+                Ok(h)
+            })
+            .await
+            .map_err(io)?
+            .map_err(io)?;
+        }
+        feito.store(desde, Ordering::Relaxed);
         if desde < a.tamanho {
             let (tamanho, mut fluxo) = cliente.abrir_arquivo(&a.hash, desde).await?;
             if tamanho != a.tamanho {
@@ -215,10 +245,10 @@ async fn baixar(
                 match lido {
                     Ok(Some(n)) => {
                         f.write_all(&buf[..n]).await.map_err(io)?;
+                        h.update(&buf[..n]);
                         tenho += n as u64;
                         veio += n as u64;
-                        prog.bytes_feitos = feito_antes + tenho;
-                        progresso(prog);
+                        feito.store(tenho, Ordering::Relaxed);
                     }
                     Ok(None) => break,
                     Err(e) => {
@@ -235,12 +265,7 @@ async fn baixar(
                 return Err(ErroRemoto::novo(codigos::INDISPONIVEL, "transferência incompleta").repetivel(None));
             }
         }
-        let p2 = parte.clone();
-        let h = tokio::task::spawn_blocking(move || hash_arquivo(&p2))
-            .await
-            .map_err(io)?
-            .map_err(io)?;
-        if h == a.hash {
+        if h.finalize().to_hex().as_str() == a.hash {
             return Ok((parte, veio));
         }
         // estragou no caminho: joga fora e baixa de novo, uma vez
@@ -425,97 +450,166 @@ pub async fn sincronizar_reconhecendo(
     indice.gravar(raiz).map_err(io)?;
     progresso(&prog);
 
-    // álbum por álbum: baixa tudo, confere, só então põe no lugar
-    for (i, faltam) in faltam_por_album {
-        let al = &m.albuns[i];
-        let mut partes = Vec::new();
-        let mut falhou = false;
-        let (arquivos_antes, bytes_antes) = (prog.arquivos_feitos, prog.bytes_feitos);
-        for a in &faltam {
-            prog.atual = a.caminho.clone();
-            let antes = prog.bytes_feitos;
-            match baixar(cliente, raiz, a, antes, progresso, &mut prog).await {
-                Ok((p, veio)) => {
-                    partes.push((p, *a));
-                    prog.arquivos_feitos += 1;
-                    prog.bytes_feitos = antes + a.tamanho;
-                    r.bytes += veio;
-                    progresso(&prog);
-                }
-                Err(e) if e.codigo == codigos::INDISPONIVEL => {
-                    // a rede caiu: o que veio fica nas partes, para retomar
-                    indice.gravar(raiz).map_err(io)?;
-                    return Err(e);
-                }
-                Err(e) => {
-                    r.erros.push(format!("{}: {}", a.caminho, e.mensagem));
-                    falhou = true;
+    // vários arquivos ao mesmo tempo (ARQUIVOS_JUNTOS), na ordem do manifesto: enquanto um álbum é
+    // conferido e posto no lugar, o próximo já está vindo. Um álbum só vai para o lugar inteiro e conferido.
+    // Antes era um arquivo por vez: cada um esperava a ida e volta do pedido, o disco e o hash, e a rede
+    // ficava parada entre eles (medido com 20 ms de ida e volta: 4,8 MB/s em arquivos de 200 KB).
+    let trabalhos: Vec<(Option<usize>, &ArquivoNoManifesto)> = faltam_por_album
+        .iter()
+        .flat_map(|(k, faltam)| faltam.iter().map(move |a| (Some(*k), *a)))
+        .chain(extras_faltam.iter().map(|a| (None, *a)))
+        .collect();
+    let feitos: Vec<AtomicU64> = trabalhos.iter().map(|_| AtomicU64::new(0)).collect();
+    let atual: std::sync::Mutex<String> = Default::default();
+    let mut falta_no_album: HashMap<usize, usize> = faltam_por_album.iter().map(|(k, f)| (*k, f.len())).collect();
+    let mut partes_do_album: HashMap<usize, Vec<(PathBuf, &ArquivoNoManifesto)>> = HashMap::new();
+    let mut album_falhou: std::collections::HashSet<usize> = Default::default();
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    let produtor = {
+        let (feitos, atual, trabalhos) = (&feitos, &atual, &trabalhos);
+        let tx = tx;
+        async move {
+            // por índice: com referências no argumento do fecho o futuro não prova ser `Send`
+            let mut s = futures_util::stream::iter(0..trabalhos.len())
+                .map(move |n| {
+                    let (k, a) = trabalhos[n];
+                    async move {
+                        *atual.lock().unwrap() = a.caminho.clone();
+                        (n, k, a, baixar(cliente, raiz, a, &feitos[n]).await)
+                    }
+                })
+                .buffered(ARQUIVOS_JUNTOS);
+            while let Some(x) = s.next().await {
+                if tx.send(x).is_err() {
                     break;
                 }
             }
         }
-        if falhou {
-            // o álbum fica para a próxima rodada; o andamento conta como passado (senão nunca chega ao fim)
-            prog.arquivos_feitos = arquivos_antes + faltam.len() as u64;
-            prog.bytes_feitos = bytes_antes + faltam.iter().map(|a| a.tamanho).sum::<u64>();
+    };
+    let consumidor = async {
+        let mut tique = tokio::time::interval(std::time::Duration::from_millis(250));
+        let somar = |prog: &mut Progresso| {
+            prog.bytes_feitos = trabalhos
+                .iter()
+                .zip(&feitos)
+                .map(|((_, a), f)| f.load(Ordering::Relaxed).min(a.tamanho))
+                .sum();
+            prog.atual = atual.lock().unwrap().clone();
+        };
+        loop {
+            let (n, k, a, res) = tokio::select! {
+                x = rx.recv() => match x {
+                    Some(x) => x,
+                    None => break,
+                },
+                _ = tique.tick() => {
+                    somar(&mut prog);
+                    progresso(&prog);
+                    continue;
+                }
+            };
+            let k = match k {
+                // extras: trocados no lugar (são do PC, sem versão)
+                None => {
+                    match res {
+                        Ok((parte, veio)) => {
+                            let alvo = destino(raiz, &a.caminho).ok_or_else(|| io("caminho inválido"))?;
+                            if let Some(d) = alvo.parent() {
+                                std::fs::create_dir_all(d).map_err(io)?;
+                            }
+                            std::fs::rename(&parte, &alvo).map_err(io)?;
+                            indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
+                            r.baixados += 1;
+                            r.bytes += veio;
+                        }
+                        Err(e) if e.codigo == codigos::INDISPONIVEL => return Err(e),
+                        Err(e) => r.erros.push(format!("{}: {}", a.caminho, e.mensagem)),
+                    }
+                    feitos[n].store(a.tamanho, Ordering::Relaxed);
+                    prog.arquivos_feitos += 1;
+                    somar(&mut prog);
+                    progresso(&prog);
+                    continue;
+                }
+                Some(k) => k,
+            };
+            match res {
+                Ok((parte, veio)) => {
+                    r.bytes += veio;
+                    partes_do_album.entry(k).or_default().push((parte, a));
+                }
+                // a rede caiu: o que veio fica nas partes, para retomar
+                Err(e) if e.codigo == codigos::INDISPONIVEL => return Err(e),
+                Err(e) => {
+                    // o álbum fica para a próxima rodada; o andamento conta como passado (senão nunca
+                    // chega ao fim)
+                    if album_falhou.insert(k) {
+                        r.erros.push(format!("{}: {}", a.caminho, e.mensagem));
+                    }
+                }
+            }
+            feitos[n].store(a.tamanho, Ordering::Relaxed);
+            prog.arquivos_feitos += 1;
+            somar(&mut prog);
             progresso(&prog);
-            continue;
-        }
-        for (parte, a) in &partes {
-            match colocar(raiz, parte, a, &dia, &mut r) {
-                Ok(()) => {
-                    indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
-                    r.baixados += 1;
+            let resta = falta_no_album.get_mut(&k).expect("álbum da lista");
+            *resta -= 1;
+            if *resta > 0 {
+                continue;
+            }
+            let partes = partes_do_album.remove(&k).unwrap_or_default();
+            if album_falhou.contains(&k) {
+                continue;
+            }
+            for (parte, a) in &partes {
+                match colocar(raiz, parte, a, &dia, &mut r) {
+                    Ok(()) => {
+                        indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
+                        r.baixados += 1;
+                    }
+                    Err(e) => r.erros.push(format!("{}: {e}", a.caminho)),
                 }
-                Err(e) => r.erros.push(format!("{}: {e}", a.caminho)),
+            }
+            indice.gravar(raiz).map_err(io)?;
+            r.albuns_novos += 1;
+            prog.albuns_feitos += 1;
+            progresso(&prog);
+            // conta ao PC já (o pedido passa a "No celular" sem esperar o resto)
+            let al = &m.albuns[k];
+            let recebidos: Vec<RecebidoArquivo> = al
+                .arquivos
+                .iter()
+                .filter(|a| indice.arquivos.get(&a.caminho).is_some_and(|(_, h)| h == &a.hash))
+                .map(|a| RecebidoArquivo {
+                    caminho: a.caminho.clone(),
+                    hash: a.hash.clone(),
+                })
+                .collect();
+            let _ = cliente
+                .chamar(Operacao::Recebidos {
+                    arquivos: recebidos,
+                    tudo: false,
+                })
+                .await;
+        }
+        Ok::<(), ErroRemoto>(())
+    };
+    // o consumidor manda: quando ele termina (ou falha), os downloads em andamento são largados
+    let fim = {
+        tokio::pin!(produtor);
+        tokio::pin!(consumidor);
+        let mut produtor_fim = false;
+        loop {
+            tokio::select! {
+                biased;
+                x = &mut consumidor => break x,
+                _ = &mut produtor, if !produtor_fim => produtor_fim = true,
             }
         }
+    };
+    if let Err(e) = fim {
         indice.gravar(raiz).map_err(io)?;
-        r.albuns_novos += 1;
-        prog.albuns_feitos += 1;
-        progresso(&prog);
-        // conta ao PC já (o pedido passa a "No celular" sem esperar o resto)
-        let recebidos: Vec<RecebidoArquivo> = al
-            .arquivos
-            .iter()
-            .filter(|a| indice.arquivos.get(&a.caminho).is_some_and(|(_, h)| h == &a.hash))
-            .map(|a| RecebidoArquivo {
-                caminho: a.caminho.clone(),
-                hash: a.hash.clone(),
-            })
-            .collect();
-        let _ = cliente
-            .chamar(Operacao::Recebidos {
-                arquivos: recebidos,
-                tudo: false,
-            })
-            .await;
-    }
-
-    // extras: trocados no lugar (são do PC, sem versão)
-    for a in extras_faltam {
-        prog.atual = a.caminho.clone();
-        let antes = prog.bytes_feitos;
-        match baixar(cliente, raiz, a, antes, progresso, &mut prog).await {
-            Ok((parte, veio)) => {
-                let alvo = destino(raiz, &a.caminho).ok_or_else(|| io("caminho inválido"))?;
-                if let Some(d) = alvo.parent() {
-                    std::fs::create_dir_all(d).map_err(io)?;
-                }
-                std::fs::rename(&parte, &alvo).map_err(io)?;
-                indice.arquivos.insert(a.caminho.clone(), (a.tamanho, a.hash.clone()));
-                prog.arquivos_feitos += 1;
-                prog.bytes_feitos = antes + a.tamanho;
-                r.baixados += 1;
-                r.bytes += veio;
-                progresso(&prog);
-            }
-            Err(e) if e.codigo == codigos::INDISPONIVEL => {
-                indice.gravar(raiz).map_err(io)?;
-                return Err(e);
-            }
-            Err(e) => r.erros.push(format!("{}: {}", a.caminho, e.mensagem)),
-        }
+        return Err(e);
     }
 
     // o que saiu do manifesto (e fomos nós que pusemos) sai do aparelho; álbum adiado (sendo
@@ -555,7 +649,7 @@ pub async fn sincronizar_reconhecendo(
     indice.gravar(raiz).map_err(io)?;
     // as partes que sobraram de arquivos que saíram do manifesto
     if let Ok(rd) = std::fs::read_dir(raiz.join(TRABALHO).join("parcial")) {
-        let hashes: std::collections::HashSet<String> = m.arquivos().map(|a| format!("{}.part", a.hash)).collect();
+        let hashes: std::collections::HashSet<String> = m.arquivos().map(nome_da_parte).collect();
         for e in rd.flatten() {
             if !hashes.contains(&e.file_name().to_string_lossy().into_owned()) {
                 let _ = std::fs::remove_file(e.path());

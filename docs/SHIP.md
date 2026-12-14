@@ -146,6 +146,23 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   `84865420…71acb819` (mesma chave da 1.0.4, conferido com `apksigner`; versionCode 105). Notas em
   `docs/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
   estresse da ligação (entradas abaixo). `releases/latest` aponta para a v1.0.5.
+- **Transferência direta mais rápida (14/12; ainda não publicado):** medido no Linux com `tc netem` (atraso,
+  banda e perda feitos pelo próprio sistema), o mesmo conteúdo antes (1.0.6) → depois, `zz_velocidade_direta`:
+  6 ms de ida e volta 113 → 219 MB/s em arquivos grandes, 13 → 45 em arquivos de 200 KB; 20 ms 41 → 88 e
+  4,7 → 17,6; 0,5 % de perda 10,6 → 111; 200 Mbit com 1 % de perda 2,1 → 18,6; 100 ms 8,7 → 22,7; enlace de
+  50 Mbit no limite 5,6 → 5,6 (nada piorou). O que mudou:
+  - *4 arquivos ao mesmo tempo* (`ARQUIVOS_JUNTOS`), na ordem do manifesto: enquanto um álbum é conferido e
+    posto no lugar o próximo já vem; o álbum continua indo para o lugar só inteiro e conferido. A parte passa
+    a ser `<hash>-<caminho>.part` (dois caminhos com o mesmo conteúdo baixando juntos gravavam na mesma); a
+    parte antiga (`<hash>.part`) é adotada, o retomar continua valendo entre versões.
+  - *Hash enquanto os bytes chegam* (antes o arquivo inteiro era relido no fim).
+  - *BBR3 no lugar do Cubic* e janelas maiores (16 MB por fluxo, 32 MB por conexão): o Cubic do noq desaba
+    com perda aleatória (o TCP do Linux, no mesmo caso, faz 202 MB/s contra 23: era daí boa parte da vantagem
+    do Syncthing). A medição da 1.0.5 que descartou o BBR era artefato do proxy dos testes no Windows (timer de
+    ~15 ms, pacotes em rajada); o proxy agora espera com relógio fino, e no Windows dos dois lados o BBR3 dá
+    1,7 MB/s num enlace de 2 MB/s e 1,44 com 1 % de perda (Cubic: 0,23).
+  - `tools/android/dentro.sh release` recompila o núcleo antes do Gradle (até a 1.0.6 levava o núcleo do último
+    build; o da 1.0.6 era o da 1.0.5, sem diferença para o celular porque `sync` e `mobile-ffi` não mudaram).
 - **1.0.6 (13/12, publicada):** `Audiophile-1.0.6-windows-x64.zip` `ae320236…d55ece27f` + `.sha256` + `.sig`
   (primeira assinada; conferida baixando do GitHub com a chave embutida), `Audiophile-1.0.6.apk` `e81170bf…69d2722f`
   (versionCode 106, mesmo certificado `5132e8c5…89e5`; instalou por cima no emulador e abriu). Notas em

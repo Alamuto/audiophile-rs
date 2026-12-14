@@ -13,10 +13,14 @@ workspace = true
 core-model = { path = "../core-model" }
 core-store = { path = "../core-store" }
 iroh = "1.6"
+# o BBR3 do transporte (o mesmo noq que o iroh usa); MIT OR Apache-2.0
+noq-proto = "1.6"
 tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "fs", "io-util", "macros"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 blake3 = "1"
+# vários arquivos ao mesmo tempo na sincronia (já vem com o iroh); MIT OR Apache-2.0
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
 thiserror = "2"
 jiff = "1"
 tracing = "0.1"
