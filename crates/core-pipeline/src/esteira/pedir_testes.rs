@@ -865,3 +865,27 @@ fn flac_falso_pede_versao_sem_perdas_e_troca_so_o_que_esta_ruim() {
     a.fim_da_busca();
     assert!(a.e.candidatos(&p2.id).unwrap().iter().any(|c| c.fonte.usuario == "a"));
 }
+
+#[test]
+fn resultados_parciais_e_escolha_durante_a_busca() {
+    let mut a = Amb::new("pedir-parcial", vec![r("a")]);
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "tower of power t.o.p",
+            origem: "teste",
+            ..Default::default()
+        })
+        .unwrap();
+    // antes da janela fechar, os candidatos até ali já estão no pedido, que segue buscando
+    a.passar(PARCIAL_S + 0.5);
+    a.e.coletar(a.e.agora(), false).unwrap();
+    assert_eq!(a.p(&p.id).estado, Estado::Buscando);
+    let c = a.e.candidatos(&p.id).unwrap();
+    assert_eq!(c.len(), 1);
+    // escolher um deles para a busca e segue o caminho normal
+    let escolhido = a.e.escolher(&p.id, &c[0].id).unwrap();
+    assert_ne!(escolhido.estado, Estado::Buscando);
+    assert!(a.e.buscas.de(&p.id).is_none(), "a busca aberta foi encerrada");
+    a.fim_da_busca();
+    assert_ne!(a.p(&p.id).estado, Estado::Buscando);
+}

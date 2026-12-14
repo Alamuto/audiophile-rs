@@ -134,6 +134,8 @@ class Preferencias(ctx: Context) {
 
     // ── Biblioteca (music) ──
     var pastas by lista("pastas", emptyList()) // music_dirs, music_locations
+    /** Onde a sincronização pôs a música da última vez (para levar tudo junto quando o lugar muda). */
+    var pastaSyncUsada by texto("pasta_sync_usada", "")
     var excluidas by lista("excluidas", emptyList()) // excluded_dirs, excluded_locations, filter_mode
     var observar by bool("observar", true) // observing
     var ocultos by bool("ocultos", false) // with_hidden

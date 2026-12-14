@@ -116,12 +116,81 @@ class Estado(private val ctx: Context) {
     var playlists by mutableStateOf<List<PlaylistInfo>>(emptyList())
         private set
 
-    /** A pasta que a sincronização com o PC enche (do app; some se o app for desinstalado). */
-    val pastaSync: String = (ctx.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: ctx.filesDir).absolutePath
+    /** A pasta privada do app (o Android a esconde dos outros apps e do gerenciador de arquivos). */
+    val pastaPrivada: String = (ctx.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: ctx.filesDir).absolutePath
 
-    /** As pastas varridas: as escolhidas (ou a Música do aparelho) mais a da sincronização. */
-    fun pastas(): List<String> =
-        (prefs.pastas.ifEmpty { listOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath) } + pastaSync).distinct()
+    /** Se o app pode gravar nas pastas públicas (Android 11+: "acesso a todos os arquivos"). */
+    fun podeUsarPastaPublica(): Boolean =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            ctx.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        }
+
+    /**
+     * A pasta que a sincronização com o PC enche: "Audiophile" dentro da primeira pasta escolhida (ou da
+     * Música do aparelho), à vista no gerenciador de arquivos e nos outros apps. Sem a permissão, a pasta
+     * privada do app (até a 1.0.8 era sempre ela; [levarPastaSync] traz o que estava lá).
+     */
+    val pastaSync: String
+        get() =
+            if (podeUsarPastaPublica()) {
+                val base = prefs.pastas.firstOrNull() ?: Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath
+                java.io.File(base, "Audiophile").absolutePath
+            } else {
+                pastaPrivada
+            }
+
+    /**
+     * Se a pasta da sincronização mudou de lugar (permissão nova, outra pasta escolhida), leva o que já
+     * chegou, junto com o índice da sincronização, e o banco passa a apontar para lá: notas, contagens,
+     * histórico e playlists continuam. Arquivo que não dá para levar fica onde está (e entra na varredura).
+     */
+    suspend fun levarPastaSync(): String =
+        withContext(Dispatchers.IO) {
+            val nova = pastaSync
+            val antiga = prefs.pastaSyncUsada.ifEmpty { pastaPrivada }
+            if (antiga != nova) {
+                val de = java.io.File(antiga)
+                val para = java.io.File(nova)
+                var movidos = 0
+                var falhas = 0
+                if (de.isDirectory && runCatching { para.mkdirs(); para.isDirectory }.getOrDefault(false)) {
+                    de.walkTopDown().filter { it.isFile }.forEach { f ->
+                        val alvo = java.io.File(para, f.relativeTo(de).path)
+                        val ok =
+                            runCatching {
+                                alvo.parentFile?.mkdirs()
+                                if (alvo.exists()) {
+                                    f.delete()
+                                } else if (!f.renameTo(alvo)) {
+                                    f.copyTo(alvo, overwrite = false)
+                                    f.delete()
+                                }
+                                true
+                            }.getOrDefault(false)
+                        if (ok) movidos++ else falhas++
+                    }
+                    // as pastas que ficaram vazias
+                    de.walkBottomUp().filter { it.isDirectory && it != de }.forEach { it.delete() }
+                    runCatching { bib?.moverPasta(antiga, nova) }
+                    Log.i("audiophile", "pasta da sincronização levada: $movidos arquivos, $falhas falhas")
+                }
+                if (falhas == 0 && para.isDirectory) prefs.pastaSyncUsada = nova
+            }
+            nova
+        }
+
+    /**
+     * As pastas varridas: as escolhidas (ou a Música do aparelho) mais a da sincronização, quando ela não
+     * está dentro de uma delas, e a privada antiga se ainda sobrou algo lá.
+     */
+    fun pastas(): List<String> {
+        val escolhidas = prefs.pastas.ifEmpty { listOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC).absolutePath) }
+        val dentro = { p: String -> escolhidas.any { p == it || p.startsWith(it.trimEnd('/') + "/") } }
+        val privadaComAlgo = pastaPrivada != pastaSync && java.io.File(pastaPrivada).walkTopDown().any { it.isFile }
+        return (escolhidas + listOf(pastaSync).filterNot(dentro) + listOfNotNull(pastaPrivada.takeIf { privadaComAlgo })).distinct()
+    }
 
     init {
         configurar()

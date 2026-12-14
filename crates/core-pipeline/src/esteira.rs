@@ -62,6 +62,16 @@ pub struct Ajustes {
     pub prontos: Option<PathBuf>,
     /// Taxa do Opus nos prontos.
     pub taxa_opus: String,
+    /// Formato dos prontos (`opus` de fábrica; `mp3`, `aac`... também servem ao celular).
+    pub formato_prontos: String,
+    /// Qualidade dos prontos quando não são Opus (`V0`, `320k`...; vazia = a padrão do formato).
+    pub qualidade_prontos: String,
+    /// Origem com perdas (um MP3 que era a melhor edição achada) recomprimida no formato das saídas.
+    /// Desligado (o de fábrica), ela vai como está: recomprimir só perde qualidade.
+    pub recomprimir_com_perdas: bool,
+    /// Outras saídas além dos prontos (um arquivo em MP3, por exemplo): cada pedido convertido também
+    /// vai para elas. Falha numa delas fica no laudo e não segura o pedido.
+    pub saidas_extras: Vec<SaidaExtra>,
     /// Capa embutida reduzida para caber nisto (0 = como está).
     pub capa_max: u32,
     /// Completar pela internet as tags e a capa que faltarem nos prontos (desligado de fábrica, como no
@@ -76,6 +86,17 @@ pub struct Ajustes {
     pub buscar_letra: BuscarLetra,
     /// Pedidos na wishlist buscam de novo a cada N horas.
     pub wishlist_horas: f64,
+}
+
+/// Uma saída a mais da esteira: a pasta, o formato e a taxa (vazia = a padrão do formato).
+#[derive(Debug, Clone, PartialEq)]
+pub struct SaidaExtra {
+    pub pasta: PathBuf,
+    pub formato: String,
+    /// `V0`, `320k`...; vazia = a padrão do formato.
+    pub qualidade: String,
+    /// Lado máximo da capa embutida; 0 = a capa original.
+    pub capa_max: u32,
 }
 
 /// Monta um [`crate::metadados::Completar`] novo a cada pedido (o cache por álbum guarda capas em
@@ -126,6 +147,10 @@ impl Ajustes {
             organizar_generos: true,
             prontos: None,
             taxa_opus: "160k".into(),
+            formato_prontos: "opus".into(),
+            qualidade_prontos: String::new(),
+            recomprimir_com_perdas: false,
+            saidas_extras: Vec::new(),
             capa_max: 600,
             completar: None,
             letras_lrc: true,
@@ -948,10 +973,18 @@ impl Esteira {
                 .falhar(&p.id, &format!("nenhum arquivo de áudio em {}", album.display()))?;
             return Ok(());
         }
-        let opus = formatos::resolver("opus").expect("o Opus está na tabela");
-        let (pares, _) = plano::pares(&colecao, &prontos, &fontes, opus.ext);
-        let mut op = arquivo::Opcoes::new(opus);
-        op.taxa = Some(self.ajustes.taxa_opus.clone()).filter(|t| !t.trim().is_empty());
+        let formato = formatos::resolver(&self.ajustes.formato_prontos)
+            .unwrap_or_else(|_| formatos::resolver("opus").expect("o Opus está na tabela"));
+        let (pares, _) = plano::pares(&colecao, &prontos, &fontes, formato.ext);
+        let mut op = arquivo::Opcoes::new(formato);
+        // a taxa do Opus tem campo próprio; os outros formatos usam a qualidade escolhida
+        let q = if formato.nome == "opus" {
+            &self.ajustes.taxa_opus
+        } else {
+            &self.ajustes.qualidade_prontos
+        };
+        (op.taxa, op.qualidade) = formatos::separar_qualidade(q);
+        op.manter_com_perdas = !self.ajustes.recomprimir_com_perdas;
         op.capa_max = self.ajustes.capa_max;
         op.replaygain = true;
         op.completar = self.ajustes.completar.as_ref().map(|f| Arc::new((f.0)()));
@@ -1036,8 +1069,70 @@ impl Esteira {
         if self.cancelado() {
             return Ok(());
         }
-        self.pedidos
-            .mover(&p.id, Estado::Pronto, &format!("{} arquivo(s) em Opus", saidas.len()))?;
+        self.saidas_extras(p, &colecao, &fontes)?;
+        if self.cancelado() {
+            return Ok(());
+        }
+        self.pedidos.mover(
+            &p.id,
+            Estado::Pronto,
+            &format!("{} arquivo(s) em {}", saidas.len(), formato.nome.to_uppercase()),
+        )?;
+        Ok(())
+    }
+
+    /// Converte o pedido também para cada saída extra (o arquivo em MP3, por exemplo). Cada uma é
+    /// independente: a que falhar fica no laudo `saidas_extras` e as outras seguem.
+    fn saidas_extras(&mut self, p: &Pedido, colecao: &Path, fontes: &[PathBuf]) -> Res<()> {
+        use crate::conversao::{arquivo, formatos, lote, plano};
+        let extras = self.ajustes.saidas_extras.clone();
+        if extras.is_empty() {
+            return Ok(());
+        }
+        let mut laudo = Vec::new();
+        for s in extras {
+            if self.cancelado() {
+                return Ok(());
+            }
+            let nome = s.pasta.display().to_string();
+            if s.pasta.as_os_str().is_empty() || dentro_de(&s.pasta, colecao) || dentro_de(colecao, &s.pasta) {
+                laudo.push(json!({"pasta": nome, "erro": "pasta vazia ou dentro da coleção"}));
+                continue;
+            }
+            let formato = match formatos::resolver(&s.formato) {
+                Ok(f) => f,
+                Err(e) => {
+                    laudo.push(json!({"pasta": nome, "erro": e}));
+                    continue;
+                }
+            };
+            let (pares, _) = plano::pares(colecao, &s.pasta, fontes, formato.ext);
+            let mut op = arquivo::Opcoes::new(formato);
+            (op.taxa, op.qualidade) = formatos::separar_qualidade(&s.qualidade);
+            op.manter_com_perdas = !self.ajustes.recomprimir_com_perdas;
+            op.capa_max = s.capa_max;
+            op.replaygain = true;
+            let aj = lote::Ajustes {
+                tarefas: self.ajustes.tarefas.clamp(1, 8),
+                capa_de_pasta: false,
+                playlists: false,
+                recursivo: true,
+                orfaos: lote::Orfaos::Listar,
+            };
+            let cancelar = Arc::clone(&self.controle.cancelar);
+            let r = lote::rodar(&pares, &op, &aj, colecao, &s.pasta, &cancelar, &|_| {});
+            if r.falhas > 0 {
+                self.log(format!("{}: {} arquivo(s) não foram para {nome}", p.titulo, r.falhas));
+            }
+            laudo.push(json!({
+                "pasta": nome,
+                "formato": formato.nome,
+                "ok": r.ok,
+                "pulados": r.pulados,
+                "falhas": r.falhas,
+            }));
+        }
+        self.juntar_laudo(&p.id, "saidas_extras", json!(laudo))?;
         Ok(())
     }
 
@@ -1337,6 +1432,42 @@ mod testes {
         assert!(prontos.join(&q.saidas[0]).is_file());
         assert_eq!(q.laudo["conversao"]["ok"], 2);
         assert!(!prontos.join(QUARENTENA).exists());
+        drop(a.t);
+    }
+
+    #[test]
+    fn saida_extra_recebe_o_album_e_a_que_falha_nao_segura() {
+        let mut a = Amb::new("est-extras");
+        let d = a.album(&a.recebidos(), "Fulano - Outro", 2);
+        let p = a.e.avisar(&d, "soulseek").unwrap().unwrap();
+        let (prontos, arquivo) = (a.t.0.join("prontos"), a.t.0.join("arquivo"));
+        let mut aj = a.e.ajustes().clone();
+        aj.prontos = Some(prontos.clone());
+        aj.saidas_extras = vec![
+            // FLAC: o codificador interno (o MP3 precisaria do ffmpeg, que o CI não tem)
+            SaidaExtra {
+                pasta: arquivo.clone(),
+                formato: "flac".into(),
+                qualidade: String::new(),
+                capa_max: 0,
+            },
+            SaidaExtra {
+                pasta: a.colecao().join("dentro"),
+                formato: "mp3".into(),
+                qualidade: "V2".into(),
+                capa_max: 0,
+            },
+        ];
+        a.e.trocar_ajustes(aj);
+        a.e.andar(&p.id);
+        let q = a.e.pedidos.obter(&p.id).unwrap().unwrap();
+        assert_eq!(q.estado, Estado::Pronto, "{:?}", q.erro);
+        assert!(prontos.join("Fulano - Outro/01.opus").is_file());
+        assert!(arquivo.join("Fulano - Outro/01.flac").is_file());
+        assert!(arquivo.join("Fulano - Outro/02.flac").is_file());
+        let l = &q.laudo["saidas_extras"];
+        assert_eq!(l[0]["ok"], 2);
+        assert!(l[1]["erro"].is_string(), "a extra dentro da coleção é recusada: {l}");
         drop(a.t);
     }
 

@@ -848,6 +848,10 @@ t-ecc68ba3 = סריקה מחדש של הכול
 # tr: לסרוק מחדש את הכול?
 t-588dc694 = לסרוק מחדש את הכול?
 
+# pt: Leva a música na próxima sincronização
+# tr: המוזיקה תועבר בסנכרון הבא
+t-17961805 = המוזיקה תועבר בסנכרון הבא
+
 # pt: Licenças
 # tr: רישיונות
 t-52bb8c96 = רישיונות
@@ -872,9 +876,17 @@ t-c98a7387 = פחות תנועה
 # tr: מוזיקה חדשה או שנמחקה מצטרפת לאוסף מעצמה
 t-ca8780e3 = מוזיקה חדשה או שנמחקה מצטרפת לאוסף מעצמה
 
+# pt: Música que vem do PC
+# tr: מוזיקה שמגיעה מהמחשב
+t-a5ec3b8a = מוזיקה שמגיעה מהמחשב
+
 # pt: Na ordem do disco
 # tr: לפי סדר הדיסק
 t-f395e454 = לפי סדר הדיסק
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: בתיקייה הפרטית של האפליקציה, ש-Android מסתיר מאפליקציות אחרות. הקש כדי לאפשר גישה לקבצים והיא תעבור ל-Music/Audiophile.
+t-da5c1ee0 = בתיקייה הפרטית של האפליקציה, ש-Android מסתיר מאפליקציות אחרות. הקש כדי לאפשר גישה לקבצים והיא תעבור ל-Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: בסנכרון, אלה שכאן עוברים למחשב ומה שהתנגן במחשב מצטרף לכאן
@@ -1484,6 +1496,10 @@ t-e1a91355 = הקודם במחשב
 # tr: אמן ואלבום (או רצועה)
 t-29162074 = אמן ואלבום (או רצועה)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: הנמכת עוצמת הקול במחשב
 t-04d71df1 = הנמכת עוצמת הקול במחשב
@@ -1499,6 +1515,10 @@ t-3153308c = עם Audiophile במחשב אפשר לבקש מכאן אלבומי�
 # pt: Discografia
 # tr: דיסקוגרפיה
 t-539b4ff1 = דיסקוגרפיה
+
+# pt: Em andamento
+# tr: בתהליך
+t-a777dfd6 = בתהליך
 
 # pt: Escolher fonte
 # tr: בחירת מקור
@@ -1519,6 +1539,10 @@ t-ef5dd88e = חיבור הטלפון למחשב
 # pt: Link do PC
 # tr: קישור המחשב
 t-82f0b24f = קישור המחשב
+
+# pt: Mexidos por último
+# tr: ששונו לאחרונה
+t-4d22fb77 = ששונו לאחרונה
 
 # pt: Nada tocando no PC agora
 # tr: כרגע לא מתנגן דבר במחשב
@@ -1711,6 +1735,18 @@ t-a63daac7 = קורא את הבקשה במחשב…
 # pt: Lista de desejos
 # tr: רשימת משאלות
 t-ef8eb6d6 = רשימת משאלות
+
+# pt: Mais faixas
+# tr: הכי הרבה רצועות
+t-fd748981 = הכי הרבה רצועות
+
+# pt: Mais rápida
+# tr: הכי מהירה
+t-b9228f8d = הכי מהירה
+
+# pt: Melhor nota
+# tr: הציון הטוב ביותר
+t-9ff44e2e = הציון הטוב ביותר
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: ברשימת המשאלות: המחשב מנסה מדי פעם
@@ -4396,6 +4432,10 @@ t-c467f777 = ההגדרות לא נשמרו: { $e }
 # tr: הפרופיל “{nome}” לא רץ: {e}
 t-0212dc0f = הפרופיל “{ $nome }” לא רץ: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: תיקיית הפלט הנוסף (למשל הקובץ ב-MP3)
+t-9e2431ec = תיקיית הפלט הנוסף (למשל הקובץ ב-MP3)
+
 # pt: Pasta de recebidos
 # tr: תיקיית הנכנסים
 t-541e1169 = תיקיית הנכנסים
@@ -5901,6 +5941,10 @@ t-1894f084 = הארה מילה אחר מילה
 # tr: מעקב אחר התיקיות
 t-b64083fb = מעקב אחר התיקיות
 
+# pt: Acrescentar uma saída
+# tr: הוספת פלט
+t-43480438 = הוספת פלט
+
 # pt: Adicionar
 # tr: הוספה
 t-b04d86b5 = הוספה
@@ -6085,6 +6129,10 @@ t-8e36cd95 = עטיפת פלייליסטים
 # tr: עטיפה משובצת
 t-ebb7aac1 = עטיפה משובצת
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: המקורית שומרת את התמונה כולה, טוב לארכיון
+t-0b8f289b = המקורית שומרת את התמונה כולה, טוב לארכיון
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: עטיפה קטנה, שם ופקדים זה לצד זה
 t-f6739841 = עטיפה קטנה, שם ופקדים זה לצד זה
@@ -6237,6 +6285,14 @@ t-8b59f4ba = ביטול האחרון
 # tr: כבוי, רק מכשירים שכבר מצומדים מתחברים
 t-1744711a = כבוי, רק מכשירים שכבר מצומדים מתחברים
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: כבוי: MP3 (לפעמים המהדורה הטובה ביותר שנמצאה) עובר כמות שהוא, בלי לאבד עוד איכות
+t-51f14abd = כבוי: MP3 (לפעמים המהדורה הטובה ביותר שנמצאה) עובר כמות שהוא, בלי לאבד עוד איכות
+
+# pt: Desligar esta saída
+# tr: כבה את הפלט הזה
+t-8f277000 = כבה את הפלט הזה
+
 # pt: Destaque
 # tr: צבע בולט
 t-ba5ed679 = צבע בולט
@@ -6353,6 +6409,10 @@ t-f7ca18fb = מסנן
 # tr: מסנן {n}
 t-166c3c27 = מסנן { $n }
 
+# pt: Formato dos prontos
+# tr: פורמט הקבצים המוכנים
+t-e525cf36 = פורמט הקבצים המוכנים
+
 # pt: Fotos e resumos dos artistas
 # tr: תמונות ותקצירים של אמנים
 t-13d826c2 = תמונות ותקצירים של אמנים
@@ -6464,6 +6524,10 @@ t-c6530741 = פעיל, אבל האוסף חסר
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: פעיל, אבל לא עלה (ראו את היומן)
 t-051d5c16 = פעיל, אבל לא עלה (ראו את היומן)
+
+# pt: Ligar esta saída
+# tr: הפעל את הפלט הזה
+t-e43dc292 = הפעל את הפלט הזה
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: ציר זמן ועוצמה גבוהים יותר, קל לתפוס אותם בעכבר
@@ -6693,6 +6757,10 @@ t-2d5a2469 = מה לעשות איתם
 # tr: מה יוצר אלבום
 t-8642aa40 = מה יוצר אלבום
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: מה שנשלח לטלפון; Opus הוא הקטן ביותר עם אותה איכות
+t-9dd503a4 = מה שנשלח לטלפון; Opus הוא הקטן ביותר עם אותה איכות
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: מה שאתם שומעים כאן, כדי שהטלפון יסכם
 t-01bea01a = מה שאתם שומעים כאן, כדי שהטלפון יסכם
@@ -6733,10 +6801,6 @@ t-e804dfe4 = איפה הצליל מתנגן
 # tr: שקיפות
 t-2f40c651 = שקיפות
 
-# pt: Opus para o celular
-# tr: Opus לטלפון
-t-374c65af = Opus לטלפון
-
 # pt: Organizar arquivos
 # tr: ארגון קבצים
 t-080848de = ארגון קבצים
@@ -6744,6 +6808,10 @@ t-080848de = ארגון קבצים
 # pt: Organizar e converter
 # tr: ארגון והמרה
 t-361b9cad = ארגון והמרה
+
+# pt: Original
+# tr: מקורי
+t-a2fe7692 = מקורי
 
 # pt: Ouvir os sons
 # tr: השמעת הצלילים
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: פריימים לשנייה
 t-05da61e8 = פריימים לשנייה
 
+# pt: Qualidade dos prontos
+# tr: איכות הקבצים המוכנים
+t-72eb2e1c = איכות הקבצים המוכנים
+
+# pt: Qualidade e capa
+# tr: איכות ועטיפה
+t-e75af6bd = איכות ועטיפה
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: כמה האפליקציה רושמת כדי למצוא תקלות. תקף בפתיחה הבאה
 t-d88da3e8 = כמה האפליקציה רושמת כדי למצוא תקלות. תקף בפתיחה הבאה
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING ב-FLAC וב-Ogg, POPM ב-MP3 וב-WAV. השמע לא משת
 # pt: Recebidos
 # tr: נכנסים
 t-f26f4d79 = נכנסים
+
+# pt: Recomprimir o que já tem perdas
+# tr: לדחוס מחדש את מה שכבר איבד איכות
+t-f5d89fdf = לדחוס מחדש את מה שכבר איבד איכות
 
 # pt: Registro
 # tr: יומן
@@ -6941,6 +7021,14 @@ t-c68b6abe = הפלט כעת
 # tr: הפלט שנבחר (כבוי כעת)
 t-356e2f5f = הפלט שנבחר (כבוי כעת)
 
+# pt: Saída {n}
+# tr: פלט {n}
+t-c20f0b12 = פלט { $n }
+
+# pt: Saídas extras
+# tr: פלטים נוספים
+t-91c84352 = פלטים נוספים
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: עוצר את האלבום החשוד עד שתחליטו
 t-e5f070e5 = עוצר את האלבום החשוד עד שתחליטו
@@ -6952,6 +7040,10 @@ t-4f3047f2 = אין כתובת עדכונים
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: בלי הפסקה כשקצב הדגימה משתנה; רצועות אלה כבר לא bit-perfect
 t-bcf5fdfa = בלי הפסקה כשקצב הדגימה משתנה; רצועות אלה כבר לא bit-perfect
+
+# pt: Sem perdas
+# tr: ללא אובדן
+t-78412809 = ללא אובדן
 
 # pt: Sempre por cima
 # tr: תמיד למעלה
@@ -7045,6 +7137,10 @@ t-c54be087 = נסו מילה אחרת: ערכת נושא, תיקייה, אקול
 # tr: הסרה מהאוסף
 t-a9869760 = הסרה מהאוסף
 
+# pt: Tirar esta saída
+# tr: הסר את הפלט הזה
+t-f90a44d9 = הסר את הפלט הזה
+
 # pt: Travar a posição
 # tr: נעילת המיקום
 t-eda01912 = נעילת המיקום
@@ -7060,6 +7156,10 @@ t-955dffb5 = מחליף תזוזות במעברים קצרים. עוקב אחר 
 # pt: Trocar
 # tr: החלפה
 t-028d417a = החלפה
+
+# pt: Trocar a pasta
+# tr: החלף תיקייה
+t-a02ffebe = החלף תיקייה
 
 # pt: Trocar os apps
 # tr: החלפת האפליקציות
@@ -7093,6 +7193,10 @@ t-e791dd9d = אחת ליד כל רצועה
 # tr: רצועה אחת דועכת בזמן שהבאה נכנסת. כבוי: בלי הפסקה בכלל
 t-b8a34cfe = רצועה אחת דועכת בזמן שהבאה נכנסת. כבוי: בלי הפסקה בכלל
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
+t-8f3617d9 = תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: תיקיית ז'אנר לפני האמן
 t-6f3d6a0a = תיקיית ז'אנר לפני האמן
@@ -7104,6 +7208,10 @@ t-dac4143e = משתמש בתגיות ReplayGain כדי להשמיע הכול ב�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: השתמשו ב-Ctrl, Alt או Win יחד עם מקש. Esc מבטל.
 t-53995d09 = השתמשו ב-Ctrl, Alt או Win יחד עם מקש. Esc מבטל.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 ו-V2: קצב משתנה (V0 הטוב ביותר); ברירת מחדל {q}
+t-593040fc = V0 ו-V2: קצב משתנה (V0 הטוב ביותר); ברירת מחדל { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: גרסה ללא אובדן של קובצי ה-FLAC המזויפים ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } סמלים
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. האפליקציה משתמשת בערכת הנושא הרגילה עד שתתקנו
 t-27e9e1a9 = { $e }. האפליקציה משתמשת בערכת הנושא הרגילה עד שתתקנו
+
+# pt: {p} · desligada
+# tr: {p} · כבוי
+t-8c40c430 = { $p } · כבוי
 
 # pt: {sub} · não escolhida
 # tr: {sub} · לא נבחר

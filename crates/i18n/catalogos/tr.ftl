@@ -848,6 +848,10 @@ t-ecc68ba3 = Her şeyi yeniden tara
 # tr: Her şey yeniden taransın mı?
 t-588dc694 = Her şey yeniden taransın mı?
 
+# pt: Leva a música na próxima sincronização
+# tr: Müziği bir sonraki senkronizasyonda getir
+t-17961805 = Müziği bir sonraki senkronizasyonda getir
+
 # pt: Licenças
 # tr: Lisanslar
 t-52bb8c96 = Lisanslar
@@ -872,9 +876,17 @@ t-c98a7387 = Daha az hareket
 # tr: Yeni veya silinen müzik koleksiyona kendiliğinden yansır
 t-ca8780e3 = Yeni veya silinen müzik koleksiyona kendiliğinden yansır
 
+# pt: Música que vem do PC
+# tr: PC'den gelen müzik
+t-a5ec3b8a = PC'den gelen müzik
+
 # pt: Na ordem do disco
 # tr: Disk sırasıyla
 t-f395e454 = Disk sırasıyla
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: Uygulamanın özel klasörü; Android bunu diğer uygulamalardan gizler. Dosya erişimine izin vermek için dokun; ardından Music/Audiophile'a taşınır.
+t-da5c1ee0 = Uygulamanın özel klasörü; Android bunu diğer uygulamalardan gizler. Dosya erişimine izin vermek için dokun; ardından Music/Audiophile'a taşınır.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Eşitlemede buradakiler bilgisayara gider, bilgisayarda çalınanlar buraya eklenir
@@ -1484,6 +1496,10 @@ t-e1a91355 = PC'de önceki
 # tr: Sanatçı ve albüm (veya parça)
 t-29162074 = Sanatçı ve albüm (veya parça)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: PC sesini kıs
 t-04d71df1 = PC sesini kıs
@@ -1499,6 +1515,10 @@ t-3153308c = PC'nizdeki Audiophile ile buradan albüm istersiniz (arar, indirir 
 # pt: Discografia
 # tr: Diskografi
 t-539b4ff1 = Diskografi
+
+# pt: Em andamento
+# tr: Devam eden
+t-a777dfd6 = Devam eden
 
 # pt: Escolher fonte
 # tr: Kaynak seç
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Telefonunuzu PC'nize bağlayın
 # pt: Link do PC
 # tr: PC bağlantısı
 t-82f0b24f = PC bağlantısı
+
+# pt: Mexidos por último
+# tr: Son değişenler
+t-4d22fb77 = Son değişenler
 
 # pt: Nada tocando no PC agora
 # tr: PC'de şu an bir şey çalmıyor
@@ -1711,6 +1735,18 @@ t-a63daac7 = İstek PC'de okunuyor…
 # pt: Lista de desejos
 # tr: İstek listesi
 t-ef8eb6d6 = İstek listesi
+
+# pt: Mais faixas
+# tr: En çok parça
+t-fd748981 = En çok parça
+
+# pt: Mais rápida
+# tr: En hızlı
+t-b9228f8d = En hızlı
+
+# pt: Melhor nota
+# tr: En yüksek puan
+t-9ff44e2e = En yüksek puan
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: İstek listesinde: PC arada bir dener
@@ -4396,6 +4432,10 @@ t-c467f777 = Ayarlar kaydedilemedi: { $e }
 # tr: “{nome}” profili çalışmadı: {e}
 t-0212dc0f = “{ $nome }” profili çalışmadı: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Ekstra çıktı klasörü (ör. MP3 dosyası)
+t-9e2431ec = Ekstra çıktı klasörü (ör. MP3 dosyası)
+
 # pt: Pasta de recebidos
 # tr: Gelenler klasörü
 t-541e1169 = Gelenler klasörü
@@ -5901,6 +5941,10 @@ t-1894f084 = Sözcük sözcük vurgula
 # tr: Klasörleri izle
 t-b64083fb = Klasörleri izle
 
+# pt: Acrescentar uma saída
+# tr: Çıktı ekle
+t-43480438 = Çıktı ekle
+
 # pt: Adicionar
 # tr: Ekle
 t-b04d86b5 = Ekle
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Çalma listesi kapağı
 # tr: Gömülü kapak
 t-ebb7aac1 = Gömülü kapak
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Orijinal kapak tüm resmi saklar, arşivlemek için iyi
+t-0b8f289b = Orijinal kapak tüm resmi saklar, arşivlemek için iyi
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Küçük kapak, ad ve denetimler yan yana
 t-f6739841 = Küçük kapak, ad ve denetimler yan yana
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Sonuncuyu geri al
 # tr: Kapalıyken yalnızca zaten eşleşmiş cihazlar bağlanır
 t-1744711a = Kapalıyken yalnızca zaten eşleşmiş cihazlar bağlanır
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Kapalı: MP3 (bazen en iyi sürüm) olduğu gibi gider, daha fazla kalite kaybetmez
+t-51f14abd = Kapalı: MP3 (bazen en iyi sürüm) olduğu gibi gider, daha fazla kalite kaybetmez
+
+# pt: Desligar esta saída
+# tr: Bu çıktıyı kapat
+t-8f277000 = Bu çıktıyı kapat
+
 # pt: Destaque
 # tr: Vurgu
 t-ba5ed679 = Vurgu
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filtre
 # tr: Filtre {n}
 t-166c3c27 = Filtre { $n }
 
+# pt: Formato dos prontos
+# tr: Hazır dosyaların biçimi
+t-e525cf36 = Hazır dosyaların biçimi
+
 # pt: Fotos e resumos dos artistas
 # tr: Sanatçı fotoğrafları ve özetleri
 t-13d826c2 = Sanatçı fotoğrafları ve özetleri
@@ -6464,6 +6524,10 @@ t-c6530741 = Açık, ama koleksiyon eksik
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Açık, ama başlamadı (günlüğe bakın)
 t-051d5c16 = Açık, ama başlamadı (günlüğe bakın)
+
+# pt: Ligar esta saída
+# tr: Bu çıktıyı aç
+t-e43dc292 = Bu çıktıyı aç
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Daha yüksek zaman çizelgesi ve ses; fareyle tutmak daha kolay
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Bunlarla ne yapılsın
 # tr: Albümü ne oluşturur
 t-8642aa40 = Albümü ne oluşturur
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Telefona gidecek biçim; Opus, aynı kalitede en küçük olanıdır
+t-9dd503a4 = Telefona gidecek biçim; Opus, aynı kalitede en küçük olanıdır
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Burada dinledikleriniz, telefonun toplaması için
 t-01bea01a = Burada dinledikleriniz, telefonun toplaması için
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Sesin çaldığı yer
 # tr: Opaklık
 t-2f40c651 = Opaklık
 
-# pt: Opus para o celular
-# tr: Telefon için Opus
-t-374c65af = Telefon için Opus
-
 # pt: Organizar arquivos
 # tr: Dosyaları düzenle
 t-080848de = Dosyaları düzenle
@@ -6744,6 +6808,10 @@ t-080848de = Dosyaları düzenle
 # pt: Organizar e converter
 # tr: Düzenle ve dönüştür
 t-361b9cad = Düzenle ve dönüştür
+
+# pt: Original
+# tr: Orijinal
+t-a2fe7692 = Orijinal
 
 # pt: Ouvir os sons
 # tr: Sesleri dinle
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Saniyedeki kare
 t-05da61e8 = Saniyedeki kare
 
+# pt: Qualidade dos prontos
+# tr: Hazır dosyaların kalitesi
+t-72eb2e1c = Hazır dosyaların kalitesi
+
+# pt: Qualidade e capa
+# tr: Kalite ve kapak
+t-e75af6bd = Kalite ve kapak
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Uygulamanın hataları bulmak için ne kadar kayıt tuttuğu. Bir sonraki açılışta geçerli olur
 t-d88da3e8 = Uygulamanın hataları bulmak için ne kadar kayıt tuttuğu. Bir sonraki açılışta geçerli olur
@@ -6900,6 +6976,10 @@ t-170f5a98 = FLAC ve Ogg'da RATING, MP3 ve WAV'da POPM. Ses değişmez; veritaba
 # pt: Recebidos
 # tr: Gelenler
 t-f26f4d79 = Gelenler
+
+# pt: Recomprimir o que já tem perdas
+# tr: Zaten kayıplı olan dosyaları yeniden sıkıştır
+t-f5d89fdf = Zaten kayıplı olan dosyaları yeniden sıkıştır
 
 # pt: Registro
 # tr: Günlük
@@ -6941,6 +7021,14 @@ t-c68b6abe = Şu anki çıkış
 # tr: Seçilen çıkış (şimdi kapalı)
 t-356e2f5f = Seçilen çıkış (şimdi kapalı)
 
+# pt: Saída {n}
+# tr: Çıktı {n}
+t-c20f0b12 = Çıktı { $n }
+
+# pt: Saídas extras
+# tr: Ekstra çıktılar
+t-91c84352 = Ekstra çıktılar
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Siz karar verene kadar şüpheli albümü bekletir
 t-e5f070e5 = Siz karar verene kadar şüpheli albümü bekletir
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Güncelleme adresi yok
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Örnekleme hızı değişince boşluk olmaz; bu parçalar artık bit-perfect olmaz
 t-bcf5fdfa = Örnekleme hızı değişince boşluk olmaz; bu parçalar artık bit-perfect olmaz
+
+# pt: Sem perdas
+# tr: Kayıpsız
+t-78412809 = Kayıpsız
 
 # pt: Sempre por cima
 # tr: Her zaman üstte
@@ -7045,6 +7137,10 @@ t-c54be087 = Başka bir sözcük deneyin: tema, klasör, ekolayzır, kısayol…
 # tr: Koleksiyondan çıkar
 t-a9869760 = Koleksiyondan çıkar
 
+# pt: Tirar esta saída
+# tr: Bu çıktıyı kaldır
+t-f90a44d9 = Bu çıktıyı kaldır
+
 # pt: Travar a posição
 # tr: Konumu kilitle
 t-eda01912 = Konumu kilitle
@@ -7060,6 +7156,10 @@ t-955dffb5 = Kaydırmaları kısa geçişlerle değiştirir. Siz buradan değiş
 # pt: Trocar
 # tr: Değiştir
 t-028d417a = Değiştir
+
+# pt: Trocar a pasta
+# tr: Klasörü değiştir
+t-a02ffebe = Klasörü değiştir
 
 # pt: Trocar os apps
 # tr: Uygulamaları değiştir
@@ -7093,6 +7193,10 @@ t-e791dd9d = Her parçanın yanında bir tane
 # tr: Bir parça sönerken sonraki girer. Kapalıyken: hiç boşluk yok
 t-b8a34cfe = Bir parça sönerken sonraki girer. Kapalıyken: hiç boşluk yok
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
+t-8f3617d9 = Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Sanatçıdan önce bir tür klasörü
 t-6f3d6a0a = Sanatçıdan önce bir tür klasörü
@@ -7104,6 +7208,10 @@ t-dac4143e = Her şeyi aynı ses düzeyinde çalmak için ReplayGain etiketlerin
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal eder.
 t-53995d09 = Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal eder.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan {q}
+t-593040fc = V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Sahte FLAC'ların kayıpsız sürümü ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } simge
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Siz düzeltene kadar uygulama varsayılan temayı kullanıyor
 t-27e9e1a9 = { $e }. Siz düzeltene kadar uygulama varsayılan temayı kullanıyor
+
+# pt: {p} · desligada
+# tr: {p} · kapalı
+t-8c40c430 = { $p } · kapalı
 
 # pt: {sub} · não escolhida
 # tr: {sub} · seçilmedi

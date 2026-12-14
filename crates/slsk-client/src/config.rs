@@ -227,8 +227,8 @@ impl Default for Transferencias {
             limite_download: Limite::Sem,
             download_kib: 1000,
             download_alt_kib: 100,
-            amigos_primeiro: true,
-            amigos_sem_limite: true,
+            amigos_primeiro: false,
+            amigos_sem_limite: false,
             fila_em_ordem: false,
             fila_mb: 10_000,
             fila_arquivos: 100,
@@ -247,7 +247,7 @@ impl Default for Transferencias {
             reescanear_ao_iniciar: true,
             reescanear_diario: true,
             reescanear_hora: 0,
-            filtros_download_ligados: true,
+            filtros_download_ligados: false,
             filtros_download: ["*.DS_Store", "*.exe", "*.msi", "desktop.ini", "Thumbs.db"]
                 .iter()
                 .map(|s| ((*s).to_owned(), true))
@@ -409,7 +409,7 @@ impl Default for Notificacoes {
             som: true,
             arquivo_baixado: true,
             pasta_baixada: true,
-            envio_na_fila: true,
+            envio_na_fila: false,
             mensagem_privada: true,
             mencao_privada: true,
             sala: false,

@@ -848,6 +848,10 @@ t-ecc68ba3 = Alles opnieuw scannen
 # tr: Alles opnieuw scannen?
 t-588dc694 = Alles opnieuw scannen?
 
+# pt: Leva a música na próxima sincronização
+# tr: Zet de muziek bij de volgende sync over
+t-17961805 = Zet de muziek bij de volgende sync over
+
 # pt: Licenças
 # tr: Licenties
 t-52bb8c96 = Licenties
@@ -872,9 +876,17 @@ t-c98a7387 = Minder beweging
 # tr: Nieuwe of verwijderde muziek komt vanzelf in de collectie
 t-ca8780e3 = Nieuwe of verwijderde muziek komt vanzelf in de collectie
 
+# pt: Música que vem do PC
+# tr: Muziek van de pc
+t-a5ec3b8a = Muziek van de pc
+
 # pt: Na ordem do disco
 # tr: In schijfvolgorde
 t-f395e454 = In schijfvolgorde
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: In de privémap van de app, die Android voor andere apps verbergt. Tik om bestandstoegang toe te staan; dan gaat ze naar Music/Audiophile.
+t-da5c1ee0 = In de privémap van de app, die Android voor andere apps verbergt. Tik om bestandstoegang toe te staan; dan gaat ze naar Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Bij synchroniseren gaan die van hier naar de pc en wat op de pc speelde komt erbij
@@ -1484,6 +1496,10 @@ t-e1a91355 = Vorige op de pc
 # tr: Artiest en album (of nummer)
 t-29162074 = Artiest en album (of nummer)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Het volume van de pc zachter zetten
 t-04d71df1 = Het volume van de pc zachter zetten
@@ -1499,6 +1515,10 @@ t-3153308c = Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoek
 # pt: Discografia
 # tr: Discografie
 t-539b4ff1 = Discografie
+
+# pt: Em andamento
+# tr: Bezig
+t-a777dfd6 = Bezig
 
 # pt: Escolher fonte
 # tr: Bron kiezen
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Verbind je telefoon met je pc
 # pt: Link do PC
 # tr: Link van de pc
 t-82f0b24f = Link van de pc
+
+# pt: Mexidos por último
+# tr: Laatst gewijzigd
+t-4d22fb77 = Laatst gewijzigd
 
 # pt: Nada tocando no PC agora
 # tr: Er speelt nu niets op de pc
@@ -1711,6 +1735,18 @@ t-a63daac7 = Het verzoek op de pc lezen…
 # pt: Lista de desejos
 # tr: Verlanglijst
 t-ef8eb6d6 = Verlanglijst
+
+# pt: Mais faixas
+# tr: Meeste nummers
+t-fd748981 = Meeste nummers
+
+# pt: Mais rápida
+# tr: Snelste
+t-b9228f8d = Snelste
+
+# pt: Melhor nota
+# tr: Beste score
+t-9ff44e2e = Beste score
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Op de verlanglijst: de pc probeert het af en toe opnieuw
@@ -4396,6 +4432,10 @@ t-c467f777 = De instellingen zijn niet opgeslagen: { $e }
 # tr: Het profiel “{nome}” is niet uitgevoerd: {e}
 t-0212dc0f = Het profiel “{ $nome }” is niet uitgevoerd: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Map van extra uitvoer (bijv. de MP3-bestanden)
+t-9e2431ec = Map van extra uitvoer (bijv. de MP3-bestanden)
+
 # pt: Pasta de recebidos
 # tr: Map voor ontvangen bestanden
 t-541e1169 = Map voor ontvangen bestanden
@@ -5901,6 +5941,10 @@ t-1894f084 = Woord voor woord laten oplichten
 # tr: De mappen volgen
 t-b64083fb = De mappen volgen
 
+# pt: Acrescentar uma saída
+# tr: Een uitvoer toevoegen
+t-43480438 = Een uitvoer toevoegen
+
 # pt: Adicionar
 # tr: Toevoegen
 t-b04d86b5 = Toevoegen
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Cover van afspeellijsten
 # tr: Ingesloten cover
 t-ebb7aac1 = Ingesloten cover
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Originele hoes bewaart het hele beeld, goed om te archiveren
+t-0b8f289b = Originele hoes bewaart het hele beeld, goed om te archiveren
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Kleine cover, naam en bediening naast elkaar
 t-f6739841 = Kleine cover, naam en bediening naast elkaar
@@ -6237,6 +6285,14 @@ t-8b59f4ba = De laatste ongedaan maken
 # tr: Uit: alleen al gekoppelde apparaten verbinden
 t-1744711a = Uit: alleen al gekoppelde apparaten verbinden
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Uit: een MP3 (soms de beste versie die is gevonden) gaat ongewijzigd mee, zonder verder kwaliteitsverlies
+t-51f14abd = Uit: een MP3 (soms de beste versie die is gevonden) gaat ongewijzigd mee, zonder verder kwaliteitsverlies
+
+# pt: Desligar esta saída
+# tr: Deze uitvoer uitschakelen
+t-8f277000 = Deze uitvoer uitschakelen
+
 # pt: Destaque
 # tr: Accent
 t-ba5ed679 = Accent
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Formato dos prontos
+# tr: Formaat van de klaar-bestanden
+t-e525cf36 = Formaat van de klaar-bestanden
+
 # pt: Fotos e resumos dos artistas
 # tr: Artiestenfoto's en -bio's
 t-13d826c2 = Artiestenfoto's en -bio's
@@ -6464,6 +6524,10 @@ t-c6530741 = Aan, maar de collectie ontbreekt
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Aan, maar niet gestart (zie het logboek)
 t-051d5c16 = Aan, maar niet gestart (zie het logboek)
+
+# pt: Ligar esta saída
+# tr: Deze uitvoer inschakelen
+t-e43dc292 = Deze uitvoer inschakelen
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Hogere tijdlijn en volumebalk, makkelijker te pakken met de muis
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Wat ermee te doen
 # tr: Wat een album vormt
 t-8642aa40 = Wat een album vormt
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Wat naar de telefoon gaat; Opus is het kleinst bij dezelfde kwaliteit
+t-9dd503a4 = Wat naar de telefoon gaat; Opus is het kleinst bij dezelfde kwaliteit
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Waar je hier naar luistert, zodat de telefoon het kan optellen
 t-01bea01a = Waar je hier naar luistert, zodat de telefoon het kan optellen
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Waar het geluid speelt
 # tr: Dekking
 t-2f40c651 = Dekking
 
-# pt: Opus para o celular
-# tr: Opus voor de telefoon
-t-374c65af = Opus voor de telefoon
-
 # pt: Organizar arquivos
 # tr: Bestanden ordenen
 t-080848de = Bestanden ordenen
@@ -6744,6 +6808,10 @@ t-080848de = Bestanden ordenen
 # pt: Organizar e converter
 # tr: Ordenen en converteren
 t-361b9cad = Ordenen en converteren
+
+# pt: Original
+# tr: Origineel
+t-a2fe7692 = Origineel
 
 # pt: Ouvir os sons
 # tr: De geluiden beluisteren
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Frames per seconde
 t-05da61e8 = Frames per seconde
 
+# pt: Qualidade dos prontos
+# tr: Kwaliteit van de klaar-bestanden
+t-72eb2e1c = Kwaliteit van de klaar-bestanden
+
+# pt: Qualidade e capa
+# tr: Kwaliteit en hoes
+t-e75af6bd = Kwaliteit en hoes
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Hoeveel de app bijhoudt om fouten te vinden. Geldt de volgende keer dat de app opent
 t-d88da3e8 = Hoeveel de app bijhoudt om fouten te vinden. Geldt de volgende keer dat de app opent
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING in FLAC en Ogg, POPM in MP3 en WAV. De audio verandert niet;
 # pt: Recebidos
 # tr: Ontvangen
 t-f26f4d79 = Ontvangen
+
+# pt: Recomprimir o que já tem perdas
+# tr: Opnieuw comprimeren wat al verlies heeft
+t-f5d89fdf = Opnieuw comprimeren wat al verlies heeft
 
 # pt: Registro
 # tr: Logboek
@@ -6941,6 +7021,14 @@ t-c68b6abe = Uitvoer nu
 # tr: Gekozen uitvoer (nu uit)
 t-356e2f5f = Gekozen uitvoer (nu uit)
 
+# pt: Saída {n}
+# tr: Uitvoer {n}
+t-c20f0b12 = Uitvoer { $n }
+
+# pt: Saídas extras
+# tr: Extra uitvoer
+t-91c84352 = Extra uitvoer
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Houdt het verdachte album vast tot jij beslist
 t-e5f070e5 = Houdt het verdachte album vast tot jij beslist
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Geen adres voor updates
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Geen pauze als de samplerate verandert; die nummers zijn dan niet meer bit-perfect
 t-bcf5fdfa = Geen pauze als de samplerate verandert; die nummers zijn dan niet meer bit-perfect
+
+# pt: Sem perdas
+# tr: Verliesvrij
+t-78412809 = Verliesvrij
 
 # pt: Sempre por cima
 # tr: Altijd bovenaan
@@ -7045,6 +7137,10 @@ t-c54be087 = Probeer een ander woord: thema, map, equalizer, sneltoets…
 # tr: Uit de collectie halen
 t-a9869760 = Uit de collectie halen
 
+# pt: Tirar esta saída
+# tr: Deze uitvoer verwijderen
+t-f90a44d9 = Deze uitvoer verwijderen
+
 # pt: Travar a posição
 # tr: De positie vergrendelen
 t-eda01912 = De positie vergrendelen
@@ -7060,6 +7156,10 @@ t-955dffb5 = Vervangt verplaatsingen door korte overgangen. Volgt Windows tot je
 # pt: Trocar
 # tr: Wijzigen
 t-028d417a = Wijzigen
+
+# pt: Trocar a pasta
+# tr: Map wijzigen
+t-a02ffebe = Map wijzigen
 
 # pt: Trocar os apps
 # tr: De apps wisselen
@@ -7093,6 +7193,10 @@ t-e791dd9d = Eén naast elk nummer
 # tr: Een nummer sterft weg terwijl het volgende binnenkomt. Uit: helemaal geen pauze
 t-b8a34cfe = Een nummer sterft weg terwijl het volgende binnenkomt. Uit: helemaal geen pauze
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
+t-8f3617d9 = Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Een genremap vóór de artiest
 t-6f3d6a0a = Een genremap vóór de artiest
@@ -7104,6 +7208,10 @@ t-dac4143e = Gebruikt ReplayGain-tags om alles op hetzelfde volume af te spelen.
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Gebruik Ctrl, Alt of Win samen met een toets. Esc annuleert.
 t-53995d09 = Gebruik Ctrl, Alt of Win samen met een toets. Esc annuleert.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 en V2: variabele bitrate (V0 is het beste); standaard {q}
+t-593040fc = V0 en V2: variabele bitrate (V0 is het beste); standaard { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Verliesvrije versie van de nep-FLACs ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } pictogrammen
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. De app gebruikt het standaardthema tot je het herstelt
 t-27e9e1a9 = { $e }. De app gebruikt het standaardthema tot je het herstelt
+
+# pt: {p} · desligada
+# tr: {p} · uit
+t-8c40c430 = { $p } · uit
 
 # pt: {sub} · não escolhida
 # tr: {sub} · niet gekozen

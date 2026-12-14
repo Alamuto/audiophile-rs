@@ -848,6 +848,10 @@ t-ecc68ba3 = Ponovno pročitaj sve
 # tr: Ponovno pročitati sve?
 t-588dc694 = Ponovno pročitati sve?
 
+# pt: Leva a música na próxima sincronização
+# tr: Glazba se prenosi pri sljedećoj sinkronizaciji
+t-17961805 = Glazba se prenosi pri sljedećoj sinkronizaciji
+
 # pt: Licenças
 # tr: Licence
 t-52bb8c96 = Licence
@@ -872,9 +876,17 @@ t-c98a7387 = Manje kretanja
 # tr: Nova ili izbrisana glazba sama ulazi u zbirku
 t-ca8780e3 = Nova ili izbrisana glazba sama ulazi u zbirku
 
+# pt: Música que vem do PC
+# tr: Glazba s računala
+t-a5ec3b8a = Glazba s računala
+
 # pt: Na ordem do disco
 # tr: Redoslijedom diska
 t-f395e454 = Redoslijedom diska
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: U privatnoj mapi aplikacije, koju Android skriva od drugih aplikacija. Dodirnite za dopuštenje pristupa datotekama i ona će ići u Music/Audiophile.
+t-da5c1ee0 = U privatnoj mapi aplikacije, koju Android skriva od drugih aplikacija. Dodirnite za dopuštenje pristupa datotekama i ona će ići u Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Pri sinkronizaciji ove odavde idu na računalo, a ono što je sviralo na računalu dodaje se ovdje
@@ -1484,6 +1496,10 @@ t-e1a91355 = Prethodna na PC-ju
 # tr: Izvođač i album (ili pjesma)
 t-29162074 = Izvođač i album (ili pjesma)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Smanji glasnoću PC-ja
 t-04d71df1 = Smanji glasnoću PC-ja
@@ -1499,6 +1515,10 @@ t-3153308c = S aplikacijom Audiophile na PC-ju odavde tražite albume (on traži
 # pt: Discografia
 # tr: Diskografija
 t-539b4ff1 = Diskografija
+
+# pt: Em andamento
+# tr: U tijeku
+t-a777dfd6 = U tijeku
 
 # pt: Escolher fonte
 # tr: Odaberi izvor
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Povežite telefon s PC-jem
 # pt: Link do PC
 # tr: Poveznica PC-ja
 t-82f0b24f = Poveznica PC-ja
+
+# pt: Mexidos por último
+# tr: Nedavno izmijenjeno
+t-4d22fb77 = Nedavno izmijenjeno
 
 # pt: Nada tocando no PC agora
 # tr: Na PC-ju trenutačno ništa ne svira
@@ -1711,6 +1735,18 @@ t-a63daac7 = Čitanje zahtjeva na PC-ju…
 # pt: Lista de desejos
 # tr: Popis želja
 t-ef8eb6d6 = Popis želja
+
+# pt: Mais faixas
+# tr: Najviše pjesama
+t-fd748981 = Najviše pjesama
+
+# pt: Mais rápida
+# tr: Najbrži
+t-b9228f8d = Najbrži
+
+# pt: Melhor nota
+# tr: Najbolja ocjena
+t-9ff44e2e = Najbolja ocjena
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Na popisu želja: PC povremeno pokušava
@@ -4396,6 +4432,10 @@ t-c467f777 = Postavke nisu spremljene: { $e }
 # tr: Profil “{nome}” nije pokrenut: {e}
 t-0212dc0f = Profil “{ $nome }” nije pokrenut: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Mapa dodatnog izlaza (npr. datoteka u MP3)
+t-9e2431ec = Mapa dodatnog izlaza (npr. datoteka u MP3)
+
 # pt: Pasta de recebidos
 # tr: Mapa primljenog
 t-541e1169 = Mapa primljenog
@@ -5901,6 +5941,10 @@ t-1894f084 = Osvijetli riječ po riječ
 # tr: Prati mape
 t-b64083fb = Prati mape
 
+# pt: Acrescentar uma saída
+# tr: Dodaj izlaz
+t-43480438 = Dodaj izlaz
+
 # pt: Adicionar
 # tr: Dodaj
 t-b04d86b5 = Dodaj
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Omot playliste
 # tr: Ugrađeni omot
 t-ebb7aac1 = Ugrađeni omot
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Izvorna čuva cijelu sliku, dobra za arhiv
+t-0b8f289b = Izvorna čuva cijelu sliku, dobra za arhiv
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Mali omot, naziv i kontrole jedno pokraj drugog
 t-f6739841 = Mali omot, naziv i kontrole jedno pokraj drugog
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Poništi zadnje
 # tr: Isključeno, povezuju se samo već upareni uređaji
 t-1744711a = Isključeno, povezuju se samo već upareni uređaji
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
+t-51f14abd = Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
+
+# pt: Desligar esta saída
+# tr: Isključi ovaj izlaz
+t-8f277000 = Isključi ovaj izlaz
+
 # pt: Destaque
 # tr: Naglasak
 t-ba5ed679 = Naglasak
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filtar
 # tr: Filtar {n}
 t-166c3c27 = Filtar { $n }
 
+# pt: Formato dos prontos
+# tr: Format gotovih datoteka
+t-e525cf36 = Format gotovih datoteka
+
 # pt: Fotos e resumos dos artistas
 # tr: Fotografije i sažeci izvođača
 t-13d826c2 = Fotografije i sažeci izvođača
@@ -6464,6 +6524,10 @@ t-c6530741 = Uključeno, ali zbirka nedostaje
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Uključeno, ali se nije pokrenulo (pogledajte zapis)
 t-051d5c16 = Uključeno, ali se nije pokrenulo (pogledajte zapis)
+
+# pt: Ligar esta saída
+# tr: Uključi ovaj izlaz
+t-e43dc292 = Uključi ovaj izlaz
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Viša vremenska crta i glasnoća, lakše za hvatanje mišem
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Što s njima
 # tr: Što čini album
 t-8642aa40 = Što čini album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Što ide na mobitel; Opus je najmanji uz istu kvalitetu
+t-9dd503a4 = Što ide na mobitel; Opus je najmanji uz istu kvalitetu
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Što slušate ovdje, da ga telefon zbroji
 t-01bea01a = Što slušate ovdje, da ga telefon zbroji
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Gdje zvuk svira
 # tr: Neprozirnost
 t-2f40c651 = Neprozirnost
 
-# pt: Opus para o celular
-# tr: Opus za telefon
-t-374c65af = Opus za telefon
-
 # pt: Organizar arquivos
 # tr: Organiziraj datoteke
 t-080848de = Organiziraj datoteke
@@ -6744,6 +6808,10 @@ t-080848de = Organiziraj datoteke
 # pt: Organizar e converter
 # tr: Organiziraj i pretvori
 t-361b9cad = Organiziraj i pretvori
+
+# pt: Original
+# tr: Izvorno
+t-a2fe7692 = Izvorno
 
 # pt: Ouvir os sons
 # tr: Poslušaj zvukove
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Sličica u sekundi
 t-05da61e8 = Sličica u sekundi
 
+# pt: Qualidade dos prontos
+# tr: Kvaliteta gotovih datoteka
+t-72eb2e1c = Kvaliteta gotovih datoteka
+
+# pt: Qualidade e capa
+# tr: Kvaliteta i naslovnica
+t-e75af6bd = Kvaliteta i naslovnica
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Koliko aplikacija bilježi za traženje grešaka. Vrijedi pri sljedećem otvaranju
 t-d88da3e8 = Koliko aplikacija bilježi za traženje grešaka. Vrijedi pri sljedećem otvaranju
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING u FLAC i Ogg, POPM u MP3 i WAV. Zvuk se ne mijenja; baza ih 
 # pt: Recebidos
 # tr: Primljeno
 t-f26f4d79 = Primljeno
+
+# pt: Recomprimir o que já tem perdas
+# tr: Ponovno komprimiraj što već ima gubitke
+t-f5d89fdf = Ponovno komprimiraj što već ima gubitke
 
 # pt: Registro
 # tr: Zapis
@@ -6941,6 +7021,14 @@ t-c68b6abe = Izlaz sada
 # tr: Odabrani izlaz (sada isključen)
 t-356e2f5f = Odabrani izlaz (sada isključen)
 
+# pt: Saída {n}
+# tr: Izlaz {n}
+t-c20f0b12 = Izlaz { $n }
+
+# pt: Saídas extras
+# tr: Dodatni izlazi
+t-91c84352 = Dodatni izlazi
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Zadržava sumnjiv album dok ne odlučite
 t-e5f070e5 = Zadržava sumnjiv album dok ne odlučite
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Nema adrese ažuriranja
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Bez pauze kad se frekvencija promijeni; te pjesme više nisu bit-perfect
 t-bcf5fdfa = Bez pauze kad se frekvencija promijeni; te pjesme više nisu bit-perfect
+
+# pt: Sem perdas
+# tr: Bez gubitaka
+t-78412809 = Bez gubitaka
 
 # pt: Sempre por cima
 # tr: Uvijek na vrhu
@@ -7045,6 +7137,10 @@ t-c54be087 = Pokušajte drugu riječ: tema, mapa, ekvalizator, prečac…
 # tr: Ukloni iz zbirke
 t-a9869760 = Ukloni iz zbirke
 
+# pt: Tirar esta saída
+# tr: Ukloni ovaj izlaz
+t-f90a44d9 = Ukloni ovaj izlaz
+
 # pt: Travar a posição
 # tr: Zaključaj položaj
 t-eda01912 = Zaključaj položaj
@@ -7060,6 +7156,10 @@ t-955dffb5 = Zamjenjuje pomicanje kratkim prijelazima. Prati Windows dok to ovdj
 # pt: Trocar
 # tr: Zamijeni
 t-028d417a = Zamijeni
+
+# pt: Trocar a pasta
+# tr: Promijeni mapu
+t-a02ffebe = Promijeni mapu
 
 # pt: Trocar os apps
 # tr: Zamijeni aplikacije
@@ -7093,6 +7193,10 @@ t-e791dd9d = Jedna pokraj svake pjesme
 # tr: Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
 t-b8a34cfe = Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+t-8f3617d9 = Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Mapa žanra prije izvođača
 t-6f3d6a0a = Mapa žanra prije izvođača
@@ -7104,6 +7208,10 @@ t-dac4143e = Koristi ReplayGain oznake da sve svira na istoj glasnoći. Po album
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Koristite Ctrl, Alt ili Win zajedno s tipkom. Esc otkazuje.
 t-53995d09 = Koristite Ctrl, Alt ili Win zajedno s tipkom. Esc otkazuje.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 i V2: promjenjivi bitrate (V0 je najbolji); zadano {q}
+t-593040fc = V0 i V2: promjenjivi bitrate (V0 je najbolji); zadano { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Verzija bez gubitaka lažnih FLAC-ova ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } ikona
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Aplikacija koristi zadanu temu dok ne ispravite
 t-27e9e1a9 = { $e }. Aplikacija koristi zadanu temu dok ne ispravite
+
+# pt: {p} · desligada
+# tr: {p} · isključeno
+t-8c40c430 = { $p } · isključeno
 
 # pt: {sub} · não escolhida
 # tr: {sub} · nije odabrano

@@ -247,6 +247,7 @@ fn esteira_bool<'a>(e: &'a mut engine::config::Esteira, k: &str) -> Option<&'a m
         "playlists_celular" => &mut e.playlists_celular,
         "estatisticas_pc" => &mut e.estatisticas_pc,
         "manter_acordado" => &mut e.manter_acordado,
+        "recomprimir_com_perdas" => &mut e.recomprimir_com_perdas,
         _ => return None,
     })
 }

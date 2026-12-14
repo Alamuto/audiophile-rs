@@ -848,6 +848,10 @@ t-ecc68ba3 = すべて再スキャン
 # tr: すべて再スキャンしますか?
 t-588dc694 = すべて再スキャンしますか?
 
+# pt: Leva a música na próxima sincronização
+# tr: 次回の同期で音楽を取り込む
+t-17961805 = 次回の同期で音楽を取り込む
+
 # pt: Licenças
 # tr: ライセンス
 t-52bb8c96 = ライセンス
@@ -872,9 +876,17 @@ t-c98a7387 = モーションを減らす
 # tr: 追加または削除された音楽が自動でコレクションに反映されます
 t-ca8780e3 = 追加または削除された音楽が自動でコレクションに反映されます
 
+# pt: Música que vem do PC
+# tr: PCから届いた音楽
+t-a5ec3b8a = PCから届いた音楽
+
 # pt: Na ordem do disco
 # tr: ディスク順
 t-f395e454 = ディスク順
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: アプリの非公開フォルダ（他のアプリからは見えません）。タップしてファイルへのアクセスを許可すると Music/Audiophile へ移動します。
+t-da5c1ee0 = アプリの非公開フォルダ（他のアプリからは見えません）。タップしてファイルへのアクセスを許可すると Music/Audiophile へ移動します。
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: 同期時にここの統計を PC へ送り、PC で再生したものをここに加えます
@@ -1484,6 +1496,10 @@ t-e1a91355 = PCで前の曲へ
 # tr: アーティストとアルバム(または曲)
 t-29162074 = アーティストとアルバム(または曲)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: PCの音量を下げる
 t-04d71df1 = PCの音量を下げる
@@ -1499,6 +1515,10 @@ t-3153308c = PCのAudiophileと連携すると、ここからアルバムをリ�
 # pt: Discografia
 # tr: ディスコグラフィ
 t-539b4ff1 = ディスコグラフィ
+
+# pt: Em andamento
+# tr: 進行中
+t-a777dfd6 = 進行中
 
 # pt: Escolher fonte
 # tr: ソースを選ぶ
@@ -1519,6 +1539,10 @@ t-ef5dd88e = スマホをPCに接続
 # pt: Link do PC
 # tr: PCのリンク
 t-82f0b24f = PCのリンク
+
+# pt: Mexidos por último
+# tr: 最近更新順
+t-4d22fb77 = 最近更新順
 
 # pt: Nada tocando no PC agora
 # tr: PCでは今何も再生していません
@@ -1711,6 +1735,18 @@ t-a63daac7 = PCでリクエストを読み取り中…
 # pt: Lista de desejos
 # tr: ウィッシュリスト
 t-ef8eb6d6 = ウィッシュリスト
+
+# pt: Mais faixas
+# tr: トラック数順
+t-fd748981 = トラック数順
+
+# pt: Mais rápida
+# tr: 最速
+t-b9228f8d = 最速
+
+# pt: Melhor nota
+# tr: 最高評価
+t-9ff44e2e = 最高評価
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: ウィッシュリストに入っています。PCが時々再試行します
@@ -4396,6 +4432,10 @@ t-c467f777 = 設定を保存できませんでした: { $e }
 # tr: プロファイル「{nome}」を実行できませんでした: {e}
 t-0212dc0f = プロファイル「{ $nome }」を実行できませんでした: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: 追加出力のフォルダ（例: MP3 のファイル）
+t-9e2431ec = 追加出力のフォルダ（例: MP3 のファイル）
+
 # pt: Pasta de recebidos
 # tr: 受信フォルダー
 t-541e1169 = 受信フォルダー
@@ -5901,6 +5941,10 @@ t-1894f084 = 単語ごとに点灯
 # tr: フォルダーを監視
 t-b64083fb = フォルダーを監視
 
+# pt: Acrescentar uma saída
+# tr: 出力を追加
+t-43480438 = 出力を追加
+
 # pt: Adicionar
 # tr: 追加
 t-b04d86b5 = 追加
@@ -6085,6 +6129,10 @@ t-8e36cd95 = プレイリストのジャケット
 # tr: 埋め込みジャケット
 t-ebb7aac1 = 埋め込みジャケット
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
+t-0b8f289b = 元サイズのカバーは画像全体を保存します。アーカイブに最適
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小さなジャケット、名前、コントロールを横並びに表示
 t-f6739841 = 小さなジャケット、名前、コントロールを横並びに表示
@@ -6237,6 +6285,14 @@ t-8b59f4ba = 直前の操作を元に戻す
 # tr: オフの場合、ペアリング済みのデバイスだけが接続できます
 t-1744711a = オフの場合、ペアリング済みのデバイスだけが接続できます
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
+t-51f14abd = オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
+
+# pt: Desligar esta saída
+# tr: この出力をオフにする
+t-8f277000 = この出力をオフにする
+
 # pt: Destaque
 # tr: アクセント
 t-ba5ed679 = アクセント
@@ -6353,6 +6409,10 @@ t-f7ca18fb = フィルター
 # tr: フィルター {n}
 t-166c3c27 = フィルター { $n }
 
+# pt: Formato dos prontos
+# tr: 準備済みファイルの形式
+t-e525cf36 = 準備済みファイルの形式
+
 # pt: Fotos e resumos dos artistas
 # tr: アーティストの写真と紹介文
 t-13d826c2 = アーティストの写真と紹介文
@@ -6464,6 +6524,10 @@ t-c6530741 = オンですが、コレクションがありません
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: オンですが、起動しませんでした(ログを確認してください)
 t-051d5c16 = オンですが、起動しませんでした(ログを確認してください)
+
+# pt: Ligar esta saída
+# tr: この出力をオンにする
+t-e43dc292 = この出力をオンにする
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: タイムラインと音量を大きくして、マウスでつかみやすくします
@@ -6693,6 +6757,10 @@ t-2d5a2469 = これらをどうするか
 # tr: アルバムの判定基準
 t-8642aa40 = アルバムの判定基準
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: 携帯端末に送られるもの。Opus は同じ音質で最も小さい
+t-9dd503a4 = 携帯端末に送られるもの。Opus は同じ音質で最も小さい
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: ここで聴いたものを、スマホが合算できるようにします
 t-01bea01a = ここで聴いたものを、スマホが合算できるようにします
@@ -6733,10 +6801,6 @@ t-e804dfe4 = 音の出力先
 # tr: 不透明度
 t-2f40c651 = 不透明度
 
-# pt: Opus para o celular
-# tr: スマホ用のOpus
-t-374c65af = スマホ用のOpus
-
 # pt: Organizar arquivos
 # tr: ファイルを整理
 t-080848de = ファイルを整理
@@ -6744,6 +6808,10 @@ t-080848de = ファイルを整理
 # pt: Organizar e converter
 # tr: 整理と変換
 t-361b9cad = 整理と変換
+
+# pt: Original
+# tr: 元サイズ
+t-a2fe7692 = 元サイズ
 
 # pt: Ouvir os sons
 # tr: サウンドを試聴
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: フレームレート
 t-05da61e8 = フレームレート
 
+# pt: Qualidade dos prontos
+# tr: 準備済みファイルの品質
+t-72eb2e1c = 準備済みファイルの品質
+
+# pt: Qualidade e capa
+# tr: 品質とカバー
+t-e75af6bd = 品質とカバー
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: 不具合を見つけるためにアプリが記録する量。次回の起動時から有効です
 t-d88da3e8 = 不具合を見つけるためにアプリが記録する量。次回の起動時から有効です
@@ -6900,6 +6976,10 @@ t-170f5a98 = FLACとOggにはRATING、MP3とWAVにはPOPMを書き込みます�
 # pt: Recebidos
 # tr: 受信済み
 t-f26f4d79 = 受信済み
+
+# pt: Recomprimir o que já tem perdas
+# tr: 非可逆圧縮済みのものを再圧縮
+t-f5d89fdf = 非可逆圧縮済みのものを再圧縮
 
 # pt: Registro
 # tr: ログ
@@ -6941,6 +7021,14 @@ t-c68b6abe = 現在の出力
 # tr: 選択した出力(現在はオフ)
 t-356e2f5f = 選択した出力(現在はオフ)
 
+# pt: Saída {n}
+# tr: 出力 {n}
+t-c20f0b12 = 出力 { $n }
+
+# pt: Saídas extras
+# tr: 追加の出力
+t-91c84352 = 追加の出力
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: あなたが判断するまで、疑わしいアルバムを保留します
 t-e5f070e5 = あなたが判断するまで、疑わしいアルバムを保留します
@@ -6952,6 +7040,10 @@ t-4f3047f2 = アップデートのアドレスなし
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: サンプルレートが変わっても途切れません。ただし、その曲はBit-perfectではなくなります
 t-bcf5fdfa = サンプルレートが変わっても途切れません。ただし、その曲はBit-perfectではなくなります
+
+# pt: Sem perdas
+# tr: ロスレス
+t-78412809 = ロスレス
 
 # pt: Sempre por cima
 # tr: 常に手前に表示
@@ -7045,6 +7137,10 @@ t-c54be087 = 別の言葉をお試しください: テーマ、フォルダー�
 # tr: コレクションから削除
 t-a9869760 = コレクションから削除
 
+# pt: Tirar esta saída
+# tr: この出力を削除
+t-f90a44d9 = この出力を削除
+
 # pt: Travar a posição
 # tr: 位置を固定
 t-eda01912 = 位置を固定
@@ -7060,6 +7156,10 @@ t-955dffb5 = 動きを短いトランジションに置き換えます。ここ�
 # pt: Trocar
 # tr: 変更
 t-028d417a = 変更
+
+# pt: Trocar a pasta
+# tr: フォルダを変更
+t-a02ffebe = フォルダを変更
 
 # pt: Trocar os apps
 # tr: アプリを切り替える
@@ -7093,6 +7193,10 @@ t-e791dd9d = 各曲の横に1つ
 # tr: 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
 t-b8a34cfe = 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+t-8f3617d9 = もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+
 # pt: Uma pasta de gênero antes do artista
 # tr: アーティストの前にジャンルのフォルダーを作成
 t-6f3d6a0a = アーティストの前にジャンルのフォルダーを作成
@@ -7104,6 +7208,10 @@ t-dac4143e = ReplayGainタグを使って、すべてを同じ音量で再生し
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl、Alt、Winのいずれかとキーを組み合わせてください。Escでキャンセルします。
 t-53995d09 = Ctrl、Alt、Winのいずれかとキーを組み合わせてください。Escでキャンセルします。
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 と V2: 可変ビットレート（V0 が最良）; 標準 {q}
+t-593040fc = V0 と V2: 可変ビットレート（V0 が最良）; 標準 { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: 偽 FLAC のロスレス版 ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = アイコン{ $a0 }件
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}。修正するまで、アプリは既定のテーマを使用します
 t-27e9e1a9 = { $e }。修正するまで、アプリは既定のテーマを使用します
+
+# pt: {p} · desligada
+# tr: {p} · オフ
+t-8c40c430 = { $p } · オフ
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 未選択

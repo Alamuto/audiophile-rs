@@ -209,6 +209,9 @@ impl Estrategia {
 #[derive(Debug, Clone, Default)]
 pub struct Pedido<'a> {
     pub sempre_recodificar: bool,
+    /// Origem com perdas (MP3, AAC...) e destino com perdas de outro codec (Opus): mantém a origem como
+    /// está em vez de recomprimir (recomprimir só perde mais qualidade, e quase não economiza espaço).
+    pub manter_com_perdas: bool,
     pub normalizar: bool,
     pub taxa: Option<&'a str>,
     pub qualidade: Option<&'a str>,
@@ -247,7 +250,9 @@ pub fn escolher(origem: &Path, familia: Option<&str>, destino: &Formato, p: &Ped
         );
     }
     if fam == alvo && perdas {
-        if p.normalizar || !(padrao(p.taxa, destino.taxa_padrao) && padrao(p.qualidade, destino.qualidade_padrao)) {
+        // sem recomprimir o que tem perdas, a qualidade escolhida não força uma nova perda (MP3 V0 → MP3 320k)
+        let outra_qualidade = !(padrao(p.taxa, destino.taxa_padrao) && padrao(p.qualidade, destino.qualidade_padrao));
+        if p.normalizar || (outra_qualidade && !p.manter_com_perdas) {
             return Estrategia::nova(
                 Modo::Codificar,
                 format!("{fam} recomprimido (normalização ou qualidade escolhida)"),
@@ -260,6 +265,12 @@ pub fn escolher(origem: &Path, familia: Option<&str>, destino: &Formato, p: &Ped
         return Estrategia::nova(
             Modo::Copiar,
             format!("origem já é {fam}: áudio copiado sem recodificar"),
+        );
+    }
+    if perdas && COM_PERDAS.contains(&alvo) && p.manter_com_perdas && !p.normalizar {
+        return Estrategia::nova(
+            Modo::Manter,
+            format!("origem já é {fam} (com perdas): mantida como está, sem recomprimir para {alvo}"),
         );
     }
     if perdas && COM_PERDAS.contains(&alvo) {
@@ -298,6 +309,43 @@ pub fn validar(taxa: Option<&str>, qualidade: Option<&str>) -> Option<String> {
 }
 
 /// "160k" → 160 000; "1m" → 1 000 000; "192000" → 192 000.
+/// Qualidades oferecidas por formato, da menor para a maior: `V2`/`V0` = VBR do LAME, `NNNk` = taxa.
+/// Vazio = só a padrão do formato (FLAC, WAV, ALAC: sem perdas, não há o que escolher).
+pub fn qualidades(formato: &str) -> &'static [&'static str] {
+    match resolver(formato).map(|f| f.nome) {
+        Ok("opus") => &["96k", "128k", "160k", "192k", "256k"],
+        Ok("mp3") => &["V2", "V0", "256k", "320k"],
+        Ok("m4a") => &["192k", "256k", "320k"],
+        Ok("ogg") => &["V6", "V8", "V10"],
+        _ => &[],
+    }
+}
+
+/// A qualidade padrão de cada formato, no mesmo jeito de [`qualidades`].
+pub fn qualidade_padrao(formato: &str) -> &'static str {
+    match resolver(formato) {
+        Ok(f) => match (f.taxa_padrao, f.qualidade_padrao) {
+            (Some(t), _) => t,
+            (_, Some("0")) => "V0",
+            (_, Some("8")) => "V8",
+            _ => "",
+        },
+        Err(_) => "",
+    }
+}
+
+/// Separa uma qualidade (`V0` ou `320k`) em (taxa, qualidade VBR). Vazia = a padrão.
+pub fn separar_qualidade(q: &str) -> (Option<String>, Option<String>) {
+    let q = q.trim();
+    if q.is_empty() {
+        return (None, None);
+    }
+    match q.strip_prefix(['V', 'v']) {
+        Some(v) if v.parse::<f32>().is_ok() => (None, Some(v.to_owned())),
+        _ => (Some(q.to_owned()), None),
+    }
+}
+
 pub fn taxa_bits(t: &str) -> Option<i32> {
     let t = t.trim();
     let (num, mult) = match t.chars().last()? {
@@ -352,6 +400,70 @@ mod testes {
             resolver("xyz")
                 .unwrap_err()
                 .contains("aac, alac, flac, m4a, mp3, ogg, opus, vorbis, wav")
+        );
+    }
+
+    #[test]
+    fn qualidades_por_formato() {
+        assert_eq!(qualidade_padrao("mp3"), "V0");
+        assert_eq!(qualidade_padrao("opus"), "160k");
+        assert_eq!(qualidade_padrao("aac"), "256k");
+        assert!(qualidades("flac").is_empty());
+        assert!(qualidades("mp3").contains(&"320k"));
+        assert_eq!(separar_qualidade("V2"), (None, Some("2".into())));
+        assert_eq!(separar_qualidade("320k"), (Some("320k".into()), None));
+        assert_eq!(separar_qualidade(" "), (None, None));
+        // MP3 → MP3 em outra qualidade: sem recomprimir, vai como está
+        let mp3 = resolver("mp3").unwrap();
+        let p = Pedido {
+            taxa: Some("320k"),
+            manter_com_perdas: true,
+            ..ped()
+        };
+        assert_ne!(escolher(Path::new("a.mp3"), Some("mp3"), mp3, &p).modo, Modo::Codificar);
+        let p = Pedido {
+            taxa: Some("320k"),
+            ..ped()
+        };
+        assert_eq!(escolher(Path::new("a.mp3"), Some("mp3"), mp3, &p).modo, Modo::Codificar);
+    }
+
+    #[test]
+    fn com_perdas_para_outro_com_perdas_mantem_quando_pedido() {
+        let opus = resolver("opus").unwrap();
+        let m = |p: &Pedido<'_>| escolher(Path::new("a.mp3"), Some("mp3"), opus, p).modo;
+        // a esteira pede para manter: o MP3 vai como está, sem virar Opus
+        assert_eq!(
+            m(&Pedido {
+                manter_com_perdas: true,
+                ..ped()
+            }),
+            Modo::Manter
+        );
+        // o conversor avulso (sem pedir) recomprime, avisando
+        assert_eq!(m(&ped()), Modo::Codificar);
+        // normalizar exige recodificar
+        assert_eq!(
+            m(&Pedido {
+                manter_com_perdas: true,
+                normalizar: true,
+                ..ped()
+            }),
+            Modo::Codificar
+        );
+        // origem sem perdas continua virando Opus
+        assert_eq!(
+            escolher(
+                Path::new("a.flac"),
+                Some("flac"),
+                opus,
+                &Pedido {
+                    manter_com_perdas: true,
+                    ..ped()
+                }
+            )
+            .modo,
+            Modo::Codificar
         );
     }
 

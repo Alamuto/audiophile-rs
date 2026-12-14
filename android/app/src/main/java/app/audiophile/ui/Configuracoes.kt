@@ -169,6 +169,28 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
         item(key = "pastas-t") { Subtitulo(tr("Pastas com música"), tr("Sem nenhuma, a pasta Música do aparelho. A pasta do PC sempre entra.")) }
         items(p.pastas, key = { "pa$it" }) { cm -> LinhaPasta(cm) { p.pastas = p.pastas - cm; estado.varrer() } }
         item(key = "pastas-add") { Opcao(Icones.folderPlus, tr("Adicionar pasta"), null) { escolherPasta.launch(null) } }
+        item(key = "dest-sync") {
+            // a música do PC: à vista em Música/Audiophile com a permissão; sem ela, na pasta privada do app
+            val publica = estado.podeUsarPastaPublica()
+            Opcao(
+                Icones.folderOpen,
+                tr("Música que vem do PC"),
+                if (publica) estado.pastaSync else tr("Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile."),
+            ) {
+                if (!publica && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                    val i =
+                        android.content.Intent(
+                            android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                            android.net.Uri.parse("package:" + ctx.packageName),
+                        )
+                    runCatching { ctx.startActivity(i) }
+                        .onFailure { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+                } else if (publica) {
+                    Ui.avisar(tr("Leva a música na próxima sincronização"))
+                    app.audiophile.Sincronizacao.agendar(ctx, p, agora = true)
+                }
+            }
+        }
         item(key = "excl-t") { Subtitulo(tr("Pastas excluídas"), tr("O que está nelas fica fora da coleção")) }
         items(p.excluidas, key = { "ex$it" }) { cm -> LinhaPasta(cm) { p.excluidas = p.excluidas - cm; estado.configurar(); estado.recarregar() } }
         item(key = "excl-add") { Opcao(Icones.folderX, tr("Excluir uma pasta"), null) { excluirPasta.launch(null) } }

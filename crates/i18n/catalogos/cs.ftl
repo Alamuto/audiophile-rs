@@ -848,6 +848,10 @@ t-ecc68ba3 = Znovu načíst vše
 # tr: Znovu načíst vše?
 t-588dc694 = Znovu načíst vše?
 
+# pt: Leva a música na próxima sincronização
+# tr: Přenese hudbu při příští synchronizaci
+t-17961805 = Přenese hudbu při příští synchronizaci
+
 # pt: Licenças
 # tr: Licence
 t-52bb8c96 = Licence
@@ -872,9 +876,17 @@ t-c98a7387 = Méně pohybu
 # tr: Nová nebo smazaná hudba se do sbírky promítne sama
 t-ca8780e3 = Nová nebo smazaná hudba se do sbírky promítne sama
 
+# pt: Música que vem do PC
+# tr: Hudba z PC
+t-a5ec3b8a = Hudba z PC
+
 # pt: Na ordem do disco
 # tr: V pořadí na disku
 t-f395e454 = V pořadí na disku
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: V soukromé složce aplikace, kterou Android skrývá před ostatními aplikacemi. Klepněte a povolte přístup k souborům, pak půjde do Music/Audiophile.
+t-da5c1ee0 = V soukromé složce aplikace, kterou Android skrývá před ostatními aplikacemi. Klepněte a povolte přístup k souborům, pak půjde do Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Při synchronizaci jdou tyto do PC a co hrálo na PC, přibude sem
@@ -1484,6 +1496,10 @@ t-e1a91355 = Předchozí v PC
 # tr: Interpret a album (nebo skladba)
 t-29162074 = Interpret a album (nebo skladba)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Ztišit PC
 t-04d71df1 = Ztišit PC
@@ -1499,6 +1515,10 @@ t-3153308c = S Audiophile v PC odsud žádáte alba (vyhledá je, stáhne a zkon
 # pt: Discografia
 # tr: Diskografie
 t-539b4ff1 = Diskografie
+
+# pt: Em andamento
+# tr: Probíhá
+t-a777dfd6 = Probíhá
 
 # pt: Escolher fonte
 # tr: Vybrat zdroj
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Propojte telefon s PC
 # pt: Link do PC
 # tr: Odkaz z PC
 t-82f0b24f = Odkaz z PC
+
+# pt: Mexidos por último
+# tr: Naposledy změněné
+t-4d22fb77 = Naposledy změněné
 
 # pt: Nada tocando no PC agora
 # tr: V PC teď nic nehraje
@@ -1711,6 +1735,18 @@ t-a63daac7 = Čte se požadavek v PC…
 # pt: Lista de desejos
 # tr: Seznam přání
 t-ef8eb6d6 = Seznam přání
+
+# pt: Mais faixas
+# tr: Nejvíc skladeb
+t-fd748981 = Nejvíc skladeb
+
+# pt: Mais rápida
+# tr: Nejrychlejší
+t-b9228f8d = Nejrychlejší
+
+# pt: Melhor nota
+# tr: Nejlepší hodnocení
+t-9ff44e2e = Nejlepší hodnocení
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: V seznamu přání: PC to čas od času zkusí
@@ -4396,6 +4432,10 @@ t-c467f777 = Nastavení se neuložilo: { $e }
 # tr: Profil „{nome}“ se nespustil: {e}
 t-0212dc0f = Profil „{ $nome }“ se nespustil: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Složka extra výstupu (např. soubory MP3)
+t-9e2431ec = Složka extra výstupu (např. soubory MP3)
+
 # pt: Pasta de recebidos
 # tr: Složka přijatých
 t-541e1169 = Složka přijatých
@@ -5901,6 +5941,10 @@ t-1894f084 = Rozsvěcet slovo po slově
 # tr: Sledovat složky
 t-b64083fb = Sledovat složky
 
+# pt: Acrescentar uma saída
+# tr: Přidat výstup
+t-43480438 = Přidat výstup
+
 # pt: Adicionar
 # tr: Přidat
 t-b04d86b5 = Přidat
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Obal playlistů
 # tr: Vložený obal
 t-ebb7aac1 = Vložený obal
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Původní obal uchová celý obrázek, dobré pro archiv
+t-0b8f289b = Původní obal uchová celý obrázek, dobré pro archiv
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Malý obal, název a ovládání vedle sebe
 t-f6739841 = Malý obal, název a ovládání vedle sebe
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Vrátit poslední
 # tr: Při vypnutí se připojují jen už spárovaná zařízení
 t-1744711a = Při vypnutí se připojují jen už spárovaná zařízení
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Vypnuto: MP3 (někdy nejlepší nalezená verze) jde beze změny, bez dalšího ztrácení kvality
+t-51f14abd = Vypnuto: MP3 (někdy nejlepší nalezená verze) jde beze změny, bez dalšího ztrácení kvality
+
+# pt: Desligar esta saída
+# tr: Vypnout tento výstup
+t-8f277000 = Vypnout tento výstup
+
 # pt: Destaque
 # tr: Zvýraznění
 t-ba5ed679 = Zvýraznění
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filtr
 # tr: Filtr {n}
 t-166c3c27 = Filtr { $n }
 
+# pt: Formato dos prontos
+# tr: Formát hotových souborů
+t-e525cf36 = Formát hotových souborů
+
 # pt: Fotos e resumos dos artistas
 # tr: Fotky a medailonky interpretů
 t-13d826c2 = Fotky a medailonky interpretů
@@ -6464,6 +6524,10 @@ t-c6530741 = Zapnuto, ale chybí sbírka
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Zapnuto, ale nespustilo se (viz záznam)
 t-051d5c16 = Zapnuto, ale nespustilo se (viz záznam)
+
+# pt: Ligar esta saída
+# tr: Zapnout tento výstup
+t-e43dc292 = Zapnout tento výstup
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Vyšší časová osa a hlasitost, snáze uchopitelné myší
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Co s nimi
 # tr: Co tvoří album
 t-8642aa40 = Co tvoří album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Co jde do telefonu; Opus je nejmenší při stejné kvalitě
+t-9dd503a4 = Co jde do telefonu; Opus je nejmenší při stejné kvalitě
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Co tady posloucháte, aby si to telefon sečetl
 t-01bea01a = Co tady posloucháte, aby si to telefon sečetl
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Kde zvuk hraje
 # tr: Průhlednost
 t-2f40c651 = Průhlednost
 
-# pt: Opus para o celular
-# tr: Opus pro telefon
-t-374c65af = Opus pro telefon
-
 # pt: Organizar arquivos
 # tr: Organizovat soubory
 t-080848de = Organizovat soubory
@@ -6744,6 +6808,10 @@ t-080848de = Organizovat soubory
 # pt: Organizar e converter
 # tr: Organizovat a převádět
 t-361b9cad = Organizovat a převádět
+
+# pt: Original
+# tr: Originál
+t-a2fe7692 = Originál
 
 # pt: Ouvir os sons
 # tr: Poslechnout zvuky
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Snímků za sekundu
 t-05da61e8 = Snímků za sekundu
 
+# pt: Qualidade dos prontos
+# tr: Kvalita hotových souborů
+t-72eb2e1c = Kvalita hotových souborů
+
+# pt: Qualidade e capa
+# tr: Kvalita a obal
+t-e75af6bd = Kvalita a obal
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Kolik toho aplikace zapisuje při hledání chyb. Platí při příštím otevření
 t-d88da3e8 = Kolik toho aplikace zapisuje při hledání chyb. Platí při příštím otevření
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING ve FLAC a Ogg, POPM v MP3 a WAV. Zvuk se nemění; databáze
 # pt: Recebidos
 # tr: Přijaté
 t-f26f4d79 = Přijaté
+
+# pt: Recomprimir o que já tem perdas
+# tr: Znovu komprimovat, co už má ztráty
+t-f5d89fdf = Znovu komprimovat, co už má ztráty
 
 # pt: Registro
 # tr: Záznam
@@ -6941,6 +7021,14 @@ t-c68b6abe = Aktuální výstup
 # tr: Vybraný výstup (teď vypnutý)
 t-356e2f5f = Vybraný výstup (teď vypnutý)
 
+# pt: Saída {n}
+# tr: Výstup {n}
+t-c20f0b12 = Výstup { $n }
+
+# pt: Saídas extras
+# tr: Extra výstupy
+t-91c84352 = Extra výstupy
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Podezřelé album podrží, dokud nerozhodnete
 t-e5f070e5 = Podezřelé album podrží, dokud nerozhodnete
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Bez adresy aktualizací
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Bez mezery při změně frekvence; tyto skladby přestanou být bit-perfect
 t-bcf5fdfa = Bez mezery při změně frekvence; tyto skladby přestanou být bit-perfect
+
+# pt: Sem perdas
+# tr: Bezeztrátové
+t-78412809 = Bezeztrátové
 
 # pt: Sempre por cima
 # tr: Vždy navrchu
@@ -7045,6 +7137,10 @@ t-c54be087 = Zkuste jiné slovo: motiv, složka, ekvalizér, zkratka…
 # tr: Odebrat ze sbírky
 t-a9869760 = Odebrat ze sbírky
 
+# pt: Tirar esta saída
+# tr: Odebrat tento výstup
+t-f90a44d9 = Odebrat tento výstup
+
 # pt: Travar a posição
 # tr: Zamknout pozici
 t-eda01912 = Zamknout pozici
@@ -7060,6 +7156,10 @@ t-955dffb5 = Nahradí pohyb krátkými přechody. Řídí se Windows, dokud to t
 # pt: Trocar
 # tr: Změnit
 t-028d417a = Změnit
+
+# pt: Trocar a pasta
+# tr: Změnit složku
+t-a02ffebe = Změnit složku
 
 # pt: Trocar os apps
 # tr: Přepnout aplikace
@@ -7093,6 +7193,10 @@ t-e791dd9d = Jedna vedle každé skladby
 # tr: Jedna skladba slábne, zatímco nastupuje další. Vypnuto: žádná mezera
 t-b8a34cfe = Jedna skladba slábne, zatímco nastupuje další. Vypnuto: žádná mezera
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
+t-8f3617d9 = Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Složka žánru před interpretem
 t-6f3d6a0a = Složka žánru před interpretem
@@ -7104,6 +7208,10 @@ t-dac4143e = Používá štítky ReplayGain, aby vše hrálo stejně hlasitě. P
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Použijte Ctrl, Alt nebo Win spolu s klávesou. Esc zruší.
 t-53995d09 = Použijte Ctrl, Alt nebo Win spolu s klávesou. Esc zruší.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 a V2: proměnlivý datový tok (V0 nejlepší); výchozí {q}
+t-593040fc = V0 a V2: proměnlivý datový tok (V0 nejlepší); výchozí { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Bezeztrátová verze falešných FLAC ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = ikon: { $a0 }
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Aplikace používá výchozí motiv, dokud to neopravíte
 t-27e9e1a9 = { $e }. Aplikace používá výchozí motiv, dokud to neopravíte
+
+# pt: {p} · desligada
+# tr: {p} · vypnuto
+t-8c40c430 = { $p } · vypnuto
 
 # pt: {sub} · não escolhida
 # tr: {sub} · nevybráno

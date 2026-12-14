@@ -848,6 +848,10 @@ t-ecc68ba3 = Rileggi tutto
 # tr: Rileggere tutto?
 t-588dc694 = Rileggere tutto?
 
+# pt: Leva a música na próxima sincronização
+# tr: Porta la musica alla prossima sincronizzazione
+t-17961805 = Porta la musica alla prossima sincronizzazione
+
 # pt: Licenças
 # tr: Licenze
 t-52bb8c96 = Licenze
@@ -872,9 +876,17 @@ t-c98a7387 = Meno movimento
 # tr: La musica nuova o eliminata entra nella raccolta da sola
 t-ca8780e3 = La musica nuova o eliminata entra nella raccolta da sola
 
+# pt: Música que vem do PC
+# tr: Musica dal PC
+t-a5ec3b8a = Musica dal PC
+
 # pt: Na ordem do disco
 # tr: Nell'ordine del disco
 t-f395e454 = Nell'ordine del disco
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: Nella cartella privata dell'app, che Android nasconde alle altre app. Tocca per consentire l'accesso ai file e finisce in Music/Audiophile.
+t-da5c1ee0 = Nella cartella privata dell'app, che Android nasconde alle altre app. Tocca per consentire l'accesso ai file e finisce in Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Nella sincronizzazione, quelle di qui vanno al PC e ciò che è suonato sul PC si aggiunge qui
@@ -1484,6 +1496,10 @@ t-e1a91355 = Precedente sul PC
 # tr: Artista e album (o brano)
 t-29162074 = Artista e album (o brano)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Abbassa il volume del PC
 t-04d71df1 = Abbassa il volume del PC
@@ -1499,6 +1515,10 @@ t-3153308c = Con Audiophile sul PC puoi richiedere album da qui (lui cerca, scar
 # pt: Discografia
 # tr: Discography
 t-539b4ff1 = Discography
+
+# pt: Em andamento
+# tr: In corso
+t-a777dfd6 = In corso
 
 # pt: Escolher fonte
 # tr: Scegli la fonte
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Collega il telefono al PC
 # pt: Link do PC
 # tr: Link del PC
 t-82f0b24f = Link del PC
+
+# pt: Mexidos por último
+# tr: Aggiornati di recente
+t-4d22fb77 = Aggiornati di recente
 
 # pt: Nada tocando no PC agora
 # tr: Niente in riproduzione sul PC al momento
@@ -1711,6 +1735,18 @@ t-a63daac7 = Lettura della richiesta sul PC…
 # pt: Lista de desejos
 # tr: Lista dei desideri
 t-ef8eb6d6 = Lista dei desideri
+
+# pt: Mais faixas
+# tr: Più tracce
+t-fd748981 = Più tracce
+
+# pt: Mais rápida
+# tr: Più veloce
+t-b9228f8d = Più veloce
+
+# pt: Melhor nota
+# tr: Voto migliore
+t-9ff44e2e = Voto migliore
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Nella lista dei desideri: il PC riprova ogni tanto
@@ -4396,6 +4432,10 @@ t-c467f777 = Impossibile salvare le impostazioni: { $e }
 # tr: Il profilo “{nome}” non è stato eseguito: {e}
 t-0212dc0f = Il profilo “{ $nome }” non è stato eseguito: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Cartella di output extra (es.: i file MP3)
+t-9e2431ec = Cartella di output extra (es.: i file MP3)
+
 # pt: Pasta de recebidos
 # tr: Cartella dei ricevuti
 t-541e1169 = Cartella dei ricevuti
@@ -5901,6 +5941,10 @@ t-1894f084 = Illumina parola per parola
 # tr: Sorveglia le cartelle
 t-b64083fb = Sorveglia le cartelle
 
+# pt: Acrescentar uma saída
+# tr: Aggiungi un'uscita
+t-43480438 = Aggiungi un'uscita
+
 # pt: Adicionar
 # tr: Aggiungi
 t-b04d86b5 = Aggiungi
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Copertina delle playlist
 # tr: Copertina incorporata
 t-ebb7aac1 = Copertina incorporata
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: La copertina originale conserva l'immagine intera, ideale per archiviare
+t-0b8f289b = La copertina originale conserva l'immagine intera, ideale per archiviare
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Copertina piccola, nome e controlli affiancati
 t-f6739841 = Copertina piccola, nome e controlli affiancati
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Annulla l'ultimo
 # tr: Disattivato, si connettono solo i dispositivi già associati
 t-1744711a = Disattivato, si connettono solo i dispositivi già associati
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Disattivato: un MP3 (a volte la miglior edizione trovata) passa così com'è, senza perdere altra qualità
+t-51f14abd = Disattivato: un MP3 (a volte la miglior edizione trovata) passa così com'è, senza perdere altra qualità
+
+# pt: Desligar esta saída
+# tr: Disattiva questa uscita
+t-8f277000 = Disattiva questa uscita
+
 # pt: Destaque
 # tr: Accento
 t-ba5ed679 = Accento
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filtro
 # tr: Filtro {n}
 t-166c3c27 = Filtro { $n }
 
+# pt: Formato dos prontos
+# tr: Formato dei file pronti
+t-e525cf36 = Formato dei file pronti
+
 # pt: Fotos e resumos dos artistas
 # tr: Foto e biografie degli artisti
 t-13d826c2 = Foto e biografie degli artisti
@@ -6464,6 +6524,10 @@ t-c6530741 = Attiva, ma manca la raccolta
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Attivo, ma non è partito (vedi il registro)
 t-051d5c16 = Attivo, ma non è partito (vedi il registro)
+
+# pt: Ligar esta saída
+# tr: Attiva questa uscita
+t-e43dc292 = Attiva questa uscita
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Timeline e volume più alti, più facili da afferrare con il mouse
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Cosa farne
 # tr: Cosa forma un album
 t-8642aa40 = Cosa forma un album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Cosa va sul telefono; Opus è il più piccolo a parità di qualità
+t-9dd503a4 = Cosa va sul telefono; Opus è il più piccolo a parità di qualità
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Ciò che ascolti qui, perché il telefono lo sommi
 t-01bea01a = Ciò che ascolti qui, perché il telefono lo sommi
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Dove suona l'audio
 # tr: Opacità
 t-2f40c651 = Opacità
 
-# pt: Opus para o celular
-# tr: Opus per il telefono
-t-374c65af = Opus per il telefono
-
 # pt: Organizar arquivos
 # tr: Organizza i file
 t-080848de = Organizza i file
@@ -6744,6 +6808,10 @@ t-080848de = Organizza i file
 # pt: Organizar e converter
 # tr: Organizza e converti
 t-361b9cad = Organizza e converti
+
+# pt: Original
+# tr: Originale
+t-a2fe7692 = Originale
 
 # pt: Ouvir os sons
 # tr: Ascolta i suoni
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Fotogrammi al secondo
 t-05da61e8 = Fotogrammi al secondo
 
+# pt: Qualidade dos prontos
+# tr: Qualità dei file pronti
+t-72eb2e1c = Qualità dei file pronti
+
+# pt: Qualidade e capa
+# tr: Qualità e copertina
+t-e75af6bd = Qualità e copertina
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Quanto l'app registra per trovare difetti. Vale alla prossima apertura
 t-d88da3e8 = Quanto l'app registra per trovare difetti. Vale alla prossima apertura
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING nei FLAC e Ogg, POPM negli MP3 e WAV. L'audio non cambia; il
 # pt: Recebidos
 # tr: Ricevuti
 t-f26f4d79 = Ricevuti
+
+# pt: Recomprimir o que já tem perdas
+# tr: Ricomprimi ciò che ha già perdite
+t-f5d89fdf = Ricomprimi ciò che ha già perdite
 
 # pt: Registro
 # tr: Log
@@ -6941,6 +7021,14 @@ t-c68b6abe = Uscita attuale
 # tr: Uscita scelta (disattivata ora)
 t-356e2f5f = Uscita scelta (disattivata ora)
 
+# pt: Saída {n}
+# tr: Uscita {n}
+t-c20f0b12 = Uscita { $n }
+
+# pt: Saídas extras
+# tr: Uscite extra
+t-91c84352 = Uscite extra
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Trattiene l'album sospetto finché non decidi
 t-e5f070e5 = Trattiene l'album sospetto finché non decidi
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Nessun indirizzo degli aggiornamenti
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Nessuna pausa quando cambia la frequenza; questi brani smettono di essere bit-perfect
 t-bcf5fdfa = Nessuna pausa quando cambia la frequenza; questi brani smettono di essere bit-perfect
+
+# pt: Sem perdas
+# tr: Senza perdite
+t-78412809 = Senza perdite
 
 # pt: Sempre por cima
 # tr: Sempre in primo piano
@@ -7045,6 +7137,10 @@ t-c54be087 = Prova un'altra parola: tema, cartella, equalizzatore, scorciatoia�
 # tr: Rimuovi dalla raccolta
 t-a9869760 = Rimuovi dalla raccolta
 
+# pt: Tirar esta saída
+# tr: Rimuovi questa uscita
+t-f90a44d9 = Rimuovi questa uscita
+
 # pt: Travar a posição
 # tr: Blocca la posizione
 t-eda01912 = Blocca la posizione
@@ -7060,6 +7156,10 @@ t-955dffb5 = Sostituisce gli spostamenti con brevi transizioni. Segue Windows fi
 # pt: Trocar
 # tr: Cambia
 t-028d417a = Cambia
+
+# pt: Trocar a pasta
+# tr: Cambia cartella
+t-a02ffebe = Cambia cartella
 
 # pt: Trocar os apps
 # tr: Cambia le app
@@ -7093,6 +7193,10 @@ t-e791dd9d = Una accanto a ogni brano
 # tr: Un brano sfuma mentre entra il successivo. Disattivato: nessuna pausa
 t-b8a34cfe = Un brano sfuma mentre entra il successivo. Disattivato: nessuna pausa
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Una cartella in più, in un altro formato (es.: tutto anche in MP3, che si ascolta ovunque)
+t-8f3617d9 = Una cartella in più, in un altro formato (es.: tutto anche in MP3, che si ascolta ovunque)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Una cartella di genere prima dell'artista
 t-6f3d6a0a = Una cartella di genere prima dell'artista
@@ -7104,6 +7208,10 @@ t-dac4143e = Usa i tag ReplayGain per riprodurre tutto allo stesso volume. Per a
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Usa Ctrl, Alt o Win insieme a un tasto. Esc annulla.
 t-53995d09 = Usa Ctrl, Alt o Win insieme a un tasto. Esc annulla.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 e V2: bitrate variabile (V0 il migliore); predefinito {q}
+t-593040fc = V0 e V2: bitrate variabile (V0 il migliore); predefinito { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Versione lossless dei FLAC falsi ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } icone
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. L'app usa il tema predefinito finché non correggi
 t-27e9e1a9 = { $e }. L'app usa il tema predefinito finché non correggi
+
+# pt: {p} · desligada
+# tr: {p} · disattivata
+t-8c40c430 = { $p } · disattivata
 
 # pt: {sub} · não escolhida
 # tr: {sub} · non scelta

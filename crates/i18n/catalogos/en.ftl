@@ -845,6 +845,10 @@ t-ecc68ba3 = Rescan everything
 # tr: Rescan everything?
 t-588dc694 = Rescan everything?
 
+# pt: Leva a música na próxima sincronização
+# tr: Bring music on next sync
+t-17961805 = Bring music on next sync
+
 # pt: Licenças
 # tr: Licenses
 t-52bb8c96 = Licenses
@@ -869,9 +873,17 @@ t-c98a7387 = Reduce motion
 # tr: New or deleted music joins the collection on its own
 t-ca8780e3 = New or deleted music joins the collection on its own
 
+# pt: Música que vem do PC
+# tr: Music from the PC
+t-a5ec3b8a = Music from the PC
+
 # pt: Na ordem do disco
 # tr: In disc order
 t-f395e454 = In disc order
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: In the app's private folder, which Android hides from other apps. Tap to allow file access and it moves to Music/Audiophile.
+t-da5c1ee0 = In the app's private folder, which Android hides from other apps. Tap to allow file access and it moves to Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: When syncing, plays from here go to the PC and what played on the PC joins these
@@ -1481,6 +1493,10 @@ t-e1a91355 = Previous on the PC
 # tr: Artist and album (or track)
 t-29162074 = Artist and album (or track)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Turn the PC volume down
 t-04d71df1 = Turn the PC volume down
@@ -1496,6 +1512,10 @@ t-3153308c = With Audiophile on your PC, you request albums from here (it search
 # pt: Discografia
 # tr: Discography
 t-539b4ff1 = Discography
+
+# pt: Em andamento
+# tr: In progress
+t-a777dfd6 = In progress
 
 # pt: Escolher fonte
 # tr: Choose a source
@@ -1516,6 +1536,10 @@ t-ef5dd88e = Connect your phone to your PC
 # pt: Link do PC
 # tr: PC link
 t-82f0b24f = PC link
+
+# pt: Mexidos por último
+# tr: Recently updated
+t-4d22fb77 = Recently updated
 
 # pt: Nada tocando no PC agora
 # tr: Nothing playing on the PC right now
@@ -1708,6 +1732,18 @@ t-a63daac7 = Reading the request on the PC…
 # pt: Lista de desejos
 # tr: Wishlist
 t-ef8eb6d6 = Wishlist
+
+# pt: Mais faixas
+# tr: Most tracks
+t-fd748981 = Most tracks
+
+# pt: Mais rápida
+# tr: Fastest
+t-b9228f8d = Fastest
+
+# pt: Melhor nota
+# tr: Best score
+t-9ff44e2e = Best score
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: On the wishlist: the PC tries every now and then
@@ -4393,6 +4429,10 @@ t-c467f777 = Couldn't save the settings: { $e }
 # tr: The “{nome}” profile didn't run: {e}
 t-0212dc0f = The “{ $nome }” profile didn't run: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Extra output folder (e.g. the MP3 files)
+t-9e2431ec = Extra output folder (e.g. the MP3 files)
+
 # pt: Pasta de recebidos
 # tr: Incoming folder
 t-541e1169 = Incoming folder
@@ -5898,6 +5938,10 @@ t-1894f084 = Light up word by word
 # tr: Watch the folders
 t-b64083fb = Watch the folders
 
+# pt: Acrescentar uma saída
+# tr: Add an output
+t-43480438 = Add an output
+
 # pt: Adicionar
 # tr: Add
 t-b04d86b5 = Add
@@ -6082,6 +6126,10 @@ t-8e36cd95 = Playlist cover
 # tr: Embedded cover
 t-ebb7aac1 = Embedded cover
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Original cover keeps the full image, good for archiving
+t-0b8f289b = Original cover keeps the full image, good for archiving
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Small cover, name and controls side by side
 t-f6739841 = Small cover, name and controls side by side
@@ -6234,6 +6282,14 @@ t-8b59f4ba = Undo the last one
 # tr: Off, only already paired devices connect
 t-1744711a = Off, only already paired devices connect
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Off: an MP3 (sometimes the best edition found) goes as is, without losing more quality
+t-51f14abd = Off: an MP3 (sometimes the best edition found) goes as is, without losing more quality
+
+# pt: Desligar esta saída
+# tr: Turn off this output
+t-8f277000 = Turn off this output
+
 # pt: Destaque
 # tr: Accent
 t-ba5ed679 = Accent
@@ -6350,6 +6406,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Formato dos prontos
+# tr: Ready files format
+t-e525cf36 = Ready files format
+
 # pt: Fotos e resumos dos artistas
 # tr: Artist photos and bios
 t-13d826c2 = Artist photos and bios
@@ -6461,6 +6521,10 @@ t-c6530741 = On, but the collection is missing
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: On, but didn't start (see the log)
 t-051d5c16 = On, but didn't start (see the log)
+
+# pt: Ligar esta saída
+# tr: Turn on this output
+t-e43dc292 = Turn on this output
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Taller timeline and volume, easier to grab with the mouse
@@ -6690,6 +6754,10 @@ t-2d5a2469 = What to do with them
 # tr: What makes an album
 t-8642aa40 = What makes an album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: What goes to the phone; Opus is the smallest at the same quality
+t-9dd503a4 = What goes to the phone; Opus is the smallest at the same quality
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: What you listen to here, for the phone to add up
 t-01bea01a = What you listen to here, for the phone to add up
@@ -6730,10 +6798,6 @@ t-e804dfe4 = Where the sound plays
 # tr: Opacity
 t-2f40c651 = Opacity
 
-# pt: Opus para o celular
-# tr: Opus for the phone
-t-374c65af = Opus for the phone
-
 # pt: Organizar arquivos
 # tr: Organize files
 t-080848de = Organize files
@@ -6741,6 +6805,10 @@ t-080848de = Organize files
 # pt: Organizar e converter
 # tr: Organize and convert
 t-361b9cad = Organize and convert
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
 
 # pt: Ouvir os sons
 # tr: Hear the sounds
@@ -6882,6 +6950,14 @@ t-d40c0ffc = Q
 # tr: Frames per second
 t-05da61e8 = Frames per second
 
+# pt: Qualidade dos prontos
+# tr: Ready files quality
+t-72eb2e1c = Ready files quality
+
+# pt: Qualidade e capa
+# tr: Quality and cover
+t-e75af6bd = Quality and cover
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: How much the app logs to find bugs. Applies the next time it opens
 t-d88da3e8 = How much the app logs to find bugs. Applies the next time it opens
@@ -6897,6 +6973,10 @@ t-170f5a98 = RATING in FLAC and Ogg, POPM in MP3 and WAV. The audio doesn't chan
 # pt: Recebidos
 # tr: Incoming
 t-f26f4d79 = Incoming
+
+# pt: Recomprimir o que já tem perdas
+# tr: Re-encode what's already lossy
+t-f5d89fdf = Re-encode what's already lossy
 
 # pt: Registro
 # tr: Log
@@ -6938,6 +7018,14 @@ t-c68b6abe = Output now
 # tr: Chosen output (off now)
 t-356e2f5f = Chosen output (off now)
 
+# pt: Saída {n}
+# tr: Output {n}
+t-c20f0b12 = Output { $n }
+
+# pt: Saídas extras
+# tr: Extra outputs
+t-91c84352 = Extra outputs
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Holds the suspicious album until you decide
 t-e5f070e5 = Holds the suspicious album until you decide
@@ -6949,6 +7037,10 @@ t-4f3047f2 = No update address
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: No gap when the sample rate changes; those tracks are no longer bit-perfect
 t-bcf5fdfa = No gap when the sample rate changes; those tracks are no longer bit-perfect
+
+# pt: Sem perdas
+# tr: Lossless
+t-78412809 = Lossless
 
 # pt: Sempre por cima
 # tr: Always on top
@@ -7042,6 +7134,10 @@ t-c54be087 = Try another word: theme, folder, equalizer, shortcut…
 # tr: Remove from the collection
 t-a9869760 = Remove from the collection
 
+# pt: Tirar esta saída
+# tr: Remove this output
+t-f90a44d9 = Remove this output
+
 # pt: Travar a posição
 # tr: Lock the position
 t-eda01912 = Lock the position
@@ -7057,6 +7153,10 @@ t-955dffb5 = Swaps movement for short transitions. Follows Windows until you cha
 # pt: Trocar
 # tr: Change
 t-028d417a = Change
+
+# pt: Trocar a pasta
+# tr: Change folder
+t-a02ffebe = Change folder
 
 # pt: Trocar os apps
 # tr: Switch the apps
@@ -7090,6 +7190,10 @@ t-e791dd9d = One next to each track
 # tr: One track fades out while the next comes in. Off: no gap at all
 t-b8a34cfe = One track fades out while the next comes in. Off: no gap at all
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
+t-8f3617d9 = One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: A genre folder before the artist
 t-6f3d6a0a = A genre folder before the artist
@@ -7101,6 +7205,10 @@ t-dac4143e = Uses ReplayGain tags to play everything at the same volume. By albu
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Use Ctrl, Alt or Win together with a key. Esc cancels.
 t-53995d09 = Use Ctrl, Alt or Win together with a key. Esc cancels.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 and V2: variable bitrate (V0 is the best); default {q}
+t-593040fc = V0 and V2: variable bitrate (V0 is the best); default { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Lossless version of the fake FLACs ({a0})
@@ -7269,6 +7377,10 @@ t-ed3e8ed2 = { $a0 } icons
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. The app is using the default theme until you fix it
 t-27e9e1a9 = { $e }. The app is using the default theme until you fix it
+
+# pt: {p} · desligada
+# tr: {p} · off
+t-8c40c430 = { $p } · off
 
 # pt: {sub} · não escolhida
 # tr: {sub} · not chosen

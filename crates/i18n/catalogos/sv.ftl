@@ -848,6 +848,10 @@ t-ecc68ba3 = Läs om allt
 # tr: Läsa om allt?
 t-588dc694 = Läsa om allt?
 
+# pt: Leva a música na próxima sincronização
+# tr: Tar med musiken vid nästa synk
+t-17961805 = Tar med musiken vid nästa synk
+
 # pt: Licenças
 # tr: Licenser
 t-52bb8c96 = Licenser
@@ -872,9 +876,17 @@ t-c98a7387 = Mindre rörelse
 # tr: Ny eller borttagen musik hamnar i samlingen automatiskt
 t-ca8780e3 = Ny eller borttagen musik hamnar i samlingen automatiskt
 
+# pt: Música que vem do PC
+# tr: Musik från datorn
+t-a5ec3b8a = Musik från datorn
+
 # pt: Na ordem do disco
 # tr: I skivans ordning
 t-f395e454 = I skivans ordning
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: I appens privata mapp, som Android döljer för andra appar. Tryck för att tillåta åtkomst till filerna, så flyttas den till Music/Audiophile.
+t-da5c1ee0 = I appens privata mapp, som Android döljer för andra appar. Tryck för att tillåta åtkomst till filerna, så flyttas den till Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Vid synk går dessa till datorn och det som spelats på datorn läggs till här
@@ -1484,6 +1496,10 @@ t-e1a91355 = Föregående på PC:n
 # tr: Artist och album (eller låt)
 t-29162074 = Artist och album (eller låt)
 
+# pt: A–Z
+# tr: A–Ö
+t-cab5b917 = A–Ö
+
 # pt: Baixar o volume do PC
 # tr: Sänk PC:ns volym
 t-04d71df1 = Sänk PC:ns volym
@@ -1499,6 +1515,10 @@ t-3153308c = Med Audiophile på din PC kan du be om album härifrån (den söker
 # pt: Discografia
 # tr: Diskografi
 t-539b4ff1 = Diskografi
+
+# pt: Em andamento
+# tr: Pågår
+t-a777dfd6 = Pågår
 
 # pt: Escolher fonte
 # tr: Välj källa
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Koppla mobilen till din PC
 # pt: Link do PC
 # tr: PC-länk
 t-82f0b24f = PC-länk
+
+# pt: Mexidos por último
+# tr: Senast ändrade
+t-4d22fb77 = Senast ändrade
 
 # pt: Nada tocando no PC agora
 # tr: Inget spelas på PC:n just nu
@@ -1711,6 +1735,18 @@ t-a63daac7 = Läser begäran på PC:n…
 # pt: Lista de desejos
 # tr: Önskelista
 t-ef8eb6d6 = Önskelista
+
+# pt: Mais faixas
+# tr: Flest låtar
+t-fd748981 = Flest låtar
+
+# pt: Mais rápida
+# tr: Snabbast
+t-b9228f8d = Snabbast
+
+# pt: Melhor nota
+# tr: Bäst betyg
+t-9ff44e2e = Bäst betyg
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: På önskelistan: PC:n försöker då och då
@@ -4396,6 +4432,10 @@ t-c467f777 = Det gick inte att spara inställningarna: { $e }
 # tr: Profilen ”{nome}” kördes inte: {e}
 t-0212dc0f = Profilen ”{ $nome }” kördes inte: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Mapp för extra utdata (t.ex. MP3-filerna)
+t-9e2431ec = Mapp för extra utdata (t.ex. MP3-filerna)
+
 # pt: Pasta de recebidos
 # tr: Mapp för mottagna
 t-541e1169 = Mapp för mottagna
@@ -5901,6 +5941,10 @@ t-1894f084 = Tänd ord för ord
 # tr: Bevaka mapparna
 t-b64083fb = Bevaka mapparna
 
+# pt: Acrescentar uma saída
+# tr: Lägg till en utdata
+t-43480438 = Lägg till en utdata
+
 # pt: Adicionar
 # tr: Lägg till
 t-b04d86b5 = Lägg till
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Spellistornas omslag
 # tr: Inbäddat omslag
 t-ebb7aac1 = Inbäddat omslag
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Original behåller hela bilden, bra för arkivering
+t-0b8f289b = Original behåller hela bilden, bra för arkivering
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Litet omslag, namn och kontroller bredvid varandra
 t-f6739841 = Litet omslag, namn och kontroller bredvid varandra
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Ångra den senaste
 # tr: Av: bara redan ihopparade enheter ansluter
 t-1744711a = Av: bara redan ihopparade enheter ansluter
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Av: en MP3 (ibland den bästa versionen som hittats) går oförändrad, utan ytterligare kvalitetsförlust
+t-51f14abd = Av: en MP3 (ibland den bästa versionen som hittats) går oförändrad, utan ytterligare kvalitetsförlust
+
+# pt: Desligar esta saída
+# tr: Stäng av den här utdata
+t-8f277000 = Stäng av den här utdata
+
 # pt: Destaque
 # tr: Accent
 t-ba5ed679 = Accent
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Formato dos prontos
+# tr: Format för färdiga filer
+t-e525cf36 = Format för färdiga filer
+
 # pt: Fotos e resumos dos artistas
 # tr: Artistfoton och biografier
 t-13d826c2 = Artistfoton och biografier
@@ -6464,6 +6524,10 @@ t-c6530741 = På, men samlingen saknas
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: På, men startade inte (se loggen)
 t-051d5c16 = På, men startade inte (se loggen)
+
+# pt: Ligar esta saída
+# tr: Slå på den här utdata
+t-e43dc292 = Slå på den här utdata
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Högre tidslinje och volym, lättare att ta tag i med musen
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Vad göra med dem
 # tr: Vad som utgör ett album
 t-8642aa40 = Vad som utgör ett album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Det som går till mobilen; Opus är minst vid samma kvalitet
+t-9dd503a4 = Det som går till mobilen; Opus är minst vid samma kvalitet
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Det du lyssnar på här, så att mobilen kan räkna ihop det
 t-01bea01a = Det du lyssnar på här, så att mobilen kan räkna ihop det
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Var ljudet spelas
 # tr: Opacitet
 t-2f40c651 = Opacitet
 
-# pt: Opus para o celular
-# tr: Opus för mobilen
-t-374c65af = Opus för mobilen
-
 # pt: Organizar arquivos
 # tr: Organisera filer
 t-080848de = Organisera filer
@@ -6744,6 +6808,10 @@ t-080848de = Organisera filer
 # pt: Organizar e converter
 # tr: Organisera och konvertera
 t-361b9cad = Organisera och konvertera
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
 
 # pt: Ouvir os sons
 # tr: Lyssna på ljuden
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Bildrutor per sekund
 t-05da61e8 = Bildrutor per sekund
 
+# pt: Qualidade dos prontos
+# tr: Kvalitet på färdiga filer
+t-72eb2e1c = Kvalitet på färdiga filer
+
+# pt: Qualidade e capa
+# tr: Kvalitet och omslag
+t-e75af6bd = Kvalitet och omslag
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Hur mycket appen loggar för att hitta fel. Gäller nästa gång den öppnas
 t-d88da3e8 = Hur mycket appen loggar för att hitta fel. Gäller nästa gång den öppnas
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING i FLAC och Ogg, POPM i MP3 och WAV. Ljudet ändras inte; dat
 # pt: Recebidos
 # tr: Mottagna
 t-f26f4d79 = Mottagna
+
+# pt: Recomprimir o que já tem perdas
+# tr: Komprimera om det som redan har förluster
+t-f5d89fdf = Komprimera om det som redan har förluster
 
 # pt: Registro
 # tr: Logg
@@ -6941,6 +7021,14 @@ t-c68b6abe = Utgång nu
 # tr: Vald utgång (av just nu)
 t-356e2f5f = Vald utgång (av just nu)
 
+# pt: Saída {n}
+# tr: Utdata {n}
+t-c20f0b12 = Utdata { $n }
+
+# pt: Saídas extras
+# tr: Extra utdata
+t-91c84352 = Extra utdata
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Håller kvar det misstänkta albumet tills du bestämmer
 t-e5f070e5 = Håller kvar det misstänkta albumet tills du bestämmer
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Ingen adress för uppdateringar
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Inget glapp när frekvensen ändras; de låtarna är inte längre bit-perfect
 t-bcf5fdfa = Inget glapp när frekvensen ändras; de låtarna är inte längre bit-perfect
+
+# pt: Sem perdas
+# tr: Förlustfri
+t-78412809 = Förlustfri
 
 # pt: Sempre por cima
 # tr: Alltid överst
@@ -7045,6 +7137,10 @@ t-c54be087 = Prova ett annat ord: tema, mapp, equalizer, genväg…
 # tr: Ta bort från samlingen
 t-a9869760 = Ta bort från samlingen
 
+# pt: Tirar esta saída
+# tr: Ta bort den här utdata
+t-f90a44d9 = Ta bort den här utdata
+
 # pt: Travar a posição
 # tr: Lås positionen
 t-eda01912 = Lås positionen
@@ -7060,6 +7156,10 @@ t-955dffb5 = Byter rörelser mot korta övergångar. Följer Windows tills du ä
 # pt: Trocar
 # tr: Byt
 t-028d417a = Byt
+
+# pt: Trocar a pasta
+# tr: Byt mapp
+t-a02ffebe = Byt mapp
 
 # pt: Trocar os apps
 # tr: Byt apparna
@@ -7093,6 +7193,10 @@ t-e791dd9d = En bredvid varje låt
 # tr: En låt tonar ut medan nästa kommer in. Av: inget glapp alls
 t-b8a34cfe = En låt tonar ut medan nästa kommer in. Av: inget glapp alls
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
+t-8f3617d9 = En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: En genremapp före artisten
 t-6f3d6a0a = En genremapp före artisten
@@ -7104,6 +7208,10 @@ t-dac4143e = Använder ReplayGain-taggar för att spela allt med samma volym. Pe
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Använd Ctrl, Alt eller Win tillsammans med en tangent. Esc avbryter.
 t-53995d09 = Använd Ctrl, Alt eller Win tillsammans med en tangent. Esc avbryter.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 och V2: variabel bitrate (V0 är bäst); standard {q}
+t-593040fc = V0 och V2: variabel bitrate (V0 är bäst); standard { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Förlustfri version av de falska FLAC-filerna ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } ikoner
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Appen använder standardtemat tills du rättar det
 t-27e9e1a9 = { $e }. Appen använder standardtemat tills du rättar det
+
+# pt: {p} · desligada
+# tr: {p} · av
+t-8c40c430 = { $p } · av
 
 # pt: {sub} · não escolhida
 # tr: {sub} · inte vald

@@ -572,6 +572,39 @@ impl Banco {
         self.apagar_faixas(caminhos)
     }
 
+    /// Uma pasta inteira mudou de lugar (a da sincronização do celular saiu da pasta privada do app para
+    /// a Música): troca o começo do caminho em tudo o que guarda caminho, para as faixas manterem
+    /// contagens, notas, histórico e playlists. Devolve quantas faixas mudaram.
+    pub fn mover_pasta(&mut self, antiga: &str, nova: &str) -> Res<usize> {
+        let (a, n) = (
+            format!("{}/", antiga.trim_end_matches('/')),
+            format!("{}/", nova.trim_end_matches('/')),
+        );
+        let tx = self.conn.transaction()?;
+        let mut faixas = 0;
+        for t in [
+            "faixas",
+            "historico",
+            "playlist_faixas",
+            "letras_online",
+            "sync_hashes",
+            "aparelho_tocadas",
+        ] {
+            let sql = format!(
+                "UPDATE OR IGNORE {t} SET caminho = ?2 || substr(caminho, length(?1) + 1) WHERE substr(caminho, 1, length(?1)) = ?1"
+            );
+            match tx.execute(&sql, params![a, n]) {
+                Ok(k) if t == "faixas" => faixas = k,
+                Ok(_) => {}
+                // tabela que este banco não tem (de outra parte do app): nada a trocar
+                Err(rusqlite::Error::SqliteFailure(_, Some(m))) if m.contains("no such table") => {}
+                Err(e) => return Err(e.into()),
+            }
+        }
+        tx.commit()?;
+        Ok(faixas)
+    }
+
     /// Guarda uma reprodução no histórico unificado e devolve o id dela.
     pub fn registrar_reproducao(&self, r: &Reproducao) -> Res<i64> {
         self.conn.execute(
@@ -1373,6 +1406,29 @@ mod testes {
             .execute("UPDATE pastas SET na_colecao = 0 WHERE id = ?", [p])
             .unwrap();
         assert!(b.linhas_colecao().unwrap().is_empty());
+    }
+
+    #[test]
+    fn mover_pasta_leva_nota_e_historico_sem_pegar_a_vizinha() {
+        let mut b = Banco::em_memoria().unwrap();
+        let p = b.adicionar_pasta("/x").unwrap();
+        let (dentro, vizinha) = ("/x/sync/A/01.flac", "/x/syncado/02.flac");
+        b.gravar_faixas(p, &[faixa(dentro, "Um", "A", "Al"), faixa(vizinha, "Dois", "B", "Bl")])
+            .unwrap();
+        b.definir_nota(&[dentro.to_owned()], 5).unwrap();
+        b.registrar_reproducao(&Reproducao {
+            caminho: dentro.into(),
+            quando: 1,
+            ..Default::default()
+        })
+        .unwrap();
+        assert_eq!(b.mover_pasta("/x/sync/", "/m/Audiophile").unwrap(), 1);
+        let novas = b.faixas_sob("/m/Audiophile").unwrap();
+        assert_eq!(novas.len(), 1);
+        assert_eq!(novas[0].caminho, "/m/Audiophile/A/01.flac");
+
+        assert_eq!(b.faixas_sob("/x/syncado").unwrap().len(), 1);
+        assert_eq!(b.historico(5).unwrap()[0].caminho, "/m/Audiophile/A/01.flac");
     }
 
     #[test]

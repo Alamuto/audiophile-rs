@@ -447,7 +447,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     suspend fun buscar(consulta: String, tipo: String, perdas: Boolean): String =
         chamar(JSONObject().put("op", "buscar").put("consulta", consulta).put("tipo", tipo).put("permitir_perdas", perdas)).optString("id")
 
-    suspend fun busca(id: String): JSONObject = chamar(JSONObject().put("op", "busca").put("id", id).put("limite", 25))
+    suspend fun busca(id: String): JSONObject = chamar(JSONObject().put("op", "busca").put("id", id).put("limite", 100))
 
     // ── tocar no PC ──
 
@@ -597,9 +597,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
             runCatching {
                 // o que já está na pasta da música por outro caminho não vem de novo (retorno 1.0)
                 val inteiros = e.prefs.albunsInteiros.toSet()
-                val alheios = withContext(Dispatchers.IO) { e.bib?.albunsAlheios(e.pastaSync) ?: emptyMap() }.filterKeys { it !in inteiros }
+                // a pasta pode ter mudado de lugar (permissão dada, outra pasta escolhida): leva o que já veio
+                val pasta = e.levarPastaSync()
+                val alheios = withContext(Dispatchers.IO) { e.bib?.albunsAlheios(pasta) ?: emptyMap() }.filterKeys { it !in inteiros }
                 a.sincronizar(
-                    e.pastaSync,
+                    pasta,
                     false,
                     alheios,
                     object : OuvinteSync {

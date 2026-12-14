@@ -848,6 +848,10 @@ t-ecc68ba3 = Quét lại tất cả
 # tr: Quét lại tất cả?
 t-588dc694 = Quét lại tất cả?
 
+# pt: Leva a música na próxima sincronização
+# tr: Đưa nhạc vào lần đồng bộ tới
+t-17961805 = Đưa nhạc vào lần đồng bộ tới
+
 # pt: Licenças
 # tr: Giấy phép
 t-52bb8c96 = Giấy phép
@@ -872,9 +876,17 @@ t-c98a7387 = Giảm chuyển động
 # tr: Nhạc mới hoặc đã xóa tự động được cập nhật vào bộ sưu tập
 t-ca8780e3 = Nhạc mới hoặc đã xóa tự động được cập nhật vào bộ sưu tập
 
+# pt: Música que vem do PC
+# tr: Nhạc từ PC
+t-a5ec3b8a = Nhạc từ PC
+
 # pt: Na ordem do disco
 # tr: Theo thứ tự đĩa
 t-f395e454 = Theo thứ tự đĩa
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: Trong thư mục riêng của app, Android ẩn khỏi các app khác. Chạm để cấp quyền truy cập tệp, khi đó chuyển vào Music/Audiophile.
+t-da5c1ee0 = Trong thư mục riêng của app, Android ẩn khỏi các app khác. Chạm để cấp quyền truy cập tệp, khi đó chuyển vào Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Khi đồng bộ, số liệu ở đây gửi sang PC và những gì phát trên PC được thêm vào đây
@@ -1484,6 +1496,10 @@ t-e1a91355 = Bài trước trên PC
 # tr: Nghệ sĩ và album (hoặc bài hát)
 t-29162074 = Nghệ sĩ và album (hoặc bài hát)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Giảm âm lượng của PC
 t-04d71df1 = Giảm âm lượng của PC
@@ -1499,6 +1515,10 @@ t-3153308c = Với Audiophile trên PC, bạn có thể yêu cầu album từ đ
 # pt: Discografia
 # tr: Danh sách đĩa nhạc
 t-539b4ff1 = Danh sách đĩa nhạc
+
+# pt: Em andamento
+# tr: Đang thực hiện
+t-a777dfd6 = Đang thực hiện
 
 # pt: Escolher fonte
 # tr: Chọn nguồn
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Kết nối điện thoại với PC của bạn
 # pt: Link do PC
 # tr: Liên kết PC
 t-82f0b24f = Liên kết PC
+
+# pt: Mexidos por último
+# tr: Cập nhật gần đây
+t-4d22fb77 = Cập nhật gần đây
 
 # pt: Nada tocando no PC agora
 # tr: PC hiện không phát gì
@@ -1711,6 +1735,18 @@ t-a63daac7 = Đang đọc yêu cầu trên PC…
 # pt: Lista de desejos
 # tr: Danh sách mong muốn
 t-ef8eb6d6 = Danh sách mong muốn
+
+# pt: Mais faixas
+# tr: Nhiều bài nhất
+t-fd748981 = Nhiều bài nhất
+
+# pt: Mais rápida
+# tr: Nhanh nhất
+t-b9228f8d = Nhanh nhất
+
+# pt: Melhor nota
+# tr: Điểm cao nhất
+t-9ff44e2e = Điểm cao nhất
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Trong danh sách mong muốn: PC sẽ thử lại theo định kỳ
@@ -4396,6 +4432,10 @@ t-c467f777 = Không lưu được cài đặt: { $e }
 # tr: Hồ sơ “{nome}” không chạy được: {e}
 t-0212dc0f = Hồ sơ “{ $nome }” không chạy được: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Thư mục đầu ra phụ (vd: tệp MP3)
+t-9e2431ec = Thư mục đầu ra phụ (vd: tệp MP3)
+
 # pt: Pasta de recebidos
 # tr: Thư mục nhận về
 t-541e1169 = Thư mục nhận về
@@ -5901,6 +5941,10 @@ t-1894f084 = Làm sáng từng từ một
 # tr: Theo dõi các thư mục
 t-b64083fb = Theo dõi các thư mục
 
+# pt: Acrescentar uma saída
+# tr: Thêm một đầu ra
+t-43480438 = Thêm một đầu ra
+
 # pt: Adicionar
 # tr: Thêm
 t-b04d86b5 = Thêm
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Ảnh bìa playlist
 # tr: Ảnh bìa nhúng trong tệp
 t-ebb7aac1 = Ảnh bìa nhúng trong tệp
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+t-0b8f289b = Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Ảnh bìa nhỏ, tên và các nút điều khiển cạnh nhau
 t-f6739841 = Ảnh bìa nhỏ, tên và các nút điều khiển cạnh nhau
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Hoàn tác lần gần nhất
 # tr: Khi tắt, chỉ các thiết bị đã ghép nối mới kết nối được
 t-1744711a = Khi tắt, chỉ các thiết bị đã ghép nối mới kết nối được
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
+t-51f14abd = Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
+
+# pt: Desligar esta saída
+# tr: Tắt đầu ra này
+t-8f277000 = Tắt đầu ra này
+
 # pt: Destaque
 # tr: Màu nhấn
 t-ba5ed679 = Màu nhấn
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Bộ lọc
 # tr: Bộ lọc {n}
 t-166c3c27 = Bộ lọc { $n }
 
+# pt: Formato dos prontos
+# tr: Định dạng các bản đã sẵn sàng
+t-e525cf36 = Định dạng các bản đã sẵn sàng
+
 # pt: Fotos e resumos dos artistas
 # tr: Ảnh và tiểu sử nghệ sĩ
 t-13d826c2 = Ảnh và tiểu sử nghệ sĩ
@@ -6464,6 +6524,10 @@ t-c6530741 = Đang bật, nhưng thiếu bộ sưu tập
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Đang bật, nhưng chưa khởi động được (xem nhật ký)
 t-051d5c16 = Đang bật, nhưng chưa khởi động được (xem nhật ký)
+
+# pt: Ligar esta saída
+# tr: Bật đầu ra này
+t-e43dc292 = Bật đầu ra này
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Dòng thời gian và âm lượng cao hơn, dễ kéo bằng chuột hơn
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Làm gì với chúng
 # tr: Điều gì tạo nên một album
 t-8642aa40 = Điều gì tạo nên một album
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Gửi xuống điện thoại; Opus là nhỏ nhất với cùng chất lượng
+t-9dd503a4 = Gửi xuống điện thoại; Opus là nhỏ nhất với cùng chất lượng
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Những gì bạn nghe ở đây, để điện thoại cộng dồn
 t-01bea01a = Những gì bạn nghe ở đây, để điện thoại cộng dồn
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Nơi âm thanh phát ra
 # tr: Độ mờ
 t-2f40c651 = Độ mờ
 
-# pt: Opus para o celular
-# tr: Opus cho điện thoại
-t-374c65af = Opus cho điện thoại
-
 # pt: Organizar arquivos
 # tr: Sắp xếp tệp
 t-080848de = Sắp xếp tệp
@@ -6744,6 +6808,10 @@ t-080848de = Sắp xếp tệp
 # pt: Organizar e converter
 # tr: Sắp xếp và chuyển đổi
 t-361b9cad = Sắp xếp và chuyển đổi
+
+# pt: Original
+# tr: Gốc
+t-a2fe7692 = Gốc
 
 # pt: Ouvir os sons
 # tr: Nghe thử âm thanh
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Khung hình mỗi giây
 t-05da61e8 = Khung hình mỗi giây
 
+# pt: Qualidade dos prontos
+# tr: Chất lượng các bản đã sẵn sàng
+t-72eb2e1c = Chất lượng các bản đã sẵn sàng
+
+# pt: Qualidade e capa
+# tr: Chất lượng và ảnh bìa
+t-e75af6bd = Chất lượng và ảnh bìa
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Mức độ ứng dụng ghi nhật ký để tìm lỗi. Có hiệu lực ở lần mở tiếp theo
 t-d88da3e8 = Mức độ ứng dụng ghi nhật ký để tìm lỗi. Có hiệu lực ở lần mở tiếp theo
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING trong FLAC và Ogg, POPM trong MP3 và WAV. Âm thanh không
 # pt: Recebidos
 # tr: Nhận về
 t-f26f4d79 = Nhận về
+
+# pt: Recomprimir o que já tem perdas
+# tr: Nén lại các tệp đã nén mất dữ liệu
+t-f5d89fdf = Nén lại các tệp đã nén mất dữ liệu
 
 # pt: Registro
 # tr: Nhật ký
@@ -6941,6 +7021,14 @@ t-c68b6abe = Đầu ra hiện tại
 # tr: Đầu ra đã chọn (hiện đang tắt)
 t-356e2f5f = Đầu ra đã chọn (hiện đang tắt)
 
+# pt: Saída {n}
+# tr: Đầu ra {n}
+t-c20f0b12 = Đầu ra { $n }
+
+# pt: Saídas extras
+# tr: Đầu ra phụ
+t-91c84352 = Đầu ra phụ
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Giữ album đáng ngờ lại cho đến khi bạn quyết định
 t-e5f070e5 = Giữ album đáng ngờ lại cho đến khi bạn quyết định
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Chưa có địa chỉ cập nhật
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Không có khoảng ngắt khi tần số lấy mẫu thay đổi; những bài đó không còn là bit-perfect
 t-bcf5fdfa = Không có khoảng ngắt khi tần số lấy mẫu thay đổi; những bài đó không còn là bit-perfect
+
+# pt: Sem perdas
+# tr: Không mất dữ liệu
+t-78412809 = Không mất dữ liệu
 
 # pt: Sempre por cima
 # tr: Luôn ở trên cùng
@@ -7045,6 +7137,10 @@ t-c54be087 = Hãy thử từ khác: giao diện, thư mục, bộ cân bằng â
 # tr: Xóa khỏi bộ sưu tập
 t-a9869760 = Xóa khỏi bộ sưu tập
 
+# pt: Tirar esta saída
+# tr: Xóa đầu ra này
+t-f90a44d9 = Xóa đầu ra này
+
 # pt: Travar a posição
 # tr: Khóa vị trí
 t-eda01912 = Khóa vị trí
@@ -7060,6 +7156,10 @@ t-955dffb5 = Thay chuyển động bằng các hiệu ứng chuyển ngắn. The
 # pt: Trocar
 # tr: Đổi
 t-028d417a = Đổi
+
+# pt: Trocar a pasta
+# tr: Đổi thư mục
+t-a02ffebe = Đổi thư mục
 
 # pt: Trocar os apps
 # tr: Chuyển đổi ứng dụng
@@ -7093,6 +7193,10 @@ t-e791dd9d = Một mục cạnh mỗi bài hát
 # tr: Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
 t-b8a34cfe = Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+t-8f3617d9 = Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Một thư mục thể loại trước thư mục nghệ sĩ
 t-6f3d6a0a = Một thư mục thể loại trước thư mục nghệ sĩ
@@ -7104,6 +7208,10 @@ t-dac4143e = Dùng thẻ ReplayGain để phát mọi thứ ở cùng âm lượ
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Dùng Ctrl, Alt hoặc Win cùng với một phím. Esc để hủy.
 t-53995d09 = Dùng Ctrl, Alt hoặc Win cùng với một phím. Esc để hủy.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 và V2: bitrate biến đổi (V0 là tốt nhất); mặc định {q}
+t-593040fc = V0 và V2: bitrate biến đổi (V0 là tốt nhất); mặc định { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Bản lossless của các FLAC giả ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } biểu tượng
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Ứng dụng đang dùng giao diện mặc định cho đến khi bạn sửa
 t-27e9e1a9 = { $e }. Ứng dụng đang dùng giao diện mặc định cho đến khi bạn sửa
+
+# pt: {p} · desligada
+# tr: {p} · tắt
+t-8c40c430 = { $p } · tắt
 
 # pt: {sub} · não escolhida
 # tr: {sub} · chưa chọn

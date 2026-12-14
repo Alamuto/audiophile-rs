@@ -3,6 +3,8 @@ package app.audiophile.ui
 import app.audiophile.trf
 import app.audiophile.mensagemRemota
 import app.audiophile.tr
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,6 +48,30 @@ import org.json.JSONArray
 import org.json.JSONObject
 import uniffi.audiophile_nucleo.estados
 
+/** Como ordenar as fontes encontradas (o PC manda do melhor para o pior pela nota dele). */
+private enum class OrdemFontes(val rotulo: () -> String) {
+    Nota({ tr("Melhor nota") }),
+    Qualidade({ tr("Qualidade") }),
+    Rapidez({ tr("Mais rápida") }),
+    Completa({ tr("Mais faixas") }),
+    Tamanho({ tr("Menor") }),
+}
+
+private fun ordenar(c: List<JSONObject>, o: OrdemFontes): List<JSONObject> =
+    when (o) {
+        OrdemFontes.Nota -> c
+        OrdemFontes.Qualidade -> c.sortedWith(compareByDescending<JSONObject> { it.optInt("bits") }.thenByDescending { it.optInt("taxa") }.thenByDescending { it.optDouble("nota", 0.0) })
+        // vaga livre primeiro, depois a menor fila, depois a maior velocidade
+        OrdemFontes.Rapidez ->
+            c.sortedWith(
+                compareByDescending<JSONObject> { it.optJSONObject("fonte")?.optBoolean("vaga_livre") == true }
+                    .thenBy { it.optJSONObject("fonte")?.optInt("fila") ?: Int.MAX_VALUE }
+                    .thenByDescending { it.optJSONObject("fonte")?.optDouble("velocidade", 0.0) ?: 0.0 },
+            )
+        OrdemFontes.Completa -> c.sortedWith(compareByDescending<JSONObject> { it.optInt("faixas") }.thenByDescending { it.optDouble("nota", 0.0) })
+        OrdemFontes.Tamanho -> c.sortedBy { it.optDouble("tamanho_mb", 0.0) }
+    }
+
 private val finais = setOf("pronto", "concluido", "no_celular", "cancelado", "erro", "sem_resultado", "na_wishlist")
 
 /**
@@ -57,6 +83,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
     val pc = estado.pc
     var p by remember { mutableStateOf<JSONObject?>(pc.pedidos.firstOrNull { it.optString("id") == id }) }
     var erro by remember { mutableStateOf<String?>(null) }
+    var ordem by remember { mutableStateOf(OrdemFontes.Nota) }
     LaunchedEffect(id) {
         while (true) {
             val r = runCatching { pc.busca(id) }
@@ -73,7 +100,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
     val est = x?.optString("state") ?: ""
     val tom = remember(est) { runCatching { estados().firstOrNull { it.nome == est }?.tom }.getOrNull() }
     val cor = corDoTom(tom)
-    val candidatos = x?.optJSONArray("candidates")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList()
+    val candidatos = ordenar(x?.optJSONArray("candidates")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList(), ordem)
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
@@ -137,6 +164,14 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                     Tokens.tipoTitle2,
                     modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x2, bottom = Tokens.x2),
                 )
+            }
+            item(key = "cand-ordem") {
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Tokens.x4, vertical = Tokens.x1),
+                    horizontalArrangement = Arrangement.spacedBy(Tokens.x2),
+                ) {
+                    OrdemFontes.entries.forEach { o -> Chip(o.rotulo(), o == ordem) { ordem = o } }
+                }
             }
             items(candidatos, key = { "c" + it.optString("id") }) { k -> Candidato(k, est == "escolhendo" || est == "buscando") { pc.escolher(id, k.optString("id")) } }
         } else if (est == "buscando") {

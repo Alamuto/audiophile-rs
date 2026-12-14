@@ -160,7 +160,19 @@ pub enum AcaoEsteira {
     AbrirPasta(PathBuf),
     /// Configurações: escolhe a pasta (0 coleção, 1 recebidos, 2 prontos).
     EscolherPasta(u8),
-    TaxaOpus(&'static str),
+    /// Formato dos prontos (`opus`, `mp3`, `m4a`).
+    FormatoProntos(&'static str),
+    /// Saídas extras: acrescentar (escolhe a pasta), tirar, formato, ligar/desligar, trocar a pasta.
+    AdicionarSaida,
+    RemoverSaida(usize),
+    FormatoSaida(usize, &'static str),
+    /// Qualidade dos prontos (`V0`, `320k`...; no Opus, a taxa) e de uma saída extra.
+    QualidadeProntos(&'static str),
+    QualidadeSaida(usize, &'static str),
+    /// Capa embutida de uma saída extra (0 = original).
+    CapaSaida(usize, u32),
+    LigarSaida(usize),
+    PastaSaida(usize),
     CapaMax(u32),
     WishlistHoras(u32),
     /// Roda um perfil de conversão salvo (`audiophile converter --profile NOME`).
@@ -386,9 +398,105 @@ impl Casca {
                 })
                 .detach();
             }
-            AcaoEsteira::TaxaOpus(t) => {
-                let r = self.motor.mudar_config(|c| c.esteira.taxa_opus = (*t).to_owned());
+            AcaoEsteira::FormatoProntos(f) => {
+                let r = self.motor.mudar_config(|c| {
+                    if c.esteira.formato_prontos != *f {
+                        // a qualidade de um formato não serve ao outro: volta à padrão
+                        c.esteira.qualidade_prontos.clear();
+                    }
+                    c.esteira.formato_prontos = (*f).to_owned();
+                });
                 self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::RemoverSaida(i) => {
+                let i = *i;
+                let r = self.motor.mudar_config(|c| {
+                    if i < c.esteira.saidas_extras.len() {
+                        c.esteira.saidas_extras.remove(i);
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::FormatoSaida(i, f) => {
+                let (i, f) = (*i, *f);
+                let r = self.motor.mudar_config(|c| {
+                    if let Some(s) = c.esteira.saidas_extras.get_mut(i)
+                        && s.formato != f
+                    {
+                        s.formato = f.to_owned();
+                        s.qualidade.clear();
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::QualidadeProntos(q) => {
+                let r = self.motor.mudar_config(|c| {
+                    if c.esteira.formato_prontos.is_empty() || c.esteira.formato_prontos == "opus" {
+                        c.esteira.taxa_opus = (*q).to_owned();
+                    } else {
+                        c.esteira.qualidade_prontos = (*q).to_owned();
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::QualidadeSaida(i, q) => {
+                let (i, q) = (*i, *q);
+                let r = self.motor.mudar_config(|c| {
+                    if let Some(s) = c.esteira.saidas_extras.get_mut(i) {
+                        s.qualidade = q.to_owned();
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::CapaSaida(i, n) => {
+                let (i, n) = (*i, *n);
+                let r = self.motor.mudar_config(|c| {
+                    if let Some(s) = c.esteira.saidas_extras.get_mut(i) {
+                        s.capa_max = n;
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::LigarSaida(i) => {
+                let i = *i;
+                let r = self.motor.mudar_config(|c| {
+                    if let Some(s) = c.esteira.saidas_extras.get_mut(i) {
+                        s.ligada = !s.ligada;
+                    }
+                });
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+            }
+            AcaoEsteira::AdicionarSaida | AcaoEsteira::PastaSaida(_) => {
+                let qual = match a {
+                    AcaoEsteira::PastaSaida(i) => Some(*i),
+                    _ => None,
+                };
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: false,
+                    directories: true,
+                    multiple: false,
+                    prompt: Some(tr!("Pasta da saída extra (ex.: o arquivo em MP3)").into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let Ok(Ok(Some(pastas))) = rx.await else { return };
+                    let Some(pasta) = pastas.into_iter().next() else { return };
+                    let _ = this.update(cx, |me, cx| {
+                        let r = me.motor.mudar_config(|c| match qual {
+                            Some(i) => {
+                                if let Some(s) = c.esteira.saidas_extras.get_mut(i) {
+                                    s.pasta = pasta;
+                                }
+                            }
+                            None => c.esteira.saidas_extras.push(engine::config::SaidaExtraCfg {
+                                pasta,
+                                ..Default::default()
+                            }),
+                        });
+                        me.esteira_aplicar(r.map_err(|e| e.to_string()));
+                        cx.notify();
+                    });
+                })
+                .detach();
             }
             AcaoEsteira::CapaMax(n) => {
                 let r = self.motor.mudar_config(|c| c.esteira.capa_max = *n);

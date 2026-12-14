@@ -848,6 +848,10 @@ t-ecc68ba3 = Voltar a ler tudo
 # tr: Voltar a ler tudo?
 t-588dc694 = Voltar a ler tudo?
 
+# pt: Leva a música na próxima sincronização
+# tr: Leva a música na próxima sincronização
+t-17961805 = Leva a música na próxima sincronização
+
 # pt: Licenças
 # tr: Licenças
 t-52bb8c96 = Licenças
@@ -872,9 +876,17 @@ t-c98a7387 = Menos movimento
 # tr: Música nova ou eliminada entra na coleção automaticamente
 t-ca8780e3 = Música nova ou eliminada entra na coleção automaticamente
 
+# pt: Música que vem do PC
+# tr: Música vinda do PC
+t-a5ec3b8a = Música vinda do PC
+
 # pt: Na ordem do disco
 # tr: Pela ordem do disco
 t-f395e454 = Pela ordem do disco
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: Na pasta privada da app, que o Android esconde das outras apps. Toque para permitir o acesso aos ficheiros e ela passa para Music/Audiophile.
+t-da5c1ee0 = Na pasta privada da app, que o Android esconde das outras apps. Toque para permitir o acesso aos ficheiros e ela passa para Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Na sincronização, as daqui vão para o PC e o que tocou no PC entra nestas
@@ -1484,6 +1496,10 @@ t-e1a91355 = Anterior no PC
 # tr: Artista e álbum (ou faixa)
 t-29162074 = Artista e álbum (ou faixa)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Baixar o volume do PC
 t-04d71df1 = Baixar o volume do PC
@@ -1499,6 +1515,10 @@ t-3153308c = Com o Audiophile no PC, pode pedir álbuns a partir daqui (ele proc
 # pt: Discografia
 # tr: Discografia
 t-539b4ff1 = Discografia
+
+# pt: Em andamento
+# tr: Em curso
+t-a777dfd6 = Em curso
 
 # pt: Escolher fonte
 # tr: Escolher fonte
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Ligue o telemóvel ao seu PC
 # pt: Link do PC
 # tr: Link do PC
 t-82f0b24f = Link do PC
+
+# pt: Mexidos por último
+# tr: Atualizados por último
+t-4d22fb77 = Atualizados por último
 
 # pt: Nada tocando no PC agora
 # tr: Nada em reprodução no PC neste momento
@@ -1711,6 +1735,18 @@ t-a63daac7 = A ler o pedido no PC…
 # pt: Lista de desejos
 # tr: Lista de desejos
 t-ef8eb6d6 = Lista de desejos
+
+# pt: Mais faixas
+# tr: Mais faixas
+t-fd748981 = Mais faixas
+
+# pt: Mais rápida
+# tr: Mais rápida
+t-b9228f8d = Mais rápida
+
+# pt: Melhor nota
+# tr: Melhor nota
+t-9ff44e2e = Melhor nota
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Na lista de desejos: o PC tenta de vez em quando
@@ -4396,6 +4432,10 @@ t-c467f777 = Não foi possível guardar a configuração: { $e }
 # tr: O perfil “{nome}” não foi executado: {e}
 t-0212dc0f = O perfil “{ $nome }” não foi executado: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Pasta da saída extra (ex.: os ficheiros MP3)
+t-9e2431ec = Pasta da saída extra (ex.: os ficheiros MP3)
+
 # pt: Pasta de recebidos
 # tr: Pasta de recebidos
 t-541e1169 = Pasta de recebidos
@@ -5901,6 +5941,10 @@ t-1894f084 = Acender palavra a palavra
 # tr: Acompanhar as pastas
 t-b64083fb = Acompanhar as pastas
 
+# pt: Acrescentar uma saída
+# tr: Acrescentar uma saída
+t-43480438 = Acrescentar uma saída
+
 # pt: Adicionar
 # tr: Adicionar
 t-b04d86b5 = Adicionar
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Capa das playlists
 # tr: Capa incorporada
 t-ebb7aac1 = Capa incorporada
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: A capa original guarda a imagem inteira, bom para arquivar
+t-0b8f289b = A capa original guarda a imagem inteira, bom para arquivar
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Capa pequena, nome e controlos lado a lado
 t-f6739841 = Capa pequena, nome e controlos lado a lado
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Anular o último
 # tr: Desativado, só os dispositivos já emparelhados se ligam
 t-1744711a = Desativado, só os dispositivos já emparelhados se ligam
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Desligado: um MP3 (por vezes a melhor edição encontrada) vai tal como está, sem perder mais qualidade
+t-51f14abd = Desligado: um MP3 (por vezes a melhor edição encontrada) vai tal como está, sem perder mais qualidade
+
+# pt: Desligar esta saída
+# tr: Desligar esta saída
+t-8f277000 = Desligar esta saída
+
 # pt: Destaque
 # tr: Destaque
 t-ba5ed679 = Destaque
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Filtro
 # tr: Filtro {n}
 t-166c3c27 = Filtro { $n }
 
+# pt: Formato dos prontos
+# tr: Formato dos prontos
+t-e525cf36 = Formato dos prontos
+
 # pt: Fotos e resumos dos artistas
 # tr: Fotografias e biografias dos artistas
 t-13d826c2 = Fotografias e biografias dos artistas
@@ -6464,6 +6524,10 @@ t-c6530741 = Ativada, mas falta a coleção
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Ativada, mas não arrancou (veja o registo)
 t-051d5c16 = Ativada, mas não arrancou (veja o registo)
+
+# pt: Ligar esta saída
+# tr: Ligar esta saída
+t-e43dc292 = Ligar esta saída
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Linha cronológica e volume mais altos, mais fáceis de agarrar com o rato
@@ -6693,6 +6757,10 @@ t-2d5a2469 = O que fazer com eles
 # tr: O que forma um álbum
 t-8642aa40 = O que forma um álbum
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: O que vai para o telemóvel; o Opus é o mais pequeno com a mesma qualidade
+t-9dd503a4 = O que vai para o telemóvel; o Opus é o mais pequeno com a mesma qualidade
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: O que ouve aqui, para o telemóvel somar
 t-01bea01a = O que ouve aqui, para o telemóvel somar
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Onde o som é reproduzido
 # tr: Opacidade
 t-2f40c651 = Opacidade
 
-# pt: Opus para o celular
-# tr: Opus para o telemóvel
-t-374c65af = Opus para o telemóvel
-
 # pt: Organizar arquivos
 # tr: Organizar ficheiros
 t-080848de = Organizar ficheiros
@@ -6744,6 +6808,10 @@ t-080848de = Organizar ficheiros
 # pt: Organizar e converter
 # tr: Organizar e converter
 t-361b9cad = Organizar e converter
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
 
 # pt: Ouvir os sons
 # tr: Ouvir os sons
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Fotogramas por segundo
 t-05da61e8 = Fotogramas por segundo
 
+# pt: Qualidade dos prontos
+# tr: Qualidade dos prontos
+t-72eb2e1c = Qualidade dos prontos
+
+# pt: Qualidade e capa
+# tr: Qualidade e capa
+t-e75af6bd = Qualidade e capa
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Quanto a app regista para encontrar defeitos. Aplica-se da próxima vez que abrir
 t-d88da3e8 = Quanto a app regista para encontrar defeitos. Aplica-se da próxima vez que abrir
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; a ba
 # pt: Recebidos
 # tr: Recebidos
 t-f26f4d79 = Recebidos
+
+# pt: Recomprimir o que já tem perdas
+# tr: Recomprimir o que já tem perdas
+t-f5d89fdf = Recomprimir o que já tem perdas
 
 # pt: Registro
 # tr: Registo
@@ -6941,6 +7021,14 @@ t-c68b6abe = Saída agora
 # tr: Saída escolhida (desativada agora)
 t-356e2f5f = Saída escolhida (desativada agora)
 
+# pt: Saída {n}
+# tr: Saída {n}
+t-c20f0b12 = Saída { $n }
+
+# pt: Saídas extras
+# tr: Saídas extras
+t-91c84352 = Saídas extras
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Retém o álbum suspeito até decidir
 t-e5f070e5 = Retém o álbum suspeito até decidir
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Sem endereço de atualizações
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 t-bcf5fdfa = Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
+
+# pt: Sem perdas
+# tr: Sem perdas
+t-78412809 = Sem perdas
 
 # pt: Sempre por cima
 # tr: Sempre à frente
@@ -7045,6 +7137,10 @@ t-c54be087 = Experimente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Remover da coleção
 t-a9869760 = Remover da coleção
 
+# pt: Tirar esta saída
+# tr: Tirar esta saída
+t-f90a44d9 = Tirar esta saída
+
 # pt: Travar a posição
 # tr: Fixar a posição
 t-eda01912 = Fixar a posição
@@ -7060,6 +7156,10 @@ t-955dffb5 = Troca deslocamentos por transições curtas. Segue o Windows até a
 # pt: Trocar
 # tr: Mudar
 t-028d417a = Mudar
+
+# pt: Trocar a pasta
+# tr: Trocar a pasta
+t-a02ffebe = Trocar a pasta
 
 # pt: Trocar os apps
 # tr: Trocar as apps
@@ -7093,6 +7193,10 @@ t-e791dd9d = Uma junto a cada faixa
 # tr: Uma faixa esbate-se enquanto a seguinte entra. Desativado: sem qualquer intervalo
 t-b8a34cfe = Uma faixa esbate-se enquanto a seguinte entra. Desativado: sem qualquer intervalo
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
+t-8f3617d9 = Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Uma pasta de género antes do artista
 t-6f3d6a0a = Uma pasta de género antes do artista
@@ -7104,6 +7208,10 @@ t-dac4143e = Usa as etiquetas de ReplayGain para reproduzir tudo ao mesmo volume
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Use Ctrl, Alt ou Win juntamente com uma tecla. Esc cancela.
 t-53995d09 = Use Ctrl, Alt ou Win juntamente com uma tecla. Esc cancela.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+t-593040fc = V0 e V2: taxa variável (V0 a melhor); padrão { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Versão sem perdas dos FLAC falsos ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } ícones
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. A app está a usar o tema predefinido até corrigir
 t-27e9e1a9 = { $e }. A app está a usar o tema predefinido até corrigir
+
+# pt: {p} · desligada
+# tr: {p} · desligada
+t-8c40c430 = { $p } · desligada
 
 # pt: {sub} · não escolhida
 # tr: {sub} · não escolhida

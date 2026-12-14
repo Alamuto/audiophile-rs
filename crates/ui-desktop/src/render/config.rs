@@ -779,6 +779,42 @@ impl Casca {
         div().flex().flex_col().gap(px(12.0)).child(grafico).child(editor)
     }
 
+    /// Segmentos de qualidade do formato (`V2 V0 256k 320k`...); sem opções (FLAC), um texto "sem perdas".
+    fn seg_qualidade(
+        &mut self,
+        id: &'static str,
+        formato: &str,
+        atual: &str,
+        acao: impl Fn(&'static str) -> Acao,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        use core_pipeline::conversao::formatos;
+        let ops = formatos::qualidades(formato);
+        if ops.is_empty() {
+            return tipo(div(), t().tipo.callout)
+                .text_color(v.fraco())
+                .child(tr!("Sem perdas"))
+                .into_any_element();
+        }
+        let atual = if atual.trim().is_empty() {
+            formatos::qualidade_padrao(formato)
+        } else {
+            atual
+        };
+        let i = ops
+            .iter()
+            .position(|q| q.eq_ignore_ascii_case(atual))
+            .unwrap_or_else(|| {
+                ops.iter()
+                    .position(|q| *q == formatos::qualidade_padrao(formato))
+                    .unwrap_or(0)
+            });
+        let rotulos: Vec<(&'static str, &'static str)> = ops.iter().map(|q| ("", *q)).collect();
+        self.segmentos(id, &rotulos, i, 52.0, ops.iter().map(|q| acao(q)).collect(), v, cx)
+            .into_any_element()
+    }
+
     /// Escolha entre poucas opções, com o indicador deslizando em mola.
     #[allow(
         clippy::too_many_arguments,
@@ -3368,19 +3404,25 @@ impl Casca {
                 cx,
             ),
         ];
-        let taxas = ["128k", "160k", "192k", "256k"];
-        let i_taxa = taxas.iter().position(|x| *x == cfg.taxa_opus).unwrap_or(1);
-        let seg_taxa = self
-            .segmentos(
-                "est_taxa",
-                &[("", "128"), ("", "160"), ("", "192"), ("", "256")],
-                i_taxa,
-                64.0,
-                taxas.iter().map(|x| ee(AcaoEsteira::TaxaOpus(x))).collect(),
-                v,
-                cx,
-            )
-            .into_any_element();
+        use core_pipeline::conversao::formatos;
+        let fmt_p = if cfg.formato_prontos.is_empty() {
+            "opus"
+        } else {
+            cfg.formato_prontos.as_str()
+        };
+        let q_atual = if fmt_p == "opus" {
+            cfg.taxa_opus.as_str()
+        } else {
+            cfg.qualidade_prontos.as_str()
+        };
+        let seg_taxa = self.seg_qualidade(
+            "est_taxa",
+            fmt_p,
+            q_atual,
+            |q| Acao::Esteira(AcaoEsteira::QualidadeProntos(q)),
+            v,
+            cx,
+        );
         let capas = [500u32, 600, 800, 1000];
         let i_capa = capas.iter().position(|x| *x == cfg.capa_max).unwrap_or(1);
         let seg_capa = self
@@ -3394,7 +3436,40 @@ impl Casca {
                 cx,
             )
             .into_any_element();
+        // o formato dos prontos (o que vai ao celular)
+        let formatos_p = ["opus", "mp3", "m4a"];
+        let i_fmt = formatos_p.iter().position(|x| *x == cfg.formato_prontos).unwrap_or(0);
+        let seg_fmt = self
+            .segmentos(
+                "est_fmt",
+                &[("", "Opus"), ("", "MP3"), ("", "AAC")],
+                i_fmt,
+                64.0,
+                formatos_p.iter().map(|x| ee(AcaoEsteira::FormatoProntos(x))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
         let converter = vec![
+            self.linha_cfg(
+                "cfg_est_fmt",
+                "file-music",
+                tr!("Formato dos prontos"),
+                tr!("O que vai para o celular; o Opus é o menor com a mesma qualidade"),
+                Some(seg_fmt),
+                None,
+                v,
+                cx,
+            ),
+            self.op_cfg(
+                "cfg_est_recomp",
+                "refresh-cw",
+                tr!("Recomprimir o que já tem perdas"),
+                tr!("Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade"),
+                Chave::Esteira("recomprimir_com_perdas"),
+                v,
+                cx,
+            ),
             self.op_cfg(
                 "cfg_est_org",
                 "folder-open",
@@ -3416,8 +3491,15 @@ impl Casca {
             self.linha_cfg(
                 "cfg_est_taxa",
                 "audio-lines",
-                tr!("Opus para o celular"),
-                tr!("kbps por canal par; 160 é transparente para quase todos"),
+                tr!("Qualidade dos prontos"),
+                &if fmt_p == "opus" {
+                    tr!("kbps por canal par; 160 é transparente para quase todos").to_string()
+                } else {
+                    trf!(
+                        "V0 e V2: taxa variável (V0 a melhor); padrão {q}",
+                        q = formatos::qualidade_padrao(fmt_p)
+                    )
+                },
                 Some(seg_taxa),
                 None,
                 v,
@@ -3633,6 +3715,189 @@ impl Casca {
                 cx,
             ));
         }
+        // saídas extras: cada pedido convertido também vai para elas (um arquivo em MP3, por exemplo)
+        type Ids = (
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+            &'static str,
+        );
+        const IDS_SAIDA: [Ids; 4] = [
+            (
+                "cfg_saida_0",
+                "seg_saida_0",
+                "liga_saida_0",
+                "tira_saida_0",
+                "pasta_saida_0",
+                "q_saida_0",
+                "capa_saida_0",
+                "cfg_saida_q_0",
+            ),
+            (
+                "cfg_saida_1",
+                "seg_saida_1",
+                "liga_saida_1",
+                "tira_saida_1",
+                "pasta_saida_1",
+                "q_saida_1",
+                "capa_saida_1",
+                "cfg_saida_q_1",
+            ),
+            (
+                "cfg_saida_2",
+                "seg_saida_2",
+                "liga_saida_2",
+                "tira_saida_2",
+                "pasta_saida_2",
+                "q_saida_2",
+                "capa_saida_2",
+                "cfg_saida_q_2",
+            ),
+            (
+                "cfg_saida_3",
+                "seg_saida_3",
+                "liga_saida_3",
+                "tira_saida_3",
+                "pasta_saida_3",
+                "q_saida_3",
+                "capa_saida_3",
+                "cfg_saida_q_3",
+            ),
+        ];
+        let formatos_s = ["mp3", "opus", "m4a", "flac"];
+        let mut saidas = Vec::new();
+        for (i, s) in cfg.saidas_extras.iter().take(IDS_SAIDA.len()).enumerate() {
+            let (id, id_seg, id_liga, id_tira, id_pasta, id_q, id_capa, id_linha_q) = IDS_SAIDA[i];
+            let trocar_pasta = self.botao_icone(
+                id_pasta,
+                "folder-open",
+                14.0,
+                false,
+                tr!("Trocar a pasta"),
+                v,
+                cx,
+                ee(AcaoEsteira::PastaSaida(i)),
+            );
+            let i_f = formatos_s.iter().position(|x| *x == s.formato).unwrap_or(0);
+            let seg = self
+                .segmentos(
+                    id_seg,
+                    &[("", "MP3"), ("", "Opus"), ("", "AAC"), ("", "FLAC")],
+                    i_f,
+                    56.0,
+                    formatos_s.iter().map(|x| ee(AcaoEsteira::FormatoSaida(i, x))).collect(),
+                    v,
+                    cx,
+                )
+                .into_any_element();
+            let liga = self.botao_icone(
+                id_liga,
+                if s.ligada { "circle-check" } else { "circle" },
+                14.0,
+                s.ligada,
+                if s.ligada {
+                    tr!("Desligar esta saída")
+                } else {
+                    tr!("Ligar esta saída")
+                },
+                v,
+                cx,
+                ee(AcaoEsteira::LigarSaida(i)),
+            );
+            let tirar = self.botao_icone(
+                id_tira,
+                "trash-2",
+                14.0,
+                false,
+                tr!("Tirar esta saída"),
+                v,
+                cx,
+                ee(AcaoEsteira::RemoverSaida(i)),
+            );
+            let controles = div()
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .child(seg)
+                .child(trocar_pasta)
+                .child(liga)
+                .child(tirar)
+                .into_any_element();
+            let sub = if s.ligada {
+                s.pasta.display().to_string()
+            } else {
+                trf!("{p} · desligada", p = s.pasta.display().to_string())
+            };
+            let linha_saida = self.linha_cfg(
+                id,
+                "folder",
+                &trf!("Saída {n}", n = i + 1),
+                &sub,
+                Some(controles),
+                None,
+                v,
+                cx,
+            );
+            saidas.push(linha_saida);
+            // qualidade e capa da saída
+            let seg_q = self.seg_qualidade(
+                id_q,
+                &s.formato,
+                &s.qualidade,
+                move |q| ee(AcaoEsteira::QualidadeSaida(i, q)),
+                v,
+                cx,
+            );
+            let capas_s = [0u32, 600, 1000];
+            let i_c = capas_s.iter().position(|c| *c == s.capa_max).unwrap_or(0);
+            let seg_c = self
+                .segmentos(
+                    id_capa,
+                    &[("", tr!("Original")), ("", "600"), ("", "1000")],
+                    i_c,
+                    64.0,
+                    capas_s.iter().map(|c| ee(AcaoEsteira::CapaSaida(i, *c))).collect(),
+                    v,
+                    cx,
+                )
+                .into_any_element();
+            saidas.push(
+                self.linha_cfg(
+                    id_linha_q,
+                    "audio-lines",
+                    tr!("Qualidade e capa"),
+                    tr!("Capa original guarda a imagem inteira, bom para arquivar"),
+                    Some(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .child(seg_q)
+                            .child(seg_c)
+                            .into_any_element(),
+                    ),
+                    None,
+                    v,
+                    cx,
+                ),
+            );
+        }
+        if cfg.saidas_extras.len() < IDS_SAIDA.len() {
+            saidas.push(self.linha_cfg(
+                "cfg_saida_mais",
+                "folder-plus",
+                tr!("Acrescentar uma saída"),
+                tr!("Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)"),
+                None,
+                Some(ee(AcaoEsteira::AdicionarSaida)),
+                v,
+                cx,
+            ));
+        }
         vec![
             Bloco {
                 titulo: tr!("Esteira"),
@@ -3645,6 +3910,10 @@ impl Casca {
             Bloco {
                 titulo: tr!("Organizar e converter"),
                 linhas: converter,
+            },
+            Bloco {
+                titulo: tr!("Saídas extras"),
+                linhas: saidas,
             },
             Bloco {
                 titulo: tr!("Metadados"),

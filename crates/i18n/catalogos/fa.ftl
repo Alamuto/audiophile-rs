@@ -848,6 +848,10 @@ t-ecc68ba3 = بررسی دوباره همه چیز
 # tr: همه چیز دوباره بررسی شود؟
 t-588dc694 = همه چیز دوباره بررسی شود؟
 
+# pt: Leva a música na próxima sincronização
+# tr: موسیقی در همگام‌سازی بعدی منتقل می‌شود
+t-17961805 = موسیقی در همگام‌سازی بعدی منتقل می‌شود
+
 # pt: Licenças
 # tr: مجوزها
 t-52bb8c96 = مجوزها
@@ -872,9 +876,17 @@ t-c98a7387 = حرکت کمتر
 # tr: موسیقی جدید یا حذف‌شده خودکار به مجموعه اضافه یا از آن کم می‌شود
 t-ca8780e3 = موسیقی جدید یا حذف‌شده خودکار به مجموعه اضافه یا از آن کم می‌شود
 
+# pt: Música que vem do PC
+# tr: موسیقی از رایانه
+t-a5ec3b8a = موسیقی از رایانه
+
 # pt: Na ordem do disco
 # tr: به ترتیب دیسک
 t-f395e454 = به ترتیب دیسک
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: در پوشهٔ خصوصی برنامه که Android آن را از برنامه‌های دیگر پنهان می‌کند. برای اجازهٔ دسترسی به فایل‌ها ضربه بزنید تا به Music/Audiophile برود.
+t-da5c1ee0 = در پوشهٔ خصوصی برنامه که Android آن را از برنامه‌های دیگر پنهان می‌کند. برای اجازهٔ دسترسی به فایل‌ها ضربه بزنید تا به Music/Audiophile برود.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: در همگام‌سازی، آمار اینجا به رایانه می‌رود و آنچه در رایانه پخش شده به اینجا اضافه می‌شود
@@ -1484,6 +1496,10 @@ t-e1a91355 = قبلی روی کامپیوتر
 # tr: هنرمند و آلبوم (یا آهنگ)
 t-29162074 = هنرمند و آلبوم (یا آهنگ)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: کم کردن صدای کامپیوتر
 t-04d71df1 = کم کردن صدای کامپیوتر
@@ -1499,6 +1515,10 @@ t-3153308c = با Audiophile روی کامپیوتر، از همین‌جا آل
 # pt: Discografia
 # tr: دیسکوگرافی
 t-539b4ff1 = دیسکوگرافی
+
+# pt: Em andamento
+# tr: در حال انجام
+t-a777dfd6 = در حال انجام
 
 # pt: Escolher fonte
 # tr: انتخاب منبع
@@ -1519,6 +1539,10 @@ t-ef5dd88e = گوشی را به کامپیوتر وصل کنید
 # pt: Link do PC
 # tr: پیوند کامپیوتر
 t-82f0b24f = پیوند کامپیوتر
+
+# pt: Mexidos por último
+# tr: آخرین تغییر
+t-4d22fb77 = آخرین تغییر
 
 # pt: Nada tocando no PC agora
 # tr: اکنون چیزی روی کامپیوتر پخش نمی‌شود
@@ -1711,6 +1735,18 @@ t-a63daac7 = در حال خواندن درخواست روی کامپیوتر…
 # pt: Lista de desejos
 # tr: فهرست آرزوها
 t-ef8eb6d6 = فهرست آرزوها
+
+# pt: Mais faixas
+# tr: بیشترین آهنگ
+t-fd748981 = بیشترین آهنگ
+
+# pt: Mais rápida
+# tr: سریع‌ترین
+t-b9228f8d = سریع‌ترین
+
+# pt: Melhor nota
+# tr: بهترین امتیاز
+t-9ff44e2e = بهترین امتیاز
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: در فهرست آرزوها: کامپیوتر هر از گاهی تلاش می‌کند
@@ -4396,6 +4432,10 @@ t-c467f777 = تنظیمات ذخیره نشد: { $e }
 # tr: پروفایل «{nome}» اجرا نشد: {e}
 t-0212dc0f = پروفایل «{ $nome }» اجرا نشد: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: پوشهٔ خروجی اضافی (مثلاً فایل MP3)
+t-9e2431ec = پوشهٔ خروجی اضافی (مثلاً فایل MP3)
+
 # pt: Pasta de recebidos
 # tr: پوشه دریافتی‌ها
 t-541e1169 = پوشه دریافتی‌ها
@@ -5901,6 +5941,10 @@ t-1894f084 = روشن شدن کلمه به کلمه
 # tr: زیر نظر داشتن پوشه‌ها
 t-b64083fb = زیر نظر داشتن پوشه‌ها
 
+# pt: Acrescentar uma saída
+# tr: افزودن یک خروجی
+t-43480438 = افزودن یک خروجی
+
 # pt: Adicionar
 # tr: افزودن
 t-b04d86b5 = افزودن
@@ -6085,6 +6129,10 @@ t-8e36cd95 = کاور لیست‌های پخش
 # tr: کاور جاسازی‌شده
 t-ebb7aac1 = کاور جاسازی‌شده
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
+t-0b8f289b = اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: کاور کوچک، نام و کنترل‌ها کنار هم
 t-f6739841 = کاور کوچک، نام و کنترل‌ها کنار هم
@@ -6237,6 +6285,14 @@ t-8b59f4ba = واگرد آخرین مورد
 # tr: وقتی خاموش باشد، فقط دستگاه‌های از قبل جفت‌شده وصل می‌شوند
 t-1744711a = وقتی خاموش باشد، فقط دستگاه‌های از قبل جفت‌شده وصل می‌شوند
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: خاموش: MP3 (گاهی بهترین نسخهٔ پیداشده) همان‌طور که هست می‌رود، بدون افت کیفیت بیشتر
+t-51f14abd = خاموش: MP3 (گاهی بهترین نسخهٔ پیداشده) همان‌طور که هست می‌رود، بدون افت کیفیت بیشتر
+
+# pt: Desligar esta saída
+# tr: خاموش کردن این خروجی
+t-8f277000 = خاموش کردن این خروجی
+
 # pt: Destaque
 # tr: تأکید
 t-ba5ed679 = تأکید
@@ -6353,6 +6409,10 @@ t-f7ca18fb = فیلتر
 # tr: فیلتر {n}
 t-166c3c27 = فیلتر { $n }
 
+# pt: Formato dos prontos
+# tr: قالب فایل‌های آماده
+t-e525cf36 = قالب فایل‌های آماده
+
 # pt: Fotos e resumos dos artistas
 # tr: عکس‌ها و زندگی‌نامه هنرمندان
 t-13d826c2 = عکس‌ها و زندگی‌نامه هنرمندان
@@ -6464,6 +6524,10 @@ t-c6530741 = روشن است، اما مجموعه وجود ندارد
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: روشن است، اما شروع نشد (گزارش را ببینید)
 t-051d5c16 = روشن است، اما شروع نشد (گزارش را ببینید)
+
+# pt: Ligar esta saída
+# tr: روشن کردن این خروجی
+t-e43dc292 = روشن کردن این خروجی
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: خط زمان و صدای بلندتر که با ماوس راحت‌تر گرفته می‌شوند
@@ -6693,6 +6757,10 @@ t-2d5a2469 = با آن‌ها چه کنیم
 # tr: آنچه یک آلبوم را می‌سازد
 t-8642aa40 = آنچه یک آلبوم را می‌سازد
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: آنچه به گوشی می‌رود؛ Opus کوچک‌ترین با همان کیفیت است
+t-9dd503a4 = آنچه به گوشی می‌رود؛ Opus کوچک‌ترین با همان کیفیت است
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: آنچه اینجا گوش می‌دهید، تا گوشی جمع بزند
 t-01bea01a = آنچه اینجا گوش می‌دهید، تا گوشی جمع بزند
@@ -6733,10 +6801,6 @@ t-e804dfe4 = جایی که صدا پخش می‌شود
 # tr: شفافیت
 t-2f40c651 = شفافیت
 
-# pt: Opus para o celular
-# tr: Opus برای گوشی
-t-374c65af = Opus برای گوشی
-
 # pt: Organizar arquivos
 # tr: سازمان‌دهی فایل‌ها
 t-080848de = سازمان‌دهی فایل‌ها
@@ -6744,6 +6808,10 @@ t-080848de = سازمان‌دهی فایل‌ها
 # pt: Organizar e converter
 # tr: سازمان‌دهی و تبدیل
 t-361b9cad = سازمان‌دهی و تبدیل
+
+# pt: Original
+# tr: اصلی
+t-a2fe7692 = اصلی
 
 # pt: Ouvir os sons
 # tr: شنیدن صداها
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: فریم بر ثانیه
 t-05da61e8 = فریم بر ثانیه
 
+# pt: Qualidade dos prontos
+# tr: کیفیت فایل‌های آماده
+t-72eb2e1c = کیفیت فایل‌های آماده
+
+# pt: Qualidade e capa
+# tr: کیفیت و جلد
+t-e75af6bd = کیفیت و جلد
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: برنامه چقدر برای یافتن خطاها گزارش ثبت کند. دفعه بعد که باز شود اعمال می‌شود
 t-d88da3e8 = برنامه چقدر برای یافتن خطاها گزارش ثبت کند. دفعه بعد که باز شود اعمال می‌شود
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING در FLAC و Ogg، POPM در MP3 و WAV. صدا تغییر �
 # pt: Recebidos
 # tr: دریافتی‌ها
 t-f26f4d79 = دریافتی‌ها
+
+# pt: Recomprimir o que já tem perdas
+# tr: فشرده‌سازی مجدد آنچه از قبل افت دارد
+t-f5d89fdf = فشرده‌سازی مجدد آنچه از قبل افت دارد
 
 # pt: Registro
 # tr: گزارش
@@ -6941,6 +7021,14 @@ t-c68b6abe = خروجی اکنون
 # tr: خروجی انتخاب‌شده (اکنون خاموش)
 t-356e2f5f = خروجی انتخاب‌شده (اکنون خاموش)
 
+# pt: Saída {n}
+# tr: خروجی {n}
+t-c20f0b12 = خروجی { $n }
+
+# pt: Saídas extras
+# tr: خروجی‌های اضافی
+t-91c84352 = خروجی‌های اضافی
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: آلبوم مشکوک را تا تصمیم شما نگه می‌دارد
 t-e5f070e5 = آلبوم مشکوک را تا تصمیم شما نگه می‌دارد
@@ -6952,6 +7040,10 @@ t-4f3047f2 = بدون نشانی به‌روزرسانی
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: بدون وقفه هنگام تغییر نرخ نمونه‌برداری؛ این آهنگ‌ها دیگر bit-perfect نیستند
 t-bcf5fdfa = بدون وقفه هنگام تغییر نرخ نمونه‌برداری؛ این آهنگ‌ها دیگر bit-perfect نیستند
+
+# pt: Sem perdas
+# tr: بدون افت
+t-78412809 = بدون افت
 
 # pt: Sempre por cima
 # tr: همیشه روی بقیه
@@ -7045,6 +7137,10 @@ t-c54be087 = کلمه دیگری امتحان کنید: پوسته، پوشه، 
 # tr: حذف از مجموعه
 t-a9869760 = حذف از مجموعه
 
+# pt: Tirar esta saída
+# tr: حذف این خروجی
+t-f90a44d9 = حذف این خروجی
+
 # pt: Travar a posição
 # tr: قفل کردن موقعیت
 t-eda01912 = قفل کردن موقعیت
@@ -7060,6 +7156,10 @@ t-955dffb5 = جابه‌جایی‌ها را با گذارهای کوتاه عو
 # pt: Trocar
 # tr: تغییر
 t-028d417a = تغییر
+
+# pt: Trocar a pasta
+# tr: تغییر پوشه
+t-a02ffebe = تغییر پوشه
 
 # pt: Trocar os apps
 # tr: تعویض برنامه‌ها
@@ -7093,6 +7193,10 @@ t-e791dd9d = یکی کنار هر آهنگ
 # tr: یک آهنگ محو می‌شود در حالی که بعدی وارد می‌شود. خاموش: بدون هیچ وقفه
 t-b8a34cfe = یک آهنگ محو می‌شود در حالی که بعدی وارد می‌شود. خاموش: بدون هیچ وقفه
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
+t-8f3617d9 = یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: یک پوشه ژانر پیش از هنرمند
 t-6f3d6a0a = یک پوشه ژانر پیش از هنرمند
@@ -7104,6 +7208,10 @@ t-dac4143e = با برچسب‌های ReplayGain همه چیز را با یک ص
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl، Alt یا Win را همراه با یک کلید بزنید. Esc لغو می‌کند.
 t-53995d09 = Ctrl، Alt یا Win را همراه با یک کلید بزنید. Esc لغو می‌کند.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 و V2: نرخ متغیر (V0 بهترین)؛ پیش‌فرض {q}
+t-593040fc = V0 و V2: نرخ متغیر (V0 بهترین)؛ پیش‌فرض { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: نسخهٔ بی‌اتلاف FLACهای جعلی ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } آیکون
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. تا وقتی درست نکنید برنامه از پوسته پیش‌فرض استفاده می‌کند
 t-27e9e1a9 = { $e }. تا وقتی درست نکنید برنامه از پوسته پیش‌فرض استفاده می‌کند
+
+# pt: {p} · desligada
+# tr: {p} · خاموش
+t-8c40c430 = { $p } · خاموش
 
 # pt: {sub} · não escolhida
 # tr: {sub} · انتخاب نشده

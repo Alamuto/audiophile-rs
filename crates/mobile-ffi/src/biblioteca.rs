@@ -463,6 +463,14 @@ impl Biblioteca {
         Ok(r)
     }
 
+    /// A pasta da sincronização mudou de lugar: o banco passa a apontar para lá (contagens, notas,
+    /// histórico e playlists continuam). Devolve quantas faixas mudaram.
+    pub fn mover_pasta(&self, antiga: String, nova: String) -> Result<u32, ErroBiblioteca> {
+        let n = self.banco.lock().unwrap().mover_pasta(&antiga, &nova).map_err(falhou)?;
+        *self.colecao.lock().unwrap() = None;
+        Ok(n as u32)
+    }
+
     /// Os álbuns que já estão na pasta da música e que a sincronização não pôs lá (do Syncthing, de
     /// outro app, copiados à mão): chave aproximada (artista + álbum) → quantas faixas. A sincronização
     /// usa para não mandar de novo o que o aparelho já tem (retorno 1.0).
@@ -964,6 +972,23 @@ impl Biblioteca {
         let mut dias = BTreeSet::new();
         let mut distintas = HashSet::new();
         let (mut total, mut ms, mut primeira) = (0u32, 0u64, 0i64);
+        // Os artistas de cada faixa vêm da coleção (já separados do jeito certo: "Black Country, New
+        // Road" é um só). O histórico guarda "A, B"; só para faixa fora da coleção ele é cortado por ", ",
+        // e só quando cada parte é um artista que a coleção conhece.
+        let col = self.montar().ok();
+        let por_caminho: HashMap<&str, &Vec<String>> = col
+            .as_deref()
+            .map(|c| c.faixas.iter().map(|f| (f.caminho.as_str(), &f.artistas)).collect())
+            .unwrap_or_default();
+        let nomes: HashSet<String> = col
+            .as_deref()
+            .map(|c| {
+                c.faixas
+                    .iter()
+                    .flat_map(|f| f.artistas.iter().map(|a| a.to_lowercase()))
+                    .collect()
+            })
+            .unwrap_or_default();
         for r in h.iter().filter(|r| r.quando >= desde) {
             total += 1;
             ms += r.tocado_ms;
@@ -989,8 +1014,23 @@ impl Biblioteca {
             if !r.album.is_empty() {
                 somar(&mut albuns, &r.album, &r.album);
             }
-            // o histórico guarda os artistas juntados por ", " (`artistas_texto`)
-            for a in r.artistas.split(", ").map(str::trim).filter(|a| !a.is_empty()) {
+            let da_faixa: Vec<&str> = match por_caminho.get(r.caminho.as_str()) {
+                Some(v) => v.iter().map(String::as_str).collect(),
+                None => {
+                    let partes: Vec<&str> = r
+                        .artistas
+                        .split(", ")
+                        .map(str::trim)
+                        .filter(|a| !a.is_empty())
+                        .collect();
+                    if partes.len() > 1 && partes.iter().all(|p| nomes.contains(&p.to_lowercase())) {
+                        partes
+                    } else {
+                        vec![r.artistas.trim()]
+                    }
+                }
+            };
+            for a in da_faixa.into_iter().filter(|a| !a.is_empty()) {
                 somar(&mut artistas, a, a);
             }
         }

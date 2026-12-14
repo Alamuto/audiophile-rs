@@ -134,6 +134,58 @@ pub fn separar_artistas<S: AsRef<str>>(artistas: &[S], separadores: &[&str], exc
     res
 }
 
+/// Nomes que a coleção mostra serem de um artista só: o que aparece inteiro como artista do álbum e,
+/// à parte, cada campo de artista inteiro (para saber se as partes de "A, B" existem sozinhas).
+#[derive(Debug, Default)]
+pub struct ArtistasConhecidos {
+    de_album: HashSet<String>,
+    inteiros: HashSet<String>,
+}
+
+impl ArtistasConhecidos {
+    pub fn novo<'a>(de_album: impl IntoIterator<Item = &'a str>, inteiros: impl IntoIterator<Item = &'a str>) -> Self {
+        let n = |s: &str| s.trim().to_lowercase();
+        Self {
+            de_album: de_album.into_iter().map(n).filter(|s| !s.is_empty()).collect(),
+            inteiros: inteiros.into_iter().map(n).filter(|s| !s.is_empty()).collect(),
+        }
+    }
+}
+
+/// Separador só de pontuação (";", "/", "&"): ambíguo, porque há banda com ele no nome
+/// ("Simon & Garfunkel"). Os com letras ("feat.", "ft.") sempre separam.
+fn separador_ambiguo(s: &str) -> bool {
+    !s.chars().any(char::is_alphanumeric)
+}
+
+/// Como `separar_artistas`, mas os separadores de pontuação só separam quando a coleção mostra que há
+/// mais de um artista: o nome inteiro não é artista de álbum e ao menos uma das partes aparece sozinha
+/// como artista em outra faixa. "Simon & Garfunkel" fica inteiro; "Metallica & Aerosmith" (com os
+/// dois na coleção) separa.
+pub fn separar_artistas_na_colecao<S: AsRef<str>>(
+    artistas: &[S],
+    separadores: &[&str],
+    excecoes: &[&str],
+    conhecidos: &ArtistasConhecidos,
+) -> Vec<String> {
+    let (ambiguos, fortes): (Vec<&str>, Vec<&str>) = separadores.iter().partition(|s| separador_ambiguo(s));
+    let mut res = Vec::new();
+    let mut vistos = HashSet::new();
+    for p in separar_artistas(artistas, &fortes, excecoes) {
+        let partes = separar_artistas(std::slice::from_ref(&p), &ambiguos, excecoes);
+        let manter = partes.len() > 1
+            && (conhecidos.de_album.contains(&p.to_lowercase())
+                || !partes.iter().any(|q| conhecidos.inteiros.contains(&q.to_lowercase())));
+        let saida = if manter { vec![p] } else { partes };
+        for q in saida {
+            if vistos.insert(q.to_lowercase()) {
+                res.push(q);
+            }
+        }
+    }
+    res
+}
+
 /// `MetadataPatcher.joinUnsplittableMetadata`: se um leitor de tags separou "AC/DC" em "AC" e "DC",
 /// junta de volta os nomes da lista.
 pub fn juntar_nomes_com_barra<S: AsRef<str>>(valores: &[S]) -> Vec<String> {
@@ -230,6 +282,33 @@ mod testes {
     }
 
     // artist-splitter.spec.ts
+    #[test]
+    fn pontuacao_so_separa_quando_ha_mais_de_um_artista() {
+        let seps = ["feat.", "ft.", "&", ";"];
+        // dupla com "&" no nome, ninguém mais na coleção com "Simon" ou "Garfunkel" sozinhos
+        let c = ArtistasConhecidos::novo(["Metallica"], ["Simon & Garfunkel", "Metallica", "Aerosmith"]);
+        assert_eq!(
+            separar_artistas_na_colecao(&["Simon & Garfunkel"], &seps, &[], &c),
+            ["Simon & Garfunkel"]
+        );
+        // dois artistas que existem sozinhos na coleção
+        assert_eq!(
+            separar_artistas_na_colecao(&["Metallica & Aerosmith"], &seps, &[], &c),
+            ["Metallica", "Aerosmith"]
+        );
+        // "feat." separa sempre; a dupla continua inteira
+        assert_eq!(
+            separar_artistas_na_colecao(&["Simon & Garfunkel feat. Fulano"], &seps, &[], &c),
+            ["Simon & Garfunkel", "Fulano"]
+        );
+        // o nome inteiro é artista de álbum: fica inteiro mesmo com uma parte conhecida
+        let c2 = ArtistasConhecidos::novo(["Crosby & Nash"], ["Crosby & Nash", "Crosby"]);
+        assert_eq!(
+            separar_artistas_na_colecao(&["Crosby & Nash"], &seps, &[], &c2),
+            ["Crosby & Nash"]
+        );
+    }
+
     #[test]
     fn separa_com_pipe_e_excecoes() {
         let r = separar_artistas(

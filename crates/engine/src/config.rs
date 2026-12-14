@@ -113,6 +113,15 @@ pub struct Esteira {
     pub organizar_generos: bool,
     /// Taxa do Opus nos prontos (ex.: `160k`).
     pub taxa_opus: String,
+    /// Formato dos prontos: `opus` (de fábrica), `mp3`, `m4a`... (o celular toca todos).
+    pub formato_prontos: String,
+    /// Qualidade dos prontos quando não são Opus (`V2`, `V0`, `256k`, `320k`...; vazia = a padrão).
+    pub qualidade_prontos: String,
+    /// Recomprimir o que já vem com perdas (a melhor edição achada era um MP3) no formato das saídas.
+    /// Desligado (o de fábrica), o arquivo vai como está.
+    pub recomprimir_com_perdas: bool,
+    /// Saídas a mais: cada pedido convertido também vai para elas (um arquivo em MP3, por exemplo).
+    pub saidas_extras: Vec<SaidaExtraCfg>,
     /// Capa embutida nos prontos reduzida para caber em N×N pixels (0 = como está).
     pub capa_max: u32,
     /// Ao converter: completar no MusicBrainz (e AcoustID, com chave) as tags e a capa que faltam nos
@@ -142,6 +151,33 @@ pub struct Esteira {
     pub do_celular: PathBuf,
 }
 
+/// Uma saída a mais da esteira (`[[esteira.saidas_extras]]`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SaidaExtraCfg {
+    pub ligada: bool,
+    pub pasta: PathBuf,
+    /// `mp3`, `opus`, `m4a`, `flac`...
+    pub formato: String,
+    /// `V0`, `320k`...; vazia = a padrão do formato (MP3: V0).
+    #[serde(alias = "taxa")]
+    pub qualidade: String,
+    /// Lado máximo da capa embutida; 0 = a capa original (bom para arquivar).
+    pub capa_max: u32,
+}
+
+impl Default for SaidaExtraCfg {
+    fn default() -> Self {
+        Self {
+            ligada: true,
+            pasta: PathBuf::new(),
+            formato: "mp3".into(),
+            qualidade: String::new(),
+            capa_max: 0,
+        }
+    }
+}
+
 impl Default for Esteira {
     fn default() -> Self {
         Self {
@@ -157,6 +193,10 @@ impl Default for Esteira {
             organizar_arquivos: true,
             organizar_generos: true,
             taxa_opus: "160k".into(),
+            formato_prontos: "opus".into(),
+            qualidade_prontos: String::new(),
+            recomprimir_com_perdas: false,
+            saidas_extras: Vec::new(),
             capa_max: 600,
             completar_metadados: false,
             revisar_incertas: true,
@@ -344,8 +384,8 @@ impl Default for Tocando {
             letra_palavra: true,
             letra_tamanho: 1.0,
             mini_no_topo: true,
-            mini_travado: true,
-            mini_estilo: "capa".into(),
+            mini_travado: false,
+            mini_estilo: "barra".into(),
             mini_sempre_musica: false,
             mini_opacidade: 1.0,
         }
@@ -376,31 +416,26 @@ impl Default for Interface {
     fn default() -> Self {
         Self {
             idioma: "sistema".into(),
-            tema: "preto".into(),
+            tema: "sistema".into(),
             cor_da_capa: true,
             sons: true,
             reduzir_movimento: "sistema".into(),
             pacote: String::new(),
             tamanho: "auto".into(),
             telas_ocultas: Vec::new(),
-            secoes_recolhidas: vec![
-                "generos".into(),
-                "fixados".into(),
-                "playlists".into(),
-                "artistas".into(),
-            ],
+            secoes_recolhidas: vec!["albuns".into(), "artistas".into(), "generos".into()],
             fixados: Vec::new(),
             inicio_ordem: Vec::new(),
             inicio_ocultas: Vec::new(),
             faixas_ocultas: Vec::new(),
             botao_parar: false,
-            acento: "#E8508C".into(),
-            tamanho_texto: 1.1,
+            acento: String::new(),
+            tamanho_texto: 1.0,
             barra_onda: false,
-            barras_grossas: true,
+            barras_grossas: false,
             visualizador: true,
-            visualizador_estilo: "barras".into(),
-            visualizador_fps: 60,
+            visualizador_estilo: "chamas".into(),
+            visualizador_fps: 30,
             boas_vindas: false,
             barra_do_sistema: false,
         }
@@ -607,9 +642,7 @@ impl Default for Biblioteca {
     fn default() -> Self {
         Self {
             pastas: Vec::new(),
-            // os do Dopamine mais vírgula e ponto e vírgula (a escolha do usuário em 14/12/2026); nomes com
-            // vírgula ("Black Country, New Road") ficam inteiros pelo `nao_separar` e pelos artistas conhecidos
-            separadores_artista: ["feat.", "ft.", ", ", ";", ","]
+            separadores_artista: core_library::agrupar::SEPARADORES_PADRAO
                 .iter()
                 .map(|s| (*s).to_owned())
                 .collect(),

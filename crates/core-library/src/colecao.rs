@@ -11,7 +11,6 @@ use std::path::Path;
 
 use core_store::{LinhaColecao, dobrar};
 
-use crate::agrupar::separar_artistas;
 use crate::delimitado::de_delimitado;
 
 pub const ALBUM_DESCONHECIDO: &str = i18n::tr_chave!("Álbum desconhecido");
@@ -280,10 +279,21 @@ pub struct Colecao {
 impl Colecao {
     /// Monta tudo. `raizes` são as pastas vigiadas (para a árvore de pastas).
     pub fn montar(linhas: Vec<LinhaColecao>, separadores: &[&str], excecoes: &[&str], raizes: &[String]) -> Self {
+        let de_album: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas_album)).collect();
+        let inteiros: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas)).collect();
+        let conhecidos = crate::agrupar::ArtistasConhecidos::novo(
+            de_album.iter().map(String::as_str),
+            inteiros.iter().map(String::as_str),
+        );
         let mut faixas: Vec<Faixa> = linhas
             .into_iter()
             .map(|l| {
-                let artistas = separar_artistas(&limpos(&l.artistas), separadores, excecoes);
+                let artistas = crate::agrupar::separar_artistas_na_colecao(
+                    &limpos(&l.artistas),
+                    separadores,
+                    excecoes,
+                    &conhecidos,
+                );
                 let artistas_album = limpos(&l.artistas_album);
                 let generos = limpos(&l.generos);
                 Faixa {

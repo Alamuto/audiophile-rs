@@ -5,6 +5,8 @@ import app.audiophile.mensagemRemota
 import app.audiophile.tr
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -92,8 +94,28 @@ fun corDoTom(t: Tom?): Color =
  * A aba PC: o que era o Audiófilo do Auxio Plus, agora no próprio player. Parear, pedir música (direto ou
  * escolhendo a fonte), acompanhar os pedidos ao vivo, controlar o que toca no PC e sincronizar.
  */
+/** Como ordenar os pedidos (o PC manda do mais recente para o mais antigo). */
+enum class OrdemPedidos(val rotulo: () -> String) {
+    Recentes({ tr("Recentes") }),
+    Andamento({ tr("Em andamento") }),
+    Atualizados({ tr("Mexidos por último") }),
+    Nome({ tr("A–Z") }),
+}
+
+private val EM_ANDAMENTO = setOf("novo", "buscando", "escolhendo", "na_fila", "baixando", "verificando", "importando", "convertendo", "sincronizando")
+
+private fun ordenarPedidos(l: List<org.json.JSONObject>, o: OrdemPedidos): List<org.json.JSONObject> =
+    when (o) {
+        OrdemPedidos.Recentes -> l
+        // os que andam primeiro (os que esperam a sua escolha no topo), cada grupo do mais recente
+        OrdemPedidos.Andamento -> l.sortedBy { if (it.optString("state") == "escolhendo") 0 else if (it.optString("state") in EM_ANDAMENTO) 1 else 2 }
+        OrdemPedidos.Atualizados -> l.sortedByDescending { it.optLong("updated").takeIf { u -> u > 0 } ?: it.optLong("created") }
+        OrdemPedidos.Nome -> l.sortedBy { it.optString("title").ifBlank { it.optString("query") }.lowercase() }
+    }
+
 @Composable
 fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
+    var ordemPedidos by rememberSaveable { mutableStateOf(OrdemPedidos.Recentes) }
     val pc = estado.pc
     LaunchedEffect(Unit) { pc.conectar() }
     LaunchedEffect(Unit) { pc.acompanharCaminho() }
@@ -128,7 +150,15 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         }
         if (pc.pedidos.isNotEmpty()) {
             item(key = "pedidos-t") { Texto(tr("Pedidos"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
-            items(pc.pedidos, key = { "p" + it.optString("id") }) { p -> LinhaPedido(p) { nav.abrir(Tela.Pedido(p.optString("id"))) } }
+            item(key = "pedidos-ordem") {
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Tokens.x4, vertical = Tokens.x1),
+                    horizontalArrangement = Arrangement.spacedBy(Tokens.x2),
+                ) {
+                    OrdemPedidos.entries.forEach { o -> Chip(o.rotulo(), o == ordemPedidos) { ordemPedidos = o } }
+                }
+            }
+            items(ordenarPedidos(pc.pedidos, ordemPedidos), key = { "p" + it.optString("id") }) { p -> LinhaPedido(p) { nav.abrir(Tela.Pedido(p.optString("id"))) } }
         }
         item(key = "esquecer") {
             Texto(

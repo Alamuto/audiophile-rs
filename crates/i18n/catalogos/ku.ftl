@@ -848,6 +848,10 @@ t-ecc68ba3 = Hemûyan ji nû ve bixwîne
 # tr: Hemûyan ji nû ve bixwîne?
 t-588dc694 = Hemûyan ji nû ve bixwîne?
 
+# pt: Leva a música na próxima sincronização
+# tr: Muzîk dê di hevgirtina pêş de were veguhestin
+t-17961805 = Muzîk dê di hevgirtina pêş de were veguhestin
+
 # pt: Licenças
 # tr: Lîsans
 t-52bb8c96 = Lîsans
@@ -872,9 +876,17 @@ t-c98a7387 = Tevgera kêmtir
 # tr: Muzîka nû an jêbirî bi serê xwe dikeve koleksiyonê
 t-ca8780e3 = Muzîka nû an jêbirî bi serê xwe dikeve koleksiyonê
 
+# pt: Música que vem do PC
+# tr: Muzîka ji PC'ê
+t-a5ec3b8a = Muzîka ji PC'ê
+
 # pt: Na ordem do disco
 # tr: Bi rêza dîskê
 t-f395e454 = Bi rêza dîskê
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: Di peldanka taybet a app'ê de, ya Android ji sepanên din re vedişêre. Ji bo destûrdana gihîştina pelan bitikîne, ew dê biçe Music/Audiophile.
+t-da5c1ee0 = Di peldanka taybet a app'ê de, ya Android ji sepanên din re vedişêre. Ji bo destûrdana gihîştina pelan bitikîne, ew dê biçe Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: Di hevdemkirinê de yên vir diçin PC û ya li PC lêxistî tê vir
@@ -1484,6 +1496,10 @@ t-e1a91355 = Ya berê li ser PC
 # tr: Hunermend û albûm (an stran)
 t-29162074 = Hunermend û albûm (an stran)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: Dengê PC kêm bike
 t-04d71df1 = Dengê PC kêm bike
@@ -1499,6 +1515,10 @@ t-3153308c = Bi Audiophile ya PC re, tu ji vir albûman dixwazî (ew digere, dad
 # pt: Discografia
 # tr: Dîskografî
 t-539b4ff1 = Dîskografî
+
+# pt: Em andamento
+# tr: Di pêvajoyê de
+t-a777dfd6 = Di pêvajoyê de
 
 # pt: Escolher fonte
 # tr: Çavkaniyê hilbijêre
@@ -1519,6 +1539,10 @@ t-ef5dd88e = Telefona xwe bi PC-ya xwe ve bigirêde
 # pt: Link do PC
 # tr: Girêdana PC
 t-82f0b24f = Girêdana PC
+
+# pt: Mexidos por último
+# tr: Yên dawî hatine guhartin
+t-4d22fb77 = Yên dawî hatine guhartin
 
 # pt: Nada tocando no PC agora
 # tr: Niha li ser PC tiştek lê nayê dan
@@ -1711,6 +1735,18 @@ t-a63daac7 = Daxwaz li ser PC tê xwendin…
 # pt: Lista de desejos
 # tr: Lîsteya daxwazan
 t-ef8eb6d6 = Lîsteya daxwazan
+
+# pt: Mais faixas
+# tr: Herî zêde stran
+t-fd748981 = Herî zêde stran
+
+# pt: Mais rápida
+# tr: Herî zû
+t-b9228f8d = Herî zû
+
+# pt: Melhor nota
+# tr: Baştirîn nirxandin
+t-9ff44e2e = Baştirîn nirxandin
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: Di lîsteya daxwazan de: PC carinan hewl dide
@@ -4396,6 +4432,10 @@ t-c467f777 = Mîheng nehat tomarkirin: { $e }
 # tr: Profîla “{nome}” nemeşiya: {e}
 t-0212dc0f = Profîla “{ $nome }” nemeşiya: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Peldanka derketina zêde (mînak: pela MP3)
+t-9e2431ec = Peldanka derketina zêde (mînak: pela MP3)
+
 # pt: Pasta de recebidos
 # tr: Peldanka yên hatî
 t-541e1169 = Peldanka yên hatî
@@ -5901,6 +5941,10 @@ t-1894f084 = Peyv bi peyv geş bike
 # tr: Peldankan bişopîne
 t-b64083fb = Peldankan bişopîne
 
+# pt: Acrescentar uma saída
+# tr: Derketinekê zêde bike
+t-43480438 = Derketinekê zêde bike
+
 # pt: Adicionar
 # tr: Zêde bike
 t-b04d86b5 = Zêde bike
@@ -6085,6 +6129,10 @@ t-8e36cd95 = Berga lîsteyên lêdanê
 # tr: Berga di nav pelê de
 t-ebb7aac1 = Berga di nav pelê de
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
+t-0b8f289b = Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Berga biçûk, nav û kontrol li kêleka hev
 t-f6739841 = Berga biçûk, nav û kontrol li kêleka hev
@@ -6237,6 +6285,14 @@ t-8b59f4ba = Ya dawî betal bike
 # tr: Girtî, tenê cîhazên berê girêdayî dikevin girêdanê
 t-1744711a = Girtî, tenê cîhazên berê girêdayî dikevin girêdanê
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: Girtî: MP3 (carinan baştirîn guhertoya dîtî) wek e tê, bê windabûna kalîteyê
+t-51f14abd = Girtî: MP3 (carinan baştirîn guhertoya dîtî) wek e tê, bê windabûna kalîteyê
+
+# pt: Desligar esta saída
+# tr: Vê derketinê bigire
+t-8f277000 = Vê derketinê bigire
+
 # pt: Destaque
 # tr: Reng
 t-ba5ed679 = Reng
@@ -6353,6 +6409,10 @@ t-f7ca18fb = Parzûn
 # tr: Parzûn {n}
 t-166c3c27 = Parzûn { $n }
 
+# pt: Formato dos prontos
+# tr: Forma pelên amade
+t-e525cf36 = Forma pelên amade
+
 # pt: Fotos e resumos dos artistas
 # tr: Wêne û kurtenivîsên hunermendan
 t-13d826c2 = Wêne û kurtenivîsên hunermendan
@@ -6464,6 +6524,10 @@ t-c6530741 = Vekirî, lê koleksiyon kêm e
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Vekirî, lê dest pê nekir (tomarê bibîne)
 t-051d5c16 = Vekirî, lê dest pê nekir (tomarê bibîne)
+
+# pt: Ligar esta saída
+# tr: Vê derketinê veke
+t-e43dc292 = Vê derketinê veke
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Xeta demê û deng bilindtir, bi mişkê girtina wan hêsantir
@@ -6693,6 +6757,10 @@ t-2d5a2469 = Bi wan re çi bikin
 # tr: Çi albûmekê pêk tîne
 t-8642aa40 = Çi albûmekê pêk tîne
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: Ya ku diçe ser telefonê; Opus biçûktirîn e bi heman kalîteyê
+t-9dd503a4 = Ya ku diçe ser telefonê; Opus biçûktirîn e bi heman kalîteyê
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: Ya tu li vir guhdarî dikî, da ku telefon lê zêde bike
 t-01bea01a = Ya tu li vir guhdarî dikî, da ku telefon lê zêde bike
@@ -6733,10 +6801,6 @@ t-e804dfe4 = Deng li ku lê tê dan
 # tr: Şefafî
 t-2f40c651 = Şefafî
 
-# pt: Opus para o celular
-# tr: Opus ji bo telefonê
-t-374c65af = Opus ji bo telefonê
-
 # pt: Organizar arquivos
 # tr: Pelan birêxistin bike
 t-080848de = Pelan birêxistin bike
@@ -6744,6 +6808,10 @@ t-080848de = Pelan birêxistin bike
 # pt: Organizar e converter
 # tr: Birêxistin bike û vegerîne
 t-361b9cad = Birêxistin bike û vegerîne
+
+# pt: Original
+# tr: Orîjînal
+t-a2fe7692 = Orîjînal
 
 # pt: Ouvir os sons
 # tr: Dengan bibihîze
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: Çarçove di çirkeyê de
 t-05da61e8 = Çarçove di çirkeyê de
 
+# pt: Qualidade dos prontos
+# tr: Kalîteya pelên amade
+t-72eb2e1c = Kalîteya pelên amade
+
+# pt: Qualidade e capa
+# tr: Kalîte û berg
+t-e75af6bd = Kalîte û berg
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Sepan çiqas tomar dike da ku xeletiyan bibîne. Cara din ku vebe derbas dibe
 t-d88da3e8 = Sepan çiqas tomar dike da ku xeletiyan bibîne. Cara din ku vebe derbas dibe
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING di FLAC û Ogg de, POPM di MP3 û WAV de. Deng nayê guherti
 # pt: Recebidos
 # tr: Hatî
 t-f26f4d79 = Hatî
+
+# pt: Recomprimir o que já tem perdas
+# tr: Yên ku berê windahî hene ji nû ve bipêçe
+t-f5d89fdf = Yên ku berê windahî hene ji nû ve bipêçe
 
 # pt: Registro
 # tr: Tomar
@@ -6941,6 +7021,14 @@ t-c68b6abe = Derketina niha
 # tr: Derketina hilbijartî (niha girtî)
 t-356e2f5f = Derketina hilbijartî (niha girtî)
 
+# pt: Saída {n}
+# tr: Derketin {n}
+t-c20f0b12 = Derketin { $n }
+
+# pt: Saídas extras
+# tr: Derketinên zêde
+t-91c84352 = Derketinên zêde
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: Albûma gumanbar digire heta tu biryar bidî
 t-e5f070e5 = Albûma gumanbar digire heta tu biryar bidî
@@ -6952,6 +7040,10 @@ t-4f3047f2 = Navnîşana nûvekirinan tune
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: Dema rêje diguhere navber tune; ew stran êdî bit-perfect nînin
 t-bcf5fdfa = Dema rêje diguhere navber tune; ew stran êdî bit-perfect nînin
+
+# pt: Sem perdas
+# tr: Bê windahî
+t-78412809 = Bê windahî
 
 # pt: Sempre por cima
 # tr: Her dem li jor
@@ -7045,6 +7137,10 @@ t-c54be087 = Peyveke din biceribîne: tema, peldank, ekolayzer, kurtebir…
 # tr: Ji koleksiyonê derxe
 t-a9869760 = Ji koleksiyonê derxe
 
+# pt: Tirar esta saída
+# tr: Vê derketinê jê bibe
+t-f90a44d9 = Vê derketinê jê bibe
+
 # pt: Travar a posição
 # tr: Cihê qefil bike
 t-eda01912 = Cihê qefil bike
@@ -7060,6 +7156,10 @@ t-955dffb5 = Livînê bi veguhestinên kurt diguherîne. Heta tu li vir biguher�
 # pt: Trocar
 # tr: Biguherîne
 t-028d417a = Biguherîne
+
+# pt: Trocar a pasta
+# tr: Peldankê biguhezîne
+t-a02ffebe = Peldankê biguhezîne
 
 # pt: Trocar os apps
 # tr: Sepanan biguherîne
@@ -7093,6 +7193,10 @@ t-e791dd9d = Yek li kêleka her stranê
 # tr: Stranek bi hêdî winda dibe dema ya din tê. Girtî: bê navber
 t-b8a34cfe = Stranek bi hêdî winda dibe dema ya din tê. Girtî: bê navber
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
+t-8f3617d9 = Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: Peldankek cureyê berî hunermend
 t-6f3d6a0a = Peldankek cureyê berî hunermend
@@ -7104,6 +7208,10 @@ t-dac4143e = Etîketên ReplayGain bikar tîne da ku her tişt bi heman dengî l
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt an Win bi tuşekê re bikar bîne. Esc betal dike.
 t-53995d09 = Ctrl, Alt an Win bi tuşekê re bikar bîne. Esc betal dike.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 û V2: bitrate guhêrbar (V0 çêtirîn e); standard {q}
+t-593040fc = V0 û V2: bitrate guhêrbar (V0 çêtirîn e); standard { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Guhertoya bê windahî ya FLAC-ên sexte ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } îkon
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. Sepan temaya bingehîn bikar tîne heta tu rast bikî
 t-27e9e1a9 = { $e }. Sepan temaya bingehîn bikar tîne heta tu rast bikî
+
+# pt: {p} · desligada
+# tr: {p} · girtî
+t-8c40c430 = { $p } · girtî
 
 # pt: {sub} · não escolhida
 # tr: {sub} · nehatiye hilbijartin

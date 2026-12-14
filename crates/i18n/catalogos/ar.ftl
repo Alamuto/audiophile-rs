@@ -848,6 +848,10 @@ t-ecc68ba3 = إعادة المسح بالكامل
 # tr: إعادة المسح بالكامل؟
 t-588dc694 = إعادة المسح بالكامل؟
 
+# pt: Leva a música na próxima sincronização
+# tr: تُنقل الموسيقى في المزامنة القادمة
+t-17961805 = تُنقل الموسيقى في المزامنة القادمة
+
 # pt: Licenças
 # tr: التراخيص
 t-52bb8c96 = التراخيص
@@ -872,9 +876,17 @@ t-c98a7387 = تقليل الحركة
 # tr: تدخل الموسيقى الجديدة أو المحذوفة إلى المجموعة تلقائيًا
 t-ca8780e3 = تدخل الموسيقى الجديدة أو المحذوفة إلى المجموعة تلقائيًا
 
+# pt: Música que vem do PC
+# tr: موسيقى قادمة من الكمبيوتر
+t-a5ec3b8a = موسيقى قادمة من الكمبيوتر
+
 # pt: Na ordem do disco
 # tr: بترتيب القرص
 t-f395e454 = بترتيب القرص
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: في المجلد الخاص بالتطبيق، الذي يخفيه Android عن التطبيقات الأخرى. اضغط للسماح بالوصول إلى الملفات وستنتقل إلى Music/Audiophile.
+t-da5c1ee0 = في المجلد الخاص بالتطبيق، الذي يخفيه Android عن التطبيقات الأخرى. اضغط للسماح بالوصول إلى الملفات وستنتقل إلى Music/Audiophile.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: عند المزامنة تذهب إحصاءات هذا الجهاز إلى الحاسوب وتُضاف إليها ما شُغّل على الحاسوب
@@ -1484,6 +1496,10 @@ t-e1a91355 = السابق على الكمبيوتر
 # tr: الفنان والألبوم (أو الأغنية)
 t-29162074 = الفنان والألبوم (أو الأغنية)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: خفض صوت الكمبيوتر
 t-04d71df1 = خفض صوت الكمبيوتر
@@ -1499,6 +1515,10 @@ t-3153308c = مع Audiophile على الكمبيوتر، يمكنك طلب ال�
 # pt: Discografia
 # tr: الأعمال الكاملة
 t-539b4ff1 = الأعمال الكاملة
+
+# pt: Em andamento
+# tr: قيد التقدم
+t-a777dfd6 = قيد التقدم
 
 # pt: Escolher fonte
 # tr: اختيار المصدر
@@ -1519,6 +1539,10 @@ t-ef5dd88e = اربط هاتفك بالكمبيوتر
 # pt: Link do PC
 # tr: رابط الكمبيوتر
 t-82f0b24f = رابط الكمبيوتر
+
+# pt: Mexidos por último
+# tr: المعدّلة مؤخرًا
+t-4d22fb77 = المعدّلة مؤخرًا
 
 # pt: Nada tocando no PC agora
 # tr: لا شيء قيد التشغيل على الكمبيوتر الآن
@@ -1711,6 +1735,18 @@ t-a63daac7 = جارٍ قراءة الطلب على الكمبيوتر…
 # pt: Lista de desejos
 # tr: قائمة الأمنيات
 t-ef8eb6d6 = قائمة الأمنيات
+
+# pt: Mais faixas
+# tr: الأكثر مقاطع
+t-fd748981 = الأكثر مقاطع
+
+# pt: Mais rápida
+# tr: الأسرع
+t-b9228f8d = الأسرع
+
+# pt: Melhor nota
+# tr: أفضل تقييم
+t-9ff44e2e = أفضل تقييم
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: في قائمة الأمنيات: يحاول الكمبيوتر من وقت لآخر
@@ -4396,6 +4432,10 @@ t-c467f777 = لم تُحفظ الإعدادات: { $e }
 # tr: لم يعمل الملف الشخصي «{nome}»: {e}
 t-0212dc0f = لم يعمل الملف الشخصي «{ $nome }»: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: مجلد المخرج الإضافي (مثلاً ملف MP3)
+t-9e2431ec = مجلد المخرج الإضافي (مثلاً ملف MP3)
+
 # pt: Pasta de recebidos
 # tr: مجلد الواردات
 t-541e1169 = مجلد الواردات
@@ -5901,6 +5941,10 @@ t-1894f084 = إضاءة كلمة بكلمة
 # tr: مراقبة المجلدات
 t-b64083fb = مراقبة المجلدات
 
+# pt: Acrescentar uma saída
+# tr: إضافة مخرج
+t-43480438 = إضافة مخرج
+
 # pt: Adicionar
 # tr: إضافة
 t-b04d86b5 = إضافة
@@ -6085,6 +6129,10 @@ t-8e36cd95 = غلاف قوائم التشغيل
 # tr: غلاف مضمّن
 t-ebb7aac1 = غلاف مضمّن
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: الأصلي يحفظ الصورة كاملة، جيد للأرشفة
+t-0b8f289b = الأصلي يحفظ الصورة كاملة، جيد للأرشفة
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
 t-f6739841 = غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
@@ -6237,6 +6285,14 @@ t-8b59f4ba = التراجع عن الأخير
 # tr: عند الإيقاف، لا يتصل إلا الأجهزة المقترنة بالفعل
 t-1744711a = عند الإيقاف، لا يتصل إلا الأجهزة المقترنة بالفعل
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: مُعطَّل: ملف MP3 (أحيانًا أفضل نسخة متاحة) يُنقل كما هو دون فقد جودة
+t-51f14abd = مُعطَّل: ملف MP3 (أحيانًا أفضل نسخة متاحة) يُنقل كما هو دون فقد جودة
+
+# pt: Desligar esta saída
+# tr: إيقاف هذا المخرج
+t-8f277000 = إيقاف هذا المخرج
+
 # pt: Destaque
 # tr: التمييز
 t-ba5ed679 = التمييز
@@ -6353,6 +6409,10 @@ t-f7ca18fb = مرشح
 # tr: مرشح {n}
 t-166c3c27 = مرشح { $n }
 
+# pt: Formato dos prontos
+# tr: صيغة الملفات الجاهزة
+t-e525cf36 = صيغة الملفات الجاهزة
+
 # pt: Fotos e resumos dos artistas
 # tr: صور الفنانين ونبذاتهم
 t-13d826c2 = صور الفنانين ونبذاتهم
@@ -6464,6 +6524,10 @@ t-c6530741 = مفعّل، لكن المجموعة ناقصة
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: مفعّل، لكنه لم يعمل (راجع السجل)
 t-051d5c16 = مفعّل، لكنه لم يعمل (راجع السجل)
+
+# pt: Ligar esta saída
+# tr: تشغيل هذا المخرج
+t-e43dc292 = تشغيل هذا المخرج
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: شريط زمني ومستوى صوت أعلى، أسهل في الإمساك بالفأرة
@@ -6693,6 +6757,10 @@ t-2d5a2469 = ماذا تفعل بها
 # tr: ما يكوّن الألبوم
 t-8642aa40 = ما يكوّن الألبوم
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: ما يُرسل إلى الهاتف؛ Opus هو الأصغر بالجودة نفسها
+t-9dd503a4 = ما يُرسل إلى الهاتف؛ Opus هو الأصغر بالجودة نفسها
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: ما تستمع إليه هنا، ليجمعه الهاتف
 t-01bea01a = ما تستمع إليه هنا، ليجمعه الهاتف
@@ -6733,10 +6801,6 @@ t-e804dfe4 = أين يُشغَّل الصوت
 # tr: الشفافية
 t-2f40c651 = الشفافية
 
-# pt: Opus para o celular
-# tr: Opus للهاتف
-t-374c65af = Opus للهاتف
-
 # pt: Organizar arquivos
 # tr: تنظيم الملفات
 t-080848de = تنظيم الملفات
@@ -6744,6 +6808,10 @@ t-080848de = تنظيم الملفات
 # pt: Organizar e converter
 # tr: التنظيم والتحويل
 t-361b9cad = التنظيم والتحويل
+
+# pt: Original
+# tr: الأصلي
+t-a2fe7692 = الأصلي
 
 # pt: Ouvir os sons
 # tr: سماع الأصوات
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: إطارات في الثانية
 t-05da61e8 = إطارات في الثانية
 
+# pt: Qualidade dos prontos
+# tr: جودة الملفات الجاهزة
+t-72eb2e1c = جودة الملفات الجاهزة
+
+# pt: Qualidade e capa
+# tr: الجودة والغلاف
+t-e75af6bd = الجودة والغلاف
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: مقدار ما يسجّله التطبيق لاكتشاف الأعطال. يسري عند الفتح في المرة القادمة
 t-d88da3e8 = مقدار ما يسجّله التطبيق لاكتشاف الأعطال. يسري عند الفتح في المرة القادمة
@@ -6900,6 +6976,10 @@ t-170f5a98 = RATING في FLAC وOgg، وPOPM في MP3 وWAV. لا يتغير ا�
 # pt: Recebidos
 # tr: الواردة
 t-f26f4d79 = الواردة
+
+# pt: Recomprimir o que já tem perdas
+# tr: إعادة ضغط ما فيه فقد بالفعل
+t-f5d89fdf = إعادة ضغط ما فيه فقد بالفعل
 
 # pt: Registro
 # tr: السجل
@@ -6941,6 +7021,14 @@ t-c68b6abe = الخرج الآن
 # tr: الخرج المختار (متوقف الآن)
 t-356e2f5f = الخرج المختار (متوقف الآن)
 
+# pt: Saída {n}
+# tr: المخرج {n}
+t-c20f0b12 = المخرج { $n }
+
+# pt: Saídas extras
+# tr: المخارج الإضافية
+t-91c84352 = المخارج الإضافية
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: يحتجز الألبوم المشبوه حتى تقرر
 t-e5f070e5 = يحتجز الألبوم المشبوه حتى تقرر
@@ -6952,6 +7040,10 @@ t-4f3047f2 = لا يوجد عنوان للتحديثات
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: بلا فجوة عند تغيّر معدل العينات؛ وتتوقف هذه الأغاني عن كونها bit-perfect
 t-bcf5fdfa = بلا فجوة عند تغيّر معدل العينات؛ وتتوقف هذه الأغاني عن كونها bit-perfect
+
+# pt: Sem perdas
+# tr: بدون فقد
+t-78412809 = بدون فقد
 
 # pt: Sempre por cima
 # tr: دائمًا في الأعلى
@@ -7045,6 +7137,10 @@ t-c54be087 = جرّب كلمة أخرى: سمة، مجلد، معادل، اخت
 # tr: إزالة من المجموعة
 t-a9869760 = إزالة من المجموعة
 
+# pt: Tirar esta saída
+# tr: إزالة هذا المخرج
+t-f90a44d9 = إزالة هذا المخرج
+
 # pt: Travar a posição
 # tr: تثبيت الموضع
 t-eda01912 = تثبيت الموضع
@@ -7060,6 +7156,10 @@ t-955dffb5 = يستبدل الحركات بانتقالات قصيرة. يتبع
 # pt: Trocar
 # tr: تبديل
 t-028d417a = تبديل
+
+# pt: Trocar a pasta
+# tr: تغيير المجلد
+t-a02ffebe = تغيير المجلد
 
 # pt: Trocar os apps
 # tr: تبديل التطبيقات
@@ -7093,6 +7193,10 @@ t-e791dd9d = واحد بجانب كل أغنية
 # tr: تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
 t-b8a34cfe = تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
+t-8f3617d9 = مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: مجلد للنوع قبل الفنان
 t-6f3d6a0a = مجلد للنوع قبل الفنان
@@ -7104,6 +7208,10 @@ t-dac4143e = يستخدم وسوم ReplayGain لتشغيل كل شيء بمست�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
 t-53995d09 = استخدم Ctrl أو Alt أو Win مع مفتاح. Esc للإلغاء.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 وV2: معدّل بت متغيّر (V0 الأفضل)؛ الافتراضي {q}
+t-593040fc = V0 وV2: معدّل بت متغيّر (V0 الأفضل)؛ الافتراضي { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: نسخة بلا فقد من ملفات FLAC المزيفة ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } أيقونات
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. يستخدم التطبيق السمة الافتراضية حتى تصلح ذلك
 t-27e9e1a9 = { $e }. يستخدم التطبيق السمة الافتراضية حتى تصلح ذلك
+
+# pt: {p} · desligada
+# tr: {p} · معطّلة
+t-8c40c430 = { $p } · معطّلة
 
 # pt: {sub} · não escolhida
 # tr: {sub} · غير مختار

@@ -192,6 +192,24 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
             e.taxa_opus, a.taxa_opus
         );
     }
+    a.formato_prontos = if core_pipeline::conversao::formatos::resolver(&e.formato_prontos).is_ok() {
+        e.formato_prontos.clone()
+    } else {
+        "opus".into()
+    };
+    a.qualidade_prontos = e.qualidade_prontos.clone();
+    a.recomprimir_com_perdas = e.recomprimir_com_perdas;
+    a.saidas_extras = e
+        .saidas_extras
+        .iter()
+        .filter(|s| s.ligada && !s.pasta.as_os_str().is_empty())
+        .map(|s| core_pipeline::esteira::SaidaExtra {
+            pasta: s.pasta.clone(),
+            formato: s.formato.clone(),
+            qualidade: s.qualidade.clone(),
+            capa_max: s.capa_max,
+        })
+        .collect();
     a.capa_max = if e.capa_max == 0 || e.capa_max >= core_pipeline::conversao::capas::MINIMO_PX {
         e.capa_max
     } else {

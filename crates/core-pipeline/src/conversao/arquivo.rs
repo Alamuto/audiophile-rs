@@ -51,6 +51,8 @@ pub struct Opcoes {
     pub normalizar: bool,
     pub lufs_alvo: f64,
     pub sempre_recodificar: bool,
+    /// Origem com perdas e destino com perdas de outro codec: copia a origem em vez de recomprimir.
+    pub manter_com_perdas: bool,
     pub replaygain: bool,
     /// 0 = manter a capa como está.
     pub capa_max: u32,
@@ -75,6 +77,7 @@ impl Opcoes {
             normalizar: false,
             lufs_alvo: LUFS_PADRAO,
             sempre_recodificar: false,
+            manter_com_perdas: false,
             replaygain: false,
             capa_max: 0,
             ffmpeg: crate::ffmpeg::achar(),
@@ -224,6 +227,7 @@ fn converter_dentro(
         op.formato,
         &formatos::Pedido {
             sempre_recodificar: op.sempre_recodificar,
+            manter_com_perdas: op.manter_com_perdas,
             normalizar: op.normalizar,
             taxa: op.taxa.as_deref(),
             qualidade: op.qualidade.as_deref(),

@@ -848,6 +848,10 @@ t-ecc68ba3 = 重新扫描全部
 # tr: 重新扫描全部？
 t-588dc694 = 重新扫描全部？
 
+# pt: Leva a música na próxima sincronização
+# tr: 下次同步时传输该音乐
+t-17961805 = 下次同步时传输该音乐
+
 # pt: Licenças
 # tr: 许可证
 t-52bb8c96 = 许可证
@@ -872,9 +876,17 @@ t-c98a7387 = 减少动态效果
 # tr: 新增或删除的音乐会自动更新到收藏
 t-ca8780e3 = 新增或删除的音乐会自动更新到收藏
 
+# pt: Música que vem do PC
+# tr: 来自电脑的音乐
+t-a5ec3b8a = 来自电脑的音乐
+
 # pt: Na ordem do disco
 # tr: 按碟片顺序
 t-f395e454 = 按碟片顺序
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: 应用的私有文件夹，Android 会对其他应用隐藏。点击以允许访问文件，之后将移至 Music/Audiophile。
+t-da5c1ee0 = 应用的私有文件夹，Android 会对其他应用隐藏。点击以允许访问文件，之后将移至 Music/Audiophile。
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: 同步时，这里的统计发送到电脑，电脑上播放的也会计入这里
@@ -1484,6 +1496,10 @@ t-e1a91355 = 电脑上的上一首
 # tr: 艺人和专辑（或歌曲）
 t-29162074 = 艺人和专辑（或歌曲）
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: 调低电脑音量
 t-04d71df1 = 调低电脑音量
@@ -1499,6 +1515,10 @@ t-3153308c = 配合电脑上的 Audiophile，你可以在这里索取专辑（�
 # pt: Discografia
 # tr: 全部专辑
 t-539b4ff1 = 全部专辑
+
+# pt: Em andamento
+# tr: 进行中
+t-a777dfd6 = 进行中
 
 # pt: Escolher fonte
 # tr: 选择来源
@@ -1519,6 +1539,10 @@ t-ef5dd88e = 把手机连接到电脑
 # pt: Link do PC
 # tr: 电脑链接
 t-82f0b24f = 电脑链接
+
+# pt: Mexidos por último
+# tr: 最近更新
+t-4d22fb77 = 最近更新
 
 # pt: Nada tocando no PC agora
 # tr: 电脑上现在没有播放内容
@@ -1711,6 +1735,18 @@ t-a63daac7 = 正在电脑上读取请求…
 # pt: Lista de desejos
 # tr: 心愿单
 t-ef8eb6d6 = 心愿单
+
+# pt: Mais faixas
+# tr: 曲目最多
+t-fd748981 = 曲目最多
+
+# pt: Mais rápida
+# tr: 最快
+t-b9228f8d = 最快
+
+# pt: Melhor nota
+# tr: 最高评分
+t-9ff44e2e = 最高评分
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: 已在心愿单中：电脑会不时重试
@@ -4396,6 +4432,10 @@ t-c467f777 = 未能保存设置：{ $e }
 # tr: 配置“{nome}”未能运行：{e}
 t-0212dc0f = 配置“{ $nome }”未能运行：{ $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: 额外输出的文件夹（例如 MP3 文件）
+t-9e2431ec = 额外输出的文件夹（例如 MP3 文件）
+
 # pt: Pasta de recebidos
 # tr: 接收文件夹
 t-541e1169 = 接收文件夹
@@ -5901,6 +5941,10 @@ t-1894f084 = 逐词点亮
 # tr: 监视文件夹
 t-b64083fb = 监视文件夹
 
+# pt: Acrescentar uma saída
+# tr: 添加输出
+t-43480438 = 添加输出
+
 # pt: Adicionar
 # tr: 添加
 t-b04d86b5 = 添加
@@ -6085,6 +6129,10 @@ t-8e36cd95 = 歌单封面
 # tr: 内嵌封面
 t-ebb7aac1 = 内嵌封面
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 原始封面保留完整图片，适合存档
+t-0b8f289b = 原始封面保留完整图片，适合存档
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小封面、名称和控件并排显示
 t-f6739841 = 小封面、名称和控件并排显示
@@ -6237,6 +6285,14 @@ t-8b59f4ba = 撤销上一个
 # tr: 关闭时，只有已配对的设备可以连接
 t-1744711a = 关闭时，只有已配对的设备可以连接
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
+t-51f14abd = 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
+
+# pt: Desligar esta saída
+# tr: 关闭此输出
+t-8f277000 = 关闭此输出
+
 # pt: Destaque
 # tr: 强调色
 t-ba5ed679 = 强调色
@@ -6353,6 +6409,10 @@ t-f7ca18fb = 滤波器
 # tr: 滤波器 {n}
 t-166c3c27 = 滤波器 { $n }
 
+# pt: Formato dos prontos
+# tr: 已准备文件的格式
+t-e525cf36 = 已准备文件的格式
+
 # pt: Fotos e resumos dos artistas
 # tr: 艺人照片和简介
 t-13d826c2 = 艺人照片和简介
@@ -6464,6 +6524,10 @@ t-c6530741 = 已开启，但缺少收藏
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: 已开启，但未能启动（请查看日志）
 t-051d5c16 = 已开启，但未能启动（请查看日志）
+
+# pt: Ligar esta saída
+# tr: 开启此输出
+t-e43dc292 = 开启此输出
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 更高的时间线和音量条，更容易用鼠标抓取
@@ -6693,6 +6757,10 @@ t-2d5a2469 = 如何处理它们
 # tr: 如何构成一张专辑
 t-8642aa40 = 如何构成一张专辑
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: 发送到手机的格式；Opus 在同等音质下体积最小
+t-9dd503a4 = 发送到手机的格式；Opus 在同等音质下体积最小
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: 你在这里听的内容，供手机汇总
 t-01bea01a = 你在这里听的内容，供手机汇总
@@ -6733,10 +6801,6 @@ t-e804dfe4 = 声音播放的位置
 # tr: 不透明度
 t-2f40c651 = 不透明度
 
-# pt: Opus para o celular
-# tr: 给手机的 Opus
-t-374c65af = 给手机的 Opus
-
 # pt: Organizar arquivos
 # tr: 整理文件
 t-080848de = 整理文件
@@ -6744,6 +6808,10 @@ t-080848de = 整理文件
 # pt: Organizar e converter
 # tr: 整理和转换
 t-361b9cad = 整理和转换
+
+# pt: Original
+# tr: 原始
+t-a2fe7692 = 原始
 
 # pt: Ouvir os sons
 # tr: 试听音效
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: 每秒帧数
 t-05da61e8 = 每秒帧数
 
+# pt: Qualidade dos prontos
+# tr: 已准备文件的音质
+t-72eb2e1c = 已准备文件的音质
+
+# pt: Qualidade e capa
+# tr: 音质与封面
+t-e75af6bd = 音质与封面
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: 应用为排查问题记录多少内容。下次打开时生效
 t-d88da3e8 = 应用为排查问题记录多少内容。下次打开时生效
@@ -6900,6 +6976,10 @@ t-170f5a98 = FLAC 和 Ogg 使用 RATING，MP3 和 WAV 使用 POPM。音频不会
 # pt: Recebidos
 # tr: 已接收
 t-f26f4d79 = 已接收
+
+# pt: Recomprimir o que já tem perdas
+# tr: 重新压缩已有损耗的文件
+t-f5d89fdf = 重新压缩已有损耗的文件
 
 # pt: Registro
 # tr: 日志
@@ -6941,6 +7021,14 @@ t-c68b6abe = 当前输出
 # tr: 所选输出（当前已关闭）
 t-356e2f5f = 所选输出（当前已关闭）
 
+# pt: Saída {n}
+# tr: 输出 {n}
+t-c20f0b12 = 输出 { $n }
+
+# pt: Saídas extras
+# tr: 额外输出
+t-91c84352 = 额外输出
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: 扣留可疑专辑，等你决定
 t-e5f070e5 = 扣留可疑专辑，等你决定
@@ -6952,6 +7040,10 @@ t-4f3047f2 = 没有更新地址
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: 采样率变化时无间隔；这些歌曲将不再是 bit-perfect
 t-bcf5fdfa = 采样率变化时无间隔；这些歌曲将不再是 bit-perfect
+
+# pt: Sem perdas
+# tr: 无损
+t-78412809 = 无损
 
 # pt: Sempre por cima
 # tr: 始终置顶
@@ -7045,6 +7137,10 @@ t-c54be087 = 试试其他词：主题、文件夹、均衡器、快捷键…
 # tr: 从收藏中移除
 t-a9869760 = 从收藏中移除
 
+# pt: Tirar esta saída
+# tr: 移除此输出
+t-f90a44d9 = 移除此输出
+
 # pt: Travar a posição
 # tr: 锁定位置
 t-eda01912 = 锁定位置
@@ -7060,6 +7156,10 @@ t-955dffb5 = 用简短的过渡代替位移动画。在你更改之前跟随 Win
 # pt: Trocar
 # tr: 更换
 t-028d417a = 更换
+
+# pt: Trocar a pasta
+# tr: 更换文件夹
+t-a02ffebe = 更换文件夹
 
 # pt: Trocar os apps
 # tr: 切换应用
@@ -7093,6 +7193,10 @@ t-e791dd9d = 每首歌曲旁边一个
 # tr: 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
 t-b8a34cfe = 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+t-8f3617d9 = 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+
 # pt: Uma pasta de gênero antes do artista
 # tr: 在艺人之前加一级曲风文件夹
 t-6f3d6a0a = 在艺人之前加一级曲风文件夹
@@ -7104,6 +7208,10 @@ t-dac4143e = 使用 ReplayGain 标签让所有内容以相同音量播放。“�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: 请将 Ctrl、Alt 或 Win 与一个按键组合使用。Esc 取消。
 t-53995d09 = 请将 Ctrl、Alt 或 Win 与一个按键组合使用。Esc 取消。
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 和 V2：可变比特率（V0 最佳）；默认 {q}
+t-593040fc = V0 和 V2：可变比特率（V0 最佳）；默认 { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: 假 FLAC 的无损版本（{a0}）
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } 个图标
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}。在你修正之前，应用将使用默认主题
 t-27e9e1a9 = { $e }。在你修正之前，应用将使用默认主题
+
+# pt: {p} · desligada
+# tr: {p} · 已关闭
+t-8c40c430 = { $p } · 已关闭
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 未选择

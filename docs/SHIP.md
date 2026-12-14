@@ -167,17 +167,35 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     acende quando se tenta arrastar.
   - *Ícone:* tocando de uma playlist, o ícone da janela usa a capa dela (mosaico 2×2 com 4 capas). O ícone da
     bandeja passa a ser o do app (era um disco desenhado).
-  - *Padrões = a configuração do usuário:* tema preto, destaque #E8508C, texto 110 %, barras grossas,
-    visualizador "barras" a 60 qps, mini capa travado, ReplayGain por faixa, bandeja ao minimizar e fechar,
-    capa no ícone, esconder duplicadas, seções recolhidas, separadores de artista, letras não baixadas, e no
-    Soulseek amigos primeiro/sem limite, filtros ligados e envio na fila. Ficaram de fora o idioma (segue o
-    sistema), o envio remoto (segurança), volume, caminhos e contas.
+  - *Padrões:* só o comportamento do app vira padrão (ReplayGain por faixa, bandeja ao minimizar e fechar,
+    capa no ícone, esconder duplicadas, letras não baixadas). Aparência (cor, texto, visualizador, mini) e
+    Soulseek voltaram aos padrões de antes, a pedido.
   - *ListenBrainz:* "o token não vale mais" era um 401 do `submit-listens` porque a conta MetaBrainz não tem
     e-mail confirmado (o `validate-token` diz que o token vale). Agora a mensagem diz isso, as escutas ficam
     guardadas e o envio espera mais entre tentativas.
   - *Last.fm:* desde 01/12/2026 chave nova exige Last.fm Pro; chave antiga segue com scrobble e "tocando
     agora" de graça, mas `track.love` passou a exigir Pro: o "Amei" falho agora só vai ao log, sem aviso.
     O passo a passo da conexão diz isso. Mensagens dos serviços traduzidas (24 idiomas).
+- **Segundo retorno (14/12, ainda não publicado):**
+  - *CI:* o e-mail de falha do `126fbac` foi o GitHub sem máquina macOS ("job was not acquired"); Windows,
+    Linux e Android passaram. O job do macOS agora tem `continue-on-error` (falha de lá não reprova o CI).
+  - *Estatísticas:* "Black Country, New Road" virava dois artistas. Separador de pontuação (vírgula, `&`,
+    `/`) só divide quando o nome inteiro não é artista de álbum e ao menos uma parte aparece sozinha em outra
+    faixa; `feat.`/`with` dividem sempre. No celular, o artista vem da coleção (o histórico guardava os nomes
+    juntos por ", ").
+  - *Celular sem achar as músicas:* elas iam para a pasta privada do app, que o Android esconde. Com "acesso
+    a todos os arquivos" vão para `<pasta escolhida ou Música>/Audiophile`, os arquivos já recebidos são
+    levados para lá e o banco (notas, histórico, playlists) acompanha (`Banco::mover_pasta`). Em
+    Configurações › Biblioteca, "Música que vem do PC" mostra o destino e pede a permissão.
+  - *Pedidos do celular:* os candidatos aparecem a cada 2 s durante a busca (antes, só no fim dos 12 s) e dá
+    para escolher antes de acabar; até 100 candidatos. Ordenar candidatos (nota, qualidade, rapidez, mais
+    faixas, tamanho) e pedidos (recentes, em andamento, mexidos por último, A–Z).
+  - *Esteira modular:* MP3 (ou outro com perdas) não é mais recomprimido para Opus: vai como está, também
+    MP3→MP3 em outra qualidade ("Recomprimir o que já tem perdas", desligado). Formato dos prontos (Opus, MP3,
+    AAC) com qualidade por formato (Opus 96–256k; MP3 V2/V0/256k/320k; AAC 192–320k). Saídas extras (até 4):
+    pasta, formato (MP3, Opus, AAC, FLAC), qualidade e capa (original/600/1000), ligar/desligar; uma saída que
+    falha fica no laudo e não segura o pedido.
+
 - **1.0.7 (14/12, publicada):** `Audiophile-1.0.7-windows-x64.zip` `b38cb38e…44f72a1a` + `.sha256` + `.sig`
   (conferida baixando do GitHub), `Audiophile-1.0.7.apk` `18b3ca38…438f16be` (versionCode 107, mesmo certificado
   `5132e8c5…89e5`, núcleo recompilado no build do APK; instalou por cima da 1.0.6 no emulador e abriu sem

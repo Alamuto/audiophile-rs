@@ -48,7 +48,14 @@ pub(super) struct Coleta {
     pedido: String,
     inicio: f64,
     respostas: Vec<Resposta>,
+    /// quantas respostas havia na última vez que os candidatos parciais foram publicados, e quando
+    publicadas: usize,
+    publicada_em: f64,
 }
+
+/// De quanto em quanto tempo, durante a busca, os candidatos até ali são publicados no pedido (quem
+/// olha de fora, como o celular, vê os resultados chegando em vez de esperar a janela inteira).
+pub const PARCIAL_S: f64 = 2.0;
 
 /// As buscas da esteira (em memória: ao reabrir, o relógio busca de novo o que estava buscando).
 #[derive(Default)]
@@ -528,6 +535,8 @@ impl Esteira {
                         pedido: p.id.clone(),
                         inicio: agora,
                         respostas: Vec::new(),
+                        publicadas: 0,
+                        publicada_em: agora,
                     },
                 );
                 if p.estado != Estado::Buscando {
@@ -604,6 +613,7 @@ impl Esteira {
     pub fn coletar(&mut self, agora: f64, fechar: bool) -> Res<()> {
         let tokens_: Vec<u32> = self.buscas.ativas.keys().copied().collect();
         let mut prontas = Vec::new();
+        let mut parciais = Vec::new();
         for t in tokens_ {
             let novas = match (&self.rede, self.buscas.ativas.get(&t)) {
                 (Some(r), Some(c)) => r.respostas(t, c.respostas.len()),
@@ -613,7 +623,16 @@ impl Esteira {
                 c.respostas.extend(novas);
                 if fechar || c.respostas.len() >= MAX_RESPOSTAS || agora - c.inicio >= JANELA_S {
                     prontas.push(t);
+                } else if c.respostas.len() > c.publicadas && agora - c.publicada_em >= PARCIAL_S {
+                    c.publicadas = c.respostas.len();
+                    c.publicada_em = agora;
+                    parciais.push(t);
                 }
+            }
+        }
+        for t in parciais {
+            if let Err(e) = self.publicar_parcial(t) {
+                tracing::warn!("esteira: resultados parciais: {e}");
             }
         }
         for t in prontas {
@@ -642,6 +661,41 @@ impl Esteira {
         m
     }
 
+    /// Os candidatos até aqui de uma busca ainda aberta, gravados no pedido (o estado não muda; ao fechar
+    /// a janela, `terminar_busca` decide como sempre).
+    fn publicar_parcial(&mut self, token: u32) -> Res<()> {
+        let Some(c) = self.buscas.ativas.get(&token) else {
+            return Ok(());
+        };
+        let Some(p) = self.pedidos.obter(&c.pedido)? else {
+            return Ok(());
+        };
+        if p.estado != Estado::Buscando || tipo_de(&busca_de(&p)) == Tipo::Artista {
+            return Ok(());
+        }
+        let cands = self.ranquear_coleta(&p, &c.respostas);
+        self.guardar_candidatos(&p.id, &cands)
+    }
+
+    fn ranquear_coleta(&self, p: &Pedido, respostas: &[Resposta]) -> Vec<Candidato> {
+        let b = busca_de(p);
+        let tipo = tipo_de(&b);
+        let op = Opcoes {
+            tipo: if tipo == Tipo::Faixa { Tipo::Faixa } else { Tipo::Album },
+            com_perdas: sim(&b, "com_perdas"),
+            confiabilidade: self.confiabilidade(respostas),
+            ..Default::default()
+        };
+        let consulta = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
+        let mut cands = ranqueamento::ranquear(&consulta, respostas, &op);
+        if let Some(f) = &self.ja_tenho {
+            for x in &mut cands {
+                x.na_colecao = (!x.artista.is_empty() || !x.album.is_empty()) && f(&x.artista, &x.album);
+            }
+        }
+        cands
+    }
+
     fn terminar_busca(&mut self, c: Coleta) -> Res<()> {
         let Some(p) = self.pedidos.obter(&c.pedido)? else {
             return Ok(());
@@ -649,21 +703,7 @@ impl Esteira {
         if p.estado != Estado::Buscando {
             return Ok(());
         }
-        let b = busca_de(&p);
-        let tipo = tipo_de(&b);
-        let op = Opcoes {
-            tipo: if tipo == Tipo::Faixa { Tipo::Faixa } else { Tipo::Album },
-            com_perdas: sim(&b, "com_perdas"),
-            confiabilidade: self.confiabilidade(&c.respostas),
-            ..Default::default()
-        };
-        let consulta = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
-        let mut cands = ranqueamento::ranquear(&consulta, &c.respostas, &op);
-        if let Some(f) = &self.ja_tenho {
-            for x in &mut cands {
-                x.na_colecao = (!x.artista.is_empty() || !x.album.is_empty()) && f(&x.artista, &x.album);
-            }
-        }
+        let cands = self.ranquear_coleta(&p, &c.respostas);
         let n = c.respostas.len();
         self.mexer_laudo(&p.id, |m| {
             m.insert("respostas".into(), json!(n));
@@ -904,6 +944,18 @@ impl Esteira {
                 p = self.pedidos.mover(id, Estado::Escolhendo, "escolha manual")?;
             }
             Estado::Escolhendo => {}
+            // escolheu entre os resultados parciais, com a busca ainda aberta: ela para aqui
+            Estado::Buscando => {
+                if let Some(t) = self.buscas.de(id) {
+                    self.buscas.ativas.remove(&t);
+                    if let Some(r) = &self.rede {
+                        r.encerrar(t);
+                    }
+                }
+                p = self
+                    .pedidos
+                    .mover(id, Estado::Escolhendo, "escolhido durante a busca")?;
+            }
             _ => {
                 return Err(ErroAcao::Conflito(
                     "este pedido não está esperando uma escolha de fonte".into(),

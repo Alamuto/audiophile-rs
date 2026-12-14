@@ -848,6 +848,10 @@ t-ecc68ba3 = 전체 다시 스캔
 # tr: 전체를 다시 스캔할까요?
 t-588dc694 = 전체를 다시 스캔할까요?
 
+# pt: Leva a música na próxima sincronização
+# tr: 다음 동기화 때 음악 가져오기
+t-17961805 = 다음 동기화 때 음악 가져오기
+
 # pt: Licenças
 # tr: 라이선스
 t-52bb8c96 = 라이선스
@@ -872,9 +876,17 @@ t-c98a7387 = 움직임 줄이기
 # tr: 새로 추가되거나 삭제된 음악이 컬렉션에 자동으로 반영돼요
 t-ca8780e3 = 새로 추가되거나 삭제된 음악이 컬렉션에 자동으로 반영돼요
 
+# pt: Música que vem do PC
+# tr: PC에서 온 음악
+t-a5ec3b8a = PC에서 온 음악
+
 # pt: Na ordem do disco
 # tr: 디스크 순서대로
 t-f395e454 = 디스크 순서대로
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: 앱 비공개 폴더예요(다른 앱에서는 보이지 않아요). 탭해서 파일 접근을 허용하면 Music/Audiophile로 이동해요.
+t-da5c1ee0 = 앱 비공개 폴더예요(다른 앱에서는 보이지 않아요). 탭해서 파일 접근을 허용하면 Music/Audiophile로 이동해요.
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: 동기화할 때 이곳 통계는 PC로 가고 PC에서 재생한 것은 여기에 더해집니다
@@ -1484,6 +1496,10 @@ t-e1a91355 = PC에서 이전 곡
 # tr: 아티스트와 앨범 (또는 곡)
 t-29162074 = 아티스트와 앨범 (또는 곡)
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: PC 볼륨 낮추기
 t-04d71df1 = PC 볼륨 낮추기
@@ -1499,6 +1515,10 @@ t-3153308c = PC의 Audiophile과 연결하면 여기서 앨범을 요청하고 (
 # pt: Discografia
 # tr: 디스코그래피
 t-539b4ff1 = 디스코그래피
+
+# pt: Em andamento
+# tr: 진행 중
+t-a777dfd6 = 진행 중
 
 # pt: Escolher fonte
 # tr: 소스 선택
@@ -1519,6 +1539,10 @@ t-ef5dd88e = 휴대폰을 PC에 연결하세요
 # pt: Link do PC
 # tr: PC 링크
 t-82f0b24f = PC 링크
+
+# pt: Mexidos por último
+# tr: 최근 수정순
+t-4d22fb77 = 최근 수정순
 
 # pt: Nada tocando no PC agora
 # tr: 지금 PC에서 재생 중인 곡이 없어요
@@ -1711,6 +1735,18 @@ t-a63daac7 = PC에서 요청을 읽는 중…
 # pt: Lista de desejos
 # tr: 위시리스트
 t-ef8eb6d6 = 위시리스트
+
+# pt: Mais faixas
+# tr: 트랙 많은 순
+t-fd748981 = 트랙 많은 순
+
+# pt: Mais rápida
+# tr: 가장 빠른 순
+t-b9228f8d = 가장 빠른 순
+
+# pt: Melhor nota
+# tr: 최고 점수
+t-9ff44e2e = 최고 점수
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: 위시리스트에 있어요. PC가 가끔씩 다시 시도해요
@@ -4396,6 +4432,10 @@ t-c467f777 = 설정을 저장하지 못했어요: { $e }
 # tr: “{nome}” 프로필을 실행하지 못했어요: {e}
 t-0212dc0f = “{ $nome }” 프로필을 실행하지 못했어요: { $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: 추가 출력 폴더 (예: MP3 파일)
+t-9e2431ec = 추가 출력 폴더 (예: MP3 파일)
+
 # pt: Pasta de recebidos
 # tr: 받은 파일 폴더
 t-541e1169 = 받은 파일 폴더
@@ -5901,6 +5941,10 @@ t-1894f084 = 단어 단위로 강조
 # tr: 폴더 감시
 t-b64083fb = 폴더 감시
 
+# pt: Acrescentar uma saída
+# tr: 출력 추가
+t-43480438 = 출력 추가
+
 # pt: Adicionar
 # tr: 추가
 t-b04d86b5 = 추가
@@ -6085,6 +6129,10 @@ t-8e36cd95 = 재생목록 커버
 # tr: 내장 커버
 t-ebb7aac1 = 내장 커버
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
+t-0b8f289b = 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 작은 커버, 이름, 컨트롤을 나란히 표시해요
 t-f6739841 = 작은 커버, 이름, 컨트롤을 나란히 표시해요
@@ -6237,6 +6285,14 @@ t-8b59f4ba = 마지막 작업 취소
 # tr: 꺼 두면 이미 페어링된 기기만 연결돼요
 t-1744711a = 꺼 두면 이미 페어링된 기기만 연결돼요
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: 끔: MP3(때로는 가장 좋은 버전)는 음질 손실 없이 그대로 전송돼요
+t-51f14abd = 끔: MP3(때로는 가장 좋은 버전)는 음질 손실 없이 그대로 전송돼요
+
+# pt: Desligar esta saída
+# tr: 이 출력 끄기
+t-8f277000 = 이 출력 끄기
+
 # pt: Destaque
 # tr: 강조 색상
 t-ba5ed679 = 강조 색상
@@ -6353,6 +6409,10 @@ t-f7ca18fb = 필터
 # tr: 필터 {n}
 t-166c3c27 = 필터 { $n }
 
+# pt: Formato dos prontos
+# tr: 준비된 파일 형식
+t-e525cf36 = 준비된 파일 형식
+
 # pt: Fotos e resumos dos artistas
 # tr: 아티스트 사진 및 소개
 t-13d826c2 = 아티스트 사진 및 소개
@@ -6464,6 +6524,10 @@ t-c6530741 = 켜져 있지만 컬렉션이 없어요
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: 켜져 있지만 시작되지 않았어요 (로그를 확인하세요)
 t-051d5c16 = 켜져 있지만 시작되지 않았어요 (로그를 확인하세요)
+
+# pt: Ligar esta saída
+# tr: 이 출력 켜기
+t-e43dc292 = 이 출력 켜기
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 타임라인과 볼륨 슬라이더가 더 커서 마우스로 잡기 쉬워요
@@ -6693,6 +6757,10 @@ t-2d5a2469 = 이것들을 어떻게 할까요
 # tr: 앨범을 구성하는 기준
 t-8642aa40 = 앨범을 구성하는 기준
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: 휴대폰으로 보낼 형식이에요. Opus는 같은 음질에서 가장 작아요
+t-9dd503a4 = 휴대폰으로 보낼 형식이에요. Opus는 같은 음질에서 가장 작아요
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: 여기서 들은 음악을 휴대폰이 합산하도록 전달해요
 t-01bea01a = 여기서 들은 음악을 휴대폰이 합산하도록 전달해요
@@ -6733,10 +6801,6 @@ t-e804dfe4 = 소리가 재생되는 곳
 # tr: 불투명도
 t-2f40c651 = 불투명도
 
-# pt: Opus para o celular
-# tr: 휴대폰용 Opus
-t-374c65af = 휴대폰용 Opus
-
 # pt: Organizar arquivos
 # tr: 파일 정리
 t-080848de = 파일 정리
@@ -6744,6 +6808,10 @@ t-080848de = 파일 정리
 # pt: Organizar e converter
 # tr: 정리 및 변환
 t-361b9cad = 정리 및 변환
+
+# pt: Original
+# tr: 원본
+t-a2fe7692 = 원본
 
 # pt: Ouvir os sons
 # tr: 소리 들어 보기
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: 초당 프레임 수
 t-05da61e8 = 초당 프레임 수
 
+# pt: Qualidade dos prontos
+# tr: 준비된 파일 음질
+t-72eb2e1c = 준비된 파일 음질
+
+# pt: Qualidade e capa
+# tr: 음질 및 커버
+t-e75af6bd = 음질 및 커버
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: 버그를 찾기 위해 앱이 기록하는 양이에요. 다음에 열 때 적용돼요
 t-d88da3e8 = 버그를 찾기 위해 앱이 기록하는 양이에요. 다음에 열 때 적용돼요
@@ -6900,6 +6976,10 @@ t-170f5a98 = FLAC과 Ogg에는 RATING, MP3와 WAV에는 POPM으로 기록해요.
 # pt: Recebidos
 # tr: 받은 파일
 t-f26f4d79 = 받은 파일
+
+# pt: Recomprimir o que já tem perdas
+# tr: 손실 압축된 파일 다시 압축
+t-f5d89fdf = 손실 압축된 파일 다시 압축
 
 # pt: Registro
 # tr: 로그
@@ -6941,6 +7021,14 @@ t-c68b6abe = 현재 출력
 # tr: 선택한 출력 (현재 꺼짐)
 t-356e2f5f = 선택한 출력 (현재 꺼짐)
 
+# pt: Saída {n}
+# tr: 출력 {n}
+t-c20f0b12 = 출력 { $n }
+
+# pt: Saídas extras
+# tr: 추가 출력
+t-91c84352 = 추가 출력
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: 결정할 때까지 의심스러운 앨범을 보류해요
 t-e5f070e5 = 결정할 때까지 의심스러운 앨범을 보류해요
@@ -6952,6 +7040,10 @@ t-4f3047f2 = 업데이트 주소 없음
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: 샘플링 레이트가 바뀔 때 끊김이 없어요. 그런 곡은 더 이상 비트 퍼펙트가 아니에요
 t-bcf5fdfa = 샘플링 레이트가 바뀔 때 끊김이 없어요. 그런 곡은 더 이상 비트 퍼펙트가 아니에요
+
+# pt: Sem perdas
+# tr: 무손실
+t-78412809 = 무손실
 
 # pt: Sempre por cima
 # tr: 항상 위에 표시
@@ -7045,6 +7137,10 @@ t-c54be087 = 다른 단어로 검색해 보세요: 테마, 폴더, 이퀄라이�
 # tr: 컬렉션에서 제거
 t-a9869760 = 컬렉션에서 제거
 
+# pt: Tirar esta saída
+# tr: 이 출력 삭제
+t-f90a44d9 = 이 출력 삭제
+
 # pt: Travar a posição
 # tr: 위치 고정
 t-eda01912 = 위치 고정
@@ -7060,6 +7156,10 @@ t-955dffb5 = 이동 효과를 짧은 전환으로 바꿔요. 여기서 바꾸기
 # pt: Trocar
 # tr: 변경
 t-028d417a = 변경
+
+# pt: Trocar a pasta
+# tr: 폴더 변경
+t-a02ffebe = 폴더 변경
 
 # pt: Trocar os apps
 # tr: 앱 전환
@@ -7093,6 +7193,10 @@ t-e791dd9d = 각 곡 옆에 하나씩
 # tr: 한 곡이 사라지는 동안 다음 곡이 들어와요. 끄면 간격이 전혀 없어요
 t-b8a34cfe = 한 곡이 사라지는 동안 다음 곡이 들어와요. 끄면 간격이 전혀 없어요
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
+t-8f3617d9 = 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
+
 # pt: Uma pasta de gênero antes do artista
 # tr: 아티스트 앞에 장르 폴더를 둬요
 t-6f3d6a0a = 아티스트 앞에 장르 폴더를 둬요
@@ -7104,6 +7208,10 @@ t-dac4143e = ReplayGain 태그로 모든 곡을 같은 음량으로 재생해요
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt 또는 Win과 함께 키를 누르세요. Esc로 취소해요.
 t-53995d09 = Ctrl, Alt 또는 Win과 함께 키를 누르세요. Esc로 취소해요.
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 및 V2: 가변 비트레이트 (V0이 최고); 기본 {q}
+t-593040fc = V0 및 V2: 가변 비트레이트 (V0이 최고); 기본 { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: 가짜 FLAC의 무손실 버전 ({a0})
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = 아이콘 { $a0 }개
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}. 문제를 고칠 때까지 앱은 기본 테마를 사용해요
 t-27e9e1a9 = { $e }. 문제를 고칠 때까지 앱은 기본 테마를 사용해요
+
+# pt: {p} · desligada
+# tr: {p} · 꺼짐
+t-8c40c430 = { $p } · 꺼짐
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 선택되지 않음

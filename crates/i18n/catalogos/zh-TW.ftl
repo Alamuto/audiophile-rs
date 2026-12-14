@@ -848,6 +848,10 @@ t-ecc68ba3 = 重新掃描全部
 # tr: 要重新掃描全部嗎？
 t-588dc694 = 要重新掃描全部嗎？
 
+# pt: Leva a música na próxima sincronização
+# tr: 下次同步時傳送這首音樂
+t-17961805 = 下次同步時傳送這首音樂
+
 # pt: Licenças
 # tr: 授權
 t-52bb8c96 = 授權
@@ -872,9 +876,17 @@ t-c98a7387 = 減少動態效果
 # tr: 新增或刪除的音樂會自動加入收藏
 t-ca8780e3 = 新增或刪除的音樂會自動加入收藏
 
+# pt: Música que vem do PC
+# tr: 來自電腦的音樂
+t-a5ec3b8a = 來自電腦的音樂
+
 # pt: Na ordem do disco
 # tr: 依光碟順序
 t-f395e454 = 依光碟順序
+
+# pt: Na pasta privada do app, que o Android esconde dos outros apps. Toque para permitir o acesso aos arquivos e ela vai para Música/Audiophile.
+# tr: App 的私人資料夾，Android 會對其他 App 隱藏。點選以允許存取檔案，之後會移至 Music/Audiophile。
+t-da5c1ee0 = App 的私人資料夾，Android 會對其他 App 隱藏。點選以允許存取檔案，之後會移至 Music/Audiophile。
 
 # pt: Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui
 # tr: 同步時，這裡的統計會傳到電腦，電腦上播放的也會計入這裡
@@ -1484,6 +1496,10 @@ t-e1a91355 = 電腦上的上一首
 # tr: 藝人與專輯（或曲目）
 t-29162074 = 藝人與專輯（或曲目）
 
+# pt: A–Z
+# tr: A–Z
+t-cab5b917 = A–Z
+
 # pt: Baixar o volume do PC
 # tr: 調低電腦音量
 t-04d71df1 = 調低電腦音量
@@ -1499,6 +1515,10 @@ t-3153308c = 搭配電腦上的 Audiophile，你可以從這裡請求專輯（�
 # pt: Discografia
 # tr: 作品集
 t-539b4ff1 = 作品集
+
+# pt: Em andamento
+# tr: 進行中
+t-a777dfd6 = 進行中
 
 # pt: Escolher fonte
 # tr: 選擇來源
@@ -1519,6 +1539,10 @@ t-ef5dd88e = 把手機連到你的電腦
 # pt: Link do PC
 # tr: 電腦連結
 t-82f0b24f = 電腦連結
+
+# pt: Mexidos por último
+# tr: 最近更新
+t-4d22fb77 = 最近更新
 
 # pt: Nada tocando no PC agora
 # tr: 電腦目前沒有播放任何內容
@@ -1711,6 +1735,18 @@ t-a63daac7 = 正在電腦上讀取請求…
 # pt: Lista de desejos
 # tr: 願望清單
 t-ef8eb6d6 = 願望清單
+
+# pt: Mais faixas
+# tr: 曲目最多
+t-fd748981 = 曲目最多
+
+# pt: Mais rápida
+# tr: 最快
+t-b9228f8d = 最快
+
+# pt: Melhor nota
+# tr: 最高評分
+t-9ff44e2e = 最高評分
 
 # pt: Na lista de desejos: o PC tenta de tempos em tempos
 # tr: 在願望清單中：電腦會不定時重試
@@ -4396,6 +4432,10 @@ t-c467f777 = 無法儲存設定：{ $e }
 # tr: 設定檔「{nome}」未能執行：{e}
 t-0212dc0f = 設定檔「{ $nome }」未能執行：{ $e }
 
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: 額外輸出的資料夾（例如 MP3 檔案）
+t-9e2431ec = 額外輸出的資料夾（例如 MP3 檔案）
+
 # pt: Pasta de recebidos
 # tr: 收件資料夾
 t-541e1169 = 收件資料夾
@@ -5901,6 +5941,10 @@ t-1894f084 = 逐字亮起
 # tr: 監看資料夾
 t-b64083fb = 監看資料夾
 
+# pt: Acrescentar uma saída
+# tr: 新增輸出
+t-43480438 = 新增輸出
+
 # pt: Adicionar
 # tr: 新增
 t-b04d86b5 = 新增
@@ -6085,6 +6129,10 @@ t-8e36cd95 = 播放清單封面
 # tr: 內嵌封面
 t-ebb7aac1 = 內嵌封面
 
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 原始封面保留完整圖片，適合封存
+t-0b8f289b = 原始封面保留完整圖片，適合封存
+
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小封面、名稱與控制項並排
 t-f6739841 = 小封面、名稱與控制項並排
@@ -6237,6 +6285,14 @@ t-8b59f4ba = 復原上一個
 # tr: 關閉時，只有已配對的裝置能連線
 t-1744711a = 關閉時，只有已配對的裝置能連線
 
+# pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+# tr: 關閉：MP3（有時是最佳版本）原樣傳送，不再損失音質
+t-51f14abd = 關閉：MP3（有時是最佳版本）原樣傳送，不再損失音質
+
+# pt: Desligar esta saída
+# tr: 關閉此輸出
+t-8f277000 = 關閉此輸出
+
 # pt: Destaque
 # tr: 強調色
 t-ba5ed679 = 強調色
@@ -6353,6 +6409,10 @@ t-f7ca18fb = 濾波器
 # tr: 濾波器 {n}
 t-166c3c27 = 濾波器 { $n }
 
+# pt: Formato dos prontos
+# tr: 已準備檔案的格式
+t-e525cf36 = 已準備檔案的格式
+
 # pt: Fotos e resumos dos artistas
 # tr: 藝人照片與簡介
 t-13d826c2 = 藝人照片與簡介
@@ -6464,6 +6524,10 @@ t-c6530741 = 已開啟，但缺少收藏
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: 已開啟，但未能啟動（請查看記錄）
 t-051d5c16 = 已開啟，但未能啟動（請查看記錄）
+
+# pt: Ligar esta saída
+# tr: 開啟此輸出
+t-e43dc292 = 開啟此輸出
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 更高的時間軸與音量列，更容易用滑鼠抓取
@@ -6693,6 +6757,10 @@ t-2d5a2469 = 要如何處理它們
 # tr: 什麼構成一張專輯
 t-8642aa40 = 什麼構成一張專輯
 
+# pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
+# tr: 傳送到手機的格式；Opus 在相同音質下最小
+t-9dd503a4 = 傳送到手機的格式；Opus 在相同音質下最小
+
 # pt: O que você ouve aqui, para o celular somar
 # tr: 你在這裡聽的內容，讓手機能夠合計
 t-01bea01a = 你在這裡聽的內容，讓手機能夠合計
@@ -6733,10 +6801,6 @@ t-e804dfe4 = 聲音播放的位置
 # tr: 不透明度
 t-2f40c651 = 不透明度
 
-# pt: Opus para o celular
-# tr: 手機用的 Opus
-t-374c65af = 手機用的 Opus
-
 # pt: Organizar arquivos
 # tr: 整理檔案
 t-080848de = 整理檔案
@@ -6744,6 +6808,10 @@ t-080848de = 整理檔案
 # pt: Organizar e converter
 # tr: 整理與轉換
 t-361b9cad = 整理與轉換
+
+# pt: Original
+# tr: 原始
+t-a2fe7692 = 原始
 
 # pt: Ouvir os sons
 # tr: 試聽音效
@@ -6885,6 +6953,14 @@ t-d40c0ffc = Q
 # tr: 每秒影格數
 t-05da61e8 = 每秒影格數
 
+# pt: Qualidade dos prontos
+# tr: 已準備檔案的音質
+t-72eb2e1c = 已準備檔案的音質
+
+# pt: Qualidade e capa
+# tr: 音質與封面
+t-e75af6bd = 音質與封面
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: App 為找出錯誤所記錄的詳細程度。下次開啟時生效
 t-d88da3e8 = App 為找出錯誤所記錄的詳細程度。下次開啟時生效
@@ -6900,6 +6976,10 @@ t-170f5a98 = FLAC 與 Ogg 使用 RATING，MP3 與 WAV 使用 POPM。音訊不會
 # pt: Recebidos
 # tr: 收件匣
 t-f26f4d79 = 收件匣
+
+# pt: Recomprimir o que já tem perdas
+# tr: 重新壓縮已有損失的檔案
+t-f5d89fdf = 重新壓縮已有損失的檔案
 
 # pt: Registro
 # tr: 記錄
@@ -6941,6 +7021,14 @@ t-c68b6abe = 目前輸出
 # tr: 所選輸出（目前已關閉）
 t-356e2f5f = 所選輸出（目前已關閉）
 
+# pt: Saída {n}
+# tr: 輸出 {n}
+t-c20f0b12 = 輸出 { $n }
+
+# pt: Saídas extras
+# tr: 額外輸出
+t-91c84352 = 額外輸出
+
 # pt: Segura o álbum suspeito até você decidir
 # tr: 先扣住可疑的專輯，等你決定
 t-e5f070e5 = 先扣住可疑的專輯，等你決定
@@ -6952,6 +7040,10 @@ t-4f3047f2 = 沒有更新位址
 # pt: Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
 # tr: 取樣率改變時不留空白；這些曲目將不再是 Bit-perfect
 t-bcf5fdfa = 取樣率改變時不留空白；這些曲目將不再是 Bit-perfect
+
+# pt: Sem perdas
+# tr: 無損
+t-78412809 = 無損
 
 # pt: Sempre por cima
 # tr: 永遠在最上層
@@ -7045,6 +7137,10 @@ t-c54be087 = 試試其他字詞：主題、資料夾、等化器、捷徑…
 # tr: 從收藏中移除
 t-a9869760 = 從收藏中移除
 
+# pt: Tirar esta saída
+# tr: 移除此輸出
+t-f90a44d9 = 移除此輸出
+
 # pt: Travar a posição
 # tr: 鎖定位置
 t-eda01912 = 鎖定位置
@@ -7060,6 +7156,10 @@ t-955dffb5 = 以簡短的轉場取代位移動畫。在你於此變更前會跟�
 # pt: Trocar
 # tr: 更換
 t-028d417a = 更換
+
+# pt: Trocar a pasta
+# tr: 更換資料夾
+t-a02ffebe = 更換資料夾
 
 # pt: Trocar os apps
 # tr: 切換 App
@@ -7093,6 +7193,10 @@ t-e791dd9d = 每首曲目旁各一個
 # tr: 一首曲目淡出時，下一首同時淡入。關閉時：完全沒有間隔
 t-b8a34cfe = 一首曲目淡出時，下一首同時淡入。關閉時：完全沒有間隔
 
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 另一個資料夾，使用其他格式（例如全部也轉為 MP3，任何地方都能播放）
+t-8f3617d9 = 另一個資料夾，使用其他格式（例如全部也轉為 MP3，任何地方都能播放）
+
 # pt: Uma pasta de gênero antes do artista
 # tr: 在藝人前加一層曲風資料夾
 t-6f3d6a0a = 在藝人前加一層曲風資料夾
@@ -7104,6 +7208,10 @@ t-dac4143e = 使用 ReplayGain 標籤，讓所有內容以相同音量播放。�
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: 請搭配 Ctrl、Alt 或 Win 與另一個按鍵。按 Esc 取消。
 t-53995d09 = 請搭配 Ctrl、Alt 或 Win 與另一個按鍵。按 Esc 取消。
+
+# pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
+# tr: V0 和 V2：可變位元率（V0 最佳）；預設 {q}
+t-593040fc = V0 和 V2：可變位元率（V0 最佳）；預設 { $q }
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: 假 FLAC 的無損版本（{a0}）
@@ -7272,6 +7380,10 @@ t-ed3e8ed2 = { $a0 } 個圖示
 # pt: {e}. O app está usando o tema padrão até você corrigir
 # tr: {e}。在你修正之前，App 會使用預設主題
 t-27e9e1a9 = { $e }。在你修正之前，App 會使用預設主題
+
+# pt: {p} · desligada
+# tr: {p} · 已關閉
+t-8c40c430 = { $p } · 已關閉
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 未選擇
