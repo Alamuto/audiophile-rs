@@ -146,7 +146,12 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
   `84865420…71acb819` (mesma chave da 1.0.4, conferido com `apksigner`; versionCode 105). Notas em
   `docs/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
   estresse da ligação (entradas abaixo). `releases/latest` aponta para a v1.0.5.
-- **Transferência direta mais rápida (14/12; ainda não publicado):** medido no Linux com `tc netem` (atraso,
+- **1.0.7 (14/12, publicada):** `Audiophile-1.0.7-windows-x64.zip` `b38cb38e…44f72a1a` + `.sha256` + `.sig`
+  (conferida baixando do GitHub), `Audiophile-1.0.7.apk` `18b3ca38…438f16be` (versionCode 107, mesmo certificado
+  `5132e8c5…89e5`, núcleo recompilado no build do APK; instalou por cima da 1.0.6 no emulador e abriu sem
+  erro). CI verde nos 3 sistemas + Android. Notas em `docs/NOTAS-1.0.7.md`. É a primeira atualização que a 1.0.6
+  instala exigindo a assinatura.
+- **Transferência direta mais rápida (14/12; publicado na 1.0.7):** medido no Linux com `tc netem` (atraso,
   banda e perda feitos pelo próprio sistema), o mesmo conteúdo antes (1.0.6) → depois, `zz_velocidade_direta`:
   6 ms de ida e volta 113 → 219 MB/s em arquivos grandes, 13 → 45 em arquivos de 200 KB; 20 ms 41 → 88 e
   4,7 → 17,6; 0,5 % de perda 10,6 → 111; 200 Mbit com 1 % de perda 2,1 → 18,6; 100 ms 8,7 → 22,7; enlace de
