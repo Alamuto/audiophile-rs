@@ -6085,6 +6085,10 @@ t-094018dc = Заголовок окна Windows
 # tr: Толстые полосы
 t-a2ed1644 = Толстые полосы
 
+# pt: Bolinha
+# tr: Точка
+t-29dbdc66 = Точка
+
 # pt: Botão parar
 # tr: Кнопка «Стоп»
 t-61347135 = Кнопка «Стоп»
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Обложка плейлистов
 # pt: Capa embutida
 # tr: Встроенная обложка
 t-ebb7aac1 = Встроенная обложка
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Обложка на значке панели задач
+t-52bffc7a = Обложка на значке панели задач
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Оригинал сохраняет всю картинку, хорошо для архива
@@ -6665,6 +6673,10 @@ t-378c0171 = Нет настроек по этому запросу
 # tr: Папок пока нет
 t-102365bf = Папок пока нет
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: В нижнем углу: янтарная точка или значок приложения, чтобы найти Audiophile на панели задач
+t-bb2725c4 = В нижнем углу: янтарная точка или значок приложения, чтобы найти Audiophile на панели задач
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: В макете с обложкой название и исполнитель не пропадают, когда мышь уходит
 t-96981dc3 = В макете с обложкой название и исполнитель не пропадают, когда мышь уходит
@@ -6776,6 +6788,10 @@ t-baa3e97e = Тема Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Название всегда остаётся. Это также можно изменить правым кликом по заголовку списка
 t-ca4f0ea3 = Название всегда остаётся. Это также можно изменить правым кликом по заголовку списка
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Значок Audiophile становится обложкой играющей песни
+t-16afe436 = Значок Audiophile становится обложкой играющей песни
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Смотрит на спектр в поисках среза MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = По треку
 # tr: По альбому
 t-7a99a96a = По альбому
 
+# pt: Precisa da capa no ícone
+# tr: Требуется обложка на значке
+t-ab786bca = Требуется обложка на значке
+
 # pt: Procurando arquivos nas pastas
 # tr: Ищем файлы в папках
 t-95af3ab6 = Ищем файлы в папках
@@ -7033,6 +7053,10 @@ t-91c84352 = Доп. выводы
 # tr: Удерживает подозрительный альбом, пока вы не решите
 t-e5f070e5 = Удерживает подозрительный альбом, пока вы не решите
 
+# pt: Selo na capa do ícone
+# tr: Значок на обложке иконки
+t-0dd67e44 = Значок на обложке иконки
+
 # pt: Sem endereço de atualizações
 # tr: Нет адреса обновлений
 t-4f3047f2 = Нет адреса обновлений
@@ -7084,6 +7108,14 @@ t-ecf2458f = Добавляется к трекам с ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Исчезает с панели задач, остаётся только значок
 t-2e8a5eae = Исчезает с панели задач, остаётся только значок
+
+# pt: Símbolo
+# tr: Символ
+t-3ddcdf2b = Символ
+
+# pt: Só a capa
+# tr: Только обложка
+t-04e70a32 = Только обложка
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Только уведомляет; скачивание и установку всегда запускаете вы
@@ -8401,10 +8433,6 @@ t-4329fcae = Авторизуйте Audiophile в браузере. Ваш па�
 # tr: АККАУНТЫ
 t-4f0bb9f5 = АККАУНТЫ
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Обложка на значке панели задач
-t-52bffc7a = Обложка на значке панели задач
-
 # pt: Chave da API
 # tr: Ключ API
 t-3d8f5573 = Ключ API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · дата, лейбл и тип по ID из тего
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: На странице Last.fm, открывшейся в браузере, нажмите «Yes, allow access». Это окно продолжит само.
 t-6a385032 = На странице Last.fm, открывшейся в браузере, нажмите «Yes, allow access». Это окно продолжит само.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Значок Audiophile становится обложкой играющей песни
-t-16afe436 = Значок Audiophile становится обложкой играющей песни
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Скробблинг и «любимое» в вашем профиле

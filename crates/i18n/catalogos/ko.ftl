@@ -6085,6 +6085,10 @@ t-094018dc = Windows 제목 표시줄
 # tr: 굵은 막대
 t-a2ed1644 = 굵은 막대
 
+# pt: Bolinha
+# tr: 점
+t-29dbdc66 = 점
+
 # pt: Botão parar
 # tr: 정지 버튼
 t-61347135 = 정지 버튼
@@ -6128,6 +6132,10 @@ t-8e36cd95 = 재생목록 커버
 # pt: Capa embutida
 # tr: 내장 커버
 t-ebb7aac1 = 내장 커버
+
+# pt: Capa no ícone da barra de tarefas
+# tr: 작업 표시줄 아이콘에 커버 표시
+t-52bffc7a = 작업 표시줄 아이콘에 커버 표시
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
@@ -6665,6 +6673,10 @@ t-378c0171 = 일치하는 설정이 없어요
 # tr: 아직 폴더가 없어요
 t-102365bf = 아직 폴더가 없어요
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: 아래쪽 모서리에 호박색 점 또는 앱 기호를 표시해 작업 표시줄에서 Audiophile을 쉽게 찾기
+t-bb2725c4 = 아래쪽 모서리에 호박색 점 또는 앱 기호를 표시해 작업 표시줄에서 Audiophile을 쉽게 찾기
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: 커버 형식에서는 마우스가 벗어나도 제목과 아티스트가 사라지지 않아요
 t-96981dc3 = 커버 형식에서는 마우스가 벗어나도 제목과 아티스트가 사라지지 않아요
@@ -6776,6 +6788,10 @@ t-baa3e97e = Audiophile 테마
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: 제목은 항상 표시돼요. 목록 헤더에서 오른쪽 클릭으로도 바꿀 수 있어요
 t-ca4f0ea3 = 제목은 항상 표시돼요. 목록 헤더에서 오른쪽 클릭으로도 바꿀 수 있어요
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Audiophile 아이콘이 재생 중인 곡의 커버로 바뀌어요
+t-16afe436 = Audiophile 아이콘이 재생 중인 곡의 커버로 바뀌어요
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: 스펙트럼에서 MP3 컷오프를 확인해요
@@ -6921,6 +6937,10 @@ t-18f89005 = 곡별
 # tr: 앨범별
 t-7a99a96a = 앨범별
 
+# pt: Precisa da capa no ícone
+# tr: 아이콘에 커버 표시 필요
+t-ab786bca = 아이콘에 커버 표시 필요
+
 # pt: Procurando arquivos nas pastas
 # tr: 폴더에서 파일 찾는 중
 t-95af3ab6 = 폴더에서 파일 찾는 중
@@ -7033,6 +7053,10 @@ t-91c84352 = 추가 출력
 # tr: 결정할 때까지 의심스러운 앨범을 보류해요
 t-e5f070e5 = 결정할 때까지 의심스러운 앨범을 보류해요
 
+# pt: Selo na capa do ícone
+# tr: 아이콘 커버의 배지
+t-0dd67e44 = 아이콘 커버의 배지
+
 # pt: Sem endereço de atualizações
 # tr: 업데이트 주소 없음
 t-4f3047f2 = 업데이트 주소 없음
@@ -7084,6 +7108,14 @@ t-ecf2458f = ReplayGain이 있는 곡에 더해져요
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: 작업 표시줄에서 사라지고 아이콘만 남아요
 t-2e8a5eae = 작업 표시줄에서 사라지고 아이콘만 남아요
+
+# pt: Símbolo
+# tr: 기호
+t-3ddcdf2b = 기호
+
+# pt: Só a capa
+# tr: 커버만
+t-04e70a32 = 커버만
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 알림만 해요. 다운로드와 설치는 항상 직접 요청해야 해요
@@ -8401,10 +8433,6 @@ t-4329fcae = 브라우저에서 Audiophile을 승인하세요. 비밀번호는 L
 # tr: 계정
 t-4f0bb9f5 = 계정
 
-# pt: Capa no ícone da barra de tarefas
-# tr: 작업 표시줄 아이콘에 커버 표시
-t-52bffc7a = 작업 표시줄 아이콘에 커버 표시
-
 # pt: Chave da API
 # tr: API 키
 t-3d8f5573 = API 키
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · 태그의 ID(Picard)로 날짜, 레이블, 유형을
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: 브라우저에서 열린 Last.fm 페이지에서 “Yes, allow access”를 클릭하세요. 이 창은 자동으로 이어져요.
 t-6a385032 = 브라우저에서 열린 Last.fm 페이지에서 “Yes, allow access”를 클릭하세요. 이 창은 자동으로 이어져요.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Audiophile 아이콘이 재생 중인 곡의 커버로 바뀌어요
-t-16afe436 = Audiophile 아이콘이 재생 중인 곡의 커버로 바뀌어요
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: 내 프로필에 스크로블링과 좋아요 기록

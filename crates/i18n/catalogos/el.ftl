@@ -6085,6 +6085,10 @@ t-094018dc = Γραμμή τίτλου των Windows
 # tr: Χοντρές γραμμές
 t-a2ed1644 = Χοντρές γραμμές
 
+# pt: Bolinha
+# tr: Κουκκίδα
+t-29dbdc66 = Κουκκίδα
+
 # pt: Botão parar
 # tr: Κουμπί διακοπής
 t-61347135 = Κουμπί διακοπής
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Εξώφυλλο λιστών
 # pt: Capa embutida
 # tr: Ενσωματωμένο εξώφυλλο
 t-ebb7aac1 = Ενσωματωμένο εξώφυλλο
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
+t-52bffc7a = Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Το αρχικό κρατά ολόκληρη την εικόνα, για αρχείο
@@ -6665,6 +6673,10 @@ t-378c0171 = Καμία ρύθμιση δεν ταιριάζει
 # tr: Κανένας φάκελος ακόμα
 t-102365bf = Κανένας φάκελος ακόμα
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Κάτω γωνία: μια κεχριμπαρένια κουκκίδα ή το σύμβολο της εφαρμογής, για να βρίσκετε το Audiophile στη γραμμή εργασιών
+t-bb2725c4 = Κάτω γωνία: μια κεχριμπαρένια κουκκίδα ή το σύμβολο της εφαρμογής, για να βρίσκετε το Audiophile στη γραμμή εργασιών
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: Στη μορφή εξώφυλλου, ο τίτλος και ο καλλιτέχνης δεν εξαφανίζονται όταν το ποντίκι φεύγει
 t-96981dc3 = Στη μορφή εξώφυλλου, ο τίτλος και ο καλλιτέχνης δεν εξαφανίζονται όταν το ποντίκι φεύγει
@@ -6776,6 +6788,10 @@ t-baa3e97e = Το θέμα του Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Ο τίτλος μένει πάντα. Μπορείτε επίσης να το αλλάξετε με δεξί κλικ στην κεφαλίδα της λίστας
 t-ca4f0ea3 = Ο τίτλος μένει πάντα. Μπορείτε επίσης να το αλλάξετε με δεξί κλικ στην κεφαλίδα της λίστας
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
+t-16afe436 = Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Κοιτάζει το φάσμα για αποκοπές MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Ανά κομμάτι
 # tr: Ανά άλμπουμ
 t-7a99a96a = Ανά άλμπουμ
 
+# pt: Precisa da capa no ícone
+# tr: Απαιτεί εξώφυλλο στο εικονίδιο
+t-ab786bca = Απαιτεί εξώφυλλο στο εικονίδιο
+
 # pt: Procurando arquivos nas pastas
 # tr: Αναζήτηση αρχείων στους φακέλους
 t-95af3ab6 = Αναζήτηση αρχείων στους φακέλους
@@ -7033,6 +7053,10 @@ t-91c84352 = Επιπλέον έξοδοι
 # tr: Κρατά το ύποπτο άλμπουμ μέχρι να αποφασίσετε
 t-e5f070e5 = Κρατά το ύποπτο άλμπουμ μέχρι να αποφασίσετε
 
+# pt: Selo na capa do ícone
+# tr: Σήμα στο εξώφυλλο του εικονιδίου
+t-0dd67e44 = Σήμα στο εξώφυλλο του εικονιδίου
+
 # pt: Sem endereço de atualizações
 # tr: Χωρίς διεύθυνση ενημερώσεων
 t-4f3047f2 = Χωρίς διεύθυνση ενημερώσεων
@@ -7084,6 +7108,14 @@ t-ecf2458f = Προστίθεται στα κομμάτια που έχουν Re
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Φεύγει από τη γραμμή εργασιών και μένει μόνο το εικονίδιο
 t-2e8a5eae = Φεύγει από τη γραμμή εργασιών και μένει μόνο το εικονίδιο
+
+# pt: Símbolo
+# tr: Σύμβολο
+t-3ddcdf2b = Σύμβολο
+
+# pt: Só a capa
+# tr: Μόνο εξώφυλλο
+t-04e70a32 = Μόνο εξώφυλλο
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Απλώς ειδοποιεί· τη λήψη και την εγκατάσταση τις ζητάτε πάντα εσείς
@@ -8401,10 +8433,6 @@ t-4329fcae = Εξουσιοδοτήστε το Audiophile στο πρόγραμ�
 # tr: ΛΟΓΑΡΙΑΣΜΟΙ
 t-4f0bb9f5 = ΛΟΓΑΡΙΑΣΜΟΙ
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
-t-52bffc7a = Εξώφυλλο στο εικονίδιο της γραμμής εργασιών
-
 # pt: Chave da API
 # tr: Κλειδί API
 t-3d8f5573 = Κλειδί API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · ημερομηνία, δισκογραφική κα�
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Στη σελίδα του Last.fm που άνοιξε στο πρόγραμμα περιήγησης, κάντε κλικ στο «Yes, allow access». Αυτό το παράθυρο συνεχίζει μόνο του.
 t-6a385032 = Στη σελίδα του Last.fm που άνοιξε στο πρόγραμμα περιήγησης, κάντε κλικ στο «Yes, allow access». Αυτό το παράθυρο συνεχίζει μόνο του.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
-t-16afe436 = Το εικονίδιο του Audiophile γίνεται το εξώφυλλο του τραγουδιού που παίζει
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling και αγαπημένα στο προφίλ σας

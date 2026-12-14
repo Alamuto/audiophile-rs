@@ -6085,6 +6085,10 @@ t-094018dc = Заглавна лента на Windows
 # tr: Дебели ленти
 t-a2ed1644 = Дебели ленти
 
+# pt: Bolinha
+# tr: Точка
+t-29dbdc66 = Точка
+
 # pt: Botão parar
 # tr: Бутон „Стоп“
 t-61347135 = Бутон „Стоп“
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Корица на плейлистите
 # pt: Capa embutida
 # tr: Вградена корица
 t-ebb7aac1 = Вградена корица
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Корица върху иконата в лентата на задачите
+t-52bffc7a = Корица върху иконата в лентата на задачите
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Оригиналната обложка запазва цялото изображение, добро за архив
@@ -6665,6 +6673,10 @@ t-378c0171 = Няма настройка с това
 # tr: Още няма папки
 t-102365bf = Още няма папки
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: В долния ъгъл: кехлибарена точка или символът на приложението, за да намерите Audiophile в лентата на задачите
+t-bb2725c4 = В долния ъгъл: кехлибарена точка или символът на приложението, за да намерите Audiophile в лентата на задачите
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: В оформление с корица заглавието и изпълнителят не изчезват, когато мишката излезе
 t-96981dc3 = В оформление с корица заглавието и изпълнителят не изчезват, когато мишката излезе
@@ -6776,6 +6788,10 @@ t-baa3e97e = Темата на Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Заглавието остава винаги. Можете да го смените и с десен бутон върху заглавния ред на списъка
 t-ca4f0ea3 = Заглавието остава винаги. Можете да го смените и с десен бутон върху заглавния ред на списъка
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Иконата на Audiophile става корицата на песента, която свири
+t-16afe436 = Иконата на Audiophile става корицата на песента, която свири
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Гледа спектъра за отрязване на MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = По песен
 # tr: По албум
 t-7a99a96a = По албум
 
+# pt: Precisa da capa no ícone
+# tr: Изисква обложка на иконата
+t-ab786bca = Изисква обложка на иконата
+
 # pt: Procurando arquivos nas pastas
 # tr: Търсят се файлове в папките
 t-95af3ab6 = Търсят се файлове в папките
@@ -7033,6 +7053,10 @@ t-91c84352 = Допълнителни изходи
 # tr: Задържа съмнителния албум, докато решите
 t-e5f070e5 = Задържа съмнителния албум, докато решите
 
+# pt: Selo na capa do ícone
+# tr: Знак върху обложката на иконата
+t-0dd67e44 = Знак върху обложката на иконата
+
 # pt: Sem endereço de atualizações
 # tr: Няма адрес за актуализации
 t-4f3047f2 = Няма адрес за актуализации
@@ -7084,6 +7108,14 @@ t-ecf2458f = Добавя се към песните, които имат Replay
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Изчезва от лентата на задачите и остава само иконата
 t-2e8a5eae = Изчезва от лентата на задачите и остава само иконата
+
+# pt: Símbolo
+# tr: Символ
+t-3ddcdf2b = Символ
+
+# pt: Só a capa
+# tr: Само обложката
+t-04e70a32 = Само обложката
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Само ви известява; изтеглянето и инсталирането винаги са по ваша заявка
@@ -8401,10 +8433,6 @@ t-4329fcae = Упълномощете Audiophile в браузъра. Парол
 # tr: АКАУНТИ
 t-4f0bb9f5 = АКАУНТИ
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Корица върху иконата в лентата на задачите
-t-52bffc7a = Корица върху иконата в лентата на задачите
-
 # pt: Chave da API
 # tr: API ключ
 t-3d8f5573 = API ключ
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · дата, лейбъл и тип, по ID от та�
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: На страницата на Last.fm, която се отвори в браузъра, щракнете „Yes, allow access“. Този прозорец продължава сам.
 t-6a385032 = На страницата на Last.fm, която се отвори в браузъра, щракнете „Yes, allow access“. Този прозорец продължава сам.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Иконата на Audiophile става корицата на песента, която свири
-t-16afe436 = Иконата на Audiophile става корицата на песента, която свири
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Скробъл и любими във вашия профил

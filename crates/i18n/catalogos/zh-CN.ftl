@@ -6085,6 +6085,10 @@ t-094018dc = Windows 标题栏
 # tr: 粗条形
 t-a2ed1644 = 粗条形
 
+# pt: Bolinha
+# tr: 圆点
+t-29dbdc66 = 圆点
+
 # pt: Botão parar
 # tr: 停止按钮
 t-61347135 = 停止按钮
@@ -6128,6 +6132,10 @@ t-8e36cd95 = 歌单封面
 # pt: Capa embutida
 # tr: 内嵌封面
 t-ebb7aac1 = 内嵌封面
+
+# pt: Capa no ícone da barra de tarefas
+# tr: 任务栏图标上显示封面
+t-52bffc7a = 任务栏图标上显示封面
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: 原始封面保留完整图片，适合存档
@@ -6665,6 +6673,10 @@ t-378c0171 = 没有匹配的设置
 # tr: 还没有文件夹
 t-102365bf = 还没有文件夹
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: 右下角：琥珀色圆点或应用符号，方便在任务栏中找到 Audiophile
+t-bb2725c4 = 右下角：琥珀色圆点或应用符号，方便在任务栏中找到 Audiophile
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: 封面布局下，鼠标移开后标题和艺人不会消失
 t-96981dc3 = 封面布局下，鼠标移开后标题和艺人不会消失
@@ -6776,6 +6788,10 @@ t-baa3e97e = Audiophile 的主题
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: 标题始终显示。也可以在列表表头上右键更改
 t-ca4f0ea3 = 标题始终显示。也可以在列表表头上右键更改
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Audiophile 图标会变成正在播放歌曲的封面
+t-16afe436 = Audiophile 图标会变成正在播放歌曲的封面
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: 通过频谱查看是否有 MP3 截止
@@ -6921,6 +6937,10 @@ t-18f89005 = 按歌曲
 # tr: 按专辑
 t-7a99a96a = 按专辑
 
+# pt: Precisa da capa no ícone
+# tr: 需要图标上显示封面
+t-ab786bca = 需要图标上显示封面
+
 # pt: Procurando arquivos nas pastas
 # tr: 正在文件夹中查找文件
 t-95af3ab6 = 正在文件夹中查找文件
@@ -7033,6 +7053,10 @@ t-91c84352 = 额外输出
 # tr: 扣留可疑专辑，等你决定
 t-e5f070e5 = 扣留可疑专辑，等你决定
 
+# pt: Selo na capa do ícone
+# tr: 图标封面上的徽标
+t-0dd67e44 = 图标封面上的徽标
+
 # pt: Sem endereço de atualizações
 # tr: 没有更新地址
 t-4f3047f2 = 没有更新地址
@@ -7084,6 +7108,14 @@ t-ecf2458f = 叠加到带有 ReplayGain 的歌曲上
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: 从任务栏消失，只保留图标
 t-2e8a5eae = 从任务栏消失，只保留图标
+
+# pt: Símbolo
+# tr: 符号
+t-3ddcdf2b = 符号
+
+# pt: Só a capa
+# tr: 仅封面
+t-04e70a32 = 仅封面
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 只会通知你；下载和安装始终由你决定
@@ -8401,10 +8433,6 @@ t-4329fcae = 请在浏览器中授权 Audiophile。你的密码只保存在 Last
 # tr: 账号
 t-4f0bb9f5 = 账号
 
-# pt: Capa no ícone da barra de tarefas
-# tr: 任务栏图标上显示封面
-t-52bffc7a = 任务栏图标上显示封面
-
 # pt: Chave da API
 # tr: API 密钥
 t-3d8f5573 = API 密钥
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · 通过标签中的 ID（Picard）获取日期、厂�
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: 在浏览器中打开的 Last.fm 页面上，点击“Yes, allow access”。此窗口会自动继续。
 t-6a385032 = 在浏览器中打开的 Last.fm 页面上，点击“Yes, allow access”。此窗口会自动继续。
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Audiophile 图标会变成正在播放歌曲的封面
-t-16afe436 = Audiophile 图标会变成正在播放歌曲的封面
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: 在你的个人资料上记录 scrobbling 和“喜欢”

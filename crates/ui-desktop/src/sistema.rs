@@ -323,7 +323,114 @@ pub fn por_cima(_: isize, _: bool) {}
 
 /// A capa recortada num quadrado de cantos arredondados, em PNG (o formato que o Windows aceita
 /// direto como ícone desde o Vista): uma capa inteira, ou quatro num mosaico 2×2 (a de uma playlist).
-fn icone_png(capas: &[std::path::PathBuf], lado: u32) -> Option<Vec<u8>> {
+/// O selo no canto inferior direito da capa do ícone (`sistema.selo_no_icone`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Selo {
+    /// Só a capa.
+    Nenhum,
+    /// Uma bolinha âmbar (a cor do app).
+    Ambar,
+    /// O símbolo do app.
+    App,
+}
+
+impl Selo {
+    pub fn de(s: &str) -> Self {
+        match s {
+            "nenhum" => Self::Nenhum,
+            "ambar" => Self::Ambar,
+            _ => Self::App,
+        }
+    }
+}
+
+/// Âmbar do ícone do app.
+const AMBAR: [u8; 3] = [242, 165, 58];
+/// O contorno que separa o selo da capa.
+const CONTORNO: [u8; 3] = [20, 20, 22];
+
+/// Cobertura (0–1) de um retângulo arredondado no pixel de centro (fx, fy), com borda suavizada.
+fn cobre_ret(fx: f32, fy: f32, x0: f32, y0: f32, x1: f32, y1: f32, r: f32) -> f32 {
+    let cx = fx.clamp(x0 + r, x1 - r);
+    let cy = fy.clamp(y0 + r, y1 - r);
+    let d = ((fx - cx).powi(2) + (fy - cy).powi(2)).sqrt();
+    if fx < x0 - 1.0 || fx > x1 + 1.0 || fy < y0 - 1.0 || fy > y1 + 1.0 {
+        return 0.0;
+    }
+    let dentro_x = ((fx - x0 + 0.5).min(x1 - fx + 0.5)).clamp(0.0, 1.0);
+    let dentro_y = ((fy - y0 + 0.5).min(y1 - fy + 0.5)).clamp(0.0, 1.0);
+    (r - d + 0.5).clamp(0.0, 1.0) * dentro_x * dentro_y
+}
+
+/// Mistura `cor` por cima do pixel com a cobertura `a` (o pixel fica opaco onde o selo cobre).
+fn pintar(p: &mut image::Rgba<u8>, cor: [u8; 3], a: f32) {
+    if a <= 0.0 {
+        return;
+    }
+    let base = p.0[3] as f32 / 255.0;
+    let sai = a + base * (1.0 - a);
+    for c in 0..3 {
+        let v = (cor[c] as f32 * a + p.0[c] as f32 * base * (1.0 - a)) / sai.max(1e-6);
+        p.0[c] = v.round().clamp(0.0, 255.0) as u8;
+    }
+    p.0[3] = (sai * 255.0).round() as u8;
+}
+
+/// O PNG de 256 px do ícone do app (o `.ico` embutido traz PNGs).
+fn simbolo_do_app() -> Option<image::RgbaImage> {
+    const ICO: &[u8] = include_bytes!("../recursos/audiophile.ico");
+    let n = u16::from_le_bytes([*ICO.get(4)?, *ICO.get(5)?]) as usize;
+    let (mut melhor, mut lado_m) = (None, 0u32);
+    for i in 0..n {
+        let e = ICO.get(6 + 16 * i..22 + 16 * i)?;
+        let lado = if e[0] == 0 { 256 } else { e[0] as u32 };
+        let tam = u32::from_le_bytes([e[8], e[9], e[10], e[11]]) as usize;
+        let ini = u32::from_le_bytes([e[12], e[13], e[14], e[15]]) as usize;
+        if lado > lado_m {
+            (melhor, lado_m) = (ICO.get(ini..ini + tam), lado);
+        }
+    }
+    Some(
+        image::load_from_memory_with_format(melhor?, image::ImageFormat::Png)
+            .ok()?
+            .to_rgba8(),
+    )
+}
+
+/// Põe o selo no canto inferior direito.
+fn aplicar_selo(q: &mut image::RgbaImage, selo: Selo) {
+    let n = q.width() as f32;
+    match selo {
+        Selo::Nenhum => {}
+        Selo::Ambar => {
+            // bolinha de 30% do lado, com um anel escuro em volta
+            let r = n * 0.15;
+            let anel = (n * 0.045).max(1.5);
+            let (cx, cy) = (n - r - anel - n * 0.02, n - r - anel - n * 0.02);
+            for (x, y, p) in q.enumerate_pixels_mut() {
+                let d = ((x as f32 + 0.5 - cx).powi(2) + (y as f32 + 0.5 - cy).powi(2)).sqrt();
+                pintar(p, CONTORNO, (r + anel - d + 0.5).clamp(0.0, 1.0));
+                pintar(p, AMBAR, (r - d + 0.5).clamp(0.0, 1.0));
+            }
+        }
+        Selo::App => {
+            let Some(s) = simbolo_do_app() else { return };
+            // o símbolo com 46% do lado, encostado no canto, com um contorno escuro
+            let l = (n * 0.46).round().max(8.0);
+            let anel = (n * 0.04).max(1.5);
+            let x0 = n - l;
+            let s = image::imageops::resize(&s, l as u32, l as u32, image::imageops::FilterType::Lanczos3);
+            let raio = l * 0.22;
+            for (x, y, p) in q.enumerate_pixels_mut() {
+                let (fx, fy) = (x as f32 + 0.5, y as f32 + 0.5);
+                pintar(p, CONTORNO, cobre_ret(fx, fy, x0 - anel, x0 - anel, n, n, raio + anel));
+            }
+            image::imageops::overlay(q, &s, x0 as i64, x0 as i64);
+        }
+    }
+}
+
+fn icone_png(capas: &[std::path::PathBuf], lado: u32, selo: Selo) -> Option<Vec<u8>> {
     use image::imageops::{FilterType, resize};
     let quadrada = |p: &std::path::Path, l: u32| -> Option<image::RgbaImage> {
         let i = image::open(p).ok()?.to_rgba8();
@@ -355,6 +462,7 @@ fn icone_png(capas: &[std::path::PathBuf], lado: u32) -> Option<Vec<u8>> {
         let a = (r - d + 0.5).clamp(0.0, 1.0);
         p.0[3] = (p.0[3] as f32 * a) as u8;
     }
+    aplicar_selo(&mut q, selo);
     let mut out = Vec::new();
     q.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)
         .ok()?;
@@ -422,7 +530,7 @@ static ICONES_NOSSOS: std::sync::Mutex<Vec<isize>> = std::sync::Mutex::new(Vec::
 /// Põe a capa como ícone da janela (barra de tarefas e Alt+Tab); `None` devolve o ícone do app.
 /// O equivalente no Windows ao `showAlbumArtOnDockIcon` do Dopamine.
 #[cfg(windows)]
-pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf]) {
+pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf], selo: Selo) {
     use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
     use windows::Win32::UI::WindowsAndMessaging::{
         CreateIconFromResourceEx, DestroyIcon, HICON, ICON_BIG, ICON_SMALL, LR_DEFAULTCOLOR, SendMessageW, WM_SETICON,
@@ -432,7 +540,7 @@ pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf]) {
     }
     let h = HWND(hwnd as *mut _);
     let criar = |lado: u32| -> Option<HICON> {
-        let png = icone_png(capas, lado)?;
+        let png = icone_png(capas, lado, selo)?;
         unsafe { CreateIconFromResourceEx(&png, true, 0x0003_0000, lado as i32, lado as i32, LR_DEFAULTCOLOR).ok() }
     };
     let (grande, pequeno) = (criar(64), criar(32));
@@ -454,7 +562,7 @@ pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf]) {
 }
 
 #[cfg(not(windows))]
-pub fn icone_da_janela(_: isize, _: &[std::path::PathBuf]) {}
+pub fn icone_da_janela(_: isize, _: &[std::path::PathBuf], _: Selo) {}
 
 pub fn interpretar_atalho(s: &str) -> Option<(u32, u32)> {
     let mut mods = 0;
@@ -1588,5 +1696,43 @@ mod testes {
         assert_eq!(alfa(0, 0), 0, "canto vazio");
         assert_eq!(alfa(16, 3), 255, "disco cheio perto da borda");
         assert!((1..255).contains(&alfa(16, 0)) || alfa(16, 0) == 0, "borda suavizada");
+    }
+}
+
+#[cfg(test)]
+mod testes_selo {
+    use super::*;
+
+    #[test]
+    fn selo_no_canto_e_so_a_capa_sem_selo() {
+        let dir = std::env::temp_dir().join(format!("selo-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let capa = dir.join("capa.png");
+        image::RgbaImage::from_pixel(300, 300, image::Rgba([30, 60, 200, 255]))
+            .save(&capa)
+            .unwrap();
+        let px = |selo: Selo, x: u32, y: u32| {
+            let png = icone_png(std::slice::from_ref(&capa), 64, selo).unwrap();
+            if let Some(d) = std::env::var_os("SELO_DUMP") {
+                std::fs::write(std::path::Path::new(&d).join(format!("{selo:?}.png")), &png).unwrap();
+            }
+            image::load_from_memory(&png).unwrap().to_rgba8().get_pixel(x, y).0
+        };
+        // o meio da capa fica intacto em todos
+        for s in [Selo::Nenhum, Selo::Ambar, Selo::App] {
+            assert_eq!(px(s, 20, 20), [30, 60, 200, 255], "{s:?}");
+        }
+        // sem selo, o canto de baixo é a capa
+        assert_eq!(px(Selo::Nenhum, 50, 50), [30, 60, 200, 255]);
+        // bolinha: âmbar no centro dela
+        let c = px(Selo::Ambar, 50, 50);
+        assert!(c[0] > 200 && c[1] > 130 && c[2] < 100, "{c:?}");
+        // símbolo: o fundo âmbar do ícone perto do canto do selo
+        let c = px(Selo::App, 38, 38);
+        assert!(c[0] > 200 && c[1] > 130 && c[2] < 100, "{c:?}");
+        assert_eq!(Selo::de("ambar"), Selo::Ambar);
+        assert_eq!(Selo::de("nenhum"), Selo::Nenhum);
+        assert_eq!(Selo::de("qualquer"), Selo::App);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -6085,6 +6085,10 @@ t-094018dc = Windows başlık çubuğu
 # tr: Kalın çubuklar
 t-a2ed1644 = Kalın çubuklar
 
+# pt: Bolinha
+# tr: Nokta
+t-29dbdc66 = Nokta
+
 # pt: Botão parar
 # tr: Durdur düğmesi
 t-61347135 = Durdur düğmesi
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Çalma listesi kapağı
 # pt: Capa embutida
 # tr: Gömülü kapak
 t-ebb7aac1 = Gömülü kapak
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Görev çubuğu simgesinde kapak
+t-52bffc7a = Görev çubuğu simgesinde kapak
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Orijinal kapak tüm resmi saklar, arşivlemek için iyi
@@ -6665,6 +6673,10 @@ t-378c0171 = Buna uyan ayar yok
 # tr: Henüz klasör yok
 t-102365bf = Henüz klasör yok
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Sağ alt köşede: kehribar renkli bir nokta veya uygulama simgesi; Audiophile'ı görev çubuğunda bulmak için
+t-bb2725c4 = Sağ alt köşede: kehribar renkli bir nokta veya uygulama simgesi; Audiophile'ı görev çubuğunda bulmak için
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: Kapak biçiminde fare çıkınca başlık ve sanatçı kaybolmaz
 t-96981dc3 = Kapak biçiminde fare çıkınca başlık ve sanatçı kaybolmaz
@@ -6776,6 +6788,10 @@ t-baa3e97e = Audiophile teması
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Başlık her zaman kalır. Liste başlığında sağ tıklayarak da değiştirebilirsiniz
 t-ca4f0ea3 = Başlık her zaman kalır. Liste başlığında sağ tıklayarak da değiştirebilirsiniz
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Audiophile simgesi, çalan şarkının kapağına dönüşür
+t-16afe436 = Audiophile simgesi, çalan şarkının kapağına dönüşür
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: MP3 kesimleri için spektruma bakar
@@ -6921,6 +6937,10 @@ t-18f89005 = Parçaya göre
 # tr: Albüme göre
 t-7a99a96a = Albüme göre
 
+# pt: Precisa da capa no ícone
+# tr: Simgede kapak açık olmalı
+t-ab786bca = Simgede kapak açık olmalı
+
 # pt: Procurando arquivos nas pastas
 # tr: Klasörlerde dosyalar aranıyor
 t-95af3ab6 = Klasörlerde dosyalar aranıyor
@@ -7033,6 +7053,10 @@ t-91c84352 = Ekstra çıktılar
 # tr: Siz karar verene kadar şüpheli albümü bekletir
 t-e5f070e5 = Siz karar verene kadar şüpheli albümü bekletir
 
+# pt: Selo na capa do ícone
+# tr: Simge kapağında rozet
+t-0dd67e44 = Simge kapağında rozet
+
 # pt: Sem endereço de atualizações
 # tr: Güncelleme adresi yok
 t-4f3047f2 = Güncelleme adresi yok
@@ -7084,6 +7108,14 @@ t-ecf2458f = ReplayGain'i olan parçalara eklenir
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Görev çubuğundan kalkar, yalnızca simge kalır
 t-2e8a5eae = Görev çubuğundan kalkar, yalnızca simge kalır
+
+# pt: Símbolo
+# tr: Simge
+t-3ddcdf2b = Simge
+
+# pt: Só a capa
+# tr: Yalnızca kapak
+t-04e70a32 = Yalnızca kapak
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Yalnızca haber verir; indirmek ve kurmak her zaman sizin kararınız
@@ -8401,10 +8433,6 @@ t-4329fcae = Audiophile'a tarayıcıda izin verin. Parolanız yalnızca Last.fm'
 # tr: HESAPLAR
 t-4f0bb9f5 = HESAPLAR
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Görev çubuğu simgesinde kapak
-t-52bffc7a = Görev çubuğu simgesinde kapak
-
 # pt: Chave da API
 # tr: API anahtarı
 t-3d8f5573 = API anahtarı
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · etiketlerdeki kimlikten (Picard) tarih, plak şirket
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Tarayıcıda açılan Last.fm sayfasında “Yes, allow access”e tıklayın. Bu pencere kendiliğinden devam eder.
 t-6a385032 = Tarayıcıda açılan Last.fm sayfasında “Yes, allow access”e tıklayın. Bu pencere kendiliğinden devam eder.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Audiophile simgesi, çalan şarkının kapağına dönüşür
-t-16afe436 = Audiophile simgesi, çalan şarkının kapağına dönüşür
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Profilinizde scrobbling ve “beğendim”

@@ -82,6 +82,8 @@ pub enum AcaoServico {
     /// "Abrir de novo" a página de autorização do Last.fm.
     ReabrirLastfm,
     VoltarAoPainel,
+    /// Selo na capa do ícone: `nenhum`, `ambar` ou `app`.
+    SeloIcone(&'static str),
 }
 
 impl Casca {
@@ -130,6 +132,12 @@ impl Casca {
                 }
             }
             AcaoServico::Alternar(o) => self.alternar_opcao(*o, None),
+            AcaoServico::SeloIcone(s) => {
+                if let Err(e) = self.motor.mudar_config(|c| c.sistema.selo_no_icone = (*s).to_owned()) {
+                    self.avisar(trf!("Não gravou a configuração: {e}", e = e.to_string()), true);
+                }
+                self.atualizar_icone_da_janela();
+            }
             AcaoServico::AbrirUrl(u) => cx.open_url(u),
             AcaoServico::ReabrirLastfm => {
                 if let Some((url, _, _)) = &self.lastfm_espera {

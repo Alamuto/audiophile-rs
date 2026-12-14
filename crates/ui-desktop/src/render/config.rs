@@ -2946,6 +2946,52 @@ impl Casca {
             l.sub = format!("{} {extra}", l.sub);
             windows.push(l);
         }
+        // a capa no ícone da barra de tarefas e o selo que diz que é o Audiophile
+        let capa_icone = cfg0.sistema.capa_no_icone;
+        let sw = self
+            .chave_liga("cfg_capa_icone", capa_icone, true, v)
+            .into_any_element();
+        windows.push(self.linha_cfg(
+            "cfg_capa_icone",
+            "disc-3",
+            tr!("Capa no ícone da barra de tarefas"),
+            tr!("O ícone do Audiophile vira a capa da música que está tocando"),
+            Some(sw),
+            Some(Acao::Servico(AcaoServico::Alternar(Opcao::CapaNoIcone))),
+            v,
+            cx,
+        ));
+        let selos = ["nenhum", "ambar", "app"];
+        let i_selo = selos.iter().position(|s| *s == cfg0.sistema.selo_no_icone).unwrap_or(2);
+        let seg_selo = self
+            .segmentos(
+                "cfg_selo",
+                &[("", tr!("Só a capa")), ("", tr!("Bolinha")), ("", tr!("Símbolo"))],
+                i_selo,
+                84.0,
+                selos.iter().map(|s| Acao::Servico(AcaoServico::SeloIcone(s))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let mut l = self.linha_cfg(
+            "cfg_selo_icone",
+            "circle",
+            tr!("Selo na capa do ícone"),
+            if capa_icone {
+                tr!("No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra")
+            } else {
+                tr!("Precisa da capa no ícone")
+            },
+            Some(seg_selo),
+            None,
+            v,
+            cx,
+        );
+        if !capa_icone {
+            l.el = div().opacity(0.55).child(l.el).into_any_element();
+        }
+        windows.push(l);
         let globais = cfg0.sistema.atalhos_globais;
         let sw = self.chave_liga("cfg_globais", globais, true, v).into_any_element();
         let liga_atalhos = self.linha_cfg(

@@ -195,6 +195,9 @@ começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
     AAC) com qualidade por formato (Opus 96–256k; MP3 V2/V0/256k/320k; AAC 192–320k). Saídas extras (até 4):
     pasta, formato (MP3, Opus, AAC, FLAC), qualidade e capa (original/600/1000), ligar/desligar; uma saída que
     falha fica no laudo e não segura o pedido.
+  - *Selo no ícone:* com a capa no ícone da barra de tarefas, um selo no canto de baixo diz que é o
+    Audiophile: "Símbolo" (o ícone do app, o padrão), "Bolinha" (âmbar) ou "Só a capa". Configurações ›
+    Sistema; troca na hora.
 
 - **1.0.7 (14/12, publicada):** `Audiophile-1.0.7-windows-x64.zip` `b38cb38e…44f72a1a` + `.sha256` + `.sig`
   (conferida baixando do GitHub), `Audiophile-1.0.7.apk` `18b3ca38…438f16be` (versionCode 107, mesmo certificado

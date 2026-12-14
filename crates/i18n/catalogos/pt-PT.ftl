@@ -6085,6 +6085,10 @@ t-094018dc = Barra de título do Windows
 # tr: Barras grossas
 t-a2ed1644 = Barras grossas
 
+# pt: Bolinha
+# tr: Bola
+t-29dbdc66 = Bola
+
 # pt: Botão parar
 # tr: Botão parar
 t-61347135 = Botão parar
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Capa das playlists
 # pt: Capa embutida
 # tr: Capa incorporada
 t-ebb7aac1 = Capa incorporada
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Capa no ícone da barra de tarefas
+t-52bffc7a = Capa no ícone da barra de tarefas
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: A capa original guarda a imagem inteira, bom para arquivar
@@ -6665,6 +6673,10 @@ t-378c0171 = Nenhuma definição corresponde
 # tr: Ainda sem pastas
 t-102365bf = Ainda sem pastas
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Canto inferior: uma bola âmbar ou o símbolo da app, para encontrar o Audiophile na barra
+t-bb2725c4 = Canto inferior: uma bola âmbar ou o símbolo da app, para encontrar o Audiophile na barra
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: No formato capa, o título e o artista não desaparecem quando o rato sai
 t-96981dc3 = No formato capa, o título e o artista não desaparecem quando o rato sai
@@ -6776,6 +6788,10 @@ t-baa3e97e = O tema do Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: O título fica sempre. Também pode alterar com o botão direito no cabeçalho da lista
 t-ca4f0ea3 = O título fica sempre. Também pode alterar com o botão direito no cabeçalho da lista
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: O ícone do Audiophile passa a ser a capa da música em reprodução
+t-16afe436 = O ícone do Audiophile passa a ser a capa da música em reprodução
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Analisa o espectro à procura de cortes de MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Por faixa
 # tr: Por álbum
 t-7a99a96a = Por álbum
 
+# pt: Precisa da capa no ícone
+# tr: Requer a capa no ícone
+t-ab786bca = Requer a capa no ícone
+
 # pt: Procurando arquivos nas pastas
 # tr: A procurar ficheiros nas pastas
 t-95af3ab6 = A procurar ficheiros nas pastas
@@ -7033,6 +7053,10 @@ t-91c84352 = Saídas extras
 # tr: Retém o álbum suspeito até decidir
 t-e5f070e5 = Retém o álbum suspeito até decidir
 
+# pt: Selo na capa do ícone
+# tr: Selo na capa do ícone
+t-0dd67e44 = Selo na capa do ícone
+
 # pt: Sem endereço de atualizações
 # tr: Sem endereço de atualizações
 t-4f3047f2 = Sem endereço de atualizações
@@ -7084,6 +7108,14 @@ t-ecf2458f = Somada às faixas que têm ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Desaparece da barra de tarefas e fica só o ícone
 t-2e8a5eae = Desaparece da barra de tarefas e fica só o ícone
+
+# pt: Símbolo
+# tr: Símbolo
+t-3ddcdf2b = Símbolo
+
+# pt: Só a capa
+# tr: Só a capa
+t-04e70a32 = Só a capa
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Só avisa; transferir e instalar é sempre você quem pede
@@ -8401,10 +8433,6 @@ t-4329fcae = Autorize o Audiophile no navegador. A sua palavra-passe fica só no
 # tr: CONTAS
 t-4f0bb9f5 = CONTAS
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Capa no ícone da barra de tarefas
-t-52bffc7a = Capa no ícone da barra de tarefas
-
 # pt: Chave da API
 # tr: Chave da API
 t-3d8f5573 = Chave da API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · data, editora e tipo, pelo ID das etiquetas (Picard)
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 t-6a385032 = Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: O ícone do Audiophile passa a ser a capa da música em reprodução
-t-16afe436 = O ícone do Audiophile passa a ser a capa da música em reprodução
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling e favoritos no seu perfil

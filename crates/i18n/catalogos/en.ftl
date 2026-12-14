@@ -6082,6 +6082,10 @@ t-094018dc = Windows title bar
 # tr: Thick bars
 t-a2ed1644 = Thick bars
 
+# pt: Bolinha
+# tr: Dot
+t-29dbdc66 = Dot
+
 # pt: Botão parar
 # tr: Stop button
 t-61347135 = Stop button
@@ -6125,6 +6129,10 @@ t-8e36cd95 = Playlist cover
 # pt: Capa embutida
 # tr: Embedded cover
 t-ebb7aac1 = Embedded cover
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Cover on the taskbar icon
+t-52bffc7a = Cover on the taskbar icon
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Original cover keeps the full image, good for archiving
@@ -6662,6 +6670,10 @@ t-378c0171 = No setting matches that
 # tr: No folders yet
 t-102365bf = No folders yet
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Bottom corner: an amber dot or the app symbol, to find Audiophile on the taskbar
+t-bb2725c4 = Bottom corner: an amber dot or the app symbol, to find Audiophile on the taskbar
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: In cover layout, the title and artist don't disappear when the mouse leaves
 t-96981dc3 = In cover layout, the title and artist don't disappear when the mouse leaves
@@ -6773,6 +6785,10 @@ t-baa3e97e = Audiophile's theme
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: The title always stays. You can also change this with a right-click on the list header
 t-ca4f0ea3 = The title always stays. You can also change this with a right-click on the list header
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: The Audiophile icon becomes the cover of the song that's playing
+t-16afe436 = The Audiophile icon becomes the cover of the song that's playing
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Looks at the spectrum for MP3 cutoffs
@@ -6918,6 +6934,10 @@ t-18f89005 = By track
 # tr: By album
 t-7a99a96a = By album
 
+# pt: Precisa da capa no ícone
+# tr: Requires cover on icon
+t-ab786bca = Requires cover on icon
+
 # pt: Procurando arquivos nas pastas
 # tr: Looking for files in the folders
 t-95af3ab6 = Looking for files in the folders
@@ -7030,6 +7050,10 @@ t-91c84352 = Extra outputs
 # tr: Holds the suspicious album until you decide
 t-e5f070e5 = Holds the suspicious album until you decide
 
+# pt: Selo na capa do ícone
+# tr: Badge on icon cover
+t-0dd67e44 = Badge on icon cover
+
 # pt: Sem endereço de atualizações
 # tr: No update address
 t-4f3047f2 = No update address
@@ -7081,6 +7105,14 @@ t-ecf2458f = Added to tracks that have ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Leaves the taskbar and only the icon stays
 t-2e8a5eae = Leaves the taskbar and only the icon stays
+
+# pt: Símbolo
+# tr: Symbol
+t-3ddcdf2b = Symbol
+
+# pt: Só a capa
+# tr: Cover only
+t-04e70a32 = Cover only
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Only tells you; downloading and installing is always your call
@@ -8398,10 +8430,6 @@ t-4329fcae = Authorize Audiophile in the browser. Your password stays only with 
 # tr: ACCOUNTS
 t-4f0bb9f5 = ACCOUNTS
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Cover on the taskbar icon
-t-52bffc7a = Cover on the taskbar icon
-
 # pt: Chave da API
 # tr: API key
 t-3d8f5573 = API key
@@ -8493,10 +8521,6 @@ t-acbcf635 = MusicBrainz · date, label and type, from the ID in the tags (Picar
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: On the Last.fm page that opened in the browser, click “Yes, allow access”. This window continues on its own.
 t-6a385032 = On the Last.fm page that opened in the browser, click “Yes, allow access”. This window continues on its own.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: The Audiophile icon becomes the cover of the song that's playing
-t-16afe436 = The Audiophile icon becomes the cover of the song that's playing
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling and loves on your profile

@@ -6085,6 +6085,10 @@ t-094018dc = Windows-Titelleiste
 # tr: Dicke Balken
 t-a2ed1644 = Dicke Balken
 
+# pt: Bolinha
+# tr: Punkt
+t-29dbdc66 = Punkt
+
 # pt: Botão parar
 # tr: Stopp-Taste
 t-61347135 = Stopp-Taste
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Playlist-Cover
 # pt: Capa embutida
 # tr: Eingebettetes Cover
 t-ebb7aac1 = Eingebettetes Cover
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Cover auf dem Taskleistensymbol
+t-52bffc7a = Cover auf dem Taskleistensymbol
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Original-Cover behält das ganze Bild, gut zum Archivieren
@@ -6665,6 +6673,10 @@ t-378c0171 = Keine Einstellung dazu gefunden
 # tr: Noch kein Ordner
 t-102365bf = Noch kein Ordner
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Unten in der Ecke: ein bernsteinfarbener Punkt oder das App-Symbol, um Audiophile in der Taskleiste zu finden
+t-bb2725c4 = Unten in der Ecke: ein bernsteinfarbener Punkt oder das App-Symbol, um Audiophile in der Taskleiste zu finden
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: Im Cover-Layout verschwinden Titel und Künstler nicht, wenn die Maus weggeht
 t-96981dc3 = Im Cover-Layout verschwinden Titel und Künstler nicht, wenn die Maus weggeht
@@ -6776,6 +6788,10 @@ t-baa3e97e = Das Audiophile-Design
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Der Titel bleibt immer. Du kannst es auch per Rechtsklick auf die Listenkopfzeile ändern
 t-ca4f0ea3 = Der Titel bleibt immer. Du kannst es auch per Rechtsklick auf die Listenkopfzeile ändern
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Das Audiophile-Symbol wird zum Cover des laufenden Songs
+t-16afe436 = Das Audiophile-Symbol wird zum Cover des laufenden Songs
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Prüft das Spektrum auf MP3-Abschneidungen
@@ -6921,6 +6937,10 @@ t-18f89005 = Pro Titel
 # tr: Pro Album
 t-7a99a96a = Pro Album
 
+# pt: Precisa da capa no ícone
+# tr: Erfordert Cover auf dem Symbol
+t-ab786bca = Erfordert Cover auf dem Symbol
+
 # pt: Procurando arquivos nas pastas
 # tr: Dateien in den Ordnern werden gesucht
 t-95af3ab6 = Dateien in den Ordnern werden gesucht
@@ -7033,6 +7053,10 @@ t-91c84352 = Zusätzliche Ausgaben
 # tr: Hält das verdächtige Album zurück, bis du entscheidest
 t-e5f070e5 = Hält das verdächtige Album zurück, bis du entscheidest
 
+# pt: Selo na capa do ícone
+# tr: Abzeichen auf dem Cover im Symbol
+t-0dd67e44 = Abzeichen auf dem Cover im Symbol
+
 # pt: Sem endereço de atualizações
 # tr: Keine Adresse für Updates
 t-4f3047f2 = Keine Adresse für Updates
@@ -7084,6 +7108,14 @@ t-ecf2458f = Wird zu Titeln mit ReplayGain addiert
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Verschwindet aus der Taskleiste, nur das Symbol bleibt
 t-2e8a5eae = Verschwindet aus der Taskleiste, nur das Symbol bleibt
+
+# pt: Símbolo
+# tr: Symbol
+t-3ddcdf2b = Symbol
+
+# pt: Só a capa
+# tr: Nur Cover
+t-04e70a32 = Nur Cover
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Informiert nur; Herunterladen und Installieren stößt du immer selbst an
@@ -8401,10 +8433,6 @@ t-4329fcae = Autorisiere Audiophile im Browser. Dein Passwort bleibt nur bei Las
 # tr: KONTEN
 t-4f0bb9f5 = KONTEN
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Cover auf dem Taskleistensymbol
-t-52bffc7a = Cover auf dem Taskleistensymbol
-
 # pt: Chave da API
 # tr: API-Schlüssel
 t-3d8f5573 = API-Schlüssel
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · Datum, Label und Typ anhand der ID in den Tags (Pica
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Klicke auf der im Browser geöffneten Last.fm-Seite auf „Yes, allow access“. Dieses Fenster macht von selbst weiter.
 t-6a385032 = Klicke auf der im Browser geöffneten Last.fm-Seite auf „Yes, allow access“. Dieses Fenster macht von selbst weiter.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Das Audiophile-Symbol wird zum Cover des laufenden Songs
-t-16afe436 = Das Audiophile-Symbol wird zum Cover des laufenden Songs
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling und Favoriten in deinem Profil

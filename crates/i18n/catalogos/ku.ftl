@@ -6085,6 +6085,10 @@ t-094018dc = Darika sernavê ya Windows
 # tr: Darikên stûr
 t-a2ed1644 = Darikên stûr
 
+# pt: Bolinha
+# tr: Xal
+t-29dbdc66 = Xal
+
 # pt: Botão parar
 # tr: Bişkoja rawestandinê
 t-61347135 = Bişkoja rawestandinê
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Berga lîsteyên lêdanê
 # pt: Capa embutida
 # tr: Berga di nav pelê de
 t-ebb7aac1 = Berga di nav pelê de
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Berg li ser îkona barê karan
+t-52bffc7a = Berg li ser îkona barê karan
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
@@ -6665,6 +6673,10 @@ t-378c0171 = Tu mîheng bi wê nayê
 # tr: Hêj peldank tune
 t-102365bf = Hêj peldank tune
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Quncê jêrîn: xalek kehrebarî an sembola sepanê, da ku Audiophile di barê peywiran de bibînî
+t-bb2725c4 = Quncê jêrîn: xalek kehrebarî an sembola sepanê, da ku Audiophile di barê peywiran de bibînî
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: Di çêkirina berg de, sernav û hunermend dema mişk diçe winda nabin
 t-96981dc3 = Di çêkirina berg de, sernav û hunermend dema mişk diçe winda nabin
@@ -6776,6 +6788,10 @@ t-baa3e97e = Temaya Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Sernav her dem dimîne. Her wiha bi rast-tikandina li ser serê lîsteyê jî dikarî biguherînî
 t-ca4f0ea3 = Sernav her dem dimîne. Her wiha bi rast-tikandina li ser serê lîsteyê jî dikarî biguherînî
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Îkona Audiophile dibe berga strana ku tê lêdan
+t-16afe436 = Îkona Audiophile dibe berga strana ku tê lêdan
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Li spektrumê li bin birîna MP3 dinêre
@@ -6921,6 +6937,10 @@ t-18f89005 = Li gorî stranê
 # tr: Li gorî albûmê
 t-7a99a96a = Li gorî albûmê
 
+# pt: Precisa da capa no ícone
+# tr: Pêdivî ye ku berg li ser îkonê hebe
+t-ab786bca = Pêdivî ye ku berg li ser îkonê hebe
+
 # pt: Procurando arquivos nas pastas
 # tr: Li pelan di peldankan de tê gerîn
 t-95af3ab6 = Li pelan di peldankan de tê gerîn
@@ -7033,6 +7053,10 @@ t-91c84352 = Derketinên zêde
 # tr: Albûma gumanbar digire heta tu biryar bidî
 t-e5f070e5 = Albûma gumanbar digire heta tu biryar bidî
 
+# pt: Selo na capa do ícone
+# tr: Nîşan li ser berga îkonê
+t-0dd67e44 = Nîşan li ser berga îkonê
+
 # pt: Sem endereço de atualizações
 # tr: Navnîşana nûvekirinan tune
 t-4f3047f2 = Navnîşana nûvekirinan tune
@@ -7084,6 +7108,14 @@ t-ecf2458f = Li stranên ku ReplayGain wan heye tê zêdekirin
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Ji darika karan diçe û tenê îkon dimîne
 t-2e8a5eae = Ji darika karan diçe û tenê îkon dimîne
+
+# pt: Símbolo
+# tr: Sembol
+t-3ddcdf2b = Sembol
+
+# pt: Só a capa
+# tr: Tenê berg
+t-04e70a32 = Tenê berg
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Tenê agahdar dike; daxistin û sazkirin her dem bi daxwaza te ye
@@ -8401,10 +8433,6 @@ t-4329fcae = Audiophile li geroka xwe destûr bide. Şîfreya te tenê li Last.f
 # tr: HESAB
 t-4f0bb9f5 = HESAB
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Berg li ser îkona barê karan
-t-52bffc7a = Berg li ser îkona barê karan
-
 # pt: Chave da API
 # tr: Mifteya API
 t-3d8f5573 = Mifteya API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · dîrok, label û cure, bi ID ya etîketan (Picard)
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Li rûpela Last.fm ya ku li geroka vebû, li “Yes, allow access” bikirtîne. Ev pencere bi xwe didome.
 t-6a385032 = Li rûpela Last.fm ya ku li geroka vebû, li “Yes, allow access” bikirtîne. Ev pencere bi xwe didome.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Îkona Audiophile dibe berga strana ku tê lêdan
-t-16afe436 = Îkona Audiophile dibe berga strana ku tê lêdan
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling û “hezkirî” di profîla te de

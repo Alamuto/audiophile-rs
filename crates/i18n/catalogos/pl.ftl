@@ -6085,6 +6085,10 @@ t-094018dc = Pasek tytułu Windows
 # tr: Grube słupki
 t-a2ed1644 = Grube słupki
 
+# pt: Bolinha
+# tr: Kropka
+t-29dbdc66 = Kropka
+
 # pt: Botão parar
 # tr: Przycisk stop
 t-61347135 = Przycisk stop
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Okładka playlist
 # pt: Capa embutida
 # tr: Osadzona okładka
 t-ebb7aac1 = Osadzona okładka
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Okładka na ikonie paska zadań
+t-52bffc7a = Okładka na ikonie paska zadań
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Oryginalna okładka zachowuje cały obraz, dobre do archiwum
@@ -6665,6 +6673,10 @@ t-378c0171 = Żadne ustawienie nie pasuje
 # tr: Jeszcze brak folderów
 t-102365bf = Jeszcze brak folderów
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: W dolnym rogu: bursztynowa kropka lub symbol aplikacji, by znaleźć Audiophile na pasku zadań
+t-bb2725c4 = W dolnym rogu: bursztynowa kropka lub symbol aplikacji, by znaleźć Audiophile na pasku zadań
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: W układzie z okładką tytuł i wykonawca nie znikają, gdy mysz odjedzie
 t-96981dc3 = W układzie z okładką tytuł i wykonawca nie znikają, gdy mysz odjedzie
@@ -6776,6 +6788,10 @@ t-baa3e97e = Motyw Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Tytuł zawsze zostaje. Można to też zmienić prawym przyciskiem na nagłówku listy
 t-ca4f0ea3 = Tytuł zawsze zostaje. Można to też zmienić prawym przyciskiem na nagłówku listy
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Ikona Audiophile staje się okładką odtwarzanego utworu
+t-16afe436 = Ikona Audiophile staje się okładką odtwarzanego utworu
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Sprawdza widmo pod kątem odcięcia MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Według utworu
 # tr: Według albumu
 t-7a99a96a = Według albumu
 
+# pt: Precisa da capa no ícone
+# tr: Wymaga okładki na ikonie
+t-ab786bca = Wymaga okładki na ikonie
+
 # pt: Procurando arquivos nas pastas
 # tr: Szukam plików w folderach
 t-95af3ab6 = Szukam plików w folderach
@@ -7033,6 +7053,10 @@ t-91c84352 = Dodatkowe wyjścia
 # tr: Wstrzymuje podejrzany album, aż zdecydujesz
 t-e5f070e5 = Wstrzymuje podejrzany album, aż zdecydujesz
 
+# pt: Selo na capa do ícone
+# tr: Odznaka na okładce ikony
+t-0dd67e44 = Odznaka na okładce ikony
+
 # pt: Sem endereço de atualizações
 # tr: Brak adresu aktualizacji
 t-4f3047f2 = Brak adresu aktualizacji
@@ -7084,6 +7108,14 @@ t-ecf2458f = Dodawane do utworów, które mają ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Znika z paska zadań i zostaje tylko ikona
 t-2e8a5eae = Znika z paska zadań i zostaje tylko ikona
+
+# pt: Símbolo
+# tr: Symbol
+t-3ddcdf2b = Symbol
+
+# pt: Só a capa
+# tr: Tylko okładka
+t-04e70a32 = Tylko okładka
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Tylko powiadamia; pobieranie i instalacja zawsze zależą od Ciebie
@@ -8401,10 +8433,6 @@ t-4329fcae = Autoryzuj Audiophile w przeglądarce. Twoje hasło zostaje tylko w 
 # tr: KONTA
 t-4f0bb9f5 = KONTA
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Okładka na ikonie paska zadań
-t-52bffc7a = Okładka na ikonie paska zadań
-
 # pt: Chave da API
 # tr: Klucz API
 t-3d8f5573 = Klucz API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · data, wytwórnia i typ, według ID w tagach (Picard)
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Na stronie Last.fm, która otworzyła się w przeglądarce, kliknij „Yes, allow access”. To okno kontynuuje samo.
 t-6a385032 = Na stronie Last.fm, która otworzyła się w przeglądarce, kliknij „Yes, allow access”. To okno kontynuuje samo.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Ikona Audiophile staje się okładką odtwarzanego utworu
-t-16afe436 = Ikona Audiophile staje się okładką odtwarzanego utworu
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling i polubienia na Twoim profilu

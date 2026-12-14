@@ -6085,6 +6085,10 @@ t-094018dc = Záhlaví okna Windows
 # tr: Silné sloupce
 t-a2ed1644 = Silné sloupce
 
+# pt: Bolinha
+# tr: Tečka
+t-29dbdc66 = Tečka
+
 # pt: Botão parar
 # tr: Tlačítko Zastavit
 t-61347135 = Tlačítko Zastavit
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Obal playlistů
 # pt: Capa embutida
 # tr: Vložený obal
 t-ebb7aac1 = Vložený obal
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Obal na ikoně hlavního panelu
+t-52bffc7a = Obal na ikoně hlavního panelu
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Původní obal uchová celý obrázek, dobré pro archiv
@@ -6665,6 +6673,10 @@ t-378c0171 = Žádné odpovídající nastavení
 # tr: Zatím žádná složka
 t-102365bf = Zatím žádná složka
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: V dolním rohu: jantarová tečka nebo symbol aplikace, aby šlo Audiophile najít na hlavním panelu
+t-bb2725c4 = V dolním rohu: jantarová tečka nebo symbol aplikace, aby šlo Audiophile najít na hlavním panelu
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: V rozvržení s obalem název a interpret nezmizí, když myš odjede
 t-96981dc3 = V rozvržení s obalem název a interpret nezmizí, když myš odjede
@@ -6776,6 +6788,10 @@ t-baa3e97e = Motiv Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Název zůstává vždy. Můžete to také změnit pravým tlačítkem na záhlaví seznamu
 t-ca4f0ea3 = Název zůstává vždy. Můžete to také změnit pravým tlačítkem na záhlaví seznamu
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Ikona Audiophile se změní na obal právě hrající skladby
+t-16afe436 = Ikona Audiophile se změní na obal právě hrající skladby
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Hledá ve spektru ořez typický pro MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Podle skladby
 # tr: Podle alba
 t-7a99a96a = Podle alba
 
+# pt: Precisa da capa no ícone
+# tr: Vyžaduje obal na ikoně
+t-ab786bca = Vyžaduje obal na ikoně
+
 # pt: Procurando arquivos nas pastas
 # tr: Hledají se soubory ve složkách
 t-95af3ab6 = Hledají se soubory ve složkách
@@ -7033,6 +7053,10 @@ t-91c84352 = Extra výstupy
 # tr: Podezřelé album podrží, dokud nerozhodnete
 t-e5f070e5 = Podezřelé album podrží, dokud nerozhodnete
 
+# pt: Selo na capa do ícone
+# tr: Odznak na obalu ikony
+t-0dd67e44 = Odznak na obalu ikony
+
 # pt: Sem endereço de atualizações
 # tr: Bez adresy aktualizací
 t-4f3047f2 = Bez adresy aktualizací
@@ -7084,6 +7108,14 @@ t-ecf2458f = Přičítá se ke skladbám, které mají ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Zmizí z hlavního panelu a zůstane jen ikona
 t-2e8a5eae = Zmizí z hlavního panelu a zůstane jen ikona
+
+# pt: Símbolo
+# tr: Symbol
+t-3ddcdf2b = Symbol
+
+# pt: Só a capa
+# tr: Jen obal
+t-04e70a32 = Jen obal
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Jen upozorní; stažení a instalaci vždy spouštíte vy
@@ -8401,10 +8433,6 @@ t-4329fcae = Autorizujte Audiophile v prohlížeči. Vaše heslo zůstává jen 
 # tr: ÚČTY
 t-4f0bb9f5 = ÚČTY
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Obal na ikoně hlavního panelu
-t-52bffc7a = Obal na ikoně hlavního panelu
-
 # pt: Chave da API
 # tr: Klíč API
 t-3d8f5573 = Klíč API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · datum, vydavatel a typ podle ID ve štítcích (Pica
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Na stránce Last.fm otevřené v prohlížeči klikněte na „Yes, allow access“. Toto okno pokračuje samo.
 t-6a385032 = Na stránce Last.fm otevřené v prohlížeči klikněte na „Yes, allow access“. Toto okno pokračuje samo.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Ikona Audiophile se změní na obal právě hrající skladby
-t-16afe436 = Ikona Audiophile se změní na obal právě hrající skladby
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling a „oblíbené“ ve vašem profilu

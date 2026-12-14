@@ -558,6 +558,9 @@ pub struct Sistema {
     /// A capa da música vira o ícone da janela na barra de tarefas (Dopamine:
     /// `showAlbumArtOnDockIcon`, que lá é do Dock do macOS).
     pub capa_no_icone: bool,
+    /// Selo no canto da capa do ícone, para achar o app na barra: `nenhum` (só a capa), `ambar` (uma
+    /// bolinha âmbar) ou `app` (o símbolo do app).
+    pub selo_no_icone: String,
     /// Atalhos que funcionam com o programa em segundo plano.
     pub atalhos_globais: bool,
     pub atalhos: Atalhos,
@@ -572,6 +575,7 @@ impl Default for Sistema {
             fechar_para_bandeja: true,
             inverter_icone: false,
             capa_no_icone: true,
+            selo_no_icone: "app".into(),
             atalhos_globais: true,
             atalhos: Atalhos::default(),
         }

@@ -350,7 +350,9 @@ impl Casca {
         } else {
             self.atual.as_ref().and_then(|a| a.capa.clone()).into_iter().collect()
         };
-        let capa = (!capas.is_empty()).then(|| capas.join("+"));
+        let selo = self.motor.config().sistema.selo_no_icone.clone();
+        // o selo entra na chave: trocar o selo redesenha o ícone
+        let capa = (!capas.is_empty()).then(|| format!("{}#{selo}", capas.join("+")));
         if capa == self.icone_capa {
             return;
         }
@@ -359,7 +361,7 @@ impl Casca {
             .map(|h| core_library::capas::miniatura(&self.dir_capas, h))
             .filter(|p| p.exists())
             .collect();
-        crate::sistema::icone_da_janela(self.hwnd, &caminhos);
+        crate::sistema::icone_da_janela(self.hwnd, &caminhos, crate::sistema::Selo::de(&selo));
         self.icone_capa = capa;
     }
 

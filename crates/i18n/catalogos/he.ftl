@@ -6085,6 +6085,10 @@ t-094018dc = סרגל הכותרת של Windows
 # tr: פסים עבים
 t-a2ed1644 = פסים עבים
 
+# pt: Bolinha
+# tr: נקודה
+t-29dbdc66 = נקודה
+
 # pt: Botão parar
 # tr: כפתור עצירה
 t-61347135 = כפתור עצירה
@@ -6128,6 +6132,10 @@ t-8e36cd95 = עטיפת פלייליסטים
 # pt: Capa embutida
 # tr: עטיפה משובצת
 t-ebb7aac1 = עטיפה משובצת
+
+# pt: Capa no ícone da barra de tarefas
+# tr: עטיפה על סמל שורת המשימות
+t-52bffc7a = עטיפה על סמל שורת המשימות
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: המקורית שומרת את התמונה כולה, טוב לארכיון
@@ -6665,6 +6673,10 @@ t-378c0171 = אין הגדרה שמתאימה לזה
 # tr: עדיין אין תיקיות
 t-102365bf = עדיין אין תיקיות
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: בפינה התחתונה: נקודה ענברית או סמל האפליקציה, כדי למצוא את Audiophile בשורת המשימות
+t-bb2725c4 = בפינה התחתונה: נקודה ענברית או סמל האפליקציה, כדי למצוא את Audiophile בשורת המשימות
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: בפריסת עטיפה, השם והאמן לא נעלמים כשהעכבר יוצא
 t-96981dc3 = בפריסת עטיפה, השם והאמן לא נעלמים כשהעכבר יוצא
@@ -6776,6 +6788,10 @@ t-baa3e97e = ערכת הנושא של Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: השם תמיד מוצג. אפשר גם להחליף בלחיצה ימנית על כותרת הרשימה
 t-ca4f0ea3 = השם תמיד מוצג. אפשר גם להחליף בלחיצה ימנית על כותרת הרשימה
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: הסמל של Audiophile הופך לעטיפה של השיר המתנגן
+t-16afe436 = הסמל של Audiophile הופך לעטיפה של השיר המתנגן
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: בודק את הספקטרום לאיתור חיתוך של MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = לפי רצועה
 # tr: לפי אלבום
 t-7a99a96a = לפי אלבום
 
+# pt: Precisa da capa no ícone
+# tr: דורש עטיפה על הסמל
+t-ab786bca = דורש עטיפה על הסמל
+
 # pt: Procurando arquivos nas pastas
 # tr: מחפש קבצים בתיקיות
 t-95af3ab6 = מחפש קבצים בתיקיות
@@ -7033,6 +7053,10 @@ t-91c84352 = פלטים נוספים
 # tr: עוצר את האלבום החשוד עד שתחליטו
 t-e5f070e5 = עוצר את האלבום החשוד עד שתחליטו
 
+# pt: Selo na capa do ícone
+# tr: תג על עטיפת הסמל
+t-0dd67e44 = תג על עטיפת הסמל
+
 # pt: Sem endereço de atualizações
 # tr: אין כתובת עדכונים
 t-4f3047f2 = אין כתובת עדכונים
@@ -7084,6 +7108,14 @@ t-ecf2458f = מתווספת לרצועות שיש להן ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: נעלם משורת המשימות ונשאר רק הסמל
 t-2e8a5eae = נעלם משורת המשימות ונשאר רק הסמל
+
+# pt: Símbolo
+# tr: סמל
+t-3ddcdf2b = סמל
+
+# pt: Só a capa
+# tr: רק העטיפה
+t-04e70a32 = רק העטיפה
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: רק מודיע; הורדה והתקנה הן תמיד לפי בקשתכם
@@ -8401,10 +8433,6 @@ t-4329fcae = אשרו את Audiophile בדפדפן. הסיסמה שלכם נשא
 # tr: חשבונות
 t-4f0bb9f5 = חשבונות
 
-# pt: Capa no ícone da barra de tarefas
-# tr: עטיפה על סמל שורת המשימות
-t-52bffc7a = עטיפה על סמל שורת המשימות
-
 # pt: Chave da API
 # tr: מפתח API
 t-3d8f5573 = מפתח API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · תאריך, חברת תקליטים וסוג, לפי
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: בדף Last.fm שנפתח בדפדפן, לחצו על “Yes, allow access”. החלון הזה ממשיך מעצמו.
 t-6a385032 = בדף Last.fm שנפתח בדפדפן, לחצו על “Yes, allow access”. החלון הזה ממשיך מעצמו.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: הסמל של Audiophile הופך לעטיפה של השיר המתנגן
-t-16afe436 = הסמל של Audiophile הופך לעטיפה של השיר המתנגן
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: סקרובלינג ו"אהבתי" בפרופיל שלכם

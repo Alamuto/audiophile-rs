@@ -6085,6 +6085,10 @@ t-094018dc = Thanh tiêu đề của Windows
 # tr: Thanh dày
 t-a2ed1644 = Thanh dày
 
+# pt: Bolinha
+# tr: Chấm tròn
+t-29dbdc66 = Chấm tròn
+
 # pt: Botão parar
 # tr: Nút dừng
 t-61347135 = Nút dừng
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Ảnh bìa playlist
 # pt: Capa embutida
 # tr: Ảnh bìa nhúng trong tệp
 t-ebb7aac1 = Ảnh bìa nhúng trong tệp
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Ảnh bìa trên biểu tượng thanh tác vụ
+t-52bffc7a = Ảnh bìa trên biểu tượng thanh tác vụ
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
@@ -6665,6 +6673,10 @@ t-378c0171 = Không có cài đặt nào khớp
 # tr: Chưa có thư mục nào
 t-102365bf = Chưa có thư mục nào
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Góc dưới: một chấm màu hổ phách hoặc biểu tượng ứng dụng, để dễ tìm Audiophile trên thanh tác vụ
+t-bb2725c4 = Góc dưới: một chấm màu hổ phách hoặc biểu tượng ứng dụng, để dễ tìm Audiophile trên thanh tác vụ
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: Ở bố cục ảnh bìa, tiêu đề và nghệ sĩ không biến mất khi chuột rời đi
 t-96981dc3 = Ở bố cục ảnh bìa, tiêu đề và nghệ sĩ không biến mất khi chuột rời đi
@@ -6776,6 +6788,10 @@ t-baa3e97e = Giao diện của Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Tiêu đề luôn hiện. Bạn cũng có thể đổi bằng cách nhấp chuột phải vào tiêu đề danh sách
 t-ca4f0ea3 = Tiêu đề luôn hiện. Bạn cũng có thể đổi bằng cách nhấp chuột phải vào tiêu đề danh sách
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Biểu tượng Audiophile trở thành ảnh bìa của bài hát đang phát
+t-16afe436 = Biểu tượng Audiophile trở thành ảnh bìa của bài hát đang phát
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Xem phổ tần để tìm điểm cắt của MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Theo bài hát
 # tr: Theo album
 t-7a99a96a = Theo album
 
+# pt: Precisa da capa no ícone
+# tr: Cần bật ảnh bìa trên biểu tượng
+t-ab786bca = Cần bật ảnh bìa trên biểu tượng
+
 # pt: Procurando arquivos nas pastas
 # tr: Đang tìm tệp trong các thư mục
 t-95af3ab6 = Đang tìm tệp trong các thư mục
@@ -7033,6 +7053,10 @@ t-91c84352 = Đầu ra phụ
 # tr: Giữ album đáng ngờ lại cho đến khi bạn quyết định
 t-e5f070e5 = Giữ album đáng ngờ lại cho đến khi bạn quyết định
 
+# pt: Selo na capa do ícone
+# tr: Huy hiệu trên ảnh bìa biểu tượng
+t-0dd67e44 = Huy hiệu trên ảnh bìa biểu tượng
+
 # pt: Sem endereço de atualizações
 # tr: Chưa có địa chỉ cập nhật
 t-4f3047f2 = Chưa có địa chỉ cập nhật
@@ -7084,6 +7108,14 @@ t-ecf2458f = Cộng thêm vào các bài hát có ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Biến mất khỏi thanh tác vụ và chỉ còn biểu tượng
 t-2e8a5eae = Biến mất khỏi thanh tác vụ và chỉ còn biểu tượng
+
+# pt: Símbolo
+# tr: Biểu tượng
+t-3ddcdf2b = Biểu tượng
+
+# pt: Só a capa
+# tr: Chỉ ảnh bìa
+t-04e70a32 = Chỉ ảnh bìa
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Chỉ thông báo; tải về và cài đặt luôn do bạn quyết định
@@ -8401,10 +8433,6 @@ t-4329fcae = Hãy cho phép Audiophile trong trình duyệt. Mật khẩu của 
 # tr: TÀI KHOẢN
 t-4f0bb9f5 = TÀI KHOẢN
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Ảnh bìa trên biểu tượng thanh tác vụ
-t-52bffc7a = Ảnh bìa trên biểu tượng thanh tác vụ
-
 # pt: Chave da API
 # tr: Khóa API
 t-3d8f5573 = Khóa API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · ngày, hãng đĩa và loại, theo ID trong thẻ (
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Trên trang Last.fm đã mở trong trình duyệt, nhấp “Yes, allow access”. Cửa sổ này sẽ tự tiếp tục.
 t-6a385032 = Trên trang Last.fm đã mở trong trình duyệt, nhấp “Yes, allow access”. Cửa sổ này sẽ tự tiếp tục.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Biểu tượng Audiophile trở thành ảnh bìa của bài hát đang phát
-t-16afe436 = Biểu tượng Audiophile trở thành ảnh bìa của bài hát đang phát
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling và mục yêu thích trên hồ sơ của bạn

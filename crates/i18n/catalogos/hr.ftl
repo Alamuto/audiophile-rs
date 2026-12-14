@@ -6085,6 +6085,10 @@ t-094018dc = Naslovna traka sustava Windows
 # tr: Debele trake
 t-a2ed1644 = Debele trake
 
+# pt: Bolinha
+# tr: Točkica
+t-29dbdc66 = Točkica
+
 # pt: Botão parar
 # tr: Gumb za zaustavljanje
 t-61347135 = Gumb za zaustavljanje
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Omot playliste
 # pt: Capa embutida
 # tr: Ugrađeni omot
 t-ebb7aac1 = Ugrađeni omot
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Omot na ikoni trake zadataka
+t-52bffc7a = Omot na ikoni trake zadataka
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Izvorna čuva cijelu sliku, dobra za arhiv
@@ -6665,6 +6673,10 @@ t-378c0171 = Nijedna postavka ne odgovara
 # tr: Još nema mapa
 t-102365bf = Još nema mapa
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Donji kut: jantarna točkica ili simbol aplikacije, za lakše pronalaženje Audiophilea na traci zadataka
+t-bb2725c4 = Donji kut: jantarna točkica ili simbol aplikacije, za lakše pronalaženje Audiophilea na traci zadataka
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: U rasporedu s omotom naslov i izvođač ne nestaju kad miš ode
 t-96981dc3 = U rasporedu s omotom naslov i izvođač ne nestaju kad miš ode
@@ -6776,6 +6788,10 @@ t-baa3e97e = Tema aplikacije Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Naslov uvijek ostaje. Možete to promijeniti i desnim klikom na zaglavlje popisa
 t-ca4f0ea3 = Naslov uvijek ostaje. Možete to promijeniti i desnim klikom na zaglavlje popisa
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Ikona aplikacije Audiophile postaje omot pjesme koja svira
+t-16afe436 = Ikona aplikacije Audiophile postaje omot pjesme koja svira
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Promatra spektar tražeći MP3 odrez
@@ -6921,6 +6937,10 @@ t-18f89005 = Po pjesmi
 # tr: Po albumu
 t-7a99a96a = Po albumu
 
+# pt: Precisa da capa no ícone
+# tr: Zahtijeva naslovnicu na ikoni
+t-ab786bca = Zahtijeva naslovnicu na ikoni
+
 # pt: Procurando arquivos nas pastas
 # tr: Traženje datoteka u mapama
 t-95af3ab6 = Traženje datoteka u mapama
@@ -7033,6 +7053,10 @@ t-91c84352 = Dodatni izlazi
 # tr: Zadržava sumnjiv album dok ne odlučite
 t-e5f070e5 = Zadržava sumnjiv album dok ne odlučite
 
+# pt: Selo na capa do ícone
+# tr: Oznaka na naslovnici ikone
+t-0dd67e44 = Oznaka na naslovnici ikone
+
 # pt: Sem endereço de atualizações
 # tr: Nema adrese ažuriranja
 t-4f3047f2 = Nema adrese ažuriranja
@@ -7084,6 +7108,14 @@ t-ecf2458f = Dodaje se pjesmama koje imaju ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Nestaje s trake zadataka i ostaje samo ikona
 t-2e8a5eae = Nestaje s trake zadataka i ostaje samo ikona
+
+# pt: Símbolo
+# tr: Simbol
+t-3ddcdf2b = Simbol
+
+# pt: Só a capa
+# tr: Samo naslovnica
+t-04e70a32 = Samo naslovnica
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Samo obavještava; preuzimanje i instalaciju uvijek vi tražite
@@ -8401,10 +8433,6 @@ t-4329fcae = Autorizirajte Audiophile u pregledniku. Vaša zaporka ostaje samo n
 # tr: RAČUNI
 t-4f0bb9f5 = RAČUNI
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Omot na ikoni trake zadataka
-t-52bffc7a = Omot na ikoni trake zadataka
-
 # pt: Chave da API
 # tr: API ključ
 t-3d8f5573 = API ključ
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · datum, izdavač i vrsta, prema ID-ju iz oznaka (Pica
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Na Last.fm stranici koja se otvorila u pregledniku kliknite “Yes, allow access”. Ovaj prozor nastavlja sam.
 t-6a385032 = Na Last.fm stranici koja se otvorila u pregledniku kliknite “Yes, allow access”. Ovaj prozor nastavlja sam.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Ikona aplikacije Audiophile postaje omot pjesme koja svira
-t-16afe436 = Ikona aplikacije Audiophile postaje omot pjesme koja svira
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling i voljene na vašem profilu

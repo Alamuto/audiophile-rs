@@ -6085,6 +6085,10 @@ t-094018dc = Titelbalk van Windows
 # tr: Dikke balken
 t-a2ed1644 = Dikke balken
 
+# pt: Bolinha
+# tr: Stip
+t-29dbdc66 = Stip
+
 # pt: Botão parar
 # tr: Stopknop
 t-61347135 = Stopknop
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Cover van afspeellijsten
 # pt: Capa embutida
 # tr: Ingesloten cover
 t-ebb7aac1 = Ingesloten cover
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Cover op het pictogram in de taakbalk
+t-52bffc7a = Cover op het pictogram in de taakbalk
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Originele hoes bewaart het hele beeld, goed om te archiveren
@@ -6665,6 +6673,10 @@ t-378c0171 = Geen instelling die daarbij past
 # tr: Nog geen mappen
 t-102365bf = Nog geen mappen
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Rechtsonder in de hoek: een amberkleurige stip of het app-symbool, om Audiophile in de taakbalk terug te vinden
+t-bb2725c4 = Rechtsonder in de hoek: een amberkleurige stip of het app-symbool, om Audiophile in de taakbalk terug te vinden
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: In de coverindeling verdwijnen titel en artiest niet als de muis weggaat
 t-96981dc3 = In de coverindeling verdwijnen titel en artiest niet als de muis weggaat
@@ -6776,6 +6788,10 @@ t-baa3e97e = Het thema van Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: De titel blijft altijd. Je kunt dit ook wijzigen met een rechtsklik op de kop van de lijst
 t-ca4f0ea3 = De titel blijft altijd. Je kunt dit ook wijzigen met een rechtsklik op de kop van de lijst
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Het pictogram van Audiophile wordt de cover van het nummer dat speelt
+t-16afe436 = Het pictogram van Audiophile wordt de cover van het nummer dat speelt
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Kijkt in het spectrum naar MP3-afkappingen
@@ -6921,6 +6937,10 @@ t-18f89005 = Per nummer
 # tr: Per album
 t-7a99a96a = Per album
 
+# pt: Precisa da capa no ícone
+# tr: Vereist hoes op het pictogram
+t-ab786bca = Vereist hoes op het pictogram
+
 # pt: Procurando arquivos nas pastas
 # tr: Bestanden zoeken in de mappen
 t-95af3ab6 = Bestanden zoeken in de mappen
@@ -7033,6 +7053,10 @@ t-91c84352 = Extra uitvoer
 # tr: Houdt het verdachte album vast tot jij beslist
 t-e5f070e5 = Houdt het verdachte album vast tot jij beslist
 
+# pt: Selo na capa do ícone
+# tr: Badge op de hoes van het pictogram
+t-0dd67e44 = Badge op de hoes van het pictogram
+
 # pt: Sem endereço de atualizações
 # tr: Geen adres voor updates
 t-4f3047f2 = Geen adres voor updates
@@ -7084,6 +7108,14 @@ t-ecf2458f = Opgeteld bij nummers die ReplayGain hebben
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Verdwijnt van de taakbalk en alleen het pictogram blijft
 t-2e8a5eae = Verdwijnt van de taakbalk en alleen het pictogram blijft
+
+# pt: Símbolo
+# tr: Symbool
+t-3ddcdf2b = Symbool
+
+# pt: Só a capa
+# tr: Alleen hoes
+t-04e70a32 = Alleen hoes
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Meldt het alleen; downloaden en installeren vraag jij altijd zelf
@@ -8401,10 +8433,6 @@ t-4329fcae = Autoriseer Audiophile in de browser. Je wachtwoord blijft alleen bi
 # tr: ACCOUNTS
 t-4f0bb9f5 = ACCOUNTS
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Cover op het pictogram in de taakbalk
-t-52bffc7a = Cover op het pictogram in de taakbalk
-
 # pt: Chave da API
 # tr: API-sleutel
 t-3d8f5573 = API-sleutel
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · datum, label en type, via de ID in de tags (Picard)
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Klik op de Last.fm-pagina die in de browser is geopend op “Yes, allow access”. Dit venster gaat vanzelf verder.
 t-6a385032 = Klik op de Last.fm-pagina die in de browser is geopend op “Yes, allow access”. Dit venster gaat vanzelf verder.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Het pictogram van Audiophile wordt de cover van het nummer dat speelt
-t-16afe436 = Het pictogram van Audiophile wordt de cover van het nummer dat speelt
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling en favorieten op je profiel

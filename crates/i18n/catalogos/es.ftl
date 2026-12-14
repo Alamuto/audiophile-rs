@@ -6085,6 +6085,10 @@ t-094018dc = Barra de título de Windows
 # tr: Barras gruesas
 t-a2ed1644 = Barras gruesas
 
+# pt: Bolinha
+# tr: Punto
+t-29dbdc66 = Punto
+
 # pt: Botão parar
 # tr: Botón de detener
 t-61347135 = Botón de detener
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Carátula de las playlists
 # pt: Capa embutida
 # tr: Carátula incrustada
 t-ebb7aac1 = Carátula incrustada
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Carátula en el icono de la barra de tareas
+t-52bffc7a = Carátula en el icono de la barra de tareas
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Portada original: guarda la imagen entera, ideal para archivar
@@ -6665,6 +6673,10 @@ t-378c0171 = Ningún ajuste coincide
 # tr: Aún no hay carpetas
 t-102365bf = Aún no hay carpetas
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: En la esquina inferior: un punto ámbar o el símbolo de la app, para encontrar Audiophile en la barra
+t-bb2725c4 = En la esquina inferior: un punto ámbar o el símbolo de la app, para encontrar Audiophile en la barra
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: En el formato carátula, el título y el artista no desaparecen cuando el ratón sale
 t-96981dc3 = En el formato carátula, el título y el artista no desaparecen cuando el ratón sale
@@ -6776,6 +6788,10 @@ t-baa3e97e = El tema de Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: El título siempre se queda. También puedes cambiarlo con clic derecho en el encabezado de la lista
 t-ca4f0ea3 = El título siempre se queda. También puedes cambiarlo con clic derecho en el encabezado de la lista
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: El icono de Audiophile se convierte en la carátula de la canción que está sonando
+t-16afe436 = El icono de Audiophile se convierte en la carátula de la canción que está sonando
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Mira el espectro en busca de cortes de MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Por pista
 # tr: By album
 t-7a99a96a = By album
 
+# pt: Precisa da capa no ícone
+# tr: Requiere la portada en el icono
+t-ab786bca = Requiere la portada en el icono
+
 # pt: Procurando arquivos nas pastas
 # tr: Buscando archivos en las carpetas
 t-95af3ab6 = Buscando archivos en las carpetas
@@ -7033,6 +7053,10 @@ t-91c84352 = Salidas extra
 # tr: Retiene el álbum sospechoso hasta que decidas
 t-e5f070e5 = Retiene el álbum sospechoso hasta que decidas
 
+# pt: Selo na capa do ícone
+# tr: Insignia en la portada del icono
+t-0dd67e44 = Insignia en la portada del icono
+
 # pt: Sem endereço de atualizações
 # tr: Sin dirección de actualizaciones
 t-4f3047f2 = Sin dirección de actualizaciones
@@ -7084,6 +7108,14 @@ t-ecf2458f = Se suma a las pistas que tienen ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Desaparece de la barra de tareas y solo queda el icono
 t-2e8a5eae = Desaparece de la barra de tareas y solo queda el icono
+
+# pt: Símbolo
+# tr: Símbolo
+t-3ddcdf2b = Símbolo
+
+# pt: Só a capa
+# tr: Solo la portada
+t-04e70a32 = Solo la portada
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Solo avisa; descargar e instalar siempre lo pides tú
@@ -8401,10 +8433,6 @@ t-4329fcae = Autoriza a Audiophile en el navegador. Tu contraseña se queda solo
 # tr: CUENTAS
 t-4f0bb9f5 = CUENTAS
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Carátula en el icono de la barra de tareas
-t-52bffc7a = Carátula en el icono de la barra de tareas
-
 # pt: Chave da API
 # tr: Clave de la API
 t-3d8f5573 = Clave de la API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · fecha, sello y tipo, por el ID de las etiquetas (Pic
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: En la página de Last.fm que se abrió en el navegador, haz clic en “Yes, allow access”. Esta ventana continúa sola.
 t-6a385032 = En la página de Last.fm que se abrió en el navegador, haz clic en “Yes, allow access”. Esta ventana continúa sola.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: El icono de Audiophile se convierte en la carátula de la canción que está sonando
-t-16afe436 = El icono de Audiophile se convierte en la carátula de la canción que está sonando
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling y favoritos en tu perfil

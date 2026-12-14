@@ -6085,6 +6085,10 @@ t-094018dc = Windows namnlist
 # tr: Tjocka staplar
 t-a2ed1644 = Tjocka staplar
 
+# pt: Bolinha
+# tr: Prick
+t-29dbdc66 = Prick
+
 # pt: Botão parar
 # tr: Stoppknapp
 t-61347135 = Stoppknapp
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Spellistornas omslag
 # pt: Capa embutida
 # tr: Inbäddat omslag
 t-ebb7aac1 = Inbäddat omslag
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Omslag på aktivitetsfältets ikon
+t-52bffc7a = Omslag på aktivitetsfältets ikon
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: Original behåller hela bilden, bra för arkivering
@@ -6665,6 +6673,10 @@ t-378c0171 = Ingen inställning matchar det
 # tr: Inga mappar ännu
 t-102365bf = Inga mappar ännu
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: Nedre hörnet: en bärnstensfärgad prick eller appens symbol, så att du hittar Audiophile i aktivitetsfältet
+t-bb2725c4 = Nedre hörnet: en bärnstensfärgad prick eller appens symbol, så att du hittar Audiophile i aktivitetsfältet
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: I omslagsformatet försvinner inte titel och artist när musen lämnar
 t-96981dc3 = I omslagsformatet försvinner inte titel och artist när musen lämnar
@@ -6776,6 +6788,10 @@ t-baa3e97e = Audiophiles tema
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Titeln visas alltid. Du kan också ändra det med högerklick på listhuvudet
 t-ca4f0ea3 = Titeln visas alltid. Du kan också ändra det med högerklick på listhuvudet
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Audiophile-ikonen blir omslaget till låten som spelas
+t-16afe436 = Audiophile-ikonen blir omslaget till låten som spelas
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Tittar på spektrumet efter MP3-avskärning
@@ -6921,6 +6937,10 @@ t-18f89005 = Per låt
 # tr: Per album
 t-7a99a96a = Per album
 
+# pt: Precisa da capa no ícone
+# tr: Kräver omslag på ikonen
+t-ab786bca = Kräver omslag på ikonen
+
 # pt: Procurando arquivos nas pastas
 # tr: Söker efter filer i mapparna
 t-95af3ab6 = Söker efter filer i mapparna
@@ -7033,6 +7053,10 @@ t-91c84352 = Extra utdata
 # tr: Håller kvar det misstänkta albumet tills du bestämmer
 t-e5f070e5 = Håller kvar det misstänkta albumet tills du bestämmer
 
+# pt: Selo na capa do ícone
+# tr: Märke på ikonens omslag
+t-0dd67e44 = Märke på ikonens omslag
+
 # pt: Sem endereço de atualizações
 # tr: Ingen adress för uppdateringar
 t-4f3047f2 = Ingen adress för uppdateringar
@@ -7084,6 +7108,14 @@ t-ecf2458f = Läggs till på låtar som har ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Försvinner från aktivitetsfältet och bara ikonen blir kvar
 t-2e8a5eae = Försvinner från aktivitetsfältet och bara ikonen blir kvar
+
+# pt: Símbolo
+# tr: Symbol
+t-3ddcdf2b = Symbol
+
+# pt: Só a capa
+# tr: Bara omslag
+t-04e70a32 = Bara omslag
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Meddelar bara; att hämta och installera bestämmer alltid du
@@ -8401,10 +8433,6 @@ t-4329fcae = Godkänn Audiophile i webbläsaren. Ditt lösenord stannar bara hos
 # tr: KONTON
 t-4f0bb9f5 = KONTON
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Omslag på aktivitetsfältets ikon
-t-52bffc7a = Omslag på aktivitetsfältets ikon
-
 # pt: Chave da API
 # tr: API-nyckel
 t-3d8f5573 = API-nyckel
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · datum, skivbolag och typ, via ID:t i taggarna (Picar
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: På Last.fm-sidan som öppnades i webbläsaren, klicka på ”Yes, allow access”. Det här fönstret fortsätter av sig själv.
 t-6a385032 = På Last.fm-sidan som öppnades i webbläsaren, klicka på ”Yes, allow access”. Det här fönstret fortsätter av sig själv.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Audiophile-ikonen blir omslaget till låten som spelas
-t-16afe436 = Audiophile-ikonen blir omslaget till låten som spelas
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling och älskade på din profil

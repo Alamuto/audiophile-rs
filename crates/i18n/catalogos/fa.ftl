@@ -6085,6 +6085,10 @@ t-094018dc = نوار عنوان Windows
 # tr: نوارهای ضخیم
 t-a2ed1644 = نوارهای ضخیم
 
+# pt: Bolinha
+# tr: نقطه
+t-29dbdc66 = نقطه
+
 # pt: Botão parar
 # tr: دکمه توقف
 t-61347135 = دکمه توقف
@@ -6128,6 +6132,10 @@ t-8e36cd95 = کاور لیست‌های پخش
 # pt: Capa embutida
 # tr: کاور جاسازی‌شده
 t-ebb7aac1 = کاور جاسازی‌شده
+
+# pt: Capa no ícone da barra de tarefas
+# tr: کاور روی آیکون نوار وظیفه
+t-52bffc7a = کاور روی آیکون نوار وظیفه
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
@@ -6665,6 +6673,10 @@ t-378c0171 = تنظیمی با این عبارت نیست
 # tr: هنوز پوشه‌ای نیست
 t-102365bf = هنوز پوشه‌ای نیست
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: در گوشه پایین: یک نقطه کهربایی یا نماد برنامه، برای پیدا کردن Audiophile در نوار وظیفه
+t-bb2725c4 = در گوشه پایین: یک نقطه کهربایی یا نماد برنامه، برای پیدا کردن Audiophile در نوار وظیفه
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: در چیدمان کاور، وقتی ماوس می‌رود عنوان و هنرمند ناپدید نمی‌شوند
 t-96981dc3 = در چیدمان کاور، وقتی ماوس می‌رود عنوان و هنرمند ناپدید نمی‌شوند
@@ -6776,6 +6788,10 @@ t-baa3e97e = پوسته Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: عنوان همیشه می‌ماند. با کلیک راست روی سرستون فهرست هم می‌توانید عوضش کنید
 t-ca4f0ea3 = عنوان همیشه می‌ماند. با کلیک راست روی سرستون فهرست هم می‌توانید عوضش کنید
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: آیکون Audiophile به کاور آهنگ در حال پخش تبدیل می‌شود
+t-16afe436 = آیکون Audiophile به کاور آهنگ در حال پخش تبدیل می‌شود
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: طیف را برای برش MP3 بررسی می‌کند
@@ -6921,6 +6937,10 @@ t-18f89005 = بر اساس آهنگ
 # tr: بر اساس آلبوم
 t-7a99a96a = بر اساس آلبوم
 
+# pt: Precisa da capa no ícone
+# tr: نیازمند جلد روی آیکون
+t-ab786bca = نیازمند جلد روی آیکون
+
 # pt: Procurando arquivos nas pastas
 # tr: در حال جستجوی فایل‌ها در پوشه‌ها
 t-95af3ab6 = در حال جستجوی فایل‌ها در پوشه‌ها
@@ -7033,6 +7053,10 @@ t-91c84352 = خروجی‌های اضافی
 # tr: آلبوم مشکوک را تا تصمیم شما نگه می‌دارد
 t-e5f070e5 = آلبوم مشکوک را تا تصمیم شما نگه می‌دارد
 
+# pt: Selo na capa do ícone
+# tr: نشان روی جلد آیکون
+t-0dd67e44 = نشان روی جلد آیکون
+
 # pt: Sem endereço de atualizações
 # tr: بدون نشانی به‌روزرسانی
 t-4f3047f2 = بدون نشانی به‌روزرسانی
@@ -7084,6 +7108,14 @@ t-ecf2458f = به آهنگ‌هایی که ReplayGain دارند اضافه می
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: از نوار وظیفه می‌رود و فقط آیکون می‌ماند
 t-2e8a5eae = از نوار وظیفه می‌رود و فقط آیکون می‌ماند
+
+# pt: Símbolo
+# tr: نماد
+t-3ddcdf2b = نماد
+
+# pt: Só a capa
+# tr: فقط جلد
+t-04e70a32 = فقط جلد
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: فقط خبر می‌دهد؛ دانلود و نصب همیشه با درخواست خود شماست
@@ -8401,10 +8433,6 @@ t-4329fcae = Audiophile را در مرورگر مجاز کنید. گذرواژه
 # tr: حساب‌ها
 t-4f0bb9f5 = حساب‌ها
 
-# pt: Capa no ícone da barra de tarefas
-# tr: کاور روی آیکون نوار وظیفه
-t-52bffc7a = کاور روی آیکون نوار وظیفه
-
 # pt: Chave da API
 # tr: کلید API
 t-3d8f5573 = کلید API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · تاریخ، برچسب و نوع، از روی شن
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: در صفحه Last.fm که در مرورگر باز شد، روی «Yes, allow access» کلیک کنید. این پنجره خودش ادامه می‌دهد.
 t-6a385032 = در صفحه Last.fm که در مرورگر باز شد، روی «Yes, allow access» کلیک کنید. این پنجره خودش ادامه می‌دهد.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: آیکون Audiophile به کاور آهنگ در حال پخش تبدیل می‌شود
-t-16afe436 = آیکون Audiophile به کاور آهنگ در حال پخش تبدیل می‌شود
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: اسکراب‌لینگ و علاقه‌مندی‌ها در پروفایل شما

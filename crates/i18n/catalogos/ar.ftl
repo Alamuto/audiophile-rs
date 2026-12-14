@@ -6085,6 +6085,10 @@ t-094018dc = شريط عنوان Windows
 # tr: أشرطة سميكة
 t-a2ed1644 = أشرطة سميكة
 
+# pt: Bolinha
+# tr: نقطة
+t-29dbdc66 = نقطة
+
 # pt: Botão parar
 # tr: زر الإيقاف
 t-61347135 = زر الإيقاف
@@ -6128,6 +6132,10 @@ t-8e36cd95 = غلاف قوائم التشغيل
 # pt: Capa embutida
 # tr: غلاف مضمّن
 t-ebb7aac1 = غلاف مضمّن
+
+# pt: Capa no ícone da barra de tarefas
+# tr: الغلاف على أيقونة شريط المهام
+t-52bffc7a = الغلاف على أيقونة شريط المهام
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: الأصلي يحفظ الصورة كاملة، جيد للأرشفة
@@ -6665,6 +6673,10 @@ t-378c0171 = لا يوجد إعداد مطابق
 # tr: لا توجد مجلدات بعد
 t-102365bf = لا توجد مجلدات بعد
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: في الزاوية السفلية: نقطة كهرمانية أو رمز التطبيق، لتسهيل العثور على Audiophile في شريط المهام
+t-bb2725c4 = في الزاوية السفلية: نقطة كهرمانية أو رمز التطبيق، لتسهيل العثور على Audiophile في شريط المهام
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: في نمط الغلاف، لا يختفي العنوان والفنان عند ابتعاد الفأرة
 t-96981dc3 = في نمط الغلاف، لا يختفي العنوان والفنان عند ابتعاد الفأرة
@@ -6776,6 +6788,10 @@ t-baa3e97e = سمة Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
 t-ca4f0ea3 = يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
+t-16afe436 = تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: ينظر في الطيف بحثًا عن قطع MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = حسب الأغنية
 # tr: حسب الألبوم
 t-7a99a96a = حسب الألبوم
 
+# pt: Precisa da capa no ícone
+# tr: يتطلب غلاف الأيقونة
+t-ab786bca = يتطلب غلاف الأيقونة
+
 # pt: Procurando arquivos nas pastas
 # tr: جارٍ البحث عن ملفات في المجلدات
 t-95af3ab6 = جارٍ البحث عن ملفات في المجلدات
@@ -7033,6 +7053,10 @@ t-91c84352 = المخارج الإضافية
 # tr: يحتجز الألبوم المشبوه حتى تقرر
 t-e5f070e5 = يحتجز الألبوم المشبوه حتى تقرر
 
+# pt: Selo na capa do ícone
+# tr: شارة على غلاف الأيقونة
+t-0dd67e44 = شارة على غلاف الأيقونة
+
 # pt: Sem endereço de atualizações
 # tr: لا يوجد عنوان للتحديثات
 t-4f3047f2 = لا يوجد عنوان للتحديثات
@@ -7084,6 +7108,14 @@ t-ecf2458f = يُضاف إلى الأغاني التي لها ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: يختفي من شريط المهام وتبقى الأيقونة فقط
 t-2e8a5eae = يختفي من شريط المهام وتبقى الأيقونة فقط
+
+# pt: Símbolo
+# tr: الرمز
+t-3ddcdf2b = الرمز
+
+# pt: Só a capa
+# tr: الغلاف فقط
+t-04e70a32 = الغلاف فقط
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: يخبرك فقط؛ والتنزيل والتثبيت دائمًا بطلب منك
@@ -8401,10 +8433,6 @@ t-4329fcae = امنح Audiophile الإذن في المتصفح. تبقى كلم
 # tr: الحسابات
 t-4f0bb9f5 = الحسابات
 
-# pt: Capa no ícone da barra de tarefas
-# tr: الغلاف على أيقونة شريط المهام
-t-52bffc7a = الغلاف على أيقونة شريط المهام
-
 # pt: Chave da API
 # tr: مفتاح API
 t-3d8f5573 = مفتاح API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · التاريخ وشركة الإنتاج والنو�
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: في صفحة Last.fm التي فُتحت في المتصفح، انقر «Yes, allow access». تتابع هذه النافذة تلقائيًا.
 t-6a385032 = في صفحة Last.fm التي فُتحت في المتصفح، انقر «Yes, allow access». تتابع هذه النافذة تلقائيًا.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
-t-16afe436 = تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling و«أعجبني» في ملفك الشخصي

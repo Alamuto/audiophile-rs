@@ -6085,6 +6085,10 @@ t-094018dc = Windowsのタイトルバー
 # tr: 太いバー
 t-a2ed1644 = 太いバー
 
+# pt: Bolinha
+# tr: ドット
+t-29dbdc66 = ドット
+
 # pt: Botão parar
 # tr: 停止ボタン
 t-61347135 = 停止ボタン
@@ -6128,6 +6132,10 @@ t-8e36cd95 = プレイリストのジャケット
 # pt: Capa embutida
 # tr: 埋め込みジャケット
 t-ebb7aac1 = 埋め込みジャケット
+
+# pt: Capa no ícone da barra de tarefas
+# tr: タスクバーのアイコンにジャケットを使う
+t-52bffc7a = タスクバーのアイコンにジャケットを使う
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
@@ -6665,6 +6673,10 @@ t-378c0171 = 該当する設定はありません
 # tr: フォルダーがまだありません
 t-102365bf = フォルダーがまだありません
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: 右下に琥珀色のドットかアプリのシンボル。タスクバーでAudiophileを見つけやすく
+t-bb2725c4 = 右下に琥珀色のドットかアプリのシンボル。タスクバーでAudiophileを見つけやすく
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: ジャケット形式では、マウスが外れてもタイトルとアーティストが消えません
 t-96981dc3 = ジャケット形式では、マウスが外れてもタイトルとアーティストが消えません
@@ -6776,6 +6788,10 @@ t-baa3e97e = Audiophileのテーマ
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: タイトルは常に表示されます。リストのヘッダーを右クリックしても切り替えられます
 t-ca4f0ea3 = タイトルは常に表示されます。リストのヘッダーを右クリックしても切り替えられます
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: Audiophileのアイコンが再生中の曲のジャケットになります
+t-16afe436 = Audiophileのアイコンが再生中の曲のジャケットになります
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: MP3のカットオフをスペクトルで確認します
@@ -6921,6 +6937,10 @@ t-18f89005 = 曲ごと
 # tr: アルバムごと
 t-7a99a96a = アルバムごと
 
+# pt: Precisa da capa no ícone
+# tr: アイコンにカバーが必要
+t-ab786bca = アイコンにカバーが必要
+
 # pt: Procurando arquivos nas pastas
 # tr: フォルダー内のファイルを探しています
 t-95af3ab6 = フォルダー内のファイルを探しています
@@ -7033,6 +7053,10 @@ t-91c84352 = 追加の出力
 # tr: あなたが判断するまで、疑わしいアルバムを保留します
 t-e5f070e5 = あなたが判断するまで、疑わしいアルバムを保留します
 
+# pt: Selo na capa do ícone
+# tr: アイコンのカバーにバッジ
+t-0dd67e44 = アイコンのカバーにバッジ
+
 # pt: Sem endereço de atualizações
 # tr: アップデートのアドレスなし
 t-4f3047f2 = アップデートのアドレスなし
@@ -7084,6 +7108,14 @@ t-ecf2458f = ReplayGainのある曲に加算されます
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: タスクバーから消え、アイコンだけが残ります
 t-2e8a5eae = タスクバーから消え、アイコンだけが残ります
+
+# pt: Símbolo
+# tr: シンボル
+t-3ddcdf2b = シンボル
+
+# pt: Só a capa
+# tr: カバーのみ
+t-04e70a32 = カバーのみ
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 通知のみ。ダウンロードとインストールは常にあなたが操作します
@@ -8401,10 +8433,6 @@ t-4329fcae = ブラウザーでAudiophileを承認してください。パスワ
 # tr: アカウント
 t-4f0bb9f5 = アカウント
 
-# pt: Capa no ícone da barra de tarefas
-# tr: タスクバーのアイコンにジャケットを使う
-t-52bffc7a = タスクバーのアイコンにジャケットを使う
-
 # pt: Chave da API
 # tr: APIキー
 t-3d8f5573 = APIキー
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · タグ内のID(Picard)から日付、レーベル、
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: ブラウザーで開いたLast.fmのページで「Yes, allow access」をクリックしてください。このウィンドウは自動で続行します。
 t-6a385032 = ブラウザーで開いたLast.fmのページで「Yes, allow access」をクリックしてください。このウィンドウは自動で続行します。
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Audiophileのアイコンが再生中の曲のジャケットになります
-t-16afe436 = Audiophileのアイコンが再生中の曲のジャケットになります
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: プロフィールへのスクロブルとお気に入り

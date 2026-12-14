@@ -6085,6 +6085,10 @@ t-094018dc = Barre de titre de Windows
 # tr: Barres épaisses
 t-a2ed1644 = Barres épaisses
 
+# pt: Bolinha
+# tr: Point
+t-29dbdc66 = Point
+
 # pt: Botão parar
 # tr: Bouton d'arrêt
 t-61347135 = Bouton d'arrêt
@@ -6128,6 +6132,10 @@ t-8e36cd95 = Pochette des playlists
 # pt: Capa embutida
 # tr: Pochette intégrée
 t-ebb7aac1 = Pochette intégrée
+
+# pt: Capa no ícone da barra de tarefas
+# tr: Pochette sur l'icône de la barre des tâches
+t-52bffc7a = Pochette sur l'icône de la barre des tâches
 
 # pt: Capa original guarda a imagem inteira, bom para arquivar
 # tr: La pochette d'origine garde l'image entière, idéal pour archiver
@@ -6665,6 +6673,10 @@ t-378c0171 = Aucun réglage ne correspond
 # tr: Aucun dossier pour l'instant
 t-102365bf = Aucun dossier pour l'instant
 
+# pt: No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra
+# tr: En bas dans un coin : un point ambre ou le symbole de l'app, pour retrouver Audiophile dans la barre des tâches
+t-bb2725c4 = En bas dans un coin : un point ambre ou le symbole de l'app, pour retrouver Audiophile dans la barre des tâches
+
 # pt: No formato capa, o título e o artista não somem quando o mouse sai
 # tr: En disposition pochette, le titre et l'artiste ne disparaissent pas quand la souris s'en va
 t-96981dc3 = En disposition pochette, le titre et l'artiste ne disparaissent pas quand la souris s'en va
@@ -6776,6 +6788,10 @@ t-baa3e97e = Le thème d'Audiophile
 # pt: O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
 # tr: Le titre reste toujours. Vous pouvez aussi changer cela par un clic droit sur l'en-tête de la liste
 t-ca4f0ea3 = Le titre reste toujours. Vous pouvez aussi changer cela par un clic droit sur l'en-tête de la liste
+
+# pt: O ícone do Audiophile vira a capa da música que está tocando
+# tr: L'icône d'Audiophile devient la pochette du titre en lecture
+t-16afe436 = L'icône d'Audiophile devient la pochette du titre en lecture
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Examine le spectre à la recherche de coupures MP3
@@ -6921,6 +6937,10 @@ t-18f89005 = Par titre
 # tr: Par album
 t-7a99a96a = Par album
 
+# pt: Precisa da capa no ícone
+# tr: Nécessite la pochette sur l'icône
+t-ab786bca = Nécessite la pochette sur l'icône
+
 # pt: Procurando arquivos nas pastas
 # tr: Recherche de fichiers dans les dossiers
 t-95af3ab6 = Recherche de fichiers dans les dossiers
@@ -7033,6 +7053,10 @@ t-91c84352 = Sorties supplémentaires
 # tr: Retient l'album suspect jusqu'à votre décision
 t-e5f070e5 = Retient l'album suspect jusqu'à votre décision
 
+# pt: Selo na capa do ícone
+# tr: Pastille sur la pochette de l'icône
+t-0dd67e44 = Pastille sur la pochette de l'icône
+
 # pt: Sem endereço de atualizações
 # tr: Pas d'adresse de mises à jour
 t-4f3047f2 = Pas d'adresse de mises à jour
@@ -7084,6 +7108,14 @@ t-ecf2458f = Ajoutée aux titres qui ont du ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Quitte la barre des tâches et seule l'icône reste
 t-2e8a5eae = Quitte la barre des tâches et seule l'icône reste
+
+# pt: Símbolo
+# tr: Symbole
+t-3ddcdf2b = Symbole
+
+# pt: Só a capa
+# tr: Pochette seule
+t-04e70a32 = Pochette seule
 
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Informe seulement ; télécharger et installer, c'est toujours vous qui le demandez
@@ -8401,10 +8433,6 @@ t-4329fcae = Autorisez Audiophile dans le navigateur. Votre mot de passe reste u
 # tr: COMPTES
 t-4f0bb9f5 = COMPTES
 
-# pt: Capa no ícone da barra de tarefas
-# tr: Pochette sur l'icône de la barre des tâches
-t-52bffc7a = Pochette sur l'icône de la barre des tâches
-
 # pt: Chave da API
 # tr: Clé d'API
 t-3d8f5573 = Clé d'API
@@ -8496,10 +8524,6 @@ t-acbcf635 = MusicBrainz · date, label et type, à partir de l'ID des tags (Pic
 # pt: Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.
 # tr: Sur la page Last.fm ouverte dans le navigateur, cliquez sur « Yes, allow access ». Cette fenêtre continue toute seule.
 t-6a385032 = Sur la page Last.fm ouverte dans le navigateur, cliquez sur « Yes, allow access ». Cette fenêtre continue toute seule.
-
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: L'icône d'Audiophile devient la pochette du titre en lecture
-t-16afe436 = L'icône d'Audiophile devient la pochette du titre en lecture
 
 # pt: Scrobbling e “amei” no seu perfil
 # tr: Scrobbling et « aimés » sur votre profil
