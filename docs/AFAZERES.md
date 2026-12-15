@@ -7,7 +7,7 @@ importação do Spotify, então vem depois dos dois).
 | # | Item | Por que nesta posição | Versão prevista |
 |---|------|------------------------|-----------------|
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
-| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Espera a decisão F1 (para onde vai o envio) | 1.0.11 |
+| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12 | 1.0.11 |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
@@ -163,11 +163,75 @@ crescer." Abaixo, "Melhorias que vieram de vocês", com as últimas mudanças su
 - "Relatar isso" sai preenchido a partir de um erro;
 - os textos estão nos 24 idiomas.
 
-**Decisões para você:**
-- **F1:** receptor próprio gratuito (★ A) ou só o caminho sem servidor (B).
-- **F2:** o repositório de feedback privado (★, os logs nunca ficam públicos) ou as ideias públicas, para outros
-  votarem. Dá para combinar: logs no privado, ideias copiadas à mão para um quadro público.
-- **F3:** envio automático em caso de erro desligado por padrão (★) ou ligado só nas versões de teste.
+**Decisões do usuário (15/12):**
+- **F1: receptor próprio gratuito (opção A).** Cloudflare Worker no plano grátis, criando issues num repositório
+  privado do GitHub. É uma exceção aceita à regra de não ter servidor próprio.
+- **F2: logs privados.** Nada do que chega fica público.
+- **F3: envio automático desligado por padrão, mas incentivado.** O app pede com textos humanos, sem exagero (2d).
+- **Logs robustos:** o log tem de mostrar exatamente os passos até o problema (2c).
+
+### 2c. Logs que contam os passos até o problema
+
+Objetivo: ao abrir um relato, dar para ler o que a pessoa fez e o que o app fez, na ordem, sem precisar perguntar.
+O caso da conta do Soulseek teria sido resolvido só com isso.
+
+- **Trilha de passos.** Cada entrada tem horário, um número de sessão e o tipo:
+  - cada tela aberta e cada ação: botão, atalho e menu, pelo nome do elemento. O texto digitado nunca entra;
+  - cada mudança de estado das partes que costumam falhar:
+    - Soulseek: conectando, login enviado (com a versão), resposta do servidor, reconexão, porta aberta ou não;
+    - esteira: cada estado de cada pedido;
+    - sincronia: caminho direto ou relay, velocidade, troca de rede;
+    - player: tocar, pular, erro de leitura, troca de saída de áudio;
+    - atualizador, migração, importações;
+  - erros e avisos com o contexto em que aconteceram.
+- **Memória de bordo.** As últimas ~2.000 entradas ficam em memória num nível detalhado, mesmo com o log do arquivo
+  em nível normal. O arquivo não cresce, e o detalhe existe quando precisa. São gravadas em disco a cada poucos
+  segundos, para sobreviver a um fechamento inesperado.
+- **Quando o app cai:** grava o rastro da falha (panic e, no Windows, exceção não tratada) junto com a memória de
+  bordo. No celular, junto com o `Diagnostico.kt` que já existe.
+- **Números que atravessam tudo:** o número do pedido, da conexão e do aparelho aparecem em todas as linhas
+  relacionadas. No envio pelo PC, a trilha do celular entra junto, na mesma linha do tempo.
+- **Retrato do sistema** em cada envio:
+  - versão, sistema, idioma, memória e espaço livre;
+  - tipo de rede (sem IP), porta do Soulseek aberta ou não, firewall;
+  - estado de cada serviço ligado.
+- **Linha do tempo legível.** O receptor monta, no topo da issue, um resumo como:
+  `10:02:11 abriu Soulseek › 10:02:15 Criar conta › 10:02:16 login enviado (v160) › 10:02:17 servidor: aceito ›
+  10:02:40 busca › 0 resultados em 30 s › porta 2234 fechada, sem conexões indiretas`. O log completo vem anexo.
+- **Anonimização:** a de 2a, aplicada também à trilha. Termos de busca e nomes de faixas viram códigos, salvo
+  quando a pessoa marca a caixa para incluir.
+- **Pronto quando:** num teste que provoca falhas conhecidas (login recusado, busca vazia, pedido travado,
+  sincronia caindo, app fechando sozinho), o relato recebido mostra a sequência certa até o erro, sem nenhum dado
+  pessoal.
+
+### 2d. Textos que pedem o envio
+
+Regras:
+- primeira pessoa, porque é o desenvolvedor falando;
+- dizer por que ajuda e o que vai junto; sem culpa, sem drama e sem pedir duas vezes na mesma situação;
+- depois de "Agora não", a mesma pergunta só volta em outra situação.
+
+Rascunhos (revisar na hora de traduzir para os 24 idiomas):
+
+- **Topo da aba Feedback:**
+  "O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no
+  seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a
+  consertar e a escolher o que fazer em seguida. Obrigado por estar aqui."
+- **No primeiro uso, ao apresentar o envio automático:**
+  "Se algo der errado, o app pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você
+  puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de
+  escrever." [Ligar] [Agora não]
+- **Depois de o app fechar sozinho:**
+  "O app fechou sozinho da última vez. Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao
+  erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas." [Mandar] [Agora não] [Sempre mandar]
+- **Em qualquer aviso de erro:** botão "Relatar isso", com a linha "Leva 10 segundos e vai com o relatório anônimo".
+- **Cartão no Início, depois de 7 dias de uso:**
+  "Você já usa o Audiophile há uma semana. O que está funcionando e o que atrapalha? Dois minutos da sua opinião
+  valem mais do que qualquer teste que eu consiga fazer sozinho." [Dar opinião] [Agora não]
+- **Depois de enviar:**
+  "Recebido, obrigado. O número do seu relato é #123; o andamento aparece em Meus envios."
+- **Na opção em Configurações › Privacidade:**
+  "Mandar relatórios anônimos quando der erro. Você pode ver cada um em Feedback › Meus envios."
 
 ---
 
