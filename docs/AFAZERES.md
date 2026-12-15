@@ -48,8 +48,20 @@ Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, c
 > - servidor falso com `mudo()` e `sem_registro()`. Testes: conta nova, nome já usado, nome inválido,
 >   servidor mudo e login aceito sem conta (`slsk-net/tests/rede.rs`, `slsk-client/tests/conta.rs`);
 > - frases nos 24 idiomas.
+> **Log do amigo (15/12, lido; dados dele fora do repositório).** A conta **foi criada pelo Audiophile**: o
+> login com o nome novo foi aceito logo no primeiro uso. Uns 3 minutos depois, o servidor derrubou a sessão
+> com "a conta entrou em outro lugar": era o cliente oficial entrando com o mesmo nome e senha, o que só
+> funciona porque a conta já existia. Na volta, o Audiophile não pegou a porta 2234 porque o cliente oficial
+> estava com ela. Fechado o oficial, o login foi aceito de novo, achou pai na rede distribuída e terminou 2
+> downloads. O roteador dele não tem UPnP nem NAT-PMP (porta fechada), então só funcionam as conexões
+> indiretas. Não dá para saber por que as buscas dos primeiros 3 minutos vieram vazias: a 1.0.9 não
+> registrava buscas no log. Agora registra "busca N enviada (tipo)" e "busca N: primeiros resultados", sem o
+> termo.
 > **Falta:**
-> - ler o log do amigo (`diagnostico-*.zip`) para achar a causa real no caso dele;
+> - se acontecer de novo, ler no log se a busca saiu e se chegou algum resultado. Se ela sai e nada volta
+>   com a porta fechada, investigar as conexões indiretas no primeiro minuto (antes de ter pai);
+> - avisar, em "Sua conta entrou em outro lugar", que outro cliente (como o oficial) está usando a conta, e
+>   quando a porta estiver ocupada, dizer que outro programa do Soulseek está aberto;
 > - botões "Criar conta" e "Já tenho conta" separados, com o texto sobre nome público e senha sem
 >   recuperação;
 > - teste da busca no primeiro uso, que abre o Diagnóstico se a busca voltar vazia em 30 s.

@@ -829,6 +829,14 @@ impl Nucleo {
             return;
         }
         let termo = t.transmitido.clone();
+        // o log não leva o termo nem nomes (vai no diagnóstico): só o token e o tipo de busca
+        let tipo = match modo {
+            Modo::Global => "rede",
+            Modo::Desejo => "desejo",
+            Modo::Sala(_) => "sala",
+            _ => "outra",
+        };
+        info!("busca {token} enviada ({tipo})");
         match modo {
             Modo::Global => self.rede().servidor(envio::FileSearch { token, termo }),
             Modo::Desejo => self.rede().servidor(envio::WishlistSearch { token, termo }),
@@ -951,6 +959,9 @@ impl Nucleo {
         }
         if novos.is_empty() {
             return;
+        }
+        if b.resultados == 0 {
+            info!("busca {}: primeiros resultados", r.token);
         }
         b.resultados += novos.len();
         b.usuarios.insert(usuario.clone());
