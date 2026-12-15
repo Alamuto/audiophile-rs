@@ -29,6 +29,13 @@ Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, c
 > vindo de versão experimental, mas não registra a conta. O app mostra "Conectado", as buscas voltam vazias
 > e o nome não existe depois. Isso só se confirma no servidor real (precisa do sim) ou com o log do amigo.
 > Não trocamos para 160, porque isso seria nos passar pelo Nicotine+.
+> **Teste real (15/12, com o sim do usuário): a hipótese da versão caiu.** Com o nome descartável
+> `audiophile_teste_1215`, o login (versão 177/1) criou a conta, e o servidor confirmou "conta ativa". A busca
+> "miles davis kind of blue" trouxe 2.500 resultados de 235 usuários, nesta máquina e sem o cliente oficial.
+> Um segundo login com outra senha foi recusado com INVALIDPASS, então a conta ficou gravada no servidor.
+> O caminho de conta nova funciona. O problema do amigo deve estar no lado dele: porta 2234 ocupada,
+> firewall ou rede (hipótese 3), ou uma busca feita por outro caminho do app. Só o log dele mostra qual.
+> Lembrete: "o mesmo login funcionou depois" também é compatível com a conta já criada pelo nosso login.
 > **Feito:**
 > - o app confere a própria conta depois do login (resposta ao WatchUser do próprio nome →
 >   `Evento::Conta { ativa }`). Até a resposta chegar, mostra "Conferindo a conta X…". Com a conta
@@ -42,9 +49,7 @@ Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, c
 >   servidor mudo e login aceito sem conta (`slsk-net/tests/rede.rs`, `slsk-client/tests/conta.rs`);
 > - frases nos 24 idiomas.
 > **Falta:**
-> - teste no servidor real com um nome descartável (só login e uma busca, com o sim do usuário). Se der
->   "conta não confirmada", pedir ao servidor uma versão registrada para o Audiophile ou criar a conta por
->   outro caminho;
+> - ler o log do amigo (`diagnostico-*.zip`) para achar a causa real no caso dele;
 > - botões "Criar conta" e "Já tenho conta" separados, com o texto sobre nome público e senha sem
 >   recuperação;
 > - teste da busca no primeiro uso, que abre o Diagnóstico se a busca voltar vazia em 30 s.
