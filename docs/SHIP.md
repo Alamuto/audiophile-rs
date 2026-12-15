@@ -24,7 +24,7 @@ começa quando o anterior está verde.
 Os problemas que você achar no uso real (L7–L10) viram a 1.0.1. Depois disso vem a R10 (paridade com o SoulSync,
 começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 
-**Lista de afazeres em ordem (14/12):** `docs/AFAZERES.md`: conta do Soulseek criada pelo app, importar a conta
+**Lista de afazeres em ordem (14/12):** `docs/AFAZERES.md`: conta do Soulseek criada pelo app, logs anônimos e aba de Feedback, importar a conta
 do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada para quando o usuário pedir).
 
 ## Pendências conhecidas que não impedem a 1.0

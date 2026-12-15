@@ -1,18 +1,19 @@
 # Lista de afazeres (ordem de implementação)
 
-Planejado em 14/12/2026. Nada aqui foi implementado. A ordem segue duas regras: primeiro o que impede uma pessoa
+Planejado em 14/12/2026. Nada aqui foi implementado. A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
 nova de usar o app; depois cada item vem antes dos que dependem dele (o tutorial explica a conta do Soulseek e a
 importação do Spotify, então vem depois dos dois).
 
 | # | Item | Por que nesta posição | Versão prevista |
 |---|------|------------------------|-----------------|
-| 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo | 1.0.10 |
-| 2 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
-| 3 | Tutorial para quem vem do Spotify | Ensina os itens 1 e 2, então precisa deles prontos | 1.1 |
-| 4 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
-| 5 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
+| 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
+| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Espera a decisão F1 (para onde vai o envio) | 1.0.11 |
+| 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
+| 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
+| 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
+| 6 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
 
-Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 3, capítulo 7).
+Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, capítulo 6).
 
 ---
 
@@ -68,7 +69,109 @@ assim. Então o nosso login já devia criar a conta: alguma coisa no caminho de 
 
 ---
 
-## 2. Importar a conta do Spotify
+## 2. Logs anônimos e aba de Feedback
+
+**Por quê.** O projeto tem um desenvolvedor só. Sem retorno de fora, problemas como o da conta do Soulseek só
+aparecem quando alguém por acaso conta. O app precisa pedir retorno de forma clara e tornar o envio fácil.
+
+**O que já existe e é reaproveitado.**
+- PC: `engine/src/diagnostico.rs` monta um .zip com logs, configuração e estatísticas, sem senhas e sem e-mails
+  (`sem_segredos`, `sem_emails`).
+- Celular: `Diagnostico.kt` grava a última falha e oferece mandar pelo compartilhar do Android.
+- Pendência antiga, "mandar diagnóstico ao PC" pelo celular (SHIP), entra aqui.
+
+### 2a. Envio anônimo de logs
+
+**Para onde vai (decisão F1, do usuário).** O app não pode guardar chave nenhuma, então precisa de um receptor:
+
+| Opção | Como funciona | Custo | Observação |
+|-------|---------------|-------|------------|
+| **★ A: receptor próprio gratuito** | Um Cloudflare Worker (plano grátis, 100 mil pedidos por dia) recebe o envio e cria uma issue num repositório **privado** do GitHub, com o log como arquivo. A chave do GitHub fica só no Worker, nunca no app | Zero, sem cartão | É um servidor do projeto, ainda que mínimo: exceção à regra de não ter servidor próprio (R-D12 tratava do relay). Precisa do seu sim |
+| B: sem servidor | O app salva o .zip e abre a página de "nova issue" do GitHub já preenchida; a pessoa anexa o arquivo | Zero | Exige conta no GitHub e não é anônimo: muita gente desiste no meio |
+| C: serviço de terceiros (Sentry e parecidos) | SDK no app | Grátis com limite | Manda dados para terceiros e põe chave no app: fora das regras do projeto |
+
+A opção B fica sempre como reserva, por exemplo quando o receptor estiver fora do ar.
+
+**O que é "anônimo" aqui (vale para tudo o que sai):**
+- nenhum dado da conta:
+  - sem nome de usuário do Soulseek, do Last.fm e do ListenBrainz;
+  - sem e-mail;
+  - sem nome do PC ou do celular;
+- caminhos com o nome do usuário viram `<home>`; IPs, IDs de aparelho do iroh e nomes de outros usuários da rede
+  viram códigos (o mesmo nome vira sempre o mesmo código no mesmo envio, para o log continuar legível);
+- nomes de músicas, artistas e arquivos viram códigos por padrão. Uma caixa opcional, desmarcada, permite incluí-los
+  quando o problema é com uma faixa específica;
+- um código de instalação aleatório, que a pessoa pode trocar a qualquer momento, só para juntar envios da mesma
+  instalação; versão do app, sistema e idioma;
+- tudo passa pelos mesmos filtros de senha e e-mail que já existem, e por um teste que procura dados pessoais
+  conhecidos no pacote antes de sair.
+
+**Quando envia:**
+- **sempre com a pessoa vendo:** uma prévia mostra exatamente o texto que vai sair, com "Enviar" e "Cancelar";
+- **depois de uma falha:** na próxima abertura, "O app fechou sozinho da última vez. Mandar o relatório anônimo?"
+  (sim, não, "sempre sim");
+- **"Enviar automaticamente quando der erro"**: desligado por padrão, ligável em Configurações › Privacidade.
+  Para testadores, o primeiro uso sugere ligar;
+- sem internet: fica numa fila e sai depois; o celular pode mandar pelo PC.
+
+**Limites:** até 2 MB por envio (os logs são cortados nas últimas horas relevantes), até 10 envios por dia por
+instalação, e o receptor recusa o excesso.
+
+### 2b. Aba de Feedback
+
+**Onde fica.**
+- PC: uma aba fixa "Feedback" no menu lateral, que não some com a personalização das abas, com um ícone próprio.
+- Celular: em Mais › Feedback.
+
+**O topo da aba deixa claro o motivo.** Um texto curto e direto, por exemplo: "O Audiophile é feito por uma pessoa
+só. Cada bug relatado e cada ideia decide o que vem na próxima versão. Seu retorno é o que faz o projeto
+crescer." Abaixo, "Melhorias que vieram de vocês", com as últimas mudanças sugeridas por usuários.
+
+**Três caminhos, cada um com poucos campos:**
+1. **Relatar um problema:** o que você fazia, o que esperava e o que aconteceu. "Anexar log anônimo" vem marcado,
+   com prévia. A captura da janela do app é opcional e mostrada antes. Um campo diz quanto atrapalha: "impede
+   usar", "incomoda" ou "detalhe".
+2. **Sugerir uma ideia:** o que você queria fazer e por quê. Mostra as ideias parecidas já enviadas, para evitar
+   repetição.
+3. **Dizer o que achou:** de 1 a 5 e um comentário livre; pergunta o que mais faz falta, vindo do Spotify ou de outro
+   app.
+
+**Contato:** um campo de e-mail opcional, vazio e explicado ("só se quiser resposta"). Sem ele, o envio é anônimo.
+
+**Depois de enviar:**
+- um número de acompanhamento;
+- a lista "Meus envios", guardada no aparelho, mostra o estado de cada um (recebido, em andamento, resolvido na
+  versão X);
+- isso depende da opção A: o Worker devolve o estado quando o app pergunta pelo número.
+
+**Pedir retorno sem incomodar:**
+- todo aviso de erro do app ganha "Relatar isso", que abre o formulário já preenchido com o erro;
+- depois de 7 dias de uso, um cartão no Início pede a opinião, uma única vez;
+- as notas de cada versão citam o que veio de sugestão ("sugerido por testadores");
+- o tutorial (item 4) termina pedindo opinião.
+
+**Para você, o desenvolvedor:**
+- cada envio vira uma issue no repositório privado, com etiquetas (bug, ideia, opinião, gravidade, versão,
+  sistema);
+- um comando `tools/dev/feedback.ps1` lista o que chegou e baixa os logs para uma pasta fora do repositório.
+
+**Pronto quando:**
+- um envio do PC e um do celular chegam como issue, com o log, sem nenhum dado pessoal: há um teste com
+  nome, e-mail, caminho e IP falsos semeados que confere que nada vaza;
+- a prévia mostra exatamente o que sai;
+- a fila sem internet funciona;
+- "Relatar isso" sai preenchido a partir de um erro;
+- os textos estão nos 24 idiomas.
+
+**Decisões para você:**
+- **F1:** receptor próprio gratuito (★ A) ou só o caminho sem servidor (B).
+- **F2:** o repositório de feedback privado (★, os logs nunca ficam públicos) ou as ideias públicas, para outros
+  votarem. Dá para combinar: logs no privado, ideias copiadas à mão para um quadro público.
+- **F3:** envio automático em caso de erro desligado por padrão (★) ou ligado só nas versões de teste.
+
+---
+
+## 3. Importar a conta do Spotify
 
 **Caminho padrão: o arquivo de dados do Spotify.** Funciona para qualquer pessoa, sem login e sem chave de
 desenvolvedor (a regra A8 da R10 proíbe embutir chave de terceiros).
@@ -109,7 +212,7 @@ atualizar sem esperar o .zip. Fica em Avançado.
 
 ---
 
-## 3. Tutorial para quem vem do Spotify
+## 4. Tutorial para quem vem do Spotify
 
 **Forma.**
 - Imagens e texto (a decisão da R9 trocou vídeo por kit de imagem e texto), com botões "Fazer agora" que abrem a tela
@@ -153,11 +256,12 @@ atualizar sem esperar o .zip. Fica em Avançado.
    - Pedir do celular, que baixa no PC.
    - Fora de casa (relay), Android Auto, a pasta de sincronia.
    - Na 2.0, este capítulo ganha o streaming.
-7. **Trazer sua conta do Spotify.** O item 2, passo a passo, incluindo pedir o .zip já no primeiro dia.
+7. **Trazer sua conta do Spotify.** O item 3, passo a passo, incluindo pedir o .zip já no primeiro dia.
 8. **Descobrir música nova sem o algoritmo do Spotify.** Descobrir, rádio por artista, ListenBrainz e Last.fm.
 9. **Quando algo não funciona.**
    - Busca vazia, download parado, celular que não sincroniza.
-   - Onde fica o Diagnóstico e como mandar o log.
+   - Onde fica o Diagnóstico, e a aba Feedback (item 2) para contar o que aconteceu: o tutorial termina
+     pedindo a opinião da pessoa sobre o próprio tutorial.
 
 **Pronto quando:**
 - cada capítulo foi conferido na tela real, em claro e escuro;
