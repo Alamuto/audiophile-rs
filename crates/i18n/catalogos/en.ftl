@@ -8738,6 +8738,10 @@ t-8d6eb2de = Finished ones clear themselves
 # tr: Connected
 t-09fa5f7d = Connected
 
+# pt: Conectado como {usuario}
+# tr: Connected as {usuario}
+t-a6fa3047 = Connected as { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Connected · privileged
 t-9f045b3f = Connected · privileged
@@ -10770,10 +10774,6 @@ t-24e79194 = Finished · { $a0 } · average { $a1 }
 # tr: Connected to Soulseek as {usuario}
 t-556dff8e = Connected to Soulseek as { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Connected as {usuario}
-t-a6fa3047 = Connected as { $usuario }
-
 # pt: Conectando…
 # tr: Connecting…
 t-c432606d = Connecting…
@@ -10781,6 +10781,14 @@ t-c432606d = Connecting…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Connect to Soulseek to search.
 t-73b4d741 = Connect to Soulseek to search.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Checking account {usuario}…
+t-b1fc4f48 = Checking account { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Account active on the network ✓
+t-737f1167 = Account active on the network ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Cutoff at {a0}: it may have come from an MP3 or AAC
@@ -10817,6 +10825,10 @@ t-54073c91 = Uploads
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Type the username in the field beside this.
 t-37bdea2f = Type the username in the field beside this.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: This username is already taken: choose another, or enter this account's password
+t-ff934879 = This username is already taken: choose another, or enter this account's password
 
 # pt: Estes filtros valem para toda busca nova
 # tr: These filters apply to every new search
@@ -10886,6 +10898,10 @@ t-689321f7 = No free port for Soulseek: { $erro }
 # tr: Username
 t-a7c25718 = Username
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Invalid name: letters and numbers only, up to 30
+t-c75569e9 = Invalid name: letters and numbers only, up to 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Couldn't download {nome}: {motivo}
 t-9dac836c = Couldn't download { $nome }: { $motivo }
@@ -10913,6 +10929,18 @@ t-444024d0 = The username has up to 30 characters, with no spaces at the ends.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: What to always search for (e.g. miles davis kind of blue)
 t-6d21d0a7 = What to always search for (e.g. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: The server accepted the sign-in, but did not confirm the account: searches may come back empty.
+t-ff18263a = The server accepted the sign-in, but did not confirm the account: searches may come back empty.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: The server did not confirm account {usuario}: sign out and back in, or choose another name
+t-1d5b146e = The server did not confirm account { $usuario }: sign out and back in, or choose another name
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: The server did not respond: retrying in {segundos} s
+t-ad2812df = The server did not respond: retrying in { $segundos } s
 
 # pt: Pasta baixada
 # tr: Folder downloaded
@@ -11050,10 +11078,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: invalid username
-t-7e7fc37b = invalid username
-
 # pt: resultado novo
 # tr: new result
 t-e42bb1aa = new result
@@ -11061,10 +11085,6 @@ t-e42bb1aa = new result
 # pt: resultados novos
 # tr: new results
 t-fd576a6a = new results
-
-# pt: senha errada
-# tr: wrong password
-t-99c676e3 = wrong password
 
 # pt: servidor cheio
 # tr: server full
@@ -11117,6 +11137,10 @@ t-4a118f0a = { $nome }: { $a0 } in queue
 # pt: {quanto} para “{termo}”
 # tr: {quanto} for “{termo}”
 t-33cf890b = { $quanto } for “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Account active on the network ✓
+t-3ec99abc = { $usuario } · Account active on the network ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: It's a lossy file converted to FLAC

@@ -154,7 +154,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        let (texto, tom) = texto_conexao(&self.slsk.estado);
+        let (texto, tom) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
         let conectado_ja = self.slsk.conectado();
         let sl = &self.slsk;
         let (esc, pastas, arquivos) = sl.compartilhado;

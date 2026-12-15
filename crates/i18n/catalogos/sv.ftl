@@ -8741,6 +8741,10 @@ t-8d6eb2de = Slutförda rensas av sig själva
 # tr: Ansluten
 t-09fa5f7d = Ansluten
 
+# pt: Conectado como {usuario}
+# tr: Ansluten som {usuario}
+t-a6fa3047 = Ansluten som { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Ansluten · privilegierad
 t-9f045b3f = Ansluten · privilegierad
@@ -10773,10 +10777,6 @@ t-24e79194 = Slutförd · { $a0 } · medel { $a1 }
 # tr: Ansluten till Soulseek som {usuario}
 t-556dff8e = Ansluten till Soulseek som { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Ansluten som {usuario}
-t-a6fa3047 = Ansluten som { $usuario }
-
 # pt: Conectando…
 # tr: Ansluter…
 t-c432606d = Ansluter…
@@ -10784,6 +10784,14 @@ t-c432606d = Ansluter…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Anslut till Soulseek för att söka.
 t-73b4d741 = Anslut till Soulseek för att söka.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Kontrollerar kontot {usuario}…
+t-b1fc4f48 = Kontrollerar kontot { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Kontot är aktivt på nätverket ✓
+t-737f1167 = Kontot är aktivt på nätverket ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Avskärning vid {a0}: kan komma från en MP3 eller AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Uppladdningar
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Skriv användarnamnet i fältet bredvid.
 t-37bdea2f = Skriv användarnamnet i fältet bredvid.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
+t-ff934879 = Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
 
 # pt: Estes filtros valem para toda busca nova
 # tr: De här filtren gäller för varje ny sökning
@@ -10889,6 +10901,10 @@ t-689321f7 = Ingen ledig port för Soulseek: { $erro }
 # tr: Användarnamn
 t-a7c25718 = Användarnamn
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Ogiltigt namn: endast bokstäver och siffror, högst 30
+t-c75569e9 = Ogiltigt namn: endast bokstäver och siffror, högst 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Det gick inte att hämta {nome}: {motivo}
 t-9dac836c = Det gick inte att hämta { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Vad som alltid ska sökas (t.ex. miles davis kind of blue)
 t-6d21d0a7 = Vad som alltid ska sökas (t.ex. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Servern bekräftade inte kontot {usuario}: logga ut och in igen, eller välj ett annat namn
+t-1d5b146e = Servern bekräftade inte kontot { $usuario }: logga ut och in igen, eller välj ett annat namn
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Servern svarar inte: försöker igen om {segundos} s
+t-ad2812df = Servern svarar inte: försöker igen om { $segundos } s
 
 # pt: Pasta baixada
 # tr: Mapp hämtad
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: ogiltigt användarnamn
-t-7e7fc37b = ogiltigt användarnamn
-
 # pt: resultado novo
 # tr: nytt resultat
 t-e42bb1aa = nytt resultat
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nytt resultat
 # pt: resultados novos
 # tr: nya resultat
 t-fd576a6a = nya resultat
-
-# pt: senha errada
-# tr: fel lösenord
-t-99c676e3 = fel lösenord
 
 # pt: servidor cheio
 # tr: servern är full
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } i kö
 # pt: {quanto} para “{termo}”
 # tr: {quanto} för ”{termo}”
 t-33cf890b = { $quanto } för ”{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Kontot är aktivt på nätverket ✓
+t-3ec99abc = { $usuario } · Kontot är aktivt på nätverket ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: En fil med förlustkomprimering konverterad till FLAC

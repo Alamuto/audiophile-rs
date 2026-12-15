@@ -8741,6 +8741,10 @@ t-8d6eb2de = Dovršeno se samo briše
 # tr: Povezan
 t-09fa5f7d = Povezan
 
+# pt: Conectado como {usuario}
+# tr: Povezan kao {usuario}
+t-a6fa3047 = Povezan kao { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Povezan · privilegiran
 t-9f045b3f = Povezan · privilegiran
@@ -10773,10 +10777,6 @@ t-24e79194 = Završeno · { $a0 } · prosjek { $a1 }
 # tr: Povezan na Soulseek kao {usuario}
 t-556dff8e = Povezan na Soulseek kao { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Povezan kao {usuario}
-t-a6fa3047 = Povezan kao { $usuario }
-
 # pt: Conectando…
 # tr: Povezivanje…
 t-c432606d = Povezivanje…
@@ -10784,6 +10784,14 @@ t-c432606d = Povezivanje…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Za pretragu se povežite na Soulseek.
 t-73b4d741 = Za pretragu se povežite na Soulseek.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Provjera računa {usuario}…
+t-b1fc4f48 = Provjera računa { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Račun aktivan na mreži ✓
+t-737f1167 = Račun aktivan na mreži ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Rez na {a0}: možda potječe iz MP3 ili AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Slanja
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Upišite korisničko ime u polje pored.
 t-37bdea2f = Upišite korisničko ime u polje pored.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Ovo korisničko ime je zauzeto: odaberi drugo ili upiši lozinku tog računa
+t-ff934879 = Ovo korisničko ime je zauzeto: odaberi drugo ili upiši lozinku tog računa
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Ovi filtri vrijede za svaku novu pretragu
@@ -10889,6 +10901,10 @@ t-689321f7 = Nema slobodnog porta za Soulseek: { $erro }
 # tr: Korisničko ime
 t-a7c25718 = Korisničko ime
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Neispravan naziv: samo slova i brojevi, do 30
+t-c75569e9 = Neispravan naziv: samo slova i brojevi, do 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Nije moguće preuzeti {nome}: {motivo}
 t-9dac836c = Nije moguće preuzeti { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Korisničko ime ima do 30 znakova, bez razmaka na krajevima.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Što uvijek tražiti (npr. miles davis kind of blue)
 t-6d21d0a7 = Što uvijek tražiti (npr. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
+t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Poslužitelj nije potvrdio račun {usuario}: odjavi se pa se ponovno prijavi ili odaberi drugi naziv
+t-1d5b146e = Poslužitelj nije potvrdio račun { $usuario }: odjavi se pa se ponovno prijavi ili odaberi drugi naziv
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Poslužitelj ne odgovara: ponovni pokušaj za {segundos} s
+t-ad2812df = Poslužitelj ne odgovara: ponovni pokušaj za { $segundos } s
 
 # pt: Pasta baixada
 # tr: Mapa preuzeta
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: neispravno korisničko ime
-t-7e7fc37b = neispravno korisničko ime
-
 # pt: resultado novo
 # tr: novi rezultat
 t-e42bb1aa = novi rezultat
@@ -11064,10 +11088,6 @@ t-e42bb1aa = novi rezultat
 # pt: resultados novos
 # tr: novi rezultati
 t-fd576a6a = novi rezultati
-
-# pt: senha errada
-# tr: pogrešna zaporka
-t-99c676e3 = pogrešna zaporka
 
 # pt: servidor cheio
 # tr: poslužitelj pun
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } u redu
 # pt: {quanto} para “{termo}”
 # tr: {quanto} za „{termo}“
 t-33cf890b = { $quanto } za „{ $termo }“
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Račun aktivan na mreži ✓
+t-3ec99abc = { $usuario } · Račun aktivan na mreži ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Datoteka s gubicima pretvorena u FLAC

@@ -8741,6 +8741,10 @@ t-8d6eb2de = Завършените се махат сами
 # tr: Свързан
 t-09fa5f7d = Свързан
 
+# pt: Conectado como {usuario}
+# tr: Свързан като {usuario}
+t-a6fa3047 = Свързан като { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Свързан · привилегирован
 t-9f045b3f = Свързан · привилегирован
@@ -10773,10 +10777,6 @@ t-24e79194 = Завършено · { $a0 } · средно { $a1 }
 # tr: Свързан с Soulseek като {usuario}
 t-556dff8e = Свързан с Soulseek като { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Свързан като {usuario}
-t-a6fa3047 = Свързан като { $usuario }
-
 # pt: Conectando…
 # tr: Свързване…
 t-c432606d = Свързване…
@@ -10784,6 +10784,14 @@ t-c432606d = Свързване…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Свържете се със Soulseek, за да търсите.
 t-73b4d741 = Свържете се със Soulseek, за да търсите.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Проверка на акаунта {usuario}…
+t-b1fc4f48 = Проверка на акаунта { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Акаунтът е активен в мрежата ✓
+t-737f1167 = Акаунтът е активен в мрежата ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Срез при {a0}: може да идва от MP3 или AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Качвания
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Напишете потребителското име в полето до това.
 t-37bdea2f = Напишете потребителското име в полето до това.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Това потребителско име вече е заето: избери друго или въведи паролата за този акаунт
+t-ff934879 = Това потребителско име вече е заето: избери друго или въведи паролата за този акаунт
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Тези филтри важат за всяко ново търсене
@@ -10889,6 +10901,10 @@ t-689321f7 = Няма свободен порт за Soulseek: { $erro }
 # tr: Потребителско име
 t-a7c25718 = Потребителско име
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Невалидно име: само букви и цифри, до 30
+t-c75569e9 = Невалидно име: само букви и цифри, до 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Не може да се изтегли {nome}: {motivo}
 t-9dac836c = Не може да се изтегли { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Потребителското име е до 30 букви, без
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Какво да се търси винаги (напр. miles davis kind of blue)
 t-6d21d0a7 = Какво да се търси винаги (напр. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
+t-ff18263a = Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Сървърът не потвърди акаунта {usuario}: излез и влез отново, или избери друго име
+t-1d5b146e = Сървърът не потвърди акаунта { $usuario }: излез и влез отново, или избери друго име
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Сървърът не отговори: нов опит след {segundos} с
+t-ad2812df = Сървърът не отговори: нов опит след { $segundos } с
 
 # pt: Pasta baixada
 # tr: Папката е изтеглена
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Примерна група\Примерен диск\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: невалидно потребителско име
-t-7e7fc37b = невалидно потребителско име
-
 # pt: resultado novo
 # tr: нов резултат
 t-e42bb1aa = нов резултат
@@ -11064,10 +11088,6 @@ t-e42bb1aa = нов резултат
 # pt: resultados novos
 # tr: нови резултата
 t-fd576a6a = нови резултата
-
-# pt: senha errada
-# tr: грешна парола
-t-99c676e3 = грешна парола
 
 # pt: servidor cheio
 # tr: сървърът е пълен
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } в опашката
 # pt: {quanto} para “{termo}”
 # tr: {quanto} за “{termo}”
 t-33cf890b = { $quanto } за “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Акаунтът е активен в мрежата ✓
+t-3ec99abc = { $usuario } · Акаунтът е активен в мрежата ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Файл със загуби, преобразуван във FLAC

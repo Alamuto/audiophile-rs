@@ -52,6 +52,12 @@ struct Estado {
     por_conn: HashMap<u64, String>,
     salas: BTreeMap<String, Sala>,
     portas_falsas: HashMap<String, u32>,
+    /// não responde ao Login (servidor mudo); guarda a saída para a conexão ficar aberta
+    mudo: bool,
+    caladas: Vec<mpsc::UnboundedSender<Vec<u8>>>,
+    /// aceita o login de nome novo sem criar a conta (a conta não aparece no WatchUser)
+    sem_registro: bool,
+    nao_registrados: HashSet<String>,
     /// mensagens privadas para quem estava desconectado
     guardadas: HashMap<String, Vec<recebe::MessageUser>>,
     /// (usuário, nome da mensagem) na ordem em que chegaram
@@ -117,6 +123,16 @@ impl ServidorFalso {
     /// Cadastra uma conta com senha (para testar senha errada).
     pub fn conta(&self, usuario: &str, senha: &str) {
         self.e().senhas.insert(usuario.into(), senha.into());
+    }
+
+    /// Servidor mudo: aceita a conexão e nunca responde ao Login.
+    pub fn mudo(&self, sim: bool) {
+        self.e().mudo = sim;
+    }
+
+    /// Aceita o login de um nome novo sem criar a conta: o WatchUser do próprio nome diz que não existe.
+    pub fn sem_registro(&self, sim: bool) {
+        self.e().sem_registro = sim;
     }
 
     /// Faz o servidor anunciar outra porta para o usuário: conexões diretas até ele falham.
@@ -242,6 +258,11 @@ impl Estado {
             };
             let _ = saida.send(Recebe::from(r).quadro());
         };
+        if self.mudo {
+            self.caladas.push(saida);
+            let _ = leitor;
+            return;
+        }
         if l.usuario.is_empty() || l.usuario.len() > 30 {
             recusa("INVALIDUSERNAME");
             return;
@@ -256,6 +277,9 @@ impl Estado {
                 return;
             }
             Some(_) => {}
+            None if self.sem_registro => {
+                self.nao_registrados.insert(l.usuario.clone());
+            }
             None => {
                 self.senhas.insert(l.usuario.clone(), l.senha.clone());
             }
@@ -413,11 +437,14 @@ impl Estado {
                 if let Some(s) = self.sessoes.get_mut(u) {
                     s.vigia.insert(w.usuario.clone());
                 }
-                let dados = self.sessao(&w.usuario).map(|x| recebe::Visto {
-                    status: x.status,
-                    estatisticas: x.estatisticas,
-                    pais: Some(String::new()),
-                });
+                let dados = self
+                    .sessao(&w.usuario)
+                    .filter(|_| !self.nao_registrados.contains(&w.usuario))
+                    .map(|x| recebe::Visto {
+                        status: x.status,
+                        estatisticas: x.estatisticas,
+                        pais: Some(String::new()),
+                    });
                 let existe = dados.is_some() || self.senhas.contains_key(&w.usuario);
                 let dados = dados.or_else(|| {
                     existe.then_some(recebe::Visto {

@@ -8741,6 +8741,10 @@ t-8d6eb2de = تُزال المكتملة تلقائيًا
 # tr: متصل
 t-09fa5f7d = متصل
 
+# pt: Conectado como {usuario}
+# tr: متصل باسم {usuario}
+t-a6fa3047 = متصل باسم { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: متصل · ذو امتياز
 t-9f045b3f = متصل · ذو امتياز
@@ -10773,10 +10777,6 @@ t-24e79194 = اكتمل · { $a0 } · المتوسط { $a1 }
 # tr: متصل بـ Soulseek باسم {usuario}
 t-556dff8e = متصل بـ Soulseek باسم { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: متصل باسم {usuario}
-t-a6fa3047 = متصل باسم { $usuario }
-
 # pt: Conectando…
 # tr: جارٍ الاتصال…
 t-c432606d = جارٍ الاتصال…
@@ -10784,6 +10784,14 @@ t-c432606d = جارٍ الاتصال…
 # pt: Conecte ao Soulseek para buscar.
 # tr: اتصل بـ Soulseek للبحث.
 t-73b4d741 = اتصل بـ Soulseek للبحث.
+
+# pt: Conferindo a conta {usuario}…
+# tr: جارٍ التحقق من الحساب {usuario}…
+t-b1fc4f48 = جارٍ التحقق من الحساب { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: الحساب نشط على الشبكة ✓
+t-737f1167 = الحساب نشط على الشبكة ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: قطع عند {a0}: ربما جاء من MP3 أو AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = عمليات الرفع
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: اكتب اسم المستخدم في الحقل المجاور.
 t-37bdea2f = اكتب اسم المستخدم في الحقل المجاور.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: اسم المستخدم هذا مأخوذ: اختر اسمًا آخر، أو اكتب كلمة مرور هذا الحساب
+t-ff934879 = اسم المستخدم هذا مأخوذ: اختر اسمًا آخر، أو اكتب كلمة مرور هذا الحساب
 
 # pt: Estes filtros valem para toda busca nova
 # tr: تنطبق هذه الفلاتر على كل بحث جديد
@@ -10889,6 +10901,10 @@ t-689321f7 = لا يوجد منفذ حر لـ Soulseek: { $erro }
 # tr: اسم المستخدم
 t-a7c25718 = اسم المستخدم
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: اسم غير صالح: أحرف وأرقام فقط، حتى 30
+t-c75569e9 = اسم غير صالح: أحرف وأرقام فقط، حتى 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: تعذّر تنزيل {nome}: {motivo}
 t-9dac836c = تعذّر تنزيل { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = اسم المستخدم يصل إلى 30 حرفًا، دون مسا
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
 t-6d21d0a7 = ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
+t-ff18263a = قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: لم يؤكد الخادم الحساب {usuario}: اخرج وادخل مرة أخرى، أو اختر اسمًا آخر
+t-1d5b146e = لم يؤكد الخادم الحساب { $usuario }: اخرج وادخل مرة أخرى، أو اختر اسمًا آخر
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: الخادم لم يستجب: جارٍ المحاولة مرة أخرى خلال {segundos} ث
+t-ad2812df = الخادم لم يستجب: جارٍ المحاولة مرة أخرى خلال { $segundos } ث
 
 # pt: Pasta baixada
 # tr: تم تنزيل المجلد
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\فرقة مثال\ألبوم مثال\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: اسم مستخدم غير صالح
-t-7e7fc37b = اسم مستخدم غير صالح
-
 # pt: resultado novo
 # tr: نتيجة جديدة
 t-e42bb1aa = نتيجة جديدة
@@ -11064,10 +11088,6 @@ t-e42bb1aa = نتيجة جديدة
 # pt: resultados novos
 # tr: نتائج جديدة
 t-fd576a6a = نتائج جديدة
-
-# pt: senha errada
-# tr: كلمة مرور خاطئة
-t-99c676e3 = كلمة مرور خاطئة
 
 # pt: servidor cheio
 # tr: الخادم ممتلئ
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } في قائمة الانتظار
 # pt: {quanto} para “{termo}”
 # tr: {quanto} لـ “{termo}”
 t-33cf890b = { $quanto } لـ “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · الحساب نشط على الشبكة ✓
+t-3ec99abc = { $usuario } · الحساب نشط على الشبكة ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: ملف بفقد محوّل إلى FLAC

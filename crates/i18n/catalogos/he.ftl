@@ -8741,6 +8741,10 @@ t-8d6eb2de = שהושלמו מתנקים מעצמם
 # tr: מחובר
 t-09fa5f7d = מחובר
 
+# pt: Conectado como {usuario}
+# tr: מחובר בתור {usuario}
+t-a6fa3047 = מחובר בתור { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: מחובר · בעל הרשאות מיוחדות
 t-9f045b3f = מחובר · בעל הרשאות מיוחדות
@@ -10773,10 +10777,6 @@ t-24e79194 = הושלם · { $a0 } · ממוצע { $a1 }
 # tr: מחובר ל-Soulseek בתור {usuario}
 t-556dff8e = מחובר ל-Soulseek בתור { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: מחובר בתור {usuario}
-t-a6fa3047 = מחובר בתור { $usuario }
-
 # pt: Conectando…
 # tr: מתחבר…
 t-c432606d = מתחבר…
@@ -10784,6 +10784,14 @@ t-c432606d = מתחבר…
 # pt: Conecte ao Soulseek para buscar.
 # tr: התחברו ל-Soulseek כדי לחפש.
 t-73b4d741 = התחברו ל-Soulseek כדי לחפש.
+
+# pt: Conferindo a conta {usuario}…
+# tr: בודק את החשבון {usuario}…
+t-b1fc4f48 = בודק את החשבון { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: החשבון פעיל ברשת ✓
+t-737f1167 = החשבון פעיל ברשת ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: חיתוך ב־{a0}: ייתכן שהגיע מ־MP3 או AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = העלאות
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: כתבו את שם המשתמש בשדה שלצד.
 t-37bdea2f = כתבו את שם המשתמש בשדה שלצד.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: שם המשתמש הזה כבר תפוס: בחר אחר, או הזן את הסיסמה של החשבון הזה
+t-ff934879 = שם המשתמש הזה כבר תפוס: בחר אחר, או הזן את הסיסמה של החשבון הזה
 
 # pt: Estes filtros valem para toda busca nova
 # tr: המסננים האלה חלים על כל חיפוש חדש
@@ -10889,6 +10901,10 @@ t-689321f7 = אין פורט פנוי ל-Soulseek: { $erro }
 # tr: שם משתמש
 t-a7c25718 = שם משתמש
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: שם לא חוקי: אותיות ומספרים בלבד, עד 30
+t-c75569e9 = שם לא חוקי: אותיות ומספרים בלבד, עד 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: לא הצלחנו להוריד את {nome}: {motivo}
 t-9dac836c = לא הצלחנו להוריד את { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = שם המשתמש עד 30 אותיות, בלי רווחים בקצ�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: מה לחפש תמיד (למשל: miles davis kind of blue)
 t-6d21d0a7 = מה לחפש תמיד (למשל: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
+t-ff18263a = השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: השרת לא אישר את החשבון {usuario}: צא והיכנס מחדש, או בחר שם אחר
+t-1d5b146e = השרת לא אישר את החשבון { $usuario }: צא והיכנס מחדש, או בחר שם אחר
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: השרת לא הגיב: מנסה שוב בעוד {segundos} שניות
+t-ad2812df = השרת לא הגיב: מנסה שוב בעוד { $segundos } שניות
 
 # pt: Pasta baixada
 # tr: התיקייה הורדה
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\להקה לדוגמה\אלבום לדוגמה\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: שם משתמש לא תקין
-t-7e7fc37b = שם משתמש לא תקין
-
 # pt: resultado novo
 # tr: תוצאה חדשה
 t-e42bb1aa = תוצאה חדשה
@@ -11064,10 +11088,6 @@ t-e42bb1aa = תוצאה חדשה
 # pt: resultados novos
 # tr: תוצאות חדשות
 t-fd576a6a = תוצאות חדשות
-
-# pt: senha errada
-# tr: סיסמה שגויה
-t-99c676e3 = סיסמה שגויה
 
 # pt: servidor cheio
 # tr: השרת מלא
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } בתור
 # pt: {quanto} para “{termo}”
 # tr: {quanto} עבור “{termo}”
 t-33cf890b = { $quanto } עבור “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · החשבון פעיל ברשת ✓
+t-3ec99abc = { $usuario } · החשבון פעיל ברשת ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: קובץ עם אובדן שהומר ל־FLAC

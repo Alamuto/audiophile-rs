@@ -23,7 +23,7 @@ pub use config::ConfigSoulseek;
 pub use nucleo::{Evento, Pedido, PedidoSocial};
 pub use slsk_net::porta::url_teste;
 pub use slsk_net::proto::tipos::{Arquivo, Pasta};
-pub use slsk_net::{Estado, InfoDistribuida};
+pub use slsk_net::{Estado, InfoDistribuida, SEM_RESPOSTA};
 use tokio::sync::mpsc;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)

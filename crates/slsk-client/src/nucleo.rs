@@ -230,6 +230,11 @@ pub enum Evento {
         arquivos: u32,
         pastas: u32,
     },
+    /// O servidor confirmou (ou não) que a nossa conta existe, depois do login aceito
+    /// (resposta ao WatchUser do próprio nome).
+    Conta {
+        ativa: bool,
+    },
     /// status no servidor (`tipos::status`)
     Status {
         usuario: String,
@@ -1057,6 +1062,12 @@ impl Nucleo {
                 self.velocidade_envio = e.estatisticas.velocidade;
             }
             Recebe::WatchUser(w) if w.usuario == self.nosso => {
+                if w.dados.is_none() {
+                    tracing::warn!("o servidor diz que a conta {} não existe", self.nosso);
+                }
+                self.emitir(Evento::Conta {
+                    ativa: w.dados.is_some(),
+                });
                 if let Some(d) = w.dados {
                     self.velocidade_envio = d.estatisticas.velocidade;
                 }

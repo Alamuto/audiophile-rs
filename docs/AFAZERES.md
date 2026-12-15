@@ -19,6 +19,36 @@ Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, c
 
 ## 1. Criar conta do Soulseek pelo próprio app
 
+> **Andamento (15/12, para a 1.0.10).**
+> **Causa provável:** a interface não mentia. Tudo o que diz "conectado" exige `Estado::Conectado`, ou seja,
+> o login aceito. As mensagens depois do login também são as mesmas do Nicotine+: SetWaitPort, status,
+> WatchUser do próprio nome, CheckPrivileges, contagem de pastas, HaveNoParent, BranchRoot/Level e
+> AcceptChildren. O hash é o mesmo, MD5 de usuário+senha. A única diferença é a versão: mandamos 177/1,
+> a versão "experimental" que o Nicotine+ indica para projetos novos. O Nicotine+ manda 160/3 e o cliente
+> oficial manda 157. O que bate com os três sintomas é este caso: o servidor aceita o login de um nome novo
+> vindo de versão experimental, mas não registra a conta. O app mostra "Conectado", as buscas voltam vazias
+> e o nome não existe depois. Isso só se confirma no servidor real (precisa do sim) ou com o log do amigo.
+> Não trocamos para 160, porque isso seria nos passar pelo Nicotine+.
+> **Feito:**
+> - o app confere a própria conta depois do login (resposta ao WatchUser do próprio nome →
+>   `Evento::Conta { ativa }`). Até a resposta chegar, mostra "Conferindo a conta X…". Com a conta
+>   confirmada, mostra "X · Conta ativa na rede ✓". Se o servidor diz que a conta não existe, mostra o erro e
+>   um aviso de que as buscas podem voltar vazias;
+> - tempo-limite do login (`Opcoes::espera_login`, 20 s): servidor mudo → "O servidor não respondeu: tentando
+>   de novo em N s", e a tentativa se repete;
+> - mensagens com orientação: INVALIDPASS → "Esse nome já tem dono: escolha outro, ou digite a senha dessa
+>   conta"; INVALIDUSERNAME → "Nome inválido: só letras e números, até 30";
+> - servidor falso com `mudo()` e `sem_registro()`. Testes: conta nova, nome já usado, nome inválido,
+>   servidor mudo e login aceito sem conta (`slsk-net/tests/rede.rs`, `slsk-client/tests/conta.rs`);
+> - frases nos 24 idiomas.
+> **Falta:**
+> - teste no servidor real com um nome descartável (só login e uma busca, com o sim do usuário). Se der
+>   "conta não confirmada", pedir ao servidor uma versão registrada para o Audiophile ou criar a conta por
+>   outro caminho;
+> - botões "Criar conta" e "Já tenho conta" separados, com o texto sobre nome público e senha sem
+>   recuperação;
+> - teste da busca no primeiro uso, que abre o Diagnóstico se a busca voltar vazia em 30 s.
+
 **O que aconteceu (teste de um amigo, 14/12).**
 - Sem conta, ele digitou um nome e uma senha novos no Audiophile.
 - O app pareceu logado, mas toda busca voltava vazia, e a conta não passou a existir na rede.

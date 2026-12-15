@@ -8741,6 +8741,10 @@ t-8d6eb2de = 完了したものは自動で消えます
 # tr: 接続済み
 t-09fa5f7d = 接続済み
 
+# pt: Conectado como {usuario}
+# tr: {usuario}として接続中
+t-a6fa3047 = { $usuario }として接続中
+
 # pt: Conectado · privilegiado
 # tr: 接続済み · 特典あり
 t-9f045b3f = 接続済み · 特典あり
@@ -10773,10 +10777,6 @@ t-24e79194 = 完了 · { $a0 } · 平均 { $a1 }
 # tr: Soulseekに{usuario}として接続しました
 t-556dff8e = Soulseekに{ $usuario }として接続しました
 
-# pt: Conectado como {usuario}
-# tr: {usuario}として接続中
-t-a6fa3047 = { $usuario }として接続中
-
 # pt: Conectando…
 # tr: 接続中…
 t-c432606d = 接続中…
@@ -10784,6 +10784,14 @@ t-c432606d = 接続中…
 # pt: Conecte ao Soulseek para buscar.
 # tr: 検索するにはSoulseekに接続してください。
 t-73b4d741 = 検索するにはSoulseekに接続してください。
+
+# pt: Conferindo a conta {usuario}…
+# tr: アカウント {usuario} を確認中…
+t-b1fc4f48 = アカウント { $usuario } を確認中…
+
+# pt: Conta ativa na rede ✓
+# tr: ネットワーク上でアカウントが有効です ✓
+t-737f1167 = ネットワーク上でアカウントが有効です ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: {a0} でカット: MP3 か AAC から来た可能性があります
@@ -10820,6 +10828,10 @@ t-54073c91 = アップロード
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: 横のフィールドにユーザー名を入力してください。
 t-37bdea2f = 横のフィールドにユーザー名を入力してください。
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: この名前は既に使われています。別の名前を選ぶか、このアカウントのパスワードを入力してください
+t-ff934879 = この名前は既に使われています。別の名前を選ぶか、このアカウントのパスワードを入力してください
 
 # pt: Estes filtros valem para toda busca nova
 # tr: これらのフィルターは新しい検索すべてに適用されます
@@ -10889,6 +10901,10 @@ t-689321f7 = Soulseek用の空きポートがありません: { $erro }
 # tr: ユーザー名
 t-a7c25718 = ユーザー名
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: 無効な名前: 使用できるのは英字と数字のみ、30文字まで
+t-c75569e9 = 無効な名前: 使用できるのは英字と数字のみ、30文字まで
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: {nome}をダウンロードできませんでした: {motivo}
 t-9dac836c = { $nome }をダウンロードできませんでした: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = ユーザー名は30文字までで、前後にスペースを入�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: 常に検索するもの(例: miles davis kind of blue)
 t-6d21d0a7 = 常に検索するもの(例: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
+t-ff18263a = サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: サーバーがアカウント {usuario} を確認できませんでした。いったんサインアウトして再度サインインするか、別の名前を選んでください
+t-1d5b146e = サーバーがアカウント { $usuario } を確認できませんでした。いったんサインアウトして再度サインインするか、別の名前を選んでください
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: サーバーが応答しません: {segundos} 秒後に再試行します
+t-ad2812df = サーバーが応答しません: { $segundos } 秒後に再試行します
 
 # pt: Pasta baixada
 # tr: フォルダーをダウンロードしました
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\サンプルバンド\サンプルアルバム\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: ユーザー名が無効です
-t-7e7fc37b = ユーザー名が無効です
-
 # pt: resultado novo
 # tr: 新しい結果
 t-e42bb1aa = 新しい結果
@@ -11064,10 +11088,6 @@ t-e42bb1aa = 新しい結果
 # pt: resultados novos
 # tr: 新しい結果
 t-fd576a6a = 新しい結果
-
-# pt: senha errada
-# tr: パスワードが違います
-t-99c676e3 = パスワードが違います
 
 # pt: servidor cheio
 # tr: サーバーが満員です
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: キュー{ $a0 }件
 # pt: {quanto} para “{termo}”
 # tr: 「{termo}」に{quanto}
 t-33cf890b = 「{ $termo }」に{ $quanto }
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · ネットワーク上でアカウントが有効です ✓
+t-3ec99abc = { $usuario } · ネットワーク上でアカウントが有効です ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: FLAC に変換された非可逆ファイルです

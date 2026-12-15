@@ -383,6 +383,8 @@ pub struct Slsk {
     pub laudos: HashMap<IdTransf, Option<Laudinho>>,
     /// conectar assim que o cliente subir (ligado pelo botão)
     pub conectando_desde: Option<Instant>,
+    /// o servidor confirmou que a nossa conta existe (`None`: ainda conferindo)
+    pub conta_ativa: Option<bool>,
     /// modo da próxima busca: rede inteira, amigos ou um usuário
     pub modo_busca: ModoBusca,
     /// campos de texto das configurações (criados com a janela)
@@ -445,6 +447,7 @@ impl Slsk {
             novos: HashMap::new(),
             laudos: HashMap::new(),
             conectando_desde: None,
+            conta_ativa: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
             ver_avancado: false,
@@ -738,11 +741,31 @@ pub fn texto_estado(t: &Transferencia, envio: bool) -> String {
 }
 
 /// Texto do estado da conexão para o cabeçalho.
-pub fn texto_conexao(e: &Estado) -> (String, Tom) {
+///
+/// Só diz que a conta está pronta depois de o servidor aceitar o login e confirmar que ela existe
+/// (`conta`: resposta ao WatchUser do próprio nome).
+pub fn texto_conexao(e: &Estado, conta: Option<bool>) -> (String, Tom) {
     match e {
         Estado::Desconectado => (tr!("Desconectado").into(), Tom::Neutro),
         Estado::Conectando => (tr!("Conectando…").into(), Tom::Andando),
-        Estado::Conectado { usuario, .. } => (trf!("Conectado como {usuario}", usuario = usuario), Tom::Bom),
+        Estado::Conectado { usuario, .. } => match conta {
+            Some(true) => (trf!("{usuario} · Conta ativa na rede ✓", usuario = usuario), Tom::Bom),
+            Some(false) => (
+                trf!(
+                    "O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome",
+                    usuario = usuario
+                ),
+                Tom::Ruim,
+            ),
+            None => (trf!("Conferindo a conta {usuario}…", usuario = usuario), Tom::Andando),
+        },
+        Estado::Esperando { segundos, motivo } if motivo == engine::soulseek::SEM_RESPOSTA => (
+            trf!(
+                "O servidor não respondeu: tentando de novo em {segundos} s",
+                segundos = segundos
+            ),
+            Tom::Andando,
+        ),
         Estado::Esperando { segundos, motivo } => (
             trf!(
                 "Caiu ({motivo}); tenta de novo em {segundos} s",
@@ -751,17 +774,31 @@ pub fn texto_conexao(e: &Estado) -> (String, Tom) {
             ),
             Tom::Andando,
         ),
+        Estado::Recusado { motivo } if orientacao_login(motivo).is_some() => {
+            (orientacao_login(motivo).unwrap_or_default(), Tom::Ruim)
+        }
         Estado::Recusado { motivo } => (trf!("Recusado: {a0}", a0 = motivo_login(motivo)), Tom::Ruim),
         Estado::Substituido => (tr!("Sua conta entrou em outro lugar").into(), Tom::Ruim),
         Estado::SemPorta { erro } => (trf!("Sem porta livre: {erro}", erro = erro), Tom::Ruim),
     }
 }
 
+/// Recusas que pedem uma ação de quem está entrando: o texto inteiro já diz o que fazer.
+fn orientacao_login(m: &str) -> Option<String> {
+    match m {
+        // no Soulseek o primeiro login cria a conta; senha errada quer dizer que o nome já existe
+        "INVALIDPASS" => Some(tr!("Esse nome já tem dono: escolha outro, ou digite a senha dessa conta").into()),
+        "INVALIDUSERNAME" => Some(tr!("Nome inválido: só letras e números, até 30").into()),
+        _ => None,
+    }
+}
+
 /// O motivo de recusa do servidor em português.
 fn motivo_login(m: &str) -> String {
+    if let Some(o) = orientacao_login(m) {
+        return o;
+    }
     match m {
-        "INVALIDPASS" => tr!("senha errada").into(),
-        "INVALIDUSERNAME" => tr!("nome de usuário inválido").into(),
         "INVALIDVERSION" => tr!("versão do cliente recusada").into(),
         "SVRFULL" => tr!("servidor cheio").into(),
         "SVRPRIVATE" => tr!("servidor só para contas registradas").into(),
@@ -873,7 +910,24 @@ impl Casca {
                     }
                     _ => {}
                 }
+                if !matches!(s, Estado::Conectado { .. }) || !antes {
+                    self.slsk.conta_ativa = None;
+                }
                 self.slsk.estado = s;
+            }
+            Evento::Conta { ativa } => {
+                if self.slsk.conta_ativa != Some(ativa) {
+                    if ativa {
+                        self.avisar(tr!("Conta ativa na rede ✓"), false);
+                    } else {
+                        self.avisar(
+                            tr!("O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias."),
+                            true,
+                        );
+                        self.tocar_som(Som::Erro);
+                    }
+                }
+                self.slsk.conta_ativa = Some(ativa);
             }
             Evento::Porta(r) => self.slsk.porta = Some(r),
             Evento::BuscaIniciada { token, termo, modo } => {
@@ -1860,6 +1914,7 @@ impl Casca {
             porta: 2234,
             mensagem_do_dia: String::new(),
         };
+        self.slsk.conta_ativa = Some(true);
         self.slsk.compartilhado = (false, 214, 2873);
         let r = |u: &str, c: &str, t: u64, kbps: u32, s: u32, taxa: u32, bits: u32, vaga: bool, vel: u32, fila: u32| {
             Resultado {
@@ -2269,11 +2324,44 @@ mod testes {
 
     #[test]
     fn motivo_de_recusa_em_portugues() {
-        assert_eq!(motivo_login("INVALIDPASS"), "senha errada");
-        let (t, tom) = texto_conexao(&Estado::Recusado {
-            motivo: "INVALIDPASS".into(),
-        });
-        assert_eq!(t, "Recusado: senha errada");
+        let (t, tom) = texto_conexao(
+            &Estado::Recusado {
+                motivo: "INVALIDPASS".into(),
+            },
+            None,
+        );
+        assert_eq!(t, "Esse nome já tem dono: escolha outro, ou digite a senha dessa conta");
         assert_eq!(tom, Tom::Ruim);
+        let (t, _) = texto_conexao(
+            &Estado::Recusado {
+                motivo: "SVRFULL".into(),
+            },
+            None,
+        );
+        assert_eq!(t, "Recusado: servidor cheio");
+        let (t, _) = texto_conexao(
+            &Estado::Esperando {
+                segundos: 20,
+                motivo: engine::soulseek::SEM_RESPOSTA.into(),
+            },
+            None,
+        );
+        assert_eq!(t, "O servidor não respondeu: tentando de novo em 20 s");
+    }
+
+    #[test]
+    fn so_diz_pronto_com_a_conta_confirmada() {
+        let e = Estado::Conectado {
+            usuario: "ana".into(),
+            ip: std::net::Ipv4Addr::LOCALHOST,
+            porta: 2234,
+            mensagem_do_dia: String::new(),
+        };
+        assert_eq!(texto_conexao(&e, None).1, Tom::Andando);
+        assert_eq!(
+            texto_conexao(&e, Some(true)),
+            ("ana · Conta ativa na rede ✓".into(), Tom::Bom)
+        );
+        assert_eq!(texto_conexao(&e, Some(false)).1, Tom::Ruim);
     }
 }

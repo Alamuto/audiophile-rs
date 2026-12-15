@@ -8741,6 +8741,10 @@ t-8d6eb2de = Yên qediyayî bi serê xwe derdikevin
 # tr: Girêdayî
 t-09fa5f7d = Girêdayî
 
+# pt: Conectado como {usuario}
+# tr: Wekî {usuario} girêdayî ye
+t-a6fa3047 = Wekî { $usuario } girêdayî ye
+
 # pt: Conectado · privilegiado
 # tr: Girêdayî · taybet
 t-9f045b3f = Girêdayî · taybet
@@ -10773,10 +10777,6 @@ t-24e79194 = Qediya · { $a0 } · navînî { $a1 }
 # tr: Wekî {usuario} li Soulseek girêdayî ye
 t-556dff8e = Wekî { $usuario } li Soulseek girêdayî ye
 
-# pt: Conectado como {usuario}
-# tr: Wekî {usuario} girêdayî ye
-t-a6fa3047 = Wekî { $usuario } girêdayî ye
-
 # pt: Conectando…
 # tr: Tê girêdan…
 t-c432606d = Tê girêdan…
@@ -10784,6 +10784,14 @@ t-c432606d = Tê girêdan…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Ji bo lêgerînê bi Soulseek ve girêde.
 t-73b4d741 = Ji bo lêgerînê bi Soulseek ve girêde.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Kontrolkirina hesabê {usuario}…
+t-b1fc4f48 = Kontrolkirina hesabê { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Hesab li torê çalak e ✓
+t-737f1167 = Hesab li torê çalak e ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Birrîn li {a0}: dibe ku ji MP3 an AAC hatibe
@@ -10820,6 +10828,10 @@ t-54073c91 = Şandin
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Navê bikarhêner di qada tenişt de binivîse.
 t-37bdea2f = Navê bikarhêner di qada tenişt de binivîse.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Ev navê bikarhêner jixwe hatiye girtin: yekî din hilbijêre, an şîfreya vî hesabî binivîse
+t-ff934879 = Ev navê bikarhêner jixwe hatiye girtin: yekî din hilbijêre, an şîfreya vî hesabî binivîse
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Ev parzûn ji bo her lêgerîna nû derbasdar in
@@ -10889,6 +10901,10 @@ t-689321f7 = Ji bo Soulseek deriyek vala nehat dîtin: { $erro }
 # tr: Navê bikarhêner
 t-a7c25718 = Navê bikarhêner
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Navê nederbasdar: tenê tîp û hejmar, heta 30
+t-c75569e9 = Navê nederbasdar: tenê tîp û hejmar, heta 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: {nome} nehat dakêşandin: {motivo}
 t-9dac836c = { $nome } nehat dakêşandin: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Navê bikarhêner heta 30 tîp e, li kêlekan bê valahî.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Her dem çi bigere (mînak: miles davis kind of blue)
 t-6d21d0a7 = Her dem çi bigere (mînak: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Server daxwazê qebûl kir, lê hesab piştrast nekir: lêgerîn dibe ku vala vegerin.
+t-ff18263a = Server daxwazê qebûl kir, lê hesab piştrast nekir: lêgerîn dibe ku vala vegerin.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Server hesaba {usuario} piştrast nekir: derkeve û dîsa têkeve, an navekî din hilbijêre
+t-1d5b146e = Server hesaba { $usuario } piştrast nekir: derkeve û dîsa têkeve, an navekî din hilbijêre
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Server bersiv neda: di {segundos} s de dîsa tê ceribandin
+t-ad2812df = Server bersiv neda: di { $segundos } s de dîsa tê ceribandin
 
 # pt: Pasta baixada
 # tr: Peldank hat dakêşandin
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Koma Nimûne\Albûma Nimûne\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: navê bikarhêner nederbasdar e
-t-7e7fc37b = navê bikarhêner nederbasdar e
-
 # pt: resultado novo
 # tr: encama nû
 t-e42bb1aa = encama nû
@@ -11064,10 +11088,6 @@ t-e42bb1aa = encama nû
 # pt: resultados novos
 # tr: encamên nû
 t-fd576a6a = encamên nû
-
-# pt: senha errada
-# tr: şîfreya çewt
-t-99c676e3 = şîfreya çewt
 
 # pt: servidor cheio
 # tr: server tije ye
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } di rêzê de
 # pt: {quanto} para “{termo}”
 # tr: {quanto} ji bo “{termo}”
 t-33cf890b = { $quanto } ji bo “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Hesab li torê çalak e ✓
+t-3ec99abc = { $usuario } · Hesab li torê çalak e ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Pelek bi windakirin e ku bûye FLAC

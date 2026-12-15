@@ -8741,6 +8741,10 @@ t-8d6eb2de = Voltooide verdwijnen vanzelf
 # tr: Verbonden
 t-09fa5f7d = Verbonden
 
+# pt: Conectado como {usuario}
+# tr: Verbonden als {usuario}
+t-a6fa3047 = Verbonden als { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Verbonden · bevoorrecht
 t-9f045b3f = Verbonden · bevoorrecht
@@ -10773,10 +10777,6 @@ t-24e79194 = Voltooid · { $a0 } · gemiddeld { $a1 }
 # tr: Verbonden met Soulseek als {usuario}
 t-556dff8e = Verbonden met Soulseek als { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Verbonden als {usuario}
-t-a6fa3047 = Verbonden als { $usuario }
-
 # pt: Conectando…
 # tr: Verbinden…
 t-c432606d = Verbinden…
@@ -10784,6 +10784,14 @@ t-c432606d = Verbinden…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Verbind met Soulseek om te zoeken.
 t-73b4d741 = Verbind met Soulseek om te zoeken.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Account {usuario} controleren…
+t-b1fc4f48 = Account { $usuario } controleren…
+
+# pt: Conta ativa na rede ✓
+# tr: Account actief op het netwerk ✓
+t-737f1167 = Account actief op het netwerk ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Afsnijding bij {a0}: kan van een MP3 of AAC komen
@@ -10820,6 +10828,10 @@ t-54073c91 = Uploads
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Typ de gebruikersnaam in het veld ernaast.
 t-37bdea2f = Typ de gebruikersnaam in het veld ernaast.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Deze gebruikersnaam is al bezet: kies een andere of voer het wachtwoord van dit account in
+t-ff934879 = Deze gebruikersnaam is al bezet: kies een andere of voer het wachtwoord van dit account in
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Deze filters gelden voor elke nieuwe zoekopdracht
@@ -10889,6 +10901,10 @@ t-689321f7 = Geen vrije poort voor Soulseek: { $erro }
 # tr: Gebruikersnaam
 t-a7c25718 = Gebruikersnaam
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Ongeldige naam: alleen letters en cijfers, maximaal 30
+t-c75569e9 = Ongeldige naam: alleen letters en cijfers, maximaal 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: {nome} kon niet worden gedownload: {motivo}
 t-9dac836c = { $nome } kon niet worden gedownload: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = De gebruikersnaam mag maximaal 30 tekens hebben, zonder spaties aan
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Waar je altijd naar zoekt (bijv. miles davis kind of blue)
 t-6d21d0a7 = Waar je altijd naar zoekt (bijv. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
+t-ff18263a = De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: De server kon account {usuario} niet bevestigen: meld je af en weer aan, of kies een andere naam
+t-1d5b146e = De server kon account { $usuario } niet bevestigen: meld je af en weer aan, of kies een andere naam
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: De server reageert niet: opnieuw proberen over {segundos} s
+t-ad2812df = De server reageert niet: opnieuw proberen over { $segundos } s
 
 # pt: Pasta baixada
 # tr: Map gedownload
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Voorbeeldband\Voorbeeldplaat\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: ongeldige gebruikersnaam
-t-7e7fc37b = ongeldige gebruikersnaam
-
 # pt: resultado novo
 # tr: nieuw resultaat
 t-e42bb1aa = nieuw resultaat
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nieuw resultaat
 # pt: resultados novos
 # tr: nieuwe resultaten
 t-fd576a6a = nieuwe resultaten
-
-# pt: senha errada
-# tr: onjuist wachtwoord
-t-99c676e3 = onjuist wachtwoord
 
 # pt: servidor cheio
 # tr: server vol
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } in wachtrij
 # pt: {quanto} para “{termo}”
 # tr: {quanto} voor “{termo}”
 t-33cf890b = { $quanto } voor “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Account actief op het netwerk ✓
+t-3ec99abc = { $usuario } · Account actief op het netwerk ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Een lossy bestand omgezet naar FLAC

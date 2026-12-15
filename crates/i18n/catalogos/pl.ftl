@@ -8741,6 +8741,10 @@ t-8d6eb2de = Zakończone znikają same
 # tr: Połączony
 t-09fa5f7d = Połączony
 
+# pt: Conectado como {usuario}
+# tr: Połączono jako {usuario}
+t-a6fa3047 = Połączono jako { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Połączony · uprzywilejowany
 t-9f045b3f = Połączony · uprzywilejowany
@@ -10773,10 +10777,6 @@ t-24e79194 = Ukończono · { $a0 } · średnio { $a1 }
 # tr: Połączono z Soulseek jako {usuario}
 t-556dff8e = Połączono z Soulseek jako { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Połączono jako {usuario}
-t-a6fa3047 = Połączono jako { $usuario }
-
 # pt: Conectando…
 # tr: Łączenie…
 t-c432606d = Łączenie…
@@ -10784,6 +10784,14 @@ t-c432606d = Łączenie…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Połącz się z Soulseek, aby szukać.
 t-73b4d741 = Połącz się z Soulseek, aby szukać.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Sprawdzanie konta {usuario}…
+t-b1fc4f48 = Sprawdzanie konta { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Konto aktywne w sieci ✓
+t-737f1167 = Konto aktywne w sieci ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Odcięcie przy {a0}: może pochodzić z MP3 lub AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Wysyłane
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Wpisz nazwę użytkownika w polu obok.
 t-37bdea2f = Wpisz nazwę użytkownika w polu obok.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Ta nazwa użytkownika jest już zajęta: wybierz inną albo wpisz hasło do tego konta
+t-ff934879 = Ta nazwa użytkownika jest już zajęta: wybierz inną albo wpisz hasło do tego konta
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Te filtry dotyczą każdego nowego wyszukiwania
@@ -10889,6 +10901,10 @@ t-689321f7 = Brak wolnego portu dla Soulseek: { $erro }
 # tr: Nazwa użytkownika
 t-a7c25718 = Nazwa użytkownika
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Nieprawidłowa nazwa: tylko litery i cyfry, do 30 znaków
+t-c75569e9 = Nieprawidłowa nazwa: tylko litery i cyfry, do 30 znaków
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Nie udało się pobrać {nome}: {motivo}
 t-9dac836c = Nie udało się pobrać { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Nazwa użytkownika ma do 30 znaków, bez spacji na początku i na k
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Czego szukać zawsze (np. miles davis kind of blue)
 t-6d21d0a7 = Czego szukać zawsze (np. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
+t-ff18263a = Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Serwer nie potwierdził konta {usuario}: wyloguj się i zaloguj ponownie albo wybierz inną nazwę
+t-1d5b146e = Serwer nie potwierdził konta { $usuario }: wyloguj się i zaloguj ponownie albo wybierz inną nazwę
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Serwer nie odpowiada: ponowna próba za {segundos} s
+t-ad2812df = Serwer nie odpowiada: ponowna próba za { $segundos } s
 
 # pt: Pasta baixada
 # tr: Pobrany folder
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Przykładowy zespół\Przykładowy album\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: nieprawidłowa nazwa użytkownika
-t-7e7fc37b = nieprawidłowa nazwa użytkownika
-
 # pt: resultado novo
 # tr: nowy wynik
 t-e42bb1aa = nowy wynik
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nowy wynik
 # pt: resultados novos
 # tr: nowe wyniki
 t-fd576a6a = nowe wyniki
-
-# pt: senha errada
-# tr: złe hasło
-t-99c676e3 = złe hasło
 
 # pt: servidor cheio
 # tr: serwer pełny
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } w kolejce
 # pt: {quanto} para “{termo}”
 # tr: {quanto} dla „{termo}”
 t-33cf890b = { $quanto } dla „{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Konto aktywne w sieci ✓
+t-3ec99abc = { $usuario } · Konto aktywne w sieci ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: To stratny plik przekonwertowany na FLAC

@@ -8741,6 +8741,10 @@ t-8d6eb2de = 已完成的会自动清除
 # tr: 已连接
 t-09fa5f7d = 已连接
 
+# pt: Conectado como {usuario}
+# tr: 已连接为 {usuario}
+t-a6fa3047 = 已连接为 { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: 已连接 · 特权
 t-9f045b3f = 已连接 · 特权
@@ -10773,10 +10777,6 @@ t-24e79194 = 已完成 · { $a0 } · 平均 { $a1 }
 # tr: 已连接到 Soulseek，账号 {usuario}
 t-556dff8e = 已连接到 Soulseek，账号 { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: 已连接为 {usuario}
-t-a6fa3047 = 已连接为 { $usuario }
-
 # pt: Conectando…
 # tr: 正在连接…
 t-c432606d = 正在连接…
@@ -10784,6 +10784,14 @@ t-c432606d = 正在连接…
 # pt: Conecte ao Soulseek para buscar.
 # tr: 请连接 Soulseek 后再搜索。
 t-73b4d741 = 请连接 Soulseek 后再搜索。
+
+# pt: Conferindo a conta {usuario}…
+# tr: 正在检查账户 {usuario}…
+t-b1fc4f48 = 正在检查账户 { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: 账户已在网络上激活 ✓
+t-737f1167 = 账户已在网络上激活 ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: 在 {a0} 处截止：可能来自 MP3 或 AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = 上传
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: 请在旁边的输入框中输入用户名。
 t-37bdea2f = 请在旁边的输入框中输入用户名。
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: 该用户名已被占用：请选择其他名称，或输入该账户的密码
+t-ff934879 = 该用户名已被占用：请选择其他名称，或输入该账户的密码
 
 # pt: Estes filtros valem para toda busca nova
 # tr: 这些筛选适用于每次新的搜索
@@ -10889,6 +10901,10 @@ t-689321f7 = Soulseek 没有空闲端口：{ $erro }
 # tr: 用户名
 t-a7c25718 = 用户名
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: 名称无效：仅限字母和数字，最多 30 个字符
+t-c75569e9 = 名称无效：仅限字母和数字，最多 30 个字符
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: 无法下载 {nome}：{motivo}
 t-9dac836c = 无法下载 { $nome }：{ $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = 用户名最长 30 个字符，首尾不能有空格。
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: 始终要搜索的内容（例如：miles davis kind of blue）
 t-6d21d0a7 = 始终要搜索的内容（例如：miles davis kind of blue）
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: 服务器已接收输入，但未确认账户：搜索结果可能为空。
+t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能为空。
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: 服务器未能确认账户 {usuario}：请退出后重新登录，或选择其他名称
+t-1d5b146e = 服务器未能确认账户 { $usuario }：请退出后重新登录，或选择其他名称
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: 服务器无响应：{segundos} 秒后重试
+t-ad2812df = 服务器无响应：{ $segundos } 秒后重试
 
 # pt: Pasta baixada
 # tr: 文件夹已下载
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\示例乐队\示例专辑\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: 用户名无效
-t-7e7fc37b = 用户名无效
-
 # pt: resultado novo
 # tr: 条新结果
 t-e42bb1aa = 条新结果
@@ -11064,10 +11088,6 @@ t-e42bb1aa = 条新结果
 # pt: resultados novos
 # tr: 条新结果
 t-fd576a6a = 条新结果
-
-# pt: senha errada
-# tr: 密码错误
-t-99c676e3 = 密码错误
 
 # pt: servidor cheio
 # tr: 服务器已满
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }：队列中有 { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: “{termo}”有 {quanto}
 t-33cf890b = “{ $termo }”有 { $quanto }
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · 账户已在网络上激活 ✓
+t-3ec99abc = { $usuario } · 账户已在网络上激活 ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: 这是转换为 FLAC 的有损文件

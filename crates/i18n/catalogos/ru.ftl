@@ -8741,6 +8741,10 @@ t-8d6eb2de = Завершённые убираются сами
 # tr: Подключено
 t-09fa5f7d = Подключено
 
+# pt: Conectado como {usuario}
+# tr: Подключено как {usuario}
+t-a6fa3047 = Подключено как { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Подключено · привилегированный
 t-9f045b3f = Подключено · привилегированный
@@ -10773,10 +10777,6 @@ t-24e79194 = Завершено · { $a0 } · средняя { $a1 }
 # tr: Подключено к Soulseek как {usuario}
 t-556dff8e = Подключено к Soulseek как { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Подключено как {usuario}
-t-a6fa3047 = Подключено как { $usuario }
-
 # pt: Conectando…
 # tr: Подключаемся…
 t-c432606d = Подключаемся…
@@ -10784,6 +10784,14 @@ t-c432606d = Подключаемся…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Подключитесь к Soulseek, чтобы искать.
 t-73b4d741 = Подключитесь к Soulseek, чтобы искать.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Проверка аккаунта {usuario}…
+t-b1fc4f48 = Проверка аккаунта { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Аккаунт активен в сети ✓
+t-737f1167 = Аккаунт активен в сети ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Срез на {a0}: возможно, из MP3 или AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Отправки
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Введите имя пользователя в поле рядом.
 t-37bdea2f = Введите имя пользователя в поле рядом.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Это имя уже занято: выберите другое или введите пароль от этого аккаунта
+t-ff934879 = Это имя уже занято: выберите другое или введите пароль от этого аккаунта
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Эти фильтры действуют для каждого нового поиска
@@ -10889,6 +10901,10 @@ t-689321f7 = Нет свободного порта для Soulseek: { $erro }
 # tr: Имя пользователя
 t-a7c25718 = Имя пользователя
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Недопустимое имя: только буквы и цифры, до 30 символов
+t-c75569e9 = Недопустимое имя: только буквы и цифры, до 30 символов
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Не удалось скачать {nome}: {motivo}
 t-9dac836c = Не удалось скачать { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Имя пользователя — до 30 символов, бе�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Что искать всегда (напр.: miles davis kind of blue)
 t-6d21d0a7 = Что искать всегда (напр.: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
+t-ff18263a = Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Сервер не подтвердил аккаунт {usuario}: выйдите и войдите снова или выберите другое имя
+t-1d5b146e = Сервер не подтвердил аккаунт { $usuario }: выйдите и войдите снова или выберите другое имя
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Сервер не отвечает: повторная попытка через {segundos} с
+t-ad2812df = Сервер не отвечает: повторная попытка через { $segundos } с
 
 # pt: Pasta baixada
 # tr: Папка скачана
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Группа Пример\Альбом Пример\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: недопустимое имя пользователя
-t-7e7fc37b = недопустимое имя пользователя
-
 # pt: resultado novo
 # tr: новый результат
 t-e42bb1aa = новый результат
@@ -11064,10 +11088,6 @@ t-e42bb1aa = новый результат
 # pt: resultados novos
 # tr: новых результатов
 t-fd576a6a = новых результатов
-
-# pt: senha errada
-# tr: неверный пароль
-t-99c676e3 = неверный пароль
 
 # pt: servidor cheio
 # tr: сервер переполнен
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: в очереди { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: {quanto} для «{termo}»
 t-33cf890b = { $quanto } для «{ $termo }»
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Аккаунт активен в сети ✓
+t-3ec99abc = { $usuario } · Аккаунт активен в сети ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Файл с потерями, переконвертированный во FLAC

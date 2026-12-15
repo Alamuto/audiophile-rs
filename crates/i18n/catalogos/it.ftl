@@ -8741,6 +8741,10 @@ t-8d6eb2de = I completati si cancellano da soli
 # tr: Connesso
 t-09fa5f7d = Connesso
 
+# pt: Conectado como {usuario}
+# tr: Connesso come {usuario}
+t-a6fa3047 = Connesso come { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Connesso · privilegiato
 t-9f045b3f = Connesso · privilegiato
@@ -10773,10 +10777,6 @@ t-24e79194 = Completato · { $a0 } · media { $a1 }
 # tr: Connesso a Soulseek come {usuario}
 t-556dff8e = Connesso a Soulseek come { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Connesso come {usuario}
-t-a6fa3047 = Connesso come { $usuario }
-
 # pt: Conectando…
 # tr: Connessione…
 t-c432606d = Connessione…
@@ -10784,6 +10784,14 @@ t-c432606d = Connessione…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Connettiti a Soulseek per cercare.
 t-73b4d741 = Connettiti a Soulseek per cercare.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Verifica dell'account {usuario}…
+t-b1fc4f48 = Verifica dell'account { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Account attivo sulla rete ✓
+t-737f1167 = Account attivo sulla rete ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Taglio a {a0}: potrebbe venire da un MP3 o AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Invii
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Scrivi il nome utente nel campo accanto.
 t-37bdea2f = Scrivi il nome utente nel campo accanto.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Questo nome utente è già in uso: sceglierne un altro o inserire la password di questo account
+t-ff934879 = Questo nome utente è già in uso: sceglierne un altro o inserire la password di questo account
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Questi filtri valgono per ogni nuova ricerca
@@ -10889,6 +10901,10 @@ t-689321f7 = Nessuna porta libera per Soulseek: { $erro }
 # tr: Nome utente
 t-a7c25718 = Nome utente
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Nome non valido: solo lettere e numeri, fino a 30
+t-c75569e9 = Nome non valido: solo lettere e numeri, fino a 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Impossibile scaricare {nome}: {motivo}
 t-9dac836c = Impossibile scaricare { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Il nome utente ha fino a 30 caratteri, senza spazi alle estremità.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Cosa cercare sempre (es.: miles davis kind of blue)
 t-6d21d0a7 = Cosa cercare sempre (es.: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Il server ha accettato l'input ma non ha confermato l'account: le ricerche potrebbero restituire risultati vuoti.
+t-ff18263a = Il server ha accettato l'input ma non ha confermato l'account: le ricerche potrebbero restituire risultati vuoti.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Il server non ha confermato l'account {usuario}: esci e accedi di nuovo, oppure scegli un altro nome
+t-1d5b146e = Il server non ha confermato l'account { $usuario }: esci e accedi di nuovo, oppure scegli un altro nome
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Il server non ha risposto: nuovo tentativo tra {segundos} s
+t-ad2812df = Il server non ha risposto: nuovo tentativo tra { $segundos } s
 
 # pt: Pasta baixada
 # tr: Cartella scaricata
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Band Esempio\Disco Esempio\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: nome utente non valido
-t-7e7fc37b = nome utente non valido
-
 # pt: resultado novo
 # tr: nuovo risultato
 t-e42bb1aa = nuovo risultato
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nuovo risultato
 # pt: resultados novos
 # tr: nuovi risultati
 t-fd576a6a = nuovi risultati
-
-# pt: senha errada
-# tr: password errata
-t-99c676e3 = password errata
 
 # pt: servidor cheio
 # tr: server pieno
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } in coda
 # pt: {quanto} para “{termo}”
 # tr: {quanto} per “{termo}”
 t-33cf890b = { $quanto } per “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Account attivo sulla rete ✓
+t-3ec99abc = { $usuario } · Account attivo sulla rete ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: È un file lossy convertito in FLAC

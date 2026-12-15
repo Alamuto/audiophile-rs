@@ -8741,6 +8741,10 @@ t-8d6eb2de = Dokončené se odstraní samy
 # tr: Připojeno
 t-09fa5f7d = Připojeno
 
+# pt: Conectado como {usuario}
+# tr: Připojeno jako {usuario}
+t-a6fa3047 = Připojeno jako { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Připojeno · privilegovaný
 t-9f045b3f = Připojeno · privilegovaný
@@ -10773,10 +10777,6 @@ t-24e79194 = Dokončeno · { $a0 } · průměr { $a1 }
 # tr: Připojeno k Soulseeku jako {usuario}
 t-556dff8e = Připojeno k Soulseeku jako { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Připojeno jako {usuario}
-t-a6fa3047 = Připojeno jako { $usuario }
-
 # pt: Conectando…
 # tr: Připojuji…
 t-c432606d = Připojuji…
@@ -10784,6 +10784,14 @@ t-c432606d = Připojuji…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Pro hledání se připojte k Soulseeku.
 t-73b4d741 = Pro hledání se připojte k Soulseeku.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Ověřování účtu {usuario}…
+t-b1fc4f48 = Ověřování účtu { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Účet je v síti aktivní ✓
+t-737f1167 = Účet je v síti aktivní ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Ořez na {a0}: může pocházet z MP3 nebo AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Nahrávání
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Napište uživatelské jméno do vedlejšího pole.
 t-37bdea2f = Napište uživatelské jméno do vedlejšího pole.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Toto jméno už někdo používá: zvolte jiné, nebo zadejte heslo k tomuto účtu
+t-ff934879 = Toto jméno už někdo používá: zvolte jiné, nebo zadejte heslo k tomuto účtu
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Tyto filtry platí pro každé nové hledání
@@ -10889,6 +10901,10 @@ t-689321f7 = Pro Soulseek není volný port: { $erro }
 # tr: Uživatelské jméno
 t-a7c25718 = Uživatelské jméno
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Neplatné jméno: jen písmena a číslice, nejvýše 30
+t-c75569e9 = Neplatné jméno: jen písmena a číslice, nejvýše 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Nelze stáhnout {nome}: {motivo}
 t-9dac836c = Nelze stáhnout { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Uživatelské jméno má nejvýše 30 znaků, bez mezer na krajích
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Co hledat vždy (např. miles davis kind of blue)
 t-6d21d0a7 = Co hledat vždy (např. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Server vstup přijal, ale účet nepotvrdil: vyhledávání může vracet prázdné výsledky.
+t-ff18263a = Server vstup přijal, ale účet nepotvrdil: vyhledávání může vracet prázdné výsledky.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Server neověřil účet {usuario}: odhlaste se a přihlaste znovu, nebo zvolte jiné jméno
+t-1d5b146e = Server neověřil účet { $usuario }: odhlaste se a přihlaste znovu, nebo zvolte jiné jméno
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Server neodpověděl: zkusím to znovu za {segundos} s
+t-ad2812df = Server neodpověděl: zkusím to znovu za { $segundos } s
 
 # pt: Pasta baixada
 # tr: Složka stažena
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Vzorová kapela\Vzorové album\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: neplatné uživatelské jméno
-t-7e7fc37b = neplatné uživatelské jméno
-
 # pt: resultado novo
 # tr: nový výsledek
 t-e42bb1aa = nový výsledek
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nový výsledek
 # pt: resultados novos
 # tr: nové výsledky
 t-fd576a6a = nové výsledky
-
-# pt: senha errada
-# tr: špatné heslo
-t-99c676e3 = špatné heslo
 
 # pt: servidor cheio
 # tr: server je plný
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } ve frontě
 # pt: {quanto} para “{termo}”
 # tr: {quanto} pro „{termo}“
 t-33cf890b = { $quanto } pro „{ $termo }“
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Účet je v síti aktivní ✓
+t-3ec99abc = { $usuario } · Účet je v síti aktivní ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Ztrátový soubor převedený do FLAC

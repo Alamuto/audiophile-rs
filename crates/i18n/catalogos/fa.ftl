@@ -8741,6 +8741,10 @@ t-8d6eb2de = تمام‌شده‌ها خودشان پاک می‌شوند
 # tr: وصل
 t-09fa5f7d = وصل
 
+# pt: Conectado como {usuario}
+# tr: وصل شد به‌عنوان {usuario}
+t-a6fa3047 = وصل شد به‌عنوان { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: وصل · ویژه
 t-9f045b3f = وصل · ویژه
@@ -10773,10 +10777,6 @@ t-24e79194 = تمام‌شده · { $a0 } · میانگین { $a1 }
 # tr: به Soulseek وصل شد به‌عنوان {usuario}
 t-556dff8e = به Soulseek وصل شد به‌عنوان { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: وصل شد به‌عنوان {usuario}
-t-a6fa3047 = وصل شد به‌عنوان { $usuario }
-
 # pt: Conectando…
 # tr: در حال اتصال…
 t-c432606d = در حال اتصال…
@@ -10784,6 +10784,14 @@ t-c432606d = در حال اتصال…
 # pt: Conecte ao Soulseek para buscar.
 # tr: برای جستجو به Soulseek وصل شوید.
 t-73b4d741 = برای جستجو به Soulseek وصل شوید.
+
+# pt: Conferindo a conta {usuario}…
+# tr: در حال بررسی حساب {usuario}…
+t-b1fc4f48 = در حال بررسی حساب { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: حساب در شبکه فعال است ✓
+t-737f1167 = حساب در شبکه فعال است ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: برش در {a0}: شاید از MP3 یا AAC آمده
@@ -10820,6 +10828,10 @@ t-54073c91 = ارسال‌ها
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: نام کاربری را در فیلد کنار این بنویسید.
 t-37bdea2f = نام کاربری را در فیلد کنار این بنویسید.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: این نام کاربری قبلاً گرفته شده: نام دیگری انتخاب کنید یا گذرواژهٔ این حساب را وارد کنید
+t-ff934879 = این نام کاربری قبلاً گرفته شده: نام دیگری انتخاب کنید یا گذرواژهٔ این حساب را وارد کنید
 
 # pt: Estes filtros valem para toda busca nova
 # tr: این فیلترها برای هر جستجوی جدید اعمال می‌شوند
@@ -10889,6 +10901,10 @@ t-689321f7 = پورت آزاد برای Soulseek نیست: { $erro }
 # tr: نام کاربری
 t-a7c25718 = نام کاربری
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: نام نامعتبر: فقط حروف و عدد، حداکثر ۳۰ کاراکتر
+t-c75569e9 = نام نامعتبر: فقط حروف و عدد، حداکثر ۳۰ کاراکتر
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: دانلود {nome} ممکن نشد: {motivo}
 t-9dac836c = دانلود { $nome } ممکن نشد: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = نام کاربری تا ۳۰ حرف، بدون فاصله در ا�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: همیشه دنبال چه چیزی بگردد (مثلاً miles davis kind of blue)
 t-6d21d0a7 = همیشه دنبال چه چیزی بگردد (مثلاً miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: سرور ورودی را پذیرفت اما حساب را تأیید نکرد: جست‌وجوها ممکن است خالی برگردند.
+t-ff18263a = سرور ورودی را پذیرفت اما حساب را تأیید نکرد: جست‌وجوها ممکن است خالی برگردند.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: سرور حساب {usuario} را تأیید نکرد: خارج شوید و دوباره وارد شوید، یا نام دیگری انتخاب کنید
+t-1d5b146e = سرور حساب { $usuario } را تأیید نکرد: خارج شوید و دوباره وارد شوید، یا نام دیگری انتخاب کنید
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: سرور پاسخ نداد: تلاش مجدد در {segundos} ثانیه
+t-ad2812df = سرور پاسخ نداد: تلاش مجدد در { $segundos } ثانیه
 
 # pt: Pasta baixada
 # tr: پوشه دانلود شد
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: نام کاربری نامعتبر
-t-7e7fc37b = نام کاربری نامعتبر
-
 # pt: resultado novo
 # tr: نتیجهٔ جدید
 t-e42bb1aa = نتیجهٔ جدید
@@ -11064,10 +11088,6 @@ t-e42bb1aa = نتیجهٔ جدید
 # pt: resultados novos
 # tr: نتایج جدید
 t-fd576a6a = نتایج جدید
-
-# pt: senha errada
-# tr: گذرواژه اشتباه
-t-99c676e3 = گذرواژه اشتباه
 
 # pt: servidor cheio
 # tr: سرور پر است
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } در صف
 # pt: {quanto} para “{termo}”
 # tr: {quanto} برای “{termo}”
 t-33cf890b = { $quanto } برای “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · حساب در شبکه فعال است ✓
+t-3ec99abc = { $usuario } · حساب در شبکه فعال است ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: فایل بااُفتی است که به FLAC تبدیل شده

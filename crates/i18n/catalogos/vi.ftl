@@ -8741,6 +8741,10 @@ t-8d6eb2de = Mục đã xong tự được xóa
 # tr: Đã kết nối
 t-09fa5f7d = Đã kết nối
 
+# pt: Conectado como {usuario}
+# tr: Đã kết nối với {usuario}
+t-a6fa3047 = Đã kết nối với { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Đã kết nối · đặc quyền
 t-9f045b3f = Đã kết nối · đặc quyền
@@ -10773,10 +10777,6 @@ t-24e79194 = Hoàn tất · { $a0 } · trung bình { $a1 }
 # tr: Đã kết nối Soulseek với {usuario}
 t-556dff8e = Đã kết nối Soulseek với { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Đã kết nối với {usuario}
-t-a6fa3047 = Đã kết nối với { $usuario }
-
 # pt: Conectando…
 # tr: Đang kết nối…
 t-c432606d = Đang kết nối…
@@ -10784,6 +10784,14 @@ t-c432606d = Đang kết nối…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Kết nối Soulseek để tìm kiếm.
 t-73b4d741 = Kết nối Soulseek để tìm kiếm.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Đang kiểm tra tài khoản {usuario}…
+t-b1fc4f48 = Đang kiểm tra tài khoản { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Tài khoản đang hoạt động trên mạng ✓
+t-737f1167 = Tài khoản đang hoạt động trên mạng ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Cắt ở {a0}: có thể từ MP3 hoặc AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Tải lên
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Nhập tên người dùng vào ô bên cạnh.
 t-37bdea2f = Nhập tên người dùng vào ô bên cạnh.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Tên này đã có người dùng: hãy chọn tên khác hoặc nhập mật khẩu của tài khoản này
+t-ff934879 = Tên này đã có người dùng: hãy chọn tên khác hoặc nhập mật khẩu của tài khoản này
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Các bộ lọc này áp dụng cho mọi tìm kiếm mới
@@ -10889,6 +10901,10 @@ t-689321f7 = Không có cổng trống cho Soulseek: { $erro }
 # tr: Tên người dùng
 t-a7c25718 = Tên người dùng
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Tên không hợp lệ: chỉ gồm chữ và số, tối đa 30 ký tự
+t-c75569e9 = Tên không hợp lệ: chỉ gồm chữ và số, tối đa 30 ký tự
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Không tải được {nome}: {motivo}
 t-9dac836c = Không tải được { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Tên người dùng tối đa 30 ký tự, không có khoảng tr�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Luôn tìm kiếm (ví dụ: miles davis kind of blue)
 t-6d21d0a7 = Luôn tìm kiếm (ví dụ: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
+t-ff18263a = Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Máy chủ chưa xác nhận tài khoản {usuario}: đăng xuất rồi đăng nhập lại, hoặc chọn tên khác
+t-1d5b146e = Máy chủ chưa xác nhận tài khoản { $usuario }: đăng xuất rồi đăng nhập lại, hoặc chọn tên khác
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Máy chủ không phản hồi: thử lại sau {segundos} giây
+t-ad2812df = Máy chủ không phản hồi: thử lại sau { $segundos } giây
 
 # pt: Pasta baixada
 # tr: Đã tải thư mục
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Ban nhạc mẫu\Album mẫu\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: tên người dùng không hợp lệ
-t-7e7fc37b = tên người dùng không hợp lệ
-
 # pt: resultado novo
 # tr: kết quả mới
 t-e42bb1aa = kết quả mới
@@ -11064,10 +11088,6 @@ t-e42bb1aa = kết quả mới
 # pt: resultados novos
 # tr: kết quả mới
 t-fd576a6a = kết quả mới
-
-# pt: senha errada
-# tr: sai mật khẩu
-t-99c676e3 = sai mật khẩu
 
 # pt: servidor cheio
 # tr: máy chủ đầy
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } trong hàng đợi
 # pt: {quanto} para “{termo}”
 # tr: {quanto} cho “{termo}”
 t-33cf890b = { $quanto } cho “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Tài khoản đang hoạt động trên mạng ✓
+t-3ec99abc = { $usuario } · Tài khoản đang hoạt động trên mạng ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Tệp nén mất dữ liệu đã chuyển sang FLAC

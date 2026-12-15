@@ -8741,6 +8741,10 @@ t-8d6eb2de = Tamamlananlar kendiliğinden temizlenir
 # tr: Bağlı
 t-09fa5f7d = Bağlı
 
+# pt: Conectado como {usuario}
+# tr: {usuario} olarak bağlandı
+t-a6fa3047 = { $usuario } olarak bağlandı
+
 # pt: Conectado · privilegiado
 # tr: Bağlı · ayrıcalıklı
 t-9f045b3f = Bağlı · ayrıcalıklı
@@ -10773,10 +10777,6 @@ t-24e79194 = Tamamlandı · { $a0 } · ortalama { $a1 }
 # tr: {usuario} olarak Soulseek'e bağlandı
 t-556dff8e = { $usuario } olarak Soulseek'e bağlandı
 
-# pt: Conectado como {usuario}
-# tr: {usuario} olarak bağlandı
-t-a6fa3047 = { $usuario } olarak bağlandı
-
 # pt: Conectando…
 # tr: Bağlanılıyor…
 t-c432606d = Bağlanılıyor…
@@ -10784,6 +10784,14 @@ t-c432606d = Bağlanılıyor…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Aramak için Soulseek'e bağlan.
 t-73b4d741 = Aramak için Soulseek'e bağlan.
+
+# pt: Conferindo a conta {usuario}…
+# tr: {usuario} hesabı kontrol ediliyor…
+t-b1fc4f48 = { $usuario } hesabı kontrol ediliyor…
+
+# pt: Conta ativa na rede ✓
+# tr: Hesap ağda etkin ✓
+t-737f1167 = Hesap ağda etkin ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: {a0} kesimi: MP3 veya AAC'den gelmiş olabilir
@@ -10820,6 +10828,10 @@ t-54073c91 = Gönderimler
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Yanındaki alana kullanıcı adını yaz.
 t-37bdea2f = Yanındaki alana kullanıcı adını yaz.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Bu kullanıcı adı zaten alınmış: başka birini seçin ya da bu hesabın parolasını girin
+t-ff934879 = Bu kullanıcı adı zaten alınmış: başka birini seçin ya da bu hesabın parolasını girin
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Bu filtreler her yeni arama için geçerli
@@ -10889,6 +10901,10 @@ t-689321f7 = Soulseek için boş bağlantı noktası yok: { $erro }
 # tr: Kullanıcı adı
 t-a7c25718 = Kullanıcı adı
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Geçersiz ad: yalnızca harf ve rakam, en fazla 30
+t-c75569e9 = Geçersiz ad: yalnızca harf ve rakam, en fazla 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: {nome} indirilemedi: {motivo}
 t-9dac836c = { $nome } indirilemedi: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Kullanıcı adı en fazla 30 harf olabilir; uçlarında boşluk olm
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Her zaman aranacaklar (ör.: miles davis kind of blue)
 t-6d21d0a7 = Her zaman aranacaklar (ör.: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
+t-ff18263a = Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Sunucu {usuario} hesabını doğrulamadı: çıkış yapıp yeniden giriş yapın ya da başka bir ad seçin
+t-1d5b146e = Sunucu { $usuario } hesabını doğrulamadı: çıkış yapıp yeniden giriş yapın ya da başka bir ad seçin
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Sunucu yanıt vermedi: {segundos} sn içinde yeniden denenecek
+t-ad2812df = Sunucu yanıt vermedi: { $segundos } sn içinde yeniden denenecek
 
 # pt: Pasta baixada
 # tr: Klasör indirildi
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Örnek Grup\Örnek Albüm\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: geçersiz kullanıcı adı
-t-7e7fc37b = geçersiz kullanıcı adı
-
 # pt: resultado novo
 # tr: yeni sonuç
 t-e42bb1aa = yeni sonuç
@@ -11064,10 +11088,6 @@ t-e42bb1aa = yeni sonuç
 # pt: resultados novos
 # tr: yeni sonuç
 t-fd576a6a = yeni sonuç
-
-# pt: senha errada
-# tr: yanlış parola
-t-99c676e3 = yanlış parola
 
 # pt: servidor cheio
 # tr: sunucu dolu
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } sırada
 # pt: {quanto} para “{termo}”
 # tr: “{termo}” için {quanto}
 t-33cf890b = “{ $termo }” için { $quanto }
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Hesap ağda etkin ✓
+t-3ec99abc = { $usuario } · Hesap ağda etkin ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: FLAC'a dönüştürülmüş kayıplı bir dosya

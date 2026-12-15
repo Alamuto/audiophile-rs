@@ -8741,6 +8741,10 @@ t-8d6eb2de = Τα ολοκληρωμένα αφαιρούνται μόνα το�
 # tr: Συνδεδεμένο
 t-09fa5f7d = Συνδεδεμένο
 
+# pt: Conectado como {usuario}
+# tr: Συνδεδεμένο ως {usuario}
+t-a6fa3047 = Συνδεδεμένο ως { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Συνδεδεμένο · προνομιούχο
 t-9f045b3f = Συνδεδεμένο · προνομιούχο
@@ -10773,10 +10777,6 @@ t-24e79194 = Ολοκληρώθηκε · { $a0 } · μέσος όρος { $a1 }
 # tr: Συνδεδεμένο στο Soulseek ως {usuario}
 t-556dff8e = Συνδεδεμένο στο Soulseek ως { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Συνδεδεμένο ως {usuario}
-t-a6fa3047 = Συνδεδεμένο ως { $usuario }
-
 # pt: Conectando…
 # tr: Σύνδεση…
 t-c432606d = Σύνδεση…
@@ -10784,6 +10784,14 @@ t-c432606d = Σύνδεση…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Συνδεθείτε στο Soulseek για αναζήτηση.
 t-73b4d741 = Συνδεθείτε στο Soulseek για αναζήτηση.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Έλεγχος του λογαριασμού {usuario}…
+t-b1fc4f48 = Έλεγχος του λογαριασμού { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Ενεργός λογαριασμός στο δίκτυο ✓
+t-737f1167 = Ενεργός λογαριασμός στο δίκτυο ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Αποκοπή στα {a0}: ίσως προέρχεται από MP3 ή AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Αποστολές
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Γράψτε το όνομα χρήστη στο πεδίο δίπλα.
 t-37bdea2f = Γράψτε το όνομα χρήστη στο πεδίο δίπλα.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Αυτό το όνομα χρήστη είναι ήδη πιασμένο: επιλέξτε άλλο ή πληκτρολογήστε τον κωδικό αυτού του λογαριασμού
+t-ff934879 = Αυτό το όνομα χρήστη είναι ήδη πιασμένο: επιλέξτε άλλο ή πληκτρολογήστε τον κωδικό αυτού του λογαριασμού
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Αυτά τα φίλτρα ισχύουν για κάθε νέα αναζήτηση
@@ -10889,6 +10901,10 @@ t-689321f7 = Καμία ελεύθερη θύρα για το Soulseek: { $erro 
 # tr: Όνομα χρήστη
 t-a7c25718 = Όνομα χρήστη
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Μη έγκυρο όνομα: μόνο γράμματα και αριθμοί, έως 30
+t-c75569e9 = Μη έγκυρο όνομα: μόνο γράμματα και αριθμοί, έως 30
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Δεν ήταν δυνατή η λήψη του {nome}: {motivo}
 t-9dac836c = Δεν ήταν δυνατή η λήψη του { $nome }: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Το όνομα χρήστη έχει έως 30 χαρακτήρε�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Τι να αναζητείται πάντα (π.χ. miles davis kind of blue)
 t-6d21d0a7 = Τι να αναζητείται πάντα (π.χ. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Ο διακομιστής δέχτηκε την είσοδο, αλλά δεν επιβεβαίωσε τον λογαριασμό: οι αναζητήσεις ενδέχεται να επιστρέφουν κενές.
+t-ff18263a = Ο διακομιστής δέχτηκε την είσοδο, αλλά δεν επιβεβαίωσε τον λογαριασμό: οι αναζητήσεις ενδέχεται να επιστρέφουν κενές.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Ο διακομιστής δεν επιβεβαίωσε τον λογαριασμό {usuario}: αποσυνδεθείτε και συνδεθείτε ξανά, ή επιλέξτε άλλο όνομα
+t-1d5b146e = Ο διακομιστής δεν επιβεβαίωσε τον λογαριασμό { $usuario }: αποσυνδεθείτε και συνδεθείτε ξανά, ή επιλέξτε άλλο όνομα
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Ο διακομιστής δεν ανταποκρίθηκε: νέα προσπάθεια σε {segundos} δ
+t-ad2812df = Ο διακομιστής δεν ανταποκρίθηκε: νέα προσπάθεια σε { $segundos } δ
 
 # pt: Pasta baixada
 # tr: Ο φάκελος κατέβηκε
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: μη έγκυρο όνομα χρήστη
-t-7e7fc37b = μη έγκυρο όνομα χρήστη
-
 # pt: resultado novo
 # tr: νέο αποτέλεσμα
 t-e42bb1aa = νέο αποτέλεσμα
@@ -11064,10 +11088,6 @@ t-e42bb1aa = νέο αποτέλεσμα
 # pt: resultados novos
 # tr: νέα αποτελέσματα
 t-fd576a6a = νέα αποτελέσματα
-
-# pt: senha errada
-# tr: λάθος κωδικός
-t-99c676e3 = λάθος κωδικός
 
 # pt: servidor cheio
 # tr: διακομιστής γεμάτος
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: { $a0 } στην ουρά
 # pt: {quanto} para “{termo}”
 # tr: {quanto} για “{termo}”
 t-33cf890b = { $quanto } για “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Ενεργός λογαριασμός στο δίκτυο ✓
+t-3ec99abc = { $usuario } · Ενεργός λογαριασμός στο δίκτυο ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: Αρχείο με απώλειες που μετατράπηκε σε FLAC

@@ -10,7 +10,9 @@ pub mod porta;
 pub mod quadro;
 mod rede;
 
-pub use rede::{ArquivoEntrada, ArquivoSaida, Comando, Estado, Evento, InfoDistribuida, Opcoes, Rede, max_filhos};
+pub use rede::{
+    ArquivoEntrada, ArquivoSaida, Comando, Estado, Evento, InfoDistribuida, Opcoes, Rede, SEM_RESPOSTA, max_filhos,
+};
 pub use slsk_proto as proto;
 
 /// Nome do módulo, usado no diagnóstico.

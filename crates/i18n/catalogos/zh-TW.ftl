@@ -8741,6 +8741,10 @@ t-8d6eb2de = 完成的項目會自動清除
 # tr: 已連線
 t-09fa5f7d = 已連線
 
+# pt: Conectado como {usuario}
+# tr: 已以 {usuario} 連線
+t-a6fa3047 = 已以 { $usuario } 連線
+
 # pt: Conectado · privilegiado
 # tr: 已連線 · 特權
 t-9f045b3f = 已連線 · 特權
@@ -10773,10 +10777,6 @@ t-24e79194 = 已完成 · { $a0 } · 平均 { $a1 }
 # tr: 已以 {usuario} 連線到 Soulseek
 t-556dff8e = 已以 { $usuario } 連線到 Soulseek
 
-# pt: Conectado como {usuario}
-# tr: 已以 {usuario} 連線
-t-a6fa3047 = 已以 { $usuario } 連線
-
 # pt: Conectando…
 # tr: 連線中…
 t-c432606d = 連線中…
@@ -10784,6 +10784,14 @@ t-c432606d = 連線中…
 # pt: Conecte ao Soulseek para buscar.
 # tr: 連線到 Soulseek 才能搜尋。
 t-73b4d741 = 連線到 Soulseek 才能搜尋。
+
+# pt: Conferindo a conta {usuario}…
+# tr: 正在檢查帳號 {usuario}…
+t-b1fc4f48 = 正在檢查帳號 { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: 帳號已在網路上啟用 ✓
+t-737f1167 = 帳號已在網路上啟用 ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: 在 {a0} 處截止：可能來自 MP3 或 AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = 上傳
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: 請在旁邊的欄位輸入使用者名稱。
 t-37bdea2f = 請在旁邊的欄位輸入使用者名稱。
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: 這個使用者名稱已被使用：請選擇其他名稱，或輸入此帳號的密碼
+t-ff934879 = 這個使用者名稱已被使用：請選擇其他名稱，或輸入此帳號的密碼
 
 # pt: Estes filtros valem para toda busca nova
 # tr: 這些篩選條件會套用於每次新的搜尋
@@ -10889,6 +10901,10 @@ t-689321f7 = Soulseek 沒有可用的連接埠：{ $erro }
 # tr: 使用者名稱
 t-a7c25718 = 使用者名稱
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: 名稱無效：僅限字母和數字，最多 30 個字元
+t-c75569e9 = 名稱無效：僅限字母和數字，最多 30 個字元
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: 無法下載 {nome}：{motivo}
 t-9dac836c = 無法下載 { $nome }：{ $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = 使用者名稱最長 30 個字元，前後不可有空格。
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: 要一律搜尋的內容（例如：miles davis kind of blue）
 t-6d21d0a7 = 要一律搜尋的內容（例如：miles davis kind of blue）
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: 伺服器已接收輸入，但未確認帳號：搜尋結果可能為空。
+t-ff18263a = 伺服器已接收輸入，但未確認帳號：搜尋結果可能為空。
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: 伺服器無法確認帳號 {usuario}：請登出後重新登入，或選擇其他名稱
+t-1d5b146e = 伺服器無法確認帳號 { $usuario }：請登出後重新登入，或選擇其他名稱
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: 伺服器無回應：{segundos} 秒後重試
+t-ad2812df = 伺服器無回應：{ $segundos } 秒後重試
 
 # pt: Pasta baixada
 # tr: 資料夾已下載
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: 使用者名稱無效
-t-7e7fc37b = 使用者名稱無效
-
 # pt: resultado novo
 # tr: 筆新結果
 t-e42bb1aa = 筆新結果
@@ -11064,10 +11088,6 @@ t-e42bb1aa = 筆新結果
 # pt: resultados novos
 # tr: 筆新結果
 t-fd576a6a = 筆新結果
-
-# pt: senha errada
-# tr: 密碼錯誤
-t-99c676e3 = 密碼錯誤
 
 # pt: servidor cheio
 # tr: 伺服器已滿
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }：佇列中有 { $a0 } 個
 # pt: {quanto} para “{termo}”
 # tr: 「{termo}」有 {quanto}
 t-33cf890b = 「{ $termo }」有 { $quanto }
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · 帳號已在網路上啟用 ✓
+t-3ec99abc = { $usuario } · 帳號已在網路上啟用 ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: 這是轉成 FLAC 的有損檔案

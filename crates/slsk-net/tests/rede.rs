@@ -88,6 +88,81 @@ async fn login_aceito_e_recusado() {
     assert!(fs.conectados().is_empty());
 }
 
+/// Pede ao servidor o WatchUser do próprio nome e diz se a conta existe.
+async fn conta_existe(c: &mut Cliente, usuario: &str) -> bool {
+    c.rede.enviar(Comando::Servidor(
+        envio::WatchUser {
+            usuario: usuario.into(),
+        }
+        .into(),
+    ));
+    let u = usuario.to_owned();
+    let e = c
+        .esperar(|e| matches!(e, Evento::Servidor(slsk_net::proto::servidor::recebe::Recebe::WatchUser(w)) if w.usuario == u))
+        .await;
+    let Evento::Servidor(slsk_net::proto::servidor::recebe::Recebe::WatchUser(w)) = e else {
+        unreachable!()
+    };
+    w.dados.is_some()
+}
+
+async fn recusa(fs: &ServidorFalso, usuario: &str) -> String {
+    let mut c = Cliente::novo();
+    c.rede.enviar(Comando::Conectar(opcoes(fs, usuario)));
+    let e = c
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Recusado { .. })))
+        .await;
+    let Evento::Estado(Estado::Recusado { motivo }) = e else {
+        unreachable!()
+    };
+    motivo
+}
+
+#[tokio::test]
+async fn conta_nova_nome_usado_nome_invalido() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    // nome livre: o primeiro login cria a conta, e o servidor confirma que ela existe
+    let mut a = Cliente::entrar(&fs, "nova_conta").await;
+    assert!(conta_existe(&mut a, "nova_conta").await);
+    a.rede.enviar(Comando::Desconectar);
+    a.esperar(|e| matches!(e, Evento::Estado(Estado::Desconectado))).await;
+    // o mesmo nome com outra senha: já tem dono
+    fs.conta("dono", "outra");
+    assert_eq!(recusa(&fs, "dono").await, "INVALIDPASS");
+    // nome inválido
+    assert_eq!(recusa(&fs, &"x".repeat(31)).await, "INVALIDUSERNAME");
+}
+
+#[tokio::test]
+async fn login_aceito_sem_conta_criada_aparece_no_watchuser() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    fs.sem_registro(true);
+    let mut a = Cliente::entrar(&fs, "fantasma").await;
+    assert!(!conta_existe(&mut a, "fantasma").await);
+}
+
+#[tokio::test]
+async fn servidor_mudo_tenta_de_novo() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    fs.mudo(true);
+    let mut c = Cliente::novo();
+    c.rede.enviar(Comando::Conectar(Opcoes {
+        espera_login: 1,
+        ..opcoes(&fs, "ana")
+    }));
+    let e = c
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Esperando { .. })))
+        .await;
+    let Evento::Estado(Estado::Esperando { motivo, .. }) = e else {
+        unreachable!()
+    };
+    assert_eq!(motivo, slsk_net::SEM_RESPOSTA);
+    // o servidor volta a falar: a nova tentativa entra
+    fs.mudo(false);
+    c.esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+        .await;
+}
+
 #[tokio::test]
 async fn queda_reconecta_e_outra_sessao_derruba() {
     let fs = ServidorFalso::iniciar().await.unwrap();

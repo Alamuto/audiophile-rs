@@ -56,7 +56,12 @@ pub struct Opcoes {
     pub ip_local: Option<Ipv4Addr>,
     /// primeira espera antes de reconectar, sorteada nessa faixa (segundos); depois dobra até 5 min
     pub espera: (u64, u64),
+    /// segundos esperando a resposta do Login antes de desistir e tentar de novo
+    pub espera_login: u64,
 }
+
+/// Motivo da espera quando o servidor aceita a conexão mas não responde ao Login.
+pub const SEM_RESPOSTA: &str = "sem resposta do servidor";
 
 impl Opcoes {
     /// Servidor oficial, porta 2234, mapeamento ligado, espera de 5 a 15 s (os padrões do Nicotine+).
@@ -70,6 +75,7 @@ impl Opcoes {
             mapear_porta: true,
             ip_local: None,
             espera: (5, 15),
+            espera_login: 20,
         }
     }
 }
@@ -328,6 +334,8 @@ struct Nucleo {
     manual: bool,
     espera: i64,
     reconectar_em: Option<Instant>,
+    /// prazo da resposta do Login
+    login_ate: Option<Instant>,
     escuta: Option<(AbortHandle, u16)>,
     mapeada: Option<Metodo>,
     renovar_em: Option<Instant>,
@@ -358,6 +366,7 @@ impl Nucleo {
             manual: true,
             espera: -1,
             reconectar_em: None,
+            login_ate: None,
             escuta: None,
             mapeada: None,
             renovar_em: None,
@@ -550,6 +559,7 @@ impl Nucleo {
         );
         self.servidor = Some(id);
         let Some(o) = &self.opcoes else { return };
+        self.login_ate = Some(Instant::now() + Duration::from_secs(o.espera_login.max(1)));
         let login = envio::Login::novo(&o.usuario, &o.senha);
         self.ao_servidor(login.into());
         let porta = u32::from(self.porta());
@@ -605,6 +615,7 @@ impl Nucleo {
     /// Fecha tudo o que depende da sessão (pares, rede distribuída, pedidos).
     fn limpar_sessao(&mut self) {
         self.logado = false;
+        self.login_ate = None;
         if let Some(id) = self.servidor.take() {
             self.fechar_conn_sem_aviso(id);
         }
@@ -664,6 +675,7 @@ impl Nucleo {
                 mensagem_do_dia, ip, ..
             }) => {
                 self.logado = true;
+                self.login_ate = None;
                 self.espera = -1;
                 let porta = self.porta();
                 info!("login aceito");
@@ -1224,6 +1236,10 @@ impl Nucleo {
         let agora = Instant::now();
         if self.reconectar_em.is_some_and(|t| t <= agora) && !self.manual {
             self.conectar_servidor();
+        }
+        if !self.logado && self.login_ate.is_some_and(|t| t <= agora) {
+            warn!("o servidor não respondeu ao login");
+            self.servidor_caiu(SEM_RESPOSTA.into());
         }
         if self.logado && self.renovar_em.is_some_and(|t| t <= agora) {
             self.mapear();

@@ -8741,6 +8741,10 @@ t-8d6eb2de = 완료된 항목은 자동으로 사라져요
 # tr: 연결됨
 t-09fa5f7d = 연결됨
 
+# pt: Conectado como {usuario}
+# tr: {usuario}(으)로 연결됨
+t-a6fa3047 = { $usuario }(으)로 연결됨
+
 # pt: Conectado · privilegiado
 # tr: 연결됨 · 특권
 t-9f045b3f = 연결됨 · 특권
@@ -10773,10 +10777,6 @@ t-24e79194 = 완료 · { $a0 } · 평균 { $a1 }
 # tr: {usuario} 계정으로 Soulseek에 연결됨
 t-556dff8e = { $usuario } 계정으로 Soulseek에 연결됨
 
-# pt: Conectado como {usuario}
-# tr: {usuario}(으)로 연결됨
-t-a6fa3047 = { $usuario }(으)로 연결됨
-
 # pt: Conectando…
 # tr: 연결 중…
 t-c432606d = 연결 중…
@@ -10784,6 +10784,14 @@ t-c432606d = 연결 중…
 # pt: Conecte ao Soulseek para buscar.
 # tr: 검색하려면 Soulseek에 연결하세요.
 t-73b4d741 = 검색하려면 Soulseek에 연결하세요.
+
+# pt: Conferindo a conta {usuario}…
+# tr: 계정 {usuario} 확인 중…
+t-b1fc4f48 = 계정 { $usuario } 확인 중…
+
+# pt: Conta ativa na rede ✓
+# tr: 네트워크에서 계정 활성 상태 ✓
+t-737f1167 = 네트워크에서 계정 활성 상태 ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: {a0}에서 잘림: MP3나 AAC에서 왔을 수 있습니다
@@ -10820,6 +10828,10 @@ t-54073c91 = 업로드
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: 옆 칸에 사용자 이름을 입력하세요.
 t-37bdea2f = 옆 칸에 사용자 이름을 입력하세요.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: 이 이름은 이미 사용 중입니다. 다른 이름을 고르거나 이 계정의 비밀번호를 입력하세요
+t-ff934879 = 이 이름은 이미 사용 중입니다. 다른 이름을 고르거나 이 계정의 비밀번호를 입력하세요
 
 # pt: Estes filtros valem para toda busca nova
 # tr: 이 필터는 모든 새 검색에 적용돼요
@@ -10889,6 +10901,10 @@ t-689321f7 = Soulseek에 쓸 수 있는 포트가 없어요: { $erro }
 # tr: 사용자 이름
 t-a7c25718 = 사용자 이름
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: 잘못된 이름: 문자와 숫자만 사용, 최대 30자
+t-c75569e9 = 잘못된 이름: 문자와 숫자만 사용, 최대 30자
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: {nome}을(를) 다운로드할 수 없어요: {motivo}
 t-9dac836c = { $nome }을(를) 다운로드할 수 없어요: { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = 사용자 이름은 30자 이내, 앞뒤 공백 없이 입력하세
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: 항상 검색할 항목 (예: miles davis kind of blue)
 t-6d21d0a7 = 항상 검색할 항목 (예: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: 서버가 입력을 받았지만 계정을 확인하지 못했습니다. 검색 결과가 비어 있을 수 있습니다.
+t-ff18263a = 서버가 입력을 받았지만 계정을 확인하지 못했습니다. 검색 결과가 비어 있을 수 있습니다.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: 서버가 계정 {usuario}을(를) 확인하지 못했습니다: 로그아웃 후 다시 로그인하거나 다른 이름을 선택하세요
+t-1d5b146e = 서버가 계정 { $usuario }을(를) 확인하지 못했습니다: 로그아웃 후 다시 로그인하거나 다른 이름을 선택하세요
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: 서버가 응답하지 않습니다: {segundos}초 후 다시 시도합니다
+t-ad2812df = 서버가 응답하지 않습니다: { $segundos }초 후 다시 시도합니다
 
 # pt: Pasta baixada
 # tr: 폴더 다운로드됨
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\예시 밴드\예시 앨범\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: 잘못된 사용자 이름
-t-7e7fc37b = 잘못된 사용자 이름
-
 # pt: resultado novo
 # tr: 새 결과
 t-e42bb1aa = 새 결과
@@ -11064,10 +11088,6 @@ t-e42bb1aa = 새 결과
 # pt: resultados novos
 # tr: 새 결과
 t-fd576a6a = 새 결과
-
-# pt: senha errada
-# tr: 잘못된 비밀번호
-t-99c676e3 = 잘못된 비밀번호
 
 # pt: servidor cheio
 # tr: 서버가 가득 참
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome }: 대기열 { $a0 }
 # pt: {quanto} para “{termo}”
 # tr: “{termo}” {quanto}
 t-33cf890b = “{ $termo }” { $quanto }
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · 네트워크에서 계정 활성 상태 ✓
+t-3ec99abc = { $usuario } · 네트워크에서 계정 활성 상태 ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: FLAC으로 변환한 손실 파일입니다

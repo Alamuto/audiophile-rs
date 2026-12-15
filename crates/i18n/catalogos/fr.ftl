@@ -8741,6 +8741,10 @@ t-8d6eb2de = Les terminés disparaissent tout seuls
 # tr: Connecté
 t-09fa5f7d = Connecté
 
+# pt: Conectado como {usuario}
+# tr: Connecté en tant que {usuario}
+t-a6fa3047 = Connecté en tant que { $usuario }
+
 # pt: Conectado · privilegiado
 # tr: Connecté · privilégié
 t-9f045b3f = Connecté · privilégié
@@ -10773,10 +10777,6 @@ t-24e79194 = Terminé · { $a0 } · moyenne { $a1 }
 # tr: Connecté à Soulseek en tant que {usuario}
 t-556dff8e = Connecté à Soulseek en tant que { $usuario }
 
-# pt: Conectado como {usuario}
-# tr: Connecté en tant que {usuario}
-t-a6fa3047 = Connecté en tant que { $usuario }
-
 # pt: Conectando…
 # tr: Connexion…
 t-c432606d = Connexion…
@@ -10784,6 +10784,14 @@ t-c432606d = Connexion…
 # pt: Conecte ao Soulseek para buscar.
 # tr: Connectez-vous à Soulseek pour rechercher.
 t-73b4d741 = Connectez-vous à Soulseek pour rechercher.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Vérification du compte {usuario}…
+t-b1fc4f48 = Vérification du compte { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Compte actif sur le réseau ✓
+t-737f1167 = Compte actif sur le réseau ✓
 
 # pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
 # tr: Coupure à {a0} : peut provenir d'un MP3 ou d'un AAC
@@ -10820,6 +10828,10 @@ t-54073c91 = Envois
 # pt: Escreva o nome do usuário no campo ao lado.
 # tr: Saisissez le nom d'utilisateur dans le champ à côté.
 t-37bdea2f = Saisissez le nom d'utilisateur dans le champ à côté.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Ce nom est déjà pris : choisissez-en un autre, ou saisissez le mot de passe de ce compte
+t-ff934879 = Ce nom est déjà pris : choisissez-en un autre, ou saisissez le mot de passe de ce compte
 
 # pt: Estes filtros valem para toda busca nova
 # tr: Ces filtres s'appliquent à chaque nouvelle recherche
@@ -10889,6 +10901,10 @@ t-689321f7 = Aucun port libre pour Soulseek : { $erro }
 # tr: Nom d'utilisateur
 t-a7c25718 = Nom d'utilisateur
 
+# pt: Nome inválido: só letras e números, até 30
+# tr: Nom invalide : lettres et chiffres uniquement, 30 caractères maximum
+t-c75569e9 = Nom invalide : lettres et chiffres uniquement, 30 caractères maximum
+
 # pt: Não deu para baixar {nome}: {motivo}
 # tr: Impossible de télécharger {nome} : {motivo}
 t-9dac836c = Impossible de télécharger { $nome } : { $motivo }
@@ -10916,6 +10932,18 @@ t-444024d0 = Le nom d'utilisateur fait jusqu'à 30 caractères, sans espace aux 
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Ce qu'il faut toujours rechercher (ex. : miles davis kind of blue)
 t-6d21d0a7 = Ce qu'il faut toujours rechercher (ex. : miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Le serveur a accepté la saisie, mais n'a pas confirmé le compte : les recherches peuvent revenir vides.
+t-ff18263a = Le serveur a accepté la saisie, mais n'a pas confirmé le compte : les recherches peuvent revenir vides.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Le serveur n'a pas confirmé le compte {usuario} : déconnectez-vous puis reconnectez-vous, ou choisissez un autre nom
+t-1d5b146e = Le serveur n'a pas confirmé le compte { $usuario } : déconnectez-vous puis reconnectez-vous, ou choisissez un autre nom
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Le serveur ne répond pas : nouvelle tentative dans {segundos} s
+t-ad2812df = Le serveur ne répond pas : nouvelle tentative dans { $segundos } s
 
 # pt: Pasta baixada
 # tr: Dossier téléchargé
@@ -11053,10 +11081,6 @@ t-eefbe684 = mp3\Groupe Exemple\Disque Exemple\{ $a0 }
 # tr: nara leão 1964
 t-bdb3d34d = nara leão 1964
 
-# pt: nome de usuário inválido
-# tr: nom d'utilisateur invalide
-t-7e7fc37b = nom d'utilisateur invalide
-
 # pt: resultado novo
 # tr: nouveau résultat
 t-e42bb1aa = nouveau résultat
@@ -11064,10 +11088,6 @@ t-e42bb1aa = nouveau résultat
 # pt: resultados novos
 # tr: nouveaux résultats
 t-fd576a6a = nouveaux résultats
-
-# pt: senha errada
-# tr: mot de passe incorrect
-t-99c676e3 = mot de passe incorrect
 
 # pt: servidor cheio
 # tr: serveur plein
@@ -11120,6 +11140,10 @@ t-4a118f0a = { $nome } : { $a0 } en file
 # pt: {quanto} para “{termo}”
 # tr: {quanto} pour « {termo} »
 t-33cf890b = { $quanto } pour « { $termo } »
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Compte actif sur le réseau ✓
+t-3ec99abc = { $usuario } · Compte actif sur le réseau ✓
 
 # pt: É um arquivo com perdas convertido para FLAC
 # tr: C'est un fichier avec perte converti en FLAC
