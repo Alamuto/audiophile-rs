@@ -1,7 +1,6 @@
 # Lista de afazeres (ordem de implementação)
 
-Planejado em 14/12/2026. O item 1 e a parte do PC do item 2 estão implementados (18/12, na 1.0.10, ainda não publicada; ver
-`docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
+Planejado em 14/12/2026. Os itens 1 e 2 saíram na 1.0.10, publicada em 19/12 (ver `docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
 nova de usar o app; depois cada item vem antes dos que dependem dele (o tutorial explica a conta do Soulseek e a
 importação do Spotify, então vem depois dos dois).
 

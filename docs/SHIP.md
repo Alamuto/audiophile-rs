@@ -421,9 +421,11 @@ CI verde (ubuntu, windows, android). Downloads reconferidos: zip `db39cab6…986
 A troca relay → direto ainda não foi vista num celular de verdade: o log do PC agora mostra os caminhos de cada
 conexão.
 
-### 1.0.10 pronta, não publicada (18/12)
+### 1.0.10 publicada (19/12)
 
-Notas em `docs/NOTAS-1.0.10.md`. Falta o sim do usuário para publicar.
+Notas em `docs/NOTAS-1.0.10.md`. CI verde (ubuntu, windows, android). Downloads reconferidos: zip `0980b9f0…3520`
+(assinatura confere, `--version` 1.0.10, sem caminhos locais), apk `f63138fc…f64a`, certificado `5132e8c5…89e5`,
+versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
 
 - **Celular sem conexão desde 14/12: causa não provada.** O log do PC tem 481 "authentication failed" (17 e 18/12): o
   primeiro pacote QUIC não abre, antes de saber quem chama. Pode nem ser o celular. Sondas contra o app em uso
