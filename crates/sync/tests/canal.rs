@@ -299,6 +299,23 @@ async fn fila_do_aparelho_sai_quando_o_canal_volta() {
     c.fim().await;
 }
 
+/// O endereço local do PC em IPv4 é um só, o do soquete IPv4, e atende. A porta do soquete IPv6 saía como
+/// `127.0.0.1` também, e quem discava só ela não achava o PC nunca.
+#[tokio::test]
+async fn endereco_local_do_pc_atende() {
+    let c = cena("endereco").await;
+    let pc = c.pc.endereco();
+    let v4: Vec<_> = pc.ip_addrs().filter(|a| a.ip().is_loopback() && a.is_ipv4()).collect();
+    assert_eq!(v4.len(), 1, "{pc:?}");
+    let so_ele = sync::EndpointAddr::new(pc.id).with_ip_addr(*v4[0]);
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, so_ele, None)
+        .await
+        .unwrap();
+    ap.parear(&c.pc.convite(), "celular", "celular").await.unwrap();
+    ap.fechar().await;
+    c.fim().await;
+}
+
 /// O PC some por várias tentativas (o ponto do aparelho é refeito no meio) e volta: conecta sozinho, com a
 /// mesma identidade.
 #[tokio::test]

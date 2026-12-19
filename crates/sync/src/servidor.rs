@@ -105,7 +105,8 @@ struct Nucleo {
 /// mesma rede ficava no relay o dia todo (14/12). Com estes, o celular disca direto.
 fn enderecos_diretos(ep: &iroh::Endpoint) -> Vec<String> {
     let mut v: Vec<std::net::SocketAddr> = ep.addr().ip_addrs().copied().collect();
-    let porta = ep.bound_sockets().first().map(|s| s.port());
+    // a do IPv4: `local_ips` dá IPv4, e o iroh abre outro soquete, com outra porta, para o IPv6
+    let porta = ep.bound_sockets().iter().find(|s| s.is_ipv4()).map(|s| s.port());
     if let Some(p) = porta {
         // as interfaces locais com a porta do iroh (o addr() pode ainda não ter as da rede local)
         if let Ok(ifs) = local_ips() {
@@ -613,15 +614,16 @@ impl Servidor {
         self.router.endpoint().id().to_string()
     }
 
-    /// O endereço completo agora (chave + IPs + relay), para testes locais.
+    /// O endereço completo agora (chave + IPs + relay), para testes locais. O iroh abre um soquete IPv4 e
+    /// outro IPv6, cada um com a sua porta: a do IPv6 só atende em `::1`, não em `127.0.0.1`.
     pub fn endereco(&self) -> iroh::EndpointAddr {
         let ep = self.router.endpoint();
         let mut a = ep.addr();
         for s in ep.bound_sockets() {
-            let ip = if s.ip().is_unspecified() {
-                std::net::SocketAddr::new(std::net::Ipv4Addr::LOCALHOST.into(), s.port())
-            } else {
-                s
+            let ip = match s.ip() {
+                i if !i.is_unspecified() => s,
+                std::net::IpAddr::V4(_) => (std::net::Ipv4Addr::LOCALHOST, s.port()).into(),
+                std::net::IpAddr::V6(_) => (std::net::Ipv6Addr::LOCALHOST, s.port()).into(),
             };
             a = a.with_ip_addr(ip);
         }

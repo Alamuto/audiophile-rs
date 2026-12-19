@@ -497,3 +497,18 @@ uma, com limite de espaço. O diálogo "Mudar" do PC edita a mesma escolha.
   branco; agora usam `Cores.peca`.
 
 **Feedback no PC:** o destaque de "O que é?" e "Onde aconteceu?" acompanha a opção escolhida na hora.
+
+**Testes de reconexão do canal no Linux (19/12): porta errada, não reconexão.** `ponto_refeito_…` falhava em 8 de 12 e
+`celular_guarda_o_pc_…` em 7 de 16 no Docker. O iroh abre um soquete IPv4 e outro IPv6, cada um com a sua porta, e
+`Servidor::endereco()` escrevia as duas como `127.0.0.1`. Os testes usam a menor: quando era a do IPv6, discavam uma
+porta em que o PC não atende em IPv4.
+
+- **Prova.** Com o `tracing` do iroh dos dois lados, na falha o PC não recebeu pacote nenhum depois da troca de
+  endereço. Com o prazo de 30 s também falhou (1 de 2), pelo mesmo motivo: não era prazo curto, ponto refeito nem
+  estado velho do mesmo aparelho.
+- **Correção.** A porta do IPv6 sai como `::1`, e o `eu` procura a porta do IPv4 pelo tipo do soquete, não pela ordem.
+  Depois: 0 falhas em 40 do teste e 0 em 20 do arquivo `canal`, no mesmo Docker. Teste novo: `endereco_local_do_pc_atende`.
+- **Quem usa o app não era atingido por isto.** O celular recebe os endereços pelo `eu`, sem os de `127.0.0.1`, e o
+  iroh 1.6 lista o soquete IPv4 primeiro.
+- **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
+  chegava nenhum. A causa daquele caso continua não provada.
