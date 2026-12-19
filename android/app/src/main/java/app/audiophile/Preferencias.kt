@@ -168,6 +168,15 @@ class Preferencias(ctx: Context) {
     /** 1.0.1: discos pedidos inteiros ao PC (chave_album): vêm mesmo que o aparelho já tenha parte deles. */
     var albunsInteiros by lista("albuns_inteiros", emptyList())
 
+    // ── a escolha do que vem do PC (Escolha.kt): a última que o PC disse, e o rascunho ainda não aplicado ──
+    var escolhaNoPc by bool("escolha_no_pc", false)
+    var escolhaDoPc by texto("escolha_do_pc", "")
+    var escolhaBase by texto("escolha_base", "")
+    var escolhaRascunho by texto("escolha_rascunho", "")
+
+    /** "ESCOLHA N": a pessoa viu que saem até N arquivos com esta escolha e confirmou. */
+    var saidaConfirmada by texto("saida_confirmada", "")
+
     // ── 1.0.1: atualizador ──
     var atualizarAoAbrir by bool("atualizar_ao_abrir", true)
     var atualizacaoUltimaProcura by longo("atualizacao_ultima", 0L)

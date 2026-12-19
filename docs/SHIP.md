@@ -459,3 +459,41 @@ versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
   e não lia as placas de rede (a trilha mostrou o pânico na primeira abertura). Registrado em `Contexto.registrar`,
   antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
 - **Novidades** saiu do celular.
+
+### Depois da 1.0.10 (em main, sem versão)
+
+**O celular escolhe o que recebe do PC (19/12).** Em "Você" → PC → "O que recebo do PC". As opções se somam: Tudo,
+músicas mais tocadas, álbuns mais tocados, curtidas, o que eu pedi daqui, playlists, artistas, álbuns e músicas uma a
+uma, com limite de espaço. O diálogo "Mudar" do PC edita a mesma escolha.
+
+- **Onde mora.** Uma escolha por aparelho, no banco do PC (`aparelhos.selecao`, `sync::selecao::Selecao`). O celular
+  guarda só a última que viu e o rascunho. JSON antigo continua valendo: campo novo ausente = desligado.
+- **Nada mudou de sentido.** `mais_tocadas` continua sendo N **álbuns** e `playlists` continua sendo os álbuns
+  inteiros. As novidades têm campo próprio: `mais_musicas` (N **músicas**), `playlists_musicas`, `musicas`, `curtidas`
+  e `pedidos`.
+- **Prioridade com limite:** músicas uma a uma → o resto escolhido à mão → mais tocadas → Tudo. Com Tudo ligado e sem
+  limite, o resto não muda nada, e a tela diz isso.
+- **Álbum parcial.** Vão os áudios escolhidos, a letra e a capa, sem o `.m3u` do álbum. O celular não o conta como
+  álbum completo (`chave` vazia, `chave_parcial`).
+- **Só a pasta Prontos.** O que ainda não foi convertido não aparece para escolher; a tela diz quantas músicas são.
+- **Prévia antes de aplicar:** quantas ficam, quanto baixa e quais saem. A lista do que sai volta ao PC junto com a
+  escolha; se ela mudou nesse meio-tempo, nada é aplicado e a conta aparece de novo. Enquanto a folha está aberta, o
+  recebimento espera. `MAX_REMOVER` (200) continua valendo: passar dele só com a confirmação daquela escolha
+  (`Remocao::DaEscolha`). Escolha que não leva nada não apaga nada, e arquivo que não veio do PC não é tocado.
+- **Os dois lados mudaram.** Quem grava manda a escolha de onde partiu (`base`). Se não é mais a do PC, as duas são
+  juntadas em três vias e a pessoa confere de novo.
+- **No meio de um recebimento**, a rodada para em até 250 ms, guarda o que chegou e recomeça com a lista nova.
+- **Sem o PC**, a tela mostra a última escolha conhecida e guarda o rascunho, que só vale depois de conferido com o PC.
+  **PC antigo:** aviso para atualizar, e continua chegando o que está escolhido lá.
+- **Catálogo.** O PC manda a lista em páginas, com versão; o celular guarda e só pede de novo quando ela muda. As capas
+  vêm em lotes de 48 e não são pedidas pelo relay.
+- **Testado** com perfil de teste e emulador (Android 15, APK de lançamento) e uma biblioteca fictícia de 5.200
+  músicas: listas e busca, prévia, 4.991 saídas confirmadas com 441 arquivos de outras pastas intactos, troca no meio
+  (sem arquivo parcial sobrando), conflito, sem o PC, PC 1.0.9, claro, escuro e fonte grande. Falta um celular de
+  verdade e a rede pelo relay.
+- **Continua como era:** todas as playlists da pasta Prontos vão para o celular, então uma que não tenha música
+  escolhida aparece com 0 faixas.
+- **Tema claro do celular:** pílulas, interruptores desligados e trilhos de progresso eram brancos sobre o cartão
+  branco; agora usam `Cores.peca`.
+
+**Feedback no PC:** o destaque de "O que é?" e "Onde aconteceu?" acompanha a opção escolhida na hora.

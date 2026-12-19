@@ -32,6 +32,14 @@ t-0df84d4a = 此版本沒有 SHA-256
 # tr: 沒有連線
 t-c3c74428 = 沒有連線
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: 電腦上的收藏庫正在變化，請稍後再試。
+t-a4b09184 = 電腦上的收藏庫正在變化，請稍後再試。
+
+# pt: O PC não respondeu
+# tr: 電腦沒有回應
+t-6609c6df = 電腦沒有回應
+
 # pt: Não deu: {message}
 # tr: 失敗了：{message}
 t-bc1a1d3f = 失敗了：{ $message }
@@ -199,10 +207,6 @@ t-c749f471 = 尚未配對任何電腦
 # pt: Não deu para parear
 # tr: 無法配對
 t-48d330c9 = 無法配對
-
-# pt: O PC não respondeu
-# tr: 電腦沒有回應
-t-6609c6df = 電腦沒有回應
 
 # pt: O PC tirou o acesso
 # tr: 電腦已撤銷存取權限
@@ -1460,6 +1464,362 @@ t-e013fe96 = 你的佇列
 # tr: 已同步 · {origem}
 t-b7fb14c6 = 已同步 · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: 電腦上的選擇也變了。我已合併兩者：套用前請先檢查。
+t-8d071858 = 電腦上的選擇也變了。我已合併兩者：套用前請先檢查。
+
+# pt: A lista do PC ainda não veio
+# tr: 電腦上的清單還沒收到
+t-0e272078 = 電腦上的清單還沒收到
+
+# pt: A lista do PC não veio: {motivo}
+# tr: 沒收到電腦上的清單：{motivo}
+t-7254f2ed = 沒收到電腦上的清單：{ $motivo }
+
+# pt: Aplicando…
+# tr: 正在套用…
+t-709ad462 = 正在套用…
+
+# pt: Aplicar
+# tr: 套用
+t-9d5e19e3 = 套用
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: 他們的歌曲，以及之後加入的歌曲
+t-c044091b = 他們的歌曲，以及之後加入的歌曲
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: 各選項相加：任一選項中的內容都會到達。
+t-ddec7abb = 各選項相加：任一選項中的內容都會到達。
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: 你喜歡的歌曲，在電腦上或這裡
+t-1009b6ed = 你喜歡的歌曲，在電腦上或這裡
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: 電腦上準備好的 {n} 首歌曲，以及之後到達的歌曲
+t-7d22fc4b = 電腦上準備好的 { $n } 首歌曲，以及之後到達的歌曲
+
+# pt: Buscar artista
+# tr: 搜尋藝人
+t-c50fec73 = 搜尋藝人
+
+# pt: Buscar música, artista ou álbum
+# tr: 搜尋歌曲、藝人或專輯
+t-84dff437 = 搜尋歌曲、藝人或專輯
+
+# pt: Buscar playlist
+# tr: 搜尋播放清單
+t-70212db1 = 搜尋播放清單
+
+# pt: Buscar álbum ou artista
+# tr: 搜尋專輯或藝人
+t-0a8322d3 = 搜尋專輯或藝人
+
+# pt: Busque e marque as que quiser
+# tr: 搜尋並勾選你想要的內容
+t-05df33b4 = 搜尋並勾選你想要的內容
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: 開啟「全部」且沒有空間限制時，全部內容都會到達。下方選項只有在你設定限制時才生效。
+t-fc492529 = 開啟「全部」且沒有空間限制時，全部內容都會到達。下方選項只有在你設定限制時才生效。
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: 開啟「全部」時，下方選項會顯示在你設定的空間裡先放入哪些內容。
+t-53fc4456 = 開啟「全部」時，下方選項會顯示在你設定的空間裡先放入哪些內容。
+
+# pt: Conferir a escolha
+# tr: 檢查選擇
+t-c32970f5 = 檢查選擇
+
+# pt: Conferir e aplicar
+# tr: 檢查並套用
+t-4726202c = 檢查並套用
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: 請檢查拼寫或更換篩選條件。
+t-5f26ab61 = 請檢查拼寫或更換篩選條件。
+
+# pt: Descartar
+# tr: 放棄
+t-98568a5a = 放棄
+
+# pt: Desmarcar todos
+# tr: 全部取消勾選
+t-1a62c54c = 全部取消勾選
+
+# pt: Desmarcar {x}
+# tr: 取消勾選 {x}
+t-b4d3d0bb = 取消勾選 { $x }
+
+# pt: E o que entrar nele depois
+# tr: 以及之後加入其中的內容
+t-71c76592 = 以及之後加入其中的內容
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: 手機第一次找到電腦時會讀取。之後會保存下來，即使沒有電腦也能選擇。
+t-41cf2b0a = 手機第一次找到電腦時會讀取。之後會保存下來，即使沒有電腦也能選擇。
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: 先放入逐首歌曲，然後是手動選擇的其餘內容、播放最多的歌曲，最後是剩下的內容。
+t-da36909c = 先放入逐首歌曲，然後是手動選擇的其餘內容、播放最多的歌曲，最後是剩下的內容。
+
+# pt: Escolha aplicada
+# tr: 已套用選擇
+t-e7579347 = 已套用選擇
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: 選擇已儲存到電腦。開啟「從電腦接收音樂」後才會到達。
+t-c21a2a8d = 選擇已儲存到電腦。開啟「從電腦接收音樂」後才會到達。
+
+# pt: Escolher as músicas
+# tr: 選擇歌曲
+t-6e23498f = 選擇歌曲
+
+# pt: Escolhidas que não estão mais no PC
+# tr: 已選取但電腦上已不存在的內容
+t-cc3dbadb = 已選取但電腦上已不存在的內容
+
+# pt: Esconder a lista
+# tr: 隱藏清單
+t-26b23212 = 隱藏清單
+
+# pt: Este álbum não está mais na lista do PC
+# tr: 這張專輯已不在電腦清單中
+t-7e17b9ad = 這張專輯已不在電腦清單中
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: 缺少 {a}。請設定空間限制或減少選擇。
+t-05dbc78f = 缺少 { $a }。請設定空間限制或減少選擇。
+
+# pt: Fazendo a conta no PC…
+# tr: 正在電腦上計算…
+t-4c60560c = 正在電腦上計算…
+
+# pt: Fora do limite de espaço
+# tr: 超出空間限制
+t-da58a5e7 = 超出空間限制
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: 已儲存在這裡。檢查和套用需要電腦。
+t-d489c8e7 = 已儲存在這裡。檢查和套用需要電腦。
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: 有尚未套用的變更
+t-8d11bf78 = 有尚未套用的變更
+
+# pt: Inteiros
+# tr: 整張
+t-587f3090 = 整張
+
+# pt: Já vem com o artista
+# tr: 已包含藝人
+t-9f4926cb = 已包含藝人
+
+# pt: Já vem com o álbum
+# tr: 已包含專輯
+t-51575583 = 已包含專輯
+
+# pt: Lendo a lista do PC…
+# tr: 正在讀取電腦上的清單…
+t-63d11491 = 正在讀取電腦上的清單…
+
+# pt: Lendo a lista do PC… {n}
+# tr: 正在讀取電腦上的清單… {n}
+t-4b12923d = 正在讀取電腦上的清單… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: 整張專輯都要
+t-c715016e = 整張專輯都要
+
+# pt: Ligar agora
+# tr: 立即開啟
+t-3b0dafbc = 立即開啟
+
+# pt: Limite de espaço no celular
+# tr: 手機空間限制
+t-47b7ba59 = 手機空間限制
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: 清理已開啟：電腦上，經「全部」進入且 {n} 個月未播放的內容會從這裡移出。
+t-318a6590 = 清理已開啟：電腦上，經「全部」進入且 { $n } 個月未播放的內容會從這裡移出。
+
+# pt: Mais tocadas
+# tr: 播放最多
+t-cd4950e0 = 播放最多
+
+# pt: Marcados ({n})
+# tr: 已勾選 ({n})
+t-847b7e88 = 已勾選 ({ $n })
+
+# pt: Marcar todos
+# tr: 全部勾選
+t-1e1c83ae = 全部勾選
+
+# pt: Marcar {x}
+# tr: 勾選 {x}
+t-d0b1dffd = 勾選 { $x }
+
+# pt: Músicas mais tocadas
+# tr: 播放最多的歌曲
+t-f9df7cbb = 播放最多的歌曲
+
+# pt: Músicas uma a uma
+# tr: 逐首歌曲
+t-fa5e5065 = 逐首歌曲
+
+# pt: Nada escolhido
+# tr: 未選擇任何內容
+t-76f4f7f7 = 未選擇任何內容
+
+# pt: Nada marcado ainda
+# tr: 尚未勾選任何內容
+t-c8019c11 = 尚未勾選任何內容
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: 不會有新內容到達，手機上已有的內容保持不變。
+t-483c1124 = 不會有新內容到達，手機上已有的內容保持不變。
+
+# pt: Nada: já está tudo aqui
+# tr: 沒有：已全部在這裡
+t-f8339cdb = 沒有：已全部在這裡
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: 在電腦和這支手機上。清單會根據你的收聽自動變化。
+t-3945aecd = 在電腦和這支手機上。清單會根據你的收聽自動變化。
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: 在電腦上它們會保留，你重新選擇時會再次到達。不是來自電腦的內容不會被更動。
+t-1c550db8 = 在電腦上它們會保留，你重新選擇時會再次到達。不是來自電腦的內容不會被更動。
+
+# pt: No celular, no fim
+# tr: 完成後手機上有
+t-47af7d6b = 完成後手機上有
+
+# pt: Não cabe no celular
+# tr: 放不進手機
+t-4fccb17e = 放不進手機
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: 電腦上的 Audiophile 還不能接收這裡的選擇。請更新電腦上的程式。在此期間，電腦上「裝置」中選擇的內容仍會繼續到達。
+t-523a3812 = 電腦上的 Audiophile 還不能接收這裡的選擇。請更新電腦上的程式。在此期間，電腦上「裝置」中選擇的內容仍會繼續到達。
+
+# pt: O que eu pedi daqui
+# tr: 我從這裡請求的內容
+t-f6e81d3d = 我從這裡請求的內容
+
+# pt: O que recebo do PC
+# tr: 我從電腦接收的內容
+t-b4a3fe99 = 我從電腦接收的內容
+
+# pt: O álbum inteiro
+# tr: 整張專輯
+t-9185d8b6 = 整張專輯
+
+# pt: O álbum vem inteiro.
+# tr: 整張專輯會到達。
+t-ae28ac9c = 整張專輯會到達。
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: 在這支手機上提出的請求會在準備好後立即到達
+t-2d0f7b86 = 在這支手機上提出的請求會在準備好後立即到達
+
+# pt: Outro número
+# tr: 其他數字
+t-0c0aba1e = 其他數字
+
+# pt: Para baixar
+# tr: 待下載
+t-33619016 = 待下載
+
+# pt: Quantas músicas mais tocadas?
+# tr: 要多少首播放最多的歌曲？
+t-dd2e1a95 = 要多少首播放最多的歌曲？
+
+# pt: Quantos álbuns mais tocados?
+# tr: 要多少張播放最多的專輯？
+t-19cf9528 = 要多少張播放最多的專輯？
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: 這支手機上的「從電腦接收音樂」已關閉。
+t-56ed624f = 這支手機上的「從電腦接收音樂」已關閉。
+
+# pt: Saem do celular
+# tr: 將從手機移出
+t-a8b698b6 = 將從手機移出
+
+# pt: Sai do celular
+# tr: 將從手機移出
+t-e5f888b3 = 將從手機移出
+
+# pt: Sem limite
+# tr: 無限制
+t-98fe173a = 無限制
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: 目前沒有電腦。你做的變更會保存在這裡，電腦恢復後再檢查和套用。
+t-f298707b = 目前沒有電腦。你做的變更會保存在這裡，電腦恢復後再檢查和套用。
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: 只能接收電腦「準備好」資料夾中的內容。那邊資料庫裡的 {n} 項還不在該資料夾中，這裡不會顯示。
+t-ef5defcf = 只能接收電腦「準備好」資料夾中的內容。那邊資料庫裡的 { $n } 項還不在該資料夾中，這裡不會顯示。
+
+# pt: Tirar {n} e aplicar
+# tr: 移除 {n} 並套用
+t-dca8c588 = 移除 { $n } 並套用
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: 電腦上準備好的所有歌曲，以及之後到達的歌曲
+t-8292acf6 = 電腦上準備好的所有歌曲，以及之後到達的歌曲
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: 所有專輯，以及之後到達的專輯
+t-80afaa86 = 所有專輯，以及之後到達的專輯
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: 點按「全部」的列即可勾選。
+t-3d0e194f = 點按「全部」的列即可勾選。
+
+# pt: Tudo o que está pronto no PC
+# tr: 電腦上準備好的全部內容
+t-12cba937 = 電腦上準備好的全部內容
+
+# pt: Usar
+# tr: 使用
+t-e89bbd4e = 使用
+
+# pt: Ver as músicas de {x}
+# tr: 查看 {x} 的歌曲
+t-4728dd2e = 查看 { $x } 的歌曲
+
+# pt: Ver quais
+# tr: 查看是哪些
+t-9025b8e7 = 查看是哪些
+
+# pt: Volte e escolha outro.
+# tr: 返回並選擇其他內容。
+t-a2db786e = 返回並選擇其他內容。
+
+# pt: e mais {n}
+# tr: 還有 {n} 個
+t-c82df446 = 還有 { $n } 個
+
+# pt: {n} para baixar
+# tr: {n} 待下載
+t-d220c912 = { $n } 待下載
+
+# pt: {n} para escolher
+# tr: {n} 待選擇
+t-d96e794c = { $n } 待選擇
+
+# pt: {n} saem
+# tr: {n} 將移出
+t-ad1a4ddf = { $n } 將移出
+
+# pt: Álbuns mais tocados
+# tr: 播放最多的專輯
+t-7453233c = 播放最多的專輯
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: 隨機代碼，讓我能判斷兩份回報來自同一個地方，但不知道是誰的。點一下即可更換。
 t-5adb278c = 隨機代碼，讓我能判斷兩份回報來自同一個地方，但不知道是誰的。點一下即可更換。
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = 電腦已撤銷這支手機的存取權限。請忘記該電腦並�
 # tr: 手機將停止請求與同步。已送達的音樂會保留。
 t-40d983ac = 手機將停止請求與同步。已送達的音樂會保留。
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: 你在電腦上選的專輯會自動送達
-t-b9f22cc2 = 你在電腦上選的專輯會自動送達
+# pt: O que você escolher chega sozinho
+# tr: 你選擇的內容會自動到達
+t-8065b58b = 你選擇的內容會自動到達
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 或用系統相機點選 QR 碼的連結：App 開啟後會直接開始配對。
@@ -1632,6 +1992,10 @@ t-05a79849 = 僅限 Wi-Fi
 # tr: 目前只能透過中繼（較慢，約 0.1 MB/s）：同步會等待直接連線。「立即同步」仍會執行。
 t-8e336fa9 = 目前只能透過中繼（較慢，約 0.1 MB/s）：同步會等待直接連線。「立即同步」仍會執行。
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: 只移出來自電腦、且已不在選擇中的內容。電腦上不會有任何變化。手機上原有的內容保留。
+t-07765419 = 只移出來自電腦、且已不在選擇中的內容。電腦上不會有任何變化。手機上原有的內容保留。
+
 # pt: Só sem perdas
 # tr: 僅限無損
 t-777900bc = 僅限無損
@@ -1639,6 +2003,10 @@ t-777900bc = 僅限無損
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: 稍後會自動重試。
 t-c6c17d6d = 稍後會自動重試。
+
+# pt: Tirar {n} do celular?
+# tr: 從手機移除 {n} 項？
+t-cfca2313 = 從手機移除 { $n } 項？
 
 # pt: Tocando no PC
 # tr: 正在電腦上播放
@@ -1651,10 +2019,6 @@ t-e1e4c340 = 個新檔案
 # pt: arquivos novos
 # tr: 個新檔案
 t-86dce790 = 個新檔案
-
-# pt: e mais {n}
-# tr: 還有 {n} 個
-t-c82df446 = 還有 { $n } 個
 
 # pt: erro
 # tr: 個錯誤
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } 個請求等待電腦恢復連線
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: 佇列中有 {naFila} 個請求：{motivo}。會自動重試。
 t-b9254fb1 = 佇列中有 { $naFila } 個請求：{ $motivo }。會自動重試。
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} 項已不屬於選擇，將保留在手機上。
+t-530557ad = { $n } 項已不屬於選擇，將保留在手機上。
 
 # pt: Última sincronização: {novo}
 # tr: 上次同步：{novo}
@@ -2752,6 +3120,14 @@ t-a644312c = 啟動時將自動登入
 # tr: 尚未設定帳號；請在「Soulseek › 帳號」中登入
 t-dcf833a7 = 尚未設定帳號；請在「Soulseek › 帳號」中登入
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: 電腦上的收藏庫已變化；請重新開始清單
+t-8312cb6c = 電腦上的收藏庫已變化；請重新開始清單
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: 電腦上的選擇已變化；請重新檢查
+t-f040ef51 = 電腦上的選擇已變化；請重新檢查
+
 # pt: a esteira está desligada no PC
 # tr: 電腦上的流水線已關閉
 t-fa25152b = 電腦上的流水線已關閉
@@ -2812,9 +3188,17 @@ t-d8f6db27 = 不能這樣做
 # tr: 電腦沒有視窗：沒有可控制的
 t-5cc3a975 = 電腦沒有視窗：沒有可控制的
 
+# pt: o PC não achou a pasta de prontos
+# tr: 電腦找不到「準備好」資料夾
+t-fa89c988 = 電腦找不到「準備好」資料夾
+
 # pt: o PC não está conectado ao Soulseek
 # tr: 電腦未連線 Soulseek
 t-3691cb99 = 電腦未連線 Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: 將從手機移出的內容已變化；請重新檢查
+t-780c9aff = 將從手機移出的內容已變化；請重新檢查
 
 # pt: pedido não encontrado
 # tr: 找不到請求
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · 最多 { $a0 }
 # tr:  · 移除 {a0} 個月沒播放的項目
 t-48bbdc74 = {""} · 移除 { $a0 } 個月沒播放的項目
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: 你編輯時手機上的選擇發生了變化。我已合併兩者：請重新檢查並儲存。
+t-098b65cd = 你編輯時手機上的選擇發生了變化。我已合併兩者：請重新檢查並儲存。
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = 無法儲存：{ $e }
 # tr: 通道無法啟動：{e}
 t-4862fb5b = 通道無法啟動：{ $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: 剛剛從裝置移出的內容發生了變化。請重新儲存以檢查。
+t-bd5ae6d1 = 剛剛從裝置移出的內容發生了變化。請重新儲存以檢查。
+
 # pt: Para correr
 # tr: 跑步用
 t-bc4e0e38 = 跑步用
@@ -3080,13 +3472,33 @@ t-7e24d0ad = 位藝人
 # tr: 位藝人
 t-71f4cd7a = 位藝人
 
-# pt: as {a0} mais tocadas
-# tr: 播放次數最多的 {a0} 首
-t-0c0f81d1 = 播放次數最多的 { $a0 } 首
+# pt: as curtidas
+# tr: 喜歡的歌曲
+t-0c7b3b08 = 喜歡的歌曲
+
+# pt: as {a0} músicas mais tocadas
+# tr: 播放最多的 {a0} 首歌曲
+t-abfc5e84 = 播放最多的 { $a0 } 首歌曲
+
+# pt: música
+# tr: 首歌曲
+t-f702a791 = 首歌曲
+
+# pt: músicas
+# tr: 首歌曲
+t-bb2e48c6 = 首歌曲
 
 # pt: o aparelho
 # tr: 裝置
 t-ec723b58 = 裝置
+
+# pt: os pedidos do celular
+# tr: 手機發來的請求
+t-d7a2fd50 = 手機發來的請求
+
+# pt: os {a0} álbuns mais tocados
+# tr: 播放最多的 {a0} 張專輯
+t-4271e4eb = 播放最多的 { $a0 } 張專輯
 
 # pt: playlist
 # tr: 個播放清單
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = 瀏覽
 # tr: 12 個月
 t-e5e3db39 = 12 個月
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 個月
 t-b76c42c1 = 3 個月
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 個月
 t-b98e4012 = 6 個月
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: 藝人
@@ -5113,13 +5505,13 @@ t-03e9deba = 藝人
 # tr: 藝人優先
 t-ae3f303f = 藝人優先
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: 播放最多的藝人（及其專輯）
-t-eeb4adf0 = 播放最多的藝人（及其專輯）
-
 # pt: Ainda não conectou
 # tr: 尚未連線
 t-d0f67a4b = 尚未連線
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: 各選項相加，也可以在手機上更改。有限制時，先放入逐首歌曲，然後是手動選擇的其餘內容、播放最多的歌曲，最後是剩下的內容。
+t-ceb700c2 = 各選項相加，也可以在手機上更改。有限制時，先放入逐首歌曲，然後是手動選擇的其餘內容、播放最多的歌曲，最後是剩下的內容。
 
 # pt: Cancelar
 # tr: 取消
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = 取消
 # pt: Conectado agora · {c}
 # tr: 目前已連線 · {c}
 t-c2955ec1 = 目前已連線 · { $c }
+
+# pt: Conferindo…
+# tr: 正在檢查…
+t-cfc236ce = 正在檢查…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: 允許前請先確認名稱是你的裝置。允許後，它可以請求專輯、控制播放器並接收音樂；之後可以逐項撤銷。
@@ -5141,6 +5537,10 @@ t-d91b964d = 控制播放器
 # tr: 複製連結
 t-596718e9 = 複製連結
 
+# pt: Curtidas
+# tr: 喜歡
+t-ab5d87da = 喜歡
+
 # pt: Desligada
 # tr: 已關閉
 t-f16429f7 = 已關閉
@@ -5148,6 +5548,10 @@ t-f16429f7 = 已關閉
 # pt: Desligado
 # tr: 已關閉
 t-e7641a39 = 已關閉
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: 它們來自這台電腦，但不在新的選擇中。它們會保留在電腦上，如果你重新選擇，會再回到裝置。裝置上原有的內容不會被更動。
+t-b127e102 = 它們來自這台電腦，但不在新的選擇中。它們會保留在電腦上，如果你重新選擇，會再回到裝置。裝置上原有的內容不會被更動。
 
 # pt: Esquecer
 # tr: 忘記
@@ -5181,6 +5585,18 @@ t-465a42da = 開啟通道
 # tr: 變更
 t-a2b99f7e = 變更
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: 播放清單中的歌曲
+t-98066a0d = 播放清單中的歌曲
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: 播放最多的歌曲
+t-8485b9db = 播放最多的歌曲
+
+# pt: MÚSICAS UMA A UMA
+# tr: 逐首歌曲
+t-32312bc5 = 逐首歌曲
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: 沒有選擇任何項目：不會再有新內容傳到裝置（已在裝置上的會保留）。
 t-cbb18a0a = 沒有選擇任何項目：不會再有新內容傳到裝置（已在裝置上的會保留）。
@@ -5212,6 +5628,10 @@ t-ce83c8ff = 傳送內容
 # pt: O canal dos aparelhos está desligado
 # tr: 裝置通道已關閉
 t-04ee9f7e = 裝置通道已關閉
+
+# pt: O que foi pedido pelo celular
+# tr: 從手機請求的內容
+t-f54694c2 = 從手機請求的內容
 
 # pt: O que vai para {nome}
 # tr: 傳送給 {nome} 的內容
@@ -5269,21 +5689,29 @@ t-b42a4313 = 撤銷
 # tr: 沒有接收音樂的權限：不會有任何內容傳到此裝置。
 t-5cfbd926 = 沒有接收音樂的權限：不會有任何內容傳到此裝置。
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: 一律傳送整張專輯。有上限時，先傳手動挑選的，再傳播放最多的，最後是其餘的。
-t-1fc29a33 = 一律傳送整張專輯。有上限時，先傳手動挑選的，再傳播放最多的，最後是其餘的。
+# pt: TAMBÉM
+# tr: 同時
+t-661e7f88 = 同時
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: 移除裝置上透過「全部」傳來、且在這段期間內未播放的內容。手動挑選的會保留。
 t-1b498dec = 移除裝置上透過「全部」傳來、且在這段期間內未播放的內容。手動挑選的會保留。
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: 「完成」資料夾中的所有內容（opus 與 m3u），就像 Syncthing 以前做的一樣。
-t-3c690ba7 = 「完成」資料夾中的所有內容（opus 與 m3u），就像 Syncthing 以前做的一樣。
+# pt: Tirar {a0} e salvar
+# tr: 移除 {a0} 並儲存
+t-7e8f29b6 = 移除 { $a0 } 並儲存
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: 「準備好」資料夾中的全部內容。下方勾選的內容只有在有空間限制時才會先放入。
+t-cf13456a = 「準備好」資料夾中的全部內容。下方勾選的內容只有在有空間限制時才會先放入。
 
 # pt: Visto {a0}
 # tr: 上次看到 {a0}
 t-9baf927f = 上次看到 { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: 將從 {nome} 移出：{a0}
+t-dbc39e1c = 將從 { $nome } 移出：{ $a0 }
 
 # pt: aparelho permitido
 # tr: 已允許裝置
@@ -5309,6 +5737,10 @@ t-3e2546dd = 線上
 # tr: 線上
 t-82ae43ea = 線上
 
+# pt: e mais {a0}
+# tr: 以及另外 {a0}
+t-7abbef95 = 以及另外 { $a0 }
+
 # pt: vale mais {a0} min
 # tr: 還有 {a0} 分鐘有效
 t-ca2d0456 = 還有 { $a0 } 分鐘有效
@@ -5316,6 +5748,10 @@ t-ca2d0456 = 還有 { $a0 } 分鐘有效
 # pt: vale menos de 1 min
 # tr: 有效時間不到 1 分鐘
 t-ee96b5b3 = 有效時間不到 1 分鐘
+
+# pt: {a0} de {a1} no aparelho
+# tr: 裝置上的 {a0}／{a1}
+t-929615f6 = 裝置上的 { $a0 }／{ $a1 }
 
 # pt: {a0} não couberam no limite
 # tr: {a0} 超出上限而未納入
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } 已在清理時移除
 # tr: {pendentes} 項等你處理
 t-32bbccef = { $pendentes } 項等你處理
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: 播放清單中的專輯
-t-58590746 = 播放清單中的專輯
+# pt: ÁLBUNS
+# tr: 專輯
+t-f59852e1 = 專輯
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: 播放清單中的整張專輯
+t-a766c725 = 播放清單中的整張專輯
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: 播放最多的專輯
+t-93f8807c = 播放最多的專輯
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: 重複的曲目不會加入兩次
@@ -6192,10 +6636,6 @@ t-03cd6f83 = 裝置顯示這台電腦的方式 · { $nome }
 # pt: Completar metadados
 # tr: 補齊中繼資料
 t-efb46554 = 補齊中繼資料
-
-# pt: Conferindo…
-# tr: 正在檢查…
-t-cfc236ce = 正在檢查…
 
 # pt: Conferir
 # tr: 檢查

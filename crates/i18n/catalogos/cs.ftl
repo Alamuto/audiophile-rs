@@ -32,6 +32,14 @@ t-0df84d4a = vydání nemá SHA-256
 # tr: bez připojení
 t-c3c74428 = bez připojení
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Kolekce na PC se právě mění. Zkus to za chvíli znovu.
+t-a4b09184 = Kolekce na PC se právě mění. Zkus to za chvíli znovu.
+
+# pt: O PC não respondeu
+# tr: PC neodpovědělo
+t-6609c6df = PC neodpovědělo
+
 # pt: Não deu: {message}
 # tr: Nepovedlo se: {message}
 t-bc1a1d3f = Nepovedlo se: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Žádné spárované PC
 # pt: Não deu para parear
 # tr: Nepodařilo se spárovat
 t-48d330c9 = Nepodařilo se spárovat
-
-# pt: O PC não respondeu
-# tr: PC neodpovědělo
-t-6609c6df = PC neodpovědělo
 
 # pt: O PC tirou o acesso
 # tr: PC odebralo přístup
@@ -1460,6 +1464,362 @@ t-e013fe96 = Vaše fronta
 # tr: synchronizováno · {origem}
 t-b7fb14c6 = synchronizováno · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Výběr se změnil i na PC. Spojil jsem obojí: zkontroluj to před použitím.
+t-8d071858 = Výběr se změnil i na PC. Spojil jsem obojí: zkontroluj to před použitím.
+
+# pt: A lista do PC ainda não veio
+# tr: Seznam z PC ještě nedorazil
+t-0e272078 = Seznam z PC ještě nedorazil
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Seznam z PC nedorazil: {motivo}
+t-7254f2ed = Seznam z PC nedorazil: { $motivo }
+
+# pt: Aplicando…
+# tr: Používám…
+t-709ad462 = Používám…
+
+# pt: Aplicar
+# tr: Použít
+t-9d5e19e3 = Použít
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Jejich skladby a ty, které přibudou později
+t-c044091b = Jejich skladby a ty, které přibudou později
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Možnosti se sčítají: přijde, co je v kterékoli z nich.
+t-ddec7abb = Možnosti se sčítají: přijde, co je v kterékoli z nich.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Ty, které jsi lajkoval, na PC nebo tady
+t-1009b6ed = Ty, které jsi lajkoval, na PC nebo tady
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: Všech {n} skladeb připravených na PC a ty další, které přijdou
+t-7d22fc4b = Všech { $n } skladeb připravených na PC a ty další, které přijdou
+
+# pt: Buscar artista
+# tr: Hledat interpreta
+t-c50fec73 = Hledat interpreta
+
+# pt: Buscar música, artista ou álbum
+# tr: Hledat skladbu, interpreta nebo album
+t-84dff437 = Hledat skladbu, interpreta nebo album
+
+# pt: Buscar playlist
+# tr: Hledat playlist
+t-70212db1 = Hledat playlist
+
+# pt: Buscar álbum ou artista
+# tr: Hledat album nebo interpreta
+t-0a8322d3 = Hledat album nebo interpreta
+
+# pt: Busque e marque as que quiser
+# tr: Vyhledej a zaškrtni, co chceš
+t-05df33b4 = Vyhledej a zaškrtni, co chceš
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Se zapnutým Vše a bez limitu místa přijde všechno. Možnosti níže platí jen, když nastavíš limit.
+t-fc492529 = Se zapnutým Vše a bez limitu místa přijde všechno. Možnosti níže platí jen, když nastavíš limit.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Se zapnutým Vše ukazují možnosti níže, co přijde jako první do místa, které jsi nastavil.
+t-53fc4456 = Se zapnutým Vše ukazují možnosti níže, co přijde jako první do místa, které jsi nastavil.
+
+# pt: Conferir a escolha
+# tr: Zkontrolovat výběr
+t-c32970f5 = Zkontrolovat výběr
+
+# pt: Conferir e aplicar
+# tr: Zkontrolovat a použít
+t-4726202c = Zkontrolovat a použít
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Zkontroluj pravopis nebo změň filtr.
+t-5f26ab61 = Zkontroluj pravopis nebo změň filtr.
+
+# pt: Descartar
+# tr: Zahodit
+t-98568a5a = Zahodit
+
+# pt: Desmarcar todos
+# tr: Odznačit všechny
+t-1a62c54c = Odznačit všechny
+
+# pt: Desmarcar {x}
+# tr: Odznačit {x}
+t-b4d3d0bb = Odznačit { $x }
+
+# pt: E o que entrar nele depois
+# tr: A co se do něj přidá později
+t-71c76592 = A co se do něj přidá později
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Načte se při prvním připojení telefonu k PC. Pak se uloží a vybírat můžeš i bez něj.
+t-41cf2b0a = Načte se při prvním připojení telefonu k PC. Pak se uloží a vybírat můžeš i bez něj.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Nejdřív přijdou skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
+t-da36909c = Nejdřív přijdou skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
+
+# pt: Escolha aplicada
+# tr: Výběr použit
+t-e7579347 = Výběr použit
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Výběr uložen na PC. Zapni „Přijímat hudbu z PC“, aby přišel.
+t-c21a2a8d = Výběr uložen na PC. Zapni „Přijímat hudbu z PC“, aby přišel.
+
+# pt: Escolher as músicas
+# tr: Vyber skladby
+t-6e23498f = Vyber skladby
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Vybrané, které už na PC nejsou
+t-cc3dbadb = Vybrané, které už na PC nejsou
+
+# pt: Esconder a lista
+# tr: Skrýt seznam
+t-26b23212 = Skrýt seznam
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Toto album už není v seznamu na PC
+t-7e17b9ad = Toto album už není v seznamu na PC
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Chybí {a}. Nastav limit místa nebo vyber méně.
+t-05dbc78f = Chybí { $a }. Nastav limit místa nebo vyber méně.
+
+# pt: Fazendo a conta no PC…
+# tr: Počítání na PC…
+t-4c60560c = Počítání na PC…
+
+# pt: Fora do limite de espaço
+# tr: Nad limitem místa
+t-da58a5e7 = Nad limitem místa
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Uloženo tady. Ke kontrole a použití je potřeba PC.
+t-d489c8e7 = Uloženo tady. Ke kontrole a použití je potřeba PC.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Jsou změny, které ještě nebyly použity
+t-8d11bf78 = Jsou změny, které ještě nebyly použity
+
+# pt: Inteiros
+# tr: Celá
+t-587f3090 = Celá
+
+# pt: Já vem com o artista
+# tr: Už obsahuje interpreta
+t-9f4926cb = Už obsahuje interpreta
+
+# pt: Já vem com o álbum
+# tr: Už obsahuje album
+t-51575583 = Už obsahuje album
+
+# pt: Lendo a lista do PC…
+# tr: Čtení seznamu z PC…
+t-63d11491 = Čtení seznamu z PC…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Čtení seznamu z PC… {n}
+t-4b12923d = Čtení seznamu z PC… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Brát celá alba
+t-c715016e = Brát celá alba
+
+# pt: Ligar agora
+# tr: Zapnout teď
+t-3b0dafbc = Zapnout teď
+
+# pt: Limite de espaço no celular
+# tr: Limit místa v telefonu
+t-47b7ba59 = Limit místa v telefonu
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Čištění zapnuto: na PC odejde odsud to, co přišlo přes Vše a nehrálo se {n} měsíců.
+t-318a6590 = Čištění zapnuto: na PC odejde odsud to, co přišlo přes Vše a nehrálo se { $n } měsíců.
+
+# pt: Mais tocadas
+# tr: Nejpřehrávanější
+t-cd4950e0 = Nejpřehrávanější
+
+# pt: Marcados ({n})
+# tr: Zaškrtnuto ({n})
+t-847b7e88 = Zaškrtnuto ({ $n })
+
+# pt: Marcar todos
+# tr: Zaškrtnout vše
+t-1e1c83ae = Zaškrtnout vše
+
+# pt: Marcar {x}
+# tr: Zaškrtnout {x}
+t-d0b1dffd = Zaškrtnout { $x }
+
+# pt: Músicas mais tocadas
+# tr: Nejpřehrávanější skladby
+t-f9df7cbb = Nejpřehrávanější skladby
+
+# pt: Músicas uma a uma
+# tr: Skladby po jedné
+t-fa5e5065 = Skladby po jedné
+
+# pt: Nada escolhido
+# tr: Nic nevybráno
+t-76f4f7f7 = Nic nevybráno
+
+# pt: Nada marcado ainda
+# tr: Zatím nic nezaškrtnuto
+t-c8019c11 = Zatím nic nezaškrtnuto
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Nic nového nepřijde a to, co je už v telefonu, zůstane.
+t-483c1124 = Nic nového nepřijde a to, co je už v telefonu, zůstane.
+
+# pt: Nada: já está tudo aqui
+# tr: Nic: všechno už tu je
+t-f8339cdb = Nic: všechno už tu je
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Na PC i v tomto telefonu. Seznam se mění sám podle toho, co posloucháš.
+t-3945aecd = Na PC i v tomto telefonu. Seznam se mění sám podle toho, co posloucháš.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Na PC zůstanou a vrátí se, když je znovu vybereš. To, co nepřišlo z PC, se neruší.
+t-1c550db8 = Na PC zůstanou a vrátí se, když je znovu vybereš. To, co nepřišlo z PC, se neruší.
+
+# pt: No celular, no fim
+# tr: V telefonu po dokončení
+t-47af7d6b = V telefonu po dokončení
+
+# pt: Não cabe no celular
+# tr: Do telefonu se nevejde
+t-4fccb17e = Do telefonu se nevejde
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile na PC zatím neumí přijmout výběr odsud. Aktualizuj program na PC. Mezitím dál přichází to, co je tam vybráno, v Zařízeních.
+t-523a3812 = Audiophile na PC zatím neumí přijmout výběr odsud. Aktualizuj program na PC. Mezitím dál přichází to, co je tam vybráno, v Zařízeních.
+
+# pt: O que eu pedi daqui
+# tr: Co jsem odsud požadoval
+t-f6e81d3d = Co jsem odsud požadoval
+
+# pt: O que recebo do PC
+# tr: Co přijímám z PC
+t-b4a3fe99 = Co přijímám z PC
+
+# pt: O álbum inteiro
+# tr: Celé album
+t-9185d8b6 = Celé album
+
+# pt: O álbum vem inteiro.
+# tr: Celé album přijde.
+t-ae28ac9c = Celé album přijde.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Požadavky z tohoto telefonu přijdou, jakmile budou hotové
+t-2d0f7b86 = Požadavky z tohoto telefonu přijdou, jakmile budou hotové
+
+# pt: Outro número
+# tr: Jiné číslo
+t-0c0aba1e = Jiné číslo
+
+# pt: Para baixar
+# tr: K stažení
+t-33619016 = K stažení
+
+# pt: Quantas músicas mais tocadas?
+# tr: Kolik nejpřehrávanějších skladeb?
+t-dd2e1a95 = Kolik nejpřehrávanějších skladeb?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Kolik nejpřehrávanějších alb?
+t-19cf9528 = Kolik nejpřehrávanějších alb?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Přijímání hudby z PC je v tomto telefonu vypnuté.
+t-56ed624f = Přijímání hudby z PC je v tomto telefonu vypnuté.
+
+# pt: Saem do celular
+# tr: Odejde z telefonu
+t-a8b698b6 = Odejde z telefonu
+
+# pt: Sai do celular
+# tr: Odejde z telefonu
+t-e5f888b3 = Odejde z telefonu
+
+# pt: Sem limite
+# tr: Bez limitu
+t-98fe173a = Bez limitu
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Teď bez PC. Co změníš, se uloží tady a zkontroluješ a použiješ, až se PC vrátí.
+t-f298707b = Teď bez PC. Co změníš, se uloží tady a zkontroluješ a použiješ, až se PC vrátí.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Přijmout lze jen to, co je ve složce Hotovo na PC. {n} z tamější knihovny v ní zatím není a tady se neobjeví.
+t-ef5defcf = Přijmout lze jen to, co je ve složce Hotovo na PC. { $n } z tamější knihovny v ní zatím není a tady se neobjeví.
+
+# pt: Tirar {n} e aplicar
+# tr: Odebrat {n} a použít
+t-dca8c588 = Odebrat { $n } a použít
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Všechny skladby připravené na PC a ty další, které přijdou
+t-8292acf6 = Všechny skladby připravené na PC a ty další, které přijdou
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Všechna alba a ta další, která přijdou
+t-80afaa86 = Všechna alba a ta další, která přijdou
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Klepni na řádky „Vše“ a zaškrtni.
+t-3d0e194f = Klepni na řádky „Vše“ a zaškrtni.
+
+# pt: Tudo o que está pronto no PC
+# tr: Všechno, co je na PC připraveno
+t-12cba937 = Všechno, co je na PC připraveno
+
+# pt: Usar
+# tr: Použít
+t-e89bbd4e = Použít
+
+# pt: Ver as músicas de {x}
+# tr: Zobrazit skladby z: {x}
+t-4728dd2e = Zobrazit skladby z: { $x }
+
+# pt: Ver quais
+# tr: Zobrazit které
+t-9025b8e7 = Zobrazit které
+
+# pt: Volte e escolha outro.
+# tr: Vrať se a vyber jiné.
+t-a2db786e = Vrať se a vyber jiné.
+
+# pt: e mais {n}
+# tr: a {n} dalších
+t-c82df446 = a { $n } dalších
+
+# pt: {n} para baixar
+# tr: {n} ke stažení
+t-d220c912 = { $n } ke stažení
+
+# pt: {n} para escolher
+# tr: {n} k výběru
+t-d96e794c = { $n } k výběru
+
+# pt: {n} saem
+# tr: {n} odejde
+t-ad1a4ddf = { $n } odejde
+
+# pt: Álbuns mais tocados
+# tr: Nejpřehrávanější alba
+t-7453233c = Nejpřehrávanější alba
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Náhodný kód: ukazuje, že dvě hlášení přišla ze stejného místa, ale ne čí jsou. Klepnutím ho změníte.
 t-5adb278c = Náhodný kód: ukazuje, že dvě hlášení přišla ze stejného místa, ale ne čí jsou. Klepnutím ho změníte.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC odebralo tomuto telefonu přístup. Zapomeňte PC a spárujte zn
 # tr: Telefon přestane žádat a synchronizovat. Hudba, která už dorazila, zůstane.
 t-40d983ac = Telefon přestane žádat a synchronizovat. Hudba, která už dorazila, zůstane.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Alba, která vyberete v PC, dorazí sama
-t-b9f22cc2 = Alba, která vyberete v PC, dorazí sama
+# pt: O que você escolher chega sozinho
+# tr: Co vybereš, přijde samo
+t-8065b58b = Co vybereš, přijde samo
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Nebo klepněte na odkaz z QR kódu systémovým fotoaparátem: aplikace se otevře rovnou se spárováním.
@@ -1632,6 +1992,10 @@ t-05a79849 = Jen přes Wi-Fi
 # tr: Teď jen přes relay (pomalé, kolem 0,1 MB/s): synchronizace čeká na přímé spojení. „Synchronizovat teď“ proběhne i tak.
 t-8e336fa9 = Teď jen přes relay (pomalé, kolem 0,1 MB/s): synchronizace čeká na přímé spojení. „Synchronizovat teď“ proběhne i tak.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Odejde jen to, co přišlo z PC a už není ve výběru. Na PC se nic nemění. To, co už bylo v telefonu, zůstane.
+t-07765419 = Odejde jen to, co přišlo z PC a už není ve výběru. Na PC se nic nemění. To, co už bylo v telefonu, zůstane.
+
 # pt: Só sem perdas
 # tr: Jen bezztrátové
 t-777900bc = Jen bezztrátové
@@ -1639,6 +2003,10 @@ t-777900bc = Jen bezztrátové
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Brzy to zkusí znovu sám.
 t-c6c17d6d = Brzy to zkusí znovu sám.
+
+# pt: Tirar {n} do celular?
+# tr: Odebrat {n} z telefonu?
+t-cfca2313 = Odebrat { $n } z telefonu?
 
 # pt: Tocando no PC
 # tr: Hraje v PC
@@ -1651,10 +2019,6 @@ t-e1e4c340 = nový soubor
 # pt: arquivos novos
 # tr: nových souborů
 t-86dce790 = nových souborů
-
-# pt: e mais {n}
-# tr: a {n} dalších
-t-c82df446 = a { $n } dalších
 
 # pt: erro
 # tr: chyba
@@ -1687,6 +2051,10 @@ t-c2142074 = Požadavků čekajících na návrat PC: { $naFila }
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} požadavků ve frontě: {motivo}. Zkusí to znovu samo.
 t-b9254fb1 = { $naFila } požadavků ve frontě: { $motivo }. Zkusí to znovu samo.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} už nejsou součástí výběru a zůstávají v telefonu.
+t-530557ad = { $n } už nejsou součástí výběru a zůstávají v telefonu.
 
 # pt: Última sincronização: {novo}
 # tr: Poslední synchronizace: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = nově se při spuštění přihlašuje sám
 # tr: není nastaven žádný účet; přihlaste se v Soulseek › Účet
 t-dcf833a7 = není nastaven žádný účet; přihlaste se v Soulseek › Účet
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: kolekce na PC se změnila; začni seznam znovu
+t-8312cb6c = kolekce na PC se změnila; začni seznam znovu
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: výběr se na PC změnil; zkontroluj znovu
+t-f040ef51 = výběr se na PC změnil; zkontroluj znovu
+
 # pt: a esteira está desligada no PC
 # tr: pipeline je na PC vypnutá
 t-fa25152b = pipeline je na PC vypnutá
@@ -2812,9 +3188,17 @@ t-d8f6db27 = tudy ne
 # tr: PC nemá okno: není co ovládat
 t-5cc3a975 = PC nemá okno: není co ovládat
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC nenašel složku Hotovo
+t-fa89c988 = PC nenašel složku Hotovo
+
 # pt: o PC não está conectado ao Soulseek
 # tr: PC není připojen k Soulseeku
 t-3691cb99 = PC není připojen k Soulseeku
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: to, co odchází z telefonu, se změnilo; zkontroluj znovu
+t-780c9aff = to, co odchází z telefonu, se změnilo; zkontroluj znovu
 
 # pt: pedido não encontrado
 # tr: požadavek nenalezen
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · až { $a0 }
 # tr:  · odebere, co se nepřehrálo {a0} měsíců
 t-48bbdc74 = {""} · odebere, co se nepřehrálo { $a0 } měsíců
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Výběr se v telefonu změnil, když jsi upravoval. Spojil jsem obojí: zkontroluj a ulož znovu.
+t-098b65cd = Výběr se v telefonu změnil, když jsi upravoval. Spojil jsem obojí: zkontroluj a ulož znovu.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Nepodařilo se uložit: { $e }
 # tr: Kanál se nespustil: {e}
 t-4862fb5b = Kanál se nespustil: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: To, co opouští zařízení, se právě změnilo. Ulož znovu pro kontrolu.
+t-bd5ae6d1 = To, co opouští zařízení, se právě změnilo. Ulož znovu pro kontrolu.
+
 # pt: Para correr
 # tr: K běhání
 t-bc4e0e38 = K běhání
@@ -3080,13 +3472,33 @@ t-7e24d0ad = interpret
 # tr: interpreti
 t-71f4cd7a = interpreti
 
-# pt: as {a0} mais tocadas
-# tr: {a0} nejpřehrávanějších
-t-0c0f81d1 = { $a0 } nejpřehrávanějších
+# pt: as curtidas
+# tr: lajkované skladby
+t-0c7b3b08 = lajkované skladby
+
+# pt: as {a0} músicas mais tocadas
+# tr: {a0} nejpřehrávanějších skladeb
+t-abfc5e84 = { $a0 } nejpřehrávanějších skladeb
+
+# pt: música
+# tr: skladba
+t-f702a791 = skladba
+
+# pt: músicas
+# tr: skladby
+t-bb2e48c6 = skladby
 
 # pt: o aparelho
 # tr: zařízení
 t-ec723b58 = zařízení
+
+# pt: os pedidos do celular
+# tr: požadavky z telefonu
+t-d7a2fd50 = požadavky z telefonu
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0} nejpřehrávanějších alb
+t-4271e4eb = { $a0 } nejpřehrávanějších alb
 
 # pt: playlist
 # tr: playlist
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = procházet
 # tr: 12 měsíců
 t-e5e3db39 = 12 měsíců
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 měsíce
 t-b76c42c1 = 3 měsíce
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 měsíců
 t-b98e4012 = 6 měsíců
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: INTERPRETI
@@ -5113,13 +5505,13 @@ t-03e9deba = INTERPRETI
 # tr: NEJDŘÍV INTERPRETI
 t-ae3f303f = NEJDŘÍV INTERPRETI
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: NEJPŘEHRÁVANĚJŠÍ (A JEJICH ALBA)
-t-eeb4adf0 = NEJPŘEHRÁVANĚJŠÍ (A JEJICH ALBA)
-
 # pt: Ainda não conectou
 # tr: Ještě se nepřipojilo
 t-d0f67a4b = Ještě se nepřipojilo
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Možnosti se sčítají a můžeš je změnit i z telefonu. S limitem přijdou nejdřív skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
+t-ceb700c2 = Možnosti se sčítají a můžeš je změnit i z telefonu. S limitem přijdou nejdřív skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
 
 # pt: Cancelar
 # tr: Zrušit
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Zrušit
 # pt: Conectado agora · {c}
 # tr: Právě připojeno · {c}
 t-c2955ec1 = Právě připojeno · { $c }
+
+# pt: Conferindo…
+# tr: Kontroluje se…
+t-cfc236ce = Kontroluje se…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Před povolením zkontrolujte, že název odpovídá vašemu zařízení. Po povolení může žádat alba, ovládat přehrávač a přijímat hudbu; každou věc můžete později odebrat.
@@ -5141,6 +5537,10 @@ t-d91b964d = Ovládat přehrávač
 # tr: Kopírovat odkaz
 t-596718e9 = Kopírovat odkaz
 
+# pt: Curtidas
+# tr: Lajky
+t-ab5d87da = Lajky
+
 # pt: Desligada
 # tr: Vypnuto
 t-f16429f7 = Vypnuto
@@ -5148,6 +5548,10 @@ t-f16429f7 = Vypnuto
 # pt: Desligado
 # tr: Vypnuto
 t-e7641a39 = Vypnuto
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Přišly z tohoto PC a nejsou v novém výběru. Zůstanou na PC a vrátí se do zařízení, když je znovu vybereš. To, co už v zařízení bylo, se neruší.
+t-b127e102 = Přišly z tohoto PC a nejsou v novém výběru. Zůstanou na PC a vrátí se do zařízení, když je znovu vybereš. To, co už v zařízení bylo, se neruší.
 
 # pt: Esquecer
 # tr: Zapomenout
@@ -5181,6 +5585,18 @@ t-465a42da = Zapnout kanál
 # tr: Změnit
 t-a2b99f7e = Změnit
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: SKLADBY Z PLAYLISTŮ
+t-98066a0d = SKLADBY Z PLAYLISTŮ
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: NEJPŘEHRÁVANĚJŠÍ SKLADBY
+t-8485b9db = NEJPŘEHRÁVANĚJŠÍ SKLADBY
+
+# pt: MÚSICAS UMA A UMA
+# tr: SKLADBY PO JEDNÉ
+t-32312bc5 = SKLADBY PO JEDNÉ
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Nic nevybráno: nic nového nepůjde do zařízení (co už tam je, zůstane).
 t-cbb18a0a = Nic nevybráno: nic nového nepůjde do zařízení (co už tam je, zůstane).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = CO JDE
 # pt: O canal dos aparelhos está desligado
 # tr: Kanál zařízení je vypnutý
 t-04ee9f7e = Kanál zařízení je vypnutý
+
+# pt: O que foi pedido pelo celular
+# tr: Co bylo vyžádáno z telefonu
+t-f54694c2 = Co bylo vyžádáno z telefonu
 
 # pt: O que vai para {nome}
 # tr: Co jde do: {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Odvolat
 # tr: Bez oprávnění přijímat hudbu: do tohoto zařízení nic nepůjde.
 t-5cfbd926 = Bez oprávnění přijímat hudbu: do tohoto zařízení nic nepůjde.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Vždy celá alba. S limitem jdou první ručně vybraná, potom nejpřehrávanější, potom zbytek.
-t-1fc29a33 = Vždy celá alba. S limitem jdou první ručně vybraná, potom nejpřehrávanější, potom zbytek.
+# pt: TAMBÉM
+# tr: TAKÉ
+t-661e7f88 = TAKÉ
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Odebere ze zařízení to, co přišlo přes „vše“ a za tu dobu se tam nepřehrálo. Ručně vybrané zůstane.
 t-1b498dec = Odebere ze zařízení to, co přišlo přes „vše“ a za tu dobu se tam nepřehrálo. Ručně vybrané zůstane.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Vše, co je ve složce Hotové (opus a m3u), jako to dělal Syncthing.
-t-3c690ba7 = Vše, co je ve složce Hotové (opus a m3u), jako to dělal Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: Odebrat {a0} a uložit
+t-7e8f29b6 = Odebrat { $a0 } a uložit
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Vše, co je ve složce Hotovo. Co je zaškrtnuto níže, přijde jako první jen při limitu místa.
+t-cf13456a = Vše, co je ve složce Hotovo. Co je zaškrtnuto níže, přijde jako první jen při limitu místa.
 
 # pt: Visto {a0}
 # tr: Zobrazeno {a0}
 t-9baf927f = Zobrazeno { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Odejdou z {nome}: {a0}
+t-dbc39e1c = Odejdou z { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: zařízení povoleno
@@ -5309,6 +5737,10 @@ t-3e2546dd = připojeno
 # tr: připojena
 t-82ae43ea = připojena
 
+# pt: e mais {a0}
+# tr: a {a0} dalších
+t-7abbef95 = a { $a0 } dalších
+
 # pt: vale mais {a0} min
 # tr: platí ještě {a0} min
 t-ca2d0456 = platí ještě { $a0 } min
@@ -5316,6 +5748,10 @@ t-ca2d0456 = platí ještě { $a0 } min
 # pt: vale menos de 1 min
 # tr: platí méně než 1 min
 t-ee96b5b3 = platí méně než 1 min
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} z {a1} v zařízení
+t-929615f6 = { $a0 } z { $a1 } v zařízení
 
 # pt: {a0} não couberam no limite
 # tr: {a0} se nevešlo do limitu
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } odešlo při čištění
 # tr: {pendentes} čeká na vás
 t-32bbccef = { $pendentes } čeká na vás
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBA Z PLAYLISTŮ
-t-58590746 = ALBA Z PLAYLISTŮ
+# pt: ÁLBUNS
+# tr: ALBA
+t-f59852e1 = ALBA
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: CELÁ ALBA Z PLAYLISTŮ
+t-a766c725 = CELÁ ALBA Z PLAYLISTŮ
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: NEJPŘEHRÁVANĚJŠÍ ALBA
+t-93f8807c = NEJPŘEHRÁVANĚJŠÍ ALBA
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Duplicitní skladby se nepřidají dvakrát
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Jak zařízení zobrazuje tento počítač · { $nome }
 # pt: Completar metadados
 # tr: Doplnit metadata
 t-efb46554 = Doplnit metadata
-
-# pt: Conferindo…
-# tr: Kontroluje se…
-t-cfc236ce = Kontroluje se…
 
 # pt: Conferir
 # tr: Zkontrolovat

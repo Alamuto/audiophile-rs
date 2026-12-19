@@ -20,7 +20,13 @@ data class Cores(
     val textMuted: Color,
     val textFaint: Color,
     val scrim: Color,
-)
+) {
+    /**
+     * O fundo do que se toca dentro de um cartão (pílula, interruptor desligado, trilho de progresso). No tema claro
+     * o `surfaceOverlay` é branco como o cartão, e essas peças sumiam.
+     */
+    val peca: Color get() = if (surfaceOverlay == surfaceRaised) androidx.compose.ui.graphics.lerp(surfaceRaised, outline, 0.75f) else surfaceOverlay
+}
 
 object Tokens {
     val temaDark = Cores(bg = Color(0xFF0E0F12), surface = Color(0xFF16181D), surfaceRaised = Color(0xFF1D2027), surfaceOverlay = Color(0xFF252932), outline = Color(0xFF2E333D), text = Color(0xFFECEDEF), textMuted = Color(0xFFA3A8B3), textFaint = Color(0xFF6C7280), scrim = Color(0xB3000000))

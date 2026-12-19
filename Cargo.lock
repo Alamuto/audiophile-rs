@@ -2009,6 +2009,8 @@ name = "engine"
 version = "1.0.10"
 dependencies = [
  "async-channel",
+ "base64 0.23.1",
+ "blake3",
  "core-audio",
  "core-library",
  "core-meta",

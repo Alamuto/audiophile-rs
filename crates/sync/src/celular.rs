@@ -205,10 +205,10 @@ impl Celular {
     pub async fn sincronizar(
         &self,
         pasta: &Path,
-        confirmar_remocao: bool,
+        remocao: impl Into<recepcao::Remocao>,
         progresso: &mut (impl FnMut(&Progresso) + ?Sized),
     ) -> Result<Relatorio, ErroRemoto> {
-        recepcao::sincronizar(&self.cliente, pasta, confirmar_remocao, progresso).await
+        recepcao::sincronizar(&self.cliente, pasta, remocao, progresso).await
     }
 
     /// Como [`Self::sincronizar`], sem baixar o que o aparelho já tem por outro caminho
@@ -216,11 +216,11 @@ impl Celular {
     pub async fn sincronizar_reconhecendo(
         &self,
         pasta: &Path,
-        confirmar_remocao: bool,
+        remocao: impl Into<recepcao::Remocao>,
         alheios: &std::collections::HashMap<String, usize>,
         progresso: &mut (impl FnMut(&Progresso) + ?Sized),
     ) -> Result<Relatorio, ErroRemoto> {
-        recepcao::sincronizar_reconhecendo(&self.cliente, pasta, confirmar_remocao, alheios, progresso).await
+        recepcao::sincronizar_reconhecendo(&self.cliente, pasta, remocao, alheios, progresso).await
     }
 
     /// A rede do aparelho mudou: veja [`Cliente::rede_mudou`].

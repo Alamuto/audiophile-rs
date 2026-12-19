@@ -32,6 +32,14 @@ t-0df84d4a = sürümde SHA-256 yok
 # tr: bağlantı yok
 t-c3c74428 = bağlantı yok
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: PC'deki koleksiyon şu an değişiyor. Biraz sonra tekrar deneyin.
+t-a4b09184 = PC'deki koleksiyon şu an değişiyor. Biraz sonra tekrar deneyin.
+
+# pt: O PC não respondeu
+# tr: PC yanıt vermedi
+t-6609c6df = PC yanıt vermedi
+
 # pt: Não deu: {message}
 # tr: Olmadı: {message}
 t-bc1a1d3f = Olmadı: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Eşleşmiş PC yok
 # pt: Não deu para parear
 # tr: Eşleştirilemedi
 t-48d330c9 = Eşleştirilemedi
-
-# pt: O PC não respondeu
-# tr: PC yanıt vermedi
-t-6609c6df = PC yanıt vermedi
 
 # pt: O PC tirou o acesso
 # tr: PC erişimi kaldırdı
@@ -1460,6 +1464,362 @@ t-e013fe96 = Sıranız
 # tr: eşitlendi · {origem}
 t-b7fb14c6 = eşitlendi · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Seçim PC'de de değişti. İkisini birleştirdim: uygulamadan önce kontrol edin.
+t-8d071858 = Seçim PC'de de değişti. İkisini birleştirdim: uygulamadan önce kontrol edin.
+
+# pt: A lista do PC ainda não veio
+# tr: PC'deki liste henüz gelmedi
+t-0e272078 = PC'deki liste henüz gelmedi
+
+# pt: A lista do PC não veio: {motivo}
+# tr: PC'deki liste gelmedi: {motivo}
+t-7254f2ed = PC'deki liste gelmedi: { $motivo }
+
+# pt: Aplicando…
+# tr: Uygulanıyor…
+t-709ad462 = Uygulanıyor…
+
+# pt: Aplicar
+# tr: Uygula
+t-9d5e19e3 = Uygula
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Onların şarkıları ve sonradan gelecekler
+t-c044091b = Onların şarkıları ve sonradan gelecekler
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Seçenekler toplanır: bunlardan herhangi birinde olan gelir.
+t-ddec7abb = Seçenekler toplanır: bunlardan herhangi birinde olan gelir.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Beğendiklerin, PC'de ya da burada
+t-1009b6ed = Beğendiklerin, PC'de ya da burada
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: PC'de hazır olan {n} şarkı ve gelecek yeniler
+t-7d22fc4b = PC'de hazır olan { $n } şarkı ve gelecek yeniler
+
+# pt: Buscar artista
+# tr: Sanatçı ara
+t-c50fec73 = Sanatçı ara
+
+# pt: Buscar música, artista ou álbum
+# tr: Şarkı, sanatçı veya albüm ara
+t-84dff437 = Şarkı, sanatçı veya albüm ara
+
+# pt: Buscar playlist
+# tr: Çalma listesi ara
+t-70212db1 = Çalma listesi ara
+
+# pt: Buscar álbum ou artista
+# tr: Albüm veya sanatçı ara
+t-0a8322d3 = Albüm veya sanatçı ara
+
+# pt: Busque e marque as que quiser
+# tr: İstediklerini ara ve işaretle
+t-05df33b4 = İstediklerini ara ve işaretle
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Tümü açıkken ve alan sınırı yokken her şey gelir. Aşağıdaki seçenekler yalnızca bir sınır koyarsan geçerli olur.
+t-fc492529 = Tümü açıkken ve alan sınırı yokken her şey gelir. Aşağıdaki seçenekler yalnızca bir sınır koyarsan geçerli olur.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Tümü açıkken aşağıdaki seçenekler, verdiğin alanda önce neyin gireceğini gösterir.
+t-53fc4456 = Tümü açıkken aşağıdaki seçenekler, verdiğin alanda önce neyin gireceğini gösterir.
+
+# pt: Conferir a escolha
+# tr: Seçimi kontrol et
+t-c32970f5 = Seçimi kontrol et
+
+# pt: Conferir e aplicar
+# tr: Kontrol et ve uygula
+t-4726202c = Kontrol et ve uygula
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Yazımı kontrol et ya da filtreyi değiştir.
+t-5f26ab61 = Yazımı kontrol et ya da filtreyi değiştir.
+
+# pt: Descartar
+# tr: Vazgeç
+t-98568a5a = Vazgeç
+
+# pt: Desmarcar todos
+# tr: Tümünün işaretini kaldır
+t-1a62c54c = Tümünün işaretini kaldır
+
+# pt: Desmarcar {x}
+# tr: {x} işaretini kaldır
+t-b4d3d0bb = { $x } işaretini kaldır
+
+# pt: E o que entrar nele depois
+# tr: Ve sonradan oraya girecek olanlar
+t-71c76592 = Ve sonradan oraya girecek olanlar
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Telefon PC'yi ilk bulduğunda okunur. Sonra kaydedilir ve onsuz da seçim yapabilirsin.
+t-41cf2b0a = Telefon PC'yi ilk bulduğunda okunur. Sonra kaydedilir ve onsuz da seçim yapabilirsin.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
+t-da36909c = Önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
+
+# pt: Escolha aplicada
+# tr: Seçim uygulandı
+t-e7579347 = Seçim uygulandı
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Seçim PC'de kaydedildi. Gelmesi için “Müziği PC'den al” seçeneğini aç.
+t-c21a2a8d = Seçim PC'de kaydedildi. Gelmesi için “Müziği PC'den al” seçeneğini aç.
+
+# pt: Escolher as músicas
+# tr: Şarkıları seç
+t-6e23498f = Şarkıları seç
+
+# pt: Escolhidas que não estão mais no PC
+# tr: PC'de artık olmayan seçilmişler
+t-cc3dbadb = PC'de artık olmayan seçilmişler
+
+# pt: Esconder a lista
+# tr: Listeyi gizle
+t-26b23212 = Listeyi gizle
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Bu albüm artık PC listesinde yok
+t-7e17b9ad = Bu albüm artık PC listesinde yok
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a} eksik. Bir alan sınırı koy ya da daha az seç.
+t-05dbc78f = { $a } eksik. Bir alan sınırı koy ya da daha az seç.
+
+# pt: Fazendo a conta no PC…
+# tr: PC'de hesaplanıyor…
+t-4c60560c = PC'de hesaplanıyor…
+
+# pt: Fora do limite de espaço
+# tr: Alan sınırının üstünde
+t-da58a5e7 = Alan sınırının üstünde
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Burada kaydedildi. Kontrol edip uygulamak için PC gerekli.
+t-d489c8e7 = Burada kaydedildi. Kontrol edip uygulamak için PC gerekli.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Henüz uygulanmamış değişiklikler var
+t-8d11bf78 = Henüz uygulanmamış değişiklikler var
+
+# pt: Inteiros
+# tr: Tam
+t-587f3090 = Tam
+
+# pt: Já vem com o artista
+# tr: Sanatçısıyla birlikte geliyor
+t-9f4926cb = Sanatçısıyla birlikte geliyor
+
+# pt: Já vem com o álbum
+# tr: Albümüyle birlikte geliyor
+t-51575583 = Albümüyle birlikte geliyor
+
+# pt: Lendo a lista do PC…
+# tr: PC listesi okunuyor…
+t-63d11491 = PC listesi okunuyor…
+
+# pt: Lendo a lista do PC… {n}
+# tr: PC listesi okunuyor… {n}
+t-4b12923d = PC listesi okunuyor… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Tam albümleri al
+t-c715016e = Tam albümleri al
+
+# pt: Ligar agora
+# tr: Şimdi aç
+t-3b0dafbc = Şimdi aç
+
+# pt: Limite de espaço no celular
+# tr: Telefondaki alan sınırı
+t-47b7ba59 = Telefondaki alan sınırı
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Temizleme açık: PC'de Tümü ile gelen ve {n} aydır çalınmayan şeyler buradan çıkar.
+t-318a6590 = Temizleme açık: PC'de Tümü ile gelen ve { $n } aydır çalınmayan şeyler buradan çıkar.
+
+# pt: Mais tocadas
+# tr: En çok dinlenen
+t-cd4950e0 = En çok dinlenen
+
+# pt: Marcados ({n})
+# tr: İşaretlenenler ({n})
+t-847b7e88 = İşaretlenenler ({ $n })
+
+# pt: Marcar todos
+# tr: Tümünü işaretle
+t-1e1c83ae = Tümünü işaretle
+
+# pt: Marcar {x}
+# tr: {x} işaretle
+t-d0b1dffd = { $x } işaretle
+
+# pt: Músicas mais tocadas
+# tr: En çok dinlenen şarkılar
+t-f9df7cbb = En çok dinlenen şarkılar
+
+# pt: Músicas uma a uma
+# tr: Tek tek şarkılar
+t-fa5e5065 = Tek tek şarkılar
+
+# pt: Nada escolhido
+# tr: Hiçbir şey seçilmedi
+t-76f4f7f7 = Hiçbir şey seçilmedi
+
+# pt: Nada marcado ainda
+# tr: Henüz hiçbir şey işaretlenmedi
+t-c8019c11 = Henüz hiçbir şey işaretlenmedi
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Yeni hiçbir şey gelmez, telefonda zaten olan kalır.
+t-483c1124 = Yeni hiçbir şey gelmez, telefonda zaten olan kalır.
+
+# pt: Nada: já está tudo aqui
+# tr: Hiçbir şey: her şey zaten burada
+t-f8339cdb = Hiçbir şey: her şey zaten burada
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: PC'de ve bu telefonda. Liste dinlediklerinle kendiliğinden değişir.
+t-3945aecd = PC'de ve bu telefonda. Liste dinlediklerinle kendiliğinden değişir.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: PC'de kalırlar ve tekrar seçersen geri gelirler. PC'den gelmeyen dokunulmaz.
+t-1c550db8 = PC'de kalırlar ve tekrar seçersen geri gelirler. PC'den gelmeyen dokunulmaz.
+
+# pt: No celular, no fim
+# tr: Bittiğinde telefonda
+t-47af7d6b = Bittiğinde telefonda
+
+# pt: Não cabe no celular
+# tr: Telefona sığmıyor
+t-4fccb17e = Telefona sığmıyor
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: PC'deki Audiophile seçimi buradan almayı henüz bilmiyor. PC'deki programı güncelle. Bu arada orada, Aygıtlar'da seçilenler gelmeye devam eder.
+t-523a3812 = PC'deki Audiophile seçimi buradan almayı henüz bilmiyor. PC'deki programı güncelle. Bu arada orada, Aygıtlar'da seçilenler gelmeye devam eder.
+
+# pt: O que eu pedi daqui
+# tr: Buradan istediklerim
+t-f6e81d3d = Buradan istediklerim
+
+# pt: O que recebo do PC
+# tr: PC'den aldıklarım
+t-b4a3fe99 = PC'den aldıklarım
+
+# pt: O álbum inteiro
+# tr: Albümün tamamı
+t-9185d8b6 = Albümün tamamı
+
+# pt: O álbum vem inteiro.
+# tr: Albümün tamamı gelir.
+t-ae28ac9c = Albümün tamamı gelir.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Bu telefondan yapılan istekler hazır olur olmaz gelir
+t-2d0f7b86 = Bu telefondan yapılan istekler hazır olur olmaz gelir
+
+# pt: Outro número
+# tr: Başka sayı
+t-0c0aba1e = Başka sayı
+
+# pt: Para baixar
+# tr: İndirilecek
+t-33619016 = İndirilecek
+
+# pt: Quantas músicas mais tocadas?
+# tr: Kaç en çok dinlenen şarkı?
+t-dd2e1a95 = Kaç en çok dinlenen şarkı?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Kaç en çok dinlenen albüm?
+t-19cf9528 = Kaç en çok dinlenen albüm?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Bu telefonda PC'den müzik alma kapalı.
+t-56ed624f = Bu telefonda PC'den müzik alma kapalı.
+
+# pt: Saem do celular
+# tr: Telefondan çıkıyor
+t-a8b698b6 = Telefondan çıkıyor
+
+# pt: Sai do celular
+# tr: Telefondan çıkıyor
+t-e5f888b3 = Telefondan çıkıyor
+
+# pt: Sem limite
+# tr: Sınır yok
+t-98fe173a = Sınır yok
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Şu an PC yok. Değiştirdiklerin burada saklanır, o geri gelince kontrol edip uygularsın.
+t-f298707b = Şu an PC yok. Değiştirdiklerin burada saklanır, o geri gelince kontrol edip uygularsın.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Yalnızca PC'deki Hazır klasöründekiler alınabilir. Oradaki kütüphaneden {n} tanesi henüz klasörde değil ve burada görünmez.
+t-ef5defcf = Yalnızca PC'deki Hazır klasöründekiler alınabilir. Oradaki kütüphaneden { $n } tanesi henüz klasörde değil ve burada görünmez.
+
+# pt: Tirar {n} e aplicar
+# tr: {n} tanesini çıkar ve uygula
+t-dca8c588 = { $n } tanesini çıkar ve uygula
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: PC'de hazır olan tüm şarkılar ve gelecek yeniler
+t-8292acf6 = PC'de hazır olan tüm şarkılar ve gelecek yeniler
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Tüm albümler ve gelecek yeniler
+t-80afaa86 = Tüm albümler ve gelecek yeniler
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: İşaretlemek için “Tümü” satırlarına dokun.
+t-3d0e194f = İşaretlemek için “Tümü” satırlarına dokun.
+
+# pt: Tudo o que está pronto no PC
+# tr: PC'de hazır olan her şey
+t-12cba937 = PC'de hazır olan her şey
+
+# pt: Usar
+# tr: Kullan
+t-e89bbd4e = Kullan
+
+# pt: Ver as músicas de {x}
+# tr: {x} şarkılarını gör
+t-4728dd2e = { $x } şarkılarını gör
+
+# pt: Ver quais
+# tr: Hangileri olduğunu gör
+t-9025b8e7 = Hangileri olduğunu gör
+
+# pt: Volte e escolha outro.
+# tr: Geri dön ve başka birini seç.
+t-a2db786e = Geri dön ve başka birini seç.
+
+# pt: e mais {n}
+# tr: ve {n} tane daha
+t-c82df446 = ve { $n } tane daha
+
+# pt: {n} para baixar
+# tr: İndirilecek {n}
+t-d220c912 = İndirilecek { $n }
+
+# pt: {n} para escolher
+# tr: Seçilecek {n}
+t-d96e794c = Seçilecek { $n }
+
+# pt: {n} saem
+# tr: {n} çıkacak
+t-ad1a4ddf = { $n } çıkacak
+
+# pt: Álbuns mais tocados
+# tr: En çok dinlenen albümler
+t-7453233c = En çok dinlenen albümler
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Rastgele kod; iki raporun aynı yerden geldiğini, kimden geldiğini bilmeden anlayabileyim diye. Değiştirmek için dokun.
 t-5adb278c = Rastgele kod; iki raporun aynı yerden geldiğini, kimden geldiğini bilmeden anlayabileyim diye. Değiştirmek için dokun.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC bu telefonun erişimini kaldırdı. PC'yi unutup yeniden eşleş
 # tr: Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
 t-40d983ac = Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: PC'de seçtiğiniz albümler kendiliğinden gelir
-t-b9f22cc2 = PC'de seçtiğiniz albümler kendiliğinden gelir
+# pt: O que você escolher chega sozinho
+# tr: Seçtiğin kendiliğinden gelir
+t-8065b58b = Seçtiğin kendiliğinden gelir
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
@@ -1632,6 +1992,10 @@ t-05a79849 = Yalnızca Wi-Fi
 # tr: Şu an yalnızca aktarıcı üzerinden (yavaş, yaklaşık 0,1 MB/sn): eşitleme doğrudan bağlantıyı bekliyor. "Şimdi eşitle" yine de çalışır.
 t-8e336fa9 = Şu an yalnızca aktarıcı üzerinden (yavaş, yaklaşık 0,1 MB/sn): eşitleme doğrudan bağlantıyı bekliyor. "Şimdi eşitle" yine de çalışır.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Yalnızca PC'den gelmiş ve artık seçimde olmayanlar çıkar. PC'de hiçbir şey değişmez. Telefonda zaten olanlar kalır.
+t-07765419 = Yalnızca PC'den gelmiş ve artık seçimde olmayanlar çıkar. PC'de hiçbir şey değişmez. Telefonda zaten olanlar kalır.
+
 # pt: Só sem perdas
 # tr: Yalnızca kayıpsız
 t-777900bc = Yalnızca kayıpsız
@@ -1639,6 +2003,10 @@ t-777900bc = Yalnızca kayıpsız
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Birazdan kendiliğinden yeniden dener.
 t-c6c17d6d = Birazdan kendiliğinden yeniden dener.
+
+# pt: Tirar {n} do celular?
+# tr: {n} telefondan çıkarılsın mı?
+t-cfca2313 = { $n } telefondan çıkarılsın mı?
 
 # pt: Tocando no PC
 # tr: PC'de çalıyor
@@ -1651,10 +2019,6 @@ t-e1e4c340 = yeni dosya
 # pt: arquivos novos
 # tr: yeni dosya
 t-86dce790 = yeni dosya
-
-# pt: e mais {n}
-# tr: ve {n} tane daha
-t-c82df446 = ve { $n } tane daha
 
 # pt: erro
 # tr: hata
@@ -1687,6 +2051,10 @@ t-c2142074 = PC'nin dönmesini bekleyen { $naFila } istek
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: Kuyrukta {naFila} istek: {motivo}. Kendiliğinden yeniden denenecek.
 t-b9254fb1 = Kuyrukta { $naFila } istek: { $motivo }. Kendiliğinden yeniden denenecek.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} artık seçimin parçası değil ve telefonda kalır.
+t-530557ad = { $n } artık seçimin parçası değil ve telefonda kalır.
 
 # pt: Última sincronização: {novo}
 # tr: Son eşitleme: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = açılışta kendiliğinden giriş yapacak
 # tr: hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
 t-dcf833a7 = hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: PC'deki koleksiyon değişti; listeyi baştan başlat
+t-8312cb6c = PC'deki koleksiyon değişti; listeyi baştan başlat
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: seçim PC'de değişti; tekrar kontrol et
+t-f040ef51 = seçim PC'de değişti; tekrar kontrol et
+
 # pt: a esteira está desligada no PC
 # tr: bilgisayarda hat kapalı
 t-fa25152b = bilgisayarda hat kapalı
@@ -2812,9 +3188,17 @@ t-d8f6db27 = bu yoldan değil
 # tr: bilgisayarın penceresi yok: kontrol edilecek bir şey yok
 t-5cc3a975 = bilgisayarın penceresi yok: kontrol edilecek bir şey yok
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC Hazır klasörünü bulamadı
+t-fa89c988 = PC Hazır klasörünü bulamadı
+
 # pt: o PC não está conectado ao Soulseek
 # tr: bilgisayar Soulseek'e bağlı değil
 t-3691cb99 = bilgisayar Soulseek'e bağlı değil
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: telefondan çıkacaklar değişti; tekrar kontrol et
+t-780c9aff = telefondan çıkacaklar değişti; tekrar kontrol et
 
 # pt: pedido não encontrado
 # tr: istek bulunamadı
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · en fazla { $a0 }
 # tr:  · {a0} aydır çalınmayanları çıkarır
 t-48bbdc74 = {""} · { $a0 } aydır çalınmayanları çıkarır
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Düzenlerken seçim telefonda değişti. İkisini birleştirdim: kontrol edip tekrar kaydet.
+t-098b65cd = Düzenlerken seçim telefonda değişti. İkisini birleştirdim: kontrol edip tekrar kaydet.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Kaydedilemedi: { $e }
 # tr: Kanal açılamadı: {e}
 t-4862fb5b = Kanal açılamadı: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Cihazdan çıkacaklar az önce değişti. Kontrol etmek için tekrar kaydet.
+t-bd5ae6d1 = Cihazdan çıkacaklar az önce değişti. Kontrol etmek için tekrar kaydet.
+
 # pt: Para correr
 # tr: Koşu için
 t-bc4e0e38 = Koşu için
@@ -3080,13 +3472,33 @@ t-7e24d0ad = sanatçı
 # tr: sanatçı
 t-71f4cd7a = sanatçı
 
-# pt: as {a0} mais tocadas
-# tr: en çok çalınan {a0} tane
-t-0c0f81d1 = en çok çalınan { $a0 } tane
+# pt: as curtidas
+# tr: beğenilen şarkılar
+t-0c7b3b08 = beğenilen şarkılar
+
+# pt: as {a0} músicas mais tocadas
+# tr: en çok dinlenen {a0} şarkı
+t-abfc5e84 = en çok dinlenen { $a0 } şarkı
+
+# pt: música
+# tr: şarkı
+t-f702a791 = şarkı
+
+# pt: músicas
+# tr: şarkı
+t-bb2e48c6 = şarkı
 
 # pt: o aparelho
 # tr: cihaz
 t-ec723b58 = cihaz
+
+# pt: os pedidos do celular
+# tr: telefondan gelen istekler
+t-d7a2fd50 = telefondan gelen istekler
+
+# pt: os {a0} álbuns mais tocados
+# tr: en çok dinlenen {a0} albüm
+t-4271e4eb = en çok dinlenen { $a0 } albüm
 
 # pt: playlist
 # tr: çalma listesi
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = gezin
 # tr: 12 ay
 t-e5e3db39 = 12 ay
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 ay
 t-b76c42c1 = 3 ay
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 ay
 t-b98e4012 = 6 ay
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: SANATÇILAR
@@ -5113,13 +5505,13 @@ t-03e9deba = SANATÇILAR
 # tr: ÖNCE SANATÇILAR
 t-ae3f303f = ÖNCE SANATÇILAR
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: EN ÇOK ÇALINANLAR (VE ALBÜMLERİ)
-t-eeb4adf0 = EN ÇOK ÇALINANLAR (VE ALBÜMLERİ)
-
 # pt: Ainda não conectou
 # tr: Henüz bağlanmadı
 t-d0f67a4b = Henüz bağlanmadı
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Seçenekler toplanır ve telefondan da değiştirebilirsin. Sınır varsa önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
+t-ceb700c2 = Seçenekler toplanır ve telefondan da değiştirebilirsin. Sınır varsa önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
 
 # pt: Cancelar
 # tr: İptal
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = İptal
 # pt: Conectado agora · {c}
 # tr: Şu an bağlı · {c}
 t-c2955ec1 = Şu an bağlı · { $c }
+
+# pt: Conferindo…
+# tr: Kontrol ediliyor…
+t-cfc236ce = Kontrol ediliyor…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: İzin vermeden önce adın cihazınıza ait olduğunu doğrulayın. İzin verilince albüm isteyebilir, oynatıcıyı yönetebilir ve müzik alabilir; her birini sonradan geri alabilirsiniz.
@@ -5141,6 +5537,10 @@ t-d91b964d = Oynatıcıyı yönet
 # tr: Bağlantıyı kopyala
 t-596718e9 = Bağlantıyı kopyala
 
+# pt: Curtidas
+# tr: Beğenilenler
+t-ab5d87da = Beğenilenler
+
 # pt: Desligada
 # tr: Kapalı
 t-f16429f7 = Kapalı
@@ -5148,6 +5548,10 @@ t-f16429f7 = Kapalı
 # pt: Desligado
 # tr: Kapalı
 t-e7641a39 = Kapalı
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Bu PC'den gelmişler ve yeni seçimde yok. PC'de kalırlar ve tekrar seçersen cihaza geri dönerler. Cihazda zaten olanlara dokunulmaz.
+t-b127e102 = Bu PC'den gelmişler ve yeni seçimde yok. PC'de kalırlar ve tekrar seçersen cihaza geri dönerler. Cihazda zaten olanlara dokunulmaz.
 
 # pt: Esquecer
 # tr: Unut
@@ -5181,6 +5585,18 @@ t-465a42da = Kanalı aç
 # tr: Değiştir
 t-a2b99f7e = Değiştir
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: ÇALMA LİSTELERİNDEN ŞARKILAR
+t-98066a0d = ÇALMA LİSTELERİNDEN ŞARKILAR
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: EN ÇOK DİNLENEN ŞARKILAR
+t-8485b9db = EN ÇOK DİNLENEN ŞARKILAR
+
+# pt: MÚSICAS UMA A UMA
+# tr: TEK TEK ŞARKILAR
+t-32312bc5 = TEK TEK ŞARKILAR
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Hiçbir şey seçilmedi: cihaza yeni bir şey gitmez (zaten orada olanlar kalır).
 t-cbb18a0a = Hiçbir şey seçilmedi: cihaza yeni bir şey gitmez (zaten orada olanlar kalır).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = NELER GİDER
 # pt: O canal dos aparelhos está desligado
 # tr: Cihaz kanalı kapalı
 t-04ee9f7e = Cihaz kanalı kapalı
+
+# pt: O que foi pedido pelo celular
+# tr: Telefondan istenenler
+t-f54694c2 = Telefondan istenenler
 
 # pt: O que vai para {nome}
 # tr: {nome} cihazına giden
@@ -5269,21 +5689,29 @@ t-b42a4313 = İptal et
 # tr: Müzik alma izni olmadan: bu cihaza hiçbir şey gitmez.
 t-5cfbd926 = Müzik alma izni olmadan: bu cihaza hiçbir şey gitmez.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Her zaman albümün tamamı. Sınır varsa önce elle seçilenler, sonra en çok çalınanlar, sonra gerisi gider.
-t-1fc29a33 = Her zaman albümün tamamı. Sınır varsa önce elle seçilenler, sonra en çok çalınanlar, sonra gerisi gider.
+# pt: TAMBÉM
+# tr: AYRICA
+t-661e7f88 = AYRICA
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: "Hepsi" ile gelip o sürede orada çalınmayanları cihazdan kaldırır. Elle seçilenler kalır.
 t-1b498dec = "Hepsi" ile gelip o sürede orada çalınmayanları cihazdan kaldırır. Elle seçilenler kalır.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Hazırlar klasöründeki her şey (opus ve m3u), Syncthing'in yaptığı gibi.
-t-3c690ba7 = Hazırlar klasöründeki her şey (opus ve m3u), Syncthing'in yaptığı gibi.
+# pt: Tirar {a0} e salvar
+# tr: {a0} çıkar ve kaydet
+t-7e8f29b6 = { $a0 } çıkar ve kaydet
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Hazır klasöründeki her şey. Aşağıda işaretlenenler yalnızca alan sınırı varsa önce girer.
+t-cf13456a = Hazır klasöründeki her şey. Aşağıda işaretlenenler yalnızca alan sınırı varsa önce girer.
 
 # pt: Visto {a0}
 # tr: Görüldü {a0}
 t-9baf927f = Görüldü { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: {nome} içinden çıkacak: {a0}
+t-dbc39e1c = { $nome } içinden çıkacak: { $a0 }
 
 # pt: aparelho permitido
 # tr: cihaza izin verildi
@@ -5309,6 +5737,10 @@ t-3e2546dd = çevrimiçi
 # tr: çevrimiçi
 t-82ae43ea = çevrimiçi
 
+# pt: e mais {a0}
+# tr: ve {a0} daha
+t-7abbef95 = ve { $a0 } daha
+
 # pt: vale mais {a0} min
 # tr: {a0} dk daha geçerli
 t-ca2d0456 = { $a0 } dk daha geçerli
@@ -5316,6 +5748,10 @@ t-ca2d0456 = { $a0 } dk daha geçerli
 # pt: vale menos de 1 min
 # tr: 1 dakikadan az geçerli
 t-ee96b5b3 = 1 dakikadan az geçerli
+
+# pt: {a0} de {a1} no aparelho
+# tr: Cihazda {a1} içinden {a0}
+t-929615f6 = Cihazda { $a1 } içinden { $a0 }
 
 # pt: {a0} não couberam no limite
 # tr: {a0} tanesi sınıra sığmadı
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } tanesi temizlikte çıkarıldı
 # tr: {pendentes} tane sizi bekliyor
 t-32bbccef = { $pendentes } tane sizi bekliyor
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ÇALMA LİSTELERİNDEKİ ALBÜMLER
-t-58590746 = ÇALMA LİSTELERİNDEKİ ALBÜMLER
+# pt: ÁLBUNS
+# tr: ALBÜMLER
+t-f59852e1 = ALBÜMLER
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ÇALMA LİSTELERİNDEN TAM ALBÜMLER
+t-a766c725 = ÇALMA LİSTELERİNDEN TAM ALBÜMLER
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: EN ÇOK DİNLENEN ALBÜMLER
+t-93f8807c = EN ÇOK DİNLENEN ALBÜMLER
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Yinelenen parçalar iki kez eklenmez
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Cihazın bu bilgisayarı gösterme biçimi · { $nome }
 # pt: Completar metadados
 # tr: Üst verileri tamamla
 t-efb46554 = Üst verileri tamamla
-
-# pt: Conferindo…
-# tr: Kontrol ediliyor…
-t-cfc236ce = Kontrol ediliyor…
 
 # pt: Conferir
 # tr: Denetle

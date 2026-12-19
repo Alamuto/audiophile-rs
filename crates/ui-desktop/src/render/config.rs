@@ -830,6 +830,22 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
+        let opcoes: Vec<(&'static str, String)> = opcoes.iter().map(|(i, n)| (*i, i18n::tr(n).to_owned())).collect();
+        self.segmentos_prontos(id, &opcoes, atual, largura, acoes, v, cx)
+    }
+
+    /// Os mesmos segmentos com textos montados na hora (números e tamanhos).
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn segmentos_prontos(
+        &mut self,
+        id: &'static str,
+        opcoes: &[(&'static str, String)],
+        atual: usize,
+        largura: f32,
+        acoes: Vec<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
         let chave = format!("seg_{id}");
         self.alvo(&chave, "smooth", atual as f32);
         let x = self.v(&chave, atual as f32);
@@ -870,7 +886,7 @@ impl Casca {
                     .when(!icone.is_empty(), |d| {
                         d.child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
                     })
-                    .child(i18n::tr(nome))
+                    .child(nome.clone())
                     .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }

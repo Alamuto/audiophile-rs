@@ -265,11 +265,17 @@ impl Nucleo {
             return Ok(
                 json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
                               "nome_pc": self.nome, "enderecos": enderecos_diretos(&self.ep),
-                              "selecao": crate::selecao::Selecao::de(&a.selecao).para_json() }),
+                              "selecao": crate::selecao::Selecao::de(&a.selecao).para_json(),
+                              // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
+                              // um PC antigo não entenderia)
+                              "recursos": ["escolha"] }),
             );
         }
         let a = a.ok_or_else(|| interno("sem aparelho"))?;
-        if !matches!(c.op, Operacao::Manifesto | Operacao::Recebidos { .. }) {
+        if !matches!(
+            c.op,
+            Operacao::Manifesto | Operacao::Recebidos { .. } | Operacao::Catalogo { .. } | Operacao::Capas { .. }
+        ) {
             self.ritmo(id)?;
         }
         // fila sem rede

@@ -39,8 +39,17 @@ pub struct AlbumNoManifesto {
     pub arquivos: Vec<ArquivoNoManifesto>,
     /// Artista + álbum normalizados ([`chave_aproximada`]): o aparelho reconhece o álbum que já tem
     /// em outra pasta ou noutra conversão e não baixa de novo. Vazio: o PC não soube ler as tags.
+    ///
+    /// Também vazia no álbum **parcial** (só as músicas escolhidas): um celular antigo compararia "tenho 3
+    /// faixas deste disco" com as 2 que vão e deixaria de receber a que falta. O novo usa a de baixo.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub chave: String,
+    /// Álbum parcial: a chave do disco e quantas músicas ele tem inteiro no PC. Só quem tem o disco todo por
+    /// outro caminho deixa de receber.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub chave_parcial: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub musicas_no_pc: Option<usize>,
 }
 
 /// Artista e álbum reduzidos ao que identifica o disco: minúsculas, sem acento, sem o que está entre
@@ -108,6 +117,12 @@ pub struct Manifesto {
     /// Álbuns tirados pela limpeza do que não toca no aparelho.
     #[serde(default)]
     pub fora_por_limpeza: usize,
+    /// Músicas escolhidas uma a uma que não couberam.
+    #[serde(default)]
+    pub musicas_fora_por_espaco: usize,
+    /// De qual escolha saiu ([`crate::selecao::Selecao::impressao`]).
+    #[serde(default)]
+    pub escolha: String,
 }
 
 impl Manifesto {
@@ -298,6 +313,8 @@ pub fn montar(
             pasta,
             arquivos: v,
             chave: String::new(),
+            chave_parcial: String::new(),
+            musicas_no_pc: None,
         });
     }
     for a in &extras {

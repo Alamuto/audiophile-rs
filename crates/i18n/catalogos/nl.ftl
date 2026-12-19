@@ -32,6 +32,14 @@ t-0df84d4a = de release heeft geen SHA-256
 # tr: geen verbinding
 t-c3c74428 = geen verbinding
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: De collectie op de pc verandert nu. Probeer het zo nog eens.
+t-a4b09184 = De collectie op de pc verandert nu. Probeer het zo nog eens.
+
+# pt: O PC não respondeu
+# tr: De pc reageerde niet
+t-6609c6df = De pc reageerde niet
+
 # pt: Não deu: {message}
 # tr: Mislukt: {message}
 t-bc1a1d3f = Mislukt: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Geen pc gekoppeld
 # pt: Não deu para parear
 # tr: Koppelen mislukt
 t-48d330c9 = Koppelen mislukt
-
-# pt: O PC não respondeu
-# tr: De pc reageerde niet
-t-6609c6df = De pc reageerde niet
 
 # pt: O PC tirou o acesso
 # tr: De pc heeft de toegang ingetrokken
@@ -1460,6 +1464,362 @@ t-e013fe96 = Jouw wachtrij
 # tr: gesynchroniseerd · {origem}
 t-b7fb14c6 = gesynchroniseerd · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: De selectie is ook op de pc veranderd. Ik heb de twee samengevoegd: controleer voor je toepast.
+t-8d071858 = De selectie is ook op de pc veranderd. Ik heb de twee samengevoegd: controleer voor je toepast.
+
+# pt: A lista do PC ainda não veio
+# tr: De lijst van de pc is nog niet binnen
+t-0e272078 = De lijst van de pc is nog niet binnen
+
+# pt: A lista do PC não veio: {motivo}
+# tr: De lijst van de pc kwam niet binnen: {motivo}
+t-7254f2ed = De lijst van de pc kwam niet binnen: { $motivo }
+
+# pt: Aplicando…
+# tr: Toepassen…
+t-709ad462 = Toepassen…
+
+# pt: Aplicar
+# tr: Toepassen
+t-9d5e19e3 = Toepassen
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Hun nummers, en die die later komen
+t-c044091b = Hun nummers, en die die later komen
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: De opties tellen op: wat in een van die opties staat, komt binnen.
+t-ddec7abb = De opties tellen op: wat in een van die opties staat, komt binnen.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: De nummers die je leuk vond, op de pc of hier
+t-1009b6ed = De nummers die je leuk vond, op de pc of hier
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: De {n} nummers die klaarstaan op de pc, en de volgende die binnenkomen
+t-7d22fc4b = De { $n } nummers die klaarstaan op de pc, en de volgende die binnenkomen
+
+# pt: Buscar artista
+# tr: Artiest zoeken
+t-c50fec73 = Artiest zoeken
+
+# pt: Buscar música, artista ou álbum
+# tr: Zoek nummer, artiest of album
+t-84dff437 = Zoek nummer, artiest of album
+
+# pt: Buscar playlist
+# tr: Afspeellijst zoeken
+t-70212db1 = Afspeellijst zoeken
+
+# pt: Buscar álbum ou artista
+# tr: Album of artiest zoeken
+t-0a8322d3 = Album of artiest zoeken
+
+# pt: Busque e marque as que quiser
+# tr: Zoek en vink aan wat je wilt
+t-05df33b4 = Zoek en vink aan wat je wilt
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Met Alles aan en zonder ruimtelimiet komt alles binnen. De opties hieronder tellen alleen mee als je een limiet instelt.
+t-fc492529 = Met Alles aan en zonder ruimtelimiet komt alles binnen. De opties hieronder tellen alleen mee als je een limiet instelt.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Met Alles aan geven de opties hieronder aan wat als eerste in de ruimte komt die je hebt gegeven.
+t-53fc4456 = Met Alles aan geven de opties hieronder aan wat als eerste in de ruimte komt die je hebt gegeven.
+
+# pt: Conferir a escolha
+# tr: Selectie controleren
+t-c32970f5 = Selectie controleren
+
+# pt: Conferir e aplicar
+# tr: Controleren en toepassen
+t-4726202c = Controleren en toepassen
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Controleer de spelling of verander het filter.
+t-5f26ab61 = Controleer de spelling of verander het filter.
+
+# pt: Descartar
+# tr: Weggooien
+t-98568a5a = Weggooien
+
+# pt: Desmarcar todos
+# tr: Alles uitvinken
+t-1a62c54c = Alles uitvinken
+
+# pt: Desmarcar {x}
+# tr: {x} uitvinken
+t-b4d3d0bb = { $x } uitvinken
+
+# pt: E o que entrar nele depois
+# tr: En wat er later bij komt
+t-71c76592 = En wat er later bij komt
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Het wordt de eerste keer gelezen als de telefoon de pc vindt. Daarna wordt het bewaard, en je kunt ook zonder de pc kiezen.
+t-41cf2b0a = Het wordt de eerste keer gelezen als de telefoon de pc vindt. Daarna wordt het bewaard, en je kunt ook zonder de pc kiezen.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Eerst de nummers één voor één, dan de rest die met de hand is gekozen, de meest gespeelde en tot slot wat overblijft.
+t-da36909c = Eerst de nummers één voor één, dan de rest die met de hand is gekozen, de meest gespeelde en tot slot wat overblijft.
+
+# pt: Escolha aplicada
+# tr: Selectie toegepast
+t-e7579347 = Selectie toegepast
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Selectie opgeslagen op de pc. Zet “Muziek van de pc ontvangen” aan zodat het binnenkomt.
+t-c21a2a8d = Selectie opgeslagen op de pc. Zet “Muziek van de pc ontvangen” aan zodat het binnenkomt.
+
+# pt: Escolher as músicas
+# tr: Nummers kiezen
+t-6e23498f = Nummers kiezen
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Gekozen die niet meer op de pc staan
+t-cc3dbadb = Gekozen die niet meer op de pc staan
+
+# pt: Esconder a lista
+# tr: Lijst verbergen
+t-26b23212 = Lijst verbergen
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Dit album staat niet meer in de lijst van de pc
+t-7e17b9ad = Dit album staat niet meer in de lijst van de pc
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Er mist {a}. Stel een ruimtelimiet in of kies minder.
+t-05dbc78f = Er mist { $a }. Stel een ruimtelimiet in of kies minder.
+
+# pt: Fazendo a conta no PC…
+# tr: Bezig met rekenen op de pc…
+t-4c60560c = Bezig met rekenen op de pc…
+
+# pt: Fora do limite de espaço
+# tr: Over de ruimtelimiet
+t-da58a5e7 = Over de ruimtelimiet
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Hier opgeslagen. De pc is nodig om te controleren en toe te passen.
+t-d489c8e7 = Hier opgeslagen. De pc is nodig om te controleren en toe te passen.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Er zijn wijzigingen die nog niet zijn toegepast
+t-8d11bf78 = Er zijn wijzigingen die nog niet zijn toegepast
+
+# pt: Inteiros
+# tr: Hele
+t-587f3090 = Hele
+
+# pt: Já vem com o artista
+# tr: Komt al met de artiest
+t-9f4926cb = Komt al met de artiest
+
+# pt: Já vem com o álbum
+# tr: Komt al met het album
+t-51575583 = Komt al met het album
+
+# pt: Lendo a lista do PC…
+# tr: Lijst van de pc lezen…
+t-63d11491 = Lijst van de pc lezen…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Lijst van de pc lezen… {n}
+t-4b12923d = Lijst van de pc lezen… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Hele albums meenemen
+t-c715016e = Hele albums meenemen
+
+# pt: Ligar agora
+# tr: Nu aanzetten
+t-3b0dafbc = Nu aanzetten
+
+# pt: Limite de espaço no celular
+# tr: Ruimtelimiet op de telefoon
+t-47b7ba59 = Ruimtelimiet op de telefoon
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Opruimen aan: op de pc gaat alles dat via Alles kwam en al {n} maanden niet is gespeeld, hier weg.
+t-318a6590 = Opruimen aan: op de pc gaat alles dat via Alles kwam en al { $n } maanden niet is gespeeld, hier weg.
+
+# pt: Mais tocadas
+# tr: Meest gespeeld
+t-cd4950e0 = Meest gespeeld
+
+# pt: Marcados ({n})
+# tr: Aangevinkt ({n})
+t-847b7e88 = Aangevinkt ({ $n })
+
+# pt: Marcar todos
+# tr: Alles aanvinken
+t-1e1c83ae = Alles aanvinken
+
+# pt: Marcar {x}
+# tr: {x} aanvinken
+t-d0b1dffd = { $x } aanvinken
+
+# pt: Músicas mais tocadas
+# tr: Meest gespeelde nummers
+t-f9df7cbb = Meest gespeelde nummers
+
+# pt: Músicas uma a uma
+# tr: Nummers één voor één
+t-fa5e5065 = Nummers één voor één
+
+# pt: Nada escolhido
+# tr: Niets gekozen
+t-76f4f7f7 = Niets gekozen
+
+# pt: Nada marcado ainda
+# tr: Nog niets aangevinkt
+t-c8019c11 = Nog niets aangevinkt
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Er komt niets nieuws binnen, en wat al op de telefoon staat blijft.
+t-483c1124 = Er komt niets nieuws binnen, en wat al op de telefoon staat blijft.
+
+# pt: Nada: já está tudo aqui
+# tr: Niets: alles staat hier al
+t-f8339cdb = Niets: alles staat hier al
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Op de pc en deze telefoon. De lijst verandert vanzelf met wat je luistert.
+t-3945aecd = Op de pc en deze telefoon. De lijst verandert vanzelf met wat je luistert.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Op de pc blijven ze staan, en komen terug als je ze opnieuw kiest. Wat niet van de pc kwam, wordt niet aangeraakt.
+t-1c550db8 = Op de pc blijven ze staan, en komen terug als je ze opnieuw kiest. Wat niet van de pc kwam, wordt niet aangeraakt.
+
+# pt: No celular, no fim
+# tr: Op de telefoon na afloop
+t-47af7d6b = Op de telefoon na afloop
+
+# pt: Não cabe no celular
+# tr: Past niet op de telefoon
+t-4fccb17e = Past niet op de telefoon
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: De Audiophile op de pc kan de selectie van hieruit nog niet ontvangen. Werk het programma op de pc bij. Ondertussen blijft wat daar onder Apparaten is gekozen binnenkomen.
+t-523a3812 = De Audiophile op de pc kan de selectie van hieruit nog niet ontvangen. Werk het programma op de pc bij. Ondertussen blijft wat daar onder Apparaten is gekozen binnenkomen.
+
+# pt: O que eu pedi daqui
+# tr: Wat ik hier heb gevraagd
+t-f6e81d3d = Wat ik hier heb gevraagd
+
+# pt: O que recebo do PC
+# tr: Wat ik van de pc ontvang
+t-b4a3fe99 = Wat ik van de pc ontvang
+
+# pt: O álbum inteiro
+# tr: Het hele album
+t-9185d8b6 = Het hele album
+
+# pt: O álbum vem inteiro.
+# tr: Het hele album komt binnen.
+t-ae28ac9c = Het hele album komt binnen.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Verzoeken die op deze telefoon worden gedaan, komen binnen zodra ze klaar zijn
+t-2d0f7b86 = Verzoeken die op deze telefoon worden gedaan, komen binnen zodra ze klaar zijn
+
+# pt: Outro número
+# tr: Ander getal
+t-0c0aba1e = Ander getal
+
+# pt: Para baixar
+# tr: Om te downloaden
+t-33619016 = Om te downloaden
+
+# pt: Quantas músicas mais tocadas?
+# tr: Hoeveel meest gespeelde nummers?
+t-dd2e1a95 = Hoeveel meest gespeelde nummers?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Hoeveel meest gespeelde albums?
+t-19cf9528 = Hoeveel meest gespeelde albums?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Muziek van de pc ontvangen staat uit op deze telefoon.
+t-56ed624f = Muziek van de pc ontvangen staat uit op deze telefoon.
+
+# pt: Saem do celular
+# tr: Verlaten de telefoon
+t-a8b698b6 = Verlaten de telefoon
+
+# pt: Sai do celular
+# tr: Verlaat de telefoon
+t-e5f888b3 = Verlaat de telefoon
+
+# pt: Sem limite
+# tr: Geen limiet
+t-98fe173a = Geen limiet
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Geen pc nu. Wat je wijzigt wordt hier bewaard, en je controleert en past toe als hij er weer is.
+t-f298707b = Geen pc nu. Wat je wijzigt wordt hier bewaard, en je controleert en past toe als hij er weer is.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Alleen wat in de map Klaar van de pc staat kan worden ontvangen. {n} uit de bibliotheek daar staan er nog niet in en verschijnen hier niet.
+t-ef5defcf = Alleen wat in de map Klaar van de pc staat kan worden ontvangen. { $n } uit de bibliotheek daar staan er nog niet in en verschijnen hier niet.
+
+# pt: Tirar {n} e aplicar
+# tr: {n} verwijderen en toepassen
+t-dca8c588 = { $n } verwijderen en toepassen
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Alle nummers die klaarstaan op de pc, en de volgende die binnenkomen
+t-8292acf6 = Alle nummers die klaarstaan op de pc, en de volgende die binnenkomen
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Alle albums, en de volgende die binnenkomen
+t-80afaa86 = Alle albums, en de volgende die binnenkomen
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Tik op de regels van “Alle” om aan te vinken.
+t-3d0e194f = Tik op de regels van “Alle” om aan te vinken.
+
+# pt: Tudo o que está pronto no PC
+# tr: Alles wat klaarstaat op de pc
+t-12cba937 = Alles wat klaarstaat op de pc
+
+# pt: Usar
+# tr: Gebruiken
+t-e89bbd4e = Gebruiken
+
+# pt: Ver as músicas de {x}
+# tr: Nummers van {x} bekijken
+t-4728dd2e = Nummers van { $x } bekijken
+
+# pt: Ver quais
+# tr: Bekijk welke
+t-9025b8e7 = Bekijk welke
+
+# pt: Volte e escolha outro.
+# tr: Ga terug en kies een andere.
+t-a2db786e = Ga terug en kies een andere.
+
+# pt: e mais {n}
+# tr: en nog {n}
+t-c82df446 = en nog { $n }
+
+# pt: {n} para baixar
+# tr: {n} om te downloaden
+t-d220c912 = { $n } om te downloaden
+
+# pt: {n} para escolher
+# tr: {n} om te kiezen
+t-d96e794c = { $n } om te kiezen
+
+# pt: {n} saem
+# tr: {n} gaan weg
+t-ad1a4ddf = { $n } gaan weg
+
+# pt: Álbuns mais tocados
+# tr: Meest gespeelde albums
+t-7453233c = Meest gespeelde albums
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Willekeurig, zodat ik kan zien dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie. Tik om te wijzigen.
 t-5adb278c = Willekeurig, zodat ik kan zien dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie. Tik om te wijzigen.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = De pc heeft de toegang van deze telefoon ingetrokken. Vergeet de pc
 # tr: De telefoon stopt met aanvragen en synchroniseren. De muziek die al is aangekomen blijft staan.
 t-40d983ac = De telefoon stopt met aanvragen en synchroniseren. De muziek die al is aangekomen blijft staan.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: De albums die je op de pc kiest, komen vanzelf aan
-t-b9f22cc2 = De albums die je op de pc kiest, komen vanzelf aan
+# pt: O que você escolher chega sozinho
+# tr: Wat je kiest komt vanzelf binnen
+t-8065b58b = Wat je kiest komt vanzelf binnen
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Of tik met de systeemcamera op de QR-link: de app opent en begint meteen met koppelen.
@@ -1632,6 +1992,10 @@ t-05a79849 = Alleen via wifi
 # tr: Nu alleen via de relay (traag, ongeveer 0,1 MB/s): synchroniseren wacht op een directe verbinding. "Nu synchroniseren" gaat toch door.
 t-8e336fa9 = Nu alleen via de relay (traag, ongeveer 0,1 MB/s): synchroniseren wacht op een directe verbinding. "Nu synchroniseren" gaat toch door.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Alleen wat van de pc kwam en niet meer in de selectie staat, gaat weg. Op de pc verandert niets. Wat al op de telefoon stond, blijft.
+t-07765419 = Alleen wat van de pc kwam en niet meer in de selectie staat, gaat weg. Op de pc verandert niets. Wat al op de telefoon stond, blijft.
+
 # pt: Só sem perdas
 # tr: Alleen lossless
 t-777900bc = Alleen lossless
@@ -1639,6 +2003,10 @@ t-777900bc = Alleen lossless
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Probeert het zo vanzelf opnieuw.
 t-c6c17d6d = Probeert het zo vanzelf opnieuw.
+
+# pt: Tirar {n} do celular?
+# tr: {n} van de telefoon verwijderen?
+t-cfca2313 = { $n } van de telefoon verwijderen?
 
 # pt: Tocando no PC
 # tr: Speelt op de pc
@@ -1651,10 +2019,6 @@ t-e1e4c340 = nieuw bestand
 # pt: arquivos novos
 # tr: nieuwe bestanden
 t-86dce790 = nieuwe bestanden
-
-# pt: e mais {n}
-# tr: en nog {n}
-t-c82df446 = en nog { $n }
 
 # pt: erro
 # tr: fout
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } verzoek(en) wachten tot de pc weer online is
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} verzoek(en) in de wachtrij: {motivo}. Wordt vanzelf opnieuw geprobeerd.
 t-b9254fb1 = { $naFila } verzoek(en) in de wachtrij: { $motivo }. Wordt vanzelf opnieuw geprobeerd.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} horen niet meer bij de selectie en blijven op de telefoon.
+t-530557ad = { $n } horen niet meer bij de selectie en blijven op de telefoon.
 
 # pt: Última sincronização: {novo}
 # tr: Laatste synchronisatie: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = meldt zich voortaan vanzelf aan bij het openen
 # tr: geen account ingesteld; meld je aan bij Soulseek › Account
 t-dcf833a7 = geen account ingesteld; meld je aan bij Soulseek › Account
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: de collectie van de pc is veranderd; begin de lijst opnieuw
+t-8312cb6c = de collectie van de pc is veranderd; begin de lijst opnieuw
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: de selectie is op de pc veranderd; controleer opnieuw
+t-f040ef51 = de selectie is op de pc veranderd; controleer opnieuw
+
 # pt: a esteira está desligada no PC
 # tr: de pijplijn staat uit op de pc
 t-fa25152b = de pijplijn staat uit op de pc
@@ -2812,9 +3188,17 @@ t-d8f6db27 = niet via deze weg
 # tr: de pc heeft geen venster: niets te bedienen
 t-5cc3a975 = de pc heeft geen venster: niets te bedienen
 
+# pt: o PC não achou a pasta de prontos
+# tr: de pc kon de map Klaar niet vinden
+t-fa89c988 = de pc kon de map Klaar niet vinden
+
 # pt: o PC não está conectado ao Soulseek
 # tr: de pc is niet verbonden met Soulseek
 t-3691cb99 = de pc is niet verbonden met Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: wat van de telefoon weggaat is veranderd; controleer opnieuw
+t-780c9aff = wat van de telefoon weggaat is veranderd; controleer opnieuw
 
 # pt: pedido não encontrado
 # tr: verzoek niet gevonden
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · tot { $a0 }
 # tr:  · verwijdert wat al {a0} maanden niet is afgespeeld
 t-48bbdc74 = {""} · verwijdert wat al { $a0 } maanden niet is afgespeeld
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: De selectie is op de telefoon veranderd terwijl je bewerkte. Ik heb de twee samengevoegd: controleer en sla opnieuw op.
+t-098b65cd = De selectie is op de telefoon veranderd terwijl je bewerkte. Ik heb de twee samengevoegd: controleer en sla opnieuw op.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Opslaan mislukt: { $e }
 # tr: Het kanaal is niet gestart: {e}
 t-4862fb5b = Het kanaal is niet gestart: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Wat het apparaat verlaat is zojuist veranderd. Sla opnieuw op om te controleren.
+t-bd5ae6d1 = Wat het apparaat verlaat is zojuist veranderd. Sla opnieuw op om te controleren.
+
 # pt: Para correr
 # tr: Om te hardlopen
 t-bc4e0e38 = Om te hardlopen
@@ -3080,13 +3472,33 @@ t-7e24d0ad = artiest
 # tr: artiesten
 t-71f4cd7a = artiesten
 
-# pt: as {a0} mais tocadas
-# tr: de {a0} meest afgespeelde
-t-0c0f81d1 = de { $a0 } meest afgespeelde
+# pt: as curtidas
+# tr: de gelikete nummers
+t-0c7b3b08 = de gelikete nummers
+
+# pt: as {a0} músicas mais tocadas
+# tr: de {a0} meest gespeelde nummers
+t-abfc5e84 = de { $a0 } meest gespeelde nummers
+
+# pt: música
+# tr: nummer
+t-f702a791 = nummer
+
+# pt: músicas
+# tr: nummers
+t-bb2e48c6 = nummers
 
 # pt: o aparelho
 # tr: het apparaat
 t-ec723b58 = het apparaat
+
+# pt: os pedidos do celular
+# tr: de verzoeken van de telefoon
+t-d7a2fd50 = de verzoeken van de telefoon
+
+# pt: os {a0} álbuns mais tocados
+# tr: de {a0} meest gespeelde albums
+t-4271e4eb = de { $a0 } meest gespeelde albums
 
 # pt: playlist
 # tr: afspeellijst
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = navigeren
 # tr: 12 maanden
 t-e5e3db39 = 12 maanden
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 maanden
 t-b76c42c1 = 3 maanden
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 maanden
 t-b98e4012 = 6 maanden
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ARTIESTEN
@@ -5113,13 +5505,13 @@ t-03e9deba = ARTIESTEN
 # tr: ARTIESTEN EERST
 t-ae3f303f = ARTIESTEN EERST
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: MEEST AFGESPEELD (EN HUN ALBUMS)
-t-eeb4adf0 = MEEST AFGESPEELD (EN HUN ALBUMS)
-
 # pt: Ainda não conectou
 # tr: Nog niet verbonden
 t-d0f67a4b = Nog niet verbonden
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: De opties tellen op, en je kunt ze ook vanaf de telefoon wijzigen. Met limiet komen eerst de nummers één voor één binnen, dan de rest die met de hand is gekozen, de meest gespeelde en tot slot wat overblijft.
+t-ceb700c2 = De opties tellen op, en je kunt ze ook vanaf de telefoon wijzigen. Met limiet komen eerst de nummers één voor één binnen, dan de rest die met de hand is gekozen, de meest gespeelde en tot slot wat overblijft.
 
 # pt: Cancelar
 # tr: Annuleren
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Annuleren
 # pt: Conectado agora · {c}
 # tr: Nu verbonden · {c}
 t-c2955ec1 = Nu verbonden · { $c }
+
+# pt: Conferindo…
+# tr: Controleren…
+t-cfc236ce = Controleren…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Controleer of de naam die van je apparaat is voordat je toestemming geeft. Met toestemming kan het albums aanvragen, de speler bedienen en muziek ontvangen; je kunt elk onderdeel later weer intrekken.
@@ -5141,6 +5537,10 @@ t-d91b964d = De speler bedienen
 # tr: Link kopiëren
 t-596718e9 = Link kopiëren
 
+# pt: Curtidas
+# tr: Likes
+t-ab5d87da = Likes
+
 # pt: Desligada
 # tr: Uit
 t-f16429f7 = Uit
@@ -5148,6 +5548,10 @@ t-f16429f7 = Uit
 # pt: Desligado
 # tr: Uit
 t-e7641a39 = Uit
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijven op de pc, en komen terug op het apparaat als je ze opnieuw kiest. Wat al op het apparaat stond, wordt niet aangeraakt.
+t-b127e102 = Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijven op de pc, en komen terug op het apparaat als je ze opnieuw kiest. Wat al op het apparaat stond, wordt niet aangeraakt.
 
 # pt: Esquecer
 # tr: Vergeten
@@ -5181,6 +5585,18 @@ t-465a42da = Het kanaal aanzetten
 # tr: Wijzigen
 t-a2b99f7e = Wijzigen
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: NUMMERS UIT AFSPEELLIJSTEN
+t-98066a0d = NUMMERS UIT AFSPEELLIJSTEN
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: MEEST GESPEELDE NUMMERS
+t-8485b9db = MEEST GESPEELDE NUMMERS
+
+# pt: MÚSICAS UMA A UMA
+# tr: NUMMERS ÉÉN VOOR ÉÉN
+t-32312bc5 = NUMMERS ÉÉN VOOR ÉÉN
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Niets gekozen: er gaat niets nieuws naar het apparaat (wat er al staat, blijft).
 t-cbb18a0a = Niets gekozen: er gaat niets nieuws naar het apparaat (wat er al staat, blijft).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = WAT ER GAAT
 # pt: O canal dos aparelhos está desligado
 # tr: Het apparatenkanaal staat uit
 t-04ee9f7e = Het apparatenkanaal staat uit
+
+# pt: O que foi pedido pelo celular
+# tr: Wat vanaf de telefoon is gevraagd
+t-f54694c2 = Wat vanaf de telefoon is gevraagd
 
 # pt: O que vai para {nome}
 # tr: Wat er naar {nome} gaat
@@ -5269,21 +5689,29 @@ t-b42a4313 = Intrekken
 # tr: Zonder toestemming om muziek te ontvangen: er gaat niets naar dit apparaat.
 t-5cfbd926 = Zonder toestemming om muziek te ontvangen: er gaat niets naar dit apparaat.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Altijd hele albums. Met een limiet gaat eerst wat met de hand is gekozen, daarna het meest afgespeelde, dan de rest.
-t-1fc29a33 = Altijd hele albums. Met een limiet gaat eerst wat met de hand is gekozen, daarna het meest afgespeelde, dan de rest.
+# pt: TAMBÉM
+# tr: OOK
+t-661e7f88 = OOK
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Haalt van het apparaat wat via "alles" kwam en in die tijd daar niet is afgespeeld. Met de hand gekozen items blijven.
 t-1b498dec = Haalt van het apparaat wat via "alles" kwam en in die tijd daar niet is afgespeeld. Met de hand gekozen items blijven.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Alles wat in de map Klaar staat (opus en m3u), zoals Syncthing deed.
-t-3c690ba7 = Alles wat in de map Klaar staat (opus en m3u), zoals Syncthing deed.
+# pt: Tirar {a0} e salvar
+# tr: {a0} verwijderen en opslaan
+t-7e8f29b6 = { $a0 } verwijderen en opslaan
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Alles in de map Klaar. Wat hieronder is aangevinkt komt alleen eerst binnen als er een ruimtelimiet is.
+t-cf13456a = Alles in de map Klaar. Wat hieronder is aangevinkt komt alleen eerst binnen als er een ruimtelimiet is.
 
 # pt: Visto {a0}
 # tr: Gezien {a0}
 t-9baf927f = Gezien { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Gaan weg van {nome}: {a0}
+t-dbc39e1c = Gaan weg van { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: apparaat toegestaan
@@ -5309,6 +5737,10 @@ t-3e2546dd = online
 # tr: online
 t-82ae43ea = online
 
+# pt: e mais {a0}
+# tr: en {a0} meer
+t-7abbef95 = en { $a0 } meer
+
 # pt: vale mais {a0} min
 # tr: nog {a0} min geldig
 t-ca2d0456 = nog { $a0 } min geldig
@@ -5316,6 +5748,10 @@ t-ca2d0456 = nog { $a0 } min geldig
 # pt: vale menos de 1 min
 # tr: nog minder dan 1 min geldig
 t-ee96b5b3 = nog minder dan 1 min geldig
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} van {a1} op het apparaat
+t-929615f6 = { $a0 } van { $a1 } op het apparaat
 
 # pt: {a0} não couberam no limite
 # tr: {a0} pasten niet binnen de limiet
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } zijn verwijderd bij het opschonen
 # tr: {pendentes} wachten op jou
 t-32bbccef = { $pendentes } wachten op jou
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBUMS UIT AFSPEELLIJSTEN
-t-58590746 = ALBUMS UIT AFSPEELLIJSTEN
+# pt: ÁLBUNS
+# tr: ALBUMS
+t-f59852e1 = ALBUMS
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: HELE ALBUMS UIT AFSPEELLIJSTEN
+t-a766c725 = HELE ALBUMS UIT AFSPEELLIJSTEN
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: MEEST GESPEELDE ALBUMS
+t-93f8807c = MEEST GESPEELDE ALBUMS
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Dubbele nummers komen niet twee keer binnen
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Hoe het apparaat deze computer toont · { $nome }
 # pt: Completar metadados
 # tr: Metadata aanvullen
 t-efb46554 = Metadata aanvullen
-
-# pt: Conferindo…
-# tr: Controleren…
-t-cfc236ce = Controleren…
 
 # pt: Conferir
 # tr: Controleren

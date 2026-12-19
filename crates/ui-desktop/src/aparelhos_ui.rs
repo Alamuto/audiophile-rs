@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use core_model::Permission;
+use engine::escolha::{NaoGravou, Previa};
 use engine::sincronia::{Andamento, MudarAparelho};
 use gpui_kit::{ClipboardItem, Context, Window};
 use sync::aparelhos::{Aparelho, EstadoAparelho};
@@ -48,6 +49,13 @@ pub struct EditorEscolha {
     pub id: String,
     pub nome: String,
     pub s: Selecao,
+    /// A escolha de onde a edição partiu: se o celular a mudar no meio, as duas se juntam em vez de uma
+    /// apagar a outra.
+    pub base: Selecao,
+    /// A conta do que sai do aparelho está sendo feita.
+    pub conferindo: bool,
+    /// Há música que sai do aparelho: o diálogo mostra quais e só grava com o "sim".
+    pub saida: Option<Previa>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -67,10 +75,19 @@ pub enum AcaoAparelhos {
     EscTudo(bool),
     EscArtista(String),
     EscPlaylist(String),
+    EscAlbum(String),
+    EscMusica(String),
+    EscPlaylistMusicas(String),
+    EscCurtidas,
+    EscPedidos,
     EscMais(u32),
+    EscMaisMusicas(u32),
     EscLimite(u64),
     EscLimpeza(u32),
     EscSalvar,
+    /// Depois de ver o que sai do aparelho: grava, ou volta a editar.
+    EscConfirmar,
+    EscVoltar,
 }
 
 pub fn ordem(e: EstadoAparelho) -> u8 {
@@ -81,7 +98,7 @@ pub fn ordem(e: EstadoAparelho) -> u8 {
     }
 }
 
-/// "Tudo", "2 artistas, 1 playlist e as 50 mais tocadas", com o limite.
+/// "Tudo", "2 artistas, 1 playlist e as 50 músicas mais tocadas", com o limite.
 pub fn resumo(s: &Selecao) -> String {
     use crate::slsk_ui::plural;
     let mut partes = Vec::new();
@@ -94,11 +111,32 @@ pub fn resumo(s: &Selecao) -> String {
     if !s.albuns.is_empty() {
         partes.push(plural(s.albuns.len(), tr!("álbum"), tr!("álbuns")));
     }
-    if !s.playlists.is_empty() {
-        partes.push(plural(s.playlists.len(), tr!("playlist"), tr!("playlists")));
+    if !s.musicas.is_empty() {
+        partes.push(plural(s.musicas.len(), tr!("música"), tr!("músicas")));
+    }
+    // a mesma playlist pode estar nos dois modos
+    let mut playlists: Vec<String> = s
+        .playlists
+        .iter()
+        .chain(&s.playlists_musicas)
+        .map(|x| x.to_lowercase())
+        .collect();
+    playlists.sort();
+    playlists.dedup();
+    if !playlists.is_empty() {
+        partes.push(plural(playlists.len(), tr!("playlist"), tr!("playlists")));
+    }
+    if s.curtidas {
+        partes.push(tr!("as curtidas").to_owned());
+    }
+    if s.pedidos {
+        partes.push(tr!("os pedidos do celular").to_owned());
+    }
+    if s.mais_musicas > 0 {
+        partes.push(trf!("as {a0} músicas mais tocadas", a0 = s.mais_musicas));
     }
     if s.mais_tocadas > 0 {
-        partes.push(trf!("as {a0} mais tocadas", a0 = s.mais_tocadas));
+        partes.push(trf!("os {a0} álbuns mais tocados", a0 = s.mais_tocadas));
     }
     let mut t = match partes.len() {
         0 => tr!("Nada").to_owned(),
@@ -287,8 +325,15 @@ impl Casca {
         let escolha = Selecao {
             tudo: false,
             artistas: vec![tr!("Portishead").into(), tr!("Massive Attack").into()],
-            playlists: vec![tr!("Domingo").into()],
-            mais_tocadas: 50,
+            albuns: vec!["Björk/Homogenic".into()],
+            musicas: vec![
+                "Radiohead/OK Computer/02 Paranoid Android.opus".into(),
+                "Radiohead/OK Computer/06 Karma Police.opus".into(),
+                "Titãs/Cabeça Dinossauro/05 Polícia.opus".into(),
+            ],
+            playlists_musicas: vec![tr!("Domingo").into()],
+            curtidas: true,
+            mais_musicas: 200,
             limite_mb: 32 * 1024,
             ..Default::default()
         };
@@ -341,7 +386,11 @@ impl Casca {
                     no_aparelho: 41,
                     bytes_escolhidos: 9_800 * 1024 * 1024,
                     fora_por_espaco: 3,
-                    fora_por_limpeza: 0,
+                    musicas: 712,
+                    musicas_no_aparelho: 455,
+                    parciais: 21,
+                    musicas_fora_por_espaco: 34,
+                    ..Default::default()
                 },
             ),
             (
@@ -350,8 +399,9 @@ impl Casca {
                     escolhidos: 212,
                     no_aparelho: 212,
                     bytes_escolhidos: 31_200 * 1024 * 1024,
-                    fora_por_espaco: 0,
-                    fora_por_limpeza: 0,
+                    musicas: 2_480,
+                    musicas_no_aparelho: 2_480,
+                    ..Default::default()
                 },
             ),
         ]
@@ -454,26 +504,53 @@ impl Casca {
                 let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
                     return;
                 };
-                self.listas.dialogo = Some(Dialogo::Escolha(EditorEscolha {
+                self.listas.dialogo = Some(Dialogo::Escolha(Box::new(EditorEscolha {
                     id: id.clone(),
                     nome: ap.nome.clone(),
                     s: Selecao::de(&ap.selecao),
-                }));
+                    base: Selecao::de(&ap.selecao),
+                    conferindo: false,
+                    saida: None,
+                })));
                 self.alvo("dialogo", "smooth", 1.0);
             }
             AcaoAparelhos::EscSalvar => {
-                let ed = match self.listas.dialogo.as_ref() {
-                    Some(Dialogo::Escolha(ed)) => ed.clone(),
+                let ed = match self.listas.dialogo.as_mut() {
+                    Some(Dialogo::Escolha(ed)) if !ed.conferindo && ed.saida.is_none() => ed,
                     _ => return,
                 };
-                match self.motor.aparelho_escolher(&ed.id, ed.s.clone()) {
-                    Ok(_) => {
-                        self.fechar_dialogo(window, cx);
-                        self.avisar(format!("{}: {}", ed.nome, resumo(&ed.s)), false);
-                    }
-                    Err(e) => self.avisar(trf!("Não gravei: {e}", e = e), true),
-                }
-                self.aparelhos_recarregar(cx);
+                let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == ed.id).cloned() else {
+                    return;
+                };
+                // o que sai do aparelho é contado antes, fora da linha da interface (lê a pasta dos prontos)
+                ed.conferindo = true;
+                let (motor, s) = (self.motor.clone(), ed.s.clone());
+                cx.spawn_in(window, async move |this, cx| {
+                    let previa = cx
+                        .background_executor()
+                        .spawn(async move { motor.previa_da_escolha(&ap, &s) })
+                        .await;
+                    let _ = this.update_in(cx, |me, window, cx| {
+                        let Some(Dialogo::Escolha(ed)) = me.listas.dialogo.as_mut() else {
+                            return;
+                        };
+                        ed.conferindo = false;
+                        match previa {
+                            Ok(p) if p.sair_musicas > 0 => ed.saida = Some(p),
+                            // sem a pasta dos prontos não há o que conferir (nem o que sair)
+                            _ => me.gravar_escolha(None, window, cx),
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoAparelhos::EscConfirmar => {
+                let max = match self.listas.dialogo.as_ref() {
+                    Some(Dialogo::Escolha(ed)) => ed.saida.as_ref().map(|p| p.sair_arquivos),
+                    _ => return,
+                };
+                self.gravar_escolha(max, window, cx);
             }
             outra => {
                 let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_mut() else {
@@ -491,13 +568,60 @@ impl Casca {
                     AcaoAparelhos::EscTudo(t) => s.tudo = *t,
                     AcaoAparelhos::EscArtista(x) => alternar(&mut s.artistas, x),
                     AcaoAparelhos::EscPlaylist(x) => alternar(&mut s.playlists, x),
+                    AcaoAparelhos::EscAlbum(x) => alternar(&mut s.albuns, x),
+                    AcaoAparelhos::EscMusica(x) => alternar(&mut s.musicas, x),
+                    AcaoAparelhos::EscPlaylistMusicas(x) => alternar(&mut s.playlists_musicas, x),
+                    AcaoAparelhos::EscCurtidas => s.curtidas = !s.curtidas,
+                    AcaoAparelhos::EscPedidos => s.pedidos = !s.pedidos,
+                    AcaoAparelhos::EscVoltar => ed.saida = None,
                     AcaoAparelhos::EscMais(n) => s.mais_tocadas = *n,
+                    AcaoAparelhos::EscMaisMusicas(n) => s.mais_musicas = *n,
                     AcaoAparelhos::EscLimite(mb) => s.limite_mb = *mb,
                     AcaoAparelhos::EscLimpeza(m) => s.limpeza_meses = *m,
                     _ => {}
                 }
             }
         }
+    }
+}
+
+impl Casca {
+    /// Grava a escolha do diálogo. Se o celular a mudou no meio, junta as duas e deixa o diálogo aberto para
+    /// a pessoa ver e salvar de novo.
+    fn gravar_escolha(&mut self, sair: Option<usize>, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::listas::Dialogo;
+        let ed = match self.listas.dialogo.as_ref() {
+            Some(Dialogo::Escolha(ed)) => ed.clone(),
+            _ => return,
+        };
+        let r = self
+            .motor
+            .aparelho_escolher_de(&ed.id, ed.s.clone(), Some(&ed.base), sair);
+        let aberto = match self.listas.dialogo.as_mut() {
+            Some(Dialogo::Escolha(ed)) => ed,
+            _ => return,
+        };
+        aberto.saida = None;
+        match r {
+            Ok(_) => {
+                self.fechar_dialogo(window, cx);
+                self.avisar(format!("{}: {}", ed.nome, resumo(&ed.s)), false);
+            }
+            Err(NaoGravou::Mudou(atual)) => {
+                aberto.s = Selecao::juntar(&ed.base, &ed.s, &atual);
+                aberto.base = *atual;
+                self.avisar(
+                    tr!("A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo."),
+                    true,
+                );
+            }
+            Err(NaoGravou::SaiMais(_)) => self.avisar(
+                tr!("O que sai do aparelho mudou agora há pouco. Salve de novo para conferir."),
+                true,
+            ),
+            Err(NaoGravou::Erro(e)) => self.avisar(trf!("Não gravei: {e}", e = e), true),
+        }
+        self.aparelhos_recarregar(cx);
     }
 }
 
@@ -516,7 +640,23 @@ mod testes {
             limite_mb: 32 * 1024,
             ..Default::default()
         };
-        assert_eq!(resumo(&s), "2 artistas, 1 playlist e as 50 mais tocadas · até 32 GB");
+        assert_eq!(
+            resumo(&s),
+            "2 artistas, 1 playlist e os 50 álbuns mais tocados · até 32 GB"
+        );
+        let s = Selecao {
+            tudo: false,
+            musicas: vec!["A/B/1.opus".into()],
+            playlists: vec!["P".into()],
+            playlists_musicas: vec!["p".into(), "Q".into()],
+            curtidas: true,
+            mais_musicas: 200,
+            ..Default::default()
+        };
+        assert_eq!(
+            resumo(&s),
+            "1 música, 2 playlists, as curtidas e as 200 músicas mais tocadas"
+        );
         let nada = Selecao {
             tudo: false,
             ..Default::default()

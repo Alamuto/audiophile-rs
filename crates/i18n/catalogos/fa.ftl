@@ -32,6 +32,14 @@ t-0df84d4a = نسخه SHA-256 ندارد
 # tr: بدون اتصال
 t-c3c74428 = بدون اتصال
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: مجموعهٔ کامپیوتر همین حالا در حال تغییر است. کمی بعد دوباره امتحان کنید.
+t-a4b09184 = مجموعهٔ کامپیوتر همین حالا در حال تغییر است. کمی بعد دوباره امتحان کنید.
+
+# pt: O PC não respondeu
+# tr: کامپیوتر پاسخ نداد
+t-6609c6df = کامپیوتر پاسخ نداد
+
 # pt: Não deu: {message}
 # tr: نشد: {message}
 t-bc1a1d3f = نشد: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = هیچ کامپیوتری جفت نشده است
 # pt: Não deu para parear
 # tr: جفت‌سازی نشد
 t-48d330c9 = جفت‌سازی نشد
-
-# pt: O PC não respondeu
-# tr: کامپیوتر پاسخ نداد
-t-6609c6df = کامپیوتر پاسخ نداد
 
 # pt: O PC tirou o acesso
 # tr: کامپیوتر دسترسی را لغو کرد
@@ -1460,6 +1464,362 @@ t-e013fe96 = صف شما
 # tr: همگام‌شده · {origem}
 t-b7fb14c6 = همگام‌شده · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: انتخاب روی کامپیوتر هم تغییر کرد. هر دو را ادغام کردم: قبل از اعمال بررسی کنید.
+t-8d071858 = انتخاب روی کامپیوتر هم تغییر کرد. هر دو را ادغام کردم: قبل از اعمال بررسی کنید.
+
+# pt: A lista do PC ainda não veio
+# tr: فهرست کامپیوتر هنوز نرسیده
+t-0e272078 = فهرست کامپیوتر هنوز نرسیده
+
+# pt: A lista do PC não veio: {motivo}
+# tr: فهرست کامپیوتر نرسید: {motivo}
+t-7254f2ed = فهرست کامپیوتر نرسید: { $motivo }
+
+# pt: Aplicando…
+# tr: در حال اعمال…
+t-709ad462 = در حال اعمال…
+
+# pt: Aplicar
+# tr: اعمال
+t-9d5e19e3 = اعمال
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: آهنگ‌های آن‌ها و آنچه بعداً اضافه می‌شود
+t-c044091b = آهنگ‌های آن‌ها و آنچه بعداً اضافه می‌شود
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: گزینه‌ها با هم جمع می‌شوند: هر چه در هرکدام باشد می‌رسد.
+t-ddec7abb = گزینه‌ها با هم جمع می‌شوند: هر چه در هرکدام باشد می‌رسد.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: آنچه پسندیده‌اید، روی کامپیوتر یا اینجا
+t-1009b6ed = آنچه پسندیده‌اید، روی کامپیوتر یا اینجا
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: همهٔ {n} آهنگ آمادهٔ کامپیوتر و آهنگ‌های بعدی که برسند
+t-7d22fc4b = همهٔ { $n } آهنگ آمادهٔ کامپیوتر و آهنگ‌های بعدی که برسند
+
+# pt: Buscar artista
+# tr: جستجوی هنرمند
+t-c50fec73 = جستجوی هنرمند
+
+# pt: Buscar música, artista ou álbum
+# tr: جستجوی آهنگ، هنرمند یا آلبوم
+t-84dff437 = جستجوی آهنگ، هنرمند یا آلبوم
+
+# pt: Buscar playlist
+# tr: جستجوی لیست پخش
+t-70212db1 = جستجوی لیست پخش
+
+# pt: Buscar álbum ou artista
+# tr: جستجوی آلبوم یا هنرمند
+t-0a8322d3 = جستجوی آلبوم یا هنرمند
+
+# pt: Busque e marque as que quiser
+# tr: جستجو کنید و آنچه را می‌خواهید علامت بزنید
+t-05df33b4 = جستجو کنید و آنچه را می‌خواهید علامت بزنید
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: با «همه» روشن و بدون محدودیت فضا، همه‌چیز می‌رسد. گزینه‌های زیر فقط وقتی محدودیت بگذارید اثر دارند.
+t-fc492529 = با «همه» روشن و بدون محدودیت فضا، همه‌چیز می‌رسد. گزینه‌های زیر فقط وقتی محدودیت بگذارید اثر دارند.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: با «همه» روشن، گزینه‌های زیر نشان می‌دهند در فضایی که داده‌اید اول چه چیزی می‌آید.
+t-53fc4456 = با «همه» روشن، گزینه‌های زیر نشان می‌دهند در فضایی که داده‌اید اول چه چیزی می‌آید.
+
+# pt: Conferir a escolha
+# tr: بررسی انتخاب
+t-c32970f5 = بررسی انتخاب
+
+# pt: Conferir e aplicar
+# tr: بررسی و اعمال
+t-4726202c = بررسی و اعمال
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: املا را بررسی کنید یا فیلتر را عوض کنید.
+t-5f26ab61 = املا را بررسی کنید یا فیلتر را عوض کنید.
+
+# pt: Descartar
+# tr: صرف‌نظر
+t-98568a5a = صرف‌نظر
+
+# pt: Desmarcar todos
+# tr: لغو همه
+t-1a62c54c = لغو همه
+
+# pt: Desmarcar {x}
+# tr: لغو «{x}»
+t-b4d3d0bb = لغو «{ $x }»
+
+# pt: E o que entrar nele depois
+# tr: و آنچه بعداً به آن اضافه شود
+t-71c76592 = و آنچه بعداً به آن اضافه شود
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: بار اول که گوشی کامپیوتر را پیدا کند خوانده می‌شود. بعد ذخیره می‌شود و حتی بدون آن هم می‌توانید انتخاب کنید.
+t-41cf2b0a = بار اول که گوشی کامپیوتر را پیدا کند خوانده می‌شود. بعد ذخیره می‌شود و حتی بدون آن هم می‌توانید انتخاب کنید.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
+t-da36909c = اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
+
+# pt: Escolha aplicada
+# tr: انتخاب اعمال شد
+t-e7579347 = انتخاب اعمال شد
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: انتخاب روی کامپیوتر ذخیره شد. برای رسیدن، «دریافت موسیقی از کامپیوتر» را روشن کنید.
+t-c21a2a8d = انتخاب روی کامپیوتر ذخیره شد. برای رسیدن، «دریافت موسیقی از کامپیوتر» را روشن کنید.
+
+# pt: Escolher as músicas
+# tr: انتخاب آهنگ‌ها
+t-6e23498f = انتخاب آهنگ‌ها
+
+# pt: Escolhidas que não estão mais no PC
+# tr: انتخاب‌شده‌هایی که دیگر روی کامپیوتر نیستند
+t-cc3dbadb = انتخاب‌شده‌هایی که دیگر روی کامپیوتر نیستند
+
+# pt: Esconder a lista
+# tr: پنهان کردن فهرست
+t-26b23212 = پنهان کردن فهرست
+
+# pt: Este álbum não está mais na lista do PC
+# tr: این آلبوم دیگر در فهرست کامپیوتر نیست
+t-7e17b9ad = این آلبوم دیگر در فهرست کامپیوتر نیست
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a} کم است. محدودیت فضا بگذارید یا کمتر انتخاب کنید.
+t-05dbc78f = { $a } کم است. محدودیت فضا بگذارید یا کمتر انتخاب کنید.
+
+# pt: Fazendo a conta no PC…
+# tr: در حال محاسبه روی کامپیوتر…
+t-4c60560c = در حال محاسبه روی کامپیوتر…
+
+# pt: Fora do limite de espaço
+# tr: بیش از حد مجاز فضا
+t-da58a5e7 = بیش از حد مجاز فضا
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: اینجا ذخیره شد. برای بررسی و اعمال، کامپیوتر لازم است.
+t-d489c8e7 = اینجا ذخیره شد. برای بررسی و اعمال، کامپیوتر لازم است.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: تغییراتی هست که هنوز اعمال نشده‌اند
+t-8d11bf78 = تغییراتی هست که هنوز اعمال نشده‌اند
+
+# pt: Inteiros
+# tr: کامل
+t-587f3090 = کامل
+
+# pt: Já vem com o artista
+# tr: از قبل با هنرمند می‌آید
+t-9f4926cb = از قبل با هنرمند می‌آید
+
+# pt: Já vem com o álbum
+# tr: از قبل با آلبوم می‌آید
+t-51575583 = از قبل با آلبوم می‌آید
+
+# pt: Lendo a lista do PC…
+# tr: در حال خواندن فهرست کامپیوتر…
+t-63d11491 = در حال خواندن فهرست کامپیوتر…
+
+# pt: Lendo a lista do PC… {n}
+# tr: در حال خواندن فهرست کامپیوتر… {n}
+t-4b12923d = در حال خواندن فهرست کامپیوتر… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: آلبوم‌های کامل بیاور
+t-c715016e = آلبوم‌های کامل بیاور
+
+# pt: Ligar agora
+# tr: همین حالا روشن کن
+t-3b0dafbc = همین حالا روشن کن
+
+# pt: Limite de espaço no celular
+# tr: محدودیت فضا در گوشی
+t-47b7ba59 = محدودیت فضا در گوشی
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: پاک‌سازی روشن است: روی کامپیوتر، آنچه از «همه» آمده و {n} ماه پخش نشده از اینجا خارج می‌شود.
+t-318a6590 = پاک‌سازی روشن است: روی کامپیوتر، آنچه از «همه» آمده و { $n } ماه پخش نشده از اینجا خارج می‌شود.
+
+# pt: Mais tocadas
+# tr: پرپخش‌ترین‌ها
+t-cd4950e0 = پرپخش‌ترین‌ها
+
+# pt: Marcados ({n})
+# tr: علامت‌خورده‌ها ({n})
+t-847b7e88 = علامت‌خورده‌ها ({ $n })
+
+# pt: Marcar todos
+# tr: علامت زدن همه
+t-1e1c83ae = علامت زدن همه
+
+# pt: Marcar {x}
+# tr: علامت زدن «{x}»
+t-d0b1dffd = علامت زدن «{ $x }»
+
+# pt: Músicas mais tocadas
+# tr: پرپخش‌ترین آهنگ‌ها
+t-f9df7cbb = پرپخش‌ترین آهنگ‌ها
+
+# pt: Músicas uma a uma
+# tr: آهنگ‌ها یکی‌یکی
+t-fa5e5065 = آهنگ‌ها یکی‌یکی
+
+# pt: Nada escolhido
+# tr: چیزی انتخاب نشده
+t-76f4f7f7 = چیزی انتخاب نشده
+
+# pt: Nada marcado ainda
+# tr: هنوز چیزی علامت نخورده
+t-c8019c11 = هنوز چیزی علامت نخورده
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: چیز تازه‌ای نمی‌رسد و آنچه از قبل در گوشی است می‌ماند.
+t-483c1124 = چیز تازه‌ای نمی‌رسد و آنچه از قبل در گوشی است می‌ماند.
+
+# pt: Nada: já está tudo aqui
+# tr: هیچ: همه‌چیز از قبل اینجاست
+t-f8339cdb = هیچ: همه‌چیز از قبل اینجاست
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: روی کامپیوتر و این گوشی. فهرست با آنچه گوش می‌دهید خودبه‌خود تغییر می‌کند.
+t-3945aecd = روی کامپیوتر و این گوشی. فهرست با آنچه گوش می‌دهید خودبه‌خود تغییر می‌کند.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید برمی‌گردند. آنچه از کامپیوتر نیامده دست‌نخورده می‌ماند.
+t-1c550db8 = روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید برمی‌گردند. آنچه از کامپیوتر نیامده دست‌نخورده می‌ماند.
+
+# pt: No celular, no fim
+# tr: در گوشی پس از پایان
+t-47af7d6b = در گوشی پس از پایان
+
+# pt: Não cabe no celular
+# tr: در گوشی جا نمی‌شود
+t-4fccb17e = در گوشی جا نمی‌شود
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile روی کامپیوتر هنوز نمی‌تواند انتخاب را از اینجا بگیرد. برنامه را روی کامپیوتر به‌روز کنید. در این فاصله، آنچه آنجا در «دستگاه‌ها» انتخاب شده همچنان می‌رسد.
+t-523a3812 = Audiophile روی کامپیوتر هنوز نمی‌تواند انتخاب را از اینجا بگیرد. برنامه را روی کامپیوتر به‌روز کنید. در این فاصله، آنچه آنجا در «دستگاه‌ها» انتخاب شده همچنان می‌رسد.
+
+# pt: O que eu pedi daqui
+# tr: آنچه از اینجا خواستم
+t-f6e81d3d = آنچه از اینجا خواستم
+
+# pt: O que recebo do PC
+# tr: آنچه از کامپیوتر می‌گیرم
+t-b4a3fe99 = آنچه از کامپیوتر می‌گیرم
+
+# pt: O álbum inteiro
+# tr: کل آلبوم
+t-9185d8b6 = کل آلبوم
+
+# pt: O álbum vem inteiro.
+# tr: کل آلبوم می‌رسد.
+t-ae28ac9c = کل آلبوم می‌رسد.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: درخواست‌هایی که از این گوشی داده می‌شوند به محض آماده شدن می‌رسند
+t-2d0f7b86 = درخواست‌هایی که از این گوشی داده می‌شوند به محض آماده شدن می‌رسند
+
+# pt: Outro número
+# tr: عدد دیگر
+t-0c0aba1e = عدد دیگر
+
+# pt: Para baixar
+# tr: برای دانلود
+t-33619016 = برای دانلود
+
+# pt: Quantas músicas mais tocadas?
+# tr: چند آهنگ پرپخش؟
+t-dd2e1a95 = چند آهنگ پرپخش؟
+
+# pt: Quantos álbuns mais tocados?
+# tr: چند آلبوم پرپخش؟
+t-19cf9528 = چند آلبوم پرپخش؟
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: دریافت موسیقی از کامپیوتر در این گوشی خاموش است.
+t-56ed624f = دریافت موسیقی از کامپیوتر در این گوشی خاموش است.
+
+# pt: Saem do celular
+# tr: از گوشی خارج می‌شوند
+t-a8b698b6 = از گوشی خارج می‌شوند
+
+# pt: Sai do celular
+# tr: از گوشی خارج می‌شود
+t-e5f888b3 = از گوشی خارج می‌شود
+
+# pt: Sem limite
+# tr: بدون محدودیت
+t-98fe173a = بدون محدودیت
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: فعلاً کامپیوتری در دسترس نیست. هر تغییری که بدهید اینجا ذخیره می‌شود و وقتی برگشت، بررسی و اعمال می‌کنید.
+t-f298707b = فعلاً کامپیوتری در دسترس نیست. هر تغییری که بدهید اینجا ذخیره می‌شود و وقتی برگشت، بررسی و اعمال می‌کنید.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: فقط آنچه در پوشهٔ «آماده» کامپیوتر است می‌تواند دریافت شود. {n} از کتابخانهٔ آنجا هنوز در آن نیست و اینجا نمایش داده نمی‌شود.
+t-ef5defcf = فقط آنچه در پوشهٔ «آماده» کامپیوتر است می‌تواند دریافت شود. { $n } از کتابخانهٔ آنجا هنوز در آن نیست و اینجا نمایش داده نمی‌شود.
+
+# pt: Tirar {n} e aplicar
+# tr: حذف {n} و اعمال
+t-dca8c588 = حذف { $n } و اعمال
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: همهٔ آهنگ‌های آمادهٔ کامپیوتر و آهنگ‌های بعدی که برسند
+t-8292acf6 = همهٔ آهنگ‌های آمادهٔ کامپیوتر و آهنگ‌های بعدی که برسند
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: همهٔ آلبوم‌ها و آلبوم‌های بعدی که برسند
+t-80afaa86 = همهٔ آلبوم‌ها و آلبوم‌های بعدی که برسند
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: برای علامت زدن روی ردیف‌های «همه» بزنید.
+t-3d0e194f = برای علامت زدن روی ردیف‌های «همه» بزنید.
+
+# pt: Tudo o que está pronto no PC
+# tr: هرچه روی کامپیوتر آماده است
+t-12cba937 = هرچه روی کامپیوتر آماده است
+
+# pt: Usar
+# tr: استفاده
+t-e89bbd4e = استفاده
+
+# pt: Ver as músicas de {x}
+# tr: دیدن آهنگ‌های {x}
+t-4728dd2e = دیدن آهنگ‌های { $x }
+
+# pt: Ver quais
+# tr: دیدن کدام‌ها
+t-9025b8e7 = دیدن کدام‌ها
+
+# pt: Volte e escolha outro.
+# tr: برگردید و یکی دیگر انتخاب کنید.
+t-a2db786e = برگردید و یکی دیگر انتخاب کنید.
+
+# pt: e mais {n}
+# tr: و {n} مورد دیگر
+t-c82df446 = و { $n } مورد دیگر
+
+# pt: {n} para baixar
+# tr: {n} برای دانلود
+t-d220c912 = { $n } برای دانلود
+
+# pt: {n} para escolher
+# tr: {n} برای انتخاب
+t-d96e794c = { $n } برای انتخاب
+
+# pt: {n} saem
+# tr: {n} خارج می‌شوند
+t-ad1a4ddf = { $n } خارج می‌شوند
+
+# pt: Álbuns mais tocados
+# tr: آلبوم‌های پرپخش
+t-7453233c = آلبوم‌های پرپخش
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: تصادفی، تا بفهمم دو گزارش از یک جا آمده‌اند، بی‌آنکه بدانم از چه کسی است. برای تغییر لمس کنید.
 t-5adb278c = تصادفی، تا بفهمم دو گزارش از یک جا آمده‌اند، بی‌آنکه بدانم از چه کسی است. برای تغییر لمس کنید.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = کامپیوتر دسترسی این گوشی را لغو کرد. �
 # tr: گوشی دیگر درخواست نمی‌دهد و همگام نمی‌شود. موسیقی‌ای که رسیده است می‌ماند.
 t-40d983ac = گوشی دیگر درخواست نمی‌دهد و همگام نمی‌شود. موسیقی‌ای که رسیده است می‌ماند.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: آلبوم‌هایی که روی کامپیوتر انتخاب می‌کنید خودکار می‌رسند
-t-b9f22cc2 = آلبوم‌هایی که روی کامپیوتر انتخاب می‌کنید خودکار می‌رسند
+# pt: O que você escolher chega sozinho
+# tr: هرچه انتخاب کنید خودبه‌خود می‌رسد
+t-8065b58b = هرچه انتخاب کنید خودبه‌خود می‌رسد
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و جفت‌سازی شروع می‌شود.
@@ -1632,6 +1992,10 @@ t-05a79849 = فقط با Wi-Fi
 # tr: اکنون فقط از طریق رله (کند، حدود ۰٫۱ مگابایت بر ثانیه): همگام‌سازی منتظر اتصال مستقیم می‌ماند. «همگام‌سازی اکنون» در هر حال انجام می‌شود.
 t-8e336fa9 = اکنون فقط از طریق رله (کند، حدود ۰٫۱ مگابایت بر ثانیه): همگام‌سازی منتظر اتصال مستقیم می‌ماند. «همگام‌سازی اکنون» در هر حال انجام می‌شود.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: فقط آنچه از کامپیوتر آمده و دیگر در انتخاب نیست خارج می‌شود. روی کامپیوتر چیزی عوض نمی‌شود. آنچه از قبل در گوشی بوده می‌ماند.
+t-07765419 = فقط آنچه از کامپیوتر آمده و دیگر در انتخاب نیست خارج می‌شود. روی کامپیوتر چیزی عوض نمی‌شود. آنچه از قبل در گوشی بوده می‌ماند.
+
 # pt: Só sem perdas
 # tr: فقط بدون افت کیفیت
 t-777900bc = فقط بدون افت کیفیت
@@ -1639,6 +2003,10 @@ t-777900bc = فقط بدون افت کیفیت
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: کمی بعد خودش دوباره تلاش می‌کند.
 t-c6c17d6d = کمی بعد خودش دوباره تلاش می‌کند.
+
+# pt: Tirar {n} do celular?
+# tr: {n} از گوشی حذف شود؟
+t-cfca2313 = { $n } از گوشی حذف شود؟
 
 # pt: Tocando no PC
 # tr: در حال پخش روی کامپیوتر
@@ -1651,10 +2019,6 @@ t-e1e4c340 = فایل جدید
 # pt: arquivos novos
 # tr: فایل جدید
 t-86dce790 = فایل جدید
-
-# pt: e mais {n}
-# tr: و {n} مورد دیگر
-t-c82df446 = و { $n } مورد دیگر
 
 # pt: erro
 # tr: خطا
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } درخواست در انتظار بازگشت کامپ�
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} درخواست در صف: {motivo}. خودش دوباره تلاش می‌کند.
 t-b9254fb1 = { $naFila } درخواست در صف: { $motivo }. خودش دوباره تلاش می‌کند.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} دیگر بخشی از انتخاب نیستند و در گوشی می‌مانند.
+t-530557ad = { $n } دیگر بخشی از انتخاب نیستند و در گوشی می‌مانند.
 
 # pt: Última sincronização: {novo}
 # tr: آخرین همگام‌سازی: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = از این پس هنگام باز شدن خودکار وارد م�
 # tr: حسابی تنظیم نشده؛ در Soulseek › حساب وارد شوید
 t-dcf833a7 = حسابی تنظیم نشده؛ در Soulseek › حساب وارد شوید
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: مجموعهٔ کامپیوتر عوض شد؛ فهرست را از اول شروع کنید
+t-8312cb6c = مجموعهٔ کامپیوتر عوض شد؛ فهرست را از اول شروع کنید
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: انتخاب روی کامپیوتر عوض شد؛ دوباره بررسی کنید
+t-f040ef51 = انتخاب روی کامپیوتر عوض شد؛ دوباره بررسی کنید
+
 # pt: a esteira está desligada no PC
 # tr: خط پردازش روی رایانه خاموش است
 t-fa25152b = خط پردازش روی رایانه خاموش است
@@ -2812,9 +3188,17 @@ t-d8f6db27 = نه از این راه
 # tr: رایانه پنجره ندارد: چیزی برای کنترل نیست
 t-5cc3a975 = رایانه پنجره ندارد: چیزی برای کنترل نیست
 
+# pt: o PC não achou a pasta de prontos
+# tr: کامپیوتر پوشهٔ آماده را پیدا نکرد
+t-fa89c988 = کامپیوتر پوشهٔ آماده را پیدا نکرد
+
 # pt: o PC não está conectado ao Soulseek
 # tr: رایانه به Soulseek وصل نیست
 t-3691cb99 = رایانه به Soulseek وصل نیست
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: آنچه از گوشی خارج می‌شود عوض شد؛ دوباره بررسی کنید
+t-780c9aff = آنچه از گوشی خارج می‌شود عوض شد؛ دوباره بررسی کنید
 
 # pt: pedido não encontrado
 # tr: درخواست پیدا نشد
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · تا { $a0 }
 # tr:  · آنچه {a0} ماه است پخش نشده را حذف می‌کند
 t-48bbdc74 = {""} · آنچه { $a0 } ماه است پخش نشده را حذف می‌کند
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: انتخاب در حین ویرایش روی گوشی عوض شد. هر دو را ادغام کردم: دوباره بررسی و ذخیره کنید.
+t-098b65cd = انتخاب در حین ویرایش روی گوشی عوض شد. هر دو را ادغام کردم: دوباره بررسی و ذخیره کنید.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = ذخیره نشد: { $e }
 # tr: کانال روشن نشد: {e}
 t-4862fb5b = کانال روشن نشد: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: آنچه دستگاه را ترک می‌کند همین الان عوض شد. برای بررسی دوباره ذخیره کنید.
+t-bd5ae6d1 = آنچه دستگاه را ترک می‌کند همین الان عوض شد. برای بررسی دوباره ذخیره کنید.
+
 # pt: Para correr
 # tr: برای دویدن
 t-bc4e0e38 = برای دویدن
@@ -3080,13 +3472,33 @@ t-7e24d0ad = هنرمند
 # tr: هنرمند
 t-71f4cd7a = هنرمند
 
-# pt: as {a0} mais tocadas
-# tr: {a0} پرپخش‌ترین
-t-0c0f81d1 = { $a0 } پرپخش‌ترین
+# pt: as curtidas
+# tr: آهنگ‌های پسندیده
+t-0c7b3b08 = آهنگ‌های پسندیده
+
+# pt: as {a0} músicas mais tocadas
+# tr: {a0} آهنگ پرپخش‌ترین
+t-abfc5e84 = { $a0 } آهنگ پرپخش‌ترین
+
+# pt: música
+# tr: آهنگ
+t-f702a791 = آهنگ
+
+# pt: músicas
+# tr: آهنگ
+t-bb2e48c6 = آهنگ
 
 # pt: o aparelho
 # tr: دستگاه
 t-ec723b58 = دستگاه
+
+# pt: os pedidos do celular
+# tr: درخواست‌های گوشی
+t-d7a2fd50 = درخواست‌های گوشی
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0} آلبوم پرپخش‌ترین
+t-4271e4eb = { $a0 } آلبوم پرپخش‌ترین
 
 # pt: playlist
 # tr: لیست پخش
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = پیمایش
 # tr: ۱۲ ماه
 t-e5e3db39 = ۱۲ ماه
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: ۳ ماه
 t-b76c42c1 = ۳ ماه
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: ۶ ماه
 t-b98e4012 = ۶ ماه
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: هنرمندان
@@ -5113,13 +5505,13 @@ t-03e9deba = هنرمندان
 # tr: هنرمندان اول
 t-ae3f303f = هنرمندان اول
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: پرپخش‌ترین‌ها (و آلبوم‌هایشان)
-t-eeb4adf0 = پرپخش‌ترین‌ها (و آلبوم‌هایشان)
-
 # pt: Ainda não conectou
 # tr: هنوز وصل نشده
 t-d0f67a4b = هنوز وصل نشده
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: گزینه‌ها با هم جمع می‌شوند و از گوشی هم می‌توانید عوضشان کنید. با محدودیت، اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
+t-ceb700c2 = گزینه‌ها با هم جمع می‌شوند و از گوشی هم می‌توانید عوضشان کنید. با محدودیت، اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
 
 # pt: Cancelar
 # tr: لغو
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = لغو
 # pt: Conectado agora · {c}
 # tr: اکنون وصل است · {c}
 t-c2955ec1 = اکنون وصل است · { $c }
+
+# pt: Conferindo…
+# tr: در حال بررسی…
+t-cfc236ce = در حال بررسی…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: پیش از مجاز کردن بررسی کنید نام همان دستگاه شما باشد. پس از مجاز شدن می‌تواند آلبوم درخواست کند، پخش‌کننده را کنترل کند و موسیقی دریافت کند؛ بعداً می‌توانید هر کدام را پس بگیرید.
@@ -5141,6 +5537,10 @@ t-d91b964d = کنترل پخش‌کننده
 # tr: کپی پیوند
 t-596718e9 = کپی پیوند
 
+# pt: Curtidas
+# tr: پسندیده‌ها
+t-ab5d87da = پسندیده‌ها
+
 # pt: Desligada
 # tr: خاموش
 t-f16429f7 = خاموش
@@ -5148,6 +5548,10 @@ t-f16429f7 = خاموش
 # pt: Desligado
 # tr: خاموش
 t-e7641a39 = خاموش
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: از همین کامپیوتر آمده‌اند و در انتخاب جدید نیستند. روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید به دستگاه برمی‌گردند. آنچه از قبل روی دستگاه بوده دست‌نخورده می‌ماند.
+t-b127e102 = از همین کامپیوتر آمده‌اند و در انتخاب جدید نیستند. روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید به دستگاه برمی‌گردند. آنچه از قبل روی دستگاه بوده دست‌نخورده می‌ماند.
 
 # pt: Esquecer
 # tr: فراموش کردن
@@ -5181,6 +5585,18 @@ t-465a42da = روشن کردن کانال
 # tr: تغییر
 t-a2b99f7e = تغییر
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: آهنگ‌های لیست پخش
+t-98066a0d = آهنگ‌های لیست پخش
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: آهنگ‌های پرپخش‌ترین
+t-8485b9db = آهنگ‌های پرپخش‌ترین
+
+# pt: MÚSICAS UMA A UMA
+# tr: آهنگ‌ها یکی‌یکی
+t-32312bc5 = آهنگ‌ها یکی‌یکی
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: چیزی انتخاب نشده: چیز جدیدی به دستگاه نمی‌رود (آنچه از قبل آنجاست می‌ماند).
 t-cbb18a0a = چیزی انتخاب نشده: چیز جدیدی به دستگاه نمی‌رود (آنچه از قبل آنجاست می‌ماند).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = چه چیزی می‌رود
 # pt: O canal dos aparelhos está desligado
 # tr: کانال دستگاه‌ها خاموش است
 t-04ee9f7e = کانال دستگاه‌ها خاموش است
+
+# pt: O que foi pedido pelo celular
+# tr: آنچه از گوشی خواسته شده
+t-f54694c2 = آنچه از گوشی خواسته شده
 
 # pt: O que vai para {nome}
 # tr: آنچه به {nome} می‌رود
@@ -5269,21 +5689,29 @@ t-b42a4313 = لغو دسترسی
 # tr: بدون اجازه دریافت موسیقی: چیزی به این دستگاه نمی‌رود.
 t-5cfbd926 = بدون اجازه دریافت موسیقی: چیزی به این دستگاه نمی‌رود.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: همیشه آلبوم کامل. با محدودیت، اول انتخاب‌های دستی می‌روند، بعد پرپخش‌ترین‌ها، بعد بقیه.
-t-1fc29a33 = همیشه آلبوم کامل. با محدودیت، اول انتخاب‌های دستی می‌روند، بعد پرپخش‌ترین‌ها، بعد بقیه.
+# pt: TAMBÉM
+# tr: همچنین
+t-661e7f88 = همچنین
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: آنچه از «همه» آمده و در این مدت آنجا پخش نشده را از دستگاه حذف می‌کند. انتخاب‌های دستی می‌مانند.
 t-1b498dec = آنچه از «همه» آمده و در این مدت آنجا پخش نشده را از دستگاه حذف می‌کند. انتخاب‌های دستی می‌مانند.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: همه آنچه در پوشه آماده‌هاست (opus و m3u)، مثل کاری که Syncthing می‌کرد.
-t-3c690ba7 = همه آنچه در پوشه آماده‌هاست (opus و m3u)، مثل کاری که Syncthing می‌کرد.
+# pt: Tirar {a0} e salvar
+# tr: حذف {a0} و ذخیره
+t-7e8f29b6 = حذف { $a0 } و ذخیره
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: همهٔ آنچه در پوشهٔ آماده است. آنچه پایین علامت خورده فقط وقتی محدودیت فضا باشد اول می‌آید.
+t-cf13456a = همهٔ آنچه در پوشهٔ آماده است. آنچه پایین علامت خورده فقط وقتی محدودیت فضا باشد اول می‌آید.
 
 # pt: Visto {a0}
 # tr: دیده شده {a0}
 t-9baf927f = دیده شده { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: از {nome} خارج می‌شوند: {a0}
+t-dbc39e1c = از { $nome } خارج می‌شوند: { $a0 }
 
 # pt: aparelho permitido
 # tr: دستگاه مجاز شد
@@ -5309,6 +5737,10 @@ t-3e2546dd = آنلاین
 # tr: آنلاین
 t-82ae43ea = آنلاین
 
+# pt: e mais {a0}
+# tr: و {a0} دیگر
+t-7abbef95 = و { $a0 } دیگر
+
 # pt: vale mais {a0} min
 # tr: {a0} دقیقه دیگر اعتبار دارد
 t-ca2d0456 = { $a0 } دقیقه دیگر اعتبار دارد
@@ -5316,6 +5748,10 @@ t-ca2d0456 = { $a0 } دقیقه دیگر اعتبار دارد
 # pt: vale menos de 1 min
 # tr: کمتر از ۱ دقیقه اعتبار دارد
 t-ee96b5b3 = کمتر از ۱ دقیقه اعتبار دارد
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} از {a1} روی دستگاه
+t-929615f6 = { $a0 } از { $a1 } روی دستگاه
 
 # pt: {a0} não couberam no limite
 # tr: {a0} در حد مجاز جا نشدند
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } در پاک‌سازی حذف شدند
 # tr: {pendentes} در انتظار شما
 t-32bbccef = { $pendentes } در انتظار شما
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: آلبوم‌های لیست‌های پخش
-t-58590746 = آلبوم‌های لیست‌های پخش
+# pt: ÁLBUNS
+# tr: آلبوم‌ها
+t-f59852e1 = آلبوم‌ها
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: آلبوم‌های کامل از لیست‌های پخش
+t-a766c725 = آلبوم‌های کامل از لیست‌های پخش
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: آلبوم‌های پرپخش‌ترین
+t-93f8807c = آلبوم‌های پرپخش‌ترین
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: آهنگ‌های تکراری دوبار اضافه نمی‌شوند
@@ -6192,10 +6636,6 @@ t-03cd6f83 = دستگاه این کامپیوتر را چگونه نشان می�
 # pt: Completar metadados
 # tr: تکمیل فراداده
 t-efb46554 = تکمیل فراداده
-
-# pt: Conferindo…
-# tr: در حال بررسی…
-t-cfc236ce = در حال بررسی…
 
 # pt: Conferir
 # tr: بررسی

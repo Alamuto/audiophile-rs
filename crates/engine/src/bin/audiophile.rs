@@ -77,6 +77,8 @@ uso:
   audiophile aparelhos novo-codigo  troca o código (o QR anterior para de valer)
   audiophile aparelhos permitir|revogar|esquecer ID  (o começo do ID basta)
   audiophile aparelhos escolher ID [tudo|nada] [artista=X] [album=PASTA] [playlist=NOME] [mais=N]
+                                  [musica=ARQUIVO] [playlist-musicas=NOME] [mais-musicas=N]
+                                  [curtidas] [pedidos] (estas levam só a música, não o álbum)
                                   [limite=MB] [limpeza=MESES]   o que vai para o aparelho (sem mais
                                   nada mostra a escolha de agora); nada começa do zero
   audiophile aparelhos servir     o canal sem janela até Ctrl+C (com a esteira, se ligada)
@@ -1713,6 +1715,11 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
                     "artista" => s.artistas.push(v.into()),
                     "album" => s.albuns.push(v.into()),
                     "playlist" => s.playlists.push(v.into()),
+                    "musica" => s.musicas.push(v.into()),
+                    "playlist-musicas" => s.playlists_musicas.push(v.into()),
+                    "mais-musicas" if n().is_some() => s.mais_musicas = n().unwrap_or(0) as u32,
+                    "curtidas" => s.curtidas = true,
+                    "pedidos" => s.pedidos = true,
                     "mais" if n().is_some() => s.mais_tocadas = n().unwrap_or(0) as u32,
                     "limite" if n().is_some() => s.limite_mb = n().unwrap_or(0),
                     "limpeza" if n().is_some() => s.limpeza_meses = n().unwrap_or(0) as u32,

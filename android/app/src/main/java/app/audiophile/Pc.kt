@@ -30,8 +30,10 @@ import uniffi.audiophile_nucleo.OuvinteEventos
 import uniffi.audiophile_nucleo.OuvinteSync
 import uniffi.audiophile_nucleo.PcInfo
 import uniffi.audiophile_nucleo.RedeAparelho
+import uniffi.audiophile_nucleo.SaidaConfirmada
 import uniffi.audiophile_nucleo.abrirAparelho
 import uniffi.audiophile_nucleo.esquecerPc
+import uniffi.audiophile_nucleo.interromperSync
 import uniffi.audiophile_nucleo.parearAparelho
 import uniffi.audiophile_nucleo.pcPareado
 
@@ -106,6 +108,50 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
     var erro by mutableStateOf<String?>(null)
         private set
+
+    /** O que este aparelho recebe: a escolha, o catálogo do PC e a prévia. */
+    val escolha = Escolha(this, e, ctx, pasta)
+
+    /** A pasta da rodada em andamento, para poder pará-la quando a escolha muda. */
+    @Volatile private var pastaDaRodada: String? = null
+
+    /**
+     * A pessoa está conferindo o que sai do celular: com música chegando, a conta mudaria a cada segundo e a
+     * confirmação não valeria mais. A rodada para (o que chegou fica) e nenhuma começa até soltar.
+     */
+    @Volatile private var segurando = false
+
+    suspend fun segurarSync() {
+        segurando = true
+        // a rodada larga em até 250 ms e ainda conta ao PC o que chegou (o pedido se repete: se ela estava só
+        // começando, o primeiro não valeu)
+        withTimeoutOrNull(10_000) {
+            while (true) {
+                interromperSync(pastaDaRodada ?: break)
+                delay(200)
+            }
+        }
+    }
+
+    fun soltarSync() {
+        segurando = false
+    }
+
+    private suspend fun esperarSoltar() {
+        while (segurando) delay(100)
+    }
+
+    /**
+     * A escolha mudou (aqui ou no PC): a rodada com a lista velha para (o que já chegou fica) e outra começa
+     * com a nova; sem rodada, agenda uma.
+     */
+    fun escolhaMudou() {
+        if (!e.prefs.sincronizar) return
+        if (sincronizando) {
+            outraRodada = true
+            pastaDaRodada?.let { interromperSync(it) }
+        } else Sincronizacao.agendar(ctx, e.prefs, agora = true)
+    }
 
     private var ap: Aparelho? = null
     private var eventos: Job? = null
@@ -230,6 +276,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         "pendente" -> Ligacao.Pendente
                         else -> Ligacao.Revogado
                     }
+                if (ligacao == Ligacao.Ok && withContext(Dispatchers.Main) { escolha.aoLerEu(j) }) escolhaMudou()
                 // o PC acabou de permitir: a primeira sincronização vai já (ligada no pareamento, 14b)
                 if (antes == Ligacao.Pendente && ligacao == Ligacao.Ok && e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
                 ligacao == Ligacao.Ok
@@ -283,6 +330,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
                 }
             }
+            // a escolha de um aparelho mudou: se é a deste, lê a nova e troca a rodada em andamento
+            "selection.changed" -> if (j.optString("id") == meuId) eu(aparelho())
             "notice" -> Ui.avisar(listOf(j.optString("title"), j.optString("message")).filter { it.isNotBlank() }.joinToString(": "))
             "library.changed" -> if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = false)
         }
@@ -387,6 +436,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             ligacao = Ligacao.SemPc
             pedidos = emptyList()
             permissoes = emptyList()
+            escolha.esquecer()
             Sincronizacao.cancelar(ctx)
         }
     }
@@ -547,9 +597,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
             withContext(Dispatchers.Main) { sincronizando = true }
             var f: FimSync?
             do {
+                esperarSoltar()
                 outraRodada = false
                 f = rodadaSync(pelaPessoa)
-            } while (f != null && outraRodada)
+            } while (f != null && (outraRodada || f.interrompida))
             return f
         } finally {
             withContext(NonCancellable + Dispatchers.Main) {
@@ -579,6 +630,20 @@ class Pc(private val ctx: Context, private val e: Estado) {
         return true
     }
 
+    /** Chegou ou saiu arquivo e a biblioteca ainda não foi varrida (a rodada parou no meio). */
+    private var porVarrer = false
+
+    /** A pessoa mandou tirar o que ficou retido ([FimSync.retidos]): vale para a próxima rodada. */
+    @Volatile private var confirmarRetidos = false
+
+    /** "Tirar do celular": o que o PC não manda mais e passou da trava de remoção grande. */
+    fun tirarRetidos() {
+        val u = ultimoSync ?: return
+        // o "sim" vale para o que foi mostrado: esta escolha, até este tanto. Um PC antigo não diz a escolha
+        if (u.escolha.isEmpty()) confirmarRetidos = true else e.prefs.saidaConfirmada = "${u.escolha} ${u.retidos}"
+        Sincronizacao.agoraPeloUsuario(ctx)
+    }
+
     private suspend fun rodadaSync(pelaPessoa: Boolean): FimSync? {
         val a = runCatching { aparelho() }.getOrNull() ?: return null
         // um pedido feito aqui e já pronto no PC vai mesmo pelo relay: é um álbum (minutos), e esperar o
@@ -594,6 +659,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
         }
         // a rodada é a hora de mandar de novo o que esperava (o estado da tela muda na linha principal)
         withContext(Dispatchers.Main) { tentarFila() }
+        val confirmada = e.prefs.saidaConfirmada.split(' ').takeIf { it.size == 2 && it[0].isNotEmpty() }?.let { SaidaConfirmada(it[0], it[1].toULongOrNull() ?: 0uL) }
+        val tirarRetidos = confirmarRetidos
+        confirmarRetidos = false
         var medidaEm = 0L
         var medidaBytes = 0uL
         // o andamento chega de outra linha e entra na fila da principal: um que chegue depois do fim não
@@ -605,10 +673,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 val inteiros = e.prefs.albunsInteiros.toSet()
                 // a pasta pode ter mudado de lugar (permissão dada, outra pasta escolhida): leva o que já veio
                 val pasta = e.levarPastaSync()
+                esperarSoltar()
+                pastaDaRodada = pasta
                 val alheios = withContext(Dispatchers.IO) { e.bib?.albunsAlheios(pasta) ?: emptyMap() }.filterKeys { it !in inteiros }
                 a.sincronizar(
                     pasta,
-                    false,
+                    tirarRetidos,
+                    confirmada,
                     alheios,
                     object : OuvinteSync {
                         override fun andamento(x: AndamentoSync) {
@@ -631,6 +702,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     },
                 )
             }
+        pastaDaRodada = null
         withContext(Dispatchers.Main) {
             terminou = true
             sync = null
@@ -641,13 +713,19 @@ class Pc(private val ctx: Context, private val e: Estado) {
             withContext(Dispatchers.Main) { erroSync = msg.replaceFirstChar { c -> c.uppercase() } }
         }
         val f = fim.getOrNull() ?: return null
-        Registro.i("sincronia: ${f.baixados} baixados, ${f.removidos} removidos")
+        Registro.i("sincronia: ${f.baixados} baixados, ${f.removidos} removidos${if (f.interrompida) ", parou: a escolha mudou" else ""}")
+        if (f.baixados > 0u || f.removidos > 0u) porVarrer = true
+        // a próxima rodada já vem, com a escolha nova: a varredura e o resto ficam para o fim dela
+        if (f.interrompida) return f
         withContext(Dispatchers.Main) {
             ultimoSync = f
             erroSync = null
             quandoSync = System.currentTimeMillis()
         }
-        if (f.baixados > 0u || f.removidos > 0u) e.varrer()
+        if (porVarrer) {
+            porVarrer = false
+            e.varrer()
+        }
         // as playlists do PC chegam como Playlists/*.m3u8: viram playlists aqui (confere os arquivos no disco)
         val pls = withContext(Dispatchers.IO) { runCatching { e.bib?.importarPlaylistsDoPc(e.pastaSync)?.toInt() ?: 0 }.getOrDefault(0) }
         if (pls > 0) withContext(Dispatchers.Main) { e.recarregar() }

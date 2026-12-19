@@ -146,7 +146,8 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         if (pc.ligacao == Ligacao.Ok || pc.naFila > 0 || pc.ligacao == Ligacao.Fora) {
             if (pc.pode("pedir") || pc.permissoes.isEmpty()) item(key = "pedir") { Pedir(nav) }
             if (pc.pode("controlar")) item(key = "tocando") { TocandoNoPc() }
-            if (pc.pode("receber")) item(key = "sync") { Sincronia() }
+            // sem o PC (permissões ainda não lidas) o cartão fica: dá para ver e montar a escolha
+            if (pc.pode("receber") || pc.permissoes.isEmpty()) item(key = "sync") { Sincronia(nav) }
         }
         if (pc.pedidos.isNotEmpty()) {
             item(key = "pedidos-t") { Texto(tr("Pedidos"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
@@ -409,7 +410,7 @@ private fun TocandoNoPc() {
             Spacer(Modifier.height(Tokens.x2))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.volumeX, tr("Baixar o volume do PC"), cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol - 0.1).coerceAtLeast(0.0)) } }
-                Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
+                Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(cores.peca)) {
                     Box(Modifier.fillMaxWidth(vol.toFloat().coerceIn(0f, 1f)).fillMaxHeight().background(cores.text))
                 }
                 BotaoIcone(Icones.volume2, tr("Subir o volume do PC"), cores.textMuted, 18.dp) { pc.controlar("volume") { put("volume", (vol + 0.1).coerceAtMost(1.0)) } }
@@ -419,7 +420,7 @@ private fun TocandoNoPc() {
 }
 
 @Composable
-private fun Sincronia() {
+private fun Sincronia(nav: Navegacao) {
     val pc = estado.pc
     val p = estado.prefs
     val ctx = LocalContext.current
@@ -431,10 +432,12 @@ private fun Sincronia() {
         Row(Modifier.toque(0.99f, tr("Receber a música do PC")) { ligarSync(!p.sincronizar) }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Texto(tr("Receber a música do PC"), Tokens.tipoHeadline)
-                Texto(tr("Os álbuns que você escolher no PC chegam sozinhos"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
+                Texto(tr("O que você escolher chega sozinho"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
             }
             Chave(p.sincronizar, ligarSync)
         }
+        Spacer(Modifier.height(Tokens.x3))
+        LinhaDaEscolha { nav.abrir(Tela.Escolha) }
         AnimatedVisibility(p.sincronizar) {
             Column(Modifier.padding(top = Tokens.x3)) {
                 LinhaChave(tr("Só no Wi-Fi"), p.sincronizarSoWifi) { p.sincronizarSoWifi = it; Sincronizacao.agendar(ctx, p, false) }
@@ -445,13 +448,13 @@ private fun Sincronia() {
                     if (s == null || s.arquivos == 0uL) {
                         // antes do primeiro andamento: o PC lendo a coleção e montando a lista
                         Texto(tr("O PC está montando a lista…"), Tokens.tipoCallout, numeros = true)
-                        LinearProgressIndicator(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape), color = acento, trackColor = cores.surfaceOverlay)
+                        LinearProgressIndicator(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape), color = acento, trackColor = cores.peca)
                     } else {
                         Texto(tr("Recebendo") + " · " + Sincronizacao.linhaArquivos(s), Tokens.tipoCallout, numeros = true)
                         Texto(Sincronizacao.linhaBytes(ctx, s, pc.velocidadeSync), Tokens.tipoCaption, cores.textMuted, numeros = true, modifier = Modifier.padding(top = Tokens.x1))
                         val alvo = if (s.bytes > 0u) (s.bytesFeitos.toDouble() / s.bytes.toDouble()).toFloat().coerceIn(0f, 1f) else 0f
                         val f by animateFloatAsState(alvo, tween(600), label = "sync")
-                        Box(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
+                        Box(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.peca)) {
                             Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(acento))
                         }
                         if (s.atual.isNotBlank()) Texto(s.atual.substringAfterLast('/'), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(top = Tokens.x1))
@@ -476,6 +479,30 @@ private fun Sincronia() {
                         u.erros.take(3).forEach { Texto(it, Tokens.tipoCaption, cores.textFaint, linhas = 2, modifier = Modifier.padding(top = Tokens.x1)) }
                         if (u.erros.size > 3) Texto(trf("e mais {n}", "n" to u.erros.size - 3), Tokens.tipoCaption, cores.textFaint)
                     }
+                    // passou da trava de remoção grande: nada sai sem a pessoa mandar
+                    pc.ultimoSync?.retidos?.toInt()?.takeIf { it > 0 }?.let { n ->
+                        Texto(
+                            trf("{n} não fazem mais parte da escolha e continuam no celular.", "n" to plural(n, tr("arquivo"), tr("arquivos"))),
+                            Tokens.tipoCaption,
+                            Tokens.tomWarn,
+                            linhas = 3,
+                            modifier = Modifier.padding(top = Tokens.x2),
+                        )
+                        Texto(
+                            tr("Tirar do celular"),
+                            Tokens.tipoCallout,
+                            Tokens.tomError,
+                            peso = 600,
+                            modifier =
+                                Modifier.toque(0.96f, tr("Tirar do celular")) {
+                                    Ui.confirmar =
+                                        Triple(
+                                            trf("Tirar {n} do celular?", "n" to plural(n, tr("arquivo"), tr("arquivos"))),
+                                            tr("Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica."),
+                                        ) { pc.tirarRetidos() }
+                                }.padding(vertical = Tokens.x2),
+                        )
+                    }
                     Spacer(Modifier.height(Tokens.x3))
                     BotaoGrande(Icones.refreshCw, tr("Sincronizar agora"), false) { Sincronizacao.agoraPeloUsuario(ctx) }
                 }
@@ -499,7 +526,7 @@ fun Chave(valor: Boolean, mudar: (Boolean) -> Unit) {
     val view = LocalView.current
     val x by androidx.compose.animation.core.animateDpAsState(if (valor) 20.dp else 0.dp, Tokens.snappy(), label = "chave")
     Box(
-        Modifier.size(48.dp, 28.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(if (valor) acento else cores.surfaceOverlay)
+        Modifier.size(48.dp, 28.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(if (valor) acento else cores.peca)
             .toque(0.94f, if (valor) tr("Desligar") else tr("Ligar")) {
                 view.tato(Tato.Tique)
                 mudar(!valor)
@@ -529,7 +556,7 @@ fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
             p.optJSONObject("progress")?.let { g ->
                 val total = g.optLong("total")
                 if (total > 0) {
-                    Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
+                    Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(CircleShape).background(cores.peca)) {
                         Box(Modifier.fillMaxWidth((g.optLong("bytes").toFloat() / total).coerceIn(0f, 1f)).fillMaxHeight().background(cor))
                     }
                 }

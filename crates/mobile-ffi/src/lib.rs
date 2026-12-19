@@ -414,7 +414,24 @@ pub struct FimSync {
     pub ja_no_aparelho: u64,
     /// Cópias repetidas que nós tínhamos posto e saíram (vão para as versões por 30 dias).
     pub duplicatas_tiradas: u64,
+    /// Parou no meio porque a escolha mudou ([`interromper_sync`]): falta outra rodada, já com a lista nova.
+    pub interrompida: bool,
+    /// De qual escolha era a lista (vazio: PC antigo). Vai de volta em [`SaidaConfirmada`].
+    pub escolha: String,
     pub erros: Vec<String>,
+}
+
+/// A pessoa viu na prévia que saem até `arquivos` desta escolha, e disse que sim.
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct SaidaConfirmada {
+    pub escolha: String,
+    pub arquivos: u64,
+}
+
+/// A escolha mudou: a rodada em andamento nesta pasta para em até 250 ms, sem perder o que já chegou.
+#[uniffi::export]
+pub fn interromper_sync(pasta: String) {
+    sync::recepcao::interromper(std::path::Path::new(&pasta));
 }
 
 /// O Kotlin implementa: o andamento da sincronização.
@@ -593,22 +610,33 @@ impl Aparelho {
 
     /// Uma rodada de sincronização para a pasta da música.
     /// `alheios`: [`crate::biblioteca::Biblioteca::albuns_alheios`] (o que o aparelho já tem e não veio
-    /// do PC); vazio, reconhece só pelo caminho.
+    /// do PC); vazio, reconhece só pelo caminho. A remoção grande só sai com `confirmar_remocao`, ou com a
+    /// `saida` confirmada na prévia da mesma escolha.
     pub async fn sincronizar(
         &self,
         pasta: String,
         confirmar_remocao: bool,
+        saida: Option<SaidaConfirmada>,
         alheios: std::collections::HashMap<String, u32>,
         ouvinte: Arc<dyn OuvinteSync>,
     ) -> Result<FimSync, ErroAparelho> {
+        use sync::recepcao::Remocao;
         let cel = self.cel.clone();
+        let remocao = match saida {
+            _ if confirmar_remocao => Remocao::Confirmada,
+            Some(s) => Remocao::DaEscolha {
+                escolha: s.escolha,
+                arquivos: s.arquivos as usize,
+            },
+            None => Remocao::Trava,
+        };
         let alheios: std::collections::HashMap<String, usize> =
             alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
         ate_o_fim(RT.spawn(async move {
             let r = cel
                 .sincronizar_reconhecendo(
                     std::path::Path::new(&pasta),
-                    confirmar_remocao,
+                    remocao,
                     &alheios,
                     &mut |p: &sync::recepcao::Progresso| {
                         ouvinte.andamento(AndamentoSync {
@@ -634,6 +662,8 @@ impl Aparelho {
                 retidos: r.retidos as u64,
                 ja_no_aparelho: r.ja_no_aparelho as u64,
                 duplicatas_tiradas: r.duplicatas_tiradas as u64,
+                interrompida: r.interrompida,
+                escolha: r.escolha,
                 erros: r.erros,
             })
         }))

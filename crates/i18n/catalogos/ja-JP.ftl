@@ -32,6 +32,14 @@ t-0df84d4a = リリースに SHA-256 がありません
 # tr: 接続なし
 t-c3c74428 = 接続なし
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: PCのコレクションは今まさに変わっています。少し経ってからもう一度お試しください。
+t-a4b09184 = PCのコレクションは今まさに変わっています。少し経ってからもう一度お試しください。
+
+# pt: O PC não respondeu
+# tr: PCから応答がありません
+t-6609c6df = PCから応答がありません
+
 # pt: Não deu: {message}
 # tr: できませんでした: {message}
 t-bc1a1d3f = できませんでした: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = ペアリング済みのPCはありません
 # pt: Não deu para parear
 # tr: ペアリングできませんでした
 t-48d330c9 = ペアリングできませんでした
-
-# pt: O PC não respondeu
-# tr: PCから応答がありません
-t-6609c6df = PCから応答がありません
 
 # pt: O PC tirou o acesso
 # tr: PCがアクセスを取り消しました
@@ -1460,6 +1464,362 @@ t-e013fe96 = あなたのキュー
 # tr: 同期済み · {origem}
 t-b7fb14c6 = 同期済み · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: PCでも選択が変わりました。両方をまとめました。適用する前に確認してください。
+t-8d071858 = PCでも選択が変わりました。両方をまとめました。適用する前に確認してください。
+
+# pt: A lista do PC ainda não veio
+# tr: PCのリストはまだ届いていません
+t-0e272078 = PCのリストはまだ届いていません
+
+# pt: A lista do PC não veio: {motivo}
+# tr: PCのリストが届きませんでした: {motivo}
+t-7254f2ed = PCのリストが届きませんでした: { $motivo }
+
+# pt: Aplicando…
+# tr: 適用中…
+t-709ad462 = 適用中…
+
+# pt: Aplicar
+# tr: 適用
+t-9d5e19e3 = 適用
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: その人の曲と、あとから追加される曲
+t-c044091b = その人の曲と、あとから追加される曲
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: オプションは合算されます: いずれかに含まれるものが届きます。
+t-ddec7abb = オプションは合算されます: いずれかに含まれるものが届きます。
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: いいねした曲（PCまたはここ）
+t-1009b6ed = いいねした曲（PCまたはここ）
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: PCで準備済みの{n}曲と、今後届く曲
+t-7d22fc4b = PCで準備済みの{ $n }曲と、今後届く曲
+
+# pt: Buscar artista
+# tr: アーティストを検索
+t-c50fec73 = アーティストを検索
+
+# pt: Buscar música, artista ou álbum
+# tr: 曲、アーティスト、アルバムを検索
+t-84dff437 = 曲、アーティスト、アルバムを検索
+
+# pt: Buscar playlist
+# tr: プレイリストを検索
+t-70212db1 = プレイリストを検索
+
+# pt: Buscar álbum ou artista
+# tr: アルバムまたはアーティストを検索
+t-0a8322d3 = アルバムまたはアーティストを検索
+
+# pt: Busque e marque as que quiser
+# tr: 検索して、欲しいものにチェックを入れてください
+t-05df33b4 = 検索して、欲しいものにチェックを入れてください
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: 「すべて」をオンにして容量制限がなければ、すべて届きます。下のオプションは制限を設定した場合のみ有効です。
+t-fc492529 = 「すべて」をオンにして容量制限がなければ、すべて届きます。下のオプションは制限を設定した場合のみ有効です。
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: 「すべて」をオンにすると、下のオプションは指定した容量で最初に入るものを示します。
+t-53fc4456 = 「すべて」をオンにすると、下のオプションは指定した容量で最初に入るものを示します。
+
+# pt: Conferir a escolha
+# tr: 選択を確認
+t-c32970f5 = 選択を確認
+
+# pt: Conferir e aplicar
+# tr: 確認して適用
+t-4726202c = 確認して適用
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: スペルを確認するか、フィルターを変更してください。
+t-5f26ab61 = スペルを確認するか、フィルターを変更してください。
+
+# pt: Descartar
+# tr: 破棄
+t-98568a5a = 破棄
+
+# pt: Desmarcar todos
+# tr: すべて解除
+t-1a62c54c = すべて解除
+
+# pt: Desmarcar {x}
+# tr: {x}を解除
+t-b4d3d0bb = { $x }を解除
+
+# pt: E o que entrar nele depois
+# tr: 今後そこに追加されるもの
+t-71c76592 = 今後そこに追加されるもの
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: スマホがPCを初めて見つけたときに読み込まれます。その後は保存され、PCがなくても選べます。
+t-41cf2b0a = スマホがPCを初めて見つけたときに読み込まれます。その後は保存され、PCがなくても選べます。
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
+t-da36909c = まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
+
+# pt: Escolha aplicada
+# tr: 選択を適用しました
+t-e7579347 = 選択を適用しました
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: 選択をPCに保存しました。届かせるには「PCから音楽を受信」をオンにしてください。
+t-c21a2a8d = 選択をPCに保存しました。届かせるには「PCから音楽を受信」をオンにしてください。
+
+# pt: Escolher as músicas
+# tr: 曲を選ぶ
+t-6e23498f = 曲を選ぶ
+
+# pt: Escolhidas que não estão mais no PC
+# tr: 選択済みでPCにもうないもの
+t-cc3dbadb = 選択済みでPCにもうないもの
+
+# pt: Esconder a lista
+# tr: リストを隠す
+t-26b23212 = リストを隠す
+
+# pt: Este álbum não está mais na lista do PC
+# tr: このアルバムはPCのリストにもうありません
+t-7e17b9ad = このアルバムはPCのリストにもうありません
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a}足りません。容量の制限を設定するか、少なく選んでください。
+t-05dbc78f = { $a }足りません。容量の制限を設定するか、少なく選んでください。
+
+# pt: Fazendo a conta no PC…
+# tr: PCで計算中…
+t-4c60560c = PCで計算中…
+
+# pt: Fora do limite de espaço
+# tr: 容量制限を超えています
+t-da58a5e7 = 容量制限を超えています
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: ここに保存しました。確認と適用にはPCが必要です。
+t-d489c8e7 = ここに保存しました。確認と適用にはPCが必要です。
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: まだ適用されていない変更があります
+t-8d11bf78 = まだ適用されていない変更があります
+
+# pt: Inteiros
+# tr: 全体
+t-587f3090 = 全体
+
+# pt: Já vem com o artista
+# tr: アーティストは含まれています
+t-9f4926cb = アーティストは含まれています
+
+# pt: Já vem com o álbum
+# tr: アルバムは含まれています
+t-51575583 = アルバムは含まれています
+
+# pt: Lendo a lista do PC…
+# tr: PCのリストを読み込み中…
+t-63d11491 = PCのリストを読み込み中…
+
+# pt: Lendo a lista do PC… {n}
+# tr: PCのリストを読み込み中… {n}
+t-4b12923d = PCのリストを読み込み中… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: アルバムをまるごと取り込む
+t-c715016e = アルバムをまるごと取り込む
+
+# pt: Ligar agora
+# tr: 今すぐオンにする
+t-3b0dafbc = 今すぐオンにする
+
+# pt: Limite de espaço no celular
+# tr: スマホの容量制限
+t-47b7ba59 = スマホの容量制限
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: クリーンアップオン: PCでは「すべて」経由で入り、{n}か月再生されていないものがここから出ます。
+t-318a6590 = クリーンアップオン: PCでは「すべて」経由で入り、{ $n }か月再生されていないものがここから出ます。
+
+# pt: Mais tocadas
+# tr: よく聴く
+t-cd4950e0 = よく聴く
+
+# pt: Marcados ({n})
+# tr: チェック済み ({n})
+t-847b7e88 = チェック済み ({ $n })
+
+# pt: Marcar todos
+# tr: すべてチェック
+t-1e1c83ae = すべてチェック
+
+# pt: Marcar {x}
+# tr: {x}をチェック
+t-d0b1dffd = { $x }をチェック
+
+# pt: Músicas mais tocadas
+# tr: よく聴く曲
+t-f9df7cbb = よく聴く曲
+
+# pt: Músicas uma a uma
+# tr: 曲ごと
+t-fa5e5065 = 曲ごと
+
+# pt: Nada escolhido
+# tr: 何も選ばれていません
+t-76f4f7f7 = 何も選ばれていません
+
+# pt: Nada marcado ainda
+# tr: まだチェックされていません
+t-c8019c11 = まだチェックされていません
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: 新しいものは届かず、スマホにあるものはそのまま残ります。
+t-483c1124 = 新しいものは届かず、スマホにあるものはそのまま残ります。
+
+# pt: Nada: já está tudo aqui
+# tr: なし: すでにすべてここにあります
+t-f8339cdb = なし: すでにすべてここにあります
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: PCとこのスマホで。リストはあなたが聴いたものに合わせて自動的に変わります。
+t-3945aecd = PCとこのスマホで。リストはあなたが聴いたものに合わせて自動的に変わります。
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: PCでは残り、もう一度選ぶと戻ってきます。PCから来ていないものには触れません。
+t-1c550db8 = PCでは残り、もう一度選ぶと戻ってきます。PCから来ていないものには触れません。
+
+# pt: No celular, no fim
+# tr: 完了後のスマホ
+t-47af7d6b = 完了後のスマホ
+
+# pt: Não cabe no celular
+# tr: スマホに入りきりません
+t-4fccb17e = スマホに入りきりません
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: PCのAudiophileはまだここからの選択を受け取れません。PC側のプログラムを更新してください。それまでは、PCの「デバイス」で選ばれたものが引き続き届きます。
+t-523a3812 = PCのAudiophileはまだここからの選択を受け取れません。PC側のプログラムを更新してください。それまでは、PCの「デバイス」で選ばれたものが引き続き届きます。
+
+# pt: O que eu pedi daqui
+# tr: ここから依頼したもの
+t-f6e81d3d = ここから依頼したもの
+
+# pt: O que recebo do PC
+# tr: PCから受け取っているもの
+t-b4a3fe99 = PCから受け取っているもの
+
+# pt: O álbum inteiro
+# tr: アルバム全体
+t-9185d8b6 = アルバム全体
+
+# pt: O álbum vem inteiro.
+# tr: アルバム全体が届きます。
+t-ae28ac9c = アルバム全体が届きます。
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: このスマホでのリクエストは、準備でき次第届きます
+t-2d0f7b86 = このスマホでのリクエストは、準備でき次第届きます
+
+# pt: Outro número
+# tr: 別の数
+t-0c0aba1e = 別の数
+
+# pt: Para baixar
+# tr: ダウンロード待ち
+t-33619016 = ダウンロード待ち
+
+# pt: Quantas músicas mais tocadas?
+# tr: よく聴く曲をいくつ？
+t-dd2e1a95 = よく聴く曲をいくつ？
+
+# pt: Quantos álbuns mais tocados?
+# tr: よく聴くアルバムをいくつ？
+t-19cf9528 = よく聴くアルバムをいくつ？
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: このスマホではPCからの音楽受信がオフになっています。
+t-56ed624f = このスマホではPCからの音楽受信がオフになっています。
+
+# pt: Saem do celular
+# tr: スマホから出ていきます
+t-a8b698b6 = スマホから出ていきます
+
+# pt: Sai do celular
+# tr: スマホから出ていきます
+t-e5f888b3 = スマホから出ていきます
+
+# pt: Sem limite
+# tr: 制限なし
+t-98fe173a = 制限なし
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: 今はPCがありません。変更内容はここに保存され、PCが戻ったら確認して適用できます。
+t-f298707b = 今はPCがありません。変更内容はここに保存され、PCが戻ったら確認して適用できます。
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: PCの「準備完了」フォルダにあるものだけ受け取れます。あちらのライブラリの{n}件はまだフォルダに入っておらず、ここには表示されません。
+t-ef5defcf = PCの「準備完了」フォルダにあるものだけ受け取れます。あちらのライブラリの{ $n }件はまだフォルダに入っておらず、ここには表示されません。
+
+# pt: Tirar {n} e aplicar
+# tr: {n}件を外して適用
+t-dca8c588 = { $n }件を外して適用
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: PCで準備済みのすべての曲と、今後届く曲
+t-8292acf6 = PCで準備済みのすべての曲と、今後届く曲
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: すべてのアルバムと、今後届くアルバム
+t-80afaa86 = すべてのアルバムと、今後届くアルバム
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: 「すべて」の行をタップしてチェックします。
+t-3d0e194f = 「すべて」の行をタップしてチェックします。
+
+# pt: Tudo o que está pronto no PC
+# tr: PCで準備できているすべて
+t-12cba937 = PCで準備できているすべて
+
+# pt: Usar
+# tr: 使う
+t-e89bbd4e = 使う
+
+# pt: Ver as músicas de {x}
+# tr: {x}の曲を見る
+t-4728dd2e = { $x }の曲を見る
+
+# pt: Ver quais
+# tr: どれか見る
+t-9025b8e7 = どれか見る
+
+# pt: Volte e escolha outro.
+# tr: 戻って別のものを選んでください。
+t-a2db786e = 戻って別のものを選んでください。
+
+# pt: e mais {n}
+# tr: 他{n}件
+t-c82df446 = 他{ $n }件
+
+# pt: {n} para baixar
+# tr: ダウンロード待ち {n}
+t-d220c912 = ダウンロード待ち { $n }
+
+# pt: {n} para escolher
+# tr: 選択待ち {n}
+t-d96e794c = 選択待ち { $n }
+
+# pt: {n} saem
+# tr: {n}件が出ていきます
+t-ad1a4ddf = { $n }件が出ていきます
+
+# pt: Álbuns mais tocados
+# tr: よく聴くアルバム
+t-7453233c = よく聴くアルバム
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: ランダムな番号です。誰の番号かは分からなくても、2つの報告が同じ場所から来たと分かるようにするためのものです。タップで変更できます。
 t-5adb278c = ランダムな番号です。誰の番号かは分からなくても、2つの報告が同じ場所から来たと分かるようにするためのものです。タップで変更できます。
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PCがこのスマホのアクセスを取り消しました。PCを
 # tr: スマホはリクエストも同期も行わなくなります。すでに届いた音楽は残ります。
 t-40d983ac = スマホはリクエストも同期も行わなくなります。すでに届いた音楽は残ります。
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: PCで選んだアルバムが自動で届きます
-t-b9f22cc2 = PCで選んだアルバムが自動で届きます
+# pt: O que você escolher chega sozinho
+# tr: 選んだものは自動的に届きます
+t-8065b58b = 選んだものは自動的に届きます
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
@@ -1632,6 +1992,10 @@ t-05a79849 = Wi-Fiのみ
 # tr: 現在はリレー経由のみ（低速、約0.1 MB/s）：同期は直接接続を待ちます。「今すぐ同期」ならそのまま実行します。
 t-8e336fa9 = 現在はリレー経由のみ（低速、約0.1 MB/s）：同期は直接接続を待ちます。「今すぐ同期」ならそのまま実行します。
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: PCから来ていて、もう選択に含まれないものだけが出ていきます。PC側では何も変わりません。スマホにもともとあったものは残ります。
+t-07765419 = PCから来ていて、もう選択に含まれないものだけが出ていきます。PC側では何も変わりません。スマホにもともとあったものは残ります。
+
 # pt: Só sem perdas
 # tr: ロスレスのみ
 t-777900bc = ロスレスのみ
@@ -1639,6 +2003,10 @@ t-777900bc = ロスレスのみ
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: まもなく自動で再試行します。
 t-c6c17d6d = まもなく自動で再試行します。
+
+# pt: Tirar {n} do celular?
+# tr: スマホから{n}件を外しますか？
+t-cfca2313 = スマホから{ $n }件を外しますか？
 
 # pt: Tocando no PC
 # tr: PCで再生中
@@ -1651,10 +2019,6 @@ t-e1e4c340 = 新しいファイル
 # pt: arquivos novos
 # tr: 新しいファイル
 t-86dce790 = 新しいファイル
-
-# pt: e mais {n}
-# tr: 他{n}件
-t-c82df446 = 他{ $n }件
 
 # pt: erro
 # tr: エラー
@@ -1687,6 +2051,10 @@ t-c2142074 = PCの復帰を待っているリクエスト: { $naFila }件
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: キューに {naFila} 件：{motivo}。自動でもう一度試します。
 t-b9254fb1 = キューに { $naFila } 件：{ $motivo }。自動でもう一度試します。
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n}件は選択に含まれなくなり、スマホに残ります。
+t-530557ad = { $n }件は選択に含まれなくなり、スマホに残ります。
 
 # pt: Última sincronização: {novo}
 # tr: 最終同期: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = 起動時に自動でサインインするようになります
 # tr: アカウントが未設定です。Soulseek › アカウントでサインインしてください
 t-dcf833a7 = アカウントが未設定です。Soulseek › アカウントでサインインしてください
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: PCのコレクションが変わりました。リストを最初からやり直してください
+t-8312cb6c = PCのコレクションが変わりました。リストを最初からやり直してください
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: PCで選択が変わりました。もう一度確認してください
+t-f040ef51 = PCで選択が変わりました。もう一度確認してください
+
 # pt: a esteira está desligada no PC
 # tr: PC でパイプラインがオフです
 t-fa25152b = PC でパイプラインがオフです
@@ -2812,9 +3188,17 @@ t-d8f6db27 = この方法ではできません
 # tr: PC にウィンドウがありません：操作できるものがありません
 t-5cc3a975 = PC にウィンドウがありません：操作できるものがありません
 
+# pt: o PC não achou a pasta de prontos
+# tr: PCで準備完了フォルダが見つかりませんでした
+t-fa89c988 = PCで準備完了フォルダが見つかりませんでした
+
 # pt: o PC não está conectado ao Soulseek
 # tr: PC が Soulseek に接続されていません
 t-3691cb99 = PC が Soulseek に接続されていません
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: スマホから出ていくものが変わりました。もう一度確認してください
+t-780c9aff = スマホから出ていくものが変わりました。もう一度確認してください
 
 # pt: pedido não encontrado
 # tr: リクエストが見つかりません
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · 最大{ $a0 }
 # tr:  · {a0}か月間再生されていない曲を除外します
 t-48bbdc74 = {""} · { $a0 }か月間再生されていない曲を除外します
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: 編集中にスマホで選択が変わりました。両方をまとめました。もう一度確認して保存してください。
+t-098b65cd = 編集中にスマホで選択が変わりました。両方をまとめました。もう一度確認して保存してください。
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = 保存できませんでした: { $e }
 # tr: チャンネルを開始できませんでした: {e}
 t-4862fb5b = チャンネルを開始できませんでした: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: 端末から出ていくものが今変わりました。確認のためにもう一度保存してください。
+t-bd5ae6d1 = 端末から出ていくものが今変わりました。確認のためにもう一度保存してください。
+
 # pt: Para correr
 # tr: ランニング用
 t-bc4e0e38 = ランニング用
@@ -3080,13 +3472,33 @@ t-7e24d0ad = アーティスト
 # tr: アーティスト
 t-71f4cd7a = アーティスト
 
-# pt: as {a0} mais tocadas
-# tr: 再生回数上位{a0}曲
-t-0c0f81d1 = 再生回数上位{ $a0 }曲
+# pt: as curtidas
+# tr: いいねした曲
+t-0c7b3b08 = いいねした曲
+
+# pt: as {a0} músicas mais tocadas
+# tr: よく聴く曲 {a0}曲
+t-abfc5e84 = よく聴く曲 { $a0 }曲
+
+# pt: música
+# tr: 曲
+t-f702a791 = 曲
+
+# pt: músicas
+# tr: 曲
+t-bb2e48c6 = 曲
 
 # pt: o aparelho
 # tr: デバイス
 t-ec723b58 = デバイス
+
+# pt: os pedidos do celular
+# tr: スマホからのリクエスト
+t-d7a2fd50 = スマホからのリクエスト
+
+# pt: os {a0} álbuns mais tocados
+# tr: よく聴くアルバム {a0}枚
+t-4271e4eb = よく聴くアルバム { $a0 }枚
 
 # pt: playlist
 # tr: プレイリスト
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = 移動
 # tr: 12か月
 t-e5e3db39 = 12か月
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3か月
 t-b76c42c1 = 3か月
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6か月
 t-b98e4012 = 6か月
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: アーティスト
@@ -5113,13 +5505,13 @@ t-03e9deba = アーティスト
 # tr: アーティスト優先
 t-ae3f303f = アーティスト優先
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: 再生回数が多い順(そのアルバムも)
-t-eeb4adf0 = 再生回数が多い順(そのアルバムも)
-
 # pt: Ainda não conectou
 # tr: まだ接続されていません
 t-d0f67a4b = まだ接続されていません
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: オプションは合算され、スマホからも変更できます。制限がある場合、まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
+t-ceb700c2 = オプションは合算され、スマホからも変更できます。制限がある場合、まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
 
 # pt: Cancelar
 # tr: キャンセル
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = キャンセル
 # pt: Conectado agora · {c}
 # tr: 現在接続中 · {c}
 t-c2955ec1 = 現在接続中 · { $c }
+
+# pt: Conferindo…
+# tr: 確認中…
+t-cfc236ce = 確認中…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: 許可する前に、名前があなたのデバイスのものか確認してください。許可すると、アルバムのリクエスト、プレーヤーの操作、音楽の受信ができます。それぞれの権限はあとで取り消せます。
@@ -5141,6 +5537,10 @@ t-d91b964d = プレーヤーを操作
 # tr: リンクをコピー
 t-596718e9 = リンクをコピー
 
+# pt: Curtidas
+# tr: いいね
+t-ab5d87da = いいね
+
 # pt: Desligada
 # tr: オフ
 t-f16429f7 = オフ
@@ -5148,6 +5548,10 @@ t-f16429f7 = オフ
 # pt: Desligado
 # tr: オフ
 t-e7641a39 = オフ
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: このPCから来ていて、新しい選択には含まれていません。PCには残り、もう一度選べば端末に戻ります。端末にもともとあったものには触れません。
+t-b127e102 = このPCから来ていて、新しい選択には含まれていません。PCには残り、もう一度選べば端末に戻ります。端末にもともとあったものには触れません。
 
 # pt: Esquecer
 # tr: 削除
@@ -5181,6 +5585,18 @@ t-465a42da = チャンネルをオンにする
 # tr: 変更
 t-a2b99f7e = 変更
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: プレイリストの曲
+t-98066a0d = プレイリストの曲
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: よく聴く曲
+t-8485b9db = よく聴く曲
+
+# pt: MÚSICAS UMA A UMA
+# tr: 曲ごと
+t-32312bc5 = 曲ごと
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: 何も選ばれていません。新しいものはデバイスに送られません(すでにあるものは残ります)。
 t-cbb18a0a = 何も選ばれていません。新しいものはデバイスに送られません(すでにあるものは残ります)。
@@ -5212,6 +5628,10 @@ t-ce83c8ff = 送る内容
 # pt: O canal dos aparelhos está desligado
 # tr: デバイスのチャンネルがオフです
 t-04ee9f7e = デバイスのチャンネルがオフです
+
+# pt: O que foi pedido pelo celular
+# tr: スマホからリクエストされたもの
+t-f54694c2 = スマホからリクエストされたもの
 
 # pt: O que vai para {nome}
 # tr: {nome}に送る内容
@@ -5269,21 +5689,29 @@ t-b42a4313 = 取り消す
 # tr: 音楽を受信する権限がないため、このデバイスには何も送られません。
 t-5cfbd926 = 音楽を受信する権限がないため、このデバイスには何も送られません。
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: 常にアルバム単位です。上限がある場合は、手動で選んだものが先、次に再生回数の多いもの、最後に残りが送られます。
-t-1fc29a33 = 常にアルバム単位です。上限がある場合は、手動で選んだものが先、次に再生回数の多いもの、最後に残りが送られます。
+# pt: TAMBÉM
+# tr: また
+t-661e7f88 = また
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: 「すべて」で届いたもののうち、その期間デバイスで再生されなかったものを削除します。手動で選んだものは残ります。
 t-1b498dec = 「すべて」で届いたもののうち、その期間デバイスで再生されなかったものを削除します。手動で選んだものは残ります。
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: 完成済みフォルダー内のすべて(opusとm3u)。かつてのSyncthingと同じです。
-t-3c690ba7 = 完成済みフォルダー内のすべて(opusとm3u)。かつてのSyncthingと同じです。
+# pt: Tirar {a0} e salvar
+# tr: {a0}件を外して保存
+t-7e8f29b6 = { $a0 }件を外して保存
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: 「準備完了」フォルダのすべて。下でチェックしたものは、容量制限がある場合にのみ最初に入ります。
+t-cf13456a = 「準備完了」フォルダのすべて。下でチェックしたものは、容量制限がある場合にのみ最初に入ります。
 
 # pt: Visto {a0}
 # tr: 最終確認 {a0}
 t-9baf927f = 最終確認 { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: {nome}から出ていきます: {a0}
+t-dbc39e1c = { $nome }から出ていきます: { $a0 }
 
 # pt: aparelho permitido
 # tr: 許可済みのデバイス
@@ -5309,6 +5737,10 @@ t-3e2546dd = オンライン
 # tr: オンライン
 t-82ae43ea = オンライン
 
+# pt: e mais {a0}
+# tr: ほか{a0}件
+t-7abbef95 = ほか{ $a0 }件
+
 # pt: vale mais {a0} min
 # tr: あと{a0}分間有効
 t-ca2d0456 = あと{ $a0 }分間有効
@@ -5316,6 +5748,10 @@ t-ca2d0456 = あと{ $a0 }分間有効
 # pt: vale menos de 1 min
 # tr: 有効期限は1分未満
 t-ee96b5b3 = 有効期限は1分未満
+
+# pt: {a0} de {a1} no aparelho
+# tr: 端末に {a0} / {a1}
+t-929615f6 = 端末に { $a0 } / { $a1 }
 
 # pt: {a0} não couberam no limite
 # tr: {a0}件が上限に収まりませんでした
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 }件がクリーンアップで削除されました
 # tr: {pendentes}件が承認待ち
 t-32bbccef = { $pendentes }件が承認待ち
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: プレイリストのアルバム
-t-58590746 = プレイリストのアルバム
+# pt: ÁLBUNS
+# tr: アルバム
+t-f59852e1 = アルバム
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: プレイリストのアルバム全体
+t-a766c725 = プレイリストのアルバム全体
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: よく聴くアルバム
+t-93f8807c = よく聴くアルバム
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: 重複した曲は2回追加されません
@@ -6192,10 +6636,6 @@ t-03cd6f83 = デバイスでのこのコンピューターの表示名 · { $nom
 # pt: Completar metadados
 # tr: メタデータを補完
 t-efb46554 = メタデータを補完
-
-# pt: Conferindo…
-# tr: 確認中…
-t-cfc236ce = 確認中…
 
 # pt: Conferir
 # tr: 確認

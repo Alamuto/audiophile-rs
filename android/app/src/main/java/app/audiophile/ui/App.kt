@@ -116,6 +116,14 @@ sealed interface Tela {
     /** R7.10: o PC mora dentro da aba Você. */
     data object Pc : Tela
 
+    /** O que o celular recebe do PC, e as listas para escolher ("musicas", "albuns", "artistas", "playlists"). */
+    data object Escolha : Tela
+
+    data class EscolhaLista(val tipo: String) : Tela
+
+    /** As músicas de um álbum do PC, para escolher só algumas. */
+    data class EscolhaAlbum(val pasta: String) : Tela
+
     data object Historico : Tela
 
     data object Feedback : Tela
@@ -135,6 +143,7 @@ fun nomeDaTela(t: Tela, aba: Aba): String =
     when (t) {
         Tela.Raiz -> aba.name
         is Tela.ConfigGrupo -> "Configuracoes ${t.g}"
+        is Tela.EscolhaLista -> "Escolha ${t.tipo}"
         else -> t::class.java.name.substringAfterLast('$')
     }
 
@@ -253,6 +262,9 @@ fun App() {
                         is Tela.Faltando -> TelaFaltando(tela.artista, nav, pad)
                         Tela.LerQr -> TelaLerQr(nav)
                         Tela.Pc -> TelaPc(c, nav, pad)
+                        Tela.Escolha -> TelaEscolha(nav, pad)
+                        is Tela.EscolhaLista -> TelaEscolhaLista(tela.tipo, nav, pad)
+                        is Tela.EscolhaAlbum -> TelaEscolhaAlbum(tela.pasta, nav, pad)
                         Tela.Historico -> TelaHistorico(c, nav, pad)
                         Tela.ImportarAuxio -> TelaImportarAuxio(nav, pad)
                         Tela.Feedback -> TelaFeedback(nav, pad)

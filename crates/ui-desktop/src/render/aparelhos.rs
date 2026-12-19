@@ -32,6 +32,9 @@ const PERMISSOES: [(Permission, &str, &str); 3] = [
 ];
 
 const MAIS: [u32; 5] = [0, 25, 50, 100, 200];
+const MAIS_MUSICAS: [u32; 5] = [0, 50, 100, 200, 500];
+/// Fichas das músicas marcadas uma a uma, no máximo (o resto vira "e mais N").
+const FICHAS: usize = 120;
 const LIMITES_GB: [u64; 6] = [0, 8, 16, 32, 64, 128];
 const LIMPEZAS: [u32; 4] = [0, 3, 6, 12];
 
@@ -633,27 +636,27 @@ impl Casca {
             a(AcaoAparelhos::Escolher(ap.id.clone())),
         );
         let and = self.aparelhos.andamento.get(&ap.id).cloned().unwrap_or_default();
-        let fracao = if and.escolhidos == 0 {
+        let fracao = if and.musicas == 0 {
             0.0
         } else {
-            (and.no_aparelho as f32 / and.escolhidos as f32).clamp(0.0, 1.0)
+            (and.musicas_no_aparelho as f32 / and.musicas as f32).clamp(0.0, 1.0)
         };
         let chave = format!("ap_barra{i}");
         self.alvo(&chave, "smooth", fracao);
         let k = self.v(&chave, 0.0).clamp(0.0, 1.0);
-        let completo = and.escolhidos > 0 && and.no_aparelho >= and.escolhidos;
-        let mut detalhe = vec![format!(
-            "{} de {} no aparelho",
-            and.no_aparelho,
-            plural(and.escolhidos, tr!("álbum"), tr!("álbuns"))
+        let completo = and.musicas > 0 && and.musicas_no_aparelho >= and.musicas;
+        let mut detalhe = vec![trf!(
+            "{a0} de {a1} no aparelho",
+            a0 = formatar_num(and.musicas_no_aparelho as u64),
+            a1 = plural(and.musicas, tr!("música"), tr!("músicas"))
         )];
         if and.bytes_escolhidos > 0 {
             detalhe.push(gb(and.bytes_escolhidos / (1024 * 1024)));
         }
-        if and.fora_por_espaco > 0 {
+        if and.musicas_fora_por_espaco > 0 {
             detalhe.push(trf!(
                 "{a0} não couberam no limite",
-                a0 = plural(and.fora_por_espaco, tr!("álbum"), tr!("álbuns"))
+                a0 = plural(and.musicas_fora_por_espaco, tr!("música"), tr!("músicas"))
             ));
         }
         if and.fora_por_limpeza > 0 {
@@ -727,7 +730,10 @@ impl Casca {
         let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_ref() else {
             return div();
         };
-        let (nome, s) = (ed.nome.clone(), ed.s.clone());
+        if ed.saida.is_some() {
+            return self.escolha_saida(v, altura, cx);
+        }
+        let (nome, s, base, conferindo) = (ed.nome.clone(), ed.s.clone(), ed.base.clone(), ed.conferindo);
         let (artistas, playlists) = self.aparelhos.opcoes.clone();
         let sw = self.chave_liga("esc_tudo", s.tudo, true, v);
         let h = self.v("h_esc_tudo", 0.0);
@@ -745,6 +751,7 @@ impl Casca {
             .child(
                 div()
                     .flex_1()
+                    .min_w_0()
                     .flex()
                     .flex_col()
                     .child(
@@ -753,7 +760,7 @@ impl Casca {
                             .child(tr!("Tudo dos prontos")),
                     )
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(tr!(
-                        "Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia."
+                        "Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço."
                     ))),
             )
             .child(sw)
@@ -804,48 +811,153 @@ impl Casca {
                 }))
                 .child(cx_art);
         }
-        if !playlists.is_empty() {
-            let mut cx_pl = caixa("esc_playlists");
-            for (i, x) in playlists.iter().enumerate() {
-                let tem = s.playlists.iter().any(|y| y.eq_ignore_ascii_case(x));
-                cx_pl = cx_pl.child(self.ficha_ap(
-                    format!("esc_pl{i}"),
-                    x,
-                    tem,
+        // o que foi escolhido a dedo no celular: aparece aqui e sai com um clique (o que se tira nesta edição
+        // continua à vista, desmarcado, até salvar)
+        let uniao = |de: &[String], agora: &[String]| -> Vec<String> {
+            let mut r = de.to_vec();
+            r.extend(agora.iter().filter(|x| !de.contains(x)).cloned());
+            r
+        };
+        let albuns = uniao(&base.albuns, &s.albuns);
+        if !albuns.is_empty() {
+            let mut c = caixa("esc_albuns");
+            for (i, x) in albuns.iter().take(FICHAS).enumerate() {
+                c = c.child(self.ficha_ap(
+                    format!("esc_alb{i}"),
+                    x.rsplit('/').next().unwrap_or(x),
+                    s.albuns.contains(x),
                     v,
                     cx,
-                    a(AcaoAparelhos::EscPlaylist(x.clone())),
+                    a(AcaoAparelhos::EscAlbum(x.clone())),
                 ));
             }
-            corpo = corpo.child(titulo(tr!("ÁLBUNS DAS PLAYLISTS"))).child(cx_pl);
+            corpo = corpo.child(titulo(tr!("ÁLBUNS"))).child(c);
         }
-        let i_mais = MAIS.iter().position(|&n| n == s.mais_tocadas).unwrap_or(0);
-        let mais = self.segmentos(
-            "esc_mais",
-            &[("", tr!("Não")), ("", "25"), ("", "50"), ("", "100"), ("", "200")],
-            i_mais,
+        let musicas = uniao(&base.musicas, &s.musicas);
+        if !musicas.is_empty() {
+            let mut c = caixa("esc_musicas");
+            for (i, x) in musicas.iter().take(FICHAS).enumerate() {
+                let nome = x.rsplit('/').next().unwrap_or(x);
+                c = c.child(self.ficha_ap(
+                    format!("esc_mus{i}"),
+                    &engine::escolha::titulo_do_arquivo(nome).1,
+                    s.musicas.contains(x),
+                    v,
+                    cx,
+                    a(AcaoAparelhos::EscMusica(x.clone())),
+                ));
+            }
+            if musicas.len() > FICHAS {
+                c = c.child(
+                    tipo(div(), t().tipo.caption)
+                        .py(px(6.0))
+                        .text_color(v.tenue())
+                        .child(trf!("e mais {a0}", a0 = musicas.len() - FICHAS)),
+                );
+            }
+            corpo = corpo.child(titulo(tr!("MÚSICAS UMA A UMA"))).child(c);
+        }
+        if !playlists.is_empty() {
+            for (so_musicas, rotulo) in [
+                (true, tr!("MÚSICAS DAS PLAYLISTS")),
+                (false, tr!("ÁLBUNS INTEIROS DAS PLAYLISTS")),
+            ] {
+                let (id, pre, marcadas) = if so_musicas {
+                    ("esc_playlists_m", "esc_plm", &s.playlists_musicas)
+                } else {
+                    ("esc_playlists", "esc_pl", &s.playlists)
+                };
+                let mut c = caixa(id);
+                for (i, x) in playlists.iter().enumerate() {
+                    let tem = marcadas.iter().any(|y| y.eq_ignore_ascii_case(x));
+                    c = c.child(self.ficha_ap(
+                        format!("{pre}{i}"),
+                        x,
+                        tem,
+                        v,
+                        cx,
+                        a(if so_musicas {
+                            AcaoAparelhos::EscPlaylistMusicas(x.clone())
+                        } else {
+                            AcaoAparelhos::EscPlaylist(x.clone())
+                        }),
+                    ));
+                }
+                corpo = corpo.child(titulo(rotulo)).child(c);
+            }
+        }
+        let outras = div()
+            .flex()
+            .flex_wrap()
+            .gap(px(6.0))
+            .child(self.ficha_ap(
+                "esc_curtidas".into(),
+                tr!("Curtidas"),
+                s.curtidas,
+                v,
+                cx,
+                a(AcaoAparelhos::EscCurtidas),
+            ))
+            .child(self.ficha_ap(
+                "esc_pedidos".into(),
+                tr!("O que foi pedido pelo celular"),
+                s.pedidos,
+                v,
+                cx,
+                a(AcaoAparelhos::EscPedidos),
+            ));
+        corpo = corpo.child(titulo(tr!("TAMBÉM"))).child(outras);
+        // um número escolhido no celular que não está entre os daqui entra na fila, em vez de virar "Não"
+        let quantas = |v: &[u32], n: u32| -> Vec<u32> {
+            let mut r = v.to_vec();
+            if !r.contains(&n) {
+                r.push(n);
+                r.sort_unstable();
+            }
+            r
+        };
+        let nomes = |v: &[u32]| -> Vec<String> {
+            v.iter()
+                .map(|n| if *n == 0 { tr!("Não").to_owned() } else { n.to_string() })
+                .collect()
+        };
+        let op = quantas(&MAIS_MUSICAS, s.mais_musicas);
+        let n = nomes(&op);
+        let mais_musicas = self.segmentos_prontos(
+            "esc_mais_musicas",
+            &n.into_iter().map(|x| ("", x)).collect::<Vec<_>>(),
+            op.iter().position(|&n| n == s.mais_musicas).unwrap_or(0),
             64.0,
-            MAIS.iter().map(|&n| a(AcaoAparelhos::EscMais(n))).collect(),
+            op.iter().map(|&n| a(AcaoAparelhos::EscMaisMusicas(n))).collect(),
             v,
             cx,
         );
-        let i_lim = LIMITES_GB.iter().position(|&g| g * 1024 == s.limite_mb).unwrap_or(0);
-        let limite = self.segmentos(
+        let op = quantas(&MAIS, s.mais_tocadas);
+        let n = nomes(&op);
+        let mais = self.segmentos_prontos(
+            "esc_mais",
+            &n.into_iter().map(|x| ("", x)).collect::<Vec<_>>(),
+            op.iter().position(|&n| n == s.mais_tocadas).unwrap_or(0),
+            64.0,
+            op.iter().map(|&n| a(AcaoAparelhos::EscMais(n))).collect(),
+            v,
+            cx,
+        );
+        let mut op: Vec<u64> = LIMITES_GB.iter().map(|g| g * 1024).collect();
+        if !op.contains(&s.limite_mb) {
+            op.push(s.limite_mb);
+            op.sort_unstable();
+        }
+        let n: Vec<String> = op
+            .iter()
+            .map(|&m| if m == 0 { tr!("Sem").to_owned() } else { gb(m) })
+            .collect();
+        let limite = self.segmentos_prontos(
             "esc_limite",
-            &[
-                ("", tr!("Sem")),
-                ("", tr!("8 GB")),
-                ("", tr!("16 GB")),
-                ("", tr!("32 GB")),
-                ("", tr!("64 GB")),
-                ("", tr!("128 GB")),
-            ],
-            i_lim,
-            72.0,
-            LIMITES_GB
-                .iter()
-                .map(|&g| a(AcaoAparelhos::EscLimite(g * 1024)))
-                .collect(),
+            &n.into_iter().map(|x| ("", x)).collect::<Vec<_>>(),
+            op.iter().position(|&m| m == s.limite_mb).unwrap_or(0),
+            if op.len() > LIMITES_GB.len() { 66.0 } else { 72.0 },
+            op.iter().map(|&m| a(AcaoAparelhos::EscLimite(m))).collect(),
             v,
             cx,
         );
@@ -865,7 +977,9 @@ impl Casca {
             cx,
         );
         corpo = corpo
-            .child(titulo(tr!("AS MAIS TOCADAS (ÁLBUNS DELAS)")))
+            .child(titulo(tr!("MÚSICAS MAIS TOCADAS")))
+            .child(div().flex().child(mais_musicas))
+            .child(titulo(tr!("ÁLBUNS MAIS TOCADOS")))
             .child(div().flex().child(mais))
             .child(titulo(tr!("LIMITE DE ESPAÇO NO APARELHO")))
             .child(div().flex().child(limite))
@@ -879,8 +993,7 @@ impl Casca {
                         "Tira do aparelho o que veio por \"tudo\" e não tocou lá nesse tempo. O escolhido à mão fica."
                     )),
             );
-        let vazia =
-            !s.tudo && s.artistas.is_empty() && s.albuns.is_empty() && s.playlists.is_empty() && s.mais_tocadas == 0;
+        let vazia = s.vazia();
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
@@ -891,7 +1004,11 @@ impl Casca {
         );
         let salvar = self.botao_dialogo(
             "dlg_ok",
-            tr!("Salvar"),
+            if conferindo {
+                tr!("Conferindo…")
+            } else {
+                tr!("Salvar")
+            },
             Estilo::Primario,
             v,
             cx,
@@ -906,12 +1023,12 @@ impl Casca {
                     .pt(px(6.0))
                     .pb(px(12.0))
                     .text_color(v.fraco())
-                    .child(tr!("Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.")),
+                    .child(tr!("As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.")),
             )
             .child(
                 div()
                     .id("esc_corpo")
-                    .max_h(px((altura - 260.0).max(240.0)))
+                    .max_h(px((altura - 364.0).max(160.0)))
                     .overflow_y_scroll()
                     .pr(px(6.0))
                     .child(corpo),
@@ -926,7 +1043,7 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .child(ico(if vazia { "circle-alert" } else { "circle-check" }, 16.0, if vazia { hsla(AMBAR) } else { v.ac() }))
-                    .child(tipo(div(), t().tipo.callout).flex_1().child(if vazia {
+                    .child(tipo(div(), t().tipo.callout).flex_1().min_w_0().child(if vazia {
                         tr!("Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).").to_owned()
                     } else {
                         resumo(&s)
@@ -940,6 +1057,90 @@ impl Casca {
                     .gap(px(8.0))
                     .child(cancelar)
                     .child(salvar),
+            )
+    }
+
+    /// O passo antes de gravar quando a escolha tira músicas do aparelho: quantas, quanto espaço e quais.
+    fn escolha_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_ref() else {
+            return div();
+        };
+        let (nome, p) = (ed.nome.clone(), ed.saida.clone().unwrap_or_default());
+        let quantas = plural(p.sair_musicas, tr!("música"), tr!("músicas"));
+        let voltar = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Voltar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            a(AcaoAparelhos::EscVoltar),
+        );
+        let tirar = self.botao_dialogo(
+            "dlg_tirar",
+            &trf!("Tirar {a0} e salvar", a0 = quantas),
+            Estilo::Perigo,
+            v,
+            cx,
+            a(AcaoAparelhos::EscConfirmar),
+        );
+        let mut lista = div()
+            .id("esc_saida")
+            .max_h(px((altura - 320.0).clamp(120.0, 360.0)))
+            .overflow_y_scroll()
+            .rounded(px(t().raio.medium))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col()
+            .py(px(6.0));
+        for x in &p.sair {
+            lista = lista.child(
+                div()
+                    .px(px(12.0))
+                    .py(px(5.0))
+                    .child(tipo(div(), t().tipo.callout).truncate().child(x.titulo.clone()))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .truncate()
+                            .text_color(v.fraco())
+                            .child(x.album.clone()),
+                    ),
+            );
+        }
+        if p.sair_musicas > p.sair.len() {
+            lista = lista.child(
+                tipo(div(), t().tipo.caption)
+                    .px(px(12.0))
+                    .py(px(6.0))
+                    .text_color(v.tenue())
+                    .child(trf!("e mais {a0}", a0 = p.sair_musicas - p.sair.len())),
+            );
+        }
+        div()
+            .flex()
+            .flex_col()
+            .child(
+                tipo(div(), t().tipo.headline)
+                    .child(trf!("Vão sair de {nome}: {a0}", nome = nome, a0 = quantas)),
+            )
+            .child(
+                tipo(div(), t().tipo.body)
+                    .pt(px(6.0))
+                    .pb(px(12.0))
+                    .text_color(v.fraco())
+                    .child(tr!(
+                        "Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado."
+                    )),
+            )
+            .child(lista)
+            .child(
+                div()
+                    .mt(px(16.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(8.0))
+                    .child(voltar)
+                    .child(tirar),
             )
     }
 }

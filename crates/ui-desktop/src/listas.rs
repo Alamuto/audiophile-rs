@@ -240,7 +240,7 @@ pub enum Dialogo {
     /// faixas de playlist que saíram da coleção e a cópia sugerida (marcada ou não)
     Consertar(Vec<(core_store::religar::Conserto, bool)>),
     // R5.5: o que vai para um aparelho
-    Escolha(crate::aparelhos_ui::EditorEscolha),
+    Escolha(Box<crate::aparelhos_ui::EditorEscolha>),
     /// a prévia de um relato (em `feedback.pronto`)
     Relato,
     /// o app caiu na sessão anterior

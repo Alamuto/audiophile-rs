@@ -1,7 +1,7 @@
 //! A sincronização com os aparelhos do lado do motor (R5.3): o manifesto de cada aparelho e os
 //! pedidos passando de Pronto a Sincronizando e a No celular conforme os aparelhos confirmam.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use core_model::{Event, RequestState};
@@ -10,7 +10,7 @@ use core_pipeline::pedidos::Pedidos;
 use core_store::Banco;
 use sync::aparelhos::Aparelho;
 use sync::manifesto::{self, Manifesto, Regras};
-use sync::selecao::{self, Contexto, Escolha, Selecao};
+use sync::selecao::{self, AlbumPronto, Contexto, Escolha, Selecao, chave_musica, e_audio};
 use tracing::warn;
 
 use crate::esteira::Comando;
@@ -21,6 +21,14 @@ fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
     use std::sync::{Mutex, OnceLock};
     static CACHE: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
     let cache = CACHE.get_or_init(Default::default);
+    // o álbum parcial leva a chave em outro campo (ver `AlbumNoManifesto::chave`)
+    let por = |al: &mut manifesto::AlbumNoManifesto, c: String| {
+        if al.musicas_no_pc.is_some() {
+            al.chave_parcial = c;
+        } else {
+            al.chave = c;
+        }
+    };
     for al in &mut m.albuns {
         let Some(a) = al.arquivos.iter().find(|a| {
             a.caminho
@@ -30,7 +38,7 @@ fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
             continue;
         };
         if let Some(c) = cache.lock().ok().and_then(|g| g.get(&a.hash).cloned()) {
-            al.chave = c;
+            por(al, c);
             continue;
         }
         let p = prontos.join(a.caminho.replace('/', std::path::MAIN_SEPARATOR_STR));
@@ -40,7 +48,7 @@ fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
         if let Ok(mut g) = cache.lock() {
             g.insert(a.hash.clone(), c.clone());
         }
-        al.chave = c;
+        por(al, c);
     }
 }
 use crate::{Erro, Motor, Res};
@@ -48,7 +56,7 @@ use crate::{Erro, Motor, Res};
 /// Arquivo mexido há menos que isto adia o álbum (o conversor ainda pode estar escrevendo).
 pub const QUIETO_S: i64 = 60;
 
-fn agora_s() -> i64 {
+pub(crate) fn agora_s() -> i64 {
     jiff::Timestamp::now().as_second()
 }
 
@@ -61,6 +69,26 @@ pub fn rel_de(prontos: &Path, p: &Path) -> Option<String> {
             .collect::<Vec<_>>()
             .join("/"),
     )
+}
+
+/// As playlists dos prontos: nome e o texto do `.m3u8`.
+pub(crate) fn playlists_dos_prontos(prontos: &Path) -> Vec<(String, String)> {
+    std::fs::read_dir(prontos.join("Playlists"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| {
+            let p = e.path();
+            let ext = p.extension()?.to_string_lossy().to_lowercase();
+            if ext != "m3u8" && ext != "m3u" {
+                return None;
+            }
+            Some((
+                p.file_stem()?.to_string_lossy().into_owned(),
+                std::fs::read_to_string(&p).ok()?,
+            ))
+        })
+        .collect()
 }
 
 impl Motor {
@@ -133,9 +161,10 @@ impl Motor {
         })
     }
 
-    /// O que a escolha precisa saber: vezes tocadas por pasta de álbum dos prontos (PC + aparelho), a
-    /// última vez no aparelho, quando cada álbum chegou nele e as playlists dos prontos.
-    fn contexto_da_escolha(&self, a: &Aparelho, prontos: &Path) -> Contexto {
+    /// O que a escolha precisa saber: vezes tocadas por álbum e por música dos prontos (PC + aparelho), a
+    /// última vez no aparelho, quando cada álbum chegou nele, as playlists dos prontos, as curtidas e o que o
+    /// celular pediu.
+    pub(crate) fn contexto_da_escolha(&self, a: &Aparelho, prontos: &Path) -> Contexto {
         let mut cx = Contexto {
             agora: agora_s(),
             ..Default::default()
@@ -144,19 +173,29 @@ impl Motor {
         let colecao = self.config().esteira.colecao;
         if !colecao.as_os_str().is_empty() {
             let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&colecao, prontos);
-            let pasta_do_flac = |c: &str| {
-                let opus = mapa.opus_de(Path::new(c))?;
-                pasta_de(&rel_de(prontos, &opus)?)
-            };
+            let dos_prontos =
+                |c: &str| rel_de(prontos, Path::new(c)).or_else(|| rel_de(prontos, &mapa.opus_de(Path::new(c))?));
             for l in self.com_banco(|b| b.linhas_colecao()).unwrap_or_default() {
-                if l.tocada_vezes > 0
-                    && let Some(p) = pasta_do_flac(&l.caminho)
+                if (l.tocada_vezes > 0 || l.amada)
+                    && let Some(rel) = dos_prontos(&l.caminho)
                 {
-                    *cx.vezes.entry(p).or_default() += u64::from(l.tocada_vezes);
+                    let k = chave_musica(&rel);
+                    if l.amada {
+                        cx.curtidas.insert(k.clone());
+                    }
+                    if l.tocada_vezes > 0 {
+                        let n = u64::from(l.tocada_vezes);
+                        *cx.vezes_musica.entry(k).or_default() += n;
+                        if let Some(p) = pasta_de(&rel) {
+                            *cx.vezes.entry(p).or_default() += n;
+                        }
+                    }
                 }
             }
             for t in self.com_banco(|b| b.aparelho_tocadas(&a.id)).unwrap_or_default() {
-                if let Some(p) = pasta_do_flac(&t.caminho) {
+                let Some(rel) = dos_prontos(&t.caminho) else { continue };
+                *cx.vezes_musica.entry(chave_musica(&rel)).or_default() += t.vezes;
+                if let Some(p) = pasta_de(&rel) {
                     *cx.vezes.entry(p.clone()).or_default() += t.vezes;
                     let u = cx.ultima_no_aparelho.entry(p).or_default();
                     *u = (*u).max(t.ultima);
@@ -169,35 +208,39 @@ impl Motor {
                 *c = (*c).min(em);
             }
         }
-        if let Ok(rd) = std::fs::read_dir(prontos.join("Playlists")) {
-            for e in rd.flatten() {
-                let p = e.path();
-                let ext = p
-                    .extension()
-                    .map(|x| x.to_string_lossy().to_lowercase())
-                    .unwrap_or_default();
-                if (ext == "m3u8" || ext == "m3u")
-                    && let (Some(nome), Ok(texto)) = (p.file_stem(), std::fs::read_to_string(&p))
-                {
-                    cx.playlists
-                        .entry(nome.to_string_lossy().to_lowercase())
-                        .or_default()
-                        .extend(selecao::pastas_da_playlist(&texto));
-                }
+        for (nome, texto) in playlists_dos_prontos(prontos) {
+            let nome = nome.to_lowercase();
+            cx.playlists_musicas
+                .entry(nome.clone())
+                .or_default()
+                .extend(selecao::musicas_da_playlist(&texto));
+            cx.playlists
+                .entry(nome)
+                .or_default()
+                .extend(selecao::pastas_da_playlist(&texto));
+        }
+        // o que o celular pediu; as saídas da esteira são relativas aos prontos, as do Audiophile antigo são
+        // absolutas
+        for p in self.pedidos(1000).unwrap_or_default() {
+            if p.origem == "celular" {
+                cx.pedidos.extend(p.saidas.iter().filter_map(|s| {
+                    let abs = if s.is_absolute() { s.clone() } else { prontos.join(s) };
+                    Some(chave_musica(&rel_de(prontos, &abs)?))
+                }));
             }
         }
         cx
     }
 
-    /// Guarda o que vai para um aparelho (pela tela ou pelo próprio aparelho) e reavalia os pedidos.
+    /// Guarda o que vai para um aparelho e reavalia os pedidos, sem conferir de que escolha se partiu (linha de
+    /// comando). As telas usam [`Motor::aparelho_escolher_de`].
     pub fn aparelho_escolher(&self, id: &str, s: Selecao) -> Res<Selecao> {
         let s = s.validar().map_err(Erro::Arquivo)?;
         let txt = s.para_json().to_string();
         if !self.com_banco(|b| b.aparelho_selecao(id, &txt))? {
             return Err(Erro::Arquivo(format!("aparelho {id} não existe")));
         }
-        self.avisar(Event::DevicesChanged);
-        self.sincronia_avaliar();
+        self.escolha_mudou(id);
         Ok(s)
     }
 
@@ -268,21 +311,17 @@ impl Motor {
         Ok((achadas, total))
     }
 
-    /// Os álbuns que vão para o aparelho, pela escolha dele (R5.4).
+    /// O que vai para o aparelho, pela escolha dele (R5.4).
     pub fn escolha_de(&self, a: &Aparelho, albuns: &manifesto::Albuns) -> Escolha {
         let prontos = self.config().esteira.prontos;
         let s = Selecao::de(&a.selecao);
-        let tamanhos: Vec<(String, u64)> = albuns
-            .iter()
-            .map(|(p, arqs)| (p.clone(), arqs.iter().map(|x| x.tamanho).sum()))
-            .collect();
-        let cx = if s.tudo && s.mais_tocadas == 0 && s.limite_mb == 0 && s.limpeza_meses == 0 && s.playlists.is_empty()
-        {
-            Contexto::default() // tudo, sem mais nada: não precisa ler estatísticas
+        let vistos: Vec<AlbumPronto> = albuns.iter().map(|(p, arqs)| AlbumPronto::de(p, arqs)).collect();
+        let cx = if s.tudo_mesmo() {
+            Contexto::default()
         } else {
             self.contexto_da_escolha(a, &prontos)
         };
-        selecao::escolher(&tamanhos, &s, &cx)
+        selecao::escolher(&vistos, &s, &cx)
     }
 
     /// Acha nos prontos o álbum de `artista` + `album` (pela [`manifesto::chave_aproximada`]: primeiro pelas
@@ -342,25 +381,46 @@ impl Motor {
             quieto_s: c.rede.sossego_s.max(0),
             ocupadas: Vec::new(),
         };
-        let (albuns, extras, adiados) = manifesto::listar(&prontos, &regras, agora_s());
+        let (mut albuns, extras, mut adiados) = manifesto::listar(&prontos, &regras, agora_s());
+        let s = Selecao::de(&a.selecao);
         let escolha = self.escolha_de(a, &albuns);
+        // a escolha que não leva nada (vazia, ou a playlist dela sumiu) não esvazia o celular: as pastas do que
+        // ele já tem vão como "adiadas", que nem um celular antigo apaga
+        if !s.tudo && escolha.vao.is_empty() {
+            let tem: HashSet<String> = self
+                .com_banco(|b| b.sync_entregues(&a.id))
+                .unwrap_or_default()
+                .into_keys()
+                .filter_map(|k| k.rsplit_once('/').map(|x| x.0.to_owned()))
+                .collect();
+            adiados.extend(tem);
+            adiados.sort();
+            adiados.dedup();
+        }
+        let no_pc: HashMap<String, usize> = albuns
+            .iter()
+            .filter(|(p, _)| escolha.parciais.contains_key(p))
+            .map(|(p, v)| (p.clone(), v.iter().filter(|x| e_audio(&x.rel)).count()))
+            .collect();
+        for (_, arqs) in &mut albuns {
+            arqs.retain(|x| escolha.leva(&x.rel));
+        }
+        albuns.retain(|(_, arqs)| !arqs.is_empty());
         let precisa: Vec<manifesto::Achado> = albuns
             .iter()
-            .filter(|(pasta, _)| escolha.vao.contains(pasta))
             .flat_map(|(_, arqs)| arqs.iter().cloned())
             .chain(extras.iter().cloned())
             .collect();
         let hashes = self.hashes_de(&precisa);
         drop(precisa);
-        let mut m = manifesto::montar(
-            albuns,
-            extras,
-            adiados,
-            |pasta, _| escolha.vao.contains(pasta),
-            |x| hashes.get(&x.abs).cloned(),
-        );
+        let mut m = manifesto::montar(albuns, extras, adiados, |_, _| true, |x| hashes.get(&x.abs).cloned());
         m.fora_por_espaco = escolha.fora_por_espaco;
         m.fora_por_limpeza = escolha.fora_por_limpeza;
+        m.musicas_fora_por_espaco = escolha.musicas_fora_por_espaco;
+        m.escolha = s.impressao();
+        for al in &mut m.albuns {
+            al.musicas_no_pc = no_pc.get(&al.pasta).copied();
+        }
         preencher_chaves(&mut m, &prontos);
         Ok(m)
     }
@@ -440,10 +500,10 @@ impl Motor {
             if saidas.is_empty() {
                 continue;
             }
-            let pasta = saidas[0].0.rsplit_once('/').map_or("", |x| x.0).to_owned();
+            // quem recebe alguma coisa do pedido (o álbum pode ir em parte)
             let querem: Vec<&Aparelho> = aparelhos
                 .iter()
-                .filter(|a| escolhas[&a.id].vao.contains(&pasta))
+                .filter(|a| saidas.iter().any(|(rel, _)| escolhas[&a.id].leva(rel)))
                 .collect();
             if querem.is_empty() {
                 if p.estado == Estado::Sincronizando {
@@ -453,10 +513,11 @@ impl Motor {
             }
             let hashes: Vec<Option<String>> = saidas.iter().map(|(_, abs)| todos_hashes.get(abs).cloned()).collect();
             let quem_tem = querem.iter().find(|a| {
-                let e = &entregues[&a.id];
+                let (e, escolha) = (&entregues[&a.id], &escolhas[&a.id]);
                 saidas
                     .iter()
                     .zip(&hashes)
+                    .filter(|((rel, _), _)| escolha.leva(rel))
                     .all(|((rel, _), h)| h.as_ref().is_some_and(|h| e.get(rel) == Some(h)))
             });
             match (p.estado, quem_tem) {
@@ -538,6 +599,11 @@ pub struct Andamento {
     pub bytes_escolhidos: u64,
     pub fora_por_espaco: usize,
     pub fora_por_limpeza: usize,
+    /// O mesmo em músicas, e quantos dos álbuns vão só em parte.
+    pub musicas: usize,
+    pub musicas_no_aparelho: usize,
+    pub parciais: usize,
+    pub musicas_fora_por_espaco: usize,
 }
 
 impl Motor {
@@ -604,15 +670,24 @@ impl Motor {
         let mut r = Andamento {
             fora_por_espaco: e.fora_por_espaco,
             fora_por_limpeza: e.fora_por_limpeza,
+            parciais: e.parciais.len(),
+            musicas_fora_por_espaco: e.musicas_fora_por_espaco,
             ..Default::default()
         };
         for (pasta, arqs) in &albuns {
             if e.vao.contains(pasta) {
                 r.escolhidos += 1;
-                r.bytes_escolhidos += arqs.iter().map(|x| x.tamanho).sum::<u64>();
-                if arqs.iter().all(|x| tem.contains_key(&x.rel)) {
-                    r.no_aparelho += 1;
+                let mut inteiro = true;
+                for x in arqs.iter().filter(|x| e.leva(&x.rel)) {
+                    let chegou = tem.contains_key(&x.rel);
+                    inteiro &= chegou;
+                    r.bytes_escolhidos += x.tamanho;
+                    if e_audio(&x.rel) {
+                        r.musicas += 1;
+                        r.musicas_no_aparelho += usize::from(chegou);
+                    }
                 }
+                r.no_aparelho += usize::from(inteiro);
             }
         }
         r

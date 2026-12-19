@@ -32,6 +32,14 @@ t-0df84d4a = la version n'a pas de SHA-256
 # tr: pas de connexion
 t-c3c74428 = pas de connexion
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: La collection du PC change en ce moment. Réessayez dans un instant.
+t-a4b09184 = La collection du PC change en ce moment. Réessayez dans un instant.
+
+# pt: O PC não respondeu
+# tr: Le PC n'a pas répondu
+t-6609c6df = Le PC n'a pas répondu
+
 # pt: Não deu: {message}
 # tr: Échec : {message}
 t-bc1a1d3f = Échec : { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Aucun PC associé
 # pt: Não deu para parear
 # tr: Association impossible
 t-48d330c9 = Association impossible
-
-# pt: O PC não respondeu
-# tr: Le PC n'a pas répondu
-t-6609c6df = Le PC n'a pas répondu
 
 # pt: O PC tirou o acesso
 # tr: Le PC a retiré l'accès
@@ -1460,6 +1464,362 @@ t-e013fe96 = Votre file d'attente
 # tr: synchronisées · {origem}
 t-b7fb14c6 = synchronisées · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: La sélection a aussi changé sur le PC. J'ai fusionné les deux : vérifiez avant d'appliquer.
+t-8d071858 = La sélection a aussi changé sur le PC. J'ai fusionné les deux : vérifiez avant d'appliquer.
+
+# pt: A lista do PC ainda não veio
+# tr: La liste du PC n'est pas encore arrivée
+t-0e272078 = La liste du PC n'est pas encore arrivée
+
+# pt: A lista do PC não veio: {motivo}
+# tr: La liste du PC n'est pas arrivée : {motivo}
+t-7254f2ed = La liste du PC n'est pas arrivée : { $motivo }
+
+# pt: Aplicando…
+# tr: Application…
+t-709ad462 = Application…
+
+# pt: Aplicar
+# tr: Appliquer
+t-9d5e19e3 = Appliquer
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Leurs morceaux, et ceux qui arriveront après
+t-c044091b = Leurs morceaux, et ceux qui arriveront après
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Les options se cumulent : ce qui est dans l'une d'elles arrive.
+t-ddec7abb = Les options se cumulent : ce qui est dans l'une d'elles arrive.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Ceux que vous avez aimés, sur le PC ou ici
+t-1009b6ed = Ceux que vous avez aimés, sur le PC ou ici
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: Les {n} morceaux prêts sur le PC, et les prochains qui arriveront
+t-7d22fc4b = Les { $n } morceaux prêts sur le PC, et les prochains qui arriveront
+
+# pt: Buscar artista
+# tr: Rechercher un artiste
+t-c50fec73 = Rechercher un artiste
+
+# pt: Buscar música, artista ou álbum
+# tr: Rechercher un morceau, un artiste ou un album
+t-84dff437 = Rechercher un morceau, un artiste ou un album
+
+# pt: Buscar playlist
+# tr: Rechercher une playlist
+t-70212db1 = Rechercher une playlist
+
+# pt: Buscar álbum ou artista
+# tr: Rechercher un album ou un artiste
+t-0a8322d3 = Rechercher un album ou un artiste
+
+# pt: Busque e marque as que quiser
+# tr: Recherchez et cochez ceux que vous voulez
+t-05df33b4 = Recherchez et cochez ceux que vous voulez
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Avec Tout activé et sans limite d'espace, tout arrive. Les options ci-dessous ne comptent que si vous mettez une limite.
+t-fc492529 = Avec Tout activé et sans limite d'espace, tout arrive. Les options ci-dessous ne comptent que si vous mettez une limite.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Avec Tout activé, les options ci-dessous indiquent ce qui passe en premier dans l'espace que vous avez donné.
+t-53fc4456 = Avec Tout activé, les options ci-dessous indiquent ce qui passe en premier dans l'espace que vous avez donné.
+
+# pt: Conferir a escolha
+# tr: Vérifier la sélection
+t-c32970f5 = Vérifier la sélection
+
+# pt: Conferir e aplicar
+# tr: Vérifier et appliquer
+t-4726202c = Vérifier et appliquer
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Vérifiez l'orthographe ou changez le filtre.
+t-5f26ab61 = Vérifiez l'orthographe ou changez le filtre.
+
+# pt: Descartar
+# tr: Abandonner
+t-98568a5a = Abandonner
+
+# pt: Desmarcar todos
+# tr: Tout décocher
+t-1a62c54c = Tout décocher
+
+# pt: Desmarcar {x}
+# tr: Décocher {x}
+t-b4d3d0bb = Décocher { $x }
+
+# pt: E o que entrar nele depois
+# tr: Et ce qui y entrera plus tard
+t-71c76592 = Et ce qui y entrera plus tard
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Il est lu la première fois que le téléphone trouve le PC. Ensuite il est gardé, et vous pouvez choisir même sans lui.
+t-41cf2b0a = Il est lu la première fois que le téléphone trouve le PC. Ensuite il est gardé, et vous pouvez choisir même sans lui.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: D'abord les morceaux un par un, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
+t-da36909c = D'abord les morceaux un par un, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
+
+# pt: Escolha aplicada
+# tr: Sélection appliquée
+t-e7579347 = Sélection appliquée
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Sélection enregistrée sur le PC. Activez « Recevoir la musique du PC » pour qu'elle arrive.
+t-c21a2a8d = Sélection enregistrée sur le PC. Activez « Recevoir la musique du PC » pour qu'elle arrive.
+
+# pt: Escolher as músicas
+# tr: Choisir les morceaux
+t-6e23498f = Choisir les morceaux
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Choisis qui ne sont plus sur le PC
+t-cc3dbadb = Choisis qui ne sont plus sur le PC
+
+# pt: Esconder a lista
+# tr: Masquer la liste
+t-26b23212 = Masquer la liste
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Cet album n'est plus dans la liste du PC
+t-7e17b9ad = Cet album n'est plus dans la liste du PC
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Il manque {a}. Mettez une limite d'espace ou choisissez moins.
+t-05dbc78f = Il manque { $a }. Mettez une limite d'espace ou choisissez moins.
+
+# pt: Fazendo a conta no PC…
+# tr: Calcul sur le PC…
+t-4c60560c = Calcul sur le PC…
+
+# pt: Fora do limite de espaço
+# tr: Dépasse la limite d'espace
+t-da58a5e7 = Dépasse la limite d'espace
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Enregistré ici. Le PC est nécessaire pour vérifier et appliquer.
+t-d489c8e7 = Enregistré ici. Le PC est nécessaire pour vérifier et appliquer.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Des modifications ne sont pas encore appliquées
+t-8d11bf78 = Des modifications ne sont pas encore appliquées
+
+# pt: Inteiros
+# tr: Entiers
+t-587f3090 = Entiers
+
+# pt: Já vem com o artista
+# tr: Arrive déjà avec l'artiste
+t-9f4926cb = Arrive déjà avec l'artiste
+
+# pt: Já vem com o álbum
+# tr: Arrive déjà avec l'album
+t-51575583 = Arrive déjà avec l'album
+
+# pt: Lendo a lista do PC…
+# tr: Lecture de la liste du PC…
+t-63d11491 = Lecture de la liste du PC…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Lecture de la liste du PC… {n}
+t-4b12923d = Lecture de la liste du PC… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Prendre les albums entiers
+t-c715016e = Prendre les albums entiers
+
+# pt: Ligar agora
+# tr: Activer maintenant
+t-3b0dafbc = Activer maintenant
+
+# pt: Limite de espaço no celular
+# tr: Limite d'espace sur le téléphone
+t-47b7ba59 = Limite d'espace sur le téléphone
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Nettoyage activé : sur le PC, ce qui est venu via Tout et n'a pas été joué depuis {n} mois sort d'ici.
+t-318a6590 = Nettoyage activé : sur le PC, ce qui est venu via Tout et n'a pas été joué depuis { $n } mois sort d'ici.
+
+# pt: Mais tocadas
+# tr: Les plus écoutés
+t-cd4950e0 = Les plus écoutés
+
+# pt: Marcados ({n})
+# tr: Cochés ({n})
+t-847b7e88 = Cochés ({ $n })
+
+# pt: Marcar todos
+# tr: Tout cocher
+t-1e1c83ae = Tout cocher
+
+# pt: Marcar {x}
+# tr: Cocher {x}
+t-d0b1dffd = Cocher { $x }
+
+# pt: Músicas mais tocadas
+# tr: Morceaux les plus écoutés
+t-f9df7cbb = Morceaux les plus écoutés
+
+# pt: Músicas uma a uma
+# tr: Morceaux un par un
+t-fa5e5065 = Morceaux un par un
+
+# pt: Nada escolhido
+# tr: Rien de choisi
+t-76f4f7f7 = Rien de choisi
+
+# pt: Nada marcado ainda
+# tr: Rien de coché pour l'instant
+t-c8019c11 = Rien de coché pour l'instant
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Rien de nouveau n'arrive, et ce qui est déjà sur le téléphone reste.
+t-483c1124 = Rien de nouveau n'arrive, et ce qui est déjà sur le téléphone reste.
+
+# pt: Nada: já está tudo aqui
+# tr: Rien : tout est déjà ici
+t-f8339cdb = Rien : tout est déjà ici
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Sur le PC et ce téléphone. La liste change toute seule avec ce que vous écoutez.
+t-3945aecd = Sur le PC et ce téléphone. La liste change toute seule avec ce que vous écoutez.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Sur le PC, ils restent et reviennent si vous les choisissez à nouveau. Ce qui ne vient pas du PC n'est pas touché.
+t-1c550db8 = Sur le PC, ils restent et reviennent si vous les choisissez à nouveau. Ce qui ne vient pas du PC n'est pas touché.
+
+# pt: No celular, no fim
+# tr: Sur le téléphone une fois terminé
+t-47af7d6b = Sur le téléphone une fois terminé
+
+# pt: Não cabe no celular
+# tr: Ne tient pas sur le téléphone
+t-4fccb17e = Ne tient pas sur le téléphone
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: L'Audiophile du PC ne sait pas encore recevoir la sélection d'ici. Mettez le programme à jour sur le PC. En attendant, ce qui est choisi là-bas, dans Appareils, continue d'arriver.
+t-523a3812 = L'Audiophile du PC ne sait pas encore recevoir la sélection d'ici. Mettez le programme à jour sur le PC. En attendant, ce qui est choisi là-bas, dans Appareils, continue d'arriver.
+
+# pt: O que eu pedi daqui
+# tr: Ce que j'ai demandé d'ici
+t-f6e81d3d = Ce que j'ai demandé d'ici
+
+# pt: O que recebo do PC
+# tr: Ce que je reçois du PC
+t-b4a3fe99 = Ce que je reçois du PC
+
+# pt: O álbum inteiro
+# tr: L'album entier
+t-9185d8b6 = L'album entier
+
+# pt: O álbum vem inteiro.
+# tr: L'album entier arrive.
+t-ae28ac9c = L'album entier arrive.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Les demandes faites sur ce téléphone arrivent dès qu'elles sont prêtes
+t-2d0f7b86 = Les demandes faites sur ce téléphone arrivent dès qu'elles sont prêtes
+
+# pt: Outro número
+# tr: Autre nombre
+t-0c0aba1e = Autre nombre
+
+# pt: Para baixar
+# tr: À télécharger
+t-33619016 = À télécharger
+
+# pt: Quantas músicas mais tocadas?
+# tr: Combien de morceaux les plus écoutés ?
+t-dd2e1a95 = Combien de morceaux les plus écoutés ?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Combien d'albums les plus écoutés ?
+t-19cf9528 = Combien d'albums les plus écoutés ?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Recevoir la musique du PC est désactivé sur ce téléphone.
+t-56ed624f = Recevoir la musique du PC est désactivé sur ce téléphone.
+
+# pt: Saem do celular
+# tr: Quittent le téléphone
+t-a8b698b6 = Quittent le téléphone
+
+# pt: Sai do celular
+# tr: Quitte le téléphone
+t-e5f888b3 = Quitte le téléphone
+
+# pt: Sem limite
+# tr: Sans limite
+t-98fe173a = Sans limite
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Pas de PC pour le moment. Ce que vous modifiez est gardé ici, et vous vérifiez et appliquez quand il sera de retour.
+t-f298707b = Pas de PC pour le moment. Ce que vous modifiez est gardé ici, et vous vérifiez et appliquez quand il sera de retour.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Seul ce qui est dans le dossier Prêts du PC peut être reçu. {n} de la bibliothèque de là-bas ne s'y trouvent pas encore et n'apparaissent pas ici.
+t-ef5defcf = Seul ce qui est dans le dossier Prêts du PC peut être reçu. { $n } de la bibliothèque de là-bas ne s'y trouvent pas encore et n'apparaissent pas ici.
+
+# pt: Tirar {n} e aplicar
+# tr: Retirer {n} et appliquer
+t-dca8c588 = Retirer { $n } et appliquer
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Tous les morceaux prêts sur le PC, et les prochains qui arriveront
+t-8292acf6 = Tous les morceaux prêts sur le PC, et les prochains qui arriveront
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Tous les albums, et les prochains qui arriveront
+t-80afaa86 = Tous les albums, et les prochains qui arriveront
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Touchez les lignes de « Tous » pour cocher.
+t-3d0e194f = Touchez les lignes de « Tous » pour cocher.
+
+# pt: Tudo o que está pronto no PC
+# tr: Tout ce qui est prêt sur le PC
+t-12cba937 = Tout ce qui est prêt sur le PC
+
+# pt: Usar
+# tr: Utiliser
+t-e89bbd4e = Utiliser
+
+# pt: Ver as músicas de {x}
+# tr: Voir les morceaux de {x}
+t-4728dd2e = Voir les morceaux de { $x }
+
+# pt: Ver quais
+# tr: Voir lesquels
+t-9025b8e7 = Voir lesquels
+
+# pt: Volte e escolha outro.
+# tr: Revenez et choisissez-en un autre.
+t-a2db786e = Revenez et choisissez-en un autre.
+
+# pt: e mais {n}
+# tr: et {n} de plus
+t-c82df446 = et { $n } de plus
+
+# pt: {n} para baixar
+# tr: {n} à télécharger
+t-d220c912 = { $n } à télécharger
+
+# pt: {n} para escolher
+# tr: {n} à choisir
+t-d96e794c = { $n } à choisir
+
+# pt: {n} saem
+# tr: {n} partent
+t-ad1a4ddf = { $n } partent
+
+# pt: Álbuns mais tocados
+# tr: Albums les plus écoutés
+t-7453233c = Albums les plus écoutés
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Aléatoire, pour que je sache que deux rapports viennent du même endroit sans savoir de qui. Touchez pour le changer.
 t-5adb278c = Aléatoire, pour que je sache que deux rapports viennent du même endroit sans savoir de qui. Touchez pour le changer.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = Le PC a retiré l'accès de ce téléphone. Oubliez le PC et associ
 # tr: Le téléphone n'envoie plus de demandes et ne se synchronise plus. La musique déjà reçue reste.
 t-40d983ac = Le téléphone n'envoie plus de demandes et ne se synchronise plus. La musique déjà reçue reste.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Les albums que vous choisissez sur le PC arrivent tout seuls
-t-b9f22cc2 = Les albums que vous choisissez sur le PC arrivent tout seuls
+# pt: O que você escolher chega sozinho
+# tr: Ce que vous choisissez arrive tout seul
+t-8065b58b = Ce que vous choisissez arrive tout seul
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Ou touchez le lien du QR code avec l'appareil photo du système : l'app s'ouvre déjà en cours d'association.
@@ -1632,6 +1992,10 @@ t-05a79849 = Wi-Fi uniquement
 # tr: Uniquement par le relais pour l’instant (lent, environ 0,1 Mo/s) : la synchronisation attend une connexion directe. « Synchroniser maintenant » passe quand même.
 t-8e336fa9 = Uniquement par le relais pour l’instant (lent, environ 0,1 Mo/s) : la synchronisation attend une connexion directe. « Synchroniser maintenant » passe quand même.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Seul part ce qui venait du PC et n'est plus dans la sélection. Sur le PC, rien ne change. Ce qui était déjà sur le téléphone reste.
+t-07765419 = Seul part ce qui venait du PC et n'est plus dans la sélection. Sur le PC, rien ne change. Ce qui était déjà sur le téléphone reste.
+
 # pt: Só sem perdas
 # tr: Sans perte uniquement
 t-777900bc = Sans perte uniquement
@@ -1639,6 +2003,10 @@ t-777900bc = Sans perte uniquement
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Nouvel essai automatique sous peu.
 t-c6c17d6d = Nouvel essai automatique sous peu.
+
+# pt: Tirar {n} do celular?
+# tr: Retirer {n} du téléphone ?
+t-cfca2313 = Retirer { $n } du téléphone ?
 
 # pt: Tocando no PC
 # tr: En lecture sur le PC
@@ -1651,10 +2019,6 @@ t-e1e4c340 = nouveau fichier
 # pt: arquivos novos
 # tr: nouveaux fichiers
 t-86dce790 = nouveaux fichiers
-
-# pt: e mais {n}
-# tr: et {n} de plus
-t-c82df446 = et { $n } de plus
 
 # pt: erro
 # tr: erreur
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } demande(s) en attente du retour du PC
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} demande(s) en file : {motivo}. Nouvel essai automatique.
 t-b9254fb1 = { $naFila } demande(s) en file : { $motivo }. Nouvel essai automatique.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} ne font plus partie de la sélection et restent sur le téléphone.
+t-530557ad = { $n } ne font plus partie de la sélection et restent sur le téléphone.
 
 # pt: Última sincronização: {novo}
 # tr: Dernière synchronisation : {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = se connecte désormais tout seul au démarrage
 # tr: aucun compte configuré ; connectez-vous dans Soulseek › Compte
 t-dcf833a7 = aucun compte configuré ; connectez-vous dans Soulseek › Compte
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: la collection du PC a changé ; recommencez la liste
+t-8312cb6c = la collection du PC a changé ; recommencez la liste
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: la sélection a changé sur le PC ; vérifiez à nouveau
+t-f040ef51 = la sélection a changé sur le PC ; vérifiez à nouveau
+
 # pt: a esteira está desligada no PC
 # tr: la chaîne est désactivée sur le PC
 t-fa25152b = la chaîne est désactivée sur le PC
@@ -2812,9 +3188,17 @@ t-d8f6db27 = pas par ici
 # tr: le PC n'a pas de fenêtre : rien à contrôler
 t-5cc3a975 = le PC n'a pas de fenêtre : rien à contrôler
 
+# pt: o PC não achou a pasta de prontos
+# tr: le PC n'a pas trouvé le dossier Prêts
+t-fa89c988 = le PC n'a pas trouvé le dossier Prêts
+
 # pt: o PC não está conectado ao Soulseek
 # tr: le PC n'est pas connecté à Soulseek
 t-3691cb99 = le PC n'est pas connecté à Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: ce qui part du téléphone a changé ; vérifiez à nouveau
+t-780c9aff = ce qui part du téléphone a changé ; vérifiez à nouveau
 
 # pt: pedido não encontrado
 # tr: demande introuvable
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · jusqu'à { $a0 }
 # tr:  · retire ce qui n'a pas été écouté depuis {a0} mois
 t-48bbdc74 = {""} · retire ce qui n'a pas été écouté depuis { $a0 } mois
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: La sélection a changé sur le téléphone pendant que vous modifiiez. J'ai fusionné les deux : vérifiez et enregistrez à nouveau.
+t-098b65cd = La sélection a changé sur le téléphone pendant que vous modifiiez. J'ai fusionné les deux : vérifiez et enregistrez à nouveau.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Impossible d'enregistrer : { $e }
 # tr: Le canal n'a pas démarré : {e}
 t-4862fb5b = Le canal n'a pas démarré : { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Ce qui sort de l'appareil a changé à l'instant. Enregistrez à nouveau pour vérifier.
+t-bd5ae6d1 = Ce qui sort de l'appareil a changé à l'instant. Enregistrez à nouveau pour vérifier.
+
 # pt: Para correr
 # tr: Pour courir
 t-bc4e0e38 = Pour courir
@@ -3080,13 +3472,33 @@ t-7e24d0ad = artiste
 # tr: artistes
 t-71f4cd7a = artistes
 
-# pt: as {a0} mais tocadas
-# tr: les {a0} plus écoutés
-t-0c0f81d1 = les { $a0 } plus écoutés
+# pt: as curtidas
+# tr: les morceaux aimés
+t-0c7b3b08 = les morceaux aimés
+
+# pt: as {a0} músicas mais tocadas
+# tr: les {a0} morceaux les plus écoutés
+t-abfc5e84 = les { $a0 } morceaux les plus écoutés
+
+# pt: música
+# tr: morceau
+t-f702a791 = morceau
+
+# pt: músicas
+# tr: morceaux
+t-bb2e48c6 = morceaux
 
 # pt: o aparelho
 # tr: l'appareil
 t-ec723b58 = l'appareil
+
+# pt: os pedidos do celular
+# tr: les demandes du téléphone
+t-d7a2fd50 = les demandes du téléphone
+
+# pt: os {a0} álbuns mais tocados
+# tr: les {a0} albums les plus écoutés
+t-4271e4eb = les { $a0 } albums les plus écoutés
 
 # pt: playlist
 # tr: playlist
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = naviguer
 # tr: 12 mois
 t-e5e3db39 = 12 mois
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 mois
 t-b76c42c1 = 3 mois
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 mois
 t-b98e4012 = 6 mois
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ARTISTES
@@ -5113,13 +5505,13 @@ t-03e9deba = ARTISTES
 # tr: ARTISTES D'ABORD
 t-ae3f303f = ARTISTES D'ABORD
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: LES PLUS ÉCOUTÉS (ET LEURS ALBUMS)
-t-eeb4adf0 = LES PLUS ÉCOUTÉS (ET LEURS ALBUMS)
-
 # pt: Ainda não conectou
 # tr: Pas encore connecté
 t-d0f67a4b = Pas encore connecté
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Les options se cumulent, et vous pouvez aussi les changer depuis le téléphone. Avec une limite, les morceaux un par un entrent d'abord, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
+t-ceb700c2 = Les options se cumulent, et vous pouvez aussi les changer depuis le téléphone. Avec une limite, les morceaux un par un entrent d'abord, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
 
 # pt: Cancelar
 # tr: Annuler
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Annuler
 # pt: Conectado agora · {c}
 # tr: Connecté maintenant · {c}
 t-c2955ec1 = Connecté maintenant · { $c }
+
+# pt: Conferindo…
+# tr: Vérification…
+t-cfc236ce = Vérification…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Vérifiez que le nom est bien celui de votre appareil avant d'autoriser. Une fois autorisé, il peut demander des albums, contrôler le lecteur et recevoir de la musique ; vous pourrez retirer chaque droit plus tard.
@@ -5141,6 +5537,10 @@ t-d91b964d = Contrôler le lecteur
 # tr: Copier le lien
 t-596718e9 = Copier le lien
 
+# pt: Curtidas
+# tr: Morceaux aimés
+t-ab5d87da = Morceaux aimés
+
 # pt: Desligada
 # tr: Désactivée
 t-f16429f7 = Désactivée
@@ -5148,6 +5548,10 @@ t-f16429f7 = Désactivée
 # pt: Desligado
 # tr: Désactivé
 t-e7641a39 = Désactivé
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Ils venaient de ce PC et ne sont pas dans la nouvelle sélection. Ils restent sur le PC et reviennent sur l'appareil si vous les choisissez à nouveau. Ce qui était déjà sur l'appareil n'est pas touché.
+t-b127e102 = Ils venaient de ce PC et ne sont pas dans la nouvelle sélection. Ils restent sur le PC et reviennent sur l'appareil si vous les choisissez à nouveau. Ce qui était déjà sur l'appareil n'est pas touché.
 
 # pt: Esquecer
 # tr: Oublier
@@ -5181,6 +5585,18 @@ t-465a42da = Activer le canal
 # tr: Modifier
 t-a2b99f7e = Modifier
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: MORCEAUX DES PLAYLISTS
+t-98066a0d = MORCEAUX DES PLAYLISTS
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: MORCEAUX LES PLUS ÉCOUTÉS
+t-8485b9db = MORCEAUX LES PLUS ÉCOUTÉS
+
+# pt: MÚSICAS UMA A UMA
+# tr: MORCEAUX UN PAR UN
+t-32312bc5 = MORCEAUX UN PAR UN
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Rien de choisi : rien de nouveau n'ira sur l'appareil (ce qui s'y trouve déjà reste).
 t-cbb18a0a = Rien de choisi : rien de nouveau n'ira sur l'appareil (ce qui s'y trouve déjà reste).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = CE QUI PART
 # pt: O canal dos aparelhos está desligado
 # tr: Le canal des appareils est désactivé
 t-04ee9f7e = Le canal des appareils est désactivé
+
+# pt: O que foi pedido pelo celular
+# tr: Ce qui a été demandé depuis le téléphone
+t-f54694c2 = Ce qui a été demandé depuis le téléphone
 
 # pt: O que vai para {nome}
 # tr: Ce qui part vers {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Révoquer
 # tr: Sans l'autorisation de recevoir de la musique : rien ne part vers cet appareil.
 t-5cfbd926 = Sans l'autorisation de recevoir de la musique : rien ne part vers cet appareil.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Toujours des albums entiers. Avec une limite, ceux choisis à la main partent en premier, puis les plus écoutés, puis le reste.
-t-1fc29a33 = Toujours des albums entiers. Avec une limite, ceux choisis à la main partent en premier, puis les plus écoutés, puis le reste.
+# pt: TAMBÉM
+# tr: AUSSI
+t-661e7f88 = AUSSI
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Retire de l'appareil ce qui est arrivé par « tout » et n'y a pas été écouté pendant ce temps. Ce qui est choisi à la main reste.
 t-1b498dec = Retire de l'appareil ce qui est arrivé par « tout » et n'y a pas été écouté pendant ce temps. Ce qui est choisi à la main reste.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Tout ce qui est dans le dossier Prêts (opus et m3u), comme le faisait Syncthing.
-t-3c690ba7 = Tout ce qui est dans le dossier Prêts (opus et m3u), comme le faisait Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: Retirer {a0} et enregistrer
+t-7e8f29b6 = Retirer { $a0 } et enregistrer
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Tout ce qui est dans le dossier Prêts. Ce qui est coché ci-dessous n'entre en premier qu'en cas de limite d'espace.
+t-cf13456a = Tout ce qui est dans le dossier Prêts. Ce qui est coché ci-dessous n'entre en premier qu'en cas de limite d'espace.
 
 # pt: Visto {a0}
 # tr: Vu {a0}
 t-9baf927f = Vu { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Vont quitter {nome} : {a0}
+t-dbc39e1c = Vont quitter { $nome } : { $a0 }
 
 # pt: aparelho permitido
 # tr: appareil autorisé
@@ -5309,6 +5737,10 @@ t-3e2546dd = connecté
 # tr: connectés
 t-82ae43ea = connectés
 
+# pt: e mais {a0}
+# tr: et {a0} de plus
+t-7abbef95 = et { $a0 } de plus
+
 # pt: vale mais {a0} min
 # tr: valable encore {a0} min
 t-ca2d0456 = valable encore { $a0 } min
@@ -5316,6 +5748,10 @@ t-ca2d0456 = valable encore { $a0 } min
 # pt: vale menos de 1 min
 # tr: valable moins d'1 min
 t-ee96b5b3 = valable moins d'1 min
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} sur {a1} sur l'appareil
+t-929615f6 = { $a0 } sur { $a1 } sur l'appareil
 
 # pt: {a0} não couberam no limite
 # tr: {a0} n'ont pas tenu dans la limite
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } sont partis au nettoyage
 # tr: {pendentes} en attente de vous
 t-32bbccef = { $pendentes } en attente de vous
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBUMS DES PLAYLISTS
-t-58590746 = ALBUMS DES PLAYLISTS
+# pt: ÁLBUNS
+# tr: ALBUMS
+t-f59852e1 = ALBUMS
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ALBUMS ENTIERS DES PLAYLISTS
+t-a766c725 = ALBUMS ENTIERS DES PLAYLISTS
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: ALBUMS LES PLUS ÉCOUTÉS
+t-93f8807c = ALBUMS LES PLUS ÉCOUTÉS
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Les titres en double n'entrent pas deux fois
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Comment l'appareil affiche cet ordinateur · { $nome }
 # pt: Completar metadados
 # tr: Compléter les métadonnées
 t-efb46554 = Compléter les métadonnées
-
-# pt: Conferindo…
-# tr: Vérification…
-t-cfc236ce = Vérification…
 
 # pt: Conferir
 # tr: Vérifier

@@ -32,6 +32,14 @@ t-0df84d4a = versionen saknar SHA-256
 # tr: ingen anslutning
 t-c3c74428 = ingen anslutning
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: PC-samlingen ändras just nu. Försök igen om en stund.
+t-a4b09184 = PC-samlingen ändras just nu. Försök igen om en stund.
+
+# pt: O PC não respondeu
+# tr: PC:n svarade inte
+t-6609c6df = PC:n svarade inte
+
 # pt: Não deu: {message}
 # tr: Det gick inte: {message}
 t-bc1a1d3f = Det gick inte: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Ingen PC ihopparad
 # pt: Não deu para parear
 # tr: Det gick inte att para ihop
 t-48d330c9 = Det gick inte att para ihop
-
-# pt: O PC não respondeu
-# tr: PC:n svarade inte
-t-6609c6df = PC:n svarade inte
 
 # pt: O PC tirou o acesso
 # tr: PC:n tog bort åtkomsten
@@ -1460,6 +1464,362 @@ t-e013fe96 = Din kö
 # tr: synkad · {origem}
 t-b7fb14c6 = synkad · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Valet ändrades också på PC:n. Jag slog ihop båda: kontrollera innan du tillämpar.
+t-8d071858 = Valet ändrades också på PC:n. Jag slog ihop båda: kontrollera innan du tillämpar.
+
+# pt: A lista do PC ainda não veio
+# tr: PC-listan har inte kommit än
+t-0e272078 = PC-listan har inte kommit än
+
+# pt: A lista do PC não veio: {motivo}
+# tr: PC-listan kom inte: {motivo}
+t-7254f2ed = PC-listan kom inte: { $motivo }
+
+# pt: Aplicando…
+# tr: Tillämpar…
+t-709ad462 = Tillämpar…
+
+# pt: Aplicar
+# tr: Tillämpa
+t-9d5e19e3 = Tillämpa
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Deras låtar, och de som kommer senare
+t-c044091b = Deras låtar, och de som kommer senare
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Alternativen adderas: det som finns i något av dem kommer.
+t-ddec7abb = Alternativen adderas: det som finns i något av dem kommer.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: De du gillade, på PC:n eller här
+t-1009b6ed = De du gillade, på PC:n eller här
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: De {n} låtarna redo på PC:n, och de nästa som kommer
+t-7d22fc4b = De { $n } låtarna redo på PC:n, och de nästa som kommer
+
+# pt: Buscar artista
+# tr: Sök artist
+t-c50fec73 = Sök artist
+
+# pt: Buscar música, artista ou álbum
+# tr: Sök låt, artist eller album
+t-84dff437 = Sök låt, artist eller album
+
+# pt: Buscar playlist
+# tr: Sök spellista
+t-70212db1 = Sök spellista
+
+# pt: Buscar álbum ou artista
+# tr: Sök album eller artist
+t-0a8322d3 = Sök album eller artist
+
+# pt: Busque e marque as que quiser
+# tr: Sök och markera dem du vill ha
+t-05df33b4 = Sök och markera dem du vill ha
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Med Allt på och utan utrymmesgräns kommer allt. Alternativen nedan gäller bara om du sätter en gräns.
+t-fc492529 = Med Allt på och utan utrymmesgräns kommer allt. Alternativen nedan gäller bara om du sätter en gräns.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Med Allt på anger alternativen nedan vad som kommer först i det utrymme du angav.
+t-53fc4456 = Med Allt på anger alternativen nedan vad som kommer först i det utrymme du angav.
+
+# pt: Conferir a escolha
+# tr: Kontrollera valet
+t-c32970f5 = Kontrollera valet
+
+# pt: Conferir e aplicar
+# tr: Kontrollera och tillämpa
+t-4726202c = Kontrollera och tillämpa
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Kontrollera stavningen eller byt filter.
+t-5f26ab61 = Kontrollera stavningen eller byt filter.
+
+# pt: Descartar
+# tr: Kassera
+t-98568a5a = Kassera
+
+# pt: Desmarcar todos
+# tr: Avmarkera alla
+t-1a62c54c = Avmarkera alla
+
+# pt: Desmarcar {x}
+# tr: Avmarkera {x}
+t-b4d3d0bb = Avmarkera { $x }
+
+# pt: E o que entrar nele depois
+# tr: Och det som kommer dit senare
+t-71c76592 = Och det som kommer dit senare
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Den läses första gången telefonen hittar PC:n. Sedan sparas den, och du kan välja även utan den.
+t-41cf2b0a = Den läses första gången telefonen hittar PC:n. Sedan sparas den, och du kan välja även utan den.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Först kommer låtarna en och en, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
+t-da36909c = Först kommer låtarna en och en, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
+
+# pt: Escolha aplicada
+# tr: Valet tillämpat
+t-e7579347 = Valet tillämpat
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Valet sparat på PC:n. Slå på “Ta emot musik från PC:n” för att det ska komma.
+t-c21a2a8d = Valet sparat på PC:n. Slå på “Ta emot musik från PC:n” för att det ska komma.
+
+# pt: Escolher as músicas
+# tr: Välj låtarna
+t-6e23498f = Välj låtarna
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Valda som inte längre finns på PC:n
+t-cc3dbadb = Valda som inte längre finns på PC:n
+
+# pt: Esconder a lista
+# tr: Dölj listan
+t-26b23212 = Dölj listan
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Det här albumet finns inte längre i PC-listan
+t-7e17b9ad = Det här albumet finns inte längre i PC-listan
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a} saknas. Sätt en utrymmesgräns eller välj färre.
+t-05dbc78f = { $a } saknas. Sätt en utrymmesgräns eller välj färre.
+
+# pt: Fazendo a conta no PC…
+# tr: Räknar på PC:n…
+t-4c60560c = Räknar på PC:n…
+
+# pt: Fora do limite de espaço
+# tr: Över utrymmesgränsen
+t-da58a5e7 = Över utrymmesgränsen
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Sparat här. PC:n behövs för att kontrollera och tillämpa.
+t-d489c8e7 = Sparat här. PC:n behövs för att kontrollera och tillämpa.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Det finns ändringar som inte har tillämpats
+t-8d11bf78 = Det finns ändringar som inte har tillämpats
+
+# pt: Inteiros
+# tr: Hela
+t-587f3090 = Hela
+
+# pt: Já vem com o artista
+# tr: Kommer redan med artisten
+t-9f4926cb = Kommer redan med artisten
+
+# pt: Já vem com o álbum
+# tr: Kommer redan med albumet
+t-51575583 = Kommer redan med albumet
+
+# pt: Lendo a lista do PC…
+# tr: Läser PC-listan…
+t-63d11491 = Läser PC-listan…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Läser PC-listan… {n}
+t-4b12923d = Läser PC-listan… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Ta hela album
+t-c715016e = Ta hela album
+
+# pt: Ligar agora
+# tr: Slå på nu
+t-3b0dafbc = Slå på nu
+
+# pt: Limite de espaço no celular
+# tr: Utrymmesgräns i telefonen
+t-47b7ba59 = Utrymmesgräns i telefonen
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Städning på: på PC:n lämnar allt som kom via Allt och inte spelats på {n} månader den här enheten.
+t-318a6590 = Städning på: på PC:n lämnar allt som kom via Allt och inte spelats på { $n } månader den här enheten.
+
+# pt: Mais tocadas
+# tr: Mest spelade
+t-cd4950e0 = Mest spelade
+
+# pt: Marcados ({n})
+# tr: Markerade ({n})
+t-847b7e88 = Markerade ({ $n })
+
+# pt: Marcar todos
+# tr: Markera alla
+t-1e1c83ae = Markera alla
+
+# pt: Marcar {x}
+# tr: Markera {x}
+t-d0b1dffd = Markera { $x }
+
+# pt: Músicas mais tocadas
+# tr: Mest spelade låtar
+t-f9df7cbb = Mest spelade låtar
+
+# pt: Músicas uma a uma
+# tr: Låtar en och en
+t-fa5e5065 = Låtar en och en
+
+# pt: Nada escolhido
+# tr: Inget valt
+t-76f4f7f7 = Inget valt
+
+# pt: Nada marcado ainda
+# tr: Inget markerat än
+t-c8019c11 = Inget markerat än
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Inget nytt kommer, och det som redan är i telefonen stannar.
+t-483c1124 = Inget nytt kommer, och det som redan är i telefonen stannar.
+
+# pt: Nada: já está tudo aqui
+# tr: Inget: allt finns redan här
+t-f8339cdb = Inget: allt finns redan här
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: På PC:n och i den här telefonen. Listan ändras av sig själv med det du lyssnar på.
+t-3945aecd = På PC:n och i den här telefonen. Listan ändras av sig själv med det du lyssnar på.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: På PC:n finns de kvar och kommer tillbaka om du väljer dem igen. Det som inte kom från PC:n rörs inte.
+t-1c550db8 = På PC:n finns de kvar och kommer tillbaka om du väljer dem igen. Det som inte kom från PC:n rörs inte.
+
+# pt: No celular, no fim
+# tr: I telefonen när det är klart
+t-47af7d6b = I telefonen när det är klart
+
+# pt: Não cabe no celular
+# tr: Får inte plats i telefonen
+t-4fccb17e = Får inte plats i telefonen
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile på PC:n kan ännu inte ta emot valet härifrån. Uppdatera programmet på PC:n. Under tiden fortsätter det som är valt där, under Enheter, att komma.
+t-523a3812 = Audiophile på PC:n kan ännu inte ta emot valet härifrån. Uppdatera programmet på PC:n. Under tiden fortsätter det som är valt där, under Enheter, att komma.
+
+# pt: O que eu pedi daqui
+# tr: Det jag bad om härifrån
+t-f6e81d3d = Det jag bad om härifrån
+
+# pt: O que recebo do PC
+# tr: Det jag tar emot från PC:n
+t-b4a3fe99 = Det jag tar emot från PC:n
+
+# pt: O álbum inteiro
+# tr: Hela albumet
+t-9185d8b6 = Hela albumet
+
+# pt: O álbum vem inteiro.
+# tr: Hela albumet kommer.
+t-ae28ac9c = Hela albumet kommer.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Önskemål som görs i den här telefonen kommer så snart de är klara
+t-2d0f7b86 = Önskemål som görs i den här telefonen kommer så snart de är klara
+
+# pt: Outro número
+# tr: Annat nummer
+t-0c0aba1e = Annat nummer
+
+# pt: Para baixar
+# tr: Att ladda ner
+t-33619016 = Att ladda ner
+
+# pt: Quantas músicas mais tocadas?
+# tr: Hur många mest spelade låtar?
+t-dd2e1a95 = Hur många mest spelade låtar?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Hur många mest spelade album?
+t-19cf9528 = Hur många mest spelade album?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Ta emot musik från PC:n är av i den här telefonen.
+t-56ed624f = Ta emot musik från PC:n är av i den här telefonen.
+
+# pt: Saem do celular
+# tr: Lämnar telefonen
+t-a8b698b6 = Lämnar telefonen
+
+# pt: Sai do celular
+# tr: Lämnar telefonen
+t-e5f888b3 = Lämnar telefonen
+
+# pt: Sem limite
+# tr: Ingen gräns
+t-98fe173a = Ingen gräns
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Ingen PC just nu. Det du ändrar sparas här, och du kontrollerar och tillämpar när den är tillbaka.
+t-f298707b = Ingen PC just nu. Det du ändrar sparas här, och du kontrollerar och tillämpar när den är tillbaka.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Bara det som finns i PC:ns mapp Klart kan tas emot. {n} från biblioteket där finns inte i den än och visas inte här.
+t-ef5defcf = Bara det som finns i PC:ns mapp Klart kan tas emot. { $n } från biblioteket där finns inte i den än och visas inte här.
+
+# pt: Tirar {n} e aplicar
+# tr: Ta bort {n} och tillämpa
+t-dca8c588 = Ta bort { $n } och tillämpa
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Alla låtar klara på PC:n, och de nästa som kommer
+t-8292acf6 = Alla låtar klara på PC:n, och de nästa som kommer
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Alla album, och de nästa som kommer
+t-80afaa86 = Alla album, och de nästa som kommer
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Tryck på raderna under “Alla” för att markera.
+t-3d0e194f = Tryck på raderna under “Alla” för att markera.
+
+# pt: Tudo o que está pronto no PC
+# tr: Allt som är klart på PC:n
+t-12cba937 = Allt som är klart på PC:n
+
+# pt: Usar
+# tr: Använd
+t-e89bbd4e = Använd
+
+# pt: Ver as músicas de {x}
+# tr: Visa låtarna i {x}
+t-4728dd2e = Visa låtarna i { $x }
+
+# pt: Ver quais
+# tr: Visa vilka
+t-9025b8e7 = Visa vilka
+
+# pt: Volte e escolha outro.
+# tr: Gå tillbaka och välj ett annat.
+t-a2db786e = Gå tillbaka och välj ett annat.
+
+# pt: e mais {n}
+# tr: och {n} till
+t-c82df446 = och { $n } till
+
+# pt: {n} para baixar
+# tr: {n} att ladda ner
+t-d220c912 = { $n } att ladda ner
+
+# pt: {n} para escolher
+# tr: {n} att välja
+t-d96e794c = { $n } att välja
+
+# pt: {n} saem
+# tr: {n} lämnar
+t-ad1a4ddf = { $n } lämnar
+
+# pt: Álbuns mais tocados
+# tr: Mest spelade album
+t-7453233c = Mest spelade album
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Slumpmässig kod, så att jag kan se att två rapporter kom från samma ställe utan att veta vems de är. Tryck för att byta.
 t-5adb278c = Slumpmässig kod, så att jag kan se att två rapporter kom från samma ställe utan att veta vems de är. Tryck för att byta.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC:n tog bort den här mobilens åtkomst. Glöm PC:n och para ihop 
 # tr: Mobilen slutar att begära och synkronisera. Musiken som redan kommit finns kvar.
 t-40d983ac = Mobilen slutar att begära och synkronisera. Musiken som redan kommit finns kvar.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Albumen du väljer på PC:n kommer av sig själva
-t-b9f22cc2 = Albumen du väljer på PC:n kommer av sig själva
+# pt: O que você escolher chega sozinho
+# tr: Det du väljer kommer av sig självt
+t-8065b58b = Det du väljer kommer av sig självt
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
@@ -1632,6 +1992,10 @@ t-05a79849 = Bara på Wi-Fi
 # tr: Bara via relä just nu (långsamt, runt 0,1 MB/s): synkroniseringen väntar på direktanslutning. ”Synkronisera nu” körs ändå.
 t-8e336fa9 = Bara via relä just nu (långsamt, runt 0,1 MB/s): synkroniseringen väntar på direktanslutning. ”Synkronisera nu” körs ändå.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Bara det som kom från PC:n och inte längre finns i valet lämnar. På PC:n ändras inget. Det som redan var i telefonen stannar.
+t-07765419 = Bara det som kom från PC:n och inte längre finns i valet lämnar. På PC:n ändras inget. Det som redan var i telefonen stannar.
+
 # pt: Só sem perdas
 # tr: Bara förlustfritt
 t-777900bc = Bara förlustfritt
@@ -1639,6 +2003,10 @@ t-777900bc = Bara förlustfritt
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Försöker igen av sig själv snart.
 t-c6c17d6d = Försöker igen av sig själv snart.
+
+# pt: Tirar {n} do celular?
+# tr: Ta bort {n} från telefonen?
+t-cfca2313 = Ta bort { $n } från telefonen?
 
 # pt: Tocando no PC
 # tr: Spelas på PC:n
@@ -1651,10 +2019,6 @@ t-e1e4c340 = ny fil
 # pt: arquivos novos
 # tr: nya filer
 t-86dce790 = nya filer
-
-# pt: e mais {n}
-# tr: och {n} till
-t-c82df446 = och { $n } till
 
 # pt: erro
 # tr: fel
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } begäran väntar på att PC:n ska komma tillbaka
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} begäran/begäranden i kö: {motivo}. Försöker igen av sig själv.
 t-b9254fb1 = { $naFila } begäran/begäranden i kö: { $motivo }. Försöker igen av sig själv.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} är inte längre en del av valet och stannar i telefonen.
+t-530557ad = { $n } är inte längre en del av valet och stannar i telefonen.
 
 # pt: Última sincronização: {novo}
 # tr: Senaste synkronisering: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = loggar nu in av sig själv vid start
 # tr: inget konto har ställts in; logga in under Soulseek › Konto
 t-dcf833a7 = inget konto har ställts in; logga in under Soulseek › Konto
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: PC-samlingen ändrades; börja om listan
+t-8312cb6c = PC-samlingen ändrades; börja om listan
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: valet ändrades på PC:n; kontrollera igen
+t-f040ef51 = valet ändrades på PC:n; kontrollera igen
+
 # pt: a esteira está desligada no PC
 # tr: pipelinen är avstängd på datorn
 t-fa25152b = pipelinen är avstängd på datorn
@@ -2812,9 +3188,17 @@ t-d8f6db27 = inte den här vägen
 # tr: datorn har inget fönster: inget att styra
 t-5cc3a975 = datorn har inget fönster: inget att styra
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC:n hittade inte mappen Klart
+t-fa89c988 = PC:n hittade inte mappen Klart
+
 # pt: o PC não está conectado ao Soulseek
 # tr: datorn är inte ansluten till Soulseek
 t-3691cb99 = datorn är inte ansluten till Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: det som lämnar telefonen ändrades; kontrollera igen
+t-780c9aff = det som lämnar telefonen ändrades; kontrollera igen
 
 # pt: pedido não encontrado
 # tr: begäran hittades inte
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · upp till { $a0 }
 # tr:  · tar bort det som inte spelats på {a0} månader
 t-48bbdc74 = {""} · tar bort det som inte spelats på { $a0 } månader
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
+t-098b65cd = Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Det gick inte att spara: { $e }
 # tr: Kanalen startade inte: {e}
 t-4862fb5b = Kanalen startade inte: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
+t-bd5ae6d1 = Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
+
 # pt: Para correr
 # tr: För löpning
 t-bc4e0e38 = För löpning
@@ -3080,13 +3472,33 @@ t-7e24d0ad = artist
 # tr: artister
 t-71f4cd7a = artister
 
-# pt: as {a0} mais tocadas
-# tr: de {a0} mest spelade
-t-0c0f81d1 = de { $a0 } mest spelade
+# pt: as curtidas
+# tr: de gillade låtarna
+t-0c7b3b08 = de gillade låtarna
+
+# pt: as {a0} músicas mais tocadas
+# tr: de {a0} mest spelade låtarna
+t-abfc5e84 = de { $a0 } mest spelade låtarna
+
+# pt: música
+# tr: låt
+t-f702a791 = låt
+
+# pt: músicas
+# tr: låtar
+t-bb2e48c6 = låtar
 
 # pt: o aparelho
 # tr: enheten
 t-ec723b58 = enheten
+
+# pt: os pedidos do celular
+# tr: önskemålen från telefonen
+t-d7a2fd50 = önskemålen från telefonen
+
+# pt: os {a0} álbuns mais tocados
+# tr: de {a0} mest spelade albumen
+t-4271e4eb = de { $a0 } mest spelade albumen
 
 # pt: playlist
 # tr: spellista
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = navigera
 # tr: 12 månader
 t-e5e3db39 = 12 månader
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 månader
 t-b76c42c1 = 3 månader
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 månader
 t-b98e4012 = 6 månader
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ARTISTER
@@ -5113,13 +5505,13 @@ t-03e9deba = ARTISTER
 # tr: ARTISTER FÖRST
 t-ae3f303f = ARTISTER FÖRST
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: MEST SPELADE (OCH DERAS ALBUM)
-t-eeb4adf0 = MEST SPELADE (OCH DERAS ALBUM)
-
 # pt: Ainda não conectou
 # tr: Har inte anslutit ännu
 t-d0f67a4b = Har inte anslutit ännu
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Alternativen adderas, och du kan ändra dem även från telefonen. Med gräns kommer låtarna en och en först, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
+t-ceb700c2 = Alternativen adderas, och du kan ändra dem även från telefonen. Med gräns kommer låtarna en och en först, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
 
 # pt: Cancelar
 # tr: Avbryt
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Avbryt
 # pt: Conectado agora · {c}
 # tr: Ansluten nu · {c}
 t-c2955ec1 = Ansluten nu · { $c }
+
+# pt: Conferindo…
+# tr: Kontrollerar…
+t-cfc236ce = Kontrollerar…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Kontrollera att namnet är din enhets innan du tillåter den. När den är tillåten kan den begära album, styra spelaren och ta emot musik; du kan ta bort varje behörighet senare.
@@ -5141,6 +5537,10 @@ t-d91b964d = Styra spelaren
 # tr: Kopiera länk
 t-596718e9 = Kopiera länk
 
+# pt: Curtidas
+# tr: Gillade
+t-ab5d87da = Gillade
+
 # pt: Desligada
 # tr: Av
 t-f16429f7 = Av
@@ -5148,6 +5548,10 @@ t-f16429f7 = Av
 # pt: Desligado
 # tr: Av
 t-e7641a39 = Av
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: De kom från den här PC:n och finns inte i det nya valet. De stannar på PC:n och kommer tillbaka till enheten om du väljer dem igen. Det som redan fanns i enheten rörs inte.
+t-b127e102 = De kom från den här PC:n och finns inte i det nya valet. De stannar på PC:n och kommer tillbaka till enheten om du väljer dem igen. Det som redan fanns i enheten rörs inte.
 
 # pt: Esquecer
 # tr: Glöm
@@ -5181,6 +5585,18 @@ t-465a42da = Slå på kanalen
 # tr: Ändra
 t-a2b99f7e = Ändra
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: LÅTAR FRÅN SPELLISTOR
+t-98066a0d = LÅTAR FRÅN SPELLISTOR
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: MEST SPELADE LÅTAR
+t-8485b9db = MEST SPELADE LÅTAR
+
+# pt: MÚSICAS UMA A UMA
+# tr: LÅTAR EN OCH EN
+t-32312bc5 = LÅTAR EN OCH EN
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Inget valt: inget nytt går till enheten (det som redan finns där blir kvar).
 t-cbb18a0a = Inget valt: inget nytt går till enheten (det som redan finns där blir kvar).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = VAD SOM SKICKAS
 # pt: O canal dos aparelhos está desligado
 # tr: Enhetskanalen är av
 t-04ee9f7e = Enhetskanalen är av
+
+# pt: O que foi pedido pelo celular
+# tr: Det som begärts från telefonen
+t-f54694c2 = Det som begärts från telefonen
 
 # pt: O que vai para {nome}
 # tr: Vad som skickas till {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Återkalla
 # tr: Utan behörighet att ta emot musik: inget går till den här enheten.
 t-5cfbd926 = Utan behörighet att ta emot musik: inget går till den här enheten.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Alltid hela album. Med gräns skickas först det handplockade, sedan de mest spelade, sedan resten.
-t-1fc29a33 = Alltid hela album. Med gräns skickas först det handplockade, sedan de mest spelade, sedan resten.
+# pt: TAMBÉM
+# tr: OCKSÅ
+t-661e7f88 = OCKSÅ
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Tar bort från enheten det som kom via "allt" och inte spelades där under den tiden. Det handplockade blir kvar.
 t-1b498dec = Tar bort från enheten det som kom via "allt" och inte spelades där under den tiden. Det handplockade blir kvar.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Allt som finns i mappen Färdiga (opus och m3u), som Syncthing brukade göra.
-t-3c690ba7 = Allt som finns i mappen Färdiga (opus och m3u), som Syncthing brukade göra.
+# pt: Tirar {a0} e salvar
+# tr: Ta bort {a0} och spara
+t-7e8f29b6 = Ta bort { $a0 } och spara
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Allt i mappen Klart. Det som är markerat nedan kommer bara först när det finns en utrymmesgräns.
+t-cf13456a = Allt i mappen Klart. Det som är markerat nedan kommer bara först när det finns en utrymmesgräns.
 
 # pt: Visto {a0}
 # tr: Sedd {a0}
 t-9baf927f = Sedd { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Kommer att lämna {nome}: {a0}
+t-dbc39e1c = Kommer att lämna { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: enhet tillåten
@@ -5309,6 +5737,10 @@ t-3e2546dd = ansluten
 # tr: anslutna
 t-82ae43ea = anslutna
 
+# pt: e mais {a0}
+# tr: och {a0} till
+t-7abbef95 = och { $a0 } till
+
 # pt: vale mais {a0} min
 # tr: gäller i {a0} min till
 t-ca2d0456 = gäller i { $a0 } min till
@@ -5316,6 +5748,10 @@ t-ca2d0456 = gäller i { $a0 } min till
 # pt: vale menos de 1 min
 # tr: gäller i mindre än 1 min
 t-ee96b5b3 = gäller i mindre än 1 min
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} av {a1} i enheten
+t-929615f6 = { $a0 } av { $a1 } i enheten
 
 # pt: {a0} não couberam no limite
 # tr: {a0} ryms inte inom gränsen
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } togs bort vid rensningen
 # tr: {pendentes} väntar på dig
 t-32bbccef = { $pendentes } väntar på dig
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBUM FRÅN SPELLISTOR
-t-58590746 = ALBUM FRÅN SPELLISTOR
+# pt: ÁLBUNS
+# tr: ALBUM
+t-f59852e1 = ALBUM
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: HELA ALBUM FRÅN SPELLISTOR
+t-a766c725 = HELA ALBUM FRÅN SPELLISTOR
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: MEST SPELADE ALBUM
+t-93f8807c = MEST SPELADE ALBUM
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Dubbletter läggs inte till två gånger
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Hur enheten visar den här datorn · { $nome }
 # pt: Completar metadados
 # tr: Komplettera metadata
 t-efb46554 = Komplettera metadata
-
-# pt: Conferindo…
-# tr: Kontrollerar…
-t-cfc236ce = Kontrollerar…
 
 # pt: Conferir
 # tr: Kontrollera

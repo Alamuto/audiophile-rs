@@ -33,6 +33,9 @@ async-channel = "2"
 toml = "1.2"
 thiserror = "2"
 tracing = "0.1"
+# o catálogo para o celular: versão da lista e miniaturas no JSON (as mesmas versões já usadas no workspace)
+blake3 = "1"
+base64 = "0.23.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tracing-appender = "0.2"
 zip = { version = "9", default-features = false, features = ["deflate"] }

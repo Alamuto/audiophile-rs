@@ -83,6 +83,16 @@ pub fn garantir_grade(dir: &Path, hash: &str) -> Option<PathBuf> {
     Some(destino)
 }
 
+/// Um JPEG pequeno da capa (o celular mostra nas listas de escolher), feito na hora a partir da miniatura.
+pub fn pequena(dir: &Path, hash: &str, lado: u32) -> Option<Vec<u8>> {
+    let img = image::open(garantir_grade(dir, hash)?).ok()?;
+    let mut jpg = Vec::new();
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpg, 80)
+        .encode_image(&img.thumbnail(lado, lado).to_rgb8())
+        .ok()?;
+    Some(jpg)
+}
+
 /// Miniatura quadrada da foto de um artista (para listas).
 pub fn miniatura_foto(foto: &Path) -> PathBuf {
     sufixo(foto, "-p.jpg")

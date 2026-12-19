@@ -62,6 +62,20 @@ impl MapaFaixas {
         Some(self.prontos.join(rel).with_extension("opus")).filter(|p| p.exists())
     }
 
+    /// Onde o Opus de um FLAC estaria, sem olhar o disco (quem chama já tem a lista do que existe).
+    pub fn destinos(&self, flac: &Path) -> Vec<PathBuf> {
+        let pelo_caminho = flac
+            .strip_prefix(&self.colecao)
+            .ok()
+            .map(|rel| self.prontos.join(rel).with_extension("opus"));
+        self.para_opus
+            .get(&chave(flac))
+            .cloned()
+            .into_iter()
+            .chain(pelo_caminho)
+            .collect()
+    }
+
     pub fn flac_de(&self, opus: &Path) -> Option<PathBuf> {
         if let Some(o) = self.para_flac.get(&chave(opus)).filter(|o| o.exists()) {
             return Some(o.clone());

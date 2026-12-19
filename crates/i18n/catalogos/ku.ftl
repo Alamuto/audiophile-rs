@@ -32,6 +32,14 @@ t-0df84d4a = di guhertoyê de SHA-256 tune
 # tr: girêdan tune
 t-c3c74428 = girêdan tune
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Koleksiyona PC niha tê guhertin. Piştî demekê dîsa biceribîne.
+t-a4b09184 = Koleksiyona PC niha tê guhertin. Piştî demekê dîsa biceribîne.
+
+# pt: O PC não respondeu
+# tr: PC bersiv neda
+t-6609c6df = PC bersiv neda
+
 # pt: Não deu: {message}
 # tr: Nebû: {message}
 t-bc1a1d3f = Nebû: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Tu PC nehatiye girêdan
 # pt: Não deu para parear
 # tr: Girêdan nebû
 t-48d330c9 = Girêdan nebû
-
-# pt: O PC não respondeu
-# tr: PC bersiv neda
-t-6609c6df = PC bersiv neda
 
 # pt: O PC tirou o acesso
 # tr: PC gihîştin ji holê rakir
@@ -1460,6 +1464,362 @@ t-e013fe96 = Rêza te
 # tr: hevgirtî · {origem}
 t-b7fb14c6 = hevgirtî · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Hilbijartin jî li PC guherî. Min her duyan yek kirin: berî sepandinê kontrol bike.
+t-8d071858 = Hilbijartin jî li PC guherî. Min her duyan yek kirin: berî sepandinê kontrol bike.
+
+# pt: A lista do PC ainda não veio
+# tr: Lîsteya PC hîn negihîştiye
+t-0e272078 = Lîsteya PC hîn negihîştiye
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Lîsteya PC negihîşt: {motivo}
+t-7254f2ed = Lîsteya PC negihîşt: { $motivo }
+
+# pt: Aplicando…
+# tr: Tê sepandin…
+t-709ad462 = Tê sepandin…
+
+# pt: Aplicar
+# tr: Bisepîne
+t-9d5e19e3 = Bisepîne
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Stranên wan, û yên ku paşê tên
+t-c044091b = Stranên wan, û yên ku paşê tên
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Vebijark li hev tên: ya ku di yek ji wan de be digihe.
+t-ddec7abb = Vebijark li hev tên: ya ku di yek ji wan de be digihe.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Yên ku te hez kirin, li PC an li vir
+t-1009b6ed = Yên ku te hez kirin, li PC an li vir
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: {n} stranên amade li PC, û yên pêş ku tên
+t-7d22fc4b = { $n } stranên amade li PC, û yên pêş ku tên
+
+# pt: Buscar artista
+# tr: Hunermend bigere
+t-c50fec73 = Hunermend bigere
+
+# pt: Buscar música, artista ou álbum
+# tr: Stran, hunermend an albûm bigere
+t-84dff437 = Stran, hunermend an albûm bigere
+
+# pt: Buscar playlist
+# tr: Lîsteya lêdanê bigere
+t-70212db1 = Lîsteya lêdanê bigere
+
+# pt: Buscar álbum ou artista
+# tr: Albûm an hunermend bigere
+t-0a8322d3 = Albûm an hunermend bigere
+
+# pt: Busque e marque as que quiser
+# tr: Yên ku dixwazî bigere û nîşan bike
+t-05df33b4 = Yên ku dixwazî bigere û nîşan bike
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Bi Hemû vekirî û bêyî sînorê cihê, hemû tê. Vebijarkên jêrîn tenê dema sînorekê deynî dihejmêrin.
+t-fc492529 = Bi Hemû vekirî û bêyî sînorê cihê, hemû tê. Vebijarkên jêrîn tenê dema sînorekê deynî dihejmêrin.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Bi Hemû vekirî, vebijarkên jêrîn nîşan didin ku di cihê ku te daye de yekem çi dikeve.
+t-53fc4456 = Bi Hemû vekirî, vebijarkên jêrîn nîşan didin ku di cihê ku te daye de yekem çi dikeve.
+
+# pt: Conferir a escolha
+# tr: Hilbijartinê kontrol bike
+t-c32970f5 = Hilbijartinê kontrol bike
+
+# pt: Conferir e aplicar
+# tr: Kontrol bike û bisepîne
+t-4726202c = Kontrol bike û bisepîne
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Rastnivîsê kontrol bike an fîltreyê biguhere.
+t-5f26ab61 = Rastnivîsê kontrol bike an fîltreyê biguhere.
+
+# pt: Descartar
+# tr: Berde
+t-98568a5a = Berde
+
+# pt: Desmarcar todos
+# tr: Hemûyan betal bike
+t-1a62c54c = Hemûyan betal bike
+
+# pt: Desmarcar {x}
+# tr: {x} betal bike
+t-b4d3d0bb = { $x } betal bike
+
+# pt: E o que entrar nele depois
+# tr: Û ya ku paşê tê nav wê
+t-71c76592 = Û ya ku paşê tê nav wê
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Ew cara yekem tê xwendin dema telefon PC bibîne. Paşê tê parastin, û bêyî wî jî dikarî hilbijêrî.
+t-41cf2b0a = Ew cara yekem tê xwendin dema telefon PC bibîne. Paşê tê parastin, û bêyî wî jî dikarî hilbijêrî.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
+t-da36909c = Pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
+
+# pt: Escolha aplicada
+# tr: Hilbijartin hat sepandin
+t-e7579347 = Hilbijartin hat sepandin
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Hilbijartin li PC hat tomarkirin. Ji bo ku bigihê, “Muzîkê ji PC werbigire” vêxe.
+t-c21a2a8d = Hilbijartin li PC hat tomarkirin. Ji bo ku bigihê, “Muzîkê ji PC werbigire” vêxe.
+
+# pt: Escolher as músicas
+# tr: Stranan hilbijêre
+t-6e23498f = Stranan hilbijêre
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Hilbijartinên ku êdî li PC nemane
+t-cc3dbadb = Hilbijartinên ku êdî li PC nemane
+
+# pt: Esconder a lista
+# tr: Lîsteyê veşêre
+t-26b23212 = Lîsteyê veşêre
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Ev albûm êdî di lîsteya PC de nîne
+t-7e17b9ad = Ev albûm êdî di lîsteya PC de nîne
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a} kêm e. Sînorekî cihê deyne an kêmtir hilbijêre.
+t-05dbc78f = { $a } kêm e. Sînorekî cihê deyne an kêmtir hilbijêre.
+
+# pt: Fazendo a conta no PC…
+# tr: Li PC tê hejmartin…
+t-4c60560c = Li PC tê hejmartin…
+
+# pt: Fora do limite de espaço
+# tr: Ji sînorê cihê derbas bû
+t-da58a5e7 = Ji sînorê cihê derbas bû
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Li vir hate tomarkirin. Ji bo kontrol û sepandinê PC pêwist e.
+t-d489c8e7 = Li vir hate tomarkirin. Ji bo kontrol û sepandinê PC pêwist e.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Guhertinên ku hîn nehatine sepandin hene
+t-8d11bf78 = Guhertinên ku hîn nehatine sepandin hene
+
+# pt: Inteiros
+# tr: Tevahî
+t-587f3090 = Tevahî
+
+# pt: Já vem com o artista
+# tr: Berê bi hunermend tê
+t-9f4926cb = Berê bi hunermend tê
+
+# pt: Já vem com o álbum
+# tr: Berê bi albûmê tê
+t-51575583 = Berê bi albûmê tê
+
+# pt: Lendo a lista do PC…
+# tr: Lîsteya PC tê xwendin…
+t-63d11491 = Lîsteya PC tê xwendin…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Lîsteya PC tê xwendin… {n}
+t-4b12923d = Lîsteya PC tê xwendin… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Albûmên tevahî bigire
+t-c715016e = Albûmên tevahî bigire
+
+# pt: Ligar agora
+# tr: Niha vêxe
+t-3b0dafbc = Niha vêxe
+
+# pt: Limite de espaço no celular
+# tr: Sînorê cihê li ser telefonê
+t-47b7ba59 = Sînorê cihê li ser telefonê
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Paqijkirin vekirî ye: li PC, ya ku bi Hemû hatiye û {n} meh e nehatiye lêdan ji vir derdikeve.
+t-318a6590 = Paqijkirin vekirî ye: li PC, ya ku bi Hemû hatiye û { $n } meh e nehatiye lêdan ji vir derdikeve.
+
+# pt: Mais tocadas
+# tr: Yên herî zêde hatine guhdarîkirin
+t-cd4950e0 = Yên herî zêde hatine guhdarîkirin
+
+# pt: Marcados ({n})
+# tr: Nîşankirî ({n})
+t-847b7e88 = Nîşankirî ({ $n })
+
+# pt: Marcar todos
+# tr: Hemûyan nîşan bike
+t-1e1c83ae = Hemûyan nîşan bike
+
+# pt: Marcar {x}
+# tr: {x} nîşan bike
+t-d0b1dffd = { $x } nîşan bike
+
+# pt: Músicas mais tocadas
+# tr: Stranên herî zêde hatine guhdarîkirin
+t-f9df7cbb = Stranên herî zêde hatine guhdarîkirin
+
+# pt: Músicas uma a uma
+# tr: Stran yek bi yek
+t-fa5e5065 = Stran yek bi yek
+
+# pt: Nada escolhido
+# tr: Tiştek nehatiye hilbijartin
+t-76f4f7f7 = Tiştek nehatiye hilbijartin
+
+# pt: Nada marcado ainda
+# tr: Hîn tiştek nehatiye nîşankirin
+t-c8019c11 = Hîn tiştek nehatiye nîşankirin
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Tiştek nû nayê, û ya ku berê li telefonê ye dimîne.
+t-483c1124 = Tiştek nû nayê, û ya ku berê li telefonê ye dimîne.
+
+# pt: Nada: já está tudo aqui
+# tr: Tiştek: hemû berê li vir in
+t-f8339cdb = Tiştek: hemû berê li vir in
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Li PC û vî telefonî. Lîste bi ya ku tu guhdar dikî xwe diguhere.
+t-3945aecd = Li PC û vî telefonî. Lîste bi ya ku tu guhdar dikî xwe diguhere.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Li PC dimînin, û heke dîsa hilbijêrî vedigerin. Ya ku ji PC nehatiye dest nayê.
+t-1c550db8 = Li PC dimînin, û heke dîsa hilbijêrî vedigerin. Ya ku ji PC nehatiye dest nayê.
+
+# pt: No celular, no fim
+# tr: Li telefonê, li dawiyê
+t-47af7d6b = Li telefonê, li dawiyê
+
+# pt: Não cabe no celular
+# tr: Li telefonê nayê cih
+t-4fccb17e = Li telefonê nayê cih
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile li PC hîn nizane hilbijartina vir bigire. Bernameya li PC nû bike. Di vê navberê de ya ku li wir, di Cîhazan de hatiye hilbijartin dîsa digihe.
+t-523a3812 = Audiophile li PC hîn nizane hilbijartina vir bigire. Bernameya li PC nû bike. Di vê navberê de ya ku li wir, di Cîhazan de hatiye hilbijartin dîsa digihe.
+
+# pt: O que eu pedi daqui
+# tr: Ya ku ji vir xwestî
+t-f6e81d3d = Ya ku ji vir xwestî
+
+# pt: O que recebo do PC
+# tr: Ya ku ji PC distînim
+t-b4a3fe99 = Ya ku ji PC distînim
+
+# pt: O álbum inteiro
+# tr: Albûma tevahî
+t-9185d8b6 = Albûma tevahî
+
+# pt: O álbum vem inteiro.
+# tr: Albûma tevahî tê.
+t-ae28ac9c = Albûma tevahî tê.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Daxwazên ku ji vî telefonî têne kirin, dema amade bin digihin
+t-2d0f7b86 = Daxwazên ku ji vî telefonî têne kirin, dema amade bin digihin
+
+# pt: Outro número
+# tr: Hejmarek din
+t-0c0aba1e = Hejmarek din
+
+# pt: Para baixar
+# tr: Ji bo daxistinê
+t-33619016 = Ji bo daxistinê
+
+# pt: Quantas músicas mais tocadas?
+# tr: Çend stranên herî zêde hatine guhdarîkirin?
+t-dd2e1a95 = Çend stranên herî zêde hatine guhdarîkirin?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Çend albûmên herî zêde hatine guhdarîkirin?
+t-19cf9528 = Çend albûmên herî zêde hatine guhdarîkirin?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Ev telefon, “Muzîkê ji PC werbigire” girtî ye.
+t-56ed624f = Ev telefon, “Muzîkê ji PC werbigire” girtî ye.
+
+# pt: Saem do celular
+# tr: Ji telefonê derdikevin
+t-a8b698b6 = Ji telefonê derdikevin
+
+# pt: Sai do celular
+# tr: Ji telefonê derdikeve
+t-e5f888b3 = Ji telefonê derdikeve
+
+# pt: Sem limite
+# tr: Bêyî sînor
+t-98fe173a = Bêyî sînor
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Niha PC tune. Ya ku tu biguherînî li vir tê tomarkirin, û dema ew vedigere kontrol û sepandinê dikî.
+t-f298707b = Niha PC tune. Ya ku tu biguherînî li vir tê tomarkirin, û dema ew vedigere kontrol û sepandinê dikî.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Tenê ya ku di peldanka Temam a PC de ye dikare were girtin. {n} ji pirtûkxaneya wir hîn tê de nînin û li vir xuya nakin.
+t-ef5defcf = Tenê ya ku di peldanka Temam a PC de ye dikare were girtin. { $n } ji pirtûkxaneya wir hîn tê de nînin û li vir xuya nakin.
+
+# pt: Tirar {n} e aplicar
+# tr: {n} rake û bisepîne
+t-dca8c588 = { $n } rake û bisepîne
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Hemû stranên amade li PC, û yên pêş ku tên
+t-8292acf6 = Hemû stranên amade li PC, û yên pêş ku tên
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Hemû albûm, û yên pêş ku tên
+t-80afaa86 = Hemû albûm, û yên pêş ku tên
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Ji bo nîşankirinê li rêzên “Hemû” bitikîne.
+t-3d0e194f = Ji bo nîşankirinê li rêzên “Hemû” bitikîne.
+
+# pt: Tudo o que está pronto no PC
+# tr: Hemû tiştê ku li PC amade ye
+t-12cba937 = Hemû tiştê ku li PC amade ye
+
+# pt: Usar
+# tr: Bikar bîne
+t-e89bbd4e = Bikar bîne
+
+# pt: Ver as músicas de {x}
+# tr: Stranên {x} bibîne
+t-4728dd2e = Stranên { $x } bibîne
+
+# pt: Ver quais
+# tr: Kîjan bibîne
+t-9025b8e7 = Kîjan bibîne
+
+# pt: Volte e escolha outro.
+# tr: Vegere û yekî din hilbijêre.
+t-a2db786e = Vegere û yekî din hilbijêre.
+
+# pt: e mais {n}
+# tr: û {n} yên din
+t-c82df446 = û { $n } yên din
+
+# pt: {n} para baixar
+# tr: {n} ji bo daxistinê
+t-d220c912 = { $n } ji bo daxistinê
+
+# pt: {n} para escolher
+# tr: {n} ji bo hilbijartinê
+t-d96e794c = { $n } ji bo hilbijartinê
+
+# pt: {n} saem
+# tr: {n} derdikevin
+t-ad1a4ddf = { $n } derdikevin
+
+# pt: Álbuns mais tocados
+# tr: Albûmên herî zêde hatine guhdarîkirin
+t-7453233c = Albûmên herî zêde hatine guhdarîkirin
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Tesadufî, da ku ez bizanim du rapor ji heman cihî hatine, bêyî ku bizanim kî ye. Ji bo guhertinê bitikîne.
 t-5adb278c = Tesadufî, da ku ez bizanim du rapor ji heman cihî hatine, bêyî ku bizanim kî ye. Ji bo guhertinê bitikîne.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC gihîştina vê telefonê betal kir. PC ji bîr bike û dîsa bi
 # tr: Telefon êdî daxwaz nake û hevgirtinê nake. Muzîka ku berê hatiye dimîne.
 t-40d983ac = Telefon êdî daxwaz nake û hevgirtinê nake. Muzîka ku berê hatiye dimîne.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Albûmên ku tu li ser PC hilbijêrî bi serê xwe tên
-t-b9f22cc2 = Albûmên ku tu li ser PC hilbijêrî bi serê xwe tên
+# pt: O que você escolher chega sozinho
+# tr: Ya ku hilbijêrî bixwe tê
+t-8065b58b = Ya ku hilbijêrî bixwe tê
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: An jî bi kamerayê pergalê li girêdana QR bitikîne: sepan ji berê ve di nav girêdanê de vedibe.
@@ -1632,6 +1992,10 @@ t-05a79849 = Tenê bi Wi-Fi
 # tr: Niha tenê bi rêya relay (hêdî, nêzîkî 0,1 MB/s): hevgirtin li benda girêdana rasterast e. "Niha hevgirtin bike" dîsa jî dimeşe.
 t-8e336fa9 = Niha tenê bi rêya relay (hêdî, nêzîkî 0,1 MB/s): hevgirtin li benda girêdana rasterast e. "Niha hevgirtin bike" dîsa jî dimeşe.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Tenê ya ku ji PC hatiye û êdî di hilbijartinê de nîne derdikeve. Li PC tiştek naguhere. Ya ku berê li telefonê bû dimîne.
+t-07765419 = Tenê ya ku ji PC hatiye û êdî di hilbijartinê de nîne derdikeve. Li PC tiştek naguhere. Ya ku berê li telefonê bû dimîne.
+
 # pt: Só sem perdas
 # tr: Tenê bê windabûn
 t-777900bc = Tenê bê windabûn
@@ -1639,6 +2003,10 @@ t-777900bc = Tenê bê windabûn
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Di demek nêzîk de bi xwe dîsa diceribîne.
 t-c6c17d6d = Di demek nêzîk de bi xwe dîsa diceribîne.
+
+# pt: Tirar {n} do celular?
+# tr: {n} ji telefonê were rakirin?
+t-cfca2313 = { $n } ji telefonê were rakirin?
 
 # pt: Tocando no PC
 # tr: Li ser PC lê tê dan
@@ -1651,10 +2019,6 @@ t-e1e4c340 = pelê nû
 # pt: arquivos novos
 # tr: pelên nû
 t-86dce790 = pelên nû
-
-# pt: e mais {n}
-# tr: û {n} yên din
-t-c82df446 = û { $n } yên din
 
 # pt: erro
 # tr: çewtî
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } daxwaz li benda vegera PC ne
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} daxwaz di rêzê de: {motivo}. Dê bixwe dîsa biceribîne.
 t-b9254fb1 = { $naFila } daxwaz di rêzê de: { $motivo }. Dê bixwe dîsa biceribîne.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} êdî beşek ji hilbijartinê nînin û li telefonê dimînin.
+t-530557ad = { $n } êdî beşek ji hilbijartinê nînin û li telefonê dimînin.
 
 # pt: Última sincronização: {novo}
 # tr: Hevgirtina dawî: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = êdî dema vedibe bi serê xwe dikeve
 # tr: tu hesab nehatiye sazkirin; di Soulseek › Hesab de têkeve
 t-dcf833a7 = tu hesab nehatiye sazkirin; di Soulseek › Hesab de têkeve
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: koleksiyona PC guherî; lîsteyê ji nû ve dest pê bike
+t-8312cb6c = koleksiyona PC guherî; lîsteyê ji nû ve dest pê bike
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: hilbijartin li PC guherî; dîsa kontrol bike
+t-f040ef51 = hilbijartin li PC guherî; dîsa kontrol bike
+
 # pt: a esteira está desligada no PC
 # tr: xeta pêvajoyê li ser komputerê girtî ye
 t-fa25152b = xeta pêvajoyê li ser komputerê girtî ye
@@ -2812,9 +3188,17 @@ t-d8f6db27 = ne bi vî awayî
 # tr: komputer pencere tune: tiştek ji bo kontrolkirinê tune
 t-5cc3a975 = komputer pencere tune: tiştek ji bo kontrolkirinê tune
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC peldanka Temam nedît
+t-fa89c988 = PC peldanka Temam nedît
+
 # pt: o PC não está conectado ao Soulseek
 # tr: komputer bi Soulseek ve ne girêdayî ye
 t-3691cb99 = komputer bi Soulseek ve ne girêdayî ye
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: ya ku ji telefonê derdikeve guherî; dîsa kontrol bike
+t-780c9aff = ya ku ji telefonê derdikeve guherî; dîsa kontrol bike
 
 # pt: pedido não encontrado
 # tr: daxwaz nehat dîtin
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · heta { $a0 }
 # tr:  · yên ku {a0} mehan e nehatine lêdan derdixe
 t-48bbdc74 = {""} · yên ku { $a0 } mehan e nehatine lêdan derdixe
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Di sererastkirinê de hilbijartin li telefonê guherî. Min her duyan yek kirin: dîsa kontrol bike û tomar bike.
+t-098b65cd = Di sererastkirinê de hilbijartin li telefonê guherî. Min her duyan yek kirin: dîsa kontrol bike û tomar bike.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Nehat tomarkirin: { $e }
 # tr: Kanal vênebû: {e}
 t-4862fb5b = Kanal vênebû: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Ya ku ji cîhazê derdikeve niha guherî. Ji bo kontrolê dîsa tomar bike.
+t-bd5ae6d1 = Ya ku ji cîhazê derdikeve niha guherî. Ji bo kontrolê dîsa tomar bike.
+
 # pt: Para correr
 # tr: Ji bo bezînê
 t-bc4e0e38 = Ji bo bezînê
@@ -3080,13 +3472,33 @@ t-7e24d0ad = hunermend
 # tr: hunermend
 t-71f4cd7a = hunermend
 
-# pt: as {a0} mais tocadas
-# tr: {a0} yên herî zêde lêdayî
-t-0c0f81d1 = { $a0 } yên herî zêde lêdayî
+# pt: as curtidas
+# tr: stranên hezkirî
+t-0c7b3b08 = stranên hezkirî
+
+# pt: as {a0} músicas mais tocadas
+# tr: {a0} stranên herî zêde hatine guhdarîkirin
+t-abfc5e84 = { $a0 } stranên herî zêde hatine guhdarîkirin
+
+# pt: música
+# tr: stran
+t-f702a791 = stran
+
+# pt: músicas
+# tr: stran
+t-bb2e48c6 = stran
 
 # pt: o aparelho
 # tr: cîhaz
 t-ec723b58 = cîhaz
+
+# pt: os pedidos do celular
+# tr: daxwazên ji telefonê
+t-d7a2fd50 = daxwazên ji telefonê
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0} albûmên herî zêde hatine guhdarîkirin
+t-4271e4eb = { $a0 } albûmên herî zêde hatine guhdarîkirin
 
 # pt: playlist
 # tr: lîsteya lêdanê
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = bigere
 # tr: 12 meh
 t-e5e3db39 = 12 meh
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 meh
 t-b76c42c1 = 3 meh
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 meh
 t-b98e4012 = 6 meh
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: HUNERMEND
@@ -5113,13 +5505,13 @@ t-03e9deba = HUNERMEND
 # tr: HUNERMEND PÊŞÎ
 t-ae3f303f = HUNERMEND PÊŞÎ
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: YÊN HERÎ ZÊDE LÊDAYÎ (Û ALBÛMÊN WAN)
-t-eeb4adf0 = YÊN HERÎ ZÊDE LÊDAYÎ (Û ALBÛMÊN WAN)
-
 # pt: Ainda não conectou
 # tr: Hêj nehatiye girêdan
 t-d0f67a4b = Hêj nehatiye girêdan
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Vebijark li hev tên, û tu dikarî ji telefonê jî biguherînî. Bi sînorê, pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
+t-ceb700c2 = Vebijark li hev tên, û tu dikarî ji telefonê jî biguherînî. Bi sînorê, pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
 
 # pt: Cancelar
 # tr: Betal bike
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Betal bike
 # pt: Conectado agora · {c}
 # tr: Niha girêdayî · {c}
 t-c2955ec1 = Niha girêdayî · { $c }
+
+# pt: Conferindo…
+# tr: Tê kontrolkirin…
+t-cfc236ce = Tê kontrolkirin…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Berî destûrdanê kontrol bike ka nav ya cîhaza te ye. Piştî destûrê, ew dikare albûman bixwaze, lêderê kontrol bike û muzîkê werbigire; paşê dikarî her yekê jê bistînî.
@@ -5141,6 +5537,10 @@ t-d91b964d = Lêderê kontrol bike
 # tr: Girêdanê kopî bike
 t-596718e9 = Girêdanê kopî bike
 
+# pt: Curtidas
+# tr: Hezkirin
+t-ab5d87da = Hezkirin
+
 # pt: Desligada
 # tr: Girtî
 t-f16429f7 = Girtî
@@ -5148,6 +5548,10 @@ t-f16429f7 = Girtî
 # pt: Desligado
 # tr: Girtî
 t-e7641a39 = Girtî
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Ji vî PC hatine û di hilbijartina nû de nînin. Li PC dimînin, û heke dîsa hilbijêrî vedigerin cîhazê. Ya ku berê li cîhazê bû dest nayê.
+t-b127e102 = Ji vî PC hatine û di hilbijartina nû de nînin. Li PC dimînin, û heke dîsa hilbijêrî vedigerin cîhazê. Ya ku berê li cîhazê bû dest nayê.
 
 # pt: Esquecer
 # tr: Ji bîr bike
@@ -5181,6 +5585,18 @@ t-465a42da = Kanalê veke
 # tr: Biguherîne
 t-a2b99f7e = Biguherîne
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: STRANIN JI LÎSTEYAN
+t-98066a0d = STRANIN JI LÎSTEYAN
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: STRANÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
+t-8485b9db = STRANÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
+
+# pt: MÚSICAS UMA A UMA
+# tr: STRAN YEK BI YEK
+t-32312bc5 = STRAN YEK BI YEK
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Tiştek nehatiye hilbijartin: tiştek nû naçe cîhazê (ya li wir heye dimîne).
 t-cbb18a0a = Tiştek nehatiye hilbijartin: tiştek nû naçe cîhazê (ya li wir heye dimîne).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = YA DIÇE
 # pt: O canal dos aparelhos está desligado
 # tr: Kanala cîhazan girtî ye
 t-04ee9f7e = Kanala cîhazan girtî ye
+
+# pt: O que foi pedido pelo celular
+# tr: Ya ku ji telefonê hatiye xwestin
+t-f54694c2 = Ya ku ji telefonê hatiye xwestin
 
 # pt: O que vai para {nome}
 # tr: Ya diçe {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Betal bike
 # tr: Bê destûra wergirtina muzîkê: tiştek naçe vê cîhazê.
 t-5cfbd926 = Bê destûra wergirtina muzîkê: tiştek naçe vê cîhazê.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Her dem albûmên tevahî. Bi sînor re, pêşî yên bi dest hatine hilbijartin diçin, paşê yên herî zêde lêdayî, paşê yên din.
-t-1fc29a33 = Her dem albûmên tevahî. Bi sînor re, pêşî yên bi dest hatine hilbijartin diçin, paşê yên herî zêde lêdayî, paşê yên din.
+# pt: TAMBÉM
+# tr: HER WEHA
+t-661e7f88 = HER WEHA
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Ya bi “hemû” hatî û di wê demê de li wir nehatiye lêdan ji cîhazê derdixe. Ya bi dest hilbijartî dimîne.
 t-1b498dec = Ya bi “hemû” hatî û di wê demê de li wir nehatiye lêdan ji cîhazê derdixe. Ya bi dest hilbijartî dimîne.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Her tiştê di peldanka Amade de (opus û m3u), wekî Syncthing dikir.
-t-3c690ba7 = Her tiştê di peldanka Amade de (opus û m3u), wekî Syncthing dikir.
+# pt: Tirar {a0} e salvar
+# tr: {a0} rake û tomar bike
+t-7e8f29b6 = { $a0 } rake û tomar bike
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Hemû tiştê di peldanka Temam de. Ya ku li jêr hatiye nîşankirin tenê dema sînorê cihê hebe yekem dikeve.
+t-cf13456a = Hemû tiştê di peldanka Temam de. Ya ku li jêr hatiye nîşankirin tenê dema sînorê cihê hebe yekem dikeve.
 
 # pt: Visto {a0}
 # tr: Hat dîtin {a0}
 t-9baf927f = Hat dîtin { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Ji {nome} derdikevin: {a0}
+t-dbc39e1c = Ji { $nome } derdikevin: { $a0 }
 
 # pt: aparelho permitido
 # tr: cîhaz destûr stand
@@ -5309,6 +5737,10 @@ t-3e2546dd = girêdayî
 # tr: girêdayî
 t-82ae43ea = girêdayî
 
+# pt: e mais {a0}
+# tr: û {a0} din
+t-7abbef95 = û { $a0 } din
+
 # pt: vale mais {a0} min
 # tr: {a0} deqeyên din derbasdar e
 t-ca2d0456 = { $a0 } deqeyên din derbasdar e
@@ -5316,6 +5748,10 @@ t-ca2d0456 = { $a0 } deqeyên din derbasdar e
 # pt: vale menos de 1 min
 # tr: ji 1 deqeyê kêmtir derbasdar e
 t-ee96b5b3 = ji 1 deqeyê kêmtir derbasdar e
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} ji {a1} li ser cîhazê
+t-929615f6 = { $a0 } ji { $a1 } li ser cîhazê
 
 # pt: {a0} não couberam no limite
 # tr: {a0} di sînor de nehatin cih
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } bi paqijkirinê derketin
 # tr: {pendentes} li benda te ne
 t-32bbccef = { $pendentes } li benda te ne
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBÛMÊN LÎSTEYÊN LÊDANÊ
-t-58590746 = ALBÛMÊN LÎSTEYÊN LÊDANÊ
+# pt: ÁLBUNS
+# tr: ALBÛM
+t-f59852e1 = ALBÛM
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ALBÛMÊN TEVAHÎ JI LÎSTEYAN
+t-a766c725 = ALBÛMÊN TEVAHÎ JI LÎSTEYAN
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: ALBÛMÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
+t-93f8807c = ALBÛMÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Stranên dubare du caran nakevin
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Cîhaz vî komputerî çawa nîşan dide · { $nome }
 # pt: Completar metadados
 # tr: Metadata temam bike
 t-efb46554 = Metadata temam bike
-
-# pt: Conferindo…
-# tr: Tê kontrolkirin…
-t-cfc236ce = Tê kontrolkirin…
 
 # pt: Conferir
 # tr: Kontrol bike

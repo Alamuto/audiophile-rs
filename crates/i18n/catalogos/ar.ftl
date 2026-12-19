@@ -32,6 +32,14 @@ t-0df84d4a = الإصدار لا يحتوي على SHA-256
 # tr: لا اتصال
 t-c3c74428 = لا اتصال
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: مجموعة الكمبيوتر تتغير الآن. حاول مرة أخرى بعد قليل.
+t-a4b09184 = مجموعة الكمبيوتر تتغير الآن. حاول مرة أخرى بعد قليل.
+
+# pt: O PC não respondeu
+# tr: لم يستجب الكمبيوتر
+t-6609c6df = لم يستجب الكمبيوتر
+
 # pt: Não deu: {message}
 # tr: تعذّر ذلك: {message}
 t-bc1a1d3f = تعذّر ذلك: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = لا يوجد كمبيوتر مقترن
 # pt: Não deu para parear
 # tr: تعذّر الإقران
 t-48d330c9 = تعذّر الإقران
-
-# pt: O PC não respondeu
-# tr: لم يستجب الكمبيوتر
-t-6609c6df = لم يستجب الكمبيوتر
 
 # pt: O PC tirou o acesso
 # tr: سحب الكمبيوتر الوصول
@@ -1460,6 +1464,362 @@ t-e013fe96 = قائمة انتظارك
 # tr: متزامنة · {origem}
 t-b7fb14c6 = متزامنة · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: تغيّر الاختيار أيضًا على الكمبيوتر. دمجت الاثنين: راجعه قبل التطبيق.
+t-8d071858 = تغيّر الاختيار أيضًا على الكمبيوتر. دمجت الاثنين: راجعه قبل التطبيق.
+
+# pt: A lista do PC ainda não veio
+# tr: قائمة الكمبيوتر لم تصل بعد
+t-0e272078 = قائمة الكمبيوتر لم تصل بعد
+
+# pt: A lista do PC não veio: {motivo}
+# tr: قائمة الكمبيوتر لم تصل: {motivo}
+t-7254f2ed = قائمة الكمبيوتر لم تصل: { $motivo }
+
+# pt: Aplicando…
+# tr: جارٍ التطبيق…
+t-709ad462 = جارٍ التطبيق…
+
+# pt: Aplicar
+# tr: تطبيق
+t-9d5e19e3 = تطبيق
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: أغانيهم، وما سيُضاف لاحقًا
+t-c044091b = أغانيهم، وما سيُضاف لاحقًا
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: الخيارات تُجمع: يصل كل ما هو في أيٍّ منها.
+t-ddec7abb = الخيارات تُجمع: يصل كل ما هو في أيٍّ منها.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: التي أعجبتك، على الكمبيوتر أو هنا
+t-1009b6ed = التي أعجبتك، على الكمبيوتر أو هنا
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: الأغاني الـ{n} الجاهزة على الكمبيوتر، والتالية التي ستصل
+t-7d22fc4b = الأغاني الـ{ $n } الجاهزة على الكمبيوتر، والتالية التي ستصل
+
+# pt: Buscar artista
+# tr: ابحث عن فنان
+t-c50fec73 = ابحث عن فنان
+
+# pt: Buscar música, artista ou álbum
+# tr: ابحث عن أغنية أو فنان أو ألبوم
+t-84dff437 = ابحث عن أغنية أو فنان أو ألبوم
+
+# pt: Buscar playlist
+# tr: ابحث عن قائمة تشغيل
+t-70212db1 = ابحث عن قائمة تشغيل
+
+# pt: Buscar álbum ou artista
+# tr: ابحث عن ألبوم أو فنان
+t-0a8322d3 = ابحث عن ألبوم أو فنان
+
+# pt: Busque e marque as que quiser
+# tr: ابحث وحدد ما تريد
+t-05df33b4 = ابحث وحدد ما تريد
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: مع تشغيل «الكل» وبلا حد للمساحة يصل كل شيء. الخيارات أدناه لا تُحسب إلا إذا وضعت حدًا.
+t-fc492529 = مع تشغيل «الكل» وبلا حد للمساحة يصل كل شيء. الخيارات أدناه لا تُحسب إلا إذا وضعت حدًا.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: مع تشغيل «الكل»، تبيّن الخيارات أدناه ما الذي يدخل أولًا في المساحة التي حددتها.
+t-53fc4456 = مع تشغيل «الكل»، تبيّن الخيارات أدناه ما الذي يدخل أولًا في المساحة التي حددتها.
+
+# pt: Conferir a escolha
+# tr: راجع الاختيار
+t-c32970f5 = راجع الاختيار
+
+# pt: Conferir e aplicar
+# tr: راجع وطبّق
+t-4726202c = راجع وطبّق
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: تحقق من الإملاء أو غيّر المرشح.
+t-5f26ab61 = تحقق من الإملاء أو غيّر المرشح.
+
+# pt: Descartar
+# tr: تجاهل
+t-98568a5a = تجاهل
+
+# pt: Desmarcar todos
+# tr: إلغاء تحديد الكل
+t-1a62c54c = إلغاء تحديد الكل
+
+# pt: Desmarcar {x}
+# tr: إلغاء تحديد {x}
+t-b4d3d0bb = إلغاء تحديد { $x }
+
+# pt: E o que entrar nele depois
+# tr: وما سيُضاف إليها لاحقًا
+t-71c76592 = وما سيُضاف إليها لاحقًا
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: يُقرأ أول مرة يجد الهاتف الكمبيوتر. بعدها يُحفظ، ويمكنك الاختيار حتى بدونه.
+t-41cf2b0a = يُقرأ أول مرة يجد الهاتف الكمبيوتر. بعدها يُحفظ، ويمكنك الاختيار حتى بدونه.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
+t-da36909c = تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
+
+# pt: Escolha aplicada
+# tr: تم تطبيق الاختيار
+t-e7579347 = تم تطبيق الاختيار
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: الاختيار محفوظ على الكمبيوتر. فعّل «استلام الموسيقى من الكمبيوتر» ليصل.
+t-c21a2a8d = الاختيار محفوظ على الكمبيوتر. فعّل «استلام الموسيقى من الكمبيوتر» ليصل.
+
+# pt: Escolher as músicas
+# tr: اختر الأغاني
+t-6e23498f = اختر الأغاني
+
+# pt: Escolhidas que não estão mais no PC
+# tr: المختار الذي لم يعد على الكمبيوتر
+t-cc3dbadb = المختار الذي لم يعد على الكمبيوتر
+
+# pt: Esconder a lista
+# tr: إخفاء القائمة
+t-26b23212 = إخفاء القائمة
+
+# pt: Este álbum não está mais na lista do PC
+# tr: هذا الألبوم لم يعد في قائمة الكمبيوتر
+t-7e17b9ad = هذا الألبوم لم يعد في قائمة الكمبيوتر
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: ينقص {a}. ضع حدًا للمساحة أو اختر أقل.
+t-05dbc78f = ينقص { $a }. ضع حدًا للمساحة أو اختر أقل.
+
+# pt: Fazendo a conta no PC…
+# tr: جارٍ الحساب على الكمبيوتر…
+t-4c60560c = جارٍ الحساب على الكمبيوتر…
+
+# pt: Fora do limite de espaço
+# tr: تجاوز حد المساحة
+t-da58a5e7 = تجاوز حد المساحة
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: محفوظ هنا. الكمبيوتر مطلوب للمراجعة والتطبيق.
+t-d489c8e7 = محفوظ هنا. الكمبيوتر مطلوب للمراجعة والتطبيق.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: هناك تغييرات لم تُطبَّق بعد
+t-8d11bf78 = هناك تغييرات لم تُطبَّق بعد
+
+# pt: Inteiros
+# tr: كاملة
+t-587f3090 = كاملة
+
+# pt: Já vem com o artista
+# tr: يأتي مع الفنان بالفعل
+t-9f4926cb = يأتي مع الفنان بالفعل
+
+# pt: Já vem com o álbum
+# tr: يأتي مع الألبوم بالفعل
+t-51575583 = يأتي مع الألبوم بالفعل
+
+# pt: Lendo a lista do PC…
+# tr: جارٍ قراءة قائمة الكمبيوتر…
+t-63d11491 = جارٍ قراءة قائمة الكمبيوتر…
+
+# pt: Lendo a lista do PC… {n}
+# tr: جارٍ قراءة قائمة الكمبيوتر… {n}
+t-4b12923d = جارٍ قراءة قائمة الكمبيوتر… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: خذ الألبومات كاملة
+t-c715016e = خذ الألبومات كاملة
+
+# pt: Ligar agora
+# tr: فعّل الآن
+t-3b0dafbc = فعّل الآن
+
+# pt: Limite de espaço no celular
+# tr: حد المساحة على الهاتف
+t-47b7ba59 = حد المساحة على الهاتف
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: التنظيف مفعّل: على الكمبيوتر، يخرج من هنا ما جاء عبر «الكل» ولم يُشغَّل منذ {n} أشهر.
+t-318a6590 = التنظيف مفعّل: على الكمبيوتر، يخرج من هنا ما جاء عبر «الكل» ولم يُشغَّل منذ { $n } أشهر.
+
+# pt: Mais tocadas
+# tr: الأكثر تشغيلًا
+t-cd4950e0 = الأكثر تشغيلًا
+
+# pt: Marcados ({n})
+# tr: المحدد ({n})
+t-847b7e88 = المحدد ({ $n })
+
+# pt: Marcar todos
+# tr: حدد الكل
+t-1e1c83ae = حدد الكل
+
+# pt: Marcar {x}
+# tr: حدد {x}
+t-d0b1dffd = حدد { $x }
+
+# pt: Músicas mais tocadas
+# tr: الأغاني الأكثر تشغيلًا
+t-f9df7cbb = الأغاني الأكثر تشغيلًا
+
+# pt: Músicas uma a uma
+# tr: الأغاني واحدة واحدة
+t-fa5e5065 = الأغاني واحدة واحدة
+
+# pt: Nada escolhido
+# tr: لم يُختر شيء
+t-76f4f7f7 = لم يُختر شيء
+
+# pt: Nada marcado ainda
+# tr: لم يُحدَّد شيء بعد
+t-c8019c11 = لم يُحدَّد شيء بعد
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: لا يصل أي جديد، وما هو موجود على الهاتف يبقى.
+t-483c1124 = لا يصل أي جديد، وما هو موجود على الهاتف يبقى.
+
+# pt: Nada: já está tudo aqui
+# tr: لا شيء: كل شيء هنا بالفعل
+t-f8339cdb = لا شيء: كل شيء هنا بالفعل
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: على الكمبيوتر وفي هذا الهاتف. تتغير القائمة وحدها بحسب ما تستمع إليه.
+t-3945aecd = على الكمبيوتر وفي هذا الهاتف. تتغير القائمة وحدها بحسب ما تستمع إليه.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: تبقى على الكمبيوتر، وتعود إن اخترتها من جديد. ما لم يأتِ من الكمبيوتر لا يُمسّ.
+t-1c550db8 = تبقى على الكمبيوتر، وتعود إن اخترتها من جديد. ما لم يأتِ من الكمبيوتر لا يُمسّ.
+
+# pt: No celular, no fim
+# tr: على الهاتف عند الانتهاء
+t-47af7d6b = على الهاتف عند الانتهاء
+
+# pt: Não cabe no celular
+# tr: لا تتسع في الهاتف
+t-4fccb17e = لا تتسع في الهاتف
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: لا يعرف Audiophile على الكمبيوتر بعد استقبال الاختيار من هنا. حدّث البرنامج على الكمبيوتر. في الأثناء، يستمر وصول ما هو مختار هناك، في الأجهزة.
+t-523a3812 = لا يعرف Audiophile على الكمبيوتر بعد استقبال الاختيار من هنا. حدّث البرنامج على الكمبيوتر. في الأثناء، يستمر وصول ما هو مختار هناك، في الأجهزة.
+
+# pt: O que eu pedi daqui
+# tr: ما طلبته من هنا
+t-f6e81d3d = ما طلبته من هنا
+
+# pt: O que recebo do PC
+# tr: ما أستلمه من الكمبيوتر
+t-b4a3fe99 = ما أستلمه من الكمبيوتر
+
+# pt: O álbum inteiro
+# tr: الألبوم كاملًا
+t-9185d8b6 = الألبوم كاملًا
+
+# pt: O álbum vem inteiro.
+# tr: الألبوم كاملًا يصل.
+t-ae28ac9c = الألبوم كاملًا يصل.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: الطلبات التي تُقدَّم من هذا الهاتف تصل فور جهوزها
+t-2d0f7b86 = الطلبات التي تُقدَّم من هذا الهاتف تصل فور جهوزها
+
+# pt: Outro número
+# tr: رقم آخر
+t-0c0aba1e = رقم آخر
+
+# pt: Para baixar
+# tr: للتنزيل
+t-33619016 = للتنزيل
+
+# pt: Quantas músicas mais tocadas?
+# tr: كم أغنية أكثر تشغيلًا؟
+t-dd2e1a95 = كم أغنية أكثر تشغيلًا؟
+
+# pt: Quantos álbuns mais tocados?
+# tr: كم ألبومًا أكثر تشغيلًا؟
+t-19cf9528 = كم ألبومًا أكثر تشغيلًا؟
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: استلام الموسيقى من الكمبيوتر مُوقَف في هذا الهاتف.
+t-56ed624f = استلام الموسيقى من الكمبيوتر مُوقَف في هذا الهاتف.
+
+# pt: Saem do celular
+# tr: تخرج من الهاتف
+t-a8b698b6 = تخرج من الهاتف
+
+# pt: Sai do celular
+# tr: يخرج من الهاتف
+t-e5f888b3 = يخرج من الهاتف
+
+# pt: Sem limite
+# tr: بلا حد
+t-98fe173a = بلا حد
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: لا يوجد الكمبيوتر الآن. ما تغيّره يُحفظ هنا، وتراجعه وتطبقه حين يعود.
+t-f298707b = لا يوجد الكمبيوتر الآن. ما تغيّره يُحفظ هنا، وتراجعه وتطبقه حين يعود.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: لا يمكن استلام إلا ما في مجلد الجاهز على الكمبيوتر. {n} من مكتبته هناك ليست فيه بعد ولا تظهر هنا.
+t-ef5defcf = لا يمكن استلام إلا ما في مجلد الجاهز على الكمبيوتر. { $n } من مكتبته هناك ليست فيه بعد ولا تظهر هنا.
+
+# pt: Tirar {n} e aplicar
+# tr: أزل {n} وطبّق
+t-dca8c588 = أزل { $n } وطبّق
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: كل الأغاني الجاهزة على الكمبيوتر، والتالية التي ستصل
+t-8292acf6 = كل الأغاني الجاهزة على الكمبيوتر، والتالية التي ستصل
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: كل الألبومات، والتالية التي ستصل
+t-80afaa86 = كل الألبومات، والتالية التي ستصل
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: اضغط على سطور «الكل» للتحديد.
+t-3d0e194f = اضغط على سطور «الكل» للتحديد.
+
+# pt: Tudo o que está pronto no PC
+# tr: كل ما هو جاهز على الكمبيوتر
+t-12cba937 = كل ما هو جاهز على الكمبيوتر
+
+# pt: Usar
+# tr: استخدم
+t-e89bbd4e = استخدم
+
+# pt: Ver as músicas de {x}
+# tr: عرض أغاني {x}
+t-4728dd2e = عرض أغاني { $x }
+
+# pt: Ver quais
+# tr: عرض أيّها
+t-9025b8e7 = عرض أيّها
+
+# pt: Volte e escolha outro.
+# tr: ارجع واختر غيره.
+t-a2db786e = ارجع واختر غيره.
+
+# pt: e mais {n}
+# tr: و{n} أخرى
+t-c82df446 = و{ $n } أخرى
+
+# pt: {n} para baixar
+# tr: {n} للتنزيل
+t-d220c912 = { $n } للتنزيل
+
+# pt: {n} para escolher
+# tr: {n} للاختيار
+t-d96e794c = { $n } للاختيار
+
+# pt: {n} saem
+# tr: {n} ستخرج
+t-ad1a4ddf = { $n } ستخرج
+
+# pt: Álbuns mais tocados
+# tr: الألبومات الأكثر تشغيلًا
+t-7453233c = الألبومات الأكثر تشغيلًا
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: عشوائي، حتى أعرف أن تقريرين وصلا من المصدر نفسه دون أن أعرف من هو. اضغط للتغيير.
 t-5adb278c = عشوائي، حتى أعرف أن تقريرين وصلا من المصدر نفسه دون أن أعرف من هو. اضغط للتغيير.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = سحب الكمبيوتر الوصول من هذا الهاتف. ا
 # tr: يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
 t-40d983ac = يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: الألبومات التي تختارها على الكمبيوتر تصلك تلقائيًا
-t-b9f22cc2 = الألبومات التي تختارها على الكمبيوتر تصلك تلقائيًا
+# pt: O que você escolher chega sozinho
+# tr: ما تختاره يصل وحده
+t-8065b58b = ما تختاره يصل وحده
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
@@ -1632,6 +1992,10 @@ t-05a79849 = عبر Wi-Fi فقط
 # tr: الاتصال عبر المرحّل فقط الآن (بطيء، نحو 0.1 م.ب/ث): المزامنة تنتظر الاتصال المباشر. "مزامنة الآن" تعمل رغم ذلك.
 t-8e336fa9 = الاتصال عبر المرحّل فقط الآن (بطيء، نحو 0.1 م.ب/ث): المزامنة تنتظر الاتصال المباشر. "مزامنة الآن" تعمل رغم ذلك.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: يخرج فقط ما جاء من الكمبيوتر ولم يعد في الاختيار. على الكمبيوتر لا يتغير شيء. ما كان على الهاتف من قبل يبقى.
+t-07765419 = يخرج فقط ما جاء من الكمبيوتر ولم يعد في الاختيار. على الكمبيوتر لا يتغير شيء. ما كان على الهاتف من قبل يبقى.
+
 # pt: Só sem perdas
 # tr: بدون فقدان فقط
 t-777900bc = بدون فقدان فقط
@@ -1639,6 +2003,10 @@ t-777900bc = بدون فقدان فقط
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: سيعيد المحاولة تلقائيًا بعد قليل.
 t-c6c17d6d = سيعيد المحاولة تلقائيًا بعد قليل.
+
+# pt: Tirar {n} do celular?
+# tr: إزالة {n} من الهاتف؟
+t-cfca2313 = إزالة { $n } من الهاتف؟
 
 # pt: Tocando no PC
 # tr: قيد التشغيل على الكمبيوتر
@@ -1651,10 +2019,6 @@ t-e1e4c340 = ملف جديد
 # pt: arquivos novos
 # tr: ملفات جديدة
 t-86dce790 = ملفات جديدة
-
-# pt: e mais {n}
-# tr: و{n} أخرى
-t-c82df446 = و{ $n } أخرى
 
 # pt: erro
 # tr: خطأ
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } من الطلبات في انتظار عودة الكم
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} طلب في الطابور: {motivo}. ستُعاد المحاولة تلقائيًا.
 t-b9254fb1 = { $naFila } طلب في الطابور: { $motivo }. ستُعاد المحاولة تلقائيًا.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} لم تعد جزءًا من الاختيار وتبقى على الهاتف.
+t-530557ad = { $n } لم تعد جزءًا من الاختيار وتبقى على الهاتف.
 
 # pt: Última sincronização: {novo}
 # tr: آخر مزامنة: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = سيسجّل الدخول تلقائيًا عند الفتح
 # tr: لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 t-dcf833a7 = لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: مجموعة الكمبيوتر تغيّرت؛ ابدأ القائمة من جديد
+t-8312cb6c = مجموعة الكمبيوتر تغيّرت؛ ابدأ القائمة من جديد
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: الاختيار تغيّر على الكمبيوتر؛ راجعه مرة أخرى
+t-f040ef51 = الاختيار تغيّر على الكمبيوتر؛ راجعه مرة أخرى
+
 # pt: a esteira está desligada no PC
 # tr: خط المعالجة متوقف على الحاسوب
 t-fa25152b = خط المعالجة متوقف على الحاسوب
@@ -2812,9 +3188,17 @@ t-d8f6db27 = ليس من هنا
 # tr: الحاسوب بلا نافذة: لا شيء للتحكم فيه
 t-5cc3a975 = الحاسوب بلا نافذة: لا شيء للتحكم فيه
 
+# pt: o PC não achou a pasta de prontos
+# tr: لم يجد الكمبيوتر مجلد الجاهز
+t-fa89c988 = لم يجد الكمبيوتر مجلد الجاهز
+
 # pt: o PC não está conectado ao Soulseek
 # tr: الحاسوب غير متصل بـ Soulseek
 t-3691cb99 = الحاسوب غير متصل بـ Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: ما يخرج من الهاتف تغيّر؛ راجعه مرة أخرى
+t-780c9aff = ما يخرج من الهاتف تغيّر؛ راجعه مرة أخرى
 
 # pt: pedido não encontrado
 # tr: لم يُعثر على الطلب
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · حتى { $a0 }
 # tr:  · يزيل ما لم يُشغَّل منذ {a0} أشهر
 t-48bbdc74 = {""} · يزيل ما لم يُشغَّل منذ { $a0 } أشهر
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: تغيّر الاختيار على الهاتف أثناء التحرير. دمجت الاثنين: راجعه واحفظه مرة أخرى.
+t-098b65cd = تغيّر الاختيار على الهاتف أثناء التحرير. دمجت الاثنين: راجعه واحفظه مرة أخرى.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = تعذّر الحفظ: { $e }
 # tr: لم تعمل القناة: {e}
 t-4862fb5b = لم تعمل القناة: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: ما يغادر الجهاز تغيّر للتو. احفظ مرة أخرى للمراجعة.
+t-bd5ae6d1 = ما يغادر الجهاز تغيّر للتو. احفظ مرة أخرى للمراجعة.
+
 # pt: Para correr
 # tr: للجري
 t-bc4e0e38 = للجري
@@ -3080,13 +3472,33 @@ t-7e24d0ad = فنان
 # tr: فنانون
 t-71f4cd7a = فنانون
 
-# pt: as {a0} mais tocadas
-# tr: الـ{a0} الأكثر تشغيلًا
-t-0c0f81d1 = الـ{ $a0 } الأكثر تشغيلًا
+# pt: as curtidas
+# tr: الأغاني المعجَب بها
+t-0c7b3b08 = الأغاني المعجَب بها
+
+# pt: as {a0} músicas mais tocadas
+# tr: أكثر {a0} أغانٍ تشغيلًا
+t-abfc5e84 = أكثر { $a0 } أغانٍ تشغيلًا
+
+# pt: música
+# tr: أغنية
+t-f702a791 = أغنية
+
+# pt: músicas
+# tr: أغانٍ
+t-bb2e48c6 = أغانٍ
 
 # pt: o aparelho
 # tr: الجهاز
 t-ec723b58 = الجهاز
+
+# pt: os pedidos do celular
+# tr: الطلبات من الهاتف
+t-d7a2fd50 = الطلبات من الهاتف
+
+# pt: os {a0} álbuns mais tocados
+# tr: أكثر {a0} ألبومات تشغيلًا
+t-4271e4eb = أكثر { $a0 } ألبومات تشغيلًا
 
 # pt: playlist
 # tr: قائمة تشغيل
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = تنقّل
 # tr: 12 شهرًا
 t-e5e3db39 = 12 شهرًا
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 أشهر
 t-b76c42c1 = 3 أشهر
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 أشهر
 t-b98e4012 = 6 أشهر
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: الفنانون
@@ -5113,13 +5505,13 @@ t-03e9deba = الفنانون
 # tr: الفنانون أولًا
 t-ae3f303f = الفنانون أولًا
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: الأكثر تشغيلًا (وألبوماتهم)
-t-eeb4adf0 = الأكثر تشغيلًا (وألبوماتهم)
-
 # pt: Ainda não conectou
 # tr: لم يتصل بعد
 t-d0f67a4b = لم يتصل بعد
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: الخيارات تُجمع، ويمكنك تغييرها من الهاتف أيضًا. مع حد، تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
+t-ceb700c2 = الخيارات تُجمع، ويمكنك تغييرها من الهاتف أيضًا. مع حد، تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
 
 # pt: Cancelar
 # tr: إلغاء
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = إلغاء
 # pt: Conectado agora · {c}
 # tr: متصل الآن · {c}
 t-c2955ec1 = متصل الآن · { $c }
+
+# pt: Conferindo…
+# tr: جارٍ الفحص…
+t-cfc236ce = جارٍ الفحص…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: تأكد من أن الاسم هو اسم جهازك قبل السماح. عند السماح، يمكنه طلب الألبومات والتحكم في المشغّل واستلام الموسيقى؛ ويمكنك سحب كل إذن لاحقًا.
@@ -5141,6 +5537,10 @@ t-d91b964d = التحكم في المشغّل
 # tr: نسخ الرابط
 t-596718e9 = نسخ الرابط
 
+# pt: Curtidas
+# tr: الإعجابات
+t-ab5d87da = الإعجابات
+
 # pt: Desligada
 # tr: متوقفة
 t-f16429f7 = متوقفة
@@ -5148,6 +5548,10 @@ t-f16429f7 = متوقفة
 # pt: Desligado
 # tr: متوقف
 t-e7641a39 = متوقف
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: جاءت من هذا الكمبيوتر وليست في الاختيار الجديد. تبقى على الكمبيوتر وتعود إلى الجهاز إن اخترتها من جديد. ما كان على الجهاز من قبل لا يُمسّ.
+t-b127e102 = جاءت من هذا الكمبيوتر وليست في الاختيار الجديد. تبقى على الكمبيوتر وتعود إلى الجهاز إن اخترتها من جديد. ما كان على الجهاز من قبل لا يُمسّ.
 
 # pt: Esquecer
 # tr: نسيان
@@ -5181,6 +5585,18 @@ t-465a42da = تشغيل القناة
 # tr: تغيير
 t-a2b99f7e = تغيير
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: أغانٍ من قوائم التشغيل
+t-98066a0d = أغانٍ من قوائم التشغيل
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: الأغاني الأكثر تشغيلًا
+t-8485b9db = الأغاني الأكثر تشغيلًا
+
+# pt: MÚSICAS UMA A UMA
+# tr: الأغاني واحدة واحدة
+t-32312bc5 = الأغاني واحدة واحدة
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: لم يُختر شيء: لن يُرسل شيء جديد إلى الجهاز (ما هو موجود يبقى).
 t-cbb18a0a = لم يُختر شيء: لن يُرسل شيء جديد إلى الجهاز (ما هو موجود يبقى).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = ما يُرسل
 # pt: O canal dos aparelhos está desligado
 # tr: قناة الأجهزة متوقفة
 t-04ee9f7e = قناة الأجهزة متوقفة
+
+# pt: O que foi pedido pelo celular
+# tr: ما طُلب من الهاتف
+t-f54694c2 = ما طُلب من الهاتف
 
 # pt: O que vai para {nome}
 # tr: ما يُرسل إلى {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = إلغاء الإذن
 # tr: بدون إذن استلام الموسيقى: لا يُرسل شيء إلى هذا الجهاز.
 t-5cfbd926 = بدون إذن استلام الموسيقى: لا يُرسل شيء إلى هذا الجهاز.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: ألبومات كاملة دائمًا. مع وجود حد، يُرسل أولًا ما اخترته يدويًا، ثم الأكثر تشغيلًا، ثم الباقي.
-t-1fc29a33 = ألبومات كاملة دائمًا. مع وجود حد، يُرسل أولًا ما اخترته يدويًا، ثم الأكثر تشغيلًا، ثم الباقي.
+# pt: TAMBÉM
+# tr: أيضًا
+t-661e7f88 = أيضًا
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: يزيل من الجهاز ما جاء عبر «الكل» ولم يُشغَّل هناك خلال تلك المدة. ما اخترته يدويًا يبقى.
 t-1b498dec = يزيل من الجهاز ما جاء عبر «الكل» ولم يُشغَّل هناك خلال تلك المدة. ما اخترته يدويًا يبقى.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: كل ما في مجلد الجاهزة (opus وm3u)، كما كان يفعل Syncthing.
-t-3c690ba7 = كل ما في مجلد الجاهزة (opus وm3u)، كما كان يفعل Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: أزل {a0} واحفظ
+t-7e8f29b6 = أزل { $a0 } واحفظ
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: كل ما في مجلد الجاهز. ما هو محدد أدناه يدخل أولًا فقط عند وجود حد للمساحة.
+t-cf13456a = كل ما في مجلد الجاهز. ما هو محدد أدناه يدخل أولًا فقط عند وجود حد للمساحة.
 
 # pt: Visto {a0}
 # tr: شوهد {a0}
 t-9baf927f = شوهد { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: ستخرج من {nome}: {a0}
+t-dbc39e1c = ستخرج من { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: تم السماح للجهاز
@@ -5309,6 +5737,10 @@ t-3e2546dd = متصل
 # tr: متصلون
 t-82ae43ea = متصلون
 
+# pt: e mais {a0}
+# tr: و{a0} أخرى
+t-7abbef95 = و{ $a0 } أخرى
+
 # pt: vale mais {a0} min
 # tr: صالح لـ{a0} دقيقة أخرى
 t-ca2d0456 = صالح لـ{ $a0 } دقيقة أخرى
@@ -5316,6 +5748,10 @@ t-ca2d0456 = صالح لـ{ $a0 } دقيقة أخرى
 # pt: vale menos de 1 min
 # tr: صالح لأقل من دقيقة
 t-ee96b5b3 = صالح لأقل من دقيقة
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} من {a1} على الجهاز
+t-929615f6 = { $a0 } من { $a1 } على الجهاز
 
 # pt: {a0} não couberam no limite
 # tr: {a0} لم تتسع في الحد
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } خرجت بالتنظيف
 # tr: {pendentes} في انتظارك
 t-32bbccef = { $pendentes } في انتظارك
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ألبومات قوائم التشغيل
-t-58590746 = ألبومات قوائم التشغيل
+# pt: ÁLBUNS
+# tr: الألبومات
+t-f59852e1 = الألبومات
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ألبومات كاملة من قوائم التشغيل
+t-a766c725 = ألبومات كاملة من قوائم التشغيل
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: الألبومات الأكثر تشغيلًا
+t-93f8807c = الألبومات الأكثر تشغيلًا
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: الأغاني المكررة لا تدخل مرتين
@@ -6192,10 +6636,6 @@ t-03cd6f83 = كيف يعرض الجهاز هذا الكمبيوتر · { $nome }
 # pt: Completar metadados
 # tr: استكمال البيانات الوصفية
 t-efb46554 = استكمال البيانات الوصفية
-
-# pt: Conferindo…
-# tr: جارٍ الفحص…
-t-cfc236ce = جارٍ الفحص…
 
 # pt: Conferir
 # tr: فحص

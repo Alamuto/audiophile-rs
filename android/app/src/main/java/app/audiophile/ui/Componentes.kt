@@ -120,7 +120,7 @@ fun Chip(texto: String, ativo: Boolean, acao: () -> Unit) {
     Box(
         Modifier.height(32.dp)
             .clip(RoundedCornerShape(Tokens.raioPill))
-            .background(if (ativo) acento else cores.surfaceOverlay)
+            .background(if (ativo) acento else cores.peca)
             .toque(0.94f) {
                 view.tato(Tato.Tique)
                 acao()

@@ -17,9 +17,11 @@ use core_pipeline::pedidos::Pedido;
 use serde_json::{Value, json};
 use sync::aparelhos::Aparelho;
 use sync::protocolo::{AcaoBiblioteca, ErroRemoto, Operacao, TipoBusca, VERSAO, codigos};
+use sync::selecao::Selecao;
 use sync::servidor::{Aviso, ConfigServidor, Hub, Servidor};
 use tracing::{info, warn};
 
+use crate::escolha::NaoGravou;
 use crate::esteira::{AcaoRemota, Busca, Comando};
 use crate::{Motor, Res};
 
@@ -107,6 +109,7 @@ impl Motor {
             m: self.clone(),
             buscas: Default::default(),
             servidos: Default::default(),
+            catalogo: Default::default(),
         });
         let servidor = rt.block_on(Servidor::iniciar(cfg, hub)).map_err(crate::Erro::Arquivo)?;
         servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
@@ -214,6 +217,11 @@ pub const BUSCAS_POR_HORA: usize = 120;
 /// O que um aparelho pode pedir: hash → (arquivo, tamanho).
 type Servidos = std::collections::HashMap<String, (PathBuf, u64)>;
 
+fn ler_escolha(v: Value) -> Result<Selecao, ErroRemoto> {
+    let s: Selecao = serde_json::from_value(v).map_err(|e| erro(codigos::PEDIDO_INVALIDO, format!("escolha: {e}")))?;
+    s.validar().map_err(|e| erro(codigos::PEDIDO_INVALIDO, e))
+}
+
 /// O motor visto pelos aparelhos.
 struct HubMotor {
     m: Motor,
@@ -221,10 +229,21 @@ struct HubMotor {
     buscas: std::sync::Mutex<std::collections::HashMap<String, std::collections::VecDeque<std::time::Instant>>>,
     /// Do último manifesto de cada aparelho: hash → (arquivo, tamanho). Só isto pode ser pedido.
     servidos: std::sync::Mutex<std::collections::HashMap<String, Servidos>>,
+    /// O último catálogo montado: as páginas seguintes saem dele, para não misturar duas listas.
+    catalogo: std::sync::Mutex<Option<Arc<crate::escolha::Catalogo>>>,
 }
 
 fn erro(codigo: &str, msg: impl Into<String>) -> ErroRemoto {
     ErroRemoto::novo(codigo, msg)
+}
+
+/// Por que não há o que escolher: quase sempre, a pasta de prontos que não existe (ou o disco desligado).
+fn sem_catalogo(m: &Motor, e: &crate::Erro) -> ErroRemoto {
+    if m.config().esteira.prontos.is_dir() {
+        interno(e)
+    } else {
+        erro(codigos::INDISPONIVEL, "o PC não achou a pasta de prontos")
+    }
 }
 
 fn interno(e: impl std::fmt::Display) -> ErroRemoto {
@@ -766,13 +785,62 @@ impl Hub for HubMotor {
                 m.avisar(Event::DevicesChanged);
                 Ok(json!({"ok": true, "files": n, "moved": movidos}))
             }
-            Operacao::Selecao { selecao } => {
-                let s: sync::selecao::Selecao = serde_json::from_value(selecao)
-                    .map_err(|e| erro(codigos::PEDIDO_INVALIDO, format!("escolha: {e}")))?;
-                let s = s.validar().map_err(|e| erro(codigos::PEDIDO_INVALIDO, e))?;
-                let s = m.aparelho_escolher(&a.id, s).map_err(interno)?;
-                Ok(json!({"selecao": s.para_json()}))
+            Operacao::Selecao { selecao, base, sair } => {
+                let s = ler_escolha(selecao)?;
+                let base = base.map(ler_escolha).transpose()?;
+                let s = m
+                    .aparelho_escolher_de(&a.id, s, base.as_ref(), sair)
+                    .map_err(|e| match e {
+                        NaoGravou::Mudou(_) => erro(codigos::CONFLITO, "a escolha mudou no PC; confira de novo"),
+                        NaoGravou::SaiMais(_) => erro(codigos::CONFLITO, "o que sai do celular mudou; confira de novo"),
+                        NaoGravou::Erro(e) => interno(e),
+                    })?;
+                Ok(json!({"selecao": s.para_json(), "escolha": s.impressao()}))
             }
+            Operacao::PreviaSelecao { selecao, base } => {
+                let minha = ler_escolha(selecao)?;
+                let atual = Selecao::de(&a.selecao);
+                // a do PC mudou desde que o celular a leu: junta as duas, e a pessoa confere o resultado
+                let base = base.map(ler_escolha).transpose()?.unwrap_or_else(|| atual.clone());
+                let juntou = base != atual;
+                let s = if juntou {
+                    Selecao::juntar(&base, &minha, &atual)
+                } else {
+                    minha
+                };
+                let p = m.previa_da_escolha(a, &s).map_err(|e| sem_catalogo(m, &e))?;
+                let mut v = serde_json::to_value(&p).map_err(interno)?;
+                v["selecao"] = s.para_json();
+                v["base"] = atual.para_json();
+                v["escolha"] = json!(s.impressao());
+                v["juntou"] = json!(juntou);
+                Ok(v)
+            }
+            Operacao::Catalogo { versao, desde } => {
+                if desde > 0 {
+                    let g = self.catalogo.lock().unwrap().clone();
+                    return match g.filter(|c| c.versao == versao) {
+                        Some(c) => Ok(c.pagina(desde)),
+                        None => Err(erro(codigos::CONFLITO, "a coleção do PC mudou; recomece a lista")),
+                    };
+                }
+                let c = Arc::new(m.catalogo_dos_prontos().map_err(|e| sem_catalogo(m, &e))?);
+                let mut v = if c.versao == versao {
+                    json!({"versao": c.versao, "igual": true})
+                } else {
+                    let mut v = c.pagina(0);
+                    v["playlists"] = json!(c.playlists);
+                    v["total_musicas"] = json!(c.musicas());
+                    v["fora"] = json!(c.fora);
+                    v
+                };
+                for (k, x) in m.catalogo_vivo(a, &c).as_object().into_iter().flatten() {
+                    v[k] = x.clone();
+                }
+                *self.catalogo.lock().unwrap() = Some(c);
+                Ok(v)
+            }
+            Operacao::Capas { hashes } => Ok(m.capas_do_catalogo(&hashes)),
             // tratadas pelo servidor
             Operacao::Saude
             | Operacao::Parear { .. }

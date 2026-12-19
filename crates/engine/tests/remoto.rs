@@ -337,6 +337,8 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         let r = ap
             .chamar(Operacao::Selecao {
                 selecao: json!({"tudo": false, "artistas": ["portishead", "portishead"]}),
+                base: None,
+                sair: None,
             })
             .await
             .unwrap();
@@ -349,6 +351,8 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         let e = ap
             .chamar(Operacao::Selecao {
                 selecao: json!({"limpeza_meses": 999}),
+                base: None,
+                sair: None,
             })
             .await
             .unwrap_err();
@@ -357,6 +361,8 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         // só a mais tocada: a do PC (Mezzanine, 5 vezes)
         ap.chamar(Operacao::Selecao {
             selecao: json!({"tudo": false, "mais_tocadas": 1}),
+            base: None,
+            sair: None,
         })
         .await
         .unwrap();
@@ -445,6 +451,304 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
                 .unwrap()
                 .is_empty()
         );
+        ap.fechar().await;
+    });
+    m.remoto_desligar();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// O celular escolhe música por música: catálogo, prévia, álbum parcial, remoção confirmada, conflito com o PC,
+/// escolha vazia e o pedido que só vai em parte.
+#[test]
+fn celular_escolhe_musicas_uma_a_uma() {
+    use core_pipeline::estados::Estado;
+    use core_pipeline::pedidos::{Mudar, Novo, Pedidos};
+    use engine::escolha::NaoGravou;
+    use sync::recepcao::{self, Progresso};
+    use sync::selecao::Selecao;
+
+    let dir = base("musicas");
+    let (colecao, prontos) = (dir.join("flacs"), dir.join("prontos"));
+    let albuns: [(&str, &str, &[&str]); 2] = [
+        ("Massive Attack", "Mezzanine", &["Angel", "Risingson", "Teardrop"]),
+        ("Portishead", "Dummy", &["Mysterons", "Sour Times"]),
+    ];
+    let m = Motor::abrir(Locais::em(&dir.join("dados"))).unwrap();
+    m.mudar_config(|c| {
+        c.rede.ligada = true;
+        c.esteira.colecao = colecao.clone();
+        c.esteira.prontos = prontos.clone();
+    })
+    .unwrap();
+    let mut faixas = Vec::new();
+    for (art, alb, tits) in albuns {
+        for (i, t) in tits.iter().enumerate() {
+            let nome = format!("{:02} {t}", i + 1);
+            let flac = colecao.join(art).join(alb).join(format!("{nome}.flac"));
+            escrever_velho(&flac, b"flac");
+            let opus = prontos.join(art).join(alb).join(format!("{nome}.opus"));
+            escrever_velho(&opus, t.repeat(500).as_bytes());
+            faixas.push(core_store::Faixa {
+                caminho: flac.to_string_lossy().into_owned(),
+                nome_arquivo: format!("{nome}.flac"),
+                titulo: (*t).into(),
+                artistas: format!(";{art};"),
+                artistas_album: format!(";{art};"),
+                album: alb.into(),
+                chave_album: format!("{art}|{alb}"),
+                chave_album2: alb.into(),
+                chave_album3: alb.into(),
+                leitura_ok: true,
+                ..Default::default()
+            });
+        }
+    }
+    // uma música da coleção que ainda não foi convertida
+    faixas.push(core_store::Faixa {
+        caminho: colecao.join("Outro/Disco/01 X.flac").to_string_lossy().into_owned(),
+        nome_arquivo: "01 X.flac".into(),
+        titulo: "X".into(),
+        artistas: ";Outro;".into(),
+        album: "Disco".into(),
+        chave_album: "Outro|Disco".into(),
+        chave_album2: "Disco".into(),
+        chave_album3: "Disco".into(),
+        leitura_ok: true,
+        ..Default::default()
+    });
+    let mezz = "Massive Attack/Mezzanine";
+    escrever_velho(&prontos.join(mezz).join("cover.jpg"), b"capa");
+    escrever_velho(&prontos.join(mezz).join("03 Teardrop.lrc"), b"letra");
+    escrever_velho(
+        &prontos.join("Playlists/Estrada.m3u8"),
+        b"#EXTM3U\n../Portishead/Dummy/02 Sour Times.opus\n",
+    );
+    m.com_banco(|b| {
+        let id = b.adicionar_pasta(&colecao.to_string_lossy())?;
+        b.gravar_faixas(id, &faixas)?;
+        b.contar_reproducao(&faixas[2].caminho, 1_000)?; // Teardrop
+        b.definir_amada(&[faixas[3].caminho.clone()], true)?; // Mysterons
+        Ok(())
+    })
+    .unwrap();
+    // um pedido do Mezzanine, feito pelo celular e já convertido
+    let pedido = {
+        let mut ps = Pedidos::new(core_store::Banco::abrir(&m.locais().banco()).unwrap());
+        let pasta = prontos.join(mezz);
+        let mut n = Novo::pasta("celular", "Mezzanine", &pasta);
+        n.estado = Estado::Pronto;
+        let p = ps.criar(&n).unwrap();
+        let saidas = ["01 Angel", "02 Risingson", "03 Teardrop"]
+            .iter()
+            .map(|n| PathBuf::from(format!("{mezz}/{n}.opus")))
+            .collect();
+        ps.alterar(
+            &p.id,
+            &Mudar {
+                saidas: Some(saidas),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        p.id
+    };
+    let estado = |m: &Motor| {
+        m.pedidos(10)
+            .unwrap()
+            .into_iter()
+            .find(|p| p.id == pedido)
+            .unwrap()
+            .estado
+    };
+
+    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    let pc = m.remoto().unwrap().servidor().endereco();
+    let celular = dir.join("celular");
+    let tem = |rel: &str| celular.join(rel).is_file();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+            .await
+            .unwrap();
+        ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular")
+            .await
+            .unwrap();
+        m.remoto().unwrap().servidor().permitir(&ap.id());
+        let id = ap.id();
+        macro_rules! rodada {
+            () => {
+                recepcao::sincronizar(&ap, &celular, false, &mut |_: &Progresso| {})
+                    .await
+                    .unwrap()
+            };
+        }
+        macro_rules! previa {
+            ($s:expr, $b:expr) => {
+                ap.chamar(Operacao::PreviaSelecao {
+                    selecao: $s,
+                    base: Some($b),
+                })
+                .await
+                .unwrap()
+            };
+        }
+
+        // o PC diz que sabe da escolha; o celular antigo ignora, o novo não tenta num PC antigo
+        let eu = ap.chamar(Operacao::Eu).await.unwrap();
+        assert_eq!(eu["recursos"], json!(["escolha"]));
+        let tudo = eu["selecao"].clone();
+
+        // só uma música, antes da primeira rodada: o álbum vai em parte e o pedido chega a "No celular"
+        let so = json!({"tudo": false, "musicas": ["Massive Attack/Mezzanine/03 Teardrop.opus"]});
+        let p = previa!(so.clone(), tudo.clone());
+        assert_eq!((p["musicas"].as_u64(), p["albuns"].as_u64()), (Some(1), Some(1)));
+        assert_eq!(
+            (p["baixar_musicas"].as_u64(), p["sair_arquivos"].as_u64()),
+            (Some(1), Some(0))
+        );
+        assert_eq!(
+            ap.chamar(Operacao::Eu).await.unwrap()["selecao"]["tudo"],
+            true,
+            "a prévia não grava"
+        );
+        let r = ap
+            .chamar(Operacao::Selecao {
+                selecao: p["selecao"].clone(),
+                base: Some(p["base"].clone()),
+                sair: Some(0),
+            })
+            .await
+            .unwrap();
+        assert_eq!(r["escolha"], p["escolha"]);
+        let rel = rodada!();
+        assert_eq!(
+            (rel.baixados, rel.erros.len()),
+            (4, 0),
+            "música, letra, capa e a playlist: {rel:?}"
+        );
+        assert!(tem(&format!("{mezz}/03 Teardrop.opus")) && tem(&format!("{mezz}/cover.jpg")));
+        assert!(!tem(&format!("{mezz}/01 Angel.opus")) && !tem("Portishead/Dummy/01 Mysterons.opus"));
+        assert_eq!(
+            estado(&m),
+            Estado::NoCelular,
+            "o que o celular escolheu do pedido chegou"
+        );
+        let a = m.aparelhos_lista().remove(0);
+        let and = m.andamento(&a);
+        assert_eq!((and.musicas, and.musicas_no_aparelho, and.parciais), (1, 1, 1));
+        assert_eq!((and.escolhidos, and.no_aparelho), (1, 1));
+
+        // o catálogo: nomes da biblioteca, versão, as mais tocadas e as curtidas; o que falta converter é contado
+        let pede = |versao: &str, desde| Operacao::Catalogo {
+            versao: versao.into(),
+            desde,
+        };
+        let c = ap.chamar(pede("", 0)).await.unwrap();
+        assert_eq!(c["albuns"].as_array().unwrap().len(), 2);
+        assert_eq!(c["albuns"][0]["m"][2]["t"], "Teardrop");
+        assert_eq!((c["total_musicas"].as_u64(), c["fora"].as_u64()), (Some(5), Some(1)));
+        assert_eq!((&c["mais"], &c["curtidas"]), (&json!([2]), &json!([3])));
+        assert_eq!(c["playlists"], json!([{"nome": "Estrada", "musicas": 1}]));
+        assert!(c["proximo"].is_null());
+        let v = c["versao"].as_str().unwrap().to_owned();
+        let c2 = ap.chamar(pede(&v, 0)).await.unwrap();
+        assert_eq!((&c2["igual"], c2["albuns"].is_null()), (&json!(true), true));
+        assert_eq!(
+            codigo(ap.chamar(pede("velha", 1)).await),
+            codigos::CONFLITO,
+            "página de uma lista que mudou"
+        );
+
+        // juntar as opções por música: a mais tocada, as curtidas e a playlist
+        let antes = ap.chamar(Operacao::Eu).await.unwrap()["selecao"].clone();
+        let p = previa!(
+            json!({"tudo": false, "mais_musicas": 1, "curtidas": true, "playlists_musicas": ["estrada"]}),
+            antes.clone()
+        );
+        assert_eq!((p["musicas"].as_u64(), p["sair_arquivos"].as_u64()), (Some(3), Some(0)));
+
+        // enquanto isso o PC edita: a gravação do celular é recusada, e a prévia junta as duas
+        let base: Selecao = Selecao::de(&antes);
+        let mut do_pc = base.clone();
+        do_pc.artistas.push("Portishead".into());
+        m.aparelho_escolher_de(&id, do_pc, Some(&base), None).unwrap();
+        let e = ap
+            .chamar(Operacao::Selecao {
+                selecao: p["selecao"].clone(),
+                base: Some(p["base"].clone()),
+                sair: Some(0),
+            })
+            .await
+            .unwrap_err();
+        assert_eq!(e.codigo, codigos::CONFLITO);
+        let p = previa!(p["selecao"].clone(), antes.clone());
+        assert_eq!(p["juntou"], true);
+        assert_eq!(p["selecao"]["artistas"], json!(["Portishead"]));
+        assert_eq!(p["selecao"]["curtidas"], true);
+        // e o PC com uma escolha velha também é recusado
+        assert!(matches!(
+            m.aparelho_escolher_de(&id, base.clone(), Some(&base), None),
+            Err(NaoGravou::Mudou(_))
+        ));
+
+        // trocar a música: a prévia diz o que sai, e gravar sem confirmar tudo é recusado
+        let atual = ap.chamar(Operacao::Eu).await.unwrap()["selecao"].clone();
+        let p = previa!(
+            json!({"tudo": false, "musicas": ["Portishead/Dummy/01 Mysterons.opus"]}),
+            atual.clone()
+        );
+        assert_eq!(
+            (p["sair_musicas"].as_u64(), p["sair_arquivos"].as_u64()),
+            (Some(1), Some(3))
+        );
+        assert_eq!(p["sair"][0], json!({"titulo": "Teardrop", "album": "Mezzanine"}));
+        let gravar = |sair| Operacao::Selecao {
+            selecao: p["selecao"].clone(),
+            base: Some(p["base"].clone()),
+            sair: Some(sair),
+        };
+        assert_eq!(codigo(ap.chamar(gravar(1)).await), codigos::CONFLITO);
+        ap.chamar(gravar(3)).await.unwrap();
+        // uma música que já era do aparelho, na mesma pasta, fica
+        escrever_velho(&celular.join(mezz).join("minha.mp3"), b"minha");
+        let rel = rodada!();
+        assert_eq!((rel.baixados, rel.removidos), (1, 3), "{rel:?}");
+        assert!(tem("Portishead/Dummy/01 Mysterons.opus") && !tem(&format!("{mezz}/03 Teardrop.opus")));
+        assert!(tem(&format!("{mezz}/minha.mp3")));
+
+        // escolha vazia: a prévia avisa, e o que já está no celular fica
+        let atual = ap.chamar(Operacao::Eu).await.unwrap()["selecao"].clone();
+        let p = previa!(json!({"tudo": false}), atual.clone());
+        assert_eq!(
+            (&p["fica_como_esta"], p["sair_arquivos"].as_u64()),
+            (&json!(true), Some(0))
+        );
+        ap.chamar(Operacao::Selecao {
+            selecao: json!({"tudo": false}),
+            base: Some(atual),
+            sair: Some(0),
+        })
+        .await
+        .unwrap();
+        let rel = rodada!();
+        assert_eq!((rel.baixados, rel.removidos, rel.retidos), (0, 0, 0));
+        assert!(tem("Portishead/Dummy/01 Mysterons.opus"));
+
+        // de volta a tudo: só vem o que falta
+        m.aparelho_escolher(&id, Selecao::default()).unwrap();
+        let rel = rodada!();
+        assert_eq!(rel.baixados, 6, "{rel:?}");
+        assert_eq!(m.andamento(&m.aparelhos_lista()[0]).parciais, 0);
+
+        // "o que pedi pelo celular" leva o pedido, e só ele
+        let s = Selecao {
+            tudo: false,
+            pedidos: true,
+            ..Default::default()
+        };
+        let a = m.aparelhos_lista().remove(0);
+        let p = m.previa_da_escolha(&a, &s).unwrap();
+        assert_eq!((p.musicas, p.albuns, p.sair_musicas), (3, 1, 2));
         ap.fechar().await;
     });
     m.remoto_desligar();

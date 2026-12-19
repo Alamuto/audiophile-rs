@@ -32,6 +32,14 @@ t-0df84d4a = 릴리스에 SHA-256이 없습니다
 # tr: 연결 없음
 t-c3c74428 = 연결 없음
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: PC의 컬렉션이 지금 바뀌고 있어요. 잠시 후 다시 시도해 주세요.
+t-a4b09184 = PC의 컬렉션이 지금 바뀌고 있어요. 잠시 후 다시 시도해 주세요.
+
+# pt: O PC não respondeu
+# tr: PC가 응답하지 않았어요
+t-6609c6df = PC가 응답하지 않았어요
+
 # pt: Não deu: {message}
 # tr: 실패했어요: {message}
 t-bc1a1d3f = 실패했어요: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = 페어링된 PC 없음
 # pt: Não deu para parear
 # tr: 페어링하지 못했어요
 t-48d330c9 = 페어링하지 못했어요
-
-# pt: O PC não respondeu
-# tr: PC가 응답하지 않았어요
-t-6609c6df = PC가 응답하지 않았어요
 
 # pt: O PC tirou o acesso
 # tr: PC가 접근 권한을 해제했어요
@@ -1460,6 +1464,362 @@ t-e013fe96 = 내 대기열
 # tr: 동기화됨 · {origem}
 t-b7fb14c6 = 동기화됨 · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: PC에서도 선택이 바뀌었어요. 두 가지를 합쳤어요. 적용하기 전에 확인해 주세요.
+t-8d071858 = PC에서도 선택이 바뀌었어요. 두 가지를 합쳤어요. 적용하기 전에 확인해 주세요.
+
+# pt: A lista do PC ainda não veio
+# tr: PC 목록이 아직 도착하지 않았어요
+t-0e272078 = PC 목록이 아직 도착하지 않았어요
+
+# pt: A lista do PC não veio: {motivo}
+# tr: PC 목록이 도착하지 않았어요: {motivo}
+t-7254f2ed = PC 목록이 도착하지 않았어요: { $motivo }
+
+# pt: Aplicando…
+# tr: 적용하는 중…
+t-709ad462 = 적용하는 중…
+
+# pt: Aplicar
+# tr: 적용
+t-9d5e19e3 = 적용
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: 그 사람의 곡과 이후에 추가되는 곡
+t-c044091b = 그 사람의 곡과 이후에 추가되는 곡
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: 옵션은 합산돼요: 어느 하나에라도 있는 것이 도착해요.
+t-ddec7abb = 옵션은 합산돼요: 어느 하나에라도 있는 것이 도착해요.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: 좋아요 누른 곡, PC 또는 여기서
+t-1009b6ed = 좋아요 누른 곡, PC 또는 여기서
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: PC에 준비된 곡 {n}개와 앞으로 도착할 곡
+t-7d22fc4b = PC에 준비된 곡 { $n }개와 앞으로 도착할 곡
+
+# pt: Buscar artista
+# tr: 아티스트 검색
+t-c50fec73 = 아티스트 검색
+
+# pt: Buscar música, artista ou álbum
+# tr: 곡, 아티스트 또는 앨범 검색
+t-84dff437 = 곡, 아티스트 또는 앨범 검색
+
+# pt: Buscar playlist
+# tr: 재생목록 검색
+t-70212db1 = 재생목록 검색
+
+# pt: Buscar álbum ou artista
+# tr: 앨범 또는 아티스트 검색
+t-0a8322d3 = 앨범 또는 아티스트 검색
+
+# pt: Busque e marque as que quiser
+# tr: 검색해서 원하는 항목에 체크하세요
+t-05df33b4 = 검색해서 원하는 항목에 체크하세요
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: ‘전체’를 켜고 용량 제한이 없으면 모두 도착해요. 아래 옵션은 제한을 설정했을 때만 적용돼요.
+t-fc492529 = ‘전체’를 켜고 용량 제한이 없으면 모두 도착해요. 아래 옵션은 제한을 설정했을 때만 적용돼요.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: ‘전체’를 켜면 아래 옵션은 지정한 용량에서 무엇이 먼저 들어가는지 보여줘요.
+t-53fc4456 = ‘전체’를 켜면 아래 옵션은 지정한 용량에서 무엇이 먼저 들어가는지 보여줘요.
+
+# pt: Conferir a escolha
+# tr: 선택 확인
+t-c32970f5 = 선택 확인
+
+# pt: Conferir e aplicar
+# tr: 확인하고 적용
+t-4726202c = 확인하고 적용
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: 철자를 확인하거나 필터를 바꾸세요.
+t-5f26ab61 = 철자를 확인하거나 필터를 바꾸세요.
+
+# pt: Descartar
+# tr: 버리기
+t-98568a5a = 버리기
+
+# pt: Desmarcar todos
+# tr: 모두 해제
+t-1a62c54c = 모두 해제
+
+# pt: Desmarcar {x}
+# tr: {x} 해제
+t-b4d3d0bb = { $x } 해제
+
+# pt: E o que entrar nele depois
+# tr: 그리고 나중에 그 안에 들어갈 것
+t-71c76592 = 그리고 나중에 그 안에 들어갈 것
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: 휴대폰이 PC를 처음 찾을 때 읽어요. 이후에는 저장되어 PC가 없어도 선택할 수 있어요.
+t-41cf2b0a = 휴대폰이 PC를 처음 찾을 때 읽어요. 이후에는 저장되어 PC가 없어도 선택할 수 있어요.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: 먼저 곡을 하나씩 들어가고, 그다음 직접 고른 나머지, 가장 많이 들은 곡, 마지막으로 남은 것이 들어가요.
+t-da36909c = 먼저 곡을 하나씩 들어가고, 그다음 직접 고른 나머지, 가장 많이 들은 곡, 마지막으로 남은 것이 들어가요.
+
+# pt: Escolha aplicada
+# tr: 선택을 적용했어요
+t-e7579347 = 선택을 적용했어요
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: 선택을 PC에 저장했어요. 도착하게 하려면 “PC에서 음악 받기”를 켜세요.
+t-c21a2a8d = 선택을 PC에 저장했어요. 도착하게 하려면 “PC에서 음악 받기”를 켜세요.
+
+# pt: Escolher as músicas
+# tr: 곡 선택
+t-6e23498f = 곡 선택
+
+# pt: Escolhidas que não estão mais no PC
+# tr: 선택했지만 PC에 더 이상 없는 곡
+t-cc3dbadb = 선택했지만 PC에 더 이상 없는 곡
+
+# pt: Esconder a lista
+# tr: 목록 숨기기
+t-26b23212 = 목록 숨기기
+
+# pt: Este álbum não está mais na lista do PC
+# tr: 이 앨범은 더 이상 PC 목록에 없어요
+t-7e17b9ad = 이 앨범은 더 이상 PC 목록에 없어요
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: {a}개가 부족해요. 용량 제한을 정하거나 더 적게 선택하세요.
+t-05dbc78f = { $a }개가 부족해요. 용량 제한을 정하거나 더 적게 선택하세요.
+
+# pt: Fazendo a conta no PC…
+# tr: PC에서 계산하는 중…
+t-4c60560c = PC에서 계산하는 중…
+
+# pt: Fora do limite de espaço
+# tr: 용량 제한을 넘었어요
+t-da58a5e7 = 용량 제한을 넘었어요
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: 여기에 저장했어요. 확인하고 적용하려면 PC가 필요해요.
+t-d489c8e7 = 여기에 저장했어요. 확인하고 적용하려면 PC가 필요해요.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: 아직 적용되지 않은 변경 사항이 있어요
+t-8d11bf78 = 아직 적용되지 않은 변경 사항이 있어요
+
+# pt: Inteiros
+# tr: 전체
+t-587f3090 = 전체
+
+# pt: Já vem com o artista
+# tr: 아티스트가 이미 포함돼요
+t-9f4926cb = 아티스트가 이미 포함돼요
+
+# pt: Já vem com o álbum
+# tr: 앨범이 이미 포함돼요
+t-51575583 = 앨범이 이미 포함돼요
+
+# pt: Lendo a lista do PC…
+# tr: PC 목록을 읽는 중…
+t-63d11491 = PC 목록을 읽는 중…
+
+# pt: Lendo a lista do PC… {n}
+# tr: PC 목록을 읽는 중… {n}
+t-4b12923d = PC 목록을 읽는 중… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: 앨범 전체 가져오기
+t-c715016e = 앨범 전체 가져오기
+
+# pt: Ligar agora
+# tr: 지금 켜기
+t-3b0dafbc = 지금 켜기
+
+# pt: Limite de espaço no celular
+# tr: 휴대폰 용량 제한
+t-47b7ba59 = 휴대폰 용량 제한
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: 정리 켜짐: PC에서 ‘전체’로 들어왔고 {n}개월 동안 재생하지 않은 것은 여기서 빠져요.
+t-318a6590 = 정리 켜짐: PC에서 ‘전체’로 들어왔고 { $n }개월 동안 재생하지 않은 것은 여기서 빠져요.
+
+# pt: Mais tocadas
+# tr: 많이 들은 곡
+t-cd4950e0 = 많이 들은 곡
+
+# pt: Marcados ({n})
+# tr: 체크됨 ({n})
+t-847b7e88 = 체크됨 ({ $n })
+
+# pt: Marcar todos
+# tr: 모두 체크
+t-1e1c83ae = 모두 체크
+
+# pt: Marcar {x}
+# tr: {x} 체크
+t-d0b1dffd = { $x } 체크
+
+# pt: Músicas mais tocadas
+# tr: 많이 들은 곡
+t-f9df7cbb = 많이 들은 곡
+
+# pt: Músicas uma a uma
+# tr: 곡 하나씩
+t-fa5e5065 = 곡 하나씩
+
+# pt: Nada escolhido
+# tr: 선택한 항목 없음
+t-76f4f7f7 = 선택한 항목 없음
+
+# pt: Nada marcado ainda
+# tr: 아직 체크한 항목 없음
+t-c8019c11 = 아직 체크한 항목 없음
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: 새로 도착하는 것은 없고, 휴대폰에 이미 있는 것은 그대로 남아요.
+t-483c1124 = 새로 도착하는 것은 없고, 휴대폰에 이미 있는 것은 그대로 남아요.
+
+# pt: Nada: já está tudo aqui
+# tr: 없음: 이미 모두 여기 있어요
+t-f8339cdb = 없음: 이미 모두 여기 있어요
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: PC와 이 휴대폰에서. 목록은 들은 곡에 따라 자동으로 바뀌어요.
+t-3945aecd = PC와 이 휴대폰에서. 목록은 들은 곡에 따라 자동으로 바뀌어요.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: PC에는 남고, 다시 선택하면 돌아와요. PC에서 온 것이 아니면 건드리지 않아요.
+t-1c550db8 = PC에는 남고, 다시 선택하면 돌아와요. PC에서 온 것이 아니면 건드리지 않아요.
+
+# pt: No celular, no fim
+# tr: 완료 후 휴대폰
+t-47af7d6b = 완료 후 휴대폰
+
+# pt: Não cabe no celular
+# tr: 휴대폰에 들어가지 않아요
+t-4fccb17e = 휴대폰에 들어가지 않아요
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: PC의 Audiophile은 아직 여기서 한 선택을 받을 수 없어요. PC의 프로그램을 업데이트하세요. 그 사이에도 PC의 ‘기기’에서 선택한 것은 계속 도착해요.
+t-523a3812 = PC의 Audiophile은 아직 여기서 한 선택을 받을 수 없어요. PC의 프로그램을 업데이트하세요. 그 사이에도 PC의 ‘기기’에서 선택한 것은 계속 도착해요.
+
+# pt: O que eu pedi daqui
+# tr: 여기서 요청한 것
+t-f6e81d3d = 여기서 요청한 것
+
+# pt: O que recebo do PC
+# tr: PC에서 받는 것
+t-b4a3fe99 = PC에서 받는 것
+
+# pt: O álbum inteiro
+# tr: 앨범 전체
+t-9185d8b6 = 앨범 전체
+
+# pt: O álbum vem inteiro.
+# tr: 앨범 전체가 도착해요.
+t-ae28ac9c = 앨범 전체가 도착해요.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: 이 휴대폰에서 만든 요청은 준비되는 대로 도착해요
+t-2d0f7b86 = 이 휴대폰에서 만든 요청은 준비되는 대로 도착해요
+
+# pt: Outro número
+# tr: 다른 숫자
+t-0c0aba1e = 다른 숫자
+
+# pt: Para baixar
+# tr: 다운로드할 것
+t-33619016 = 다운로드할 것
+
+# pt: Quantas músicas mais tocadas?
+# tr: 많이 들은 곡을 몇 곡 담을까요?
+t-dd2e1a95 = 많이 들은 곡을 몇 곡 담을까요?
+
+# pt: Quantos álbuns mais tocados?
+# tr: 많이 들은 앨범을 몇 장 담을까요?
+t-19cf9528 = 많이 들은 앨범을 몇 장 담을까요?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: 이 휴대폰에서는 PC에서 음악 받기가 꺼져 있어요.
+t-56ed624f = 이 휴대폰에서는 PC에서 음악 받기가 꺼져 있어요.
+
+# pt: Saem do celular
+# tr: 휴대폰에서 빠져요
+t-a8b698b6 = 휴대폰에서 빠져요
+
+# pt: Sai do celular
+# tr: 휴대폰에서 빠져요
+t-e5f888b3 = 휴대폰에서 빠져요
+
+# pt: Sem limite
+# tr: 제한 없음
+t-98fe173a = 제한 없음
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: 지금은 PC가 없어요. 바꾼 내용은 여기 저장되고, PC가 돌아오면 확인하고 적용하면 돼요.
+t-f298707b = 지금은 PC가 없어요. 바꾼 내용은 여기 저장되고, PC가 돌아오면 확인하고 적용하면 돼요.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: PC의 준비 폴더에 있는 것만 받을 수 있어요. 그쪽 라이브러리의 {n}개는 아직 폴더에 없어서 여기 나타나지 않아요.
+t-ef5defcf = PC의 준비 폴더에 있는 것만 받을 수 있어요. 그쪽 라이브러리의 { $n }개는 아직 폴더에 없어서 여기 나타나지 않아요.
+
+# pt: Tirar {n} e aplicar
+# tr: {n}개 빼고 적용
+t-dca8c588 = { $n }개 빼고 적용
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: PC에 준비된 모든 곡과 앞으로 도착할 곡
+t-8292acf6 = PC에 준비된 모든 곡과 앞으로 도착할 곡
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: 모든 앨범과 앞으로 도착할 앨범
+t-80afaa86 = 모든 앨범과 앞으로 도착할 앨범
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: ‘전체’ 줄을 눌러 체크하세요.
+t-3d0e194f = ‘전체’ 줄을 눌러 체크하세요.
+
+# pt: Tudo o que está pronto no PC
+# tr: PC에 준비된 모든 것
+t-12cba937 = PC에 준비된 모든 것
+
+# pt: Usar
+# tr: 사용
+t-e89bbd4e = 사용
+
+# pt: Ver as músicas de {x}
+# tr: {x}의 곡 보기
+t-4728dd2e = { $x }의 곡 보기
+
+# pt: Ver quais
+# tr: 어떤 것인지 보기
+t-9025b8e7 = 어떤 것인지 보기
+
+# pt: Volte e escolha outro.
+# tr: 돌아가서 다른 것을 고르세요.
+t-a2db786e = 돌아가서 다른 것을 고르세요.
+
+# pt: e mais {n}
+# tr: 외 {n}개
+t-c82df446 = 외 { $n }개
+
+# pt: {n} para baixar
+# tr: 다운로드 {n}개
+t-d220c912 = 다운로드 { $n }개
+
+# pt: {n} para escolher
+# tr: 선택 {n}개
+t-d96e794c = 선택 { $n }개
+
+# pt: {n} saem
+# tr: {n}개 빠짐
+t-ad1a4ddf = { $n }개 빠짐
+
+# pt: Álbuns mais tocados
+# tr: 많이 들은 앨범
+t-7453233c = 많이 들은 앨범
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: 무작위 코드예요. 두 보고서가 같은 곳에서 왔는지만 알 수 있고, 누구 것인지는 알 수 없어요. 눌러서 바꿀 수 있어요.
 t-5adb278c = 무작위 코드예요. 두 보고서가 같은 곳에서 왔는지만 알 수 있고, 누구 것인지는 알 수 없어요. 눌러서 바꿀 수 있어요.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC가 이 휴대폰의 접근 권한을 해제했어요. PC를 삭�
 # tr: 휴대폰이 더 이상 요청하거나 동기화하지 않아요. 이미 받은 음악은 그대로 남아요.
 t-40d983ac = 휴대폰이 더 이상 요청하거나 동기화하지 않아요. 이미 받은 음악은 그대로 남아요.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: PC에서 고른 앨범이 자동으로 도착해요
-t-b9f22cc2 = PC에서 고른 앨범이 자동으로 도착해요
+# pt: O que você escolher chega sozinho
+# tr: 고른 것은 자동으로 도착해요
+t-8065b58b = 고른 것은 자동으로 도착해요
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 또는 시스템 카메라로 QR 링크를 탭하세요. 앱이 열리면서 바로 페어링돼요.
@@ -1632,6 +1992,10 @@ t-05a79849 = Wi-Fi에서만
 # tr: 지금은 릴레이로만 연결됨(느림, 약 0.1 MB/s): 동기화는 직접 연결을 기다립니다. "지금 동기화"는 그래도 진행합니다.
 t-8e336fa9 = 지금은 릴레이로만 연결됨(느림, 약 0.1 MB/s): 동기화는 직접 연결을 기다립니다. "지금 동기화"는 그래도 진행합니다.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: PC에서 왔고 이제 선택에 없는 것만 빠져요. PC에서는 아무것도 바뀌지 않아요. 휴대폰에 원래 있던 것은 남아요.
+t-07765419 = PC에서 왔고 이제 선택에 없는 것만 빠져요. PC에서는 아무것도 바뀌지 않아요. 휴대폰에 원래 있던 것은 남아요.
+
 # pt: Só sem perdas
 # tr: 무손실만
 t-777900bc = 무손실만
@@ -1639,6 +2003,10 @@ t-777900bc = 무손실만
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: 잠시 후 자동으로 다시 시도합니다.
 t-c6c17d6d = 잠시 후 자동으로 다시 시도합니다.
+
+# pt: Tirar {n} do celular?
+# tr: 휴대폰에서 {n}개를 뺄까요?
+t-cfca2313 = 휴대폰에서 { $n }개를 뺄까요?
 
 # pt: Tocando no PC
 # tr: PC에서 재생 중
@@ -1651,10 +2019,6 @@ t-e1e4c340 = 새 파일
 # pt: arquivos novos
 # tr: 새 파일
 t-86dce790 = 새 파일
-
-# pt: e mais {n}
-# tr: 외 {n}개
-t-c82df446 = 외 { $n }개
 
 # pt: erro
 # tr: 오류
@@ -1687,6 +2051,10 @@ t-c2142074 = PC가 돌아오길 기다리는 요청 { $naFila }건
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: 대기열에 {naFila}건: {motivo}. 자동으로 다시 시도합니다.
 t-b9254fb1 = 대기열에 { $naFila }건: { $motivo }. 자동으로 다시 시도합니다.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n}개는 더 이상 선택에 포함되지 않아 휴대폰에 남아요.
+t-530557ad = { $n }개는 더 이상 선택에 포함되지 않아 휴대폰에 남아요.
 
 # pt: Última sincronização: {novo}
 # tr: 마지막 동기화: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = 이제 시작 시 자동으로 로그인돼요
 # tr: 설정된 계정이 없어요. Soulseek › 계정에서 로그인하세요
 t-dcf833a7 = 설정된 계정이 없어요. Soulseek › 계정에서 로그인하세요
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: PC의 컬렉션이 바뀌었어요; 목록을 처음부터 다시 시작하세요
+t-8312cb6c = PC의 컬렉션이 바뀌었어요; 목록을 처음부터 다시 시작하세요
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: PC에서 선택이 바뀌었어요; 다시 확인하세요
+t-f040ef51 = PC에서 선택이 바뀌었어요; 다시 확인하세요
+
 # pt: a esteira está desligada no PC
 # tr: PC에서 파이프라인이 꺼져 있습니다
 t-fa25152b = PC에서 파이프라인이 꺼져 있습니다
@@ -2812,9 +3188,17 @@ t-d8f6db27 = 이 방법으로는 안 됩니다
 # tr: PC에 창이 없습니다: 제어할 것이 없습니다
 t-5cc3a975 = PC에 창이 없습니다: 제어할 것이 없습니다
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC가 준비 폴더를 찾지 못했어요
+t-fa89c988 = PC가 준비 폴더를 찾지 못했어요
+
 # pt: o PC não está conectado ao Soulseek
 # tr: PC가 Soulseek에 연결되어 있지 않습니다
 t-3691cb99 = PC가 Soulseek에 연결되어 있지 않습니다
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: 휴대폰에서 빠지는 항목이 바뀌었어요; 다시 확인하세요
+t-780c9aff = 휴대폰에서 빠지는 항목이 바뀌었어요; 다시 확인하세요
 
 # pt: pedido não encontrado
 # tr: 요청을 찾을 수 없습니다
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · 최대 { $a0 }
 # tr:  · {a0}개월 동안 재생하지 않은 곡을 제거해요
 t-48bbdc74 = {""} · { $a0 }개월 동안 재생하지 않은 곡을 제거해요
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: 편집하는 동안 휴대폰에서 선택이 바뀌었어요. 두 가지를 합쳤어요. 다시 확인하고 저장하세요.
+t-098b65cd = 편집하는 동안 휴대폰에서 선택이 바뀌었어요. 두 가지를 합쳤어요. 다시 확인하고 저장하세요.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = 저장하지 못했어요: { $e }
 # tr: 채널을 켜지 못했어요: {e}
 t-4862fb5b = 채널을 켜지 못했어요: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: 기기에서 빠지는 항목이 방금 바뀌었어요. 확인하려면 다시 저장하세요.
+t-bd5ae6d1 = 기기에서 빠지는 항목이 방금 바뀌었어요. 확인하려면 다시 저장하세요.
+
 # pt: Para correr
 # tr: 러닝용
 t-bc4e0e38 = 러닝용
@@ -3080,13 +3472,33 @@ t-7e24d0ad = 아티스트
 # tr: 아티스트
 t-71f4cd7a = 아티스트
 
-# pt: as {a0} mais tocadas
-# tr: 가장 많이 재생한 {a0}곡
-t-0c0f81d1 = 가장 많이 재생한 { $a0 }곡
+# pt: as curtidas
+# tr: 좋아요 누른 곡
+t-0c7b3b08 = 좋아요 누른 곡
+
+# pt: as {a0} músicas mais tocadas
+# tr: 많이 들은 곡 {a0}개
+t-abfc5e84 = 많이 들은 곡 { $a0 }개
+
+# pt: música
+# tr: 곡
+t-f702a791 = 곡
+
+# pt: músicas
+# tr: 곡
+t-bb2e48c6 = 곡
 
 # pt: o aparelho
 # tr: 기기
 t-ec723b58 = 기기
+
+# pt: os pedidos do celular
+# tr: 휴대폰에서 온 요청
+t-d7a2fd50 = 휴대폰에서 온 요청
+
+# pt: os {a0} álbuns mais tocados
+# tr: 많이 들은 앨범 {a0}장
+t-4271e4eb = 많이 들은 앨범 { $a0 }장
 
 # pt: playlist
 # tr: 재생목록
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = 이동
 # tr: 12개월
 t-e5e3db39 = 12개월
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3개월
 t-b76c42c1 = 3개월
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6개월
 t-b98e4012 = 6개월
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: 아티스트
@@ -5113,13 +5505,13 @@ t-03e9deba = 아티스트
 # tr: 아티스트 우선
 t-ae3f303f = 아티스트 우선
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: 가장 많이 재생한 아티스트 (및 앨범)
-t-eeb4adf0 = 가장 많이 재생한 아티스트 (및 앨범)
-
 # pt: Ainda não conectou
 # tr: 아직 연결되지 않았어요
 t-d0f67a4b = 아직 연결되지 않았어요
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: 옵션은 합산되고 휴대폰에서도 바꿀 수 있어요. 제한이 있으면 곡 하나씩이 먼저 들어가고, 그다음 직접 고른 나머지, 많이 들은 곡, 마지막으로 남은 것이 들어가요.
+t-ceb700c2 = 옵션은 합산되고 휴대폰에서도 바꿀 수 있어요. 제한이 있으면 곡 하나씩이 먼저 들어가고, 그다음 직접 고른 나머지, 많이 들은 곡, 마지막으로 남은 것이 들어가요.
 
 # pt: Cancelar
 # tr: 취소
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = 취소
 # pt: Conectado agora · {c}
 # tr: 현재 연결됨 · {c}
 t-c2955ec1 = 현재 연결됨 · { $c }
+
+# pt: Conferindo…
+# tr: 확인 중…
+t-cfc236ce = 확인 중…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: 허용하기 전에 이름이 내 기기의 것인지 확인하세요. 허용하면 앨범을 요청하고, 플레이어를 제어하고, 음악을 받을 수 있어요. 각 권한은 나중에 해제할 수 있어요.
@@ -5141,6 +5537,10 @@ t-d91b964d = 플레이어 제어
 # tr: 링크 복사
 t-596718e9 = 링크 복사
 
+# pt: Curtidas
+# tr: 좋아요
+t-ab5d87da = 좋아요
+
 # pt: Desligada
 # tr: 꺼짐
 t-f16429f7 = 꺼짐
@@ -5148,6 +5548,10 @@ t-f16429f7 = 꺼짐
 # pt: Desligado
 # tr: 꺼짐
 t-e7641a39 = 꺼짐
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: 이 PC에서 왔고 새 선택에는 없어요. PC에 남고, 다시 선택하면 기기로 돌아와요. 기기에 원래 있던 것은 건드리지 않아요.
+t-b127e102 = 이 PC에서 왔고 새 선택에는 없어요. PC에 남고, 다시 선택하면 기기로 돌아와요. 기기에 원래 있던 것은 건드리지 않아요.
 
 # pt: Esquecer
 # tr: 삭제
@@ -5181,6 +5585,18 @@ t-465a42da = 채널 켜기
 # tr: 변경
 t-a2b99f7e = 변경
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: 재생목록의 곡
+t-98066a0d = 재생목록의 곡
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: 많이 들은 곡
+t-8485b9db = 많이 들은 곡
+
+# pt: MÚSICAS UMA A UMA
+# tr: 곡 하나씩
+t-32312bc5 = 곡 하나씩
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: 선택된 항목이 없어요. 기기로 새로 보내지는 항목은 없어요 (이미 있는 항목은 유지돼요).
 t-cbb18a0a = 선택된 항목이 없어요. 기기로 새로 보내지는 항목은 없어요 (이미 있는 항목은 유지돼요).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = 전송 항목
 # pt: O canal dos aparelhos está desligado
 # tr: 기기 채널이 꺼져 있어요
 t-04ee9f7e = 기기 채널이 꺼져 있어요
+
+# pt: O que foi pedido pelo celular
+# tr: 휴대폰에서 요청한 것
+t-f54694c2 = 휴대폰에서 요청한 것
 
 # pt: O que vai para {nome}
 # tr: {nome}(으)로 전송되는 항목
@@ -5269,21 +5689,29 @@ t-b42a4313 = 해제
 # tr: 음악 받기 권한이 없어요. 이 기기로는 아무것도 전송되지 않아요.
 t-5cfbd926 = 음악 받기 권한이 없어요. 이 기기로는 아무것도 전송되지 않아요.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: 항상 앨범 전체를 보내요. 제한이 있으면 직접 고른 항목이 먼저, 그다음 많이 재생한 항목, 그다음 나머지 순이에요.
-t-1fc29a33 = 항상 앨범 전체를 보내요. 제한이 있으면 직접 고른 항목이 먼저, 그다음 많이 재생한 항목, 그다음 나머지 순이에요.
+# pt: TAMBÉM
+# tr: 또한
+t-661e7f88 = 또한
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: “전체”로 받았지만 그 기간 동안 기기에서 재생되지 않은 항목을 기기에서 제거해요. 직접 고른 항목은 유지돼요.
 t-1b498dec = “전체”로 받았지만 그 기간 동안 기기에서 재생되지 않은 항목을 기기에서 제거해요. 직접 고른 항목은 유지돼요.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Syncthing이 하던 것처럼 완료 폴더(opus와 m3u)의 모든 항목을 보내요.
-t-3c690ba7 = Syncthing이 하던 것처럼 완료 폴더(opus와 m3u)의 모든 항목을 보내요.
+# pt: Tirar {a0} e salvar
+# tr: {a0}개 빼고 저장
+t-7e8f29b6 = { $a0 }개 빼고 저장
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: 준비 폴더의 모든 것. 아래에서 체크한 항목은 용량 제한이 있을 때만 먼저 들어가요.
+t-cf13456a = 준비 폴더의 모든 것. 아래에서 체크한 항목은 용량 제한이 있을 때만 먼저 들어가요.
 
 # pt: Visto {a0}
 # tr: 마지막 확인 {a0}
 t-9baf927f = 마지막 확인 { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: {nome}에서 빠질 항목: {a0}
+t-dbc39e1c = { $nome }에서 빠질 항목: { $a0 }
 
 # pt: aparelho permitido
 # tr: 기기 허용됨
@@ -5309,6 +5737,10 @@ t-3e2546dd = 연결됨
 # tr: 연결됨
 t-82ae43ea = 연결됨
 
+# pt: e mais {a0}
+# tr: 그리고 {a0}개 더
+t-7abbef95 = 그리고 { $a0 }개 더
+
 # pt: vale mais {a0} min
 # tr: {a0}분 더 유효
 t-ca2d0456 = { $a0 }분 더 유효
@@ -5316,6 +5748,10 @@ t-ca2d0456 = { $a0 }분 더 유효
 # pt: vale menos de 1 min
 # tr: 1분 미만 유효
 t-ee96b5b3 = 1분 미만 유효
+
+# pt: {a0} de {a1} no aparelho
+# tr: 기기에 {a1}개 중 {a0}개
+t-929615f6 = 기기에 { $a1 }개 중 { $a0 }개
 
 # pt: {a0} não couberam no limite
 # tr: {a0}은(는) 제한에 맞지 않았어요
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 }은(는) 정리로 제거됐어요
 # tr: {pendentes}건이 대기 중
 t-32bbccef = { $pendentes }건이 대기 중
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: 재생목록의 앨범
-t-58590746 = 재생목록의 앨범
+# pt: ÁLBUNS
+# tr: 앨범
+t-f59852e1 = 앨범
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: 재생목록의 앨범 전체
+t-a766c725 = 재생목록의 앨범 전체
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: 많이 들은 앨범
+t-93f8807c = 많이 들은 앨범
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: 중복된 곡은 두 번 들어가지 않아요
@@ -6192,10 +6636,6 @@ t-03cd6f83 = 기기에서 이 컴퓨터가 표시되는 방식 · { $nome }
 # pt: Completar metadados
 # tr: 메타데이터 완성
 t-efb46554 = 메타데이터 완성
-
-# pt: Conferindo…
-# tr: 확인 중…
-t-cfc236ce = 확인 중…
 
 # pt: Conferir
 # tr: 확인

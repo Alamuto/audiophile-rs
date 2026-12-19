@@ -22,13 +22,15 @@ struct PcFalso {
     entregues: Mutex<HashMap<String, String>>,
     /// Pastas sendo escritas (pedido convertendo).
     ocupadas: Mutex<Vec<PathBuf>>,
+    /// Só estas músicas (álbum parcial); vazio: tudo.
+    so: Mutex<Vec<String>>,
 }
 
 impl Hub for PcFalso {
     fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
         match op {
             Operacao::Manifesto => {
-                let (albuns, extras, adiados) = manifesto::listar(
+                let (mut albuns, extras, adiados) = manifesto::listar(
                     &self.prontos,
                     &Regras {
                         ocupadas: self.ocupadas.lock().unwrap().clone(),
@@ -36,6 +38,17 @@ impl Hub for PcFalso {
                     },
                     i64::MAX / 2,
                 );
+                let so = self.so.lock().unwrap().clone();
+                let no_pc: HashMap<String, usize> = albuns
+                    .iter()
+                    .map(|(p, v)| (p.clone(), v.iter().filter(|x| !x.rel.ends_with("jpg")).count()))
+                    .collect();
+                if !so.is_empty() {
+                    for (_, v) in &mut albuns {
+                        v.retain(|x| so.contains(&x.rel));
+                    }
+                    albuns.retain(|(_, v)| !v.is_empty());
+                }
                 let mut m = manifesto::montar(
                     albuns,
                     extras,
@@ -46,7 +59,13 @@ impl Hub for PcFalso {
                 // o PC de verdade lê artista e álbum das tags; aqui, da pasta "Artista/Álbum"
                 for al in &mut m.albuns {
                     if let Some((ar, nome)) = al.pasta.split_once('/') {
-                        al.chave = manifesto::chave_aproximada(ar, nome);
+                        let k = manifesto::chave_aproximada(ar, nome);
+                        if so.is_empty() {
+                            al.chave = k;
+                        } else {
+                            al.chave_parcial = k;
+                            al.musicas_no_pc = no_pc.get(&al.pasta).copied();
+                        }
                     }
                 }
                 *self.servidos.lock().unwrap() = m
@@ -120,6 +139,7 @@ async fn cena(nome: &str) -> Cena {
         recebidos: Default::default(),
         entregues: Default::default(),
         ocupadas: Default::default(),
+        so: Default::default(),
     });
     let pc = Servidor::iniciar(
         ConfigServidor {
@@ -501,4 +521,71 @@ fn chave_aproximada_ignora_o_que_nao_identifica_o_disco() {
     assert_eq!(k("Raul Seixas", "Gitâ"), k("raul seixas", "Gita"));
     assert_ne!(k("Radiohead", "OK Computer"), k("Radiohead", "Kid A"));
     assert_eq!(k("Qualquer", ""), "");
+}
+
+/// A escolha mudou no meio do recebimento: a rodada para, nada sai do aparelho, e a seguinte não baixa de novo
+/// o que já chegou.
+#[tokio::test(flavor = "multi_thread")]
+async fn escolha_mudada_no_meio_para_e_continua_sem_repetir() {
+    let c = cena("interrompe").await;
+    c.rodada().await;
+    for i in 0..12 {
+        escrever(
+            &c.hub.prontos.join(format!("Novo/Disco {i:02}/01 x.opus")),
+            &audio(i + 10, 400_000),
+        );
+    }
+    let raiz = c.celular.clone();
+    let r = recepcao::sincronizar(&c.ap, &c.celular, false, &mut |p: &Progresso| {
+        if p.albuns_feitos == 3 {
+            recepcao::interromper(&raiz);
+        }
+    })
+    .await
+    .unwrap();
+    assert!(r.interrompida, "{r:?}");
+    assert!(r.baixados >= 3 && r.removidos == 0);
+    // a escolha nova deixa só dois dos discos novos, o primeiro já recebido
+    *c.hub.so.lock().unwrap() = vec!["Novo/Disco 00/01 x.opus".into(), "Novo/Disco 11/01 x.opus".into()];
+    let r2 = recepcao::sincronizar(&c.ap, &c.celular, false, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert!(!r2.interrompida);
+    assert!(r2.baixados <= 1, "o que já chegou não vem de novo: {r2:?}");
+    assert!(c.celular.join("Novo/Disco 00/01 x.opus").is_file());
+    assert!(mesmo(
+        &c.celular.join("Novo/Disco 11/01 x.opus"),
+        &c.hub.prontos.join("Novo/Disco 11/01 x.opus")
+    ));
+    assert!(!c.celular.join("Novo/Disco 01").exists());
+    // sem sobras de partes
+    let partes = std::fs::read_dir(c.celular.join(TRABALHO).join("parcial"))
+        .map(|d| d.count())
+        .unwrap_or(0);
+    assert_eq!(partes, 0);
+    // um pedido de parar sem rodada não atrapalha a próxima
+    recepcao::interromper(&c.celular);
+    assert!(!c.rodada().await.interrompida);
+    c.fim().await;
+}
+
+/// Do disco de duas músicas, só uma foi escolhida: quem tem o disco todo por outro caminho não recebe de novo;
+/// quem tem só uma faixa dele recebe.
+#[tokio::test(flavor = "multi_thread")]
+async fn album_parcial_so_e_dispensado_por_quem_tem_o_disco_todo() {
+    let c = cena("parcial").await;
+    *c.hub.so.lock().unwrap() = vec!["Massive Attack/Mezzanine/02 Risingson.opus".into()];
+    let chave = manifesto::chave_aproximada("Massive Attack", "Mezzanine");
+    let alheios = |n: usize| HashMap::from([(chave.clone(), n)]);
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(2), &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((r.ja_no_aparelho, r.albuns_novos), (1, 0));
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(1), &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((r.ja_no_aparelho, r.albuns_novos), (0, 1));
+    assert!(c.celular.join("Massive Attack/Mezzanine/02 Risingson.opus").is_file());
+    assert!(!c.celular.join("Massive Attack/Mezzanine/01 Angel.opus").exists());
+    c.fim().await;
 }

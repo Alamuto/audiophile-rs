@@ -255,9 +255,34 @@ pub enum Operacao {
         #[serde(default)]
         tudo: bool,
     },
-    /// Muda o que vai para este aparelho.
+    /// Muda o que vai para este aparelho. `base`: a escolha de onde a edição partiu; se a do PC já é outra,
+    /// nada é gravado e volta `conflict` (a prévia junta as duas). `sair`: quantos arquivos a pessoa confirmou
+    /// que saem do aparelho; se agora sairiam mais, também `conflict`.
     Selecao {
         selecao: Value,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        base: Option<Value>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sair: Option<usize>,
+    },
+    /// O que aconteceria com esta escolha: o que vai, o que falta baixar e o que sai do aparelho. Não grava
+    /// nada. Com `base` diferente da escolha do PC, a resposta traz as duas edições juntas.
+    PreviaSelecao {
+        selecao: Value,
+        #[serde(default)]
+        base: Option<Value>,
+    },
+    /// O que há nos prontos para escolher, em páginas. `versao`: a que o aparelho tem guardada; se ainda é a
+    /// mesma, volta só o que muda sempre (as mais tocadas e as curtidas). `desde`: o álbum onde a página começa.
+    Catalogo {
+        #[serde(default)]
+        versao: String,
+        #[serde(default)]
+        desde: usize,
+    },
+    /// Miniaturas de capas do catálogo (JPEG pequeno, em base64), até 48 por vez.
+    Capas {
+        hashes: Vec<String>,
     },
 }
 
@@ -320,7 +345,10 @@ impl Operacao {
             | Manifesto
             | Arquivo { .. }
             | Recebidos { .. }
-            | Selecao { .. } => Acesso::Exige(Permission::Receive),
+            | Selecao { .. }
+            | PreviaSelecao { .. }
+            | Catalogo { .. }
+            | Capas { .. } => Acesso::Exige(Permission::Receive),
             ConfirmarRemocao | Aparelhos => Acesso::SoPc,
         }
     }

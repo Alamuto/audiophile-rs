@@ -32,6 +32,14 @@ t-0df84d4a = версията няма SHA-256
 # tr: няма връзка
 t-c3c74428 = няма връзка
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Колекцията на PC се променя точно сега. Опитайте пак след малко.
+t-a4b09184 = Колекцията на PC се променя точно сега. Опитайте пак след малко.
+
+# pt: O PC não respondeu
+# tr: PC не отговори
+t-6609c6df = PC не отговори
+
 # pt: Não deu: {message}
 # tr: Не се получи: {message}
 t-bc1a1d3f = Не се получи: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Няма сдвоен PC
 # pt: Não deu para parear
 # tr: Сдвояването не се получи
 t-48d330c9 = Сдвояването не се получи
-
-# pt: O PC não respondeu
-# tr: PC не отговори
-t-6609c6df = PC не отговори
 
 # pt: O PC tirou o acesso
 # tr: PC отне достъпа
@@ -1460,6 +1464,362 @@ t-e013fe96 = Вашата опашка
 # tr: синхронизиран · {origem}
 t-b7fb14c6 = синхронизиран · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Изборът се промени и на PC. Съединих двете: проверете, преди да приложите.
+t-8d071858 = Изборът се промени и на PC. Съединих двете: проверете, преди да приложите.
+
+# pt: A lista do PC ainda não veio
+# tr: Списъкът от PC още не е пристигнал
+t-0e272078 = Списъкът от PC още не е пристигнал
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Списъкът от PC не пристигна: {motivo}
+t-7254f2ed = Списъкът от PC не пристигна: { $motivo }
+
+# pt: Aplicando…
+# tr: Прилага се…
+t-709ad462 = Прилага се…
+
+# pt: Aplicar
+# tr: Приложи
+t-9d5e19e3 = Приложи
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Техните песни и тези, които ще дойдат по-късно
+t-c044091b = Техните песни и тези, които ще дойдат по-късно
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Опциите се събират: идва каквото е в някоя от тях.
+t-ddec7abb = Опциите се събират: идва каквото е в някоя от тях.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Харесаните от вас, на PC или тук
+t-1009b6ed = Харесаните от вас, на PC или тук
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: Всичките {n} песни, готови на PC, и следващите, които пристигнат
+t-7d22fc4b = Всичките { $n } песни, готови на PC, и следващите, които пристигнат
+
+# pt: Buscar artista
+# tr: Търсене на изпълнител
+t-c50fec73 = Търсене на изпълнител
+
+# pt: Buscar música, artista ou álbum
+# tr: Търсене на песен, изпълнител или албум
+t-84dff437 = Търсене на песен, изпълнител или албум
+
+# pt: Buscar playlist
+# tr: Търсене на плейлист
+t-70212db1 = Търсене на плейлист
+
+# pt: Buscar álbum ou artista
+# tr: Търсене на албум или изпълнител
+t-0a8322d3 = Търсене на албум или изпълнител
+
+# pt: Busque e marque as que quiser
+# tr: Търсете и отметнете тези, които искате
+t-05df33b4 = Търсете и отметнете тези, които искате
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: С включено „Всички“ и без лимит за място идва всичко. Опциите по-долу важат само ако зададете лимит.
+t-fc492529 = С включено „Всички“ и без лимит за място идва всичко. Опциите по-долу важат само ако зададете лимит.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: С включено „Всички“ опциите по-долу показват кое влиза първо в зададеното място.
+t-53fc4456 = С включено „Всички“ опциите по-долу показват кое влиза първо в зададеното място.
+
+# pt: Conferir a escolha
+# tr: Преглед на избора
+t-c32970f5 = Преглед на избора
+
+# pt: Conferir e aplicar
+# tr: Преглед и прилагане
+t-4726202c = Преглед и прилагане
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Проверете правописа или сменете филтъра.
+t-5f26ab61 = Проверете правописа или сменете филтъра.
+
+# pt: Descartar
+# tr: Отхвърли
+t-98568a5a = Отхвърли
+
+# pt: Desmarcar todos
+# tr: Махни всички отметки
+t-1a62c54c = Махни всички отметки
+
+# pt: Desmarcar {x}
+# tr: Махни отметката от {x}
+t-b4d3d0bb = Махни отметката от { $x }
+
+# pt: E o que entrar nele depois
+# tr: И каквото влезе в него по-късно
+t-71c76592 = И каквото влезе в него по-късно
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Прочита се при първото свързване на телефона с PC. После се пази и можете да избирате дори без него.
+t-41cf2b0a = Прочита се при първото свързване на телефона с PC. После се пази и можете да избирате дори без него.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Първо влизат песните една по една, после останалото, избрано ръчно, най-слушаните и накрая каквото остане.
+t-da36909c = Първо влизат песните една по една, после останалото, избрано ръчно, най-слушаните и накрая каквото остане.
+
+# pt: Escolha aplicada
+# tr: Изборът е приложен
+t-e7579347 = Изборът е приложен
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Изборът е запазен на PC. Включете „Получаване на музика от PC“, за да пристигне.
+t-c21a2a8d = Изборът е запазен на PC. Включете „Получаване на музика от PC“, за да пристигне.
+
+# pt: Escolher as músicas
+# tr: Избор на песни
+t-6e23498f = Избор на песни
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Избрани, които вече ги няма на PC
+t-cc3dbadb = Избрани, които вече ги няма на PC
+
+# pt: Esconder a lista
+# tr: Скрий списъка
+t-26b23212 = Скрий списъка
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Този албум вече го няма в списъка на PC
+t-7e17b9ad = Този албум вече го няма в списъка на PC
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Липсват {a}. Задайте лимит за място или изберете по-малко.
+t-05dbc78f = Липсват { $a }. Задайте лимит за място или изберете по-малко.
+
+# pt: Fazendo a conta no PC…
+# tr: Изчисляване на PC…
+t-4c60560c = Изчисляване на PC…
+
+# pt: Fora do limite de espaço
+# tr: Над лимита за място
+t-da58a5e7 = Над лимита за място
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Запазено тук. За проверка и прилагане е нужен PC.
+t-d489c8e7 = Запазено тук. За проверка и прилагане е нужен PC.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Има промени, които още не са приложени
+t-8d11bf78 = Има промени, които още не са приложени
+
+# pt: Inteiros
+# tr: Цели
+t-587f3090 = Цели
+
+# pt: Já vem com o artista
+# tr: Вече идва с изпълнителя
+t-9f4926cb = Вече идва с изпълнителя
+
+# pt: Já vem com o álbum
+# tr: Вече идва с албума
+t-51575583 = Вече идва с албума
+
+# pt: Lendo a lista do PC…
+# tr: Четене на списъка от PC…
+t-63d11491 = Четене на списъка от PC…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Четене на списъка от PC… {n}
+t-4b12923d = Четене на списъка от PC… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Вземи целите албуми
+t-c715016e = Вземи целите албуми
+
+# pt: Ligar agora
+# tr: Включи сега
+t-3b0dafbc = Включи сега
+
+# pt: Limite de espaço no celular
+# tr: Лимит за място в телефона
+t-47b7ba59 = Лимит за място в телефона
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Почистването е включено: на PC от това, което е дошло чрез „Всички“ и не е пускано от {n} месеца, излиза оттук.
+t-318a6590 = Почистването е включено: на PC от това, което е дошло чрез „Всички“ и не е пускано от { $n } месеца, излиза оттук.
+
+# pt: Mais tocadas
+# tr: Най-слушани
+t-cd4950e0 = Най-слушани
+
+# pt: Marcados ({n})
+# tr: Отметнати ({n})
+t-847b7e88 = Отметнати ({ $n })
+
+# pt: Marcar todos
+# tr: Отметни всички
+t-1e1c83ae = Отметни всички
+
+# pt: Marcar {x}
+# tr: Отметни {x}
+t-d0b1dffd = Отметни { $x }
+
+# pt: Músicas mais tocadas
+# tr: Най-слушани песни
+t-f9df7cbb = Най-слушани песни
+
+# pt: Músicas uma a uma
+# tr: Песни една по една
+t-fa5e5065 = Песни една по една
+
+# pt: Nada escolhido
+# tr: Нищо не е избрано
+t-76f4f7f7 = Нищо не е избрано
+
+# pt: Nada marcado ainda
+# tr: Още нищо не е отметнато
+t-c8019c11 = Още нищо не е отметнато
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Нищо ново не идва, а това, което вече е в телефона, остава.
+t-483c1124 = Нищо ново не идва, а това, което вече е в телефона, остава.
+
+# pt: Nada: já está tudo aqui
+# tr: Нищо: всичко е вече тук
+t-f8339cdb = Нищо: всичко е вече тук
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: На PC и в този телефон. Списъкът се променя сам според това, което слушате.
+t-3945aecd = На PC и в този телефон. Списъкът се променя сам според това, което слушате.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: На PC остават и се връщат, ако ги изберете отново. Това, което не е дошло от PC, не се пипа.
+t-1c550db8 = На PC остават и се връщат, ако ги изберете отново. Това, което не е дошло от PC, не се пипа.
+
+# pt: No celular, no fim
+# tr: В телефона след края
+t-47af7d6b = В телефона след края
+
+# pt: Não cabe no celular
+# tr: Не се събира в телефона
+t-4fccb17e = Не се събира в телефона
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile на PC още не умее да получава избора оттук. Обновете програмата на PC. Междувременно продължава да пристига това, което е избрано там, в Устройства.
+t-523a3812 = Audiophile на PC още не умее да получава избора оттук. Обновете програмата на PC. Междувременно продължава да пристига това, което е избрано там, в Устройства.
+
+# pt: O que eu pedi daqui
+# tr: Какво поисках оттук
+t-f6e81d3d = Какво поисках оттук
+
+# pt: O que recebo do PC
+# tr: Какво получавам от PC
+t-b4a3fe99 = Какво получавам от PC
+
+# pt: O álbum inteiro
+# tr: Целият албум
+t-9185d8b6 = Целият албум
+
+# pt: O álbum vem inteiro.
+# tr: Целият албум пристига.
+t-ae28ac9c = Целият албум пристига.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Заявките, направени в този телефон, пристигат веднага щом са готови
+t-2d0f7b86 = Заявките, направени в този телефон, пристигат веднага щом са готови
+
+# pt: Outro número
+# tr: Друго число
+t-0c0aba1e = Друго число
+
+# pt: Para baixar
+# tr: За изтегляне
+t-33619016 = За изтегляне
+
+# pt: Quantas músicas mais tocadas?
+# tr: Колко най-слушани песни?
+t-dd2e1a95 = Колко най-слушани песни?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Колко най-слушани албума?
+t-19cf9528 = Колко най-слушани албума?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Получаването на музика от PC е изключено в този телефон.
+t-56ed624f = Получаването на музика от PC е изключено в този телефон.
+
+# pt: Saem do celular
+# tr: Излизат от телефона
+t-a8b698b6 = Излизат от телефона
+
+# pt: Sai do celular
+# tr: Излиза от телефона
+t-e5f888b3 = Излиза от телефона
+
+# pt: Sem limite
+# tr: Без лимит
+t-98fe173a = Без лимит
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Сега няма PC. Каквото промените, се пази тук, а проверявате и прилагате, когато се върне.
+t-f298707b = Сега няма PC. Каквото промените, се пази тук, а проверявате и прилагате, когато се върне.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Може да се получи само това, което е в папката Готови на PC. {n} от библиотеката там още не са в нея и не се показват тук.
+t-ef5defcf = Може да се получи само това, което е в папката Готови на PC. { $n } от библиотеката там още не са в нея и не се показват тук.
+
+# pt: Tirar {n} e aplicar
+# tr: Махни {n} и приложи
+t-dca8c588 = Махни { $n } и приложи
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Всички песни, готови на PC, и следващите, които пристигнат
+t-8292acf6 = Всички песни, готови на PC, и следващите, които пристигнат
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Всички албуми и следващите, които пристигнат
+t-80afaa86 = Всички албуми и следващите, които пристигнат
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Докоснете редовете на „Всички“, за да отметнете.
+t-3d0e194f = Докоснете редовете на „Всички“, за да отметнете.
+
+# pt: Tudo o que está pronto no PC
+# tr: Всичко, което е готово на PC
+t-12cba937 = Всичко, което е готово на PC
+
+# pt: Usar
+# tr: Използвай
+t-e89bbd4e = Използвай
+
+# pt: Ver as músicas de {x}
+# tr: Виж песните на {x}
+t-4728dd2e = Виж песните на { $x }
+
+# pt: Ver quais
+# tr: Виж кои
+t-9025b8e7 = Виж кои
+
+# pt: Volte e escolha outro.
+# tr: Върнете се и изберете друг.
+t-a2db786e = Върнете се и изберете друг.
+
+# pt: e mais {n}
+# tr: и още {n}
+t-c82df446 = и още { $n }
+
+# pt: {n} para baixar
+# tr: {n} за изтегляне
+t-d220c912 = { $n } за изтегляне
+
+# pt: {n} para escolher
+# tr: {n} за избор
+t-d96e794c = { $n } за избор
+
+# pt: {n} saem
+# tr: {n} излизат
+t-ad1a4ddf = { $n } излизат
+
+# pt: Álbuns mais tocados
+# tr: Най-слушани албуми
+t-7453233c = Най-слушани албуми
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Случаен код, за да разбирам, че два доклада са дошли от едно и също място, без да знам чий са. Докосни, за да го смениш.
 t-5adb278c = Случаен код, за да разбирам, че два доклада са дошли от едно и също място, без да знам чий са. Докосни, за да го смениш.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC отне достъпа на този телефон. Забра
 # tr: Телефонът спира да подава заявки и да се синхронизира. Музиката, която вече е пристигнала, остава.
 t-40d983ac = Телефонът спира да подава заявки и да се синхронизира. Музиката, която вече е пристигнала, остава.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Албумите, които изберете на PC, пристигат сами
-t-b9f22cc2 = Албумите, които изберете на PC, пристигат сами
+# pt: O que você escolher chega sozinho
+# tr: Каквото изберете, идва само
+t-8065b58b = Каквото изберете, идва само
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Или докоснете линка на QR кода със системната камера: приложението се отваря вече в режим на сдвояване.
@@ -1632,6 +1992,10 @@ t-05a79849 = Само по Wi-Fi
 # tr: В момента само през релето (бавно, около 0,1 MB/s): синхронизацията изчаква директна връзка. „Синхронизирай сега“ тръгва въпреки това.
 t-8e336fa9 = В момента само през релето (бавно, около 0,1 MB/s): синхронизацията изчаква директна връзка. „Синхронизирай сега“ тръгва въпреки това.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Излиза само това, което е дошло от PC и вече го няма в избора. На PC нищо не се променя. Това, което вече е било в телефона, остава.
+t-07765419 = Излиза само това, което е дошло от PC и вече го няма в избора. На PC нищо не се променя. Това, което вече е било в телефона, остава.
+
 # pt: Só sem perdas
 # tr: Само без загуби
 t-777900bc = Само без загуби
@@ -1639,6 +2003,10 @@ t-777900bc = Само без загуби
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Скоро ще опита отново сам.
 t-c6c17d6d = Скоро ще опита отново сам.
+
+# pt: Tirar {n} do celular?
+# tr: Да се махнат ли {n} от телефона?
+t-cfca2313 = Да се махнат ли { $n } от телефона?
 
 # pt: Tocando no PC
 # tr: Свири на PC
@@ -1651,10 +2019,6 @@ t-e1e4c340 = нов файл
 # pt: arquivos novos
 # tr: нови файла
 t-86dce790 = нови файла
-
-# pt: e mais {n}
-# tr: и още {n}
-t-c82df446 = и още { $n }
 
 # pt: erro
 # tr: грешка
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } заявки чакат PC да се върне
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} заявки в опашката: {motivo}. Ще опита отново само.
 t-b9254fb1 = { $naFila } заявки в опашката: { $motivo }. Ще опита отново само.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} вече не са част от избора и остават в телефона.
+t-530557ad = { $n } вече не са част от избора и остават в телефона.
 
 # pt: Última sincronização: {novo}
 # tr: Последна синхронизация: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = отсега влиза само при стартиране
 # tr: няма настроен акаунт; влезте в Soulseek › Акаунт
 t-dcf833a7 = няма настроен акаунт; влезте в Soulseek › Акаунт
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: колекцията на PC се промени; започнете списъка отново
+t-8312cb6c = колекцията на PC се промени; започнете списъка отново
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: изборът се промени на PC; проверете отново
+t-f040ef51 = изборът се промени на PC; проверете отново
+
 # pt: a esteira está desligada no PC
 # tr: конвейерът е изключен на компютъра
 t-fa25152b = конвейерът е изключен на компютъра
@@ -2812,9 +3188,17 @@ t-d8f6db27 = не оттук
 # tr: компютърът няма прозорец: няма какво да се управлява
 t-5cc3a975 = компютърът няма прозорец: няма какво да се управлява
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC не намери папката Готови
+t-fa89c988 = PC не намери папката Готови
+
 # pt: o PC não está conectado ao Soulseek
 # tr: компютърът не е свързан със Soulseek
 t-3691cb99 = компютърът не е свързан със Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: това, което излиза от телефона, се промени; проверете отново
+t-780c9aff = това, което излиза от телефона, се промени; проверете отново
 
 # pt: pedido não encontrado
 # tr: заявката не е намерена
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · до { $a0 }
 # tr:  · маха онова, което не е слушано от {a0} месеца
 t-48bbdc74 = {""} · маха онова, което не е слушано от { $a0 } месеца
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Изборът се промени в телефона, докато редактирахте. Съединих двете: проверете и запазете отново.
+t-098b65cd = Изборът се промени в телефона, докато редактирахте. Съединих двете: проверете и запазете отново.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Не можа да се запише: { $e }
 # tr: Каналът не се включи: {e}
 t-4862fb5b = Каналът не се включи: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Това, което напуска устройството, се промени току-що. Запазете отново, за да проверите.
+t-bd5ae6d1 = Това, което напуска устройството, се промени току-що. Запазете отново, за да проверите.
+
 # pt: Para correr
 # tr: За бягане
 t-bc4e0e38 = За бягане
@@ -3080,13 +3472,33 @@ t-7e24d0ad = изпълнител
 # tr: изпълнители
 t-71f4cd7a = изпълнители
 
-# pt: as {a0} mais tocadas
-# tr: {a0} най-слушани
-t-0c0f81d1 = { $a0 } най-слушани
+# pt: as curtidas
+# tr: харесаните песни
+t-0c7b3b08 = харесаните песни
+
+# pt: as {a0} músicas mais tocadas
+# tr: {a0}-те най-слушани песни
+t-abfc5e84 = { $a0 }-те най-слушани песни
+
+# pt: música
+# tr: песен
+t-f702a791 = песен
+
+# pt: músicas
+# tr: песни
+t-bb2e48c6 = песни
 
 # pt: o aparelho
 # tr: устройството
 t-ec723b58 = устройството
+
+# pt: os pedidos do celular
+# tr: заявките от телефона
+t-d7a2fd50 = заявките от телефона
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0}-те най-слушани албума
+t-4271e4eb = { $a0 }-те най-слушани албума
 
 # pt: playlist
 # tr: плейлист
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = навигация
 # tr: 12 месеца
 t-e5e3db39 = 12 месеца
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 месеца
 t-b76c42c1 = 3 месеца
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 месеца
 t-b98e4012 = 6 месеца
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ИЗПЪЛНИТЕЛИ
@@ -5113,13 +5505,13 @@ t-03e9deba = ИЗПЪЛНИТЕЛИ
 # tr: ПЪРВО ИЗПЪЛНИТЕЛИТЕ
 t-ae3f303f = ПЪРВО ИЗПЪЛНИТЕЛИТЕ
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: НАЙ-СЛУШАНИТЕ (И ТЕХНИТЕ АЛБУМИ)
-t-eeb4adf0 = НАЙ-СЛУШАНИТЕ (И ТЕХНИТЕ АЛБУМИ)
-
 # pt: Ainda não conectou
 # tr: Още не се е свързвало
 t-d0f67a4b = Още не се е свързвало
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Опциите се събират и можете да ги променяте и от телефона. С лимит първо влизат песните една по една, после останалото, избрано ръчно, най-слушаните и накрая каквото остане.
+t-ceb700c2 = Опциите се събират и можете да ги променяте и от телефона. С лимит първо влизат песните една по една, после останалото, избрано ръчно, най-слушаните и накрая каквото остане.
 
 # pt: Cancelar
 # tr: Отказ
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Отказ
 # pt: Conectado agora · {c}
 # tr: Свързано сега · {c}
 t-c2955ec1 = Свързано сега · { $c }
+
+# pt: Conferindo…
+# tr: Проверка…
+t-cfc236ce = Проверка…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Проверете дали името е на вашето устройство, преди да го разрешите. Щом е разрешено, то може да поръчва албуми, да управлява плейъра и да получава музика; всяко от тях можете да отнемете по-късно.
@@ -5141,6 +5537,10 @@ t-d91b964d = Управление на плейъра
 # tr: Копирай линка
 t-596718e9 = Копирай линка
 
+# pt: Curtidas
+# tr: Харесвания
+t-ab5d87da = Харесвания
+
 # pt: Desligada
 # tr: Изключена
 t-f16429f7 = Изключена
@@ -5148,6 +5548,10 @@ t-f16429f7 = Изключена
 # pt: Desligado
 # tr: Изключено
 t-e7641a39 = Изключено
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Дойдоха от този PC и ги няма в новия избор. Остават на PC и се връщат в устройството, ако ги изберете отново. Това, което вече е било в устройството, не се пипа.
+t-b127e102 = Дойдоха от този PC и ги няма в новия избор. Остават на PC и се връщат в устройството, ако ги изберете отново. Това, което вече е било в устройството, не се пипа.
 
 # pt: Esquecer
 # tr: Забрави
@@ -5181,6 +5585,18 @@ t-465a42da = Включи канала
 # tr: Промяна
 t-a2b99f7e = Промяна
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: ПЕСНИ ОТ ПЛЕЙЛИСТИ
+t-98066a0d = ПЕСНИ ОТ ПЛЕЙЛИСТИ
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: НАЙ-СЛУШАНИ ПЕСНИ
+t-8485b9db = НАЙ-СЛУШАНИ ПЕСНИ
+
+# pt: MÚSICAS UMA A UMA
+# tr: ПЕСНИ ЕДНА ПО ЕДНА
+t-32312bc5 = ПЕСНИ ЕДНА ПО ЕДНА
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Нищо не е избрано: нищо ново не отива на устройството (каквото вече е там, остава).
 t-cbb18a0a = Нищо не е избрано: нищо ново не отива на устройството (каквото вече е там, остава).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = КАКВО ОТИВА
 # pt: O canal dos aparelhos está desligado
 # tr: Каналът за устройства е изключен
 t-04ee9f7e = Каналът за устройства е изключен
+
+# pt: O que foi pedido pelo celular
+# tr: Каквото е поискано от телефона
+t-f54694c2 = Каквото е поискано от телефона
 
 # pt: O que vai para {nome}
 # tr: Какво отива към {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Отнеми
 # tr: Без право да получава музика: нищо не отива на това устройство.
 t-5cfbd926 = Без право да получава музика: нищо не отива на това устройство.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Винаги цели албуми. При лимит първо отиват избраните на ръка, после най-слушаните, после останалите.
-t-1fc29a33 = Винаги цели албуми. При лимит първо отиват избраните на ръка, после най-слушаните, после останалите.
+# pt: TAMBÉM
+# tr: СЪЩО
+t-661e7f88 = СЪЩО
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Премахва от устройството онова, което е дошло чрез „всичко“ и не е слушано там за това време. Избраното на ръка остава.
 t-1b498dec = Премахва от устройството онова, което е дошло чрез „всичко“ и не е слушано там за това време. Избраното на ръка остава.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Всичко от папката „Готови“ (opus и m3u), както го правеше Syncthing.
-t-3c690ba7 = Всичко от папката „Готови“ (opus и m3u), както го правеше Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: Махни {a0} и запази
+t-7e8f29b6 = Махни { $a0 } и запази
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Всичко в папката Готови. Това, което е отметнато по-долу, влиза първо само при лимит за място.
+t-cf13456a = Всичко в папката Готови. Това, което е отметнато по-долу, влиза първо само при лимит за място.
 
 # pt: Visto {a0}
 # tr: Видяно {a0}
 t-9baf927f = Видяно { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Ще излязат от {nome}: {a0}
+t-dbc39e1c = Ще излязат от { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: устройството е разрешено
@@ -5309,6 +5737,10 @@ t-3e2546dd = свързано
 # tr: свързани
 t-82ae43ea = свързани
 
+# pt: e mais {a0}
+# tr: и още {a0}
+t-7abbef95 = и още { $a0 }
+
 # pt: vale mais {a0} min
 # tr: важи още {a0} мин
 t-ca2d0456 = важи още { $a0 } мин
@@ -5316,6 +5748,10 @@ t-ca2d0456 = важи още { $a0 } мин
 # pt: vale menos de 1 min
 # tr: важи по-малко от 1 мин
 t-ee96b5b3 = важи по-малко от 1 мин
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} от {a1} в устройството
+t-929615f6 = { $a0 } от { $a1 } в устройството
 
 # pt: {a0} não couberam no limite
 # tr: {a0} не се събраха в лимита
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } излязоха при почистването
 # tr: {pendentes} ви чакат
 t-32bbccef = { $pendentes } ви чакат
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: АЛБУМИ ОТ ПЛЕЙЛИСТИТЕ
-t-58590746 = АЛБУМИ ОТ ПЛЕЙЛИСТИТЕ
+# pt: ÁLBUNS
+# tr: АЛБУМИ
+t-f59852e1 = АЛБУМИ
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ЦЕЛИ АЛБУМИ ОТ ПЛЕЙЛИСТИ
+t-a766c725 = ЦЕЛИ АЛБУМИ ОТ ПЛЕЙЛИСТИ
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: НАЙ-СЛУШАНИ АЛБУМИ
+t-93f8807c = НАЙ-СЛУШАНИ АЛБУМИ
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Повтарящите се песни не влизат два пъти
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Как устройството показва този компю�
 # pt: Completar metadados
 # tr: Допълване на метаданни
 t-efb46554 = Допълване на метаданни
-
-# pt: Conferindo…
-# tr: Проверка…
-t-cfc236ce = Проверка…
 
 # pt: Conferir
 # tr: Провери

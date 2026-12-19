@@ -32,6 +32,14 @@ t-0df84d4a = bản phát hành không có SHA-256
 # tr: không có kết nối
 t-c3c74428 = không có kết nối
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Bộ sưu tập trên PC đang thay đổi. Thử lại sau một lát.
+t-a4b09184 = Bộ sưu tập trên PC đang thay đổi. Thử lại sau một lát.
+
+# pt: O PC não respondeu
+# tr: PC không phản hồi
+t-6609c6df = PC không phản hồi
+
 # pt: Não deu: {message}
 # tr: Không làm được: {message}
 t-bc1a1d3f = Không làm được: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Chưa ghép nối PC nào
 # pt: Não deu para parear
 # tr: Không ghép nối được
 t-48d330c9 = Không ghép nối được
-
-# pt: O PC não respondeu
-# tr: PC không phản hồi
-t-6609c6df = PC không phản hồi
 
 # pt: O PC tirou o acesso
 # tr: PC đã thu hồi quyền truy cập
@@ -1460,6 +1464,362 @@ t-e013fe96 = Danh sách chờ của bạn
 # tr: đã đồng bộ · {origem}
 t-b7fb14c6 = đã đồng bộ · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Lựa chọn cũng đã thay đổi trên PC. Tôi đã gộp cả hai: hãy kiểm tra trước khi áp dụng.
+t-8d071858 = Lựa chọn cũng đã thay đổi trên PC. Tôi đã gộp cả hai: hãy kiểm tra trước khi áp dụng.
+
+# pt: A lista do PC ainda não veio
+# tr: Danh sách từ PC chưa về
+t-0e272078 = Danh sách từ PC chưa về
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Danh sách từ PC không về: {motivo}
+t-7254f2ed = Danh sách từ PC không về: { $motivo }
+
+# pt: Aplicando…
+# tr: Đang áp dụng…
+t-709ad462 = Đang áp dụng…
+
+# pt: Aplicar
+# tr: Áp dụng
+t-9d5e19e3 = Áp dụng
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Các bài của họ, và những bài sẽ thêm sau
+t-c044091b = Các bài của họ, và những bài sẽ thêm sau
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Các tùy chọn cộng dồn: bài nào có trong bất kỳ tùy chọn nào đều sẽ về.
+t-ddec7abb = Các tùy chọn cộng dồn: bài nào có trong bất kỳ tùy chọn nào đều sẽ về.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Những bài bạn đã thích, trên PC hoặc ở đây
+t-1009b6ed = Những bài bạn đã thích, trên PC hoặc ở đây
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: {n} bài đã sẵn sàng trên PC, và những bài tiếp theo sẽ về
+t-7d22fc4b = { $n } bài đã sẵn sàng trên PC, và những bài tiếp theo sẽ về
+
+# pt: Buscar artista
+# tr: Tìm nghệ sĩ
+t-c50fec73 = Tìm nghệ sĩ
+
+# pt: Buscar música, artista ou álbum
+# tr: Tìm bài hát, nghệ sĩ hoặc album
+t-84dff437 = Tìm bài hát, nghệ sĩ hoặc album
+
+# pt: Buscar playlist
+# tr: Tìm playlist
+t-70212db1 = Tìm playlist
+
+# pt: Buscar álbum ou artista
+# tr: Tìm album hoặc nghệ sĩ
+t-0a8322d3 = Tìm album hoặc nghệ sĩ
+
+# pt: Busque e marque as que quiser
+# tr: Tìm và đánh dấu những gì bạn muốn
+t-05df33b4 = Tìm và đánh dấu những gì bạn muốn
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Khi bật Tất cả và không giới hạn dung lượng, mọi thứ đều về. Các tùy chọn bên dưới chỉ có tác dụng nếu bạn đặt giới hạn.
+t-fc492529 = Khi bật Tất cả và không giới hạn dung lượng, mọi thứ đều về. Các tùy chọn bên dưới chỉ có tác dụng nếu bạn đặt giới hạn.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Khi bật Tất cả, các tùy chọn bên dưới cho biết thứ gì vào trước trong dung lượng bạn đã đặt.
+t-53fc4456 = Khi bật Tất cả, các tùy chọn bên dưới cho biết thứ gì vào trước trong dung lượng bạn đã đặt.
+
+# pt: Conferir a escolha
+# tr: Kiểm tra lựa chọn
+t-c32970f5 = Kiểm tra lựa chọn
+
+# pt: Conferir e aplicar
+# tr: Kiểm tra và áp dụng
+t-4726202c = Kiểm tra và áp dụng
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Kiểm tra chính tả hoặc đổi bộ lọc.
+t-5f26ab61 = Kiểm tra chính tả hoặc đổi bộ lọc.
+
+# pt: Descartar
+# tr: Bỏ
+t-98568a5a = Bỏ
+
+# pt: Desmarcar todos
+# tr: Bỏ chọn tất cả
+t-1a62c54c = Bỏ chọn tất cả
+
+# pt: Desmarcar {x}
+# tr: Bỏ chọn {x}
+t-b4d3d0bb = Bỏ chọn { $x }
+
+# pt: E o que entrar nele depois
+# tr: Và những gì được thêm vào sau này
+t-71c76592 = Và những gì được thêm vào sau này
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Lần đầu điện thoại tìm thấy PC thì nó sẽ được đọc. Sau đó nó được lưu lại, và bạn vẫn chọn được ngay cả khi không có PC.
+t-41cf2b0a = Lần đầu điện thoại tìm thấy PC thì nó sẽ được đọc. Sau đó nó được lưu lại, và bạn vẫn chọn được ngay cả khi không có PC.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Trước hết là các bài lẻ từng bài, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
+t-da36909c = Trước hết là các bài lẻ từng bài, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
+
+# pt: Escolha aplicada
+# tr: Đã áp dụng lựa chọn
+t-e7579347 = Đã áp dụng lựa chọn
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Đã lưu lựa chọn trên PC. Bật “Nhận nhạc từ PC” để nó được chuyển về.
+t-c21a2a8d = Đã lưu lựa chọn trên PC. Bật “Nhận nhạc từ PC” để nó được chuyển về.
+
+# pt: Escolher as músicas
+# tr: Chọn bài hát
+t-6e23498f = Chọn bài hát
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Các mục đã chọn không còn trên PC
+t-cc3dbadb = Các mục đã chọn không còn trên PC
+
+# pt: Esconder a lista
+# tr: Ẩn danh sách
+t-26b23212 = Ẩn danh sách
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Album này không còn trong danh sách trên PC
+t-7e17b9ad = Album này không còn trong danh sách trên PC
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Thiếu {a}. Hãy đặt giới hạn dung lượng hoặc chọn ít hơn.
+t-05dbc78f = Thiếu { $a }. Hãy đặt giới hạn dung lượng hoặc chọn ít hơn.
+
+# pt: Fazendo a conta no PC…
+# tr: Đang tính toán trên PC…
+t-4c60560c = Đang tính toán trên PC…
+
+# pt: Fora do limite de espaço
+# tr: Vượt quá giới hạn dung lượng
+t-da58a5e7 = Vượt quá giới hạn dung lượng
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Đã lưu ở đây. Cần PC để kiểm tra và áp dụng.
+t-d489c8e7 = Đã lưu ở đây. Cần PC để kiểm tra và áp dụng.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Có thay đổi chưa được áp dụng
+t-8d11bf78 = Có thay đổi chưa được áp dụng
+
+# pt: Inteiros
+# tr: Nguyên
+t-587f3090 = Nguyên
+
+# pt: Já vem com o artista
+# tr: Đã có sẵn nghệ sĩ
+t-9f4926cb = Đã có sẵn nghệ sĩ
+
+# pt: Já vem com o álbum
+# tr: Đã có sẵn album
+t-51575583 = Đã có sẵn album
+
+# pt: Lendo a lista do PC…
+# tr: Đang đọc danh sách trên PC…
+t-63d11491 = Đang đọc danh sách trên PC…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Đang đọc danh sách trên PC… {n}
+t-4b12923d = Đang đọc danh sách trên PC… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Lấy nguyên album
+t-c715016e = Lấy nguyên album
+
+# pt: Ligar agora
+# tr: Bật ngay
+t-3b0dafbc = Bật ngay
+
+# pt: Limite de espaço no celular
+# tr: Giới hạn dung lượng trên điện thoại
+t-47b7ba59 = Giới hạn dung lượng trên điện thoại
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Dọn dẹp đang bật: trên PC, những gì được thêm qua Tất cả và {n} tháng chưa nghe sẽ rời khỏi đây.
+t-318a6590 = Dọn dẹp đang bật: trên PC, những gì được thêm qua Tất cả và { $n } tháng chưa nghe sẽ rời khỏi đây.
+
+# pt: Mais tocadas
+# tr: Nghe nhiều nhất
+t-cd4950e0 = Nghe nhiều nhất
+
+# pt: Marcados ({n})
+# tr: Đã đánh dấu ({n})
+t-847b7e88 = Đã đánh dấu ({ $n })
+
+# pt: Marcar todos
+# tr: Đánh dấu tất cả
+t-1e1c83ae = Đánh dấu tất cả
+
+# pt: Marcar {x}
+# tr: Đánh dấu {x}
+t-d0b1dffd = Đánh dấu { $x }
+
+# pt: Músicas mais tocadas
+# tr: Bài hát nghe nhiều nhất
+t-f9df7cbb = Bài hát nghe nhiều nhất
+
+# pt: Músicas uma a uma
+# tr: Bài hát từng bài
+t-fa5e5065 = Bài hát từng bài
+
+# pt: Nada escolhido
+# tr: Chưa chọn gì
+t-76f4f7f7 = Chưa chọn gì
+
+# pt: Nada marcado ainda
+# tr: Chưa đánh dấu gì
+t-c8019c11 = Chưa đánh dấu gì
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Không có gì mới về, và những gì đã có trên điện thoại vẫn giữ nguyên.
+t-483c1124 = Không có gì mới về, và những gì đã có trên điện thoại vẫn giữ nguyên.
+
+# pt: Nada: já está tudo aqui
+# tr: Không có gì: mọi thứ đã có ở đây
+t-f8339cdb = Không có gì: mọi thứ đã có ở đây
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Trên PC và điện thoại này. Danh sách tự thay đổi theo những gì bạn nghe.
+t-3945aecd = Trên PC và điện thoại này. Danh sách tự thay đổi theo những gì bạn nghe.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Trên PC các bài vẫn giữ lại, và sẽ về lại nếu bạn chọn lại. Những bài không đến từ PC thì không bị động tới.
+t-1c550db8 = Trên PC các bài vẫn giữ lại, và sẽ về lại nếu bạn chọn lại. Những bài không đến từ PC thì không bị động tới.
+
+# pt: No celular, no fim
+# tr: Trên điện thoại khi xong
+t-47af7d6b = Trên điện thoại khi xong
+
+# pt: Não cabe no celular
+# tr: Không vừa điện thoại
+t-4fccb17e = Không vừa điện thoại
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile trên PC chưa biết nhận lựa chọn từ đây. Hãy cập nhật chương trình trên PC. Trong lúc này, những gì được chọn bên đó, ở mục Thiết bị, vẫn tiếp tục về.
+t-523a3812 = Audiophile trên PC chưa biết nhận lựa chọn từ đây. Hãy cập nhật chương trình trên PC. Trong lúc này, những gì được chọn bên đó, ở mục Thiết bị, vẫn tiếp tục về.
+
+# pt: O que eu pedi daqui
+# tr: Những gì tôi đã yêu cầu từ đây
+t-f6e81d3d = Những gì tôi đã yêu cầu từ đây
+
+# pt: O que recebo do PC
+# tr: Những gì tôi nhận từ PC
+t-b4a3fe99 = Những gì tôi nhận từ PC
+
+# pt: O álbum inteiro
+# tr: Cả album
+t-9185d8b6 = Cả album
+
+# pt: O álbum vem inteiro.
+# tr: Cả album sẽ về.
+t-ae28ac9c = Cả album sẽ về.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Yêu cầu tạo từ điện thoại này sẽ về ngay khi sẵn sàng
+t-2d0f7b86 = Yêu cầu tạo từ điện thoại này sẽ về ngay khi sẵn sàng
+
+# pt: Outro número
+# tr: Số khác
+t-0c0aba1e = Số khác
+
+# pt: Para baixar
+# tr: Để tải về
+t-33619016 = Để tải về
+
+# pt: Quantas músicas mais tocadas?
+# tr: Bao nhiêu bài nghe nhiều nhất?
+t-dd2e1a95 = Bao nhiêu bài nghe nhiều nhất?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Bao nhiêu album nghe nhiều nhất?
+t-19cf9528 = Bao nhiêu album nghe nhiều nhất?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Nhận nhạc từ PC đang tắt trên điện thoại này.
+t-56ed624f = Nhận nhạc từ PC đang tắt trên điện thoại này.
+
+# pt: Saem do celular
+# tr: Rời khỏi điện thoại
+t-a8b698b6 = Rời khỏi điện thoại
+
+# pt: Sai do celular
+# tr: Rời khỏi điện thoại
+t-e5f888b3 = Rời khỏi điện thoại
+
+# pt: Sem limite
+# tr: Không giới hạn
+t-98fe173a = Không giới hạn
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Hiện không có PC. Những gì bạn đổi được lưu ở đây, và bạn kiểm tra rồi áp dụng khi PC quay lại.
+t-f298707b = Hiện không có PC. Những gì bạn đổi được lưu ở đây, và bạn kiểm tra rồi áp dụng khi PC quay lại.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Chỉ nhận được những gì có trong thư mục Xong trên PC. {n} trong thư viện đó chưa có trong thư mục và không hiện ở đây.
+t-ef5defcf = Chỉ nhận được những gì có trong thư mục Xong trên PC. { $n } trong thư viện đó chưa có trong thư mục và không hiện ở đây.
+
+# pt: Tirar {n} e aplicar
+# tr: Gỡ {n} và áp dụng
+t-dca8c588 = Gỡ { $n } và áp dụng
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Tất cả bài đã sẵn sàng trên PC, và những bài tiếp theo sẽ về
+t-8292acf6 = Tất cả bài đã sẵn sàng trên PC, và những bài tiếp theo sẽ về
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Tất cả album, và những album tiếp theo sẽ về
+t-80afaa86 = Tất cả album, và những album tiếp theo sẽ về
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Chạm vào các dòng “Tất cả” để đánh dấu.
+t-3d0e194f = Chạm vào các dòng “Tất cả” để đánh dấu.
+
+# pt: Tudo o que está pronto no PC
+# tr: Mọi thứ đã sẵn sàng trên PC
+t-12cba937 = Mọi thứ đã sẵn sàng trên PC
+
+# pt: Usar
+# tr: Dùng
+t-e89bbd4e = Dùng
+
+# pt: Ver as músicas de {x}
+# tr: Xem các bài của {x}
+t-4728dd2e = Xem các bài của { $x }
+
+# pt: Ver quais
+# tr: Xem những bài nào
+t-9025b8e7 = Xem những bài nào
+
+# pt: Volte e escolha outro.
+# tr: Quay lại và chọn cái khác.
+t-a2db786e = Quay lại và chọn cái khác.
+
+# pt: e mais {n}
+# tr: và {n} mục khác
+t-c82df446 = và { $n } mục khác
+
+# pt: {n} para baixar
+# tr: {n} để tải về
+t-d220c912 = { $n } để tải về
+
+# pt: {n} para escolher
+# tr: {n} để chọn
+t-d96e794c = { $n } để chọn
+
+# pt: {n} saem
+# tr: {n} sẽ rời đi
+t-ad1a4ddf = { $n } sẽ rời đi
+
+# pt: Álbuns mais tocados
+# tr: Album nghe nhiều nhất
+t-7453233c = Album nghe nhiều nhất
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Ngẫu nhiên, để tôi biết hai báo cáo đến từ cùng một nơi mà không biết là của ai. Chạm để đổi.
 t-5adb278c = Ngẫu nhiên, để tôi biết hai báo cáo đến từ cùng một nơi mà không biết là của ai. Chạm để đổi.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = PC đã thu hồi quyền truy cập của điện thoại này. H�
 # tr: Điện thoại sẽ ngừng yêu cầu và đồng bộ. Nhạc đã nhận được vẫn được giữ lại.
 t-40d983ac = Điện thoại sẽ ngừng yêu cầu và đồng bộ. Nhạc đã nhận được vẫn được giữ lại.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Các album bạn chọn trên PC sẽ tự động được gửi sang
-t-b9f22cc2 = Các album bạn chọn trên PC sẽ tự động được gửi sang
+# pt: O que você escolher chega sozinho
+# tr: Những gì bạn chọn sẽ tự về
+t-8065b58b = Những gì bạn chọn sẽ tự về
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
@@ -1632,6 +1992,10 @@ t-05a79849 = Chỉ qua Wi-Fi
 # tr: Hiện chỉ qua relay (chậm, khoảng 0,1 MB/s): đồng bộ chờ kết nối trực tiếp. "Đồng bộ ngay" vẫn chạy.
 t-8e336fa9 = Hiện chỉ qua relay (chậm, khoảng 0,1 MB/s): đồng bộ chờ kết nối trực tiếp. "Đồng bộ ngay" vẫn chạy.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Chỉ những gì đến từ PC và không còn trong lựa chọn mới rời đi. Trên PC không có gì thay đổi. Những gì đã có trên điện thoại vẫn giữ nguyên.
+t-07765419 = Chỉ những gì đến từ PC và không còn trong lựa chọn mới rời đi. Trên PC không có gì thay đổi. Những gì đã có trên điện thoại vẫn giữ nguyên.
+
 # pt: Só sem perdas
 # tr: Chỉ nhạc lossless
 t-777900bc = Chỉ nhạc lossless
@@ -1639,6 +2003,10 @@ t-777900bc = Chỉ nhạc lossless
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Sẽ tự thử lại sau ít phút.
 t-c6c17d6d = Sẽ tự thử lại sau ít phút.
+
+# pt: Tirar {n} do celular?
+# tr: Gỡ {n} khỏi điện thoại?
+t-cfca2313 = Gỡ { $n } khỏi điện thoại?
 
 # pt: Tocando no PC
 # tr: Đang phát trên PC
@@ -1651,10 +2019,6 @@ t-e1e4c340 = tệp mới
 # pt: arquivos novos
 # tr: tệp mới
 t-86dce790 = tệp mới
-
-# pt: e mais {n}
-# tr: và {n} mục khác
-t-c82df446 = và { $n } mục khác
 
 # pt: erro
 # tr: lỗi
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } yêu cầu đang chờ PC trở lại
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} yêu cầu trong hàng đợi: {motivo}. Sẽ tự thử lại.
 t-b9254fb1 = { $naFila } yêu cầu trong hàng đợi: { $motivo }. Sẽ tự thử lại.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} không còn trong lựa chọn và vẫn ở trên điện thoại.
+t-530557ad = { $n } không còn trong lựa chọn và vẫn ở trên điện thoại.
 
 # pt: Última sincronização: {novo}
 # tr: Lần đồng bộ gần nhất: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = từ giờ sẽ tự đăng nhập khi mở
 # tr: chưa thiết lập tài khoản; hãy đăng nhập trong Soulseek › Tài khoản
 t-dcf833a7 = chưa thiết lập tài khoản; hãy đăng nhập trong Soulseek › Tài khoản
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: bộ sưu tập trên PC đã thay đổi; bắt đầu lại danh sách
+t-8312cb6c = bộ sưu tập trên PC đã thay đổi; bắt đầu lại danh sách
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: lựa chọn đã đổi trên PC; hãy kiểm tra lại
+t-f040ef51 = lựa chọn đã đổi trên PC; hãy kiểm tra lại
+
 # pt: a esteira está desligada no PC
 # tr: dây chuyền đang tắt trên máy tính
 t-fa25152b = dây chuyền đang tắt trên máy tính
@@ -2812,9 +3188,17 @@ t-d8f6db27 = không qua đường này
 # tr: máy tính không có cửa sổ: không có gì để điều khiển
 t-5cc3a975 = máy tính không có cửa sổ: không có gì để điều khiển
 
+# pt: o PC não achou a pasta de prontos
+# tr: PC không tìm thấy thư mục Xong
+t-fa89c988 = PC không tìm thấy thư mục Xong
+
 # pt: o PC não está conectado ao Soulseek
 # tr: máy tính chưa kết nối Soulseek
 t-3691cb99 = máy tính chưa kết nối Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: những gì rời khỏi điện thoại đã đổi; hãy kiểm tra lại
+t-780c9aff = những gì rời khỏi điện thoại đã đổi; hãy kiểm tra lại
 
 # pt: pedido não encontrado
 # tr: không tìm thấy yêu cầu
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · tối đa { $a0 }
 # tr:  · loại bỏ những bài không phát trong {a0} tháng
 t-48bbdc74 = {""} · loại bỏ những bài không phát trong { $a0 } tháng
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Lựa chọn đã đổi trên điện thoại khi bạn đang chỉnh sửa. Tôi đã gộp cả hai: hãy kiểm tra và lưu lại.
+t-098b65cd = Lựa chọn đã đổi trên điện thoại khi bạn đang chỉnh sửa. Tôi đã gộp cả hai: hãy kiểm tra và lưu lại.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Không lưu được: { $e }
 # tr: Không bật được kênh: {e}
 t-4862fb5b = Không bật được kênh: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Những gì rời khỏi thiết bị vừa đổi. Hãy lưu lại để kiểm tra.
+t-bd5ae6d1 = Những gì rời khỏi thiết bị vừa đổi. Hãy lưu lại để kiểm tra.
+
 # pt: Para correr
 # tr: Để chạy bộ
 t-bc4e0e38 = Để chạy bộ
@@ -3080,13 +3472,33 @@ t-7e24d0ad = nghệ sĩ
 # tr: nghệ sĩ
 t-71f4cd7a = nghệ sĩ
 
-# pt: as {a0} mais tocadas
+# pt: as curtidas
+# tr: các bài đã thích
+t-0c7b3b08 = các bài đã thích
+
+# pt: as {a0} músicas mais tocadas
 # tr: {a0} bài nghe nhiều nhất
-t-0c0f81d1 = { $a0 } bài nghe nhiều nhất
+t-abfc5e84 = { $a0 } bài nghe nhiều nhất
+
+# pt: música
+# tr: bài
+t-f702a791 = bài
+
+# pt: músicas
+# tr: bài
+t-bb2e48c6 = bài
 
 # pt: o aparelho
 # tr: thiết bị
 t-ec723b58 = thiết bị
+
+# pt: os pedidos do celular
+# tr: các yêu cầu từ điện thoại
+t-d7a2fd50 = các yêu cầu từ điện thoại
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0} album nghe nhiều nhất
+t-4271e4eb = { $a0 } album nghe nhiều nhất
 
 # pt: playlist
 # tr: playlist
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = di chuyển
 # tr: 12 tháng
 t-e5e3db39 = 12 tháng
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 tháng
 t-b76c42c1 = 3 tháng
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 tháng
 t-b98e4012 = 6 tháng
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: NGHỆ SĨ
@@ -5113,13 +5505,13 @@ t-03e9deba = NGHỆ SĨ
 # tr: NGHỆ SĨ TRƯỚC
 t-ae3f303f = NGHỆ SĨ TRƯỚC
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: NGHE NHIỀU NHẤT (VÀ ALBUM CỦA HỌ)
-t-eeb4adf0 = NGHE NHIỀU NHẤT (VÀ ALBUM CỦA HỌ)
-
 # pt: Ainda não conectou
 # tr: Chưa kết nối
 t-d0f67a4b = Chưa kết nối
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Các tùy chọn cộng dồn, và bạn cũng có thể đổi chúng từ điện thoại. Khi có giới hạn, các bài lẻ từng bài vào trước, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
+t-ceb700c2 = Các tùy chọn cộng dồn, và bạn cũng có thể đổi chúng từ điện thoại. Khi có giới hạn, các bài lẻ từng bài vào trước, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
 
 # pt: Cancelar
 # tr: Hủy
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Hủy
 # pt: Conectado agora · {c}
 # tr: Đang kết nối · {c}
 t-c2955ec1 = Đang kết nối · { $c }
+
+# pt: Conferindo…
+# tr: Đang kiểm tra…
+t-cfc236ce = Đang kiểm tra…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Hãy kiểm tra tên có đúng là thiết bị của bạn không trước khi cho phép. Sau khi được phép, thiết bị có thể yêu cầu album, điều khiển trình phát và nhận nhạc; bạn có thể thu hồi từng quyền sau.
@@ -5141,6 +5537,10 @@ t-d91b964d = Điều khiển trình phát
 # tr: Sao chép liên kết
 t-596718e9 = Sao chép liên kết
 
+# pt: Curtidas
+# tr: Đã thích
+t-ab5d87da = Đã thích
+
 # pt: Desligada
 # tr: Tắt
 t-f16429f7 = Tắt
@@ -5148,6 +5548,10 @@ t-f16429f7 = Tắt
 # pt: Desligado
 # tr: Tắt
 t-e7641a39 = Tắt
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Chúng đến từ PC này và không có trong lựa chọn mới. Chúng vẫn ở trên PC, và sẽ quay lại thiết bị nếu bạn chọn lại. Những gì đã có trên thiết bị không bị động tới.
+t-b127e102 = Chúng đến từ PC này và không có trong lựa chọn mới. Chúng vẫn ở trên PC, và sẽ quay lại thiết bị nếu bạn chọn lại. Những gì đã có trên thiết bị không bị động tới.
 
 # pt: Esquecer
 # tr: Quên
@@ -5181,6 +5585,18 @@ t-465a42da = Bật kênh
 # tr: Đổi
 t-a2b99f7e = Đổi
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: BÀI HÁT TỪ PLAYLIST
+t-98066a0d = BÀI HÁT TỪ PLAYLIST
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: BÀI HÁT NGHE NHIỀU NHẤT
+t-8485b9db = BÀI HÁT NGHE NHIỀU NHẤT
+
+# pt: MÚSICAS UMA A UMA
+# tr: BÀI HÁT TỪNG BÀI
+t-32312bc5 = BÀI HÁT TỪNG BÀI
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Chưa chọn gì: không có gì mới được gửi tới thiết bị (những gì đã có vẫn giữ).
 t-cbb18a0a = Chưa chọn gì: không có gì mới được gửi tới thiết bị (những gì đã có vẫn giữ).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = NHỮNG GÌ ĐƯỢC GỬI
 # pt: O canal dos aparelhos está desligado
 # tr: Kênh thiết bị đang tắt
 t-04ee9f7e = Kênh thiết bị đang tắt
+
+# pt: O que foi pedido pelo celular
+# tr: Những gì được yêu cầu từ điện thoại
+t-f54694c2 = Những gì được yêu cầu từ điện thoại
 
 # pt: O que vai para {nome}
 # tr: Những gì được gửi tới {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Thu hồi
 # tr: Không có quyền nhận nhạc: không có gì được gửi tới thiết bị này.
 t-5cfbd926 = Không có quyền nhận nhạc: không có gì được gửi tới thiết bị này.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Luôn gửi nguyên album. Khi có giới hạn, album chọn thủ công được gửi trước, rồi đến nghe nhiều nhất, rồi đến phần còn lại.
-t-1fc29a33 = Luôn gửi nguyên album. Khi có giới hạn, album chọn thủ công được gửi trước, rồi đến nghe nhiều nhất, rồi đến phần còn lại.
+# pt: TAMBÉM
+# tr: CŨNG
+t-661e7f88 = CŨNG
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Xóa khỏi thiết bị những gì đến từ "tất cả" mà không được phát trong thời gian đó. Mục chọn thủ công được giữ lại.
 t-1b498dec = Xóa khỏi thiết bị những gì đến từ "tất cả" mà không được phát trong thời gian đó. Mục chọn thủ công được giữ lại.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Mọi thứ trong thư mục Thành phẩm (opus và m3u), như Syncthing từng làm.
-t-3c690ba7 = Mọi thứ trong thư mục Thành phẩm (opus và m3u), như Syncthing từng làm.
+# pt: Tirar {a0} e salvar
+# tr: Gỡ {a0} và lưu
+t-7e8f29b6 = Gỡ { $a0 } và lưu
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Tất cả những gì có trong thư mục Xong. Những gì được đánh dấu bên dưới chỉ vào trước khi có giới hạn dung lượng.
+t-cf13456a = Tất cả những gì có trong thư mục Xong. Những gì được đánh dấu bên dưới chỉ vào trước khi có giới hạn dung lượng.
 
 # pt: Visto {a0}
 # tr: Đã xem {a0}
 t-9baf927f = Đã xem { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Sẽ rời khỏi {nome}: {a0}
+t-dbc39e1c = Sẽ rời khỏi { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: thiết bị được phép
@@ -5309,6 +5737,10 @@ t-3e2546dd = đang kết nối
 # tr: đang kết nối
 t-82ae43ea = đang kết nối
 
+# pt: e mais {a0}
+# tr: và {a0} nữa
+t-7abbef95 = và { $a0 } nữa
+
 # pt: vale mais {a0} min
 # tr: còn hiệu lực {a0} phút
 t-ca2d0456 = còn hiệu lực { $a0 } phút
@@ -5316,6 +5748,10 @@ t-ca2d0456 = còn hiệu lực { $a0 } phút
 # pt: vale menos de 1 min
 # tr: còn hiệu lực dưới 1 phút
 t-ee96b5b3 = còn hiệu lực dưới 1 phút
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} trên {a1} trên thiết bị
+t-929615f6 = { $a0 } trên { $a1 } trên thiết bị
 
 # pt: {a0} não couberam no limite
 # tr: {a0} không vừa trong giới hạn
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } đã bị loại khi dọn dẹp
 # tr: {pendentes} đang chờ bạn
 t-32bbccef = { $pendentes } đang chờ bạn
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ALBUM TỪ CÁC PLAYLIST
-t-58590746 = ALBUM TỪ CÁC PLAYLIST
+# pt: ÁLBUNS
+# tr: ALBUM
+t-f59852e1 = ALBUM
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ALBUM NGUYÊN TỪ PLAYLIST
+t-a766c725 = ALBUM NGUYÊN TỪ PLAYLIST
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: ALBUM NGHE NHIỀU NHẤT
+t-93f8807c = ALBUM NGHE NHIỀU NHẤT
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Bài hát trùng lặp không được thêm hai lần
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Cách thiết bị hiển thị máy tính này · { $nome }
 # pt: Completar metadados
 # tr: Bổ sung siêu dữ liệu
 t-efb46554 = Bổ sung siêu dữ liệu
-
-# pt: Conferindo…
-# tr: Đang kiểm tra…
-t-cfc236ce = Đang kiểm tra…
 
 # pt: Conferir
 # tr: Kiểm tra

@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
 use futures_util::StreamExt;
 use tokio::io::AsyncWriteExt;
@@ -66,15 +66,61 @@ impl Indice {
 }
 
 /// Uma rodada por pasta de destino ao mesmo tempo (aparelhos diferentes no mesmo processo não se esperam).
-static RODADAS: std::sync::Mutex<Vec<(PathBuf, std::sync::Arc<tokio::sync::Mutex<()>>)>> =
-    std::sync::Mutex::new(Vec::new());
+static RODADAS: std::sync::Mutex<Vec<(PathBuf, std::sync::Arc<Vez>)>> = std::sync::Mutex::new(Vec::new());
 
-fn trava_da_pasta(raiz: &Path) -> std::sync::Arc<tokio::sync::Mutex<()>> {
+#[derive(Default)]
+struct Vez {
+    trava: tokio::sync::Mutex<()>,
+    /// Pediram para a rodada de agora parar (a escolha mudou).
+    parar: AtomicBool,
+}
+
+/// A escolha mudou: a rodada em andamento nesta pasta para em até 250 ms e volta com
+/// [`Relatorio::interrompida`], para outra começar com a lista nova. O que já chegou fica (no lugar, ou nas
+/// partes), e o que ainda for da escolha não vem de novo. Sem rodada, não faz nada.
+pub fn interromper(raiz: &Path) {
+    trava_da_pasta(raiz).parar.store(true, Ordering::Relaxed);
+}
+
+/// O que fazer com a remoção grande (mais de [`MAX_REMOVER`] arquivos).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Remocao {
+    /// Espera a pessoa confirmar.
+    #[default]
+    Trava,
+    /// Confirmada, seja o que for.
+    Confirmada,
+    /// Confirmada na prévia desta escolha, até este tanto de arquivos.
+    DaEscolha { escolha: String, arquivos: usize },
+}
+
+impl From<bool> for Remocao {
+    fn from(confirmada: bool) -> Self {
+        if confirmada {
+            Remocao::Confirmada
+        } else {
+            Remocao::Trava
+        }
+    }
+}
+
+impl Remocao {
+    fn deixa(&self, n: usize, escolha: &str) -> bool {
+        n <= MAX_REMOVER
+            || match self {
+                Remocao::Trava => false,
+                Remocao::Confirmada => true,
+                Remocao::DaEscolha { escolha: e, arquivos } => !e.is_empty() && e == escolha && n <= *arquivos,
+            }
+    }
+}
+
+fn trava_da_pasta(raiz: &Path) -> std::sync::Arc<Vez> {
     let mut v = RODADAS.lock().unwrap();
     if let Some((_, t)) = v.iter().find(|(p, _)| p == raiz) {
         return t.clone();
     }
-    let t = std::sync::Arc::new(tokio::sync::Mutex::new(()));
+    let t = std::sync::Arc::new(Vez::default());
     v.push((raiz.to_path_buf(), t.clone()));
     t
 }
@@ -112,6 +158,10 @@ pub struct Relatorio {
     pub ja_no_aparelho: usize,
     /// Cópias que nós tínhamos posto de um álbum que o aparelho já tinha: foram para as versões.
     pub duplicatas_tiradas: usize,
+    /// Parou no meio porque a escolha mudou ([`interromper`]): falta outra rodada. Nada saiu do aparelho.
+    pub interrompida: bool,
+    /// A impressão da escolha de onde veio a lista (vazia: PC antigo).
+    pub escolha: String,
     pub erros: Vec<String>,
 }
 
@@ -352,46 +402,60 @@ fn dia_de_hoje() -> String {
     jiff::Timestamp::now().strftime("%Y-%m-%d").to_string()
 }
 
-/// Uma rodada de sincronização com o PC. `confirmar_remocao`: tira a trava de remoção grande.
+/// Uma rodada de sincronização com o PC. `remocao`: `true` tira a trava de remoção grande ([`Remocao`]).
 pub async fn sincronizar(
     cliente: &Cliente,
     raiz: &Path,
-    confirmar_remocao: bool,
+    remocao: impl Into<Remocao>,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
-    sincronizar_reconhecendo(cliente, raiz, confirmar_remocao, &HashMap::new(), progresso).await
+    sincronizar_reconhecendo(cliente, raiz, remocao, &HashMap::new(), progresso).await
 }
 
 /// Como [`sincronizar`], reconhecendo os álbuns que o aparelho já tem e que não fomos nós que pusemos:
 /// `alheios` é chave aproximada ([`crate::manifesto::chave_aproximada`]) → quantas faixas dela existem
 /// no aparelho fora do nosso índice. Um álbum do manifesto com a mesma chave e pelo menos tantas faixas
 /// de áudio não é baixado; se nós já tínhamos posto uma cópia dele, ela vai para as versões (30 dias).
-/// Álbum incompleto no aparelho continua vindo inteiro.
+/// Álbum incompleto no aparelho continua vindo inteiro. Do álbum parcial (só as músicas escolhidas), só
+/// dispensa quem tem o disco todo.
 pub async fn sincronizar_reconhecendo(
     cliente: &Cliente,
     raiz: &Path,
-    confirmar_remocao: bool,
+    remocao: impl Into<Remocao>,
     alheios: &HashMap<String, usize>,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
     // uma rodada por vez: duas juntas gravavam na mesma parte (`<hash>.part`), o hash não conferia e nada
     // chegava (1.0.4 no celular: botão, periódica, "agora" e aviso do PC abriam rodadas ao mesmo tempo)
-    let trava = trava_da_pasta(raiz);
-    let _uma = trava.lock().await;
+    let remocao = remocao.into();
+    let vez = trava_da_pasta(raiz);
+    let _uma = vez.trava.lock().await;
+    // a partir daqui a lista é a de agora: um pedido de parar de antes já está atendido
+    vez.parar.store(false, Ordering::Relaxed);
     std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
     limpar_versoes(raiz, agora());
     let v: Value = cliente.chamar(Operacao::Manifesto).await?;
     let mut m: Manifesto = serde_json::from_value(v).map_err(|e| ErroRemoto::novo(codigos::INTERNO, e.to_string()))?;
     let mut indice = Indice::ler(raiz);
-    let mut r = Relatorio::default();
+    let mut r = Relatorio {
+        escolha: m.escolha.clone(),
+        ..Default::default()
+    };
     let dia = dia_de_hoje();
 
     // o que o aparelho já tem por outro caminho: não vem, e a nossa cópia repetida sai
     if !alheios.is_empty() {
         let mut ficam = Vec::with_capacity(m.albuns.len());
         for al in std::mem::take(&mut m.albuns) {
-            let faixas = al.arquivos.iter().filter(|a| e_audio(&a.caminho)).count();
-            let ja_tem = !al.chave.is_empty() && faixas > 0 && alheios.get(&al.chave).is_some_and(|n| *n >= faixas);
+            let faixas = al
+                .musicas_no_pc
+                .unwrap_or_else(|| al.arquivos.iter().filter(|a| e_audio(&a.caminho)).count());
+            let chave = if al.chave.is_empty() {
+                &al.chave_parcial
+            } else {
+                &al.chave
+            };
+            let ja_tem = !chave.is_empty() && faixas > 0 && alheios.get(chave).is_some_and(|n| *n >= faixas);
             if !ja_tem {
                 ficam.push(al);
                 continue;
@@ -503,6 +567,9 @@ pub async fn sincronizar_reconhecendo(
                     None => break,
                 },
                 _ = tique.tick() => {
+                    if vez.parar.load(Ordering::Relaxed) {
+                        return Ok(true);
+                    }
                     somar(&mut prog);
                     progresso(&prog);
                     continue;
@@ -592,7 +659,7 @@ pub async fn sincronizar_reconhecendo(
                 })
                 .await;
         }
-        Ok::<(), ErroRemoto>(())
+        Ok::<bool, ErroRemoto>(false)
     };
     // o consumidor manda: quando ele termina (ou falha), os downloads em andamento são largados
     let fim = {
@@ -607,9 +674,17 @@ pub async fn sincronizar_reconhecendo(
             }
         }
     };
-    if let Err(e) = fim {
-        indice.gravar(raiz).map_err(io)?;
-        return Err(e);
+    match fim {
+        Ok(false) if !vez.parar.load(Ordering::Relaxed) => {}
+        Ok(_) => {
+            indice.gravar(raiz).map_err(io)?;
+            r.interrompida = true;
+            return Ok(r);
+        }
+        Err(e) => {
+            indice.gravar(raiz).map_err(io)?;
+            return Err(e);
+        }
     }
 
     // o que saiu do manifesto (e fomos nós que pusemos) sai do aparelho; álbum adiado (sendo
@@ -626,7 +701,7 @@ pub async fn sincronizar_reconhecendo(
         .filter(|k| !no_manifesto.contains(k.as_str()) && !adiado(k))
         .cloned()
         .collect();
-    if sair.len() > MAX_REMOVER && !confirmar_remocao {
+    if !remocao.deixa(sair.len(), &m.escolha) {
         r.retidos = sair.len();
     } else {
         for k in sair {
@@ -686,6 +761,24 @@ mod testes {
         assert_eq!(dia_em_segundos("2026-12-06"), Some(1_796_515_200));
         assert_eq!(dia_em_segundos("2026-13-01"), None);
         assert_eq!(dia_em_segundos("lixo"), None);
+    }
+
+    #[test]
+    fn remocao_grande_so_com_a_confirmacao_daquela_escolha() {
+        let da = |n| Remocao::DaEscolha {
+            escolha: "abc".into(),
+            arquivos: n,
+        };
+        assert!(Remocao::Trava.deixa(MAX_REMOVER, "abc") && !Remocao::Trava.deixa(MAX_REMOVER + 1, "abc"));
+        assert!(Remocao::Confirmada.deixa(9_999, ""));
+        assert!(da(500).deixa(500, "abc"));
+        assert!(!da(500).deixa(501, "abc"), "mais do que a pessoa viu");
+        assert!(!da(500).deixa(400, "outra"), "a escolha já é outra");
+        let vazia = Remocao::DaEscolha {
+            escolha: String::new(),
+            arquivos: 500,
+        };
+        assert!(!vazia.deixa(400, ""), "PC antigo não diz a escolha");
     }
 
     #[test]

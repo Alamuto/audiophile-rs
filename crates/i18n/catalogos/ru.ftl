@@ -32,6 +32,14 @@ t-0df84d4a = в выпуске нет SHA-256
 # tr: нет соединения
 t-c3c74428 = нет соединения
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Коллекция на ПК сейчас меняется. Попробуйте ещё раз немного позже.
+t-a4b09184 = Коллекция на ПК сейчас меняется. Попробуйте ещё раз немного позже.
+
+# pt: O PC não respondeu
+# tr: ПК не ответил
+t-6609c6df = ПК не ответил
+
 # pt: Não deu: {message}
 # tr: Не получилось: {message}
 t-bc1a1d3f = Не получилось: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Нет связанных ПК
 # pt: Não deu para parear
 # tr: Не удалось связать
 t-48d330c9 = Не удалось связать
-
-# pt: O PC não respondeu
-# tr: ПК не ответил
-t-6609c6df = ПК не ответил
 
 # pt: O PC tirou o acesso
 # tr: ПК отозвал доступ
@@ -1460,6 +1464,362 @@ t-e013fe96 = Ваша очередь
 # tr: синхронизировано · {origem}
 t-b7fb14c6 = синхронизировано · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Выбор тоже изменился на ПК. Я объединил оба: проверьте перед применением.
+t-8d071858 = Выбор тоже изменился на ПК. Я объединил оба: проверьте перед применением.
+
+# pt: A lista do PC ainda não veio
+# tr: Список с ПК ещё не пришёл
+t-0e272078 = Список с ПК ещё не пришёл
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Список с ПК не пришёл: {motivo}
+t-7254f2ed = Список с ПК не пришёл: { $motivo }
+
+# pt: Aplicando…
+# tr: Применяется…
+t-709ad462 = Применяется…
+
+# pt: Aplicar
+# tr: Применить
+t-9d5e19e3 = Применить
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Их треки и те, что появятся позже
+t-c044091b = Их треки и те, что появятся позже
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Опции складываются: придёт всё, что есть в любой из них.
+t-ddec7abb = Опции складываются: придёт всё, что есть в любой из них.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Те, что вам понравились, на ПК или здесь
+t-1009b6ed = Те, что вам понравились, на ПК или здесь
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: Все {n} треков, готовых на ПК, и следующие, которые придут
+t-7d22fc4b = Все { $n } треков, готовых на ПК, и следующие, которые придут
+
+# pt: Buscar artista
+# tr: Найти исполнителя
+t-c50fec73 = Найти исполнителя
+
+# pt: Buscar música, artista ou álbum
+# tr: Найти трек, исполнителя или альбом
+t-84dff437 = Найти трек, исполнителя или альбом
+
+# pt: Buscar playlist
+# tr: Найти плейлист
+t-70212db1 = Найти плейлист
+
+# pt: Buscar álbum ou artista
+# tr: Найти альбом или исполнителя
+t-0a8322d3 = Найти альбом или исполнителя
+
+# pt: Busque e marque as que quiser
+# tr: Ищите и отмечайте нужные
+t-05df33b4 = Ищите и отмечайте нужные
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: С включённым «Всё» и без лимита места придёт всё. Опции ниже работают, только если задан лимит.
+t-fc492529 = С включённым «Всё» и без лимита места придёт всё. Опции ниже работают, только если задан лимит.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: С включённым «Всё» опции ниже показывают, что войдёт первым в выделенное место.
+t-53fc4456 = С включённым «Всё» опции ниже показывают, что войдёт первым в выделенное место.
+
+# pt: Conferir a escolha
+# tr: Проверить выбор
+t-c32970f5 = Проверить выбор
+
+# pt: Conferir e aplicar
+# tr: Проверить и применить
+t-4726202c = Проверить и применить
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Проверьте написание или смените фильтр.
+t-5f26ab61 = Проверьте написание или смените фильтр.
+
+# pt: Descartar
+# tr: Отменить
+t-98568a5a = Отменить
+
+# pt: Desmarcar todos
+# tr: Снять все
+t-1a62c54c = Снять все
+
+# pt: Desmarcar {x}
+# tr: Снять «{x}»
+t-b4d3d0bb = Снять «{ $x }»
+
+# pt: E o que entrar nele depois
+# tr: И то, что попадёт в него позже
+t-71c76592 = И то, что попадёт в него позже
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Он читается при первом подключении телефона к ПК. Потом сохраняется, и выбирать можно даже без ПК.
+t-41cf2b0a = Он читается при первом подключении телефона к ПК. Потом сохраняется, и выбирать можно даже без ПК.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Сначала идут треки по одному, потом остальное, выбранное вручную, самые прослушиваемые и в конце то, что останется.
+t-da36909c = Сначала идут треки по одному, потом остальное, выбранное вручную, самые прослушиваемые и в конце то, что останется.
+
+# pt: Escolha aplicada
+# tr: Выбор применён
+t-e7579347 = Выбор применён
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Выбор сохранён на ПК. Включите «Получать музыку с ПК», чтобы он пришёл.
+t-c21a2a8d = Выбор сохранён на ПК. Включите «Получать музыку с ПК», чтобы он пришёл.
+
+# pt: Escolher as músicas
+# tr: Выбрать треки
+t-6e23498f = Выбрать треки
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Выбранные, которых уже нет на ПК
+t-cc3dbadb = Выбранные, которых уже нет на ПК
+
+# pt: Esconder a lista
+# tr: Скрыть список
+t-26b23212 = Скрыть список
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Этого альбома уже нет в списке на ПК
+t-7e17b9ad = Этого альбома уже нет в списке на ПК
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Не хватает: {a}. Задайте лимит места или выберите меньше.
+t-05dbc78f = Не хватает: { $a }. Задайте лимит места или выберите меньше.
+
+# pt: Fazendo a conta no PC…
+# tr: Считаем на ПК…
+t-4c60560c = Считаем на ПК…
+
+# pt: Fora do limite de espaço
+# tr: Сверх лимита места
+t-da58a5e7 = Сверх лимита места
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Сохранено здесь. Для проверки и применения нужен ПК.
+t-d489c8e7 = Сохранено здесь. Для проверки и применения нужен ПК.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Есть изменения, которые ещё не применены
+t-8d11bf78 = Есть изменения, которые ещё не применены
+
+# pt: Inteiros
+# tr: Целые
+t-587f3090 = Целые
+
+# pt: Já vem com o artista
+# tr: Уже с исполнителем
+t-9f4926cb = Уже с исполнителем
+
+# pt: Já vem com o álbum
+# tr: Уже с альбомом
+t-51575583 = Уже с альбомом
+
+# pt: Lendo a lista do PC…
+# tr: Читаем список с ПК…
+t-63d11491 = Читаем список с ПК…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Читаем список с ПК… {n}
+t-4b12923d = Читаем список с ПК… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Брать целые альбомы
+t-c715016e = Брать целые альбомы
+
+# pt: Ligar agora
+# tr: Включить сейчас
+t-3b0dafbc = Включить сейчас
+
+# pt: Limite de espaço no celular
+# tr: Лимит места на телефоне
+t-47b7ba59 = Лимит места на телефоне
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Очистка включена: на ПК отсюда уходит всё, что пришло через «Всё» и не звучало {n} мес.
+t-318a6590 = Очистка включена: на ПК отсюда уходит всё, что пришло через «Всё» и не звучало { $n } мес.
+
+# pt: Mais tocadas
+# tr: Самые прослушиваемые
+t-cd4950e0 = Самые прослушиваемые
+
+# pt: Marcados ({n})
+# tr: Отмечено ({n})
+t-847b7e88 = Отмечено ({ $n })
+
+# pt: Marcar todos
+# tr: Отметить все
+t-1e1c83ae = Отметить все
+
+# pt: Marcar {x}
+# tr: Отметить «{x}»
+t-d0b1dffd = Отметить «{ $x }»
+
+# pt: Músicas mais tocadas
+# tr: Самые прослушиваемые треки
+t-f9df7cbb = Самые прослушиваемые треки
+
+# pt: Músicas uma a uma
+# tr: Треки по одному
+t-fa5e5065 = Треки по одному
+
+# pt: Nada escolhido
+# tr: Ничего не выбрано
+t-76f4f7f7 = Ничего не выбрано
+
+# pt: Nada marcado ainda
+# tr: Пока ничего не отмечено
+t-c8019c11 = Пока ничего не отмечено
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Ничего нового не придёт, а то, что уже на телефоне, останется.
+t-483c1124 = Ничего нового не придёт, а то, что уже на телефоне, останется.
+
+# pt: Nada: já está tudo aqui
+# tr: Ничего: всё уже здесь
+t-f8339cdb = Ничего: всё уже здесь
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: На ПК и в этом телефоне. Список меняется сам по тому, что вы слушаете.
+t-3945aecd = На ПК и в этом телефоне. Список меняется сам по тому, что вы слушаете.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: На ПК они остаются и вернутся, если выбрать их снова. То, что не пришло с ПК, не трогается.
+t-1c550db8 = На ПК они остаются и вернутся, если выбрать их снова. То, что не пришло с ПК, не трогается.
+
+# pt: No celular, no fim
+# tr: На телефоне по завершении
+t-47af7d6b = На телефоне по завершении
+
+# pt: Não cabe no celular
+# tr: Не помещается на телефон
+t-4fccb17e = Не помещается на телефон
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Audiophile на ПК пока не умеет принимать выбор отсюда. Обновите программу на ПК. А пока продолжает приходить то, что выбрано там, в разделе «Устройства».
+t-523a3812 = Audiophile на ПК пока не умеет принимать выбор отсюда. Обновите программу на ПК. А пока продолжает приходить то, что выбрано там, в разделе «Устройства».
+
+# pt: O que eu pedi daqui
+# tr: Что я запросил отсюда
+t-f6e81d3d = Что я запросил отсюда
+
+# pt: O que recebo do PC
+# tr: Что я получаю с ПК
+t-b4a3fe99 = Что я получаю с ПК
+
+# pt: O álbum inteiro
+# tr: Весь альбом
+t-9185d8b6 = Весь альбом
+
+# pt: O álbum vem inteiro.
+# tr: Весь альбом придёт.
+t-ae28ac9c = Весь альбом придёт.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Запросы, сделанные на этом телефоне, придут, как только будут готовы
+t-2d0f7b86 = Запросы, сделанные на этом телефоне, придут, как только будут готовы
+
+# pt: Outro número
+# tr: Другое число
+t-0c0aba1e = Другое число
+
+# pt: Para baixar
+# tr: К загрузке
+t-33619016 = К загрузке
+
+# pt: Quantas músicas mais tocadas?
+# tr: Сколько самых прослушиваемых треков?
+t-dd2e1a95 = Сколько самых прослушиваемых треков?
+
+# pt: Quantos álbuns mais tocados?
+# tr: Сколько самых прослушиваемых альбомов?
+t-19cf9528 = Сколько самых прослушиваемых альбомов?
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Получение музыки с ПК выключено на этом телефоне.
+t-56ed624f = Получение музыки с ПК выключено на этом телефоне.
+
+# pt: Saem do celular
+# tr: Уходят с телефона
+t-a8b698b6 = Уходят с телефона
+
+# pt: Sai do celular
+# tr: Уходит с телефона
+t-e5f888b3 = Уходит с телефона
+
+# pt: Sem limite
+# tr: Без лимита
+t-98fe173a = Без лимита
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Сейчас ПК нет. Всё, что вы меняете, сохраняется здесь, а проверить и применить можно, когда он вернётся.
+t-f298707b = Сейчас ПК нет. Всё, что вы меняете, сохраняется здесь, а проверить и применить можно, когда он вернётся.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Можно получить только то, что есть в папке «Готовые» на ПК. {n} из тамошней библиотеки там ещё нет, и здесь они не появляются.
+t-ef5defcf = Можно получить только то, что есть в папке «Готовые» на ПК. { $n } из тамошней библиотеки там ещё нет, и здесь они не появляются.
+
+# pt: Tirar {n} e aplicar
+# tr: Убрать {n} и применить
+t-dca8c588 = Убрать { $n } и применить
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Все треки, готовые на ПК, и следующие, которые придут
+t-8292acf6 = Все треки, готовые на ПК, и следующие, которые придут
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Все альбомы и следующие, которые придут
+t-80afaa86 = Все альбомы и следующие, которые придут
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Нажмите на строки «Все», чтобы отметить.
+t-3d0e194f = Нажмите на строки «Все», чтобы отметить.
+
+# pt: Tudo o que está pronto no PC
+# tr: Всё, что готово на ПК
+t-12cba937 = Всё, что готово на ПК
+
+# pt: Usar
+# tr: Использовать
+t-e89bbd4e = Использовать
+
+# pt: Ver as músicas de {x}
+# tr: Смотреть треки: {x}
+t-4728dd2e = Смотреть треки: { $x }
+
+# pt: Ver quais
+# tr: Смотреть какие
+t-9025b8e7 = Смотреть какие
+
+# pt: Volte e escolha outro.
+# tr: Вернитесь и выберите другой.
+t-a2db786e = Вернитесь и выберите другой.
+
+# pt: e mais {n}
+# tr: и ещё {n}
+t-c82df446 = и ещё { $n }
+
+# pt: {n} para baixar
+# tr: {n} к загрузке
+t-d220c912 = { $n } к загрузке
+
+# pt: {n} para escolher
+# tr: {n} к выбору
+t-d96e794c = { $n } к выбору
+
+# pt: {n} saem
+# tr: {n} уйдут
+t-ad1a4ddf = { $n } уйдут
+
+# pt: Álbuns mais tocados
+# tr: Самые прослушиваемые альбомы
+t-7453233c = Самые прослушиваемые альбомы
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Случайный код: по нему видно, что два отчёта пришли из одного места, но не видно чьи. Нажмите, чтобы сменить.
 t-5adb278c = Случайный код: по нему видно, что два отчёта пришли из одного места, но не видно чьи. Нажмите, чтобы сменить.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = ПК отозвал доступ этого телефона. За�
 # tr: Телефон перестаёт делать запросы и синхронизироваться. Уже полученная музыка остаётся.
 t-40d983ac = Телефон перестаёт делать запросы и синхронизироваться. Уже полученная музыка остаётся.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Альбомы, которые вы выберете на ПК, приходят сами
-t-b9f22cc2 = Альбомы, которые вы выберете на ПК, приходят сами
+# pt: O que você escolher chega sozinho
+# tr: Что выберете, придёт само
+t-8065b58b = Что выберете, придёт само
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
@@ -1632,6 +1992,10 @@ t-05a79849 = Только по Wi-Fi
 # tr: Сейчас только через ретранслятор (медленно, около 0,1 МБ/с): синхронизация ждёт прямого соединения. «Синхронизировать сейчас» запустится всё равно.
 t-8e336fa9 = Сейчас только через ретранслятор (медленно, около 0,1 МБ/с): синхронизация ждёт прямого соединения. «Синхронизировать сейчас» запустится всё равно.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Уходит только то, что пришло с ПК и больше не входит в выбор. На ПК ничего не меняется. То, что уже было на телефоне, остаётся.
+t-07765419 = Уходит только то, что пришло с ПК и больше не входит в выбор. На ПК ничего не меняется. То, что уже было на телефоне, остаётся.
+
 # pt: Só sem perdas
 # tr: Только без потерь
 t-777900bc = Только без потерь
@@ -1639,6 +2003,10 @@ t-777900bc = Только без потерь
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Скоро попробует снова сам.
 t-c6c17d6d = Скоро попробует снова сам.
+
+# pt: Tirar {n} do celular?
+# tr: Убрать {n} с телефона?
+t-cfca2313 = Убрать { $n } с телефона?
 
 # pt: Tocando no PC
 # tr: Играет на ПК
@@ -1651,10 +2019,6 @@ t-e1e4c340 = новый файл
 # pt: arquivos novos
 # tr: новых файлов
 t-86dce790 = новых файлов
-
-# pt: e mais {n}
-# tr: и ещё {n}
-t-c82df446 = и ещё { $n }
 
 # pt: erro
 # tr: ошибка
@@ -1687,6 +2051,10 @@ t-c2142074 = Запросов ждут возвращения ПК: { $naFila }
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: Запросов в очереди: {naFila}. {motivo}. Повторится автоматически.
 t-b9254fb1 = Запросов в очереди: { $naFila }. { $motivo }. Повторится автоматически.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} больше не входят в выбор и остаются на телефоне.
+t-530557ad = { $n } больше не входят в выбор и остаются на телефоне.
 
 # pt: Última sincronização: {novo}
 # tr: Последняя синхронизация: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = теперь входит сам при запуске
 # tr: аккаунт не настроен; войдите в Soulseek › Аккаунт
 t-dcf833a7 = аккаунт не настроен; войдите в Soulseek › Аккаунт
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: коллекция на ПК изменилась; начните список заново
+t-8312cb6c = коллекция на ПК изменилась; начните список заново
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: выбор изменился на ПК; проверьте ещё раз
+t-f040ef51 = выбор изменился на ПК; проверьте ещё раз
+
 # pt: a esteira está desligada no PC
 # tr: конвейер выключен на ПК
 t-fa25152b = конвейер выключен на ПК
@@ -2812,9 +3188,17 @@ t-d8f6db27 = не так
 # tr: у ПК нет окна: нечем управлять
 t-5cc3a975 = у ПК нет окна: нечем управлять
 
+# pt: o PC não achou a pasta de prontos
+# tr: ПК не нашёл папку «Готовые»
+t-fa89c988 = ПК не нашёл папку «Готовые»
+
 # pt: o PC não está conectado ao Soulseek
 # tr: ПК не подключён к Soulseek
 t-3691cb99 = ПК не подключён к Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: то, что уходит с телефона, изменилось; проверьте ещё раз
+t-780c9aff = то, что уходит с телефона, изменилось; проверьте ещё раз
 
 # pt: pedido não encontrado
 # tr: запрос не найден
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · до { $a0 }
 # tr:  · убирает то, что не играло {a0} мес.
 t-48bbdc74 = {""} · убирает то, что не играло { $a0 } мес.
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Выбор изменился на телефоне, пока вы редактировали. Я объединил оба: проверьте и сохраните ещё раз.
+t-098b65cd = Выбор изменился на телефоне, пока вы редактировали. Я объединил оба: проверьте и сохраните ещё раз.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Не удалось сохранить: { $e }
 # tr: Канал не запустился: {e}
 t-4862fb5b = Канал не запустился: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: То, что уходит с устройства, только что изменилось. Сохраните ещё раз, чтобы проверить.
+t-bd5ae6d1 = То, что уходит с устройства, только что изменилось. Сохраните ещё раз, чтобы проверить.
+
 # pt: Para correr
 # tr: Для бега
 t-bc4e0e38 = Для бега
@@ -3080,13 +3472,33 @@ t-7e24d0ad = исполнитель
 # tr: исполнителей
 t-71f4cd7a = исполнителей
 
-# pt: as {a0} mais tocadas
-# tr: {a0} самых прослушиваемых
-t-0c0f81d1 = { $a0 } самых прослушиваемых
+# pt: as curtidas
+# tr: понравившиеся треки
+t-0c7b3b08 = понравившиеся треки
+
+# pt: as {a0} músicas mais tocadas
+# tr: {a0} самых прослушиваемых треков
+t-abfc5e84 = { $a0 } самых прослушиваемых треков
+
+# pt: música
+# tr: трек
+t-f702a791 = трек
+
+# pt: músicas
+# tr: треков
+t-bb2e48c6 = треков
 
 # pt: o aparelho
 # tr: устройство
 t-ec723b58 = устройство
+
+# pt: os pedidos do celular
+# tr: запросы с телефона
+t-d7a2fd50 = запросы с телефона
+
+# pt: os {a0} álbuns mais tocados
+# tr: {a0} самых прослушиваемых альбомов
+t-4271e4eb = { $a0 } самых прослушиваемых альбомов
 
 # pt: playlist
 # tr: плейлист
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = перейти
 # tr: 12 месяцев
 t-e5e3db39 = 12 месяцев
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 месяца
 t-b76c42c1 = 3 месяца
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 месяцев
 t-b98e4012 = 6 месяцев
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ИСПОЛНИТЕЛИ
@@ -5113,13 +5505,13 @@ t-03e9deba = ИСПОЛНИТЕЛИ
 # tr: СНАЧАЛА ИСПОЛНИТЕЛИ
 t-ae3f303f = СНАЧАЛА ИСПОЛНИТЕЛИ
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: САМЫЕ ПРОСЛУШИВАЕМЫЕ (И ИХ АЛЬБОМЫ)
-t-eeb4adf0 = САМЫЕ ПРОСЛУШИВАЕМЫЕ (И ИХ АЛЬБОМЫ)
-
 # pt: Ainda não conectou
 # tr: Ещё не подключалось
 t-d0f67a4b = Ещё не подключалось
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Опции складываются, и их можно менять и с телефона. С лимитом сначала идут треки по одному, потом остальное, выбранное вручную, самые прослушиваемые и в конце то, что останется.
+t-ceb700c2 = Опции складываются, и их можно менять и с телефона. С лимитом сначала идут треки по одному, потом остальное, выбранное вручную, самые прослушиваемые и в конце то, что останется.
 
 # pt: Cancelar
 # tr: Отмена
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Отмена
 # pt: Conectado agora · {c}
 # tr: Сейчас подключено · {c}
 t-c2955ec1 = Сейчас подключено · { $c }
+
+# pt: Conferindo…
+# tr: Проверка…
+t-cfc236ce = Проверка…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Убедитесь, что это имя вашего устройства, прежде чем разрешать. После разрешения оно сможет заказывать альбомы, управлять плеером и получать музыку; каждое право потом можно отозвать.
@@ -5141,6 +5537,10 @@ t-d91b964d = Управлять плеером
 # tr: Копировать ссылку
 t-596718e9 = Копировать ссылку
 
+# pt: Curtidas
+# tr: Понравилось
+t-ab5d87da = Понравилось
+
 # pt: Desligada
 # tr: Выключено
 t-f16429f7 = Выключено
@@ -5148,6 +5548,10 @@ t-f16429f7 = Выключено
 # pt: Desligado
 # tr: Выключено
 t-e7641a39 = Выключено
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Они пришли с этого ПК и не входят в новый выбор. Они остаются на ПК и вернутся на устройство, если выбрать их снова. То, что уже было на устройстве, не трогается.
+t-b127e102 = Они пришли с этого ПК и не входят в новый выбор. Они остаются на ПК и вернутся на устройство, если выбрать их снова. То, что уже было на устройстве, не трогается.
 
 # pt: Esquecer
 # tr: Забыть
@@ -5181,6 +5585,18 @@ t-465a42da = Включить канал
 # tr: Изменить
 t-a2b99f7e = Изменить
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: ТРЕКИ ИЗ ПЛЕЙЛИСТОВ
+t-98066a0d = ТРЕКИ ИЗ ПЛЕЙЛИСТОВ
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: САМЫЕ ПРОСЛУШИВАЕМЫЕ ТРЕКИ
+t-8485b9db = САМЫЕ ПРОСЛУШИВАЕМЫЕ ТРЕКИ
+
+# pt: MÚSICAS UMA A UMA
+# tr: ТРЕКИ ПО ОДНОМУ
+t-32312bc5 = ТРЕКИ ПО ОДНОМУ
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Ничего не выбрано: на устройство ничего нового не попадёт (то, что уже там, остаётся).
 t-cbb18a0a = Ничего не выбрано: на устройство ничего нового не попадёт (то, что уже там, остаётся).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = ЧТО ПЕРЕДАЁТСЯ
 # pt: O canal dos aparelhos está desligado
 # tr: Канал устройств выключен
 t-04ee9f7e = Канал устройств выключен
+
+# pt: O que foi pedido pelo celular
+# tr: Что запрошено с телефона
+t-f54694c2 = Что запрошено с телефона
 
 # pt: O que vai para {nome}
 # tr: Что передаётся на {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Отозвать
 # tr: Без права получать музыку на это устройство ничего не передаётся.
 t-5cfbd926 = Без права получать музыку на это устройство ничего не передаётся.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Всегда альбомы целиком. При лимите сначала идёт выбранное вручную, затем самые прослушиваемые, затем остальное.
-t-1fc29a33 = Всегда альбомы целиком. При лимите сначала идёт выбранное вручную, затем самые прослушиваемые, затем остальное.
+# pt: TAMBÉM
+# tr: ТАКЖЕ
+t-661e7f88 = ТАКЖЕ
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Убирает с устройства то, что пришло через «всё» и не играло там за это время. Выбранное вручную остаётся.
 t-1b498dec = Убирает с устройства то, что пришло через «всё» и не играло там за это время. Выбранное вручную остаётся.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Всё, что в папке «Готовые» (opus и m3u), как раньше делал Syncthing.
-t-3c690ba7 = Всё, что в папке «Готовые» (opus и m3u), как раньше делал Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: Убрать {a0} и сохранить
+t-7e8f29b6 = Убрать { $a0 } и сохранить
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Всё, что в папке «Готовые». То, что отмечено ниже, входит первым только при лимите места.
+t-cf13456a = Всё, что в папке «Готовые». То, что отмечено ниже, входит первым только при лимите места.
 
 # pt: Visto {a0}
 # tr: Был в сети {a0}
 t-9baf927f = Был в сети { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Уйдут из {nome}: {a0}
+t-dbc39e1c = Уйдут из { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: устройство разрешено
@@ -5309,6 +5737,10 @@ t-3e2546dd = в сети
 # tr: в сети
 t-82ae43ea = в сети
 
+# pt: e mais {a0}
+# tr: и ещё {a0}
+t-7abbef95 = и ещё { $a0 }
+
 # pt: vale mais {a0} min
 # tr: действует ещё {a0} мин
 t-ca2d0456 = действует ещё { $a0 } мин
@@ -5316,6 +5748,10 @@ t-ca2d0456 = действует ещё { $a0 } мин
 # pt: vale menos de 1 min
 # tr: действует меньше 1 мин
 t-ee96b5b3 = действует меньше 1 мин
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} из {a1} на устройстве
+t-929615f6 = { $a0 } из { $a1 } на устройстве
 
 # pt: {a0} não couberam no limite
 # tr: {a0} не поместились в лимит
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } убрано при очистке
 # tr: Ждут вас: {pendentes}
 t-32bbccef = Ждут вас: { $pendentes }
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: АЛЬБОМЫ ИЗ ПЛЕЙЛИСТОВ
-t-58590746 = АЛЬБОМЫ ИЗ ПЛЕЙЛИСТОВ
+# pt: ÁLBUNS
+# tr: АЛЬБОМЫ
+t-f59852e1 = АЛЬБОМЫ
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ЦЕЛЫЕ АЛЬБОМЫ ИЗ ПЛЕЙЛИСТОВ
+t-a766c725 = ЦЕЛЫЕ АЛЬБОМЫ ИЗ ПЛЕЙЛИСТОВ
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: САМЫЕ ПРОСЛУШИВАЕМЫЕ АЛЬБОМЫ
+t-93f8807c = САМЫЕ ПРОСЛУШИВАЕМЫЕ АЛЬБОМЫ
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Повторяющиеся треки не добавляются дважды
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Как устройство показывает этот комп�
 # pt: Completar metadados
 # tr: Дополнить метаданные
 t-efb46554 = Дополнить метаданные
-
-# pt: Conferindo…
-# tr: Проверка…
-t-cfc236ce = Проверка…
 
 # pt: Conferir
 # tr: Проверить

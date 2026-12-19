@@ -32,6 +32,14 @@ t-0df84d4a = η έκδοση δεν έχει SHA-256
 # tr: χωρίς σύνδεση
 t-c3c74428 = χωρίς σύνδεση
 
+# pt: A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+# tr: Η συλλογή του PC αλλάζει τώρα. Δοκιμάστε ξανά σε λίγο.
+t-a4b09184 = Η συλλογή του PC αλλάζει τώρα. Δοκιμάστε ξανά σε λίγο.
+
+# pt: O PC não respondeu
+# tr: Το PC δεν απάντησε
+t-6609c6df = Το PC δεν απάντησε
+
 # pt: Não deu: {message}
 # tr: Δεν έγινε: {message}
 t-bc1a1d3f = Δεν έγινε: { $message }
@@ -199,10 +207,6 @@ t-c749f471 = Δεν υπάρχει συζευγμένο PC
 # pt: Não deu para parear
 # tr: Δεν ήταν δυνατή η σύζευξη
 t-48d330c9 = Δεν ήταν δυνατή η σύζευξη
-
-# pt: O PC não respondeu
-# tr: Το PC δεν απάντησε
-t-6609c6df = Το PC δεν απάντησε
 
 # pt: O PC tirou o acesso
 # tr: Το PC αφαίρεσε την πρόσβαση
@@ -1460,6 +1464,362 @@ t-e013fe96 = Η ουρά σας
 # tr: συγχρονισμένοι · {origem}
 t-b7fb14c6 = συγχρονισμένοι · { $origem }
 
+# pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
+# tr: Η επιλογή άλλαξε και στο PC. Τις ένωσα: ελέγξτε πριν εφαρμόσετε.
+t-8d071858 = Η επιλογή άλλαξε και στο PC. Τις ένωσα: ελέγξτε πριν εφαρμόσετε.
+
+# pt: A lista do PC ainda não veio
+# tr: Η λίστα του PC δεν έχει έρθει ακόμα
+t-0e272078 = Η λίστα του PC δεν έχει έρθει ακόμα
+
+# pt: A lista do PC não veio: {motivo}
+# tr: Η λίστα του PC δεν ήρθε: {motivo}
+t-7254f2ed = Η λίστα του PC δεν ήρθε: { $motivo }
+
+# pt: Aplicando…
+# tr: Εφαρμογή…
+t-709ad462 = Εφαρμογή…
+
+# pt: Aplicar
+# tr: Εφαρμογή
+t-9d5e19e3 = Εφαρμογή
+
+# pt: As músicas delas, e as que entrarem depois
+# tr: Τα κομμάτια τους, και όσα έρθουν αργότερα
+t-c044091b = Τα κομμάτια τους, και όσα έρθουν αργότερα
+
+# pt: As opções se somam: chega o que estiver em qualquer uma delas.
+# tr: Οι επιλογές προστίθενται: έρχεται ό,τι είναι σε οποιαδήποτε από αυτές.
+t-ddec7abb = Οι επιλογές προστίθενται: έρχεται ό,τι είναι σε οποιαδήποτε από αυτές.
+
+# pt: As que você curtiu, no PC ou aqui
+# tr: Όσα αρέσουν, στο PC ή εδώ
+t-1009b6ed = Όσα αρέσουν, στο PC ή εδώ
+
+# pt: As {n} músicas prontas no PC, e as próximas que chegarem
+# tr: Τα {n} κομμάτια έτοιμα στο PC, και τα επόμενα που θα έρθουν
+t-7d22fc4b = Τα { $n } κομμάτια έτοιμα στο PC, και τα επόμενα που θα έρθουν
+
+# pt: Buscar artista
+# tr: Αναζήτηση καλλιτέχνη
+t-c50fec73 = Αναζήτηση καλλιτέχνη
+
+# pt: Buscar música, artista ou álbum
+# tr: Αναζήτηση κομματιού, καλλιτέχνη ή άλμπουμ
+t-84dff437 = Αναζήτηση κομματιού, καλλιτέχνη ή άλμπουμ
+
+# pt: Buscar playlist
+# tr: Αναζήτηση playlist
+t-70212db1 = Αναζήτηση playlist
+
+# pt: Buscar álbum ou artista
+# tr: Αναζήτηση άλμπουμ ή καλλιτέχνη
+t-0a8322d3 = Αναζήτηση άλμπουμ ή καλλιτέχνη
+
+# pt: Busque e marque as que quiser
+# tr: Αναζητήστε και επιλέξτε όσα θέλετε
+t-05df33b4 = Αναζητήστε και επιλέξτε όσα θέλετε
+
+# pt: Com Tudo ligado e sem limite de espaço, vem tudo. As opções abaixo só contam se você puser um limite.
+# tr: Με το Όλα ενεργό και χωρίς όριο χώρου, έρχονται όλα. Οι επιλογές παρακάτω ισχύουν μόνο αν βάλετε όριο.
+t-fc492529 = Με το Όλα ενεργό και χωρίς όριο χώρου, έρχονται όλα. Οι επιλογές παρακάτω ισχύουν μόνο αν βάλετε όριο.
+
+# pt: Com Tudo ligado, as opções abaixo dizem o que entra primeiro no espaço que você deu.
+# tr: Με το Όλα ενεργό, οι επιλογές παρακάτω δείχνουν τι μπαίνει πρώτο στον χώρο που δώσατε.
+t-53fc4456 = Με το Όλα ενεργό, οι επιλογές παρακάτω δείχνουν τι μπαίνει πρώτο στον χώρο που δώσατε.
+
+# pt: Conferir a escolha
+# tr: Έλεγχος επιλογής
+t-c32970f5 = Έλεγχος επιλογής
+
+# pt: Conferir e aplicar
+# tr: Έλεγχος και εφαρμογή
+t-4726202c = Έλεγχος και εφαρμογή
+
+# pt: Confira a grafia ou troque o filtro.
+# tr: Ελέγξτε την ορθογραφία ή αλλάξτε το φίλτρο.
+t-5f26ab61 = Ελέγξτε την ορθογραφία ή αλλάξτε το φίλτρο.
+
+# pt: Descartar
+# tr: Απόρριψη
+t-98568a5a = Απόρριψη
+
+# pt: Desmarcar todos
+# tr: Αποεπιλογή όλων
+t-1a62c54c = Αποεπιλογή όλων
+
+# pt: Desmarcar {x}
+# tr: Αποεπιλογή {x}
+t-b4d3d0bb = Αποεπιλογή { $x }
+
+# pt: E o que entrar nele depois
+# tr: Και ό,τι μπει σε αυτή αργότερα
+t-71c76592 = Και ό,τι μπει σε αυτή αργότερα
+
+# pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
+# tr: Διαβάζεται την πρώτη φορά που το τηλέφωνο βρίσκει το PC. Μετά αποθηκεύεται, και μπορείτε να επιλέγετε ακόμα και χωρίς αυτό.
+t-41cf2b0a = Διαβάζεται την πρώτη φορά που το τηλέφωνο βρίσκει το PC. Μετά αποθηκεύεται, και μπορείτε να επιλέγετε ακόμα και χωρίς αυτό.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Πρώτα μπαίνουν τα κομμάτια ένα-ένα, μετά το υπόλοιπο που επιλέχθηκε με το χέρι, τα πιο ακουσμένα και τέλος ό,τι περισσεύει.
+t-da36909c = Πρώτα μπαίνουν τα κομμάτια ένα-ένα, μετά το υπόλοιπο που επιλέχθηκε με το χέρι, τα πιο ακουσμένα και τέλος ό,τι περισσεύει.
+
+# pt: Escolha aplicada
+# tr: Η επιλογή εφαρμόστηκε
+t-e7579347 = Η επιλογή εφαρμόστηκε
+
+# pt: Escolha guardada no PC. Ligue “Receber a música do PC” para ela chegar.
+# tr: Η επιλογή αποθηκεύτηκε στο PC. Ενεργοποιήστε το «Λήψη μουσικής από το PC» για να έρθει.
+t-c21a2a8d = Η επιλογή αποθηκεύτηκε στο PC. Ενεργοποιήστε το «Λήψη μουσικής από το PC» για να έρθει.
+
+# pt: Escolher as músicas
+# tr: Επιλογή κομματιών
+t-6e23498f = Επιλογή κομματιών
+
+# pt: Escolhidas que não estão mais no PC
+# tr: Επιλεγμένα που δεν υπάρχουν πια στο PC
+t-cc3dbadb = Επιλεγμένα που δεν υπάρχουν πια στο PC
+
+# pt: Esconder a lista
+# tr: Απόκρυψη λίστας
+t-26b23212 = Απόκρυψη λίστας
+
+# pt: Este álbum não está mais na lista do PC
+# tr: Αυτό το άλμπουμ δεν υπάρχει πια στη λίστα του PC
+t-7e17b9ad = Αυτό το άλμπουμ δεν υπάρχει πια στη λίστα του PC
+
+# pt: Faltam {a}. Ponha um limite de espaço ou escolha menos.
+# tr: Λείπουν {a}. Βάλτε όριο χώρου ή επιλέξτε λιγότερα.
+t-05dbc78f = Λείπουν { $a }. Βάλτε όριο χώρου ή επιλέξτε λιγότερα.
+
+# pt: Fazendo a conta no PC…
+# tr: Υπολογισμός στο PC…
+t-4c60560c = Υπολογισμός στο PC…
+
+# pt: Fora do limite de espaço
+# tr: Πάνω από το όριο χώρου
+t-da58a5e7 = Πάνω από το όριο χώρου
+
+# pt: Guardado aqui. Falta o PC para conferir e aplicar.
+# tr: Αποθηκεύτηκε εδώ. Χρειάζεται το PC για έλεγχο και εφαρμογή.
+t-d489c8e7 = Αποθηκεύτηκε εδώ. Χρειάζεται το PC για έλεγχο και εφαρμογή.
+
+# pt: Há mudanças que ainda não foram aplicadas
+# tr: Υπάρχουν αλλαγές που δεν έχουν εφαρμοστεί ακόμα
+t-8d11bf78 = Υπάρχουν αλλαγές που δεν έχουν εφαρμοστεί ακόμα
+
+# pt: Inteiros
+# tr: Ολόκληρα
+t-587f3090 = Ολόκληρα
+
+# pt: Já vem com o artista
+# tr: Έρχεται ήδη με τον καλλιτέχνη
+t-9f4926cb = Έρχεται ήδη με τον καλλιτέχνη
+
+# pt: Já vem com o álbum
+# tr: Έρχεται ήδη με το άλμπουμ
+t-51575583 = Έρχεται ήδη με το άλμπουμ
+
+# pt: Lendo a lista do PC…
+# tr: Ανάγνωση της λίστας του PC…
+t-63d11491 = Ανάγνωση της λίστας του PC…
+
+# pt: Lendo a lista do PC… {n}
+# tr: Ανάγνωση της λίστας του PC… {n}
+t-4b12923d = Ανάγνωση της λίστας του PC… { $n }
+
+# pt: Levar os álbuns inteiros
+# tr: Πάρε τα άλμπουμ ολόκληρα
+t-c715016e = Πάρε τα άλμπουμ ολόκληρα
+
+# pt: Ligar agora
+# tr: Ενεργοποίηση τώρα
+t-3b0dafbc = Ενεργοποίηση τώρα
+
+# pt: Limite de espaço no celular
+# tr: Όριο χώρου στο τηλέφωνο
+t-47b7ba59 = Όριο χώρου στο τηλέφωνο
+
+# pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
+# tr: Καθαρισμός ενεργός: στο PC, ό,τι ήρθε μέσω Όλα και δεν έχει παιχτεί για {n} μήνες φεύγει από εδώ.
+t-318a6590 = Καθαρισμός ενεργός: στο PC, ό,τι ήρθε μέσω Όλα και δεν έχει παιχτεί για { $n } μήνες φεύγει από εδώ.
+
+# pt: Mais tocadas
+# tr: Τα πιο ακουσμένα
+t-cd4950e0 = Τα πιο ακουσμένα
+
+# pt: Marcados ({n})
+# tr: Επιλεγμένα ({n})
+t-847b7e88 = Επιλεγμένα ({ $n })
+
+# pt: Marcar todos
+# tr: Επιλογή όλων
+t-1e1c83ae = Επιλογή όλων
+
+# pt: Marcar {x}
+# tr: Επιλογή {x}
+t-d0b1dffd = Επιλογή { $x }
+
+# pt: Músicas mais tocadas
+# tr: Τα πιο ακουσμένα κομμάτια
+t-f9df7cbb = Τα πιο ακουσμένα κομμάτια
+
+# pt: Músicas uma a uma
+# tr: Κομμάτια ένα-ένα
+t-fa5e5065 = Κομμάτια ένα-ένα
+
+# pt: Nada escolhido
+# tr: Τίποτα επιλεγμένο
+t-76f4f7f7 = Τίποτα επιλεγμένο
+
+# pt: Nada marcado ainda
+# tr: Τίποτα επιλεγμένο ακόμα
+t-c8019c11 = Τίποτα επιλεγμένο ακόμα
+
+# pt: Nada novo chega, e o que já está no celular fica.
+# tr: Δεν έρχεται τίποτα καινούργιο, και ό,τι είναι ήδη στο τηλέφωνο μένει.
+t-483c1124 = Δεν έρχεται τίποτα καινούργιο, και ό,τι είναι ήδη στο τηλέφωνο μένει.
+
+# pt: Nada: já está tudo aqui
+# tr: Τίποτα: όλα είναι ήδη εδώ
+t-f8339cdb = Τίποτα: όλα είναι ήδη εδώ
+
+# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
+# tr: Στο PC και σε αυτό το τηλέφωνο. Η λίστα αλλάζει μόνη της με ό,τι ακούτε.
+t-3945aecd = Στο PC και σε αυτό το τηλέφωνο. Η λίστα αλλάζει μόνη της με ό,τι ακούτε.
+
+# pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
+# tr: Στο PC μένουν, και επιστρέφουν αν τα επιλέξετε ξανά. Ό,τι δεν ήρθε από το PC δεν αγγίζεται.
+t-1c550db8 = Στο PC μένουν, και επιστρέφουν αν τα επιλέξετε ξανά. Ό,τι δεν ήρθε από το PC δεν αγγίζεται.
+
+# pt: No celular, no fim
+# tr: Στο τηλέφωνο όταν τελειώσει
+t-47af7d6b = Στο τηλέφωνο όταν τελειώσει
+
+# pt: Não cabe no celular
+# tr: Δεν χωράει στο τηλέφωνο
+t-4fccb17e = Δεν χωράει στο τηλέφωνο
+
+# pt: O Audiophile do PC ainda não sabe receber a escolha daqui. Atualize o programa no PC. Enquanto isso, continua chegando o que está escolhido lá, em Aparelhos.
+# tr: Το Audiophile στο PC δεν ξέρει ακόμα να λαμβάνει την επιλογή από εδώ. Ενημερώστε το πρόγραμμα στο PC. Εν τω μεταξύ, συνεχίζει να έρχεται ό,τι είναι επιλεγμένο εκεί, στις Συσκευές.
+t-523a3812 = Το Audiophile στο PC δεν ξέρει ακόμα να λαμβάνει την επιλογή από εδώ. Ενημερώστε το πρόγραμμα στο PC. Εν τω μεταξύ, συνεχίζει να έρχεται ό,τι είναι επιλεγμένο εκεί, στις Συσκευές.
+
+# pt: O que eu pedi daqui
+# tr: Όσα ζήτησα από εδώ
+t-f6e81d3d = Όσα ζήτησα από εδώ
+
+# pt: O que recebo do PC
+# tr: Όσα λαμβάνω από το PC
+t-b4a3fe99 = Όσα λαμβάνω από το PC
+
+# pt: O álbum inteiro
+# tr: Το άλμπουμ ολόκληρο
+t-9185d8b6 = Το άλμπουμ ολόκληρο
+
+# pt: O álbum vem inteiro.
+# tr: Το άλμπουμ ολόκληρο έρχεται.
+t-ae28ac9c = Το άλμπουμ ολόκληρο έρχεται.
+
+# pt: Os pedidos feitos neste celular chegam assim que ficam prontos
+# tr: Τα αιτήματα που γίνονται σε αυτό το τηλέφωνο έρχονται μόλις είναι έτοιμα
+t-2d0f7b86 = Τα αιτήματα που γίνονται σε αυτό το τηλέφωνο έρχονται μόλις είναι έτοιμα
+
+# pt: Outro número
+# tr: Άλλος αριθμός
+t-0c0aba1e = Άλλος αριθμός
+
+# pt: Para baixar
+# tr: Για λήψη
+t-33619016 = Για λήψη
+
+# pt: Quantas músicas mais tocadas?
+# tr: Πόσα πιο ακουσμένα κομμάτια;
+t-dd2e1a95 = Πόσα πιο ακουσμένα κομμάτια;
+
+# pt: Quantos álbuns mais tocados?
+# tr: Πόσα πιο ακουσμένα άλμπουμ;
+t-19cf9528 = Πόσα πιο ακουσμένα άλμπουμ;
+
+# pt: Receber a música do PC está desligado neste celular.
+# tr: Η λήψη μουσικής από το PC είναι κλειστή σε αυτό το τηλέφωνο.
+t-56ed624f = Η λήψη μουσικής από το PC είναι κλειστή σε αυτό το τηλέφωνο.
+
+# pt: Saem do celular
+# tr: Φεύγουν από το τηλέφωνο
+t-a8b698b6 = Φεύγουν από το τηλέφωνο
+
+# pt: Sai do celular
+# tr: Φεύγει από το τηλέφωνο
+t-e5f888b3 = Φεύγει από το τηλέφωνο
+
+# pt: Sem limite
+# tr: Χωρίς όριο
+t-98fe173a = Χωρίς όριο
+
+# pt: Sem o PC agora. O que você mudar fica guardado aqui, e você confere e aplica quando ele voltar.
+# tr: Τώρα χωρίς PC. Ό,τι αλλάξετε αποθηκεύεται εδώ, και ελέγχετε και εφαρμόζετε όταν επιστρέψει.
+t-f298707b = Τώρα χωρίς PC. Ό,τι αλλάξετε αποθηκεύεται εδώ, και ελέγχετε και εφαρμόζετε όταν επιστρέψει.
+
+# pt: Só dá para receber o que está na pasta de prontos do PC. {n} da biblioteca de lá ainda não estão nela e não aparecem aqui.
+# tr: Μπορεί να ληφθεί μόνο ό,τι είναι στον φάκελο Έτοιμα του PC. {n} από τη βιβλιοθήκη εκεί δεν είναι ακόμα σε αυτόν και δεν εμφανίζονται εδώ.
+t-ef5defcf = Μπορεί να ληφθεί μόνο ό,τι είναι στον φάκελο Έτοιμα του PC. { $n } από τη βιβλιοθήκη εκεί δεν είναι ακόμα σε αυτόν και δεν εμφανίζονται εδώ.
+
+# pt: Tirar {n} e aplicar
+# tr: Αφαίρεση {n} και εφαρμογή
+t-dca8c588 = Αφαίρεση { $n } και εφαρμογή
+
+# pt: Todas as músicas prontas no PC, e as próximas que chegarem
+# tr: Όλα τα κομμάτια έτοιμα στο PC, και τα επόμενα που θα έρθουν
+t-8292acf6 = Όλα τα κομμάτια έτοιμα στο PC, και τα επόμενα που θα έρθουν
+
+# pt: Todos os álbuns, e os próximos que chegarem
+# tr: Όλα τα άλμπουμ, και τα επόμενα που θα έρθουν
+t-80afaa86 = Όλα τα άλμπουμ, και τα επόμενα που θα έρθουν
+
+# pt: Toque nas linhas de “Todos” para marcar.
+# tr: Πατήστε στις γραμμές του «Όλα» για να επιλέξετε.
+t-3d0e194f = Πατήστε στις γραμμές του «Όλα» για να επιλέξετε.
+
+# pt: Tudo o que está pronto no PC
+# tr: Όλα όσα είναι έτοιμα στο PC
+t-12cba937 = Όλα όσα είναι έτοιμα στο PC
+
+# pt: Usar
+# tr: Χρήση
+t-e89bbd4e = Χρήση
+
+# pt: Ver as músicas de {x}
+# tr: Δες τα κομμάτια του {x}
+t-4728dd2e = Δες τα κομμάτια του { $x }
+
+# pt: Ver quais
+# tr: Δες ποια
+t-9025b8e7 = Δες ποια
+
+# pt: Volte e escolha outro.
+# tr: Γυρίστε πίσω και διαλέξτε άλλο.
+t-a2db786e = Γυρίστε πίσω και διαλέξτε άλλο.
+
+# pt: e mais {n}
+# tr: και {n} ακόμη
+t-c82df446 = και { $n } ακόμη
+
+# pt: {n} para baixar
+# tr: {n} για λήψη
+t-d220c912 = { $n } για λήψη
+
+# pt: {n} para escolher
+# tr: {n} για επιλογή
+t-d96e794c = { $n } για επιλογή
+
+# pt: {n} saem
+# tr: {n} φεύγουν
+t-ad1a4ddf = { $n } φεύγουν
+
+# pt: Álbuns mais tocados
+# tr: Τα πιο ακουσμένα άλμπουμ
+t-7453233c = Τα πιο ακουσμένα άλμπουμ
+
 # pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
 # tr: Τυχαίος κωδικός, ώστε να καταλαβαίνω ότι δύο αναφορές ήρθαν από το ίδιο μέρος, χωρίς να ξέρω από ποιον. Πατήστε για αλλαγή.
 t-5adb278c = Τυχαίος κωδικός, ώστε να καταλαβαίνω ότι δύο αναφορές ήρθαν από το ίδιο μέρος, χωρίς να ξέρω από ποιον. Πατήστε για αλλαγή.
@@ -1572,9 +1932,9 @@ t-1f74c3f0 = Το PC ανακάλεσε την πρόσβαση αυτού το�
 # tr: Το κινητό σταματά να ζητά και να συγχρονίζει. Η μουσική που έχει ήδη φτάσει μένει.
 t-40d983ac = Το κινητό σταματά να ζητά και να συγχρονίζει. Η μουσική που έχει ήδη φτάσει μένει.
 
-# pt: Os álbuns que você escolher no PC chegam sozinhos
-# tr: Τα άλμπουμ που επιλέγετε στο PC έρχονται μόνα τους
-t-b9f22cc2 = Τα άλμπουμ που επιλέγετε στο PC έρχονται μόνα τους
+# pt: O que você escolher chega sozinho
+# tr: Ό,τι επιλέξετε έρχεται μόνο του
+t-8065b58b = Ό,τι επιλέξετε έρχεται μόνο του
 
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
@@ -1632,6 +1992,10 @@ t-05a79849 = Μόνο σε Wi-Fi
 # tr: Μόνο μέσω relay τώρα (αργό, περίπου 0,1 MB/s): ο συγχρονισμός περιμένει απευθείας σύνδεση. Το «Συγχρονισμός τώρα» προχωρά ούτως ή άλλως.
 t-8e336fa9 = Μόνο μέσω relay τώρα (αργό, περίπου 0,1 MB/s): ο συγχρονισμός περιμένει απευθείας σύνδεση. Το «Συγχρονισμός τώρα» προχωρά ούτως ή άλλως.
 
+# pt: Só sai o que veio do PC e não está mais na escolha. No PC, nada muda. O que já era do celular fica.
+# tr: Φεύγει μόνο ό,τι ήρθε από το PC και δεν είναι πια στην επιλογή. Στο PC δεν αλλάζει τίποτα. Ό,τι ήταν ήδη στο τηλέφωνο μένει.
+t-07765419 = Φεύγει μόνο ό,τι ήρθε από το PC και δεν είναι πια στην επιλογή. Στο PC δεν αλλάζει τίποτα. Ό,τι ήταν ήδη στο τηλέφωνο μένει.
+
 # pt: Só sem perdas
 # tr: Μόνο χωρίς απώλειες
 t-777900bc = Μόνο χωρίς απώλειες
@@ -1639,6 +2003,10 @@ t-777900bc = Μόνο χωρίς απώλειες
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Θα ξαναδοκιμάσει μόνο του σε λίγο.
 t-c6c17d6d = Θα ξαναδοκιμάσει μόνο του σε λίγο.
+
+# pt: Tirar {n} do celular?
+# tr: Να αφαιρεθούν {n} από το τηλέφωνο;
+t-cfca2313 = Να αφαιρεθούν { $n } από το τηλέφωνο;
 
 # pt: Tocando no PC
 # tr: Παίζει στο PC
@@ -1651,10 +2019,6 @@ t-e1e4c340 = νέο αρχείο
 # pt: arquivos novos
 # tr: νέα αρχεία
 t-86dce790 = νέα αρχεία
-
-# pt: e mais {n}
-# tr: και {n} ακόμη
-t-c82df446 = και { $n } ακόμη
 
 # pt: erro
 # tr: σφάλμα
@@ -1687,6 +2051,10 @@ t-c2142074 = { $naFila } αίτημα(τα) περιμένουν να επανέ
 # pt: {naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
 # tr: {naFila} αίτημα(τα) στην ουρά: {motivo}. Θα ξαναδοκιμάσει μόνο του.
 t-b9254fb1 = { $naFila } αίτημα(τα) στην ουρά: { $motivo }. Θα ξαναδοκιμάσει μόνο του.
+
+# pt: {n} não fazem mais parte da escolha e continuam no celular.
+# tr: {n} δεν ανήκουν πια στην επιλογή και μένουν στο τηλέφωνο.
+t-530557ad = { $n } δεν ανήκουν πια στην επιλογή και μένουν στο τηλέφωνο.
 
 # pt: Última sincronização: {novo}
 # tr: Τελευταίος συγχρονισμός: {novo}
@@ -2752,6 +3120,14 @@ t-a644312c = θα συνδέεται πλέον αυτόματα κατά την
 # tr: δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
 t-dcf833a7 = δεν έχει ρυθμιστεί λογαριασμός· συνδεθείτε στο Soulseek › Λογαριασμός
 
+# pt: a coleção do PC mudou; recomece a lista
+# tr: η συλλογή του PC άλλαξε· ξεκινήστε ξανά τη λίστα
+t-8312cb6c = η συλλογή του PC άλλαξε· ξεκινήστε ξανά τη λίστα
+
+# pt: a escolha mudou no PC; confira de novo
+# tr: η επιλογή άλλαξε στο PC· ελέγξτε ξανά
+t-f040ef51 = η επιλογή άλλαξε στο PC· ελέγξτε ξανά
+
 # pt: a esteira está desligada no PC
 # tr: η γραμμή είναι κλειστή στον υπολογιστή
 t-fa25152b = η γραμμή είναι κλειστή στον υπολογιστή
@@ -2812,9 +3188,17 @@ t-d8f6db27 = όχι από εδώ
 # tr: ο υπολογιστής δεν έχει παράθυρο: τίποτα για έλεγχο
 t-5cc3a975 = ο υπολογιστής δεν έχει παράθυρο: τίποτα για έλεγχο
 
+# pt: o PC não achou a pasta de prontos
+# tr: το PC δεν βρήκε τον φάκελο Έτοιμα
+t-fa89c988 = το PC δεν βρήκε τον φάκελο Έτοιμα
+
 # pt: o PC não está conectado ao Soulseek
 # tr: ο υπολογιστής δεν είναι συνδεδεμένος στο Soulseek
 t-3691cb99 = ο υπολογιστής δεν είναι συνδεδεμένος στο Soulseek
+
+# pt: o que sai do celular mudou; confira de novo
+# tr: ό,τι φεύγει από το τηλέφωνο άλλαξε· ελέγξτε ξανά
+t-780c9aff = ό,τι φεύγει από το τηλέφωνο άλλαξε· ελέγξτε ξανά
 
 # pt: pedido não encontrado
 # tr: το αίτημα δεν βρέθηκε
@@ -2992,6 +3376,10 @@ t-777806b4 = {""} · έως { $a0 }
 # tr:  · αφαιρεί ό,τι δεν έχει παιχτεί εδώ και {a0} μήνες
 t-48bbdc74 = {""} · αφαιρεί ό,τι δεν έχει παιχτεί εδώ και { $a0 } μήνες
 
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Η επιλογή άλλαξε στο τηλέφωνο ενώ επεξεργαζόσασταν. Τις ένωσα: ελέγξτε και αποθηκεύστε ξανά.
+t-098b65cd = Η επιλογή άλλαξε στο τηλέφωνο ενώ επεξεργαζόσασταν. Τις ένωσα: ελέγξτε και αποθηκεύστε ξανά.
+
 # pt: Arctic Monkeys
 # tr: Arctic Monkeys
 t-b4eb7757 = Arctic Monkeys
@@ -3052,6 +3440,10 @@ t-c5bd4075 = Δεν αποθηκεύτηκε: { $e }
 # tr: Το κανάλι δεν ξεκίνησε: {e}
 t-4862fb5b = Το κανάλι δεν ξεκίνησε: { $e }
 
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Ό,τι φεύγει από τη συσκευή μόλις άλλαξε. Αποθηκεύστε ξανά για έλεγχο.
+t-bd5ae6d1 = Ό,τι φεύγει από τη συσκευή μόλις άλλαξε. Αποθηκεύστε ξανά για έλεγχο.
+
 # pt: Para correr
 # tr: Για τρέξιμο
 t-bc4e0e38 = Για τρέξιμο
@@ -3080,13 +3472,33 @@ t-7e24d0ad = καλλιτέχνης
 # tr: καλλιτέχνες
 t-71f4cd7a = καλλιτέχνες
 
-# pt: as {a0} mais tocadas
-# tr: τα {a0} πιο παιγμένα
-t-0c0f81d1 = τα { $a0 } πιο παιγμένα
+# pt: as curtidas
+# tr: τα κομμάτια που άρεσαν
+t-0c7b3b08 = τα κομμάτια που άρεσαν
+
+# pt: as {a0} músicas mais tocadas
+# tr: τα {a0} πιο ακουσμένα κομμάτια
+t-abfc5e84 = τα { $a0 } πιο ακουσμένα κομμάτια
+
+# pt: música
+# tr: κομμάτι
+t-f702a791 = κομμάτι
+
+# pt: músicas
+# tr: κομμάτια
+t-bb2e48c6 = κομμάτια
 
 # pt: o aparelho
 # tr: η συσκευή
 t-ec723b58 = η συσκευή
+
+# pt: os pedidos do celular
+# tr: τα αιτήματα από το τηλέφωνο
+t-d7a2fd50 = τα αιτήματα από το τηλέφωνο
+
+# pt: os {a0} álbuns mais tocados
+# tr: τα {a0} πιο ακουσμένα άλμπουμ
+t-4271e4eb = τα { $a0 } πιο ακουσμένα άλμπουμ
 
 # pt: playlist
 # tr: λίστα
@@ -5077,33 +5489,13 @@ t-1bfc58e5 = περιήγηση
 # tr: 12 μήνες
 t-e5e3db39 = 12 μήνες
 
-# pt: 128 GB
-# tr: 128 GB
-t-545a04e7 = 128 GB
-
-# pt: 16 GB
-# tr: 16 GB
-t-faae7abf = 16 GB
-
 # pt: 3 meses
 # tr: 3 μήνες
 t-b76c42c1 = 3 μήνες
 
-# pt: 32 GB
-# tr: 32 GB
-t-a8527155 = 32 GB
-
 # pt: 6 meses
 # tr: 6 μήνες
 t-b98e4012 = 6 μήνες
-
-# pt: 64 GB
-# tr: 64 GB
-t-354d460c = 64 GB
-
-# pt: 8 GB
-# tr: 8 GB
-t-7eb0ed4c = 8 GB
 
 # pt: ARTISTAS
 # tr: ΚΑΛΛΙΤΕΧΝΕΣ
@@ -5113,13 +5505,13 @@ t-03e9deba = ΚΑΛΛΙΤΕΧΝΕΣ
 # tr: ΠΡΩΤΑ ΟΙ ΚΑΛΛΙΤΕΧΝΕΣ
 t-ae3f303f = ΠΡΩΤΑ ΟΙ ΚΑΛΛΙΤΕΧΝΕΣ
 
-# pt: AS MAIS TOCADAS (ÁLBUNS DELAS)
-# tr: ΤΑ ΠΙΟ ΠΑΙΓΜΕΝΑ (ΚΑΙ ΤΑ ΑΛΜΠΟΥΜ ΤΟΥΣ)
-t-eeb4adf0 = ΤΑ ΠΙΟ ΠΑΙΓΜΕΝΑ (ΚΑΙ ΤΑ ΑΛΜΠΟΥΜ ΤΟΥΣ)
-
 # pt: Ainda não conectou
 # tr: Δεν έχει συνδεθεί ακόμα
 t-d0f67a4b = Δεν έχει συνδεθεί ακόμα
+
+# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
+# tr: Οι επιλογές προστίθενται, και μπορείτε να τις αλλάξετε και από το τηλέφωνο. Με όριο, μπαίνουν πρώτα τα κομμάτια ένα-ένα, μετά το υπόλοιπο που επιλέχθηκε με το χέρι, τα πιο ακουσμένα και τέλος ό,τι περισσεύει.
+t-ceb700c2 = Οι επιλογές προστίθενται, και μπορείτε να τις αλλάξετε και από το τηλέφωνο. Με όριο, μπαίνουν πρώτα τα κομμάτια ένα-ένα, μετά το υπόλοιπο που επιλέχθηκε με το χέρι, τα πιο ακουσμένα και τέλος ό,τι περισσεύει.
 
 # pt: Cancelar
 # tr: Ακύρωση
@@ -5128,6 +5520,10 @@ t-ea3d2b54 = Ακύρωση
 # pt: Conectado agora · {c}
 # tr: Συνδεδεμένο τώρα · {c}
 t-c2955ec1 = Συνδεδεμένο τώρα · { $c }
+
+# pt: Conferindo…
+# tr: Έλεγχος…
+t-cfc236ce = Έλεγχος…
 
 # pt: Confira se o nome é o do seu aparelho antes de permitir. Permitido, ele pode pedir álbuns, controlar o player e receber músicas; dá para tirar cada coisa depois.
 # tr: Ελέγξτε ότι το όνομα είναι της συσκευής σας πριν την επιτρέψετε. Όταν επιτραπεί, μπορεί να ζητά άλμπουμ, να ελέγχει το πρόγραμμα αναπαραγωγής και να λαμβάνει μουσική· μπορείτε να αφαιρέσετε καθένα αργότερα.
@@ -5141,6 +5537,10 @@ t-d91b964d = Έλεγχος του προγράμματος αναπαραγωγ
 # tr: Αντιγραφή συνδέσμου
 t-596718e9 = Αντιγραφή συνδέσμου
 
+# pt: Curtidas
+# tr: Αρεσμένα
+t-ab5d87da = Αρεσμένα
+
 # pt: Desligada
 # tr: Ανενεργό
 t-f16429f7 = Ανενεργό
@@ -5148,6 +5548,10 @@ t-f16429f7 = Ανενεργό
 # pt: Desligado
 # tr: Ανενεργό
 t-e7641a39 = Ανενεργό
+
+# pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
+# tr: Ήρθαν από αυτό το PC και δεν είναι στη νέα επιλογή. Μένουν στο PC, και επιστρέφουν στη συσκευή αν τα επιλέξετε ξανά. Ό,τι ήταν ήδη στη συσκευή δεν αγγίζεται.
+t-b127e102 = Ήρθαν από αυτό το PC και δεν είναι στη νέα επιλογή. Μένουν στο PC, και επιστρέφουν στη συσκευή αν τα επιλέξετε ξανά. Ό,τι ήταν ήδη στη συσκευή δεν αγγίζεται.
 
 # pt: Esquecer
 # tr: Διαγραφή συσκευής
@@ -5181,6 +5585,18 @@ t-465a42da = Ενεργοποίηση του καναλιού
 # tr: Αλλαγή
 t-a2b99f7e = Αλλαγή
 
+# pt: MÚSICAS DAS PLAYLISTS
+# tr: ΚΟΜΜΑΤΙΑ ΑΠΟ PLAYLIST
+t-98066a0d = ΚΟΜΜΑΤΙΑ ΑΠΟ PLAYLIST
+
+# pt: MÚSICAS MAIS TOCADAS
+# tr: ΤΑ ΠΙΟ ΑΚΟΥΣΜΕΝΑ ΚΟΜΜΑΤΙΑ
+t-8485b9db = ΤΑ ΠΙΟ ΑΚΟΥΣΜΕΝΑ ΚΟΜΜΑΤΙΑ
+
+# pt: MÚSICAS UMA A UMA
+# tr: ΚΟΜΜΑΤΙΑ ΕΝΑ-ΕΝΑ
+t-32312bc5 = ΚΟΜΜΑΤΙΑ ΕΝΑ-ΕΝΑ
+
 # pt: Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).
 # tr: Δεν επιλέχθηκε τίποτα: τίποτα νέο δεν πηγαίνει στη συσκευή (ό,τι υπάρχει ήδη μένει).
 t-cbb18a0a = Δεν επιλέχθηκε τίποτα: τίποτα νέο δεν πηγαίνει στη συσκευή (ό,τι υπάρχει ήδη μένει).
@@ -5212,6 +5628,10 @@ t-ce83c8ff = ΤΙ ΠΗΓΑΙΝΕΙ
 # pt: O canal dos aparelhos está desligado
 # tr: Το κανάλι συσκευών είναι απενεργοποιημένο
 t-04ee9f7e = Το κανάλι συσκευών είναι απενεργοποιημένο
+
+# pt: O que foi pedido pelo celular
+# tr: Ό,τι ζητήθηκε από το τηλέφωνο
+t-f54694c2 = Ό,τι ζητήθηκε από το τηλέφωνο
 
 # pt: O que vai para {nome}
 # tr: Τι πηγαίνει στο {nome}
@@ -5269,21 +5689,29 @@ t-b42a4313 = Ανάκληση
 # tr: Χωρίς άδεια λήψης μουσικής: τίποτα δεν πηγαίνει σε αυτή τη συσκευή.
 t-5cfbd926 = Χωρίς άδεια λήψης μουσικής: τίποτα δεν πηγαίνει σε αυτή τη συσκευή.
 
-# pt: Sempre álbuns inteiros. Com limite, vai primeiro o escolhido à mão, depois as mais tocadas, depois o resto.
-# tr: Πάντα ολόκληρα άλμπουμ. Με όριο, πηγαίνουν πρώτα όσα επιλέχθηκαν με το χέρι, μετά τα πιο παιγμένα, μετά τα υπόλοιπα.
-t-1fc29a33 = Πάντα ολόκληρα άλμπουμ. Με όριο, πηγαίνουν πρώτα όσα επιλέχθηκαν με το χέρι, μετά τα πιο παιγμένα, μετά τα υπόλοιπα.
+# pt: TAMBÉM
+# tr: ΕΠΙΣΗΣ
+t-661e7f88 = ΕΠΙΣΗΣ
 
 # pt: Tira do aparelho o que veio por "tudo" e não tocou lá nesse tempo. O escolhido à mão fica.
 # tr: Αφαιρεί από τη συσκευή ό,τι ήρθε μέσω του «όλα» και δεν παίχτηκε εκεί σε αυτό το διάστημα. Ό,τι επιλέχθηκε με το χέρι μένει.
 t-1b498dec = Αφαιρεί από τη συσκευή ό,τι ήρθε μέσω του «όλα» και δεν παίχτηκε εκεί σε αυτό το διάστημα. Ό,τι επιλέχθηκε με το χέρι μένει.
 
-# pt: Tudo o que está na pasta Prontos (opus e m3u), como o Syncthing fazia.
-# tr: Ό,τι υπάρχει στον φάκελο Έτοιμα (opus και m3u), όπως έκανε το Syncthing.
-t-3c690ba7 = Ό,τι υπάρχει στον φάκελο Έτοιμα (opus και m3u), όπως έκανε το Syncthing.
+# pt: Tirar {a0} e salvar
+# tr: Αφαίρεση {a0} και αποθήκευση
+t-7e8f29b6 = Αφαίρεση { $a0 } και αποθήκευση
+
+# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
+# tr: Όλα όσα είναι στον φάκελο Έτοιμα. Ό,τι είναι επιλεγμένο παρακάτω μπαίνει πρώτο μόνο όταν υπάρχει όριο χώρου.
+t-cf13456a = Όλα όσα είναι στον φάκελο Έτοιμα. Ό,τι είναι επιλεγμένο παρακάτω μπαίνει πρώτο μόνο όταν υπάρχει όριο χώρου.
 
 # pt: Visto {a0}
 # tr: Εμφανίστηκε {a0}
 t-9baf927f = Εμφανίστηκε { $a0 }
+
+# pt: Vão sair de {nome}: {a0}
+# tr: Θα φύγουν από το {nome}: {a0}
+t-dbc39e1c = Θα φύγουν από το { $nome }: { $a0 }
 
 # pt: aparelho permitido
 # tr: η συσκευή επιτράπηκε
@@ -5309,6 +5737,10 @@ t-3e2546dd = συνδεδεμένη
 # tr: συνδεδεμένες
 t-82ae43ea = συνδεδεμένες
 
+# pt: e mais {a0}
+# tr: και {a0} ακόμα
+t-7abbef95 = και { $a0 } ακόμα
+
 # pt: vale mais {a0} min
 # tr: ισχύει για {a0} λεπτά ακόμα
 t-ca2d0456 = ισχύει για { $a0 } λεπτά ακόμα
@@ -5316,6 +5748,10 @@ t-ca2d0456 = ισχύει για { $a0 } λεπτά ακόμα
 # pt: vale menos de 1 min
 # tr: ισχύει για λιγότερο από 1 λεπτό
 t-ee96b5b3 = ισχύει για λιγότερο από 1 λεπτό
+
+# pt: {a0} de {a1} no aparelho
+# tr: {a0} από {a1} στη συσκευή
+t-929615f6 = { $a0 } από { $a1 } στη συσκευή
 
 # pt: {a0} não couberam no limite
 # tr: {a0} δεν χωρούσαν στο όριο
@@ -5329,9 +5765,17 @@ t-3012a6b6 = { $a0 } αφαιρέθηκαν από την εκκαθάριση
 # tr: {pendentes} περιμένουν εσάς
 t-32bbccef = { $pendentes } περιμένουν εσάς
 
-# pt: ÁLBUNS DAS PLAYLISTS
-# tr: ΑΛΜΠΟΥΜ ΑΠΟ ΛΙΣΤΕΣ
-t-58590746 = ΑΛΜΠΟΥΜ ΑΠΟ ΛΙΣΤΕΣ
+# pt: ÁLBUNS
+# tr: ΆΛΜΠΟΥΜ
+t-f59852e1 = ΆΛΜΠΟΥΜ
+
+# pt: ÁLBUNS INTEIROS DAS PLAYLISTS
+# tr: ΟΛΟΚΛΗΡΑ ΑΛΜΠΟΥΜ ΑΠΟ PLAYLIST
+t-a766c725 = ΟΛΟΚΛΗΡΑ ΑΛΜΠΟΥΜ ΑΠΟ PLAYLIST
+
+# pt: ÁLBUNS MAIS TOCADOS
+# tr: ΤΑ ΠΙΟ ΑΚΟΥΣΜΕΝΑ ΑΛΜΠΟΥΜ
+t-93f8807c = ΤΑ ΠΙΟ ΑΚΟΥΣΜΕΝΑ ΑΛΜΠΟΥΜ
 
 # pt: Faixas repetidas não entram duas vezes
 # tr: Τα διπλά κομμάτια δεν μπαίνουν δύο φορές
@@ -6192,10 +6636,6 @@ t-03cd6f83 = Πώς εμφανίζει η συσκευή αυτόν τον υπ�
 # pt: Completar metadados
 # tr: Συμπλήρωση μεταδεδομένων
 t-efb46554 = Συμπλήρωση μεταδεδομένων
-
-# pt: Conferindo…
-# tr: Έλεγχος…
-t-cfc236ce = Έλεγχος…
 
 # pt: Conferir
 # tr: Έλεγχος

@@ -108,6 +108,14 @@ impl Banco {
             > 0)
     }
 
+    /// Troca a escolha só se a guardada ainda é `era` (o PC e o celular editam a mesma).
+    pub fn aparelho_selecao_se(&mut self, id: &str, selecao: &str, era: &str) -> Res<bool> {
+        Ok(self.conn.execute(
+            "UPDATE aparelhos SET selecao = ?2 WHERE id = ?1 AND selecao = ?3",
+            params![id, selecao, era],
+        )? > 0)
+    }
+
     /// Último contato e por onde (direto ou relay).
     pub fn aparelho_visto(&mut self, id: &str, caminho: &str) -> Res<()> {
         self.conn.execute(
