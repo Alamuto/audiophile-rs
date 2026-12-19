@@ -326,7 +326,7 @@ pub fn ha_quanto(desde: u64) -> String {
         0..=89 => tr!("agora há pouco").into(),
         90..=3599 => trf!("há {a0} min", a0 = s / 60),
         3600..=86_399 => trf!("há {a0} h", a0 = s / 3600),
-        86_400..=172_799 => "ontem".into(),
+        86_400..=172_799 => tr!("ontem").into(),
         _ => trf!("há {a0} dias", a0 = s / 86_400),
     }
 }

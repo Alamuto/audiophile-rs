@@ -10,6 +10,7 @@ segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 | `clicar.ps1` | Abre o app e executa passos (clique, tecla, captura). Cliques sintéticos às vezes não chegam ao GPUI: na dúvida, conferência interativa fica com o usuário. |
 | `medir.ps1` | CPU/memória do app por N segundos (medidas sempre em build release). |
 | `soak.ps1`, `threads.ps1` | Teste longo (memória, handles, threads, CPU a cada 30 s em CSV) e contagem de threads. |
+| `feedback.ps1` | Lista os relatos que chegaram ao repositório privado; com `-Numero N`, mostra um e baixa o registro. |
 | `ed.py` | Edição exata de texto que respeita CRLF/LF do arquivo (muitos arquivos são CRLF). |
 | `icones.py` | Copia ícones Lucide para o `ui-desktop` e os lista em `assets.rs` (ajuste os caminhos no topo). |
 | `folha.py`, `a11y.py` | Monta folha de capturas; lê a árvore de acessibilidade (AccessKit). |

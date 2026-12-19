@@ -1436,10 +1436,6 @@ t-e664c808 = Отвори изпълнителя
 # tr: Без разбъркване
 t-a4dd430a = Без разбъркване
 
-# pt: Enviar
-# tr: Изпрати
-t-4302a4a0 = Изпрати
-
 # pt: Esta faixa não tem letra
 # tr: Тази песен няма текст
 t-5a4f54bc = Тази песен няма текст
@@ -1515,10 +1511,6 @@ t-3153308c = С Audiophile на PC поръчвате албуми оттук (�
 # pt: Discografia
 # tr: Дискография
 t-539b4ff1 = Дискография
-
-# pt: Em andamento
-# tr: В процес
-t-a777dfd6 = В процес
 
 # pt: Escolher fonte
 # tr: Избери източник
@@ -2015,10 +2007,6 @@ t-10c3b516 = и още { $v } на PC
 # pt: hoje {h}
 # tr: днес {h}
 t-89e7e37f = днес { $h }
-
-# pt: ontem
-# tr: вчера
-t-6638dff2 = вчера
 
 # pt: visto {q}
 # tr: видяно {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Песни
 # tr: Резервно копие на звездите и любимите
 t-711fd66f = Резервно копие на звездите и любимите
 
+# pt: Feedback
+# tr: Обратна връзка
+t-3055fe22 = Обратна връзка
+
 # pt: Filtrar
 # tr: Филтриране
 t-942015e5 = Филтриране
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Отива в wishlist: конвейерът опитва отно�
 # tr: „{titulo}“ е заявен: конвейерът търси и изтегля
 t-017d1198 = „{ $titulo }“ е заявен: конвейерът търси и изтегля
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Търсенето се въртеше и не намери нищо
+t-24b7139d = Търсенето се въртеше и не намери нищо
+
+# pt: Apareceu este erro: {erro}
+# tr: Появи се тази грешка: {erro}
+t-0d504612 = Появи се тази грешка: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Кодът е сменен: следващите доклади няма да се свързват с предишните.
+t-b6089649 = Кодът е сменен: следващите доклади няма да се свързват с предишните.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: Имейл, само ако искаш отговор (незадължително)
+t-f99d3865 = Имейл, само ако искаш отговор (незадължително)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Напиши поне едно изречение, за да е ясно.
+t-908cc097 = Напиши поне едно изречение, за да е ясно.
+
+# pt: Escreva do seu jeito
+# tr: Напиши го по твой начин
+t-a980b525 = Напиши го по твой начин
+
+# pt: Não deu para abrir a pasta
+# tr: Папката не можа да се отвори
+t-7cd22b2c = Папката не можа да се отвори
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Не е изпратено: в доклада е останало нещо лично ({o}). Премахни дневника и опитай пак.
+t-68f1815a = Не е изпратено: в доклада е останало нещо лично ({ $o }). Премахни дневника и опитай пак.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Миналия път приложението се затвори само. Изпращам анонимния доклад, както поиска.
+t-6e60dd6b = Миналия път приложението се затвори само. Изпращам анонимния доклад, както поиска.
+
+# pt: O que aconteceu?
+# tr: Какво се случи?
+t-914daa67 = Какво се случи?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Какво работи и какво пречи?
+t-b2aebd99 = Какво работи и какво пречи?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Какво ти липсва най-много, ако идваш от Spotify или друго приложение?
+t-55bb6d97 = Какво ти липсва най-много, ако идваш от Spotify или друго приложение?
+
+# pt: O que você esperava?
+# tr: Какво се очакваше?
+t-8b657a3e = Какво се очакваше?
+
+# pt: O que você estava fazendo?
+# tr: Какво се правеше?
+t-d81df834 = Какво се правеше?
+
+# pt: O que você queria fazer?
+# tr: Каква беше целта?
+t-09eb8878 = Каква беше целта?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Докладът е отхвърлен. Запази го във файл и го изпрати по твой начин.
+t-76ac0b02 = Докладът е отхвърлен. Запази го във файл и го изпрати по твой начин.
+
+# pt: Opcional
+# tr: Незадължително
+t-94b26e62 = Незадължително
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Слушане на плейлист без живите записи
+t-5119cc1e = Слушане на плейлист без живите записи
+
+# pt: Por que isso ajudaria?
+# tr: Защо това би помогнало?
+t-b8f0b1c3 = Защо това би помогнало?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Получено, благодаря. Номерът на доклада е {n}; докъде е стигнал, виждаш в „Моите доклади“.
+t-c8464b05 = Получено, благодаря. Номерът на доклада е { $n }; докъде е стигнал, виждаш в „Моите доклади“.
+
+# pt: Relato salvo
+# tr: Докладът е запазен
+t-3540c281 = Докладът е запазен
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Засега няма отговор. Докладът е запазен и ще излезе сам, когато може.
+t-3825c3cd = Засега няма отговор. Докладът е запазен и ще излезе сам, когато може.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Веднага след вход в профила: търсене на албум
+t-15dadee7 = Веднага след вход в профила: търсене на албум
+
 # pt: A SEGUIR
 # tr: СЛЕДВА
 t-b2c11b9b = СЛЕДВА
@@ -5041,6 +5125,10 @@ t-355a7a68 = Пауза (Интервал)
 # tr: Следваща (Ctrl →)
 t-646426fe = Следваща (Ctrl →)
 
+# pt: Relatar isso
+# tr: Подай сигнал за това
+t-47b317a0 = Подай сигнал за това
+
 # pt: Repetir (Ctrl R)
 # tr: Повторение (Ctrl R)
 t-7fa43e7c = Повторение (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Пропусни
 # tr: Пропусни засега
 t-8872148c = Пропусни засега
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Ако приложението се срине, може да ми изпрати анонимен доклад със стъпките до грешката. По подразбиране е изключено. Ако можеш да го включиш, това много ще помогне: повечето проблеми никога не стигат до мен, защото никой няма време да ги опише.
+t-46dff9c9 = Ако приложението се срине, може да ми изпрати анонимен доклад със стъпките до грешката. По подразбиране е изключено. Ако можеш да го включиш, това много ще помогне: повечето проблеми никога не стигат до мен, защото никой няма време да ги опише.
+
 # pt: TEMA
 # tr: ТЕМА
 t-b2226d04 = ТЕМА
@@ -5408,6 +5500,10 @@ t-b2226d04 = ТЕМА
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
 t-dd0422d1 = Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
+
+# pt: Um pedido
+# tr: Молба
+t-58ed8214 = Молба
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Плейър за вашата колекция: звукът излиза такъв, какъвто е във файла, кориците дават цвета и нищо не се конкурира с музиката за внимание. Две бързи стъпки.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } песни
 # tr: {esperando} ви чакат
 t-bd94470e = { $esperando } ви чакат
 
+# pt: Agora não
+# tr: Не сега
+t-800b43bc = Не сега
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Случаен. Показва ми, че два доклада са дошли от едно и също място, без да знам чии са.
+t-3fde3640 = Случаен. Показва ми, че два доклада са дошли от едно и също място, без да знам чии са.
+
+# pt: Código desta instalação: {c}
+# tr: Код на тази инсталация: {c}
+t-b2418852 = Код на тази инсталация: { $c }
+
+# pt: Dar opinião
+# tr: Изкажи мнение
+t-5241eeea = Изкажи мнение
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: От 1 до 5, колко харесваш приложението?
+t-a5a8276f = От 1 до 5, колко харесваш приложението?
+
+# pt: Deixar os nomes das músicas
+# tr: Запази имената на песните
+t-a596bdd7 = Запази имената на песните
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Съжалявам за това. Ако изпратиш доклада, мога да видя какво е довело до грешката и да я поправя. Той не включва името, паролите или музиката ти.
+t-4d72c944 = Съжалявам за това. Ако изпратиш доклада, мога да видя какво е довело до грешката и да я поправя. Той не включва името, паролите или музиката ти.
+
+# pt: Dizer o que achou
+# tr: Кажи какво мислиш
+t-1eae757f = Кажи какво мислиш
+
+# pt: Em andamento
+# tr: В процес
+t-a777dfd6 = В процес
+
+# pt: Enviar
+# tr: Изпрати
+t-4302a4a0 = Изпрати
+
+# pt: Fechar
+# tr: Затвори
+t-7a900460 = Затвори
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Това е, което напусна компютъра ти.
+t-c7d86e67 = Това е, което напусна компютъра ти.
+
+# pt: Ideia
+# tr: Идея
+t-6089ee79 = Идея
+
+# pt: Impede de usar
+# tr: Пречи на използването
+t-1d8bd59d = Пречи на използването
+
+# pt: Incomoda
+# tr: Досадно е
+t-07a59a37 = Досадно е
+
+# pt: Mandar
+# tr: Изпрати
+t-78b4aae6 = Изпрати
+
+# pt: Mandar junto o registro anônimo
+# tr: Приложи и анонимния дневник
+t-fd8d1cb5 = Приложи и анонимния дневник
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Изпращай анонимния доклад автоматично, когато приложението се срине
+t-dc69a727 = Изпращай анонимния доклад автоматично, когато приложението се срине
+
+# pt: Meus envios
+# tr: Моите доклади
+t-27cce2c9 = Моите доклади
+
+# pt: Na fila: sai quando houver conexão
+# tr: В опашка: излиза, когато има връзка
+t-fdd6860a = В опашка: излиза, когато има връзка
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: На следващия екран виждаш всичко, което ще излезе, преди да изпратиш.
+t-1040bfb9 = На следващия екран виждаш всичко, което ще излезе, преди да изпратиш.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile се прави от един човек в свободното си време. Нямам екип за тестове и не виждам какво се случва на компютъра ти: за проблем научавам само когато някой ми каже. Всеки доклад, дори малък, ми помага да поправям и да избирам какво да правя по-нататък. Благодаря, че си тук.
+t-eb9127ed = Audiophile се прави от един човек в свободното си време. Нямам екип за тестове и не виждам какво се случва на компютъра ти: за проблем научавам само когато някой ми каже. Всеки доклад, дори малък, ми помага да поправям и да избирам какво да правя по-нататък. Благодаря, че си тук.
+
+# pt: O app fechou sozinho
+# tr: Приложението се затвори само
+t-24858e47 = Приложението се затвори само
+
+# pt: O app fechou sozinho da última vez
+# tr: Миналия път приложението се затвори само
+t-64604795 = Миналия път приложението се затвори само
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Директното изпращане още не е налично. Запази във файл и го изпрати на човека, който ти даде приложението. Кодовете между < > стоят вместо имена, файлове и адреси.
+t-894a8361 = Директното изпращане още не е налично. Запази във файл и го изпрати на човека, който ти даде приложението. Кодовете между < > стоят вместо имена, файлове и адреси.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Какво работи и какво пречи? Две минути от мнението ти струват повече от всеки тест, който мога да направя сам.
+t-41119c3c = Какво работи и какво пречи? Две минути от мнението ти струват повече от всеки тест, който мога да направя сам.
+
+# pt: O que foi enviado
+# tr: Изпратено
+t-26134449 = Изпратено
+
+# pt: O que vai sair
+# tr: Какво ще излезе
+t-35086f9e = Какво ще излезе
+
+# pt: Opinião
+# tr: Мнение
+t-e78a9b97 = Мнение
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Последните стъпки в приложението — без името, паролите, файловете ти и това, което си писал
+t-97b8f8d6 = Последните стъпки в приложението — без името, паролите, файловете ти и това, което си писал
+
+# pt: Problema
+# tr: Проблем
+t-05f501a7 = Проблем
+
+# pt: Quanto atrapalha?
+# tr: Колко пречи?
+t-a5997b34 = Колко пречи?
+
+# pt: Recebido
+# tr: Получено
+t-9cb40c30 = Получено
+
+# pt: Recusado
+# tr: Отхвърлено
+t-d203d3f5 = Отхвърлено
+
+# pt: Relatar um problema
+# tr: Подай сигнал за проблем
+t-fddc0e6a = Подай сигнал за проблем
+
+# pt: Resolvido
+# tr: Решено
+t-d047fc62 = Решено
+
+# pt: Resolvido na versão {v}
+# tr: Решено във версия {v}
+t-d7a01a66 = Решено във версия { $v }
+
+# pt: Salvar em arquivo
+# tr: Запази във файл
+t-78f2733d = Запази във файл
+
+# pt: Sugerir uma ideia
+# tr: Предложи идея
+t-36bb9855 = Предложи идея
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Само когато проблемът е с конкретна песен или албум
+t-f1e1c351 = Само когато проблемът е с конкретна песен или албум
+
+# pt: Tirar da lista
+# tr: Премахни от списъка
+t-fef79ebd = Премахни от списъка
+
+# pt: Um instante…
+# tr: Един момент…
+t-d96830eb = Един момент…
+
+# pt: Ver o relatório
+# tr: Виж доклада
+t-03f2e24b = Виж доклада
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Използваш Audiophile от една седмица
+t-7ef29758 = Използваш Audiophile от една седмица
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Всеки можеш да прочетеш в Моите доклади
+t-5487c590 = Всеки можеш да прочетеш в Моите доклади
+
+# pt: nº {n}
+# tr: № {n}
+t-f7b61be5 = № { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Само това, и нищо повече, напуска компютъра ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
+t-8b4ef3be = Само това, и нищо повече, напуска компютъра ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
+
+# pt: É um detalhe
+# tr: Това е детайл
+t-f2edd7de = Това е детайл
+
 # pt: Adicionar da biblioteca
 # tr: Добави от библиотеката
 t-c7515538 = Добави от библиотеката
@@ -8196,10 +8484,6 @@ t-fb75d413 = Експортиране на { $a0 }
 # pt: Faixas que casam com
 # tr: Песни, които отговарят на
 t-b3271972 = Песни, които отговарят на
-
-# pt: Fechar
-# tr: Затвори
-t-7a900460 = Затвори
 
 # pt: Importar playlist…
 # tr: Импортиране на плейлист…
@@ -9220,10 +9504,6 @@ t-c5070567 = Тествай търсенето
 # pt: Testar a porta
 # tr: Тествай порта
 t-89342fb3 = Тествай порта
-
-# pt: Tirar da lista
-# tr: Премахни от списъка
-t-fef79ebd = Премахни от списъка
 
 # pt: Tirar da lista ao concluir
 # tr: Премахване от списъка при завършване
@@ -10573,6 +10853,10 @@ t-b895928b = Настройки (Ctrl ,)
 # tr: Затвори (Ctrl W)
 t-b360458f = Затвори (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Обратна връзка: подай сигнал за проблем или предложи идея
+t-92de8eee = Обратна връзка: подай сигнал за проблем или предложи идея
+
 # pt: Você
 # tr: Ти
 t-24fc469e = Ти
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: вчера
+t-6638dff2 = вчера
 
 # pt: ouvindo A Love Supreme
 # tr: слуша A Love Supreme

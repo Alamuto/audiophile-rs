@@ -15,3 +15,8 @@
 /android/capturas/
 /proofs/**/capturas/
 /tools/assinar/target
+
+# o receptor de feedback com os dados de quem publicou
+tools/receptor-feedback/wrangler.local.toml
+tools/receptor-feedback/.wrangler/
+node_modules/

@@ -1436,10 +1436,6 @@ t-e664c808 = 아티스트 열기
 # tr: 셔플 해제
 t-a4dd430a = 셔플 해제
 
-# pt: Enviar
-# tr: 보내기
-t-4302a4a0 = 보내기
-
 # pt: Esta faixa não tem letra
 # tr: 이 곡에는 가사가 없어요
 t-5a4f54bc = 이 곡에는 가사가 없어요
@@ -1515,10 +1511,6 @@ t-3153308c = PC의 Audiophile과 연결하면 여기서 앨범을 요청하고 (
 # pt: Discografia
 # tr: 디스코그래피
 t-539b4ff1 = 디스코그래피
-
-# pt: Em andamento
-# tr: 진행 중
-t-a777dfd6 = 진행 중
 
 # pt: Escolher fonte
 # tr: 소스 선택
@@ -2015,10 +2007,6 @@ t-10c3b516 = PC에 { $v }개 더 있어요
 # pt: hoje {h}
 # tr: 오늘 {h}
 t-89e7e37f = 오늘 { $h }
-
-# pt: ontem
-# tr: 어제
-t-6638dff2 = 어제
 
 # pt: visto {q}
 # tr: {q}에 봄
@@ -3416,6 +3404,10 @@ t-b27d2c19 = 곡
 # tr: 별점과 좋아요 백업
 t-711fd66f = 별점과 좋아요 백업
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: 필터
 t-942015e5 = 필터
@@ -4496,6 +4488,98 @@ t-f6679fc1 = 위시리스트에 추가돼요. 파이프라인이 가끔씩 다�
 # tr: “{titulo}” 요청됨: 파이프라인이 검색하고 다운로드해요
 t-017d1198 = “{ $titulo }” 요청됨: 파이프라인이 검색하고 다운로드해요
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: 검색이 계속 돌기만 하고 아무것도 찾지 못했어요
+t-24b7139d = 검색이 계속 돌기만 하고 아무것도 찾지 못했어요
+
+# pt: Apareceu este erro: {erro}
+# tr: 이 오류가 나타났어요: {erro}
+t-0d504612 = 이 오류가 나타났어요: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: 코드가 바뀌었어요: 다음 보고는 이전 보고와 연결되지 않아요.
+t-b6089649 = 코드가 바뀌었어요: 다음 보고는 이전 보고와 연결되지 않아요.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: 이메일 (답장을 원할 때만, 선택 사항)
+t-f99d3865 = 이메일 (답장을 원할 때만, 선택 사항)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: 이해할 수 있도록 최소한 한 문장은 써 주세요.
+t-908cc097 = 이해할 수 있도록 최소한 한 문장은 써 주세요.
+
+# pt: Escreva do seu jeito
+# tr: 편하게 써 주세요
+t-a980b525 = 편하게 써 주세요
+
+# pt: Não deu para abrir a pasta
+# tr: 폴더를 열 수 없었어요
+t-7cd22b2c = 폴더를 열 수 없었어요
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: 보내지 않았어요: 보고서에 개인 정보가 남아 있어요 ({o}). 로그를 빼고 다시 시도해 주세요.
+t-68f1815a = 보내지 않았어요: 보고서에 개인 정보가 남아 있어요 ({ $o }). 로그를 빼고 다시 시도해 주세요.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: 지난번에 앱이 저절로 종료됐어요. 요청하신 대로 익명 보고서를 보내고 있어요.
+t-6e60dd6b = 지난번에 앱이 저절로 종료됐어요. 요청하신 대로 익명 보고서를 보내고 있어요.
+
+# pt: O que aconteceu?
+# tr: 무슨 일이 있었나요?
+t-914daa67 = 무슨 일이 있었나요?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: 잘 되는 점과 불편한 점은 무엇인가요?
+t-b2aebd99 = 잘 되는 점과 불편한 점은 무엇인가요?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Spotify나 다른 앱에서 옮겨 오면서 가장 아쉬운 점은 무엇인가요?
+t-55bb6d97 = Spotify나 다른 앱에서 옮겨 오면서 가장 아쉬운 점은 무엇인가요?
+
+# pt: O que você esperava?
+# tr: 무엇을 기대하셨나요?
+t-8b657a3e = 무엇을 기대하셨나요?
+
+# pt: O que você estava fazendo?
+# tr: 그때 무엇을 하고 계셨나요?
+t-d81df834 = 그때 무엇을 하고 계셨나요?
+
+# pt: O que você queria fazer?
+# tr: 무엇을 하려고 하셨나요?
+t-09eb8878 = 무엇을 하려고 하셨나요?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: 보고서가 거부됐어요. 파일로 저장해서 편한 방법으로 보내 주세요.
+t-76ac0b02 = 보고서가 거부됐어요. 파일로 저장해서 편한 방법으로 보내 주세요.
+
+# pt: Opcional
+# tr: 선택 사항
+t-94b26e62 = 선택 사항
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: 라이브 곡을 빼고 재생목록 듣기
+t-5119cc1e = 라이브 곡을 빼고 재생목록 듣기
+
+# pt: Por que isso ajudaria?
+# tr: 이것이 왜 도움이 될까요?
+t-b8f0b1c3 = 이것이 왜 도움이 될까요?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: 잘 받았어요, 감사합니다. 보고서 번호는 {n}이에요. 진행 상황은 내 보고서에서 볼 수 있어요.
+t-c8464b05 = 잘 받았어요, 감사합니다. 보고서 번호는 { $n }이에요. 진행 상황은 내 보고서에서 볼 수 있어요.
+
+# pt: Relato salvo
+# tr: 보고서를 저장했어요
+t-3540c281 = 보고서를 저장했어요
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: 지금은 응답이 없어요. 보고서는 저장되어 있고, 연결이 되면 자동으로 전송돼요.
+t-3825c3cd = 지금은 응답이 없어요. 보고서는 저장되어 있고, 연결이 되면 자동으로 전송돼요.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: 로그인 직후 앨범을 검색하고 있었어요
+t-15dadee7 = 로그인 직후 앨범을 검색하고 있었어요
+
 # pt: A SEGUIR
 # tr: 다음 곡
 t-b2c11b9b = 다음 곡
@@ -5041,6 +5125,10 @@ t-355a7a68 = 일시정지 (Space)
 # tr: 다음 (Ctrl →)
 t-646426fe = 다음 (Ctrl →)
 
+# pt: Relatar isso
+# tr: 이 내용 신고하기
+t-47b317a0 = 이 내용 신고하기
+
 # pt: Repetir (Ctrl R)
 # tr: 반복 (Ctrl R)
 t-7fa43e7c = 반복 (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = 건너뛰기
 # tr: 지금은 건너뛰기
 t-8872148c = 지금은 건너뛰기
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: 앱이 갑자기 종료되면 오류가 나기 전까지의 단계가 담긴 익명 보고서를 저에게 보낼 수 있어요. 기본적으로는 꺼져 있어요. 켜 주실 수 있다면 큰 도움이 돼요. 글로 쓸 시간이 있는 사람이 없어서 대부분의 문제는 저에게 닿지 않거든요.
+t-46dff9c9 = 앱이 갑자기 종료되면 오류가 나기 전까지의 단계가 담긴 익명 보고서를 저에게 보낼 수 있어요. 기본적으로는 꺼져 있어요. 켜 주실 수 있다면 큰 도움이 돼요. 글로 쓸 시간이 있는 사람이 없어서 대부분의 문제는 저에게 닿지 않거든요.
+
 # pt: TEMA
 # tr: 테마
 t-b2226d04 = 테마
@@ -5408,6 +5500,10 @@ t-b2226d04 = 테마
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
 t-dd0422d1 = 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
+
+# pt: Um pedido
+# tr: 부탁 하나
+t-58ed8214 = 부탁 하나
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 내 컬렉션을 위한 플레이어: 소리는 파일 그대로 나오고, 커버가 색을 만들어 주고, 아무것도 음악과 주의를 다투지 않아요. 간단한 두 단계예요.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 }곡
 # tr: {esperando}건이 대기 중
 t-bd94470e = { $esperando }건이 대기 중
 
+# pt: Agora não
+# tr: 지금은 안 할래요
+t-800b43bc = 지금은 안 할래요
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: 무작위 값이에요. 누구의 것인지 알지 않고도 두 보고서가 같은 곳에서 왔는지 알 수 있게 해 줘요.
+t-3fde3640 = 무작위 값이에요. 누구의 것인지 알지 않고도 두 보고서가 같은 곳에서 왔는지 알 수 있게 해 줘요.
+
+# pt: Código desta instalação: {c}
+# tr: 이 설치의 코드: {c}
+t-b2418852 = 이 설치의 코드: { $c }
+
+# pt: Dar opinião
+# tr: 의견 남기기
+t-5241eeea = 의견 남기기
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: 1에서 5까지, 이 앱이 얼마나 마음에 드세요?
+t-a5a8276f = 1에서 5까지, 이 앱이 얼마나 마음에 드세요?
+
+# pt: Deixar os nomes das músicas
+# tr: 곡 이름 그대로 두기
+t-a596bdd7 = 곡 이름 그대로 두기
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: 죄송해요. 보고서를 보내 주시면 어떤 것이 오류를 일으켰는지 확인하고 고칠 수 있어요. 이름, 비밀번호, 음악은 포함되지 않아요.
+t-4d72c944 = 죄송해요. 보고서를 보내 주시면 어떤 것이 오류를 일으켰는지 확인하고 고칠 수 있어요. 이름, 비밀번호, 음악은 포함되지 않아요.
+
+# pt: Dizer o que achou
+# tr: 느낀 점을 알려 주세요
+t-1eae757f = 느낀 점을 알려 주세요
+
+# pt: Em andamento
+# tr: 진행 중
+t-a777dfd6 = 진행 중
+
+# pt: Enviar
+# tr: 보내기
+t-4302a4a0 = 보내기
+
+# pt: Fechar
+# tr: 닫기
+t-7a900460 = 닫기
+
+# pt: Foi isto que saiu do seu computador.
+# tr: 이것이 컴퓨터 밖으로 나간 내용이에요.
+t-c7d86e67 = 이것이 컴퓨터 밖으로 나간 내용이에요.
+
+# pt: Ideia
+# tr: 아이디어
+t-6089ee79 = 아이디어
+
+# pt: Impede de usar
+# tr: 쓸 수 없어요
+t-1d8bd59d = 쓸 수 없어요
+
+# pt: Incomoda
+# tr: 불편해요
+t-07a59a37 = 불편해요
+
+# pt: Mandar
+# tr: 보내기
+t-78b4aae6 = 보내기
+
+# pt: Mandar junto o registro anônimo
+# tr: 익명 로그도 함께 보내기
+t-fd8d1cb5 = 익명 로그도 함께 보내기
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: 앱이 갑자기 종료되면 익명 보고서를 자동으로 보내기
+t-dc69a727 = 앱이 갑자기 종료되면 익명 보고서를 자동으로 보내기
+
+# pt: Meus envios
+# tr: 내 보고서
+t-27cce2c9 = 내 보고서
+
+# pt: Na fila: sai quando houver conexão
+# tr: 대기 중: 연결되면 전송돼요
+t-fdd6860a = 대기 중: 연결되면 전송돼요
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: 다음 화면에서 보내기 전에 나갈 내용을 모두 확인할 수 있어요.
+t-1040bfb9 = 다음 화면에서 보내기 전에 나갈 내용을 모두 확인할 수 있어요.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile은 한 사람이 여유 시간에 만들고 있어요. 테스트 팀이 없고, 여러분의 컴퓨터에서 무슨 일이 일어나는지 볼 수 없어요. 문제는 누군가 알려 줄 때에야 알게 돼요. 작은 보고서라도 하나하나가 고치고 다음에 무엇을 할지 정하는 데 도움이 돼요. 함께해 주셔서 감사해요.
+t-eb9127ed = Audiophile은 한 사람이 여유 시간에 만들고 있어요. 테스트 팀이 없고, 여러분의 컴퓨터에서 무슨 일이 일어나는지 볼 수 없어요. 문제는 누군가 알려 줄 때에야 알게 돼요. 작은 보고서라도 하나하나가 고치고 다음에 무엇을 할지 정하는 데 도움이 돼요. 함께해 주셔서 감사해요.
+
+# pt: O app fechou sozinho
+# tr: 앱이 저절로 종료됐어요
+t-24858e47 = 앱이 저절로 종료됐어요
+
+# pt: O app fechou sozinho da última vez
+# tr: 지난번에 앱이 저절로 종료됐어요
+t-64604795 = 지난번에 앱이 저절로 종료됐어요
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 직접 보내기는 아직 제공되지 않아요. 파일로 저장해서 앱을 전해 준 분에게 보내 주세요. < > 안의 코드는 이름, 파일, 주소를 대신해요.
+t-894a8361 = 직접 보내기는 아직 제공되지 않아요. 파일로 저장해서 앱을 전해 준 분에게 보내 주세요. < > 안의 코드는 이름, 파일, 주소를 대신해요.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: 잘 되는 점과 불편한 점은 무엇인가요? 2분만 들여 들려주시는 의견이 제가 혼자 하는 어떤 테스트보다 더 소중해요.
+t-41119c3c = 잘 되는 점과 불편한 점은 무엇인가요? 2분만 들여 들려주시는 의견이 제가 혼자 하는 어떤 테스트보다 더 소중해요.
+
+# pt: O que foi enviado
+# tr: 보낸 내용
+t-26134449 = 보낸 내용
+
+# pt: O que vai sair
+# tr: 보낼 내용
+t-35086f9e = 보낼 내용
+
+# pt: Opinião
+# tr: 의견
+t-e78a9b97 = 의견
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: 이름, 비밀번호, 파일, 입력한 내용을 제외한 앱 안의 최근 동작
+t-97b8f8d6 = 이름, 비밀번호, 파일, 입력한 내용을 제외한 앱 안의 최근 동작
+
+# pt: Problema
+# tr: 문제
+t-05f501a7 = 문제
+
+# pt: Quanto atrapalha?
+# tr: 얼마나 불편한가요?
+t-a5997b34 = 얼마나 불편한가요?
+
+# pt: Recebido
+# tr: 받음
+t-9cb40c30 = 받음
+
+# pt: Recusado
+# tr: 거부됨
+t-d203d3f5 = 거부됨
+
+# pt: Relatar um problema
+# tr: 문제 신고하기
+t-fddc0e6a = 문제 신고하기
+
+# pt: Resolvido
+# tr: 해결됨
+t-d047fc62 = 해결됨
+
+# pt: Resolvido na versão {v}
+# tr: 버전 {v}에서 해결됨
+t-d7a01a66 = 버전 { $v }에서 해결됨
+
+# pt: Salvar em arquivo
+# tr: 파일로 저장
+t-78f2733d = 파일로 저장
+
+# pt: Sugerir uma ideia
+# tr: 아이디어 제안하기
+t-36bb9855 = 아이디어 제안하기
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: 특정 곡이나 앨범에 관한 문제일 때만
+t-f1e1c351 = 특정 곡이나 앨범에 관한 문제일 때만
+
+# pt: Tirar da lista
+# tr: 목록에서 제거
+t-fef79ebd = 목록에서 제거
+
+# pt: Um instante…
+# tr: 잠시만요…
+t-d96830eb = 잠시만요…
+
+# pt: Ver o relatório
+# tr: 보고서 보기
+t-03f2e24b = 보고서 보기
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Audiophile을 일주일째 쓰고 계세요
+t-7ef29758 = Audiophile을 일주일째 쓰고 계세요
+
+# pt: Você pode ler cada um em Meus envios
+# tr: 각 보고서는 내 보고서에서 읽을 수 있어요
+t-5487c590 = 각 보고서는 내 보고서에서 읽을 수 있어요
+
+# pt: nº {n}
+# tr: {n}번
+t-f7b61be5 = { $n }번
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 컴퓨터 밖으로 나가는 것은 이것뿐이에요. 개발자만 읽는 비공개 수신함으로 가요. < > 안의 코드는 이름, 파일, 주소를 대신해요.
+t-8b4ef3be = 컴퓨터 밖으로 나가는 것은 이것뿐이에요. 개발자만 읽는 비공개 수신함으로 가요. < > 안의 코드는 이름, 파일, 주소를 대신해요.
+
+# pt: É um detalhe
+# tr: 사소한 것이에요
+t-f2edd7de = 사소한 것이에요
+
 # pt: Adicionar da biblioteca
 # tr: 라이브러리에서 추가
 t-c7515538 = 라이브러리에서 추가
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 } 내보내기
 # pt: Faixas que casam com
 # tr: 다음 조건에 맞는 곡
 t-b3271972 = 다음 조건에 맞는 곡
-
-# pt: Fechar
-# tr: 닫기
-t-7a900460 = 닫기
 
 # pt: Importar playlist…
 # tr: 재생목록 가져오기…
@@ -9220,10 +9504,6 @@ t-c5070567 = 검색 테스트
 # pt: Testar a porta
 # tr: 포트 테스트
 t-89342fb3 = 포트 테스트
-
-# pt: Tirar da lista
-# tr: 목록에서 제거
-t-fef79ebd = 목록에서 제거
 
 # pt: Tirar da lista ao concluir
 # tr: 완료되면 목록에서 제거
@@ -10573,6 +10853,10 @@ t-b895928b = 설정 (Ctrl ,)
 # tr: 닫기 (Ctrl W)
 t-b360458f = 닫기 (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: 문제를 신고하거나 제안하기
+t-92de8eee = Feedback: 문제를 신고하거나 제안하기
+
 # pt: Você
 # tr: 나
 t-24fc469e = 나
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: 모달 재즈
 t-15a36eb3 = 모달 재즈
+
+# pt: ontem
+# tr: 어제
+t-6638dff2 = 어제
 
 # pt: ouvindo A Love Supreme
 # tr: A Love Supreme 듣는 중

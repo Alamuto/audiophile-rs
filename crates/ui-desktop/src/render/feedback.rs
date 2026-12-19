@@ -1,0 +1,621 @@
+//! A aba Feedback: relatar um problema, sugerir, opinar, o que já foi enviado, a prévia do que sai e o convite
+//! depois de uma queda.
+
+use engine::relato::{Andamento, Envio, Gravidade, Tipo};
+use gpui_kit::component::input::Textarea;
+
+use super::playlists::Estilo;
+use super::slsk::{AMBAR, VERDE};
+use super::*;
+use crate::feedback_ui::{AcaoFeedback, PERGUNTAS};
+use crate::listas::AcaoLista;
+use crate::social_ui::ha_quanto;
+
+fn f(a: AcaoFeedback) -> Acao {
+    Acao::Feedback(a)
+}
+
+/// Largura da coluna do formulário.
+const LARGURA: f32 = 720.0;
+
+fn nome_tipo(t: Tipo) -> (&'static str, &'static str) {
+    match t {
+        Tipo::Problema => ("bug", tr!("Problema")),
+        Tipo::Ideia => ("lightbulb", tr!("Ideia")),
+        Tipo::Opiniao => ("message-square-heart", tr!("Opinião")),
+        Tipo::Queda => ("circle-alert", tr!("O app fechou sozinho")),
+    }
+}
+
+impl Casca {
+    pub(super) fn tela_feedback(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let topo = Self::cabecalho(
+            tr!("Feedback"),
+            tr!(
+                "O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que \
+                 acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, \
+                 mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui."
+            ),
+            v,
+        );
+        let form = self.formulario_feedback(v, cx);
+        let envios = self.envios_feedback(v, cx);
+        let ajustes = self.ajustes_feedback(v, cx);
+        div().size_full().child(
+            div()
+                .id("feedback_rola")
+                .size_full()
+                .overflow_y_scroll()
+                .track_scroll(&self.feedback.rolagem)
+                .child(
+                    div()
+                        .w_full()
+                        .max_w(px(LARGURA))
+                        .flex()
+                        .flex_col()
+                        .gap(px(24.0))
+                        .pb(px(48.0))
+                        .child(Self::entrar(topo, 0, p))
+                        .child(Self::entrar(form, 1, p))
+                        .children(envios.map(|e| Self::entrar(e, 2, p)))
+                        .child(Self::entrar(ajustes, 3, p)),
+                ),
+        )
+    }
+
+    fn cartao_feedback_caixa(v: &V) -> Div {
+        div()
+            .p(px(20.0))
+            .rounded(px(t().raio.card))
+            .bg(hsla(v.p.surface))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col()
+    }
+
+    fn formulario_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let tipo_atual = self.feedback.tipo;
+        let tipos = [Tipo::Problema, Tipo::Ideia, Tipo::Opiniao];
+        let opcoes = [
+            ("bug", tr!("Relatar um problema")),
+            ("lightbulb", tr!("Sugerir uma ideia")),
+            ("message-square-heart", tr!("Dizer o que achou")),
+        ];
+        let i = tipos.iter().position(|x| *x == tipo_atual).unwrap_or(0);
+        let acoes = tipos.iter().map(|x| f(AcaoFeedback::Tipo(*x))).collect();
+        let abas = self.segmentos("fb_tipo", &opcoes, i, 212.0, acoes, v, cx);
+
+        let mut corpo = Self::cartao_feedback_caixa(v)
+            .gap(px(18.0))
+            .child(div().flex().child(abas));
+        if tipo_atual == Tipo::Opiniao {
+            let notas = self.notas_feedback(v, cx);
+            corpo = corpo.child(Self::rotulado(tr!("De 1 a 5, quanto você gosta do app?"), notas));
+        }
+        let campos = self.feedback.campos.clone();
+        for (n, (perg, ent)) in PERGUNTAS
+            .iter()
+            .zip(campos)
+            .filter(|(x, _)| x.tipo == tipo_atual)
+            .enumerate()
+        {
+            let rotulo = i18n::tr(perg.titulo);
+            let caixa = div()
+                .h(px(if n == 0 { 92.0 } else { 64.0 }))
+                .px(px(10.0))
+                .py(px(6.0))
+                .rounded(px(t().raio.medium))
+                .bg(hsla(v.p.surface_raised))
+                .border_1()
+                .border_color(v.borda())
+                .child(
+                    Textarea::new(&ent)
+                        .aria_label(rotulo)
+                        .appearance(false)
+                        .bordered(false)
+                        .h(px(if n == 0 { 80.0 } else { 52.0 })),
+                );
+            corpo = corpo.child(Self::rotulado(rotulo, caixa));
+        }
+        if tipo_atual == Tipo::Problema {
+            let graus = [
+                ("", tr!("Impede de usar")),
+                ("", tr!("Incomoda")),
+                ("", tr!("É um detalhe")),
+            ];
+            let g = [Gravidade::Impede, Gravidade::Incomoda, Gravidade::Detalhe];
+            let mut linha = div().flex().flex_wrap().gap(px(8.0));
+            for ((_, nome), grau) in graus.iter().zip(g) {
+                let ativa = self.feedback.gravidade == Some(grau);
+                linha = linha.child(self.pilula_feedback(
+                    format!("fb_grau{nome}"),
+                    nome,
+                    ativa,
+                    AcaoFeedback::Gravidade(grau),
+                    v,
+                    cx,
+                ));
+            }
+            corpo = corpo.child(Self::rotulado(tr!("Quanto atrapalha?"), linha));
+
+            let com = self.feedback.com_registro;
+            let sw = self.chave_liga("fb_registro", com, true, v).into_any_element();
+            let mut caixas = div().flex().flex_col().mx(px(-10.0)).child(
+                self.linha_cfg(
+                    "fb_registro",
+                    "scroll-text",
+                    tr!("Mandar junto o registro anônimo"),
+                    tr!("Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou"),
+                    Some(sw),
+                    Some(f(AcaoFeedback::Registro)),
+                    v,
+                    cx,
+                )
+                .el,
+            );
+            if com {
+                let m = self.feedback.com_musicas;
+                let sw = self.chave_liga("fb_musicas", m, true, v).into_any_element();
+                caixas = caixas.child(
+                    self.linha_cfg(
+                        "fb_musicas",
+                        "list-music",
+                        tr!("Deixar os nomes das músicas"),
+                        tr!("Só quando o problema é com uma faixa ou um álbum específico"),
+                        Some(sw),
+                        Some(f(AcaoFeedback::Musicas)),
+                        v,
+                        cx,
+                    )
+                    .el,
+                );
+            }
+            corpo = corpo.child(caixas);
+        }
+        let contato = self.feedback.contato.clone();
+        corpo = corpo.child(Self::campo_slsk(&contato, "send", v));
+        let ocupado = self.feedback.ocupado;
+        let rever = self.botao(
+            "fb_rever",
+            Some("arrow-right"),
+            if ocupado {
+                tr!("Um instante…")
+            } else {
+                tr!("Continuar")
+            },
+            true,
+            v,
+            cx,
+            f(AcaoFeedback::Rever),
+        );
+        corpo.child(
+            div()
+                .flex()
+                .items_center()
+                .gap(px(14.0))
+                .child(
+                    tipo(div(), t().tipo.caption)
+                        .flex_1()
+                        .min_w_0()
+                        .text_color(v.tenue())
+                        .child(tr!("Na próxima tela você lê tudo o que vai sair, antes de mandar.")),
+                )
+                .child(rever.opacity(if ocupado { 0.5 } else { 1.0 })),
+        )
+    }
+
+    fn rotulado(rotulo: &str, el: Div) -> Div {
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(8.0))
+            .child(
+                tipo(div(), t().tipo.body)
+                    .font_weight(peso(560.0))
+                    .child(rotulo.to_owned()),
+            )
+            .child(el)
+    }
+
+    fn pilula_feedback(
+        &mut self,
+        chave: String,
+        nome: &str,
+        ativa: bool,
+        acao: AcaoFeedback,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let hk = format!("h_{chave}");
+        let h = self.v(&hk, 0.0);
+        tipo(div(), t().tipo.callout)
+            .id(SharedString::from(chave))
+            .h(px(32.0))
+            .px(px(14.0))
+            .rounded_full()
+            .flex()
+            .items_center()
+            .cursor_pointer()
+            .font_weight(peso(if ativa { 600.0 } else { 500.0 }))
+            .bg(if ativa {
+                v.ac()
+            } else {
+                hsla(cor::misturar(v.p.surface_raised, v.p.text, 0.05 * h))
+            })
+            .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
+            .child(nome.to_owned())
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(acao.clone()), w, cx)))
+    }
+
+    fn notas_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let nota = self.feedback.nota.unwrap_or(0);
+        let mut linha = div().flex().gap(px(6.0));
+        for n in 1..=5u8 {
+            let hk = format!("h_fb_nota{n}");
+            let h = self.v(&hk, 0.0);
+            linha = linha.child(
+                div()
+                    .id(("fb_nota", n as usize))
+                    .size(px(36.0))
+                    .rounded_full()
+                    .bg(v.ac_a(0.10 * h))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .cursor_pointer()
+                    .child(ico(
+                        if n <= nota { "star-fill" } else { "star" },
+                        20.0,
+                        if n <= nota { v.ac() } else { v.tenue() },
+                    ))
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Nota(n)), w, cx))),
+            );
+        }
+        linha
+    }
+
+    fn envios_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+        let envios = self.feedback.estado.envios.clone();
+        if envios.is_empty() {
+            return None;
+        }
+        let mut lista = Self::cartao_feedback_caixa(v).p(px(8.0));
+        for (i, e) in envios.into_iter().enumerate() {
+            lista = lista.child(self.envio_feedback(i, e, v, cx));
+        }
+        Some(
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(10.0))
+                .child(tipo(div(), t().tipo.headline).child(tr!("Meus envios")))
+                .child(lista),
+        )
+    }
+
+    fn envio_feedback(&mut self, i: usize, e: Envio, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+        let hk = format!("h_fb_envio{i}");
+        let h = self.v(&hk, 0.0);
+        let (icone, nome) = nome_tipo(e.tipo);
+        let (estado, cor_e) = match e.andamento {
+            Andamento::NaFila => (tr!("Na fila: sai quando houver conexão").to_owned(), v.tenue()),
+            Andamento::Recebido => (tr!("Recebido").to_owned(), v.ac()),
+            Andamento::Andamento => (tr!("Em andamento").to_owned(), hsla(AMBAR)),
+            Andamento::Resolvido if e.versao.is_empty() => (tr!("Resolvido").to_owned(), hsla(VERDE)),
+            Andamento::Resolvido => (trf!("Resolvido na versão {v}", v = e.versao), hsla(VERDE)),
+            Andamento::Recusado => (tr!("Recusado").to_owned(), hsla(t().tom_erro)),
+        };
+        // sem texto (uma queda), o tipo já é o título
+        let mut sub = if e.titulo.is_empty() {
+            Vec::new()
+        } else {
+            vec![nome.to_owned()]
+        };
+        if let Some(n) = e.numero {
+            sub.push(trf!("nº {n}", n = n));
+        }
+        sub.push(ha_quanto(e.criado.max(0) as u64));
+        let titulo = if e.titulo.is_empty() { nome.to_owned() } else { e.titulo };
+        let (id_ver, id_tirar) = (e.id.clone(), e.id);
+        div()
+            .id(("fb_envio", i))
+            .px(px(10.0))
+            .py(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(v.p.text, 0.045 * h)))
+            .flex()
+            .items_center()
+            .gap(px(12.0))
+            .cursor_pointer()
+            .child(ico(icone, 16.0, v.fraco()))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.0))
+                    .child(tipo(div(), t().tipo.body).truncate().child(titulo))
+                    .child(
+                        tipo(div(), t().tipo.caption)
+                            .text_color(v.tenue())
+                            .truncate()
+                            .child(sub.join(" · ")),
+                    ),
+            )
+            .child(
+                tipo(div(), t().tipo.caption)
+                    .flex_none()
+                    .text_color(cor_e)
+                    .child(estado),
+            )
+            .child(
+                div()
+                    .id(("fb_tirar", i))
+                    .size(px(28.0))
+                    .flex_none()
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .opacity(0.35 + 0.65 * h)
+                    .child(ico("x", 14.0, v.fraco()))
+                    .tooltip(|w, cx| Tooltip::new(tr!("Tirar da lista")).build(w, cx))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        cx.stop_propagation();
+                        me.executar(&f(AcaoFeedback::Esquecer(id_tirar.clone())), w, cx);
+                    })),
+            )
+            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Ver(id_ver.clone())), w, cx)))
+    }
+
+    fn ajustes_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let auto = self.linha_automatico("fb_auto", v, cx);
+        let trocar = self.botao(
+            "fb_codigo",
+            Some("refresh-cw"),
+            tr!("Trocar"),
+            false,
+            v,
+            cx,
+            f(AcaoFeedback::NovoCodigo),
+        );
+        let inst = self.feedback.estado.instalacao.clone();
+        let codigo = self
+            .linha_cfg(
+                "fb_codigo_l",
+                "hash",
+                &trf!("Código desta instalação: {c}", c = inst),
+                tr!("Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem"),
+                Some(trocar.into_any_element()),
+                None,
+                v,
+                cx,
+            )
+            .el;
+        Self::cartao_feedback_caixa(v).p(px(8.0)).child(auto).child(codigo)
+    }
+
+    /// O interruptor do envio automático (na aba e nas boas-vindas).
+    pub(super) fn linha_automatico(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
+        let liga = self.motor.config().feedback.automatico;
+        let sw = self.chave_liga(id, liga, true, v).into_any_element();
+        self.linha_cfg(
+            id,
+            "send",
+            tr!("Mandar sozinho o relatório anônimo quando o app cair"),
+            tr!("Você pode ler cada um em Meus envios"),
+            Some(sw),
+            Some(f(AcaoFeedback::Automatico)),
+            v,
+            cx,
+        )
+        .el
+    }
+
+    // ------------------------------------------------------------------ diálogos
+
+    pub(super) fn dialogo_relato(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(p) = &self.feedback.pronto else { return div() };
+        let (enviado, texto) = (p.enviado, p.texto.clone());
+        let ligado = self.feedback.ligado;
+        let sub = if enviado {
+            tr!("Foi isto que saiu do seu computador.")
+        } else if ligado {
+            tr!(
+                "É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. \
+                 Os códigos entre < > estão no lugar de nomes, arquivos e endereços."
+            )
+        } else {
+            tr!(
+                "O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos \
+                 entre < > estão no lugar de nomes, arquivos e endereços."
+            )
+        };
+        let h = (altura - 330.0).clamp(160.0, 420.0);
+        let caixa = div()
+            .mt(px(16.0))
+            .h(px(h))
+            .p(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .child(
+                Textarea::new(&texto)
+                    .aria_label(tr!("O que vai sair"))
+                    .readonly(true)
+                    .appearance(false)
+                    .bordered(false)
+                    .h(px(h - 18.0)),
+            );
+        let fechar = self.botao_dialogo(
+            "dlg_cancelar",
+            if enviado { tr!("Fechar") } else { tr!("Voltar") },
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Fechar),
+        );
+        let salvar = self.botao_dialogo(
+            "fb_salvar",
+            tr!("Salvar em arquivo"),
+            if ligado || enviado {
+                Estilo::Secundario
+            } else {
+                Estilo::Primario
+            },
+            v,
+            cx,
+            f(AcaoFeedback::Salvar),
+        );
+        let enviar = (ligado && !enviado).then(|| {
+            self.botao_dialogo(
+                "fb_enviar",
+                tr!("Enviar"),
+                Estilo::Primario,
+                v,
+                cx,
+                f(AcaoFeedback::Enviar),
+            )
+        });
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.title2).child(if enviado {
+                tr!("O que foi enviado")
+            } else {
+                tr!("O que vai sair")
+            }))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(6.0))
+                    .text_color(v.fraco())
+                    .child(sub),
+            )
+            .child(caixa)
+            .child(
+                div()
+                    .mt(px(20.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(10.0))
+                    .child(fechar)
+                    .child(salvar)
+                    .children(enviar),
+            )
+    }
+
+    pub(super) fn dialogo_queda(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let ligado = self.feedback.ligado;
+        let agora_nao = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Agora não"),
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Fechar),
+        );
+        let ver = self.botao_dialogo(
+            "fb_queda_ver",
+            tr!("Ver o relatório"),
+            if ligado { Estilo::Secundario } else { Estilo::Primario },
+            v,
+            cx,
+            f(AcaoFeedback::Queda { ver: true }),
+        );
+        let mandar = ligado.then(|| {
+            self.botao_dialogo(
+                "fb_queda_mandar",
+                tr!("Mandar"),
+                Estilo::Primario,
+                v,
+                cx,
+                f(AcaoFeedback::Queda { ver: false }),
+            )
+        });
+        let sempre = ligado.then(|| self.linha_automatico("fb_auto_queda", v, cx));
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.title2).child(tr!("O app fechou sozinho da última vez")))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(8.0))
+                    .text_color(v.fraco())
+                    .child(tr!(
+                        "Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele \
+                         não leva seu nome, suas senhas nem suas músicas."
+                    )),
+            )
+            .children(sempre.map(|s| div().mt(px(14.0)).mx(px(-10.0)).child(s)))
+            .child(
+                div()
+                    .mt(px(20.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(10.0))
+                    .child(agora_nao)
+                    .child(ver)
+                    .children(mandar),
+            )
+    }
+
+    /// O cartão do Início, uma vez só, depois de uma semana.
+    pub(super) fn cartao_opiniao(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let nao = self.botao(
+            "fb_cartao_nao",
+            None,
+            tr!("Agora não"),
+            false,
+            v,
+            cx,
+            f(AcaoFeedback::Cartao(false)),
+        );
+        let sim = self.botao(
+            "fb_cartao_sim",
+            Some("message-square-heart"),
+            tr!("Dar opinião"),
+            true,
+            v,
+            cx,
+            f(AcaoFeedback::Cartao(true)),
+        );
+        div()
+            .p(px(18.0))
+            .rounded(px(t().raio.card))
+            .bg(v.ac_a(0.08))
+            .border_1()
+            .border_color(v.ac_a(0.25))
+            .flex()
+            .items_center()
+            .gap(px(16.0))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(4.0))
+                    .child(tipo(div(), t().tipo.headline).child(tr!("Você já usa o Audiophile há uma semana")))
+                    .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(tr!(
+                        "O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que \
+                         qualquer teste que eu consiga fazer sozinho."
+                    ))),
+            )
+            .child(div().flex().flex_none().gap(px(8.0)).child(nao).child(sim))
+    }
+}

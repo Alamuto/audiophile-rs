@@ -1436,10 +1436,6 @@ t-e664c808 = Otvori izvođača
 # tr: Poništi miješanje
 t-a4dd430a = Poništi miješanje
 
-# pt: Enviar
-# tr: Pošalji
-t-4302a4a0 = Pošalji
-
 # pt: Esta faixa não tem letra
 # tr: Ova pjesma nema tekst
 t-5a4f54bc = Ova pjesma nema tekst
@@ -1515,10 +1511,6 @@ t-3153308c = S aplikacijom Audiophile na PC-ju odavde tražite albume (on traži
 # pt: Discografia
 # tr: Diskografija
 t-539b4ff1 = Diskografija
-
-# pt: Em andamento
-# tr: U tijeku
-t-a777dfd6 = U tijeku
 
 # pt: Escolher fonte
 # tr: Odaberi izvor
@@ -2015,10 +2007,6 @@ t-10c3b516 = i još { $v } na PC-ju
 # pt: hoje {h}
 # tr: danas {h}
 t-89e7e37f = danas { $h }
-
-# pt: ontem
-# tr: jučer
-t-6638dff2 = jučer
 
 # pt: visto {q}
 # tr: viđeno {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Pjesme
 # tr: Sigurnosna kopija ocjena i voljenih
 t-711fd66f = Sigurnosna kopija ocjena i voljenih
 
+# pt: Feedback
+# tr: Povratne informacije
+t-3055fe22 = Povratne informacije
+
 # pt: Filtrar
 # tr: Filtriraj
 t-942015e5 = Filtriraj
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Ide na wishlist: pipeline povremeno pokušava ponovno
 # tr: “{titulo}” zatraženo: pipeline traži i preuzima
 t-017d1198 = “{ $titulo }” zatraženo: pipeline traži i preuzima
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Pretraga se vrtjela u krug i ništa nije pronašla
+t-24b7139d = Pretraga se vrtjela u krug i ništa nije pronašla
+
+# pt: Apareceu este erro: {erro}
+# tr: Pojavila se ova greška: {erro}
+t-0d504612 = Pojavila se ova greška: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Kod je promijenjen: sljedeća izvješća neće biti povezana s prethodnima.
+t-b6089649 = Kod je promijenjen: sljedeća izvješća neće biti povezana s prethodnima.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-pošta, samo ako želiš odgovor (neobavezno)
+t-f99d3865 = E-pošta, samo ako želiš odgovor (neobavezno)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Napiši barem jednu rečenicu da bude jasno.
+t-908cc097 = Napiši barem jednu rečenicu da bude jasno.
+
+# pt: Escreva do seu jeito
+# tr: Napiši na svoj način
+t-a980b525 = Napiši na svoj način
+
+# pt: Não deu para abrir a pasta
+# tr: Mapu nije bilo moguće otvoriti
+t-7cd22b2c = Mapu nije bilo moguće otvoriti
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Nije poslano: u izvješću je ostalo nešto osobno ({o}). Ukloni zapisnik i pokušaj ponovno.
+t-68f1815a = Nije poslano: u izvješću je ostalo nešto osobno ({ $o }). Ukloni zapisnik i pokušaj ponovno.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Aplikacija se prošli put sama zatvorila. Šaljem anonimno izvješće, prema tvojoj želji.
+t-6e60dd6b = Aplikacija se prošli put sama zatvorila. Šaljem anonimno izvješće, prema tvojoj želji.
+
+# pt: O que aconteceu?
+# tr: Što se dogodilo?
+t-914daa67 = Što se dogodilo?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Što radi, a što smeta?
+t-b2aebd99 = Što radi, a što smeta?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Što ti najviše nedostaje ako dolaziš iz Spotifyja ili neke druge aplikacije?
+t-55bb6d97 = Što ti najviše nedostaje ako dolaziš iz Spotifyja ili neke druge aplikacije?
+
+# pt: O que você esperava?
+# tr: Što se očekivalo?
+t-8b657a3e = Što se očekivalo?
+
+# pt: O que você estava fazendo?
+# tr: Što se tada radilo?
+t-d81df834 = Što se tada radilo?
+
+# pt: O que você queria fazer?
+# tr: Što želiš napraviti?
+t-09eb8878 = Što želiš napraviti?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Izvješće je odbijeno. Spremi ga u datoteku i pošalji na svoj način.
+t-76ac0b02 = Izvješće je odbijeno. Spremi ga u datoteku i pošalji na svoj način.
+
+# pt: Opcional
+# tr: Neobavezno
+t-94b26e62 = Neobavezno
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Slušati popis za reprodukciju bez snimki uživo
+t-5119cc1e = Slušati popis za reprodukciju bez snimki uživo
+
+# pt: Por que isso ajudaria?
+# tr: Zašto bi to pomoglo?
+t-b8f0b1c3 = Zašto bi to pomoglo?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Primljeno, hvala. Broj tvog izvješća je {n}; napredak možeš pratiti u odjeljku Moja izvješća.
+t-c8464b05 = Primljeno, hvala. Broj tvog izvješća je { $n }; napredak možeš pratiti u odjeljku Moja izvješća.
+
+# pt: Relato salvo
+# tr: Izvješće spremljeno
+t-3540c281 = Izvješće spremljeno
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Za sada nema odgovora. Izvješće je spremljeno i poslat će se samo kad bude moguće.
+t-3825c3cd = Za sada nema odgovora. Izvješće je spremljeno i poslat će se samo kad bude moguće.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Odmah nakon prijave: traženje albuma
+t-15dadee7 = Odmah nakon prijave: traženje albuma
+
 # pt: A SEGUIR
 # tr: SLIJEDI
 t-b2c11b9b = SLIJEDI
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pauziraj (Razmaknica)
 # tr: Sljedeća (Ctrl →)
 t-646426fe = Sljedeća (Ctrl →)
 
+# pt: Relatar isso
+# tr: Prijavi ovo
+t-47b317a0 = Prijavi ovo
+
 # pt: Repetir (Ctrl R)
 # tr: Ponovi (Ctrl R)
 t-7fa43e7c = Ponovi (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Preskoči
 # tr: Preskoči za sada
 t-8872148c = Preskoči za sada
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Ako se aplikacija sruši, može mi poslati anonimno izvješće s koracima do greške. Podrazumijevano je isključeno. Ako ga možeš uključiti, puno mi pomaže: većina problema mi nikad ne dođe jer nitko nema vremena to opisati.
+t-46dff9c9 = Ako se aplikacija sruši, može mi poslati anonimno izvješće s koracima do greške. Podrazumijevano je isključeno. Ako ga možeš uključiti, puno mi pomaže: većina problema mi nikad ne dođe jer nitko nema vremena to opisati.
+
 # pt: TEMA
 # tr: THEME
 t-b2226d04 = THEME
@@ -5408,6 +5500,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
 t-dd0422d1 = Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
+
+# pt: Um pedido
+# tr: Zahtjev
+t-58ed8214 = Zahtjev
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Player za vašu zbirku: zvuk izlazi onakav kakav je u datoteci, omoti daju boju i ništa ne odvlači pažnju od glazbe. Dva brza koraka.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } pjesama
 # tr: {esperando} čeka vas
 t-bd94470e = { $esperando } čeka vas
 
+# pt: Agora não
+# tr: Ne sada
+t-800b43bc = Ne sada
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Nasumični. Omogućuje mi da znam da su dva izvješća došla s istog mjesta, bez da znam čija su.
+t-3fde3640 = Nasumični. Omogućuje mi da znam da su dva izvješća došla s istog mjesta, bez da znam čija su.
+
+# pt: Código desta instalação: {c}
+# tr: Kod ove instalacije: {c}
+t-b2418852 = Kod ove instalacije: { $c }
+
+# pt: Dar opinião
+# tr: Iznesi mišljenje
+t-5241eeea = Iznesi mišljenje
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Od 1 do 5, koliko ti se sviđa aplikacija?
+t-a5a8276f = Od 1 do 5, koliko ti se sviđa aplikacija?
+
+# pt: Deixar os nomes das músicas
+# tr: Zadrži nazive pjesama
+t-a596bdd7 = Zadrži nazive pjesama
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Žao mi je zbog toga. Ako pošalješ izvješće, mogu vidjeti što je dovelo do greške i ispraviti je. Ne sadrži tvoje ime, lozinke ni tvoju glazbu.
+t-4d72c944 = Žao mi je zbog toga. Ako pošalješ izvješće, mogu vidjeti što je dovelo do greške i ispraviti je. Ne sadrži tvoje ime, lozinke ni tvoju glazbu.
+
+# pt: Dizer o que achou
+# tr: Reci što misliš
+t-1eae757f = Reci što misliš
+
+# pt: Em andamento
+# tr: U tijeku
+t-a777dfd6 = U tijeku
+
+# pt: Enviar
+# tr: Pošalji
+t-4302a4a0 = Pošalji
+
+# pt: Fechar
+# tr: Zatvori
+t-7a900460 = Zatvori
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Ovo je ono što je napustilo tvoje računalo.
+t-c7d86e67 = Ovo je ono što je napustilo tvoje računalo.
+
+# pt: Ideia
+# tr: Ideja
+t-6089ee79 = Ideja
+
+# pt: Impede de usar
+# tr: Onemogućuje korištenje
+t-1d8bd59d = Onemogućuje korištenje
+
+# pt: Incomoda
+# tr: Smeta
+t-07a59a37 = Smeta
+
+# pt: Mandar
+# tr: Pošalji
+t-78b4aae6 = Pošalji
+
+# pt: Mandar junto o registro anônimo
+# tr: Priloži i anonimni dnevnik
+t-fd8d1cb5 = Priloži i anonimni dnevnik
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Automatski šalji anonimno izvješće kad se aplikacija sruši
+t-dc69a727 = Automatski šalji anonimno izvješće kad se aplikacija sruši
+
+# pt: Meus envios
+# tr: Moja izvješća
+t-27cce2c9 = Moja izvješća
+
+# pt: Na fila: sai quando houver conexão
+# tr: Na čekanju: poslat će se kad bude veze
+t-fdd6860a = Na čekanju: poslat će se kad bude veze
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Na sljedećem zaslonu vidiš sve što će biti poslano prije slanja.
+t-1040bfb9 = Na sljedećem zaslonu vidiš sve što će biti poslano prije slanja.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile radi jedna osoba u slobodno vrijeme. Nemam tim za testiranje i ne vidim što se događa na tvom računalu: za problem saznajem tek kad mi netko kaže. Svako izvješće, pa i malo, pomaže mi popraviti stvari i odlučiti što slijedi. Hvala ti što si ovdje.
+t-eb9127ed = Audiophile radi jedna osoba u slobodno vrijeme. Nemam tim za testiranje i ne vidim što se događa na tvom računalu: za problem saznajem tek kad mi netko kaže. Svako izvješće, pa i malo, pomaže mi popraviti stvari i odlučiti što slijedi. Hvala ti što si ovdje.
+
+# pt: O app fechou sozinho
+# tr: Aplikacija se sama zatvorila
+t-24858e47 = Aplikacija se sama zatvorila
+
+# pt: O app fechou sozinho da última vez
+# tr: Aplikacija se prošli put sama zatvorila
+t-64604795 = Aplikacija se prošli put sama zatvorila
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Izravno slanje još nije dostupno. Spremi u datoteku i pošalji onome tko ti je dao aplikaciju. Kodovi između < > stoje umjesto imena, datoteka i adresa.
+t-894a8361 = Izravno slanje još nije dostupno. Spremi u datoteku i pošalji onome tko ti je dao aplikaciju. Kodovi između < > stoje umjesto imena, datoteka i adresa.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Što radi, a što smeta? Dvije minute tvog mišljenja vrijede više od bilo kojeg testa koji mogu napraviti sam.
+t-41119c3c = Što radi, a što smeta? Dvije minute tvog mišljenja vrijede više od bilo kojeg testa koji mogu napraviti sam.
+
+# pt: O que foi enviado
+# tr: Poslano
+t-26134449 = Poslano
+
+# pt: O que vai sair
+# tr: Što će biti poslano
+t-35086f9e = Što će biti poslano
+
+# pt: Opinião
+# tr: Mišljenje
+t-e78a9b97 = Mišljenje
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Posljednji koraci u aplikaciji, bez tvog imena, lozinki, datoteka i onoga što si upisao
+t-97b8f8d6 = Posljednji koraci u aplikaciji, bez tvog imena, lozinki, datoteka i onoga što si upisao
+
+# pt: Problema
+# tr: Problem
+t-05f501a7 = Problem
+
+# pt: Quanto atrapalha?
+# tr: Koliko smeta?
+t-a5997b34 = Koliko smeta?
+
+# pt: Recebido
+# tr: Primljeno
+t-9cb40c30 = Primljeno
+
+# pt: Recusado
+# tr: Odbijeno
+t-d203d3f5 = Odbijeno
+
+# pt: Relatar um problema
+# tr: Prijavi problem
+t-fddc0e6a = Prijavi problem
+
+# pt: Resolvido
+# tr: Riješeno
+t-d047fc62 = Riješeno
+
+# pt: Resolvido na versão {v}
+# tr: Riješeno u verziji {v}
+t-d7a01a66 = Riješeno u verziji { $v }
+
+# pt: Salvar em arquivo
+# tr: Spremi u datoteku
+t-78f2733d = Spremi u datoteku
+
+# pt: Sugerir uma ideia
+# tr: Predloži ideju
+t-36bb9855 = Predloži ideju
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Samo kad je problem s određenom pjesmom ili albumom
+t-f1e1c351 = Samo kad je problem s određenom pjesmom ili albumom
+
+# pt: Tirar da lista
+# tr: Ukloni s popisa
+t-fef79ebd = Ukloni s popisa
+
+# pt: Um instante…
+# tr: Trenutak…
+t-d96830eb = Trenutak…
+
+# pt: Ver o relatório
+# tr: Pogledaj izvješće
+t-03f2e24b = Pogledaj izvješće
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Audiophile koristiš već tjedan dana
+t-7ef29758 = Audiophile koristiš već tjedan dana
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Svako možeš pročitati u odjeljku Moja izvješća
+t-5487c590 = Svako možeš pročitati u odjeljku Moja izvješća
+
+# pt: nº {n}
+# tr: br. {n}
+t-f7b61be5 = br. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Samo ovo, i ništa više, napušta tvoje računalo. Ide u privatni sandučić koji čita samo razvojni programer. Kodovi između < > stoje umjesto imena, datoteka i adresa.
+t-8b4ef3be = Samo ovo, i ništa više, napušta tvoje računalo. Ide u privatni sandučić koji čita samo razvojni programer. Kodovi između < > stoje umjesto imena, datoteka i adresa.
+
+# pt: É um detalhe
+# tr: To je detalj
+t-f2edd7de = To je detalj
+
 # pt: Adicionar da biblioteca
 # tr: Dodaj iz biblioteke
 t-c7515538 = Dodaj iz biblioteke
@@ -8196,10 +8484,6 @@ t-fb75d413 = Izvezi { $a0 }
 # pt: Faixas que casam com
 # tr: Pjesme koje odgovaraju
 t-b3271972 = Pjesme koje odgovaraju
-
-# pt: Fechar
-# tr: Zatvori
-t-7a900460 = Zatvori
 
 # pt: Importar playlist…
 # tr: Uvezi playlistu…
@@ -9220,10 +9504,6 @@ t-c5070567 = Testiraj pretragu
 # pt: Testar a porta
 # tr: Testiraj port
 t-89342fb3 = Testiraj port
-
-# pt: Tirar da lista
-# tr: Ukloni s popisa
-t-fef79ebd = Ukloni s popisa
 
 # pt: Tirar da lista ao concluir
 # tr: Ukloni s popisa po završetku
@@ -10573,6 +10853,10 @@ t-b895928b = Postavke (Ctrl ,)
 # tr: Zatvori (Ctrl W)
 t-b360458f = Zatvori (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Povratne informacije: prijavi problem ili predloži ideju
+t-92de8eee = Povratne informacije: prijavi problem ili predloži ideju
+
 # pt: Você
 # tr: Ti
 t-24fc469e = Ti
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: jučer
+t-6638dff2 = jučer
 
 # pt: ouvindo A Love Supreme
 # tr: sluša A Love Supreme

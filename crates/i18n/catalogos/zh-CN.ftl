@@ -1436,10 +1436,6 @@ t-e664c808 = 打开艺人页面
 # tr: 取消随机播放
 t-a4dd430a = 取消随机播放
 
-# pt: Enviar
-# tr: 发送
-t-4302a4a0 = 发送
-
 # pt: Esta faixa não tem letra
 # tr: 这首歌曲没有歌词
 t-5a4f54bc = 这首歌曲没有歌词
@@ -1515,10 +1511,6 @@ t-3153308c = 配合电脑上的 Audiophile，你可以在这里索取专辑（�
 # pt: Discografia
 # tr: 全部专辑
 t-539b4ff1 = 全部专辑
-
-# pt: Em andamento
-# tr: 进行中
-t-a777dfd6 = 进行中
 
 # pt: Escolher fonte
 # tr: 选择来源
@@ -2015,10 +2007,6 @@ t-10c3b516 = 电脑上还有 { $v } 项
 # pt: hoje {h}
 # tr: 今天 {h}
 t-89e7e37f = 今天 { $h }
-
-# pt: ontem
-# tr: 昨天
-t-6638dff2 = 昨天
 
 # pt: visto {q}
 # tr: {q}看到
@@ -3416,6 +3404,10 @@ t-b27d2c19 = 歌曲
 # tr: 备份星级和“喜欢”
 t-711fd66f = 备份星级和“喜欢”
 
+# pt: Feedback
+# tr: 反馈
+t-3055fe22 = 反馈
+
 # pt: Filtrar
 # tr: 筛选
 t-942015e5 = 筛选
@@ -4496,6 +4488,98 @@ t-f6679fc1 = 加入心愿单：流水线会不时重试
 # tr: 已请求“{titulo}”：流水线会搜索并下载
 t-017d1198 = 已请求“{ $titulo }”：流水线会搜索并下载
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: 搜索一直转圈，什么也没找到
+t-24b7139d = 搜索一直转圈，什么也没找到
+
+# pt: Apareceu este erro: {erro}
+# tr: 出现了这个错误：{erro}
+t-0d504612 = 出现了这个错误：{ $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: 代码已更换：之后的报告将不再与之前的报告关联。
+t-b6089649 = 代码已更换：之后的报告将不再与之前的报告关联。
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: 邮箱（仅在希望收到回复时填写，可选）
+t-f99d3865 = 邮箱（仅在希望收到回复时填写，可选）
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: 请至少写一句话，方便我理解。
+t-908cc097 = 请至少写一句话，方便我理解。
+
+# pt: Escreva do seu jeito
+# tr: 按你自己的方式写
+t-a980b525 = 按你自己的方式写
+
+# pt: Não deu para abrir a pasta
+# tr: 无法打开文件夹
+t-7cd22b2c = 无法打开文件夹
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: 未发送：报告中还留有个人信息（{o}）。请去掉日志后重试。
+t-68f1815a = 未发送：报告中还留有个人信息（{ $o }）。请去掉日志后重试。
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: 上次应用自行关闭了。正在按你的要求发送匿名报告。
+t-6e60dd6b = 上次应用自行关闭了。正在按你的要求发送匿名报告。
+
+# pt: O que aconteceu?
+# tr: 发生了什么？
+t-914daa67 = 发生了什么？
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: 哪些方面运行良好，哪些方面令人困扰？
+t-b2aebd99 = 哪些方面运行良好，哪些方面令人困扰？
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: 如果你是从 Spotify 或其他应用转过来的，最想念什么？
+t-55bb6d97 = 如果你是从 Spotify 或其他应用转过来的，最想念什么？
+
+# pt: O que você esperava?
+# tr: 你原本期望是什么？
+t-8b657a3e = 你原本期望是什么？
+
+# pt: O que você estava fazendo?
+# tr: 当时你在做什么？
+t-d81df834 = 当时你在做什么？
+
+# pt: O que você queria fazer?
+# tr: 你想做什么？
+t-09eb8878 = 你想做什么？
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: 报告被拒绝了。请将其保存到文件，并用你自己的方式发送。
+t-76ac0b02 = 报告被拒绝了。请将其保存到文件，并用你自己的方式发送。
+
+# pt: Opcional
+# tr: 可选
+t-94b26e62 = 可选
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: 听播放列表，但不包含现场版曲目
+t-5119cc1e = 听播放列表，但不包含现场版曲目
+
+# pt: Por que isso ajudaria?
+# tr: 这为什么会有帮助？
+t-b8f0b1c3 = 这为什么会有帮助？
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: 已收到，谢谢。你的报告编号是 {n}，可在「我的报告」中查看进度。
+t-c8464b05 = 已收到，谢谢。你的报告编号是 { $n }，可在「我的报告」中查看进度。
+
+# pt: Relato salvo
+# tr: 报告已保存
+t-3540c281 = 报告已保存
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: 暂时没有回复。报告已保存，时机合适时会自动发送。
+t-3825c3cd = 暂时没有回复。报告已保存，时机合适时会自动发送。
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: 刚登录，正在搜索一张专辑
+t-15dadee7 = 刚登录，正在搜索一张专辑
+
 # pt: A SEGUIR
 # tr: 接下来
 t-b2c11b9b = 接下来
@@ -5041,6 +5125,10 @@ t-355a7a68 = 暂停（空格）
 # tr: 下一首 (Ctrl →)
 t-646426fe = 下一首 (Ctrl →)
 
+# pt: Relatar isso
+# tr: 报告此问题
+t-47b317a0 = 报告此问题
+
 # pt: Repetir (Ctrl R)
 # tr: 重复播放 (Ctrl R)
 t-7fa43e7c = 重复播放 (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = 跳过
 # tr: 暂时跳过
 t-8872148c = 暂时跳过
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: 如果应用崩溃，它可以向我发送一份匿名报告，其中包含导致错误的步骤。该功能默认关闭。如果你能开启，将对我很有帮助：大多数问题从来不会传到我这里，因为没有人有时间去写下来。
+t-46dff9c9 = 如果应用崩溃，它可以向我发送一份匿名报告，其中包含导致错误的步骤。该功能默认关闭。如果你能开启，将对我很有帮助：大多数问题从来不会传到我这里，因为没有人有时间去写下来。
+
 # pt: TEMA
 # tr: 主题
 t-b2226d04 = 主题
@@ -5408,6 +5500,10 @@ t-b2226d04 = 主题
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
 t-dd0422d1 = 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
+
+# pt: Um pedido
+# tr: 一个请求
+t-58ed8214 = 一个请求
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 专为你的收藏打造的播放器：声音保持文件中的原样，封面决定配色，没有任何东西与音乐争夺注意力。只需两个简单步骤。
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } 首歌曲
 # tr: {esperando} 个等你处理
 t-bd94470e = { $esperando } 个等你处理
 
+# pt: Agora não
+# tr: 暂不
+t-800b43bc = 暂不
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: 随机值。让我知道两份报告来自同一处，但不知道是谁的
+t-3fde3640 = 随机值。让我知道两份报告来自同一处，但不知道是谁的
+
+# pt: Código desta instalação: {c}
+# tr: 本次安装的代码：{c}
+t-b2418852 = 本次安装的代码：{ $c }
+
+# pt: Dar opinião
+# tr: 发表意见
+t-5241eeea = 发表意见
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: 从 1 到 5，你有多喜欢这个应用？
+t-a5a8276f = 从 1 到 5，你有多喜欢这个应用？
+
+# pt: Deixar os nomes das músicas
+# tr: 保留歌曲名称
+t-a596bdd7 = 保留歌曲名称
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: 很抱歉。如果你发送报告，我就能看到是什么导致了错误，并加以修复。报告不包含你的姓名、密码或音乐。
+t-4d72c944 = 很抱歉。如果你发送报告，我就能看到是什么导致了错误，并加以修复。报告不包含你的姓名、密码或音乐。
+
+# pt: Dizer o que achou
+# tr: 说说你的想法
+t-1eae757f = 说说你的想法
+
+# pt: Em andamento
+# tr: 进行中
+t-a777dfd6 = 进行中
+
+# pt: Enviar
+# tr: 发送
+t-4302a4a0 = 发送
+
+# pt: Fechar
+# tr: 关闭
+t-7a900460 = 关闭
+
+# pt: Foi isto que saiu do seu computador.
+# tr: 这就是离开你电脑的内容。
+t-c7d86e67 = 这就是离开你电脑的内容。
+
+# pt: Ideia
+# tr: 想法
+t-6089ee79 = 想法
+
+# pt: Impede de usar
+# tr: 无法使用
+t-1d8bd59d = 无法使用
+
+# pt: Incomoda
+# tr: 有点烦
+t-07a59a37 = 有点烦
+
+# pt: Mandar
+# tr: 发送
+t-78b4aae6 = 发送
+
+# pt: Mandar junto o registro anônimo
+# tr: 同时附上匿名日志
+t-fd8d1cb5 = 同时附上匿名日志
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: 应用崩溃时自动发送匿名报告
+t-dc69a727 = 应用崩溃时自动发送匿名报告
+
+# pt: Meus envios
+# tr: 我的报告
+t-27cce2c9 = 我的报告
+
+# pt: Na fila: sai quando houver conexão
+# tr: 排队中：有网络连接时发送
+t-fdd6860a = 排队中：有网络连接时发送
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: 在下一个界面，你可以在发送前查看所有将要发送的内容。
+t-1040bfb9 = 在下一个界面，你可以在发送前查看所有将要发送的内容。
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile 是一个人利用业余时间开发的。我没有测试团队，也看不到你电脑上发生的事情：只有有人告诉我，我才会知道问题。每一份报告，哪怕很小，都能帮助我修复问题并决定接下来做什么。感谢你的参与。
+t-eb9127ed = Audiophile 是一个人利用业余时间开发的。我没有测试团队，也看不到你电脑上发生的事情：只有有人告诉我，我才会知道问题。每一份报告，哪怕很小，都能帮助我修复问题并决定接下来做什么。感谢你的参与。
+
+# pt: O app fechou sozinho
+# tr: 应用自行关闭了
+t-24858e47 = 应用自行关闭了
+
+# pt: O app fechou sozinho da última vez
+# tr: 上次应用自行关闭了
+t-64604795 = 上次应用自行关闭了
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 直接发送功能暂未上线。请将其保存到文件，并发送给把应用交给你的人。< > 中的代码代表名称、文件和地址。
+t-894a8361 = 直接发送功能暂未上线。请将其保存到文件，并发送给把应用交给你的人。< > 中的代码代表名称、文件和地址。
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: 哪些方面运行良好，哪些方面令人困扰？花两分钟分享你的看法，比我一个人做的任何测试都更有价值。
+t-41119c3c = 哪些方面运行良好，哪些方面令人困扰？花两分钟分享你的看法，比我一个人做的任何测试都更有价值。
+
+# pt: O que foi enviado
+# tr: 已发送的内容
+t-26134449 = 已发送的内容
+
+# pt: O que vai sair
+# tr: 将要发送的内容
+t-35086f9e = 将要发送的内容
+
+# pt: Opinião
+# tr: 意见
+t-e78a9b97 = 意见
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: 应用中的最近几步操作，不包含你的姓名、密码、文件或输入的内容
+t-97b8f8d6 = 应用中的最近几步操作，不包含你的姓名、密码、文件或输入的内容
+
+# pt: Problema
+# tr: 问题
+t-05f501a7 = 问题
+
+# pt: Quanto atrapalha?
+# tr: 困扰程度如何？
+t-a5997b34 = 困扰程度如何？
+
+# pt: Recebido
+# tr: 已收到
+t-9cb40c30 = 已收到
+
+# pt: Recusado
+# tr: 已拒绝
+t-d203d3f5 = 已拒绝
+
+# pt: Relatar um problema
+# tr: 报告问题
+t-fddc0e6a = 报告问题
+
+# pt: Resolvido
+# tr: 已解决
+t-d047fc62 = 已解决
+
+# pt: Resolvido na versão {v}
+# tr: 已在版本 {v} 中解决
+t-d7a01a66 = 已在版本 { $v } 中解决
+
+# pt: Salvar em arquivo
+# tr: 保存到文件
+t-78f2733d = 保存到文件
+
+# pt: Sugerir uma ideia
+# tr: 提出想法
+t-36bb9855 = 提出想法
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: 仅当问题与某首特定歌曲或专辑有关时
+t-f1e1c351 = 仅当问题与某首特定歌曲或专辑有关时
+
+# pt: Tirar da lista
+# tr: 从列表中移除
+t-fef79ebd = 从列表中移除
+
+# pt: Um instante…
+# tr: 请稍候…
+t-d96830eb = 请稍候…
+
+# pt: Ver o relatório
+# tr: 查看报告
+t-03f2e24b = 查看报告
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: 你已经使用 Audiophile 一周了
+t-7ef29758 = 你已经使用 Audiophile 一周了
+
+# pt: Você pode ler cada um em Meus envios
+# tr: 你可以在「我的报告」中查看每一份报告
+t-5487c590 = 你可以在「我的报告」中查看每一份报告
+
+# pt: nº {n}
+# tr: 第 {n} 号
+t-f7b61be5 = 第 { $n } 号
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 只有这些内容会离开你的电脑，别无其他。它们会发送到一个只有开发者可以阅读的私人收件箱。< > 中的代码代表名称、文件和地址。
+t-8b4ef3be = 只有这些内容会离开你的电脑，别无其他。它们会发送到一个只有开发者可以阅读的私人收件箱。< > 中的代码代表名称、文件和地址。
+
+# pt: É um detalhe
+# tr: 只是个小细节
+t-f2edd7de = 只是个小细节
+
 # pt: Adicionar da biblioteca
 # tr: 从音乐库添加
 t-c7515538 = 从音乐库添加
@@ -8196,10 +8484,6 @@ t-fb75d413 = 导出 { $a0 }
 # pt: Faixas que casam com
 # tr: 符合以下条件的歌曲
 t-b3271972 = 符合以下条件的歌曲
-
-# pt: Fechar
-# tr: 关闭
-t-7a900460 = 关闭
 
 # pt: Importar playlist…
 # tr: 导入歌单…
@@ -9220,10 +9504,6 @@ t-c5070567 = 测试搜索
 # pt: Testar a porta
 # tr: 测试端口
 t-89342fb3 = 测试端口
-
-# pt: Tirar da lista
-# tr: 从列表中移除
-t-fef79ebd = 从列表中移除
 
 # pt: Tirar da lista ao concluir
 # tr: 完成后从列表中移除
@@ -10573,6 +10853,10 @@ t-b895928b = 设置 (Ctrl ,)
 # tr: 关闭 (Ctrl W)
 t-b360458f = 关闭 (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: 反馈：报告问题或提出建议
+t-92de8eee = 反馈：报告问题或提出建议
+
 # pt: Você
 # tr: 我
 t-24fc469e = 我
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: 昨天
+t-6638dff2 = 昨天
 
 # pt: ouvindo A Love Supreme
 # tr: 正在听 A Love Supreme

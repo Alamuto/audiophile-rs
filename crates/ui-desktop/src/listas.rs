@@ -241,6 +241,10 @@ pub enum Dialogo {
     Consertar(Vec<(core_store::religar::Conserto, bool)>),
     // R5.5: o que vai para um aparelho
     Escolha(crate::aparelhos_ui::EditorEscolha),
+    /// a prévia de um relato (em `feedback.pronto`)
+    Relato,
+    /// o app caiu na sessão anterior
+    Queda,
 }
 
 /// Uma linha da playlist aberta.
@@ -795,6 +799,8 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.fazer_confirmado(&acao);
             }
+            // o Enter nunca manda um relato: só o botão
+            Some(Dialogo::Relato | Dialogo::Queda) => {}
             Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek) => {
                 self.fechar_dialogo(window, cx)
             }

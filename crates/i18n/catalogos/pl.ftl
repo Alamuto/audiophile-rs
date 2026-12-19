@@ -1436,10 +1436,6 @@ t-e664c808 = Otwórz wykonawcę
 # tr: Wyłącz losowe
 t-a4dd430a = Wyłącz losowe
 
-# pt: Enviar
-# tr: Wyślij
-t-4302a4a0 = Wyślij
-
 # pt: Esta faixa não tem letra
 # tr: Ten utwór nie ma tekstu
 t-5a4f54bc = Ten utwór nie ma tekstu
@@ -1515,10 +1511,6 @@ t-3153308c = Dzięki Audiophile na PC prosisz stąd o albumy (PC szuka, pobiera 
 # pt: Discografia
 # tr: Dyskografia
 t-539b4ff1 = Dyskografia
-
-# pt: Em andamento
-# tr: W toku
-t-a777dfd6 = W toku
 
 # pt: Escolher fonte
 # tr: Wybierz źródło
@@ -2015,10 +2007,6 @@ t-10c3b516 = i jeszcze { $v } na PC
 # pt: hoje {h}
 # tr: dziś {h}
 t-89e7e37f = dziś { $h }
-
-# pt: ontem
-# tr: wczoraj
-t-6638dff2 = wczoraj
 
 # pt: visto {q}
 # tr: widziano {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Utwory
 # tr: Kopia zapasowa ocen i polubionych
 t-711fd66f = Kopia zapasowa ocen i polubionych
 
+# pt: Feedback
+# tr: Opinie
+t-3055fe22 = Opinie
+
 # pt: Filtrar
 # tr: Filtruj
 t-942015e5 = Filtruj
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Trafia na wishlist: potok próbuje ponownie co jakiś czas
 # tr: Zamówiono „{titulo}”: potok szuka i pobiera
 t-017d1198 = Zamówiono „{ $titulo }”: potok szuka i pobiera
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Wyszukiwanie kręciło się w kółko i nic nie znalazło
+t-24b7139d = Wyszukiwanie kręciło się w kółko i nic nie znalazło
+
+# pt: Apareceu este erro: {erro}
+# tr: Pojawił się ten błąd: {erro}
+t-0d504612 = Pojawił się ten błąd: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Kod został zmieniony: kolejne zgłoszenia nie będą powiązane z poprzednimi.
+t-b6089649 = Kod został zmieniony: kolejne zgłoszenia nie będą powiązane z poprzednimi.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-mail, tylko jeśli chcesz odpowiedź (opcjonalnie)
+t-f99d3865 = E-mail, tylko jeśli chcesz odpowiedź (opcjonalnie)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Napisz chociaż jedno zdanie, żeby było wiadomo, o co chodzi.
+t-908cc097 = Napisz chociaż jedno zdanie, żeby było wiadomo, o co chodzi.
+
+# pt: Escreva do seu jeito
+# tr: Napisz po swojemu
+t-a980b525 = Napisz po swojemu
+
+# pt: Não deu para abrir a pasta
+# tr: Nie udało się otworzyć folderu
+t-7cd22b2c = Nie udało się otworzyć folderu
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Nie wysłano: w zgłoszeniu zostało coś osobistego ({o}). Usuń dziennik i spróbuj ponownie.
+t-68f1815a = Nie wysłano: w zgłoszeniu zostało coś osobistego ({ $o }). Usuń dziennik i spróbuj ponownie.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Ostatnio aplikacja zamknęła się sama. Wysyłam anonimowy raport, zgodnie z prośbą.
+t-6e60dd6b = Ostatnio aplikacja zamknęła się sama. Wysyłam anonimowy raport, zgodnie z prośbą.
+
+# pt: O que aconteceu?
+# tr: Co się stało?
+t-914daa67 = Co się stało?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Co działa, a co przeszkadza?
+t-b2aebd99 = Co działa, a co przeszkadza?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Czego najbardziej brakuje, jeśli przychodzisz ze Spotify albo z innej aplikacji?
+t-55bb6d97 = Czego najbardziej brakuje, jeśli przychodzisz ze Spotify albo z innej aplikacji?
+
+# pt: O que você esperava?
+# tr: Czego się spodziewasz?
+t-8b657a3e = Czego się spodziewasz?
+
+# pt: O que você estava fazendo?
+# tr: Co wtedy robiono?
+t-d81df834 = Co wtedy robiono?
+
+# pt: O que você queria fazer?
+# tr: Co chcesz zrobić?
+t-09eb8878 = Co chcesz zrobić?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Zgłoszenie zostało odrzucone. Zapisz je w pliku i wyślij po swojemu.
+t-76ac0b02 = Zgłoszenie zostało odrzucone. Zapisz je w pliku i wyślij po swojemu.
+
+# pt: Opcional
+# tr: Opcjonalnie
+t-94b26e62 = Opcjonalnie
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Słuchanie playlisty bez utworów na żywo
+t-5119cc1e = Słuchanie playlisty bez utworów na żywo
+
+# pt: Por que isso ajudaria?
+# tr: Dlaczego to miałoby pomóc?
+t-b8f0b1c3 = Dlaczego to miałoby pomóc?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Otrzymano, dziękuję. Numer twojego zgłoszenia to {n}; postęp zobaczysz w sekcji Moje zgłoszenia.
+t-c8464b05 = Otrzymano, dziękuję. Numer twojego zgłoszenia to { $n }; postęp zobaczysz w sekcji Moje zgłoszenia.
+
+# pt: Relato salvo
+# tr: Zgłoszenie zapisane
+t-3540c281 = Zgłoszenie zapisane
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Na razie brak odpowiedzi. Zgłoszenie zostało zapisane i wyśle się samo, gdy będzie to możliwe.
+t-3825c3cd = Na razie brak odpowiedzi. Zgłoszenie zostało zapisane i wyśle się samo, gdy będzie to możliwe.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Zaraz po zalogowaniu wyszukiwano album
+t-15dadee7 = Zaraz po zalogowaniu wyszukiwano album
+
 # pt: A SEGUIR
 # tr: NASTĘPNE
 t-b2c11b9b = NASTĘPNE
@@ -5041,6 +5125,10 @@ t-355a7a68 = Wstrzymaj (Spacja)
 # tr: Następny (Ctrl →)
 t-646426fe = Następny (Ctrl →)
 
+# pt: Relatar isso
+# tr: Zgłoś to
+t-47b317a0 = Zgłoś to
+
 # pt: Repetir (Ctrl R)
 # tr: Powtarzaj (Ctrl R)
 t-7fa43e7c = Powtarzaj (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Pomiń
 # tr: Pomiń na razie
 t-8872148c = Pomiń na razie
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Jeśli aplikacja się zawiesi, może wysłać anonimowy raport z krokami prowadzącymi do błędu. Domyślnie jest to wyłączone. Jeśli możesz to włączyć, bardzo mi to pomoże: większość problemów nigdy do mnie nie dociera, bo nikt nie ma czasu, by je opisać.
+t-46dff9c9 = Jeśli aplikacja się zawiesi, może wysłać anonimowy raport z krokami prowadzącymi do błędu. Domyślnie jest to wyłączone. Jeśli możesz to włączyć, bardzo mi to pomoże: większość problemów nigdy do mnie nie dociera, bo nikt nie ma czasu, by je opisać.
+
 # pt: TEMA
 # tr: MOTYW
 t-b2226d04 = MOTYW
@@ -5408,6 +5500,10 @@ t-b2226d04 = MOTYW
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Motyw i kolor wiodący. Gdy gra utwór, kolor pochodzi z okładki; ten działa, gdy okładka nie ma koloru. Wszystko jest w Ustawienia → Wygląd.
 t-dd0422d1 = Motyw i kolor wiodący. Gdy gra utwór, kolor pochodzi z okładki; ten działa, gdy okładka nie ma koloru. Wszystko jest w Ustawienia → Wygląd.
+
+# pt: Um pedido
+# tr: Prośba
+t-58ed8214 = Prośba
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak jak w pliku, okładki nadają kolor i nic nie konkuruje z muzyką o uwagę. Dwa szybkie kroki.
@@ -7721,6 +7817,198 @@ t-eed181eb = utworów: { $a0 }/{ $a1 }
 # tr: {esperando} czeka na Ciebie
 t-bd94470e = { $esperando } czeka na Ciebie
 
+# pt: Agora não
+# tr: Nie teraz
+t-800b43bc = Nie teraz
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Losowy. Dzięki niemu wiem, że dwa zgłoszenia pochodzą z tego samego miejsca, nie wiedząc, czyje są.
+t-3fde3640 = Losowy. Dzięki niemu wiem, że dwa zgłoszenia pochodzą z tego samego miejsca, nie wiedząc, czyje są.
+
+# pt: Código desta instalação: {c}
+# tr: Kod tej instalacji: {c}
+t-b2418852 = Kod tej instalacji: { $c }
+
+# pt: Dar opinião
+# tr: Wyraź opinię
+t-5241eeea = Wyraź opinię
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Od 1 do 5, jak bardzo podoba ci się aplikacja?
+t-a5a8276f = Od 1 do 5, jak bardzo podoba ci się aplikacja?
+
+# pt: Deixar os nomes das músicas
+# tr: Zachowaj nazwy utworów
+t-a596bdd7 = Zachowaj nazwy utworów
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Przepraszam za to. Jeśli wyślesz zgłoszenie, zobaczę, co doprowadziło do błędu, i go naprawię. Nie zawiera twojego imienia, haseł ani muzyki.
+t-4d72c944 = Przepraszam za to. Jeśli wyślesz zgłoszenie, zobaczę, co doprowadziło do błędu, i go naprawię. Nie zawiera twojego imienia, haseł ani muzyki.
+
+# pt: Dizer o que achou
+# tr: Napisz, co myślisz
+t-1eae757f = Napisz, co myślisz
+
+# pt: Em andamento
+# tr: W toku
+t-a777dfd6 = W toku
+
+# pt: Enviar
+# tr: Wyślij
+t-4302a4a0 = Wyślij
+
+# pt: Fechar
+# tr: Zamknij
+t-7a900460 = Zamknij
+
+# pt: Foi isto que saiu do seu computador.
+# tr: To jest to, co opuściło twój komputer.
+t-c7d86e67 = To jest to, co opuściło twój komputer.
+
+# pt: Ideia
+# tr: Pomysł
+t-6089ee79 = Pomysł
+
+# pt: Impede de usar
+# tr: Uniemożliwia korzystanie
+t-1d8bd59d = Uniemożliwia korzystanie
+
+# pt: Incomoda
+# tr: Denerwuje
+t-07a59a37 = Denerwuje
+
+# pt: Mandar
+# tr: Wyślij
+t-78b4aae6 = Wyślij
+
+# pt: Mandar junto o registro anônimo
+# tr: Dołącz też anonimowy dziennik
+t-fd8d1cb5 = Dołącz też anonimowy dziennik
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Wysyłaj anonimowy raport automatycznie, gdy aplikacja się zawiesi
+t-dc69a727 = Wysyłaj anonimowy raport automatycznie, gdy aplikacja się zawiesi
+
+# pt: Meus envios
+# tr: Moje zgłoszenia
+t-27cce2c9 = Moje zgłoszenia
+
+# pt: Na fila: sai quando houver conexão
+# tr: W kolejce: wyśle się, gdy pojawi się połączenie
+t-fdd6860a = W kolejce: wyśle się, gdy pojawi się połączenie
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Na następnym ekranie zobaczysz wszystko, co zostanie wysłane, zanim to wyślesz.
+t-1040bfb9 = Na następnym ekranie zobaczysz wszystko, co zostanie wysłane, zanim to wyślesz.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile tworzy jedna osoba w wolnym czasie. Nie mam zespołu testerów i nie widzę, co dzieje się na twoim komputerze: o problemie dowiaduję się dopiero wtedy, gdy ktoś mi o nim powie. Każde zgłoszenie, nawet małe, pomaga mi naprawiać rzeczy i wybierać, co zrobić dalej. Dziękuję, że tu jesteś.
+t-eb9127ed = Audiophile tworzy jedna osoba w wolnym czasie. Nie mam zespołu testerów i nie widzę, co dzieje się na twoim komputerze: o problemie dowiaduję się dopiero wtedy, gdy ktoś mi o nim powie. Każde zgłoszenie, nawet małe, pomaga mi naprawiać rzeczy i wybierać, co zrobić dalej. Dziękuję, że tu jesteś.
+
+# pt: O app fechou sozinho
+# tr: Aplikacja zamknęła się sama
+t-24858e47 = Aplikacja zamknęła się sama
+
+# pt: O app fechou sozinho da última vez
+# tr: Ostatnio aplikacja zamknęła się sama
+t-64604795 = Ostatnio aplikacja zamknęła się sama
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Wysyłanie bezpośrednie jeszcze nie działa. Zapisz w pliku i wyślij osobie, która dała ci aplikację. Kody w nawiasach < > zastępują nazwy, pliki i adresy.
+t-894a8361 = Wysyłanie bezpośrednie jeszcze nie działa. Zapisz w pliku i wyślij osobie, która dała ci aplikację. Kody w nawiasach < > zastępują nazwy, pliki i adresy.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Co działa, a co przeszkadza? Dwie minuty twojej opinii są cenniejsze niż każdy test, który mogę zrobić sam.
+t-41119c3c = Co działa, a co przeszkadza? Dwie minuty twojej opinii są cenniejsze niż każdy test, który mogę zrobić sam.
+
+# pt: O que foi enviado
+# tr: Wysłane
+t-26134449 = Wysłane
+
+# pt: O que vai sair
+# tr: Co zostanie wysłane
+t-35086f9e = Co zostanie wysłane
+
+# pt: Opinião
+# tr: Opinia
+t-e78a9b97 = Opinia
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Ostatnie kroki w aplikacji, bez twojego imienia, haseł, plików i tego, co wpisano
+t-97b8f8d6 = Ostatnie kroki w aplikacji, bez twojego imienia, haseł, plików i tego, co wpisano
+
+# pt: Problema
+# tr: Problem
+t-05f501a7 = Problem
+
+# pt: Quanto atrapalha?
+# tr: Jak bardzo przeszkadza?
+t-a5997b34 = Jak bardzo przeszkadza?
+
+# pt: Recebido
+# tr: Otrzymano
+t-9cb40c30 = Otrzymano
+
+# pt: Recusado
+# tr: Odrzucono
+t-d203d3f5 = Odrzucono
+
+# pt: Relatar um problema
+# tr: Zgłoś problem
+t-fddc0e6a = Zgłoś problem
+
+# pt: Resolvido
+# tr: Rozwiązane
+t-d047fc62 = Rozwiązane
+
+# pt: Resolvido na versão {v}
+# tr: Rozwiązane w wersji {v}
+t-d7a01a66 = Rozwiązane w wersji { $v }
+
+# pt: Salvar em arquivo
+# tr: Zapisz do pliku
+t-78f2733d = Zapisz do pliku
+
+# pt: Sugerir uma ideia
+# tr: Zaproponuj pomysł
+t-36bb9855 = Zaproponuj pomysł
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Tylko wtedy, gdy problem dotyczy konkretnego utworu lub albumu
+t-f1e1c351 = Tylko wtedy, gdy problem dotyczy konkretnego utworu lub albumu
+
+# pt: Tirar da lista
+# tr: Usuń z listy
+t-fef79ebd = Usuń z listy
+
+# pt: Um instante…
+# tr: Chwileczkę…
+t-d96830eb = Chwileczkę…
+
+# pt: Ver o relatório
+# tr: Zobacz zgłoszenie
+t-03f2e24b = Zobacz zgłoszenie
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Korzystasz z Audiophile od tygodnia
+t-7ef29758 = Korzystasz z Audiophile od tygodnia
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Każde możesz przeczytać w sekcji Moje zgłoszenia
+t-5487c590 = Każde możesz przeczytać w sekcji Moje zgłoszenia
+
+# pt: nº {n}
+# tr: nr {n}
+t-f7b61be5 = nr { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Tylko to, i nic więcej, opuszcza twój komputer. Trafia do prywatnej skrzynki, którą czyta tylko twórca. Kody w nawiasach < > zastępują nazwy, pliki i adresy.
+t-8b4ef3be = Tylko to, i nic więcej, opuszcza twój komputer. Trafia do prywatnej skrzynki, którą czyta tylko twórca. Kody w nawiasach < > zastępują nazwy, pliki i adresy.
+
+# pt: É um detalhe
+# tr: To drobiazg
+t-f2edd7de = To drobiazg
+
 # pt: Adicionar da biblioteca
 # tr: Dodaj z biblioteki
 t-c7515538 = Dodaj z biblioteki
@@ -8196,10 +8484,6 @@ t-fb75d413 = Eksportuj { $a0 }
 # pt: Faixas que casam com
 # tr: Utwory pasujące do
 t-b3271972 = Utwory pasujące do
-
-# pt: Fechar
-# tr: Zamknij
-t-7a900460 = Zamknij
 
 # pt: Importar playlist…
 # tr: Importuj playlistę…
@@ -9220,10 +9504,6 @@ t-c5070567 = Przetestuj wyszukiwanie
 # pt: Testar a porta
 # tr: Przetestuj port
 t-89342fb3 = Przetestuj port
-
-# pt: Tirar da lista
-# tr: Usuń z listy
-t-fef79ebd = Usuń z listy
 
 # pt: Tirar da lista ao concluir
 # tr: Usuń z listy po zakończeniu
@@ -10573,6 +10853,10 @@ t-b895928b = Ustawienia (Ctrl ,)
 # tr: Zamknij (Ctrl W)
 t-b360458f = Zamknij (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Opinie: zgłoś problem lub zaproponuj pomysł
+t-92de8eee = Opinie: zgłoś problem lub zaproponuj pomysł
+
 # pt: Você
 # tr: Ty
 t-24fc469e = Ty
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: wczoraj
+t-6638dff2 = wczoraj
 
 # pt: ouvindo A Love Supreme
 # tr: słucha A Love Supreme

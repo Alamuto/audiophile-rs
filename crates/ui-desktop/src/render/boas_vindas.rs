@@ -1,5 +1,5 @@
 //! Boas-vindas (R2.7c; Dopamine: tela `welcome`). Abrem na primeira vez, sem pastas na coleção:
-//! três passos — quem somos, onde está a música, tema e destaque — e somem para sempre ao concluir ou
+//! quatro passos — quem somos, onde está a música, tema e destaque, relatórios — e somem para sempre ao concluir ou
 //! pular (Esc). Tudo o que se escolhe aqui também está em Configurações.
 
 use std::time::Duration;
@@ -7,7 +7,7 @@ use std::time::Duration;
 use super::*;
 use crate::config_ui::AcaoConfig;
 
-const PASSOS: usize = 3;
+const PASSOS: usize = 4;
 /// Segundos (desde que o app abriu) em que a aura das boas-vindas se mexe.
 const RESPIRA_S: f32 = 12.0;
 
@@ -54,7 +54,8 @@ impl Casca {
         let conteudo = match passo {
             0 => self.bv_ola(v, cx),
             1 => self.bv_pastas(v, cx),
-            _ => self.bv_visual(v, cx),
+            2 => self.bv_visual(v, cx),
+            _ => self.bv_relatorio(v, cx),
         };
         // pontos dos passos: o atual se alonga
         let mut pontos = div().flex().items_center().gap(px(6.0));
@@ -344,6 +345,33 @@ impl Casca {
             .child(pe)
     }
 
+    fn bv_relatorio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let liga = self.linha_automatico("bv_auto", v, cx);
+        let pe = self.bv_rodape(Some(2), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(22.0))
+            .child(Self::bv_cabeca(
+                "megaphone",
+                tr!("Um pedido"),
+                tr!(
+                    "Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. \
+                     Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque \
+                     ninguém tem tempo de escrever."
+                ),
+                v,
+            ))
+            .child(
+                div()
+                    .p(px(4.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(v.p.surface_raised))
+                    .child(liga),
+            )
+            .child(pe)
+    }
+
     fn bv_visual(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let i_tema = ModoTema::TODOS.iter().position(|m| *m == self.modo_tema).unwrap_or(0);
         let opcoes: Vec<(&'static str, &'static str)> = ModoTema::TODOS
@@ -364,7 +392,7 @@ impl Casca {
         let temas = self.segmentos("bv_tema", &opcoes, i_tema, 120.0, acoes, v, cx);
         let (bolinhas, nome) = self.bolinhas_destaque(v, cx);
         let rotulo = |s: String| tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s);
-        let pe = self.bv_rodape(Some(1), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
+        let pe = self.bv_rodape(Some(1), (tr!("Continuar"), Acao::BoasVindas(Some(3))), v, cx);
         div()
             .flex()
             .flex_col()

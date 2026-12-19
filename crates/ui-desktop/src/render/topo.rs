@@ -81,6 +81,15 @@ impl Casca {
                 |me, w, cx| me.ir_pela_aba(Tela::Comunidade, w, cx),
             ))
             .child(self.acao_topo(
+                "topo_feedback",
+                "megaphone",
+                tr!("Feedback: relatar um problema ou sugerir"),
+                0,
+                v,
+                cx,
+                |me, w, cx| me.ir_pela_aba(Tela::Feedback, w, cx),
+            ))
+            .child(self.acao_topo(
                 "topo_config",
                 "settings",
                 tr!("Configurações (Ctrl ,)"),
@@ -300,6 +309,7 @@ impl Casca {
             ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
+            ItemSuspenso::novo("megaphone", tr!("Feedback"), Acao::Ir(Tela::Feedback)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
         ];
         let largura = 220.0;

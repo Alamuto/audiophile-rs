@@ -1436,10 +1436,6 @@ t-e664c808 = Открыть исполнителя
 # tr: Отключить перемешивание
 t-a4dd430a = Отключить перемешивание
 
-# pt: Enviar
-# tr: Отправить
-t-4302a4a0 = Отправить
-
 # pt: Esta faixa não tem letra
 # tr: У этого трека нет текста
 t-5a4f54bc = У этого трека нет текста
@@ -1515,10 +1511,6 @@ t-3153308c = С Audiophile на ПК вы заказываете альбомы 
 # pt: Discografia
 # tr: Дискография
 t-539b4ff1 = Дискография
-
-# pt: Em andamento
-# tr: В процессе
-t-a777dfd6 = В процессе
 
 # pt: Escolher fonte
 # tr: Выбрать источник
@@ -2015,10 +2007,6 @@ t-10c3b516 = и ещё { $v } на ПК
 # pt: hoje {h}
 # tr: сегодня {h}
 t-89e7e37f = сегодня { $h }
-
-# pt: ontem
-# tr: вчера
-t-6638dff2 = вчера
 
 # pt: visto {q}
 # tr: виден {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Треки
 # tr: Сделать резервную копию оценок и «любимого»
 t-711fd66f = Сделать резервную копию оценок и «любимого»
 
+# pt: Feedback
+# tr: Обратная связь
+t-3055fe22 = Обратная связь
+
 # pt: Filtrar
 # tr: Фильтр
 t-942015e5 = Фильтр
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Попадает в список желаний: конвейер �
 # tr: «{titulo}» заказан: конвейер ищет и скачивает
 t-017d1198 = «{ $titulo }» заказан: конвейер ищет и скачивает
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Поиск крутился без результата и ничего не нашёл
+t-24b7139d = Поиск крутился без результата и ничего не нашёл
+
+# pt: Apareceu este erro: {erro}
+# tr: Появилась ошибка: {erro}
+t-0d504612 = Появилась ошибка: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Код изменился: следующие отчёты не будут связаны с предыдущими.
+t-b6089649 = Код изменился: следующие отчёты не будут связаны с предыдущими.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-mail, только если хотите ответ (необязательно)
+t-f99d3865 = E-mail, только если хотите ответ (необязательно)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Напишите хотя бы одно предложение, чтобы было понятно.
+t-908cc097 = Напишите хотя бы одно предложение, чтобы было понятно.
+
+# pt: Escreva do seu jeito
+# tr: Напишите как удобно
+t-a980b525 = Напишите как удобно
+
+# pt: Não deu para abrir a pasta
+# tr: Не удалось открыть папку
+t-7cd22b2c = Не удалось открыть папку
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Не отправлено: в отчёте осталось что-то личное ({o}). Уберите журнал и попробуйте ещё раз.
+t-68f1815a = Не отправлено: в отчёте осталось что-то личное ({ $o }). Уберите журнал и попробуйте ещё раз.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: В прошлый раз приложение закрылось само. Отправляю анонимный отчёт, как вы просили.
+t-6e60dd6b = В прошлый раз приложение закрылось само. Отправляю анонимный отчёт, как вы просили.
+
+# pt: O que aconteceu?
+# tr: Что случилось?
+t-914daa67 = Что случилось?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Что работает, а что мешает?
+t-b2aebd99 = Что работает, а что мешает?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Чего вам больше всего не хватает, если вы пришли из Spotify или другого приложения?
+t-55bb6d97 = Чего вам больше всего не хватает, если вы пришли из Spotify или другого приложения?
+
+# pt: O que você esperava?
+# tr: Чего вы ожидали?
+t-8b657a3e = Чего вы ожидали?
+
+# pt: O que você estava fazendo?
+# tr: Что вы делали?
+t-d81df834 = Что вы делали?
+
+# pt: O que você queria fazer?
+# tr: Что вы хотели сделать?
+t-09eb8878 = Что вы хотели сделать?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Отчёт отклонён. Сохраните его в файл и отправьте удобным для вас способом.
+t-76ac0b02 = Отчёт отклонён. Сохраните его в файл и отправьте удобным для вас способом.
+
+# pt: Opcional
+# tr: Необязательно
+t-94b26e62 = Необязательно
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Слушать плейлист без живых треков
+t-5119cc1e = Слушать плейлист без живых треков
+
+# pt: Por que isso ajudaria?
+# tr: Почему это поможет?
+t-b8f0b1c3 = Почему это поможет?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Получено, спасибо. Номер вашего отчёта — {n}; ход его рассмотрения виден в разделе «Мои отчёты».
+t-c8464b05 = Получено, спасибо. Номер вашего отчёта — { $n }; ход его рассмотрения виден в разделе «Мои отчёты».
+
+# pt: Relato salvo
+# tr: Отчёт сохранён
+t-3540c281 = Отчёт сохранён
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Ответа пока нет. Отчёт сохранён и отправится сам, как только получится.
+t-3825c3cd = Ответа пока нет. Отчёт сохранён и отправится сам, как только получится.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Сразу после входа в аккаунт — поиск альбома
+t-15dadee7 = Сразу после входа в аккаунт — поиск альбома
+
 # pt: A SEGUIR
 # tr: ДАЛЕЕ
 t-b2c11b9b = ДАЛЕЕ
@@ -5041,6 +5125,10 @@ t-355a7a68 = Пауза (Space)
 # tr: Далее (Ctrl →)
 t-646426fe = Далее (Ctrl →)
 
+# pt: Relatar isso
+# tr: Сообщить об этом
+t-47b317a0 = Сообщить об этом
+
 # pt: Repetir (Ctrl R)
 # tr: Повтор (Ctrl R)
 t-7fa43e7c = Повтор (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Пропустить
 # tr: Пока пропустить
 t-8872148c = Пока пропустить
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Если приложение вылетит, оно может отправить мне анонимный отчёт с шагами до ошибки. По умолчанию это выключено. Если вы сможете включить, мне это очень поможет: большинство проблем до меня не доходит, потому что ни у кого нет времени их описывать.
+t-46dff9c9 = Если приложение вылетит, оно может отправить мне анонимный отчёт с шагами до ошибки. По умолчанию это выключено. Если вы сможете включить, мне это очень поможет: большинство проблем до меня не доходит, потому что ни у кого нет времени их описывать.
+
 # pt: TEMA
 # tr: ТЕМА
 t-b2226d04 = ТЕМА
@@ -5408,6 +5500,10 @@ t-b2226d04 = ТЕМА
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Тема и цвет акцента. Когда играет трек, цвет берётся из обложки; этот применяется, если у обложки нет цвета. Всё это находится в Настройки → Оформление.
 t-dd0422d1 = Тема и цвет акцента. Когда играет трек, цвет берётся из обложки; этот применяется, если у обложки нет цвета. Всё это находится в Настройки → Оформление.
+
+# pt: Um pedido
+# tr: Просьба
+t-58ed8214 = Просьба
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Плеер для вашей коллекции: звук идёт как есть в файле, обложки задают цвет, и ничто не отвлекает от музыки. Два быстрых шага.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } треков
 # tr: Ждут вас: {esperando}
 t-bd94470e = Ждут вас: { $esperando }
 
+# pt: Agora não
+# tr: Не сейчас
+t-800b43bc = Не сейчас
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Случайный. Он позволяет понять, что два отчёта пришли с одного места, не зная, чьи они.
+t-3fde3640 = Случайный. Он позволяет понять, что два отчёта пришли с одного места, не зная, чьи они.
+
+# pt: Código desta instalação: {c}
+# tr: Код этой установки: {c}
+t-b2418852 = Код этой установки: { $c }
+
+# pt: Dar opinião
+# tr: Поделиться мнением
+t-5241eeea = Поделиться мнением
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: От 1 до 5, насколько вам нравится приложение?
+t-a5a8276f = От 1 до 5, насколько вам нравится приложение?
+
+# pt: Deixar os nomes das músicas
+# tr: Оставить названия треков
+t-a596bdd7 = Оставить названия треков
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Извините. Если вы отправите отчёт, я смогу увидеть, что привело к ошибке, и исправить её. В нём нет вашего имени, паролей и вашей музыки.
+t-4d72c944 = Извините. Если вы отправите отчёт, я смогу увидеть, что привело к ошибке, и исправить её. В нём нет вашего имени, паролей и вашей музыки.
+
+# pt: Dizer o que achou
+# tr: Расскажите, что думаете
+t-1eae757f = Расскажите, что думаете
+
+# pt: Em andamento
+# tr: В процессе
+t-a777dfd6 = В процессе
+
+# pt: Enviar
+# tr: Отправить
+t-4302a4a0 = Отправить
+
+# pt: Fechar
+# tr: Закрыть
+t-7a900460 = Закрыть
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Вот что покинуло ваш компьютер.
+t-c7d86e67 = Вот что покинуло ваш компьютер.
+
+# pt: Ideia
+# tr: Идея
+t-6089ee79 = Идея
+
+# pt: Impede de usar
+# tr: Мешает пользоваться
+t-1d8bd59d = Мешает пользоваться
+
+# pt: Incomoda
+# tr: Раздражает
+t-07a59a37 = Раздражает
+
+# pt: Mandar
+# tr: Отправить
+t-78b4aae6 = Отправить
+
+# pt: Mandar junto o registro anônimo
+# tr: Прикрепить и анонимный журнал
+t-fd8d1cb5 = Прикрепить и анонимный журнал
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Отправлять анонимный отчёт автоматически, когда приложение вылетает
+t-dc69a727 = Отправлять анонимный отчёт автоматически, когда приложение вылетает
+
+# pt: Meus envios
+# tr: Мои отчёты
+t-27cce2c9 = Мои отчёты
+
+# pt: Na fila: sai quando houver conexão
+# tr: В очереди: отправится, когда появится подключение
+t-fdd6860a = В очереди: отправится, когда появится подключение
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: На следующем экране вы увидите всё, что будет отправлено, прежде чем отправить.
+t-1040bfb9 = На следующем экране вы увидите всё, что будет отправлено, прежде чем отправить.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile делает один человек в свободное время. У меня нет команды тестировщиков, и я не вижу, что происходит на вашем компьютере: о проблеме я узнаю, только когда кто-то о ней расскажет. Каждый отчёт, даже небольшой, помогает мне исправлять и выбирать, что делать дальше. Спасибо, что вы здесь.
+t-eb9127ed = Audiophile делает один человек в свободное время. У меня нет команды тестировщиков, и я не вижу, что происходит на вашем компьютере: о проблеме я узнаю, только когда кто-то о ней расскажет. Каждый отчёт, даже небольшой, помогает мне исправлять и выбирать, что делать дальше. Спасибо, что вы здесь.
+
+# pt: O app fechou sozinho
+# tr: Приложение закрылось само
+t-24858e47 = Приложение закрылось само
+
+# pt: O app fechou sozinho da última vez
+# tr: В прошлый раз приложение закрылось само
+t-64604795 = В прошлый раз приложение закрылось само
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Прямая отправка пока недоступна. Сохраните отчёт в файл и отправьте тому, кто дал вам приложение. Коды в < > заменяют имена, файлы и адреса.
+t-894a8361 = Прямая отправка пока недоступна. Сохраните отчёт в файл и отправьте тому, кто дал вам приложение. Коды в < > заменяют имена, файлы и адреса.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Что работает, а что мешает? Две минуты вашего мнения стоят больше любого теста, который я могу провести сам.
+t-41119c3c = Что работает, а что мешает? Две минуты вашего мнения стоят больше любого теста, который я могу провести сам.
+
+# pt: O que foi enviado
+# tr: Отправлено
+t-26134449 = Отправлено
+
+# pt: O que vai sair
+# tr: Что будет отправлено
+t-35086f9e = Что будет отправлено
+
+# pt: Opinião
+# tr: Мнение
+t-e78a9b97 = Мнение
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Последние шаги в приложении — без вашего имени, паролей, файлов и того, что вы печатали
+t-97b8f8d6 = Последние шаги в приложении — без вашего имени, паролей, файлов и того, что вы печатали
+
+# pt: Problema
+# tr: Проблема
+t-05f501a7 = Проблема
+
+# pt: Quanto atrapalha?
+# tr: Насколько это мешает?
+t-a5997b34 = Насколько это мешает?
+
+# pt: Recebido
+# tr: Получено
+t-9cb40c30 = Получено
+
+# pt: Recusado
+# tr: Отклонено
+t-d203d3f5 = Отклонено
+
+# pt: Relatar um problema
+# tr: Сообщить о проблеме
+t-fddc0e6a = Сообщить о проблеме
+
+# pt: Resolvido
+# tr: Решено
+t-d047fc62 = Решено
+
+# pt: Resolvido na versão {v}
+# tr: Исправлено в версии {v}
+t-d7a01a66 = Исправлено в версии { $v }
+
+# pt: Salvar em arquivo
+# tr: Сохранить в файл
+t-78f2733d = Сохранить в файл
+
+# pt: Sugerir uma ideia
+# tr: Предложить идею
+t-36bb9855 = Предложить идею
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Только если проблема связана с конкретным треком или альбомом
+t-f1e1c351 = Только если проблема связана с конкретным треком или альбомом
+
+# pt: Tirar da lista
+# tr: Убрать из списка
+t-fef79ebd = Убрать из списка
+
+# pt: Um instante…
+# tr: Минутку…
+t-d96830eb = Минутку…
+
+# pt: Ver o relatório
+# tr: Посмотреть отчёт
+t-03f2e24b = Посмотреть отчёт
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Вы пользуетесь Audiophile уже неделю
+t-7ef29758 = Вы пользуетесь Audiophile уже неделю
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Каждый из них можно прочитать в разделе «Мои отчёты»
+t-5487c590 = Каждый из них можно прочитать в разделе «Мои отчёты»
+
+# pt: nº {n}
+# tr: № {n}
+t-f7b61be5 = № { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Только это, и ничего больше, покидает ваш компьютер. Это уходит в закрытый ящик, который читает только разработчик. Коды в < > заменяют имена, файлы и адреса.
+t-8b4ef3be = Только это, и ничего больше, покидает ваш компьютер. Это уходит в закрытый ящик, который читает только разработчик. Коды в < > заменяют имена, файлы и адреса.
+
+# pt: É um detalhe
+# tr: Это мелочь
+t-f2edd7de = Это мелочь
+
 # pt: Adicionar da biblioteca
 # tr: Добавить из медиатеки
 t-c7515538 = Добавить из медиатеки
@@ -8196,10 +8484,6 @@ t-fb75d413 = Экспортировать { $a0 }
 # pt: Faixas que casam com
 # tr: Треки, подходящие под
 t-b3271972 = Треки, подходящие под
-
-# pt: Fechar
-# tr: Закрыть
-t-7a900460 = Закрыть
 
 # pt: Importar playlist…
 # tr: Импортировать плейлист…
@@ -9220,10 +9504,6 @@ t-c5070567 = Проверить поиск
 # pt: Testar a porta
 # tr: Проверить порт
 t-89342fb3 = Проверить порт
-
-# pt: Tirar da lista
-# tr: Убрать из списка
-t-fef79ebd = Убрать из списка
 
 # pt: Tirar da lista ao concluir
 # tr: Убирать из списка по завершении
@@ -10573,6 +10853,10 @@ t-b895928b = Настройки (Ctrl ,)
 # tr: Закрыть (Ctrl W)
 t-b360458f = Закрыть (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Обратная связь: сообщить о проблеме или предложить идею
+t-92de8eee = Обратная связь: сообщить о проблеме или предложить идею
+
 # pt: Você
 # tr: Вы
 t-24fc469e = Вы
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: модальный джаз
 t-15a36eb3 = модальный джаз
+
+# pt: ontem
+# tr: вчера
+t-6638dff2 = вчера
 
 # pt: ouvindo A Love Supreme
 # tr: слушает A Love Supreme

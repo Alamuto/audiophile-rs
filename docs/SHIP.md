@@ -438,3 +438,9 @@ Notas em `docs/NOTAS-1.0.10.md`. Falta o sim do usuário para publicar.
   16 erros no log da 1.0.9, nenhum na nova.
 - **Diagnóstico** sem a pasta pessoal nem o nome da conta do computador.
 - **Soulseek:** ver o item 1 de `docs/AFAZERES.md`.
+- **Feedback e trilha (PC).** `engine::trilha` guarda as últimas 2.000 linhas e grava `logs/trilha.txt` a cada 3 s;
+  um pânico ou exceção nativa vira `logs/queda.txt`, com a primeira falha preservada. `engine::anonimo` troca nomes,
+  caminhos, IPs e músicas por códigos, e `conferir` barra o envio se sobrar algo. `engine::relato` monta, enfileira e
+  envia. Receptor em `tools/receptor-feedback` (6 testes; sem deploy). Testado de ponta a ponta no computador: queda
+  simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` está vazio até o usuário pôr
+  o Worker no ar.

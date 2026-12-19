@@ -1436,10 +1436,6 @@ t-e664c808 = 開啟藝人頁面
 # tr: 取消隨機播放
 t-a4dd430a = 取消隨機播放
 
-# pt: Enviar
-# tr: 傳送
-t-4302a4a0 = 傳送
-
 # pt: Esta faixa não tem letra
 # tr: 這首曲目沒有歌詞
 t-5a4f54bc = 這首曲目沒有歌詞
@@ -1515,10 +1511,6 @@ t-3153308c = 搭配電腦上的 Audiophile，你可以從這裡請求專輯（�
 # pt: Discografia
 # tr: 作品集
 t-539b4ff1 = 作品集
-
-# pt: Em andamento
-# tr: 進行中
-t-a777dfd6 = 進行中
 
 # pt: Escolher fonte
 # tr: 選擇來源
@@ -2015,10 +2007,6 @@ t-10c3b516 = 電腦上還有 { $v } 項
 # pt: hoje {h}
 # tr: 今天 {h}
 t-89e7e37f = 今天 { $h }
-
-# pt: ontem
-# tr: 昨天
-t-6638dff2 = 昨天
 
 # pt: visto {q}
 # tr: 上次看到 {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = 曲目
 # tr: 備份星等與「喜愛」
 t-711fd66f = 備份星等與「喜愛」
 
+# pt: Feedback
+# tr: 意見回饋
+t-3055fe22 = 意見回饋
+
 # pt: Filtrar
 # tr: 篩選
 t-942015e5 = 篩選
@@ -4496,6 +4488,98 @@ t-f6679fc1 = 會加入願望清單：處理管線會不定時重試
 # tr: 已請求「{titulo}」：處理管線會搜尋並下載
 t-017d1198 = 已請求「{ $titulo }」：處理管線會搜尋並下載
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: 搜尋一直轉圈，什麼都沒找到
+t-24b7139d = 搜尋一直轉圈，什麼都沒找到
+
+# pt: Apareceu este erro: {erro}
+# tr: 出現了這個錯誤：{erro}
+t-0d504612 = 出現了這個錯誤：{ $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: 程式碼已更換：之後的回報將不再與先前的回報連結。
+t-b6089649 = 程式碼已更換：之後的回報將不再與先前的回報連結。
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: 電子郵件（只有想收到回覆時才填，選填）
+t-f99d3865 = 電子郵件（只有想收到回覆時才填，選填）
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: 請至少寫一句話，讓我能理解。
+t-908cc097 = 請至少寫一句話，讓我能理解。
+
+# pt: Escreva do seu jeito
+# tr: 用你自己的方式寫
+t-a980b525 = 用你自己的方式寫
+
+# pt: Não deu para abrir a pasta
+# tr: 無法開啟資料夾
+t-7cd22b2c = 無法開啟資料夾
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: 未送出：回報中還留有個人資訊（{o}）。請移除記錄檔後再試一次。
+t-68f1815a = 未送出：回報中還留有個人資訊（{ $o }）。請移除記錄檔後再試一次。
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: 上次應用程式自行關閉了。正依照你的要求送出匿名回報。
+t-6e60dd6b = 上次應用程式自行關閉了。正依照你的要求送出匿名回報。
+
+# pt: O que aconteceu?
+# tr: 發生了什麼事？
+t-914daa67 = 發生了什麼事？
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: 哪些地方運作良好，哪些地方造成困擾？
+t-b2aebd99 = 哪些地方運作良好，哪些地方造成困擾？
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: 如果你是從 Spotify 或其他應用程式過來的，最懷念什麼？
+t-55bb6d97 = 如果你是從 Spotify 或其他應用程式過來的，最懷念什麼？
+
+# pt: O que você esperava?
+# tr: 你原本期待的是什麼？
+t-8b657a3e = 你原本期待的是什麼？
+
+# pt: O que você estava fazendo?
+# tr: 當時你在做什麼？
+t-d81df834 = 當時你在做什麼？
+
+# pt: O que você queria fazer?
+# tr: 你想做什麼？
+t-09eb8878 = 你想做什麼？
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: 回報被拒絕了。請將其儲存為檔案，並用你自己的方式送出。
+t-76ac0b02 = 回報被拒絕了。請將其儲存為檔案，並用你自己的方式送出。
+
+# pt: Opcional
+# tr: 選填
+t-94b26e62 = 選填
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: 聽播放清單，但不包含現場版曲目
+t-5119cc1e = 聽播放清單，但不包含現場版曲目
+
+# pt: Por que isso ajudaria?
+# tr: 這為什麼會有幫助？
+t-b8f0b1c3 = 這為什麼會有幫助？
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: 已收到，謝謝。你的回報編號是 {n}，可在「我的回報」中查看進度。
+t-c8464b05 = 已收到，謝謝。你的回報編號是 { $n }，可在「我的回報」中查看進度。
+
+# pt: Relato salvo
+# tr: 回報已儲存
+t-3540c281 = 回報已儲存
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: 暫時沒有回覆。回報已儲存，時機合適時會自動送出。
+t-3825c3cd = 暫時沒有回覆。回報已儲存，時機合適時會自動送出。
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: 剛登入，正在搜尋一張專輯
+t-15dadee7 = 剛登入，正在搜尋一張專輯
+
 # pt: A SEGUIR
 # tr: 接下來
 t-b2c11b9b = 接下來
@@ -5041,6 +5125,10 @@ t-355a7a68 = 暫停（空白鍵）
 # tr: 下一首（Ctrl →）
 t-646426fe = 下一首（Ctrl →）
 
+# pt: Relatar isso
+# tr: 回報這個問題
+t-47b317a0 = 回報這個問題
+
 # pt: Repetir (Ctrl R)
 # tr: 重複播放（Ctrl R）
 t-7fa43e7c = 重複播放（Ctrl R）
@@ -5401,6 +5489,10 @@ t-10973eb5 = 略過
 # tr: 暫時略過
 t-8872148c = 暫時略過
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: 如果應用程式當機，它可以寄給我一份匿名回報，內容包含導致錯誤的步驟。此功能預設關閉。如果你能開啟，對我幫助很大：大多數問題從來不會傳到我這裡，因為沒有人有時間把它們寫下來。
+t-46dff9c9 = 如果應用程式當機，它可以寄給我一份匿名回報，內容包含導致錯誤的步驟。此功能預設關閉。如果你能開啟，對我幫助很大：大多數問題從來不會傳到我這裡，因為沒有人有時間把它們寫下來。
+
 # pt: TEMA
 # tr: 主題
 t-b2226d04 = 主題
@@ -5408,6 +5500,10 @@ t-b2226d04 = 主題
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: 主題與強調色。播放音樂時，色彩取自封面；此設定在封面沒有色彩時使用。所有選項都在「設定 → 外觀」中。
 t-dd0422d1 = 主題與強調色。播放音樂時，色彩取自封面；此設定在封面沒有色彩時使用。所有選項都在「設定 → 外觀」中。
+
+# pt: Um pedido
+# tr: 一個請求
+t-58ed8214 = 一個請求
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 專為你的收藏打造的播放器：聲音維持檔案原樣，色彩取自封面，沒有任何東西與音樂爭奪注意力。只需兩個簡單步驟。
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } 首曲目
 # tr: {esperando} 項等你處理
 t-bd94470e = { $esperando } 項等你處理
 
+# pt: Agora não
+# tr: 暫不
+t-800b43bc = 暫不
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: 隨機值。用來讓我知道兩份回報來自同一個地方，但不會知道是誰的。
+t-3fde3640 = 隨機值。用來讓我知道兩份回報來自同一個地方，但不會知道是誰的。
+
+# pt: Código desta instalação: {c}
+# tr: 本次安裝的代碼：{c}
+t-b2418852 = 本次安裝的代碼：{ $c }
+
+# pt: Dar opinião
+# tr: 發表意見
+t-5241eeea = 發表意見
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: 從 1 到 5，你有多喜歡這個應用程式？
+t-a5a8276f = 從 1 到 5，你有多喜歡這個應用程式？
+
+# pt: Deixar os nomes das músicas
+# tr: 保留歌曲名稱
+t-a596bdd7 = 保留歌曲名稱
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: 很抱歉。如果你送出回報，我就能看到是什麼造成錯誤，並加以修正。回報不包含你的姓名、密碼或音樂。
+t-4d72c944 = 很抱歉。如果你送出回報，我就能看到是什麼造成錯誤，並加以修正。回報不包含你的姓名、密碼或音樂。
+
+# pt: Dizer o que achou
+# tr: 說說你的想法
+t-1eae757f = 說說你的想法
+
+# pt: Em andamento
+# tr: 進行中
+t-a777dfd6 = 進行中
+
+# pt: Enviar
+# tr: 傳送
+t-4302a4a0 = 傳送
+
+# pt: Fechar
+# tr: 關閉
+t-7a900460 = 關閉
+
+# pt: Foi isto que saiu do seu computador.
+# tr: 這就是離開你電腦的內容。
+t-c7d86e67 = 這就是離開你電腦的內容。
+
+# pt: Ideia
+# tr: 點子
+t-6089ee79 = 點子
+
+# pt: Impede de usar
+# tr: 無法使用
+t-1d8bd59d = 無法使用
+
+# pt: Incomoda
+# tr: 令人困擾
+t-07a59a37 = 令人困擾
+
+# pt: Mandar
+# tr: 送出
+t-78b4aae6 = 送出
+
+# pt: Mandar junto o registro anônimo
+# tr: 一併附上匿名紀錄檔
+t-fd8d1cb5 = 一併附上匿名紀錄檔
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: 應用程式當機時自動送出匿名回報
+t-dc69a727 = 應用程式當機時自動送出匿名回報
+
+# pt: Meus envios
+# tr: 我的回報
+t-27cce2c9 = 我的回報
+
+# pt: Na fila: sai quando houver conexão
+# tr: 排隊中：有網路連線時送出
+t-fdd6860a = 排隊中：有網路連線時送出
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: 在下一個畫面，你可以在送出前看到所有將要送出的內容。
+t-1040bfb9 = 在下一個畫面，你可以在送出前看到所有將要送出的內容。
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile 是一個人利用空閒時間開發的。我沒有測試團隊，也看不到你電腦上發生的事：只有有人告訴我，我才會知道問題。每一份回報，即使很小，都能幫助我修正問題並決定接下來要做什麼。感謝你的參與。
+t-eb9127ed = Audiophile 是一個人利用空閒時間開發的。我沒有測試團隊，也看不到你電腦上發生的事：只有有人告訴我，我才會知道問題。每一份回報，即使很小，都能幫助我修正問題並決定接下來要做什麼。感謝你的參與。
+
+# pt: O app fechou sozinho
+# tr: 應用程式自行關閉了
+t-24858e47 = 應用程式自行關閉了
+
+# pt: O app fechou sozinho da última vez
+# tr: 上次應用程式自行關閉了
+t-64604795 = 上次應用程式自行關閉了
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 直接送出功能尚未上線。請將其儲存為檔案，並送給把應用程式交給你的人。< > 中的代碼代表名稱、檔案和位址。
+t-894a8361 = 直接送出功能尚未上線。請將其儲存為檔案，並送給把應用程式交給你的人。< > 中的代碼代表名稱、檔案和位址。
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: 哪些地方運作良好，哪些地方造成困擾？花兩分鐘分享你的看法，比我獨自做的任何測試都更有價值。
+t-41119c3c = 哪些地方運作良好，哪些地方造成困擾？花兩分鐘分享你的看法，比我獨自做的任何測試都更有價值。
+
+# pt: O que foi enviado
+# tr: 已送出的內容
+t-26134449 = 已送出的內容
+
+# pt: O que vai sair
+# tr: 將會送出的內容
+t-35086f9e = 將會送出的內容
+
+# pt: Opinião
+# tr: 意見
+t-e78a9b97 = 意見
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: 應用程式中的最近幾個步驟，不含你的姓名、密碼、檔案或輸入的內容
+t-97b8f8d6 = 應用程式中的最近幾個步驟，不含你的姓名、密碼、檔案或輸入的內容
+
+# pt: Problema
+# tr: 問題
+t-05f501a7 = 問題
+
+# pt: Quanto atrapalha?
+# tr: 造成的困擾有多大？
+t-a5997b34 = 造成的困擾有多大？
+
+# pt: Recebido
+# tr: 已收到
+t-9cb40c30 = 已收到
+
+# pt: Recusado
+# tr: 已拒絕
+t-d203d3f5 = 已拒絕
+
+# pt: Relatar um problema
+# tr: 回報問題
+t-fddc0e6a = 回報問題
+
+# pt: Resolvido
+# tr: 已解決
+t-d047fc62 = 已解決
+
+# pt: Resolvido na versão {v}
+# tr: 已在版本 {v} 中解決
+t-d7a01a66 = 已在版本 { $v } 中解決
+
+# pt: Salvar em arquivo
+# tr: 儲存為檔案
+t-78f2733d = 儲存為檔案
+
+# pt: Sugerir uma ideia
+# tr: 提出點子
+t-36bb9855 = 提出點子
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: 僅當問題與某首特定歌曲或專輯有關時
+t-f1e1c351 = 僅當問題與某首特定歌曲或專輯有關時
+
+# pt: Tirar da lista
+# tr: 從清單移除
+t-fef79ebd = 從清單移除
+
+# pt: Um instante…
+# tr: 請稍候…
+t-d96830eb = 請稍候…
+
+# pt: Ver o relatório
+# tr: 查看回報
+t-03f2e24b = 查看回報
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: 你已經使用 Audiophile 一週了
+t-7ef29758 = 你已經使用 Audiophile 一週了
+
+# pt: Você pode ler cada um em Meus envios
+# tr: 你可以在「我的回報」中閱讀每一份回報
+t-5487c590 = 你可以在「我的回報」中閱讀每一份回報
+
+# pt: nº {n}
+# tr: 第 {n} 號
+t-f7b61be5 = 第 { $n } 號
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 只有這些內容會離開你的電腦，別無其他。它們會送到一個只有開發者會讀取的私人收件匣。< > 中的代碼代表名稱、檔案和位址。
+t-8b4ef3be = 只有這些內容會離開你的電腦，別無其他。它們會送到一個只有開發者會讀取的私人收件匣。< > 中的代碼代表名稱、檔案和位址。
+
+# pt: É um detalhe
+# tr: 只是個小細節
+t-f2edd7de = 只是個小細節
+
 # pt: Adicionar da biblioteca
 # tr: 從媒體庫加入
 t-c7515538 = 從媒體庫加入
@@ -8196,10 +8484,6 @@ t-fb75d413 = 匯出 { $a0 }
 # pt: Faixas que casam com
 # tr: 符合條件的曲目
 t-b3271972 = 符合條件的曲目
-
-# pt: Fechar
-# tr: 關閉
-t-7a900460 = 關閉
 
 # pt: Importar playlist…
 # tr: 匯入播放清單…
@@ -9220,10 +9504,6 @@ t-c5070567 = 測試搜尋
 # pt: Testar a porta
 # tr: 測試連接埠
 t-89342fb3 = 測試連接埠
-
-# pt: Tirar da lista
-# tr: 從清單移除
-t-fef79ebd = 從清單移除
 
 # pt: Tirar da lista ao concluir
 # tr: 完成後從清單移除
@@ -10573,6 +10853,10 @@ t-b895928b = 設定（Ctrl ,）
 # tr: 關閉（Ctrl W）
 t-b360458f = 關閉（Ctrl W）
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: 意見回饋：回報問題或提出建議
+t-92de8eee = 意見回饋：回報問題或提出建議
+
 # pt: Você
 # tr: 你
 t-24fc469e = 你
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: 昨天
+t-6638dff2 = 昨天
 
 # pt: ouvindo A Love Supreme
 # tr: 正在聽 A Love Supreme

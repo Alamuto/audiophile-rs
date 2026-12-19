@@ -27,6 +27,15 @@
 - Mostrar, esconder ou restaurar a janela não perde mais cliques nem mudanças de tamanho.
 - O pacote de diagnóstico não leva mais o nome da sua conta do computador nem o caminho da sua pasta pessoal.
 
+**Feedback**
+- Há uma aba nova, no megafone do topo, para relatar um problema, sugerir uma ideia ou dizer o que achou. Qualquer
+  aviso de erro tem um "Relatar isso".
+- O relato pode levar os últimos passos no app. Nomes, arquivos, endereços e músicas viram códigos, e você lê tudo
+  antes de sair.
+- Se o app fechar sozinho, na próxima abertura ele pergunta se pode mandar o relatório. O envio automático existe e
+  vem desligado.
+- O envio direto ainda não está no ar: por enquanto, o relato é salvo em arquivo.
+
 **Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o
 próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
 
@@ -56,6 +65,15 @@ próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
 **PC**
 - Showing, hiding or restoring the window no longer loses clicks or size changes.
 - The diagnostic package no longer includes your computer account name or the path of your personal folder.
+
+**Feedback**
+- There's a new tab, under the megaphone at the top, to report a problem, suggest an idea or say what you think. Every
+  error notice has a "Report this".
+- A report can include your last steps in the app. Names, files, addresses and songs become codes, and you read
+  everything before it goes out.
+- If the app closes by itself, it asks next time whether it can send the report. Automatic sending exists and is off
+  by default.
+- Direct sending isn't available yet: for now, the report is saved to a file.
 
 **Install:** on the PC, the update shows up in Settings › System (or download the zip). On the phone, the app itself
 tells you, or install `Audiophile-1.0.10.apk` over the old one.

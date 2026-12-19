@@ -1436,10 +1436,6 @@ t-e664c808 = Mở trang nghệ sĩ
 # tr: Tắt phát ngẫu nhiên
 t-a4dd430a = Tắt phát ngẫu nhiên
 
-# pt: Enviar
-# tr: Gửi
-t-4302a4a0 = Gửi
-
 # pt: Esta faixa não tem letra
 # tr: Bài hát này không có lời
 t-5a4f54bc = Bài hát này không có lời
@@ -1515,10 +1511,6 @@ t-3153308c = Với Audiophile trên PC, bạn có thể yêu cầu album từ đ
 # pt: Discografia
 # tr: Danh sách đĩa nhạc
 t-539b4ff1 = Danh sách đĩa nhạc
-
-# pt: Em andamento
-# tr: Đang thực hiện
-t-a777dfd6 = Đang thực hiện
 
 # pt: Escolher fonte
 # tr: Chọn nguồn
@@ -2015,10 +2007,6 @@ t-10c3b516 = và { $v } bài nữa trên PC
 # pt: hoje {h}
 # tr: hôm nay {h}
 t-89e7e37f = hôm nay { $h }
-
-# pt: ontem
-# tr: hôm qua
-t-6638dff2 = hôm qua
 
 # pt: visto {q}
 # tr: đã xem {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Bài hát
 # tr: Sao lưu số sao và mục yêu thích
 t-711fd66f = Sao lưu số sao và mục yêu thích
 
+# pt: Feedback
+# tr: Phản hồi
+t-3055fe22 = Phản hồi
+
 # pt: Filtrar
 # tr: Lọc
 t-942015e5 = Lọc
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 # tr: Đã yêu cầu “{titulo}”: pipeline tìm và tải về
 t-017d1198 = Đã yêu cầu “{ $titulo }”: pipeline tìm và tải về
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Tìm kiếm cứ quay mãi mà không ra kết quả nào
+t-24b7139d = Tìm kiếm cứ quay mãi mà không ra kết quả nào
+
+# pt: Apareceu este erro: {erro}
+# tr: Xuất hiện lỗi này: {erro}
+t-0d504612 = Xuất hiện lỗi này: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Mã đã thay đổi: các báo cáo sau này sẽ không liên kết với các báo cáo trước.
+t-b6089649 = Mã đã thay đổi: các báo cáo sau này sẽ không liên kết với các báo cáo trước.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: Email, chỉ khi bạn muốn nhận phản hồi (không bắt buộc)
+t-f99d3865 = Email, chỉ khi bạn muốn nhận phản hồi (không bắt buộc)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Hãy viết ít nhất một câu để tôi hiểu.
+t-908cc097 = Hãy viết ít nhất một câu để tôi hiểu.
+
+# pt: Escreva do seu jeito
+# tr: Viết theo cách của bạn
+t-a980b525 = Viết theo cách của bạn
+
+# pt: Não deu para abrir a pasta
+# tr: Không mở được thư mục
+t-7cd22b2c = Không mở được thư mục
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({o}). Hãy bỏ nhật ký ra rồi thử lại.
+t-68f1815a = Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({ $o }). Hãy bỏ nhật ký ra rồi thử lại.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Lần trước ứng dụng tự đóng. Tôi đang gửi báo cáo ẩn danh như bạn yêu cầu.
+t-6e60dd6b = Lần trước ứng dụng tự đóng. Tôi đang gửi báo cáo ẩn danh như bạn yêu cầu.
+
+# pt: O que aconteceu?
+# tr: Chuyện gì đã xảy ra?
+t-914daa67 = Chuyện gì đã xảy ra?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Điều gì đang hoạt động tốt, và điều gì gây khó chịu?
+t-b2aebd99 = Điều gì đang hoạt động tốt, và điều gì gây khó chịu?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Nếu bạn chuyển từ Spotify hoặc ứng dụng khác, bạn nhớ nhất điều gì?
+t-55bb6d97 = Nếu bạn chuyển từ Spotify hoặc ứng dụng khác, bạn nhớ nhất điều gì?
+
+# pt: O que você esperava?
+# tr: Bạn đã mong đợi điều gì?
+t-8b657a3e = Bạn đã mong đợi điều gì?
+
+# pt: O que você estava fazendo?
+# tr: Lúc đó bạn đang làm gì?
+t-d81df834 = Lúc đó bạn đang làm gì?
+
+# pt: O que você queria fazer?
+# tr: Bạn muốn làm gì?
+t-09eb8878 = Bạn muốn làm gì?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Báo cáo đã bị từ chối. Hãy lưu thành tệp rồi gửi theo cách của bạn.
+t-76ac0b02 = Báo cáo đã bị từ chối. Hãy lưu thành tệp rồi gửi theo cách của bạn.
+
+# pt: Opcional
+# tr: Không bắt buộc
+t-94b26e62 = Không bắt buộc
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Nghe danh sách phát không có các bản ghi trực tiếp
+t-5119cc1e = Nghe danh sách phát không có các bản ghi trực tiếp
+
+# pt: Por que isso ajudaria?
+# tr: Điều này sẽ giúp ích như thế nào?
+t-b8f0b1c3 = Điều này sẽ giúp ích như thế nào?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Đã nhận, cảm ơn bạn. Số báo cáo của bạn là {n}; bạn có thể theo dõi tiến độ trong mục Báo cáo của bạn.
+t-c8464b05 = Đã nhận, cảm ơn bạn. Số báo cáo của bạn là { $n }; bạn có thể theo dõi tiến độ trong mục Báo cáo của bạn.
+
+# pt: Relato salvo
+# tr: Đã lưu báo cáo
+t-3540c281 = Đã lưu báo cáo
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Hiện chưa có phản hồi. Báo cáo đã được lưu và sẽ tự gửi khi có thể.
+t-3825c3cd = Hiện chưa có phản hồi. Báo cáo đã được lưu và sẽ tự gửi khi có thể.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Vừa đăng nhập xong và tìm một album
+t-15dadee7 = Vừa đăng nhập xong và tìm một album
+
 # pt: A SEGUIR
 # tr: TIẾP THEO
 t-b2c11b9b = TIẾP THEO
@@ -5041,6 +5125,10 @@ t-355a7a68 = Tạm dừng (Space)
 # tr: Tiếp (Ctrl →)
 t-646426fe = Tiếp (Ctrl →)
 
+# pt: Relatar isso
+# tr: Báo cáo việc này
+t-47b317a0 = Báo cáo việc này
+
 # pt: Repetir (Ctrl R)
 # tr: Lặp lại (Ctrl R)
 t-7fa43e7c = Lặp lại (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Bỏ qua
 # tr: Bỏ qua lúc này
 t-8872148c = Bỏ qua lúc này
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Nếu ứng dụng bị sập, nó có thể gửi cho tôi một báo cáo ẩn danh kèm các bước dẫn đến lỗi. Mặc định tính năng này đang tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn các vấn đề không bao giờ đến tay tôi, vì chẳng ai có thời gian viết ra.
+t-46dff9c9 = Nếu ứng dụng bị sập, nó có thể gửi cho tôi một báo cáo ẩn danh kèm các bước dẫn đến lỗi. Mặc định tính năng này đang tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn các vấn đề không bao giờ đến tay tôi, vì chẳng ai có thời gian viết ra.
+
 # pt: TEMA
 # tr: GIAO DIỆN
 t-b2226d04 = GIAO DIỆN
@@ -5408,6 +5500,10 @@ t-b2226d04 = GIAO DIỆN
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
 t-dd0422d1 = Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
+
+# pt: Um pedido
+# tr: Một yêu cầu
+t-58ed8214 = Một yêu cầu
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Một trình phát cho bộ sưu tập của bạn: âm thanh phát ra đúng như trong tệp, ảnh bìa tạo nên màu sắc và không gì tranh sự chú ý với âm nhạc. Chỉ hai bước nhanh.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } bài hát
 # tr: {esperando} đang chờ bạn
 t-bd94470e = { $esperando } đang chờ bạn
 
+# pt: Agora não
+# tr: Để sau
+t-800b43bc = Để sau
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Ngẫu nhiên. Nó giúp tôi biết hai báo cáo đến từ cùng một nơi, mà không biết là của ai.
+t-3fde3640 = Ngẫu nhiên. Nó giúp tôi biết hai báo cáo đến từ cùng một nơi, mà không biết là của ai.
+
+# pt: Código desta instalação: {c}
+# tr: Mã của bản cài đặt này: {c}
+t-b2418852 = Mã của bản cài đặt này: { $c }
+
+# pt: Dar opinião
+# tr: Góp ý
+t-5241eeea = Góp ý
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Từ 1 đến 5, bạn thích ứng dụng này đến mức nào?
+t-a5a8276f = Từ 1 đến 5, bạn thích ứng dụng này đến mức nào?
+
+# pt: Deixar os nomes das músicas
+# tr: Giữ tên bài hát
+t-a596bdd7 = Giữ tên bài hát
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Xin lỗi về điều đó. Nếu bạn gửi báo cáo, tôi có thể xem điều gì đã gây ra lỗi và sửa. Báo cáo không chứa tên, mật khẩu hay âm nhạc của bạn.
+t-4d72c944 = Xin lỗi về điều đó. Nếu bạn gửi báo cáo, tôi có thể xem điều gì đã gây ra lỗi và sửa. Báo cáo không chứa tên, mật khẩu hay âm nhạc của bạn.
+
+# pt: Dizer o que achou
+# tr: Hãy nói bạn nghĩ gì
+t-1eae757f = Hãy nói bạn nghĩ gì
+
+# pt: Em andamento
+# tr: Đang thực hiện
+t-a777dfd6 = Đang thực hiện
+
+# pt: Enviar
+# tr: Gửi
+t-4302a4a0 = Gửi
+
+# pt: Fechar
+# tr: Đóng
+t-7a900460 = Đóng
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Đây là những gì đã rời khỏi máy tính của bạn.
+t-c7d86e67 = Đây là những gì đã rời khỏi máy tính của bạn.
+
+# pt: Ideia
+# tr: Ý tưởng
+t-6089ee79 = Ý tưởng
+
+# pt: Impede de usar
+# tr: Không dùng được
+t-1d8bd59d = Không dùng được
+
+# pt: Incomoda
+# tr: Gây khó chịu
+t-07a59a37 = Gây khó chịu
+
+# pt: Mandar
+# tr: Gửi
+t-78b4aae6 = Gửi
+
+# pt: Mandar junto o registro anônimo
+# tr: Đính kèm cả nhật ký ẩn danh
+t-fd8d1cb5 = Đính kèm cả nhật ký ẩn danh
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Tự động gửi báo cáo ẩn danh khi ứng dụng bị sập
+t-dc69a727 = Tự động gửi báo cáo ẩn danh khi ứng dụng bị sập
+
+# pt: Meus envios
+# tr: Báo cáo của bạn
+t-27cce2c9 = Báo cáo của bạn
+
+# pt: Na fila: sai quando houver conexão
+# tr: Đang chờ: sẽ gửi khi có kết nối
+t-fdd6860a = Đang chờ: sẽ gửi khi có kết nối
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Ở màn hình tiếp theo, bạn xem được mọi thứ sẽ được gửi trước khi gửi.
+t-1040bfb9 = Ở màn hình tiếp theo, bạn xem được mọi thứ sẽ được gửi trước khi gửi.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile do một người làm trong thời gian rảnh. Tôi không có đội ngũ kiểm thử và không thấy được điều gì xảy ra trên máy tính của bạn: tôi chỉ biết về một vấn đề khi có người kể cho tôi. Mỗi báo cáo, dù nhỏ, đều giúp tôi sửa lỗi và quyết định bước tiếp theo. Cảm ơn bạn đã ở đây.
+t-eb9127ed = Audiophile do một người làm trong thời gian rảnh. Tôi không có đội ngũ kiểm thử và không thấy được điều gì xảy ra trên máy tính của bạn: tôi chỉ biết về một vấn đề khi có người kể cho tôi. Mỗi báo cáo, dù nhỏ, đều giúp tôi sửa lỗi và quyết định bước tiếp theo. Cảm ơn bạn đã ở đây.
+
+# pt: O app fechou sozinho
+# tr: Ứng dụng tự đóng
+t-24858e47 = Ứng dụng tự đóng
+
+# pt: O app fechou sozinho da última vez
+# tr: Lần trước ứng dụng tự đóng
+t-64604795 = Lần trước ứng dụng tự đóng
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Hiện chưa có tính năng gửi trực tiếp. Hãy lưu thành tệp và gửi cho người đã đưa bạn ứng dụng. Các mã trong < > thay cho tên, tệp và địa chỉ.
+t-894a8361 = Hiện chưa có tính năng gửi trực tiếp. Hãy lưu thành tệp và gửi cho người đã đưa bạn ứng dụng. Các mã trong < > thay cho tên, tệp và địa chỉ.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Điều gì đang hoạt động tốt, và điều gì gây khó chịu? Hai phút góp ý của bạn quý hơn mọi bài kiểm thử mà tôi làm một mình.
+t-41119c3c = Điều gì đang hoạt động tốt, và điều gì gây khó chịu? Hai phút góp ý của bạn quý hơn mọi bài kiểm thử mà tôi làm một mình.
+
+# pt: O que foi enviado
+# tr: Đã gửi
+t-26134449 = Đã gửi
+
+# pt: O que vai sair
+# tr: Nội dung sẽ được gửi
+t-35086f9e = Nội dung sẽ được gửi
+
+# pt: Opinião
+# tr: Ý kiến
+t-e78a9b97 = Ý kiến
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Các bước gần nhất trong ứng dụng, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ
+t-97b8f8d6 = Các bước gần nhất trong ứng dụng, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ
+
+# pt: Problema
+# tr: Vấn đề
+t-05f501a7 = Vấn đề
+
+# pt: Quanto atrapalha?
+# tr: Gây khó chịu đến mức nào?
+t-a5997b34 = Gây khó chịu đến mức nào?
+
+# pt: Recebido
+# tr: Đã nhận
+t-9cb40c30 = Đã nhận
+
+# pt: Recusado
+# tr: Đã từ chối
+t-d203d3f5 = Đã từ chối
+
+# pt: Relatar um problema
+# tr: Báo cáo sự cố
+t-fddc0e6a = Báo cáo sự cố
+
+# pt: Resolvido
+# tr: Đã xử lý
+t-d047fc62 = Đã xử lý
+
+# pt: Resolvido na versão {v}
+# tr: Đã sửa trong phiên bản {v}
+t-d7a01a66 = Đã sửa trong phiên bản { $v }
+
+# pt: Salvar em arquivo
+# tr: Lưu thành tệp
+t-78f2733d = Lưu thành tệp
+
+# pt: Sugerir uma ideia
+# tr: Gợi ý một ý tưởng
+t-36bb9855 = Gợi ý một ý tưởng
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Chỉ khi vấn đề liên quan đến một bài hát hoặc album cụ thể
+t-f1e1c351 = Chỉ khi vấn đề liên quan đến một bài hát hoặc album cụ thể
+
+# pt: Tirar da lista
+# tr: Bỏ khỏi danh sách
+t-fef79ebd = Bỏ khỏi danh sách
+
+# pt: Um instante…
+# tr: Đợi một chút…
+t-d96830eb = Đợi một chút…
+
+# pt: Ver o relatório
+# tr: Xem báo cáo
+t-03f2e24b = Xem báo cáo
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Bạn đã dùng Audiophile được một tuần
+t-7ef29758 = Bạn đã dùng Audiophile được một tuần
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Bạn có thể đọc từng báo cáo trong mục Báo cáo của bạn
+t-5487c590 = Bạn có thể đọc từng báo cáo trong mục Báo cáo của bạn
+
+# pt: nº {n}
+# tr: số {n}
+t-f7b61be5 = số { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Chỉ có thông tin này, và không có gì khác, rời khỏi máy tính của bạn. Nó được gửi đến một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã trong < > thay cho tên, tệp và địa chỉ.
+t-8b4ef3be = Chỉ có thông tin này, và không có gì khác, rời khỏi máy tính của bạn. Nó được gửi đến một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã trong < > thay cho tên, tệp và địa chỉ.
+
+# pt: É um detalhe
+# tr: Chỉ là chi tiết nhỏ
+t-f2edd7de = Chỉ là chi tiết nhỏ
+
 # pt: Adicionar da biblioteca
 # tr: Thêm từ thư viện
 t-c7515538 = Thêm từ thư viện
@@ -8196,10 +8484,6 @@ t-fb75d413 = Xuất { $a0 }
 # pt: Faixas que casam com
 # tr: Bài hát khớp với
 t-b3271972 = Bài hát khớp với
-
-# pt: Fechar
-# tr: Đóng
-t-7a900460 = Đóng
 
 # pt: Importar playlist…
 # tr: Nhập playlist…
@@ -9220,10 +9504,6 @@ t-c5070567 = Thử tìm kiếm
 # pt: Testar a porta
 # tr: Thử cổng
 t-89342fb3 = Thử cổng
-
-# pt: Tirar da lista
-# tr: Bỏ khỏi danh sách
-t-fef79ebd = Bỏ khỏi danh sách
 
 # pt: Tirar da lista ao concluir
 # tr: Bỏ khỏi danh sách khi hoàn tất
@@ -10573,6 +10853,10 @@ t-b895928b = Cài đặt (Ctrl ,)
 # tr: Đóng (Ctrl W)
 t-b360458f = Đóng (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Phản hồi: báo cáo sự cố hoặc gợi ý ý tưởng
+t-92de8eee = Phản hồi: báo cáo sự cố hoặc gợi ý ý tưởng
+
 # pt: Você
 # tr: Bạn
 t-24fc469e = Bạn
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: hôm qua
+t-6638dff2 = hôm qua
 
 # pt: ouvindo A Love Supreme
 # tr: đang nghe A Love Supreme

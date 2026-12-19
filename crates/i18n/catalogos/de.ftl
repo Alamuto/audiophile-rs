@@ -1436,10 +1436,6 @@ t-e664c808 = Künstler öffnen
 # tr: Zufall beenden
 t-a4dd430a = Zufall beenden
 
-# pt: Enviar
-# tr: Senden
-t-4302a4a0 = Senden
-
 # pt: Esta faixa não tem letra
 # tr: Dieser Titel hat keinen Songtext
 t-5a4f54bc = Dieser Titel hat keinen Songtext
@@ -1515,10 +1511,6 @@ t-3153308c = Mit Audiophile auf deinem PC fragst du Alben von hier aus an (er su
 # pt: Discografia
 # tr: Diskografie
 t-539b4ff1 = Diskografie
-
-# pt: Em andamento
-# tr: In Arbeit
-t-a777dfd6 = In Arbeit
 
 # pt: Escolher fonte
 # tr: Quelle auswählen
@@ -2015,10 +2007,6 @@ t-10c3b516 = und { $v } weitere auf dem PC
 # pt: hoje {h}
 # tr: heute {h}
 t-89e7e37f = heute { $h }
-
-# pt: ontem
-# tr: gestern
-t-6638dff2 = gestern
 
 # pt: visto {q}
 # tr: gesehen {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Titel
 # tr: Backup der Sterne und Favoriten erstellen
 t-711fd66f = Backup der Sterne und Favoriten erstellen
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: Filtern
 t-942015e5 = Filtern
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Kommt auf die Wunschliste: Die Pipeline versucht es von Zeit zu Zei
 # tr: „{titulo}“ angefragt: Die Pipeline sucht und lädt herunter
 t-017d1198 = „{ $titulo }“ angefragt: Die Pipeline sucht und lädt herunter
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Die Suche lief im Kreis und fand nichts
+t-24b7139d = Die Suche lief im Kreis und fand nichts
+
+# pt: Apareceu este erro: {erro}
+# tr: Dieser Fehler ist aufgetreten: {erro}
+t-0d504612 = Dieser Fehler ist aufgetreten: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Code geändert: Deine nächsten Berichte werden nicht mehr mit den früheren verknüpft.
+t-b6089649 = Code geändert: Deine nächsten Berichte werden nicht mehr mit den früheren verknüpft.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-Mail, nur wenn du eine Antwort möchtest (optional)
+t-f99d3865 = E-Mail, nur wenn du eine Antwort möchtest (optional)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Schreib mindestens einen Satz, damit ich es verstehe.
+t-908cc097 = Schreib mindestens einen Satz, damit ich es verstehe.
+
+# pt: Escreva do seu jeito
+# tr: Schreib es auf deine Art
+t-a980b525 = Schreib es auf deine Art
+
+# pt: Não deu para abrir a pasta
+# tr: Der Ordner konnte nicht geöffnet werden
+t-7cd22b2c = Der Ordner konnte nicht geöffnet werden
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Nicht gesendet: Im Bericht ist noch etwas Persönliches ({o}). Lass das Protokoll weg und versuch es noch einmal.
+t-68f1815a = Nicht gesendet: Im Bericht ist noch etwas Persönliches ({ $o }). Lass das Protokoll weg und versuch es noch einmal.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Die App hat sich beim letzten Mal von selbst beendet. Ich sende den anonymen Bericht, wie du es wolltest.
+t-6e60dd6b = Die App hat sich beim letzten Mal von selbst beendet. Ich sende den anonymen Bericht, wie du es wolltest.
+
+# pt: O que aconteceu?
+# tr: Was ist passiert?
+t-914daa67 = Was ist passiert?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Was funktioniert, und was stört?
+t-b2aebd99 = Was funktioniert, und was stört?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Was fehlt dir am meisten, wenn du von Spotify oder einer anderen App kommst?
+t-55bb6d97 = Was fehlt dir am meisten, wenn du von Spotify oder einer anderen App kommst?
+
+# pt: O que você esperava?
+# tr: Was hast du erwartet?
+t-8b657a3e = Was hast du erwartet?
+
+# pt: O que você estava fazendo?
+# tr: Was hast du gerade gemacht?
+t-d81df834 = Was hast du gerade gemacht?
+
+# pt: O que você queria fazer?
+# tr: Was wolltest du tun?
+t-09eb8878 = Was wolltest du tun?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Der Bericht wurde abgelehnt. Speichere ihn in einer Datei und schick ihn auf deinem Weg.
+t-76ac0b02 = Der Bericht wurde abgelehnt. Speichere ihn in einer Datei und schick ihn auf deinem Weg.
+
+# pt: Opcional
+# tr: Optional
+t-94b26e62 = Optional
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Eine Playlist ohne die Live-Titel anhören
+t-5119cc1e = Eine Playlist ohne die Live-Titel anhören
+
+# pt: Por que isso ajudaria?
+# tr: Warum würde das helfen?
+t-b8f0b1c3 = Warum würde das helfen?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Erhalten, danke. Deine Berichtsnummer ist {n}; den Stand siehst du unter „Meine Berichte“.
+t-c8464b05 = Erhalten, danke. Deine Berichtsnummer ist { $n }; den Stand siehst du unter „Meine Berichte“.
+
+# pt: Relato salvo
+# tr: Bericht gespeichert
+t-3540c281 = Bericht gespeichert
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Gerade keine Antwort. Der Bericht ist gespeichert und wird automatisch gesendet, sobald es klappt.
+t-3825c3cd = Gerade keine Antwort. Der Bericht ist gespeichert und wird automatisch gesendet, sobald es klappt.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Ich hatte mich gerade angemeldet und nach einem Album gesucht
+t-15dadee7 = Ich hatte mich gerade angemeldet und nach einem Album gesucht
+
 # pt: A SEGUIR
 # tr: ALS NÄCHSTES
 t-b2c11b9b = ALS NÄCHSTES
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pause (Leertaste)
 # tr: Weiter (Ctrl →)
 t-646426fe = Weiter (Ctrl →)
 
+# pt: Relatar isso
+# tr: Diesen Fehler melden
+t-47b317a0 = Diesen Fehler melden
+
 # pt: Repetir (Ctrl R)
 # tr: Wiederholen (Ctrl R)
 t-7fa43e7c = Wiederholen (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Überspringen
 # tr: Vorerst überspringen
 t-8872148c = Vorerst überspringen
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Wenn die App abstürzt, kann sie mir einen anonymen Bericht mit den Schritten bis zum Fehler schicken. Standardmäßig ist das aus. Wenn du es einschalten kannst, hilft mir das sehr: Die meisten Probleme erreichen mich nie, weil niemand Zeit hat, sie aufzuschreiben.
+t-46dff9c9 = Wenn die App abstürzt, kann sie mir einen anonymen Bericht mit den Schritten bis zum Fehler schicken. Standardmäßig ist das aus. Wenn du es einschalten kannst, hilft mir das sehr: Die meisten Probleme erreichen mich nie, weil niemand Zeit hat, sie aufzuschreiben.
+
 # pt: TEMA
 # tr: DESIGN
 t-b2226d04 = DESIGN
@@ -5408,6 +5500,10 @@ t-b2226d04 = DESIGN
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Design und Akzentfarbe. Während ein Titel läuft, kommt die Farbe vom Cover; diese hier gilt, wenn das Cover keine Farbe hat. Alles findest du unter Einstellungen → Darstellung.
 t-dd0422d1 = Design und Akzentfarbe. Während ein Titel läuft, kommt die Farbe vom Cover; diese hier gilt, wenn das Cover keine Farbe hat. Alles findest du unter Einstellungen → Darstellung.
+
+# pt: Um pedido
+# tr: Eine Bitte
+t-58ed8214 = Eine Bitte
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Ein Player für deine Sammlung: Der Klang bleibt wie in der Datei, die Cover geben die Farbe vor, und nichts konkurriert mit der Musik um Aufmerksamkeit. Zwei kurze Schritte.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } Titel
 # tr: {esperando} warten auf dich
 t-bd94470e = { $esperando } warten auf dich
 
+# pt: Agora não
+# tr: Jetzt nicht
+t-800b43bc = Jetzt nicht
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Zufällig. So erkenne ich, dass zwei Berichte vom selben Gerät kamen, ohne zu wissen, von wem.
+t-3fde3640 = Zufällig. So erkenne ich, dass zwei Berichte vom selben Gerät kamen, ohne zu wissen, von wem.
+
+# pt: Código desta instalação: {c}
+# tr: Code dieser Installation: {c}
+t-b2418852 = Code dieser Installation: { $c }
+
+# pt: Dar opinião
+# tr: Meine Meinung sagen
+t-5241eeea = Meine Meinung sagen
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Wie gut gefällt dir die App, von 1 bis 5?
+t-a5a8276f = Wie gut gefällt dir die App, von 1 bis 5?
+
+# pt: Deixar os nomes das músicas
+# tr: Die Titelnamen behalten
+t-a596bdd7 = Die Titelnamen behalten
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Tut mir leid. Wenn du den Bericht schickst, kann ich sehen, was zum Fehler geführt hat, und ihn beheben. Er enthält weder deinen Namen noch deine Passwörter oder deine Musik.
+t-4d72c944 = Tut mir leid. Wenn du den Bericht schickst, kann ich sehen, was zum Fehler geführt hat, und ihn beheben. Er enthält weder deinen Namen noch deine Passwörter oder deine Musik.
+
+# pt: Dizer o que achou
+# tr: Sag, was du denkst
+t-1eae757f = Sag, was du denkst
+
+# pt: Em andamento
+# tr: In Arbeit
+t-a777dfd6 = In Arbeit
+
+# pt: Enviar
+# tr: Senden
+t-4302a4a0 = Senden
+
+# pt: Fechar
+# tr: Schließen
+t-7a900460 = Schließen
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Das ist es, was deinen Computer verlassen hat.
+t-c7d86e67 = Das ist es, was deinen Computer verlassen hat.
+
+# pt: Ideia
+# tr: Idee
+t-6089ee79 = Idee
+
+# pt: Impede de usar
+# tr: Verhindert die Nutzung
+t-1d8bd59d = Verhindert die Nutzung
+
+# pt: Incomoda
+# tr: Nervt
+t-07a59a37 = Nervt
+
+# pt: Mandar
+# tr: Senden
+t-78b4aae6 = Senden
+
+# pt: Mandar junto o registro anônimo
+# tr: Anonymes Protokoll mitschicken
+t-fd8d1cb5 = Anonymes Protokoll mitschicken
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Anonymen Bericht automatisch senden, wenn die App abstürzt
+t-dc69a727 = Anonymen Bericht automatisch senden, wenn die App abstürzt
+
+# pt: Meus envios
+# tr: Meine Berichte
+t-27cce2c9 = Meine Berichte
+
+# pt: Na fila: sai quando houver conexão
+# tr: In der Warteschlange: Wird gesendet, sobald eine Verbindung besteht
+t-fdd6860a = In der Warteschlange: Wird gesendet, sobald eine Verbindung besteht
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Auf dem nächsten Bildschirm liest du alles, was rausgeht, bevor du es sendest.
+t-1040bfb9 = Auf dem nächsten Bildschirm liest du alles, was rausgeht, bevor du es sendest.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile wird von einer einzigen Person in ihrer Freizeit gemacht. Ich habe kein Testteam und sehe nicht, was auf deinem Computer passiert: Ich erfahre von einem Problem erst, wenn jemand es mir sagt. Jeder Bericht, auch ein kleiner, hilft mir, Dinge zu reparieren und zu entscheiden, was als Nächstes kommt. Danke, dass du dabei bist.
+t-eb9127ed = Audiophile wird von einer einzigen Person in ihrer Freizeit gemacht. Ich habe kein Testteam und sehe nicht, was auf deinem Computer passiert: Ich erfahre von einem Problem erst, wenn jemand es mir sagt. Jeder Bericht, auch ein kleiner, hilft mir, Dinge zu reparieren und zu entscheiden, was als Nächstes kommt. Danke, dass du dabei bist.
+
+# pt: O app fechou sozinho
+# tr: Die App hat sich von selbst beendet
+t-24858e47 = Die App hat sich von selbst beendet
+
+# pt: O app fechou sozinho da última vez
+# tr: Die App hat sich beim letzten Mal von selbst beendet
+t-64604795 = Die App hat sich beim letzten Mal von selbst beendet
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Direktes Senden ist noch nicht verfügbar. Speichere den Bericht in einer Datei und schick ihn an die Person, die dir die App gegeben hat. Die Codes zwischen < > stehen für Namen, Dateien und Adressen.
+t-894a8361 = Direktes Senden ist noch nicht verfügbar. Speichere den Bericht in einer Datei und schick ihn an die Person, die dir die App gegeben hat. Die Codes zwischen < > stehen für Namen, Dateien und Adressen.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Was funktioniert, und was stört? Zwei Minuten deiner Meinung sind mehr wert als jeder Test, den ich allein machen kann.
+t-41119c3c = Was funktioniert, und was stört? Zwei Minuten deiner Meinung sind mehr wert als jeder Test, den ich allein machen kann.
+
+# pt: O que foi enviado
+# tr: Gesendet
+t-26134449 = Gesendet
+
+# pt: O que vai sair
+# tr: Was gesendet wird
+t-35086f9e = Was gesendet wird
+
+# pt: Opinião
+# tr: Meinung
+t-e78a9b97 = Meinung
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Die letzten Schritte in der App, ohne deinen Namen, deine Passwörter, deine Dateien oder das, was du eingegeben hast
+t-97b8f8d6 = Die letzten Schritte in der App, ohne deinen Namen, deine Passwörter, deine Dateien oder das, was du eingegeben hast
+
+# pt: Problema
+# tr: Problem
+t-05f501a7 = Problem
+
+# pt: Quanto atrapalha?
+# tr: Wie sehr stört es?
+t-a5997b34 = Wie sehr stört es?
+
+# pt: Recebido
+# tr: Erhalten
+t-9cb40c30 = Erhalten
+
+# pt: Recusado
+# tr: Abgelehnt
+t-d203d3f5 = Abgelehnt
+
+# pt: Relatar um problema
+# tr: Ein Problem melden
+t-fddc0e6a = Ein Problem melden
+
+# pt: Resolvido
+# tr: Gelöst
+t-d047fc62 = Gelöst
+
+# pt: Resolvido na versão {v}
+# tr: In Version {v} gelöst
+t-d7a01a66 = In Version { $v } gelöst
+
+# pt: Salvar em arquivo
+# tr: In Datei speichern
+t-78f2733d = In Datei speichern
+
+# pt: Sugerir uma ideia
+# tr: Eine Idee vorschlagen
+t-36bb9855 = Eine Idee vorschlagen
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Nur wenn das Problem einen bestimmten Titel oder ein bestimmtes Album betrifft
+t-f1e1c351 = Nur wenn das Problem einen bestimmten Titel oder ein bestimmtes Album betrifft
+
+# pt: Tirar da lista
+# tr: Aus der Liste entfernen
+t-fef79ebd = Aus der Liste entfernen
+
+# pt: Um instante…
+# tr: Einen Moment…
+t-d96830eb = Einen Moment…
+
+# pt: Ver o relatório
+# tr: Bericht ansehen
+t-03f2e24b = Bericht ansehen
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Du nutzt Audiophile schon seit einer Woche
+t-7ef29758 = Du nutzt Audiophile schon seit einer Woche
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Du kannst jeden davon unter „Meine Berichte“ lesen
+t-5487c590 = Du kannst jeden davon unter „Meine Berichte“ lesen
+
+# pt: nº {n}
+# tr: Nr. {n}
+t-f7b61be5 = Nr. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Genau das, und nur das, verlässt deinen Computer. Es geht in einen privaten Posteingang, den nur der Entwickler liest. Die Codes zwischen < > stehen für Namen, Dateien und Adressen.
+t-8b4ef3be = Genau das, und nur das, verlässt deinen Computer. Es geht in einen privaten Posteingang, den nur der Entwickler liest. Die Codes zwischen < > stehen für Namen, Dateien und Adressen.
+
+# pt: É um detalhe
+# tr: Nur eine Kleinigkeit
+t-f2edd7de = Nur eine Kleinigkeit
+
 # pt: Adicionar da biblioteca
 # tr: Aus der Bibliothek hinzufügen
 t-c7515538 = Aus der Bibliothek hinzufügen
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 } exportieren
 # pt: Faixas que casam com
 # tr: Titel, die passen zu
 t-b3271972 = Titel, die passen zu
-
-# pt: Fechar
-# tr: Schließen
-t-7a900460 = Schließen
 
 # pt: Importar playlist…
 # tr: Playlist importieren…
@@ -9220,10 +9504,6 @@ t-c5070567 = Suche testen
 # pt: Testar a porta
 # tr: Port testen
 t-89342fb3 = Port testen
-
-# pt: Tirar da lista
-# tr: Aus der Liste entfernen
-t-fef79ebd = Aus der Liste entfernen
 
 # pt: Tirar da lista ao concluir
 # tr: Nach Abschluss aus der Liste entfernen
@@ -10573,6 +10853,10 @@ t-b895928b = Einstellungen (Strg ,)
 # tr: Schließen (Strg W)
 t-b360458f = Schließen (Strg W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: ein Problem melden oder etwas vorschlagen
+t-92de8eee = Feedback: ein Problem melden oder etwas vorschlagen
+
 # pt: Você
 # tr: Du
 t-24fc469e = Du
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: gestern
+t-6638dff2 = gestern
 
 # pt: ouvindo A Love Supreme
 # tr: hört A Love Supreme

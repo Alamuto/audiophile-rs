@@ -1436,10 +1436,6 @@ t-e664c808 = Sanatçıyı aç
 # tr: Karıştırmayı kapat
 t-a4dd430a = Karıştırmayı kapat
 
-# pt: Enviar
-# tr: Gönder
-t-4302a4a0 = Gönder
-
 # pt: Esta faixa não tem letra
 # tr: Bu parçanın sözü yok
 t-5a4f54bc = Bu parçanın sözü yok
@@ -1515,10 +1511,6 @@ t-3153308c = PC'nizdeki Audiophile ile buradan albüm istersiniz (arar, indirir 
 # pt: Discografia
 # tr: Diskografi
 t-539b4ff1 = Diskografi
-
-# pt: Em andamento
-# tr: Devam eden
-t-a777dfd6 = Devam eden
 
 # pt: Escolher fonte
 # tr: Kaynak seç
@@ -2015,10 +2007,6 @@ t-10c3b516 = ve PC'de { $v } tane daha
 # pt: hoje {h}
 # tr: bugün {h}
 t-89e7e37f = bugün { $h }
-
-# pt: ontem
-# tr: dün
-t-6638dff2 = dün
 
 # pt: visto {q}
 # tr: görüldü {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Parçalar
 # tr: Puanları ve “beğendim”leri yedekle
 t-711fd66f = Puanları ve “beğendim”leri yedekle
 
+# pt: Feedback
+# tr: Geri bildirim
+t-3055fe22 = Geri bildirim
+
 # pt: Filtrar
 # tr: Filtrele
 t-942015e5 = Filtrele
@@ -4496,6 +4488,98 @@ t-f6679fc1 = İstek listesine gider: işlem hattı arada bir yeniden dener
 # tr: “{titulo}” istendi: işlem hattı arar ve indirir
 t-017d1198 = “{ $titulo }” istendi: işlem hattı arar ve indirir
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Arama dönüp durdu ve hiçbir şey bulamadı
+t-24b7139d = Arama dönüp durdu ve hiçbir şey bulamadı
+
+# pt: Apareceu este erro: {erro}
+# tr: Şu hata çıktı: {erro}
+t-0d504612 = Şu hata çıktı: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Kod değişti: sonraki raporlar öncekilerle bağlantılı olmayacak.
+t-b6089649 = Kod değişti: sonraki raporlar öncekilerle bağlantılı olmayacak.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-posta, yalnızca yanıt istiyorsan (isteğe bağlı)
+t-f99d3865 = E-posta, yalnızca yanıt istiyorsan (isteğe bağlı)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Anlayabilmem için en az bir cümle yaz.
+t-908cc097 = Anlayabilmem için en az bir cümle yaz.
+
+# pt: Escreva do seu jeito
+# tr: Kendi tarzında yaz
+t-a980b525 = Kendi tarzında yaz
+
+# pt: Não deu para abrir a pasta
+# tr: Klasör açılamadı
+t-7cd22b2c = Klasör açılamadı
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Gönderilmedi: raporda kişisel bir şey kalmış ({o}). Günlüğü çıkarıp yeniden dene.
+t-68f1815a = Gönderilmedi: raporda kişisel bir şey kalmış ({ $o }). Günlüğü çıkarıp yeniden dene.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Uygulama geçen seferde kendiliğinden kapandı. İstediğin gibi anonim raporu gönderiyorum.
+t-6e60dd6b = Uygulama geçen seferde kendiliğinden kapandı. İstediğin gibi anonim raporu gönderiyorum.
+
+# pt: O que aconteceu?
+# tr: Ne oldu?
+t-914daa67 = Ne oldu?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Neler çalışıyor, neler rahatsız ediyor?
+t-b2aebd99 = Neler çalışıyor, neler rahatsız ediyor?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Spotify'dan ya da başka bir uygulamadan geliyorsan en çok neyi özlüyorsun?
+t-55bb6d97 = Spotify'dan ya da başka bir uygulamadan geliyorsan en çok neyi özlüyorsun?
+
+# pt: O que você esperava?
+# tr: Ne bekliyordun?
+t-8b657a3e = Ne bekliyordun?
+
+# pt: O que você estava fazendo?
+# tr: O sırada ne yapıyordun?
+t-d81df834 = O sırada ne yapıyordun?
+
+# pt: O que você queria fazer?
+# tr: Ne yapmak istedin?
+t-09eb8878 = Ne yapmak istedin?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Rapor reddedildi. Bir dosyaya kaydedip kendi yönteminle gönder.
+t-76ac0b02 = Rapor reddedildi. Bir dosyaya kaydedip kendi yönteminle gönder.
+
+# pt: Opcional
+# tr: İsteğe bağlı
+t-94b26e62 = İsteğe bağlı
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Canlı parçalar olmadan bir çalma listesi dinlemek
+t-5119cc1e = Canlı parçalar olmadan bir çalma listesi dinlemek
+
+# pt: Por que isso ajudaria?
+# tr: Bu neden yardımcı olur?
+t-b8f0b1c3 = Bu neden yardımcı olur?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Alındı, teşekkürler. Rapor numaran {n}; ilerlemesini Raporlarım bölümünde görebilirsin.
+t-c8464b05 = Alındı, teşekkürler. Rapor numaran { $n }; ilerlemesini Raporlarım bölümünde görebilirsin.
+
+# pt: Relato salvo
+# tr: Rapor kaydedildi
+t-3540c281 = Rapor kaydedildi
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Şu an yanıt yok. Rapor kaydedildi ve bağlantı olduğunda kendiliğinden gönderilecek.
+t-3825c3cd = Şu an yanıt yok. Rapor kaydedildi ve bağlantı olduğunda kendiliğinden gönderilecek.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Yeni giriş yapmıştım ve bir albüm aradım
+t-15dadee7 = Yeni giriş yapmıştım ve bir albüm aradım
+
 # pt: A SEGUIR
 # tr: SIRADAKİ
 t-b2c11b9b = SIRADAKİ
@@ -5041,6 +5125,10 @@ t-355a7a68 = Duraklat (Boşluk)
 # tr: Sonraki (Ctrl →)
 t-646426fe = Sonraki (Ctrl →)
 
+# pt: Relatar isso
+# tr: Bunu bildir
+t-47b317a0 = Bunu bildir
+
 # pt: Repetir (Ctrl R)
 # tr: Tekrarla (Ctrl R)
 t-7fa43e7c = Tekrarla (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Atla
 # tr: Şimdilik atla
 t-8872148c = Şimdilik atla
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Uygulama çökerse, hataya kadar olan adımları içeren anonim bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen büyük yardımı olur: sorunların çoğu bana hiç ulaşmaz, çünkü kimsenin bunları yazacak vakti olmaz.
+t-46dff9c9 = Uygulama çökerse, hataya kadar olan adımları içeren anonim bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen büyük yardımı olur: sorunların çoğu bana hiç ulaşmaz, çünkü kimsenin bunları yazacak vakti olmaz.
+
 # pt: TEMA
 # tr: THEME
 t-b2226d04 = THEME
@@ -5408,6 +5500,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 t-dd0422d1 = Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
+
+# pt: Um pedido
+# tr: Bir istek
+t-58ed8214 = Bir istek
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Koleksiyonunuz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir ve hiçbir şey müzikle dikkat çekmek için yarışmaz. İki hızlı adım.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } parça
 # tr: {esperando} tane sizi bekliyor
 t-bd94470e = { $esperando } tane sizi bekliyor
 
+# pt: Agora não
+# tr: Şimdi değil
+t-800b43bc = Şimdi değil
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Rastgele. İki raporun aynı yerden geldiğini, kimin olduğunu bilmeden anlamamı sağlar.
+t-3fde3640 = Rastgele. İki raporun aynı yerden geldiğini, kimin olduğunu bilmeden anlamamı sağlar.
+
+# pt: Código desta instalação: {c}
+# tr: Bu kurulumun kodu: {c}
+t-b2418852 = Bu kurulumun kodu: { $c }
+
+# pt: Dar opinião
+# tr: Görüşünü bildir
+t-5241eeea = Görüşünü bildir
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: 1'den 5'e kadar, uygulamayı ne kadar beğeniyorsun?
+t-a5a8276f = 1'den 5'e kadar, uygulamayı ne kadar beğeniyorsun?
+
+# pt: Deixar os nomes das músicas
+# tr: Parça adlarını koru
+t-a596bdd7 = Parça adlarını koru
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Üzgünüm. Raporu gönderirsen hataya neyin yol açtığını görüp düzeltebilirim. Adını, parolalarını ya da müziğini içermez.
+t-4d72c944 = Üzgünüm. Raporu gönderirsen hataya neyin yol açtığını görüp düzeltebilirim. Adını, parolalarını ya da müziğini içermez.
+
+# pt: Dizer o que achou
+# tr: Ne düşündüğünü söyle
+t-1eae757f = Ne düşündüğünü söyle
+
+# pt: Em andamento
+# tr: Devam eden
+t-a777dfd6 = Devam eden
+
+# pt: Enviar
+# tr: Gönder
+t-4302a4a0 = Gönder
+
+# pt: Fechar
+# tr: Kapat
+t-7a900460 = Kapat
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Bilgisayarından çıkan şey budur.
+t-c7d86e67 = Bilgisayarından çıkan şey budur.
+
+# pt: Ideia
+# tr: Fikir
+t-6089ee79 = Fikir
+
+# pt: Impede de usar
+# tr: Kullanmayı engelliyor
+t-1d8bd59d = Kullanmayı engelliyor
+
+# pt: Incomoda
+# tr: Can sıkıcı
+t-07a59a37 = Can sıkıcı
+
+# pt: Mandar
+# tr: Gönder
+t-78b4aae6 = Gönder
+
+# pt: Mandar junto o registro anônimo
+# tr: Anonim günlüğü de ekle
+t-fd8d1cb5 = Anonim günlüğü de ekle
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Uygulama çöktüğünde anonim raporu otomatik gönder
+t-dc69a727 = Uygulama çöktüğünde anonim raporu otomatik gönder
+
+# pt: Meus envios
+# tr: Raporlarım
+t-27cce2c9 = Raporlarım
+
+# pt: Na fila: sai quando houver conexão
+# tr: Sırada: bağlantı olduğunda gönderilecek
+t-fdd6860a = Sırada: bağlantı olduğunda gönderilecek
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Bir sonraki ekranda göndermeden önce çıkacak her şeyi okuyabilirsin.
+t-1040bfb9 = Bir sonraki ekranda göndermeden önce çıkacak her şeyi okuyabilirsin.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile, boş zamanında tek bir kişi tarafından yapılıyor. Bir test ekibim yok ve bilgisayarında neler olduğunu göremiyorum: bir sorunu ancak biri bana anlattığında öğreniyorum. Küçük de olsa her rapor, düzeltmeme ve sonra ne yapacağıma karar vermeme yardım ediyor. Burada olduğun için teşekkür ederim.
+t-eb9127ed = Audiophile, boş zamanında tek bir kişi tarafından yapılıyor. Bir test ekibim yok ve bilgisayarında neler olduğunu göremiyorum: bir sorunu ancak biri bana anlattığında öğreniyorum. Küçük de olsa her rapor, düzeltmeme ve sonra ne yapacağıma karar vermeme yardım ediyor. Burada olduğun için teşekkür ederim.
+
+# pt: O app fechou sozinho
+# tr: Uygulama kendiliğinden kapandı
+t-24858e47 = Uygulama kendiliğinden kapandı
+
+# pt: O app fechou sozinho da última vez
+# tr: Uygulama geçen seferde kendiliğinden kapandı
+t-64604795 = Uygulama geçen seferde kendiliğinden kapandı
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Doğrudan gönderme henüz kullanılamıyor. Dosyaya kaydedip uygulamayı sana verene gönder. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+t-894a8361 = Doğrudan gönderme henüz kullanılamıyor. Dosyaya kaydedip uygulamayı sana verene gönder. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Neler çalışıyor, neler rahatsız ediyor? Görüşünün iki dakikası, tek başıma yapabileceğim her testten daha değerli.
+t-41119c3c = Neler çalışıyor, neler rahatsız ediyor? Görüşünün iki dakikası, tek başıma yapabileceğim her testten daha değerli.
+
+# pt: O que foi enviado
+# tr: Gönderilen
+t-26134449 = Gönderilen
+
+# pt: O que vai sair
+# tr: Gönderilecek olanlar
+t-35086f9e = Gönderilecek olanlar
+
+# pt: Opinião
+# tr: Görüş
+t-e78a9b97 = Görüş
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Uygulamadaki son adımlar; adın, parolaların, dosyaların ve yazdıkların olmadan
+t-97b8f8d6 = Uygulamadaki son adımlar; adın, parolaların, dosyaların ve yazdıkların olmadan
+
+# pt: Problema
+# tr: Sorun
+t-05f501a7 = Sorun
+
+# pt: Quanto atrapalha?
+# tr: Ne kadar rahatsız ediyor?
+t-a5997b34 = Ne kadar rahatsız ediyor?
+
+# pt: Recebido
+# tr: Alındı
+t-9cb40c30 = Alındı
+
+# pt: Recusado
+# tr: Reddedildi
+t-d203d3f5 = Reddedildi
+
+# pt: Relatar um problema
+# tr: Bir sorunu bildir
+t-fddc0e6a = Bir sorunu bildir
+
+# pt: Resolvido
+# tr: Çözüldü
+t-d047fc62 = Çözüldü
+
+# pt: Resolvido na versão {v}
+# tr: {v} sürümünde çözüldü
+t-d7a01a66 = { $v } sürümünde çözüldü
+
+# pt: Salvar em arquivo
+# tr: Dosyaya kaydet
+t-78f2733d = Dosyaya kaydet
+
+# pt: Sugerir uma ideia
+# tr: Bir fikir öner
+t-36bb9855 = Bir fikir öner
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Yalnızca sorun belirli bir parça ya da albümle ilgiliyse
+t-f1e1c351 = Yalnızca sorun belirli bir parça ya da albümle ilgiliyse
+
+# pt: Tirar da lista
+# tr: Listeden çıkar
+t-fef79ebd = Listeden çıkar
+
+# pt: Um instante…
+# tr: Bir dakika…
+t-d96830eb = Bir dakika…
+
+# pt: Ver o relatório
+# tr: Raporu gör
+t-03f2e24b = Raporu gör
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Audiophile'ı bir haftadır kullanıyorsun
+t-7ef29758 = Audiophile'ı bir haftadır kullanıyorsun
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Her birini Raporlarım bölümünden okuyabilirsin
+t-5487c590 = Her birini Raporlarım bölümünden okuyabilirsin
+
+# pt: nº {n}
+# tr: No. {n}
+t-f7b61be5 = No. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Bilgisayarından yalnızca bu, başka bir şey değil, çıkar. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+t-8b4ef3be = Bilgisayarından yalnızca bu, başka bir şey değil, çıkar. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+
+# pt: É um detalhe
+# tr: Bu bir ayrıntı
+t-f2edd7de = Bu bir ayrıntı
+
 # pt: Adicionar da biblioteca
 # tr: Kitaplıktan ekle
 t-c7515538 = Kitaplıktan ekle
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 } dışa aktar
 # pt: Faixas que casam com
 # tr: Şuna uyan parçalar
 t-b3271972 = Şuna uyan parçalar
-
-# pt: Fechar
-# tr: Kapat
-t-7a900460 = Kapat
 
 # pt: Importar playlist…
 # tr: Çalma listesi içe aktar…
@@ -9220,10 +9504,6 @@ t-c5070567 = Aramayı test et
 # pt: Testar a porta
 # tr: Bağlantı noktasını test et
 t-89342fb3 = Bağlantı noktasını test et
-
-# pt: Tirar da lista
-# tr: Listeden çıkar
-t-fef79ebd = Listeden çıkar
 
 # pt: Tirar da lista ao concluir
 # tr: Bitince listeden çıkar
@@ -10573,6 +10853,10 @@ t-b895928b = Ayarlar (Ctrl ,)
 # tr: Kapat (Ctrl W)
 t-b360458f = Kapat (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Geri bildirim: bir sorunu bildirmek veya öneride bulunmak
+t-92de8eee = Geri bildirim: bir sorunu bildirmek veya öneride bulunmak
+
 # pt: Você
 # tr: Sen
 t-24fc469e = Sen
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: dün
+t-6638dff2 = dün
 
 # pt: ouvindo A Love Supreme
 # tr: A Love Supreme dinliyor

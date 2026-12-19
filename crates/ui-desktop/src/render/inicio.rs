@@ -218,6 +218,11 @@ impl Casca {
             p,
         ));
         let mut n = 1;
+        if self.cartao_feedback() && !editando {
+            let c = self.cartao_opiniao(v, cx);
+            corpo = corpo.child(Self::entrar(c, n, p));
+            n += 1;
+        }
 
         let pr = self.prateleiras();
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;

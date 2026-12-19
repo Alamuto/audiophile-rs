@@ -1436,10 +1436,6 @@ t-e664c808 = Hunermend veke
 # tr: Tevlihevkirinê rake
 t-a4dd430a = Tevlihevkirinê rake
 
-# pt: Enviar
-# tr: Bişîne
-t-4302a4a0 = Bişîne
-
 # pt: Esta faixa não tem letra
 # tr: Ev stran şiir tune
 t-5a4f54bc = Ev stran şiir tune
@@ -1515,10 +1511,6 @@ t-3153308c = Bi Audiophile ya PC re, tu ji vir albûman dixwazî (ew digere, dad
 # pt: Discografia
 # tr: Dîskografî
 t-539b4ff1 = Dîskografî
-
-# pt: Em andamento
-# tr: Di pêvajoyê de
-t-a777dfd6 = Di pêvajoyê de
 
 # pt: Escolher fonte
 # tr: Çavkaniyê hilbijêre
@@ -2015,10 +2007,6 @@ t-10c3b516 = û { $v } din li ser PC
 # pt: hoje {h}
 # tr: îro {h}
 t-89e7e37f = îro { $h }
-
-# pt: ontem
-# tr: duh
-t-6638dff2 = duh
 
 # pt: visto {q}
 # tr: hat dîtin {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Stran
 # tr: Ji stêrk û “min hez kir” yedek bigire
 t-711fd66f = Ji stêrk û “min hez kir” yedek bigire
 
+# pt: Feedback
+# tr: Bersiv
+t-3055fe22 = Bersiv
+
 # pt: Filtrar
 # tr: Parzûn bike
 t-942015e5 = Parzûn bike
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
 # tr: “{titulo}” hat xwestin: boriya PC digere û dadixe
 t-017d1198 = “{ $titulo }” hat xwestin: boriya PC digere û dadixe
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Lêgerîn her zivirî û tiştek nedît
+t-24b7139d = Lêgerîn her zivirî û tiştek nedît
+
+# pt: Apareceu este erro: {erro}
+# tr: Ev çewtî derket: {erro}
+t-0d504612 = Ev çewtî derket: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Kod guherî: raporên pêş ve bi yên berê ve girêdayî nabin.
+t-b6089649 = Kod guherî: raporên pêş ve bi yên berê ve girêdayî nabin.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-nam, tenê heke tu bersiv dixwazî (bijarte)
+t-f99d3865 = E-nam, tenê heke tu bersiv dixwazî (bijarte)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Bi kêmanî hevokek binivîse da ku ez fam bikim.
+t-908cc097 = Bi kêmanî hevokek binivîse da ku ez fam bikim.
+
+# pt: Escreva do seu jeito
+# tr: Bi rêya xwe binivîse
+t-a980b525 = Bi rêya xwe binivîse
+
+# pt: Não deu para abrir a pasta
+# tr: Peldank nehat vekirin
+t-7cd22b2c = Peldank nehat vekirin
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Nehat şandin: di raporê de tiştekî kesanî maye ({o}). Têketinê derxe û dîsa biceribîne.
+t-68f1815a = Nehat şandin: di raporê de tiştekî kesanî maye ({ $o }). Têketinê derxe û dîsa biceribîne.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Cara dawî sepan bi xwe hat girtin. Ez rapora nenas dişînim, wek ku te xwestiye.
+t-6e60dd6b = Cara dawî sepan bi xwe hat girtin. Ez rapora nenas dişînim, wek ku te xwestiye.
+
+# pt: O que aconteceu?
+# tr: Çi qewimî?
+t-914daa67 = Çi qewimî?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Çi baş dixebite, û çi asteng e?
+t-b2aebd99 = Çi baş dixebite, û çi asteng e?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Ger tu ji Spotify an sepanek din tê, çi zêdetir kêm e?
+t-55bb6d97 = Ger tu ji Spotify an sepanek din tê, çi zêdetir kêm e?
+
+# pt: O que você esperava?
+# tr: Te çi hêvî dikir?
+t-8b657a3e = Te çi hêvî dikir?
+
+# pt: O que você estava fazendo?
+# tr: Wê demê çi dikirî?
+t-d81df834 = Wê demê çi dikirî?
+
+# pt: O que você queria fazer?
+# tr: Çi dixwastî bikî?
+t-09eb8878 = Çi dixwastî bikî?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Rapor hat redkirin. Wê di pelekê de tomar bike û bi awayê xwe bişîne.
+t-76ac0b02 = Rapor hat redkirin. Wê di pelekê de tomar bike û bi awayê xwe bişîne.
+
+# pt: Opcional
+# tr: Bijarte
+t-94b26e62 = Bijarte
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Lîsteya lêdanê bêyî hilberînên zindî guhdarî bike
+t-5119cc1e = Lîsteya lêdanê bêyî hilberînên zindî guhdarî bike
+
+# pt: Por que isso ajudaria?
+# tr: Ev çawa dibe alîkar?
+t-b8f0b1c3 = Ev çawa dibe alîkar?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Hat wergirtin, spas. Hejmara raporê ya te {n} e; tu dikarî pêşveçûna wê di Raporên te de bibînî.
+t-c8464b05 = Hat wergirtin, spas. Hejmara raporê ya te { $n } e; tu dikarî pêşveçûna wê di Raporên te de bibînî.
+
+# pt: Relato salvo
+# tr: Rapor hat tomarkirin
+t-3540c281 = Rapor hat tomarkirin
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Niha bersiv tune ye. Rapor tomar bû û dema ku dibe, bixweber wê tê şandin.
+t-3825c3cd = Niha bersiv tune ye. Rapor tomar bû û dema ku dibe, bixweber wê tê şandin.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Piştî têketinê: lêgerîna albûmekê
+t-15dadee7 = Piştî têketinê: lêgerîna albûmekê
+
 # pt: A SEGUIR
 # tr: PIŞTRE
 t-b2c11b9b = PIŞTRE
@@ -5041,6 +5125,10 @@ t-355a7a68 = Raweste (Valahî)
 # tr: Ya piştre (Ctrl →)
 t-646426fe = Ya piştre (Ctrl →)
 
+# pt: Relatar isso
+# tr: Vê yekê ragihîne
+t-47b317a0 = Vê yekê ragihîne
+
 # pt: Repetir (Ctrl R)
 # tr: Dubare (Ctrl R)
 t-7fa43e7c = Dubare (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Derbaz bike
 # tr: Niha derbaz bike
 t-8872148c = Niha derbaz bike
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Heke sepan ji nişka ve bê girtin, dikare raporeke nenas bi gavên heta çewtiyê ji min re bişîne. Bi xwerû girtî ye. Heke tu bikarî vekî, ew pir alîkariya min dike: piraniya pirsgirêkan qet nagihîjin min, ji ber ku dema kesî tune ku binivîse.
+t-46dff9c9 = Heke sepan ji nişka ve bê girtin, dikare raporeke nenas bi gavên heta çewtiyê ji min re bişîne. Bi xwerû girtî ye. Heke tu bikarî vekî, ew pir alîkariya min dike: piraniya pirsgirêkan qet nagihîjin min, ji ber ku dema kesî tune ku binivîse.
+
 # pt: TEMA
 # tr: THEME
 t-b2226d04 = THEME
@@ -5408,6 +5500,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema û rengê sereke. Dema stranek lê tê dan, reng ji bergê tê; ev dema berg reng tune be derbas dibe. Her tişt di Mîheng → Xuyang de ye.
 t-dd0422d1 = Tema û rengê sereke. Dema stranek lê tê dan, reng ji bergê tê; ev dema berg reng tune be derbas dibe. Her tişt di Mîheng → Xuyang de ye.
+
+# pt: Um pedido
+# tr: Daxwazek
+t-58ed8214 = Daxwazek
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Lêderek ji bo koleksiyona te: deng wekî di pelê de ye derdikeve, berg reng didin û tiştek bi muzîkê re ji bo baldariyê nakeve pêşbaziyê. Du gavên bilez.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } stran
 # tr: {esperando} li benda te ne
 t-bd94470e = { $esperando } li benda te ne
 
+# pt: Agora não
+# tr: Niha na
+t-800b43bc = Niha na
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Rasthatî. Ew dihêle ez bizanim ku du rapor ji heman cihî hatine, bêyî ku bizanim ji kê ne.
+t-3fde3640 = Rasthatî. Ew dihêle ez bizanim ku du rapor ji heman cihî hatine, bêyî ku bizanim ji kê ne.
+
+# pt: Código desta instalação: {c}
+# tr: Kodê vê sazkirinê: {c}
+t-b2418852 = Kodê vê sazkirinê: { $c }
+
+# pt: Dar opinião
+# tr: Ramana xwe bide
+t-5241eeea = Ramana xwe bide
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Ji 1 heta 5, sepan çiqas jê hez dikî?
+t-a5a8276f = Ji 1 heta 5, sepan çiqas jê hez dikî?
+
+# pt: Deixar os nomes das músicas
+# tr: Navên stranan bihêle
+t-a596bdd7 = Navên stranan bihêle
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Ez poşman im ji ber vê. Heke tu raporê bişînî, ez dikarim bibînim çi bû sedema çewtiyê û rast bikim. Ew nav, şîfre an muzîka te nagire nav xwe.
+t-4d72c944 = Ez poşman im ji ber vê. Heke tu raporê bişînî, ez dikarim bibînim çi bû sedema çewtiyê û rast bikim. Ew nav, şîfre an muzîka te nagire nav xwe.
+
+# pt: Dizer o que achou
+# tr: Bibêje çi difikirî
+t-1eae757f = Bibêje çi difikirî
+
+# pt: Em andamento
+# tr: Di pêvajoyê de
+t-a777dfd6 = Di pêvajoyê de
+
+# pt: Enviar
+# tr: Bişîne
+t-4302a4a0 = Bişîne
+
+# pt: Fechar
+# tr: Bigire
+t-7a900460 = Bigire
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Ev e tiştê ku ji komputera te derket.
+t-c7d86e67 = Ev e tiştê ku ji komputera te derket.
+
+# pt: Ideia
+# tr: Ramanek
+t-6089ee79 = Ramanek
+
+# pt: Impede de usar
+# tr: Bikaranînê asteng dike
+t-1d8bd59d = Bikaranînê asteng dike
+
+# pt: Incomoda
+# tr: Aciz dike
+t-07a59a37 = Aciz dike
+
+# pt: Mandar
+# tr: Bişîne
+t-78b4aae6 = Bişîne
+
+# pt: Mandar junto o registro anônimo
+# tr: Têketina nenas jî pêve bike
+t-fd8d1cb5 = Têketina nenas jî pêve bike
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Dema sepan dikeve, rapora nenas bixweber bişîne
+t-dc69a727 = Dema sepan dikeve, rapora nenas bixweber bişîne
+
+# pt: Meus envios
+# tr: Raporên te
+t-27cce2c9 = Raporên te
+
+# pt: Na fila: sai quando houver conexão
+# tr: Di rêzê de: dema girêdan hebe dê were şandin
+t-fdd6860a = Di rêzê de: dema girêdan hebe dê were şandin
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Di ekrana pêş de, berî şandinê hemû tiştê ku dê derkeve dixwînî.
+t-1040bfb9 = Di ekrana pêş de, berî şandinê hemû tiştê ku dê derkeve dixwînî.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile ji aliyê kesekî ve di wexta xwe ya vala de tê çêkirin. Ekîba ceribandinê tune, û nayê dîtin çi li ser komputera te diqewime: pirsgirêkek tenê dema kesek jê re dibêje tê zanîn. Her raporek, bi kêmasî jî, alîkariya min dike ku tiştan rast bikim û biryara gava din bidim. Spas ku tu li vir î.
+t-eb9127ed = Audiophile ji aliyê kesekî ve di wexta xwe ya vala de tê çêkirin. Ekîba ceribandinê tune, û nayê dîtin çi li ser komputera te diqewime: pirsgirêkek tenê dema kesek jê re dibêje tê zanîn. Her raporek, bi kêmasî jî, alîkariya min dike ku tiştan rast bikim û biryara gava din bidim. Spas ku tu li vir î.
+
+# pt: O app fechou sozinho
+# tr: Sepan bixweber girt
+t-24858e47 = Sepan bixweber girt
+
+# pt: O app fechou sozinho da última vez
+# tr: Demek berê sepan bixweber girt
+t-64604795 = Demek berê sepan bixweber girt
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Şandina rasterast hîn ne amade ye. Di pelekê de tomar bike û ji kesê ku sepan daye te bişîne. Kodên di navbera < > de ji bo nav, pel û navnîşanan in.
+t-894a8361 = Şandina rasterast hîn ne amade ye. Di pelekê de tomar bike û ji kesê ku sepan daye te bişîne. Kodên di navbera < > de ji bo nav, pel û navnîşanan in.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Çi baş dixebite, û çi asteng e? Du deqeyên ramana te ji her ceribandinê ku ez bi tenê bikim qîmettir in.
+t-41119c3c = Çi baş dixebite, û çi asteng e? Du deqeyên ramana te ji her ceribandinê ku ez bi tenê bikim qîmettir in.
+
+# pt: O que foi enviado
+# tr: Hat şandin
+t-26134449 = Hat şandin
+
+# pt: O que vai sair
+# tr: Çi dê bê şandin
+t-35086f9e = Çi dê bê şandin
+
+# pt: Opinião
+# tr: Raman
+t-e78a9b97 = Raman
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Gavên dawî di sepanê de, bêyî navê te, şîfreyên te, pelên te û tiştên ku te nivîsandine
+t-97b8f8d6 = Gavên dawî di sepanê de, bêyî navê te, şîfreyên te, pelên te û tiştên ku te nivîsandine
+
+# pt: Problema
+# tr: Pirsgirêk
+t-05f501a7 = Pirsgirêk
+
+# pt: Quanto atrapalha?
+# tr: Çiqas asteng dike?
+t-a5997b34 = Çiqas asteng dike?
+
+# pt: Recebido
+# tr: Hat wergirtin
+t-9cb40c30 = Hat wergirtin
+
+# pt: Recusado
+# tr: Hat redkirin
+t-d203d3f5 = Hat redkirin
+
+# pt: Relatar um problema
+# tr: Pirsgirêkekê ragihîne
+t-fddc0e6a = Pirsgirêkekê ragihîne
+
+# pt: Resolvido
+# tr: Çareser bû
+t-d047fc62 = Çareser bû
+
+# pt: Resolvido na versão {v}
+# tr: Di guhertoya {v} de çareser bû
+t-d7a01a66 = Di guhertoya { $v } de çareser bû
+
+# pt: Salvar em arquivo
+# tr: Di pelekê de tomar bike
+t-78f2733d = Di pelekê de tomar bike
+
+# pt: Sugerir uma ideia
+# tr: Ramanekê pêşniyar bike
+t-36bb9855 = Ramanekê pêşniyar bike
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Tenê dema pirsgirêk bi stranek an albûmek taybet ve girêdayî ye
+t-f1e1c351 = Tenê dema pirsgirêk bi stranek an albûmek taybet ve girêdayî ye
+
+# pt: Tirar da lista
+# tr: Ji lîsteyê derxe
+t-fef79ebd = Ji lîsteyê derxe
+
+# pt: Um instante…
+# tr: Demekê…
+t-d96830eb = Demekê…
+
+# pt: Ver o relatório
+# tr: Raporê nîşan bide
+t-03f2e24b = Raporê nîşan bide
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Hefteyek e Audiophile bikar tînî
+t-7ef29758 = Hefteyek e Audiophile bikar tînî
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Her yek di Raporên te de dikarî bixwînî
+t-5487c590 = Her yek di Raporên te de dikarî bixwînî
+
+# pt: nº {n}
+# tr: jimar {n}
+t-f7b61be5 = jimar { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Tenê ev, û ne tiştek din, ji komputera te derdikeve. Ew diçe qutiyeke taybet ku tenê pêşdebir dixwîne. Kodên di navbera < > de ji bo nav, pel û navnîşanan in.
+t-8b4ef3be = Tenê ev, û ne tiştek din, ji komputera te derdikeve. Ew diçe qutiyeke taybet ku tenê pêşdebir dixwîne. Kodên di navbera < > de ji bo nav, pel û navnîşanan in.
+
+# pt: É um detalhe
+# tr: Ew hûrguliyek e
+t-f2edd7de = Ew hûrguliyek e
+
 # pt: Adicionar da biblioteca
 # tr: Ji pirtûkxaneyê zêde bike
 t-c7515538 = Ji pirtûkxaneyê zêde bike
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 } derxe
 # pt: Faixas que casam com
 # tr: Stranên ku li gorî ne
 t-b3271972 = Stranên ku li gorî ne
-
-# pt: Fechar
-# tr: Bigire
-t-7a900460 = Bigire
 
 # pt: Importar playlist…
 # tr: Lîsteya lêdanê bîne…
@@ -9220,10 +9504,6 @@ t-c5070567 = Lêgerînê biceribîne
 # pt: Testar a porta
 # tr: Portê biceribîne
 t-89342fb3 = Portê biceribîne
-
-# pt: Tirar da lista
-# tr: Ji lîsteyê derxe
-t-fef79ebd = Ji lîsteyê derxe
 
 # pt: Tirar da lista ao concluir
 # tr: Dema qediya ji lîsteyê derxe
@@ -10573,6 +10853,10 @@ t-b895928b = Mîheng (Ctrl ,)
 # tr: Bigire (Ctrl W)
 t-b360458f = Bigire (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Bersiv: ragihandina pirsgirêkekê an pêşniyarek
+t-92de8eee = Bersiv: ragihandina pirsgirêkekê an pêşniyarek
+
 # pt: Você
 # tr: Tu
 t-24fc469e = Tu
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: duh
+t-6638dff2 = duh
 
 # pt: ouvindo A Love Supreme
 # tr: A Love Supreme guhdarî dike

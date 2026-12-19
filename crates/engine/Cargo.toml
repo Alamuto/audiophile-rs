@@ -39,6 +39,10 @@ dirs = "7"
 # R8.8: atualizações (mesmas versões já usadas no workspace)
 ureq = "3"
 sha2 = "0.10"
+# procurar os nomes conhecidos num relato antes de enviar (já vinha com o regex); MIT/Unlicense
+aho-corasick = "1"
+# identificador aleatório de cada relato (já vinha com o iroh); MIT/Apache-2.0
+getrandom = "0.4"
 # assinatura dos pacotes (a mesma crate que o iroh já traz); BSD-3-Clause
 ed25519-dalek = "3"
 # Ctrl+C no `audiophile converter` (cancela e limpa os parciais); MIT/Apache-2.0

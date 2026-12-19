@@ -1436,10 +1436,6 @@ t-e664c808 = Otevřít interpreta
 # tr: Zrušit náhodné pořadí
 t-a4dd430a = Zrušit náhodné pořadí
 
-# pt: Enviar
-# tr: Odeslat
-t-4302a4a0 = Odeslat
-
 # pt: Esta faixa não tem letra
 # tr: Tato skladba nemá text
 t-5a4f54bc = Tato skladba nemá text
@@ -1515,10 +1511,6 @@ t-3153308c = S Audiophile v PC odsud žádáte alba (vyhledá je, stáhne a zkon
 # pt: Discografia
 # tr: Diskografie
 t-539b4ff1 = Diskografie
-
-# pt: Em andamento
-# tr: Probíhá
-t-a777dfd6 = Probíhá
 
 # pt: Escolher fonte
 # tr: Vybrat zdroj
@@ -2015,10 +2007,6 @@ t-10c3b516 = a dalších { $v } v PC
 # pt: hoje {h}
 # tr: dnes {h}
 t-89e7e37f = dnes { $h }
-
-# pt: ontem
-# tr: včera
-t-6638dff2 = včera
 
 # pt: visto {q}
 # tr: zobrazeno {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Skladby
 # tr: Zálohovat hvězdičky a „oblíbené“
 t-711fd66f = Zálohovat hvězdičky a „oblíbené“
 
+# pt: Feedback
+# tr: Zpětná vazba
+t-3055fe22 = Zpětná vazba
+
 # pt: Filtrar
 # tr: Filtrovat
 t-942015e5 = Filtrovat
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Jde do wishlistu: pipeline to čas od času zkusí znovu
 # tr: „{titulo}“ požadováno: pipeline hledá a stahuje
 t-017d1198 = „{ $titulo }“ požadováno: pipeline hledá a stahuje
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Hledání se točilo dokola a nic nenašlo
+t-24b7139d = Hledání se točilo dokola a nic nenašlo
+
+# pt: Apareceu este erro: {erro}
+# tr: Objevila se tato chyba: {erro}
+t-0d504612 = Objevila se tato chyba: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Kód se změnil: další hlášení nebudou propojena s předchozími.
+t-b6089649 = Kód se změnil: další hlášení nebudou propojena s předchozími.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-mail, jen pokud chceš odpověď (nepovinné)
+t-f99d3865 = E-mail, jen pokud chceš odpověď (nepovinné)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Napiš alespoň jednu větu, aby bylo jasné, o co jde.
+t-908cc097 = Napiš alespoň jednu větu, aby bylo jasné, o co jde.
+
+# pt: Escreva do seu jeito
+# tr: Napiš to po svém
+t-a980b525 = Napiš to po svém
+
+# pt: Não deu para abrir a pasta
+# tr: Složku se nepodařilo otevřít
+t-7cd22b2c = Složku se nepodařilo otevřít
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Neodesláno: v hlášení zůstalo něco osobního ({o}). Odeber protokol a zkus to znovu.
+t-68f1815a = Neodesláno: v hlášení zůstalo něco osobního ({ $o }). Odeber protokol a zkus to znovu.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Aplikace se minule zavřela sama. Posílám anonymní hlášení podle tvého přání.
+t-6e60dd6b = Aplikace se minule zavřela sama. Posílám anonymní hlášení podle tvého přání.
+
+# pt: O que aconteceu?
+# tr: Co se stalo?
+t-914daa67 = Co se stalo?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Co funguje a co překáží?
+t-b2aebd99 = Co funguje a co překáží?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Co ti nejvíc chybí, když přicházíš ze Spotify nebo jiné aplikace?
+t-55bb6d97 = Co ti nejvíc chybí, když přicházíš ze Spotify nebo jiné aplikace?
+
+# pt: O que você esperava?
+# tr: Co se očekávalo?
+t-8b657a3e = Co se očekávalo?
+
+# pt: O que você estava fazendo?
+# tr: Co se tehdy dělo?
+t-d81df834 = Co se tehdy dělo?
+
+# pt: O que você queria fazer?
+# tr: Co bylo záměrem?
+t-09eb8878 = Co bylo záměrem?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Hlášení bylo odmítnuto. Ulož ho do souboru a pošli po svém.
+t-76ac0b02 = Hlášení bylo odmítnuto. Ulož ho do souboru a pošli po svém.
+
+# pt: Opcional
+# tr: Nepovinné
+t-94b26e62 = Nepovinné
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Poslouchat playlist bez živých skladeb
+t-5119cc1e = Poslouchat playlist bez živých skladeb
+
+# pt: Por que isso ajudaria?
+# tr: Proč by to pomohlo?
+t-b8f0b1c3 = Proč by to pomohlo?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Přijato, díky. Číslo tvého hlášení je {n}; průběh najdeš v sekci Moje hlášení.
+t-c8464b05 = Přijato, díky. Číslo tvého hlášení je { $n }; průběh najdeš v sekci Moje hlášení.
+
+# pt: Relato salvo
+# tr: Hlášení uloženo
+t-3540c281 = Hlášení uloženo
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Zatím žádná odpověď. Hlášení je uložené a odejde samo, jakmile to půjde.
+t-3825c3cd = Zatím žádná odpověď. Hlášení je uložené a odejde samo, jakmile to půjde.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Hned po přihlášení: hledání alba
+t-15dadee7 = Hned po přihlášení: hledání alba
+
 # pt: A SEGUIR
 # tr: NÁSLEDUJE
 t-b2c11b9b = NÁSLEDUJE
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pozastavit (mezerník)
 # tr: Další (Ctrl →)
 t-646426fe = Další (Ctrl →)
 
+# pt: Relatar isso
+# tr: Nahlásit toto
+t-47b317a0 = Nahlásit toto
+
 # pt: Repetir (Ctrl R)
 # tr: Opakovat (Ctrl R)
 t-7fa43e7c = Opakovat (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Přeskočit
 # tr: Zatím přeskočit
 t-8872148c = Zatím přeskočit
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Pokud aplikace spadne, může mi poslat anonymní hlášení s kroky až k chybě. Ve výchozím nastavení je vypnuté. Pokud ho můžeš zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas je popsat.
+t-46dff9c9 = Pokud aplikace spadne, může mi poslat anonymní hlášení s kroky až k chybě. Ve výchozím nastavení je vypnuté. Pokud ho můžeš zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas je popsat.
+
 # pt: TEMA
 # tr: MOTIV
 t-b2226d04 = MOTIV
@@ -5408,6 +5500,10 @@ t-b2226d04 = MOTIV
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
 t-dd0422d1 = Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
+
+# pt: Um pedido
+# tr: Žádost
+t-58ed8214 = Žádost
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Přehrávač pro vaši sbírku: zvuk zní tak, jak je v souboru, obaly dávají barvu a nic nesoupeří s hudbou o pozornost. Jsou to dva rychlé kroky.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } skladeb
 # tr: {esperando} čeká na vás
 t-bd94470e = { $esperando } čeká na vás
 
+# pt: Agora não
+# tr: Teď ne
+t-800b43bc = Teď ne
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Náhodné. Díky němu poznám, že dvě hlášení přišla ze stejného místa, aniž bych věděl, čí jsou.
+t-3fde3640 = Náhodné. Díky němu poznám, že dvě hlášení přišla ze stejného místa, aniž bych věděl, čí jsou.
+
+# pt: Código desta instalação: {c}
+# tr: Kód této instalace: {c}
+t-b2418852 = Kód této instalace: { $c }
+
+# pt: Dar opinião
+# tr: Vyjádřit názor
+t-5241eeea = Vyjádřit názor
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Od 1 do 5, jak moc se ti aplikace líbí?
+t-a5a8276f = Od 1 do 5, jak moc se ti aplikace líbí?
+
+# pt: Deixar os nomes das músicas
+# tr: Ponechat názvy skladeb
+t-a596bdd7 = Ponechat názvy skladeb
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Omlouvám se. Když hlášení pošleš, uvidím, co vedlo k chybě, a opravím ji. Neobsahuje tvé jméno, hesla ani tvou hudbu.
+t-4d72c944 = Omlouvám se. Když hlášení pošleš, uvidím, co vedlo k chybě, a opravím ji. Neobsahuje tvé jméno, hesla ani tvou hudbu.
+
+# pt: Dizer o que achou
+# tr: Napiš, co si myslíš
+t-1eae757f = Napiš, co si myslíš
+
+# pt: Em andamento
+# tr: Probíhá
+t-a777dfd6 = Probíhá
+
+# pt: Enviar
+# tr: Odeslat
+t-4302a4a0 = Odeslat
+
+# pt: Fechar
+# tr: Zavřít
+t-7a900460 = Zavřít
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Toto opustilo tvůj počítač.
+t-c7d86e67 = Toto opustilo tvůj počítač.
+
+# pt: Ideia
+# tr: Nápad
+t-6089ee79 = Nápad
+
+# pt: Impede de usar
+# tr: Brání v používání
+t-1d8bd59d = Brání v používání
+
+# pt: Incomoda
+# tr: Obtěžuje
+t-07a59a37 = Obtěžuje
+
+# pt: Mandar
+# tr: Odeslat
+t-78b4aae6 = Odeslat
+
+# pt: Mandar junto o registro anônimo
+# tr: Přiložit i anonymní záznam
+t-fd8d1cb5 = Přiložit i anonymní záznam
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Odesílat anonymní hlášení automaticky, když aplikace spadne
+t-dc69a727 = Odesílat anonymní hlášení automaticky, když aplikace spadne
+
+# pt: Meus envios
+# tr: Moje hlášení
+t-27cce2c9 = Moje hlášení
+
+# pt: Na fila: sai quando houver conexão
+# tr: Ve frontě: odejde, až bude připojení
+t-fdd6860a = Ve frontě: odejde, až bude připojení
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Na další obrazovce si přečteš vše, co se odešle, dřív než odešleš.
+t-1040bfb9 = Na další obrazovce si přečteš vše, co se odešle, dřív než odešleš.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile dělá jeden člověk ve volném čase. Nemám testovací tým a nevidím, co se děje na tvém počítači: o problému se dozvím, až mi to někdo řekne. Každé hlášení, i malé, mi pomáhá opravovat věci a vybírat, co dál. Díky, že jsi tu.
+t-eb9127ed = Audiophile dělá jeden člověk ve volném čase. Nemám testovací tým a nevidím, co se děje na tvém počítači: o problému se dozvím, až mi to někdo řekne. Každé hlášení, i malé, mi pomáhá opravovat věci a vybírat, co dál. Díky, že jsi tu.
+
+# pt: O app fechou sozinho
+# tr: Aplikace se zavřela sama
+t-24858e47 = Aplikace se zavřela sama
+
+# pt: O app fechou sozinho da última vez
+# tr: Aplikace se minule zavřela sama
+t-64604795 = Aplikace se minule zavřela sama
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Přímé odesílání zatím není k dispozici. Ulož to do souboru a pošli tomu, kdo ti aplikaci předal. Kódy mezi < > nahrazují názvy, soubory a adresy.
+t-894a8361 = Přímé odesílání zatím není k dispozici. Ulož to do souboru a pošli tomu, kdo ti aplikaci předal. Kódy mezi < > nahrazují názvy, soubory a adresy.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Co funguje a co překáží? Dvě minuty tvého názoru stojí víc než jakýkoli test, který zvládnu sám.
+t-41119c3c = Co funguje a co překáží? Dvě minuty tvého názoru stojí víc než jakýkoli test, který zvládnu sám.
+
+# pt: O que foi enviado
+# tr: Odesláno
+t-26134449 = Odesláno
+
+# pt: O que vai sair
+# tr: Co se odešle
+t-35086f9e = Co se odešle
+
+# pt: Opinião
+# tr: Názor
+t-e78a9b97 = Názor
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Poslední kroky v aplikaci, bez tvého jména, hesel, souborů a toho, co jsi psal
+t-97b8f8d6 = Poslední kroky v aplikaci, bez tvého jména, hesel, souborů a toho, co jsi psal
+
+# pt: Problema
+# tr: Problém
+t-05f501a7 = Problém
+
+# pt: Quanto atrapalha?
+# tr: Jak moc to překáží?
+t-a5997b34 = Jak moc to překáží?
+
+# pt: Recebido
+# tr: Přijato
+t-9cb40c30 = Přijato
+
+# pt: Recusado
+# tr: Odmítnuto
+t-d203d3f5 = Odmítnuto
+
+# pt: Relatar um problema
+# tr: Nahlásit problém
+t-fddc0e6a = Nahlásit problém
+
+# pt: Resolvido
+# tr: Vyřešeno
+t-d047fc62 = Vyřešeno
+
+# pt: Resolvido na versão {v}
+# tr: Vyřešeno ve verzi {v}
+t-d7a01a66 = Vyřešeno ve verzi { $v }
+
+# pt: Salvar em arquivo
+# tr: Uložit do souboru
+t-78f2733d = Uložit do souboru
+
+# pt: Sugerir uma ideia
+# tr: Navrhnout nápad
+t-36bb9855 = Navrhnout nápad
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Jen když se problém týká konkrétní skladby nebo alba
+t-f1e1c351 = Jen když se problém týká konkrétní skladby nebo alba
+
+# pt: Tirar da lista
+# tr: Odebrat ze seznamu
+t-fef79ebd = Odebrat ze seznamu
+
+# pt: Um instante…
+# tr: Chvilku…
+t-d96830eb = Chvilku…
+
+# pt: Ver o relatório
+# tr: Zobrazit hlášení
+t-03f2e24b = Zobrazit hlášení
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Audiophile používáš už týden
+t-7ef29758 = Audiophile používáš už týden
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Každé si můžeš přečíst v sekci Moje hlášení
+t-5487c590 = Každé si můžeš přečíst v sekci Moje hlášení
+
+# pt: nº {n}
+# tr: č. {n}
+t-f7b61be5 = č. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Pouze toto, nic víc, opouští tvůj počítač. Putuje do soukromé schránky, kterou čte jen vývojář. Kódy mezi < > nahrazují názvy, soubory a adresy.
+t-8b4ef3be = Pouze toto, nic víc, opouští tvůj počítač. Putuje do soukromé schránky, kterou čte jen vývojář. Kódy mezi < > nahrazují názvy, soubory a adresy.
+
+# pt: É um detalhe
+# tr: Je to detail
+t-f2edd7de = Je to detail
+
 # pt: Adicionar da biblioteca
 # tr: Přidat z knihovny
 t-c7515538 = Přidat z knihovny
@@ -8196,10 +8484,6 @@ t-fb75d413 = Exportovat { $a0 }
 # pt: Faixas que casam com
 # tr: Skladby, které odpovídají
 t-b3271972 = Skladby, které odpovídají
-
-# pt: Fechar
-# tr: Zavřít
-t-7a900460 = Zavřít
 
 # pt: Importar playlist…
 # tr: Importovat playlist…
@@ -9220,10 +9504,6 @@ t-c5070567 = Otestovat hledání
 # pt: Testar a porta
 # tr: Otestovat port
 t-89342fb3 = Otestovat port
-
-# pt: Tirar da lista
-# tr: Odebrat ze seznamu
-t-fef79ebd = Odebrat ze seznamu
 
 # pt: Tirar da lista ao concluir
 # tr: Po dokončení odebrat ze seznamu
@@ -10573,6 +10853,10 @@ t-b895928b = Nastavení (Ctrl ,)
 # tr: Zavřít (Ctrl W)
 t-b360458f = Zavřít (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Zpětná vazba: nahlásit problém nebo navrhnout nápad
+t-92de8eee = Zpětná vazba: nahlásit problém nebo navrhnout nápad
+
 # pt: Você
 # tr: Vy
 t-24fc469e = Vy
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: včera
+t-6638dff2 = včera
 
 # pt: ouvindo A Love Supreme
 # tr: poslouchá A Love Supreme

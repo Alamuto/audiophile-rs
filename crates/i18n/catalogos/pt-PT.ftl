@@ -1436,10 +1436,6 @@ t-e664c808 = Abrir o artista
 # tr: Desativar modo aleatório
 t-a4dd430a = Desativar modo aleatório
 
-# pt: Enviar
-# tr: Enviar
-t-4302a4a0 = Enviar
-
 # pt: Esta faixa não tem letra
 # tr: Esta faixa não tem letra
 t-5a4f54bc = Esta faixa não tem letra
@@ -1515,10 +1511,6 @@ t-3153308c = Com o Audiophile no PC, pode pedir álbuns a partir daqui (ele proc
 # pt: Discografia
 # tr: Discografia
 t-539b4ff1 = Discografia
-
-# pt: Em andamento
-# tr: Em curso
-t-a777dfd6 = Em curso
 
 # pt: Escolher fonte
 # tr: Escolher fonte
@@ -2015,10 +2007,6 @@ t-10c3b516 = e mais { $v } no PC
 # pt: hoje {h}
 # tr: hoje {h}
 t-89e7e37f = hoje { $h }
-
-# pt: ontem
-# tr: ontem
-t-6638dff2 = ontem
 
 # pt: visto {q}
 # tr: visto {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Faixas
 # tr: Fazer backup das estrelas e dos favoritos
 t-711fd66f = Fazer backup das estrelas e dos favoritos
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: Filtrar
 t-942015e5 = Filtrar
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Vai para a wishlist: a pipeline tenta de novo de vez em quando
 # tr: “{titulo}” pedido: a pipeline pesquisa e transfere
 t-017d1198 = “{ $titulo }” pedido: a pipeline pesquisa e transfere
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: A pesquisa ficou a girar e não trouxe nada
+t-24b7139d = A pesquisa ficou a girar e não trouxe nada
+
+# pt: Apareceu este erro: {erro}
+# tr: Apareceu este erro: {erro}
+t-0d504612 = Apareceu este erro: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Código alterado: os próximos relatórios não ficam ligados aos anteriores.
+t-b6089649 = Código alterado: os próximos relatórios não ficam ligados aos anteriores.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-mail, só se quiser resposta (opcional)
+t-f99d3865 = E-mail, só se quiser resposta (opcional)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Escreva pelo menos uma frase para eu perceber.
+t-908cc097 = Escreva pelo menos uma frase para eu perceber.
+
+# pt: Escreva do seu jeito
+# tr: Escreva à sua maneira
+t-a980b525 = Escreva à sua maneira
+
+# pt: Não deu para abrir a pasta
+# tr: Não foi possível abrir a pasta
+t-7cd22b2c = Não foi possível abrir a pasta
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Não enviei: ficou algo pessoal no relatório ({o}). Retire o registo e tente novamente.
+t-68f1815a = Não enviei: ficou algo pessoal no relatório ({ $o }). Retire o registo e tente novamente.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: A aplicação fechou-se sozinha da última vez. Estou a enviar o relatório anónimo, como pediu.
+t-6e60dd6b = A aplicação fechou-se sozinha da última vez. Estou a enviar o relatório anónimo, como pediu.
+
+# pt: O que aconteceu?
+# tr: O que aconteceu?
+t-914daa67 = O que aconteceu?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: O que está a funcionar e o que incomoda?
+t-b2aebd99 = O que está a funcionar e o que incomoda?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: O que mais falta, vindo do Spotify ou de outra aplicação?
+t-55bb6d97 = O que mais falta, vindo do Spotify ou de outra aplicação?
+
+# pt: O que você esperava?
+# tr: O que esperava?
+t-8b657a3e = O que esperava?
+
+# pt: O que você estava fazendo?
+# tr: O que estava a fazer?
+t-d81df834 = O que estava a fazer?
+
+# pt: O que você queria fazer?
+# tr: O que queria fazer?
+t-09eb8878 = O que queria fazer?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: O relatório foi recusado. Guarde-o num ficheiro e envie-o à sua maneira.
+t-76ac0b02 = O relatório foi recusado. Guarde-o num ficheiro e envie-o à sua maneira.
+
+# pt: Opcional
+# tr: Opcional
+t-94b26e62 = Opcional
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Ouvir uma lista de reprodução sem as faixas ao vivo
+t-5119cc1e = Ouvir uma lista de reprodução sem as faixas ao vivo
+
+# pt: Por que isso ajudaria?
+# tr: Porque é que isto ajudaria?
+t-b8f0b1c3 = Porque é que isto ajudaria?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Recebido, obrigado. O número do seu relatório é {n}; pode acompanhar o andamento em Os meus envios.
+t-c8464b05 = Recebido, obrigado. O número do seu relatório é { $n }; pode acompanhar o andamento em Os meus envios.
+
+# pt: Relato salvo
+# tr: Relatório guardado
+t-3540c281 = Relatório guardado
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Sem resposta de momento. O relatório ficou guardado e sai sozinho quando for possível.
+t-3825c3cd = Sem resposta de momento. O relatório ficou guardado e sai sozinho quando for possível.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Tinha acabado de iniciar sessão e procurei um álbum
+t-15dadee7 = Tinha acabado de iniciar sessão e procurei um álbum
+
 # pt: A SEGUIR
 # tr: A SEGUIR
 t-b2c11b9b = A SEGUIR
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pausar (Espaço)
 # tr: Seguinte (Ctrl →)
 t-646426fe = Seguinte (Ctrl →)
 
+# pt: Relatar isso
+# tr: Reportar isto
+t-47b317a0 = Reportar isto
+
 # pt: Repetir (Ctrl R)
 # tr: Repetir (Ctrl R)
 t-7fa43e7c = Repetir (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Saltar
 # tr: Saltar por agora
 t-8872148c = Saltar por agora
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Se a aplicação encravar, pode enviar-me um relatório anónimo com os passos até ao erro. Vem desligado. Se puder ligá-lo, ajuda-me muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo para escrever.
+t-46dff9c9 = Se a aplicação encravar, pode enviar-me um relatório anónimo com os passos até ao erro. Vem desligado. Se puder ligá-lo, ajuda-me muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo para escrever.
+
 # pt: TEMA
 # tr: TEMA
 t-b2226d04 = TEMA
@@ -5408,6 +5500,10 @@ t-b2226d04 = TEMA
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema e cor de destaque. Com uma música em reprodução, a cor vem da capa; esta aplica-se quando a capa não tem cor. Tudo fica em Definições → Aspeto.
 t-dd0422d1 = Tema e cor de destaque. Com uma música em reprodução, a cor vem da capa; esta aplica-se quando a capa não tem cor. Tudo fica em Definições → Aspeto.
+
+# pt: Um pedido
+# tr: Um pedido
+t-58ed8214 = Um pedido
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Um leitor para a sua coleção: o som sai tal como está no ficheiro, as capas dão a cor e nada compete com a música pela atenção. São dois passos rápidos.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } faixas
 # tr: {esperando} à sua espera
 t-bd94470e = { $esperando } à sua espera
 
+# pt: Agora não
+# tr: Agora não
+t-800b43bc = Agora não
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Aleatório. Serve para eu saber que dois relatórios vieram do mesmo sítio, sem saber de quem.
+t-3fde3640 = Aleatório. Serve para eu saber que dois relatórios vieram do mesmo sítio, sem saber de quem.
+
+# pt: Código desta instalação: {c}
+# tr: Código desta instalação: {c}
+t-b2418852 = Código desta instalação: { $c }
+
+# pt: Dar opinião
+# tr: Dar opinião
+t-5241eeea = Dar opinião
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: De 1 a 5, quanto gosta da aplicação?
+t-a5a8276f = De 1 a 5, quanto gosta da aplicação?
+
+# pt: Deixar os nomes das músicas
+# tr: Manter os nomes das músicas
+t-a596bdd7 = Manter os nomes das músicas
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Desculpe. Se enviar o relatório, consigo ver o que levou ao erro e corrigi-lo. Não inclui o seu nome, as suas palavras-passe nem as suas músicas.
+t-4d72c944 = Desculpe. Se enviar o relatório, consigo ver o que levou ao erro e corrigi-lo. Não inclui o seu nome, as suas palavras-passe nem as suas músicas.
+
+# pt: Dizer o que achou
+# tr: Diga o que achou
+t-1eae757f = Diga o que achou
+
+# pt: Em andamento
+# tr: Em curso
+t-a777dfd6 = Em curso
+
+# pt: Enviar
+# tr: Enviar
+t-4302a4a0 = Enviar
+
+# pt: Fechar
+# tr: Fechar
+t-7a900460 = Fechar
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Isto foi o que saiu do seu computador.
+t-c7d86e67 = Isto foi o que saiu do seu computador.
+
+# pt: Ideia
+# tr: Ideia
+t-6089ee79 = Ideia
+
+# pt: Impede de usar
+# tr: Impede de usar
+t-1d8bd59d = Impede de usar
+
+# pt: Incomoda
+# tr: Incomoda
+t-07a59a37 = Incomoda
+
+# pt: Mandar
+# tr: Enviar
+t-78b4aae6 = Enviar
+
+# pt: Mandar junto o registro anônimo
+# tr: Enviar também o registo anónimo
+t-fd8d1cb5 = Enviar também o registo anónimo
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Enviar sozinho o relatório anónimo quando a aplicação encravar
+t-dc69a727 = Enviar sozinho o relatório anónimo quando a aplicação encravar
+
+# pt: Meus envios
+# tr: Os meus envios
+t-27cce2c9 = Os meus envios
+
+# pt: Na fila: sai quando houver conexão
+# tr: Em fila: sai quando houver ligação
+t-fdd6860a = Em fila: sai quando houver ligação
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: No ecrã seguinte lê tudo o que vai sair, antes de enviar.
+t-1040bfb9 = No ecrã seguinte lê tudo o que vai sair, antes de enviar.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipa de testes e não vejo o que acontece no seu computador: só fico a saber de um problema quando alguém me conta. Cada relatório, mesmo pequeno, ajuda-me a corrigir e a escolher o que fazer a seguir. Obrigado por estar aqui.
+t-eb9127ed = O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipa de testes e não vejo o que acontece no seu computador: só fico a saber de um problema quando alguém me conta. Cada relatório, mesmo pequeno, ajuda-me a corrigir e a escolher o que fazer a seguir. Obrigado por estar aqui.
+
+# pt: O app fechou sozinho
+# tr: A aplicação fechou-se sozinha
+t-24858e47 = A aplicação fechou-se sozinha
+
+# pt: O app fechou sozinho da última vez
+# tr: A aplicação fechou-se sozinha da última vez
+t-64604795 = A aplicação fechou-se sozinha da última vez
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: O envio direto ainda não está disponível. Guarde num ficheiro e envie a quem lhe deu a aplicação. Os códigos entre < > estão no lugar de nomes, ficheiros e endereços.
+t-894a8361 = O envio direto ainda não está disponível. Guarde num ficheiro e envie a quem lhe deu a aplicação. Os códigos entre < > estão no lugar de nomes, ficheiros e endereços.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: O que está a funcionar e o que incomoda? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+t-41119c3c = O que está a funcionar e o que incomoda? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+
+# pt: O que foi enviado
+# tr: O que foi enviado
+t-26134449 = O que foi enviado
+
+# pt: O que vai sair
+# tr: O que vai sair
+t-35086f9e = O que vai sair
+
+# pt: Opinião
+# tr: Opinião
+t-e78a9b97 = Opinião
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: Os últimos passos na aplicação, sem o seu nome, as suas palavras-passe, os seus ficheiros nem o que escreveu
+t-97b8f8d6 = Os últimos passos na aplicação, sem o seu nome, as suas palavras-passe, os seus ficheiros nem o que escreveu
+
+# pt: Problema
+# tr: Problema
+t-05f501a7 = Problema
+
+# pt: Quanto atrapalha?
+# tr: Quanto incomoda?
+t-a5997b34 = Quanto incomoda?
+
+# pt: Recebido
+# tr: Recebido
+t-9cb40c30 = Recebido
+
+# pt: Recusado
+# tr: Recusado
+t-d203d3f5 = Recusado
+
+# pt: Relatar um problema
+# tr: Reportar um problema
+t-fddc0e6a = Reportar um problema
+
+# pt: Resolvido
+# tr: Resolvido
+t-d047fc62 = Resolvido
+
+# pt: Resolvido na versão {v}
+# tr: Resolvido na versão {v}
+t-d7a01a66 = Resolvido na versão { $v }
+
+# pt: Salvar em arquivo
+# tr: Guardar em ficheiro
+t-78f2733d = Guardar em ficheiro
+
+# pt: Sugerir uma ideia
+# tr: Sugerir uma ideia
+t-36bb9855 = Sugerir uma ideia
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Só quando o problema é com uma faixa ou um álbum específico
+t-f1e1c351 = Só quando o problema é com uma faixa ou um álbum específico
+
+# pt: Tirar da lista
+# tr: Remover da lista
+t-fef79ebd = Remover da lista
+
+# pt: Um instante…
+# tr: Um momento…
+t-d96830eb = Um momento…
+
+# pt: Ver o relatório
+# tr: Ver o relatório
+t-03f2e24b = Ver o relatório
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Usa o Audiophile há uma semana
+t-7ef29758 = Usa o Audiophile há uma semana
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Pode ler cada um em Os meus envios
+t-5487c590 = Pode ler cada um em Os meus envios
+
+# pt: nº {n}
+# tr: n.º {n}
+t-f7b61be5 = n.º { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Isto, e só isto, sai do seu computador. Vai para uma caixa privada que só o programador lê. Os códigos entre < > estão no lugar de nomes, ficheiros e endereços.
+t-8b4ef3be = Isto, e só isto, sai do seu computador. Vai para uma caixa privada que só o programador lê. Os códigos entre < > estão no lugar de nomes, ficheiros e endereços.
+
+# pt: É um detalhe
+# tr: É um pormenor
+t-f2edd7de = É um pormenor
+
 # pt: Adicionar da biblioteca
 # tr: Adicionar da biblioteca
 t-c7515538 = Adicionar da biblioteca
@@ -8196,10 +8484,6 @@ t-fb75d413 = Exportar { $a0 }
 # pt: Faixas que casam com
 # tr: Faixas que correspondem a
 t-b3271972 = Faixas que correspondem a
-
-# pt: Fechar
-# tr: Fechar
-t-7a900460 = Fechar
 
 # pt: Importar playlist…
 # tr: Importar playlist…
@@ -9220,10 +9504,6 @@ t-c5070567 = Testar a pesquisa
 # pt: Testar a porta
 # tr: Testar a porta
 t-89342fb3 = Testar a porta
-
-# pt: Tirar da lista
-# tr: Remover da lista
-t-fef79ebd = Remover da lista
 
 # pt: Tirar da lista ao concluir
 # tr: Remover da lista ao concluir
@@ -10573,6 +10853,10 @@ t-b895928b = Definições (Ctrl ,)
 # tr: Fechar (Ctrl W)
 t-b360458f = Fechar (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: reportar um problema ou sugerir
+t-92de8eee = Feedback: reportar um problema ou sugerir
+
 # pt: Você
 # tr: Perfil
 t-24fc469e = Perfil
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: ontem
+t-6638dff2 = ontem
 
 # pt: ouvindo A Love Supreme
 # tr: a ouvir A Love Supreme

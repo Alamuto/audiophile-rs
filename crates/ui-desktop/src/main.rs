@@ -41,6 +41,7 @@ mod cor;
 mod descobrir_ui;
 mod dormir_ui;
 mod esteira_ui;
+mod feedback_ui;
 mod fila_ui;
 mod historia_ui;
 mod ilhas;
@@ -164,6 +165,7 @@ fn main() {
     };
     // os logs do app em logs/ (a CLI liga os dela): sem isto o Diagnóstico ia sem o que o app fez.
     // A guarda vive até o fim do `main`; soltá-la descarrega o que falta.
+    let queda = engine::trilha::ligar(&motor.locais().logs());
     let _logs = {
         let c = motor.config();
         engine::logs::ligar(&motor.locais().logs(), c.filtro_de_log(), c.logs.dias, false).ok()
@@ -271,6 +273,7 @@ fn main() {
                     if estresse {
                         me.estresse = Some(0);
                     }
+                    me.feedback_iniciar(queda, cx);
                     window.focus(&me.foco, cx);
                     if let Some(q) = &filtro {
                         me.filtros.insert(me.tela, q.clone());
@@ -366,6 +369,8 @@ fn main() {
             }
             cx.activate(true);
         });
+    // saiu pelo caminho normal: um pânico numa linha à parte não conta como queda
+    engine::trilha::encerrar();
 }
 
 /// Roda um passo da migração no perfil, antes do motor abrir, e guarda o texto para a seção Migração.

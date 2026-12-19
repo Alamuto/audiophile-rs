@@ -21,6 +21,9 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
       - run: cargo test --workspace --exclude gpui-nowplaying
+      - name: Receptor de feedback
+        if: runner.os == 'Linux'
+        run: node --test tools/receptor-feedback/teste.mjs
   android:
     # o núcleo para o celular (arm64 e x86_64) com o NDK que já vem na imagem do GitHub
     runs-on: ubuntu-latest

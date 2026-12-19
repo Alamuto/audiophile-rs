@@ -1436,10 +1436,6 @@ t-e664c808 = De artiest openen
 # tr: Willekeurig uitzetten
 t-a4dd430a = Willekeurig uitzetten
 
-# pt: Enviar
-# tr: Versturen
-t-4302a4a0 = Versturen
-
 # pt: Esta faixa não tem letra
 # tr: Dit nummer heeft geen songtekst
 t-5a4f54bc = Dit nummer heeft geen songtekst
@@ -1515,10 +1511,6 @@ t-3153308c = Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoek
 # pt: Discografia
 # tr: Discografie
 t-539b4ff1 = Discografie
-
-# pt: Em andamento
-# tr: Bezig
-t-a777dfd6 = Bezig
 
 # pt: Escolher fonte
 # tr: Bron kiezen
@@ -2015,10 +2007,6 @@ t-10c3b516 = en nog { $v } op de pc
 # pt: hoje {h}
 # tr: vandaag {h}
 t-89e7e37f = vandaag { $h }
-
-# pt: ontem
-# tr: gisteren
-t-6638dff2 = gisteren
 
 # pt: visto {q}
 # tr: gezien {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Nummers
 # tr: Back-up maken van sterren en favorieten
 t-711fd66f = Back-up maken van sterren en favorieten
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: Filteren
 t-942015e5 = Filteren
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Gaat naar de verlanglijst: de pipeline probeert het af en toe opnie
 # tr: “{titulo}” aangevraagd: de pipeline zoekt en downloadt het
 t-017d1198 = “{ $titulo }” aangevraagd: de pipeline zoekt en downloadt het
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Het zoeken bleef draaien en vond niets
+t-24b7139d = Het zoeken bleef draaien en vond niets
+
+# pt: Apareceu este erro: {erro}
+# tr: Deze fout verscheen: {erro}
+t-0d504612 = Deze fout verscheen: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Code veranderd: je volgende meldingen worden niet meer aan de vorige gekoppeld.
+t-b6089649 = Code veranderd: je volgende meldingen worden niet meer aan de vorige gekoppeld.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-mail, alleen als je antwoord wilt (optioneel)
+t-f99d3865 = E-mail, alleen als je antwoord wilt (optioneel)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Schrijf minstens één zin zodat het duidelijk is.
+t-908cc097 = Schrijf minstens één zin zodat het duidelijk is.
+
+# pt: Escreva do seu jeito
+# tr: Schrijf het op jouw manier
+t-a980b525 = Schrijf het op jouw manier
+
+# pt: Não deu para abrir a pasta
+# tr: De map kon niet worden geopend
+t-7cd22b2c = De map kon niet worden geopend
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Niet verstuurd: er staat nog iets persoonlijks in het rapport ({o}). Laat het logboek weg en probeer het opnieuw.
+t-68f1815a = Niet verstuurd: er staat nog iets persoonlijks in het rapport ({ $o }). Laat het logboek weg en probeer het opnieuw.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: De app is vorige keer vanzelf gesloten. Ik stuur het anonieme rapport, zoals je vroeg.
+t-6e60dd6b = De app is vorige keer vanzelf gesloten. Ik stuur het anonieme rapport, zoals je vroeg.
+
+# pt: O que aconteceu?
+# tr: Wat is er gebeurd?
+t-914daa67 = Wat is er gebeurd?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Wat werkt goed en wat zit in de weg?
+t-b2aebd99 = Wat werkt goed en wat zit in de weg?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Wat mis je het meest als je van Spotify of een andere app komt?
+t-55bb6d97 = Wat mis je het meest als je van Spotify of een andere app komt?
+
+# pt: O que você esperava?
+# tr: Wat had je verwacht?
+t-8b657a3e = Wat had je verwacht?
+
+# pt: O que você estava fazendo?
+# tr: Wat deed je?
+t-d81df834 = Wat deed je?
+
+# pt: O que você queria fazer?
+# tr: Wat wilde je doen?
+t-09eb8878 = Wat wilde je doen?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Het rapport is geweigerd. Sla het op in een bestand en stuur het op jouw manier.
+t-76ac0b02 = Het rapport is geweigerd. Sla het op in een bestand en stuur het op jouw manier.
+
+# pt: Opcional
+# tr: Optioneel
+t-94b26e62 = Optioneel
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Een afspeellijst beluisteren zonder de livenummers
+t-5119cc1e = Een afspeellijst beluisteren zonder de livenummers
+
+# pt: Por que isso ajudaria?
+# tr: Waarom zou dit helpen?
+t-b8f0b1c3 = Waarom zou dit helpen?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Ontvangen, bedankt. Je meldingsnummer is {n}; de voortgang staat onder Mijn rapporten.
+t-c8464b05 = Ontvangen, bedankt. Je meldingsnummer is { $n }; de voortgang staat onder Mijn rapporten.
+
+# pt: Relato salvo
+# tr: Rapport opgeslagen
+t-3540c281 = Rapport opgeslagen
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Nu geen antwoord. Het rapport is opgeslagen en gaat vanzelf weg zodra dat kan.
+t-3825c3cd = Nu geen antwoord. Het rapport is opgeslagen en gaat vanzelf weg zodra dat kan.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Ik was net ingelogd en zocht naar een album
+t-15dadee7 = Ik was net ingelogd en zocht naar een album
+
 # pt: A SEGUIR
 # tr: HIERNA
 t-b2c11b9b = HIERNA
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pauzeren (Spatie)
 # tr: Volgende (Ctrl →)
 t-646426fe = Volgende (Ctrl →)
 
+# pt: Relatar isso
+# tr: Dit melden
+t-47b317a0 = Dit melden
+
 # pt: Repetir (Ctrl R)
 # tr: Herhalen (Ctrl R)
 t-7fa43e7c = Herhalen (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Overslaan
 # tr: Nu overslaan
 t-8872148c = Nu overslaan
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Als de app crasht, kan ze mij een anoniem rapport sturen met de stappen tot de fout. Dit staat standaard uit. Als je het aan kunt zetten, helpt dat me enorm: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om ze op te schrijven.
+t-46dff9c9 = Als de app crasht, kan ze mij een anoniem rapport sturen met de stappen tot de fout. Dit staat standaard uit. Als je het aan kunt zetten, helpt dat me enorm: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om ze op te schrijven.
+
 # pt: TEMA
 # tr: THEMA
 t-b2226d04 = THEMA
@@ -5408,6 +5500,10 @@ t-b2226d04 = THEMA
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
 t-dd0422d1 = Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
+
+# pt: Um pedido
+# tr: Een verzoek
+t-58ed8214 = Een verzoek
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Een speler voor je collectie: het geluid klinkt zoals in het bestand, de covers geven de kleur en niets streeft de muziek voorbij in aandacht. Twee snelle stappen.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } nummers
 # tr: {esperando} wachten op jou
 t-bd94470e = { $esperando } wachten op jou
 
+# pt: Agora não
+# tr: Niet nu
+t-800b43bc = Niet nu
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Willekeurig. Zo weet ik dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie.
+t-3fde3640 = Willekeurig. Zo weet ik dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie.
+
+# pt: Código desta instalação: {c}
+# tr: Code van deze installatie: {c}
+t-b2418852 = Code van deze installatie: { $c }
+
+# pt: Dar opinião
+# tr: Je mening geven
+t-5241eeea = Je mening geven
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Hoeveel vind je de app leuk, van 1 tot 5?
+t-a5a8276f = Hoeveel vind je de app leuk, van 1 tot 5?
+
+# pt: Deixar os nomes das músicas
+# tr: De nummernamen bewaren
+t-a596bdd7 = De nummernamen bewaren
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Het spijt me. Als je het rapport stuurt, kan ik zien wat tot de fout leidde en het oplossen. Het bevat geen naam, wachtwoorden of muziek van jou.
+t-4d72c944 = Het spijt me. Als je het rapport stuurt, kan ik zien wat tot de fout leidde en het oplossen. Het bevat geen naam, wachtwoorden of muziek van jou.
+
+# pt: Dizer o que achou
+# tr: Zeg wat je ervan vindt
+t-1eae757f = Zeg wat je ervan vindt
+
+# pt: Em andamento
+# tr: Bezig
+t-a777dfd6 = Bezig
+
+# pt: Enviar
+# tr: Versturen
+t-4302a4a0 = Versturen
+
+# pt: Fechar
+# tr: Sluiten
+t-7a900460 = Sluiten
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Dit is wat je computer heeft verlaten.
+t-c7d86e67 = Dit is wat je computer heeft verlaten.
+
+# pt: Ideia
+# tr: Idee
+t-6089ee79 = Idee
+
+# pt: Impede de usar
+# tr: Maakt het gebruik onmogelijk
+t-1d8bd59d = Maakt het gebruik onmogelijk
+
+# pt: Incomoda
+# tr: Irritant
+t-07a59a37 = Irritant
+
+# pt: Mandar
+# tr: Verstuur
+t-78b4aae6 = Verstuur
+
+# pt: Mandar junto o registro anônimo
+# tr: Het anonieme logbestand meesturen
+t-fd8d1cb5 = Het anonieme logbestand meesturen
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Het anonieme rapport automatisch sturen als de app crasht
+t-dc69a727 = Het anonieme rapport automatisch sturen als de app crasht
+
+# pt: Meus envios
+# tr: Mijn rapporten
+t-27cce2c9 = Mijn rapporten
+
+# pt: Na fila: sai quando houver conexão
+# tr: In de wachtrij: gaat weg zodra er verbinding is
+t-fdd6860a = In de wachtrij: gaat weg zodra er verbinding is
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: Op het volgende scherm lees je alles wat eruit gaat voordat je verstuurt.
+t-1040bfb9 = Op het volgende scherm lees je alles wat eruit gaat voordat je verstuurt.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik heb geen testteam en zie niet wat er op je computer gebeurt: ik hoor pas van een probleem als iemand het me vertelt. Elk rapport, ook een klein, helpt me dingen te repareren en te kiezen wat ik daarna doe. Bedankt dat je er bent.
+t-eb9127ed = Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik heb geen testteam en zie niet wat er op je computer gebeurt: ik hoor pas van een probleem als iemand het me vertelt. Elk rapport, ook een klein, helpt me dingen te repareren en te kiezen wat ik daarna doe. Bedankt dat je er bent.
+
+# pt: O app fechou sozinho
+# tr: De app is vanzelf gesloten
+t-24858e47 = De app is vanzelf gesloten
+
+# pt: O app fechou sozinho da última vez
+# tr: De app is vorige keer vanzelf gesloten
+t-64604795 = De app is vorige keer vanzelf gesloten
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Direct verzenden is nog niet beschikbaar. Sla het op in een bestand en stuur het naar wie je de app gaf. De codes tussen < > staan voor namen, bestanden en adressen.
+t-894a8361 = Direct verzenden is nog niet beschikbaar. Sla het op in een bestand en stuur het naar wie je de app gaf. De codes tussen < > staan voor namen, bestanden en adressen.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Wat werkt goed en wat zit in de weg? Twee minuten van je mening zijn meer waard dan elke test die ik alleen kan doen.
+t-41119c3c = Wat werkt goed en wat zit in de weg? Twee minuten van je mening zijn meer waard dan elke test die ik alleen kan doen.
+
+# pt: O que foi enviado
+# tr: Verstuurd
+t-26134449 = Verstuurd
+
+# pt: O que vai sair
+# tr: Wat eruit gaat
+t-35086f9e = Wat eruit gaat
+
+# pt: Opinião
+# tr: Mening
+t-e78a9b97 = Mening
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: De laatste stappen in de app, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt
+t-97b8f8d6 = De laatste stappen in de app, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt
+
+# pt: Problema
+# tr: Probleem
+t-05f501a7 = Probleem
+
+# pt: Quanto atrapalha?
+# tr: Hoe erg is het?
+t-a5997b34 = Hoe erg is het?
+
+# pt: Recebido
+# tr: Ontvangen
+t-9cb40c30 = Ontvangen
+
+# pt: Recusado
+# tr: Geweigerd
+t-d203d3f5 = Geweigerd
+
+# pt: Relatar um problema
+# tr: Een probleem melden
+t-fddc0e6a = Een probleem melden
+
+# pt: Resolvido
+# tr: Opgelost
+t-d047fc62 = Opgelost
+
+# pt: Resolvido na versão {v}
+# tr: Opgelost in versie {v}
+t-d7a01a66 = Opgelost in versie { $v }
+
+# pt: Salvar em arquivo
+# tr: Opslaan in bestand
+t-78f2733d = Opslaan in bestand
+
+# pt: Sugerir uma ideia
+# tr: Een idee voorstellen
+t-36bb9855 = Een idee voorstellen
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Alleen als het probleem met een specifiek nummer of album te maken heeft
+t-f1e1c351 = Alleen als het probleem met een specifiek nummer of album te maken heeft
+
+# pt: Tirar da lista
+# tr: Uit de lijst halen
+t-fef79ebd = Uit de lijst halen
+
+# pt: Um instante…
+# tr: Een moment…
+t-d96830eb = Een moment…
+
+# pt: Ver o relatório
+# tr: Het rapport bekijken
+t-03f2e24b = Het rapport bekijken
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Je gebruikt Audiophile al een week
+t-7ef29758 = Je gebruikt Audiophile al een week
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Je kunt elk rapport lezen onder Mijn rapporten
+t-5487c590 = Je kunt elk rapport lezen onder Mijn rapporten
+
+# pt: nº {n}
+# tr: nr. {n}
+t-f7b61be5 = nr. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Alleen dit, en niets meer, gaat van je computer af. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan voor namen, bestanden en adressen.
+t-8b4ef3be = Alleen dit, en niets meer, gaat van je computer af. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan voor namen, bestanden en adressen.
+
+# pt: É um detalhe
+# tr: Het is een detail
+t-f2edd7de = Het is een detail
+
 # pt: Adicionar da biblioteca
 # tr: Toevoegen uit bibliotheek
 t-c7515538 = Toevoegen uit bibliotheek
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 } exporteren
 # pt: Faixas que casam com
 # tr: Nummers die overeenkomen met
 t-b3271972 = Nummers die overeenkomen met
-
-# pt: Fechar
-# tr: Sluiten
-t-7a900460 = Sluiten
 
 # pt: Importar playlist…
 # tr: Afspeellijst importeren…
@@ -9220,10 +9504,6 @@ t-c5070567 = De zoekopdracht testen
 # pt: Testar a porta
 # tr: De poort testen
 t-89342fb3 = De poort testen
-
-# pt: Tirar da lista
-# tr: Uit de lijst halen
-t-fef79ebd = Uit de lijst halen
 
 # pt: Tirar da lista ao concluir
 # tr: Uit de lijst halen als het klaar is
@@ -10573,6 +10853,10 @@ t-b895928b = Instellingen (Ctrl ,)
 # tr: Sluiten (Ctrl W)
 t-b360458f = Sluiten (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: een probleem melden of iets voorstellen
+t-92de8eee = Feedback: een probleem melden of iets voorstellen
+
 # pt: Você
 # tr: Jij
 t-24fc469e = Jij
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: gisteren
+t-6638dff2 = gisteren
 
 # pt: ouvindo A Love Supreme
 # tr: luistert naar A Love Supreme

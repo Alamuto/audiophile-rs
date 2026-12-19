@@ -240,6 +240,34 @@ impl Banco {
 
     /// Nomes de artista da coleção (dos campos de artistas e de artistas do álbum), com quantas
     /// faixas têm cada um, do mais presente ao menos.
+    /// Títulos, álbuns e artistas da coleção e das playlists, sem repetir (para tirar de um relato).
+    pub fn nomes_de_musicas(&self) -> Res<Vec<String>> {
+        let mut v = std::collections::HashSet::new();
+        let mut st = self
+            .conn
+            .prepare("SELECT titulo, album, artistas, artistas_album FROM faixas")?;
+        let mut linhas = st.query([])?;
+        while let Some(r) = linhas.next()? {
+            v.insert(r.get::<_, String>(0)?);
+            v.insert(r.get::<_, String>(1)?);
+            for i in [2, 3] {
+                v.extend(r.get::<_, String>(i)?.split(';').map(|n| n.trim().to_owned()));
+            }
+        }
+        let mut st = self.conn.prepare("SELECT nome FROM playlists")?;
+        let mut linhas = st.query([])?;
+        while let Some(r) = linhas.next()? {
+            v.insert(r.get::<_, String>(0)?);
+        }
+        Ok(v.into_iter().filter(|n| !n.is_empty()).collect())
+    }
+
+    /// Pessoas da rede de quem a esteira já baixou.
+    pub fn nomes_de_pares(&self) -> Res<Vec<String>> {
+        let mut st = self.conn.prepare("SELECT usuario FROM reputacao_pares")?;
+        Ok(st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?)
+    }
+
     pub fn nomes_de_artistas(&self) -> Res<Vec<(String, u64)>> {
         let mut st = self.conn.prepare("SELECT artistas, artistas_album FROM faixas")?;
         let mut conta: std::collections::HashMap<String, u64> = std::collections::HashMap::new();

@@ -30,6 +30,7 @@ mod aparelhos;
 mod buscar;
 mod config;
 mod esteira;
+mod feedback;
 mod inicio;
 mod lateral;
 mod mini;
@@ -510,6 +511,7 @@ impl Casca {
             Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
+            Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
                 if self.detalhe.is_none() && tl != Tela::Pastas {
@@ -1659,7 +1661,31 @@ impl Casca {
         )
     }
 
-    fn aviso_vista(&self, v: &V) -> Option<AnyElement> {
+    fn aviso_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+        // um erro se relata dali mesmo, com o texto já no formulário
+        let relatar = self
+            .aviso
+            .as_ref()
+            .filter(|a| a.erro && self.tela != Tela::Feedback)
+            .map(|a| a.texto.clone())
+            .map(|e| {
+                let h = self.v("h_aviso_relatar", 0.0);
+                tipo(div(), t().tipo.caption)
+                    .id("aviso_relatar")
+                    .mt(px(6.0))
+                    .cursor_pointer()
+                    .font_weight(peso(600.0))
+                    .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
+                    .child(tr!("Relatar isso"))
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_aviso_relatar", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        let a = crate::feedback_ui::AcaoFeedback::Relatar(e.clone());
+                        me.executar(&Acao::Feedback(a), w, cx);
+                    }))
+            });
         let a = self.aviso.as_ref()?;
         let p = a.mola.pos.clamp(0.0, 1.0);
         if p <= 0.001 && a.mola.alvo == 0.0 {
@@ -1684,7 +1710,11 @@ impl Casca {
                 .gap(px(10.0))
                 .child(ico(if a.erro { "circle-alert" } else { "check" }, 18.0, hsla(cor_a)))
                 // min_w_0: sem ele o texto não quebra e vaza do aviso
-                .child(tipo(div().flex_1().min_w_0(), t().tipo.callout).child(a.texto.clone()))
+                .child(
+                    tipo(div().flex_1().min_w_0(), t().tipo.callout)
+                        .child(a.texto.clone())
+                        .children(relatar),
+                )
                 .into_any_element(),
         )
     }
@@ -2062,7 +2092,7 @@ impl Render for Casca {
         let lateral = com_lateral.then(|| self.lateral_biblioteca(&v, cx));
         let barra = self.barra(&v, largura, cx);
         let paleta = self.paleta_vista(&v, cx);
-        let aviso = self.aviso_vista(&v);
+        let aviso = self.aviso_vista(&v, cx);
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);

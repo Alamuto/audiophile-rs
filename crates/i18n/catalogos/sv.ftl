@@ -1436,10 +1436,6 @@ t-e664c808 = Öppna artisten
 # tr: Sluta blanda
 t-a4dd430a = Sluta blanda
 
-# pt: Enviar
-# tr: Skicka
-t-4302a4a0 = Skicka
-
 # pt: Esta faixa não tem letra
 # tr: Den här låten har ingen text
 t-5a4f54bc = Den här låten har ingen text
@@ -1515,10 +1511,6 @@ t-3153308c = Med Audiophile på din PC kan du be om album härifrån (den söker
 # pt: Discografia
 # tr: Diskografi
 t-539b4ff1 = Diskografi
-
-# pt: Em andamento
-# tr: Pågår
-t-a777dfd6 = Pågår
 
 # pt: Escolher fonte
 # tr: Välj källa
@@ -2015,10 +2007,6 @@ t-10c3b516 = och { $v } till på PC:n
 # pt: hoje {h}
 # tr: idag {h}
 t-89e7e37f = idag { $h }
-
-# pt: ontem
-# tr: igår
-t-6638dff2 = igår
 
 # pt: visto {q}
 # tr: sedd {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = Låtar
 # tr: Säkerhetskopiera betyg och älskade
 t-711fd66f = Säkerhetskopiera betyg och älskade
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: Filtrera
 t-942015e5 = Filtrera
@@ -4496,6 +4488,98 @@ t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
 # tr: ”{titulo}” begärd: pipelinen söker och hämtar
 t-017d1198 = ”{ $titulo }” begärd: pipelinen söker och hämtar
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: Sökningen snurrade runt och hittade ingenting
+t-24b7139d = Sökningen snurrade runt och hittade ingenting
+
+# pt: Apareceu este erro: {erro}
+# tr: Det här felet dök upp: {erro}
+t-0d504612 = Det här felet dök upp: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
+t-b6089649 = Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-post, bara om du vill ha svar (valfritt)
+t-f99d3865 = E-post, bara om du vill ha svar (valfritt)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Skriv minst en mening så att det blir tydligt.
+t-908cc097 = Skriv minst en mening så att det blir tydligt.
+
+# pt: Escreva do seu jeito
+# tr: Skriv på ditt sätt
+t-a980b525 = Skriv på ditt sätt
+
+# pt: Não deu para abrir a pasta
+# tr: Det gick inte att öppna mappen
+t-7cd22b2c = Det gick inte att öppna mappen
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: Jag skickade inte: något personligt finns kvar i rapporten ({o}). Ta bort loggen och försök igen.
+t-68f1815a = Jag skickade inte: något personligt finns kvar i rapporten ({ $o }). Ta bort loggen och försök igen.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
+t-6e60dd6b = Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
+
+# pt: O que aconteceu?
+# tr: Vad hände?
+t-914daa67 = Vad hände?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Vad fungerar, och vad stör?
+t-b2aebd99 = Vad fungerar, och vad stör?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Vad saknar du mest om du kommer från Spotify eller någon annan app?
+t-55bb6d97 = Vad saknar du mest om du kommer från Spotify eller någon annan app?
+
+# pt: O que você esperava?
+# tr: Vad förväntade du dig?
+t-8b657a3e = Vad förväntade du dig?
+
+# pt: O que você estava fazendo?
+# tr: Vad höll du på med?
+t-d81df834 = Vad höll du på med?
+
+# pt: O que você queria fazer?
+# tr: Vad ville du göra?
+t-09eb8878 = Vad ville du göra?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
+t-76ac0b02 = Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
+
+# pt: Opcional
+# tr: Valfritt
+t-94b26e62 = Valfritt
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Lyssna på en spellista utan livespåren
+t-5119cc1e = Lyssna på en spellista utan livespåren
+
+# pt: Por que isso ajudaria?
+# tr: Varför skulle det hjälpa?
+t-b8f0b1c3 = Varför skulle det hjälpa?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Mottaget, tack. Ditt rapportnummer är {n}; du kan följa läget under Mina rapporter.
+t-c8464b05 = Mottaget, tack. Ditt rapportnummer är { $n }; du kan följa läget under Mina rapporter.
+
+# pt: Relato salvo
+# tr: Rapporten sparad
+t-3540c281 = Rapporten sparad
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
+t-3825c3cd = Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Jag hade just loggat in och sökte efter ett album
+t-15dadee7 = Jag hade just loggat in och sökte efter ett album
+
 # pt: A SEGUIR
 # tr: NÄSTA
 t-b2c11b9b = NÄSTA
@@ -5041,6 +5125,10 @@ t-355a7a68 = Pausa (Mellanslag)
 # tr: Nästa (Ctrl →)
 t-646426fe = Nästa (Ctrl →)
 
+# pt: Relatar isso
+# tr: Rapportera detta
+t-47b317a0 = Rapportera detta
+
 # pt: Repetir (Ctrl R)
 # tr: Upprepa (Ctrl R)
 t-7fa43e7c = Upprepa (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = Hoppa över
 # tr: Hoppa över för nu
 t-8872148c = Hoppa över för nu
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Om appen kraschar kan den skicka en anonym rapport till mig med stegen fram till felet. Den är avstängd från början. Om du kan slå på den hjälper det mig mycket: de flesta problem når aldrig mig, eftersom ingen har tid att skriva ner dem.
+t-46dff9c9 = Om appen kraschar kan den skicka en anonym rapport till mig med stegen fram till felet. Den är avstängd från början. Om du kan slå på den hjälper det mig mycket: de flesta problem når aldrig mig, eftersom ingen har tid att skriva ner dem.
+
 # pt: TEMA
 # tr: THEME
 t-b2226d04 = THEME
@@ -5408,6 +5500,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 t-dd0422d1 = Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
+
+# pt: Um pedido
+# tr: En begäran
+t-58ed8214 = En begäran
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } låtar
 # tr: {esperando} väntar på dig
 t-bd94470e = { $esperando } väntar på dig
 
+# pt: Agora não
+# tr: Inte nu
+t-800b43bc = Inte nu
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: Slumpmässig. Den visar att två rapporter kom från samma ställe, utan att jag vet vem de är från.
+t-3fde3640 = Slumpmässig. Den visar att två rapporter kom från samma ställe, utan att jag vet vem de är från.
+
+# pt: Código desta instalação: {c}
+# tr: Kod för den här installationen: {c}
+t-b2418852 = Kod för den här installationen: { $c }
+
+# pt: Dar opinião
+# tr: Ge din åsikt
+t-5241eeea = Ge din åsikt
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: Hur mycket gillar du appen, från 1 till 5?
+t-a5a8276f = Hur mycket gillar du appen, från 1 till 5?
+
+# pt: Deixar os nomes das músicas
+# tr: Behåll låtnamnen
+t-a596bdd7 = Behåll låtnamnen
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: Förlåt för det. Om du skickar rapporten kan jag se vad som ledde till felet och åtgärda det. Den innehåller inte ditt namn, dina lösenord eller din musik.
+t-4d72c944 = Förlåt för det. Om du skickar rapporten kan jag se vad som ledde till felet och åtgärda det. Den innehåller inte ditt namn, dina lösenord eller din musik.
+
+# pt: Dizer o que achou
+# tr: Säg vad du tycker
+t-1eae757f = Säg vad du tycker
+
+# pt: Em andamento
+# tr: Pågår
+t-a777dfd6 = Pågår
+
+# pt: Enviar
+# tr: Skicka
+t-4302a4a0 = Skicka
+
+# pt: Fechar
+# tr: Stäng
+t-7a900460 = Stäng
+
+# pt: Foi isto que saiu do seu computador.
+# tr: Det här är vad som lämnade din dator.
+t-c7d86e67 = Det här är vad som lämnade din dator.
+
+# pt: Ideia
+# tr: Idé
+t-6089ee79 = Idé
+
+# pt: Impede de usar
+# tr: Hindrar användningen
+t-1d8bd59d = Hindrar användningen
+
+# pt: Incomoda
+# tr: Irriterar
+t-07a59a37 = Irriterar
+
+# pt: Mandar
+# tr: Skicka
+t-78b4aae6 = Skicka
+
+# pt: Mandar junto o registro anônimo
+# tr: Bifoga även den anonyma loggen
+t-fd8d1cb5 = Bifoga även den anonyma loggen
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: Skicka den anonyma rapporten automatiskt när appen kraschar
+t-dc69a727 = Skicka den anonyma rapporten automatiskt när appen kraschar
+
+# pt: Meus envios
+# tr: Mina rapporter
+t-27cce2c9 = Mina rapporter
+
+# pt: Na fila: sai quando houver conexão
+# tr: I kö: skickas när det finns en anslutning
+t-fdd6860a = I kö: skickas när det finns en anslutning
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: På nästa skärm ser du allt som ska skickas innan du skickar.
+t-1040bfb9 = På nästa skärm ser du allt som ska skickas innan du skickar.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile görs av en person på fritiden. Jag har inget testteam och ser inte vad som händer på din dator: jag får bara veta om ett problem när någon berättar. Varje rapport, även en liten, hjälper mig att laga saker och välja vad som kommer härnäst. Tack för att du är här.
+t-eb9127ed = Audiophile görs av en person på fritiden. Jag har inget testteam och ser inte vad som händer på din dator: jag får bara veta om ett problem när någon berättar. Varje rapport, även en liten, hjälper mig att laga saker och välja vad som kommer härnäst. Tack för att du är här.
+
+# pt: O app fechou sozinho
+# tr: Appen stängdes av sig själv
+t-24858e47 = Appen stängdes av sig själv
+
+# pt: O app fechou sozinho da última vez
+# tr: Appen stängdes av sig själv senast
+t-64604795 = Appen stängdes av sig själv senast
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Direkt skickning finns inte än. Spara den i en fil och skicka den till den som gav dig appen. Koderna mellan < > står i stället för namn, filer och adresser.
+t-894a8361 = Direkt skickning finns inte än. Spara den i en fil och skicka den till den som gav dig appen. Koderna mellan < > står i stället för namn, filer och adresser.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: Vad fungerar, och vad stör? Två minuter av din åsikt är värt mer än vilket test jag kan göra själv.
+t-41119c3c = Vad fungerar, och vad stör? Två minuter av din åsikt är värt mer än vilket test jag kan göra själv.
+
+# pt: O que foi enviado
+# tr: Skickat
+t-26134449 = Skickat
+
+# pt: O que vai sair
+# tr: Det som ska skickas
+t-35086f9e = Det som ska skickas
+
+# pt: Opinião
+# tr: Åsikt
+t-e78a9b97 = Åsikt
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: De sista stegen i appen, utan ditt namn, dina lösenord, dina filer eller det du skrev
+t-97b8f8d6 = De sista stegen i appen, utan ditt namn, dina lösenord, dina filer eller det du skrev
+
+# pt: Problema
+# tr: Problem
+t-05f501a7 = Problem
+
+# pt: Quanto atrapalha?
+# tr: Hur mycket stör det?
+t-a5997b34 = Hur mycket stör det?
+
+# pt: Recebido
+# tr: Mottaget
+t-9cb40c30 = Mottaget
+
+# pt: Recusado
+# tr: Avvisat
+t-d203d3f5 = Avvisat
+
+# pt: Relatar um problema
+# tr: Rapportera ett problem
+t-fddc0e6a = Rapportera ett problem
+
+# pt: Resolvido
+# tr: Löst
+t-d047fc62 = Löst
+
+# pt: Resolvido na versão {v}
+# tr: Löst i version {v}
+t-d7a01a66 = Löst i version { $v }
+
+# pt: Salvar em arquivo
+# tr: Spara till fil
+t-78f2733d = Spara till fil
+
+# pt: Sugerir uma ideia
+# tr: Föreslå en idé
+t-36bb9855 = Föreslå en idé
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: Bara när problemet gäller ett visst spår eller album
+t-f1e1c351 = Bara när problemet gäller ett visst spår eller album
+
+# pt: Tirar da lista
+# tr: Ta bort från listan
+t-fef79ebd = Ta bort från listan
+
+# pt: Um instante…
+# tr: Ett ögonblick…
+t-d96830eb = Ett ögonblick…
+
+# pt: Ver o relatório
+# tr: Visa rapporten
+t-03f2e24b = Visa rapporten
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Du har använt Audiophile i en vecka
+t-7ef29758 = Du har använt Audiophile i en vecka
+
+# pt: Você pode ler cada um em Meus envios
+# tr: Du kan läsa var och en under Mina rapporter
+t-5487c590 = Du kan läsa var och en under Mina rapporter
+
+# pt: nº {n}
+# tr: nr {n}
+t-f7b61be5 = nr { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Bara detta, och inget mer, lämnar din dator. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
+t-8b4ef3be = Bara detta, och inget mer, lämnar din dator. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
+
+# pt: É um detalhe
+# tr: Det är en detalj
+t-f2edd7de = Det är en detalj
+
 # pt: Adicionar da biblioteca
 # tr: Lägg till från biblioteket
 t-c7515538 = Lägg till från biblioteket
@@ -8196,10 +8484,6 @@ t-fb75d413 = Exportera { $a0 }
 # pt: Faixas que casam com
 # tr: Låtar som matchar
 t-b3271972 = Låtar som matchar
-
-# pt: Fechar
-# tr: Stäng
-t-7a900460 = Stäng
 
 # pt: Importar playlist…
 # tr: Importera spellista…
@@ -9220,10 +9504,6 @@ t-c5070567 = Testa sökningen
 # pt: Testar a porta
 # tr: Testa porten
 t-89342fb3 = Testa porten
-
-# pt: Tirar da lista
-# tr: Ta bort från listan
-t-fef79ebd = Ta bort från listan
 
 # pt: Tirar da lista ao concluir
 # tr: Ta bort från listan när den är klar
@@ -10573,6 +10853,10 @@ t-b895928b = Inställningar (Ctrl ,)
 # tr: Stäng (Ctrl W)
 t-b360458f = Stäng (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: rapportera ett problem eller föreslå något
+t-92de8eee = Feedback: rapportera ett problem eller föreslå något
+
 # pt: Você
 # tr: Du
 t-24fc469e = Du
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: igår
+t-6638dff2 = igår
 
 # pt: ouvindo A Love Supreme
 # tr: lyssnar på A Love Supreme

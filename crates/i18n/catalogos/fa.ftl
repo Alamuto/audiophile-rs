@@ -1436,10 +1436,6 @@ t-e664c808 = باز کردن هنرمند
 # tr: لغو پخش تصادفی
 t-a4dd430a = لغو پخش تصادفی
 
-# pt: Enviar
-# tr: ارسال
-t-4302a4a0 = ارسال
-
 # pt: Esta faixa não tem letra
 # tr: این آهنگ متن ترانه ندارد
 t-5a4f54bc = این آهنگ متن ترانه ندارد
@@ -1515,10 +1511,6 @@ t-3153308c = با Audiophile روی کامپیوتر، از همین‌جا آل
 # pt: Discografia
 # tr: دیسکوگرافی
 t-539b4ff1 = دیسکوگرافی
-
-# pt: Em andamento
-# tr: در حال انجام
-t-a777dfd6 = در حال انجام
 
 # pt: Escolher fonte
 # tr: انتخاب منبع
@@ -2015,10 +2007,6 @@ t-10c3b516 = و { $v } مورد دیگر روی کامپیوتر
 # pt: hoje {h}
 # tr: امروز {h}
 t-89e7e37f = امروز { $h }
-
-# pt: ontem
-# tr: دیروز
-t-6638dff2 = دیروز
 
 # pt: visto {q}
 # tr: دیده شده {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = آهنگ‌ها
 # tr: پشتیبان‌گیری از ستاره‌ها و علاقه‌مندی‌ها
 t-711fd66f = پشتیبان‌گیری از ستاره‌ها و علاقه‌مندی‌ها
 
+# pt: Feedback
+# tr: بازخورد
+t-3055fe22 = بازخورد
+
 # pt: Filtrar
 # tr: فیلتر
 t-942015e5 = فیلتر
@@ -4496,6 +4488,98 @@ t-f6679fc1 = به wishlist می‌رود: خط پردازش هر از گاهی �
 # tr: «{titulo}» درخواست شد: خط پردازش جستجو و دانلود می‌کند
 t-017d1198 = «{ $titulo }» درخواست شد: خط پردازش جستجو و دانلود می‌کند
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: جستجو چرخید و چیزی پیدا نکرد
+t-24b7139d = جستجو چرخید و چیزی پیدا نکرد
+
+# pt: Apareceu este erro: {erro}
+# tr: این خطا نمایش داده شد: {erro}
+t-0d504612 = این خطا نمایش داده شد: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: کد تغییر کرد: گزارش‌های بعدی به گزارش‌های قبلی وصل نمی‌شوند.
+t-b6089649 = کد تغییر کرد: گزارش‌های بعدی به گزارش‌های قبلی وصل نمی‌شوند.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: ایمیل، فقط اگر پاسخ می‌خواهید (اختیاری)
+t-f99d3865 = ایمیل، فقط اگر پاسخ می‌خواهید (اختیاری)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: حداقل یک جمله بنویسید تا منظورتان روشن باشد.
+t-908cc097 = حداقل یک جمله بنویسید تا منظورتان روشن باشد.
+
+# pt: Escreva do seu jeito
+# tr: به سبک خودتان بنویسید
+t-a980b525 = به سبک خودتان بنویسید
+
+# pt: Não deu para abrir a pasta
+# tr: پوشه باز نشد
+t-7cd22b2c = پوشه باز نشد
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: ارسال نشد: هنوز اطلاعات شخصی در گزارش مانده است ({o}). گزارش رویدادها را بردارید و دوباره امتحان کنید.
+t-68f1815a = ارسال نشد: هنوز اطلاعات شخصی در گزارش مانده است ({ $o }). گزارش رویدادها را بردارید و دوباره امتحان کنید.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: دفعهٔ قبل برنامه خودبه‌خود بسته شد. طبق درخواست شما، گزارش ناشناس را ارسال می‌کنم.
+t-6e60dd6b = دفعهٔ قبل برنامه خودبه‌خود بسته شد. طبق درخواست شما، گزارش ناشناس را ارسال می‌کنم.
+
+# pt: O que aconteceu?
+# tr: چه اتفاقی افتاد؟
+t-914daa67 = چه اتفاقی افتاد؟
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: چه چیزهایی خوب کار می‌کنند و چه چیزهایی مزاحم هستند؟
+t-b2aebd99 = چه چیزهایی خوب کار می‌کنند و چه چیزهایی مزاحم هستند؟
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: اگر از Spotify یا برنامهٔ دیگری می‌آیید، بیشتر چه چیزی را کم دارید؟
+t-55bb6d97 = اگر از Spotify یا برنامهٔ دیگری می‌آیید، بیشتر چه چیزی را کم دارید؟
+
+# pt: O que você esperava?
+# tr: انتظارتان چه بود؟
+t-8b657a3e = انتظارتان چه بود؟
+
+# pt: O que você estava fazendo?
+# tr: در آن لحظه چه کاری انجام می‌دادید؟
+t-d81df834 = در آن لحظه چه کاری انجام می‌دادید؟
+
+# pt: O que você queria fazer?
+# tr: می‌خواستید چه کاری انجام دهید؟
+t-09eb8878 = می‌خواستید چه کاری انجام دهید؟
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: گزارش پذیرفته نشد. آن را در یک فایل ذخیره کنید و به روش دلخواه خود بفرستید.
+t-76ac0b02 = گزارش پذیرفته نشد. آن را در یک فایل ذخیره کنید و به روش دلخواه خود بفرستید.
+
+# pt: Opcional
+# tr: اختیاری
+t-94b26e62 = اختیاری
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: شنیدن یک فهرست پخش بدون آهنگ‌های زنده
+t-5119cc1e = شنیدن یک فهرست پخش بدون آهنگ‌های زنده
+
+# pt: Por que isso ajudaria?
+# tr: این چه کمکی می‌کند؟
+t-b8f0b1c3 = این چه کمکی می‌کند؟
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: دریافت شد، سپاس. شمارهٔ گزارش شما {n} است؛ روند آن را در گزارش‌های من می‌توانید ببینید.
+t-c8464b05 = دریافت شد، سپاس. شمارهٔ گزارش شما { $n } است؛ روند آن را در گزارش‌های من می‌توانید ببینید.
+
+# pt: Relato salvo
+# tr: گزارش ذخیره شد
+t-3540c281 = گزارش ذخیره شد
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: فعلاً پاسخی نیست. گزارش ذخیره شده و وقتی امکانش باشد خودکار ارسال می‌شود.
+t-3825c3cd = فعلاً پاسخی نیست. گزارش ذخیره شده و وقتی امکانش باشد خودکار ارسال می‌شود.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: بلافاصله پس از ورود به حساب: جستجوی یک آلبوم
+t-15dadee7 = بلافاصله پس از ورود به حساب: جستجوی یک آلبوم
+
 # pt: A SEGUIR
 # tr: در ادامه
 t-b2c11b9b = در ادامه
@@ -5041,6 +5125,10 @@ t-355a7a68 = توقف (Space)
 # tr: بعدی (Ctrl →)
 t-646426fe = بعدی (Ctrl →)
 
+# pt: Relatar isso
+# tr: گزارش این مورد
+t-47b317a0 = گزارش این مورد
+
 # pt: Repetir (Ctrl R)
 # tr: تکرار (Ctrl R)
 t-7fa43e7c = تکرار (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = رد شدن
 # tr: فعلاً رد شو
 t-8872148c = فعلاً رد شو
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: اگر برنامه از کار بیفتد، می‌تواند گزارشی ناشناس با مراحل منتهی به خطا برای من بفرستد. به‌طور پیش‌فرض خاموش است. اگر بتوانید روشنش کنید خیلی کمک می‌کند: بیشتر مشکلات هرگز به دست من نمی‌رسند، چون کسی وقت نوشتنشان را ندارد.
+t-46dff9c9 = اگر برنامه از کار بیفتد، می‌تواند گزارشی ناشناس با مراحل منتهی به خطا برای من بفرستد. به‌طور پیش‌فرض خاموش است. اگر بتوانید روشنش کنید خیلی کمک می‌کند: بیشتر مشکلات هرگز به دست من نمی‌رسند، چون کسی وقت نوشتنشان را ندارد.
+
 # pt: TEMA
 # tr: پوسته
 t-b2226d04 = پوسته
@@ -5408,6 +5500,10 @@ t-b2226d04 = پوسته
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
 t-dd0422d1 = پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
+
+# pt: Um pedido
+# tr: یک درخواست
+t-58ed8214 = یک درخواست
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: پخش‌کننده‌ای برای مجموعه شما: صدا همان‌طور که در فایل است پخش می‌شود، کاورها رنگ می‌دهند و چیزی با موسیقی بر سر توجه رقابت نمی‌کند. دو مرحله سریع.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } آهنگ
 # tr: {esperando} در انتظار شما
 t-bd94470e = { $esperando } در انتظار شما
 
+# pt: Agora não
+# tr: الان نه
+t-800b43bc = الان نه
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: تصادفی. به من نشان می‌دهد که دو گزارش از یک جا آمده‌اند، بدون اینکه بدانم از چه کسی هستند.
+t-3fde3640 = تصادفی. به من نشان می‌دهد که دو گزارش از یک جا آمده‌اند، بدون اینکه بدانم از چه کسی هستند.
+
+# pt: Código desta instalação: {c}
+# tr: کد این نصب: {c}
+t-b2418852 = کد این نصب: { $c }
+
+# pt: Dar opinião
+# tr: نظر خود را بگویید
+t-5241eeea = نظر خود را بگویید
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: از ۱ تا ۵، چقدر از برنامه خوشتان می‌آید؟
+t-a5a8276f = از ۱ تا ۵، چقدر از برنامه خوشتان می‌آید؟
+
+# pt: Deixar os nomes das músicas
+# tr: نام آهنگ‌ها را نگه دار
+t-a596bdd7 = نام آهنگ‌ها را نگه دار
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: متأسفم. اگر گزارش را بفرستید، می‌توانم ببینم چه چیزی باعث خطا شده و آن را رفع کنم. گزارش شامل نام، رمز عبور یا موسیقی شما نیست.
+t-4d72c944 = متأسفم. اگر گزارش را بفرستید، می‌توانم ببینم چه چیزی باعث خطا شده و آن را رفع کنم. گزارش شامل نام، رمز عبور یا موسیقی شما نیست.
+
+# pt: Dizer o que achou
+# tr: بگویید چه فکر می‌کنید
+t-1eae757f = بگویید چه فکر می‌کنید
+
+# pt: Em andamento
+# tr: در حال انجام
+t-a777dfd6 = در حال انجام
+
+# pt: Enviar
+# tr: ارسال
+t-4302a4a0 = ارسال
+
+# pt: Fechar
+# tr: بستن
+t-7a900460 = بستن
+
+# pt: Foi isto que saiu do seu computador.
+# tr: این همان چیزی است که از رایانهٔ شما خارج شده است.
+t-c7d86e67 = این همان چیزی است که از رایانهٔ شما خارج شده است.
+
+# pt: Ideia
+# tr: ایده
+t-6089ee79 = ایده
+
+# pt: Impede de usar
+# tr: مانع استفاده می‌شود
+t-1d8bd59d = مانع استفاده می‌شود
+
+# pt: Incomoda
+# tr: آزاردهنده است
+t-07a59a37 = آزاردهنده است
+
+# pt: Mandar
+# tr: ارسال
+t-78b4aae6 = ارسال
+
+# pt: Mandar junto o registro anônimo
+# tr: گزارش رویدادهای ناشناس هم پیوست شود
+t-fd8d1cb5 = گزارش رویدادهای ناشناس هم پیوست شود
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: ارسال خودکار گزارش ناشناس وقتی برنامه از کار می‌افتد
+t-dc69a727 = ارسال خودکار گزارش ناشناس وقتی برنامه از کار می‌افتد
+
+# pt: Meus envios
+# tr: گزارش‌های من
+t-27cce2c9 = گزارش‌های من
+
+# pt: Na fila: sai quando houver conexão
+# tr: در صف: وقتی اتصال برقرار شود ارسال می‌شود
+t-fdd6860a = در صف: وقتی اتصال برقرار شود ارسال می‌شود
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: در صفحهٔ بعد، پیش از ارسال، همهٔ مواردی را که ارسال می‌شوند می‌بینید.
+t-1040bfb9 = در صفحهٔ بعد، پیش از ارسال، همهٔ مواردی را که ارسال می‌شوند می‌بینید.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile را یک نفر در اوقات فراغت خود می‌سازد. تیم آزمایش ندارم و نمی‌توانم ببینم روی رایانه چه می‌گذرد: مشکلی را فقط وقتی می‌فهمم که کسی به من بگوید. هر گزارش، حتی کوچک، به من کمک می‌کند چیزها را اصلاح کنم و تصمیم بگیرم قدم بعدی چیست. سپاس که اینجا هستید.
+t-eb9127ed = Audiophile را یک نفر در اوقات فراغت خود می‌سازد. تیم آزمایش ندارم و نمی‌توانم ببینم روی رایانه چه می‌گذرد: مشکلی را فقط وقتی می‌فهمم که کسی به من بگوید. هر گزارش، حتی کوچک، به من کمک می‌کند چیزها را اصلاح کنم و تصمیم بگیرم قدم بعدی چیست. سپاس که اینجا هستید.
+
+# pt: O app fechou sozinho
+# tr: برنامه خودبه‌خود بسته شد
+t-24858e47 = برنامه خودبه‌خود بسته شد
+
+# pt: O app fechou sozinho da última vez
+# tr: دفعهٔ قبل برنامه خودبه‌خود بسته شد
+t-64604795 = دفعهٔ قبل برنامه خودبه‌خود بسته شد
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: ارسال مستقیم هنوز در دسترس نیست. آن را در یک فایل ذخیره کنید و برای کسی که برنامه را به شما داده بفرستید. کدهای داخل < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+t-894a8361 = ارسال مستقیم هنوز در دسترس نیست. آن را در یک فایل ذخیره کنید و برای کسی که برنامه را به شما داده بفرستید. کدهای داخل < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: چه چیزهایی خوب کار می‌کنند و چه چیزهایی مزاحم هستند؟ دو دقیقه از نظر شما ارزشمندتر از هر آزمایشی است که من به تنهایی انجام دهم.
+t-41119c3c = چه چیزهایی خوب کار می‌کنند و چه چیزهایی مزاحم هستند؟ دو دقیقه از نظر شما ارزشمندتر از هر آزمایشی است که من به تنهایی انجام دهم.
+
+# pt: O que foi enviado
+# tr: ارسال‌شده
+t-26134449 = ارسال‌شده
+
+# pt: O que vai sair
+# tr: آنچه ارسال خواهد شد
+t-35086f9e = آنچه ارسال خواهد شد
+
+# pt: Opinião
+# tr: نظر
+t-e78a9b97 = نظر
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: آخرین مراحل در برنامه، بدون نام، رمز عبور، فایل‌ها و آنچه تایپ شده است
+t-97b8f8d6 = آخرین مراحل در برنامه، بدون نام، رمز عبور، فایل‌ها و آنچه تایپ شده است
+
+# pt: Problema
+# tr: مشکل
+t-05f501a7 = مشکل
+
+# pt: Quanto atrapalha?
+# tr: چقدر مزاحم است؟
+t-a5997b34 = چقدر مزاحم است؟
+
+# pt: Recebido
+# tr: دریافت شد
+t-9cb40c30 = دریافت شد
+
+# pt: Recusado
+# tr: رد شد
+t-d203d3f5 = رد شد
+
+# pt: Relatar um problema
+# tr: گزارش یک مشکل
+t-fddc0e6a = گزارش یک مشکل
+
+# pt: Resolvido
+# tr: حل شده
+t-d047fc62 = حل شده
+
+# pt: Resolvido na versão {v}
+# tr: در نسخهٔ {v} حل شد
+t-d7a01a66 = در نسخهٔ { $v } حل شد
+
+# pt: Salvar em arquivo
+# tr: ذخیره در فایل
+t-78f2733d = ذخیره در فایل
+
+# pt: Sugerir uma ideia
+# tr: ارائهٔ یک ایده
+t-36bb9855 = ارائهٔ یک ایده
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: فقط وقتی مشکل مربوط به یک آهنگ یا آلبوم خاص است
+t-f1e1c351 = فقط وقتی مشکل مربوط به یک آهنگ یا آلبوم خاص است
+
+# pt: Tirar da lista
+# tr: حذف از فهرست
+t-fef79ebd = حذف از فهرست
+
+# pt: Um instante…
+# tr: یک لحظه…
+t-d96830eb = یک لحظه…
+
+# pt: Ver o relatório
+# tr: دیدن گزارش
+t-03f2e24b = دیدن گزارش
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: یک هفته است که از Audiophile استفاده می‌کنید
+t-7ef29758 = یک هفته است که از Audiophile استفاده می‌کنید
+
+# pt: Você pode ler cada um em Meus envios
+# tr: هر کدام را می‌توانید در گزارش‌های من بخوانید
+t-5487c590 = هر کدام را می‌توانید در گزارش‌های من بخوانید
+
+# pt: nº {n}
+# tr: شمارهٔ {n}
+t-f7b61be5 = شمارهٔ { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: فقط همین، و نه چیز دیگری، از رایانهٔ شما خارج می‌شود. به صندوق خصوصی می‌رود که فقط توسعه‌دهنده می‌خواند. کدهای داخل < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+t-8b4ef3be = فقط همین، و نه چیز دیگری، از رایانهٔ شما خارج می‌شود. به صندوق خصوصی می‌رود که فقط توسعه‌دهنده می‌خواند. کدهای داخل < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+
+# pt: É um detalhe
+# tr: یک جزئیات کوچک است
+t-f2edd7de = یک جزئیات کوچک است
+
 # pt: Adicionar da biblioteca
 # tr: افزودن از کتابخانه
 t-c7515538 = افزودن از کتابخانه
@@ -8196,10 +8484,6 @@ t-fb75d413 = خروجی گرفتن از { $a0 }
 # pt: Faixas que casam com
 # tr: آهنگ‌هایی که مطابقت دارند با
 t-b3271972 = آهنگ‌هایی که مطابقت دارند با
-
-# pt: Fechar
-# tr: بستن
-t-7a900460 = بستن
 
 # pt: Importar playlist…
 # tr: وارد کردن لیست پخش…
@@ -9220,10 +9504,6 @@ t-c5070567 = آزمایش جست‌وجو
 # pt: Testar a porta
 # tr: آزمایش پورت
 t-89342fb3 = آزمایش پورت
-
-# pt: Tirar da lista
-# tr: حذف از فهرست
-t-fef79ebd = حذف از فهرست
 
 # pt: Tirar da lista ao concluir
 # tr: حذف از فهرست پس از اتمام
@@ -10573,6 +10853,10 @@ t-b895928b = تنظیمات (Ctrl ,)
 # tr: بستن (Ctrl W)
 t-b360458f = بستن (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: بازخورد: گزارش یک مشکل یا ارائهٔ پیشنهاد
+t-92de8eee = بازخورد: گزارش یک مشکل یا ارائهٔ پیشنهاد
+
 # pt: Você
 # tr: شما
 t-24fc469e = شما
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: دیروز
+t-6638dff2 = دیروز
 
 # pt: ouvindo A Love Supreme
 # tr: در حال گوش دادن به A Love Supreme

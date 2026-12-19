@@ -572,6 +572,10 @@ impl Casca {
             }
             return;
         }
+        if qual.starts_with("feedback") {
+            self.feedback_demo(qual, window, cx);
+            return;
+        }
         if qual.starts_with("soulseek") {
             match qual {
                 "soulseek_conta" => self.ir(Tela::Soulseek),
@@ -657,7 +661,7 @@ impl Casca {
                 }
             }
             // R2.7c: faixas com 4 selecionadas e o menu delas
-            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" => {
+            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" | "boas_vindas3" => {
                 let n = qual.as_bytes()[11] - b'0';
                 self.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
@@ -2492,6 +2496,8 @@ impl Casca {
             Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(v, cx)),
             Dialogo::Consertar(_) => (640.0, self.dialogo_consertar(v, altura, cx)),
             Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
+            Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
+            Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);

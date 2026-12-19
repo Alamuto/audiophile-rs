@@ -33,6 +33,18 @@ pub struct Config {
     pub rede: Rede,
     /// procurar versões novas do app (R8.8)
     pub atualizacoes: Atualizacoes,
+    /// relatos ao desenvolvedor
+    pub feedback: Feedback,
+}
+
+/// Relatos (aba Feedback).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Feedback {
+    /// Mandar sozinho o relatório anônimo quando o app cair. Desligado até a pessoa ligar.
+    pub automatico: bool,
+    /// O receptor. Vazio = o do projeto (`relato::RECEPTOR`).
+    pub endereco: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -638,6 +650,7 @@ impl Default for Config {
             esteira: Esteira::default(),
             rede: Rede::default(),
             atualizacoes: Atualizacoes::default(),
+            feedback: Feedback::default(),
         }
     }
 }

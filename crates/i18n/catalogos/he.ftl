@@ -1436,10 +1436,6 @@ t-e664c808 = פתיחת האמן
 # tr: ביטול ערבוב
 t-a4dd430a = ביטול ערבוב
 
-# pt: Enviar
-# tr: שליחה
-t-4302a4a0 = שליחה
-
 # pt: Esta faixa não tem letra
 # tr: לרצועה הזו אין מילים
 t-5a4f54bc = לרצועה הזו אין מילים
@@ -1515,10 +1511,6 @@ t-3153308c = עם Audiophile במחשב אפשר לבקש מכאן אלבומי�
 # pt: Discografia
 # tr: דיסקוגרפיה
 t-539b4ff1 = דיסקוגרפיה
-
-# pt: Em andamento
-# tr: בתהליך
-t-a777dfd6 = בתהליך
 
 # pt: Escolher fonte
 # tr: בחירת מקור
@@ -2015,10 +2007,6 @@ t-10c3b516 = ועוד { $v } במחשב
 # pt: hoje {h}
 # tr: היום {h}
 t-89e7e37f = היום { $h }
-
-# pt: ontem
-# tr: אתמול
-t-6638dff2 = אתמול
 
 # pt: visto {q}
 # tr: נראה {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = רצועות
 # tr: גיבוי הכוכבים וה"אהבתי"
 t-711fd66f = גיבוי הכוכבים וה"אהבתי"
 
+# pt: Feedback
+# tr: משוב
+t-3055fe22 = משוב
+
 # pt: Filtrar
 # tr: סינון
 t-942015e5 = סינון
@@ -4496,6 +4488,98 @@ t-f6679fc1 = עובר לרשימת המשאלות: פס הייצור מנסה ש
 # tr: “{titulo}” התבקש: פס הייצור מחפש ומוריד
 t-017d1198 = “{ $titulo }” התבקש: פס הייצור מחפש ומוריד
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: החיפוש הסתובב בלי סוף ולא מצא כלום
+t-24b7139d = החיפוש הסתובב בלי סוף ולא מצא כלום
+
+# pt: Apareceu este erro: {erro}
+# tr: הופיעה השגיאה הזאת: {erro}
+t-0d504612 = הופיעה השגיאה הזאת: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: הקוד השתנה: הדיווחים הבאים לא יקושרו לקודמים.
+t-b6089649 = הקוד השתנה: הדיווחים הבאים לא יקושרו לקודמים.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: אימייל, רק אם רוצים תשובה (אופציונלי)
+t-f99d3865 = אימייל, רק אם רוצים תשובה (אופציונלי)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: צריך לכתוב לפחות משפט אחד, כדי שאוכל להבין.
+t-908cc097 = צריך לכתוב לפחות משפט אחד, כדי שאוכל להבין.
+
+# pt: Escreva do seu jeito
+# tr: לכתוב בדרך שנוחה
+t-a980b525 = לכתוב בדרך שנוחה
+
+# pt: Não deu para abrir a pasta
+# tr: לא ניתן היה לפתוח את התיקייה
+t-7cd22b2c = לא ניתן היה לפתוח את התיקייה
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: לא נשלח: נשאר בדיווח משהו אישי ({o}). יש להסיר את היומן ולנסות שוב.
+t-68f1815a = לא נשלח: נשאר בדיווח משהו אישי ({ $o }). יש להסיר את היומן ולנסות שוב.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: בפעם הקודמת האפליקציה נסגרה מעצמה. הדיווח האנונימי נשלח, כפי שהתבקש.
+t-6e60dd6b = בפעם הקודמת האפליקציה נסגרה מעצמה. הדיווח האנונימי נשלח, כפי שהתבקש.
+
+# pt: O que aconteceu?
+# tr: מה קרה?
+t-914daa67 = מה קרה?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: מה עובד, ומה מפריע?
+t-b2aebd99 = מה עובד, ומה מפריע?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: מה חסר הכי הרבה, אם מגיעים מ-Spotify או מאפליקציה אחרת?
+t-55bb6d97 = מה חסר הכי הרבה, אם מגיעים מ-Spotify או מאפליקציה אחרת?
+
+# pt: O que você esperava?
+# tr: מה ציפו לו?
+t-8b657a3e = מה ציפו לו?
+
+# pt: O que você estava fazendo?
+# tr: מה עשו באותו רגע?
+t-d81df834 = מה עשו באותו רגע?
+
+# pt: O que você queria fazer?
+# tr: מה רצו לעשות?
+t-09eb8878 = מה רצו לעשות?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: הדיווח נדחה. יש לשמור אותו בקובץ ולשלוח בדרך שנוחה.
+t-76ac0b02 = הדיווח נדחה. יש לשמור אותו בקובץ ולשלוח בדרך שנוחה.
+
+# pt: Opcional
+# tr: אופציונלי
+t-94b26e62 = אופציונלי
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: להאזין לרשימת השמעה בלי הקטעים החיים
+t-5119cc1e = להאזין לרשימת השמעה בלי הקטעים החיים
+
+# pt: Por que isso ajudaria?
+# tr: למה זה יעזור?
+t-b8f0b1c3 = למה זה יעזור?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: התקבל, תודה. מספר הדיווח הוא {n}; אפשר לעקוב אחרי ההתקדמות תחת הדיווחים שלי.
+t-c8464b05 = התקבל, תודה. מספר הדיווח הוא { $n }; אפשר לעקוב אחרי ההתקדמות תחת הדיווחים שלי.
+
+# pt: Relato salvo
+# tr: הדיווח נשמר
+t-3540c281 = הדיווח נשמר
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: אין תשובה כרגע. הדיווח נשמר ויישלח מעצמו כשאפשר.
+t-3825c3cd = אין תשובה כרגע. הדיווח נשמר ויישלח מעצמו כשאפשר.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: מיד לאחר הכניסה לחשבון: חיפוש אלבום
+t-15dadee7 = מיד לאחר הכניסה לחשבון: חיפוש אלבום
+
 # pt: A SEGUIR
 # tr: הבא בתור
 t-b2c11b9b = הבא בתור
@@ -5041,6 +5125,10 @@ t-355a7a68 = השהיה (Space)
 # tr: הבאה (Ctrl →)
 t-646426fe = הבאה (Ctrl →)
 
+# pt: Relatar isso
+# tr: לדווח על זה
+t-47b317a0 = לדווח על זה
+
 # pt: Repetir (Ctrl R)
 # tr: חזרה (Ctrl R)
 t-7fa43e7c = חזרה (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = דילוג
 # tr: לדלג בינתיים
 t-8872148c = לדלג בינתיים
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: אם האפליקציה קורסת, היא יכולה לשלוח אליי דיווח אנונימי עם השלבים עד השגיאה. זה כבוי כברירת מחדל. אם אפשר להפעיל את זה, זה עוזר לי מאוד: רוב הבעיות לא מגיעות אליי אף פעם, כי לאף אחד אין זמן לכתוב.
+t-46dff9c9 = אם האפליקציה קורסת, היא יכולה לשלוח אליי דיווח אנונימי עם השלבים עד השגיאה. זה כבוי כברירת מחדל. אם אפשר להפעיל את זה, זה עוזר לי מאוד: רוב הבעיות לא מגיעות אליי אף פעם, כי לאף אחד אין זמן לכתוב.
+
 # pt: TEMA
 # tr: ערכת נושא
 t-b2226d04 = ערכת נושא
@@ -5408,6 +5500,10 @@ t-b2226d04 = ערכת נושא
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
 t-dd0422d1 = ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
+
+# pt: Um pedido
+# tr: בקשה
+t-58ed8214 = בקשה
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: נגן לאוסף שלכם: הצליל יוצא בדיוק כמו בקובץ, העטיפות נותנות את הצבע ושום דבר לא מתחרה במוזיקה על תשומת הלב. שני שלבים קצרים.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } רצועות
 # tr: {esperando} ממתינים לכם
 t-bd94470e = { $esperando } ממתינים לכם
 
+# pt: Agora não
+# tr: לא עכשיו
+t-800b43bc = לא עכשיו
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: אקראי. זה מאפשר לדעת ששני דיווחים הגיעו מאותו מקום, בלי לדעת ממי הם.
+t-3fde3640 = אקראי. זה מאפשר לדעת ששני דיווחים הגיעו מאותו מקום, בלי לדעת ממי הם.
+
+# pt: Código desta instalação: {c}
+# tr: קוד ההתקנה הזו: {c}
+t-b2418852 = קוד ההתקנה הזו: { $c }
+
+# pt: Dar opinião
+# tr: לומר דעה
+t-5241eeea = לומר דעה
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: בין 1 ל-5, כמה האפליקציה מוצאת חן בעיני?
+t-a5a8276f = בין 1 ל-5, כמה האפליקציה מוצאת חן בעיני?
+
+# pt: Deixar os nomes das músicas
+# tr: לשמור על שמות השירים
+t-a596bdd7 = לשמור על שמות השירים
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: סליחה על כך. אם הדיווח יישלח אליי, אוכל לראות מה הוביל לשגיאה ולתקן אותה. הוא לא כולל את השם שלך, את הסיסמאות או את המוזיקה שלך.
+t-4d72c944 = סליחה על כך. אם הדיווח יישלח אליי, אוכל לראות מה הוביל לשגיאה ולתקן אותה. הוא לא כולל את השם שלך, את הסיסמאות או את המוזיקה שלך.
+
+# pt: Dizer o que achou
+# tr: לספר מה דעתך
+t-1eae757f = לספר מה דעתך
+
+# pt: Em andamento
+# tr: בתהליך
+t-a777dfd6 = בתהליך
+
+# pt: Enviar
+# tr: שליחה
+t-4302a4a0 = שליחה
+
+# pt: Fechar
+# tr: סגירה
+t-7a900460 = סגירה
+
+# pt: Foi isto que saiu do seu computador.
+# tr: זה מה שיצא מהמחשב.
+t-c7d86e67 = זה מה שיצא מהמחשב.
+
+# pt: Ideia
+# tr: רעיון
+t-6089ee79 = רעיון
+
+# pt: Impede de usar
+# tr: מונע שימוש
+t-1d8bd59d = מונע שימוש
+
+# pt: Incomoda
+# tr: מעצבן
+t-07a59a37 = מעצבן
+
+# pt: Mandar
+# tr: שליחה
+t-78b4aae6 = שליחה
+
+# pt: Mandar junto o registro anônimo
+# tr: לצרף גם את היומן האנונימי
+t-fd8d1cb5 = לצרף גם את היומן האנונימי
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: לשלוח את הדיווח האנונימי אוטומטית כשהאפליקציה קורסת
+t-dc69a727 = לשלוח את הדיווח האנונימי אוטומטית כשהאפליקציה קורסת
+
+# pt: Meus envios
+# tr: הדיווחים שלי
+t-27cce2c9 = הדיווחים שלי
+
+# pt: Na fila: sai quando houver conexão
+# tr: בתור: יישלח כשיהיה חיבור
+t-fdd6860a = בתור: יישלח כשיהיה חיבור
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: במסך הבא רואים את כל מה שייצא לפני השליחה.
+t-1040bfb9 = במסך הבא רואים את כל מה שייצא לפני השליחה.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: את Audiophile בונה אדם אחד, בזמנו הפנוי. אין לי צוות בדיקות ואני לא רואה מה קורה במחשב שלך: בעיה מגיעה אליי רק כשמישהו מספר לי עליה. כל דיווח, גם קטן, עוזר לי לתקן ולבחור מה לעשות הלאה. תודה על היותך כאן.
+t-eb9127ed = את Audiophile בונה אדם אחד, בזמנו הפנוי. אין לי צוות בדיקות ואני לא רואה מה קורה במחשב שלך: בעיה מגיעה אליי רק כשמישהו מספר לי עליה. כל דיווח, גם קטן, עוזר לי לתקן ולבחור מה לעשות הלאה. תודה על היותך כאן.
+
+# pt: O app fechou sozinho
+# tr: האפליקציה נסגרה מעצמה
+t-24858e47 = האפליקציה נסגרה מעצמה
+
+# pt: O app fechou sozinho da última vez
+# tr: בפעם הקודמת האפליקציה נסגרה מעצמה
+t-64604795 = בפעם הקודמת האפליקציה נסגרה מעצמה
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: שליחה ישירה עדיין לא זמינה. לשמור בקובץ ולשלוח למי שנתן את האפליקציה. הקודים בין < > מחליפים שמות, קבצים וכתובות.
+t-894a8361 = שליחה ישירה עדיין לא זמינה. לשמור בקובץ ולשלוח למי שנתן את האפליקציה. הקודים בין < > מחליפים שמות, קבצים וכתובות.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: מה עובד, ומה מפריע? שתי דקות של הדעה שלך שוות יותר מכל בדיקה שאוכל לעשות לבד.
+t-41119c3c = מה עובד, ומה מפריע? שתי דקות של הדעה שלך שוות יותר מכל בדיקה שאוכל לעשות לבד.
+
+# pt: O que foi enviado
+# tr: נשלח
+t-26134449 = נשלח
+
+# pt: O que vai sair
+# tr: מה ייצא
+t-35086f9e = מה ייצא
+
+# pt: Opinião
+# tr: דעה
+t-e78a9b97 = דעה
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: השלבים האחרונים באפליקציה, בלי השם שלך, הסיסמאות, הקבצים או מה שהוקלד
+t-97b8f8d6 = השלבים האחרונים באפליקציה, בלי השם שלך, הסיסמאות, הקבצים או מה שהוקלד
+
+# pt: Problema
+# tr: בעיה
+t-05f501a7 = בעיה
+
+# pt: Quanto atrapalha?
+# tr: כמה זה מפריע?
+t-a5997b34 = כמה זה מפריע?
+
+# pt: Recebido
+# tr: התקבל
+t-9cb40c30 = התקבל
+
+# pt: Recusado
+# tr: נדחה
+t-d203d3f5 = נדחה
+
+# pt: Relatar um problema
+# tr: דיווח על בעיה
+t-fddc0e6a = דיווח על בעיה
+
+# pt: Resolvido
+# tr: נפתר
+t-d047fc62 = נפתר
+
+# pt: Resolvido na versão {v}
+# tr: נפתר בגרסה {v}
+t-d7a01a66 = נפתר בגרסה { $v }
+
+# pt: Salvar em arquivo
+# tr: שמירה לקובץ
+t-78f2733d = שמירה לקובץ
+
+# pt: Sugerir uma ideia
+# tr: להציע רעיון
+t-36bb9855 = להציע רעיון
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: רק כשהבעיה קשורה לשיר או לאלבום מסוים
+t-f1e1c351 = רק כשהבעיה קשורה לשיר או לאלבום מסוים
+
+# pt: Tirar da lista
+# tr: הסרה מהרשימה
+t-fef79ebd = הסרה מהרשימה
+
+# pt: Um instante…
+# tr: רגע…
+t-d96830eb = רגע…
+
+# pt: Ver o relatório
+# tr: הצגת הדיווח
+t-03f2e24b = הצגת הדיווח
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: משתמשים ב-Audiophile כבר שבוע
+t-7ef29758 = משתמשים ב-Audiophile כבר שבוע
+
+# pt: Você pode ler cada um em Meus envios
+# tr: אפשר לקרוא כל אחד תחת הדיווחים שלי
+t-5487c590 = אפשר לקרוא כל אחד תחת הדיווחים שלי
+
+# pt: nº {n}
+# tr: מס׳ {n}
+t-f7b61be5 = מס׳ { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: רק זה, ולא שום דבר נוסף, יוצא מהמחשב. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > מחליפים שמות, קבצים וכתובות.
+t-8b4ef3be = רק זה, ולא שום דבר נוסף, יוצא מהמחשב. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > מחליפים שמות, קבצים וכתובות.
+
+# pt: É um detalhe
+# tr: זה פרט קטן
+t-f2edd7de = זה פרט קטן
+
 # pt: Adicionar da biblioteca
 # tr: הוספה מהספרייה
 t-c7515538 = הוספה מהספרייה
@@ -8196,10 +8484,6 @@ t-fb75d413 = ייצוא { $a0 }
 # pt: Faixas que casam com
 # tr: רצועות שתואמות
 t-b3271972 = רצועות שתואמות
-
-# pt: Fechar
-# tr: סגירה
-t-7a900460 = סגירה
 
 # pt: Importar playlist…
 # tr: ייבוא פלייליסט…
@@ -9220,10 +9504,6 @@ t-c5070567 = בדיקת חיפוש
 # pt: Testar a porta
 # tr: בדיקת פורט
 t-89342fb3 = בדיקת פורט
-
-# pt: Tirar da lista
-# tr: הסרה מהרשימה
-t-fef79ebd = הסרה מהרשימה
 
 # pt: Tirar da lista ao concluir
 # tr: הסרה מהרשימה בסיום
@@ -10573,6 +10853,10 @@ t-b895928b = הגדרות (Ctrl ,)
 # tr: סגירה (Ctrl W)
 t-b360458f = סגירה (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: משוב: דיווח על בעיה או הצעה
+t-92de8eee = משוב: דיווח על בעיה או הצעה
+
 # pt: Você
 # tr: את/ה
 t-24fc469e = את/ה
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: מודאל ג׳אז
 t-15a36eb3 = מודאל ג׳אז
+
+# pt: ontem
+# tr: אתמול
+t-6638dff2 = אתמול
 
 # pt: ouvindo A Love Supreme
 # tr: מאזין ל-A Love Supreme

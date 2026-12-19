@@ -47,13 +47,14 @@ pub enum Tela {
     Tocando,
     Esteira,
     Aparelhos,
+    Feedback,
     Config,
 }
 
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 15] = [
+    pub const TODAS: [Tela; 16] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -68,6 +69,7 @@ impl Tela {
         Tela::Tocando,
         Tela::Esteira,
         Tela::Aparelhos,
+        Tela::Feedback,
         Tela::Config,
     ];
 
@@ -100,6 +102,7 @@ impl Tela {
             Tela::Comunidade => tr!("Comunidade"),
             Tela::Esteira => tr!("Esteira"),
             Tela::Aparelhos => tr!("Aparelhos"),
+            Tela::Feedback => tr!("Feedback"),
             Tela::Config => tr!("Configurações"),
         }
     }
@@ -120,6 +123,7 @@ impl Tela {
             Tela::Comunidade => "comunidade",
             Tela::Esteira => "esteira",
             Tela::Aparelhos => "aparelhos",
+            Tela::Feedback => "feedback",
             Tela::Config => "config",
         }
     }
@@ -144,6 +148,7 @@ impl Tela {
             Tela::Comunidade => "messages-square",
             Tela::Esteira => "workflow",
             Tela::Aparelhos => "smartphone",
+            Tela::Feedback => "megaphone",
             Tela::Config => "settings",
         }
     }
@@ -161,7 +166,7 @@ impl Tela {
             Tela::Playlists => tr!("Ctrl 8"),
             Tela::Soulseek => tr!("Ctrl 2"),
             Tela::Comunidade => tr!("Ctrl 0"),
-            Tela::Pastas => "",
+            Tela::Pastas | Tela::Feedback => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
             Tela::Aparelhos => tr!("Ctrl D"),
@@ -322,6 +327,8 @@ pub enum Acao {
     Pagina(crate::paginas_ui::AcaoPagina),
     /// R7.8: os cabeçalhos dos blocos da fila
     Fila(crate::fila_ui::AcaoFila),
+    /// relatos ao desenvolvedor
+    Feedback(crate::feedback_ui::AcaoFeedback),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -427,6 +434,7 @@ pub struct Aviso {
 }
 
 pub struct Casca {
+    pub feedback: crate::feedback_ui::FeedbackUi,
     pub foco: FocusHandle,
     pub motor: Motor,
     pub player: Player,
@@ -818,6 +826,7 @@ impl Casca {
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
         let esteira = crate::esteira_ui::EsteiraUi::novo();
+        let feedback = crate::feedback_ui::FeedbackUi::novo(&motor.correio(), window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -890,6 +899,7 @@ impl Casca {
         molas.insert("voo".into(), Mola::de("smooth", 1.0));
 
         let mut me = Self {
+            feedback,
             foco: cx.focus_handle(),
             motor,
             player,
@@ -1514,6 +1524,7 @@ impl Casca {
                 m.ir(1.0);
             }
         }
+        engine::trilha::passo(&format!("tela {}", tela.chave()));
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
         self.ao_ver_social();
@@ -1559,7 +1570,10 @@ impl Casca {
     // ------------------------------------------------------------------ player
 
     pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
+        // a trilha dos relatos: só o nome da ação, nunca o conteúdo
+        engine::trilha::passo(&engine::trilha::nome_da_acao(a));
         match a {
+            Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
             Acao::Aba(a) => self.executar_aba(a, window, cx),
             Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),
@@ -1954,13 +1968,17 @@ impl Casca {
     }
 
     pub fn avisar(&mut self, texto: impl Into<String>, erro: bool) {
+        let texto = texto.into();
+        if erro {
+            tracing::warn!("aviso na tela: {texto}");
+        }
         let mut mola = Mola::de("smooth", 0.0);
         mola.ir(1.0);
         if self.reduzido {
             mola.saltar();
         }
         self.aviso = Some(Aviso {
-            texto: texto.into(),
+            texto,
             erro,
             desde: Instant::now(),
             mola,

@@ -1,0 +1,842 @@
+//! Relatos ao desenvolvedor (AFAZERES, item 2): montar sem dados pessoais, mostrar o que vai sair, guardar numa
+//! fila e entregar ao receptor (`tools/receptor-feedback`), que os transforma em issues num repositório privado.
+
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::Duration;
+
+use serde::{Deserialize, Serialize};
+
+use crate::Motor;
+use crate::anonimo::{Anonimo, Conhecidos, conferir};
+use crate::trilha;
+
+/// O receptor do projeto. Vazio enquanto ele não estiver no ar: aí a tela oferece salvar o relato num arquivo.
+pub const RECEPTOR: &str = "";
+/// Do registro vai o fim, até este tamanho (o receptor gratuito tem pouco tempo de processador por pedido).
+const REGISTRO_MAX: usize = 400 * 1024;
+const CAMPO_MAX: usize = 4000;
+/// Relatos por dia, desta instalação (o receptor também conta).
+const POR_DIA: usize = 10;
+/// Quantos envios a lista "Meus envios" lembra.
+const LEMBRAR: usize = 50;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Tipo {
+    Problema,
+    Ideia,
+    Opiniao,
+    Queda,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Gravidade {
+    Impede,
+    Incomoda,
+    Detalhe,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Campo {
+    pub nome: String,
+    pub texto: String,
+}
+
+/// O que sai do computador, inteiro: não há campo aqui que a [`Relato::previa`] não mostre.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Relato {
+    pub formato: u32,
+    /// Aleatório: só quem mandou consegue perguntar pelo andamento.
+    pub id: String,
+    pub tipo: Tipo,
+    /// Código aleatório desta instalação, que a pessoa pode trocar.
+    pub instalacao: String,
+    pub versao: String,
+    pub sistema: String,
+    pub idioma: String,
+    /// Segundos desde 1970.
+    pub criado: i64,
+    pub gravidade: Option<Gravidade>,
+    /// De 1 a 5.
+    pub nota: Option<u8>,
+    /// E-mail, só se a pessoa quiser resposta.
+    pub contato: String,
+    pub campos: Vec<Campo>,
+    pub retrato: Vec<Campo>,
+    /// O caminho até o problema, numa linha.
+    pub passos: String,
+    pub registro: String,
+}
+
+/// O que a pessoa preencheu.
+#[derive(Debug, Clone)]
+pub struct Rascunho {
+    pub tipo: Tipo,
+    pub gravidade: Option<Gravidade>,
+    pub nota: Option<u8>,
+    pub contato: String,
+    /// Pergunta (em português, quem lê é o desenvolvedor) e resposta.
+    pub campos: Vec<(&'static str, String)>,
+    pub com_registro: bool,
+    /// Deixar os nomes das músicas no registro (problema com uma faixa específica).
+    pub com_musicas: bool,
+    /// O registro de uma queda; `None` = a trilha desta sessão.
+    pub registro: Option<String>,
+    /// Estado das partes do app que só a interface conhece.
+    pub retrato: Vec<(&'static str, String)>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Andamento {
+    NaFila,
+    Recebido,
+    Andamento,
+    Resolvido,
+    Recusado,
+}
+
+/// Uma linha de "Meus envios".
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Envio {
+    pub id: String,
+    pub tipo: Tipo,
+    pub titulo: String,
+    pub criado: i64,
+    pub andamento: Andamento,
+    /// O número de acompanhamento, depois de recebido.
+    pub numero: Option<u64>,
+    /// A versão em que foi resolvido.
+    #[serde(default)]
+    pub versao: String,
+}
+
+/// `feedback/estado.json`.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EstadoFeedback {
+    pub instalacao: String,
+    /// Quando o app foi aberto com isto pela primeira vez (o cartão do Início aparece sete dias depois).
+    pub desde: i64,
+    /// O cartão do Início já foi respondido (aparece uma vez só).
+    pub cartao_visto: bool,
+    pub envios: Vec<Envio>,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum ErroRelato {
+    /// A conferência final achou algo pessoal: nada foi guardado nem enviado.
+    #[error("{0}")]
+    Pessoal(String),
+    #[error("disco: {0}")]
+    Disco(#[from] std::io::Error),
+    #[error("{0}")]
+    Rede(String),
+}
+
+fn agora() -> i64 {
+    jiff::Timestamp::now().as_second()
+}
+
+/// `n` bytes aleatórios em hexadecimal.
+fn aleatorio(n: usize) -> String {
+    let mut b = vec![0u8; n];
+    getrandom::fill(&mut b).expect("o sistema sempre tem números aleatórios");
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
+/// Sistema e versão, sem o nome do computador.
+fn sistema() -> String {
+    #[cfg(windows)]
+    {
+        #[repr(C)]
+        struct Versao {
+            tamanho: u32,
+            maior: u32,
+            menor: u32,
+            compilacao: u32,
+            plataforma: u32,
+            pacote: [u16; 128],
+        }
+        #[link(name = "ntdll", kind = "raw-dylib")]
+        unsafe extern "system" {
+            fn RtlGetVersion(v: *mut Versao) -> i32;
+        }
+        let mut v = Versao {
+            tamanho: size_of::<Versao>() as u32,
+            maior: 0,
+            menor: 0,
+            compilacao: 0,
+            plataforma: 0,
+            pacote: [0; 128],
+        };
+        // SAFETY: a estrutura tem o formato do OSVERSIONINFOW e o tamanho preenchido
+        unsafe { RtlGetVersion(&mut v) };
+        let nome = if v.compilacao >= 22000 { 11 } else { v.maior };
+        format!("Windows {nome} ({}) {}", v.compilacao, std::env::consts::ARCH)
+    }
+    #[cfg(not(windows))]
+    {
+        let nome = std::fs::read_to_string("/etc/os-release")
+            .ok()
+            .and_then(|t| {
+                t.lines()
+                    .find_map(|l| l.strip_prefix("PRETTY_NAME=").map(|n| n.trim_matches('"').to_owned()))
+            })
+            .unwrap_or_else(|| std::env::consts::OS.to_owned());
+        format!("{nome} {}", std::env::consts::ARCH)
+    }
+}
+
+/// O fim do texto, a partir de uma linha inteira.
+fn fim_de(t: &str, max: usize) -> &str {
+    if t.len() <= max {
+        return t;
+    }
+    let mut i = t.len() - max;
+    while !t.is_char_boundary(i) {
+        i += 1;
+    }
+    let r = &t[i..];
+    r.find('\n').map_or(r, |n| &r[n + 1..])
+}
+
+impl Relato {
+    /// Monta, já sem dados pessoais. `Err` se a conferência final ainda achar algum.
+    pub fn montar(r: Rascunho, c: &Conhecidos, instalacao: &str, idioma: &str) -> Result<Self, ErroRelato> {
+        let mut todos = c.clone();
+        if r.com_musicas {
+            todos.musicas.clear();
+        }
+        let mut a = Anonimo::novo(&todos);
+        let campos = |a: &mut Anonimo, v: Vec<(&'static str, String)>| -> Vec<Campo> {
+            v.into_iter()
+                .filter(|(_, t)| !t.trim().is_empty())
+                .map(|(n, t)| Campo {
+                    nome: n.to_owned(),
+                    texto: a.escrito(&t.trim().chars().take(CAMPO_MAX).collect::<String>()),
+                })
+                .collect()
+        };
+        let cp = campos(&mut a, r.campos);
+        let rt = campos(&mut a, r.retrato);
+        let registro = if r.com_registro {
+            let bruto = r.registro.unwrap_or_else(trilha::texto);
+            // com os nomes das músicas liberados, caminhos, contas e segredos continuam saindo
+            a.registro(fim_de(&bruto, REGISTRO_MAX))
+        } else {
+            String::new()
+        };
+        let rel = Self {
+            formato: 1,
+            id: aleatorio(16),
+            tipo: r.tipo,
+            instalacao: instalacao.to_owned(),
+            versao: env!("CARGO_PKG_VERSION").into(),
+            sistema: sistema(),
+            idioma: idioma.to_owned(),
+            criado: agora(),
+            gravidade: r.gravidade,
+            nota: r.nota.map(|n| n.clamp(1, 5)),
+            contato: r.contato.trim().chars().take(200).collect(),
+            campos: cp,
+            retrato: rt,
+            passos: trilha::linha_do_tempo(&registro, 25),
+            registro: fim_de(&registro, REGISTRO_MAX).to_owned(),
+        };
+        // a última porta, com o texto pronto
+        let textos = rel
+            .campos
+            .iter()
+            .chain(&rel.retrato)
+            .map(|c| c.texto.as_str())
+            .chain([rel.passos.as_str(), rel.registro.as_str()]);
+        let mut achou: Vec<&str> = textos.flat_map(|t| conferir(t, c)).collect();
+        achou.sort_unstable();
+        achou.dedup();
+        if achou.is_empty() {
+            Ok(rel)
+        } else {
+            Err(ErroRelato::Pessoal(achou.join(", ")))
+        }
+    }
+
+    /// Exatamente o que vai sair, para a pessoa ler antes.
+    pub fn previa(&self) -> String {
+        let mut s = String::new();
+        let mut linha = |n: &str, v: &str| {
+            s.push_str(n);
+            s.push_str(": ");
+            s.push_str(v);
+            s.push('\n');
+        };
+        linha("tipo", &chave(&self.tipo));
+        for c in &self.campos {
+            linha(&c.nome, &c.texto);
+        }
+        if let Some(g) = &self.gravidade {
+            linha("gravidade", &chave(g));
+        }
+        if let Some(n) = self.nota {
+            linha("nota", &n.to_string());
+        }
+        if !self.contato.is_empty() {
+            linha("contato", &self.contato);
+        }
+        linha("versão", &self.versao);
+        linha("sistema", &self.sistema);
+        linha("idioma", &self.idioma);
+        linha("criado", &self.criado.to_string());
+        linha("instalação", &self.instalacao);
+        linha("relato", &self.id);
+        linha("formato", &self.formato.to_string());
+        for c in &self.retrato {
+            linha(&c.nome, &c.texto);
+        }
+        if !self.passos.is_empty() {
+            linha("passos", &self.passos);
+        }
+        if !self.registro.is_empty() {
+            linha("registro", "");
+            s.push_str(&self.registro);
+        }
+        s
+    }
+
+    fn titulo(&self) -> String {
+        let t = self.campos.first().map_or("", |c| c.texto.as_str());
+        let l = t.lines().next().unwrap_or_default();
+        l.chars().take(80).collect()
+    }
+}
+
+/// O nome com que o valor vai no JSON.
+fn chave(v: &impl Serialize) -> String {
+    serde_json::to_value(v)
+        .ok()
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .unwrap_or_default()
+}
+
+/// A pasta dos relatos e o endereço do receptor. Tudo que fala com a rede bloqueia: chame fora da interface.
+#[derive(Clone)]
+pub struct Correio {
+    pasta: PathBuf,
+    endereco: String,
+}
+
+/// Uma entrega por vez (a interface e o fundo podem pedir juntas) e uma escrita do estado por vez.
+static ENTREGA: Mutex<()> = Mutex::new(());
+static ESTADO: Mutex<()> = Mutex::new(());
+
+enum Falha {
+    /// Tentar de novo mais tarde.
+    Depois(String),
+    /// O receptor não quis este relato: repetir não adianta.
+    Recusado(String),
+}
+
+impl Correio {
+    pub fn novo(dados: &Path, endereco: &str) -> Self {
+        let e = endereco.trim();
+        let e = if e.is_empty() { RECEPTOR } else { e };
+        Self {
+            pasta: dados.join("feedback"),
+            endereco: if crate::atualizacoes::endereco_valido(e) {
+                e.trim_end_matches('/').to_owned()
+            } else {
+                String::new()
+            },
+        }
+    }
+
+    /// Há para onde mandar.
+    pub fn ligado(&self) -> bool {
+        !self.endereco.is_empty()
+    }
+
+    fn arquivo(&self, id: &str) -> PathBuf {
+        self.pasta.join("envios").join(format!("{id}.json"))
+    }
+
+    pub fn estado(&self) -> EstadoFeedback {
+        std::fs::read_to_string(self.pasta.join("estado.json"))
+            .ok()
+            .and_then(|t| serde_json::from_str(&t).ok())
+            .unwrap_or_default()
+    }
+
+    fn mudar<R>(&self, f: impl FnOnce(&mut EstadoFeedback) -> R) -> std::io::Result<R> {
+        let _uma = ESTADO.lock().unwrap_or_else(|e| e.into_inner());
+        let mut e = self.estado();
+        let r = f(&mut e);
+        std::fs::create_dir_all(&self.pasta)?;
+        let tmp = self.pasta.join("estado.tmp");
+        std::fs::write(&tmp, serde_json::to_string_pretty(&e).unwrap_or_default())?;
+        std::fs::rename(&tmp, self.pasta.join("estado.json"))?;
+        Ok(r)
+    }
+
+    /// O estado, com o código da instalação e a data da primeira vez já criados.
+    pub fn comecar(&self) -> EstadoFeedback {
+        let e = self.estado();
+        if !e.instalacao.is_empty() {
+            return e;
+        }
+        let _ = self.mudar(|e| {
+            e.instalacao = aleatorio(8);
+            e.desde = agora();
+        });
+        self.estado()
+    }
+
+    /// Troca o código desta instalação: os próximos relatos não se ligam aos de antes.
+    pub fn novo_codigo(&self) {
+        let _ = self.mudar(|e| e.instalacao = aleatorio(8));
+    }
+
+    pub fn cartao_visto(&self) {
+        let _ = self.mudar(|e| e.cartao_visto = true);
+    }
+
+    /// Guarda o relato na fila; [`entregar`](Self::entregar) manda.
+    pub fn guardar(&self, r: &Relato) -> Result<(), ErroRelato> {
+        let p = self.arquivo(&r.id);
+        std::fs::create_dir_all(p.parent().expect("dentro de feedback/envios"))?;
+        std::fs::write(&p, serde_json::to_string(r).unwrap_or_default())?;
+        let sobras = self.mudar(|e| {
+            e.envios.insert(
+                0,
+                Envio {
+                    id: r.id.clone(),
+                    tipo: r.tipo,
+                    titulo: r.titulo(),
+                    criado: r.criado,
+                    andamento: Andamento::NaFila,
+                    numero: None,
+                    versao: String::new(),
+                },
+            );
+            // os mais antigos já entregues dão lugar; um na fila nunca é esquecido
+            let mut n = 0;
+            let mut fora = Vec::new();
+            e.envios.retain(|x| {
+                n += 1;
+                let fica = n <= LEMBRAR || x.andamento == Andamento::NaFila;
+                if !fica {
+                    fora.push(x.id.clone());
+                }
+                fica
+            });
+            fora
+        })?;
+        for id in sobras {
+            let _ = std::fs::remove_file(self.arquivo(&id));
+        }
+        Ok(())
+    }
+
+    /// Esquece um envio da lista (e tira da fila, se ainda não saiu).
+    pub fn esquecer(&self, id: &str) {
+        let _ = self.mudar(|e| e.envios.retain(|x| x.id != id));
+        if id.bytes().all(|c| c.is_ascii_hexdigit()) {
+            let _ = std::fs::remove_file(self.arquivo(id));
+        }
+    }
+
+    /// O relato de um envio, como saiu.
+    pub fn ler(&self, id: &str) -> Option<Relato> {
+        serde_json::from_str(&std::fs::read_to_string(self.arquivo(id)).ok()?).ok()
+    }
+
+    fn marcar(&self, id: &str, f: impl FnOnce(&mut Envio)) {
+        let _ = self.mudar(|e| {
+            if let Some(x) = e.envios.iter_mut().find(|x| x.id == id) {
+                f(x);
+            }
+        });
+    }
+
+    /// Manda o que está na fila, do mais antigo ao mais novo. Para na primeira falha de rede (o resto fica para
+    /// depois). Devolve quantos saíram.
+    pub fn entregar(&self) -> Result<usize, ErroRelato> {
+        if !self.ligado() {
+            return Ok(0);
+        }
+        let _uma = ENTREGA.lock().unwrap_or_else(|e| e.into_inner());
+        let e = self.estado();
+        let ontem = agora() - 24 * 3600;
+        let mut hoje = e
+            .envios
+            .iter()
+            .filter(|x| x.andamento != Andamento::NaFila && x.criado > ontem)
+            .count();
+        let fila: Vec<String> = e
+            .envios
+            .iter()
+            .rev()
+            .filter(|x| x.andamento == Andamento::NaFila)
+            .map(|x| x.id.clone())
+            .collect();
+        let mut n = 0;
+        for id in fila {
+            if hoje >= POR_DIA {
+                tracing::info!("feedback: limite do dia; o resto sai amanhã");
+                break;
+            }
+            let Some(r) = self.ler(&id) else {
+                self.esquecer(&id);
+                continue;
+            };
+            match self.mandar(&r) {
+                Ok(numero) => {
+                    self.marcar(&id, |x| {
+                        x.andamento = Andamento::Recebido;
+                        x.numero = Some(numero);
+                    });
+                    n += 1;
+                    hoje += 1;
+                }
+                Err(Falha::Recusado(m)) => {
+                    tracing::warn!("feedback: o receptor recusou um relato: {m}");
+                    self.marcar(&id, |x| x.andamento = Andamento::Recusado);
+                }
+                Err(Falha::Depois(m)) => {
+                    tracing::info!("feedback: fica na fila: {m}");
+                    return if n > 0 { Ok(n) } else { Err(ErroRelato::Rede(m)) };
+                }
+            }
+        }
+        Ok(n)
+    }
+
+    fn agente() -> ureq::Agent {
+        ureq::Agent::config_builder()
+            .timeout_global(Some(Duration::from_secs(60)))
+            .timeout_connect(Some(Duration::from_secs(15)))
+            .http_status_as_error(false)
+            // um receptor não redireciona: seguir levaria o relato a outro lugar
+            .max_redirects(0)
+            .max_redirects_will_error(false)
+            .user_agent(concat!("Audiophile/", env!("CARGO_PKG_VERSION")))
+            .build()
+            .new_agent()
+    }
+
+    fn mandar(&self, r: &Relato) -> Result<u64, Falha> {
+        let mut resp = Self::agente()
+            .post(format!("{}/v1/relatos", self.endereco))
+            .header("content-type", "application/json; charset=utf-8")
+            .send(serde_json::to_string(r).unwrap_or_default())
+            .map_err(|e| Falha::Depois(e.to_string()))?;
+        let cod = resp.status().as_u16();
+        let corpo = corpo(&mut resp);
+        match cod {
+            200 | 201 => corpo
+                .get("numero")
+                .and_then(serde_json::Value::as_u64)
+                .ok_or_else(|| Falha::Depois("resposta sem número".into())),
+            400 | 413 | 415 | 422 => Err(Falha::Recusado(format!(
+                "{cod} {}",
+                corpo.get("erro").and_then(|v| v.as_str()).unwrap_or_default()
+            ))),
+            _ => Err(Falha::Depois(format!("resposta {cod}"))),
+        }
+    }
+
+    /// Pergunta o andamento dos que ainda não foram resolvidos (os 10 mais recentes).
+    pub fn atualizar(&self) {
+        if !self.ligado() {
+            return;
+        }
+        let abertos: Vec<(String, u64)> = self
+            .estado()
+            .envios
+            .into_iter()
+            .filter(|x| matches!(x.andamento, Andamento::Recebido | Andamento::Andamento))
+            .filter_map(|x| Some((x.id, x.numero?)))
+            .take(10)
+            .collect();
+        let ag = Self::agente();
+        for (id, numero) in abertos {
+            let Ok(mut resp) = ag
+                .get(format!("{}/v1/relatos/{numero}", self.endereco))
+                .header("x-relato", &id)
+                .call()
+            else {
+                return;
+            };
+            if resp.status().as_u16() != 200 {
+                continue;
+            }
+            let c = corpo(&mut resp);
+            let novo = match c.get("estado").and_then(|v| v.as_str()) {
+                Some("resolvido") => Andamento::Resolvido,
+                Some("andamento") => Andamento::Andamento,
+                _ => Andamento::Recebido,
+            };
+            let versao: String = c
+                .get("versao")
+                .and_then(|v| v.as_str())
+                .unwrap_or_default()
+                .chars()
+                .take(20)
+                .collect();
+            self.marcar(&id, |x| {
+                x.andamento = novo;
+                x.versao = versao;
+            });
+        }
+    }
+}
+
+fn corpo(r: &mut ureq::http::Response<ureq::Body>) -> serde_json::Value {
+    r.body_mut()
+        .with_config()
+        .limit(16 * 1024)
+        .read_to_string()
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default()
+}
+
+impl Motor {
+    pub fn correio(&self) -> Correio {
+        Correio::novo(&self.locais().dados, &self.config().feedback.endereco)
+    }
+
+    /// O que este perfil sabe que não pode sair num relato.
+    pub fn conhecidos(&self) -> Conhecidos {
+        let cfg = self.config();
+        let cred = self.credenciais();
+        let mut nomes = vec![
+            cfg.soulseek.usuario.clone(),
+            cfg.lastfm.usuario.clone(),
+            cfg.listenbrainz.usuario.clone(),
+            cfg.rede.nome.clone(),
+            crate::remoto::nome_do_pc(""),
+        ];
+        nomes.extend(["USERNAME", "USER"].iter().filter_map(|v| std::env::var(v).ok()));
+        nomes.extend(cfg.soulseek.amigos.iter().map(|a| a.nome.clone()));
+        let mut musicas = Vec::new();
+        let _ = self.com_banco(|b| {
+            nomes.extend(b.aparelhos()?.into_iter().map(|a| a.nome));
+            nomes.extend(b.nomes_de_pares()?);
+            musicas = b.nomes_de_musicas()?;
+            Ok(())
+        });
+        musicas.extend(self.pedidos(500).unwrap_or_default().into_iter().map(|p| p.titulo));
+        Conhecidos {
+            nomes,
+            segredos: vec![
+                cred.lastfm.chave_api,
+                cred.lastfm.segredo,
+                cred.lastfm.sessao,
+                cred.listenbrainz.token,
+                cred.soulseek.senha,
+                cred.acoustid.chave,
+            ],
+            musicas,
+        }
+    }
+
+    /// Monta um relato com o que o motor sabe do sistema e do perfil (só contagens e chaves ligadas).
+    pub fn montar_relato(&self, mut r: Rascunho) -> Result<Relato, ErroRelato> {
+        let cfg = self.config();
+        let sim = |v: bool| if v { "sim" } else { "não" }.to_owned();
+        let c = self.contagens().unwrap_or_default();
+        r.retrato.extend([
+            ("faixas", c.faixas.to_string()),
+            ("álbuns", c.albuns.to_string()),
+            ("canal dos aparelhos ligado", sim(cfg.rede.ligada)),
+            ("saída exclusiva", sim(cfg.audio.exclusivo)),
+            (
+                "espaço livre (GB)",
+                core_pipeline::conversao::plano::espaco_livre(&self.locais().dados)
+                    .map_or_else(|| "?".into(), |b| (b / 1_000_000_000).to_string()),
+            ),
+            ("Last.fm", sim(cfg.lastfm.ligado)),
+            ("ListenBrainz", sim(cfg.listenbrainz.ligado)),
+        ]);
+        let inst = self.correio().comecar().instalacao;
+        Relato::montar(r, &self.conhecidos(), &inst, i18n::atual())
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use std::io::{Read, Write};
+
+    use super::*;
+
+    fn rascunho(tipo: Tipo) -> Rascunho {
+        Rascunho {
+            tipo,
+            gravidade: Some(Gravidade::Incomoda),
+            nota: Some(9),
+            contato: "ana@exemplo.com".into(),
+            campos: vec![
+                ("O que aconteceu", "Parou em C:\\Users\\Beltrana\\a.flac".into()),
+                ("O que esperava", "  ".into()),
+            ],
+            com_registro: true,
+            com_musicas: false,
+            registro: Some(
+                "18/12 10:02:11.001 PASSO abriu Soulseek\n18/12 10:02:12.000 app [engine] conta beltrana de \
+                 10.0.0.7 tocando Elis senha s3nh4!\n18/12 10:02:13.000 AVISO [sync] falhou\n"
+                    .into(),
+            ),
+            retrato: vec![("Soulseek", "conectado como beltrana".into())],
+        }
+    }
+
+    fn semeados() -> Conhecidos {
+        Conhecidos {
+            nomes: vec!["Beltrana".into()],
+            segredos: vec!["s3nh4!".into()],
+            musicas: vec!["Elis".into()],
+        }
+    }
+
+    #[test]
+    fn nada_pessoal_sai_e_a_previa_mostra_tudo() {
+        let r = Relato::montar(rascunho(Tipo::Problema), &semeados(), "abc", "pt-BR").unwrap();
+        let mut sem_contato = r.clone();
+        sem_contato.contato.clear();
+        let j = serde_json::to_string(&sem_contato).unwrap().to_lowercase();
+        for x in ["beltrana", "users", "10.0.0.7", "elis", "s3nh4", "ana@"] {
+            assert!(!j.contains(x), "{x} em {j}");
+        }
+        assert_eq!(r.campos.len(), 1, "o campo vazio não vai");
+        assert_eq!(r.nota, Some(5));
+        assert_eq!(r.contato, "ana@exemplo.com", "o contato é a pessoa que dá");
+        assert_eq!(r.passos, "10:02:11 abriu Soulseek › 10:02:13 AVISO [sync] falhou");
+        // todo valor do que sai aparece na prévia
+        fn valores(v: &serde_json::Value, s: &mut Vec<String>) {
+            match v {
+                serde_json::Value::String(t) => s.push(t.clone()),
+                serde_json::Value::Number(n) => s.push(n.to_string()),
+                serde_json::Value::Array(a) => a.iter().for_each(|x| valores(x, s)),
+                serde_json::Value::Object(o) => o.values().for_each(|x| valores(x, s)),
+                _ => {}
+            }
+        }
+        let mut v = Vec::new();
+        valores(&serde_json::to_value(&r).unwrap(), &mut v);
+        let p = r.previa();
+        for x in v {
+            assert!(p.contains(&x), "a prévia não mostra {x}");
+        }
+    }
+
+    #[test]
+    fn musicas_so_com_a_caixa_marcada() {
+        let mut r = rascunho(Tipo::Problema);
+        r.com_musicas = true;
+        let r = Relato::montar(r, &semeados(), "abc", "pt-BR").unwrap();
+        assert!(r.registro.contains("Elis") && !r.registro.contains("beltrana"));
+    }
+
+    #[test]
+    fn registro_grande_perde_o_comeco() {
+        let t = "linha de teste é\n".repeat(60_000);
+        let f = fim_de(&t, 1000);
+        assert!(f.len() <= 1000 && f.starts_with("linha"));
+        assert_eq!(fim_de("curto", 1000), "curto");
+    }
+
+    /// Um receptor de mentira: responde cada pedido com o próximo da lista e devolve o que recebeu.
+    fn receptor(respostas: Vec<(u16, &'static str)>) -> (String, std::thread::JoinHandle<Vec<String>>) {
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let e = format!("http://{}", l.local_addr().unwrap());
+        let h = std::thread::spawn(move || {
+            let mut vistos = Vec::new();
+            for (cod, corpo) in respostas {
+                let (mut s, _) = l.accept().unwrap();
+                let mut b = Vec::new();
+                let mut t = [0u8; 4096];
+                loop {
+                    let n = s.read(&mut t).unwrap();
+                    b.extend_from_slice(&t[..n]);
+                    let txt = String::from_utf8_lossy(&b).to_lowercase();
+                    if let Some(i) = txt.find("\r\n\r\n") {
+                        let len = txt
+                            .split("content-length: ")
+                            .nth(1)
+                            .and_then(|x| x.lines().next()?.trim().parse::<usize>().ok())
+                            .unwrap_or(0);
+                        if b.len() >= i + 4 + len {
+                            break;
+                        }
+                    }
+                    if n == 0 {
+                        break;
+                    }
+                }
+                vistos.push(String::from_utf8_lossy(&b).into_owned());
+                write!(
+                    s,
+                    "HTTP/1.1 {cod} X\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{corpo}",
+                    corpo.len()
+                )
+                .unwrap();
+            }
+            vistos
+        });
+        (e, h)
+    }
+
+    #[test]
+    fn fila_sem_internet_entrega_e_andamento() {
+        let d = std::env::temp_dir().join(format!("relato_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        assert!(!Correio::novo(&d, "http://exemplo.com").ligado(), "só https fora daqui");
+        // ninguém escuta nesta porta: fica na fila
+        let parado = Correio::novo(&d, "http://127.0.0.1:9");
+        let inst = parado.comecar().instalacao;
+        assert_eq!(inst.len(), 16);
+        let rs: Vec<Relato> = (0..3)
+            .map(|_| Relato::montar(rascunho(Tipo::Problema), &semeados(), &inst, "pt-BR").unwrap())
+            .collect();
+        for r in &rs {
+            parado.guardar(r).unwrap();
+        }
+        assert!(matches!(parado.entregar(), Err(ErroRelato::Rede(_))));
+        assert!(
+            parado
+                .estado()
+                .envios
+                .iter()
+                .all(|e| e.andamento == Andamento::NaFila && e.numero.is_none())
+        );
+
+        // o primeiro entra, o segundo é recusado de vez e o terceiro espera (receptor cheio)
+        let (url, h) = receptor(vec![
+            (201, r#"{"numero":7}"#),
+            (422, r#"{"erro":"formato"}"#),
+            (429, "{}"),
+            (200, r#"{"estado":"resolvido","versao":"1.0.11"}"#),
+        ]);
+        let c = Correio::novo(&d, &format!("{url}/"));
+        assert_eq!(c.entregar().unwrap(), 1);
+        let de = |id: &str| c.estado().envios.into_iter().find(|e| e.id == id).unwrap();
+        assert_eq!(
+            (de(&rs[0].id).andamento, de(&rs[0].id).numero),
+            (Andamento::Recebido, Some(7))
+        );
+        assert_eq!(de(&rs[1].id).andamento, Andamento::Recusado);
+        assert_eq!(de(&rs[2].id).andamento, Andamento::NaFila);
+        c.atualizar();
+        assert_eq!(de(&rs[0].id).andamento, Andamento::Resolvido);
+        assert_eq!(de(&rs[0].id).versao, "1.0.11");
+        let v = h.join().unwrap();
+        assert!(v[0].starts_with("POST /v1/relatos ") && v[0].contains(&rs[0].id));
+        assert!(v[3].starts_with("GET /v1/relatos/7 ") && v[3].contains(&rs[0].id));
+        assert_eq!(c.ler(&rs[2].id).as_ref(), Some(&rs[2]));
+        c.esquecer(&rs[2].id);
+        assert!(c.ler(&rs[2].id).is_none());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

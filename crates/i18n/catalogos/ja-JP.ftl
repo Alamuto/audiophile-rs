@@ -1436,10 +1436,6 @@ t-e664c808 = アーティストを開く
 # tr: シャッフル解除
 t-a4dd430a = シャッフル解除
 
-# pt: Enviar
-# tr: 送信
-t-4302a4a0 = 送信
-
 # pt: Esta faixa não tem letra
 # tr: この曲には歌詞がありません
 t-5a4f54bc = この曲には歌詞がありません
@@ -1515,10 +1511,6 @@ t-3153308c = PCのAudiophileと連携すると、ここからアルバムをリ�
 # pt: Discografia
 # tr: ディスコグラフィ
 t-539b4ff1 = ディスコグラフィ
-
-# pt: Em andamento
-# tr: 進行中
-t-a777dfd6 = 進行中
 
 # pt: Escolher fonte
 # tr: ソースを選ぶ
@@ -2015,10 +2007,6 @@ t-10c3b516 = ほかにPCに{ $v }件
 # pt: hoje {h}
 # tr: 今日 {h}
 t-89e7e37f = 今日 { $h }
-
-# pt: ontem
-# tr: 昨日
-t-6638dff2 = 昨日
 
 # pt: visto {q}
 # tr: 最終確認 {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = 曲
 # tr: 評価とお気に入りをバックアップ
 t-711fd66f = 評価とお気に入りをバックアップ
 
+# pt: Feedback
+# tr: Feedback
+t-3055fe22 = Feedback
+
 # pt: Filtrar
 # tr: フィルター
 t-942015e5 = フィルター
@@ -4496,6 +4488,98 @@ t-f6679fc1 = ウィッシュリストに追加します。パイプラインが�
 # tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします
 t-017d1198 = 「{ $titulo }」をリクエストしました。パイプラインが検索してダウンロードします
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: 検索がぐるぐる回ったまま、何も見つかりませんでした
+t-24b7139d = 検索がぐるぐる回ったまま、何も見つかりませんでした
+
+# pt: Apareceu este erro: {erro}
+# tr: このエラーが出ました: {erro}
+t-0d504612 = このエラーが出ました: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: コードが変わりました: これ以降のレポートは、前のものとはつながりません。
+t-b6089649 = コードが変わりました: これ以降のレポートは、前のものとはつながりません。
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: メール（返信がほしい場合のみ・任意）
+t-f99d3865 = メール（返信がほしい場合のみ・任意）
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: 内容がわかるように、少なくとも一文は書いてください。
+t-908cc097 = 内容がわかるように、少なくとも一文は書いてください。
+
+# pt: Escreva do seu jeito
+# tr: 自由に書いてください
+t-a980b525 = 自由に書いてください
+
+# pt: Não deu para abrir a pasta
+# tr: フォルダーを開けませんでした
+t-7cd22b2c = フォルダーを開けませんでした
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: 送信していません: レポートに個人情報が残っています（{o}）。ログを外して、もう一度お試しください。
+t-68f1815a = 送信していません: レポートに個人情報が残っています（{ $o }）。ログを外して、もう一度お試しください。
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: 前回、アプリが勝手に終了しました。ご依頼のとおり、匿名のレポートを送信しています。
+t-6e60dd6b = 前回、アプリが勝手に終了しました。ご依頼のとおり、匿名のレポートを送信しています。
+
+# pt: O que aconteceu?
+# tr: 何が起きましたか？
+t-914daa67 = 何が起きましたか？
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: うまく動いている点と、邪魔になっている点は何ですか？
+t-b2aebd99 = うまく動いている点と、邪魔になっている点は何ですか？
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Spotifyや他のアプリから来た場合、特に何が足りないと感じますか？
+t-55bb6d97 = Spotifyや他のアプリから来た場合、特に何が足りないと感じますか？
+
+# pt: O que você esperava?
+# tr: 何を期待していましたか？
+t-8b657a3e = 何を期待していましたか？
+
+# pt: O que você estava fazendo?
+# tr: そのとき何をしていましたか？
+t-d81df834 = そのとき何をしていましたか？
+
+# pt: O que você queria fazer?
+# tr: 何をしたかったのですか？
+t-09eb8878 = 何をしたかったのですか？
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: レポートは受け付けられませんでした。ファイルに保存して、お好きな方法で送ってください。
+t-76ac0b02 = レポートは受け付けられませんでした。ファイルに保存して、お好きな方法で送ってください。
+
+# pt: Opcional
+# tr: 任意
+t-94b26e62 = 任意
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: ライブ音源を除いてプレイリストを聴く
+t-5119cc1e = ライブ音源を除いてプレイリストを聴く
+
+# pt: Por que isso ajudaria?
+# tr: なぜそれが役立つのでしょうか？
+t-b8f0b1c3 = なぜそれが役立つのでしょうか？
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: 受け取りました。ありがとうございます。レポート番号は {n} です。進み具合は「マイレポート」で確認できます。
+t-c8464b05 = 受け取りました。ありがとうございます。レポート番号は { $n } です。進み具合は「マイレポート」で確認できます。
+
+# pt: Relato salvo
+# tr: レポートを保存しました
+t-3540c281 = レポートを保存しました
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: 今は応答がありません。レポートは保存されており、接続できるようになったら自動で送信されます。
+t-3825c3cd = 今は応答がありません。レポートは保存されており、接続できるようになったら自動で送信されます。
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: ログインした直後に、アルバムを検索していました
+t-15dadee7 = ログインした直後に、アルバムを検索していました
+
 # pt: A SEGUIR
 # tr: 次に再生
 t-b2c11b9b = 次に再生
@@ -5041,6 +5125,10 @@ t-355a7a68 = 一時停止 (Space)
 # tr: 次へ (Ctrl →)
 t-646426fe = 次へ (Ctrl →)
 
+# pt: Relatar isso
+# tr: これを報告する
+t-47b317a0 = これを報告する
+
 # pt: Repetir (Ctrl R)
 # tr: リピート (Ctrl R)
 t-7fa43e7c = リピート (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = スキップ
 # tr: 今はスキップ
 t-8872148c = 今はスキップ
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: アプリが落ちたとき、エラーまでの手順を含む匿名のレポートを私に送ることができます。初期設定ではオフです。オンにしていただけると、とても助かります。書く時間のある人は少なく、ほとんどの問題は私のところまで届きません。
+t-46dff9c9 = アプリが落ちたとき、エラーまでの手順を含む匿名のレポートを私に送ることができます。初期設定ではオフです。オンにしていただけると、とても助かります。書く時間のある人は少なく、ほとんどの問題は私のところまで届きません。
+
 # pt: TEMA
 # tr: テーマ
 t-b2226d04 = テーマ
@@ -5408,6 +5500,10 @@ t-b2226d04 = テーマ
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
 t-dd0422d1 = テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
+
+# pt: Um pedido
+# tr: お願い
+t-58ed8214 = お願い
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: あなたのコレクションのためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決め、音楽の邪魔になるものはありません。2つの簡単なステップです。
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 }曲
 # tr: {esperando}件が承認待ち
 t-bd94470e = { $esperando }件が承認待ち
 
+# pt: Agora não
+# tr: 今はやめておく
+t-800b43bc = 今はやめておく
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: ランダムな値です。二つのレポートが同じ場所から届いたことだけが分かり、誰のものかは分かりません。
+t-3fde3640 = ランダムな値です。二つのレポートが同じ場所から届いたことだけが分かり、誰のものかは分かりません。
+
+# pt: Código desta instalação: {c}
+# tr: このインストールのコード: {c}
+t-b2418852 = このインストールのコード: { $c }
+
+# pt: Dar opinião
+# tr: 意見を伝える
+t-5241eeea = 意見を伝える
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: このアプリはどのくらい気に入っていますか？（1〜5）
+t-a5a8276f = このアプリはどのくらい気に入っていますか？（1〜5）
+
+# pt: Deixar os nomes das músicas
+# tr: 曲名はそのままにする
+t-a596bdd7 = 曲名はそのままにする
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: 申し訳ありません。レポートを送っていただければ、エラーの原因を確認して修正できます。お名前、パスワード、音楽の情報は含まれません。
+t-4d72c944 = 申し訳ありません。レポートを送っていただければ、エラーの原因を確認して修正できます。お名前、パスワード、音楽の情報は含まれません。
+
+# pt: Dizer o que achou
+# tr: 感じたことを教えてください
+t-1eae757f = 感じたことを教えてください
+
+# pt: Em andamento
+# tr: 進行中
+t-a777dfd6 = 進行中
+
+# pt: Enviar
+# tr: 送信
+t-4302a4a0 = 送信
+
+# pt: Fechar
+# tr: 閉じる
+t-7a900460 = 閉じる
+
+# pt: Foi isto que saiu do seu computador.
+# tr: これがコンピューターから送られた内容です。
+t-c7d86e67 = これがコンピューターから送られた内容です。
+
+# pt: Ideia
+# tr: アイデア
+t-6089ee79 = アイデア
+
+# pt: Impede de usar
+# tr: 使えない
+t-1d8bd59d = 使えない
+
+# pt: Incomoda
+# tr: 不便
+t-07a59a37 = 不便
+
+# pt: Mandar
+# tr: 送信
+t-78b4aae6 = 送信
+
+# pt: Mandar junto o registro anônimo
+# tr: 匿名のログも一緒に送る
+t-fd8d1cb5 = 匿名のログも一緒に送る
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: アプリが落ちたとき、匿名のレポートを自動で送る
+t-dc69a727 = アプリが落ちたとき、匿名のレポートを自動で送る
+
+# pt: Meus envios
+# tr: マイレポート
+t-27cce2c9 = マイレポート
+
+# pt: Na fila: sai quando houver conexão
+# tr: 待機中: 接続できると送信されます
+t-fdd6860a = 待機中: 接続できると送信されます
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: 次の画面で、送信される内容をすべて確認できます。
+t-1040bfb9 = 次の画面で、送信される内容をすべて確認できます。
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophileは、一人が空き時間に作っています。テストチームはおらず、あなたのコンピューターで何が起きているかは見えません。問題は、誰かが知らせてくれたときに初めて分かります。小さなものでも一つひとつのレポートが、修正や次の判断に役立ちます。使ってくださってありがとうございます。
+t-eb9127ed = Audiophileは、一人が空き時間に作っています。テストチームはおらず、あなたのコンピューターで何が起きているかは見えません。問題は、誰かが知らせてくれたときに初めて分かります。小さなものでも一つひとつのレポートが、修正や次の判断に役立ちます。使ってくださってありがとうございます。
+
+# pt: O app fechou sozinho
+# tr: アプリが勝手に終了しました
+t-24858e47 = アプリが勝手に終了しました
+
+# pt: O app fechou sozinho da última vez
+# tr: 前回、アプリが勝手に終了しました
+t-64604795 = 前回、アプリが勝手に終了しました
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 直接送信はまだ利用できません。ファイルに保存して、アプリを渡してくれた方に送ってください。< > の中のコードは、名前、ファイル、アドレスの代わりです。
+t-894a8361 = 直接送信はまだ利用できません。ファイルに保存して、アプリを渡してくれた方に送ってください。< > の中のコードは、名前、ファイル、アドレスの代わりです。
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: うまく動いている点と、邪魔になっている点は何ですか？2分だけいただくご意見は、私が一人で行うどんなテストよりも価値があります。
+t-41119c3c = うまく動いている点と、邪魔になっている点は何ですか？2分だけいただくご意見は、私が一人で行うどんなテストよりも価値があります。
+
+# pt: O que foi enviado
+# tr: 送信済み
+t-26134449 = 送信済み
+
+# pt: O que vai sair
+# tr: 送信される内容
+t-35086f9e = 送信される内容
+
+# pt: Opinião
+# tr: 意見
+t-e78a9b97 = 意見
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: アプリ内の直近の操作（お名前、パスワード、ファイル、入力した内容は含みません）
+t-97b8f8d6 = アプリ内の直近の操作（お名前、パスワード、ファイル、入力した内容は含みません）
+
+# pt: Problema
+# tr: 問題
+t-05f501a7 = 問題
+
+# pt: Quanto atrapalha?
+# tr: どのくらい邪魔ですか？
+t-a5997b34 = どのくらい邪魔ですか？
+
+# pt: Recebido
+# tr: 受付済み
+t-9cb40c30 = 受付済み
+
+# pt: Recusado
+# tr: 拒否されました
+t-d203d3f5 = 拒否されました
+
+# pt: Relatar um problema
+# tr: 問題を報告する
+t-fddc0e6a = 問題を報告する
+
+# pt: Resolvido
+# tr: 解決済み
+t-d047fc62 = 解決済み
+
+# pt: Resolvido na versão {v}
+# tr: バージョン {v} で解決
+t-d7a01a66 = バージョン { $v } で解決
+
+# pt: Salvar em arquivo
+# tr: ファイルに保存
+t-78f2733d = ファイルに保存
+
+# pt: Sugerir uma ideia
+# tr: アイデアを提案する
+t-36bb9855 = アイデアを提案する
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: 特定の曲またはアルバムに関する問題のときだけ
+t-f1e1c351 = 特定の曲またはアルバムに関する問題のときだけ
+
+# pt: Tirar da lista
+# tr: リストから削除
+t-fef79ebd = リストから削除
+
+# pt: Um instante…
+# tr: 少々お待ちください…
+t-d96830eb = 少々お待ちください…
+
+# pt: Ver o relatório
+# tr: レポートを表示
+t-03f2e24b = レポートを表示
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: Audiophileを使い始めて1週間になります
+t-7ef29758 = Audiophileを使い始めて1週間になります
+
+# pt: Você pode ler cada um em Meus envios
+# tr: それぞれ「マイレポート」で読むことができます
+t-5487c590 = それぞれ「マイレポート」で読むことができます
+
+# pt: nº {n}
+# tr: No. {n}
+t-f7b61be5 = No. { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: コンピューターから送られるのは、これだけです。開発者だけが読むプライベートな受信箱に届きます。< > の中のコードは、名前、ファイル、アドレスの代わりです。
+t-8b4ef3be = コンピューターから送られるのは、これだけです。開発者だけが読むプライベートな受信箱に届きます。< > の中のコードは、名前、ファイル、アドレスの代わりです。
+
+# pt: É um detalhe
+# tr: ささいなことです
+t-f2edd7de = ささいなことです
+
 # pt: Adicionar da biblioteca
 # tr: ライブラリから追加
 t-c7515538 = ライブラリから追加
@@ -8196,10 +8484,6 @@ t-fb75d413 = { $a0 }をエクスポート
 # pt: Faixas que casam com
 # tr: 一致する曲
 t-b3271972 = 一致する曲
-
-# pt: Fechar
-# tr: 閉じる
-t-7a900460 = 閉じる
 
 # pt: Importar playlist…
 # tr: プレイリストをインポート…
@@ -9220,10 +9504,6 @@ t-c5070567 = 検索をテスト
 # pt: Testar a porta
 # tr: ポートをテスト
 t-89342fb3 = ポートをテスト
-
-# pt: Tirar da lista
-# tr: リストから削除
-t-fef79ebd = リストから削除
 
 # pt: Tirar da lista ao concluir
 # tr: 完了したらリストから削除
@@ -10573,6 +10853,10 @@ t-b895928b = 設定 (Ctrl ,)
 # tr: 閉じる (Ctrl W)
 t-b360458f = 閉じる (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: 問題の報告またはご提案
+t-92de8eee = Feedback: 問題の報告またはご提案
+
 # pt: Você
 # tr: あなた
 t-24fc469e = あなた
@@ -11432,6 +11716,10 @@ t-6909cdda = ジョン・コルトレーン
 # pt: modal jazz
 # tr: モーダル・ジャズ
 t-15a36eb3 = モーダル・ジャズ
+
+# pt: ontem
+# tr: 昨日
+t-6638dff2 = 昨日
 
 # pt: ouvindo A Love Supreme
 # tr: A Love Supremeを聴いています

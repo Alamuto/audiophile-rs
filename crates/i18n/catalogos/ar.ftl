@@ -1436,10 +1436,6 @@ t-e664c808 = فتح صفحة الفنان
 # tr: إلغاء التشغيل العشوائي
 t-a4dd430a = إلغاء التشغيل العشوائي
 
-# pt: Enviar
-# tr: إرسال
-t-4302a4a0 = إرسال
-
 # pt: Esta faixa não tem letra
 # tr: لا توجد كلمات لهذه الأغنية
 t-5a4f54bc = لا توجد كلمات لهذه الأغنية
@@ -1515,10 +1511,6 @@ t-3153308c = مع Audiophile على الكمبيوتر، يمكنك طلب ال�
 # pt: Discografia
 # tr: الأعمال الكاملة
 t-539b4ff1 = الأعمال الكاملة
-
-# pt: Em andamento
-# tr: قيد التقدم
-t-a777dfd6 = قيد التقدم
 
 # pt: Escolher fonte
 # tr: اختيار المصدر
@@ -2015,10 +2007,6 @@ t-10c3b516 = و{ $v } أخرى على الكمبيوتر
 # pt: hoje {h}
 # tr: اليوم {h}
 t-89e7e37f = اليوم { $h }
-
-# pt: ontem
-# tr: أمس
-t-6638dff2 = أمس
 
 # pt: visto {q}
 # tr: شوهد {q}
@@ -3416,6 +3404,10 @@ t-b27d2c19 = الأغاني
 # tr: نسخ احتياطي للنجوم و«أعجبني»
 t-711fd66f = نسخ احتياطي للنجوم و«أعجبني»
 
+# pt: Feedback
+# tr: ملاحظات
+t-3055fe22 = ملاحظات
+
 # pt: Filtrar
 # tr: تصفية
 t-942015e5 = تصفية
@@ -4496,6 +4488,98 @@ t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحا
 # tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل
 t-017d1198 = تم طلب «{ $titulo }»: يبحث خط المعالجة وينزّل
 
+# pt: A busca ficou girando e não trouxe nada
+# tr: ظل البحث يدور دون أن يجد أي شيء
+t-24b7139d = ظل البحث يدور دون أن يجد أي شيء
+
+# pt: Apareceu este erro: {erro}
+# tr: ظهر هذا الخطأ: {erro}
+t-0d504612 = ظهر هذا الخطأ: { $erro }
+
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: تغيّر الرمز: التقارير التالية لن تُربط بالسابقة.
+t-b6089649 = تغيّر الرمز: التقارير التالية لن تُربط بالسابقة.
+
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: البريد الإلكتروني، فقط إن أردت ردًا (اختياري)
+t-f99d3865 = البريد الإلكتروني، فقط إن أردت ردًا (اختياري)
+
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: اكتب جملة واحدة على الأقل حتى أفهم.
+t-908cc097 = اكتب جملة واحدة على الأقل حتى أفهم.
+
+# pt: Escreva do seu jeito
+# tr: اكتب بالطريقة التي تناسبك
+t-a980b525 = اكتب بالطريقة التي تناسبك
+
+# pt: Não deu para abrir a pasta
+# tr: تعذّر فتح المجلد
+t-7cd22b2c = تعذّر فتح المجلد
+
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
+# tr: لم يُرسل: بقي في التقرير شيء شخصي ({o}). أزل السجل وأعد المحاولة.
+t-68f1815a = لم يُرسل: بقي في التقرير شيء شخصي ({ $o }). أزل السجل وأعد المحاولة.
+
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: أُغلق التطبيق من تلقاء نفسه في المرة الماضية. أُرسل الآن التقرير المجهول كما طلبت.
+t-6e60dd6b = أُغلق التطبيق من تلقاء نفسه في المرة الماضية. أُرسل الآن التقرير المجهول كما طلبت.
+
+# pt: O que aconteceu?
+# tr: ماذا حدث؟
+t-914daa67 = ماذا حدث؟
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: ما الذي يعمل بشكل جيد، وما الذي يسبب الإزعاج؟
+t-b2aebd99 = ما الذي يعمل بشكل جيد، وما الذي يسبب الإزعاج؟
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: ما الذي تفتقده أكثر، إن كنت قادمًا من Spotify أو من تطبيق آخر؟
+t-55bb6d97 = ما الذي تفتقده أكثر، إن كنت قادمًا من Spotify أو من تطبيق آخر؟
+
+# pt: O que você esperava?
+# tr: ما الذي كان متوقعًا؟
+t-8b657a3e = ما الذي كان متوقعًا؟
+
+# pt: O que você estava fazendo?
+# tr: ماذا كان يجري آنذاك؟
+t-d81df834 = ماذا كان يجري آنذاك؟
+
+# pt: O que você queria fazer?
+# tr: ماذا كان الهدف؟
+t-09eb8878 = ماذا كان الهدف؟
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: رُفض التقرير. احفظه في ملف وأرسله بالطريقة التي تناسبك.
+t-76ac0b02 = رُفض التقرير. احفظه في ملف وأرسله بالطريقة التي تناسبك.
+
+# pt: Opcional
+# tr: اختياري
+t-94b26e62 = اختياري
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: الاستماع إلى قائمة تشغيل دون المقاطع المباشرة
+t-5119cc1e = الاستماع إلى قائمة تشغيل دون المقاطع المباشرة
+
+# pt: Por que isso ajudaria?
+# tr: كيف سيساعد هذا؟
+t-b8f0b1c3 = كيف سيساعد هذا؟
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: تم الاستلام، شكرًا. رقم التقرير هو {n}، ويمكن متابعة حالته في تقاريري.
+t-c8464b05 = تم الاستلام، شكرًا. رقم التقرير هو { $n }، ويمكن متابعة حالته في تقاريري.
+
+# pt: Relato salvo
+# tr: تم حفظ التقرير
+t-3540c281 = تم حفظ التقرير
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: لا يوجد رد حاليًا. التقرير محفوظ وسيُرسل تلقائيًا عندما يتيسر ذلك.
+t-3825c3cd = لا يوجد رد حاليًا. التقرير محفوظ وسيُرسل تلقائيًا عندما يتيسر ذلك.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: بعد تسجيل الدخول مباشرة: البحث عن ألبوم
+t-15dadee7 = بعد تسجيل الدخول مباشرة: البحث عن ألبوم
+
 # pt: A SEGUIR
 # tr: التالي
 t-b2c11b9b = التالي
@@ -5041,6 +5125,10 @@ t-355a7a68 = إيقاف مؤقت (Space)
 # tr: التالي (Ctrl →)
 t-646426fe = التالي (Ctrl →)
 
+# pt: Relatar isso
+# tr: الإبلاغ عن هذا
+t-47b317a0 = الإبلاغ عن هذا
+
 # pt: Repetir (Ctrl R)
 # tr: تكرار (Ctrl R)
 t-7fa43e7c = تكرار (Ctrl R)
@@ -5401,6 +5489,10 @@ t-10973eb5 = تخطّي
 # tr: تخطّي الآن
 t-8872148c = تخطّي الآن
 
+# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: إذا تعطّل التطبيق، يمكنه أن يرسل إليّ تقريرًا مجهولًا يتضمن الخطوات التي أدت إلى الخطأ. هذا متوقف افتراضيًا. إن استطعت تشغيله فسيساعدني ذلك كثيرًا: معظم المشكلات لا تصل إليّ أبدًا، لأن لا أحد يجد الوقت لكتابتها.
+t-46dff9c9 = إذا تعطّل التطبيق، يمكنه أن يرسل إليّ تقريرًا مجهولًا يتضمن الخطوات التي أدت إلى الخطأ. هذا متوقف افتراضيًا. إن استطعت تشغيله فسيساعدني ذلك كثيرًا: معظم المشكلات لا تصل إليّ أبدًا، لأن لا أحد يجد الوقت لكتابتها.
+
 # pt: TEMA
 # tr: السمة
 t-b2226d04 = السمة
@@ -5408,6 +5500,10 @@ t-b2226d04 = السمة
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
 t-dd0422d1 = السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
+
+# pt: Um pedido
+# tr: طلب
+t-58ed8214 = طلب
 
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
@@ -7721,6 +7817,198 @@ t-eed181eb = { $a0 }/{ $a1 } أغنية
 # tr: {esperando} في انتظارك
 t-bd94470e = { $esperando } في انتظارك
 
+# pt: Agora não
+# tr: ليس الآن
+t-800b43bc = ليس الآن
+
+# pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+# tr: عشوائي. يتيح لي معرفة أن تقريرين أتيا من المكان نفسه، دون معرفة صاحبهما
+t-3fde3640 = عشوائي. يتيح لي معرفة أن تقريرين أتيا من المكان نفسه، دون معرفة صاحبهما
+
+# pt: Código desta instalação: {c}
+# tr: رمز هذا التثبيت: {c}
+t-b2418852 = رمز هذا التثبيت: { $c }
+
+# pt: Dar opinião
+# tr: إبداء الرأي
+t-5241eeea = إبداء الرأي
+
+# pt: De 1 a 5, quanto você gosta do app?
+# tr: من 1 إلى 5، ما مدى إعجابك بالتطبيق؟
+t-a5a8276f = من 1 إلى 5، ما مدى إعجابك بالتطبيق؟
+
+# pt: Deixar os nomes das músicas
+# tr: الإبقاء على أسماء المقاطع
+t-a596bdd7 = الإبقاء على أسماء المقاطع
+
+# pt: Desculpe por isso. Se você mandar o relatório, consigo ver o que levou ao erro e corrigir. Ele não leva seu nome, suas senhas nem suas músicas.
+# tr: آسف على ذلك. إذا أرسلت التقرير، أستطيع أن أرى ما أدى إلى الخطأ وأصلحه. لا يتضمن اسمك ولا كلمات مرورك ولا موسيقاك.
+t-4d72c944 = آسف على ذلك. إذا أرسلت التقرير، أستطيع أن أرى ما أدى إلى الخطأ وأصلحه. لا يتضمن اسمك ولا كلمات مرورك ولا موسيقاك.
+
+# pt: Dizer o que achou
+# tr: قل ما تفكر فيه
+t-1eae757f = قل ما تفكر فيه
+
+# pt: Em andamento
+# tr: قيد التقدم
+t-a777dfd6 = قيد التقدم
+
+# pt: Enviar
+# tr: إرسال
+t-4302a4a0 = إرسال
+
+# pt: Fechar
+# tr: إغلاق
+t-7a900460 = إغلاق
+
+# pt: Foi isto que saiu do seu computador.
+# tr: هذا ما غادر حاسوبك.
+t-c7d86e67 = هذا ما غادر حاسوبك.
+
+# pt: Ideia
+# tr: فكرة
+t-6089ee79 = فكرة
+
+# pt: Impede de usar
+# tr: يمنع الاستخدام
+t-1d8bd59d = يمنع الاستخدام
+
+# pt: Incomoda
+# tr: مزعج
+t-07a59a37 = مزعج
+
+# pt: Mandar
+# tr: إرسال
+t-78b4aae6 = إرسال
+
+# pt: Mandar junto o registro anônimo
+# tr: إرفاق السجل المجهول أيضًا
+t-fd8d1cb5 = إرفاق السجل المجهول أيضًا
+
+# pt: Mandar sozinho o relatório anônimo quando o app cair
+# tr: إرسال التقرير المجهول تلقائيًا عند تعطّل التطبيق
+t-dc69a727 = إرسال التقرير المجهول تلقائيًا عند تعطّل التطبيق
+
+# pt: Meus envios
+# tr: تقاريري
+t-27cce2c9 = تقاريري
+
+# pt: Na fila: sai quando houver conexão
+# tr: في الانتظار: سيُرسل عند توفر الاتصال
+t-fdd6860a = في الانتظار: سيُرسل عند توفر الاتصال
+
+# pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
+# tr: في الشاشة التالية يمكنك قراءة كل ما سيُرسل قبل الإرسال.
+t-1040bfb9 = في الشاشة التالية يمكنك قراءة كل ما سيُرسل قبل الإرسال.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: يصنع Audiophile شخص واحد في وقت فراغه. ليس لدي فريق اختبار ولا أرى ما يحدث على حاسوبك: لا أعلم بالمشكلة إلا عندما يخبرني بها أحد. كل تقرير، ولو كان صغيرًا، يساعدني على الإصلاح واختيار ما أفعله بعد ذلك. شكرًا لوجودك هنا.
+t-eb9127ed = يصنع Audiophile شخص واحد في وقت فراغه. ليس لدي فريق اختبار ولا أرى ما يحدث على حاسوبك: لا أعلم بالمشكلة إلا عندما يخبرني بها أحد. كل تقرير، ولو كان صغيرًا، يساعدني على الإصلاح واختيار ما أفعله بعد ذلك. شكرًا لوجودك هنا.
+
+# pt: O app fechou sozinho
+# tr: أُغلق التطبيق تلقائيًا
+t-24858e47 = أُغلق التطبيق تلقائيًا
+
+# pt: O app fechou sozinho da última vez
+# tr: أُغلق التطبيق تلقائيًا في المرة الماضية
+t-64604795 = أُغلق التطبيق تلقائيًا في المرة الماضية
+
+# pt: O envio direto ainda não está no ar. Salve em arquivo e mande para quem te passou o app. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: الإرسال المباشر غير متاح حتى الآن. احفظه في ملف وأرسله لمن زوّدك بالتطبيق. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+t-894a8361 = الإرسال المباشر غير متاح حتى الآن. احفظه في ملف وأرسله لمن زوّدك بالتطبيق. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+
+# pt: O que está funcionando e o que atrapalha? Dois minutos da sua opinião valem mais do que qualquer teste que eu consiga fazer sozinho.
+# tr: ما الذي يعمل جيدًا، وما الذي يعيقك؟ دقيقتان من رأيك أثمن من أي اختبار أستطيع إجراءه وحدي.
+t-41119c3c = ما الذي يعمل جيدًا، وما الذي يعيقك؟ دقيقتان من رأيك أثمن من أي اختبار أستطيع إجراءه وحدي.
+
+# pt: O que foi enviado
+# tr: تم الإرسال
+t-26134449 = تم الإرسال
+
+# pt: O que vai sair
+# tr: ما سيُرسل
+t-35086f9e = ما سيُرسل
+
+# pt: Opinião
+# tr: رأي
+t-e78a9b97 = رأي
+
+# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
+# tr: آخر الخطوات داخل التطبيق، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته
+t-97b8f8d6 = آخر الخطوات داخل التطبيق، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته
+
+# pt: Problema
+# tr: مشكلة
+t-05f501a7 = مشكلة
+
+# pt: Quanto atrapalha?
+# tr: ما مدى إزعاجها؟
+t-a5997b34 = ما مدى إزعاجها؟
+
+# pt: Recebido
+# tr: تم الاستلام
+t-9cb40c30 = تم الاستلام
+
+# pt: Recusado
+# tr: مرفوض
+t-d203d3f5 = مرفوض
+
+# pt: Relatar um problema
+# tr: الإبلاغ عن مشكلة
+t-fddc0e6a = الإبلاغ عن مشكلة
+
+# pt: Resolvido
+# tr: تم الحل
+t-d047fc62 = تم الحل
+
+# pt: Resolvido na versão {v}
+# tr: تم الحل في الإصدار {v}
+t-d7a01a66 = تم الحل في الإصدار { $v }
+
+# pt: Salvar em arquivo
+# tr: حفظ في ملف
+t-78f2733d = حفظ في ملف
+
+# pt: Sugerir uma ideia
+# tr: اقتراح فكرة
+t-36bb9855 = اقتراح فكرة
+
+# pt: Só quando o problema é com uma faixa ou um álbum específico
+# tr: فقط عندما تتعلق المشكلة بمقطع أو ألبوم محدد
+t-f1e1c351 = فقط عندما تتعلق المشكلة بمقطع أو ألبوم محدد
+
+# pt: Tirar da lista
+# tr: إزالة من القائمة
+t-fef79ebd = إزالة من القائمة
+
+# pt: Um instante…
+# tr: لحظة…
+t-d96830eb = لحظة…
+
+# pt: Ver o relatório
+# tr: عرض التقرير
+t-03f2e24b = عرض التقرير
+
+# pt: Você já usa o Audiophile há uma semana
+# tr: تستخدم Audiophile منذ أسبوع
+t-7ef29758 = تستخدم Audiophile منذ أسبوع
+
+# pt: Você pode ler cada um em Meus envios
+# tr: يمكنك قراءة كل تقرير في تقاريري
+t-5487c590 = يمكنك قراءة كل تقرير في تقاريري
+
+# pt: nº {n}
+# tr: رقم {n}
+t-f7b61be5 = رقم { $n }
+
+# pt: É isto, e só isto, que sai do seu computador. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: هذا فقط، ولا شيء غيره، يغادر حاسوبك. يُرسل إلى صندوق خاص لا يقرؤه إلا المطور. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+t-8b4ef3be = هذا فقط، ولا شيء غيره، يغادر حاسوبك. يُرسل إلى صندوق خاص لا يقرؤه إلا المطور. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+
+# pt: É um detalhe
+# tr: أمر بسيط
+t-f2edd7de = أمر بسيط
+
 # pt: Adicionar da biblioteca
 # tr: إضافة من المكتبة
 t-c7515538 = إضافة من المكتبة
@@ -8196,10 +8484,6 @@ t-fb75d413 = تصدير { $a0 }
 # pt: Faixas que casam com
 # tr: الأغاني التي تطابق
 t-b3271972 = الأغاني التي تطابق
-
-# pt: Fechar
-# tr: إغلاق
-t-7a900460 = إغلاق
 
 # pt: Importar playlist…
 # tr: استيراد قائمة تشغيل…
@@ -9220,10 +9504,6 @@ t-c5070567 = اختبار البحث
 # pt: Testar a porta
 # tr: اختبار المنفذ
 t-89342fb3 = اختبار المنفذ
-
-# pt: Tirar da lista
-# tr: إزالة من القائمة
-t-fef79ebd = إزالة من القائمة
 
 # pt: Tirar da lista ao concluir
 # tr: الإزالة من القائمة عند الاكتمال
@@ -10573,6 +10853,10 @@ t-b895928b = الإعدادات (Ctrl ,)
 # tr: إغلاق (Ctrl W)
 t-b360458f = إغلاق (Ctrl W)
 
+# pt: Feedback: relatar um problema ou sugerir
+# tr: ملاحظات: الإبلاغ عن مشكلة أو اقتراح فكرة
+t-92de8eee = ملاحظات: الإبلاغ عن مشكلة أو اقتراح فكرة
+
 # pt: Você
 # tr: أنت
 t-24fc469e = أنت
@@ -11432,6 +11716,10 @@ t-6909cdda = john coltrane
 # pt: modal jazz
 # tr: modal jazz
 t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: أمس
+t-6638dff2 = أمس
 
 # pt: ouvindo A Love Supreme
 # tr: يستمع إلى A Love Supreme

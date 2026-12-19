@@ -23,13 +23,19 @@ pub fn ligar(dir: &Path, nivel: &str, dias: usize, na_tela: bool) -> std::io::Re
         .build(dir)
         .map_err(std::io::Error::other)?;
     let (escritor, guarda) = tracing_appender::non_blocking(arquivo);
-    let filtro = EnvFilter::try_from_env("AUDIOPHILE_LOG").unwrap_or_else(|_| EnvFilter::new(nivel));
+    let filtro = || EnvFilter::try_from_env("AUDIOPHILE_LOG").unwrap_or_else(|_| EnvFilter::new(nivel));
     let tela = na_tela.then(|| fmt::layer().with_writer(std::io::stderr).with_target(false).compact());
     // segunda chamada no mesmo processo (testes) não é erro
     let _ = tracing_subscriber::registry()
-        .with(filtro)
-        .with(fmt::layer().with_writer(escritor).with_ansi(false))
-        .with(tela)
+        .with(
+            fmt::layer()
+                .with_writer(escritor)
+                .with_ansi(false)
+                .with_filter(filtro()),
+        )
+        .with(tela.with_filter(filtro()))
+        // a trilha guarda o detalhe mesmo com o arquivo no nível normal
+        .with(crate::trilha::Camada.with_filter(crate::trilha::filtro()))
         .try_init();
     Ok(guarda)
 }

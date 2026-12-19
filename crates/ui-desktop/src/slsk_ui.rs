@@ -948,6 +948,7 @@ impl Casca {
         let Some(e) = self.social_evento(e) else { return };
         match e {
             Evento::Estado(s) => {
+                tracing::info!("soulseek: {}", engine::trilha::nome_da_acao(&s));
                 let antes = self.slsk.conectado();
                 match &s {
                     Estado::Conectado { usuario, .. } if !antes => {

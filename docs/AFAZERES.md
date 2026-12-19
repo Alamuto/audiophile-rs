@@ -1,13 +1,14 @@
 # Lista de afazeres (ordem de implementação)
 
-Planejado em 14/12/2026. Só o item 1 foi implementado (18/12, na 1.0.10; ver `docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
+Planejado em 14/12/2026. O item 1 e a parte do PC do item 2 estão implementados (18/12, na 1.0.10, ainda não publicada; ver
+`docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
 nova de usar o app; depois cada item vem antes dos que dependem dele (o tutorial explica a conta do Soulseek e a
 importação do Spotify, então vem depois dos dois).
 
 | # | Item | Por que nesta posição | Versão prevista |
 |---|------|------------------------|-----------------|
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
-| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12 | 1.0.11 |
+| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12; faltam pôr o receptor no ar e o celular | 1.0.10 (PC) |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
@@ -114,6 +115,20 @@ assim. Então o nosso login já devia criar a conta: alguma coisa no caminho de 
 ---
 
 ## 2. Logs anônimos e aba de Feedback
+
+> **Estado em 18/12/2026.** Pronto no PC: trilha de passos, relato anônimo com prévia, fila, envio automático
+> opcional, aba de Feedback, "Relatar isso", cartão dos 7 dias e receptor (testado neste computador com um GitHub
+> de mentira).
+>
+> **Falta o usuário:** pôr o receptor no ar (`tools/receptor-feedback/LEIA-ME.md`). Até lá o app oferece "Salvar em
+> arquivo".
+>
+> **Falta fazer:**
+> - celular: Mais › Feedback, trilha própria e envio pelo PC;
+> - captura da janela como anexo;
+> - ideias parecidas já enviadas (mostraria texto privado de outras pessoas: precisa de outra forma);
+> - "Melhorias que vieram de vocês" (só faz sentido depois dos primeiros relatos);
+> - resumo de memória, disco, rede e firewall no retrato.
 
 **Por quê.** O projeto tem um desenvolvedor só. Sem retorno de fora, problemas como o da conta do Soulseek só
 aparecem quando alguém por acaso conta. O app precisa pedir retorno de forma clara e tornar o envio fácil.
