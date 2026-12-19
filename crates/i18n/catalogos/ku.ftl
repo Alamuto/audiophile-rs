@@ -3508,6 +3508,10 @@ t-5a237e65 = Koleksiyonê bi tevlihevî lê bide
 # tr: Piştre lê bide
 t-02a263b4 = Piştre lê bide
 
+# pt: Trazer do Spotify
+# tr: Ji Spotify bîne
+t-5b24e19a = Ji Spotify bîne
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wîkîpediya û Wikimedia Commons
 t-25b0411e = Wîkîpediya û Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEME
 # tr: Tema û rengê sereke. Dema stranek lê tê dan, reng ji bergê tê; ev dema berg reng tune be derbas dibe. Her tişt di Mîheng → Xuyang de ye.
 t-dd0422d1 = Tema û rengê sereke. Dema stranek lê tê dan, reng ji bergê tê; ev dema berg reng tune be derbas dibe. Her tişt di Mîheng → Xuyang de ye.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Stranên ku hez dikî û lîsteyên lêdanê bîne. Dikarî paşê jî ji Destpêkê bikî.
+t-bd9cc171 = Stranên ku hez dikî û lîsteyên lêdanê bîne. Dikarî paşê jî ji Destpêkê bikî.
+
 # pt: Um pedido
 # tr: Daxwazek
 t-58ed8214 = Daxwazek
@@ -5408,6 +5416,10 @@ t-58ed8214 = Daxwazek
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Lêderek ji bo koleksiyona te: deng wekî di pelê de ye derdikeve, berg reng didin û tiştek bi muzîkê re ji bo baldariyê nakeve pêşbaziyê. Du gavên bilez.
 t-156c40e0 = Lêderek ji bo koleksiyona te: deng wekî di pelê de ye derdikeve, berg reng didin û tiştek bi muzîkê re ji bo baldariyê nakeve pêşbaziyê. Du gavên bilez.
+
+# pt: Vem do Spotify?
+# tr: Ji Spotify tê?
+t-0c1955d7 = Ji Spotify tê?
 
 # pt: pula as boas-vindas
 # tr: bi xêrhatinê derbaz dike
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Di bin 80% piştrastiyê de li benda pejirandina te ye
 # pt: Abre minimizado ao entrar no Windows
 # tr: Dema têketina Windows biçûkkirî vedibe
 t-592b2dd0 = Dema têketina Windows biçûkkirî vedibe
-
-# pt: Abrir
-# tr: Veke
-t-5a216c13 = Veke
 
 # pt: Abrir a pasta de temas
 # tr: Peldanka temayan veke
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } ji { $a0 } girêdayî
 # tr: {salas} · {conversas} · {online} ji {amigos} girêdayî
 t-9837bebc = { $salas } · { $conversas } · { $online } ji { $amigos } girêdayî
 
+# pt: A Esteira achou mais de uma versão
+# tr: Boriya PC ji yekê zêdetir guhertoy dît
+t-9f4bea12 = Boriya PC ji yekê zêdetir guhertoy dît
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Boriya PC girtî ye: ew e ku muzîkê dadixe
+t-d360aa58 = Boriya PC girtî ye: ew e ku muzîkê dadixe
+
+# pt: Abra o Exportify no navegador
+# tr: Exportify di gerokê de veke
+t-2b076fd0 = Exportify di gerokê de veke
+
+# pt: Abrindo o arquivo
+# tr: Pel tê vekirin
+t-be0da118 = Pel tê vekirin
+
+# pt: Abrir a Esteira
+# tr: Boriya PC veke
+t-fbaeac3b = Boriya PC veke
+
+# pt: Abrir o Exportify
+# tr: Exportify veke
+t-11eb0716 = Exportify veke
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Lîsteyên lêdanê bi xwe tije dibin dema ku stran digihin.
+t-2d9bcef8 = Lîsteyên lêdanê bi xwe tije dibin dema ku stran digihin.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Hêdî hêdî dadixe, pêşî stranên ku hez dikî
+t-34420d85 = Hêdî hêdî dadixe, pêşî stranên ku hez dikî
+
+# pt: Baixando as últimas
+# tr: Ya dawî tê dakêşandin
+t-bf19d938 = Ya dawî tê dakêşandin
+
+# pt: Baixar o que falta
+# tr: Yên ku kêm in dakêşe
+t-ebfdbc1a = Yên ku kêm in dakêşe
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Li “{a0}” bikirtîne, bi Spotify têkeve û paşê li “{a1}” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
+t-21fd3c9b = Li “{ $a0 }” bikirtîne, bi Spotify têkeve û paşê li “{ $a1 }” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Berhevkirin bi koleksiyona te re: {a0} ji {a1} stran
+t-2f27e5d6 = Berhevkirin bi koleksiyona te re: { $a0 } ji { $a1 } stran
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Bibîne çi tê. Berî ku pejirînî tiştek naguhere.
+t-9635092c = Bibîne çi tê. Berî ku pejirînî tiştek naguhere.
+
+# pt: Deixar de fora
+# tr: Derxe
+t-66306b23 = Derxe
+
+# pt: Downloads do Spotify em pausa
+# tr: Dakêşanên Spotify rawestiyan
+t-e1f37e67 = Dakêşanên Spotify rawestiyan
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
+t-9cbe307f = Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
+
+# pt: Escolher arquivo
+# tr: Pel hilbijêre
+t-f4bb09b3 = Pel hilbijêre
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Li benda girêdana Soulseek
+t-23e2d11a = Li benda girêdana Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Li benda hilbijartina te: {a0}
+t-b719bcf6 = Li benda hilbijartina te: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Li benda pelê di peldanka Downloads de…
+t-909ea399 = Li benda pelê di peldanka Downloads de…
+
+# pt: Esperando {a0} do Spotify
+# tr: Li benda {a0} ji Spotify
+t-07acb5d4 = Li benda { $a0 } ji Spotify
+
+# pt: Exporte tudo
+# tr: Hemû derxe
+t-d568f618 = Hemû derxe
+
+# pt: Falta
+# tr: Winda
+t-9364068b = Winda
+
+# pt: Faltam cerca de {a0} dias
+# tr: Nêzîkî {a0} roj ma
+t-7e1ecc45 = Nêzîkî { $a0 } roj ma
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Pel berê heye? Li vir bavêje
+t-e8e50cbd = Pel berê heye? Li vir bavêje
+
+# pt: Lendo o que veio do Spotify
+# tr: Ya ji Spotify hatî tê xwendin
+t-7346d141 = Ya ji Spotify hatî tê xwendin
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Nêzîkî {a0} roj digire. Her dem dikarî rawestînî.
+t-620ad507 = Nêzîkî { $a0 } roj digire. Her dem dikarî rawestînî.
+
+# pt: Ligar a Esteira
+# tr: Boriya PC vekire
+t-da75ad7c = Boriya PC vekire
+
+# pt: Marque pelo menos uma linha
+# tr: Bi kêmanî rêzekê nîşan bike
+t-3d4cdba9 = Bi kêmanî rêzekê nîşan bike
+
+# pt: Músicas curtidas → Amei
+# tr: Stranên ku hez dikî → Min hez kir
+t-0585d859 = Stranên ku hez dikî → Min hez kir
+
+# pt: Músicas por dia
+# tr: Stran her roj
+t-00fd8919 = Stran her roj
+
+# pt: Nada agora
+# tr: Niha tiştek tune
+t-9f4d74bb = Niha tiştek tune
+
+# pt: Nada esperando para baixar
+# tr: Tiştek li benda dakêşanê tune
+t-a12cab6f = Tiştek li benda dakêşanê tune
+
+# pt: Nenhuma, baixar
+# tr: Ne yek, dakêşe
+t-f7fef35c = Ne yek, dakêşe
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Li Soulseek kes tê û diçe: dibe ku carek din bixebite
+t-a7b781b5 = Li Soulseek kes tê û diçe: dibe ku carek din bixebite
+
+# pt: Não achadas: {a0}
+# tr: Nehatin dîtin: {a0}
+t-b888b940 = Nehatin dîtin: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify navên lîsteyan dike tîpên biçûk. Paşê dikarî nav biguherînî.
+t-f7902a31 = Exportify navên lîsteyan dike tîpên biçûk. Paşê dikarî nav biguherînî.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Dema dakêşan xelas bibe, pel bixwe tê naskirin.
+t-591b7aed = Dema dakêşan xelas bibe, pel bixwe tê naskirin.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Sînorê îro qediya. Sibê bixwe didomîne.
+t-9e9b6c04 = Sînorê îro qediya. Sibê bixwe didomîne.
+
+# pt: O que você já ouviu → Histórico
+# tr: Ya ku jixwe guhdarî kirî → Dîrok
+t-df66952f = Ya ku jixwe guhdarî kirî → Dîrok
+
+# pt: Para conferir
+# tr: Ji bo kontrolkirinê
+t-52283dd3 = Ji bo kontrolkirinê
+
+# pt: Para conferir: {a0}
+# tr: Ji bo kontrolkirinê: {a0}
+t-e98d648e = Ji bo kontrolkirinê: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Wek hev dixuyin, lê nekarîn bi ewle bibêjin. Kîjan rast e?
+t-14f94599 = Wek hev dixuyin, lê nekarîn bi ewle bibêjin. Kîjan rast e?
+
+# pt: Pedida
+# tr: Hatiye xwestin
+t-f77a20f6 = Hatiye xwestin
+
+# pt: Pedir ao Spotify
+# tr: Ji Spotify bixwaze
+t-c7dc985d = Ji Spotify bixwaze
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Bi Boriya PC, pêşî stranên ku hez dikî
+t-cc67b7c5 = Bi Boriya PC, pêşî stranên ku hez dikî
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Cihê dîskê kêm e: ji bo domandinê hinekî vala bike
+t-05d50d0e = Cihê dîskê kêm e: ji bo domandinê hinekî vala bike
+
+# pt: Quer também o que você já ouviu?
+# tr: Ya ku jixwe guhdarî kirî jî dixwazî?
+t-622cad71 = Ya ku jixwe guhdarî kirî jî dixwazî?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: .zip an .csv ya Exportify û .zip ya ku Spotify bixwe dişîne qebûl dike
+t-c0ffc7df = {""}.zip an .csv ya Exportify û .zip ya ku Spotify bixwe dişîne qebûl dike
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî vê derê datîne. Ya ku jixwe heye bi lez tê danîn.
+t-7d5754cd = Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî vê derê datîne. Ya ku jixwe heye bi lez tê danîn.
+
+# pt: Só as curtidas
+# tr: Tenê yên hezkirî
+t-8946065b = Tenê yên hezkirî
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî di çend deqeyan de bîne.
+t-2fa65601 = Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî di çend deqeyan de bîne.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Dîsa anîna tenê ya nû zêde dike. Ya ku te li vir guhertiye dimîne.
+t-b80f158e = Dîsa anîna tenê ya nû zêde dike. Ya ku te li vir guhertiye dimîne.
+
+# pt: Trazer outro arquivo
+# tr: Pelek din bîne
+t-72cf11c3 = Pelek din bîne
+
+# pt: Trazer para o Audiophile
+# tr: Ji bo Audiophile bîne
+t-d876f02c = Ji bo Audiophile bîne
+
+# pt: Tudo cabe num dia só
+# tr: Hemû di rojekê de dibe
+t-6b04beb9 = Hemû di rojekê de dibe
+
+# pt: Ver as playlists
+# tr: Lîsteyên lêdanê bibîne
+t-4b67b3c9 = Lîsteyên lêdanê bibîne
+
+# pt: Voltar ao andamento
+# tr: Vegere pêşveçûnê
+t-c2a4417a = Vegere pêşveçûnê
+
+# pt: Volte para cá
+# tr: Vir vegere
+t-05d8efa8 = Vir vegere
+
+# pt: de {a0} já na coleção
+# tr: ji {a0} jixwe di koleksiyonê de
+t-e2f72c22 = ji { $a0 } jixwe di koleksiyonê de
+
+# pt: falta 1
+# tr: 1 winda ye
+t-845c19e0 = 1 winda ye
+
+# pt: faltam
+# tr: winda
+t-7a22bdf2 = winda
+
+# pt: faltam {a0}
+# tr: {a0} winda ne
+t-373617d1 = { $a0 } winda ne
+
+# pt: já na coleção
+# tr: jixwe di koleksiyonê de
+t-33d98314 = jixwe di koleksiyonê de
+
+# pt: para baixar
+# tr: ji bo dakêşanê
+t-ed748ef6 = ji bo dakêşanê
+
+# pt: para conferir
+# tr: ji bo kontrolkirinê
+t-034616b3 = ji bo kontrolkirinê
+
+# pt: você apagou esta playlist aqui
+# tr: te vê lîsteyê vê derê jê kir
+t-8969c934 = te vê lîsteyê vê derê jê kir
+
+# pt: {a0} baixando
+# tr: {a0} tê dakêşandin
+t-2e8d55e8 = { $a0 } tê dakêşandin
+
+# pt: {a0} livres no disco
+# tr: {a0} vala li dîskê
+t-c732a172 = { $a0 } vala li dîskê
+
+# pt: {a0} na coleção
+# tr: {a0} di koleksiyonê de
+t-d52cdf8d = { $a0 } di koleksiyonê de
+
+# pt: {a0} na fila
+# tr: {a0} di rêzê de
+t-f036f603 = { $a0 } di rêzê de
+
+# pt: {a0} na lista de desejos
+# tr: {a0} di lîsteya daxwazan de
+t-eb8dcd0a = { $a0 } di lîsteya daxwazan de
+
+# pt: {a0} para conferir
+# tr: {a0} ji bo kontrolkirinê
+t-c056d1a6 = { $a0 } ji bo kontrolkirinê
+
+# pt: {a0} pedidas hoje
+# tr: {a0} îro hatine xwestin
+t-e7c372fe = { $a0 } îro hatine xwestin
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Albûmên tomarkirî → Lîsteya daxwazan
+t-708378d4 = Albûmên tomarkirî → Lîsteya daxwazan
+
+# pt: É esta
+# tr: Ev e
+t-9add98fc = Ev e
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Bijarte ye. Dîroka xwe ji Spotify bixwaze: di çend rojan de bi e-nameyê tê, û .zip vê derê bavêje.
+t-d82b3002 = Bijarte ye. Dîroka xwe ji Spotify bixwaze: di çend rojan de bi e-nameyê tê, û .zip vê derê bavêje.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Malperek belaş û çavkaniya vekirî ya kesên din e. Tu li ser rûpela Spotify bixwe têdikevî, û Audiophile şîfreya te nabîne.
+t-127df904 = Malperek belaş û çavkaniya vekirî ya kesên din e. Tu li ser rûpela Spotify bixwe têdikevî, û Audiophile şîfreya te nabîne.
+
 # pt: A fila está vazia
 # tr: Rêz vala ye
 t-dd7d8f01 = Rêz vala ye
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } destûra odeyê ji dest da
 # pt: atenção
 # tr: hişyar be
 t-abed719c = hişyar be
+
+# pt: Abrir
+# tr: Veke
+t-5a216c13 = Veke
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Ji Spotify nehat anîn: {e}
+t-762b1e47 = Ji Spotify nehat anîn: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Qediya: ya ku te nîşan kiriye jixwe vir e.
+t-0e1d78cf = Qediya: ya ku te nîşan kiriye jixwe vir e.
+
+# pt: não reconheci este arquivo
+# tr: ev pel nehat naskirin
+t-bdf5b9bc = ev pel nehat naskirin
+
+# pt: o arquivo é grande demais
+# tr: pel pir mezin e
+t-a69ec6bd = pel pir mezin e
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml a pakêta temayê barnekir ({e}); standard tê bikaranîn.

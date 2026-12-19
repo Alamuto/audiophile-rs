@@ -21,6 +21,10 @@ começa quando o anterior está verde.
 
 ## Depois da 1.0
 
+**Em main, ainda sem versão (19/12):** "Trazer do Spotify" no PC, a primeira parte da 1.1 (`docs/AFAZERES.md`, item 3).
+Testado com .zips montados à mão (leitura, associação, reimportação, fila com limite, histórico) e na janela, em claro e
+escuro, com um perfil de teste. Para a prova real: abrir a tela, exportar no Exportify e conferir a prévia.
+
 Os problemas que você achar no uso real (L7–L10) viram a 1.0.1. Depois disso vem a R10 (paridade com o SoulSync,
 começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 

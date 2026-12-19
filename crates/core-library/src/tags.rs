@@ -214,6 +214,31 @@ pub fn ler(caminho: &Path) -> Lido {
     Lido { faixa: f, capa }
 }
 
+/// Só o ISRC do arquivo (sem capa nem propriedades: é barato). Vazio sem etiqueta.
+pub fn isrc(caminho: &Path) -> String {
+    let op = lofty::config::ParseOptions::new()
+        .read_properties(false)
+        .read_cover_art(false);
+    let Ok(arq) = lofty::probe::Probe::open(caminho).and_then(|p| p.options(op).read()) else {
+        return String::new();
+    };
+    arq.tags()
+        .iter()
+        .find_map(|t| t.get_string(ItemKey::Isrc))
+        .map(isrc_limpo)
+        .unwrap_or_default()
+}
+
+/// "BR-ABC-12-34567" → "BRABC1234567"; vazio se não parece um ISRC.
+pub fn isrc_limpo(s: &str) -> String {
+    let t: String = s
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .map(|c| c.to_ascii_uppercase())
+        .collect();
+    if t.len() == 12 { t } else { String::new() }
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;

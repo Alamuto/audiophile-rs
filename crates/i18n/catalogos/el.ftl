@@ -3508,6 +3508,10 @@ t-5a237e65 = Τυχαία αναπαραγωγή της συλλογής
 # tr: Αναπαραγωγή στη συνέχεια
 t-02a263b4 = Αναπαραγωγή στη συνέχεια
 
+# pt: Trazer do Spotify
+# tr: Εισαγωγή από το Spotify
+t-5b24e19a = Εισαγωγή από το Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia και Wikimedia Commons
 t-25b0411e = Wikipedia και Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = ΘΕΜΑ
 # tr: Θέμα και χρώμα έμφασης. Όταν παίζει ένα τραγούδι, το χρώμα προέρχεται από το εξώφυλλο· αυτό ισχύει όταν το εξώφυλλο δεν έχει χρώμα. Όλα βρίσκονται στις Ρυθμίσεις → Εμφάνιση.
 t-dd0422d1 = Θέμα και χρώμα έμφασης. Όταν παίζει ένα τραγούδι, το χρώμα προέρχεται από το εξώφυλλο· αυτό ισχύει όταν το εξώφυλλο δεν έχει χρώμα. Όλα βρίσκονται στις Ρυθμίσεις → Εμφάνιση.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Φέρε τα αγαπημένα σου τραγούδια και τις λίστες σου. Μπορείς να το κάνεις και αργότερα, από την Αρχική.
+t-bd9cc171 = Φέρε τα αγαπημένα σου τραγούδια και τις λίστες σου. Μπορείς να το κάνεις και αργότερα, από την Αρχική.
+
 # pt: Um pedido
 # tr: Ένα αίτημα
 t-58ed8214 = Ένα αίτημα
@@ -5408,6 +5416,10 @@ t-58ed8214 = Ένα αίτημα
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Ένα πρόγραμμα αναπαραγωγής για τη συλλογή σας: ο ήχος βγαίνει όπως είναι στο αρχείο, τα εξώφυλλα δίνουν το χρώμα και τίποτα δεν διεκδικεί την προσοχή από τη μουσική. Δύο γρήγορα βήματα.
 t-156c40e0 = Ένα πρόγραμμα αναπαραγωγής για τη συλλογή σας: ο ήχος βγαίνει όπως είναι στο αρχείο, τα εξώφυλλα δίνουν το χρώμα και τίποτα δεν διεκδικεί την προσοχή από τη μουσική. Δύο γρήγορα βήματα.
+
+# pt: Vem do Spotify?
+# tr: Έρχεσαι από το Spotify;
+t-0c1955d7 = Έρχεσαι από το Spotify;
 
 # pt: pula as boas-vindas
 # tr: παραλείπει το καλωσόρισμα
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Κάτω από 80% βεβαιότητα, περιμένει την
 # pt: Abre minimizado ao entrar no Windows
 # tr: Ανοίγει ελαχιστοποιημένο όταν συνδέεστε στα Windows
 t-592b2dd0 = Ανοίγει ελαχιστοποιημένο όταν συνδέεστε στα Windows
-
-# pt: Abrir
-# tr: Άνοιγμα
-t-5a216c13 = Άνοιγμα
 
 # pt: Abrir a pasta de temas
 # tr: Άνοιγμα του φακέλου θεμάτων
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } από { $a0 } online
 # tr: {salas} · {conversas} · {online} από {amigos} online
 t-9837bebc = { $salas } · { $conversas } · { $online } από { $amigos } online
 
+# pt: A Esteira achou mais de uma versão
+# tr: Η Γραμμή επεξεργασίας βρήκε περισσότερες από μία εκδόσεις
+t-9f4bea12 = Η Γραμμή επεξεργασίας βρήκε περισσότερες από μία εκδόσεις
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Η Γραμμή επεξεργασίας είναι κλειστή: αυτή κατεβάζει τη μουσική
+t-d360aa58 = Η Γραμμή επεξεργασίας είναι κλειστή: αυτή κατεβάζει τη μουσική
+
+# pt: Abra o Exportify no navegador
+# tr: Άνοιξε το Exportify στο πρόγραμμα περιήγησης
+t-2b076fd0 = Άνοιξε το Exportify στο πρόγραμμα περιήγησης
+
+# pt: Abrindo o arquivo
+# tr: Άνοιγμα αρχείου
+t-be0da118 = Άνοιγμα αρχείου
+
+# pt: Abrir a Esteira
+# tr: Άνοιγμα της Γραμμής επεξεργασίας
+t-fbaeac3b = Άνοιγμα της Γραμμής επεξεργασίας
+
+# pt: Abrir o Exportify
+# tr: Άνοιγμα του Exportify
+t-11eb0716 = Άνοιγμα του Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Οι λίστες συμπληρώνονται μόνες τους καθώς φτάνουν τα τραγούδια.
+t-2d9bcef8 = Οι λίστες συμπληρώνονται μόνες τους καθώς φτάνουν τα τραγούδια.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Κατέβασμα σταδιακά, πρώτα τα αγαπημένα
+t-34420d85 = Κατέβασμα σταδιακά, πρώτα τα αγαπημένα
+
+# pt: Baixando as últimas
+# tr: Κατέβασμα των τελευταίων
+t-bf19d938 = Κατέβασμα των τελευταίων
+
+# pt: Baixar o que falta
+# tr: Κατέβασμα των ελλειπόντων
+t-ebfdbc1a = Κατέβασμα των ελλειπόντων
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Κάνε κλικ στο «{a0}», συνδέσου με το Spotify και μετά κάνε κλικ στο «{a1}». Με πολλές λίστες μπορεί να χρειαστούν μερικά λεπτά.
+t-21fd3c9b = Κάνε κλικ στο «{ $a0 }», συνδέσου με το Spotify και μετά κάνε κλικ στο «{ $a1 }». Με πολλές λίστες μπορεί να χρειαστούν μερικά λεπτά.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Σύγκριση με τη συλλογή σου: {a0} από {a1} κομμάτια
+t-2f27e5d6 = Σύγκριση με τη συλλογή σου: { $a0 } από { $a1 } κομμάτια
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Δες τι έρχεται. Τίποτα δεν αλλάζει πριν επιβεβαιώσεις.
+t-9635092c = Δες τι έρχεται. Τίποτα δεν αλλάζει πριν επιβεβαιώσεις.
+
+# pt: Deixar de fora
+# tr: Παράλειψη
+t-66306b23 = Παράλειψη
+
+# pt: Downloads do Spotify em pausa
+# tr: Τα downloads του Spotify σε παύση
+t-e1f37e67 = Τα downloads του Spotify σε παύση
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Σημειώνεται ως προερχόμενο από το Spotify και δεν στέλνεται στο Last.fm
+t-9cbe307f = Σημειώνεται ως προερχόμενο από το Spotify και δεν στέλνεται στο Last.fm
+
+# pt: Escolher arquivo
+# tr: Επιλογή αρχείου
+t-f4bb09b3 = Επιλογή αρχείου
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Αναμονή για σύνδεση με το Soulseek
+t-23e2d11a = Αναμονή για σύνδεση με το Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Αναμονή για την επιλογή σου: {a0}
+t-b719bcf6 = Αναμονή για την επιλογή σου: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Αναμονή για το αρχείο στον φάκελο Λήψεις…
+t-909ea399 = Αναμονή για το αρχείο στον φάκελο Λήψεις…
+
+# pt: Esperando {a0} do Spotify
+# tr: Αναμονή για {a0} από το Spotify
+t-07acb5d4 = Αναμονή για { $a0 } από το Spotify
+
+# pt: Exporte tudo
+# tr: Εξαγωγή όλων
+t-d568f618 = Εξαγωγή όλων
+
+# pt: Falta
+# tr: Λείπει
+t-9364068b = Λείπει
+
+# pt: Faltam cerca de {a0} dias
+# tr: Περίπου {a0} μέρες ακόμα
+t-7e1ecc45 = Περίπου { $a0 } μέρες ακόμα
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Έχεις ήδη το αρχείο; Άφησέ το εδώ
+t-e8e50cbd = Έχεις ήδη το αρχείο; Άφησέ το εδώ
+
+# pt: Lendo o que veio do Spotify
+# tr: Διαβάζονται όσα ήρθαν από το Spotify
+t-7346d141 = Διαβάζονται όσα ήρθαν από το Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Διαρκεί περίπου {a0} μέρες. Μπορείς να κάνεις παύση όποτε θέλεις.
+t-620ad507 = Διαρκεί περίπου { $a0 } μέρες. Μπορείς να κάνεις παύση όποτε θέλεις.
+
+# pt: Ligar a Esteira
+# tr: Ενεργοποίηση της Γραμμής επεξεργασίας
+t-da75ad7c = Ενεργοποίηση της Γραμμής επεξεργασίας
+
+# pt: Marque pelo menos uma linha
+# tr: Επίλεξε τουλάχιστον μία γραμμή
+t-3d4cdba9 = Επίλεξε τουλάχιστον μία γραμμή
+
+# pt: Músicas curtidas → Amei
+# tr: Αγαπημένα τραγούδια → Αγαπήθηκε
+t-0585d859 = Αγαπημένα τραγούδια → Αγαπήθηκε
+
+# pt: Músicas por dia
+# tr: Τραγούδια ανά μέρα
+t-00fd8919 = Τραγούδια ανά μέρα
+
+# pt: Nada agora
+# tr: Τίποτα τώρα
+t-9f4d74bb = Τίποτα τώρα
+
+# pt: Nada esperando para baixar
+# tr: Τίποτα δεν περιμένει για κατέβασμα
+t-a12cab6f = Τίποτα δεν περιμένει για κατέβασμα
+
+# pt: Nenhuma, baixar
+# tr: Καμία, κατέβασέ το
+t-f7fef35c = Καμία, κατέβασέ το
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Στο Soulseek οι χρήστες μπαινοβγαίνουν: ίσως πετύχει κάποια άλλη στιγμή
+t-a7b781b5 = Στο Soulseek οι χρήστες μπαινοβγαίνουν: ίσως πετύχει κάποια άλλη στιγμή
+
+# pt: Não achadas: {a0}
+# tr: Δεν βρέθηκαν: {a0}
+t-b888b940 = Δεν βρέθηκαν: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Το Exportify μετατρέπει τα ονόματα των λιστών σε πεζά. Μπορείς να τα μετονομάσεις αργότερα.
+t-f7902a31 = Το Exportify μετατρέπει τα ονόματα των λιστών σε πεζά. Μπορείς να τα μετονομάσεις αργότερα.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Το αρχείο αναγνωρίζεται μόνο του μόλις ολοκληρωθεί το κατέβασμα.
+t-591b7aed = Το αρχείο αναγνωρίζεται μόνο του μόλις ολοκληρωθεί το κατέβασμα.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Το όριο του σήμερα τελείωσε. Συνεχίζει μόνο του αύριο.
+t-9e9b6c04 = Το όριο του σήμερα τελείωσε. Συνεχίζει μόνο του αύριο.
+
+# pt: O que você já ouviu → Histórico
+# tr: Όσα έχεις ήδη ακούσει → Ιστορικό
+t-df66952f = Όσα έχεις ήδη ακούσει → Ιστορικό
+
+# pt: Para conferir
+# tr: Για έλεγχο
+t-52283dd3 = Για έλεγχο
+
+# pt: Para conferir: {a0}
+# tr: Για έλεγχο: {a0}
+t-e98d648e = Για έλεγχο: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Μοιάζουν ίδια, αλλά δεν είναι σίγουρο. Ποιο είναι το σωστό;
+t-14f94599 = Μοιάζουν ίδια, αλλά δεν είναι σίγουρο. Ποιο είναι το σωστό;
+
+# pt: Pedida
+# tr: Ζητήθηκε
+t-f77a20f6 = Ζητήθηκε
+
+# pt: Pedir ao Spotify
+# tr: Ζήτα από το Spotify
+t-c7dc985d = Ζήτα από το Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Μέσω της Γραμμής επεξεργασίας, πρώτα τα αγαπημένα
+t-cc67b7c5 = Μέσω της Γραμμής επεξεργασίας, πρώτα τα αγαπημένα
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Λίγος χώρος στο δίσκο: ελευθέρωσε λίγο για να συνεχίσεις
+t-05d50d0e = Λίγος χώρος στο δίσκο: ελευθέρωσε λίγο για να συνεχίσεις
+
+# pt: Quer também o que você já ouviu?
+# tr: Θες και όσα έχεις ήδη ακούσει;
+t-622cad71 = Θες και όσα έχεις ήδη ακούσει;
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Δέχεται το .zip ή ένα .csv από το Exportify, και το .zip που στέλνει το ίδιο το Spotify
+t-c0ffc7df = Δέχεται το .zip ή ένα .csv από το Exportify, και το .zip που στέλνει το ίδιο το Spotify
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Τα αγαπημένα σου τραγούδια, οι λίστες και τα αποθηκευμένα άλμπουμ έρχονται εδώ. Όσα ήδη έχεις μπαίνουν αμέσως.
+t-7d5754cd = Τα αγαπημένα σου τραγούδια, οι λίστες και τα αποθηκευμένα άλμπουμ έρχονται εδώ. Όσα ήδη έχεις μπαίνουν αμέσως.
+
+# pt: Só as curtidas
+# tr: Μόνο τα αγαπημένα
+t-8946065b = Μόνο τα αγαπημένα
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Φέρε τα αγαπημένα σου τραγούδια, τις λίστες και τα αποθηκευμένα άλμπουμ σε λίγα λεπτά.
+t-2fa65601 = Φέρε τα αγαπημένα σου τραγούδια, τις λίστες και τα αποθηκευμένα άλμπουμ σε λίγα λεπτά.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Αν τα φέρεις ξανά, προστίθεται μόνο το νέο. Ό,τι άλλαξες εδώ μένει.
+t-b80f158e = Αν τα φέρεις ξανά, προστίθεται μόνο το νέο. Ό,τι άλλαξες εδώ μένει.
+
+# pt: Trazer outro arquivo
+# tr: Εισαγωγή άλλου αρχείου
+t-72cf11c3 = Εισαγωγή άλλου αρχείου
+
+# pt: Trazer para o Audiophile
+# tr: Μεταφορά στο Audiophile
+t-d876f02c = Μεταφορά στο Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Όλα χωρούν σε μία μέρα
+t-6b04beb9 = Όλα χωρούν σε μία μέρα
+
+# pt: Ver as playlists
+# tr: Δες τις λίστες
+t-4b67b3c9 = Δες τις λίστες
+
+# pt: Voltar ao andamento
+# tr: Επιστροφή στην πρόοδο
+t-c2a4417a = Επιστροφή στην πρόοδο
+
+# pt: Volte para cá
+# tr: Γύρνα εδώ
+t-05d8efa8 = Γύρνα εδώ
+
+# pt: de {a0} já na coleção
+# tr: από {a0} ήδη στη συλλογή
+t-e2f72c22 = από { $a0 } ήδη στη συλλογή
+
+# pt: falta 1
+# tr: 1 λείπει
+t-845c19e0 = 1 λείπει
+
+# pt: faltam
+# tr: λείπουν
+t-7a22bdf2 = λείπουν
+
+# pt: faltam {a0}
+# tr: λείπουν {a0}
+t-373617d1 = λείπουν { $a0 }
+
+# pt: já na coleção
+# tr: ήδη στη συλλογή
+t-33d98314 = ήδη στη συλλογή
+
+# pt: para baixar
+# tr: για κατέβασμα
+t-ed748ef6 = για κατέβασμα
+
+# pt: para conferir
+# tr: για έλεγχο
+t-034616b3 = για έλεγχο
+
+# pt: você apagou esta playlist aqui
+# tr: διέγραψες εδώ αυτή τη λίστα
+t-8969c934 = διέγραψες εδώ αυτή τη λίστα
+
+# pt: {a0} baixando
+# tr: {a0} σε κατέβασμα
+t-2e8d55e8 = { $a0 } σε κατέβασμα
+
+# pt: {a0} livres no disco
+# tr: {a0} ελεύθερα στο δίσκο
+t-c732a172 = { $a0 } ελεύθερα στο δίσκο
+
+# pt: {a0} na coleção
+# tr: {a0} στη συλλογή
+t-d52cdf8d = { $a0 } στη συλλογή
+
+# pt: {a0} na fila
+# tr: {a0} στην ουρά
+t-f036f603 = { $a0 } στην ουρά
+
+# pt: {a0} na lista de desejos
+# tr: {a0} στη λίστα επιθυμιών
+t-eb8dcd0a = { $a0 } στη λίστα επιθυμιών
+
+# pt: {a0} para conferir
+# tr: {a0} για έλεγχο
+t-c056d1a6 = { $a0 } για έλεγχο
+
+# pt: {a0} pedidas hoje
+# tr: {a0} ζητήθηκαν σήμερα
+t-e7c372fe = { $a0 } ζητήθηκαν σήμερα
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Αποθηκευμένα άλμπουμ → Λίστα επιθυμιών
+t-708378d4 = Αποθηκευμένα άλμπουμ → Λίστα επιθυμιών
+
+# pt: É esta
+# tr: Αυτό
+t-9add98fc = Αυτό
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Είναι προαιρετικό. Ζήτα από το Spotify το ιστορικό σου: έρχεται με email σε μερικές μέρες, και άφησε εδώ το .zip.
+t-d82b3002 = Είναι προαιρετικό. Ζήτα από το Spotify το ιστορικό σου: έρχεται με email σε μερικές μέρες, και άφησε εδώ το .zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Ένας δωρεάν ιστότοπος ανοιχτού κώδικα από άλλους ανθρώπους. Συνδέεσαι στη σελίδα του ίδιου του Spotify, και το Audiophile δεν βλέπει τον κωδικό σου.
+t-127df904 = Ένας δωρεάν ιστότοπος ανοιχτού κώδικα από άλλους ανθρώπους. Συνδέεσαι στη σελίδα του ίδιου του Spotify, και το Audiophile δεν βλέπει τον κωδικό σου.
+
 # pt: A fila está vazia
 # tr: Η ουρά είναι άδεια
 t-dd7d8f01 = Η ουρά είναι άδεια
@@ -11688,6 +12008,26 @@ t-8724036a = Ο/Η { $u } έχασε την πρόσβαση στο δωμάτι
 # pt: atenção
 # tr: προσοχή
 t-abed719c = προσοχή
+
+# pt: Abrir
+# tr: Άνοιγμα
+t-5a216c13 = Άνοιγμα
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Δεν κατάφερα να φέρω από το Spotify: {e}
+t-762b1e47 = Δεν κατάφερα να φέρω από το Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Έτοιμο: ό,τι σημείωσες είναι ήδη εδώ.
+t-0e1d78cf = Έτοιμο: ό,τι σημείωσες είναι ήδη εδώ.
+
+# pt: não reconheci este arquivo
+# tr: δεν αναγνωρίστηκε αυτό το αρχείο
+t-bdf5b9bc = δεν αναγνωρίστηκε αυτό το αρχείο
+
+# pt: o arquivo é grande demais
+# tr: το αρχείο είναι πολύ μεγάλο
+t-a69ec6bd = το αρχείο είναι πολύ μεγάλο
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Το tokens.toml του πακέτου θέματος δεν φορτώθηκε ({e})· χρησιμοποιείται το προεπιλεγμένο.

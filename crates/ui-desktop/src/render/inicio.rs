@@ -211,6 +211,7 @@ impl Casca {
             );
         }
 
+        self.spotify_reler(cx);
         let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
         corpo = corpo.child(Self::entrar(
             div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas),
@@ -220,6 +221,10 @@ impl Casca {
         let mut n = 1;
         if self.cartao_feedback() && !editando {
             let c = self.cartao_opiniao(v, cx);
+            corpo = corpo.child(Self::entrar(c, n, p));
+            n += 1;
+        } else if self.cartao_spotify() && !editando {
+            let c = self.cartao_spotify_inicio(v, cx);
             corpo = corpo.child(Self::entrar(c, n, p));
             n += 1;
         }

@@ -205,6 +205,11 @@ pub enum Event {
         message: String,
         warn: bool,
     },
+    /// Algo trazido do Spotify mudou (chegou, foi conferido, a fila andou).
+    SpotifyChanged {
+        /// playlists ou "Amei" mudaram (e não só a fila)
+        library: bool,
+    },
     /// A lista de aparelhos mudou (pareou, conectou, desconectou, permitido, revogado). R5.
     DevicesChanged,
     /// Um aparelho pediu para a reprodução do PC fazer algo (controle remoto, R5.2). Quem toca (a

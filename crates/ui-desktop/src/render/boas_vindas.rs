@@ -347,6 +347,16 @@ impl Casca {
 
     fn bv_relatorio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let liga = self.linha_dados("bv_dados", v, cx);
+        let spotify = self.linha_cfg(
+            "bv_spotify",
+            "heart",
+            tr!("Vem do Spotify?"),
+            tr!("Traga suas curtidas e playlists. Dá para fazer depois, pelo Início."),
+            Some(ico("chevron-right", 16.0, v.fraco()).into_any_element()),
+            Some(Acao::Spotify(crate::spotify_ui::AcaoSpotify::Abrir)),
+            v,
+            cx,
+        );
         let pe = self.bv_rodape(Some(2), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
         div()
             .flex()
@@ -368,6 +378,13 @@ impl Casca {
                     .rounded(px(t().raio.medium))
                     .bg(hsla(v.p.surface_raised))
                     .child(liga),
+            )
+            .child(
+                div()
+                    .p(px(4.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(v.p.surface_raised))
+                    .child(spotify.el),
             )
             .child(pe)
     }

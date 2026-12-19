@@ -3508,6 +3508,10 @@ t-5a237e65 = Blanda samlingen
 # tr: Spela härnäst
 t-02a263b4 = Spela härnäst
 
+# pt: Trazer do Spotify
+# tr: Importera från Spotify
+t-5b24e19a = Importera från Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia och Wikimedia Commons
 t-25b0411e = Wikipedia och Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEME
 # tr: Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 t-dd0422d1 = Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Hämta dina gillade låtar och spellistor. Du kan också göra det senare, från Hem.
+t-bd9cc171 = Hämta dina gillade låtar och spellistor. Du kan också göra det senare, från Hem.
+
 # pt: Um pedido
 # tr: En begäran
 t-58ed8214 = En begäran
@@ -5408,6 +5416,10 @@ t-58ed8214 = En begäran
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
 t-156c40e0 = En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
+
+# pt: Vem do Spotify?
+# tr: Kommer du från Spotify?
+t-0c1955d7 = Kommer du från Spotify?
 
 # pt: pula as boas-vindas
 # tr: hoppar över välkomsten
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Under 80 % säkerhet väntar den på ditt godkännande
 # pt: Abre minimizado ao entrar no Windows
 # tr: Öppnas minimerad när du loggar in i Windows
 t-592b2dd0 = Öppnas minimerad när du loggar in i Windows
-
-# pt: Abrir
-# tr: Öppna
-t-5a216c13 = Öppna
 
 # pt: Abrir a pasta de temas
 # tr: Öppna temamappen
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } av { $a0 } online
 # tr: {salas} · {conversas} · {online} av {amigos} online
 t-9837bebc = { $salas } · { $conversas } · { $online } av { $amigos } online
 
+# pt: A Esteira achou mais de uma versão
+# tr: Pipeline hittade fler än en version
+t-9f4bea12 = Pipeline hittade fler än en version
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Pipeline är avstängd: den är den som laddar ner musiken
+t-d360aa58 = Pipeline är avstängd: den är den som laddar ner musiken
+
+# pt: Abra o Exportify no navegador
+# tr: Öppna Exportify i webbläsaren
+t-2b076fd0 = Öppna Exportify i webbläsaren
+
+# pt: Abrindo o arquivo
+# tr: Öppnar filen
+t-be0da118 = Öppnar filen
+
+# pt: Abrir a Esteira
+# tr: Öppna Pipeline
+t-fbaeac3b = Öppna Pipeline
+
+# pt: Abrir o Exportify
+# tr: Öppna Exportify
+t-11eb0716 = Öppna Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Spellistorna fylls på av sig själva när låtarna kommer.
+t-2d9bcef8 = Spellistorna fylls på av sig själva när låtarna kommer.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Laddar ner successivt, gillade låtar först
+t-34420d85 = Laddar ner successivt, gillade låtar först
+
+# pt: Baixando as últimas
+# tr: Laddar ner de sista
+t-bf19d938 = Laddar ner de sista
+
+# pt: Baixar o que falta
+# tr: Ladda ner det som saknas
+t-ebfdbc1a = Ladda ner det som saknas
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Klicka på ”{a0}”, logga in med Spotify och klicka sedan på ”{a1}”. Med många spellistor kan det ta några minuter.
+t-21fd3c9b = Klicka på ”{ $a0 }”, logga in med Spotify och klicka sedan på ”{ $a1 }”. Med många spellistor kan det ta några minuter.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Jämför med din samling: {a0} av {a1} låtar
+t-2f27e5d6 = Jämför med din samling: { $a0 } av { $a1 } låtar
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Kontrollera vad som kommer. Inget ändras förrän du bekräftar.
+t-9635092c = Kontrollera vad som kommer. Inget ändras förrän du bekräftar.
+
+# pt: Deixar de fora
+# tr: Utelämna
+t-66306b23 = Utelämna
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify-nedladdningar pausade
+t-e1f37e67 = Spotify-nedladdningar pausade
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Markeras som kommet från Spotify och skickas inte till Last.fm
+t-9cbe307f = Markeras som kommet från Spotify och skickas inte till Last.fm
+
+# pt: Escolher arquivo
+# tr: Välj fil
+t-f4bb09b3 = Välj fil
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Väntar på anslutning till Soulseek
+t-23e2d11a = Väntar på anslutning till Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Väntar på ditt val: {a0}
+t-b719bcf6 = Väntar på ditt val: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Väntar på filen i mappen Hämtade filer…
+t-909ea399 = Väntar på filen i mappen Hämtade filer…
+
+# pt: Esperando {a0} do Spotify
+# tr: Väntar på {a0} från Spotify
+t-07acb5d4 = Väntar på { $a0 } från Spotify
+
+# pt: Exporte tudo
+# tr: Exportera allt
+t-d568f618 = Exportera allt
+
+# pt: Falta
+# tr: Saknas
+t-9364068b = Saknas
+
+# pt: Faltam cerca de {a0} dias
+# tr: Cirka {a0} dagar kvar
+t-7e1ecc45 = Cirka { $a0 } dagar kvar
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Har du redan filen? Släpp den här
+t-e8e50cbd = Har du redan filen? Släpp den här
+
+# pt: Lendo o que veio do Spotify
+# tr: Läser det som kom från Spotify
+t-7346d141 = Läser det som kom från Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Tar cirka {a0} dagar. Du kan pausa när du vill.
+t-620ad507 = Tar cirka { $a0 } dagar. Du kan pausa när du vill.
+
+# pt: Ligar a Esteira
+# tr: Slå på Pipeline
+t-da75ad7c = Slå på Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Markera minst en rad
+t-3d4cdba9 = Markera minst en rad
+
+# pt: Músicas curtidas → Amei
+# tr: Gillade låtar → Älskad
+t-0585d859 = Gillade låtar → Älskad
+
+# pt: Músicas por dia
+# tr: Låtar per dag
+t-00fd8919 = Låtar per dag
+
+# pt: Nada agora
+# tr: Inget just nu
+t-9f4d74bb = Inget just nu
+
+# pt: Nada esperando para baixar
+# tr: Inget väntar på nedladdning
+t-a12cab6f = Inget väntar på nedladdning
+
+# pt: Nenhuma, baixar
+# tr: Ingen, ladda ner
+t-f7fef35c = Ingen, ladda ner
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: På Soulseek kommer och går folk: det kan funka en annan gång
+t-a7b781b5 = På Soulseek kommer och går folk: det kan funka en annan gång
+
+# pt: Não achadas: {a0}
+# tr: Hittades inte: {a0}
+t-b888b940 = Hittades inte: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify skriver spellistenamnen med gemener. Du kan byta namn på dem senare.
+t-f7902a31 = Exportify skriver spellistenamnen med gemener. Du kan byta namn på dem senare.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Filen känns igen av sig själv så snart nedladdningen är klar.
+t-591b7aed = Filen känns igen av sig själv så snart nedladdningen är klar.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Dagens gräns är slut. Det fortsätter av sig självt i morgon.
+t-9e9b6c04 = Dagens gräns är slut. Det fortsätter av sig självt i morgon.
+
+# pt: O que você já ouviu → Histórico
+# tr: Det du redan lyssnat på → Historik
+t-df66952f = Det du redan lyssnat på → Historik
+
+# pt: Para conferir
+# tr: Att kontrollera
+t-52283dd3 = Att kontrollera
+
+# pt: Para conferir: {a0}
+# tr: Att kontrollera: {a0}
+t-e98d648e = Att kontrollera: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: De ser likadana ut, men det gick inte att vara säker. Vilken är rätt?
+t-14f94599 = De ser likadana ut, men det gick inte att vara säker. Vilken är rätt?
+
+# pt: Pedida
+# tr: Begärd
+t-f77a20f6 = Begärd
+
+# pt: Pedir ao Spotify
+# tr: Be Spotify om den
+t-c7dc985d = Be Spotify om den
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Via Pipeline, gillade låtar först
+t-cc67b7c5 = Via Pipeline, gillade låtar först
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Lite diskutrymme: frigör lite för att fortsätta
+t-05d50d0e = Lite diskutrymme: frigör lite för att fortsätta
+
+# pt: Quer também o que você já ouviu?
+# tr: Vill du ha det du redan lyssnat på också?
+t-622cad71 = Vill du ha det du redan lyssnat på också?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Fungerar med .zip eller .csv från Exportify och .zip som Spotify skickar själv
+t-c0ffc7df = Fungerar med .zip eller .csv från Exportify och .zip som Spotify skickar själv
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Dina gillade låtar, spellistor och sparade album kommer hit. Det du redan har kommer direkt.
+t-7d5754cd = Dina gillade låtar, spellistor och sparade album kommer hit. Det du redan har kommer direkt.
+
+# pt: Só as curtidas
+# tr: Bara gillade låtar
+t-8946065b = Bara gillade låtar
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Hämta dina gillade låtar, spellistor och sparade album på några minuter.
+t-2fa65601 = Hämta dina gillade låtar, spellistor och sparade album på några minuter.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Att hämta igen lägger bara till det nya. Det du ändrat här ligger kvar.
+t-b80f158e = Att hämta igen lägger bara till det nya. Det du ändrat här ligger kvar.
+
+# pt: Trazer outro arquivo
+# tr: Hämta en annan fil
+t-72cf11c3 = Hämta en annan fil
+
+# pt: Trazer para o Audiophile
+# tr: Hämta till Audiophile
+t-d876f02c = Hämta till Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Allt får plats på en dag
+t-6b04beb9 = Allt får plats på en dag
+
+# pt: Ver as playlists
+# tr: Visa spellistorna
+t-4b67b3c9 = Visa spellistorna
+
+# pt: Voltar ao andamento
+# tr: Tillbaka till framsteg
+t-c2a4417a = Tillbaka till framsteg
+
+# pt: Volte para cá
+# tr: Kom tillbaka hit
+t-05d8efa8 = Kom tillbaka hit
+
+# pt: de {a0} já na coleção
+# tr: av {a0} redan i samlingen
+t-e2f72c22 = av { $a0 } redan i samlingen
+
+# pt: falta 1
+# tr: 1 saknas
+t-845c19e0 = 1 saknas
+
+# pt: faltam
+# tr: saknas
+t-7a22bdf2 = saknas
+
+# pt: faltam {a0}
+# tr: {a0} saknas
+t-373617d1 = { $a0 } saknas
+
+# pt: já na coleção
+# tr: redan i samlingen
+t-33d98314 = redan i samlingen
+
+# pt: para baixar
+# tr: att ladda ner
+t-ed748ef6 = att ladda ner
+
+# pt: para conferir
+# tr: att kontrollera
+t-034616b3 = att kontrollera
+
+# pt: você apagou esta playlist aqui
+# tr: du raderade den här spellistan här
+t-8969c934 = du raderade den här spellistan här
+
+# pt: {a0} baixando
+# tr: {a0} laddas ner
+t-2e8d55e8 = { $a0 } laddas ner
+
+# pt: {a0} livres no disco
+# tr: {a0} lediga på disken
+t-c732a172 = { $a0 } lediga på disken
+
+# pt: {a0} na coleção
+# tr: {a0} i samlingen
+t-d52cdf8d = { $a0 } i samlingen
+
+# pt: {a0} na fila
+# tr: {a0} i kön
+t-f036f603 = { $a0 } i kön
+
+# pt: {a0} na lista de desejos
+# tr: {a0} i önskelistan
+t-eb8dcd0a = { $a0 } i önskelistan
+
+# pt: {a0} para conferir
+# tr: {a0} att kontrollera
+t-c056d1a6 = { $a0 } att kontrollera
+
+# pt: {a0} pedidas hoje
+# tr: {a0} begärda idag
+t-e7c372fe = { $a0 } begärda idag
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Sparade album → Önskelista
+t-708378d4 = Sparade album → Önskelista
+
+# pt: É esta
+# tr: Den här
+t-9add98fc = Den här
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Det är valfritt. Be Spotify om din historik: den kommer via e-post om några dagar, och släpp .zip-filen här.
+t-d82b3002 = Det är valfritt. Be Spotify om din historik: den kommer via e-post om några dagar, och släpp .zip-filen här.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: En gratis öppen källkodssida gjord av andra människor. Du loggar in på Spotifys egen sida, och Audiophile ser inte ditt lösenord.
+t-127df904 = En gratis öppen källkodssida gjord av andra människor. Du loggar in på Spotifys egen sida, och Audiophile ser inte ditt lösenord.
+
 # pt: A fila está vazia
 # tr: Kön är tom
 t-dd7d8f01 = Kön är tom
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } förlorade åtkomsten till rummet
 # pt: atenção
 # tr: obs
 t-abed719c = obs
+
+# pt: Abrir
+# tr: Öppna
+t-5a216c13 = Öppna
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Kunde inte hämta från Spotify: {e}
+t-762b1e47 = Kunde inte hämta från Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Klart: det du markerade finns redan här.
+t-0e1d78cf = Klart: det du markerade finns redan här.
+
+# pt: não reconheci este arquivo
+# tr: den här filen kändes inte igen
+t-bdf5b9bc = den här filen kändes inte igen
+
+# pt: o arquivo é grande demais
+# tr: filen är för stor
+t-a69ec6bd = filen är för stor
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Temapaketets tokens.toml kunde inte läsas in ({e}); använder standardvärdet.

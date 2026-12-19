@@ -3508,6 +3508,10 @@ t-5a237e65 = Пусни колекцията разбъркано
 # tr: Пусни следваща
 t-02a263b4 = Пусни следваща
 
+# pt: Trazer do Spotify
+# tr: Импортирай от Spotify
+t-5b24e19a = Импортирай от Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Уикипедия и Wikimedia Commons
 t-25b0411e = Уикипедия и Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = ТЕМА
 # tr: Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
 t-dd0422d1 = Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Импортирай любимите си песни и плейлисти. Можеш и по-късно, от Начало.
+t-bd9cc171 = Импортирай любимите си песни и плейлисти. Можеш и по-късно, от Начало.
+
 # pt: Um pedido
 # tr: Молба
 t-58ed8214 = Молба
@@ -5408,6 +5416,10 @@ t-58ed8214 = Молба
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Плейър за вашата колекция: звукът излиза такъв, какъвто е във файла, кориците дават цвета и нищо не се конкурира с музиката за внимание. Две бързи стъпки.
 t-156c40e0 = Плейър за вашата колекция: звукът излиза такъв, какъвто е във файла, кориците дават цвета и нищо не се конкурира с музиката за внимание. Две бързи стъпки.
+
+# pt: Vem do Spotify?
+# tr: Идваш от Spotify?
+t-0c1955d7 = Идваш от Spotify?
 
 # pt: pula as boas-vindas
 # tr: пропуска приветствието
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Под 80% сигурност чака вашето одобрен�
 # pt: Abre minimizado ao entrar no Windows
 # tr: Отваря се минимизирано при влизане в Windows
 t-592b2dd0 = Отваря се минимизирано при влизане в Windows
-
-# pt: Abrir
-# tr: Отвори
-t-5a216c13 = Отвори
 
 # pt: Abrir a pasta de temas
 # tr: Отвори папката с теми
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } от { $a0 } са онлайн
 # tr: {salas} · {conversas} · {online} от {amigos} са онлайн
 t-9837bebc = { $salas } · { $conversas } · { $online } от { $amigos } са онлайн
 
+# pt: A Esteira achou mais de uma versão
+# tr: Конвейерът намери повече от една версия
+t-9f4bea12 = Конвейерът намери повече от една версия
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Конвейерът е изключен: той сваля музиката
+t-d360aa58 = Конвейерът е изключен: той сваля музиката
+
+# pt: Abra o Exportify no navegador
+# tr: Отвори Exportify в браузъра си
+t-2b076fd0 = Отвори Exportify в браузъра си
+
+# pt: Abrindo o arquivo
+# tr: Отваряне на файла
+t-be0da118 = Отваряне на файла
+
+# pt: Abrir a Esteira
+# tr: Отвори Конвейера
+t-fbaeac3b = Отвори Конвейера
+
+# pt: Abrir o Exportify
+# tr: Отвори Exportify
+t-11eb0716 = Отвори Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Плейлистите се попълват сами, докато песните пристигат.
+t-2d9bcef8 = Плейлистите се попълват сами, докато песните пристигат.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Сваля постепенно, първо любимите песни
+t-34420d85 = Сваля постепенно, първо любимите песни
+
+# pt: Baixando as últimas
+# tr: Сваля последните
+t-bf19d938 = Сваля последните
+
+# pt: Baixar o que falta
+# tr: Свали липсващите
+t-ebfdbc1a = Свали липсващите
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Кликни на „{a0}“, влез със Spotify и после кликни на „{a1}“. При много плейлисти може да отнеме няколко минути.
+t-21fd3c9b = Кликни на „{ $a0 }“, влез със Spotify и после кликни на „{ $a1 }“. При много плейлисти може да отнеме няколко минути.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Сравнение с колекцията ти: {a0} от {a1} песни
+t-2f27e5d6 = Сравнение с колекцията ти: { $a0 } от { $a1 } песни
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Виж какво идва. Нищо не се променя, докато не потвърдиш.
+t-9635092c = Виж какво идва. Нищо не се променя, докато не потвърдиш.
+
+# pt: Deixar de fora
+# tr: Пропусни
+t-66306b23 = Пропусни
+
+# pt: Downloads do Spotify em pausa
+# tr: Сваляне от Spotify на пауза
+t-e1f37e67 = Сваляне от Spotify на пауза
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Отбелязва се като дошло от Spotify и не се изпраща към Last.fm
+t-9cbe307f = Отбелязва се като дошло от Spotify и не се изпраща към Last.fm
+
+# pt: Escolher arquivo
+# tr: Избери файл
+t-f4bb09b3 = Избери файл
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Чакане за връзка със Soulseek
+t-23e2d11a = Чакане за връзка със Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Чакаме твоя избор: {a0}
+t-b719bcf6 = Чакаме твоя избор: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Чакане на файла в папката Изтегляния…
+t-909ea399 = Чакане на файла в папката Изтегляния…
+
+# pt: Esperando {a0} do Spotify
+# tr: Чакане на {a0} от Spotify
+t-07acb5d4 = Чакане на { $a0 } от Spotify
+
+# pt: Exporte tudo
+# tr: Експортирай всичко
+t-d568f618 = Експортирай всичко
+
+# pt: Falta
+# tr: Липсва
+t-9364068b = Липсва
+
+# pt: Faltam cerca de {a0} dias
+# tr: Още около {a0} дни
+t-7e1ecc45 = Още около { $a0 } дни
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Вече имаш файла? Пусни го тук
+t-e8e50cbd = Вече имаш файла? Пусни го тук
+
+# pt: Lendo o que veio do Spotify
+# tr: Четене на това, което дойде от Spotify
+t-7346d141 = Четене на това, което дойде от Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Отнема около {a0} дни. Можеш да спреш, когато поискаш.
+t-620ad507 = Отнема около { $a0 } дни. Можеш да спреш, когато поискаш.
+
+# pt: Ligar a Esteira
+# tr: Включи Конвейера
+t-da75ad7c = Включи Конвейера
+
+# pt: Marque pelo menos uma linha
+# tr: Маркирай поне един ред
+t-3d4cdba9 = Маркирай поне един ред
+
+# pt: Músicas curtidas → Amei
+# tr: Любими песни → Харесано
+t-0585d859 = Любими песни → Харесано
+
+# pt: Músicas por dia
+# tr: Песни на ден
+t-00fd8919 = Песни на ден
+
+# pt: Nada agora
+# tr: Нищо сега
+t-9f4d74bb = Нищо сега
+
+# pt: Nada esperando para baixar
+# tr: Нищо не чака за сваляне
+t-a12cab6f = Нищо не чака за сваляне
+
+# pt: Nenhuma, baixar
+# tr: Нито една, свали
+t-f7fef35c = Нито една, свали
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: В Soulseek хората идват и си отиват: друг път може да се получи
+t-a7b781b5 = В Soulseek хората идват и си отиват: друг път може да се получи
+
+# pt: Não achadas: {a0}
+# tr: Не са намерени: {a0}
+t-b888b940 = Не са намерени: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify превръща имената на плейлистите в малки букви. По-късно можеш да ги преименуваш.
+t-f7902a31 = Exportify превръща имената на плейлистите в малки букви. По-късно можеш да ги преименуваш.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Файлът се разпознава сам веднага щом свалянето приключи.
+t-591b7aed = Файлът се разпознава сам веднага щом свалянето приключи.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Дневният лимит е изчерпан. Продължава сам утре.
+t-9e9b6c04 = Дневният лимит е изчерпан. Продължава сам утре.
+
+# pt: O que você já ouviu → Histórico
+# tr: Какво вече си слушал → История
+t-df66952f = Какво вече си слушал → История
+
+# pt: Para conferir
+# tr: За проверка
+t-52283dd3 = За проверка
+
+# pt: Para conferir: {a0}
+# tr: За проверка: {a0}
+t-e98d648e = За проверка: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Изглеждат еднакви, но не е напълно сигурно. Коя е правилната?
+t-14f94599 = Изглеждат еднакви, но не е напълно сигурно. Коя е правилната?
+
+# pt: Pedida
+# tr: Поискано
+t-f77a20f6 = Поискано
+
+# pt: Pedir ao Spotify
+# tr: Поискай от Spotify
+t-c7dc985d = Поискай от Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: През Конвейера, първо любимите песни
+t-cc67b7c5 = През Конвейера, първо любимите песни
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Малко място на диска: освободи малко, за да продължиш
+t-05d50d0e = Малко място на диска: освободи малко, за да продължиш
+
+# pt: Quer também o que você já ouviu?
+# tr: Искаш и това, което вече си слушал?
+t-622cad71 = Искаш и това, което вече си слушал?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Работи с .zip или .csv от Exportify и с .zip, който самият Spotify изпраща
+t-c0ffc7df = Работи с .zip или .csv от Exportify и с .zip, който самият Spotify изпраща
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Любимите ти песни, плейлисти и запазени албуми идват тук. Това, което вече имаш, влиза веднага.
+t-7d5754cd = Любимите ти песни, плейлисти и запазени албуми идват тук. Това, което вече имаш, влиза веднага.
+
+# pt: Só as curtidas
+# tr: Само любимите
+t-8946065b = Само любимите
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Импортирай любимите си песни, плейлисти и запазени албуми за няколко минути.
+t-2fa65601 = Импортирай любимите си песни, плейлисти и запазени албуми за няколко минути.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Ново импортиране добавя само новото. Каквото си променил тук, остава.
+t-b80f158e = Ново импортиране добавя само новото. Каквото си променил тук, остава.
+
+# pt: Trazer outro arquivo
+# tr: Импортирай друг файл
+t-72cf11c3 = Импортирай друг файл
+
+# pt: Trazer para o Audiophile
+# tr: Към Audiophile
+t-d876f02c = Към Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Всичко се събира в един ден
+t-6b04beb9 = Всичко се събира в един ден
+
+# pt: Ver as playlists
+# tr: Виж плейлистите
+t-4b67b3c9 = Виж плейлистите
+
+# pt: Voltar ao andamento
+# tr: Обратно към напредъка
+t-c2a4417a = Обратно към напредъка
+
+# pt: Volte para cá
+# tr: Върни се тук
+t-05d8efa8 = Върни се тук
+
+# pt: de {a0} já na coleção
+# tr: от {a0} вече в колекцията
+t-e2f72c22 = от { $a0 } вече в колекцията
+
+# pt: falta 1
+# tr: 1 липсва
+t-845c19e0 = 1 липсва
+
+# pt: faltam
+# tr: липсват
+t-7a22bdf2 = липсват
+
+# pt: faltam {a0}
+# tr: липсват {a0}
+t-373617d1 = липсват { $a0 }
+
+# pt: já na coleção
+# tr: вече в колекцията
+t-33d98314 = вече в колекцията
+
+# pt: para baixar
+# tr: за сваляне
+t-ed748ef6 = за сваляне
+
+# pt: para conferir
+# tr: за проверка
+t-034616b3 = за проверка
+
+# pt: você apagou esta playlist aqui
+# tr: изтри тази плейлиста тук
+t-8969c934 = изтри тази плейлиста тук
+
+# pt: {a0} baixando
+# tr: {a0} се сваля
+t-2e8d55e8 = { $a0 } се сваля
+
+# pt: {a0} livres no disco
+# tr: {a0} свободни на диска
+t-c732a172 = { $a0 } свободни на диска
+
+# pt: {a0} na coleção
+# tr: {a0} в колекцията
+t-d52cdf8d = { $a0 } в колекцията
+
+# pt: {a0} na fila
+# tr: {a0} в опашката
+t-f036f603 = { $a0 } в опашката
+
+# pt: {a0} na lista de desejos
+# tr: {a0} в списъка с желания
+t-eb8dcd0a = { $a0 } в списъка с желания
+
+# pt: {a0} para conferir
+# tr: {a0} за проверка
+t-c056d1a6 = { $a0 } за проверка
+
+# pt: {a0} pedidas hoje
+# tr: {a0} поискани днес
+t-e7c372fe = { $a0 } поискани днес
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Запазени албуми → Списък с желания
+t-708378d4 = Запазени албуми → Списък с желания
+
+# pt: É esta
+# tr: Тази е
+t-9add98fc = Тази е
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: По желание е. Поискай историята от Spotify: пристига по имейл след няколко дни, а ти пусни .zip тук.
+t-d82b3002 = По желание е. Поискай историята от Spotify: пристига по имейл след няколко дни, а ти пусни .zip тук.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Безплатен сайт с отворен код, направен от други хора. Влизаш на самата страница на Spotify, а Audiophile не вижда паролата ти.
+t-127df904 = Безплатен сайт с отворен код, направен от други хора. Влизаш на самата страница на Spotify, а Audiophile не вижда паролата ти.
+
 # pt: A fila está vazia
 # tr: Опашката е празна
 t-dd7d8f01 = Опашката е празна
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } загуби достъп до стаята
 # pt: atenção
 # tr: внимание
 t-abed719c = внимание
+
+# pt: Abrir
+# tr: Отвори
+t-5a216c13 = Отвори
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Не успях да импортирам от Spotify: {e}
+t-762b1e47 = Не успях да импортирам от Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Готово: това, което отбеляза, вече е тук.
+t-0e1d78cf = Готово: това, което отбеляза, вече е тук.
+
+# pt: não reconheci este arquivo
+# tr: не разпознах този файл
+t-bdf5b9bc = не разпознах този файл
+
+# pt: o arquivo é grande demais
+# tr: файлът е твърде голям
+t-a69ec6bd = файлът е твърде голям
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Файлът tokens.toml от темовия пакет не се зареди ({e}); използва се стандартният.

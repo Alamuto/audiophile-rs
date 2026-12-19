@@ -322,6 +322,8 @@ pub struct Interface {
     pub visualizador_fps: u32,
     /// As boas-vindas já foram vistas (ou puladas); sem isso e sem pastas, elas abrem.
     pub boas_vindas: bool,
+    /// O cartão "Vem do Spotify?" do Início foi dispensado.
+    pub spotify_dispensado: bool,
     /// Usa a barra de título do Windows em vez da desenhada pelo app (Dopamine: `useSystemTitleBar`).
     /// Vale ao reabrir.
     pub barra_do_sistema: bool,
@@ -451,6 +453,7 @@ impl Default for Interface {
             visualizador_estilo: "chamas".into(),
             visualizador_fps: 30,
             boas_vindas: false,
+            spotify_dispensado: false,
             barra_do_sistema: false,
         }
     }

@@ -3508,6 +3508,10 @@ t-5a237e65 = Přehrát sbírku náhodně
 # tr: Přehrát jako další
 t-02a263b4 = Přehrát jako další
 
+# pt: Trazer do Spotify
+# tr: Importovat ze Spotify
+t-5b24e19a = Importovat ze Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedie a Wikimedia Commons
 t-25b0411e = Wikipedie a Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = MOTIV
 # tr: Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
 t-dd0422d1 = Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Přenes si své oblíbené skladby a playlisty. Můžeš to udělat i později na Domů.
+t-bd9cc171 = Přenes si své oblíbené skladby a playlisty. Můžeš to udělat i později na Domů.
+
 # pt: Um pedido
 # tr: Žádost
 t-58ed8214 = Žádost
@@ -5408,6 +5416,10 @@ t-58ed8214 = Žádost
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Přehrávač pro vaši sbírku: zvuk zní tak, jak je v souboru, obaly dávají barvu a nic nesoupeří s hudbou o pozornost. Jsou to dva rychlé kroky.
 t-156c40e0 = Přehrávač pro vaši sbírku: zvuk zní tak, jak je v souboru, obaly dávají barvu a nic nesoupeří s hudbou o pozornost. Jsou to dva rychlé kroky.
+
+# pt: Vem do Spotify?
+# tr: Přicházíš ze Spotify?
+t-0c1955d7 = Přicházíš ze Spotify?
 
 # pt: pula as boas-vindas
 # tr: přeskočí uvítání
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Při jistotě pod 80 % čeká na vaše schválení
 # pt: Abre minimizado ao entrar no Windows
 # tr: Po přihlášení do Windows se otevře minimalizovaně
 t-592b2dd0 = Po přihlášení do Windows se otevře minimalizovaně
-
-# pt: Abrir
-# tr: Otevřít
-t-5a216c13 = Otevřít
 
 # pt: Abrir a pasta de temas
 # tr: Otevřít složku s motivy
@@ -10609,6 +10617,318 @@ t-35f2f839 = online { $online } z { $a0 }
 # tr: {salas} · {conversas} · online {online} z {amigos}
 t-9837bebc = { $salas } · { $conversas } · online { $online } z { $amigos }
 
+# pt: A Esteira achou mais de uma versão
+# tr: Pipeline našel více než jednu verzi
+t-9f4bea12 = Pipeline našel více než jednu verzi
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Pipeline je vypnutý: on stahuje hudbu
+t-d360aa58 = Pipeline je vypnutý: on stahuje hudbu
+
+# pt: Abra o Exportify no navegador
+# tr: Otevři Exportify v prohlížeči
+t-2b076fd0 = Otevři Exportify v prohlížeči
+
+# pt: Abrindo o arquivo
+# tr: Otevírání souboru
+t-be0da118 = Otevírání souboru
+
+# pt: Abrir a Esteira
+# tr: Otevřít Pipeline
+t-fbaeac3b = Otevřít Pipeline
+
+# pt: Abrir o Exportify
+# tr: Otevřít Exportify
+t-11eb0716 = Otevřít Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Playlisty se doplňují samy, jak přicházejí skladby.
+t-2d9bcef8 = Playlisty se doplňují samy, jak přicházejí skladby.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Stahuje se postupně, nejdřív oblíbené skladby
+t-34420d85 = Stahuje se postupně, nejdřív oblíbené skladby
+
+# pt: Baixando as últimas
+# tr: Stahují se poslední
+t-bf19d938 = Stahují se poslední
+
+# pt: Baixar o que falta
+# tr: Stáhnout chybějící
+t-ebfdbc1a = Stáhnout chybějící
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Klikni na „{a0}“, přihlas se do Spotify a pak klikni na „{a1}“. Při mnoha playlistech to může trvat několik minut.
+t-21fd3c9b = Klikni na „{ $a0 }“, přihlas se do Spotify a pak klikni na „{ $a1 }“. Při mnoha playlistech to může trvat několik minut.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Porovnání se sbírkou: {a0} z {a1} skladeb
+t-2f27e5d6 = Porovnání se sbírkou: { $a0 } z { $a1 } skladeb
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Zkontroluj, co přijde. Nic se nezmění, dokud nepotvrdíš.
+t-9635092c = Zkontroluj, co přijde. Nic se nezmění, dokud nepotvrdíš.
+
+# pt: Deixar de fora
+# tr: Vynechat
+t-66306b23 = Vynechat
+
+# pt: Downloads do Spotify em pausa
+# tr: Stahování ze Spotify pozastaveno
+t-e1f37e67 = Stahování ze Spotify pozastaveno
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Označeno jako přišlé ze Spotify a neodesílá se do Last.fm
+t-9cbe307f = Označeno jako přišlé ze Spotify a neodesílá se do Last.fm
+
+# pt: Escolher arquivo
+# tr: Vybrat soubor
+t-f4bb09b3 = Vybrat soubor
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Čeká se na připojení k Soulseek
+t-23e2d11a = Čeká se na připojení k Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Čeká se na tvou volbu: {a0}
+t-b719bcf6 = Čeká se na tvou volbu: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Čeká se na soubor ve složce Downloads…
+t-909ea399 = Čeká se na soubor ve složce Downloads…
+
+# pt: Esperando {a0} do Spotify
+# tr: Čeká se na {a0} ze Spotify
+t-07acb5d4 = Čeká se na { $a0 } ze Spotify
+
+# pt: Exporte tudo
+# tr: Exportovat vše
+t-d568f618 = Exportovat vše
+
+# pt: Falta
+# tr: Chybí
+t-9364068b = Chybí
+
+# pt: Faltam cerca de {a0} dias
+# tr: Zbývá asi {a0} dní
+t-7e1ecc45 = Zbývá asi { $a0 } dní
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Soubor už máš? Přetáhni ho sem
+t-e8e50cbd = Soubor už máš? Přetáhni ho sem
+
+# pt: Lendo o que veio do Spotify
+# tr: Čtou se data ze Spotify
+t-7346d141 = Čtou se data ze Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Trvá to asi {a0} dní. Kdykoli můžeš pozastavit.
+t-620ad507 = Trvá to asi { $a0 } dní. Kdykoli můžeš pozastavit.
+
+# pt: Ligar a Esteira
+# tr: Zapnout Pipeline
+t-da75ad7c = Zapnout Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Zaškrtni alespoň jeden řádek
+t-3d4cdba9 = Zaškrtni alespoň jeden řádek
+
+# pt: Músicas curtidas → Amei
+# tr: Oblíbené skladby → Oblíbené
+t-0585d859 = Oblíbené skladby → Oblíbené
+
+# pt: Músicas por dia
+# tr: Skladby za den
+t-00fd8919 = Skladby za den
+
+# pt: Nada agora
+# tr: Teď nic
+t-9f4d74bb = Teď nic
+
+# pt: Nada esperando para baixar
+# tr: Nic nečeká na stažení
+t-a12cab6f = Nic nečeká na stažení
+
+# pt: Nenhuma, baixar
+# tr: Žádná, stáhnout
+t-f7fef35c = Žádná, stáhnout
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Na Soulseek se lidé střídají: jindy to může vyjít
+t-a7b781b5 = Na Soulseek se lidé střídají: jindy to může vyjít
+
+# pt: Não achadas: {a0}
+# tr: Nenalezeno: {a0}
+t-b888b940 = Nenalezeno: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify přepíše názvy playlistů na malá písmena. Pak je můžeš přejmenovat.
+t-f7902a31 = Exportify přepíše názvy playlistů na malá písmena. Pak je můžeš přejmenovat.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Soubor se rozpozná sám, jakmile stahování skončí.
+t-591b7aed = Soubor se rozpozná sám, jakmile stahování skončí.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Dnešní limit je vyčerpán. Zítra pokračuje samo.
+t-9e9b6c04 = Dnešní limit je vyčerpán. Zítra pokračuje samo.
+
+# pt: O que você já ouviu → Histórico
+# tr: Co jsi už poslouchal → Historie
+t-df66952f = Co jsi už poslouchal → Historie
+
+# pt: Para conferir
+# tr: K ověření
+t-52283dd3 = K ověření
+
+# pt: Para conferir: {a0}
+# tr: K ověření: {a0}
+t-e98d648e = K ověření: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Vypadají stejně, ale nebylo možné si být jistý. Která je správná?
+t-14f94599 = Vypadají stejně, ale nebylo možné si být jistý. Která je správná?
+
+# pt: Pedida
+# tr: Vyžádáno
+t-f77a20f6 = Vyžádáno
+
+# pt: Pedir ao Spotify
+# tr: Požádat Spotify
+t-c7dc985d = Požádat Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Přes Pipeline, nejdřív oblíbené skladby
+t-cc67b7c5 = Přes Pipeline, nejdřív oblíbené skladby
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Málo místa na disku: uvolni trochu, aby to mohlo pokračovat
+t-05d50d0e = Málo místa na disku: uvolni trochu, aby to mohlo pokračovat
+
+# pt: Quer também o que você já ouviu?
+# tr: Chceš i to, co jsi už poslouchal?
+t-622cad71 = Chceš i to, co jsi už poslouchal?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Funguje s .zip nebo .csv z Exportify a s .zip, který posílá sám Spotify
+t-c0ffc7df = Funguje s .zip nebo .csv z Exportify a s .zip, který posílá sám Spotify
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Tvé oblíbené skladby, playlisty a uložená alba přijdou sem. Co už máš, se přidá hned.
+t-7d5754cd = Tvé oblíbené skladby, playlisty a uložená alba přijdou sem. Co už máš, se přidá hned.
+
+# pt: Só as curtidas
+# tr: Jen oblíbené
+t-8946065b = Jen oblíbené
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Přenes své oblíbené skladby, playlisty a uložená alba za pár minut.
+t-2fa65601 = Přenes své oblíbené skladby, playlisty a uložená alba za pár minut.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Opětovné přenesení přidá jen novinky. Co jsi tu změnil, zůstane.
+t-b80f158e = Opětovné přenesení přidá jen novinky. Co jsi tu změnil, zůstane.
+
+# pt: Trazer outro arquivo
+# tr: Importovat jiný soubor
+t-72cf11c3 = Importovat jiný soubor
+
+# pt: Trazer para o Audiophile
+# tr: Přenést do Audiophile
+t-d876f02c = Přenést do Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Všechno se vejde do jednoho dne
+t-6b04beb9 = Všechno se vejde do jednoho dne
+
+# pt: Ver as playlists
+# tr: Zobrazit playlisty
+t-4b67b3c9 = Zobrazit playlisty
+
+# pt: Voltar ao andamento
+# tr: Zpět na průběh
+t-c2a4417a = Zpět na průběh
+
+# pt: Volte para cá
+# tr: Vrať se sem
+t-05d8efa8 = Vrať se sem
+
+# pt: de {a0} já na coleção
+# tr: z {a0} už ve sbírce
+t-e2f72c22 = z { $a0 } už ve sbírce
+
+# pt: falta 1
+# tr: 1 chybí
+t-845c19e0 = 1 chybí
+
+# pt: faltam
+# tr: chybí
+t-7a22bdf2 = chybí
+
+# pt: faltam {a0}
+# tr: chybí {a0}
+t-373617d1 = chybí { $a0 }
+
+# pt: já na coleção
+# tr: už ve sbírce
+t-33d98314 = už ve sbírce
+
+# pt: para baixar
+# tr: ke stažení
+t-ed748ef6 = ke stažení
+
+# pt: para conferir
+# tr: k ověření
+t-034616b3 = k ověření
+
+# pt: você apagou esta playlist aqui
+# tr: tuhle playlistu jsi tady smazal
+t-8969c934 = tuhle playlistu jsi tady smazal
+
+# pt: {a0} baixando
+# tr: {a0} se stahuje
+t-2e8d55e8 = { $a0 } se stahuje
+
+# pt: {a0} livres no disco
+# tr: {a0} volných na disku
+t-c732a172 = { $a0 } volných na disku
+
+# pt: {a0} na coleção
+# tr: {a0} ve sbírce
+t-d52cdf8d = { $a0 } ve sbírce
+
+# pt: {a0} na fila
+# tr: {a0} ve frontě
+t-f036f603 = { $a0 } ve frontě
+
+# pt: {a0} na lista de desejos
+# tr: {a0} na seznamu přání
+t-eb8dcd0a = { $a0 } na seznamu přání
+
+# pt: {a0} para conferir
+# tr: {a0} k ověření
+t-c056d1a6 = { $a0 } k ověření
+
+# pt: {a0} pedidas hoje
+# tr: {a0} vyžádáno dnes
+t-e7c372fe = { $a0 } vyžádáno dnes
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Uložená alba → Seznam přání
+t-708378d4 = Uložená alba → Seznam přání
+
+# pt: É esta
+# tr: Tenhle
+t-9add98fc = Tenhle
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Je to volitelné. Požádej Spotify o historii: dorazí e-mailem za pár dní a ty sem vložíš .zip.
+t-d82b3002 = Je to volitelné. Požádej Spotify o historii: dorazí e-mailem za pár dní a ty sem vložíš .zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Bezplatná webová stránka s otevřeným kódem od jiných lidí. Přihlásíš se na stránce Spotify, Audiophile nevidí tvoje heslo.
+t-127df904 = Bezplatná webová stránka s otevřeným kódem od jiných lidí. Přihlásíš se na stránce Spotify, Audiophile nevidí tvoje heslo.
+
 # pt: A fila está vazia
 # tr: Fronta je prázdná
 t-dd7d8f01 = Fronta je prázdná
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } ztratil(a) přístup do místnosti
 # pt: atenção
 # tr: pozor
 t-abed719c = pozor
+
+# pt: Abrir
+# tr: Otevřít
+t-5a216c13 = Otevřít
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Nepodařilo se přenést ze Spotify: {e}
+t-762b1e47 = Nepodařilo se přenést ze Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Hotovo: to, co jsi označil, už je tady.
+t-0e1d78cf = Hotovo: to, co jsi označil, už je tady.
+
+# pt: não reconheci este arquivo
+# tr: tento soubor nebyl rozpoznán
+t-bdf5b9bc = tento soubor nebyl rozpoznán
+
+# pt: o arquivo é grande demais
+# tr: soubor je příliš velký
+t-a69ec6bd = soubor je příliš velký
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Soubor tokens.toml z balíčku motivu se nenačetl ({e}); použije se výchozí.

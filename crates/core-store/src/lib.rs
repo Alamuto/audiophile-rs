@@ -17,6 +17,7 @@ pub mod migracao;
 pub mod religar;
 pub mod servicos;
 pub mod sincronia;
+pub mod spotify;
 pub mod texto;
 
 pub use texto::dobrar;
@@ -36,6 +37,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0008_aparelho_tocadas.sql"),
     include_str!("../migracoes/0009_migracao.sql"),
     include_str!("../migracoes/0010_faixas_saidas.sql"),
+    include_str!("../migracoes/0011_spotify.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

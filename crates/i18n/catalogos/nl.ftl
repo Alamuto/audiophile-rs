@@ -3508,6 +3508,10 @@ t-5a237e65 = De collectie willekeurig afspelen
 # tr: Hierna afspelen
 t-02a263b4 = Hierna afspelen
 
+# pt: Trazer do Spotify
+# tr: Importeren uit Spotify
+t-5b24e19a = Importeren uit Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia en Wikimedia Commons
 t-25b0411e = Wikipedia en Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEMA
 # tr: Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
 t-dd0422d1 = Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Haal je favoriete nummers en afspeellijsten op. Je kunt het ook later doen, via Start.
+t-bd9cc171 = Haal je favoriete nummers en afspeellijsten op. Je kunt het ook later doen, via Start.
+
 # pt: Um pedido
 # tr: Een verzoek
 t-58ed8214 = Een verzoek
@@ -5408,6 +5416,10 @@ t-58ed8214 = Een verzoek
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Een speler voor je collectie: het geluid klinkt zoals in het bestand, de covers geven de kleur en niets streeft de muziek voorbij in aandacht. Twee snelle stappen.
 t-156c40e0 = Een speler voor je collectie: het geluid klinkt zoals in het bestand, de covers geven de kleur en niets streeft de muziek voorbij in aandacht. Twee snelle stappen.
+
+# pt: Vem do Spotify?
+# tr: Kom je van Spotify?
+t-0c1955d7 = Kom je van Spotify?
 
 # pt: pula as boas-vindas
 # tr: slaat het welkom over
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Onder 80% zekerheid wacht het op jouw goedkeuring
 # pt: Abre minimizado ao entrar no Windows
 # tr: Opent geminimaliseerd bij het aanmelden in Windows
 t-592b2dd0 = Opent geminimaliseerd bij het aanmelden in Windows
-
-# pt: Abrir
-# tr: Openen
-t-5a216c13 = Openen
 
 # pt: Abrir a pasta de temas
 # tr: De themamap openen
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } van { $a0 } online
 # tr: {salas} · {conversas} · {online} van {amigos} online
 t-9837bebc = { $salas } · { $conversas } · { $online } van { $amigos } online
 
+# pt: A Esteira achou mais de uma versão
+# tr: De Pipeline heeft meer dan één versie gevonden
+t-9f4bea12 = De Pipeline heeft meer dan één versie gevonden
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: De Pipeline staat uit: die downloadt de muziek
+t-d360aa58 = De Pipeline staat uit: die downloadt de muziek
+
+# pt: Abra o Exportify no navegador
+# tr: Open Exportify in je browser
+t-2b076fd0 = Open Exportify in je browser
+
+# pt: Abrindo o arquivo
+# tr: Bestand openen
+t-be0da118 = Bestand openen
+
+# pt: Abrir a Esteira
+# tr: De Pipeline openen
+t-fbaeac3b = De Pipeline openen
+
+# pt: Abrir o Exportify
+# tr: Exportify openen
+t-11eb0716 = Exportify openen
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Afspeellijsten vullen zichzelf aan naarmate de nummers binnenkomen.
+t-2d9bcef8 = Afspeellijsten vullen zichzelf aan naarmate de nummers binnenkomen.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Stapsgewijs downloaden, favoriete nummers eerst
+t-34420d85 = Stapsgewijs downloaden, favoriete nummers eerst
+
+# pt: Baixando as últimas
+# tr: De laatste worden gedownload
+t-bf19d938 = De laatste worden gedownload
+
+# pt: Baixar o que falta
+# tr: Download wat ontbreekt
+t-ebfdbc1a = Download wat ontbreekt
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Klik op “{a0}”, log in met Spotify en klik daarna op “{a1}”. Bij veel afspeellijsten kan dit een paar minuten duren.
+t-21fd3c9b = Klik op “{ $a0 }”, log in met Spotify en klik daarna op “{ $a1 }”. Bij veel afspeellijsten kan dit een paar minuten duren.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Vergelijken met je collectie: {a0} van {a1} nummers
+t-2f27e5d6 = Vergelijken met je collectie: { $a0 } van { $a1 } nummers
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Bekijk wat er komt. Er verandert niets voordat je bevestigt.
+t-9635092c = Bekijk wat er komt. Er verandert niets voordat je bevestigt.
+
+# pt: Deixar de fora
+# tr: Weglaten
+t-66306b23 = Weglaten
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify-downloads gepauzeerd
+t-e1f37e67 = Spotify-downloads gepauzeerd
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Gemarkeerd als afkomstig van Spotify en niet naar Last.fm gestuurd
+t-9cbe307f = Gemarkeerd als afkomstig van Spotify en niet naar Last.fm gestuurd
+
+# pt: Escolher arquivo
+# tr: Bestand kiezen
+t-f4bb09b3 = Bestand kiezen
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Wachten op verbinding met Soulseek
+t-23e2d11a = Wachten op verbinding met Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Wachten op je keuze: {a0}
+t-b719bcf6 = Wachten op je keuze: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Wachten op het bestand in de map Downloads…
+t-909ea399 = Wachten op het bestand in de map Downloads…
+
+# pt: Esperando {a0} do Spotify
+# tr: Wachten op {a0} van Spotify
+t-07acb5d4 = Wachten op { $a0 } van Spotify
+
+# pt: Exporte tudo
+# tr: Alles exporteren
+t-d568f618 = Alles exporteren
+
+# pt: Falta
+# tr: Ontbreekt
+t-9364068b = Ontbreekt
+
+# pt: Faltam cerca de {a0} dias
+# tr: Nog ongeveer {a0} dagen
+t-7e1ecc45 = Nog ongeveer { $a0 } dagen
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Heb je het bestand al? Sleep het hier naartoe
+t-e8e50cbd = Heb je het bestand al? Sleep het hier naartoe
+
+# pt: Lendo o que veio do Spotify
+# tr: Wat van Spotify kwam, wordt gelezen
+t-7346d141 = Wat van Spotify kwam, wordt gelezen
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Duurt ongeveer {a0} dagen. Je kunt altijd pauzeren.
+t-620ad507 = Duurt ongeveer { $a0 } dagen. Je kunt altijd pauzeren.
+
+# pt: Ligar a Esteira
+# tr: De Pipeline inschakelen
+t-da75ad7c = De Pipeline inschakelen
+
+# pt: Marque pelo menos uma linha
+# tr: Vink minstens één regel aan
+t-3d4cdba9 = Vink minstens één regel aan
+
+# pt: Músicas curtidas → Amei
+# tr: Favoriete nummers → Favoriet
+t-0585d859 = Favoriete nummers → Favoriet
+
+# pt: Músicas por dia
+# tr: Nummers per dag
+t-00fd8919 = Nummers per dag
+
+# pt: Nada agora
+# tr: Nu niets
+t-9f4d74bb = Nu niets
+
+# pt: Nada esperando para baixar
+# tr: Niets wacht op downloaden
+t-a12cab6f = Niets wacht op downloaden
+
+# pt: Nenhuma, baixar
+# tr: Geen, download het
+t-f7fef35c = Geen, download het
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Op Soulseek komen en gaan mensen: een andere keer kan het wel lukken
+t-a7b781b5 = Op Soulseek komen en gaan mensen: een andere keer kan het wel lukken
+
+# pt: Não achadas: {a0}
+# tr: Niet gevonden: {a0}
+t-b888b940 = Niet gevonden: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify zet afspeellijstnamen in kleine letters. Je kunt ze later hernoemen.
+t-f7902a31 = Exportify zet afspeellijstnamen in kleine letters. Je kunt ze later hernoemen.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Het bestand wordt vanzelf herkend zodra het downloaden klaar is.
+t-591b7aed = Het bestand wordt vanzelf herkend zodra het downloaden klaar is.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: De limiet van vandaag is op. Het gaat morgen vanzelf verder.
+t-9e9b6c04 = De limiet van vandaag is op. Het gaat morgen vanzelf verder.
+
+# pt: O que você já ouviu → Histórico
+# tr: Wat je al hebt geluisterd → Geschiedenis
+t-df66952f = Wat je al hebt geluisterd → Geschiedenis
+
+# pt: Para conferir
+# tr: Om te controleren
+t-52283dd3 = Om te controleren
+
+# pt: Para conferir: {a0}
+# tr: Om te controleren: {a0}
+t-e98d648e = Om te controleren: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Ze lijken hetzelfde, maar het was niet zeker. Welke is de juiste?
+t-14f94599 = Ze lijken hetzelfde, maar het was niet zeker. Welke is de juiste?
+
+# pt: Pedida
+# tr: Aangevraagd
+t-f77a20f6 = Aangevraagd
+
+# pt: Pedir ao Spotify
+# tr: Vraag aan Spotify
+t-c7dc985d = Vraag aan Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Via de Pipeline, favoriete nummers eerst
+t-cc67b7c5 = Via de Pipeline, favoriete nummers eerst
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Weinig schijfruimte: maak wat ruimte vrij om door te gaan
+t-05d50d0e = Weinig schijfruimte: maak wat ruimte vrij om door te gaan
+
+# pt: Quer também o que você já ouviu?
+# tr: Wil je ook wat je al hebt geluisterd?
+t-622cad71 = Wil je ook wat je al hebt geluisterd?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Werkt met de .zip of een .csv van Exportify, en de .zip die Spotify zelf stuurt
+t-c0ffc7df = Werkt met de .zip of een .csv van Exportify, en de .zip die Spotify zelf stuurt
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Je favoriete nummers, afspeellijsten en opgeslagen albums komen hier. Wat je al hebt, komt meteen erbij.
+t-7d5754cd = Je favoriete nummers, afspeellijsten en opgeslagen albums komen hier. Wat je al hebt, komt meteen erbij.
+
+# pt: Só as curtidas
+# tr: Alleen favorieten
+t-8946065b = Alleen favorieten
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Haal je favoriete nummers, afspeellijsten en opgeslagen albums in een paar minuten binnen.
+t-2fa65601 = Haal je favoriete nummers, afspeellijsten en opgeslagen albums in een paar minuten binnen.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Opnieuw halen voegt alleen het nieuwe toe. Wat je hier hebt veranderd, blijft staan.
+t-b80f158e = Opnieuw halen voegt alleen het nieuwe toe. Wat je hier hebt veranderd, blijft staan.
+
+# pt: Trazer outro arquivo
+# tr: Ander bestand importeren
+t-72cf11c3 = Ander bestand importeren
+
+# pt: Trazer para o Audiophile
+# tr: Naar Audiophile brengen
+t-d876f02c = Naar Audiophile brengen
+
+# pt: Tudo cabe num dia só
+# tr: Het past allemaal in één dag
+t-6b04beb9 = Het past allemaal in één dag
+
+# pt: Ver as playlists
+# tr: Afspeellijsten bekijken
+t-4b67b3c9 = Afspeellijsten bekijken
+
+# pt: Voltar ao andamento
+# tr: Terug naar de voortgang
+t-c2a4417a = Terug naar de voortgang
+
+# pt: Volte para cá
+# tr: Kom hier terug
+t-05d8efa8 = Kom hier terug
+
+# pt: de {a0} já na coleção
+# tr: van {a0} al in je collectie
+t-e2f72c22 = van { $a0 } al in je collectie
+
+# pt: falta 1
+# tr: 1 ontbreekt
+t-845c19e0 = 1 ontbreekt
+
+# pt: faltam
+# tr: ontbreken
+t-7a22bdf2 = ontbreken
+
+# pt: faltam {a0}
+# tr: {a0} ontbreken
+t-373617d1 = { $a0 } ontbreken
+
+# pt: já na coleção
+# tr: al in je collectie
+t-33d98314 = al in je collectie
+
+# pt: para baixar
+# tr: te downloaden
+t-ed748ef6 = te downloaden
+
+# pt: para conferir
+# tr: te controleren
+t-034616b3 = te controleren
+
+# pt: você apagou esta playlist aqui
+# tr: je hebt deze afspeellijst hier verwijderd
+t-8969c934 = je hebt deze afspeellijst hier verwijderd
+
+# pt: {a0} baixando
+# tr: {a0} aan het downloaden
+t-2e8d55e8 = { $a0 } aan het downloaden
+
+# pt: {a0} livres no disco
+# tr: {a0} vrij op schijf
+t-c732a172 = { $a0 } vrij op schijf
+
+# pt: {a0} na coleção
+# tr: {a0} in je collectie
+t-d52cdf8d = { $a0 } in je collectie
+
+# pt: {a0} na fila
+# tr: {a0} in wachtrij
+t-f036f603 = { $a0 } in wachtrij
+
+# pt: {a0} na lista de desejos
+# tr: {a0} op de verlanglijst
+t-eb8dcd0a = { $a0 } op de verlanglijst
+
+# pt: {a0} para conferir
+# tr: {a0} te controleren
+t-c056d1a6 = { $a0 } te controleren
+
+# pt: {a0} pedidas hoje
+# tr: {a0} vandaag aangevraagd
+t-e7c372fe = { $a0 } vandaag aangevraagd
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Opgeslagen albums → Verlanglijst
+t-708378d4 = Opgeslagen albums → Verlanglijst
+
+# pt: É esta
+# tr: Deze is het
+t-9add98fc = Deze is het
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Optioneel. Vraag je geschiedenis aan Spotify: die komt over een paar dagen per e-mail, en sleep de .zip hier naartoe.
+t-d82b3002 = Optioneel. Vraag je geschiedenis aan Spotify: die komt over een paar dagen per e-mail, en sleep de .zip hier naartoe.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Een gratis site met open source, gemaakt door andere mensen. Je logt in op de pagina van Spotify zelf, en Audiophile ziet je wachtwoord niet.
+t-127df904 = Een gratis site met open source, gemaakt door andere mensen. Je logt in op de pagina van Spotify zelf, en Audiophile ziet je wachtwoord niet.
+
 # pt: A fila está vazia
 # tr: De wachtrij is leeg
 t-dd7d8f01 = De wachtrij is leeg
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } heeft geen toegang meer tot de kamer
 # pt: atenção
 # tr: let op
 t-abed719c = let op
+
+# pt: Abrir
+# tr: Openen
+t-5a216c13 = Openen
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Kon niet importeren uit Spotify: {e}
+t-762b1e47 = Kon niet importeren uit Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Klaar: wat je hebt aangevinkt staat al hier.
+t-0e1d78cf = Klaar: wat je hebt aangevinkt staat al hier.
+
+# pt: não reconheci este arquivo
+# tr: dit bestand is niet herkend
+t-bdf5b9bc = dit bestand is niet herkend
+
+# pt: o arquivo é grande demais
+# tr: het bestand is te groot
+t-a69ec6bd = het bestand is te groot
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: De tokens.toml van het themapakket is niet geladen ({e}); de standaard wordt gebruikt.

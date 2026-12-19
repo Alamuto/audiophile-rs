@@ -13,12 +13,13 @@ use super::lateral::ArrastoBib;
 use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
 use crate::servicos_ui::AcaoServico;
+use crate::spotify_ui::AcaoSpotify;
 
 const LARGURA_ARVORE: f32 = 288.0;
 const LINHA_ARVORE: f32 = 34.0;
 const LINHA_ARVORE_PL: f32 = 52.0;
 const MINI_ARVORE: f32 = 40.0;
-const LINHA_PLAYLIST: f32 = 52.0;
+pub(super) const LINHA_PLAYLIST: f32 = 52.0;
 const ITEM_SUSPENSO: f32 = 32.0;
 
 /// O que se arrasta para reordenar a playlist (e a prévia que segue o mouse).
@@ -282,6 +283,20 @@ impl Casca {
                 self.inicio_editando = true;
             } else {
                 self.inicio_filtro = "albuns";
+            }
+            return;
+        }
+        // `spotify` abre a tela; `spotify:ARQUIVO` para na prévia; `spotify_andamento:ARQUIVO` já aplica
+        // e `spotify_playlists:ARQUIVO` vai às playlists
+        if let Some(r) = qual.strip_prefix("spotify") {
+            self.tela = Tela::Spotify;
+            if let Some(a) = r.strip_prefix(':') {
+                self.spotify_ler(std::path::Path::new(a), cx);
+            } else if let Some(a) = r.strip_prefix("_andamento:") {
+                self.spotify_demo(std::path::Path::new(a), cx);
+            } else if let Some(a) = r.strip_prefix("_playlists:") {
+                self.spotify_demo(std::path::Path::new(a), cx);
+                self.tela = Tela::Playlists;
             }
             return;
         }
@@ -935,6 +950,15 @@ impl Casca {
             cx,
             l(AcaoLista::Importar),
         );
+        let spotify = self.botao(
+            "pl_vazio_spotify",
+            Some("heart"),
+            tr!("Trazer do Spotify"),
+            false,
+            v,
+            cx,
+            Acao::Spotify(AcaoSpotify::Abrir),
+        );
         div()
             .flex()
             .flex_col()
@@ -976,7 +1000,8 @@ impl Casca {
                             .child(criar)
                             .child(intel)
                             .child(importar),
-                    ),
+                    )
+                    .child(div().flex().child(spotify)),
                 1,
                 p,
             ))
@@ -1017,6 +1042,7 @@ impl Casca {
             ),
             ItemSuspenso::novo("folder-plus", tr!("Nova pasta"), l(AcaoLista::NovaPasta { pai: None })),
             ItemSuspenso::novo("download", tr!("Importar playlist…"), l(AcaoLista::Importar)).separado(),
+            ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Spotify(AcaoSpotify::Abrir)),
         ];
         if self.listas.repetidas > 0 {
             v.push(
@@ -1527,6 +1553,11 @@ impl Casca {
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::Consertar), w, cx))),
             );
         }
+        let faltam = self.listas.faltam.clone();
+        if !faltam.is_empty() {
+            let selo = self.selo_que_faltam(faltam.len(), v, cx);
+            sub = sub.child(selo);
+        }
         let mut info = div()
             .flex_1()
             .min_w_0()
@@ -1719,7 +1750,7 @@ impl Casca {
             )
             .child(div().w(px(if inteligente { 0.0 } else { 28.0 })));
 
-        let corpo = if itens.is_empty() {
+        let corpo = if itens.is_empty() && faltam.is_empty() {
             self.playlist_vazia(inteligente, id, v, cx).into_any_element()
         } else {
             let vv = *v;
@@ -1728,9 +1759,12 @@ impl Casca {
             let acc = v.ac();
             uniform_list(
                 "tabela_playlist",
-                itens.len(),
+                itens.len() + faltam.len(),
                 cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.map(|i| {
+                        if i >= itens2.len() {
+                            return me.linha_que_falta(i, &faltam[i - itens2.len()], &vv, cx);
+                        }
                         me.linha_playlist(i, &itens2[i], inteligente, &vv, cx)
                             .border_1()
                             .border_color(if cur == Some(i) {

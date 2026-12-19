@@ -119,6 +119,9 @@ fn executar_remota(e: &mut Esteira, a: AcaoRemota, motor: &Motor) -> Result<Vec<
 /// De quanto em quanto tempo a curadoria roda sozinha (como a atualização da biblioteca do Python).
 const CURAR_A_CADA: Duration = Duration::from_secs(600);
 
+/// De quanto em quanto tempo a fila do Spotify olha se cabe mais um pedido.
+const SPOTIFY_A_CADA: Duration = Duration::from_secs(15);
+
 /// Estados em que há trabalho (o PC não suspende).
 const OCUPADO: &[core_pipeline::estados::Estado] = {
     use core_pipeline::estados::Estado::*;
@@ -268,6 +271,7 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
         Err(err) => warn!("esteira: não deu para retomar: {err}"),
     }
     let mut curada: Option<Instant> = None;
+    let mut spotify = Instant::now();
     loop {
         let cmd = match rx.recv_timeout(Duration::from_secs(1)) {
             Ok(c) => Some(c),
@@ -378,6 +382,10 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
         }
         // buscas que fecharam, downloads que terminaram ou falharam, wishlist vencida
         e.tique();
+        if spotify.elapsed() >= SPOTIFY_A_CADA {
+            motor.spotify_alimentar(|b| e.pedir(&b.como_pedido()).map(|p| p.id).map_err(|x| x.to_string()));
+            spotify = Instant::now();
+        }
         let ocupado = e.pedidos.listar(OCUPADO, 1).is_ok_and(|v| !v.is_empty());
         motor.manter_acordado(ocupado);
         if curada.is_none_or(|t| t.elapsed() >= CURAR_A_CADA) {

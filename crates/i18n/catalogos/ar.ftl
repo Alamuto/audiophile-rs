@@ -3508,6 +3508,10 @@ t-5a237e65 = تشغيل المجموعة عشوائيًا
 # tr: تشغيل التالي
 t-02a263b4 = تشغيل التالي
 
+# pt: Trazer do Spotify
+# tr: إحضار من Spotify
+t-5b24e19a = إحضار من Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ويكيبيديا وويكيميديا كومنز
 t-25b0411e = ويكيبيديا وويكيميديا كومنز
@@ -5401,6 +5405,10 @@ t-b2226d04 = السمة
 # tr: السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
 t-dd0422d1 = السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: أحضِر أغانيك المعجبة وقوائم تشغيلك. ويمكنك أيضًا فعل ذلك لاحقًا من الرئيسية.
+t-bd9cc171 = أحضِر أغانيك المعجبة وقوائم تشغيلك. ويمكنك أيضًا فعل ذلك لاحقًا من الرئيسية.
+
 # pt: Um pedido
 # tr: طلب
 t-58ed8214 = طلب
@@ -5408,6 +5416,10 @@ t-58ed8214 = طلب
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
 t-156c40e0 = مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
+
+# pt: Vem do Spotify?
+# tr: قادم من Spotify؟
+t-0c1955d7 = قادم من Spotify؟
 
 # pt: pula as boas-vindas
 # tr: يتخطى الترحيب
@@ -5920,10 +5932,6 @@ t-4bec38e2 = أقل من 80% يقينًا، ينتظر موافقتك
 # pt: Abre minimizado ao entrar no Windows
 # tr: يُفتح مصغّرًا عند الدخول إلى Windows
 t-592b2dd0 = يُفتح مصغّرًا عند الدخول إلى Windows
-
-# pt: Abrir
-# tr: فتح
-t-5a216c13 = فتح
 
 # pt: Abrir a pasta de temas
 # tr: فتح مجلد السمات
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } من { $a0 } متصلون
 # tr: {salas} · {conversas} · {online} من {amigos} متصلون
 t-9837bebc = { $salas } · { $conversas } · { $online } من { $amigos } متصلون
 
+# pt: A Esteira achou mais de uma versão
+# tr: وجد خط المعالجة أكثر من نسخة
+t-9f4bea12 = وجد خط المعالجة أكثر من نسخة
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: خط المعالجة متوقف: هو الذي ينزّل الموسيقى
+t-d360aa58 = خط المعالجة متوقف: هو الذي ينزّل الموسيقى
+
+# pt: Abra o Exportify no navegador
+# tr: افتح Exportify في المتصفح
+t-2b076fd0 = افتح Exportify في المتصفح
+
+# pt: Abrindo o arquivo
+# tr: جارٍ فتح الملف
+t-be0da118 = جارٍ فتح الملف
+
+# pt: Abrir a Esteira
+# tr: فتح خط المعالجة
+t-fbaeac3b = فتح خط المعالجة
+
+# pt: Abrir o Exportify
+# tr: فتح Exportify
+t-11eb0716 = فتح Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: تكتمل قوائم التشغيل وحدها كلما وصلت الأغاني.
+t-2d9bcef8 = تكتمل قوائم التشغيل وحدها كلما وصلت الأغاني.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: جارٍ التنزيل تدريجيًا، والأغاني المعجبة أولًا
+t-34420d85 = جارٍ التنزيل تدريجيًا، والأغاني المعجبة أولًا
+
+# pt: Baixando as últimas
+# tr: جارٍ تنزيل الأخيرة
+t-bf19d938 = جارٍ تنزيل الأخيرة
+
+# pt: Baixar o que falta
+# tr: نزّل الناقص
+t-ebfdbc1a = نزّل الناقص
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: انقر على “{a0}”، وسجّل الدخول بحساب Spotify، ثم انقر على “{a1}”. مع وجود قوائم تشغيل كثيرة، قد يستغرق ذلك بضع دقائق.
+t-21fd3c9b = انقر على “{ $a0 }”، وسجّل الدخول بحساب Spotify، ثم انقر على “{ $a1 }”. مع وجود قوائم تشغيل كثيرة، قد يستغرق ذلك بضع دقائق.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: المقارنة مع مجموعتك: {a0} من {a1} أغنية
+t-2f27e5d6 = المقارنة مع مجموعتك: { $a0 } من { $a1 } أغنية
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: راجع ما سيصل. لن يتغيّر شيء قبل أن تؤكد.
+t-9635092c = راجع ما سيصل. لن يتغيّر شيء قبل أن تؤكد.
+
+# pt: Deixar de fora
+# tr: استبعاد
+t-66306b23 = استبعاد
+
+# pt: Downloads do Spotify em pausa
+# tr: تنزيلات Spotify متوقفة مؤقتًا
+t-e1f37e67 = تنزيلات Spotify متوقفة مؤقتًا
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: تُعلَّم كقادمة من Spotify ولا تُرسل إلى Last.fm
+t-9cbe307f = تُعلَّم كقادمة من Spotify ولا تُرسل إلى Last.fm
+
+# pt: Escolher arquivo
+# tr: اختر ملفًا
+t-f4bb09b3 = اختر ملفًا
+
+# pt: Esperando a conexão com o Soulseek
+# tr: في انتظار الاتصال بـ Soulseek
+t-23e2d11a = في انتظار الاتصال بـ Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: في انتظار اختيارك: {a0}
+t-b719bcf6 = في انتظار اختيارك: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: في انتظار الملف في مجلد التنزيلات…
+t-909ea399 = في انتظار الملف في مجلد التنزيلات…
+
+# pt: Esperando {a0} do Spotify
+# tr: في انتظار {a0} من Spotify
+t-07acb5d4 = في انتظار { $a0 } من Spotify
+
+# pt: Exporte tudo
+# tr: صدّر الكل
+t-d568f618 = صدّر الكل
+
+# pt: Falta
+# tr: ناقصة
+t-9364068b = ناقصة
+
+# pt: Faltam cerca de {a0} dias
+# tr: متبقي حوالي {a0} يومًا
+t-7e1ecc45 = متبقي حوالي { $a0 } يومًا
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: لديك الملف بالفعل؟ أفلِته هنا
+t-e8e50cbd = لديك الملف بالفعل؟ أفلِته هنا
+
+# pt: Lendo o que veio do Spotify
+# tr: جارٍ قراءة ما جاء من Spotify
+t-7346d141 = جارٍ قراءة ما جاء من Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: يستغرق حوالي {a0} يومًا. يمكنك إيقافه متى شئت.
+t-620ad507 = يستغرق حوالي { $a0 } يومًا. يمكنك إيقافه متى شئت.
+
+# pt: Ligar a Esteira
+# tr: تشغيل خط المعالجة
+t-da75ad7c = تشغيل خط المعالجة
+
+# pt: Marque pelo menos uma linha
+# tr: حدّد سطرًا واحدًا على الأقل
+t-3d4cdba9 = حدّد سطرًا واحدًا على الأقل
+
+# pt: Músicas curtidas → Amei
+# tr: الأغاني المعجبة ← أعجبني
+t-0585d859 = الأغاني المعجبة ← أعجبني
+
+# pt: Músicas por dia
+# tr: أغانٍ في اليوم
+t-00fd8919 = أغانٍ في اليوم
+
+# pt: Nada agora
+# tr: لا شيء الآن
+t-9f4d74bb = لا شيء الآن
+
+# pt: Nada esperando para baixar
+# tr: لا شيء بانتظار التنزيل
+t-a12cab6f = لا شيء بانتظار التنزيل
+
+# pt: Nenhuma, baixar
+# tr: لا شيء، نزّلها
+t-f7fef35c = لا شيء، نزّلها
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: يتغيّر من هو متصل على Soulseek باستمرار: ربما تنجح المحاولة في وقت آخر
+t-a7b781b5 = يتغيّر من هو متصل على Soulseek باستمرار: ربما تنجح المحاولة في وقت آخر
+
+# pt: Não achadas: {a0}
+# tr: غير موجودة: {a0}
+t-b888b940 = غير موجودة: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: يحوّل Exportify أسماء قوائم التشغيل إلى أحرف صغيرة. يمكنك إعادة تسميتها لاحقًا.
+t-f7902a31 = يحوّل Exportify أسماء قوائم التشغيل إلى أحرف صغيرة. يمكنك إعادة تسميتها لاحقًا.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: يُتعرَّف على الملف تلقائيًا بمجرد انتهاء التنزيل.
+t-591b7aed = يُتعرَّف على الملف تلقائيًا بمجرد انتهاء التنزيل.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: انتهى حد اليوم. يستمر تلقائيًا غدًا.
+t-9e9b6c04 = انتهى حد اليوم. يستمر تلقائيًا غدًا.
+
+# pt: O que você já ouviu → Histórico
+# tr: ما استمعت إليه ← السجل
+t-df66952f = ما استمعت إليه ← السجل
+
+# pt: Para conferir
+# tr: للمراجعة
+t-52283dd3 = للمراجعة
+
+# pt: Para conferir: {a0}
+# tr: للمراجعة: {a0}
+t-e98d648e = للمراجعة: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: تبدو متطابقة، لكن لم نتمكن من التأكد. أيها الصحيحة؟
+t-14f94599 = تبدو متطابقة، لكن لم نتمكن من التأكد. أيها الصحيحة؟
+
+# pt: Pedida
+# tr: مطلوبة
+t-f77a20f6 = مطلوبة
+
+# pt: Pedir ao Spotify
+# tr: اطلب من Spotify
+t-c7dc985d = اطلب من Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: عبر خط المعالجة، والأغاني المعجبة أولًا
+t-cc67b7c5 = عبر خط المعالجة، والأغاني المعجبة أولًا
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: مساحة القرص شبه ممتلئة: أفرِغ بعض المساحة للمتابعة
+t-05d50d0e = مساحة القرص شبه ممتلئة: أفرِغ بعض المساحة للمتابعة
+
+# pt: Quer também o que você já ouviu?
+# tr: هل تريد أيضًا ما استمعت إليه؟
+t-622cad71 = هل تريد أيضًا ما استمعت إليه؟
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: يعمل مع ملف .zip أو .csv من Exportify، وملف .zip الذي يرسله Spotify نفسه
+t-c0ffc7df = يعمل مع ملف .zip أو .csv من Exportify، وملف .zip الذي يرسله Spotify نفسه
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: ستصل أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة إلى هنا. ما لديك بالفعل سيُضاف فورًا.
+t-7d5754cd = ستصل أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة إلى هنا. ما لديك بالفعل سيُضاف فورًا.
+
+# pt: Só as curtidas
+# tr: الأغاني المعجبة فقط
+t-8946065b = الأغاني المعجبة فقط
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: أحضِر أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة في دقائق.
+t-2fa65601 = أحضِر أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة في دقائق.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: إعادة الإحضار تضيف الجديد فقط. ما غيّرته هنا يبقى كما هو.
+t-b80f158e = إعادة الإحضار تضيف الجديد فقط. ما غيّرته هنا يبقى كما هو.
+
+# pt: Trazer outro arquivo
+# tr: إحضار ملف آخر
+t-72cf11c3 = إحضار ملف آخر
+
+# pt: Trazer para o Audiophile
+# tr: إحضار إلى Audiophile
+t-d876f02c = إحضار إلى Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: كل شيء يتسع في يوم واحد
+t-6b04beb9 = كل شيء يتسع في يوم واحد
+
+# pt: Ver as playlists
+# tr: عرض قوائم التشغيل
+t-4b67b3c9 = عرض قوائم التشغيل
+
+# pt: Voltar ao andamento
+# tr: العودة إلى التقدّم
+t-c2a4417a = العودة إلى التقدّم
+
+# pt: Volte para cá
+# tr: عُد إلى هنا
+t-05d8efa8 = عُد إلى هنا
+
+# pt: de {a0} já na coleção
+# tr: من {a0} موجودة بالفعل في المجموعة
+t-e2f72c22 = من { $a0 } موجودة بالفعل في المجموعة
+
+# pt: falta 1
+# tr: ناقص 1
+t-845c19e0 = ناقص 1
+
+# pt: faltam
+# tr: ناقص
+t-7a22bdf2 = ناقص
+
+# pt: faltam {a0}
+# tr: ناقص {a0}
+t-373617d1 = ناقص { $a0 }
+
+# pt: já na coleção
+# tr: موجودة بالفعل في المجموعة
+t-33d98314 = موجودة بالفعل في المجموعة
+
+# pt: para baixar
+# tr: للتنزيل
+t-ed748ef6 = للتنزيل
+
+# pt: para conferir
+# tr: للمراجعة
+t-034616b3 = للمراجعة
+
+# pt: você apagou esta playlist aqui
+# tr: حذفت قائمة التشغيل هذه هنا
+t-8969c934 = حذفت قائمة التشغيل هذه هنا
+
+# pt: {a0} baixando
+# tr: {a0} قيد التنزيل
+t-2e8d55e8 = { $a0 } قيد التنزيل
+
+# pt: {a0} livres no disco
+# tr: {a0} متاحة على القرص
+t-c732a172 = { $a0 } متاحة على القرص
+
+# pt: {a0} na coleção
+# tr: {a0} في المجموعة
+t-d52cdf8d = { $a0 } في المجموعة
+
+# pt: {a0} na fila
+# tr: {a0} في قائمة الانتظار
+t-f036f603 = { $a0 } في قائمة الانتظار
+
+# pt: {a0} na lista de desejos
+# tr: {a0} في قائمة الأمنيات
+t-eb8dcd0a = { $a0 } في قائمة الأمنيات
+
+# pt: {a0} para conferir
+# tr: {a0} للمراجعة
+t-c056d1a6 = { $a0 } للمراجعة
+
+# pt: {a0} pedidas hoje
+# tr: {a0} مطلوبة اليوم
+t-e7c372fe = { $a0 } مطلوبة اليوم
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: الألبومات المحفوظة ← قائمة الأمنيات
+t-708378d4 = الألبومات المحفوظة ← قائمة الأمنيات
+
+# pt: É esta
+# tr: هذه هي
+t-9add98fc = هذه هي
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: اختياري. اطلب من Spotify سجلّ استماعك: يصل بالبريد الإلكتروني خلال بضعة أيام، وأفلِت ملف .zip هنا.
+t-d82b3002 = اختياري. اطلب من Spotify سجلّ استماعك: يصل بالبريد الإلكتروني خلال بضعة أيام، وأفلِت ملف .zip هنا.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: موقع مجاني ومفتوح المصدر من أشخاص آخرين. تسجّل الدخول من صفحة Spotify نفسها، ولا يرى Audiophile كلمة مرورك.
+t-127df904 = موقع مجاني ومفتوح المصدر من أشخاص آخرين. تسجّل الدخول من صفحة Spotify نفسها، ولا يرى Audiophile كلمة مرورك.
+
 # pt: A fila está vazia
 # tr: قائمة الانتظار فارغة
 t-dd7d8f01 = قائمة الانتظار فارغة
@@ -11688,6 +12008,26 @@ t-8724036a = فقد { $u } الوصول إلى الغرفة
 # pt: atenção
 # tr: تنبيه
 t-abed719c = تنبيه
+
+# pt: Abrir
+# tr: فتح
+t-5a216c13 = فتح
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: تعذّر الإحضار من Spotify: {e}
+t-762b1e47 = تعذّر الإحضار من Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: تم: ما حدّدته موجود هنا الآن.
+t-0e1d78cf = تم: ما حدّدته موجود هنا الآن.
+
+# pt: não reconheci este arquivo
+# tr: لم أتعرّف على هذا الملف
+t-bdf5b9bc = لم أتعرّف على هذا الملف
+
+# pt: o arquivo é grande demais
+# tr: الملف كبير جدًا
+t-a69ec6bd = الملف كبير جدًا
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: تعذّر تحميل tokens.toml في حزمة السمة ({e})؛ سيُستخدم الإعداد الافتراضي.

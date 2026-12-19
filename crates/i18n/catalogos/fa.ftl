@@ -3508,6 +3508,10 @@ t-5a237e65 = پخش تصادفی مجموعه
 # tr: پخش بعدی
 t-02a263b4 = پخش بعدی
 
+# pt: Trazer do Spotify
+# tr: آوردن از Spotify
+t-5b24e19a = آوردن از Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ویکی‌پدیا و ویکی‌انبار
 t-25b0411e = ویکی‌پدیا و ویکی‌انبار
@@ -5401,6 +5405,10 @@ t-b2226d04 = پوسته
 # tr: پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
 t-dd0422d1 = پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: آهنگ‌های موردعلاقه و لیست‌های پخشت را بیاور. می‌توانی بعداً هم از خانه این کار را بکنی.
+t-bd9cc171 = آهنگ‌های موردعلاقه و لیست‌های پخشت را بیاور. می‌توانی بعداً هم از خانه این کار را بکنی.
+
 # pt: Um pedido
 # tr: یک درخواست
 t-58ed8214 = یک درخواست
@@ -5408,6 +5416,10 @@ t-58ed8214 = یک درخواست
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: پخش‌کننده‌ای برای مجموعه شما: صدا همان‌طور که در فایل است پخش می‌شود، کاورها رنگ می‌دهند و چیزی با موسیقی بر سر توجه رقابت نمی‌کند. دو مرحله سریع.
 t-156c40e0 = پخش‌کننده‌ای برای مجموعه شما: صدا همان‌طور که در فایل است پخش می‌شود، کاورها رنگ می‌دهند و چیزی با موسیقی بر سر توجه رقابت نمی‌کند. دو مرحله سریع.
+
+# pt: Vem do Spotify?
+# tr: از Spotify می‌آیی؟
+t-0c1955d7 = از Spotify می‌آیی؟
 
 # pt: pula as boas-vindas
 # tr: خوش‌آمدگویی را رد می‌کند
@@ -5920,10 +5932,6 @@ t-4bec38e2 = زیر ۸۰٪ اطمینان، منتظر تأیید شما می‌
 # pt: Abre minimizado ao entrar no Windows
 # tr: هنگام ورود به Windows به‌صورت کوچک‌شده باز می‌شود
 t-592b2dd0 = هنگام ورود به Windows به‌صورت کوچک‌شده باز می‌شود
-
-# pt: Abrir
-# tr: باز کردن
-t-5a216c13 = باز کردن
 
 # pt: Abrir a pasta de temas
 # tr: باز کردن پوشه پوسته‌ها
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } از { $a0 } آنلاین
 # tr: {salas} · {conversas} · {online} از {amigos} آنلاین
 t-9837bebc = { $salas } · { $conversas } · { $online } از { $amigos } آنلاین
 
+# pt: A Esteira achou mais de uma versão
+# tr: خط پردازش بیش از یک نسخه پیدا کرد
+t-9f4bea12 = خط پردازش بیش از یک نسخه پیدا کرد
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: خط پردازش خاموش است: آهنگ‌ها را او دانلود می‌کند
+t-d360aa58 = خط پردازش خاموش است: آهنگ‌ها را او دانلود می‌کند
+
+# pt: Abra o Exportify no navegador
+# tr: Exportify را در مرورگر باز کن
+t-2b076fd0 = Exportify را در مرورگر باز کن
+
+# pt: Abrindo o arquivo
+# tr: در حال باز کردن فایل
+t-be0da118 = در حال باز کردن فایل
+
+# pt: Abrir a Esteira
+# tr: باز کردن خط پردازش
+t-fbaeac3b = باز کردن خط پردازش
+
+# pt: Abrir o Exportify
+# tr: باز کردن Exportify
+t-11eb0716 = باز کردن Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: لیست‌های پخش خودشان کامل می‌شوند، با رسیدن آهنگ‌ها.
+t-2d9bcef8 = لیست‌های پخش خودشان کامل می‌شوند، با رسیدن آهنگ‌ها.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: کم‌کم دانلود می‌شود، اول آهنگ‌های موردعلاقه
+t-34420d85 = کم‌کم دانلود می‌شود، اول آهنگ‌های موردعلاقه
+
+# pt: Baixando as últimas
+# tr: در حال دانلود آخرین‌ها
+t-bf19d938 = در حال دانلود آخرین‌ها
+
+# pt: Baixar o que falta
+# tr: دانلود موارد ناموجود
+t-ebfdbc1a = دانلود موارد ناموجود
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: روی «{a0}» کلیک کن، با Spotify وارد شو و بعد روی «{a1}» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
+t-21fd3c9b = روی «{ $a0 }» کلیک کن، با Spotify وارد شو و بعد روی «{ $a1 }» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: مقایسه با مجموعه‌ات: {a0} از {a1} آهنگ
+t-2f27e5d6 = مقایسه با مجموعه‌ات: { $a0 } از { $a1 } آهنگ
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: ببین چه می‌آید. تا وقتی تأیید نکنی چیزی تغییر نمی‌کند.
+t-9635092c = ببین چه می‌آید. تا وقتی تأیید نکنی چیزی تغییر نمی‌کند.
+
+# pt: Deixar de fora
+# tr: کنار گذاشتن
+t-66306b23 = کنار گذاشتن
+
+# pt: Downloads do Spotify em pausa
+# tr: دانلودهای Spotify متوقف است
+t-e1f37e67 = دانلودهای Spotify متوقف است
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: به‌عنوان آمده از Spotify علامت می‌خورد و به Last.fm فرستاده نمی‌شود
+t-9cbe307f = به‌عنوان آمده از Spotify علامت می‌خورد و به Last.fm فرستاده نمی‌شود
+
+# pt: Escolher arquivo
+# tr: انتخاب فایل
+t-f4bb09b3 = انتخاب فایل
+
+# pt: Esperando a conexão com o Soulseek
+# tr: در انتظار اتصال به Soulseek
+t-23e2d11a = در انتظار اتصال به Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: در انتظار انتخاب تو: {a0}
+t-b719bcf6 = در انتظار انتخاب تو: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: در انتظار فایل در پوشه بارگیری‌ها…
+t-909ea399 = در انتظار فایل در پوشه بارگیری‌ها…
+
+# pt: Esperando {a0} do Spotify
+# tr: در انتظار {a0} از Spotify
+t-07acb5d4 = در انتظار { $a0 } از Spotify
+
+# pt: Exporte tudo
+# tr: خروجی گرفتن از همه
+t-d568f618 = خروجی گرفتن از همه
+
+# pt: Falta
+# tr: موجود نیست
+t-9364068b = موجود نیست
+
+# pt: Faltam cerca de {a0} dias
+# tr: حدود {a0} روز مانده
+t-7e1ecc45 = حدود { $a0 } روز مانده
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: فایل را داری؟ اینجا رهایش کن
+t-e8e50cbd = فایل را داری؟ اینجا رهایش کن
+
+# pt: Lendo o que veio do Spotify
+# tr: در حال خواندن آنچه از Spotify آمد
+t-7346d141 = در حال خواندن آنچه از Spotify آمد
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: حدود {a0} روز طول می‌کشد. هر وقت خواستی می‌توانی متوقفش کنی.
+t-620ad507 = حدود { $a0 } روز طول می‌کشد. هر وقت خواستی می‌توانی متوقفش کنی.
+
+# pt: Ligar a Esteira
+# tr: روشن کردن خط پردازش
+t-da75ad7c = روشن کردن خط پردازش
+
+# pt: Marque pelo menos uma linha
+# tr: حداقل یک ردیف را علامت بزن
+t-3d4cdba9 = حداقل یک ردیف را علامت بزن
+
+# pt: Músicas curtidas → Amei
+# tr: آهنگ‌های موردعلاقه ← مورد علاقه
+t-0585d859 = آهنگ‌های موردعلاقه ← مورد علاقه
+
+# pt: Músicas por dia
+# tr: آهنگ در روز
+t-00fd8919 = آهنگ در روز
+
+# pt: Nada agora
+# tr: فعلاً چیزی نیست
+t-9f4d74bb = فعلاً چیزی نیست
+
+# pt: Nada esperando para baixar
+# tr: چیزی در انتظار دانلود نیست
+t-a12cab6f = چیزی در انتظار دانلود نیست
+
+# pt: Nenhuma, baixar
+# tr: هیچ‌کدام، دانلود کن
+t-f7fef35c = هیچ‌کدام، دانلود کن
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: کاربران Soulseek می‌آیند و می‌روند: شاید دفعهٔ دیگر جواب دهد
+t-a7b781b5 = کاربران Soulseek می‌آیند و می‌روند: شاید دفعهٔ دیگر جواب دهد
+
+# pt: Não achadas: {a0}
+# tr: پیدا نشد: {a0}
+t-b888b940 = پیدا نشد: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify نام لیست‌ها را حروف کوچک می‌کند. بعداً می‌توانی تغییرشان بدهی.
+t-f7902a31 = Exportify نام لیست‌ها را حروف کوچک می‌کند. بعداً می‌توانی تغییرشان بدهی.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: به‌محض پایان دانلود، فایل خودش شناسایی می‌شود.
+t-591b7aed = به‌محض پایان دانلود، فایل خودش شناسایی می‌شود.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: سقف امروز تمام شد. فردا خودبه‌خود ادامه می‌یابد.
+t-9e9b6c04 = سقف امروز تمام شد. فردا خودبه‌خود ادامه می‌یابد.
+
+# pt: O que você já ouviu → Histórico
+# tr: آنچه قبلاً شنیده‌ای ← تاریخچه
+t-df66952f = آنچه قبلاً شنیده‌ای ← تاریخچه
+
+# pt: Para conferir
+# tr: برای بررسی
+t-52283dd3 = برای بررسی
+
+# pt: Para conferir: {a0}
+# tr: برای بررسی: {a0}
+t-e98d648e = برای بررسی: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: شبیه هم‌اند، ولی مطمئن نشدیم. کدام درست است؟
+t-14f94599 = شبیه هم‌اند، ولی مطمئن نشدیم. کدام درست است؟
+
+# pt: Pedida
+# tr: درخواست شده
+t-f77a20f6 = درخواست شده
+
+# pt: Pedir ao Spotify
+# tr: از Spotify بخواه
+t-c7dc985d = از Spotify بخواه
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: از طریق خط پردازش، اول آهنگ‌های موردعلاقه
+t-cc67b7c5 = از طریق خط پردازش، اول آهنگ‌های موردعلاقه
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: فضای دیسک کم است: کمی جا آزاد کن تا ادامه بدهد
+t-05d50d0e = فضای دیسک کم است: کمی جا آزاد کن تا ادامه بدهد
+
+# pt: Quer também o que você já ouviu?
+# tr: آنچه قبلاً شنیده‌ای را هم می‌خواهی؟
+t-622cad71 = آنچه قبلاً شنیده‌ای را هم می‌خواهی؟
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: فایل .zip یا .csv از Exportify و فایل .zip که خود Spotify می‌فرستد، پشتیبانی می‌شود
+t-c0ffc7df = فایل .zip یا .csv از Exportify و فایل .zip که خود Spotify می‌فرستد، پشتیبانی می‌شود
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات به اینجا می‌آیند. آنچه داری فوراً اضافه می‌شود.
+t-7d5754cd = آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات به اینجا می‌آیند. آنچه داری فوراً اضافه می‌شود.
+
+# pt: Só as curtidas
+# tr: فقط آهنگ‌های موردعلاقه
+t-8946065b = فقط آهنگ‌های موردعلاقه
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات را در چند دقیقه بیاور.
+t-2fa65601 = آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات را در چند دقیقه بیاور.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: دوباره آوردن فقط موارد جدید را اضافه می‌کند. تغییراتی که اینجا داده‌ای می‌ماند.
+t-b80f158e = دوباره آوردن فقط موارد جدید را اضافه می‌کند. تغییراتی که اینجا داده‌ای می‌ماند.
+
+# pt: Trazer outro arquivo
+# tr: آوردن فایل دیگر
+t-72cf11c3 = آوردن فایل دیگر
+
+# pt: Trazer para o Audiophile
+# tr: آوردن به Audiophile
+t-d876f02c = آوردن به Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: همه‌اش در یک روز جا می‌شود
+t-6b04beb9 = همه‌اش در یک روز جا می‌شود
+
+# pt: Ver as playlists
+# tr: دیدن لیست‌های پخش
+t-4b67b3c9 = دیدن لیست‌های پخش
+
+# pt: Voltar ao andamento
+# tr: بازگشت به پیشرفت
+t-c2a4417a = بازگشت به پیشرفت
+
+# pt: Volte para cá
+# tr: برگرد اینجا
+t-05d8efa8 = برگرد اینجا
+
+# pt: de {a0} já na coleção
+# tr: از {a0} که از قبل در مجموعه است
+t-e2f72c22 = از { $a0 } که از قبل در مجموعه است
+
+# pt: falta 1
+# tr: ۱ کم است
+t-845c19e0 = ۱ کم است
+
+# pt: faltam
+# tr: کم است
+t-7a22bdf2 = کم است
+
+# pt: faltam {a0}
+# tr: {a0} کم است
+t-373617d1 = { $a0 } کم است
+
+# pt: já na coleção
+# tr: از قبل در مجموعه است
+t-33d98314 = از قبل در مجموعه است
+
+# pt: para baixar
+# tr: برای دانلود
+t-ed748ef6 = برای دانلود
+
+# pt: para conferir
+# tr: برای بررسی
+t-034616b3 = برای بررسی
+
+# pt: você apagou esta playlist aqui
+# tr: این لیست پخش را اینجا حذف کردی
+t-8969c934 = این لیست پخش را اینجا حذف کردی
+
+# pt: {a0} baixando
+# tr: {a0} در حال دانلود
+t-2e8d55e8 = { $a0 } در حال دانلود
+
+# pt: {a0} livres no disco
+# tr: {a0} آزاد روی دیسک
+t-c732a172 = { $a0 } آزاد روی دیسک
+
+# pt: {a0} na coleção
+# tr: {a0} در مجموعه
+t-d52cdf8d = { $a0 } در مجموعه
+
+# pt: {a0} na fila
+# tr: {a0} در صف
+t-f036f603 = { $a0 } در صف
+
+# pt: {a0} na lista de desejos
+# tr: {a0} در فهرست آرزوها
+t-eb8dcd0a = { $a0 } در فهرست آرزوها
+
+# pt: {a0} para conferir
+# tr: {a0} برای بررسی
+t-c056d1a6 = { $a0 } برای بررسی
+
+# pt: {a0} pedidas hoje
+# tr: {a0} امروز درخواست شد
+t-e7c372fe = { $a0 } امروز درخواست شد
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: آلبوم‌های ذخیره‌شده ← فهرست آرزوها
+t-708378d4 = آلبوم‌های ذخیره‌شده ← فهرست آرزوها
+
+# pt: É esta
+# tr: این است
+t-9add98fc = این است
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: اختیاری است. تاریخچه را از Spotify بخواه: چند روز بعد با ایمیل می‌رسد، و فایل .zip را اینجا رها کن.
+t-d82b3002 = اختیاری است. تاریخچه را از Spotify بخواه: چند روز بعد با ایمیل می‌رسد، و فایل .zip را اینجا رها کن.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: یک سایت رایگان و متن‌باز از افراد دیگر. از صفحهٔ خود Spotify وارد می‌شوی و Audiophile رمزت را نمی‌بیند.
+t-127df904 = یک سایت رایگان و متن‌باز از افراد دیگر. از صفحهٔ خود Spotify وارد می‌شوی و Audiophile رمزت را نمی‌بیند.
+
 # pt: A fila está vazia
 # tr: صف خالی است
 t-dd7d8f01 = صف خالی است
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } دسترسی به اتاق را از دست داد
 # pt: atenção
 # tr: توجه
 t-abed719c = توجه
+
+# pt: Abrir
+# tr: باز کردن
+t-5a216c13 = باز کردن
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: نتوانستم از Spotify بیاورم: {e}
+t-762b1e47 = نتوانستم از Spotify بیاورم: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: تمام: آنچه علامت زدی همین‌جا آماده است.
+t-0e1d78cf = تمام: آنچه علامت زدی همین‌جا آماده است.
+
+# pt: não reconheci este arquivo
+# tr: این فایل شناسایی نشد
+t-bdf5b9bc = این فایل شناسایی نشد
+
+# pt: o arquivo é grande demais
+# tr: فایل خیلی بزرگ است
+t-a69ec6bd = فایل خیلی بزرگ است
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: فایل tokens.toml بستهٔ تم بارگذاری نشد ({e})؛ از پیش‌فرض استفاده می‌شود.

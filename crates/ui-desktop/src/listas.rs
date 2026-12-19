@@ -296,6 +296,8 @@ pub struct Listas {
     pub filtro: Option<(Campo, String)>,
     /// R7.9: os artistas e gêneros que mais aparecem na lista aberta (sem filtro), para as fichas
     pub facetas: Vec<(Campo, String, usize)>,
+    /// O que a playlist aberta ainda espera do Spotify.
+    pub faltam: Rc<Vec<engine::spotify::ItemSpotify>>,
 }
 
 impl Listas {
@@ -453,8 +455,14 @@ impl Casca {
     pub fn recalcular_itens(&mut self) {
         let Some(p) = self.listas.selecionada().cloned() else {
             self.listas.itens = Rc::default();
+            self.listas.faltam = Rc::default();
             return;
         };
+        self.listas.faltam = Rc::new(if p.regras.is_empty() {
+            self.motor.spotify_faltam(p.id).unwrap_or_default()
+        } else {
+            Vec::new()
+        });
         self.listas.facetas.clear();
         let itens: Vec<ItemLista> = if let Some(r) = Regras::de_json(&p.regras) {
             match self.colecao.clone() {

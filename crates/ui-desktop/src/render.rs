@@ -43,6 +43,7 @@ mod servicos;
 mod slsk;
 mod slsk_cfg;
 mod social;
+mod spotify;
 mod tocando;
 pub(crate) mod visual;
 
@@ -512,6 +513,7 @@ impl Casca {
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Feedback => self.tela_feedback(p, v, cx),
+            Tela::Spotify => self.tela_spotify(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
                 if self.detalhe.is_none() && tl != Tela::Pastas {

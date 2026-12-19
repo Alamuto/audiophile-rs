@@ -309,6 +309,7 @@ impl Casca {
             ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
+            ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
             ItemSuspenso::novo("megaphone", tr!("Feedback"), Acao::Ir(Tela::Feedback)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
         ];

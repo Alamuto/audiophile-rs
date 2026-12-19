@@ -3508,6 +3508,10 @@ t-5a237e65 = 随机播放收藏
 # tr: 下一首播放
 t-02a263b4 = 下一首播放
 
+# pt: Trazer do Spotify
+# tr: 从 Spotify 导入
+t-5b24e19a = 从 Spotify 导入
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: 维基百科和维基共享资源
 t-25b0411e = 维基百科和维基共享资源
@@ -5401,6 +5405,10 @@ t-b2226d04 = 主题
 # tr: 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
 t-dd0422d1 = 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: 导入你喜欢的歌曲和歌单。之后也可以在首页导入。
+t-bd9cc171 = 导入你喜欢的歌曲和歌单。之后也可以在首页导入。
+
 # pt: Um pedido
 # tr: 一个请求
 t-58ed8214 = 一个请求
@@ -5408,6 +5416,10 @@ t-58ed8214 = 一个请求
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 专为你的收藏打造的播放器：声音保持文件中的原样，封面决定配色，没有任何东西与音乐争夺注意力。只需两个简单步骤。
 t-156c40e0 = 专为你的收藏打造的播放器：声音保持文件中的原样，封面决定配色，没有任何东西与音乐争夺注意力。只需两个简单步骤。
+
+# pt: Vem do Spotify?
+# tr: 从 Spotify 过来的？
+t-0c1955d7 = 从 Spotify 过来的？
 
 # pt: pula as boas-vindas
 # tr: 跳过欢迎页
@@ -5920,10 +5932,6 @@ t-4bec38e2 = 把握度低于 80% 时，等你批准
 # pt: Abre minimizado ao entrar no Windows
 # tr: 登录 Windows 时以最小化方式打开
 t-592b2dd0 = 登录 Windows 时以最小化方式打开
-
-# pt: Abrir
-# tr: 打开
-t-5a216c13 = 打开
 
 # pt: Abrir a pasta de temas
 # tr: 打开主题文件夹
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $a0 } 人中有 { $online } 人在线
 # tr: {salas} · {conversas} · {amigos} 位好友中 {online} 位在线
 t-9837bebc = { $salas } · { $conversas } · { $amigos } 位好友中 { $online } 位在线
 
+# pt: A Esteira achou mais de uma versão
+# tr: 流水线找到了不止一个版本
+t-9f4bea12 = 流水线找到了不止一个版本
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: 流水线已关闭：是它在下载音乐
+t-d360aa58 = 流水线已关闭：是它在下载音乐
+
+# pt: Abra o Exportify no navegador
+# tr: 在浏览器中打开 Exportify
+t-2b076fd0 = 在浏览器中打开 Exportify
+
+# pt: Abrindo o arquivo
+# tr: 正在打开文件
+t-be0da118 = 正在打开文件
+
+# pt: Abrir a Esteira
+# tr: 打开流水线
+t-fbaeac3b = 打开流水线
+
+# pt: Abrir o Exportify
+# tr: 打开 Exportify
+t-11eb0716 = 打开 Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: 随着歌曲到达，歌单会自动补全。
+t-2d9bcef8 = 随着歌曲到达，歌单会自动补全。
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: 逐步下载，喜欢的歌曲优先
+t-34420d85 = 逐步下载，喜欢的歌曲优先
+
+# pt: Baixando as últimas
+# tr: 正在下载最后几首
+t-bf19d938 = 正在下载最后几首
+
+# pt: Baixar o que falta
+# tr: 下载缺失的内容
+t-ebfdbc1a = 下载缺失的内容
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: 点击“{a0}”，登录 Spotify，然后点击“{a1}”。歌单较多时可能需要几分钟。
+t-21fd3c9b = 点击“{ $a0 }”，登录 Spotify，然后点击“{ $a1 }”。歌单较多时可能需要几分钟。
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: 与你的收藏对比：{a1} 首中的 {a0} 首
+t-2f27e5d6 = 与你的收藏对比：{ $a1 } 首中的 { $a0 } 首
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: 请查看即将导入的内容。确认之前不会有任何更改。
+t-9635092c = 请查看即将导入的内容。确认之前不会有任何更改。
+
+# pt: Deixar de fora
+# tr: 排除
+t-66306b23 = 排除
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify 下载已暂停
+t-e1f37e67 = Spotify 下载已暂停
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: 标记为来自 Spotify，且不会发送到 Last.fm
+t-9cbe307f = 标记为来自 Spotify，且不会发送到 Last.fm
+
+# pt: Escolher arquivo
+# tr: 选择文件
+t-f4bb09b3 = 选择文件
+
+# pt: Esperando a conexão com o Soulseek
+# tr: 等待连接 Soulseek
+t-23e2d11a = 等待连接 Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: 等待你的选择：{a0}
+t-b719bcf6 = 等待你的选择：{ $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: 等待“下载”文件夹中的文件…
+t-909ea399 = 等待“下载”文件夹中的文件…
+
+# pt: Esperando {a0} do Spotify
+# tr: 等待来自 Spotify 的 {a0}
+t-07acb5d4 = 等待来自 Spotify 的 { $a0 }
+
+# pt: Exporte tudo
+# tr: 全部导出
+t-d568f618 = 全部导出
+
+# pt: Falta
+# tr: 缺失
+t-9364068b = 缺失
+
+# pt: Faltam cerca de {a0} dias
+# tr: 约 {a0} 天后完成
+t-7e1ecc45 = 约 { $a0 } 天后完成
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: 已经有文件了？拖到这里
+t-e8e50cbd = 已经有文件了？拖到这里
+
+# pt: Lendo o que veio do Spotify
+# tr: 正在读取从 Spotify 导入的内容
+t-7346d141 = 正在读取从 Spotify 导入的内容
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: 大约需要 {a0} 天。可随时暂停。
+t-620ad507 = 大约需要 { $a0 } 天。可随时暂停。
+
+# pt: Ligar a Esteira
+# tr: 开启流水线
+t-da75ad7c = 开启流水线
+
+# pt: Marque pelo menos uma linha
+# tr: 请至少勾选一行
+t-3d4cdba9 = 请至少勾选一行
+
+# pt: Músicas curtidas → Amei
+# tr: 喜欢的歌曲 → 喜欢
+t-0585d859 = 喜欢的歌曲 → 喜欢
+
+# pt: Músicas por dia
+# tr: 每日歌曲数
+t-00fd8919 = 每日歌曲数
+
+# pt: Nada agora
+# tr: 暂时没有
+t-9f4d74bb = 暂时没有
+
+# pt: Nada esperando para baixar
+# tr: 没有等待下载的内容
+t-a12cab6f = 没有等待下载的内容
+
+# pt: Nenhuma, baixar
+# tr: 不要，下载
+t-f7fef35c = 不要，下载
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Soulseek 上的用户会不断变化：换个时间可能就成功了
+t-a7b781b5 = Soulseek 上的用户会不断变化：换个时间可能就成功了
+
+# pt: Não achadas: {a0}
+# tr: 未找到：{a0}
+t-b888b940 = 未找到：{ $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify 会把歌单名称转为小写。之后可以重命名。
+t-f7902a31 = Exportify 会把歌单名称转为小写。之后可以重命名。
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: 下载完成后会自动识别文件。
+t-591b7aed = 下载完成后会自动识别文件。
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: 今天的额度已用完。明天会自动继续。
+t-9e9b6c04 = 今天的额度已用完。明天会自动继续。
+
+# pt: O que você já ouviu → Histórico
+# tr: 你已经听过的 → 历史记录
+t-df66952f = 你已经听过的 → 历史记录
+
+# pt: Para conferir
+# tr: 待检查
+t-52283dd3 = 待检查
+
+# pt: Para conferir: {a0}
+# tr: 待检查：{a0}
+t-e98d648e = 待检查：{ $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: 它们看起来一样，但无法确定。哪一个是正确的？
+t-14f94599 = 它们看起来一样，但无法确定。哪一个是正确的？
+
+# pt: Pedida
+# tr: 已请求
+t-f77a20f6 = 已请求
+
+# pt: Pedir ao Spotify
+# tr: 向 Spotify 请求
+t-c7dc985d = 向 Spotify 请求
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: 通过流水线，喜欢的歌曲优先
+t-cc67b7c5 = 通过流水线，喜欢的歌曲优先
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: 磁盘空间不足：请释放一些空间后继续
+t-05d50d0e = 磁盘空间不足：请释放一些空间后继续
+
+# pt: Quer também o que você já ouviu?
+# tr: 也要导入你已经听过的内容吗？
+t-622cad71 = 也要导入你已经听过的内容吗？
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: 支持 Exportify 的 .zip 或 .csv，以及 Spotify 自己发送的 .zip
+t-c0ffc7df = 支持 Exportify 的 .zip 或 .csv，以及 Spotify 自己发送的 .zip
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
+t-7d5754cd = 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
+
+# pt: Só as curtidas
+# tr: 仅喜欢的歌曲
+t-8946065b = 仅喜欢的歌曲
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: 几分钟内导入你喜欢的歌曲、歌单和收藏的专辑。
+t-2fa65601 = 几分钟内导入你喜欢的歌曲、歌单和收藏的专辑。
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: 再次导入只会添加新内容。你在这里做的更改会保留。
+t-b80f158e = 再次导入只会添加新内容。你在这里做的更改会保留。
+
+# pt: Trazer outro arquivo
+# tr: 导入其他文件
+t-72cf11c3 = 导入其他文件
+
+# pt: Trazer para o Audiophile
+# tr: 导入到 Audiophile
+t-d876f02c = 导入到 Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: 一天就能完成
+t-6b04beb9 = 一天就能完成
+
+# pt: Ver as playlists
+# tr: 查看歌单
+t-4b67b3c9 = 查看歌单
+
+# pt: Voltar ao andamento
+# tr: 返回进度
+t-c2a4417a = 返回进度
+
+# pt: Volte para cá
+# tr: 回到这里
+t-05d8efa8 = 回到这里
+
+# pt: de {a0} já na coleção
+# tr: / {a0} 首已在收藏中
+t-e2f72c22 = / { $a0 } 首已在收藏中
+
+# pt: falta 1
+# tr: 缺 1 首
+t-845c19e0 = 缺 1 首
+
+# pt: faltam
+# tr: 缺失
+t-7a22bdf2 = 缺失
+
+# pt: faltam {a0}
+# tr: 缺 {a0} 首
+t-373617d1 = 缺 { $a0 } 首
+
+# pt: já na coleção
+# tr: 已在收藏中
+t-33d98314 = 已在收藏中
+
+# pt: para baixar
+# tr: 待下载
+t-ed748ef6 = 待下载
+
+# pt: para conferir
+# tr: 待检查
+t-034616b3 = 待检查
+
+# pt: você apagou esta playlist aqui
+# tr: 你在这里删除了这个歌单
+t-8969c934 = 你在这里删除了这个歌单
+
+# pt: {a0} baixando
+# tr: {a0} 首下载中
+t-2e8d55e8 = { $a0 } 首下载中
+
+# pt: {a0} livres no disco
+# tr: 磁盘剩余 {a0}
+t-c732a172 = 磁盘剩余 { $a0 }
+
+# pt: {a0} na coleção
+# tr: {a0} 首在收藏中
+t-d52cdf8d = { $a0 } 首在收藏中
+
+# pt: {a0} na fila
+# tr: {a0} 首在队列中
+t-f036f603 = { $a0 } 首在队列中
+
+# pt: {a0} na lista de desejos
+# tr: {a0} 首在心愿单中
+t-eb8dcd0a = { $a0 } 首在心愿单中
+
+# pt: {a0} para conferir
+# tr: {a0} 首待检查
+t-c056d1a6 = { $a0 } 首待检查
+
+# pt: {a0} pedidas hoje
+# tr: 今天已请求 {a0} 首
+t-e7c372fe = 今天已请求 { $a0 } 首
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: 收藏的专辑 → 心愿单
+t-708378d4 = 收藏的专辑 → 心愿单
+
+# pt: É esta
+# tr: 就是这个
+t-9add98fc = 就是这个
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: 这是可选的。向 Spotify 申请历史记录：几天后会通过邮件发来，然后把 .zip 拖到这里即可。
+t-d82b3002 = 这是可选的。向 Spotify 申请历史记录：几天后会通过邮件发来，然后把 .zip 拖到这里即可。
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: 这是别人制作的免费开源网站。你在 Spotify 自己的页面登录，Audiophile 不会看到你的密码。
+t-127df904 = 这是别人制作的免费开源网站。你在 Spotify 自己的页面登录，Audiophile 不会看到你的密码。
+
 # pt: A fila está vazia
 # tr: 队列是空的
 t-dd7d8f01 = 队列是空的
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } 已失去房间访问权限
 # pt: atenção
 # tr: 注意
 t-abed719c = 注意
+
+# pt: Abrir
+# tr: 打开
+t-5a216c13 = 打开
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: 无法从 Spotify 导入：{e}
+t-762b1e47 = 无法从 Spotify 导入：{ $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: 完成：你勾选的内容已经在这里了。
+t-0e1d78cf = 完成：你勾选的内容已经在这里了。
+
+# pt: não reconheci este arquivo
+# tr: 无法识别此文件
+t-bdf5b9bc = 无法识别此文件
+
+# pt: o arquivo é grande demais
+# tr: 文件太大
+t-a69ec6bd = 文件太大
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 主题包的 tokens.toml 未能加载（{e}）；使用默认值。

@@ -3508,6 +3508,10 @@ t-5a237e65 = コレクションをシャッフル再生
 # tr: 次に再生
 t-02a263b4 = 次に再生
 
+# pt: Trazer do Spotify
+# tr: Spotify から取り込む
+t-5b24e19a = Spotify から取り込む
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: WikipediaとWikimedia Commons
 t-25b0411e = WikipediaとWikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = テーマ
 # tr: テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
 t-dd0422d1 = テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: お気に入りの曲とプレイリストを取り込みましょう。あとでホームからでもできます。
+t-bd9cc171 = お気に入りの曲とプレイリストを取り込みましょう。あとでホームからでもできます。
+
 # pt: Um pedido
 # tr: お願い
 t-58ed8214 = お願い
@@ -5408,6 +5416,10 @@ t-58ed8214 = お願い
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: あなたのコレクションのためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決め、音楽の邪魔になるものはありません。2つの簡単なステップです。
 t-156c40e0 = あなたのコレクションのためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決め、音楽の邪魔になるものはありません。2つの簡単なステップです。
+
+# pt: Vem do Spotify?
+# tr: Spotify から来ましたか？
+t-0c1955d7 = Spotify から来ましたか？
 
 # pt: pula as boas-vindas
 # tr: ようこそ画面をスキップ
@@ -5920,10 +5932,6 @@ t-4bec38e2 = 確信度が80%未満の場合は、あなたの承認を待ちま�
 # pt: Abre minimizado ao entrar no Windows
 # tr: Windowsへのサインイン時に最小化して開きます
 t-592b2dd0 = Windowsへのサインイン時に最小化して開きます
-
-# pt: Abrir
-# tr: 開く
-t-5a216c13 = 開く
 
 # pt: Abrir a pasta de temas
 # tr: テーマフォルダーを開く
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $a0 }人中{ $online }人がオンライン
 # tr: {salas} · {conversas} · フレンド{amigos}人中{online}人がオンライン
 t-9837bebc = { $salas } · { $conversas } · フレンド{ $amigos }人中{ $online }人がオンライン
 
+# pt: A Esteira achou mais de uma versão
+# tr: パイプラインが複数のバージョンを見つけました
+t-9f4bea12 = パイプラインが複数のバージョンを見つけました
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: パイプラインはオフです。音楽をダウンロードするのはパイプラインです
+t-d360aa58 = パイプラインはオフです。音楽をダウンロードするのはパイプラインです
+
+# pt: Abra o Exportify no navegador
+# tr: ブラウザで Exportify を開く
+t-2b076fd0 = ブラウザで Exportify を開く
+
+# pt: Abrindo o arquivo
+# tr: ファイルを開いています
+t-be0da118 = ファイルを開いています
+
+# pt: Abrir a Esteira
+# tr: パイプラインを開く
+t-fbaeac3b = パイプラインを開く
+
+# pt: Abrir o Exportify
+# tr: Exportify を開く
+t-11eb0716 = Exportify を開く
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: 曲が届くにつれて、プレイリストは自動で埋まっていきます。
+t-2d9bcef8 = 曲が届くにつれて、プレイリストは自動で埋まっていきます。
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: 少しずつダウンロード中。お気に入りの曲が最初
+t-34420d85 = 少しずつダウンロード中。お気に入りの曲が最初
+
+# pt: Baixando as últimas
+# tr: 残りをダウンロード中
+t-bf19d938 = 残りをダウンロード中
+
+# pt: Baixar o que falta
+# tr: 不足分をダウンロード
+t-ebfdbc1a = 不足分をダウンロード
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: 「{a0}」をクリックし、Spotify にサインインしてから「{a1}」をクリックしてください。プレイリストが多いと数分かかることがあります。
+t-21fd3c9b = 「{ $a0 }」をクリックし、Spotify にサインインしてから「{ $a1 }」をクリックしてください。プレイリストが多いと数分かかることがあります。
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: コレクションと比較中：{a1} 曲中 {a0} 曲
+t-2f27e5d6 = コレクションと比較中：{ $a1 } 曲中 { $a0 } 曲
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: 届く内容を確認してください。確定するまで何も変わりません。
+t-9635092c = 届く内容を確認してください。確定するまで何も変わりません。
+
+# pt: Deixar de fora
+# tr: 除外
+t-66306b23 = 除外
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify のダウンロードを一時停止中
+t-e1f37e67 = Spotify のダウンロードを一時停止中
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Spotify から来た曲として記録され、Last.fm には送信されません
+t-9cbe307f = Spotify から来た曲として記録され、Last.fm には送信されません
+
+# pt: Escolher arquivo
+# tr: ファイルを選択
+t-f4bb09b3 = ファイルを選択
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Soulseek への接続を待っています
+t-23e2d11a = Soulseek への接続を待っています
+
+# pt: Esperando a sua escolha: {a0}
+# tr: 選択を待っています：{a0}
+t-b719bcf6 = 選択を待っています：{ $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: ダウンロードフォルダーのファイルを待っています…
+t-909ea399 = ダウンロードフォルダーのファイルを待っています…
+
+# pt: Esperando {a0} do Spotify
+# tr: Spotify の {a0} を待っています
+t-07acb5d4 = Spotify の { $a0 } を待っています
+
+# pt: Exporte tudo
+# tr: すべてエクスポート
+t-d568f618 = すべてエクスポート
+
+# pt: Falta
+# tr: 不足
+t-9364068b = 不足
+
+# pt: Faltam cerca de {a0} dias
+# tr: あと約 {a0} 日
+t-7e1ecc45 = あと約 { $a0 } 日
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: ファイルはもうお持ちですか？ここにドロップしてください
+t-e8e50cbd = ファイルはもうお持ちですか？ここにドロップしてください
+
+# pt: Lendo o que veio do Spotify
+# tr: Spotify から届いたデータを読み込み中
+t-7346d141 = Spotify から届いたデータを読み込み中
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: 約 {a0} 日かかります。いつでも一時停止できます。
+t-620ad507 = 約 { $a0 } 日かかります。いつでも一時停止できます。
+
+# pt: Ligar a Esteira
+# tr: パイプラインをオンにする
+t-da75ad7c = パイプラインをオンにする
+
+# pt: Marque pelo menos uma linha
+# tr: 少なくとも 1 行をチェックしてください
+t-3d4cdba9 = 少なくとも 1 行をチェックしてください
+
+# pt: Músicas curtidas → Amei
+# tr: お気に入りの曲 → お気に入り
+t-0585d859 = お気に入りの曲 → お気に入り
+
+# pt: Músicas por dia
+# tr: 1 日あたりの曲数
+t-00fd8919 = 1 日あたりの曲数
+
+# pt: Nada agora
+# tr: 今はしない
+t-9f4d74bb = 今はしない
+
+# pt: Nada esperando para baixar
+# tr: ダウンロード待ちはありません
+t-a12cab6f = ダウンロード待ちはありません
+
+# pt: Nenhuma, baixar
+# tr: なし、ダウンロードする
+t-f7fef35c = なし、ダウンロードする
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Soulseek は接続しているユーザーが入れ替わるので、別のタイミングならうまくいくかもしれません
+t-a7b781b5 = Soulseek は接続しているユーザーが入れ替わるので、別のタイミングならうまくいくかもしれません
+
+# pt: Não achadas: {a0}
+# tr: 見つからない：{a0}
+t-b888b940 = 見つからない：{ $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
+t-f7902a31 = Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: ダウンロードが終わると、ファイルは自動的に認識されます。
+t-591b7aed = ダウンロードが終わると、ファイルは自動的に認識されます。
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: 今日の上限に達しました。明日は自動で続きます。
+t-9e9b6c04 = 今日の上限に達しました。明日は自動で続きます。
+
+# pt: O que você já ouviu → Histórico
+# tr: すでに聴いた曲 → 履歴
+t-df66952f = すでに聴いた曲 → 履歴
+
+# pt: Para conferir
+# tr: 確認する
+t-52283dd3 = 確認する
+
+# pt: Para conferir: {a0}
+# tr: 確認待ち：{a0}
+t-e98d648e = 確認待ち：{ $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: 同じに見えますが、確実には判断できませんでした。どちらが正しいですか？
+t-14f94599 = 同じに見えますが、確実には判断できませんでした。どちらが正しいですか？
+
+# pt: Pedida
+# tr: リクエスト済み
+t-f77a20f6 = リクエスト済み
+
+# pt: Pedir ao Spotify
+# tr: Spotify にリクエスト
+t-c7dc985d = Spotify にリクエスト
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: パイプライン経由、お気に入りの曲が最初
+t-cc67b7c5 = パイプライン経由、お気に入りの曲が最初
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: ディスクの空き容量が少なくなっています。続けるには空きを増やしてください
+t-05d50d0e = ディスクの空き容量が少なくなっています。続けるには空きを増やしてください
+
+# pt: Quer também o que você já ouviu?
+# tr: すでに聴いた曲も取り込みますか？
+t-622cad71 = すでに聴いた曲も取り込みますか？
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Exportify の .zip または .csv、Spotify が送ってくる .zip のどちらにも対応しています
+t-c0ffc7df = Exportify の .zip または .csv、Spotify が送ってくる .zip のどちらにも対応しています
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
+t-7d5754cd = お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
+
+# pt: Só as curtidas
+# tr: お気に入りの曲だけ
+t-8946065b = お気に入りの曲だけ
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: お気に入りの曲、プレイリスト、保存したアルバムを数分で取り込みましょう。
+t-2fa65601 = お気に入りの曲、プレイリスト、保存したアルバムを数分で取り込みましょう。
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: もう一度取り込むと、新しいものだけが追加されます。ここで変更した内容はそのまま残ります。
+t-b80f158e = もう一度取り込むと、新しいものだけが追加されます。ここで変更した内容はそのまま残ります。
+
+# pt: Trazer outro arquivo
+# tr: 別のファイルを取り込む
+t-72cf11c3 = 別のファイルを取り込む
+
+# pt: Trazer para o Audiophile
+# tr: Audiophile に取り込む
+t-d876f02c = Audiophile に取り込む
+
+# pt: Tudo cabe num dia só
+# tr: すべて 1 日で終わります
+t-6b04beb9 = すべて 1 日で終わります
+
+# pt: Ver as playlists
+# tr: プレイリストを見る
+t-4b67b3c9 = プレイリストを見る
+
+# pt: Voltar ao andamento
+# tr: 進行状況に戻る
+t-c2a4417a = 進行状況に戻る
+
+# pt: Volte para cá
+# tr: ここに戻ってください
+t-05d8efa8 = ここに戻ってください
+
+# pt: de {a0} já na coleção
+# tr: / {a0} 曲がすでにコレクションにあります
+t-e2f72c22 = / { $a0 } 曲がすでにコレクションにあります
+
+# pt: falta 1
+# tr: 1 件不足
+t-845c19e0 = 1 件不足
+
+# pt: faltam
+# tr: 不足
+t-7a22bdf2 = 不足
+
+# pt: faltam {a0}
+# tr: {a0} 件不足
+t-373617d1 = { $a0 } 件不足
+
+# pt: já na coleção
+# tr: すでにコレクションにあります
+t-33d98314 = すでにコレクションにあります
+
+# pt: para baixar
+# tr: ダウンロード待ち
+t-ed748ef6 = ダウンロード待ち
+
+# pt: para conferir
+# tr: 確認待ち
+t-034616b3 = 確認待ち
+
+# pt: você apagou esta playlist aqui
+# tr: このプレイリストはここで削除されました
+t-8969c934 = このプレイリストはここで削除されました
+
+# pt: {a0} baixando
+# tr: {a0} 件ダウンロード中
+t-2e8d55e8 = { $a0 } 件ダウンロード中
+
+# pt: {a0} livres no disco
+# tr: ディスクの空き {a0}
+t-c732a172 = ディスクの空き { $a0 }
+
+# pt: {a0} na coleção
+# tr: コレクションに {a0} 曲
+t-d52cdf8d = コレクションに { $a0 } 曲
+
+# pt: {a0} na fila
+# tr: {a0} 曲キュー済み
+t-f036f603 = { $a0 } 曲キュー済み
+
+# pt: {a0} na lista de desejos
+# tr: ウィッシュリストに {a0} 曲
+t-eb8dcd0a = ウィッシュリストに { $a0 } 曲
+
+# pt: {a0} para conferir
+# tr: {a0} 件を確認
+t-c056d1a6 = { $a0 } 件を確認
+
+# pt: {a0} pedidas hoje
+# tr: 今日リクエスト済み {a0} 件
+t-e7c372fe = 今日リクエスト済み { $a0 } 件
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: 保存したアルバム → ウィッシュリスト
+t-708378d4 = 保存したアルバム → ウィッシュリスト
+
+# pt: É esta
+# tr: これ
+t-9add98fc = これ
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: 任意です。Spotify に履歴を請求すると、数日後にメールで届くので、.zip をここにドロップしてください。
+t-d82b3002 = 任意です。Spotify に履歴を請求すると、数日後にメールで届くので、.zip をここにドロップしてください。
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: 他の人が作った、無料のオープンソースサイトです。Spotify 公式ページでサインインするので、Audiophile はパスワードを見ることはありません。
+t-127df904 = 他の人が作った、無料のオープンソースサイトです。Spotify 公式ページでサインインするので、Audiophile はパスワードを見ることはありません。
+
 # pt: A fila está vazia
 # tr: キューは空です
 t-dd7d8f01 = キューは空です
@@ -11688,6 +12008,26 @@ t-8724036a = { $u }がルームへのアクセスを失いました
 # pt: atenção
 # tr: 注意
 t-abed719c = 注意
+
+# pt: Abrir
+# tr: 開く
+t-5a216c13 = 開く
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Spotify から取り込めませんでした：{e}
+t-762b1e47 = Spotify から取り込めませんでした：{ $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: 完了：チェックした内容はすでにここにあります。
+t-0e1d78cf = 完了：チェックした内容はすでにここにあります。
+
+# pt: não reconheci este arquivo
+# tr: このファイルは認識できませんでした
+t-bdf5b9bc = このファイルは認識できませんでした
+
+# pt: o arquivo é grande demais
+# tr: ファイルが大きすぎます
+t-a69ec6bd = ファイルが大きすぎます
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: テーマパックのtokens.tomlを読み込めませんでした({e})。既定のものを使用します。

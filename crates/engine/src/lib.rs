@@ -19,6 +19,7 @@ pub mod remoto;
 pub mod servicos;
 pub mod sincronia;
 pub mod soulseek;
+pub mod spotify;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -317,6 +318,10 @@ impl Motor {
             errors: rel.erros_leitura as u64,
             millis: rel.duracao.as_millis() as u64,
         });
+        // o que veio pode ser o que faltava nas listas do Spotify
+        if rel.novos + rel.alterados > 0 {
+            self.spotify_completar_atras();
+        }
         Ok(rel)
     }
 

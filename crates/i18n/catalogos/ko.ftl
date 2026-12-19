@@ -3508,6 +3508,10 @@ t-5a237e65 = 컬렉션 셔플 재생
 # tr: 다음에 재생
 t-02a263b4 = 다음에 재생
 
+# pt: Trazer do Spotify
+# tr: Spotify에서 가져오기
+t-5b24e19a = Spotify에서 가져오기
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia 및 Wikimedia Commons
 t-25b0411e = Wikipedia 및 Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = 테마
 # tr: 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
 t-dd0422d1 = 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: 좋아요한 곡과 재생목록을 가져와요. 나중에 홈에서도 할 수 있어요.
+t-bd9cc171 = 좋아요한 곡과 재생목록을 가져와요. 나중에 홈에서도 할 수 있어요.
+
 # pt: Um pedido
 # tr: 부탁 하나
 t-58ed8214 = 부탁 하나
@@ -5408,6 +5416,10 @@ t-58ed8214 = 부탁 하나
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 내 컬렉션을 위한 플레이어: 소리는 파일 그대로 나오고, 커버가 색을 만들어 주고, 아무것도 음악과 주의를 다투지 않아요. 간단한 두 단계예요.
 t-156c40e0 = 내 컬렉션을 위한 플레이어: 소리는 파일 그대로 나오고, 커버가 색을 만들어 주고, 아무것도 음악과 주의를 다투지 않아요. 간단한 두 단계예요.
+
+# pt: Vem do Spotify?
+# tr: Spotify에서 오셨나요?
+t-0c1955d7 = Spotify에서 오셨나요?
 
 # pt: pula as boas-vindas
 # tr: 환영 화면 건너뛰기
@@ -5920,10 +5932,6 @@ t-4bec38e2 = 확신도가 80% 미만이면 승인을 기다려요
 # pt: Abre minimizado ao entrar no Windows
 # tr: Windows에 로그인하면 최소화된 상태로 열려요
 t-592b2dd0 = Windows에 로그인하면 최소화된 상태로 열려요
-
-# pt: Abrir
-# tr: 열기
-t-5a216c13 = 열기
 
 # pt: Abrir a pasta de temas
 # tr: 테마 폴더 열기
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $a0 }명 중 { $online }명 접속 중
 # tr: {salas} · {conversas} · {amigos}명 중 {online}명 접속 중
 t-9837bebc = { $salas } · { $conversas } · { $amigos }명 중 { $online }명 접속 중
 
+# pt: A Esteira achou mais de uma versão
+# tr: 파이프라인이 둘 이상의 버전을 찾았어요
+t-9f4bea12 = 파이프라인이 둘 이상의 버전을 찾았어요
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: 파이프라인이 꺼져 있어요: 음악을 내려받는 것은 파이프라인이에요
+t-d360aa58 = 파이프라인이 꺼져 있어요: 음악을 내려받는 것은 파이프라인이에요
+
+# pt: Abra o Exportify no navegador
+# tr: 브라우저에서 Exportify 열기
+t-2b076fd0 = 브라우저에서 Exportify 열기
+
+# pt: Abrindo o arquivo
+# tr: 파일 여는 중
+t-be0da118 = 파일 여는 중
+
+# pt: Abrir a Esteira
+# tr: 파이프라인 열기
+t-fbaeac3b = 파이프라인 열기
+
+# pt: Abrir o Exportify
+# tr: Exportify 열기
+t-11eb0716 = Exportify 열기
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: 곡이 도착하면 재생목록이 자동으로 채워져요.
+t-2d9bcef8 = 곡이 도착하면 재생목록이 자동으로 채워져요.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: 천천히 내려받는 중, 좋아요한 곡 먼저
+t-34420d85 = 천천히 내려받는 중, 좋아요한 곡 먼저
+
+# pt: Baixando as últimas
+# tr: 마지막 곡들을 내려받는 중
+t-bf19d938 = 마지막 곡들을 내려받는 중
+
+# pt: Baixar o que falta
+# tr: 없는 곡 내려받기
+t-ebfdbc1a = 없는 곡 내려받기
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: “{a0}” 클릭 → Spotify로 로그인 → “{a1}” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
+t-21fd3c9b = “{ $a0 }” 클릭 → Spotify로 로그인 → “{ $a1 }” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: 컬렉션과 비교 중: {a1}곡 중 {a0}곡
+t-2f27e5d6 = 컬렉션과 비교 중: { $a1 }곡 중 { $a0 }곡
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: 무엇이 올지 확인하세요. 확인하기 전까지는 아무것도 바뀌지 않아요.
+t-9635092c = 무엇이 올지 확인하세요. 확인하기 전까지는 아무것도 바뀌지 않아요.
+
+# pt: Deixar de fora
+# tr: 제외
+t-66306b23 = 제외
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify 다운로드 일시정지됨
+t-e1f37e67 = Spotify 다운로드 일시정지됨
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
+t-9cbe307f = Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
+
+# pt: Escolher arquivo
+# tr: 파일 선택
+t-f4bb09b3 = 파일 선택
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Soulseek 연결을 기다리는 중
+t-23e2d11a = Soulseek 연결을 기다리는 중
+
+# pt: Esperando a sua escolha: {a0}
+# tr: 선택을 기다리는 중: {a0}
+t-b719bcf6 = 선택을 기다리는 중: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: 다운로드 폴더에서 파일을 기다리는 중…
+t-909ea399 = 다운로드 폴더에서 파일을 기다리는 중…
+
+# pt: Esperando {a0} do Spotify
+# tr: Spotify의 {a0} 기다리는 중
+t-07acb5d4 = Spotify의 { $a0 } 기다리는 중
+
+# pt: Exporte tudo
+# tr: 모두 내보내기
+t-d568f618 = 모두 내보내기
+
+# pt: Falta
+# tr: 누락
+t-9364068b = 누락
+
+# pt: Faltam cerca de {a0} dias
+# tr: 약 {a0}일 남음
+t-7e1ecc45 = 약 { $a0 }일 남음
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: 파일이 이미 있나요? 여기에 놓으세요
+t-e8e50cbd = 파일이 이미 있나요? 여기에 놓으세요
+
+# pt: Lendo o que veio do Spotify
+# tr: Spotify에서 가져온 내용을 읽는 중
+t-7346d141 = Spotify에서 가져온 내용을 읽는 중
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: 약 {a0}일 걸려요. 언제든지 일시정지할 수 있어요.
+t-620ad507 = 약 { $a0 }일 걸려요. 언제든지 일시정지할 수 있어요.
+
+# pt: Ligar a Esteira
+# tr: 파이프라인 켜기
+t-da75ad7c = 파이프라인 켜기
+
+# pt: Marque pelo menos uma linha
+# tr: 한 줄 이상 체크하세요
+t-3d4cdba9 = 한 줄 이상 체크하세요
+
+# pt: Músicas curtidas → Amei
+# tr: 좋아요한 곡 → 좋아요함
+t-0585d859 = 좋아요한 곡 → 좋아요함
+
+# pt: Músicas por dia
+# tr: 하루 곡 수
+t-00fd8919 = 하루 곡 수
+
+# pt: Nada agora
+# tr: 지금은 없음
+t-9f4d74bb = 지금은 없음
+
+# pt: Nada esperando para baixar
+# tr: 내려받기 대기 중인 항목이 없어요
+t-a12cab6f = 내려받기 대기 중인 항목이 없어요
+
+# pt: Nenhuma, baixar
+# tr: 없음, 내려받기
+t-f7fef35c = 없음, 내려받기
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Soulseek은 접속자가 바뀌어요: 다른 때에는 될 수도 있어요
+t-a7b781b5 = Soulseek은 접속자가 바뀌어요: 다른 때에는 될 수도 있어요
+
+# pt: Não achadas: {a0}
+# tr: 찾지 못함: {a0}
+t-b888b940 = 찾지 못함: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify는 재생목록 이름을 소문자로 바꿔요. 나중에 이름을 바꿀 수 있어요.
+t-f7902a31 = Exportify는 재생목록 이름을 소문자로 바꿔요. 나중에 이름을 바꿀 수 있어요.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: 내려받기가 끝나면 파일이 자동으로 인식돼요.
+t-591b7aed = 내려받기가 끝나면 파일이 자동으로 인식돼요.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: 오늘 한도가 다 찼어요. 내일 자동으로 이어져요.
+t-9e9b6c04 = 오늘 한도가 다 찼어요. 내일 자동으로 이어져요.
+
+# pt: O que você já ouviu → Histórico
+# tr: 이미 들은 곡 → 기록
+t-df66952f = 이미 들은 곡 → 기록
+
+# pt: Para conferir
+# tr: 확인할 항목
+t-52283dd3 = 확인할 항목
+
+# pt: Para conferir: {a0}
+# tr: 확인할 항목: {a0}
+t-e98d648e = 확인할 항목: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: 같아 보이지만 확실하지 않아요. 어느 쪽이 맞나요?
+t-14f94599 = 같아 보이지만 확실하지 않아요. 어느 쪽이 맞나요?
+
+# pt: Pedida
+# tr: 요청됨
+t-f77a20f6 = 요청됨
+
+# pt: Pedir ao Spotify
+# tr: Spotify에 요청
+t-c7dc985d = Spotify에 요청
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: 파이프라인으로, 좋아요한 곡 먼저
+t-cc67b7c5 = 파이프라인으로, 좋아요한 곡 먼저
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: 디스크 공간이 부족해요: 계속하려면 공간을 조금 비워 주세요
+t-05d50d0e = 디스크 공간이 부족해요: 계속하려면 공간을 조금 비워 주세요
+
+# pt: Quer também o que você já ouviu?
+# tr: 이미 들은 곡도 가져올까요?
+t-622cad71 = 이미 들은 곡도 가져올까요?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Exportify의 .zip 또는 .csv, 그리고 Spotify가 직접 보내는 .zip을 사용할 수 있어요
+t-c0ffc7df = Exportify의 .zip 또는 .csv, 그리고 Spotify가 직접 보내는 .zip을 사용할 수 있어요
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: 좋아요한 곡, 재생목록, 저장한 앨범이 여기로 와요. 이미 가진 곡은 바로 들어가요.
+t-7d5754cd = 좋아요한 곡, 재생목록, 저장한 앨범이 여기로 와요. 이미 가진 곡은 바로 들어가요.
+
+# pt: Só as curtidas
+# tr: 좋아요한 곡만
+t-8946065b = 좋아요한 곡만
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: 좋아요한 곡, 재생목록, 저장한 앨범을 몇 분 안에 가져와요.
+t-2fa65601 = 좋아요한 곡, 재생목록, 저장한 앨범을 몇 분 안에 가져와요.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: 다시 가져오면 새로운 것만 추가돼요. 여기서 바꾼 내용은 그대로 남아요.
+t-b80f158e = 다시 가져오면 새로운 것만 추가돼요. 여기서 바꾼 내용은 그대로 남아요.
+
+# pt: Trazer outro arquivo
+# tr: 다른 파일 가져오기
+t-72cf11c3 = 다른 파일 가져오기
+
+# pt: Trazer para o Audiophile
+# tr: Audiophile로 가져오기
+t-d876f02c = Audiophile로 가져오기
+
+# pt: Tudo cabe num dia só
+# tr: 하루면 모두 끝나요
+t-6b04beb9 = 하루면 모두 끝나요
+
+# pt: Ver as playlists
+# tr: 재생목록 보기
+t-4b67b3c9 = 재생목록 보기
+
+# pt: Voltar ao andamento
+# tr: 진행 상황으로 돌아가기
+t-c2a4417a = 진행 상황으로 돌아가기
+
+# pt: Volte para cá
+# tr: 여기로 돌아오세요
+t-05d8efa8 = 여기로 돌아오세요
+
+# pt: de {a0} já na coleção
+# tr: / {a0}곡이 이미 컬렉션에 있음
+t-e2f72c22 = / { $a0 }곡이 이미 컬렉션에 있음
+
+# pt: falta 1
+# tr: 1개 누락
+t-845c19e0 = 1개 누락
+
+# pt: faltam
+# tr: 누락
+t-7a22bdf2 = 누락
+
+# pt: faltam {a0}
+# tr: {a0}개 누락
+t-373617d1 = { $a0 }개 누락
+
+# pt: já na coleção
+# tr: 이미 컬렉션에 있음
+t-33d98314 = 이미 컬렉션에 있음
+
+# pt: para baixar
+# tr: 내려받기 대상
+t-ed748ef6 = 내려받기 대상
+
+# pt: para conferir
+# tr: 확인 대상
+t-034616b3 = 확인 대상
+
+# pt: você apagou esta playlist aqui
+# tr: 여기에서 이 재생목록을 삭제했어요
+t-8969c934 = 여기에서 이 재생목록을 삭제했어요
+
+# pt: {a0} baixando
+# tr: {a0}개 내려받는 중
+t-2e8d55e8 = { $a0 }개 내려받는 중
+
+# pt: {a0} livres no disco
+# tr: 디스크 여유 {a0}
+t-c732a172 = 디스크 여유 { $a0 }
+
+# pt: {a0} na coleção
+# tr: 컬렉션에 {a0}곡
+t-d52cdf8d = 컬렉션에 { $a0 }곡
+
+# pt: {a0} na fila
+# tr: 대기열에 {a0}곡
+t-f036f603 = 대기열에 { $a0 }곡
+
+# pt: {a0} na lista de desejos
+# tr: 위시리스트에 {a0}곡
+t-eb8dcd0a = 위시리스트에 { $a0 }곡
+
+# pt: {a0} para conferir
+# tr: 확인할 {a0}곡
+t-c056d1a6 = 확인할 { $a0 }곡
+
+# pt: {a0} pedidas hoje
+# tr: 오늘 요청 {a0}건
+t-e7c372fe = 오늘 요청 { $a0 }건
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: 저장한 앨범 → 위시리스트
+t-708378d4 = 저장한 앨범 → 위시리스트
+
+# pt: É esta
+# tr: 이거예요
+t-9add98fc = 이거예요
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: 선택 사항이에요. Spotify에 기록을 요청하면 며칠 안에 이메일로 와요. 받은 .zip을 여기에 놓으세요.
+t-d82b3002 = 선택 사항이에요. Spotify에 기록을 요청하면 며칠 안에 이메일로 와요. 받은 .zip을 여기에 놓으세요.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: 다른 사람들이 만든 무료 오픈소스 사이트예요. Spotify 페이지에서 로그인하며, Audiophile은 비밀번호를 보지 않아요.
+t-127df904 = 다른 사람들이 만든 무료 오픈소스 사이트예요. Spotify 페이지에서 로그인하며, Audiophile은 비밀번호를 보지 않아요.
+
 # pt: A fila está vazia
 # tr: 대기열이 비어 있어요
 t-dd7d8f01 = 대기열이 비어 있어요
@@ -11688,6 +12008,26 @@ t-8724036a = { $u }이(가) 방 접근 권한을 잃음
 # pt: atenção
 # tr: 주의
 t-abed719c = 주의
+
+# pt: Abrir
+# tr: 열기
+t-5a216c13 = 열기
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Spotify에서 가져오지 못했어요: {e}
+t-762b1e47 = Spotify에서 가져오지 못했어요: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: 완료: 체크한 항목이 이미 여기에 있어요.
+t-0e1d78cf = 완료: 체크한 항목이 이미 여기에 있어요.
+
+# pt: não reconheci este arquivo
+# tr: 이 파일을 인식하지 못했어요
+t-bdf5b9bc = 이 파일을 인식하지 못했어요
+
+# pt: o arquivo é grande demais
+# tr: 파일이 너무 커요
+t-a69ec6bd = 파일이 너무 커요
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 테마 팩의 tokens.toml을 불러오지 못했어요 ({e}); 기본값을 사용해요.

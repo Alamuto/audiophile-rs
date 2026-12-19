@@ -8,7 +8,7 @@ importação do Spotify, então vem depois dos dois).
 |---|------|------------------------|-----------------|
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
 | 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12, celular em 19/12; receptor no ar | 1.0.10 |
-| 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
+| 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta. Pronto no código em 19/12; falta provar com uma exportação real | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
 | 6 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
@@ -296,6 +296,24 @@ Rascunhos (revisar na hora de traduzir para os 24 idiomas):
 
 ## 3. Importar a conta do Spotify
 
+> **Feito no PC em 19/12/2026 (não publicado).** Tela "Trazer do Spotify" (menu Você, cartão no Início, Playlists e fim
+> das boas-vindas), com o fluxo abaixo. Código: `engine::spotify` (`ler.rs`, `casar.rs`, `mod.rs`),
+> `core_store::spotify` (migração 0011), `spotify_ui.rs` e `render/spotify.rs`.
+>
+> **Decisões tomadas ao implementar:**
+> - O CSV do Exportify é lido pela posição das colunas, porque os títulos vêm traduzidos em 15 idiomas. O nome da
+>   playlist só existe no nome do arquivo, em minúsculas e com `_`: a tela avisa, e renomear aqui é respeitado.
+> - As playlists trazidas nascem na pasta "Spotify". Uma apagada no app só volta se for marcada na prévia; uma faixa
+>   tirada pela pessoa não volta.
+> - A fila faz até 6 pedidos de cada vez, com limite de 50, 100, 200 ou 500 faixas por dia (padrão 100): curtidas,
+>   depois playlists, depois álbuns salvos. Para com menos de 5 GB livres. Pausa e continua depois de reabrir.
+> - Os álbuns salvos viram pedidos da lista de desejos aos poucos, dentro do limite do dia, e não todos de uma vez.
+> - O histórico entra com o aparelho "spotify" e nunca vai ao Last.fm nem ao ListenBrainz.
+> - Artistas seguidos ficam de fora: o app não tem "Seguindo".
+>
+> **Falta provar:** uma exportação real de uma conta grande, um download real saído desta fila e as playlists no
+> celular depois da sincronia.
+
 > **Revisto em 19/12/2026 (proposta): o caminho padrão passa a ser o Exportify**, em minutos e não em dias. O .zip
 > oficial vira complemento, para o histórico.
 >
@@ -317,7 +335,6 @@ Rascunhos (revisar na hora de traduzir para os 24 idiomas):
 > 6. Um cartão oferece pedir o histórico ao Spotify e reconhece esse .zip quando a pessoa o trouxer.
 >
 > **Reserva:** se o Exportify sair do ar, o .zip oficial abaixo entra pela mesma tela.
-> **Falta provar:** uma exportação real de uma conta grande (os testes usam arquivos montados à mão).
 
 **Caminho de reserva e histórico: o arquivo de dados do Spotify.** Funciona para qualquer pessoa, sem login e sem chave de
 desenvolvedor (a regra A8 da R10 proíbe embutir chave de terceiros).

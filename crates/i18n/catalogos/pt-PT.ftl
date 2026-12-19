@@ -3508,6 +3508,10 @@ t-5a237e65 = Reproduzir a coleção em modo aleatório
 # tr: Reproduzir a seguir
 t-02a263b4 = Reproduzir a seguir
 
+# pt: Trazer do Spotify
+# tr: Importar do Spotify
+t-5b24e19a = Importar do Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipédia e Wikimedia Commons
 t-25b0411e = Wikipédia e Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = TEMA
 # tr: Tema e cor de destaque. Com uma música em reprodução, a cor vem da capa; esta aplica-se quando a capa não tem cor. Tudo fica em Definições → Aspeto.
 t-dd0422d1 = Tema e cor de destaque. Com uma música em reprodução, a cor vem da capa; esta aplica-se quando a capa não tem cor. Tudo fica em Definições → Aspeto.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Traga as músicas de que gostou e as playlists. Também pode fazer isto mais tarde, no Início.
+t-bd9cc171 = Traga as músicas de que gostou e as playlists. Também pode fazer isto mais tarde, no Início.
+
 # pt: Um pedido
 # tr: Um pedido
 t-58ed8214 = Um pedido
@@ -5408,6 +5416,10 @@ t-58ed8214 = Um pedido
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Um leitor para a sua coleção: o som sai tal como está no ficheiro, as capas dão a cor e nada compete com a música pela atenção. São dois passos rápidos.
 t-156c40e0 = Um leitor para a sua coleção: o som sai tal como está no ficheiro, as capas dão a cor e nada compete com a música pela atenção. São dois passos rápidos.
+
+# pt: Vem do Spotify?
+# tr: Vem do Spotify?
+t-0c1955d7 = Vem do Spotify?
 
 # pt: pula as boas-vindas
 # tr: salta as boas-vindas
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Abaixo de 80% de certeza, aguarda a sua aprovação
 # pt: Abre minimizado ao entrar no Windows
 # tr: Abre minimizado ao iniciar o Windows
 t-592b2dd0 = Abre minimizado ao iniciar o Windows
-
-# pt: Abrir
-# tr: Abrir
-t-5a216c13 = Abrir
 
 # pt: Abrir a pasta de temas
 # tr: Abrir a pasta de temas
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } de { $a0 } ligados
 # tr: {salas} · {conversas} · {online} de {amigos} ligados
 t-9837bebc = { $salas } · { $conversas } · { $online } de { $amigos } ligados
 
+# pt: A Esteira achou mais de uma versão
+# tr: A Pipeline encontrou mais de uma versão
+t-9f4bea12 = A Pipeline encontrou mais de uma versão
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: A Pipeline está desligada: é ela que descarrega as músicas
+t-d360aa58 = A Pipeline está desligada: é ela que descarrega as músicas
+
+# pt: Abra o Exportify no navegador
+# tr: Abra o Exportify no navegador
+t-2b076fd0 = Abra o Exportify no navegador
+
+# pt: Abrindo o arquivo
+# tr: A abrir o ficheiro
+t-be0da118 = A abrir o ficheiro
+
+# pt: Abrir a Esteira
+# tr: Abrir a Pipeline
+t-fbaeac3b = Abrir a Pipeline
+
+# pt: Abrir o Exportify
+# tr: Abrir o Exportify
+t-11eb0716 = Abrir o Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: As playlists completam-se sozinhas à medida que as músicas chegam.
+t-2d9bcef8 = As playlists completam-se sozinhas à medida que as músicas chegam.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: A descarregar aos poucos, primeiro as músicas de que gostou
+t-34420d85 = A descarregar aos poucos, primeiro as músicas de que gostou
+
+# pt: Baixando as últimas
+# tr: A descarregar as últimas
+t-bf19d938 = A descarregar as últimas
+
+# pt: Baixar o que falta
+# tr: Descarregar o que falta
+t-ebfdbc1a = Descarregar o que falta
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Clique em “{a0}”, inicie sessão com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode demorar alguns minutos.
+t-21fd3c9b = Clique em “{ $a0 }”, inicie sessão com o Spotify e depois clique em “{ $a1 }”. Com muitas playlists, pode demorar alguns minutos.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: A comparar com a sua coleção: {a0} de {a1} faixas
+t-2f27e5d6 = A comparar com a sua coleção: { $a0 } de { $a1 } faixas
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Confirme o que vem. Nada muda antes de confirmar.
+t-9635092c = Confirme o que vem. Nada muda antes de confirmar.
+
+# pt: Deixar de fora
+# tr: Deixar de fora
+t-66306b23 = Deixar de fora
+
+# pt: Downloads do Spotify em pausa
+# tr: Transferências do Spotify em pausa
+t-e1f37e67 = Transferências do Spotify em pausa
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Fica marcado como vindo do Spotify e não vai para o Last.fm
+t-9cbe307f = Fica marcado como vindo do Spotify e não vai para o Last.fm
+
+# pt: Escolher arquivo
+# tr: Escolher ficheiro
+t-f4bb09b3 = Escolher ficheiro
+
+# pt: Esperando a conexão com o Soulseek
+# tr: À espera da ligação ao Soulseek
+t-23e2d11a = À espera da ligação ao Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: À espera da sua escolha: {a0}
+t-b719bcf6 = À espera da sua escolha: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: À espera do ficheiro na pasta Transferências…
+t-909ea399 = À espera do ficheiro na pasta Transferências…
+
+# pt: Esperando {a0} do Spotify
+# tr: À espera de {a0} do Spotify
+t-07acb5d4 = À espera de { $a0 } do Spotify
+
+# pt: Exporte tudo
+# tr: Exportar tudo
+t-d568f618 = Exportar tudo
+
+# pt: Falta
+# tr: Falta
+t-9364068b = Falta
+
+# pt: Faltam cerca de {a0} dias
+# tr: Faltam cerca de {a0} dias
+t-7e1ecc45 = Faltam cerca de { $a0 } dias
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Já tem o ficheiro? Largue-o aqui
+t-e8e50cbd = Já tem o ficheiro? Largue-o aqui
+
+# pt: Lendo o que veio do Spotify
+# tr: A ler o que veio do Spotify
+t-7346d141 = A ler o que veio do Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Demora cerca de {a0} dias. Pode pausar quando quiser.
+t-620ad507 = Demora cerca de { $a0 } dias. Pode pausar quando quiser.
+
+# pt: Ligar a Esteira
+# tr: Ligar a Pipeline
+t-da75ad7c = Ligar a Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Marque pelo menos uma linha
+t-3d4cdba9 = Marque pelo menos uma linha
+
+# pt: Músicas curtidas → Amei
+# tr: Músicas de que gostou → Favorita
+t-0585d859 = Músicas de que gostou → Favorita
+
+# pt: Músicas por dia
+# tr: Músicas por dia
+t-00fd8919 = Músicas por dia
+
+# pt: Nada agora
+# tr: Nada agora
+t-9f4d74bb = Nada agora
+
+# pt: Nada esperando para baixar
+# tr: Nada à espera de descarregar
+t-a12cab6f = Nada à espera de descarregar
+
+# pt: Nenhuma, baixar
+# tr: Nenhuma, descarregar
+t-f7fef35c = Nenhuma, descarregar
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: No Soulseek as pessoas entram e saem: noutra altura poderá funcionar
+t-a7b781b5 = No Soulseek as pessoas entram e saem: noutra altura poderá funcionar
+
+# pt: Não achadas: {a0}
+# tr: Não encontradas: {a0}
+t-b888b940 = Não encontradas: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: O Exportify passa os nomes das playlists para minúsculas. Pode mudá-los depois.
+t-f7902a31 = O Exportify passa os nomes das playlists para minúsculas. Pode mudá-los depois.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: O ficheiro é reconhecido sozinho assim que a transferência termina.
+t-591b7aed = O ficheiro é reconhecido sozinho assim que a transferência termina.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: O limite de hoje esgotou-se. Continua sozinho amanhã.
+t-9e9b6c04 = O limite de hoje esgotou-se. Continua sozinho amanhã.
+
+# pt: O que você já ouviu → Histórico
+# tr: O que já ouviu → Histórico
+t-df66952f = O que já ouviu → Histórico
+
+# pt: Para conferir
+# tr: Para verificar
+t-52283dd3 = Para verificar
+
+# pt: Para conferir: {a0}
+# tr: Para verificar: {a0}
+t-e98d648e = Para verificar: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Parecem iguais, mas não foi possível ter a certeza. Qual é a certa?
+t-14f94599 = Parecem iguais, mas não foi possível ter a certeza. Qual é a certa?
+
+# pt: Pedida
+# tr: Pedida
+t-f77a20f6 = Pedida
+
+# pt: Pedir ao Spotify
+# tr: Pedir ao Spotify
+t-c7dc985d = Pedir ao Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Pela Pipeline, primeiro as músicas de que gostou
+t-cc67b7c5 = Pela Pipeline, primeiro as músicas de que gostou
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Pouco espaço no disco: liberte algum para continuar
+t-05d50d0e = Pouco espaço no disco: liberte algum para continuar
+
+# pt: Quer também o que você já ouviu?
+# tr: Quer também o que já ouviu?
+t-622cad71 = Quer também o que já ouviu?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Aceita o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify envia
+t-c0ffc7df = Aceita o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify envia
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: As músicas de que gostou, as playlists e os álbuns guardados vêm para aqui. O que já tem entra logo.
+t-7d5754cd = As músicas de que gostou, as playlists e os álbuns guardados vêm para aqui. O que já tem entra logo.
+
+# pt: Só as curtidas
+# tr: Só as favoritas
+t-8946065b = Só as favoritas
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Traga as músicas de que gostou, as playlists e os álbuns guardados em poucos minutos.
+t-2fa65601 = Traga as músicas de que gostou, as playlists e os álbuns guardados em poucos minutos.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Trazer de novo só acrescenta o que é novo. O que alterou aqui fica.
+t-b80f158e = Trazer de novo só acrescenta o que é novo. O que alterou aqui fica.
+
+# pt: Trazer outro arquivo
+# tr: Trazer outro ficheiro
+t-72cf11c3 = Trazer outro ficheiro
+
+# pt: Trazer para o Audiophile
+# tr: Trazer para o Audiophile
+t-d876f02c = Trazer para o Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Tudo cabe num só dia
+t-6b04beb9 = Tudo cabe num só dia
+
+# pt: Ver as playlists
+# tr: Ver as playlists
+t-4b67b3c9 = Ver as playlists
+
+# pt: Voltar ao andamento
+# tr: Voltar ao progresso
+t-c2a4417a = Voltar ao progresso
+
+# pt: Volte para cá
+# tr: Volte para aqui
+t-05d8efa8 = Volte para aqui
+
+# pt: de {a0} já na coleção
+# tr: de {a0} já na coleção
+t-e2f72c22 = de { $a0 } já na coleção
+
+# pt: falta 1
+# tr: falta 1
+t-845c19e0 = falta 1
+
+# pt: faltam
+# tr: faltam
+t-7a22bdf2 = faltam
+
+# pt: faltam {a0}
+# tr: faltam {a0}
+t-373617d1 = faltam { $a0 }
+
+# pt: já na coleção
+# tr: já na coleção
+t-33d98314 = já na coleção
+
+# pt: para baixar
+# tr: para descarregar
+t-ed748ef6 = para descarregar
+
+# pt: para conferir
+# tr: para verificar
+t-034616b3 = para verificar
+
+# pt: você apagou esta playlist aqui
+# tr: apagou esta playlist aqui
+t-8969c934 = apagou esta playlist aqui
+
+# pt: {a0} baixando
+# tr: {a0} a descarregar
+t-2e8d55e8 = { $a0 } a descarregar
+
+# pt: {a0} livres no disco
+# tr: {a0} livres no disco
+t-c732a172 = { $a0 } livres no disco
+
+# pt: {a0} na coleção
+# tr: {a0} na coleção
+t-d52cdf8d = { $a0 } na coleção
+
+# pt: {a0} na fila
+# tr: {a0} na fila
+t-f036f603 = { $a0 } na fila
+
+# pt: {a0} na lista de desejos
+# tr: {a0} na lista de desejos
+t-eb8dcd0a = { $a0 } na lista de desejos
+
+# pt: {a0} para conferir
+# tr: {a0} para verificar
+t-c056d1a6 = { $a0 } para verificar
+
+# pt: {a0} pedidas hoje
+# tr: {a0} pedidas hoje
+t-e7c372fe = { $a0 } pedidas hoje
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Álbuns guardados → Lista de desejos
+t-708378d4 = Álbuns guardados → Lista de desejos
+
+# pt: É esta
+# tr: É esta
+t-9add98fc = É esta
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: É opcional. Peça o histórico ao Spotify: chega por e-mail em alguns dias, e largue aqui o .zip.
+t-d82b3002 = É opcional. Peça o histórico ao Spotify: chega por e-mail em alguns dias, e largue aqui o .zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: É um site gratuito de outras pessoas, de código aberto. Entra pela página do próprio Spotify, e o Audiophile não vê a sua palavra-passe.
+t-127df904 = É um site gratuito de outras pessoas, de código aberto. Entra pela página do próprio Spotify, e o Audiophile não vê a sua palavra-passe.
+
 # pt: A fila está vazia
 # tr: A fila está vazia
 t-dd7d8f01 = A fila está vazia
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } perdeu o acesso à sala
 # pt: atenção
 # tr: atenção
 t-abed719c = atenção
+
+# pt: Abrir
+# tr: Abrir
+t-5a216c13 = Abrir
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Não consegui trazer do Spotify: {e}
+t-762b1e47 = Não consegui trazer do Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Pronto: o que marcou já está aqui.
+t-0e1d78cf = Pronto: o que marcou já está aqui.
+
+# pt: não reconheci este arquivo
+# tr: não reconheci este ficheiro
+t-bdf5b9bc = não reconheci este ficheiro
+
+# pt: o arquivo é grande demais
+# tr: o ficheiro é grande demais
+t-a69ec6bd = o ficheiro é grande demais
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: O tokens.toml do pacote de tema não carregou ({e}); a usar o predefinido.

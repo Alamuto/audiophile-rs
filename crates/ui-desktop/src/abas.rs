@@ -39,7 +39,13 @@ pub struct Aba {
 pub fn e_ferramenta(t: Tela) -> bool {
     matches!(
         t,
-        Tela::Descobrir | Tela::Comunidade | Tela::Esteira | Tela::Aparelhos | Tela::Feedback | Tela::Config
+        Tela::Descobrir
+            | Tela::Comunidade
+            | Tela::Esteira
+            | Tela::Aparelhos
+            | Tela::Feedback
+            | Tela::Spotify
+            | Tela::Config
     )
 }
 

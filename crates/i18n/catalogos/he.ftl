@@ -3508,6 +3508,10 @@ t-5a237e65 = ערבוב האוסף
 # tr: השמעה הבא
 t-02a263b4 = השמעה הבא
 
+# pt: Trazer do Spotify
+# tr: ייבוא מ-Spotify
+t-5b24e19a = ייבוא מ-Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ויקיפדיה וויקישיתוף
 t-25b0411e = ויקיפדיה וויקישיתוף
@@ -5401,6 +5405,10 @@ t-b2226d04 = ערכת נושא
 # tr: ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
 t-dd0422d1 = ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: הבא את השירים שאהבת והפלייליסטים שלך. אפשר גם לעשות את זה מאוחר יותר, מדף הבית.
+t-bd9cc171 = הבא את השירים שאהבת והפלייליסטים שלך. אפשר גם לעשות את זה מאוחר יותר, מדף הבית.
+
 # pt: Um pedido
 # tr: בקשה
 t-58ed8214 = בקשה
@@ -5408,6 +5416,10 @@ t-58ed8214 = בקשה
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: נגן לאוסף שלכם: הצליל יוצא בדיוק כמו בקובץ, העטיפות נותנות את הצבע ושום דבר לא מתחרה במוזיקה על תשומת הלב. שני שלבים קצרים.
 t-156c40e0 = נגן לאוסף שלכם: הצליל יוצא בדיוק כמו בקובץ, העטיפות נותנות את הצבע ושום דבר לא מתחרה במוזיקה על תשומת הלב. שני שלבים קצרים.
+
+# pt: Vem do Spotify?
+# tr: מגיעים מ-Spotify?
+t-0c1955d7 = מגיעים מ-Spotify?
 
 # pt: pula as boas-vindas
 # tr: מדלג על ברוכים הבאים
@@ -5920,10 +5932,6 @@ t-4bec38e2 = מתחת ל-80% ודאות, ממתין לאישורכם
 # pt: Abre minimizado ao entrar no Windows
 # tr: נפתח ממוזער בכניסה ל-Windows
 t-592b2dd0 = נפתח ממוזער בכניסה ל-Windows
-
-# pt: Abrir
-# tr: פתיחה
-t-5a216c13 = פתיחה
 
 # pt: Abrir a pasta de temas
 # tr: פתיחת תיקיית ערכות הנושא
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } מתוך { $a0 } מחוברים
 # tr: {salas} · {conversas} · {online} מתוך {amigos} מחוברים
 t-9837bebc = { $salas } · { $conversas } · { $online } מתוך { $amigos } מחוברים
 
+# pt: A Esteira achou mais de uma versão
+# tr: פס הייצור מצא יותר מגרסה אחת
+t-9f4bea12 = פס הייצור מצא יותר מגרסה אחת
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: פס הייצור כבוי: הוא זה שמוריד את המוזיקה
+t-d360aa58 = פס הייצור כבוי: הוא זה שמוריד את המוזיקה
+
+# pt: Abra o Exportify no navegador
+# tr: פתח את Exportify בדפדפן
+t-2b076fd0 = פתח את Exportify בדפדפן
+
+# pt: Abrindo o arquivo
+# tr: פותח את הקובץ
+t-be0da118 = פותח את הקובץ
+
+# pt: Abrir a Esteira
+# tr: פתח את פס הייצור
+t-fbaeac3b = פתח את פס הייצור
+
+# pt: Abrir o Exportify
+# tr: פתח את Exportify
+t-11eb0716 = פתח את Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: הפלייליסטים מתמלאים לבד ככל שהשירים מגיעים.
+t-2d9bcef8 = הפלייליסטים מתמלאים לבד ככל שהשירים מגיעים.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: מוריד לאט לאט, קודם השירים שאהבת
+t-34420d85 = מוריד לאט לאט, קודם השירים שאהבת
+
+# pt: Baixando as últimas
+# tr: מוריד את האחרונים
+t-bf19d938 = מוריד את האחרונים
+
+# pt: Baixar o que falta
+# tr: הורד את החסרים
+t-ebfdbc1a = הורד את החסרים
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: לחץ על “{a0}”, התחבר עם Spotify ואז לחץ על “{a1}”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
+t-21fd3c9b = לחץ על “{ $a0 }”, התחבר עם Spotify ואז לחץ על “{ $a1 }”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: השוואה לאוסף שלך: {a0} מתוך {a1} רצועות
+t-2f27e5d6 = השוואה לאוסף שלך: { $a0 } מתוך { $a1 } רצועות
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: בדוק מה מגיע. שום דבר לא משתנה לפני שתאשר.
+t-9635092c = בדוק מה מגיע. שום דבר לא משתנה לפני שתאשר.
+
+# pt: Deixar de fora
+# tr: השמט
+t-66306b23 = השמט
+
+# pt: Downloads do Spotify em pausa
+# tr: הורדות Spotify בהשהיה
+t-e1f37e67 = הורדות Spotify בהשהיה
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: מסומן כמגיע מ-Spotify ולא נשלח ל-Last.fm
+t-9cbe307f = מסומן כמגיע מ-Spotify ולא נשלח ל-Last.fm
+
+# pt: Escolher arquivo
+# tr: בחר קובץ
+t-f4bb09b3 = בחר קובץ
+
+# pt: Esperando a conexão com o Soulseek
+# tr: ממתין לחיבור ל-Soulseek
+t-23e2d11a = ממתין לחיבור ל-Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: ממתין לבחירה שלך: {a0}
+t-b719bcf6 = ממתין לבחירה שלך: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: ממתין לקובץ בתיקיית הורדות…
+t-909ea399 = ממתין לקובץ בתיקיית הורדות…
+
+# pt: Esperando {a0} do Spotify
+# tr: ממתין ל-{a0} מ-Spotify
+t-07acb5d4 = ממתין ל-{ $a0 } מ-Spotify
+
+# pt: Exporte tudo
+# tr: ייצא הכול
+t-d568f618 = ייצא הכול
+
+# pt: Falta
+# tr: חסר
+t-9364068b = חסר
+
+# pt: Faltam cerca de {a0} dias
+# tr: נשארו בערך {a0} ימים
+t-7e1ecc45 = נשארו בערך { $a0 } ימים
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: כבר יש לך את הקובץ? גרור לכאן
+t-e8e50cbd = כבר יש לך את הקובץ? גרור לכאן
+
+# pt: Lendo o que veio do Spotify
+# tr: קורא את מה שהגיע מ-Spotify
+t-7346d141 = קורא את מה שהגיע מ-Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: זה לוקח בערך {a0} ימים. אפשר להשהות מתי שרוצים.
+t-620ad507 = זה לוקח בערך { $a0 } ימים. אפשר להשהות מתי שרוצים.
+
+# pt: Ligar a Esteira
+# tr: הפעל את פס הייצור
+t-da75ad7c = הפעל את פס הייצור
+
+# pt: Marque pelo menos uma linha
+# tr: סמן לפחות שורה אחת
+t-3d4cdba9 = סמן לפחות שורה אחת
+
+# pt: Músicas curtidas → Amei
+# tr: שירים שאהבת ← אהבתי
+t-0585d859 = שירים שאהבת ← אהבתי
+
+# pt: Músicas por dia
+# tr: שירים ליום
+t-00fd8919 = שירים ליום
+
+# pt: Nada agora
+# tr: כלום כרגע
+t-9f4d74bb = כלום כרגע
+
+# pt: Nada esperando para baixar
+# tr: אין כלום שמחכה להורדה
+t-a12cab6f = אין כלום שמחכה להורדה
+
+# pt: Nenhuma, baixar
+# tr: אף אחד, הורד
+t-f7fef35c = אף אחד, הורד
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: ב-Soulseek אנשים נכנסים ויוצאים: אולי זה יצליח בפעם אחרת
+t-a7b781b5 = ב-Soulseek אנשים נכנסים ויוצאים: אולי זה יצליח בפעם אחרת
+
+# pt: Não achadas: {a0}
+# tr: לא נמצאו: {a0}
+t-b888b940 = לא נמצאו: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify הופך את שמות הפלייליסטים לאותיות קטנות. אפשר לשנות אותם אחר כך.
+t-f7902a31 = Exportify הופך את שמות הפלייליסטים לאותיות קטנות. אפשר לשנות אותם אחר כך.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: הקובץ מזוהה לבד ברגע שההורדה מסתיימת.
+t-591b7aed = הקובץ מזוהה לבד ברגע שההורדה מסתיימת.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: המכסה של היום נגמרה. זה ימשיך לבד מחר.
+t-9e9b6c04 = המכסה של היום נגמרה. זה ימשיך לבד מחר.
+
+# pt: O que você já ouviu → Histórico
+# tr: מה ששמעת כבר ← היסטוריה
+t-df66952f = מה ששמעת כבר ← היסטוריה
+
+# pt: Para conferir
+# tr: לבדיקה
+t-52283dd3 = לבדיקה
+
+# pt: Para conferir: {a0}
+# tr: לבדיקה: {a0}
+t-e98d648e = לבדיקה: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: הן נראות זהות, אבל לא היה אפשר להיות בטוחים. איזו נכונה?
+t-14f94599 = הן נראות זהות, אבל לא היה אפשר להיות בטוחים. איזו נכונה?
+
+# pt: Pedida
+# tr: התבקש
+t-f77a20f6 = התבקש
+
+# pt: Pedir ao Spotify
+# tr: בקש מ-Spotify
+t-c7dc985d = בקש מ-Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: דרך פס הייצור, קודם השירים שאהבת
+t-cc67b7c5 = דרך פס הייצור, קודם השירים שאהבת
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: מעט מקום בדיסק: פנה קצת מקום כדי להמשיך
+t-05d50d0e = מעט מקום בדיסק: פנה קצת מקום כדי להמשיך
+
+# pt: Quer também o que você já ouviu?
+# tr: רוצה גם את מה ששמעת כבר?
+t-622cad71 = רוצה גם את מה ששמעת כבר?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: מתאים ל-.zip או ל-.csv מ-Exportify, ול-.zip ש-Spotify עצמו שולח
+t-c0ffc7df = מתאים ל-.zip או ל-.csv מ-Exportify, ול-.zip ש-Spotify עצמו שולח
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך מגיעים לכאן. מה שכבר יש לך נכנס מיד.
+t-7d5754cd = השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך מגיעים לכאן. מה שכבר יש לך נכנס מיד.
+
+# pt: Só as curtidas
+# tr: רק השירים שאהבת
+t-8946065b = רק השירים שאהבת
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: הבא את השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך תוך כמה דקות.
+t-2fa65601 = הבא את השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך תוך כמה דקות.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: הבאה חוזרת מוסיפה רק את החדש. מה ששינית כאן נשאר.
+t-b80f158e = הבאה חוזרת מוסיפה רק את החדש. מה ששינית כאן נשאר.
+
+# pt: Trazer outro arquivo
+# tr: הבא קובץ אחר
+t-72cf11c3 = הבא קובץ אחר
+
+# pt: Trazer para o Audiophile
+# tr: הבא ל-Audiophile
+t-d876f02c = הבא ל-Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: הכול נכנס ביום אחד
+t-6b04beb9 = הכול נכנס ביום אחד
+
+# pt: Ver as playlists
+# tr: הצג את הפלייליסטים
+t-4b67b3c9 = הצג את הפלייליסטים
+
+# pt: Voltar ao andamento
+# tr: חזרה להתקדמות
+t-c2a4417a = חזרה להתקדמות
+
+# pt: Volte para cá
+# tr: חזור לכאן
+t-05d8efa8 = חזור לכאן
+
+# pt: de {a0} já na coleção
+# tr: מתוך {a0} כבר באוסף
+t-e2f72c22 = מתוך { $a0 } כבר באוסף
+
+# pt: falta 1
+# tr: חסר 1
+t-845c19e0 = חסר 1
+
+# pt: faltam
+# tr: חסרים
+t-7a22bdf2 = חסרים
+
+# pt: faltam {a0}
+# tr: חסרים {a0}
+t-373617d1 = חסרים { $a0 }
+
+# pt: já na coleção
+# tr: כבר באוסף
+t-33d98314 = כבר באוסף
+
+# pt: para baixar
+# tr: להורדה
+t-ed748ef6 = להורדה
+
+# pt: para conferir
+# tr: לבדיקה
+t-034616b3 = לבדיקה
+
+# pt: você apagou esta playlist aqui
+# tr: מחקת את הפלייליסט הזה כאן
+t-8969c934 = מחקת את הפלייליסט הזה כאן
+
+# pt: {a0} baixando
+# tr: {a0} מורידים
+t-2e8d55e8 = { $a0 } מורידים
+
+# pt: {a0} livres no disco
+# tr: {a0} פנויים בדיסק
+t-c732a172 = { $a0 } פנויים בדיסק
+
+# pt: {a0} na coleção
+# tr: {a0} באוסף
+t-d52cdf8d = { $a0 } באוסף
+
+# pt: {a0} na fila
+# tr: {a0} בתור
+t-f036f603 = { $a0 } בתור
+
+# pt: {a0} na lista de desejos
+# tr: {a0} ברשימת המשאלות
+t-eb8dcd0a = { $a0 } ברשימת המשאלות
+
+# pt: {a0} para conferir
+# tr: {a0} לבדיקה
+t-c056d1a6 = { $a0 } לבדיקה
+
+# pt: {a0} pedidas hoje
+# tr: {a0} התבקשו היום
+t-e7c372fe = { $a0 } התבקשו היום
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: אלבומים שמורים ← רשימת משאלות
+t-708378d4 = אלבומים שמורים ← רשימת משאלות
+
+# pt: É esta
+# tr: זה הוא
+t-9add98fc = זה הוא
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: זה אופציונלי. בקש מ-Spotify את ההיסטוריה שלך: היא מגיעה במייל תוך כמה ימים, וגרור לכאן את קובץ ה-.zip.
+t-d82b3002 = זה אופציונלי. בקש מ-Spotify את ההיסטוריה שלך: היא מגיעה במייל תוך כמה ימים, וגרור לכאן את קובץ ה-.zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: אתר חינמי וקוד פתוח של אנשים אחרים. אתה נכנס דרך דף Spotify עצמו, ו-Audiophile לא רואה את הסיסמה שלך.
+t-127df904 = אתר חינמי וקוד פתוח של אנשים אחרים. אתה נכנס דרך דף Spotify עצמו, ו-Audiophile לא רואה את הסיסמה שלך.
+
 # pt: A fila está vazia
 # tr: התור ריק
 t-dd7d8f01 = התור ריק
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } איבד את הגישה לחדר
 # pt: atenção
 # tr: שימו לב
 t-abed719c = שימו לב
+
+# pt: Abrir
+# tr: פתיחה
+t-5a216c13 = פתיחה
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: לא הצלחתי להביא מ-Spotify: {e}
+t-762b1e47 = לא הצלחתי להביא מ-Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: מוכן: מה שסימנת כבר כאן.
+t-0e1d78cf = מוכן: מה שסימנת כבר כאן.
+
+# pt: não reconheci este arquivo
+# tr: הקובץ הזה לא זוהה
+t-bdf5b9bc = הקובץ הזה לא זוהה
+
+# pt: o arquivo é grande demais
+# tr: הקובץ גדול מדי
+t-a69ec6bd = הקובץ גדול מדי
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: קובץ tokens.toml של חבילת הערכת הנושא לא נטען ({e}); משתמשים בברירת המחדל.

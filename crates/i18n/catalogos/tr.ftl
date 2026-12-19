@@ -3508,6 +3508,10 @@ t-5a237e65 = Koleksiyonu karıştırarak çal
 # tr: Sıradaki olarak çal
 t-02a263b4 = Sıradaki olarak çal
 
+# pt: Trazer do Spotify
+# tr: Spotify'dan içe aktar
+t-5b24e19a = Spotify'dan içe aktar
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Vikipedi ve Wikimedia Commons
 t-25b0411e = Vikipedi ve Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEME
 # tr: Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 t-dd0422d1 = Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Beğendiğin şarkıları ve çalma listelerini getir. Bunu daha sonra Ana sayfa'dan da yapabilirsin.
+t-bd9cc171 = Beğendiğin şarkıları ve çalma listelerini getir. Bunu daha sonra Ana sayfa'dan da yapabilirsin.
+
 # pt: Um pedido
 # tr: Bir istek
 t-58ed8214 = Bir istek
@@ -5408,6 +5416,10 @@ t-58ed8214 = Bir istek
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Koleksiyonunuz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir ve hiçbir şey müzikle dikkat çekmek için yarışmaz. İki hızlı adım.
 t-156c40e0 = Koleksiyonunuz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir ve hiçbir şey müzikle dikkat çekmek için yarışmaz. İki hızlı adım.
+
+# pt: Vem do Spotify?
+# tr: Spotify'dan mı geliyorsun?
+t-0c1955d7 = Spotify'dan mı geliyorsun?
 
 # pt: pula as boas-vindas
 # tr: karşılamayı atlar
@@ -5920,10 +5932,6 @@ t-4bec38e2 = %80 kesinliğin altında onayınızı bekler
 # pt: Abre minimizado ao entrar no Windows
 # tr: Windows'a girişte simge durumunda açılır
 t-592b2dd0 = Windows'a girişte simge durumunda açılır
-
-# pt: Abrir
-# tr: Aç
-t-5a216c13 = Aç
 
 # pt: Abrir a pasta de temas
 # tr: Temalar klasörünü aç
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $a0 } kişiden { $online } tanesi çevrimiçi
 # tr: {salas} · {conversas} · {amigos} arkadaştan {online} tanesi çevrimiçi
 t-9837bebc = { $salas } · { $conversas } · { $amigos } arkadaştan { $online } tanesi çevrimiçi
 
+# pt: A Esteira achou mais de uma versão
+# tr: İşlem hattı birden fazla sürüm buldu
+t-9f4bea12 = İşlem hattı birden fazla sürüm buldu
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: İşlem hattı kapalı: müziği indiren odur
+t-d360aa58 = İşlem hattı kapalı: müziği indiren odur
+
+# pt: Abra o Exportify no navegador
+# tr: Exportify'ı tarayıcında aç
+t-2b076fd0 = Exportify'ı tarayıcında aç
+
+# pt: Abrindo o arquivo
+# tr: Dosya açılıyor
+t-be0da118 = Dosya açılıyor
+
+# pt: Abrir a Esteira
+# tr: İşlem hattını aç
+t-fbaeac3b = İşlem hattını aç
+
+# pt: Abrir o Exportify
+# tr: Exportify'ı aç
+t-11eb0716 = Exportify'ı aç
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Şarkılar geldikçe çalma listeleri kendiliğinden tamamlanır.
+t-2d9bcef8 = Şarkılar geldikçe çalma listeleri kendiliğinden tamamlanır.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Parça parça indiriliyor, önce beğendiğin şarkılar
+t-34420d85 = Parça parça indiriliyor, önce beğendiğin şarkılar
+
+# pt: Baixando as últimas
+# tr: Son şarkılar indiriliyor
+t-bf19d938 = Son şarkılar indiriliyor
+
+# pt: Baixar o que falta
+# tr: Eksikleri indir
+t-ebfdbc1a = Eksikleri indir
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: “{a0}” seçeneğine tıkla, Spotify ile giriş yap, sonra “{a1}” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
+t-21fd3c9b = “{ $a0 }” seçeneğine tıkla, Spotify ile giriş yap, sonra “{ $a1 }” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Koleksiyonunla karşılaştırılıyor: {a1} parçadan {a0} tanesi
+t-2f27e5d6 = Koleksiyonunla karşılaştırılıyor: { $a1 } parçadan { $a0 } tanesi
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Neler geleceğini kontrol et. Sen onaylamadan hiçbir şey değişmez.
+t-9635092c = Neler geleceğini kontrol et. Sen onaylamadan hiçbir şey değişmez.
+
+# pt: Deixar de fora
+# tr: Dışarıda bırak
+t-66306b23 = Dışarıda bırak
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify indirmeleri duraklatıldı
+t-e1f37e67 = Spotify indirmeleri duraklatıldı
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Spotify'dan geldiği olarak işaretlenir ve Last.fm'e gönderilmez
+t-9cbe307f = Spotify'dan geldiği olarak işaretlenir ve Last.fm'e gönderilmez
+
+# pt: Escolher arquivo
+# tr: Dosya seç
+t-f4bb09b3 = Dosya seç
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Soulseek bağlantısı bekleniyor
+t-23e2d11a = Soulseek bağlantısı bekleniyor
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Seçimin bekleniyor: {a0}
+t-b719bcf6 = Seçimin bekleniyor: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: İndirilenler klasöründeki dosya bekleniyor…
+t-909ea399 = İndirilenler klasöründeki dosya bekleniyor…
+
+# pt: Esperando {a0} do Spotify
+# tr: Spotify'dan {a0} bekleniyor
+t-07acb5d4 = Spotify'dan { $a0 } bekleniyor
+
+# pt: Exporte tudo
+# tr: Tümünü dışa aktar
+t-d568f618 = Tümünü dışa aktar
+
+# pt: Falta
+# tr: Eksik
+t-9364068b = Eksik
+
+# pt: Faltam cerca de {a0} dias
+# tr: Yaklaşık {a0} gün kaldı
+t-7e1ecc45 = Yaklaşık { $a0 } gün kaldı
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Dosya zaten var mı? Buraya bırak
+t-e8e50cbd = Dosya zaten var mı? Buraya bırak
+
+# pt: Lendo o que veio do Spotify
+# tr: Spotify'dan gelenler okunuyor
+t-7346d141 = Spotify'dan gelenler okunuyor
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Yaklaşık {a0} gün sürer. İstediğin zaman duraklatabilirsin.
+t-620ad507 = Yaklaşık { $a0 } gün sürer. İstediğin zaman duraklatabilirsin.
+
+# pt: Ligar a Esteira
+# tr: İşlem hattını etkinleştir
+t-da75ad7c = İşlem hattını etkinleştir
+
+# pt: Marque pelo menos uma linha
+# tr: En az bir satırı işaretle
+t-3d4cdba9 = En az bir satırı işaretle
+
+# pt: Músicas curtidas → Amei
+# tr: Beğenilen şarkılar → Beğendim
+t-0585d859 = Beğenilen şarkılar → Beğendim
+
+# pt: Músicas por dia
+# tr: Günlük şarkı
+t-00fd8919 = Günlük şarkı
+
+# pt: Nada agora
+# tr: Şimdilik yok
+t-9f4d74bb = Şimdilik yok
+
+# pt: Nada esperando para baixar
+# tr: İndirmeyi bekleyen yok
+t-a12cab6f = İndirmeyi bekleyen yok
+
+# pt: Nenhuma, baixar
+# tr: Hiçbiri, indir
+t-f7fef35c = Hiçbiri, indir
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Soulseek'te kullanıcılar gelip gider: başka bir zaman işe yarayabilir
+t-a7b781b5 = Soulseek'te kullanıcılar gelip gider: başka bir zaman işe yarayabilir
+
+# pt: Não achadas: {a0}
+# tr: Bulunamayanlar: {a0}
+t-b888b940 = Bulunamayanlar: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify çalma listesi adlarını küçük harfe çevirir. Sonra yeniden adlandırabilirsin.
+t-f7902a31 = Exportify çalma listesi adlarını küçük harfe çevirir. Sonra yeniden adlandırabilirsin.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: İndirme bitince dosya kendiliğinden tanınır.
+t-591b7aed = İndirme bitince dosya kendiliğinden tanınır.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Bugünkü limit doldu. Yarın kendiliğinden devam eder.
+t-9e9b6c04 = Bugünkü limit doldu. Yarın kendiliğinden devam eder.
+
+# pt: O que você já ouviu → Histórico
+# tr: Daha önce dinlediklerin → Geçmiş
+t-df66952f = Daha önce dinlediklerin → Geçmiş
+
+# pt: Para conferir
+# tr: Kontrol edilecek
+t-52283dd3 = Kontrol edilecek
+
+# pt: Para conferir: {a0}
+# tr: Kontrol edilecek: {a0}
+t-e98d648e = Kontrol edilecek: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Aynı görünüyorlar, ama emin olunamadı. Hangisi doğru?
+t-14f94599 = Aynı görünüyorlar, ama emin olunamadı. Hangisi doğru?
+
+# pt: Pedida
+# tr: İstendi
+t-f77a20f6 = İstendi
+
+# pt: Pedir ao Spotify
+# tr: Spotify'dan iste
+t-c7dc985d = Spotify'dan iste
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: İşlem hattı üzerinden, önce beğendiğin şarkılar
+t-cc67b7c5 = İşlem hattı üzerinden, önce beğendiğin şarkılar
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Disk alanı az: devam etmek için biraz yer aç
+t-05d50d0e = Disk alanı az: devam etmek için biraz yer aç
+
+# pt: Quer também o que você já ouviu?
+# tr: Daha önce dinlediklerini de ister misin?
+t-622cad71 = Daha önce dinlediklerini de ister misin?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Exportify'ın .zip ya da .csv dosyasıyla ve Spotify'ın kendi gönderdiği .zip dosyasıyla çalışır
+t-c0ffc7df = Exportify'ın .zip ya da .csv dosyasıyla ve Spotify'ın kendi gönderdiği .zip dosyasıyla çalışır
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Beğendiğin şarkılar, çalma listeleri ve kaydettiğin albümler buraya gelir. Zaten sahip olduğun şeyler hemen eklenir.
+t-7d5754cd = Beğendiğin şarkılar, çalma listeleri ve kaydettiğin albümler buraya gelir. Zaten sahip olduğun şeyler hemen eklenir.
+
+# pt: Só as curtidas
+# tr: Yalnızca beğenilenler
+t-8946065b = Yalnızca beğenilenler
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Beğendiğin şarkıları, çalma listelerini ve kaydettiğin albümleri birkaç dakikada getir.
+t-2fa65601 = Beğendiğin şarkıları, çalma listelerini ve kaydettiğin albümleri birkaç dakikada getir.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Yeniden getirmek yalnızca yeni olanı ekler. Burada değiştirdiklerin kalır.
+t-b80f158e = Yeniden getirmek yalnızca yeni olanı ekler. Burada değiştirdiklerin kalır.
+
+# pt: Trazer outro arquivo
+# tr: Başka dosya getir
+t-72cf11c3 = Başka dosya getir
+
+# pt: Trazer para o Audiophile
+# tr: Audiophile'a getir
+t-d876f02c = Audiophile'a getir
+
+# pt: Tudo cabe num dia só
+# tr: Hepsi tek günde sığar
+t-6b04beb9 = Hepsi tek günde sığar
+
+# pt: Ver as playlists
+# tr: Çalma listelerini gör
+t-4b67b3c9 = Çalma listelerini gör
+
+# pt: Voltar ao andamento
+# tr: İlerlemeye dön
+t-c2a4417a = İlerlemeye dön
+
+# pt: Volte para cá
+# tr: Buraya dön
+t-05d8efa8 = Buraya dön
+
+# pt: de {a0} já na coleção
+# tr: / {a0} zaten koleksiyonda
+t-e2f72c22 = / { $a0 } zaten koleksiyonda
+
+# pt: falta 1
+# tr: 1 eksik
+t-845c19e0 = 1 eksik
+
+# pt: faltam
+# tr: eksik
+t-7a22bdf2 = eksik
+
+# pt: faltam {a0}
+# tr: {a0} eksik
+t-373617d1 = { $a0 } eksik
+
+# pt: já na coleção
+# tr: zaten koleksiyonda
+t-33d98314 = zaten koleksiyonda
+
+# pt: para baixar
+# tr: indirilecek
+t-ed748ef6 = indirilecek
+
+# pt: para conferir
+# tr: kontrol edilecek
+t-034616b3 = kontrol edilecek
+
+# pt: você apagou esta playlist aqui
+# tr: bu çalma listesini burada sildin
+t-8969c934 = bu çalma listesini burada sildin
+
+# pt: {a0} baixando
+# tr: {a0} indiriliyor
+t-2e8d55e8 = { $a0 } indiriliyor
+
+# pt: {a0} livres no disco
+# tr: diskte {a0} boş
+t-c732a172 = diskte { $a0 } boş
+
+# pt: {a0} na coleção
+# tr: {a0} koleksiyonda
+t-d52cdf8d = { $a0 } koleksiyonda
+
+# pt: {a0} na fila
+# tr: {a0} sırada
+t-f036f603 = { $a0 } sırada
+
+# pt: {a0} na lista de desejos
+# tr: {a0} istek listesinde
+t-eb8dcd0a = { $a0 } istek listesinde
+
+# pt: {a0} para conferir
+# tr: {a0} kontrol edilecek
+t-c056d1a6 = { $a0 } kontrol edilecek
+
+# pt: {a0} pedidas hoje
+# tr: bugün {a0} istek
+t-e7c372fe = bugün { $a0 } istek
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Kaydedilen albümler → İstek listesi
+t-708378d4 = Kaydedilen albümler → İstek listesi
+
+# pt: É esta
+# tr: Bu
+t-9add98fc = Bu
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: İsteğe bağlı. Spotify'dan geçmişini iste: birkaç gün içinde e-postayla gelir, sen de .zip dosyasını buraya bırak.
+t-d82b3002 = İsteğe bağlı. Spotify'dan geçmişini iste: birkaç gün içinde e-postayla gelir, sen de .zip dosyasını buraya bırak.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Başka insanların yaptığı, açık kaynaklı ücretsiz bir site. Spotify'ın kendi sayfasından giriş yaparsın, Audiophile şifreni görmez.
+t-127df904 = Başka insanların yaptığı, açık kaynaklı ücretsiz bir site. Spotify'ın kendi sayfasından giriş yaparsın, Audiophile şifreni görmez.
+
 # pt: A fila está vazia
 # tr: Sıra boş
 t-dd7d8f01 = Sıra boş
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } odaya erişimini kaybetti
 # pt: atenção
 # tr: dikkat
 t-abed719c = dikkat
+
+# pt: Abrir
+# tr: Aç
+t-5a216c13 = Aç
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Spotify'dan getirilemedi: {e}
+t-762b1e47 = Spotify'dan getirilemedi: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Tamam: işaretlediğin şeyler zaten burada.
+t-0e1d78cf = Tamam: işaretlediğin şeyler zaten burada.
+
+# pt: não reconheci este arquivo
+# tr: bu dosya tanınmadı
+t-bdf5b9bc = bu dosya tanınmadı
+
+# pt: o arquivo é grande demais
+# tr: dosya çok büyük
+t-a69ec6bd = dosya çok büyük
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Tema paketinin tokens.toml dosyası yüklenemedi ({e}); varsayılan kullanılıyor.

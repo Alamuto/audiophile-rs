@@ -63,6 +63,7 @@ mod slsk_cfg;
 mod slsk_ui;
 mod social_ui;
 mod sons;
+mod spotify_ui;
 mod tokens;
 mod zoom;
 
@@ -274,6 +275,8 @@ fn main() {
                         me.estresse = Some(0);
                     }
                     me.feedback_iniciar(queda, cx);
+                    // o que chegou com o app fechado (ou numa revisão interrompida) completa as listas do Spotify
+                    me.motor.spotify_completar_atras();
                     window.focus(&me.foco, cx);
                     if let Some(q) = &filtro {
                         me.filtros.insert(me.tela, q.clone());

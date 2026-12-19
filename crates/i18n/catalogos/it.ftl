@@ -3508,6 +3508,10 @@ t-5a237e65 = Riproduci la raccolta in modo casuale
 # tr: Riproduci dopo
 t-02a263b4 = Riproduci dopo
 
+# pt: Trazer do Spotify
+# tr: Importa da Spotify
+t-5b24e19a = Importa da Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia e Wikimedia Commons
 t-25b0411e = Wikipedia e Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEME
 # tr: Tema e colore d'accento. Con un brano in riproduzione, il colore viene dalla copertina; questo vale quando la copertina non ha colore. Tutto si trova in Impostazioni → Aspetto.
 t-dd0422d1 = Tema e colore d'accento. Con un brano in riproduzione, il colore viene dalla copertina; questo vale quando la copertina non ha colore. Tutto si trova in Impostazioni → Aspetto.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Porta i brani che ti piacciono e le tue playlist. Puoi anche farlo più tardi, da Home.
+t-bd9cc171 = Porta i brani che ti piacciono e le tue playlist. Puoi anche farlo più tardi, da Home.
+
 # pt: Um pedido
 # tr: Una richiesta
 t-58ed8214 = Una richiesta
@@ -5408,6 +5416,10 @@ t-58ed8214 = Una richiesta
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Un player per la tua raccolta: il suono esce com'è nel file, le copertine danno il colore e nulla compete con la musica per l'attenzione. Sono due rapidi passaggi.
 t-156c40e0 = Un player per la tua raccolta: il suono esce com'è nel file, le copertine danno il colore e nulla compete con la musica per l'attenzione. Sono due rapidi passaggi.
+
+# pt: Vem do Spotify?
+# tr: Vieni da Spotify?
+t-0c1955d7 = Vieni da Spotify?
 
 # pt: pula as boas-vindas
 # tr: salta il benvenuto
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Sotto l'80% di certezza, aspetta la tua approvazione
 # pt: Abre minimizado ao entrar no Windows
 # tr: Si apre ridotto a icona quando accedi a Windows
 t-592b2dd0 = Si apre ridotto a icona quando accedi a Windows
-
-# pt: Abrir
-# tr: Apri
-t-5a216c13 = Apri
 
 # pt: Abrir a pasta de temas
 # tr: Apri la cartella dei temi
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } di { $a0 } connessi
 # tr: {salas} · {conversas} · {online} di {amigos} connessi
 t-9837bebc = { $salas } · { $conversas } · { $online } di { $amigos } connessi
 
+# pt: A Esteira achou mais de uma versão
+# tr: La Pipeline ha trovato più di una versione
+t-9f4bea12 = La Pipeline ha trovato più di una versione
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: La Pipeline è disattivata: è lei che scarica la musica
+t-d360aa58 = La Pipeline è disattivata: è lei che scarica la musica
+
+# pt: Abra o Exportify no navegador
+# tr: Apri Exportify nel browser
+t-2b076fd0 = Apri Exportify nel browser
+
+# pt: Abrindo o arquivo
+# tr: Apertura del file
+t-be0da118 = Apertura del file
+
+# pt: Abrir a Esteira
+# tr: Apri la Pipeline
+t-fbaeac3b = Apri la Pipeline
+
+# pt: Abrir o Exportify
+# tr: Apri Exportify
+t-11eb0716 = Apri Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Le playlist si completano da sole man mano che arrivano i brani.
+t-2d9bcef8 = Le playlist si completano da sole man mano che arrivano i brani.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Download graduale, prima i brani che ti piacciono
+t-34420d85 = Download graduale, prima i brani che ti piacciono
+
+# pt: Baixando as últimas
+# tr: Download degli ultimi
+t-bf19d938 = Download degli ultimi
+
+# pt: Baixar o que falta
+# tr: Scarica quelli mancanti
+t-ebfdbc1a = Scarica quelli mancanti
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Clicca su “{a0}”, accedi con Spotify e poi clicca su “{a1}”. Con molte playlist può volerci qualche minuto.
+t-21fd3c9b = Clicca su “{ $a0 }”, accedi con Spotify e poi clicca su “{ $a1 }”. Con molte playlist può volerci qualche minuto.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Confronto con la tua raccolta: {a0} di {a1} brani
+t-2f27e5d6 = Confronto con la tua raccolta: { $a0 } di { $a1 } brani
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Controlla cosa sta arrivando. Non cambia nulla prima che tu confermi.
+t-9635092c = Controlla cosa sta arrivando. Non cambia nulla prima che tu confermi.
+
+# pt: Deixar de fora
+# tr: Escludi
+t-66306b23 = Escludi
+
+# pt: Downloads do Spotify em pausa
+# tr: Download da Spotify in pausa
+t-e1f37e67 = Download da Spotify in pausa
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Segnato come proveniente da Spotify e non inviato a Last.fm
+t-9cbe307f = Segnato come proveniente da Spotify e non inviato a Last.fm
+
+# pt: Escolher arquivo
+# tr: Scegli file
+t-f4bb09b3 = Scegli file
+
+# pt: Esperando a conexão com o Soulseek
+# tr: In attesa della connessione a Soulseek
+t-23e2d11a = In attesa della connessione a Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: In attesa della tua scelta: {a0}
+t-b719bcf6 = In attesa della tua scelta: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: In attesa del file nella cartella Download…
+t-909ea399 = In attesa del file nella cartella Download…
+
+# pt: Esperando {a0} do Spotify
+# tr: In attesa di {a0} da Spotify
+t-07acb5d4 = In attesa di { $a0 } da Spotify
+
+# pt: Exporte tudo
+# tr: Esporta tutto
+t-d568f618 = Esporta tutto
+
+# pt: Falta
+# tr: Mancante
+t-9364068b = Mancante
+
+# pt: Faltam cerca de {a0} dias
+# tr: Mancano circa {a0} giorni
+t-7e1ecc45 = Mancano circa { $a0 } giorni
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Hai già il file? Trascinalo qui
+t-e8e50cbd = Hai già il file? Trascinalo qui
+
+# pt: Lendo o que veio do Spotify
+# tr: Lettura di quanto è arrivato da Spotify
+t-7346d141 = Lettura di quanto è arrivato da Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Ci vogliono circa {a0} giorni. Puoi mettere in pausa quando vuoi.
+t-620ad507 = Ci vogliono circa { $a0 } giorni. Puoi mettere in pausa quando vuoi.
+
+# pt: Ligar a Esteira
+# tr: Attiva la Pipeline
+t-da75ad7c = Attiva la Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Seleziona almeno una riga
+t-3d4cdba9 = Seleziona almeno una riga
+
+# pt: Músicas curtidas → Amei
+# tr: Brani che ti piacciono → Preferito
+t-0585d859 = Brani che ti piacciono → Preferito
+
+# pt: Músicas por dia
+# tr: Brani al giorno
+t-00fd8919 = Brani al giorno
+
+# pt: Nada agora
+# tr: Niente per ora
+t-9f4d74bb = Niente per ora
+
+# pt: Nada esperando para baixar
+# tr: Niente in attesa di download
+t-a12cab6f = Niente in attesa di download
+
+# pt: Nenhuma, baixar
+# tr: Nessuno, scaricalo
+t-f7fef35c = Nessuno, scaricalo
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Su Soulseek le persone vanno e vengono: un'altra volta potrebbe funzionare
+t-a7b781b5 = Su Soulseek le persone vanno e vengono: un'altra volta potrebbe funzionare
+
+# pt: Não achadas: {a0}
+# tr: Non trovati: {a0}
+t-b888b940 = Non trovati: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify scrive i nomi delle playlist in minuscolo. Puoi rinominarle dopo.
+t-f7902a31 = Exportify scrive i nomi delle playlist in minuscolo. Puoi rinominarle dopo.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Il file viene riconosciuto da solo appena finisce il download.
+t-591b7aed = Il file viene riconosciuto da solo appena finisce il download.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Il limite di oggi è esaurito. Continua da solo domani.
+t-9e9b6c04 = Il limite di oggi è esaurito. Continua da solo domani.
+
+# pt: O que você já ouviu → Histórico
+# tr: Quello che hai già ascoltato → Cronologia
+t-df66952f = Quello che hai già ascoltato → Cronologia
+
+# pt: Para conferir
+# tr: Da controllare
+t-52283dd3 = Da controllare
+
+# pt: Para conferir: {a0}
+# tr: Da controllare: {a0}
+t-e98d648e = Da controllare: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Sembrano uguali, ma non è stato possibile esserne sicuri. Qual è quello giusto?
+t-14f94599 = Sembrano uguali, ma non è stato possibile esserne sicuri. Qual è quello giusto?
+
+# pt: Pedida
+# tr: Richiesto
+t-f77a20f6 = Richiesto
+
+# pt: Pedir ao Spotify
+# tr: Chiedi a Spotify
+t-c7dc985d = Chiedi a Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Tramite la Pipeline, prima i brani che ti piacciono
+t-cc67b7c5 = Tramite la Pipeline, prima i brani che ti piacciono
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Poco spazio su disco: libera un po' di spazio per continuare
+t-05d50d0e = Poco spazio su disco: libera un po' di spazio per continuare
+
+# pt: Quer também o que você já ouviu?
+# tr: Vuoi anche quello che hai già ascoltato?
+t-622cad71 = Vuoi anche quello che hai già ascoltato?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Funziona con il .zip o un .csv di Exportify, e con il .zip che invia Spotify stesso
+t-c0ffc7df = Funziona con il .zip o un .csv di Exportify, e con il .zip che invia Spotify stesso
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: I brani che ti piacciono, le playlist e gli album salvati arrivano qui. Quello che hai già entra subito.
+t-7d5754cd = I brani che ti piacciono, le playlist e gli album salvati arrivano qui. Quello che hai già entra subito.
+
+# pt: Só as curtidas
+# tr: Solo i preferiti
+t-8946065b = Solo i preferiti
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Porta i brani che ti piacciono, le playlist e gli album salvati in pochi minuti.
+t-2fa65601 = Porta i brani che ti piacciono, le playlist e gli album salvati in pochi minuti.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Importare di nuovo aggiunge solo le novità. Quello che hai cambiato qui resta.
+t-b80f158e = Importare di nuovo aggiunge solo le novità. Quello che hai cambiato qui resta.
+
+# pt: Trazer outro arquivo
+# tr: Importa un altro file
+t-72cf11c3 = Importa un altro file
+
+# pt: Trazer para o Audiophile
+# tr: Porta in Audiophile
+t-d876f02c = Porta in Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Tutto entra in un giorno solo
+t-6b04beb9 = Tutto entra in un giorno solo
+
+# pt: Ver as playlists
+# tr: Vedi le playlist
+t-4b67b3c9 = Vedi le playlist
+
+# pt: Voltar ao andamento
+# tr: Torna all'avanzamento
+t-c2a4417a = Torna all'avanzamento
+
+# pt: Volte para cá
+# tr: Torna qui
+t-05d8efa8 = Torna qui
+
+# pt: de {a0} já na coleção
+# tr: di {a0} già in raccolta
+t-e2f72c22 = di { $a0 } già in raccolta
+
+# pt: falta 1
+# tr: 1 mancante
+t-845c19e0 = 1 mancante
+
+# pt: faltam
+# tr: mancanti
+t-7a22bdf2 = mancanti
+
+# pt: faltam {a0}
+# tr: {a0} mancanti
+t-373617d1 = { $a0 } mancanti
+
+# pt: já na coleção
+# tr: già in raccolta
+t-33d98314 = già in raccolta
+
+# pt: para baixar
+# tr: da scaricare
+t-ed748ef6 = da scaricare
+
+# pt: para conferir
+# tr: da controllare
+t-034616b3 = da controllare
+
+# pt: você apagou esta playlist aqui
+# tr: hai eliminato questa playlist qui
+t-8969c934 = hai eliminato questa playlist qui
+
+# pt: {a0} baixando
+# tr: {a0} in download
+t-2e8d55e8 = { $a0 } in download
+
+# pt: {a0} livres no disco
+# tr: {a0} liberi sul disco
+t-c732a172 = { $a0 } liberi sul disco
+
+# pt: {a0} na coleção
+# tr: {a0} in raccolta
+t-d52cdf8d = { $a0 } in raccolta
+
+# pt: {a0} na fila
+# tr: {a0} in coda
+t-f036f603 = { $a0 } in coda
+
+# pt: {a0} na lista de desejos
+# tr: {a0} nella lista dei desideri
+t-eb8dcd0a = { $a0 } nella lista dei desideri
+
+# pt: {a0} para conferir
+# tr: {a0} da controllare
+t-c056d1a6 = { $a0 } da controllare
+
+# pt: {a0} pedidas hoje
+# tr: {a0} richiesti oggi
+t-e7c372fe = { $a0 } richiesti oggi
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Album salvati → Lista dei desideri
+t-708378d4 = Album salvati → Lista dei desideri
+
+# pt: É esta
+# tr: È questo
+t-9add98fc = È questo
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: È facoltativo. Chiedi la cronologia a Spotify: arriva via email in alcuni giorni, e trascina qui il .zip.
+t-d82b3002 = È facoltativo. Chiedi la cronologia a Spotify: arriva via email in alcuni giorni, e trascina qui il .zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Un sito gratuito e open source fatto da altre persone. Accedi nella pagina di Spotify stesso, e Audiophile non vede la tua password.
+t-127df904 = Un sito gratuito e open source fatto da altre persone. Accedi nella pagina di Spotify stesso, e Audiophile non vede la tua password.
+
 # pt: A fila está vazia
 # tr: La coda è vuota
 t-dd7d8f01 = La coda è vuota
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } ha perso l'accesso alla stanza
 # pt: atenção
 # tr: attenzione
 t-abed719c = attenzione
+
+# pt: Abrir
+# tr: Apri
+t-5a216c13 = Apri
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Non sono riuscito a importare da Spotify: {e}
+t-762b1e47 = Non sono riuscito a importare da Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Fatto: quello che hai segnato è già qui.
+t-0e1d78cf = Fatto: quello che hai segnato è già qui.
+
+# pt: não reconheci este arquivo
+# tr: file non riconosciuto
+t-bdf5b9bc = file non riconosciuto
+
+# pt: o arquivo é grande demais
+# tr: il file è troppo grande
+t-a69ec6bd = il file è troppo grande
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Il tokens.toml del pacchetto del tema non è stato caricato ({e}); uso quello predefinito.

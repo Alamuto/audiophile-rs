@@ -3508,6 +3508,10 @@ t-5a237e65 = Phát ngẫu nhiên bộ sưu tập
 # tr: Phát tiếp theo
 t-02a263b4 = Phát tiếp theo
 
+# pt: Trazer do Spotify
+# tr: Nhập từ Spotify
+t-5b24e19a = Nhập từ Spotify
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia và Wikimedia Commons
 t-25b0411e = Wikipedia và Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = GIAO DIỆN
 # tr: Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
 t-dd0422d1 = Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Nhập bài hát yêu thích và playlist. Bạn cũng có thể làm việc này sau, ở Trang chủ.
+t-bd9cc171 = Nhập bài hát yêu thích và playlist. Bạn cũng có thể làm việc này sau, ở Trang chủ.
+
 # pt: Um pedido
 # tr: Một yêu cầu
 t-58ed8214 = Một yêu cầu
@@ -5408,6 +5416,10 @@ t-58ed8214 = Một yêu cầu
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Một trình phát cho bộ sưu tập của bạn: âm thanh phát ra đúng như trong tệp, ảnh bìa tạo nên màu sắc và không gì tranh sự chú ý với âm nhạc. Chỉ hai bước nhanh.
 t-156c40e0 = Một trình phát cho bộ sưu tập của bạn: âm thanh phát ra đúng như trong tệp, ảnh bìa tạo nên màu sắc và không gì tranh sự chú ý với âm nhạc. Chỉ hai bước nhanh.
+
+# pt: Vem do Spotify?
+# tr: Đến từ Spotify?
+t-0c1955d7 = Đến từ Spotify?
 
 # pt: pula as boas-vindas
 # tr: bỏ qua phần chào mừng
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Dưới 80% độ chắc chắn, chờ bạn duyệt
 # pt: Abre minimizado ao entrar no Windows
 # tr: Mở ở trạng thái thu nhỏ khi bạn đăng nhập Windows
 t-592b2dd0 = Mở ở trạng thái thu nhỏ khi bạn đăng nhập Windows
-
-# pt: Abrir
-# tr: Mở
-t-5a216c13 = Mở
 
 # pt: Abrir a pasta de temas
 # tr: Mở thư mục giao diện
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online }/{ $a0 } đang trực tuyến
 # tr: {salas} · {conversas} · {online}/{amigos} bạn bè đang trực tuyến
 t-9837bebc = { $salas } · { $conversas } · { $online }/{ $amigos } bạn bè đang trực tuyến
 
+# pt: A Esteira achou mais de uma versão
+# tr: Pipeline tìm thấy nhiều hơn một phiên bản
+t-9f4bea12 = Pipeline tìm thấy nhiều hơn một phiên bản
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Pipeline đang tắt: chính nó là thứ tải nhạc xuống
+t-d360aa58 = Pipeline đang tắt: chính nó là thứ tải nhạc xuống
+
+# pt: Abra o Exportify no navegador
+# tr: Mở Exportify trên trình duyệt
+t-2b076fd0 = Mở Exportify trên trình duyệt
+
+# pt: Abrindo o arquivo
+# tr: Đang mở tệp
+t-be0da118 = Đang mở tệp
+
+# pt: Abrir a Esteira
+# tr: Mở Pipeline
+t-fbaeac3b = Mở Pipeline
+
+# pt: Abrir o Exportify
+# tr: Mở Exportify
+t-11eb0716 = Mở Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Playlist tự hoàn thiện khi các bài hát về tới.
+t-2d9bcef8 = Playlist tự hoàn thiện khi các bài hát về tới.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Đang tải từng chút một, bài hát yêu thích trước
+t-34420d85 = Đang tải từng chút một, bài hát yêu thích trước
+
+# pt: Baixando as últimas
+# tr: Đang tải những bài cuối
+t-bf19d938 = Đang tải những bài cuối
+
+# pt: Baixar o que falta
+# tr: Tải phần còn thiếu
+t-ebfdbc1a = Tải phần còn thiếu
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Nhấn “{a0}”, đăng nhập Spotify rồi nhấn “{a1}”. Với nhiều playlist, có thể mất vài phút.
+t-21fd3c9b = Nhấn “{ $a0 }”, đăng nhập Spotify rồi nhấn “{ $a1 }”. Với nhiều playlist, có thể mất vài phút.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: So với bộ sưu tập: {a0} trên {a1} bài
+t-2f27e5d6 = So với bộ sưu tập: { $a0 } trên { $a1 } bài
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Xem những gì sắp về. Không có gì thay đổi cho tới khi bạn xác nhận.
+t-9635092c = Xem những gì sắp về. Không có gì thay đổi cho tới khi bạn xác nhận.
+
+# pt: Deixar de fora
+# tr: Bỏ qua
+t-66306b23 = Bỏ qua
+
+# pt: Downloads do Spotify em pausa
+# tr: Đã tạm dừng tải từ Spotify
+t-e1f37e67 = Đã tạm dừng tải từ Spotify
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
+t-9cbe307f = Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
+
+# pt: Escolher arquivo
+# tr: Chọn tệp
+t-f4bb09b3 = Chọn tệp
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Đang chờ kết nối Soulseek
+t-23e2d11a = Đang chờ kết nối Soulseek
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Đang chờ lựa chọn của bạn: {a0}
+t-b719bcf6 = Đang chờ lựa chọn của bạn: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Đang chờ tệp trong thư mục Tải xuống…
+t-909ea399 = Đang chờ tệp trong thư mục Tải xuống…
+
+# pt: Esperando {a0} do Spotify
+# tr: Đang chờ {a0} từ Spotify
+t-07acb5d4 = Đang chờ { $a0 } từ Spotify
+
+# pt: Exporte tudo
+# tr: Xuất tất cả
+t-d568f618 = Xuất tất cả
+
+# pt: Falta
+# tr: Thiếu
+t-9364068b = Thiếu
+
+# pt: Faltam cerca de {a0} dias
+# tr: Còn khoảng {a0} ngày
+t-7e1ecc45 = Còn khoảng { $a0 } ngày
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Đã có tệp? Thả vào đây
+t-e8e50cbd = Đã có tệp? Thả vào đây
+
+# pt: Lendo o que veio do Spotify
+# tr: Đang đọc những gì đến từ Spotify
+t-7346d141 = Đang đọc những gì đến từ Spotify
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Mất khoảng {a0} ngày. Bạn có thể tạm dừng bất cứ lúc nào.
+t-620ad507 = Mất khoảng { $a0 } ngày. Bạn có thể tạm dừng bất cứ lúc nào.
+
+# pt: Ligar a Esteira
+# tr: Bật Pipeline
+t-da75ad7c = Bật Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Đánh dấu ít nhất một dòng
+t-3d4cdba9 = Đánh dấu ít nhất một dòng
+
+# pt: Músicas curtidas → Amei
+# tr: Bài hát yêu thích → Yêu thích
+t-0585d859 = Bài hát yêu thích → Yêu thích
+
+# pt: Músicas por dia
+# tr: Bài hát mỗi ngày
+t-00fd8919 = Bài hát mỗi ngày
+
+# pt: Nada agora
+# tr: Hiện chưa có gì
+t-9f4d74bb = Hiện chưa có gì
+
+# pt: Nada esperando para baixar
+# tr: Không có gì đang chờ tải
+t-a12cab6f = Không có gì đang chờ tải
+
+# pt: Nenhuma, baixar
+# tr: Không, hãy tải
+t-f7fef35c = Không, hãy tải
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Người dùng Soulseek ra vào liên tục: lần khác có thể được
+t-a7b781b5 = Người dùng Soulseek ra vào liên tục: lần khác có thể được
+
+# pt: Não achadas: {a0}
+# tr: Không tìm thấy: {a0}
+t-b888b940 = Không tìm thấy: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
+t-f7902a31 = Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Tệp được nhận diện tự động ngay khi tải xong.
+t-591b7aed = Tệp được nhận diện tự động ngay khi tải xong.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
+t-9e9b6c04 = Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
+
+# pt: O que você já ouviu → Histórico
+# tr: Những gì đã nghe → Lịch sử
+t-df66952f = Những gì đã nghe → Lịch sử
+
+# pt: Para conferir
+# tr: Cần kiểm tra
+t-52283dd3 = Cần kiểm tra
+
+# pt: Para conferir: {a0}
+# tr: Cần kiểm tra: {a0}
+t-e98d648e = Cần kiểm tra: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Trông giống nhau nhưng không thể chắc chắn. Cái nào đúng?
+t-14f94599 = Trông giống nhau nhưng không thể chắc chắn. Cái nào đúng?
+
+# pt: Pedida
+# tr: Đã yêu cầu
+t-f77a20f6 = Đã yêu cầu
+
+# pt: Pedir ao Spotify
+# tr: Yêu cầu Spotify
+t-c7dc985d = Yêu cầu Spotify
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Qua Pipeline, bài hát yêu thích trước
+t-cc67b7c5 = Qua Pipeline, bài hát yêu thích trước
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Ít dung lượng đĩa: giải phóng bớt để tiếp tục
+t-05d50d0e = Ít dung lượng đĩa: giải phóng bớt để tiếp tục
+
+# pt: Quer também o que você já ouviu?
+# tr: Muốn cả những gì đã nghe không?
+t-622cad71 = Muốn cả những gì đã nghe không?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Dùng được với .zip hoặc .csv của Exportify, và .zip do chính Spotify gửi
+t-c0ffc7df = Dùng được với .zip hoặc .csv của Exportify, và .zip do chính Spotify gửi
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
+t-7d5754cd = Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
+
+# pt: Só as curtidas
+# tr: Chỉ bài hát yêu thích
+t-8946065b = Chỉ bài hát yêu thích
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Nhập bài hát yêu thích, playlist và album đã lưu trong vài phút.
+t-2fa65601 = Nhập bài hát yêu thích, playlist và album đã lưu trong vài phút.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Nhập lại chỉ thêm những gì mới. Những thay đổi bạn làm ở đây vẫn được giữ.
+t-b80f158e = Nhập lại chỉ thêm những gì mới. Những thay đổi bạn làm ở đây vẫn được giữ.
+
+# pt: Trazer outro arquivo
+# tr: Nhập tệp khác
+t-72cf11c3 = Nhập tệp khác
+
+# pt: Trazer para o Audiophile
+# tr: Đưa vào Audiophile
+t-d876f02c = Đưa vào Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Mọi thứ gọn trong một ngày
+t-6b04beb9 = Mọi thứ gọn trong một ngày
+
+# pt: Ver as playlists
+# tr: Xem playlist
+t-4b67b3c9 = Xem playlist
+
+# pt: Voltar ao andamento
+# tr: Quay lại tiến trình
+t-c2a4417a = Quay lại tiến trình
+
+# pt: Volte para cá
+# tr: Quay lại đây
+t-05d8efa8 = Quay lại đây
+
+# pt: de {a0} já na coleção
+# tr: trên {a0} đã có trong bộ sưu tập
+t-e2f72c22 = trên { $a0 } đã có trong bộ sưu tập
+
+# pt: falta 1
+# tr: thiếu 1
+t-845c19e0 = thiếu 1
+
+# pt: faltam
+# tr: thiếu
+t-7a22bdf2 = thiếu
+
+# pt: faltam {a0}
+# tr: thiếu {a0}
+t-373617d1 = thiếu { $a0 }
+
+# pt: já na coleção
+# tr: đã có trong bộ sưu tập
+t-33d98314 = đã có trong bộ sưu tập
+
+# pt: para baixar
+# tr: để tải
+t-ed748ef6 = để tải
+
+# pt: para conferir
+# tr: để kiểm tra
+t-034616b3 = để kiểm tra
+
+# pt: você apagou esta playlist aqui
+# tr: bạn đã xóa playlist này ở đây
+t-8969c934 = bạn đã xóa playlist này ở đây
+
+# pt: {a0} baixando
+# tr: {a0} đang tải
+t-2e8d55e8 = { $a0 } đang tải
+
+# pt: {a0} livres no disco
+# tr: {a0} trống trên đĩa
+t-c732a172 = { $a0 } trống trên đĩa
+
+# pt: {a0} na coleção
+# tr: {a0} trong bộ sưu tập
+t-d52cdf8d = { $a0 } trong bộ sưu tập
+
+# pt: {a0} na fila
+# tr: {a0} trong danh sách chờ
+t-f036f603 = { $a0 } trong danh sách chờ
+
+# pt: {a0} na lista de desejos
+# tr: {a0} trong danh sách mong muốn
+t-eb8dcd0a = { $a0 } trong danh sách mong muốn
+
+# pt: {a0} para conferir
+# tr: {a0} để kiểm tra
+t-c056d1a6 = { $a0 } để kiểm tra
+
+# pt: {a0} pedidas hoje
+# tr: {a0} được yêu cầu hôm nay
+t-e7c372fe = { $a0 } được yêu cầu hôm nay
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Album đã lưu → Danh sách mong muốn
+t-708378d4 = Album đã lưu → Danh sách mong muốn
+
+# pt: É esta
+# tr: Là bài này
+t-9add98fc = Là bài này
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Không bắt buộc. Yêu cầu Spotify gửi lịch sử: vài ngày nữa sẽ có qua email, rồi thả tệp .zip vào đây.
+t-d82b3002 = Không bắt buộc. Yêu cầu Spotify gửi lịch sử: vài ngày nữa sẽ có qua email, rồi thả tệp .zip vào đây.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Trang miễn phí, mã nguồn mở do người khác làm. Bạn đăng nhập ngay trên trang của Spotify, và Audiophile không thấy mật khẩu của bạn.
+t-127df904 = Trang miễn phí, mã nguồn mở do người khác làm. Bạn đăng nhập ngay trên trang của Spotify, và Audiophile không thấy mật khẩu của bạn.
+
 # pt: A fila está vazia
 # tr: Danh sách chờ trống
 t-dd7d8f01 = Danh sách chờ trống
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } đã mất quyền truy cập phòng
 # pt: atenção
 # tr: chú ý
 t-abed719c = chú ý
+
+# pt: Abrir
+# tr: Mở
+t-5a216c13 = Mở
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Không thể đưa từ Spotify: {e}
+t-762b1e47 = Không thể đưa từ Spotify: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Xong: những gì bạn đã chọn đã có ở đây.
+t-0e1d78cf = Xong: những gì bạn đã chọn đã có ở đây.
+
+# pt: não reconheci este arquivo
+# tr: không nhận diện được tệp này
+t-bdf5b9bc = không nhận diện được tệp này
+
+# pt: o arquivo é grande demais
+# tr: tệp quá lớn
+t-a69ec6bd = tệp quá lớn
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Không tải được tokens.toml của gói giao diện ({e}); dùng mặc định.

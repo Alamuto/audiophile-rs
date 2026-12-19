@@ -228,6 +228,7 @@ impl Casca {
                 self.aparelhos.sujo = true;
                 self.aparelhos_recarregar(cx);
             }
+            Event::SpotifyChanged { library } => self.spotify_mudou(library, cx),
             Event::RemoteCommand { device, command } => {
                 let c = match command {
                     Command::Play => Some(ComandoSistema::Tocar),

@@ -3508,6 +3508,10 @@ t-5a237e65 = Sviraj zbirku nasumično
 # tr: Sviraj sljedeće
 t-02a263b4 = Sviraj sljedeće
 
+# pt: Trazer do Spotify
+# tr: Uvezi iz Spotifyja
+t-5b24e19a = Uvezi iz Spotifyja
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedija i Wikimedia Commons
 t-25b0411e = Wikipedija i Wikimedia Commons
@@ -5401,6 +5405,10 @@ t-b2226d04 = THEME
 # tr: Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
 t-dd0422d1 = Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
 
+# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
+# tr: Uvezi svoje omiljene pjesme i playliste. Možeš to kasnije učiniti i s Početne.
+t-bd9cc171 = Uvezi svoje omiljene pjesme i playliste. Možeš to kasnije učiniti i s Početne.
+
 # pt: Um pedido
 # tr: Zahtjev
 t-58ed8214 = Zahtjev
@@ -5408,6 +5416,10 @@ t-58ed8214 = Zahtjev
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Player za vašu zbirku: zvuk izlazi onakav kakav je u datoteci, omoti daju boju i ništa ne odvlači pažnju od glazbe. Dva brza koraka.
 t-156c40e0 = Player za vašu zbirku: zvuk izlazi onakav kakav je u datoteci, omoti daju boju i ništa ne odvlači pažnju od glazbe. Dva brza koraka.
+
+# pt: Vem do Spotify?
+# tr: Dolaziš iz Spotifyja?
+t-0c1955d7 = Dolaziš iz Spotifyja?
 
 # pt: pula as boas-vindas
 # tr: preskače dobrodošlicu
@@ -5920,10 +5932,6 @@ t-4bec38e2 = Ispod 80% sigurnosti čeka vaše odobrenje
 # pt: Abre minimizado ao entrar no Windows
 # tr: Otvara se minimiziran pri prijavi u Windows
 t-592b2dd0 = Otvara se minimiziran pri prijavi u Windows
-
-# pt: Abrir
-# tr: Otvori
-t-5a216c13 = Otvori
 
 # pt: Abrir a pasta de temas
 # tr: Otvori mapu tema
@@ -10609,6 +10617,318 @@ t-35f2f839 = { $online } od { $a0 } povezano
 # tr: {salas} · {conversas} · {online} od {amigos} povezano
 t-9837bebc = { $salas } · { $conversas } · { $online } od { $amigos } povezano
 
+# pt: A Esteira achou mais de uma versão
+# tr: Pipeline je pronašao više od jedne verzije
+t-9f4bea12 = Pipeline je pronašao više od jedne verzije
+
+# pt: A Esteira está desligada: é ela que baixa as músicas
+# tr: Pipeline je isključen: on preuzima glazbu
+t-d360aa58 = Pipeline je isključen: on preuzima glazbu
+
+# pt: Abra o Exportify no navegador
+# tr: Otvori Exportify u pregledniku
+t-2b076fd0 = Otvori Exportify u pregledniku
+
+# pt: Abrindo o arquivo
+# tr: Otvaranje datoteke
+t-be0da118 = Otvaranje datoteke
+
+# pt: Abrir a Esteira
+# tr: Otvori Pipeline
+t-fbaeac3b = Otvori Pipeline
+
+# pt: Abrir o Exportify
+# tr: Otvori Exportify
+t-11eb0716 = Otvori Exportify
+
+# pt: As playlists se completam sozinhas conforme as músicas chegam.
+# tr: Playliste se same popunjavaju kako pjesme stižu.
+t-2d9bcef8 = Playliste se same popunjavaju kako pjesme stižu.
+
+# pt: Baixando aos poucos, as curtidas primeiro
+# tr: Preuzima se postupno, prvo omiljene pjesme
+t-34420d85 = Preuzima se postupno, prvo omiljene pjesme
+
+# pt: Baixando as últimas
+# tr: Preuzimaju se zadnje
+t-bf19d938 = Preuzimaju se zadnje
+
+# pt: Baixar o que falta
+# tr: Preuzmi što nedostaje
+t-ebfdbc1a = Preuzmi što nedostaje
+
+# pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
+# tr: Klikni na „{a0}”, prijavi se u Spotify, pa klikni na „{a1}”. S mnogo playlista to može potrajati nekoliko minuta.
+t-21fd3c9b = Klikni na „{ $a0 }”, prijavi se u Spotify, pa klikni na „{ $a1 }”. S mnogo playlista to može potrajati nekoliko minuta.
+
+# pt: Comparando com a sua coleção: {a0} de {a1} faixas
+# tr: Uspoređivanje sa zbirkom: {a0} od {a1} pjesama
+t-2f27e5d6 = Uspoređivanje sa zbirkom: { $a0 } od { $a1 } pjesama
+
+# pt: Confira o que vem. Nada muda antes de você confirmar.
+# tr: Pregledaj što dolazi. Ništa se ne mijenja dok ne potvrdiš.
+t-9635092c = Pregledaj što dolazi. Ništa se ne mijenja dok ne potvrdiš.
+
+# pt: Deixar de fora
+# tr: Izostavi
+t-66306b23 = Izostavi
+
+# pt: Downloads do Spotify em pausa
+# tr: Spotify preuzimanja pauzirana
+t-e1f37e67 = Spotify preuzimanja pauzirana
+
+# pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
+# tr: Označeno kao da dolazi iz Spotifyja i ne šalje se na Last.fm
+t-9cbe307f = Označeno kao da dolazi iz Spotifyja i ne šalje se na Last.fm
+
+# pt: Escolher arquivo
+# tr: Odaberi datoteku
+t-f4bb09b3 = Odaberi datoteku
+
+# pt: Esperando a conexão com o Soulseek
+# tr: Čeka se veza sa Soulseekom
+t-23e2d11a = Čeka se veza sa Soulseekom
+
+# pt: Esperando a sua escolha: {a0}
+# tr: Čeka se tvoj izbor: {a0}
+t-b719bcf6 = Čeka se tvoj izbor: { $a0 }
+
+# pt: Esperando o arquivo na pasta Downloads…
+# tr: Čeka se datoteka u mapi Preuzimanja…
+t-909ea399 = Čeka se datoteka u mapi Preuzimanja…
+
+# pt: Esperando {a0} do Spotify
+# tr: Čeka se {a0} iz Spotifyja
+t-07acb5d4 = Čeka se { $a0 } iz Spotifyja
+
+# pt: Exporte tudo
+# tr: Izvezi sve
+t-d568f618 = Izvezi sve
+
+# pt: Falta
+# tr: Nedostaje
+t-9364068b = Nedostaje
+
+# pt: Faltam cerca de {a0} dias
+# tr: Još oko {a0} dana
+t-7e1ecc45 = Još oko { $a0 } dana
+
+# pt: Já tem o arquivo? Solte aqui
+# tr: Već imaš datoteku? Ispusti je ovdje
+t-e8e50cbd = Već imaš datoteku? Ispusti je ovdje
+
+# pt: Lendo o que veio do Spotify
+# tr: Čita se što je stiglo iz Spotifyja
+t-7346d141 = Čita se što je stiglo iz Spotifyja
+
+# pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
+# tr: Traje oko {a0} dana. Možeš pauzirati kad god želiš.
+t-620ad507 = Traje oko { $a0 } dana. Možeš pauzirati kad god želiš.
+
+# pt: Ligar a Esteira
+# tr: Uključi Pipeline
+t-da75ad7c = Uključi Pipeline
+
+# pt: Marque pelo menos uma linha
+# tr: Označi barem jedan redak
+t-3d4cdba9 = Označi barem jedan redak
+
+# pt: Músicas curtidas → Amei
+# tr: Omiljene pjesme → Voljeno
+t-0585d859 = Omiljene pjesme → Voljeno
+
+# pt: Músicas por dia
+# tr: Pjesama dnevno
+t-00fd8919 = Pjesama dnevno
+
+# pt: Nada agora
+# tr: Ništa za sada
+t-9f4d74bb = Ništa za sada
+
+# pt: Nada esperando para baixar
+# tr: Ništa ne čeka preuzimanje
+t-a12cab6f = Ništa ne čeka preuzimanje
+
+# pt: Nenhuma, baixar
+# tr: Nijedna, preuzmi
+t-f7fef35c = Nijedna, preuzmi
+
+# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
+# tr: Na Soulseeku ljudi dolaze i odlaze: drugi put može uspjeti
+t-a7b781b5 = Na Soulseeku ljudi dolaze i odlaze: drugi put može uspjeti
+
+# pt: Não achadas: {a0}
+# tr: Nije pronađeno: {a0}
+t-b888b940 = Nije pronađeno: { $a0 }
+
+# pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
+# tr: Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
+t-f7902a31 = Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
+
+# pt: O arquivo é reconhecido sozinho assim que o download termina.
+# tr: Datoteka se sama prepoznaje čim preuzimanje završi.
+t-591b7aed = Datoteka se sama prepoznaje čim preuzimanje završi.
+
+# pt: O limite de hoje acabou. Amanhã continua sozinho.
+# tr: Dnevni limit je potrošen. Sutra se nastavlja sam.
+t-9e9b6c04 = Dnevni limit je potrošen. Sutra se nastavlja sam.
+
+# pt: O que você já ouviu → Histórico
+# tr: Što si već slušao → Povijest
+t-df66952f = Što si već slušao → Povijest
+
+# pt: Para conferir
+# tr: Za provjeru
+t-52283dd3 = Za provjeru
+
+# pt: Para conferir: {a0}
+# tr: Za provjeru: {a0}
+t-e98d648e = Za provjeru: { $a0 }
+
+# pt: Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?
+# tr: Izgledaju isto, ali nije bilo moguće biti siguran. Koja je ispravna?
+t-14f94599 = Izgledaju isto, ali nije bilo moguće biti siguran. Koja je ispravna?
+
+# pt: Pedida
+# tr: Zatraženo
+t-f77a20f6 = Zatraženo
+
+# pt: Pedir ao Spotify
+# tr: Zatraži od Spotifyja
+t-c7dc985d = Zatraži od Spotifyja
+
+# pt: Pela Esteira, com as curtidas primeiro
+# tr: Preko Pipelinea, omiljene pjesme prvo
+t-cc67b7c5 = Preko Pipelinea, omiljene pjesme prvo
+
+# pt: Pouco espaço no disco: libere um pouco para continuar
+# tr: Malo prostora na disku: oslobodi nešto da nastaviš
+t-05d50d0e = Malo prostora na disku: oslobodi nešto da nastaviš
+
+# pt: Quer também o que você já ouviu?
+# tr: Želiš i ono što si već slušao?
+t-622cad71 = Želiš i ono što si već slušao?
+
+# pt: Serve o .zip ou um .csv do Exportify, e o .zip que o próprio Spotify manda
+# tr: Radi s .zip ili .csv iz Exportifyja i .zip koji šalje sam Spotify
+t-c0ffc7df = Radi s .zip ili .csv iz Exportifyja i .zip koji šalje sam Spotify
+
+# pt: Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.
+# tr: Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
+t-7d5754cd = Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
+
+# pt: Só as curtidas
+# tr: Samo omiljene
+t-8946065b = Samo omiljene
+
+# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
+# tr: Uvezi svoje omiljene pjesme, playliste i spremljene albume za nekoliko minuta.
+t-2fa65601 = Uvezi svoje omiljene pjesme, playliste i spremljene albume za nekoliko minuta.
+
+# pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
+# tr: Ponovni uvoz dodaje samo novo. Ono što si promijenio ovdje ostaje.
+t-b80f158e = Ponovni uvoz dodaje samo novo. Ono što si promijenio ovdje ostaje.
+
+# pt: Trazer outro arquivo
+# tr: Uvezi drugu datoteku
+t-72cf11c3 = Uvezi drugu datoteku
+
+# pt: Trazer para o Audiophile
+# tr: Uvezi u Audiophile
+t-d876f02c = Uvezi u Audiophile
+
+# pt: Tudo cabe num dia só
+# tr: Sve stane u jedan dan
+t-6b04beb9 = Sve stane u jedan dan
+
+# pt: Ver as playlists
+# tr: Pogledaj playliste
+t-4b67b3c9 = Pogledaj playliste
+
+# pt: Voltar ao andamento
+# tr: Natrag na napredak
+t-c2a4417a = Natrag na napredak
+
+# pt: Volte para cá
+# tr: Vrati se ovdje
+t-05d8efa8 = Vrati se ovdje
+
+# pt: de {a0} já na coleção
+# tr: od {a0} već u zbirci
+t-e2f72c22 = od { $a0 } već u zbirci
+
+# pt: falta 1
+# tr: 1 nedostaje
+t-845c19e0 = 1 nedostaje
+
+# pt: faltam
+# tr: nedostaje
+t-7a22bdf2 = nedostaje
+
+# pt: faltam {a0}
+# tr: nedostaje {a0}
+t-373617d1 = nedostaje { $a0 }
+
+# pt: já na coleção
+# tr: već u zbirci
+t-33d98314 = već u zbirci
+
+# pt: para baixar
+# tr: za preuzimanje
+t-ed748ef6 = za preuzimanje
+
+# pt: para conferir
+# tr: za provjeru
+t-034616b3 = za provjeru
+
+# pt: você apagou esta playlist aqui
+# tr: ovdje si obrisao ovu playlistu
+t-8969c934 = ovdje si obrisao ovu playlistu
+
+# pt: {a0} baixando
+# tr: {a0} se preuzima
+t-2e8d55e8 = { $a0 } se preuzima
+
+# pt: {a0} livres no disco
+# tr: {a0} slobodno na disku
+t-c732a172 = { $a0 } slobodno na disku
+
+# pt: {a0} na coleção
+# tr: {a0} u zbirci
+t-d52cdf8d = { $a0 } u zbirci
+
+# pt: {a0} na fila
+# tr: {a0} u redu
+t-f036f603 = { $a0 } u redu
+
+# pt: {a0} na lista de desejos
+# tr: {a0} na popisu želja
+t-eb8dcd0a = { $a0 } na popisu želja
+
+# pt: {a0} para conferir
+# tr: {a0} za provjeru
+t-c056d1a6 = { $a0 } za provjeru
+
+# pt: {a0} pedidas hoje
+# tr: {a0} zatraženo danas
+t-e7c372fe = { $a0 } zatraženo danas
+
+# pt: Álbuns salvos → Lista de desejos
+# tr: Spremljeni albumi → Popis želja
+t-708378d4 = Spremljeni albumi → Popis želja
+
+# pt: É esta
+# tr: Ova je
+t-9add98fc = Ova je
+
+# pt: É opcional. Peça o histórico ao Spotify: ele chega por e-mail em alguns dias, e você solta o .zip aqui.
+# tr: Opcionalno je. Zatraži od Spotifyja svoju povijest: stiže e-poštom za nekoliko dana, a ti ovdje ispusti .zip.
+t-d82b3002 = Opcionalno je. Zatraži od Spotifyja svoju povijest: stiže e-poštom za nekoliko dana, a ti ovdje ispusti .zip.
+
+# pt: É um site gratuito de outras pessoas, de código aberto. Você entra pela página do próprio Spotify, e o Audiophile não vê a sua senha.
+# tr: Besplatna stranica otvorenog koda koju su napravili drugi ljudi. Prijavljuješ se na Spotifyjevoj stranici, a Audiophile ne vidi tvoju lozinku.
+t-127df904 = Besplatna stranica otvorenog koda koju su napravili drugi ljudi. Prijavljuješ se na Spotifyjevoj stranici, a Audiophile ne vidi tvoju lozinku.
+
 # pt: A fila está vazia
 # tr: Red čekanja je prazan
 t-dd7d8f01 = Red čekanja je prazan
@@ -11688,6 +12008,26 @@ t-8724036a = { $u } je izgubio pristup sobi
 # pt: atenção
 # tr: pozor
 t-abed719c = pozor
+
+# pt: Abrir
+# tr: Otvori
+t-5a216c13 = Otvori
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Nisam mogao uvesti iz Spotifyja: {e}
+t-762b1e47 = Nisam mogao uvesti iz Spotifyja: { $e }
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Gotovo: što si označio već je ovdje.
+t-0e1d78cf = Gotovo: što si označio već je ovdje.
+
+# pt: não reconheci este arquivo
+# tr: ova datoteka nije prepoznata
+t-bdf5b9bc = ova datoteka nije prepoznata
+
+# pt: o arquivo é grande demais
+# tr: datoteka je prevelika
+t-a69ec6bd = datoteka je prevelika
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml paketa teme nije učitan ({e}); koristi se zadani.
