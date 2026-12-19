@@ -297,7 +297,30 @@ Rascunhos (revisar na hora de traduzir para os 24 idiomas):
 
 ## 3. Importar a conta do Spotify
 
-**Caminho padrão: o arquivo de dados do Spotify.** Funciona para qualquer pessoa, sem login e sem chave de
+> **Revisto em 19/12/2026 (proposta): o caminho padrão passa a ser o Exportify**, em minutos e não em dias. O .zip
+> oficial vira complemento, para o histórico.
+>
+> **Por quê.** `https://exportify.app` (código aberto, MIT, ativo em 12/2026) roda no navegador da pessoa, com leitura
+> apenas, e o "Export All" baixa um .zip com um CSV por playlist, mais as curtidas e os álbuns salvos
+> (`saved_albums.csv`). Traz ISRC e duração, que o arquivo oficial não garante. Não traz histórico nem artistas seguidos.
+> Login próprio do app está fora: o acesso aberto a qualquer pessoa é só para empresa registrada, e a chave pessoal
+> exige criar um app de desenvolvedor.
+>
+> **Fluxo, no PC:**
+> 1. "Trazer do Spotify" (primeiro uso, Início e Playlists) abre o Exportify e mostra ali mesmo os dois cliques de lá,
+>    dizendo que é um site de terceiros e que o Audiophile não vê a senha.
+> 2. O app vigia a pasta Downloads só enquanto essa tela está aberta, reconhece o .zip pelo conteúdo e lê sozinho.
+>    Arrastar ou escolher o arquivo também serve.
+> 3. Uma prévia única: quanto já está na coleção, quanto falta e o espaço estimado. Padrão: trazer tudo e baixar
+>    primeiro as curtidas. Um botão confirma; nada muda antes dele.
+> 4. Associação: ISRC; depois artista, título e duração; o duvidoso vai para uma lista de conferência.
+> 5. As playlists aparecem na hora, com as faltantes marcadas, e se completam conforme os downloads chegam.
+> 6. Um cartão oferece pedir o histórico ao Spotify e reconhece esse .zip quando a pessoa o trouxer.
+>
+> **Reserva:** se o Exportify sair do ar, o .zip oficial abaixo entra pela mesma tela.
+> **Falta provar:** uma exportação real de uma conta grande (os testes usam arquivos montados à mão).
+
+**Caminho de reserva e histórico: o arquivo de dados do Spotify.** Funciona para qualquer pessoa, sem login e sem chave de
 desenvolvedor (a regra A8 da R10 proíbe embutir chave de terceiros).
 - No site do Spotify, em Conta › Privacidade, a pessoa pede "Dados da conta". Chega um .zip por e-mail, em geral em
   poucos dias.
@@ -337,6 +360,20 @@ atualizar sem esperar o .zip. Fica em Avançado.
 ---
 
 ## 4. Tutorial para quem vem do Spotify
+
+> **Revisto em 19/12/2026 (proposta): de dez capítulos de leitura para cinco passos feitos no app.** Cada passo se marca
+> sozinho quando o app vê que deu certo, e diz o que fazer quando não dá.
+> 1. Trazer do Spotify (item 3), que já dá à pessoa algo para baixar.
+> 2. Conta do Soulseek, concluído só com a busca de teste respondida.
+> 3. Compartilhar uma pasta, com o porquê em uma frase.
+> 4. O primeiro download, do pedido até tocar, mostrando a esteira.
+> 5. O celular: parear, ver a primeira sincronia terminar e testar fora do Wi-Fi.
+>
+> Os capítulos abaixo viram ajuda curta, aberta no lugar em que a dúvida aparece e em Ajuda › Tutorial.
+>
+> **Base.** O caso do amigo (conta que parecia criada e buscas vazias; nenhuma pasta compartilhada) e as falhas entre
+> celular e PC. Em 19/12 a caixa do Feedback só tinha relatos de teste: revisar os passos com os relatos que chegarem
+> depois da 1.0.10.
 
 **Forma.**
 - Imagens e texto (a decisão da R9 trocou vídeo por kit de imagem e texto), com botões "Fazer agora" que abrem a tela
