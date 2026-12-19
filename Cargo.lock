@@ -2007,7 +2007,6 @@ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
 name = "engine"
 version = "1.0.10"
 dependencies = [
- "aho-corasick",
  "async-channel",
  "core-audio",
  "core-library",
@@ -2018,7 +2017,7 @@ dependencies = [
  "ctrlc",
  "dirs 7.0.0",
  "ed25519-dalek",
- "getrandom 0.4.3",
+ "feedback",
  "i18n",
  "jiff",
  "rusqlite",
@@ -2243,6 +2242,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
 dependencies = [
  "simd-adler32",
+]
+
+[[package]]
+name = "feedback"
+version = "1.0.10"
+dependencies = [
+ "aho-corasick",
+ "getrandom 0.4.3",
+ "jiff",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tracing",
+ "tracing-subscriber",
+ "ureq",
 ]
 
 [[package]]
@@ -4965,12 +4979,16 @@ dependencies = [
  "core-meta",
  "core-model",
  "core-store",
+ "feedback",
  "i18n",
  "iroh",
+ "jni 0.21.1",
  "serde_json",
  "sync",
  "thiserror 2.0.21",
  "tokio",
+ "tracing",
+ "tracing-subscriber",
  "uniffi",
 ]
 

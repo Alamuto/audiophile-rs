@@ -187,6 +187,12 @@ class Preferencias(ctx: Context) {
     /** R7.12: "sistema" ou um código dos catálogos ("pt-BR", "en"). */
     var idioma by texto("idioma", "sistema")
 
+    /**
+     * A chave única dos dados anônimos: os passos e o estado do app nos relatos e o relatório sozinho quando ele
+     * cai. Desligada até a pessoa ligar; ligada, fica assim até ela desligar.
+     */
+    var dadosAnonimos by bool("dados_anonimos", false)
+
     /** R7.12: a primeira execução guiada já foi vista (ou pulada). */
     var boasVindasVistas by bool("boas_vindas_vistas", false)
 }

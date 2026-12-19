@@ -28,13 +28,18 @@
 - O pacote de diagnóstico não leva mais o nome da sua conta do computador nem o caminho da sua pasta pessoal.
 
 **Feedback**
-- Há uma aba nova, no megafone do topo, para relatar um problema, sugerir uma ideia ou dizer o que achou. Qualquer
-  aviso de erro tem um "Relatar isso".
+- Há um lugar novo para relatar um problema, sugerir uma ideia ou dizer o que achou: no computador, no megafone do
+  topo; no celular, em Você › Feedback. Um aviso de erro traz "Relatar isso".
 - O relato pode levar os últimos passos no app. Nomes, arquivos, endereços e músicas viram códigos, e você lê tudo
   antes de sair.
-- Se o app fechar sozinho, na próxima abertura ele pergunta se pode mandar o relatório. O envio automático existe e
-  vem desligado.
+- Uma chave só, "Enviar dados anônimos", vale para os relatos e para quando o app cair. Vem desligada e fica como
+  você deixar, em cada aparelho. Com ela desligada, o app pergunta antes de mandar o relatório de uma queda.
 - O relato vai para uma caixa privada que só o desenvolvedor lê. Sem internet, ele espera e sai depois.
+
+**Celular**
+- O app passa a usar o DNS da rede em que o celular está. Antes usava sempre servidores públicos, o que podia
+  impedir a conexão com o PC em redes que os bloqueiam.
+- A tela Novidades saiu.
 
 **Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o
 próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
@@ -67,13 +72,18 @@ próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
 - The diagnostic package no longer includes your computer account name or the path of your personal folder.
 
 **Feedback**
-- There's a new tab, under the megaphone at the top, to report a problem, suggest an idea or say what you think. Every
-  error notice has a "Report this".
+- There's a new place to report a problem, suggest an idea or say what you think: on the PC, the megaphone at the
+  top; on the phone, You › Feedback. An error notice has a "Report this".
 - A report can include your last steps in the app. Names, files, addresses and songs become codes, and you read
   everything before it goes out.
-- If the app closes by itself, it asks next time whether it can send the report. Automatic sending exists and is off
-  by default.
+- A single switch, "Send anonymous data", covers your reports and crashes. It's off by default and stays the way you
+  leave it, on each device. While it's off, the app asks before sending a crash report.
 - Reports go to a private inbox that only the developer reads. Without internet, they wait and go out later.
+
+**Phone**
+- The app now uses the DNS of the network your phone is on. Before, it always used public servers, which could block
+  the connection to the PC on networks that don't allow them.
+- The What's new screen is gone.
 
 **Install:** on the PC, the update shows up in Settings › System (or download the zip). On the phone, the app itself
 tells you, or install `Audiophile-1.0.10.apk` over the old one.

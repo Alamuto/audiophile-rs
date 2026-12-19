@@ -684,9 +684,9 @@ t-0957f34b = Heb je Audiophile op je pc?
 # tr: Overzetten van Auxio Plus
 t-8bad3af6 = Overzetten van Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Een speler voor jouw muziek: het geluid klinkt zoals in het bestand en de covers geven de kleur. Drie snelle stappen.
-t-9603b8ac = Een speler voor jouw muziek: het geluid klinkt zoals in het bestand en de covers geven de kleur. Drie snelle stappen.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Een speler voor je eigen muziek: het geluid klinkt zoals het in het bestand staat en de hoezen bepalen de kleur. Vier snelle stappen.
+t-df6ead68 = Een speler voor je eigen muziek: het geluid klinkt zoals het in het bestand staat en de hoezen bepalen de kleur. Vier snelle stappen.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Kom je van Auxio Plus? Haal je statistieken, afspeellijsten en instellingen op via de back-up.
@@ -780,6 +780,10 @@ t-52060d99 = Subtiele klikjes (−26 dB); gedempt bij bit-perfect
 # tr: Bedraad, Bluetooth of USB
 t-08c010d0 = Bedraad, Bluetooth of USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Meld een probleem, deel een idee of zeg wat je ervan vindt
+t-58aefb5d = Meld een probleem, deel een idee of zeg wat je ervan vindt
+
 # pt: Cor de destaque
 # tr: Accentkleur
 t-fb9c5a0a = Accentkleur
@@ -832,10 +836,6 @@ t-6052ebb0 = Chips voor Nummers, Albums en Artiesten in de resultaten
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Er is een crash geregistreerd
-t-43cf4006 = Er is een crash geregistreerd
-
 # pt: Idioma e toque
 # tr: Taal en aanraking
 t-24a71b8b = Taal en aanraking
@@ -859,10 +859,6 @@ t-52bb8c96 = Licenties
 # pt: Mais tocadas primeiro
 # tr: Meest afgespeeld eerst
 t-416ca59d = Meest afgespeeld eerst
-
-# pt: Mandar o relatório
-# tr: Het rapport versturen
-t-f3809fff = Het rapport versturen
 
 # pt: Mandar playlists ao PC
 # tr: Afspeellijsten naar de pc sturen
@@ -899,10 +895,6 @@ t-09f2179c = Op covers en kaarten
 # pt: Nenhum PC
 # tr: Geen pc
 t-374d87f9 = Geen pc
-
-# pt: Nenhuma falha registrada
-# tr: Geen crash geregistreerd
-t-58416a69 = Geen crash geregistreerd
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Bij “nummer herhalen” pauzeren aan het einde in plaats van opnieuw beginnen
@@ -972,10 +964,6 @@ t-c2d5a4ee = Nummers overslaan tijdens pauze blijft gepauzeerd
 # tr: Als het nummer geen songtekst heeft, zoekt de app op LRCLIB (alleen artiest, titel, album en duur worden verstuurd) en bewaart die in de app
 t-6835052f = Als het nummer geen songtekst heeft, zoekt de app op LRCLIB (alleen artiest, titel, album en duur worden verstuurd) en bewaart die in de app
 
-# pt: Relatório de diagnóstico
-# tr: Diagnoserapport
-t-b4214a89 = Diagnoserapport
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Leest de tags van alle bestanden opnieuw
 t-926cfa08 = Leest de tags van alle bestanden opnieuw
@@ -1020,9 +1008,9 @@ t-9405dfed = Korte trillingen bij bevestigen, slepen en loslaten
 # tr: Eén keer per dag, op Audiophiles GitHub; meldt alleen een nieuwe versie
 t-36de9add = Eén keer per dag, op Audiophiles GitHub; meldt alleen een nieuwe versie
 
-# pt: Versão, diagnóstico e licenças
-# tr: Versie, diagnose en licenties
-t-b6ec68c7 = Versie, diagnose en licenties
+# pt: Versão, feedback e licenças
+# tr: Versie, feedback en licenties
+t-1772546b = Versie, feedback en licenties
 
 # pt: Vibração ao tocar
 # tr: Trillingsfeedback
@@ -1472,6 +1460,22 @@ t-e013fe96 = Jouw wachtrij
 # tr: gesynchroniseerd · {origem}
 t-b7fb14c6 = gesynchroniseerd · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Willekeurig, zodat ik kan zien dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie. Tik om te wijzigen.
+t-5adb278c = Willekeurig, zodat ik kan zien dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie. Tik om te wijzigen.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Dit is wat je telefoon heeft verlaten.
+t-3b49c56d = Dit is wat je telefoon heeft verlaten.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik zie niet wat er op je telefoon gebeurt: ik hoor pas van een probleem als iemand het me vertelt. Elk rapport, ook een klein, helpt me dingen te repareren en te kiezen wat ik daarna doe. Dank je dat je er bent.
+t-cb6c309d = Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik zie niet wat er op je telefoon gebeurt: ik hoor pas van een probleem als iemand het me vertelt. Elk rapport, ook een klein, helpt me dingen te repareren en te kiezen wat ik daarna doe. Dank je dat je er bent.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
+t-b7c4b3a0 = Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
+
 # pt:  · direto
 # tr:  · direct
 t-d38f89fb = {""} · direct
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } van { $esp } nummers
 # tr:  · {n} in wachtrij
 t-1a8b0741 = {""} · { $n } in wachtrij
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Het tabblad Pc is nu de pc-kaart in Jij
-t-56a0afb0 = Het tabblad Pc is nu de pc-kaart in Jij
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Resultaattabs en categorieën om te ontdekken
-t-90172170 = Resultaattabs en categorieën om te ontdekken
-
 # pt: Abrir o PC
 # tr: De pc openen
 t-38bfb2c3 = De pc openen
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek-vrienden, Geschiedenis per dag en deze Nieuwigheden
-t-c878e54b = Soulseek-vrienden, Geschiedenis per dag en deze Nieuwigheden
-
 # pt: Amigos no Soulseek
 # tr: Vrienden op Soulseek
 t-b8035fc3 = Vrienden op Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Vijf snelkoppelingen onder de speler
-t-b80831e8 = Vijf snelkoppelingen onder de speler
 
 # pt: Configurações e privacidade
 # tr: Instellingen en privacy
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Vertrouwd
 # tr: Deze telefoon
 t-46cdabbc = Deze telefoon
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Wachtrij in blokken: schud, herhaal of verwijder een heel blok
-t-2fcbcd2c = Wachtrij in blokken: schud, herhaal of verwijder een heel blok
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Zet albums, artiesten, afspeellijsten en genres bovenaan vast
-t-8e4d20fc = Zet albums, artiesten, afspeellijsten en genres bovenaan vast
-
 # pt: Histórico
 # tr: Geschiedenis
 t-c8fb2150 = Geschiedenis
@@ -1880,18 +1860,6 @@ t-60450e5d = ID gekopieerd
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Aanpasbaar Start: kies en orden de secties
-t-0e62e948 = Aanpasbaar Start: kies en orden de secties
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: ⋯-menu zoals op de computer en nieuwe afspeellijst zonder het paneel te verlaten
-t-6055ab48 = ⋯-menu zoals op de computer en nieuwe afspeellijst zonder het paneel te verlaten
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Indelingsmodus: omhoog, omlaag, vastzetten en losmaken
-t-c45808dc = Indelingsmodus: omhoog, omlaag, vastzetten en losmaken
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Nog niets afgespeeld. Wat je luistert verschijnt hier, per dag.
 t-f638141c = Nog niets afgespeeld. Wat je luistert verschijnt hier, per dag.
@@ -1900,25 +1868,9 @@ t-f638141c = Nog niets afgespeeld. Wat je luistert verschijnt hier, per dag.
 # tr: Naam van dit apparaat
 t-c2416d13 = Naam van dit apparaat
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Nieuw lettertype (Figtree), rondere hoeken en pictogrammen die zeggen wat ze doen
-t-76dd6dca = Nieuw lettertype (Figtree), rondere hoeken en pictogrammen die zeggen wat ze doen
-
-# pt: Novidades
-# tr: Nieuwigheden
-t-8a6e2b70 = Nieuwigheden
-
-# pt: O que mudou em cada versão
-# tr: Wat er in elke versie is veranderd
-t-bd15e145 = Wat er in elke versie is veranderd
-
 # pt: O que você ouviu, por dia
 # tr: Waar je naar luisterde, per dag
 t-470f1941 = Waar je naar luisterde, per dag
-
-# pt: Ocultar faixas
-# tr: Nummers verbergen
-t-ceceb71b = Nummers verbergen
 
 # pt: Ontem
 # tr: Gisteren
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Gisteren
 # tr: Verzoeken, synchronisatie en bediening van de pc
 t-dbe96c86 = Verzoeken, synchronisatie en bediening van de pc
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profiel met naam en koppel-ID
-t-615ff4ae = Profiel met naam en koppel-ID
-
 # pt: Por último: {titulo} · {v}
 # tr: Laatst: {titulo} · {v}
 t-ec152cc2 = Laatst: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Nummerpagina met songtekst, credits en vergelijkbare nummers
-t-35efc804 = Nummerpagina met songtekst, credits en vergelijkbare nummers
-
-# pt: Página do artista com abas
-# tr: Artiestenpagina met tabs
-t-40bbcb8f = Artiestenpagina met tabs
-
-# pt: R7.1 · Design
-# tr: R7.1 · Ontwerp
-t-534ab010 = R7.1 · Ontwerp
-
-# pt: R7.10 · Você
-# tr: R7.10 · Jij
-t-c905f091 = R7.10 · Jij
-
-# pt: R7.4 · Início
-# tr: R7.4 · Start
-t-ed048c1f = R7.4 · Start
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Ontdekken
-t-8d75e44b = R7.5 · Ontdekken
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Zoeken en Verkennen
-t-2bf6954f = R7.6 · Zoeken en Verkennen
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Pagina's
-t-3e747cca = R7.7 · Pagina's
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Nu afspelen en wachtrij
-t-7b75f51a = R7.8 · Nu afspelen en wachtrij
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Bibliotheek
-t-6e2a47f6 = R7.9 · Bibliotheek
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Houd de mini-player ingedrukt voor de acties van het nummer
-t-60cbfcaf = Houd de mini-player ingedrukt voor de acties van het nummer
 
 # pt: Seu ano em música, artistas e horários
 # tr: Jouw jaar in muziek, artiesten en tijdstippen
@@ -1987,10 +1891,6 @@ t-13d27cae = Jouw jaar in muziek, artiesten en tijdstippen
 # pt: Tocando do histórico
 # tr: Afspelen vanuit geschiedenis
 t-5b5ff66d = Afspelen vanuit geschiedenis
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Een feed van je collectie met voorbeelden die bij het hoogtepunt beginnen
-t-8d0abcbe = Een feed van je collectie met voorbeelden die bij het hoogtepunt beginnen
 
 # pt: agora
 # tr: nu
@@ -4516,9 +4416,9 @@ t-a980b525 = Schrijf het op jouw manier
 # tr: De map kon niet worden geopend
 t-7cd22b2c = De map kon niet worden geopend
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Niet verstuurd: er staat nog iets persoonlijks in het rapport ({o}). Laat het logboek weg en probeer het opnieuw.
-t-68f1815a = Niet verstuurd: er staat nog iets persoonlijks in het rapport ({ $o }). Laat het logboek weg en probeer het opnieuw.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Niet verzonden: er is iets persoonlijks in het rapport achtergebleven ({o}). Zet anonieme gegevens uit en probeer het opnieuw.
+t-1bd42cc9 = Niet verzonden: er is iets persoonlijks in het rapport achtergebleven ({ $o }). Zet anonieme gegevens uit en probeer het opnieuw.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: De app is vorige keer vanzelf gesloten. Ik stuur het anonieme rapport, zoals je vroeg.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Overslaan
 # tr: Nu overslaan
 t-8872148c = Nu overslaan
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Als de app crasht, kan ze mij een anoniem rapport sturen met de stappen tot de fout. Dit staat standaard uit. Als je het aan kunt zetten, helpt dat me enorm: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om ze op te schrijven.
-t-46dff9c9 = Als de app crasht, kan ze mij een anoniem rapport sturen met de stappen tot de fout. Dit staat standaard uit. Als je het aan kunt zetten, helpt dat me enorm: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om ze op te schrijven.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Als de app crasht, kan hij me een rapport sturen met de stappen tot de fout, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt. Het staat standaard uit. Als je het kunt aanzetten, helpt dat me echt: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om te schrijven.
+t-2b7cd085 = Als de app crasht, kan hij me een rapport sturen met de stappen tot de fout, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt. Het staat standaard uit. Als je het kunt aanzetten, helpt dat me echt: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om te schrijven.
 
 # pt: TEMA
 # tr: THEMA
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Bezig
 # tr: Versturen
 t-4302a4a0 = Versturen
 
+# pt: Enviar dados anônimos
+# tr: Anonieme gegevens versturen
+t-2a935cb9 = Anonieme gegevens versturen
+
 # pt: Fechar
 # tr: Sluiten
 t-7a900460 = Sluiten
@@ -7880,14 +7784,6 @@ t-07a59a37 = Irritant
 # pt: Mandar
 # tr: Verstuur
 t-78b4aae6 = Verstuur
-
-# pt: Mandar junto o registro anônimo
-# tr: Het anonieme logbestand meesturen
-t-fd8d1cb5 = Het anonieme logbestand meesturen
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Het anonieme rapport automatisch sturen als de app crasht
-t-dc69a727 = Het anonieme rapport automatisch sturen als de app crasht
 
 # pt: Meus envios
 # tr: Mijn rapporten
@@ -7933,10 +7829,6 @@ t-35086f9e = Wat eruit gaat
 # tr: Mening
 t-e78a9b97 = Mening
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: De laatste stappen in de app, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt
-t-97b8f8d6 = De laatste stappen in de app, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt
-
 # pt: Problema
 # tr: Probleem
 t-05f501a7 = Probleem
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Opgelost in versie { $v }
 # tr: Opslaan in bestand
 t-78f2733d = Opslaan in bestand
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Je laatste stappen in de app, in de rapporten en wanneer hij crasht. Blijft aan tot je hem uitzet.
+t-753d4997 = Je laatste stappen in de app, in de rapporten en wanneer hij crasht. Blijft aan tot je hem uitzet.
+
 # pt: Sugerir uma ideia
 # tr: Een idee voorstellen
 t-36bb9855 = Een idee voorstellen
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Alleen als het probleem met een specifiek nummer of album te maken heeft
-t-f1e1c351 = Alleen als het probleem met een specifiek nummer of album te maken heeft
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Alleen in dit rapport, wanneer het probleem met een bepaald nummer of album te maken heeft
+t-f32175f9 = Alleen in dit rapport, wanneer het probleem met een bepaald nummer of album te maken heeft
 
 # pt: Tirar da lista
 # tr: Uit de lijst halen
@@ -7992,10 +7888,6 @@ t-03f2e24b = Het rapport bekijken
 # pt: Você já usa o Audiophile há uma semana
 # tr: Je gebruikt Audiophile al een week
 t-7ef29758 = Je gebruikt Audiophile al een week
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Je kunt elk rapport lezen onder Mijn rapporten
-t-5487c590 = Je kunt elk rapport lezen onder Mijn rapporten
 
 # pt: nº {n}
 # tr: nr. {n}

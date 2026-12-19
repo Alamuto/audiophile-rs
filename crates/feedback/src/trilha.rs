@@ -17,6 +17,8 @@ pub const LINHAS: usize = 2000;
 const TAMANHO: usize = 600;
 /// O alvo dos passos da pessoa (telas e ações), que abrem a linha do tempo de um relato.
 pub const PASSO: &str = "passo";
+/// O alvo do que o app do celular (Kotlin) anota.
+pub const CELULAR: &str = "celular";
 
 #[derive(Default)]
 struct Estado {
@@ -127,7 +129,7 @@ impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for Camada {
 /// O que a trilha escuta: o app em detalhe, as bibliotecas de fora só quando avisam de algo.
 pub fn filtro() -> tracing_subscriber::filter::Targets {
     use tracing::level_filters::LevelFilter as F;
-    const NOSSOS: [&str; 12] = [
+    const NOSSOS: [&str; 15] = [
         PASSO,
         "engine",
         "sync",
@@ -140,6 +142,9 @@ pub fn filtro() -> tracing_subscriber::filter::Targets {
         "core_pipeline",
         "core_store",
         "audiophile_desktop",
+        "feedback",
+        "audiophile_nucleo",
+        CELULAR,
     ];
     tracing_subscriber::filter::Targets::new()
         .with_default(F::WARN)
@@ -204,6 +209,43 @@ fn gravar() {
 /// Passa a gravar a trilha nesta pasta e devolve a queda da sessão anterior, se houve uma: a trilha e o rastro.
 /// Só uma falha do app conta: desligar o PC ou encerrar pelo Gerenciador de Tarefas não deixa rastro.
 pub fn ligar(pasta: &Path) -> Option<String> {
+    let queda = comecar(pasta);
+    static UMA: std::sync::Once = std::sync::Once::new();
+    UMA.call_once(|| {
+        let antes = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |i| {
+            let t = std::thread::current();
+            let rastro = std::backtrace::Backtrace::force_capture();
+            registrar_queda(&format!("{i}\nna linha {}\n{rastro}", t.name().unwrap_or("?")));
+            antes(i);
+        }));
+        #[cfg(windows)]
+        nativa::ligar();
+    });
+    queda
+}
+
+/// Como [`ligar`], para o celular: devolve também a trilha da sessão anterior (o Android conta depois se ela acabou
+/// num travamento). Um pânico do núcleo não derruba o app lá (vira um erro no Kotlin), então só é anotado; a queda
+/// quem registra é o Kotlin.
+pub fn ligar_no_celular(pasta: &Path) -> (Option<String>, String) {
+    let anterior = std::fs::read(pasta.join("trilha.txt"))
+        .map(|b| String::from_utf8_lossy(&b).into_owned())
+        .unwrap_or_default();
+    let queda = comecar(pasta);
+    static UMA: std::sync::Once = std::sync::Once::new();
+    UMA.call_once(|| {
+        let antes = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |i| {
+            tracing::error!("pânico no núcleo: {i}");
+            antes(i);
+        }));
+    });
+    (queda, anterior)
+}
+
+fn comecar(pasta: &Path) -> Option<String> {
+    let _ = std::fs::create_dir_all(pasta);
     let q = arquivo_queda(pasta);
     let queda = std::fs::read(&q).ok().map(|b| String::from_utf8_lossy(&b).into_owned());
     let _ = std::fs::remove_file(&q);
@@ -216,15 +258,6 @@ pub fn ligar(pasta: &Path) -> Option<String> {
                 gravar();
             }
         });
-        let antes = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |i| {
-            let t = std::thread::current();
-            let rastro = std::backtrace::Backtrace::force_capture();
-            registrar_queda(&format!("{i}\nna linha {}\n{rastro}", t.name().unwrap_or("?")));
-            antes(i);
-        }));
-        #[cfg(windows)]
-        nativa::ligar();
     });
     queda.filter(|q| !q.trim().is_empty())
 }
@@ -292,6 +325,11 @@ pub fn registrar_queda(rastro: &str) {
         }
     }
     e.quedas += 1;
+}
+
+/// Grava já o que está em memória (o celular pode ser encerrado a qualquer momento).
+pub fn gravar_ja() {
+    gravar();
 }
 
 /// O app fechou pela vontade da pessoa: não houve queda.
@@ -407,6 +445,8 @@ mod testes {
         registrar_queda("numa linha à parte");
         encerrar();
         assert_eq!(ligar(&d), None, "fechou direito: não é queda");
+        let (queda, anterior) = ligar_no_celular(&d);
+        assert!(queda.is_none() && anterior.contains("PASSO abriu Soulseek"));
         let _ = std::fs::remove_dir_all(&d);
     }
 }

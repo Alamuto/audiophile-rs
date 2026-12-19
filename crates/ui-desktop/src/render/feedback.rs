@@ -138,41 +138,28 @@ impl Casca {
                 ));
             }
             corpo = corpo.child(Self::rotulado(tr!("Quanto atrapalha?"), linha));
-
-            let com = self.feedback.com_registro;
-            let sw = self.chave_liga("fb_registro", com, true, v).into_any_element();
-            let mut caixas = div().flex().flex_col().mx(px(-10.0)).child(
+        }
+        // a chave única vale para todos os tipos de relato e para as quedas
+        let dados = self.linha_dados("fb_dados", v, cx);
+        let mut caixas = div().flex().flex_col().mx(px(-10.0)).child(dados);
+        if tipo_atual == Tipo::Problema && self.motor.config().feedback.dados_anonimos {
+            let m = self.feedback.com_musicas;
+            let sw = self.chave_liga("fb_musicas", m, true, v).into_any_element();
+            caixas = caixas.child(
                 self.linha_cfg(
-                    "fb_registro",
-                    "scroll-text",
-                    tr!("Mandar junto o registro anônimo"),
-                    tr!("Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou"),
+                    "fb_musicas",
+                    "list-music",
+                    tr!("Deixar os nomes das músicas"),
+                    tr!("Só neste relato, quando o problema é com uma faixa ou um álbum específico"),
                     Some(sw),
-                    Some(f(AcaoFeedback::Registro)),
+                    Some(f(AcaoFeedback::Musicas)),
                     v,
                     cx,
                 )
                 .el,
             );
-            if com {
-                let m = self.feedback.com_musicas;
-                let sw = self.chave_liga("fb_musicas", m, true, v).into_any_element();
-                caixas = caixas.child(
-                    self.linha_cfg(
-                        "fb_musicas",
-                        "list-music",
-                        tr!("Deixar os nomes das músicas"),
-                        tr!("Só quando o problema é com uma faixa ou um álbum específico"),
-                        Some(sw),
-                        Some(f(AcaoFeedback::Musicas)),
-                        v,
-                        cx,
-                    )
-                    .el,
-                );
-            }
-            corpo = corpo.child(caixas);
         }
+        corpo = corpo.child(caixas);
         let contato = self.feedback.contato.clone();
         corpo = corpo.child(Self::campo_slsk(&contato, "send", v));
         let ocupado = self.feedback.ocupado;
@@ -383,7 +370,6 @@ impl Casca {
     }
 
     fn ajustes_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let auto = self.linha_automatico("fb_auto", v, cx);
         let trocar = self.botao(
             "fb_codigo",
             Some("refresh-cw"),
@@ -406,20 +392,20 @@ impl Casca {
                 cx,
             )
             .el;
-        Self::cartao_feedback_caixa(v).p(px(8.0)).child(auto).child(codigo)
+        Self::cartao_feedback_caixa(v).p(px(8.0)).child(codigo)
     }
 
-    /// O interruptor do envio automático (na aba e nas boas-vindas).
-    pub(super) fn linha_automatico(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
-        let liga = self.motor.config().feedback.automatico;
+    /// A chave única dos dados anônimos (na aba, no aviso de queda e nas boas-vindas): fica como a pessoa deixar.
+    pub(super) fn linha_dados(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
+        let liga = self.motor.config().feedback.dados_anonimos;
         let sw = self.chave_liga(id, liga, true, v).into_any_element();
         self.linha_cfg(
             id,
             "send",
-            tr!("Mandar sozinho o relatório anônimo quando o app cair"),
-            tr!("Você pode ler cada um em Meus envios"),
+            tr!("Enviar dados anônimos"),
+            tr!("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
             Some(sw),
-            Some(f(AcaoFeedback::Automatico)),
+            Some(f(AcaoFeedback::Dados)),
             v,
             cx,
         )
@@ -547,7 +533,7 @@ impl Casca {
                 f(AcaoFeedback::Queda { ver: false }),
             )
         });
-        let sempre = ligado.then(|| self.linha_automatico("fb_auto_queda", v, cx));
+        let sempre = ligado.then(|| self.linha_dados("fb_dados_queda", v, cx));
         div()
             .flex()
             .flex_col()

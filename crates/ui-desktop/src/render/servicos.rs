@@ -57,7 +57,8 @@ impl Casca {
         }
         self.alvo(&chave, "snappy", alvo);
         let k = self.v(&chave, alvo).clamp(0.0, 1.0);
-        let trilho = cor::misturar(v.p.outline, v.acento, k);
+        // desligada, o contorno puro some sobre uma superfície elevada (diálogo, linha apontada)
+        let trilho = cor::misturar(cor::misturar(v.p.outline, v.p.text, 0.18), v.acento, k);
         let a = if habilitado { 1.0 } else { 0.4 };
         div()
             .w(px(38.0))

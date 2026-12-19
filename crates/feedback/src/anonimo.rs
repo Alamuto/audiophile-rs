@@ -6,8 +6,6 @@ use std::collections::HashMap;
 
 use aho_corasick::{AhoCorasick, MatchKind};
 
-use crate::diagnostico::sem_emails;
-
 /// O que se sabe de antemão que não pode sair.
 #[derive(Default, Clone)]
 pub struct Conhecidos {
@@ -35,6 +33,42 @@ const COMUNS: &[&str] = &[
     "soulseek",
     "config",
 ];
+
+/// Troca qualquer e-mail do texto por `***@***` (o contato do MusicBrainz, nomes em logs): o pacote vai para
+/// outra pessoa e o e-mail do usuário não sai da máquina.
+pub fn sem_emails(texto: &str) -> String {
+    let b = texto.as_bytes();
+    let local = |c: u8| c.is_ascii_alphanumeric() || b"._%+-".contains(&c);
+    let dominio = |c: u8| c.is_ascii_alphanumeric() || c == b'.' || c == b'-';
+    let mut saida = String::with_capacity(texto.len());
+    let mut copiado = 0;
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'@' {
+            let mut ini = i;
+            while ini > copiado && local(b[ini - 1]) {
+                ini -= 1;
+            }
+            let mut fim = i + 1;
+            while fim < b.len() && dominio(b[fim]) {
+                fim += 1;
+            }
+            let dom = texto[i + 1..fim].trim_end_matches('.');
+            let fim = i + 1 + dom.len();
+            let partes: Vec<&str> = dom.split('.').collect();
+            if ini < i && partes.len() >= 2 && partes.iter().all(|p| !p.is_empty()) {
+                saida.push_str(&texto[copiado..ini]);
+                saida.push_str("***@***");
+                copiado = fim;
+                i = fim;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    saida.push_str(&texto[copiado..]);
+    saida
+}
 
 pub struct Anonimo {
     busca: Option<AhoCorasick>,

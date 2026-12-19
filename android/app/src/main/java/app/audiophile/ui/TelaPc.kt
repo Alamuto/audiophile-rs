@@ -363,7 +363,7 @@ private fun Pedir(nav: Navegacao) {
                         val id = runCatching { pc.buscar(termo.trim(), tipo, perdas) }
                         buscando = false
                         id.onSuccess { if (it.isNotBlank()) nav.abrir(Tela.Pedido(it)) }
-                        id.onFailure { Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu")) }
+                        id.onFailure { Ui.avisarErro(mensagemRemota(it) ?: tr("O PC não respondeu")) }
                     }
                 }
             }

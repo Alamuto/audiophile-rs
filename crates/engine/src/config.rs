@@ -41,8 +41,10 @@ pub struct Config {
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Feedback {
-    /// Mandar sozinho o relatório anônimo quando o app cair. Desligado até a pessoa ligar.
-    pub automatico: bool,
+    /// A chave única dos dados anônimos: os passos e o estado do app nos relatos e o relatório sozinho quando o
+    /// app cai. Desligada até a pessoa ligar; ligada, fica assim até ela desligar.
+    #[serde(alias = "automatico")]
+    pub dados_anonimos: bool,
     /// O receptor. Vazio = o do projeto (`relato::RECEPTOR`).
     pub endereco: String,
 }

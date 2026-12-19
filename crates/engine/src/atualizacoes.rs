@@ -245,14 +245,7 @@ pub fn escolher(lista: Vec<Lancamento>, atual: &str, pre: bool) -> Option<Lancam
         .map(|(_, l)| l)
 }
 
-/// `https://` sempre; `http://` só para este computador (testes).
-pub fn endereco_valido(url: &str) -> bool {
-    let u = url.trim().to_lowercase();
-    u.starts_with("https://")
-        || u.starts_with("http://127.0.0.1")
-        || u.starts_with("http://localhost")
-        || u.starts_with("http://[::1]")
-}
+pub use feedback::relato::endereco_valido;
 
 fn agente() -> ureq::Agent {
     ureq::Agent::config_builder()

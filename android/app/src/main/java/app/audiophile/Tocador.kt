@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -237,7 +236,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 }
 
                 override fun onPlayerError(x: PlaybackException) {
-                    Log.w("audiophile", "player: ${x.errorCodeName}", x)
+                    Registro.w("player: ${x.errorCodeName}", x)
                     erro = trf("Não deu para tocar esta faixa ({e})", "e" to x.errorCodeName)
                     // pula a faixa quebrada em vez de parar a fila inteira
                     if (player.hasNextMediaItem()) {
@@ -295,6 +294,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     }
 
     fun tocarCaminhos(lista: List<String>, inicio: Int, embaralhar: Boolean, de: Origem? = null) {
+        Registro.passo("tocar ${lista.size} faixas")
         contarSeTocou()
         erro = null
         origem = de
@@ -442,6 +442,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     fun alternar() {
         if (player.mediaItemCount == 0) return
+        Registro.passo(if (player.isPlaying) "pausar" else "continuar")
         if (player.playbackState == Player.STATE_IDLE) player.prepare()
         if (player.playbackState == Player.STATE_ENDED) player.seekTo(0, 0L)
         if (player.isPlaying) player.pause() else player.play()
@@ -449,6 +450,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     fun proxima() {
         if (player.mediaItemCount == 0) return
+        Registro.passo("próxima")
         contarSeTocou()
         if (player.hasNextMediaItem()) player.seekToNextMediaItem() else if (player.repeatMode == Player.REPEAT_MODE_ALL) player.seekTo(0, 0L) else return
         if (!prefs.lembrarPausa) player.play()

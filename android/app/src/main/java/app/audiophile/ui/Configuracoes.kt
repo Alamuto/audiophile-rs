@@ -5,7 +5,6 @@ import app.audiophile.tr
 import app.audiophile.trChave
 import app.audiophile.Idioma
 import app.audiophile.nomeIdioma
-import android.content.Intent
 import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
@@ -56,7 +55,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.audiophile.AcaoDaBarra
 import app.audiophile.AcentoEscolhido
-import app.audiophile.Diagnostico
 import app.audiophile.ModoCapas
 import app.audiophile.ModoGanho
 import app.audiophile.TemaEscolhido
@@ -241,10 +239,9 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
         if (grupo == "sobre") {
         item(key = "versao") { Opcao(Icones.info, tr("Audiophile"), "Versão ${ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName} · núcleo ${runCatching { versao() }.getOrDefault("?")}") {} }
         item(key = "diag") {
-            Opcao(Icones.circleAlert, tr("Relatório de diagnóstico"), if (Diagnostico.temFalha(ctx)) tr("Há uma falha registrada") else tr("Nenhuma falha registrada")) {
-                ctx.startActivity(Intent.createChooser(Diagnostico.relatorio(ctx), tr("Mandar o relatório")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
+            Opcao(Icones.messageSquareHeart, tr("Feedback"), tr("Conte um problema, uma ideia ou o que achou")) { nav.abrir(Tela.Feedback) }
         }
+        item(key = "dados") { ChaveDados() }
         item(key = "licencas") { Opcao(Icones.textQuote, tr("Licenças"), tr("Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)")) {} }
         }
         if (grupo == "atualizacoes") {
@@ -281,7 +278,7 @@ private fun resumoDoGrupo(g: String): String {
                 is app.audiophile.Atualizador.Situacao.Disponivel -> trf("Versão {v} disponível", "v" to s.v.nome)
                 else -> trf("Versão {v}", "v" to app.audiophile.Atualizador.versaoInstalada(LocalContext.current))
             }
-        else -> tr("Versão, diagnóstico e licenças")
+        else -> tr("Versão, feedback e licenças")
     }
 }
 
@@ -352,13 +349,13 @@ internal fun Opcao(icone: ImageVector, titulo: String, valor: String?, acao: () 
 }
 
 @Composable
-private fun Interruptor(icone: ImageVector, titulo: String, sub: String?, valor: Boolean, mudar: (Boolean) -> Unit) {
+internal fun Interruptor(icone: ImageVector, titulo: String, sub: String?, valor: Boolean, mudar: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).toque(0.99f, titulo) { mudar(!valor) }.padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
         Icon(icone, null, Modifier.size(22.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x4))
         Column(Modifier.weight(1f)) {
             Texto(titulo, Tokens.tipoBody)
-            if (sub != null) Texto(sub, Tokens.tipoCaption, cores.textMuted, linhas = 3)
+            if (sub != null) Texto(sub, Tokens.tipoCaption, cores.textMuted, linhas = 5)
         }
         Spacer(Modifier.width(Tokens.x3))
         Chave(valor, mudar)

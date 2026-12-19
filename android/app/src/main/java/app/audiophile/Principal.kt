@@ -88,6 +88,7 @@ class Principal : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        Registro.passo("veio para a frente")
         controle = MediaController.Builder(this, SessionToken(this, ComponentName(this, ServicoTocador::class.java))).buildAsync()
         estado.pc.voltouAFrente()
     }
@@ -95,6 +96,8 @@ class Principal : ComponentActivity() {
     override fun onStop() {
         controle?.let { MediaController.releaseFuture(it) }
         controle = null
+        Registro.passo("saiu da frente")
+        Diagnostico.gravar()
         super.onStop()
     }
 

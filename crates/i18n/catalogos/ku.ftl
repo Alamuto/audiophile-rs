@@ -684,9 +684,9 @@ t-0957f34b = Audiophile li ser PC-ya te heye?
 # tr: Ji Auxio Plus bîne
 t-8bad3af6 = Ji Auxio Plus bîne
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Lêderek ji bo muzîka te: deng wekî di pelê de ye derdikeve û ber rengê xwe didin. Sê gavên bilez.
-t-9603b8ac = Lêderek ji bo muzîka te: deng wekî di pelê de ye derdikeve û ber rengê xwe didin. Sê gavên bilez.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Lêdera ji bo muzîka te: deng wek ku di pelê de ye tê lêdan, û bergî reng diyar dike. Çar gavên bilez.
+t-df6ead68 = Lêdera ji bo muzîka te: deng wek ku di pelê de ye tê lêdan, û bergî reng diyar dike. Çar gavên bilez.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Ji Auxio Plus tê? Statîstîk, lîsteyên lêdanê û mîhengên xwe bi yedeka wê bîne.
@@ -780,6 +780,10 @@ t-52060d99 = Tikînên nerm (−26 dB); di bit-perfect de bêdeng
 # tr: Bi têl, Bluetooth an USB
 t-08c010d0 = Bi têl, Bluetooth an USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Pirsgirêkekê ragihîne, ramanekê parve bike, an bêje tu çi difikirî
+t-58aefb5d = Pirsgirêkekê ragihîne, ramanekê parve bike, an bêje tu çi difikirî
+
 # pt: Cor de destaque
 # tr: Rengê sereke
 t-fb9c5a0a = Rengê sereke
@@ -832,10 +836,6 @@ t-6052ebb0 = Çîpên Stran, Albûm û Hunermend di encaman de
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Têkçûnek hatiye tomarkirin
-t-43cf4006 = Têkçûnek hatiye tomarkirin
-
 # pt: Idioma e toque
 # tr: Ziman û destdan
 t-24a71b8b = Ziman û destdan
@@ -859,10 +859,6 @@ t-52bb8c96 = Lîsans
 # pt: Mais tocadas primeiro
 # tr: Yên herî zêde lêdayî pêşî
 t-416ca59d = Yên herî zêde lêdayî pêşî
-
-# pt: Mandar o relatório
-# tr: Raporê bişîne
-t-f3809fff = Raporê bişîne
 
 # pt: Mandar playlists ao PC
 # tr: Lîsteyên lêdanê ji PC re bişîne
@@ -899,10 +895,6 @@ t-09f2179c = Li ser berg û qertan
 # pt: Nenhum PC
 # tr: Tu PC tune
 t-374d87f9 = Tu PC tune
-
-# pt: Nenhuma falha registrada
-# tr: Tu têkçûn nehatiye tomarkirin
-t-58416a69 = Tu têkçûn nehatiye tomarkirin
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Di “stranê dubare bike” de, di dawiyê de raweste li şûna ku ji nû ve dest pê bike
@@ -972,10 +964,6 @@ t-c2d5a4ee = Derbazkirina stranan di rawestînê de rawestayî dimîne
 # tr: Dema stran şiir tune be, li LRCLIB digere (tenê hunermend, sernav, albûm û dirêjahî tên şandin) û di sepanê de dihêle
 t-6835052f = Dema stran şiir tune be, li LRCLIB digere (tenê hunermend, sernav, albûm û dirêjahî tên şandin) û di sepanê de dihêle
 
-# pt: Relatório de diagnóstico
-# tr: Raporta teşhîsê
-t-b4214a89 = Raporta teşhîsê
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Etîketên hemû pelan ji nû ve dixwîne
 t-926cfa08 = Etîketên hemû pelan ji nû ve dixwîne
@@ -1020,9 +1008,9 @@ t-9405dfed = Tikînên kurt dema pejirandin, kişandin û berdanê
 # tr: Rojê carekê, li GitHuba Audiophile; tenê dema guhertoyeke nû hebe dibêje
 t-36de9add = Rojê carekê, li GitHuba Audiophile; tenê dema guhertoyeke nû hebe dibêje
 
-# pt: Versão, diagnóstico e licenças
-# tr: Guherto, teşhîs û destûr
-t-b6ec68c7 = Guherto, teşhîs û destûr
+# pt: Versão, feedback e licenças
+# tr: Guherto, bersiv û lîsans
+t-1772546b = Guherto, bersiv û lîsans
 
 # pt: Vibração ao tocar
 # tr: Lerzîna dema tikandinê
@@ -1472,6 +1460,22 @@ t-e013fe96 = Rêza te
 # tr: hevgirtî · {origem}
 t-b7fb14c6 = hevgirtî · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Tesadufî, da ku ez bizanim du rapor ji heman cihî hatine, bêyî ku bizanim kî ye. Ji bo guhertinê bitikîne.
+t-5adb278c = Tesadufî, da ku ez bizanim du rapor ji heman cihî hatine, bêyî ku bizanim kî ye. Ji bo guhertinê bitikîne.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Ev tiştê ku ji telefona te derketiye ye.
+t-3b49c56d = Ev tiştê ku ji telefona te derketiye ye.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile ji aliyê kesekî tenê di dema vala de tê çêkirin. Ez nabînim çi li ser telefona te diqewime: ez tenê dema kesek jê re bibêje, ji pirsgirêkê haydar dibim. Her raporek, hetta ya biçûk, ji min re dibe alîkar ku tiştan rast bikim û biryara gavê din bidim. Spas ku tu li vir î.
+t-cb6c309d = Audiophile ji aliyê kesekî tenê di dema vala de tê çêkirin. Ez nabînim çi li ser telefona te diqewime: ez tenê dema kesek jê re bibêje, ji pirsgirêkê haydar dibim. Her raporek, hetta ya biçûk, ji min re dibe alîkar ku tiştan rast bikim û biryara gavê din bidim. Spas ku tu li vir î.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Tenê ev, û ne tiştekî din, ji telefona te derdikeve. Ew diçe qutiyeke taybet ku tenê pêşdebir dixwîne. Kodên di navbera < > de li şûna nav, pel û navnîşanan in.
+t-b7c4b3a0 = Tenê ev, û ne tiştekî din, ji telefona te derdikeve. Ew diçe qutiyeke taybet ku tenê pêşdebir dixwîne. Kodên di navbera < > de li şûna nav, pel û navnîşanan in.
+
 # pt:  · direto
 # tr:  · rasterast
 t-d38f89fb = {""} · rasterast
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } ji { $esp } stranan
 # tr:  · {n} di rêzê de
 t-1a8b0741 = {""} · { $n } di rêzê de
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Tabloya PC bû qerta PC di nav Tu de
-t-56a0afb0 = Tabloya PC bû qerta PC di nav Tu de
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Tabloyên encaman û kategoriyên ji bo vekolînê
-t-90172170 = Tabloyên encaman û kategoriyên ji bo vekolînê
-
 # pt: Abrir o PC
 # tr: PC veke
 t-38bfb2c3 = PC veke
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Hevalên Soulseek, Dîroka bi roj û ev Nûjenî
-t-c878e54b = Hevalên Soulseek, Dîroka bi roj û ev Nûjenî
-
 # pt: Amigos no Soulseek
 # tr: Heval li Soulseek
 t-b8035fc3 = Heval li Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Pênc kurtebir li bin lêderê
-t-b80831e8 = Pênc kurtebir li bin lêderê
 
 # pt: Configurações e privacidade
 # tr: Mîheng û nepenîtî
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Pêbawer
 # tr: Ev telefon
 t-46cdabbc = Ev telefon
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Rêz bi bloka: blokekê tevlihev bike, dubare bike an bi tevahî derxe
-t-2fcbcd2c = Rêz bi bloka: blokekê tevlihev bike, dubare bike an bi tevahî derxe
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Albûm, hunermend, lîsteyên lêdanê û cureyan li jor bi cih bike
-t-8e4d20fc = Albûm, hunermend, lîsteyên lêdanê û cureyan li jor bi cih bike
-
 # pt: Histórico
 # tr: Dîrok
 t-c8fb2150 = Dîrok
@@ -1880,18 +1860,6 @@ t-60450e5d = ID hat kopîkirin
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Destpêka taybet: beşan hilbijêre û rêz bike
-t-0e62e948 = Destpêka taybet: beşan hilbijêre û rêz bike
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Menûya ⋯ wekî ya komputerê û lîsteyeke lêdanê ya nû bê derketina ji pelê
-t-6055ab48 = Menûya ⋯ wekî ya komputerê û lîsteyeke lêdanê ya nû bê derketina ji pelê
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Moda Birêxistinkirinê: hilde jor, daxe jêr, li cih bike û ji cih rake
-t-c45808dc = Moda Birêxistinkirinê: hilde jor, daxe jêr, li cih bike û ji cih rake
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Hêj tiştek nehatiye lêdan. Ya tu guhdarî dikî li vir, bi roj, xuya dibe.
 t-f638141c = Hêj tiştek nehatiye lêdan. Ya tu guhdarî dikî li vir, bi roj, xuya dibe.
@@ -1900,25 +1868,9 @@ t-f638141c = Hêj tiştek nehatiye lêdan. Ya tu guhdarî dikî li vir, bi roj, 
 # tr: Navê vê cîhazê
 t-c2416d13 = Navê vê cîhazê
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Fonta nû (Figtree), quncikên girovtir û îkonên ku dibêjin çi dikin
-t-76dd6dca = Fonta nû (Figtree), quncikên girovtir û îkonên ku dibêjin çi dikin
-
-# pt: Novidades
-# tr: Nûjenî
-t-8a6e2b70 = Nûjenî
-
-# pt: O que mudou em cada versão
-# tr: Di her guhertoyê de çi hat guhertin
-t-bd15e145 = Di her guhertoyê de çi hat guhertin
-
 # pt: O que você ouviu, por dia
 # tr: Ya te guhdarî kir, bi roj
 t-470f1941 = Ya te guhdarî kir, bi roj
-
-# pt: Ocultar faixas
-# tr: Stranan veşêre
-t-ceceb71b = Stranan veşêre
 
 # pt: Ontem
 # tr: Duh
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Duh
 # tr: Daxwaz, hevgirtin û kontrola PC
 t-dbe96c86 = Daxwaz, hevgirtin û kontrola PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profîl bi nav û ID ya girêdanê
-t-615ff4ae = Profîl bi nav û ID ya girêdanê
-
 # pt: Por último: {titulo} · {v}
 # tr: Ya dawî: {titulo} · {v}
 t-ec152cc2 = Ya dawî: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Rûpela stranê bi şiir, kredît û yên mîna wê
-t-35efc804 = Rûpela stranê bi şiir, kredît û yên mîna wê
-
-# pt: Página do artista com abas
-# tr: Rûpela hunermend bi tabloyan
-t-40bbcb8f = Rûpela hunermend bi tabloyan
-
-# pt: R7.1 · Design
-# tr: R7.1 · Sêwirandin
-t-534ab010 = R7.1 · Sêwirandin
-
-# pt: R7.10 · Você
-# tr: R7.10 · Tu
-t-c905f091 = R7.10 · Tu
-
-# pt: R7.4 · Início
-# tr: R7.4 · Destpêk
-t-ed048c1f = R7.4 · Destpêk
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Vekolîn
-t-8d75e44b = R7.5 · Vekolîn
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Lêgerîn û Vekolîn
-t-2bf6954f = R7.6 · Lêgerîn û Vekolîn
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Rûpel
-t-3e747cca = R7.7 · Rûpel
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Niha lê dide û rêz
-t-7b75f51a = R7.8 · Niha lê dide û rêz
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Pirtûkxane
-t-6e2a47f6 = R7.9 · Pirtûkxane
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Mini-lêderê bigire ji bo çalakiyên stranê
-t-60cbfcaf = Mini-lêderê bigire ji bo çalakiyên stranê
 
 # pt: Seu ano em música, artistas e horários
 # tr: Sala te di muzîkê, hunermend û demên rojê de
@@ -1987,10 +1891,6 @@ t-13d27cae = Sala te di muzîkê, hunermend û demên rojê de
 # pt: Tocando do histórico
 # tr: Ji dîrokê lê tê dan
 t-5b5ff66d = Ji dîrokê lê tê dan
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Herikek ji koleksiyona te bi pêşdîtinên ku ji lûtkeyê dest pê dikin
-t-8d0abcbe = Herikek ji koleksiyona te bi pêşdîtinên ku ji lûtkeyê dest pê dikin
 
 # pt: agora
 # tr: niha
@@ -4516,9 +4416,9 @@ t-a980b525 = Bi rêya xwe binivîse
 # tr: Peldank nehat vekirin
 t-7cd22b2c = Peldank nehat vekirin
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Nehat şandin: di raporê de tiştekî kesanî maye ({o}). Têketinê derxe û dîsa biceribîne.
-t-68f1815a = Nehat şandin: di raporê de tiştekî kesanî maye ({ $o }). Têketinê derxe û dîsa biceribîne.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Nehat şandin: di raporê de tiştekî kesane ma ({o}). Daneyên nenas neçalak bike û dîsa biceribîne.
+t-1bd42cc9 = Nehat şandin: di raporê de tiştekî kesane ma ({ $o }). Daneyên nenas neçalak bike û dîsa biceribîne.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Cara dawî sepan bi xwe hat girtin. Ez rapora nenas dişînim, wek ku te xwestiye.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Derbaz bike
 # tr: Niha derbaz bike
 t-8872148c = Niha derbaz bike
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Heke sepan ji nişka ve bê girtin, dikare raporeke nenas bi gavên heta çewtiyê ji min re bişîne. Bi xwerû girtî ye. Heke tu bikarî vekî, ew pir alîkariya min dike: piraniya pirsgirêkan qet nagihîjin min, ji ber ku dema kesî tune ku binivîse.
-t-46dff9c9 = Heke sepan ji nişka ve bê girtin, dikare raporeke nenas bi gavên heta çewtiyê ji min re bişîne. Bi xwerû girtî ye. Heke tu bikarî vekî, ew pir alîkariya min dike: piraniya pirsgirêkan qet nagihîjin min, ji ber ku dema kesî tune ku binivîse.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Heke sepan ji nişka ve were girtin, dikare raporekê bi gavan heta çewtiyê ji min re bişîne, bêyî navê te, şîfreyên te, pelên te an tiştê ku te nivîsandiye. Ew di rewşa neçalak de tê. Heke tu dikarî çalak bikî, pir alîkar e: piraniya pirsgirêkan qet nagihîjin min, ji ber ku kes dema nivîsandinê nîne.
+t-2b7cd085 = Heke sepan ji nişka ve were girtin, dikare raporekê bi gavan heta çewtiyê ji min re bişîne, bêyî navê te, şîfreyên te, pelên te an tiştê ku te nivîsandiye. Ew di rewşa neçalak de tê. Heke tu dikarî çalak bikî, pir alîkar e: piraniya pirsgirêkan qet nagihîjin min, ji ber ku kes dema nivîsandinê nîne.
 
 # pt: TEMA
 # tr: THEME
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Di pêvajoyê de
 # tr: Bişîne
 t-4302a4a0 = Bişîne
 
+# pt: Enviar dados anônimos
+# tr: Daneyên nenas bişîne
+t-2a935cb9 = Daneyên nenas bişîne
+
 # pt: Fechar
 # tr: Bigire
 t-7a900460 = Bigire
@@ -7880,14 +7784,6 @@ t-07a59a37 = Aciz dike
 # pt: Mandar
 # tr: Bişîne
 t-78b4aae6 = Bişîne
-
-# pt: Mandar junto o registro anônimo
-# tr: Têketina nenas jî pêve bike
-t-fd8d1cb5 = Têketina nenas jî pêve bike
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Dema sepan dikeve, rapora nenas bixweber bişîne
-t-dc69a727 = Dema sepan dikeve, rapora nenas bixweber bişîne
 
 # pt: Meus envios
 # tr: Raporên te
@@ -7933,10 +7829,6 @@ t-35086f9e = Çi dê bê şandin
 # tr: Raman
 t-e78a9b97 = Raman
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Gavên dawî di sepanê de, bêyî navê te, şîfreyên te, pelên te û tiştên ku te nivîsandine
-t-97b8f8d6 = Gavên dawî di sepanê de, bêyî navê te, şîfreyên te, pelên te û tiştên ku te nivîsandine
-
 # pt: Problema
 # tr: Pirsgirêk
 t-05f501a7 = Pirsgirêk
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Di guhertoya { $v } de çareser bû
 # tr: Di pelekê de tomar bike
 t-78f2733d = Di pelekê de tomar bike
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Gavên te yên dawî di sepanê de, di raporan de û dema ku ew digire. Heta ku tu wê neçalak bikî, çalak dimîne.
+t-753d4997 = Gavên te yên dawî di sepanê de, di raporan de û dema ku ew digire. Heta ku tu wê neçalak bikî, çalak dimîne.
+
 # pt: Sugerir uma ideia
 # tr: Ramanekê pêşniyar bike
 t-36bb9855 = Ramanekê pêşniyar bike
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Tenê dema pirsgirêk bi stranek an albûmek taybet ve girêdayî ye
-t-f1e1c351 = Tenê dema pirsgirêk bi stranek an albûmek taybet ve girêdayî ye
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Tenê di vê raporê de, dema pirsgirêk bi stranekî an albûmekê taybet re be
+t-f32175f9 = Tenê di vê raporê de, dema pirsgirêk bi stranekî an albûmekê taybet re be
 
 # pt: Tirar da lista
 # tr: Ji lîsteyê derxe
@@ -7992,10 +7888,6 @@ t-03f2e24b = Raporê nîşan bide
 # pt: Você já usa o Audiophile há uma semana
 # tr: Hefteyek e Audiophile bikar tînî
 t-7ef29758 = Hefteyek e Audiophile bikar tînî
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Her yek di Raporên te de dikarî bixwînî
-t-5487c590 = Her yek di Raporên te de dikarî bixwînî
 
 # pt: nº {n}
 # tr: jimar {n}

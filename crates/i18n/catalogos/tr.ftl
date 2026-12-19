@@ -684,9 +684,9 @@ t-0957f34b = PC'nizde Audiophile var mı?
 # tr: Auxio Plus'tan getir
 t-8bad3af6 = Auxio Plus'tan getir
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Müziğiniz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir. Üç hızlı adım.
-t-9603b8ac = Müziğiniz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir. Üç hızlı adım.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Kendi müziğin için bir oynatıcı: ses dosyada olduğu gibi çıkar ve kapaklar rengi belirler. Dört hızlı adım.
+t-df6ead68 = Kendi müziğin için bir oynatıcı: ses dosyada olduğu gibi çıkar ve kapaklar rengi belirler. Dört hızlı adım.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Auxio Plus'tan mı geliyorsunuz? İstatistiklerinizi, çalma listelerinizi ve ayarlarınızı yedeğiyle getirin.
@@ -780,6 +780,10 @@ t-52060d99 = Hafif tıklamalar (−26 dB); bit-perfect'te sessiz
 # tr: Kablolu, Bluetooth veya USB
 t-08c010d0 = Kablolu, Bluetooth veya USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Bir sorunu bildir, bir fikir paylaş ya da ne düşündüğünü söyle
+t-58aefb5d = Bir sorunu bildir, bir fikir paylaş ya da ne düşündüğünü söyle
+
 # pt: Cor de destaque
 # tr: Vurgu rengi
 t-fb9c5a0a = Vurgu rengi
@@ -832,10 +836,6 @@ t-6052ebb0 = Sonuçlarda Parçalar, Albümler ve Sanatçılar sekmeleri
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Kayıtlı bir çökme var
-t-43cf4006 = Kayıtlı bir çökme var
-
 # pt: Idioma e toque
 # tr: Dil ve dokunma
 t-24a71b8b = Dil ve dokunma
@@ -859,10 +859,6 @@ t-52bb8c96 = Lisanslar
 # pt: Mais tocadas primeiro
 # tr: Önce en çok çalınanlar
 t-416ca59d = Önce en çok çalınanlar
-
-# pt: Mandar o relatório
-# tr: Raporu gönder
-t-f3809fff = Raporu gönder
 
 # pt: Mandar playlists ao PC
 # tr: Çalma listelerini PC'ye gönder
@@ -899,10 +895,6 @@ t-09f2179c = Kapaklarda ve kartlarda
 # pt: Nenhum PC
 # tr: PC yok
 t-374d87f9 = PC yok
-
-# pt: Nenhuma falha registrada
-# tr: Kayıtlı çökme yok
-t-58416a69 = Kayıtlı çökme yok
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: “Parçayı tekrarla” modunda, bitince baştan başlamak yerine duraklar
@@ -972,10 +964,6 @@ t-c2d5a4ee = Duraklatılmışken parça atlamak duraklatılmış bırakır
 # tr: Parçada söz yoksa LRCLIB'de arar (yalnızca sanatçı, başlık, albüm ve süre gönderilir) ve uygulamada saklar
 t-6835052f = Parçada söz yoksa LRCLIB'de arar (yalnızca sanatçı, başlık, albüm ve süre gönderilir) ve uygulamada saklar
 
-# pt: Relatório de diagnóstico
-# tr: Tanılama raporu
-t-b4214a89 = Tanılama raporu
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Tüm dosyaların etiketlerini yeniden okur
 t-926cfa08 = Tüm dosyaların etiketlerini yeniden okur
@@ -1020,9 +1008,9 @@ t-9405dfed = Onaylarken, sürüklerken ve bırakırken kısa dokunuşlar
 # tr: Günde bir kez, Audiophile'ın GitHub'ında; yalnızca yeni sürüm varsa haber verir
 t-36de9add = Günde bir kez, Audiophile'ın GitHub'ında; yalnızca yeni sürüm varsa haber verir
 
-# pt: Versão, diagnóstico e licenças
-# tr: Sürüm, tanılama ve lisanslar
-t-b6ec68c7 = Sürüm, tanılama ve lisanslar
+# pt: Versão, feedback e licenças
+# tr: Sürüm, geri bildirim ve lisanslar
+t-1772546b = Sürüm, geri bildirim ve lisanslar
 
 # pt: Vibração ao tocar
 # tr: Titreşimli geri bildirim
@@ -1472,6 +1460,22 @@ t-e013fe96 = Sıranız
 # tr: eşitlendi · {origem}
 t-b7fb14c6 = eşitlendi · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Rastgele kod; iki raporun aynı yerden geldiğini, kimden geldiğini bilmeden anlayabileyim diye. Değiştirmek için dokun.
+t-5adb278c = Rastgele kod; iki raporun aynı yerden geldiğini, kimden geldiğini bilmeden anlayabileyim diye. Değiştirmek için dokun.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Bu, telefonundan çıkan şey.
+t-3b49c56d = Bu, telefonundan çıkan şey.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile, boş zamanında tek bir kişi tarafından yapılıyor. Telefonunda neler olduğunu göremiyorum: bir sorunu yalnızca biri bana anlattığında öğreniyorum. Her rapor, küçük olsa bile, şeyleri düzeltmeme ve sonra ne yapacağımı seçmeme yardımcı oluyor. Burada olduğun için teşekkürler.
+t-cb6c309d = Audiophile, boş zamanında tek bir kişi tarafından yapılıyor. Telefonunda neler olduğunu göremiyorum: bir sorunu yalnızca biri bana anlattığında öğreniyorum. Her rapor, küçük olsa bile, şeyleri düzeltmeme ve sonra ne yapacağımı seçmeme yardımcı oluyor. Burada olduğun için teşekkürler.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Telefonundan yalnızca bu çıkar, başka hiçbir şey değil. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+t-b7c4b3a0 = Telefonundan yalnızca bu çıkar, başka hiçbir şey değil. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
+
 # pt:  · direto
 # tr:  · doğrudan
 t-d38f89fb = {""} · doğrudan
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } / { $esp } parça
 # tr:  · sırada {n}
 t-1a8b0741 = {""} · sırada { $n }
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: PC sekmesi Siz içindeki PC kartı oldu
-t-56a0afb0 = PC sekmesi Siz içindeki PC kartı oldu
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Sonuç sekmeleri ve keşfedilecek kategoriler
-t-90172170 = Sonuç sekmeleri ve keşfedilecek kategoriler
-
 # pt: Abrir o PC
 # tr: PC'yi aç
 t-38bfb2c3 = PC'yi aç
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek arkadaşları, Güne göre geçmiş ve bu Yenilikler notları
-t-c878e54b = Soulseek arkadaşları, Güne göre geçmiş ve bu Yenilikler notları
-
 # pt: Amigos no Soulseek
 # tr: Soulseek'te arkadaşlar
 t-b8035fc3 = Soulseek'te arkadaşlar
-
-# pt: Cinco atalhos embaixo do player
-# tr: Oynatıcının altında beş kısayol
-t-b80831e8 = Oynatıcının altında beş kısayol
 
 # pt: Configurações e privacidade
 # tr: Ayarlar ve gizlilik
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Güvenilen
 # tr: Bu telefon
 t-46cdabbc = Bu telefon
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Bloklu sıra: karıştırın, tekrarlayın veya bir bloğu tümüyle kaldırın
-t-2fcbcd2c = Bloklu sıra: karıştırın, tekrarlayın veya bir bloğu tümüyle kaldırın
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Albümleri, sanatçıları, çalma listelerini ve türleri en üste sabitleyin
-t-8e4d20fc = Albümleri, sanatçıları, çalma listelerini ve türleri en üste sabitleyin
-
 # pt: Histórico
 # tr: Geçmiş
 t-c8fb2150 = Geçmiş
@@ -1880,18 +1860,6 @@ t-60450e5d = Kimlik kopyalandı
 # tr: Kimlik {v}…
 t-557c9a04 = Kimlik { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Özelleştirilebilir Ana sayfa: bölümleri seçin ve sıralayın
-t-0e62e948 = Özelleştirilebilir Ana sayfa: bölümleri seçin ve sıralayın
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Bilgisayardakiyle aynı ⋯ menüsü ve pencereden çıkmadan yeni çalma listesi
-t-6055ab48 = Bilgisayardakiyle aynı ⋯ menüsü ve pencereden çıkmadan yeni çalma listesi
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Düzenle modu: yukarı taşı, aşağı taşı, sabitle ve sabitlemeyi kaldır
-t-c45808dc = Düzenle modu: yukarı taşı, aşağı taşı, sabitle ve sabitlemeyi kaldır
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Henüz bir şey çalınmadı. Dinlediğiniz her şey burada, güne göre görünür.
 t-f638141c = Henüz bir şey çalınmadı. Dinlediğiniz her şey burada, güne göre görünür.
@@ -1900,25 +1868,9 @@ t-f638141c = Henüz bir şey çalınmadı. Dinlediğiniz her şey burada, güne 
 # tr: Bu cihazın adı
 t-c2416d13 = Bu cihazın adı
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Yeni yazı tipi (Figtree), daha yuvarlak köşeler ve ne işe yaradığını söyleyen simgeler
-t-76dd6dca = Yeni yazı tipi (Figtree), daha yuvarlak köşeler ve ne işe yaradığını söyleyen simgeler
-
-# pt: Novidades
-# tr: Yenilikler
-t-8a6e2b70 = Yenilikler
-
-# pt: O que mudou em cada versão
-# tr: Her sürümde neler değişti
-t-bd15e145 = Her sürümde neler değişti
-
 # pt: O que você ouviu, por dia
 # tr: Güne göre dinledikleriniz
 t-470f1941 = Güne göre dinledikleriniz
-
-# pt: Ocultar faixas
-# tr: Parçaları gizle
-t-ceceb71b = Parçaları gizle
 
 # pt: Ontem
 # tr: Dün
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Dün
 # tr: İstekler, eşitleme ve PC denetimi
 t-dbe96c86 = İstekler, eşitleme ve PC denetimi
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Ad ve eşleştirme kimliğiyle profil
-t-615ff4ae = Ad ve eşleştirme kimliğiyle profil
-
 # pt: Por último: {titulo} · {v}
 # tr: En son: {titulo} · {v}
 t-ec152cc2 = En son: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Sözler, katkıda bulunanlar ve benzerleriyle parça sayfası
-t-35efc804 = Sözler, katkıda bulunanlar ve benzerleriyle parça sayfası
-
-# pt: Página do artista com abas
-# tr: Sekmeli sanatçı sayfası
-t-40bbcb8f = Sekmeli sanatçı sayfası
-
-# pt: R7.1 · Design
-# tr: R7.1 · Tasarım
-t-534ab010 = R7.1 · Tasarım
-
-# pt: R7.10 · Você
-# tr: R7.10 · Siz
-t-c905f091 = R7.10 · Siz
-
-# pt: R7.4 · Início
-# tr: R7.4 · Ana sayfa
-t-ed048c1f = R7.4 · Ana sayfa
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Keşfet
-t-8d75e44b = R7.5 · Keşfet
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Ara ve Göz at
-t-2bf6954f = R7.6 · Ara ve Göz at
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Sayfalar
-t-3e747cca = R7.7 · Sayfalar
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Çalıyor ve sıra
-t-7b75f51a = R7.8 · Çalıyor ve sıra
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Kitaplık
-t-6e2a47f6 = R7.9 · Kitaplık
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Parçanın işlemleri için mini oynatıcıya basılı tutun
-t-60cbfcaf = Parçanın işlemleri için mini oynatıcıya basılı tutun
 
 # pt: Seu ano em música, artistas e horários
 # tr: Müzikle geçen yılınız, sanatçılarınız ve saatleriniz
@@ -1987,10 +1891,6 @@ t-13d27cae = Müzikle geçen yılınız, sanatçılarınız ve saatleriniz
 # pt: Tocando do histórico
 # tr: Geçmişten çalıyor
 t-5b5ff66d = Geçmişten çalıyor
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Koleksiyonunuzdan, önizlemeleri doruk noktasında başlayan bir akış
-t-8d0abcbe = Koleksiyonunuzdan, önizlemeleri doruk noktasında başlayan bir akış
 
 # pt: agora
 # tr: şimdi
@@ -4516,9 +4416,9 @@ t-a980b525 = Kendi tarzında yaz
 # tr: Klasör açılamadı
 t-7cd22b2c = Klasör açılamadı
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Gönderilmedi: raporda kişisel bir şey kalmış ({o}). Günlüğü çıkarıp yeniden dene.
-t-68f1815a = Gönderilmedi: raporda kişisel bir şey kalmış ({ $o }). Günlüğü çıkarıp yeniden dene.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Gönderilmedi: raporda kişisel bir şey kalmış ({o}). Anonim verileri kapat ve tekrar dene.
+t-1bd42cc9 = Gönderilmedi: raporda kişisel bir şey kalmış ({ $o }). Anonim verileri kapat ve tekrar dene.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Uygulama geçen seferde kendiliğinden kapandı. İstediğin gibi anonim raporu gönderiyorum.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Atla
 # tr: Şimdilik atla
 t-8872148c = Şimdilik atla
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Uygulama çökerse, hataya kadar olan adımları içeren anonim bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen büyük yardımı olur: sorunların çoğu bana hiç ulaşmaz, çünkü kimsenin bunları yazacak vakti olmaz.
-t-46dff9c9 = Uygulama çökerse, hataya kadar olan adımları içeren anonim bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen büyük yardımı olur: sorunların çoğu bana hiç ulaşmaz, çünkü kimsenin bunları yazacak vakti olmaz.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Uygulama kapanırsa, adını, şifrelerini, dosyalarını ve yazdıklarını içermeden, hataya kadar olan adımları içeren bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen çok yardımcı olursun: sorunların çoğu bana hiç ulaşmaz, çünkü yazacak zamanı olan kimse yok.
+t-2b7cd085 = Uygulama kapanırsa, adını, şifrelerini, dosyalarını ve yazdıklarını içermeden, hataya kadar olan adımları içeren bir raporu bana gönderebilir. Varsayılan olarak kapalıdır. Açabilirsen çok yardımcı olursun: sorunların çoğu bana hiç ulaşmaz, çünkü yazacak zamanı olan kimse yok.
 
 # pt: TEMA
 # tr: THEME
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Devam eden
 # tr: Gönder
 t-4302a4a0 = Gönder
 
+# pt: Enviar dados anônimos
+# tr: Anonim verileri gönder
+t-2a935cb9 = Anonim verileri gönder
+
 # pt: Fechar
 # tr: Kapat
 t-7a900460 = Kapat
@@ -7880,14 +7784,6 @@ t-07a59a37 = Can sıkıcı
 # pt: Mandar
 # tr: Gönder
 t-78b4aae6 = Gönder
-
-# pt: Mandar junto o registro anônimo
-# tr: Anonim günlüğü de ekle
-t-fd8d1cb5 = Anonim günlüğü de ekle
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Uygulama çöktüğünde anonim raporu otomatik gönder
-t-dc69a727 = Uygulama çöktüğünde anonim raporu otomatik gönder
 
 # pt: Meus envios
 # tr: Raporlarım
@@ -7933,10 +7829,6 @@ t-35086f9e = Gönderilecek olanlar
 # tr: Görüş
 t-e78a9b97 = Görüş
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Uygulamadaki son adımlar; adın, parolaların, dosyaların ve yazdıkların olmadan
-t-97b8f8d6 = Uygulamadaki son adımlar; adın, parolaların, dosyaların ve yazdıkların olmadan
-
 # pt: Problema
 # tr: Sorun
 t-05f501a7 = Sorun
@@ -7969,13 +7861,17 @@ t-d7a01a66 = { $v } sürümünde çözüldü
 # tr: Dosyaya kaydet
 t-78f2733d = Dosyaya kaydet
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Uygulamadaki son adımların, raporlar ve kapandığı zaman. Sen kapatana kadar açık kalır.
+t-753d4997 = Uygulamadaki son adımların, raporlar ve kapandığı zaman. Sen kapatana kadar açık kalır.
+
 # pt: Sugerir uma ideia
 # tr: Bir fikir öner
 t-36bb9855 = Bir fikir öner
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Yalnızca sorun belirli bir parça ya da albümle ilgiliyse
-t-f1e1c351 = Yalnızca sorun belirli bir parça ya da albümle ilgiliyse
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Yalnızca bu raporda, sorun belirli bir parça ya da albümle ilgiliyse
+t-f32175f9 = Yalnızca bu raporda, sorun belirli bir parça ya da albümle ilgiliyse
 
 # pt: Tirar da lista
 # tr: Listeden çıkar
@@ -7992,10 +7888,6 @@ t-03f2e24b = Raporu gör
 # pt: Você já usa o Audiophile há uma semana
 # tr: Audiophile'ı bir haftadır kullanıyorsun
 t-7ef29758 = Audiophile'ı bir haftadır kullanıyorsun
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Her birini Raporlarım bölümünden okuyabilirsin
-t-5487c590 = Her birini Raporlarım bölümünden okuyabilirsin
 
 # pt: nº {n}
 # tr: No. {n}

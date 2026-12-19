@@ -1,13 +1,13 @@
 //! Relatos ao desenvolvedor (AFAZERES, item 2): montar sem dados pessoais, mostrar o que vai sair, guardar numa
 //! fila e entregar ao receptor (`tools/receptor-feedback`), que os transforma em issues num repositório privado.
 
+use std::borrow::Cow;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
-use crate::Motor;
 use crate::anonimo::{Anonimo, Conhecidos, conferir};
 use crate::trilha;
 
@@ -78,14 +78,18 @@ pub struct Rascunho {
     pub nota: Option<u8>,
     pub contato: String,
     /// Pergunta (em português, quem lê é o desenvolvedor) e resposta.
-    pub campos: Vec<(&'static str, String)>,
-    pub com_registro: bool,
+    pub campos: Vec<(Cow<'static, str>, String)>,
+    /// Os dados anônimos (o registro e o estado do app) vão junto: a chave única da pessoa, ou o "Mandar" dela no
+    /// aviso de uma queda. Sem isto, sai só o que ela escreveu.
+    pub com_dados: bool,
     /// Deixar os nomes das músicas no registro (problema com uma faixa específica).
     pub com_musicas: bool,
     /// O registro de uma queda; `None` = a trilha desta sessão.
     pub registro: Option<String>,
     /// Estado das partes do app que só a interface conhece.
-    pub retrato: Vec<(&'static str, String)>,
+    pub retrato: Vec<(Cow<'static, str>, String)>,
+    /// Sistema e aparelho, quando quem chama sabe melhor (o celular). Vazio = o deste computador.
+    pub sistema: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -134,6 +138,15 @@ pub enum ErroRelato {
     Disco(#[from] std::io::Error),
     #[error("{0}")]
     Rede(String),
+}
+
+/// `https://` sempre; `http://` só para este computador (testes).
+pub fn endereco_valido(url: &str) -> bool {
+    let u = url.trim().to_lowercase();
+    u.starts_with("https://")
+        || u.starts_with("http://127.0.0.1")
+        || u.starts_with("http://localhost")
+        || u.starts_with("http://[::1]")
 }
 
 fn agora() -> i64 {
@@ -211,18 +224,18 @@ impl Relato {
             todos.musicas.clear();
         }
         let mut a = Anonimo::novo(&todos);
-        let campos = |a: &mut Anonimo, v: Vec<(&'static str, String)>| -> Vec<Campo> {
+        let campos = |a: &mut Anonimo, v: Vec<(Cow<'static, str>, String)>| -> Vec<Campo> {
             v.into_iter()
                 .filter(|(_, t)| !t.trim().is_empty())
                 .map(|(n, t)| Campo {
-                    nome: n.to_owned(),
+                    nome: n.into_owned(),
                     texto: a.escrito(&t.trim().chars().take(CAMPO_MAX).collect::<String>()),
                 })
                 .collect()
         };
         let cp = campos(&mut a, r.campos);
-        let rt = campos(&mut a, r.retrato);
-        let registro = if r.com_registro {
+        let rt = campos(&mut a, if r.com_dados { r.retrato } else { Vec::new() });
+        let registro = if r.com_dados && matches!(r.tipo, Tipo::Problema | Tipo::Queda) {
             let bruto = r.registro.unwrap_or_else(trilha::texto);
             // com os nomes das músicas liberados, caminhos, contas e segredos continuam saindo
             a.registro(fim_de(&bruto, REGISTRO_MAX))
@@ -235,7 +248,11 @@ impl Relato {
             tipo: r.tipo,
             instalacao: instalacao.to_owned(),
             versao: env!("CARGO_PKG_VERSION").into(),
-            sistema: sistema(),
+            sistema: if r.sistema.is_empty() {
+                sistema()
+            } else {
+                r.sistema.chars().take(120).collect()
+            },
             idioma: idioma.to_owned(),
             criado: agora(),
             gravidade: r.gravidade,
@@ -344,7 +361,7 @@ impl Correio {
         let e = if e.is_empty() { RECEPTOR } else { e };
         Self {
             pasta: dados.join("feedback"),
-            endereco: if crate::atualizacoes::endereco_valido(e) {
+            endereco: if endereco_valido(e) {
                 e.trim_end_matches('/').to_owned()
             } else {
                 String::new()
@@ -602,69 +619,6 @@ fn corpo(r: &mut ureq::http::Response<ureq::Body>) -> serde_json::Value {
         .unwrap_or_default()
 }
 
-impl Motor {
-    pub fn correio(&self) -> Correio {
-        Correio::novo(&self.locais().dados, &self.config().feedback.endereco)
-    }
-
-    /// O que este perfil sabe que não pode sair num relato.
-    pub fn conhecidos(&self) -> Conhecidos {
-        let cfg = self.config();
-        let cred = self.credenciais();
-        let mut nomes = vec![
-            cfg.soulseek.usuario.clone(),
-            cfg.lastfm.usuario.clone(),
-            cfg.listenbrainz.usuario.clone(),
-            cfg.rede.nome.clone(),
-            crate::remoto::nome_do_pc(""),
-        ];
-        nomes.extend(["USERNAME", "USER"].iter().filter_map(|v| std::env::var(v).ok()));
-        nomes.extend(cfg.soulseek.amigos.iter().map(|a| a.nome.clone()));
-        let mut musicas = Vec::new();
-        let _ = self.com_banco(|b| {
-            nomes.extend(b.aparelhos()?.into_iter().map(|a| a.nome));
-            nomes.extend(b.nomes_de_pares()?);
-            musicas = b.nomes_de_musicas()?;
-            Ok(())
-        });
-        musicas.extend(self.pedidos(500).unwrap_or_default().into_iter().map(|p| p.titulo));
-        Conhecidos {
-            nomes,
-            segredos: vec![
-                cred.lastfm.chave_api,
-                cred.lastfm.segredo,
-                cred.lastfm.sessao,
-                cred.listenbrainz.token,
-                cred.soulseek.senha,
-                cred.acoustid.chave,
-            ],
-            musicas,
-        }
-    }
-
-    /// Monta um relato com o que o motor sabe do sistema e do perfil (só contagens e chaves ligadas).
-    pub fn montar_relato(&self, mut r: Rascunho) -> Result<Relato, ErroRelato> {
-        let cfg = self.config();
-        let sim = |v: bool| if v { "sim" } else { "não" }.to_owned();
-        let c = self.contagens().unwrap_or_default();
-        r.retrato.extend([
-            ("faixas", c.faixas.to_string()),
-            ("álbuns", c.albuns.to_string()),
-            ("canal dos aparelhos ligado", sim(cfg.rede.ligada)),
-            ("saída exclusiva", sim(cfg.audio.exclusivo)),
-            (
-                "espaço livre (GB)",
-                core_pipeline::conversao::plano::espaco_livre(&self.locais().dados)
-                    .map_or_else(|| "?".into(), |b| (b / 1_000_000_000).to_string()),
-            ),
-            ("Last.fm", sim(cfg.lastfm.ligado)),
-            ("ListenBrainz", sim(cfg.listenbrainz.ligado)),
-        ]);
-        let inst = self.correio().comecar().instalacao;
-        Relato::montar(r, &self.conhecidos(), &inst, i18n::atual())
-    }
-}
-
 #[cfg(test)]
 mod testes {
     use std::io::{Read, Write};
@@ -678,17 +632,18 @@ mod testes {
             nota: Some(9),
             contato: "ana@exemplo.com".into(),
             campos: vec![
-                ("O que aconteceu", "Parou em C:\\Users\\Beltrana\\a.flac".into()),
-                ("O que esperava", "  ".into()),
+                ("O que aconteceu".into(), "Parou em C:\\Users\\Beltrana\\a.flac".into()),
+                ("O que esperava".into(), "  ".into()),
             ],
-            com_registro: true,
+            com_dados: true,
             com_musicas: false,
             registro: Some(
                 "18/12 10:02:11.001 PASSO abriu Soulseek\n18/12 10:02:12.000 app [engine] conta beltrana de \
                  10.0.0.7 tocando Elis senha s3nh4!\n18/12 10:02:13.000 AVISO [sync] falhou\n"
                     .into(),
             ),
-            retrato: vec![("Soulseek", "conectado como beltrana".into())],
+            retrato: vec![("Soulseek".into(), "conectado como beltrana".into())],
+            sistema: String::new(),
         }
     }
 
@@ -737,6 +692,23 @@ mod testes {
         r.com_musicas = true;
         let r = Relato::montar(r, &semeados(), "abc", "pt-BR").unwrap();
         assert!(r.registro.contains("Elis") && !r.registro.contains("beltrana"));
+    }
+
+    /// A chave única: desligada, nem o registro nem o estado do app saem, seja qual for o relato.
+    #[test]
+    fn sem_a_chave_so_vai_o_que_a_pessoa_escreveu() {
+        for tipo in [Tipo::Problema, Tipo::Ideia, Tipo::Opiniao] {
+            let mut r = rascunho(tipo);
+            r.com_dados = false;
+            let r = Relato::montar(r, &semeados(), "abc", "pt-BR").unwrap();
+            assert!(r.registro.is_empty() && r.passos.is_empty() && r.retrato.is_empty());
+            assert_eq!(r.campos.len(), 1);
+        }
+        let r = Relato::montar(rascunho(Tipo::Ideia), &semeados(), "abc", "pt-BR").unwrap();
+        assert!(
+            r.registro.is_empty() && !r.retrato.is_empty(),
+            "o registro é só de problemas"
+        );
     }
 
     #[test]

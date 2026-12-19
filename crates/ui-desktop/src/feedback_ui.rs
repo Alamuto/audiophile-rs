@@ -74,7 +74,6 @@ pub enum AcaoFeedback {
     Tipo(Tipo),
     Gravidade(Gravidade),
     Nota(u8),
-    Registro,
     Musicas,
     /// Monta o relato e mostra a prévia.
     Rever,
@@ -86,7 +85,8 @@ pub enum AcaoFeedback {
     Queda {
         ver: bool,
     },
-    Automatico,
+    /// A chave única dos dados anônimos.
+    Dados,
     Cartao(bool),
     Ver(String),
     Esquecer(String),
@@ -108,7 +108,6 @@ pub struct FeedbackUi {
     /// Um campo por pergunta, na ordem de [`PERGUNTAS`].
     pub campos: Vec<Entity<TextareaState>>,
     pub contato: Entity<InputState>,
-    pub com_registro: bool,
     pub com_musicas: bool,
     /// O registro da queda da sessão anterior, até a pessoa responder.
     pub queda: Option<String>,
@@ -135,7 +134,6 @@ impl FeedbackUi {
             campos,
             contato: cx
                 .new(|cx| InputState::new(window, cx).placeholder(tr!("E-mail, só se quiser resposta (opcional)"))),
-            com_registro: true,
             com_musicas: false,
             queda: None,
             pronto: None,
@@ -157,7 +155,7 @@ impl Casca {
     pub fn feedback_iniciar(&mut self, queda: Option<String>, cx: &mut Context<Self>) {
         if let Some(q) = queda {
             self.feedback.queda = Some(q);
-            if self.motor.config().feedback.automatico && self.feedback.ligado {
+            if self.motor.config().feedback.dados_anonimos && self.feedback.ligado {
                 self.mandar_queda(true, cx);
             } else {
                 self.abrir_dialogo_simples(Dialogo::Queda);
@@ -201,7 +199,7 @@ impl Casca {
     }
 
     /// O que só a interface sabe do momento.
-    fn retrato(&self) -> Vec<(&'static str, String)> {
+    fn retrato(&self) -> Vec<(std::borrow::Cow<'static, str>, String)> {
         use engine::soulseek::Estado;
         let slsk = match &self.slsk.estado {
             Estado::Conectado { .. } => "conectado".to_owned(),
@@ -214,7 +212,7 @@ impl Casca {
             Some(Err(_)) => "o roteador não abriu",
             None => "sem resposta",
         };
-        vec![
+        [
             ("tela", self.tela.chave().to_owned()),
             ("Soulseek", slsk),
             (
@@ -238,6 +236,8 @@ impl Casca {
                 (crate::render::segundos_desde_inicio() as u64 / 60).to_string(),
             ),
         ]
+        .map(|(n, t)| (n.into(), t))
+        .to_vec()
     }
 
     fn rascunho(&self, cx: &Context<Self>) -> Rascunho {
@@ -251,12 +251,13 @@ impl Casca {
                 .iter()
                 .zip(&f.campos)
                 .filter(|(p, _)| p.tipo == f.tipo)
-                .map(|(p, c)| (p.para_mim, c.read(cx).value().to_string()))
+                .map(|(p, c)| (p.para_mim.into(), c.read(cx).value().to_string()))
                 .collect(),
-            com_registro: f.com_registro && f.tipo == Tipo::Problema,
+            com_dados: self.motor.config().feedback.dados_anonimos,
             com_musicas: f.com_musicas,
             registro: None,
             retrato: self.retrato(),
+            sistema: String::new(),
         }
     }
 
@@ -267,11 +268,13 @@ impl Casca {
             nota: None,
             contato: String::new(),
             campos: Vec::new(),
-            com_registro: true,
+            // a pessoa mandou este, ou deixou a chave ligada
+            com_dados: true,
             com_musicas: false,
             registro: self.feedback.queda.clone(),
             // o retrato é o de agora, não o da queda: só o que não muda de uma sessão para a outra
             retrato: Vec::new(),
+            sistema: String::new(),
         }
     }
 
@@ -314,7 +317,7 @@ impl Casca {
     fn falha_relato(&mut self, e: &ErroRelato) {
         let texto = match e {
             ErroRelato::Pessoal(o) => trf!(
-                "Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.",
+                "Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.",
                 o = o
             ),
             e => trf!("Não deu: {e}", e = e),
@@ -433,7 +436,6 @@ impl Casca {
             AcaoFeedback::Nota(n) => {
                 self.feedback.nota = (self.feedback.nota != Some(*n)).then_some(*n);
             }
-            AcaoFeedback::Registro => self.feedback.com_registro = !self.feedback.com_registro,
             AcaoFeedback::Musicas => self.feedback.com_musicas = !self.feedback.com_musicas,
             AcaoFeedback::Rever => {
                 let r = self.rascunho(cx);
@@ -460,7 +462,6 @@ impl Casca {
                 self.aviso = None;
                 self.feedback.rolagem.set_offset(Default::default());
                 self.feedback.tipo = Tipo::Problema;
-                self.feedback.com_registro = true;
                 let t = trf!("Apareceu este erro: {erro}", erro = erro);
                 self.feedback.campos[0].update(cx, |s, cx| s.set_value(t, window, cx));
                 self.ir_pela_aba(Tela::Feedback, window, cx);
@@ -474,10 +475,10 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.mandar_queda(false, cx);
             }
-            AcaoFeedback::Automatico => {
+            AcaoFeedback::Dados => {
                 let _ = self
                     .motor
-                    .mudar_config(|c| c.feedback.automatico = !c.feedback.automatico);
+                    .mudar_config(|c| c.feedback.dados_anonimos = !c.feedback.dados_anonimos);
             }
             AcaoFeedback::Cartao(abrir) => {
                 self.motor.correio().cartao_visto();
@@ -542,7 +543,7 @@ impl Casca {
             }
             "feedback_previa" => {
                 let mut r = self.rascunho(cx);
-                r.campos = vec![("O que aconteceu", "A busca não trouxe nada.".into())];
+                r.campos = vec![("O que aconteceu".into(), "A busca não trouxe nada.".into())];
                 self.abrir_previa(r, window, cx);
             }
             "feedback_erro" => {

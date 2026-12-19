@@ -2,7 +2,6 @@ package app.audiophile
 
 import android.content.Context
 import android.os.Build
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -137,6 +136,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                             espera = 2_000L
                         }
                     }
+                    Registro.i("ligação com o PC: ${ligacao.name}, nova tentativa em até ${espera / 1000} s")
                     if (ligacao == Ligacao.Revogado) break
                     // a rede mudou (redeMudou): tenta já, sem esperar o resto da espera
                     if (withTimeoutOrNull(espera) { acordar.receive() } != null) espera = 2_000L
@@ -154,7 +154,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun redeMudou() {
         if (info == null) return
         e.escopo.launch {
-            Log.i("audiophile", "rede mudou")
+            Registro.i("rede mudou")
             ap?.let { runCatching { it.redeMudou() } }
             acordar.trySend(Unit)
             conectar()
@@ -180,7 +180,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private suspend fun lerCaminho(a: Aparelho) {
         val c = runCatching { a.caminho() }.getOrDefault("")
         if (c != caminho) {
-            Log.i("audiophile", "caminho: '$caminho' -> '$c'")
+            Registro.i("caminho: '$caminho' -> '$c'")
             caminho = c
             if (c == "direto") retomarSeAdiada()
         }
@@ -240,7 +240,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
 
     private fun tratar(x: Throwable) {
-        Log.w("audiophile", "pc", x)
+        Registro.w("pc", x)
         if (x is ErroAparelho.Remoto) {
             // só "revogado", "pendente" e "sem contato" (o núcleo daqui não alcançou o PC) mudam a ligação.
             // O resto o PC respondeu e é sobre o pedido ("o PC não está conectado ao Soulseek"): vai no aviso
@@ -297,6 +297,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     /** Operações que mudam algo: sem rede, entram na fila do aparelho e vão quando o PC voltar. */
     fun enviar(op: JSONObject, ok: String, aoAceitar: () -> Unit = {}) {
+        Registro.passo("pediu ao PC: ${op.optString("op")}")
         e.escopo.launch {
             val r = runCatching { aparelho().chamarOuEnfileirar(op.toString()) }
             r.onSuccess {
@@ -312,7 +313,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
             r.onFailure {
                 tratar(it)
-                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
+                Ui.avisarErro(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
         }
     }
@@ -423,7 +424,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             val r = runCatching { chamar(JSONObject().put("op", "receber_album").put("artista", artista).put("album", album)) }
             r.onFailure {
                 tratar(it)
-                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
+                Ui.avisarErro(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
             val j = r.getOrNull() ?: return@launch
             if (!j.optBoolean("found")) {
@@ -454,7 +455,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun controlar(op: String, extra: JSONObject.() -> Unit = {}) {
         e.escopo.launch {
             runCatching { chamar(JSONObject().put("op", op).apply(extra)) }.onFailure {
-                Ui.avisar(mensagemRemota(it) ?: tr("O PC não respondeu"))
+                Ui.avisarErro(mensagemRemota(it) ?: tr("O PC não respondeu"))
             }
             lerTocando()
         }
@@ -588,7 +589,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
         val relay = !pelaPessoa && !pedidoEsperando && soPeloRelay(a)
         withContext(Dispatchers.Main) { adiadaPeloRelay = relay }
         if (relay) {
-            Log.i("audiophile", "sincronia adiada: só pelo relay")
+            Registro.i("sincronia adiada: só pelo relay")
             return null
         }
         // a rodada é a hora de mandar de novo o que esperava (o estado da tela muda na linha principal)
@@ -640,6 +641,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             withContext(Dispatchers.Main) { erroSync = msg.replaceFirstChar { c -> c.uppercase() } }
         }
         val f = fim.getOrNull() ?: return null
+        Registro.i("sincronia: ${f.baixados} baixados, ${f.removidos} removidos")
         withContext(Dispatchers.Main) {
             ultimoSync = f
             erroSync = null

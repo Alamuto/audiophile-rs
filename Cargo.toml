@@ -11,6 +11,7 @@ members = [
     "crates/slsk-net",
     "crates/slsk-client",
     "crates/sync",
+    "crates/feedback",
     "crates/engine",
     "crates/mobile-ffi",
     "crates/i18n",

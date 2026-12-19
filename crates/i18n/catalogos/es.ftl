@@ -684,9 +684,9 @@ t-0957f34b = ¿Tienes Audiophile en el PC?
 # tr: Traer desde Auxio Plus
 t-8bad3af6 = Traer desde Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Un reproductor para tu música: el sonido sale tal como está en el archivo y las carátulas aportan el color. Son tres pasos rápidos.
-t-9603b8ac = Un reproductor para tu música: el sonido sale tal como está en el archivo y las carátulas aportan el color. Son tres pasos rápidos.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Un reproductor para tu propia música: el sonido sale tal como está en el archivo y las portadas ponen el color. Cuatro pasos rápidos.
+t-df6ead68 = Un reproductor para tu propia música: el sonido sale tal como está en el archivo y las portadas ponen el color. Cuatro pasos rápidos.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: ¿Vienes de Auxio Plus? Trae tus estadísticas, playlists y ajustes con su copia de seguridad.
@@ -780,6 +780,10 @@ t-52060d99 = Clics discretos (−26 dB); silenciados en bit-perfect
 # tr: Con cable, Bluetooth o USB
 t-08c010d0 = Con cable, Bluetooth o USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Cuenta un problema, comparte una idea o di lo que piensas
+t-58aefb5d = Cuenta un problema, comparte una idea o di lo que piensas
+
 # pt: Cor de destaque
 # tr: Color de acento
 t-fb9c5a0a = Color de acento
@@ -832,10 +836,6 @@ t-6052ebb0 = Pestañas de Pistas, Álbumes y Artistas en los resultados
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Hay un fallo registrado
-t-43cf4006 = Hay un fallo registrado
-
 # pt: Idioma e toque
 # tr: Idioma y tacto
 t-24a71b8b = Idioma y tacto
@@ -859,10 +859,6 @@ t-52bb8c96 = Licencias
 # pt: Mais tocadas primeiro
 # tr: Las más reproducidas primero
 t-416ca59d = Las más reproducidas primero
-
-# pt: Mandar o relatório
-# tr: Enviar el informe
-t-f3809fff = Enviar el informe
 
 # pt: Mandar playlists ao PC
 # tr: Enviar playlists al PC
@@ -899,10 +895,6 @@ t-09f2179c = En las carátulas y las tarjetas
 # pt: Nenhum PC
 # tr: Ningún PC
 t-374d87f9 = Ningún PC
-
-# pt: Nenhuma falha registrada
-# tr: Ningún fallo registrado
-t-58416a69 = Ningún fallo registrado
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: En “repetir la pista”, hace una pausa al final en lugar de empezar de nuevo
@@ -972,10 +964,6 @@ t-c2d5a4ee = Saltar de pista en pausa mantiene la pausa
 # tr: Cuando la pista no tiene letra, la busca en LRCLIB (solo se envían artista, título, álbum y duración) y la guarda en la app
 t-6835052f = Cuando la pista no tiene letra, la busca en LRCLIB (solo se envían artista, título, álbum y duración) y la guarda en la app
 
-# pt: Relatório de diagnóstico
-# tr: Informe de diagnóstico
-t-b4214a89 = Informe de diagnóstico
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Vuelve a leer las etiquetas de todos los archivos
 t-926cfa08 = Vuelve a leer las etiquetas de todos los archivos
@@ -1020,9 +1008,9 @@ t-9405dfed = Toques cortos al confirmar, arrastrar y soltar
 # tr: Una vez al día, en el GitHub de Audiophile; solo avisa si hay versión nueva
 t-36de9add = Una vez al día, en el GitHub de Audiophile; solo avisa si hay versión nueva
 
-# pt: Versão, diagnóstico e licenças
-# tr: Versión, diagnóstico y licencias
-t-b6ec68c7 = Versión, diagnóstico y licencias
+# pt: Versão, feedback e licenças
+# tr: Versión, comentarios y licencias
+t-1772546b = Versión, comentarios y licencias
 
 # pt: Vibração ao tocar
 # tr: Vibración al tocar
@@ -1472,6 +1460,22 @@ t-e013fe96 = Tu cola
 # tr: synced · {origem}
 t-b7fb14c6 = synced · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Aleatorio, para que yo sepa que dos reportes vinieron del mismo lugar sin saber de quién. Toca para cambiarlo.
+t-5adb278c = Aleatorio, para que yo sepa que dos reportes vinieron del mismo lugar sin saber de quién. Toca para cambiarlo.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Esto es lo que salió de tu celular.
+t-3b49c56d = Esto es lo que salió de tu celular.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile lo hace una sola persona en su tiempo libre. No veo lo que pasa en tu celular: solo me entero de un problema cuando alguien me lo cuenta. Cada reporte, aunque sea pequeño, me ayuda a arreglar cosas y a elegir qué hacer después. Gracias por estar aquí.
+t-cb6c309d = Audiophile lo hace una sola persona en su tiempo libre. No veo lo que pasa en tu celular: solo me entero de un problema cuando alguien me lo cuenta. Cada reporte, aunque sea pequeño, me ayuda a arreglar cosas y a elegir qué hacer después. Gracias por estar aquí.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Solo esto, y nada más, sale de tu celular. Va a una bandeja privada que solo lee el desarrollador. Los códigos entre < > están en lugar de nombres, archivos y direcciones.
+t-b7c4b3a0 = Solo esto, y nada más, sale de tu celular. Va a una bandeja privada que solo lee el desarrollador. Los códigos entre < > están en lugar de nombres, archivos y direcciones.
+
 # pt:  · direto
 # tr:  · directo
 t-d38f89fb = {""} · directo
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } de { $esp } pistas
 # tr:  · {n} en cola
 t-1a8b0741 = {""} · { $n } en cola
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: La pestaña PC pasó a ser la tarjeta del PC dentro de Tú
-t-56a0afb0 = La pestaña PC pasó a ser la tarjeta del PC dentro de Tú
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Pestañas de resultados y categorías para explorar
-t-90172170 = Pestañas de resultados y categorías para explorar
-
 # pt: Abrir o PC
 # tr: Abrir el PC
 t-38bfb2c3 = Abrir el PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Amigos de Soulseek, Historial por día y estas Novedades
-t-c878e54b = Amigos de Soulseek, Historial por día y estas Novedades
-
 # pt: Amigos no Soulseek
 # tr: Amigos en Soulseek
 t-b8035fc3 = Amigos en Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Cinco atajos debajo del reproductor
-t-b80831e8 = Cinco atajos debajo del reproductor
 
 # pt: Configurações e privacidade
 # tr: Configuración y privacidad
@@ -1856,14 +1844,6 @@ t-4aef7c35 = De confianza
 # tr: Este teléfono
 t-46cdabbc = Este teléfono
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Cola en bloques: mezcla, repite o quita un bloque entero
-t-2fcbcd2c = Cola en bloques: mezcla, repite o quita un bloque entero
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Fija álbumes, artistas, playlists y géneros arriba
-t-8e4d20fc = Fija álbumes, artistas, playlists y géneros arriba
-
 # pt: Histórico
 # tr: Historial
 t-c8fb2150 = Historial
@@ -1880,18 +1860,6 @@ t-60450e5d = ID copied
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Inicio personalizable: elige y ordena las secciones
-t-0e62e948 = Inicio personalizable: elige y ordena las secciones
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Menú ⋯ igual que el del ordenador y nueva playlist sin salir de la hoja
-t-6055ab48 = Menú ⋯ igual que el del ordenador y nueva playlist sin salir de la hoja
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Modo Organizar: subir, bajar, fijar y desfijar
-t-c45808dc = Modo Organizar: subir, bajar, fijar y desfijar
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Aún no has reproducido nada. Lo que escuches aparece aquí, por día.
 t-f638141c = Aún no has reproducido nada. Lo que escuches aparece aquí, por día.
@@ -1900,25 +1868,9 @@ t-f638141c = Aún no has reproducido nada. Lo que escuches aparece aquí, por d�
 # tr: Nombre de este dispositivo
 t-c2416d13 = Nombre de este dispositivo
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Nueva fuente (Figtree), esquinas más redondeadas e iconos que dicen lo que hacen
-t-76dd6dca = Nueva fuente (Figtree), esquinas más redondeadas e iconos que dicen lo que hacen
-
-# pt: Novidades
-# tr: Novedades
-t-8a6e2b70 = Novedades
-
-# pt: O que mudou em cada versão
-# tr: Qué cambió en cada versión
-t-bd15e145 = Qué cambió en cada versión
-
 # pt: O que você ouviu, por dia
 # tr: Lo que escuchaste, por día
 t-470f1941 = Lo que escuchaste, por día
-
-# pt: Ocultar faixas
-# tr: Ocultar pistas
-t-ceceb71b = Ocultar pistas
 
 # pt: Ontem
 # tr: Ayer
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Ayer
 # tr: Solicitudes, sincronización y control del PC
 t-dbe96c86 = Solicitudes, sincronización y control del PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Perfil con nombre e ID de vinculación
-t-615ff4ae = Perfil con nombre e ID de vinculación
-
 # pt: Por último: {titulo} · {v}
 # tr: Last: {titulo} · {v}
 t-ec152cc2 = Last: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Página de la pista con letra, créditos y similares
-t-35efc804 = Página de la pista con letra, créditos y similares
-
-# pt: Página do artista com abas
-# tr: Página del artista con pestañas
-t-40bbcb8f = Página del artista con pestañas
-
-# pt: R7.1 · Design
-# tr: R7.1 · Diseño
-t-534ab010 = R7.1 · Diseño
-
-# pt: R7.10 · Você
-# tr: R7.10 · Tú
-t-c905f091 = R7.10 · Tú
-
-# pt: R7.4 · Início
-# tr: R7.4 · Inicio
-t-ed048c1f = R7.4 · Inicio
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Descubrir
-t-8d75e44b = R7.5 · Descubrir
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Buscar y Explorar
-t-2bf6954f = R7.6 · Buscar y Explorar
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Pages
-t-3e747cca = R7.7 · Pages
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Reproduciendo y cola
-t-7b75f51a = R7.8 · Reproduciendo y cola
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Library
-t-6e2a47f6 = R7.9 · Library
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Mantén pulsado el minirreproductor para ver las acciones de la pista
-t-60cbfcaf = Mantén pulsado el minirreproductor para ver las acciones de la pista
 
 # pt: Seu ano em música, artistas e horários
 # tr: Tu año en música, artistas y horarios
@@ -1987,10 +1891,6 @@ t-13d27cae = Tu año en música, artistas y horarios
 # pt: Tocando do histórico
 # tr: Reproduciendo desde el historial
 t-5b5ff66d = Reproduciendo desde el historial
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Un feed de tu colección con avances que empiezan en el clímax
-t-8d0abcbe = Un feed de tu colección con avances que empiezan en el clímax
 
 # pt: agora
 # tr: ahora
@@ -4516,9 +4416,9 @@ t-a980b525 = Escríbelo a tu manera
 # tr: No se pudo abrir la carpeta
 t-7cd22b2c = No se pudo abrir la carpeta
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: No lo envié: quedó algo personal en el reporte ({o}). Quita el registro e inténtalo de nuevo.
-t-68f1815a = No lo envié: quedó algo personal en el reporte ({ $o }). Quita el registro e inténtalo de nuevo.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: No se envió: quedó algo personal en el reporte ({o}). Desactiva los datos anónimos e inténtalo de nuevo.
+t-1bd42cc9 = No se envió: quedó algo personal en el reporte ({ $o }). Desactiva los datos anónimos e inténtalo de nuevo.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: La app se cerró sola la última vez. Estoy enviando el reporte anónimo, como pediste.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Omitir
 # tr: Omitir por ahora
 t-8872148c = Omitir por ahora
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Si la app se bloquea, puede enviarme un reporte anónimo con los pasos hasta el error. Viene desactivado. Si puedes activarlo, me ayuda muchísimo: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo para escribirlos.
-t-46dff9c9 = Si la app se bloquea, puede enviarme un reporte anónimo con los pasos hasta el error. Viene desactivado. Si puedes activarlo, me ayuda muchísimo: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo para escribirlos.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
+t-2b7cd085 = Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
 
 # pt: TEMA
 # tr: THEME
@@ -7857,6 +7757,10 @@ t-a777dfd6 = En curso
 # tr: Send
 t-4302a4a0 = Send
 
+# pt: Enviar dados anônimos
+# tr: Enviar datos anónimos
+t-2a935cb9 = Enviar datos anónimos
+
 # pt: Fechar
 # tr: Cerrar
 t-7a900460 = Cerrar
@@ -7880,14 +7784,6 @@ t-07a59a37 = Molesta
 # pt: Mandar
 # tr: Enviar
 t-78b4aae6 = Enviar
-
-# pt: Mandar junto o registro anônimo
-# tr: Incluir también el registro anónimo
-t-fd8d1cb5 = Incluir también el registro anónimo
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Enviar el reporte anónimo solo cuando la app se bloquee
-t-dc69a727 = Enviar el reporte anónimo solo cuando la app se bloquee
 
 # pt: Meus envios
 # tr: Mis reportes
@@ -7933,10 +7829,6 @@ t-35086f9e = Lo que va a salir
 # tr: Opinión
 t-e78a9b97 = Opinión
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Los últimos pasos en la app, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste
-t-97b8f8d6 = Los últimos pasos en la app, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste
-
 # pt: Problema
 # tr: Problema
 t-05f501a7 = Problema
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Resuelto en la versión { $v }
 # tr: Guardar en archivo
 t-78f2733d = Guardar en archivo
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Tus últimos pasos en la app, en los reportes y cuando se cae. Se queda activado hasta que lo desactives.
+t-753d4997 = Tus últimos pasos en la app, en los reportes y cuando se cae. Se queda activado hasta que lo desactives.
+
 # pt: Sugerir uma ideia
 # tr: Sugerir una idea
 t-36bb9855 = Sugerir una idea
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Solo cuando el problema es con una pista o un álbum concreto
-t-f1e1c351 = Solo cuando el problema es con una pista o un álbum concreto
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Solo en este reporte, cuando el problema es con una pista o un álbum concreto
+t-f32175f9 = Solo en este reporte, cuando el problema es con una pista o un álbum concreto
 
 # pt: Tirar da lista
 # tr: Quitar de la lista
@@ -7992,10 +7888,6 @@ t-03f2e24b = Ver el reporte
 # pt: Você já usa o Audiophile há uma semana
 # tr: Usas Audiophile desde hace una semana
 t-7ef29758 = Usas Audiophile desde hace una semana
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Puedes leer cada uno en Mis reportes
-t-5487c590 = Puedes leer cada uno en Mis reportes
 
 # pt: nº {n}
 # tr: n.º {n}

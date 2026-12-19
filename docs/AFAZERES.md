@@ -8,7 +8,7 @@ importação do Spotify, então vem depois dos dois).
 | # | Item | Por que nesta posição | Versão prevista |
 |---|------|------------------------|-----------------|
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
-| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12; receptor no ar; falta o celular | 1.0.10 (PC) |
+| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12, celular em 19/12; receptor no ar | 1.0.10 |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
@@ -116,7 +116,9 @@ assim. Então o nosso login já devia criar a conta: alguma coisa no caminho de 
 
 ## 2. Logs anônimos e aba de Feedback
 
-> **Estado em 18/12/2026.** Pronto no PC: trilha de passos, relato anônimo com prévia, fila, envio automático
+> **Estado em 19/12/2026.** Pronto no celular (Você › Feedback, envio direto ao receptor, trilha própria, queda,
+> travamento pelo registro do Android) e com **uma chave só por aparelho**, "Enviar dados anônimos": vale para os
+> passos nos relatos e para a queda, e fica como a pessoa deixar. Pronto no PC: trilha de passos, relato anônimo com prévia, fila, envio automático
 > opcional, aba de Feedback, "Relatar isso", cartão dos 7 dias e receptor (testado neste computador com um GitHub
 > de mentira).
 >
@@ -124,7 +126,6 @@ assim. Então o nosso login já devia criar a conta: alguma coisa no caminho de 
 > antes de vencer: `tools/receptor-feedback/publicar.ps1`.
 >
 > **Falta fazer:**
-> - celular: Mais › Feedback, trilha própria e envio pelo PC;
 > - captura da janela como anexo;
 > - ideias parecidas já enviadas (mostraria texto privado de outras pessoas: precisa de outra forma);
 > - "Melhorias que vieram de vocês" (só faz sentido depois dos primeiros relatos);

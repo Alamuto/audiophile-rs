@@ -684,9 +684,9 @@ t-0957f34b = هل لديك Audiophile على الكمبيوتر؟
 # tr: الجلب من Auxio Plus
 t-8bad3af6 = الجلب من Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: مشغّل لموسيقاك: يصدر الصوت كما هو في الملف وتمنحه الأغلفة لونه. ثلاث خطوات سريعة.
-t-9603b8ac = مشغّل لموسيقاك: يصدر الصوت كما هو في الملف وتمنحه الأغلفة لونه. ثلاث خطوات سريعة.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: مشغّل لموسيقاك: يُعزف الصوت كما هو في الملف، والأغلفة تحدد اللون. أربع خطوات سريعة.
+t-df6ead68 = مشغّل لموسيقاك: يُعزف الصوت كما هو في الملف، والأغلفة تحدد اللون. أربع خطوات سريعة.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: قادم من Auxio Plus؟ اجلب إحصاءاتك وقوائم التشغيل والإعدادات عبر نسخته الاحتياطية.
@@ -780,6 +780,10 @@ t-52060d99 = نقرات خفيفة (−26 dB)؛ صامتة في وضع bit-perfe
 # tr: سلكي أو Bluetooth أو USB
 t-08c010d0 = سلكي أو Bluetooth أو USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: أبلغ عن مشكلة، أو شارك فكرة، أو قل رأيك
+t-58aefb5d = أبلغ عن مشكلة، أو شارك فكرة، أو قل رأيك
+
 # pt: Cor de destaque
 # tr: لون التمييز
 t-fb9c5a0a = لون التمييز
@@ -832,10 +836,6 @@ t-6052ebb0 = علامات الأغاني والألبومات والفنانين
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: هناك عطل مسجّل
-t-43cf4006 = هناك عطل مسجّل
-
 # pt: Idioma e toque
 # tr: اللغة واللمس
 t-24a71b8b = اللغة واللمس
@@ -859,10 +859,6 @@ t-52bb8c96 = التراخيص
 # pt: Mais tocadas primeiro
 # tr: الأكثر تشغيلًا أولًا
 t-416ca59d = الأكثر تشغيلًا أولًا
-
-# pt: Mandar o relatório
-# tr: إرسال التقرير
-t-f3809fff = إرسال التقرير
 
 # pt: Mandar playlists ao PC
 # tr: إرسال قوائم التشغيل إلى الكمبيوتر
@@ -899,10 +895,6 @@ t-09f2179c = على الأغلفة والبطاقات
 # pt: Nenhum PC
 # tr: لا يوجد كمبيوتر
 t-374d87f9 = لا يوجد كمبيوتر
-
-# pt: Nenhuma falha registrada
-# tr: لا يوجد عطل مسجّل
-t-58416a69 = لا يوجد عطل مسجّل
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: عند «تكرار الأغنية»، يتوقف مؤقتًا في النهاية بدل أن يبدأ من جديد
@@ -972,10 +964,6 @@ t-c2d5a4ee = تخطي الأغاني أثناء الإيقاف المؤقت يب
 # tr: عندما لا تحتوي الأغنية على كلمات، يبحث عنها في LRCLIB (يُرسل الفنان والعنوان والألبوم والمدة فقط) ويحفظها في التطبيق
 t-6835052f = عندما لا تحتوي الأغنية على كلمات، يبحث عنها في LRCLIB (يُرسل الفنان والعنوان والألبوم والمدة فقط) ويحفظها في التطبيق
 
-# pt: Relatório de diagnóstico
-# tr: تقرير التشخيص
-t-b4214a89 = تقرير التشخيص
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: يعيد قراءة علامات كل الملفات
 t-926cfa08 = يعيد قراءة علامات كل الملفات
@@ -1020,9 +1008,9 @@ t-9405dfed = نقرات قصيرة عند التأكيد والسحب والإف
 # tr: مرة يوميًا على GitHub الخاص بـAudiophile؛ ينبّه فقط عند وجود إصدار جديد
 t-36de9add = مرة يوميًا على GitHub الخاص بـAudiophile؛ ينبّه فقط عند وجود إصدار جديد
 
-# pt: Versão, diagnóstico e licenças
-# tr: الإصدار والتشخيص والتراخيص
-t-b6ec68c7 = الإصدار والتشخيص والتراخيص
+# pt: Versão, feedback e licenças
+# tr: الإصدار والملاحظات والتراخيص
+t-1772546b = الإصدار والملاحظات والتراخيص
 
 # pt: Vibração ao tocar
 # tr: الاهتزاز عند اللمس
@@ -1472,6 +1460,22 @@ t-e013fe96 = قائمة انتظارك
 # tr: متزامنة · {origem}
 t-b7fb14c6 = متزامنة · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: عشوائي، حتى أعرف أن تقريرين وصلا من المصدر نفسه دون أن أعرف من هو. اضغط للتغيير.
+t-5adb278c = عشوائي، حتى أعرف أن تقريرين وصلا من المصدر نفسه دون أن أعرف من هو. اضغط للتغيير.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: هذا ما خرج من هاتفك.
+t-3b49c56d = هذا ما خرج من هاتفك.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: يطوّر Audiophile شخص واحد في وقت فراغه. لا أرى ما يحدث على هاتفك: لا أعرف بالمشكلة إلا عندما يخبرني أحد بها. كل تقرير، ولو كان صغيرًا، يساعدني على الإصلاح واختيار الخطوة التالية. شكرًا لوجودك هنا.
+t-cb6c309d = يطوّر Audiophile شخص واحد في وقت فراغه. لا أرى ما يحدث على هاتفك: لا أعرف بالمشكلة إلا عندما يخبرني أحد بها. كل تقرير، ولو كان صغيرًا، يساعدني على الإصلاح واختيار الخطوة التالية. شكرًا لوجودك هنا.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: هذا فقط، ولا شيء غيره، يخرج من هاتفك. يذهب إلى صندوق خاص لا يقرأه سوى المطوّر. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+t-b7c4b3a0 = هذا فقط، ولا شيء غيره، يخرج من هاتفك. يذهب إلى صندوق خاص لا يقرأه سوى المطوّر. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
+
 # pt:  · direto
 # tr:  · مباشر
 t-d38f89fb = {""} · مباشر
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } من { $esp } أغنية
 # tr:  · {n} في الطابور
 t-1a8b0741 = {""} · { $n } في الطابور
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: أصبح تبويب الكمبيوتر بطاقة الكمبيوتر داخل «أنت»
-t-56a0afb0 = أصبح تبويب الكمبيوتر بطاقة الكمبيوتر داخل «أنت»
-
-# pt: Abas de resultado e categorias para explorar
-# tr: تبويبات النتائج وفئات للاستكشاف
-t-90172170 = تبويبات النتائج وفئات للاستكشاف
-
 # pt: Abrir o PC
 # tr: فتح الكمبيوتر
 t-38bfb2c3 = فتح الكمبيوتر
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: أصدقاء Soulseek والسجل حسب اليوم وهذه المستجدات
-t-c878e54b = أصدقاء Soulseek والسجل حسب اليوم وهذه المستجدات
-
 # pt: Amigos no Soulseek
 # tr: الأصدقاء على Soulseek
 t-b8035fc3 = الأصدقاء على Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: خمسة اختصارات أسفل المشغّل
-t-b80831e8 = خمسة اختصارات أسفل المشغّل
 
 # pt: Configurações e privacidade
 # tr: الإعدادات والخصوصية
@@ -1856,14 +1844,6 @@ t-4aef7c35 = موثوق
 # tr: هذا الهاتف
 t-46cdabbc = هذا الهاتف
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: قائمة انتظار بكتل: اخلط كتلة أو كررها أو أزلها كاملة
-t-2fcbcd2c = قائمة انتظار بكتل: اخلط كتلة أو كررها أو أزلها كاملة
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: ثبّت الألبومات والفنانين وقوائم التشغيل والأنواع في الأعلى
-t-8e4d20fc = ثبّت الألبومات والفنانين وقوائم التشغيل والأنواع في الأعلى
-
 # pt: Histórico
 # tr: السجل
 t-c8fb2150 = السجل
@@ -1880,18 +1860,6 @@ t-60450e5d = تم نسخ المعرّف
 # tr: المعرّف {v}…
 t-557c9a04 = المعرّف { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: رئيسية قابلة للتخصيص: اختر الأقسام ورتّبها
-t-0e62e948 = رئيسية قابلة للتخصيص: اختر الأقسام ورتّبها
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: قائمة ⋯ مثل التي في الكمبيوتر، وقائمة تشغيل جديدة دون مغادرة النافذة
-t-6055ab48 = قائمة ⋯ مثل التي في الكمبيوتر، وقائمة تشغيل جديدة دون مغادرة النافذة
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: وضع التنظيم: نقل للأعلى والأسفل وتثبيت وإلغاء تثبيت
-t-c45808dc = وضع التنظيم: نقل للأعلى والأسفل وتثبيت وإلغاء تثبيت
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: لم يُشغَّل شيء بعد. ما تستمع إليه يظهر هنا، حسب اليوم.
 t-f638141c = لم يُشغَّل شيء بعد. ما تستمع إليه يظهر هنا، حسب اليوم.
@@ -1900,25 +1868,9 @@ t-f638141c = لم يُشغَّل شيء بعد. ما تستمع إليه يظه�
 # tr: اسم هذا الجهاز
 t-c2416d13 = اسم هذا الجهاز
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: خط جديد (Figtree) وزوايا أكثر استدارة وأيقونات تعبّر عن وظيفتها
-t-76dd6dca = خط جديد (Figtree) وزوايا أكثر استدارة وأيقونات تعبّر عن وظيفتها
-
-# pt: Novidades
-# tr: المستجدات
-t-8a6e2b70 = المستجدات
-
-# pt: O que mudou em cada versão
-# tr: ما تغيّر في كل إصدار
-t-bd15e145 = ما تغيّر في كل إصدار
-
 # pt: O que você ouviu, por dia
 # tr: ما استمعت إليه، حسب اليوم
 t-470f1941 = ما استمعت إليه، حسب اليوم
-
-# pt: Ocultar faixas
-# tr: إخفاء الأغاني
-t-ceceb71b = إخفاء الأغاني
 
 # pt: Ontem
 # tr: أمس
@@ -1928,57 +1880,9 @@ t-0bf5e492 = أمس
 # tr: الطلبات والمزامنة والتحكم في الكمبيوتر
 t-dbe96c86 = الطلبات والمزامنة والتحكم في الكمبيوتر
 
-# pt: Perfil com nome e ID de pareamento
-# tr: ملف شخصي بالاسم ومعرّف الإقران
-t-615ff4ae = ملف شخصي بالاسم ومعرّف الإقران
-
 # pt: Por último: {titulo} · {v}
 # tr: الأخير: {titulo} · {v}
 t-ec152cc2 = الأخير: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: صفحة الأغنية بالكلمات والمساهمين وأغانٍ مشابهة
-t-35efc804 = صفحة الأغنية بالكلمات والمساهمين وأغانٍ مشابهة
-
-# pt: Página do artista com abas
-# tr: صفحة الفنان بتبويبات
-t-40bbcb8f = صفحة الفنان بتبويبات
-
-# pt: R7.1 · Design
-# tr: R7.1 · التصميم
-t-534ab010 = R7.1 · التصميم
-
-# pt: R7.10 · Você
-# tr: R7.10 · أنت
-t-c905f091 = R7.10 · أنت
-
-# pt: R7.4 · Início
-# tr: R7.4 · الرئيسية
-t-ed048c1f = R7.4 · الرئيسية
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · اكتشف
-t-8d75e44b = R7.5 · اكتشف
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · البحث والاستكشاف
-t-2bf6954f = R7.6 · البحث والاستكشاف
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · الصفحات
-t-3e747cca = R7.7 · الصفحات
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · قيد التشغيل وقائمة الانتظار
-t-7b75f51a = R7.8 · قيد التشغيل وقائمة الانتظار
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · المكتبة
-t-6e2a47f6 = R7.9 · المكتبة
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: اضغط مطولًا على المشغّل المصغّر لإجراءات الأغنية
-t-60cbfcaf = اضغط مطولًا على المشغّل المصغّر لإجراءات الأغنية
 
 # pt: Seu ano em música, artistas e horários
 # tr: عامك في الموسيقى والفنانون وأوقات اليوم
@@ -1987,10 +1891,6 @@ t-13d27cae = عامك في الموسيقى والفنانون وأوقات ال
 # pt: Tocando do histórico
 # tr: التشغيل من السجل
 t-5b5ff66d = التشغيل من السجل
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: موجز من مجموعتك بمعاينات تبدأ من الذروة
-t-8d0abcbe = موجز من مجموعتك بمعاينات تبدأ من الذروة
 
 # pt: agora
 # tr: الآن
@@ -4516,9 +4416,9 @@ t-a980b525 = اكتب بالطريقة التي تناسبك
 # tr: تعذّر فتح المجلد
 t-7cd22b2c = تعذّر فتح المجلد
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: لم يُرسل: بقي في التقرير شيء شخصي ({o}). أزل السجل وأعد المحاولة.
-t-68f1815a = لم يُرسل: بقي في التقرير شيء شخصي ({ $o }). أزل السجل وأعد المحاولة.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: لم يُرسل: بقي في التقرير شيء شخصي ({o}). أوقف البيانات المجهولة وحاول مرة أخرى.
+t-1bd42cc9 = لم يُرسل: بقي في التقرير شيء شخصي ({ $o }). أوقف البيانات المجهولة وحاول مرة أخرى.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: أُغلق التطبيق من تلقاء نفسه في المرة الماضية. أُرسل الآن التقرير المجهول كما طلبت.
@@ -5489,9 +5389,9 @@ t-10973eb5 = تخطّي
 # tr: تخطّي الآن
 t-8872148c = تخطّي الآن
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: إذا تعطّل التطبيق، يمكنه أن يرسل إليّ تقريرًا مجهولًا يتضمن الخطوات التي أدت إلى الخطأ. هذا متوقف افتراضيًا. إن استطعت تشغيله فسيساعدني ذلك كثيرًا: معظم المشكلات لا تصل إليّ أبدًا، لأن لا أحد يجد الوقت لكتابتها.
-t-46dff9c9 = إذا تعطّل التطبيق، يمكنه أن يرسل إليّ تقريرًا مجهولًا يتضمن الخطوات التي أدت إلى الخطأ. هذا متوقف افتراضيًا. إن استطعت تشغيله فسيساعدني ذلك كثيرًا: معظم المشكلات لا تصل إليّ أبدًا، لأن لا أحد يجد الوقت لكتابتها.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: إذا تعطّل التطبيق، يمكنه أن يرسل لي تقريرًا بالخطوات حتى الخطأ، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته. وهو مُعطّل افتراضيًا. إن أمكن تشغيله فسيساعدني كثيرًا: معظم المشكلات لا تصلني أبدًا لأن أحدًا لا يجد الوقت للكتابة.
+t-2b7cd085 = إذا تعطّل التطبيق، يمكنه أن يرسل لي تقريرًا بالخطوات حتى الخطأ، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته. وهو مُعطّل افتراضيًا. إن أمكن تشغيله فسيساعدني كثيرًا: معظم المشكلات لا تصلني أبدًا لأن أحدًا لا يجد الوقت للكتابة.
 
 # pt: TEMA
 # tr: السمة
@@ -7857,6 +7757,10 @@ t-a777dfd6 = قيد التقدم
 # tr: إرسال
 t-4302a4a0 = إرسال
 
+# pt: Enviar dados anônimos
+# tr: إرسال البيانات المجهولة
+t-2a935cb9 = إرسال البيانات المجهولة
+
 # pt: Fechar
 # tr: إغلاق
 t-7a900460 = إغلاق
@@ -7880,14 +7784,6 @@ t-07a59a37 = مزعج
 # pt: Mandar
 # tr: إرسال
 t-78b4aae6 = إرسال
-
-# pt: Mandar junto o registro anônimo
-# tr: إرفاق السجل المجهول أيضًا
-t-fd8d1cb5 = إرفاق السجل المجهول أيضًا
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: إرسال التقرير المجهول تلقائيًا عند تعطّل التطبيق
-t-dc69a727 = إرسال التقرير المجهول تلقائيًا عند تعطّل التطبيق
 
 # pt: Meus envios
 # tr: تقاريري
@@ -7933,10 +7829,6 @@ t-35086f9e = ما سيُرسل
 # tr: رأي
 t-e78a9b97 = رأي
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: آخر الخطوات داخل التطبيق، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته
-t-97b8f8d6 = آخر الخطوات داخل التطبيق، دون اسمك أو كلمات مرورك أو ملفاتك أو ما كتبته
-
 # pt: Problema
 # tr: مشكلة
 t-05f501a7 = مشكلة
@@ -7969,13 +7861,17 @@ t-d7a01a66 = تم الحل في الإصدار { $v }
 # tr: حفظ في ملف
 t-78f2733d = حفظ في ملف
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: آخر خطواتك في التطبيق، وفي التقارير، وعند تعطّله. تبقى مفعّلة حتى تعطّلها.
+t-753d4997 = آخر خطواتك في التطبيق، وفي التقارير، وعند تعطّله. تبقى مفعّلة حتى تعطّلها.
+
 # pt: Sugerir uma ideia
 # tr: اقتراح فكرة
 t-36bb9855 = اقتراح فكرة
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: فقط عندما تتعلق المشكلة بمقطع أو ألبوم محدد
-t-f1e1c351 = فقط عندما تتعلق المشكلة بمقطع أو ألبوم محدد
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: في هذا التقرير فقط، عندما تكون المشكلة في مقطع أو ألبوم محدد
+t-f32175f9 = في هذا التقرير فقط، عندما تكون المشكلة في مقطع أو ألبوم محدد
 
 # pt: Tirar da lista
 # tr: إزالة من القائمة
@@ -7992,10 +7888,6 @@ t-03f2e24b = عرض التقرير
 # pt: Você já usa o Audiophile há uma semana
 # tr: تستخدم Audiophile منذ أسبوع
 t-7ef29758 = تستخدم Audiophile منذ أسبوع
-
-# pt: Você pode ler cada um em Meus envios
-# tr: يمكنك قراءة كل تقرير في تقاريري
-t-5487c590 = يمكنك قراءة كل تقرير في تقاريري
 
 # pt: nº {n}
 # tr: رقم {n}

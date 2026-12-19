@@ -684,9 +684,9 @@ t-0957f34b = Har du Audiophile på din PC?
 # tr: Hämta från Auxio Plus
 t-8bad3af6 = Hämta från Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: En spelare för din musik: ljudet kommer ut precis som i filen och omslagen ger färgen. Tre snabba steg.
-t-9603b8ac = En spelare för din musik: ljudet kommer ut precis som i filen och omslagen ger färgen. Tre snabba steg.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: En spelare för din egen musik: ljudet kommer ut precis som det är i filen och omslagen sätter färgen. Fyra snabba steg.
+t-df6ead68 = En spelare för din egen musik: ljudet kommer ut precis som det är i filen och omslagen sätter färgen. Fyra snabba steg.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Kommer du från Auxio Plus? Hämta statistiken, spellistorna och inställningarna via dess säkerhetskopia.
@@ -780,6 +780,10 @@ t-52060d99 = Diskreta klick (−26 dB); avstängda vid bit-perfect
 # tr: Med kabel, Bluetooth eller USB
 t-08c010d0 = Med kabel, Bluetooth eller USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Rapportera ett problem, dela en idé eller säg vad du tycker
+t-58aefb5d = Rapportera ett problem, dela en idé eller säg vad du tycker
+
 # pt: Cor de destaque
 # tr: Accentfärg
 t-fb9c5a0a = Accentfärg
@@ -832,10 +836,6 @@ t-6052ebb0 = Chips för Låtar, Album och Artister i resultaten
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Det finns en registrerad krasch
-t-43cf4006 = Det finns en registrerad krasch
-
 # pt: Idioma e toque
 # tr: Språk och känsel
 t-24a71b8b = Språk och känsel
@@ -859,10 +859,6 @@ t-52bb8c96 = Licenser
 # pt: Mais tocadas primeiro
 # tr: Mest spelade först
 t-416ca59d = Mest spelade först
-
-# pt: Mandar o relatório
-# tr: Skicka rapporten
-t-f3809fff = Skicka rapporten
 
 # pt: Mandar playlists ao PC
 # tr: Skicka spellistor till PC:n
@@ -899,10 +895,6 @@ t-09f2179c = På omslag och kort
 # pt: Nenhum PC
 # tr: Ingen PC
 t-374d87f9 = Ingen PC
-
-# pt: Nenhuma falha registrada
-# tr: Ingen krasch registrerad
-t-58416a69 = Ingen krasch registrerad
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Vid ”upprepa låten” pausar den i slutet i stället för att börja om
@@ -972,10 +964,6 @@ t-c2d5a4ee = Att hoppa mellan låtar medan den är pausad håller den pausad
 # tr: När låten saknar text söker den på LRCLIB (bara artist, titel, album och längd skickas) och sparar den i appen
 t-6835052f = När låten saknar text söker den på LRCLIB (bara artist, titel, album och längd skickas) och sparar den i appen
 
-# pt: Relatório de diagnóstico
-# tr: Diagnosrapport
-t-b4214a89 = Diagnosrapport
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Läser om taggarna i alla filer
 t-926cfa08 = Läser om taggarna i alla filer
@@ -1020,9 +1008,9 @@ t-9405dfed = Korta tryck vid bekräftelse, drag och släpp
 # tr: En gång om dagen, på Audiophiles GitHub; säger bara till vid ny version
 t-36de9add = En gång om dagen, på Audiophiles GitHub; säger bara till vid ny version
 
-# pt: Versão, diagnóstico e licenças
-# tr: Version, diagnostik och licenser
-t-b6ec68c7 = Version, diagnostik och licenser
+# pt: Versão, feedback e licenças
+# tr: Version, feedback och licenser
+t-1772546b = Version, feedback och licenser
 
 # pt: Vibração ao tocar
 # tr: Haptisk respons
@@ -1472,6 +1460,22 @@ t-e013fe96 = Din kö
 # tr: synkad · {origem}
 t-b7fb14c6 = synkad · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Slumpmässig kod, så att jag kan se att två rapporter kom från samma ställe utan att veta vems de är. Tryck för att byta.
+t-5adb278c = Slumpmässig kod, så att jag kan se att två rapporter kom från samma ställe utan att veta vems de är. Tryck för att byta.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Det här är vad som lämnade din telefon.
+t-3b49c56d = Det här är vad som lämnade din telefon.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile görs av en enda person på fritiden. Jag kan inte se vad som händer i din telefon: jag får bara veta om ett problem när någon berättar. Varje rapport, även en liten, hjälper mig att fixa saker och välja vad jag gör härnäst. Tack för att du är här.
+t-cb6c309d = Audiophile görs av en enda person på fritiden. Jag kan inte se vad som händer i din telefon: jag får bara veta om ett problem när någon berättar. Varje rapport, även en liten, hjälper mig att fixa saker och välja vad jag gör härnäst. Tack för att du är här.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Bara detta, och inget mer, lämnar din telefon. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
+t-b7c4b3a0 = Bara detta, och inget mer, lämnar din telefon. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
+
 # pt:  · direto
 # tr:  · direkt
 t-d38f89fb = {""} · direkt
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } av { $esp } låtar
 # tr:  · {n} i kö
 t-1a8b0741 = {""} · { $n } i kö
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Fliken PC blev PC-kortet i Du
-t-56a0afb0 = Fliken PC blev PC-kortet i Du
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Resultatflikar och kategorier att utforska
-t-90172170 = Resultatflikar och kategorier att utforska
-
 # pt: Abrir o PC
 # tr: Öppna PC:n
 t-38bfb2c3 = Öppna PC:n
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek-vänner, Historik per dag och de här Nyheterna
-t-c878e54b = Soulseek-vänner, Historik per dag och de här Nyheterna
-
 # pt: Amigos no Soulseek
 # tr: Vänner på Soulseek
 t-b8035fc3 = Vänner på Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Fem genvägar under spelaren
-t-b80831e8 = Fem genvägar under spelaren
 
 # pt: Configurações e privacidade
 # tr: Inställningar och integritet
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Betrodd
 # tr: Den här mobilen
 t-46cdabbc = Den här mobilen
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Kö i block: blanda, upprepa eller ta bort ett helt block
-t-2fcbcd2c = Kö i block: blanda, upprepa eller ta bort ett helt block
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Fäst album, artister, spellistor och genrer högst upp
-t-8e4d20fc = Fäst album, artister, spellistor och genrer högst upp
-
 # pt: Histórico
 # tr: Historik
 t-c8fb2150 = Historik
@@ -1880,18 +1860,6 @@ t-60450e5d = ID kopierat
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Anpassningsbar Hem: välj och ordna sektionerna
-t-0e62e948 = Anpassningsbar Hem: välj och ordna sektionerna
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: ⋯-meny som på datorn och ny spellista utan att lämna arket
-t-6055ab48 = ⋯-meny som på datorn och ny spellista utan att lämna arket
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Läget Organisera: flytta upp, flytta ned, fäst och lossa
-t-c45808dc = Läget Organisera: flytta upp, flytta ned, fäst och lossa
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Inget spelat ännu. Det du lyssnar på visas här, per dag.
 t-f638141c = Inget spelat ännu. Det du lyssnar på visas här, per dag.
@@ -1900,25 +1868,9 @@ t-f638141c = Inget spelat ännu. Det du lyssnar på visas här, per dag.
 # tr: Den här enhetens namn
 t-c2416d13 = Den här enhetens namn
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Nytt typsnitt (Figtree), rundare hörn och ikoner som visar vad de gör
-t-76dd6dca = Nytt typsnitt (Figtree), rundare hörn och ikoner som visar vad de gör
-
-# pt: Novidades
-# tr: Nyheter
-t-8a6e2b70 = Nyheter
-
-# pt: O que mudou em cada versão
-# tr: Vad som ändrats i varje version
-t-bd15e145 = Vad som ändrats i varje version
-
 # pt: O que você ouviu, por dia
 # tr: Vad du lyssnade på, per dag
 t-470f1941 = Vad du lyssnade på, per dag
-
-# pt: Ocultar faixas
-# tr: Dölj låtar
-t-ceceb71b = Dölj låtar
 
 # pt: Ontem
 # tr: Igår
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Igår
 # tr: Begäranden, synkronisering och styrning av PC:n
 t-dbe96c86 = Begäranden, synkronisering och styrning av PC:n
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profil med namn och ihopparnings-ID
-t-615ff4ae = Profil med namn och ihopparnings-ID
-
 # pt: Por último: {titulo} · {v}
 # tr: Senast: {titulo} · {v}
 t-ec152cc2 = Senast: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Låtsida med text, medverkande och liknande låtar
-t-35efc804 = Låtsida med text, medverkande och liknande låtar
-
-# pt: Página do artista com abas
-# tr: Artistsida med flikar
-t-40bbcb8f = Artistsida med flikar
-
-# pt: R7.1 · Design
-# tr: R7.1 · Design
-t-534ab010 = R7.1 · Design
-
-# pt: R7.10 · Você
-# tr: R7.10 · Du
-t-c905f091 = R7.10 · Du
-
-# pt: R7.4 · Início
-# tr: R7.4 · Hem
-t-ed048c1f = R7.4 · Hem
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Upptäck
-t-8d75e44b = R7.5 · Upptäck
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Sök och Utforska
-t-2bf6954f = R7.6 · Sök och Utforska
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Sidor
-t-3e747cca = R7.7 · Sidor
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Spelas nu och kö
-t-7b75f51a = R7.8 · Spelas nu och kö
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Bibliotek
-t-6e2a47f6 = R7.9 · Bibliotek
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Håll in minispelaren för låtens åtgärder
-t-60cbfcaf = Håll in minispelaren för låtens åtgärder
 
 # pt: Seu ano em música, artistas e horários
 # tr: Ditt musikår, artister och tider på dygnet
@@ -1987,10 +1891,6 @@ t-13d27cae = Ditt musikår, artister och tider på dygnet
 # pt: Tocando do histórico
 # tr: Spelas från historiken
 t-5b5ff66d = Spelas från historiken
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Ett flöde från din samling med förhandslyssningar som börjar vid klimax
-t-8d0abcbe = Ett flöde från din samling med förhandslyssningar som börjar vid klimax
 
 # pt: agora
 # tr: nu
@@ -4516,9 +4416,9 @@ t-a980b525 = Skriv på ditt sätt
 # tr: Det gick inte att öppna mappen
 t-7cd22b2c = Det gick inte att öppna mappen
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Jag skickade inte: något personligt finns kvar i rapporten ({o}). Ta bort loggen och försök igen.
-t-68f1815a = Jag skickade inte: något personligt finns kvar i rapporten ({ $o }). Ta bort loggen och försök igen.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Inte skickat: något personligt finns kvar i rapporten ({o}). Stäng av anonyma data och försök igen.
+t-1bd42cc9 = Inte skickat: något personligt finns kvar i rapporten ({ $o }). Stäng av anonyma data och försök igen.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Hoppa över
 # tr: Hoppa över för nu
 t-8872148c = Hoppa över för nu
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Om appen kraschar kan den skicka en anonym rapport till mig med stegen fram till felet. Den är avstängd från början. Om du kan slå på den hjälper det mig mycket: de flesta problem når aldrig mig, eftersom ingen har tid att skriva ner dem.
-t-46dff9c9 = Om appen kraschar kan den skicka en anonym rapport till mig med stegen fram till felet. Den är avstängd från början. Om du kan slå på den hjälper det mig mycket: de flesta problem når aldrig mig, eftersom ingen har tid att skriva ner dem.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
+t-2b7cd085 = Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
 
 # pt: TEMA
 # tr: THEME
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Pågår
 # tr: Skicka
 t-4302a4a0 = Skicka
 
+# pt: Enviar dados anônimos
+# tr: Skicka anonyma data
+t-2a935cb9 = Skicka anonyma data
+
 # pt: Fechar
 # tr: Stäng
 t-7a900460 = Stäng
@@ -7880,14 +7784,6 @@ t-07a59a37 = Irriterar
 # pt: Mandar
 # tr: Skicka
 t-78b4aae6 = Skicka
-
-# pt: Mandar junto o registro anônimo
-# tr: Bifoga även den anonyma loggen
-t-fd8d1cb5 = Bifoga även den anonyma loggen
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Skicka den anonyma rapporten automatiskt när appen kraschar
-t-dc69a727 = Skicka den anonyma rapporten automatiskt när appen kraschar
 
 # pt: Meus envios
 # tr: Mina rapporter
@@ -7933,10 +7829,6 @@ t-35086f9e = Det som ska skickas
 # tr: Åsikt
 t-e78a9b97 = Åsikt
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: De sista stegen i appen, utan ditt namn, dina lösenord, dina filer eller det du skrev
-t-97b8f8d6 = De sista stegen i appen, utan ditt namn, dina lösenord, dina filer eller det du skrev
-
 # pt: Problema
 # tr: Problem
 t-05f501a7 = Problem
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Löst i version { $v }
 # tr: Spara till fil
 t-78f2733d = Spara till fil
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Dina senaste steg i appen, i rapporterna och när den kraschar. Förblir på tills du stänger av det.
+t-753d4997 = Dina senaste steg i appen, i rapporterna och när den kraschar. Förblir på tills du stänger av det.
+
 # pt: Sugerir uma ideia
 # tr: Föreslå en idé
 t-36bb9855 = Föreslå en idé
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Bara när problemet gäller ett visst spår eller album
-t-f1e1c351 = Bara när problemet gäller ett visst spår eller album
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Bara i den här rapporten, när problemet gäller ett visst spår eller album
+t-f32175f9 = Bara i den här rapporten, när problemet gäller ett visst spår eller album
 
 # pt: Tirar da lista
 # tr: Ta bort från listan
@@ -7992,10 +7888,6 @@ t-03f2e24b = Visa rapporten
 # pt: Você já usa o Audiophile há uma semana
 # tr: Du har använt Audiophile i en vecka
 t-7ef29758 = Du har använt Audiophile i en vecka
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Du kan läsa var och en under Mina rapporter
-t-5487c590 = Du kan läsa var och en under Mina rapporter
 
 # pt: nº {n}
 # tr: nr {n}

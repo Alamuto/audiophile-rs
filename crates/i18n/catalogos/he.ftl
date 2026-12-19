@@ -684,9 +684,9 @@ t-0957f34b = יש לך Audiophile במחשב?
 # tr: העברה מ-Auxio Plus
 t-8bad3af6 = העברה מ-Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: נגן למוזיקה שלך: הצליל יוצא בדיוק כמו בקובץ והעטיפות נותנות את הצבע. שלושה שלבים קצרים.
-t-9603b8ac = נגן למוזיקה שלך: הצליל יוצא בדיוק כמו בקובץ והעטיפות נותנות את הצבע. שלושה שלבים קצרים.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: נגן למוזיקה שלך: הצליל יוצא כמו שהוא בקובץ, והעטיפות קובעות את הצבע. ארבעה צעדים מהירים.
+t-df6ead68 = נגן למוזיקה שלך: הצליל יוצא כמו שהוא בקובץ, והעטיפות קובעות את הצבע. ארבעה צעדים מהירים.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: מגיעים מ-Auxio Plus? הביאו את הסטטיסטיקות, הפלייליסטים וההגדרות מהגיבוי שלו.
@@ -780,6 +780,10 @@ t-52060d99 = צלילי הקשה עדינים (‎−26 dB); מושתקים ב-b
 # tr: קווי, Bluetooth או USB
 t-08c010d0 = קווי, Bluetooth או USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: לדווח על בעיה, לשתף רעיון או לומר מה דעתך
+t-58aefb5d = לדווח על בעיה, לשתף רעיון או לומר מה דעתך
+
 # pt: Cor de destaque
 # tr: צבע בולט
 t-fb9c5a0a = צבע בולט
@@ -832,10 +836,6 @@ t-6052ebb0 = לשוניות רצועות, אלבומים ואמנים בתוצא
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: נרשמה קריסה
-t-43cf4006 = נרשמה קריסה
-
 # pt: Idioma e toque
 # tr: שפה ומגע
 t-24a71b8b = שפה ומגע
@@ -859,10 +859,6 @@ t-52bb8c96 = רישיונות
 # pt: Mais tocadas primeiro
 # tr: הכי מושמעים קודם
 t-416ca59d = הכי מושמעים קודם
-
-# pt: Mandar o relatório
-# tr: שליחת הדוח
-t-f3809fff = שליחת הדוח
 
 # pt: Mandar playlists ao PC
 # tr: שליחת פלייליסטים למחשב
@@ -899,10 +895,6 @@ t-09f2179c = על עטיפות וכרטיסים
 # pt: Nenhum PC
 # tr: אין מחשב
 t-374d87f9 = אין מחשב
-
-# pt: Nenhuma falha registrada
-# tr: לא נרשמה קריסה
-t-58416a69 = לא נרשמה קריסה
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: ב"חזרה על הרצועה", משהה בסוף במקום להתחיל מחדש
@@ -972,10 +964,6 @@ t-c2d5a4ee = דילוג בין רצועות בזמן השהיה נשאר מוש�
 # tr: כשלרצועה אין מילים, מחפש ב-LRCLIB (נשלחים רק אמן, שם, אלבום ומשך) ושומר באפליקציה
 t-6835052f = כשלרצועה אין מילים, מחפש ב-LRCLIB (נשלחים רק אמן, שם, אלבום ומשך) ושומר באפליקציה
 
-# pt: Relatório de diagnóstico
-# tr: דוח אבחון
-t-b4214a89 = דוח אבחון
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: קורא מחדש את התגיות של כל הקבצים
 t-926cfa08 = קורא מחדש את התגיות של כל הקבצים
@@ -1020,9 +1008,9 @@ t-9405dfed = הקשות קצרות באישור, בגרירה ובשחרור
 # tr: פעם ביום, ב-GitHub של Audiophile; מודיע רק כשיש גרסה חדשה
 t-36de9add = פעם ביום, ב-GitHub של Audiophile; מודיע רק כשיש גרסה חדשה
 
-# pt: Versão, diagnóstico e licenças
-# tr: גרסה, אבחון ורישיונות
-t-b6ec68c7 = גרסה, אבחון ורישיונות
+# pt: Versão, feedback e licenças
+# tr: גרסה, משוב ורישיונות
+t-1772546b = גרסה, משוב ורישיונות
 
 # pt: Vibração ao tocar
 # tr: רטט בהקשה
@@ -1472,6 +1460,22 @@ t-e013fe96 = התור שלך
 # tr: מסונכרן · {origem}
 t-b7fb14c6 = מסונכרן · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: אקראי, כדי לדעת ששני דיווחים הגיעו מאותו מקום בלי לדעת ממי. הקישו כדי לשנות.
+t-5adb278c = אקראי, כדי לדעת ששני דיווחים הגיעו מאותו מקום בלי לדעת ממי. הקישו כדי לשנות.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: זה מה שיצא מהטלפון.
+t-3b49c56d = זה מה שיצא מהטלפון.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile נבנה על ידי אדם אחד בזמנו הפנוי. אני לא רואה מה קורה בטלפון: אני מגלה על בעיה רק כשמישהו מספר לי עליה. כל דיווח, גם קטן, עוזר לי לתקן דברים ולבחור מה לעשות הלאה. תודה שנמצאים כאן.
+t-cb6c309d = Audiophile נבנה על ידי אדם אחד בזמנו הפנוי. אני לא רואה מה קורה בטלפון: אני מגלה על בעיה רק כשמישהו מספר לי עליה. כל דיווח, גם קטן, עוזר לי לתקן דברים ולבחור מה לעשות הלאה. תודה שנמצאים כאן.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
+t-b7c4b3a0 = רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
+
 # pt:  · direto
 # tr:  · ישיר
 t-d38f89fb = {""} · ישיר
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } מתוך { $esp } רצועות
 # tr:  · {n} בתור
 t-1a8b0741 = {""} · { $n } בתור
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: לשונית המחשב הפכה לכרטיס המחשב בתוך "את/ה"
-t-56a0afb0 = לשונית המחשב הפכה לכרטיס המחשב בתוך "את/ה"
-
-# pt: Abas de resultado e categorias para explorar
-# tr: לשוניות תוצאות וקטגוריות לחקירה
-t-90172170 = לשוניות תוצאות וקטגוריות לחקירה
-
 # pt: Abrir o PC
 # tr: פתיחת המחשב
 t-38bfb2c3 = פתיחת המחשב
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: חברים ב-Soulseek, היסטוריה לפי יום והחידושים האלה
-t-c878e54b = חברים ב-Soulseek, היסטוריה לפי יום והחידושים האלה
-
 # pt: Amigos no Soulseek
 # tr: חברים ב-Soulseek
 t-b8035fc3 = חברים ב-Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: חמישה קיצורי דרך מתחת לנגן
-t-b80831e8 = חמישה קיצורי דרך מתחת לנגן
 
 # pt: Configurações e privacidade
 # tr: הגדרות ופרטיות
@@ -1856,14 +1844,6 @@ t-4aef7c35 = מהימן
 # tr: הטלפון הזה
 t-46cdabbc = הטלפון הזה
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: תור בבלוקים: ערבבו, חזרו על בלוק או הסירו בלוק שלם
-t-2fcbcd2c = תור בבלוקים: ערבבו, חזרו על בלוק או הסירו בלוק שלם
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: הצמידו אלבומים, אמנים, פלייליסטים וז'אנרים למעלה
-t-8e4d20fc = הצמידו אלבומים, אמנים, פלייליסטים וז'אנרים למעלה
-
 # pt: Histórico
 # tr: היסטוריה
 t-c8fb2150 = היסטוריה
@@ -1880,18 +1860,6 @@ t-60450e5d = המזהה הועתק
 # tr: מזהה {v}…
 t-557c9a04 = מזהה { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: דף בית מותאם אישית: בחרו וסדרו את הסעיפים
-t-0e62e948 = דף בית מותאם אישית: בחרו וסדרו את הסעיפים
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: תפריט ⋯ כמו במחשב ופלייליסט חדש בלי לצאת מהגיליון
-t-6055ab48 = תפריט ⋯ כמו במחשב ופלייליסט חדש בלי לצאת מהגיליון
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: מצב ארגון: הזזה למעלה, הזזה למטה, הצמדה והסרת הצמדה
-t-c45808dc = מצב ארגון: הזזה למעלה, הזזה למטה, הצמדה והסרת הצמדה
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: עוד לא הושמע דבר. מה שתאזינו לו יופיע כאן, לפי יום.
 t-f638141c = עוד לא הושמע דבר. מה שתאזינו לו יופיע כאן, לפי יום.
@@ -1900,25 +1868,9 @@ t-f638141c = עוד לא הושמע דבר. מה שתאזינו לו יופיע 
 # tr: שם המכשיר הזה
 t-c2416d13 = שם המכשיר הזה
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: גופן חדש (Figtree), פינות מעוגלות יותר וסמלים שאומרים מה הם עושים
-t-76dd6dca = גופן חדש (Figtree), פינות מעוגלות יותר וסמלים שאומרים מה הם עושים
-
-# pt: Novidades
-# tr: חידושים
-t-8a6e2b70 = חידושים
-
-# pt: O que mudou em cada versão
-# tr: מה השתנה בכל גרסה
-t-bd15e145 = מה השתנה בכל גרסה
-
 # pt: O que você ouviu, por dia
 # tr: למה האזנתם, לפי יום
 t-470f1941 = למה האזנתם, לפי יום
-
-# pt: Ocultar faixas
-# tr: הסתרת רצועות
-t-ceceb71b = הסתרת רצועות
 
 # pt: Ontem
 # tr: אתמול
@@ -1928,57 +1880,9 @@ t-0bf5e492 = אתמול
 # tr: בקשות, סנכרון ושליטה במחשב
 t-dbe96c86 = בקשות, סנכרון ושליטה במחשב
 
-# pt: Perfil com nome e ID de pareamento
-# tr: פרופיל עם שם ומזהה צימוד
-t-615ff4ae = פרופיל עם שם ומזהה צימוד
-
 # pt: Por último: {titulo} · {v}
 # tr: אחרון: {titulo} · {v}
 t-ec152cc2 = אחרון: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: דף רצועה עם מילים, קרדיטים ורצועות דומות
-t-35efc804 = דף רצועה עם מילים, קרדיטים ורצועות דומות
-
-# pt: Página do artista com abas
-# tr: דף אמן עם לשוניות
-t-40bbcb8f = דף אמן עם לשוניות
-
-# pt: R7.1 · Design
-# tr: R7.1 · עיצוב
-t-534ab010 = R7.1 · עיצוב
-
-# pt: R7.10 · Você
-# tr: R7.10 · את/ה
-t-c905f091 = R7.10 · את/ה
-
-# pt: R7.4 · Início
-# tr: R7.4 · דף הבית
-t-ed048c1f = R7.4 · דף הבית
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · גילוי
-t-8d75e44b = R7.5 · גילוי
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · חיפוש וחקירה
-t-2bf6954f = R7.6 · חיפוש וחקירה
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · דפים
-t-3e747cca = R7.7 · דפים
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · מתנגן עכשיו ותור
-t-7b75f51a = R7.8 · מתנגן עכשיו ותור
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · ספרייה
-t-6e2a47f6 = R7.9 · ספרייה
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: לחצו לחיצה ארוכה על המיני-נגן לפעולות הרצועה
-t-60cbfcaf = לחצו לחיצה ארוכה על המיני-נגן לפעולות הרצועה
 
 # pt: Seu ano em música, artistas e horários
 # tr: השנה שלך במוזיקה, אמנים ושעות
@@ -1987,10 +1891,6 @@ t-13d27cae = השנה שלך במוזיקה, אמנים ושעות
 # pt: Tocando do histórico
 # tr: מתנגן מההיסטוריה
 t-5b5ff66d = מתנגן מההיסטוריה
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: פיד מהאוסף שלך עם קטעי תצוגה שמתחילים באוג
-t-8d0abcbe = פיד מהאוסף שלך עם קטעי תצוגה שמתחילים באוג
 
 # pt: agora
 # tr: עכשיו
@@ -4516,9 +4416,9 @@ t-a980b525 = לכתוב בדרך שנוחה
 # tr: לא ניתן היה לפתוח את התיקייה
 t-7cd22b2c = לא ניתן היה לפתוח את התיקייה
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: לא נשלח: נשאר בדיווח משהו אישי ({o}). יש להסיר את היומן ולנסות שוב.
-t-68f1815a = לא נשלח: נשאר בדיווח משהו אישי ({ $o }). יש להסיר את היומן ולנסות שוב.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: לא נשלח: נשאר בדיווח משהו אישי ({o}). כבו את הנתונים האנונימיים ונסו שוב.
+t-1bd42cc9 = לא נשלח: נשאר בדיווח משהו אישי ({ $o }). כבו את הנתונים האנונימיים ונסו שוב.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: בפעם הקודמת האפליקציה נסגרה מעצמה. הדיווח האנונימי נשלח, כפי שהתבקש.
@@ -5489,9 +5389,9 @@ t-10973eb5 = דילוג
 # tr: לדלג בינתיים
 t-8872148c = לדלג בינתיים
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: אם האפליקציה קורסת, היא יכולה לשלוח אליי דיווח אנונימי עם השלבים עד השגיאה. זה כבוי כברירת מחדל. אם אפשר להפעיל את זה, זה עוזר לי מאוד: רוב הבעיות לא מגיעות אליי אף פעם, כי לאף אחד אין זמן לכתוב.
-t-46dff9c9 = אם האפליקציה קורסת, היא יכולה לשלוח אליי דיווח אנונימי עם השלבים עד השגיאה. זה כבוי כברירת מחדל. אם אפשר להפעיל את זה, זה עוזר לי מאוד: רוב הבעיות לא מגיעות אליי אף פעם, כי לאף אחד אין זמן לכתוב.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: אם האפליקציה קורסת, היא יכולה לשלוח לי דיווח עם הצעדים עד השגיאה, בלי השם, הסיסמאות, הקבצים או מה שהקלדת. זה מגיע כבוי. אם אפשר להפעיל, זה עוזר מאוד: רוב הבעיות אף פעם לא מגיעות אליי, כי אף אחד לא מוצא זמן לכתוב.
+t-2b7cd085 = אם האפליקציה קורסת, היא יכולה לשלוח לי דיווח עם הצעדים עד השגיאה, בלי השם, הסיסמאות, הקבצים או מה שהקלדת. זה מגיע כבוי. אם אפשר להפעיל, זה עוזר מאוד: רוב הבעיות אף פעם לא מגיעות אליי, כי אף אחד לא מוצא זמן לכתוב.
 
 # pt: TEMA
 # tr: ערכת נושא
@@ -7857,6 +7757,10 @@ t-a777dfd6 = בתהליך
 # tr: שליחה
 t-4302a4a0 = שליחה
 
+# pt: Enviar dados anônimos
+# tr: שליחת נתונים אנונימיים
+t-2a935cb9 = שליחת נתונים אנונימיים
+
 # pt: Fechar
 # tr: סגירה
 t-7a900460 = סגירה
@@ -7880,14 +7784,6 @@ t-07a59a37 = מעצבן
 # pt: Mandar
 # tr: שליחה
 t-78b4aae6 = שליחה
-
-# pt: Mandar junto o registro anônimo
-# tr: לצרף גם את היומן האנונימי
-t-fd8d1cb5 = לצרף גם את היומן האנונימי
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: לשלוח את הדיווח האנונימי אוטומטית כשהאפליקציה קורסת
-t-dc69a727 = לשלוח את הדיווח האנונימי אוטומטית כשהאפליקציה קורסת
 
 # pt: Meus envios
 # tr: הדיווחים שלי
@@ -7933,10 +7829,6 @@ t-35086f9e = מה ייצא
 # tr: דעה
 t-e78a9b97 = דעה
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: השלבים האחרונים באפליקציה, בלי השם שלך, הסיסמאות, הקבצים או מה שהוקלד
-t-97b8f8d6 = השלבים האחרונים באפליקציה, בלי השם שלך, הסיסמאות, הקבצים או מה שהוקלד
-
 # pt: Problema
 # tr: בעיה
 t-05f501a7 = בעיה
@@ -7969,13 +7861,17 @@ t-d7a01a66 = נפתר בגרסה { $v }
 # tr: שמירה לקובץ
 t-78f2733d = שמירה לקובץ
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: הצעדים האחרונים באפליקציה, בדיווחים ומתי שהיא קורסת. נשאר פעיל עד שתכבו.
+t-753d4997 = הצעדים האחרונים באפליקציה, בדיווחים ומתי שהיא קורסת. נשאר פעיל עד שתכבו.
+
 # pt: Sugerir uma ideia
 # tr: להציע רעיון
 t-36bb9855 = להציע רעיון
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: רק כשהבעיה קשורה לשיר או לאלבום מסוים
-t-f1e1c351 = רק כשהבעיה קשורה לשיר או לאלבום מסוים
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: רק בדיווח הזה, כשהבעיה קשורה לרצועה או לאלבום מסוים
+t-f32175f9 = רק בדיווח הזה, כשהבעיה קשורה לרצועה או לאלבום מסוים
 
 # pt: Tirar da lista
 # tr: הסרה מהרשימה
@@ -7992,10 +7888,6 @@ t-03f2e24b = הצגת הדיווח
 # pt: Você já usa o Audiophile há uma semana
 # tr: משתמשים ב-Audiophile כבר שבוע
 t-7ef29758 = משתמשים ב-Audiophile כבר שבוע
-
-# pt: Você pode ler cada um em Meus envios
-# tr: אפשר לקרוא כל אחד תחת הדיווחים שלי
-t-5487c590 = אפשר לקרוא כל אחד תחת הדיווחים שלי
 
 # pt: nº {n}
 # tr: מס׳ {n}

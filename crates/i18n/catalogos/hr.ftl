@@ -684,9 +684,9 @@ t-0957f34b = Imate Audiophile na PC-ju?
 # tr: Prenesi iz Auxio Plusa
 t-8bad3af6 = Prenesi iz Auxio Plusa
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Player za vašu glazbu: zvuk izlazi onakav kakav je u datoteci, a boje dolaze s omota. Tri brza koraka.
-t-9603b8ac = Player za vašu glazbu: zvuk izlazi onakav kakav je u datoteci, a boje dolaze s omota. Tri brza koraka.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Player za tvoju glazbu: zvuk izlazi onakav kakav je u datoteci, a naslovnice određuju boju. Četiri brza koraka.
+t-df6ead68 = Player za tvoju glazbu: zvuk izlazi onakav kakav je u datoteci, a naslovnice određuju boju. Četiri brza koraka.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Dolazite iz Auxio Plusa? Prenesite statistiku, playliste i postavke iz njegove sigurnosne kopije.
@@ -780,6 +780,10 @@ t-52060d99 = Diskretni klikovi (−26 dB); utišani u bit-perfectu
 # tr: Žično, Bluetooth ili USB
 t-08c010d0 = Žično, Bluetooth ili USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Prijavi problem, podijeli ideju ili reci što misliš
+t-58aefb5d = Prijavi problem, podijeli ideju ili reci što misliš
+
 # pt: Cor de destaque
 # tr: Boja naglaska
 t-fb9c5a0a = Boja naglaska
@@ -832,10 +836,6 @@ t-6052ebb0 = Kartice Pjesme, Albumi i Izvođači u rezultatima
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Zabilježen je pad aplikacije
-t-43cf4006 = Zabilježen je pad aplikacije
-
 # pt: Idioma e toque
 # tr: Jezik i dodir
 t-24a71b8b = Jezik i dodir
@@ -859,10 +859,6 @@ t-52bb8c96 = Licence
 # pt: Mais tocadas primeiro
 # tr: Najslušanije prvo
 t-416ca59d = Najslušanije prvo
-
-# pt: Mandar o relatório
-# tr: Pošalji izvješće
-t-f3809fff = Pošalji izvješće
 
 # pt: Mandar playlists ao PC
 # tr: Pošalji playliste na PC
@@ -899,10 +895,6 @@ t-09f2179c = Na omotima i karticama
 # pt: Nenhum PC
 # tr: Nema PC-ja
 t-374d87f9 = Nema PC-ja
-
-# pt: Nenhuma falha registrada
-# tr: Nema zabilježenih padova
-t-58416a69 = Nema zabilježenih padova
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Kod “ponovi pjesmu” pauzira na kraju umjesto da počne iznova
@@ -972,10 +964,6 @@ t-c2d5a4ee = Preskakanje pjesama u pauzi ostaje u pauzi
 # tr: Kad pjesma nema tekst, traži ga na LRCLIB-u (šalju se samo izvođač, naslov, album i trajanje) i sprema ga u aplikaciju
 t-6835052f = Kad pjesma nema tekst, traži ga na LRCLIB-u (šalju se samo izvođač, naslov, album i trajanje) i sprema ga u aplikaciju
 
-# pt: Relatório de diagnóstico
-# tr: Dijagnostičko izvješće
-t-b4214a89 = Dijagnostičko izvješće
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Ponovno čita oznake svih datoteka
 t-926cfa08 = Ponovno čita oznake svih datoteka
@@ -1020,9 +1008,9 @@ t-9405dfed = Kratki dodiri pri potvrdi, povlačenju i ispuštanju
 # tr: Jednom dnevno, na Audiophileovu GitHubu; javlja samo novu verziju
 t-36de9add = Jednom dnevno, na Audiophileovu GitHubu; javlja samo novu verziju
 
-# pt: Versão, diagnóstico e licenças
-# tr: Verzija, dijagnostika i licence
-t-b6ec68c7 = Verzija, dijagnostika i licence
+# pt: Versão, feedback e licenças
+# tr: Verzija, povratne informacije i licence
+t-1772546b = Verzija, povratne informacije i licence
 
 # pt: Vibração ao tocar
 # tr: Vibracija pri dodiru
@@ -1472,6 +1460,22 @@ t-e013fe96 = Vaš red čekanja
 # tr: sinkronizirano · {origem}
 t-b7fb14c6 = sinkronizirano · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Nasumični kod, da znam da su dva izvješća stigla s istog mjesta, a da ne znam od koga. Dodirni za promjenu.
+t-5adb278c = Nasumični kod, da znam da su dva izvješća stigla s istog mjesta, a da ne znam od koga. Dodirni za promjenu.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Ovo je ono što je izašlo s tvog telefona.
+t-3b49c56d = Ovo je ono što je izašlo s tvog telefona.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile radi jedna osoba u slobodno vrijeme. Ne vidim što se događa na tvom telefonu: za problem saznajem samo kad mi ga netko kaže. Svako izvješće, pa i malo, pomaže mi popraviti stvari i odabrati što dalje. Hvala što si ovdje.
+t-cb6c309d = Audiophile radi jedna osoba u slobodno vrijeme. Ne vidim što se događa na tvom telefonu: za problem saznajem samo kad mi ga netko kaže. Svako izvješće, pa i malo, pomaže mi popraviti stvari i odabrati što dalje. Hvala što si ovdje.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
+t-b7c4b3a0 = Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
+
 # pt:  · direto
 # tr:  · izravno
 t-d38f89fb = {""} · izravno
@@ -1816,29 +1820,13 @@ t-63f97ba4 = pjesama: { $f } od { $esp }
 # tr:  · {n} u redu
 t-1a8b0741 = {""} · { $n } u redu
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Kartica PC postala je kartica PC-ja unutar Vi
-t-56a0afb0 = Kartica PC postala je kartica PC-ja unutar Vi
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Kartice rezultata i kategorije za istraživanje
-t-90172170 = Kartice rezultata i kategorije za istraživanje
-
 # pt: Abrir o PC
 # tr: Otvori PC
 t-38bfb2c3 = Otvori PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Prijatelji sa Soulseeka, Povijest po danu i ove Novosti
-t-c878e54b = Prijatelji sa Soulseeka, Povijest po danu i ove Novosti
-
 # pt: Amigos no Soulseek
 # tr: Prijatelji na Soulseeku
 t-b8035fc3 = Prijatelji na Soulseeku
-
-# pt: Cinco atalhos embaixo do player
-# tr: Pet prečaca ispod playera
-t-b80831e8 = Pet prečaca ispod playera
 
 # pt: Configurações e privacidade
 # tr: Postavke i privatnost
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Pouzdano
 # tr: Ovaj telefon
 t-46cdabbc = Ovaj telefon
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Red čekanja u blokovima: izmiješajte, ponovite ili uklonite cijeli blok
-t-2fcbcd2c = Red čekanja u blokovima: izmiješajte, ponovite ili uklonite cijeli blok
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Prikvačite albume, izvođače, playliste i žanrove na vrh
-t-8e4d20fc = Prikvačite albume, izvođače, playliste i žanrove na vrh
-
 # pt: Histórico
 # tr: Povijest
 t-c8fb2150 = Povijest
@@ -1880,18 +1860,6 @@ t-60450e5d = ID kopiran
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Prilagodljiva Početna: odaberite i poredajte odjeljke
-t-0e62e948 = Prilagodljiva Početna: odaberite i poredajte odjeljke
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Izbornik ⋯ kao na računalu i nova playlista bez napuštanja prozora
-t-6055ab48 = Izbornik ⋯ kao na računalu i nova playlista bez napuštanja prozora
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Način Organiziraj: gore, dolje, prikvači i otkvači
-t-c45808dc = Način Organiziraj: gore, dolje, prikvači i otkvači
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Još ništa nije slušano. Ono što slušate pojavljuje se ovdje, po danu.
 t-f638141c = Još ništa nije slušano. Ono što slušate pojavljuje se ovdje, po danu.
@@ -1900,25 +1868,9 @@ t-f638141c = Još ništa nije slušano. Ono što slušate pojavljuje se ovdje, p
 # tr: Naziv ovog uređaja
 t-c2416d13 = Naziv ovog uređaja
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Novi font (Figtree), zaobljeniji kutovi i ikone koje govore što rade
-t-76dd6dca = Novi font (Figtree), zaobljeniji kutovi i ikone koje govore što rade
-
-# pt: Novidades
-# tr: Novosti
-t-8a6e2b70 = Novosti
-
-# pt: O que mudou em cada versão
-# tr: Što se promijenilo u svakoj verziji
-t-bd15e145 = Što se promijenilo u svakoj verziji
-
 # pt: O que você ouviu, por dia
 # tr: Što ste slušali, po danu
 t-470f1941 = Što ste slušali, po danu
-
-# pt: Ocultar faixas
-# tr: Sakrij pjesme
-t-ceceb71b = Sakrij pjesme
 
 # pt: Ontem
 # tr: Jučer
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Jučer
 # tr: Zahtjevi, sinkronizacija i upravljanje PC-jem
 t-dbe96c86 = Zahtjevi, sinkronizacija i upravljanje PC-jem
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profil s imenom i ID-jem uparivanja
-t-615ff4ae = Profil s imenom i ID-jem uparivanja
-
 # pt: Por último: {titulo} · {v}
 # tr: Zadnje: {titulo} · {v}
 t-ec152cc2 = Zadnje: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Stranica pjesme s tekstom, suradnicima i sličnim pjesmama
-t-35efc804 = Stranica pjesme s tekstom, suradnicima i sličnim pjesmama
-
-# pt: Página do artista com abas
-# tr: Stranica izvođača s karticama
-t-40bbcb8f = Stranica izvođača s karticama
-
-# pt: R7.1 · Design
-# tr: R7.1 · Dizajn
-t-534ab010 = R7.1 · Dizajn
-
-# pt: R7.10 · Você
-# tr: R7.10 · Vi
-t-c905f091 = R7.10 · Vi
-
-# pt: R7.4 · Início
-# tr: R7.4 · Početna
-t-ed048c1f = R7.4 · Početna
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Otkrivanje
-t-8d75e44b = R7.5 · Otkrivanje
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Pretraži i istraži
-t-2bf6954f = R7.6 · Pretraži i istraži
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Stranice
-t-3e747cca = R7.7 · Stranice
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Trenutačna reprodukcija i red čekanja
-t-7b75f51a = R7.8 · Trenutačna reprodukcija i red čekanja
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Biblioteka
-t-6e2a47f6 = R7.9 · Biblioteka
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Držite mini player za radnje nad pjesmom
-t-60cbfcaf = Držite mini player za radnje nad pjesmom
 
 # pt: Seu ano em música, artistas e horários
 # tr: Vaša godina u glazbi, izvođači i doba dana
@@ -1987,10 +1891,6 @@ t-13d27cae = Vaša godina u glazbi, izvođači i doba dana
 # pt: Tocando do histórico
 # tr: Svira iz povijesti
 t-5b5ff66d = Svira iz povijesti
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Feed vaše zbirke s pretpregledima koji počinju na vrhuncu
-t-8d0abcbe = Feed vaše zbirke s pretpregledima koji počinju na vrhuncu
 
 # pt: agora
 # tr: sada
@@ -4516,9 +4416,9 @@ t-a980b525 = Napiši na svoj način
 # tr: Mapu nije bilo moguće otvoriti
 t-7cd22b2c = Mapu nije bilo moguće otvoriti
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Nije poslano: u izvješću je ostalo nešto osobno ({o}). Ukloni zapisnik i pokušaj ponovno.
-t-68f1815a = Nije poslano: u izvješću je ostalo nešto osobno ({ $o }). Ukloni zapisnik i pokušaj ponovno.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Nije poslano: u izvješću je ostalo nešto osobno ({o}). Isključi anonimne podatke i pokušaj ponovo.
+t-1bd42cc9 = Nije poslano: u izvješću je ostalo nešto osobno ({ $o }). Isključi anonimne podatke i pokušaj ponovo.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Aplikacija se prošli put sama zatvorila. Šaljem anonimno izvješće, prema tvojoj želji.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Preskoči
 # tr: Preskoči za sada
 t-8872148c = Preskoči za sada
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Ako se aplikacija sruši, može mi poslati anonimno izvješće s koracima do greške. Podrazumijevano je isključeno. Ako ga možeš uključiti, puno mi pomaže: većina problema mi nikad ne dođe jer nitko nema vremena to opisati.
-t-46dff9c9 = Ako se aplikacija sruši, može mi poslati anonimno izvješće s koracima do greške. Podrazumijevano je isključeno. Ako ga možeš uključiti, puno mi pomaže: većina problema mi nikad ne dođe jer nitko nema vremena to opisati.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
+t-2b7cd085 = Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
 
 # pt: TEMA
 # tr: THEME
@@ -7857,6 +7757,10 @@ t-a777dfd6 = U tijeku
 # tr: Pošalji
 t-4302a4a0 = Pošalji
 
+# pt: Enviar dados anônimos
+# tr: Šalji anonimne podatke
+t-2a935cb9 = Šalji anonimne podatke
+
 # pt: Fechar
 # tr: Zatvori
 t-7a900460 = Zatvori
@@ -7880,14 +7784,6 @@ t-07a59a37 = Smeta
 # pt: Mandar
 # tr: Pošalji
 t-78b4aae6 = Pošalji
-
-# pt: Mandar junto o registro anônimo
-# tr: Priloži i anonimni dnevnik
-t-fd8d1cb5 = Priloži i anonimni dnevnik
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Automatski šalji anonimno izvješće kad se aplikacija sruši
-t-dc69a727 = Automatski šalji anonimno izvješće kad se aplikacija sruši
 
 # pt: Meus envios
 # tr: Moja izvješća
@@ -7933,10 +7829,6 @@ t-35086f9e = Što će biti poslano
 # tr: Mišljenje
 t-e78a9b97 = Mišljenje
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Posljednji koraci u aplikaciji, bez tvog imena, lozinki, datoteka i onoga što si upisao
-t-97b8f8d6 = Posljednji koraci u aplikaciji, bez tvog imena, lozinki, datoteka i onoga što si upisao
-
 # pt: Problema
 # tr: Problem
 t-05f501a7 = Problem
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Riješeno u verziji { $v }
 # tr: Spremi u datoteku
 t-78f2733d = Spremi u datoteku
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Tvoji posljednji koraci u aplikaciji, u izvješćima i kad se sruši. Ostaje uključeno dok ne isključiš.
+t-753d4997 = Tvoji posljednji koraci u aplikaciji, u izvješćima i kad se sruši. Ostaje uključeno dok ne isključiš.
+
 # pt: Sugerir uma ideia
 # tr: Predloži ideju
 t-36bb9855 = Predloži ideju
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Samo kad je problem s određenom pjesmom ili albumom
-t-f1e1c351 = Samo kad je problem s određenom pjesmom ili albumom
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Samo u ovom izvješću, kad je problem s određenom pjesmom ili albumom
+t-f32175f9 = Samo u ovom izvješću, kad je problem s određenom pjesmom ili albumom
 
 # pt: Tirar da lista
 # tr: Ukloni s popisa
@@ -7992,10 +7888,6 @@ t-03f2e24b = Pogledaj izvješće
 # pt: Você já usa o Audiophile há uma semana
 # tr: Audiophile koristiš već tjedan dana
 t-7ef29758 = Audiophile koristiš već tjedan dana
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Svako možeš pročitati u odjeljku Moja izvješća
-t-5487c590 = Svako možeš pročitati u odjeljku Moja izvješća
 
 # pt: nº {n}
 # tr: br. {n}

@@ -684,9 +684,9 @@ t-0957f34b = Máte Audiophile v PC?
 # tr: Převzít z Auxio Plus
 t-8bad3af6 = Převzít z Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Přehrávač pro vaši hudbu: zvuk zní tak, jak je v souboru, a obaly dávají barvu. Jsou to tři rychlé kroky.
-t-9603b8ac = Přehrávač pro vaši hudbu: zvuk zní tak, jak je v souboru, a obaly dávají barvu. Jsou to tři rychlé kroky.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Přehrávač pro vaši hudbu: zvuk zní přesně tak, jak je v souboru, a obaly určují barvy. Čtyři rychlé kroky.
+t-df6ead68 = Přehrávač pro vaši hudbu: zvuk zní přesně tak, jak je v souboru, a obaly určují barvy. Čtyři rychlé kroky.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Přicházíte z Auxio Plus? Přeneste statistiky, playlisty a nastavení pomocí jeho zálohy.
@@ -780,6 +780,10 @@ t-52060d99 = Nenápadná kliknutí (−26 dB); v bit-perfect ztlumena
 # tr: Kabel, Bluetooth nebo USB
 t-08c010d0 = Kabel, Bluetooth nebo USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Nahlaste problém, pošlete nápad nebo napište, co si myslíte
+t-58aefb5d = Nahlaste problém, pošlete nápad nebo napište, co si myslíte
+
 # pt: Cor de destaque
 # tr: Barva zvýraznění
 t-fb9c5a0a = Barva zvýraznění
@@ -832,10 +836,6 @@ t-6052ebb0 = Karty Skladby, Alba a Interpreti ve výsledcích
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Je zaznamenán pád
-t-43cf4006 = Je zaznamenán pád
-
 # pt: Idioma e toque
 # tr: Jazyk a dotyk
 t-24a71b8b = Jazyk a dotyk
@@ -859,10 +859,6 @@ t-52bb8c96 = Licence
 # pt: Mais tocadas primeiro
 # tr: Nejpřehrávanější první
 t-416ca59d = Nejpřehrávanější první
-
-# pt: Mandar o relatório
-# tr: Odeslat hlášení
-t-f3809fff = Odeslat hlášení
 
 # pt: Mandar playlists ao PC
 # tr: Odeslat playlisty do PC
@@ -899,10 +895,6 @@ t-09f2179c = Na obalech a kartách
 # pt: Nenhum PC
 # tr: Žádné PC
 t-374d87f9 = Žádné PC
-
-# pt: Nenhuma falha registrada
-# tr: Žádný pád nezaznamenán
-t-58416a69 = Žádný pád nezaznamenán
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Při „opakovat skladbu“ se na konci pozastaví místo opakování
@@ -972,10 +964,6 @@ t-c2d5a4ee = Přeskakování skladeb v pozastavení zůstává pozastaveno
 # tr: Když skladba nemá text, hledá ho na LRCLIB (odesílá se jen interpret, název, album a délka) a uloží ho v aplikaci
 t-6835052f = Když skladba nemá text, hledá ho na LRCLIB (odesílá se jen interpret, název, album a délka) a uloží ho v aplikaci
 
-# pt: Relatório de diagnóstico
-# tr: Diagnostické hlášení
-t-b4214a89 = Diagnostické hlášení
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Znovu načte štítky všech souborů
 t-926cfa08 = Znovu načte štítky všech souborů
@@ -1020,9 +1008,9 @@ t-9405dfed = Krátké klepnutí při potvrzení, tažení a puštění
 # tr: Jednou denně, na GitHubu Audiophile; ozve se jen při nové verzi
 t-36de9add = Jednou denně, na GitHubu Audiophile; ozve se jen při nové verzi
 
-# pt: Versão, diagnóstico e licenças
-# tr: Verze, diagnostika a licence
-t-b6ec68c7 = Verze, diagnostika a licence
+# pt: Versão, feedback e licenças
+# tr: Verze, zpětná vazba a licence
+t-1772546b = Verze, zpětná vazba a licence
 
 # pt: Vibração ao tocar
 # tr: Haptická odezva
@@ -1472,6 +1460,22 @@ t-e013fe96 = Vaše fronta
 # tr: synchronizováno · {origem}
 t-b7fb14c6 = synchronizováno · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Náhodný kód: ukazuje, že dvě hlášení přišla ze stejného místa, ale ne čí jsou. Klepnutím ho změníte.
+t-5adb278c = Náhodný kód: ukazuje, že dvě hlášení přišla ze stejného místa, ale ne čí jsou. Klepnutím ho změníte.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Tohle odešlo z vašeho telefonu.
+t-3b49c56d = Tohle odešlo z vašeho telefonu.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile vytváří jediný člověk ve svém volném čase. Nevidím, co se děje ve vašem telefonu: o problému se dozvím, až mi ho někdo řekne. Každé hlášení, i malé, mi pomáhá opravovat a rozhodovat, co udělat dál. Děkuji, že tu jste.
+t-cb6c309d = Audiophile vytváří jediný člověk ve svém volném čase. Nevidím, co se děje ve vašem telefonu: o problému se dozvím, až mi ho někdo řekne. Každé hlášení, i malé, mi pomáhá opravovat a rozhodovat, co udělat dál. Děkuji, že tu jste.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Ven z vašeho telefonu odejde jen tohle a nic jiného. Putuje do soukromé schránky, kterou čte pouze vývojář. Kódy mezi < > nahrazují jména, soubory a adresy.
+t-b7c4b3a0 = Ven z vašeho telefonu odejde jen tohle a nic jiného. Putuje do soukromé schránky, kterou čte pouze vývojář. Kódy mezi < > nahrazují jména, soubory a adresy.
+
 # pt:  · direto
 # tr:  · přímo
 t-d38f89fb = {""} · přímo
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } z { $esp } skladeb
 # tr:  · ve frontě: {n}
 t-1a8b0741 = {""} · ve frontě: { $n }
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Karta PC se stala kartou PC uvnitř sekce Vy
-t-56a0afb0 = Karta PC se stala kartou PC uvnitř sekce Vy
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Karty výsledků a kategorie k procházení
-t-90172170 = Karty výsledků a kategorie k procházení
-
 # pt: Abrir o PC
 # tr: Otevřít PC
 t-38bfb2c3 = Otevřít PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Přátelé na Soulseeku, Historie po dnech a tyto Novinky
-t-c878e54b = Přátelé na Soulseeku, Historie po dnech a tyto Novinky
-
 # pt: Amigos no Soulseek
 # tr: Přátelé na Soulseeku
 t-b8035fc3 = Přátelé na Soulseeku
-
-# pt: Cinco atalhos embaixo do player
-# tr: Pět zkratek pod přehrávačem
-t-b80831e8 = Pět zkratek pod přehrávačem
 
 # pt: Configurações e privacidade
 # tr: Nastavení a soukromí
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Důvěryhodné
 # tr: Tento telefon
 t-46cdabbc = Tento telefon
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Fronta v blocích: zamíchejte, opakujte nebo odeberte celý blok
-t-2fcbcd2c = Fronta v blocích: zamíchejte, opakujte nebo odeberte celý blok
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Připněte alba, interprety, playlisty a žánry nahoru
-t-8e4d20fc = Připněte alba, interprety, playlisty a žánry nahoru
-
 # pt: Histórico
 # tr: Historie
 t-c8fb2150 = Historie
@@ -1880,18 +1860,6 @@ t-60450e5d = ID zkopírováno
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Přizpůsobitelné Domů: vyberte a seřaďte sekce
-t-0e62e948 = Přizpůsobitelné Domů: vyberte a seřaďte sekce
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Nabídka ⋯ jako v počítači a nový playlist bez opuštění panelu
-t-6055ab48 = Nabídka ⋯ jako v počítači a nový playlist bez opuštění panelu
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Režim Uspořádat: posunout nahoru, dolů, připnout a odepnout
-t-c45808dc = Režim Uspořádat: posunout nahoru, dolů, připnout a odepnout
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Zatím nic nepřehráno. Co si poslechnete, se zobrazí tady po dnech.
 t-f638141c = Zatím nic nepřehráno. Co si poslechnete, se zobrazí tady po dnech.
@@ -1900,25 +1868,9 @@ t-f638141c = Zatím nic nepřehráno. Co si poslechnete, se zobrazí tady po dne
 # tr: Název tohoto zařízení
 t-c2416d13 = Název tohoto zařízení
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Nové písmo (Figtree), kulatější rohy a ikony, které říkají, co dělají
-t-76dd6dca = Nové písmo (Figtree), kulatější rohy a ikony, které říkají, co dělají
-
-# pt: Novidades
-# tr: Novinky
-t-8a6e2b70 = Novinky
-
-# pt: O que mudou em cada versão
-# tr: Co se změnilo v jednotlivých verzích
-t-bd15e145 = Co se změnilo v jednotlivých verzích
-
 # pt: O que você ouviu, por dia
 # tr: Co jste poslouchali po dnech
 t-470f1941 = Co jste poslouchali po dnech
-
-# pt: Ocultar faixas
-# tr: Skrýt skladby
-t-ceceb71b = Skrýt skladby
 
 # pt: Ontem
 # tr: Včera
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Včera
 # tr: Požadavky, synchronizace a ovládání PC
 t-dbe96c86 = Požadavky, synchronizace a ovládání PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profil se jménem a ID pro párování
-t-615ff4ae = Profil se jménem a ID pro párování
-
 # pt: Por último: {titulo} · {v}
 # tr: Naposledy: {titulo} · {v}
 t-ec152cc2 = Naposledy: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Stránka skladby s textem, autory a podobnými skladbami
-t-35efc804 = Stránka skladby s textem, autory a podobnými skladbami
-
-# pt: Página do artista com abas
-# tr: Stránka interpreta s kartami
-t-40bbcb8f = Stránka interpreta s kartami
-
-# pt: R7.1 · Design
-# tr: R7.1 · Design
-t-534ab010 = R7.1 · Design
-
-# pt: R7.10 · Você
-# tr: R7.10 · Vy
-t-c905f091 = R7.10 · Vy
-
-# pt: R7.4 · Início
-# tr: R7.4 · Domů
-t-ed048c1f = R7.4 · Domů
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Objevovat
-t-8d75e44b = R7.5 · Objevovat
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Hledat a Procházet
-t-2bf6954f = R7.6 · Hledat a Procházet
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Stránky
-t-3e747cca = R7.7 · Stránky
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Právě hraje a fronta
-t-7b75f51a = R7.8 · Právě hraje a fronta
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Knihovna
-t-6e2a47f6 = R7.9 · Knihovna
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Podržte minipřehrávač pro akce skladby
-t-60cbfcaf = Podržte minipřehrávač pro akce skladby
 
 # pt: Seu ano em música, artistas e horários
 # tr: Váš rok v hudbě, interpreti a denní doby
@@ -1987,10 +1891,6 @@ t-13d27cae = Váš rok v hudbě, interpreti a denní doby
 # pt: Tocando do histórico
 # tr: Hraje z historie
 t-5b5ff66d = Hraje z historie
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Feed vaší sbírky s ukázkami, které začínají vrcholem skladby
-t-8d0abcbe = Feed vaší sbírky s ukázkami, které začínají vrcholem skladby
 
 # pt: agora
 # tr: teď
@@ -4516,9 +4416,9 @@ t-a980b525 = Napiš to po svém
 # tr: Složku se nepodařilo otevřít
 t-7cd22b2c = Složku se nepodařilo otevřít
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Neodesláno: v hlášení zůstalo něco osobního ({o}). Odeber protokol a zkus to znovu.
-t-68f1815a = Neodesláno: v hlášení zůstalo něco osobního ({ $o }). Odeber protokol a zkus to znovu.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Neodesláno: ve hlášení zůstalo něco osobního ({o}). Vypněte anonymní data a zkuste to znovu.
+t-1bd42cc9 = Neodesláno: ve hlášení zůstalo něco osobního ({ $o }). Vypněte anonymní data a zkuste to znovu.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Aplikace se minule zavřela sama. Posílám anonymní hlášení podle tvého přání.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Přeskočit
 # tr: Zatím přeskočit
 t-8872148c = Zatím přeskočit
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Pokud aplikace spadne, může mi poslat anonymní hlášení s kroky až k chybě. Ve výchozím nastavení je vypnuté. Pokud ho můžeš zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas je popsat.
-t-46dff9c9 = Pokud aplikace spadne, může mi poslat anonymní hlášení s kroky až k chybě. Ve výchozím nastavení je vypnuté. Pokud ho můžeš zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas je popsat.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Když aplikace spadne, může mi poslat hlášení s kroky až k chybě, bez vašeho jména, hesel, souborů a toho, co jste napsali. Je vypnuté. Pokud ho můžete zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas psát.
+t-2b7cd085 = Když aplikace spadne, může mi poslat hlášení s kroky až k chybě, bez vašeho jména, hesel, souborů a toho, co jste napsali. Je vypnuté. Pokud ho můžete zapnout, hodně mi to pomůže: většina problémů se ke mně nikdy nedostane, protože nikdo nemá čas psát.
 
 # pt: TEMA
 # tr: MOTIV
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Probíhá
 # tr: Odeslat
 t-4302a4a0 = Odeslat
 
+# pt: Enviar dados anônimos
+# tr: Odesílat anonymní data
+t-2a935cb9 = Odesílat anonymní data
+
 # pt: Fechar
 # tr: Zavřít
 t-7a900460 = Zavřít
@@ -7880,14 +7784,6 @@ t-07a59a37 = Obtěžuje
 # pt: Mandar
 # tr: Odeslat
 t-78b4aae6 = Odeslat
-
-# pt: Mandar junto o registro anônimo
-# tr: Přiložit i anonymní záznam
-t-fd8d1cb5 = Přiložit i anonymní záznam
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Odesílat anonymní hlášení automaticky, když aplikace spadne
-t-dc69a727 = Odesílat anonymní hlášení automaticky, když aplikace spadne
 
 # pt: Meus envios
 # tr: Moje hlášení
@@ -7933,10 +7829,6 @@ t-35086f9e = Co se odešle
 # tr: Názor
 t-e78a9b97 = Názor
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Poslední kroky v aplikaci, bez tvého jména, hesel, souborů a toho, co jsi psal
-t-97b8f8d6 = Poslední kroky v aplikaci, bez tvého jména, hesel, souborů a toho, co jsi psal
-
 # pt: Problema
 # tr: Problém
 t-05f501a7 = Problém
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Vyřešeno ve verzi { $v }
 # tr: Uložit do souboru
 t-78f2733d = Uložit do souboru
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Vaše poslední kroky v aplikaci, v hlášeních a při pádu. Zůstane zapnuté, dokud ho nevypnete.
+t-753d4997 = Vaše poslední kroky v aplikaci, v hlášeních a při pádu. Zůstane zapnuté, dokud ho nevypnete.
+
 # pt: Sugerir uma ideia
 # tr: Navrhnout nápad
 t-36bb9855 = Navrhnout nápad
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Jen když se problém týká konkrétní skladby nebo alba
-t-f1e1c351 = Jen když se problém týká konkrétní skladby nebo alba
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Jen v tomto hlášení, když je problém s konkrétní skladbou nebo albem
+t-f32175f9 = Jen v tomto hlášení, když je problém s konkrétní skladbou nebo albem
 
 # pt: Tirar da lista
 # tr: Odebrat ze seznamu
@@ -7992,10 +7888,6 @@ t-03f2e24b = Zobrazit hlášení
 # pt: Você já usa o Audiophile há uma semana
 # tr: Audiophile používáš už týden
 t-7ef29758 = Audiophile používáš už týden
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Každé si můžeš přečíst v sekci Moje hlášení
-t-5487c590 = Každé si můžeš přečíst v sekci Moje hlášení
 
 # pt: nº {n}
 # tr: č. {n}

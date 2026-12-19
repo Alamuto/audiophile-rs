@@ -1,0 +1,23 @@
+[package]
+name = "feedback"
+description = "Relatos anônimos: a trilha de passos, a limpeza do que é pessoal, a fila e o envio (PC e celular)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jiff = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
+ureq = "3"
+# procurar os nomes conhecidos num relato antes de enviar (já vinha com o regex); MIT/Unlicense
+aho-corasick = "1"
+# identificador aleatório de cada relato (já vinha com o iroh); MIT/Apache-2.0
+getrandom = "0.4"

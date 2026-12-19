@@ -684,9 +684,9 @@ t-0957f34b = PCにAudiophileはありますか?
 # tr: Auxio Plusから取り込む
 t-8bad3af6 = Auxio Plusから取り込む
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: あなたの音楽のためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決めます。3つの簡単なステップです。
-t-9603b8ac = あなたの音楽のためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決めます。3つの簡単なステップです。
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: あなたの音楽のためのプレーヤーです。音は元のファイルのまま再生され、ジャケットが色を決めます。手順は4つだけです。
+t-df6ead68 = あなたの音楽のためのプレーヤーです。音は元のファイルのまま再生され、ジャケットが色を決めます。手順は4つだけです。
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Auxio Plusから移行しますか?バックアップから統計、プレイリスト、設定を取り込めます。
@@ -780,6 +780,10 @@ t-52060d99 = 控えめなクリック音(−26 dB)。Bit-perfectではミュー�
 # tr: 有線、Bluetooth、USB
 t-08c010d0 = 有線、Bluetooth、USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: 問題の報告、アイデアの共有、感想をお聞かせください
+t-58aefb5d = 問題の報告、アイデアの共有、感想をお聞かせください
+
 # pt: Cor de destaque
 # tr: アクセントカラー
 t-fb9c5a0a = アクセントカラー
@@ -832,10 +836,6 @@ t-6052ebb0 = 結果に曲、アルバム、アーティストのチップを表�
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: クラッシュが記録されています
-t-43cf4006 = クラッシュが記録されています
-
 # pt: Idioma e toque
 # tr: 言語とタッチ
 t-24a71b8b = 言語とタッチ
@@ -859,10 +859,6 @@ t-52bb8c96 = ライセンス
 # pt: Mais tocadas primeiro
 # tr: 再生回数の多い順
 t-416ca59d = 再生回数の多い順
-
-# pt: Mandar o relatório
-# tr: レポートを送信
-t-f3809fff = レポートを送信
 
 # pt: Mandar playlists ao PC
 # tr: プレイリストをPCに送信
@@ -899,10 +895,6 @@ t-09f2179c = ジャケットとカード上
 # pt: Nenhum PC
 # tr: PCなし
 t-374d87f9 = PCなし
-
-# pt: Nenhuma falha registrada
-# tr: クラッシュの記録はありません
-t-58416a69 = クラッシュの記録はありません
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: 「曲をリピート」では、曲の終わりで最初から再生せず一時停止します
@@ -972,10 +964,6 @@ t-c2d5a4ee = 一時停止中に曲をスキップしても一時停止のまま�
 # tr: 曲に歌詞がないとき、LRCLIBで検索してアプリに保存します(送信するのはアーティスト、タイトル、アルバム、長さのみ)
 t-6835052f = 曲に歌詞がないとき、LRCLIBで検索してアプリに保存します(送信するのはアーティスト、タイトル、アルバム、長さのみ)
 
-# pt: Relatório de diagnóstico
-# tr: 診断レポート
-t-b4214a89 = 診断レポート
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: すべてのファイルのタグを読み直します
 t-926cfa08 = すべてのファイルのタグを読み直します
@@ -1020,9 +1008,9 @@ t-9405dfed = 確定、ドラッグ、ドロップ時の短い振動
 # tr: 1 日 1 回、Audiophile の GitHub で確認。新しいバージョンがあるときだけ通知
 t-36de9add = 1 日 1 回、Audiophile の GitHub で確認。新しいバージョンがあるときだけ通知
 
-# pt: Versão, diagnóstico e licenças
-# tr: バージョン、診断、ライセンス
-t-b6ec68c7 = バージョン、診断、ライセンス
+# pt: Versão, feedback e licenças
+# tr: バージョン、Feedback、ライセンス
+t-1772546b = バージョン、Feedback、ライセンス
 
 # pt: Vibração ao tocar
 # tr: 触覚フィードバック
@@ -1472,6 +1460,22 @@ t-e013fe96 = あなたのキュー
 # tr: 同期済み · {origem}
 t-b7fb14c6 = 同期済み · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: ランダムな番号です。誰の番号かは分からなくても、2つの報告が同じ場所から来たと分かるようにするためのものです。タップで変更できます。
+t-5adb278c = ランダムな番号です。誰の番号かは分からなくても、2つの報告が同じ場所から来たと分かるようにするためのものです。タップで変更できます。
+
+# pt: Foi isto que saiu do seu celular.
+# tr: これがスマホから送られた内容です。
+t-3b49c56d = これがスマホから送られた内容です。
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophileは一人の開発者が空き時間に作っています。スマホの中で何が起きているかは見えません。問題は、誰かが教えてくれて初めて分かります。どんなに小さな報告でも、修正や次にすることを決める助けになります。ここにいてくださり、ありがとうございます。
+t-cb6c309d = Audiophileは一人の開発者が空き時間に作っています。スマホの中で何が起きているかは見えません。問題は、誰かが教えてくれて初めて分かります。どんなに小さな報告でも、修正や次にすることを決める助けになります。ここにいてくださり、ありがとうございます。
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: スマホから送られるのは、これだけです。開発者だけが読める非公開の受信箱に届きます。< > の中のコードは、名前・ファイル・アドレスの代わりに置かれています。
+t-b7c4b3a0 = スマホから送られるのは、これだけです。開発者だけが読める非公開の受信箱に届きます。< > の中のコードは、名前・ファイル・アドレスの代わりに置かれています。
+
 # pt:  · direto
 # tr:  · 直接
 t-d38f89fb = {""} · 直接
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $esp }曲中{ $f }曲
 # tr:  · キュー{n}件
 t-1a8b0741 = {""} · キュー{ $n }件
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: PCタブは「あなた」の中のPCカードになりました
-t-56a0afb0 = PCタブは「あなた」の中のPCカードになりました
-
-# pt: Abas de resultado e categorias para explorar
-# tr: 結果タブと探索用のカテゴリ
-t-90172170 = 結果タブと探索用のカテゴリ
-
 # pt: Abrir o PC
 # tr: PCを開く
 t-38bfb2c3 = PCを開く
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseekのフレンド、日別の履歴、そしてこの新機能のお知らせ
-t-c878e54b = Soulseekのフレンド、日別の履歴、そしてこの新機能のお知らせ
-
 # pt: Amigos no Soulseek
 # tr: Soulseekのフレンド
 t-b8035fc3 = Soulseekのフレンド
-
-# pt: Cinco atalhos embaixo do player
-# tr: プレーヤーの下に5つのショートカット
-t-b80831e8 = プレーヤーの下に5つのショートカット
 
 # pt: Configurações e privacidade
 # tr: 設定とプライバシー
@@ -1856,14 +1844,6 @@ t-4aef7c35 = 信頼済み
 # tr: このスマホ
 t-46cdabbc = このスマホ
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: ブロック単位のキュー: ブロックごとにシャッフル、リピート、削除
-t-2fcbcd2c = ブロック単位のキュー: ブロックごとにシャッフル、リピート、削除
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: アルバム、アーティスト、プレイリスト、ジャンルを先頭に固定
-t-8e4d20fc = アルバム、アーティスト、プレイリスト、ジャンルを先頭に固定
-
 # pt: Histórico
 # tr: 履歴
 t-c8fb2150 = 履歴
@@ -1880,18 +1860,6 @@ t-60450e5d = IDをコピーしました
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: カスタマイズできるホーム: セクションを選んで並べ替え
-t-0e62e948 = カスタマイズできるホーム: セクションを選んで並べ替え
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: パソコンと同じ⋯メニュー、シートを閉じずに新規プレイリスト作成
-t-6055ab48 = パソコンと同じ⋯メニュー、シートを閉じずに新規プレイリスト作成
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: 整理モード: 上へ、下へ、固定、固定解除
-t-c45808dc = 整理モード: 上へ、下へ、固定、固定解除
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: まだ再生していません。聴いた曲が日別にここに表示されます。
 t-f638141c = まだ再生していません。聴いた曲が日別にここに表示されます。
@@ -1900,25 +1868,9 @@ t-f638141c = まだ再生していません。聴いた曲が日別にここに�
 # tr: このデバイスの名前
 t-c2416d13 = このデバイスの名前
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: 新しいフォント(Figtree)、より丸い角、機能がわかるアイコン
-t-76dd6dca = 新しいフォント(Figtree)、より丸い角、機能がわかるアイコン
-
-# pt: Novidades
-# tr: 新機能
-t-8a6e2b70 = 新機能
-
-# pt: O que mudou em cada versão
-# tr: 各バージョンの変更点
-t-bd15e145 = 各バージョンの変更点
-
 # pt: O que você ouviu, por dia
 # tr: 日別に聴いた曲
 t-470f1941 = 日別に聴いた曲
-
-# pt: Ocultar faixas
-# tr: 曲を非表示
-t-ceceb71b = 曲を非表示
 
 # pt: Ontem
 # tr: 昨日
@@ -1928,57 +1880,9 @@ t-0bf5e492 = 昨日
 # tr: リクエスト、同期、PCの操作
 t-dbe96c86 = リクエスト、同期、PCの操作
 
-# pt: Perfil com nome e ID de pareamento
-# tr: 名前とペアリングIDのプロフィール
-t-615ff4ae = 名前とペアリングIDのプロフィール
-
 # pt: Por último: {titulo} · {v}
 # tr: 最後: {titulo} · {v}
 t-ec152cc2 = 最後: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: 歌詞、クレジット、関連曲付きの曲ページ
-t-35efc804 = 歌詞、クレジット、関連曲付きの曲ページ
-
-# pt: Página do artista com abas
-# tr: タブ付きのアーティストページ
-t-40bbcb8f = タブ付きのアーティストページ
-
-# pt: R7.1 · Design
-# tr: R7.1 · デザイン
-t-534ab010 = R7.1 · デザイン
-
-# pt: R7.10 · Você
-# tr: R7.10 · あなた
-t-c905f091 = R7.10 · あなた
-
-# pt: R7.4 · Início
-# tr: R7.4 · ホーム
-t-ed048c1f = R7.4 · ホーム
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · 見つける
-t-8d75e44b = R7.5 · 見つける
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · 検索と探索
-t-2bf6954f = R7.6 · 検索と探索
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · ページ
-t-3e747cca = R7.7 · ページ
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · 再生中とキュー
-t-7b75f51a = R7.8 · 再生中とキュー
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · ライブラリ
-t-6e2a47f6 = R7.9 · ライブラリ
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: ミニプレーヤーを長押しすると曲のアクションが開きます
-t-60cbfcaf = ミニプレーヤーを長押しすると曲のアクションが開きます
 
 # pt: Seu ano em música, artistas e horários
 # tr: あなたの1年の音楽、アーティスト、時間帯
@@ -1987,10 +1891,6 @@ t-13d27cae = あなたの1年の音楽、アーティスト、時間帯
 # pt: Tocando do histórico
 # tr: 履歴から再生中
 t-5b5ff66d = 履歴から再生中
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: サビから始まるプレビュー付きの、コレクションのフィード
-t-8d0abcbe = サビから始まるプレビュー付きの、コレクションのフィード
 
 # pt: agora
 # tr: たった今
@@ -4516,9 +4416,9 @@ t-a980b525 = 自由に書いてください
 # tr: フォルダーを開けませんでした
 t-7cd22b2c = フォルダーを開けませんでした
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: 送信していません: レポートに個人情報が残っています（{o}）。ログを外して、もう一度お試しください。
-t-68f1815a = 送信していません: レポートに個人情報が残っています（{ $o }）。ログを外して、もう一度お試しください。
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: 送信されませんでした。報告に個人的な内容が残っていました（{o}）。匿名データをオフにして、もう一度お試しください。
+t-1bd42cc9 = 送信されませんでした。報告に個人的な内容が残っていました（{ $o }）。匿名データをオフにして、もう一度お試しください。
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: 前回、アプリが勝手に終了しました。ご依頼のとおり、匿名のレポートを送信しています。
@@ -5489,9 +5389,9 @@ t-10973eb5 = スキップ
 # tr: 今はスキップ
 t-8872148c = 今はスキップ
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: アプリが落ちたとき、エラーまでの手順を含む匿名のレポートを私に送ることができます。初期設定ではオフです。オンにしていただけると、とても助かります。書く時間のある人は少なく、ほとんどの問題は私のところまで届きません。
-t-46dff9c9 = アプリが落ちたとき、エラーまでの手順を含む匿名のレポートを私に送ることができます。初期設定ではオフです。オンにしていただけると、とても助かります。書く時間のある人は少なく、ほとんどの問題は私のところまで届きません。
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: アプリが落ちたとき、エラーまでの操作手順を開発者に報告として送れます。名前、パスワード、ファイル、入力した内容は含まれません。初期状態ではオフです。オンにしていただけると大変助かります。多くの問題は、書く時間がある人がいないために私まで届かないのです。
+t-2b7cd085 = アプリが落ちたとき、エラーまでの操作手順を開発者に報告として送れます。名前、パスワード、ファイル、入力した内容は含まれません。初期状態ではオフです。オンにしていただけると大変助かります。多くの問題は、書く時間がある人がいないために私まで届かないのです。
 
 # pt: TEMA
 # tr: テーマ
@@ -7857,6 +7757,10 @@ t-a777dfd6 = 進行中
 # tr: 送信
 t-4302a4a0 = 送信
 
+# pt: Enviar dados anônimos
+# tr: 匿名データを送信
+t-2a935cb9 = 匿名データを送信
+
 # pt: Fechar
 # tr: 閉じる
 t-7a900460 = 閉じる
@@ -7880,14 +7784,6 @@ t-07a59a37 = 不便
 # pt: Mandar
 # tr: 送信
 t-78b4aae6 = 送信
-
-# pt: Mandar junto o registro anônimo
-# tr: 匿名のログも一緒に送る
-t-fd8d1cb5 = 匿名のログも一緒に送る
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: アプリが落ちたとき、匿名のレポートを自動で送る
-t-dc69a727 = アプリが落ちたとき、匿名のレポートを自動で送る
 
 # pt: Meus envios
 # tr: マイレポート
@@ -7933,10 +7829,6 @@ t-35086f9e = 送信される内容
 # tr: 意見
 t-e78a9b97 = 意見
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: アプリ内の直近の操作（お名前、パスワード、ファイル、入力した内容は含みません）
-t-97b8f8d6 = アプリ内の直近の操作（お名前、パスワード、ファイル、入力した内容は含みません）
-
 # pt: Problema
 # tr: 問題
 t-05f501a7 = 問題
@@ -7969,13 +7861,17 @@ t-d7a01a66 = バージョン { $v } で解決
 # tr: ファイルに保存
 t-78f2733d = ファイルに保存
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: アプリでの直近の操作、報告、そして落ちたときの記録です。オフにするまでオンのままです。
+t-753d4997 = アプリでの直近の操作、報告、そして落ちたときの記録です。オフにするまでオンのままです。
+
 # pt: Sugerir uma ideia
 # tr: アイデアを提案する
 t-36bb9855 = アイデアを提案する
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: 特定の曲またはアルバムに関する問題のときだけ
-t-f1e1c351 = 特定の曲またはアルバムに関する問題のときだけ
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: この報告だけに含める。特定の曲やアルバムに関する問題のとき
+t-f32175f9 = この報告だけに含める。特定の曲やアルバムに関する問題のとき
 
 # pt: Tirar da lista
 # tr: リストから削除
@@ -7992,10 +7888,6 @@ t-03f2e24b = レポートを表示
 # pt: Você já usa o Audiophile há uma semana
 # tr: Audiophileを使い始めて1週間になります
 t-7ef29758 = Audiophileを使い始めて1週間になります
-
-# pt: Você pode ler cada um em Meus envios
-# tr: それぞれ「マイレポート」で読むことができます
-t-5487c590 = それぞれ「マイレポート」で読むことができます
 
 # pt: nº {n}
 # tr: No. {n}

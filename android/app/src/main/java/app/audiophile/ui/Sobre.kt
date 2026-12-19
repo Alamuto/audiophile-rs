@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import app.audiophile.tr
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.cores
@@ -70,16 +71,32 @@ object Ui {
     /** Uma navegação pedida antes da interface existir (atalho, link): roda quando ela sobe. */
     var pendente by mutableStateOf<(() -> Unit)?>(null)
 
+    /** O aviso é de um erro: traz o "Relatar isso" e fica mais tempo. */
+    private var avisoErro by mutableStateOf(false)
+
     fun avisar(t: String) {
         aviso = t
+        avisoErro = false
         avisoN++
+    }
+
+    fun avisarErro(t: String) {
+        avisar(t)
+        avisoErro = true
+    }
+
+    fun abrirFeedback() {
+        player = false
+        fila = false
+        acoes = null
+        nav?.let { if (it.topo != Tela.Feedback) it.abrir(Tela.Feedback) }
     }
 
     @Composable
     fun Aviso(modifier: Modifier) {
         val n = avisoN
         LaunchedEffect(n) {
-            delay(2600)
+            delay(if (avisoErro) 6000 else 2600)
             if (avisoN == n) aviso = null
         }
         AnimatedVisibility(aviso != null, modifier, enter = slideInVertically(Tokens.bouncy()) { it } + fadeIn(), exit = slideOutVertically(Tokens.smooth()) { it } + fadeOut()) {
@@ -94,6 +111,21 @@ object Ui {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Texto(aviso ?: "", Tokens.tipoCallout, cores.bg, peso = 600, linhas = 2, modifier = Modifier.weight(1f))
                     Spacer(Modifier.width(Tokens.x2))
+                    if (avisoErro) {
+                        val r = tr("Relatar isso")
+                        Texto(
+                            r,
+                            Tokens.tipoCallout,
+                            cores.bg,
+                            peso = 700,
+                            modifier =
+                                Modifier.clip(RoundedCornerShape(Tokens.raioPill)).background(cores.bg.copy(alpha = 0.14f)).toque(0.95f, r) {
+                                    val t = aviso
+                                    aviso = null
+                                    if (t != null) app.audiophile.Feedback.relatar(t)
+                                }.padding(horizontal = Tokens.x3, vertical = Tokens.x2),
+                        )
+                    }
                 }
             }
         }

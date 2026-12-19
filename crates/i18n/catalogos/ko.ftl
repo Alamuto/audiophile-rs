@@ -684,9 +684,9 @@ t-0957f34b = PC에 Audiophile이 있나요?
 # tr: Auxio Plus에서 가져오기
 t-8bad3af6 = Auxio Plus에서 가져오기
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: 내 음악을 위한 플레이어: 소리는 파일 그대로 나오고 커버가 색을 만들어 줘요. 간단한 세 단계예요.
-t-9603b8ac = 내 음악을 위한 플레이어: 소리는 파일 그대로 나오고 커버가 색을 만들어 줘요. 간단한 세 단계예요.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: 내 음악을 위한 플레이어예요. 소리는 파일에 있는 그대로 나오고, 앨범 커버가 색을 정해요. 빠른 네 단계예요.
+t-df6ead68 = 내 음악을 위한 플레이어예요. 소리는 파일에 있는 그대로 나오고, 앨범 커버가 색을 정해요. 빠른 네 단계예요.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Auxio Plus를 쓰셨나요? 백업으로 통계, 재생목록, 설정을 가져오세요.
@@ -780,6 +780,10 @@ t-52060d99 = 은은한 클릭음 (−26 dB). 비트 퍼펙트에서는 음소거
 # tr: 유선, 블루투스 또는 USB
 t-08c010d0 = 유선, 블루투스 또는 USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: 문제를 알리거나, 아이디어를 나누거나, 의견을 말해 주세요
+t-58aefb5d = 문제를 알리거나, 아이디어를 나누거나, 의견을 말해 주세요
+
 # pt: Cor de destaque
 # tr: 강조 색상
 t-fb9c5a0a = 강조 색상
@@ -832,10 +836,6 @@ t-6052ebb0 = 결과의 곡, 앨범, 아티스트 칩
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: 기록된 오류가 있어요
-t-43cf4006 = 기록된 오류가 있어요
-
 # pt: Idioma e toque
 # tr: 언어와 터치
 t-24a71b8b = 언어와 터치
@@ -859,10 +859,6 @@ t-52bb8c96 = 라이선스
 # pt: Mais tocadas primeiro
 # tr: 많이 재생한 순
 t-416ca59d = 많이 재생한 순
-
-# pt: Mandar o relatório
-# tr: 보고서 보내기
-t-f3809fff = 보고서 보내기
 
 # pt: Mandar playlists ao PC
 # tr: PC로 재생목록 보내기
@@ -899,10 +895,6 @@ t-09f2179c = 커버와 카드에
 # pt: Nenhum PC
 # tr: PC 없음
 t-374d87f9 = PC 없음
-
-# pt: Nenhuma falha registrada
-# tr: 기록된 오류 없음
-t-58416a69 = 기록된 오류 없음
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: “한 곡 반복”에서 끝나면 처음부터 다시 재생하지 않고 일시정지해요
@@ -972,10 +964,6 @@ t-c2d5a4ee = 일시정지 상태에서 곡을 넘겨도 일시정지가 유지�
 # tr: 곡에 가사가 없으면 LRCLIB에서 찾아 앱에 저장해요 (아티스트, 제목, 앨범, 재생 시간만 전송돼요)
 t-6835052f = 곡에 가사가 없으면 LRCLIB에서 찾아 앱에 저장해요 (아티스트, 제목, 앨범, 재생 시간만 전송돼요)
 
-# pt: Relatório de diagnóstico
-# tr: 진단 보고서
-t-b4214a89 = 진단 보고서
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: 모든 파일의 태그를 다시 읽어요
 t-926cfa08 = 모든 파일의 태그를 다시 읽어요
@@ -1020,9 +1008,9 @@ t-9405dfed = 확인, 드래그, 놓기 시 짧은 진동
 # tr: 하루 한 번 Audiophile GitHub에서 확인, 새 버전이 있을 때만 알림
 t-36de9add = 하루 한 번 Audiophile GitHub에서 확인, 새 버전이 있을 때만 알림
 
-# pt: Versão, diagnóstico e licenças
-# tr: 버전, 진단, 라이선스
-t-b6ec68c7 = 버전, 진단, 라이선스
+# pt: Versão, feedback e licenças
+# tr: 버전, Feedback, 라이선스
+t-1772546b = 버전, Feedback, 라이선스
 
 # pt: Vibração ao tocar
 # tr: 터치 진동
@@ -1472,6 +1460,22 @@ t-e013fe96 = 내 대기열
 # tr: 동기화됨 · {origem}
 t-b7fb14c6 = 동기화됨 · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: 무작위 코드예요. 두 보고서가 같은 곳에서 왔는지만 알 수 있고, 누구 것인지는 알 수 없어요. 눌러서 바꿀 수 있어요.
+t-5adb278c = 무작위 코드예요. 두 보고서가 같은 곳에서 왔는지만 알 수 있고, 누구 것인지는 알 수 없어요. 눌러서 바꿀 수 있어요.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: 이게 휴대폰에서 나간 내용이에요.
+t-3b49c56d = 이게 휴대폰에서 나간 내용이에요.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile은 한 사람이 여가 시간에 만들어요. 휴대폰에서 무슨 일이 일어나는지는 볼 수 없어서, 누군가 알려 줘야만 문제를 알게 돼요. 아주 작은 보고서라도 고치고 다음에 무엇을 할지 정하는 데 도움이 돼요. 함께해 주셔서 고마워요.
+t-cb6c309d = Audiophile은 한 사람이 여가 시간에 만들어요. 휴대폰에서 무슨 일이 일어나는지는 볼 수 없어서, 누군가 알려 줘야만 문제를 알게 돼요. 아주 작은 보고서라도 고치고 다음에 무엇을 할지 정하는 데 도움이 돼요. 함께해 주셔서 고마워요.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 휴대폰에서 나가는 건 이것뿐이에요. 개발자만 읽는 비공개 보관함으로 가요. < > 안의 코드는 이름, 파일, 주소 자리에 들어가는 표시예요.
+t-b7c4b3a0 = 휴대폰에서 나가는 건 이것뿐이에요. 개발자만 읽는 비공개 보관함으로 가요. < > 안의 코드는 이름, 파일, 주소 자리에 들어가는 표시예요.
+
 # pt:  · direto
 # tr:  · 직접
 t-d38f89fb = {""} · 직접
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $esp }곡 중 { $f }곡
 # tr:  · 대기 {n}건
 t-1a8b0741 = {""} · 대기 { $n }건
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: PC 탭이 나 안의 PC 카드로 바뀌었어요
-t-56a0afb0 = PC 탭이 나 안의 PC 카드로 바뀌었어요
-
-# pt: Abas de resultado e categorias para explorar
-# tr: 결과 탭과 탐색할 카테고리
-t-90172170 = 결과 탭과 탐색할 카테고리
-
 # pt: Abrir o PC
 # tr: PC 열기
 t-38bfb2c3 = PC 열기
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek 친구, 날짜별 기록, 그리고 이 새 소식
-t-c878e54b = Soulseek 친구, 날짜별 기록, 그리고 이 새 소식
-
 # pt: Amigos no Soulseek
 # tr: Soulseek 친구
 t-b8035fc3 = Soulseek 친구
-
-# pt: Cinco atalhos embaixo do player
-# tr: 플레이어 아래 다섯 개의 바로가기
-t-b80831e8 = 플레이어 아래 다섯 개의 바로가기
 
 # pt: Configurações e privacidade
 # tr: 설정 및 개인정보
@@ -1856,14 +1844,6 @@ t-4aef7c35 = 신뢰함
 # tr: 이 휴대폰
 t-46cdabbc = 이 휴대폰
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: 블록 단위 대기열: 블록 전체를 셔플하고, 반복하고, 제거해요
-t-2fcbcd2c = 블록 단위 대기열: 블록 전체를 셔플하고, 반복하고, 제거해요
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: 앨범, 아티스트, 재생목록, 장르를 맨 위에 고정하세요
-t-8e4d20fc = 앨범, 아티스트, 재생목록, 장르를 맨 위에 고정하세요
-
 # pt: Histórico
 # tr: 기록
 t-c8fb2150 = 기록
@@ -1880,18 +1860,6 @@ t-60450e5d = ID를 복사했어요
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: 맞춤 설정 가능한 홈: 섹션을 선택하고 순서를 바꿔요
-t-0e62e948 = 맞춤 설정 가능한 홈: 섹션을 선택하고 순서를 바꿔요
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: 컴퓨터와 같은 ⋯ 메뉴, 시트를 나가지 않고 새 재생목록 만들기
-t-6055ab48 = 컴퓨터와 같은 ⋯ 메뉴, 시트를 나가지 않고 새 재생목록 만들기
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: 정리 모드: 위로, 아래로, 고정, 고정 해제
-t-c45808dc = 정리 모드: 위로, 아래로, 고정, 고정 해제
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: 아직 재생한 곡이 없어요. 들은 곡이 날짜별로 여기에 표시돼요.
 t-f638141c = 아직 재생한 곡이 없어요. 들은 곡이 날짜별로 여기에 표시돼요.
@@ -1900,25 +1868,9 @@ t-f638141c = 아직 재생한 곡이 없어요. 들은 곡이 날짜별로 여�
 # tr: 이 기기의 이름
 t-c2416d13 = 이 기기의 이름
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: 새 글꼴(Figtree), 더 둥근 모서리, 기능을 알려 주는 아이콘
-t-76dd6dca = 새 글꼴(Figtree), 더 둥근 모서리, 기능을 알려 주는 아이콘
-
-# pt: Novidades
-# tr: 새 소식
-t-8a6e2b70 = 새 소식
-
-# pt: O que mudou em cada versão
-# tr: 버전별 변경 사항
-t-bd15e145 = 버전별 변경 사항
-
 # pt: O que você ouviu, por dia
 # tr: 날짜별로 들은 음악
 t-470f1941 = 날짜별로 들은 음악
-
-# pt: Ocultar faixas
-# tr: 곡 숨기기
-t-ceceb71b = 곡 숨기기
 
 # pt: Ontem
 # tr: 어제
@@ -1928,57 +1880,9 @@ t-0bf5e492 = 어제
 # tr: 요청, 동기화, PC 제어
 t-dbe96c86 = 요청, 동기화, PC 제어
 
-# pt: Perfil com nome e ID de pareamento
-# tr: 이름과 페어링 ID가 있는 프로필
-t-615ff4ae = 이름과 페어링 ID가 있는 프로필
-
 # pt: Por último: {titulo} · {v}
 # tr: 마지막: {titulo} · {v}
 t-ec152cc2 = 마지막: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: 가사, 크레딧, 비슷한 곡이 있는 곡 페이지
-t-35efc804 = 가사, 크레딧, 비슷한 곡이 있는 곡 페이지
-
-# pt: Página do artista com abas
-# tr: 탭이 있는 아티스트 페이지
-t-40bbcb8f = 탭이 있는 아티스트 페이지
-
-# pt: R7.1 · Design
-# tr: R7.1 · 디자인
-t-534ab010 = R7.1 · 디자인
-
-# pt: R7.10 · Você
-# tr: R7.10 · 나
-t-c905f091 = R7.10 · 나
-
-# pt: R7.4 · Início
-# tr: R7.4 · 홈
-t-ed048c1f = R7.4 · 홈
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · 발견
-t-8d75e44b = R7.5 · 발견
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · 검색 및 탐색
-t-2bf6954f = R7.6 · 검색 및 탐색
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · 페이지
-t-3e747cca = R7.7 · 페이지
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · 재생 중 및 대기열
-t-7b75f51a = R7.8 · 재생 중 및 대기열
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · 라이브러리
-t-6e2a47f6 = R7.9 · 라이브러리
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: 미니 플레이어를 길게 눌러 곡 작업을 열어요
-t-60cbfcaf = 미니 플레이어를 길게 눌러 곡 작업을 열어요
 
 # pt: Seu ano em música, artistas e horários
 # tr: 올해의 음악, 아티스트, 시간대
@@ -1987,10 +1891,6 @@ t-13d27cae = 올해의 음악, 아티스트, 시간대
 # pt: Tocando do histórico
 # tr: 기록에서 재생 중
 t-5b5ff66d = 기록에서 재생 중
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: 하이라이트부터 시작하는 미리듣기가 있는 컬렉션 피드
-t-8d0abcbe = 하이라이트부터 시작하는 미리듣기가 있는 컬렉션 피드
 
 # pt: agora
 # tr: 지금
@@ -4516,9 +4416,9 @@ t-a980b525 = 편하게 써 주세요
 # tr: 폴더를 열 수 없었어요
 t-7cd22b2c = 폴더를 열 수 없었어요
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: 보내지 않았어요: 보고서에 개인 정보가 남아 있어요 ({o}). 로그를 빼고 다시 시도해 주세요.
-t-68f1815a = 보내지 않았어요: 보고서에 개인 정보가 남아 있어요 ({ $o }). 로그를 빼고 다시 시도해 주세요.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: 전송되지 않았어요: 보고서에 개인 정보가 남아 있었어요({o}). 익명 데이터를 끄고 다시 시도해 주세요.
+t-1bd42cc9 = 전송되지 않았어요: 보고서에 개인 정보가 남아 있었어요({ $o }). 익명 데이터를 끄고 다시 시도해 주세요.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: 지난번에 앱이 저절로 종료됐어요. 요청하신 대로 익명 보고서를 보내고 있어요.
@@ -5489,9 +5389,9 @@ t-10973eb5 = 건너뛰기
 # tr: 지금은 건너뛰기
 t-8872148c = 지금은 건너뛰기
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: 앱이 갑자기 종료되면 오류가 나기 전까지의 단계가 담긴 익명 보고서를 저에게 보낼 수 있어요. 기본적으로는 꺼져 있어요. 켜 주실 수 있다면 큰 도움이 돼요. 글로 쓸 시간이 있는 사람이 없어서 대부분의 문제는 저에게 닿지 않거든요.
-t-46dff9c9 = 앱이 갑자기 종료되면 오류가 나기 전까지의 단계가 담긴 익명 보고서를 저에게 보낼 수 있어요. 기본적으로는 꺼져 있어요. 켜 주실 수 있다면 큰 도움이 돼요. 글로 쓸 시간이 있는 사람이 없어서 대부분의 문제는 저에게 닿지 않거든요.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: 앱이 꺼지면, 오류가 나기까지의 단계만 담은 보고서를 보낼 수 있어요. 이름, 비밀번호, 파일, 입력한 내용은 빼고요. 기본값은 꺼짐이에요. 켜 주시면 정말 도움이 돼요. 대부분의 문제는 글 쓸 시간이 있는 사람이 없어서 저에게 닿지 않거든요.
+t-2b7cd085 = 앱이 꺼지면, 오류가 나기까지의 단계만 담은 보고서를 보낼 수 있어요. 이름, 비밀번호, 파일, 입력한 내용은 빼고요. 기본값은 꺼짐이에요. 켜 주시면 정말 도움이 돼요. 대부분의 문제는 글 쓸 시간이 있는 사람이 없어서 저에게 닿지 않거든요.
 
 # pt: TEMA
 # tr: 테마
@@ -7857,6 +7757,10 @@ t-a777dfd6 = 진행 중
 # tr: 보내기
 t-4302a4a0 = 보내기
 
+# pt: Enviar dados anônimos
+# tr: 익명 데이터 보내기
+t-2a935cb9 = 익명 데이터 보내기
+
 # pt: Fechar
 # tr: 닫기
 t-7a900460 = 닫기
@@ -7880,14 +7784,6 @@ t-07a59a37 = 불편해요
 # pt: Mandar
 # tr: 보내기
 t-78b4aae6 = 보내기
-
-# pt: Mandar junto o registro anônimo
-# tr: 익명 로그도 함께 보내기
-t-fd8d1cb5 = 익명 로그도 함께 보내기
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: 앱이 갑자기 종료되면 익명 보고서를 자동으로 보내기
-t-dc69a727 = 앱이 갑자기 종료되면 익명 보고서를 자동으로 보내기
 
 # pt: Meus envios
 # tr: 내 보고서
@@ -7933,10 +7829,6 @@ t-35086f9e = 보낼 내용
 # tr: 의견
 t-e78a9b97 = 의견
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: 이름, 비밀번호, 파일, 입력한 내용을 제외한 앱 안의 최근 동작
-t-97b8f8d6 = 이름, 비밀번호, 파일, 입력한 내용을 제외한 앱 안의 최근 동작
-
 # pt: Problema
 # tr: 문제
 t-05f501a7 = 문제
@@ -7969,13 +7861,17 @@ t-d7a01a66 = 버전 { $v }에서 해결됨
 # tr: 파일로 저장
 t-78f2733d = 파일로 저장
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: 앱에서의 최근 단계, 보고서, 그리고 앱이 꺼질 때의 기록이에요. 끌 때까지 켜져 있어요.
+t-753d4997 = 앱에서의 최근 단계, 보고서, 그리고 앱이 꺼질 때의 기록이에요. 끌 때까지 켜져 있어요.
+
 # pt: Sugerir uma ideia
 # tr: 아이디어 제안하기
 t-36bb9855 = 아이디어 제안하기
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: 특정 곡이나 앨범에 관한 문제일 때만
-t-f1e1c351 = 특정 곡이나 앨범에 관한 문제일 때만
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: 특정 곡이나 앨범에 문제가 있을 때, 이 보고서에만 포함돼요
+t-f32175f9 = 특정 곡이나 앨범에 문제가 있을 때, 이 보고서에만 포함돼요
 
 # pt: Tirar da lista
 # tr: 목록에서 제거
@@ -7992,10 +7888,6 @@ t-03f2e24b = 보고서 보기
 # pt: Você já usa o Audiophile há uma semana
 # tr: Audiophile을 일주일째 쓰고 계세요
 t-7ef29758 = Audiophile을 일주일째 쓰고 계세요
-
-# pt: Você pode ler cada um em Meus envios
-# tr: 각 보고서는 내 보고서에서 읽을 수 있어요
-t-5487c590 = 각 보고서는 내 보고서에서 읽을 수 있어요
 
 # pt: nº {n}
 # tr: {n}번

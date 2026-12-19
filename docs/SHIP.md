@@ -444,3 +444,12 @@ Notas em `docs/NOTAS-1.0.10.md`. Falta o sim do usuário para publicar.
   envia. Receptor em `tools/receptor-feedback` (6 testes; no ar desde 18/12 em `audiophile-feedback.audiophiliac.workers.dev`). Testado de ponta a ponta no computador: queda
   simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` aponta para o
   Worker; para publicar de novo, `tools/receptor-feedback/publicar.ps1`.
+- **Feedback no celular e uma chave só (19/12).** Trilha, limpeza e fila saíram do motor para a crate `feedback`, usada
+  pelo PC e pelo `mobile-ffi`. `config.feedback.dados_anonimos` (PC) e `dados_anonimos` (celular) são a única chave;
+  desligada, vai só o que a pessoa escreveu. O celular manda direto ao receptor, porque muitas vezes é a ligação com
+  o PC que falha. Testado no emulador (Android 15, APK de lançamento) com o receptor real: relato, queda com a chave
+  ligada e desligada, prévia. Falta um celular de verdade e um travamento (ANR).
+- **DNS do celular.** O iroh no Android precisa de `install_android_jni_context`; sem ele, caía em `1.1.1.1`/`8.8.8.8`
+  e não lia as placas de rede (a trilha mostrou o pânico na primeira abertura). Registrado em `Contexto.registrar`,
+  antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
+- **Novidades** saiu do celular.

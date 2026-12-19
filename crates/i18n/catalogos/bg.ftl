@@ -684,9 +684,9 @@ t-0957f34b = Имате ли Audiophile на PC?
 # tr: Пренеси от Auxio Plus
 t-8bad3af6 = Пренеси от Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Плейър за вашата музика: звукът излиза такъв, какъвто е във файла, а кориците дават цвета. Три бързи стъпки.
-t-9603b8ac = Плейър за вашата музика: звукът излиза такъв, какъвто е във файла, а кориците дават цвета. Три бързи стъпки.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Плейър за твоята музика: звукът се възпроизвежда такъв, какъвто е във файла, а обложките определят цветовете. Четири бързи стъпки.
+t-df6ead68 = Плейър за твоята музика: звукът се възпроизвежда такъв, какъвто е във файла, а обложките определят цветовете. Четири бързи стъпки.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Идвате от Auxio Plus? Пренесете статистиката, плейлистите и настройките чрез неговото резервно копие.
@@ -780,6 +780,10 @@ t-52060d99 = Деликатни щраквания (−26 dB); заглушен�
 # tr: Кабелни, Bluetooth или USB
 t-08c010d0 = Кабелни, Bluetooth или USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Подай сигнал за проблем, сподели идея или кажи мнението си
+t-58aefb5d = Подай сигнал за проблем, сподели идея или кажи мнението си
+
 # pt: Cor de destaque
 # tr: Акцентен цвят
 t-fb9c5a0a = Акцентен цвят
@@ -832,10 +836,6 @@ t-6052ebb0 = Раздели Песни, Албуми и Изпълнители �
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Има записан срив
-t-43cf4006 = Има записан срив
-
 # pt: Idioma e toque
 # tr: Език и докосване
 t-24a71b8b = Език и докосване
@@ -859,10 +859,6 @@ t-52bb8c96 = Лицензи
 # pt: Mais tocadas primeiro
 # tr: Първо най-слушаните
 t-416ca59d = Първо най-слушаните
-
-# pt: Mandar o relatório
-# tr: Изпрати отчета
-t-f3809fff = Изпрати отчета
 
 # pt: Mandar playlists ao PC
 # tr: Изпрати плейлистите към PC
@@ -899,10 +895,6 @@ t-09f2179c = По кориците и картите
 # pt: Nenhum PC
 # tr: Няма PC
 t-374d87f9 = Няма PC
-
-# pt: Nenhuma falha registrada
-# tr: Няма записан срив
-t-58416a69 = Няма записан срив
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: При „повтаряне на песента“ спира в края вместо да почне отначало
@@ -972,10 +964,6 @@ t-c2d5a4ee = Прескачането на песни при пауза запа
 # tr: Когато песента няма текст, го търси в LRCLIB (изпращат се само изпълнител, заглавие, албум и продължителност) и го пази в приложението
 t-6835052f = Когато песента няма текст, го търси в LRCLIB (изпращат се само изпълнител, заглавие, албум и продължителност) и го пази в приложението
 
-# pt: Relatório de diagnóstico
-# tr: Диагностичен отчет
-t-b4214a89 = Диагностичен отчет
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Чете наново таговете на всички файлове
 t-926cfa08 = Чете наново таговете на всички файлове
@@ -1020,9 +1008,9 @@ t-9405dfed = Кратки докосвания при потвърждаване
 # tr: Веднъж на ден, в GitHub на Audiophile; съобщава само при нова версия
 t-36de9add = Веднъж на ден, в GitHub на Audiophile; съобщава само при нова версия
 
-# pt: Versão, diagnóstico e licenças
-# tr: Версия, диагностика и лицензи
-t-b6ec68c7 = Версия, диагностика и лицензи
+# pt: Versão, feedback e licenças
+# tr: Версия, обратна връзка и лицензи
+t-1772546b = Версия, обратна връзка и лицензи
 
 # pt: Vibração ao tocar
 # tr: Вибрация при докосване
@@ -1472,6 +1460,22 @@ t-e013fe96 = Вашата опашка
 # tr: синхронизиран · {origem}
 t-b7fb14c6 = синхронизиран · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Случаен код, за да разбирам, че два доклада са дошли от едно и също място, без да знам чий са. Докосни, за да го смениш.
+t-5adb278c = Случаен код, за да разбирам, че два доклада са дошли от едно и също място, без да знам чий са. Докосни, за да го смениш.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Ето какво излезе от телефона ти.
+t-3b49c56d = Ето какво излезе от телефона ти.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile се прави от един човек в свободното му време. Не виждам какво се случва в телефона ти: научавам за проблем само когато някой ми каже. Всеки доклад, дори малък, ми помага да оправя нещата и да избера какво да направя след това. Благодаря, че си тук.
+t-cb6c309d = Audiophile се прави от един човек в свободното му време. Не виждам какво се случва в телефона ти: научавам за проблем само когато някой ми каже. Всеки доклад, дори малък, ми помага да оправя нещата и да избера какво да направя след това. Благодаря, че си тук.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Точно това, и само това, излиза от телефона ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
+t-b7c4b3a0 = Точно това, и само това, излиза от телефона ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
+
 # pt:  · direto
 # tr:  · директно
 t-d38f89fb = {""} · директно
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } от { $esp } песни
 # tr:  · {n} в опашката
 t-1a8b0741 = {""} · { $n } в опашката
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Разделът PC стана картата на PC във „Вие“
-t-56a0afb0 = Разделът PC стана картата на PC във „Вие“
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Раздели с резултати и категории за разглеждане
-t-90172170 = Раздели с резултати и категории за разглеждане
-
 # pt: Abrir o PC
 # tr: Отвори PC
 t-38bfb2c3 = Отвори PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Приятели в Soulseek, История по дни и тези Новини
-t-c878e54b = Приятели в Soulseek, История по дни и тези Новини
-
 # pt: Amigos no Soulseek
 # tr: Приятели в Soulseek
 t-b8035fc3 = Приятели в Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Пет бързи прекия под плейъра
-t-b80831e8 = Пет бързи прекия под плейъра
 
 # pt: Configurações e privacidade
 # tr: Настройки и поверителност
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Доверени
 # tr: Този телефон
 t-46cdabbc = Този телефон
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Опашка на блокове: разбърквайте, повтаряйте или махайте цял блок
-t-2fcbcd2c = Опашка на блокове: разбърквайте, повтаряйте или махайте цял блок
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Закачайте албуми, изпълнители, плейлисти и жанрове най-отгоре
-t-8e4d20fc = Закачайте албуми, изпълнители, плейлисти и жанрове най-отгоре
-
 # pt: Histórico
 # tr: История
 t-c8fb2150 = История
@@ -1880,18 +1860,6 @@ t-60450e5d = ID е копиран
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Персонализируемо Начало: изберете и подредете секциите
-t-0e62e948 = Персонализируемо Начало: изберете и подредете секциите
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Меню ⋯ като на компютъра и нов плейлист, без да напускате прозореца
-t-6055ab48 = Меню ⋯ като на компютъра и нов плейлист, без да напускате прозореца
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Режим „Подреждане“: нагоре, надолу, закачане и откачане
-t-c45808dc = Режим „Подреждане“: нагоре, надолу, закачане и откачане
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Още нищо не е слушано. Каквото слушате, се появява тук, по дни.
 t-f638141c = Още нищо не е слушано. Каквото слушате, се появява тук, по дни.
@@ -1900,25 +1868,9 @@ t-f638141c = Още нищо не е слушано. Каквото слушат
 # tr: Име на това устройство
 t-c2416d13 = Име на това устройство
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Нов шрифт (Figtree), по-заоблени ъгли и икони, които казват какво правят
-t-76dd6dca = Нов шрифт (Figtree), по-заоблени ъгли и икони, които казват какво правят
-
-# pt: Novidades
-# tr: Новини
-t-8a6e2b70 = Новини
-
-# pt: O que mudou em cada versão
-# tr: Какво се промени във всяка версия
-t-bd15e145 = Какво се промени във всяка версия
-
 # pt: O que você ouviu, por dia
 # tr: Какво сте слушали, по дни
 t-470f1941 = Какво сте слушали, по дни
-
-# pt: Ocultar faixas
-# tr: Скрий песни
-t-ceceb71b = Скрий песни
 
 # pt: Ontem
 # tr: Вчера
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Вчера
 # tr: Заявки, синхронизация и управление на PC
 t-dbe96c86 = Заявки, синхронизация и управление на PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Профил с име и ID за сдвояване
-t-615ff4ae = Профил с име и ID за сдвояване
-
 # pt: Por último: {titulo} · {v}
 # tr: Последно: {titulo} · {v}
 t-ec152cc2 = Последно: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Страница на песента с текст, участници и подобни
-t-35efc804 = Страница на песента с текст, участници и подобни
-
-# pt: Página do artista com abas
-# tr: Страница на изпълнителя с раздели
-t-40bbcb8f = Страница на изпълнителя с раздели
-
-# pt: R7.1 · Design
-# tr: R7.1 · Дизайн
-t-534ab010 = R7.1 · Дизайн
-
-# pt: R7.10 · Você
-# tr: R7.10 · Вие
-t-c905f091 = R7.10 · Вие
-
-# pt: R7.4 · Início
-# tr: R7.4 · Начало
-t-ed048c1f = R7.4 · Начало
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Открий
-t-8d75e44b = R7.5 · Открий
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Търсене и Разглеждане
-t-2bf6954f = R7.6 · Търсене и Разглеждане
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Страници
-t-3e747cca = R7.7 · Страници
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Сега свири и опашка
-t-7b75f51a = R7.8 · Сега свири и опашка
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Библиотека
-t-6e2a47f6 = R7.9 · Библиотека
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Задръжте мини плейъра за действията с песента
-t-60cbfcaf = Задръжте мини плейъра за действията с песента
 
 # pt: Seu ano em música, artistas e horários
 # tr: Вашата година в музика, изпълнители и часове
@@ -1987,10 +1891,6 @@ t-13d27cae = Вашата година в музика, изпълнители �
 # pt: Tocando do histórico
 # tr: Свири от историята
 t-5b5ff66d = Свири от историята
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Поток от вашата колекция с откъси, които започват от кулминацията
-t-8d0abcbe = Поток от вашата колекция с откъси, които започват от кулминацията
 
 # pt: agora
 # tr: сега
@@ -4516,9 +4416,9 @@ t-a980b525 = Напиши го по твой начин
 # tr: Папката не можа да се отвори
 t-7cd22b2c = Папката не можа да се отвори
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Не е изпратено: в доклада е останало нещо лично ({o}). Премахни дневника и опитай пак.
-t-68f1815a = Не е изпратено: в доклада е останало нещо лично ({ $o }). Премахни дневника и опитай пак.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Не е изпратено: в доклада остана нещо лично ({o}). Изключи анонимните данни и опитай отново.
+t-1bd42cc9 = Не е изпратено: в доклада остана нещо лично ({ $o }). Изключи анонимните данни и опитай отново.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Миналия път приложението се затвори само. Изпращам анонимния доклад, както поиска.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Пропусни
 # tr: Пропусни засега
 t-8872148c = Пропусни засега
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Ако приложението се срине, може да ми изпрати анонимен доклад със стъпките до грешката. По подразбиране е изключено. Ако можеш да го включиш, това много ще помогне: повечето проблеми никога не стигат до мен, защото никой няма време да ги опише.
-t-46dff9c9 = Ако приложението се срине, може да ми изпрати анонимен доклад със стъпките до грешката. По подразбиране е изключено. Ако можеш да го включиш, това много ще помогне: повечето проблеми никога не стигат до мен, защото никой няма време да ги опише.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Ако приложението се срине, то може да ми изпрати доклад със стъпките до грешката, без името ти, паролите, файловете ти или това, което пишеш. Идва изключено. Ако можеш да го включиш, това много ми помага: повечето проблеми никога не стигат до мен, защото никой няма време да пише.
+t-2b7cd085 = Ако приложението се срине, то може да ми изпрати доклад със стъпките до грешката, без името ти, паролите, файловете ти или това, което пишеш. Идва изключено. Ако можеш да го включиш, това много ми помага: повечето проблеми никога не стигат до мен, защото никой няма време да пише.
 
 # pt: TEMA
 # tr: ТЕМА
@@ -7857,6 +7757,10 @@ t-a777dfd6 = В процес
 # tr: Изпрати
 t-4302a4a0 = Изпрати
 
+# pt: Enviar dados anônimos
+# tr: Изпращане на анонимни данни
+t-2a935cb9 = Изпращане на анонимни данни
+
 # pt: Fechar
 # tr: Затвори
 t-7a900460 = Затвори
@@ -7880,14 +7784,6 @@ t-07a59a37 = Досадно е
 # pt: Mandar
 # tr: Изпрати
 t-78b4aae6 = Изпрати
-
-# pt: Mandar junto o registro anônimo
-# tr: Приложи и анонимния дневник
-t-fd8d1cb5 = Приложи и анонимния дневник
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Изпращай анонимния доклад автоматично, когато приложението се срине
-t-dc69a727 = Изпращай анонимния доклад автоматично, когато приложението се срине
 
 # pt: Meus envios
 # tr: Моите доклади
@@ -7933,10 +7829,6 @@ t-35086f9e = Какво ще излезе
 # tr: Мнение
 t-e78a9b97 = Мнение
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Последните стъпки в приложението — без името, паролите, файловете ти и това, което си писал
-t-97b8f8d6 = Последните стъпки в приложението — без името, паролите, файловете ти и това, което си писал
-
 # pt: Problema
 # tr: Проблем
 t-05f501a7 = Проблем
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Решено във версия { $v }
 # tr: Запази във файл
 t-78f2733d = Запази във файл
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Последните ти стъпки в приложението, в докладите и когато се срине. Остава включено, докато не го изключиш.
+t-753d4997 = Последните ти стъпки в приложението, в докладите и когато се срине. Остава включено, докато не го изключиш.
+
 # pt: Sugerir uma ideia
 # tr: Предложи идея
 t-36bb9855 = Предложи идея
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Само когато проблемът е с конкретна песен или албум
-t-f1e1c351 = Само когато проблемът е с конкретна песен или албум
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Само в този доклад, когато проблемът е с конкретно парче или албум
+t-f32175f9 = Само в този доклад, когато проблемът е с конкретно парче или албум
 
 # pt: Tirar da lista
 # tr: Премахни от списъка
@@ -7992,10 +7888,6 @@ t-03f2e24b = Виж доклада
 # pt: Você já usa o Audiophile há uma semana
 # tr: Използваш Audiophile от една седмица
 t-7ef29758 = Използваш Audiophile от една седмица
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Всеки можеш да прочетеш в Моите доклади
-t-5487c590 = Всеки можеш да прочетеш в Моите доклади
 
 # pt: nº {n}
 # tr: № {n}

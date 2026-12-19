@@ -8,7 +8,6 @@ import android.provider.MediaStore
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import android.os.Environment
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -95,7 +94,7 @@ data class Varredura(val fase: FaseVarredura, val feitos: Int, val total: Int)
 class Estado(private val ctx: Context) {
     val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val bib: Biblioteca? =
-        runCatching { abrirBiblioteca(ctx.filesDir.absolutePath) }.onFailure { Log.e("audiophile", "biblioteca", it) }.getOrNull()
+        runCatching { abrirBiblioteca(ctx.filesDir.absolutePath) }.onFailure { Registro.e("biblioteca", it) }.getOrNull()
     var colecao by mutableStateOf<Colecao?>(null)
         private set
     var varredura by mutableStateOf<Varredura?>(null)
@@ -174,7 +173,7 @@ class Estado(private val ctx: Context) {
                     // as pastas que ficaram vazias
                     de.walkBottomUp().filter { it.isDirectory && it != de }.forEach { it.delete() }
                     runCatching { bib?.moverPasta(antiga, nova) }
-                    Log.i("audiophile", "pasta da sincronização levada: $movidos arquivos, $falhas falhas")
+                    Registro.i("pasta da sincronização levada: $movidos arquivos, $falhas falhas")
                 }
                 if (falhas == 0 && para.isDirectory) prefs.pastaSyncUsada = nova
             }
@@ -247,9 +246,9 @@ class Estado(private val ctx: Context) {
                         val rec = b.recentes(40u)
                         val t2 = System.nanoTime()
                         Colecao(info, rec).also {
-                            Log.i("audiophile", "coleção: ${info.faixas.size} faixas, fila ${(ti - t0) / 1_000_000} ms, núcleo ${(t1 - ti) / 1_000_000} ms, recentes ${(t2 - t1) / 1_000_000} ms")
+                            Registro.i("coleção: ${info.faixas.size} faixas, fila ${(ti - t0) / 1_000_000} ms, núcleo ${(t1 - ti) / 1_000_000} ms, recentes ${(t2 - t1) / 1_000_000} ms")
                         }
-                    }.onFailure { Log.e("audiophile", "coleção", it) }.getOrNull()
+                    }.onFailure { Registro.e("coleção", it) }.getOrNull()
                 }
             if (c != null) {
                 colecao = c
@@ -282,12 +281,12 @@ class Estado(private val ctx: Context) {
                     }
                 }
             val r = withContext(Dispatchers.IO) { runCatching { b.varrer(pastas(), tudo, ouvinte) } }
-            r.onFailure { Log.e("audiophile", "varredura", it) }
-            r.onSuccess { Log.i("audiophile", "varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
+            r.onFailure { Registro.e("varredura", it) }
+            r.onSuccess { Registro.i("varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
             // as playlists que o PC mandou (Playlists/*.m3u8 na pasta da sincronia)
             val pasta = pastaSync
             withContext(Dispatchers.IO) { runCatching { b.importarPlaylistsDoPc(pasta) } }
-                .onFailure { Log.w("audiophile", "playlists do PC", it) }
+                .onFailure { Registro.w("playlists do PC", it) }
             varredura = null
             recarregar()
         }
@@ -314,8 +313,8 @@ class Estado(private val ctx: Context) {
         escopo.launch {
             val r = withContext(Dispatchers.IO) { runCatching { f(b) } }
             r.onFailure {
-                Log.w("audiophile", "playlist", it)
-                app.audiophile.ui.Ui.avisar(trf("Não deu: {message}", "message" to it.message))
+                Registro.w("playlist", it)
+                app.audiophile.ui.Ui.avisarErro(trf("Não deu: {message}", "message" to it.message))
             }
             r.getOrNull()?.let { app.audiophile.ui.Ui.avisar(it) }
             recarregarPlaylists()

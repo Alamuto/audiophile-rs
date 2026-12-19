@@ -69,7 +69,7 @@ fun nomeDoAparelho(): String = estado.prefs.nomeAparelho.ifBlank { android.os.Bu
 /**
  * R7.10: a aba Você. Perfil deste aparelho (nome, editar, copiar o ID de pareamento), o cartão do PC
  * (que antes era uma aba), os amigos do Soulseek pelo PC, Histórico, Estatísticas, Configurações e
- * Novidades.
+ * Feedback.
  */
 @Composable
 fun TelaVoce(c: Colecao, nav: Navegacao, pad: PaddingValues) {
@@ -138,7 +138,7 @@ fun TelaVoce(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             LinhaVoce(Icones.history, tr("Histórico"), ultima?.let { trf("Por último: {titulo} · {v}", "titulo" to it.titulo, "v" to quandoCurto(it.quando)) } ?: tr("O que você ouviu, por dia")) { nav.abrir(Tela.Historico) }
             LinhaVoce(Icones.chartBar, tr("Estatísticas"), tr("Seu ano em música, artistas e horários")) { nav.abrir(Tela.Estatisticas) }
             LinhaVoce(Icones.settings, tr("Configurações e privacidade"), null) { nav.abrir(Tela.Configuracoes) }
-            LinhaVoce(Icones.megaphone, tr("Novidades"), tr("O que mudou em cada versão")) { nav.abrir(Tela.Novidades) }
+            LinhaVoce(Icones.messageSquareHeart, tr("Feedback"), tr("Conte um problema, uma ideia ou o que achou")) { nav.abrir(Tela.Feedback) }
         }
     }
 }
@@ -309,45 +309,6 @@ fun TelaHistorico(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         Texto(o.artistas, Tokens.tipoCaption, cores.textMuted, linhas = 1)
                     }
                     Texto(Instant.ofEpochSecond(o.quando).atZone(z).format(hora), Tokens.tipoCaption, cores.textMuted)
-                }
-            }
-        }
-    }
-}
-
-/** R7.10: Novidades: o que mudou em cada versão (escrito aqui, sem ir à internet). */
-private val NOVIDADES
-    get() =
-    listOf(
-        tr("R7.10 · Você") to listOf(tr("A aba PC virou o cartão do PC dentro de Você"), tr("Perfil com nome e ID de pareamento"), tr("Amigos do Soulseek, Histórico por dia e estas Novidades"), tr("Menu ⋯ igual ao do computador e nova playlist sem sair do modal")),
-        tr("R7.9 · Biblioteca") to listOf(tr("Fixe álbuns, artistas, playlists e gêneros no topo"), tr("Modo Organizar: subir, descer, fixar e desafixar")),
-        tr("R7.8 · Tocando e fila") to listOf(tr("Fila em blocos: embaralhe, repita ou tire um bloco inteiro"), tr("Cinco atalhos embaixo do player"), tr("Segure o mini-player para as ações da faixa")),
-        tr("R7.7 · Páginas") to listOf(tr("Página do artista com abas"), tr("Página da faixa com letra, créditos e parecidas"), tr("Ocultar faixas")),
-        tr("R7.6 · Buscar e Explorar") to listOf(tr("Abas de resultado e categorias para explorar")),
-        tr("R7.5 · Descobrir") to listOf(tr("Um feed da sua coleção com prévias que começam no clímax")),
-        tr("R7.4 · Início") to listOf(tr("Início personalizável: escolha e ordene as seções")),
-        tr("R7.1 · Design") to listOf(tr("Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem")),
-    )
-
-@Composable
-fun TelaNovidades(nav: Navegacao, pad: PaddingValues) {
-    LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
-        item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
-                BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
-                Texto(tr("Novidades"), Tokens.tipoHeadline)
-            }
-        }
-        items(NOVIDADES, key = { it.first }) { (versao, itens) ->
-            Column(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x3)) {
-                Texto(versao, Tokens.tipoTitle2)
-                Spacer(Modifier.height(Tokens.x2))
-                for (t in itens) {
-                    Row(Modifier.padding(vertical = 3.dp)) {
-                        Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(acento))
-                        Spacer(Modifier.width(Tokens.x3))
-                        Texto(t, Tokens.tipoBody, cores.textMuted, linhas = 3)
-                    }
                 }
             }
         }

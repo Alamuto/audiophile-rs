@@ -110,6 +110,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 }
             }
             if (mostrarAvisoAtualizacao()) item(key = "atualizacao") { AvisoAtualizacao() }
+            if (app.audiophile.Feedback.cartao) item(key = "opiniao") { CartaoOpiniao() }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
             if (c.vazia) {
                 item(key = "vazio") { SemMusica() }

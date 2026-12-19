@@ -29,6 +29,7 @@ core-audio = { path = "../core-audio" }
 core-store = { path = "../core-store" }
 core-meta = { path = "../core-meta" }
 i18n = { path = "../i18n" }
+feedback = { path = "../feedback" }
 uniffi = "0.33"
 thiserror = "2"
 # prova 4 do lado do celular; na R5 isto passa para a crate `sync`
@@ -36,3 +37,9 @@ iroh = "1.6"
 tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
 blake3 = "1"
 serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+# a mesma que o netdev (iroh) já traz
+jni = "0.21"

@@ -681,9 +681,9 @@ t-0957f34b = Have Audiophile on your PC?
 # tr: Bring over from Auxio Plus
 t-8bad3af6 = Bring over from Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: A player for your music: the sound comes out as it is in the file and the covers give the color. Three quick steps.
-t-9603b8ac = A player for your music: the sound comes out as it is in the file and the covers give the color. Three quick steps.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: A player for your own music: the sound comes out as it is in the file and the covers set the color. Four quick steps.
+t-df6ead68 = A player for your own music: the sound comes out as it is in the file and the covers set the color. Four quick steps.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Coming from Auxio Plus? Bring your stats, playlists and settings over with its backup.
@@ -777,6 +777,10 @@ t-52060d99 = Subtle clicks (−26 dB); muted in bit-perfect
 # tr: Wired, Bluetooth or USB
 t-08c010d0 = Wired, Bluetooth or USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Report a problem, share an idea or say what you think
+t-58aefb5d = Report a problem, share an idea or say what you think
+
 # pt: Cor de destaque
 # tr: Accent color
 t-fb9c5a0a = Accent color
@@ -829,10 +833,6 @@ t-6052ebb0 = Tracks, Albums and Artists chips in results
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: There's a recorded crash
-t-43cf4006 = There's a recorded crash
-
 # pt: Idioma e toque
 # tr: Language and touch
 t-24a71b8b = Language and touch
@@ -856,10 +856,6 @@ t-52bb8c96 = Licenses
 # pt: Mais tocadas primeiro
 # tr: Most played first
 t-416ca59d = Most played first
-
-# pt: Mandar o relatório
-# tr: Send the report
-t-f3809fff = Send the report
 
 # pt: Mandar playlists ao PC
 # tr: Send playlists to the PC
@@ -896,10 +892,6 @@ t-09f2179c = On covers and cards
 # pt: Nenhum PC
 # tr: No PC
 t-374d87f9 = No PC
-
-# pt: Nenhuma falha registrada
-# tr: No crash recorded
-t-58416a69 = No crash recorded
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: On “repeat track”, pause at the end instead of starting over
@@ -969,10 +961,6 @@ t-c2d5a4ee = Skipping tracks while paused stays paused
 # tr: When the track has no lyrics, look them up on LRCLIB (only artist, title, album and duration are sent) and keep them in the app
 t-6835052f = When the track has no lyrics, look them up on LRCLIB (only artist, title, album and duration are sent) and keep them in the app
 
-# pt: Relatório de diagnóstico
-# tr: Diagnostic report
-t-b4214a89 = Diagnostic report
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Rereads the tags of every file
 t-926cfa08 = Rereads the tags of every file
@@ -1017,9 +1005,9 @@ t-9405dfed = Short taps when confirming, dragging and dropping
 # tr: Once a day, on Audiophile's GitHub; only tells you if there's a new version
 t-36de9add = Once a day, on Audiophile's GitHub; only tells you if there's a new version
 
-# pt: Versão, diagnóstico e licenças
-# tr: Version, diagnostics and licenses
-t-b6ec68c7 = Version, diagnostics and licenses
+# pt: Versão, feedback e licenças
+# tr: Version, feedback and licenses
+t-1772546b = Version, feedback and licenses
 
 # pt: Vibração ao tocar
 # tr: Haptic feedback
@@ -1469,6 +1457,22 @@ t-e013fe96 = Your queue
 # tr: synced · {origem}
 t-b7fb14c6 = synced · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Random, so I can tell that two reports came from the same place without knowing whose. Tap to change it.
+t-5adb278c = Random, so I can tell that two reports came from the same place without knowing whose. Tap to change it.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: This is what left your phone.
+t-3b49c56d = This is what left your phone.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile is made by one person, in their spare time. I can't see what happens on your phone: I only learn about a problem when someone tells me. Every report, even a small one, helps me fix things and choose what to do next. Thank you for being here.
+t-cb6c309d = Audiophile is made by one person, in their spare time. I can't see what happens on your phone: I only learn about a problem when someone tells me. Every report, even a small one, helps me fix things and choose what to do next. Thank you for being here.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: This, and only this, leaves your phone. It goes to a private inbox that only the developer reads. The codes between < > stand in for names, files and addresses.
+t-b7c4b3a0 = This, and only this, leaves your phone. It goes to a private inbox that only the developer reads. The codes between < > stand in for names, files and addresses.
+
 # pt:  · direto
 # tr:  · direct
 t-d38f89fb = {""} · direct
@@ -1813,29 +1817,13 @@ t-63f97ba4 = { $f } of { $esp } tracks
 # tr:  · {n} in queue
 t-1a8b0741 = {""} · { $n } in queue
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: The PC tab became the PC card inside You
-t-56a0afb0 = The PC tab became the PC card inside You
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Result tabs and categories to explore
-t-90172170 = Result tabs and categories to explore
-
 # pt: Abrir o PC
 # tr: Open the PC
 t-38bfb2c3 = Open the PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek friends, History by day and these What's new notes
-t-c878e54b = Soulseek friends, History by day and these What's new notes
-
 # pt: Amigos no Soulseek
 # tr: Friends on Soulseek
 t-b8035fc3 = Friends on Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Five shortcuts below the player
-t-b80831e8 = Five shortcuts below the player
 
 # pt: Configurações e privacidade
 # tr: Settings and privacy
@@ -1853,14 +1841,6 @@ t-4aef7c35 = Trusted
 # tr: This phone
 t-46cdabbc = This phone
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Queue in blocks: shuffle, repeat or remove a whole block
-t-2fcbcd2c = Queue in blocks: shuffle, repeat or remove a whole block
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Pin albums, artists, playlists and genres to the top
-t-8e4d20fc = Pin albums, artists, playlists and genres to the top
-
 # pt: Histórico
 # tr: History
 t-c8fb2150 = History
@@ -1877,18 +1857,6 @@ t-60450e5d = ID copied
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Customizable Home: pick and order the sections
-t-0e62e948 = Customizable Home: pick and order the sections
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: ⋯ menu like the computer's, and new playlist without leaving the sheet
-t-6055ab48 = ⋯ menu like the computer's, and new playlist without leaving the sheet
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Organize mode: move up, move down, pin and unpin
-t-c45808dc = Organize mode: move up, move down, pin and unpin
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Nothing played yet. What you listen to shows up here, by day.
 t-f638141c = Nothing played yet. What you listen to shows up here, by day.
@@ -1897,25 +1865,9 @@ t-f638141c = Nothing played yet. What you listen to shows up here, by day.
 # tr: This device's name
 t-c2416d13 = This device's name
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: New font (Figtree), rounder corners and icons that say what they do
-t-76dd6dca = New font (Figtree), rounder corners and icons that say what they do
-
-# pt: Novidades
-# tr: What's new
-t-8a6e2b70 = What's new
-
-# pt: O que mudou em cada versão
-# tr: What changed in each version
-t-bd15e145 = What changed in each version
-
 # pt: O que você ouviu, por dia
 # tr: What you listened to, by day
 t-470f1941 = What you listened to, by day
-
-# pt: Ocultar faixas
-# tr: Hide tracks
-t-ceceb71b = Hide tracks
 
 # pt: Ontem
 # tr: Yesterday
@@ -1925,57 +1877,9 @@ t-0bf5e492 = Yesterday
 # tr: Requests, sync and control of the PC
 t-dbe96c86 = Requests, sync and control of the PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Profile with name and pairing ID
-t-615ff4ae = Profile with name and pairing ID
-
 # pt: Por último: {titulo} · {v}
 # tr: Last: {titulo} · {v}
 t-ec152cc2 = Last: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Track page with lyrics, credits and similar tracks
-t-35efc804 = Track page with lyrics, credits and similar tracks
-
-# pt: Página do artista com abas
-# tr: Artist page with tabs
-t-40bbcb8f = Artist page with tabs
-
-# pt: R7.1 · Design
-# tr: R7.1 · Design
-t-534ab010 = R7.1 · Design
-
-# pt: R7.10 · Você
-# tr: R7.10 · You
-t-c905f091 = R7.10 · You
-
-# pt: R7.4 · Início
-# tr: R7.4 · Home
-t-ed048c1f = R7.4 · Home
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Discover
-t-8d75e44b = R7.5 · Discover
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Search and Explore
-t-2bf6954f = R7.6 · Search and Explore
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Pages
-t-3e747cca = R7.7 · Pages
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Now playing and queue
-t-7b75f51a = R7.8 · Now playing and queue
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Library
-t-6e2a47f6 = R7.9 · Library
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Hold the mini-player for the track's actions
-t-60cbfcaf = Hold the mini-player for the track's actions
 
 # pt: Seu ano em música, artistas e horários
 # tr: Your year in music, artists and times of day
@@ -1984,10 +1888,6 @@ t-13d27cae = Your year in music, artists and times of day
 # pt: Tocando do histórico
 # tr: Playing from history
 t-5b5ff66d = Playing from history
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: A feed of your collection with previews that start at the climax
-t-8d0abcbe = A feed of your collection with previews that start at the climax
 
 # pt: agora
 # tr: now
@@ -4513,9 +4413,9 @@ t-a980b525 = Write it your way
 # tr: Couldn't open the folder
 t-7cd22b2c = Couldn't open the folder
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: I didn't send it: something personal was left in the report ({o}). Remove the log and try again.
-t-68f1815a = I didn't send it: something personal was left in the report ({ $o }). Remove the log and try again.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Not sent: something personal was left in the report ({o}). Turn off anonymous data and try again.
+t-1bd42cc9 = Not sent: something personal was left in the report ({ $o }). Turn off anonymous data and try again.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: The app closed by itself last time. I'm sending the anonymous report, as you asked.
@@ -5486,9 +5386,9 @@ t-10973eb5 = Skip
 # tr: Skip for now
 t-8872148c = Skip for now
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: If the app crashes, it can send me an anonymous report with the steps that led to the error. It's off by default. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
-t-46dff9c9 = If the app crashes, it can send me an anonymous report with the steps that led to the error. It's off by default. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: If the app crashes, it can send me a report with the steps that led to the error, without your name, your passwords, your files or what you typed. It comes turned off. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
+t-2b7cd085 = If the app crashes, it can send me a report with the steps that led to the error, without your name, your passwords, your files or what you typed. It comes turned off. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
 
 # pt: TEMA
 # tr: THEME
@@ -7854,6 +7754,10 @@ t-a777dfd6 = In progress
 # tr: Send
 t-4302a4a0 = Send
 
+# pt: Enviar dados anônimos
+# tr: Send anonymous data
+t-2a935cb9 = Send anonymous data
+
 # pt: Fechar
 # tr: Close
 t-7a900460 = Close
@@ -7877,14 +7781,6 @@ t-07a59a37 = It's annoying
 # pt: Mandar
 # tr: Send
 t-78b4aae6 = Send
-
-# pt: Mandar junto o registro anônimo
-# tr: Include the anonymous log
-t-fd8d1cb5 = Include the anonymous log
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Send the anonymous report automatically when the app crashes
-t-dc69a727 = Send the anonymous report automatically when the app crashes
 
 # pt: Meus envios
 # tr: My reports
@@ -7930,10 +7826,6 @@ t-35086f9e = What will go out
 # tr: Opinion
 t-e78a9b97 = Opinion
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: The last steps in the app, without your name, your passwords, your files or what you typed
-t-97b8f8d6 = The last steps in the app, without your name, your passwords, your files or what you typed
-
 # pt: Problema
 # tr: Problem
 t-05f501a7 = Problem
@@ -7966,13 +7858,17 @@ t-d7a01a66 = Solved in version { $v }
 # tr: Save to a file
 t-78f2733d = Save to a file
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Your last steps in the app, with your reports and when it crashes. Stays on until you turn it off.
+t-753d4997 = Your last steps in the app, with your reports and when it crashes. Stays on until you turn it off.
+
 # pt: Sugerir uma ideia
 # tr: Suggest an idea
 t-36bb9855 = Suggest an idea
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Only when the problem is with a specific track or album
-t-f1e1c351 = Only when the problem is with a specific track or album
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Only in this report, when the problem is with a specific track or album
+t-f32175f9 = Only in this report, when the problem is with a specific track or album
 
 # pt: Tirar da lista
 # tr: Remove from the list
@@ -7989,10 +7885,6 @@ t-03f2e24b = See the report
 # pt: Você já usa o Audiophile há uma semana
 # tr: You've been using Audiophile for a week
 t-7ef29758 = You've been using Audiophile for a week
-
-# pt: Você pode ler cada um em Meus envios
-# tr: You can read each one in My reports
-t-5487c590 = You can read each one in My reports
 
 # pt: nº {n}
 # tr: no. {n}

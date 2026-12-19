@@ -54,7 +54,7 @@ import app.audiophile.tr
 import app.audiophile.trf
 
 /**
- * R7.12: a primeira execução guiada. Três passos curtos: idioma, acesso às músicas e o PC. Tudo pode
+ * R7.12: a primeira execução guiada. Quatro passos curtos: idioma, acesso às músicas, o PC e os dados anônimos. Tudo pode
  * ser pulado e tudo fica depois em Configurações; aparece uma vez só.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -78,7 +78,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
         Column(Modifier.fillMaxSize()) {
             // os pontinhos do passo e o pular
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                for (i in 0..2) {
+                for (i in 0..3) {
                     Box(
                         Modifier.padding(end = 6.dp)
                             .size(width = if (i == passo) 22.dp else 8.dp, height = 8.dp)
@@ -103,7 +103,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
                     when (p) {
                         0 -> {
-                            Cabeca(null, tr("Boas-vindas ao Audiophile"), tr("Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos."))
+                            Cabeca(null, tr("Boas-vindas ao Audiophile"), tr("Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos."))
                             Spacer(Modifier.height(Tokens.x6))
                             Texto(tr("IDIOMA"), Tokens.tipoMicro, cores.textFaint)
                             Spacer(Modifier.height(Tokens.x2))
@@ -138,13 +138,22 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                                 Botao(tr("Permitir acesso"), secundario = true) { estado.pedirPermissao() }
                             }
                         }
-                        else -> {
+                        2 -> {
                             Cabeca(Icones.monitor, tr("Tem o Audiophile no PC?"), tr("Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC."))
                             Spacer(Modifier.height(Tokens.x6))
                             Botao(tr("Parear com o PC"), secundario = true) {
                                 fechar()
                                 nav.irPc()
                             }
+                        }
+                        else -> {
+                            Cabeca(
+                                Icones.megaphone,
+                                tr("Um pedido"),
+                                tr("Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever."),
+                            )
+                            Spacer(Modifier.height(Tokens.x6))
+                            Box(Modifier.clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)) { ChaveDados() }
                         }
                     }
                 }
@@ -156,7 +165,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Botao(if (passo < 2) tr("Seguir") else tr("Começar a ouvir")) { if (passo < 2) ir(passo + 1) else fechar() }
+                Botao(if (passo < 3) tr("Seguir") else tr("Começar a ouvir")) { if (passo < 3) ir(passo + 1) else fechar() }
             }
         }
     }
@@ -173,7 +182,7 @@ private fun Cabeca(icone: ImageVector?, titulo: String, texto: String) {
     Spacer(Modifier.height(Tokens.x4))
     Box(Modifier.semantics { heading() }) { Texto(titulo, Tokens.tipoTitle1, linhas = 2) }
     Spacer(Modifier.height(Tokens.x3))
-    Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 6)
+    Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 14)
 }
 
 @Composable

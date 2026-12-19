@@ -14,3 +14,8 @@
 
 # WorkManager: o Room acha o banco gerado (WorkDatabase_Impl) por reflexão.
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
+
+# O rastro de uma falha nos relatos (aba Feedback) precisa dizer a classe e a linha. O código é aberto: não há
+# o que esconder, só o encolhimento interessa.
+-dontobfuscate
+-keepattributes SourceFile,LineNumberTable

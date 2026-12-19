@@ -11,6 +11,10 @@ use core_model::{Command, Permission, RequestState, SearchKind, Tone};
 
 uniffi::setup_scaffolding!();
 
+#[cfg(target_os = "android")]
+mod contexto;
+mod relatos;
+
 pub mod biblioteca;
 
 /// Nome do módulo, usado no diagnóstico.

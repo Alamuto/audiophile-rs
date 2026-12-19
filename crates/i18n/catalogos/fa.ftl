@@ -684,9 +684,9 @@ t-0957f34b = Audiophile را روی کامپیوتر دارید؟
 # tr: آوردن از Auxio Plus
 t-8bad3af6 = آوردن از Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: پخش‌کننده‌ای برای موسیقی شما: صدا همان‌طور که در فایل است پخش می‌شود و کاورها رنگ می‌دهند. سه مرحله سریع.
-t-9603b8ac = پخش‌کننده‌ای برای موسیقی شما: صدا همان‌طور که در فایل است پخش می‌شود و کاورها رنگ می‌دهند. سه مرحله سریع.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: یک پخش‌کننده برای موسیقی خودتان: صدا همان‌طور که در فایل است پخش می‌شود و جلد آلبوم‌ها رنگ را تعیین می‌کند. چهار مرحلهٔ سریع.
+t-df6ead68 = یک پخش‌کننده برای موسیقی خودتان: صدا همان‌طور که در فایل است پخش می‌شود و جلد آلبوم‌ها رنگ را تعیین می‌کند. چهار مرحلهٔ سریع.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: از Auxio Plus می‌آیید؟ آمار، لیست‌های پخش و تنظیمات را با پشتیبان آن بیاورید.
@@ -780,6 +780,10 @@ t-52060d99 = کلیک‌های ملایم (−26 dB)؛ در bit-perfect بی‌�
 # tr: سیمی، بلوتوث یا یواس‌بی
 t-08c010d0 = سیمی، بلوتوث یا یواس‌بی
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: یک مشکل را گزارش کنید، ایده‌ای را به اشتراک بگذارید یا نظرتان را بگویید
+t-58aefb5d = یک مشکل را گزارش کنید، ایده‌ای را به اشتراک بگذارید یا نظرتان را بگویید
+
 # pt: Cor de destaque
 # tr: رنگ تأکید
 t-fb9c5a0a = رنگ تأکید
@@ -832,10 +836,6 @@ t-6052ebb0 = تب‌های آهنگ‌ها، آلبوم‌ها و هنرمندا
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: یک خطای ثبت‌شده وجود دارد
-t-43cf4006 = یک خطای ثبت‌شده وجود دارد
-
 # pt: Idioma e toque
 # tr: زبان و لمس
 t-24a71b8b = زبان و لمس
@@ -859,10 +859,6 @@ t-52bb8c96 = مجوزها
 # pt: Mais tocadas primeiro
 # tr: پرپخش‌ترین‌ها اول
 t-416ca59d = پرپخش‌ترین‌ها اول
-
-# pt: Mandar o relatório
-# tr: ارسال گزارش
-t-f3809fff = ارسال گزارش
 
 # pt: Mandar playlists ao PC
 # tr: ارسال لیست‌های پخش به کامپیوتر
@@ -899,10 +895,6 @@ t-09f2179c = روی کاورها و کارت‌ها
 # pt: Nenhum PC
 # tr: بدون کامپیوتر
 t-374d87f9 = بدون کامپیوتر
-
-# pt: Nenhuma falha registrada
-# tr: هیچ خطایی ثبت نشده است
-t-58416a69 = هیچ خطایی ثبت نشده است
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: در «تکرار آهنگ»، به‌جای شروع دوباره، در پایان مکث می‌کند
@@ -972,10 +964,6 @@ t-c2d5a4ee = رد شدن از آهنگ در حالت مکث، در حالت مک
 # tr: وقتی آهنگ متن ترانه ندارد، در LRCLIB جستجو می‌کند (فقط هنرمند، عنوان، آلبوم و مدت ارسال می‌شود) و در برنامه نگه می‌دارد
 t-6835052f = وقتی آهنگ متن ترانه ندارد، در LRCLIB جستجو می‌کند (فقط هنرمند، عنوان، آلبوم و مدت ارسال می‌شود) و در برنامه نگه می‌دارد
 
-# pt: Relatório de diagnóstico
-# tr: گزارش عیب‌یابی
-t-b4214a89 = گزارش عیب‌یابی
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: برچسب‌های همه فایل‌ها را دوباره می‌خواند
 t-926cfa08 = برچسب‌های همه فایل‌ها را دوباره می‌خواند
@@ -1020,9 +1008,9 @@ t-9405dfed = لرزش‌های کوتاه هنگام تأیید، کشیدن و 
 # tr: روزی یک بار، در GitHub برنامهٔ Audiophile؛ فقط اگر نسخهٔ تازه باشد خبر می‌دهد
 t-36de9add = روزی یک بار، در GitHub برنامهٔ Audiophile؛ فقط اگر نسخهٔ تازه باشد خبر می‌دهد
 
-# pt: Versão, diagnóstico e licenças
-# tr: نسخه، عیب‌یابی و مجوزها
-t-b6ec68c7 = نسخه، عیب‌یابی و مجوزها
+# pt: Versão, feedback e licenças
+# tr: نسخه، بازخورد و مجوزها
+t-1772546b = نسخه، بازخورد و مجوزها
 
 # pt: Vibração ao tocar
 # tr: بازخورد لرزشی
@@ -1472,6 +1460,22 @@ t-e013fe96 = صف شما
 # tr: همگام‌شده · {origem}
 t-b7fb14c6 = همگام‌شده · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: تصادفی، تا بفهمم دو گزارش از یک جا آمده‌اند، بی‌آنکه بدانم از چه کسی است. برای تغییر لمس کنید.
+t-5adb278c = تصادفی، تا بفهمم دو گزارش از یک جا آمده‌اند، بی‌آنکه بدانم از چه کسی است. برای تغییر لمس کنید.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: این چیزی است که از گوشی شما خارج شد.
+t-3b49c56d = این چیزی است که از گوشی شما خارج شد.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile را یک نفر در وقت آزادش می‌سازد. نمی‌بینم در گوشی شما چه می‌گذرد: فقط وقتی کسی به من بگوید، از یک مشکل خبردار می‌شوم. هر گزارش، حتی کوچک، به من کمک می‌کند چیزها را درست کنم و تصمیم بگیرم قدم بعدی چه باشد. ممنون که اینجا هستید.
+t-cb6c309d = Audiophile را یک نفر در وقت آزادش می‌سازد. نمی‌بینم در گوشی شما چه می‌گذرد: فقط وقتی کسی به من بگوید، از یک مشکل خبردار می‌شوم. هر گزارش، حتی کوچک، به من کمک می‌کند چیزها را درست کنم و تصمیم بگیرم قدم بعدی چه باشد. ممنون که اینجا هستید.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: فقط همین، و نه چیز دیگری، از گوشی شما خارج می‌شود. به یک صندوق خصوصی می‌رود که فقط توسعه‌دهنده می‌خواند. کدهای بین < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+t-b7c4b3a0 = فقط همین، و نه چیز دیگری، از گوشی شما خارج می‌شود. به یک صندوق خصوصی می‌رود که فقط توسعه‌دهنده می‌خواند. کدهای بین < > جای نام‌ها، فایل‌ها و نشانی‌ها را می‌گیرند.
+
 # pt:  · direto
 # tr:  · مستقیم
 t-d38f89fb = {""} · مستقیم
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } از { $esp } آهنگ
 # tr:  · {n} در صف
 t-1a8b0741 = {""} · { $n } در صف
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: تب کامپیوتر به کارت کامپیوتر داخل «شما» تبدیل شد
-t-56a0afb0 = تب کامپیوتر به کارت کامپیوتر داخل «شما» تبدیل شد
-
-# pt: Abas de resultado e categorias para explorar
-# tr: تب‌های نتیجه و دسته‌ها برای کاوش
-t-90172170 = تب‌های نتیجه و دسته‌ها برای کاوش
-
 # pt: Abrir o PC
 # tr: باز کردن کامپیوتر
 t-38bfb2c3 = باز کردن کامپیوتر
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: دوستان Soulseek، تاریخچه به تفکیک روز و همین یادداشت‌های تازه‌ها
-t-c878e54b = دوستان Soulseek، تاریخچه به تفکیک روز و همین یادداشت‌های تازه‌ها
-
 # pt: Amigos no Soulseek
 # tr: دوستان در Soulseek
 t-b8035fc3 = دوستان در Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: پنج میان‌بر زیر پخش‌کننده
-t-b80831e8 = پنج میان‌بر زیر پخش‌کننده
 
 # pt: Configurações e privacidade
 # tr: تنظیمات و حریم خصوصی
@@ -1856,14 +1844,6 @@ t-4aef7c35 = مورد اعتماد
 # tr: این گوشی
 t-46cdabbc = این گوشی
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: صف بلوکی: یک بلوک کامل را تصادفی، تکرار یا حذف کنید
-t-2fcbcd2c = صف بلوکی: یک بلوک کامل را تصادفی، تکرار یا حذف کنید
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: آلبوم‌ها، هنرمندان، لیست‌های پخش و ژانرها را بالا سنجاق کنید
-t-8e4d20fc = آلبوم‌ها، هنرمندان، لیست‌های پخش و ژانرها را بالا سنجاق کنید
-
 # pt: Histórico
 # tr: تاریخچه
 t-c8fb2150 = تاریخچه
@@ -1880,18 +1860,6 @@ t-60450e5d = شناسه کپی شد
 # tr: شناسه {v}…
 t-557c9a04 = شناسه { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: خانه قابل شخصی‌سازی: بخش‌ها را انتخاب و مرتب کنید
-t-0e62e948 = خانه قابل شخصی‌سازی: بخش‌ها را انتخاب و مرتب کنید
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: منوی ⋯ مثل کامپیوتر و لیست پخش جدید بدون خروج از برگه
-t-6055ab48 = منوی ⋯ مثل کامپیوتر و لیست پخش جدید بدون خروج از برگه
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: حالت سازمان‌دهی: بالا بردن، پایین بردن، سنجاق کردن و برداشتن سنجاق
-t-c45808dc = حالت سازمان‌دهی: بالا بردن، پایین بردن، سنجاق کردن و برداشتن سنجاق
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: هنوز چیزی پخش نشده. آنچه گوش می‌دهید اینجا به تفکیک روز نمایش داده می‌شود.
 t-f638141c = هنوز چیزی پخش نشده. آنچه گوش می‌دهید اینجا به تفکیک روز نمایش داده می‌شود.
@@ -1900,25 +1868,9 @@ t-f638141c = هنوز چیزی پخش نشده. آنچه گوش می‌دهید 
 # tr: نام این دستگاه
 t-c2416d13 = نام این دستگاه
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: فونت جدید (Figtree)، گوشه‌های گردتر و آیکون‌هایی که کارشان را می‌گویند
-t-76dd6dca = فونت جدید (Figtree)، گوشه‌های گردتر و آیکون‌هایی که کارشان را می‌گویند
-
-# pt: Novidades
-# tr: تازه‌ها
-t-8a6e2b70 = تازه‌ها
-
-# pt: O que mudou em cada versão
-# tr: آنچه در هر نسخه تغییر کرد
-t-bd15e145 = آنچه در هر نسخه تغییر کرد
-
 # pt: O que você ouviu, por dia
 # tr: آنچه گوش داده‌اید، به تفکیک روز
 t-470f1941 = آنچه گوش داده‌اید، به تفکیک روز
-
-# pt: Ocultar faixas
-# tr: پنهان کردن آهنگ‌ها
-t-ceceb71b = پنهان کردن آهنگ‌ها
 
 # pt: Ontem
 # tr: دیروز
@@ -1928,57 +1880,9 @@ t-0bf5e492 = دیروز
 # tr: درخواست‌ها، همگام‌سازی و کنترل کامپیوتر
 t-dbe96c86 = درخواست‌ها، همگام‌سازی و کنترل کامپیوتر
 
-# pt: Perfil com nome e ID de pareamento
-# tr: پروفایل با نام و شناسه جفت‌سازی
-t-615ff4ae = پروفایل با نام و شناسه جفت‌سازی
-
 # pt: Por último: {titulo} · {v}
 # tr: آخرین: {titulo} · {v}
 t-ec152cc2 = آخرین: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: صفحه آهنگ با متن ترانه، عوامل و آهنگ‌های مشابه
-t-35efc804 = صفحه آهنگ با متن ترانه، عوامل و آهنگ‌های مشابه
-
-# pt: Página do artista com abas
-# tr: صفحه هنرمند با تب‌ها
-t-40bbcb8f = صفحه هنرمند با تب‌ها
-
-# pt: R7.1 · Design
-# tr: R7.1 · طراحی
-t-534ab010 = R7.1 · طراحی
-
-# pt: R7.10 · Você
-# tr: R7.10 · شما
-t-c905f091 = R7.10 · شما
-
-# pt: R7.4 · Início
-# tr: R7.4 · خانه
-t-ed048c1f = R7.4 · خانه
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · کشف
-t-8d75e44b = R7.5 · کشف
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · جستجو و کاوش
-t-2bf6954f = R7.6 · جستجو و کاوش
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · صفحه‌ها
-t-3e747cca = R7.7 · صفحه‌ها
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · در حال پخش و صف
-t-7b75f51a = R7.8 · در حال پخش و صف
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · کتابخانه
-t-6e2a47f6 = R7.9 · کتابخانه
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: مینی‌پلیر را نگه دارید تا عملیات آهنگ نمایش داده شود
-t-60cbfcaf = مینی‌پلیر را نگه دارید تا عملیات آهنگ نمایش داده شود
 
 # pt: Seu ano em música, artistas e horários
 # tr: سال شما در موسیقی، هنرمندان و ساعت‌ها
@@ -1987,10 +1891,6 @@ t-13d27cae = سال شما در موسیقی، هنرمندان و ساعت‌ه
 # pt: Tocando do histórico
 # tr: پخش از تاریخچه
 t-5b5ff66d = پخش از تاریخچه
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: فیدی از مجموعه شما با پیش‌نمایش‌هایی که از اوج آهنگ شروع می‌شوند
-t-8d0abcbe = فیدی از مجموعه شما با پیش‌نمایش‌هایی که از اوج آهنگ شروع می‌شوند
 
 # pt: agora
 # tr: اکنون
@@ -4516,9 +4416,9 @@ t-a980b525 = به سبک خودتان بنویسید
 # tr: پوشه باز نشد
 t-7cd22b2c = پوشه باز نشد
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: ارسال نشد: هنوز اطلاعات شخصی در گزارش مانده است ({o}). گزارش رویدادها را بردارید و دوباره امتحان کنید.
-t-68f1815a = ارسال نشد: هنوز اطلاعات شخصی در گزارش مانده است ({ $o }). گزارش رویدادها را بردارید و دوباره امتحان کنید.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: ارسال نشد: چیزی شخصی در گزارش باقی مانده ({o}). داده‌های ناشناس را خاموش کنید و دوباره امتحان کنید.
+t-1bd42cc9 = ارسال نشد: چیزی شخصی در گزارش باقی مانده ({ $o }). داده‌های ناشناس را خاموش کنید و دوباره امتحان کنید.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: دفعهٔ قبل برنامه خودبه‌خود بسته شد. طبق درخواست شما، گزارش ناشناس را ارسال می‌کنم.
@@ -5489,9 +5389,9 @@ t-10973eb5 = رد شدن
 # tr: فعلاً رد شو
 t-8872148c = فعلاً رد شو
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: اگر برنامه از کار بیفتد، می‌تواند گزارشی ناشناس با مراحل منتهی به خطا برای من بفرستد. به‌طور پیش‌فرض خاموش است. اگر بتوانید روشنش کنید خیلی کمک می‌کند: بیشتر مشکلات هرگز به دست من نمی‌رسند، چون کسی وقت نوشتنشان را ندارد.
-t-46dff9c9 = اگر برنامه از کار بیفتد، می‌تواند گزارشی ناشناس با مراحل منتهی به خطا برای من بفرستد. به‌طور پیش‌فرض خاموش است. اگر بتوانید روشنش کنید خیلی کمک می‌کند: بیشتر مشکلات هرگز به دست من نمی‌رسند، چون کسی وقت نوشتنشان را ندارد.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: اگر برنامه بسته شود، می‌تواند گزارشی با مراحل تا خطا برایم بفرستد، بدون نام شما، رمزهای عبورتان، فایل‌هایتان یا آنچه تایپ کرده‌اید. به‌صورت خاموش می‌آید. اگر بتوانید روشنش کنید، خیلی کمک می‌کند: بیشتر مشکلات هرگز به من نمی‌رسند، چون کسی وقت نوشتن ندارد.
+t-2b7cd085 = اگر برنامه بسته شود، می‌تواند گزارشی با مراحل تا خطا برایم بفرستد، بدون نام شما، رمزهای عبورتان، فایل‌هایتان یا آنچه تایپ کرده‌اید. به‌صورت خاموش می‌آید. اگر بتوانید روشنش کنید، خیلی کمک می‌کند: بیشتر مشکلات هرگز به من نمی‌رسند، چون کسی وقت نوشتن ندارد.
 
 # pt: TEMA
 # tr: پوسته
@@ -7857,6 +7757,10 @@ t-a777dfd6 = در حال انجام
 # tr: ارسال
 t-4302a4a0 = ارسال
 
+# pt: Enviar dados anônimos
+# tr: ارسال داده‌های ناشناس
+t-2a935cb9 = ارسال داده‌های ناشناس
+
 # pt: Fechar
 # tr: بستن
 t-7a900460 = بستن
@@ -7880,14 +7784,6 @@ t-07a59a37 = آزاردهنده است
 # pt: Mandar
 # tr: ارسال
 t-78b4aae6 = ارسال
-
-# pt: Mandar junto o registro anônimo
-# tr: گزارش رویدادهای ناشناس هم پیوست شود
-t-fd8d1cb5 = گزارش رویدادهای ناشناس هم پیوست شود
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: ارسال خودکار گزارش ناشناس وقتی برنامه از کار می‌افتد
-t-dc69a727 = ارسال خودکار گزارش ناشناس وقتی برنامه از کار می‌افتد
 
 # pt: Meus envios
 # tr: گزارش‌های من
@@ -7933,10 +7829,6 @@ t-35086f9e = آنچه ارسال خواهد شد
 # tr: نظر
 t-e78a9b97 = نظر
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: آخرین مراحل در برنامه، بدون نام، رمز عبور، فایل‌ها و آنچه تایپ شده است
-t-97b8f8d6 = آخرین مراحل در برنامه، بدون نام، رمز عبور، فایل‌ها و آنچه تایپ شده است
-
 # pt: Problema
 # tr: مشکل
 t-05f501a7 = مشکل
@@ -7969,13 +7861,17 @@ t-d7a01a66 = در نسخهٔ { $v } حل شد
 # tr: ذخیره در فایل
 t-78f2733d = ذخیره در فایل
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: آخرین مراحل شما در برنامه، در گزارش‌ها و وقتی که بسته می‌شود. تا وقتی خاموشش نکنید روشن می‌ماند.
+t-753d4997 = آخرین مراحل شما در برنامه، در گزارش‌ها و وقتی که بسته می‌شود. تا وقتی خاموشش نکنید روشن می‌ماند.
+
 # pt: Sugerir uma ideia
 # tr: ارائهٔ یک ایده
 t-36bb9855 = ارائهٔ یک ایده
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: فقط وقتی مشکل مربوط به یک آهنگ یا آلبوم خاص است
-t-f1e1c351 = فقط وقتی مشکل مربوط به یک آهنگ یا آلبوم خاص است
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: فقط در این گزارش، وقتی مشکل با یک آهنگ یا آلبوم خاص است
+t-f32175f9 = فقط در این گزارش، وقتی مشکل با یک آهنگ یا آلبوم خاص است
 
 # pt: Tirar da lista
 # tr: حذف از فهرست
@@ -7992,10 +7888,6 @@ t-03f2e24b = دیدن گزارش
 # pt: Você já usa o Audiophile há uma semana
 # tr: یک هفته است که از Audiophile استفاده می‌کنید
 t-7ef29758 = یک هفته است که از Audiophile استفاده می‌کنید
-
-# pt: Você pode ler cada um em Meus envios
-# tr: هر کدام را می‌توانید در گزارش‌های من بخوانید
-t-5487c590 = هر کدام را می‌توانید در گزارش‌های من بخوانید
 
 # pt: nº {n}
 # tr: شمارهٔ {n}

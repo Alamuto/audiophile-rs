@@ -684,9 +684,9 @@ t-0957f34b = 电脑上有 Audiophile 吗？
 # tr: 从 Auxio Plus 导入
 t-8bad3af6 = 从 Auxio Plus 导入
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: 专为你的音乐打造的播放器：声音保持文件中的原样，封面决定配色。只需三个简单步骤。
-t-9603b8ac = 专为你的音乐打造的播放器：声音保持文件中的原样，封面决定配色。只需三个简单步骤。
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: 为你的音乐而生的播放器：声音按文件原样播放，封面决定界面配色。只需四个简单步骤。
+t-df6ead68 = 为你的音乐而生的播放器：声音按文件原样播放，封面决定界面配色。只需四个简单步骤。
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: 从 Auxio Plus 转来？通过它的备份带上你的统计、歌单和设置。
@@ -780,6 +780,10 @@ t-52060d99 = 轻柔的点击声（−26 dB）；Bit-perfect 下静音
 # tr: 有线、蓝牙或 USB
 t-08c010d0 = 有线、蓝牙或 USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: 反馈问题、分享想法或说说你的看法
+t-58aefb5d = 反馈问题、分享想法或说说你的看法
+
 # pt: Cor de destaque
 # tr: 强调色
 t-fb9c5a0a = 强调色
@@ -832,10 +836,6 @@ t-6052ebb0 = 结果中的歌曲、专辑和艺人标签
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: 有一条崩溃记录
-t-43cf4006 = 有一条崩溃记录
-
 # pt: Idioma e toque
 # tr: 语言与触感
 t-24a71b8b = 语言与触感
@@ -859,10 +859,6 @@ t-52bb8c96 = 许可证
 # pt: Mais tocadas primeiro
 # tr: 播放最多的优先
 t-416ca59d = 播放最多的优先
-
-# pt: Mandar o relatório
-# tr: 发送报告
-t-f3809fff = 发送报告
 
 # pt: Mandar playlists ao PC
 # tr: 向电脑发送歌单
@@ -899,10 +895,6 @@ t-09f2179c = 在封面和卡片上
 # pt: Nenhum PC
 # tr: 没有电脑
 t-374d87f9 = 没有电脑
-
-# pt: Nenhuma falha registrada
-# tr: 没有崩溃记录
-t-58416a69 = 没有崩溃记录
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: “单曲循环”时，播完后暂停，而不是重新开始
@@ -972,10 +964,6 @@ t-c2d5a4ee = 暂停时切歌仍保持暂停
 # tr: 歌曲没有歌词时，在 LRCLIB 上查找（仅发送艺人、标题、专辑和时长），并保存在应用中
 t-6835052f = 歌曲没有歌词时，在 LRCLIB 上查找（仅发送艺人、标题、专辑和时长），并保存在应用中
 
-# pt: Relatório de diagnóstico
-# tr: 诊断报告
-t-b4214a89 = 诊断报告
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: 重新读取所有文件的标签
 t-926cfa08 = 重新读取所有文件的标签
@@ -1020,9 +1008,9 @@ t-9405dfed = 确认、拖动和放下时的短促触感
 # tr: 每天一次，在 Audiophile 的 GitHub 检查；只在有新版本时提醒
 t-36de9add = 每天一次，在 Audiophile 的 GitHub 检查；只在有新版本时提醒
 
-# pt: Versão, diagnóstico e licenças
-# tr: 版本、诊断与许可
-t-b6ec68c7 = 版本、诊断与许可
+# pt: Versão, feedback e licenças
+# tr: 版本、反馈与许可证
+t-1772546b = 版本、反馈与许可证
 
 # pt: Vibração ao tocar
 # tr: 触感反馈
@@ -1472,6 +1460,22 @@ t-e013fe96 = 你的队列
 # tr: 已同步 · {origem}
 t-b7fb14c6 = 已同步 · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: 随机代码，让我能判断两份报告是否来自同一位置，而无需知道是谁。点按即可更换。
+t-5adb278c = 随机代码，让我能判断两份报告是否来自同一位置，而无需知道是谁。点按即可更换。
+
+# pt: Foi isto que saiu do seu celular.
+# tr: 这就是从你手机上发出的全部内容。
+t-3b49c56d = 这就是从你手机上发出的全部内容。
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile 由一个人利用业余时间开发。我看不到你手机上发生了什么，只有有人告诉我，我才会知道出了问题。每一份报告，哪怕很小，都能帮我修复问题、决定接下来做什么。感谢你的到来。
+t-cb6c309d = Audiophile 由一个人利用业余时间开发。我看不到你手机上发生了什么，只有有人告诉我，我才会知道出了问题。每一份报告，哪怕很小，都能帮我修复问题、决定接下来做什么。感谢你的到来。
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
+t-b7c4b3a0 = 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
+
 # pt:  · direto
 # tr:  · 直连
 t-d38f89fb = {""} · 直连
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f } / { $esp } 首歌曲
 # tr:  · 队列中 {n}
 t-1a8b0741 = {""} · 队列中 { $n }
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: “电脑”标签页现已变为“我”里的电脑卡片
-t-56a0afb0 = “电脑”标签页现已变为“我”里的电脑卡片
-
-# pt: Abas de resultado e categorias para explorar
-# tr: 结果标签页和可供浏览的分类
-t-90172170 = 结果标签页和可供浏览的分类
-
 # pt: Abrir o PC
 # tr: 打开电脑
 t-38bfb2c3 = 打开电脑
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Soulseek 好友、按日历史记录以及这些新功能
-t-c878e54b = Soulseek 好友、按日历史记录以及这些新功能
-
 # pt: Amigos no Soulseek
 # tr: Soulseek 好友
 t-b8035fc3 = Soulseek 好友
-
-# pt: Cinco atalhos embaixo do player
-# tr: 播放器下方的五个快捷方式
-t-b80831e8 = 播放器下方的五个快捷方式
 
 # pt: Configurações e privacidade
 # tr: 设置与隐私
@@ -1856,14 +1844,6 @@ t-4aef7c35 = 受信任
 # tr: 这部手机
 t-46cdabbc = 这部手机
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: 分块队列：可对整个分块随机播放、重复或移除
-t-2fcbcd2c = 分块队列：可对整个分块随机播放、重复或移除
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: 把专辑、艺人、歌单和曲风固定在顶部
-t-8e4d20fc = 把专辑、艺人、歌单和曲风固定在顶部
-
 # pt: Histórico
 # tr: 历史记录
 t-c8fb2150 = 历史记录
@@ -1880,18 +1860,6 @@ t-60450e5d = ID 已复制
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: 可自定义的首页：选择并排列各个板块
-t-0e62e948 = 可自定义的首页：选择并排列各个板块
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: 与电脑端相同的 ⋯ 菜单，无需离开面板即可新建歌单
-t-6055ab48 = 与电脑端相同的 ⋯ 菜单，无需离开面板即可新建歌单
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: 整理模式：上移、下移、固定和取消固定
-t-c45808dc = 整理模式：上移、下移、固定和取消固定
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: 还没有播放记录。你听过的内容会按天显示在这里。
 t-f638141c = 还没有播放记录。你听过的内容会按天显示在这里。
@@ -1900,25 +1868,9 @@ t-f638141c = 还没有播放记录。你听过的内容会按天显示在这里�
 # tr: 此设备的名称
 t-c2416d13 = 此设备的名称
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: 全新字体（Figtree）、更大的圆角，以及一看就懂的图标
-t-76dd6dca = 全新字体（Figtree）、更大的圆角，以及一看就懂的图标
-
-# pt: Novidades
-# tr: 新功能
-t-8a6e2b70 = 新功能
-
-# pt: O que mudou em cada versão
-# tr: 每个版本的更新内容
-t-bd15e145 = 每个版本的更新内容
-
 # pt: O que você ouviu, por dia
 # tr: 你每天听了什么
 t-470f1941 = 你每天听了什么
-
-# pt: Ocultar faixas
-# tr: 隐藏歌曲
-t-ceceb71b = 隐藏歌曲
 
 # pt: Ontem
 # tr: 昨天
@@ -1928,57 +1880,9 @@ t-0bf5e492 = 昨天
 # tr: 请求、同步和电脑控制
 t-dbe96c86 = 请求、同步和电脑控制
 
-# pt: Perfil com nome e ID de pareamento
-# tr: 包含名称和配对 ID 的个人资料
-t-615ff4ae = 包含名称和配对 ID 的个人资料
-
 # pt: Por último: {titulo} · {v}
 # tr: 最近一次：{titulo} · {v}
 t-ec152cc2 = 最近一次：{ $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: 含歌词、制作人员和相似歌曲的歌曲页面
-t-35efc804 = 含歌词、制作人员和相似歌曲的歌曲页面
-
-# pt: Página do artista com abas
-# tr: 带标签页的艺人页面
-t-40bbcb8f = 带标签页的艺人页面
-
-# pt: R7.1 · Design
-# tr: R7.1 · 设计
-t-534ab010 = R7.1 · 设计
-
-# pt: R7.10 · Você
-# tr: R7.10 · 我
-t-c905f091 = R7.10 · 我
-
-# pt: R7.4 · Início
-# tr: R7.4 · 首页
-t-ed048c1f = R7.4 · 首页
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · 发现
-t-8d75e44b = R7.5 · 发现
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · 搜索与浏览
-t-2bf6954f = R7.6 · 搜索与浏览
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · 页面
-t-3e747cca = R7.7 · 页面
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · 正在播放与队列
-t-7b75f51a = R7.8 · 正在播放与队列
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · 音乐库
-t-6e2a47f6 = R7.9 · 音乐库
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: 长按迷你播放器可打开歌曲操作
-t-60cbfcaf = 长按迷你播放器可打开歌曲操作
 
 # pt: Seu ano em música, artistas e horários
 # tr: 你的年度音乐、艺人和收听时段
@@ -1987,10 +1891,6 @@ t-13d27cae = 你的年度音乐、艺人和收听时段
 # pt: Tocando do histórico
 # tr: 正在播放历史记录
 t-5b5ff66d = 正在播放历史记录
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: 你的收藏动态，试听片段从高潮处开始
-t-8d0abcbe = 你的收藏动态，试听片段从高潮处开始
 
 # pt: agora
 # tr: 现在
@@ -4516,9 +4416,9 @@ t-a980b525 = 按你自己的方式写
 # tr: 无法打开文件夹
 t-7cd22b2c = 无法打开文件夹
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: 未发送：报告中还留有个人信息（{o}）。请去掉日志后重试。
-t-68f1815a = 未发送：报告中还留有个人信息（{ $o }）。请去掉日志后重试。
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: 未发送：报告中残留了个人信息（{o}）。请关闭匿名数据后重试。
+t-1bd42cc9 = 未发送：报告中残留了个人信息（{ $o }）。请关闭匿名数据后重试。
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: 上次应用自行关闭了。正在按你的要求发送匿名报告。
@@ -5489,9 +5389,9 @@ t-10973eb5 = 跳过
 # tr: 暂时跳过
 t-8872148c = 暂时跳过
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: 如果应用崩溃，它可以向我发送一份匿名报告，其中包含导致错误的步骤。该功能默认关闭。如果你能开启，将对我很有帮助：大多数问题从来不会传到我这里，因为没有人有时间去写下来。
-t-46dff9c9 = 如果应用崩溃，它可以向我发送一份匿名报告，其中包含导致错误的步骤。该功能默认关闭。如果你能开启，将对我很有帮助：大多数问题从来不会传到我这里，因为没有人有时间去写下来。
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: 如果应用闪退，它可以向我发送一份报告，包含直到出错为止的操作步骤，但不包括你的姓名、密码、文件或你输入的内容。默认是关闭的。如果你能打开，将大有帮助：大多数问题从来不会到我这里，因为没人有时间写报告。
+t-2b7cd085 = 如果应用闪退，它可以向我发送一份报告，包含直到出错为止的操作步骤，但不包括你的姓名、密码、文件或你输入的内容。默认是关闭的。如果你能打开，将大有帮助：大多数问题从来不会到我这里，因为没人有时间写报告。
 
 # pt: TEMA
 # tr: 主题
@@ -7857,6 +7757,10 @@ t-a777dfd6 = 进行中
 # tr: 发送
 t-4302a4a0 = 发送
 
+# pt: Enviar dados anônimos
+# tr: 发送匿名数据
+t-2a935cb9 = 发送匿名数据
+
 # pt: Fechar
 # tr: 关闭
 t-7a900460 = 关闭
@@ -7880,14 +7784,6 @@ t-07a59a37 = 有点烦
 # pt: Mandar
 # tr: 发送
 t-78b4aae6 = 发送
-
-# pt: Mandar junto o registro anônimo
-# tr: 同时附上匿名日志
-t-fd8d1cb5 = 同时附上匿名日志
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: 应用崩溃时自动发送匿名报告
-t-dc69a727 = 应用崩溃时自动发送匿名报告
 
 # pt: Meus envios
 # tr: 我的报告
@@ -7933,10 +7829,6 @@ t-35086f9e = 将要发送的内容
 # tr: 意见
 t-e78a9b97 = 意见
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: 应用中的最近几步操作，不包含你的姓名、密码、文件或输入的内容
-t-97b8f8d6 = 应用中的最近几步操作，不包含你的姓名、密码、文件或输入的内容
-
 # pt: Problema
 # tr: 问题
 t-05f501a7 = 问题
@@ -7969,13 +7861,17 @@ t-d7a01a66 = 已在版本 { $v } 中解决
 # tr: 保存到文件
 t-78f2733d = 保存到文件
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: 你在应用中的最近操作、报告以及闪退时的情况。开启后会一直保持，直到你手动关闭。
+t-753d4997 = 你在应用中的最近操作、报告以及闪退时的情况。开启后会一直保持，直到你手动关闭。
+
 # pt: Sugerir uma ideia
 # tr: 提出想法
 t-36bb9855 = 提出想法
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: 仅当问题与某首特定歌曲或专辑有关时
-t-f1e1c351 = 仅当问题与某首特定歌曲或专辑有关时
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: 仅包含在这份报告中，当问题与某首歌曲或专辑有关时
+t-f32175f9 = 仅包含在这份报告中，当问题与某首歌曲或专辑有关时
 
 # pt: Tirar da lista
 # tr: 从列表中移除
@@ -7992,10 +7888,6 @@ t-03f2e24b = 查看报告
 # pt: Você já usa o Audiophile há uma semana
 # tr: 你已经使用 Audiophile 一周了
 t-7ef29758 = 你已经使用 Audiophile 一周了
-
-# pt: Você pode ler cada um em Meus envios
-# tr: 你可以在「我的报告」中查看每一份报告
-t-5487c590 = 你可以在「我的报告」中查看每一份报告
 
 # pt: nº {n}
 # tr: 第 {n} 号

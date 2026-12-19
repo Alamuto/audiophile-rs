@@ -118,7 +118,7 @@ sealed interface Tela {
 
     data object Historico : Tela
 
-    data object Novidades : Tela
+    data object Feedback : Tela
 
     /** R8.5: importar o backup do Auxio Plus. */
     data object ImportarAuxio : Tela
@@ -129,6 +129,14 @@ sealed interface Tela {
     /** 1.0.1: um grupo das configurações ("aparencia", "pc"…). */
     data class ConfigGrupo(val g: String) : Tela
 }
+
+/** O nome de uma tela para a trilha: o tipo dela, sem dizer qual álbum ou artista. */
+fun nomeDaTela(t: Tela, aba: Aba): String =
+    when (t) {
+        Tela.Raiz -> aba.name
+        is Tela.ConfigGrupo -> "Configuracoes ${t.g}"
+        else -> t::class.java.name.substringAfterLast('$')
+    }
 
 /** Uma pilha de telas por aba, como no Spotify: trocar de aba não perde onde você estava. */
 class Navegacao {
@@ -145,15 +153,19 @@ class Navegacao {
     var sentido = 0
         private set
 
+    private fun anotar() = app.audiophile.Registro.passo("tela ${nomeDaTela(topo, aba)}")
+
     fun abrir(t: Tela) {
         sentido = 1
         pilhas.getValue(aba).add(t)
+        anotar()
     }
 
     fun voltar() {
         val p = pilhas.getValue(aba)
         sentido = -1
         if (p.size > 1) p.removeAt(p.lastIndex) else aba = Aba.Inicio
+        anotar()
     }
 
     fun ir(a: Aba) {
@@ -161,6 +173,7 @@ class Navegacao {
         // tocar de novo na aba em que já está volta ao começo dela
         if (a == aba) pilhas.getValue(a).let { while (it.size > 1) it.removeAt(it.lastIndex) } else aba = a
         ultima++
+        anotar()
     }
 
     /** R7.10: o PC fica dentro da aba Você (abre a tela dele por cima, se já não estiver). */
@@ -242,7 +255,7 @@ fun App() {
                         Tela.Pc -> TelaPc(c, nav, pad)
                         Tela.Historico -> TelaHistorico(c, nav, pad)
                         Tela.ImportarAuxio -> TelaImportarAuxio(nav, pad)
-                        Tela.Novidades -> TelaNovidades(nav, pad)
+                        Tela.Feedback -> TelaFeedback(nav, pad)
                     }
                 }
             }
@@ -299,6 +312,8 @@ fun App() {
         Ui.texto?.let { DialogoTexto(it) }
         Ui.confirmar?.let { (t, x, a) -> DialogoConfirmar(t, x, a) }
 
+        app.audiophile.Feedback.previa?.let { FolhaPrevia(it) }
+
         // R7.12: a primeira execução guiada, por cima de tudo (quem já tinha dado acesso não vê)
         var boasVindas by remember { mutableStateOf(!estado.prefs.boasVindasVistas && !estado.permissao) }
         AnimatedVisibility(boasVindas, enter = fadeIn(tween(Tokens.msFade)), exit = fadeOut(tween(Tokens.msFade))) {
@@ -307,6 +322,7 @@ fun App() {
                 boasVindas = false
             }
         }
+        if (!boasVindas && app.audiophile.Feedback.queda != null) DialogoQueda()
     }
 }
 

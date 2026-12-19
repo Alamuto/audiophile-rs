@@ -346,7 +346,7 @@ impl Casca {
     }
 
     fn bv_relatorio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let liga = self.linha_automatico("bv_auto", v, cx);
+        let liga = self.linha_dados("bv_dados", v, cx);
         let pe = self.bv_rodape(Some(2), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
         div()
             .flex()
@@ -356,9 +356,9 @@ impl Casca {
                 "megaphone",
                 tr!("Um pedido"),
                 tr!(
-                    "Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. \
-                     Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque \
-                     ninguém tem tempo de escrever."
+                    "Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas \
+                     senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda \
+                     muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever."
                 ),
                 v,
             ))

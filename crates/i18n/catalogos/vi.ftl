@@ -684,9 +684,9 @@ t-0957f34b = Bạn có Audiophile trên PC không?
 # tr: Chuyển từ Auxio Plus
 t-8bad3af6 = Chuyển từ Auxio Plus
 
-# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São três passos rápidos.
-# tr: Một trình phát cho nhạc của bạn: âm thanh phát ra đúng như trong tệp và ảnh bìa tạo nên màu sắc. Chỉ ba bước nhanh.
-t-9603b8ac = Một trình phát cho nhạc của bạn: âm thanh phát ra đúng như trong tệp và ảnh bìa tạo nên màu sắc. Chỉ ba bước nhanh.
+# pt: Um player para a sua música: o som sai como está no arquivo e as capas dão a cor. São quatro passos rápidos.
+# tr: Trình phát cho nhạc của riêng bạn: âm thanh phát đúng như trong tệp, còn ảnh bìa tạo màu sắc. Bốn bước nhanh.
+t-df6ead68 = Trình phát cho nhạc của riêng bạn: âm thanh phát đúng như trong tệp, còn ảnh bìa tạo màu sắc. Bốn bước nhanh.
 
 # pt: Vem do Auxio Plus? Traga as estatísticas, as playlists e as configurações pelo backup dele.
 # tr: Bạn đến từ Auxio Plus? Hãy mang thống kê, playlist và cài đặt sang bằng bản sao lưu của nó.
@@ -780,6 +780,10 @@ t-52060d99 = Tiếng nhấp nhẹ (−26 dB); tắt khi ở bit-perfect
 # tr: Có dây, Bluetooth hoặc USB
 t-08c010d0 = Có dây, Bluetooth hoặc USB
 
+# pt: Conte um problema, uma ideia ou o que achou
+# tr: Báo cáo một sự cố, chia sẻ ý tưởng hoặc nói điều bạn nghĩ
+t-58aefb5d = Báo cáo một sự cố, chia sẻ ý tưởng hoặc nói điều bạn nghĩ
+
 # pt: Cor de destaque
 # tr: Màu nhấn
 t-fb9c5a0a = Màu nhấn
@@ -832,10 +836,6 @@ t-6052ebb0 = Thẻ Bài hát, Album và Nghệ sĩ trong kết quả
 # tr: Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 t-b8345c6a = Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)
 
-# pt: Há uma falha registrada
-# tr: Có một lỗi sập đã được ghi lại
-t-43cf4006 = Có một lỗi sập đã được ghi lại
-
 # pt: Idioma e toque
 # tr: Ngôn ngữ và chạm
 t-24a71b8b = Ngôn ngữ và chạm
@@ -859,10 +859,6 @@ t-52bb8c96 = Giấy phép
 # pt: Mais tocadas primeiro
 # tr: Nghe nhiều nhất trước
 t-416ca59d = Nghe nhiều nhất trước
-
-# pt: Mandar o relatório
-# tr: Gửi báo cáo
-t-f3809fff = Gửi báo cáo
 
 # pt: Mandar playlists ao PC
 # tr: Gửi playlist tới PC
@@ -899,10 +895,6 @@ t-09f2179c = Trên ảnh bìa và thẻ
 # pt: Nenhum PC
 # tr: Không có PC
 t-374d87f9 = Không có PC
-
-# pt: Nenhuma falha registrada
-# tr: Chưa ghi nhận lỗi sập nào
-t-58416a69 = Chưa ghi nhận lỗi sập nào
 
 # pt: No “repetir a faixa”, pausa no fim em vez de recomeçar
 # tr: Với “lặp lại bài hát”, tạm dừng ở cuối thay vì phát lại
@@ -972,10 +964,6 @@ t-c2d5a4ee = Chuyển bài khi đang tạm dừng vẫn giữ trạng thái tạ
 # tr: Khi bài hát không có lời, tìm trên LRCLIB (chỉ gửi nghệ sĩ, tiêu đề, album và thời lượng) và lưu trong ứng dụng
 t-6835052f = Khi bài hát không có lời, tìm trên LRCLIB (chỉ gửi nghệ sĩ, tiêu đề, album và thời lượng) và lưu trong ứng dụng
 
-# pt: Relatório de diagnóstico
-# tr: Báo cáo chẩn đoán
-t-b4214a89 = Báo cáo chẩn đoán
-
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Đọc lại thẻ của mọi tệp
 t-926cfa08 = Đọc lại thẻ của mọi tệp
@@ -1020,9 +1008,9 @@ t-9405dfed = Rung nhẹ khi xác nhận, kéo và thả
 # tr: Mỗi ngày một lần, trên GitHub của Audiophile; chỉ báo khi có bản mới
 t-36de9add = Mỗi ngày một lần, trên GitHub của Audiophile; chỉ báo khi có bản mới
 
-# pt: Versão, diagnóstico e licenças
-# tr: Phiên bản, chẩn đoán và giấy phép
-t-b6ec68c7 = Phiên bản, chẩn đoán và giấy phép
+# pt: Versão, feedback e licenças
+# tr: Phiên bản, phản hồi và giấy phép
+t-1772546b = Phiên bản, phản hồi và giấy phép
 
 # pt: Vibração ao tocar
 # tr: Phản hồi rung
@@ -1472,6 +1460,22 @@ t-e013fe96 = Danh sách chờ của bạn
 # tr: đã đồng bộ · {origem}
 t-b7fb14c6 = đã đồng bộ · { $origem }
 
+# pt: Aleatório, para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem. Toque para trocar.
+# tr: Ngẫu nhiên, để tôi biết hai báo cáo đến từ cùng một nơi mà không biết là của ai. Chạm để đổi.
+t-5adb278c = Ngẫu nhiên, để tôi biết hai báo cáo đến từ cùng một nơi mà không biết là của ai. Chạm để đổi.
+
+# pt: Foi isto que saiu do seu celular.
+# tr: Đây là những gì đã rời khỏi điện thoại của bạn.
+t-3b49c56d = Đây là những gì đã rời khỏi điện thoại của bạn.
+
+# pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não vejo o que acontece no seu celular: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
+# tr: Audiophile do một người làm trong thời gian rảnh. Tôi không thấy được điều gì xảy ra trên điện thoại của bạn: tôi chỉ biết về một sự cố khi có người kể cho tôi. Mỗi báo cáo, dù nhỏ, đều giúp tôi sửa lỗi và chọn việc cần làm tiếp theo. Cảm ơn bạn đã ở đây.
+t-cb6c309d = Audiophile do một người làm trong thời gian rảnh. Tôi không thấy được điều gì xảy ra trên điện thoại của bạn: tôi chỉ biết về một sự cố khi có người kể cho tôi. Mỗi báo cáo, dù nhỏ, đều giúp tôi sửa lỗi và chọn việc cần làm tiếp theo. Cảm ơn bạn đã ở đây.
+
+# pt: É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.
+# tr: Chỉ những thứ này, và không gì khác, rời khỏi điện thoại của bạn. Dữ liệu được gửi tới một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã giữa < > thay cho tên, tệp và địa chỉ.
+t-b7c4b3a0 = Chỉ những thứ này, và không gì khác, rời khỏi điện thoại của bạn. Dữ liệu được gửi tới một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã giữa < > thay cho tên, tệp và địa chỉ.
+
 # pt:  · direto
 # tr:  · trực tiếp
 t-d38f89fb = {""} · trực tiếp
@@ -1816,29 +1820,13 @@ t-63f97ba4 = { $f }/{ $esp } bài hát
 # tr:  · {n} trong hàng đợi
 t-1a8b0741 = {""} · { $n } trong hàng đợi
 
-# pt: A aba PC virou o cartão do PC dentro de Você
-# tr: Tab PC đã trở thành thẻ PC trong mục Bạn
-t-56a0afb0 = Tab PC đã trở thành thẻ PC trong mục Bạn
-
-# pt: Abas de resultado e categorias para explorar
-# tr: Các tab kết quả và danh mục để khám phá
-t-90172170 = Các tab kết quả và danh mục để khám phá
-
 # pt: Abrir o PC
 # tr: Mở PC
 t-38bfb2c3 = Mở PC
 
-# pt: Amigos do Soulseek, Histórico por dia e estas Novidades
-# tr: Bạn bè Soulseek, Lịch sử theo ngày và các ghi chú Có gì mới này
-t-c878e54b = Bạn bè Soulseek, Lịch sử theo ngày và các ghi chú Có gì mới này
-
 # pt: Amigos no Soulseek
 # tr: Bạn bè trên Soulseek
 t-b8035fc3 = Bạn bè trên Soulseek
-
-# pt: Cinco atalhos embaixo do player
-# tr: Năm lối tắt bên dưới trình phát
-t-b80831e8 = Năm lối tắt bên dưới trình phát
 
 # pt: Configurações e privacidade
 # tr: Cài đặt và quyền riêng tư
@@ -1856,14 +1844,6 @@ t-4aef7c35 = Đáng tin cậy
 # tr: Điện thoại này
 t-46cdabbc = Điện thoại này
 
-# pt: Fila em blocos: embaralhe, repita ou tire um bloco inteiro
-# tr: Danh sách chờ theo khối: phát ngẫu nhiên, lặp lại hoặc xóa cả một khối
-t-2fcbcd2c = Danh sách chờ theo khối: phát ngẫu nhiên, lặp lại hoặc xóa cả một khối
-
-# pt: Fixe álbuns, artistas, playlists e gêneros no topo
-# tr: Ghim album, nghệ sĩ, playlist và thể loại lên đầu
-t-8e4d20fc = Ghim album, nghệ sĩ, playlist và thể loại lên đầu
-
 # pt: Histórico
 # tr: Lịch sử
 t-c8fb2150 = Lịch sử
@@ -1880,18 +1860,6 @@ t-60450e5d = Đã sao chép ID
 # tr: ID {v}…
 t-557c9a04 = ID { $v }…
 
-# pt: Início personalizável: escolha e ordene as seções
-# tr: Trang chủ tùy chỉnh: chọn và sắp xếp các mục
-t-0e62e948 = Trang chủ tùy chỉnh: chọn và sắp xếp các mục
-
-# pt: Menu ⋯ igual ao do computador e nova playlist sem sair do modal
-# tr: Menu ⋯ giống trên máy tính và tạo playlist mới mà không rời khỏi bảng
-t-6055ab48 = Menu ⋯ giống trên máy tính và tạo playlist mới mà không rời khỏi bảng
-
-# pt: Modo Organizar: subir, descer, fixar e desafixar
-# tr: Chế độ Sắp xếp lại: chuyển lên, chuyển xuống, ghim và bỏ ghim
-t-c45808dc = Chế độ Sắp xếp lại: chuyển lên, chuyển xuống, ghim và bỏ ghim
-
 # pt: Nada tocado ainda. O que você ouvir aparece aqui, por dia.
 # tr: Chưa phát gì. Những gì bạn nghe sẽ hiện ở đây, theo từng ngày.
 t-f638141c = Chưa phát gì. Những gì bạn nghe sẽ hiện ở đây, theo từng ngày.
@@ -1900,25 +1868,9 @@ t-f638141c = Chưa phát gì. Những gì bạn nghe sẽ hiện ở đây, theo
 # tr: Tên thiết bị này
 t-c2416d13 = Tên thiết bị này
 
-# pt: Nova fonte (Figtree), cantos maiores e ícones que dizem o que fazem
-# tr: Phông chữ mới (Figtree), góc bo tròn hơn và các biểu tượng nói rõ chức năng
-t-76dd6dca = Phông chữ mới (Figtree), góc bo tròn hơn và các biểu tượng nói rõ chức năng
-
-# pt: Novidades
-# tr: Có gì mới
-t-8a6e2b70 = Có gì mới
-
-# pt: O que mudou em cada versão
-# tr: Những gì đã thay đổi trong mỗi phiên bản
-t-bd15e145 = Những gì đã thay đổi trong mỗi phiên bản
-
 # pt: O que você ouviu, por dia
 # tr: Những gì bạn đã nghe, theo ngày
 t-470f1941 = Những gì bạn đã nghe, theo ngày
-
-# pt: Ocultar faixas
-# tr: Ẩn bài hát
-t-ceceb71b = Ẩn bài hát
 
 # pt: Ontem
 # tr: Hôm qua
@@ -1928,57 +1880,9 @@ t-0bf5e492 = Hôm qua
 # tr: Yêu cầu, đồng bộ và điều khiển PC
 t-dbe96c86 = Yêu cầu, đồng bộ và điều khiển PC
 
-# pt: Perfil com nome e ID de pareamento
-# tr: Hồ sơ có tên và ID ghép nối
-t-615ff4ae = Hồ sơ có tên và ID ghép nối
-
 # pt: Por último: {titulo} · {v}
 # tr: Gần nhất: {titulo} · {v}
 t-ec152cc2 = Gần nhất: { $titulo } · { $v }
-
-# pt: Página da faixa com letra, créditos e parecidas
-# tr: Trang bài hát có lời, thông tin ghi công và bài tương tự
-t-35efc804 = Trang bài hát có lời, thông tin ghi công và bài tương tự
-
-# pt: Página do artista com abas
-# tr: Trang nghệ sĩ có các tab
-t-40bbcb8f = Trang nghệ sĩ có các tab
-
-# pt: R7.1 · Design
-# tr: R7.1 · Thiết kế
-t-534ab010 = R7.1 · Thiết kế
-
-# pt: R7.10 · Você
-# tr: R7.10 · Bạn
-t-c905f091 = R7.10 · Bạn
-
-# pt: R7.4 · Início
-# tr: R7.4 · Trang chủ
-t-ed048c1f = R7.4 · Trang chủ
-
-# pt: R7.5 · Descobrir
-# tr: R7.5 · Khám phá
-t-8d75e44b = R7.5 · Khám phá
-
-# pt: R7.6 · Buscar e Explorar
-# tr: R7.6 · Tìm kiếm và Khám phá
-t-2bf6954f = R7.6 · Tìm kiếm và Khám phá
-
-# pt: R7.7 · Páginas
-# tr: R7.7 · Các trang
-t-3e747cca = R7.7 · Các trang
-
-# pt: R7.8 · Tocando e fila
-# tr: R7.8 · Đang phát và danh sách chờ
-t-7b75f51a = R7.8 · Đang phát và danh sách chờ
-
-# pt: R7.9 · Biblioteca
-# tr: R7.9 · Thư viện
-t-6e2a47f6 = R7.9 · Thư viện
-
-# pt: Segure o mini-player para as ações da faixa
-# tr: Nhấn giữ trình phát mini để xem các thao tác của bài hát
-t-60cbfcaf = Nhấn giữ trình phát mini để xem các thao tác của bài hát
 
 # pt: Seu ano em música, artistas e horários
 # tr: Năm của bạn trong âm nhạc, nghệ sĩ và khung giờ
@@ -1987,10 +1891,6 @@ t-13d27cae = Năm của bạn trong âm nhạc, nghệ sĩ và khung giờ
 # pt: Tocando do histórico
 # tr: Đang phát từ lịch sử
 t-5b5ff66d = Đang phát từ lịch sử
-
-# pt: Um feed da sua coleção com prévias que começam no clímax
-# tr: Một bảng tin từ bộ sưu tập của bạn với đoạn nghe thử bắt đầu từ cao trào
-t-8d0abcbe = Một bảng tin từ bộ sưu tập của bạn với đoạn nghe thử bắt đầu từ cao trào
 
 # pt: agora
 # tr: bây giờ
@@ -4516,9 +4416,9 @@ t-a980b525 = Viết theo cách của bạn
 # tr: Không mở được thư mục
 t-7cd22b2c = Không mở được thư mục
 
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Tire o registro e tente de novo.
-# tr: Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({o}). Hãy bỏ nhật ký ra rồi thử lại.
-t-68f1815a = Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({ $o }). Hãy bỏ nhật ký ra rồi thử lại.
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({o}). Hãy tắt dữ liệu ẩn danh rồi thử lại.
+t-1bd42cc9 = Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({ $o }). Hãy tắt dữ liệu ẩn danh rồi thử lại.
 
 # pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
 # tr: Lần trước ứng dụng tự đóng. Tôi đang gửi báo cáo ẩn danh như bạn yêu cầu.
@@ -5489,9 +5389,9 @@ t-10973eb5 = Bỏ qua
 # tr: Bỏ qua lúc này
 t-8872148c = Bỏ qua lúc này
 
-# pt: Se o app cair, ele pode me mandar um relatório anônimo, com os passos até o erro. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Nếu ứng dụng bị sập, nó có thể gửi cho tôi một báo cáo ẩn danh kèm các bước dẫn đến lỗi. Mặc định tính năng này đang tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn các vấn đề không bao giờ đến tay tôi, vì chẳng ai có thời gian viết ra.
-t-46dff9c9 = Nếu ứng dụng bị sập, nó có thể gửi cho tôi một báo cáo ẩn danh kèm các bước dẫn đến lỗi. Mặc định tính năng này đang tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn các vấn đề không bao giờ đến tay tôi, vì chẳng ai có thời gian viết ra.
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Nếu ứng dụng bị đóng đột ngột, nó có thể gửi cho tôi một báo cáo gồm các bước dẫn đến lỗi, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ. Mục này mặc định tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn sự cố không bao giờ đến tay tôi, vì không ai có thời gian viết.
+t-2b7cd085 = Nếu ứng dụng bị đóng đột ngột, nó có thể gửi cho tôi một báo cáo gồm các bước dẫn đến lỗi, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ. Mục này mặc định tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn sự cố không bao giờ đến tay tôi, vì không ai có thời gian viết.
 
 # pt: TEMA
 # tr: GIAO DIỆN
@@ -7857,6 +7757,10 @@ t-a777dfd6 = Đang thực hiện
 # tr: Gửi
 t-4302a4a0 = Gửi
 
+# pt: Enviar dados anônimos
+# tr: Gửi dữ liệu ẩn danh
+t-2a935cb9 = Gửi dữ liệu ẩn danh
+
 # pt: Fechar
 # tr: Đóng
 t-7a900460 = Đóng
@@ -7880,14 +7784,6 @@ t-07a59a37 = Gây khó chịu
 # pt: Mandar
 # tr: Gửi
 t-78b4aae6 = Gửi
-
-# pt: Mandar junto o registro anônimo
-# tr: Đính kèm cả nhật ký ẩn danh
-t-fd8d1cb5 = Đính kèm cả nhật ký ẩn danh
-
-# pt: Mandar sozinho o relatório anônimo quando o app cair
-# tr: Tự động gửi báo cáo ẩn danh khi ứng dụng bị sập
-t-dc69a727 = Tự động gửi báo cáo ẩn danh khi ứng dụng bị sập
 
 # pt: Meus envios
 # tr: Báo cáo của bạn
@@ -7933,10 +7829,6 @@ t-35086f9e = Nội dung sẽ được gửi
 # tr: Ý kiến
 t-e78a9b97 = Ý kiến
 
-# pt: Os últimos passos no app, sem seu nome, suas senhas, seus arquivos nem o que você digitou
-# tr: Các bước gần nhất trong ứng dụng, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ
-t-97b8f8d6 = Các bước gần nhất trong ứng dụng, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ
-
 # pt: Problema
 # tr: Vấn đề
 t-05f501a7 = Vấn đề
@@ -7969,13 +7861,17 @@ t-d7a01a66 = Đã sửa trong phiên bản { $v }
 # tr: Lưu thành tệp
 t-78f2733d = Lưu thành tệp
 
+# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
+# tr: Các bước gần nhất của bạn trong ứng dụng, trong báo cáo và khi ứng dụng bị đóng. Giữ bật cho đến khi bạn tắt.
+t-753d4997 = Các bước gần nhất của bạn trong ứng dụng, trong báo cáo và khi ứng dụng bị đóng. Giữ bật cho đến khi bạn tắt.
+
 # pt: Sugerir uma ideia
 # tr: Gợi ý một ý tưởng
 t-36bb9855 = Gợi ý một ý tưởng
 
-# pt: Só quando o problema é com uma faixa ou um álbum específico
-# tr: Chỉ khi vấn đề liên quan đến một bài hát hoặc album cụ thể
-t-f1e1c351 = Chỉ khi vấn đề liên quan đến một bài hát hoặc album cụ thể
+# pt: Só neste relato, quando o problema é com uma faixa ou um álbum específico
+# tr: Chỉ trong báo cáo này, khi sự cố liên quan đến một bài hát hoặc album cụ thể
+t-f32175f9 = Chỉ trong báo cáo này, khi sự cố liên quan đến một bài hát hoặc album cụ thể
 
 # pt: Tirar da lista
 # tr: Bỏ khỏi danh sách
@@ -7992,10 +7888,6 @@ t-03f2e24b = Xem báo cáo
 # pt: Você já usa o Audiophile há uma semana
 # tr: Bạn đã dùng Audiophile được một tuần
 t-7ef29758 = Bạn đã dùng Audiophile được một tuần
-
-# pt: Você pode ler cada um em Meus envios
-# tr: Bạn có thể đọc từng báo cáo trong mục Báo cáo của bạn
-t-5487c590 = Bạn có thể đọc từng báo cáo trong mục Báo cáo của bạn
 
 # pt: nº {n}
 # tr: số {n}

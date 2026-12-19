@@ -1,7 +1,6 @@
 //! Junta os serviços: barramento de eventos, configuração, biblioteca, logs e diagnóstico.
 //! A interface e o celular não chamam o banco: pedem ao motor e ouvem os eventos (§6.1).
 
-pub mod anonimo;
 pub mod atualizacoes;
 pub mod audio;
 pub mod config;
@@ -15,12 +14,11 @@ pub mod instalar;
 pub mod logs;
 pub mod migracao;
 pub mod rede;
-pub mod relato;
+mod relatos;
 pub mod remoto;
 pub mod servicos;
 pub mod sincronia;
 pub mod soulseek;
-pub mod trilha;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -34,6 +32,7 @@ use tokio::sync::broadcast;
 use tracing::{info, warn};
 
 pub use config::Config;
+pub use feedback::{anonimo, relato, trilha};
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use sync as _;
