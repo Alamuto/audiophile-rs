@@ -1467,6 +1467,11 @@ impl Casca {
         movendo
     }
 
+    /// Alguma mola longe do alvo (sem avançar nada).
+    pub fn molas_andando(&self) -> bool {
+        self.molas.values().any(|m| !m.repousou())
+    }
+
     /// O acento quando a capa não dá cor: o escolhido, o do Windows ou o do tema.
     pub fn acento_base(&self) -> Cor {
         let cfg = self.motor.config();

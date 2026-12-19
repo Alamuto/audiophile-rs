@@ -1970,6 +1970,15 @@ impl Render for Casca {
         self.animando = movendo;
         if movendo {
             window.request_animation_frame();
+        } else {
+            // o resto do desenho ainda pode mudar o alvo de uma mola (o indicador dos segmentos, um item de
+            // lista), e a conta acima já passou: sem isto ela só andava quando outra coisa pedisse um quadro.
+            // Confere depois de tudo desenhado; com as molas em repouso não pede quadro nenhum.
+            cx.on_next_frame(window, |me, _, cx| {
+                if me.molas_andando() {
+                    cx.notify();
+                }
+            });
         }
 
         let v = self.v_quadro();
