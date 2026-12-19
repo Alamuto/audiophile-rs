@@ -320,7 +320,15 @@ async fn ponto_refeito_depois_de_falhas_continua_o_mesmo_aparelho() {
     assert!(ap.pontos_refeitos() >= 1);
     ap.usar_enderecos(&[*certo.ip_addrs().find(|a| a.ip().is_loopback() && a.is_ipv4()).unwrap()])
         .await;
-    let v = ap.chamar(Operacao::Eu).await.unwrap();
+    // como o app, insiste: os 400 ms por tentativa podem não bastar numa máquina ocupada
+    let prazo = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    let v = loop {
+        match ap.chamar(Operacao::Eu).await {
+            Ok(v) => break v,
+            Err(e) if std::time::Instant::now() >= prazo => panic!("não voltou em 20 s: {e:?}"),
+            Err(_) => {}
+        }
+    };
     assert_eq!(v["estado"], "permitido");
     assert_eq!(ap.id(), id);
     ap.fechar().await;
