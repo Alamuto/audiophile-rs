@@ -84,6 +84,15 @@ impl Cru {
         }));
         c.esperar(|e| matches!(e, slsk_net::Evento::Estado(Estado::Conectado { .. })))
             .await;
+        // o servidor só manda buscas a quem já avisou que está sem pai, e o aviso sai logo depois do
+        // "conectado": sem esperar por ele, uma busca feita nesse meio-tempo não chega a este par
+        tokio::time::timeout(ESPERA, async {
+            while !fs.recebidas(usuario).iter().any(|m| m == "HaveNoParent") {
+                tokio::time::sleep(Duration::from_millis(5)).await;
+            }
+        })
+        .await
+        .expect("o par não avisou que está sem pai");
         c
     }
 
