@@ -286,6 +286,18 @@ impl Casca {
             }
             return;
         }
+        // `guia` (e `guia_conta`, `guia_baixar`, `guia_alvo`…): o tutorial com fatos de exemplo
+        if qual.starts_with("guia") {
+            match qual {
+                "guia_alvo_pasta" => self.abrir_para_captura("config:5", window, cx),
+                "guia_alvo" => self.abrir_para_captura("soulseek_conta", window, cx),
+                "guia_acomp" => self.abrir_para_captura("soulseek_novo", window, cx),
+                "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::guia_ui::Topico::Equivalencias)),
+                _ => {}
+            }
+            self.guia_demo(qual);
+            return;
+        }
         // `spotify` abre a tela; `spotify:ARQUIVO` para na prévia; `spotify_andamento:ARQUIVO` já aplica
         // e `spotify_playlists:ARQUIVO` vai às playlists
         if let Some(r) = qual.strip_prefix("spotify") {
@@ -676,7 +688,7 @@ impl Casca {
                 }
             }
             // R2.7c: faixas com 4 selecionadas e o menu delas
-            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" | "boas_vindas3" => {
+            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" | "boas_vindas3" | "boas_vindas4" => {
                 let n = qual.as_bytes()[11] - b'0';
                 self.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
@@ -2532,6 +2544,7 @@ impl Casca {
             Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
             Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
             Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
+            Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);

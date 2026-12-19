@@ -277,6 +277,7 @@ impl Casca {
             cx,
             a(AcaoAparelhos::CopiarLink),
         );
+        let ajuda = self.link_ajuda("ap_ajuda", crate::guia_ui::Topico::Fora, v, cx);
         let aceita = self.motor.config().rede.aceitar_pareamento;
         let mut c = Self::cartao_ap(v).flex().flex_col().items_center().gap(px(12.0)).child(
             div()
@@ -333,8 +334,9 @@ impl Casca {
                             .child(trf!("Ou digite o código · {a0}", a0 = validade(convite.vence))),
                     ),
             )
-            .child(div().flex().gap(px(8.0)).child(novo).child(copiar));
-        c
+            .child(div().flex().gap(px(8.0)).child(novo).child(copiar))
+            .child(ajuda);
+        self.guia_alvo("ap_qr", c, v, cx)
     }
 
     /// Botão de linha (id dinâmico): secundário, primário ou perigo.

@@ -25,6 +25,10 @@ começa quando o anterior está verde.
 Testado com .zips montados à mão (leitura, associação, reimportação, fila com limite, histórico) e na janela, em claro e
 escuro, com um perfil de teste. Para a prova real: abrir a tela, exportar no Exportify e conferir a prévia.
 
+**Também em main (19/12): o tutorial**, a última parte de código da 1.1 (`docs/AFAZERES.md`, item 4). Cinco passos no PC,
+cada um feito na tela de verdade e marcado pelo que o app vê; versão curta no celular; ajudas curtas no lugar da dúvida.
+A rede do Soulseek foi simulada: falta ver os passos 2 a 5 com uma conta nova e um celular de verdade.
+
 Os problemas que você achar no uso real (L7–L10) viram a 1.0.1. Depois disso vem a R10 (paridade com o SoulSync,
 começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
 

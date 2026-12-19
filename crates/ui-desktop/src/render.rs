@@ -31,6 +31,7 @@ mod buscar;
 mod config;
 mod esteira;
 mod feedback;
+mod guia;
 mod inicio;
 mod lateral;
 mod mini;
@@ -376,6 +377,10 @@ impl Casca {
         } else {
             d = d.border_1().border_color(v.borda());
         }
+        if self.guia_destaca(id) {
+            let anel = self.guia_anel(v, cx);
+            d = d.relative().shadow(anel).child(self.guia_medir());
+        }
         if let Some(n) = nome_icone {
             d = d.child(ico(n, 16.0, frente));
         }
@@ -397,6 +402,9 @@ impl Casca {
                 MouseButton::Left,
                 cx.listener(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 1.0);
+                    if me.guia_destaca(id) {
+                        me.guia_apagar_destaque();
+                    }
                     cx.notify();
                 }),
             )
@@ -514,6 +522,7 @@ impl Casca {
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
+            Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
                 if self.detalhe.is_none() && tl != Tela::Pastas {
@@ -1930,6 +1939,10 @@ impl Render for Casca {
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
         self.seguir_descobrir(cx);
+        if self.tela == Tela::Inicio && self.boas_vindas.is_none() {
+            self.guia_reler(cx);
+            self.guia_lembrete(window.is_window_active());
+        }
         if self.pular_pendente && self.colecao.is_some() {
             self.pular_pendente = false;
             self.pular_para_tocando();
@@ -2451,6 +2464,14 @@ impl Render for Casca {
             );
         }
         if let Some(c) = self.cartao_letra(&v, cx) {
+            raiz = raiz.child(c);
+        }
+        let esquerda = if com_lateral && lay.lateral != crate::layout::Lado::Direita {
+            self.lateral_w() + 8.0
+        } else {
+            0.0
+        };
+        if let Some(c) = self.guia_acomp_vista(&v, (largura, altura), esquerda, lay.barra_em_cima, cx) {
             raiz = raiz.child(c);
         }
         if let Some(c) = voo {

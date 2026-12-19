@@ -23,7 +23,7 @@ ICONES = RAIZ / "crates/ui-desktop/assets/icons"
 
 # Os ícones que o app usa (o mesmo conjunto Lucide do desktop). Os de `CHEIOS` são preenchidos.
 USADOS = [
-    "bug", "lightbulb", "message-square-heart", "star", "house", "languages", "search", "library", "pin-off", "circle-user-round", "copy", "megaphone", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
+    "graduation-cap", "list-checks", "bug", "lightbulb", "message-square-heart", "star", "house", "languages", "search", "library", "pin-off", "circle-user-round", "copy", "megaphone", "play", "pause", "skip-back", "skip-forward", "shuffle", "repeat",
     "repeat-1", "heart", "heart-fill", "ellipsis", "chevron-down", "chevron-right", "chevron-left",
     "arrow-left", "x", "list-music", "disc-3", "user-round", "users", "music", "settings", "clock",
     "history", "sparkles", "folder-open", "refresh-cw", "monitor", "smartphone", "laptop",
@@ -81,7 +81,17 @@ def tokens() -> str:
     ]
     papeis = list(t["theme"]["dark"].keys())
     o += [f"    val {camelo(p)}: Color," for p in papeis]
-    o += [")", "", "object Tokens {"]
+    o += [
+        ") {",
+        "    /**",
+        "     * O fundo do que se toca dentro de um cartão (pílula, interruptor desligado, trilho de progresso). No tema claro",
+        "     * o `surfaceOverlay` é branco como o cartão, e essas peças sumiam.",
+        "     */",
+        "    val peca: Color get() = if (surfaceOverlay == surfaceRaised) androidx.compose.ui.graphics.lerp(surfaceRaised, outline, 0.75f) else surfaceOverlay",
+        "}",
+        "",
+        "object Tokens {",
+    ]
     for nome, tema in t["theme"].items():
         args = ", ".join(f"{camelo(p)} = {cor(tema[p])}" for p in papeis)
         o.append(f"    val tema{pascal(nome)} = Cores({args})")

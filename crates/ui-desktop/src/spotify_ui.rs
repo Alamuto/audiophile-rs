@@ -22,10 +22,8 @@ const A_CONFERIR: usize = 20;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoSpotify {
-    /// Abre a tela (do cartão do Início, das Playlists, das boas-vindas).
+    /// Abre a tela (das Playlists).
     Abrir,
-    /// Fecha o cartão do Início para sempre.
-    Dispensar,
     Exportify,
     DadosDaConta,
     Escolher,
@@ -169,11 +167,6 @@ pub fn botoes_do_exportify(idioma: &str) -> (&'static str, &'static str) {
 }
 
 impl Casca {
-    /// O cartão do Início: até trazer alguma coisa ou dispensar.
-    pub fn cartao_spotify(&self) -> bool {
-        self.spotify.quadro.is_some() && !self.spotify.trouxe() && !self.motor.config().interface.spotify_dispensado
-    }
-
     /// Relê o andamento se algo mudou. Chamado ao desenhar (o Início também precisa saber).
     pub fn spotify_reler(&mut self, cx: &mut Context<Self>) {
         if !self.spotify.sujo || self.spotify.relendo {
@@ -390,9 +383,6 @@ impl Casca {
                     self.passo_boas_vindas(None);
                 }
                 self.ir_pela_aba(Tela::Spotify, window, cx);
-            }
-            AcaoSpotify::Dispensar => {
-                let _ = self.motor.mudar_config(|c| c.interface.spotify_dispensado = true);
             }
             AcaoSpotify::Exportify => cx.open_url(spotify::EXPORTIFY),
             AcaoSpotify::DadosDaConta => cx.open_url(spotify::DADOS_DA_CONTA),

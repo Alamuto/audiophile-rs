@@ -310,8 +310,14 @@ impl Casca {
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
             ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
-            ItemSuspenso::novo("megaphone", tr!("Feedback"), Acao::Ir(Tela::Feedback)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
+            ItemSuspenso::novo(
+                "graduation-cap",
+                tr!("Tutorial"),
+                Acao::Guia(crate::guia_ui::AcaoGuia::Abrir),
+            )
+            .com_secao(tr!("Ajuda")),
+            ItemSuspenso::novo("megaphone", tr!("Feedback"), Acao::Ir(Tela::Feedback)),
         ];
         let largura = 220.0;
         let x = (f32::from(window.viewport_size().width) - largura - 120.0).max(8.0);

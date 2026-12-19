@@ -9,7 +9,7 @@ importação do Spotify, então vem depois dos dois).
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
 | 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12, celular em 19/12; receptor no ar | 1.0.10 |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta. Pronto no código em 19/12; falta provar com uma exportação real | 1.1 |
-| 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
+| 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos. Pronto no código em 19/12, no PC e no celular; falta uma pessoa nova fazer os cinco passos na rede de verdade | 1.1 |
 | 4a | O celular escolhe o que recebe do PC | Pedido do usuário em 19/12. Pronto no código no mesmo dia (ver o fim de `docs/SHIP.md`); falta ver num celular de verdade | próxima |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
 | 6 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
@@ -386,11 +386,40 @@ atualizar sem esperar o .zip. Fica em Avançado.
 > 4. O primeiro download, do pedido até tocar, mostrando a esteira.
 > 5. O celular: parear, ver a primeira sincronia terminar e testar fora do Wi-Fi.
 >
-> Os capítulos abaixo viram ajuda curta, aberta no lugar em que a dúvida aparece e em Ajuda › Tutorial.
->
 > **Base.** O caso do amigo (conta que parecia criada e buscas vazias; nenhuma pasta compartilhada) e as falhas entre
 > celular e PC. Em 19/12 a caixa do Feedback só tinha relatos de teste: revisar os passos com os relatos que chegarem
 > depois da 1.0.10.
+>
+> **Pronto no código em 19/12/2026**, no PC e no celular. A regra de cada passo e as decisões estão no bloco abaixo; os
+> capítulos antigos, mais adiante, ficam como registro e viraram ajuda curta.
+
+**Como cada passo se marca** (regras e testes em `crates/engine/src/guia.rs`; tela em `crates/ui-desktop/src/guia_ui.rs`):
+
+| Passo | Feito quando |
+|-------|--------------|
+| Trazer do Spotify | Há algo importado. "Não uso o Spotify" pula o passo, e ele deixa de contar como pendente |
+| Conta do Soulseek | Alguém respondeu a uma busca feita **com a conta atual**. Trocar de conta volta o passo. Sem resposta, o botão principal abre o diagnóstico |
+| Compartilhar uma pasta | O cliente contou pelo menos um arquivo compartilhado |
+| Primeiro download | Uma música pedida pela rede tocou depois do pedido (metade dela ou 4 minutos, a regra do histórico), no PC ou num aparelho |
+| Levar para o celular | Um aparelho permitido terminou uma rodada com música; arquivo interno, capa, letra e playlist não contam (`aparelhos.rodada`, migração 0012) |
+
+- **Estado real antes de marca.** Só o que some da memória fica guardado (`esteira_meta`, chave `guia`): para qual conta a
+  rede respondeu, se já houve arquivo compartilhado, se já tocou um download, quando o convite foi feito e se o lembrete
+  já apareceu.
+- **Quem já usa o app** vê como feito o que os dados provam. Uma conta antiga conta como provada se já entregou um
+  download.
+- **Convite:** último passo das boas-vindas. **Lembrete:** um só, no Início, três dias depois, com a janela em primeiro
+  plano; não aparece se só falta o Spotify. Ele substituiu o cartão "Vem do Spotify?".
+- **Sempre à mão:** menu do topo › Ajuda › Tutorial (no celular, Você › Tutorial).
+- **Nas telas reais:** o botão certo ganha um anel, e um cartão pequeno acompanha a pessoa com o que o app vê agora.
+- **Celular:** parear e receber contam; escolher o que vem e usar fora de casa são sugestões. "Fora de casa" só se marca
+  quando o PC responde com o celular nos dados móveis.
+- **Provado de ponta a ponta** com o PC sem janela (perfil de teste) e o emulador: parear, permitir, rodada sem música (o
+  passo espera), rodada com música (marca nos dois lados), reabrir, lembrete único. O Soulseek foi simulado.
+- **Tabela Spotify → Audiophile:** cada linha foi conferida no código. "Seguir artistas" aparece como "ainda não existe
+  aqui", e a retrospectiva existe só no celular (Estatísticas).
+
+**Proposta original (registro).**
 
 **Forma.**
 - Imagens e texto (a decisão da R9 trocou vídeo por kit de imagem e texto), com botões "Fazer agora" que abrem a tela
@@ -424,7 +453,6 @@ atualizar sem esperar o .zip. Fica em Avançado.
    - Playlists → Playlists;
    - Daily Mix e Rádio → Descobrir e Rádio;
    - Wrapped → Estatísticas;
-   - Seguir artista → Seguindo (com aviso de lançamento);
    - Letras → Letras;
    - Fila → Fila;
    - Equalizador → EQ paramétrico;

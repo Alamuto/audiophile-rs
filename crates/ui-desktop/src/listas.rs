@@ -245,6 +245,8 @@ pub enum Dialogo {
     Relato,
     /// o app caiu na sessão anterior
     Queda,
+    /// uma ajuda curta do tutorial
+    Ajuda(crate::guia_ui::Topico),
 }
 
 /// Uma linha da playlist aberta.
@@ -809,7 +811,7 @@ impl Casca {
             }
             // o Enter nunca manda um relato: só o botão
             Some(Dialogo::Relato | Dialogo::Queda) => {}
-            Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek) => {
+            Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek | Dialogo::Ajuda(_)) => {
                 self.fechar_dialogo(window, cx)
             }
             Some(Dialogo::Consertar(v)) => {

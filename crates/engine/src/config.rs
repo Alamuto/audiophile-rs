@@ -322,7 +322,7 @@ pub struct Interface {
     pub visualizador_fps: u32,
     /// As boas-vindas já foram vistas (ou puladas); sem isso e sem pastas, elas abrem.
     pub boas_vindas: bool,
-    /// O cartão "Vem do Spotify?" do Início foi dispensado.
+    /// A pessoa disse que não usa o Spotify: o tutorial pula esse passo.
     pub spotify_dispensado: bool,
     /// Usa a barra de título do Windows em vez da desenhada pelo app (Dopamine: `useSystemTitleBar`).
     /// Vale ao reabrir.

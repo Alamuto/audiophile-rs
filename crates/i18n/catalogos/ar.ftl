@@ -660,13 +660,13 @@ t-3af782af = تم السماح بالوصول
 # tr: تم السماح بالوصول · {n} أغنية
 t-3ced99fa = تم السماح بالوصول · { $n } أغنية
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: ثم أنصحك بشدة بالدليل التعليمي: فهو يوصّل هذا الهاتف بالكمبيوتر ويجلب أول أغنية. إن فضّلت تركه لاحقًا، فسيبقى في أنت › الدليل التعليمي.
+t-417db0fb = ثم أنصحك بشدة بالدليل التعليمي: فهو يوصّل هذا الهاتف بالكمبيوتر ويجلب أول أغنية. إن فضّلت تركه لاحقًا، فسيبقى في أنت › الدليل التعليمي.
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: يشغّل Audiophile الملفات الموجودة على جهازك بجودتها الأصلية، بلا إعلانات وبلا إنترنت. دعه يقرأ مجلد الموسيقى.
 t-874d80ea = يشغّل Audiophile الملفات الموجودة على جهازك بجودتها الأصلية، بلا إعلانات وبلا إنترنت. دعه يقرأ مجلد الموسيقى.
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: اقرن عبر رمز QR لجلب مجموعتك وطلب الألبومات والتحكم في أحدهما من الآخر. يمكنك فعل ذلك لاحقًا من أنت › الكمبيوتر.
-t-e4344b75 = اقرن عبر رمز QR لجلب مجموعتك وطلب الألبومات والتحكم في أحدهما من الآخر. يمكنك فعل ذلك لاحقًا من أنت › الكمبيوتر.
 
 # pt: Permitir acesso
 # tr: السماح بالوصول
@@ -1836,6 +1836,142 @@ t-cb6c309d = يطوّر Audiophile شخص واحد في وقت فراغه. لا 
 # tr: هذا فقط، ولا شيء غيره، يخرج من هاتفك. يذهب إلى صندوق خاص لا يقرأه سوى المطوّر. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
 t-b7c4b3a0 = هذا فقط، ولا شيء غيره، يخرج من هاتفك. يذهب إلى صندوق خاص لا يقرأه سوى المطوّر. الرموز بين < > تحل محل الأسماء والملفات والعناوين.
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: تصل الموسيقى كملفات وتُشغَّل بدون إنترنت.
+t-3c455485 = تصل الموسيقى كملفات وتُشغَّل بدون إنترنت.
+
+# pt: A música do PC já está neste celular.
+# tr: الموسيقى من الكمبيوتر موجودة في هذا الهاتف بالفعل.
+t-94f87201 = الموسيقى من الكمبيوتر موجودة في هذا الهاتف بالفعل.
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: الموسيقى الكبيرة تنتظر الاتصال المباشر. على نفس شبكة Wi-Fi الخاصة بالكمبيوتر تصل فورًا.
+t-524c7723 = الموسيقى الكبيرة تنتظر الاتصال المباشر. على نفس شبكة Wi-Fi الخاصة بالكمبيوتر تصل فورًا.
+
+# pt: A última tentativa parou: {motivo}
+# tr: توقفت آخر محاولة: {motivo}
+t-5dee8065 = توقفت آخر محاولة: { $motivo }
+
+# pt: Abrir o PC
+# tr: فتح الكمبيوتر
+t-38bfb2c3 = فتح الكمبيوتر
+
+# pt: Chamando o PC…
+# tr: جارٍ الاتصال بالكمبيوتر…
+t-7aa4443c = جارٍ الاتصال بالكمبيوتر…
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: أوقف تشغيل Wi-Fi في الهاتف لدقيقة للاختبار.
+t-957f9137 = أوقف تشغيل Wi-Fi في الهاتف لدقيقة للاختبار.
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: من الإقران حتى تشغيل الموسيقى هنا. يعلّم التطبيق بنفسه ما نجح.
+t-4a26d2ba = من الإقران حتى تشغيل الموسيقى هنا. يعلّم التطبيق بنفسه ما نجح.
+
+# pt: Escolher o que vem
+# tr: اختر ما يصل
+t-ee8f303c = اختر ما يصل
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: لا يستقبل هذا الهاتف إلا ما اخترته.
+t-8863374c = لا يستقبل هذا الهاتف إلا ما اخترته.
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: ما زال يلزم السماح لهذا الهاتف على الكمبيوتر: افتح الأجهزة هناك.
+t-66eff14a = ما زال يلزم السماح لهذا الهاتف على الكمبيوتر: افتح الأجهزة هناك.
+
+# pt: Ler o QR do PC
+# tr: مسح رمز QR الخاص بالكمبيوتر
+t-0cce3bfe = مسح رمز QR الخاص بالكمبيوتر
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: على الكمبيوتر، افتح الأجهزة. ثم امسح من هنا الرمز الذي يظهر هناك.
+t-483b3936 = على الكمبيوتر، افتح الأجهزة. ثم امسح من هنا الرمز الذي يظهر هناك.
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: لا يبدأ؟ تأكد أن الكمبيوتر مشغّل مع فتح Audiophile، وأن الجهازين على نفس شبكة Wi-Fi.
+t-6f24c95a = لا يبدأ؟ تأكد أن الكمبيوتر مشغّل مع فتح Audiophile، وأن الجهازين على نفس شبكة Wi-Fi.
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: ليس لدى الكمبيوتر موسيقى جاهزة لإرسالها بعد. نزّل شيئًا هناك وحاول مرة أخرى.
+t-2022dd39 = ليس لدى الكمبيوتر موسيقى جاهزة لإرسالها بعد. نزّل شيئًا هناك وحاول مرة أخرى.
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: أجاب الكمبيوتر بالفعل عبر بيانات الهاتف المتنقلة.
+t-6f5c28c0 = أجاب الكمبيوتر بالفعل عبر بيانات الهاتف المتنقلة.
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: لم يردّ الكمبيوتر عبر هذه الشبكة. تأكد أنه مشغّل مع فتح Audiophile، وحاول مرة أخرى بعد قليل.
+t-3268b057 = لم يردّ الكمبيوتر عبر هذه الشبكة. تأكد أنه مشغّل مع فتح Audiophile، وحاول مرة أخرى بعد قليل.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
+t-1f74c3f0 = سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: ما هو موجود في الهاتف يُشغَّل في أي مكان. هذا الاختبار مخصص لطلب الموسيقى واستقبالها بعيدًا عن المنزل.
+t-7f658399 = ما هو موجود في الهاتف يُشغَّل في أي مكان. هذا الاختبار مخصص لطلب الموسيقى واستقبالها بعيدًا عن المنزل.
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: يوصّل الدليل التعليمي هذا الهاتف بالكمبيوتر ويجلب أول أغنية. بعد ذلك يبقى في أنت › الدليل التعليمي.
+t-f8033c0c = يوصّل الدليل التعليمي هذا الهاتف بالكمبيوتر ويجلب أول أغنية. بعد ذلك يبقى في أنت › الدليل التعليمي.
+
+# pt: Outros jeitos de parear
+# tr: طرق أخرى للإقران
+t-580c8f81 = طرق أخرى للإقران
+
+# pt: PC
+# tr: الكمبيوتر
+t-2e000424 = الكمبيوتر
+
+# pt: Pareado com {pc}.
+# tr: مقترن بـ {pc}.
+t-c06c71a5 = مقترن بـ { $pc }.
+
+# pt: Primeiro pareie com o PC.
+# tr: أقرن بالكمبيوتر أولًا.
+t-88e3b70d = أقرن بالكمبيوتر أولًا.
+
+# pt: Receber a primeira música
+# tr: استلام أول أغنية
+t-7418562b = استلام أول أغنية
+
+# pt: Se quiser
+# tr: إن أحببت
+t-5f2f739e = إن أحببت
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: هاتفك يستقبل الموسيقى من الكمبيوتر بالفعل. يمكنك مراجعة أي خطوة متى شئت.
+t-a7e32aa3 = هاتفك يستقبل الموسيقى من الكمبيوتر بالفعل. يمكنك مراجعة أي خطوة متى شئت.
+
+# pt: Sincronizar agora
+# tr: مزامنة الآن
+t-6f06ac6d = مزامنة الآن
+
+# pt: Testar agora
+# tr: اختبر الآن
+t-354c3a36 = اختبر الآن
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: اضغط على مزامنة الآن واترك التطبيق مفتوحًا في المرة الأولى.
+t-c2534085 = اضغط على مزامنة الآن واترك التطبيق مفتوحًا في المرة الأولى.
+
+# pt: Usar fora de casa
+# tr: الاستخدام خارج المنزل
+t-daef7eb1 = الاستخدام خارج المنزل
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: تصل كل شيء، حتى تختار أنت. يمكنك استلام بعض الفنانين أو الألبومات أو قوائم التشغيل فقط لتوفير المساحة.
+t-2b19231b = تصل كل شيء، حتى تختار أنت. يمكنك استلام بعض الفنانين أو الألبومات أو قوائم التشغيل فقط لتوفير المساحة.
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: أنت على بيانات الهاتف المتنقلة. الاختبار يستهلك القليل جدًا.
+t-ca55f168 = أنت على بيانات الهاتف المتنقلة. الاختبار يستهلك القليل جدًا.
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: الكمبيوتر هو من يبحث عن الموسيقى ويحمّلها. الهاتف يطلبها منه ويستلم نسخة.
+t-c9bb9f60 = الكمبيوتر هو من يبحث عن الموسيقى ويحمّلها. الهاتف يطلبها منه ويستلم نسخة.
+
 # pt:  · direto
 # tr:  · مباشر
 t-d38f89fb = {""} · مباشر
@@ -1888,10 +2024,6 @@ t-bc2e474a = في انتظار شبكة الكمبيوتر («مزامنة ال�
 # tr: نسيان هذا الكمبيوتر
 t-ec65ea08 = نسيان هذا الكمبيوتر
 
-# pt: Ler o QR do PC
-# tr: مسح رمز QR الخاص بالكمبيوتر
-t-0cce3bfe = مسح رمز QR الخاص بالكمبيوتر
-
 # pt: Ligue o celular ao seu PC
 # tr: اربط هاتفك بالكمبيوتر
 t-ef5dd88e = اربط هاتفك بالكمبيوتر
@@ -1924,10 +2056,6 @@ t-75d21cec = تعذّر الاستلام: { $motivo }
 # tr: الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
 t-2db648dd = الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
-t-1f74c3f0 = سحب الكمبيوتر الوصول من هذا الهاتف. انسَ الكمبيوتر وأعد الإقران.
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
 t-40d983ac = يتوقف الهاتف عن الطلب والمزامنة. تبقى الموسيقى التي وصلت.
@@ -1939,10 +2067,6 @@ t-8065b58b = ما تختاره يصل وحده
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
 t-b817045a = أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
-
-# pt: PC
-# tr: الكمبيوتر
-t-2e000424 = الكمبيوتر
 
 # pt: Pareando…
 # tr: جارٍ الإقران…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = جارٍ الاستلام
 # pt: Receber a música do PC
 # tr: استلام الموسيقى من الكمبيوتر
 t-9e9dbcea = استلام الموسيقى من الكمبيوتر
-
-# pt: Sincronizar agora
-# tr: مزامنة الآن
-t-6f06ac6d = مزامنة الآن
 
 # pt: Subir o volume do PC
 # tr: رفع صوت الكمبيوتر
@@ -2188,10 +2308,6 @@ t-63f97ba4 = { $f } من { $esp } أغنية
 # tr:  · {n} في الطابور
 t-1a8b0741 = {""} · { $n } في الطابور
 
-# pt: Abrir o PC
-# tr: فتح الكمبيوتر
-t-38bfb2c3 = فتح الكمبيوتر
-
 # pt: Amigos no Soulseek
 # tr: الأصدقاء على Soulseek
 t-b8035fc3 = الأصدقاء على Soulseek
@@ -2243,6 +2359,10 @@ t-470f1941 = ما استمعت إليه، حسب اليوم
 # pt: Ontem
 # tr: أمس
 t-0bf5e492 = أمس
+
+# pt: Parear, receber música e usar fora de casa
+# tr: إقران واستلام الموسيقى واستخدامها خارج المنزل
+t-1a3638a9 = إقران واستلام الموسيقى واستخدامها خارج المنزل
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: الطلبات والمزامنة والتحكم في الكمبيوتر
@@ -3924,6 +4044,10 @@ t-02a263b4 = تشغيل التالي
 # tr: إحضار من Spotify
 t-5b24e19a = إحضار من Spotify
 
+# pt: Tutorial
+# tr: الدليل التعليمي
+t-862a694f = الدليل التعليمي
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ويكيبيديا وويكيميديا كومنز
 t-25b0411e = ويكيبيديا وويكيميديا كومنز
@@ -4916,6 +5040,366 @@ t-b4c0421e = التشغيل من
 # tr: أُزيل {n} {a0} من "{nome}" من قائمة الانتظار
 t-60b6190f = أُزيل { $n } { $a0 } من "{ $nome }" من قائمة الانتظار
 
+# pt: "Começar rádio", no menu da música
+# tr: «بدء راديو» في قائمة الأغنية
+t-4d45fa77 = «بدء راديو» في قائمة الأغنية
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: «بدء راديو» في قائمة أغنية ما، يُنشئ قائمة انتظار بأغانٍ مشابهة من مجموعتك.
+t-dfc0ad41 = «بدء راديو» في قائمة أغنية ما، يُنشئ قائمة انتظار بأغانٍ مشابهة من مجموعتك.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: «استكمال الأعمال الكاملة» في قائمة فنان، يعرض الألبومات الناقصة ويطلب ما تريده منها.
+t-855da0be = «استكمال الأعمال الكاملة» في قائمة فنان، يعرض الألبومات الناقصة ويطلب ما تريده منها.
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: دخل الحساب، لكن لم يردّ أحد على بحث الاختبار. تحقق مما قد يعرقل الأمر.
+t-5a5f65a9 = دخل الحساب، لكن لم يردّ أحد على بحث الاختبار. تحقق مما قد يعرقل الأمر.
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: دخل الحساب. يبقى التحقق من أن الشبكة تردّ على عمليات البحث.
+t-9b73f133 = دخل الحساب. يبقى التحقق من أن الشبكة تردّ على عمليات البحث.
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: الحساب محفوظ. يبقى الاتصال والتحقق من أن الشبكة تردّ.
+t-d5f93e74 = الحساب محفوظ. يبقى الاتصال والتحقق من أن الشبكة تردّ.
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: المجلد المختار لا يحتوي على أي ملف يستطيع الآخرون رؤيته. اختر مجلدًا آخر، أو أعد الفحص.
+t-20d22c9d = المجلد المختار لا يحتوي على أي ملف يستطيع الآخرون رؤيته. اختر مجلدًا آخر، أو أعد الفحص.
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: المجلد مختار. يبقى أن يقرأ التطبيق ملفاته.
+t-05cfb0bc = المجلد مختار. يبقى أن يقرأ التطبيق ملفاته.
+
+# pt: A rede respondeu às suas buscas.
+# tr: ردّت الشبكة على عمليات البحث الخاصة بك.
+t-5d84ee08 = ردّت الشبكة على عمليات البحث الخاصة بك.
+
+# pt: Ainda não existe aqui
+# tr: غير متاح هنا بعد
+t-23937027 = غير متاح هنا بعد
+
+# pt: Amei, na sua biblioteca
+# tr: أعجبني، في مكتبتك
+t-5f646ea1 = أعجبني، في مكتبتك
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
+t-cf14c961 = جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
+
+# pt: Buscar outra
+# tr: ابحث عن غيره
+t-336b51d0 = ابحث عن غيره
+
+# pt: Buscar uma música
+# tr: ابحث عن أغنية
+t-f482b982 = ابحث عن أغنية
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: وصل الملف. خط المعالجة يرتّبه الآن.
+t-b0c561df = وصل الملف. خط المعالجة يرتّبه الآن.
+
+# pt: Como achar música nova
+# tr: كيف تجد موسيقى جديدة
+t-e6abdfa4 = كيف تجد موسيقى جديدة
+
+# pt: Como escolher um resultado
+# tr: كيف تختار نتيجة
+t-5989d3eb = كيف تختار نتيجة
+
+# pt: Como o Audiophile funciona
+# tr: كيف يعمل Audiophile
+t-b24fbfe3 = كيف يعمل Audiophile
+
+# pt: Configurações › Reprodução
+# tr: الإعدادات › التشغيل
+t-8dc9156f = الإعدادات › التشغيل
+
+# pt: Corrigir a conta
+# tr: إصلاح الحساب
+t-b1a913a0 = إصلاح الحساب
+
+# pt: Criar ou entrar
+# tr: إنشاء حساب أو تسجيل الدخول
+t-90f95bae = إنشاء حساب أو تسجيل الدخول
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
+t-fd4f35ca = بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
+
+# pt: Descobertas
+# tr: اكتشافات
+t-f63d7c1a = اكتشافات
+
+# pt: Descobrir, só com o que você já tem
+# tr: اكتشف، بما لديك فقط
+t-50246bf9 = اكتشف، بما لديك فقط
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: من Spotify إلى هنا: أين يوجد كل شيء
+t-eb651ff1 = من Spotify إلى هنا: أين يوجد كل شيء
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: فضّل من لديه مكان شاغر: يبدأ فورًا. أما الآخرون فيدخلون في قائمة انتظار.
+t-302a7aa8 = فضّل من لديه مكان شاغر: يبدأ فورًا. أما الآخرون فيدخلون في قائمة انتظار.
+
+# pt: Entrando na rede…
+# tr: جارٍ الدخول إلى الشبكة…
+t-bfeeed51 = جارٍ الدخول إلى الشبكة…
+
+# pt: Equalizador
+# tr: المعادل الصوتي
+t-cfd3613c = المعادل الصوتي
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: اختر مجلد موسيقى. الآخرون يرون فقط ما بداخله.
+t-92e363fb = اختر مجلد موسيقى. الآخرون يرون فقط ما بداخله.
+
+# pt: Escolher outra
+# tr: اختر غيره
+t-796759a5 = اختر غيره
+
+# pt: Escolher uma pasta
+# tr: اختر مجلدًا
+t-32d290e2 = اختر مجلدًا
+
+# pt: Estatísticas, no app do celular
+# tr: الإحصاءات، في تطبيق الهاتف
+t-3cee6464 = الإحصاءات، في تطبيق الهاتف
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
+t-d830bd91 = يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: ثبّت Audiophile على الهاتف، واضغط إقران، ووجّهه نحو الرمز الظاهر هنا.
+t-1a304887 = ثبّت Audiophile على الهاتف، واضغط إقران، ووجّهه نحو الرمز الظاهر هنا.
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: موجود في مجموعتك بالفعل. استمع إليه: تُعلَّم الخطوة في منتصف الأغنية.
+t-ce95f941 = موجود في مجموعتك بالفعل. استمع إليه: تُعلَّم الخطوة في منتصف الأغنية.
+
+# pt: Lendo as pastas compartilhadas…
+# tr: جارٍ قراءة المجلدات المشاركة…
+t-b031d77b = جارٍ قراءة المجلدات المشاركة…
+
+# pt: Ler de novo
+# tr: القراءة مجددًا
+t-2e9317c5 = القراءة مجددًا
+
+# pt: Letra e fila
+# tr: الكلمات وقائمة الانتظار
+t-32b0f706 = الكلمات وقائمة الانتظار
+
+# pt: Ligar a Esteira
+# tr: تشغيل خط المعالجة
+t-da75ad7c = تشغيل خط المعالجة
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: جارٍ الإرسال إلى الهاتف: {la} من {vao} أغنية.
+t-3ef37cb5 = جارٍ الإرسال إلى الهاتف: { $la } من { $vao } أغنية.
+
+# pt: Modo offline
+# tr: وضع عدم الاتصال
+t-abfd344b = وضع عدم الاتصال
+
+# pt: Músicas curtidas
+# tr: الأغاني المعجبة
+t-87d6fec9 = الأغاني المعجبة
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: في Spotify تبقى الموسيقى على خوادمهم. هنا هي لك: ملفات على حاسوبك.
+t-fcd2c529 = في Spotify تبقى الموسيقى على خوادمهم. هنا هي لك: ملفات على حاسوبك.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: في النهاية، يجهّز النسخة التي تُرسل إلى الهاتف. إذا احتاج إليك، يظهر الطلب تحت «في انتظارك».
+t-b6925e21 = في النهاية، يجهّز النسخة التي تُرسل إلى الهاتف. إذا احتاج إليك، يظهر الطلب تحت «في انتظارك».
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: لم تجد؟ جرّب الفنان فقط، أو جزءًا من العنوان. في Wishlist، يكرر التطبيق البحث لك من حين لآخر.
+t-ddb02b96 = لم تجد؟ جرّب الفنان فقط، أو جزءًا من العنوان. في Wishlist، يكرر التطبيق البحث لك من حين لآخر.
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: لا حاجة لذلك: الأغنية ملف لك بالفعل
+t-254583f4 = لا حاجة لذلك: الأغنية ملف لك بالفعل
+
+# pt: Não uso o Spotify
+# tr: لا أستخدم Spotify
+t-340d1b3e = لا أستخدم Spotify
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: «اكتشف» يشغّل مقاطع مما لديك ولا تسمعه إلا نادرًا.
+t-a2d0e721 = «اكتشف» يشغّل مقاطع مما لديك ولا تسمعه إلا نادرًا.
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
+t-913e4a01 = يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: رفض Soulseek تسجيل الدخول: {m}
+t-63bb9cac = رفض Soulseek تسجيل الدخول: { $m }
+
+# pt: O celular controla o que toca no PC
+# tr: الهاتف يتحكم فيما يُشغَّل على الكمبيوتر
+t-c4207f0d = الهاتف يتحكم فيما يُشغَّل على الكمبيوتر
+
+# pt: O celular fora de casa
+# tr: الهاتف خارج المنزل
+t-fba5769f = الهاتف خارج المنزل
+
+# pt: O celular já terminou uma sincronização.
+# tr: أنهى الهاتف مزامنة.
+t-5cb4ba1f = أنهى الهاتف مزامنة.
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: يحاول الهاتف الاتصال بالكمبيوتر مباشرة. عندما لا تسمح الشبكة بذلك، يسلك طريقًا أبطأ، وتنتظر الموسيقى الكبيرة الاتصال المباشر.
+t-75da4e11 = يحاول الهاتف الاتصال بالكمبيوتر مباشرة. عندما لا تسمح الشبكة بذلك، يسلك طريقًا أبطأ، وتنتظر الموسيقى الكبيرة الاتصال المباشر.
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
+t-876219cb = اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
+
+# pt: O que a Esteira faz
+# tr: ما الذي يفعله خط المعالجة
+t-ec81ed7a = ما الذي يفعله خط المعالجة
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: ما تم إرساله إلى الهاتف يُشغَّل في أي مكان، بدون إنترنت.
+t-777a71f8 = ما تم إرساله إلى الهاتف يُشغَّل في أي مكان، بدون إنترنت.
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: ما أحضرته من Spotify موجود هنا بالفعل.
+t-9f543fd6 = ما أحضرته من Spotify موجود هنا بالفعل.
+
+# pt: O que é o Soulseek
+# tr: ما هو Soulseek
+t-b1149a2f = ما هو Soulseek
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
+t-ff18263a = قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
+
+# pt: Os botões na barra de baixo
+# tr: الأزرار في الشريط السفلي
+t-e7fffd3f = الأزرار في الشريط السفلي
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: لطلب الموسيقى أو استلامها بعيدًا عن المنزل، يجب أن يكون الكمبيوتر مشغّلًا مع فتح Audiophile.
+t-59c589d8 = لطلب الموسيقى أو استلامها بعيدًا عن المنزل، يجب أن يكون الكمبيوتر مشغّلًا مع فتح Audiophile.
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: تم الإقران. الآن، على الهاتف، اضغط مزامنة الآن.
+t-84c4905a = تم الإقران. الآن، على الهاتف، اضغط مزامنة الآن.
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: تم الإقران. ليس هناك موسيقى جاهزة للإرسال بعد: يستقبل الهاتف ما يخرج من خط المعالجة.
+t-f3fde1f6 = تم الإقران. ليس هناك موسيقى جاهزة للإرسال بعد: يستقبل الهاتف ما يخرج من خط المعالجة.
+
+# pt: Parear o celular
+# tr: إقران الهاتف
+t-562ffa57 = إقران الهاتف
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
+t-ec4aa2f1 = نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
+
+# pt: Playlists, na barra lateral
+# tr: قوائم التشغيل، في الشريط الجانبي
+t-1c670dc6 = قوائم التشغيل، في الشريط الجانبي
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
+t-c2bc0e3d = لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
+t-1c8d741f = شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: ابحث عن أغنية تحبها ونزّل إحدى النتائج.
+t-9be7b6b7 = ابحث عن أغنية تحبها ونزّل إحدى النتائج.
+
+# pt: Retrospectiva
+# tr: الملخص السنوي
+t-02f9a196 = الملخص السنوي
+
+# pt: Rádio da música
+# tr: راديو الأغنية
+t-a7a642a0 = راديو الأغنية
+
+# pt: Seguir artistas
+# tr: متابعة الفنانين
+t-9ff8fa1d = متابعة الفنانين
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: اختبار البحث
+t-c5070567 = اختبار البحث
+
+# pt: Tocar agora
+# tr: شغّل الآن
+t-b70ab696 = شغّل الآن
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: يطلب جهاز الدخول. تحقق من الاسم واسمح به.
+t-371b0bf5 = يطلب جهاز الدخول. تحقق من الاسم واسمح به.
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: يكفي اسم حر وكلمة مرور. لا يطلب بريدًا إلكترونيًا ولا نموذج تسجيل.
+t-ccdd41fe = يكفي اسم حر وكلمة مرور. لا يطلب بريدًا إلكترونيًا ولا نموذج تسجيل.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: توقف طلب ويحتاج إليك: اطلع على السبب في خط المعالجة.
+t-70106ac6 = توقف طلب ويحتاج إليك: اطلع على السبب في خط المعالجة.
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: يُنشئ موقع ملفًا بقوائمك، ويجده التطبيق وحده في مجلد التنزيلات.
+t-d7a55e28 = يُنشئ موقع ملفًا بقوائمك، ويجده التطبيق وحده في مجلد التنزيلات.
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: شغّل التطبيق أغنية نزّلها بالفعل.
+t-d3ac08c1 = شغّل التطبيق أغنية نزّلها بالفعل.
+
+# pt: Ver as pastas
+# tr: عرض المجلدات
+t-c5e8a3ba = عرض المجلدات
+
+# pt: Ver na Esteira
+# tr: عرض في خط المعالجة
+t-62b50240 = عرض في خط المعالجة
+
+# pt: Ver o que atrapalha
+# tr: اعرف ما يعرقل
+t-bd9292c8 = اعرف ما يعرقل
+
+# pt: Ver o que veio
+# tr: عرض ما وصل
+t-fb52a7d3 = عرض ما وصل
+
+# pt: Ver os aparelhos
+# tr: عرض الأجهزة
+t-21418bb7 = عرض الأجهزة
+
+# pt: Você compartilha {a0}.
+# tr: أنت تشارك {a0}.
+t-8be4fdc3 = أنت تشارك { $a0 }.
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: قلت إنك لا تستخدمه. إذا غيّرت رأيك، ما عليك إلا العودة إلى هنا.
+t-6eb45c78 = قلت إنك لا تستخدمه. إذا غيّرت رأيك، ما عليك إلا العودة إلى هنا.
+
+# pt: Você já compartilha músicas.
+# tr: أنت تشارك الموسيقى بالفعل.
+t-d8c6ac85 = أنت تشارك الموسيقى بالفعل.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: هي شبكة يتبادل فيها الناس مجموعاتهم الخاصة. لا يوجد كتالوج مركزي: كل نتيجة ملف على حاسوب شخص ما.
+t-14d92885 = هي شبكة يتبادل فيها الناس مجموعاتهم الخاصة. لا يوجد كتالوج مركزي: كل نتيجة ملف على حاسوب شخص ما.
+
 # pt: Esconder do Início
 # tr: إخفاء من الرئيسية
 t-4c56ab2b = إخفاء من الرئيسية
@@ -5797,10 +6281,6 @@ t-350315b8 = مرحبًا بك في Audiophile
 # tr: ابدأ
 t-4fbc898c = ابدأ
 
-# pt: Começar a ouvir
-# tr: ابدأ الاستماع
-t-a18b779a = ابدأ الاستماع
-
 # pt: Continuar
 # tr: متابعة
 t-b9c116de = متابعة
@@ -5849,10 +6329,6 @@ t-b2226d04 = السمة
 # tr: السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
 t-dd0422d1 = السمة ولون التمييز. عند تشغيل أغنية يأتي اللون من الغلاف؛ وهذا اللون يُستخدم عندما لا يكون للغلاف لون. كل شيء في الإعدادات → المظهر.
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: أحضِر أغانيك المعجبة وقوائم تشغيلك. ويمكنك أيضًا فعل ذلك لاحقًا من الرئيسية.
-t-bd9cc171 = أحضِر أغانيك المعجبة وقوائم تشغيلك. ويمكنك أيضًا فعل ذلك لاحقًا من الرئيسية.
-
 # pt: Um pedido
 # tr: طلب
 t-58ed8214 = طلب
@@ -5860,10 +6336,6 @@ t-58ed8214 = طلب
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
 t-156c40e0 = مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
-
-# pt: Vem do Spotify?
-# tr: قادم من Spotify؟
-t-0c1955d7 = قادم من Spotify؟
 
 # pt: pula as boas-vindas
 # tr: يتخطى الترحيب
@@ -6804,10 +7276,6 @@ t-02b501eb = أثناء عمل خط المعالجة، لا يدخل Windows ف�
 # pt: Entre as faixas
 # tr: بين الأغاني
 t-403a53cb = بين الأغاني
-
-# pt: Equalizador
-# tr: المعادل الصوتي
-t-cfd3613c = المعادل الصوتي
 
 # pt: Erros
 # tr: الأخطاء
@@ -8349,6 +8817,162 @@ t-8b4ef3be = هذا فقط، ولا شيء غيره، يغادر حاسوبك. �
 # tr: أمر بسيط
 t-f2edd7de = أمر بسيط
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: الشبكة موجودة فقط لأن الناس يشاركون، وكثيرون لا يسمحون بالتنزيل إلا لمن يشارك أيضًا.
+t-66b92f86 = الشبكة موجودة فقط لأن الناس يشاركون، وكثيرون لا يسمحون بالتنزيل إلا لمن يشارك أيضًا.
+
+# pt: Abrir o tutorial
+# tr: افتح الدليل التعليمي
+t-63002950 = افتح الدليل التعليمي
+
+# pt: Arrumar
+# tr: تنظيم
+t-9c3f5cfd = تنظيم
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: هكذا تبدأ بإعجاباتك وقوائمك، لا من الصفر.
+t-14593091 = هكذا تبدأ بإعجاباتك وقوائمك، لا من الصفر.
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: خمس خطوات، تُنفَّذ على الشاشات الحقيقية. يعلّم التطبيق بنفسه ما نجح.
+t-a5b25764 = خمس خطوات، تُنفَّذ على الشاشات الحقيقية. يعلّم التطبيق بنفسه ما نجح.
+
+# pt: Começar o tutorial
+# tr: ابدأ الدليل التعليمي
+t-f491ea95 = ابدأ الدليل التعليمي
+
+# pt: Compartilhar uma pasta
+# tr: مشاركة مجلد
+t-ae8e47e7 = مشاركة مجلد
+
+# pt: Contar
+# tr: ملاحظات
+t-f5d5f602 = ملاحظات
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
+t-7de973fa = بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: لاحقًا، جرّب الخروج من Wi-Fi والمزامنة من الهاتف. تظهر النتيجة هناك، في الدليل التعليمي للتطبيق.
+t-793a5d62 = لاحقًا، جرّب الخروج من Wi-Fi والمزامنة من الهاتف. تظهر النتيجة هناك، في الدليل التعليمي للتطبيق.
+
+# pt: Dúvidas rápidas
+# tr: أسئلة سريعة
+t-61536cb8 = أسئلة سريعة
+
+# pt: Entendi
+# tr: فهمت
+t-e077616a = فهمت
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: امشِ الطريق كاملًا مرة واحدة، من الطلب حتى التشغيل، لترى كيف يعمل.
+t-e98bd049 = امشِ الطريق كاملًا مرة واحدة، من الطلب حتى التشغيل، لترى كيف يعمل.
+
+# pt: Feito
+# tr: تم
+t-904f0a12 = تم
+
+# pt: Levar para o celular
+# tr: أرسله إلى الهاتف
+t-878ce430 = أرسله إلى الهاتف
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: في الهاتف، ضمن «ما أستلمه من الكمبيوتر»، تختار ما يصل: الكل، أو بعض الفنانين وقوائم التشغيل فقط.
+t-53eacf6a = في الهاتف، ضمن «ما أستلمه من الكمبيوتر»، تختار ما يصل: الكل، أو بعض الفنانين وقوائم التشغيل فقط.
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
+t-f70f89b0 = لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: متوقف؟ ربما أطفأ الشخص حاسوبه. جرّب نتيجة أخرى فيها مكان شاغر.
+t-f8614a86 = متوقف؟ ربما أطفأ الشخص حاسوبه. جرّب نتيجة أخرى فيها مكان شاغر.
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: لم يظهر الملف؟ أفلته فوق شاشة Spotify.
+t-09d90ccc = لم يظهر الملف؟ أفلته فوق شاشة Spotify.
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: يستقبل الهاتف موسيقاك ويشغّلها بدون إنترنت.
+t-862ac8c3 = يستقبل الهاتف موسيقاك ويشغّلها بدون إنترنت.
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: يأخذك الدليل التعليمي من أول بحث حتى الموسيقى على الهاتف.
+t-a5af99fc = يأخذك الدليل التعليمي من أول بحث حتى الموسيقى على الهاتف.
+
+# pt: Passo {a} de {b}
+# tr: الخطوة {a} من {b}
+t-ac29b8ed = الخطوة { $a } من { $b }
+
+# pt: Pedir
+# tr: طلب
+t-619b6f35 = طلب
+
+# pt: Precisa de atenção
+# tr: يحتاج إلى انتباه
+t-00d400fa = يحتاج إلى انتباه
+
+# pt: Primeiro download
+# tr: أول تنزيل
+t-21e4669c = أول تنزيل
+
+# pt: Próximo passo
+# tr: الخطوة التالية
+t-69dc2764 = الخطوة التالية
+
+# pt: Pulado
+# tr: تم تخطيها
+t-f7e1d734 = تم تخطيها
+
+# pt: Quer uma mão para começar?
+# tr: تريد مساعدة للبدء؟
+t-79879d6f = تريد مساعدة للبدء؟
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: أنصحك بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. إن فضّلت تركه لاحقًا، فسيبقى في القائمة العلوية، تحت المساعدة.
+t-7ccaaf3c = أنصحك بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. إن فضّلت تركه لاحقًا، فسيبقى في القائمة العلوية، تحت المساعدة.
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: توقفت في خطوة ما؟ أخبرني أين: يساعد ذلك على إصلاح الأمر لمن يأتي بعدك.
+t-0ddb4146 = توقفت في خطوة ما؟ أخبرني أين: يساعد ذلك على إصلاح الأمر لمن يأتي بعدك.
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: الحساب الذي يدخل لا يعمل دائمًا. لذلك لا تُعلَّم الخطوة إلا عندما يردّ أحد على البحث.
+t-159d0e29 = الحساب الذي يدخل لا يعمل دائمًا. لذلك لا تُعلَّم الخطوة إلا عندما يردّ أحد على البحث.
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: المجلد الكبير يستغرق بضع دقائق في القراءة الأولى. يمكنك متابعة استخدام التطبيق.
+t-390e2582 = المجلد الكبير يستغرق بضع دقائق في القراءة الأولى. يمكنك متابعة استخدام التطبيق.
+
+# pt: Vamos fazer juntos?
+# tr: هل نفعلها معًا؟
+t-7264b6e1 = هل نفعلها معًا؟
+
+# pt: Ver o tutorial
+# tr: شاهد الدليل التعليمي
+t-b59cca73 = شاهد الدليل التعليمي
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: أنجزت الخطوات الخمس. يمكنك مراجعة أي منها متى شئت.
+t-08e26c73 = أنجزت الخطوات الخمس. يمكنك مراجعة أي منها متى شئت.
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: أنجزت {a} من {b} خطوات من الدليل التعليمي.
+t-40918825 = أنجزت { $a } من { $b } خطوات من الدليل التعليمي.
+
+# pt: Voltar ao tutorial
+# tr: العودة إلى الدليل التعليمي
+t-2ebde0fb = العودة إلى الدليل التعليمي
+
+# pt: {a} de {b}
+# tr: {a} من {b}
+t-c040b39f = { $a } من { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: شبكة Soulseek هي ما يجد التطبيق الموسيقى ويحمّلها عبرها.
+t-6669962a = شبكة Soulseek هي ما يجد التطبيق الموسيقى ويحمّلها عبرها.
+
 # pt: Adicionar da biblioteca
 # tr: إضافة من المكتبة
 t-c7515538 = إضافة من المكتبة
@@ -8801,10 +9425,6 @@ t-fae3fd8a = تعديل القواعد
 # tr: تعديل القواعد…
 t-2b2e618a = تعديل القواعد…
 
-# pt: Entendi
-# tr: فهمت
-t-e077616a = فهمت
-
 # pt: Escolha uma playlist à esquerda.
 # tr: اختر قائمة تشغيل من اليسار.
 t-de603032 = اختر قائمة تشغيل من اليسار.
@@ -8920,10 +9540,6 @@ t-fa45ff46 = للطريق
 # pt: Pedido
 # tr: تم الطلب
 t-017a30b4 = تم الطلب
-
-# pt: Pedir
-# tr: طلب
-t-619b6f35 = طلب
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
@@ -9401,10 +10017,6 @@ t-902552be = «يحتوي» و«لا يحتوي»: كلمات أو تعبير ن
 # tr: مشاركة {a0} في {a1}
 t-c679416f = مشاركة { $a0 } في { $a1 }
 
-# pt: Compartilhar uma pasta
-# tr: مشاركة مجلد
-t-ae8e47e7 = مشاركة مجلد
-
 # pt: Compartilhar é o combinado
 # tr: المشاركة هي الاتفاق
 t-b7a21af6 = المشاركة هي الاتفاق
@@ -9581,17 +10193,9 @@ t-7231e56f = نُزّل مسبقًا
 # tr: لدي حساب بالفعل
 t-bbc5aec0 = لدي حساب بالفعل
 
-# pt: Lendo as pastas compartilhadas…
-# tr: جارٍ قراءة المجلدات المشاركة…
-t-b031d77b = جارٍ قراءة المجلدات المشاركة…
-
 # pt: Lendo as pastas…
 # tr: جارٍ قراءة المجلدات…
 t-8ad66f5f = جارٍ قراءة المجلدات…
-
-# pt: Ler de novo
-# tr: القراءة مجددًا
-t-2e9317c5 = القراءة مجددًا
 
 # pt: Limite total
 # tr: الحد الإجمالي
@@ -9745,10 +10349,6 @@ t-d89ef59b = جارٍ طلب الملف الشخصي…
 # tr: طلب القائمة والملف الشخصي مجددًا
 t-2fc6573c = طلب القائمة والملف الشخصي مجددًا
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
-t-ec4aa2f1 = نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
-
 # pt: Perguntando à rede…
 # tr: جارٍ سؤال الشبكة…
 t-72954b01 = جارٍ سؤال الشبكة…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = جرّب اسم ملف أو مستخدم آخر.
 # pt: Testar
 # tr: اختبار
 t-282d443a = اختبار
-
-# pt: Testar a busca
-# tr: اختبار البحث
-t-c5070567 = اختبار البحث
 
 # pt: Testar a porta
 # tr: اختبار المنفذ
@@ -11165,10 +11761,6 @@ t-7346d141 = جارٍ قراءة ما جاء من Spotify
 # tr: يستغرق حوالي {a0} يومًا. يمكنك إيقافه متى شئت.
 t-620ad507 = يستغرق حوالي { $a0 } يومًا. يمكنك إيقافه متى شئت.
 
-# pt: Ligar a Esteira
-# tr: تشغيل خط المعالجة
-t-da75ad7c = تشغيل خط المعالجة
-
 # pt: Marque pelo menos uma linha
 # tr: حدّد سطرًا واحدًا على الأقل
 t-3d4cdba9 = حدّد سطرًا واحدًا على الأقل
@@ -11260,10 +11852,6 @@ t-7d5754cd = ستصل أغانيك المعجبة وقوائم تشغيلك وأ
 # pt: Só as curtidas
 # tr: الأغاني المعجبة فقط
 t-8946065b = الأغاني المعجبة فقط
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: أحضِر أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة في دقائق.
-t-2fa65601 = أحضِر أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة في دقائق.
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: إعادة الإحضار تضيف الجديد فقط. ما غيّرته هنا يبقى كما هو.
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: ألبومات مفقودة لـ {a}
 t-73b4dd29 = ألبومات مفقودة لـ { $a }
+
+# pt: Ajuda
+# tr: مساعدة
+t-304ee1f6 = مساعدة
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: أصدقاء Soulseek والمحادثات (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = تعذّر حفظ إعدادات Soulseek: { $e }
 # tr: تعذّر تشغيل Soulseek: {e}
 t-45f3acd2 = تعذّر تشغيل Soulseek: { $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: رفض Soulseek تسجيل الدخول: {m}
-t-63bb9cac = رفض Soulseek تسجيل الدخول: { $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: يصل الطيف إلى الأعلى، كما في FLAC حقيقي
 t-0aebd5a9 = يصل الطيف إلى الأعلى، كما في FLAC حقيقي
@@ -11996,10 +12584,6 @@ t-444024d0 = اسم المستخدم يصل إلى 30 حرفًا، دون مسا
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
 t-6d21d0a7 = ما الذي تبحث عنه دائمًا (مثلًا miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
-t-ff18263a = قبِل الخادم الإدخال، لكنه لم يؤكد الحساب: قد تعود عمليات البحث فارغة.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: لم يؤكد الخادم الحساب {usuario}: اخرج وادخل مرة أخرى، أو اختر اسمًا آخر

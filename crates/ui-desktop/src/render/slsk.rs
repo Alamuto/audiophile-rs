@@ -315,6 +315,7 @@ impl Casca {
             cx,
             s(AcaoSlsk::Entrar),
         );
+        let ajuda = self.link_ajuda("slsk_ajuda", crate::guia_ui::Topico::Soulseek, v, cx);
         let item = |icone: &str, titulo: &str, texto: &str, v: &V| {
             div()
                 .flex()
@@ -385,7 +386,18 @@ impl Casca {
                     tr!("Num arquivo à parte, fora da configuração e dos registros."),
                     v,
                 ))
-                .child(div().pt(px(4.0)).flex().gap(px(10.0)).child(criar).child(entrar)),
+                .child(
+                    div()
+                        .pt(px(4.0))
+                        .flex()
+                        .flex_wrap()
+                        .items_center()
+                        .gap(px(10.0))
+                        .child(criar)
+                        .child(entrar)
+                        .child(div().flex_1())
+                        .child(ajuda),
+                ),
         )
     }
 
@@ -653,17 +665,13 @@ impl Casca {
         } else {
             Self::desligado("slsk_buscar_off", buscar, tr!("Conecte ao Soulseek para buscar")).into_any_element()
         };
-        let mut barra =
-            div()
-                .flex()
-                .items_center()
-                .gap(px(10.0))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .child(Self::campo_slsk(&self.slsk.campo_busca, "search", v)),
-                );
+        let campo = Self::campo_slsk(&self.slsk.campo_busca, "search", v);
+        let campo = self.guia_alvo("slsk_campo", campo, v, cx);
+        let mut barra = div()
+            .flex()
+            .items_center()
+            .gap(px(10.0))
+            .child(div().flex_1().min_w_0().child(campo));
         if self.slsk.modo_busca == ModoBusca::Usuario {
             barra = barra.child(
                 div()
@@ -741,12 +749,22 @@ impl Casca {
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(txt))
             }),
         );
+        let ajuda = self.link_ajuda("slsk_busca_ajuda", crate::guia_ui::Topico::Resultados, v, cx);
         let mut d = div().flex_1().flex().flex_col().items_center().child(Self::vazio_slsk(
             "search",
             tr!("O que você quer ouvir?"),
             tr!("A busca vai para a rede inteira; as respostas chegam aos poucos, por até um minuto."),
             false,
-            Some(dicas.into_any_element()),
+            Some(
+                div()
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .gap(px(16.0))
+                    .child(dicas)
+                    .child(ajuda)
+                    .into_any_element(),
+            ),
             v,
         ));
         if !historico.is_empty() {

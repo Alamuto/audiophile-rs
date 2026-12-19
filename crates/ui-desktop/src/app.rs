@@ -49,13 +49,14 @@ pub enum Tela {
     Aparelhos,
     Feedback,
     Spotify,
+    Guia,
     Config,
 }
 
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 17] = [
+    pub const TODAS: [Tela; 18] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -72,6 +73,7 @@ impl Tela {
         Tela::Aparelhos,
         Tela::Feedback,
         Tela::Spotify,
+        Tela::Guia,
         Tela::Config,
     ];
 
@@ -106,6 +108,7 @@ impl Tela {
             Tela::Aparelhos => tr!("Aparelhos"),
             Tela::Feedback => tr!("Feedback"),
             Tela::Spotify => tr!("Trazer do Spotify"),
+            Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
     }
@@ -128,6 +131,7 @@ impl Tela {
             Tela::Aparelhos => "aparelhos",
             Tela::Feedback => "feedback",
             Tela::Spotify => "spotify",
+            Tela::Guia => "guia",
             Tela::Config => "config",
         }
     }
@@ -154,6 +158,7 @@ impl Tela {
             Tela::Aparelhos => "smartphone",
             Tela::Feedback => "megaphone",
             Tela::Spotify => "heart",
+            Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
     }
@@ -171,7 +176,7 @@ impl Tela {
             Tela::Playlists => tr!("Ctrl 8"),
             Tela::Soulseek => tr!("Ctrl 2"),
             Tela::Comunidade => tr!("Ctrl 0"),
-            Tela::Pastas | Tela::Feedback | Tela::Spotify => "",
+            Tela::Pastas | Tela::Feedback | Tela::Spotify | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
             Tela::Aparelhos => tr!("Ctrl D"),
@@ -335,6 +340,7 @@ pub enum Acao {
     /// relatos ao desenvolvedor
     Feedback(crate::feedback_ui::AcaoFeedback),
     Spotify(crate::spotify_ui::AcaoSpotify),
+    Guia(crate::guia_ui::AcaoGuia),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -442,6 +448,7 @@ pub struct Aviso {
 pub struct Casca {
     pub feedback: crate::feedback_ui::FeedbackUi,
     pub spotify: crate::spotify_ui::SpotifyUi,
+    pub guia: crate::guia_ui::GuiaUi,
     pub foco: FocusHandle,
     pub motor: Motor,
     pub player: Player,
@@ -833,6 +840,7 @@ impl Casca {
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
         let esteira = crate::esteira_ui::EsteiraUi::novo();
+        let guia = crate::guia_ui::GuiaUi::novo(&motor);
         let feedback = crate::feedback_ui::FeedbackUi::novo(&motor.correio(), window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
@@ -908,6 +916,7 @@ impl Casca {
         let mut me = Self {
             feedback,
             spotify: Default::default(),
+            guia,
             foco: cx.focus_handle(),
             motor,
             player,
@@ -1588,6 +1597,7 @@ impl Casca {
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
+            Acao::Guia(a) => self.executar_guia(a, window, cx),
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
             Acao::Aba(a) => self.executar_aba(a, window, cx),
             Acao::AbrirLugar(l) => self.ir_lugar(*l, window, cx),

@@ -54,7 +54,8 @@ import app.audiophile.tr
 import app.audiophile.trf
 
 /**
- * R7.12: a primeira execução guiada. Quatro passos curtos: idioma, acesso às músicas, o PC e os dados anônimos. Tudo pode
+ * R7.12: a primeira execução guiada. Quatro passos curtos: idioma, acesso às músicas, os dados anônimos e o convite do
+ * tutorial. Tudo pode
  * ser pulado e tudo fica depois em Configurações; aparece uma vez só.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -83,7 +84,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                         Modifier.padding(end = 6.dp)
                             .size(width = if (i == passo) 22.dp else 8.dp, height = 8.dp)
                             .clip(RoundedCornerShape(Tokens.raioPill))
-                            .background(if (i == passo) acento else cores.surfaceOverlay)
+                            .background(if (i == passo) acento else cores.peca)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -139,14 +140,6 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                             }
                         }
                         2 -> {
-                            Cabeca(Icones.monitor, tr("Tem o Audiophile no PC?"), tr("Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC."))
-                            Spacer(Modifier.height(Tokens.x6))
-                            Botao(tr("Parear com o PC"), secundario = true) {
-                                fechar()
-                                nav.irPc()
-                            }
-                        }
-                        else -> {
                             Cabeca(
                                 Icones.megaphone,
                                 tr("Um pedido"),
@@ -154,6 +147,13 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                             )
                             Spacer(Modifier.height(Tokens.x6))
                             Box(Modifier.clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)) { ChaveDados() }
+                        }
+                        else -> {
+                            Cabeca(
+                                Icones.graduationCap,
+                                tr("Tem o Audiophile no PC?"),
+                                tr("Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial."),
+                            )
                         }
                     }
                 }
@@ -165,7 +165,19 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Botao(if (passo < 3) tr("Seguir") else tr("Começar a ouvir")) { if (passo < 3) ir(passo + 1) else fechar() }
+                if (passo < 3) {
+                    Botao(tr("Seguir")) { ir(passo + 1) }
+                } else {
+                    Box(Modifier.clip(RoundedCornerShape(Tokens.raioPill)).toque(rotulo = tr("Agora não")) { fechar() }.padding(horizontal = Tokens.x3, vertical = Tokens.x3)) {
+                        Texto(tr("Agora não"), Tokens.tipoCallout, cores.textMuted)
+                    }
+                    Spacer(Modifier.width(Tokens.x2))
+                    Botao(tr("Começar")) {
+                        fechar()
+                        nav.ir(Aba.Voce)
+                        nav.abrir(Tela.Guia)
+                    }
+                }
             }
         }
     }

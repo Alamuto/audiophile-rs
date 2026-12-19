@@ -660,13 +660,13 @@ t-3af782af = Erişim verildi
 # tr: Erişim verildi · {n} parça
 t-3ced99fa = Erişim verildi · { $n } parça
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: Eğitimi gerçekten öneririm: bu telefonu PC'ye bağlar ve ilk müziği getirir. Daha sonra yapmak istersen Sen › Eğitim bölümünde kalır.
+t-417db0fb = Eğitimi gerçekten öneririm: bu telefonu PC'ye bağlar ve ilk müziği getirir. Daha sonra yapmak istersen Sen › Eğitim bölümünde kalır.
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile, cihazdaki dosyaları özgün kalitesinde, reklamsız ve internetsiz çalar. Müzik klasörünü okumasına izin verin.
 t-874d80ea = Audiophile, cihazdaki dosyaları özgün kalitesinde, reklamsız ve internetsiz çalar. Müzik klasörünü okumasına izin verin.
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: Koleksiyonunuzu getirmek, albüm istemek ve birini diğerinden yönetmek için QR ile eşleştirin. Sonra da yapabilirsiniz: Siz › PC.
-t-e4344b75 = Koleksiyonunuzu getirmek, albüm istemek ve birini diğerinden yönetmek için QR ile eşleştirin. Sonra da yapabilirsiniz: Siz › PC.
 
 # pt: Permitir acesso
 # tr: Erişime izin ver
@@ -1836,6 +1836,142 @@ t-cb6c309d = Audiophile, boş zamanında tek bir kişi tarafından yapılıyor. 
 # tr: Telefonundan yalnızca bu çıkar, başka hiçbir şey değil. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
 t-b7c4b3a0 = Telefonundan yalnızca bu çıkar, başka hiçbir şey değil. Yalnızca geliştiricinin okuduğu özel bir kutuya gider. < > arasındaki kodlar ad, dosya ve adres yerine geçer.
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: Müzik dosya olarak gelir ve internet olmadan çalar.
+t-3c455485 = Müzik dosya olarak gelir ve internet olmadan çalar.
+
+# pt: A música do PC já está neste celular.
+# tr: PC'deki müzik zaten bu telefonda.
+t-94f87201 = PC'deki müzik zaten bu telefonda.
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: Büyük müzik doğrudan bağlantıyı bekler. PC ile aynı Wi-Fi'da olduğunda hemen gelir.
+t-524c7723 = Büyük müzik doğrudan bağlantıyı bekler. PC ile aynı Wi-Fi'da olduğunda hemen gelir.
+
+# pt: A última tentativa parou: {motivo}
+# tr: Son deneme durdu: {motivo}
+t-5dee8065 = Son deneme durdu: { $motivo }
+
+# pt: Abrir o PC
+# tr: PC'yi aç
+t-38bfb2c3 = PC'yi aç
+
+# pt: Chamando o PC…
+# tr: PC'ye bağlanılıyor…
+t-7aa4443c = PC'ye bağlanılıyor…
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: Test etmek için telefonun Wi-Fi'sini bir dakika kapat.
+t-957f9137 = Test etmek için telefonun Wi-Fi'sini bir dakika kapat.
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: Eşleştirmeden buradaki müziğin çalmasına kadar. Uygulama neyin işe yaradığını kendisi işaretler.
+t-4a26d2ba = Eşleştirmeden buradaki müziğin çalmasına kadar. Uygulama neyin işe yaradığını kendisi işaretler.
+
+# pt: Escolher o que vem
+# tr: Neyin geleceğini seç
+t-ee8f303c = Neyin geleceğini seç
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: Bu telefon yalnızca seçtiklerini alır.
+t-8863374c = Bu telefon yalnızca seçtiklerini alır.
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: Bu telefonun PC'de hâlâ izin verilmesi gerekiyor: orada Cihazlar'ı aç.
+t-66eff14a = Bu telefonun PC'de hâlâ izin verilmesi gerekiyor: orada Cihazlar'ı aç.
+
+# pt: Ler o QR do PC
+# tr: PC'nin QR'ını tara
+t-0cce3bfe = PC'nin QR'ını tara
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: PC'de Cihazlar'ı aç. Sonra oradaki kodu buradan tara.
+t-483b3936 = PC'de Cihazlar'ı aç. Sonra oradaki kodu buradan tara.
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: Başlamıyor mu? PC'nin açık olduğunu ve Audiophile'ın çalıştığını, ikisinin de aynı Wi-Fi'da olduğunu kontrol et.
+t-6f24c95a = Başlamıyor mu? PC'nin açık olduğunu ve Audiophile'ın çalıştığını, ikisinin de aynı Wi-Fi'da olduğunu kontrol et.
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: PC'nin gönderilecek hazır müziği yok. Orada bir şey indir ve tekrar dene.
+t-2022dd39 = PC'nin gönderilecek hazır müziği yok. Orada bir şey indir ve tekrar dene.
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: PC mobil veriyle zaten yanıt verdi.
+t-6f5c28c0 = PC mobil veriyle zaten yanıt verdi.
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: PC bu ağda yanıt vermedi. Açık ve Audiophile'ın çalışır olduğunu kontrol et, biraz sonra tekrar dene.
+t-3268b057 = PC bu ağda yanıt vermedi. Açık ve Audiophile'ın çalışır olduğunu kontrol et, biraz sonra tekrar dene.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: PC bu telefonun erişimini kaldırdı. PC'yi unutup yeniden eşleştirin.
+t-1f74c3f0 = PC bu telefonun erişimini kaldırdı. PC'yi unutup yeniden eşleştirin.
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: Telefonda zaten olan müzik her yerde çalar. Bu test, evin dışında müzik istemek ve almak içindir.
+t-7f658399 = Telefonda zaten olan müzik her yerde çalar. Bu test, evin dışında müzik istemek ve almak içindir.
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: Eğitim bu telefonu PC'ne bağlar ve ilk müziği getirir. Sonrasında Sen › Eğitim bölümünde kalır.
+t-f8033c0c = Eğitim bu telefonu PC'ne bağlar ve ilk müziği getirir. Sonrasında Sen › Eğitim bölümünde kalır.
+
+# pt: Outros jeitos de parear
+# tr: Eşleştirmenin diğer yolları
+t-580c8f81 = Eşleştirmenin diğer yolları
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Pareado com {pc}.
+# tr: {pc} ile eşleştirildi.
+t-c06c71a5 = { $pc } ile eşleştirildi.
+
+# pt: Primeiro pareie com o PC.
+# tr: Önce PC ile eşleştir.
+t-88e3b70d = Önce PC ile eşleştir.
+
+# pt: Receber a primeira música
+# tr: İlk müziği al
+t-7418562b = İlk müziği al
+
+# pt: Se quiser
+# tr: İstersen
+t-5f2f739e = İstersen
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: Telefonun zaten PC'den müzik alıyor. İstediğin zaman herhangi bir adımı tekrar görebilirsin.
+t-a7e32aa3 = Telefonun zaten PC'den müzik alıyor. İstediğin zaman herhangi bir adımı tekrar görebilirsin.
+
+# pt: Sincronizar agora
+# tr: Şimdi eşitle
+t-6f06ac6d = Şimdi eşitle
+
+# pt: Testar agora
+# tr: Şimdi dene
+t-354c3a36 = Şimdi dene
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: Şimdi eşitle'ye dokun ve ilk seferde uygulamayı açık bırak.
+t-c2534085 = Şimdi eşitle'ye dokun ve ilk seferde uygulamayı açık bırak.
+
+# pt: Usar fora de casa
+# tr: Evin dışında kullan
+t-daef7eb1 = Evin dışında kullan
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: Sen seçene kadar her şey gelir. Yalnızca bazı sanatçıları, albümleri ya da çalma listelerini alıp yer kazanabilirsin.
+t-2b19231b = Sen seçene kadar her şey gelir. Yalnızca bazı sanatçıları, albümleri ya da çalma listelerini alıp yer kazanabilirsin.
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: Mobil verideysin. Test neredeyse hiç veri harcamaz.
+t-ca55f168 = Mobil verideysin. Test neredeyse hiç veri harcamaz.
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: Müziği arayıp indiren PC'dir. Telefon ondan ister ve bir kopya alır.
+t-c9bb9f60 = Müziği arayıp indiren PC'dir. Telefon ondan ister ve bir kopya alır.
+
 # pt:  · direto
 # tr:  · doğrudan
 t-d38f89fb = {""} · doğrudan
@@ -1888,10 +2024,6 @@ t-bc2e474a = PC'nin ağı bekleniyor ("Şimdi eşitle" relay üzerinden gönderi
 # tr: Bu PC'yi unut
 t-ec65ea08 = Bu PC'yi unut
 
-# pt: Ler o QR do PC
-# tr: PC'nin QR'ını tara
-t-0cce3bfe = PC'nin QR'ını tara
-
 # pt: Ligue o celular ao seu PC
 # tr: Telefonunuzu PC'nize bağlayın
 t-ef5dd88e = Telefonunuzu PC'nize bağlayın
@@ -1924,10 +2056,6 @@ t-75d21cec = Alınamadı: { $motivo }
 # tr: PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
 t-2db648dd = PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: PC bu telefonun erişimini kaldırdı. PC'yi unutup yeniden eşleştirin.
-t-1f74c3f0 = PC bu telefonun erişimini kaldırdı. PC'yi unutup yeniden eşleştirin.
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
 t-40d983ac = Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
@@ -1939,10 +2067,6 @@ t-8065b58b = Seçtiğin kendiliğinden gelir
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
 t-b817045a = Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
-
-# pt: PC
-# tr: PC
-t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Eşleştiriliyor…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = Alınıyor
 # pt: Receber a música do PC
 # tr: Müziği PC'den al
 t-9e9dbcea = Müziği PC'den al
-
-# pt: Sincronizar agora
-# tr: Şimdi eşitle
-t-6f06ac6d = Şimdi eşitle
 
 # pt: Subir o volume do PC
 # tr: PC sesini yükselt
@@ -2188,10 +2308,6 @@ t-63f97ba4 = { $f } / { $esp } parça
 # tr:  · sırada {n}
 t-1a8b0741 = {""} · sırada { $n }
 
-# pt: Abrir o PC
-# tr: PC'yi aç
-t-38bfb2c3 = PC'yi aç
-
 # pt: Amigos no Soulseek
 # tr: Soulseek'te arkadaşlar
 t-b8035fc3 = Soulseek'te arkadaşlar
@@ -2243,6 +2359,10 @@ t-470f1941 = Güne göre dinledikleriniz
 # pt: Ontem
 # tr: Dün
 t-0bf5e492 = Dün
+
+# pt: Parear, receber música e usar fora de casa
+# tr: Eşleştir, müzik al ve evin dışında kullan
+t-1a3638a9 = Eşleştir, müzik al ve evin dışında kullan
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: İstekler, eşitleme ve PC denetimi
@@ -3924,6 +4044,10 @@ t-02a263b4 = Sıradaki olarak çal
 # tr: Spotify'dan içe aktar
 t-5b24e19a = Spotify'dan içe aktar
 
+# pt: Tutorial
+# tr: Eğitim
+t-862a694f = Eğitim
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Vikipedi ve Wikimedia Commons
 t-25b0411e = Vikipedi ve Wikimedia Commons
@@ -4916,6 +5040,366 @@ t-b4c0421e = ŞUNDAN ÇALIYOR
 # tr: "{nome}" içindeki {n} {a0} sıradan çıkarıldı
 t-60b6190f = "{ $nome }" içindeki { $n } { $a0 } sıradan çıkarıldı
 
+# pt: "Começar rádio", no menu da música
+# tr: Bir şarkının menüsündeki "Radyo başlat"
+t-4d45fa77 = Bir şarkının menüsündeki "Radyo başlat"
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: Bir şarkının menüsündeki "Radyo başlat", koleksiyonundaki benzer şarkılardan bir sıra oluşturur.
+t-dfc0ad41 = Bir şarkının menüsündeki "Radyo başlat", koleksiyonundaki benzer şarkılardan bir sıra oluşturur.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: Bir sanatçının menüsündeki "Diskografiyi tamamla", eksik albümleri gösterir ve istediklerini talep eder.
+t-855da0be = Bir sanatçının menüsündeki "Diskografiyi tamamla", eksik albümleri gösterir ve istediklerini talep eder.
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: Hesap girdi, ama test aramasına kimse yanıt vermedi. Neyin engel olabileceğine bak.
+t-5a5f65a9 = Hesap girdi, ama test aramasına kimse yanıt vermedi. Neyin engel olabileceğine bak.
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: Hesap girdi. Şimdi ağın aramalara yanıt verip vermediğine bakmak gerekiyor.
+t-9b73f133 = Hesap girdi. Şimdi ağın aramalara yanıt verip vermediğine bakmak gerekiyor.
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: Hesap kaydedildi. Şimdi bağlanıp ağın yanıt verip vermediğine bakmak gerekiyor.
+t-d5f93e74 = Hesap kaydedildi. Şimdi bağlanıp ağın yanıt verip vermediğine bakmak gerekiyor.
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: Seçilen klasörde başkalarının görebileceği hiçbir dosya yok. Başka bir klasör seç ya da yeniden tara.
+t-20d22c9d = Seçilen klasörde başkalarının görebileceği hiçbir dosya yok. Başka bir klasör seç ya da yeniden tara.
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: Klasör seçildi. Uygulamanın dosyalarını okuması gerekiyor.
+t-05cfb0bc = Klasör seçildi. Uygulamanın dosyalarını okuması gerekiyor.
+
+# pt: A rede respondeu às suas buscas.
+# tr: Ağ aramalarına yanıt verdi.
+t-5d84ee08 = Ağ aramalarına yanıt verdi.
+
+# pt: Ainda não existe aqui
+# tr: Burada henüz yok
+t-23937027 = Burada henüz yok
+
+# pt: Amei, na sua biblioteca
+# tr: Beğendim, kitaplığında
+t-5f646ea1 = Beğendim, kitaplığında
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: İndiriliyor. Kişi meşgulse, onun sırasında bekler.
+t-cf14c961 = İndiriliyor. Kişi meşgulse, onun sırasında bekler.
+
+# pt: Buscar outra
+# tr: Başka ara
+t-336b51d0 = Başka ara
+
+# pt: Buscar uma música
+# tr: Bir şarkı ara
+t-f482b982 = Bir şarkı ara
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Ulaştı. İşlem hattı düzenliyor.
+t-b0c561df = Ulaştı. İşlem hattı düzenliyor.
+
+# pt: Como achar música nova
+# tr: Yeni müzik nasıl bulunur
+t-e6abdfa4 = Yeni müzik nasıl bulunur
+
+# pt: Como escolher um resultado
+# tr: Bir sonuç nasıl seçilir
+t-5989d3eb = Bir sonuç nasıl seçilir
+
+# pt: Como o Audiophile funciona
+# tr: Audiophile nasıl çalışır
+t-b24fbfe3 = Audiophile nasıl çalışır
+
+# pt: Configurações › Reprodução
+# tr: Ayarlar › Oynatma
+t-8dc9156f = Ayarlar › Oynatma
+
+# pt: Corrigir a conta
+# tr: Hesabı düzelt
+t-b1a913a0 = Hesabı düzelt
+
+# pt: Criar ou entrar
+# tr: Oluştur veya giriş yap
+t-90f95bae = Oluştur veya giriş yap
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: İndirmeden sonra kendi kendine çalışır: dosyanın eksiksiz olup olmadığını denetler, bilgileri ve kapağı tamamlar ve doğru klasöre kaydeder.
+t-fd4f35ca = İndirmeden sonra kendi kendine çalışır: dosyanın eksiksiz olup olmadığını denetler, bilgileri ve kapağı tamamlar ve doğru klasöre kaydeder.
+
+# pt: Descobertas
+# tr: Keşifler
+t-f63d7c1a = Keşifler
+
+# pt: Descobrir, só com o que você já tem
+# tr: Keşfet, yalnızca sahip olduklarınla
+t-50246bf9 = Keşfet, yalnızca sahip olduklarınla
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: Spotify'dan buraya: her şey nerede
+t-eb651ff1 = Spotify'dan buraya: her şey nerede
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: Boş yeri olanları tercih et: hemen başlar. Diğerleri sıraya girer.
+t-302a7aa8 = Boş yeri olanları tercih et: hemen başlar. Diğerleri sıraya girer.
+
+# pt: Entrando na rede…
+# tr: Ağa bağlanılıyor…
+t-bfeeed51 = Ağa bağlanılıyor…
+
+# pt: Equalizador
+# tr: Ekolayzır
+t-cfd3613c = Ekolayzır
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: Bir müzik klasörü seç. Diğerleri yalnızca içindekileri görür.
+t-92e363fb = Bir müzik klasörü seç. Diğerleri yalnızca içindekileri görür.
+
+# pt: Escolher outra
+# tr: Başka birini seç
+t-796759a5 = Başka birini seç
+
+# pt: Escolher uma pasta
+# tr: Klasör seç
+t-32d290e2 = Klasör seç
+
+# pt: Estatísticas, no app do celular
+# tr: Telefon uygulamasındaki istatistikler
+t-3cee6464 = Telefon uygulamasındaki istatistikler
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC tüm sesi korur ve daha çok yer kaplar. 320 MP3 zaten çok iyi duyulur ve daha hızlı iner.
+t-d830bd91 = FLAC tüm sesi korur ve daha çok yer kaplar. 320 MP3 zaten çok iyi duyulur ve daha hızlı iner.
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: Audiophile'ı telefona kur, Eşleştir'e dokun ve buranın gösterdiği koda tut.
+t-1a304887 = Audiophile'ı telefona kur, Eşleştir'e dokun ve buranın gösterdiği koda tut.
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: Zaten koleksiyonunda. Dinle: adım şarkının ortasında işaretlenir.
+t-ce95f941 = Zaten koleksiyonunda. Dinle: adım şarkının ortasında işaretlenir.
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Paylaşılan klasörler okunuyor…
+t-b031d77b = Paylaşılan klasörler okunuyor…
+
+# pt: Ler de novo
+# tr: Yeniden oku
+t-2e9317c5 = Yeniden oku
+
+# pt: Letra e fila
+# tr: Şarkı sözü ve sıra
+t-32b0f706 = Şarkı sözü ve sıra
+
+# pt: Ligar a Esteira
+# tr: İşlem hattını etkinleştir
+t-da75ad7c = İşlem hattını etkinleştir
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: Telefona gönderiliyor: {vao} şarkıdan {la} tanesi.
+t-3ef37cb5 = Telefona gönderiliyor: { $vao } şarkıdan { $la } tanesi.
+
+# pt: Modo offline
+# tr: Çevrimdışı mod
+t-abfd344b = Çevrimdışı mod
+
+# pt: Músicas curtidas
+# tr: Beğenilen şarkılar
+t-87d6fec9 = Beğenilen şarkılar
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: Spotify'da müzik onların sunucularında durur. Burada senindir: bilgisayarındaki dosyalar.
+t-fcd2c529 = Spotify'da müzik onların sunucularında durur. Burada senindir: bilgisayarındaki dosyalar.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: Sonunda telefona giden kopyayı hazırlar. Sana ihtiyacı olursa, istek "Sizi bekliyor" altında görünür.
+t-b6925e21 = Sonunda telefona giden kopyayı hazırlar. Sana ihtiyacı olursa, istek "Sizi bekliyor" altında görünür.
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısmını dene. İstek listesi'te uygulama aramayı ara sıra senin için tekrarlar.
+t-ddb02b96 = Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısmını dene. İstek listesi'te uygulama aramayı ara sıra senin için tekrarlar.
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: Gerek yok: müzik zaten senin dosyan
+t-254583f4 = Gerek yok: müzik zaten senin dosyan
+
+# pt: Não uso o Spotify
+# tr: Spotify kullanmıyorum
+t-340d1b3e = Spotify kullanmıyorum
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: Keşfet, sahip olduğun ama neredeyse hiç dinlemediğin müziklerden parçalar çalar.
+t-a2d0e721 = Keşfet, sahip olduğun ama neredeyse hiç dinlemediğin müziklerden parçalar çalar.
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: PC arar, indirir, düzenler ve çalar. Telefon PC'den seçtiklerinin bir kopyasını alır ve internet olmadan çalar.
+t-913e4a01 = PC arar, indirir, düzenler ve çalar. Telefon PC'den seçtiklerinin bir kopyasını alır ve internet olmadan çalar.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek girişi reddetti: {m}
+t-63bb9cac = Soulseek girişi reddetti: { $m }
+
+# pt: O celular controla o que toca no PC
+# tr: Telefon PC'de neyin çaldığını yönetir
+t-c4207f0d = Telefon PC'de neyin çaldığını yönetir
+
+# pt: O celular fora de casa
+# tr: Evin dışındaki telefon
+t-fba5769f = Evin dışındaki telefon
+
+# pt: O celular já terminou uma sincronização.
+# tr: Telefon bir eşitlemeyi tamamladı.
+t-5cb4ba1f = Telefon bir eşitlemeyi tamamladı.
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: Telefon doğrudan PC ile konuşmaya çalışır. Ağ buna izin vermediğinde daha yavaş bir yol kullanır ve büyük müzik doğrudan bağlantıyı bekler.
+t-75da4e11 = Telefon doğrudan PC ile konuşmaya çalışır. Ağ buna izin vermediğinde daha yavaş bir yol kullanır ve büyük müzik doğrudan bağlantıyı bekler.
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: Hesap adın herkese açık ve başkaları yalnızca paylaştığın klasörleri görür.
+t-876219cb = Hesap adın herkese açık ve başkaları yalnızca paylaştığın klasörleri görür.
+
+# pt: O que a Esteira faz
+# tr: İşlem hattı ne yapar
+t-ec81ed7a = İşlem hattı ne yapar
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: Telefona zaten giden şey internet olmadan her yerde çalar.
+t-777a71f8 = Telefona zaten giden şey internet olmadan her yerde çalar.
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: Spotify'dan getirdiklerin zaten burada.
+t-9f543fd6 = Spotify'dan getirdiklerin zaten burada.
+
+# pt: O que é o Soulseek
+# tr: Soulseek nedir
+t-b1149a2f = Soulseek nedir
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
+t-ff18263a = Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
+
+# pt: Os botões na barra de baixo
+# tr: Alt çubuktaki düğmeler
+t-e7fffd3f = Alt çubuktaki düğmeler
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: Evin dışında müzik istemek ya da almak için PC'nin açık ve Audiophile'ın çalışır olması gerekir.
+t-59c589d8 = Evin dışında müzik istemek ya da almak için PC'nin açık ve Audiophile'ın çalışır olması gerekir.
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: Eşleştirildi. Şimdi telefonda Şimdi eşitle'ye dokun.
+t-84c4905a = Eşleştirildi. Şimdi telefonda Şimdi eşitle'ye dokun.
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: Eşleştirildi. Henüz gönderilecek hazır müzik yok: telefon işlem hattından çıkanı alır.
+t-f3fde1f6 = Eşleştirildi. Henüz gönderilecek hazır müzik yok: telefon işlem hattından çıkanı alır.
+
+# pt: Parear o celular
+# tr: Telefonu eşleştir
+t-562ffa57 = Telefonu eşleştir
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Ağa soruluyor: 30 saniyeye kadar sürebilir.
+t-ec4aa2f1 = Ağa soruluyor: 30 saniyeye kadar sürebilir.
+
+# pt: Playlists, na barra lateral
+# tr: Çalma listeleri, kenar çubuğunda
+t-1c670dc6 = Çalma listeleri, kenar çubuğunda
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Bu yüzden aynı arama günden güne değişir ve bir indirme sırasını bekleyebilir ya da kişi bilgisayarını kapatırsa durabilir.
+t-c2bc0e3d = Bu yüzden aynı arama günden güne değişir ve bir indirme sırasını bekleyebilir ya da kişi bilgisayarını kapatırsa durabilir.
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
+t-1c8d741f = Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: Sevdiğin bir şarkı ara ve sonuçlardan birini indir.
+t-9be7b6b7 = Sevdiğin bir şarkı ara ve sonuçlardan birini indir.
+
+# pt: Retrospectiva
+# tr: Wrapped
+t-02f9a196 = Wrapped
+
+# pt: Rádio da música
+# tr: Şarkı radyosu
+t-a7a642a0 = Şarkı radyosu
+
+# pt: Seguir artistas
+# tr: Sanatçıları takip et
+t-9ff8fa1d = Sanatçıları takip et
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: Aramayı test et
+t-c5070567 = Aramayı test et
+
+# pt: Tocar agora
+# tr: Şimdi çal
+t-b70ab696 = Şimdi çal
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: Bir cihaz katılmak istiyor. Adı kontrol et ve izin ver.
+t-371b0bf5 = Bir cihaz katılmak istiyor. Adı kontrol et ve izin ver.
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: Boş bir ad ve bir şifre yeterli. E-posta ya da kayıt formu istemez.
+t-ccdd41fe = Boş bir ad ve bir şifre yeterli. E-posta ya da kayıt formu istemez.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: Bir istek durdu ve sana ihtiyacı var: nedenini işlem hattında gör.
+t-70106ac6 = Bir istek durdu ve sana ihtiyacı var: nedenini işlem hattında gör.
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: Bir site listelerini içeren bir dosya oluşturur ve uygulama onu Downloads klasöründe kendisi bulur.
+t-d7a55e28 = Bir site listelerini içeren bir dosya oluşturur ve uygulama onu Downloads klasöründe kendisi bulur.
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: Uygulamanın indirdiği bir şarkı zaten çaldı.
+t-d3ac08c1 = Uygulamanın indirdiği bir şarkı zaten çaldı.
+
+# pt: Ver as pastas
+# tr: Klasörleri gör
+t-c5e8a3ba = Klasörleri gör
+
+# pt: Ver na Esteira
+# tr: İşlem hattında gör
+t-62b50240 = İşlem hattında gör
+
+# pt: Ver o que atrapalha
+# tr: Neyin engel olduğunu gör
+t-bd9292c8 = Neyin engel olduğunu gör
+
+# pt: Ver o que veio
+# tr: Neyin geldiğini gör
+t-fb52a7d3 = Neyin geldiğini gör
+
+# pt: Ver os aparelhos
+# tr: Cihazları gör
+t-21418bb7 = Cihazları gör
+
+# pt: Você compartilha {a0}.
+# tr: {a0} paylaşıyorsun.
+t-8be4fdc3 = { $a0 } paylaşıyorsun.
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: Kullanmadığını söyledin. Fikrin değişirse buraya dönmen yeterli.
+t-6eb45c78 = Kullanmadığını söyledin. Fikrin değişirse buraya dönmen yeterli.
+
+# pt: Você já compartilha músicas.
+# tr: Zaten müzik paylaşıyorsun.
+t-d8c6ac85 = Zaten müzik paylaşıyorsun.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: İnsanların kendi koleksiyonlarını takas ettiği bir ağ. Merkezi bir katalog yok: her sonuç birinin bilgisayarındaki bir dosya.
+t-14d92885 = İnsanların kendi koleksiyonlarını takas ettiği bir ağ. Merkezi bir katalog yok: her sonuç birinin bilgisayarındaki bir dosya.
+
 # pt: Esconder do Início
 # tr: Ana sayfadan gizle
 t-4c56ab2b = Ana sayfadan gizle
@@ -5797,10 +6281,6 @@ t-350315b8 = Audiophile'a hoş geldiniz
 # tr: Başla
 t-4fbc898c = Başla
 
-# pt: Começar a ouvir
-# tr: Dinlemeye başla
-t-a18b779a = Dinlemeye başla
-
 # pt: Continuar
 # tr: Devam
 t-b9c116de = Devam
@@ -5849,10 +6329,6 @@ t-b2226d04 = THEME
 # tr: Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 t-dd0422d1 = Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: Beğendiğin şarkıları ve çalma listelerini getir. Bunu daha sonra Ana sayfa'dan da yapabilirsin.
-t-bd9cc171 = Beğendiğin şarkıları ve çalma listelerini getir. Bunu daha sonra Ana sayfa'dan da yapabilirsin.
-
 # pt: Um pedido
 # tr: Bir istek
 t-58ed8214 = Bir istek
@@ -5860,10 +6336,6 @@ t-58ed8214 = Bir istek
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Koleksiyonunuz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir ve hiçbir şey müzikle dikkat çekmek için yarışmaz. İki hızlı adım.
 t-156c40e0 = Koleksiyonunuz için bir oynatıcı: ses dosyadaki haliyle çıkar, rengi kapaklar verir ve hiçbir şey müzikle dikkat çekmek için yarışmaz. İki hızlı adım.
-
-# pt: Vem do Spotify?
-# tr: Spotify'dan mı geliyorsun?
-t-0c1955d7 = Spotify'dan mı geliyorsun?
 
 # pt: pula as boas-vindas
 # tr: karşılamayı atlar
@@ -6804,10 +7276,6 @@ t-02b501eb = İşlem hattı çalışırken Windows uykuya geçmez
 # pt: Entre as faixas
 # tr: Parçalar arasında
 t-403a53cb = Parçalar arasında
-
-# pt: Equalizador
-# tr: Ekolayzır
-t-cfd3613c = Ekolayzır
 
 # pt: Erros
 # tr: Hatalar
@@ -8349,6 +8817,162 @@ t-8b4ef3be = Bilgisayarından yalnızca bu, başka bir şey değil, çıkar. Yal
 # tr: Bu bir ayrıntı
 t-f2edd7de = Bu bir ayrıntı
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: Ağ yalnızca insanlar paylaştığı için var ve birçok kişi yalnızca paylaşan kişilere indirme izni veriyor.
+t-66b92f86 = Ağ yalnızca insanlar paylaştığı için var ve birçok kişi yalnızca paylaşan kişilere indirme izni veriyor.
+
+# pt: Abrir o tutorial
+# tr: Eğitimi aç
+t-63002950 = Eğitimi aç
+
+# pt: Arrumar
+# tr: Düzenle
+t-9c3f5cfd = Düzenle
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: Böylece sıfırdan değil, beğendiğin şarkılar ve çalma listelerinle başlarsın.
+t-14593091 = Böylece sıfırdan değil, beğendiğin şarkılar ve çalma listelerinle başlarsın.
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: Gerçek ekranlarda yapılan beş adım. Uygulama neyin işe yaradığını kendisi işaretler.
+t-a5b25764 = Gerçek ekranlarda yapılan beş adım. Uygulama neyin işe yaradığını kendisi işaretler.
+
+# pt: Começar o tutorial
+# tr: Eğitimi başlat
+t-f491ea95 = Eğitimi başlat
+
+# pt: Compartilhar uma pasta
+# tr: Klasör paylaş
+t-ae8e47e7 = Klasör paylaş
+
+# pt: Contar
+# tr: Geri bildirim
+t-f5d5f602 = Geri bildirim
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: Sonrasında üst menüde, Yardım'ın altında kalır.
+t-7de973fa = Sonrasında üst menüde, Yardım'ın altında kalır.
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: Daha sonra Wi-Fi'dan çıkmayı ve telefondan eşitlemeyi dene. Sonuç uygulamanın eğitiminde orada görünür.
+t-793a5d62 = Daha sonra Wi-Fi'dan çıkmayı ve telefondan eşitlemeyi dene. Sonuç uygulamanın eğitiminde orada görünür.
+
+# pt: Dúvidas rápidas
+# tr: Hızlı sorular
+t-61536cb8 = Hızlı sorular
+
+# pt: Entendi
+# tr: Anladım
+t-e077616a = Anladım
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: Nasıl çalıştığını görmek için istekten çalmaya kadar tüm yolu bir kez takip et.
+t-e98bd049 = Nasıl çalıştığını görmek için istekten çalmaya kadar tüm yolu bir kez takip et.
+
+# pt: Feito
+# tr: Tamam
+t-904f0a12 = Tamam
+
+# pt: Levar para o celular
+# tr: Telefona taşı
+t-878ce430 = Telefona taşı
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: Telefonda, "PC'den aldıklarım" altında, neyin geleceğini seçersin: hepsi ya da yalnızca bazı sanatçılar ve çalma listeleri.
+t-53eacf6a = Telefonda, "PC'den aldıklarım" altında, neyin geleceğini seçersin: hepsi ya da yalnızca bazı sanatçılar ve çalma listeleri.
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
+t-f70f89b0 = Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: Takıldın mı? Kişi bilgisayarını kapatmış olabilir. Boş yeri olan başka bir sonucu dene.
+t-f8614a86 = Takıldın mı? Kişi bilgisayarını kapatmış olabilir. Boş yeri olan başka bir sonucu dene.
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: Dosya görünmedi mi? Spotify ekranının üstüne sürükle.
+t-09d90ccc = Dosya görünmedi mi? Spotify ekranının üstüne sürükle.
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: Telefon müziğini alır ve internet olmadan çalar.
+t-862ac8c3 = Telefon müziğini alır ve internet olmadan çalar.
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: Eğitim seni ilk aramadan telefondaki müziğe kadar götürür.
+t-a5af99fc = Eğitim seni ilk aramadan telefondaki müziğe kadar götürür.
+
+# pt: Passo {a} de {b}
+# tr: {a} / {b}. adım
+t-ac29b8ed = { $a } / { $b }. adım
+
+# pt: Pedir
+# tr: İste
+t-619b6f35 = İste
+
+# pt: Precisa de atenção
+# tr: Dikkat gerektiriyor
+t-00d400fa = Dikkat gerektiriyor
+
+# pt: Primeiro download
+# tr: İlk indirme
+t-21e4669c = İlk indirme
+
+# pt: Próximo passo
+# tr: Sonraki adım
+t-69dc2764 = Sonraki adım
+
+# pt: Pulado
+# tr: Atlandı
+t-f7e1d734 = Atlandı
+
+# pt: Quer uma mão para começar?
+# tr: Başlamak için yardım ister misin?
+t-79879d6f = Başlamak için yardım ister misin?
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: Eğitimi gerçekten öneririm: ilk aramadan telefondaki müziğe kadar gerçek ekranlarda beş adım. Daha sonra yapmak istersen üst menüde, Yardım'ın altında.
+t-7ccaaf3c = Eğitimi gerçekten öneririm: ilk aramadan telefondaki müziğe kadar gerçek ekranlarda beş adım. Daha sonra yapmak istersen üst menüde, Yardım'ın altında.
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: Bir adımda mı takıldın? Nerede olduğunu söyle: sonrakiler için düzeltmeye yardımcı olur.
+t-0ddb4146 = Bir adımda mı takıldın? Nerede olduğunu söyle: sonrakiler için düzeltmeye yardımcı olur.
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: Giren bir hesap her zaman çalışmaz. Bu yüzden adım yalnızca biri aramaya yanıt verdiğinde işaretlenir.
+t-159d0e29 = Giren bir hesap her zaman çalışmaz. Bu yüzden adım yalnızca biri aramaya yanıt verdiğinde işaretlenir.
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: Büyük bir klasörün ilk okunması birkaç dakika sürer. Uygulamayı kullanmaya devam edebilirsin.
+t-390e2582 = Büyük bir klasörün ilk okunması birkaç dakika sürer. Uygulamayı kullanmaya devam edebilirsin.
+
+# pt: Vamos fazer juntos?
+# tr: Birlikte yapalım mı?
+t-7264b6e1 = Birlikte yapalım mı?
+
+# pt: Ver o tutorial
+# tr: Eğitimi gör
+t-b59cca73 = Eğitimi gör
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: Beş adımın hepsini tamamladın. İstediğin zaman herhangi birini tekrar görebilirsin.
+t-08e26c73 = Beş adımın hepsini tamamladın. İstediğin zaman herhangi birini tekrar görebilirsin.
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: Eğitimin {b} adımından {a} tanesini tamamladın.
+t-40918825 = Eğitimin { $b } adımından { $a } tanesini tamamladın.
+
+# pt: Voltar ao tutorial
+# tr: Eğitime dön
+t-2ebde0fb = Eğitime dön
+
+# pt: {a} de {b}
+# tr: {a} / {b}
+t-c040b39f = { $a } / { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: Soulseek ağı, uygulamanın müziği bulup indirdiği yoldur.
+t-6669962a = Soulseek ağı, uygulamanın müziği bulup indirdiği yoldur.
+
 # pt: Adicionar da biblioteca
 # tr: Kitaplıktan ekle
 t-c7515538 = Kitaplıktan ekle
@@ -8801,10 +9425,6 @@ t-fae3fd8a = Kuralları düzenle
 # tr: Kuralları düzenle…
 t-2b2e618a = Kuralları düzenle…
 
-# pt: Entendi
-# tr: Anladım
-t-e077616a = Anladım
-
 # pt: Escolha uma playlist à esquerda.
 # tr: Soldan bir çalma listesi seçin.
 t-de603032 = Soldan bir çalma listesi seçin.
@@ -8920,10 +9540,6 @@ t-fa45ff46 = Yolculuk için
 # pt: Pedido
 # tr: İstendi
 t-017a30b4 = İstendi
-
-# pt: Pedir
-# tr: İste
-t-619b6f35 = İste
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: İste, işlem hattına gönderir: o arar, indirir ve telefona kadar götürür.
@@ -9401,10 +10017,6 @@ t-902552be = İçeren ve İçermeyen: sözcükler veya düzenli ifade. Sayılar:
 # tr: {a1} içinde {a0} paylaşılıyor
 t-c679416f = { $a1 } içinde { $a0 } paylaşılıyor
 
-# pt: Compartilhar uma pasta
-# tr: Klasör paylaş
-t-ae8e47e7 = Klasör paylaş
-
 # pt: Compartilhar é o combinado
 # tr: Paylaşmak işin kuralı
 t-b7a21af6 = Paylaşmak işin kuralı
@@ -9581,17 +10193,9 @@ t-7231e56f = Zaten indirildi
 # tr: Zaten hesabım var
 t-bbc5aec0 = Zaten hesabım var
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Paylaşılan klasörler okunuyor…
-t-b031d77b = Paylaşılan klasörler okunuyor…
-
 # pt: Lendo as pastas…
 # tr: Klasörler okunuyor…
 t-8ad66f5f = Klasörler okunuyor…
-
-# pt: Ler de novo
-# tr: Yeniden oku
-t-2e9317c5 = Yeniden oku
 
 # pt: Limite total
 # tr: Toplam sınır
@@ -9745,10 +10349,6 @@ t-d89ef59b = Profil isteniyor…
 # tr: Listeyi ve profili yeniden iste
 t-2fc6573c = Listeyi ve profili yeniden iste
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Ağa soruluyor: 30 saniyeye kadar sürebilir.
-t-ec4aa2f1 = Ağa soruluyor: 30 saniyeye kadar sürebilir.
-
 # pt: Perguntando à rede…
 # tr: Ağa soruluyor…
 t-72954b01 = Ağa soruluyor…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = Başka bir dosya adı veya kullanıcı deneyin.
 # pt: Testar
 # tr: Test et
 t-282d443a = Test et
-
-# pt: Testar a busca
-# tr: Aramayı test et
-t-c5070567 = Aramayı test et
 
 # pt: Testar a porta
 # tr: Bağlantı noktasını test et
@@ -11165,10 +11761,6 @@ t-7346d141 = Spotify'dan gelenler okunuyor
 # tr: Yaklaşık {a0} gün sürer. İstediğin zaman duraklatabilirsin.
 t-620ad507 = Yaklaşık { $a0 } gün sürer. İstediğin zaman duraklatabilirsin.
 
-# pt: Ligar a Esteira
-# tr: İşlem hattını etkinleştir
-t-da75ad7c = İşlem hattını etkinleştir
-
 # pt: Marque pelo menos uma linha
 # tr: En az bir satırı işaretle
 t-3d4cdba9 = En az bir satırı işaretle
@@ -11260,10 +11852,6 @@ t-7d5754cd = Beğendiğin şarkılar, çalma listeleri ve kaydettiğin albümler
 # pt: Só as curtidas
 # tr: Yalnızca beğenilenler
 t-8946065b = Yalnızca beğenilenler
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: Beğendiğin şarkıları, çalma listelerini ve kaydettiğin albümleri birkaç dakikada getir.
-t-2fa65601 = Beğendiğin şarkıları, çalma listelerini ve kaydettiğin albümleri birkaç dakikada getir.
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Yeniden getirmek yalnızca yeni olanı ekler. Burada değiştirdiklerin kalır.
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: {a} sanatçısının eksik albümleri
 t-73b4dd29 = { $a } sanatçısının eksik albümleri
+
+# pt: Ajuda
+# tr: Yardım
+t-304ee1f6 = Yardım
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: Soulseek arkadaşları ve sohbetleri (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = Soulseek ayarları kaydedilemedi: { $e }
 # tr: Soulseek başlatılamadı: {e}
 t-45f3acd2 = Soulseek başlatılamadı: { $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek girişi reddetti: {m}
-t-63bb9cac = Soulseek girişi reddetti: { $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrum gerçek bir FLAC gibi en üste kadar çıkıyor
 t-0aebd5a9 = Spektrum gerçek bir FLAC gibi en üste kadar çıkıyor
@@ -11996,10 +12584,6 @@ t-444024d0 = Kullanıcı adı en fazla 30 harf olabilir; uçlarında boşluk olm
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Her zaman aranacaklar (ör.: miles davis kind of blue)
 t-6d21d0a7 = Her zaman aranacaklar (ör.: miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
-t-ff18263a = Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar boş dönebilir.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Sunucu {usuario} hesabını doğrulamadı: çıkış yapıp yeniden giriş yapın ya da başka bir ad seçin

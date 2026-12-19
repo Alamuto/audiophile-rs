@@ -223,8 +223,8 @@ impl Casca {
             let c = self.cartao_opiniao(v, cx);
             corpo = corpo.child(Self::entrar(c, n, p));
             n += 1;
-        } else if self.cartao_spotify() && !editando {
-            let c = self.cartao_spotify_inicio(v, cx);
+        } else if self.guia.lembrete && !editando {
+            let c = self.cartao_guia_inicio(v, cx);
             corpo = corpo.child(Self::entrar(c, n, p));
             n += 1;
         }

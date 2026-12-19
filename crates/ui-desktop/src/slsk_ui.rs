@@ -390,6 +390,8 @@ pub struct Slsk {
     pub envios: BTreeMap<IdTransf, Transferencia>,
     /// (escaneando, pastas, arquivos)
     pub compartilhado: (bool, u32, u32),
+    /// o cliente já contou os arquivos compartilhados nesta sessão
+    pub compartilhado_lido: bool,
     pub usuarios: Vec<Usuario>,
     pub usuario_sel: usize,
     pub registro: VecDeque<(Instant, String)>,
@@ -461,6 +463,7 @@ impl Slsk {
             downloads: BTreeMap::new(),
             envios: BTreeMap::new(),
             compartilhado: (false, 0, 0),
+            compartilhado_lido: false,
             usuarios: Vec::new(),
             usuario_sel: 0,
             registro: VecDeque::new(),
@@ -834,7 +837,7 @@ fn orientacao_login(m: &str) -> Option<String> {
 }
 
 /// O motivo de recusa do servidor em português.
-fn motivo_login(m: &str) -> String {
+pub fn motivo_login(m: &str) -> String {
     if let Some(o) = orientacao_login(m) {
         return o;
     }
@@ -1009,6 +1012,7 @@ impl Casca {
                     self.avisar(tr!("Busca testada: a rede do Soulseek está respondendo ✓"), false);
                 }
                 self.slsk.teste = TesteBusca::Respondeu(token);
+                self.guia_rede_respondeu();
             }
             Evento::Resultados { token, resultados, .. } => {
                 if !self.slsk.buscas.iter().any(|b| b.token == token)
@@ -1021,6 +1025,7 @@ impl Casca {
                     b.usuarios += 1;
                     b.resultados.extend(resultados);
                 }
+                self.guia_rede_respondeu();
             }
             Evento::BuscaFalhou { token, motivo } => {
                 if let Some(b) = self.slsk.buscas.iter_mut().find(|b| b.token == token) {
@@ -1036,7 +1041,11 @@ impl Casca {
                 escaneando,
                 pastas,
                 arquivos,
-            } => self.slsk.compartilhado = (escaneando, pastas, arquivos),
+            } => {
+                self.slsk.compartilhado = (escaneando, pastas, arquivos);
+                self.slsk.compartilhado_lido |= !escaneando;
+                self.guia_conferir();
+            }
             Evento::Envio(t) => {
                 if !self.slsk.envios.contains_key(&t.id) {
                     self.slsk.novos.insert(t.id, Instant::now());
@@ -1953,6 +1962,7 @@ impl Casca {
             self.tocar_som(Som::Atencao);
             return;
         }
+        let antes = self.motor.config().soulseek.usuario;
         let r = self.motor.soulseek_senha(&senha).and_then(|_| {
             self.motor.soulseek_mudar(|c| {
                 c.usuario = usuario.clone();
@@ -1963,6 +1973,7 @@ impl Casca {
             self.listas.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
             return;
         }
+        self.guia_trocou_conta(&antes, &usuario);
         self.listas.erro_dialogo = None;
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);

@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -95,6 +96,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     var personalizar by remember { mutableStateOf(false) }
     var menuSecao by remember { mutableStateOf<String?>(null) }
     val ordem = ordemInicio(p.inicioOrdem)
+    LaunchedEffect(Unit) { if (!app.audiophile.Feedback.cartao) app.audiophile.Guia.talvezLembrar() }
     // um véu do acento no topo, que acompanha a capa que toca
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to acento.copy(alpha = 0.22f), 0.35f to cores.bg))) {
         LazyColumn(Modifier.fillMaxSize(), lista, contentPadding = pad) {
@@ -111,6 +113,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             }
             if (mostrarAvisoAtualizacao()) item(key = "atualizacao") { AvisoAtualizacao() }
             if (app.audiophile.Feedback.cartao) item(key = "opiniao") { CartaoOpiniao() }
+            else if (app.audiophile.Guia.lembrete) item(key = "guia") { CartaoGuia(nav) }
             if (estado.varredura != null) item(key = "varrendo") { Varrendo() }
             if (c.vazia) {
                 item(key = "vazio") { SemMusica() }

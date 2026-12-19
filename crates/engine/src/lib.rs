@@ -10,6 +10,7 @@ pub mod diagnostico;
 pub mod escolha;
 pub mod esteira;
 pub mod fundo;
+pub mod guia;
 pub mod historia;
 pub mod instalar;
 pub mod logs;

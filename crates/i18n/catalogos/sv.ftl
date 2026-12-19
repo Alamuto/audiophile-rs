@@ -660,13 +660,13 @@ t-3af782af = Åtkomst beviljad
 # tr: Åtkomst beviljad · {n} låtar
 t-3ced99fa = Åtkomst beviljad · { $n } låtar
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: Jag rekommenderar verkligen guiden: den kopplar den här telefonen till datorn och hämtar hem den första musiken. Om du vill göra det senare finns den kvar under Du › Guide.
+t-417db0fb = Jag rekommenderar verkligen guiden: den kopplar den här telefonen till datorn och hämtar hem den första musiken. Om du vill göra det senare finns den kvar under Du › Guide.
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile spelar filerna som finns på enheten, i originalkvalitet, utan reklam och utan internet. Låt den läsa mappen Musik.
 t-874d80ea = Audiophile spelar filerna som finns på enheten, i originalkvalitet, utan reklam och utan internet. Låt den läsa mappen Musik.
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: Para ihop med QR-koden för att hämta din samling, be om album och styra den ena från den andra. Du kan göra det senare, i Du › PC.
-t-e4344b75 = Para ihop med QR-koden för att hämta din samling, be om album och styra den ena från den andra. Du kan göra det senare, i Du › PC.
 
 # pt: Permitir acesso
 # tr: Tillåt åtkomst
@@ -1836,6 +1836,142 @@ t-cb6c309d = Audiophile görs av en enda person på fritiden. Jag kan inte se va
 # tr: Bara detta, och inget mer, lämnar din telefon. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
 t-b7c4b3a0 = Bara detta, och inget mer, lämnar din telefon. Det går till en privat inkorg som bara utvecklaren läser. Koderna mellan < > står i stället för namn, filer och adresser.
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: Musiken kommer som filer och spelas upp utan internet.
+t-3c455485 = Musiken kommer som filer och spelas upp utan internet.
+
+# pt: A música do PC já está neste celular.
+# tr: Musik från datorn finns redan i den här telefonen.
+t-94f87201 = Musik från datorn finns redan i den här telefonen.
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: Stor musik väntar på en direktanslutning. På samma Wi-Fi som datorn kommer den direkt.
+t-524c7723 = Stor musik väntar på en direktanslutning. På samma Wi-Fi som datorn kommer den direkt.
+
+# pt: A última tentativa parou: {motivo}
+# tr: Det senaste försöket stannade: {motivo}
+t-5dee8065 = Det senaste försöket stannade: { $motivo }
+
+# pt: Abrir o PC
+# tr: Öppna PC:n
+t-38bfb2c3 = Öppna PC:n
+
+# pt: Chamando o PC…
+# tr: Kontaktar datorn…
+t-7aa4443c = Kontaktar datorn…
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: Stäng av telefonens Wi-Fi i en minut för att testa.
+t-957f9137 = Stäng av telefonens Wi-Fi i en minut för att testa.
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: Från parkoppling till att musiken spelas här. Appen markerar själv vad som lyckades.
+t-4a26d2ba = Från parkoppling till att musiken spelas här. Appen markerar själv vad som lyckades.
+
+# pt: Escolher o que vem
+# tr: Välj vad som kommer
+t-ee8f303c = Välj vad som kommer
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: Den här telefonen får bara det du har valt.
+t-8863374c = Den här telefonen får bara det du har valt.
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: Du måste fortfarande godkänna den här telefonen på datorn: öppna Enheter där.
+t-66eff14a = Du måste fortfarande godkänna den här telefonen på datorn: öppna Enheter där.
+
+# pt: Ler o QR do PC
+# tr: Skanna PC:ns QR-kod
+t-0cce3bfe = Skanna PC:ns QR-kod
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: På datorn, öppna Enheter. Skanna sedan koden som visas där härifrån.
+t-483b3936 = På datorn, öppna Enheter. Skanna sedan koden som visas där härifrån.
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: Startar det inte? Kontrollera att datorn är på med Audiophile öppet och att båda är på samma Wi-Fi.
+t-6f24c95a = Startar det inte? Kontrollera att datorn är på med Audiophile öppet och att båda är på samma Wi-Fi.
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: Datorn har ingen musik redo att skicka än. Ladda ner något där och försök igen.
+t-2022dd39 = Datorn har ingen musik redo att skicka än. Ladda ner något där och försök igen.
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: Datorn har redan svarat via mobildata.
+t-6f5c28c0 = Datorn har redan svarat via mobildata.
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: Datorn svarade inte på det här nätverket. Kontrollera att den är på med Audiophile öppet och försök igen om en stund.
+t-3268b057 = Datorn svarade inte på det här nätverket. Kontrollera att den är på med Audiophile öppet och försök igen om en stund.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: PC:n tog bort den här mobilens åtkomst. Glöm PC:n och para ihop igen.
+t-1f74c3f0 = PC:n tog bort den här mobilens åtkomst. Glöm PC:n och para ihop igen.
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: Det som redan finns i telefonen spelas överallt. Det här testet är till för att begära och ta emot musik när du är borta hemifrån.
+t-7f658399 = Det som redan finns i telefonen spelas överallt. Det här testet är till för att begära och ta emot musik när du är borta hemifrån.
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: Guiden kopplar den här telefonen till din dator och hämtar hem den första musiken. Efteråt finns den kvar under Du › Guide.
+t-f8033c0c = Guiden kopplar den här telefonen till din dator och hämtar hem den första musiken. Efteråt finns den kvar under Du › Guide.
+
+# pt: Outros jeitos de parear
+# tr: Andra sätt att para ihop
+t-580c8f81 = Andra sätt att para ihop
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Pareado com {pc}.
+# tr: Ihopparad med {pc}.
+t-c06c71a5 = Ihopparad med { $pc }.
+
+# pt: Primeiro pareie com o PC.
+# tr: Para ihop med datorn först.
+t-88e3b70d = Para ihop med datorn först.
+
+# pt: Receber a primeira música
+# tr: Ta emot din första musik
+t-7418562b = Ta emot din första musik
+
+# pt: Se quiser
+# tr: Om du vill
+t-5f2f739e = Om du vill
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: Din telefon får redan musik från datorn. Du kan titta på vilket steg som helst när du vill.
+t-a7e32aa3 = Din telefon får redan musik från datorn. Du kan titta på vilket steg som helst när du vill.
+
+# pt: Sincronizar agora
+# tr: Synkronisera nu
+t-6f06ac6d = Synkronisera nu
+
+# pt: Testar agora
+# tr: Testa nu
+t-354c3a36 = Testa nu
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: Tryck på Synkronisera nu och låt appen vara öppen första gången.
+t-c2534085 = Tryck på Synkronisera nu och låt appen vara öppen första gången.
+
+# pt: Usar fora de casa
+# tr: Använd utanför hemmet
+t-daef7eb1 = Använd utanför hemmet
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: Allt kommer, tills du väljer. Du kan bara få vissa artister, album eller spellistor och spara plats.
+t-2b19231b = Allt kommer, tills du väljer. Du kan bara få vissa artister, album eller spellistor och spara plats.
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: Du är på mobildata. Testet förbrukar nästan ingenting.
+t-ca55f168 = Du är på mobildata. Testet förbrukar nästan ingenting.
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: Det är datorn som söker efter och laddar ner musiken. Telefonen ber om den och får en kopia.
+t-c9bb9f60 = Det är datorn som söker efter och laddar ner musiken. Telefonen ber om den och får en kopia.
+
 # pt:  · direto
 # tr:  · direkt
 t-d38f89fb = {""} · direkt
@@ -1888,10 +2024,6 @@ t-bc2e474a = Väntar på datorns nätverk (”Synkronisera nu” skickar via rel
 # tr: Glöm den här PC:n
 t-ec65ea08 = Glöm den här PC:n
 
-# pt: Ler o QR do PC
-# tr: Skanna PC:ns QR-kod
-t-0cce3bfe = Skanna PC:ns QR-kod
-
 # pt: Ligue o celular ao seu PC
 # tr: Koppla mobilen till din PC
 t-ef5dd88e = Koppla mobilen till din PC
@@ -1924,10 +2056,6 @@ t-75d21cec = Kunde inte ta emot: { $motivo }
 # tr: PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
 t-2db648dd = PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: PC:n tog bort den här mobilens åtkomst. Glöm PC:n och para ihop igen.
-t-1f74c3f0 = PC:n tog bort den här mobilens åtkomst. Glöm PC:n och para ihop igen.
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Mobilen slutar att begära och synkronisera. Musiken som redan kommit finns kvar.
 t-40d983ac = Mobilen slutar att begära och synkronisera. Musiken som redan kommit finns kvar.
@@ -1939,10 +2067,6 @@ t-8065b58b = Det du väljer kommer av sig självt
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
 t-b817045a = Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
-
-# pt: PC
-# tr: PC
-t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Parar ihop…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = Tar emot
 # pt: Receber a música do PC
 # tr: Ta emot musik från PC:n
 t-9e9dbcea = Ta emot musik från PC:n
-
-# pt: Sincronizar agora
-# tr: Synkronisera nu
-t-6f06ac6d = Synkronisera nu
 
 # pt: Subir o volume do PC
 # tr: Höj PC:ns volym
@@ -2188,10 +2308,6 @@ t-63f97ba4 = { $f } av { $esp } låtar
 # tr:  · {n} i kö
 t-1a8b0741 = {""} · { $n } i kö
 
-# pt: Abrir o PC
-# tr: Öppna PC:n
-t-38bfb2c3 = Öppna PC:n
-
 # pt: Amigos no Soulseek
 # tr: Vänner på Soulseek
 t-b8035fc3 = Vänner på Soulseek
@@ -2243,6 +2359,10 @@ t-470f1941 = Vad du lyssnade på, per dag
 # pt: Ontem
 # tr: Igår
 t-0bf5e492 = Igår
+
+# pt: Parear, receber música e usar fora de casa
+# tr: Para ihop, ta emot musik och använd utanför hemmet
+t-1a3638a9 = Para ihop, ta emot musik och använd utanför hemmet
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Begäranden, synkronisering och styrning av PC:n
@@ -3924,6 +4044,10 @@ t-02a263b4 = Spela härnäst
 # tr: Importera från Spotify
 t-5b24e19a = Importera från Spotify
 
+# pt: Tutorial
+# tr: Guide
+t-862a694f = Guide
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia och Wikimedia Commons
 t-25b0411e = Wikipedia och Wikimedia Commons
@@ -4916,6 +5040,366 @@ t-b4c0421e = SPELAS FRÅN
 # tr: {n} {a0} från "{nome}" togs bort från kön
 t-60b6190f = { $n } { $a0 } från "{ $nome }" togs bort från kön
 
+# pt: "Começar rádio", no menu da música
+# tr: ”Starta radio” i en låts meny
+t-4d45fa77 = ”Starta radio” i en låts meny
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
+t-dfc0ad41 = ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
+t-855da0be = ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: Kontot kom in, men ingen svarade på testsökningen. Titta på vad som kan stoppa det.
+t-5a5f65a9 = Kontot kom in, men ingen svarade på testsökningen. Titta på vad som kan stoppa det.
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: Kontot kom in. Nu återstår att se om nätverket svarar på sökningar.
+t-9b73f133 = Kontot kom in. Nu återstår att se om nätverket svarar på sökningar.
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: Kontot är sparat. Nu återstår att ansluta och se om nätverket svarar.
+t-d5f93e74 = Kontot är sparat. Nu återstår att ansluta och se om nätverket svarar.
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: Den valda mappen har inga filer som andra kan se. Välj en annan eller skanna om.
+t-20d22c9d = Den valda mappen har inga filer som andra kan se. Välj en annan eller skanna om.
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: Mappen är vald. Appen måste fortfarande läsa dess filer.
+t-05cfb0bc = Mappen är vald. Appen måste fortfarande läsa dess filer.
+
+# pt: A rede respondeu às suas buscas.
+# tr: Nätverket svarade på dina sökningar.
+t-5d84ee08 = Nätverket svarade på dina sökningar.
+
+# pt: Ainda não existe aqui
+# tr: Inte tillgänglig här än
+t-23937027 = Inte tillgänglig här än
+
+# pt: Amei, na sua biblioteca
+# tr: Älskad, i ditt bibliotek
+t-5f646ea1 = Älskad, i ditt bibliotek
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
+t-cf14c961 = Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
+
+# pt: Buscar outra
+# tr: Sök efter en annan
+t-336b51d0 = Sök efter en annan
+
+# pt: Buscar uma música
+# tr: Sök efter en låt
+t-f482b982 = Sök efter en låt
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Kommit fram. Pipeline städar upp den.
+t-b0c561df = Kommit fram. Pipeline städar upp den.
+
+# pt: Como achar música nova
+# tr: Så hittar du ny musik
+t-e6abdfa4 = Så hittar du ny musik
+
+# pt: Como escolher um resultado
+# tr: Så väljer du ett resultat
+t-5989d3eb = Så väljer du ett resultat
+
+# pt: Como o Audiophile funciona
+# tr: Så fungerar Audiophile
+t-b24fbfe3 = Så fungerar Audiophile
+
+# pt: Configurações › Reprodução
+# tr: Inställningar › Uppspelning
+t-8dc9156f = Inställningar › Uppspelning
+
+# pt: Corrigir a conta
+# tr: Åtgärda kontot
+t-b1a913a0 = Åtgärda kontot
+
+# pt: Criar ou entrar
+# tr: Skapa eller logga in
+t-90f95bae = Skapa eller logga in
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Efter nedladdningen jobbar den själv: kontrollerar att filen är komplett, fyller i uppgifter och omslag, och sparar den i rätt mapp.
+t-fd4f35ca = Efter nedladdningen jobbar den själv: kontrollerar att filen är komplett, fyller i uppgifter och omslag, och sparar den i rätt mapp.
+
+# pt: Descobertas
+# tr: Upptäckter
+t-f63d7c1a = Upptäckter
+
+# pt: Descobrir, só com o que você já tem
+# tr: Upptäck, bara med det du redan har
+t-50246bf9 = Upptäck, bara med det du redan har
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: Från Spotify hit: var allt finns
+t-eb651ff1 = Från Spotify hit: var allt finns
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: Prioritera dem som har ledig plats: det börjar direkt. De andra hamnar i en kö.
+t-302a7aa8 = Prioritera dem som har ledig plats: det börjar direkt. De andra hamnar i en kö.
+
+# pt: Entrando na rede…
+# tr: Ansluter till nätverket…
+t-bfeeed51 = Ansluter till nätverket…
+
+# pt: Equalizador
+# tr: Equalizer
+t-cfd3613c = Equalizer
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: Välj en musikmapp. Andra ser bara det som finns inuti den.
+t-92e363fb = Välj en musikmapp. Andra ser bara det som finns inuti den.
+
+# pt: Escolher outra
+# tr: Välj en annan
+t-796759a5 = Välj en annan
+
+# pt: Escolher uma pasta
+# tr: Välj en mapp
+t-32d290e2 = Välj en mapp
+
+# pt: Estatísticas, no app do celular
+# tr: Statistik, i telefonappen
+t-3cee6464 = Statistik, i telefonappen
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
+t-d830bd91 = FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: Installera Audiophile på telefonen, tryck på Para ihop och rikta kameran mot koden som visas här.
+t-1a304887 = Installera Audiophile på telefonen, tryck på Para ihop och rikta kameran mot koden som visas här.
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: Redan i din samling. Lyssna: steget markeras halvvägs in i låten.
+t-ce95f941 = Redan i din samling. Lyssna: steget markeras halvvägs in i låten.
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Läser de delade mapparna…
+t-b031d77b = Läser de delade mapparna…
+
+# pt: Ler de novo
+# tr: Läs igen
+t-2e9317c5 = Läs igen
+
+# pt: Letra e fila
+# tr: Låttext och kö
+t-32b0f706 = Låttext och kö
+
+# pt: Ligar a Esteira
+# tr: Slå på Pipeline
+t-da75ad7c = Slå på Pipeline
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: Skickas till telefonen: {la} av {vao} låtar.
+t-3ef37cb5 = Skickas till telefonen: { $la } av { $vao } låtar.
+
+# pt: Modo offline
+# tr: Offlineläge
+t-abfd344b = Offlineläge
+
+# pt: Músicas curtidas
+# tr: Gillade låtar
+t-87d6fec9 = Gillade låtar
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
+t-fcd2c529 = På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
+t-b6925e21 = Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
+t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: Behövs inte: musiken är redan en fil för dig
+t-254583f4 = Behövs inte: musiken är redan en fil för dig
+
+# pt: Não uso o Spotify
+# tr: Jag använder inte Spotify
+t-340d1b3e = Jag använder inte Spotify
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
+t-a2d0e721 = Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
+t-913e4a01 = Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek nekade inloggningen: {m}
+t-63bb9cac = Soulseek nekade inloggningen: { $m }
+
+# pt: O celular controla o que toca no PC
+# tr: Telefonen styr vad som spelas på datorn
+t-c4207f0d = Telefonen styr vad som spelas på datorn
+
+# pt: O celular fora de casa
+# tr: Telefonen utanför hemmet
+t-fba5769f = Telefonen utanför hemmet
+
+# pt: O celular já terminou uma sincronização.
+# tr: Telefonen har avslutat en synkronisering.
+t-5cb4ba1f = Telefonen har avslutat en synkronisering.
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: Telefonen försöker prata direkt med datorn. När nätverket inte tillåter det tar den en långsammare väg, och stor musik väntar på direktanslutningen.
+t-75da4e11 = Telefonen försöker prata direkt med datorn. När nätverket inte tillåter det tar den en långsammare väg, och stor musik väntar på direktanslutningen.
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: Ditt kontonamn är offentligt, och andra ser bara de mappar du delar.
+t-876219cb = Ditt kontonamn är offentligt, och andra ser bara de mappar du delar.
+
+# pt: O que a Esteira faz
+# tr: Vad Pipeline gör
+t-ec81ed7a = Vad Pipeline gör
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: Det som redan har skickats till telefonen spelas överallt, utan internet.
+t-777a71f8 = Det som redan har skickats till telefonen spelas överallt, utan internet.
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: Det du tog med dig från Spotify finns redan här.
+t-9f543fd6 = Det du tog med dig från Spotify finns redan här.
+
+# pt: O que é o Soulseek
+# tr: Vad är Soulseek
+t-b1149a2f = Vad är Soulseek
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+
+# pt: Os botões na barra de baixo
+# tr: Knapparna i det nedre fältet
+t-e7fffd3f = Knapparna i det nedre fältet
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: För att begära eller ta emot musik utanför hemmet måste datorn vara på, med Audiophile öppet.
+t-59c589d8 = För att begära eller ta emot musik utanför hemmet måste datorn vara på, med Audiophile öppet.
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: Ihopparad. Tryck nu på Synkronisera nu i telefonen.
+t-84c4905a = Ihopparad. Tryck nu på Synkronisera nu i telefonen.
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: Ihopparad. Det finns ingen musik redo att skicka än: telefonen får det som kommer ut ur Pipeline.
+t-f3fde1f6 = Ihopparad. Det finns ingen musik redo att skicka än: telefonen får det som kommer ut ur Pipeline.
+
+# pt: Parear o celular
+# tr: Para ihop telefonen
+t-562ffa57 = Para ihop telefonen
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Frågar nätverket: det kan ta upp till 30 sekunder.
+t-ec4aa2f1 = Frågar nätverket: det kan ta upp till 30 sekunder.
+
+# pt: Playlists, na barra lateral
+# tr: Spellistor, i sidofältet
+t-1c670dc6 = Spellistor, i sidofältet
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
+t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
+t-1c8d741f = Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: Sök efter en låt du gillar och ladda ner ett av resultaten.
+t-9be7b6b7 = Sök efter en låt du gillar och ladda ner ett av resultaten.
+
+# pt: Retrospectiva
+# tr: Wrapped
+t-02f9a196 = Wrapped
+
+# pt: Rádio da música
+# tr: Låtradio
+t-a7a642a0 = Låtradio
+
+# pt: Seguir artistas
+# tr: Följ artister
+t-9ff8fa1d = Följ artister
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: Testa sökningen
+t-c5070567 = Testa sökningen
+
+# pt: Tocar agora
+# tr: Spela nu
+t-b70ab696 = Spela nu
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: En enhet vill ansluta. Kontrollera namnet och tillåt den.
+t-371b0bf5 = En enhet vill ansluta. Kontrollera namnet och tillåt den.
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: Ett fritt namn och ett lösenord räcker. Ingen e-post eller registreringsformulär krävs.
+t-ccdd41fe = Ett fritt namn och ett lösenord räcker. Ingen e-post eller registreringsformulär krävs.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: En begäran stannade och behöver dig: se orsaken i Pipeline.
+t-70106ac6 = En begäran stannade och behöver dig: se orsaken i Pipeline.
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: En webbplats skapar en fil med dina listor, och appen hittar den själv i mappen Hämtade filer.
+t-d7a55e28 = En webbplats skapar en fil med dina listor, och appen hittar den själv i mappen Hämtade filer.
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: En låt som appen laddat ner har redan spelats.
+t-d3ac08c1 = En låt som appen laddat ner har redan spelats.
+
+# pt: Ver as pastas
+# tr: Visa mapparna
+t-c5e8a3ba = Visa mapparna
+
+# pt: Ver na Esteira
+# tr: Visa i Pipeline
+t-62b50240 = Visa i Pipeline
+
+# pt: Ver o que atrapalha
+# tr: Visa vad som stör
+t-bd9292c8 = Visa vad som stör
+
+# pt: Ver o que veio
+# tr: Visa vad som kommit
+t-fb52a7d3 = Visa vad som kommit
+
+# pt: Ver os aparelhos
+# tr: Visa enheterna
+t-21418bb7 = Visa enheterna
+
+# pt: Você compartilha {a0}.
+# tr: Du delar {a0}.
+t-8be4fdc3 = Du delar { $a0 }.
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: Du sa att du inte använder den. Om du ändrar dig, kom bara tillbaka hit.
+t-6eb45c78 = Du sa att du inte använder den. Om du ändrar dig, kom bara tillbaka hit.
+
+# pt: Você já compartilha músicas.
+# tr: Du delar redan musik.
+t-d8c6ac85 = Du delar redan musik.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
+t-14d92885 = Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
+
 # pt: Esconder do Início
 # tr: Dölj från Hem
 t-4c56ab2b = Dölj från Hem
@@ -5797,10 +6281,6 @@ t-350315b8 = Välkommen till Audiophile
 # tr: Kom igång
 t-4fbc898c = Kom igång
 
-# pt: Começar a ouvir
-# tr: Börja lyssna
-t-a18b779a = Börja lyssna
-
 # pt: Continuar
 # tr: Fortsätt
 t-b9c116de = Fortsätt
@@ -5849,10 +6329,6 @@ t-b2226d04 = THEME
 # tr: Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 t-dd0422d1 = Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: Hämta dina gillade låtar och spellistor. Du kan också göra det senare, från Hem.
-t-bd9cc171 = Hämta dina gillade låtar och spellistor. Du kan också göra det senare, från Hem.
-
 # pt: Um pedido
 # tr: En begäran
 t-58ed8214 = En begäran
@@ -5860,10 +6336,6 @@ t-58ed8214 = En begäran
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
 t-156c40e0 = En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
-
-# pt: Vem do Spotify?
-# tr: Kommer du från Spotify?
-t-0c1955d7 = Kommer du från Spotify?
 
 # pt: pula as boas-vindas
 # tr: hoppar över välkomsten
@@ -6804,10 +7276,6 @@ t-02b501eb = Medan pipelinen arbetar går inte Windows i viloläge
 # pt: Entre as faixas
 # tr: Mellan låtar
 t-403a53cb = Mellan låtar
-
-# pt: Equalizador
-# tr: Equalizer
-t-cfd3613c = Equalizer
 
 # pt: Erros
 # tr: Fel
@@ -8349,6 +8817,162 @@ t-8b4ef3be = Bara detta, och inget mer, lämnar din dator. Det går till en priv
 # tr: Det är en detalj
 t-f2edd7de = Det är en detalj
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: Nätverket finns bara för att folk delar, och många låter bara den som också delar ladda ner.
+t-66b92f86 = Nätverket finns bara för att folk delar, och många låter bara den som också delar ladda ner.
+
+# pt: Abrir o tutorial
+# tr: Öppna guiden
+t-63002950 = Öppna guiden
+
+# pt: Arrumar
+# tr: Städa upp
+t-9c3f5cfd = Städa upp
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: Så börjar du med dina gillade låtar och spellistor, inte från noll.
+t-14593091 = Så börjar du med dina gillade låtar och spellistor, inte från noll.
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: Fem steg, gjorda på riktiga skärmar. Appen markerar själv vad som lyckades.
+t-a5b25764 = Fem steg, gjorda på riktiga skärmar. Appen markerar själv vad som lyckades.
+
+# pt: Começar o tutorial
+# tr: Starta guiden
+t-f491ea95 = Starta guiden
+
+# pt: Compartilhar uma pasta
+# tr: Dela en mapp
+t-ae8e47e7 = Dela en mapp
+
+# pt: Contar
+# tr: Feedback
+t-f5d5f602 = Feedback
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: Efteråt finns den kvar i menyn överst, under Hjälp.
+t-7de973fa = Efteråt finns den kvar i menyn överst, under Hjälp.
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: Prova senare att lämna Wi-Fi och synkronisera från telefonen. Resultatet visas där, i appens guide.
+t-793a5d62 = Prova senare att lämna Wi-Fi och synkronisera från telefonen. Resultatet visas där, i appens guide.
+
+# pt: Dúvidas rápidas
+# tr: Snabba frågor
+t-61536cb8 = Snabba frågor
+
+# pt: Entendi
+# tr: Uppfattat
+t-e077616a = Uppfattat
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: Gå hela vägen en gång, från begäran till uppspelning, för att se hur det fungerar.
+t-e98bd049 = Gå hela vägen en gång, från begäran till uppspelning, för att se hur det fungerar.
+
+# pt: Feito
+# tr: Klart
+t-904f0a12 = Klart
+
+# pt: Levar para o celular
+# tr: Ta till telefonen
+t-878ce430 = Ta till telefonen
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: I telefonen, under ”Det jag tar emot från PC:n”, väljer du vad som kommer: allt, eller bara vissa artister och spellistor.
+t-53eacf6a = I telefonen, under ”Det jag tar emot från PC:n”, väljer du vad som kommer: allt, eller bara vissa artister och spellistor.
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
+t-f70f89b0 = Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: Fastnat? Personen kanske stängde av datorn. Prova ett annat resultat med ledig plats.
+t-f8614a86 = Fastnat? Personen kanske stängde av datorn. Prova ett annat resultat med ledig plats.
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: Filen dök inte upp? Dra den till Spotify-skärmen.
+t-09d90ccc = Filen dök inte upp? Dra den till Spotify-skärmen.
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: Telefonen tar emot din musik och spelar den utan internet.
+t-862ac8c3 = Telefonen tar emot din musik och spelar den utan internet.
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: Guiden tar dig från första sökningen till musiken i telefonen.
+t-a5af99fc = Guiden tar dig från första sökningen till musiken i telefonen.
+
+# pt: Passo {a} de {b}
+# tr: Steg {a} av {b}
+t-ac29b8ed = Steg { $a } av { $b }
+
+# pt: Pedir
+# tr: Be om
+t-619b6f35 = Be om
+
+# pt: Precisa de atenção
+# tr: Behöver uppmärksamhet
+t-00d400fa = Behöver uppmärksamhet
+
+# pt: Primeiro download
+# tr: Första nedladdningen
+t-21e4669c = Första nedladdningen
+
+# pt: Próximo passo
+# tr: Nästa steg
+t-69dc2764 = Nästa steg
+
+# pt: Pulado
+# tr: Hoppades över
+t-f7e1d734 = Hoppades över
+
+# pt: Quer uma mão para começar?
+# tr: Vill du ha hjälp att komma igång?
+t-79879d6f = Vill du ha hjälp att komma igång?
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: Jag rekommenderar verkligen guiden: fem steg på riktiga skärmar, från första sökningen till musiken i telefonen. Om du vill göra det senare finns den i menyn överst, under Hjälp.
+t-7ccaaf3c = Jag rekommenderar verkligen guiden: fem steg på riktiga skärmar, från första sökningen till musiken i telefonen. Om du vill göra det senare finns den i menyn överst, under Hjälp.
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: Fastnade du på något steg? Säg var: det hjälper till att fixa det för dem som kommer efter.
+t-0ddb4146 = Fastnade du på något steg? Säg var: det hjälper till att fixa det för dem som kommer efter.
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: Ett konto som kommer in fungerar inte alltid. Därför markeras steget först när någon svarar på sökningen.
+t-159d0e29 = Ett konto som kommer in fungerar inte alltid. Därför markeras steget först när någon svarar på sökningen.
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: En stor mapp tar några minuter vid första läsningen. Du kan fortsätta använda appen.
+t-390e2582 = En stor mapp tar några minuter vid första läsningen. Du kan fortsätta använda appen.
+
+# pt: Vamos fazer juntos?
+# tr: Ska vi göra det tillsammans?
+t-7264b6e1 = Ska vi göra det tillsammans?
+
+# pt: Ver o tutorial
+# tr: Visa guiden
+t-b59cca73 = Visa guiden
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: Du har gjort alla fem stegen. Du kan titta på vilket som helst när du vill.
+t-08e26c73 = Du har gjort alla fem stegen. Du kan titta på vilket som helst när du vill.
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: Du har gjort {a} av {b} steg i guiden.
+t-40918825 = Du har gjort { $a } av { $b } steg i guiden.
+
+# pt: Voltar ao tutorial
+# tr: Tillbaka till guiden
+t-2ebde0fb = Tillbaka till guiden
+
+# pt: {a} de {b}
+# tr: {a} av {b}
+t-c040b39f = { $a } av { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: Soulseek-nätverket är vägen som appen hittar och laddar ner musik via.
+t-6669962a = Soulseek-nätverket är vägen som appen hittar och laddar ner musik via.
+
 # pt: Adicionar da biblioteca
 # tr: Lägg till från biblioteket
 t-c7515538 = Lägg till från biblioteket
@@ -8801,10 +9425,6 @@ t-fae3fd8a = Redigera regler
 # tr: Redigera regler…
 t-2b2e618a = Redigera regler…
 
-# pt: Entendi
-# tr: Uppfattat
-t-e077616a = Uppfattat
-
 # pt: Escolha uma playlist à esquerda.
 # tr: Välj en spellista till vänster.
 t-de603032 = Välj en spellista till vänster.
@@ -8920,10 +9540,6 @@ t-fa45ff46 = För vägen
 # pt: Pedido
 # tr: Begärd
 t-017a30b4 = Begärd
-
-# pt: Pedir
-# tr: Be om
-t-619b6f35 = Be om
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: Be om skickar den till pipelinen: den söker, hämtar och för den hela vägen till mobilen.
@@ -9401,10 +10017,6 @@ t-902552be = Med och Utan: ord eller reguljärt uttryck. Tal: >, >=, <, <=, = oc
 # tr: Delar {a0} i {a1}
 t-c679416f = Delar { $a0 } i { $a1 }
 
-# pt: Compartilhar uma pasta
-# tr: Dela en mapp
-t-ae8e47e7 = Dela en mapp
-
 # pt: Compartilhar é o combinado
 # tr: Att dela är överenskommelsen
 t-b7a21af6 = Att dela är överenskommelsen
@@ -9581,17 +10193,9 @@ t-7231e56f = Redan hämtad
 # tr: Jag har redan ett konto
 t-bbc5aec0 = Jag har redan ett konto
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Läser de delade mapparna…
-t-b031d77b = Läser de delade mapparna…
-
 # pt: Lendo as pastas…
 # tr: Läser mapparna…
 t-8ad66f5f = Läser mapparna…
-
-# pt: Ler de novo
-# tr: Läs igen
-t-2e9317c5 = Läs igen
 
 # pt: Limite total
 # tr: Totalgräns
@@ -9745,10 +10349,6 @@ t-d89ef59b = Ber om profilen…
 # tr: Be om lista och profil igen
 t-2fc6573c = Be om lista och profil igen
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Frågar nätverket: det kan ta upp till 30 sekunder.
-t-ec4aa2f1 = Frågar nätverket: det kan ta upp till 30 sekunder.
-
 # pt: Perguntando à rede…
 # tr: Frågar nätverket…
 t-72954b01 = Frågar nätverket…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = Prova ett annat filnamn eller en annan användare.
 # pt: Testar
 # tr: Testa
 t-282d443a = Testa
-
-# pt: Testar a busca
-# tr: Testa sökningen
-t-c5070567 = Testa sökningen
 
 # pt: Testar a porta
 # tr: Testa porten
@@ -11165,10 +11761,6 @@ t-7346d141 = Läser det som kom från Spotify
 # tr: Tar cirka {a0} dagar. Du kan pausa när du vill.
 t-620ad507 = Tar cirka { $a0 } dagar. Du kan pausa när du vill.
 
-# pt: Ligar a Esteira
-# tr: Slå på Pipeline
-t-da75ad7c = Slå på Pipeline
-
 # pt: Marque pelo menos uma linha
 # tr: Markera minst en rad
 t-3d4cdba9 = Markera minst en rad
@@ -11260,10 +11852,6 @@ t-7d5754cd = Dina gillade låtar, spellistor och sparade album kommer hit. Det d
 # pt: Só as curtidas
 # tr: Bara gillade låtar
 t-8946065b = Bara gillade låtar
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: Hämta dina gillade låtar, spellistor och sparade album på några minuter.
-t-2fa65601 = Hämta dina gillade låtar, spellistor och sparade album på några minuter.
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Att hämta igen lägger bara till det nya. Det du ändrat här ligger kvar.
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: Album som saknas av {a}
 t-73b4dd29 = Album som saknas av { $a }
+
+# pt: Ajuda
+# tr: Hjälp
+t-304ee1f6 = Hjälp
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: Soulseek-vänner och chattar (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = Det gick inte att spara Soulseek-inställningarna: { $e }
 # tr: Det gick inte att starta Soulseek: {e}
 t-45f3acd2 = Det gick inte att starta Soulseek: { $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek nekade inloggningen: {m}
-t-63bb9cac = Soulseek nekade inloggningen: { $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrumet går ända upp, som i en äkta FLAC
 t-0aebd5a9 = Spektrumet går ända upp, som i en äkta FLAC
@@ -11996,10 +12584,6 @@ t-444024d0 = Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Vad som alltid ska sökas (t.ex. miles davis kind of blue)
 t-6d21d0a7 = Vad som alltid ska sökas (t.ex. miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
-t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Servern bekräftade inte kontot {usuario}: logga ut och in igen, eller välj ett annat namn

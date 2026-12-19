@@ -660,13 +660,13 @@ t-3af782af = 已允许访问
 # tr: 已允许访问 · {n} 首歌曲
 t-3ced99fa = 已允许访问 · { $n } 首歌曲
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: 我强烈推荐教程：它会把这部手机连接到电脑，并带来第一首音乐。如果你想以后再做，它会留在“我 › 教程”里。
+t-417db0fb = 我强烈推荐教程：它会把这部手机连接到电脑，并带来第一首音乐。如果你想以后再做，它会留在“我 › 教程”里。
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile 播放设备上的文件，保持原始音质，没有广告，也无需联网。请允许它读取“音乐”文件夹。
 t-874d80ea = Audiophile 播放设备上的文件，保持原始音质，没有广告，也无需联网。请允许它读取“音乐”文件夹。
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: 扫描二维码配对，即可带来你的收藏、索取专辑，并让两端互相控制。也可以稍后在 我 › 电脑 中进行。
-t-e4344b75 = 扫描二维码配对，即可带来你的收藏、索取专辑，并让两端互相控制。也可以稍后在 我 › 电脑 中进行。
 
 # pt: Permitir acesso
 # tr: 允许访问
@@ -1836,6 +1836,142 @@ t-cb6c309d = Audiophile 由一个人利用业余时间开发。我看不到你�
 # tr: 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 t-b7c4b3a0 = 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: 音乐以文件形式到达，没有网络也能播放。
+t-3c455485 = 音乐以文件形式到达，没有网络也能播放。
+
+# pt: A música do PC já está neste celular.
+# tr: 电脑上的音乐已经在这部手机里了。
+t-94f87201 = 电脑上的音乐已经在这部手机里了。
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: 大型音乐需要等待直连。与电脑在同一 Wi-Fi 下，会立即到达。
+t-524c7723 = 大型音乐需要等待直连。与电脑在同一 Wi-Fi 下，会立即到达。
+
+# pt: A última tentativa parou: {motivo}
+# tr: 上一次尝试停止了：{motivo}
+t-5dee8065 = 上一次尝试停止了：{ $motivo }
+
+# pt: Abrir o PC
+# tr: 打开电脑
+t-38bfb2c3 = 打开电脑
+
+# pt: Chamando o PC…
+# tr: 正在联系电脑……
+t-7aa4443c = 正在联系电脑……
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: 为了测试，请关闭手机的 Wi-Fi 一分钟。
+t-957f9137 = 为了测试，请关闭手机的 Wi-Fi 一分钟。
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
+t-4a26d2ba = 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
+
+# pt: Escolher o que vem
+# tr: 选择要接收的内容
+t-ee8f303c = 选择要接收的内容
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: 这部手机只接收你选择的内容。
+t-8863374c = 这部手机只接收你选择的内容。
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: 还需要在电脑上允许这部手机：请在那边打开“设备”。
+t-66eff14a = 还需要在电脑上允许这部手机：请在那边打开“设备”。
+
+# pt: Ler o QR do PC
+# tr: 扫描电脑上的二维码
+t-0cce3bfe = 扫描电脑上的二维码
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: 在电脑上打开“设备”，然后在这里扫描那边显示的代码。
+t-483b3936 = 在电脑上打开“设备”，然后在这里扫描那边显示的代码。
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
+t-6f24c95a = 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: 电脑上还没有可以发送的音乐。请先在那边下载一些内容，然后再试一次。
+t-2022dd39 = 电脑上还没有可以发送的音乐。请先在那边下载一些内容，然后再试一次。
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: 电脑已经通过移动数据做出了响应。
+t-6f5c28c0 = 电脑已经通过移动数据做出了响应。
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: 电脑在这个网络上没有响应。请检查它是否开机并打开了 Audiophile，稍后再试。
+t-3268b057 = 电脑在这个网络上没有响应。请检查它是否开机并打开了 Audiophile，稍后再试。
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
+t-1f74c3f0 = 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: 手机里已有的音乐可以在任何地方播放。这个测试是为了在外出时请求和接收音乐。
+t-7f658399 = 手机里已有的音乐可以在任何地方播放。这个测试是为了在外出时请求和接收音乐。
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: 教程会把这部手机连接到你的电脑，并带来第一首音乐。之后它会留在“我 › 教程”里。
+t-f8033c0c = 教程会把这部手机连接到你的电脑，并带来第一首音乐。之后它会留在“我 › 教程”里。
+
+# pt: Outros jeitos de parear
+# tr: 其他配对方式
+t-580c8f81 = 其他配对方式
+
+# pt: PC
+# tr: 电脑
+t-2e000424 = 电脑
+
+# pt: Pareado com {pc}.
+# tr: 已与 {pc} 配对。
+t-c06c71a5 = 已与 { $pc } 配对。
+
+# pt: Primeiro pareie com o PC.
+# tr: 请先与电脑配对。
+t-88e3b70d = 请先与电脑配对。
+
+# pt: Receber a primeira música
+# tr: 接收第一首音乐
+t-7418562b = 接收第一首音乐
+
+# pt: Se quiser
+# tr: 如果你愿意
+t-5f2f739e = 如果你愿意
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: 你的手机已经在接收电脑上的音乐。你可以随时回看任何步骤。
+t-a7e32aa3 = 你的手机已经在接收电脑上的音乐。你可以随时回看任何步骤。
+
+# pt: Sincronizar agora
+# tr: 立即同步
+t-6f06ac6d = 立即同步
+
+# pt: Testar agora
+# tr: 立即测试
+t-354c3a36 = 立即测试
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: 点击“立即同步”，第一次请保持应用打开。
+t-c2534085 = 点击“立即同步”，第一次请保持应用打开。
+
+# pt: Usar fora de casa
+# tr: 在外出时使用
+t-daef7eb1 = 在外出时使用
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: 在你选择之前，所有内容都会到达。你可以只接收部分艺术家、专辑或播放列表，以节省空间。
+t-2b19231b = 在你选择之前，所有内容都会到达。你可以只接收部分艺术家、专辑或播放列表，以节省空间。
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: 你正在使用移动数据。测试几乎不消耗流量。
+t-ca55f168 = 你正在使用移动数据。测试几乎不消耗流量。
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: 搜索和下载音乐的是电脑。手机向电脑请求，并接收一份副本。
+t-c9bb9f60 = 搜索和下载音乐的是电脑。手机向电脑请求，并接收一份副本。
+
 # pt:  · direto
 # tr:  · 直连
 t-d38f89fb = {""} · 直连
@@ -1888,10 +2024,6 @@ t-bc2e474a = 等待电脑网络（“立即同步”会通过 relay 发送）
 # tr: 忘记这台电脑
 t-ec65ea08 = 忘记这台电脑
 
-# pt: Ler o QR do PC
-# tr: 扫描电脑上的二维码
-t-0cce3bfe = 扫描电脑上的二维码
-
 # pt: Ligue o celular ao seu PC
 # tr: 把手机连接到电脑
 t-ef5dd88e = 把手机连接到电脑
@@ -1924,10 +2056,6 @@ t-75d21cec = 无法接收：{ $motivo }
 # tr: 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 t-2db648dd = 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
-t-1f74c3f0 = 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: 手机将不再发出请求和同步。已经传来的音乐会保留。
 t-40d983ac = 手机将不再发出请求和同步。已经传来的音乐会保留。
@@ -1939,10 +2067,6 @@ t-8065b58b = 你选择的内容会自动到达
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
 t-b817045a = 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
-
-# pt: PC
-# tr: 电脑
-t-2e000424 = 电脑
 
 # pt: Pareando…
 # tr: 正在配对…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = 正在接收
 # pt: Receber a música do PC
 # tr: 从电脑接收音乐
 t-9e9dbcea = 从电脑接收音乐
-
-# pt: Sincronizar agora
-# tr: 立即同步
-t-6f06ac6d = 立即同步
 
 # pt: Subir o volume do PC
 # tr: 调高电脑音量
@@ -2188,10 +2308,6 @@ t-63f97ba4 = { $f } / { $esp } 首歌曲
 # tr:  · 队列中 {n}
 t-1a8b0741 = {""} · 队列中 { $n }
 
-# pt: Abrir o PC
-# tr: 打开电脑
-t-38bfb2c3 = 打开电脑
-
 # pt: Amigos no Soulseek
 # tr: Soulseek 好友
 t-b8035fc3 = Soulseek 好友
@@ -2243,6 +2359,10 @@ t-470f1941 = 你每天听了什么
 # pt: Ontem
 # tr: 昨天
 t-0bf5e492 = 昨天
+
+# pt: Parear, receber música e usar fora de casa
+# tr: 配对、接收音乐并在外出时使用
+t-1a3638a9 = 配对、接收音乐并在外出时使用
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: 请求、同步和电脑控制
@@ -3924,6 +4044,10 @@ t-02a263b4 = 下一首播放
 # tr: 从 Spotify 导入
 t-5b24e19a = 从 Spotify 导入
 
+# pt: Tutorial
+# tr: 教程
+t-862a694f = 教程
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: 维基百科和维基共享资源
 t-25b0411e = 维基百科和维基共享资源
@@ -4916,6 +5040,366 @@ t-b4c0421e = 正在播放自
 # tr: 已将“{nome}”的 {n} {a0}移出队列
 t-60b6190f = 已将“{ $nome }”的 { $n } { $a0 }移出队列
 
+# pt: "Começar rádio", no menu da música
+# tr: 歌曲菜单中的“开始电台”
+t-4d45fa77 = 歌曲菜单中的“开始电台”
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: 歌曲菜单中的“开始电台”会从你的收藏中创建一个相似歌曲的队列。
+t-dfc0ad41 = 歌曲菜单中的“开始电台”会从你的收藏中创建一个相似歌曲的队列。
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: 艺术家菜单中的“补全全部专辑”会显示缺少的专辑，并让你请求想要的专辑。
+t-855da0be = 艺术家菜单中的“补全全部专辑”会显示缺少的专辑，并让你请求想要的专辑。
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
+t-5a5f65a9 = 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: 账号已登录。接下来需要确认网络能否响应搜索。
+t-9b73f133 = 账号已登录。接下来需要确认网络能否响应搜索。
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: 账号已保存。接下来需要连接，并确认网络能否响应。
+t-d5f93e74 = 账号已保存。接下来需要连接，并确认网络能否响应。
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: 所选文件夹中没有其他人可以看到的文件。请选择其他文件夹，或重新扫描。
+t-20d22c9d = 所选文件夹中没有其他人可以看到的文件。请选择其他文件夹，或重新扫描。
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: 文件夹已选择。应用仍需读取其中的文件。
+t-05cfb0bc = 文件夹已选择。应用仍需读取其中的文件。
+
+# pt: A rede respondeu às suas buscas.
+# tr: 网络已响应你的搜索。
+t-5d84ee08 = 网络已响应你的搜索。
+
+# pt: Ainda não existe aqui
+# tr: 这里暂时不可用
+t-23937027 = 这里暂时不可用
+
+# pt: Amei, na sua biblioteca
+# tr: 已喜欢，在你的音乐库中
+t-5f646ea1 = 已喜欢，在你的音乐库中
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: 正在下载。如果对方忙，它会在对方的队列中等待。
+t-cf14c961 = 正在下载。如果对方忙，它会在对方的队列中等待。
+
+# pt: Buscar outra
+# tr: 搜索其他
+t-336b51d0 = 搜索其他
+
+# pt: Buscar uma música
+# tr: 搜索歌曲
+t-f482b982 = 搜索歌曲
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: 已到达。处理管线正在整理。
+t-b0c561df = 已到达。处理管线正在整理。
+
+# pt: Como achar música nova
+# tr: 如何找到新音乐
+t-e6abdfa4 = 如何找到新音乐
+
+# pt: Como escolher um resultado
+# tr: 如何选择结果
+t-5989d3eb = 如何选择结果
+
+# pt: Como o Audiophile funciona
+# tr: Audiophile 如何运作
+t-b24fbfe3 = Audiophile 如何运作
+
+# pt: Configurações › Reprodução
+# tr: 设置 › 播放
+t-8dc9156f = 设置 › 播放
+
+# pt: Corrigir a conta
+# tr: 修复账号
+t-b1a913a0 = 修复账号
+
+# pt: Criar ou entrar
+# tr: 创建或登录
+t-90f95bae = 创建或登录
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: 下载完成后，它会自动工作：检查文件是否完整，补全信息和封面，并保存到正确的文件夹。
+t-fd4f35ca = 下载完成后，它会自动工作：检查文件是否完整，补全信息和封面，并保存到正确的文件夹。
+
+# pt: Descobertas
+# tr: 发现
+t-f63d7c1a = 发现
+
+# pt: Descobrir, só com o que você já tem
+# tr: 发现，只用你已经拥有的内容
+t-50246bf9 = 发现，只用你已经拥有的内容
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: 从 Spotify 到这里：每样东西在哪里
+t-eb651ff1 = 从 Spotify 到这里：每样东西在哪里
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: 优先选择有空位的人：会立即开始。其他人会进入队列。
+t-302a7aa8 = 优先选择有空位的人：会立即开始。其他人会进入队列。
+
+# pt: Entrando na rede…
+# tr: 正在加入网络……
+t-bfeeed51 = 正在加入网络……
+
+# pt: Equalizador
+# tr: 均衡器
+t-cfd3613c = 均衡器
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: 选择一个音乐文件夹。其他人只能看到其中的内容。
+t-92e363fb = 选择一个音乐文件夹。其他人只能看到其中的内容。
+
+# pt: Escolher outra
+# tr: 选择其他
+t-796759a5 = 选择其他
+
+# pt: Escolher uma pasta
+# tr: 选择文件夹
+t-32d290e2 = 选择文件夹
+
+# pt: Estatísticas, no app do celular
+# tr: 统计，在手机应用中
+t-3cee6464 = 统计，在手机应用中
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC 保留全部声音，占用更多空间。320 的 MP3 听起来已经很好，下载也更快。
+t-d830bd91 = FLAC 保留全部声音，占用更多空间。320 的 MP3 听起来已经很好，下载也更快。
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: 在手机上安装 Audiophile，点击配对，并对准这里显示的代码。
+t-1a304887 = 在手机上安装 Audiophile，点击配对，并对准这里显示的代码。
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: 已经在你的收藏中了。听一听：这个步骤会在歌曲中间标记。
+t-ce95f941 = 已经在你的收藏中了。听一听：这个步骤会在歌曲中间标记。
+
+# pt: Lendo as pastas compartilhadas…
+# tr: 正在读取共享文件夹…
+t-b031d77b = 正在读取共享文件夹…
+
+# pt: Ler de novo
+# tr: 重新读取
+t-2e9317c5 = 重新读取
+
+# pt: Letra e fila
+# tr: 歌词与队列
+t-32b0f706 = 歌词与队列
+
+# pt: Ligar a Esteira
+# tr: 开启流水线
+t-da75ad7c = 开启流水线
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: 正在发送到手机：{vao} 首中的 {la} 首。
+t-3ef37cb5 = 正在发送到手机：{ $vao } 首中的 { $la } 首。
+
+# pt: Modo offline
+# tr: 离线模式
+t-abfd344b = 离线模式
+
+# pt: Músicas curtidas
+# tr: 喜欢的歌曲
+t-87d6fec9 = 喜欢的歌曲
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: 在 Spotify 上，音乐存放在他们的服务器上。在这里，它属于你：你电脑上的文件。
+t-fcd2c529 = 在 Spotify 上，音乐存放在他们的服务器上。在这里，它属于你：你电脑上的文件。
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: 最后，它会准备要发送到手机的副本。如果需要你处理，请求会显示在“等你处理”下。
+t-b6925e21 = 最后，它会准备要发送到手机的副本。如果需要你处理，请求会显示在“等你处理”下。
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: 没找到？试试只搜艺术家，或标题的一部分。在心愿单中，应用会不时为你重复搜索。
+t-ddb02b96 = 没找到？试试只搜艺术家，或标题的一部分。在心愿单中，应用会不时为你重复搜索。
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: 不需要：音乐已经是你的文件了
+t-254583f4 = 不需要：音乐已经是你的文件了
+
+# pt: Não uso o Spotify
+# tr: 我不用 Spotify
+t-340d1b3e = 我不用 Spotify
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: “发现”会播放你已有但很少听的音乐片段。
+t-a2d0e721 = “发现”会播放你已有但很少听的音乐片段。
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: 电脑负责搜索、下载、整理和播放。手机从电脑接收你所选内容的副本，并在没有网络时播放。
+t-913e4a01 = 电脑负责搜索、下载、整理和播放。手机从电脑接收你所选内容的副本，并在没有网络时播放。
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek 拒绝了登录：{m}
+t-63bb9cac = Soulseek 拒绝了登录：{ $m }
+
+# pt: O celular controla o que toca no PC
+# tr: 手机控制电脑上播放的内容
+t-c4207f0d = 手机控制电脑上播放的内容
+
+# pt: O celular fora de casa
+# tr: 手机在外出时
+t-fba5769f = 手机在外出时
+
+# pt: O celular já terminou uma sincronização.
+# tr: 手机已完成同步。
+t-5cb4ba1f = 手机已完成同步。
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: 手机会尝试直接与电脑通信。当网络不允许时，它会走较慢的路线，而大型音乐会等待直连。
+t-75da4e11 = 手机会尝试直接与电脑通信。当网络不允许时，它会走较慢的路线，而大型音乐会等待直连。
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: 你的账号名称是公开的，别人只能看到你分享的文件夹。
+t-876219cb = 你的账号名称是公开的，别人只能看到你分享的文件夹。
+
+# pt: O que a Esteira faz
+# tr: 处理管线的作用
+t-ec81ed7a = 处理管线的作用
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: 已经发送到手机的内容，无需网络即可在任何地方播放。
+t-777a71f8 = 已经发送到手机的内容，无需网络即可在任何地方播放。
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: 你从 Spotify 带来的内容已经在这里了。
+t-9f543fd6 = 你从 Spotify 带来的内容已经在这里了。
+
+# pt: O que é o Soulseek
+# tr: 什么是 Soulseek
+t-b1149a2f = 什么是 Soulseek
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: 服务器已接收输入，但未确认账户：搜索结果可能为空。
+t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能为空。
+
+# pt: Os botões na barra de baixo
+# tr: 底部栏上的按钮
+t-e7fffd3f = 底部栏上的按钮
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: 要在外出时请求或接收音乐，电脑需要开机并打开 Audiophile。
+t-59c589d8 = 要在外出时请求或接收音乐，电脑需要开机并打开 Audiophile。
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: 已配对。现在，在手机上点击“立即同步”。
+t-84c4905a = 已配对。现在，在手机上点击“立即同步”。
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: 已配对。目前还没有可以发送的音乐：手机会接收从处理管线输出的内容。
+t-f3fde1f6 = 已配对。目前还没有可以发送的音乐：手机会接收从处理管线输出的内容。
+
+# pt: Parear o celular
+# tr: 配对手机
+t-562ffa57 = 配对手机
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: 正在向网络查询：可能需要 30 秒。
+t-ec4aa2f1 = 正在向网络查询：可能需要 30 秒。
+
+# pt: Playlists, na barra lateral
+# tr: 播放列表，在侧边栏中
+t-1c670dc6 = 播放列表，在侧边栏中
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: 因此同一搜索会每天都有变化，而且如果对方关闭电脑，下载可能会等待或停止。
+t-c2bc0e3d = 因此同一搜索会每天都有变化，而且如果对方关闭电脑，下载可能会等待或停止。
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: 请先打开处理管线：它会整理到达的内容，并放入你的收藏。
+t-1c8d741f = 请先打开处理管线：它会整理到达的内容，并放入你的收藏。
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: 搜索一首你喜欢的歌曲，并下载其中一个结果。
+t-9be7b6b7 = 搜索一首你喜欢的歌曲，并下载其中一个结果。
+
+# pt: Retrospectiva
+# tr: 年度总结
+t-02f9a196 = 年度总结
+
+# pt: Rádio da música
+# tr: 歌曲电台
+t-a7a642a0 = 歌曲电台
+
+# pt: Seguir artistas
+# tr: 关注艺术家
+t-9ff8fa1d = 关注艺术家
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: 测试搜索
+t-c5070567 = 测试搜索
+
+# pt: Tocar agora
+# tr: 立即播放
+t-b70ab696 = 立即播放
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: 有设备请求加入。请检查名称并允许。
+t-371b0bf5 = 有设备请求加入。请检查名称并允许。
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: 只需一个未被占用的名称和一个密码。不需要邮箱或注册表单。
+t-ccdd41fe = 只需一个未被占用的名称和一个密码。不需要邮箱或注册表单。
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: 一个请求已停止，需要你处理：请在处理管线中查看原因。
+t-70106ac6 = 一个请求已停止，需要你处理：请在处理管线中查看原因。
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: 某个网站会生成包含你列表的文件，应用会自动在下载文件夹中找到它。
+t-d7a55e28 = 某个网站会生成包含你列表的文件，应用会自动在下载文件夹中找到它。
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: 应用下载的一首歌曲已经播放过了。
+t-d3ac08c1 = 应用下载的一首歌曲已经播放过了。
+
+# pt: Ver as pastas
+# tr: 查看文件夹
+t-c5e8a3ba = 查看文件夹
+
+# pt: Ver na Esteira
+# tr: 在处理管线中查看
+t-62b50240 = 在处理管线中查看
+
+# pt: Ver o que atrapalha
+# tr: 查看阻碍原因
+t-bd9292c8 = 查看阻碍原因
+
+# pt: Ver o que veio
+# tr: 查看已到达的内容
+t-fb52a7d3 = 查看已到达的内容
+
+# pt: Ver os aparelhos
+# tr: 查看设备
+t-21418bb7 = 查看设备
+
+# pt: Você compartilha {a0}.
+# tr: 你正在分享 {a0}。
+t-8be4fdc3 = 你正在分享 { $a0 }。
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: 你说过不用它。如果改变主意，回到这里即可。
+t-6eb45c78 = 你说过不用它。如果改变主意，回到这里即可。
+
+# pt: Você já compartilha músicas.
+# tr: 你已经在分享音乐了。
+t-d8c6ac85 = 你已经在分享音乐了。
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: 这是一个人们互相交换自己收藏的网络。没有中央目录：每个结果都是某人电脑上的一个文件。
+t-14d92885 = 这是一个人们互相交换自己收藏的网络。没有中央目录：每个结果都是某人电脑上的一个文件。
+
 # pt: Esconder do Início
 # tr: 从首页隐藏
 t-4c56ab2b = 从首页隐藏
@@ -5797,10 +6281,6 @@ t-350315b8 = 欢迎使用 Audiophile
 # tr: 开始
 t-4fbc898c = 开始
 
-# pt: Começar a ouvir
-# tr: 开始聆听
-t-a18b779a = 开始聆听
-
 # pt: Continuar
 # tr: 继续
 t-b9c116de = 继续
@@ -5849,10 +6329,6 @@ t-b2226d04 = 主题
 # tr: 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
 t-dd0422d1 = 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: 导入你喜欢的歌曲和歌单。之后也可以在首页导入。
-t-bd9cc171 = 导入你喜欢的歌曲和歌单。之后也可以在首页导入。
-
 # pt: Um pedido
 # tr: 一个请求
 t-58ed8214 = 一个请求
@@ -5860,10 +6336,6 @@ t-58ed8214 = 一个请求
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: 专为你的收藏打造的播放器：声音保持文件中的原样，封面决定配色，没有任何东西与音乐争夺注意力。只需两个简单步骤。
 t-156c40e0 = 专为你的收藏打造的播放器：声音保持文件中的原样，封面决定配色，没有任何东西与音乐争夺注意力。只需两个简单步骤。
-
-# pt: Vem do Spotify?
-# tr: 从 Spotify 过来的？
-t-0c1955d7 = 从 Spotify 过来的？
 
 # pt: pula as boas-vindas
 # tr: 跳过欢迎页
@@ -6804,10 +7276,6 @@ t-02b501eb = 流水线工作时，Windows 不会进入睡眠
 # pt: Entre as faixas
 # tr: 歌曲之间
 t-403a53cb = 歌曲之间
-
-# pt: Equalizador
-# tr: 均衡器
-t-cfd3613c = 均衡器
 
 # pt: Erros
 # tr: 错误
@@ -8349,6 +8817,162 @@ t-8b4ef3be = 只有这些内容会离开你的电脑，别无其他。它们会�
 # tr: 只是个小细节
 t-f2edd7de = 只是个小细节
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: 这个网络之所以存在，是因为人们在分享，而很多人只允许同样在分享的人下载。
+t-66b92f86 = 这个网络之所以存在，是因为人们在分享，而很多人只允许同样在分享的人下载。
+
+# pt: Abrir o tutorial
+# tr: 打开教程
+t-63002950 = 打开教程
+
+# pt: Arrumar
+# tr: 整理
+t-9c3f5cfd = 整理
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: 这样你可以从喜欢的歌曲和播放列表开始，而不是从零开始。
+t-14593091 = 这样你可以从喜欢的歌曲和播放列表开始，而不是从零开始。
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: 在真实界面上完成五个步骤。应用会自动标记哪些步骤成功了。
+t-a5b25764 = 在真实界面上完成五个步骤。应用会自动标记哪些步骤成功了。
+
+# pt: Começar o tutorial
+# tr: 开始教程
+t-f491ea95 = 开始教程
+
+# pt: Compartilhar uma pasta
+# tr: 共享文件夹
+t-ae8e47e7 = 共享文件夹
+
+# pt: Contar
+# tr: 反馈
+t-f5d5f602 = 反馈
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: 之后它会留在顶部菜单中的“帮助”下面。
+t-7de973fa = 之后它会留在顶部菜单中的“帮助”下面。
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: 稍后可以尝试退出 Wi-Fi，然后从手机同步。结果会显示在应用的教程中。
+t-793a5d62 = 稍后可以尝试退出 Wi-Fi，然后从手机同步。结果会显示在应用的教程中。
+
+# pt: Dúvidas rápidas
+# tr: 快速问答
+t-61536cb8 = 快速问答
+
+# pt: Entendi
+# tr: 知道了
+t-e077616a = 知道了
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: 完整走一遍从请求到播放的流程，看看它是如何工作的。
+t-e98bd049 = 完整走一遍从请求到播放的流程，看看它是如何工作的。
+
+# pt: Feito
+# tr: 完成
+t-904f0a12 = 完成
+
+# pt: Levar para o celular
+# tr: 发送到手机
+t-878ce430 = 发送到手机
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: 在手机的“我从电脑接收的内容”中，你可以选择要接收的内容：全部，或只接收部分艺术家和播放列表。
+t-53eacf6a = 在手机的“我从电脑接收的内容”中，你可以选择要接收的内容：全部，或只接收部分艺术家和播放列表。
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
+t-f70f89b0 = 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: 卡住了？对方可能关闭了电脑。试试另一个有空位的结果。
+t-f8614a86 = 卡住了？对方可能关闭了电脑。试试另一个有空位的结果。
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: 文件没有出现？把它拖到 Spotify 界面上。
+t-09d90ccc = 文件没有出现？把它拖到 Spotify 界面上。
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: 手机接收你的音乐，并在没有网络时播放。
+t-862ac8c3 = 手机接收你的音乐，并在没有网络时播放。
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: 教程会引导你从第一次搜索直到在手机上听到音乐。
+t-a5af99fc = 教程会引导你从第一次搜索直到在手机上听到音乐。
+
+# pt: Passo {a} de {b}
+# tr: 第 {a} 步，共 {b} 步
+t-ac29b8ed = 第 { $a } 步，共 { $b } 步
+
+# pt: Pedir
+# tr: 索取
+t-619b6f35 = 索取
+
+# pt: Precisa de atenção
+# tr: 需要注意
+t-00d400fa = 需要注意
+
+# pt: Primeiro download
+# tr: 第一次下载
+t-21e4669c = 第一次下载
+
+# pt: Próximo passo
+# tr: 下一步
+t-69dc2764 = 下一步
+
+# pt: Pulado
+# tr: 已跳过
+t-f7e1d734 = 已跳过
+
+# pt: Quer uma mão para começar?
+# tr: 需要帮助开始吗？
+t-79879d6f = 需要帮助开始吗？
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: 我强烈推荐教程：在真实界面上完成五个步骤，从第一次搜索直到在手机上听到音乐。如果你想以后再做，它位于顶部菜单的“帮助”下面。
+t-7ccaaf3c = 我强烈推荐教程：在真实界面上完成五个步骤，从第一次搜索直到在手机上听到音乐。如果你想以后再做，它位于顶部菜单的“帮助”下面。
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: 某一步卡住了吗？告诉我们是哪一步：这有助于为后来的人修复。
+t-0ddb4146 = 某一步卡住了吗？告诉我们是哪一步：这有助于为后来的人修复。
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: 能登录的账号并不总能正常工作。因此只有当有人响应搜索时，步骤才会被标记。
+t-159d0e29 = 能登录的账号并不总能正常工作。因此只有当有人响应搜索时，步骤才会被标记。
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: 大型文件夹在第一次读取时需要几分钟。你仍可以继续使用应用。
+t-390e2582 = 大型文件夹在第一次读取时需要几分钟。你仍可以继续使用应用。
+
+# pt: Vamos fazer juntos?
+# tr: 我们一起做吧？
+t-7264b6e1 = 我们一起做吧？
+
+# pt: Ver o tutorial
+# tr: 查看教程
+t-b59cca73 = 查看教程
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: 你已完成全部五个步骤。你可以随时回看其中任何一步。
+t-08e26c73 = 你已完成全部五个步骤。你可以随时回看其中任何一步。
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: 你已完成教程的 {a} / {b} 步。
+t-40918825 = 你已完成教程的 { $a } / { $b } 步。
+
+# pt: Voltar ao tutorial
+# tr: 返回教程
+t-2ebde0fb = 返回教程
+
+# pt: {a} de {b}
+# tr: {a} / {b}
+t-c040b39f = { $a } / { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: Soulseek 网络是应用查找并下载音乐所经过的渠道。
+t-6669962a = Soulseek 网络是应用查找并下载音乐所经过的渠道。
+
 # pt: Adicionar da biblioteca
 # tr: 从音乐库添加
 t-c7515538 = 从音乐库添加
@@ -8801,10 +9425,6 @@ t-fae3fd8a = 编辑规则
 # tr: 编辑规则…
 t-2b2e618a = 编辑规则…
 
-# pt: Entendi
-# tr: 知道了
-t-e077616a = 知道了
-
 # pt: Escolha uma playlist à esquerda.
 # tr: 请在左侧选择一个歌单。
 t-de603032 = 请在左侧选择一个歌单。
@@ -8920,10 +9540,6 @@ t-fa45ff46 = 公路旅行
 # pt: Pedido
 # tr: 已请求
 t-017a30b4 = 已请求
-
-# pt: Pedir
-# tr: 索取
-t-619b6f35 = 索取
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: “索取”会交给流水线：它会搜索、下载，并一路送到手机。
@@ -9401,10 +10017,6 @@ t-902552be = “包含”和“不含”：词语或正则表达式。数字：>
 # tr: 正在共享 {a0}，位于 {a1}
 t-c679416f = 正在共享 { $a0 }，位于 { $a1 }
 
-# pt: Compartilhar uma pasta
-# tr: 共享文件夹
-t-ae8e47e7 = 共享文件夹
-
 # pt: Compartilhar é o combinado
 # tr: 共享是约定
 t-b7a21af6 = 共享是约定
@@ -9581,17 +10193,9 @@ t-7231e56f = 已下载
 # tr: 我已有账号
 t-bbc5aec0 = 我已有账号
 
-# pt: Lendo as pastas compartilhadas…
-# tr: 正在读取共享文件夹…
-t-b031d77b = 正在读取共享文件夹…
-
 # pt: Lendo as pastas…
 # tr: 正在读取文件夹…
 t-8ad66f5f = 正在读取文件夹…
-
-# pt: Ler de novo
-# tr: 重新读取
-t-2e9317c5 = 重新读取
 
 # pt: Limite total
 # tr: 总上限
@@ -9745,10 +10349,6 @@ t-d89ef59b = 正在请求个人资料…
 # tr: 重新请求列表和个人资料
 t-2fc6573c = 重新请求列表和个人资料
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: 正在向网络查询：可能需要 30 秒。
-t-ec4aa2f1 = 正在向网络查询：可能需要 30 秒。
-
 # pt: Perguntando à rede…
 # tr: 正在询问网络…
 t-72954b01 = 正在询问网络…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = 试试其他文件名或用户。
 # pt: Testar
 # tr: 测试
 t-282d443a = 测试
-
-# pt: Testar a busca
-# tr: 测试搜索
-t-c5070567 = 测试搜索
 
 # pt: Testar a porta
 # tr: 测试端口
@@ -11165,10 +11761,6 @@ t-7346d141 = 正在读取从 Spotify 导入的内容
 # tr: 大约需要 {a0} 天。可随时暂停。
 t-620ad507 = 大约需要 { $a0 } 天。可随时暂停。
 
-# pt: Ligar a Esteira
-# tr: 开启流水线
-t-da75ad7c = 开启流水线
-
 # pt: Marque pelo menos uma linha
 # tr: 请至少勾选一行
 t-3d4cdba9 = 请至少勾选一行
@@ -11260,10 +11852,6 @@ t-7d5754cd = 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里�
 # pt: Só as curtidas
 # tr: 仅喜欢的歌曲
 t-8946065b = 仅喜欢的歌曲
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: 几分钟内导入你喜欢的歌曲、歌单和收藏的专辑。
-t-2fa65601 = 几分钟内导入你喜欢的歌曲、歌单和收藏的专辑。
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: 再次导入只会添加新内容。你在这里做的更改会保留。
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: {a} 缺少的专辑
 t-73b4dd29 = { $a } 缺少的专辑
+
+# pt: Ajuda
+# tr: 帮助
+t-304ee1f6 = 帮助
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: Soulseek 好友和聊天 (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = 无法保存 Soulseek 设置：{ $e }
 # tr: 无法启动 Soulseek：{e}
 t-45f3acd2 = 无法启动 Soulseek：{ $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek 拒绝了登录：{m}
-t-63bb9cac = Soulseek 拒绝了登录：{ $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: 频谱一直延伸到顶端，和真正的 FLAC 一样
 t-0aebd5a9 = 频谱一直延伸到顶端，和真正的 FLAC 一样
@@ -11996,10 +12584,6 @@ t-444024d0 = 用户名最长 30 个字符，首尾不能有空格。
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: 始终要搜索的内容（例如：miles davis kind of blue）
 t-6d21d0a7 = 始终要搜索的内容（例如：miles davis kind of blue）
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: 服务器已接收输入，但未确认账户：搜索结果可能为空。
-t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能为空。
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: 服务器未能确认账户 {usuario}：请退出后重新登录，或选择其他名称

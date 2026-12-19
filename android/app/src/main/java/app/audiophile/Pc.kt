@@ -264,6 +264,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
         amigos = r.optJSONArray("friends")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } } ?: emptyList()
     }
 
+    /** O PC responde agora, por esta rede? (o teste do tutorial) */
+    suspend fun responde(): Boolean {
+        val ok = withTimeoutOrNull(45_000) { runCatching { eu(aparelho()) }.getOrDefault(false) } == true
+        if (ok) conectar()
+        return ok
+    }
+
     /** Quem sou eu para o PC; `true` se está permitido. */
     private suspend fun eu(a: Aparelho): Boolean =
         runCatching { JSONObject(a.chamar("""{"op":"eu"}""")) }
@@ -276,6 +283,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         "pendente" -> Ligacao.Pendente
                         else -> Ligacao.Revogado
                     }
+                if (ligacao == Ligacao.Ok) Guia.falou(ctx)
                 if (ligacao == Ligacao.Ok && withContext(Dispatchers.Main) { escolha.aoLerEu(j) }) escolhaMudou()
                 // o PC acabou de permitir: a primeira sincronização vai já (ligada no pareamento, 14b)
                 if (antes == Ligacao.Pendente && ligacao == Ligacao.Ok && e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
@@ -722,6 +730,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
             erroSync = null
             quandoSync = System.currentTimeMillis()
         }
+        // rodada inteira e com música: o passo do tutorial. As contas da rodada incluem os arquivos internos
+        // (`.audiofilo`), capas e letras, então quem responde é a pasta
+        if (withContext(Dispatchers.IO) { Guia.temMusica(e.pastaSync) }) withContext(Dispatchers.Main) { Guia.recebeu() }
         if (porVarrer) {
             porVarrer = false
             e.varrer()

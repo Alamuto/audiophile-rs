@@ -1,5 +1,5 @@
 //! Boas-vindas (R2.7c; Dopamine: tela `welcome`). Abrem na primeira vez, sem pastas na coleção:
-//! quatro passos — quem somos, onde está a música, tema e destaque, relatórios — e somem para sempre ao concluir ou
+//! cinco passos — quem somos, onde está a música, tema e destaque, relatórios, o convite do tutorial — e somem para sempre ao concluir ou
 //! pular (Esc). Tudo o que se escolhe aqui também está em Configurações.
 
 use std::time::Duration;
@@ -7,7 +7,7 @@ use std::time::Duration;
 use super::*;
 use crate::config_ui::AcaoConfig;
 
-const PASSOS: usize = 4;
+const PASSOS: usize = 5;
 /// Segundos (desde que o app abriu) em que a aura das boas-vindas se mexe.
 const RESPIRA_S: f32 = 12.0;
 
@@ -25,6 +25,7 @@ impl Casca {
             }
             None => {
                 let _ = self.motor.mudar_config(|c| c.interface.boas_vindas = true);
+                self.guia_convidado();
                 self.boas_vindas_fechando = true;
                 self.alvo("bv", "smooth", 0.0);
                 self.tocar_som(crate::sons::Som::Chegou);
@@ -55,7 +56,8 @@ impl Casca {
             0 => self.bv_ola(v, cx),
             1 => self.bv_pastas(v, cx),
             2 => self.bv_visual(v, cx),
-            _ => self.bv_relatorio(v, cx),
+            3 => self.bv_relatorio(v, cx),
+            _ => self.bv_guia(v, cx),
         };
         // pontos dos passos: o atual se alonga
         let mut pontos = div().flex().items_center().gap(px(6.0));
@@ -155,7 +157,7 @@ impl Casca {
         )
     }
 
-    fn bv_cabeca(icone_n: &'static str, titulo: &str, texto: &str, v: &V) -> Div {
+    pub(super) fn bv_cabeca(icone_n: &'static str, titulo: &str, texto: &str, v: &V) -> Div {
         let pulso = pulso_lento();
         // "marca": o Monograma âmbar (retorno R9, item 25), com a cor fixa da marca, não a do tema
         let marca = icone_n == "marca";
@@ -347,17 +349,7 @@ impl Casca {
 
     fn bv_relatorio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let liga = self.linha_dados("bv_dados", v, cx);
-        let spotify = self.linha_cfg(
-            "bv_spotify",
-            "heart",
-            tr!("Vem do Spotify?"),
-            tr!("Traga suas curtidas e playlists. Dá para fazer depois, pelo Início."),
-            Some(ico("chevron-right", 16.0, v.fraco()).into_any_element()),
-            Some(Acao::Spotify(crate::spotify_ui::AcaoSpotify::Abrir)),
-            v,
-            cx,
-        );
-        let pe = self.bv_rodape(Some(2), (tr!("Começar a ouvir"), Acao::BoasVindas(None)), v, cx);
+        let pe = self.bv_rodape(Some(2), (tr!("Continuar"), Acao::BoasVindas(Some(4))), v, cx);
         div()
             .flex()
             .flex_col()
@@ -378,13 +370,6 @@ impl Casca {
                     .rounded(px(t().raio.medium))
                     .bg(hsla(v.p.surface_raised))
                     .child(liga),
-            )
-            .child(
-                div()
-                    .p(px(4.0))
-                    .rounded(px(t().raio.medium))
-                    .bg(hsla(v.p.surface_raised))
-                    .child(spotify.el),
             )
             .child(pe)
     }

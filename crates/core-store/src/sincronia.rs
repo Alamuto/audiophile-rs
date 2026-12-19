@@ -16,6 +16,15 @@ pub struct TocadaNoAparelho {
     pub favorita: bool,
 }
 
+/// Um arquivo de música da pasta Prontos, e não capa, letra, playlist ou arquivo interno.
+fn e_musica(caminho: &str) -> bool {
+    const EXTENSOES: [&str; 9] = ["opus", "mp3", "m4a", "flac", "ogg", "wav", "aac", "aif", "aiff"];
+    !caminho.starts_with(".audiofilo")
+        && caminho
+            .rsplit_once('.')
+            .is_some_and(|(_, e)| EXTENSOES.iter().any(|x| x.eq_ignore_ascii_case(e)))
+}
+
 impl Banco {
     /// O hash guardado, se o tamanho e a data ainda são os mesmos.
     pub fn sync_hash(&self, caminho: &str, tamanho: u64, modificado: i64) -> Res<Option<String>> {
@@ -103,6 +112,13 @@ impl Banco {
             for (c, h) in arquivos {
                 st.execute(params![aparelho, c, h, agora])?;
             }
+        }
+        // a lista inteira só vem no fim da rodada; sem música, ela traz só os arquivos internos (`.audiofilo`)
+        if tudo && arquivos.iter().any(|(c, _)| e_musica(c)) {
+            tx.execute(
+                "UPDATE aparelhos SET rodada = ?2 WHERE id = ?1",
+                params![aparelho, agora],
+            )?;
         }
         tx.commit()?;
         Ok(())

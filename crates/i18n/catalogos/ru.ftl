@@ -660,13 +660,13 @@ t-3af782af = Доступ предоставлен
 # tr: Доступ предоставлен · треков: {n}
 t-3ced99fa = Доступ предоставлен · треков: { $n }
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: Настоятельно рекомендую обучение: оно подключает этот телефон к ПК и приносит первую музыку. Если хотите сделать это позже, оно останется в Вы › Обучение.
+t-417db0fb = Настоятельно рекомендую обучение: оно подключает этот телефон к ПК и приносит первую музыку. Если хотите сделать это позже, оно останется в Вы › Обучение.
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile играет файлы, которые есть на устройстве, в оригинальном качестве, без рекламы и без интернета. Разрешите ему читать папку «Музыка».
 t-874d80ea = Audiophile играет файлы, которые есть на устройстве, в оригинальном качестве, без рекламы и без интернета. Разрешите ему читать папку «Музыка».
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: Свяжитесь по QR-коду, чтобы перенести коллекцию, заказывать альбомы и управлять одним устройством с другого. Можно сделать позже в разделе «Вы» › ПК.
-t-e4344b75 = Свяжитесь по QR-коду, чтобы перенести коллекцию, заказывать альбомы и управлять одним устройством с другого. Можно сделать позже в разделе «Вы» › ПК.
 
 # pt: Permitir acesso
 # tr: Разрешить доступ
@@ -1836,6 +1836,142 @@ t-cb6c309d = Audiophile делает один человек в свободно
 # tr: Только это, и ничего больше, уходит с вашего телефона. Оно попадает в закрытый ящик, который читает только разработчик. Коды между < > заменяют имена, файлы и адреса.
 t-b7c4b3a0 = Только это, и ничего больше, уходит с вашего телефона. Оно попадает в закрытый ящик, который читает только разработчик. Коды между < > заменяют имена, файлы и адреса.
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: Музыка приходит файлами и проигрывается без интернета.
+t-3c455485 = Музыка приходит файлами и проигрывается без интернета.
+
+# pt: A música do PC já está neste celular.
+# tr: Музыка с ПК уже есть на этом телефоне.
+t-94f87201 = Музыка с ПК уже есть на этом телефоне.
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: Большие файлы ждут прямого соединения. В той же сети Wi-Fi, что и ПК, они приходят сразу.
+t-524c7723 = Большие файлы ждут прямого соединения. В той же сети Wi-Fi, что и ПК, они приходят сразу.
+
+# pt: A última tentativa parou: {motivo}
+# tr: Последняя попытка остановилась: {motivo}
+t-5dee8065 = Последняя попытка остановилась: { $motivo }
+
+# pt: Abrir o PC
+# tr: Открыть ПК
+t-38bfb2c3 = Открыть ПК
+
+# pt: Chamando o PC…
+# tr: Связь с ПК…
+t-7aa4443c = Связь с ПК…
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: Выключите Wi-Fi на телефоне на минуту, чтобы проверить.
+t-957f9137 = Выключите Wi-Fi на телефоне на минуту, чтобы проверить.
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: От сопряжения до воспроизведения музыки здесь. Приложение само отмечает, что получилось.
+t-4a26d2ba = От сопряжения до воспроизведения музыки здесь. Приложение само отмечает, что получилось.
+
+# pt: Escolher o que vem
+# tr: Выберите, что придёт
+t-ee8f303c = Выберите, что придёт
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: Этот телефон получает только то, что вы выбрали.
+t-8863374c = Этот телефон получает только то, что вы выбрали.
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: Нужно ещё разрешить этот телефон на ПК: откройте там Устройства.
+t-66eff14a = Нужно ещё разрешить этот телефон на ПК: откройте там Устройства.
+
+# pt: Ler o QR do PC
+# tr: Сканировать QR-код с ПК
+t-0cce3bfe = Сканировать QR-код с ПК
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: На ПК откройте Устройства. Затем отсканируйте здесь код, который там появится.
+t-483b3936 = На ПК откройте Устройства. Затем отсканируйте здесь код, который там появится.
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: Не запускается? Проверьте, что ПК включён и Audiophile открыт, а оба устройства в одной сети Wi-Fi.
+t-6f24c95a = Не запускается? Проверьте, что ПК включён и Audiophile открыт, а оба устройства в одной сети Wi-Fi.
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: На ПК пока нет музыки, готовой к отправке. Скачайте там что-нибудь и попробуйте снова.
+t-2022dd39 = На ПК пока нет музыки, готовой к отправке. Скачайте там что-нибудь и попробуйте снова.
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: ПК уже ответил через мобильный интернет.
+t-6f5c28c0 = ПК уже ответил через мобильный интернет.
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: ПК не ответил в этой сети. Проверьте, что он включён и Audiophile открыт, и попробуйте снова чуть позже.
+t-3268b057 = ПК не ответил в этой сети. Проверьте, что он включён и Audiophile открыт, и попробуйте снова чуть позже.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: ПК отозвал доступ этого телефона. Забудьте ПК и свяжите заново.
+t-1f74c3f0 = ПК отозвал доступ этого телефона. Забудьте ПК и свяжите заново.
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: То, что уже есть в телефоне, играет где угодно. Этот тест нужен, чтобы запросить и получить музыку вне дома.
+t-7f658399 = То, что уже есть в телефоне, играет где угодно. Этот тест нужен, чтобы запросить и получить музыку вне дома.
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: Обучение подключает этот телефон к вашему ПК и приносит первую музыку. Потом оно останется в Вы › Обучение.
+t-f8033c0c = Обучение подключает этот телефон к вашему ПК и приносит первую музыку. Потом оно останется в Вы › Обучение.
+
+# pt: Outros jeitos de parear
+# tr: Другие способы сопряжения
+t-580c8f81 = Другие способы сопряжения
+
+# pt: PC
+# tr: ПК
+t-2e000424 = ПК
+
+# pt: Pareado com {pc}.
+# tr: Сопряжено с {pc}.
+t-c06c71a5 = Сопряжено с { $pc }.
+
+# pt: Primeiro pareie com o PC.
+# tr: Сначала сопрягите с ПК.
+t-88e3b70d = Сначала сопрягите с ПК.
+
+# pt: Receber a primeira música
+# tr: Получить первую музыку
+t-7418562b = Получить первую музыку
+
+# pt: Se quiser
+# tr: Если хотите
+t-5f2f739e = Если хотите
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: Ваш телефон уже получает музыку с ПК. Любой шаг можно открыть снова в любой момент.
+t-a7e32aa3 = Ваш телефон уже получает музыку с ПК. Любой шаг можно открыть снова в любой момент.
+
+# pt: Sincronizar agora
+# tr: Синхронизировать сейчас
+t-6f06ac6d = Синхронизировать сейчас
+
+# pt: Testar agora
+# tr: Проверить сейчас
+t-354c3a36 = Проверить сейчас
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: Нажмите Синхронизировать сейчас и в первый раз оставьте приложение открытым.
+t-c2534085 = Нажмите Синхронизировать сейчас и в первый раз оставьте приложение открытым.
+
+# pt: Usar fora de casa
+# tr: Использование вне дома
+t-daef7eb1 = Использование вне дома
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: Приходит всё, пока вы не выберете. Можно получать только некоторых исполнителей, альбомы или плейлисты и экономить место.
+t-2b19231b = Приходит всё, пока вы не выберете. Можно получать только некоторых исполнителей, альбомы или плейлисты и экономить место.
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: Вы на мобильном интернете. Тест почти ничего не расходует.
+t-ca55f168 = Вы на мобильном интернете. Тест почти ничего не расходует.
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: ПК ищет и скачивает музыку. Телефон просит её у него и получает копию.
+t-c9bb9f60 = ПК ищет и скачивает музыку. Телефон просит её у него и получает копию.
+
 # pt:  · direto
 # tr:  · напрямую
 t-d38f89fb = {""} · напрямую
@@ -1888,10 +2024,6 @@ t-bc2e474a = Ожидание сети ПК («Синхронизировать 
 # tr: Забыть этот ПК
 t-ec65ea08 = Забыть этот ПК
 
-# pt: Ler o QR do PC
-# tr: Сканировать QR-код с ПК
-t-0cce3bfe = Сканировать QR-код с ПК
-
 # pt: Ligue o celular ao seu PC
 # tr: Подключите телефон к ПК
 t-ef5dd88e = Подключите телефон к ПК
@@ -1924,10 +2056,6 @@ t-75d21cec = Не удалось получить: { $motivo }
 # tr: ПК выключен или не в сети. Запросы, сделанные сейчас, встают в очередь и отправятся, когда он вернётся.
 t-2db648dd = ПК выключен или не в сети. Запросы, сделанные сейчас, встают в очередь и отправятся, когда он вернётся.
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: ПК отозвал доступ этого телефона. Забудьте ПК и свяжите заново.
-t-1f74c3f0 = ПК отозвал доступ этого телефона. Забудьте ПК и свяжите заново.
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Телефон перестаёт делать запросы и синхронизироваться. Уже полученная музыка остаётся.
 t-40d983ac = Телефон перестаёт делать запросы и синхронизироваться. Уже полученная музыка остаётся.
@@ -1939,10 +2067,6 @@ t-8065b58b = Что выберете, придёт само
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
 t-b817045a = Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
-
-# pt: PC
-# tr: ПК
-t-2e000424 = ПК
 
 # pt: Pareando…
 # tr: Связываем…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = Получение
 # pt: Receber a música do PC
 # tr: Получать музыку с ПК
 t-9e9dbcea = Получать музыку с ПК
-
-# pt: Sincronizar agora
-# tr: Синхронизировать сейчас
-t-6f06ac6d = Синхронизировать сейчас
 
 # pt: Subir o volume do PC
 # tr: Увеличить громкость ПК
@@ -2188,10 +2308,6 @@ t-63f97ba4 = { $f } из { $esp } треков
 # tr:  · {n} в очереди
 t-1a8b0741 = {""} · { $n } в очереди
 
-# pt: Abrir o PC
-# tr: Открыть ПК
-t-38bfb2c3 = Открыть ПК
-
 # pt: Amigos no Soulseek
 # tr: Друзья в Soulseek
 t-b8035fc3 = Друзья в Soulseek
@@ -2243,6 +2359,10 @@ t-470f1941 = Что вы слушали, по дням
 # pt: Ontem
 # tr: Вчера
 t-0bf5e492 = Вчера
+
+# pt: Parear, receber música e usar fora de casa
+# tr: Сопрягать, получать музыку и пользоваться вне дома
+t-1a3638a9 = Сопрягать, получать музыку и пользоваться вне дома
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Запросы, синхронизация и управление ПК
@@ -3924,6 +4044,10 @@ t-02a263b4 = Играть следующим
 # tr: Импорт из Spotify
 t-5b24e19a = Импорт из Spotify
 
+# pt: Tutorial
+# tr: Обучение
+t-862a694f = Обучение
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Википедия и Wikimedia Commons
 t-25b0411e = Википедия и Wikimedia Commons
@@ -4916,6 +5040,366 @@ t-b4c0421e = ИГРАЕТ ИЗ
 # tr: {n} {a0} из "{nome}" убрано из очереди
 t-60b6190f = { $n } { $a0 } из "{ $nome }" убрано из очереди
 
+# pt: "Começar rádio", no menu da música
+# tr: «Запустить радио» в меню песни
+t-4d45fa77 = «Запустить радио» в меню песни
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: «Запустить радио» в меню песни создаёт очередь похожих песен из вашей коллекции.
+t-dfc0ad41 = «Запустить радио» в меню песни создаёт очередь похожих песен из вашей коллекции.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: «Дополнить дискографию» в меню исполнителя показывает недостающие альбомы и позволяет запросить нужные.
+t-855da0be = «Дополнить дискографию» в меню исполнителя показывает недостающие альбомы и позволяет запросить нужные.
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: Аккаунт вошёл, но никто не ответил на тестовый поиск. Посмотрите, что может мешать.
+t-5a5f65a9 = Аккаунт вошёл, но никто не ответил на тестовый поиск. Посмотрите, что может мешать.
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: Аккаунт вошёл. Осталось проверить, отвечает ли сеть на поиск.
+t-9b73f133 = Аккаунт вошёл. Осталось проверить, отвечает ли сеть на поиск.
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: Аккаунт сохранён. Осталось подключиться и проверить, отвечает ли сеть.
+t-d5f93e74 = Аккаунт сохранён. Осталось подключиться и проверить, отвечает ли сеть.
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: В выбранной папке нет файлов, которые могли бы увидеть другие. Выберите другую или просканируйте её снова.
+t-20d22c9d = В выбранной папке нет файлов, которые могли бы увидеть другие. Выберите другую или просканируйте её снова.
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: Папка выбрана. Приложению ещё нужно прочитать её файлы.
+t-05cfb0bc = Папка выбрана. Приложению ещё нужно прочитать её файлы.
+
+# pt: A rede respondeu às suas buscas.
+# tr: Сеть ответила на ваши поиски.
+t-5d84ee08 = Сеть ответила на ваши поиски.
+
+# pt: Ainda não existe aqui
+# tr: Здесь пока недоступно
+t-23937027 = Здесь пока недоступно
+
+# pt: Amei, na sua biblioteca
+# tr: Любимое, в вашей библиотеке
+t-5f646ea1 = Любимое, в вашей библиотеке
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: Скачивается. Если человек занят, оно ждёт очереди в его списке.
+t-cf14c961 = Скачивается. Если человек занят, оно ждёт очереди в его списке.
+
+# pt: Buscar outra
+# tr: Искать другое
+t-336b51d0 = Искать другое
+
+# pt: Buscar uma música
+# tr: Искать песню
+t-f482b982 = Искать песню
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Пришло. Конвейер его разбирает.
+t-b0c561df = Пришло. Конвейер его разбирает.
+
+# pt: Como achar música nova
+# tr: Как найти новую музыку
+t-e6abdfa4 = Как найти новую музыку
+
+# pt: Como escolher um resultado
+# tr: Как выбрать результат
+t-5989d3eb = Как выбрать результат
+
+# pt: Como o Audiophile funciona
+# tr: Как работает Audiophile
+t-b24fbfe3 = Как работает Audiophile
+
+# pt: Configurações › Reprodução
+# tr: Настройки › Воспроизведение
+t-8dc9156f = Настройки › Воспроизведение
+
+# pt: Corrigir a conta
+# tr: Исправить аккаунт
+t-b1a913a0 = Исправить аккаунт
+
+# pt: Criar ou entrar
+# tr: Создать или войти
+t-90f95bae = Создать или войти
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: После загрузки всё делается само: проверяется, что файл целый, дополняются данные и обложка, и он сохраняется в нужную папку.
+t-fd4f35ca = После загрузки всё делается само: проверяется, что файл целый, дополняются данные и обложка, и он сохраняется в нужную папку.
+
+# pt: Descobertas
+# tr: Открытия
+t-f63d7c1a = Открытия
+
+# pt: Descobrir, só com o que você já tem
+# tr: Открывайте только с тем, что уже есть
+t-50246bf9 = Открывайте только с тем, что уже есть
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: От Spotify до нас: где что лежит
+t-eb651ff1 = От Spotify до нас: где что лежит
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: Отдавайте предпочтение тем, у кого есть свободное место: загрузка начинается сразу. Остальные встают в очередь.
+t-302a7aa8 = Отдавайте предпочтение тем, у кого есть свободное место: загрузка начинается сразу. Остальные встают в очередь.
+
+# pt: Entrando na rede…
+# tr: Подключение к сети…
+t-bfeeed51 = Подключение к сети…
+
+# pt: Equalizador
+# tr: Эквалайзер
+t-cfd3613c = Эквалайзер
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: Выберите папку с музыкой. Другие видят только то, что внутри.
+t-92e363fb = Выберите папку с музыкой. Другие видят только то, что внутри.
+
+# pt: Escolher outra
+# tr: Выбрать другую
+t-796759a5 = Выбрать другую
+
+# pt: Escolher uma pasta
+# tr: Выбрать папку
+t-32d290e2 = Выбрать папку
+
+# pt: Estatísticas, no app do celular
+# tr: Статистика, в приложении на телефоне
+t-3cee6464 = Статистика, в приложении на телефоне
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC сохраняет весь звук и занимает больше места. MP3 320 звучит очень хорошо и скачивается быстрее.
+t-d830bd91 = FLAC сохраняет весь звук и занимает больше места. MP3 320 звучит очень хорошо и скачивается быстрее.
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: Установите Audiophile на телефон, нажмите Сопрячь и наведите камеру на код, который здесь показан.
+t-1a304887 = Установите Audiophile на телефон, нажмите Сопрячь и наведите камеру на код, который здесь показан.
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: Уже в вашей коллекции. Послушайте: шаг отмечается в середине песни.
+t-ce95f941 = Уже в вашей коллекции. Послушайте: шаг отмечается в середине песни.
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Читаем общие папки…
+t-b031d77b = Читаем общие папки…
+
+# pt: Ler de novo
+# tr: Прочитать заново
+t-2e9317c5 = Прочитать заново
+
+# pt: Letra e fila
+# tr: Текст и очередь
+t-32b0f706 = Текст и очередь
+
+# pt: Ligar a Esteira
+# tr: Включить Конвейер
+t-da75ad7c = Включить Конвейер
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: Отправка на телефон: {la} из {vao} песен.
+t-3ef37cb5 = Отправка на телефон: { $la } из { $vao } песен.
+
+# pt: Modo offline
+# tr: Автономный режим
+t-abfd344b = Автономный режим
+
+# pt: Músicas curtidas
+# tr: Любимые песни
+t-87d6fec9 = Любимые песни
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: В Spotify музыка лежит на их серверах. Здесь она ваша: файлы на вашем компьютере.
+t-fcd2c529 = В Spotify музыка лежит на их серверах. Здесь она ваша: файлы на вашем компьютере.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: В конце он готовит копию, которая идёт на телефон. Если нужна ваша помощь, запрос появится в разделе «Ждёт вас».
+t-b6925e21 = В конце он готовит копию, которая идёт на телефон. Если нужна ваша помощь, запрос появится в разделе «Ждёт вас».
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: Ничего не нашли? Попробуйте только исполнителя или часть названия. В Список желаний приложение время от времени повторяет поиск за вас.
+t-ddb02b96 = Ничего не нашли? Попробуйте только исполнителя или часть названия. В Список желаний приложение время от времени повторяет поиск за вас.
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: Не нужно: музыка уже ваш файл
+t-254583f4 = Не нужно: музыка уже ваш файл
+
+# pt: Não uso o Spotify
+# tr: Я не пользуюсь Spotify
+t-340d1b3e = Я не пользуюсь Spotify
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: «Открытия» проигрывают фрагменты музыки, которая у вас уже есть, но которую вы почти не слушаете.
+t-a2d0e721 = «Открытия» проигрывают фрагменты музыки, которая у вас уже есть, но которую вы почти не слушаете.
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: ПК ищет, скачивает, разбирает и проигрывает. Телефон получает с ПК копию того, что вы выбрали, и проигрывает её без интернета.
+t-913e4a01 = ПК ищет, скачивает, разбирает и проигрывает. Телефон получает с ПК копию того, что вы выбрали, и проигрывает её без интернета.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek отклонил вход: {m}
+t-63bb9cac = Soulseek отклонил вход: { $m }
+
+# pt: O celular controla o que toca no PC
+# tr: Телефон управляет тем, что играет на ПК
+t-c4207f0d = Телефон управляет тем, что играет на ПК
+
+# pt: O celular fora de casa
+# tr: Телефон вне дома
+t-fba5769f = Телефон вне дома
+
+# pt: O celular já terminou uma sincronização.
+# tr: Телефон завершил синхронизацию.
+t-5cb4ba1f = Телефон завершил синхронизацию.
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: Телефон пытается связаться с ПК напрямую. Когда сеть этого не позволяет, он идёт более медленным путём, а большая музыка ждёт прямого соединения.
+t-75da4e11 = Телефон пытается связаться с ПК напрямую. Когда сеть этого не позволяет, он идёт более медленным путём, а большая музыка ждёт прямого соединения.
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: Имя вашего аккаунта публично, а другие видят только папки, которыми вы делитесь.
+t-876219cb = Имя вашего аккаунта публично, а другие видят только папки, которыми вы делитесь.
+
+# pt: O que a Esteira faz
+# tr: Что делает Конвейер
+t-ec81ed7a = Что делает Конвейер
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: То, что уже ушло на телефон, играет где угодно, без интернета.
+t-777a71f8 = То, что уже ушло на телефон, играет где угодно, без интернета.
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: То, что вы принесли из Spotify, уже здесь.
+t-9f543fd6 = То, что вы принесли из Spotify, уже здесь.
+
+# pt: O que é o Soulseek
+# tr: Что такое Soulseek
+t-b1149a2f = Что такое Soulseek
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
+t-ff18263a = Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
+
+# pt: Os botões na barra de baixo
+# tr: Кнопки на нижней панели
+t-e7fffd3f = Кнопки на нижней панели
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: Чтобы запросить или получить музыку вне дома, ПК должен быть включён, с открытым Audiophile.
+t-59c589d8 = Чтобы запросить или получить музыку вне дома, ПК должен быть включён, с открытым Audiophile.
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: Сопряжено. Теперь на телефоне нажмите Синхронизировать сейчас.
+t-84c4905a = Сопряжено. Теперь на телефоне нажмите Синхронизировать сейчас.
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: Сопряжено. Музыки, готовой к отправке, пока нет: телефон получает то, что выходит из Конвейера.
+t-f3fde1f6 = Сопряжено. Музыки, готовой к отправке, пока нет: телефон получает то, что выходит из Конвейера.
+
+# pt: Parear o celular
+# tr: Сопрячь телефон
+t-562ffa57 = Сопрячь телефон
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Спрашиваем сеть: это может занять до 30 секунд.
+t-ec4aa2f1 = Спрашиваем сеть: это может занять до 30 секунд.
+
+# pt: Playlists, na barra lateral
+# tr: Плейлисты, на боковой панели
+t-1c670dc6 = Плейлисты, на боковой панели
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Поэтому один и тот же поиск меняется ото дня ко дню, а загрузка может ждать очереди или остановиться, если человек выключит компьютер.
+t-c2bc0e3d = Поэтому один и тот же поиск меняется ото дня ко дню, а загрузка может ждать очереди или остановиться, если человек выключит компьютер.
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: Сначала включите Конвейер: он разбирает то, что приходит, и кладёт в вашу коллекцию.
+t-1c8d741f = Сначала включите Конвейер: он разбирает то, что приходит, и кладёт в вашу коллекцию.
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: Найдите песню, которая нравится, и скачайте один из результатов.
+t-9be7b6b7 = Найдите песню, которая нравится, и скачайте один из результатов.
+
+# pt: Retrospectiva
+# tr: Итоги года
+t-02f9a196 = Итоги года
+
+# pt: Rádio da música
+# tr: Радио песни
+t-a7a642a0 = Радио песни
+
+# pt: Seguir artistas
+# tr: Подписаться на исполнителей
+t-9ff8fa1d = Подписаться на исполнителей
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: Проверить поиск
+t-c5070567 = Проверить поиск
+
+# pt: Tocar agora
+# tr: Играть сейчас
+t-b70ab696 = Играть сейчас
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: Устройство хочет подключиться. Проверьте имя и разрешите.
+t-371b0bf5 = Устройство хочет подключиться. Проверьте имя и разрешите.
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: Достаточно свободного имени и пароля. Почта и регистрационная форма не нужны.
+t-ccdd41fe = Достаточно свободного имени и пароля. Почта и регистрационная форма не нужны.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: Один запрос остановился и нужен вам: причину смотрите в Конвейере.
+t-70106ac6 = Один запрос остановился и нужен вам: причину смотрите в Конвейере.
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: Сайт создаёт файл с вашими списками, и приложение само находит его в папке «Загрузки».
+t-d7a55e28 = Сайт создаёт файл с вашими списками, и приложение само находит его в папке «Загрузки».
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: Песня, которую скачало приложение, уже звучала.
+t-d3ac08c1 = Песня, которую скачало приложение, уже звучала.
+
+# pt: Ver as pastas
+# tr: Показать папки
+t-c5e8a3ba = Показать папки
+
+# pt: Ver na Esteira
+# tr: Показать в Конвейере
+t-62b50240 = Показать в Конвейере
+
+# pt: Ver o que atrapalha
+# tr: Показать, что мешает
+t-bd9292c8 = Показать, что мешает
+
+# pt: Ver o que veio
+# tr: Показать, что пришло
+t-fb52a7d3 = Показать, что пришло
+
+# pt: Ver os aparelhos
+# tr: Показать устройства
+t-21418bb7 = Показать устройства
+
+# pt: Você compartilha {a0}.
+# tr: Вы делитесь: {a0}.
+t-8be4fdc3 = Вы делитесь: { $a0 }.
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: Вы сказали, что не пользуетесь этим. Если передумаете, просто вернитесь сюда.
+t-6eb45c78 = Вы сказали, что не пользуетесь этим. Если передумаете, просто вернитесь сюда.
+
+# pt: Você já compartilha músicas.
+# tr: Вы уже делитесь музыкой.
+t-d8c6ac85 = Вы уже делитесь музыкой.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: Это сеть, в которой люди обмениваются своими коллекциями. Централизованного каталога нет: каждый результат: файл на чьём-то компьютере.
+t-14d92885 = Это сеть, в которой люди обмениваются своими коллекциями. Централизованного каталога нет: каждый результат: файл на чьём-то компьютере.
+
 # pt: Esconder do Início
 # tr: Скрыть с главного экрана
 t-4c56ab2b = Скрыть с главного экрана
@@ -5797,10 +6281,6 @@ t-350315b8 = Добро пожаловать в Audiophile
 # tr: Начать
 t-4fbc898c = Начать
 
-# pt: Começar a ouvir
-# tr: Начать слушать
-t-a18b779a = Начать слушать
-
 # pt: Continuar
 # tr: Продолжить
 t-b9c116de = Продолжить
@@ -5849,10 +6329,6 @@ t-b2226d04 = ТЕМА
 # tr: Тема и цвет акцента. Когда играет трек, цвет берётся из обложки; этот применяется, если у обложки нет цвета. Всё это находится в Настройки → Оформление.
 t-dd0422d1 = Тема и цвет акцента. Когда играет трек, цвет берётся из обложки; этот применяется, если у обложки нет цвета. Всё это находится в Настройки → Оформление.
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: Перенесите свои любимые треки и плейлисты. Это можно сделать позже, на странице Главная.
-t-bd9cc171 = Перенесите свои любимые треки и плейлисты. Это можно сделать позже, на странице Главная.
-
 # pt: Um pedido
 # tr: Просьба
 t-58ed8214 = Просьба
@@ -5860,10 +6336,6 @@ t-58ed8214 = Просьба
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Плеер для вашей коллекции: звук идёт как есть в файле, обложки задают цвет, и ничто не отвлекает от музыки. Два быстрых шага.
 t-156c40e0 = Плеер для вашей коллекции: звук идёт как есть в файле, обложки задают цвет, и ничто не отвлекает от музыки. Два быстрых шага.
-
-# pt: Vem do Spotify?
-# tr: Вы из Spotify?
-t-0c1955d7 = Вы из Spotify?
 
 # pt: pula as boas-vindas
 # tr: пропускает приветствие
@@ -6804,10 +7276,6 @@ t-02b501eb = Пока конвейер работает, Windows не засып
 # pt: Entre as faixas
 # tr: Между треками
 t-403a53cb = Между треками
-
-# pt: Equalizador
-# tr: Эквалайзер
-t-cfd3613c = Эквалайзер
 
 # pt: Erros
 # tr: Ошибки
@@ -8349,6 +8817,162 @@ t-8b4ef3be = Только это, и ничего больше, покидает
 # tr: Это мелочь
 t-f2edd7de = Это мелочь
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: Сеть существует только потому, что люди делятся, и многие позволяют скачивать только тем, кто тоже делится.
+t-66b92f86 = Сеть существует только потому, что люди делятся, и многие позволяют скачивать только тем, кто тоже делится.
+
+# pt: Abrir o tutorial
+# tr: Открыть обучение
+t-63002950 = Открыть обучение
+
+# pt: Arrumar
+# tr: Разобрать
+t-9c3f5cfd = Разобрать
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: Так вы начнёте с любимых песен и плейлистов, а не с нуля.
+t-14593091 = Так вы начнёте с любимых песен и плейлистов, а не с нуля.
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: Пять шагов, выполняемых на настоящих экранах. Приложение само отмечает, что получилось.
+t-a5b25764 = Пять шагов, выполняемых на настоящих экранах. Приложение само отмечает, что получилось.
+
+# pt: Começar o tutorial
+# tr: Начать обучение
+t-f491ea95 = Начать обучение
+
+# pt: Compartilhar uma pasta
+# tr: Открыть общий доступ к папке
+t-ae8e47e7 = Открыть общий доступ к папке
+
+# pt: Contar
+# tr: Обратная связь
+t-f5d5f602 = Обратная связь
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: Потом оно останется в верхнем меню, в разделе Помощь.
+t-7de973fa = Потом оно останется в верхнем меню, в разделе Помощь.
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: Позже попробуйте выйти из Wi-Fi и синхронизировать с телефона. Результат появится там, в обучении приложения.
+t-793a5d62 = Позже попробуйте выйти из Wi-Fi и синхронизировать с телефона. Результат появится там, в обучении приложения.
+
+# pt: Dúvidas rápidas
+# tr: Быстрые вопросы
+t-61536cb8 = Быстрые вопросы
+
+# pt: Entendi
+# tr: Понятно
+t-e077616a = Понятно
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: Пройдите весь путь один раз, от запроса до воспроизведения, чтобы увидеть, как это работает.
+t-e98bd049 = Пройдите весь путь один раз, от запроса до воспроизведения, чтобы увидеть, как это работает.
+
+# pt: Feito
+# tr: Готово
+t-904f0a12 = Готово
+
+# pt: Levar para o celular
+# tr: Перенести на телефон
+t-878ce430 = Перенести на телефон
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: На телефоне, в разделе «Что я получаю с ПК», вы выбираете, что придёт: всё или только некоторых исполнителей и плейлисты.
+t-53eacf6a = На телефоне, в разделе «Что я получаю с ПК», вы выбираете, что придёт: всё или только некоторых исполнителей и плейлисты.
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: Не сопрягли? Оставьте оба устройства в одной сети Wi-Fi, с открытым приложением на обоих, и создайте новый код.
+t-f70f89b0 = Не сопрягли? Оставьте оба устройства в одной сети Wi-Fi, с открытым приложением на обоих, и создайте новый код.
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: Застряли? Возможно, человек выключил компьютер. Попробуйте другой результат со свободным местом.
+t-f8614a86 = Застряли? Возможно, человек выключил компьютер. Попробуйте другой результат со свободным местом.
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: Файл не появился? Перетащите его на экран Spotify.
+t-09d90ccc = Файл не появился? Перетащите его на экран Spotify.
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: Телефон получает вашу музыку и проигрывает её без интернета.
+t-862ac8c3 = Телефон получает вашу музыку и проигрывает её без интернета.
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: Обучение проведёт вас от первого поиска до музыки на телефоне.
+t-a5af99fc = Обучение проведёт вас от первого поиска до музыки на телефоне.
+
+# pt: Passo {a} de {b}
+# tr: Шаг {a} из {b}
+t-ac29b8ed = Шаг { $a } из { $b }
+
+# pt: Pedir
+# tr: Заказать
+t-619b6f35 = Заказать
+
+# pt: Precisa de atenção
+# tr: Требует внимания
+t-00d400fa = Требует внимания
+
+# pt: Primeiro download
+# tr: Первая загрузка
+t-21e4669c = Первая загрузка
+
+# pt: Próximo passo
+# tr: Следующий шаг
+t-69dc2764 = Следующий шаг
+
+# pt: Pulado
+# tr: Пропущено
+t-f7e1d734 = Пропущено
+
+# pt: Quer uma mão para começar?
+# tr: Нужна помощь, чтобы начать?
+t-79879d6f = Нужна помощь, чтобы начать?
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: Настоятельно рекомендую обучение: пять шагов на настоящих экранах, от первого поиска до музыки на телефоне. Если хотите сделать это позже, оно в верхнем меню, в разделе Помощь.
+t-7ccaaf3c = Настоятельно рекомендую обучение: пять шагов на настоящих экранах, от первого поиска до музыки на телефоне. Если хотите сделать это позже, оно в верхнем меню, в разделе Помощь.
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: Застряли на каком-то шаге? Скажите где: это помогает исправить для тех, кто придёт после.
+t-0ddb4146 = Застряли на каком-то шаге? Скажите где: это помогает исправить для тех, кто придёт после.
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: Аккаунт, который входит, не всегда работает. Поэтому шаг отмечается только тогда, когда кто-то ответит на поиск.
+t-159d0e29 = Аккаунт, который входит, не всегда работает. Поэтому шаг отмечается только тогда, когда кто-то ответит на поиск.
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: Большая папка при первом чтении занимает несколько минут. Приложением можно пользоваться дальше.
+t-390e2582 = Большая папка при первом чтении занимает несколько минут. Приложением можно пользоваться дальше.
+
+# pt: Vamos fazer juntos?
+# tr: Сделаем вместе?
+t-7264b6e1 = Сделаем вместе?
+
+# pt: Ver o tutorial
+# tr: Смотреть обучение
+t-b59cca73 = Смотреть обучение
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: Вы выполнили все пять шагов. Любой из них можно открыть снова в любой момент.
+t-08e26c73 = Вы выполнили все пять шагов. Любой из них можно открыть снова в любой момент.
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: Вы выполнили {a} из {b} шагов обучения.
+t-40918825 = Вы выполнили { $a } из { $b } шагов обучения.
+
+# pt: Voltar ao tutorial
+# tr: Назад к обучению
+t-2ebde0fb = Назад к обучению
+
+# pt: {a} de {b}
+# tr: {a} из {b}
+t-c040b39f = { $a } из { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: Сеть Soulseek: это путь, по которому приложение находит и скачивает музыку.
+t-6669962a = Сеть Soulseek: это путь, по которому приложение находит и скачивает музыку.
+
 # pt: Adicionar da biblioteca
 # tr: Добавить из медиатеки
 t-c7515538 = Добавить из медиатеки
@@ -8801,10 +9425,6 @@ t-fae3fd8a = Изменить правила
 # tr: Изменить правила…
 t-2b2e618a = Изменить правила…
 
-# pt: Entendi
-# tr: Понятно
-t-e077616a = Понятно
-
 # pt: Escolha uma playlist à esquerda.
 # tr: Выберите плейлист слева.
 t-de603032 = Выберите плейлист слева.
@@ -8920,10 +9540,6 @@ t-fa45ff46 = В дорогу
 # pt: Pedido
 # tr: Заказано
 t-017a30b4 = Заказано
-
-# pt: Pedir
-# tr: Заказать
-t-619b6f35 = Заказать
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: «Заказать» отправляет в конвейер: он ищет, скачивает и доставляет до самого телефона.
@@ -9401,10 +10017,6 @@ t-902552be = «Включая» и «Исключая»: слова или ре�
 # tr: Общий доступ: {a0} в {a1}
 t-c679416f = Общий доступ: { $a0 } в { $a1 }
 
-# pt: Compartilhar uma pasta
-# tr: Открыть общий доступ к папке
-t-ae8e47e7 = Открыть общий доступ к папке
-
 # pt: Compartilhar é o combinado
 # tr: Делиться — таков уговор
 t-b7a21af6 = Делиться — таков уговор
@@ -9581,17 +10193,9 @@ t-7231e56f = Уже скачано
 # tr: У меня уже есть аккаунт
 t-bbc5aec0 = У меня уже есть аккаунт
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Читаем общие папки…
-t-b031d77b = Читаем общие папки…
-
 # pt: Lendo as pastas…
 # tr: Читаем папки…
 t-8ad66f5f = Читаем папки…
-
-# pt: Ler de novo
-# tr: Прочитать заново
-t-2e9317c5 = Прочитать заново
 
 # pt: Limite total
 # tr: Общий лимит
@@ -9745,10 +10349,6 @@ t-d89ef59b = Запрашиваем профиль…
 # tr: Запросить список и профиль снова
 t-2fc6573c = Запросить список и профиль снова
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Спрашиваем сеть: это может занять до 30 секунд.
-t-ec4aa2f1 = Спрашиваем сеть: это может занять до 30 секунд.
-
 # pt: Perguntando à rede…
 # tr: Спрашиваем сеть…
 t-72954b01 = Спрашиваем сеть…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = Попробуйте другое имя файла или поль
 # pt: Testar
 # tr: Проверить
 t-282d443a = Проверить
-
-# pt: Testar a busca
-# tr: Проверить поиск
-t-c5070567 = Проверить поиск
 
 # pt: Testar a porta
 # tr: Проверить порт
@@ -11165,10 +11761,6 @@ t-7346d141 = Читаю то, что пришло из Spotify
 # tr: Займёт около {a0} дней. Можно приостановить в любой момент.
 t-620ad507 = Займёт около { $a0 } дней. Можно приостановить в любой момент.
 
-# pt: Ligar a Esteira
-# tr: Включить Конвейер
-t-da75ad7c = Включить Конвейер
-
 # pt: Marque pelo menos uma linha
 # tr: Отметьте хотя бы одну строку
 t-3d4cdba9 = Отметьте хотя бы одну строку
@@ -11260,10 +11852,6 @@ t-7d5754cd = Ваши любимые треки, плейлисты и сохр�
 # pt: Só as curtidas
 # tr: Только любимые
 t-8946065b = Только любимые
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: Перенесите любимые треки, плейлисты и сохранённые альбомы за несколько минут.
-t-2fa65601 = Перенесите любимые треки, плейлисты и сохранённые альбомы за несколько минут.
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Повторный импорт добавляет только новое. Всё, что вы изменили здесь, останется.
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: Недостающие альбомы {a}
 t-73b4dd29 = Недостающие альбомы { $a }
+
+# pt: Ajuda
+# tr: Помощь
+t-304ee1f6 = Помощь
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: Друзья и чаты Soulseek (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = Не удалось сохранить настройки Soulseek:
 # tr: Не удалось включить Soulseek: {e}
 t-45f3acd2 = Не удалось включить Soulseek: { $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek отклонил вход: {m}
-t-63bb9cac = Soulseek отклонил вход: { $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Спектр доходит до самого верха, как у настоящего FLAC
 t-0aebd5a9 = Спектр доходит до самого верха, как у настоящего FLAC
@@ -11996,10 +12584,6 @@ t-444024d0 = Имя пользователя — до 30 символов, бе�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Что искать всегда (напр.: miles davis kind of blue)
 t-6d21d0a7 = Что искать всегда (напр.: miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
-t-ff18263a = Сервер принял данные, но не подтвердил аккаунт: поиск может вернуть пустой результат.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Сервер не подтвердил аккаунт {usuario}: выйдите и войдите снова или выберите другое имя

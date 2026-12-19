@@ -138,6 +138,7 @@ fun TelaVoce(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             LinhaVoce(Icones.history, tr("Histórico"), ultima?.let { trf("Por último: {titulo} · {v}", "titulo" to it.titulo, "v" to quandoCurto(it.quando)) } ?: tr("O que você ouviu, por dia")) { nav.abrir(Tela.Historico) }
             LinhaVoce(Icones.chartBar, tr("Estatísticas"), tr("Seu ano em música, artistas e horários")) { nav.abrir(Tela.Estatisticas) }
             LinhaVoce(Icones.settings, tr("Configurações e privacidade"), null) { nav.abrir(Tela.Configuracoes) }
+            LinhaVoce(Icones.graduationCap, tr("Tutorial"), tr("Parear, receber música e usar fora de casa")) { nav.abrir(Tela.Guia) }
             LinhaVoce(Icones.messageSquareHeart, tr("Feedback"), tr("Conte um problema, uma ideia ou o que achou")) { nav.abrir(Tela.Feedback) }
         }
     }

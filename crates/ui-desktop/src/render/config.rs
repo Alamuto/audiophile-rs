@@ -33,6 +33,20 @@ impl Casca {
             self.config_rolagem.set_offset(point(px(0.0), -max));
             cx.notify();
         }
+        // o tutorial trouxe a pessoa até aqui: rola até o botão dele, depois de o conteúdo novo assentar
+        if self.guia.rolar {
+            let (caixa, area) = (self.guia.caixa.get(), self.config_rolagem.bounds());
+            if let Some(b) = caixa
+                && self.v("secao_cfg", 1.0) > 0.98
+            {
+                let fora = f32::from(b.origin.y) - (f32::from(area.origin.y) + f32::from(area.size.height) * 0.4);
+                let y = f32::from(self.config_rolagem.offset().y) - fora;
+                let max = f32::from(self.config_rolagem.max_offset().y);
+                self.config_rolagem.set_offset(point(px(0.0), px(y.clamp(-max, 0.0))));
+                self.guia.rolar = false;
+            }
+            cx.notify();
+        }
         let consulta = crate::listas::dobrar_busca(&self.busca_config.read(cx).value());
         let k = self.v("secao_cfg", 1.0).clamp(0.0, 1.0);
 

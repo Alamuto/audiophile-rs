@@ -43,6 +43,7 @@ mod dormir_ui;
 mod esteira_ui;
 mod feedback_ui;
 mod fila_ui;
+mod guia_ui;
 mod historia_ui;
 mod ilhas;
 mod inicio_ui;

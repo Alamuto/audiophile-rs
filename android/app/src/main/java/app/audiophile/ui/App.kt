@@ -128,6 +128,8 @@ sealed interface Tela {
 
     data object Feedback : Tela
 
+    data object Guia : Tela
+
     /** R8.5: importar o backup do Auxio Plus. */
     data object ImportarAuxio : Tela
 
@@ -268,6 +270,7 @@ fun App() {
                         Tela.Historico -> TelaHistorico(c, nav, pad)
                         Tela.ImportarAuxio -> TelaImportarAuxio(nav, pad)
                         Tela.Feedback -> TelaFeedback(nav, pad)
+                        Tela.Guia -> TelaGuia(nav, pad)
                     }
                 }
             }
@@ -328,6 +331,8 @@ fun App() {
 
         // R7.12: a primeira execução guiada, por cima de tudo (quem já tinha dado acesso não vê)
         var boasVindas by remember { mutableStateOf(!estado.prefs.boasVindasVistas && !estado.permissao) }
+        // sem as boas-vindas na frente, o lembrete do tutorial conta a partir de agora
+        androidx.compose.runtime.LaunchedEffect(boasVindas) { if (!boasVindas) app.audiophile.Guia.convidado() }
         AnimatedVisibility(boasVindas, enter = fadeIn(tween(Tokens.msFade)), exit = fadeOut(tween(Tokens.msFade))) {
             BoasVindas(nav) {
                 estado.prefs.boasVindasVistas = true

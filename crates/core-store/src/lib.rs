@@ -13,6 +13,7 @@ pub mod aparelhos;
 pub mod consultas;
 pub mod diretorios;
 pub mod esteira;
+pub mod guia;
 pub mod migracao;
 pub mod religar;
 pub mod servicos;
@@ -38,6 +39,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0009_migracao.sql"),
     include_str!("../migracoes/0010_faixas_saidas.sql"),
     include_str!("../migracoes/0011_spotify.sql"),
+    include_str!("../migracoes/0012_rodada.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

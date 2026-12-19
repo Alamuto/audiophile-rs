@@ -98,8 +98,16 @@ impl Casca {
                     tr!("Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha."),
                 )
             };
+            let ajuda = self.link_ajuda("est_ajuda", crate::guia_ui::Topico::Esteira, v, cx);
+            let pe = div()
+                .flex()
+                .flex_col()
+                .items_center()
+                .gap(px(16.0))
+                .child(botao)
+                .child(ajuda);
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
-                Self::vazio_slsk("workflow", titulo, texto, false, Some(botao.into_any_element()), v),
+                Self::vazio_slsk("workflow", titulo, texto, false, Some(pe.into_any_element()), v),
                 2,
                 p,
             ));

@@ -962,52 +962,6 @@ impl Casca {
 
     // ------------------------------------------------------------------ fora da tela
 
-    /// O cartão do Início, até trazer ou dispensar.
-    pub(super) fn cartao_spotify_inicio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let nao = self.botao(
-            "sp_cartao_nao",
-            None,
-            tr!("Agora não"),
-            false,
-            v,
-            cx,
-            s(AcaoSpotify::Dispensar),
-        );
-        let sim = self.botao(
-            "sp_cartao_sim",
-            Some("heart"),
-            tr!("Trazer do Spotify"),
-            true,
-            v,
-            cx,
-            s(AcaoSpotify::Abrir),
-        );
-        div()
-            .p(px(18.0))
-            .rounded(px(t().raio.card))
-            .bg(v.ac_a(0.08))
-            .border_1()
-            .border_color(v.ac_a(0.25))
-            .flex()
-            .items_center()
-            .gap(px(16.0))
-            .child(
-                div()
-                    .flex_1()
-                    .min_w_0()
-                    .flex()
-                    .flex_col()
-                    .gap(px(4.0))
-                    .child(tipo(div(), t().tipo.headline).child(tr!("Vem do Spotify?")))
-                    .child(
-                        tipo(div(), t().tipo.callout)
-                            .text_color(v.fraco())
-                            .child(tr!("Traga suas curtidas, playlists e álbuns salvos em poucos minutos.")),
-                    ),
-            )
-            .child(div().flex().flex_none().gap(px(8.0)).child(nao).child(sim))
-    }
-
     /// Uma faixa do Spotify que a playlist ainda espera: apagada, sem ações.
     pub(super) fn linha_que_falta(
         &mut self,

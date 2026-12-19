@@ -204,4 +204,11 @@ class Preferencias(ctx: Context) {
 
     /** R7.12: a primeira execução guiada já foi vista (ou pulada). */
     var boasVindasVistas by bool("boas_vindas_vistas", false)
+
+    // ── o tutorial (Guia.kt): quando foi oferecido, e a chave do PC que provou cada passo ──
+    var guiaConviteEm by longo("guia_convite_em", 0L)
+    var guiaLembreteVisto by bool("guia_lembrete_visto", false)
+    var guiaPermitiu by texto("guia_permitiu", "")
+    var guiaRecebeu by texto("guia_recebeu", "")
+    var guiaFora by texto("guia_fora", "")
 }

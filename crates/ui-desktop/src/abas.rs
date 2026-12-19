@@ -45,6 +45,7 @@ pub fn e_ferramenta(t: Tela) -> bool {
             | Tela::Aparelhos
             | Tela::Feedback
             | Tela::Spotify
+            | Tela::Guia
             | Tela::Config
     )
 }

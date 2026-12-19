@@ -660,13 +660,13 @@ t-3af782af = Dostęp przyznany
 # tr: Dostęp przyznany · utworów: {n}
 t-3ced99fa = Dostęp przyznany · utworów: { $n }
 
+# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
+# tr: Naprawdę polecam samouczek: łączy ten telefon z komputerem i przenosi pierwszą muzykę. Jeśli wolisz zrobić to później, zostanie w Ty › Samouczek.
+t-417db0fb = Naprawdę polecam samouczek: łączy ten telefon z komputerem i przenosi pierwszą muzykę. Jeśli wolisz zrobić to później, zostanie w Ty › Samouczek.
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile odtwarza pliki z Twojego urządzenia w oryginalnej jakości, bez reklam i bez internetu. Pozwól mu odczytać folder Muzyka.
 t-874d80ea = Audiophile odtwarza pliki z Twojego urządzenia w oryginalnej jakości, bez reklam i bez internetu. Pozwól mu odczytać folder Muzyka.
-
-# pt: Pareie pelo QR para trazer a coleção, pedir álbuns e controlar um pelo outro. Dá para fazer depois, em Você › PC.
-# tr: Sparuj przez kod QR, aby przenieść kolekcję, zamawiać albumy i sterować jednym z drugiego. Możesz to zrobić później w Ty › PC.
-t-e4344b75 = Sparuj przez kod QR, aby przenieść kolekcję, zamawiać albumy i sterować jednym z drugiego. Możesz to zrobić później w Ty › PC.
 
 # pt: Permitir acesso
 # tr: Zezwól na dostęp
@@ -1836,6 +1836,142 @@ t-cb6c309d = Audiophile tworzy jedna osoba w wolnym czasie. Nie widzę, co dziej
 # tr: Tylko to, i nic więcej, wychodzi z twojego telefonu. Trafia do prywatnej skrzynki, którą czyta tylko twórca aplikacji. Kody między < > zastępują nazwy, pliki i adresy.
 t-b7c4b3a0 = Tylko to, i nic więcej, wychodzi z twojego telefonu. Trafia do prywatnej skrzynki, którą czyta tylko twórca aplikacji. Kody między < > zastępują nazwy, pliki i adresy.
 
+# pt: A música chega como arquivo e toca sem internet.
+# tr: Muzyka przychodzi jako pliki i odtwarza się bez internetu.
+t-3c455485 = Muzyka przychodzi jako pliki i odtwarza się bez internetu.
+
+# pt: A música do PC já está neste celular.
+# tr: Muzyka z komputera jest już w tym telefonie.
+t-94f87201 = Muzyka z komputera jest już w tym telefonie.
+
+# pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+# tr: Duża muzyka czeka na bezpośrednie połączenie. W tej samej sieci Wi-Fi co komputer przychodzi od razu.
+t-524c7723 = Duża muzyka czeka na bezpośrednie połączenie. W tej samej sieci Wi-Fi co komputer przychodzi od razu.
+
+# pt: A última tentativa parou: {motivo}
+# tr: Ostatnia próba się zatrzymała: {motivo}
+t-5dee8065 = Ostatnia próba się zatrzymała: { $motivo }
+
+# pt: Abrir o PC
+# tr: Otwórz PC
+t-38bfb2c3 = Otwórz PC
+
+# pt: Chamando o PC…
+# tr: Łączenie z komputerem…
+t-7aa4443c = Łączenie z komputerem…
+
+# pt: Desligue o Wi-Fi do celular por um minuto para testar.
+# tr: Wyłącz na minutę Wi-Fi w telefonie, żeby sprawdzić.
+t-957f9137 = Wyłącz na minutę Wi-Fi w telefonie, żeby sprawdzić.
+
+# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
+# tr: Od sparowania do odtwarzania muzyki tutaj. Aplikacja sama oznacza, co się udało.
+t-4a26d2ba = Od sparowania do odtwarzania muzyki tutaj. Aplikacja sama oznacza, co się udało.
+
+# pt: Escolher o que vem
+# tr: Wybierz, co przychodzi
+t-ee8f303c = Wybierz, co przychodzi
+
+# pt: Este celular recebe só o que você escolheu.
+# tr: Ten telefon dostaje tylko to, co wybrałeś.
+t-8863374c = Ten telefon dostaje tylko to, co wybrałeś.
+
+# pt: Falta permitir este celular no PC: abra Aparelhos por lá.
+# tr: Trzeba jeszcze zezwolić na ten telefon w komputerze: otwórz tam Urządzenia.
+t-66eff14a = Trzeba jeszcze zezwolić na ten telefon w komputerze: otwórz tam Urządzenia.
+
+# pt: Ler o QR do PC
+# tr: Zeskanuj kod QR z PC
+t-0cce3bfe = Zeskanuj kod QR z PC
+
+# pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
+# tr: Na komputerze otwórz Urządzenia. Potem zeskanuj tutaj kod, który tam się pojawi.
+t-483b3936 = Na komputerze otwórz Urządzenia. Potem zeskanuj tutaj kod, który tam się pojawi.
+
+# pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
+# tr: Nie startuje? Sprawdź, czy komputer jest włączony z otwartym Audiophile i czy oba urządzenia są w tej samej sieci Wi-Fi.
+t-6f24c95a = Nie startuje? Sprawdź, czy komputer jest włączony z otwartym Audiophile i czy oba urządzenia są w tej samej sieci Wi-Fi.
+
+# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
+# tr: Komputer nie ma jeszcze muzyki gotowej do wysłania. Pobierz tam coś i spróbuj ponownie.
+t-2022dd39 = Komputer nie ma jeszcze muzyki gotowej do wysłania. Pobierz tam coś i spróbuj ponownie.
+
+# pt: O PC já respondeu pelos dados móveis.
+# tr: Komputer już odpowiedział przez dane mobilne.
+t-6f5c28c0 = Komputer już odpowiedział przez dane mobilne.
+
+# pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
+# tr: Komputer nie odpowiedział w tej sieci. Sprawdź, czy jest włączony z otwartym Audiophile, i spróbuj ponownie za chwilę.
+t-3268b057 = Komputer nie odpowiedział w tej sieci. Sprawdź, czy jest włączony z otwartym Audiophile, i spróbuj ponownie za chwilę.
+
+# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
+# tr: PC odebrał temu telefonowi dostęp. Zapomnij PC i sparuj ponownie.
+t-1f74c3f0 = PC odebrał temu telefonowi dostęp. Zapomnij PC i sparuj ponownie.
+
+# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
+# tr: To, co jest już w telefonie, gra wszędzie. Ten test służy do zamawiania i odbierania muzyki poza domem.
+t-7f658399 = To, co jest już w telefonie, gra wszędzie. Ten test służy do zamawiania i odbierania muzyki poza domem.
+
+# pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
+# tr: Samouczek łączy ten telefon z Twoim komputerem i przenosi pierwszą muzykę. Potem zostanie w Ty › Samouczek.
+t-f8033c0c = Samouczek łączy ten telefon z Twoim komputerem i przenosi pierwszą muzykę. Potem zostanie w Ty › Samouczek.
+
+# pt: Outros jeitos de parear
+# tr: Inne sposoby parowania
+t-580c8f81 = Inne sposoby parowania
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Pareado com {pc}.
+# tr: Sparowano z {pc}.
+t-c06c71a5 = Sparowano z { $pc }.
+
+# pt: Primeiro pareie com o PC.
+# tr: Najpierw sparuj z komputerem.
+t-88e3b70d = Najpierw sparuj z komputerem.
+
+# pt: Receber a primeira música
+# tr: Odbierz pierwszą muzykę
+t-7418562b = Odbierz pierwszą muzykę
+
+# pt: Se quiser
+# tr: Jeśli chcesz
+t-5f2f739e = Jeśli chcesz
+
+# pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
+# tr: Twój telefon już odbiera muzykę z komputera. Każdy krok możesz obejrzeć ponownie, kiedy chcesz.
+t-a7e32aa3 = Twój telefon już odbiera muzykę z komputera. Każdy krok możesz obejrzeć ponownie, kiedy chcesz.
+
+# pt: Sincronizar agora
+# tr: Synchronizuj teraz
+t-6f06ac6d = Synchronizuj teraz
+
+# pt: Testar agora
+# tr: Testuj teraz
+t-354c3a36 = Testuj teraz
+
+# pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
+# tr: Dotknij Synchronizuj teraz i za pierwszym razem zostaw aplikację otwartą.
+t-c2534085 = Dotknij Synchronizuj teraz i za pierwszym razem zostaw aplikację otwartą.
+
+# pt: Usar fora de casa
+# tr: Korzystanie poza domem
+t-daef7eb1 = Korzystanie poza domem
+
+# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
+# tr: Przychodzi wszystko, dopóki nie wybierzesz. Możesz odbierać tylko wybranych wykonawców, albumy lub playlisty i oszczędzać miejsce.
+t-2b19231b = Przychodzi wszystko, dopóki nie wybierzesz. Możesz odbierać tylko wybranych wykonawców, albumy lub playlisty i oszczędzać miejsce.
+
+# pt: Você está nos dados móveis. O teste gasta quase nada.
+# tr: Jesteś na danych mobilnych. Test zużywa prawie nic.
+t-ca55f168 = Jesteś na danych mobilnych. Test zużywa prawie nic.
+
+# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
+# tr: To komputer wyszukuje i pobiera muzykę. Telefon go o nią prosi i dostaje kopię.
+t-c9bb9f60 = To komputer wyszukuje i pobiera muzykę. Telefon go o nią prosi i dostaje kopię.
+
 # pt:  · direto
 # tr:  · bezpośrednio
 t-d38f89fb = {""} · bezpośrednio
@@ -1888,10 +2024,6 @@ t-bc2e474a = Oczekiwanie na sieć komputera („Synchronizuj teraz” wysyła pr
 # tr: Zapomnij ten PC
 t-ec65ea08 = Zapomnij ten PC
 
-# pt: Ler o QR do PC
-# tr: Zeskanuj kod QR z PC
-t-0cce3bfe = Zeskanuj kod QR z PC
-
 # pt: Ligue o celular ao seu PC
 # tr: Połącz telefon z PC
 t-ef5dd88e = Połącz telefon z PC
@@ -1924,10 +2056,6 @@ t-75d21cec = Nie udało się odebrać: { $motivo }
 # tr: PC jest wyłączony lub offline. Prośby wysłane teraz trafiają do kolejki i zostaną wysłane, gdy wróci.
 t-2db648dd = PC jest wyłączony lub offline. Prośby wysłane teraz trafiają do kolejki i zostaną wysłane, gdy wróci.
 
-# pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
-# tr: PC odebrał temu telefonowi dostęp. Zapomnij PC i sparuj ponownie.
-t-1f74c3f0 = PC odebrał temu telefonowi dostęp. Zapomnij PC i sparuj ponownie.
-
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Telefon przestaje wysyłać prośby i synchronizować. Muzyka, która już dotarła, zostaje.
 t-40d983ac = Telefon przestaje wysyłać prośby i synchronizować. Muzyka, która już dotarła, zostaje.
@@ -1939,10 +2067,6 @@ t-8065b58b = To, co wybierzesz, przychodzi samo
 # pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
 # tr: Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
 t-b817045a = Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
-
-# pt: PC
-# tr: PC
-t-2e000424 = PC
 
 # pt: Pareando…
 # tr: Parowanie…
@@ -1971,10 +2095,6 @@ t-c6ac91f0 = Odbieranie
 # pt: Receber a música do PC
 # tr: Odbieraj muzykę z PC
 t-9e9dbcea = Odbieraj muzykę z PC
-
-# pt: Sincronizar agora
-# tr: Synchronizuj teraz
-t-6f06ac6d = Synchronizuj teraz
 
 # pt: Subir o volume do PC
 # tr: Zwiększ głośność PC
@@ -2188,10 +2308,6 @@ t-63f97ba4 = utworów: { $f } z { $esp }
 # tr:  · w kolejce: {n}
 t-1a8b0741 = {""} · w kolejce: { $n }
 
-# pt: Abrir o PC
-# tr: Otwórz PC
-t-38bfb2c3 = Otwórz PC
-
 # pt: Amigos no Soulseek
 # tr: Znajomi w Soulseek
 t-b8035fc3 = Znajomi w Soulseek
@@ -2243,6 +2359,10 @@ t-470f1941 = Czego słuchałeś(-aś), według dni
 # pt: Ontem
 # tr: Wczoraj
 t-0bf5e492 = Wczoraj
+
+# pt: Parear, receber música e usar fora de casa
+# tr: Parowanie, odbieranie muzyki i korzystanie poza domem
+t-1a3638a9 = Parowanie, odbieranie muzyki i korzystanie poza domem
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Prośby, synchronizacja i sterowanie PC
@@ -3924,6 +4044,10 @@ t-02a263b4 = Odtwórz jako następny
 # tr: Importuj z Spotify
 t-5b24e19a = Importuj z Spotify
 
+# pt: Tutorial
+# tr: Samouczek
+t-862a694f = Samouczek
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia i Wikimedia Commons
 t-25b0411e = Wikipedia i Wikimedia Commons
@@ -4916,6 +5040,366 @@ t-b4c0421e = ODTWARZANIE Z
 # tr: {n} {a0} z "{nome}" usunięto z kolejki
 t-60b6190f = { $n } { $a0 } z "{ $nome }" usunięto z kolejki
 
+# pt: "Começar rádio", no menu da música
+# tr: „Uruchom radio” w menu utworu
+t-4d45fa77 = „Uruchom radio” w menu utworu
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: „Uruchom radio” w menu utworu tworzy kolejkę podobnych utworów z Twojej kolekcji.
+t-dfc0ad41 = „Uruchom radio” w menu utworu tworzy kolejkę podobnych utworów z Twojej kolekcji.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: „Uzupełnij dyskografię” w menu wykonawcy pokazuje brakujące albumy i pozwala zamówić te, które chcesz.
+t-855da0be = „Uzupełnij dyskografię” w menu wykonawcy pokazuje brakujące albumy i pozwala zamówić te, które chcesz.
+
+# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
+# tr: Konto się zalogowało, ale nikt nie odpowiedział na testowe wyszukiwanie. Sprawdź, co może przeszkadzać.
+t-5a5f65a9 = Konto się zalogowało, ale nikt nie odpowiedział na testowe wyszukiwanie. Sprawdź, co może przeszkadzać.
+
+# pt: A conta entrou. Falta ver se a rede responde às buscas.
+# tr: Konto się zalogowało. Trzeba jeszcze sprawdzić, czy sieć odpowiada na wyszukiwania.
+t-9b73f133 = Konto się zalogowało. Trzeba jeszcze sprawdzić, czy sieć odpowiada na wyszukiwania.
+
+# pt: A conta está guardada. Falta conectar e ver se a rede responde.
+# tr: Konto jest zapisane. Trzeba się jeszcze połączyć i sprawdzić, czy sieć odpowiada.
+t-d5f93e74 = Konto jest zapisane. Trzeba się jeszcze połączyć i sprawdzić, czy sieć odpowiada.
+
+# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
+# tr: Wybrany folder nie ma żadnych plików, które inni mogliby zobaczyć. Wybierz inny albo skanuj ponownie.
+t-20d22c9d = Wybrany folder nie ma żadnych plików, które inni mogliby zobaczyć. Wybierz inny albo skanuj ponownie.
+
+# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
+# tr: Folder jest wybrany. Aplikacja musi jeszcze odczytać jego pliki.
+t-05cfb0bc = Folder jest wybrany. Aplikacja musi jeszcze odczytać jego pliki.
+
+# pt: A rede respondeu às suas buscas.
+# tr: Sieć odpowiedziała na Twoje wyszukiwania.
+t-5d84ee08 = Sieć odpowiedziała na Twoje wyszukiwania.
+
+# pt: Ainda não existe aqui
+# tr: Tu jeszcze niedostępne
+t-23937027 = Tu jeszcze niedostępne
+
+# pt: Amei, na sua biblioteca
+# tr: Polubione, w Twojej bibliotece
+t-5f646ea1 = Polubione, w Twojej bibliotece
+
+# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
+# tr: Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
+t-cf14c961 = Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
+
+# pt: Buscar outra
+# tr: Szukaj innego
+t-336b51d0 = Szukaj innego
+
+# pt: Buscar uma música
+# tr: Szukaj utworu
+t-f482b982 = Szukaj utworu
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Dotarło. Potok to porządkuje.
+t-b0c561df = Dotarło. Potok to porządkuje.
+
+# pt: Como achar música nova
+# tr: Jak znaleźć nową muzykę
+t-e6abdfa4 = Jak znaleźć nową muzykę
+
+# pt: Como escolher um resultado
+# tr: Jak wybrać wynik
+t-5989d3eb = Jak wybrać wynik
+
+# pt: Como o Audiophile funciona
+# tr: Jak działa Audiophile
+t-b24fbfe3 = Jak działa Audiophile
+
+# pt: Configurações › Reprodução
+# tr: Ustawienia › Odtwarzanie
+t-8dc9156f = Ustawienia › Odtwarzanie
+
+# pt: Corrigir a conta
+# tr: Napraw konto
+t-b1a913a0 = Napraw konto
+
+# pt: Criar ou entrar
+# tr: Utwórz lub zaloguj się
+t-90f95bae = Utwórz lub zaloguj się
+
+# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
+t-fd4f35ca = Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
+
+# pt: Descobertas
+# tr: Odkrycia
+t-f63d7c1a = Odkrycia
+
+# pt: Descobrir, só com o que você já tem
+# tr: Odkrywaj, tylko z tym, co już masz
+t-50246bf9 = Odkrywaj, tylko z tym, co już masz
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: Od Spotify do tego miejsca: gdzie jest co
+t-eb651ff1 = Od Spotify do tego miejsca: gdzie jest co
+
+# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
+# tr: Wybieraj osoby, które mają wolne miejsce: to zaczyna się od razu. Pozostałe trafiają do kolejki.
+t-302a7aa8 = Wybieraj osoby, które mają wolne miejsce: to zaczyna się od razu. Pozostałe trafiają do kolejki.
+
+# pt: Entrando na rede…
+# tr: Łączenie z siecią…
+t-bfeeed51 = Łączenie z siecią…
+
+# pt: Equalizador
+# tr: Korektor
+t-cfd3613c = Korektor
+
+# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
+# tr: Wybierz folder z muzyką. Inni widzą tylko to, co w nim jest.
+t-92e363fb = Wybierz folder z muzyką. Inni widzą tylko to, co w nim jest.
+
+# pt: Escolher outra
+# tr: Wybierz inny
+t-796759a5 = Wybierz inny
+
+# pt: Escolher uma pasta
+# tr: Wybierz folder
+t-32d290e2 = Wybierz folder
+
+# pt: Estatísticas, no app do celular
+# tr: Statystyki w aplikacji na telefon
+t-3cee6464 = Statystyki w aplikacji na telefon
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
+t-d830bd91 = FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
+
+# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
+# tr: Zainstaluj Audiophile na telefonie, dotknij Sparuj i skieruj na kod, który pojawia się tutaj.
+t-1a304887 = Zainstaluj Audiophile na telefonie, dotknij Sparuj i skieruj na kod, który pojawia się tutaj.
+
+# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
+# tr: Już jest w Twojej kolekcji. Posłuchaj: krok oznacza się w połowie utworu.
+t-ce95f941 = Już jest w Twojej kolekcji. Posłuchaj: krok oznacza się w połowie utworu.
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Czytam udostępnione foldery…
+t-b031d77b = Czytam udostępnione foldery…
+
+# pt: Ler de novo
+# tr: Czytaj ponownie
+t-2e9317c5 = Czytaj ponownie
+
+# pt: Letra e fila
+# tr: Tekst i kolejka
+t-32b0f706 = Tekst i kolejka
+
+# pt: Ligar a Esteira
+# tr: Włącz Potok
+t-da75ad7c = Włącz Potok
+
+# pt: Mandando para o celular: {la} de {vao} músicas.
+# tr: Wysyłanie na telefon: {la} z {vao} utworów.
+t-3ef37cb5 = Wysyłanie na telefon: { $la } z { $vao } utworów.
+
+# pt: Modo offline
+# tr: Tryb offline
+t-abfd344b = Tryb offline
+
+# pt: Músicas curtidas
+# tr: Ulubione utwory
+t-87d6fec9 = Ulubione utwory
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: W Spotify muzyka żyje na ich serwerach. Tutaj jest Twoja: pliki na Twoim komputerze.
+t-fcd2c529 = W Spotify muzyka żyje na ich serwerach. Tutaj jest Twoja: pliki na Twoim komputerze.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: Na końcu przygotowuje kopię, która idzie na telefon. Jeśli potrzebuje Ciebie, prośba pojawia się w „Czeka na Ciebie”.
+t-b6925e21 = Na końcu przygotowuje kopię, która idzie na telefon. Jeśli potrzebuje Ciebie, prośba pojawia się w „Czeka na Ciebie”.
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: Nic nie znaleziono? Spróbuj samego wykonawcy albo części tytułu. Na liście Wishlist aplikacja od czasu do czasu powtarza wyszukiwanie za Ciebie.
+t-ddb02b96 = Nic nie znaleziono? Spróbuj samego wykonawcy albo części tytułu. Na liście Wishlist aplikacja od czasu do czasu powtarza wyszukiwanie za Ciebie.
+
+# pt: Não precisa: a música já é um arquivo seu
+# tr: Nie trzeba: muzyka jest już Twoim plikiem
+t-254583f4 = Nie trzeba: muzyka jest już Twoim plikiem
+
+# pt: Não uso o Spotify
+# tr: Nie używam Spotify
+t-340d1b3e = Nie używam Spotify
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: Odkrywaj odtwarza fragmenty muzyki, którą już masz, a prawie jej nie słuchasz.
+t-a2d0e721 = Odkrywaj odtwarza fragmenty muzyki, którą już masz, a prawie jej nie słuchasz.
+
+# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
+# tr: Komputer wyszukuje, pobiera, porządkuje i odtwarza. Telefon dostaje od komputera kopię tego, co wybierzesz, i odtwarza ją bez internetu.
+t-913e4a01 = Komputer wyszukuje, pobiera, porządkuje i odtwarza. Telefon dostaje od komputera kopię tego, co wybierzesz, i odtwarza ją bez internetu.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek odrzucił logowanie: {m}
+t-63bb9cac = Soulseek odrzucił logowanie: { $m }
+
+# pt: O celular controla o que toca no PC
+# tr: Telefon steruje tym, co gra na komputerze
+t-c4207f0d = Telefon steruje tym, co gra na komputerze
+
+# pt: O celular fora de casa
+# tr: Telefon poza domem
+t-fba5769f = Telefon poza domem
+
+# pt: O celular já terminou uma sincronização.
+# tr: Telefon zakończył synchronizację.
+t-5cb4ba1f = Telefon zakończył synchronizację.
+
+# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
+# tr: Telefon próbuje rozmawiać z komputerem bezpośrednio. Gdy sieć na to nie pozwala, idzie wolniejszą drogą, a duża muzyka czeka na bezpośrednie połączenie.
+t-75da4e11 = Telefon próbuje rozmawiać z komputerem bezpośrednio. Gdy sieć na to nie pozwala, idzie wolniejszą drogą, a duża muzyka czeka na bezpośrednie połączenie.
+
+# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
+# tr: Nazwa Twojego konta jest publiczna, a inni widzą tylko foldery, którymi się dzielisz.
+t-876219cb = Nazwa Twojego konta jest publiczna, a inni widzą tylko foldery, którymi się dzielisz.
+
+# pt: O que a Esteira faz
+# tr: Co robi Potok
+t-ec81ed7a = Co robi Potok
+
+# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
+# tr: To, co już trafiło na telefon, gra wszędzie, bez internetu.
+t-777a71f8 = To, co już trafiło na telefon, gra wszędzie, bez internetu.
+
+# pt: O que você trouxe do Spotify já está aqui.
+# tr: To, co przywiozłeś ze Spotify, już tu jest.
+t-9f543fd6 = To, co przywiozłeś ze Spotify, już tu jest.
+
+# pt: O que é o Soulseek
+# tr: Czym jest Soulseek
+t-b1149a2f = Czym jest Soulseek
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
+t-ff18263a = Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
+
+# pt: Os botões na barra de baixo
+# tr: Przyciski na dolnym pasku
+t-e7fffd3f = Przyciski na dolnym pasku
+
+# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
+# tr: Żeby zamówić lub odebrać muzykę poza domem, komputer musi być włączony z otwartym Audiophile.
+t-59c589d8 = Żeby zamówić lub odebrać muzykę poza domem, komputer musi być włączony z otwartym Audiophile.
+
+# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
+# tr: Sparowano. Teraz na telefonie dotknij Synchronizuj teraz.
+t-84c4905a = Sparowano. Teraz na telefonie dotknij Synchronizuj teraz.
+
+# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
+# tr: Sparowano. Nie ma jeszcze muzyki gotowej do wysłania: telefon dostaje to, co wychodzi z Potoku.
+t-f3fde1f6 = Sparowano. Nie ma jeszcze muzyki gotowej do wysłania: telefon dostaje to, co wychodzi z Potoku.
+
+# pt: Parear o celular
+# tr: Sparuj telefon
+t-562ffa57 = Sparuj telefon
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Pytanie sieci: może to potrwać do 30 sekund.
+t-ec4aa2f1 = Pytanie sieci: może to potrwać do 30 sekund.
+
+# pt: Playlists, na barra lateral
+# tr: Playlisty, na pasku bocznym
+t-1c670dc6 = Playlisty, na pasku bocznym
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
+t-c2bc0e3d = Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
+
+# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
+# tr: Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
+t-1c8d741f = Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
+
+# pt: Procure uma música de que você gosta e baixe um dos resultados.
+# tr: Wyszukaj utwór, który lubisz, i pobierz jeden z wyników.
+t-9be7b6b7 = Wyszukaj utwór, który lubisz, i pobierz jeden z wyników.
+
+# pt: Retrospectiva
+# tr: Wrapped
+t-02f9a196 = Wrapped
+
+# pt: Rádio da música
+# tr: Radio utworu
+t-a7a642a0 = Radio utworu
+
+# pt: Seguir artistas
+# tr: Obserwuj wykonawców
+t-9ff8fa1d = Obserwuj wykonawców
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: Testar a busca
+# tr: Przetestuj wyszukiwanie
+t-c5070567 = Przetestuj wyszukiwanie
+
+# pt: Tocar agora
+# tr: Odtwórz teraz
+t-b70ab696 = Odtwórz teraz
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: Urządzenie chce dołączyć. Sprawdź nazwę i pozwól.
+t-371b0bf5 = Urządzenie chce dołączyć. Sprawdź nazwę i pozwól.
+
+# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
+# tr: Wystarczy wolna nazwa i hasło. Nie wymaga e-maila ani formularza rejestracyjnego.
+t-ccdd41fe = Wystarczy wolna nazwa i hasło. Nie wymaga e-maila ani formularza rejestracyjnego.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: Jedna prośba się zatrzymała i potrzebuje Ciebie: zobacz powód w Potoku.
+t-70106ac6 = Jedna prośba się zatrzymała i potrzebuje Ciebie: zobacz powód w Potoku.
+
+# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
+# tr: Strona tworzy plik z Twoimi listami, a aplikacja sama znajduje go w folderze Pobrane.
+t-d7a55e28 = Strona tworzy plik z Twoimi listami, a aplikacja sama znajduje go w folderze Pobrane.
+
+# pt: Uma música baixada pelo app já tocou.
+# tr: Utwór pobrany przez aplikację już został odtworzony.
+t-d3ac08c1 = Utwór pobrany przez aplikację już został odtworzony.
+
+# pt: Ver as pastas
+# tr: Zobacz foldery
+t-c5e8a3ba = Zobacz foldery
+
+# pt: Ver na Esteira
+# tr: Zobacz w Potoku
+t-62b50240 = Zobacz w Potoku
+
+# pt: Ver o que atrapalha
+# tr: Zobacz, co przeszkadza
+t-bd9292c8 = Zobacz, co przeszkadza
+
+# pt: Ver o que veio
+# tr: Zobacz, co przyszło
+t-fb52a7d3 = Zobacz, co przyszło
+
+# pt: Ver os aparelhos
+# tr: Zobacz urządzenia
+t-21418bb7 = Zobacz urządzenia
+
+# pt: Você compartilha {a0}.
+# tr: Udostępniasz {a0}.
+t-8be4fdc3 = Udostępniasz { $a0 }.
+
+# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
+# tr: Mówiłeś, że nie używasz. Jeśli zmienisz zdanie, wróć tutaj.
+t-6eb45c78 = Mówiłeś, że nie używasz. Jeśli zmienisz zdanie, wróć tutaj.
+
+# pt: Você já compartilha músicas.
+# tr: Już udostępniasz muzykę.
+t-d8c6ac85 = Już udostępniasz muzykę.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: To sieć, w której ludzie wymieniają się własnymi kolekcjami. Nie ma centralnego katalogu: każdy wynik to plik na czyimś komputerze.
+t-14d92885 = To sieć, w której ludzie wymieniają się własnymi kolekcjami. Nie ma centralnego katalogu: każdy wynik to plik na czyimś komputerze.
+
 # pt: Esconder do Início
 # tr: Ukryj ze Startu
 t-4c56ab2b = Ukryj ze Startu
@@ -5797,10 +6281,6 @@ t-350315b8 = Witaj w Audiophile
 # tr: Zaczynamy
 t-4fbc898c = Zaczynamy
 
-# pt: Começar a ouvir
-# tr: Zacznij słuchać
-t-a18b779a = Zacznij słuchać
-
 # pt: Continuar
 # tr: Kontynuuj
 t-b9c116de = Kontynuuj
@@ -5849,10 +6329,6 @@ t-b2226d04 = MOTYW
 # tr: Motyw i kolor wiodący. Gdy gra utwór, kolor pochodzi z okładki; ten działa, gdy okładka nie ma koloru. Wszystko jest w Ustawienia → Wygląd.
 t-dd0422d1 = Motyw i kolor wiodący. Gdy gra utwór, kolor pochodzi z okładki; ten działa, gdy okładka nie ma koloru. Wszystko jest w Ustawienia → Wygląd.
 
-# pt: Traga suas curtidas e playlists. Dá para fazer depois, pelo Início.
-# tr: Przenieś swoje polubione utwory i playlisty. Możesz to też zrobić później, ze Startu.
-t-bd9cc171 = Przenieś swoje polubione utwory i playlisty. Możesz to też zrobić później, ze Startu.
-
 # pt: Um pedido
 # tr: Prośba
 t-58ed8214 = Prośba
@@ -5860,10 +6336,6 @@ t-58ed8214 = Prośba
 # pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
 # tr: Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak jak w pliku, okładki nadają kolor i nic nie konkuruje z muzyką o uwagę. Dwa szybkie kroki.
 t-156c40e0 = Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak jak w pliku, okładki nadają kolor i nic nie konkuruje z muzyką o uwagę. Dwa szybkie kroki.
-
-# pt: Vem do Spotify?
-# tr: Przychodzisz ze Spotify?
-t-0c1955d7 = Przychodzisz ze Spotify?
 
 # pt: pula as boas-vindas
 # tr: pomija powitanie
@@ -6804,10 +7276,6 @@ t-02b501eb = Gdy potok pracuje, Windows nie przechodzi w uśpienie
 # pt: Entre as faixas
 # tr: Między utworami
 t-403a53cb = Między utworami
-
-# pt: Equalizador
-# tr: Korektor
-t-cfd3613c = Korektor
 
 # pt: Erros
 # tr: Błędy
@@ -8349,6 +8817,162 @@ t-8b4ef3be = Tylko to, i nic więcej, opuszcza twój komputer. Trafia do prywatn
 # tr: To drobiazg
 t-f2edd7de = To drobiazg
 
+# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
+# tr: Sieć istnieje tylko dlatego, że ludzie się dzielą, a wielu pozwala pobierać tylko tym, którzy sami się dzielą.
+t-66b92f86 = Sieć istnieje tylko dlatego, że ludzie się dzielą, a wielu pozwala pobierać tylko tym, którzy sami się dzielą.
+
+# pt: Abrir o tutorial
+# tr: Otwórz samouczek
+t-63002950 = Otwórz samouczek
+
+# pt: Arrumar
+# tr: Uporządkuj
+t-9c3f5cfd = Uporządkuj
+
+# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
+# tr: Dzięki temu zaczynasz od polubionych utworów i playlist, a nie od zera.
+t-14593091 = Dzięki temu zaczynasz od polubionych utworów i playlist, a nie od zera.
+
+# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
+# tr: Pięć kroków, wykonanych na prawdziwych ekranach. Aplikacja sama oznacza, co się udało.
+t-a5b25764 = Pięć kroków, wykonanych na prawdziwych ekranach. Aplikacja sama oznacza, co się udało.
+
+# pt: Começar o tutorial
+# tr: Zacznij samouczek
+t-f491ea95 = Zacznij samouczek
+
+# pt: Compartilhar uma pasta
+# tr: Udostępnij folder
+t-ae8e47e7 = Udostępnij folder
+
+# pt: Contar
+# tr: Opinie
+t-f5d5f602 = Opinie
+
+# pt: Depois, ele fica no menu do topo, em Ajuda.
+# tr: Potem zostanie w górnym menu, pod Pomocą.
+t-7de973fa = Potem zostanie w górnym menu, pod Pomocą.
+
+# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
+# tr: Później spróbuj wyjść z Wi-Fi i zsynchronizować z telefonu. Wynik pojawi się tam, w samouczku aplikacji.
+t-793a5d62 = Później spróbuj wyjść z Wi-Fi i zsynchronizować z telefonu. Wynik pojawi się tam, w samouczku aplikacji.
+
+# pt: Dúvidas rápidas
+# tr: Szybkie pytania
+t-61536cb8 = Szybkie pytania
+
+# pt: Entendi
+# tr: Rozumiem
+t-e077616a = Rozumiem
+
+# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
+# tr: Przejdź całą drogę raz, od zamówienia do odtwarzania, żeby zobaczyć, jak to działa.
+t-e98bd049 = Przejdź całą drogę raz, od zamówienia do odtwarzania, żeby zobaczyć, jak to działa.
+
+# pt: Feito
+# tr: Gotowe
+t-904f0a12 = Gotowe
+
+# pt: Levar para o celular
+# tr: Przenieś na telefon
+t-878ce430 = Przenieś na telefon
+
+# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
+# tr: W telefonie, w „Co odbieram z PC”, wybierasz, co przychodzi: wszystko albo tylko wybranych wykonawców i playlisty.
+t-53eacf6a = W telefonie, w „Co odbieram z PC”, wybierasz, co przychodzi: wszystko albo tylko wybranych wykonawców i playlisty.
+
+# pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
+# tr: Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
+t-f70f89b0 = Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
+
+# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
+# tr: Utknąłeś? Może osoba wyłączyła komputer. Spróbuj innego wyniku z wolnym miejscem.
+t-f8614a86 = Utknąłeś? Może osoba wyłączyła komputer. Spróbuj innego wyniku z wolnym miejscem.
+
+# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
+# tr: Plik się nie pojawił? Przeciągnij go na ekran Spotify.
+t-09d90ccc = Plik się nie pojawił? Przeciągnij go na ekran Spotify.
+
+# pt: O celular recebe as suas músicas e toca sem internet.
+# tr: Telefon odbiera Twoją muzykę i odtwarza ją bez internetu.
+t-862ac8c3 = Telefon odbiera Twoją muzykę i odtwarza ją bez internetu.
+
+# pt: O tutorial leva você da primeira busca até a música no celular.
+# tr: Samouczek prowadzi Cię od pierwszego wyszukiwania do muzyki w telefonie.
+t-a5af99fc = Samouczek prowadzi Cię od pierwszego wyszukiwania do muzyki w telefonie.
+
+# pt: Passo {a} de {b}
+# tr: Krok {a} z {b}
+t-ac29b8ed = Krok { $a } z { $b }
+
+# pt: Pedir
+# tr: Poproś
+t-619b6f35 = Poproś
+
+# pt: Precisa de atenção
+# tr: Wymaga uwagi
+t-00d400fa = Wymaga uwagi
+
+# pt: Primeiro download
+# tr: Pierwsze pobranie
+t-21e4669c = Pierwsze pobranie
+
+# pt: Próximo passo
+# tr: Następny krok
+t-69dc2764 = Następny krok
+
+# pt: Pulado
+# tr: Pominięte
+t-f7e1d734 = Pominięte
+
+# pt: Quer uma mão para começar?
+# tr: Chcesz pomocy na start?
+t-79879d6f = Chcesz pomocy na start?
+
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
+# tr: Naprawdę polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania do muzyki w telefonie. Jeśli wolisz zrobić to później, jest w górnym menu, pod Pomocą.
+t-7ccaaf3c = Naprawdę polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania do muzyki w telefonie. Jeśli wolisz zrobić to później, jest w górnym menu, pod Pomocą.
+
+# pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
+# tr: Utknąłeś na jakimś kroku? Powiedz gdzie: to pomaga naprawić dla kolejnych osób.
+t-0ddb4146 = Utknąłeś na jakimś kroku? Powiedz gdzie: to pomaga naprawić dla kolejnych osób.
+
+# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
+# tr: Konto, które się loguje, nie zawsze działa. Dlatego krok oznacza się dopiero wtedy, gdy ktoś odpowie na wyszukiwanie.
+t-159d0e29 = Konto, które się loguje, nie zawsze działa. Dlatego krok oznacza się dopiero wtedy, gdy ktoś odpowie na wyszukiwanie.
+
+# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
+# tr: Duży folder przy pierwszym odczycie potrzebuje kilku minut. Możesz dalej korzystać z aplikacji.
+t-390e2582 = Duży folder przy pierwszym odczycie potrzebuje kilku minut. Możesz dalej korzystać z aplikacji.
+
+# pt: Vamos fazer juntos?
+# tr: Zrobimy to razem?
+t-7264b6e1 = Zrobimy to razem?
+
+# pt: Ver o tutorial
+# tr: Zobacz samouczek
+t-b59cca73 = Zobacz samouczek
+
+# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
+# tr: Wykonałeś wszystkie pięć kroków. Możesz wrócić do każdego, kiedy chcesz.
+t-08e26c73 = Wykonałeś wszystkie pięć kroków. Możesz wrócić do każdego, kiedy chcesz.
+
+# pt: Você já fez {a} de {b} passos do tutorial.
+# tr: Wykonałeś {a} z {b} kroków samouczka.
+t-40918825 = Wykonałeś { $a } z { $b } kroków samouczka.
+
+# pt: Voltar ao tutorial
+# tr: Wróć do samouczka
+t-2ebde0fb = Wróć do samouczka
+
+# pt: {a} de {b}
+# tr: {a} z {b}
+t-c040b39f = { $a } z { $b }
+
+# pt: É pela rede do Soulseek que o app encontra e baixa música.
+# tr: Sieć Soulseek to droga, którą aplikacja znajduje i pobiera muzykę.
+t-6669962a = Sieć Soulseek to droga, którą aplikacja znajduje i pobiera muzykę.
+
 # pt: Adicionar da biblioteca
 # tr: Dodaj z biblioteki
 t-c7515538 = Dodaj z biblioteki
@@ -8801,10 +9425,6 @@ t-fae3fd8a = Edytuj reguły
 # tr: Edytuj reguły…
 t-2b2e618a = Edytuj reguły…
 
-# pt: Entendi
-# tr: Rozumiem
-t-e077616a = Rozumiem
-
 # pt: Escolha uma playlist à esquerda.
 # tr: Wybierz playlistę po lewej.
 t-de603032 = Wybierz playlistę po lewej.
@@ -8920,10 +9540,6 @@ t-fa45ff46 = Na drogę
 # pt: Pedido
 # tr: Zamówiono
 t-017a30b4 = Zamówiono
-
-# pt: Pedir
-# tr: Poproś
-t-619b6f35 = Poproś
 
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: „Poproś” wysyła to do potoku: szuka, pobiera i niesie aż na telefon.
@@ -9401,10 +10017,6 @@ t-902552be = Z i Bez: słowa lub wyrażenie regularne. Liczby: >, >=, <, <=, = i
 # tr: Udostępniam {a0} w {a1}
 t-c679416f = Udostępniam { $a0 } w { $a1 }
 
-# pt: Compartilhar uma pasta
-# tr: Udostępnij folder
-t-ae8e47e7 = Udostępnij folder
-
 # pt: Compartilhar é o combinado
 # tr: Udostępnianie to umowa
 t-b7a21af6 = Udostępnianie to umowa
@@ -9581,17 +10193,9 @@ t-7231e56f = Już pobrano
 # tr: Mam już konto
 t-bbc5aec0 = Mam już konto
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Czytam udostępnione foldery…
-t-b031d77b = Czytam udostępnione foldery…
-
 # pt: Lendo as pastas…
 # tr: Czytam foldery…
 t-8ad66f5f = Czytam foldery…
-
-# pt: Ler de novo
-# tr: Czytaj ponownie
-t-2e9317c5 = Czytaj ponownie
 
 # pt: Limite total
 # tr: Limit całkowity
@@ -9745,10 +10349,6 @@ t-d89ef59b = Proszę o profil…
 # tr: Poproś ponownie o listę i profil
 t-2fc6573c = Poproś ponownie o listę i profil
 
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Pytanie sieci: może to potrwać do 30 sekund.
-t-ec4aa2f1 = Pytanie sieci: może to potrwać do 30 sekund.
-
 # pt: Perguntando à rede…
 # tr: Pytam sieć…
 t-72954b01 = Pytam sieć…
@@ -9836,10 +10436,6 @@ t-2c7a0662 = Spróbuj innej nazwy pliku lub użytkownika.
 # pt: Testar
 # tr: Testuj
 t-282d443a = Testuj
-
-# pt: Testar a busca
-# tr: Przetestuj wyszukiwanie
-t-c5070567 = Przetestuj wyszukiwanie
 
 # pt: Testar a porta
 # tr: Przetestuj port
@@ -11165,10 +11761,6 @@ t-7346d141 = Odczytywanie tego, co przyszło ze Spotify
 # tr: Potrwa około {a0} dni. Możesz wstrzymać, kiedy chcesz.
 t-620ad507 = Potrwa około { $a0 } dni. Możesz wstrzymać, kiedy chcesz.
 
-# pt: Ligar a Esteira
-# tr: Włącz Potok
-t-da75ad7c = Włącz Potok
-
 # pt: Marque pelo menos uma linha
 # tr: Zaznacz co najmniej jeden wiersz
 t-3d4cdba9 = Zaznacz co najmniej jeden wiersz
@@ -11260,10 +11852,6 @@ t-7d5754cd = Twoje polubione utwory, playlisty i zapisane albumy trafią tutaj. 
 # pt: Só as curtidas
 # tr: Tylko polubione
 t-8946065b = Tylko polubione
-
-# pt: Traga suas curtidas, playlists e álbuns salvos em poucos minutos.
-# tr: Przenieś polubione utwory, playlisty i zapisane albumy w kilka minut.
-t-2fa65601 = Przenieś polubione utwory, playlisty i zapisane albumy w kilka minut.
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Ponowne przenoszenie dodaje tylko to, co nowe. To, co zmieniłeś tutaj, zostaje.
@@ -11488,6 +12076,10 @@ t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 # pt: Álbuns que faltam de {a}
 # tr: Brakujące albumy: {a}
 t-73b4dd29 = Brakujące albumy: { $a }
+
+# pt: Ajuda
+# tr: Pomoc
+t-304ee1f6 = Pomoc
 
 # pt: Amigos e conversas do Soulseek (Ctrl 0)
 # tr: Znajomi i rozmowy Soulseek (Ctrl 0)
@@ -11981,10 +12573,6 @@ t-f581205c = Nie udało się zapisać ustawień Soulseek: { $e }
 # tr: Nie udało się uruchomić Soulseek: {e}
 t-45f3acd2 = Nie udało się uruchomić Soulseek: { $e }
 
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek odrzucił logowanie: {m}
-t-63bb9cac = Soulseek odrzucił logowanie: { $m }
-
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Widmo sięga do samej góry, jak w prawdziwym FLAC
 t-0aebd5a9 = Widmo sięga do samej góry, jak w prawdziwym FLAC
@@ -11996,10 +12584,6 @@ t-444024d0 = Nazwa użytkownika ma do 30 znaków, bez spacji na początku i na k
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Czego szukać zawsze (np. miles davis kind of blue)
 t-6d21d0a7 = Czego szukać zawsze (np. miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
-t-ff18263a = Serwer przyjął dane, ale nie potwierdził konta: wyszukiwania mogą zwrócić puste wyniki.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Serwer nie potwierdził konta {usuario}: wyloguj się i zaloguj ponownie albo wybierz inną nazwę
