@@ -8,7 +8,7 @@ importação do Spotify, então vem depois dos dois).
 | # | Item | Por que nesta posição | Versão prevista |
 |---|------|------------------------|-----------------|
 | 1 | Criar conta do Soulseek pelo próprio app | Hoje quem não tem conta fica sem buscar nada: trava qualquer usuário novo. Dá para começar já, com o log do amigo mandado à mão | 1.0.10 |
-| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12; faltam pôr o receptor no ar e o celular | 1.0.10 (PC) |
+| 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12; receptor no ar; falta o celular | 1.0.10 (PC) |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
@@ -120,8 +120,8 @@ assim. Então o nosso login já devia criar a conta: alguma coisa no caminho de 
 > opcional, aba de Feedback, "Relatar isso", cartão dos 7 dias e receptor (testado neste computador com um GitHub
 > de mentira).
 >
-> **Falta o usuário:** pôr o receptor no ar (`tools/receptor-feedback/LEIA-ME.md`). Até lá o app oferece "Salvar em
-> arquivo".
+> **Receptor no ar desde 18/12**, com os relatos em `Alamuto/audiophile-feedback` (privado). Trocar a chave do GitHub
+> antes de vencer: `tools/receptor-feedback/publicar.ps1`.
 >
 > **Falta fazer:**
 > - celular: Mais › Feedback, trilha própria e envio pelo PC;

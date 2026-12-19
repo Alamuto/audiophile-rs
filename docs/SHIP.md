@@ -441,6 +441,6 @@ Notas em `docs/NOTAS-1.0.10.md`. Falta o sim do usuário para publicar.
 - **Feedback e trilha (PC).** `engine::trilha` guarda as últimas 2.000 linhas e grava `logs/trilha.txt` a cada 3 s;
   um pânico ou exceção nativa vira `logs/queda.txt`, com a primeira falha preservada. `engine::anonimo` troca nomes,
   caminhos, IPs e músicas por códigos, e `conferir` barra o envio se sobrar algo. `engine::relato` monta, enfileira e
-  envia. Receptor em `tools/receptor-feedback` (6 testes; sem deploy). Testado de ponta a ponta no computador: queda
-  simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` está vazio até o usuário pôr
-  o Worker no ar.
+  envia. Receptor em `tools/receptor-feedback` (6 testes; no ar desde 18/12 em `audiophile-feedback.audiophiliac.workers.dev`). Testado de ponta a ponta no computador: queda
+  simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` aponta para o
+  Worker; para publicar de novo, `tools/receptor-feedback/publicar.ps1`.

@@ -3,8 +3,8 @@
 Um Cloudflare Worker gratuito. Recebe o relato do app e abre uma issue num repositório **privado** do GitHub, com o
 registro como arquivo. A chave do GitHub fica só no Cloudflare; o app conhece apenas o endereço do Worker.
 
-Enquanto ele não está no ar (`RECEPTOR` vazio em `crates/engine/src/relato.rs`), a aba de Feedback oferece
-"Salvar em arquivo" no lugar de "Enviar".
+O endereço fica em `RECEPTOR`, em `crates/engine/src/relato.rs`. Com ele vazio, a aba de Feedback oferece "Salvar em
+arquivo" no lugar de "Enviar".
 
 ## Colocar no ar (uma vez, uns 15 minutos)
 
@@ -14,24 +14,16 @@ Enquanto ele não está no ar (`RECEPTOR` vazio em `crates/engine/src/relato.rs`
    access*, só `audiophile-feedback`. Em *Permissions*: **Contents: Read and write** e **Issues: Read and write**.
    Guarde a data de validade no calendário: quando a chave vence, os relatos ficam na fila dos apps até você trocar.
 3. **Conta.** Crie uma conta grátis em cloudflare.com (não pede cartão).
-4. **Publicar.** Nesta pasta, com o Node instalado:
+4. **Publicar.** Com o Node instalado:
 
    ```powershell
-   Copy-Item wrangler.toml wrangler.local.toml
-   npx wrangler login
-   npx wrangler kv namespace create RELATOS
+   pwsh -ExecutionPolicy Bypass -File publicar.ps1 -Repositorio SEU-USUARIO/audiophile-feedback
    ```
 
-   Em `wrangler.local.toml`, troque os dois `TROCAR`: o dono do repositório e o `id` que o último comando mostrou.
-   Esse arquivo não vai para o git. Depois:
-
-   ```powershell
-   npx wrangler deploy --config wrangler.local.toml
-   npx wrangler secret put GITHUB_TOKEN --config wrangler.local.toml
-   ```
-
-   O segundo pede a chave do passo 2: cole ali, e em nenhum outro lugar.
-5. **Ligar o app.** O `deploy` mostra um endereço `https://audiophile-feedback.<sua conta>.workers.dev`. Teste antes
+   O navegador abre para você entrar no Cloudflare. No fim, o comando pede a chave do passo 2: cole ali, e em nenhum
+   outro lugar. O script grava o que é seu em `wrangler.local.toml`, que não vai para o git. Para publicar de novo
+   sem trocar a chave, use `-SemChave`.
+5. **Ligar o app.** O comando mostra um endereço `https://audiophile-feedback.<sua conta>.workers.dev`. Teste antes
    de publicar uma versão: no `config.toml` do app,
 
    ```toml

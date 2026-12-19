@@ -34,7 +34,7 @@
   antes de sair.
 - Se o app fechar sozinho, na próxima abertura ele pergunta se pode mandar o relatório. O envio automático existe e
   vem desligado.
-- O envio direto ainda não está no ar: por enquanto, o relato é salvo em arquivo.
+- O relato vai para uma caixa privada que só o desenvolvedor lê. Sem internet, ele espera e sai depois.
 
 **Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o
 próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
@@ -73,7 +73,7 @@ próprio app avisa, ou instale o `Audiophile-1.0.10.apk` por cima.
   everything before it goes out.
 - If the app closes by itself, it asks next time whether it can send the report. Automatic sending exists and is off
   by default.
-- Direct sending isn't available yet: for now, the report is saved to a file.
+- Reports go to a private inbox that only the developer reads. Without internet, they wait and go out later.
 
 **Install:** on the PC, the update shows up in Settings › System (or download the zip). On the phone, the app itself
 tells you, or install `Audiophile-1.0.10.apk` over the old one.

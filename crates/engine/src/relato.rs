@@ -12,7 +12,7 @@ use crate::anonimo::{Anonimo, Conhecidos, conferir};
 use crate::trilha;
 
 /// O receptor do projeto. Vazio enquanto ele não estiver no ar: aí a tela oferece salvar o relato num arquivo.
-pub const RECEPTOR: &str = "";
+pub const RECEPTOR: &str = "https://audiophile-feedback.audiophiliac.workers.dev";
 /// Do registro vai o fim, até este tamanho (o receptor gratuito tem pouco tempo de processador por pedido).
 const REGISTRO_MAX: usize = 400 * 1024;
 const CAMPO_MAX: usize = 4000;
