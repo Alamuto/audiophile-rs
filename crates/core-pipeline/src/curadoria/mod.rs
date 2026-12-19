@@ -217,8 +217,8 @@ mod testes {
         let sem_data = toca(&bin.join("solto").join("a.opus"));
         assert_eq!(limpar_antigos(&bin, DIAS, agora()), 1);
         assert!(!velho.exists() && novo.exists() && sem_data.exists());
-        // sem data no nome vale a do arquivo (agora): fica
-        let daqui_a_40 = agora() + jiff::SignedDuration::from_hours(40 * 24);
+        // sem data no nome vale a do arquivo, que é a do relógio de verdade (não a fixa do `agora()`)
+        let daqui_a_40 = jiff::Timestamp::now() + jiff::SignedDuration::from_hours(40 * 24);
         assert_eq!(limpar_antigos(&bin, DIAS, daqui_a_40), 2);
     }
 

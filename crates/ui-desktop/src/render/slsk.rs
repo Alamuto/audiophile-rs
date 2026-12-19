@@ -154,7 +154,10 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        let (texto, tom) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
+        let (mut texto, tom) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
+        if let (engine::soulseek::Estado::Substituido, Some(p)) = (&self.slsk.estado, self.slsk.outro_programa) {
+            texto = trf!("Conta em outro lugar: feche o {programa}", programa = p);
+        }
         let conectado_ja = self.slsk.conectado();
         let sl = &self.slsk;
         let (esc, pastas, arquivos) = sl.compartilhado;
@@ -294,11 +297,20 @@ impl Casca {
 
     /// Sem conta: o convite para entrar, com o que esperar.
     fn convite_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let criar = self.botao(
+            "slsk_criar",
+            Some("user-plus"),
+            tr!("Criar conta"),
+            true,
+            v,
+            cx,
+            s(AcaoSlsk::CriarConta),
+        );
         let entrar = self.botao(
             "slsk_entrar",
             Some("plug"),
-            tr!("Entrar no Soulseek"),
-            true,
+            tr!("Já tenho conta"),
+            false,
             v,
             cx,
             s(AcaoSlsk::Entrar),
@@ -373,7 +385,7 @@ impl Casca {
                     tr!("Num arquivo à parte, fora da configuração e dos registros."),
                     v,
                 ))
-                .child(div().pt(px(4.0)).flex().child(entrar)),
+                .child(div().pt(px(4.0)).flex().gap(px(10.0)).child(criar).child(entrar)),
         )
     }
 
@@ -1182,7 +1194,7 @@ impl Casca {
                 )
             };
             let extra = (!gira).then(|| {
-                self.botao(
+                let repetir = self.botao(
                     "slsk_repetir_vazio",
                     Some("refresh-cw"),
                     tr!("Buscar de novo"),
@@ -1190,8 +1202,17 @@ impl Casca {
                     v,
                     cx,
                     s(AcaoSlsk::RepetirBusca(sel)),
-                )
-                .into_any_element()
+                );
+                let rede = self.botao(
+                    "slsk_ver_rede",
+                    Some("globe"),
+                    tr!("Conferir a rede"),
+                    false,
+                    v,
+                    cx,
+                    s(AcaoSlsk::VerRede),
+                );
+                div().flex().gap(px(10.0)).child(repetir).child(rede).into_any_element()
             });
             Self::vazio_slsk(icone, &titulo, &texto, gira, extra, v).into_any_element()
         } else if linhas.is_empty() {
@@ -2927,6 +2948,7 @@ impl Casca {
     // ------------------------------------------------------------------ diálogo
 
     pub(super) fn dialogo_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let criando = self.slsk.criando;
         let c0 = self.campo_servico(0, v);
         let c1 = self.campo_servico(1, v);
         let cancelar = self.botao_dialogo(
@@ -2939,7 +2961,176 @@ impl Casca {
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
-            tr!("Entrar"),
+            if criando { tr!("Criar conta") } else { tr!("Entrar") },
+            Estilo::Primario,
+            v,
+            cx,
+            Acao::Lista(AcaoLista::Confirmar),
+        );
+        let trocar = self.botao_dialogo(
+            "dlg_modo_conta",
+            if criando {
+                tr!("Já tenho conta")
+            } else {
+                tr!("Não tenho conta")
+            },
+            Estilo::Secundario,
+            v,
+            cx,
+            s(AcaoSlsk::ModoConta(!criando)),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "radio",
+                if criando {
+                    tr!("Criar conta no Soulseek")
+                } else {
+                    tr!("Entrar no Soulseek")
+                },
+                tr!("uma conta para buscar e compartilhar"),
+                v,
+            ))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(14.0))
+                    .text_color(v.fraco())
+                    .child(if criando {
+                        tr!("O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.")
+                    } else {
+                        tr!("Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.")
+                    }),
+            )
+            .child(Self::rotulo_campo(tr!("Usuário"), v))
+            .child(c0)
+            .child(Self::rotulo_campo(tr!("Senha"), v))
+            .child(c1)
+            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
+            .child(
+                div()
+                    .mt(px(22.0))
+                    .flex()
+                    .gap(px(10.0))
+                    .child(trocar)
+                    .child(div().flex_1())
+                    .child(cancelar)
+                    .child(ok),
+            )
+    }
+
+    /// Por que a busca volta vazia: cada peça da rede, se está boa, e o que fazer quando não está.
+    pub(super) fn dialogo_rede_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        use crate::slsk_ui::TesteBusca;
+        let conectado = self.slsk.conectado();
+        let (texto, tom_conta) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
+        let mut linhas: Vec<(Tom, &str, String)> = vec![(tom_conta, tr!("Conta"), texto)];
+        linhas.push(match self.slsk.teste {
+            TesteBusca::Nenhum => (
+                Tom::Neutro,
+                tr!("Busca de teste"),
+                tr!("Ainda não foi feita.").to_owned(),
+            ),
+            TesteBusca::Andando(_) => (
+                Tom::Andando,
+                tr!("Busca de teste"),
+                tr!("Perguntando à rede: pode levar até 30 segundos.").to_owned(),
+            ),
+            TesteBusca::Respondeu(_) => (Tom::Bom, tr!("Busca de teste"), tr!("A rede respondeu.").to_owned()),
+            TesteBusca::Vazia(_) => (
+                Tom::Ruim,
+                tr!("Busca de teste"),
+                tr!("Ninguém respondeu em 30 segundos a uma palavra comum.").to_owned(),
+            ),
+        });
+        if let Some(p) = self.slsk.outro_programa {
+            linhas.push((
+                Tom::Ruim,
+                tr!("Outro programa"),
+                trf!(
+                    "O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.",
+                    programa = p
+                ),
+            ));
+        }
+        linhas.push(match &self.slsk.porta {
+            Some(Ok(m)) => (
+                Tom::Bom,
+                tr!("Porta de escuta"),
+                trf!("Aberta no roteador ({m}).", m = m),
+            ),
+            Some(Err(_)) => (
+                Tom::Andando,
+                tr!("Porta de escuta"),
+                tr!(
+                    "O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados."
+                )
+                .to_owned(),
+            ),
+            None => (
+                Tom::Neutro,
+                tr!("Porta de escuta"),
+                tr!("Ainda sem resposta do roteador.").to_owned(),
+            ),
+        });
+        if !matches!(self.slsk.teste, TesteBusca::Respondeu(_)) {
+            linhas.push((
+                Tom::Neutro,
+                tr!("Firewall ou antivírus"),
+                tr!("Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.")
+                    .to_owned(),
+            ));
+        }
+        let mut corpo = div().mt(px(18.0)).flex().flex_col().gap(px(14.0));
+        for (tom, titulo, texto) in linhas {
+            let icone = match tom {
+                Tom::Bom => "circle-check",
+                Tom::Ruim | Tom::Andando => "circle-alert",
+                Tom::Neutro => "info",
+            };
+            corpo = corpo.child(
+                div()
+                    .flex()
+                    .items_start()
+                    .gap(px(12.0))
+                    .child(div().flex_none().pt(px(2.0)).child(ico(icone, 16.0, cor_tom(tom, v))))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .gap(px(2.0))
+                            .child(
+                                tipo(div(), t().tipo.callout)
+                                    .font_weight(peso(600.0))
+                                    .child(titulo.to_owned()),
+                            )
+                            .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(texto)),
+                    ),
+            );
+        }
+        let porta = self.botao_dialogo(
+            "dlg_porta",
+            tr!("Testar a porta"),
+            Estilo::Secundario,
+            v,
+            cx,
+            s(AcaoSlsk::TestarPorta),
+        );
+        let testar = (conectado && !matches!(self.slsk.teste, TesteBusca::Andando(_))).then(|| {
+            self.botao_dialogo(
+                "dlg_testar_busca",
+                tr!("Testar a busca"),
+                Estilo::Secundario,
+                v,
+                cx,
+                s(AcaoSlsk::TestarBusca),
+            )
+        });
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            tr!("Fechar"),
             Estilo::Primario,
             v,
             cx,
@@ -2948,19 +3139,23 @@ impl Casca {
         div()
             .flex()
             .flex_col()
-            .child(Self::cabeca_conta("radio", tr!("Entrar no Soulseek"), tr!("uma conta para buscar e compartilhar"), v))
+            .child(Self::cabeca_conta(
+                "globe",
+                tr!("A rede do Soulseek"),
+                tr!("o que pode deixar as buscas vazias"),
+                v,
+            ))
+            .child(corpo)
             .child(
-                tipo(div(), t().tipo.callout)
-                    .mt(px(14.0))
-                    .text_color(v.fraco())
-                    .child(tr!("Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.")),
+                div()
+                    .mt(px(22.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(10.0))
+                    .child(porta)
+                    .children(testar)
+                    .child(ok),
             )
-            .child(Self::rotulo_campo(tr!("Usuário"), v))
-            .child(c0)
-            .child(Self::rotulo_campo(tr!("Senha"), v))
-            .child(c1)
-            .when_some(self.mensagem_dialogo(v), |d, e| d.child(e))
-            .child(div().mt(px(22.0)).flex().justify_end().gap(px(10.0)).child(cancelar).child(ok))
     }
 }
 
@@ -3041,11 +3236,26 @@ impl Casca {
             _ => tr!("Nenhuma conta. Um nome livre e uma senha criam a conta no primeiro login.").to_owned(),
         };
         let mut ctl = div().flex().items_center().gap(px(8.0));
+        if !tem_conta {
+            ctl = ctl.child(self.botao(
+                "cfg_slsk_criar",
+                Some("user-plus"),
+                tr!("Criar conta"),
+                true,
+                v,
+                cx,
+                s(AcaoSlsk::CriarConta),
+            ));
+        }
         ctl = ctl.child(self.botao(
             "cfg_slsk_entrar",
             Some(if tem_conta { "pencil" } else { "plug" }),
-            if tem_conta { tr!("Trocar") } else { tr!("Entrar") },
-            !tem_conta,
+            if tem_conta {
+                tr!("Trocar")
+            } else {
+                tr!("Já tenho conta")
+            },
+            false,
             v,
             cx,
             s(AcaoSlsk::Entrar),

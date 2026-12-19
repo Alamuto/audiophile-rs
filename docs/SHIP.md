@@ -420,3 +420,21 @@ CI verde (ubuntu, windows, android). Downloads reconferidos: zip `db39cab6…986
 1.0.9, sem caminhos locais), apk `46ee238c…5336`, certificado `5132e8c5…89e5`, versionCode 109; `latest` = v1.0.9.
 A troca relay → direto ainda não foi vista num celular de verdade: o log do PC agora mostra os caminhos de cada
 conexão.
+
+### 1.0.10 pronta, não publicada (18/12)
+
+Notas em `docs/NOTAS-1.0.10.md`. Falta o sim do usuário para publicar.
+
+- **Celular sem conexão desde 14/12: causa não provada.** O log do PC tem 481 "authentication failed" (17 e 18/12): o
+  primeiro pacote QUIC não abre, antes de saber quem chama. Pode nem ser o celular. Sondas contra o app em uso
+  conectaram sempre (direto, só relay, com endereços velhos), e um cliente de vida longa reconectou a um PC
+  reiniciado em outra porta. O que entrou: o PC registra a origem dessas tentativas ("tentativa de conexão ilegível
+  de …"), e o celular refaz o ponto iroh a cada 3 falhas seguidas (`Cliente::refazer_ponto`).
+- **Playlists.** Migração 0010: um gatilho guarda os dados da faixa de playlist que sai (`faixas_saidas`), e o fim da
+  varredura religa à cópia com mesmo título, artista principal e duração a até 3 s. As mortas de antes só têm o nome
+  do arquivo: `consertos_de_playlists` sugere e a pessoa confirma; com mais de uma versão, vem desmarcada.
+- **Janela ("RefCell already borrowed").** `ShowWindow`/`SetWindowPos` chamados com o GPUI emprestado reentravam no
+  procedimento da janela. Agora saem de uma linha própria (`sistema::na_janela`). Minimizar e abrir de novo 5 vezes:
+  16 erros no log da 1.0.9, nenhum na nova.
+- **Diagnóstico** sem a pasta pessoal nem o nome da conta do computador.
+- **Soulseek:** ver o item 1 de `docs/AFAZERES.md`.

@@ -4845,6 +4845,10 @@ t-54b7717e = τη ρίζα
 # tr: {a0} (αντίγραφο)
 t-6d56d814 = { $a0 } (αντίγραφο)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} πίσω στις playlists
+t-fb2d74d6 = { $a0 } πίσω στις playlists
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} στη λίστα «{nome}»{extra}
 t-b93d84fa = { $a0 } στη λίστα «{ $nome }»{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } επιλεγμένα
 # tr: 1 αστέρι (κάντε κλικ ξανά για αφαίρεση)
 t-95c071d1 = 1 αστέρι (κάντε κλικ ξανά για αφαίρεση)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 δεν βρέθηκε · διόρθωση
+t-f0c896dd = 1 δεν βρέθηκε · διόρθωση
+
 # pt: 4 faixas
 # tr: 4 κομμάτια
 t-303330a5 = 4 κομμάτια
@@ -8176,6 +8184,10 @@ t-de603032 = Επιλέξτε μια λίστα στα αριστερά.
 # pt: Esta playlist está vazia
 # tr: Αυτή η λίστα είναι κενή
 t-53f578eb = Αυτή η λίστα είναι κενή
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Αυτά τα αρχεία βγήκαν από τη συλλογή, αλλά υπάρχει άλλο αντίγραφο με τον ίδιο τίτλο. Επιλέξτε όσα πρέπει να μπουν στη θέση τους· κανένα αρχείο δεν αλλάζει.
+t-591b6ace = Αυτά τα αρχεία βγήκαν από τη συλλογή, αλλά υπάρχει άλλο αντίγραφο με τον ίδιο τίτλο. Επιλέξτε όσα πρέπει να μπουν στη θέση τους· κανένα αρχείο δεν αλλάζει.
 
 # pt: Exportar {a0}
 # tr: Εξαγωγή {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Νέα τυχαία σειρά
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Αφαίρεση από αυτή την playlist…
+t-87f217d0 = Αφαίρεση από αυτή την playlist…
+
 # pt: Tirar da playlist
 # tr: Αφαίρεση από τη λίστα
 t-cbb57864 = Αφαίρεση από τη λίστα
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Όλα
 # tr: Όλα τα κομμάτια
 t-52df57c8 = Όλα τα κομμάτια
 
+# pt: Trazer de volta às playlists
+# tr: Επαναφορά στις playlists
+t-525ba92f = Επαναφορά στις playlists
+
+# pt: Trocar {n}
+# tr: Αντικατάσταση {n}
+t-a5a12f8a = Αντικατάσταση { $n }
+
 # pt: TÍTULO
 # tr: ΤΙΤΛΟΣ
 t-99446055 = ΤΙΤΛΟΣ
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = φθίνουσα
 # tr: και
 t-e00c22e0 = και
 
+# pt: mais de uma versão: confira
+# tr: περισσότερες από μία εκδόσεις: ελέγξτε
+t-589d17f4 = περισσότερες από μία εκδόσεις: ελέγξτε
+
 # pt: não
 # tr: όχι
 t-7c7572e0 = όχι
@@ -8401,9 +8429,9 @@ t-0a9113d2 = οποιοδήποτε
 # tr: χωρίς {campo}
 t-0384a310 = χωρίς { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} όχι {a1} · αφαίρεση
-t-a290fee2 = { $a0 } όχι { $a1 } · αφαίρεση
+# pt: {a0} não encontradas · resolver
+# tr: {a0} δεν βρέθηκαν · διόρθωση
+t-d1524312 = { $a0 } δεν βρέθηκαν · διόρθωση
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} στη συλλογή. {a2} όχι: η λίστα δημιουργήθηκε χωρίς αυτά.
@@ -8609,6 +8637,14 @@ t-2068386b = Η αναζήτηση πηγαίνει σε ολόκληρο το �
 # tr: Το δίκτυο ανταλλαγής μουσικής, μέσα στο πρόγραμμα αναπαραγωγής.
 t-9ceae5df = Το δίκτυο ανταλλαγής μουσικής, μέσα στο πρόγραμμα αναπαραγωγής.
 
+# pt: A rede do Soulseek
+# tr: Το δίκτυο του Soulseek
+t-5e60bcba = Το δίκτυο του Soulseek
+
+# pt: A rede respondeu.
+# tr: Το δίκτυο απάντησε.
+t-3121cebd = Το δίκτυο απάντησε.
+
 # pt: A senha fica neste computador
 # tr: Ο κωδικός μένει σε αυτόν τον υπολογιστή
 t-87c6d10b = Ο κωδικός μένει σε αυτόν τον υπολογιστή
@@ -8616,6 +8652,10 @@ t-87c6d10b = Ο κωδικός μένει σε αυτόν τον υπολογι�
 # pt: ARQUIVO
 # tr: ΑΡΧΕΙΟ
 t-834a3c0c = ΑΡΧΕΙΟ
+
+# pt: Aberta no roteador ({m}).
+# tr: Ανοιχτή στον router ({m}).
+t-7653d5f5 = Ανοιχτή στον router ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Άνοιγμα των φακέλων
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Προσθήκη στους φίλους
 # pt: Ainda não buscado nesta sessão
 # tr: Δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
 t-e9c6cc42 = Δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
+
+# pt: Ainda não foi feita.
+# tr: Δεν έχει γίνει ακόμα.
+t-4bbe34f6 = Δεν έχει γίνει ακόμα.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Ο router δεν έχει απαντήσει ακόμα.
+t-0f750845 = Ο router δεν έχει απαντήσει ακόμα.
 
 # pt: Amigos furam a fila
 # tr: Οι φίλοι προσπερνούν την ουρά
@@ -8684,6 +8732,10 @@ t-3c00a53c = Αποκλεισμένος
 # pt: Banir: não baixa mais de você
 # tr: Αποκλεισμός: δεν μπορεί πια να κατεβάζει από εσάς
 t-8e84e8a1 = Αποκλεισμός: δεν μπορεί πια να κατεβάζει από εσάς
+
+# pt: Busca de teste
+# tr: Δοκιμαστική αναζήτηση
+t-0af14607 = Δοκιμαστική αναζήτηση
 
 # pt: Buscar agora
 # tr: Αναζήτηση τώρα
@@ -8761,6 +8813,10 @@ t-445fcb5e = Συνδεθείτε στο Soulseek για να δείτε χρή�
 # tr: Έλεγχος φάσματος…
 t-a20b526e = Έλεγχος φάσματος…
 
+# pt: Conferir a rede
+# tr: Έλεγχος δικτύου
+t-1eb5bf12 = Έλεγχος δικτύου
+
 # pt: Confiáveis
 # tr: Αξιόπιστοι
 t-a2372d8b = Αξιόπιστοι
@@ -8769,9 +8825,21 @@ t-a2372d8b = Αξιόπιστοι
 # tr: Λογαριασμός
 t-011c7b44 = Λογαριασμός
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Λογαριασμός αλλού: κλείστε το {programa}
+t-07cbfa4d = Λογαριασμός αλλού: κλείστε το { $programa }
+
 # pt: Conversar em particular
 # tr: Ιδιωτική συνομιλία
 t-641ce4a3 = Ιδιωτική συνομιλία
+
+# pt: Criar conta
+# tr: Δημιουργία λογαριασμού
+t-72546ccf = Δημιουργία λογαριασμού
+
+# pt: Criar conta no Soulseek
+# tr: Δημιουργία λογαριασμού στο Soulseek
+t-6159a515 = Δημιουργία λογαριασμού στο Soulseek
 
 # pt: Deixar de ignorar
 # tr: Κατάργηση αγνόησης
@@ -8845,6 +8913,10 @@ t-9b249e18 = Φίλτρα
 # tr: Φίλτρα · {n_av}
 t-258248e1 = Φίλτρα · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Firewall ή antivirus
+t-acd60431 = Firewall ή antivirus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Αποθηκεύτηκε {a0} · δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
 t-47af71ad = Αποθηκεύτηκε { $a0 } · δεν έχει γίνει ακόμα αναζήτηση σε αυτή τη συνεδρία
@@ -8880,6 +8952,10 @@ t-a3c77409 = Αγνόηση: τα μηνύματα και οι αναζητήσ�
 # pt: Já baixado
 # tr: Έχει ήδη κατέβει
 t-7231e56f = Έχει ήδη κατέβει
+
+# pt: Já tenho conta
+# tr: Έχω ήδη λογαριασμό
+t-bbc5aec0 = Έχω ήδη λογαριασμό
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Ανάγνωση των κοινόχρηστων φακέλων…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Κανείς δεν κατεβάζει από εσάς αυτή τ�
 # tr: Κανείς δεν απάντησε
 t-2c3099a2 = Κανείς δεν απάντησε
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Νέο όνομα; Το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση. Χρησιμοποιήστε έναν κωδικό μόνο για εδώ: μένει αποθηκευμένος σε αυτόν τον υπολογιστή.
-t-45cf6b5e = Νέο όνομα; Το Soulseek δημιουργεί τον λογαριασμό στην πρώτη σύνδεση. Χρησιμοποιήστε έναν κωδικό μόνο για εδώ: μένει αποθηκευμένος σε αυτόν τον υπολογιστή.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Κανείς δεν απάντησε σε 30 δευτερόλεπτα σε μια κοινή λέξη.
+t-3d6a9557 = Κανείς δεν απάντησε σε 30 δευτερόλεπτα σε μια κοινή λέξη.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: Σε ξεχωριστό αρχείο, εκτός των ρυθμίσεων και των αρχείων καταγραφής.
@@ -8968,6 +9044,22 @@ t-4a07c634 = Σε ξεχωριστό αρχείο, εκτός των ρυθμί�
 # pt: Não deu para ver os arquivos
 # tr: Δεν ήταν δυνατή η προβολή των αρχείων
 t-edf33b7b = Δεν ήταν δυνατή η προβολή των αρχείων
+
+# pt: Não tenho conta
+# tr: Δεν έχω λογαριασμό
+t-e809f7a5 = Δεν έχω λογαριασμό
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Το όνομα είναι δημόσιο: όλοι στο δίκτυο το βλέπουν. Ο κωδικός δεν ανακτάται: φυλάξτε τον και μη χρησιμοποιήσετε κωδικό από άλλον ιστότοπο. Δεν χρειάζονται email ή εγγραφή.
+t-9c92699b = Το όνομα είναι δημόσιο: όλοι στο δίκτυο το βλέπουν. Ο κωδικός δεν ανακτάται: φυλάξτε τον και μη χρησιμοποιήσετε κωδικό από άλλον ιστότοπο. Δεν χρειάζονται email ή εγγραφή.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Ο router δεν άνοιξε τη θύρα: απαντούν μόνο όσοι έχουν τη δική τους ανοιχτή. Ενεργοποιήστε το UPnP στον router για περισσότερα αποτελέσματα.
+t-609ace01 = Ο router δεν άνοιξε τη θύρα: απαντούν μόνο όσοι έχουν τη δική τους ανοιχτή. Ενεργοποιήστε το UPnP στον router για περισσότερα αποτελέσματα.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: Το {programa} είναι ανοιχτό σε αυτόν τον υπολογιστή και μπορεί να διεκδικεί τον λογαριασμό και τη θύρα. Κλείστε το.
+t-33c03fb3 = Το { $programa } είναι ανοιχτό σε αυτόν τον υπολογιστή και μπορεί να διεκδικεί τον λογαριασμό και τη θύρα. Κλείστε το.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Τα αρχεία του εμφανίζονται εδώ.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Τα αποτελέσματα είναι ακόμα εδώ· χαλ
 # pt: Outra pasta para todos verem
 # tr: Άλλος ένας φάκελος για να τον βλέπουν όλοι
 t-04583827 = Άλλος ένας φάκελος για να τον βλέπουν όλοι
+
+# pt: Outro programa
+# tr: Άλλο πρόγραμμα
+t-19a3e61f = Άλλο πρόγραμμα
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Οι άλλοι βρίσκουν τα αρχεία σας όταν αναζητούν
@@ -9024,6 +9120,10 @@ t-d89ef59b = Αίτημα για το προφίλ…
 # pt: Pedir lista e perfil de novo
 # tr: Νέο αίτημα για λίστα και προφίλ
 t-2fc6573c = Νέο αίτημα για λίστα και προφίλ
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Ρωτάμε το δίκτυο: μπορεί να πάρει έως 30 δευτερόλεπτα.
+t-ec4aa2f1 = Ρωτάμε το δίκτυο: μπορεί να πάρει έως 30 δευτερόλεπτα.
 
 # pt: Perguntando à rede…
 # tr: Ερώτηση στο δίκτυο…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Απάντηση σε αναζητήσεις
 # pt: Retomar
 # tr: Συνέχιση
 t-872e8f6f = Συνέχιση
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Αν ρώτησε για το Audiophile, επιτρέψτε το. Ένα VPN μπορεί επίσης να μπλοκάρει τις απαντήσεις.
+t-67efceea = Αν ρώτησε για το Audiophile, επιτρέψτε το. Ένα VPN μπορεί επίσης να μπλοκάρει τις απαντήσεις.
 
 # pt: Sem descrição.
 # tr: Χωρίς περιγραφή.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Δοκιμάστε άλλο όνομα αρχείου ή χρήστ
 # tr: Δοκιμή
 t-282d443a = Δοκιμή
 
+# pt: Testar a busca
+# tr: Δοκιμή αναζήτησης
+t-c5070567 = Δοκιμή αναζήτησης
+
+# pt: Testar a porta
+# tr: Δοκιμή θύρας
+t-89342fb3 = Δοκιμή θύρας
+
 # pt: Tirar da lista
 # tr: Αφαίρεση από τη λίστα
 t-fef79ebd = Αφαίρεση από τη λίστα
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Ένας φάκελος ανά χρήστη
 # pt: Usar em toda busca
 # tr: Χρήση σε κάθε αναζήτηση
 t-88d7f350 = Χρήση σε κάθε αναζήτηση
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Χρησιμοποιήστε το όνομα και τον κωδικό του λογαριασμού σας στο Soulseek. Ελέγξτε το όνομα: αν δεν υπάρχει, το Soulseek δημιουργεί νέο λογαριασμό με αυτό.
+t-baad6515 = Χρησιμοποιήστε το όνομα και τον κωδικό του λογαριασμού σας στο Soulseek. Ελέγξτε το όνομα: αν δεν υπάρχει, το Soulseek δημιουργεί νέο λογαριασμό με αυτό.
 
 # pt: Usuário
 # tr: Χρήστης
@@ -9224,6 +9340,10 @@ t-ddd11c0d = ουρά { $fila } · { $a0 }
 # pt: frase exata
 # tr: ακριβής φράση
 t-116ed90f = ακριβής φράση
+
+# pt: o que pode deixar as buscas vazias
+# tr: τι μπορεί να αδειάζει τις αναζητήσεις
+t-10591d75 = τι μπορεί να αδειάζει τις αναζητήσεις
 
 # pt: o roteador não abriu: {e}
 # tr: ο router δεν το άνοιξε: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Κάτι στο φάσμα δεν μοιάζει χωρίς απώ�
 # tr: Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
 t-05c8406e = Καλλιτέχνης, άλμπουμ, κομμάτι…  (-λέξη αποκλείει, *μέρος ταιριάζει με το τέλος)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Οι θύρες του Soulseek είναι κατειλημμένες και το {programa} είναι ανοιχτό. Κλείστε το και συνδεθείτε ξανά, ή αλλάξτε το εύρος θυρών στις ρυθμίσεις.
+t-508a9411 = Οι θύρες του Soulseek είναι κατειλημμένες και το { $programa } είναι ανοιχτό. Κλείστε το και συνδεθείτε ξανά, ή αλλάξτε το εύρος θυρών στις ρυθμίσεις.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Λήψη του { $nome } από { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Η αναζήτηση δοκιμάστηκε: το δίκτυο του Soulseek απαντά ✓
+t-310730a4 = Η αναζήτηση δοκιμάστηκε: το δίκτυο του Soulseek απαντά ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Οι νέες αναζητήσεις ξεκινούν χωρίς φίλτρα
@@ -11005,9 +11133,13 @@ t-7d257bfc = Πραγματικά χωρίς απώλειες
 # tr: Καμία ελεύθερη θύρα: {erro}
 t-7858b89a = Καμία ελεύθερη θύρα: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Ο λογαριασμός σας στο Soulseek συνδέθηκε αλλού· αυτή η συνεδρία τερματίστηκε.
-t-321aa523 = Ο λογαριασμός σας στο Soulseek συνδέθηκε αλλού· αυτή η συνεδρία τερματίστηκε.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Ο λογαριασμός σας στο Soulseek μπήκε αλλού, και το {programa} είναι ανοιχτό σε αυτόν τον υπολογιστή. Κλείστε το και συνδεθείτε ξανά: κάθε λογαριασμός είναι σε ένα πρόγραμμα τη φορά.
+t-f22f5f71 = Ο λογαριασμός σας στο Soulseek μπήκε αλλού, και το { $programa } είναι ανοιχτό σε αυτόν τον υπολογιστή. Κλείστε το και συνδεθείτε ξανά: κάθε λογαριασμός είναι σε ένα πρόγραμμα τη φορά.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Ο λογαριασμός σας στο Soulseek μπήκε σε άλλο πρόγραμμα ή υπολογιστή, και αυτή η συνεδρία τερματίστηκε: κάθε λογαριασμός είναι σε ένα μέρος τη φορά.
+t-370c5caf = Ο λογαριασμός σας στο Soulseek μπήκε σε άλλο πρόγραμμα ή υπολογιστή, και αυτή η συνεδρία τερματίστηκε: κάθε λογαριασμός είναι σε ένα μέρος τη φορά.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Ο λογαριασμός σας συνδέθηκε αλλού

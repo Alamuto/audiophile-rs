@@ -4845,6 +4845,10 @@ t-54b7717e = de hoofdmap
 # tr: {a0} (kopie)
 t-6d56d814 = { $a0 } (kopie)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} terug in de playlists
+t-fb2d74d6 = { $a0 } terug in de playlists
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} in “{nome}”{extra}
 t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } geselecteerd
 # tr: 1 ster (klik er nogmaals op om te verwijderen)
 t-95c071d1 = 1 ster (klik er nogmaals op om te verwijderen)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 niet gevonden · oplossen
+t-f0c896dd = 1 niet gevonden · oplossen
+
 # pt: 4 faixas
 # tr: 4 nummers
 t-303330a5 = 4 nummers
@@ -8176,6 +8184,10 @@ t-de603032 = Kies links een afspeellijst.
 # pt: Esta playlist está vazia
 # tr: Deze afspeellijst is leeg
 t-53f578eb = Deze afspeellijst is leeg
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
+t-591b6ace = Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
 
 # pt: Exportar {a0}
 # tr: {a0} exporteren
@@ -8321,6 +8333,10 @@ t-2a389da7 = In een andere volgorde schudden
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Deze uit de playlist verwijderen…
+t-87f217d0 = Deze uit de playlist verwijderen…
+
 # pt: Tirar da playlist
 # tr: Uit afspeellijst halen
 t-cbb57864 = Uit afspeellijst halen
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Alle
 # tr: Alle nummers
 t-52df57c8 = Alle nummers
 
+# pt: Trazer de volta às playlists
+# tr: Terugzetten in de playlists
+t-525ba92f = Terugzetten in de playlists
+
+# pt: Trocar {n}
+# tr: {n} vervangen
+t-a5a12f8a = { $n } vervangen
+
 # pt: TÍTULO
 # tr: TITEL
 t-99446055 = TITEL
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = aflopend
 # tr: en
 t-e00c22e0 = en
 
+# pt: mais de uma versão: confira
+# tr: meer dan één versie: controleer
+t-589d17f4 = meer dan één versie: controleer
+
 # pt: não
 # tr: nee
 t-7c7572e0 = nee
@@ -8401,9 +8429,9 @@ t-0a9113d2 = een van
 # tr: zonder {campo}
 t-0384a310 = zonder { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} niet {a1} · verwijderen
-t-a290fee2 = { $a0 } niet { $a1 } · verwijderen
+# pt: {a0} não encontradas · resolver
+# tr: {a0} niet gevonden · oplossen
+t-d1524312 = { $a0 } niet gevonden · oplossen
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} in de collectie. {a2} niet: de afspeellijst is zonder die gemaakt.
@@ -8609,6 +8637,14 @@ t-2068386b = De zoekopdracht gaat naar het hele netwerk; de antwoorden komen gel
 # tr: Het netwerk om muziek uit te wisselen, in de speler.
 t-9ceae5df = Het netwerk om muziek uit te wisselen, in de speler.
 
+# pt: A rede do Soulseek
+# tr: Het Soulseek-netwerk
+t-5e60bcba = Het Soulseek-netwerk
+
+# pt: A rede respondeu.
+# tr: Het netwerk heeft gereageerd.
+t-3121cebd = Het netwerk heeft gereageerd.
+
 # pt: A senha fica neste computador
 # tr: Het wachtwoord blijft op deze computer
 t-87c6d10b = Het wachtwoord blijft op deze computer
@@ -8616,6 +8652,10 @@ t-87c6d10b = Het wachtwoord blijft op deze computer
 # pt: ARQUIVO
 # tr: BESTAND
 t-834a3c0c = BESTAND
+
+# pt: Aberta no roteador ({m}).
+# tr: Open op de router ({m}).
+t-7653d5f5 = Open op de router ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: De mappen openen
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Aan vrienden toevoegen
 # pt: Ainda não buscado nesta sessão
 # tr: In deze sessie nog niet gezocht
 t-e9c6cc42 = In deze sessie nog niet gezocht
+
+# pt: Ainda não foi feita.
+# tr: Nog niet gedaan.
+t-4bbe34f6 = Nog niet gedaan.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Nog geen reactie van de router.
+t-0f750845 = Nog geen reactie van de router.
 
 # pt: Amigos furam a fila
 # tr: Vrienden slaan de wachtrij over
@@ -8684,6 +8732,10 @@ t-3c00a53c = Geblokkeerd
 # pt: Banir: não baixa mais de você
 # tr: Blokkeren: kan niet meer van jou downloaden
 t-8e84e8a1 = Blokkeren: kan niet meer van jou downloaden
+
+# pt: Busca de teste
+# tr: Testzoekopdracht
+t-0af14607 = Testzoekopdracht
 
 # pt: Buscar agora
 # tr: Nu zoeken
@@ -8761,6 +8813,10 @@ t-445fcb5e = Verbind met Soulseek om gebruikers te zien
 # tr: Spectrum controleren…
 t-a20b526e = Spectrum controleren…
 
+# pt: Conferir a rede
+# tr: Het netwerk controleren
+t-1eb5bf12 = Het netwerk controleren
+
 # pt: Confiáveis
 # tr: Vertrouwd
 t-a2372d8b = Vertrouwd
@@ -8769,9 +8825,21 @@ t-a2372d8b = Vertrouwd
 # tr: Account
 t-011c7b44 = Account
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Account elders in gebruik: sluit {programa}
+t-07cbfa4d = Account elders in gebruik: sluit { $programa }
+
 # pt: Conversar em particular
 # tr: Privé chatten
 t-641ce4a3 = Privé chatten
+
+# pt: Criar conta
+# tr: Account aanmaken
+t-72546ccf = Account aanmaken
+
+# pt: Criar conta no Soulseek
+# tr: Soulseek-account aanmaken
+t-6159a515 = Soulseek-account aanmaken
 
 # pt: Deixar de ignorar
 # tr: Niet meer negeren
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filters
 # tr: Filters · {n_av}
 t-258248e1 = Filters · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Firewall of antivirus
+t-acd60431 = Firewall of antivirus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Opgeslagen {a0} · in deze sessie nog niet gezocht
 t-47af71ad = Opgeslagen { $a0 } · in deze sessie nog niet gezocht
@@ -8880,6 +8952,10 @@ t-a3c77409 = Negeren: zijn berichten en zoekopdrachten verdwijnen
 # pt: Já baixado
 # tr: Al gedownload
 t-7231e56f = Al gedownload
+
+# pt: Já tenho conta
+# tr: Ik heb al een account
+t-bbc5aec0 = Ik heb al een account
 
 # pt: Lendo as pastas compartilhadas…
 # tr: De gedeelde mappen lezen…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Niemand downloadt nu van jou
 # tr: Niemand heeft geantwoord
 t-2c3099a2 = Niemand heeft geantwoord
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Nieuwe naam? Soulseek maakt het account bij de eerste aanmelding. Gebruik een wachtwoord alleen hiervoor: het wordt op deze computer bewaard.
-t-45cf6b5e = Nieuwe naam? Soulseek maakt het account bij de eerste aanmelding. Gebruik een wachtwoord alleen hiervoor: het wordt op deze computer bewaard.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Niemand reageerde binnen 30 seconden op een veelgebruikt woord.
+t-3d6a9557 = Niemand reageerde binnen 30 seconden op een veelgebruikt woord.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: In een apart bestand, buiten de instellingen en de logboeken.
@@ -8968,6 +9044,22 @@ t-4a07c634 = In een apart bestand, buiten de instellingen en de logboeken.
 # pt: Não deu para ver os arquivos
 # tr: De bestanden konden niet worden bekeken
 t-edf33b7b = De bestanden konden niet worden bekeken
+
+# pt: Não tenho conta
+# tr: Ik heb geen account
+t-e809f7a5 = Ik heb geen account
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: De naam is openbaar: iedereen op het netwerk ziet hem. Het wachtwoord kan niet worden hersteld: bewaar het goed en gebruik er geen van een andere site. Geen e-mail of registratie nodig.
+t-9c92699b = De naam is openbaar: iedereen op het netwerk ziet hem. Het wachtwoord kan niet worden hersteld: bewaar het goed en gebruik er geen van een andere site. Geen e-mail of registratie nodig.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: De router heeft de poort niet opengezet: alleen wie zelf een open poort heeft, kan je antwoorden. Zet UPnP op de router aan om meer resultaten te krijgen.
+t-609ace01 = De router heeft de poort niet opengezet: alleen wie zelf een open poort heeft, kan je antwoorden. Zet UPnP op de router aan om meer resultaten te krijgen.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} staat open op deze computer en kan het account en de poort claimen. Sluit het.
+t-33c03fb3 = { $programa } staat open op deze computer en kan het account en de poort claimen. Sluit het.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: De bestanden ervan verschijnen hier.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = De resultaten staan er nog; versoepel het filter of zet de chips ui
 # pt: Outra pasta para todos verem
 # tr: Nog een map die iedereen kan zien
 t-04583827 = Nog een map die iedereen kan zien
+
+# pt: Outro programa
+# tr: Ander programma
+t-19a3e61f = Ander programma
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Anderen vinden je bestanden als ze zoeken
@@ -9024,6 +9120,10 @@ t-d89ef59b = Het profiel opvragen…
 # pt: Pedir lista e perfil de novo
 # tr: Lijst en profiel opnieuw opvragen
 t-2fc6573c = Lijst en profiel opnieuw opvragen
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
+t-ec4aa2f1 = Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
 
 # pt: Perguntando à rede…
 # tr: Het netwerk vragen…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Zoekopdrachten beantwoorden
 # pt: Retomar
 # tr: Hervatten
 t-872e8f6f = Hervatten
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Als het naar Audiophile vroeg, sta het toe. Een VPN kan de antwoorden ook blokkeren.
+t-67efceea = Als het naar Audiophile vroeg, sta het toe. Een VPN kan de antwoorden ook blokkeren.
 
 # pt: Sem descrição.
 # tr: Geen beschrijving.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Probeer een andere bestandsnaam of gebruiker.
 # tr: Testen
 t-282d443a = Testen
 
+# pt: Testar a busca
+# tr: De zoekopdracht testen
+t-c5070567 = De zoekopdracht testen
+
+# pt: Testar a porta
+# tr: De poort testen
+t-89342fb3 = De poort testen
+
 # pt: Tirar da lista
 # tr: Uit de lijst halen
 t-fef79ebd = Uit de lijst halen
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Een map per gebruiker
 # pt: Usar em toda busca
 # tr: Bij elke zoekopdracht gebruiken
 t-88d7f350 = Bij elke zoekopdracht gebruiken
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Gebruik de naam en het wachtwoord van je Soulseek-account. Controleer de naam: bestaat die niet, dan maakt Soulseek er een nieuw account mee aan.
+t-baad6515 = Gebruik de naam en het wachtwoord van je Soulseek-account. Controleer de naam: bestaat die niet, dan maakt Soulseek er een nieuw account mee aan.
 
 # pt: Usuário
 # tr: Gebruiker
@@ -9224,6 +9340,10 @@ t-ddd11c0d = wachtrij { $fila } · { $a0 }
 # pt: frase exata
 # tr: exacte zin
 t-116ed90f = exacte zin
+
+# pt: o que pode deixar as buscas vazias
+# tr: wat de zoekresultaten leeg kan laten
+t-10591d75 = wat de zoekresultaten leeg kan laten
 
 # pt: o roteador não abriu: {e}
 # tr: de router heeft het niet geopend: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Iets in het spectrum lijkt niet lossless
 # tr: Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
 t-05c8406e = Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: De Soulseek-poorten zijn bezet en {programa} staat open. Sluit het en verbind opnieuw, of wijzig het poortbereik in de instellingen.
+t-508a9411 = De Soulseek-poorten zijn bezet en { $programa } staat open. Sluit het en verbind opnieuw, of wijzig het poortbereik in de instellingen.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = { $nome } downloaden van { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Zoekopdracht getest: het Soulseek-netwerk reageert ✓
+t-310730a4 = Zoekopdracht getest: het Soulseek-netwerk reageert ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Nieuwe zoekopdrachten beginnen zonder filters
@@ -11005,9 +11133,13 @@ t-7d257bfc = Echt lossless
 # tr: Geen vrije poort: {erro}
 t-7858b89a = Geen vrije poort: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Je Soulseek-account is elders aangemeld; deze sessie is beëindigd.
-t-321aa523 = Je Soulseek-account is elders aangemeld; deze sessie is beëindigd.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Je Soulseek-account is elders ingelogd en {programa} staat open op deze computer. Sluit het en verbind opnieuw: elk account kan maar in één programma tegelijk actief zijn.
+t-f22f5f71 = Je Soulseek-account is elders ingelogd en { $programa } staat open op deze computer. Sluit het en verbind opnieuw: elk account kan maar in één programma tegelijk actief zijn.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Je Soulseek-account is ingelogd in een ander programma of op een andere computer, en deze sessie is beëindigd: elk account kan maar op één plek tegelijk actief zijn.
+t-370c5caf = Je Soulseek-account is ingelogd in een ander programma of op een andere computer, en deze sessie is beëindigd: elk account kan maar op één plek tegelijk actief zijn.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Je account is elders aangemeld

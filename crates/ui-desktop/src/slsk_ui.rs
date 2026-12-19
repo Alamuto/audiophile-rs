@@ -359,6 +359,27 @@ pub struct Perfil {
     pub vaga_livre: bool,
 }
 
+/// A busca de teste: diz se a rede responde, sem abrir aba.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TesteBusca {
+    Nenhum,
+    Andando(u32),
+    Respondeu(u32),
+    Vazia(u32),
+}
+
+impl TesteBusca {
+    /// O token é o da busca de teste (as respostas dela continuam chegando depois do veredito).
+    pub fn e_este(self, token: u32) -> bool {
+        matches!(self, Self::Andando(t) | Self::Respondeu(t) | Self::Vazia(t) if t == token)
+    }
+}
+
+/// Quanto a busca de teste espera pela primeira resposta.
+const ESPERA_TESTE: Duration = Duration::from_secs(30);
+/// Uma palavra comum em nomes de música: numa rede que funciona, volta em segundos.
+const TERMO_TESTE: &str = "love";
+
 pub struct Slsk {
     pub rx: Option<async_channel::Receiver<Evento>>,
     pub estado: Estado,
@@ -385,6 +406,13 @@ pub struct Slsk {
     pub conectando_desde: Option<Instant>,
     /// o servidor confirmou que a nossa conta existe (`None`: ainda conferindo)
     pub conta_ativa: Option<bool>,
+    /// o diálogo da conta está em "criar" (e não em "já tenho conta")
+    pub criando: bool,
+    /// a conta acabou de ser posta: quando o servidor confirmar, uma busca de teste
+    pub testar: bool,
+    pub teste: TesteBusca,
+    /// outro programa do Soulseek aberto (visto quando a conta ou a porta falhou)
+    pub outro_programa: Option<&'static str>,
     /// modo da próxima busca: rede inteira, amigos ou um usuário
     pub modo_busca: ModoBusca,
     /// campos de texto das configurações (criados com a janela)
@@ -448,6 +476,10 @@ impl Slsk {
             laudos: HashMap::new(),
             conectando_desde: None,
             conta_ativa: None,
+            criando: false,
+            testar: false,
+            teste: TesteBusca::Nenhum,
+            outro_programa: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
             ver_avancado: false,
@@ -565,6 +597,14 @@ pub enum AcaoSlsk {
     Desconectar,
     /// abre o diálogo de entrar (usuário e senha)
     Entrar,
+    /// o mesmo diálogo, para quem ainda não tem conta
+    CriarConta,
+    /// troca entre criar e entrar, com o diálogo aberto
+    ModoConta(bool),
+    /// por que a busca volta vazia: o que está e o que não está funcionando
+    VerRede,
+    /// busca de teste de novo (no diagnóstico da rede)
+    TestarBusca,
     Sair,
     Buscar,
     /// põe o termo no campo e busca (histórico)
@@ -806,6 +846,30 @@ fn motivo_login(m: &str) -> String {
     }
 }
 
+/// A conta entrou em outro programa: qual, quando dá para saber, e o que fazer.
+fn aviso_substituido(outro: Option<&str>) -> String {
+    match outro {
+        Some(p) => trf!(
+            "Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.",
+            programa = p
+        ),
+        None => tr!(
+            "Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez."
+        )
+        .into(),
+    }
+}
+
+fn aviso_sem_porta(outro: Option<&str>, erro: &str) -> String {
+    match outro {
+        Some(p) => trf!(
+            "As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.",
+            programa = p
+        ),
+        None => trf!("Nenhuma porta livre para o Soulseek: {erro}", erro = erro),
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tom {
     Neutro,
@@ -898,14 +962,13 @@ impl Casca {
                         self.slsk.conectando_desde = None;
                     }
                     Estado::Substituido => {
-                        self.avisar(
-                            tr!("Sua conta do Soulseek entrou em outro lugar; esta sessão saiu."),
-                            true,
-                        );
+                        self.slsk.outro_programa = crate::sistema::outro_soulseek();
+                        self.avisar(aviso_substituido(self.slsk.outro_programa), true);
                         self.tocar_som(Som::Atencao);
                     }
                     Estado::SemPorta { erro } => {
-                        self.avisar(trf!("Nenhuma porta livre para o Soulseek: {erro}", erro = erro), true);
+                        self.slsk.outro_programa = crate::sistema::outro_soulseek();
+                        self.avisar(aviso_sem_porta(self.slsk.outro_programa, erro), true);
                         self.tocar_som(Som::Erro);
                     }
                     _ => {}
@@ -928,13 +991,23 @@ impl Casca {
                     }
                 }
                 self.slsk.conta_ativa = Some(ativa);
+                if ativa && std::mem::take(&mut self.slsk.testar) {
+                    self.testar_busca(cx);
+                }
             }
             Evento::Porta(r) => self.slsk.porta = Some(r),
+            Evento::BuscaIniciada { token, .. } if self.slsk.teste.e_este(token) => {}
             Evento::BuscaIniciada { token, termo, modo } => {
                 if !self.slsk.buscas.iter().any(|b| b.token == token) {
                     let nova = self.nova_busca(token, termo.limpo, modo);
                     self.slsk.buscas.push(nova);
                 }
+            }
+            Evento::Resultados { token, .. } if self.slsk.teste.e_este(token) => {
+                if matches!(self.slsk.teste, TesteBusca::Andando(_)) {
+                    self.avisar(tr!("Busca testada: a rede do Soulseek está respondendo ✓"), false);
+                }
+                self.slsk.teste = TesteBusca::Respondeu(token);
             }
             Evento::Resultados { token, resultados, .. } => {
                 if !self.slsk.buscas.iter().any(|b| b.token == token)
@@ -1204,10 +1277,24 @@ impl Casca {
                     f.update(cx, |s, cx| s.focus(window, cx));
                 }
             }
-            AcaoSlsk::Entrar => self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx),
+            AcaoSlsk::Entrar => {
+                self.slsk.criando = false;
+                self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
+            }
+            AcaoSlsk::CriarConta => {
+                self.slsk.criando = true;
+                self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
+            }
+            AcaoSlsk::ModoConta(criar) => {
+                self.slsk.criando = *criar;
+                self.listas.erro_dialogo = None;
+            }
+            AcaoSlsk::VerRede => self.abrir_rede_slsk(),
+            AcaoSlsk::TestarBusca => self.testar_busca(cx),
             AcaoSlsk::Conectar => {
                 let c = self.motor.config().soulseek;
                 if c.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha() {
+                    self.slsk.criando = false;
                     self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
                     return;
                 }
@@ -1816,6 +1903,43 @@ impl Casca {
         self.tocar_som(Som::Enviado);
     }
 
+    /// Uma busca silenciosa por uma palavra comum; sem nenhuma resposta, abre o diagnóstico da rede.
+    pub fn testar_busca(&mut self, cx: &mut Context<Self>) {
+        if !self.slsk.conectado() || matches!(self.slsk.teste, TesteBusca::Andando(_)) {
+            return;
+        }
+        let Some(token) = self.motor.soulseek_buscar(TERMO_TESTE, Modo::Global) else {
+            return;
+        };
+        self.slsk.teste = TesteBusca::Andando(token);
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(ESPERA_TESTE).await;
+            let _ = this.update(cx, |me, cx| {
+                // respondeu, ou já é outro teste
+                if me.slsk.teste != TesteBusca::Andando(token) {
+                    return;
+                }
+                // a conexão caiu no meio: não diz nada da busca
+                if !me.slsk.conectado() {
+                    me.slsk.teste = TesteBusca::Nenhum;
+                    return;
+                }
+                me.slsk.teste = TesteBusca::Vazia(token);
+                // não atropela um diálogo aberto
+                if me.listas.dialogo.is_none() {
+                    me.abrir_rede_slsk();
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    pub fn abrir_rede_slsk(&mut self) {
+        self.slsk.outro_programa = crate::sistema::outro_soulseek();
+        self.abrir_dialogo_simples(Dialogo::RedeSoulseek);
+    }
+
     /// Entrar no Soulseek pelo diálogo (usuário e senha).
     pub fn confirmar_soulseek(&mut self, usuario: String, senha: String) {
         if usuario.is_empty() || senha.is_empty() {
@@ -1844,6 +1968,8 @@ impl Casca {
         if self.reduzido {
             self.listas.dialogo = None;
         }
+        self.slsk.testar = true;
+        self.slsk.teste = TesteBusca::Nenhum;
         // conecta de novo com a conta nova
         self.motor.soulseek_pedir(Pedido::Desconectar);
         self.slsk.estado = Estado::Conectando;

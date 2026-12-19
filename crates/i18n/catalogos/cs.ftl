@@ -4845,6 +4845,10 @@ t-54b7717e = kořen
 # tr: {a0} (kopie)
 t-6d56d814 = { $a0 } (kopie)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} zpět v playlistech
+t-fb2d74d6 = { $a0 } zpět v playlistech
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} v „{nome}“{extra}
 t-b93d84fa = { $a0 } v „{ $nome }“{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = Vybráno: { $a0 }
 # tr: 1 hvězdička (kliknutím znovu ji odeberete)
 t-95c071d1 = 1 hvězdička (kliknutím znovu ji odeberete)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 nenalezena · opravit
+t-f0c896dd = 1 nenalezena · opravit
+
 # pt: 4 faixas
 # tr: 4 skladby
 t-303330a5 = 4 skladby
@@ -8176,6 +8184,10 @@ t-de603032 = Vyberte playlist vlevo.
 # pt: Esta playlist está vazia
 # tr: Tento playlist je prázdný
 t-53f578eb = Tento playlist je prázdný
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Tyto soubory z kolekce zmizely, ale existuje jiná kopie se stejným názvem. Označte ty, které je nahradí; žádný soubor se nezmění.
+t-591b6ace = Tyto soubory z kolekce zmizely, ale existuje jiná kopie se stejným názvem. Označte ty, které je nahradí; žádný soubor se nezmění.
 
 # pt: Exportar {a0}
 # tr: Exportovat {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Zamíchat do jiného pořadí
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Odebrat ty z tohoto playlistu…
+t-87f217d0 = Odebrat ty z tohoto playlistu…
+
 # pt: Tirar da playlist
 # tr: Odebrat z playlistu
 t-cbb57864 = Odebrat z playlistu
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Všechna
 # tr: Všechny skladby
 t-52df57c8 = Všechny skladby
 
+# pt: Trazer de volta às playlists
+# tr: Vrátit do playlistů
+t-525ba92f = Vrátit do playlistů
+
+# pt: Trocar {n}
+# tr: Nahradit {n}
+t-a5a12f8a = Nahradit { $n }
+
 # pt: TÍTULO
 # tr: NÁZEV
 t-99446055 = NÁZEV
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = sestupně
 # tr: a
 t-e00c22e0 = a
 
+# pt: mais de uma versão: confira
+# tr: více verzí: zkontrolujte
+t-589d17f4 = více verzí: zkontrolujte
+
 # pt: não
 # tr: ne
 t-7c7572e0 = ne
@@ -8401,9 +8429,9 @@ t-0a9113d2 = kterékoli
 # tr: bez {campo}
 t-0384a310 = bez { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} ne {a1} · odebrat
-t-a290fee2 = { $a0 } ne { $a1 } · odebrat
+# pt: {a0} não encontradas · resolver
+# tr: {a0} nenalezeno · opravit
+t-d1524312 = { $a0 } nenalezeno · opravit
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} ve sbírce. {a2} ne: playlist byl vytvořen bez nich.
@@ -8609,6 +8637,14 @@ t-2068386b = Hledání jde do celé sítě; odpovědi přicházejí postupně, a
 # tr: Síť pro sdílení hudby přímo v přehrávači.
 t-9ceae5df = Síť pro sdílení hudby přímo v přehrávači.
 
+# pt: A rede do Soulseek
+# tr: Síť Soulseek
+t-5e60bcba = Síť Soulseek
+
+# pt: A rede respondeu.
+# tr: Síť odpověděla.
+t-3121cebd = Síť odpověděla.
+
 # pt: A senha fica neste computador
 # tr: Heslo zůstává v tomto počítači
 t-87c6d10b = Heslo zůstává v tomto počítači
@@ -8616,6 +8652,10 @@ t-87c6d10b = Heslo zůstává v tomto počítači
 # pt: ARQUIVO
 # tr: SOUBOR
 t-834a3c0c = SOUBOR
+
+# pt: Aberta no roteador ({m}).
+# tr: Otevřen na routeru ({m}).
+t-7653d5f5 = Otevřen na routeru ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Otevírají se složky
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Přidat mezi přátele
 # pt: Ainda não buscado nesta sessão
 # tr: V této relaci se ještě nehledalo
 t-e9c6cc42 = V této relaci se ještě nehledalo
+
+# pt: Ainda não foi feita.
+# tr: Ještě neproběhlo.
+t-4bbe34f6 = Ještě neproběhlo.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Router zatím neodpověděl.
+t-0f750845 = Router zatím neodpověděl.
 
 # pt: Amigos furam a fila
 # tr: Přátelé předbíhají frontu
@@ -8684,6 +8732,10 @@ t-3c00a53c = Zablokován
 # pt: Banir: não baixa mais de você
 # tr: Zablokovat: už od vás nestáhne
 t-8e84e8a1 = Zablokovat: už od vás nestáhne
+
+# pt: Busca de teste
+# tr: Zkušební hledání
+t-0af14607 = Zkušební hledání
 
 # pt: Buscar agora
 # tr: Hledat teď
@@ -8761,6 +8813,10 @@ t-445fcb5e = Pro zobrazení uživatelů se připojte k Soulseeku
 # tr: Kontroluje se spektrum…
 t-a20b526e = Kontroluje se spektrum…
 
+# pt: Conferir a rede
+# tr: Zkontrolovat síť
+t-1eb5bf12 = Zkontrolovat síť
+
 # pt: Confiáveis
 # tr: Důvěryhodní
 t-a2372d8b = Důvěryhodní
@@ -8769,9 +8825,21 @@ t-a2372d8b = Důvěryhodní
 # tr: Účet
 t-011c7b44 = Účet
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Účet je používán jinde: zavřete {programa}
+t-07cbfa4d = Účet je používán jinde: zavřete { $programa }
+
 # pt: Conversar em particular
 # tr: Soukromě konverzovat
 t-641ce4a3 = Soukromě konverzovat
+
+# pt: Criar conta
+# tr: Vytvořit účet
+t-72546ccf = Vytvořit účet
+
+# pt: Criar conta no Soulseek
+# tr: Vytvořit účet na Soulseeku
+t-6159a515 = Vytvořit účet na Soulseeku
 
 # pt: Deixar de ignorar
 # tr: Přestat ignorovat
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filtry
 # tr: Filtry · {n_av}
 t-258248e1 = Filtry · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Firewall nebo antivir
+t-acd60431 = Firewall nebo antivir
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Uloženo {a0} · v této relaci se ještě nehledalo
 t-47af71ad = Uloženo { $a0 } · v této relaci se ještě nehledalo
@@ -8880,6 +8952,10 @@ t-a3c77409 = Ignorovat: jeho zprávy a hledání zmizí
 # pt: Já baixado
 # tr: Již staženo
 t-7231e56f = Již staženo
+
+# pt: Já tenho conta
+# tr: Účet už mám
+t-bbc5aec0 = Účet už mám
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Čtou se sdílené složky…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Nikdo teď od vás nestahuje
 # tr: Nikdo neodpověděl
 t-2c3099a2 = Nikdo neodpověděl
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Nové jméno? Soulseek vytvoří účet při prvním přihlášení. Použijte heslo jen pro tuto službu: ukládá se v tomto počítači.
-t-45cf6b5e = Nové jméno? Soulseek vytvoří účet při prvním přihlášení. Použijte heslo jen pro tuto službu: ukládá se v tomto počítači.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Na běžné slovo nikdo neodpověděl do 30 sekund.
+t-3d6a9557 = Na běžné slovo nikdo neodpověděl do 30 sekund.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: V samostatném souboru, mimo nastavení a záznamy.
@@ -8968,6 +9044,22 @@ t-4a07c634 = V samostatném souboru, mimo nastavení a záznamy.
 # pt: Não deu para ver os arquivos
 # tr: Soubory se nepodařilo zobrazit
 t-edf33b7b = Soubory se nepodařilo zobrazit
+
+# pt: Não tenho conta
+# tr: Účet nemám
+t-e809f7a5 = Účet nemám
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Jméno je veřejné: všichni na síti ho vidí. Heslo nejde obnovit: uschovejte si ho a nepoužívejte heslo z jiného webu. Není potřeba e-mail ani registrace.
+t-9c92699b = Jméno je veřejné: všichni na síti ho vidí. Heslo nejde obnovit: uschovejte si ho a nepoužívejte heslo z jiného webu. Není potřeba e-mail ani registrace.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Router neotevřel port: odpovídají jen ti, kdo mají svůj port otevřený. Zapněte UPnP na routeru, abyste dostali více výsledků.
+t-609ace01 = Router neotevřel port: odpovídají jen ti, kdo mají svůj port otevřený. Zapněte UPnP na routeru, abyste dostali více výsledků.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} je na tomto počítači otevřen a může se přetahovat o účet i port. Zavřete ho.
+t-33c03fb3 = { $programa } je na tomto počítači otevřen a může se přetahovat o účet i port. Zavřete ho.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Jeho soubory se zobrazí tady.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Výsledky tu stále jsou; uvolněte filtr nebo vypněte karty.
 # pt: Outra pasta para todos verem
 # tr: Další složka, kterou uvidí všichni
 t-04583827 = Další složka, kterou uvidí všichni
+
+# pt: Outro programa
+# tr: Jiný program
+t-19a3e61f = Jiný program
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Ostatní najdou vaše soubory při hledání
@@ -9024,6 +9120,10 @@ t-d89ef59b = Žádá se profil…
 # pt: Pedir lista e perfil de novo
 # tr: Znovu požádat o seznam a profil
 t-2fc6573c = Znovu požádat o seznam a profil
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Dotazuji se sítě: může to trvat až 30 sekund.
+t-ec4aa2f1 = Dotazuji se sítě: může to trvat až 30 sekund.
 
 # pt: Perguntando à rede…
 # tr: Ptá se sítě…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Odpovídat na hledání
 # pt: Retomar
 # tr: Pokračovat
 t-872e8f6f = Pokračovat
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Pokud se ptal na Audiophile, povolte to. VPN může odpovědi také blokovat.
+t-67efceea = Pokud se ptal na Audiophile, povolte to. VPN může odpovědi také blokovat.
 
 # pt: Sem descrição.
 # tr: Bez popisu.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Zkuste jiný název souboru nebo uživatele.
 # tr: Otestovat
 t-282d443a = Otestovat
 
+# pt: Testar a busca
+# tr: Otestovat hledání
+t-c5070567 = Otestovat hledání
+
+# pt: Testar a porta
+# tr: Otestovat port
+t-89342fb3 = Otestovat port
+
 # pt: Tirar da lista
 # tr: Odebrat ze seznamu
 t-fef79ebd = Odebrat ze seznamu
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Jedna složka na uživatele
 # pt: Usar em toda busca
 # tr: Použít při každém hledání
 t-88d7f350 = Použít při každém hledání
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Použijte jméno a heslo svého účtu na Soulseeku. Zkontrolujte jméno: pokud neexistuje, Soulseek s ním vytvoří nový účet.
+t-baad6515 = Použijte jméno a heslo svého účtu na Soulseeku. Zkontrolujte jméno: pokud neexistuje, Soulseek s ním vytvoří nový účet.
 
 # pt: Usuário
 # tr: Uživatel
@@ -9224,6 +9340,10 @@ t-ddd11c0d = fronta { $fila } · { $a0 }
 # pt: frase exata
 # tr: přesná fráze
 t-116ed90f = přesná fráze
+
+# pt: o que pode deixar as buscas vazias
+# tr: co může způsobit prázdné výsledky hledání
+t-10591d75 = co může způsobit prázdné výsledky hledání
 
 # pt: o roteador não abriu: {e}
 # tr: router to neotevřel: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Něco ve spektru nevypadá bezeztrátově
 # tr: Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
 t-05c8406e = Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Porty Soulseeku jsou obsazené a {programa} je otevřen. Zavřete ho a znovu se připojte, nebo změňte rozsah portů v nastavení.
+t-508a9411 = Porty Soulseeku jsou obsazené a { $programa } je otevřen. Zavřete ho a znovu se připojte, nebo změňte rozsah portů v nastavení.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Stahuji { $nome } od { $u }
 # pt: Bitrate
 # tr: Datový tok
 t-478b4312 = Datový tok
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Hledání otestováno: síť Soulseek odpovídá ✓
+t-310730a4 = Hledání otestováno: síť Soulseek odpovídá ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Nová hledání začínají bez filtrů
@@ -11005,9 +11133,13 @@ t-7d257bfc = Opravdu bezeztrátové
 # tr: Není volný port: {erro}
 t-7858b89a = Není volný port: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Váš účet Soulseeku se přihlásil jinde; tato relace skončila.
-t-321aa523 = Váš účet Soulseeku se přihlásil jinde; tato relace skončila.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Váš účet na Soulseeku se přihlásil jinde a {programa} je otevřen na tomto počítači. Zavřete ho a znovu se připojte: každý účet může být najednou jen v jednom programu.
+t-f22f5f71 = Váš účet na Soulseeku se přihlásil jinde a { $programa } je otevřen na tomto počítači. Zavřete ho a znovu se připojte: každý účet může být najednou jen v jednom programu.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Váš účet na Soulseeku se přihlásil v jiném programu nebo na jiném počítači a tato relace skončila: každý účet může být najednou jen na jednom místě.
+t-370c5caf = Váš účet na Soulseeku se přihlásil v jiném programu nebo na jiném počítači a tato relace skončila: každý účet může být najednou jen na jednom místě.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Váš účet se přihlásil jinde

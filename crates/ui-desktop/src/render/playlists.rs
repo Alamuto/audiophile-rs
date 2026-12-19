@@ -575,6 +575,16 @@ impl Casca {
         if qual.starts_with("soulseek") {
             match qual {
                 "soulseek_conta" => self.ir(Tela::Soulseek),
+                "soulseek_criar" => {
+                    self.ir(Tela::Soulseek);
+                    self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::CriarConta), window, cx);
+                }
+                "soulseek_rede" => {
+                    self.slsk_demo("soulseek");
+                    self.slsk.teste = crate::slsk_ui::TesteBusca::Vazia(0);
+                    self.abrir_rede_slsk();
+                    self.slsk.outro_programa = Some("Nicotine+");
+                }
                 "soulseek_entrar" => {
                     self.ir(Tela::Soulseek);
                     self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::Entrar), window, cx);
@@ -810,6 +820,7 @@ impl Casca {
                     self.executar(&l(AcaoLista::MoverPara { id: z, pasta: Some(1) }), window, cx);
                 }
             }
+            "consertar" => self.executar(&l(AcaoLista::Consertar), window, cx),
             "faltando" => {
                 self.listas.dialogo = Some(Dialogo::Faltando {
                     nome: tr!("Rock nacional").into(),
@@ -1496,11 +1507,11 @@ impl Casca {
                     .text_color(hsla(t().tom_aviso))
                     .cursor_pointer()
                     .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
-                    .child(trf!(
-                        "{a0} não {a1} · tirar",
-                        a0 = formatar_num(faltando as u64),
-                        a1 = if faltando == 1 { "encontrada" } else { "encontradas" }
-                    ))
+                    .child(if faltando == 1 {
+                        tr!("1 não encontrada · resolver").to_owned()
+                    } else {
+                        trf!("{a0} não encontradas · resolver", a0 = formatar_num(faltando as u64))
+                    })
                     .tooltip(|w, cx| {
                         Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx)
                     })
@@ -1509,7 +1520,7 @@ impl Casca {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::TirarFaltando), w, cx))),
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::Consertar), w, cx))),
             );
         }
         let mut info = div()
@@ -2478,6 +2489,8 @@ impl Casca {
             Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),
             Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
             Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
+            Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(v, cx)),
+            Dialogo::Consertar(_) => (640.0, self.dialogo_consertar(v, altura, cx)),
             Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
         };
         let (w, conteudo) = corpo;
@@ -2670,6 +2683,137 @@ impl Casca {
             )))
             .child(lista)
             .child(div().mt(px(20.0)).flex().justify_end().child(ok))
+    }
+
+    /// As faixas de playlist que saíram da coleção, cada uma com a cópia que a substitui. Nada muda até
+    /// confirmar; a que tem mais de uma versão possível vem desmarcada.
+    fn dialogo_consertar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        let Some(Dialogo::Consertar(itens)) = self.listas.dialogo.as_ref() else {
+            return div();
+        };
+        let itens = itens.clone();
+        let marcadas = itens.iter().filter(|(_, m)| *m).count();
+        let faltam_aqui = self.listas.itens.iter().any(|i| i.fi.is_none());
+        let mut lista = div()
+            .id("consertar_lista")
+            .max_h(px((altura - 340.0).clamp(160.0, 420.0)))
+            .overflow_y_scroll()
+            .mt(px(14.0))
+            .p(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col();
+        let mut anterior = None;
+        for (i, (c, marcada)) in itens.iter().enumerate() {
+            if anterior != Some(c.playlist) {
+                lista = lista.child(
+                    tipo(div(), t().tipo.micro)
+                        .flex_none()
+                        .px(px(8.0))
+                        .pt(px(if anterior.is_some() { 14.0 } else { 4.0 }))
+                        .pb(px(4.0))
+                        .text_color(v.tenue())
+                        .child(c.nome_playlist.clone()),
+                );
+                anterior = Some(c.playlist);
+            }
+            let h_chave = format!("h_conserto{i}");
+            let h = self.v(&h_chave, 0.0);
+            let cor_caixa = if *marcada { v.ac() } else { v.tenue() };
+            let arquivo = c.de.rsplit(['/', '\\']).next().unwrap_or(&c.de).to_owned();
+            lista = lista.child(
+                div()
+                    .id(("conserto", i))
+                    .flex_none()
+                    .px(px(8.0))
+                    .py(px(6.0))
+                    .rounded(px(t().raio.small))
+                    .bg(v.ac_a(0.06 * h))
+                    .flex()
+                    .items_center()
+                    .gap(px(10.0))
+                    .cursor_pointer()
+                    .child(ico(if *marcada { "circle-check" } else { "circle" }, 16.0, cor_caixa))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .child(
+                                tipo(div(), t().tipo.callout)
+                                    .truncate()
+                                    .child(format!("{} · {}", c.titulo, c.artista)),
+                            )
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .truncate()
+                                    .text_color(v.fraco())
+                                    .child(format!("{arquivo} → {}", c.album)),
+                            ),
+                    )
+                    .when(c.duvida, |d| {
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .flex_none()
+                                .text_color(hsla(t().tom_aviso))
+                                .child(tr!("mais de uma versão: confira")),
+                        )
+                    })
+                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&l(AcaoLista::MarcarConserto(i)), w, cx))),
+            );
+        }
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Cancelar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            l(AcaoLista::Fechar),
+        );
+        let tirar = faltam_aqui.then(|| {
+            self.botao_dialogo(
+                "dlg_tirar",
+                tr!("Tirar as desta playlist…"),
+                Estilo::Secundario,
+                v,
+                cx,
+                l(AcaoLista::TirarFaltando),
+            )
+        });
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            &trf!("Trocar {n}", n = marcadas),
+            Estilo::Primario,
+            v,
+            cx,
+            l(AcaoLista::Confirmar),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).child(tr!("Trazer de volta às playlists")))
+            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(tr!(
+                "Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado."
+            )))
+            .child(lista)
+            .child(
+                div()
+                    .mt(px(20.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(10.0))
+                    .children(tirar)
+                    .child(cancelar)
+                    .child(ok),
+            )
     }
 
     /// "Álbuns que faltam de X": a discografia de estúdio (MusicBrainz) sem o que a coleção tem; cada

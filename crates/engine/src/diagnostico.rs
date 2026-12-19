@@ -66,6 +66,89 @@ pub fn sem_emails(texto: &str) -> String {
     saida
 }
 
+/// Troca a pasta pessoal por `<pasta pessoal>`: o caminho dela traz o nome da conta do Windows
+/// (`C:\\Users\\Fulano`), muitas vezes o nome da pessoa. Pega as formas com `\\`, `\\\\` (JSON, TOML, Debug) e `/`,
+/// sem olhar a caixa, e também as pastas de outras contas.
+pub fn sem_pasta_pessoal(texto: &str) -> String {
+    const TROCA: &str = "<pasta pessoal>";
+    let b = texto.as_bytes();
+    let barra = |i: usize| -> usize {
+        // quantos bytes de separador há em `i` (uma barra, ou várias: escapadas uma ou mais vezes)
+        b[i..].iter().take_while(|c| matches!(c, b'\\' | b'/')).count()
+    };
+    let mut saida = String::with_capacity(texto.len());
+    let mut copiado = 0;
+    let mut i = 0;
+    while i < b.len() {
+        // "C:\Users\" / "/home/" / "/Users/"
+        let fim_raiz = if b[i].is_ascii_alphabetic() && b.get(i + 1) == Some(&b':') {
+            let s = barra(i + 2);
+            let j = i + 2 + s;
+            (s > 0 && b.get(j..j + 5).is_some_and(|p| p.eq_ignore_ascii_case(b"users"))).then_some(j + 5)
+        } else if b[i] == b'/' && (i == 0 || !(b[i - 1].is_ascii_alphanumeric() || b"/\\:".contains(&b[i - 1]))) {
+            [&b"/home"[..], b"/Users"]
+                .iter()
+                .find(|r| b[i..].starts_with(r))
+                .map(|r| i + r.len())
+        } else {
+            None
+        };
+        if let Some(j) = fim_raiz {
+            let s = barra(j);
+            let ini = j + s;
+            // o nome vai até a próxima barra, ou até algo que não cabe num nome de pasta do Windows
+            let fim = b[ini..]
+                .iter()
+                .position(|c| b"\\/\"'<>|:*?\n\r\t,;)]}".contains(c))
+                .map_or(b.len(), |n| ini + n);
+            let nome = &texto[ini..fim];
+            if s > 0 && !nome.is_empty() && !nome.eq_ignore_ascii_case("public") {
+                saida.push_str(&texto[copiado..i]);
+                saida.push_str(TROCA);
+                copiado = fim;
+                i = fim;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    saida.push_str(&texto[copiado..]);
+    saida
+}
+
+/// O nome da conta do Windows fora de um caminho ("de ana na máquina"): só quando é inconfundível.
+fn sem_conta(texto: &str, conta: &str) -> String {
+    if conta.chars().count() < 4
+        || ["user", "admin", "usuario", "music", "audiophile"].contains(&conta.to_lowercase().as_str())
+    {
+        return texto.to_owned();
+    }
+    let mut saida = String::with_capacity(texto.len());
+    let mut resto = texto;
+    while let Some(i) = resto.find(conta) {
+        let letra = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric());
+        let fim = i + conta.len();
+        saida.push_str(&resto[..i]);
+        if letra(saida.chars().next_back()) || letra(resto[fim..].chars().next()) {
+            saida.push_str(conta);
+        } else {
+            saida.push_str("<conta>");
+        }
+        resto = &resto[fim..];
+    }
+    saida.push_str(resto);
+    saida
+}
+
+/// O texto como vai no pacote: sem e-mail, sem a pasta pessoal e sem o nome da conta do computador.
+fn limpo(texto: &str) -> String {
+    let t = sem_pasta_pessoal(&sem_emails(texto));
+    match std::env::var("USERNAME").or_else(|_| std::env::var("USER")) {
+        Ok(c) => sem_conta(&t, c.trim()),
+        Err(_) => t,
+    }
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum ErroDiagnostico {
     #[error("disco: {0}")]
@@ -90,7 +173,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     let mut cfg = toml::Value::try_from(motor.config()).expect("config sempre serializa");
     sem_segredos(&mut cfg);
     z.start_file("config.toml", op)?;
-    z.write_all(sem_emails(&toml::to_string_pretty(&cfg).unwrap_or_default()).as_bytes())?;
+    z.write_all(limpo(&toml::to_string_pretty(&cfg).unwrap_or_default()).as_bytes())?;
 
     let (contagens, versao, erros) = motor.com_banco(|b| Ok((b.contagens()?, b.versao()?, b.erros(200)?)))?;
     let resumo = serde_json::json!({
@@ -110,7 +193,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         "erros_de_leitura": erros.iter().map(|(c, e)| serde_json::json!({"arquivo": c, "erro": e})).collect::<Vec<_>>(),
     });
     z.start_file("resumo.json", op)?;
-    z.write_all(sem_emails(&serde_json::to_string_pretty(&resumo).unwrap_or_default()).as_bytes())?;
+    z.write_all(limpo(&serde_json::to_string_pretty(&resumo).unwrap_or_default()).as_bytes())?;
 
     // a esteira (R4.7): os últimos pedidos, a última rodada da curadoria e o "PC acordado"
     let pedidos: Vec<serde_json::Value> = motor
@@ -136,9 +219,9 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         })
         .collect();
     z.start_file("esteira/pedidos.json", op)?;
-    z.write_all(sem_emails(&serde_json::to_string_pretty(&pedidos).unwrap_or_default()).as_bytes())?;
+    z.write_all(limpo(&serde_json::to_string_pretty(&pedidos).unwrap_or_default()).as_bytes())?;
     z.start_file("esteira/curadoria.json", op)?;
-    z.write_all(sem_emails(&serde_json::to_string_pretty(&motor.curadoria_ultima()).unwrap_or_default()).as_bytes())?;
+    z.write_all(limpo(&serde_json::to_string_pretty(&motor.curadoria_ultima()).unwrap_or_default()).as_bytes())?;
     z.start_file("esteira/pc-acordado.json", op)?;
     let acordado = serde_json::json!({
         "manter_acordado": motor.config().esteira.manter_acordado,
@@ -160,7 +243,7 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
         for p in logs {
             if let (Some(nome), Ok(bytes)) = (p.file_name(), std::fs::read(&p)) {
                 z.start_file(format!("logs/{}", nome.to_string_lossy()), op)?;
-                z.write_all(sem_emails(&String::from_utf8_lossy(&bytes)).as_bytes())?;
+                z.write_all(limpo(&String::from_utf8_lossy(&bytes)).as_bytes())?;
             }
         }
     }
@@ -199,5 +282,32 @@ fim."
         for t in ["@usuario", "a@b", "x@.com", "foo@bar.", "preço: 3 @ 4", "já"] {
             assert_eq!(sem_emails(t), t);
         }
+    }
+
+    #[test]
+    fn pasta_pessoal_nao_sai() {
+        for (de, para) in [
+            (
+                r"abrindo C:\Users\Ana Maria\Music\a.flac",
+                r"abrindo <pasta pessoal>\Music\a.flac",
+            ),
+            (r#"{"p":"C:\\Users\\Ana\\x"}"#, r#"{"p":"<pasta pessoal>\\x"}"#),
+            (r#"pasta = "c:/users/Ana""#, r#"pasta = "<pasta pessoal>""#),
+            ("em /home/ana/Música, fim", "em <pasta pessoal>/Música, fim"),
+            (r"C:\Users\Public\Music", r"C:\Users\Public\Music"),
+            (r"D:\music\Usher\a.flac", r"D:\music\Usher\a.flac"),
+            ("https://x.io/home/pagina", "https://x.io/home/pagina"),
+        ] {
+            assert_eq!(sem_pasta_pessoal(de), para);
+        }
+        assert_eq!(
+            sem_conta("de Beltrana em PC-Beltrana, Beltranazinha", "Beltrana"),
+            "de <conta> em PC-<conta>, Beltranazinha"
+        );
+        assert_eq!(
+            sem_conta("Ana canta", "Ana"),
+            "Ana canta",
+            "nome curto: pode ser um artista"
+        );
     }
 }

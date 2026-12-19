@@ -1,6 +1,6 @@
 # Lista de afazeres (ordem de implementação)
 
-Planejado em 14/12/2026. Nada aqui foi implementado. A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
+Planejado em 14/12/2026. Só o item 1 foi implementado (18/12, na 1.0.10; ver `docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
 nova de usar o app; depois cada item vem antes dos que dependem dele (o tutorial explica a conta do Soulseek e a
 importação do Spotify, então vem depois dos dois).
 
@@ -57,14 +57,11 @@ Quando a 2.0 sair, o tutorial ganha um capítulo novo sobre streaming (item 4, c
 > indiretas. Não dá para saber por que as buscas dos primeiros 3 minutos vieram vazias: a 1.0.9 não
 > registrava buscas no log. Agora registra "busca N enviada (tipo)" e "busca N: primeiros resultados", sem o
 > termo.
-> **Falta:**
-> - se acontecer de novo, ler no log se a busca saiu e se chegou algum resultado. Se ela sai e nada volta
->   com a porta fechada, investigar as conexões indiretas no primeiro minuto (antes de ter pai);
-> - avisar, em "Sua conta entrou em outro lugar", que outro cliente (como o oficial) está usando a conta, e
->   quando a porta estiver ocupada, dizer que outro programa do Soulseek está aberto;
-> - botões "Criar conta" e "Já tenho conta" separados, com o texto sobre nome público e senha sem
->   recuperação;
-> - teste da busca no primeiro uso, que abre o Diagnóstico se a busca voltar vazia em 30 s.
+> **Feito em 18/12 (fecha o item):** avisos de conta em outro lugar e de porta ocupada com o nome do programa do
+> Soulseek aberto; "Criar conta" e "Já tenho conta"; busca de teste depois de entrar, que abre "A rede do
+> Soulseek" se nada voltar em 30 s. A busca de teste ainda não rodou contra o servidor real.
+> **Se acontecer de novo:** ler no log se a busca saiu e se chegou resultado; com a porta fechada, investigar as
+> conexões indiretas no primeiro minuto (antes de ter pai).
 
 **O que aconteceu (teste de um amigo, 14/12).**
 - Sem conta, ele digitou um nome e uma senha novos no Audiophile.

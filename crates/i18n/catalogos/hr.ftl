@@ -4845,6 +4845,10 @@ t-54b7717e = korijen
 # tr: {a0} (kopija)
 t-6d56d814 = { $a0 } (kopija)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} natrag na popisima za reprodukciju
+t-fb2d74d6 = { $a0 } natrag na popisima za reprodukciju
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} u “{nome}”{extra}
 t-b93d84fa = { $a0 } u “{ $nome }”{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = Odabrano: { $a0 }
 # tr: 1 zvjezdica (kliknite ponovno za uklanjanje)
 t-95c071d1 = 1 zvjezdica (kliknite ponovno za uklanjanje)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 nije pronađena · riješi
+t-f0c896dd = 1 nije pronađena · riješi
+
 # pt: 4 faixas
 # tr: 4 pjesme
 t-303330a5 = 4 pjesme
@@ -8176,6 +8184,10 @@ t-de603032 = Odaberite playlistu s lijeve strane.
 # pt: Esta playlist está vazia
 # tr: Ova playlista je prazna
 t-53f578eb = Ova playlista je prazna
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Ove datoteke su nestale iz zbirke, ali postoji još jedna kopija s istim naslovom. Označi one koje zauzimaju njihovo mjesto; nijedna datoteka se ne mijenja.
+t-591b6ace = Ove datoteke su nestale iz zbirke, ali postoji još jedna kopija s istim naslovom. Označi one koje zauzimaju njihovo mjesto; nijedna datoteka se ne mijenja.
 
 # pt: Exportar {a0}
 # tr: Izvezi {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Izmiješaj u drugi redoslijed
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Ukloni ove s ovog popisa…
+t-87f217d0 = Ukloni ove s ovog popisa…
+
 # pt: Tirar da playlist
 # tr: Ukloni iz playliste
 t-cbb57864 = Ukloni iz playliste
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Sva
 # tr: Sve pjesme
 t-52df57c8 = Sve pjesme
 
+# pt: Trazer de volta às playlists
+# tr: Vrati na popise za reprodukciju
+t-525ba92f = Vrati na popise za reprodukciju
+
+# pt: Trocar {n}
+# tr: Zamijeni {n}
+t-a5a12f8a = Zamijeni { $n }
+
 # pt: TÍTULO
 # tr: NASLOV
 t-99446055 = NASLOV
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = silazno
 # tr: i
 t-e00c22e0 = i
 
+# pt: mais de uma versão: confira
+# tr: više od jedne verzije: provjeri
+t-589d17f4 = više od jedne verzije: provjeri
+
 # pt: não
 # tr: ne
 t-7c7572e0 = ne
@@ -8401,9 +8429,9 @@ t-0a9113d2 = bilo koje
 # tr: bez {campo}
 t-0384a310 = bez { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} ne {a1} · ukloni
-t-a290fee2 = { $a0 } ne { $a1 } · ukloni
+# pt: {a0} não encontradas · resolver
+# tr: {a0} nisu pronađene · riješi
+t-d1524312 = { $a0 } nisu pronađene · riješi
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} u zbirci. {a2} ne: playlista je stvorena bez njih.
@@ -8609,6 +8637,14 @@ t-2068386b = Pretraga ide na cijelu mrežu; odgovori stižu postupno, do jedne m
 # tr: Mreža za razmjenu glazbe, unutar playera.
 t-9ceae5df = Mreža za razmjenu glazbe, unutar playera.
 
+# pt: A rede do Soulseek
+# tr: Soulseek mreža
+t-5e60bcba = Soulseek mreža
+
+# pt: A rede respondeu.
+# tr: Mreža je odgovorila.
+t-3121cebd = Mreža je odgovorila.
+
 # pt: A senha fica neste computador
 # tr: Zaporka ostaje na ovom računalu
 t-87c6d10b = Zaporka ostaje na ovom računalu
@@ -8616,6 +8652,10 @@ t-87c6d10b = Zaporka ostaje na ovom računalu
 # pt: ARQUIVO
 # tr: DATOTEKA
 t-834a3c0c = DATOTEKA
+
+# pt: Aberta no roteador ({m}).
+# tr: Otvoren na usmjerniku ({m}).
+t-7653d5f5 = Otvoren na usmjerniku ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Otvaranje mapa
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Dodaj među prijatelje
 # pt: Ainda não buscado nesta sessão
 # tr: U ovoj sesiji još nije pretraženo
 t-e9c6cc42 = U ovoj sesiji još nije pretraženo
+
+# pt: Ainda não foi feita.
+# tr: Još nije obavljeno.
+t-4bbe34f6 = Još nije obavljeno.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Još nema odgovora od usmjernika.
+t-0f750845 = Još nema odgovora od usmjernika.
 
 # pt: Amigos furam a fila
 # tr: Prijatelji preskaču red
@@ -8684,6 +8732,10 @@ t-3c00a53c = Blokiran
 # pt: Banir: não baixa mais de você
 # tr: Zabrani: više ne može preuzimati od vas
 t-8e84e8a1 = Zabrani: više ne može preuzimati od vas
+
+# pt: Busca de teste
+# tr: Probna pretraga
+t-0af14607 = Probna pretraga
 
 # pt: Buscar agora
 # tr: Traži sada
@@ -8761,6 +8813,10 @@ t-445fcb5e = Spojite se na Soulseek da vidite korisnike
 # tr: Provjera spektra…
 t-a20b526e = Provjera spektra…
 
+# pt: Conferir a rede
+# tr: Provjeri mrežu
+t-1eb5bf12 = Provjeri mrežu
+
 # pt: Confiáveis
 # tr: Pouzdani
 t-a2372d8b = Pouzdani
@@ -8769,9 +8825,21 @@ t-a2372d8b = Pouzdani
 # tr: Račun
 t-011c7b44 = Račun
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Račun je u upotrebi drugdje: zatvori {programa}
+t-07cbfa4d = Račun je u upotrebi drugdje: zatvori { $programa }
+
 # pt: Conversar em particular
 # tr: Razgovaraj privatno
 t-641ce4a3 = Razgovaraj privatno
+
+# pt: Criar conta
+# tr: Izradi račun
+t-72546ccf = Izradi račun
+
+# pt: Criar conta no Soulseek
+# tr: Izradi Soulseek račun
+t-6159a515 = Izradi Soulseek račun
 
 # pt: Deixar de ignorar
 # tr: Prestani ignorirati
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filtri
 # tr: Filtri · {n_av}
 t-258248e1 = Filtri · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Vatrozid ili antivirus
+t-acd60431 = Vatrozid ili antivirus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Spremljeno {a0} · u ovoj sesiji još nije pretraženo
 t-47af71ad = Spremljeno { $a0 } · u ovoj sesiji još nije pretraženo
@@ -8880,6 +8952,10 @@ t-a3c77409 = Ignoriraj: njegove poruke i pretrage nestaju
 # pt: Já baixado
 # tr: Već preuzeto
 t-7231e56f = Već preuzeto
+
+# pt: Já tenho conta
+# tr: Već imam račun
+t-bbc5aec0 = Već imam račun
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Čitanje dijeljenih mapa…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Trenutačno nitko ne preuzima od vas
 # tr: Nitko se nije odazvao
 t-2c3099a2 = Nitko se nije odazvao
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Novo ime? Soulseek stvara račun pri prvoj prijavi. Upotrijebite zaporku samo za ovo: čuva se na ovom računalu.
-t-45cf6b5e = Novo ime? Soulseek stvara račun pri prvoj prijavi. Upotrijebite zaporku samo za ovo: čuva se na ovom računalu.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Nitko nije odgovorio u roku od 30 sekundi na uobičajenu riječ.
+t-3d6a9557 = Nitko nije odgovorio u roku od 30 sekundi na uobičajenu riječ.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: U zasebnoj datoteci, izvan postavki i zapisa.
@@ -8968,6 +9044,22 @@ t-4a07c634 = U zasebnoj datoteci, izvan postavki i zapisa.
 # pt: Não deu para ver os arquivos
 # tr: Datoteke se nisu mogle vidjeti
 t-edf33b7b = Datoteke se nisu mogle vidjeti
+
+# pt: Não tenho conta
+# tr: Nemam račun
+t-e809f7a5 = Nemam račun
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Ime je javno: svi na mreži ga vide. Lozinka se ne može oporaviti: dobro je spremi i ne koristi onu s druge stranice. Nije potrebna e-pošta ni registracija.
+t-9c92699b = Ime je javno: svi na mreži ga vide. Lozinka se ne može oporaviti: dobro je spremi i ne koristi onu s druge stranice. Nije potrebna e-pošta ni registracija.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Usmjernik nije otvorio port: odgovaraju samo oni kojima je njihov port otvoren. Uključi UPnP na usmjerniku da dobiješ više rezultata.
+t-609ace01 = Usmjernik nije otvorio port: odgovaraju samo oni kojima je njihov port otvoren. Uključi UPnP na usmjerniku da dobiješ više rezultata.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} je otvoren na ovom računalu i može se natjecati za račun i port. Zatvori ga.
+t-33c03fb3 = { $programa } je otvoren na ovom računalu i može se natjecati za račun i port. Zatvori ga.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Njezine se datoteke pojavljuju ovdje.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Rezultati su i dalje ovdje; ublažite filtar ili isključite kartic
 # pt: Outra pasta para todos verem
 # tr: Još jedna mapa koju svi mogu vidjeti
 t-04583827 = Još jedna mapa koju svi mogu vidjeti
+
+# pt: Outro programa
+# tr: Drugi program
+t-19a3e61f = Drugi program
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Drugi pronalaze vaše datoteke kad pretražuju
@@ -9024,6 +9120,10 @@ t-d89ef59b = Traženje profila…
 # pt: Pedir lista e perfil de novo
 # tr: Ponovno zatraži popis i profil
 t-2fc6573c = Ponovno zatraži popis i profil
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Pitam mrežu: može potrajati do 30 sekundi.
+t-ec4aa2f1 = Pitam mrežu: može potrajati do 30 sekundi.
 
 # pt: Perguntando à rede…
 # tr: Pitanje mreže…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Odgovaraj na pretrage
 # pt: Retomar
 # tr: Nastavi
 t-872e8f6f = Nastavi
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Ako je pitao za Audiophile, dopusti. VPN također može blokirati odgovore.
+t-67efceea = Ako je pitao za Audiophile, dopusti. VPN također može blokirati odgovore.
 
 # pt: Sem descrição.
 # tr: Bez opisa.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Pokušajte s drugim nazivom datoteke ili korisnikom.
 # tr: Testiraj
 t-282d443a = Testiraj
 
+# pt: Testar a busca
+# tr: Testiraj pretragu
+t-c5070567 = Testiraj pretragu
+
+# pt: Testar a porta
+# tr: Testiraj port
+t-89342fb3 = Testiraj port
+
 # pt: Tirar da lista
 # tr: Ukloni s popisa
 t-fef79ebd = Ukloni s popisa
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Jedna mapa po korisniku
 # pt: Usar em toda busca
 # tr: Koristi u svakoj pretrazi
 t-88d7f350 = Koristi u svakoj pretrazi
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Upotrijebi ime i lozinku svog Soulseek računa. Provjeri ime: ako ne postoji, Soulseek će s njim napraviti novi račun.
+t-baad6515 = Upotrijebi ime i lozinku svog Soulseek računa. Provjeri ime: ako ne postoji, Soulseek će s njim napraviti novi račun.
 
 # pt: Usuário
 # tr: Korisnik
@@ -9224,6 +9340,10 @@ t-ddd11c0d = red { $fila } · { $a0 }
 # pt: frase exata
 # tr: točna fraza
 t-116ed90f = točna fraza
+
+# pt: o que pode deixar as buscas vazias
+# tr: što može ostaviti pretrage praznima
+t-10591d75 = što može ostaviti pretrage praznima
 
 # pt: o roteador não abriu: {e}
 # tr: ruter nije otvorio: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Nešto u spektru ne izgleda bez gubitaka
 # tr: Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
 t-05c8406e = Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek portovi su zauzeti, a {programa} je otvoren. Zatvori ga i ponovno se spoji ili promijeni raspon portova u postavkama.
+t-508a9411 = Soulseek portovi su zauzeti, a { $programa } je otvoren. Zatvori ga i ponovno se spoji ili promijeni raspon portova u postavkama.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Preuzimanje { $nome } od { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Pretraga testirana: Soulseek mreža odgovara ✓
+t-310730a4 = Pretraga testirana: Soulseek mreža odgovara ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Nove pretrage kreću bez filtara
@@ -11005,9 +11133,13 @@ t-7d257bfc = Doista bez gubitaka
 # tr: Nema slobodnog porta: {erro}
 t-7858b89a = Nema slobodnog porta: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Vaš Soulseek račun prijavio se negdje drugdje; ova sesija je završila.
-t-321aa523 = Vaš Soulseek račun prijavio se negdje drugdje; ova sesija je završila.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Tvoj Soulseek račun prijavio se drugdje, a {programa} je otvoren na ovom računalu. Zatvori ga i ponovno se spoji: svaki račun može biti samo u jednom programu u isto vrijeme.
+t-f22f5f71 = Tvoj Soulseek račun prijavio se drugdje, a { $programa } je otvoren na ovom računalu. Zatvori ga i ponovno se spoji: svaki račun može biti samo u jednom programu u isto vrijeme.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Tvoj Soulseek račun prijavio se u drugom programu ili na drugom računalu, pa je ova sesija završila: svaki račun može biti samo na jednom mjestu u isto vrijeme.
+t-370c5caf = Tvoj Soulseek račun prijavio se u drugom programu ili na drugom računalu, pa je ova sesija završila: svaki račun može biti samo na jednom mjestu u isto vrijeme.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Vaš račun se prijavio negdje drugdje

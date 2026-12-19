@@ -4845,6 +4845,10 @@ t-54b7717e = השורש
 # tr: {a0} (עותק)
 t-6d56d814 = { $a0 } (עותק)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} חזרו לפלייליסטים
+t-fb2d74d6 = { $a0 } חזרו לפלייליסטים
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} ב-“{nome}”{extra}
 t-b93d84fa = { $a0 } ב-“{ $nome }”{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } נבחרו
 # tr: כוכב אחד (לחצו עליו שוב כדי להסיר)
 t-95c071d1 = כוכב אחד (לחצו עליו שוב כדי להסיר)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 לא נמצא · לתקן
+t-f0c896dd = 1 לא נמצא · לתקן
+
 # pt: 4 faixas
 # tr: 4 רצועות
 t-303330a5 = 4 רצועות
@@ -8176,6 +8184,10 @@ t-de603032 = בחרו פלייליסט מימין.
 # pt: Esta playlist está vazia
 # tr: הפלייליסט הזה ריק
 t-53f578eb = הפלייליסט הזה ריק
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: הקבצים האלה יצאו מהאוסף, אבל יש עותק נוסף עם אותה כותרת. סמנו את אלה שייכנסו למקומם; אף קובץ לא ישתנה.
+t-591b6ace = הקבצים האלה יצאו מהאוסף, אבל יש עותק נוסף עם אותה כותרת. סמנו את אלה שייכנסו למקומם; אף קובץ לא ישתנה.
 
 # pt: Exportar {a0}
 # tr: ייצוא {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = ערבוב לסדר אחר
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: הסרה מהפלייליסט הזה…
+t-87f217d0 = הסרה מהפלייליסט הזה…
+
 # pt: Tirar da playlist
 # tr: הסרה מהפלייליסט
 t-cbb57864 = הסרה מהפלייליסט
@@ -8353,6 +8369,14 @@ t-ddc067a0 = הכול
 # tr: כל הרצועות
 t-52df57c8 = כל הרצועות
 
+# pt: Trazer de volta às playlists
+# tr: החזרה לפלייליסטים
+t-525ba92f = החזרה לפלייליסטים
+
+# pt: Trocar {n}
+# tr: החלפת {n}
+t-a5a12f8a = החלפת { $n }
+
 # pt: TÍTULO
 # tr: שם
 t-99446055 = שם
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = יורד
 # tr: ו
 t-e00c22e0 = ו
 
+# pt: mais de uma versão: confira
+# tr: יותר מגרסה אחת: בדקו
+t-589d17f4 = יותר מגרסה אחת: בדקו
+
 # pt: não
 # tr: לא
 t-7c7572e0 = לא
@@ -8401,9 +8429,9 @@ t-0a9113d2 = אחד מהם
 # tr: בלי {campo}
 t-0384a310 = בלי { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} לא {a1} · הסרה
-t-a290fee2 = { $a0 } לא { $a1 } · הסרה
+# pt: {a0} não encontradas · resolver
+# tr: {a0} לא נמצאו · לתקן
+t-d1524312 = { $a0 } לא נמצאו · לתקן
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} באוסף. {a2} לא: הפלייליסט נוצר בלעדיהן.
@@ -8609,6 +8637,14 @@ t-2068386b = החיפוש נשלח לכל הרשת; התשובות מגיעות 
 # tr: רשת שיתוף המוזיקה, בתוך הנגן.
 t-9ceae5df = רשת שיתוף המוזיקה, בתוך הנגן.
 
+# pt: A rede do Soulseek
+# tr: רשת Soulseek
+t-5e60bcba = רשת Soulseek
+
+# pt: A rede respondeu.
+# tr: הרשת ענתה.
+t-3121cebd = הרשת ענתה.
+
 # pt: A senha fica neste computador
 # tr: הסיסמה נשארת במחשב הזה
 t-87c6d10b = הסיסמה נשארת במחשב הזה
@@ -8616,6 +8652,10 @@ t-87c6d10b = הסיסמה נשארת במחשב הזה
 # pt: ARQUIVO
 # tr: קובץ
 t-834a3c0c = קובץ
+
+# pt: Aberta no roteador ({m}).
+# tr: פתוח בנתב ({m}).
+t-7653d5f5 = פתוח בנתב ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: פותח את התיקיות
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = הוספה לחברים
 # pt: Ainda não buscado nesta sessão
 # tr: עדיין לא חיפשתם בהפעלה הזו
 t-e9c6cc42 = עדיין לא חיפשתם בהפעלה הזו
+
+# pt: Ainda não foi feita.
+# tr: עדיין לא בוצע.
+t-4bbe34f6 = עדיין לא בוצע.
+
+# pt: Ainda sem resposta do roteador.
+# tr: הנתב עדיין לא ענה.
+t-0f750845 = הנתב עדיין לא ענה.
 
 # pt: Amigos furam a fila
 # tr: חברים עוקפים את התור
@@ -8684,6 +8732,10 @@ t-3c00a53c = חסום
 # pt: Banir: não baixa mais de você
 # tr: חסימה: הוא לא יוכל עוד להוריד מכם
 t-8e84e8a1 = חסימה: הוא לא יוכל עוד להוריד מכם
+
+# pt: Busca de teste
+# tr: חיפוש ניסיון
+t-0af14607 = חיפוש ניסיון
 
 # pt: Buscar agora
 # tr: חיפוש עכשיו
@@ -8761,6 +8813,10 @@ t-445fcb5e = התחברו ל-Soulseek כדי לראות משתמשים
 # tr: בודק את הספקטרום…
 t-a20b526e = בודק את הספקטרום…
 
+# pt: Conferir a rede
+# tr: בדיקת הרשת
+t-1eb5bf12 = בדיקת הרשת
+
 # pt: Confiáveis
 # tr: מהימנים
 t-a2372d8b = מהימנים
@@ -8769,9 +8825,21 @@ t-a2372d8b = מהימנים
 # tr: חשבון
 t-011c7b44 = חשבון
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: החשבון במקום אחר: סגרו את {programa}
+t-07cbfa4d = החשבון במקום אחר: סגרו את { $programa }
+
 # pt: Conversar em particular
 # tr: שיחה פרטית
 t-641ce4a3 = שיחה פרטית
+
+# pt: Criar conta
+# tr: יצירת חשבון
+t-72546ccf = יצירת חשבון
+
+# pt: Criar conta no Soulseek
+# tr: יצירת חשבון Soulseek
+t-6159a515 = יצירת חשבון Soulseek
 
 # pt: Deixar de ignorar
 # tr: הפסקת התעלמות
@@ -8845,6 +8913,10 @@ t-9b249e18 = מסננים
 # tr: מסננים · {n_av}
 t-258248e1 = מסננים · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: חומת אש או אנטי-וירוס
+t-acd60431 = חומת אש או אנטי-וירוס
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: נשמר {a0} · עדיין לא חיפשתם בהפעלה הזו
 t-47af71ad = נשמר { $a0 } · עדיין לא חיפשתם בהפעלה הזו
@@ -8880,6 +8952,10 @@ t-a3c77409 = התעלמות: ההודעות והחיפושים שלו נעלמי
 # pt: Já baixado
 # tr: כבר הורד
 t-7231e56f = כבר הורד
+
+# pt: Já tenho conta
+# tr: כבר יש לי חשבון
+t-bbc5aec0 = כבר יש לי חשבון
 
 # pt: Lendo as pastas compartilhadas…
 # tr: קורא את התיקיות המשותפות…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = אף אחד לא מוריד מכם כרגע
 # tr: אף אחד לא ענה
 t-2c3099a2 = אף אחד לא ענה
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: שם חדש? Soulseek יוצר את החשבון בהתחברות הראשונה. השתמשו בסיסמה ששייכת רק לכאן: היא נשמרת במחשב הזה.
-t-45cf6b5e = שם חדש? Soulseek יוצר את החשבון בהתחברות הראשונה. השתמשו בסיסמה ששייכת רק לכאן: היא נשמרת במחשב הזה.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: אף אחד לא ענה תוך 30 שניות למילה נפוצה.
+t-3d6a9557 = אף אחד לא ענה תוך 30 שניות למילה נפוצה.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: בקובץ נפרד, מחוץ להגדרות וליומנים.
@@ -8968,6 +9044,22 @@ t-4a07c634 = בקובץ נפרד, מחוץ להגדרות וליומנים.
 # pt: Não deu para ver os arquivos
 # tr: לא ניתן לראות את הקבצים
 t-edf33b7b = לא ניתן לראות את הקבצים
+
+# pt: Não tenho conta
+# tr: אין לי חשבון
+t-e809f7a5 = אין לי חשבון
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: השם ציבורי: כולם ברשת רואים אותו. אי אפשר לשחזר את הסיסמה: שמרו אותה, ואל תשתמשו בסיסמה מאתר אחר. אין צורך באימייל או בהרשמה.
+t-9c92699b = השם ציבורי: כולם ברשת רואים אותו. אי אפשר לשחזר את הסיסמה: שמרו אותה, ואל תשתמשו בסיסמה מאתר אחר. אין צורך באימייל או בהרשמה.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: הנתב לא פתח את הפורט: עונים רק מי שהפורט שלו פתוח. הפעילו UPnP בנתב כדי לקבל יותר תוצאות.
+t-609ace01 = הנתב לא פתח את הפורט: עונים רק מי שהפורט שלו פתוח. הפעילו UPnP בנתב כדי לקבל יותר תוצאות.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} פתוח במחשב הזה ועלול להתחרות על החשבון והפורט. סגרו אותו.
+t-33c03fb3 = { $programa } פתוח במחשב הזה ועלול להתחרות על החשבון והפורט. סגרו אותו.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: הקבצים שלה מופיעים כאן.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = התוצאות עדיין כאן; הרפו את המסנן או כ�
 # pt: Outra pasta para todos verem
 # tr: תיקייה נוספת שכולם יראו
 t-04583827 = תיקייה נוספת שכולם יראו
+
+# pt: Outro programa
+# tr: תוכנה אחרת
+t-19a3e61f = תוכנה אחרת
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: אחרים מוצאים את הקבצים שלכם כשהם מחפשים
@@ -9024,6 +9120,10 @@ t-d89ef59b = מבקש את הפרופיל…
 # pt: Pedir lista e perfil de novo
 # tr: בקשת הרשימה והפרופיל מחדש
 t-2fc6573c = בקשת הרשימה והפרופיל מחדש
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
+t-ec4aa2f1 = שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
 
 # pt: Perguntando à rede…
 # tr: שואל את הרשת…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = מענה לחיפושים
 # pt: Retomar
 # tr: המשך
 t-872e8f6f = המשך
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: אם היא שאלה על Audiophile, אשרו. VPN עלול לחסום את התשובות.
+t-67efceea = אם היא שאלה על Audiophile, אשרו. VPN עלול לחסום את התשובות.
 
 # pt: Sem descrição.
 # tr: אין תיאור.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = נסו שם קובץ או משתמש אחר.
 # tr: בדיקה
 t-282d443a = בדיקה
 
+# pt: Testar a busca
+# tr: בדיקת חיפוש
+t-c5070567 = בדיקת חיפוש
+
+# pt: Testar a porta
+# tr: בדיקת פורט
+t-89342fb3 = בדיקת פורט
+
 # pt: Tirar da lista
 # tr: הסרה מהרשימה
 t-fef79ebd = הסרה מהרשימה
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = תיקייה אחת לכל משתמש
 # pt: Usar em toda busca
 # tr: שימוש בכל חיפוש
 t-88d7f350 = שימוש בכל חיפוש
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: השתמשו בשם ובסיסמה של חשבון ה-Soulseek שלכם. בדקו את השם: אם הוא לא קיים, Soulseek ייצור איתו חשבון חדש.
+t-baad6515 = השתמשו בשם ובסיסמה של חשבון ה-Soulseek שלכם. בדקו את השם: אם הוא לא קיים, Soulseek ייצור איתו חשבון חדש.
 
 # pt: Usuário
 # tr: משתמש
@@ -9224,6 +9340,10 @@ t-ddd11c0d = תור { $fila } · { $a0 }
 # pt: frase exata
 # tr: ביטוי מדויק
 t-116ed90f = ביטוי מדויק
+
+# pt: o que pode deixar as buscas vazias
+# tr: מה עלול לרוקן את החיפושים
+t-10591d75 = מה עלול לרוקן את החיפושים
 
 # pt: o roteador não abriu: {e}
 # tr: הנתב לא פתח את זה: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = משהו בספקטרום לא נראה ללא אובדן
 # tr: אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
 t-05c8406e = אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: הפורטים של Soulseek תפוסים, ו-{programa} פתוח. סגרו אותו והתחברו שוב, או שנו את טווח הפורטים בהגדרות.
+t-508a9411 = הפורטים של Soulseek תפוסים, ו-{ $programa } פתוח. סגרו אותו והתחברו שוב, או שנו את טווח הפורטים בהגדרות.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = מוריד את { $nome } מ-{ $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: החיפוש נבדק: רשת Soulseek מגיבה ✓
+t-310730a4 = החיפוש נבדק: רשת Soulseek מגיבה ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: חיפושים חדשים מתחילים בלי מסננים
@@ -11005,9 +11133,13 @@ t-7d257bfc = באמת ללא אובדן
 # tr: אין פורט פנוי: {erro}
 t-7858b89a = אין פורט פנוי: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: חשבון ה-Soulseek שלכם נכנס במקום אחר; החיבור הזה הסתיים.
-t-321aa523 = חשבון ה-Soulseek שלכם נכנס במקום אחר; החיבור הזה הסתיים.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: חשבון ה-Soulseek שלכם נכנס במקום אחר, ו-{programa} פתוח במחשב הזה. סגרו אותו והתחברו שוב: כל חשבון פועל בתוכנה אחת בכל רגע.
+t-f22f5f71 = חשבון ה-Soulseek שלכם נכנס במקום אחר, ו-{ $programa } פתוח במחשב הזה. סגרו אותו והתחברו שוב: כל חשבון פועל בתוכנה אחת בכל רגע.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: חשבון ה-Soulseek שלכם נכנס לתוכנה או למחשב אחר, והחיבור הזה הסתיים: כל חשבון פועל במקום אחד בכל רגע.
+t-370c5caf = חשבון ה-Soulseek שלכם נכנס לתוכנה או למחשב אחר, והחיבור הזה הסתיים: כל חשבון פועל במקום אחד בכל רגע.
 
 # pt: Sua conta entrou em outro lugar
 # tr: החשבון שלכם נכנס במקום אחר

@@ -112,11 +112,20 @@ impl Casca {
     }
 
     fn convite_comunidade(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let criar = self.botao(
+            "social_criar",
+            Some("user-plus"),
+            tr!("Criar conta"),
+            true,
+            v,
+            cx,
+            Acao::Slsk(AcaoSlsk::CriarConta),
+        );
         let entrar = self.botao(
             "social_entrar",
             Some("plug"),
-            tr!("Entrar no Soulseek"),
-            true,
+            tr!("Já tenho conta"),
+            false,
             v,
             cx,
             Acao::Slsk(AcaoSlsk::Entrar),
@@ -191,7 +200,7 @@ impl Casca {
                     tr!("Diga do que gosta e receba recomendações e pessoas parecidas."),
                     v,
                 ))
-                .child(div().pt(px(4.0)).flex().child(entrar)),
+                .child(div().pt(px(4.0)).flex().gap(px(10.0)).child(criar).child(entrar)),
         )
     }
 

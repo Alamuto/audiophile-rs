@@ -8,6 +8,8 @@
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::sync::atomic::Ordering::Relaxed;
+use std::sync::atomic::{AtomicBool, AtomicU32};
 use std::time::Duration;
 
 use iroh::endpoint::Connection;
@@ -147,8 +149,17 @@ impl Fila {
 }
 
 /// O aparelho conectado (ou tentando) a um PC.
+/// Depois de quantas tentativas seguidas sem achar o PC o ponto iroh é refeito ([`Cliente::refazer_ponto`]).
+const FALHAS_PARA_REFAZER: u32 = 3;
+
 pub struct Cliente {
-    ep: Endpoint,
+    ep: Mutex<Endpoint>,
+    chave: SecretKey,
+    rede: Rede,
+    /// Tentativas seguidas sem achar o PC.
+    falhas: AtomicU32,
+    refeitos: AtomicU32,
+    encerrado: AtomicBool,
     pc: Mutex<EndpointAddr>,
     /// A conexão de agora. Trava curta (nunca atravessa um `await`): ler o caminho ou reaproveitar a
     /// conexão não espera uma tentativa de 30 s em andamento.
@@ -185,9 +196,14 @@ impl Cliente {
     /// Abre o ponto do aparelho. `chave` é a identidade dele (guardada pelo app); `fila` o arquivo
     /// da fila sem rede.
     pub async fn abrir(chave: SecretKey, rede: Rede, pc: EndpointAddr, fila: Option<&Path>) -> Result<Self, String> {
-        let ep = ponto::abrir(chave, rede, vec![]).await?;
+        let ep = ponto::abrir(chave.clone(), rede, vec![]).await?;
         Ok(Self {
-            ep,
+            ep: Mutex::new(ep),
+            chave,
+            rede,
+            falhas: AtomicU32::new(0),
+            refeitos: AtomicU32::new(0),
+            encerrado: AtomicBool::new(false),
             pc: Mutex::new(pc),
             conn: Mutex::new(None),
             ligando: AMutex::new(()),
@@ -217,6 +233,39 @@ impl Cliente {
         self.espera_bytes
     }
 
+    fn ponto(&self) -> Endpoint {
+        self.ep.lock().unwrap().clone()
+    }
+
+    /// Quantas vezes o ponto iroh foi refeito.
+    pub fn pontos_refeitos(&self) -> u32 {
+        self.refeitos.load(Relaxed)
+    }
+
+    /// Fecha o ponto iroh e abre outro com a mesma identidade. O app do celular fica dias aberto; um ponto
+    /// com as portas, o relay ou a descoberta presos num estado ruim não se curava sozinho, e só reabrir o
+    /// app resolvia. Chamado com `ligando` na mão.
+    async fn refazer_ponto(&self) {
+        let velho = self.ponto();
+        // a mesma chave em dois pontos ao mesmo tempo confunde o relay: o velho sai antes
+        let _ = tokio::time::timeout(Duration::from_secs(5), velho.close()).await;
+        if self.encerrado.load(Relaxed) {
+            return;
+        }
+        match ponto::abrir(self.chave.clone(), self.rede, vec![]).await {
+            Ok(novo) => {
+                *self.ep.lock().unwrap() = novo.clone();
+                self.refeitos.fetch_add(1, Relaxed);
+                // encerrou enquanto abria: este também sai
+                if self.encerrado.load(Relaxed) {
+                    novo.close().await;
+                }
+                tracing::info!("ponto de rede refeito depois de {} falhas", self.falhas.load(Relaxed));
+            }
+            Err(e) => tracing::warn!("não deu para refazer o ponto de rede: {e}"),
+        }
+    }
+
     fn viva(&self) -> Option<Connection> {
         self.conn
             .lock()
@@ -228,7 +277,7 @@ impl Cliente {
 
     /// A chave pública deste aparelho.
     pub fn id(&self) -> String {
-        self.ep.id().to_string()
+        self.chave.public().to_string()
     }
 
     /// Os endereços diretos do PC (do `eu`): entram no endereço discado. Se a conexão de agora está no
@@ -264,7 +313,7 @@ impl Cliente {
                 *t = Some(std::time::Instant::now());
             }
             let _g = self.ligando.lock().await;
-            if let Ok(Ok(n)) = tokio::time::timeout(Duration::from_secs(8), self.ep.connect(novo, ALPN)).await {
+            if let Ok(Ok(n)) = tokio::time::timeout(Duration::from_secs(8), self.ponto().connect(novo, ALPN)).await {
                 // espera o iroh escolher o caminho; só troca se a nova saiu do relay
                 for _ in 0..10 {
                     if ponto::caminho(&n) == "direto" {
@@ -300,10 +349,17 @@ impl Cliente {
         {
             return Err(e.clone());
         }
+        let n = self.falhas.load(Relaxed);
+        if !self.encerrado.load(Relaxed)
+            && ((n > 0 && n.is_multiple_of(FALHAS_PARA_REFAZER)) || self.ponto().is_closed())
+        {
+            self.refazer_ponto().await;
+        }
+        let ep = self.ponto();
         let r = loop {
             let mudou = self.mudou.notified();
             tokio::select! {
-                r = tokio::time::timeout(self.espera, self.ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
+                r = tokio::time::timeout(self.espera, ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
                     .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
                     .and_then(|r| r.map_err(sem_rede)),
                 // a rede mudou no meio: recomeça já, com o prazo inteiro
@@ -313,10 +369,12 @@ impl Cliente {
         match r {
             Ok(c) => {
                 *self.falha.lock().unwrap() = None;
+                self.falhas.store(0, Relaxed);
                 *self.conn.lock().unwrap() = Some(c.clone());
                 Ok((c, false))
             }
             Err(e) => {
+                self.falhas.fetch_add(1, Relaxed);
                 *self.falha.lock().unwrap() = Some((std::time::Instant::now(), e.clone()));
                 Err(e)
             }
@@ -350,7 +408,7 @@ impl Cliente {
     /// relay ao chegar em casa. Com ele, refaz os endereços e tenta o caminho direto já.
     pub async fn rede_mudou(&self) {
         self.falha.lock().unwrap().take();
-        self.ep.network_change().await;
+        self.ponto().network_change().await;
         self.mudou.notify_waiters();
     }
 
@@ -557,10 +615,11 @@ impl Cliente {
 
     /// Fecha a conexão e o ponto sem consumir o cliente (quem divide o cliente entre tarefas).
     pub async fn encerrar(&self) {
+        self.encerrado.store(true, Relaxed);
         let c = self.conn.lock().unwrap().take();
         if let Some(c) = c {
             c.close(0u32.into(), b"tchau");
         }
-        self.ep.close().await;
+        self.ponto().close().await;
     }
 }

@@ -4845,6 +4845,10 @@ t-54b7717e = 루트
 # tr: {a0} (사본)
 t-6d56d814 = { $a0 } (사본)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} 다시 재생목록에
+t-fb2d74d6 = { $a0 } 다시 재생목록에
+
 # pt: {a0} em “{nome}”{extra}
 # tr: “{nome}”에 {a0}{extra}
 t-b93d84fa = “{ $nome }”에 { $a0 }{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 }개 선택됨
 # tr: 별 1개 (다시 클릭하면 제거)
 t-95c071d1 = 별 1개 (다시 클릭하면 제거)
 
+# pt: 1 não encontrada · resolver
+# tr: 1개 못 찾음 · 해결
+t-f0c896dd = 1개 못 찾음 · 해결
+
 # pt: 4 faixas
 # tr: 4곡
 t-303330a5 = 4곡
@@ -8176,6 +8184,10 @@ t-de603032 = 왼쪽에서 재생목록을 선택하세요.
 # pt: Esta playlist está vazia
 # tr: 이 재생목록은 비어 있어요
 t-53f578eb = 이 재생목록은 비어 있어요
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: 이 파일들은 컬렉션에서 빠졌지만, 같은 제목의 다른 복사본이 있습니다. 자리를 채울 항목을 표시하세요. 파일은 변경되지 않습니다.
+t-591b6ace = 이 파일들은 컬렉션에서 빠졌지만, 같은 제목의 다른 복사본이 있습니다. 자리를 채울 항목을 표시하세요. 파일은 변경되지 않습니다.
 
 # pt: Exportar {a0}
 # tr: {a0} 내보내기
@@ -8321,6 +8333,10 @@ t-2a389da7 = 다른 순서로 섞기
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: 이 재생목록에서 빼기…
+t-87f217d0 = 이 재생목록에서 빼기…
+
 # pt: Tirar da playlist
 # tr: 재생목록에서 제거
 t-cbb57864 = 재생목록에서 제거
@@ -8353,6 +8369,14 @@ t-ddc067a0 = 모두
 # tr: 모든 곡
 t-52df57c8 = 모든 곡
 
+# pt: Trazer de volta às playlists
+# tr: 재생목록으로 되돌리기
+t-525ba92f = 재생목록으로 되돌리기
+
+# pt: Trocar {n}
+# tr: {n}개 바꾸기
+t-a5a12f8a = { $n }개 바꾸기
+
 # pt: TÍTULO
 # tr: 제목
 t-99446055 = 제목
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = 내림차순
 # tr: 그리고
 t-e00c22e0 = 그리고
 
+# pt: mais de uma versão: confira
+# tr: 버전이 여러 개: 확인하세요
+t-589d17f4 = 버전이 여러 개: 확인하세요
+
 # pt: não
 # tr: 아니요
 t-7c7572e0 = 아니요
@@ -8401,9 +8429,9 @@ t-0a9113d2 = 하나라도
 # tr: {campo} 없음
 t-0384a310 = { $campo } 없음
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} {a1}이(가) 아님 · 제거
-t-a290fee2 = { $a0 } { $a1 }이(가) 아님 · 제거
+# pt: {a0} não encontradas · resolver
+# tr: {a0} 못 찾음 · 해결
+t-d1524312 = { $a0 } 못 찾음 · 해결
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: 컬렉션에 {a0} {a1}. {a2}은(는) 없어서 그 곡들을 제외하고 재생목록을 만들었어요.
@@ -8609,6 +8637,14 @@ t-2068386b = 검색은 전체 네트워크로 전송돼요. 응답은 최대 1�
 # tr: 플레이어 안의 음악 공유 네트워크.
 t-9ceae5df = 플레이어 안의 음악 공유 네트워크.
 
+# pt: A rede do Soulseek
+# tr: Soulseek 네트워크
+t-5e60bcba = Soulseek 네트워크
+
+# pt: A rede respondeu.
+# tr: 네트워크가 응답했어요.
+t-3121cebd = 네트워크가 응답했어요.
+
 # pt: A senha fica neste computador
 # tr: 비밀번호는 이 컴퓨터에 저장돼요
 t-87c6d10b = 비밀번호는 이 컴퓨터에 저장돼요
@@ -8616,6 +8652,10 @@ t-87c6d10b = 비밀번호는 이 컴퓨터에 저장돼요
 # pt: ARQUIVO
 # tr: 파일
 t-834a3c0c = 파일
+
+# pt: Aberta no roteador ({m}).
+# tr: 라우터에서 열림 ({m}).
+t-7653d5f5 = 라우터에서 열림 ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: 폴더 여는 중
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = 친구에 추가
 # pt: Ainda não buscado nesta sessão
 # tr: 이번 세션에서는 아직 검색하지 않았어요
 t-e9c6cc42 = 이번 세션에서는 아직 검색하지 않았어요
+
+# pt: Ainda não foi feita.
+# tr: 아직 실행하지 않았어요.
+t-4bbe34f6 = 아직 실행하지 않았어요.
+
+# pt: Ainda sem resposta do roteador.
+# tr: 라우터가 아직 응답하지 않아요.
+t-0f750845 = 라우터가 아직 응답하지 않아요.
 
 # pt: Amigos furam a fila
 # tr: 친구는 대기열을 건너뛰어요
@@ -8684,6 +8732,10 @@ t-3c00a53c = 차단됨
 # pt: Banir: não baixa mais de você
 # tr: 차단: 더 이상 나에게서 다운로드할 수 없어요
 t-8e84e8a1 = 차단: 더 이상 나에게서 다운로드할 수 없어요
+
+# pt: Busca de teste
+# tr: 검색 테스트
+t-0af14607 = 검색 테스트
 
 # pt: Buscar agora
 # tr: 지금 검색
@@ -8761,6 +8813,10 @@ t-445fcb5e = 사용자를 보려면 Soulseek에 연결하세요
 # tr: 스펙트럼 확인 중…
 t-a20b526e = 스펙트럼 확인 중…
 
+# pt: Conferir a rede
+# tr: 네트워크 확인
+t-1eb5bf12 = 네트워크 확인
+
 # pt: Confiáveis
 # tr: 신뢰함
 t-a2372d8b = 신뢰함
@@ -8769,9 +8825,21 @@ t-a2372d8b = 신뢰함
 # tr: 계정
 t-011c7b44 = 계정
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: 계정이 다른 곳에 있어요: {programa}를 닫으세요
+t-07cbfa4d = 계정이 다른 곳에 있어요: { $programa }를 닫으세요
+
 # pt: Conversar em particular
 # tr: 개인 대화
 t-641ce4a3 = 개인 대화
+
+# pt: Criar conta
+# tr: 계정 만들기
+t-72546ccf = 계정 만들기
+
+# pt: Criar conta no Soulseek
+# tr: Soulseek 계정 만들기
+t-6159a515 = Soulseek 계정 만들기
 
 # pt: Deixar de ignorar
 # tr: 무시 해제
@@ -8845,6 +8913,10 @@ t-9b249e18 = 필터
 # tr: 필터 · {n_av}
 t-258248e1 = 필터 · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: 방화벽 또는 백신
+t-acd60431 = 방화벽 또는 백신
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: {a0} 저장됨 · 이번 세션에서는 아직 검색하지 않았어요
 t-47af71ad = { $a0 } 저장됨 · 이번 세션에서는 아직 검색하지 않았어요
@@ -8880,6 +8952,10 @@ t-a3c77409 = 무시: 그 사용자의 메시지와 검색이 사라져요
 # pt: Já baixado
 # tr: 이미 다운로드함
 t-7231e56f = 이미 다운로드함
+
+# pt: Já tenho conta
+# tr: 이미 계정이 있어요
+t-bbc5aec0 = 이미 계정이 있어요
 
 # pt: Lendo as pastas compartilhadas…
 # tr: 공유 폴더 읽는 중…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = 지금 나에게서 다운로드하는 사람이 없어요
 # tr: 응답한 사람이 없어요
 t-2c3099a2 = 응답한 사람이 없어요
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: 새 이름인가요? Soulseek이 첫 로그인 때 계정을 만들어요. 여기에서만 쓸 비밀번호를 사용하세요. 이 컴퓨터에 저장돼요.
-t-45cf6b5e = 새 이름인가요? Soulseek이 첫 로그인 때 계정을 만들어요. 여기에서만 쓸 비밀번호를 사용하세요. 이 컴퓨터에 저장돼요.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: 흔한 단어에 30초 동안 응답한 사람이 없었어요.
+t-3d6a9557 = 흔한 단어에 30초 동안 응답한 사람이 없었어요.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: 설정과 로그 밖의 별도 파일에 저장돼요.
@@ -8968,6 +9044,22 @@ t-4a07c634 = 설정과 로그 밖의 별도 파일에 저장돼요.
 # pt: Não deu para ver os arquivos
 # tr: 파일을 볼 수 없었어요
 t-edf33b7b = 파일을 볼 수 없었어요
+
+# pt: Não tenho conta
+# tr: 계정이 없어요
+t-e809f7a5 = 계정이 없어요
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: 이름은 공개돼요: 네트워크의 모두가 볼 수 있어요. 비밀번호는 복구할 수 없으니 잘 보관하시고, 다른 사이트에서 쓰는 것은 쓰지 마세요. 이메일이나 가입은 필요 없어요.
+t-9c92699b = 이름은 공개돼요: 네트워크의 모두가 볼 수 있어요. 비밀번호는 복구할 수 없으니 잘 보관하시고, 다른 사이트에서 쓰는 것은 쓰지 마세요. 이메일이나 가입은 필요 없어요.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: 라우터가 포트를 열지 못했어요: 포트가 열려 있는 상대만 응답해요. 더 많은 결과를 받으려면 라우터에서 UPnP를 켜세요.
+t-609ace01 = 라우터가 포트를 열지 못했어요: 포트가 열려 있는 상대만 응답해요. 더 많은 결과를 받으려면 라우터에서 UPnP를 켜세요.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa}가 이 컴퓨터에서 열려 있어서 계정과 포트를 놓고 다툴 수 있어요. 닫아 주세요.
+t-33c03fb3 = { $programa }가 이 컴퓨터에서 열려 있어서 계정과 포트를 놓고 다툴 수 있어요. 닫아 주세요.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: 해당 파일이 여기에 표시돼요.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = 결과는 아직 여기에 있어요. 필터를 완화하거나 칩
 # pt: Outra pasta para todos verem
 # tr: 모두가 볼 수 있는 다른 폴더
 t-04583827 = 모두가 볼 수 있는 다른 폴더
+
+# pt: Outro programa
+# tr: 다른 프로그램
+t-19a3e61f = 다른 프로그램
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: 다른 사람이 검색할 때 내 파일을 찾을 수 있어요
@@ -9024,6 +9120,10 @@ t-d89ef59b = 프로필 요청 중…
 # pt: Pedir lista e perfil de novo
 # tr: 목록과 프로필 다시 요청
 t-2fc6573c = 목록과 프로필 다시 요청
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: 네트워크에 묻는 중이에요: 최대 30초 걸릴 수 있어요.
+t-ec4aa2f1 = 네트워크에 묻는 중이에요: 최대 30초 걸릴 수 있어요.
 
 # pt: Perguntando à rede…
 # tr: 네트워크에 문의 중…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = 검색에 응답
 # pt: Retomar
 # tr: 재개
 t-872e8f6f = 재개
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Audiophile에 대해 물었다면 허용하세요. VPN도 응답을 막을 수 있어요.
+t-67efceea = Audiophile에 대해 물었다면 허용하세요. VPN도 응답을 막을 수 있어요.
 
 # pt: Sem descrição.
 # tr: 설명 없음.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = 다른 파일 이름이나 사용자를 시도해 보세요.
 # tr: 테스트
 t-282d443a = 테스트
 
+# pt: Testar a busca
+# tr: 검색 테스트
+t-c5070567 = 검색 테스트
+
+# pt: Testar a porta
+# tr: 포트 테스트
+t-89342fb3 = 포트 테스트
+
 # pt: Tirar da lista
 # tr: 목록에서 제거
 t-fef79ebd = 목록에서 제거
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = 사용자별 폴더
 # pt: Usar em toda busca
 # tr: 모든 검색에 사용
 t-88d7f350 = 모든 검색에 사용
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Soulseek 계정의 이름과 비밀번호를 사용하세요. 이름을 확인하세요: 없으면 Soulseek이 그 이름으로 새 계정을 만들어요.
+t-baad6515 = Soulseek 계정의 이름과 비밀번호를 사용하세요. 이름을 확인하세요: 없으면 Soulseek이 그 이름으로 새 계정을 만들어요.
 
 # pt: Usuário
 # tr: 사용자
@@ -9224,6 +9340,10 @@ t-ddd11c0d = 대기 { $fila } · { $a0 }
 # pt: frase exata
 # tr: 정확한 구문
 t-116ed90f = 정확한 구문
+
+# pt: o que pode deixar as buscas vazias
+# tr: 검색 결과를 비게 만들 수 있는 것
+t-10591d75 = 검색 결과를 비게 만들 수 있는 것
 
 # pt: o roteador não abriu: {e}
 # tr: 라우터가 열지 못했어요: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = 스펙트럼이 무손실처럼 보이지 않습니다
 # tr: 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
 t-05c8406e = 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek 포트가 사용 중이고 {programa}가 열려 있어요. 닫고 다시 연결하거나, 설정에서 포트 범위를 바꾸세요.
+t-508a9411 = Soulseek 포트가 사용 중이고 { $programa }가 열려 있어요. 닫고 다시 연결하거나, 설정에서 포트 범위를 바꾸세요.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = { $u }에게서 { $nome } 다운로드 중
 # pt: Bitrate
 # tr: 비트레이트
 t-478b4312 = 비트레이트
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: 검색 테스트 완료: Soulseek 네트워크가 응답하고 있어요 ✓
+t-310730a4 = 검색 테스트 완료: Soulseek 네트워크가 응답하고 있어요 ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: 새 검색은 필터 없이 시작돼요
@@ -11005,9 +11133,13 @@ t-7d257bfc = 진짜 무손실
 # tr: 사용 가능한 포트가 없어요: {erro}
 t-7858b89a = 사용 가능한 포트가 없어요: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Soulseek 계정이 다른 곳에서 로그인되어 이 세션이 종료됐어요.
-t-321aa523 = Soulseek 계정이 다른 곳에서 로그인되어 이 세션이 종료됐어요.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Soulseek 계정이 다른 곳에서 로그인되었고 {programa}가 이 컴퓨터에서 열려 있어요. 닫고 다시 연결하세요: 계정 하나는 한 번에 한 프로그램에서만 쓸 수 있어요.
+t-f22f5f71 = Soulseek 계정이 다른 곳에서 로그인되었고 { $programa }가 이 컴퓨터에서 열려 있어요. 닫고 다시 연결하세요: 계정 하나는 한 번에 한 프로그램에서만 쓸 수 있어요.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Soulseek 계정이 다른 프로그램이나 컴퓨터에서 로그인되어 이 세션이 끝났어요: 계정 하나는 한 번에 한 곳에서만 쓸 수 있어요.
+t-370c5caf = Soulseek 계정이 다른 프로그램이나 컴퓨터에서 로그인되어 이 세션이 끝났어요: 계정 하나는 한 번에 한 곳에서만 쓸 수 있어요.
 
 # pt: Sua conta entrou em outro lugar
 # tr: 계정이 다른 곳에서 로그인됨

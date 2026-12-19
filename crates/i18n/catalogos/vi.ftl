@@ -4845,6 +4845,10 @@ t-54b7717e = thư mục gốc
 # tr: {a0} (bản sao)
 t-6d56d814 = { $a0 } (bản sao)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} đã quay lại danh sách phát
+t-fb2d74d6 = { $a0 } đã quay lại danh sách phát
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} trong “{nome}”{extra}
 t-b93d84fa = { $a0 } trong “{ $nome }”{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = Đã chọn { $a0 }
 # tr: 1 sao (nhấp lại để bỏ)
 t-95c071d1 = 1 sao (nhấp lại để bỏ)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 không tìm thấy · sửa
+t-f0c896dd = 1 không tìm thấy · sửa
+
 # pt: 4 faixas
 # tr: 4 bài hát
 t-303330a5 = 4 bài hát
@@ -8176,6 +8184,10 @@ t-de603032 = Hãy chọn một playlist ở bên trái.
 # pt: Esta playlist está vazia
 # tr: Playlist này đang trống
 t-53f578eb = Playlist này đang trống
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Các tệp này đã rời khỏi bộ sưu tập, nhưng có một bản sao khác cùng tên. Đánh dấu những tệp sẽ thay thế; không tệp nào bị thay đổi.
+t-591b6ace = Các tệp này đã rời khỏi bộ sưu tập, nhưng có một bản sao khác cùng tên. Đánh dấu những tệp sẽ thay thế; không tệp nào bị thay đổi.
 
 # pt: Exportar {a0}
 # tr: Xuất {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Xáo sang thứ tự khác
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Gỡ những bài trong danh sách này…
+t-87f217d0 = Gỡ những bài trong danh sách này…
+
 # pt: Tirar da playlist
 # tr: Bỏ khỏi playlist
 t-cbb57864 = Bỏ khỏi playlist
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Tất cả
 # tr: Tất cả bài hát
 t-52df57c8 = Tất cả bài hát
 
+# pt: Trazer de volta às playlists
+# tr: Đưa lại vào danh sách phát
+t-525ba92f = Đưa lại vào danh sách phát
+
+# pt: Trocar {n}
+# tr: Thay {n}
+t-a5a12f8a = Thay { $n }
+
 # pt: TÍTULO
 # tr: TIÊU ĐỀ
 t-99446055 = TIÊU ĐỀ
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = giảm dần
 # tr: và
 t-e00c22e0 = và
 
+# pt: mais de uma versão: confira
+# tr: có hơn một phiên bản: kiểm tra
+t-589d17f4 = có hơn một phiên bản: kiểm tra
+
 # pt: não
 # tr: không
 t-7c7572e0 = không
@@ -8401,9 +8429,9 @@ t-0a9113d2 = bất kỳ
 # tr: không có {campo}
 t-0384a310 = không có { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} không {a1} · bỏ
-t-a290fee2 = { $a0 } không { $a1 } · bỏ
+# pt: {a0} não encontradas · resolver
+# tr: {a0} không tìm thấy · sửa
+t-d1524312 = { $a0 } không tìm thấy · sửa
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} trong bộ sưu tập. {a2} không có: playlist được tạo mà không có chúng.
@@ -8609,6 +8637,14 @@ t-2068386b = Lượt tìm được gửi tới toàn mạng; phản hồi đến
 # tr: Mạng chia sẻ nhạc, ngay trong trình phát.
 t-9ceae5df = Mạng chia sẻ nhạc, ngay trong trình phát.
 
+# pt: A rede do Soulseek
+# tr: Mạng Soulseek
+t-5e60bcba = Mạng Soulseek
+
+# pt: A rede respondeu.
+# tr: Mạng đã phản hồi.
+t-3121cebd = Mạng đã phản hồi.
+
 # pt: A senha fica neste computador
 # tr: Mật khẩu nằm trên máy tính này
 t-87c6d10b = Mật khẩu nằm trên máy tính này
@@ -8616,6 +8652,10 @@ t-87c6d10b = Mật khẩu nằm trên máy tính này
 # pt: ARQUIVO
 # tr: TỆP
 t-834a3c0c = TỆP
+
+# pt: Aberta no roteador ({m}).
+# tr: Đã mở trên router ({m}).
+t-7653d5f5 = Đã mở trên router ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Đang mở các thư mục
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Thêm vào bạn bè
 # pt: Ainda não buscado nesta sessão
 # tr: Chưa tìm trong phiên này
 t-e9c6cc42 = Chưa tìm trong phiên này
+
+# pt: Ainda não foi feita.
+# tr: Chưa thực hiện.
+t-4bbe34f6 = Chưa thực hiện.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Router vẫn chưa phản hồi.
+t-0f750845 = Router vẫn chưa phản hồi.
 
 # pt: Amigos furam a fila
 # tr: Bạn bè được ưu tiên
@@ -8684,6 +8732,10 @@ t-3c00a53c = Đã chặn
 # pt: Banir: não baixa mais de você
 # tr: Chặn: họ không thể tải từ bạn nữa
 t-8e84e8a1 = Chặn: họ không thể tải từ bạn nữa
+
+# pt: Busca de teste
+# tr: Thử tìm kiếm
+t-0af14607 = Thử tìm kiếm
 
 # pt: Buscar agora
 # tr: Tìm ngay
@@ -8761,6 +8813,10 @@ t-445fcb5e = Kết nối với Soulseek để xem người dùng
 # tr: Đang kiểm tra phổ…
 t-a20b526e = Đang kiểm tra phổ…
 
+# pt: Conferir a rede
+# tr: Kiểm tra mạng
+t-1eb5bf12 = Kiểm tra mạng
+
 # pt: Confiáveis
 # tr: Đáng tin cậy
 t-a2372d8b = Đáng tin cậy
@@ -8769,9 +8825,21 @@ t-a2372d8b = Đáng tin cậy
 # tr: Tài khoản
 t-011c7b44 = Tài khoản
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Tài khoản ở nơi khác: hãy đóng {programa}
+t-07cbfa4d = Tài khoản ở nơi khác: hãy đóng { $programa }
+
 # pt: Conversar em particular
 # tr: Trò chuyện riêng
 t-641ce4a3 = Trò chuyện riêng
+
+# pt: Criar conta
+# tr: Tạo tài khoản
+t-72546ccf = Tạo tài khoản
+
+# pt: Criar conta no Soulseek
+# tr: Tạo tài khoản Soulseek
+t-6159a515 = Tạo tài khoản Soulseek
 
 # pt: Deixar de ignorar
 # tr: Bỏ qua việc phớt lờ
@@ -8845,6 +8913,10 @@ t-9b249e18 = Bộ lọc
 # tr: Bộ lọc · {n_av}
 t-258248e1 = Bộ lọc · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Tường lửa hoặc phần mềm diệt virus
+t-acd60431 = Tường lửa hoặc phần mềm diệt virus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Đã lưu {a0} · chưa tìm trong phiên này
 t-47af71ad = Đã lưu { $a0 } · chưa tìm trong phiên này
@@ -8880,6 +8952,10 @@ t-a3c77409 = Phớt lờ: tin nhắn và lượt tìm của họ sẽ biến m�
 # pt: Já baixado
 # tr: Đã tải xuống
 t-7231e56f = Đã tải xuống
+
+# pt: Já tenho conta
+# tr: Tôi đã có tài khoản
+t-bbc5aec0 = Tôi đã có tài khoản
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Đang đọc các thư mục chia sẻ…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Hiện không ai đang tải từ bạn
 # tr: Không ai phản hồi
 t-2c3099a2 = Không ai phản hồi
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Tên mới? Soulseek tạo tài khoản ở lần đăng nhập đầu tiên. Hãy dùng một mật khẩu chỉ dành cho nơi này: nó được lưu trên máy tính này.
-t-45cf6b5e = Tên mới? Soulseek tạo tài khoản ở lần đăng nhập đầu tiên. Hãy dùng một mật khẩu chỉ dành cho nơi này: nó được lưu trên máy tính này.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Không ai phản hồi trong 30 giây với một từ phổ biến.
+t-3d6a9557 = Không ai phản hồi trong 30 giây với một từ phổ biến.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: Trong một tệp riêng, ngoài cài đặt và nhật ký.
@@ -8968,6 +9044,22 @@ t-4a07c634 = Trong một tệp riêng, ngoài cài đặt và nhật ký.
 # pt: Não deu para ver os arquivos
 # tr: Không xem được các tệp
 t-edf33b7b = Không xem được các tệp
+
+# pt: Não tenho conta
+# tr: Tôi chưa có tài khoản
+t-e809f7a5 = Tôi chưa có tài khoản
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Tên là công khai: mọi người trên mạng đều thấy. Mật khẩu không thể khôi phục: hãy giữ kỹ và đừng dùng lại mật khẩu của trang khác. Không cần email hay đăng ký.
+t-9c92699b = Tên là công khai: mọi người trên mạng đều thấy. Mật khẩu không thể khôi phục: hãy giữ kỹ và đừng dùng lại mật khẩu của trang khác. Không cần email hay đăng ký.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Router chưa mở được cổng: chỉ những máy có cổng đã mở mới phản hồi. Bật UPnP trên router để nhận thêm kết quả.
+t-609ace01 = Router chưa mở được cổng: chỉ những máy có cổng đã mở mới phản hồi. Bật UPnP trên router để nhận thêm kết quả.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} đang mở trên máy này và có thể tranh tài khoản và cổng. Hãy đóng nó.
+t-33c03fb3 = { $programa } đang mở trên máy này và có thể tranh tài khoản và cổng. Hãy đóng nó.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Các tệp của họ sẽ hiện ở đây.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Các kết quả vẫn còn ở đây; hãy nới lỏng bộ lọc
 # pt: Outra pasta para todos verem
 # tr: Thêm một thư mục để mọi người xem
 t-04583827 = Thêm một thư mục để mọi người xem
+
+# pt: Outro programa
+# tr: Ứng dụng khác
+t-19a3e61f = Ứng dụng khác
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Người khác tìm thấy tệp của bạn khi họ tìm kiếm
@@ -9024,6 +9120,10 @@ t-d89ef59b = Đang yêu cầu hồ sơ…
 # pt: Pedir lista e perfil de novo
 # tr: Yêu cầu lại danh sách và hồ sơ
 t-2fc6573c = Yêu cầu lại danh sách và hồ sơ
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Đang hỏi mạng: có thể mất tới 30 giây.
+t-ec4aa2f1 = Đang hỏi mạng: có thể mất tới 30 giây.
 
 # pt: Perguntando à rede…
 # tr: Đang hỏi mạng…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Trả lời các lượt tìm kiếm
 # pt: Retomar
 # tr: Tiếp tục
 t-872e8f6f = Tiếp tục
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Nếu nó hỏi về Audiophile, hãy cho phép. VPN cũng có thể chặn phản hồi.
+t-67efceea = Nếu nó hỏi về Audiophile, hãy cho phép. VPN cũng có thể chặn phản hồi.
 
 # pt: Sem descrição.
 # tr: Không có mô tả.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Hãy thử tên tệp hoặc người dùng khác.
 # tr: Kiểm tra
 t-282d443a = Kiểm tra
 
+# pt: Testar a busca
+# tr: Thử tìm kiếm
+t-c5070567 = Thử tìm kiếm
+
+# pt: Testar a porta
+# tr: Thử cổng
+t-89342fb3 = Thử cổng
+
 # pt: Tirar da lista
 # tr: Bỏ khỏi danh sách
 t-fef79ebd = Bỏ khỏi danh sách
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Một thư mục cho mỗi người dùng
 # pt: Usar em toda busca
 # tr: Dùng cho mọi lượt tìm
 t-88d7f350 = Dùng cho mọi lượt tìm
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Dùng tên và mật khẩu tài khoản Soulseek của bạn. Kiểm tra tên: nếu chưa có, Soulseek sẽ tạo tài khoản mới với tên đó.
+t-baad6515 = Dùng tên và mật khẩu tài khoản Soulseek của bạn. Kiểm tra tên: nếu chưa có, Soulseek sẽ tạo tài khoản mới với tên đó.
 
 # pt: Usuário
 # tr: Người dùng
@@ -9224,6 +9340,10 @@ t-ddd11c0d = hàng đợi { $fila } · { $a0 }
 # pt: frase exata
 # tr: cụm từ chính xác
 t-116ed90f = cụm từ chính xác
+
+# pt: o que pode deixar as buscas vazias
+# tr: điều gì có thể làm kết quả tìm kiếm trống
+t-10591d75 = điều gì có thể làm kết quả tìm kiếm trống
 
 # pt: o roteador não abriu: {e}
 # tr: bộ định tuyến không mở được: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Có gì đó trong phổ không giống lossless
 # tr: Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
 t-05c8406e = Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Các cổng Soulseek đang bận, và {programa} đang mở. Hãy đóng nó rồi kết nối lại, hoặc đổi dải cổng trong cài đặt.
+t-508a9411 = Các cổng Soulseek đang bận, và { $programa } đang mở. Hãy đóng nó rồi kết nối lại, hoặc đổi dải cổng trong cài đặt.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Đang tải { $nome } từ { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Đã thử tìm kiếm: mạng Soulseek đang phản hồi ✓
+t-310730a4 = Đã thử tìm kiếm: mạng Soulseek đang phản hồi ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Tìm kiếm mới bắt đầu không có bộ lọc
@@ -11005,9 +11133,13 @@ t-7d257bfc = Thật sự lossless
 # tr: Không có cổng trống: {erro}
 t-7858b89a = Không có cổng trống: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Tài khoản Soulseek của bạn đã đăng nhập ở nơi khác; phiên này đã kết thúc.
-t-321aa523 = Tài khoản Soulseek của bạn đã đăng nhập ở nơi khác; phiên này đã kết thúc.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Tài khoản Soulseek của bạn đã đăng nhập ở nơi khác, và {programa} đang mở trên máy này. Hãy đóng nó rồi kết nối lại: mỗi tài khoản chỉ dùng trong một chương trình tại một thời điểm.
+t-f22f5f71 = Tài khoản Soulseek của bạn đã đăng nhập ở nơi khác, và { $programa } đang mở trên máy này. Hãy đóng nó rồi kết nối lại: mỗi tài khoản chỉ dùng trong một chương trình tại một thời điểm.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Tài khoản Soulseek của bạn đã đăng nhập ở chương trình hoặc máy khác, và phiên này đã kết thúc: mỗi tài khoản chỉ ở một nơi tại một thời điểm.
+t-370c5caf = Tài khoản Soulseek của bạn đã đăng nhập ở chương trình hoặc máy khác, và phiên này đã kết thúc: mỗi tài khoản chỉ ở một nơi tại một thời điểm.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Tài khoản của bạn đã đăng nhập ở nơi khác

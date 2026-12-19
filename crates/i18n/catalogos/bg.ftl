@@ -4845,6 +4845,10 @@ t-54b7717e = корена
 # tr: {a0} (копие)
 t-6d56d814 = { $a0 } (копие)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} отново в плейлистите
+t-fb2d74d6 = { $a0 } отново в плейлистите
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} в „{nome}“{extra}
 t-b93d84fa = { $a0 } в „{ $nome }“{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } избрани
 # tr: 1 звезда (щракнете пак, за да махнете)
 t-95c071d1 = 1 звезда (щракнете пак, за да махнете)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 не е намерена · поправи
+t-f0c896dd = 1 не е намерена · поправи
+
 # pt: 4 faixas
 # tr: 4 песни
 t-303330a5 = 4 песни
@@ -8176,6 +8184,10 @@ t-de603032 = Изберете плейлист отляво.
 # pt: Esta playlist está vazia
 # tr: Този плейлист е празен
 t-53f578eb = Този плейлист е празен
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Тези файлове излязоха от колекцията, но има друго копие със същото заглавие. Маркирай онези, които ги заместват; никой файл не се променя.
+t-591b6ace = Тези файлове излязоха от колекцията, но има друго копие със същото заглавие. Маркирай онези, които ги заместват; никой файл не се променя.
 
 # pt: Exportar {a0}
 # tr: Експортиране на {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Разбъркай в друг ред
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Премахни тези от този плейлист…
+t-87f217d0 = Премахни тези от този плейлист…
+
 # pt: Tirar da playlist
 # tr: Премахни от плейлиста
 t-cbb57864 = Премахни от плейлиста
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Всички
 # tr: Всички песни
 t-52df57c8 = Всички песни
 
+# pt: Trazer de volta às playlists
+# tr: Върни в плейлистите
+t-525ba92f = Върни в плейлистите
+
+# pt: Trocar {n}
+# tr: Замени {n}
+t-a5a12f8a = Замени { $n }
+
 # pt: TÍTULO
 # tr: ЗАГЛАВИЕ
 t-99446055 = ЗАГЛАВИЕ
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = низходящо
 # tr: и
 t-e00c22e0 = и
 
+# pt: mais de uma versão: confira
+# tr: повече от една версия: провери
+t-589d17f4 = повече от една версия: провери
+
 # pt: não
 # tr: не
 t-7c7572e0 = не
@@ -8401,9 +8429,9 @@ t-0a9113d2 = някое
 # tr: без {campo}
 t-0384a310 = без { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} не {a1} · премахни
-t-a290fee2 = { $a0 } не { $a1 } · премахни
+# pt: {a0} não encontradas · resolver
+# tr: {a0} не са намерени · поправи
+t-d1524312 = { $a0 } не са намерени · поправи
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} в колекцията. {a2} не: плейлистът е създаден без тях.
@@ -8609,6 +8637,14 @@ t-2068386b = Търсенето отива до цялата мрежа; отг�
 # tr: Мрежата за обмен на музика, вътре в плейъра.
 t-9ceae5df = Мрежата за обмен на музика, вътре в плейъра.
 
+# pt: A rede do Soulseek
+# tr: Мрежата на Soulseek
+t-5e60bcba = Мрежата на Soulseek
+
+# pt: A rede respondeu.
+# tr: Мрежата отговори.
+t-3121cebd = Мрежата отговори.
+
 # pt: A senha fica neste computador
 # tr: Паролата остава на този компютър
 t-87c6d10b = Паролата остава на този компютър
@@ -8616,6 +8652,10 @@ t-87c6d10b = Паролата остава на този компютър
 # pt: ARQUIVO
 # tr: ФАЙЛ
 t-834a3c0c = ФАЙЛ
+
+# pt: Aberta no roteador ({m}).
+# tr: Отворен на рутера ({m}).
+t-7653d5f5 = Отворен на рутера ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Отварят се папките
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Добави към приятелите
 # pt: Ainda não buscado nesta sessão
 # tr: Още не е търсено в тази сесия
 t-e9c6cc42 = Още не е търсено в тази сесия
+
+# pt: Ainda não foi feita.
+# tr: Още не е направено.
+t-4bbe34f6 = Още не е направено.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Все още няма отговор от рутера.
+t-0f750845 = Все още няма отговор от рутера.
 
 # pt: Amigos furam a fila
 # tr: Приятелите изпреварват опашката
@@ -8684,6 +8732,10 @@ t-3c00a53c = Блокиран
 # pt: Banir: não baixa mais de você
 # tr: Блокирай: вече не може да тегли от вас
 t-8e84e8a1 = Блокирай: вече не може да тегли от вас
+
+# pt: Busca de teste
+# tr: Тестово търсене
+t-0af14607 = Тестово търсене
 
 # pt: Buscar agora
 # tr: Търси сега
@@ -8761,6 +8813,10 @@ t-445fcb5e = Свържете се със Soulseek, за да видите по�
 # tr: Проверка на спектъра…
 t-a20b526e = Проверка на спектъра…
 
+# pt: Conferir a rede
+# tr: Провери мрежата
+t-1eb5bf12 = Провери мрежата
+
 # pt: Confiáveis
 # tr: Доверени
 t-a2372d8b = Доверени
@@ -8769,9 +8825,21 @@ t-a2372d8b = Доверени
 # tr: Акаунт
 t-011c7b44 = Акаунт
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Акаунтът е в употреба другаде: затвори {programa}
+t-07cbfa4d = Акаунтът е в употреба другаде: затвори { $programa }
+
 # pt: Conversar em particular
 # tr: Личен чат
 t-641ce4a3 = Личен чат
+
+# pt: Criar conta
+# tr: Създай акаунт
+t-72546ccf = Създай акаунт
+
+# pt: Criar conta no Soulseek
+# tr: Създай акаунт в Soulseek
+t-6159a515 = Създай акаунт в Soulseek
 
 # pt: Deixar de ignorar
 # tr: Спри да игнорираш
@@ -8845,6 +8913,10 @@ t-9b249e18 = Филтри
 # tr: Филтри · {n_av}
 t-258248e1 = Филтри · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Защитна стена или антивирус
+t-acd60431 = Защитна стена или антивирус
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Запазено {a0} · още не е търсено в тази сесия
 t-47af71ad = Запазено { $a0 } · още не е търсено в тази сесия
@@ -8880,6 +8952,10 @@ t-a3c77409 = Игнорирай: съобщенията и търсенията 
 # pt: Já baixado
 # tr: Вече изтеглено
 t-7231e56f = Вече изтеглено
+
+# pt: Já tenho conta
+# tr: Вече имам акаунт
+t-bbc5aec0 = Вече имам акаунт
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Четат се споделените папки…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Никой не тегли от вас в момента
 # tr: Никой не отговори
 t-2c3099a2 = Никой не отговори
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Ново име? Soulseek създава акаунта при първия вход. Използвайте парола само за това: тя се пази на този компютър.
-t-45cf6b5e = Ново име? Soulseek създава акаунта при първия вход. Използвайте парола само за това: тя се пази на този компютър.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Никой не отговори за 30 секунди на често срещана дума.
+t-3d6a9557 = Никой не отговори за 30 секунди на често срещана дума.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: В отделен файл, извън настройките и логовете.
@@ -8968,6 +9044,22 @@ t-4a07c634 = В отделен файл, извън настройките и л
 # pt: Não deu para ver os arquivos
 # tr: Файловете не можаха да се видят
 t-edf33b7b = Файловете не можаха да се видят
+
+# pt: Não tenho conta
+# tr: Нямам акаунт
+t-e809f7a5 = Нямам акаунт
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Името е публично: всички в мрежата го виждат. Паролата не може да се възстанови: запази я и не използвай парола от друг сайт. Не са нужни имейл или регистрация.
+t-9c92699b = Името е публично: всички в мрежата го виждат. Паролата не може да се възстанови: запази я и не използвай парола от друг сайт. Не са нужни имейл или регистрация.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Рутерът не отвори порта: отговарят само тези, при които техният порт е отворен. Включи UPnP в рутера, за да получиш повече резултати.
+t-609ace01 = Рутерът не отвори порта: отговарят само тези, при които техният порт е отворен. Включи UPnP в рутера, за да получиш повече резултати.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} е отворен на този компютър и може да оспорва акаунта и порта. Затвори го.
+t-33c03fb3 = { $programa } е отворен на този компютър и може да оспорва акаунта и порта. Затвори го.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Файловете му се показват тук.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Резултатите още са тук; разхлабете ф�
 # pt: Outra pasta para todos verem
 # tr: Още една папка, която всички да виждат
 t-04583827 = Още една папка, която всички да виждат
+
+# pt: Outro programa
+# tr: Друга програма
+t-19a3e61f = Друга програма
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Другите намират вашите файлове, когато търсят
@@ -9024,6 +9120,10 @@ t-d89ef59b = Иска се профилът…
 # pt: Pedir lista e perfil de novo
 # tr: Поискай списъка и профила отново
 t-2fc6573c = Поискай списъка и профила отново
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Питам мрежата: може да отнеме до 30 секунди.
+t-ec4aa2f1 = Питам мрежата: може да отнеме до 30 секунди.
 
 # pt: Perguntando à rede…
 # tr: Пита се мрежата…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Отговаряй на търсения
 # pt: Retomar
 # tr: Продължи
 t-872e8f6f = Продължи
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Ако е питал за Audiophile, разреши го. VPN също може да блокира отговорите.
+t-67efceea = Ако е питал за Audiophile, разреши го. VPN също може да блокира отговорите.
 
 # pt: Sem descrição.
 # tr: Без описание.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Опитайте с друго име на файл или потр
 # tr: Тествай
 t-282d443a = Тествай
 
+# pt: Testar a busca
+# tr: Тествай търсенето
+t-c5070567 = Тествай търсенето
+
+# pt: Testar a porta
+# tr: Тествай порта
+t-89342fb3 = Тествай порта
+
 # pt: Tirar da lista
 # tr: Премахни от списъка
 t-fef79ebd = Премахни от списъка
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Една папка на потребител
 # pt: Usar em toda busca
 # tr: Използвай при всяко търсене
 t-88d7f350 = Използвай при всяко търсене
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Използвай името и паролата на своя акаунт в Soulseek. Провери името: ако не съществува, Soulseek ще създаде нов акаунт с него.
+t-baad6515 = Използвай името и паролата на своя акаунт в Soulseek. Провери името: ако не съществува, Soulseek ще създаде нов акаунт с него.
 
 # pt: Usuário
 # tr: Потребител
@@ -9224,6 +9340,10 @@ t-ddd11c0d = опашка { $fila } · { $a0 }
 # pt: frase exata
 # tr: точна фраза
 t-116ed90f = точна фраза
+
+# pt: o que pode deixar as buscas vazias
+# tr: какво може да остави търсенията празни
+t-10591d75 = какво може да остави търсенията празни
 
 # pt: o roteador não abriu: {e}
 # tr: рутерът не го отвори: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Нещо в спектъра не изглежда без загу�
 # tr: Изпълнител, албум, песен…  (-дума изключва, *част съвпада с края)
 t-05c8406e = Изпълнител, албум, песен…  (-дума изключва, *част съвпада с края)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Портовете на Soulseek са заети, а {programa} е отворен. Затвори го и се свържи отново или смени диапазона на портовете в настройките.
+t-508a9411 = Портовете на Soulseek са заети, а { $programa } е отворен. Затвори го и се свържи отново или смени диапазона на портовете в настройките.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Изтегляне на { $nome } от { $u }
 # pt: Bitrate
 # tr: Битрейт
 t-478b4312 = Битрейт
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Търсенето е тествано: мрежата на Soulseek отговаря ✓
+t-310730a4 = Търсенето е тествано: мрежата на Soulseek отговаря ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Новите търсения започват без филтри
@@ -11005,9 +11133,13 @@ t-7d257bfc = Наистина без загуби
 # tr: Няма свободен порт: {erro}
 t-7858b89a = Няма свободен порт: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Акаунтът ви в Soulseek е влязъл някъде другаде; тази сесия приключи.
-t-321aa523 = Акаунтът ви в Soulseek е влязъл някъде другаде; тази сесия приключи.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Твоят акаунт в Soulseek влезе другаде, а {programa} е отворен на този компютър. Затвори го и се свържи отново: всеки акаунт може да е в една програма наведнъж.
+t-f22f5f71 = Твоят акаунт в Soulseek влезе другаде, а { $programa } е отворен на този компютър. Затвори го и се свържи отново: всеки акаунт може да е в една програма наведнъж.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Твоят акаунт в Soulseek влезе в друга програма или компютър и тази сесия приключи: всеки акаунт може да е на едно място наведнъж.
+t-370c5caf = Твоят акаунт в Soulseek влезе в друга програма или компютър и тази сесия приключи: всеки акаунт може да е на едно място наведнъж.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Акаунтът ви е влязъл някъде другаде

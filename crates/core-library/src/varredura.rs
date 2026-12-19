@@ -80,6 +80,8 @@ pub struct Relatorio {
     pub alterados: usize,
     pub inalterados: usize,
     pub removidos: usize,
+    /// Entradas de playlist que passaram para a cópia que ficou.
+    pub religadas: usize,
     /// Pulados por terem sido tirados da coleção pelo usuário.
     pub ignorados: usize,
     pub erros_leitura: usize,
@@ -470,6 +472,9 @@ pub fn varrer(
             total,
         });
     }
+
+    // depois de entrar o que é novo: um arquivo movido sai num lugar e entra em outro na mesma rodada
+    rel.religadas = banco.religar_playlists()?;
 
     rel.duracao = t0.elapsed();
     ao_progredir(Progresso {

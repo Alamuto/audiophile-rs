@@ -4845,6 +4845,10 @@ t-54b7717e = ریشه
 # tr: {a0} (کپی)
 t-6d56d814 = { $a0 } (کپی)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} به فهرست‌های پخش برگشت
+t-fb2d74d6 = { $a0 } به فهرست‌های پخش برگشت
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} در «{nome}»{extra}
 t-b93d84fa = { $a0 } در «{ $nome }»{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } انتخاب شده
 # tr: ۱ ستاره (برای برداشتن دوباره کلیک کنید)
 t-95c071d1 = ۱ ستاره (برای برداشتن دوباره کلیک کنید)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 پیدا نشد · رفع مشکل
+t-f0c896dd = 1 پیدا نشد · رفع مشکل
+
 # pt: 4 faixas
 # tr: ۴ آهنگ
 t-303330a5 = ۴ آهنگ
@@ -8176,6 +8184,10 @@ t-de603032 = یک لیست پخش را از سمت چپ انتخاب کنید.
 # pt: Esta playlist está vazia
 # tr: این لیست پخش خالی است
 t-53f578eb = این لیست پخش خالی است
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: این فایل‌ها از مجموعه خارج شده‌اند، اما نسخهٔ دیگری با همین عنوان هست. آن‌هایی را که جای آن‌ها می‌آیند علامت بزنید؛ هیچ فایلی تغییر نمی‌کند.
+t-591b6ace = این فایل‌ها از مجموعه خارج شده‌اند، اما نسخهٔ دیگری با همین عنوان هست. آن‌هایی را که جای آن‌ها می‌آیند علامت بزنید؛ هیچ فایلی تغییر نمی‌کند.
 
 # pt: Exportar {a0}
 # tr: خروجی گرفتن از {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = به ترتیب دیگری درهم بریز
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: حذف آن‌ها از این فهرست پخش…
+t-87f217d0 = حذف آن‌ها از این فهرست پخش…
+
 # pt: Tirar da playlist
 # tr: حذف از لیست پخش
 t-cbb57864 = حذف از لیست پخش
@@ -8353,6 +8369,14 @@ t-ddc067a0 = همه
 # tr: همه آهنگ‌ها
 t-52df57c8 = همه آهنگ‌ها
 
+# pt: Trazer de volta às playlists
+# tr: برگرداندن به فهرست‌های پخش
+t-525ba92f = برگرداندن به فهرست‌های پخش
+
+# pt: Trocar {n}
+# tr: جایگزینی {n}
+t-a5a12f8a = جایگزینی { $n }
+
 # pt: TÍTULO
 # tr: عنوان
 t-99446055 = عنوان
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = نزولی
 # tr: و
 t-e00c22e0 = و
 
+# pt: mais de uma versão: confira
+# tr: بیش از یک نسخه: بررسی کنید
+t-589d17f4 = بیش از یک نسخه: بررسی کنید
+
 # pt: não
 # tr: خیر
 t-7c7572e0 = خیر
@@ -8401,9 +8429,9 @@ t-0a9113d2 = هر یک
 # tr: بدون {campo}
 t-0384a310 = بدون { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} نه {a1} · حذف
-t-a290fee2 = { $a0 } نه { $a1 } · حذف
+# pt: {a0} não encontradas · resolver
+# tr: {a0} پیدا نشد · رفع مشکل
+t-d1524312 = { $a0 } پیدا نشد · رفع مشکل
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} در مجموعه. {a2} نه: لیست پخش بدون آن‌ها ساخته شد.
@@ -8609,6 +8637,14 @@ t-2068386b = جستجو به کل شبکه می‌رود؛ پاسخ‌ها کم�
 # tr: شبکه تبادل موسیقی، درون پخش‌کننده.
 t-9ceae5df = شبکه تبادل موسیقی، درون پخش‌کننده.
 
+# pt: A rede do Soulseek
+# tr: شبکهٔ Soulseek
+t-5e60bcba = شبکهٔ Soulseek
+
+# pt: A rede respondeu.
+# tr: شبکه پاسخ داد.
+t-3121cebd = شبکه پاسخ داد.
+
 # pt: A senha fica neste computador
 # tr: گذرواژه روی این کامپیوتر می‌ماند
 t-87c6d10b = گذرواژه روی این کامپیوتر می‌ماند
@@ -8616,6 +8652,10 @@ t-87c6d10b = گذرواژه روی این کامپیوتر می‌ماند
 # pt: ARQUIVO
 # tr: فایل
 t-834a3c0c = فایل
+
+# pt: Aberta no roteador ({m}).
+# tr: روی روتر باز است ({m}).
+t-7653d5f5 = روی روتر باز است ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: در حال باز کردن پوشه‌ها
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = افزودن به دوستان
 # pt: Ainda não buscado nesta sessão
 # tr: در این نشست هنوز جستجو نشده
 t-e9c6cc42 = در این نشست هنوز جستجو نشده
+
+# pt: Ainda não foi feita.
+# tr: هنوز انجام نشده.
+t-4bbe34f6 = هنوز انجام نشده.
+
+# pt: Ainda sem resposta do roteador.
+# tr: روتر هنوز پاسخ نداده.
+t-0f750845 = روتر هنوز پاسخ نداده.
 
 # pt: Amigos furam a fila
 # tr: دوستان از صف جلو می‌زنند
@@ -8684,6 +8732,10 @@ t-3c00a53c = مسدود
 # pt: Banir: não baixa mais de você
 # tr: مسدود کردن: دیگر از شما دانلود نمی‌کند
 t-8e84e8a1 = مسدود کردن: دیگر از شما دانلود نمی‌کند
+
+# pt: Busca de teste
+# tr: جست‌وجوی آزمایشی
+t-0af14607 = جست‌وجوی آزمایشی
 
 # pt: Buscar agora
 # tr: جستجو اکنون
@@ -8761,6 +8813,10 @@ t-445fcb5e = برای دیدن کاربران به Soulseek وصل شوید
 # tr: در حال بررسی طیف…
 t-a20b526e = در حال بررسی طیف…
 
+# pt: Conferir a rede
+# tr: بررسی شبکه
+t-1eb5bf12 = بررسی شبکه
+
 # pt: Confiáveis
 # tr: مورد اعتماد
 t-a2372d8b = مورد اعتماد
@@ -8769,9 +8825,21 @@ t-a2372d8b = مورد اعتماد
 # tr: حساب
 t-011c7b44 = حساب
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: حساب جای دیگری است: {programa} را ببندید
+t-07cbfa4d = حساب جای دیگری است: { $programa } را ببندید
+
 # pt: Conversar em particular
 # tr: گفتگوی خصوصی
 t-641ce4a3 = گفتگوی خصوصی
+
+# pt: Criar conta
+# tr: ساخت حساب
+t-72546ccf = ساخت حساب
+
+# pt: Criar conta no Soulseek
+# tr: ساخت حساب Soulseek
+t-6159a515 = ساخت حساب Soulseek
 
 # pt: Deixar de ignorar
 # tr: نادیده نگرفتن
@@ -8845,6 +8913,10 @@ t-9b249e18 = فیلترها
 # tr: فیلترها · {n_av}
 t-258248e1 = فیلترها · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: فایروال یا آنتی‌ویروس
+t-acd60431 = فایروال یا آنتی‌ویروس
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: ذخیره‌شده {a0} · در این نشست هنوز جستجو نشده
 t-47af71ad = ذخیره‌شده { $a0 } · در این نشست هنوز جستجو نشده
@@ -8880,6 +8952,10 @@ t-a3c77409 = نادیده گرفتن: پیام‌ها و جستجوهایش نا
 # pt: Já baixado
 # tr: قبلاً دانلود شده
 t-7231e56f = قبلاً دانلود شده
+
+# pt: Já tenho conta
+# tr: من حساب دارم
+t-bbc5aec0 = من حساب دارم
 
 # pt: Lendo as pastas compartilhadas…
 # tr: در حال خواندن پوشه‌های اشتراکی…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = اکنون کسی از شما دانلود نمی‌کند
 # tr: کسی پاسخ نداد
 t-2c3099a2 = کسی پاسخ نداد
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: نام جدید؟ Soulseek حساب را در اولین ورود می‌سازد. گذرواژه‌ای فقط برای همین بگذارید: روی این کامپیوتر نگه داشته می‌شود.
-t-45cf6b5e = نام جدید؟ Soulseek حساب را در اولین ورود می‌سازد. گذرواژه‌ای فقط برای همین بگذارید: روی این کامپیوتر نگه داشته می‌شود.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: هیچ‌کس در ۳۰ ثانیه به یک واژهٔ رایج پاسخ نداد.
+t-3d6a9557 = هیچ‌کس در ۳۰ ثانیه به یک واژهٔ رایج پاسخ نداد.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: در یک فایل جداگانه، بیرون از تنظیمات و گزارش‌ها.
@@ -8968,6 +9044,22 @@ t-4a07c634 = در یک فایل جداگانه، بیرون از تنظیمات 
 # pt: Não deu para ver os arquivos
 # tr: فایل‌ها دیده نشدند
 t-edf33b7b = فایل‌ها دیده نشدند
+
+# pt: Não tenho conta
+# tr: حساب ندارم
+t-e809f7a5 = حساب ندارم
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: نام عمومی است: همه در شبکه آن را می‌بینند. رمز عبور قابل بازیابی نیست: آن را نگه دارید و رمز سایت دیگری را تکرار نکنید. ایمیل یا ثبت‌نام لازم نیست.
+t-9c92699b = نام عمومی است: همه در شبکه آن را می‌بینند. رمز عبور قابل بازیابی نیست: آن را نگه دارید و رمز سایت دیگری را تکرار نکنید. ایمیل یا ثبت‌نام لازم نیست.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: روتر پورت را باز نکرد: فقط کسانی پاسخ می‌دهند که پورتشان باز است. برای نتایج بیشتر، UPnP را روی روتر روشن کنید.
+t-609ace01 = روتر پورت را باز نکرد: فقط کسانی پاسخ می‌دهند که پورتشان باز است. برای نتایج بیشتر، UPnP را روی روتر روشن کنید.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} روی این رایانه باز است و ممکن است حساب و پورت را بگیرد. آن را ببندید.
+t-33c03fb3 = { $programa } روی این رایانه باز است و ممکن است حساب و پورت را بگیرد. آن را ببندید.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: فایل‌هایش اینجا نمایش داده می‌شوند.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = نتایج هنوز اینجا هستند؛ فیلتر را سبک�
 # pt: Outra pasta para todos verem
 # tr: پوشه دیگری برای دیدن همه
 t-04583827 = پوشه دیگری برای دیدن همه
+
+# pt: Outro programa
+# tr: برنامهٔ دیگر
+t-19a3e61f = برنامهٔ دیگر
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: دیگران وقتی جستجو می‌کنند فایل‌های شما را پیدا می‌کنند
@@ -9024,6 +9120,10 @@ t-d89ef59b = در حال درخواست پروفایل…
 # pt: Pedir lista e perfil de novo
 # tr: درخواست دوباره فهرست و پروفایل
 t-2fc6573c = درخواست دوباره فهرست و پروفایل
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: از شبکه می‌پرسیم: ممکن است تا ۳۰ ثانیه طول بکشد.
+t-ec4aa2f1 = از شبکه می‌پرسیم: ممکن است تا ۳۰ ثانیه طول بکشد.
 
 # pt: Perguntando à rede…
 # tr: در حال پرسیدن از شبکه…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = پاسخ به جستجوها
 # pt: Retomar
 # tr: ادامه
 t-872e8f6f = ادامه
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: اگر دربارهٔ Audiophile پرسید، اجازه دهید. یک VPN هم ممکن است پاسخ‌ها را مسدود کند.
+t-67efceea = اگر دربارهٔ Audiophile پرسید، اجازه دهید. یک VPN هم ممکن است پاسخ‌ها را مسدود کند.
 
 # pt: Sem descrição.
 # tr: بدون توضیح.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = نام فایل یا کاربر دیگری را امتحان کنی
 # tr: آزمایش
 t-282d443a = آزمایش
 
+# pt: Testar a busca
+# tr: آزمایش جست‌وجو
+t-c5070567 = آزمایش جست‌وجو
+
+# pt: Testar a porta
+# tr: آزمایش پورت
+t-89342fb3 = آزمایش پورت
+
 # pt: Tirar da lista
 # tr: حذف از فهرست
 t-fef79ebd = حذف از فهرست
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = یک پوشه برای هر کاربر
 # pt: Usar em toda busca
 # tr: استفاده در هر جستجو
 t-88d7f350 = استفاده در هر جستجو
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: از نام و رمز عبور حساب Soulseek خود استفاده کنید. نام را بررسی کنید: اگر وجود نداشته باشد، Soulseek با آن حساب جدیدی می‌سازد.
+t-baad6515 = از نام و رمز عبور حساب Soulseek خود استفاده کنید. نام را بررسی کنید: اگر وجود نداشته باشد، Soulseek با آن حساب جدیدی می‌سازد.
 
 # pt: Usuário
 # tr: کاربر
@@ -9224,6 +9340,10 @@ t-ddd11c0d = صف { $fila } · { $a0 }
 # pt: frase exata
 # tr: عبارت دقیق
 t-116ed90f = عبارت دقیق
+
+# pt: o que pode deixar as buscas vazias
+# tr: چه چیزی می‌تواند نتایج جست‌وجو را خالی بگذارد
+t-10591d75 = چه چیزی می‌تواند نتایج جست‌وجو را خالی بگذارد
 
 # pt: o roteador não abriu: {e}
 # tr: روتر آن را باز نکرد: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = چیزی در طیف بدون افت به نظر نمی‌رسد
 # tr: هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
 t-05c8406e = هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: پورت‌های Soulseek اشغال‌اند و {programa} باز است. آن را ببندید و دوباره وصل شوید، یا محدودهٔ پورت‌ها را در تنظیمات عوض کنید.
+t-508a9411 = پورت‌های Soulseek اشغال‌اند و { $programa } باز است. آن را ببندید و دوباره وصل شوید، یا محدودهٔ پورت‌ها را در تنظیمات عوض کنید.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = در حال دانلود { $nome } از { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: جست‌وجو آزموده شد: شبکهٔ Soulseek پاسخ می‌دهد ✓
+t-310730a4 = جست‌وجو آزموده شد: شبکهٔ Soulseek پاسخ می‌دهد ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: جستجوهای جدید بدون فیلتر شروع می‌شوند
@@ -11005,9 +11133,13 @@ t-7d257bfc = واقعاً بدون افت
 # tr: پورت آزاد نیست: {erro}
 t-7858b89a = پورت آزاد نیست: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: حساب Soulseek شما جای دیگری وارد شد؛ این نشست بسته شد.
-t-321aa523 = حساب Soulseek شما جای دیگری وارد شد؛ این نشست بسته شد.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: حساب Soulseek شما جای دیگری وارد شده و {programa} روی این رایانه باز است. آن را ببندید و دوباره وصل شوید: هر حساب در هر لحظه فقط در یک برنامه کار می‌کند.
+t-f22f5f71 = حساب Soulseek شما جای دیگری وارد شده و { $programa } روی این رایانه باز است. آن را ببندید و دوباره وصل شوید: هر حساب در هر لحظه فقط در یک برنامه کار می‌کند.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: حساب Soulseek شما در برنامه یا رایانهٔ دیگری وارد شده و این نشست پایان یافته: هر حساب در هر لحظه فقط در یک جا کار می‌کند.
+t-370c5caf = حساب Soulseek شما در برنامه یا رایانهٔ دیگری وارد شده و این نشست پایان یافته: هر حساب در هر لحظه فقط در یک جا کار می‌کند.
 
 # pt: Sua conta entrou em outro lugar
 # tr: حساب شما جای دیگری وارد شد

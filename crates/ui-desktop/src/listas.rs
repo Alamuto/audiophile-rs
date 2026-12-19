@@ -69,6 +69,10 @@ pub enum AcaoLista {
         para: usize,
     },
     TirarFaltando,
+    /// As faixas que saíram da coleção: mostra a cópia sugerida para cada uma.
+    Consertar,
+    /// Marca ou desmarca a i-ésima sugestão.
+    MarcarConserto(usize),
     /// Pede à esteira o i-ésimo álbum do diálogo "Álbuns que faltam".
     PedirQueFalta(usize),
     Estrelas {
@@ -231,6 +235,10 @@ pub enum Dialogo {
     Atalho(usize),
     // R3.6: entrar no Soulseek
     Soulseek,
+    /// por que a busca do Soulseek volta vazia
+    RedeSoulseek,
+    /// faixas de playlist que saíram da coleção e a cópia sugerida (marcada ou não)
+    Consertar(Vec<(core_store::religar::Conserto, bool)>),
     // R5.5: o que vai para um aparelho
     Escolha(crate::aparelhos_ui::EditorEscolha),
 }
@@ -557,14 +565,20 @@ impl Casca {
     }
 
     fn abrir_confirmacao(&mut self, titulo: String, texto: String, botao: &str, acao: AcaoLista) {
-        self.fechar_menu_ctx();
-        self.listas.suspenso = None;
-        self.listas.dialogo = Some(Dialogo::Confirmar {
+        self.abrir_dialogo_simples(Dialogo::Confirmar {
             titulo,
             texto,
             botao: botao.into(),
             acao: Box::new(acao),
         });
+    }
+
+    /// Abre um diálogo sem campos de texto.
+    pub fn abrir_dialogo_simples(&mut self, d: Dialogo) {
+        self.fechar_menu_ctx();
+        self.listas.suspenso = None;
+        self.listas.erro_dialogo = None;
+        self.listas.dialogo = Some(d);
         self.listas.dialogo_fechando = false;
         self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
             .saltar_para(0.0);
@@ -781,7 +795,25 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.fazer_confirmado(&acao);
             }
-            Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. }) => self.fechar_dialogo(window, cx),
+            Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek) => {
+                self.fechar_dialogo(window, cx)
+            }
+            Some(Dialogo::Consertar(v)) => {
+                let trocas: Vec<_> = v.iter().filter(|(_, m)| *m).map(|(c, _)| c.clone()).collect();
+                if trocas.is_empty() {
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                self.fechar_dialogo(window, cx);
+                match self.motor.consertar_playlists(&trocas) {
+                    Ok(n) => {
+                        self.recarregar_listas();
+                        self.avisar(trf!("{a0} de volta nas playlists", a0 = plural_faixas(n)), false);
+                        self.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
+                }
+            }
             Some(Dialogo::Escolha(_)) => {
                 self.executar_aparelhos(&crate::aparelhos_ui::AcaoAparelhos::EscSalvar, window, cx)
             }
@@ -1120,6 +1152,29 @@ impl Casca {
                     let it = itens.remove(*de);
                     itens.insert(para, it);
                     self.listas.itens = Rc::new(itens);
+                }
+            }
+            AcaoLista::Consertar => {
+                let v = self.motor.consertos_de_playlists().unwrap_or_default();
+                if v.is_empty() {
+                    self.executar_lista(&AcaoLista::TirarFaltando, window, cx);
+                    return;
+                }
+                // com dúvida fica desmarcada: a pessoa decide
+                let v = v
+                    .into_iter()
+                    .map(|c| {
+                        let m = !c.duvida;
+                        (c, m)
+                    })
+                    .collect();
+                self.abrir_dialogo_simples(Dialogo::Consertar(v));
+            }
+            AcaoLista::MarcarConserto(i) => {
+                if let Some(Dialogo::Consertar(v)) = self.listas.dialogo.as_mut()
+                    && let Some(x) = v.get_mut(*i)
+                {
+                    x.1 = !x.1;
                 }
             }
             AcaoLista::TirarFaltando => {

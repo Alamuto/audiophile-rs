@@ -302,6 +302,7 @@ impl Motor {
             novos = rel.novos,
             alterados = rel.alterados,
             removidos = rel.removidos,
+            religadas = rel.religadas,
             erros = rel.erros_leitura,
             ms = rel.duracao.as_millis() as u64,
             "varredura"
@@ -682,6 +683,18 @@ impl Motor {
             }
         }
         info!(n, "playlists repetidas juntadas");
+        Ok(n)
+    }
+
+    /// O que dá para consertar nas playlists com faixas que saíram da coleção (só sugere).
+    pub fn consertos_de_playlists(&self) -> Res<Vec<core_store::religar::Conserto>> {
+        Ok(self.banco().consertos_de_playlists()?)
+    }
+
+    /// Aplica as trocas que a pessoa confirmou.
+    pub fn consertar_playlists(&self, trocas: &[core_store::religar::Conserto]) -> Res<usize> {
+        let n = self.banco().consertar_playlists(trocas)?;
+        info!(n, "playlists consertadas");
         Ok(n)
     }
 

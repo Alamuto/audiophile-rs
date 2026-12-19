@@ -4845,6 +4845,10 @@ t-54b7717e = الجذر
 # tr: {a0} (نسخة)
 t-6d56d814 = { $a0 } (نسخة)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} عادت إلى قوائم التشغيل
+t-fb2d74d6 = { $a0 } عادت إلى قوائم التشغيل
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} في «{nome}»{extra}
 t-b93d84fa = { $a0 } في «{ $nome }»{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = تم تحديد { $a0 }
 # tr: نجمة واحدة (انقر عليها مجددًا للإزالة)
 t-95c071d1 = نجمة واحدة (انقر عليها مجددًا للإزالة)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 لم يُعثر عليه · إصلاح
+t-f0c896dd = 1 لم يُعثر عليه · إصلاح
+
 # pt: 4 faixas
 # tr: 4 أغانٍ
 t-303330a5 = 4 أغانٍ
@@ -8176,6 +8184,10 @@ t-de603032 = اختر قائمة تشغيل من اليسار.
 # pt: Esta playlist está vazia
 # tr: قائمة التشغيل هذه فارغة
 t-53f578eb = قائمة التشغيل هذه فارغة
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
+t-591b6ace = خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
 
 # pt: Exportar {a0}
 # tr: تصدير {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = ترتيب عشوائي آخر
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: إزالة ما في قائمة التشغيل هذه…
+t-87f217d0 = إزالة ما في قائمة التشغيل هذه…
+
 # pt: Tirar da playlist
 # tr: إزالة من قائمة التشغيل
 t-cbb57864 = إزالة من قائمة التشغيل
@@ -8353,6 +8369,14 @@ t-ddc067a0 = الكل
 # tr: كل الأغاني
 t-52df57c8 = كل الأغاني
 
+# pt: Trazer de volta às playlists
+# tr: إعادتها إلى قوائم التشغيل
+t-525ba92f = إعادتها إلى قوائم التشغيل
+
+# pt: Trocar {n}
+# tr: استبدال {n}
+t-a5a12f8a = استبدال { $n }
+
 # pt: TÍTULO
 # tr: العنوان
 t-99446055 = العنوان
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = تنازلي
 # tr: و
 t-e00c22e0 = و
 
+# pt: mais de uma versão: confira
+# tr: أكثر من نسخة: راجعها
+t-589d17f4 = أكثر من نسخة: راجعها
+
 # pt: não
 # tr: لا
 t-7c7572e0 = لا
@@ -8401,9 +8429,9 @@ t-0a9113d2 = أيٌّ منها
 # tr: بدون {campo}
 t-0384a310 = بدون { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} لا {a1} · إزالة
-t-a290fee2 = { $a0 } لا { $a1 } · إزالة
+# pt: {a0} não encontradas · resolver
+# tr: {a0} لم يُعثر عليها · إصلاح
+t-d1524312 = { $a0 } لم يُعثر عليها · إصلاح
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} في المجموعة. {a2} لا: أُنشئت قائمة التشغيل بدونها.
@@ -8609,6 +8637,14 @@ t-2068386b = يذهب البحث إلى الشبكة كلها؛ وتصل الر�
 # tr: شبكة تبادل الموسيقى، داخل المشغّل.
 t-9ceae5df = شبكة تبادل الموسيقى، داخل المشغّل.
 
+# pt: A rede do Soulseek
+# tr: شبكة Soulseek
+t-5e60bcba = شبكة Soulseek
+
+# pt: A rede respondeu.
+# tr: ردّت الشبكة.
+t-3121cebd = ردّت الشبكة.
+
 # pt: A senha fica neste computador
 # tr: تبقى كلمة المرور على هذا الكمبيوتر
 t-87c6d10b = تبقى كلمة المرور على هذا الكمبيوتر
@@ -8616,6 +8652,10 @@ t-87c6d10b = تبقى كلمة المرور على هذا الكمبيوتر
 # pt: ARQUIVO
 # tr: الملف
 t-834a3c0c = الملف
+
+# pt: Aberta no roteador ({m}).
+# tr: مفتوح على الراوتر ({m}).
+t-7653d5f5 = مفتوح على الراوتر ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: جارٍ فتح المجلدات
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = إضافة إلى الأصدقاء
 # pt: Ainda não buscado nesta sessão
 # tr: لم يُبحث بعد في هذه الجلسة
 t-e9c6cc42 = لم يُبحث بعد في هذه الجلسة
+
+# pt: Ainda não foi feita.
+# tr: لم يُجرَ بعد.
+t-4bbe34f6 = لم يُجرَ بعد.
+
+# pt: Ainda sem resposta do roteador.
+# tr: الراوتر لم يرد بعد.
+t-0f750845 = الراوتر لم يرد بعد.
 
 # pt: Amigos furam a fila
 # tr: الأصدقاء يتجاوزون الطابور
@@ -8684,6 +8732,10 @@ t-3c00a53c = محظور
 # pt: Banir: não baixa mais de você
 # tr: حظر: لا يستطيع التنزيل منك بعد الآن
 t-8e84e8a1 = حظر: لا يستطيع التنزيل منك بعد الآن
+
+# pt: Busca de teste
+# tr: بحث تجريبي
+t-0af14607 = بحث تجريبي
 
 # pt: Buscar agora
 # tr: البحث الآن
@@ -8761,6 +8813,10 @@ t-445fcb5e = اتصل بـ Soulseek لرؤية المستخدمين
 # tr: جارٍ فحص الطيف…
 t-a20b526e = جارٍ فحص الطيف…
 
+# pt: Conferir a rede
+# tr: تحقق من الشبكة
+t-1eb5bf12 = تحقق من الشبكة
+
 # pt: Confiáveis
 # tr: الموثوقون
 t-a2372d8b = الموثوقون
@@ -8769,9 +8825,21 @@ t-a2372d8b = الموثوقون
 # tr: الحساب
 t-011c7b44 = الحساب
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: الحساب في مكان آخر: أغلق {programa}
+t-07cbfa4d = الحساب في مكان آخر: أغلق { $programa }
+
 # pt: Conversar em particular
 # tr: محادثة خاصة
 t-641ce4a3 = محادثة خاصة
+
+# pt: Criar conta
+# tr: إنشاء حساب
+t-72546ccf = إنشاء حساب
+
+# pt: Criar conta no Soulseek
+# tr: إنشاء حساب Soulseek
+t-6159a515 = إنشاء حساب Soulseek
 
 # pt: Deixar de ignorar
 # tr: إلغاء التجاهل
@@ -8845,6 +8913,10 @@ t-9b249e18 = عوامل التصفية
 # tr: عوامل التصفية · {n_av}
 t-258248e1 = عوامل التصفية · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: جدار الحماية أو مكافح الفيروسات
+t-acd60431 = جدار الحماية أو مكافح الفيروسات
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: محفوظ {a0} · لم يُبحث بعد في هذه الجلسة
 t-47af71ad = محفوظ { $a0 } · لم يُبحث بعد في هذه الجلسة
@@ -8880,6 +8952,10 @@ t-a3c77409 = تجاهل: تختفي رسائله وعمليات بحثه
 # pt: Já baixado
 # tr: نُزّل مسبقًا
 t-7231e56f = نُزّل مسبقًا
+
+# pt: Já tenho conta
+# tr: لدي حساب بالفعل
+t-bbc5aec0 = لدي حساب بالفعل
 
 # pt: Lendo as pastas compartilhadas…
 # tr: جارٍ قراءة المجلدات المشاركة…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = لا أحد ينزّل منك الآن
 # tr: لم يرد أحد
 t-2c3099a2 = لم يرد أحد
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: اسم جديد؟ ينشئ Soulseek الحساب عند أول تسجيل دخول. استخدم كلمة مرور خاصة بهذا فقط: تُحفظ على هذا الكمبيوتر.
-t-45cf6b5e = اسم جديد؟ ينشئ Soulseek الحساب عند أول تسجيل دخول. استخدم كلمة مرور خاصة بهذا فقط: تُحفظ على هذا الكمبيوتر.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: لم يرد أحد خلال 30 ثانية على كلمة شائعة.
+t-3d6a9557 = لم يرد أحد خلال 30 ثانية على كلمة شائعة.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: في ملف منفصل، خارج الإعدادات والسجلات.
@@ -8968,6 +9044,22 @@ t-4a07c634 = في ملف منفصل، خارج الإعدادات والسجلا
 # pt: Não deu para ver os arquivos
 # tr: تعذّر عرض الملفات
 t-edf33b7b = تعذّر عرض الملفات
+
+# pt: Não tenho conta
+# tr: ليس لدي حساب
+t-e809f7a5 = ليس لدي حساب
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: الاسم عام: يراه الجميع على الشبكة. لا يمكن استعادة كلمة المرور: احفظها ولا تستخدم كلمة مرور موقع آخر. لا حاجة إلى بريد إلكتروني أو تسجيل.
+t-9c92699b = الاسم عام: يراه الجميع على الشبكة. لا يمكن استعادة كلمة المرور: احفظها ولا تستخدم كلمة مرور موقع آخر. لا حاجة إلى بريد إلكتروني أو تسجيل.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: الراوتر لم يفتح المنفذ: لا يردّ إلا من فُتح منفذه. فعّل UPnP في الراوتر لتتلقى نتائج أكثر.
+t-609ace01 = الراوتر لم يفتح المنفذ: لا يردّ إلا من فُتح منفذه. فعّل UPnP في الراوتر لتتلقى نتائج أكثر.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} مفتوح على هذا الكمبيوتر وقد ينازع على الحساب والمنفذ. أغلقه.
+t-33c03fb3 = { $programa } مفتوح على هذا الكمبيوتر وقد ينازع على الحساب والمنفذ. أغلقه.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: تظهر ملفاتها هنا.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = النتائج ما زالت هنا؛ خفّف التصفية أو 
 # pt: Outra pasta para todos verem
 # tr: مجلد آخر ليراه الجميع
 t-04583827 = مجلد آخر ليراه الجميع
+
+# pt: Outro programa
+# tr: برنامج آخر
+t-19a3e61f = برنامج آخر
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: يجد الآخرون ملفاتك عندما يبحثون
@@ -9024,6 +9120,10 @@ t-d89ef59b = جارٍ طلب الملف الشخصي…
 # pt: Pedir lista e perfil de novo
 # tr: طلب القائمة والملف الشخصي مجددًا
 t-2fc6573c = طلب القائمة والملف الشخصي مجددًا
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
+t-ec4aa2f1 = نسأل الشبكة: قد يستغرق ذلك حتى 30 ثانية.
 
 # pt: Perguntando à rede…
 # tr: جارٍ سؤال الشبكة…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = الرد على عمليات البحث
 # pt: Retomar
 # tr: استئناف
 t-872e8f6f = استئناف
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: إذا سألت عن Audiophile فاسمح بذلك. قد يمنع VPN الردود أيضًا.
+t-67efceea = إذا سألت عن Audiophile فاسمح بذلك. قد يمنع VPN الردود أيضًا.
 
 # pt: Sem descrição.
 # tr: بلا وصف.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = جرّب اسم ملف أو مستخدم آخر.
 # tr: اختبار
 t-282d443a = اختبار
 
+# pt: Testar a busca
+# tr: اختبار البحث
+t-c5070567 = اختبار البحث
+
+# pt: Testar a porta
+# tr: اختبار المنفذ
+t-89342fb3 = اختبار المنفذ
+
 # pt: Tirar da lista
 # tr: إزالة من القائمة
 t-fef79ebd = إزالة من القائمة
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = مجلد لكل مستخدم
 # pt: Usar em toda busca
 # tr: الاستخدام في كل بحث
 t-88d7f350 = الاستخدام في كل بحث
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: استخدم اسم الحساب وكلمة مروره في Soulseek. تحقق من الاسم: إن لم يكن موجودًا فسينشئ Soulseek حسابًا جديدًا به.
+t-baad6515 = استخدم اسم الحساب وكلمة مروره في Soulseek. تحقق من الاسم: إن لم يكن موجودًا فسينشئ Soulseek حسابًا جديدًا به.
 
 # pt: Usuário
 # tr: المستخدم
@@ -9224,6 +9340,10 @@ t-ddd11c0d = الطابور { $fila } · { $a0 }
 # pt: frase exata
 # tr: عبارة حرفية
 t-116ed90f = عبارة حرفية
+
+# pt: o que pode deixar as buscas vazias
+# tr: ما قد يترك عمليات البحث فارغة
+t-10591d75 = ما قد يترك عمليات البحث فارغة
 
 # pt: o roteador não abriu: {e}
 # tr: لم يفتحه الموجّه: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = شيء ما في الطيف لا يبدو بلا فقد
 # tr: الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
 t-05c8406e = الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: منافذ Soulseek مشغولة و{programa} مفتوح. أغلقه وأعد الاتصال، أو غيّر نطاق المنافذ في الإعدادات.
+t-508a9411 = منافذ Soulseek مشغولة و{ $programa } مفتوح. أغلقه وأعد الاتصال، أو غيّر نطاق المنافذ في الإعدادات.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = جارٍ تنزيل { $nome } من { $u }
 # pt: Bitrate
 # tr: معدل البت
 t-478b4312 = معدل البت
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: تم اختبار البحث: شبكة Soulseek تستجيب ✓
+t-310730a4 = تم اختبار البحث: شبكة Soulseek تستجيب ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: تبدأ عمليات البحث الجديدة بلا فلاتر
@@ -11005,9 +11133,13 @@ t-7d257bfc = بلا فقد فعلاً
 # tr: لا يوجد منفذ حر: {erro}
 t-7858b89a = لا يوجد منفذ حر: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: سجّل حساب Soulseek الخاص بك الدخول من مكان آخر، وانتهت هذه الجلسة.
-t-321aa523 = سجّل حساب Soulseek الخاص بك الدخول من مكان آخر، وانتهت هذه الجلسة.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: دخل حسابك في Soulseek من مكان آخر، و{programa} مفتوح على هذا الكمبيوتر. أغلقه وأعد الاتصال: كل حساب يعمل في برنامج واحد في كل مرة.
+t-f22f5f71 = دخل حسابك في Soulseek من مكان آخر، و{ $programa } مفتوح على هذا الكمبيوتر. أغلقه وأعد الاتصال: كل حساب يعمل في برنامج واحد في كل مرة.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: دخل حسابك في Soulseek من برنامج أو كمبيوتر آخر، وانتهت هذه الجلسة: كل حساب يعمل في مكان واحد في كل مرة.
+t-370c5caf = دخل حسابك في Soulseek من برنامج أو كمبيوتر آخر، وانتهت هذه الجلسة: كل حساب يعمل في مكان واحد في كل مرة.
 
 # pt: Sua conta entrou em outro lugar
 # tr: سجّل حسابك الدخول من مكان آخر

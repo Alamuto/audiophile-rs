@@ -523,6 +523,48 @@ impl ProtocolHandler for Protocolo {
     }
 }
 
+/// Tentativas de conexão que não dão para ler, por origem: (quantas, última ida ao registro).
+#[derive(Default)]
+struct Ilegiveis(Mutex<HashMap<String, (u64, Option<Instant>)>>);
+
+impl Ilegiveis {
+    /// Conta mais uma desta origem; devolve o total quando é hora de escrever no registro (a primeira, e
+    /// depois no máximo uma vez por 10 min: em 18/12 foram 465 num dia).
+    fn contar(&self, origem: &str) -> Option<u64> {
+        let mut m = self.0.lock().unwrap();
+        // origens inventadas não enchem a memória
+        if m.len() >= 256 && !m.contains_key(origem) {
+            m.clear();
+        }
+        let e = m.entry(origem.to_owned()).or_default();
+        e.0 += 1;
+        if e.1.is_some_and(|t| t.elapsed() < std::time::Duration::from_secs(600)) {
+            return None;
+        }
+        e.1 = Some(Instant::now());
+        Some(e.0)
+    }
+}
+
+/// Só registra de onde veio a tentativa cujo primeiro pacote não abre (o "authentication failed" do iroh,
+/// que não diz a origem); o resultado dela não muda.
+fn filtro_de_entrada() -> iroh::protocol::IncomingFilter {
+    let ilegiveis = Ilegiveis::default();
+    Arc::new(move |i: &iroh::endpoint::Incoming| {
+        if i.decrypt().is_none() {
+            let origem = match i.remote_addr() {
+                iroh::endpoint::IncomingAddr::Ip(a) => format!("direto {}", a.ip()),
+                iroh::endpoint::IncomingAddr::Relay { endpoint_id, .. } => format!("relay {}", endpoint_id.fmt_short()),
+                _ => "outro".into(),
+            };
+            if let Some(n) = ilegiveis.contar(&origem) {
+                tracing::warn!("aparelhos: tentativa de conexão ilegível de {origem} ({n} desta origem)");
+            }
+        }
+        iroh::protocol::IncomingFilterOutcome::Accept
+    })
+}
+
 /// O servidor rodando. Fechar com [`Servidor::fechar`].
 pub struct Servidor {
     router: Router,
@@ -553,7 +595,10 @@ impl Servidor {
             eventos: watch::channel(ultimo).0,
             ritmo: Mutex::new(HashMap::new()),
         });
-        let router = Router::builder(ep).accept(ALPN, Protocolo(n.clone())).spawn();
+        let router = Router::builder(ep)
+            .incoming_filter(filtro_de_entrada())
+            .accept(ALPN, Protocolo(n.clone()))
+            .spawn();
         Ok(Self { router, n })
     }
 

@@ -4845,6 +4845,10 @@ t-54b7717e = la racine
 # tr: {a0} (copie)
 t-6d56d814 = { $a0 } (copie)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} de retour dans les playlists
+t-fb2d74d6 = { $a0 } de retour dans les playlists
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} dans « {nome} »{extra}
 t-b93d84fa = { $a0 } dans « { $nome } »{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } sélectionnés
 # tr: 1 étoile (cliquez à nouveau pour la retirer)
 t-95c071d1 = 1 étoile (cliquez à nouveau pour la retirer)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 introuvable · résoudre
+t-f0c896dd = 1 introuvable · résoudre
+
 # pt: 4 faixas
 # tr: 4 titres
 t-303330a5 = 4 titres
@@ -8176,6 +8184,10 @@ t-de603032 = Choisissez une playlist à gauche.
 # pt: Esta playlist está vazia
 # tr: Cette playlist est vide
 t-53f578eb = Cette playlist est vide
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Ces fichiers ont quitté la collection, mais il existe une autre copie au même titre. Cochez ceux qui prennent leur place ; aucun fichier n'est modifié.
+t-591b6ace = Ces fichiers ont quitté la collection, mais il existe une autre copie au même titre. Cochez ceux qui prennent leur place ; aucun fichier n'est modifié.
 
 # pt: Exportar {a0}
 # tr: Exporter {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Mélanger dans un autre ordre
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Retirer ceux de cette playlist…
+t-87f217d0 = Retirer ceux de cette playlist…
+
 # pt: Tirar da playlist
 # tr: Retirer de la playlist
 t-cbb57864 = Retirer de la playlist
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Toutes
 # tr: Tous les titres
 t-52df57c8 = Tous les titres
 
+# pt: Trazer de volta às playlists
+# tr: Remettre dans les playlists
+t-525ba92f = Remettre dans les playlists
+
+# pt: Trocar {n}
+# tr: Remplacer {n}
+t-a5a12f8a = Remplacer { $n }
+
 # pt: TÍTULO
 # tr: TITRE
 t-99446055 = TITRE
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = décroissant
 # tr: et
 t-e00c22e0 = et
 
+# pt: mais de uma versão: confira
+# tr: plus d'une version : vérifiez
+t-589d17f4 = plus d'une version : vérifiez
+
 # pt: não
 # tr: non
 t-7c7572e0 = non
@@ -8401,9 +8429,9 @@ t-0a9113d2 = n'importe laquelle
 # tr: sans {campo}
 t-0384a310 = sans { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} non {a1} · retirer
-t-a290fee2 = { $a0 } non { $a1 } · retirer
+# pt: {a0} não encontradas · resolver
+# tr: {a0} introuvables · résoudre
+t-d1524312 = { $a0 } introuvables · résoudre
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} dans la collection. {a2} non : la playlist a été créée sans eux.
@@ -8609,6 +8637,14 @@ t-2068386b = La recherche part sur tout le réseau ; les réponses arrivent au f
 # tr: Le réseau d'échange de musique, dans le lecteur.
 t-9ceae5df = Le réseau d'échange de musique, dans le lecteur.
 
+# pt: A rede do Soulseek
+# tr: Le réseau Soulseek
+t-5e60bcba = Le réseau Soulseek
+
+# pt: A rede respondeu.
+# tr: Le réseau a répondu.
+t-3121cebd = Le réseau a répondu.
+
 # pt: A senha fica neste computador
 # tr: Le mot de passe reste sur cet ordinateur
 t-87c6d10b = Le mot de passe reste sur cet ordinateur
@@ -8616,6 +8652,10 @@ t-87c6d10b = Le mot de passe reste sur cet ordinateur
 # pt: ARQUIVO
 # tr: FICHIER
 t-834a3c0c = FICHIER
+
+# pt: Aberta no roteador ({m}).
+# tr: Ouvert sur le routeur ({m}).
+t-7653d5f5 = Ouvert sur le routeur ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Ouverture des dossiers
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Ajouter aux amis
 # pt: Ainda não buscado nesta sessão
 # tr: Pas encore recherché dans cette session
 t-e9c6cc42 = Pas encore recherché dans cette session
+
+# pt: Ainda não foi feita.
+# tr: Pas encore fait.
+t-4bbe34f6 = Pas encore fait.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Toujours aucune réponse du routeur.
+t-0f750845 = Toujours aucune réponse du routeur.
 
 # pt: Amigos furam a fila
 # tr: Les amis passent devant
@@ -8684,6 +8732,10 @@ t-3c00a53c = Banni
 # pt: Banir: não baixa mais de você
 # tr: Bannir : il ne peut plus télécharger chez vous
 t-8e84e8a1 = Bannir : il ne peut plus télécharger chez vous
+
+# pt: Busca de teste
+# tr: Recherche de test
+t-0af14607 = Recherche de test
 
 # pt: Buscar agora
 # tr: Rechercher maintenant
@@ -8761,6 +8813,10 @@ t-445fcb5e = Connectez-vous à Soulseek pour voir les utilisateurs
 # tr: Vérification du spectre…
 t-a20b526e = Vérification du spectre…
 
+# pt: Conferir a rede
+# tr: Vérifier le réseau
+t-1eb5bf12 = Vérifier le réseau
+
 # pt: Confiáveis
 # tr: De confiance
 t-a2372d8b = De confiance
@@ -8769,9 +8825,21 @@ t-a2372d8b = De confiance
 # tr: Compte
 t-011c7b44 = Compte
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Compte utilisé ailleurs : fermez {programa}
+t-07cbfa4d = Compte utilisé ailleurs : fermez { $programa }
+
 # pt: Conversar em particular
 # tr: Discuter en privé
 t-641ce4a3 = Discuter en privé
+
+# pt: Criar conta
+# tr: Créer un compte
+t-72546ccf = Créer un compte
+
+# pt: Criar conta no Soulseek
+# tr: Créer un compte Soulseek
+t-6159a515 = Créer un compte Soulseek
 
 # pt: Deixar de ignorar
 # tr: Ne plus ignorer
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filtres
 # tr: Filtres · {n_av}
 t-258248e1 = Filtres · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Pare-feu ou antivirus
+t-acd60431 = Pare-feu ou antivirus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Enregistré {a0} · pas encore recherché dans cette session
 t-47af71ad = Enregistré { $a0 } · pas encore recherché dans cette session
@@ -8880,6 +8952,10 @@ t-a3c77409 = Ignorer : ses messages et recherches disparaissent
 # pt: Já baixado
 # tr: Déjà téléchargé
 t-7231e56f = Déjà téléchargé
+
+# pt: Já tenho conta
+# tr: J'ai déjà un compte
+t-bbc5aec0 = J'ai déjà un compte
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Lecture des dossiers partagés…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Personne ne télécharge chez vous en ce moment
 # tr: Personne n'a répondu
 t-2c3099a2 = Personne n'a répondu
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Nouveau nom ? Soulseek crée le compte à la première connexion. Utilisez un mot de passe réservé à cet usage : il est conservé sur cet ordinateur.
-t-45cf6b5e = Nouveau nom ? Soulseek crée le compte à la première connexion. Utilisez un mot de passe réservé à cet usage : il est conservé sur cet ordinateur.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Personne n'a répondu en 30 secondes à un mot courant.
+t-3d6a9557 = Personne n'a répondu en 30 secondes à un mot courant.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: Dans un fichier à part, en dehors de la configuration et des journaux.
@@ -8968,6 +9044,22 @@ t-4a07c634 = Dans un fichier à part, en dehors de la configuration et des journ
 # pt: Não deu para ver os arquivos
 # tr: Impossible de voir les fichiers
 t-edf33b7b = Impossible de voir les fichiers
+
+# pt: Não tenho conta
+# tr: Je n'ai pas de compte
+t-e809f7a5 = Je n'ai pas de compte
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Le nom est public : tout le réseau le voit. Le mot de passe ne peut pas être récupéré : notez-le, et ne réutilisez pas celui d'un autre site. Ni e-mail ni inscription.
+t-9c92699b = Le nom est public : tout le réseau le voit. Le mot de passe ne peut pas être récupéré : notez-le, et ne réutilisez pas celui d'un autre site. Ni e-mail ni inscription.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Le routeur n'a pas ouvert le port : seuls répondent ceux dont le port est ouvert. Activez l'UPnP sur le routeur pour recevoir plus de résultats.
+t-609ace01 = Le routeur n'a pas ouvert le port : seuls répondent ceux dont le port est ouvert. Activez l'UPnP sur le routeur pour recevoir plus de résultats.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} est ouvert sur cet ordinateur et peut se disputer le compte et le port. Fermez-le.
+t-33c03fb3 = { $programa } est ouvert sur cet ordinateur et peut se disputer le compte et le port. Fermez-le.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Ses fichiers apparaissent ici.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Les résultats sont toujours là ; assouplissez le filtre ou désac
 # pt: Outra pasta para todos verem
 # tr: Un autre dossier que tout le monde peut voir
 t-04583827 = Un autre dossier que tout le monde peut voir
+
+# pt: Outro programa
+# tr: Autre programme
+t-19a3e61f = Autre programme
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Les autres trouvent vos fichiers quand ils recherchent
@@ -9024,6 +9120,10 @@ t-d89ef59b = Demande du profil…
 # pt: Pedir lista e perfil de novo
 # tr: Redemander la liste et le profil
 t-2fc6573c = Redemander la liste et le profil
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Interrogation du réseau : cela peut prendre jusqu'à 30 secondes.
+t-ec4aa2f1 = Interrogation du réseau : cela peut prendre jusqu'à 30 secondes.
 
 # pt: Perguntando à rede…
 # tr: Interrogation du réseau…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Répondre aux recherches
 # pt: Retomar
 # tr: Reprendre
 t-872e8f6f = Reprendre
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: S'il a demandé à propos d'Audiophile, autorisez-le. Un VPN peut aussi bloquer les réponses.
+t-67efceea = S'il a demandé à propos d'Audiophile, autorisez-le. Un VPN peut aussi bloquer les réponses.
 
 # pt: Sem descrição.
 # tr: Sans description.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Essayez un autre nom de fichier ou d'utilisateur.
 # tr: Tester
 t-282d443a = Tester
 
+# pt: Testar a busca
+# tr: Tester la recherche
+t-c5070567 = Tester la recherche
+
+# pt: Testar a porta
+# tr: Tester le port
+t-89342fb3 = Tester le port
+
 # pt: Tirar da lista
 # tr: Retirer de la liste
 t-fef79ebd = Retirer de la liste
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Un dossier par utilisateur
 # pt: Usar em toda busca
 # tr: Utiliser dans chaque recherche
 t-88d7f350 = Utiliser dans chaque recherche
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Utilisez le nom et le mot de passe de votre compte Soulseek. Vérifiez le nom : s'il n'existe pas, Soulseek en crée un nouveau avec ce nom.
+t-baad6515 = Utilisez le nom et le mot de passe de votre compte Soulseek. Vérifiez le nom : s'il n'existe pas, Soulseek en crée un nouveau avec ce nom.
 
 # pt: Usuário
 # tr: Utilisateur
@@ -9224,6 +9340,10 @@ t-ddd11c0d = file { $fila } · { $a0 }
 # pt: frase exata
 # tr: expression exacte
 t-116ed90f = expression exacte
+
+# pt: o que pode deixar as buscas vazias
+# tr: ce qui peut laisser les recherches vides
+t-10591d75 = ce qui peut laisser les recherches vides
 
 # pt: o roteador não abriu: {e}
 # tr: le routeur ne l'a pas ouvert : {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Quelque chose dans le spectre ne semble pas sans perte
 # tr: Artiste, album, titre…  (-mot exclut, *partie correspond à la fin)
 t-05c8406e = Artiste, album, titre…  (-mot exclut, *partie correspond à la fin)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Les ports de Soulseek sont occupés et {programa} est ouvert. Fermez-le et reconnectez-vous, ou changez la plage de ports dans les réglages.
+t-508a9411 = Les ports de Soulseek sont occupés et { $programa } est ouvert. Fermez-le et reconnectez-vous, ou changez la plage de ports dans les réglages.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Téléchargement de { $nome } depuis { $u }
 # pt: Bitrate
 # tr: Débit
 t-478b4312 = Débit
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Recherche testée : le réseau Soulseek répond ✓
+t-310730a4 = Recherche testée : le réseau Soulseek répond ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Les nouvelles recherches démarrent sans filtres
@@ -11005,9 +11133,13 @@ t-7d257bfc = Vraiment sans perte
 # tr: Aucun port libre : {erro}
 t-7858b89a = Aucun port libre : { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Votre compte Soulseek s'est connecté ailleurs ; cette session s'est terminée.
-t-321aa523 = Votre compte Soulseek s'est connecté ailleurs ; cette session s'est terminée.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Votre compte Soulseek s'est connecté ailleurs, et {programa} est ouvert sur cet ordinateur. Fermez-le et reconnectez-vous : chaque compte n'est utilisable que dans un seul programme à la fois.
+t-f22f5f71 = Votre compte Soulseek s'est connecté ailleurs, et { $programa } est ouvert sur cet ordinateur. Fermez-le et reconnectez-vous : chaque compte n'est utilisable que dans un seul programme à la fois.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Votre compte Soulseek s'est connecté depuis un autre programme ou ordinateur, et cette session a pris fin : chaque compte n'est utilisable qu'à un seul endroit à la fois.
+t-370c5caf = Votre compte Soulseek s'est connecté depuis un autre programme ou ordinateur, et cette session a pris fin : chaque compte n'est utilisable qu'à un seul endroit à la fois.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Votre compte s'est connecté ailleurs

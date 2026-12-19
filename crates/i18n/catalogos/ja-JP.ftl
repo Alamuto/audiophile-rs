@@ -4845,6 +4845,10 @@ t-54b7717e = ルート
 # tr: {a0}(コピー)
 t-6d56d814 = { $a0 }(コピー)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} がプレイリストに戻りました
+t-fb2d74d6 = { $a0 } がプレイリストに戻りました
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0}を「{nome}」に{extra}
 t-b93d84fa = { $a0 }を「{ $nome }」に{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 }件選択中
 # tr: 星1つ(もう一度クリックで解除)
 t-95c071d1 = 星1つ(もう一度クリックで解除)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 件が見つからない · 解決
+t-f0c896dd = 1 件が見つからない · 解決
+
 # pt: 4 faixas
 # tr: 4曲
 t-303330a5 = 4曲
@@ -8176,6 +8184,10 @@ t-de603032 = 左のプレイリストを選んでください。
 # pt: Esta playlist está vazia
 # tr: このプレイリストは空です
 t-53f578eb = このプレイリストは空です
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: これらのファイルはコレクションから外れましたが、同じタイトルの別のコピーがあります。入れ替えるものにチェックを入れてください。ファイルは変更されません。
+t-591b6ace = これらのファイルはコレクションから外れましたが、同じタイトルの別のコピーがあります。入れ替えるものにチェックを入れてください。ファイルは変更されません。
 
 # pt: Exportar {a0}
 # tr: {a0}をエクスポート
@@ -8321,6 +8333,10 @@ t-2a389da7 = 別の順序でシャッフル
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: このプレイリストから外す…
+t-87f217d0 = このプレイリストから外す…
+
 # pt: Tirar da playlist
 # tr: プレイリストから削除
 t-cbb57864 = プレイリストから削除
@@ -8353,6 +8369,14 @@ t-ddc067a0 = すべて
 # tr: すべての曲
 t-52df57c8 = すべての曲
 
+# pt: Trazer de volta às playlists
+# tr: プレイリストに戻す
+t-525ba92f = プレイリストに戻す
+
+# pt: Trocar {n}
+# tr: {n} 件を置き換え
+t-a5a12f8a = { $n } 件を置き換え
+
 # pt: TÍTULO
 # tr: タイトル
 t-99446055 = タイトル
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = 降順
 # tr: かつ
 t-e00c22e0 = かつ
 
+# pt: mais de uma versão: confira
+# tr: 複数のバージョンあり: 確認
+t-589d17f4 = 複数のバージョンあり: 確認
+
 # pt: não
 # tr: いいえ
 t-7c7572e0 = いいえ
@@ -8401,9 +8429,9 @@ t-0a9113d2 = いずれか
 # tr: {campo}なし
 t-0384a310 = { $campo }なし
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0}は{a1}ではない · 削除
-t-a290fee2 = { $a0 }は{ $a1 }ではない · 削除
+# pt: {a0} não encontradas · resolver
+# tr: {a0} が見つからない · 解決
+t-d1524312 = { $a0 } が見つからない · 解決
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0}{a1}がコレクションにあります。{a2}は見つからず、それらを除いてプレイリストを作成しました。
@@ -8609,6 +8637,14 @@ t-2068386b = 検索はネットワーク全体に送られます。返答は最�
 # tr: 音楽共有ネットワークを、プレーヤーの中で。
 t-9ceae5df = 音楽共有ネットワークを、プレーヤーの中で。
 
+# pt: A rede do Soulseek
+# tr: Soulseek ネットワーク
+t-5e60bcba = Soulseek ネットワーク
+
+# pt: A rede respondeu.
+# tr: ネットワークが応答しました。
+t-3121cebd = ネットワークが応答しました。
+
 # pt: A senha fica neste computador
 # tr: パスワードはこのコンピューターに保存されます
 t-87c6d10b = パスワードはこのコンピューターに保存されます
@@ -8616,6 +8652,10 @@ t-87c6d10b = パスワードはこのコンピューターに保存されます
 # pt: ARQUIVO
 # tr: ファイル
 t-834a3c0c = ファイル
+
+# pt: Aberta no roteador ({m}).
+# tr: ルーターで開放済み ({m})。
+t-7653d5f5 = ルーターで開放済み ({ $m })。
 
 # pt: Abrindo as pastas
 # tr: フォルダーを開いています
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = フレンドに追加
 # pt: Ainda não buscado nesta sessão
 # tr: このセッションではまだ検索していません
 t-e9c6cc42 = このセッションではまだ検索していません
+
+# pt: Ainda não foi feita.
+# tr: まだ実行していません。
+t-4bbe34f6 = まだ実行していません。
+
+# pt: Ainda sem resposta do roteador.
+# tr: ルーターからまだ応答がありません。
+t-0f750845 = ルーターからまだ応答がありません。
 
 # pt: Amigos furam a fila
 # tr: フレンドは順番待ちを飛ばせます
@@ -8684,6 +8732,10 @@ t-3c00a53c = ブロック済み
 # pt: Banir: não baixa mais de você
 # tr: ブロック: 相手があなたからダウンロードできなくなります
 t-8e84e8a1 = ブロック: 相手があなたからダウンロードできなくなります
+
+# pt: Busca de teste
+# tr: テスト検索
+t-0af14607 = テスト検索
 
 # pt: Buscar agora
 # tr: 今すぐ検索
@@ -8761,6 +8813,10 @@ t-445fcb5e = ユーザーを表示するにはSoulseekに接続してくださ�
 # tr: スペクトルを確認中…
 t-a20b526e = スペクトルを確認中…
 
+# pt: Conferir a rede
+# tr: ネットワークを確認
+t-1eb5bf12 = ネットワークを確認
+
 # pt: Confiáveis
 # tr: 信頼済み
 t-a2372d8b = 信頼済み
@@ -8769,9 +8825,21 @@ t-a2372d8b = 信頼済み
 # tr: アカウント
 t-011c7b44 = アカウント
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: アカウントが別の場所にあります: {programa} を終了してください
+t-07cbfa4d = アカウントが別の場所にあります: { $programa } を終了してください
+
 # pt: Conversar em particular
 # tr: 個別にチャット
 t-641ce4a3 = 個別にチャット
+
+# pt: Criar conta
+# tr: アカウントを作成
+t-72546ccf = アカウントを作成
+
+# pt: Criar conta no Soulseek
+# tr: Soulseek アカウントを作成
+t-6159a515 = Soulseek アカウントを作成
 
 # pt: Deixar de ignorar
 # tr: 無視を解除
@@ -8845,6 +8913,10 @@ t-9b249e18 = フィルター
 # tr: フィルター · {n_av}
 t-258248e1 = フィルター · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: ファイアウォールまたはウイルス対策ソフト
+t-acd60431 = ファイアウォールまたはウイルス対策ソフト
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: {a0}に保存 · このセッションではまだ検索していません
 t-47af71ad = { $a0 }に保存 · このセッションではまだ検索していません
@@ -8880,6 +8952,10 @@ t-a3c77409 = 無視: 相手のメッセージと検索が表示されなくな�
 # pt: Já baixado
 # tr: ダウンロード済み
 t-7231e56f = ダウンロード済み
+
+# pt: Já tenho conta
+# tr: アカウントを持っています
+t-bbc5aec0 = アカウントを持っています
 
 # pt: Lendo as pastas compartilhadas…
 # tr: 共有フォルダーを読み取り中…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = 今あなたからダウンロードしている人はいません
 # tr: 誰からも返答がありませんでした
 t-2c3099a2 = 誰からも返答がありませんでした
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: 新しい名前ですか? Soulseekは初回のサインイン時にアカウントを作成します。ここ専用のパスワードを使ってください。パスワードはこのコンピューターに保存されます。
-t-45cf6b5e = 新しい名前ですか? Soulseekは初回のサインイン時にアカウントを作成します。ここ専用のパスワードを使ってください。パスワードはこのコンピューターに保存されます。
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: よく使われる単語に30秒以内に応答はありませんでした。
+t-3d6a9557 = よく使われる単語に30秒以内に応答はありませんでした。
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: 設定やログとは別のファイルに保存されます。
@@ -8968,6 +9044,22 @@ t-4a07c634 = 設定やログとは別のファイルに保存されます。
 # pt: Não deu para ver os arquivos
 # tr: ファイルを表示できませんでした
 t-edf33b7b = ファイルを表示できませんでした
+
+# pt: Não tenho conta
+# tr: アカウントを持っていません
+t-e809f7a5 = アカウントを持っていません
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: ユーザー名は公開されます: ネットワーク上の全員に見えます。パスワードは復元できません。必ず控えておき、ほかのサイトと同じものは使わないでください。メールアドレスや登録は不要です。
+t-9c92699b = ユーザー名は公開されます: ネットワーク上の全員に見えます。パスワードは復元できません。必ず控えておき、ほかのサイトと同じものは使わないでください。メールアドレスや登録は不要です。
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: ルーターがポートを開けませんでした: ポートが開いている相手にしか応答しません。より多くの結果を得るには、ルーターで UPnP を有効にしてください。
+t-609ace01 = ルーターがポートを開けませんでした: ポートが開いている相手にしか応答しません。より多くの結果を得るには、ルーターで UPnP を有効にしてください。
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} がこのコンピューターで開いており、アカウントとポートを奪い合う可能性があります。閉じてください。
+t-33c03fb3 = { $programa } がこのコンピューターで開いており、アカウントとポートを奪い合う可能性があります。閉じてください。
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: そのファイルがここに表示されます。
@@ -8988,6 +9080,10 @@ t-c5db5b8b = 結果はまだここにあります。フィルターを緩める�
 # pt: Outra pasta para todos verem
 # tr: みんなに見せる別のフォルダー
 t-04583827 = みんなに見せる別のフォルダー
+
+# pt: Outro programa
+# tr: 別のプログラム
+t-19a3e61f = 別のプログラム
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: ほかの人が検索したときにあなたのファイルが見つかります
@@ -9024,6 +9120,10 @@ t-d89ef59b = プロフィールをリクエスト中…
 # pt: Pedir lista e perfil de novo
 # tr: リストとプロフィールを再リクエスト
 t-2fc6573c = リストとプロフィールを再リクエスト
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: ネットワークに問い合わせ中: 最大30秒かかることがあります。
+t-ec4aa2f1 = ネットワークに問い合わせ中: 最大30秒かかることがあります。
 
 # pt: Perguntando à rede…
 # tr: ネットワークに問い合わせ中…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = 検索に応答
 # pt: Retomar
 # tr: 再開
 t-872e8f6f = 再開
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Audiophile について尋ねられた場合は許可してください。VPN が応答を遮断することもあります。
+t-67efceea = Audiophile について尋ねられた場合は許可してください。VPN が応答を遮断することもあります。
 
 # pt: Sem descrição.
 # tr: 説明はありません。
@@ -9109,6 +9213,14 @@ t-2c7a0662 = 別のファイル名またはユーザーをお試しください�
 # tr: テスト
 t-282d443a = テスト
 
+# pt: Testar a busca
+# tr: 検索をテスト
+t-c5070567 = 検索をテスト
+
+# pt: Testar a porta
+# tr: ポートをテスト
+t-89342fb3 = ポートをテスト
+
 # pt: Tirar da lista
 # tr: リストから削除
 t-fef79ebd = リストから削除
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = ユーザーごとにフォルダーを作成
 # pt: Usar em toda busca
 # tr: すべての検索で使用
 t-88d7f350 = すべての検索で使用
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Soulseek アカウントのユーザー名とパスワードを使ってください。ユーザー名を確認してください。存在しない場合、Soulseek はその名前で新しいアカウントを作成します。
+t-baad6515 = Soulseek アカウントのユーザー名とパスワードを使ってください。ユーザー名を確認してください。存在しない場合、Soulseek はその名前で新しいアカウントを作成します。
 
 # pt: Usuário
 # tr: ユーザー
@@ -9224,6 +9340,10 @@ t-ddd11c0d = キュー { $fila } · { $a0 }
 # pt: frase exata
 # tr: 完全一致フレーズ
 t-116ed90f = 完全一致フレーズ
+
+# pt: o que pode deixar as buscas vazias
+# tr: 検索結果が空になる原因
+t-10591d75 = 検索結果が空になる原因
 
 # pt: o roteador não abriu: {e}
 # tr: ルーターで開放できませんでした: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = スペクトルがロスレスらしくありません
 # tr: アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
 t-05c8406e = アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek のポートが使用中で、{programa} が開いています。閉じてから再接続するか、設定でポートの範囲を変更してください。
+t-508a9411 = Soulseek のポートが使用中で、{ $programa } が開いています。閉じてから再接続するか、設定でポートの範囲を変更してください。
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = { $u }から{ $nome }をダウンロード中
 # pt: Bitrate
 # tr: ビットレート
 t-478b4312 = ビットレート
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: 検索テスト完了: Soulseek ネットワークは応答しています ✓
+t-310730a4 = 検索テスト完了: Soulseek ネットワークは応答しています ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: 新しい検索はフィルターなしで始まります
@@ -11005,9 +11133,13 @@ t-7d257bfc = 本物のロスレス
 # tr: 空きポートがありません: {erro}
 t-7858b89a = 空きポートがありません: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Soulseekアカウントが別の場所でサインインしたため、このセッションは終了しました。
-t-321aa523 = Soulseekアカウントが別の場所でサインインしたため、このセッションは終了しました。
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Soulseek アカウントが別の場所でログインされ、{programa} がこのコンピューターで開いています。閉じてから再接続してください。各アカウントは同時に1つのプログラムでしか使えません。
+t-f22f5f71 = Soulseek アカウントが別の場所でログインされ、{ $programa } がこのコンピューターで開いています。閉じてから再接続してください。各アカウントは同時に1つのプログラムでしか使えません。
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Soulseek アカウントが別のプログラムまたはコンピューターでログインされたため、このセッションは終了しました。各アカウントは同時に1か所でしか使えません。
+t-370c5caf = Soulseek アカウントが別のプログラムまたはコンピューターでログインされたため、このセッションは終了しました。各アカウントは同時に1か所でしか使えません。
 
 # pt: Sua conta entrou em outro lugar
 # tr: アカウントが別の場所でサインインしました

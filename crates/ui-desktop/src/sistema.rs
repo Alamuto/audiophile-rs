@@ -297,6 +297,26 @@ pub fn moldura_mini(hwnd: isize, borda: crate::cor::Cor) {
 #[cfg(not(windows))]
 pub fn moldura_mini(_: isize, _: crate::cor::Cor) {}
 
+/// Mexe numa janela nossa a partir de outra linha de execução, em ordem. Na da interface, `ShowWindow` e
+/// `SetWindowPos` chamam de volta o procedimento da janela antes de voltar; chamadas de dentro de um
+/// comando do app, o GPUI ainda está emprestado e o evento se perdia ("RefCell already borrowed"). Daqui, a
+/// mensagem espera a interface estar livre.
+#[cfg(windows)]
+fn na_janela(f: impl FnOnce() + Send + 'static) {
+    type Tarefa = Box<dyn FnOnce() + Send>;
+    static FILA: std::sync::OnceLock<std::sync::mpsc::Sender<Tarefa>> = std::sync::OnceLock::new();
+    let fila = FILA.get_or_init(|| {
+        let (tx, rx) = std::sync::mpsc::channel::<Tarefa>();
+        let _ = std::thread::Builder::new().name("janela".into()).spawn(move || {
+            while let Ok(f) = rx.recv() {
+                f();
+            }
+        });
+        tx
+    });
+    let _ = fila.send(Box::new(f));
+}
+
 /// Põe (ou tira) a janela por cima das outras, sem mexer no tamanho nem no foco.
 #[cfg(windows)]
 pub fn por_cima(hwnd: isize, sim: bool) {
@@ -308,17 +328,21 @@ pub fn por_cima(hwnd: isize, sim: bool) {
         return;
     }
     let depois = if sim { HWND_TOPMOST } else { HWND_NOTOPMOST };
-    unsafe {
-        let _ = SetWindowPos(
-            HWND(hwnd as *mut _),
-            Some(depois),
-            0,
-            0,
-            0,
-            0,
-            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
-        );
-    }
+    let depois = depois.0 as isize;
+    na_janela(move || {
+        // SAFETY: uma janela que já fechou só faz a chamada falhar
+        unsafe {
+            let _ = SetWindowPos(
+                HWND(hwnd as *mut _),
+                Some(HWND(depois as *mut _)),
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+            );
+        }
+    });
 }
 
 #[cfg(not(windows))]
@@ -1353,21 +1377,25 @@ mod win {
     /// Esconde a janela (vai para a bandeja).
     pub fn esconder(hwnd: isize) {
         use windows::Win32::UI::WindowsAndMessaging::{SW_HIDE, ShowWindow};
-        // SAFETY: a janela é a principal do programa, viva enquanto a interface roda
-        unsafe {
-            let _ = ShowWindow(HWND(hwnd as *mut _), SW_HIDE);
-        }
+        super::na_janela(move || {
+            // SAFETY: a janela é a principal do programa, viva enquanto a interface roda
+            unsafe {
+                let _ = ShowWindow(HWND(hwnd as *mut _), SW_HIDE);
+            }
+        });
     }
 
     /// Mostra e traz para a frente (restaura se minimizada).
     pub fn mostrar(hwnd: isize) {
         use windows::Win32::UI::WindowsAndMessaging::{IsIconic, SW_RESTORE, SW_SHOW, ShowWindow};
-        // SAFETY: idem
-        unsafe {
-            let h = HWND(hwnd as *mut _);
-            let _ = ShowWindow(h, if IsIconic(h).as_bool() { SW_RESTORE } else { SW_SHOW });
-            let _ = SetForegroundWindow(h);
-        }
+        super::na_janela(move || {
+            // SAFETY: idem
+            unsafe {
+                let h = HWND(hwnd as *mut _);
+                let _ = ShowWindow(h, if IsIconic(h).as_bool() { SW_RESTORE } else { SW_SHOW });
+                let _ = SetForegroundWindow(h);
+            }
+        });
     }
 
     pub fn visivel(hwnd: isize) -> bool {
@@ -1408,7 +1436,7 @@ mod win {
         _dados: usize,
     ) -> LRESULT {
         use windows::Win32::UI::Shell::DefSubclassProc;
-        use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, SW_HIDE, ShowWindow, WM_COMMAND, WM_SIZE};
+        use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, WM_COMMAND, WM_SIZE};
         if msg != 0 && msg == MSG_BOTAO_CRIADO.load(std::sync::atomic::Ordering::Relaxed) {
             miniatura::criar_botoes(hwnd);
         }
@@ -1424,10 +1452,7 @@ mod win {
             && MINIMIZAR_PARA_BANDEJA.load(std::sync::atomic::Ordering::Relaxed)
         {
             // minimizou: some da barra de tarefas e fica só o ícone
-            // SAFETY: a mesma janela que recebeu a mensagem
-            unsafe {
-                let _ = ShowWindow(hwnd, SW_HIDE);
-            }
+            esconder(hwnd.0 as isize);
         }
         // SAFETY: o resto segue o caminho normal da janela
         unsafe { DefSubclassProc(hwnd, msg, wp, lp) }
@@ -1581,6 +1606,60 @@ mod win {
 #[cfg(windows)]
 pub use win::{em_frente, esconder, impedir_suspensao, minimizar_para_bandeja, mostrar, vigiar_janela, visivel};
 
+/// Outro programa do Soulseek aberto neste computador (o nome dele): disputa a conta e a porta.
+pub fn outro_soulseek() -> Option<&'static str> {
+    programas_abertos().iter().find_map(|n| nome_soulseek(n))
+}
+
+/// O nome para mostrar de um executável conhecido da rede Soulseek.
+fn nome_soulseek(exe: &str) -> Option<&'static str> {
+    match exe.to_lowercase().trim_end_matches(".exe") {
+        "soulseekqt" | "soulseek" | "slsk" => Some("Soulseek"),
+        "nicotine" | "nicotine+" => Some("Nicotine+"),
+        "slskd" => Some("slskd"),
+        _ => None,
+    }
+}
+
+/// Os executáveis rodando agora.
+#[cfg(windows)]
+fn programas_abertos() -> Vec<String> {
+    use windows::Win32::Foundation::CloseHandle;
+    use windows::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
+    };
+    let mut v = Vec::new();
+    // SAFETY: uma foto só de leitura dos processos; o tamanho da estrutura vai preenchido
+    unsafe {
+        let Ok(foto) = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) else {
+            return v;
+        };
+        let mut e = PROCESSENTRY32W {
+            dwSize: size_of::<PROCESSENTRY32W>() as u32,
+            ..Default::default()
+        };
+        let mut ok = Process32FirstW(foto, &mut e).is_ok();
+        while ok {
+            let n = e.szExeFile.iter().position(|c| *c == 0).unwrap_or(e.szExeFile.len());
+            v.push(String::from_utf16_lossy(&e.szExeFile[..n]));
+            ok = Process32NextW(foto, &mut e).is_ok();
+        }
+        let _ = CloseHandle(foto);
+    }
+    v
+}
+
+#[cfg(not(windows))]
+fn programas_abertos() -> Vec<String> {
+    // Linux: /proc; nos outros, não sabe
+    std::fs::read_dir("/proc")
+        .into_iter()
+        .flatten()
+        .filter_map(|e| std::fs::read_to_string(e.ok()?.path().join("comm")).ok())
+        .map(|s| s.trim().to_owned())
+        .collect()
+}
+
 /// Botão do meio da miniatura da barra de tarefas: tocar ou pausar.
 #[cfg(windows)]
 pub fn miniatura_tocando(sim: bool) {
@@ -1660,6 +1739,15 @@ pub fn esperar_processo(_: u32, _: u32) {}
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn conhece_os_programas_do_soulseek() {
+        assert_eq!(nome_soulseek("SoulseekQt.exe"), Some("Soulseek"));
+        assert_eq!(nome_soulseek("Nicotine+.exe"), Some("Nicotine+"));
+        assert_eq!(nome_soulseek("audiophile.exe"), None);
+        #[cfg(windows)]
+        assert!(!programas_abertos().is_empty());
+    }
 
     #[test]
     fn xml_da_notificacao_escapa_tudo() {

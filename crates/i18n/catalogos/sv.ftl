@@ -4845,6 +4845,10 @@ t-54b7717e = roten
 # tr: {a0} (kopia)
 t-6d56d814 = { $a0 } (kopia)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} tillbaka i spellistorna
+t-fb2d74d6 = { $a0 } tillbaka i spellistorna
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} i ”{nome}”{extra}
 t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } valda
 # tr: 1 stjärna (klicka igen för att ta bort)
 t-95c071d1 = 1 stjärna (klicka igen för att ta bort)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 hittades inte · åtgärda
+t-f0c896dd = 1 hittades inte · åtgärda
+
 # pt: 4 faixas
 # tr: 4 låtar
 t-303330a5 = 4 låtar
@@ -8176,6 +8184,10 @@ t-de603032 = Välj en spellista till vänster.
 # pt: Esta playlist está vazia
 # tr: Den här spellistan är tom
 t-53f578eb = Den här spellistan är tom
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Dessa filer har lämnat samlingen, men det finns en annan kopia med samma titel. Markera de som tar deras plats; inga filer ändras.
+t-591b6ace = Dessa filer har lämnat samlingen, men det finns en annan kopia med samma titel. Markera de som tar deras plats; inga filer ändras.
 
 # pt: Exportar {a0}
 # tr: Exportera {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = Blanda till en annan ordning
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Ta bort de från den här spellistan…
+t-87f217d0 = Ta bort de från den här spellistan…
+
 # pt: Tirar da playlist
 # tr: Ta bort från spellistan
 t-cbb57864 = Ta bort från spellistan
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Alla
 # tr: Alla låtar
 t-52df57c8 = Alla låtar
 
+# pt: Trazer de volta às playlists
+# tr: Ta tillbaka till spellistorna
+t-525ba92f = Ta tillbaka till spellistorna
+
+# pt: Trocar {n}
+# tr: Byt ut {n}
+t-a5a12f8a = Byt ut { $n }
+
 # pt: TÍTULO
 # tr: TITEL
 t-99446055 = TITEL
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = fallande
 # tr: och
 t-e00c22e0 = och
 
+# pt: mais de uma versão: confira
+# tr: fler än en version: kontrollera
+t-589d17f4 = fler än en version: kontrollera
+
 # pt: não
 # tr: nej
 t-7c7572e0 = nej
@@ -8401,9 +8429,9 @@ t-0a9113d2 = någon
 # tr: utan {campo}
 t-0384a310 = utan { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} inte {a1} · ta bort
-t-a290fee2 = { $a0 } inte { $a1 } · ta bort
+# pt: {a0} não encontradas · resolver
+# tr: {a0} hittades inte · åtgärda
+t-d1524312 = { $a0 } hittades inte · åtgärda
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} i samlingen. {a2} inte: spellistan skapades utan dem.
@@ -8609,6 +8637,14 @@ t-2068386b = Sökningen går ut till hela nätverket; svaren kommer in efter han
 # tr: Nätverket för musikutbyte, inne i spelaren.
 t-9ceae5df = Nätverket för musikutbyte, inne i spelaren.
 
+# pt: A rede do Soulseek
+# tr: Soulseek-nätverket
+t-5e60bcba = Soulseek-nätverket
+
+# pt: A rede respondeu.
+# tr: Nätverket svarade.
+t-3121cebd = Nätverket svarade.
+
 # pt: A senha fica neste computador
 # tr: Lösenordet stannar på den här datorn
 t-87c6d10b = Lösenordet stannar på den här datorn
@@ -8616,6 +8652,10 @@ t-87c6d10b = Lösenordet stannar på den här datorn
 # pt: ARQUIVO
 # tr: FIL
 t-834a3c0c = FIL
+
+# pt: Aberta no roteador ({m}).
+# tr: Öppen i routern ({m}).
+t-7653d5f5 = Öppen i routern ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Öppnar mapparna
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Lägg till som vän
 # pt: Ainda não buscado nesta sessão
 # tr: Inte sökt ännu under den här sessionen
 t-e9c6cc42 = Inte sökt ännu under den här sessionen
+
+# pt: Ainda não foi feita.
+# tr: Inte gjord än.
+t-4bbe34f6 = Inte gjord än.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Fortfarande inget svar från routern.
+t-0f750845 = Fortfarande inget svar från routern.
 
 # pt: Amigos furam a fila
 # tr: Vänner går före i kön
@@ -8684,6 +8732,10 @@ t-3c00a53c = Bannad
 # pt: Banir: não baixa mais de você
 # tr: Banna: de kan inte längre hämta från dig
 t-8e84e8a1 = Banna: de kan inte längre hämta från dig
+
+# pt: Busca de teste
+# tr: Testsökning
+t-0af14607 = Testsökning
 
 # pt: Buscar agora
 # tr: Sök nu
@@ -8761,6 +8813,10 @@ t-445fcb5e = Anslut till Soulseek för att se användare
 # tr: Kontrollerar spektrumet…
 t-a20b526e = Kontrollerar spektrumet…
 
+# pt: Conferir a rede
+# tr: Kontrollera nätverket
+t-1eb5bf12 = Kontrollera nätverket
+
 # pt: Confiáveis
 # tr: Betrodda
 t-a2372d8b = Betrodda
@@ -8769,9 +8825,21 @@ t-a2372d8b = Betrodda
 # tr: Konto
 t-011c7b44 = Konto
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Kontot används någon annanstans: stäng {programa}
+t-07cbfa4d = Kontot används någon annanstans: stäng { $programa }
+
 # pt: Conversar em particular
 # tr: Chatta privat
 t-641ce4a3 = Chatta privat
+
+# pt: Criar conta
+# tr: Skapa konto
+t-72546ccf = Skapa konto
+
+# pt: Criar conta no Soulseek
+# tr: Skapa ett Soulseek-konto
+t-6159a515 = Skapa ett Soulseek-konto
 
 # pt: Deixar de ignorar
 # tr: Sluta ignorera
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filter
 # tr: Filter · {n_av}
 t-258248e1 = Filter · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Brandvägg eller antivirus
+t-acd60431 = Brandvägg eller antivirus
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Sparad {a0} · inte sökt ännu under den här sessionen
 t-47af71ad = Sparad { $a0 } · inte sökt ännu under den här sessionen
@@ -8880,6 +8952,10 @@ t-a3c77409 = Ignorera: deras meddelanden och sökningar försvinner
 # pt: Já baixado
 # tr: Redan hämtad
 t-7231e56f = Redan hämtad
+
+# pt: Já tenho conta
+# tr: Jag har redan ett konto
+t-bbc5aec0 = Jag har redan ett konto
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Läser de delade mapparna…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Ingen hämtar från dig just nu
 # tr: Ingen svarade
 t-2c3099a2 = Ingen svarade
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Nytt namn? Soulseek skapar kontot vid första inloggningen. Använd ett lösenord bara för detta: det sparas på den här datorn.
-t-45cf6b5e = Nytt namn? Soulseek skapar kontot vid första inloggningen. Använd ett lösenord bara för detta: det sparas på den här datorn.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Ingen svarade inom 30 sekunder på ett vanligt ord.
+t-3d6a9557 = Ingen svarade inom 30 sekunder på ett vanligt ord.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: I en separat fil, utanför inställningarna och loggarna.
@@ -8968,6 +9044,22 @@ t-4a07c634 = I en separat fil, utanför inställningarna och loggarna.
 # pt: Não deu para ver os arquivos
 # tr: Det gick inte att se filerna
 t-edf33b7b = Det gick inte att se filerna
+
+# pt: Não tenho conta
+# tr: Jag har inget konto
+t-e809f7a5 = Jag har inget konto
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Namnet är offentligt: alla i nätverket ser det. Lösenordet går inte att återställa: spara det och återanvänd inte ett från en annan webbplats. Ingen e-post eller registrering behövs.
+t-9c92699b = Namnet är offentligt: alla i nätverket ser det. Lösenordet går inte att återställa: spara det och återanvänd inte ett från en annan webbplats. Ingen e-post eller registrering behövs.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Routern öppnade inte porten: bara de som har sin egen port öppen kan svara dig. Slå på UPnP i routern för att få fler resultat.
+t-609ace01 = Routern öppnade inte porten: bara de som har sin egen port öppen kan svara dig. Slå på UPnP i routern för att få fler resultat.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} är öppen på den här datorn och kan tävla om kontot och porten. Stäng den.
+t-33c03fb3 = { $programa } är öppen på den här datorn och kan tävla om kontot och porten. Stäng den.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Dess filer visas här.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Resultaten finns kvar här; lätta på filtret eller stäng av chip
 # pt: Outra pasta para todos verem
 # tr: En mapp till som alla kan se
 t-04583827 = En mapp till som alla kan se
+
+# pt: Outro programa
+# tr: Annat program
+t-19a3e61f = Annat program
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Andra hittar dina filer när de söker
@@ -9024,6 +9120,10 @@ t-d89ef59b = Ber om profilen…
 # pt: Pedir lista e perfil de novo
 # tr: Be om lista och profil igen
 t-2fc6573c = Be om lista och profil igen
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Frågar nätverket: det kan ta upp till 30 sekunder.
+t-ec4aa2f1 = Frågar nätverket: det kan ta upp till 30 sekunder.
 
 # pt: Perguntando à rede…
 # tr: Frågar nätverket…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Svara på sökningar
 # pt: Retomar
 # tr: Återuppta
 t-872e8f6f = Återuppta
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Om den frågade efter Audiophile, tillåt det. En VPN kan också blockera svaren.
+t-67efceea = Om den frågade efter Audiophile, tillåt det. En VPN kan också blockera svaren.
 
 # pt: Sem descrição.
 # tr: Ingen beskrivning.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Prova ett annat filnamn eller en annan användare.
 # tr: Testa
 t-282d443a = Testa
 
+# pt: Testar a busca
+# tr: Testa sökningen
+t-c5070567 = Testa sökningen
+
+# pt: Testar a porta
+# tr: Testa porten
+t-89342fb3 = Testa porten
+
 # pt: Tirar da lista
 # tr: Ta bort från listan
 t-fef79ebd = Ta bort från listan
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = En mapp per användare
 # pt: Usar em toda busca
 # tr: Använd i varje sökning
 t-88d7f350 = Använd i varje sökning
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Använd namnet och lösenordet för ditt Soulseek-konto. Kontrollera namnet: finns det inte, skapar Soulseek ett nytt konto med det.
+t-baad6515 = Använd namnet och lösenordet för ditt Soulseek-konto. Kontrollera namnet: finns det inte, skapar Soulseek ett nytt konto med det.
 
 # pt: Usuário
 # tr: Användare
@@ -9224,6 +9340,10 @@ t-ddd11c0d = kö { $fila } · { $a0 }
 # pt: frase exata
 # tr: exakt fras
 t-116ed90f = exakt fras
+
+# pt: o que pode deixar as buscas vazias
+# tr: vad som kan göra att sökningarna blir tomma
+t-10591d75 = vad som kan göra att sökningarna blir tomma
 
 # pt: o roteador não abriu: {e}
 # tr: routern öppnade den inte: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Något i spektrumet ser inte förlustfritt ut
 # tr: Artist, album, låt…  (-ord utesluter, *del matchar slutet)
 t-05c8406e = Artist, album, låt…  (-ord utesluter, *del matchar slutet)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek-portarna är upptagna och {programa} är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
+t-508a9411 = Soulseek-portarna är upptagna och { $programa } är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = Hämtar { $nome } från { $u }
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Sökning testad: Soulseek-nätverket svarar ✓
+t-310730a4 = Sökning testad: Soulseek-nätverket svarar ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Nya sökningar startar utan filter
@@ -11005,9 +11133,13 @@ t-7d257bfc = Verkligen förlustfri
 # tr: Ingen ledig port: {erro}
 t-7858b89a = Ingen ledig port: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Ditt Soulseek-konto loggade in på ett annat ställe; den här sessionen avslutades.
-t-321aa523 = Ditt Soulseek-konto loggade in på ett annat ställe; den här sessionen avslutades.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Ditt Soulseek-konto loggade in någon annanstans, och {programa} är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
+t-f22f5f71 = Ditt Soulseek-konto loggade in någon annanstans, och { $programa } är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
+t-370c5caf = Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Ditt konto loggade in på ett annat ställe

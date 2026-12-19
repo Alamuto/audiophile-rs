@@ -4845,6 +4845,10 @@ t-54b7717e = rehê
 # tr: {a0} (kopî)
 t-6d56d814 = { $a0 } (kopî)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} vegeriyan lîsteyên lêdanê
+t-fb2d74d6 = { $a0 } vegeriyan lîsteyên lêdanê
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} di “{nome}” de{extra}
 t-b93d84fa = { $a0 } di “{ $nome }” de{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } hilbijartî
 # tr: 1 stêr (carekî din bitikîne da ku jê bibe)
 t-95c071d1 = 1 stêr (carekî din bitikîne da ku jê bibe)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 nehat dîtin · çareser bike
+t-f0c896dd = 1 nehat dîtin · çareser bike
+
 # pt: 4 faixas
 # tr: 4 stran
 t-303330a5 = 4 stran
@@ -8176,6 +8184,10 @@ t-de603032 = Lîsteyekê li çepê hilbijêre.
 # pt: Esta playlist está vazia
 # tr: Ev lîste vala ye
 t-53f578eb = Ev lîste vala ye
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Ev pel ji berhevokê derketin, lê kopiyeke din bi heman sernavê heye. Yên ku dê cihê wan bigirin nîşan bikin; ti pel naguhere.
+t-591b6ace = Ev pel ji berhevokê derketin, lê kopiyeke din bi heman sernavê heye. Yên ku dê cihê wan bigirin nîşan bikin; ti pel naguhere.
 
 # pt: Exportar {a0}
 # tr: {a0} derxe
@@ -8321,6 +8333,10 @@ t-2a389da7 = Rêzek din tevlihev bike
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Ji vê lîsteyê bibe…
+t-87f217d0 = Ji vê lîsteyê bibe…
+
 # pt: Tirar da playlist
 # tr: Ji lîsteyê derxe
 t-cbb57864 = Ji lîsteyê derxe
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Hemû
 # tr: Hemû stran
 t-52df57c8 = Hemû stran
 
+# pt: Trazer de volta às playlists
+# tr: Vegerîne lîsteyên lêdanê
+t-525ba92f = Vegerîne lîsteyên lêdanê
+
+# pt: Trocar {n}
+# tr: {n} bi cih bike
+t-a5a12f8a = { $n } bi cih bike
+
 # pt: TÍTULO
 # tr: SERNAV
 t-99446055 = SERNAV
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = kêmbûn
 # tr: û
 t-e00c22e0 = û
 
+# pt: mais de uma versão: confira
+# tr: ji yek guhertoyê zêdetir: kontrol bike
+t-589d17f4 = ji yek guhertoyê zêdetir: kontrol bike
+
 # pt: não
 # tr: na
 t-7c7572e0 = na
@@ -8401,9 +8429,9 @@ t-0a9113d2 = yek ji wan
 # tr: bê {campo}
 t-0384a310 = bê { $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} na {a1} · derxe
-t-a290fee2 = { $a0 } na { $a1 } · derxe
+# pt: {a0} não encontradas · resolver
+# tr: {a0} nehatin dîtin · çareser bike
+t-d1524312 = { $a0 } nehatin dîtin · çareser bike
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} di berhevokê de ne. {a2} nehatin: lîste bê wan hat çêkirin.
@@ -8609,6 +8637,14 @@ t-2068386b = Lêgerîn ber bi tevahiya torê diçe; bersiv hêdî hêdî tên, h
 # tr: Torra danûstandina muzîkê, di nav player de.
 t-9ceae5df = Torra danûstandina muzîkê, di nav player de.
 
+# pt: A rede do Soulseek
+# tr: Torê Soulseek
+t-5e60bcba = Torê Soulseek
+
+# pt: A rede respondeu.
+# tr: Tor bersiv da.
+t-3121cebd = Tor bersiv da.
+
 # pt: A senha fica neste computador
 # tr: Şîfre li vê komputerê dimîne
 t-87c6d10b = Şîfre li vê komputerê dimîne
@@ -8616,6 +8652,10 @@ t-87c6d10b = Şîfre li vê komputerê dimîne
 # pt: ARQUIVO
 # tr: PEL
 t-834a3c0c = PEL
+
+# pt: Aberta no roteador ({m}).
+# tr: Li rûterê vekirî ye ({m}).
+t-7653d5f5 = Li rûterê vekirî ye ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Peldank vedibin
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Li hevalan zêde bike
 # pt: Ainda não buscado nesta sessão
 # tr: Hê di vê danişînê de nehatiye lêgerîn
 t-e9c6cc42 = Hê di vê danişînê de nehatiye lêgerîn
+
+# pt: Ainda não foi feita.
+# tr: Hîn nehatiye kirin.
+t-4bbe34f6 = Hîn nehatiye kirin.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Ji rûterê hîn bersiv nehatiye.
+t-0f750845 = Ji rûterê hîn bersiv nehatiye.
 
 # pt: Amigos furam a fila
 # tr: Heval rêzê dibiborin
@@ -8684,6 +8732,10 @@ t-3c00a53c = Qedexe kirî
 # pt: Banir: não baixa mais de você
 # tr: Qedexe bike: êdî ji te dakêşe nake
 t-8e84e8a1 = Qedexe bike: êdî ji te dakêşe nake
+
+# pt: Busca de teste
+# tr: Lêgerîna ceribandinê
+t-0af14607 = Lêgerîna ceribandinê
 
 # pt: Buscar agora
 # tr: Niha bigere
@@ -8761,6 +8813,10 @@ t-445fcb5e = Ji bo bikarhêneran bibînî, bi Soulseek ve girêde
 # tr: Spektrum tê kontrolkirin…
 t-a20b526e = Spektrum tê kontrolkirin…
 
+# pt: Conferir a rede
+# tr: Tor kontrol bike
+t-1eb5bf12 = Tor kontrol bike
+
 # pt: Confiáveis
 # tr: Pêbawer
 t-a2372d8b = Pêbawer
@@ -8769,9 +8825,21 @@ t-a2372d8b = Pêbawer
 # tr: Hesab
 t-011c7b44 = Hesab
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Hesab li cihekî din e: {programa} bigire
+t-07cbfa4d = Hesab li cihekî din e: { $programa } bigire
+
 # pt: Conversar em particular
 # tr: Taybet bi hev re bipeyivin
 t-641ce4a3 = Taybet bi hev re bipeyivin
+
+# pt: Criar conta
+# tr: Hesab çêke
+t-72546ccf = Hesab çêke
+
+# pt: Criar conta no Soulseek
+# tr: Hesabê Soulseek çêke
+t-6159a515 = Hesabê Soulseek çêke
 
 # pt: Deixar de ignorar
 # tr: Nehêle bê hesibandin
@@ -8845,6 +8913,10 @@ t-9b249e18 = Parzûn
 # tr: Parzûn · {n_av}
 t-258248e1 = Parzûn · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Agirgeh an antîvîrûs
+t-acd60431 = Agirgeh an antîvîrûs
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: Tomar kirî {a0} · di vê danişînê de hê nehatiye lêgerîn
 t-47af71ad = Tomar kirî { $a0 } · di vê danişînê de hê nehatiye lêgerîn
@@ -8880,6 +8952,10 @@ t-a3c77409 = Nexwestin: peyam û lêgerînên wî winda dibin
 # pt: Já baixado
 # tr: Berê hatiye dakêşandin
 t-7231e56f = Berê hatiye dakêşandin
+
+# pt: Já tenho conta
+# tr: Hesabê min heye
+t-bbc5aec0 = Hesabê min heye
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Peldankên parvekirî tên xwendin…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Niha kes ji te dakêşe nake
 # tr: Kes bersiv neda
 t-2c3099a2 = Kes bersiv neda
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Navekî nû? Soulseek dema yekem caran têkevî hesabê çêdike. Ji bo vê şîfreyekê bikar bîne: ew li vê komputerê tê tomar kirin.
-t-45cf6b5e = Navekî nû? Soulseek dema yekem caran têkevî hesabê çêdike. Ji bo vê şîfreyekê bikar bîne: ew li vê komputerê tê tomar kirin.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Di 30 çirkeyan de kesek bersiva peyveke gelemperî neda.
+t-3d6a9557 = Di 30 çirkeyan de kesek bersiva peyveke gelemperî neda.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: Di pelekî cuda de, ji mîheng û tomaran dûr.
@@ -8968,6 +9044,22 @@ t-4a07c634 = Di pelekî cuda de, ji mîheng û tomaran dûr.
 # pt: Não deu para ver os arquivos
 # tr: Pel nebûn xuyakirin
 t-edf33b7b = Pel nebûn xuyakirin
+
+# pt: Não tenho conta
+# tr: Hesabê min nîne
+t-e809f7a5 = Hesabê min nîne
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Nav gelemperî ye: hemû kes li torê dibînin. Şîfre nayê vegerandin: wê biparêze û şîfreya malpereke din bi kar neyne. E-name an qeydkirin ne pêwîst e.
+t-9c92699b = Nav gelemperî ye: hemû kes li torê dibînin. Şîfre nayê vegerandin: wê biparêze û şîfreya malpereke din bi kar neyne. E-name an qeydkirin ne pêwîst e.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Rûter port venekir: tenê yên ku porta wan vekirî ye bersiv didin. Ji bo encamên zêdetir, UPnP li rûterê çalak bike.
+t-609ace01 = Rûter port venekir: tenê yên ku porta wan vekirî ye bersiv didin. Ji bo encamên zêdetir, UPnP li rûterê çalak bike.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} li vê komputerê vekirî ye û dibe ku hesab û portê bigire. Wê bigire.
+t-33c03fb3 = { $programa } li vê komputerê vekirî ye û dibe ku hesab û portê bigire. Wê bigire.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Pelên wê li vir xuya dibin.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Encam li vir in; parzûnê sist bike an kartikan bigire.
 # pt: Outra pasta para todos verem
 # tr: Peldankeke din ji bo hemûyan
 t-04583827 = Peldankeke din ji bo hemûyan
+
+# pt: Outro programa
+# tr: Bernameyeke din
+t-19a3e61f = Bernameyeke din
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Yên din pelên te dema digerin dibînin
@@ -9024,6 +9120,10 @@ t-d89ef59b = Profîl tê xwestin…
 # pt: Pedir lista e perfil de novo
 # tr: Lîste û profîl dîsa bixwaze
 t-2fc6573c = Lîste û profîl dîsa bixwaze
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Ji torê dipirsin: dibe ku heta 30 çirkeyan bidome.
+t-ec4aa2f1 = Ji torê dipirsin: dibe ku heta 30 çirkeyan bidome.
 
 # pt: Perguntando à rede…
 # tr: Ji torê tê pirsîn…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Li lêgerînan bersiv bide
 # pt: Retomar
 # tr: Bidomîne
 t-872e8f6f = Bidomîne
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Eger li ser Audiophile pirsî, destûrê bide. VPN jî dibe ku bersivan asteng bike.
+t-67efceea = Eger li ser Audiophile pirsî, destûrê bide. VPN jî dibe ku bersivan asteng bike.
 
 # pt: Sem descrição.
 # tr: Danasîn tune.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Navekî pelê an bikarhênerê din biceribîne.
 # tr: Ceribîne
 t-282d443a = Ceribîne
 
+# pt: Testar a busca
+# tr: Lêgerînê biceribîne
+t-c5070567 = Lêgerînê biceribîne
+
+# pt: Testar a porta
+# tr: Portê biceribîne
+t-89342fb3 = Portê biceribîne
+
 # pt: Tirar da lista
 # tr: Ji lîsteyê derxe
 t-fef79ebd = Ji lîsteyê derxe
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Peldankek ji her bikarhêner re
 # pt: Usar em toda busca
 # tr: Di her lêgerînê de bi kar bîne
 t-88d7f350 = Di her lêgerînê de bi kar bîne
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Navê û şîfreya hesabê xwe ya Soulseek bi kar bîne. Navê kontrol bike: eger tune be, Soulseek bi wê navê hesabeke nû çêdike.
+t-baad6515 = Navê û şîfreya hesabê xwe ya Soulseek bi kar bîne. Navê kontrol bike: eger tune be, Soulseek bi wê navê hesabeke nû çêdike.
 
 # pt: Usuário
 # tr: Bikarhêner
@@ -9224,6 +9340,10 @@ t-ddd11c0d = rêz { $fila } · { $a0 }
 # pt: frase exata
 # tr: ifadeya rast
 t-116ed90f = ifadeya rast
+
+# pt: o que pode deixar as buscas vazias
+# tr: tiştê ku dikare lêgerînan vala bihêle
+t-10591d75 = tiştê ku dikare lêgerînan vala bihêle
 
 # pt: o roteador não abriu: {e}
 # tr: router venekir: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Tiştek di spektrumê de bê windakirin xuya nake
 # tr: Hunermend, albûm, stran…  (-peyv jê dibe, *parçe dawiyê li hev dike)
 t-05c8406e = Hunermend, albûm, stran…  (-peyv jê dibe, *parçe dawiyê li hev dike)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Portên Soulseek dagirtî ne, û {programa} vekirî ye. Wê bigire û dîsa girêbide, an rêjeya portan di mîhengan de biguhere.
+t-508a9411 = Portên Soulseek dagirtî ne, û { $programa } vekirî ye. Wê bigire û dîsa girêbide, an rêjeya portan di mîhengan de biguhere.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = { $nome } ji { $u } tê dakêşandin
 # pt: Bitrate
 # tr: Bitrate
 t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Lêgerîn hat ceribandin: torê Soulseek bersiv dide ✓
+t-310730a4 = Lêgerîn hat ceribandin: torê Soulseek bersiv dide ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Lêgerînên nû bê parzûn dest pê dikin
@@ -11005,9 +11133,13 @@ t-7d257bfc = Bi rastî bê windakirin
 # tr: Deriyek vala tune: {erro}
 t-7858b89a = Deriyek vala tune: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Hesabê te yê Soulseek li cihekî din ket; ev danişîn qediya.
-t-321aa523 = Hesabê te yê Soulseek li cihekî din ket; ev danişîn qediya.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Hesabê we yê Soulseek li cihekî din ketiye, û {programa} li vê komputerê vekirî ye. Wê bigire û dîsa girêbide: her hesab di heman demê de tenê li yek cihê dixebite.
+t-f22f5f71 = Hesabê we yê Soulseek li cihekî din ketiye, û { $programa } li vê komputerê vekirî ye. Wê bigire û dîsa girêbide: her hesab di heman demê de tenê li yek cihê dixebite.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Hesabê we yê Soulseek ket bernameyeke an komputerek din, û ev danişîn qediya: her hesab di heman demê de tenê li yek cihê dixebite.
+t-370c5caf = Hesabê we yê Soulseek ket bernameyeke an komputerek din, û ev danişîn qediya: her hesab di heman demê de tenê li yek cihê dixebite.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Hesabê te li cihekî din ket

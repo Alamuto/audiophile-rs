@@ -299,6 +299,34 @@ async fn fila_do_aparelho_sai_quando_o_canal_volta() {
     c.fim().await;
 }
 
+/// O PC some por várias tentativas (o ponto do aparelho é refeito no meio) e volta: conecta sozinho, com a
+/// mesma identidade.
+#[tokio::test]
+async fn ponto_refeito_depois_de_falhas_continua_o_mesmo_aparelho() {
+    let c = cena("refeito").await;
+    c.pareado("celular").await.fechar().await;
+    // de novo, com um endereço em que o PC não atende
+    let certo = c.pc.endereco();
+    let chave = sync::ponto::chave(&c.dir.join("celular.chave")).unwrap();
+    let errado = sync::EndpointAddr::new(certo.id).with_ip_addr("127.0.0.1:9".parse().unwrap());
+    let ap = Cliente::abrir(chave, Rede::Local, errado, None)
+        .await
+        .unwrap()
+        .com_espera(std::time::Duration::from_millis(400));
+    let id = ap.id();
+    for _ in 0..4 {
+        assert_eq!(codigo(ap.chamar(Operacao::Eu).await), codigos::INDISPONIVEL);
+    }
+    assert!(ap.pontos_refeitos() >= 1);
+    ap.usar_enderecos(&[*certo.ip_addrs().find(|a| a.ip().is_loopback() && a.is_ipv4()).unwrap()])
+        .await;
+    let v = ap.chamar(Operacao::Eu).await.unwrap();
+    assert_eq!(v["estado"], "permitido");
+    assert_eq!(ap.id(), id);
+    ap.fechar().await;
+    c.fim().await;
+}
+
 #[tokio::test]
 async fn fila_guarda_quando_o_pc_nao_responde() {
     let dir = std::env::temp_dir().join(format!("canal-semrede-{}", std::process::id()));

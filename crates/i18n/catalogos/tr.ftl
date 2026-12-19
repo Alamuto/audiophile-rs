@@ -4845,6 +4845,10 @@ t-54b7717e = kök
 # tr: {a0} (kopya)
 t-6d56d814 = { $a0 } (kopya)
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} playlist'lere geri döndü
+t-fb2d74d6 = { $a0 } playlist'lere geri döndü
+
 # pt: {a0} em “{nome}”{extra}
 # tr: “{nome}” içinde {a0}{extra}
 t-b93d84fa = “{ $nome }” içinde { $a0 }{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = { $a0 } seçildi
 # tr: 1 yıldız (kaldırmak için yeniden tıklayın)
 t-95c071d1 = 1 yıldız (kaldırmak için yeniden tıklayın)
 
+# pt: 1 não encontrada · resolver
+# tr: 1 bulunamadı · düzelt
+t-f0c896dd = 1 bulunamadı · düzelt
+
 # pt: 4 faixas
 # tr: 4 parça
 t-303330a5 = 4 parça
@@ -8176,6 +8184,10 @@ t-de603032 = Soldan bir çalma listesi seçin.
 # pt: Esta playlist está vazia
 # tr: Bu çalma listesi boş
 t-53f578eb = Bu çalma listesi boş
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: Bu dosyalar koleksiyondan çıktı, ama aynı başlıklı başka bir kopyası var. Yerine geçecekleri işaretleyin; hiçbir dosya değişmez.
+t-591b6ace = Bu dosyalar koleksiyondan çıktı, ama aynı başlıklı başka bir kopyası var. Yerine geçecekleri işaretleyin; hiçbir dosya değişmez.
 
 # pt: Exportar {a0}
 # tr: {a0} dışa aktar
@@ -8321,6 +8333,10 @@ t-2a389da7 = Başka bir sıraya karıştır
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: Bu playlist'ten olanları kaldır…
+t-87f217d0 = Bu playlist'ten olanları kaldır…
+
 # pt: Tirar da playlist
 # tr: Çalma listesinden çıkar
 t-cbb57864 = Çalma listesinden çıkar
@@ -8353,6 +8369,14 @@ t-ddc067a0 = Tümü
 # tr: Tüm parçalar
 t-52df57c8 = Tüm parçalar
 
+# pt: Trazer de volta às playlists
+# tr: Playlist'lere geri getir
+t-525ba92f = Playlist'lere geri getir
+
+# pt: Trocar {n}
+# tr: {n} değiştir
+t-a5a12f8a = { $n } değiştir
+
 # pt: TÍTULO
 # tr: BAŞLIK
 t-99446055 = BAŞLIK
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = azalan
 # tr: ve
 t-e00c22e0 = ve
 
+# pt: mais de uma versão: confira
+# tr: birden fazla sürüm: kontrol edin
+t-589d17f4 = birden fazla sürüm: kontrol edin
+
 # pt: não
 # tr: hayır
 t-7c7572e0 = hayır
@@ -8401,9 +8429,9 @@ t-0a9113d2 = herhangi biri
 # tr: {campo} yok
 t-0384a310 = { $campo } yok
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} {a1} değil · çıkar
-t-a290fee2 = { $a0 } { $a1 } değil · çıkar
+# pt: {a0} não encontradas · resolver
+# tr: {a0} bulunamadı · düzelt
+t-d1524312 = { $a0 } bulunamadı · düzelt
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} koleksiyonda. {a2} yok: çalma listesi onlar olmadan oluşturuldu.
@@ -8609,6 +8637,14 @@ t-2068386b = Arama tüm ağa gider; yanıtlar bir dakikaya kadar yavaş yavaş g
 # tr: Müzik paylaşım ağı, oynatıcının içinde.
 t-9ceae5df = Müzik paylaşım ağı, oynatıcının içinde.
 
+# pt: A rede do Soulseek
+# tr: Soulseek ağı
+t-5e60bcba = Soulseek ağı
+
+# pt: A rede respondeu.
+# tr: Ağ yanıt verdi.
+t-3121cebd = Ağ yanıt verdi.
+
 # pt: A senha fica neste computador
 # tr: Parola bu bilgisayarda kalır
 t-87c6d10b = Parola bu bilgisayarda kalır
@@ -8616,6 +8652,10 @@ t-87c6d10b = Parola bu bilgisayarda kalır
 # pt: ARQUIVO
 # tr: DOSYA
 t-834a3c0c = DOSYA
+
+# pt: Aberta no roteador ({m}).
+# tr: Router'da açık ({m}).
+t-7653d5f5 = Router'da açık ({ $m }).
 
 # pt: Abrindo as pastas
 # tr: Klasörler açılıyor
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = Arkadaşlara ekle
 # pt: Ainda não buscado nesta sessão
 # tr: Bu oturumda henüz aranmadı
 t-e9c6cc42 = Bu oturumda henüz aranmadı
+
+# pt: Ainda não foi feita.
+# tr: Henüz yapılmadı.
+t-4bbe34f6 = Henüz yapılmadı.
+
+# pt: Ainda sem resposta do roteador.
+# tr: Router'dan hâlâ yanıt yok.
+t-0f750845 = Router'dan hâlâ yanıt yok.
 
 # pt: Amigos furam a fila
 # tr: Arkadaşlar sıranın önüne geçer
@@ -8684,6 +8732,10 @@ t-3c00a53c = Engellendi
 # pt: Banir: não baixa mais de você
 # tr: Engelle: artık sizden indiremez
 t-8e84e8a1 = Engelle: artık sizden indiremez
+
+# pt: Busca de teste
+# tr: Deneme araması
+t-0af14607 = Deneme araması
 
 # pt: Buscar agora
 # tr: Şimdi ara
@@ -8761,6 +8813,10 @@ t-445fcb5e = Kullanıcıları görmek için Soulseek'e bağlanın
 # tr: Spektrum kontrol ediliyor…
 t-a20b526e = Spektrum kontrol ediliyor…
 
+# pt: Conferir a rede
+# tr: Ağı kontrol et
+t-1eb5bf12 = Ağı kontrol et
+
 # pt: Confiáveis
 # tr: Güvenilenler
 t-a2372d8b = Güvenilenler
@@ -8769,9 +8825,21 @@ t-a2372d8b = Güvenilenler
 # tr: Hesap
 t-011c7b44 = Hesap
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: Hesap başka yerde: {programa} uygulamasını kapatın
+t-07cbfa4d = Hesap başka yerde: { $programa } uygulamasını kapatın
+
 # pt: Conversar em particular
 # tr: Özel sohbet et
 t-641ce4a3 = Özel sohbet et
+
+# pt: Criar conta
+# tr: Hesap oluştur
+t-72546ccf = Hesap oluştur
+
+# pt: Criar conta no Soulseek
+# tr: Soulseek hesabı oluştur
+t-6159a515 = Soulseek hesabı oluştur
 
 # pt: Deixar de ignorar
 # tr: Yok saymayı bırak
@@ -8845,6 +8913,10 @@ t-9b249e18 = Filtreler
 # tr: Filtreler · {n_av}
 t-258248e1 = Filtreler · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: Güvenlik duvarı veya antivirüs
+t-acd60431 = Güvenlik duvarı veya antivirüs
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: {a0} kaydedildi · bu oturumda henüz aranmadı
 t-47af71ad = { $a0 } kaydedildi · bu oturumda henüz aranmadı
@@ -8880,6 +8952,10 @@ t-a3c77409 = Yok say: mesajları ve aramaları kaybolur
 # pt: Já baixado
 # tr: Zaten indirildi
 t-7231e56f = Zaten indirildi
+
+# pt: Já tenho conta
+# tr: Zaten hesabım var
+t-bbc5aec0 = Zaten hesabım var
 
 # pt: Lendo as pastas compartilhadas…
 # tr: Paylaşılan klasörler okunuyor…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = Şu an sizden indiren yok
 # tr: Kimse yanıt vermedi
 t-2c3099a2 = Kimse yanıt vermedi
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: Yeni ad mı? Soulseek hesabı ilk girişte oluşturur. Yalnızca bunun için bir parola kullanın: bu bilgisayarda saklanır.
-t-45cf6b5e = Yeni ad mı? Soulseek hesabı ilk girişte oluşturur. Yalnızca bunun için bir parola kullanın: bu bilgisayarda saklanır.
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: Yaygın bir kelimeye 30 saniye içinde kimse yanıt vermedi.
+t-3d6a9557 = Yaygın bir kelimeye 30 saniye içinde kimse yanıt vermedi.
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: Ayarların ve günlüklerin dışında, ayrı bir dosyada.
@@ -8968,6 +9044,22 @@ t-4a07c634 = Ayarların ve günlüklerin dışında, ayrı bir dosyada.
 # pt: Não deu para ver os arquivos
 # tr: Dosyalar görüntülenemedi
 t-edf33b7b = Dosyalar görüntülenemedi
+
+# pt: Não tenho conta
+# tr: Hesabım yok
+t-e809f7a5 = Hesabım yok
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: Ad herkese açıktır: ağdaki herkes görür. Parola kurtarılamaz: saklayın ve başka bir sitedeki parolanızı kullanmayın. E-posta veya kayıt gerekmez.
+t-9c92699b = Ad herkese açıktır: ağdaki herkes görür. Parola kurtarılamaz: saklayın ve başka bir sitedeki parolanızı kullanmayın. E-posta veya kayıt gerekmez.
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: Router bağlantı noktasını açmadı: yalnızca kendi bağlantı noktası açık olanlar yanıt verir. Daha fazla sonuç için router'da UPnP'yi açın.
+t-609ace01 = Router bağlantı noktasını açmadı: yalnızca kendi bağlantı noktası açık olanlar yanıt verir. Daha fazla sonuç için router'da UPnP'yi açın.
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} bu bilgisayarda açık; hesap ve bağlantı noktası için çakışabilir. Kapatın.
+t-33c03fb3 = { $programa } bu bilgisayarda açık; hesap ve bağlantı noktası için çakışabilir. Kapatın.
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: Dosyaları burada görünür.
@@ -8988,6 +9080,10 @@ t-c5db5b8b = Sonuçlar hâlâ burada; filtreyi gevşetin veya sekmeleri kapatın
 # pt: Outra pasta para todos verem
 # tr: Herkesin görebileceği başka bir klasör
 t-04583827 = Herkesin görebileceği başka bir klasör
+
+# pt: Outro programa
+# tr: Başka uygulama
+t-19a3e61f = Başka uygulama
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: Başkaları arama yaptığında dosyalarınızı bulur
@@ -9024,6 +9120,10 @@ t-d89ef59b = Profil isteniyor…
 # pt: Pedir lista e perfil de novo
 # tr: Listeyi ve profili yeniden iste
 t-2fc6573c = Listeyi ve profili yeniden iste
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Ağa soruluyor: 30 saniyeye kadar sürebilir.
+t-ec4aa2f1 = Ağa soruluyor: 30 saniyeye kadar sürebilir.
 
 # pt: Perguntando à rede…
 # tr: Ağa soruluyor…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = Aramalara yanıt ver
 # pt: Retomar
 # tr: Sürdür
 t-872e8f6f = Sürdür
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: Audiophile hakkında sorduysa izin verin. Bir VPN de yanıtları engelleyebilir.
+t-67efceea = Audiophile hakkında sorduysa izin verin. Bir VPN de yanıtları engelleyebilir.
 
 # pt: Sem descrição.
 # tr: Açıklama yok.
@@ -9109,6 +9213,14 @@ t-2c7a0662 = Başka bir dosya adı veya kullanıcı deneyin.
 # tr: Test et
 t-282d443a = Test et
 
+# pt: Testar a busca
+# tr: Aramayı test et
+t-c5070567 = Aramayı test et
+
+# pt: Testar a porta
+# tr: Bağlantı noktasını test et
+t-89342fb3 = Bağlantı noktasını test et
+
 # pt: Tirar da lista
 # tr: Listeden çıkar
 t-fef79ebd = Listeden çıkar
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = Kullanıcı başına bir klasör
 # pt: Usar em toda busca
 # tr: Her aramada kullan
 t-88d7f350 = Her aramada kullan
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: Soulseek hesabınızın adını ve parolasını kullanın. Adı kontrol edin: yoksa Soulseek bu adla yeni bir hesap oluşturur.
+t-baad6515 = Soulseek hesabınızın adını ve parolasını kullanın. Adı kontrol edin: yoksa Soulseek bu adla yeni bir hesap oluşturur.
 
 # pt: Usuário
 # tr: Kullanıcı
@@ -9224,6 +9340,10 @@ t-ddd11c0d = sıra { $fila } · { $a0 }
 # pt: frase exata
 # tr: tam ifade
 t-116ed90f = tam ifade
+
+# pt: o que pode deixar as buscas vazias
+# tr: aramaları boş bırakabilecek şey
+t-10591d75 = aramaları boş bırakabilecek şey
 
 # pt: o roteador não abriu: {e}
 # tr: yönlendirici açmadı: {e}
@@ -10721,6 +10841,10 @@ t-b67df90a = Spektrumda bir şey kayıpsız görünmüyor
 # tr: Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
 t-05c8406e = Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek bağlantı noktaları dolu ve {programa} açık. Kapatıp yeniden bağlanın ya da ayarlardan bağlantı noktası aralığını değiştirin.
+t-508a9411 = Soulseek bağlantı noktaları dolu ve { $programa } açık. Kapatıp yeniden bağlanın ya da ayarlardan bağlantı noktası aralığını değiştirin.
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = { $u } kullanıcısından { $nome } indiriliyor
 # pt: Bitrate
 # tr: Bit hızı
 t-478b4312 = Bit hızı
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Arama test edildi: Soulseek ağı yanıt veriyor ✓
+t-310730a4 = Arama test edildi: Soulseek ağı yanıt veriyor ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: Yeni aramalar filtresiz başlar
@@ -11005,9 +11133,13 @@ t-7d257bfc = Gerçekten kayıpsız
 # tr: Boş bağlantı noktası yok: {erro}
 t-7858b89a = Boş bağlantı noktası yok: { $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: Soulseek hesabın başka bir yerde oturum açtı; bu oturum kapandı.
-t-321aa523 = Soulseek hesabın başka bir yerde oturum açtı; bu oturum kapandı.
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Soulseek hesabınız başka bir yerde oturum açtı ve {programa} bu bilgisayarda açık. Kapatıp yeniden bağlanın: her hesap aynı anda yalnızca bir programda çalışır.
+t-f22f5f71 = Soulseek hesabınız başka bir yerde oturum açtı ve { $programa } bu bilgisayarda açık. Kapatıp yeniden bağlanın: her hesap aynı anda yalnızca bir programda çalışır.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Soulseek hesabınız başka bir program veya bilgisayarda oturum açtı ve bu oturum sonlandı: her hesap aynı anda yalnızca bir yerde çalışır.
+t-370c5caf = Soulseek hesabınız başka bir program veya bilgisayarda oturum açtı ve bu oturum sonlandı: her hesap aynı anda yalnızca bir yerde çalışır.
 
 # pt: Sua conta entrou em outro lugar
 # tr: Hesabın başka bir yerde oturum açtı

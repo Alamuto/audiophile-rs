@@ -4845,6 +4845,10 @@ t-54b7717e = 根目錄
 # tr: {a0}（副本）
 t-6d56d814 = { $a0 }（副本）
 
+# pt: {a0} de volta nas playlists
+# tr: {a0} 已回到播放清單
+t-fb2d74d6 = { $a0 } 已回到播放清單
+
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} 在「{nome}」{extra}
 t-b93d84fa = { $a0 } 在「{ $nome }」{ $extra }
@@ -8069,6 +8073,10 @@ t-0e1d6d65 = 已選取 { $a0 } 項
 # tr: 1 顆星（再點一次即可取消）
 t-95c071d1 = 1 顆星（再點一次即可取消）
 
+# pt: 1 não encontrada · resolver
+# tr: 1 個未找到 · 解決
+t-f0c896dd = 1 個未找到 · 解決
+
 # pt: 4 faixas
 # tr: 4 首曲目
 t-303330a5 = 4 首曲目
@@ -8176,6 +8184,10 @@ t-de603032 = 請從左側選擇一個播放清單。
 # pt: Esta playlist está vazia
 # tr: 此播放清單是空的
 t-53f578eb = 此播放清單是空的
+
+# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
+# tr: 這些檔案已移出收藏，但有另一份同名副本。請勾選要替換進來的檔案；不會更改任何檔案。
+t-591b6ace = 這些檔案已移出收藏，但有另一份同名副本。請勾選要替換進來的檔案；不會更改任何檔案。
 
 # pt: Exportar {a0}
 # tr: 匯出 {a0}
@@ -8321,6 +8333,10 @@ t-2a389da7 = 重新隨機排序
 # tr: Third
 t-1230b6de = Third
 
+# pt: Tirar as desta playlist…
+# tr: 從此播放清單移除…
+t-87f217d0 = 從此播放清單移除…
+
 # pt: Tirar da playlist
 # tr: 從播放清單移除
 t-cbb57864 = 從播放清單移除
@@ -8353,6 +8369,14 @@ t-ddc067a0 = 全部
 # tr: 所有曲目
 t-52df57c8 = 所有曲目
 
+# pt: Trazer de volta às playlists
+# tr: 放回播放清單
+t-525ba92f = 放回播放清單
+
+# pt: Trocar {n}
+# tr: 取代 {n}
+t-a5a12f8a = 取代 { $n }
+
 # pt: TÍTULO
 # tr: 標題
 t-99446055 = 標題
@@ -8381,6 +8405,10 @@ t-5ec59cf0 = 遞減
 # tr: 且
 t-e00c22e0 = 且
 
+# pt: mais de uma versão: confira
+# tr: 有多個版本：請檢查
+t-589d17f4 = 有多個版本：請檢查
+
 # pt: não
 # tr: 否
 t-7c7572e0 = 否
@@ -8401,9 +8429,9 @@ t-0a9113d2 = 任一項
 # tr: 無{campo}
 t-0384a310 = 無{ $campo }
 
-# pt: {a0} não {a1} · tirar
-# tr: {a0} 未 {a1} · 移除
-t-a290fee2 = { $a0 } 未 { $a1 } · 移除
+# pt: {a0} não encontradas · resolver
+# tr: {a0} 未找到 · 解決
+t-d1524312 = { $a0 } 未找到 · 解決
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: 收藏中有 {a0} {a1}。{a2} 沒有：播放清單已在不含它們的情況下建立。
@@ -8609,6 +8637,14 @@ t-2068386b = 搜尋會送到整個網路；回應會陸續到達，最長一分�
 # tr: 音樂分享網路，就在播放器裡。
 t-9ceae5df = 音樂分享網路，就在播放器裡。
 
+# pt: A rede do Soulseek
+# tr: Soulseek 網路
+t-5e60bcba = Soulseek 網路
+
+# pt: A rede respondeu.
+# tr: 網路已回應。
+t-3121cebd = 網路已回應。
+
 # pt: A senha fica neste computador
 # tr: 密碼只會保留在這台電腦上
 t-87c6d10b = 密碼只會保留在這台電腦上
@@ -8616,6 +8652,10 @@ t-87c6d10b = 密碼只會保留在這台電腦上
 # pt: ARQUIVO
 # tr: 檔案
 t-834a3c0c = 檔案
+
+# pt: Aberta no roteador ({m}).
+# tr: 已在路由器上開放（{m}）。
+t-7653d5f5 = 已在路由器上開放（{ $m }）。
 
 # pt: Abrindo as pastas
 # tr: 正在開啟資料夾
@@ -8636,6 +8676,14 @@ t-2c9d1a28 = 加為好友
 # pt: Ainda não buscado nesta sessão
 # tr: 本次工作階段尚未搜尋
 t-e9c6cc42 = 本次工作階段尚未搜尋
+
+# pt: Ainda não foi feita.
+# tr: 尚未執行。
+t-4bbe34f6 = 尚未執行。
+
+# pt: Ainda sem resposta do roteador.
+# tr: 路由器仍未回應。
+t-0f750845 = 路由器仍未回應。
 
 # pt: Amigos furam a fila
 # tr: 好友可插隊
@@ -8684,6 +8732,10 @@ t-3c00a53c = 已封鎖
 # pt: Banir: não baixa mais de você
 # tr: 封鎖：對方無法再從你這裡下載
 t-8e84e8a1 = 封鎖：對方無法再從你這裡下載
+
+# pt: Busca de teste
+# tr: 測試搜尋
+t-0af14607 = 測試搜尋
 
 # pt: Buscar agora
 # tr: 立即搜尋
@@ -8761,6 +8813,10 @@ t-445fcb5e = 連線到 Soulseek 才能查看使用者
 # tr: 正在檢查頻譜…
 t-a20b526e = 正在檢查頻譜…
 
+# pt: Conferir a rede
+# tr: 檢查網路
+t-1eb5bf12 = 檢查網路
+
 # pt: Confiáveis
 # tr: 信任的
 t-a2372d8b = 信任的
@@ -8769,9 +8825,21 @@ t-a2372d8b = 信任的
 # tr: 帳號
 t-011c7b44 = 帳號
 
+# pt: Conta em outro lugar: feche o {programa}
+# tr: 帳號在別處登入：請關閉 {programa}
+t-07cbfa4d = 帳號在別處登入：請關閉 { $programa }
+
 # pt: Conversar em particular
 # tr: 私下聊天
 t-641ce4a3 = 私下聊天
+
+# pt: Criar conta
+# tr: 建立帳號
+t-72546ccf = 建立帳號
+
+# pt: Criar conta no Soulseek
+# tr: 建立 Soulseek 帳號
+t-6159a515 = 建立 Soulseek 帳號
 
 # pt: Deixar de ignorar
 # tr: 取消忽略
@@ -8845,6 +8913,10 @@ t-9b249e18 = 篩選條件
 # tr: 篩選條件 · {n_av}
 t-258248e1 = 篩選條件 · { $n_av }
 
+# pt: Firewall ou antivírus
+# tr: 防火牆或防毒軟體
+t-acd60431 = 防火牆或防毒軟體
+
 # pt: Guardado {a0} · ainda não buscado nesta sessão
 # tr: 已儲存 {a0} · 本次工作階段尚未搜尋
 t-47af71ad = 已儲存 { $a0 } · 本次工作階段尚未搜尋
@@ -8880,6 +8952,10 @@ t-a3c77409 = 忽略：對方的訊息與搜尋都會消失
 # pt: Já baixado
 # tr: 已下載過
 t-7231e56f = 已下載過
+
+# pt: Já tenho conta
+# tr: 我已有帳號
+t-bbc5aec0 = 我已有帳號
 
 # pt: Lendo as pastas compartilhadas…
 # tr: 正在讀取共用資料夾…
@@ -8957,9 +9033,9 @@ t-30bd8e25 = 目前沒有人從你這裡下載
 # tr: 沒有人回應
 t-2c3099a2 = 沒有人回應
 
-# pt: Nome novo? O Soulseek cria a conta no primeiro login. Use uma senha só daqui: ela fica guardada neste computador.
-# tr: 新名稱？Soulseek 會在首次登入時建立帳號。請使用只用於此處的密碼：它會保存在這台電腦上。
-t-45cf6b5e = 新名稱？Soulseek 會在首次登入時建立帳號。請使用只用於此處的密碼：它會保存在這台電腦上。
+# pt: Ninguém respondeu em 30 segundos a uma palavra comum.
+# tr: 30 秒內沒有人回應一個常見詞。
+t-3d6a9557 = 30 秒內沒有人回應一個常見詞。
 
 # pt: Num arquivo à parte, fora da configuração e dos registros.
 # tr: 存放在獨立的檔案中，與設定及記錄分開。
@@ -8968,6 +9044,22 @@ t-4a07c634 = 存放在獨立的檔案中，與設定及記錄分開。
 # pt: Não deu para ver os arquivos
 # tr: 無法查看檔案
 t-edf33b7b = 無法查看檔案
+
+# pt: Não tenho conta
+# tr: 我沒有帳號
+t-e809f7a5 = 我沒有帳號
+
+# pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
+# tr: 使用者名稱是公開的：網路上所有人都看得到。密碼無法找回：請妥善保存，不要使用其他網站的密碼。不需要電子郵件或註冊。
+t-9c92699b = 使用者名稱是公開的：網路上所有人都看得到。密碼無法找回：請妥善保存，不要使用其他網站的密碼。不需要電子郵件或註冊。
+
+# pt: O roteador não abriu a porta: só responde quem tem a dele aberta. Ligue o UPnP no roteador para receber mais resultados.
+# tr: 路由器未能開放連接埠：只有連接埠已開放的對象才會回應。請在路由器中開啟 UPnP 以取得更多結果。
+t-609ace01 = 路由器未能開放連接埠：只有連接埠已開放的對象才會回應。請在路由器中開啟 UPnP 以取得更多結果。
+
+# pt: O {programa} está aberto neste computador e pode disputar a conta e a porta. Feche-o.
+# tr: {programa} 正在此電腦上執行，可能會與您爭奪帳號和連接埠。請關閉它。
+t-33c03fb3 = { $programa } 正在此電腦上執行，可能會與您爭奪帳號和連接埠。請關閉它。
 
 # pt: Os arquivos dela aparecem aqui.
 # tr: 它的檔案會顯示在這裡。
@@ -8988,6 +9080,10 @@ t-c5db5b8b = 結果仍在這裡；請放寬篩選條件或關閉標籤。
 # pt: Outra pasta para todos verem
 # tr: 另一個供所有人查看的資料夾
 t-04583827 = 另一個供所有人查看的資料夾
+
+# pt: Outro programa
+# tr: 其他程式
+t-19a3e61f = 其他程式
 
 # pt: Outros encontram seus arquivos quando buscam
 # tr: 其他人搜尋時會找到你的檔案
@@ -9024,6 +9120,10 @@ t-d89ef59b = 正在請求個人檔案…
 # pt: Pedir lista e perfil de novo
 # tr: 重新請求清單與個人檔案
 t-2fc6573c = 重新請求清單與個人檔案
+
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: 正在向網路查詢：可能需要 30 秒。
+t-ec4aa2f1 = 正在向網路查詢：可能需要 30 秒。
 
 # pt: Perguntando à rede…
 # tr: 正在詢問網路…
@@ -9064,6 +9164,10 @@ t-9ebbd88d = 回應搜尋
 # pt: Retomar
 # tr: 繼續
 t-872e8f6f = 繼續
+
+# pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
+# tr: 如果它詢問 Audiophile，請允許。VPN 也可能攔截回應。
+t-67efceea = 如果它詢問 Audiophile，請允許。VPN 也可能攔截回應。
 
 # pt: Sem descrição.
 # tr: 沒有說明。
@@ -9109,6 +9213,14 @@ t-2c7a0662 = 試試其他檔案名稱或使用者。
 # tr: 測試
 t-282d443a = 測試
 
+# pt: Testar a busca
+# tr: 測試搜尋
+t-c5070567 = 測試搜尋
+
+# pt: Testar a porta
+# tr: 測試連接埠
+t-89342fb3 = 測試連接埠
+
 # pt: Tirar da lista
 # tr: 從清單移除
 t-fef79ebd = 從清單移除
@@ -9144,6 +9256,10 @@ t-4a9a0cd7 = 每位使用者一個資料夾
 # pt: Usar em toda busca
 # tr: 用於每次搜尋
 t-88d7f350 = 用於每次搜尋
+
+# pt: Use o nome e a senha da sua conta do Soulseek. Confira o nome: se ele não existir, o Soulseek cria uma conta nova com ele.
+# tr: 請使用您 Soulseek 帳號的使用者名稱和密碼。請核對使用者名稱：如果不存在，Soulseek 會用它建立新帳號。
+t-baad6515 = 請使用您 Soulseek 帳號的使用者名稱和密碼。請核對使用者名稱：如果不存在，Soulseek 會用它建立新帳號。
 
 # pt: Usuário
 # tr: 使用者
@@ -9224,6 +9340,10 @@ t-ddd11c0d = 佇列 { $fila } · { $a0 }
 # pt: frase exata
 # tr: 完整詞組
 t-116ed90f = 完整詞組
+
+# pt: o que pode deixar as buscas vazias
+# tr: 可能導致搜尋結果為空的原因
+t-10591d75 = 可能導致搜尋結果為空的原因
 
 # pt: o roteador não abriu: {e}
 # tr: 路由器未能開啟：{e}
@@ -10721,6 +10841,10 @@ t-b67df90a = 頻譜看起來不像無損
 # tr: 藝人、專輯、曲目…  （-字詞 表示排除，*部分字詞 比對結尾）
 t-05c8406e = 藝人、專輯、曲目…  （-字詞 表示排除，*部分字詞 比對結尾）
 
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek 連接埠已被占用，且 {programa} 正在執行。請關閉它並重新連線，或在設定中更換連接埠範圍。
+t-508a9411 = Soulseek 連接埠已被占用，且 { $programa } 正在執行。請關閉它並重新連線，或在設定中更換連接埠範圍。
+
 # pt: BR
 # tr: BR
 t-2edd7375 = BR
@@ -10740,6 +10864,10 @@ t-173dc0d2 = 正在從 { $u } 下載 { $nome }
 # pt: Bitrate
 # tr: 位元率
 t-478b4312 = 位元率
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: 搜尋測試通過：Soulseek 網路正在回應 ✓
+t-310730a4 = 搜尋測試通過：Soulseek 網路正在回應 ✓
 
 # pt: Buscas novas começam sem filtros
 # tr: 新的搜尋不帶任何篩選條件
@@ -11005,9 +11133,13 @@ t-7d257bfc = 真正無損
 # tr: 沒有可用的連接埠：{erro}
 t-7858b89a = 沒有可用的連接埠：{ $erro }
 
-# pt: Sua conta do Soulseek entrou em outro lugar; esta sessão saiu.
-# tr: 你的 Soulseek 帳號已在其他地方登入；此工作階段已結束。
-t-321aa523 = 你的 Soulseek 帳號已在其他地方登入；此工作階段已結束。
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: 您的 Soulseek 帳號在其他地方登入，且 {programa} 正在此電腦上執行。請關閉它並重新連線：每個帳號同一時間只能在一個程式中使用。
+t-f22f5f71 = 您的 Soulseek 帳號在其他地方登入，且 { $programa } 正在此電腦上執行。請關閉它並重新連線：每個帳號同一時間只能在一個程式中使用。
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: 您的 Soulseek 帳號已在其他程式或電腦上登入，本次工作階段已結束：每個帳號同一時間只能在一個地方使用。
+t-370c5caf = 您的 Soulseek 帳號已在其他程式或電腦上登入，本次工作階段已結束：每個帳號同一時間只能在一個地方使用。
 
 # pt: Sua conta entrou em outro lugar
 # tr: 你的帳號已在其他地方登入
