@@ -10041,6 +10041,10 @@ t-9ceae5df = Mreža za razmjenu glazbe, unutar playera.
 # tr: Soulseek mreža
 t-5e60bcba = Soulseek mreža
 
+# pt: A rede respondeu há {n} min.
+# tr: Mreža je odgovorila prije {n} min.
+t-8a109dd1 = Mreža je odgovorila prije { $n } min.
+
 # pt: A rede respondeu.
 # tr: Mreža je odgovorila.
 t-3121cebd = Mreža je odgovorila.
@@ -10152,6 +10156,14 @@ t-0b52327f = Traži glazbu
 # pt: Buscar nos arquivos
 # tr: Traži u datotekama
 t-5f0954c7 = Traži u datotekama
+
+# pt: Buscas automáticas
+# tr: Automatska pretraživanja
+t-6b7ffd90 = Automatska pretraživanja
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Pretraživanja koja su prije nešto pronalazila vraćala su se prazna nekoliko puta zaredom. Poslužitelj obično neko vrijeme zadržava pretraživanja računa nakon mnogo pretraga u kratkom vremenu. Pauzirao sam automatska pretraživanja; pričekaj nekoliko sati pa pokušaj ponovo.
+t-4d98d75d = Pretraživanja koja su prije nešto pronalazila vraćala su se prazna nekoliko puta zaredom. Poslužitelj obično neko vrijeme zadržava pretraživanja računa nakon mnogo pretraga u kratkom vremenu. Pauzirao sam automatska pretraživanja; pričekaj nekoliko sati pa pokušaj ponovo.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Svaka se stavka traži sama, jedna svakih {m} min, u rotaciji. Novi nalazi otvaraju karticu i obavještavaju vas.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Datoteke se nisu mogle vidjeti
 # tr: Nemam račun
 t-e809f7a5 = Nemam račun
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek ne odgovara na tvoja pretraživanja
+t-1b7acf7c = Soulseek ne odgovara na tvoja pretraživanja
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Ime je javno: svi na mreži ga vide. Lozinka se ne može oporaviti: dobro je spremi i ne koristi onu s druge stranice. Nije potrebna e-pošta ni registracija.
 t-9c92699b = Ime je javno: svi na mreži ga vide. Lozinka se ne može oporaviti: dobro je spremi i ne koristi onu s druge stranice. Nije potrebna e-pošta ni registracija.
@@ -10488,6 +10504,10 @@ t-d645488f = Ograničena mapa: korisnik je dijeli samo s prijateljima; zahtjev m
 # pt: Pasta sem arquivos
 # tr: Mapa bez datoteka
 t-338941d5 = Mapa bez datoteka
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Pauzirano: tvoja pretraživanja vraćala su se prazna nakon što su prije nešto pronalazila, što znači da poslužitelj zadržava pretraživanja ovog računa. Nastavit će se samo od sebe kad neko tvoje pretraživanje nešto pronađe.
+t-44e15860 = Pauzirano: tvoja pretraživanja vraćala su se prazna nakon što su prije nešto pronalazila, što znači da poslužitelj zadržava pretraživanja ovog računa. Nastavit će se samo od sebe kad neko tvoje pretraživanje nešto pronađe.
 
 # pt: Pausar tudo
 # tr: Pauziraj sve
@@ -10585,6 +10605,10 @@ t-ff7293fb = VELIČINA
 # tr: TCP {porta} · {estado_porta}. Test otvara Soulseek stranicu u pregledniku
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Test otvara Soulseek stranicu u pregledniku
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Probaj s manje riječi, drugim pisanjem ili bez godine. Tvoj port za slušanje je zatvoren, pa odgovaraju samo korisnici s otvorenim portom: stiže manje rezultata.
+t-4aa703bd = Probaj s manje riječi, drugim pisanjem ili bez godine. Tvoj port za slušanje je zatvoren, pa odgovaraju samo korisnici s otvorenim portom: stiže manje rezultata.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Pokušajte s manje riječi, drugim pravopisom ili bez godine. Zakašnjeli odgovori još mogu stići.
 t-18b6b74c = Pokušajte s manje riječi, drugim pravopisom ili bez godine. Zakašnjeli odgovori još mogu stići.
@@ -10620,6 +10644,10 @@ t-d06b6812 = KORISNIK
 # pt: Um por pessoa; o resto espera na fila
 # tr: Jedno po osobi; ostalo čeka u redu
 t-3c8520ad = Jedno po osobi; ostalo čeka u redu
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Jedno svakih {n} min, putem koji poslužitelj za to predviđa, da račun ne bi bio blokiran. Tvoja pretraživanja šalju se odmah.
+t-d63073f2 = Jedno svakih { $n } min, putem koji poslužitelj za to predviđa, da račun ne bi bio blokiran. Tvoja pretraživanja šalju se odmah.
 
 # pt: Uma conta, sem cadastro
 # tr: Jedan račun, bez registracije
@@ -11849,6 +11877,10 @@ t-bf19d938 = Preuzimaju se zadnje
 # tr: Preuzmi što nedostaje
 t-ebfdbc1a = Preuzmi što nedostaje
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Pretraživanja pauzirana: Soulseek ne odgovara na tvoja pretraživanja. Nastavit ću sam kad neko tvoje pretraživanje ponovno nešto pronađe.
+t-f9de7604 = Pretraživanja pauzirana: Soulseek ne odgovara na tvoja pretraživanja. Nastavit ću sam kad neko tvoje pretraživanje ponovno nešto pronađe.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Klikni na „{a0}”, prijavi se u Spotify, pa klikni na „{a1}”. S mnogo playlista to može potrajati nekoliko minuta.
 t-21fd3c9b = Klikni na „{ $a0 }”, prijavi se u Spotify, pa klikni na „{ $a1 }”. S mnogo playlista to može potrajati nekoliko minuta.
@@ -12025,6 +12057,10 @@ t-d876f02c = Uvezi u Audiophile
 # tr: Sve stane u jedan dan
 t-6b04beb9 = Sve stane u jedan dan
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Jedno pretraživanje svakih {n} min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: {tempo} za ostatak.
+t-c6e071ac = Jedno pretraživanje svakih { $n } min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: { $tempo } za ostatak.
+
 # pt: Ver as playlists
 # tr: Pogledaj playliste
 t-4b67b3c9 = Pogledaj playliste
@@ -12036,6 +12072,14 @@ t-c2a4417a = Natrag na napredak
 # pt: Volte para cá
 # tr: Vrati se ovdje
 t-05d8efa8 = Vrati se ovdje
+
+# pt: cerca de {n} dias
+# tr: otprilike {n} dana
+t-c4d65fe3 = otprilike { $n } dana
+
+# pt: cerca de {n} horas
+# tr: otprilike {n} sati
+t-7a774e65 = otprilike { $n } sati
 
 # pt: de {a0} já na coleção
 # tr: od {a0} već u zbirci
@@ -12056,6 +12100,10 @@ t-373617d1 = nedostaje { $a0 }
 # pt: já na coleção
 # tr: već u zbirci
 t-33d98314 = već u zbirci
+
+# pt: menos de uma hora
+# tr: manje od sat vremena
+t-6960a553 = manje od sat vremena
 
 # pt: para baixar
 # tr: za preuzimanje
@@ -12525,6 +12573,10 @@ t-b67df90a = Nešto u spektru ne izgleda bez gubitaka
 # tr: Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
 t-05c8406e = Izvođač, album, pjesma…  (-riječ isključuje, *dio se podudara s krajem)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Pretraživanja ponovno pronalaze rezultate. Automatska se nastavljaju.
+t-a0d3fbf0 = Pretraživanja ponovno pronalaze rezultate. Automatska se nastavljaju.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek portovi su zauzeti, a {programa} je otvoren. Zatvori ga i ponovno se spoji ili promijeni raspon portova u postavkama.
 t-508a9411 = Soulseek portovi su zauzeti, a { $programa } je otvoren. Zatvori ga i ponovno se spoji ili promijeni raspon portova u postavkama.
@@ -12728,6 +12780,10 @@ t-f581205c = Nije moguće spremiti postavke za Soulseek: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Nije moguće pokrenuti Soulseek: {e}
 t-45f3acd2 = Nije moguće pokrenuti Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek ne odgovara na tvoja pretraživanja. Pauzirao sam automatska pretraživanja da se račun ne bi pogoršao.
+t-993be8a4 = Soulseek ne odgovara na tvoja pretraživanja. Pauzirao sam automatska pretraživanja da se račun ne bi pogoršao.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektar ide skroz do vrha, kao kod pravog FLAC-a

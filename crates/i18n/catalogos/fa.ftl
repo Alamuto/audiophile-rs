@@ -10041,6 +10041,10 @@ t-9ceae5df = شبکه تبادل موسیقی، درون پخش‌کننده.
 # tr: شبکهٔ Soulseek
 t-5e60bcba = شبکهٔ Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: شبکه {n} دقیقه پیش پاسخ داد.
+t-8a109dd1 = شبکه { $n } دقیقه پیش پاسخ داد.
+
 # pt: A rede respondeu.
 # tr: شبکه پاسخ داد.
 t-3121cebd = شبکه پاسخ داد.
@@ -10152,6 +10156,14 @@ t-0b52327f = جستجوی موسیقی
 # pt: Buscar nos arquivos
 # tr: جستجو در فایل‌ها
 t-5f0954c7 = جستجو در فایل‌ها
+
+# pt: Buscas automáticas
+# tr: جستجوهای خودکار
+t-6b7ffd90 = جستجوهای خودکار
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: جستجوهایی که قبلاً نتیجه پیدا می‌کردند چند بار پشت‌سرهم خالی برگشتند. سرور معمولاً پس از جستجوهای زیاد در زمان کوتاه، جستجوهای یک حساب را برای مدتی نگه می‌دارد. جستجوهای خودکار را متوقف کردم؛ چند ساعت صبر کن و دوباره امتحان کن.
+t-4d98d75d = جستجوهایی که قبلاً نتیجه پیدا می‌کردند چند بار پشت‌سرهم خالی برگشتند. سرور معمولاً پس از جستجوهای زیاد در زمان کوتاه، جستجوهای یک حساب را برای مدتی نگه می‌دارد. جستجوهای خودکار را متوقف کردم؛ چند ساعت صبر کن و دوباره امتحان کن.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: هر مورد جداگانه جستجو می‌شود، هر {m} دقیقه یکی، به‌نوبت. یافته‌های جدید یک تب باز می‌کنند و خبر می‌دهند.
@@ -10437,6 +10449,10 @@ t-edf33b7b = فایل‌ها دیده نشدند
 # tr: حساب ندارم
 t-e809f7a5 = حساب ندارم
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek به جستجوهای شما پاسخ نمی‌دهد
+t-1b7acf7c = Soulseek به جستجوهای شما پاسخ نمی‌دهد
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: نام عمومی است: همه در شبکه آن را می‌بینند. رمز عبور قابل بازیابی نیست: آن را نگه دارید و رمز سایت دیگری را تکرار نکنید. ایمیل یا ثبت‌نام لازم نیست.
 t-9c92699b = نام عمومی است: همه در شبکه آن را می‌بینند. رمز عبور قابل بازیابی نیست: آن را نگه دارید و رمز سایت دیگری را تکرار نکنید. ایمیل یا ثبت‌نام لازم نیست.
@@ -10488,6 +10504,10 @@ t-d645488f = پوشه محدود: کاربر فقط برای دوستان باز
 # pt: Pasta sem arquivos
 # tr: پوشه بدون فایل
 t-338941d5 = پوشه بدون فایل
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: متوقف‌شده: جستجوهای شما پس از پیدا کردن نتیجه، خالی برگشتند؛ نشانه‌ی آن که سرور جستجوهای این حساب را نگه داشته. وقتی یکی از جستجوهای شما چیزی پیدا کند، خودبه‌خود ادامه می‌یابند.
+t-44e15860 = متوقف‌شده: جستجوهای شما پس از پیدا کردن نتیجه، خالی برگشتند؛ نشانه‌ی آن که سرور جستجوهای این حساب را نگه داشته. وقتی یکی از جستجوهای شما چیزی پیدا کند، خودبه‌خود ادامه می‌یابند.
 
 # pt: Pausar tudo
 # tr: توقف همه
@@ -10585,6 +10605,10 @@ t-ff7293fb = اندازه
 # tr: TCP {porta} · {estado_porta}. آزمایش صفحه Soulseek را در مرورگر باز می‌کند
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. آزمایش صفحه Soulseek را در مرورگر باز می‌کند
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: کلمات کمتر، املای دیگر، یا بدون سال را امتحان کن. درگاه شنیدن شما بسته است، پس فقط کاربرانی که درگاهشان باز است پاسخ می‌دهند: نتایج کمتری می‌رسد.
+t-4aa703bd = کلمات کمتر، املای دیگر، یا بدون سال را امتحان کن. درگاه شنیدن شما بسته است، پس فقط کاربرانی که درگاهشان باز است پاسخ می‌دهند: نتایج کمتری می‌رسد.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: کلمه‌های کمتر، املای دیگر یا بدون سال را امتحان کنید. ممکن است پاسخ‌های دیرهنگام هنوز برسند.
 t-18b6b74c = کلمه‌های کمتر، املای دیگر یا بدون سال را امتحان کنید. ممکن است پاسخ‌های دیرهنگام هنوز برسند.
@@ -10620,6 +10644,10 @@ t-d06b6812 = کاربر
 # pt: Um por pessoa; o resto espera na fila
 # tr: یکی برای هر نفر؛ بقیه در صف منتظر می‌مانند
 t-3c8520ad = یکی برای هر نفر؛ بقیه در صف منتظر می‌مانند
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: هر {n} دقیقه یک جستجو، از مسیری که سرور برای این کار می‌دهد، تا حساب مسدود نشود. جستجوهای شما فوراً ارسال می‌شوند.
+t-d63073f2 = هر { $n } دقیقه یک جستجو، از مسیری که سرور برای این کار می‌دهد، تا حساب مسدود نشود. جستجوهای شما فوراً ارسال می‌شوند.
 
 # pt: Uma conta, sem cadastro
 # tr: یک حساب، بدون ثبت‌نام
@@ -11849,6 +11877,10 @@ t-bf19d938 = در حال دانلود آخرین‌ها
 # tr: دانلود موارد ناموجود
 t-ebfdbc1a = دانلود موارد ناموجود
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: جستجوها متوقف شده‌اند: Soulseek به جستجوهای شما پاسخ نمی‌دهد. وقتی یکی از جستجوهای شما دوباره چیزی پیدا کند، خودم ادامه می‌دهم.
+t-f9de7604 = جستجوها متوقف شده‌اند: Soulseek به جستجوهای شما پاسخ نمی‌دهد. وقتی یکی از جستجوهای شما دوباره چیزی پیدا کند، خودم ادامه می‌دهم.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: روی «{a0}» کلیک کن، با Spotify وارد شو و بعد روی «{a1}» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
 t-21fd3c9b = روی «{ $a0 }» کلیک کن، با Spotify وارد شو و بعد روی «{ $a1 }» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
@@ -12025,6 +12057,10 @@ t-d876f02c = آوردن به Audiophile
 # tr: همه‌اش در یک روز جا می‌شود
 t-6b04beb9 = همه‌اش در یک روز جا می‌شود
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: هر {n} دقیقه یک جستجو، عمداً آهسته تا حساب Soulseek شما مسدود نشود: {tempo} برای بقیه.
+t-c6e071ac = هر { $n } دقیقه یک جستجو، عمداً آهسته تا حساب Soulseek شما مسدود نشود: { $tempo } برای بقیه.
+
 # pt: Ver as playlists
 # tr: دیدن لیست‌های پخش
 t-4b67b3c9 = دیدن لیست‌های پخش
@@ -12036,6 +12072,14 @@ t-c2a4417a = بازگشت به پیشرفت
 # pt: Volte para cá
 # tr: برگرد اینجا
 t-05d8efa8 = برگرد اینجا
+
+# pt: cerca de {n} dias
+# tr: حدود {n} روز
+t-c4d65fe3 = حدود { $n } روز
+
+# pt: cerca de {n} horas
+# tr: حدود {n} ساعت
+t-7a774e65 = حدود { $n } ساعت
 
 # pt: de {a0} já na coleção
 # tr: از {a0} که از قبل در مجموعه است
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } کم است
 # pt: já na coleção
 # tr: از قبل در مجموعه است
 t-33d98314 = از قبل در مجموعه است
+
+# pt: menos de uma hora
+# tr: کمتر از یک ساعت
+t-6960a553 = کمتر از یک ساعت
 
 # pt: para baixar
 # tr: برای دانلود
@@ -12525,6 +12573,10 @@ t-b67df90a = چیزی در طیف بدون افت به نظر نمی‌رسد
 # tr: هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
 t-05c8406e = هنرمند، آلبوم، آهنگ…  (-کلمه حذف می‌کند، *بخش با انتها مطابقت دارد)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: جستجوها دوباره نتیجه پیدا می‌کنند. جستجوهای خودکار ادامه دارند.
+t-a0d3fbf0 = جستجوها دوباره نتیجه پیدا می‌کنند. جستجوهای خودکار ادامه دارند.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: پورت‌های Soulseek اشغال‌اند و {programa} باز است. آن را ببندید و دوباره وصل شوید، یا محدودهٔ پورت‌ها را در تنظیمات عوض کنید.
 t-508a9411 = پورت‌های Soulseek اشغال‌اند و { $programa } باز است. آن را ببندید و دوباره وصل شوید، یا محدودهٔ پورت‌ها را در تنظیمات عوض کنید.
@@ -12728,6 +12780,10 @@ t-f581205c = ذخیرهٔ تنظیمات Soulseek ممکن نشد: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: روشن کردن Soulseek ممکن نشد: {e}
 t-45f3acd2 = روشن کردن Soulseek ممکن نشد: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek به جستجوهای شما پاسخ نمی‌دهد. جستجوهای خودکار را متوقف کردم تا وضعیت حساب بدتر نشود.
+t-993be8a4 = Soulseek به جستجوهای شما پاسخ نمی‌دهد. جستجوهای خودکار را متوقف کردم تا وضعیت حساب بدتر نشود.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: طیف تا بالا می‌رود، مثل یک FLAC واقعی

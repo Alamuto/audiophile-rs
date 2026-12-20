@@ -10041,6 +10041,10 @@ t-9ceae5df = 플레이어 안의 음악 공유 네트워크.
 # tr: Soulseek 네트워크
 t-5e60bcba = Soulseek 네트워크
 
+# pt: A rede respondeu há {n} min.
+# tr: 네트워크가 {n}분 전에 응답했습니다.
+t-8a109dd1 = 네트워크가 { $n }분 전에 응답했습니다.
+
 # pt: A rede respondeu.
 # tr: 네트워크가 응답했어요.
 t-3121cebd = 네트워크가 응답했어요.
@@ -10152,6 +10156,14 @@ t-0b52327f = 음악 검색
 # pt: Buscar nos arquivos
 # tr: 파일에서 검색
 t-5f0954c7 = 파일에서 검색
+
+# pt: Buscas automáticas
+# tr: 자동 검색
+t-6b7ffd90 = 자동 검색
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: 예전에는 결과를 찾던 검색이 여러 번 연속으로 빈 결과로 돌아왔습니다. 서버는 짧은 시간에 많은 검색을 한 계정의 검색을 한동안 보류하는 경우가 많습니다. 자동 검색을 일시 중지했습니다. 몇 시간 기다린 후 다시 시도해 주세요.
+t-4d98d75d = 예전에는 결과를 찾던 검색이 여러 번 연속으로 빈 결과로 돌아왔습니다. 서버는 짧은 시간에 많은 검색을 한 계정의 검색을 한동안 보류하는 경우가 많습니다. 자동 검색을 일시 중지했습니다. 몇 시간 기다린 후 다시 시도해 주세요.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: 각 항목은 {m}분마다 하나씩 순환하며 자동으로 검색돼요. 새로 찾으면 탭이 열리고 알려 줘요.
@@ -10437,6 +10449,10 @@ t-edf33b7b = 파일을 볼 수 없었어요
 # tr: 계정이 없어요
 t-e809f7a5 = 계정이 없어요
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek이 검색에 응답하지 않습니다
+t-1b7acf7c = Soulseek이 검색에 응답하지 않습니다
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: 이름은 공개돼요: 네트워크의 모두가 볼 수 있어요. 비밀번호는 복구할 수 없으니 잘 보관하시고, 다른 사이트에서 쓰는 것은 쓰지 마세요. 이메일이나 가입은 필요 없어요.
 t-9c92699b = 이름은 공개돼요: 네트워크의 모두가 볼 수 있어요. 비밀번호는 복구할 수 없으니 잘 보관하시고, 다른 사이트에서 쓰는 것은 쓰지 마세요. 이메일이나 가입은 필요 없어요.
@@ -10488,6 +10504,10 @@ t-d645488f = 제한 폴더: 사용자가 친구에게만 공개해요. 요청이
 # pt: Pasta sem arquivos
 # tr: 파일이 없는 폴더
 t-338941d5 = 파일이 없는 폴더
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: 일시 중지됨: 결과를 찾은 뒤에도 검색이 빈 결과로 돌아왔습니다. 서버가 이 계정의 검색을 보류하고 있다는 신호입니다. 검색 중 하나가 무언가를 찾으면 자동으로 다시 시작됩니다.
+t-44e15860 = 일시 중지됨: 결과를 찾은 뒤에도 검색이 빈 결과로 돌아왔습니다. 서버가 이 계정의 검색을 보류하고 있다는 신호입니다. 검색 중 하나가 무언가를 찾으면 자동으로 다시 시작됩니다.
 
 # pt: Pausar tudo
 # tr: 모두 일시정지
@@ -10585,6 +10605,10 @@ t-ff7293fb = 크기
 # tr: TCP {porta} · {estado_porta}. 테스트하면 브라우저에서 Soulseek 페이지가 열려요
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. 테스트하면 브라우저에서 Soulseek 페이지가 열려요
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: 단어를 줄이거나, 다른 철자를 쓰거나, 연도를 빼고 검색해 보세요. 수신 포트가 닫혀 있어서 포트가 열린 사용자만 응답하므로 결과가 적게 옵니다.
+t-4aa703bd = 단어를 줄이거나, 다른 철자를 쓰거나, 연도를 빼고 검색해 보세요. 수신 포트가 닫혀 있어서 포트가 열린 사용자만 응답하므로 결과가 적게 옵니다.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: 단어를 줄이거나, 다른 표기로 검색하거나, 연도를 빼 보세요. 늦은 응답이 아직 도착할 수 있어요.
 t-18b6b74c = 단어를 줄이거나, 다른 표기로 검색하거나, 연도를 빼 보세요. 늦은 응답이 아직 도착할 수 있어요.
@@ -10620,6 +10644,10 @@ t-d06b6812 = 사용자
 # pt: Um por pessoa; o resto espera na fila
 # tr: 사람당 하나씩. 나머지는 대기열에서 기다려요
 t-3c8520ad = 사람당 하나씩. 나머지는 대기열에서 기다려요
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: {n}분마다 한 번, 계정이 차단되지 않도록 서버가 제공하는 경로로 보냅니다. 직접 하는 검색은 바로 전송됩니다.
+t-d63073f2 = { $n }분마다 한 번, 계정이 차단되지 않도록 서버가 제공하는 경로로 보냅니다. 직접 하는 검색은 바로 전송됩니다.
 
 # pt: Uma conta, sem cadastro
 # tr: 가입 없이 계정 하나로
@@ -11849,6 +11877,10 @@ t-bf19d938 = 마지막 곡들을 내려받는 중
 # tr: 없는 곡 내려받기
 t-ebfdbc1a = 없는 곡 내려받기
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: 검색 일시 중지: Soulseek이 검색에 응답하지 않습니다. 검색 중 하나가 다시 무언가를 찾으면 자동으로 재개합니다.
+t-f9de7604 = 검색 일시 중지: Soulseek이 검색에 응답하지 않습니다. 검색 중 하나가 다시 무언가를 찾으면 자동으로 재개합니다.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: “{a0}” 클릭 → Spotify로 로그인 → “{a1}” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
 t-21fd3c9b = “{ $a0 }” 클릭 → Spotify로 로그인 → “{ $a1 }” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
@@ -12025,6 +12057,10 @@ t-d876f02c = Audiophile로 가져오기
 # tr: 하루면 모두 끝나요
 t-6b04beb9 = 하루면 모두 끝나요
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: {n}분마다 검색 한 번, Soulseek 계정이 차단되지 않도록 일부러 천천히 합니다: 나머지 {tempo}.
+t-c6e071ac = { $n }분마다 검색 한 번, Soulseek 계정이 차단되지 않도록 일부러 천천히 합니다: 나머지 { $tempo }.
+
 # pt: Ver as playlists
 # tr: 재생목록 보기
 t-4b67b3c9 = 재생목록 보기
@@ -12036,6 +12072,14 @@ t-c2a4417a = 진행 상황으로 돌아가기
 # pt: Volte para cá
 # tr: 여기로 돌아오세요
 t-05d8efa8 = 여기로 돌아오세요
+
+# pt: cerca de {n} dias
+# tr: 약 {n}일
+t-c4d65fe3 = 약 { $n }일
+
+# pt: cerca de {n} horas
+# tr: 약 {n}시간
+t-7a774e65 = 약 { $n }시간
 
 # pt: de {a0} já na coleção
 # tr: / {a0}곡이 이미 컬렉션에 있음
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 }개 누락
 # pt: já na coleção
 # tr: 이미 컬렉션에 있음
 t-33d98314 = 이미 컬렉션에 있음
+
+# pt: menos de uma hora
+# tr: 1시간 미만
+t-6960a553 = 1시간 미만
 
 # pt: para baixar
 # tr: 내려받기 대상
@@ -12525,6 +12573,10 @@ t-b67df90a = 스펙트럼이 무손실처럼 보이지 않습니다
 # tr: 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
 t-05c8406e = 아티스트, 앨범, 트랙… (-단어는 제외, *부분은 끝 일치)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: 검색이 다시 결과를 찾고 있습니다. 자동 검색도 계속됩니다.
+t-a0d3fbf0 = 검색이 다시 결과를 찾고 있습니다. 자동 검색도 계속됩니다.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek 포트가 사용 중이고 {programa}가 열려 있어요. 닫고 다시 연결하거나, 설정에서 포트 범위를 바꾸세요.
 t-508a9411 = Soulseek 포트가 사용 중이고 { $programa }가 열려 있어요. 닫고 다시 연결하거나, 설정에서 포트 범위를 바꾸세요.
@@ -12728,6 +12780,10 @@ t-f581205c = Soulseek 설정을 저장할 수 없어요: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek을 시작할 수 없어요: {e}
 t-45f3acd2 = Soulseek을 시작할 수 없어요: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek이 검색에 응답하지 않습니다. 계정 상태가 나빠지지 않도록 자동 검색을 일시 중지했습니다.
+t-993be8a4 = Soulseek이 검색에 응답하지 않습니다. 계정 상태가 나빠지지 않도록 자동 검색을 일시 중지했습니다.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: 진짜 FLAC처럼 스펙트럼이 끝까지 올라갑니다

@@ -10041,6 +10041,10 @@ t-9ceae5df = 音楽共有ネットワークを、プレーヤーの中で。
 # tr: Soulseek ネットワーク
 t-5e60bcba = Soulseek ネットワーク
 
+# pt: A rede respondeu há {n} min.
+# tr: ネットワークは {n} 分前に応答しました。
+t-8a109dd1 = ネットワークは { $n } 分前に応答しました。
+
 # pt: A rede respondeu.
 # tr: ネットワークが応答しました。
 t-3121cebd = ネットワークが応答しました。
@@ -10152,6 +10156,14 @@ t-0b52327f = 音楽を検索
 # pt: Buscar nos arquivos
 # tr: ファイル内を検索
 t-5f0954c7 = ファイル内を検索
+
+# pt: Buscas automáticas
+# tr: 自動検索
+t-6b7ffd90 = 自動検索
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: 以前は結果が見つかっていた検索が、何度も続けて空で返ってきました。サーバーは、短時間に多くの検索をしたアカウントの検索を、しばらく保留することがあります。自動検索を一時停止しました。数時間待ってから再度お試しください。
+t-4d98d75d = 以前は結果が見つかっていた検索が、何度も続けて空で返ってきました。サーバーは、短時間に多くの検索をしたアカウントの検索を、しばらく保留することがあります。自動検索を一時停止しました。数時間待ってから再度お試しください。
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: 各項目は個別に、{m}分ごとに1件ずつ順番に検索されます。新しく見つかると、タブが開いて通知されます。
@@ -10437,6 +10449,10 @@ t-edf33b7b = ファイルを表示できませんでした
 # tr: アカウントを持っていません
 t-e809f7a5 = アカウントを持っていません
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseekが検索に応答しなくなりました
+t-1b7acf7c = Soulseekが検索に応答しなくなりました
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: ユーザー名は公開されます: ネットワーク上の全員に見えます。パスワードは復元できません。必ず控えておき、ほかのサイトと同じものは使わないでください。メールアドレスや登録は不要です。
 t-9c92699b = ユーザー名は公開されます: ネットワーク上の全員に見えます。パスワードは復元できません。必ず控えておき、ほかのサイトと同じものは使わないでください。メールアドレスや登録は不要です。
@@ -10488,6 +10504,10 @@ t-d645488f = 制限付きフォルダー: ユーザーはフレンドにのみ�
 # pt: Pasta sem arquivos
 # tr: ファイルのないフォルダー
 t-338941d5 = ファイルのないフォルダー
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: 一時停止中：結果が見つかったあとに検索が空で返ってきました。このアカウントの検索がサーバーに保留されている可能性があります。検索のどれかで結果が見つかると、自動的に再開します。
+t-44e15860 = 一時停止中：結果が見つかったあとに検索が空で返ってきました。このアカウントの検索がサーバーに保留されている可能性があります。検索のどれかで結果が見つかると、自動的に再開します。
 
 # pt: Pausar tudo
 # tr: すべて一時停止
@@ -10585,6 +10605,10 @@ t-ff7293fb = サイズ
 # tr: TCP {porta} · {estado_porta}。テストするとブラウザーでSoulseekのページが開きます
 t-8338f7b6 = TCP { $porta } · { $estado_porta }。テストするとブラウザーでSoulseekのページが開きます
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: 単語を減らす、別の表記にする、年を外してみてください。待ち受けポートが閉じているため、ポートが開いているユーザーしか応答しません：結果が少なくなります。
+t-4aa703bd = 単語を減らす、別の表記にする、年を外してみてください。待ち受けポートが閉じているため、ポートが開いているユーザーしか応答しません：結果が少なくなります。
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: 語数を減らす、別の表記にする、または年を外してみてください。遅れて返答が届くこともあります。
 t-18b6b74c = 語数を減らす、別の表記にする、または年を外してみてください。遅れて返答が届くこともあります。
@@ -10620,6 +10644,10 @@ t-d06b6812 = ユーザー
 # pt: Um por pessoa; o resto espera na fila
 # tr: 1人につき1件。残りはキューで待ちます
 t-3c8520ad = 1人につき1件。残りはキューで待ちます
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: {n} 分に1回、サーバーが用意している経路で送信し、アカウントがブロックされないようにしています。検索はすぐに送られます。
+t-d63073f2 = { $n } 分に1回、サーバーが用意している経路で送信し、アカウントがブロックされないようにしています。検索はすぐに送られます。
 
 # pt: Uma conta, sem cadastro
 # tr: アカウント1つ、登録は不要
@@ -11849,6 +11877,10 @@ t-bf19d938 = 残りをダウンロード中
 # tr: 不足分をダウンロード
 t-ebfdbc1a = 不足分をダウンロード
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: 検索を一時停止中：Soulseekが検索に応答しなくなりました。検索のどれかが再び結果を見つけたら、自動的に再開します。
+t-f9de7604 = 検索を一時停止中：Soulseekが検索に応答しなくなりました。検索のどれかが再び結果を見つけたら、自動的に再開します。
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: 「{a0}」をクリックし、Spotify にサインインしてから「{a1}」をクリックしてください。プレイリストが多いと数分かかることがあります。
 t-21fd3c9b = 「{ $a0 }」をクリックし、Spotify にサインインしてから「{ $a1 }」をクリックしてください。プレイリストが多いと数分かかることがあります。
@@ -12025,6 +12057,10 @@ t-d876f02c = Audiophile に取り込む
 # tr: すべて 1 日で終わります
 t-6b04beb9 = すべて 1 日で終わります
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: {n} 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{tempo}。
+t-c6e071ac = { $n } 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{ $tempo }。
+
 # pt: Ver as playlists
 # tr: プレイリストを見る
 t-4b67b3c9 = プレイリストを見る
@@ -12036,6 +12072,14 @@ t-c2a4417a = 進行状況に戻る
 # pt: Volte para cá
 # tr: ここに戻ってください
 t-05d8efa8 = ここに戻ってください
+
+# pt: cerca de {n} dias
+# tr: 約{n}日
+t-c4d65fe3 = 約{ $n }日
+
+# pt: cerca de {n} horas
+# tr: 約{n}時間
+t-7a774e65 = 約{ $n }時間
 
 # pt: de {a0} já na coleção
 # tr: / {a0} 曲がすでにコレクションにあります
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } 件不足
 # pt: já na coleção
 # tr: すでにコレクションにあります
 t-33d98314 = すでにコレクションにあります
+
+# pt: menos de uma hora
+# tr: 1時間未満
+t-6960a553 = 1時間未満
 
 # pt: para baixar
 # tr: ダウンロード待ち
@@ -12525,6 +12573,10 @@ t-b67df90a = スペクトルがロスレスらしくありません
 # tr: アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
 t-05c8406e = アーティスト、アルバム、曲…  (-語で除外、*部分で末尾に一致)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: 検索で再び結果が見つかるようになりました。自動検索も続きます。
+t-a0d3fbf0 = 検索で再び結果が見つかるようになりました。自動検索も続きます。
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek のポートが使用中で、{programa} が開いています。閉じてから再接続するか、設定でポートの範囲を変更してください。
 t-508a9411 = Soulseek のポートが使用中で、{ $programa } が開いています。閉じてから再接続するか、設定でポートの範囲を変更してください。
@@ -12728,6 +12780,10 @@ t-f581205c = Soulseekの設定を保存できませんでした: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseekを開始できませんでした: {e}
 t-45f3acd2 = Soulseekを開始できませんでした: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseekが検索に応答しなくなりました。アカウントの状態が悪化しないよう、自動検索を一時停止しました。
+t-993be8a4 = Soulseekが検索に応答しなくなりました。アカウントの状態が悪化しないよう、自動検索を一時停止しました。
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: 本物の FLAC のように、スペクトルが上まで伸びています

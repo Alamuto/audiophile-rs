@@ -43,6 +43,9 @@ pub struct Transf {
 pub trait Rede: Send {
     /// Começa uma busca; o token identifica as respostas. `Err`: desconectado.
     fn buscar(&self, termo: &str) -> Result<u32, String>;
+    /// Começa uma busca automática (Spotify, wishlist, novas tentativas) pelo canal que o servidor dá
+    /// para isso, uma por intervalo dele. `Err`: ainda não é a vez (diz quando), ou desconectado.
+    fn buscar_automatica(&self, termo: &str) -> Result<u32, String>;
     /// As respostas a partir da posição `desde`.
     fn respostas(&self, token: u32, desde: usize) -> Vec<Resposta>;
     /// Para de juntar respostas desta busca.

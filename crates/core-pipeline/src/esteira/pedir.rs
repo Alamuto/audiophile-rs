@@ -27,10 +27,19 @@ use crate::estados::Estado;
 use crate::pedidos::{Mudar, Novo, Pedido, Res, Tipo as TipoPedido};
 use crate::texto::tokens;
 
-/// Segundos juntando respostas de uma busca.
+/// Segundos juntando respostas de uma busca da pessoa.
 pub const JANELA_S: f64 = 12.0;
+/// Segundos juntando respostas de uma busca automática: é uma a cada 12 minutos, então cada uma
+/// espera as respostas lentas também.
+pub const JANELA_AUTO_S: f64 = 40.0;
+/// De quanto em quanto tempo o relógio tenta de novo as buscas que esperam a vez.
+pub const TENTAR_VEZ_S: f64 = 15.0;
+/// Origens de pedido feitas pela pessoa (no PC ou no celular): a primeira busca sai na hora.
+pub const ORIGENS_DA_PESSOA: [&str; 2] = ["app", "celular"];
 pub const MAX_RESPOSTAS: usize = 300;
-/// Limites próprios para não abusar da rede (o servidor do Soulseek derruba quem busca em rajada).
+/// Limites das buscas comuns que a esteira faz pela pessoa (o servidor do Soulseek para de passar
+/// adiante as buscas de quem busca em rajada). As automáticas não passam por aqui: vão pela wishlist
+/// do servidor, uma por intervalo dele ([`crate::busca::Rede::buscar_automatica`]).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct LimitesBusca {
     /// segundos entre o começo de uma busca e o da próxima
@@ -48,12 +57,12 @@ impl LimitesBusca {
         juntas: 4,
         por_hora: 60,
     };
-    /// Desde a 1.1.1: 1 a cada 3 s, 6 juntas, 180 por hora (3 por minuto em média), bem abaixo do que os
-    /// clientes comuns fazem com a wishlist e ainda educado com a rede.
-    pub const ATUAL: LimitesBusca = LimitesBusca {
-        intervalo_s: 3.0,
-        juntas: 6,
-        por_hora: 180,
+    /// Desde a 1.1.1, só para pedidos feitos pela pessoa: no ritmo de quem busca à mão (1 a cada
+    /// 10 s, 3 juntas, 20 por hora). O que passar disso vai pela vez das automáticas.
+    pub const PESSOA: LimitesBusca = LimitesBusca {
+        intervalo_s: 10.0,
+        juntas: 3,
+        por_hora: 20,
     };
 
     /// Pode começar mais uma busca agora? `recentes`: começos da última hora, do mais antigo ao mais novo.
@@ -72,7 +81,7 @@ impl LimitesBusca {
 }
 
 #[cfg(test)]
-pub const INTERVALO_MIN_S: f64 = LimitesBusca::ATUAL.intervalo_s;
+pub const INTERVALO_MIN_S: f64 = LimitesBusca::PESSOA.intervalo_s;
 /// Downloads falhando há tanto tempo trocam de fonte (o cliente tenta de novo sozinho em várias falhas).
 pub const CARENCIA_FALHA_S: f64 = 120.0;
 /// Transferências que sumiram da lista (tiradas pelo usuário) há tanto tempo trocam de fonte.
@@ -86,6 +95,8 @@ pub const MAX_FAIXAS_COMPLETAR: usize = 40;
 pub(super) struct Coleta {
     pedido: String,
     inicio: f64,
+    /// pela vez das automáticas (junta respostas por mais tempo)
+    automatica: bool,
     respostas: Vec<Resposta>,
     /// quantas respostas havia na última vez que os candidatos parciais foram publicados, e quando
     publicadas: usize,
@@ -104,6 +115,10 @@ pub(super) struct Buscas {
     /// Algum pedido ficou esperando a vez de buscar (limite de buscas): o relógio tenta assim que der,
     /// não só na conferência de 20 em 20 s (com 8 pedidos de uma vez o último esperava minutos).
     esperando: bool,
+    /// a última tentativa de começar as que esperam
+    tentou_em: f64,
+    /// pedidos que já tiveram a busca da pessoa (as seguintes são automáticas)
+    pela_pessoa: std::collections::HashSet<String>,
 }
 
 impl Buscas {
@@ -115,7 +130,8 @@ impl Buscas {
         while self.recentes.front().is_some_and(|t| agora - t > 3600.0) {
             self.recentes.pop_front();
         }
-        LimitesBusca::ATUAL.pode(agora, self.ativas.len(), &self.recentes)
+        let da_pessoa = self.ativas.values().filter(|c| !c.automatica).count();
+        LimitesBusca::PESSOA.pode(agora, da_pessoa, &self.recentes)
     }
 }
 
@@ -414,6 +430,23 @@ fn tamanhos_presentes(destino: &Path, tamanhos: &[u64]) -> bool {
     precisa.iter().all(|(t, n)| achados.get(t).copied().unwrap_or(0) >= *n)
 }
 
+/// Pedido feito pela pessoa (não filho de outro nem nova tentativa da wishlist): a primeira busca
+/// dele sai na hora, no limite [`LimitesBusca::PESSOA`].
+fn da_pessoa(p: &Pedido) -> bool {
+    ORIGENS_DA_PESSOA.contains(&p.origem.as_str())
+        && p.laudo.get("pai").is_none()
+        && p.laudo.get("wishlist_desde").is_none()
+}
+
+/// Ordem na fila das automáticas (menor primeiro): o que tem mais chance de achar vai antes. Pedido
+/// da pessoa; depois álbum (pasta inteira, muita gente tem) antes de faixa solta; por último o que já
+/// buscou sem achar (nova tentativa da wishlist).
+fn prioridade(p: &Pedido) -> u8 {
+    let faixa = u8::from(p.laudo.pointer("/busca/tipo").and_then(Value::as_str) == Some("faixa"));
+    let de_novo = u8::from(p.laudo.get("wishlist_desde").is_some());
+    if da_pessoa(p) { 0 } else { 1 + faixa + 2 * de_novo }
+}
+
 fn agora_unix() -> f64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -545,10 +578,21 @@ impl Esteira {
     pub(super) fn iniciar_busca(&mut self, p: &Pedido) -> Res<()> {
         let termo = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
         let agora = self.agora();
-        let tentativa = self.buscas.pode(agora).and_then(|()| match &self.rede {
-            Some(r) => r.buscar(&termo),
-            None => Err("Soulseek desligado".into()),
-        });
+        let pessoa = da_pessoa(p) && !self.buscas.pela_pessoa.contains(&p.id);
+        let tentativa = match &self.rede {
+            None => Err("Soulseek desligado".to_owned()),
+            Some(r) => {
+                let ja = if pessoa {
+                    self.buscas
+                        .pode(agora)
+                        .and_then(|()| r.buscar(&termo))
+                        .map(|t| (t, false))
+                } else {
+                    Err(String::new())
+                };
+                ja.or_else(|_| r.buscar_automatica(&termo).map(|t| (t, true)))
+            }
+        };
         match tentativa {
             Err(e) => {
                 self.buscas.esperando = true;
@@ -557,13 +601,17 @@ impl Esteira {
                         .mover(&p.id, Estado::Buscando, &format!("esperando para buscar ({e})"))?;
                 }
             }
-            Ok(token) => {
-                self.buscas.recentes.push_back(agora);
+            Ok((token, automatica)) => {
+                if !automatica {
+                    self.buscas.recentes.push_back(agora);
+                    self.buscas.pela_pessoa.insert(p.id.clone());
+                }
                 self.buscas.ativas.insert(
                     token,
                     Coleta {
                         pedido: p.id.clone(),
                         inicio: agora,
+                        automatica,
                         respostas: Vec::new(),
                         publicadas: 0,
                         publicada_em: agora,
@@ -573,7 +621,11 @@ impl Esteira {
                     self.pedidos.mover_com(
                         &p.id,
                         Estado::Buscando,
-                        "buscando no Soulseek",
+                        if automatica {
+                            "buscando no Soulseek (vez das automáticas)"
+                        } else {
+                            "buscando no Soulseek"
+                        },
                         &json!({"termo": termo}),
                         None,
                     )?;
@@ -600,8 +652,9 @@ impl Esteira {
         if let Err(e) = self.coletar(agora, false) {
             tracing::warn!("esteira: buscas: {e}");
         }
-        if self.buscas.esperando && self.buscas.pode(agora).is_ok() {
+        if self.buscas.esperando && (self.buscas.pode(agora).is_ok() || agora - self.buscas.tentou_em >= TENTAR_VEZ_S) {
             self.buscas.esperando = false;
+            self.buscas.tentou_em = agora;
             if let Err(e) = self.retomar_buscas_esperando() {
                 tracing::warn!("esteira: buscas esperando: {e}");
             }
@@ -628,12 +681,9 @@ impl Esteira {
             .collect();
         // o banco devolve do mais recente para o mais antigo; no mesmo milissegundo, vale essa ordem
         esperando.reverse();
-        esperando.sort_by_key(|p| p.criado);
+        esperando.sort_by_key(|p| (prioridade(p), p.criado));
         for p in esperando {
-            if self.buscas.pode(self.agora()).is_err() {
-                self.buscas.esperando = true;
-                break;
-            }
+            // a vez das automáticas é uma por intervalo: as outras tentam de novo daqui a pouco
             self.iniciar_busca(&p)?;
         }
         Ok(())
@@ -651,7 +701,8 @@ impl Esteira {
             };
             if let Some(c) = self.buscas.ativas.get_mut(&t) {
                 c.respostas.extend(novas);
-                if fechar || c.respostas.len() >= MAX_RESPOSTAS || agora - c.inicio >= JANELA_S {
+                let janela = if c.automatica { JANELA_AUTO_S } else { JANELA_S };
+                if fechar || c.respostas.len() >= MAX_RESPOSTAS || agora - c.inicio >= janela {
                     prontas.push(t);
                 } else if c.respostas.len() > c.publicadas && agora - c.publicada_em >= PARCIAL_S {
                     c.publicadas = c.respostas.len();

@@ -54,6 +54,9 @@ fn r(usuario: &str) -> Resposta {
 struct Mundo {
     respostas: Vec<Resposta>,
     buscas: Vec<String>,
+    /// a vez das automáticas está fechada (o servidor só deixa uma por intervalo)
+    sem_vez: bool,
+    automaticas: usize,
     baixados: Vec<(String, Vec<String>, PathBuf)>,
     lista: Vec<Transf>,
     cancelados: Vec<(String, Vec<String>)>,
@@ -105,6 +108,13 @@ impl Rede for Falsa {
         }
         m.buscas.push(termo.into());
         Ok(m.buscas.len() as u32)
+    }
+    fn buscar_automatica(&self, termo: &str) -> Result<u32, String> {
+        if self.m().sem_vez {
+            return Err("próxima busca automática em 12 min".into());
+        }
+        self.m().automaticas += 1;
+        self.buscar(termo)
     }
     fn respostas(&self, _token: u32, desde: usize) -> Vec<Resposta> {
         self.m().respostas.iter().skip(desde).cloned().collect()
@@ -189,7 +199,7 @@ impl Amb {
 
     /// A janela da busca passou: fecha e ranqueia.
     fn fim_da_busca(&mut self) {
-        self.passar(JANELA_S + 1.0);
+        self.passar(JANELA_AUTO_S + 1.0);
         self.e.coletar(self.e.agora(), false).unwrap();
     }
 
@@ -599,48 +609,40 @@ fn rede_fora_na_criacao_retoma_depois() {
 #[test]
 fn limites_de_busca_e_idempotencia() {
     let mut a = Amb::new("pedir-limites", vec![r("a")]);
-    let p =
+    a.rede.m().sem_vez = true;
+    let pedir = |a: &mut Amb, consulta: &str, idem: Option<&str>| {
         a.e.pedir(&PedidoDeBusca {
-            consulta: "primeira",
-            origem: "teste",
-            chave_idem: Some("k1"),
+            consulta,
+            origem: "app",
+            chave_idem: idem,
             ..Default::default()
         })
-        .unwrap();
-    let q =
-        a.e.pedir(&PedidoDeBusca {
-            consulta: "segunda",
-            origem: "teste",
-            ..Default::default()
-        })
-        .unwrap();
-    assert!(a.motivos(&q.id).last().unwrap().contains("busca muito seguida"));
+        .unwrap()
+    };
+    let p = pedir(&mut a, "primeira", Some("k1"));
+    let q = pedir(&mut a, "segunda", None);
+    // a da pessoa logo em seguida espera o intervalo; a vez das automáticas está fechada
+    assert!(a.motivos(&q.id).last().unwrap().contains("próxima busca automática"));
     assert_eq!(a.rede.m().buscas.len(), 1);
-    let de_novo =
-        a.e.pedir(&PedidoDeBusca {
-            consulta: "primeira",
-            origem: "teste",
-            chave_idem: Some("k1"),
-            ..Default::default()
-        })
-        .unwrap();
-    assert_eq!(de_novo.id, p.id);
+    assert_eq!(pedir(&mut a, "primeira", Some("k1")).id, p.id);
     // passado o intervalo, o relógio busca a que esperava
     a.passar(INTERVALO_MIN_S + 1.0);
     a.conferir();
     assert_eq!(a.rede.m().buscas.len(), 2);
+    assert_eq!(a.rede.m().automaticas, 0, "as duas foram da pessoa");
 }
 
-/// Muitos pedidos de uma vez: cada busca que esperava começa assim que o intervalo deixa (no tique de
-/// segundo em segundo), do mais antigo para o mais novo, sem esperar a conferência de 20 em 20 s.
+/// Muitos pedidos da pessoa de uma vez: cada busca que esperava começa assim que o intervalo deixa
+/// (no tique de segundo em segundo), do mais antigo para o mais novo.
 #[test]
 fn buscas_esperando_comecam_logo() {
     let mut a = Amb::new("pedir-fila-buscas", vec![r("a")]);
+    a.rede.m().sem_vez = true;
     let ids: Vec<String> = (0..4)
         .map(|i| {
             a.e.pedir(&PedidoDeBusca {
                 consulta: &format!("album {i}"),
-                origem: "teste",
+                origem: "app",
                 ..Default::default()
             })
             .unwrap()
@@ -663,6 +665,33 @@ fn buscas_esperando_comecam_logo() {
         "na ordem dos pedidos"
     );
     assert_eq!(ids.len(), 4);
+}
+
+/// Pedidos automáticos (Spotify) nunca usam a busca comum: esperam a vez que o servidor dá para isso,
+/// e quando ela abre vai antes o que tem mais chance de achar (álbum antes de faixa solta).
+#[test]
+fn automaticas_so_na_vez_do_servidor_e_album_primeiro() {
+    let mut a = Amb::new("pedir-automaticas", vec![r("a")]);
+    a.rede.m().sem_vez = true;
+    let pedir = |a: &mut Amb, consulta: &str, tipo: Tipo| {
+        a.e.pedir(&PedidoDeBusca {
+            consulta,
+            tipo,
+            origem: "spotify",
+            auto: true,
+            ..Default::default()
+        })
+        .unwrap()
+    };
+    let f = pedir(&mut a, "faixa solta", Tipo::Faixa);
+    pedir(&mut a, "um album", Tipo::Album);
+    assert!(a.rede.m().buscas.is_empty(), "nada pela busca comum");
+    assert!(a.motivos(&f.id).last().unwrap().contains("próxima busca automática"));
+    a.rede.m().sem_vez = false;
+    a.passar(TENTAR_VEZ_S + 1.0);
+    a.e.tique();
+    assert_eq!(a.rede.m().buscas, ["um album", "faixa solta"]);
+    assert_eq!(a.rede.m().automaticas, 2);
 }
 
 #[test]

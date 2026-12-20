@@ -10041,6 +10041,10 @@ t-9ceae5df = Síť pro sdílení hudby přímo v přehrávači.
 # tr: Síť Soulseek
 t-5e60bcba = Síť Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: Síť odpověděla před {n} min.
+t-8a109dd1 = Síť odpověděla před { $n } min.
+
 # pt: A rede respondeu.
 # tr: Síť odpověděla.
 t-3121cebd = Síť odpověděla.
@@ -10152,6 +10156,14 @@ t-0b52327f = Hledat hudbu
 # pt: Buscar nos arquivos
 # tr: Hledat v souborech
 t-5f0954c7 = Hledat v souborech
+
+# pt: Buscas automáticas
+# tr: Automatická hledání
+t-6b7ffd90 = Automatická hledání
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Hledání, která dřív něco našla, se několikrát za sebou vrátila prázdná. Server obvykle na chvíli zadrží hledání účtu po mnoha dotazech v krátkém čase. Automatická hledání jsem pozastavil; počkej pár hodin a zkus to znovu.
+t-4d98d75d = Hledání, která dřív něco našla, se několikrát za sebou vrátila prázdná. Server obvykle na chvíli zadrží hledání účtu po mnoha dotazech v krátkém čase. Automatická hledání jsem pozastavil; počkej pár hodin a zkus to znovu.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Každá položka se hledá sama, jedna za {m} min, střídavě. Nové nálezy otevřou kartu a upozorní vás.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Soubory se nepodařilo zobrazit
 # tr: Účet nemám
 t-e809f7a5 = Účet nemám
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek přestal odpovídat na tvá hledání
+t-1b7acf7c = Soulseek přestal odpovídat na tvá hledání
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Jméno je veřejné: všichni na síti ho vidí. Heslo nejde obnovit: uschovejte si ho a nepoužívejte heslo z jiného webu. Není potřeba e-mail ani registrace.
 t-9c92699b = Jméno je veřejné: všichni na síti ho vidí. Heslo nejde obnovit: uschovejte si ho a nepoužívejte heslo z jiného webu. Není potřeba e-mail ani registrace.
@@ -10488,6 +10504,10 @@ t-d645488f = Omezená složka: uživatel ji zpřístupňuje jen přátelům; ž�
 # pt: Pasta sem arquivos
 # tr: Složka bez souborů
 t-338941d5 = Složka bez souborů
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Pozastaveno: tvá hledání se vrátila prázdná poté, co dříve něco našla, což je znamení, že server zadržuje hledání tohoto účtu. Obnoví se samy, až některé tvé hledání něco najde.
+t-44e15860 = Pozastaveno: tvá hledání se vrátila prázdná poté, co dříve něco našla, což je znamení, že server zadržuje hledání tohoto účtu. Obnoví se samy, až některé tvé hledání něco najde.
 
 # pt: Pausar tudo
 # tr: Pozastavit vše
@@ -10585,6 +10605,10 @@ t-ff7293fb = VELIKOST
 # tr: TCP {porta} · {estado_porta}. Test otevře stránku Soulseeku v prohlížeči
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Test otevře stránku Soulseeku v prohlížeči
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Zkus méně slov, jiný pravopis nebo bez roku. Tvůj naslouchací port je zavřený, takže odpovídají jen uživatelé s otevřeným portem: přijde méně výsledků.
+t-4aa703bd = Zkus méně slov, jiný pravopis nebo bez roku. Tvůj naslouchací port je zavřený, takže odpovídají jen uživatelé s otevřeným portem: přijde méně výsledků.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Zkuste méně slov, jiný pravopis nebo bez roku. Opožděné odpovědi ještě mohou přijít.
 t-18b6b74c = Zkuste méně slov, jiný pravopis nebo bez roku. Opožděné odpovědi ještě mohou přijít.
@@ -10620,6 +10644,10 @@ t-d06b6812 = UŽIVATEL
 # pt: Um por pessoa; o resto espera na fila
 # tr: Jedno na osobu; ostatní čekají ve frontě
 t-3c8520ad = Jedno na osobu; ostatní čekají ve frontě
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Jedno každých {n} min, cestou, kterou pro to server nabízí, aby účet nebyl zablokován. Tvá hledání odcházejí hned.
+t-d63073f2 = Jedno každých { $n } min, cestou, kterou pro to server nabízí, aby účet nebyl zablokován. Tvá hledání odcházejí hned.
 
 # pt: Uma conta, sem cadastro
 # tr: Jeden účet, bez registrace
@@ -11849,6 +11877,10 @@ t-bf19d938 = Stahují se poslední
 # tr: Stáhnout chybějící
 t-ebfdbc1a = Stáhnout chybějící
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Hledání pozastavena: Soulseek přestal odpovídat na tvá hledání. Pokračuji sám, až některé tvé hledání zase něco najde.
+t-f9de7604 = Hledání pozastavena: Soulseek přestal odpovídat na tvá hledání. Pokračuji sám, až některé tvé hledání zase něco najde.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Klikni na „{a0}“, přihlas se do Spotify a pak klikni na „{a1}“. Při mnoha playlistech to může trvat několik minut.
 t-21fd3c9b = Klikni na „{ $a0 }“, přihlas se do Spotify a pak klikni na „{ $a1 }“. Při mnoha playlistech to může trvat několik minut.
@@ -12025,6 +12057,10 @@ t-d876f02c = Přenést do Audiophile
 # tr: Všechno se vejde do jednoho dne
 t-6b04beb9 = Všechno se vejde do jednoho dne
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Jedno hledání každých {n} min, záměrně pomalu, aby tvůj účet Soulseek nebyl zablokován: {tempo} na zbytek.
+t-c6e071ac = Jedno hledání každých { $n } min, záměrně pomalu, aby tvůj účet Soulseek nebyl zablokován: { $tempo } na zbytek.
+
 # pt: Ver as playlists
 # tr: Zobrazit playlisty
 t-4b67b3c9 = Zobrazit playlisty
@@ -12036,6 +12072,14 @@ t-c2a4417a = Zpět na průběh
 # pt: Volte para cá
 # tr: Vrať se sem
 t-05d8efa8 = Vrať se sem
+
+# pt: cerca de {n} dias
+# tr: asi {n} dní
+t-c4d65fe3 = asi { $n } dní
+
+# pt: cerca de {n} horas
+# tr: asi {n} hodin
+t-7a774e65 = asi { $n } hodin
 
 # pt: de {a0} já na coleção
 # tr: z {a0} už ve sbírce
@@ -12056,6 +12100,10 @@ t-373617d1 = chybí { $a0 }
 # pt: já na coleção
 # tr: už ve sbírce
 t-33d98314 = už ve sbírce
+
+# pt: menos de uma hora
+# tr: méně než hodina
+t-6960a553 = méně než hodina
 
 # pt: para baixar
 # tr: ke stažení
@@ -12525,6 +12573,10 @@ t-b67df90a = Něco ve spektru nevypadá bezeztrátově
 # tr: Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
 t-05c8406e = Interpret, album, skladba…  (-slovo vylučuje, *část hledá konec)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Hledání zase nachází výsledky. Automatická hledání pokračují.
+t-a0d3fbf0 = Hledání zase nachází výsledky. Automatická hledání pokračují.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Porty Soulseeku jsou obsazené a {programa} je otevřen. Zavřete ho a znovu se připojte, nebo změňte rozsah portů v nastavení.
 t-508a9411 = Porty Soulseeku jsou obsazené a { $programa } je otevřen. Zavřete ho a znovu se připojte, nebo změňte rozsah portů v nastavení.
@@ -12728,6 +12780,10 @@ t-f581205c = Nastavení Soulseeku nešlo uložit: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek nešel spustit: {e}
 t-45f3acd2 = Soulseek nešel spustit: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek přestal odpovídat na tvá hledání. Automatická hledání jsem pozastavil, aby se účet nezhoršil.
+t-993be8a4 = Soulseek přestal odpovídat na tvá hledání. Automatická hledání jsem pozastavil, aby se účet nezhoršil.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrum sahá až nahoru, jako u skutečného FLAC

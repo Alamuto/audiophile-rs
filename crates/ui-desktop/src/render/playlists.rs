@@ -616,6 +616,15 @@ impl Casca {
                     self.abrir_rede_slsk();
                     self.slsk.outro_programa = Some("Nicotine+");
                 }
+                // a conta que parou de achar: buscas automáticas pausadas e um teste velho
+                "soulseek_parado" => {
+                    self.slsk_demo("soulseek");
+                    self.slsk.buscas_paradas = true;
+                    self.slsk.teste = crate::slsk_ui::TesteBusca::Respondeu(0);
+                    self.slsk.teste_em = std::time::Instant::now().checked_sub(std::time::Duration::from_secs(7200));
+                    self.slsk.porta = Some(Err("UPnP".into()));
+                    self.abrir_rede_slsk();
+                }
                 "soulseek_entrar" => {
                     self.ir(Tela::Soulseek);
                     self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::Entrar), window, cx);

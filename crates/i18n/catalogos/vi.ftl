@@ -10041,6 +10041,10 @@ t-9ceae5df = Mạng chia sẻ nhạc, ngay trong trình phát.
 # tr: Mạng Soulseek
 t-5e60bcba = Mạng Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: Mạng đã phản hồi cách đây {n} phút.
+t-8a109dd1 = Mạng đã phản hồi cách đây { $n } phút.
+
 # pt: A rede respondeu.
 # tr: Mạng đã phản hồi.
 t-3121cebd = Mạng đã phản hồi.
@@ -10152,6 +10156,14 @@ t-0b52327f = Tìm nhạc
 # pt: Buscar nos arquivos
 # tr: Tìm trong tệp
 t-5f0954c7 = Tìm trong tệp
+
+# pt: Buscas automáticas
+# tr: Tìm kiếm tự động
+t-6b7ffd90 = Tìm kiếm tự động
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Những lần tìm kiếm trước đây có kết quả đã trả về trống nhiều lần liên tiếp. Máy chủ thường giữ tìm kiếm của một tài khoản trong một thời gian sau khi có quá nhiều tìm kiếm trong thời gian ngắn. Tôi đã tạm dừng tìm kiếm tự động; hãy đợi vài giờ rồi thử lại.
+t-4d98d75d = Những lần tìm kiếm trước đây có kết quả đã trả về trống nhiều lần liên tiếp. Máy chủ thường giữ tìm kiếm của một tài khoản trong một thời gian sau khi có quá nhiều tìm kiếm trong thời gian ngắn. Tôi đã tạm dừng tìm kiếm tự động; hãy đợi vài giờ rồi thử lại.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Mỗi mục được tìm riêng, cứ {m} phút một mục, luân phiên. Kết quả mới sẽ mở một tab và thông báo cho bạn.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Không xem được các tệp
 # tr: Tôi chưa có tài khoản
 t-e809f7a5 = Tôi chưa có tài khoản
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek đã ngừng phản hồi các tìm kiếm của bạn
+t-1b7acf7c = Soulseek đã ngừng phản hồi các tìm kiếm của bạn
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Tên là công khai: mọi người trên mạng đều thấy. Mật khẩu không thể khôi phục: hãy giữ kỹ và đừng dùng lại mật khẩu của trang khác. Không cần email hay đăng ký.
 t-9c92699b = Tên là công khai: mọi người trên mạng đều thấy. Mật khẩu không thể khôi phục: hãy giữ kỹ và đừng dùng lại mật khẩu của trang khác. Không cần email hay đăng ký.
@@ -10488,6 +10504,10 @@ t-d645488f = Thư mục hạn chế: người dùng chỉ chia sẻ cho bạn b�
 # pt: Pasta sem arquivos
 # tr: Thư mục không có tệp
 t-338941d5 = Thư mục không có tệp
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Đã tạm dừng: các tìm kiếm của bạn trả về trống sau khi đã từng tìm thấy kết quả, dấu hiệu máy chủ đang giữ tìm kiếm của tài khoản này. Chúng sẽ tự tiếp tục khi có một tìm kiếm của bạn tìm thấy gì đó.
+t-44e15860 = Đã tạm dừng: các tìm kiếm của bạn trả về trống sau khi đã từng tìm thấy kết quả, dấu hiệu máy chủ đang giữ tìm kiếm của tài khoản này. Chúng sẽ tự tiếp tục khi có một tìm kiếm của bạn tìm thấy gì đó.
 
 # pt: Pausar tudo
 # tr: Tạm dừng tất cả
@@ -10585,6 +10605,10 @@ t-ff7293fb = KÍCH THƯỚC
 # tr: TCP {porta} · {estado_porta}. Việc kiểm tra mở trang Soulseek trong trình duyệt
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Việc kiểm tra mở trang Soulseek trong trình duyệt
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Thử ít từ hơn, cách viết khác hoặc bỏ năm. Cổng nghe của bạn đang đóng, nên chỉ những người dùng mở cổng mới phản hồi: sẽ có ít kết quả hơn.
+t-4aa703bd = Thử ít từ hơn, cách viết khác hoặc bỏ năm. Cổng nghe của bạn đang đóng, nên chỉ những người dùng mở cổng mới phản hồi: sẽ có ít kết quả hơn.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Hãy thử ít từ hơn, cách viết khác hoặc bỏ năm. Phản hồi đến muộn vẫn có thể xuất hiện.
 t-18b6b74c = Hãy thử ít từ hơn, cách viết khác hoặc bỏ năm. Phản hồi đến muộn vẫn có thể xuất hiện.
@@ -10620,6 +10644,10 @@ t-d06b6812 = NGƯỜI DÙNG
 # pt: Um por pessoa; o resto espera na fila
 # tr: Mỗi người một lượt; những người còn lại chờ trong hàng đợi
 t-3c8520ad = Mỗi người một lượt; những người còn lại chờ trong hàng đợi
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Mỗi {n} phút một lần, qua đường máy chủ cung cấp cho việc này, để tài khoản không bị chặn. Các tìm kiếm của bạn được gửi ngay.
+t-d63073f2 = Mỗi { $n } phút một lần, qua đường máy chủ cung cấp cho việc này, để tài khoản không bị chặn. Các tìm kiếm của bạn được gửi ngay.
 
 # pt: Uma conta, sem cadastro
 # tr: Một tài khoản, không cần đăng ký
@@ -11849,6 +11877,10 @@ t-bf19d938 = Đang tải những bài cuối
 # tr: Tải phần còn thiếu
 t-ebfdbc1a = Tải phần còn thiếu
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Đã tạm dừng tìm kiếm: Soulseek đã ngừng phản hồi các tìm kiếm của bạn. Tôi sẽ tự tiếp tục khi một tìm kiếm của bạn tìm thấy lại gì đó.
+t-f9de7604 = Đã tạm dừng tìm kiếm: Soulseek đã ngừng phản hồi các tìm kiếm của bạn. Tôi sẽ tự tiếp tục khi một tìm kiếm của bạn tìm thấy lại gì đó.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Nhấn “{a0}”, đăng nhập Spotify rồi nhấn “{a1}”. Với nhiều playlist, có thể mất vài phút.
 t-21fd3c9b = Nhấn “{ $a0 }”, đăng nhập Spotify rồi nhấn “{ $a1 }”. Với nhiều playlist, có thể mất vài phút.
@@ -12025,6 +12057,10 @@ t-d876f02c = Đưa vào Audiophile
 # tr: Mọi thứ gọn trong một ngày
 t-6b04beb9 = Mọi thứ gọn trong một ngày
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Mỗi {n} phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại {tempo}.
+t-c6e071ac = Mỗi { $n } phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại { $tempo }.
+
 # pt: Ver as playlists
 # tr: Xem playlist
 t-4b67b3c9 = Xem playlist
@@ -12036,6 +12072,14 @@ t-c2a4417a = Quay lại tiến trình
 # pt: Volte para cá
 # tr: Quay lại đây
 t-05d8efa8 = Quay lại đây
+
+# pt: cerca de {n} dias
+# tr: khoảng {n} ngày
+t-c4d65fe3 = khoảng { $n } ngày
+
+# pt: cerca de {n} horas
+# tr: khoảng {n} giờ
+t-7a774e65 = khoảng { $n } giờ
 
 # pt: de {a0} já na coleção
 # tr: trên {a0} đã có trong bộ sưu tập
@@ -12056,6 +12100,10 @@ t-373617d1 = thiếu { $a0 }
 # pt: já na coleção
 # tr: đã có trong bộ sưu tập
 t-33d98314 = đã có trong bộ sưu tập
+
+# pt: menos de uma hora
+# tr: chưa đến một giờ
+t-6960a553 = chưa đến một giờ
 
 # pt: para baixar
 # tr: để tải
@@ -12525,6 +12573,10 @@ t-b67df90a = Có gì đó trong phổ không giống lossless
 # tr: Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
 t-05c8406e = Nghệ sĩ, album, bài…  (-từ để loại trừ, *phần khớp cuối)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Các tìm kiếm đã tìm lại được kết quả. Các tìm kiếm tự động vẫn tiếp tục.
+t-a0d3fbf0 = Các tìm kiếm đã tìm lại được kết quả. Các tìm kiếm tự động vẫn tiếp tục.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Các cổng Soulseek đang bận, và {programa} đang mở. Hãy đóng nó rồi kết nối lại, hoặc đổi dải cổng trong cài đặt.
 t-508a9411 = Các cổng Soulseek đang bận, và { $programa } đang mở. Hãy đóng nó rồi kết nối lại, hoặc đổi dải cổng trong cài đặt.
@@ -12728,6 +12780,10 @@ t-f581205c = Không lưu được cài đặt Soulseek: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Không bật được Soulseek: {e}
 t-45f3acd2 = Không bật được Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek đã ngừng phản hồi các tìm kiếm của bạn. Tôi đã tạm dừng tìm kiếm tự động để tài khoản không tệ hơn.
+t-993be8a4 = Soulseek đã ngừng phản hồi các tìm kiếm của bạn. Tôi đã tạm dừng tìm kiếm tự động để tài khoản không tệ hơn.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Phổ lên tới đỉnh, như một FLAC thật

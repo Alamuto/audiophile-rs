@@ -548,10 +548,24 @@ Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas
    desde 16/12; compartilha 869 arquivos) e a captura diz "Nada compartilhado ainda": era o perfil novo de outra
    pessoa, baixando uma lista do Spotify. Causas: a esteira fazia no máximo 60 buscas por hora (1 a cada 5 s, 4
    juntas); o Spotify só abria pedido novo com menos de 6 andando, contando os que baixavam; e cada faixa era uma
-   busca. Agora: limites `LimitesBusca::ATUAL` (1 a cada 3 s, 6 juntas, 180/h), até 6 buscando e 40 andando,
-   faixas do mesmo álbum numa busca de álbum com `faltam`, e "não achado" só volta sozinho depois de 7 dias (até 3
-   vezes). Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
-   download): antes 500 buscas e 8,7 h; depois 180 buscas e 0,9 h.
+   busca. Agora: até 6 buscando e 40 andando, faixas do mesmo álbum numa busca de álbum com `faltam`, e "não
+   achado" só volta sozinho depois de 7 dias (até 3 vezes).
+   **Depois (mesmo dia): conta de um amigo parou de achar qualquer coisa** ("linkin park" com 0 resultados, logo depois
+   de ~55 buscas automáticas em rajada). Decisão do usuário: as automáticas nunca podem disparar o bloqueio. Agora
+   elas só saem pela wishlist do servidor (`WishlistSearch`, código 103), uma por intervalo que o servidor manda
+   (`WishlistInterval`, código 104: "quase sempre 12 minutos, 2 para privilegiados" segundo o SLSKPROTOCOL do
+   Nicotine+, que faz uma por intervalo em `_do_next_wishlist_search`), dividindo a vez com a wishlist da pessoa
+   (`slsk_client::vez`). Pedidos feitos pela pessoa (origem `app`/`celular`, primeira busca) saem como busca comum em
+   `LimitesBusca::PESSOA` (1 a cada 10 s, 3 juntas, 20/h); o resto espera a vez, álbum antes de faixa e nova tentativa
+   por último. Cada automática junta respostas por 40 s. Se duas buscas da pessoa seguidas voltam vazias depois de
+   outras terem achado, o cliente pausa as automáticas (`Evento::BuscasPararam`) até uma voltar a achar; a busca
+   vazia e o diagnóstico da rede dizem a causa, e o diagnóstico refaz a busca de teste se ela tem mais de 5 min.
+   Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
+   download): 1.1.0, 500 buscas comuns em 8,7 h (em rajada); agora 180 buscas pela wishlist em 36 h. 500 álbuns
+   inteiros = 500 buscas ≈ 100 h (uns 4 dias). Hipóteses conferidas no código: a busca de teste já exigia um
+   resultado real que confere com "love" (não "qualquer sinal"); porta fechada recebe resultados pela conexão
+   indireta (teste novo `quem_esta_com_a_porta_fechada_recebe_resultados_pela_conexao_indireta`); o Nicotine+ não
+   olha se quem busca compartilha. Falta o log da conta do amigo para confirmar o bloqueio.
 3. **Tutorial sem beco para quem chega sem nada.** Percorrido num perfil vazio (`--portatil`, capturas por
    `PrintWindow`, demos novas `--abrir guia_vazio` e `guia_vazio_celular`). Travas achadas: pasta vazia ficava em
    "atenção" para sempre; Baixar não tinha sugestão nem saída; Celular sem celular não terminava; no celular, Receber

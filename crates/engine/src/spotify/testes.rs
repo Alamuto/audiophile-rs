@@ -410,15 +410,16 @@ fn vigia_so_reconhece_o_que_terminou_de_baixar() {
     assert_eq!(procurar_em(&d, antes, &mut vistos), None);
 }
 
-/// Medida do ritmo (retorno de 20/12): 500 faixas de uma lista falsa, sem rede. A esteira é simulada com os
-/// limites de busca dela ([`core_pipeline::esteira::LimitesBusca`]): cada busca junta respostas por
-/// [`core_pipeline::esteira::JANELA_S`], 3 em 10 não acham nada e o resto baixa em 8 minutos.
-/// "Antes" refaz a regra da 1.1.0 (6 andando contando os downloads, uma busca por faixa, 60 buscas por
-/// hora); "depois" usa o lote de verdade, com o banco. `cargo test -p engine ritmo -- --nocapture` mostra
-/// os números.
+/// Medida do ritmo (retorno de 20/12): 500 faixas de uma lista falsa, sem rede. 3 em 10 buscas não
+/// acham nada e o resto baixa em 8 minutos. "Antes" refaz a regra da 1.1.0 (6 andando contando os
+/// downloads, uma busca comum por faixa, até 60 por hora: foi esse tipo de rajada que fez o servidor
+/// parar de responder às buscas de uma conta). "Depois" usa o lote de verdade, com o banco, e a vez
+/// das automáticas: uma busca pela wishlist do servidor a cada 12 min (+5 s de folga), juntando
+/// respostas por [`core_pipeline::esteira::JANELA_AUTO_S`]. `cargo test -p engine ritmo -- --nocapture`
+/// mostra os números.
 #[test]
 fn ritmo_de_uma_lista_grande_antes_e_depois() {
-    use core_pipeline::esteira::{JANELA_S, LimitesBusca};
+    use core_pipeline::esteira::{JANELA_AUTO_S, JANELA_S, LimitesBusca};
     use std::collections::VecDeque;
 
     const BAIXAR_S: i64 = 8 * 60;
@@ -431,6 +432,7 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
     }
     struct Sim {
         limites: LimitesBusca,
+        janela: f64,
         pedidos: Vec<(E, String, usize)>,
         recentes: VecDeque<f64>,
         buscas: usize,
@@ -452,7 +454,7 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
                             mud.push((p.1.clone(), "buscando"));
                         }
                     }
-                    E::Buscando(t0) if (t - t0) as f64 >= JANELA_S => {
+                    E::Buscando(t0) if (t - t0) as f64 >= self.janela => {
                         ativas -= 1;
                         if self.buscas % 10 < 3 {
                             p.0 = E::Fim;
@@ -504,6 +506,7 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
     // antes: a regra da 1.1.0, à mão
     let mut s = Sim {
         limites: LimitesBusca::ANTES,
+        janela: JANELA_S,
         pedidos: Vec::new(),
         recentes: VecDeque::new(),
         buscas: 0,
@@ -542,7 +545,12 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
     assert_eq!(m.spotify_andamento().unwrap().na_fila, total);
     let inicio = hoje(agora_s()) + 60;
     let s = std::cell::RefCell::new(Sim {
-        limites: LimitesBusca::ATUAL,
+        limites: LimitesBusca {
+            intervalo_s: 725.0,
+            juntas: usize::MAX,
+            por_hora: usize::MAX,
+        },
+        janela: JANELA_AUTO_S,
         pedidos: Vec::new(),
         recentes: VecDeque::new(),
         buscas: 0,
@@ -570,7 +578,7 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
         Ok(p.id)
     };
     let (mut t, mut acabou_depois) = (0i64, 0i64);
-    while t < 7 * DIA {
+    while t < 14 * DIA {
         if t % 15 == 0 {
             m.spotify_lote(inicio + t, pedir).unwrap();
         }
@@ -594,5 +602,10 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
     );
     assert!(acabou_antes > 0 && acabou_depois > 0);
     assert!(buscas_depois * 2 < buscas_antes, "o mesmo álbum numa busca só");
-    assert!(acabou_depois * 5 < acabou_antes, "bem mais rápido");
+    // devagar de propósito: o tempo é o das buscas, uma por vez do servidor
+    let previsto = crate::rede::tempo_das_buscas(buscas_depois, 720).as_secs() as i64;
+    assert!(
+        acabou_depois <= previsto + 3600,
+        "{acabou_depois} s; previsto {previsto} s"
+    );
 }

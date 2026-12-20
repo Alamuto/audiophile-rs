@@ -10041,6 +10041,10 @@ t-9ceae5df = A rede de partilha de música, dentro do leitor.
 # tr: A rede do Soulseek
 t-5e60bcba = A rede do Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: A rede respondeu há {n} min.
+t-8a109dd1 = A rede respondeu há { $n } min.
+
 # pt: A rede respondeu.
 # tr: A rede respondeu.
 t-3121cebd = A rede respondeu.
@@ -10152,6 +10156,14 @@ t-0b52327f = Pesquisar música
 # pt: Buscar nos arquivos
 # tr: Pesquisar nos ficheiros
 t-5f0954c7 = Pesquisar nos ficheiros
+
+# pt: Buscas automáticas
+# tr: Pesquisas automáticas
+t-6b7ffd90 = Pesquisas automáticas
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: As pesquisas que antes encontravam coisas voltaram vazias várias vezes seguidas. O servidor costuma reter as pesquisas de uma conta durante algum tempo depois de muitas em pouco tempo. Pausei as pesquisas automáticas; espera algumas horas e tenta de novo.
+t-4d98d75d = As pesquisas que antes encontravam coisas voltaram vazias várias vezes seguidas. O servidor costuma reter as pesquisas de uma conta durante algum tempo depois de muitas em pouco tempo. Pausei as pesquisas automáticas; espera algumas horas e tenta de novo.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Cada item é pesquisado individualmente, um a cada {m} min, em rotação. Os novos resultados abrem um separador e avisam.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Não foi possível ver os ficheiros
 # tr: Não tenho conta
 t-e809f7a5 = Não tenho conta
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: O Soulseek deixou de responder às tuas pesquisas
+t-1b7acf7c = O Soulseek deixou de responder às tuas pesquisas
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: O nome é público: toda a rede o vê. A palavra-passe não pode ser recuperada: guarde-a e não repita a de outro site. Não é preciso e-mail nem registo.
 t-9c92699b = O nome é público: toda a rede o vê. A palavra-passe não pode ser recuperada: guarde-a e não repita a de outro site. Não é preciso e-mail nem registo.
@@ -10488,6 +10504,10 @@ t-d645488f = Pasta restrita: o utilizador só a partilha com amigos; o pedido po
 # pt: Pasta sem arquivos
 # tr: Pasta sem ficheiros
 t-338941d5 = Pasta sem ficheiros
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Em pausa: as tuas pesquisas voltaram vazias depois de terem encontrado coisas, sinal de que o servidor está a reter as pesquisas desta conta. Retomam sozinhas quando uma das tuas pesquisas encontrar algo.
+t-44e15860 = Em pausa: as tuas pesquisas voltaram vazias depois de terem encontrado coisas, sinal de que o servidor está a reter as pesquisas desta conta. Retomam sozinhas quando uma das tuas pesquisas encontrar algo.
 
 # pt: Pausar tudo
 # tr: Pausar tudo
@@ -10585,6 +10605,10 @@ t-ff7293fb = TAMANHO
 # tr: TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. O teste abre a página do Soulseek no navegador
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Tenta menos palavras, outra grafia ou sem o ano. A tua porta de escuta está fechada, por isso só respondem os utilizadores com a porta aberta: chegam menos resultados.
+t-4aa703bd = Tenta menos palavras, outra grafia ou sem o ano. A tua porta de escuta está fechada, por isso só respondem os utilizadores com a porta aberta: chegam menos resultados.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Experimente menos palavras, outra grafia ou sem o ano. Ainda podem chegar respostas atrasadas.
 t-18b6b74c = Experimente menos palavras, outra grafia ou sem o ano. Ainda podem chegar respostas atrasadas.
@@ -10620,6 +10644,10 @@ t-d06b6812 = UTILIZADOR
 # pt: Um por pessoa; o resto espera na fila
 # tr: Um por pessoa; os restantes esperam na fila
 t-3c8520ad = Um por pessoa; os restantes esperam na fila
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As tuas pesquisas saem logo.
+t-d63073f2 = Uma a cada { $n } min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As tuas pesquisas saem logo.
 
 # pt: Uma conta, sem cadastro
 # tr: Uma conta, sem registo
@@ -11849,6 +11877,10 @@ t-bf19d938 = A descarregar as últimas
 # tr: Descarregar o que falta
 t-ebfdbc1a = Descarregar o que falta
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Pesquisas em pausa: o Soulseek deixou de responder às tuas pesquisas. Sigo sozinho quando uma das tuas pesquisas voltar a encontrar algo.
+t-f9de7604 = Pesquisas em pausa: o Soulseek deixou de responder às tuas pesquisas. Sigo sozinho quando uma das tuas pesquisas voltar a encontrar algo.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Clique em “{a0}”, inicie sessão com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode demorar alguns minutos.
 t-21fd3c9b = Clique em “{ $a0 }”, inicie sessão com o Spotify e depois clique em “{ $a1 }”. Com muitas playlists, pode demorar alguns minutos.
@@ -12025,6 +12057,10 @@ t-d876f02c = Trazer para o Audiophile
 # tr: Tudo cabe num só dia
 t-6b04beb9 = Tudo cabe num só dia
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Uma pesquisa a cada {n} min, devagar de propósito para a tua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+t-c6e071ac = Uma pesquisa a cada { $n } min, devagar de propósito para a tua conta do Soulseek não ser bloqueada: { $tempo } para o resto.
+
 # pt: Ver as playlists
 # tr: Ver as playlists
 t-4b67b3c9 = Ver as playlists
@@ -12036,6 +12072,14 @@ t-c2a4417a = Voltar ao progresso
 # pt: Volte para cá
 # tr: Volte para aqui
 t-05d8efa8 = Volte para aqui
+
+# pt: cerca de {n} dias
+# tr: cerca de {n} dias
+t-c4d65fe3 = cerca de { $n } dias
+
+# pt: cerca de {n} horas
+# tr: cerca de {n} horas
+t-7a774e65 = cerca de { $n } horas
 
 # pt: de {a0} já na coleção
 # tr: de {a0} já na coleção
@@ -12056,6 +12100,10 @@ t-373617d1 = faltam { $a0 }
 # pt: já na coleção
 # tr: já na coleção
 t-33d98314 = já na coleção
+
+# pt: menos de uma hora
+# tr: menos de uma hora
+t-6960a553 = menos de uma hora
 
 # pt: para baixar
 # tr: para descarregar
@@ -12525,6 +12573,10 @@ t-b67df90a = Algo no espectro não parece sem perdas
 # tr: Artista, álbum, faixa…  (-palavra exclui, *parte corresponde ao fim)
 t-05c8406e = Artista, álbum, faixa…  (-palavra exclui, *parte corresponde ao fim)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: As pesquisas voltaram a encontrar resultados. As automáticas continuam.
+t-a0d3fbf0 = As pesquisas voltaram a encontrar resultados. As automáticas continuam.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: As portas do Soulseek estão ocupadas e o {programa} está aberto. Feche-o e ligue-se de novo, ou mude o intervalo de portas nas definições.
 t-508a9411 = As portas do Soulseek estão ocupadas e o { $programa } está aberto. Feche-o e ligue-se de novo, ou mude o intervalo de portas nas definições.
@@ -12728,6 +12780,10 @@ t-f581205c = Não foi possível guardar a configuração do Soulseek: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Não foi possível iniciar o Soulseek: {e}
 t-45f3acd2 = Não foi possível iniciar o Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: O Soulseek deixou de responder às tuas pesquisas. Pausei as pesquisas automáticas para a conta não piorar.
+t-993be8a4 = O Soulseek deixou de responder às tuas pesquisas. Pausei as pesquisas automáticas para a conta não piorar.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: O espectro vai até ao fim, como num FLAC verdadeiro

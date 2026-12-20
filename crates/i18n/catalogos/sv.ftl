@@ -10041,6 +10041,10 @@ t-9ceae5df = Nätverket för musikutbyte, inne i spelaren.
 # tr: Soulseek-nätverket
 t-5e60bcba = Soulseek-nätverket
 
+# pt: A rede respondeu há {n} min.
+# tr: Nätverket svarade för {n} min sedan.
+t-8a109dd1 = Nätverket svarade för { $n } min sedan.
+
 # pt: A rede respondeu.
 # tr: Nätverket svarade.
 t-3121cebd = Nätverket svarade.
@@ -10152,6 +10156,14 @@ t-0b52327f = Sök musik
 # pt: Buscar nos arquivos
 # tr: Sök i filer
 t-5f0954c7 = Sök i filer
+
+# pt: Buscas automáticas
+# tr: Automatiska sökningar
+t-6b7ffd90 = Automatiska sökningar
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Sökningar som tidigare hittade saker kom tillbaka tomma flera gånger i rad. Servern brukar hålla tillbaka ett kontos sökningar en stund efter många på kort tid. Jag pausade de automatiska sökningarna; vänta några timmar och försök igen.
+t-4d98d75d = Sökningar som tidigare hittade saker kom tillbaka tomma flera gånger i rad. Servern brukar hålla tillbaka ett kontos sökningar en stund efter många på kort tid. Jag pausade de automatiska sökningarna; vänta några timmar och försök igen.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Varje post söks för sig, en var {m}:e minut, i tur och ordning. Nya fynd öppnar en flik och meddelar dig.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Det gick inte att se filerna
 # tr: Jag har inget konto
 t-e809f7a5 = Jag har inget konto
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek slutade svara på dina sökningar
+t-1b7acf7c = Soulseek slutade svara på dina sökningar
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Namnet är offentligt: alla i nätverket ser det. Lösenordet går inte att återställa: spara det och återanvänd inte ett från en annan webbplats. Ingen e-post eller registrering behövs.
 t-9c92699b = Namnet är offentligt: alla i nätverket ser det. Lösenordet går inte att återställa: spara det och återanvänd inte ett från en annan webbplats. Ingen e-post eller registrering behövs.
@@ -10488,6 +10504,10 @@ t-d645488f = Begränsad mapp: användaren delar den bara med vänner; begäran k
 # pt: Pasta sem arquivos
 # tr: Mapp utan filer
 t-338941d5 = Mapp utan filer
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Pausade: dina sökningar kom tillbaka tomma efter att ha hittat saker tidigare, ett tecken på att servern håller tillbaka sökningarna för kontot. De återupptas av sig själva när någon av dina sökningar hittar något.
+t-44e15860 = Pausade: dina sökningar kom tillbaka tomma efter att ha hittat saker tidigare, ett tecken på att servern håller tillbaka sökningarna för kontot. De återupptas av sig själva när någon av dina sökningar hittar något.
 
 # pt: Pausar tudo
 # tr: Pausa allt
@@ -10585,6 +10605,10 @@ t-ff7293fb = STORLEK
 # tr: TCP {porta} · {estado_porta}. Testet öppnar Soulseek-sidan i webbläsaren
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Testet öppnar Soulseek-sidan i webbläsaren
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Prova färre ord, en annan stavning eller utan året. Din lyssningsport är stängd, så bara användare med öppen port svarar: det kommer färre resultat.
+t-4aa703bd = Prova färre ord, en annan stavning eller utan året. Din lyssningsport är stängd, så bara användare med öppen port svarar: det kommer färre resultat.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Prova färre ord, en annan stavning eller utan år. Sena svar kan fortfarande komma.
 t-18b6b74c = Prova färre ord, en annan stavning eller utan år. Sena svar kan fortfarande komma.
@@ -10620,6 +10644,10 @@ t-d06b6812 = ANVÄNDARE
 # pt: Um por pessoa; o resto espera na fila
 # tr: En per person; resten väntar i kön
 t-3c8520ad = En per person; resten väntar i kön
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: En var {n} min, via den väg servern anvisar för detta, så att kontot inte blockeras. Dina sökningar skickas direkt.
+t-d63073f2 = En var { $n } min, via den väg servern anvisar för detta, så att kontot inte blockeras. Dina sökningar skickas direkt.
 
 # pt: Uma conta, sem cadastro
 # tr: Ett konto, utan registrering
@@ -11849,6 +11877,10 @@ t-bf19d938 = Laddar ner de sista
 # tr: Ladda ner det som saknas
 t-ebfdbc1a = Ladda ner det som saknas
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Sökningar pausade: Soulseek slutade svara på dina sökningar. Jag fortsätter själv när någon av dina sökningar hittar något igen.
+t-f9de7604 = Sökningar pausade: Soulseek slutade svara på dina sökningar. Jag fortsätter själv när någon av dina sökningar hittar något igen.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Klicka på ”{a0}”, logga in med Spotify och klicka sedan på ”{a1}”. Med många spellistor kan det ta några minuter.
 t-21fd3c9b = Klicka på ”{ $a0 }”, logga in med Spotify och klicka sedan på ”{ $a1 }”. Med många spellistor kan det ta några minuter.
@@ -12025,6 +12057,10 @@ t-d876f02c = Hämta till Audiophile
 # tr: Allt får plats på en dag
 t-6b04beb9 = Allt får plats på en dag
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: En sökning var {n} min, medvetet långsamt så att ditt Soulseek-konto inte blockeras: {tempo} för resten.
+t-c6e071ac = En sökning var { $n } min, medvetet långsamt så att ditt Soulseek-konto inte blockeras: { $tempo } för resten.
+
 # pt: Ver as playlists
 # tr: Visa spellistorna
 t-4b67b3c9 = Visa spellistorna
@@ -12036,6 +12072,14 @@ t-c2a4417a = Tillbaka till framsteg
 # pt: Volte para cá
 # tr: Kom tillbaka hit
 t-05d8efa8 = Kom tillbaka hit
+
+# pt: cerca de {n} dias
+# tr: ungefär {n} dagar
+t-c4d65fe3 = ungefär { $n } dagar
+
+# pt: cerca de {n} horas
+# tr: ungefär {n} timmar
+t-7a774e65 = ungefär { $n } timmar
 
 # pt: de {a0} já na coleção
 # tr: av {a0} redan i samlingen
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } saknas
 # pt: já na coleção
 # tr: redan i samlingen
 t-33d98314 = redan i samlingen
+
+# pt: menos de uma hora
+# tr: mindre än en timme
+t-6960a553 = mindre än en timme
 
 # pt: para baixar
 # tr: att ladda ner
@@ -12525,6 +12573,10 @@ t-b67df90a = Något i spektrumet ser inte förlustfritt ut
 # tr: Artist, album, låt…  (-ord utesluter, *del matchar slutet)
 t-05c8406e = Artist, album, låt…  (-ord utesluter, *del matchar slutet)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Sökningarna hittar resultat igen. De automatiska fortsätter.
+t-a0d3fbf0 = Sökningarna hittar resultat igen. De automatiska fortsätter.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek-portarna är upptagna och {programa} är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
 t-508a9411 = Soulseek-portarna är upptagna och { $programa } är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
@@ -12728,6 +12780,10 @@ t-f581205c = Det gick inte att spara Soulseek-inställningarna: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Det gick inte att starta Soulseek: {e}
 t-45f3acd2 = Det gick inte att starta Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
+t-993be8a4 = Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrumet går ända upp, som i en äkta FLAC

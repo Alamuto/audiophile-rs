@@ -10041,6 +10041,10 @@ t-9ceae5df = Het netwerk om muziek uit te wisselen, in de speler.
 # tr: Het Soulseek-netwerk
 t-5e60bcba = Het Soulseek-netwerk
 
+# pt: A rede respondeu há {n} min.
+# tr: Het netwerk heeft {n} min geleden gereageerd.
+t-8a109dd1 = Het netwerk heeft { $n } min geleden gereageerd.
+
 # pt: A rede respondeu.
 # tr: Het netwerk heeft gereageerd.
 t-3121cebd = Het netwerk heeft gereageerd.
@@ -10152,6 +10156,14 @@ t-0b52327f = Muziek zoeken
 # pt: Buscar nos arquivos
 # tr: Zoeken in bestanden
 t-5f0954c7 = Zoeken in bestanden
+
+# pt: Buscas automáticas
+# tr: Automatische zoekopdrachten
+t-6b7ffd90 = Automatische zoekopdrachten
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Zoekopdrachten die eerder iets vonden, kwamen meerdere keren achter elkaar leeg terug. De server houdt de zoekopdrachten van een account meestal even tegen na veel zoekopdrachten in korte tijd. Ik heb de automatische zoekopdrachten gepauzeerd; wacht een paar uur en probeer het opnieuw.
+t-4d98d75d = Zoekopdrachten die eerder iets vonden, kwamen meerdere keren achter elkaar leeg terug. De server houdt de zoekopdrachten van een account meestal even tegen na veel zoekopdrachten in korte tijd. Ik heb de automatische zoekopdrachten gepauzeerd; wacht een paar uur en probeer het opnieuw.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Elk item wordt zelf gezocht, een per {m} min, bij toerbeurt. Nieuwe vondsten openen een tabblad en geven een melding.
@@ -10437,6 +10449,10 @@ t-edf33b7b = De bestanden konden niet worden bekeken
 # tr: Ik heb geen account
 t-e809f7a5 = Ik heb geen account
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek reageert niet meer op je zoekopdrachten
+t-1b7acf7c = Soulseek reageert niet meer op je zoekopdrachten
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: De naam is openbaar: iedereen op het netwerk ziet hem. Het wachtwoord kan niet worden hersteld: bewaar het goed en gebruik er geen van een andere site. Geen e-mail of registratie nodig.
 t-9c92699b = De naam is openbaar: iedereen op het netwerk ziet hem. Het wachtwoord kan niet worden hersteld: bewaar het goed en gebruik er geen van een andere site. Geen e-mail of registratie nodig.
@@ -10488,6 +10504,10 @@ t-d645488f = Beperkte map: de gebruiker deelt hem alleen met vrienden; het verzo
 # pt: Pasta sem arquivos
 # tr: Map zonder bestanden
 t-338941d5 = Map zonder bestanden
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Gepauzeerd: je zoekopdrachten kwamen leeg terug nadat ze eerder iets hadden gevonden, een teken dat de server de zoekopdrachten van dit account tegenhoudt. Ze gaan vanzelf weer door zodra een van je zoekopdrachten iets vindt.
+t-44e15860 = Gepauzeerd: je zoekopdrachten kwamen leeg terug nadat ze eerder iets hadden gevonden, een teken dat de server de zoekopdrachten van dit account tegenhoudt. Ze gaan vanzelf weer door zodra een van je zoekopdrachten iets vindt.
 
 # pt: Pausar tudo
 # tr: Alles pauzeren
@@ -10585,6 +10605,10 @@ t-ff7293fb = GROOTTE
 # tr: TCP {porta} · {estado_porta}. De test opent de Soulseek-pagina in de browser
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. De test opent de Soulseek-pagina in de browser
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Probeer minder woorden, een andere spelling of zonder het jaar. Je luisterpoort is gesloten, dus alleen gebruikers met een open poort reageren: er komen minder resultaten binnen.
+t-4aa703bd = Probeer minder woorden, een andere spelling of zonder het jaar. Je luisterpoort is gesloten, dus alleen gebruikers met een open poort reageren: er komen minder resultaten binnen.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Probeer minder woorden, een andere spelling of zonder jaar. Late antwoorden kunnen nog binnenkomen.
 t-18b6b74c = Probeer minder woorden, een andere spelling of zonder jaar. Late antwoorden kunnen nog binnenkomen.
@@ -10620,6 +10644,10 @@ t-d06b6812 = GEBRUIKER
 # pt: Um por pessoa; o resto espera na fila
 # tr: Een per persoon; de rest wacht in de wachtrij
 t-3c8520ad = Een per persoon; de rest wacht in de wachtrij
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Eén per {n} min, via de route die de server daarvoor biedt, zodat het account niet geblokkeerd wordt. Je zoekopdrachten gaan meteen weg.
+t-d63073f2 = Eén per { $n } min, via de route die de server daarvoor biedt, zodat het account niet geblokkeerd wordt. Je zoekopdrachten gaan meteen weg.
 
 # pt: Uma conta, sem cadastro
 # tr: Eén account, zonder registratie
@@ -11849,6 +11877,10 @@ t-bf19d938 = De laatste worden gedownload
 # tr: Download wat ontbreekt
 t-ebfdbc1a = Download wat ontbreekt
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Zoekopdrachten gepauzeerd: Soulseek reageert niet meer op je zoekopdrachten. Ik ga vanzelf verder zodra een van je zoekopdrachten weer iets vindt.
+t-f9de7604 = Zoekopdrachten gepauzeerd: Soulseek reageert niet meer op je zoekopdrachten. Ik ga vanzelf verder zodra een van je zoekopdrachten weer iets vindt.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Klik op “{a0}”, log in met Spotify en klik daarna op “{a1}”. Bij veel afspeellijsten kan dit een paar minuten duren.
 t-21fd3c9b = Klik op “{ $a0 }”, log in met Spotify en klik daarna op “{ $a1 }”. Bij veel afspeellijsten kan dit een paar minuten duren.
@@ -12025,6 +12057,10 @@ t-d876f02c = Naar Audiophile brengen
 # tr: Het past allemaal in één dag
 t-6b04beb9 = Het past allemaal in één dag
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Eén zoekopdracht per {n} min, bewust langzaam zodat je Soulseek-account niet geblokkeerd wordt: {tempo} voor de rest.
+t-c6e071ac = Eén zoekopdracht per { $n } min, bewust langzaam zodat je Soulseek-account niet geblokkeerd wordt: { $tempo } voor de rest.
+
 # pt: Ver as playlists
 # tr: Afspeellijsten bekijken
 t-4b67b3c9 = Afspeellijsten bekijken
@@ -12036,6 +12072,14 @@ t-c2a4417a = Terug naar de voortgang
 # pt: Volte para cá
 # tr: Kom hier terug
 t-05d8efa8 = Kom hier terug
+
+# pt: cerca de {n} dias
+# tr: ongeveer {n} dagen
+t-c4d65fe3 = ongeveer { $n } dagen
+
+# pt: cerca de {n} horas
+# tr: ongeveer {n} uur
+t-7a774e65 = ongeveer { $n } uur
 
 # pt: de {a0} já na coleção
 # tr: van {a0} al in je collectie
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } ontbreken
 # pt: já na coleção
 # tr: al in je collectie
 t-33d98314 = al in je collectie
+
+# pt: menos de uma hora
+# tr: minder dan een uur
+t-6960a553 = minder dan een uur
 
 # pt: para baixar
 # tr: te downloaden
@@ -12525,6 +12573,10 @@ t-b67df90a = Iets in het spectrum lijkt niet lossless
 # tr: Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
 t-05c8406e = Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Zoekopdrachten vinden weer resultaten. De automatische gaan door.
+t-a0d3fbf0 = Zoekopdrachten vinden weer resultaten. De automatische gaan door.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: De Soulseek-poorten zijn bezet en {programa} staat open. Sluit het en verbind opnieuw, of wijzig het poortbereik in de instellingen.
 t-508a9411 = De Soulseek-poorten zijn bezet en { $programa } staat open. Sluit het en verbind opnieuw, of wijzig het poortbereik in de instellingen.
@@ -12728,6 +12780,10 @@ t-f581205c = De Soulseek-instellingen konden niet worden opgeslagen: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek kon niet worden gestart: {e}
 t-45f3acd2 = Soulseek kon niet worden gestart: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek reageert niet meer op je zoekopdrachten. Ik heb de automatische zoekopdrachten gepauzeerd zodat het account er niet op achteruitgaat.
+t-993be8a4 = Soulseek reageert niet meer op je zoekopdrachten. Ik heb de automatische zoekopdrachten gepauzeerd zodat het account er niet op achteruitgaat.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Het spectrum loopt helemaal door, zoals bij een echte FLAC

@@ -120,6 +120,25 @@ impl Motor {
     pub fn soulseek_conectado(&self) -> bool {
         self.soulseek_ligado() && self.0.espelho.lock().unwrap().conectado
     }
+
+    /// A vez das buscas automáticas (intervalo do servidor, pausa); `None` com o Soulseek desligado.
+    pub fn soulseek_vez(&self) -> Option<slsk_client::vez::Vez> {
+        self.0.soulseek.lock().unwrap().as_ref().map(|c| c.vez())
+    }
+}
+
+/// Intervalo das buscas automáticas quando o servidor ainda não disse (o que ele quase sempre manda).
+pub const INTERVALO_PADRAO_S: u32 = 720;
+
+/// Quanto tempo levam `buscas` automáticas, uma por intervalo do servidor (`intervalo_s`, 0: o padrão).
+pub fn tempo_das_buscas(buscas: usize, intervalo_s: u32) -> std::time::Duration {
+    let passo = if intervalo_s == 0 {
+        INTERVALO_PADRAO_S
+    } else {
+        intervalo_s
+    };
+    let passo = std::time::Duration::from_secs(u64::from(passo)) + slsk_client::vez::FOLGA;
+    passo * u32::try_from(buscas).unwrap_or(u32::MAX)
 }
 
 /// A rede de verdade: o cliente Soulseek do motor.
@@ -147,6 +166,27 @@ impl Rede for RedeMotor {
             modo: slsk_client::busca::Modo::Global,
             auto: true,
         });
+        Ok(token)
+    }
+
+    fn buscar_automatica(&self, termo: &str) -> Result<u32, String> {
+        if !self.conectado() {
+            return Err("Soulseek desconectado".into());
+        }
+        // um cadeado por vez (o espelho nunca é pego com o do cliente na mão)
+        let Some(token) = self.0.0.soulseek.lock().unwrap().as_ref().map(|c| c.novo_token()) else {
+            return Err("Soulseek desligado".into());
+        };
+        // registra antes de pedir: as primeiras respostas podem chegar logo
+        self.0.0.espelho.lock().unwrap().respostas.insert(token, Vec::new());
+        let r = match self.0.0.soulseek.lock().unwrap().as_ref() {
+            Some(c) => c.buscar_automatica(token, termo),
+            None => Err("Soulseek desligado".into()),
+        };
+        if let Err(e) = r {
+            self.0.0.espelho.lock().unwrap().respostas.remove(&token);
+            return Err(e);
+        }
         Ok(token)
     }
 
@@ -269,5 +309,21 @@ mod testes {
             situacao(&EstadoTransf::Falhou(Falha::UsuarioSaiu)),
             Situacao::Falhou("o usuário saiu".into())
         );
+    }
+}
+
+#[cfg(test)]
+mod testes_vez {
+    use super::*;
+
+    /// 500 álbuns do Spotify: uma busca por álbum, uma a cada 12 min (o intervalo que o servidor manda).
+    #[test]
+    fn quinhentos_albuns_levam_uns_quatro_dias() {
+        let t = tempo_das_buscas(500, 720);
+        let horas = t.as_secs_f64() / 3600.0;
+        assert!((100.0..101.0).contains(&horas), "{horas} h");
+        assert_eq!(tempo_das_buscas(500, 0), t, "sem o servidor dizer, vale o padrão");
+        // com privilégios o servidor manda 2 min
+        assert!(tempo_das_buscas(500, 120).as_secs() / 3600 < 18);
     }
 }

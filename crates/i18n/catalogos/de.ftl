@@ -10041,6 +10041,10 @@ t-9ceae5df = Das Netzwerk zum Musiktausch, im Player.
 # tr: Das Soulseek-Netzwerk
 t-5e60bcba = Das Soulseek-Netzwerk
 
+# pt: A rede respondeu há {n} min.
+# tr: Das Netzwerk hat vor {n} Min. geantwortet.
+t-8a109dd1 = Das Netzwerk hat vor { $n } Min. geantwortet.
+
 # pt: A rede respondeu.
 # tr: Das Netzwerk hat geantwortet.
 t-3121cebd = Das Netzwerk hat geantwortet.
@@ -10152,6 +10156,14 @@ t-0b52327f = Musik suchen
 # pt: Buscar nos arquivos
 # tr: In Dateien suchen
 t-5f0954c7 = In Dateien suchen
+
+# pt: Buscas automáticas
+# tr: Automatische Suchen
+t-6b7ffd90 = Automatische Suchen
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Suchen, die früher Treffer lieferten, kamen mehrmals hintereinander leer zurück. Der Server hält die Suchen eines Kontos meist eine Weile zurück, nachdem in kurzer Zeit viele davon liefen. Ich habe die automatischen Suchen pausiert; warte ein paar Stunden und versuch es erneut.
+t-4d98d75d = Suchen, die früher Treffer lieferten, kamen mehrmals hintereinander leer zurück. Der Server hält die Suchen eines Kontos meist eine Weile zurück, nachdem in kurzer Zeit viele davon liefen. Ich habe die automatischen Suchen pausiert; warte ein paar Stunden und versuch es erneut.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Jeder Eintrag wird einzeln gesucht, einer alle {m} Min., reihum. Neue Funde öffnen einen Tab und benachrichtigen dich.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Die Dateien konnten nicht angezeigt werden
 # tr: Ich habe kein Konto
 t-e809f7a5 = Ich habe kein Konto
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek antwortet nicht mehr auf deine Suchen
+t-1b7acf7c = Soulseek antwortet nicht mehr auf deine Suchen
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Der Name ist öffentlich: Alle im Netzwerk sehen ihn. Das Passwort lässt sich nicht wiederherstellen: Bewahre es gut auf und nimm keines, das du schon woanders benutzt. Keine E-Mail und keine Registrierung nötig.
 t-9c92699b = Der Name ist öffentlich: Alle im Netzwerk sehen ihn. Das Passwort lässt sich nicht wiederherstellen: Bewahre es gut auf und nimm keines, das du schon woanders benutzt. Keine E-Mail und keine Registrierung nötig.
@@ -10488,6 +10504,10 @@ t-d645488f = Eingeschränkter Ordner: Der Nutzer gibt ihn nur für Freunde frei;
 # pt: Pasta sem arquivos
 # tr: Ordner ohne Dateien
 t-338941d5 = Ordner ohne Dateien
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Pausiert: Deine Suchen kamen leer zurück, nachdem sie zuvor Treffer gefunden hatten. Das ist ein Zeichen, dass der Server die Suchen dieses Kontos zurückhält. Sie laufen von selbst weiter, sobald eine deiner Suchen etwas findet.
+t-44e15860 = Pausiert: Deine Suchen kamen leer zurück, nachdem sie zuvor Treffer gefunden hatten. Das ist ein Zeichen, dass der Server die Suchen dieses Kontos zurückhält. Sie laufen von selbst weiter, sobald eine deiner Suchen etwas findet.
 
 # pt: Pausar tudo
 # tr: Alle pausieren
@@ -10585,6 +10605,10 @@ t-ff7293fb = GRÖSSE
 # tr: TCP {porta} · {estado_porta}. Der Test öffnet die Soulseek-Seite im Browser
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Der Test öffnet die Soulseek-Seite im Browser
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Versuch weniger Wörter, eine andere Schreibweise oder ohne das Jahr. Dein Lauschport ist geschlossen, daher antworten nur Nutzer mit offenem Port: Es kommen weniger Ergebnisse an.
+t-4aa703bd = Versuch weniger Wörter, eine andere Schreibweise oder ohne das Jahr. Dein Lauschport ist geschlossen, daher antworten nur Nutzer mit offenem Port: Es kommen weniger Ergebnisse an.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Versuche weniger Wörter, eine andere Schreibweise oder lass das Jahr weg. Verspätete Antworten können noch eintreffen.
 t-18b6b74c = Versuche weniger Wörter, eine andere Schreibweise oder lass das Jahr weg. Verspätete Antworten können noch eintreffen.
@@ -10620,6 +10644,10 @@ t-d06b6812 = NUTZER
 # pt: Um por pessoa; o resto espera na fila
 # tr: Einer pro Person; der Rest wartet in der Warteschlange
 t-3c8520ad = Einer pro Person; der Rest wartet in der Warteschlange
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Eine alle {n} Min., über den Weg, den der Server dafür vorgibt, damit das Konto nicht gesperrt wird. Deine Suchen werden sofort gesendet.
+t-d63073f2 = Eine alle { $n } Min., über den Weg, den der Server dafür vorgibt, damit das Konto nicht gesperrt wird. Deine Suchen werden sofort gesendet.
 
 # pt: Uma conta, sem cadastro
 # tr: Ein Konto, ohne Registrierung
@@ -11849,6 +11877,10 @@ t-bf19d938 = Die letzten werden geladen
 # tr: Fehlende herunterladen
 t-ebfdbc1a = Fehlende herunterladen
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Suchen pausiert: Soulseek antwortet nicht mehr auf deine Suchen. Ich mache von allein weiter, sobald eine deiner Suchen wieder etwas findet.
+t-f9de7604 = Suchen pausiert: Soulseek antwortet nicht mehr auf deine Suchen. Ich mache von allein weiter, sobald eine deiner Suchen wieder etwas findet.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Klick auf „{a0}“, melde dich bei Spotify an und klick dann auf „{a1}“. Bei vielen Playlists kann das ein paar Minuten dauern.
 t-21fd3c9b = Klick auf „{ $a0 }“, melde dich bei Spotify an und klick dann auf „{ $a1 }“. Bei vielen Playlists kann das ein paar Minuten dauern.
@@ -12025,6 +12057,10 @@ t-d876f02c = In Audiophile importieren
 # tr: Alles passt an einen Tag
 t-6b04beb9 = Alles passt an einen Tag
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Eine Suche alle {n} Min., absichtlich langsam, damit dein Soulseek-Konto nicht gesperrt wird: {tempo} für den Rest.
+t-c6e071ac = Eine Suche alle { $n } Min., absichtlich langsam, damit dein Soulseek-Konto nicht gesperrt wird: { $tempo } für den Rest.
+
 # pt: Ver as playlists
 # tr: Playlists ansehen
 t-4b67b3c9 = Playlists ansehen
@@ -12036,6 +12072,14 @@ t-c2a4417a = Zurück zum Fortschritt
 # pt: Volte para cá
 # tr: Komm hierher zurück
 t-05d8efa8 = Komm hierher zurück
+
+# pt: cerca de {n} dias
+# tr: etwa {n} Tage
+t-c4d65fe3 = etwa { $n } Tage
+
+# pt: cerca de {n} horas
+# tr: etwa {n} Stunden
+t-7a774e65 = etwa { $n } Stunden
 
 # pt: de {a0} já na coleção
 # tr: von {a0} schon in der Sammlung
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } fehlen
 # pt: já na coleção
 # tr: schon in der Sammlung
 t-33d98314 = schon in der Sammlung
+
+# pt: menos de uma hora
+# tr: weniger als eine Stunde
+t-6960a553 = weniger als eine Stunde
 
 # pt: para baixar
 # tr: zum Herunterladen
@@ -12525,6 +12573,10 @@ t-b67df90a = Etwas im Spektrum wirkt nicht verlustfrei
 # tr: Künstler, Album, Titel…  (-Wort schließt aus, *Teil passt zum Ende)
 t-05c8406e = Künstler, Album, Titel…  (-Wort schließt aus, *Teil passt zum Ende)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Die Suchen finden wieder Ergebnisse. Die automatischen laufen weiter.
+t-a0d3fbf0 = Die Suchen finden wieder Ergebnisse. Die automatischen laufen weiter.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Die Soulseek-Ports sind belegt, und {programa} ist geöffnet. Schließe es und verbinde dich erneut, oder ändere den Portbereich in den Einstellungen.
 t-508a9411 = Die Soulseek-Ports sind belegt, und { $programa } ist geöffnet. Schließe es und verbinde dich erneut, oder ändere den Portbereich in den Einstellungen.
@@ -12728,6 +12780,10 @@ t-f581205c = Die Soulseek-Einstellungen konnten nicht gespeichert werden: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek konnte nicht gestartet werden: {e}
 t-45f3acd2 = Soulseek konnte nicht gestartet werden: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek antwortet nicht mehr auf deine Suchen. Ich habe die automatischen Suchen pausiert, damit das Konto nicht schlechter dasteht.
+t-993be8a4 = Soulseek antwortet nicht mehr auf deine Suchen. Ich habe die automatischen Suchen pausiert, damit das Konto nicht schlechter dasteht.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Das Spektrum reicht bis ganz oben, wie bei einem echten FLAC

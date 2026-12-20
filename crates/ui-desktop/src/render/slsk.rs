@@ -1202,6 +1202,22 @@ impl Casca {
                         .to_owned(),
                     true,
                 )
+            } else if self.slsk.buscas_paradas {
+                (
+                    "shield-alert",
+                    tr!("O Soulseek parou de responder às suas buscas").to_owned(),
+                    tr!("Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.")
+                        .to_owned(),
+                    false,
+                )
+            } else if matches!(self.slsk.porta, Some(Err(_))) {
+                (
+                    "search-x",
+                    tr!("Ninguém respondeu").to_owned(),
+                    tr!("Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.")
+                        .to_owned(),
+                    false,
+                )
             } else {
                 (
                     "search-x",
@@ -3054,13 +3070,38 @@ impl Casca {
                 tr!("Busca de teste"),
                 tr!("Perguntando à rede: pode levar até 30 segundos.").to_owned(),
             ),
-            TesteBusca::Respondeu(_) => (Tom::Bom, tr!("Busca de teste"), tr!("A rede respondeu.").to_owned()),
+            TesteBusca::Respondeu(_) => {
+                let min = self.slsk.teste_em.map_or(0, |t| t.elapsed().as_secs() / 60);
+                let texto = if min < 2 {
+                    tr!("A rede respondeu.").to_owned()
+                } else {
+                    trf!("A rede respondeu há {n} min.", n = min)
+                };
+                (Tom::Bom, tr!("Busca de teste"), texto)
+            }
             TesteBusca::Vazia(_) => (
                 Tom::Ruim,
                 tr!("Busca de teste"),
                 tr!("Ninguém respondeu em 30 segundos a uma palavra comum.").to_owned(),
             ),
         });
+        if self.slsk.buscas_paradas {
+            linhas.push((
+                Tom::Ruim,
+                tr!("Buscas automáticas"),
+                tr!("Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.")
+                    .to_owned(),
+            ));
+        } else if let Some(vz) = self.motor.soulseek_vez().filter(|z| z.intervalo_s > 0) {
+            linhas.push((
+                Tom::Bom,
+                tr!("Buscas automáticas"),
+                trf!(
+                    "Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.",
+                    n = vz.intervalo_s.div_ceil(60)
+                ),
+            ));
+        }
         if let Some(p) = self.slsk.outro_programa {
             linhas.push((
                 Tom::Ruim,

@@ -108,6 +108,8 @@ pub struct Andamento {
     pub nao_achados: usize,
     /// faixas pedidas hoje
     pub hoje: usize,
+    /// buscas que a fila ainda vai fazer (um álbum é uma busca só; faixa sem álbum, uma cada)
+    pub buscas_na_fila: usize,
 }
 
 const COLUNAS: &str = "i.id, i.chave, i.album_todo, i.isrc, i.titulo, i.artistas, i.album, i.duracao_ms, i.faixas, \
@@ -443,6 +445,11 @@ impl Banco {
             escolher: no_estado("'escolhendo', 'quarentena'")?,
             desejos: no_estado("'na_wishlist'")?,
             nao_achados: no_estado("'sem_resultado', 'erro', 'cancelado'")?,
+            buscas_na_fila: um(
+                "SELECT COUNT(DISTINCT CASE WHEN album_todo = 1 OR TRIM(album) = '' THEN 'i' || id
+                        ELSE LOWER(COALESCE(json_extract(artistas, '$[0]'), '')) || char(0) || LOWER(album) END)
+                   FROM spotify_itens WHERE situacao = 'falta' AND baixar = 1 AND pedido = ''",
+            )?,
             hoje: self.conn.query_row(
                 &format!("SELECT COALESCE(SUM({PESO}), 0) FROM spotify_itens WHERE pedido_em >= ?1"),
                 [hoje_desde],

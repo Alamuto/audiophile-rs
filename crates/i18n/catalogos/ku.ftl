@@ -10041,6 +10041,10 @@ t-9ceae5df = Torra danûstandina muzîkê, di nav player de.
 # tr: Torê Soulseek
 t-5e60bcba = Torê Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: تۆڕ {n} خولەک لەمەوبەر وەڵامی دایەوە.
+t-8a109dd1 = تۆڕ { $n } خولەک لەمەوبەر وەڵامی دایەوە.
+
 # pt: A rede respondeu.
 # tr: Tor bersiv da.
 t-3121cebd = Tor bersiv da.
@@ -10152,6 +10156,14 @@ t-0b52327f = Muzîk bigere
 # pt: Buscar nos arquivos
 # tr: Di pelan de bigere
 t-5f0954c7 = Di pelan de bigere
+
+# pt: Buscas automáticas
+# tr: گەڕانی خۆکار
+t-6b7ffd90 = گەڕانی خۆکار
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: ئەو گەڕانانەی پێشتر شتیان دەدۆزییەوە، چەند جار لە یەک دووای یەک بە بەتاڵی گەڕانەوە. ڕاژە زۆرجار گەڕانەکانی هەژمارێک بۆ ماوەیەک دەوەستێنێت دوای زۆر گەڕان لە کاتێکی کورتدا. گەڕانی خۆکارم وەستاند؛ چەند کاتژمێرێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.
+t-4d98d75d = ئەو گەڕانانەی پێشتر شتیان دەدۆزییەوە، چەند جار لە یەک دووای یەک بە بەتاڵی گەڕانەوە. ڕاژە زۆرجار گەڕانەکانی هەژمارێک بۆ ماوەیەک دەوەستێنێت دوای زۆر گەڕان لە کاتێکی کورتدا. گەڕانی خۆکارم وەستاند؛ چەند کاتژمێرێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Her hêman bi serê xwe tê lêgerîn, her {m} deqe yek, bi dor. Encamên nû tabekê vedikin û agahdar dikin.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Pel nebûn xuyakirin
 # tr: Hesabê min nîne
 t-e809f7a5 = Hesabê min nîne
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە
+t-1b7acf7c = Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Nav gelemperî ye: hemû kes li torê dibînin. Şîfre nayê vegerandin: wê biparêze û şîfreya malpereke din bi kar neyne. E-name an qeydkirin ne pêwîst e.
 t-9c92699b = Nav gelemperî ye: hemû kes li torê dibînin. Şîfre nayê vegerandin: wê biparêze û şîfreya malpereke din bi kar neyne. E-name an qeydkirin ne pêwîst e.
@@ -10488,6 +10504,10 @@ t-d645488f = Peldanka sînordar: bikarhêner tenê ji hevalan re parve dike; dax
 # pt: Pasta sem arquivos
 # tr: Peldank bê pel
 t-338941d5 = Peldank bê pel
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: وەستاوە: گەڕانەکانت دوای ئەوەی شتیان دۆزیبووەوە، بە بەتاڵی گەڕانەوە، نیشانەی ئەوەی ڕاژە گەڕانەکانی ئەم هەژمارەی دەوەستێنێت. کاتێک یەکێک لە گەڕانەکانت شتێک بدۆزێتەوە، خۆیان دەست پێدەکەنەوە.
+t-44e15860 = وەستاوە: گەڕانەکانت دوای ئەوەی شتیان دۆزیبووەوە، بە بەتاڵی گەڕانەوە، نیشانەی ئەوەی ڕاژە گەڕانەکانی ئەم هەژمارەی دەوەستێنێت. کاتێک یەکێک لە گەڕانەکانت شتێک بدۆزێتەوە، خۆیان دەست پێدەکەنەوە.
 
 # pt: Pausar tudo
 # tr: Hemûyan raweste
@@ -10585,6 +10605,10 @@ t-ff7293fb = MEZINAHÎ
 # tr: TCP {porta} · {estado_porta}. Ceribandin rûpela Soulseek li geroka vedike
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Ceribandin rûpela Soulseek li geroka vedike
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: وشەی کەمتر، جیاوازی نووسین، یان بەبێ ساڵ تاقی بکەوە. پۆرتی گوێگرتنت داخراوە، بۆیە تەنیا ئەو بەکارهێنەرانە وەڵام دەدەنەوە کە پۆرتیان کراوەیە: ئەنجامی کەمتر دێت.
+t-4aa703bd = وشەی کەمتر، جیاوازی نووسین، یان بەبێ ساڵ تاقی بکەوە. پۆرتی گوێگرتنت داخراوە، بۆیە تەنیا ئەو بەکارهێنەرانە وەڵام دەدەنەوە کە پۆرتیان کراوەیە: ئەنجامی کەمتر دێت.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Kêmtir peyv, nivîsîneke din an bê sal biceribîne. Bersivên dereng dibe ku hê jî bên.
 t-18b6b74c = Kêmtir peyv, nivîsîneke din an bê sal biceribîne. Bersivên dereng dibe ku hê jî bên.
@@ -10620,6 +10644,10 @@ t-d06b6812 = BIKARHÊNER
 # pt: Um por pessoa; o resto espera na fila
 # tr: Yek ji her kesî; yên mayî di rêzê de bisekinin
 t-3c8520ad = Yek ji her kesî; yên mayî di rêzê de bisekinin
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: هەر {n} خولەک یەک جار، لە ڕێگەی ڕاژە بۆ ئەمە دابینی دەکات، بۆ ئەوەی هەژمارەکە بلۆک نەکرێت. گەڕانەکانت یەکسەر دەنێردرێن.
+t-d63073f2 = هەر { $n } خولەک یەک جار، لە ڕێگەی ڕاژە بۆ ئەمە دابینی دەکات، بۆ ئەوەی هەژمارەکە بلۆک نەکرێت. گەڕانەکانت یەکسەر دەنێردرێن.
 
 # pt: Uma conta, sem cadastro
 # tr: Hesabek, bê qeydkirin
@@ -11849,6 +11877,10 @@ t-bf19d938 = Ya dawî tê dakêşandin
 # tr: Yên ku kêm in dakêşe
 t-ebfdbc1a = Yên ku kêm in dakêşe
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: گەڕانەکان وەستاون: Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە. کاتێک یەکێک لە گەڕانەکانت دووبارە شتێک بدۆزێتەوە، خۆم بەردەوام دەبم.
+t-f9de7604 = گەڕانەکان وەستاون: Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە. کاتێک یەکێک لە گەڕانەکانت دووبارە شتێک بدۆزێتەوە، خۆم بەردەوام دەبم.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Li “{a0}” bikirtîne, bi Spotify têkeve û paşê li “{a1}” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
 t-21fd3c9b = Li “{ $a0 }” bikirtîne, bi Spotify têkeve û paşê li “{ $a1 }” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
@@ -12025,6 +12057,10 @@ t-d876f02c = Ji bo Audiophile bîne
 # tr: Hemû di rojekê de dibe
 t-6b04beb9 = Hemû di rojekê de dibe
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: گەڕانێک هەر {n} خولەک، بە قەستەوە هێواش بۆ ئەوەی هەژماری Soulseekت بلۆک نەکرێت: {tempo} بۆ ماوەکەی تر.
+t-c6e071ac = گەڕانێک هەر { $n } خولەک، بە قەستەوە هێواش بۆ ئەوەی هەژماری Soulseekت بلۆک نەکرێت: { $tempo } بۆ ماوەکەی تر.
+
 # pt: Ver as playlists
 # tr: Lîsteyên lêdanê bibîne
 t-4b67b3c9 = Lîsteyên lêdanê bibîne
@@ -12036,6 +12072,14 @@ t-c2a4417a = Vegere pêşveçûnê
 # pt: Volte para cá
 # tr: Vir vegere
 t-05d8efa8 = Vir vegere
+
+# pt: cerca de {n} dias
+# tr: نزیکەی {n} ڕۆژ
+t-c4d65fe3 = نزیکەی { $n } ڕۆژ
+
+# pt: cerca de {n} horas
+# tr: نزیکەی {n} کاتژمێر
+t-7a774e65 = نزیکەی { $n } کاتژمێر
 
 # pt: de {a0} já na coleção
 # tr: ji {a0} jixwe di koleksiyonê de
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } winda ne
 # pt: já na coleção
 # tr: jixwe di koleksiyonê de
 t-33d98314 = jixwe di koleksiyonê de
+
+# pt: menos de uma hora
+# tr: کەمتر لە کاتژمێرێک
+t-6960a553 = کەمتر لە کاتژمێرێک
 
 # pt: para baixar
 # tr: ji bo dakêşanê
@@ -12525,6 +12573,10 @@ t-b67df90a = Tiştek di spektrumê de bê windakirin xuya nake
 # tr: Hunermend, albûm, stran…  (-peyv jê dibe, *parçe dawiyê li hev dike)
 t-05c8406e = Hunermend, albûm, stran…  (-peyv jê dibe, *parçe dawiyê li hev dike)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: گەڕانەکان دووبارە ئەنجام دەدۆزنەوە. خۆکارەکان بەردەوامن.
+t-a0d3fbf0 = گەڕانەکان دووبارە ئەنجام دەدۆزنەوە. خۆکارەکان بەردەوامن.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Portên Soulseek dagirtî ne, û {programa} vekirî ye. Wê bigire û dîsa girêbide, an rêjeya portan di mîhengan de biguhere.
 t-508a9411 = Portên Soulseek dagirtî ne, û { $programa } vekirî ye. Wê bigire û dîsa girêbide, an rêjeya portan di mîhengan de biguhere.
@@ -12728,6 +12780,10 @@ t-f581205c = Mîhenga Soulseek nehat tomarkirin: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek nehat vekirin: {e}
 t-45f3acd2 = Soulseek nehat vekirin: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە. گەڕانی خۆکارم وەستاند بۆ ئەوەی هەژمارەکە خراپتر نەبێت.
+t-993be8a4 = Soulseek وەڵامی گەڕانەکانی تۆی نەداوەتەوە. گەڕانی خۆکارم وەستاند بۆ ئەوەی هەژمارەکە خراپتر نەبێت.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrum heta jor diçe, wek FLAC-ek rastîn

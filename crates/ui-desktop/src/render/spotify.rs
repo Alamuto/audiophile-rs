@@ -683,6 +683,23 @@ impl Casca {
         if a.hoje > 0 {
             contas.push(trf!("{a0} pedidas hoje", a0 = num(a.hoje)));
         }
+        // o ritmo das buscas: devagar de propósito, e quanto tempo isso dá
+        let vez = self.motor.soulseek_vez().unwrap_or_default();
+        let buscas = a.buscas_na_fila + a.buscando;
+        let paradas = vez.pausada || self.slsk.buscas_paradas;
+        let ritmo_buscas = (buscas > 0 && ritmo != Ritmo::SemEsteira).then(|| {
+            if paradas {
+                return tr!("Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.").to_owned();
+            }
+            let min = (if vez.intervalo_s == 0 { engine::rede::INTERVALO_PADRAO_S } else { vez.intervalo_s })
+                .div_ceil(60);
+            let tempo = engine::rede::tempo_das_buscas(buscas, vez.intervalo_s);
+            trf!(
+                "Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.",
+                n = min,
+                tempo = texto_duracao(tempo)
+            )
+        });
         let situacao = div()
             .flex()
             .flex_col()
@@ -701,6 +718,14 @@ impl Casca {
                         .pl(px(23.0))
                         .text_color(v.tenue())
                         .child(contas.join(" · ")),
+                )
+            })
+            .when_some(ritmo_buscas, |d, r| {
+                d.child(
+                    tipo(div(), t().tipo.caption)
+                        .pl(px(23.0))
+                        .text_color(if paradas { hsla(AMBAR) } else { v.tenue() })
+                        .child(r),
                 )
             });
         let mut cartao = Self::cartao_spotify_caixa(v)
@@ -1048,5 +1073,17 @@ impl Casca {
     pub(super) fn selo_que_faltam(&mut self, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let texto = trf!("Esperando {a0} do Spotify", a0 = plural(n, tr!("faixa"), tr!("faixas")));
         self.pilula_spotify("pl_do_spotify".into(), "download", &texto, AcaoSpotify::Abrir, v, cx)
+    }
+}
+
+/// "cerca de 3 horas", "cerca de 4 dias": o tempo que as buscas que faltam levam.
+fn texto_duracao(d: std::time::Duration) -> String {
+    let horas = d.as_secs().div_ceil(3600);
+    if horas <= 1 {
+        tr!("menos de uma hora").to_owned()
+    } else if horas < 48 {
+        trf!("cerca de {n} horas", n = horas)
+    } else {
+        trf!("cerca de {n} dias", n = horas.div_ceil(24))
     }
 }

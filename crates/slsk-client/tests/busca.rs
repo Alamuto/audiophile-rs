@@ -194,3 +194,45 @@ async fn busca_da_esteira_nao_entra_no_historico_e_vem_marcada() {
     assert_eq!(t, token);
     esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
 }
+
+#[tokio::test]
+async fn busca_automatica_vai_pela_wishlist_do_servidor_uma_por_intervalo() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, _p) = cliente(&fs, "ana").await;
+    let mut b = Cru::entrar(&fs, "bia").await;
+    // o servidor manda o intervalo no login (12 min, como o de verdade)
+    if a.vez().intervalo_s == 0 {
+        esperar(&a, |e| matches!(e, Evento::IntervaloDesejos(_))).await;
+    }
+    assert_eq!(a.vez().intervalo_s, 720);
+    let token = a.novo_token();
+    a.buscar_automatica(token, "Miles Davis").unwrap();
+    let (_, t, _) = responder(&mut b).await;
+    assert_eq!(t, token);
+    esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
+    let enviadas = fs.recebidas("ana");
+    assert!(enviadas.iter().any(|m| m == "WishlistSearch"));
+    assert!(
+        !enviadas.iter().any(|m| m == "FileSearch"),
+        "nada pelo canal das buscas comuns"
+    );
+    // a próxima só daqui a 12 minutos; a da pessoa sai na hora
+    let e = a.buscar_automatica(a.novo_token(), "Coltrane").unwrap_err();
+    assert!(e.contains("próxima busca automática"), "{e}");
+    a.buscar("Coltrane", Modo::Global);
+    esperar(&a, |e| matches!(e, Evento::BuscaIniciada { auto: false, .. })).await;
+}
+
+#[tokio::test]
+async fn quem_esta_com_a_porta_fechada_recebe_resultados_pela_conexao_indireta() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, _p) = cliente(&fs, "ana").await;
+    // o servidor anuncia uma porta onde ninguém escuta: os pares só chegam pedindo ao servidor
+    fs.porta_falsa("ana", 1);
+    let mut b = Cru::entrar(&fs, "bia").await;
+    let token = a.buscar("Miles Davis", Modo::Global);
+    let (_, t, _) = responder(&mut b).await;
+    assert_eq!(t, token);
+    let e = esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
+    assert!(matches!(e, Evento::Resultados { token: t, .. } if t == token));
+}

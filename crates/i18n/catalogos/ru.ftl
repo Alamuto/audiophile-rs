@@ -10041,6 +10041,10 @@ t-9ceae5df = Сеть обмена музыкой прямо в плеере.
 # tr: Сеть Soulseek
 t-5e60bcba = Сеть Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: Сеть ответила {n} мин назад.
+t-8a109dd1 = Сеть ответила { $n } мин назад.
+
 # pt: A rede respondeu.
 # tr: Сеть ответила.
 t-3121cebd = Сеть ответила.
@@ -10152,6 +10156,14 @@ t-0b52327f = Искать музыку
 # pt: Buscar nos arquivos
 # tr: Искать в файлах
 t-5f0954c7 = Искать в файлах
+
+# pt: Buscas automáticas
+# tr: Автоматические поиски
+t-6b7ffd90 = Автоматические поиски
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Поиски, которые раньше что-то находили, несколько раз подряд возвращались пустыми. Сервер обычно на время придерживает поиски аккаунта после большого числа запросов за короткое время. Я приостановил автоматические поиски; подожди несколько часов и попробуй снова.
+t-4d98d75d = Поиски, которые раньше что-то находили, несколько раз подряд возвращались пустыми. Сервер обычно на время придерживает поиски аккаунта после большого числа запросов за короткое время. Я приостановил автоматические поиски; подожди несколько часов и попробуй снова.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Каждый пункт ищется сам по себе, по одному раз в {m} мин, по кругу. Новые находки открывают вкладку и уведомляют.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Не удалось просмотреть файлы
 # tr: У меня нет аккаунта
 t-e809f7a5 = У меня нет аккаунта
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek перестал отвечать на твои поиски
+t-1b7acf7c = Soulseek перестал отвечать на твои поиски
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Имя публичное: его видят все в сети. Пароль нельзя восстановить: сохраните его и не используйте пароль от другого сайта. Ни e-mail, ни регистрации не нужно.
 t-9c92699b = Имя публичное: его видят все в сети. Пароль нельзя восстановить: сохраните его и не используйте пароль от другого сайта. Ни e-mail, ни регистрации не нужно.
@@ -10488,6 +10504,10 @@ t-d645488f = Ограниченная папка: пользователь от�
 # pt: Pasta sem arquivos
 # tr: Папка без файлов
 t-338941d5 = Папка без файлов
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Приостановлено: твои поиски возвращались пустыми, хотя раньше что-то находили, — признак того, что сервер придерживает поиски этого аккаунта. Они возобновятся сами, когда один из твоих поисков что-то найдёт.
+t-44e15860 = Приостановлено: твои поиски возвращались пустыми, хотя раньше что-то находили, — признак того, что сервер придерживает поиски этого аккаунта. Они возобновятся сами, когда один из твоих поисков что-то найдёт.
 
 # pt: Pausar tudo
 # tr: Приостановить всё
@@ -10585,6 +10605,10 @@ t-ff7293fb = РАЗМЕР
 # tr: TCP {porta} · {estado_porta}. Проверка откроет страницу Soulseek в браузере
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Проверка откроет страницу Soulseek в браузере
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Попробуй меньше слов, другое написание или без года. Твой порт для приёма закрыт, поэтому отвечают только пользователи с открытым портом: приходит меньше результатов.
+t-4aa703bd = Попробуй меньше слов, другое написание или без года. Твой порт для приёма закрыт, поэтому отвечают только пользователи с открытым портом: приходит меньше результатов.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Попробуйте меньше слов, другое написание или без года. Запоздавшие ответы ещё могут прийти.
 t-18b6b74c = Попробуйте меньше слов, другое написание или без года. Запоздавшие ответы ещё могут прийти.
@@ -10620,6 +10644,10 @@ t-d06b6812 = ПОЛЬЗОВАТЕЛЬ
 # pt: Um por pessoa; o resto espera na fila
 # tr: По одному на человека; остальные ждут в очереди
 t-3c8520ad = По одному на человека; остальные ждут в очереди
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Один раз в {n} мин, по маршруту, который сервер для этого предоставляет, чтобы аккаунт не заблокировали. Твои поиски отправляются сразу.
+t-d63073f2 = Один раз в { $n } мин, по маршруту, который сервер для этого предоставляет, чтобы аккаунт не заблокировали. Твои поиски отправляются сразу.
 
 # pt: Uma conta, sem cadastro
 # tr: Один аккаунт, без регистрации
@@ -11849,6 +11877,10 @@ t-bf19d938 = Загружаю последние
 # tr: Загрузить недостающее
 t-ebfdbc1a = Загрузить недостающее
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Поиски приостановлены: Soulseek перестал отвечать на твои поиски. Я продолжу сам, когда один из твоих поисков снова что-то найдёт.
+t-f9de7604 = Поиски приостановлены: Soulseek перестал отвечать на твои поиски. Я продолжу сам, когда один из твоих поисков снова что-то найдёт.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: Нажмите «{a0}», войдите в Spotify и затем нажмите «{a1}». Если плейлистов много, это может занять несколько минут.
 t-21fd3c9b = Нажмите «{ $a0 }», войдите в Spotify и затем нажмите «{ $a1 }». Если плейлистов много, это может занять несколько минут.
@@ -12025,6 +12057,10 @@ t-d876f02c = Перенести в Audiophile
 # tr: Всё уложится в один день
 t-6b04beb9 = Всё уложится в один день
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Один поиск каждые {n} мин, намеренно медленно, чтобы аккаунт Soulseek не заблокировали: {tempo} на остальное.
+t-c6e071ac = Один поиск каждые { $n } мин, намеренно медленно, чтобы аккаунт Soulseek не заблокировали: { $tempo } на остальное.
+
 # pt: Ver as playlists
 # tr: Показать плейлисты
 t-4b67b3c9 = Показать плейлисты
@@ -12036,6 +12072,14 @@ t-c2a4417a = Назад к прогрессу
 # pt: Volte para cá
 # tr: Вернитесь сюда
 t-05d8efa8 = Вернитесь сюда
+
+# pt: cerca de {n} dias
+# tr: около {n} дн.
+t-c4d65fe3 = около { $n } дн.
+
+# pt: cerca de {n} horas
+# tr: около {n} ч.
+t-7a774e65 = около { $n } ч.
 
 # pt: de {a0} já na coleção
 # tr: из {a0} уже в коллекции
@@ -12056,6 +12100,10 @@ t-373617d1 = не хватает { $a0 }
 # pt: já na coleção
 # tr: уже в коллекции
 t-33d98314 = уже в коллекции
+
+# pt: menos de uma hora
+# tr: меньше часа
+t-6960a553 = меньше часа
 
 # pt: para baixar
 # tr: для загрузки
@@ -12525,6 +12573,10 @@ t-b67df90a = Что-то в спектре не похоже на звук бе�
 # tr: Исполнитель, альбом, трек…  (-слово исключает, *часть совпадает с концом)
 t-05c8406e = Исполнитель, альбом, трек…  (-слово исключает, *часть совпадает с концом)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Поиски снова находят результаты. Автоматические продолжают работать.
+t-a0d3fbf0 = Поиски снова находят результаты. Автоматические продолжают работать.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Порты Soulseek заняты, а {programa} открыт. Закройте его и подключитесь снова или смените диапазон портов в настройках.
 t-508a9411 = Порты Soulseek заняты, а { $programa } открыт. Закройте его и подключитесь снова или смените диапазон портов в настройках.
@@ -12728,6 +12780,10 @@ t-f581205c = Не удалось сохранить настройки Soulseek:
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Не удалось включить Soulseek: {e}
 t-45f3acd2 = Не удалось включить Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek перестал отвечать на твои поиски. Я приостановил автоматические поиски, чтобы аккаунт не пострадал ещё сильнее.
+t-993be8a4 = Soulseek перестал отвечать на твои поиски. Я приостановил автоматические поиски, чтобы аккаунт не пострадал ещё сильнее.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Спектр доходит до самого верха, как у настоящего FLAC

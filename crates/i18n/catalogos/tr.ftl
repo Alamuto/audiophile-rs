@@ -10041,6 +10041,10 @@ t-9ceae5df = Müzik paylaşım ağı, oynatıcının içinde.
 # tr: Soulseek ağı
 t-5e60bcba = Soulseek ağı
 
+# pt: A rede respondeu há {n} min.
+# tr: Ağ {n} dk önce yanıt verdi.
+t-8a109dd1 = Ağ { $n } dk önce yanıt verdi.
+
 # pt: A rede respondeu.
 # tr: Ağ yanıt verdi.
 t-3121cebd = Ağ yanıt verdi.
@@ -10152,6 +10156,14 @@ t-0b52327f = Müzik ara
 # pt: Buscar nos arquivos
 # tr: Dosyalarda ara
 t-5f0954c7 = Dosyalarda ara
+
+# pt: Buscas automáticas
+# tr: Otomatik aramalar
+t-6b7ffd90 = Otomatik aramalar
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: Daha önce sonuç bulan aramalar arka arkaya birkaç kez boş döndü. Sunucu, kısa sürede çok arama yapılan bir hesabın aramalarını genellikle bir süre tutar. Otomatik aramaları duraklattım; birkaç saat bekleyip tekrar dene.
+t-4d98d75d = Daha önce sonuç bulan aramalar arka arkaya birkaç kez boş döndü. Sunucu, kısa sürede çok arama yapılan bir hesabın aramalarını genellikle bir süre tutar. Otomatik aramaları duraklattım; birkaç saat bekleyip tekrar dene.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: Her öğe tek tek aranır, her {m} dakikada bir tane, sırayla. Yeni bulunanlar bir sekme açar ve haber verir.
@@ -10437,6 +10449,10 @@ t-edf33b7b = Dosyalar görüntülenemedi
 # tr: Hesabım yok
 t-e809f7a5 = Hesabım yok
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek aramalarına yanıt vermeyi bıraktı
+t-1b7acf7c = Soulseek aramalarına yanıt vermeyi bıraktı
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: Ad herkese açıktır: ağdaki herkes görür. Parola kurtarılamaz: saklayın ve başka bir sitedeki parolanızı kullanmayın. E-posta veya kayıt gerekmez.
 t-9c92699b = Ad herkese açıktır: ağdaki herkes görür. Parola kurtarılamaz: saklayın ve başka bir sitedeki parolanızı kullanmayın. E-posta veya kayıt gerekmez.
@@ -10488,6 +10504,10 @@ t-d645488f = Kısıtlı klasör: kullanıcı yalnızca arkadaşlarla paylaşır;
 # pt: Pasta sem arquivos
 # tr: Dosyasız klasör
 t-338941d5 = Dosyasız klasör
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: Duraklatıldı: aramaların daha önce sonuç bulduktan sonra boş döndü; bu, sunucunun bu hesabın aramalarını tuttuğunun işareti. Aramalarınızdan biri bir şey bulduğunda kendiliğinden devam ederler.
+t-44e15860 = Duraklatıldı: aramaların daha önce sonuç bulduktan sonra boş döndü; bu, sunucunun bu hesabın aramalarını tuttuğunun işareti. Aramalarınızdan biri bir şey bulduğunda kendiliğinden devam ederler.
 
 # pt: Pausar tudo
 # tr: Tümünü duraklat
@@ -10585,6 +10605,10 @@ t-ff7293fb = BOYUT
 # tr: TCP {porta} · {estado_porta}. Test, Soulseek sayfasını tarayıcıda açar
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. Test, Soulseek sayfasını tarayıcıda açar
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: Daha az kelime, başka bir yazım veya yılsız dene. Dinleme portun kapalı, bu yüzden yalnızca portu açık kullanıcılar yanıt veriyor: daha az sonuç geliyor.
+t-4aa703bd = Daha az kelime, başka bir yazım veya yılsız dene. Dinleme portun kapalı, bu yüzden yalnızca portu açık kullanıcılar yanıt veriyor: daha az sonuç geliyor.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: Daha az sözcük, başka bir yazım veya yılsız deneyin. Geç yanıtlar yine de gelebilir.
 t-18b6b74c = Daha az sözcük, başka bir yazım veya yılsız deneyin. Geç yanıtlar yine de gelebilir.
@@ -10620,6 +10644,10 @@ t-d06b6812 = KULLANICI
 # pt: Um por pessoa; o resto espera na fila
 # tr: Kişi başına bir tane; gerisi sırada bekler
 t-3c8520ad = Kişi başına bir tane; gerisi sırada bekler
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: Her {n} dakikada bir, hesabın engellenmemesi için sunucunun bunun için sağladığı yoldan. Aramaların hemen gönderilir.
+t-d63073f2 = Her { $n } dakikada bir, hesabın engellenmemesi için sunucunun bunun için sağladığı yoldan. Aramaların hemen gönderilir.
 
 # pt: Uma conta, sem cadastro
 # tr: Tek hesap, kayıt yok
@@ -11849,6 +11877,10 @@ t-bf19d938 = Son şarkılar indiriliyor
 # tr: Eksikleri indir
 t-ebfdbc1a = Eksikleri indir
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: Aramalar duraklatıldı: Soulseek aramalarına yanıt vermeyi bıraktı. Aramalarınızdan biri yeniden bir şey bulduğunda kendim devam edeceğim.
+t-f9de7604 = Aramalar duraklatıldı: Soulseek aramalarına yanıt vermeyi bıraktı. Aramalarınızdan biri yeniden bir şey bulduğunda kendim devam edeceğim.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: “{a0}” seçeneğine tıkla, Spotify ile giriş yap, sonra “{a1}” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
 t-21fd3c9b = “{ $a0 }” seçeneğine tıkla, Spotify ile giriş yap, sonra “{ $a1 }” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
@@ -12025,6 +12057,10 @@ t-d876f02c = Audiophile'a getir
 # tr: Hepsi tek günde sığar
 t-6b04beb9 = Hepsi tek günde sığar
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: Her {n} dakikada bir arama, Soulseek hesabın engellenmesin diye bilerek yavaş: kalanı {tempo}.
+t-c6e071ac = Her { $n } dakikada bir arama, Soulseek hesabın engellenmesin diye bilerek yavaş: kalanı { $tempo }.
+
 # pt: Ver as playlists
 # tr: Çalma listelerini gör
 t-4b67b3c9 = Çalma listelerini gör
@@ -12036,6 +12072,14 @@ t-c2a4417a = İlerlemeye dön
 # pt: Volte para cá
 # tr: Buraya dön
 t-05d8efa8 = Buraya dön
+
+# pt: cerca de {n} dias
+# tr: yaklaşık {n} gün
+t-c4d65fe3 = yaklaşık { $n } gün
+
+# pt: cerca de {n} horas
+# tr: yaklaşık {n} saat
+t-7a774e65 = yaklaşık { $n } saat
 
 # pt: de {a0} já na coleção
 # tr: / {a0} zaten koleksiyonda
@@ -12056,6 +12100,10 @@ t-373617d1 = { $a0 } eksik
 # pt: já na coleção
 # tr: zaten koleksiyonda
 t-33d98314 = zaten koleksiyonda
+
+# pt: menos de uma hora
+# tr: bir saatten az
+t-6960a553 = bir saatten az
 
 # pt: para baixar
 # tr: indirilecek
@@ -12525,6 +12573,10 @@ t-b67df90a = Spektrumda bir şey kayıpsız görünmüyor
 # tr: Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
 t-05c8406e = Sanatçı, albüm, parça…  (-kelime çıkarır, *parça sonu eşleşir)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Aramalar yeniden sonuç buluyor. Otomatikler devam ediyor.
+t-a0d3fbf0 = Aramalar yeniden sonuç buluyor. Otomatikler devam ediyor.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek bağlantı noktaları dolu ve {programa} açık. Kapatıp yeniden bağlanın ya da ayarlardan bağlantı noktası aralığını değiştirin.
 t-508a9411 = Soulseek bağlantı noktaları dolu ve { $programa } açık. Kapatıp yeniden bağlanın ya da ayarlardan bağlantı noktası aralığını değiştirin.
@@ -12728,6 +12780,10 @@ t-f581205c = Soulseek ayarları kaydedilemedi: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: Soulseek başlatılamadı: {e}
 t-45f3acd2 = Soulseek başlatılamadı: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek aramalarına yanıt vermeyi bıraktı. Hesabın daha kötüye gitmemesi için otomatik aramaları duraklattım.
+t-993be8a4 = Soulseek aramalarına yanıt vermeyi bıraktı. Hesabın daha kötüye gitmemesi için otomatik aramaları duraklattım.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: Spektrum gerçek bir FLAC gibi en üste kadar çıkıyor

@@ -10041,6 +10041,10 @@ t-9ceae5df = רשת שיתוף המוזיקה, בתוך הנגן.
 # tr: רשת Soulseek
 t-5e60bcba = רשת Soulseek
 
+# pt: A rede respondeu há {n} min.
+# tr: הרשת הגיבה לפני {n} דק׳.
+t-8a109dd1 = הרשת הגיבה לפני { $n } דק׳.
+
 # pt: A rede respondeu.
 # tr: הרשת ענתה.
 t-3121cebd = הרשת ענתה.
@@ -10152,6 +10156,14 @@ t-0b52327f = חיפוש מוזיקה
 # pt: Buscar nos arquivos
 # tr: חיפוש בקבצים
 t-5f0954c7 = חיפוש בקבצים
+
+# pt: Buscas automáticas
+# tr: חיפושים אוטומטיים
+t-6b7ffd90 = חיפושים אוטומטיים
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: חיפושים שמצאו דברים בעבר חזרו ריקים כמה פעמים ברצף. השרת בדרך כלל מעכב את החיפושים של חשבון לזמן מה אחרי הרבה חיפושים בזמן קצר. השהיתי את החיפושים האוטומטיים; המתן כמה שעות ונסה שוב.
+t-4d98d75d = חיפושים שמצאו דברים בעבר חזרו ריקים כמה פעמים ברצף. השרת בדרך כלל מעכב את החיפושים של חשבון לזמן מה אחרי הרבה חיפושים בזמן קצר. השהיתי את החיפושים האוטומטיים; המתן כמה שעות ונסה שוב.
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: כל פריט מחופש בנפרד, אחד כל {m} דק׳, בסבב. ממצאים חדשים פותחים לשונית ומתריעים.
@@ -10437,6 +10449,10 @@ t-edf33b7b = לא ניתן לראות את הקבצים
 # tr: אין לי חשבון
 t-e809f7a5 = אין לי חשבון
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek הפסיק להגיב לחיפושים שלך
+t-1b7acf7c = Soulseek הפסיק להגיב לחיפושים שלך
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: השם ציבורי: כולם ברשת רואים אותו. אי אפשר לשחזר את הסיסמה: שמרו אותה, ואל תשתמשו בסיסמה מאתר אחר. אין צורך באימייל או בהרשמה.
 t-9c92699b = השם ציבורי: כולם ברשת רואים אותו. אי אפשר לשחזר את הסיסמה: שמרו אותה, ואל תשתמשו בסיסמה מאתר אחר. אין צורך באימייל או בהרשמה.
@@ -10488,6 +10504,10 @@ t-d645488f = תיקייה מוגבלת: המשתמש משתף רק עם חברי
 # pt: Pasta sem arquivos
 # tr: תיקייה בלי קבצים
 t-338941d5 = תיקייה בלי קבצים
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: מושהים: החיפושים שלך חזרו ריקים אחרי שכבר מצאו דברים, סימן שהשרת מעכב את החיפושים של החשבון הזה. הם יחזרו מעצמם כשאחד החיפושים שלך ימצא משהו.
+t-44e15860 = מושהים: החיפושים שלך חזרו ריקים אחרי שכבר מצאו דברים, סימן שהשרת מעכב את החיפושים של החשבון הזה. הם יחזרו מעצמם כשאחד החיפושים שלך ימצא משהו.
 
 # pt: Pausar tudo
 # tr: השהיית הכול
@@ -10585,6 +10605,10 @@ t-ff7293fb = גודל
 # tr: TCP {porta} · {estado_porta}. הבדיקה פותחת את דף Soulseek בדפדפן
 t-8338f7b6 = TCP { $porta } · { $estado_porta }. הבדיקה פותחת את דף Soulseek בדפדפן
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: נסה פחות מילים, כתיב אחר או בלי השנה. פורט ההאזנה שלך סגור, אז עונים רק משתמשים עם הפורט שלהם פתוח: מגיעות פחות תוצאות.
+t-4aa703bd = נסה פחות מילים, כתיב אחר או בלי השנה. פורט ההאזנה שלך סגור, אז עונים רק משתמשים עם הפורט שלהם פתוח: מגיעות פחות תוצאות.
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: נסו פחות מילים, איות אחר או בלי השנה. תשובות מאוחרות עדיין עשויות להגיע.
 t-18b6b74c = נסו פחות מילים, איות אחר או בלי השנה. תשובות מאוחרות עדיין עשויות להגיע.
@@ -10620,6 +10644,10 @@ t-d06b6812 = משתמש
 # pt: Um por pessoa; o resto espera na fila
 # tr: אחד לכל אדם; השאר ממתינים בתור
 t-3c8520ad = אחד לכל אדם; השאר ממתינים בתור
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: אחד כל {n} דק׳, דרך המסלול שהשרת מספק לכך, כדי שהחשבון לא ייחסם. החיפושים שלך יוצאים מיד.
+t-d63073f2 = אחד כל { $n } דק׳, דרך המסלול שהשרת מספק לכך, כדי שהחשבון לא ייחסם. החיפושים שלך יוצאים מיד.
 
 # pt: Uma conta, sem cadastro
 # tr: חשבון אחד, בלי הרשמה
@@ -11849,6 +11877,10 @@ t-bf19d938 = מוריד את האחרונים
 # tr: הורד את החסרים
 t-ebfdbc1a = הורד את החסרים
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: החיפושים מושהים: Soulseek הפסיק להגיב לחיפושים שלך. אמשיך לבד כשאחד החיפושים שלך ימצא שוב משהו.
+t-f9de7604 = החיפושים מושהים: Soulseek הפסיק להגיב לחיפושים שלך. אמשיך לבד כשאחד החיפושים שלך ימצא שוב משהו.
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: לחץ על “{a0}”, התחבר עם Spotify ואז לחץ על “{a1}”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
 t-21fd3c9b = לחץ על “{ $a0 }”, התחבר עם Spotify ואז לחץ על “{ $a1 }”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
@@ -12025,6 +12057,10 @@ t-d876f02c = הבא ל-Audiophile
 # tr: הכול נכנס ביום אחד
 t-6b04beb9 = הכול נכנס ביום אחד
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: חיפוש אחד כל {n} דק׳, לאט בכוונה כדי שחשבון ה-Soulseek שלך לא ייחסם: {tempo} לשאר.
+t-c6e071ac = חיפוש אחד כל { $n } דק׳, לאט בכוונה כדי שחשבון ה-Soulseek שלך לא ייחסם: { $tempo } לשאר.
+
 # pt: Ver as playlists
 # tr: הצג את הפלייליסטים
 t-4b67b3c9 = הצג את הפלייליסטים
@@ -12036,6 +12072,14 @@ t-c2a4417a = חזרה להתקדמות
 # pt: Volte para cá
 # tr: חזור לכאן
 t-05d8efa8 = חזור לכאן
+
+# pt: cerca de {n} dias
+# tr: כ-{n} ימים
+t-c4d65fe3 = כ-{ $n } ימים
+
+# pt: cerca de {n} horas
+# tr: כ-{n} שעות
+t-7a774e65 = כ-{ $n } שעות
 
 # pt: de {a0} já na coleção
 # tr: מתוך {a0} כבר באוסף
@@ -12056,6 +12100,10 @@ t-373617d1 = חסרים { $a0 }
 # pt: já na coleção
 # tr: כבר באוסף
 t-33d98314 = כבר באוסף
+
+# pt: menos de uma hora
+# tr: פחות משעה
+t-6960a553 = פחות משעה
 
 # pt: para baixar
 # tr: להורדה
@@ -12525,6 +12573,10 @@ t-b67df90a = משהו בספקטרום לא נראה ללא אובדן
 # tr: אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
 t-05c8406e = אמן, אלבום, רצועה…  (-מילה מסירה, *חלק מתאים לסוף)
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: החיפושים מוצאים תוצאות שוב. האוטומטיים ממשיכים.
+t-a0d3fbf0 = החיפושים מוצאים תוצאות שוב. האוטומטיים ממשיכים.
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: הפורטים של Soulseek תפוסים, ו-{programa} פתוח. סגרו אותו והתחברו שוב, או שנו את טווח הפורטים בהגדרות.
 t-508a9411 = הפורטים של Soulseek תפוסים, ו-{ $programa } פתוח. סגרו אותו והתחברו שוב, או שנו את טווח הפורטים בהגדרות.
@@ -12728,6 +12780,10 @@ t-f581205c = לא הצלחנו לשמור את הגדרות Soulseek: { $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: לא הצלחנו להפעיל את Soulseek: {e}
 t-45f3acd2 = לא הצלחנו להפעיל את Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek הפסיק להגיב לחיפושים שלך. השהיתי את החיפושים האוטומטיים כדי שהחשבון לא יחמיר.
+t-993be8a4 = Soulseek הפסיק להגיב לחיפושים שלך. השהיתי את החיפושים האוטומטיים כדי שהחשבון לא יחמיר.
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: הספקטרום מגיע עד למעלה, כמו ב־FLAC אמיתי

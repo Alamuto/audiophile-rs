@@ -10041,6 +10041,10 @@ t-9ceae5df = 音乐共享网络，就在播放器里。
 # tr: Soulseek 网络
 t-5e60bcba = Soulseek 网络
 
+# pt: A rede respondeu há {n} min.
+# tr: 网络在 {n} 分钟前响应过。
+t-8a109dd1 = 网络在 { $n } 分钟前响应过。
+
 # pt: A rede respondeu.
 # tr: 网络已响应。
 t-3121cebd = 网络已响应。
@@ -10152,6 +10156,14 @@ t-0b52327f = 搜索音乐
 # pt: Buscar nos arquivos
 # tr: 在文件中搜索
 t-5f0954c7 = 在文件中搜索
+
+# pt: Buscas automáticas
+# tr: 自动搜索
+t-6b7ffd90 = 自动搜索
+
+# pt: Buscas que antes achavam coisas voltaram vazias várias vezes seguidas. O servidor costuma segurar as buscas de uma conta por um tempo depois de muitas em pouco tempo. Pausei as buscas automáticas; espere algumas horas e tente de novo.
+# tr: 以前能找到东西的搜索，连续多次返回空结果。服务器通常会在短时间内大量搜索后，暂时压住该账号的搜索。我已暂停自动搜索；请等几个小时后再试。
+t-4d98d75d = 以前能找到东西的搜索，连续多次返回空结果。服务器通常会在短时间内大量搜索后，暂时压住该账号的搜索。我已暂停自动搜索；请等几个小时后再试。
 
 # pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
 # tr: 每个项目会单独搜索，每 {m} 分钟一个，轮流进行。有新发现时会打开标签页并通知你。
@@ -10437,6 +10449,10 @@ t-edf33b7b = 无法查看文件
 # tr: 我没有账号
 t-e809f7a5 = 我没有账号
 
+# pt: O Soulseek parou de responder às suas buscas
+# tr: Soulseek 不再响应你的搜索
+t-1b7acf7c = Soulseek 不再响应你的搜索
+
 # pt: O nome é público: todos na rede veem. A senha não pode ser recuperada: guarde-a, e não repita a de outro site. Não há e-mail nem cadastro.
 # tr: 用户名是公开的：网络上所有人都能看到。密码无法找回：请妥善保存，不要使用其他网站的密码。无需邮箱或注册。
 t-9c92699b = 用户名是公开的：网络上所有人都能看到。密码无法找回：请妥善保存，不要使用其他网站的密码。无需邮箱或注册。
@@ -10488,6 +10504,10 @@ t-d645488f = 受限文件夹：用户只对好友开放；请求可能被拒绝�
 # pt: Pasta sem arquivos
 # tr: 没有文件的文件夹
 t-338941d5 = 没有文件的文件夹
+
+# pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
+# tr: 已暂停：你的搜索在之前找到过东西之后又返回空结果，这说明服务器正在压住此账号的搜索。只要你的某次搜索找到东西，它们就会自动恢复。
+t-44e15860 = 已暂停：你的搜索在之前找到过东西之后又返回空结果，这说明服务器正在压住此账号的搜索。只要你的某次搜索找到东西，它们就会自动恢复。
 
 # pt: Pausar tudo
 # tr: 全部暂停
@@ -10585,6 +10605,10 @@ t-ff7293fb = 大小
 # tr: TCP {porta} · {estado_porta}。测试会在浏览器中打开 Soulseek 页面
 t-8338f7b6 = TCP { $porta } · { $estado_porta }。测试会在浏览器中打开 Soulseek 页面
 
+# pt: Tente menos palavras, outra grafia ou sem o ano. A sua porta de escuta está fechada, então só respondem os usuários com a porta deles aberta: chegam menos resultados.
+# tr: 试试更少的词、其他拼写，或去掉年份。你的监听端口是关闭的，所以只有端口打开的用户会响应：收到的结果更少。
+t-4aa703bd = 试试更少的词、其他拼写，或去掉年份。你的监听端口是关闭的，所以只有端口打开的用户会响应：收到的结果更少。
+
 # pt: Tente menos palavras, outra grafia ou sem o ano. Respostas atrasadas ainda podem chegar.
 # tr: 试试更少的词、其他拼写，或去掉年份。延迟的回复仍可能到达。
 t-18b6b74c = 试试更少的词、其他拼写，或去掉年份。延迟的回复仍可能到达。
@@ -10620,6 +10644,10 @@ t-d06b6812 = 用户
 # pt: Um por pessoa; o resto espera na fila
 # tr: 每人一个；其余的在队列中等待
 t-3c8520ad = 每人一个；其余的在队列中等待
+
+# pt: Uma a cada {n} min, pelo caminho que o servidor dá para isso, para a conta não ser bloqueada. As suas buscas saem na hora.
+# tr: 每 {n} 分钟一次，走服务器为此提供的途径，以免账号被封。你的搜索会立即发出。
+t-d63073f2 = 每 { $n } 分钟一次，走服务器为此提供的途径，以免账号被封。你的搜索会立即发出。
 
 # pt: Uma conta, sem cadastro
 # tr: 一个账号，无需注册
@@ -11849,6 +11877,10 @@ t-bf19d938 = 正在下载最后几首
 # tr: 下载缺失的内容
 t-ebfdbc1a = 下载缺失的内容
 
+# pt: Buscas pausadas: o Soulseek parou de responder às suas buscas. Sigo sozinho quando uma busca sua voltar a achar algo.
+# tr: 搜索已暂停：Soulseek 不再响应你的搜索。只要你的某次搜索再次找到东西，我会自动继续。
+t-f9de7604 = 搜索已暂停：Soulseek 不再响应你的搜索。只要你的某次搜索再次找到东西，我会自动继续。
+
 # pt: Clique em “{a0}”, entre com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode levar alguns minutos.
 # tr: 点击“{a0}”，登录 Spotify，然后点击“{a1}”。歌单较多时可能需要几分钟。
 t-21fd3c9b = 点击“{ $a0 }”，登录 Spotify，然后点击“{ $a1 }”。歌单较多时可能需要几分钟。
@@ -12025,6 +12057,10 @@ t-d876f02c = 导入到 Audiophile
 # tr: 一天就能完成
 t-6b04beb9 = 一天就能完成
 
+# pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
+# tr: 每 {n} 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 {tempo}。
+t-c6e071ac = 每 { $n } 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 { $tempo }。
+
 # pt: Ver as playlists
 # tr: 查看歌单
 t-4b67b3c9 = 查看歌单
@@ -12036,6 +12072,14 @@ t-c2a4417a = 返回进度
 # pt: Volte para cá
 # tr: 回到这里
 t-05d8efa8 = 回到这里
+
+# pt: cerca de {n} dias
+# tr: 约 {n} 天
+t-c4d65fe3 = 约 { $n } 天
+
+# pt: cerca de {n} horas
+# tr: 约 {n} 小时
+t-7a774e65 = 约 { $n } 小时
 
 # pt: de {a0} já na coleção
 # tr: / {a0} 首已在收藏中
@@ -12056,6 +12100,10 @@ t-373617d1 = 缺 { $a0 } 首
 # pt: já na coleção
 # tr: 已在收藏中
 t-33d98314 = 已在收藏中
+
+# pt: menos de uma hora
+# tr: 不到一小时
+t-6960a553 = 不到一小时
 
 # pt: para baixar
 # tr: 待下载
@@ -12525,6 +12573,10 @@ t-b67df90a = 频谱看起来不像无损
 # tr: 艺人、专辑、歌曲…  （-词 表示排除，*部分 匹配词尾）
 t-05c8406e = 艺人、专辑、歌曲…  （-词 表示排除，*部分 匹配词尾）
 
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: 搜索又能找到结果了。自动搜索仍在继续。
+t-a0d3fbf0 = 搜索又能找到结果了。自动搜索仍在继续。
+
 # pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
 # tr: Soulseek 端口已被占用，且 {programa} 正在运行。请关闭它并重新连接，或在设置中更换端口范围。
 t-508a9411 = Soulseek 端口已被占用，且 { $programa } 正在运行。请关闭它并重新连接，或在设置中更换端口范围。
@@ -12728,6 +12780,10 @@ t-f581205c = 无法保存 Soulseek 设置：{ $e }
 # pt: Não deu para ligar o Soulseek: {e}
 # tr: 无法启动 Soulseek：{e}
 t-45f3acd2 = 无法启动 Soulseek：{ $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek 不再响应你的搜索。我已暂停自动搜索，以免账号情况变得更糟。
+t-993be8a4 = Soulseek 不再响应你的搜索。我已暂停自动搜索，以免账号情况变得更糟。
 
 # pt: O espectro vai até o fim, como num FLAC de verdade
 # tr: 频谱一直延伸到顶端，和真正的 FLAC 一样

@@ -377,6 +377,8 @@ impl TesteBusca {
 
 /// Quanto a busca de teste espera pela primeira resposta.
 const ESPERA_TESTE: Duration = Duration::from_secs(30);
+/// Por quanto tempo o veredito da busca de teste vale (depois, abrir o diagnóstico testa de novo).
+const VALIDADE_TESTE: Duration = Duration::from_secs(5 * 60);
 /// Uma palavra comum em nomes de música: numa rede que funciona, volta em segundos.
 const TERMO_TESTE: &str = "love";
 
@@ -413,6 +415,10 @@ pub struct Slsk {
     /// a conta acabou de ser posta: quando o servidor confirmar, uma busca de teste
     pub testar: bool,
     pub teste: TesteBusca,
+    /// quando a busca de teste respondeu (o veredito envelhece: o diálogo da rede testa de novo)
+    pub teste_em: Option<Instant>,
+    /// as buscas da pessoa voltaram vazias depois de terem achado: as automáticas estão pausadas
+    pub buscas_paradas: bool,
     /// outro programa do Soulseek aberto (visto quando a conta ou a porta falhou)
     pub outro_programa: Option<&'static str>,
     /// modo da próxima busca: rede inteira, amigos ou um usuário
@@ -482,6 +488,8 @@ impl Slsk {
             criando: false,
             testar: false,
             teste: TesteBusca::Nenhum,
+            teste_em: None,
+            buscas_paradas: false,
             outro_programa: None,
             modo_busca: ModoBusca::Rede,
             campos_cfg: Vec::new(),
@@ -1014,6 +1022,7 @@ impl Casca {
                     self.avisar(tr!("Busca testada: a rede do Soulseek está respondendo ✓"), false);
                 }
                 self.slsk.teste = TesteBusca::Respondeu(token);
+                self.slsk.teste_em = Some(Instant::now());
                 self.guia_rede_respondeu();
             }
             Evento::Resultados { token, resultados, .. } => {
@@ -1186,6 +1195,20 @@ impl Casca {
                 }
             }
             Evento::IntervaloDesejos(m) => self.slsk.intervalo_desejos = m,
+            Evento::BuscasPararam { .. } => {
+                self.slsk.buscas_paradas = true;
+                self.avisar(
+                    tr!("O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar."),
+                    true,
+                );
+            }
+            Evento::BuscasVoltaram => {
+                self.slsk.buscas_paradas = false;
+                self.avisar(
+                    tr!("As buscas voltaram a achar resultados. As automáticas seguem."),
+                    false,
+                );
+            }
             Evento::DesejoBuscado { termo, token } => {
                 if self.slsk.abrir_desejo.as_deref() == Some(termo.as_str()) {
                     self.slsk.abrir_desejo = None;
@@ -1301,7 +1324,13 @@ impl Casca {
                 self.slsk.criando = *criar;
                 self.listas.erro_dialogo = None;
             }
-            AcaoSlsk::VerRede => self.abrir_rede_slsk(),
+            AcaoSlsk::VerRede => {
+                // um "a rede respondeu" de horas atrás não diz nada de agora
+                if self.slsk.teste_em.is_none_or(|t| t.elapsed() > VALIDADE_TESTE) {
+                    self.testar_busca(cx);
+                }
+                self.abrir_rede_slsk();
+            }
             AcaoSlsk::TestarBusca => self.testar_busca(cx),
             AcaoSlsk::Conectar => {
                 let c = self.motor.config().soulseek;

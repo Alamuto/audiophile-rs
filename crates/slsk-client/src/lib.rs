@@ -14,9 +14,10 @@ pub mod filtro;
 mod nucleo;
 pub mod pais;
 pub mod transferencia;
+pub mod vez;
 
-use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 
 pub use config::ConfigSoulseek;
@@ -37,6 +38,7 @@ pub struct Cliente {
     tx: mpsc::UnboundedSender<Pedido>,
     eventos: async_channel::Receiver<Evento>,
     tokens: Arc<AtomicU32>,
+    vez: Arc<Mutex<vez::Vez>>,
     thread: Option<JoinHandle<()>>,
 }
 
@@ -47,18 +49,21 @@ impl Cliente {
         let (tx_ev, eventos) = async_channel::unbounded();
         let tokens = Arc::new(AtomicU32::new(fastrand::u32(1 << 20..1 << 30)));
         let t = tokens.clone();
+        let vez = Arc::new(Mutex::new(vez::Vez::default()));
+        let v = vez.clone();
         let rt = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .thread_name("soulseek")
             .enable_all()
             .build()?;
         let thread = std::thread::Builder::new().name("soulseek".into()).spawn(move || {
-            rt.block_on(nucleo::Nucleo::novo(config, pasta_dados, tx_ev, t).rodar(rx));
+            rt.block_on(nucleo::Nucleo::novo(config, pasta_dados, tx_ev, t, v).rodar(rx));
         })?;
         Ok(Self {
             tx,
             eventos,
             tokens,
+            vez,
             thread: Some(thread),
         })
     }
@@ -77,6 +82,24 @@ impl Cliente {
             auto: false,
         });
         token
+    }
+
+    /// Começa uma busca automática (esteira, Spotify) pela wishlist do servidor, se for a vez dela
+    /// ([`vez`]). `Err` diz por que ainda não; `token` (de [`Self::novo_token`]) identifica os resultados.
+    pub fn buscar_automatica(&self, token: u32, termo: &str) -> Result<(), String> {
+        self.vez.lock().unwrap().reservar(std::time::Instant::now())?;
+        self.pedir(Pedido::Buscar {
+            token,
+            termo: termo.to_owned(),
+            modo: busca::Modo::Desejo,
+            auto: true,
+        });
+        Ok(())
+    }
+
+    /// Como estão as buscas automáticas: o intervalo do servidor, quanto falta e se estão pausadas.
+    pub fn vez(&self) -> vez::Vez {
+        self.vez.lock().unwrap().clone()
     }
 
     pub fn novo_token(&self) -> u32 {
