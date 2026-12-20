@@ -5,7 +5,8 @@
 //! A primeira cópia escuta em 127.0.0.1 (porta livre qualquer) e grava a porta e um código secreto em
 //! `instancia.json`, no perfil (só o usuário lê). A segunda lê o arquivo, manda o código e o pedido numa
 //! linha de JSON e fecha. No Windows um mutex nomeado por perfil põe em fila as cópias que abrem juntas
-//! (vários arquivos selecionados no Explorer abrem várias cópias ao mesmo tempo).
+//! (vários arquivos selecionados no Explorer abrem várias cópias ao mesmo tempo), e outro, que a primeira
+//! segura enquanto viver, garante que só exista uma mesmo quando ela demora a responder.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
@@ -18,6 +19,9 @@ use serde::{Deserialize, Serialize};
 use crate::sistema::ComandoSistema;
 
 const ARQUIVO: &str = "instancia.json";
+
+/// Quanto a segunda cópia espera a primeira responder (abrindo) ou terminar de sair (fechando).
+const ESPERA: Duration = Duration::from_secs(20);
 
 /// O que a segunda cópia pede à primeira.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -87,7 +91,8 @@ fn entregar(dados: &Path, pedido: &Pedido) -> bool {
     let Ok(mut s) = TcpStream::connect_timeout(&alvo, Duration::from_millis(800)) else {
         return false;
     };
-    let _ = s.set_read_timeout(Some(Duration::from_secs(3)));
+    // a primeira só responde com a janela pronta: uma biblioteca grande pode demorar a abrir
+    let _ = s.set_read_timeout(Some(ESPERA));
     let Ok(mut linha) = serde_json::to_string(&Mensagem {
         codigo: end.codigo,
         pedido: pedido.clone(),
@@ -150,15 +155,64 @@ impl Drop for Fila {
     }
 }
 
+/// Marca esta cópia como a aberta do perfil: um mutex que o Windows solta sozinho quando o processo acaba
+/// (mesmo numa queda). `false`: outra cópia viva já o tem.
+#[cfg(windows)]
+fn marcar_viva(chave: &str) -> bool {
+    use windows::Win32::Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError};
+    use windows::Win32::System::Threading::CreateMutexW;
+    use windows::core::HSTRING;
+    let nome = HSTRING::from(format!("Local\\audiophile-aberta-{chave}"));
+    // SAFETY: nome válido; com sucesso o handle fica aberto até o fim do processo, de propósito
+    unsafe {
+        let Ok(h) = CreateMutexW(None, false, &nome) else {
+            // sem como saber: não impede o app de abrir
+            return true;
+        };
+        if GetLastError() == ERROR_ALREADY_EXISTS {
+            let _ = CloseHandle(h);
+            return false;
+        }
+    }
+    true
+}
+
+#[cfg(not(windows))]
+fn marcar_viva(_: &str) -> bool {
+    true
+}
+
 /// `true`: outra cópia deste perfil já está aberta e recebeu o pedido; esta deve fechar. `false`: esta é a
 /// primeira (ou a outra não respondeu): segue abrindo e, com a janela pronta, chama [`ouvir`].
 pub fn reivindicar(dados: &Path, pedido: &Pedido) -> bool {
+    reivindicar_em(dados, pedido, ESPERA)
+}
+
+fn reivindicar_em(dados: &Path, pedido: &Pedido, espera: Duration) -> bool {
+    let chave = chave_do_perfil(dados);
     #[cfg(windows)]
-    let _fila = Fila::entrar(&chave_do_perfil(dados));
-    #[cfg(not(windows))]
-    let _ = chave_do_perfil(dados);
-    if entregar(dados, pedido) {
-        return true;
+    let _fila = Fila::entrar(&chave);
+    // esta cópia foi chamada pelo usuário: cede à outra o direito de vir para a frente
+    #[cfg(windows)]
+    // SAFETY: só muda quem pode trazer a própria janela para a frente
+    unsafe {
+        use windows::Win32::UI::WindowsAndMessaging::{ASFW_ANY, AllowSetForegroundWindow};
+        let _ = AllowSetForegroundWindow(ASFW_ANY);
+    }
+    let fim = std::time::Instant::now() + espera;
+    loop {
+        if entregar(dados, pedido) {
+            return true;
+        }
+        if marcar_viva(&chave) {
+            break;
+        }
+        // há outra viva que não respondeu: abrindo ou saindo. Nunca duas no mesmo perfil
+        if std::time::Instant::now() >= fim {
+            tracing::warn!("instância única: a cópia aberta não respondeu; esta fecha");
+            return true;
+        }
+        std::thread::sleep(Duration::from_millis(200));
     }
     if let Err(e) = assumir(dados) {
         tracing::warn!("instância única: não consegui escutar ({e}); outras cópias vão abrir janelas próprias");
@@ -257,6 +311,16 @@ mod testes {
         assert!(rx.try_recv().is_err());
         std::fs::write(d.join(ARQUIVO), format!(r#"{{"porta":{porta},"codigo":"certo"}}"#)).unwrap();
         assert!(entregar(&d, &Pedido::Mostrar));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A primeira existe mas ainda não escuta (ou está saindo): a segunda não abre outra janela.
+    #[cfg(windows)]
+    #[test]
+    fn com_uma_viva_que_nao_responde_a_segunda_nao_abre() {
+        let d = pasta("viva");
+        assert!(marcar_viva(&chave_do_perfil(&d)));
+        assert!(reivindicar_em(&d, &Pedido::Mostrar, Duration::from_millis(300)));
         let _ = std::fs::remove_dir_all(&d);
     }
 

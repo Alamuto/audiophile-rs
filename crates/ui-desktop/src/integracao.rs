@@ -96,15 +96,19 @@ impl Casca {
         })
         .detach();
 
-        // fechar vai para a bandeja, se pedido
+        // fechar vai para a bandeja, se pedido; senão, sai. A janela guarda um tratador só: não registrar outro
         let motor = self.motor.clone();
         let hwnd = self.hwnd;
-        window.on_window_should_close(cx, move |_, _| {
+        let eu = cx.weak_entity();
+        window.on_window_should_close(cx, move |_, cx| {
+            let _ = eu.update(cx, |me, _| me.salvar());
             let c = motor.config().sistema;
             if c.fechar_para_bandeja && c.icone_na_bandeja && hwnd != 0 {
                 sistema::esconder(hwnd);
                 false
             } else {
+                crate::instancia::largar(&motor.locais().dados);
+                cx.quit();
                 true
             }
         });
