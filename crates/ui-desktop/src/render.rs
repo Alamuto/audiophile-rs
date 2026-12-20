@@ -29,6 +29,7 @@ pub use colecao::COLUNAS;
 mod aparelhos;
 mod buscar;
 mod config;
+mod estatisticas;
 mod esteira;
 mod feedback;
 mod guia;
@@ -520,6 +521,7 @@ impl Casca {
             Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
+            Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
             Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),

@@ -317,6 +317,8 @@ impl Casca {
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.spotify.aplicando = false;
+                // o histórico de lá entra nas estatísticas
+                me.estatisticas_mudaram();
                 match r {
                     Ok(_) => {
                         me.spotify.previa = None;

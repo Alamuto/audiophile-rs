@@ -1803,11 +1803,17 @@ impl Casca {
         };
         let caminho = r.caminho.clone();
         let motor = self.motor.clone();
-        cx.background_executor()
-            .spawn(async move {
-                let _ = motor.registrar_ouvida(&r);
-            })
-            .detach();
+        let gravar = cx.background_executor().spawn(async move {
+            let _ = motor.registrar_ouvida(&r);
+        });
+        cx.spawn(async move |this, cx| {
+            gravar.await;
+            let _ = this.update(cx, |me, cx| {
+                me.estatisticas_mudaram();
+                cx.notify();
+            });
+        })
+        .detach();
         self.mudar_na_colecao(std::slice::from_ref(&caminho), |f| {
             f.tocada_vezes += 1;
             f.tocada_em = quando;

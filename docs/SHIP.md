@@ -474,6 +474,7 @@ da 1.0.10 e abre. Se o teste pedir correção, os dois pacotes são refeitos.
 - **`audiophile --help` migrava o banco do usuário.** Qualquer opção desconhecida abria o motor no perfil real. Em 19/12
   isso, rodado durante o desenvolvimento, levou um banco de verdade à versão 12, que a 1.0.10 instalada não abre.
   Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, sempre `--dados PASTA` ou `--portatil PASTA`.
+- **Estatísticas no PC (20/12).** Tela nova ao lado de Você; a conta foi para `core-store::estatisticas` e o celular usa a mesma. O que toca no celular fica de fora: só chegam contagens sem data.
 - **Voltar da 1.1.0 para a 1.0.x não funciona** com o mesmo banco (versão 12; a 1.0.10 vai até a 10).
 
 ### Depois da 1.0.10 (em main, sem versão)

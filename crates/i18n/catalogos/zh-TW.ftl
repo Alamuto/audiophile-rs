@@ -1076,74 +1076,6 @@ t-1b59a9fd = 專輯{ $ano }
 # tr:  同步時會傳到電腦；電腦上播放的也計入這裡。
 t-816e1874 = {""} 同步時會傳到電腦；電腦上播放的也計入這裡。
 
-# pt: 4 semanas
-# tr: 4 週
-t-af03f56f = 4 週
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: 曲目播放到一半（或 4 分鐘）時會計為一次播放。所有資料都保留在裝置上
-t-bd5cb77e = 曲目播放到一半（或 4 分鐘）時會計為一次播放。所有資料都保留在裝置上
-
-# pt: Desde sempre
-# tr: 所有時間
-t-794457a4 = 所有時間
-
-# pt: Dias da semana
-# tr: 星期幾
-t-523d119c = 星期幾
-
-# pt: Este ano
-# tr: 今年
-t-1405eabe = 今年
-
-# pt: Nada tocado neste período
-# tr: 此期間沒有播放紀錄
-t-893b429d = 此期間沒有播放紀錄
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: 把幾首曲目聽到一半以上，它們就會開始計入這裡。
-t-36f0c907 = 把幾首曲目聽到一半以上，它們就會開始計入這裡。
-
-# pt: Quando você ouve
-# tr: 你的收聽時段
-t-f2ab4849 = 你的收聽時段
-
-# pt: Seus artistas
-# tr: 你的藝人
-t-b7297f34 = 你的藝人
-
-# pt: Seus álbuns
-# tr: 你的專輯
-t-2c27e5ab = 你的專輯
-
-# pt: Suas estatísticas
-# tr: 你的統計
-t-e438e6b7 = 你的統計
-
-# pt: Suas faixas
-# tr: 你的曲目
-t-9a95bf1b = 你的曲目
-
-# pt: dia seguido
-# tr: 天連續
-t-e765f343 = 天連續
-
-# pt: dias seguidos
-# tr: 天連續
-t-1fd9e649 = 天連續
-
-# pt: faixas únicas
-# tr: 不重複曲目
-t-13415010 = 不重複曲目
-
-# pt: minutos ouvidos
-# tr: 收聽分鐘數
-t-6aca9979 = 收聽分鐘數
-
-# pt: reproduções
-# tr: 播放次數
-t-a9ad9532 = 播放次數
-
 # pt: Anos {d}
 # tr: {d} 年代
 t-59c5910e = { $d } 年代
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = 深色
 # pt: Espaço
 # tr: 空白鍵
 t-2f737ead = 空白鍵
+
+# pt: Estatísticas
+# tr: 統計
+t-3ddc1dd5 = 統計
 
 # pt: Esteira
 # tr: 處理管線
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = 「甲 feat. 乙」會變成兩位藝人。立即套用到整個收
 # tr: 「The Beatles」會排在 B 之下。畫面上的名稱維持不變
 t-6605eeea = 「The Beatles」會排在 B 之下。畫面上的名稱維持不變
 
+# pt: 4 semanas
+# tr: 4 週
+t-af03f56f = 4 週
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: 曲目播放到一半（或 4 分鐘）時會計為一次播放。所有資料都保留在裝置上
+t-bd5cb77e = 曲目播放到一半（或 4 分鐘）時會計為一次播放。所有資料都保留在裝置上
+
+# pt: Desde sempre
+# tr: 所有時間
+t-794457a4 = 所有時間
+
+# pt: Dias da semana
+# tr: 星期幾
+t-523d119c = 星期幾
+
+# pt: Este ano
+# tr: 今年
+t-1405eabe = 今年
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: 關閉應用程式再重新打開，然後再試一次。
+t-5066d5a4 = 關閉應用程式再重新打開，然後再試一次。
+
+# pt: Nada tocado neste período
+# tr: 此期間沒有播放紀錄
+t-893b429d = 此期間沒有播放紀錄
+
+# pt: Não consegui ler o seu histórico agora
+# tr: 現在無法讀取你的紀錄
+t-598e12bb = 現在無法讀取你的紀錄
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: 你在手機上聽的內容不會計入這裡：手機只會把每首曲目的播放次數傳給電腦，不含日期。
+t-3fdf3699 = 你在手機上聽的內容不會計入這裡：手機只會把每首曲目的播放次數傳給電腦，不含日期。
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: 把幾首曲目聽到一半以上，它們就會開始計入這裡。
+t-36f0c907 = 把幾首曲目聽到一半以上，它們就會開始計入這裡。
+
+# pt: Quando você ouve
+# tr: 你的收聽時段
+t-f2ab4849 = 你的收聽時段
+
+# pt: Seus artistas
+# tr: 你的藝人
+t-b7297f34 = 你的藝人
+
+# pt: Seus álbuns
+# tr: 你的專輯
+t-2c27e5ab = 你的專輯
+
+# pt: Suas estatísticas
+# tr: 你的統計
+t-e438e6b7 = 你的統計
+
+# pt: Suas faixas
+# tr: 你的曲目
+t-9a95bf1b = 你的曲目
+
+# pt: dia seguido
+# tr: 天連續
+t-e765f343 = 天連續
+
+# pt: dias seguidos
+# tr: 天連續
+t-1fd9e649 = 天連續
+
+# pt: dom
+# tr: 週日
+t-ec68c67b = 週日
+
+# pt: faixas únicas
+# tr: 不重複曲目
+t-13415010 = 不重複曲目
+
+# pt: minutos ouvidos
+# tr: 收聽分鐘數
+t-6aca9979 = 收聽分鐘數
+
+# pt: qua
+# tr: 週三
+t-e9e1425e = 週三
+
+# pt: qui
+# tr: 週四
+t-e1e135c6 = 週四
+
+# pt: reproduções
+# tr: 播放次數
+t-a9ad9532 = 播放次數
+
+# pt: seg
+# tr: 週一
+t-b726ef66 = 週一
+
+# pt: sex
+# tr: 週五
+t-d22719e7 = 週五
+
+# pt: sáb
+# tr: 週六
+t-d9f429fc = 週六
+
+# pt: ter
+# tr: 週二
+t-a101c840 = 週二
+
+# pt: vez
+# tr: 次
+t-8a30751a = 次
+
+# pt: vezes
+# tr: 次
+t-3bdc3aba = 次
+
 # pt: +{a0} cópias
 # tr: +{a0} 份副本
 t-147349dd = +{ $a0 } 份副本
@@ -9304,14 +9356,6 @@ t-baccc7d2 = 你播放最多的
 # pt: Tocar em seguida
 # tr: 接著播放
 t-9e3f58ac = 接著播放
-
-# pt: vez
-# tr: 次
-t-8a30751a = 次
-
-# pt: vezes
-# tr: 次
-t-3bdc3aba = 次
 
 # pt: {a0} (disco {a1})
 # tr: {a0}（光碟 {a1}）
@@ -10880,10 +10924,6 @@ t-90fbea62 = 隱藏
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: 在聊天中輸入 /np。$t 標題、$a 藝人、$b 專輯、$y 年份、$l 長度
 t-cb31a5d2 = 在聊天中輸入 /np。$t 標題、$a 藝人、$b 專輯、$y 年份、$l 長度
-
-# pt: Estatísticas
-# tr: 統計
-t-3ddc1dd5 = 統計
 
 # pt: Explicar o bloqueio por país
 # tr: 說明國家封鎖的原因

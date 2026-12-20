@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  et va au PC à la synchro ; ce qui a joué sur le PC compte aussi ici.
 t-816e1874 = {""} et va au PC à la synchro ; ce qui a joué sur le PC compte aussi ici.
 
-# pt: 4 semanas
-# tr: 4 semaines
-t-af03f56f = 4 semaines
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Une lecture est comptée quand le titre est écouté jusqu'à la moitié (ou 4 minutes). Tout reste sur l'appareil
-t-bd5cb77e = Une lecture est comptée quand le titre est écouté jusqu'à la moitié (ou 4 minutes). Tout reste sur l'appareil
-
-# pt: Desde sempre
-# tr: Depuis toujours
-t-794457a4 = Depuis toujours
-
-# pt: Dias da semana
-# tr: Jours de la semaine
-t-523d119c = Jours de la semaine
-
-# pt: Este ano
-# tr: Cette année
-t-1405eabe = Cette année
-
-# pt: Nada tocado neste período
-# tr: Rien d'écouté sur cette période
-t-893b429d = Rien d'écouté sur cette période
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Écoutez quelques titres jusqu'à la moitié et ils commenceront à compter ici.
-t-36f0c907 = Écoutez quelques titres jusqu'à la moitié et ils commenceront à compter ici.
-
-# pt: Quando você ouve
-# tr: Quand vous écoutez
-t-f2ab4849 = Quand vous écoutez
-
-# pt: Seus artistas
-# tr: Vos artistes
-t-b7297f34 = Vos artistes
-
-# pt: Seus álbuns
-# tr: Vos albums
-t-2c27e5ab = Vos albums
-
-# pt: Suas estatísticas
-# tr: Vos statistiques
-t-e438e6b7 = Vos statistiques
-
-# pt: Suas faixas
-# tr: Vos titres
-t-9a95bf1b = Vos titres
-
-# pt: dia seguido
-# tr: jour de suite
-t-e765f343 = jour de suite
-
-# pt: dias seguidos
-# tr: jours de suite
-t-1fd9e649 = jours de suite
-
-# pt: faixas únicas
-# tr: titres uniques
-t-13415010 = titres uniques
-
-# pt: minutos ouvidos
-# tr: minutes d'écoute
-t-6aca9979 = minutes d'écoute
-
-# pt: reproduções
-# tr: lectures
-t-a9ad9532 = lectures
-
 # pt: Anos {d}
 # tr: Années {d}
 t-59c5910e = Années { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Sombre
 # pt: Espaço
 # tr: Espace
 t-2f737ead = Espace
+
+# pt: Estatísticas
+# tr: Statistiques
+t-3ddc1dd5 = Statistiques
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = « Untel feat. Machin » devient deux artistes. S'applique aussitô
 # tr: « The Beatles » se range sous B. Le nom reste identique à l'écran
 t-6605eeea = « The Beatles » se range sous B. Le nom reste identique à l'écran
 
+# pt: 4 semanas
+# tr: 4 semaines
+t-af03f56f = 4 semaines
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Une lecture est comptée quand le titre est écouté jusqu'à la moitié (ou 4 minutes). Tout reste sur l'appareil
+t-bd5cb77e = Une lecture est comptée quand le titre est écouté jusqu'à la moitié (ou 4 minutes). Tout reste sur l'appareil
+
+# pt: Desde sempre
+# tr: Depuis toujours
+t-794457a4 = Depuis toujours
+
+# pt: Dias da semana
+# tr: Jours de la semaine
+t-523d119c = Jours de la semaine
+
+# pt: Este ano
+# tr: Cette année
+t-1405eabe = Cette année
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Ferme l'appli et rouvre-la pour réessayer.
+t-5066d5a4 = Ferme l'appli et rouvre-la pour réessayer.
+
+# pt: Nada tocado neste período
+# tr: Rien d'écouté sur cette période
+t-893b429d = Rien d'écouté sur cette période
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Je n'arrive pas à lire ton historique pour le moment
+t-598e12bb = Je n'arrive pas à lire ton historique pour le moment
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Ce que tu écoutes sur ton téléphone n'est pas compté ici : le téléphone envoie seulement au PC le nombre de lectures de chaque titre, sans les dates.
+t-3fdf3699 = Ce que tu écoutes sur ton téléphone n'est pas compté ici : le téléphone envoie seulement au PC le nombre de lectures de chaque titre, sans les dates.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Écoutez quelques titres jusqu'à la moitié et ils commenceront à compter ici.
+t-36f0c907 = Écoutez quelques titres jusqu'à la moitié et ils commenceront à compter ici.
+
+# pt: Quando você ouve
+# tr: Quand vous écoutez
+t-f2ab4849 = Quand vous écoutez
+
+# pt: Seus artistas
+# tr: Vos artistes
+t-b7297f34 = Vos artistes
+
+# pt: Seus álbuns
+# tr: Vos albums
+t-2c27e5ab = Vos albums
+
+# pt: Suas estatísticas
+# tr: Vos statistiques
+t-e438e6b7 = Vos statistiques
+
+# pt: Suas faixas
+# tr: Vos titres
+t-9a95bf1b = Vos titres
+
+# pt: dia seguido
+# tr: jour de suite
+t-e765f343 = jour de suite
+
+# pt: dias seguidos
+# tr: jours de suite
+t-1fd9e649 = jours de suite
+
+# pt: dom
+# tr: dim.
+t-ec68c67b = dim.
+
+# pt: faixas únicas
+# tr: titres uniques
+t-13415010 = titres uniques
+
+# pt: minutos ouvidos
+# tr: minutes d'écoute
+t-6aca9979 = minutes d'écoute
+
+# pt: qua
+# tr: mer.
+t-e9e1425e = mer.
+
+# pt: qui
+# tr: jeu.
+t-e1e135c6 = jeu.
+
+# pt: reproduções
+# tr: lectures
+t-a9ad9532 = lectures
+
+# pt: seg
+# tr: lun.
+t-b726ef66 = lun.
+
+# pt: sex
+# tr: ven.
+t-d22719e7 = ven.
+
+# pt: sáb
+# tr: sam.
+t-d9f429fc = sam.
+
+# pt: ter
+# tr: mar.
+t-a101c840 = mar.
+
+# pt: vez
+# tr: fois
+t-8a30751a = fois
+
+# pt: vezes
+# tr: fois
+t-3bdc3aba = fois
+
 # pt: +{a0} cópias
 # tr: +{a0} copies
 t-147349dd = +{ $a0 } copies
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Vos titres les plus écoutés
 # pt: Tocar em seguida
 # tr: Lire ensuite
 t-9e3f58ac = Lire ensuite
-
-# pt: vez
-# tr: fois
-t-8a30751a = fois
-
-# pt: vezes
-# tr: fois
-t-3bdc3aba = fois
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disque {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Masquer
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Écrivez /np dans une conversation. $t titre, $a artiste, $b album, $y année, $l durée
 t-cb31a5d2 = Écrivez /np dans une conversation. $t titre, $a artiste, $b album, $y année, $l durée
-
-# pt: Estatísticas
-# tr: Statistiques
-t-3ddc1dd5 = Statistiques
 
 # pt: Explicar o bloqueio por país
 # tr: Expliquer le blocage par pays

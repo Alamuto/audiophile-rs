@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  a jde do PC při synchronizaci; co hrálo na PC, se počítá i tady.
 t-816e1874 = {""} a jde do PC při synchronizaci; co hrálo na PC, se počítá i tady.
 
-# pt: 4 semanas
-# tr: 4 týdny
-t-af03f56f = 4 týdny
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Přehrání se započítá, když se skladba přehraje do poloviny (nebo 4 minuty). Vše zůstává v zařízení
-t-bd5cb77e = Přehrání se započítá, když se skladba přehraje do poloviny (nebo 4 minuty). Vše zůstává v zařízení
-
-# pt: Desde sempre
-# tr: Od začátku
-t-794457a4 = Od začátku
-
-# pt: Dias da semana
-# tr: Dny v týdnu
-t-523d119c = Dny v týdnu
-
-# pt: Este ano
-# tr: Letos
-t-1405eabe = Letos
-
-# pt: Nada tocado neste período
-# tr: V tomto období nic nepřehráno
-t-893b429d = V tomto období nic nepřehráno
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Poslechněte si pár skladeb alespoň do poloviny a začnou se tady počítat.
-t-36f0c907 = Poslechněte si pár skladeb alespoň do poloviny a začnou se tady počítat.
-
-# pt: Quando você ouve
-# tr: Kdy posloucháte
-t-f2ab4849 = Kdy posloucháte
-
-# pt: Seus artistas
-# tr: Vaši interpreti
-t-b7297f34 = Vaši interpreti
-
-# pt: Seus álbuns
-# tr: Vaše alba
-t-2c27e5ab = Vaše alba
-
-# pt: Suas estatísticas
-# tr: Vaše statistiky
-t-e438e6b7 = Vaše statistiky
-
-# pt: Suas faixas
-# tr: Vaše skladby
-t-9a95bf1b = Vaše skladby
-
-# pt: dia seguido
-# tr: den v řadě
-t-e765f343 = den v řadě
-
-# pt: dias seguidos
-# tr: dní v řadě
-t-1fd9e649 = dní v řadě
-
-# pt: faixas únicas
-# tr: unikátních skladeb
-t-13415010 = unikátních skladeb
-
-# pt: minutos ouvidos
-# tr: odposlouchaných minut
-t-6aca9979 = odposlouchaných minut
-
-# pt: reproduções
-# tr: přehrání
-t-a9ad9532 = přehrání
-
 # pt: Anos {d}
 # tr: Roky {d}
 t-59c5910e = Roky { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Tmavý
 # pt: Espaço
 # tr: Mezerník
 t-2f737ead = Mezerník
+
+# pt: Estatísticas
+# tr: Statistiky
+t-3ddc1dd5 = Statistiky
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = „Někdo feat. Někdo jiný“ se stane dvěma interprety. Platí 
 # tr: „The Beatles“ jsou pod B. Jméno na obrazovce zůstává stejné
 t-6605eeea = „The Beatles“ jsou pod B. Jméno na obrazovce zůstává stejné
 
+# pt: 4 semanas
+# tr: 4 týdny
+t-af03f56f = 4 týdny
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Přehrání se započítá, když se skladba přehraje do poloviny (nebo 4 minuty). Vše zůstává v zařízení
+t-bd5cb77e = Přehrání se započítá, když se skladba přehraje do poloviny (nebo 4 minuty). Vše zůstává v zařízení
+
+# pt: Desde sempre
+# tr: Od začátku
+t-794457a4 = Od začátku
+
+# pt: Dias da semana
+# tr: Dny v týdnu
+t-523d119c = Dny v týdnu
+
+# pt: Este ano
+# tr: Letos
+t-1405eabe = Letos
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Zavři aplikaci, otevři ji znovu a zkus to ještě jednou.
+t-5066d5a4 = Zavři aplikaci, otevři ji znovu a zkus to ještě jednou.
+
+# pt: Nada tocado neste período
+# tr: V tomto období nic nepřehráno
+t-893b429d = V tomto období nic nepřehráno
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Teď se mi nepodařilo načíst tvou historii
+t-598e12bb = Teď se mi nepodařilo načíst tvou historii
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Co posloucháš v telefonu, se tady nepočítá: telefon posílá do počítače jen to, kolikrát se každá skladba přehrála, bez data.
+t-3fdf3699 = Co posloucháš v telefonu, se tady nepočítá: telefon posílá do počítače jen to, kolikrát se každá skladba přehrála, bez data.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Poslechněte si pár skladeb alespoň do poloviny a začnou se tady počítat.
+t-36f0c907 = Poslechněte si pár skladeb alespoň do poloviny a začnou se tady počítat.
+
+# pt: Quando você ouve
+# tr: Kdy posloucháte
+t-f2ab4849 = Kdy posloucháte
+
+# pt: Seus artistas
+# tr: Vaši interpreti
+t-b7297f34 = Vaši interpreti
+
+# pt: Seus álbuns
+# tr: Vaše alba
+t-2c27e5ab = Vaše alba
+
+# pt: Suas estatísticas
+# tr: Vaše statistiky
+t-e438e6b7 = Vaše statistiky
+
+# pt: Suas faixas
+# tr: Vaše skladby
+t-9a95bf1b = Vaše skladby
+
+# pt: dia seguido
+# tr: den v řadě
+t-e765f343 = den v řadě
+
+# pt: dias seguidos
+# tr: dní v řadě
+t-1fd9e649 = dní v řadě
+
+# pt: dom
+# tr: ne
+t-ec68c67b = ne
+
+# pt: faixas únicas
+# tr: unikátních skladeb
+t-13415010 = unikátních skladeb
+
+# pt: minutos ouvidos
+# tr: odposlouchaných minut
+t-6aca9979 = odposlouchaných minut
+
+# pt: qua
+# tr: st
+t-e9e1425e = st
+
+# pt: qui
+# tr: čt
+t-e1e135c6 = čt
+
+# pt: reproduções
+# tr: přehrání
+t-a9ad9532 = přehrání
+
+# pt: seg
+# tr: po
+t-b726ef66 = po
+
+# pt: sex
+# tr: pá
+t-d22719e7 = pá
+
+# pt: sáb
+# tr: so
+t-d9f429fc = so
+
+# pt: ter
+# tr: út
+t-a101c840 = út
+
+# pt: vez
+# tr: krát
+t-8a30751a = krát
+
+# pt: vezes
+# tr: krát
+t-3bdc3aba = krát
+
 # pt: +{a0} cópias
 # tr: +{a0} kopií
 t-147349dd = +{ $a0 } kopií
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Vaše nejpřehrávanější
 # pt: Tocar em seguida
 # tr: Přehrát jako další
 t-9e3f58ac = Přehrát jako další
-
-# pt: vez
-# tr: krát
-t-8a30751a = krát
-
-# pt: vezes
-# tr: krát
-t-3bdc3aba = krát
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disk {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Skrýt
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Napište /np do konverzace. $t název, $a interpret, $b album, $y rok, $l délka
 t-cb31a5d2 = Napište /np do konverzace. $t název, $a interpret, $b album, $y rok, $l délka
-
-# pt: Estatísticas
-# tr: Statistiky
-t-3ddc1dd5 = Statistiky
 
 # pt: Explicar o bloqueio por país
 # tr: Vysvětlit blokování podle země

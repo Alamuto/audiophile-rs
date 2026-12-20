@@ -40,6 +40,7 @@ mod config_ui;
 mod cor;
 mod descobrir_ui;
 mod dormir_ui;
+mod estatisticas_ui;
 mod esteira_ui;
 mod feedback_ui;
 mod fila_ui;

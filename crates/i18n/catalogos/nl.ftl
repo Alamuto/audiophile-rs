@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
 t-816e1874 = {""} en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
 
-# pt: 4 semanas
-# tr: 4 weken
-t-af03f56f = 4 weken
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
-t-bd5cb77e = Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
-
-# pt: Desde sempre
-# tr: Altijd
-t-794457a4 = Altijd
-
-# pt: Dias da semana
-# tr: Dagen van de week
-t-523d119c = Dagen van de week
-
-# pt: Este ano
-# tr: Dit jaar
-t-1405eabe = Dit jaar
-
-# pt: Nada tocado neste período
-# tr: In deze periode is niets afgespeeld
-t-893b429d = In deze periode is niets afgespeeld
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Luister naar een paar nummers tot over de helft en ze gaan hier meetellen.
-t-36f0c907 = Luister naar een paar nummers tot over de helft en ze gaan hier meetellen.
-
-# pt: Quando você ouve
-# tr: Wanneer je luistert
-t-f2ab4849 = Wanneer je luistert
-
-# pt: Seus artistas
-# tr: Jouw artiesten
-t-b7297f34 = Jouw artiesten
-
-# pt: Seus álbuns
-# tr: Jouw albums
-t-2c27e5ab = Jouw albums
-
-# pt: Suas estatísticas
-# tr: Jouw statistieken
-t-e438e6b7 = Jouw statistieken
-
-# pt: Suas faixas
-# tr: Jouw nummers
-t-9a95bf1b = Jouw nummers
-
-# pt: dia seguido
-# tr: dag op rij
-t-e765f343 = dag op rij
-
-# pt: dias seguidos
-# tr: dagen op rij
-t-1fd9e649 = dagen op rij
-
-# pt: faixas únicas
-# tr: unieke nummers
-t-13415010 = unieke nummers
-
-# pt: minutos ouvidos
-# tr: minuten geluisterd
-t-6aca9979 = minuten geluisterd
-
-# pt: reproduções
-# tr: afspeelbeurten
-t-a9ad9532 = afspeelbeurten
-
 # pt: Anos {d}
 # tr: De jaren {d}
 t-59c5910e = De jaren { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Donker
 # pt: Espaço
 # tr: Spatie
 t-2f737ead = Spatie
+
+# pt: Estatísticas
+# tr: Statistieken
+t-3ddc1dd5 = Statistieken
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Iemand feat. Iemand anders” wordt twee artiesten. Geldt meteen
 # tr: “The Beatles” staat onder B. De naam blijft op het scherm hetzelfde
 t-6605eeea = “The Beatles” staat onder B. De naam blijft op het scherm hetzelfde
 
+# pt: 4 semanas
+# tr: 4 weken
+t-af03f56f = 4 weken
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
+t-bd5cb77e = Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
+
+# pt: Desde sempre
+# tr: Altijd
+t-794457a4 = Altijd
+
+# pt: Dias da semana
+# tr: Dagen van de week
+t-523d119c = Dagen van de week
+
+# pt: Este ano
+# tr: Dit jaar
+t-1405eabe = Dit jaar
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Sluit de app en open hem opnieuw om het nog eens te proberen.
+t-5066d5a4 = Sluit de app en open hem opnieuw om het nog eens te proberen.
+
+# pt: Nada tocado neste período
+# tr: In deze periode is niets afgespeeld
+t-893b429d = In deze periode is niets afgespeeld
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Ik kan je geschiedenis nu niet lezen
+t-598e12bb = Ik kan je geschiedenis nu niet lezen
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Wat je op je telefoon luistert, telt hier niet mee: de telefoon stuurt alleen naar de pc hoeveel keer elk nummer is afgespeeld, zonder datums.
+t-3fdf3699 = Wat je op je telefoon luistert, telt hier niet mee: de telefoon stuurt alleen naar de pc hoeveel keer elk nummer is afgespeeld, zonder datums.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Luister naar een paar nummers tot over de helft en ze gaan hier meetellen.
+t-36f0c907 = Luister naar een paar nummers tot over de helft en ze gaan hier meetellen.
+
+# pt: Quando você ouve
+# tr: Wanneer je luistert
+t-f2ab4849 = Wanneer je luistert
+
+# pt: Seus artistas
+# tr: Jouw artiesten
+t-b7297f34 = Jouw artiesten
+
+# pt: Seus álbuns
+# tr: Jouw albums
+t-2c27e5ab = Jouw albums
+
+# pt: Suas estatísticas
+# tr: Jouw statistieken
+t-e438e6b7 = Jouw statistieken
+
+# pt: Suas faixas
+# tr: Jouw nummers
+t-9a95bf1b = Jouw nummers
+
+# pt: dia seguido
+# tr: dag op rij
+t-e765f343 = dag op rij
+
+# pt: dias seguidos
+# tr: dagen op rij
+t-1fd9e649 = dagen op rij
+
+# pt: dom
+# tr: zo
+t-ec68c67b = zo
+
+# pt: faixas únicas
+# tr: unieke nummers
+t-13415010 = unieke nummers
+
+# pt: minutos ouvidos
+# tr: minuten geluisterd
+t-6aca9979 = minuten geluisterd
+
+# pt: qua
+# tr: wo
+t-e9e1425e = wo
+
+# pt: qui
+# tr: do
+t-e1e135c6 = do
+
+# pt: reproduções
+# tr: afspeelbeurten
+t-a9ad9532 = afspeelbeurten
+
+# pt: seg
+# tr: ma
+t-b726ef66 = ma
+
+# pt: sex
+# tr: vr
+t-d22719e7 = vr
+
+# pt: sáb
+# tr: za
+t-d9f429fc = za
+
+# pt: ter
+# tr: di
+t-a101c840 = di
+
+# pt: vez
+# tr: keer
+t-8a30751a = keer
+
+# pt: vezes
+# tr: keer
+t-3bdc3aba = keer
+
 # pt: +{a0} cópias
 # tr: +{a0} kopieën
 t-147349dd = +{ $a0 } kopieën
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Jouw meest afgespeeld
 # pt: Tocar em seguida
 # tr: Hierna afspelen
 t-9e3f58ac = Hierna afspelen
-
-# pt: vez
-# tr: keer
-t-8a30751a = keer
-
-# pt: vezes
-# tr: keer
-t-3bdc3aba = keer
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (schijf {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Verbergen
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Typ /np in een gesprek. $t titel, $a artiest, $b album, $y jaar, $l duur
 t-cb31a5d2 = Typ /np in een gesprek. $t titel, $a artiest, $b album, $y jaar, $l duur
-
-# pt: Estatísticas
-# tr: Statistieken
-t-3ddc1dd5 = Statistieken
 
 # pt: Explicar o bloqueio por país
 # tr: De landblokkade uitleggen

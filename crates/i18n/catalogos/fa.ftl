@@ -1076,74 +1076,6 @@ t-1b59a9fd = آلبوم{ $ano }
 # tr:  و هنگام همگام‌سازی به رایانه می‌رود؛ آنچه در رایانه پخش شده هم اینجا شمرده می‌شود.
 t-816e1874 = {""} و هنگام همگام‌سازی به رایانه می‌رود؛ آنچه در رایانه پخش شده هم اینجا شمرده می‌شود.
 
-# pt: 4 semanas
-# tr: ۴ هفته
-t-af03f56f = ۴ هفته
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: وقتی آهنگ تا نیمه (یا ۴ دقیقه) پخش شود، یک بار پخش حساب می‌شود. همه چیز روی دستگاه می‌ماند
-t-bd5cb77e = وقتی آهنگ تا نیمه (یا ۴ دقیقه) پخش شود، یک بار پخش حساب می‌شود. همه چیز روی دستگاه می‌ماند
-
-# pt: Desde sempre
-# tr: از ابتدا
-t-794457a4 = از ابتدا
-
-# pt: Dias da semana
-# tr: روزهای هفته
-t-523d119c = روزهای هفته
-
-# pt: Este ano
-# tr: امسال
-t-1405eabe = امسال
-
-# pt: Nada tocado neste período
-# tr: در این بازه چیزی پخش نشده
-t-893b429d = در این بازه چیزی پخش نشده
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: چند آهنگ را تا بعد از نیمه گوش دهید تا اینجا حساب شوند.
-t-36f0c907 = چند آهنگ را تا بعد از نیمه گوش دهید تا اینجا حساب شوند.
-
-# pt: Quando você ouve
-# tr: وقتی گوش می‌دهید
-t-f2ab4849 = وقتی گوش می‌دهید
-
-# pt: Seus artistas
-# tr: هنرمندان شما
-t-b7297f34 = هنرمندان شما
-
-# pt: Seus álbuns
-# tr: آلبوم‌های شما
-t-2c27e5ab = آلبوم‌های شما
-
-# pt: Suas estatísticas
-# tr: آمار شما
-t-e438e6b7 = آمار شما
-
-# pt: Suas faixas
-# tr: آهنگ‌های شما
-t-9a95bf1b = آهنگ‌های شما
-
-# pt: dia seguido
-# tr: روز پیاپی
-t-e765f343 = روز پیاپی
-
-# pt: dias seguidos
-# tr: روز پیاپی
-t-1fd9e649 = روز پیاپی
-
-# pt: faixas únicas
-# tr: آهنگ یکتا
-t-13415010 = آهنگ یکتا
-
-# pt: minutos ouvidos
-# tr: دقیقه گوش‌شده
-t-6aca9979 = دقیقه گوش‌شده
-
-# pt: reproduções
-# tr: بار پخش
-t-a9ad9532 = بار پخش
-
 # pt: Anos {d}
 # tr: دهه {d}
 t-59c5910e = دهه { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = تیره
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: آمار
+t-3ddc1dd5 = آمار
 
 # pt: Esteira
 # tr: خط پردازش
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = «فلانی feat. بهمانی» دو هنرمند می‌شود. 
 # tr: «The Beatles» زیر B می‌رود. نام روی صفحه همان می‌ماند
 t-6605eeea = «The Beatles» زیر B می‌رود. نام روی صفحه همان می‌ماند
 
+# pt: 4 semanas
+# tr: ۴ هفته
+t-af03f56f = ۴ هفته
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: وقتی آهنگ تا نیمه (یا ۴ دقیقه) پخش شود، یک بار پخش حساب می‌شود. همه چیز روی دستگاه می‌ماند
+t-bd5cb77e = وقتی آهنگ تا نیمه (یا ۴ دقیقه) پخش شود، یک بار پخش حساب می‌شود. همه چیز روی دستگاه می‌ماند
+
+# pt: Desde sempre
+# tr: از ابتدا
+t-794457a4 = از ابتدا
+
+# pt: Dias da semana
+# tr: روزهای هفته
+t-523d119c = روزهای هفته
+
+# pt: Este ano
+# tr: امسال
+t-1405eabe = امسال
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: برنامه را ببند و دوباره باز کن تا یک بار دیگر امتحان کنی.
+t-5066d5a4 = برنامه را ببند و دوباره باز کن تا یک بار دیگر امتحان کنی.
+
+# pt: Nada tocado neste período
+# tr: در این بازه چیزی پخش نشده
+t-893b429d = در این بازه چیزی پخش نشده
+
+# pt: Não consegui ler o seu histórico agora
+# tr: الان نمی‌توانم تاریخچه‌ات را بخوانم
+t-598e12bb = الان نمی‌توانم تاریخچه‌ات را بخوانم
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: آنچه در گوشی گوش می‌دهی اینجا شمرده نمی‌شود: گوشی فقط تعداد پخش هر آهنگ را برای رایانه می‌فرستد، بدون تاریخ.
+t-3fdf3699 = آنچه در گوشی گوش می‌دهی اینجا شمرده نمی‌شود: گوشی فقط تعداد پخش هر آهنگ را برای رایانه می‌فرستد، بدون تاریخ.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: چند آهنگ را تا بعد از نیمه گوش دهید تا اینجا حساب شوند.
+t-36f0c907 = چند آهنگ را تا بعد از نیمه گوش دهید تا اینجا حساب شوند.
+
+# pt: Quando você ouve
+# tr: وقتی گوش می‌دهید
+t-f2ab4849 = وقتی گوش می‌دهید
+
+# pt: Seus artistas
+# tr: هنرمندان شما
+t-b7297f34 = هنرمندان شما
+
+# pt: Seus álbuns
+# tr: آلبوم‌های شما
+t-2c27e5ab = آلبوم‌های شما
+
+# pt: Suas estatísticas
+# tr: آمار شما
+t-e438e6b7 = آمار شما
+
+# pt: Suas faixas
+# tr: آهنگ‌های شما
+t-9a95bf1b = آهنگ‌های شما
+
+# pt: dia seguido
+# tr: روز پیاپی
+t-e765f343 = روز پیاپی
+
+# pt: dias seguidos
+# tr: روز پیاپی
+t-1fd9e649 = روز پیاپی
+
+# pt: dom
+# tr: یکشنبه
+t-ec68c67b = یکشنبه
+
+# pt: faixas únicas
+# tr: آهنگ یکتا
+t-13415010 = آهنگ یکتا
+
+# pt: minutos ouvidos
+# tr: دقیقه گوش‌شده
+t-6aca9979 = دقیقه گوش‌شده
+
+# pt: qua
+# tr: چهارشنبه
+t-e9e1425e = چهارشنبه
+
+# pt: qui
+# tr: پنجشنبه
+t-e1e135c6 = پنجشنبه
+
+# pt: reproduções
+# tr: بار پخش
+t-a9ad9532 = بار پخش
+
+# pt: seg
+# tr: دوشنبه
+t-b726ef66 = دوشنبه
+
+# pt: sex
+# tr: جمعه
+t-d22719e7 = جمعه
+
+# pt: sáb
+# tr: شنبه
+t-d9f429fc = شنبه
+
+# pt: ter
+# tr: سه‌شنبه
+t-a101c840 = سه‌شنبه
+
+# pt: vez
+# tr: بار
+t-8a30751a = بار
+
+# pt: vezes
+# tr: بار
+t-3bdc3aba = بار
+
 # pt: +{a0} cópias
 # tr: +{a0} کپی
 t-147349dd = +{ $a0 } کپی
@@ -9304,14 +9356,6 @@ t-baccc7d2 = پرپخش‌ترین‌های شما
 # pt: Tocar em seguida
 # tr: پخش بعدی
 t-9e3f58ac = پخش بعدی
-
-# pt: vez
-# tr: بار
-t-8a30751a = بار
-
-# pt: vezes
-# tr: بار
-t-3bdc3aba = بار
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (دیسک {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = پنهان کردن
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: در یک گفتگو /np را بنویسید. $t عنوان، $a هنرمند، $b آلبوم، $y سال، $l مدت
 t-cb31a5d2 = در یک گفتگو /np را بنویسید. $t عنوان، $a هنرمند، $b آلبوم، $y سال، $l مدت
-
-# pt: Estatísticas
-# tr: آمار
-t-3ddc1dd5 = آمار
 
 # pt: Explicar o bloqueio por país
 # tr: توضیح مسدودسازی کشوری

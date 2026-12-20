@@ -8,6 +8,7 @@ pub mod credenciais;
 pub mod curadoria;
 pub mod diagnostico;
 pub mod escolha;
+pub mod estatisticas;
 pub mod esteira;
 pub mod fundo;
 pub mod guia;

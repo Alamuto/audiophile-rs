@@ -1076,74 +1076,6 @@ t-1b59a9fd = アルバム{ $ano }
 # tr:  同期時に PC へ送られ、PC で再生したものもここで数えられます。
 t-816e1874 = {""} 同期時に PC へ送られ、PC で再生したものもここで数えられます。
 
-# pt: 4 semanas
-# tr: 4週間
-t-af03f56f = 4週間
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: 曲を半分(または4分)まで再生すると1回再生としてカウントします。すべて端末内に保存されます
-t-bd5cb77e = 曲を半分(または4分)まで再生すると1回再生としてカウントします。すべて端末内に保存されます
-
-# pt: Desde sempre
-# tr: すべての期間
-t-794457a4 = すべての期間
-
-# pt: Dias da semana
-# tr: 曜日
-t-523d119c = 曜日
-
-# pt: Este ano
-# tr: 今年
-t-1405eabe = 今年
-
-# pt: Nada tocado neste período
-# tr: この期間に再生した曲はありません
-t-893b429d = この期間に再生した曲はありません
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: いくつかの曲を半分以上聴くと、ここにカウントされ始めます。
-t-36f0c907 = いくつかの曲を半分以上聴くと、ここにカウントされ始めます。
-
-# pt: Quando você ouve
-# tr: よく聴く時間帯
-t-f2ab4849 = よく聴く時間帯
-
-# pt: Seus artistas
-# tr: あなたのアーティスト
-t-b7297f34 = あなたのアーティスト
-
-# pt: Seus álbuns
-# tr: あなたのアルバム
-t-2c27e5ab = あなたのアルバム
-
-# pt: Suas estatísticas
-# tr: あなたの統計
-t-e438e6b7 = あなたの統計
-
-# pt: Suas faixas
-# tr: あなたの曲
-t-9a95bf1b = あなたの曲
-
-# pt: dia seguido
-# tr: 日連続
-t-e765f343 = 日連続
-
-# pt: dias seguidos
-# tr: 日連続
-t-1fd9e649 = 日連続
-
-# pt: faixas únicas
-# tr: ユニークな曲
-t-13415010 = ユニークな曲
-
-# pt: minutos ouvidos
-# tr: 聴いた分数
-t-6aca9979 = 聴いた分数
-
-# pt: reproduções
-# tr: 回再生
-t-a9ad9532 = 回再生
-
 # pt: Anos {d}
 # tr: {d}年代
 t-59c5910e = { $d }年代
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = ダーク
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: 統計
+t-3ddc1dd5 = 統計
 
 # pt: Esteira
 # tr: パイプライン
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = 「Fulano feat. Beltrano」は2人のアーティストになりま
 # tr: 「The Beatles」はBの項目に入ります。画面上の名前は変わりません
 t-6605eeea = 「The Beatles」はBの項目に入ります。画面上の名前は変わりません
 
+# pt: 4 semanas
+# tr: 4週間
+t-af03f56f = 4週間
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: 曲を半分(または4分)まで再生すると1回再生としてカウントします。すべて端末内に保存されます
+t-bd5cb77e = 曲を半分(または4分)まで再生すると1回再生としてカウントします。すべて端末内に保存されます
+
+# pt: Desde sempre
+# tr: すべての期間
+t-794457a4 = すべての期間
+
+# pt: Dias da semana
+# tr: 曜日
+t-523d119c = 曜日
+
+# pt: Este ano
+# tr: 今年
+t-1405eabe = 今年
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: アプリを閉じて、もう一度開いてみてください。
+t-5066d5a4 = アプリを閉じて、もう一度開いてみてください。
+
+# pt: Nada tocado neste período
+# tr: この期間に再生した曲はありません
+t-893b429d = この期間に再生した曲はありません
+
+# pt: Não consegui ler o seu histórico agora
+# tr: 今は再生履歴を読み込めませんでした
+t-598e12bb = 今は再生履歴を読み込めませんでした
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: スマホで聴いた曲は含まれません。スマホからPCに送られるのは各曲の再生回数だけで、日付がないためです。
+t-3fdf3699 = スマホで聴いた曲は含まれません。スマホからPCに送られるのは各曲の再生回数だけで、日付がないためです。
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: いくつかの曲を半分以上聴くと、ここにカウントされ始めます。
+t-36f0c907 = いくつかの曲を半分以上聴くと、ここにカウントされ始めます。
+
+# pt: Quando você ouve
+# tr: よく聴く時間帯
+t-f2ab4849 = よく聴く時間帯
+
+# pt: Seus artistas
+# tr: あなたのアーティスト
+t-b7297f34 = あなたのアーティスト
+
+# pt: Seus álbuns
+# tr: あなたのアルバム
+t-2c27e5ab = あなたのアルバム
+
+# pt: Suas estatísticas
+# tr: あなたの統計
+t-e438e6b7 = あなたの統計
+
+# pt: Suas faixas
+# tr: あなたの曲
+t-9a95bf1b = あなたの曲
+
+# pt: dia seguido
+# tr: 日連続
+t-e765f343 = 日連続
+
+# pt: dias seguidos
+# tr: 日連続
+t-1fd9e649 = 日連続
+
+# pt: dom
+# tr: 日
+t-ec68c67b = 日
+
+# pt: faixas únicas
+# tr: ユニークな曲
+t-13415010 = ユニークな曲
+
+# pt: minutos ouvidos
+# tr: 聴いた分数
+t-6aca9979 = 聴いた分数
+
+# pt: qua
+# tr: 水
+t-e9e1425e = 水
+
+# pt: qui
+# tr: 木
+t-e1e135c6 = 木
+
+# pt: reproduções
+# tr: 回再生
+t-a9ad9532 = 回再生
+
+# pt: seg
+# tr: 月
+t-b726ef66 = 月
+
+# pt: sex
+# tr: 金
+t-d22719e7 = 金
+
+# pt: sáb
+# tr: 土
+t-d9f429fc = 土
+
+# pt: ter
+# tr: 火
+t-a101c840 = 火
+
+# pt: vez
+# tr: 回
+t-8a30751a = 回
+
+# pt: vezes
+# tr: 回
+t-3bdc3aba = 回
+
 # pt: +{a0} cópias
 # tr: +{a0}件のコピー
 t-147349dd = +{ $a0 }件のコピー
@@ -9304,14 +9356,6 @@ t-baccc7d2 = よく再生した曲
 # pt: Tocar em seguida
 # tr: 次に再生
 t-9e3f58ac = 次に再生
-
-# pt: vez
-# tr: 回
-t-8a30751a = 回
-
-# pt: vezes
-# tr: 回
-t-3bdc3aba = 回
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (ディスク{a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = 非表示
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: チャットで/npと入力します。$t タイトル、$a アーティスト、$b アルバム、$y 年、$l 長さ
 t-cb31a5d2 = チャットで/npと入力します。$t タイトル、$a アーティスト、$b アルバム、$y 年、$l 長さ
-
-# pt: Estatísticas
-# tr: 統計
-t-3ddc1dd5 = 統計
 
 # pt: Explicar o bloqueio por país
 # tr: 国別ブロックの理由を説明

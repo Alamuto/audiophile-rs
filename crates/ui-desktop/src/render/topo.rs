@@ -98,6 +98,15 @@ impl Casca {
                 cx,
                 |me, w, cx| me.ir_pela_aba(Tela::Config, w, cx),
             ))
+            .child(self.acao_topo(
+                "topo_estatisticas",
+                Tela::Estatisticas.icone(),
+                Tela::Estatisticas.nome(),
+                0,
+                v,
+                cx,
+                |me, w, cx| me.ir_pela_aba(Tela::Estatisticas, w, cx),
+            ))
             .child(
                 self.acao_topo("topo_voce", "circle-user-round", tr!("Você"), 0, v, cx, |me, w, _| {
                     me.menu_voce(w)
@@ -305,6 +314,11 @@ impl Casca {
     /// O menu "Você": o perfil e o que mora fora das abas fixas.
     fn menu_voce(&mut self, window: &Window) {
         let itens = vec![
+            ItemSuspenso::novo(
+                Tela::Estatisticas.icone(),
+                Tela::Estatisticas.nome(),
+                Acao::Ir(Tela::Estatisticas),
+            ),
             ItemSuspenso::novo("radio", tr!("Soulseek"), Acao::Ir(Tela::Soulseek)),
             ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),

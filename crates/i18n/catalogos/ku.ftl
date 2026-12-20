@@ -1076,74 +1076,6 @@ t-1b59a9fd = Albûm{ $ano }
 # tr:  û di hevdemkirinê de diçe PC; ya li PC lêxistî jî li vir tê hejmartin.
 t-816e1874 = {""} û di hevdemkirinê de diçe PC; ya li PC lêxistî jî li vir tê hejmartin.
 
-# pt: 4 semanas
-# tr: 4 hefte
-t-af03f56f = 4 hefte
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Dema stran heta nîvê (an 4 deqeyan) tê lêdan, yek lêdan tê jimartin. Her tişt li ser cîhazê dimîne
-t-bd5cb77e = Dema stran heta nîvê (an 4 deqeyan) tê lêdan, yek lêdan tê jimartin. Her tişt li ser cîhazê dimîne
-
-# pt: Desde sempre
-# tr: Her dem
-t-794457a4 = Her dem
-
-# pt: Dias da semana
-# tr: Rojên hefteyê
-t-523d119c = Rojên hefteyê
-
-# pt: Este ano
-# tr: Vê salê
-t-1405eabe = Vê salê
-
-# pt: Nada tocado neste período
-# tr: Di vê demê de tiştek nehat lêdan
-t-893b429d = Di vê demê de tiştek nehat lêdan
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Çend stranan heta nîvê guhdar bike û ew li vir dest bi jimartinê dikin.
-t-36f0c907 = Çend stranan heta nîvê guhdar bike û ew li vir dest bi jimartinê dikin.
-
-# pt: Quando você ouve
-# tr: Kengê guhdarî dikî
-t-f2ab4849 = Kengê guhdarî dikî
-
-# pt: Seus artistas
-# tr: Hunermendên te
-t-b7297f34 = Hunermendên te
-
-# pt: Seus álbuns
-# tr: Albûmên te
-t-2c27e5ab = Albûmên te
-
-# pt: Suas estatísticas
-# tr: Statîstîkên te
-t-e438e6b7 = Statîstîkên te
-
-# pt: Suas faixas
-# tr: Stranên te
-t-9a95bf1b = Stranên te
-
-# pt: dia seguido
-# tr: roj li pey hev
-t-e765f343 = roj li pey hev
-
-# pt: dias seguidos
-# tr: roj li pey hev
-t-1fd9e649 = roj li pey hev
-
-# pt: faixas únicas
-# tr: stranên bêhempa
-t-13415010 = stranên bêhempa
-
-# pt: minutos ouvidos
-# tr: deqeyên guhdarkirî
-t-6aca9979 = deqeyên guhdarkirî
-
-# pt: reproduções
-# tr: lêdan
-t-a9ad9532 = lêdan
-
 # pt: Anos {d}
 # tr: Salên {d}
 t-59c5910e = Salên { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Tarî
 # pt: Espaço
 # tr: Valahî
 t-2f737ead = Valahî
+
+# pt: Estatísticas
+# tr: Statîstîk
+t-3ddc1dd5 = Statîstîk
 
 # pt: Esteira
 # tr: Boriya PC
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Kesek feat. Kesekî din” dibe du hunermend. Di cih de li tevah
 # tr: “The Beatles” di bin B de ye. Nav li ser dîmenê wekî xwe dimîne
 t-6605eeea = “The Beatles” di bin B de ye. Nav li ser dîmenê wekî xwe dimîne
 
+# pt: 4 semanas
+# tr: 4 hefte
+t-af03f56f = 4 hefte
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Dema stran heta nîvê (an 4 deqeyan) tê lêdan, yek lêdan tê jimartin. Her tişt li ser cîhazê dimîne
+t-bd5cb77e = Dema stran heta nîvê (an 4 deqeyan) tê lêdan, yek lêdan tê jimartin. Her tişt li ser cîhazê dimîne
+
+# pt: Desde sempre
+# tr: Her dem
+t-794457a4 = Her dem
+
+# pt: Dias da semana
+# tr: Rojên hefteyê
+t-523d119c = Rojên hefteyê
+
+# pt: Este ano
+# tr: Vê salê
+t-1405eabe = Vê salê
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Sepanê bigire û dîsa veke da ku careke din biceribînî.
+t-5066d5a4 = Sepanê bigire û dîsa veke da ku careke din biceribînî.
+
+# pt: Nada tocado neste período
+# tr: Di vê demê de tiştek nehat lêdan
+t-893b429d = Di vê demê de tiştek nehat lêdan
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Niha nikarim dîroka te bixwînim
+t-598e12bb = Niha nikarim dîroka te bixwînim
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Tiştên ku te li ser telefonê guhdarî kirine li vir nayên hesibandin: telefon ji PC re tenê dişîne ka her stran çend caran hatiye lêdan, bê dîrok.
+t-3fdf3699 = Tiştên ku te li ser telefonê guhdarî kirine li vir nayên hesibandin: telefon ji PC re tenê dişîne ka her stran çend caran hatiye lêdan, bê dîrok.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Çend stranan heta nîvê guhdar bike û ew li vir dest bi jimartinê dikin.
+t-36f0c907 = Çend stranan heta nîvê guhdar bike û ew li vir dest bi jimartinê dikin.
+
+# pt: Quando você ouve
+# tr: Kengê guhdarî dikî
+t-f2ab4849 = Kengê guhdarî dikî
+
+# pt: Seus artistas
+# tr: Hunermendên te
+t-b7297f34 = Hunermendên te
+
+# pt: Seus álbuns
+# tr: Albûmên te
+t-2c27e5ab = Albûmên te
+
+# pt: Suas estatísticas
+# tr: Statîstîkên te
+t-e438e6b7 = Statîstîkên te
+
+# pt: Suas faixas
+# tr: Stranên te
+t-9a95bf1b = Stranên te
+
+# pt: dia seguido
+# tr: roj li pey hev
+t-e765f343 = roj li pey hev
+
+# pt: dias seguidos
+# tr: roj li pey hev
+t-1fd9e649 = roj li pey hev
+
+# pt: dom
+# tr: Yek
+t-ec68c67b = Yek
+
+# pt: faixas únicas
+# tr: stranên bêhempa
+t-13415010 = stranên bêhempa
+
+# pt: minutos ouvidos
+# tr: deqeyên guhdarkirî
+t-6aca9979 = deqeyên guhdarkirî
+
+# pt: qua
+# tr: Çar
+t-e9e1425e = Çar
+
+# pt: qui
+# tr: Pên
+t-e1e135c6 = Pên
+
+# pt: reproduções
+# tr: lêdan
+t-a9ad9532 = lêdan
+
+# pt: seg
+# tr: Du
+t-b726ef66 = Du
+
+# pt: sex
+# tr: În
+t-d22719e7 = În
+
+# pt: sáb
+# tr: Şem
+t-d9f429fc = Şem
+
+# pt: ter
+# tr: Sê
+t-a101c840 = Sê
+
+# pt: vez
+# tr: car
+t-8a30751a = car
+
+# pt: vezes
+# tr: car
+t-3bdc3aba = car
+
 # pt: +{a0} cópias
 # tr: +{a0} kopî
 t-147349dd = +{ $a0 } kopî
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Ya herî zêde lêdayî
 # pt: Tocar em seguida
 # tr: Dûv re lê bide
 t-9e3f58ac = Dûv re lê bide
-
-# pt: vez
-# tr: car
-t-8a30751a = car
-
-# pt: vezes
-# tr: car
-t-3bdc3aba = car
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disk {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Veşêre
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Di sohbetekê de /np binivîse. $t sernav, $a hunermend, $b albûm, $y sal, $l demdirêjî
 t-cb31a5d2 = Di sohbetekê de /np binivîse. $t sernav, $a hunermend, $b albûm, $y sal, $l demdirêjî
-
-# pt: Estatísticas
-# tr: Statîstîk
-t-3ddc1dd5 = Statîstîk
 
 # pt: Explicar o bloqueio por país
 # tr: Astengiya welatan rave bike

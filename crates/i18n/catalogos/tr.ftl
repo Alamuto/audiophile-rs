@@ -1076,74 +1076,6 @@ t-1b59a9fd = Albüm{ $ano }
 # tr:  ve eşitlemede bilgisayara gider; bilgisayarda çalınanlar da burada sayılır.
 t-816e1874 = {""} ve eşitlemede bilgisayara gider; bilgisayarda çalınanlar da burada sayılır.
 
-# pt: 4 semanas
-# tr: 4 hafta
-t-af03f56f = 4 hafta
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Parça yarısına (veya 4 dakikaya) kadar çalınca bir çalma sayılır. Her şey cihazda kalır
-t-bd5cb77e = Parça yarısına (veya 4 dakikaya) kadar çalınca bir çalma sayılır. Her şey cihazda kalır
-
-# pt: Desde sempre
-# tr: Tüm zamanlar
-t-794457a4 = Tüm zamanlar
-
-# pt: Dias da semana
-# tr: Haftanın günleri
-t-523d119c = Haftanın günleri
-
-# pt: Este ano
-# tr: Bu yıl
-t-1405eabe = Bu yıl
-
-# pt: Nada tocado neste período
-# tr: Bu dönemde hiçbir şey çalınmadı
-t-893b429d = Bu dönemde hiçbir şey çalınmadı
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Birkaç parçayı yarısından fazla dinleyin, burada sayılmaya başlasın.
-t-36f0c907 = Birkaç parçayı yarısından fazla dinleyin, burada sayılmaya başlasın.
-
-# pt: Quando você ouve
-# tr: Ne zaman dinliyorsunuz
-t-f2ab4849 = Ne zaman dinliyorsunuz
-
-# pt: Seus artistas
-# tr: Sanatçılarınız
-t-b7297f34 = Sanatçılarınız
-
-# pt: Seus álbuns
-# tr: Albümleriniz
-t-2c27e5ab = Albümleriniz
-
-# pt: Suas estatísticas
-# tr: İstatistikleriniz
-t-e438e6b7 = İstatistikleriniz
-
-# pt: Suas faixas
-# tr: Parçalarınız
-t-9a95bf1b = Parçalarınız
-
-# pt: dia seguido
-# tr: gün üst üste
-t-e765f343 = gün üst üste
-
-# pt: dias seguidos
-# tr: gün üst üste
-t-1fd9e649 = gün üst üste
-
-# pt: faixas únicas
-# tr: benzersiz parça
-t-13415010 = benzersiz parça
-
-# pt: minutos ouvidos
-# tr: dakika dinlendi
-t-6aca9979 = dakika dinlendi
-
-# pt: reproduções
-# tr: çalma
-t-a9ad9532 = çalma
-
 # pt: Anos {d}
 # tr: {d} yılları
 t-59c5910e = { $d } yılları
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Koyu
 # pt: Espaço
 # tr: Boşluk
 t-2f737ead = Boşluk
+
+# pt: Estatísticas
+# tr: İstatistikler
+t-3ddc1dd5 = İstatistikler
 
 # pt: Esteira
 # tr: İşlem hattı
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Biri feat. Başkası” iki sanatçı olur. Tüm koleksiyon içi
 # tr: “The Beatles” B altında yer alır. Ad ekranda aynı kalır
 t-6605eeea = “The Beatles” B altında yer alır. Ad ekranda aynı kalır
 
+# pt: 4 semanas
+# tr: 4 hafta
+t-af03f56f = 4 hafta
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Parça yarısına (veya 4 dakikaya) kadar çalınca bir çalma sayılır. Her şey cihazda kalır
+t-bd5cb77e = Parça yarısına (veya 4 dakikaya) kadar çalınca bir çalma sayılır. Her şey cihazda kalır
+
+# pt: Desde sempre
+# tr: Tüm zamanlar
+t-794457a4 = Tüm zamanlar
+
+# pt: Dias da semana
+# tr: Haftanın günleri
+t-523d119c = Haftanın günleri
+
+# pt: Este ano
+# tr: Bu yıl
+t-1405eabe = Bu yıl
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Uygulamayı kapatıp yeniden aç ve tekrar dene.
+t-5066d5a4 = Uygulamayı kapatıp yeniden aç ve tekrar dene.
+
+# pt: Nada tocado neste período
+# tr: Bu dönemde hiçbir şey çalınmadı
+t-893b429d = Bu dönemde hiçbir şey çalınmadı
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Şu an geçmişini okuyamadım
+t-598e12bb = Şu an geçmişini okuyamadım
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Telefonda dinlediklerin burada sayılmıyor: telefon bilgisayara yalnızca her parçanın kaç kez çalındığını gönderiyor, tarih göndermiyor.
+t-3fdf3699 = Telefonda dinlediklerin burada sayılmıyor: telefon bilgisayara yalnızca her parçanın kaç kez çalındığını gönderiyor, tarih göndermiyor.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Birkaç parçayı yarısından fazla dinleyin, burada sayılmaya başlasın.
+t-36f0c907 = Birkaç parçayı yarısından fazla dinleyin, burada sayılmaya başlasın.
+
+# pt: Quando você ouve
+# tr: Ne zaman dinliyorsunuz
+t-f2ab4849 = Ne zaman dinliyorsunuz
+
+# pt: Seus artistas
+# tr: Sanatçılarınız
+t-b7297f34 = Sanatçılarınız
+
+# pt: Seus álbuns
+# tr: Albümleriniz
+t-2c27e5ab = Albümleriniz
+
+# pt: Suas estatísticas
+# tr: İstatistikleriniz
+t-e438e6b7 = İstatistikleriniz
+
+# pt: Suas faixas
+# tr: Parçalarınız
+t-9a95bf1b = Parçalarınız
+
+# pt: dia seguido
+# tr: gün üst üste
+t-e765f343 = gün üst üste
+
+# pt: dias seguidos
+# tr: gün üst üste
+t-1fd9e649 = gün üst üste
+
+# pt: dom
+# tr: Paz
+t-ec68c67b = Paz
+
+# pt: faixas únicas
+# tr: benzersiz parça
+t-13415010 = benzersiz parça
+
+# pt: minutos ouvidos
+# tr: dakika dinlendi
+t-6aca9979 = dakika dinlendi
+
+# pt: qua
+# tr: Çar
+t-e9e1425e = Çar
+
+# pt: qui
+# tr: Per
+t-e1e135c6 = Per
+
+# pt: reproduções
+# tr: çalma
+t-a9ad9532 = çalma
+
+# pt: seg
+# tr: Pzt
+t-b726ef66 = Pzt
+
+# pt: sex
+# tr: Cum
+t-d22719e7 = Cum
+
+# pt: sáb
+# tr: Cmt
+t-d9f429fc = Cmt
+
+# pt: ter
+# tr: Sal
+t-a101c840 = Sal
+
+# pt: vez
+# tr: kez
+t-8a30751a = kez
+
+# pt: vezes
+# tr: kez
+t-3bdc3aba = kez
+
 # pt: +{a0} cópias
 # tr: +{a0} kopya
 t-147349dd = +{ $a0 } kopya
@@ -9304,14 +9356,6 @@ t-baccc7d2 = En çok çaldıklarınız
 # pt: Tocar em seguida
 # tr: Sıradaki olarak çal
 t-9e3f58ac = Sıradaki olarak çal
-
-# pt: vez
-# tr: kez
-t-8a30751a = kez
-
-# pt: vezes
-# tr: kez
-t-3bdc3aba = kez
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disk {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Gizle
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Bir sohbete /np yazın. $t başlık, $a sanatçı, $b albüm, $y yıl, $l süre
 t-cb31a5d2 = Bir sohbete /np yazın. $t başlık, $a sanatçı, $b albüm, $y yıl, $l süre
-
-# pt: Estatísticas
-# tr: İstatistikler
-t-3ddc1dd5 = İstatistikler
 
 # pt: Explicar o bloqueio por país
 # tr: Ülke engelini açıkla

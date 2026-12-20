@@ -1076,74 +1076,6 @@ t-1b59a9fd = 专辑{ $ano }
 # tr:  同步时发送到电脑；电脑上播放的也计入这里。
 t-816e1874 = {""} 同步时发送到电脑；电脑上播放的也计入这里。
 
-# pt: 4 semanas
-# tr: 4 周
-t-af03f56f = 4 周
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: 歌曲播放到一半（或 4 分钟）时计为一次播放。所有数据都保存在设备上
-t-bd5cb77e = 歌曲播放到一半（或 4 分钟）时计为一次播放。所有数据都保存在设备上
-
-# pt: Desde sempre
-# tr: 全部时间
-t-794457a4 = 全部时间
-
-# pt: Dias da semana
-# tr: 星期
-t-523d119c = 星期
-
-# pt: Este ano
-# tr: 今年
-t-1405eabe = 今年
-
-# pt: Nada tocado neste período
-# tr: 此期间没有播放记录
-t-893b429d = 此期间没有播放记录
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: 把几首歌听到一半以后，它们就会开始在这里计数。
-t-36f0c907 = 把几首歌听到一半以后，它们就会开始在这里计数。
-
-# pt: Quando você ouve
-# tr: 你的收听时段
-t-f2ab4849 = 你的收听时段
-
-# pt: Seus artistas
-# tr: 你的艺人
-t-b7297f34 = 你的艺人
-
-# pt: Seus álbuns
-# tr: 你的专辑
-t-2c27e5ab = 你的专辑
-
-# pt: Suas estatísticas
-# tr: 你的统计
-t-e438e6b7 = 你的统计
-
-# pt: Suas faixas
-# tr: 你的歌曲
-t-9a95bf1b = 你的歌曲
-
-# pt: dia seguido
-# tr: 天连续
-t-e765f343 = 天连续
-
-# pt: dias seguidos
-# tr: 天连续
-t-1fd9e649 = 天连续
-
-# pt: faixas únicas
-# tr: 首不同歌曲
-t-13415010 = 首不同歌曲
-
-# pt: minutos ouvidos
-# tr: 分钟收听时长
-t-6aca9979 = 分钟收听时长
-
-# pt: reproduções
-# tr: 次播放
-t-a9ad9532 = 次播放
-
 # pt: Anos {d}
 # tr: {d}年代
 t-59c5910e = { $d }年代
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = 深色
 # pt: Espaço
 # tr: 空格
 t-2f737ead = 空格
+
+# pt: Estatísticas
+# tr: 统计
+t-3ddc1dd5 = 统计
 
 # pt: Esteira
 # tr: 流水线
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “甲 feat. 乙”会变成两位艺人。对整个收藏立即生
 # tr: “The Beatles”归在 B 下。屏幕上的名称保持不变
 t-6605eeea = “The Beatles”归在 B 下。屏幕上的名称保持不变
 
+# pt: 4 semanas
+# tr: 4 周
+t-af03f56f = 4 周
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: 歌曲播放到一半（或 4 分钟）时计为一次播放。所有数据都保存在设备上
+t-bd5cb77e = 歌曲播放到一半（或 4 分钟）时计为一次播放。所有数据都保存在设备上
+
+# pt: Desde sempre
+# tr: 全部时间
+t-794457a4 = 全部时间
+
+# pt: Dias da semana
+# tr: 星期
+t-523d119c = 星期
+
+# pt: Este ano
+# tr: 今年
+t-1405eabe = 今年
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: 关闭应用再重新打开，然后再试一次。
+t-5066d5a4 = 关闭应用再重新打开，然后再试一次。
+
+# pt: Nada tocado neste período
+# tr: 此期间没有播放记录
+t-893b429d = 此期间没有播放记录
+
+# pt: Não consegui ler o seu histórico agora
+# tr: 现在没能读取你的历史记录
+t-598e12bb = 现在没能读取你的历史记录
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: 你在手机上听的内容不会计入这里：手机只会把每首歌的播放次数发给电脑，不含日期。
+t-3fdf3699 = 你在手机上听的内容不会计入这里：手机只会把每首歌的播放次数发给电脑，不含日期。
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: 把几首歌听到一半以后，它们就会开始在这里计数。
+t-36f0c907 = 把几首歌听到一半以后，它们就会开始在这里计数。
+
+# pt: Quando você ouve
+# tr: 你的收听时段
+t-f2ab4849 = 你的收听时段
+
+# pt: Seus artistas
+# tr: 你的艺人
+t-b7297f34 = 你的艺人
+
+# pt: Seus álbuns
+# tr: 你的专辑
+t-2c27e5ab = 你的专辑
+
+# pt: Suas estatísticas
+# tr: 你的统计
+t-e438e6b7 = 你的统计
+
+# pt: Suas faixas
+# tr: 你的歌曲
+t-9a95bf1b = 你的歌曲
+
+# pt: dia seguido
+# tr: 天连续
+t-e765f343 = 天连续
+
+# pt: dias seguidos
+# tr: 天连续
+t-1fd9e649 = 天连续
+
+# pt: dom
+# tr: 周日
+t-ec68c67b = 周日
+
+# pt: faixas únicas
+# tr: 首不同歌曲
+t-13415010 = 首不同歌曲
+
+# pt: minutos ouvidos
+# tr: 分钟收听时长
+t-6aca9979 = 分钟收听时长
+
+# pt: qua
+# tr: 周三
+t-e9e1425e = 周三
+
+# pt: qui
+# tr: 周四
+t-e1e135c6 = 周四
+
+# pt: reproduções
+# tr: 次播放
+t-a9ad9532 = 次播放
+
+# pt: seg
+# tr: 周一
+t-b726ef66 = 周一
+
+# pt: sex
+# tr: 周五
+t-d22719e7 = 周五
+
+# pt: sáb
+# tr: 周六
+t-d9f429fc = 周六
+
+# pt: ter
+# tr: 周二
+t-a101c840 = 周二
+
+# pt: vez
+# tr: 次
+t-8a30751a = 次
+
+# pt: vezes
+# tr: 次
+t-3bdc3aba = 次
+
 # pt: +{a0} cópias
 # tr: +{a0} 个副本
 t-147349dd = +{ $a0 } 个副本
@@ -9304,14 +9356,6 @@ t-baccc7d2 = 你播放最多的
 # pt: Tocar em seguida
 # tr: 下一首播放
 t-9e3f58ac = 下一首播放
-
-# pt: vez
-# tr: 次
-t-8a30751a = 次
-
-# pt: vezes
-# tr: 次
-t-3bdc3aba = 次
 
 # pt: {a0} (disco {a1})
 # tr: {a0}（碟 {a1}）
@@ -10880,10 +10924,6 @@ t-90fbea62 = 隐藏
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: 在聊天中输入 /np。$t 标题，$a 艺人，$b 专辑，$y 年份，$l 时长
 t-cb31a5d2 = 在聊天中输入 /np。$t 标题，$a 艺人，$b 专辑，$y 年份，$l 时长
-
-# pt: Estatísticas
-# tr: 统计
-t-3ddc1dd5 = 统计
 
 # pt: Explicar o bloqueio por país
 # tr: 说明按国家屏蔽的原因

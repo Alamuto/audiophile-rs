@@ -12,6 +12,7 @@ use rusqlite::{Connection, OptionalExtension, Transaction, params};
 pub mod aparelhos;
 pub mod consultas;
 pub mod diretorios;
+pub mod estatisticas;
 pub mod esteira;
 pub mod guia;
 pub mod migracao;
@@ -119,6 +120,23 @@ pub struct Reproducao {
     pub quando: i64,
     pub tocado_ms: u64,
     pub aparelho: String,
+}
+
+impl Reproducao {
+    /// As colunas na ordem do `SELECT` de `historico`.
+    fn da_linha(r: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+        Ok(Self {
+            faixa_id: r.get(0)?,
+            caminho: r.get(1)?,
+            titulo: r.get(2)?,
+            artistas: r.get(3)?,
+            album: r.get(4)?,
+            duracao_ms: r.get::<_, i64>(5)? as u64,
+            quando: r.get(6)?,
+            tocado_ms: r.get::<_, i64>(7)? as u64,
+            aparelho: r.get(8)?,
+        })
+    }
 }
 
 /// Arquivo que acompanha o álbum na pasta.
@@ -628,19 +646,7 @@ impl Banco {
              FROM historico WHERE quando > ?1 ORDER BY quando, id LIMIT ?2",
         )?;
         let v = st
-            .query_map(params![desde, limite as i64], |r| {
-                Ok(Reproducao {
-                    faixa_id: r.get(0)?,
-                    caminho: r.get(1)?,
-                    titulo: r.get(2)?,
-                    artistas: r.get(3)?,
-                    album: r.get(4)?,
-                    duracao_ms: r.get::<_, i64>(5)? as u64,
-                    quando: r.get(6)?,
-                    tocado_ms: r.get::<_, i64>(7)? as u64,
-                    aparelho: r.get(8)?,
-                })
-            })?
+            .query_map(params![desde, limite as i64], Reproducao::da_linha)?
             .collect::<Result<_, _>>()?;
         Ok(v)
     }
@@ -661,19 +667,7 @@ impl Banco {
              FROM historico ORDER BY quando DESC, id DESC LIMIT ?1",
         )?;
         let v = st
-            .query_map([limite as i64], |r| {
-                Ok(Reproducao {
-                    faixa_id: r.get(0)?,
-                    caminho: r.get(1)?,
-                    titulo: r.get(2)?,
-                    artistas: r.get(3)?,
-                    album: r.get(4)?,
-                    duracao_ms: r.get::<_, i64>(5)? as u64,
-                    quando: r.get(6)?,
-                    tocado_ms: r.get::<_, i64>(7)? as u64,
-                    aparelho: r.get(8)?,
-                })
-            })?
+            .query_map([limite as i64], Reproducao::da_linha)?
             .collect::<Result<_, _>>()?;
         Ok(v)
     }

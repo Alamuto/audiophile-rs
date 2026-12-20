@@ -1076,74 +1076,6 @@ t-1b59a9fd = Álbum{ $ano }
 # tr:  e vai para o PC na sincronização; o que tocou no PC também conta aqui.
 t-816e1874 = {""} e vai para o PC na sincronização; o que tocou no PC também conta aqui.
 
-# pt: 4 semanas
-# tr: 4 semanas
-t-af03f56f = 4 semanas
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Conta uma reprodução quando a faixa é reproduzida até meio (ou 4 minutos). Tudo fica no dispositivo
-t-bd5cb77e = Conta uma reprodução quando a faixa é reproduzida até meio (ou 4 minutos). Tudo fica no dispositivo
-
-# pt: Desde sempre
-# tr: Desde sempre
-t-794457a4 = Desde sempre
-
-# pt: Dias da semana
-# tr: Dias da semana
-t-523d119c = Dias da semana
-
-# pt: Este ano
-# tr: Este ano
-t-1405eabe = Este ano
-
-# pt: Nada tocado neste período
-# tr: Nada reproduzido neste período
-t-893b429d = Nada reproduzido neste período
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Ouça algumas faixas até meio e passam a contar aqui.
-t-36f0c907 = Ouça algumas faixas até meio e passam a contar aqui.
-
-# pt: Quando você ouve
-# tr: Quando ouve
-t-f2ab4849 = Quando ouve
-
-# pt: Seus artistas
-# tr: Os seus artistas
-t-b7297f34 = Os seus artistas
-
-# pt: Seus álbuns
-# tr: Os seus álbuns
-t-2c27e5ab = Os seus álbuns
-
-# pt: Suas estatísticas
-# tr: As suas estatísticas
-t-e438e6b7 = As suas estatísticas
-
-# pt: Suas faixas
-# tr: As suas faixas
-t-9a95bf1b = As suas faixas
-
-# pt: dia seguido
-# tr: dia seguido
-t-e765f343 = dia seguido
-
-# pt: dias seguidos
-# tr: dias seguidos
-t-1fd9e649 = dias seguidos
-
-# pt: faixas únicas
-# tr: faixas únicas
-t-13415010 = faixas únicas
-
-# pt: minutos ouvidos
-# tr: minutos ouvidos
-t-6aca9979 = minutos ouvidos
-
-# pt: reproduções
-# tr: reproduções
-t-a9ad9532 = reproduções
-
 # pt: Anos {d}
 # tr: Anos {d}
 t-59c5910e = Anos { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Escuro
 # pt: Espaço
 # tr: Espaço
 t-2f737ead = Espaço
+
+# pt: Estatísticas
+# tr: Estatísticas
+t-3ddc1dd5 = Estatísticas
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Fulano feat. Beltrano” passa a ser dois artistas. Aplica-se de
 # tr: “The Beatles” fica no B. O nome continua igual no ecrã
 t-6605eeea = “The Beatles” fica no B. O nome continua igual no ecrã
 
+# pt: 4 semanas
+# tr: 4 semanas
+t-af03f56f = 4 semanas
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Conta uma reprodução quando a faixa é reproduzida até meio (ou 4 minutos). Tudo fica no dispositivo
+t-bd5cb77e = Conta uma reprodução quando a faixa é reproduzida até meio (ou 4 minutos). Tudo fica no dispositivo
+
+# pt: Desde sempre
+# tr: Desde sempre
+t-794457a4 = Desde sempre
+
+# pt: Dias da semana
+# tr: Dias da semana
+t-523d119c = Dias da semana
+
+# pt: Este ano
+# tr: Este ano
+t-1405eabe = Este ano
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Fecha a app e abre-a de novo para tentares outra vez.
+t-5066d5a4 = Fecha a app e abre-a de novo para tentares outra vez.
+
+# pt: Nada tocado neste período
+# tr: Nada reproduzido neste período
+t-893b429d = Nada reproduzido neste período
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Não consegui ler o teu histórico agora
+t-598e12bb = Não consegui ler o teu histórico agora
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: O que ouves no telemóvel não entra aqui: o telemóvel só envia ao PC quantas vezes cada faixa foi tocada, sem a data.
+t-3fdf3699 = O que ouves no telemóvel não entra aqui: o telemóvel só envia ao PC quantas vezes cada faixa foi tocada, sem a data.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Ouça algumas faixas até meio e passam a contar aqui.
+t-36f0c907 = Ouça algumas faixas até meio e passam a contar aqui.
+
+# pt: Quando você ouve
+# tr: Quando ouve
+t-f2ab4849 = Quando ouve
+
+# pt: Seus artistas
+# tr: Os seus artistas
+t-b7297f34 = Os seus artistas
+
+# pt: Seus álbuns
+# tr: Os seus álbuns
+t-2c27e5ab = Os seus álbuns
+
+# pt: Suas estatísticas
+# tr: As suas estatísticas
+t-e438e6b7 = As suas estatísticas
+
+# pt: Suas faixas
+# tr: As suas faixas
+t-9a95bf1b = As suas faixas
+
+# pt: dia seguido
+# tr: dia seguido
+t-e765f343 = dia seguido
+
+# pt: dias seguidos
+# tr: dias seguidos
+t-1fd9e649 = dias seguidos
+
+# pt: dom
+# tr: dom
+t-ec68c67b = dom
+
+# pt: faixas únicas
+# tr: faixas únicas
+t-13415010 = faixas únicas
+
+# pt: minutos ouvidos
+# tr: minutos ouvidos
+t-6aca9979 = minutos ouvidos
+
+# pt: qua
+# tr: qua
+t-e9e1425e = qua
+
+# pt: qui
+# tr: qui
+t-e1e135c6 = qui
+
+# pt: reproduções
+# tr: reproduções
+t-a9ad9532 = reproduções
+
+# pt: seg
+# tr: seg
+t-b726ef66 = seg
+
+# pt: sex
+# tr: sex
+t-d22719e7 = sex
+
+# pt: sáb
+# tr: sáb
+t-d9f429fc = sáb
+
+# pt: ter
+# tr: ter
+t-a101c840 = ter
+
+# pt: vez
+# tr: vez
+t-8a30751a = vez
+
+# pt: vezes
+# tr: vezes
+t-3bdc3aba = vezes
+
 # pt: +{a0} cópias
 # tr: +{a0} cópias
 t-147349dd = +{ $a0 } cópias
@@ -9304,14 +9356,6 @@ t-baccc7d2 = As suas mais reproduzidas
 # pt: Tocar em seguida
 # tr: Reproduzir a seguir
 t-9e3f58ac = Reproduzir a seguir
-
-# pt: vez
-# tr: vez
-t-8a30751a = vez
-
-# pt: vezes
-# tr: vezes
-t-3bdc3aba = vezes
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disco {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Ocultar
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 t-cb31a5d2 = Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
-
-# pt: Estatísticas
-# tr: Estatísticas
-t-3ddc1dd5 = Estatísticas
 
 # pt: Explicar o bloqueio por país
 # tr: Explicar o bloqueio por país

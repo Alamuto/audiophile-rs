@@ -1076,74 +1076,6 @@ t-1b59a9fd = אלבום{ $ano }
 # tr:  ועובר למחשב בסנכרון; מה שהתנגן במחשב נספר גם כאן.
 t-816e1874 = {""} ועובר למחשב בסנכרון; מה שהתנגן במחשב נספר גם כאן.
 
-# pt: 4 semanas
-# tr: 4 שבועות
-t-af03f56f = 4 שבועות
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: השמעה נספרת כשהרצועה מתנגנת עד החצי (או 4 דקות). הכול נשאר במכשיר
-t-bd5cb77e = השמעה נספרת כשהרצועה מתנגנת עד החצי (או 4 דקות). הכול נשאר במכשיר
-
-# pt: Desde sempre
-# tr: מאז ומעולם
-t-794457a4 = מאז ומעולם
-
-# pt: Dias da semana
-# tr: ימי השבוע
-t-523d119c = ימי השבוע
-
-# pt: Este ano
-# tr: השנה
-t-1405eabe = השנה
-
-# pt: Nada tocado neste período
-# tr: לא הושמע דבר בתקופה הזו
-t-893b429d = לא הושמע דבר בתקופה הזו
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: האזינו לכמה רצועות עד מעבר לחצי והן יתחילו להיספר כאן.
-t-36f0c907 = האזינו לכמה רצועות עד מעבר לחצי והן יתחילו להיספר כאן.
-
-# pt: Quando você ouve
-# tr: מתי אתם מאזינים
-t-f2ab4849 = מתי אתם מאזינים
-
-# pt: Seus artistas
-# tr: האמנים שלך
-t-b7297f34 = האמנים שלך
-
-# pt: Seus álbuns
-# tr: האלבומים שלך
-t-2c27e5ab = האלבומים שלך
-
-# pt: Suas estatísticas
-# tr: הסטטיסטיקות שלך
-t-e438e6b7 = הסטטיסטיקות שלך
-
-# pt: Suas faixas
-# tr: הרצועות שלך
-t-9a95bf1b = הרצועות שלך
-
-# pt: dia seguido
-# tr: יום ברצף
-t-e765f343 = יום ברצף
-
-# pt: dias seguidos
-# tr: ימים ברצף
-t-1fd9e649 = ימים ברצף
-
-# pt: faixas únicas
-# tr: רצועות ייחודיות
-t-13415010 = רצועות ייחודיות
-
-# pt: minutos ouvidos
-# tr: דקות האזנה
-t-6aca9979 = דקות האזנה
-
-# pt: reproduções
-# tr: השמעות
-t-a9ad9532 = השמעות
-
 # pt: Anos {d}
 # tr: שנות ה-{d}
 t-59c5910e = שנות ה-{ $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = כהה
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: סטטיסטיקות
+t-3ddc1dd5 = סטטיסטיקות
 
 # pt: Esteira
 # tr: פס הייצור
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Fulano feat. Beltrano” הופך לשני אמנים. חל מי
 # tr: “The Beatles” נכנס תחת B. השם נשאר כמו שהוא על המסך
 t-6605eeea = “The Beatles” נכנס תחת B. השם נשאר כמו שהוא על המסך
 
+# pt: 4 semanas
+# tr: 4 שבועות
+t-af03f56f = 4 שבועות
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: השמעה נספרת כשהרצועה מתנגנת עד החצי (או 4 דקות). הכול נשאר במכשיר
+t-bd5cb77e = השמעה נספרת כשהרצועה מתנגנת עד החצי (או 4 דקות). הכול נשאר במכשיר
+
+# pt: Desde sempre
+# tr: מאז ומעולם
+t-794457a4 = מאז ומעולם
+
+# pt: Dias da semana
+# tr: ימי השבוע
+t-523d119c = ימי השבוע
+
+# pt: Este ano
+# tr: השנה
+t-1405eabe = השנה
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: סגור את האפליקציה ופתח אותה שוב כדי לנסות שוב.
+t-5066d5a4 = סגור את האפליקציה ופתח אותה שוב כדי לנסות שוב.
+
+# pt: Nada tocado neste período
+# tr: לא הושמע דבר בתקופה הזו
+t-893b429d = לא הושמע דבר בתקופה הזו
+
+# pt: Não consegui ler o seu histórico agora
+# tr: לא הצלחתי לקרוא את ההיסטוריה שלך כרגע
+t-598e12bb = לא הצלחתי לקרוא את ההיסטוריה שלך כרגע
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: מה שאתה שומע בטלפון לא נכנס לכאן: הטלפון שולח למחשב רק כמה פעמים כל רצועה הושמעה, בלי תאריכים.
+t-3fdf3699 = מה שאתה שומע בטלפון לא נכנס לכאן: הטלפון שולח למחשב רק כמה פעמים כל רצועה הושמעה, בלי תאריכים.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: האזינו לכמה רצועות עד מעבר לחצי והן יתחילו להיספר כאן.
+t-36f0c907 = האזינו לכמה רצועות עד מעבר לחצי והן יתחילו להיספר כאן.
+
+# pt: Quando você ouve
+# tr: מתי אתם מאזינים
+t-f2ab4849 = מתי אתם מאזינים
+
+# pt: Seus artistas
+# tr: האמנים שלך
+t-b7297f34 = האמנים שלך
+
+# pt: Seus álbuns
+# tr: האלבומים שלך
+t-2c27e5ab = האלבומים שלך
+
+# pt: Suas estatísticas
+# tr: הסטטיסטיקות שלך
+t-e438e6b7 = הסטטיסטיקות שלך
+
+# pt: Suas faixas
+# tr: הרצועות שלך
+t-9a95bf1b = הרצועות שלך
+
+# pt: dia seguido
+# tr: יום ברצף
+t-e765f343 = יום ברצף
+
+# pt: dias seguidos
+# tr: ימים ברצף
+t-1fd9e649 = ימים ברצף
+
+# pt: dom
+# tr: א׳
+t-ec68c67b = א׳
+
+# pt: faixas únicas
+# tr: רצועות ייחודיות
+t-13415010 = רצועות ייחודיות
+
+# pt: minutos ouvidos
+# tr: דקות האזנה
+t-6aca9979 = דקות האזנה
+
+# pt: qua
+# tr: ד׳
+t-e9e1425e = ד׳
+
+# pt: qui
+# tr: ה׳
+t-e1e135c6 = ה׳
+
+# pt: reproduções
+# tr: השמעות
+t-a9ad9532 = השמעות
+
+# pt: seg
+# tr: ב׳
+t-b726ef66 = ב׳
+
+# pt: sex
+# tr: ו׳
+t-d22719e7 = ו׳
+
+# pt: sáb
+# tr: ש׳
+t-d9f429fc = ש׳
+
+# pt: ter
+# tr: ג׳
+t-a101c840 = ג׳
+
+# pt: vez
+# tr: פעם
+t-8a30751a = פעם
+
+# pt: vezes
+# tr: פעמים
+t-3bdc3aba = פעמים
+
 # pt: +{a0} cópias
 # tr: +{a0} עותקים
 t-147349dd = +{ $a0 } עותקים
@@ -9304,14 +9356,6 @@ t-baccc7d2 = המושמעים ביותר שלך
 # pt: Tocar em seguida
 # tr: השמעה הבא
 t-9e3f58ac = השמעה הבא
-
-# pt: vez
-# tr: פעם
-t-8a30751a = פעם
-
-# pt: vezes
-# tr: פעמים
-t-3bdc3aba = פעמים
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (דיסק {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = להסתיר
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: כתבו /np בשיחה. $t כותרת, $a אמן, $b אלבום, $y שנה, $l משך
 t-cb31a5d2 = כתבו /np בשיחה. $t כותרת, $a אמן, $b אלבום, $y שנה, $l משך
-
-# pt: Estatísticas
-# tr: סטטיסטיקות
-t-3ddc1dd5 = סטטיסטיקות
 
 # pt: Explicar o bloqueio por país
 # tr: הסבר על החסימה לפי מדינה

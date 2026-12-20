@@ -43,6 +43,7 @@ pub fn e_ferramenta(t: Tela) -> bool {
             | Tela::Comunidade
             | Tela::Esteira
             | Tela::Aparelhos
+            | Tela::Estatisticas
             | Tela::Feedback
             | Tela::Spotify
             | Tela::Guia

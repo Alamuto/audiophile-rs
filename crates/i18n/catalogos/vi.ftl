@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  và gửi sang PC khi đồng bộ; những gì phát trên PC cũng được tính ở đây.
 t-816e1874 = {""} và gửi sang PC khi đồng bộ; những gì phát trên PC cũng được tính ở đây.
 
-# pt: 4 semanas
-# tr: 4 tuần
-t-af03f56f = 4 tuần
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Một lượt phát được tính khi bài hát phát đến giữa chừng (hoặc 4 phút). Mọi thứ đều ở trên thiết bị
-t-bd5cb77e = Một lượt phát được tính khi bài hát phát đến giữa chừng (hoặc 4 phút). Mọi thứ đều ở trên thiết bị
-
-# pt: Desde sempre
-# tr: Từ trước đến nay
-t-794457a4 = Từ trước đến nay
-
-# pt: Dias da semana
-# tr: Các ngày trong tuần
-t-523d119c = Các ngày trong tuần
-
-# pt: Este ano
-# tr: Năm nay
-t-1405eabe = Năm nay
-
-# pt: Nada tocado neste período
-# tr: Không có gì được phát trong khoảng thời gian này
-t-893b429d = Không có gì được phát trong khoảng thời gian này
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Hãy nghe vài bài đến quá nửa và chúng sẽ bắt đầu được tính ở đây.
-t-36f0c907 = Hãy nghe vài bài đến quá nửa và chúng sẽ bắt đầu được tính ở đây.
-
-# pt: Quando você ouve
-# tr: Khi bạn nghe
-t-f2ab4849 = Khi bạn nghe
-
-# pt: Seus artistas
-# tr: Nghệ sĩ của bạn
-t-b7297f34 = Nghệ sĩ của bạn
-
-# pt: Seus álbuns
-# tr: Album của bạn
-t-2c27e5ab = Album của bạn
-
-# pt: Suas estatísticas
-# tr: Thống kê của bạn
-t-e438e6b7 = Thống kê của bạn
-
-# pt: Suas faixas
-# tr: Bài hát của bạn
-t-9a95bf1b = Bài hát của bạn
-
-# pt: dia seguido
-# tr: ngày liên tiếp
-t-e765f343 = ngày liên tiếp
-
-# pt: dias seguidos
-# tr: ngày liên tiếp
-t-1fd9e649 = ngày liên tiếp
-
-# pt: faixas únicas
-# tr: bài hát khác nhau
-t-13415010 = bài hát khác nhau
-
-# pt: minutos ouvidos
-# tr: phút đã nghe
-t-6aca9979 = phút đã nghe
-
-# pt: reproduções
-# tr: lượt phát
-t-a9ad9532 = lượt phát
-
 # pt: Anos {d}
 # tr: Thập niên {d}
 t-59c5910e = Thập niên { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Tối
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: Thống kê
+t-3ddc1dd5 = Thống kê
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “A feat. B” trở thành hai nghệ sĩ. Áp dụng ngay cho to
 # tr: “The Beatles” xếp ở mục B. Tên vẫn giữ nguyên trên màn hình
 t-6605eeea = “The Beatles” xếp ở mục B. Tên vẫn giữ nguyên trên màn hình
 
+# pt: 4 semanas
+# tr: 4 tuần
+t-af03f56f = 4 tuần
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Một lượt phát được tính khi bài hát phát đến giữa chừng (hoặc 4 phút). Mọi thứ đều ở trên thiết bị
+t-bd5cb77e = Một lượt phát được tính khi bài hát phát đến giữa chừng (hoặc 4 phút). Mọi thứ đều ở trên thiết bị
+
+# pt: Desde sempre
+# tr: Từ trước đến nay
+t-794457a4 = Từ trước đến nay
+
+# pt: Dias da semana
+# tr: Các ngày trong tuần
+t-523d119c = Các ngày trong tuần
+
+# pt: Este ano
+# tr: Năm nay
+t-1405eabe = Năm nay
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Hãy đóng ứng dụng rồi mở lại để thử lần nữa nhé.
+t-5066d5a4 = Hãy đóng ứng dụng rồi mở lại để thử lần nữa nhé.
+
+# pt: Nada tocado neste período
+# tr: Không có gì được phát trong khoảng thời gian này
+t-893b429d = Không có gì được phát trong khoảng thời gian này
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Hiện tại mình không đọc được lịch sử của bạn
+t-598e12bb = Hiện tại mình không đọc được lịch sử của bạn
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Những gì bạn nghe trên điện thoại sẽ không được tính ở đây: điện thoại chỉ gửi cho PC số lần mỗi bài hát đã phát, không kèm ngày.
+t-3fdf3699 = Những gì bạn nghe trên điện thoại sẽ không được tính ở đây: điện thoại chỉ gửi cho PC số lần mỗi bài hát đã phát, không kèm ngày.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Hãy nghe vài bài đến quá nửa và chúng sẽ bắt đầu được tính ở đây.
+t-36f0c907 = Hãy nghe vài bài đến quá nửa và chúng sẽ bắt đầu được tính ở đây.
+
+# pt: Quando você ouve
+# tr: Khi bạn nghe
+t-f2ab4849 = Khi bạn nghe
+
+# pt: Seus artistas
+# tr: Nghệ sĩ của bạn
+t-b7297f34 = Nghệ sĩ của bạn
+
+# pt: Seus álbuns
+# tr: Album của bạn
+t-2c27e5ab = Album của bạn
+
+# pt: Suas estatísticas
+# tr: Thống kê của bạn
+t-e438e6b7 = Thống kê của bạn
+
+# pt: Suas faixas
+# tr: Bài hát của bạn
+t-9a95bf1b = Bài hát của bạn
+
+# pt: dia seguido
+# tr: ngày liên tiếp
+t-e765f343 = ngày liên tiếp
+
+# pt: dias seguidos
+# tr: ngày liên tiếp
+t-1fd9e649 = ngày liên tiếp
+
+# pt: dom
+# tr: CN
+t-ec68c67b = CN
+
+# pt: faixas únicas
+# tr: bài hát khác nhau
+t-13415010 = bài hát khác nhau
+
+# pt: minutos ouvidos
+# tr: phút đã nghe
+t-6aca9979 = phút đã nghe
+
+# pt: qua
+# tr: T4
+t-e9e1425e = T4
+
+# pt: qui
+# tr: T5
+t-e1e135c6 = T5
+
+# pt: reproduções
+# tr: lượt phát
+t-a9ad9532 = lượt phát
+
+# pt: seg
+# tr: T2
+t-b726ef66 = T2
+
+# pt: sex
+# tr: T6
+t-d22719e7 = T6
+
+# pt: sáb
+# tr: T7
+t-d9f429fc = T7
+
+# pt: ter
+# tr: T3
+t-a101c840 = T3
+
+# pt: vez
+# tr: lần
+t-8a30751a = lần
+
+# pt: vezes
+# tr: lần
+t-3bdc3aba = lần
+
 # pt: +{a0} cópias
 # tr: +{a0} bản sao
 t-147349dd = +{ $a0 } bản sao
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Nghe nhiều nhất của bạn
 # pt: Tocar em seguida
 # tr: Phát tiếp theo
 t-9e3f58ac = Phát tiếp theo
-
-# pt: vez
-# tr: lần
-t-8a30751a = lần
-
-# pt: vezes
-# tr: lần
-t-3bdc3aba = lần
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (đĩa {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Ẩn
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Nhập /np trong một cuộc trò chuyện. $t tiêu đề, $a nghệ sĩ, $b album, $y năm, $l thời lượng
 t-cb31a5d2 = Nhập /np trong một cuộc trò chuyện. $t tiêu đề, $a nghệ sĩ, $b album, $y năm, $l thời lượng
-
-# pt: Estatísticas
-# tr: Thống kê
-t-3ddc1dd5 = Thống kê
 
 # pt: Explicar o bloqueio por país
 # tr: Giải thích việc chặn theo quốc gia

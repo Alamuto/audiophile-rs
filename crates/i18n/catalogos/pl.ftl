@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
 t-816e1874 = {""} i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
 
-# pt: 4 semanas
-# tr: 4 tygodnie
-t-af03f56f = 4 tygodnie
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
-t-bd5cb77e = Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
-
-# pt: Desde sempre
-# tr: Od zawsze
-t-794457a4 = Od zawsze
-
-# pt: Dias da semana
-# tr: Dni tygodnia
-t-523d119c = Dni tygodnia
-
-# pt: Este ano
-# tr: W tym roku
-t-1405eabe = W tym roku
-
-# pt: Nada tocado neste período
-# tr: Nic nie odtworzono w tym okresie
-t-893b429d = Nic nie odtworzono w tym okresie
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Posłuchaj kilku utworów do połowy, a zaczną być tu liczone.
-t-36f0c907 = Posłuchaj kilku utworów do połowy, a zaczną być tu liczone.
-
-# pt: Quando você ouve
-# tr: Kiedy słuchasz
-t-f2ab4849 = Kiedy słuchasz
-
-# pt: Seus artistas
-# tr: Twoi wykonawcy
-t-b7297f34 = Twoi wykonawcy
-
-# pt: Seus álbuns
-# tr: Twoje albumy
-t-2c27e5ab = Twoje albumy
-
-# pt: Suas estatísticas
-# tr: Twoje statystyki
-t-e438e6b7 = Twoje statystyki
-
-# pt: Suas faixas
-# tr: Twoje utwory
-t-9a95bf1b = Twoje utwory
-
-# pt: dia seguido
-# tr: dzień z rzędu
-t-e765f343 = dzień z rzędu
-
-# pt: dias seguidos
-# tr: dni z rzędu
-t-1fd9e649 = dni z rzędu
-
-# pt: faixas únicas
-# tr: unikalne utwory
-t-13415010 = unikalne utwory
-
-# pt: minutos ouvidos
-# tr: minut słuchania
-t-6aca9979 = minut słuchania
-
-# pt: reproduções
-# tr: odtworzenia
-t-a9ad9532 = odtworzenia
-
 # pt: Anos {d}
 # tr: Lata {d}
 t-59c5910e = Lata { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Ciemny
 # pt: Espaço
 # tr: Spacja
 t-2f737ead = Spacja
+
+# pt: Estatísticas
+# tr: Statystyki
+t-3ddc1dd5 = Statystyki
 
 # pt: Esteira
 # tr: Potok
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = „Ktoś feat. Ktoś inny” staje się dwoma wykonawcami. Działa 
 # tr: „The Beatles” trafia pod B. Nazwa na ekranie pozostaje taka sama
 t-6605eeea = „The Beatles” trafia pod B. Nazwa na ekranie pozostaje taka sama
 
+# pt: 4 semanas
+# tr: 4 tygodnie
+t-af03f56f = 4 tygodnie
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
+t-bd5cb77e = Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
+
+# pt: Desde sempre
+# tr: Od zawsze
+t-794457a4 = Od zawsze
+
+# pt: Dias da semana
+# tr: Dni tygodnia
+t-523d119c = Dni tygodnia
+
+# pt: Este ano
+# tr: W tym roku
+t-1405eabe = W tym roku
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Zamknij aplikację i otwórz ją ponownie, żeby spróbować jeszcze raz.
+t-5066d5a4 = Zamknij aplikację i otwórz ją ponownie, żeby spróbować jeszcze raz.
+
+# pt: Nada tocado neste período
+# tr: Nic nie odtworzono w tym okresie
+t-893b429d = Nic nie odtworzono w tym okresie
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Nie udało mi się teraz odczytać twojej historii
+t-598e12bb = Nie udało mi się teraz odczytać twojej historii
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: To, czego słuchasz w telefonie, tutaj się nie liczy: telefon wysyła do komputera tylko liczbę odtworzeń każdego utworu, bez dat.
+t-3fdf3699 = To, czego słuchasz w telefonie, tutaj się nie liczy: telefon wysyła do komputera tylko liczbę odtworzeń każdego utworu, bez dat.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Posłuchaj kilku utworów do połowy, a zaczną być tu liczone.
+t-36f0c907 = Posłuchaj kilku utworów do połowy, a zaczną być tu liczone.
+
+# pt: Quando você ouve
+# tr: Kiedy słuchasz
+t-f2ab4849 = Kiedy słuchasz
+
+# pt: Seus artistas
+# tr: Twoi wykonawcy
+t-b7297f34 = Twoi wykonawcy
+
+# pt: Seus álbuns
+# tr: Twoje albumy
+t-2c27e5ab = Twoje albumy
+
+# pt: Suas estatísticas
+# tr: Twoje statystyki
+t-e438e6b7 = Twoje statystyki
+
+# pt: Suas faixas
+# tr: Twoje utwory
+t-9a95bf1b = Twoje utwory
+
+# pt: dia seguido
+# tr: dzień z rzędu
+t-e765f343 = dzień z rzędu
+
+# pt: dias seguidos
+# tr: dni z rzędu
+t-1fd9e649 = dni z rzędu
+
+# pt: dom
+# tr: niedz.
+t-ec68c67b = niedz.
+
+# pt: faixas únicas
+# tr: unikalne utwory
+t-13415010 = unikalne utwory
+
+# pt: minutos ouvidos
+# tr: minut słuchania
+t-6aca9979 = minut słuchania
+
+# pt: qua
+# tr: śr.
+t-e9e1425e = śr.
+
+# pt: qui
+# tr: czw.
+t-e1e135c6 = czw.
+
+# pt: reproduções
+# tr: odtworzenia
+t-a9ad9532 = odtworzenia
+
+# pt: seg
+# tr: pon.
+t-b726ef66 = pon.
+
+# pt: sex
+# tr: pt.
+t-d22719e7 = pt.
+
+# pt: sáb
+# tr: sob.
+t-d9f429fc = sob.
+
+# pt: ter
+# tr: wt.
+t-a101c840 = wt.
+
+# pt: vez
+# tr: raz
+t-8a30751a = raz
+
+# pt: vezes
+# tr: razy
+t-3bdc3aba = razy
+
 # pt: +{a0} cópias
 # tr: +{a0} kopii
 t-147349dd = +{ $a0 } kopii
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Twoje najczęściej odtwarzane
 # pt: Tocar em seguida
 # tr: Odtwórz jako następny
 t-9e3f58ac = Odtwórz jako następny
-
-# pt: vez
-# tr: raz
-t-8a30751a = raz
-
-# pt: vezes
-# tr: razy
-t-3bdc3aba = razy
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (dysk {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Ukryj
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Wpisz /np w czacie. $t tytuł, $a wykonawca, $b album, $y rok, $l czas trwania
 t-cb31a5d2 = Wpisz /np w czacie. $t tytuł, $a wykonawca, $b album, $y rok, $l czas trwania
-
-# pt: Estatísticas
-# tr: Statystyki
-t-3ddc1dd5 = Statystyki
 
 # pt: Explicar o bloqueio por país
 # tr: Wyjaśnij blokadę kraju

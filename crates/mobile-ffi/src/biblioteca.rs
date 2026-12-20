@@ -281,15 +281,15 @@ fn caminho_excluido(caminho: &str, c: &ConfigBiblioteca) -> bool {
     c.so_musica && NAO_MUSICA.iter().any(|f| p.contains(f))
 }
 
-/// Ranking por chave, do mais tocado; empate pelo tempo ouvido.
-fn ranking(m: std::collections::HashMap<String, (String, u32, u64)>, n: usize) -> Vec<Contagem> {
-    let mut v: Vec<Contagem> = m
-        .into_iter()
-        .map(|(chave, (nome, vezes, ms))| Contagem { nome, chave, vezes, ms })
-        .collect();
-    v.sort_by(|a, b| b.vezes.cmp(&a.vezes).then(b.ms.cmp(&a.ms)).then(a.nome.cmp(&b.nome)));
-    v.truncate(n);
-    v
+impl From<core_store::estatisticas::Contagem> for Contagem {
+    fn from(c: core_store::estatisticas::Contagem) -> Self {
+        Self {
+            nome: c.nome,
+            chave: c.chave,
+            vezes: c.vezes,
+            ms: c.ms,
+        }
+    }
 }
 
 /// O `aparelho` das reproduções que vieram do PC.
@@ -1044,95 +1044,29 @@ impl Biblioteca {
     /// Estatísticas do que tocou desde `desde` (segundos Unix; 0 = sempre). `fuso_s` é o deslocamento
     /// da hora local (para "por hora" e para contar os dias).
     pub fn estatisticas(&self, desde: i64, fuso_s: i64, limite: u32) -> Result<Estatisticas, ErroBiblioteca> {
-        use std::collections::{BTreeSet, HashMap, HashSet};
-        let h = self.banco.lock().unwrap().historico(1_000_000).map_err(falhou)?;
-        let n = limite as usize;
-        let (mut artistas, mut albuns, mut faixas) = (HashMap::new(), HashMap::new(), HashMap::new());
-        let mut por_hora = vec![0u32; 24];
-        let mut por_dia = vec![0u32; 7];
-        let mut dias = BTreeSet::new();
-        let mut distintas = HashSet::new();
-        let (mut total, mut ms, mut primeira) = (0u32, 0u64, 0i64);
-        // Os artistas de cada faixa vêm da coleção (já separados do jeito certo: "Black Country, New
-        // Road" é um só). O histórico guarda "A, B"; só para faixa fora da coleção ele é cortado por ", ",
-        // e só quando cada parte é um artista que a coleção conhece.
+        let h = self
+            .banco
+            .lock()
+            .unwrap()
+            .historico_para_contar(desde)
+            .map_err(falhou)?;
         let col = self.montar().ok();
-        let por_caminho: HashMap<&str, &Vec<String>> = col
-            .as_deref()
-            .map(|c| c.faixas.iter().map(|f| (f.caminho.as_str(), &f.artistas)).collect())
-            .unwrap_or_default();
-        let nomes: HashSet<String> = col
-            .as_deref()
-            .map(|c| {
-                c.faixas
-                    .iter()
-                    .flat_map(|f| f.artistas.iter().map(|a| a.to_lowercase()))
-                    .collect()
-            })
-            .unwrap_or_default();
-        for r in h.iter().filter(|r| r.quando >= desde) {
-            total += 1;
-            ms += r.tocado_ms;
-            primeira = if primeira == 0 {
-                r.quando
-            } else {
-                primeira.min(r.quando)
-            };
-            distintas.insert(r.caminho.as_str());
-            let local = r.quando + fuso_s;
-            let dia = local.div_euclid(86_400);
-            dias.insert(dia);
-            por_hora[(local.rem_euclid(86_400) / 3600) as usize] += 1;
-            // 1/1/1970 foi uma quinta-feira (4, com domingo = 0)
-            por_dia[((dia + 4).rem_euclid(7)) as usize] += 1;
-            let somar = |m: &mut HashMap<String, (String, u32, u64)>, chave: &str, nome: &str| {
-                let e = m.entry(chave.to_owned()).or_insert_with(|| (nome.to_owned(), 0, 0));
-                e.1 += 1;
-                e.2 += r.tocado_ms;
-            };
-            let titulo = if r.titulo.is_empty() { &r.caminho } else { &r.titulo };
-            somar(&mut faixas, &r.caminho, titulo);
-            if !r.album.is_empty() {
-                somar(&mut albuns, &r.album, &r.album);
-            }
-            let da_faixa: Vec<&str> = match por_caminho.get(r.caminho.as_str()) {
-                Some(v) => v.iter().map(String::as_str).collect(),
-                None => {
-                    let partes: Vec<&str> = r
-                        .artistas
-                        .split(", ")
-                        .map(str::trim)
-                        .filter(|a| !a.is_empty())
-                        .collect();
-                    if partes.len() > 1 && partes.iter().all(|p| nomes.contains(&p.to_lowercase())) {
-                        partes
-                    } else {
-                        vec![r.artistas.trim()]
-                    }
-                }
-            };
-            for a in da_faixa.into_iter().filter(|a| !a.is_empty()) {
-                somar(&mut artistas, a, a);
-            }
-        }
-        // a maior sequência de dias seguidos
-        let (mut melhor, mut atual, mut antes) = (0u32, 0u32, i64::MIN);
-        for &d in &dias {
-            atual = if d == antes + 1 { atual + 1 } else { 1 };
-            melhor = melhor.max(atual);
-            antes = d;
-        }
+        let faixas = col
+            .iter()
+            .flat_map(|c| c.faixas.iter().map(|f| (f.caminho.as_str(), f.artistas.as_slice())));
+        let e = core_store::estatisticas::contar(&h, faixas, |_| fuso_s, limite as usize);
+        let lista = |v: Vec<core_store::estatisticas::Contagem>| v.into_iter().map(Contagem::from).collect();
         Ok(Estatisticas {
-            reproducoes: total,
-            ms,
-            faixas_distintas: distintas.len() as u32,
-            artistas: ranking(artistas, n),
-            albuns: ranking(albuns, n),
-            faixas: ranking(faixas, n),
-            por_hora,
-            por_dia,
-            dias_seguidos: melhor,
-            primeira,
+            reproducoes: e.reproducoes,
+            ms: e.ms,
+            faixas_distintas: e.faixas_distintas,
+            artistas: lista(e.artistas),
+            albuns: lista(e.albuns),
+            faixas: lista(e.faixas),
+            por_hora: e.por_hora.to_vec(),
+            por_dia: e.por_dia.to_vec(),
+            dias_seguidos: e.dias_seguidos,
+            primeira: e.primeira,
         })
     }
 }

@@ -1076,74 +1076,6 @@ t-1b59a9fd = ألبوم{ $ano }
 # tr:  وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
 t-816e1874 = {""} وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
 
-# pt: 4 semanas
-# tr: 4 أسابيع
-t-af03f56f = 4 أسابيع
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
-t-bd5cb77e = تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
-
-# pt: Desde sempre
-# tr: منذ البداية
-t-794457a4 = منذ البداية
-
-# pt: Dias da semana
-# tr: أيام الأسبوع
-t-523d119c = أيام الأسبوع
-
-# pt: Este ano
-# tr: هذا العام
-t-1405eabe = هذا العام
-
-# pt: Nada tocado neste período
-# tr: لا شيء شُغّل في هذه الفترة
-t-893b429d = لا شيء شُغّل في هذه الفترة
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
-t-36f0c907 = استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
-
-# pt: Quando você ouve
-# tr: متى تستمع
-t-f2ab4849 = متى تستمع
-
-# pt: Seus artistas
-# tr: فنانوك
-t-b7297f34 = فنانوك
-
-# pt: Seus álbuns
-# tr: ألبوماتك
-t-2c27e5ab = ألبوماتك
-
-# pt: Suas estatísticas
-# tr: إحصاءاتك
-t-e438e6b7 = إحصاءاتك
-
-# pt: Suas faixas
-# tr: أغانيك
-t-9a95bf1b = أغانيك
-
-# pt: dia seguido
-# tr: يوم متتالٍ
-t-e765f343 = يوم متتالٍ
-
-# pt: dias seguidos
-# tr: أيام متتالية
-t-1fd9e649 = أيام متتالية
-
-# pt: faixas únicas
-# tr: أغنية فريدة
-t-13415010 = أغنية فريدة
-
-# pt: minutos ouvidos
-# tr: دقيقة استماع
-t-6aca9979 = دقيقة استماع
-
-# pt: reproduções
-# tr: مرة تشغيل
-t-a9ad9532 = مرة تشغيل
-
 # pt: Anos {d}
 # tr: عقد {d}
 t-59c5910e = عقد { $d }
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = داكن
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: الإحصاءات
+t-3ddc1dd5 = الإحصاءات
 
 # pt: Esteira
 # tr: خط المعالجة
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = «فلان feat. علان» يصبح فنانين اثنين. يس�
 # tr: «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
 t-6605eeea = «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
 
+# pt: 4 semanas
+# tr: 4 أسابيع
+t-af03f56f = 4 أسابيع
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+t-bd5cb77e = تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+
+# pt: Desde sempre
+# tr: منذ البداية
+t-794457a4 = منذ البداية
+
+# pt: Dias da semana
+# tr: أيام الأسبوع
+t-523d119c = أيام الأسبوع
+
+# pt: Este ano
+# tr: هذا العام
+t-1405eabe = هذا العام
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: أغلق التطبيق وافتحه من جديد لتحاول مرة أخرى.
+t-5066d5a4 = أغلق التطبيق وافتحه من جديد لتحاول مرة أخرى.
+
+# pt: Nada tocado neste período
+# tr: لا شيء شُغّل في هذه الفترة
+t-893b429d = لا شيء شُغّل في هذه الفترة
+
+# pt: Não consegui ler o seu histórico agora
+# tr: لم أتمكن من قراءة سجلك الآن
+t-598e12bb = لم أتمكن من قراءة سجلك الآن
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: ما تستمع إليه على الهاتف لا يدخل هنا: الهاتف يرسل إلى الكمبيوتر فقط عدد مرات تشغيل كل أغنية، بدون التاريخ.
+t-3fdf3699 = ما تستمع إليه على الهاتف لا يدخل هنا: الهاتف يرسل إلى الكمبيوتر فقط عدد مرات تشغيل كل أغنية، بدون التاريخ.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
+t-36f0c907 = استمع إلى بعض الأغاني حتى منتصفها وستبدأ بالظهور هنا.
+
+# pt: Quando você ouve
+# tr: متى تستمع
+t-f2ab4849 = متى تستمع
+
+# pt: Seus artistas
+# tr: فنانوك
+t-b7297f34 = فنانوك
+
+# pt: Seus álbuns
+# tr: ألبوماتك
+t-2c27e5ab = ألبوماتك
+
+# pt: Suas estatísticas
+# tr: إحصاءاتك
+t-e438e6b7 = إحصاءاتك
+
+# pt: Suas faixas
+# tr: أغانيك
+t-9a95bf1b = أغانيك
+
+# pt: dia seguido
+# tr: يوم متتالٍ
+t-e765f343 = يوم متتالٍ
+
+# pt: dias seguidos
+# tr: أيام متتالية
+t-1fd9e649 = أيام متتالية
+
+# pt: dom
+# tr: الأحد
+t-ec68c67b = الأحد
+
+# pt: faixas únicas
+# tr: أغنية فريدة
+t-13415010 = أغنية فريدة
+
+# pt: minutos ouvidos
+# tr: دقيقة استماع
+t-6aca9979 = دقيقة استماع
+
+# pt: qua
+# tr: الأربعاء
+t-e9e1425e = الأربعاء
+
+# pt: qui
+# tr: الخميس
+t-e1e135c6 = الخميس
+
+# pt: reproduções
+# tr: مرة تشغيل
+t-a9ad9532 = مرة تشغيل
+
+# pt: seg
+# tr: الاثنين
+t-b726ef66 = الاثنين
+
+# pt: sex
+# tr: الجمعة
+t-d22719e7 = الجمعة
+
+# pt: sáb
+# tr: السبت
+t-d9f429fc = السبت
+
+# pt: ter
+# tr: الثلاثاء
+t-a101c840 = الثلاثاء
+
+# pt: vez
+# tr: مرة
+t-8a30751a = مرة
+
+# pt: vezes
+# tr: مرات
+t-3bdc3aba = مرات
+
 # pt: +{a0} cópias
 # tr: +{a0} نسخ
 t-147349dd = +{ $a0 } نسخ
@@ -9304,14 +9356,6 @@ t-baccc7d2 = الأكثر تشغيلًا لديك
 # pt: Tocar em seguida
 # tr: تشغيل تاليًا
 t-9e3f58ac = تشغيل تاليًا
-
-# pt: vez
-# tr: مرة
-t-8a30751a = مرة
-
-# pt: vezes
-# tr: مرات
-t-3bdc3aba = مرات
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (القرص {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = إخفاء
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: اكتب /np في محادثة. $t العنوان، $a الفنان، $b الألبوم، $y السنة، $l المدة
 t-cb31a5d2 = اكتب /np في محادثة. $t العنوان، $a الفنان، $b الألبوم، $y السنة، $l المدة
-
-# pt: Estatísticas
-# tr: الإحصاءات
-t-3ddc1dd5 = الإحصاءات
 
 # pt: Explicar o bloqueio por país
 # tr: شرح الحظر حسب البلد

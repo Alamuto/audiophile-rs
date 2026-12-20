@@ -1073,74 +1073,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  and goes to the PC when syncing; what played on the PC also counts here.
 t-816e1874 = {""} and goes to the PC when syncing; what played on the PC also counts here.
 
-# pt: 4 semanas
-# tr: 4 weeks
-t-af03f56f = 4 weeks
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: A play counts when the track plays to the halfway point (or 4 minutes). Everything stays on the device
-t-bd5cb77e = A play counts when the track plays to the halfway point (or 4 minutes). Everything stays on the device
-
-# pt: Desde sempre
-# tr: All time
-t-794457a4 = All time
-
-# pt: Dias da semana
-# tr: Days of the week
-t-523d119c = Days of the week
-
-# pt: Este ano
-# tr: This year
-t-1405eabe = This year
-
-# pt: Nada tocado neste período
-# tr: Nothing played in this period
-t-893b429d = Nothing played in this period
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Listen to a few tracks past the halfway point and they start counting here.
-t-36f0c907 = Listen to a few tracks past the halfway point and they start counting here.
-
-# pt: Quando você ouve
-# tr: When you listen
-t-f2ab4849 = When you listen
-
-# pt: Seus artistas
-# tr: Your artists
-t-b7297f34 = Your artists
-
-# pt: Seus álbuns
-# tr: Your albums
-t-2c27e5ab = Your albums
-
-# pt: Suas estatísticas
-# tr: Your stats
-t-e438e6b7 = Your stats
-
-# pt: Suas faixas
-# tr: Your tracks
-t-9a95bf1b = Your tracks
-
-# pt: dia seguido
-# tr: day in a row
-t-e765f343 = day in a row
-
-# pt: dias seguidos
-# tr: days in a row
-t-1fd9e649 = days in a row
-
-# pt: faixas únicas
-# tr: unique tracks
-t-13415010 = unique tracks
-
-# pt: minutos ouvidos
-# tr: minutes listened
-t-6aca9979 = minutes listened
-
-# pt: reproduções
-# tr: plays
-t-a9ad9532 = plays
-
 # pt: Anos {d}
 # tr: The {d}
 t-59c5910e = The { $d }
@@ -3816,6 +3748,10 @@ t-5b6b1b22 = Dark
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: Stats
+t-3ddc1dd5 = Stats
 
 # pt: Esteira
 # tr: Pipeline
@@ -8374,6 +8310,122 @@ t-6f95c2b2 = “Someone feat. Someone else” becomes two artists. Applies right
 # tr: “The Beatles” goes under B. The name stays the same on screen
 t-6605eeea = “The Beatles” goes under B. The name stays the same on screen
 
+# pt: 4 semanas
+# tr: 4 weeks
+t-af03f56f = 4 weeks
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: A play counts when the track plays to the halfway point (or 4 minutes). Everything stays on the device
+t-bd5cb77e = A play counts when the track plays to the halfway point (or 4 minutes). Everything stays on the device
+
+# pt: Desde sempre
+# tr: All time
+t-794457a4 = All time
+
+# pt: Dias da semana
+# tr: Days of the week
+t-523d119c = Days of the week
+
+# pt: Este ano
+# tr: This year
+t-1405eabe = This year
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Close the app and open it again to try once more.
+t-5066d5a4 = Close the app and open it again to try once more.
+
+# pt: Nada tocado neste período
+# tr: Nothing played in this period
+t-893b429d = Nothing played in this period
+
+# pt: Não consegui ler o seu histórico agora
+# tr: I couldn't read your history right now
+t-598e12bb = I couldn't read your history right now
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: What you listen to on your phone doesn't count here: the phone only sends the PC how many times each track played, with no dates.
+t-3fdf3699 = What you listen to on your phone doesn't count here: the phone only sends the PC how many times each track played, with no dates.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Listen to a few tracks past the halfway point and they start counting here.
+t-36f0c907 = Listen to a few tracks past the halfway point and they start counting here.
+
+# pt: Quando você ouve
+# tr: When you listen
+t-f2ab4849 = When you listen
+
+# pt: Seus artistas
+# tr: Your artists
+t-b7297f34 = Your artists
+
+# pt: Seus álbuns
+# tr: Your albums
+t-2c27e5ab = Your albums
+
+# pt: Suas estatísticas
+# tr: Your stats
+t-e438e6b7 = Your stats
+
+# pt: Suas faixas
+# tr: Your tracks
+t-9a95bf1b = Your tracks
+
+# pt: dia seguido
+# tr: day in a row
+t-e765f343 = day in a row
+
+# pt: dias seguidos
+# tr: days in a row
+t-1fd9e649 = days in a row
+
+# pt: dom
+# tr: Sun
+t-ec68c67b = Sun
+
+# pt: faixas únicas
+# tr: unique tracks
+t-13415010 = unique tracks
+
+# pt: minutos ouvidos
+# tr: minutes listened
+t-6aca9979 = minutes listened
+
+# pt: qua
+# tr: Wed
+t-e9e1425e = Wed
+
+# pt: qui
+# tr: Thu
+t-e1e135c6 = Thu
+
+# pt: reproduções
+# tr: plays
+t-a9ad9532 = plays
+
+# pt: seg
+# tr: Mon
+t-b726ef66 = Mon
+
+# pt: sex
+# tr: Fri
+t-d22719e7 = Fri
+
+# pt: sáb
+# tr: Sat
+t-d9f429fc = Sat
+
+# pt: ter
+# tr: Tue
+t-a101c840 = Tue
+
+# pt: vez
+# tr: time
+t-8a30751a = time
+
+# pt: vezes
+# tr: times
+t-3bdc3aba = times
+
 # pt: +{a0} cópias
 # tr: +{a0} copies
 t-147349dd = +{ $a0 } copies
@@ -9301,14 +9353,6 @@ t-baccc7d2 = Your most played
 # pt: Tocar em seguida
 # tr: Play next
 t-9e3f58ac = Play next
-
-# pt: vez
-# tr: time
-t-8a30751a = time
-
-# pt: vezes
-# tr: times
-t-3bdc3aba = times
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disc {a1})
@@ -10877,10 +10921,6 @@ t-90fbea62 = Hide
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Type /np in a chat. $t title, $a artist, $b album, $y year, $l duration
 t-cb31a5d2 = Type /np in a chat. $t title, $a artist, $b album, $y year, $l duration
-
-# pt: Estatísticas
-# tr: Stats
-t-3ddc1dd5 = Stats
 
 # pt: Explicar o bloqueio por país
 # tr: Explain the country block

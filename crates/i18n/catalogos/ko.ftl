@@ -1076,74 +1076,6 @@ t-1b59a9fd = 앨범{ $ano }
 # tr:  동기화 때 PC로 가며, PC에서 재생한 것도 여기서 셉니다.
 t-816e1874 = {""} 동기화 때 PC로 가며, PC에서 재생한 것도 여기서 셉니다.
 
-# pt: 4 semanas
-# tr: 4주
-t-af03f56f = 4주
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: 곡을 절반(또는 4분)까지 재생하면 재생 1회로 집계돼요. 모든 데이터는 기기에 저장돼요
-t-bd5cb77e = 곡을 절반(또는 4분)까지 재생하면 재생 1회로 집계돼요. 모든 데이터는 기기에 저장돼요
-
-# pt: Desde sempre
-# tr: 전체 기간
-t-794457a4 = 전체 기간
-
-# pt: Dias da semana
-# tr: 요일
-t-523d119c = 요일
-
-# pt: Este ano
-# tr: 올해
-t-1405eabe = 올해
-
-# pt: Nada tocado neste período
-# tr: 이 기간에 재생한 곡이 없어요
-t-893b429d = 이 기간에 재생한 곡이 없어요
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: 곡을 절반 이상 들으면 여기에 집계되기 시작해요.
-t-36f0c907 = 곡을 절반 이상 들으면 여기에 집계되기 시작해요.
-
-# pt: Quando você ouve
-# tr: 내가 듣는 시간
-t-f2ab4849 = 내가 듣는 시간
-
-# pt: Seus artistas
-# tr: 내 아티스트
-t-b7297f34 = 내 아티스트
-
-# pt: Seus álbuns
-# tr: 내 앨범
-t-2c27e5ab = 내 앨범
-
-# pt: Suas estatísticas
-# tr: 내 통계
-t-e438e6b7 = 내 통계
-
-# pt: Suas faixas
-# tr: 내 곡
-t-9a95bf1b = 내 곡
-
-# pt: dia seguido
-# tr: 일 연속
-t-e765f343 = 일 연속
-
-# pt: dias seguidos
-# tr: 일 연속
-t-1fd9e649 = 일 연속
-
-# pt: faixas únicas
-# tr: 고유 곡
-t-13415010 = 고유 곡
-
-# pt: minutos ouvidos
-# tr: 분 청취
-t-6aca9979 = 분 청취
-
-# pt: reproduções
-# tr: 재생
-t-a9ad9532 = 재생
-
 # pt: Anos {d}
 # tr: {d}년대
 t-59c5910e = { $d }년대
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = 다크
 # pt: Espaço
 # tr: Space
 t-2f737ead = Space
+
+# pt: Estatísticas
+# tr: 통계
+t-3ddc1dd5 = 통계
 
 # pt: Esteira
 # tr: 파이프라인
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “홍길동 feat. 김철수”는 아티스트 두 명으로 나�
 # tr: “The Beatles”는 B 아래에 표시돼요. 화면에 표시되는 이름은 그대로예요
 t-6605eeea = “The Beatles”는 B 아래에 표시돼요. 화면에 표시되는 이름은 그대로예요
 
+# pt: 4 semanas
+# tr: 4주
+t-af03f56f = 4주
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: 곡을 절반(또는 4분)까지 재생하면 재생 1회로 집계돼요. 모든 데이터는 기기에 저장돼요
+t-bd5cb77e = 곡을 절반(또는 4분)까지 재생하면 재생 1회로 집계돼요. 모든 데이터는 기기에 저장돼요
+
+# pt: Desde sempre
+# tr: 전체 기간
+t-794457a4 = 전체 기간
+
+# pt: Dias da semana
+# tr: 요일
+t-523d119c = 요일
+
+# pt: Este ano
+# tr: 올해
+t-1405eabe = 올해
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: 앱을 닫았다가 다시 열어 보세요.
+t-5066d5a4 = 앱을 닫았다가 다시 열어 보세요.
+
+# pt: Nada tocado neste período
+# tr: 이 기간에 재생한 곡이 없어요
+t-893b429d = 이 기간에 재생한 곡이 없어요
+
+# pt: Não consegui ler o seu histórico agora
+# tr: 지금은 감상 기록을 읽지 못했어요
+t-598e12bb = 지금은 감상 기록을 읽지 못했어요
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: 휴대폰에서 들은 곡은 포함되지 않아요. 휴대폰은 곡마다 재생 횟수만 PC로 보내고 날짜는 보내지 않거든요.
+t-3fdf3699 = 휴대폰에서 들은 곡은 포함되지 않아요. 휴대폰은 곡마다 재생 횟수만 PC로 보내고 날짜는 보내지 않거든요.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: 곡을 절반 이상 들으면 여기에 집계되기 시작해요.
+t-36f0c907 = 곡을 절반 이상 들으면 여기에 집계되기 시작해요.
+
+# pt: Quando você ouve
+# tr: 내가 듣는 시간
+t-f2ab4849 = 내가 듣는 시간
+
+# pt: Seus artistas
+# tr: 내 아티스트
+t-b7297f34 = 내 아티스트
+
+# pt: Seus álbuns
+# tr: 내 앨범
+t-2c27e5ab = 내 앨범
+
+# pt: Suas estatísticas
+# tr: 내 통계
+t-e438e6b7 = 내 통계
+
+# pt: Suas faixas
+# tr: 내 곡
+t-9a95bf1b = 내 곡
+
+# pt: dia seguido
+# tr: 일 연속
+t-e765f343 = 일 연속
+
+# pt: dias seguidos
+# tr: 일 연속
+t-1fd9e649 = 일 연속
+
+# pt: dom
+# tr: 일
+t-ec68c67b = 일
+
+# pt: faixas únicas
+# tr: 고유 곡
+t-13415010 = 고유 곡
+
+# pt: minutos ouvidos
+# tr: 분 청취
+t-6aca9979 = 분 청취
+
+# pt: qua
+# tr: 수
+t-e9e1425e = 수
+
+# pt: qui
+# tr: 목
+t-e1e135c6 = 목
+
+# pt: reproduções
+# tr: 재생
+t-a9ad9532 = 재생
+
+# pt: seg
+# tr: 월
+t-b726ef66 = 월
+
+# pt: sex
+# tr: 금
+t-d22719e7 = 금
+
+# pt: sáb
+# tr: 토
+t-d9f429fc = 토
+
+# pt: ter
+# tr: 화
+t-a101c840 = 화
+
+# pt: vez
+# tr: 회
+t-8a30751a = 회
+
+# pt: vezes
+# tr: 회
+t-3bdc3aba = 회
+
 # pt: +{a0} cópias
 # tr: +{a0}개 사본
 t-147349dd = +{ $a0 }개 사본
@@ -9304,14 +9356,6 @@ t-baccc7d2 = 내가 가장 많이 재생한 곡
 # pt: Tocar em seguida
 # tr: 다음에 재생
 t-9e3f58ac = 다음에 재생
-
-# pt: vez
-# tr: 회
-t-8a30751a = 회
-
-# pt: vezes
-# tr: 회
-t-3bdc3aba = 회
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (디스크 {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = 숨기기
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: 대화에서 /np를 입력하세요. $t 제목, $a 아티스트, $b 앨범, $y 연도, $l 재생 시간
 t-cb31a5d2 = 대화에서 /np를 입력하세요. $t 제목, $a 아티스트, $b 앨범, $y 연도, $l 재생 시간
-
-# pt: Estatísticas
-# tr: 통계
-t-3ddc1dd5 = 통계
 
 # pt: Explicar o bloqueio por país
 # tr: 국가 차단 이유 설명

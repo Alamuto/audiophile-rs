@@ -24,6 +24,11 @@
   Cada um se marca sozinho quando dá certo e diz o que fazer quando não dá.
 - Fica em Ajuda › Tutorial no PC e em Você › Tutorial no celular. É opcional.
 
+**No PC**
+- Estatísticas, no ícone ao lado de Você: minutos ouvidos, seus artistas, álbuns e faixas, e quando você ouve, em
+  quatro períodos. O que toca no celular ainda não entra.
+- Fechar a janela deixa o Audiophile na área de notificação, e abrir de novo mostra a mesma cópia em vez de criar outra.
+
 **Correções**
 - No PC, o destaque de várias opções não acompanhava a escolha.
 - No tema claro do celular, botões e interruptores desligados sumiam no fundo branco.
@@ -56,6 +61,12 @@ próprio app avisa, ou instale o `Audiophile-1.1.0.apk` por cima.
 - Five steps done on the real screens: Spotify, Soulseek account, sharing, first download and phone. Each one checks
   itself off when it works and tells you what to do when it doesn't.
 - Find it in Help › Tutorial on the PC and You › Tutorial on the phone. It's optional.
+
+**On the PC**
+- Statistics, in the icon next to You: minutes listened, your artists, albums and tracks, and when you listen, over four
+  periods. What you play on the phone isn't counted yet.
+- Closing the window keeps Audiophile in the notification area, and opening it again shows the same copy instead of
+  starting another.
 
 **Fixes**
 - On the PC, the highlight on several options didn't follow your choice.

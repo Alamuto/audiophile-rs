@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  i ide na računalo pri sinkronizaciji; ono što je sviralo na računalu također se broji ovdje.
 t-816e1874 = {""} i ide na računalo pri sinkronizaciji; ono što je sviralo na računalu također se broji ovdje.
 
-# pt: 4 semanas
-# tr: 4 tjedna
-t-af03f56f = 4 tjedna
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Reprodukcija se broji kad pjesma odsvira do pola (ili 4 minute). Sve ostaje na uređaju
-t-bd5cb77e = Reprodukcija se broji kad pjesma odsvira do pola (ili 4 minute). Sve ostaje na uređaju
-
-# pt: Desde sempre
-# tr: Oduvijek
-t-794457a4 = Oduvijek
-
-# pt: Dias da semana
-# tr: Dani u tjednu
-t-523d119c = Dani u tjednu
-
-# pt: Este ano
-# tr: Ove godine
-t-1405eabe = Ove godine
-
-# pt: Nada tocado neste período
-# tr: Ništa nije slušano u ovom razdoblju
-t-893b429d = Ništa nije slušano u ovom razdoblju
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Poslušajte nekoliko pjesama do pola i počet će se računati ovdje.
-t-36f0c907 = Poslušajte nekoliko pjesama do pola i počet će se računati ovdje.
-
-# pt: Quando você ouve
-# tr: Kad slušate
-t-f2ab4849 = Kad slušate
-
-# pt: Seus artistas
-# tr: Vaši izvođači
-t-b7297f34 = Vaši izvođači
-
-# pt: Seus álbuns
-# tr: Vaši albumi
-t-2c27e5ab = Vaši albumi
-
-# pt: Suas estatísticas
-# tr: Vaša statistika
-t-e438e6b7 = Vaša statistika
-
-# pt: Suas faixas
-# tr: Vaše pjesme
-t-9a95bf1b = Vaše pjesme
-
-# pt: dia seguido
-# tr: dan zaredom
-t-e765f343 = dan zaredom
-
-# pt: dias seguidos
-# tr: dana zaredom
-t-1fd9e649 = dana zaredom
-
-# pt: faixas únicas
-# tr: jedinstvenih pjesama
-t-13415010 = jedinstvenih pjesama
-
-# pt: minutos ouvidos
-# tr: minuta slušanja
-t-6aca9979 = minuta slušanja
-
-# pt: reproduções
-# tr: reprodukcija
-t-a9ad9532 = reprodukcija
-
 # pt: Anos {d}
 # tr: {d}-e
 t-59c5910e = { $d }-e
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Tamna
 # pt: Espaço
 # tr: Razmaknica
 t-2f737ead = Razmaknica
+
+# pt: Estatísticas
+# tr: Statistika
+t-3ddc1dd5 = Statistika
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = “Netko feat. Netko drugi” postaje dva izvođača. Odmah vrijedi
 # tr: “The Beatles” ide pod B. Naziv na zaslonu ostaje isti
 t-6605eeea = “The Beatles” ide pod B. Naziv na zaslonu ostaje isti
 
+# pt: 4 semanas
+# tr: 4 tjedna
+t-af03f56f = 4 tjedna
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Reprodukcija se broji kad pjesma odsvira do pola (ili 4 minute). Sve ostaje na uređaju
+t-bd5cb77e = Reprodukcija se broji kad pjesma odsvira do pola (ili 4 minute). Sve ostaje na uređaju
+
+# pt: Desde sempre
+# tr: Oduvijek
+t-794457a4 = Oduvijek
+
+# pt: Dias da semana
+# tr: Dani u tjednu
+t-523d119c = Dani u tjednu
+
+# pt: Este ano
+# tr: Ove godine
+t-1405eabe = Ove godine
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Zatvori aplikaciju pa je opet otvori da pokušaš ponovno.
+t-5066d5a4 = Zatvori aplikaciju pa je opet otvori da pokušaš ponovno.
+
+# pt: Nada tocado neste período
+# tr: Ništa nije slušano u ovom razdoblju
+t-893b429d = Ništa nije slušano u ovom razdoblju
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Trenutačno ne mogu pročitati tvoju povijest
+t-598e12bb = Trenutačno ne mogu pročitati tvoju povijest
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Ono što slušaš na telefonu ovdje se ne broji: telefon računalu šalje samo koliko je puta svaka pjesma puštena, bez datuma.
+t-3fdf3699 = Ono što slušaš na telefonu ovdje se ne broji: telefon računalu šalje samo koliko je puta svaka pjesma puštena, bez datuma.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Poslušajte nekoliko pjesama do pola i počet će se računati ovdje.
+t-36f0c907 = Poslušajte nekoliko pjesama do pola i počet će se računati ovdje.
+
+# pt: Quando você ouve
+# tr: Kad slušate
+t-f2ab4849 = Kad slušate
+
+# pt: Seus artistas
+# tr: Vaši izvođači
+t-b7297f34 = Vaši izvođači
+
+# pt: Seus álbuns
+# tr: Vaši albumi
+t-2c27e5ab = Vaši albumi
+
+# pt: Suas estatísticas
+# tr: Vaša statistika
+t-e438e6b7 = Vaša statistika
+
+# pt: Suas faixas
+# tr: Vaše pjesme
+t-9a95bf1b = Vaše pjesme
+
+# pt: dia seguido
+# tr: dan zaredom
+t-e765f343 = dan zaredom
+
+# pt: dias seguidos
+# tr: dana zaredom
+t-1fd9e649 = dana zaredom
+
+# pt: dom
+# tr: ned
+t-ec68c67b = ned
+
+# pt: faixas únicas
+# tr: jedinstvenih pjesama
+t-13415010 = jedinstvenih pjesama
+
+# pt: minutos ouvidos
+# tr: minuta slušanja
+t-6aca9979 = minuta slušanja
+
+# pt: qua
+# tr: sri
+t-e9e1425e = sri
+
+# pt: qui
+# tr: čet
+t-e1e135c6 = čet
+
+# pt: reproduções
+# tr: reprodukcija
+t-a9ad9532 = reprodukcija
+
+# pt: seg
+# tr: pon
+t-b726ef66 = pon
+
+# pt: sex
+# tr: pet
+t-d22719e7 = pet
+
+# pt: sáb
+# tr: sub
+t-d9f429fc = sub
+
+# pt: ter
+# tr: uto
+t-a101c840 = uto
+
+# pt: vez
+# tr: put
+t-8a30751a = put
+
+# pt: vezes
+# tr: puta
+t-3bdc3aba = puta
+
 # pt: +{a0} cópias
 # tr: +{a0} kopija
 t-147349dd = +{ $a0 } kopija
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Vaše najslušanije
 # pt: Tocar em seguida
 # tr: Sviraj sljedeće
 t-9e3f58ac = Sviraj sljedeće
-
-# pt: vez
-# tr: put
-t-8a30751a = put
-
-# pt: vezes
-# tr: puta
-t-3bdc3aba = puta
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (disk {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Sakrij
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Upišite /np u razgovoru. $t naslov, $a izvođač, $b album, $y godina, $l trajanje
 t-cb31a5d2 = Upišite /np u razgovoru. $t naslov, $a izvođač, $b album, $y godina, $l trajanje
-
-# pt: Estatísticas
-# tr: Statistika
-t-3ddc1dd5 = Statistika
 
 # pt: Explicar o bloqueio por país
 # tr: Objasni blokadu po državi

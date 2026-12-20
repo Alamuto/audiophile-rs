@@ -1076,74 +1076,6 @@ t-1b59a9fd = Album{ $ano }
 # tr:  och går till datorn vid synk; det som spelats på datorn räknas också här.
 t-816e1874 = {""} och går till datorn vid synk; det som spelats på datorn räknas också här.
 
-# pt: 4 semanas
-# tr: 4 veckor
-t-af03f56f = 4 veckor
-
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: En spelning räknas när låten spelats till hälften (eller 4 minuter). Allt stannar på enheten
-t-bd5cb77e = En spelning räknas när låten spelats till hälften (eller 4 minuter). Allt stannar på enheten
-
-# pt: Desde sempre
-# tr: Alla tider
-t-794457a4 = Alla tider
-
-# pt: Dias da semana
-# tr: Veckodagar
-t-523d119c = Veckodagar
-
-# pt: Este ano
-# tr: I år
-t-1405eabe = I år
-
-# pt: Nada tocado neste período
-# tr: Inget spelades under den här perioden
-t-893b429d = Inget spelades under den här perioden
-
-# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
-# tr: Lyssna på några låtar till hälften så börjar de räknas här.
-t-36f0c907 = Lyssna på några låtar till hälften så börjar de räknas här.
-
-# pt: Quando você ouve
-# tr: När du lyssnar
-t-f2ab4849 = När du lyssnar
-
-# pt: Seus artistas
-# tr: Dina artister
-t-b7297f34 = Dina artister
-
-# pt: Seus álbuns
-# tr: Dina album
-t-2c27e5ab = Dina album
-
-# pt: Suas estatísticas
-# tr: Din statistik
-t-e438e6b7 = Din statistik
-
-# pt: Suas faixas
-# tr: Dina låtar
-t-9a95bf1b = Dina låtar
-
-# pt: dia seguido
-# tr: dag i rad
-t-e765f343 = dag i rad
-
-# pt: dias seguidos
-# tr: dagar i rad
-t-1fd9e649 = dagar i rad
-
-# pt: faixas únicas
-# tr: unika låtar
-t-13415010 = unika låtar
-
-# pt: minutos ouvidos
-# tr: minuter lyssnade
-t-6aca9979 = minuter lyssnade
-
-# pt: reproduções
-# tr: spelningar
-t-a9ad9532 = spelningar
-
 # pt: Anos {d}
 # tr: {d}-talet
 t-59c5910e = { $d }-talet
@@ -3819,6 +3751,10 @@ t-5b6b1b22 = Mörkt
 # pt: Espaço
 # tr: Mellanslag
 t-2f737ead = Mellanslag
+
+# pt: Estatísticas
+# tr: Statistik
+t-3ddc1dd5 = Statistik
 
 # pt: Esteira
 # tr: Pipeline
@@ -8377,6 +8313,122 @@ t-6f95c2b2 = ”Någon feat. Någon annan” blir två artister. Gäller direkt 
 # tr: ”The Beatles” hamnar under B. Namnet förblir detsamma på skärmen
 t-6605eeea = ”The Beatles” hamnar under B. Namnet förblir detsamma på skärmen
 
+# pt: 4 semanas
+# tr: 4 veckor
+t-af03f56f = 4 veckor
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: En spelning räknas när låten spelats till hälften (eller 4 minuter). Allt stannar på enheten
+t-bd5cb77e = En spelning räknas när låten spelats till hälften (eller 4 minuter). Allt stannar på enheten
+
+# pt: Desde sempre
+# tr: Alla tider
+t-794457a4 = Alla tider
+
+# pt: Dias da semana
+# tr: Veckodagar
+t-523d119c = Veckodagar
+
+# pt: Este ano
+# tr: I år
+t-1405eabe = I år
+
+# pt: Feche o app e abra de novo para tentar outra vez.
+# tr: Stäng appen och öppna den igen för att försöka en gång till.
+t-5066d5a4 = Stäng appen och öppna den igen för att försöka en gång till.
+
+# pt: Nada tocado neste período
+# tr: Inget spelades under den här perioden
+t-893b429d = Inget spelades under den här perioden
+
+# pt: Não consegui ler o seu histórico agora
+# tr: Jag kunde inte läsa din historik just nu
+t-598e12bb = Jag kunde inte läsa din historik just nu
+
+# pt: O que você ouviu no celular não entra: ele manda ao PC só quantas vezes cada faixa tocou, sem a data.
+# tr: Det du lyssnar på i mobilen räknas inte här: mobilen skickar bara till datorn hur många gånger varje låt har spelats, utan datum.
+t-3fdf3699 = Det du lyssnar på i mobilen räknas inte här: mobilen skickar bara till datorn hur många gånger varje låt har spelats, utan datum.
+
+# pt: Ouça algumas faixas até a metade e elas passam a contar aqui.
+# tr: Lyssna på några låtar till hälften så börjar de räknas här.
+t-36f0c907 = Lyssna på några låtar till hälften så börjar de räknas här.
+
+# pt: Quando você ouve
+# tr: När du lyssnar
+t-f2ab4849 = När du lyssnar
+
+# pt: Seus artistas
+# tr: Dina artister
+t-b7297f34 = Dina artister
+
+# pt: Seus álbuns
+# tr: Dina album
+t-2c27e5ab = Dina album
+
+# pt: Suas estatísticas
+# tr: Din statistik
+t-e438e6b7 = Din statistik
+
+# pt: Suas faixas
+# tr: Dina låtar
+t-9a95bf1b = Dina låtar
+
+# pt: dia seguido
+# tr: dag i rad
+t-e765f343 = dag i rad
+
+# pt: dias seguidos
+# tr: dagar i rad
+t-1fd9e649 = dagar i rad
+
+# pt: dom
+# tr: sön
+t-ec68c67b = sön
+
+# pt: faixas únicas
+# tr: unika låtar
+t-13415010 = unika låtar
+
+# pt: minutos ouvidos
+# tr: minuter lyssnade
+t-6aca9979 = minuter lyssnade
+
+# pt: qua
+# tr: ons
+t-e9e1425e = ons
+
+# pt: qui
+# tr: tors
+t-e1e135c6 = tors
+
+# pt: reproduções
+# tr: spelningar
+t-a9ad9532 = spelningar
+
+# pt: seg
+# tr: mån
+t-b726ef66 = mån
+
+# pt: sex
+# tr: fre
+t-d22719e7 = fre
+
+# pt: sáb
+# tr: lör
+t-d9f429fc = lör
+
+# pt: ter
+# tr: tis
+t-a101c840 = tis
+
+# pt: vez
+# tr: gång
+t-8a30751a = gång
+
+# pt: vezes
+# tr: gånger
+t-3bdc3aba = gånger
+
 # pt: +{a0} cópias
 # tr: +{a0} kopior
 t-147349dd = +{ $a0 } kopior
@@ -9304,14 +9356,6 @@ t-baccc7d2 = Dina mest spelade
 # pt: Tocar em seguida
 # tr: Spela härnäst
 t-9e3f58ac = Spela härnäst
-
-# pt: vez
-# tr: gång
-t-8a30751a = gång
-
-# pt: vezes
-# tr: gånger
-t-3bdc3aba = gånger
 
 # pt: {a0} (disco {a1})
 # tr: {a0} (skiva {a1})
@@ -10880,10 +10924,6 @@ t-90fbea62 = Dölj
 # pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
 # tr: Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
 t-cb31a5d2 = Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
-
-# pt: Estatísticas
-# tr: Statistik
-t-3ddc1dd5 = Statistik
 
 # pt: Explicar o bloqueio por país
 # tr: Förklara landsblockeringen
