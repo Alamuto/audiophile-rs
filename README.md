@@ -33,12 +33,13 @@ Android, os SHA-256 e o guia de instalação. Este repositório é o **código-f
 | `crates/core-pipeline` | A esteira: ranqueamento da busca, verificação (FLAC falso), importação, conversão e ReplayGain |
 | `crates/slsk-proto`, `slsk-net`, `slsk-client` | Cliente Soulseek escrito do zero |
 | `crates/sync`, `crates/mobile-ffi` | Pareamento, canal com os aparelhos (iroh), sincronização e streaming; o núcleo exposto ao Android (UniFFI) |
+| `crates/feedback` | Trilha de passos, limpeza do que é pessoal e envio dos relatos (PC e celular) |
 | `crates/i18n` | Traduções (Fluent), 25 idiomas |
 | `android/` | O app do celular (Kotlin, Jetpack Compose, Media3, Android Auto) |
 | `design/tokens.toml` | Design system: cores, tipografia, movimento; o Android é gerado a partir dele |
 | `vendor/gpui-pre-windows` | GPUI com ajustes para o Windows (Apache-2.0) |
-| `tools/` | Empacotamento, build do Android em Docker, i18n, matriz de paridade |
-| `docs/` | Plano por fases (R0–R10), design system, notas de versão e o caminho até a 1.0 |
+| `tools/` | Empacotamento e assinatura, build do Android em Docker, i18n, receptor de feedback (Cloudflare Worker), matriz de paridade |
+| `docs/` | Plano por fases (R0–R11), [o que vem a seguir](docs/AFAZERES.md), design system, notas de versão e [o registro dos lançamentos](docs/SHIP.md) |
 
 ## Compilar
 
@@ -57,6 +58,9 @@ Para testar sem tocar nos seus dados, use um perfil portátil:
 cargo run --release -p ui-desktop -- --portatil C:\caminho\perfil-de-teste
 ```
 
+Sem `--portatil`, o app abre a sua biblioteca de verdade e atualiza o banco, e uma versão mais antiga pode não abrir
+mais esse banco. A linha de comando (`audiophile.exe`) usa outra opção: `--dados PASTA`.
+
 Testes, lint e o pacote de uma versão:
 
 ```powershell
@@ -65,7 +69,7 @@ cargo clippy --workspace --release --all-targets -- -D warnings
 pwsh tools/release/empacotar.ps1
 ```
 
-O pacote sai em `dist/` (zip + SHA-256), sem caminhos da máquina de quem compilou.
+O pacote sai em `dist/` (zip, SHA-256 e assinatura Ed25519, que precisa da chave do projeto), sem caminhos da máquina de quem compilou.
 
 ### Android
 
@@ -102,7 +106,8 @@ GPL-3.0-or-later.
 - **Download** the Windows and Android builds, with their SHA-256 and the user guide, from
   [audiophile-releases](https://github.com/Alamuto/audiophile-releases/releases/latest).
 - **Build on Windows:** install [Rust](https://rustup.rs) and the MSVC build tools, then run
-  `cargo run --release -p ui-desktop` (add `-- --portatil <folder>` to use a throwaway profile).
+  `cargo run --release -p ui-desktop` (add `-- --portatil <folder>` to use a throwaway
+  profile; without it, the app opens and upgrades your real library).
 - **Test:** `cargo test --workspace --release` and `cargo clippy --workspace --release --all-targets -- -D warnings`.
 - **Android:** `docker build -t audiophile-android tools/android`, then `bash tools/android/docker.sh`
   (debug) or `bash tools/android/docker.sh release`.

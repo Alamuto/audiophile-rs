@@ -2,7 +2,8 @@
 
 ## Português
 
-**Atualize o PC e o celular.** A escolha do que o celular recebe precisa dos dois na 1.1.0.
+**Atualize o PC e o celular.** A escolha do que o celular recebe precisa dos dois na 1.1.0. Depois de
+abrir a 1.1.0 no PC, a 1.0 não abre mais a mesma biblioteca.
 
 **Trazer do Spotify (no PC)**
 - Menu Você › Trazer do Spotify. O app abre o Exportify, um site de terceiros que exporta a sua conta, e reconhece o
@@ -40,7 +41,8 @@ próprio app avisa, ou instale o `Audiophile-1.1.0.apk` por cima.
 
 ## English
 
-**Update both the PC and the phone.** Choosing what the phone receives needs 1.1.0 on both.
+**Update both the PC and the phone.** Choosing what the phone receives needs 1.1.0 on both. Once you open 1.1.0
+on the PC, 1.0 can no longer open the same library.
 
 **Bring your music from Spotify (on the PC)**
 - You menu › Bring from Spotify. The app opens Exportify, a third-party site that exports your account, and recognizes

@@ -464,22 +464,27 @@ versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
   antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
 - **Novidades** saiu do celular.
 
-### 1.1.0 preparada para teste (19/12, refeita em 20/12), não publicada
+### 1.1.0 publicada (20/12)
 
-Spotify, escolha do celular e tutorial (abaixo). Notas em `docs/NOTAS-1.1.0.md`. Zip `7d14ede7…222e` (assinatura
-confere, `--version` 1.1.0, sem caminhos locais, abre num perfil vazio); apk `838df48a…792d`, certificado
-`5132e8c5…89e5`, versionCode 10100 (daqui em diante: maior×10000 + menor×100 + correção). No emulador, instala por cima
-da 1.0.10 e abre. Se o teste pedir correção, os dois pacotes são refeitos.
+Spotify, escolha do celular e tutorial (abaixo), estatísticas no PC, bandeja e miniplayer. Notas em
+`docs/NOTAS-1.1.0.md`. CI verde (ubuntu, windows, android) no código dos pacotes. Downloads reconferidos: zip
+`ce6cddc0…420b` (assinatura confere, `--version` 1.1.0, sem caminhos locais), apk `838df48a…792d`, certificado
+`5132e8c5…89e5`, versionCode 10100 (daqui em diante: maior×10000 + menor×100 + correção); `latest` = v1.1.0. O README e
+o guia de `audiophile-releases` foram atualizados junto. Não testada num celular de verdade.
 
 - **`audiophile --help` migrava o banco do usuário.** Qualquer opção desconhecida abria o motor no perfil real. Em 19/12
   isso, rodado durante o desenvolvimento, levou um banco de verdade à versão 12, que a 1.0.10 instalada não abre.
-  Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, sempre `--dados PASTA` ou `--portatil PASTA`.
+  Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, `audiophile.exe` usa `--dados PASTA` e `audiophile-desktop.exe` usa `--portatil PASTA`; o app de janela
+  ignora `--dados`.
 - **Fechar vai para a área de notificação (20/12).** Um segundo tratador de fechar no `main.rs` anulava o da bandeja. E só há
   uma cópia por perfil, também depois de instalar e com a primeira ainda abrindo. Conferido no `.exe` do pacote.
 - **Estatísticas no PC (20/12).** Tela nova ao lado de Você; a conta foi para `core-store::estatisticas` e o celular usa a mesma. O que toca no celular fica de fora: só chegam contagens sem data.
+- **Miniplayer (20/12).** No formato capa, apertar um botão começava o arrasto da janela e o clique se perdia. Nome,
+  controles, linha do tempo e opções foram para uma segunda janela que desliza para o lado com espaço, sem cobrir a
+  capa. Provado com mouse real num monitor a 175%; dois monitores só em teste de unidade.
 - **Voltar da 1.1.0 para a 1.0.x não funciona** com o mesmo banco (versão 12; a 1.0.10 vai até a 10).
 
-### Depois da 1.0.10 (em main, sem versão)
+### O que entrou na 1.1.0 (detalhes)
 
 **O celular escolhe o que recebe do PC (19/12).** Em "Você" → PC → "O que recebo do PC". As opções se somam: Tudo,
 músicas mais tocadas, álbuns mais tocados, curtidas, o que eu pedi daqui, playlists, artistas, álbuns e músicas uma a

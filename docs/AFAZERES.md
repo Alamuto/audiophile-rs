@@ -1,6 +1,6 @@
 # Lista de afazeres (ordem de implementação)
 
-Planejado em 14/12/2026. Os itens 1 e 2 saíram na 1.0.10, publicada em 19/12 (ver `docs/SHIP.md`). A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
+Planejado em 14/12/2026. Os itens 1 e 2 saíram na 1.0.10 (19/12) e os itens 3, 4 e 4a na 1.1.0 (20/12); ver `docs/SHIP.md`. O próximo é a R11, quando o usuário pedir. A ordem segue duas regras (atualizada no mesmo dia com logs e feedback): primeiro o que impede uma pessoa
 nova de usar o app; depois cada item vem antes dos que dependem dele (o tutorial explica a conta do Soulseek e a
 importação do Spotify, então vem depois dos dois).
 
@@ -10,7 +10,7 @@ importação do Spotify, então vem depois dos dois).
 | 2 | Logs anônimos e aba de Feedback | Os testadores já estão usando: sem isso, cada problema depende de alguém descrever. Decisões F1–F3 tomadas em 15/12. PC pronto em 18/12, celular em 19/12; receptor no ar | 1.0.10 |
 | 3 | Importar a conta do Spotify | Precisa do Soulseek funcionando para baixar o que falta. Pronto no código em 19/12; falta provar com uma exportação real | 1.1 |
 | 4 | Tutorial para quem vem do Spotify | Ensina os itens 1, 2 e 3, então precisa deles prontos. Pronto no código em 19/12, no PC e no celular; falta uma pessoa nova fazer os cinco passos na rede de verdade | 1.1 |
-| 4a | O celular escolhe o que recebe do PC | Pedido do usuário em 19/12. Pronto no código no mesmo dia (ver o fim de `docs/SHIP.md`); falta ver num celular de verdade | próxima |
+| 4a | O celular escolhe o que recebe do PC | Pedido do usuário em 19/12. Pronto no código no mesmo dia (ver o fim de `docs/SHIP.md`); falta ver num celular de verdade | 1.1 |
 | 5 | R11: celular com streaming (2.0) | Guardada pelo usuário em 14/12 para depois; só começa quando ele pedir. Plano em `docs/R11.md` | 2.0 |
 | 6 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
 
