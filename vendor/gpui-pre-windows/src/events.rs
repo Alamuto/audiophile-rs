@@ -96,6 +96,12 @@ impl WindowsWindowInner {
             // whichever window was active before the click. If that handler consumes the
             // press, `DefWindowProc` never sees it, so the window is never activated at all.
             // So, let's eagerly activate the window.
+            // Audiophile: uma janela WS_EX_NOACTIVATE (a gaveta do miniplayer) recebe o clique sem vir para a frente
+            WM_MOUSEACTIVATE
+                if unsafe { GetWindowLongW(handle, GWL_EXSTYLE) } as u32 & WS_EX_NOACTIVATE.0 != 0 =>
+            {
+                Some(MA_NOACTIVATE as isize)
+            }
             WM_MOUSEACTIVATE => Some(MA_ACTIVATE as isize),
             WM_ACTIVATE => self.handle_activate_msg(wparam),
             WM_CREATE => self.handle_create_msg(handle),

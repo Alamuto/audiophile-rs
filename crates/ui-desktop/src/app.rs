@@ -602,6 +602,15 @@ pub struct Casca {
     /// R9: arquivos que outras cópias mandaram ("Abrir com"), juntados por um instante (vários de uma vez).
     pub abrir_pendentes: Vec<PathBuf>,
     pub boas_vindas_fechando: bool,
+    /// O painel que desliza de trás do mini (`mini::Gaveta`), enquanto o mini está aberto.
+    pub mini_gaveta: Option<crate::mini::Gaveta>,
+    /// Onde o botão desceu na capa do mini: vira arrasto da janela quando o mouse anda.
+    pub mini_pega: Option<gpui_kit::Point<gpui_kit::Pixels>>,
+    /// A linha do tempo do mini sendo arrastada (0 a 1) e onde ela está na janela.
+    pub mini_arrasto: Option<f32>,
+    pub mini_trilha: Rc<std::cell::Cell<gpui_kit::Bounds<gpui_kit::Pixels>>>,
+    /// A opção do mini sob o mouse (a gaveta escreve o nome dela).
+    pub mini_dica: Option<&'static str>,
     /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
     pub mini_topo: Option<bool>,
     /// Formato do mini já aplicado à janela (true: capa).
@@ -1057,6 +1066,11 @@ impl Casca {
             boas_vindas: abrir_boas_vindas.then_some(0),
             abrir_pendentes: Vec::new(),
             boas_vindas_fechando: false,
+            mini_gaveta: None,
+            mini_pega: None,
+            mini_arrasto: None,
+            mini_trilha: Rc::default(),
+            mini_dica: None,
             mini_topo: None,
             mini_formato: None,
             vis_estado: Default::default(),

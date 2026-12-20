@@ -14,3 +14,6 @@ Para atualizar: copiar a versão nova do registro do cargo e reaplicar as mudan�
 
 Também `start_window_move` (`src/window.rs`, no `impl PlatformWindow`): o original não faz nada no
 Windows, e o miniplayer sem moldura não arrastava. Posta `WM_SYSCOMMAND` com `SC_MOVE | HTCAPTION`.
+
+E `WM_MOUSEACTIVATE` (`src/events.rs`): o original sempre ativa a janela clicada. Uma janela com
+`WS_EX_NOACTIVATE` (a gaveta do miniplayer) recebe o clique sem vir para a frente da capa.

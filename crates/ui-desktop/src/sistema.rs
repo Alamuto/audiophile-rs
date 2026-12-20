@@ -348,6 +348,150 @@ pub fn por_cima(hwnd: isize, sim: bool) {
 #[cfg(not(windows))]
 pub fn por_cima(_: isize, _: bool) {}
 
+/// O que se vê da janela (a área do cliente) na tela, em pixels físicos. A moldura do Windows vai além, com
+/// bordas invisíveis dos lados e embaixo.
+#[cfg(windows)]
+pub fn ret_janela(hwnd: isize) -> Option<crate::mini::Ret> {
+    use windows::Win32::Foundation::{HWND, POINT, RECT};
+    use windows::Win32::Graphics::Gdi::ClientToScreen;
+    use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
+    let h = HWND(hwnd as *mut _);
+    let (mut r, mut p) = (RECT::default(), POINT::default());
+    // SAFETY: só leitura; uma janela que já fechou faz a chamada falhar
+    unsafe {
+        GetClientRect(h, &raw mut r).ok()?;
+        ClientToScreen(h, &raw mut p).ok().ok()?;
+    }
+    Some(crate::mini::Ret::entre(p.x, p.y, p.x + r.right, p.y + r.bottom))
+}
+
+#[cfg(not(windows))]
+pub fn ret_janela(_: isize) -> Option<crate::mini::Ret> {
+    None
+}
+
+/// A área útil (sem a barra de tarefas) do monitor onde a janela está, em pixels físicos; 0: o principal.
+#[cfg(windows)]
+pub fn area_util(hwnd: isize) -> Option<crate::mini::Ret> {
+    use windows::Win32::Foundation::{HWND, POINT};
+    use windows::Win32::Graphics::Gdi::{
+        GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromPoint,
+        MonitorFromWindow,
+    };
+    let mut i = MONITORINFO {
+        cbSize: size_of::<MONITORINFO>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: só leitura, com a estrutura do tamanho declarado
+    unsafe {
+        let m = if hwnd == 0 {
+            MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY)
+        } else {
+            MonitorFromWindow(HWND(hwnd as *mut _), MONITOR_DEFAULTTONEAREST)
+        };
+        GetMonitorInfoW(m, &raw mut i).ok().ok()?;
+    }
+    let r = i.rcWork;
+    Some(crate::mini::Ret::entre(r.left, r.top, r.right, r.bottom))
+}
+
+#[cfg(not(windows))]
+pub fn area_util(_: isize) -> Option<crate::mini::Ret> {
+    None
+}
+
+/// Põe o que se vê da janela exatamente em `r`. `atras_de`: logo abaixo dessa outra na pilha (0: não mexe na ordem).
+/// Nunca rouba o foco.
+#[cfg(windows)]
+pub fn posicionar(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bool) {
+    use windows::Win32::Foundation::{HWND, RECT};
+    use windows::Win32::UI::WindowsAndMessaging::{
+        GetWindowRect, IsWindowVisible, SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOZORDER,
+        SWP_SHOWWINDOW, SetWindowPos,
+    };
+    if hwnd == 0 {
+        return;
+    }
+    na_janela(move || {
+        // SAFETY: uma janela que já fechou só faz a chamada falhar
+        unsafe {
+            let h = HWND(hwnd as *mut _);
+            let estreia = visivel && !IsWindowVisible(h).as_bool();
+            let mut f = SWP_NOACTIVATE | SWP_NOOWNERZORDER;
+            f |= if visivel { SWP_SHOWWINDOW } else { SWP_HIDEWINDOW };
+            if atras_de == 0 {
+                f |= SWP_NOZORDER;
+            }
+            let depois = (atras_de != 0).then_some(HWND(atras_de as *mut _));
+            // ao aparecer, o GPUI repõe o lugar em que a janela nasceu: a segunda chamada tem a última palavra
+            for _ in 0..=usize::from(estreia) {
+                // as bordas invisíveis somam por fora
+                let mut j = RECT::default();
+                let Some(c) = ret_janela(hwnd).filter(|_| GetWindowRect(h, &raw mut j).is_ok()) else {
+                    return;
+                };
+                let (x, y) = (r.x - (c.x - j.left), r.y - (c.y - j.top));
+                let (l, a) = (r.l + (j.right - j.left - c.l), r.a + (j.bottom - j.top - c.a));
+                let _ = SetWindowPos(h, depois, x, y, l, a, f);
+            }
+        }
+    });
+}
+
+#[cfg(not(windows))]
+pub fn posicionar(_: isize, _: isize, _: crate::mini::Ret, _: bool) {}
+
+/// A janela recebe cliques sem ser ativada (nem subir na pilha).
+#[cfg(windows)]
+pub fn sem_ativar(hwnd: isize) {
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::UI::WindowsAndMessaging::{
+        GWL_EXSTYLE, GetWindowLongPtrW, SetWindowLongPtrW, WS_EX_NOACTIVATE,
+    };
+    // SAFETY: estilo de uma janela do próprio programa
+    unsafe {
+        let h = HWND(hwnd as *mut _);
+        let e = GetWindowLongPtrW(h, GWL_EXSTYLE);
+        SetWindowLongPtrW(h, GWL_EXSTYLE, e | WS_EX_NOACTIVATE.0 as isize);
+    }
+}
+
+#[cfg(not(windows))]
+pub fn sem_ativar(_: isize) {}
+
+/// O mouse está sobre uma destas janelas (a que aparece ali, não uma coberta por outra)? `None`: o sistema
+/// não diz.
+#[cfg(windows)]
+pub fn mouse_em(janelas: &[isize]) -> Option<bool> {
+    use windows::Win32::Foundation::POINT;
+    use windows::Win32::UI::WindowsAndMessaging::{GA_ROOT, GetAncestor, GetCursorPos, WindowFromPoint};
+    let mut p = POINT::default();
+    // SAFETY: só leitura
+    let h = unsafe {
+        GetCursorPos(&raw mut p).ok()?;
+        GetAncestor(WindowFromPoint(p), GA_ROOT)
+    };
+    Some(janelas.contains(&(h.0 as isize)))
+}
+
+#[cfg(not(windows))]
+pub fn mouse_em(_: &[isize]) -> Option<bool> {
+    None
+}
+
+/// Algum botão do mouse está apertado (a janela ou um controle sendo arrastado)?
+#[cfg(windows)]
+pub fn mouse_apertado() -> bool {
+    use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_RBUTTON};
+    // SAFETY: só leitura
+    unsafe { GetAsyncKeyState(VK_LBUTTON.0.into()) < 0 || GetAsyncKeyState(VK_RBUTTON.0.into()) < 0 }
+}
+
+#[cfg(not(windows))]
+pub fn mouse_apertado() -> bool {
+    false
+}
+
 /// A capa recortada num quadrado de cantos arredondados, em PNG (o formato que o Windows aceita
 /// direto como ícone desde o Vista): uma capa inteira, ou quatro num mosaico 2×2 (a de uma playlist).
 /// O selo no canto inferior direito da capa do ícone (`sistema.selo_no_icone`).

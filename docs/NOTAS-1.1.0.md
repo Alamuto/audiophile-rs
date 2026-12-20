@@ -30,6 +30,8 @@
 - Fechar a janela deixa o Audiophile na área de notificação, e abrir de novo mostra a mesma cópia em vez de criar outra.
 
 **Correções**
+- No PC, os botões do miniplayer em formato capa não respondiam ao clique. Agora eles abrem ao lado da capa, sem
+  cobri-la, e a linha do tempo aceita clique e arrasto.
 - No PC, o destaque de várias opções não acompanhava a escolha.
 - No tema claro do celular, botões e interruptores desligados sumiam no fundo branco.
 
@@ -69,6 +71,8 @@ próprio app avisa, ou instale o `Audiophile-1.1.0.apk` por cima.
   starting another.
 
 **Fixes**
+- On the PC, the buttons of the cover-style mini player didn't respond to clicks. They now slide out beside the cover
+  without hiding it, and you can click or drag the timeline.
 - On the PC, the highlight on several options didn't follow your choice.
 - In the phone's light theme, buttons and switches that were off disappeared into the white background.
 
