@@ -345,6 +345,16 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
     if cmd == "atualizacoes" || cmd == "--check-updates" {
         return Ok(atualizacoes(&locais));
     }
+    // a ajuda e as opções desconhecidas não abrem o motor: abrir migra o banco, e um app instalado mais antigo
+    // não o abre mais (19/12)
+    if cmd.starts_with('-') || cmd == "ajuda" {
+        print!("{AJUDA}");
+        return Ok(ExitCode::from(if matches!(cmd.as_str(), "--help" | "-h" | "ajuda") {
+            0
+        } else {
+            2
+        }));
+    }
     let m = Motor::abrir(locais)?;
     let c = m.config();
     let _guarda = logs::ligar(&m.locais().logs(), c.filtro_de_log(), c.logs.dias, false)?;
