@@ -341,11 +341,21 @@ impl Casca {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let Some(pasta) = pastas.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
-                        let r = me.motor.mudar_config(|c| {
-                            c.esteira.colecao = pasta;
-                            c.esteira.ligada = true;
-                        });
-                        me.esteira_aplicar(r.map_err(|e| e.to_string()));
+                        let cfg = me.motor.config();
+                        if cfg.biblioteca.colecao.as_os_str().is_empty() && !cfg.biblioteca.pastas.is_empty() {
+                            // pastas separadas (quem não juntou): como até a 1.1.0, só a da esteira muda
+                            let r = me.motor.mudar_config(|c| {
+                                c.esteira.colecao = pasta;
+                                c.esteira.ligada = true;
+                            });
+                            me.esteira_aplicar(r.map_err(|e| e.to_string()));
+                        } else {
+                            // a pasta da coleção (1.1.1): a esteira, a biblioteca e o Soulseek passam a usar ela
+                            match me.motor.colecao_definir(pasta) {
+                                Ok(()) => me.colecao_mudou(cx),
+                                Err(e) => me.esteira_aplicar(Err(e.to_string())),
+                            }
+                        }
                         cx.notify();
                     });
                 })

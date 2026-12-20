@@ -608,6 +608,12 @@ pub enum AcaoConfig {
     Passo(Ajuste, i32),
     AdicionarPasta,
     RemoverPasta(usize),
+    /// Escolhe (ou troca) a pasta da coleção: tudo passa a derivar dela.
+    EscolherColecao,
+    /// Junta as pastas separadas na da coleção (só a configuração), desfaz, ou "agora não".
+    JuntarPastas,
+    DesfazerJuntar,
+    RecusarJuntar,
     AbrirPasta(PathBuf),
     Atualizar,
     MenuSaida,
@@ -855,6 +861,56 @@ impl Casca {
                 let v = aj.ler(&self.motor.config()) + p * *d as f32;
                 self.ajustar(*aj, aj.fracao(v));
                 self.soltar_ajuste();
+            }
+            AcaoConfig::EscolherColecao => {
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: false,
+                    directories: true,
+                    multiple: false,
+                    prompt: Some(tr!("Pasta da coleção").into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let Ok(Ok(Some(pastas))) = rx.await else { return };
+                    let Some(p) = pastas.into_iter().next() else { return };
+                    let _ = this.update(cx, |me, cx| {
+                        match me.motor.colecao_definir(p) {
+                            Ok(()) => {
+                                me.tocar_som(Som::Chegou);
+                                me.colecao_mudou(cx);
+                            }
+                            Err(e) => me.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoConfig::JuntarPastas => match self.motor.colecao_juntar() {
+                Ok(Some(p)) => {
+                    self.avisar(
+                        trf!(
+                            "Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.",
+                            p = p.display().to_string()
+                        ),
+                        false,
+                    );
+                    self.colecao_mudou(cx);
+                }
+                Ok(None) => {}
+                Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+            },
+            AcaoConfig::DesfazerJuntar => match self.motor.colecao_desfazer() {
+                Ok(true) => {
+                    self.avisar(tr!("As pastas voltaram a ser como antes."), false);
+                    self.colecao_mudou(cx);
+                }
+                Ok(false) => {}
+                Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+            },
+            AcaoConfig::RecusarJuntar => {
+                if let Err(e) = self.motor.colecao_recusar() {
+                    self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
+                }
             }
             AcaoConfig::AdicionarPasta => {
                 let rx = cx.prompt_for_paths(PathPromptOptions {
@@ -1599,6 +1655,21 @@ impl Casca {
     }
 
     /// Revê as pastas da coleção numa thread de trabalho; o progresso chega pelos eventos do motor.
+    /// A pasta da coleção mudou (escolhida, juntada ou desfeita): relê a coleção, a esteira e o compartilhado.
+    pub fn colecao_mudou(&mut self, cx: &mut Context<Self>) {
+        self.atualizar_colecao(cx);
+        self.esteira_aplicar(Ok(()));
+        if self.motor.config().soulseek.ligado {
+            if self.slsk.rx.is_none() {
+                self.slsk_ligar(cx);
+            } else {
+                self.motor.soulseek_pedir(engine::soulseek::Pedido::Reescanear);
+            }
+            self.slsk.compartilhado.0 = true;
+        }
+        self.guia.sujo = true;
+    }
+
     pub fn atualizar_colecao(&mut self, cx: &mut Context<Self>) {
         self.atualizar_colecao_com(true, cx);
     }

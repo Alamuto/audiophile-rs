@@ -462,6 +462,13 @@ impl Default for Interface {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Biblioteca {
+    /// A pasta da coleção (1.1.1): uma só para tudo. A biblioteca lê dela, a esteira guarda nela e o Soulseek
+    /// a compartilha (ver [`crate::colecao`]). Vazia: pastas separadas, como até a 1.1.0.
+    pub colecao: PathBuf,
+    /// As pastas como estavam antes de juntar, para desfazer.
+    pub antes_de_juntar: Option<crate::colecao::PastasAntes>,
+    /// A pessoa viu a prévia de juntar e disse "agora não": a tela não oferece de novo sozinha.
+    pub juntar_recusado: bool,
     /// Pastas da coleção.
     pub pastas: Vec<PathBuf>,
     /// Separadores de artista (Dopamine: `[feat.][ft.]`).
@@ -663,6 +670,9 @@ impl Default for Config {
 impl Default for Biblioteca {
     fn default() -> Self {
         Self {
+            colecao: PathBuf::new(),
+            antes_de_juntar: None,
+            juntar_recusado: false,
             pastas: Vec::new(),
             separadores_artista: core_library::agrupar::SEPARADORES_PADRAO
                 .iter()

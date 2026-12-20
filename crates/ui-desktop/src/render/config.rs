@@ -1613,6 +1613,164 @@ impl Casca {
             }))
     }
 
+    /// A pasta da coleção (1.1.1): uma linha só para quem já tem uma pasta; para quem tem pastas separadas, a
+    /// lista de antes com a prévia de juntar; para quem não tem nenhuma, o convite para escolher.
+    fn linhas_pasta_da_colecao(
+        &mut self,
+        cfg: &engine::config::Config,
+        pastas: Vec<Linha>,
+        add: gpui_kit::Stateful<Div>,
+        n_faixas: impl Fn(&std::path::Path, &Self) -> usize,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Vec<Linha> {
+        let col = &cfg.biblioteca.colecao;
+        let mut l = Vec::new();
+        if !col.as_os_str().is_empty() {
+            let trocar = self.botao(
+                "cfg_trocar_colecao",
+                Some("folder-open"),
+                tr!("Trocar…"),
+                false,
+                v,
+                cx,
+                c(AcaoConfig::EscolherColecao),
+            );
+            let n = n_faixas(col, self);
+            let sub = trf!(
+                "{n} · recebe o que você baixa e é a que o Soulseek compartilha",
+                n = crate::render::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+            );
+            let mut linha = self.linha_cfg(
+                "cfg_colecao",
+                "folder",
+                &col.display().to_string(),
+                &sub,
+                Some(trocar.into_any_element()),
+                Some(c(AcaoConfig::AbrirPasta(col.clone()))),
+                v,
+                cx,
+            );
+            linha.titulo = format!("pasta da coleção {}", linha.titulo);
+            l.push(linha);
+            if cfg.biblioteca.antes_de_juntar.is_some() {
+                let desfazer = self.botao(
+                    "cfg_desfazer_juntar",
+                    Some("rotate-ccw"),
+                    tr!("Desfazer"),
+                    false,
+                    v,
+                    cx,
+                    c(AcaoConfig::DesfazerJuntar),
+                );
+                l.push(self.linha_cfg(
+                    "cfg_desfazer_juntar_l",
+                    "history",
+                    tr!("Voltar às pastas separadas"),
+                    tr!("Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde"),
+                    Some(desfazer.into_any_element()),
+                    None,
+                    v,
+                    cx,
+                ));
+            }
+            return l;
+        }
+        if cfg.biblioteca.pastas.is_empty() && cfg.esteira.colecao.as_os_str().is_empty() {
+            let escolher = self.botao(
+                "cfg_add_pasta",
+                Some("folder-plus"),
+                tr!("Escolher…"),
+                true,
+                v,
+                cx,
+                c(AcaoConfig::EscolherColecao),
+            );
+            l.push(self.linha_cfg(
+                "pasta_nenhuma",
+                "folder-plus",
+                tr!("Escolha a pasta da coleção"),
+                tr!("Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek"),
+                Some(escolher.into_any_element()),
+                None,
+                v,
+                cx,
+            ));
+            return l;
+        }
+        if let Some(p) = self.motor.colecao_previa()
+            && !p.mudancas.is_empty()
+        {
+            let nome = p
+                .pasta
+                .file_name()
+                .map_or_else(|| p.pasta.display().to_string(), |n| n.to_string_lossy().into_owned());
+            let sub = trf!(
+                "Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.",
+                p = nome
+            );
+            let mut detalhes = div()
+                .pl(px(54.0))
+                .pr(px(16.0))
+                .pb(px(12.0))
+                .flex()
+                .flex_col()
+                .gap(px(4.0));
+            for linha in std::iter::once(p.pasta.display().to_string()).chain(p.mudancas.iter().map(texto_mudanca)) {
+                detalhes = detalhes.child(
+                    tipo(div(), t().tipo.caption)
+                        .text_color(v.fraco())
+                        .child(format!("• {linha}")),
+                );
+            }
+            let juntar = self.botao(
+                "cfg_juntar",
+                Some("folder-plus"),
+                tr!("Juntar"),
+                !cfg.biblioteca.juntar_recusado,
+                v,
+                cx,
+                c(AcaoConfig::JuntarPastas),
+            );
+            let mut botoes = div().flex().gap(px(8.0)).child(juntar);
+            if !cfg.biblioteca.juntar_recusado {
+                botoes = botoes.child(self.botao(
+                    "cfg_juntar_nao",
+                    None,
+                    tr!("Agora não"),
+                    false,
+                    v,
+                    cx,
+                    c(AcaoConfig::RecusarJuntar),
+                ));
+            }
+            let mut linha = self.linha_cfg(
+                "cfg_juntar_l",
+                "folder-search",
+                tr!("Usar uma pasta só para tudo"),
+                &sub,
+                Some(botoes.into_any_element()),
+                None,
+                v,
+                cx,
+            );
+            linha.el = div()
+                .flex()
+                .flex_col()
+                .child(linha.el)
+                .child(detalhes)
+                .into_any_element();
+            l.push(linha);
+        }
+        l.extend(pastas);
+        l.push(Linha {
+            titulo: tr!("Adicionar pasta").into(),
+            sub: tr!("coleção música").into(),
+            el: div().px(px(10.0)).py(px(10.0)).child(add).into_any_element(),
+        });
+        l
+    }
+
     fn blocos_colecao(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         let cfg = self.motor.config();
         let mut pastas = Vec::new();
@@ -1778,12 +1936,7 @@ impl Casca {
             v,
             cx,
         );
-        let mut bloco_pastas = pastas;
-        bloco_pastas.push(Linha {
-            titulo: tr!("Adicionar pasta").into(),
-            sub: tr!("coleção música").into(),
-            el: div().px(px(10.0)).py(px(10.0)).child(add).into_any_element(),
-        });
+        let bloco_pastas = self.linhas_pasta_da_colecao(&cfg, pastas, add, n_faixas, v, cx);
 
         let sep = self.linha_cfg(
             "cfg_sep",
@@ -3429,7 +3582,27 @@ impl Casca {
                 2,
             ),
         ];
+        // uma pasta só: a coleção e os recebidos seguem a pasta da coleção (Configurações › Coleção)
+        let unica = !self.motor.config().biblioteca.colecao.as_os_str().is_empty();
+        if unica {
+            geral.push(self.linha_cfg(
+                "cfg_est_unica",
+                "folder",
+                tr!("Pasta da coleção"),
+                &trf!(
+                    "{p} · o que você baixa chega organizado aqui (troque em Coleção)",
+                    p = cfg.colecao.display().to_string()
+                ),
+                None,
+                Some(c(AcaoConfig::Secao(Secao::Colecao))),
+                v,
+                cx,
+            ));
+        }
         for (id, ic, titulo, sub, caminho, qual) in pastas {
+            if unica && qual < 2 {
+                continue;
+            }
             let vazio = caminho.as_os_str().is_empty();
             let texto = if vazio {
                 trf!("{sub} · não escolhida", sub = sub)
@@ -4417,6 +4590,29 @@ fn formatar_milhar(n: usize) -> String {
         out.push(ch);
     }
     out
+}
+
+/// Uma linha da prévia de juntar as pastas.
+fn texto_mudanca(m: &engine::colecao::Mudanca) -> String {
+    use engine::colecao::Mudanca::*;
+    let lista = |v: &[std::path::PathBuf]| v.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join(", ");
+    match m {
+        BibliotecaDeixa(v) => trf!(
+            "A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)",
+            a0 = lista(v)
+        ),
+        BibliotecaLe => tr!("A biblioteca passa a ler esta pasta").to_owned(),
+        EsteiraGuardava(p) => trf!(
+            "O que você baixar chega aqui, e não mais em {a0}",
+            a0 = p.display().to_string()
+        ),
+        CompartilhavaOutras(v) => trf!("O Soulseek deixa de compartilhar {a0}", a0 = lista(v)),
+        PassaACompartilhar => tr!("O Soulseek passa a compartilhar esta pasta").to_owned(),
+        DownloadsInternos(p) => trf!(
+            "Os downloads em andamento saem de {a0} e vão para uma pasta interna do app",
+            a0 = p.display().to_string()
+        ),
+    }
 }
 
 #[cfg(test)]

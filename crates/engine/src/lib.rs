@@ -3,6 +3,7 @@
 
 pub mod atualizacoes;
 pub mod audio;
+pub mod colecao;
 pub mod config;
 pub mod credenciais;
 pub mod curadoria;

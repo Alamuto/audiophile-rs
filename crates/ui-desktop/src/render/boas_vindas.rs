@@ -254,7 +254,13 @@ impl Casca {
     }
 
     fn bv_pastas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let pastas = self.motor.config().biblioteca.pastas;
+        // uma pasta só (1.1.1): a da coleção; quem já tinha pastas separadas continua vendo as dele
+        let cfg = self.motor.config();
+        let pastas = if cfg.biblioteca.colecao.as_os_str().is_empty() {
+            cfg.biblioteca.pastas
+        } else {
+            vec![cfg.biblioteca.colecao]
+        };
         let mut lista = div().flex().flex_col().gap(px(8.0));
         if pastas.is_empty() {
             let h = self.v("h_bv_vazia", 0.0);
@@ -283,7 +289,7 @@ impl Casca {
                         cx.notify();
                     }))
                     .on_click(
-                        cx.listener(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::AdicionarPasta), w, cx)),
+                        cx.listener(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::EscolherColecao), w, cx)),
                     ),
             );
         } else {
@@ -316,12 +322,12 @@ impl Casca {
             }
             lista = lista.child(div().child(self.botao(
                 "bv_mais",
-                Some("folder-plus"),
-                tr!("Adicionar outra pasta"),
+                Some("folder-open"),
+                tr!("Trocar a pasta"),
                 false,
                 v,
                 cx,
-                Acao::Config(AcaoConfig::AdicionarPasta),
+                Acao::Config(AcaoConfig::EscolherColecao),
             )));
         }
         let seguir = if pastas.is_empty() {
@@ -338,8 +344,8 @@ impl Casca {
                 "folder-open",
                 tr!("Onde está a sua música?"),
                 tr!(
-                    "Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar \
-                 nelas. Dá para trocar depois em Configurações → Coleção."
+                    "Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, \
+                 já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção."
                 ),
                 v,
             ))

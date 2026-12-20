@@ -560,3 +560,14 @@ Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas
    Nails, liberado de graça pela banda) e "Não preciso agora"; Celular tem "Não uso celular"; pular só vale quando a
    pessoa diz (`Marcas::baixar_pulado`/`celular_pulado`); no celular, "Fica para depois" em Receber; Início vazio
    mostra "Como começar". A tela de estatísticas vazia não foi vista (o `--abrir` não abre essa tela).
+4. **Uma pasta da coleção.** Antes eram cinco pastas independentes: `biblioteca.pastas` (lida), `esteira.colecao`
+   (onde a esteira guarda), `esteira.recebidos`/`soulseek.transferencias.pasta_downloads` (downloads, por padrão
+   `~/Music/Soulseek/downloads`, à vista), `esteira.prontos` (cópias para o celular) e
+   `soulseek.transferencias.compartilhadas`. Agora `biblioteca.colecao` é a pasta e `engine::colecao::derivar` põe o
+   resto: biblioteca = ela, esteira = ela, compartilhada = ela; incompletos e baixados em `<dados>/soulseek`, prontos
+   em `<dados>/celular` (os prontos de quem já tinha ficam onde estavam). Só configuração, sem migração de banco
+   (segue v12). Ao atualizar nada muda: Configurações › Coleção mostra a prévia ("Juntar", "Agora não"); juntar
+   guarda `antes_de_juntar` e "Desfazer" volta igual. Boas-vindas e tutorial pedem uma pasta só; escolher a pasta na
+   tela da Esteira, para quem tem pastas separadas, continua como na 1.1.0. O celular não mostra pastas do PC.
+   Conferido na tela (perfil com pastas separadas: prévia; depois de juntar: uma linha + desfazer); as boas-vindas
+   novas não foram vistas na tela (precisam de clique).

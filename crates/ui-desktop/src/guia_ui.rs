@@ -483,7 +483,7 @@ impl Casca {
                 _ => (
                     Neutro,
                     s(tr!(
-                        "Escolha uma pasta de música. Os outros veem só o que estiver dentro dela."
+                        "Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela."
                     )),
                 ),
             },
@@ -741,6 +741,16 @@ impl Casca {
                         b("refresh-cw", tr!("Ler de novo"), AcaoGuia::LerPastas),
                         b("folder-plus", tr!("Escolher outra"), ir),
                     ],
+                    // sem pasta nenhuma: a da coleção, que já sai compartilhada
+                    _ if self.motor.config().biblioteca.colecao.as_os_str().is_empty()
+                        && self.motor.config().biblioteca.pastas.is_empty() =>
+                    {
+                        vec![BotaoGuia {
+                            icone: "folder-plus",
+                            rotulo: tr!("Escolher a pasta da coleção"),
+                            acao: Acao::Config(crate::config_ui::AcaoConfig::EscolherColecao),
+                        }]
+                    }
                     _ => vec![b("folder-plus", tr!("Escolher uma pasta"), ir)],
                 }
             }
